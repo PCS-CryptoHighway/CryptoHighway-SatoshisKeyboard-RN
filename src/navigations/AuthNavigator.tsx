@@ -15,7 +15,9 @@ export default function AuthNavigator() {
       <AuthStack.Screen
         name="Welcome"
         component={WelcomeScreen}
-        options={{ animation: 'slide_from_right' }}
+        options={({ route }) => ({
+          animation: route.params?.transition ?? 'default', // RN 0.73+ 'default' destekler
+        })}
       />
     </AuthStack.Navigator>
   );

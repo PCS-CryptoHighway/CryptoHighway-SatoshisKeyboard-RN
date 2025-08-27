@@ -38,7 +38,7 @@ const OnboardingScreen: React.FC<NavigationProps> = ({ navigation }) => {
         <GradientButton
           label={t('button')}
           onPress={() => {
-            navigation.replace('Welcome');
+            navigation.replace('Welcome', { transition: 'slide_from_right' });
           }}
         />
       </View>

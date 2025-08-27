@@ -1,15 +1,36 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import AppContainer from '../../components/AppContainer';
 import Logo from '../../components/Logo';
 import { horizontalScale } from '../../utils/metrics';
 import styles from './styles';
 import React from 'react';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useTranslation } from 'react-i18next';
+import Button from '../../components/Button';
 
 const WelcomeScreen = () => {
+  const { theme } = useTheme();
+  const { t } = useTranslation();
   return (
     <AppContainer>
       <View style={styles.container}>
         <Logo size={horizontalScale(100)} style={styles.logo} />
+        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          {t('title')}
+        </Text>
+        <View style={styles.buttonContainer}>
+          <Button
+            label={t('button.signin')}
+            onPress={() => {}}
+            color={[theme.colors.surface, theme.colors.onSurface]}
+          />
+          <Button
+            label={t('button.signup')}
+            onPress={() => {}}
+            color={[theme.colors.surface, theme.colors.onSurface]}
+          />
+        </View>
+        <Text style={styles.or}>{t('or')}</Text>
       </View>
     </AppContainer>
   );

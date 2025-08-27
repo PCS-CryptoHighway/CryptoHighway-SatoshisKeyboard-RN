@@ -7,7 +7,7 @@ export type MainTabParamList = {};
 
 export type AuthParamList = {
   Onboarding: undefined;
-  Welcome: undefined;
+  Welcome: { transition?: 'slide_from_right' | 'slide_from_left' } | undefined;
   SignIn: undefined;
   Register: undefined;
   VerifyOtp: undefined;
