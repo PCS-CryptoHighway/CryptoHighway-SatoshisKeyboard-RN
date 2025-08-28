@@ -1,4 +1,4 @@
-package com.cryptohighwayrn
+package com.pcs.cryptohighway
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

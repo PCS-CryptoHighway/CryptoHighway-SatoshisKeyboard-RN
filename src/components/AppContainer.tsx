@@ -1,14 +1,20 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { verticalScale } from '../utils/metrics';
 
 type AppContainerProps = {
   children: React.ReactNode;
   color?: string;
+  paddingHorizontal?: number;
 };
 
-const AppContainer: React.FC<AppContainerProps> = ({ children, color }) => {
+const AppContainer: React.FC<AppContainerProps> = ({
+  children,
+  color,
+  paddingHorizontal,
+}) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -18,7 +24,11 @@ const AppContainer: React.FC<AppContainerProps> = ({ children, color }) => {
         {
           backgroundColor: color ? color : theme.colors.background,
           paddingTop: insets.top,
-          paddingBottom: insets.bottom,
+          paddingBottom:
+            Platform.OS === 'ios'
+              ? insets.bottom
+              : insets.bottom + verticalScale(30),
+          paddingHorizontal: paddingHorizontal,
         },
       ]}
     >

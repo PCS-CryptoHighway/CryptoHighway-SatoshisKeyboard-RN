@@ -21,4 +21,9 @@ export default StyleSheet.create({
     width: '100%',
     gap: verticalScale(22),
   },
+  or: {
+    marginBottom: verticalScale(42),
+    marginTop: verticalScale(46),
+    ...TYPOGRAPHY.bodySmall,
+  },
 });

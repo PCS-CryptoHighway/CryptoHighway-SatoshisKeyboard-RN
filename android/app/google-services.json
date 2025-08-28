@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "970656611576",
+    "project_id": "cyriptohighway",
+    "storage_bucket": "cyriptohighway.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970656611576:android:ea6739c7afca35e3224f0d",
+        "android_client_info": {
+          "package_name": "com.pcs.cryptohighway"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "970656611576-346v6npofru3ij6ltd3tk5ibg84bdpbu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pcs.cryptohighway",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "970656611576-ka5ta5o8ls06mc03uoggi8rg3l12880q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pcs.cryptohighway",
+            "certificate_hash": "eef7683f08bb383cc9186850d17039add55ac37c"
+          }
+        },
+        {
+          "client_id": "970656611576-ik0f6qj6qlj3uqrpgej82qn2rqdodfhl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDoTTatsJsG3rUVhVGDit5HW0MyDtnZTGA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "970656611576-ik0f6qj6qlj3uqrpgej82qn2rqdodfhl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "970656611576-jmrqgji94ncku6g6pnmve7oqrmo23tbs.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pcs.cryptohighway"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

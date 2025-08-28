@@ -7,10 +7,17 @@ import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button';
+import { FooterAgreement } from './FooterAgreement';
+import SocialSection from '../../components/SocialSection';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthParamList } from '../../navigations/types';
+import OrSeperator from '../../components/OrSeperator';
 
-const WelcomeScreen = () => {
+type NavigationProps = NativeStackScreenProps<AuthParamList, 'Welcome'>;
+
+const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const { theme } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useTranslation(undefined, { keyPrefix: 'welcome' });
   return (
     <AppContainer>
       <View style={styles.container}>
@@ -21,7 +28,9 @@ const WelcomeScreen = () => {
         <View style={styles.buttonContainer}>
           <Button
             label={t('button.signin')}
-            onPress={() => {}}
+            onPress={() => {
+              navigation.navigate('SignIn', { transition: 'slide_from_right' });
+            }}
             color={[theme.colors.surface, theme.colors.onSurface]}
           />
           <Button
@@ -30,8 +39,10 @@ const WelcomeScreen = () => {
             color={[theme.colors.surface, theme.colors.onSurface]}
           />
         </View>
-        <Text style={styles.or}>{t('or')}</Text>
+        <OrSeperator />
+        <SocialSection />
       </View>
+      <FooterAgreement onPressPolicy={() => {}} onPressTerms={() => {}} />
     </AppContainer>
   );
 };

@@ -1,0 +1,108 @@
+import { yupResolver } from '@hookform/resolvers/yup';
+import React, { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { StyleSheet, View } from 'react-native';
+import * as yup from 'yup';
+import Button from '../../components/Button';
+import { moderateScale, verticalScale } from '../../utils/metrics';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { Input } from '../../components/Input';
+import { useTranslation } from 'react-i18next';
+import Email from '../../assets/icons/email.svg';
+import Password from '../../assets/icons/password.svg';
+
+const schema = yup.object().shape({
+  email: yup
+    .string()
+    .email('validation.email') // ister Türkçe cümle kalsın, ister key ver (aşağıdaki 2. çözüme bak)
+    .required('validation.required_email'),
+  password: yup
+    .string()
+    .min(6, 'validation.password_min')
+    .required('validation.required_password'),
+});
+
+type FormData = {
+  email: string;
+  password: string;
+};
+
+export const LoginForm = () => {
+  const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
+  const [loading, setLoading] = useState(false);
+  const { theme } = useTheme();
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    setError,
+    clearErrors,
+  } = useForm<FormData>({
+    resolver: yupResolver(schema),
+  });
+
+  return (
+    <View style={styles.formContainer}>
+      <Controller
+        control={control}
+        name="email"
+        render={({ field: { onChange, value } }) => (
+          <Input
+            value={value}
+            onChange={t => {
+              onChange(t);
+              clearErrors('root'); // input değişince general error'u temizle
+            }}
+            leftIcon={
+              <Email
+                fill={theme.colors.text.muted}
+                width={moderateScale(20)}
+                height={moderateScale(20)}
+              />
+            }
+            placeHolder={t('email')}
+            error={errors.email?.message ? t(errors.email?.message) : undefined}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="password"
+        render={({ field: { onChange, value } }) => (
+          <Input
+            value={value}
+            onChange={t => {
+              onChange(t);
+              clearErrors('root'); // input değişince general error'u temizle
+            }}
+            leftIcon={
+              <Password
+                fill={theme.colors.text.muted}
+                width={moderateScale(24)}
+                height={moderateScale(24)}
+              />
+            }
+            placeHolder={t('password')}
+            secureTextEntry
+            error={
+              errors.password?.message ? t(errors.password?.message) : undefined
+            }
+          />
+        )}
+      />
+      <Button
+        label={t('signin')}
+        onPress={() => {}}
+        color={[theme.colors.surface, theme.colors.onSurface]}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  formContainer: {
+    width: '100%',
+    marginTop: verticalScale(8),
+    gap: verticalScale(16),
+  },
+});

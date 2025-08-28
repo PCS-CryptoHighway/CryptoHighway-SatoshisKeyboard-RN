@@ -8,6 +8,9 @@ export type Theme = {
     primary: string;
     onPrimary: string;
     secondary: string;
+    text: {
+      muted: string;
+    };
     //onSecondary: string;
     background: string;
     onBackground: string;
@@ -30,6 +33,9 @@ export const darkTheme: Theme = {
     background: COLORS.black,
     onBackground: COLORS.white2,
     error: COLORS.error,
+    text: {
+      muted: COLORS.textMutedDark,
+    },
   },
 };
 

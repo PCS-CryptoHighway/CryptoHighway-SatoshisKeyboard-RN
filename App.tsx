@@ -2,6 +2,7 @@ import React from 'react';
 import AppNavigator from './src/navigations/AppNavigator';
 import { initializeI18Next } from './src/localization/i18n';
 import { ActivityIndicator } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 if (!__DEV__) {
   console.log = () => {};
@@ -20,7 +21,11 @@ function App() {
 
   if (!ready) return <ActivityIndicator />;
 
-  return <AppNavigator />;
+  return (
+    <GestureHandlerRootView>
+      <AppNavigator />
+    </GestureHandlerRootView>
+  );
 }
 
 export default App;

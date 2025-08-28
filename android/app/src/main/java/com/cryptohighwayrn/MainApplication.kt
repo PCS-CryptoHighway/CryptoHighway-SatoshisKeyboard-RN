@@ -1,4 +1,4 @@
-package com.cryptohighwayrn
+package com.pcs.cryptohighway
 
 import android.app.Application
 import com.facebook.react.PackageList

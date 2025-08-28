@@ -16,7 +16,7 @@ export type Languages = (typeof supportedLanguages)[number];
 
 const STORAGE_KEY = 'app.lang';
 
-function detectDeviceLanguage(fallback: Languages = 'tr'): Languages {
+function detectDeviceLanguage(fallback: Languages = 'en'): Languages {
   const locales = RNLocalize.getLocales();
   if (locales.length > 0) {
     const deviceLang = locales[0].languageCode as Languages;
@@ -28,24 +28,30 @@ function detectDeviceLanguage(fallback: Languages = 'tr'): Languages {
 }
 
 export async function initializeI18Next() {
-  let lng: Languages = 'tr'; // default
+  let lng: Languages = 'en'; // default
 
-  try {
-    const saved = await AsyncStorage.getItem(STORAGE_KEY);
-    if (saved && supportedLanguages.includes(saved as Languages)) {
-      lng = saved as Languages;
-    } else {
-      lng = detectDeviceLanguage('tr');
+  if (__DEV__) {
+    // Dev build: her zaman EN
+    lng = 'en';
+  } else {
+    // Prod build: önce storage, yoksa device locale
+    try {
+      const saved = await AsyncStorage.getItem(STORAGE_KEY);
+      if (saved && supportedLanguages.includes(saved as Languages)) {
+        lng = saved as Languages;
+      } else {
+        lng = detectDeviceLanguage('en');
+      }
+    } catch (e) {
+      lng = detectDeviceLanguage('en');
     }
-  } catch (e) {
-    lng = detectDeviceLanguage('tr');
   }
 
   await i18n.use(initReactI18next).init({
     debug: __DEV__,
     resources,
     lng,
-    fallbackLng: 'tr',
+    fallbackLng: 'en',
     compatibilityJSON: 'v4',
     interpolation: {
       escapeValue: false,
