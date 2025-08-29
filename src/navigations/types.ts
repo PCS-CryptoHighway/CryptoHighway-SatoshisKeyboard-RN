@@ -1,15 +1,25 @@
+import { NavigatorScreenParams } from '@react-navigation/native';
+
 export type RootStackParamList = {
-  Auth: undefined;
-  Main: undefined;
+  Auth: NavigatorScreenParams<AuthParamList> | undefined;
+  Main: NavigatorScreenParams<MainStackParamList>;
 };
 
-export type MainTabParamList = {
+export type MainStackParamList = {
+  SilkroadTab: NavigatorScreenParams<SilkroadTabParamList>;
+  CryptoHighwayTab: NavigatorScreenParams<CryptoHighwayTabParamList>;
+};
+
+export type SilkroadTabParamList = {
   Game: undefined;
   Silkroad: undefined;
   Market: undefined;
-  CryptoMarket: undefined;
-  CryptoHighway: undefined;
+};
+
+export type CryptoHighwayTabParamList = {
   Signal: undefined;
+  CryptoHighway: undefined;
+  CryptoMarket: undefined;
 };
 
 export type AuthParamList = {

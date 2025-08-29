@@ -1,0 +1,65 @@
+import { SilkroadTabParamList } from './types';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import GameScreen from '../screens/GameScreen';
+import SilkroadScreen from '../screens/SilkroadScreen';
+import MarketScreen from '../screens/MarketScreen';
+import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { verticalScale } from '../utils/metrics';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import TabBarIcon from './components/TabBarIcon';
+import TabBarLabel from './components/TabBarLabel';
+import TabBarHeader from './components/TabBarHeader';
+import CenterTabButton from './components/CenterTabButton';
+
+const Tab = createBottomTabNavigator<SilkroadTabParamList>();
+
+const SilkroadNavigator = () => {
+  const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+  console.debug('SilkroadNavigator Render');
+  return (
+    <Tab.Navigator
+      initialRouteName="Silkroad"
+      screenOptions={{
+        tabBarStyle: {
+          backgroundColor: theme.colors.surface,
+          height: verticalScale(70),
+          borderTopWidth: 0,
+          paddingBottom: insets.bottom,
+        },
+        header: props => <TabBarHeader {...props} />,
+        tabBarLabel: props => <TabBarLabel {...props} />,
+        tabBarActiveTintColor: theme.colors.primary,
+        tabBarInactiveTintColor: theme.colors.onBackground,
+        tabBarItemStyle: {
+          alignItems: 'center',
+          flexDirection: 'row',
+        },
+      }}
+    >
+      <Tab.Screen
+        name="Game"
+        component={GameScreen}
+        options={{ tabBarIcon: p => <TabBarIcon icon="game" {...p} /> }}
+      />
+      <Tab.Screen
+        name="Silkroad"
+        component={SilkroadScreen}
+        options={{
+          tabBarIcon: p => <TabBarIcon icon="silkroad" {...p} />,
+          tabBarLabel: () => null,
+          tabBarButton: btnProps => (
+            <CenterTabButton {...btnProps} routeName="Silkroad" />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Market"
+        component={MarketScreen}
+        options={{ tabBarIcon: p => <TabBarIcon icon="market" {...p} /> }}
+      />
+    </Tab.Navigator>
+  );
+};
+
+export default SilkroadNavigator;
