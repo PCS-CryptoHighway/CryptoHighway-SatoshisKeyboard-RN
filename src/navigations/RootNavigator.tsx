@@ -17,7 +17,13 @@ export default function RootNavigator() {
     );
   }
   return (
-    <RootStack.Navigator screenOptions={{ headerShown: false }}>
+    <RootStack.Navigator
+      screenOptions={{
+        headerShown: false,
+        statusBarStyle: 'light',
+        statusBarBackgroundColor: '#121212',
+      }}
+    >
       {isLoggedIn ? (
         <RootStack.Screen name="Main" component={MainTabNavigator} />
       ) : (

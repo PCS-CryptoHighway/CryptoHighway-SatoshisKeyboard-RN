@@ -7,6 +7,9 @@ export type MainTabParamList = {
   Game: undefined;
   Silkroad: undefined;
   Market: undefined;
+  CryptoMarket: undefined;
+  CryptoHighway: undefined;
+  Signal: undefined;
 };
 
 export type AuthParamList = {
