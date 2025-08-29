@@ -3,7 +3,11 @@ export type RootStackParamList = {
   Main: undefined;
 };
 
-export type MainTabParamList = {};
+export type MainTabParamList = {
+  Game: undefined;
+  Silkroad: undefined;
+  Market: undefined;
+};
 
 export type AuthParamList = {
   Onboarding: undefined;

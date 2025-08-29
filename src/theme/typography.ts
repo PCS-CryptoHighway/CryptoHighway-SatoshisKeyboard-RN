@@ -5,6 +5,10 @@ export const TYPOGRAPHY = {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(30),
   },
+  tabTitle: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(22),
+  },
   subtitle: {
     fontFamily: 'DMSans-Medium',
     fontSize: moderateScale(20),
@@ -18,7 +22,7 @@ export const TYPOGRAPHY = {
     fontSize: moderateScale(14),
   },
   caption: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(12),
   },
   button: {

@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   },
   link: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'DMSans-Bold',
     color: COLORS.primary,
   },
 });

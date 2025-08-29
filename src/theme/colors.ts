@@ -11,5 +11,6 @@ export const COLORS = {
   surfaceDark4: '#505050',
   textMutedDark: '#BEBEBE',
   textMutedDark2: '#8E8E8E',
+  border: '#2C2C2C',
   error: '#FF3B30',
 };

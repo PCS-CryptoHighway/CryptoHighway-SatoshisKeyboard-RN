@@ -26,6 +26,28 @@
     "footer": {
       "prefix": "Don't have an acoount ? ",
       "link": "Sign Up"
+    },
+    "validation": {
+      "email": "Email is invalid",
+      "required_email": "Email is required",
+      "required_password": "Password is required"
+    },
+    "errors": {
+      "auth": {
+        "emailAlreadyInUse": "An account already exists with this email.",
+        "invalidEmail": "Please enter a valid email address.",
+        "weakPassword": "Password is too weak. Try a stronger one.",
+        "userDisabled": "This account has been disabled.",
+        "userNotFound": "No user found with this email.",
+        "wrongPassword": "The email or password is incorrect.",
+        "tooManyRequests": "Too many attempts. Please try again later.",
+        "network": "A network error occurred. Check your internet connection.",
+        "operationNotAllowed": "This operation is currently not allowed.",
+        "expiredActionCode": "The action link has expired.",
+        "invalidCredential": "The provided credentials are invalid.",
+        "requiresRecentLogin": "Please log in again to perform this action.",
+        "unknown": "An unexpected error occurred."
+      }
     }
   }
 }

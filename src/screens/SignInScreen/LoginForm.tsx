@@ -10,16 +10,15 @@ import { Input } from '../../components/Input';
 import { useTranslation } from 'react-i18next';
 import Email from '../../assets/icons/email.svg';
 import Password from '../../assets/icons/password.svg';
+import { signInWithPassword } from '../../services/auth/authService';
+import { useAuthStore } from '../../store/authStore';
 
 const schema = yup.object().shape({
   email: yup
     .string()
-    .email('validation.email') // ister Türkçe cümle kalsın, ister key ver (aşağıdaki 2. çözüme bak)
+    .email('validation.email')
     .required('validation.required_email'),
-  password: yup
-    .string()
-    .min(6, 'validation.password_min')
-    .required('validation.required_password'),
+  password: yup.string().required('validation.required_password'),
 });
 
 type FormData = {
@@ -29,6 +28,7 @@ type FormData = {
 
 export const LoginForm = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
+  const setUser = useAuthStore(state => state.setUser);
   const [loading, setLoading] = useState(false);
   const { theme } = useTheme();
   const {
@@ -41,6 +41,22 @@ export const LoginForm = () => {
     resolver: yupResolver(schema),
   });
 
+  const onSubmit = async (data: FormData) => {
+    setLoading(true);
+    clearErrors('root');
+    const { user, error } = await signInWithPassword(data.email, data.password);
+    if (error) {
+      setError('root', {
+        type: 'manual',
+        message: t(error.key),
+      });
+      setLoading(false);
+      return;
+    }
+    if (user) setUser(user);
+    setLoading(false);
+  };
+
   return (
     <View style={styles.formContainer}>
       <Controller
@@ -51,7 +67,7 @@ export const LoginForm = () => {
             value={value}
             onChange={t => {
               onChange(t);
-              clearErrors('root'); // input değişince general error'u temizle
+              clearErrors('root');
             }}
             leftIcon={
               <Email
@@ -73,7 +89,7 @@ export const LoginForm = () => {
             value={value}
             onChange={t => {
               onChange(t);
-              clearErrors('root'); // input değişince general error'u temizle
+              clearErrors('root');
             }}
             leftIcon={
               <Password
@@ -92,8 +108,9 @@ export const LoginForm = () => {
       />
       <Button
         label={t('signin')}
-        onPress={() => {}}
+        onPress={handleSubmit(onSubmit)}
         color={[theme.colors.surface, theme.colors.onSurface]}
+        loading={loading}
       />
     </View>
   );

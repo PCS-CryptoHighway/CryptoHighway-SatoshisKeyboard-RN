@@ -7,23 +7,19 @@ export default StyleSheet.create({
     flex: 1,
     paddingHorizontal: horizontalScale(20),
     alignItems: 'center',
+    justifyContent: 'space-evenly',
     width: '100%',
+    paddingVertical: verticalScale(60),
   },
-  logo: {
-    marginTop: verticalScale(127),
-  },
+  logo: {},
   title: {
     ...TYPOGRAPHY.title,
-    marginTop: verticalScale(54),
-    marginBottom: verticalScale(72),
   },
   buttonContainer: {
     width: '100%',
     gap: verticalScale(22),
   },
   or: {
-    marginBottom: verticalScale(42),
-    marginTop: verticalScale(46),
     ...TYPOGRAPHY.bodySmall,
   },
 });

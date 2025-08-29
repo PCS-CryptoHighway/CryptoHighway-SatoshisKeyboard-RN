@@ -22,6 +22,7 @@ import OrSeperator from '../../components/OrSeperator';
 const SignInScreen = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const { theme } = useTheme();
+  console.log('Deneme');
 
   return (
     <KeyboardAvoidingView

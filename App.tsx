@@ -22,7 +22,7 @@ function App() {
   if (!ready) return <ActivityIndicator />;
 
   return (
-    <GestureHandlerRootView>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <AppNavigator />
     </GestureHandlerRootView>
   );

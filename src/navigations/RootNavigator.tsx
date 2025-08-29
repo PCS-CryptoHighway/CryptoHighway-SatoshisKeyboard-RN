@@ -3,6 +3,7 @@ import { RootStackParamList } from './types';
 import AuthNavigator from './AuthNavigator';
 import { useAuth } from '../hook/useAuth';
 import { ActivityIndicator, View } from 'react-native';
+import MainTabNavigator from './MainTabNavigator';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
@@ -17,7 +18,9 @@ export default function RootNavigator() {
   }
   return (
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
-      {isLoggedIn ? undefined : (
+      {isLoggedIn ? (
+        <RootStack.Screen name="Main" component={MainTabNavigator} />
+      ) : (
         <RootStack.Screen name="Auth" component={AuthNavigator} />
       )}
     </RootStack.Navigator>
