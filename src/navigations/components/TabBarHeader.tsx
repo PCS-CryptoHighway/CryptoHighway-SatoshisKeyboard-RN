@@ -74,4 +74,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TabBarHeader;
+export default React.memo(TabBarHeader);

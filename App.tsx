@@ -3,6 +3,7 @@ import AppNavigator from './src/navigations/AppNavigator';
 import { initializeI18Next } from './src/localization/i18n';
 import { ActivityIndicator } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useAuth } from './src/hook/useAuth';
 
 if (!__DEV__) {
   console.log = () => {};
@@ -14,12 +15,13 @@ if (!__DEV__) {
 
 function App() {
   const [ready, setReady] = React.useState(false);
+  const { loading } = useAuth();
 
   React.useEffect(() => {
     initializeI18Next().then(() => setReady(true));
   }, []);
 
-  if (!ready) return <ActivityIndicator />;
+  if (!ready || loading) return <ActivityIndicator />;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

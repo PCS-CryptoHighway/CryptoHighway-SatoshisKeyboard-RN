@@ -10,14 +10,15 @@ export type Theme = {
     secondary: string;
     text: {
       muted: string;
+      muted2: string;
     };
     //onSecondary: string;
     background: string;
     onBackground: string;
     surface: string;
     onSurface: string;
-    //surfaceVariant: string;
-    //onSurfaceVariant: string;
+    surfaceVariant: string;
+    onSurfaceVariant: string;
     error: string;
   };
 };
@@ -29,12 +30,15 @@ export const darkTheme: Theme = {
     onPrimary: COLORS.surfaceDark,
     surface: COLORS.surfaceDark,
     onSurface: COLORS.white,
+    surfaceVariant: COLORS.surfaceDark4,
+    onSurfaceVariant: COLORS.white,
     secondary: COLORS.secondary,
     background: COLORS.black,
     onBackground: COLORS.white2,
     error: COLORS.error,
     text: {
       muted: COLORS.textMutedDark,
+      muted2: COLORS.textMutedDark2,
     },
   },
 };

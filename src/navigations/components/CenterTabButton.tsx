@@ -33,4 +33,4 @@ const CenterTabButton: React.FC<Props> = ({ routeName, onPress, ...rest }) => {
   );
 };
 
-export default CenterTabButton;
+export default React.memo(CenterTabButton);

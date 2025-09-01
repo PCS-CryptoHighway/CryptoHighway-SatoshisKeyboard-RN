@@ -6,6 +6,7 @@ import CryptoHighway from '../../assets/icons/cryptohighway.svg';
 import { View } from 'react-native';
 import { COLORS } from '../../theme/colors';
 import { verticalScale } from '../../utils/metrics';
+import React from 'react';
 
 type TabBarIconProps = {
   focused: boolean;
@@ -55,7 +56,6 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
             justifyContent: 'center',
             alignItems: 'center',
             marginTop: -verticalScale(30),
-            paddingTop: 4,
           }}
         >
           <CryptoHighway width={verticalScale(32)} height={verticalScale(32)} />
@@ -66,4 +66,4 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
   }
 };
 
-export default TabBarIcon;
+export default React.memo(TabBarIcon);

@@ -49,5 +49,12 @@
         "unknown": "An unexpected error occurred."
       }
     }
+  },
+  "caravan": {
+    "title": "Caravan",
+    "buy": "BUY"
+  },
+  "merchant": {
+    "title": "Merchant"
   }
 }

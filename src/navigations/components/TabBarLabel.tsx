@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
 
 type LabelPosition = 'beside-icon' | 'below-icon';
@@ -41,4 +40,4 @@ const TabBarLabel: React.FC<TabBarLabelProps> = ({
   );
 };
 
-export default TabBarLabel;
+export default React.memo(TabBarLabel);

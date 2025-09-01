@@ -1,12 +1,18 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import AppContainer from '../../components/AppContainer';
 import styles from './styles';
+import SubHeader from '../../components/SubHeader';
+import Caravan from './Caravan';
+import React from 'react';
+import Merchant from './Merchant';
 
 const SilkroadScreen = () => {
   return (
-    <AppContainer>
+    <AppContainer style={{ paddingBottom: 0 }}>
+      <SubHeader />
       <View style={styles.container}>
-        <Text>SilkroadScreen</Text>
+        <Caravan />
+        <Merchant />
       </View>
     </AppContainer>
   );

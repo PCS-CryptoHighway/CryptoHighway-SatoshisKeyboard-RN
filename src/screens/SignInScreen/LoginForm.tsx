@@ -50,10 +50,14 @@ export const LoginForm = () => {
         type: 'manual',
         message: t(error.key),
       });
-      setLoading(false);
-      return;
+    } else if (user) {
+      setUser(user);
+    } else {
+      setError('root', {
+        type: 'manual',
+        message: t('error.unknown'),
+      });
     }
-    if (user) setUser(user);
     setLoading(false);
   };
 
