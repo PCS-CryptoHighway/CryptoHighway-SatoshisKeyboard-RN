@@ -31,8 +31,9 @@ const ItemList: React.FC<
 
   return (
     <FlatList
-      style={style}
+      style={{ flex: 1 }}
       data={items}
+      keyExtractor={item => item.id}
       renderItem={renderItem}
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
@@ -47,5 +48,6 @@ export default ItemList;
 const styles = StyleSheet.create({
   contentContainer: {
     gap: verticalScale(8),
+    paddingBottom: verticalScale(16),
   },
 });

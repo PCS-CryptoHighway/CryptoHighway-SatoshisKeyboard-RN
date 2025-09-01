@@ -20,18 +20,19 @@ const Merchant = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-        {t('merchant.title')}
-      </Text>
-      <Search search={search} onSearch={setSearch} showFilter showSort />
-      <Filter
-        filter={filter}
-        onFilter={setFilter}
-        style={{
-          marginTop: verticalScale(8),
-          marginBottom: verticalScale(16),
-        }}
-      />
+      <View style={{ marginBottom: 16 }}>
+        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          {t('merchant.title')}
+        </Text>
+        <Search search={search} onSearch={setSearch} showFilter showSort />
+        <Filter
+          filter={filter}
+          onFilter={setFilter}
+          style={{
+            marginTop: verticalScale(8),
+          }}
+        />
+      </View>
       <ItemList items={MOCK_ITEMS} />
     </View>
   );
@@ -41,10 +42,10 @@ export default Merchant;
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     marginTop: verticalScale(35),
     paddingHorizontal: horizontalScale(16),
     width: '100%',
-    alignItems: 'stretch',
   },
   title: {
     ...TYPOGRAPHY.body,

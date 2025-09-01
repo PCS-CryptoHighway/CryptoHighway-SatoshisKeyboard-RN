@@ -68,6 +68,8 @@ const Search: React.FC<SearchProps> = ({
           placeholderTextColor={theme.colors.text.muted}
           style={[styles.input, { color: theme.colors.onSurface }, inputStyle]}
           returnKeyType="search"
+          numberOfLines={1}
+          allowFontScaling={false}
         />
 
         {showFilter && (
@@ -112,25 +114,20 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    height: verticalScale(30), // sabit yükseklik
     borderRadius: moderateScale(6),
     paddingHorizontal: horizontalScale(10),
+    paddingVertical: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
   },
   input: {
-    ...TYPOGRAPHY.bodySmall,
+    ...TYPOGRAPHY.bodySmall, // fontSize:14 ise güzel
     flex: 1,
     marginLeft: horizontalScale(8),
+    height: verticalScale(25), // ✅ container ile aynı yükseklik
+    paddingTop: 0, // ✅ dikey padding 0
+    paddingBottom: 0,
   },
-  iconRight: {
-    marginLeft: horizontalScale(8),
-  },
-  sortBtn: {
-    marginLeft: horizontalScale(16),
-    borderRadius: moderateScale(8),
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-  },
+  iconRight: { marginLeft: horizontalScale(8) },
 });

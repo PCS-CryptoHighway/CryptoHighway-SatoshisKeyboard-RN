@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     gap: horizontalScale(4),
   },
   filterContainer: {
-    minHeight: verticalScale(24),
+    height: verticalScale(24),
     width: horizontalScale(95),
     borderRadius: moderateScale(4),
   },
