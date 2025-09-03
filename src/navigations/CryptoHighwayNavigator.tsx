@@ -1,6 +1,6 @@
 import { CryptoHighwayTabParamList } from './types';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import GameScreen from '../screens/GameScreen';
+import GameScreen from '../screens/PVPArenaScreen';
 import SilkroadScreen from '../screens/SilkroadScreen';
 import MarketScreen from '../screens/MarketScreen';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';

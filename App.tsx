@@ -24,13 +24,12 @@ function App() {
     initializeI18Next().then(() => setReady(true));
   }, []);
 
-  const appReady = isReady && !loading;
-
-  if (!appReady || !splashFinished) return <SplashScreen />;
+  const showSplash = !(isReady && !loading) || !splashFinished;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AppNavigator />
+      {showSplash && <SplashScreen /* absoluteFillObject ile tam ekran */ />}
     </GestureHandlerRootView>
   );
 }
