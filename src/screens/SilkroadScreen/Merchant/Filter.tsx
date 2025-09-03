@@ -30,8 +30,9 @@ const Filter: React.FC<FilterProps> = ({ filter, onFilter, style }) => {
       showsHorizontalScrollIndicator={false}
       overScrollMode="never"
     >
-      {filterList.map(value => (
+      {filterList.map((value, index) => (
         <FilterCard
+          key={index}
           filter={value}
           focused={value === filter}
           onFilter={onFilter}

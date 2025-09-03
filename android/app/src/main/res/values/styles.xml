@@ -1,8 +1,23 @@
 <resources>
     <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Tamamen siyah arka plan -->
+        <item name="android:windowBackground">@color/black</item>
+        <!-- Kendi var olan ayarların -->
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
         <item name="android:forceDarkAllowed">false</item>
+        <!-- İsteğe bağlı: status bar -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="AppTheme.Launch" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Android 12+ sistem splash (arka plan SIMSİYAH) -->
+        <item name="android:windowSplashScreenBackground">@color/black</item>
+        <!-- AnimatedIcon zorunlu alan; şeffaf 1dp bir vector ya da küçük bir logo verebilirsin -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_empty</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/black</item>
+
+        <!-- Android 11 ve öncesi için de siyah arka plan -->
+        <item name="android:windowBackground">@color/black</item>
     </style>
 </resources>

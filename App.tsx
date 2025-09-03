@@ -1,9 +1,10 @@
 import React from 'react';
 import AppNavigator from './src/navigations/AppNavigator';
 import { initializeI18Next } from './src/localization/i18n';
-import { ActivityIndicator } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAuth } from './src/hook/useAuth';
+import SplashScreen from './src/screens/SplashScreen';
+import { useAppStore } from './src/store/appStore';
 
 if (!__DEV__) {
   console.log = () => {};
@@ -14,14 +15,18 @@ if (!__DEV__) {
 }
 
 function App() {
-  const [ready, setReady] = React.useState(false);
+  const isReady = useAppStore(state => state.isReady);
+  const setReady = useAppStore(state => state.setReady);
+  const splashFinished = useAppStore(state => state.splashFinished);
   const { loading } = useAuth();
 
   React.useEffect(() => {
     initializeI18Next().then(() => setReady(true));
   }, []);
 
-  if (!ready || loading) return <ActivityIndicator />;
+  const appReady = isReady && !loading;
+
+  if (!appReady || !splashFinished) return <SplashScreen />;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
