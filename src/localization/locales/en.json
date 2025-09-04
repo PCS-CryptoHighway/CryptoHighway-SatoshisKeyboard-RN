@@ -22,6 +22,8 @@
   "signin": {
     "signin": "Sign In",
     "email": "Email",
+    "rememberMe": "Remember Me",
+    "forgotPassword": "Forgot password?",
     "password": "Password",
     "footer": {
       "prefix": "Don't have an acoount ? ",

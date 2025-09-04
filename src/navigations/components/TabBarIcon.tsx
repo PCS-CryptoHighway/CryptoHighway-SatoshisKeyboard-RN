@@ -3,6 +3,7 @@ import Silkroad from '../../assets/icons/silkroad.svg';
 import Market from '../../assets/icons/market.svg';
 import Signal from '../../assets/icons/signal.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
+import X from '../../assets/icons/cancel.svg';
 import { View } from 'react-native';
 import { COLORS } from '../../theme/colors';
 import { verticalScale } from '../../utils/metrics';
@@ -12,7 +13,7 @@ type TabBarIconProps = {
   focused: boolean;
   size: number;
   color: string;
-  icon: 'game' | 'silkroad' | 'market' | 'signal' | 'cryptohighway';
+  icon: 'game' | 'silkroad' | 'market' | 'signal' | 'cryptohighway' | 'cancel';
 };
 
 const TabBarIcon: React.FC<TabBarIconProps> = ({
@@ -22,6 +23,21 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
   size,
 }) => {
   switch (icon) {
+    case 'cancel':
+      return (
+        <View
+          style={{
+            backgroundColor: COLORS.white,
+            height: verticalScale(56),
+            width: verticalScale(56),
+            borderRadius: verticalScale(56 / 2),
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <X width={verticalScale(12)} height={verticalScale(12)} />
+        </View>
+      );
     case 'game':
       return <Game fill={color} width={size} height={size} />;
     case 'silkroad':
@@ -34,11 +50,15 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
             borderRadius: verticalScale(56 / 2),
             justifyContent: 'center',
             alignItems: 'center',
-            marginTop: -verticalScale(30),
+            marginTop: -verticalScale(14 + 24),
             paddingTop: 4,
           }}
         >
-          <Silkroad width={verticalScale(24)} height={verticalScale(24)} />
+          <Silkroad
+            width={verticalScale(24)}
+            height={verticalScale(24)}
+            fill={COLORS.black}
+          />
         </View>
       );
     case 'market':
@@ -55,10 +75,14 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
             borderRadius: verticalScale(56 / 2),
             justifyContent: 'center',
             alignItems: 'center',
-            marginTop: -verticalScale(30),
+            marginTop: -verticalScale(26 + 15),
           }}
         >
-          <CryptoHighway width={verticalScale(32)} height={verticalScale(32)} />
+          <CryptoHighway
+            width={verticalScale(32)}
+            height={verticalScale(32)}
+            stroke={COLORS.black}
+          />
         </View>
       );
     default:

@@ -30,30 +30,22 @@ const SignInScreen = () => {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-        <ScrollView
-          contentContainerStyle={{ flexGrow: 1 }}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
-        >
-          <AppContainer paddingHorizontal={horizontalScale(16)}>
-            <MainHeader />
-            <View style={styles.container}>
-              <Text
-                style={[styles.title, { color: theme.colors.onBackground }]}
-              >
-                {t('signin')}
-              </Text>
-              <LoginForm />
-              <OrSeperator />
-              <SocialSection />
-            </View>
-            <AuthFooter
-              label={t('footer.prefix')}
-              link={t('footer.link')}
-              onPress={() => {}}
-            />
-          </AppContainer>
-        </ScrollView>
+        <AppContainer paddingHorizontal={horizontalScale(16)}>
+          <MainHeader />
+          <View style={styles.container}>
+            <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+              {t('signin')}
+            </Text>
+            <LoginForm />
+            <OrSeperator />
+            <SocialSection />
+          </View>
+          <AuthFooter
+            label={t('footer.prefix')}
+            link={t('footer.link')}
+            onPress={() => {}}
+          />
+        </AppContainer>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );

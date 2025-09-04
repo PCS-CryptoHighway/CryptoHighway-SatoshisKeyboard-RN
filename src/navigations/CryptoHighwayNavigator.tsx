@@ -10,6 +10,7 @@ import TabBarIcon from './components/TabBarIcon';
 import TabBarLabel from './components/TabBarLabel';
 import TabBarHeader from './components/TabBarHeader';
 import CenterTabButton from './components/CenterTabButton';
+import { Platform } from 'react-native';
 
 const Tab = createBottomTabNavigator<CryptoHighwayTabParamList>();
 
@@ -23,9 +24,12 @@ const CryptoHighwayNavigator = () => {
       screenOptions={{
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
-          height: verticalScale(70),
+          height: verticalScale(70) + verticalScale(15),
           borderTopWidth: 0,
-          paddingBottom: insets.bottom,
+          paddingBottom: Platform.select({
+            android: verticalScale(15),
+            ios: insets.bottom,
+          }),
         },
         header: props => <TabBarHeader {...props} />,
         tabBarLabel: props => <TabBarLabel {...props} />,

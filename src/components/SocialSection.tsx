@@ -33,7 +33,6 @@ export default React.memo(SocialSection);
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     gap: horizontalScale(27),
   },
 });

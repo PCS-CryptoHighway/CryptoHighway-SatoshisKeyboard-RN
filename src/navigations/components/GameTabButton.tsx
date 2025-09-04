@@ -6,7 +6,11 @@ import { Fragment, useMemo, useState } from 'react';
 import React from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import List from '../../components/List';
-import { moderateScale } from '../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
 import { IMAGES } from '../../constants/images';
 
 type TabNav = NativeStackNavigationProp<SilkroadTabParamList>;
@@ -107,7 +111,7 @@ const styles = StyleSheet.create({
   },
   menuContainer: {
     position: 'absolute',
-    left: moderateScale(8),
-    bottom: moderateScale(78),
+    left: horizontalScale(8),
+    bottom: verticalScale(78 + 15),
   },
 });

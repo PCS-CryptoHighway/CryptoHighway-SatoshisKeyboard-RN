@@ -6,7 +6,7 @@ export type ApiError = {
   status?: number;
   message: string;
   details?: unknown;
-  url?: string;
+  code?: string;
 };
 
 export type ApiClientOptions = {
@@ -37,7 +37,7 @@ export class ApiClient {
     method: HttpMethod,
     body?: unknown,
     options?: { headers?: Record<string, string> },
-  ): Promise<T> {
+  ): Promise<{ data?: T; error?: ApiError }> {
     const url = path.startsWith('http') ? path : `${this.baseURL}${path}`;
     const token = this.getToken ? await this.getToken() : undefined;
 
@@ -50,10 +50,7 @@ export class ApiClient {
       ...(options?.headers ?? {}),
     };
 
-    // FormData gönderirken Content-Type'ı fetch belirlesin
-    if (isFormData) {
-      delete headers['Content-Type'];
-    }
+    if (isFormData) delete headers['Content-Type'];
 
     const init: RequestInit = {
       method,
@@ -69,31 +66,31 @@ export class ApiClient {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
-    let res: Response;
     try {
-      res = await fetch(url, { ...init, signal: controller.signal });
-    } catch (e: any) {
-      const err: ApiError = { message: e?.message ?? 'Network error', url };
-      throw err;
-    } finally {
+      const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
-    }
 
-    // Text'i önce al, mümkünse JSON'a çevir
-    const text = await res.text();
-    const data = text ? safeJsonParse(text) : null;
+      const text = await res.text();
+      const data = text ? safeJsonParse(text) : null;
 
-    if (!res.ok) {
-      const err: ApiError = {
-        status: res.status,
-        message: (data && (data.message || data.error)) || `HTTP ${res.status}`,
-        details: data,
-        url,
+      if (!res.ok) {
+        return {
+          error: {
+            status: res.status,
+            message:
+              (data && (data.message || data.error)) || `HTTP ${res.status}`,
+            details: data,
+          },
+        };
+      }
+
+      return { data: data as T };
+    } catch (e: any) {
+      clearTimeout(timer);
+      return {
+        error: { message: e?.message ?? 'Network error' },
       };
-      throw err;
     }
-
-    return data as T;
   }
 
   get<T>(path: string, opts?: { headers?: Record<string, string> }) {

@@ -1,7 +1,11 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { TYPOGRAPHY } from '../theme/typography';
-import { moderateScale, verticalScale } from '../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../utils/metrics';
 import { IMAGES } from '../constants/images';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +36,7 @@ const styles = StyleSheet.create({
   logo: {
     width: moderateScale(24),
     height: moderateScale(24),
-    marginRight: 1,
+    marginRight: horizontalScale(4),
   },
   text: {
     ...TYPOGRAPHY.subtitle,

@@ -1,21 +1,17 @@
-// TODO: project-template taşınacak
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleProp, StyleSheet, Text, TextStyle } from 'react-native';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../utils/metrics';
+import { horizontalScale, moderateScale } from '../utils/metrics';
 
 type FormErrorProps = {
   error: string;
+  style?: StyleProp<TextStyle>;
 };
 
-export const FormError: React.FC<FormErrorProps> = ({ error }) => {
+export const FormError: React.FC<FormErrorProps> = ({ error, style }) => {
   const { theme } = useTheme();
   return (
-    <Text style={[styles.inputErrorText, { color: theme.colors.error }]}>
+    <Text style={[styles.inputErrorText, { color: theme.colors.error }, style]}>
       {error}
     </Text>
   );
@@ -25,7 +21,6 @@ const styles = StyleSheet.create({
   inputErrorText: {
     fontSize: moderateScale(12),
     marginLeft: horizontalScale(4),
-    marginTop: -verticalScale(10),
     textAlign: 'left',
     alignSelf: 'flex-start',
   },

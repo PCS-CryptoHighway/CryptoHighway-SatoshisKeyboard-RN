@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     borderWidth: 1,
     height: verticalScale(60),
-    paddingLeft: horizontalScale(12),
+    paddingHorizontal: horizontalScale(12),
   },
   input: {
     ...TYPOGRAPHY.body,

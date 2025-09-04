@@ -1,17 +1,28 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import * as yup from 'yup';
 import Button from '../../components/Button';
-import { moderateScale, verticalScale } from '../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { Input } from '../../components/Input';
 import { useTranslation } from 'react-i18next';
 import Email from '../../assets/icons/email.svg';
 import Password from '../../assets/icons/password.svg';
+import Eye from '../../assets/icons/password-eye-open.svg';
+import EyeClose from '../../assets/icons/password-eye-close.svg';
 import { signInWithPassword } from '../../services/auth/authService';
 import { useAuthStore } from '../../store/authStore';
+import CheckBox from '@react-native-community/checkbox';
+import { TYPOGRAPHY } from '../../theme/typography';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Spacer from '../../components/Spacer';
+import { FormError } from '../../components/FromError';
 
 const schema = yup.object().shape({
   email: yup
@@ -29,6 +40,8 @@ type FormData = {
 export const LoginForm = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const setUser = useAuthStore(state => state.setUser);
+  const [secureText, setSecureText] = useState<boolean>(true);
+  const [rememberMe, setRememberMe] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
   const { theme } = useTheme();
   const {
@@ -85,6 +98,7 @@ export const LoginForm = () => {
           />
         )}
       />
+      <Spacer height={verticalScale(16)} />
       <Controller
         control={control}
         name="password"
@@ -102,14 +116,88 @@ export const LoginForm = () => {
                 height={moderateScale(24)}
               />
             }
+            rightIcon={
+              <Pressable onPress={() => setSecureText(!secureText)}>
+                {secureText ? (
+                  <Eye
+                    fill={theme.colors.text.muted}
+                    width={moderateScale(24)}
+                    height={moderateScale(24)}
+                  />
+                ) : (
+                  <EyeClose
+                    fill={theme.colors.text.muted}
+                    width={moderateScale(24)}
+                    height={moderateScale(24)}
+                  />
+                )}
+              </Pressable>
+            }
             placeHolder={t('password')}
-            secureTextEntry
+            secureTextEntry={secureText}
             error={
               errors.password?.message ? t(errors.password?.message) : undefined
             }
           />
         )}
       />
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <CheckBox
+            value={rememberMe}
+            onValueChange={setRememberMe}
+            tintColors={{
+              false: theme.colors.onBackground,
+              true: theme.colors.primary,
+            }}
+            style={{
+              transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }],
+              width: horizontalScale(27),
+            }}
+          />
+          <Text
+            style={[
+              styles.rememberMeText,
+              { color: theme.colors.onBackground },
+            ]}
+            onPress={() => setRememberMe(!rememberMe)}
+          >
+            {t('rememberMe')}
+          </Text>
+        </View>
+
+        <Pressable
+          onPress={() => {
+            /* TODO: forgot password flow */
+          }}
+        >
+          <Text
+            style={[
+              styles.forgotPassword,
+              { color: theme.colors.onBackground },
+            ]}
+          >
+            {t('forgotPassword')}
+          </Text>
+        </Pressable>
+      </View>
+      <Spacer height={verticalScale(16)} />
+      {errors.root?.message && (
+        <FormError
+          style={{
+            textAlign: 'center',
+            width: '100%',
+            marginBottom: verticalScale(4),
+          }}
+          error={errors.root.message}
+        />
+      )}
       <Button
         label={t('signin')}
         onPress={handleSubmit(onSubmit)}
@@ -124,6 +212,12 @@ const styles = StyleSheet.create({
   formContainer: {
     width: '100%',
     marginTop: verticalScale(8),
-    gap: verticalScale(16),
+  },
+  rememberMeText: {
+    ...TYPOGRAPHY.caption,
+  },
+  forgotPassword: {
+    ...TYPOGRAPHY.caption,
+    textDecorationLine: 'underline',
   },
 });
