@@ -32,10 +32,11 @@ export type AuthParamList = {
   Onboarding: undefined;
   Welcome: { transition?: 'slide_from_right' | 'slide_from_left' } | undefined;
   SignIn: { transition?: 'slide_from_right' } | undefined;
-  SignUp: undefined;
-  VerifyOtp: undefined;
-  ForgotPassword: undefined;
-  ResetPassword: undefined;
-  Avatar: undefined;
-  Storyboard: undefined;
+  SignUp: { transition?: 'slide_from_right' } | undefined;
+  VerifyOtp: { transition?: 'slide_from_right' } | undefined;
+  ForgotPassword: { transition?: 'slide_from_right' } | undefined;
+  ResetPassword: { transition?: 'slide_from_right' } | undefined;
+  Avatar: { transition?: 'slide_from_right' } | undefined;
+  Storyboard: { transition?: 'slide_from_right' } | undefined;
+  CreatePassword: { transition?: 'slide_from_right' } | undefined;
 };

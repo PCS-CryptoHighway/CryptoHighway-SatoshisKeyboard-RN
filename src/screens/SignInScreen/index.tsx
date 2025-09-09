@@ -18,8 +18,12 @@ import { LoginForm } from './LoginForm';
 import AuthFooter from '../../components/AuthFooter';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import OrSeperator from '../../components/OrSeperator';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthParamList } from '../../navigations/types';
 
-const SignInScreen = () => {
+type SignInScreenNavProps = NativeStackScreenProps<AuthParamList, 'SignIn'>;
+
+const SignInScreen: React.FC<SignInScreenNavProps> = ({ navigation }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const { theme } = useTheme();
   console.log('Deneme');
@@ -43,7 +47,9 @@ const SignInScreen = () => {
           <AuthFooter
             label={t('footer.prefix')}
             link={t('footer.link')}
-            onPress={() => {}}
+            onPress={() => {
+              navigation.replace('SignUp', { transition: 'slide_from_right' });
+            }}
           />
         </AppContainer>
       </TouchableWithoutFeedback>

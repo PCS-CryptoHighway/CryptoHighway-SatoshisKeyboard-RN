@@ -35,7 +35,9 @@ const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
           />
           <Button
             label={t('button.signup')}
-            onPress={() => {}}
+            onPress={() => {
+              navigation.navigate('SignUp', { transition: 'slide_from_right' });
+            }}
             color={[theme.colors.surface, theme.colors.onSurface]}
           />
         </View>

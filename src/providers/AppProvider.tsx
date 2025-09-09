@@ -1,5 +1,6 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import ThemeProvider from './ThemeProvider/ThemeProvider';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 type AppProviderProps = {
   children: React.ReactNode;
@@ -8,7 +9,9 @@ type AppProviderProps = {
 export default function AppProvider({ children }: AppProviderProps) {
   return (
     <SafeAreaProvider>
-      <ThemeProvider>{children}</ThemeProvider>
+      <BottomSheetModalProvider>
+        <ThemeProvider>{children}</ThemeProvider>
+      </BottomSheetModalProvider>
     </SafeAreaProvider>
   );
 }

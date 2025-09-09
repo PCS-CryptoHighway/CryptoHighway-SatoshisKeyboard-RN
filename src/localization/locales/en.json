@@ -19,9 +19,24 @@
     },
     "footer": "By using {{appName}}, you agree to the <0>Terms</0> and <1>Privacy Policy</1>."
   },
+  "signup": {
+    "signup": "Create a new account",
+    "email": "Email or phone",
+    "name": "Name",
+    "footer": {
+      "prefix": "Already have an acoount ? ",
+      "link": "Sign In"
+    },
+    "validation": {
+      "email": "Email is invalid",
+      "required_email": "Email is required",
+      "name": "Name is required"
+    },
+    "button": "Create your account"
+  },
   "signin": {
     "signin": "Sign In",
-    "email": "Email",
+    "email": "Email or phone",
     "rememberMe": "Remember Me",
     "forgotPassword": "Forgot password?",
     "password": "Password",
@@ -31,6 +46,7 @@
     },
     "validation": {
       "email": "Email is invalid",
+      "phone": "Phone is invalid",
       "required_email": "Email is required",
       "required_password": "Password is required"
     },
@@ -51,6 +67,30 @@
         "unknown": "An unexpected error occurred."
       }
     }
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "subtitle": "Don’t worry! It happens. Please enter the email associated with your account.",
+    "label": "Email or phone",
+    "button": "Send Code",
+    "footer": {
+      "prefix": "Remember password? ",
+      "link": "Sign In"
+    },
+    "validation": {
+      "email": "Email is invalid",
+      "required_email": "Email is required",
+      "phone": "Phone is invalid"
+    },
+    "sheet": {
+      "title": "Check your email",
+      "subtitle": "We’ve sent a password reset link to"
+    }
+  },
+  "createpassword": {
+    "title": "Create password",
+    "password": "Password",
+    "confirmPassword": "Confi"
   },
   "caravan": {
     "title": "Caravan",

@@ -20,9 +20,11 @@ import { signInWithPassword } from '../../services/auth/authService';
 import { useAuthStore } from '../../store/authStore';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPOGRAPHY } from '../../theme/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Spacer from '../../components/Spacer';
 import { FormError } from '../../components/FromError';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AuthParamList } from '../../navigations/types';
 
 const schema = yup.object().shape({
   email: yup
@@ -38,6 +40,9 @@ type FormData = {
 };
 
 export const LoginForm = () => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<AuthParamList, 'SignIn'>>();
+
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const setUser = useAuthStore(state => state.setUser);
   const [secureText, setSecureText] = useState<boolean>(true);
@@ -174,7 +179,9 @@ export const LoginForm = () => {
 
         <Pressable
           onPress={() => {
-            /* TODO: forgot password flow */
+            navigation.navigate('ForgotPassword', {
+              transition: 'slide_from_right',
+            });
           }}
         >
           <Text

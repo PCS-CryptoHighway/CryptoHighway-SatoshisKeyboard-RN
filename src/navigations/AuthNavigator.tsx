@@ -3,6 +3,8 @@ import OnboardingScreen from '../screens/OnboardingScreen';
 import { AuthParamList } from './types';
 import WelcomeScreen from '../screens/WelcomeScreen';
 import SignInScreen from '../screens/SignInScreen';
+import SignUpScreen from '../screens/SignUpScreen';
+import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 
 const AuthStack = createNativeStackNavigator<AuthParamList>();
 
@@ -23,6 +25,20 @@ export default function AuthNavigator() {
       <AuthStack.Screen
         name="SignIn"
         component={SignInScreen}
+        options={({ route }) => ({
+          animation: route.params?.transition ?? 'default',
+        })}
+      />
+      <AuthStack.Screen
+        name="SignUp"
+        component={SignUpScreen}
+        options={({ route }) => ({
+          animation: route.params?.transition ?? 'default',
+        })}
+      />
+      <AuthStack.Screen
+        name="ForgotPassword"
+        component={ForgotPasswordScreen}
         options={({ route }) => ({
           animation: route.params?.transition ?? 'default',
         })}

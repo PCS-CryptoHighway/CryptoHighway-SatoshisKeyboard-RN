@@ -1,5 +1,4 @@
 // src/core/apiClient.ts
-
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export type ApiError = {
@@ -70,8 +69,8 @@ export class ApiClient {
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
 
-      const text = await res.text();
-      const data = text ? safeJsonParse(text) : null;
+      const data = await res.json();
+      console.log(data);
 
       if (!res.ok) {
         return {
