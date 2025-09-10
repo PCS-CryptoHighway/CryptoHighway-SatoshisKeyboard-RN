@@ -1,0 +1,207 @@
+import { View, Text } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthParamList } from '../../navigations/types';
+import AppContainer from '../../components/AppContainer';
+import BackHeader from '../../components/BackHeader';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+import styles from './styles';
+import Spacer from '../../components/Spacer';
+import Button from '../../components/Button';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useTranslation } from 'react-i18next';
+import { OtpInput } from 'react-native-otp-entry';
+import { COLORS } from '../../theme/colors';
+import { FormError } from '../../components/FromError';
+import { formatMMSS } from '../../utils/time';
+
+type VerifyOtpScreenProps = NativeStackScreenProps<AuthParamList, 'VerifyOtp'>;
+
+const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
+  navigation,
+  route,
+}) => {
+  const { identifier } = route.params;
+  const { theme } = useTheme();
+  const { t } = useTranslation(undefined, { keyPrefix: 'verifyOtp' });
+
+  const [error, setError] = useState<string>();
+  const [success, setSuccess] = useState<boolean>(false);
+  const [remaining, setRemaining] = useState<number>(0);
+  const [resending, setResending] = useState<boolean>(false);
+
+  // RN için doğru interval tipi: NodeJS.Timer yerine ReturnType<typeof setInterval>
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const clearTimer = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  };
+
+  const startTimer = () => {
+    clearTimer();
+    setResending(true);
+    setRemaining(60);
+    intervalRef.current = setInterval(() => {
+      setRemaining(prev => {
+        if (prev <= 1) {
+          clearTimer();
+          setResending(false); // süre bitince tekrar Resend aktif
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  useEffect(() => {
+    // unmount temizliği
+    return () => clearTimer();
+  }, []);
+
+  const handleResend = async () => {
+    try {
+      setError(undefined);
+      // TODO: burada resend API'nı çağır (identifier, type, channel vs.)
+      // await sendVerificationCode({ identifier, type, channel });
+      startTimer();
+    } catch (e: any) {
+      setError(e?.message || 'Something went wrong');
+      setResending(false);
+      clearTimer();
+    }
+  };
+
+  const handleContinue = () => {
+    navigation.navigate('ResetPassword', {
+      transition: 'slide_from_right',
+      identifier,
+    });
+  };
+  return (
+    <AppContainer paddingHorizontal={horizontalScale(24)}>
+      <BackHeader onPress={navigation.goBack} />
+      <View style={styles.container}>
+        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          {t('title')}
+        </Text>
+
+        <Spacer height={verticalScale(22)} />
+        <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
+          {t('subtitle')}{' '}
+          <Text
+            style={[
+              styles.subtitle,
+              {
+                color: theme.colors.onBackground,
+                fontFamily: 'DMSans-SemiBold',
+              },
+            ]}
+          >
+            {identifier}
+          </Text>
+        </Text>
+
+        <Spacer height={verticalScale(40)} />
+        <OtpInput
+          numberOfDigits={4}
+          autoFocus
+          type="numeric"
+          theme={{
+            pinCodeContainerStyle: styles.pinCodeContainer,
+            pinCodeTextStyle: styles.pinCodeText,
+            filledPinCodeContainerStyle: {
+              borderWidth: moderateScale(1.5),
+              borderColor: error ? COLORS.error : COLORS.primary,
+            },
+          }}
+          onFilled={() => {
+            setSuccess(true);
+            setError(undefined);
+          }}
+          onTextChange={() => {
+            if (success) setSuccess(false);
+          }}
+        />
+
+        <Spacer height={verticalScale(26)} />
+        {Boolean(error) && (
+          <FormError
+            style={{
+              textAlign: 'center',
+              width: '100%',
+              fontSize: moderateScale(16),
+            }}
+            error={error!}
+          />
+        )}
+
+        <Spacer height={verticalScale(28)} />
+        <Button
+          label={t('button')}
+          onPress={handleContinue}
+          color={[theme.colors.surface, theme.colors.onSurface]}
+          style={[
+            {
+              opacity: success ? 1 : 0,
+              pointerEvents: success ? 'auto' : 'none',
+            },
+          ]}
+        />
+
+        <Spacer height={verticalScale(16)} />
+        {/* Resend satırı */}
+        <View
+          style={{
+            flexDirection: 'row',
+            gap: horizontalScale(8),
+            justifyContent: 'center', // yatayda ortala
+            alignItems: 'center', // dikey hizayı koru
+            width: '100%',
+          }}
+        >
+          <Text
+            style={[
+              styles.resendText,
+              { fontFamily: resending ? 'DMSans-SemiBold' : 'DMSans-Regular' },
+            ]}
+          >
+            {t(resending ? 'resendedText' : 'resendText')}
+          </Text>
+
+          {remaining > 0 ? (
+            <Text
+              style={[
+                styles.resendTime,
+                { fontFamily: 'DMSans-SemiBold', color: COLORS.primary },
+              ]}
+            >
+              {formatMMSS(remaining)}
+            </Text>
+          ) : (
+            <Text
+              style={[
+                styles.resendTime,
+                {
+                  fontFamily: 'DMSans-SemiBold',
+                  color: COLORS.primary,
+                },
+              ]}
+              onPress={handleResend} // gerçekten çağır
+            >
+              {t('resend')}
+            </Text>
+          )}
+        </View>
+      </View>
+    </AppContainer>
+  );
+};
+
+export default VerifyOtpScreen;

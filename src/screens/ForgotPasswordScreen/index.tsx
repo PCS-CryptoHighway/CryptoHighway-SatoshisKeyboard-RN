@@ -28,21 +28,44 @@ import styles from './styles';
 import BackHeader from '../../components/BackHeader';
 import ForgotPasswordBottomSheet from './ForgotPasswordBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { getChannel, isEmailFormatValid } from '../../utils/validation';
 
 type ForgotPasswordProps = NativeStackScreenProps<
   AuthParamList,
   'ForgotPassword'
 >;
 
-const schema = yup.object().shape({
-  email: yup
+const schema = yup.object({
+  identifier: yup
     .string()
-    .email('validation.email')
-    .required('validation.required_email'),
+    .trim()
+    .required('validation.required_identifier')
+    .test('email-or-phone', 'validation.invalid_identifier', function (value) {
+      if (!value) return false;
+      const channel = getChannel(value);
+
+      if (channel === 'phone') {
+        return true;
+      }
+
+      if (channel === 'email') {
+        try {
+          yup
+            .string()
+            .email('validation.email')
+            .validateSync(value, { abortEarly: true });
+          return isEmailFormatValid(value);
+        } catch {
+          return false;
+        }
+      }
+
+      return false;
+    }),
 });
 
 type FormData = {
-  email: string;
+  identifier: string;
 };
 
 const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
@@ -62,16 +85,30 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
   });
 
   const sheetRef = useRef<BottomSheetModal>(null);
-  const [submittedEmail, setSubmittedEmail] = useState('');
+  const [submittedIdentifier, setSubmittedIdentifier] = useState('');
 
   const onSubmit = (data: FormData) => {
     console.log('Send Code Tıklanıyor');
-    setSubmittedEmail(data.email);
-    sheetRef.current?.present(); // aç
+    setSubmittedIdentifier(data.identifier);
+    sheetRef.current?.present();
+
+    setTimeout(() => {
+      sheetRef.current?.dismiss();
+      navigation.navigate('VerifyOtp', {
+        identifier: data.identifier,
+        type: 'reset-password',
+        channel: getChannel(data.identifier),
+        transition: 'slide_from_right',
+      });
+    }, 3000);
   };
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+    <TouchableWithoutFeedback
+      onPress={Keyboard.dismiss}
+      accessible={false}
+      style={{ flex: 1 }}
+    >
       <AppContainer paddingHorizontal={horizontalScale(24)}>
         <BackHeader onPress={navigation.goBack} />
         <View style={styles.container}>
@@ -85,7 +122,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
           <Spacer height={verticalScale(40)} />
           <Controller
             control={control}
-            name="email"
+            name="identifier"
             render={({ field: { onChange, value } }) => (
               <Input
                 value={value}
@@ -102,7 +139,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
                 }
                 placeHolder={t('label')}
                 error={
-                  errors.email?.message ? t(errors.email?.message) : undefined
+                  errors.identifier?.message
+                    ? t(errors.identifier?.message)
+                    : undefined
                 }
               />
             )}
@@ -123,9 +162,11 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
           }}
         />
         <ForgotPasswordBottomSheet
-          email={submittedEmail}
+          email={submittedIdentifier}
           ref={sheetRef}
-          onClose={() => sheetRef.current?.dismiss()}
+          onClose={() => {
+            sheetRef.current?.dismiss();
+          }}
         />
       </AppContainer>
     </TouchableWithoutFeedback>

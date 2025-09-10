@@ -29,6 +29,8 @@
     },
     "validation": {
       "email": "Email is invalid",
+      "phone": "Phone is invalid",
+      "required_phone": "Phone is required",
       "required_email": "Email is required",
       "name": "Name is required"
     },
@@ -98,5 +100,29 @@
   },
   "merchant": {
     "title": "Merchant"
+  },
+  "verifyOtp": {
+    "title": "Please check your email",
+    "subtitle": "We’ve sent a code to ",
+    "resend": "Resend",
+    "resendText": "Didn't get a code? ",
+    "resendedText": "Send code again",
+    "button": "Continue"
+  },
+  "resetpassword": {
+    "title": "Reset Password",
+    "subtitle": "Your new password must be different from previous used password.",
+    "button": "Reset Password",
+    "newpassword": "New Password",
+    "newpasswordconfirm": "Confirm New Password",
+    "info": "Use 8 or more characters with a mix of letters, numbers, and symbols.",
+    "bottomsheet": {
+      "title": "Password Changed",
+      "subtitle": "Your password has been changed succesfully"
+    },
+    "validation": {
+      "required_password": "Password is required",
+      "required_password_confirm": "Password mismatch"
+    }
   }
 }
