@@ -12,7 +12,7 @@ import AppContainer from '../../components/AppContainer';
 import MainHeader from '../../components/MainHeader';
 import { useTranslation } from 'react-i18next';
 import SocialSection from '../../components/SocialSection';
-import { horizontalScale } from '../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
 import { LoginForm } from './LoginForm';
 import AuthFooter from '../../components/AuthFooter';
@@ -20,6 +20,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import OrSeperator from '../../components/OrSeperator';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
+import Spacer from '../../components/Spacer';
 
 type SignInScreenNavProps = NativeStackScreenProps<AuthParamList, 'SignIn'>;
 
@@ -36,12 +37,16 @@ const SignInScreen: React.FC<SignInScreenNavProps> = ({ navigation }) => {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <AppContainer paddingHorizontal={horizontalScale(16)}>
           <MainHeader />
+          <Spacer height={verticalScale(50)} />
           <View style={styles.container}>
             <Text style={[styles.title, { color: theme.colors.onBackground }]}>
               {t('signin')}
             </Text>
+            <Spacer height={verticalScale(90)} />
             <LoginForm />
+            <Spacer height={verticalScale(40)} />
             <OrSeperator />
+            <Spacer height={verticalScale(40)} />
             <SocialSection />
           </View>
           <AuthFooter

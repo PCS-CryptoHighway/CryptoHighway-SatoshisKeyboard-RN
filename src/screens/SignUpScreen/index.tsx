@@ -9,7 +9,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { horizontalScale } from '../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import OrSeperator from '../../components/OrSeperator';
@@ -18,6 +18,7 @@ import { AuthParamList } from '../../navigations/types';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RegisterForm } from './RegisterForm';
 import MainHeader from '../../components/MainHeader';
+import Spacer from '../../components/Spacer';
 type SignUpScreenNavProps = NativeStackScreenProps<AuthParamList, 'SignUp'>;
 
 const SignUpScreen: React.FC<SignUpScreenNavProps> = ({ navigation }) => {
@@ -31,12 +32,19 @@ const SignUpScreen: React.FC<SignUpScreenNavProps> = ({ navigation }) => {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <AppContainer paddingHorizontal={horizontalScale(16)}>
           <MainHeader />
+          <Spacer height={verticalScale(50)} />
+
           <View style={styles.container}>
             <Text style={[styles.title, { color: theme.colors.onBackground }]}>
               {t('signup')}
             </Text>
+            <Spacer height={verticalScale(90)} />
+
             <RegisterForm />
+            <Spacer height={verticalScale(40)} />
+
             <OrSeperator />
+            <Spacer height={verticalScale(40)} />
             <SocialSection />
           </View>
           <AuthFooter

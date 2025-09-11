@@ -80,11 +80,11 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
   const handleContinue = () => {
     if (type === 'signup') {
-      navigation.navigate('CreatePassword', {
+      navigation.replace('CreatePassword', {
         transition: 'slide_from_right',
       });
     } else if (type === 'reset-password') {
-      navigation.navigate('ResetPassword', {
+      navigation.replace('ResetPassword', {
         transition: 'slide_from_right',
         identifier,
       });

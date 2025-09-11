@@ -45,7 +45,6 @@ export const CreatePasswordForm = () => {
     useNavigation<NativeStackNavigationProp<AuthParamList, 'CreatePassword'>>();
 
   const { t } = useTranslation(undefined, { keyPrefix: 'createpassword' });
-  const setUser = useAuthStore(state => state.setUser);
   const [secureText, setSecureText] = useState<boolean>(true);
   const [confirmSecureText, setConfirmSecureText] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
@@ -63,24 +62,8 @@ export const CreatePasswordForm = () => {
   const onSubmit = async (data: FormData) => {
     setLoading(true);
     clearErrors('root');
-    const { user, error } = await signInWithPassword(
-      data.password,
-      data.passwordConfirm,
-    );
-    if (error) {
-      setError('root', {
-        type: 'manual',
-        message: t(error.key),
-      });
-    } else if (user) {
-      setUser(user);
-    } else {
-      setError('root', {
-        type: 'manual',
-        message: t('error.unknown'),
-      });
-    }
     setLoading(false);
+    navigation.replace('Storyboard', { transition: 'slide_from_right' });
   };
 
   return (
