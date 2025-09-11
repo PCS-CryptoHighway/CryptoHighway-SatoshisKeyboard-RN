@@ -103,6 +103,7 @@ export const CreatePasswordForm = () => {
               </Pressable>
             }
             placeHolder={t('password')}
+            secureTextEntry={secureText}
             error={
               errors.password?.message ? t(errors.password?.message) : undefined
             }

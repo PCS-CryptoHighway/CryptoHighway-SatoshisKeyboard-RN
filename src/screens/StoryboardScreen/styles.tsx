@@ -1,5 +1,10 @@
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
-  container: {},
+  container: {
+    flex: 1,
+    alignItems: 'stretch',
+    alignSelf: 'stretch',
+    width: '100%',
+  },
 });

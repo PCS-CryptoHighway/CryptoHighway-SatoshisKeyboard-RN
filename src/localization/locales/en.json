@@ -128,5 +128,18 @@
       "required_password": "Password is required",
       "required_password_confirm": "Password mismatch"
     }
+  },
+  "storyboard": {
+    "username": {
+      "title": "username*",
+      "label": "CryptoHighway"
+    },
+    "avatarselect": {
+      "title": "choose an avatar*"
+    },
+    "storyscreen": {
+      "skip": "Skip"
+    },
+    "button": "Continue"
   }
 }

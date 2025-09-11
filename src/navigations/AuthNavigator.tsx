@@ -8,6 +8,7 @@ import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import VerifyOtpScreen from '../screens/VerifyOtpScreen';
 import ResetPasswordScreen from '../screens/ResetPasswordScreen';
 import CreatePasswordScreen from '../screens/CreatePasswordScreen';
+import StoryboardScreen from '../screens/StoryboardScreen';
 
 const AuthStack = createNativeStackNavigator<AuthParamList>();
 
@@ -63,6 +64,13 @@ export default function AuthNavigator() {
       <AuthStack.Screen
         name="CreatePassword"
         component={CreatePasswordScreen}
+        options={({ route }) => ({
+          animation: route.params?.transition ?? 'default',
+        })}
+      />
+      <AuthStack.Screen
+        name="Storyboard"
+        component={StoryboardScreen}
         options={({ route }) => ({
           animation: route.params?.transition ?? 'default',
         })}
