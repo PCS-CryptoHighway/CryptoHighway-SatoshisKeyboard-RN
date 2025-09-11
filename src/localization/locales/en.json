@@ -21,7 +21,7 @@
   },
   "signup": {
     "signup": "Create a new account",
-    "email": "Email or phone",
+    "identifier": "Email or phone",
     "name": "Name",
     "footer": {
       "prefix": "Already have an acoount ? ",
@@ -32,13 +32,14 @@
       "phone": "Phone is invalid",
       "required_phone": "Phone is required",
       "required_email": "Email is required",
+      "required_identifier": "Email or phone is required",
       "name": "Name is required"
     },
     "button": "Create your account"
   },
   "signin": {
     "signin": "Sign In",
-    "email": "Email or phone",
+    "identifier": "Email or phone",
     "rememberMe": "Remember Me",
     "forgotPassword": "Forgot password?",
     "password": "Password",
@@ -50,7 +51,8 @@
       "email": "Email is invalid",
       "phone": "Phone is invalid",
       "required_email": "Email is required",
-      "required_password": "Password is required"
+      "required_password": "Password is required",
+      "required_identifier": "Email or phone is required"
     },
     "errors": {
       "auth": {
@@ -92,7 +94,9 @@
   "createpassword": {
     "title": "Create password",
     "password": "Password",
-    "confirmPassword": "Confi"
+    "passwordConfirm": "Confirm Password",
+    "button": "Create password",
+    "info": " Use 8 or more characters with a mix of letters, numbers, and symbols."
   },
   "caravan": {
     "title": "Caravan",

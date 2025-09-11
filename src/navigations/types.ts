@@ -43,7 +43,6 @@ export type AuthParamList = {
   ResetPassword:
     | { transition?: 'slide_from_right'; identifier: string }
     | undefined;
-  Avatar: { transition?: 'slide_from_right' } | undefined;
   Storyboard: { transition?: 'slide_from_right' } | undefined;
   CreatePassword: { transition?: 'slide_from_right' } | undefined;
 };

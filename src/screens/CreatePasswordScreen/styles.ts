@@ -10,9 +10,7 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     width: '100%',
-    justifyContent: 'space-evenly',
     alignItems: 'center',
-    paddingVertical: verticalScale(60),
   },
   title: {
     ...TYPOGRAPHY.title,

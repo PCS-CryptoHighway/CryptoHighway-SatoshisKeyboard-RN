@@ -1,13 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import AppContainer from '../../components/AppContainer';
-import {
-  BackHandler,
-  Keyboard,
-  Text,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -17,7 +11,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { Input } from '../../components/Input';
 import Email from '../../assets/icons/email.svg';
 import * as yup from 'yup';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +23,7 @@ import BackHeader from '../../components/BackHeader';
 import ForgotPasswordBottomSheet from './ForgotPasswordBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
+import PhoneInput from '../../components/PhoneInput';
 
 type ForgotPasswordProps = NativeStackScreenProps<
   AuthParamList,
@@ -38,29 +33,42 @@ type ForgotPasswordProps = NativeStackScreenProps<
 const schema = yup.object({
   identifier: yup
     .string()
+    .defined()
     .trim()
-    .required('validation.required_identifier')
-    .test('email-or-phone', 'validation.invalid_identifier', function (value) {
-      if (!value) return false;
-      const channel = getChannel(value);
+    .test('identifier-required-or-valid', function (value) {
+      const v = (value ?? '').trim();
+      const channel = getChannel(v);
 
-      if (channel === 'phone') {
+      // Boşsa, kanala göre required mesajı
+      if (v.length === 0) {
+        return this.createError({
+          path: this.path,
+          message:
+            channel === 'phone'
+              ? 'validation.required_phone'
+              : 'validation.required_email',
+        });
+      }
+
+      // Heuristiğe göre phone ise geçer
+      if (channel === 'phone') return true;
+
+      // Email ise geçerli format bekle
+      if (channel === 'email') {
+        if (!isEmailFormatValid(v)) {
+          return this.createError({
+            path: this.path,
+            message: 'validation.email',
+          });
+        }
         return true;
       }
 
-      if (channel === 'email') {
-        try {
-          yup
-            .string()
-            .email('validation.email')
-            .validateSync(value, { abortEarly: true });
-          return isEmailFormatValid(value);
-        } catch {
-          return false;
-        }
-      }
-
-      return false;
+      // Ne email ne phone: genel invalid
+      return this.createError({
+        path: this.path,
+        message: 'validation.invalid_identifier',
+      });
     }),
 });
 
@@ -80,9 +88,14 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
     formState: { errors },
     setError,
     clearErrors,
+    watch,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
+    reValidateMode: 'onSubmit',
   });
+
+  const identifierVal = watch('identifier') ?? '';
+  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const [submittedIdentifier, setSubmittedIdentifier] = useState('');
@@ -128,14 +141,18 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
                 value={value}
                 onChange={t => {
                   onChange(t);
-                  clearErrors('root');
+                  clearErrors(['identifier']);
                 }}
                 leftIcon={
-                  <Email
-                    fill={theme.colors.text.muted}
-                    width={moderateScale(20)}
-                    height={moderateScale(20)}
-                  />
+                  channel === 'email'
+                    ? () => (
+                        <Email
+                          fill={theme.colors.text.muted}
+                          width={moderateScale(20)}
+                          height={moderateScale(20)}
+                        />
+                      )
+                    : focused => <PhoneInput focused={focused} />
                 }
                 placeHolder={t('label')}
                 error={

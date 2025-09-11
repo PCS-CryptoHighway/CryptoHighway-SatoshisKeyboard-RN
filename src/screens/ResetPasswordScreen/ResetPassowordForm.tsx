@@ -81,13 +81,13 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
+            leftIcon={() => (
               <Password
                 fill={theme.colors.text.muted}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
-            }
+            )}
             rightIcon={
               <Pressable onPress={() => setSecureText(!secureText)}>
                 {secureText ? (
@@ -124,13 +124,13 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
+            leftIcon={() => (
               <Password
                 fill={theme.colors.text.muted}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
-            }
+            )}
             rightIcon={
               <Pressable
                 onPress={() => setConfirmSecureText(!confirmSecureText)}

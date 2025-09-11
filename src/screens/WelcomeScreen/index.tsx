@@ -7,7 +7,7 @@ import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button';
-import { FooterAgreement } from './FooterAgreement';
+import { FooterAgreement } from '../../components/FooterAgreement';
 import SocialSection from '../../components/SocialSection';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';

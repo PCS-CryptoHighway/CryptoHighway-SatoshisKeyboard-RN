@@ -95,13 +95,13 @@ export const CreatePasswordForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
+            leftIcon={() => (
               <Password
                 fill={theme.colors.text.muted}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
-            }
+            )}
             rightIcon={
               <Pressable onPress={() => setSecureText(!secureText)}>
                 {secureText ? (
@@ -137,13 +137,13 @@ export const CreatePasswordForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
+            leftIcon={() => (
               <Password
                 fill={theme.colors.text.muted}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
-            }
+            )}
             rightIcon={
               <Pressable
                 onPress={() => setConfirmSecureText(!confirmSecureText)}
@@ -185,14 +185,18 @@ export const CreatePasswordForm = () => {
         />
       )}
       <Button
-        label={t('signin')}
+        label={t('button')}
         onPress={handleSubmit(onSubmit)}
         color={[theme.colors.surface, theme.colors.onSurface]}
         loading={loading}
       />
       <Spacer height={22} />
       <View style={{ flexDirection: 'row' }}>
-        <Info width={verticalScale(16)} height={verticalScale(16)} />
+        <Info
+          width={verticalScale(16)}
+          height={verticalScale(16)}
+          transform={[{ translateY: verticalScale(2) }]}
+        />
         <Text style={[styles.footer, { color: theme.colors.onBackground }]}>
           {t('info')}
         </Text>

@@ -13,7 +13,7 @@ type InputProps = {
   error?: string;
   placeHolder: string;
   value: string;
-  leftIcon?: React.ReactNode;
+  leftIcon?: (focused: boolean) => React.ReactNode;
   rightIcon?: React.ReactNode;
   onChange: (text: string) => void;
   secureTextEntry?: boolean;
@@ -43,9 +43,9 @@ export const Input: React.FC<InputProps> = ({
           error && { borderColor: theme.colors.error },
         ]}
       >
-        {leftIcon}
+        {leftIcon?.(isFocused)}
         <TextInput
-          style={[styles.input, { color: theme.colors.onBackground }]}
+          style={[styles.input, { color: theme.colors.text.muted }]}
           placeholder={placeHolder}
           placeholderTextColor={theme.colors.text.muted}
           value={value}

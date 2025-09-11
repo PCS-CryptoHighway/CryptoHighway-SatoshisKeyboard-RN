@@ -6,12 +6,15 @@ export const looksLikePhone = (raw: string) => {
 
 export const looksLikeEmail = (raw: string) => /[A-Za-z]/.test(raw);
 
-export const getChannel = (v: string): 'phone' | 'email' | 'unknown' => {
-  if (looksLikeEmail(v)) return 'email';
-  if (looksLikePhone(v)) return 'phone';
-  return 'unknown';
+// utils/validation.ts
+export const getChannel = (raw: string): 'phone' | 'email' => {
+  const compact = (raw ?? '').replace(/\s/g, '');
+  // En az 3 karakter VE tamami rakamsa => phone
+  if (compact.length >= 3 && /^\d+$/.test(compact)) return 'phone';
+  // Diğer tüm durumlar => email (default)
+  return 'email';
 };
 
-// basit e-posta kontrolü (yup.email ile de yapacağız, bu sadece hızlı ön filtre değil)
+// Basit e-posta format kontrolü (submit anında kullanıyoruz)
 export const isEmailFormatValid = (v: string) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v ?? '').trim());

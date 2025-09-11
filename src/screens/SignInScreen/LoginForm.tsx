@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import * as yup from 'yup';
@@ -25,17 +25,54 @@ import { FormError } from '../../components/FromError';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
+import { getChannel, isEmailFormatValid } from '../../utils/validation';
+import PhoneInput from '../../components/PhoneInput';
 
 const schema = yup.object().shape({
-  email: yup
+  identifier: yup
     .string()
-    .email('validation.email')
-    .required('validation.required_email'),
+    .defined()
+    .trim()
+    .test('identifier-required-or-valid', function (value) {
+      const v = (value ?? '').trim();
+      const channel = getChannel(v);
+
+      // Boşsa, kanala göre required mesajı
+      if (v.length === 0) {
+        return this.createError({
+          path: this.path,
+          message:
+            channel === 'phone'
+              ? 'validation.required_phone'
+              : 'validation.required_email',
+        });
+      }
+
+      // Heuristiğe göre phone ise geçer
+      if (channel === 'phone') return true;
+
+      // Email ise geçerli format bekle
+      if (channel === 'email') {
+        if (!isEmailFormatValid(v)) {
+          return this.createError({
+            path: this.path,
+            message: 'validation.email',
+          });
+        }
+        return true;
+      }
+
+      // Ne email ne phone: genel invalid
+      return this.createError({
+        path: this.path,
+        message: 'validation.invalid_identifier',
+      });
+    }),
   password: yup.string().required('validation.required_password'),
 });
 
 type FormData = {
-  email: string;
+  identifier: string;
   password: string;
 };
 
@@ -54,27 +91,36 @@ export const LoginForm = () => {
     handleSubmit,
     formState: { errors },
     setError,
+    watch,
     clearErrors,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
   });
 
+  const identifierVal = watch('identifier') ?? '';
+  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
+
   const onSubmit = async (data: FormData) => {
     setLoading(true);
     clearErrors('root');
-    const { user, error } = await signInWithPassword(data.email, data.password);
-    if (error) {
-      setError('root', {
-        type: 'manual',
-        message: t(error.key),
-      });
-    } else if (user) {
-      setUser(user);
-    } else {
-      setError('root', {
-        type: 'manual',
-        message: t('error.unknown'),
-      });
+    if (getChannel(data.identifier) === 'email') {
+      const { user, error } = await signInWithPassword(
+        data.identifier,
+        data.password,
+      );
+      if (error) {
+        setError('root', {
+          type: 'manual',
+          message: t(error.key),
+        });
+      } else if (user) {
+        setUser(user);
+      } else {
+        setError('root', {
+          type: 'manual',
+          message: t('error.unknown'),
+        });
+      }
     }
     setLoading(false);
   };
@@ -83,7 +129,7 @@ export const LoginForm = () => {
     <View style={styles.formContainer}>
       <Controller
         control={control}
-        name="email"
+        name="identifier"
         render={({ field: { onChange, value } }) => (
           <Input
             value={value}
@@ -92,14 +138,22 @@ export const LoginForm = () => {
               clearErrors('root');
             }}
             leftIcon={
-              <Email
-                fill={theme.colors.text.muted}
-                width={moderateScale(20)}
-                height={moderateScale(20)}
-              />
+              channel === 'email'
+                ? () => (
+                    <Email
+                      fill={theme.colors.text.muted}
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
+                : focused => <PhoneInput focused={focused} />
             }
-            placeHolder={t('email')}
-            error={errors.email?.message ? t(errors.email?.message) : undefined}
+            placeHolder={t('identifier')}
+            error={
+              errors.identifier?.message
+                ? t(errors.identifier?.message)
+                : undefined
+            }
           />
         )}
       />
@@ -114,13 +168,13 @@ export const LoginForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
+            leftIcon={() => (
               <Password
                 fill={theme.colors.text.muted}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
-            }
+            )}
             rightIcon={
               <Pressable onPress={() => setSecureText(!secureText)}>
                 {secureText ? (

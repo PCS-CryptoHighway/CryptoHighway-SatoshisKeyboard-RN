@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import * as yup from 'yup';
@@ -12,21 +12,63 @@ import Person from '../../assets/icons/person.svg';
 import { FormError } from '../../components/FromError';
 import Button from '../../components/Button';
 import Spacer from '../../components/Spacer';
+import { getChannel, isEmailFormatValid } from '../../utils/validation';
+import PhoneInput from '../../components/PhoneInput';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { AuthParamList } from '../../navigations/types';
 
 const schema = yup.object().shape({
-  email: yup
+  identifier: yup
     .string()
-    .email('validation.email')
-    .required('validation.required_email'),
+    .defined()
+    .trim()
+    .test('identifier-required-or-valid', function (value) {
+      const v = (value ?? '').trim();
+      const channel = getChannel(v);
+
+      // Boşsa, kanala göre required mesajı
+      if (v.length === 0) {
+        return this.createError({
+          path: this.path,
+          message:
+            channel === 'phone'
+              ? 'validation.required_phone'
+              : 'validation.required_email',
+        });
+      }
+
+      // Heuristiğe göre phone ise geçer
+      if (channel === 'phone') return true;
+
+      // Email ise geçerli format bekle
+      if (channel === 'email') {
+        if (!isEmailFormatValid(v)) {
+          return this.createError({
+            path: this.path,
+            message: 'validation.email',
+          });
+        }
+        return true;
+      }
+
+      // Ne email ne phone: genel invalid
+      return this.createError({
+        path: this.path,
+        message: 'validation.invalid_identifier',
+      });
+    }),
   name: yup.string().required('validation.name'),
 });
 
 type FormData = {
-  email: string;
+  identifier: string;
   name: string;
 };
 
 export const RegisterForm = () => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<AuthParamList, 'SignUp'>>();
   const [loading, setLoading] = useState(false);
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'signup' });
@@ -35,13 +77,23 @@ export const RegisterForm = () => {
     handleSubmit,
     formState: { errors },
     setError,
+    watch,
     clearErrors,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
   });
 
+  const identifierVal = watch('identifier') ?? '';
+  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
+
   const onSubmit = async (data: FormData) => {
     setLoading(true);
+    navigation.navigate('VerifyOtp', {
+      transition: 'slide_from_right',
+      channel,
+      identifier: data.identifier,
+      type: 'signup',
+    });
     setLoading(false);
   };
 
@@ -58,17 +110,17 @@ export const RegisterForm = () => {
               clearErrors('root');
             }}
             placeHolder={t('name')}
-            leftIcon={
+            leftIcon={() => (
               <Person width={moderateScale(20)} height={moderateScale(20)} />
-            }
-            error={errors.name?.message}
+            )}
+            error={errors.name?.message ? t(errors.name?.message) : undefined}
           />
         )}
       />
       <Spacer height={verticalScale(16)} />
       <Controller
         control={control}
-        name="email"
+        name="identifier"
         render={({ field: { onChange, value } }) => (
           <Input
             value={value}
@@ -76,15 +128,23 @@ export const RegisterForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            placeHolder={t('email')}
+            placeHolder={t('identifier')}
             leftIcon={
-              <Email
-                fill={theme.colors.text.muted}
-                width={moderateScale(20)}
-                height={moderateScale(20)}
-              />
+              channel === 'email'
+                ? () => (
+                    <Email
+                      fill={theme.colors.text.muted}
+                      width={moderateScale(20)}
+                      height={moderateScale(20)}
+                    />
+                  )
+                : focused => <PhoneInput focused={focused} />
             }
-            error={errors.email?.message}
+            error={
+              errors.identifier?.message
+                ? t(errors.identifier?.message)
+                : undefined
+            }
           />
         )}
       />

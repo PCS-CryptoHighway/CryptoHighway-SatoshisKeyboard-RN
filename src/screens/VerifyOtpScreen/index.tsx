@@ -25,7 +25,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   navigation,
   route,
 }) => {
-  const { identifier } = route.params;
+  const { identifier, type, channel } = route.params;
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'verifyOtp' });
 
@@ -79,10 +79,16 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   };
 
   const handleContinue = () => {
-    navigation.navigate('ResetPassword', {
-      transition: 'slide_from_right',
-      identifier,
-    });
+    if (type === 'signup') {
+      navigation.navigate('CreatePassword', {
+        transition: 'slide_from_right',
+      });
+    } else if (type === 'reset-password') {
+      navigation.navigate('ResetPassword', {
+        transition: 'slide_from_right',
+        identifier,
+      });
+    }
   };
   return (
     <AppContainer paddingHorizontal={horizontalScale(24)}>
