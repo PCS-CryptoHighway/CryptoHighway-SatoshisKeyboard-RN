@@ -82,6 +82,7 @@ export const LoginForm = () => {
 
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const setUser = useAuthStore(state => state.setUser);
+  const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const [secureText, setSecureText] = useState<boolean>(true);
   const [rememberMe, setRememberMe] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
@@ -115,6 +116,7 @@ export const LoginForm = () => {
         });
       } else if (user) {
         setUser(user);
+        setAuthenticated(true);
       } else {
         setError('root', {
           type: 'manual',

@@ -96,7 +96,16 @@
     "password": "Password",
     "passwordConfirm": "Confirm Password",
     "button": "Create password",
-    "info": " Use 8 or more characters with a mix of letters, numbers, and symbols."
+    "info": " Use 8 or more characters with a mix of letters, numbers, and symbols.",
+    "validation": {
+      "required_password": "Password is required",
+      "password_uppercase": "At least one capital letter is required",
+      "password_lowercase": "At least one lowercase letter is required",
+      "password_number": "At least one number is required",
+      "password_special": "At least one special characakter is required",
+      "required_password_confirm": "Confirm password is required",
+      "password_mismatch": "passwords do not match"
+    }
   },
   "caravan": {
     "title": "Caravan",

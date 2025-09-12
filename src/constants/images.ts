@@ -6,4 +6,11 @@ export const IMAGES = {
   minerift: require('../assets/images/minerift.png'),
   mail_send: require('../assets/images/mail-send.png'),
   reset_password: require('../assets/images/reset-password.png'),
+  animal_avatar: require('../assets/images/animal-avatar.png'),
+  human_avatar: require('../assets/images/human-avatar.png'),
+  ai_avatar: require('../assets/images/ai-avatar.png'),
+  story1: require('../assets/images/story-1.png'),
+  story2: require('../assets/images/story-2.png'),
+  story3: require('../assets/images/story-3.png'),
+  story4: require('../assets/images/story-4.png'),
 };

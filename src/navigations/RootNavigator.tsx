@@ -7,7 +7,7 @@ import { useAuthStore } from '../store/authStore';
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export default function RootNavigator() {
-  const user = useAuthStore(state => state.user);
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   return (
     <RootStack.Navigator
       screenOptions={{
@@ -16,7 +16,7 @@ export default function RootNavigator() {
         statusBarBackgroundColor: '#121212',
       }}
     >
-      {user ? (
+      {isAuthenticated ? (
         <RootStack.Screen name="Main" component={MainNavigator} />
       ) : (
         <RootStack.Screen name="Auth" component={AuthNavigator} />
