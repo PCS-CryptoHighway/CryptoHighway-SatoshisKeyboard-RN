@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import AppContainer from '../../components/AppContainer';
-import AuthFooter from '../../components/AuthFooter';
+import AuthFooter from '../../components/Auth/AuthFooter';
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -17,7 +17,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import MainHeader from '../../components/MainHeader';
 import { CreatePasswordForm } from './CreatePasswordForm';
 import Spacer from '../../components/Spacer';
-import { FooterAgreement } from '../../components/FooterAgreement';
+import { FooterAgreement } from '../../components/Auth/FooterAgreement';
 
 const CreatePasswordScreen = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'createpassword' });

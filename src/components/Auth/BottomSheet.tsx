@@ -3,16 +3,16 @@ import { forwardRef } from 'react';
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import X from '../assets/icons/cancel.svg';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
-} from '../utils/metrics';
-import Spacer from './Spacer';
-import { COLORS } from '../theme/colors';
-import { TYPOGRAPHY } from '../theme/typography';
+} from '../../utils/metrics';
+import Spacer from '../Spacer';
+import { COLORS } from '../../theme/colors';
+import { TYPOGRAPHY } from '../../theme/typography';
 
 type BottomSheetModelProps = {
   image: any;

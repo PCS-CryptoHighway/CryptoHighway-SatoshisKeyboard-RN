@@ -1,9 +1,9 @@
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { IMAGES } from '../constants/images';
+import { IMAGES } from '../../constants/images';
 import React from 'react';
-import { horizontalScale } from '../utils/metrics';
+import { horizontalScale } from '../../utils/metrics';
 import SocialButton from './SocialButton';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 
 type SocialSectionProps = {

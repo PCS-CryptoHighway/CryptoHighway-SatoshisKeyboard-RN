@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import AppContainer from '../../components/AppContainer';
-import AuthFooter from '../../components/AuthFooter';
+import AuthFooter from '../../components/Auth/AuthFooter';
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -12,8 +12,8 @@ import {
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import OrSeperator from '../../components/OrSeperator';
-import SocialSection from '../../components/SocialSection';
+import OrSeperator from '../../components/Auth/OrSeperator';
+import SocialSection from '../../components/Auth/SocialSection';
 import { AuthParamList } from '../../navigations/types';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RegisterForm } from './RegisterForm';

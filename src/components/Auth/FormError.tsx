@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, TextStyle } from 'react-native';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
-import { horizontalScale, moderateScale } from '../utils/metrics';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { horizontalScale, moderateScale } from '../../utils/metrics';
 
 type FormErrorProps = {
   error: string;

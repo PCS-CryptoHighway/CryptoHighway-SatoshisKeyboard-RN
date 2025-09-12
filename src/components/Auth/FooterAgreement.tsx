@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text, StyleSheet } from 'react-native';
 import { Trans } from 'react-i18next';
-import { TYPOGRAPHY } from '../theme/typography';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../theme/colors';
+import { TYPOGRAPHY } from '../../theme/typography';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../theme/colors';
 
 type Props = {
   onPressTerms: () => void;

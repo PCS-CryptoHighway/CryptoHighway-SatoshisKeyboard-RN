@@ -8,14 +8,14 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { Controller, useForm } from 'react-hook-form';
-import { Input } from '../../components/Input';
+import { Input } from '../../components/Auth/Input';
 import Email from '../../assets/icons/email.svg';
 import * as yup from 'yup';
 import { useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
-import AuthFooter from '../../components/AuthFooter';
+import AuthFooter from '../../components/Auth/AuthFooter';
 import Button from '../../components/Button';
 import Spacer from '../../components/Spacer';
 import styles from './styles';
@@ -23,7 +23,7 @@ import BackHeader from '../../components/BackHeader';
 import ForgotPasswordBottomSheet from './ForgotPasswordBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
-import PhoneInput from '../../components/PhoneInput';
+import PhoneInput from '../../components/Auth/PhoneInput';
 
 type ForgotPasswordProps = NativeStackScreenProps<
   AuthParamList,

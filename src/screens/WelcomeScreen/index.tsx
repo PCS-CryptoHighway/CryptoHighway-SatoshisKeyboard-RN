@@ -7,11 +7,11 @@ import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button';
-import { FooterAgreement } from '../../components/FooterAgreement';
-import SocialSection from '../../components/SocialSection';
+import { FooterAgreement } from '../../components/Auth/FooterAgreement';
+import SocialSection from '../../components/Auth/SocialSection';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
-import OrSeperator from '../../components/OrSeperator';
+import OrSeperator from '../../components/Auth/OrSeperator';
 
 type NavigationProps = NativeStackScreenProps<AuthParamList, 'Welcome'>;
 

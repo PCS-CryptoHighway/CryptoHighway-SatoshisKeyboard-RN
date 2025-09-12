@@ -10,7 +10,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { Input } from '../../components/Input';
+import { Input } from '../../components/Auth/Input';
 import { useTranslation } from 'react-i18next';
 import Email from '../../assets/icons/email.svg';
 import Password from '../../assets/icons/password.svg';
@@ -21,12 +21,12 @@ import { useAuthStore } from '../../store/authStore';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Spacer from '../../components/Spacer';
-import { FormError } from '../../components/FromError';
+import { FormError } from '../../components/Auth/FormError';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
-import PhoneInput from '../../components/PhoneInput';
+import PhoneInput from '../../components/Auth/PhoneInput';
 
 const schema = yup.object().shape({
   identifier: yup

@@ -1,12 +1,12 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React, { useState } from 'react';
 import { string } from 'yup';
-import { IMAGES } from '../constants/images';
+import { IMAGES } from '../../constants/images';
 import CountryFlag from 'react-native-country-flag';
-import { horizontalScale, moderateScale } from '../utils/metrics';
-import { TYPOGRAPHY } from '../theme/typography';
-import { COLORS } from '../theme/colors';
-import Spacer from './Spacer';
+import { horizontalScale, moderateScale } from '../../utils/metrics';
+import { TYPOGRAPHY } from '../../theme/typography';
+import { COLORS } from '../../theme/colors';
+import Spacer from '../Spacer';
 
 interface IPhone {
   prefix: string;

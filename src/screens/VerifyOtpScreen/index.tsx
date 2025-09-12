@@ -16,7 +16,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import { OtpInput } from 'react-native-otp-entry';
 import { COLORS } from '../../theme/colors';
-import { FormError } from '../../components/FromError';
+import { FormError } from '../../components/Auth/FormError';
 import { formatMMSS } from '../../utils/time';
 
 type VerifyOtpScreenProps = NativeStackScreenProps<AuthParamList, 'VerifyOtp'>;

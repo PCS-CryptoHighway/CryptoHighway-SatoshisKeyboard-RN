@@ -1,10 +1,10 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { TYPOGRAPHY } from '../theme/typography';
-import { COLORS } from '../theme/colors';
+import { TYPOGRAPHY } from '../../theme/typography';
+import { COLORS } from '../../theme/colors';
 import React from 'react';
-import { horizontalScale } from '../utils/metrics';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { horizontalScale } from '../../utils/metrics';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 const OrSeperator = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();

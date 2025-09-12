@@ -1,13 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { FormError } from './FromError';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { FormError } from './FormError';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
-} from '../utils/metrics';
-import { TYPOGRAPHY } from '../theme/typography';
+} from '../../utils/metrics';
+import { TYPOGRAPHY } from '../../theme/typography';
 
 type InputProps = {
   error?: string;
