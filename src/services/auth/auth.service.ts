@@ -1,11 +1,17 @@
 import {
   createUserWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
   getAuth,
   signInWithEmailAndPassword,
 } from '@react-native-firebase/auth';
-import { toAppError } from '../../utils/error';
+import { AppError, toAppError } from '../../utils/error';
 import { ApiClient } from '../apiClient';
 import { API_URL } from '@env';
+import { exists } from 'i18next';
+
+const apiClient = new ApiClient({
+  baseURL: API_URL,
+});
 
 export const signUpWithPassword = async (email: string, password: string) => {
   try {
@@ -24,6 +30,18 @@ export const signUpWithPassword = async (email: string, password: string) => {
     console.error('Kullanıcı giriş yaparken hata', { error });
     return { user: undefined, error: toAppError(error) };
   }
+};
+
+export const checkEmail = async (email: string) => {
+  const { data, error } = await apiClient.post<{ exists: boolean }>(
+    '/auth/check-email',
+    { email },
+  );
+  if (error) {
+    console.error(error);
+    return { exists: undefined, error: toAppError(error) };
+  }
+  return { exists: data?.exists, error: undefined };
 };
 
 export const signInWithPassword = async (email: string, password: string) => {
@@ -45,23 +63,25 @@ export const signInWithPassword = async (email: string, password: string) => {
   }
 };
 
-const apiClient = new ApiClient(API_URL);
-
 export const sendVerificationCode = async (email: string) => {
-  const { error } = await apiClient.post('/auth/verification', { email });
+  console.log('URL ->', API_URL);
+  console.debug('verification code gönderiliyor');
+  const { error } = await apiClient.post('/auth/verifications', { email });
   if (error) {
     console.error('Kod gönderilirken hata', { error });
     return { error: toAppError(error) };
   }
+  return { error: undefined };
 };
 
 export const confirmation = async (
   email: string,
   code: string,
-  type: 'signup' | 'email',
-) => {
+  type: 'signup' | 'reset-password',
+): Promise<{ error?: AppError; resetToken?: string }> => {
+  console.debug('confirmation ile otp kontrol ediliyor');
   const { data, error } = await apiClient.post<{ resetToken: string }>(
-    '/auth/verification/confirm',
+    '/auth/verifications/confirm',
     { email, code, type },
   );
   if (error) {
@@ -69,6 +89,7 @@ export const confirmation = async (
     return { error: toAppError(error) };
   }
   if (data?.resetToken) return { resetToken: data.resetToken };
+  return { resetToken: undefined, error: undefined };
 };
 
 export const resetPassword = async (
@@ -76,6 +97,7 @@ export const resetPassword = async (
   password: string,
   resetToken: string,
 ) => {
+  console.debug('password resetleniyor');
   const { error } = await apiClient.post('/auth/reset-password', {
     email,
     resetToken,
@@ -85,4 +107,5 @@ export const resetPassword = async (
     console.error('Kod gönderilirken hata', { error });
     return { error: toAppError(error) };
   }
+  return { error: undefined };
 };

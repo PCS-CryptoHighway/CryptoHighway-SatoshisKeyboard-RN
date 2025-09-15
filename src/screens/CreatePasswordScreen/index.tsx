@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import AppContainer from '../../components/AppContainer';
-import AuthFooter from '../../components/Auth/AuthFooter';
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -12,15 +11,23 @@ import {
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { AuthParamList } from '../../navigations/types';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import MainHeader from '../../components/MainHeader';
 import { CreatePasswordForm } from './CreatePasswordForm';
 import Spacer from '../../components/Spacer';
 import { FooterAgreement } from '../../components/Auth/FooterAgreement';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthParamList } from '../../navigations/types';
 
-const CreatePasswordScreen = () => {
+type CreatePasswordScreenProps = NativeStackScreenProps<
+  AuthParamList,
+  'CreatePassword'
+>;
+
+const CreatePasswordScreen: React.FC<CreatePasswordScreenProps> = ({
+  route,
+}) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'createpassword' });
+  const { identifier, name } = route.params;
   const { theme } = useTheme();
   return (
     <KeyboardAvoidingView
@@ -36,7 +43,7 @@ const CreatePasswordScreen = () => {
               {t('title')}
             </Text>
             <Spacer height={verticalScale(90)} />
-            <CreatePasswordForm />
+            <CreatePasswordForm identifier={identifier} name={name} />
           </View>
           <FooterAgreement onPressPolicy={() => {}} onPressTerms={() => {}} />
         </AppContainer>

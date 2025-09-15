@@ -12,7 +12,11 @@ import Password from '../../assets/icons/password.svg';
 import Eye from '../../assets/icons/password-eye-open.svg';
 import EyeClose from '../../assets/icons/password-eye-close.svg';
 import Info from '../../assets/icons/info.svg';
-import { signInWithPassword } from '../../services/auth/authService';
+import {
+  sendVerificationCode,
+  signInWithPassword,
+  signUpWithPassword,
+} from '../../services/auth/auth.service';
 import { useAuthStore } from '../../store/authStore';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Spacer from '../../components/Spacer';
@@ -20,6 +24,7 @@ import { FormError } from '../../components/Auth/FormError';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
+import { getChannel } from '../../utils/validation';
 
 const schema = yup.object({
   password: yup
@@ -40,11 +45,20 @@ type FormData = {
   passwordConfirm: string;
 };
 
-export const CreatePasswordForm = () => {
+type CreatePasswordFormProps = {
+  identifier: string;
+  name: string;
+};
+
+export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
+  identifier,
+  name,
+}) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<AuthParamList, 'CreatePassword'>>();
 
   const { t } = useTranslation(undefined, { keyPrefix: 'createpassword' });
+  const setUser = useAuthStore(state => state.setUser);
   const [secureText, setSecureText] = useState<boolean>(true);
   const [confirmSecureText, setConfirmSecureText] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
@@ -61,9 +75,31 @@ export const CreatePasswordForm = () => {
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
+    //const channel = getChannel(identifier);
+    const { user, error } = await signUpWithPassword(identifier, data.password);
+    if (error) {
+      setError('root', { message: t(error.key) });
+      setLoading(false);
+      return;
+    }
+
+    setUser(user);
+    const { error: verifyOtpError } = await sendVerificationCode(identifier);
+
+    if (verifyOtpError) {
+      setError('root', { message: t(verifyOtpError.key) });
+      setLoading(false);
+      return;
+    }
+
     clearErrors('root');
     setLoading(false);
-    navigation.replace('Storyboard', { transition: 'slide_from_right' });
+    navigation.replace('VerifyOtp', {
+      transition: 'slide_from_right',
+      identifier,
+      name,
+      type: 'signup',
+    });
   };
 
   return (

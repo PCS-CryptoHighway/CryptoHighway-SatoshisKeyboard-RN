@@ -5,14 +5,16 @@ import Button from '../../components/Button';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import ProgressBar from './ProgressBar';
 import styles from './styles';
-import { View } from 'react-native';
+import { ImageSourcePropType, Platform, View } from 'react-native';
 import Spacer from '../../components/Spacer';
 import Username from './Username';
 import AvatarSelect from './AvatarSelect';
 import Storyboard from './Storyboard';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { RootStackParamList } from '../../navigations/types';
+import { AuthParamList, RootStackParamList } from '../../navigations/types';
 import { useAuthStore } from '../../store/authStore';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { createProfile } from '../../services/profile/profile.service';
 
 type Step = 'username' | 'avatar' | 'story';
 
@@ -23,15 +25,23 @@ const PERCENT_MAP: Record<Step, number> = {
   story: 100,
 };
 
-const StoryboardScreen = () => {
+type StoryboardScreenProps = NativeStackScreenProps<
+  AuthParamList,
+  'Storyboard'
+>;
+
+const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'storyboard' });
-  const [stepIndex, setStepIndex] = useState(0); // 0: username, 1: avatar, 2: story
+  const [stepIndex, setStepIndex] = useState(0);
+  const { name } = route.params;
 
   const step = STEPS[stepIndex];
   const percent = useMemo(() => PERCENT_MAP[step], [step]);
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
 
-  const [username, setUsername] = useState('CryptoHighway');
+  const [username, setUsername] = useState(name);
+  const [selectedAvatar, setSelectedAvatar] =
+    useState<ImageSourcePropType | null>(null);
 
   const [disabled, setDisabled] = useState<boolean>(false);
 
@@ -39,8 +49,13 @@ const StoryboardScreen = () => {
     if (step === 'story') setDisabled(true);
   }, [step]);
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (step === 'story') {
+      const { data, error } = await createProfile({
+        username,
+        platform: Platform.OS,
+      });
+      if (error) return;
       setAuthenticated(true);
     }
     if (stepIndex < STEPS.length - 1) {
@@ -58,7 +73,13 @@ const StoryboardScreen = () => {
           <Username value={username} onChange={setUsername} />
         )}
         {step === 'avatar' && (
-          <AvatarSelect value={username} onChange={setUsername} />
+          <AvatarSelect
+            value={username}
+            onChange={setUsername}
+            onAvatarChange={({ image }) => {
+              setSelectedAvatar(image);
+            }}
+          />
         )}
         {step === 'story' && (
           <Storyboard onSequenceEnd={() => setDisabled(false)} />

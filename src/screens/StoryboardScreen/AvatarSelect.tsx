@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
+  ImageSourcePropType,
   Pressable,
   StyleSheet,
   Text,
@@ -21,9 +22,17 @@ import { TYPOGRAPHY } from '../../theme/typography';
 type AvatarSelectProps = {
   value: string;
   onChange: (value: string) => void;
+  onAvatarChange?: (payload: {
+    id: string;
+    image: ImageSourcePropType;
+  }) => void;
 };
 
-const AvatarSelect: React.FC<AvatarSelectProps> = ({ value, onChange }) => {
+const AvatarSelect: React.FC<AvatarSelectProps> = ({
+  value,
+  onChange,
+  onAvatarChange,
+}) => {
   const { t } = useTranslation(undefined, {
     keyPrefix: 'storyboard.avatarselect',
   });
@@ -119,7 +128,10 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({ value, onChange }) => {
             <Avatar
               size={horizontalScale(105)}
               avatar={item.image}
-              onPress={() => setSelectedAvatarId(item.avatarId)}
+              onPress={() => {
+                setSelectedAvatarId(item.avatarId),
+                  onAvatarChange?.({ id: item.avatarId, image: item.image });
+              }}
             />
           );
         }}

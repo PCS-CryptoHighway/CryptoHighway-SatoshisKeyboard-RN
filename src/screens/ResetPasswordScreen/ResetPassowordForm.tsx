@@ -19,6 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { resetPassword } from '../../services/auth/auth.service';
 
 const schema = yup.object({
   password: yup
@@ -41,16 +42,16 @@ type FormData = {
 
 type ResetPasswordFormProps = {
   sheetRef: React.RefObject<BottomSheetModal | null>;
+  identifier: string;
+  resetToken?: string;
 };
 
 export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   sheetRef,
+  resetToken,
+  identifier,
 }) => {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<AuthParamList, 'CreatePassword'>>();
-
   const { t } = useTranslation(undefined, { keyPrefix: 'resetpassword' });
-  const setUser = useAuthStore(state => state.setUser);
   const [secureText, setSecureText] = useState<boolean>(true);
   const [confirmSecureText, setConfirmSecureText] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
@@ -66,6 +67,18 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   });
 
   const onSubmit = async (data: FormData) => {
+    setLoading(true);
+    const { error } = await resetPassword(
+      identifier,
+      data.password,
+      resetToken ?? '',
+    );
+    if (error) {
+      setLoading(false);
+      setError('root', { message: t(error.key), type: 'server' });
+      return;
+    }
+    setLoading(false);
     sheetRef?.current?.present();
   };
 

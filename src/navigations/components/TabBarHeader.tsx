@@ -1,11 +1,20 @@
 // src/navigation/TabBarHeader.tsx
 import React from 'react';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  Pressable,
+  TouchableOpacity,
+} from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
 import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
+import { getAuth, signOut } from '@react-native-firebase/auth';
+import { useAuthStore } from '../../store/authStore';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3'; // geçici varsayılan url
 
@@ -15,6 +24,7 @@ const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
   options,
 }) => {
   const { theme } = useTheme();
+  const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const title =
     typeof options.headerTitle === 'string'
       ? options.headerTitle
@@ -39,15 +49,15 @@ const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
         {title}
       </Text>
 
-      <Pressable
-        onPress={() => {
-          // Burada profiline gitmek istersen:
-          // navigation.navigate('Profile' as never);
+      <TouchableOpacity
+        onPress={async () => {
+          await signOut(getAuth());
+          setAuthenticated(false);
         }}
         style={styles.avatarBtn}
       >
         <Image source={{ uri: DEFAULT_AVATAR }} style={[styles.avatar]} />
-      </Pressable>
+      </TouchableOpacity>
     </View>
   );
 };

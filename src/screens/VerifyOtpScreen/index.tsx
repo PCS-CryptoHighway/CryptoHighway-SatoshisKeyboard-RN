@@ -18,6 +18,7 @@ import { OtpInput } from 'react-native-otp-entry';
 import { COLORS } from '../../theme/colors';
 import { FormError } from '../../components/Auth/FormError';
 import { formatMMSS } from '../../utils/time';
+import { confirmation } from '../../services/auth/auth.service';
 
 type VerifyOtpScreenProps = NativeStackScreenProps<AuthParamList, 'VerifyOtp'>;
 
@@ -25,7 +26,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   navigation,
   route,
 }) => {
-  const { identifier, type, channel } = route.params;
+  const { identifier, type, name } = route.params;
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'verifyOtp' });
 
@@ -33,6 +34,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   const [success, setSuccess] = useState<boolean>(false);
   const [remaining, setRemaining] = useState<number>(0);
   const [resending, setResending] = useState<boolean>(false);
+  const [resetToken, setResetToken] = useState<string>();
 
   // RN için doğru interval tipi: NodeJS.Timer yerine ReturnType<typeof setInterval>
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -80,16 +82,29 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
 
   const handleContinue = () => {
     if (type === 'signup') {
-      navigation.replace('CreatePassword', {
+      navigation.replace('Storyboard', {
         transition: 'slide_from_right',
+        name,
       });
     } else if (type === 'reset-password') {
       navigation.replace('ResetPassword', {
         transition: 'slide_from_right',
         identifier,
+        resetToken,
       });
     }
   };
+
+  const verifyOtp = async (code: string) => {
+    const { error, resetToken } = await confirmation(identifier, code, type);
+    if (error) {
+      setError(t(error.key));
+      return;
+    }
+    setSuccess(true);
+    setResetToken(resetToken);
+  };
+
   return (
     <AppContainer paddingHorizontal={horizontalScale(24)}>
       <BackHeader onPress={navigation.goBack} />
@@ -127,24 +142,21 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
               borderColor: error ? COLORS.error : COLORS.primary,
             },
           }}
-          onFilled={() => {
-            setSuccess(true);
-            setError(undefined);
-          }}
+          onFilled={(code: string) => verifyOtp(code)}
           onTextChange={() => {
             if (success) setSuccess(false);
           }}
         />
 
         <Spacer height={verticalScale(26)} />
-        {Boolean(error) && (
+        {error && (
           <FormError
             style={{
               textAlign: 'center',
               width: '100%',
               fontSize: moderateScale(16),
             }}
-            error={error!}
+            error={error}
           />
         )}
 

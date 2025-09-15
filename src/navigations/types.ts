@@ -30,19 +30,25 @@ export type CryptoHighwayTabParamList = {
 
 export type AuthParamList = {
   Onboarding: undefined;
-  Welcome: { transition?: 'slide_from_right' | 'slide_from_left' } | undefined;
-  SignIn: { transition?: 'slide_from_right' | 'slide_from_left' } | undefined;
-  SignUp: { transition?: 'slide_from_right' } | undefined;
+  Welcome: { transition?: 'slide_from_right' | 'slide_from_left' };
+  SignIn: { transition?: 'slide_from_right' | 'slide_from_left' };
+  SignUp: { transition?: 'slide_from_right' };
   VerifyOtp: {
     transition?: 'slide_from_right';
     identifier: string;
-    type: string;
-    channel: string;
+    type: 'signup' | 'reset-password';
+    name: string;
   };
-  ForgotPassword: { transition?: 'slide_from_right' } | undefined;
-  ResetPassword:
-    | { transition?: 'slide_from_right'; identifier: string }
-    | undefined;
-  Storyboard: { transition?: 'slide_from_right' } | undefined;
-  CreatePassword: { transition?: 'slide_from_right' } | undefined;
+  ForgotPassword: { transition?: 'slide_from_right' };
+  ResetPassword: {
+    transition?: 'slide_from_right';
+    identifier: string;
+    resetToken?: string;
+  };
+  Storyboard: { transition?: 'slide_from_right'; name: string };
+  CreatePassword: {
+    transition?: 'slide_from_right';
+    identifier: string;
+    name: string;
+  };
 };

@@ -23,6 +23,7 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
   route,
 }) => {
   const { theme } = useTheme();
+  const { resetToken, identifier } = route.params;
   const { t } = useTranslation(undefined, { keyPrefix: 'resetpassword' });
   const sheetRef = useRef<BottomSheetModal>(null);
   return (
@@ -37,7 +38,11 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
           {t('subtitle')}
         </Text>
         <Spacer height={verticalScale(40)} />
-        <ResetPasswordForm sheetRef={sheetRef} />
+        <ResetPasswordForm
+          sheetRef={sheetRef}
+          identifier={identifier}
+          resetToken={resetToken}
+        />
       </View>
       <ResetPasswordBottomSheet
         onClose={() => {

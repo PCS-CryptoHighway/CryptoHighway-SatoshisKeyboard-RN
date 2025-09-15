@@ -16,7 +16,7 @@ import Email from '../../assets/icons/email.svg';
 import Password from '../../assets/icons/password.svg';
 import Eye from '../../assets/icons/password-eye-open.svg';
 import EyeClose from '../../assets/icons/password-eye-close.svg';
-import { signInWithPassword } from '../../services/auth/authService';
+import { signInWithPassword } from '../../services/auth/auth.service';
 import { useAuthStore } from '../../store/authStore';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPOGRAPHY } from '../../theme/typography';

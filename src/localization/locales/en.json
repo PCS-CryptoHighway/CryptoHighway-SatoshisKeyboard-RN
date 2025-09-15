@@ -35,7 +35,12 @@
       "required_identifier": "Email or phone is required",
       "name": "Name is required"
     },
-    "button": "Create your account"
+    "button": "Create your account",
+    "errors": {
+      "auth": {
+        "unknown": "An unexpected error occurred."
+      }
+    }
   },
   "signin": {
     "signin": "Sign In",
@@ -120,7 +125,13 @@
     "resend": "Resend",
     "resendText": "Didn't get a code? ",
     "resendedText": "Send code again",
-    "button": "Continue"
+    "button": "Continue",
+    "errors": {
+      "auth": {
+        "unknown": "An unexpected error occurred.",
+        "expired": "Token is invalid or expired"
+      }
+    }
   },
   "resetpassword": {
     "title": "Reset Password",

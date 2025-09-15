@@ -1,3 +1,5 @@
+import { AppError } from '../utils/error';
+
 // src/core/apiClient.ts
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -13,6 +15,11 @@ export type ApiClientOptions = {
   getToken?: () => string | undefined | Promise<string | undefined>;
   defaultHeaders?: Record<string, string>;
   timeoutMs?: number; // default: 15000
+};
+
+export type ApiResponse = {
+  data?: unknown;
+  error?: AppError;
 };
 
 export class ApiClient {

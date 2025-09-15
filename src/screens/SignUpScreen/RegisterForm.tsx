@@ -17,6 +17,7 @@ import PhoneInput from '../../components/Auth/PhoneInput';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { AuthParamList } from '../../navigations/types';
+import { checkEmail } from '../../services/auth/auth.service';
 
 const schema = yup.object().shape({
   identifier: yup
@@ -27,7 +28,6 @@ const schema = yup.object().shape({
       const v = (value ?? '').trim();
       const channel = getChannel(v);
 
-      // Boşsa, kanala göre required mesajı
       if (v.length === 0) {
         return this.createError({
           path: this.path,
@@ -38,10 +38,8 @@ const schema = yup.object().shape({
         });
       }
 
-      // Heuristiğe göre phone ise geçer
       if (channel === 'phone') return true;
 
-      // Email ise geçerli format bekle
       if (channel === 'email') {
         if (!isEmailFormatValid(v)) {
           return this.createError({
@@ -52,7 +50,6 @@ const schema = yup.object().shape({
         return true;
       }
 
-      // Ne email ne phone: genel invalid
       return this.createError({
         path: this.path,
         message: 'validation.invalid_identifier',
@@ -88,11 +85,16 @@ export const RegisterForm = () => {
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
-    navigation.navigate('VerifyOtp', {
+    const exists = await checkEmail(data.identifier);
+    if (exists) {
+      setError('root', { message: t('errors.auth.emailAlreadyInUse') });
+      setLoading(false);
+      return;
+    }
+    navigation.navigate('CreatePassword', {
       transition: 'slide_from_right',
-      channel,
       identifier: data.identifier,
-      type: 'signup',
+      name: data.name,
     });
     setLoading(false);
   };
@@ -149,7 +151,16 @@ export const RegisterForm = () => {
         )}
       />
       <Spacer height={verticalScale(16)} />
-      {errors.root?.message && <FormError error={errors.root.message} />}
+      {errors.root?.message && (
+        <FormError
+          style={{
+            textAlign: 'center',
+            width: '100%',
+            marginBottom: verticalScale(4),
+          }}
+          error={errors.root.message}
+        />
+      )}
       <Button
         label={t('button')}
         onPress={handleSubmit(onSubmit)}
