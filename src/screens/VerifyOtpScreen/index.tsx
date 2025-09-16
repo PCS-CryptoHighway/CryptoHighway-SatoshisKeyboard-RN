@@ -140,11 +140,15 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
             filledPinCodeContainerStyle: {
               borderWidth: moderateScale(1.5),
               borderColor: error ? COLORS.error : COLORS.primary,
+              borderBottomColor: error ? COLORS.error : COLORS.primary,
             },
           }}
           onFilled={(code: string) => verifyOtp(code)}
           onTextChange={() => {
-            if (success) setSuccess(false);
+            if (success) {
+              setSuccess(false);
+            }
+            setError(undefined);
           }}
         />
 

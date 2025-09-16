@@ -5,7 +5,7 @@ import { API_URL } from '@env';
 import { ICreateProfile, IProfile } from './profile.types';
 import { toAppError } from '../../utils/error';
 
-console.log(API_URL);
+console.log('API_URL -> ', API_URL);
 
 const userClient = new ApiClient({
   baseURL: API_URL,
@@ -15,26 +15,37 @@ const userClient = new ApiClient({
   },
 });
 
-export const getCurrentUser = async (id: string) => {
+export const getProfile = async (
+  id: string,
+): Promise<ApiResponse<IProfile | null>> => {
   try {
     const { data, error } = await userClient.get<IProfile>(`/users/${id}`);
-    if (error) console.error;
-    return data;
-  } catch (error) {
+    if (error) {
+      console.error(error);
+      if (error?.status === 404) {
+        console.error(error);
+        return { data: null, error: undefined };
+      }
+      return { data: undefined, error: toAppError(error) };
+    }
+    console.debug('Profil getiriliyor -> ', data);
+    return { data: data!, error: undefined };
+  } catch (error: any) {
     console.error(error);
+    return { data: undefined, error: toAppError(error) };
   }
 };
 
 export const createProfile = async (
   profile: ICreateProfile,
-): Promise<ApiResponse> => {
+): Promise<ApiResponse<IProfile>> => {
   try {
     const { data, error } = await userClient.post<IProfile>('/users', profile);
     if (error) {
       console.error(error);
       return { data: undefined, error: toAppError(error) };
     }
-    return { data, error: undefined };
+    return { data: data!, error: undefined };
   } catch (error) {
     console.error(error);
     return { data: undefined, error: toAppError(error) };

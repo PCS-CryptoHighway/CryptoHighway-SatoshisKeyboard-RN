@@ -10,8 +10,7 @@ import Spacer from '../../components/Spacer';
 import Username from './Username';
 import AvatarSelect from './AvatarSelect';
 import Storyboard from './Storyboard';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { AuthParamList, RootStackParamList } from '../../navigations/types';
+import { AuthParamList } from '../../navigations/types';
 import { useAuthStore } from '../../store/authStore';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { createProfile } from '../../services/profile/profile.service';
@@ -39,7 +38,7 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   const percent = useMemo(() => PERCENT_MAP[step], [step]);
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
 
-  const [username, setUsername] = useState(name);
+  const [username, setUsername] = useState(name ?? '');
   const [selectedAvatar, setSelectedAvatar] =
     useState<ImageSourcePropType | null>(null);
 
@@ -53,7 +52,7 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
     if (step === 'story') {
       const { data, error } = await createProfile({
         username,
-        platform: Platform.OS,
+        platform: Platform.OS.toUpperCase(),
       });
       if (error) return;
       setAuthenticated(true);

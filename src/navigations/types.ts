@@ -37,7 +37,7 @@ export type AuthParamList = {
     transition?: 'slide_from_right';
     identifier: string;
     type: 'signup' | 'reset-password';
-    name: string;
+    name?: string;
   };
   ForgotPassword: { transition?: 'slide_from_right' };
   ResetPassword: {
@@ -45,10 +45,10 @@ export type AuthParamList = {
     identifier: string;
     resetToken?: string;
   };
-  Storyboard: { transition?: 'slide_from_right'; name: string };
+  Storyboard: { transition?: 'slide_from_right'; name?: string };
   CreatePassword: {
     transition?: 'slide_from_right';
     identifier: string;
-    name: string;
+    name?: string;
   };
 };

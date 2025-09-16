@@ -24,6 +24,7 @@ import ForgotPasswordBottomSheet from './ForgotPasswordBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
 import PhoneInput from '../../components/Auth/PhoneInput';
+import { sendVerificationCode } from '../../services/auth/auth.service';
 
 type ForgotPasswordProps = NativeStackScreenProps<
   AuthParamList,
@@ -100,17 +101,19 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
   const sheetRef = useRef<BottomSheetModal>(null);
   const [submittedIdentifier, setSubmittedIdentifier] = useState('');
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = async (data: FormData) => {
+    Keyboard.dismiss();
+    setLoading(true);
     console.log('Send Code Tıklanıyor');
+    await sendVerificationCode(data.identifier);
     setSubmittedIdentifier(data.identifier);
     sheetRef.current?.present();
-
+    setLoading(false);
     setTimeout(() => {
       sheetRef.current?.dismiss();
       navigation.navigate('VerifyOtp', {
         identifier: data.identifier,
         type: 'reset-password',
-        channel: getChannel(data.identifier),
         transition: 'slide_from_right',
       });
     }, 3000);
@@ -118,7 +121,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
 
   return (
     <TouchableWithoutFeedback
-      onPress={Keyboard.dismiss}
+      onPress={() => Keyboard.dismiss()}
       accessible={false}
       style={{ flex: 1 }}
     >

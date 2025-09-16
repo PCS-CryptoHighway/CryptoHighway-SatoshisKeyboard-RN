@@ -5,6 +5,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAuth } from './src/hook/useAuth';
 import SplashScreen from './src/screens/SplashScreen';
 import { useAppStore } from './src/store/appStore';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { GOOGLE_WEB_CLIENT_ID } from '@env';
 
 if (!__DEV__) {
   console.log = () => {};
@@ -22,6 +24,7 @@ function App() {
 
   React.useEffect(() => {
     initializeI18Next().then(() => setReady(true));
+    GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
   }, []);
 
   const showSplash = !(isReady && !loading) || !splashFinished;

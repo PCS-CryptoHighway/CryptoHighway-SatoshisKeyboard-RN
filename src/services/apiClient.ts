@@ -17,9 +17,16 @@ export type ApiClientOptions = {
   timeoutMs?: number; // default: 15000
 };
 
-export type ApiResponse = {
-  data?: unknown;
-  error?: AppError;
+export type ApiResponse<T> = SuccessApiResponse<T> | ErrorApiResponse;
+
+type SuccessApiResponse<T> = {
+  data: T;
+  error: undefined;
+};
+
+type ErrorApiResponse = {
+  data: undefined;
+  error: AppError;
 };
 
 export class ApiClient {
@@ -76,16 +83,15 @@ export class ApiClient {
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
 
-      const data = await res.json();
-      console.log(data);
+      const text = await res.text();
+      const data = safeJsonParse(text);
+      console.log('data -> ', data);
 
       if (!res.ok) {
         return {
           error: {
+            ...data,
             status: res.status,
-            message:
-              (data && (data.message || data.error)) || `HTTP ${res.status}`,
-            details: data,
           },
         };
       }

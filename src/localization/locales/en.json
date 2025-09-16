@@ -38,7 +38,8 @@
     "button": "Create your account",
     "errors": {
       "auth": {
-        "unknown": "An unexpected error occurred."
+        "unknown": "An unexpected error occurred.",
+        "emailAlreadyInUse": "An account already exists with this email."
       }
     }
   },
@@ -128,8 +129,10 @@
     "button": "Continue",
     "errors": {
       "auth": {
-        "unknown": "An unexpected error occurred.",
-        "expired": "Token is invalid or expired"
+        "unknown": "An unexpected error occurred."
+      },
+      "backend": {
+        "expiredToken": "Token is invalid or expired"
       }
     }
   },

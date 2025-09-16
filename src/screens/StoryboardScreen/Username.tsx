@@ -50,6 +50,7 @@ const Username: React.FC<UsernameProps> = ({ value, onChange }) => {
         style={[styles.input, { color: theme.colors.primary }]}
         autoCapitalize="none"
         underlineColorAndroid="transparent"
+        autoFocus
       />
     </View>
   );

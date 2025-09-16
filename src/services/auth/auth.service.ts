@@ -1,13 +1,15 @@
 import {
   createUserWithEmailAndPassword,
-  fetchSignInMethodsForEmail,
   getAuth,
+  GoogleAuthProvider,
+  signInWithCredential,
   signInWithEmailAndPassword,
 } from '@react-native-firebase/auth';
 import { AppError, toAppError } from '../../utils/error';
 import { ApiClient } from '../apiClient';
 import { API_URL } from '@env';
-import { exists } from 'i18next';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+console.log('API_URL -> ', API_URL);
 
 const apiClient = new ApiClient({
   baseURL: API_URL,
@@ -63,6 +65,34 @@ export const signInWithPassword = async (email: string, password: string) => {
   }
 };
 
+export const signInWithGoogle = async () => {
+  try {
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+
+    const { data, type } = await GoogleSignin.signIn();
+    if (type === 'cancelled') {
+      const error = {
+        code: 'auth/no-id-token',
+        message: 'google id token error',
+        key: 'errors.auth.google',
+      };
+      return { error: toAppError(error) };
+    }
+    const credential = GoogleAuthProvider.credential(data.idToken);
+    const { user } = await signInWithCredential(getAuth(), credential);
+
+    console.debug('Google ile giriş tamamlandı.', {
+      uid: user.uid,
+      email: user.email,
+    });
+
+    return { user };
+  } catch (error) {
+    console.error(error);
+    return { error: toAppError(error) };
+  }
+};
+
 export const sendVerificationCode = async (email: string) => {
   console.log('URL ->', API_URL);
   console.debug('verification code gönderiliyor');
@@ -99,12 +129,12 @@ export const resetPassword = async (
 ) => {
   console.debug('password resetleniyor');
   const { error } = await apiClient.post('/auth/reset-password', {
-    email,
     resetToken,
     password,
+    email,
   });
   if (error) {
-    console.error('Kod gönderilirken hata', { error });
+    console.error('şifre yenilenirken hata', { error });
     return { error: toAppError(error) };
   }
   return { error: undefined };

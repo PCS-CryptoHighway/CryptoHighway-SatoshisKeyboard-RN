@@ -11,7 +11,16 @@ export type AppErrorCode =
   | 'OPERATION_NOT_ALLOWED'
   | 'EXPIRED_ACTION_CODE'
   | 'INVALID_CREDENTIAL'
+  | 'EXPIRED_TOKEN'
   | 'REQUIRES_RECENT_LOGIN'
+  // backend spesifik
+  | 'UNKNOWN_ERROR'
+  | 'ENTITY_NOT_FOUND'
+  | 'ENTITY_ALREADY_EXISTS'
+  | 'FOREIGN_KEY_CONSTRAINT_FAILED'
+  | 'VALIDATION_ERROR'
+  | 'INTERNAL_ERROR'
+  | 'LIMIT_REACHED'
   | 'UNKNOWN';
 
 export type AppError = {
@@ -73,11 +82,40 @@ const FIREBASE_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
   },
 };
 
+const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
+  UNKNOWN_ERROR: { code: 'UNKNOWN_ERROR', key: 'errors.backend.unknown' },
+  ENTITY_NOT_FOUND: {
+    code: 'ENTITY_NOT_FOUND',
+    key: 'errors.backend.entityNotFound',
+  },
+  ENTITY_ALREADY_EXISTS: {
+    code: 'ENTITY_ALREADY_EXISTS',
+    key: 'errors.backend.entityAlreadyExists',
+  },
+  FOREIGN_KEY_CONSTRAINT_FAILED: {
+    code: 'FOREIGN_KEY_CONSTRAINT_FAILED',
+    key: 'errors.backend.foreignKeyConstraintFailed',
+  },
+  VALIDATION_ERROR: {
+    code: 'VALIDATION_ERROR',
+    key: 'errors.backend.validation',
+  },
+  INTERNAL_ERROR: { code: 'INTERNAL_ERROR', key: 'errors.backend.internal' },
+  EXPIRED_TOKEN: { code: 'EXPIRED_TOKEN', key: 'errors.backend.expiredToken' },
+  LIMIT_REACHED: { code: 'LIMIT_REACHED', key: 'errors.backend.limitReached' },
+};
+
 const FALLBACK = { code: 'UNKNOWN' as const, key: 'errors.auth.unknown' };
 
 export function toAppError(error: any): AppError {
+  console.log(error);
   const fbCode: string | undefined = error?.code;
-  const mapping = (fbCode && FIREBASE_TO_APP[fbCode]) || FALLBACK;
+  const beCode: string | undefined = error?.code;
+  const mapping =
+    (fbCode && FIREBASE_TO_APP[fbCode]) ||
+    (beCode && BACKEND_TO_APP[beCode]) ||
+    FALLBACK;
+
   return {
     code: mapping.code,
     key: mapping.key,

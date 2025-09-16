@@ -1,23 +1,19 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as yup from 'yup';
 import Button from '../../components/Button';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { Input } from '../../components/Auth/Input';
 import { useTranslation } from 'react-i18next';
-import Password from '../../assets/icons/password.svg';
+import Password from '../../assets/icons/password.svg'; 
 import Eye from '../../assets/icons/password-eye-open.svg';
 import EyeClose from '../../assets/icons/password-eye-close.svg';
-import { useAuthStore } from '../../store/authStore';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Spacer from '../../components/Spacer';
 import { FormError } from '../../components/Auth/FormError';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AuthParamList } from '../../navigations/types';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { resetPassword } from '../../services/auth/auth.service';
 
@@ -67,6 +63,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   });
 
   const onSubmit = async (data: FormData) => {
+    Keyboard.dismiss();
     setLoading(true);
     const { error } = await resetPassword(
       identifier,

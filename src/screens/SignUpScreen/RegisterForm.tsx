@@ -85,7 +85,7 @@ export const RegisterForm = () => {
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
-    const exists = await checkEmail(data.identifier);
+    const { exists, error } = await checkEmail(data.identifier);
     if (exists) {
       setError('root', { message: t('errors.auth.emailAlreadyInUse') });
       setLoading(false);

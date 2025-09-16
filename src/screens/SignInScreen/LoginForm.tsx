@@ -16,7 +16,10 @@ import Email from '../../assets/icons/email.svg';
 import Password from '../../assets/icons/password.svg';
 import Eye from '../../assets/icons/password-eye-open.svg';
 import EyeClose from '../../assets/icons/password-eye-close.svg';
-import { signInWithPassword } from '../../services/auth/auth.service';
+import {
+  sendVerificationCode,
+  signInWithPassword,
+} from '../../services/auth/auth.service';
 import { useAuthStore } from '../../store/authStore';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPOGRAPHY } from '../../theme/typography';
@@ -27,6 +30,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
 import PhoneInput from '../../components/Auth/PhoneInput';
+import { getProfile } from '../../services/profile/profile.service';
+import { decideNextStep } from '../../utils/handlers';
 
 const schema = yup.object().shape({
   identifier: yup
@@ -104,27 +109,59 @@ export const LoginForm = () => {
   const onSubmit = async (data: FormData) => {
     setLoading(true);
     clearErrors('root');
-    if (getChannel(data.identifier) === 'email') {
+    try {
+      if (getChannel(data.identifier) !== 'email') {
+        throw new Error('Unsupported channel');
+      }
       const { user, error } = await signInWithPassword(
         data.identifier,
         data.password,
       );
       if (error) {
-        setError('root', {
-          type: 'manual',
-          message: t(error.key),
-        });
-      } else if (user) {
-        setUser(user);
-        setAuthenticated(true);
-      } else {
-        setError('root', {
-          type: 'manual',
-          message: t('error.unknown'),
-        });
+        setError('root', { type: 'manual', message: t(error.key) });
+        return;
       }
+      if (!user) {
+        setError('root', { type: 'manual', message: t('error.unknown') });
+        return;
+      }
+      setUser(user); // store’a koy
+      const decision = await decideNextStep(user);
+      switch (decision.step) {
+        case 'VERIFY_EMAIL':
+          await sendVerificationCode(data.identifier);
+          navigation.navigate('VerifyOtp', {
+            transition: 'slide_from_right',
+            identifier: data.identifier,
+            type: 'signup',
+          });
+          return;
+        case 'COMPLETE_PROFILE':
+          navigation.navigate('Storyboard', {
+            transition: 'slide_from_right',
+          }); // veya 'CreateProfile'
+          return;
+        case 'HOME':
+          setAuthenticated(true);
+          return;
+        case 'ERROR':
+        default:
+          if (decision.error) {
+            setError('root', {
+              type: 'manual',
+              message: t(decision.error.key),
+            });
+          } else {
+            setError('root', { type: 'manual', message: t('error.unknown') });
+          }
+          return;
+      }
+    } catch (e) {
+      console.error(e);
+      setError('root', { type: 'manual', message: t('error.unknown') });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
