@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -8,6 +8,7 @@ import {
 import { TYPOGRAPHY } from '../../../theme/typography';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../../theme/colors';
+import { usePopupStore } from '../../../store/popupStore';
 
 type ItemCardProps = {
   image: string;
@@ -15,6 +16,7 @@ type ItemCardProps = {
   description: string;
   amount: string;
   currency: string;
+  id: string;
 };
 
 const ItemCard: React.FC<ItemCardProps> = ({
@@ -23,10 +25,17 @@ const ItemCard: React.FC<ItemCardProps> = ({
   description,
   amount,
   currency,
+  id,
 }) => {
   const { theme } = useTheme();
+  const { setItem } = usePopupStore();
   return (
-    <View style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}>
+    <TouchableOpacity
+      style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
+      onPress={() =>
+        setItem({ name, description, amount, currency, image, id })
+      }
+    >
       <View style={{ flexDirection: 'row' }}>
         <Image source={{ uri: image }} style={styles.image} />
         <View>
@@ -43,7 +52,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
       <Text style={[styles.name, { color: theme.colors.onBackground }]}>
         {amount + ' ' + currency}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 };
 

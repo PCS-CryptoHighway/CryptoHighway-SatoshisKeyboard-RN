@@ -8,6 +8,7 @@ import {
   Image,
   Pressable,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
@@ -15,6 +16,7 @@ import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import { getAuth, signOut } from '@react-native-firebase/auth';
 import { useAuthStore } from '../../store/authStore';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3'; // geçici varsayılan url
 
@@ -24,6 +26,7 @@ const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
   options,
 }) => {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const title =
     typeof options.headerTitle === 'string'
@@ -34,6 +37,10 @@ const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
     <View
       style={[
         styles.container,
+        {
+          paddingTop: insets.top + verticalScale(12),
+          paddingBottom: verticalScale(12),
+        },
         {
           backgroundColor: theme.colors.background,
           borderBottomWidth: 1,
@@ -64,7 +71,6 @@ const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    height: verticalScale(53),
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',

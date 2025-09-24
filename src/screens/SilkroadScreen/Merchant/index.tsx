@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import Search from '../../../components/Search';
 import { StyleSheet, Text, View } from 'react-native';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../../theme/typography';
@@ -17,7 +13,6 @@ const Merchant = () => {
   const { theme } = useTheme();
   const [search, setSearch] = useState<string>('');
   const [filter, setFilter] = useState<string>('All');
-
   return (
     <View style={styles.container}>
       <View style={{ marginBottom: 16 }}>

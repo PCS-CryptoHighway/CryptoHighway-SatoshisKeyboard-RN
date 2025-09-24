@@ -216,6 +216,7 @@ export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
           width={verticalScale(16)}
           height={verticalScale(16)}
           transform={[{ translateY: verticalScale(2) }]}
+          color={theme.colors.onBackground}
         />
         <Text style={[styles.footer, { color: theme.colors.onBackground }]}>
           {t('info')}

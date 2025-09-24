@@ -164,5 +164,11 @@
       "skip": "Skip"
     },
     "button": "Continue"
+  },
+  "silkroad": {
+    "popup": {
+      "bid": "BID/ASK",
+      "buy": "BUY"
+    }
   }
 }

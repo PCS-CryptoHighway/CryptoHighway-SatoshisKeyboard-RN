@@ -55,6 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
         },
         buttonStyle,
       ]}
+      activeOpacity={0.8}
     >
       {loading ? (
         <ActivityIndicator
@@ -90,8 +91,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: {
-    fontWeight: 'bold',
-    fontFamily: 'montserratBold',
+    fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(16),
   },
 });
