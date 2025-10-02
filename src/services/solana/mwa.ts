@@ -3,30 +3,31 @@ import {
   Web3MobileWallet,
 } from '@solana-mobile/mobile-wallet-adapter-protocol-web3js';
 import { Buffer } from 'buffer';
+import {
+  createSolanaWalletChallenge,
+  linkSolanaWallet,
+} from './solana.service';
+import bs58 from 'bs58';
 
 export const APP_IDENTITY = {
   name: 'CryptoHighway',
   uri: 'https://cryptohighway.app',
 };
 
-export async function authorizeSolanaWallet() {
-  return await transact(async (wallet: Web3MobileWallet) => {
-    const authResult = await wallet.authorize({
-      chain: 'solana:devnet',
-      identity: APP_IDENTITY,
-    });
-    return authResult;
-  });
-}
-
-export async function signChallenge(message: string) {
+export async function signChallenge() {
   return await transact(async (wallet: Web3MobileWallet) => {
     const auth = await wallet.authorize({
       chain: 'solana:devnet',
       identity: APP_IDENTITY,
     });
 
-    const messageBuffer = Buffer.from(message, 'utf8');
+    const addrBase64 = auth.accounts[0].address;
+    const publicKeyBase58 = bs58.encode(Buffer.from(addrBase64, 'base64'));
+    const { data } = await createSolanaWalletChallenge({
+      publicKey: publicKeyBase58,
+    });
+
+    const messageBuffer = Buffer.from(data.message, 'utf8');
 
     const signed = await wallet.signMessages({
       addresses: [auth.accounts[0].address],
@@ -34,7 +35,8 @@ export async function signChallenge(message: string) {
     });
 
     return {
-      publicKey: auth.accounts[0].address,
+      challengeId: data.challengeId,
+      publicKey: publicKeyBase58,
       signature: Buffer.from(signed[0]).toString('base64'),
     };
   });

@@ -8,14 +8,8 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
-import {
-  authorizeSolanaWallet,
-  signChallenge,
-} from '../../services/solana/mwa';
-import {
-  createSolanaWalletChallenge,
-  linkSolanaWallet,
-} from '../../services/solana/solana.service';
+import { signChallenge } from '../../services/solana/mwa';
+import { linkSolanaWallet } from '../../services/solana/solana.service';
 
 const LinkSolanaWalletScreen = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'linkSolanaWallet' });
@@ -23,17 +17,18 @@ const LinkSolanaWalletScreen = () => {
 
   const handleConnect = async () => {
     try {
-      const result = await authorizeSolanaWallet();
-      const { data } = await createSolanaWalletChallenge({
-        publicKey: result.accounts[0].address,
-      });
-      const { signature, publicKey } = await signChallenge(data.message);
+      const { publicKey, signature, challengeId } = await signChallenge();
       const { data: linkData } = await linkSolanaWallet({
-        challengeId: data.challengeId,
+        challengeId: challengeId,
         publicKey: publicKey,
         signature: signature,
       });
       console.log('linkSolanaWallet response', linkData);
+      if (linkData.linked) {
+        console.log('✅ Wallet linked');
+      } else {
+        console.log('❌ Wallet link failed');
+      }
     } catch (e) {
       console.error('❌ Wallet connect failed:', e);
     }
