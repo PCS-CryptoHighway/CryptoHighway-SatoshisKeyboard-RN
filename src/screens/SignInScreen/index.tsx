@@ -27,7 +27,6 @@ type SignInScreenNavProps = NativeStackScreenProps<AuthParamList, 'SignIn'>;
 const SignInScreen: React.FC<SignInScreenNavProps> = ({ navigation }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'signin' });
   const { theme } = useTheme();
-  console.log('Deneme');
 
   return (
     <KeyboardAvoidingView

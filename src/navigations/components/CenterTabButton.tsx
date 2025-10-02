@@ -129,7 +129,9 @@ const CenterTabButton: React.FC<Props> = ({
             style={[
               styles.cancelFab,
               {
-                bottom: verticalScale(32 + 12),
+                bottom:
+                  verticalScale(32) +
+                  (insets.bottom === 0 ? verticalScale(12) : 0),
               },
             ]}
           >
@@ -147,10 +149,7 @@ const CenterTabButton: React.FC<Props> = ({
               styles.menuAnchor,
               {
                 alignSelf: 'center',
-                bottom:
-                  insets.bottom +
-                  verticalScale(tabBarHeight) +
-                  moderateScale(16),
+                bottom: verticalScale(tabBarHeight) + moderateScale(16),
               },
             ]}
           >

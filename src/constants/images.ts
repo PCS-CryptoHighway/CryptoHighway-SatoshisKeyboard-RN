@@ -13,4 +13,6 @@ export const IMAGES = {
   story2: require('../assets/images/story-2.png'),
   story3: require('../assets/images/story-3.png'),
   story4: require('../assets/images/story-4.png'),
+  usd_logo: require('../assets/images/usd-logo.png'),
+  default_item_image: require('../assets/images/joystick.png'),
 };

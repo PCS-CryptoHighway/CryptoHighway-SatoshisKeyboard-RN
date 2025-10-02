@@ -12,3 +12,13 @@ export interface ICreateProfile {
   platform: string;
   avatarUrl?: string;
 }
+
+export interface IWallet {
+  id: string;
+  userId: string;
+  usdBalance: string;
+  pcsBalance: string;
+  usdtBalance?: string;
+  pixBalance?: string;
+  solanaWalletAddress?: string;
+}

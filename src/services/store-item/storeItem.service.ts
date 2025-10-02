@@ -1,0 +1,69 @@
+import { Params, toQueryParam, toSortParam } from '../apiClient';
+import { IStoreItem } from './storeItem.types';
+import { apiClient } from '../apiClient';
+import { toAppError } from '../../utils/error';
+
+export const getStoreItems = async ({
+  cursor,
+  limit,
+  query,
+  search,
+  sort,
+}: Params) => {
+  try {
+    const {
+      data,
+      error,
+      cursor: cursorResponse,
+      limit: limitResponse,
+    } = await apiClient.get<IStoreItem[]>('/store/items', {
+      params: {
+        cursor,
+        limit,
+        query: toQueryParam(query),
+        search,
+        sort: toSortParam(sort),
+      },
+    });
+    if (error) {
+      throw error;
+    }
+    console.log('getStoreItems -> ', {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+    });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    console.error('getStoreItems error', error);
+    throw toAppError(error);
+  }
+};
+
+export const buyStoreItem = async (id: string) => {
+  try {
+    const { error } = await apiClient.post(`/store/items/${id}/purchase`);
+    if (error) {
+      throw error;
+    }
+    console.log('buyStoreItem success');
+    return;
+  } catch (error) {
+    console.error('buyStoreItem error', error);
+    throw toAppError(error);
+  }
+};
+
+export const bidStoreItem = async (id: string, bid: string) => {
+  try {
+    const { error } = await apiClient.post(`/store/items/${id}/bid`, { bid });
+    if (error) {
+      throw error;
+    }
+    console.log('bidStoreItem success');
+    return;
+  } catch (error) {
+    console.error('bidStoreItem error', error);
+    throw toAppError(error);
+  }
+};

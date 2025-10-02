@@ -11,19 +11,19 @@ import { COLORS } from '../../../theme/colors';
 import { usePopupStore } from '../../../store/popupStore';
 
 type ItemCardProps = {
-  image: string;
+  imageUrl: string;
   name: string;
   description: string;
-  amount: string;
+  price: string;
   currency: string;
   id: string;
 };
 
 const ItemCard: React.FC<ItemCardProps> = ({
-  image,
+  imageUrl,
   name,
   description,
-  amount,
+  price,
   currency,
   id,
 }) => {
@@ -33,11 +33,11 @@ const ItemCard: React.FC<ItemCardProps> = ({
     <TouchableOpacity
       style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
       onPress={() =>
-        setItem({ name, description, amount, currency, image, id })
+        setItem({ name, description, price, currency, imageUrl, id })
       }
     >
       <View style={{ flexDirection: 'row' }}>
-        <Image source={{ uri: image }} style={styles.image} />
+        <Image source={{ uri: imageUrl }} style={styles.image} />
         <View>
           <Text style={[styles.name, { color: theme.colors.onBackground }]}>
             {name}
@@ -50,7 +50,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
         </View>
       </View>
       <Text style={[styles.name, { color: theme.colors.onBackground }]}>
-        {amount + ' ' + currency}
+        {price + ' ' + currency}
       </Text>
     </TouchableOpacity>
   );

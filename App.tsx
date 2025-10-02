@@ -1,3 +1,4 @@
+import 'react-native-url-polyfill/auto';
 import React from 'react';
 import AppNavigator from './src/navigations/AppNavigator';
 import { initializeI18Next } from './src/localization/i18n';

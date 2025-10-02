@@ -1,6 +1,7 @@
-import { AppError } from '../utils/error';
+import { API_URL } from '@env';
+import { useAuthStore } from '../store/authStore';
+import { getIdToken } from '@react-native-firebase/auth';
 
-// src/core/apiClient.ts
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export type ApiError = {
@@ -17,16 +18,33 @@ export type ApiClientOptions = {
   timeoutMs?: number; // default: 15000
 };
 
-export type ApiResponse<T> = SuccessApiResponse<T> | ErrorApiResponse;
-
-type SuccessApiResponse<T> = {
-  data: T;
-  error: undefined;
+export type UrlParams = {
+  cursor?: string;
+  limit?: number;
+  query?: string | string[]; // <--- önemli
+  search?: string;
+  sort?: string; // <--- önemli
+  page?: number;
+  size?: number;
 };
 
-type ErrorApiResponse = {
+// ---- NEW: ortak options tipi
+type RequestOptions = {
+  headers?: Record<string, string>;
+  params?: UrlParams;
+};
+
+type Ok<T> = {
+  data: T;
+  limit?: number;
+  cursor?: string;
+  error: undefined;
+};
+type Err = {
   data: undefined;
-  error: AppError;
+  limit?: undefined;
+  cursor?: undefined;
+  error: ApiError;
 };
 
 export class ApiClient {
@@ -45,15 +63,32 @@ export class ApiClient {
     this.timeoutMs = opts.timeoutMs ?? 15000;
   }
 
+  // ------ OVERLOADS ------
   async request<T>(
     path: string,
     method: HttpMethod,
     body?: unknown,
-    options?: { headers?: Record<string, string> },
-  ): Promise<{ data?: T; error?: ApiError }> {
-    const url = path.startsWith('http') ? path : `${this.baseURL}${path}`;
-    const token = this.getToken ? await this.getToken() : undefined;
+    options?: RequestOptions,
+  ): Promise<Ok<T> | Err>;
 
+  // ------ IMPLEMENTATION ------
+  async request<T>(
+    path: string,
+    method: HttpMethod,
+    body?: unknown,
+    options?: RequestOptions,
+  ): Promise<Ok<T> | Err> {
+    const basePlusPath = path.startsWith('http')
+      ? path
+      : `${this.baseURL}${path.startsWith('/') ? '' : '/'}${path}`;
+    const urlObj = new URL(basePlusPath);
+
+    if (options?.params) {
+      appendParams(urlObj.searchParams, options.params);
+    }
+    const url = urlObj.toString();
+
+    const token = this.getToken ? await this.getToken() : undefined;
     const isFormData =
       typeof FormData !== 'undefined' && body instanceof FormData;
 
@@ -62,7 +97,6 @@ export class ApiClient {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options?.headers ?? {}),
     };
-
     if (isFormData) delete headers['Content-Type'];
 
     const init: RequestInit = {
@@ -80,64 +114,154 @@ export class ApiClient {
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
     try {
+      console.log('request url -> ', url);
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
 
+      // 204: veri yok -> data: undefined döndür (Ok yerine pratikte "boş başarı")
+      if (res.status === 204) {
+        return { data: undefined as unknown as T, error: undefined };
+      }
+
       const text = await res.text();
-      const data = safeJsonParse(text);
-      console.log('data -> ', data);
+      const payload = safeJsonParse(text);
 
       if (!res.ok) {
+        const error: ApiError =
+          payload && typeof payload === 'object'
+            ? { ...(payload as any), status: res.status }
+            : {
+                message: res.statusText || 'Request failed',
+                status: res.status,
+              };
+        return { data: undefined, error };
+      }
+
+      // Başarı: { data, limit?, cursor? } bekliyoruz
+      if (
+        payload &&
+        typeof payload === 'object' &&
+        'data' in (payload as any)
+      ) {
+        const obj = payload as any;
+        const limitVal =
+          typeof obj.limit === 'number' && Number.isFinite(obj.limit)
+            ? obj.limit
+            : undefined;
+        const cursorVal =
+          typeof obj.cursor === 'string' && obj.cursor.length > 0
+            ? obj.cursor
+            : undefined;
+
         return {
-          error: {
-            ...data,
-            status: res.status,
-          },
+          data: obj.data as T,
+          ...(limitVal !== undefined ? { limit: limitVal } : {}),
+          ...(cursorVal !== undefined ? { cursor: cursorVal } : {}),
+          error: undefined,
         };
       }
 
-      return { data: data as T };
+      // Beklenmedik ama 2xx başarı: data alanı yoksa data: undefined
+      return { data: undefined as unknown as T, error: undefined };
     } catch (e: any) {
       clearTimeout(timer);
+      const isAbort = e?.name === 'AbortError';
       return {
-        error: { message: e?.message ?? 'Network error' },
+        data: undefined,
+        error: {
+          message: isAbort
+            ? 'Request timed out'
+            : e?.message ?? 'Network error',
+        },
       };
     }
   }
 
-  get<T>(path: string, opts?: { headers?: Record<string, string> }) {
+  // ---- helpers artık RequestOptions kullanıyor
+  get<T>(path: string, opts?: RequestOptions) {
     return this.request<T>(path, 'GET', undefined, opts);
   }
-  post<T>(
-    path: string,
-    body?: unknown,
-    opts?: { headers?: Record<string, string> },
-  ) {
+  post<T>(path: string, body?: unknown, opts?: RequestOptions) {
     return this.request<T>(path, 'POST', body, opts);
   }
-  put<T>(
-    path: string,
-    body?: unknown,
-    opts?: { headers?: Record<string, string> },
-  ) {
+  put<T>(path: string, body?: unknown, opts?: RequestOptions) {
     return this.request<T>(path, 'PUT', body, opts);
   }
-  patch<T>(
-    path: string,
-    body?: unknown,
-    opts?: { headers?: Record<string, string> },
-  ) {
+  patch<T>(path: string, body?: unknown, opts?: RequestOptions) {
     return this.request<T>(path, 'PATCH', body, opts);
   }
-  delete<T>(path: string, opts?: { headers?: Record<string, string> }) {
+  delete<T>(path: string, opts?: RequestOptions) {
     return this.request<T>(path, 'DELETE', undefined, opts);
   }
 }
 
+// ---- NEW: params ekleme yardımcıları
+function appendParams(sp: URLSearchParams, params: RequestOptions['params']) {
+  for (const [k, v] of Object.entries(params ?? {})) {
+    if (v == null) continue;
+    if (Array.isArray(v)) {
+      for (const item of v) {
+        if (item == null) continue;
+        sp.append(k, serializeParamValue(item));
+      }
+    } else {
+      sp.append(k, serializeParamValue(v)); // overwrite yok
+    }
+  }
+}
+
+function serializeParamValue(v: string | number | boolean | Date) {
+  if (v instanceof Date) return v.toISOString();
+  return String(v);
+}
+
 function safeJsonParse(text: string) {
   try {
+    if (!text || !text.trim()) return undefined;
     return JSON.parse(text);
   } catch {
     return text;
   }
+}
+
+export const apiClient = new ApiClient({
+  baseURL: API_URL,
+  getToken: async () => {
+    const user = useAuthStore.getState().user;
+    if (user) return await getIdToken(user);
+  },
+});
+
+export type Sort = { field: string; order: 'asc' | 'desc' };
+export type Query = { field: string; value: string };
+
+// --- helpers ---
+export function toQueryParam(qs?: Query[]): string | string[] | undefined {
+  const items =
+    (qs ?? [])
+      .filter(q => q.field?.trim() && q.value?.toString().trim())
+      .map(q => `${q.field}==${q.value}`) || [];
+
+  if (items.length === 0) return undefined;
+  if (items.length === 1) return items[0];
+  return items;
+}
+
+export function toSortParam(ss?: Sort[]): string | undefined {
+  const s =
+    (ss ?? [])
+      .filter(x => x.field?.trim() && (x.order === 'asc' || x.order === 'desc'))
+      .map(x => `${x.field}:${x.order}`)
+      .join(',') || '';
+  return s ? s : undefined;
+}
+
+export interface Params {
+  cursor?: string;
+  limit?: number;
+  page?: number;
+  size?: number;
+  search?: string;
+  sort?: Sort[];
+  query?: Query[];
 }

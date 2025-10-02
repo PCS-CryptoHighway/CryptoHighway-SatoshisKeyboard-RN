@@ -1,25 +1,11 @@
-import { getIdToken } from '@react-native-firebase/auth';
-import { ApiClient, ApiResponse } from '../apiClient';
-import { useAuthStore } from '../../store/authStore';
-import { API_URL } from '@env';
-import { ICreateProfile, IProfile } from './profile.types';
+import { apiClient } from '../apiClient';
+import { ICreateProfile, IProfile, IWallet } from './profile.types';
 import { toAppError } from '../../utils/error';
 
-console.log('API_URL -> ', API_URL);
-
-const userClient = new ApiClient({
-  baseURL: API_URL,
-  getToken: async () => {
-    const user = useAuthStore.getState().user;
-    if (user) return await getIdToken(user);
-  },
-});
-
-export const getProfile = async (
-  id: string,
-): Promise<ApiResponse<IProfile | null>> => {
+export const getProfile = async (id: string) => {
   try {
-    const { data, error } = await userClient.get<IProfile>(`/users/${id}`);
+    const { data, error } = await apiClient.get<IProfile>(`/users/${id}`);
+    console.log('getProfile -> ', { data, error });
     if (error) {
       console.error(error);
       if (error?.status === 404) {
@@ -36,11 +22,9 @@ export const getProfile = async (
   }
 };
 
-export const createProfile = async (
-  profile: ICreateProfile,
-): Promise<ApiResponse<IProfile>> => {
+export const createProfile = async (profile: ICreateProfile) => {
   try {
-    const { data, error } = await userClient.post<IProfile>('/users', profile);
+    const { data, error } = await apiClient.post<IProfile>('/users', profile);
     if (error) {
       console.error(error);
       return { data: undefined, error: toAppError(error) };
@@ -49,5 +33,18 @@ export const createProfile = async (
   } catch (error) {
     console.error(error);
     return { data: undefined, error: toAppError(error) };
+  }
+};
+
+export const getWallet = async (id: string) => {
+  try {
+    const { data, error } = await apiClient.get<IWallet>(`/users/${id}/wallet`);
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw toAppError(error);
   }
 };

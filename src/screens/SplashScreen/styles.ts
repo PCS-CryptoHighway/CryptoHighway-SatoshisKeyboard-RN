@@ -5,6 +5,6 @@ export default StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 9999, // üstte dursun
+    zIndex: 9999,
   },
 });

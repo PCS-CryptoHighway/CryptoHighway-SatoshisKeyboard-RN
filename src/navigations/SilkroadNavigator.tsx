@@ -29,10 +29,12 @@ const SilkroadNavigator = () => {
       screenOptions={{
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
-          height: verticalScale(70) + verticalScale(15),
+          height:
+            verticalScale(70) +
+            (insets.bottom === 0 ? verticalScale(15) : insets.bottom),
           borderTopWidth: 0,
           paddingBottom: Platform.select({
-            android: verticalScale(15),
+            android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
             ios: insets.bottom,
           }),
         },

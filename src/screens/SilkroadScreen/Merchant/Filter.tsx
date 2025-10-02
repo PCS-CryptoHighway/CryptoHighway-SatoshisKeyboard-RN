@@ -12,8 +12,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-
-const filterList = ['All', 'MineRift', 'PVPArena', 'MergeFall'];
+import { useGames } from '../../../hook/game/game.hook';
 
 type FilterProps = {
   filter: string;
@@ -22,6 +21,10 @@ type FilterProps = {
 };
 
 const Filter: React.FC<FilterProps> = ({ filter, onFilter, style }) => {
+  const { data } = useGames();
+
+  const filterData = [{ name: 'All', id: 'all' }, ...(data ?? [])];
+
   return (
     <ScrollView
       horizontal
@@ -30,12 +33,12 @@ const Filter: React.FC<FilterProps> = ({ filter, onFilter, style }) => {
       showsHorizontalScrollIndicator={false}
       overScrollMode="never"
     >
-      {filterList.map((value, index) => (
+      {filterData.map((value, index) => (
         <FilterCard
-          key={index}
-          filter={value}
-          focused={value === filter}
-          onFilter={onFilter}
+          key={value.id ?? index}
+          filter={value.name}
+          focused={value.id === filter}
+          onFilter={() => onFilter(value.id)}
           style={styles.filterContainer}
         />
       ))}

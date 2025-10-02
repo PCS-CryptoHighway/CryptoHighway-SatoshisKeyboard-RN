@@ -1,12 +1,12 @@
 import { create } from 'zustand';
-import { ItemCardView } from '../screens/SilkroadScreen/Merchant/ItemList';
+import { IStoreItem } from '../services/store-item/storeItem.types';
 
 type PopupStoreState = {
-  item: ItemCardView | null;
-  setItem: (item: ItemCardView | null) => void;
+  item: IStoreItem | null;
+  setItem: (item: IStoreItem | null) => void;
 };
 
 export const usePopupStore = create<PopupStoreState>(set => ({
   item: null,
-  setItem: (item: ItemCardView | null) => set({ item }),
+  setItem: (item: IStoreItem | null) => set({ item }),
 }));

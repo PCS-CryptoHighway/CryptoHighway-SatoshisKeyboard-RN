@@ -1,4 +1,10 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   FlatList,
   ListRenderItem,
@@ -8,56 +14,37 @@ import {
 } from 'react-native';
 import CaravanTitle from './CaravanTitle';
 import CaravanFilter from './CaravanFilter';
-import CaravanCard from './CaravanCard';
 import TopupCard from './TopupCard';
 import RightCircle from '../../../assets/icons/right-circle.svg';
-import { IMAGES } from '../../../constants/images';
 import { COLORS } from '../../../theme/colors';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
-
-type CaravanProps = {};
+import TopUpBackgroundImage from './TopUpBackgroundImage';
+import ItemCard from './ItemCard';
+import { IMAGES } from '../../../constants/images';
+import { useCurrentRotation } from '../../../hook/silkroad/silkroad.hook';
+import { useTopUps } from '../../../hook/silkroad/silkroad.hook';
+// 🔌 hooks
 
 export type Currency = 'USD' | 'PCS';
 
-type CaravanItem = {
-  id: string;
-  amount: string;
-  amountCurrency: string;
-  topupAmount: string;
-};
+type Filter = Currency | 'Items';
 
-const Caravan: React.FC<CaravanProps> = () => {
-  const [filter, setFilter] = useState<string>('PCS');
+const Caravan = () => {
+  const [filter, setFilter] = useState<Filter>('PCS');
 
   const handleFilterChange = useCallback((next: string) => {
-    setFilter(next);
+    // güvenli cast: dışarıdan zaten PCS | USD | Items geliyor
+    setFilter(next as Filter);
   }, []);
-
-  const data: CaravanItem[] = useMemo(
-    () => [
-      { id: '1', amount: '0.05', amountCurrency: '$', topupAmount: '1' },
-      { id: '2', amount: '0.10', amountCurrency: '$', topupAmount: '5' },
-      { id: '3', amount: '0.15', amountCurrency: '$', topupAmount: '10' },
-      { id: '4', amount: '0.20', amountCurrency: '$', topupAmount: '25' },
-      { id: '5', amount: '0.25', amountCurrency: '$', topupAmount: '50' },
-      { id: '6', amount: '0.30', amountCurrency: '$', topupAmount: '100' },
-      { id: '7', amount: '0.35', amountCurrency: '$', topupAmount: '250' },
-      { id: '8', amount: '0.40', amountCurrency: '$', topupAmount: '500' },
-      { id: '9', amount: '0.45', amountCurrency: '$', topupAmount: '1K' },
-      { id: '10', amount: '0.50', amountCurrency: '$', topupAmount: '10K' },
-    ],
-    [],
-  );
 
   // --- layout metrics ---
   const ITEM_WIDTH = horizontalScale(86);
   const ITEM_GAP = horizontalScale(25);
   const PAGE = 3;
 
-  // FlatList ref & visible indices
-  const listRef = useRef<FlatList<CaravanItem>>(null);
+  // list ref & visible indices
+  const listRef = useRef<FlatList<any>>(null);
   const [firstVisibleIndex, setFirstVisibleIndex] = useState<number>(0);
-  const [lastVisibleIndex, setLastVisibleIndex] = useState<number>(0);
 
   const onViewableItemsChanged = useRef(
     ({
@@ -67,11 +54,8 @@ const Caravan: React.FC<CaravanProps> = () => {
     }) => {
       const indices = viewableItems
         .map(v => (typeof v.index === 'number' ? v.index : NaN))
-        .filter(n => Number.isFinite(n)) as number[];
-      if (indices.length > 0) {
-        setFirstVisibleIndex(Math.min(...indices));
-        setLastVisibleIndex(Math.max(...indices));
-      }
+        .filter(Number.isFinite) as number[];
+      if (indices.length > 0) setFirstVisibleIndex(Math.min(...indices));
     },
   ).current;
 
@@ -80,33 +64,117 @@ const Caravan: React.FC<CaravanProps> = () => {
     minimumViewTime: 50,
   }).current;
 
+  // --- data via hooks ---
+  const {
+    data: rotationPages,
+    isLoading: isRotationLoading,
+    isFetchingNextPage: isRotationFetchingNext,
+    fetchNextPage: fetchNextRotation,
+    hasNextPage: hasNextRotation,
+    refetch: refetchRotation,
+  } = useCurrentRotation();
+
+  const {
+    data: topupPages,
+    isLoading: isTopupLoading,
+    isFetchingNextPage: isTopupFetchingNext,
+    fetchNextPage: fetchNextTopups,
+    hasNextPage: hasNextTopups,
+    refetch: refetchTopups,
+  } = useTopUps(filter === 'PCS' || filter === 'USD' ? filter : 'PCS'); // param gerekli; Items iken önemli değil
+
+  // flatten helpers
+  const topups = useMemo(
+    () => (topupPages?.pages ?? []).flatMap(p => p.data),
+    [topupPages],
+  );
+
+  const items = useMemo(
+    () => (rotationPages?.pages ?? []).flatMap(p => p.data),
+    [rotationPages],
+  );
+
+  // aktif listedeki veri + loading flags + nextpage fetch
+  const { listData, isLoading, isFetchingNext, fetchNext, hasNext } =
+    useMemo(() => {
+      if (filter === 'Items') {
+        return {
+          listData: items,
+          isLoading: isRotationLoading,
+          isFetchingNext: isRotationFetchingNext,
+          fetchNext: fetchNextRotation,
+          hasNext: hasNextRotation,
+        };
+      }
+      return {
+        listData: topups,
+        isLoading: isTopupLoading,
+        isFetchingNext: isTopupFetchingNext,
+        fetchNext: fetchNextTopups,
+        hasNext: hasNextTopups,
+      };
+    }, [
+      filter,
+      items,
+      topups,
+      isRotationLoading,
+      isRotationFetchingNext,
+      fetchNextRotation,
+      hasNextRotation,
+      isTopupLoading,
+      isTopupFetchingNext,
+      fetchNextTopups,
+      hasNextTopups,
+    ]);
+
+  // filtre değiştiğinde başa sar
+  useEffect(() => {
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    setFirstVisibleIndex(0);
+    // mevcut filtre veri kaynağını tazele
+    if (filter === 'Items') refetchRotation();
+    else refetchTopups();
+  }, [filter, refetchRotation, refetchTopups]);
+
   const scrollBy = useCallback(
     (delta: number) => {
       const target = Math.max(
         0,
-        Math.min(data.length - 1, firstVisibleIndex + delta),
+        Math.min(Math.max(0, listData.length - 1), firstVisibleIndex + delta),
       );
       listRef.current?.scrollToIndex({ index: target, animated: true });
     },
-    [firstVisibleIndex, data.length],
+    [firstVisibleIndex, listData.length],
   );
 
-  const renderItem: ListRenderItem<CaravanItem> = ({ item }) => (
-    <CaravanCard
-      from={
-        <TopupCard currency={filter as Currency} amount={item.topupAmount} />
-      }
-      backgroundImage={IMAGES.pcs_logo}
-      amount={item.amount}
-      amountCurrency={item.amountCurrency}
-    />
-  );
+  // renderers
+  const renderItem: ListRenderItem<any> = ({ item }) =>
+    filter === 'Items' ? (
+      <ItemCard
+        id={item.id}
+        name={item.category}
+        //Fixme: item.imageUrl is not working
+        image={IMAGES.default_item_image}
+        fiatAmount={item.fiatAmount}
+        fiatCurrency={item.fiatCurrency}
+      />
+    ) : (
+      <TopupCard
+        id={item.id}
+        backgroundImage={<TopUpBackgroundImage type={filter as Currency} />}
+        fiatAmount={item.fiatAmount}
+        fiatCurrency={item.fiatCurrency}
+        toCurrency={item.toCurrency}
+        toAmount={item.toAmount}
+      />
+    );
 
   const canScrollLeft = firstVisibleIndex > 0;
-  const canScrollRight = firstVisibleIndex + PAGE < data.length;
+  const canScrollRight =
+    firstVisibleIndex + PAGE < Math.max(0, listData.length);
 
   const getItemLayout = useCallback(
-    (data: ArrayLike<CaravanItem> | null | undefined, index: number) => {
+    (_data: ArrayLike<any> | null | undefined, index: number) => {
       const length = ITEM_WIDTH;
       const offset = index * (ITEM_WIDTH + ITEM_GAP);
       return { length, offset, index };
@@ -115,8 +183,8 @@ const Caravan: React.FC<CaravanProps> = () => {
   );
 
   const snapToOffsets = useMemo(
-    () => data.map((_, i) => i * (ITEM_WIDTH + ITEM_GAP)),
-    [data, ITEM_WIDTH, ITEM_GAP],
+    () => listData.map((_, i) => i * (ITEM_WIDTH + ITEM_GAP)),
+    [listData, ITEM_WIDTH, ITEM_GAP],
   );
 
   const onScrollToIndexFailed = useCallback(
@@ -135,6 +203,12 @@ const Caravan: React.FC<CaravanProps> = () => {
     [],
   );
 
+  const onEndReached = useCallback(() => {
+    if (hasNext && !isFetchingNext) {
+      fetchNext();
+    }
+  }, [hasNext, isFetchingNext, fetchNext]);
+
   return (
     <View style={styles.container}>
       <CaravanTitle />
@@ -144,7 +218,7 @@ const Caravan: React.FC<CaravanProps> = () => {
         <FlatList
           ref={listRef}
           horizontal
-          data={data}
+          data={listData}
           renderItem={renderItem}
           keyExtractor={item => item.id}
           showsHorizontalScrollIndicator={false}
@@ -160,7 +234,16 @@ const Caravan: React.FC<CaravanProps> = () => {
           initialNumToRender={5}
           maxToRenderPerBatch={5}
           windowSize={5}
+          onEndReachedThreshold={0.5}
+          onEndReached={onEndReached}
+          // basit bir loading boşluğu göstermek istersen:
+          ListEmptyComponent={
+            isLoading ? (
+              <View style={{ width: ITEM_WIDTH, height: verticalScale(105) }} />
+            ) : null
+          }
         />
+
         {canScrollLeft && (
           <TouchableOpacity
             style={styles.leftCircle}

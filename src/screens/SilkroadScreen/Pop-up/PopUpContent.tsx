@@ -1,6 +1,5 @@
 import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import { ItemCardView } from '../Merchant/ItemList';
 import { TYPOGRAPHY } from '../../../theme/typography';
 import {
   horizontalScale,
@@ -12,19 +11,27 @@ import { Button } from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import Info from '../../../assets/icons/info.svg';
+import { IStoreItem } from '../../../services/store-item/storeItem.types';
+import {
+  useBidStoreItem,
+  useBuyStoreItem,
+} from '../../../hook/silkroad/silkroad.hook';
 
-type PopUpContentProps = { item: ItemCardView };
+type PopUpContentProps = { item: IStoreItem };
 
 const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   const { theme } = useTheme();
-  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.popup' }); // t('bidAsk'), t('buy') gibi
+  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.popup' });
   const [isBidMode, setIsBidMode] = useState(false);
   const [bidText, setBidText] = useState('');
   const inputRef = useRef<TextInput>(null);
+  const { mutateAsync: bidStoreItemAsync, isPending: isBidPending } =
+    useBidStoreItem(item.id);
+  const { mutateAsync: buyStoreItemAsync, isPending: isBuyPending } =
+    useBuyStoreItem(item.id);
 
   useEffect(() => {
     if (isBidMode) {
-      // küçük bir gecikme ile fokus daha güvenli
       const id = setTimeout(() => inputRef.current?.focus(), 50);
       return () => clearTimeout(id);
     }
@@ -34,28 +41,31 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
     setIsBidMode(true);
   };
 
-  const handleSubmitBid = () => {
-    // TODO: bid submit et
-    // console.log('submit bid', bidText);
+  const handleSubmitBid = async () => {
+    console.log('handleSubmitBid');
+    await bidStoreItemAsync(bidText);
     setIsBidMode(false);
     setBidText('');
   };
 
-  const handleBuy = () => {
-    // TODO: buy action
+  const handleBuy = async () => {
+    console.log('handleBuy');
+    await buyStoreItemAsync();
   };
+
+  const isPending = isBidPending || isBuyPending;
 
   return (
     <View style={styles.container}>
       <Spacer height={verticalScale(12)} />
-      <Image source={{ uri: item.image }} style={styles.image} />
+      <Image source={{ uri: item.imageUrl }} style={styles.image} />
       <Spacer height={verticalScale(8)} />
       <View style={styles.titleContainer}>
         <Text style={[styles.title, { color: theme.colors.onBackground }]}>
           {item.name}
         </Text>
         <Text style={[styles.price, { color: theme.colors.onBackground }]}>
-          {item.amount} {item.currency}
+          {item.price} {item.currency}
         </Text>
       </View>
       <Spacer height={verticalScale(8)} />
@@ -90,6 +100,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
               label={t('bid') /* "BID/ASK" */}
               onPress={handleBidToggle}
               style={[styles.button, styles.buttonText]}
+              loading={isPending}
             />
           )}
         </View>
@@ -101,6 +112,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
           onPress={isBidMode ? handleSubmitBid : handleBuy}
           style={[styles.button, styles.buttonText]}
           disabled={isBidMode && !bidText} // input boşsa disable edebilirsin (opsiyonel)
+          loading={isPending}
         />
       </View>
 

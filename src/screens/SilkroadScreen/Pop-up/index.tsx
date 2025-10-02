@@ -7,7 +7,6 @@ import {
   moderateScale,
 } from '../../../utils/metrics';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { ItemCardView } from '../Merchant/ItemList';
 import { usePopupStore } from '../../../store/popupStore';
 import PopUpContent from './PopUpContent';
 import Animated, {
@@ -17,9 +16,10 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import { IStoreItem } from '../../../services/store-item/storeItem.types';
 
 type BuyPopUpProps = {
-  item: ItemCardView | null;
+  item: IStoreItem | null;
 };
 
 const ENTER_DURATION = 320;

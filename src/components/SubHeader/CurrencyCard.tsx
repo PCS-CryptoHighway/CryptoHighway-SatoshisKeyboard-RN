@@ -1,7 +1,11 @@
 import React from 'react';
 import { StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale } from '../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
 
 type CurrencyCardProps = {
   currency: string;
@@ -37,7 +41,8 @@ export default React.memo(CurrencyCard);
 
 const styles = StyleSheet.create({
   container: {
-    height: '100%',
+    width: horizontalScale(40),
+    height: verticalScale(30),
     justifyContent: 'center',
     alignItems: 'center',
     padding: 4,

@@ -1,23 +1,80 @@
-import { StyleSheet, Text, View } from 'react-native';
-import styles from './styles';
+// src/screens/SplashScreen/index.tsx
+import React, { useMemo, useRef, useState } from 'react';
+import { Animated, Dimensions, StyleSheet, View, Platform } from 'react-native';
 import Video from 'react-native-video';
 import { useAppStore } from '../../store/appStore';
 
+const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
+
 export default function SplashScreen() {
-  const setSplashFinished = useAppStore(state => state.setSplashFinished);
+  const setSplashFinished = useAppStore(s => s.setSplashFinished);
+  const [ready, setReady] = useState(false);
+  const opacity = useRef(new Animated.Value(0)).current;
+
+  const videoStyle = useMemo(
+    () => [
+      {
+        width: SCREEN_W,
+        height: SCREEN_H,
+        position: 'absolute',
+        top: 0,
+        left: 0,
+      },
+    ],
+    [],
+  );
+
+  const fadeIn = () => {
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 120,
+      useNativeDriver: true,
+    }).start(() => setReady(true));
+  };
+
   return (
-    <View style={styles.container}>
-      <Video
-        source={require('../../assets/video/splash-screen-video.mp4')}
-        style={StyleSheet.absoluteFill}
-        resizeMode="cover"
-        repeat={false}
-        muted
-        playInBackground={false}
-        playWhenInactive={false}
-        controls={false}
-        onEnd={() => setSplashFinished(true)}
-      />
+    <View style={styles.container} pointerEvents="none">
+      {/* Arka planı doldurup ilk frame shimmer’ını gizlemek için siyah katman */}
+      <View style={styles.backdrop} />
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
+        <Video
+          source={require('../../assets/video/splash-screen-video.mp4')}
+          style={videoStyle as any}
+          resizeMode="cover"
+          repeat={false}
+          muted
+          paused={false}
+          controls={false}
+          // OS media UI kapatma
+          playInBackground={false}
+          playWhenInactive={false}
+          allowsExternalPlayback={false}
+          disableFocus
+          // Android flicker/aspect fix denemesi:
+          {...(Platform.OS === 'android'
+            ? { useTextureView: false, hideShutterView: true }
+            : {})}
+          // İlk frame render tamamlanınca görünür yap
+          onLoad={() => fadeIn()}
+          // Bazı cihazlarda artifact’ı azaltır
+          onReadyForDisplay={() => {
+            if (!ready) fadeIn();
+          }}
+          onEnd={() => setSplashFinished(true)}
+        />
+      </Animated.View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 9999,
+    backgroundColor: 'black', // ölçü oturana kadar güvenli
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'black',
+  },
+});

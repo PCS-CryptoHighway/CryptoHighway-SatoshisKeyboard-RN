@@ -1,11 +1,14 @@
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
-import React from 'react';
+import React, { useMemo } from 'react';
 import LeftCard from './LeftCard';
 import Signal from '../../assets/icons/signal.svg';
 import Ellipse from '../../assets/icons/ellipse.svg';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import CurrencyCard from './CurrencyCard';
+import { useWallet } from '../../hook/profile/profile.hook';
+import { toNum } from '../../utils/numbers';
+import { formatCompact } from '../../utils/numbers';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
@@ -13,6 +16,24 @@ type SubHeaderProps = {
 
 const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
   const { theme } = useTheme();
+
+  const { data: wallet, isLoading, isError } = useWallet();
+
+  // Loading durumunda kısa placeholder; error’da da '-' gösterelim
+  const usdText = isLoading ? '...' : formatCompact(toNum(wallet?.usdBalance));
+  const pcsText = isLoading ? '...' : formatCompact(toNum(wallet?.pcsBalance));
+  // opsiyoneller: yoksa '-' (isteğin doğrultusunda)
+  const usdtText = isLoading
+    ? '...'
+    : wallet?.usdtBalance != null
+    ? formatCompact(toNum(wallet.usdtBalance))
+    : '-';
+  const pixText = isLoading
+    ? '...'
+    : wallet?.pixBalance != null
+    ? formatCompact(toNum(wallet.pixBalance))
+    : '-';
+
   return (
     <View style={[styles.container, style]}>
       <View
@@ -50,7 +71,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
             borderRightColor: theme.colors.text.muted2,
           }}
           currency="USD"
-          number="999K"
+          number={usdText}
         />
         <CurrencyCard
           style={{
@@ -58,7 +79,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
             borderRightColor: theme.colors.text.muted2,
           }}
           currency="PCS"
-          number="1.25K"
+          number={pcsText}
         />
         <CurrencyCard
           style={{
@@ -66,9 +87,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
             borderRightColor: theme.colors.text.muted2,
           }}
           currency="USDT"
-          number="2.15K"
+          number={usdtText}
         />
-        <CurrencyCard currency="P1X" number="2.57K" />
+        <CurrencyCard currency="P1X" number={pixText} />
       </View>
     </View>
   );

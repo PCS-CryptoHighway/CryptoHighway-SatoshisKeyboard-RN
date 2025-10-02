@@ -4,40 +4,55 @@ import {
   StyleProp,
   StyleSheet,
   ViewStyle,
+  ActivityIndicator,
+  View,
 } from 'react-native';
 import ItemCard from './ItemCard';
 import { verticalScale } from '../../../utils/metrics';
+import { IStoreItem } from '../../../services/store-item/storeItem.types';
 
 type ItemListProps = {
-  items: ItemCardView[];
+  items: IStoreItem[];
   style?: StyleProp<ViewStyle>;
-};
-
-export type ItemCardView = {
-  image: string;
-  currency: string;
-  amount: string;
-  name: string;
-  description: string;
-  id: string;
+  fetchNextPage?: () => void;
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
 };
 
 const ItemList: React.FC<
-  ItemListProps & Omit<FlatListProps<ItemCardView>, 'data' | 'renderItem'>
-> = ({ items, style, ...rest }) => {
-  const renderItem = ({ item }: { item: ItemCardView }) => {
-    return <ItemCard {...item} />;
-  };
+  ItemListProps & Omit<FlatListProps<IStoreItem>, 'data' | 'renderItem'>
+> = ({
+  items,
+  style,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  ...rest
+}) => {
+  const renderItem = ({ item }: { item: IStoreItem }) => <ItemCard {...item} />;
 
   return (
     <FlatList
-      style={{ flex: 1 }}
+      style={[{ flex: 1 }, style]}
       data={items}
       keyExtractor={item => item.id}
       renderItem={renderItem}
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
       overScrollMode="never"
+      onEndReached={() => {
+        if (hasNextPage && fetchNextPage) {
+          fetchNextPage();
+        }
+      }}
+      onEndReachedThreshold={0.5}
+      ListFooterComponent={
+        isFetchingNextPage ? (
+          <View style={styles.footer}>
+            <ActivityIndicator size="small" />
+          </View>
+        ) : null
+      }
       {...rest}
     />
   );
@@ -49,5 +64,10 @@ const styles = StyleSheet.create({
   contentContainer: {
     gap: verticalScale(8),
     paddingBottom: verticalScale(16),
+  },
+  footer: {
+    paddingVertical: verticalScale(16),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

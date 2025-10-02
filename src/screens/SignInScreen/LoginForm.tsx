@@ -30,7 +30,6 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import { getChannel, isEmailFormatValid } from '../../utils/validation';
 import PhoneInput from '../../components/Auth/PhoneInput';
-import { getProfile } from '../../services/profile/profile.service';
 import { decideNextStep } from '../../utils/handlers';
 
 const schema = yup.object().shape({
