@@ -170,5 +170,10 @@
       "bid": "BID/ASK",
       "buy": "BUY"
     }
+  },
+  "linkSolanaWallet": {
+    "title": "Connect your Solana wallet",
+    "subtitle": "Securely link a wallet to trade and manage your assets.",
+    "button": "Connect Solana Wallet"
   }
 }

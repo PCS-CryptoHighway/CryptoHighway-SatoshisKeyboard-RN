@@ -18,7 +18,10 @@ export interface IWallet {
   userId: string;
   usdBalance: string;
   pcsBalance: string;
-  usdtBalance?: string;
-  pixBalance?: string;
-  solanaWalletAddress?: string;
+  solanaPublicKey: string | null;
+  solanaProvider: string | null;
+  solanaLinkStatus: string;
+  solanaLinkedAt: string | null;
+  solanaRevokedAt: string | null;
+  solanaRevokeReason: string | null;
 }

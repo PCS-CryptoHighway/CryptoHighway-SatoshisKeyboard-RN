@@ -8,6 +8,9 @@ export type RootStackParamList = {
 export type MainStackParamList = {
   SilkroadTab: NavigatorScreenParams<SilkroadTabParamList>;
   CryptoHighwayTab: NavigatorScreenParams<CryptoHighwayTabParamList>;
+  LinkSolanaWallet:
+    | { redirectTo?: 'CryptoHighwayTab' | 'SilkroadTab' }
+    | undefined;
 };
 
 export type SilkroadTabParamList = {
