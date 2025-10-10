@@ -2391,7 +2391,7 @@
   dependencies:
     "@sinonjs/commons" "^3.0.0"
 
-"@solana-mobile/mobile-wallet-adapter-protocol-web3js@^2.2.3":
+"@solana-mobile/mobile-wallet-adapter-protocol-web3js@2.2.3":
   version "2.2.3"
   resolved "https://registry.yarnpkg.com/@solana-mobile/mobile-wallet-adapter-protocol-web3js/-/mobile-wallet-adapter-protocol-web3js-2.2.3.tgz#a76cc5da6d076ca54464c7cef1405d10565fb85e"
   integrity sha512-EkhnBQGtYTV7f7l8mC//x9ZqPt2E+hJsRyCNq4VrlCbTMH9BItJcmz1agMqdVv1OpxYqC4i0yCAnPYkczeSCqw==
@@ -2400,7 +2400,7 @@
     bs58 "^5.0.0"
     js-base64 "^3.7.5"
 
-"@solana-mobile/mobile-wallet-adapter-protocol@^2.2.0", "@solana-mobile/mobile-wallet-adapter-protocol@^2.2.3":
+"@solana-mobile/mobile-wallet-adapter-protocol@2.2.3", "@solana-mobile/mobile-wallet-adapter-protocol@^2.2.0":
   version "2.2.3"
   resolved "https://registry.yarnpkg.com/@solana-mobile/mobile-wallet-adapter-protocol/-/mobile-wallet-adapter-protocol-2.2.3.tgz#d341601b7e1670f99f7315531ce132d54e6087dd"
   integrity sha512-gtBhVsb1U1zjvBAG1XwhQuN7420w4gqixJDZL77ydNCn43JODaLfAX4PLmS++SaO6pLV74tOUes5UnoyoxKe8A==

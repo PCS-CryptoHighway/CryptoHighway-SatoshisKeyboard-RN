@@ -3,10 +3,7 @@ import {
   Web3MobileWallet,
 } from '@solana-mobile/mobile-wallet-adapter-protocol-web3js';
 import { Buffer } from 'buffer';
-import {
-  createSolanaWalletChallenge,
-  linkSolanaWallet,
-} from './solana.service';
+import { createSolanaWalletChallenge } from './solana.service';
 import bs58 from 'bs58';
 
 export const APP_IDENTITY = {
