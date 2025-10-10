@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import RootNavigator from './RootNavigator';
 import AppProvider from '../providers/AppProvider';
+import { SheetHost } from '../components/Sheet';
 
 export default function AppNavigator() {
   return (
@@ -8,6 +9,7 @@ export default function AppNavigator() {
       <NavigationContainer>
         <RootNavigator />
       </NavigationContainer>
+      <SheetHost />
     </AppProvider>
   );
 }

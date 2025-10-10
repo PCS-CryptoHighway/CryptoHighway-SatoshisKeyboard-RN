@@ -8,6 +8,7 @@ import SplashScreen from './src/screens/SplashScreen';
 import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
+import { SheetHost } from './src/components/Sheet';
 
 if (!__DEV__) {
   console.log = () => {};

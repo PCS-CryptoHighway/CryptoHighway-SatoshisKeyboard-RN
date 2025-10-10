@@ -20,9 +20,12 @@ export async function signChallenge() {
 
     const addrBase64 = auth.accounts[0].address;
     const publicKeyBase58 = bs58.encode(Buffer.from(addrBase64, 'base64'));
+
     const { data } = await createSolanaWalletChallenge({
       publicKey: publicKeyBase58,
     });
+
+    console.log('createSolanaWalletChallenge response', data);
 
     const messageBuffer = Buffer.from(data.message, 'utf8');
 

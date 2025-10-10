@@ -9,9 +9,12 @@ import { TYPOGRAPHY } from '../../../theme/typography';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../../theme/colors';
 import { usePopupStore } from '../../../store/popupStore';
+import { SheetAPI } from '../../../store/sheetStore';
+import PopUpContent from '../Pop-up/PopUpContent';
 
 type ItemCardProps = {
   imageUrl: string;
+  itemId: string;
   name: string;
   description: string;
   price: string;
@@ -21,6 +24,7 @@ type ItemCardProps = {
 
 const ItemCard: React.FC<ItemCardProps> = ({
   imageUrl,
+  itemId,
   name,
   description,
   price,
@@ -28,13 +32,28 @@ const ItemCard: React.FC<ItemCardProps> = ({
   id,
 }) => {
   const { theme } = useTheme();
-  const { setItem } = usePopupStore();
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
-      onPress={() =>
-        setItem({ name, description, price, currency, imageUrl, id })
-      }
+      onPress={() => {
+        SheetAPI.open('custom', {
+          render: id => {
+            return (
+              <PopUpContent
+                item={{
+                  name,
+                  description,
+                  price,
+                  currency,
+                  imageUrl,
+                  id,
+                  itemId,
+                }}
+              />
+            );
+          },
+        });
+      }}
     >
       <View style={{ flexDirection: 'row' }}>
         <Image source={{ uri: imageUrl }} style={styles.image} />

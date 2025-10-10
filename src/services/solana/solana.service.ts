@@ -8,9 +8,10 @@ import {
   LinkSolanaWalletResponse,
 } from './solana.types';
 import { toAppError } from '../../utils/error';
+import { API_URL } from '@env';
 
 const solanaClient = new ApiClient({
-  baseURL: 'http://10.0.2.2:3000' + '/wallets/solana',
+  baseURL: API_URL + '/wallets/solana',
   getToken: async () => {
     const user = useAuthStore.getState().user;
     if (user) return await getIdToken(user);
