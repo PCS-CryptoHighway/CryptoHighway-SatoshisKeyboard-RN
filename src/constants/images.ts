@@ -15,4 +15,5 @@ export const IMAGES = {
   story4: require('../assets/images/story-4.png'),
   usd_logo: require('../assets/images/usd-logo.png'),
   default_item_image: require('../assets/images/joystick.png'),
+  wallet: require('../assets/images/wallet.png'),
 };

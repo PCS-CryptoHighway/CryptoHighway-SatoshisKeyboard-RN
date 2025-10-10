@@ -24,6 +24,7 @@ import TabBarIcon from './TabBarIcon';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
+import { useWallet } from '../../hook/profile/profile.hook';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
   routeName: 'Silkroad' | 'CryptoHighway';
@@ -40,6 +41,7 @@ const CenterTabButton: React.FC<Props> = ({
 }) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const { data: wallet } = useWallet();
 
   const nav = useNavigation<any>();
   const parent = nav.getParent?.();
@@ -76,6 +78,10 @@ const CenterTabButton: React.FC<Props> = ({
           />
         ),
         onPress: () => {
+          if (!wallet?.solanaPublicKey) {
+            nav.navigate('LinkSolanaWallet');
+            return;
+          }
           setOpen(false);
           if (routeName !== 'CryptoHighway')
             parent?.replace?.('CryptoHighwayTab');
@@ -92,19 +98,17 @@ const CenterTabButton: React.FC<Props> = ({
       <PlatformPressable
         {...rest}
         onPress={(e: any) => {
-          if (isSelected) {
-            e?.preventDefault?.();
-            setOpen(prev => !prev);
-          } else {
-            onPress?.(e);
-          }
+          onPress?.(e);
         }}
+        onLongPress={(e: any) => {
+          e?.preventDefault?.();
+          setOpen(prev => !prev);
+        }}
+        delayLongPress={300} // (opsiyonel) 300ms sonrası uzun basış
         style={[style as ViewStyle, styles.centerItem]}
         hitSlop={8}
       >
         {open ? (
-          // 🔹 Modal içindeki cancel FAB kullanılacak; burada boş kalsın ki
-          // tab bar item layout’u bozulmasın
           <View style={{ width: BUTTON_SIZE, height: BUTTON_SIZE }} />
         ) : (
           children
