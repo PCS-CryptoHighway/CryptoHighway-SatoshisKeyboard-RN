@@ -24,7 +24,7 @@ type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt'> };
 
 const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   const { theme } = useTheme();
-  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.popup' });
+  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
   const [isBidMode, setIsBidMode] = useState(false);
   const [bidText, setBidText] = useState('');
   const [noteText, setNoteText] = useState('');
@@ -47,7 +47,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
 
   const handleSubmitBid = async () => {
     console.log('handleSubmitBid');
-    await bidStoreItemAsync(bidText);
+    await bidStoreItemAsync({ bid: bidText, note: noteText });
     setIsBidMode(false);
     setBidText('');
   };
@@ -61,7 +61,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
 
   return (
     <View style={styles.container}>
-      <Spacer height={verticalScale(16)} />
+      <Spacer height={verticalScale(32)} />
       <Image source={IMAGES.default_item_image} style={styles.image} />
       <Spacer height={verticalScale(8)} />
       <View style={styles.titleContainer}>
@@ -125,10 +125,10 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
           loading={isPending}
         />
       </View>
-      <Spacer height={verticalScale(32)} />
+      <Spacer height={verticalScale(48)} />
       <Info
-        height={verticalScale(16)}
-        width={verticalScale(16)}
+        height={verticalScale(22)}
+        width={verticalScale(22)}
         color={theme.colors.text.muted2}
         onPress={() => {}}
         style={styles.info}
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   actionsRow: {
     flexDirection: 'row',
   },
-  button: { height: verticalScale(40), width: horizontalScale(150) },
+  button: { height: verticalScale(40), width: horizontalScale(147.5) },
   buttonText: { fontSize: moderateScale(14), fontFamily: 'DMSans-Bold' },
   input: {
     height: verticalScale(40),
@@ -168,10 +168,10 @@ const styles = StyleSheet.create({
   },
   info: {
     position: 'absolute',
-    top: verticalScale(12),
-    right: horizontalScale(12),
+    top: verticalScale(0),
+    right: horizontalScale(0),
   },
   leftColumn: {
-    width: horizontalScale(150),
+    width: horizontalScale(147.5),
   },
 });

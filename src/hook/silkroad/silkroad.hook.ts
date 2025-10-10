@@ -14,6 +14,7 @@ import {
 } from '../../services/store-item/storeItem.service';
 import { Query, Sort } from '../../services/apiClient';
 import { useAuthStore } from '../../store/authStore';
+import { BidStoreItemPayload } from '../../services/store-item/storeItem.types';
 
 export const useCurrentRotation = () =>
   useInfiniteQuery({
@@ -90,8 +91,8 @@ export const useBidStoreItem = (id: string) => {
   const user = useAuthStore(state => state.user);
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (bid: string) => {
-      await bidStoreItem(id, bid);
+    mutationFn: async ({ bid, note }: BidStoreItemPayload) => {
+      await bidStoreItem(id, { bid, note });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });

@@ -1,5 +1,5 @@
 import { Params, toQueryParam, toSortParam } from '../apiClient';
-import { IStoreItem } from './storeItem.types';
+import { BidStoreItemPayload, IStoreItem } from './storeItem.types';
 import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
 
@@ -54,9 +54,15 @@ export const buyStoreItem = async (id: string) => {
   }
 };
 
-export const bidStoreItem = async (id: string, bid: string) => {
+export const bidStoreItem = async (
+  id: string,
+  { bid, note }: BidStoreItemPayload,
+) => {
   try {
-    const { error } = await apiClient.post(`/store/items/${id}/bid`, { bid });
+    const { error } = await apiClient.post(`/store/items/${id}/bid`, {
+      bid,
+      note,
+    });
     if (error) {
       throw error;
     }

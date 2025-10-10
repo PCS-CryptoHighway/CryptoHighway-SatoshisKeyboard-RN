@@ -8,7 +8,6 @@ import {
 import { TYPOGRAPHY } from '../../../theme/typography';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../../theme/colors';
-import { usePopupStore } from '../../../store/popupStore';
 import { SheetAPI } from '../../../store/sheetStore';
 import PopUpContent from '../Pop-up/PopUpContent';
 
@@ -36,23 +35,27 @@ const ItemCard: React.FC<ItemCardProps> = ({
     <TouchableOpacity
       style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
       onPress={() => {
-        SheetAPI.open('custom', {
-          render: id => {
-            return (
-              <PopUpContent
-                item={{
-                  name,
-                  description,
-                  price,
-                  currency,
-                  imageUrl,
-                  id,
-                  itemId,
-                }}
-              />
-            );
+        SheetAPI.open(
+          'custom',
+          {
+            render: () => {
+              return (
+                <PopUpContent
+                  item={{
+                    name,
+                    description,
+                    price,
+                    currency,
+                    imageUrl,
+                    id,
+                    itemId,
+                  }}
+                />
+              );
+            },
           },
-        });
+          { allowBackdropClose: true },
+        );
       }}
     >
       <View style={{ flexDirection: 'row' }}>

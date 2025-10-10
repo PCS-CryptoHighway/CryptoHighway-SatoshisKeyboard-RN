@@ -8,3 +8,8 @@ export interface IStoreItem {
   itemId: string;
   createdAt: string;
 }
+
+export type BidStoreItemPayload = {
+  bid: string;
+  note?: string;
+};

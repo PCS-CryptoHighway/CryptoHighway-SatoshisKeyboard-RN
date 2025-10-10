@@ -166,9 +166,10 @@
     "button": "Continue"
   },
   "silkroad": {
-    "popup": {
+    "sheet": {
       "bid": "BID/ASK",
-      "buy": "BUY"
+      "buy": "BUY",
+      "notePlaceholder": "Add a short note for the seller (optional)."
     }
   },
   "linkSolanaWallet": {
