@@ -156,6 +156,7 @@ const Caravan = () => {
         image={IMAGES.default_item_image}
         fiatAmount={item.defaultPrice}
         fiatCurrency={item.defaultPriceCurrency}
+        endsAt={item.endsAt}
       />
     ) : (
       <TopupCard

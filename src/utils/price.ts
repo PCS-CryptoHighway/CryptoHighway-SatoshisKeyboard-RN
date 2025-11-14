@@ -19,3 +19,37 @@ export function formatNumberShort(value: string | number): string {
 
   return String(num);
 }
+
+export function getCurrencySymbol(currency: string): string {
+  const currencyMap: Record<string, string> = {
+    USD: '$',
+    TRY: '₺',
+    EUR: '€',
+    GBP: '£',
+    JPY: '¥',
+    CNY: '¥',
+    INR: '₹',
+    BRL: 'R$',
+    CAD: 'C$',
+    AUD: 'A$',
+    CHF: 'CHF',
+    SEK: 'kr',
+    NOK: 'kr',
+    DKK: 'kr',
+    PLN: 'zł',
+    RUB: '₽',
+    KRW: '₩',
+    MXN: '$',
+    ZAR: 'R',
+    SGD: 'S$',
+    HKD: 'HK$',
+    NZD: 'NZ$',
+    THB: '฿',
+    IDR: 'Rp',
+    MYR: 'RM',
+    PHP: '₱',
+    VND: '₫',
+  };
+
+  return currencyMap[currency.toUpperCase()] || currency;
+}
