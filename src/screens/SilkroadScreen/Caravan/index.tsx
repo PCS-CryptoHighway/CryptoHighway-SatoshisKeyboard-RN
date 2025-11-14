@@ -21,7 +21,7 @@ import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import TopUpBackgroundImage from './TopUpBackgroundImage';
 import ItemCard from './ItemCard';
 import { IMAGES } from '../../../constants/images';
-import { useCurrentRotation } from '../../../hook/silkroad/silkroad.hook';
+import { useCaravanItems } from '../../../hook/silkroad/silkroad.hook';
 import { useTopUps } from '../../../hook/silkroad/silkroad.hook';
 // 🔌 hooks
 
@@ -33,7 +33,6 @@ const Caravan = () => {
   const [filter, setFilter] = useState<Filter>('PCS');
 
   const handleFilterChange = useCallback((next: string) => {
-    // güvenli cast: dışarıdan zaten PCS | USD | Items geliyor
     setFilter(next as Filter);
   }, []);
 
@@ -66,13 +65,13 @@ const Caravan = () => {
 
   // --- data via hooks ---
   const {
-    data: rotationPages,
-    isLoading: isRotationLoading,
-    isFetchingNextPage: isRotationFetchingNext,
-    fetchNextPage: fetchNextRotation,
-    hasNextPage: hasNextRotation,
-    refetch: refetchRotation,
-  } = useCurrentRotation();
+    data: itemsPages,
+    isLoading: isItemsLoading,
+    isFetchingNextPage: isItemsFetchingNext,
+    fetchNextPage: fetchNextItems,
+    hasNextPage: hasNextItems,
+    refetch: refetchItems,
+  } = useCaravanItems();
 
   const {
     data: topupPages,
@@ -90,8 +89,8 @@ const Caravan = () => {
   );
 
   const items = useMemo(
-    () => (rotationPages?.pages ?? []).flatMap(p => p.data),
-    [rotationPages],
+    () => (itemsPages?.pages ?? []).flatMap(p => p.data),
+    [itemsPages],
   );
 
   // aktif listedeki veri + loading flags + nextpage fetch
@@ -100,10 +99,10 @@ const Caravan = () => {
       if (filter === 'Items') {
         return {
           listData: items,
-          isLoading: isRotationLoading,
-          isFetchingNext: isRotationFetchingNext,
-          fetchNext: fetchNextRotation,
-          hasNext: hasNextRotation,
+          isLoading: isItemsLoading,
+          isFetchingNext: isItemsFetchingNext,
+          fetchNext: fetchNextItems,
+          hasNext: hasNextItems,
         };
       }
       return {
@@ -117,10 +116,10 @@ const Caravan = () => {
       filter,
       items,
       topups,
-      isRotationLoading,
-      isRotationFetchingNext,
-      fetchNextRotation,
-      hasNextRotation,
+      isItemsLoading,
+      isItemsFetchingNext,
+      fetchNextItems,
+      hasNextItems,
       isTopupLoading,
       isTopupFetchingNext,
       fetchNextTopups,
@@ -132,9 +131,9 @@ const Caravan = () => {
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
     setFirstVisibleIndex(0);
     // mevcut filtre veri kaynağını tazele
-    if (filter === 'Items') refetchRotation();
+    if (filter === 'Items') refetchItems();
     else refetchTopups();
-  }, [filter, refetchRotation, refetchTopups]);
+  }, [filter, refetchItems, refetchTopups]);
 
   const scrollBy = useCallback(
     (delta: number) => {
@@ -152,20 +151,20 @@ const Caravan = () => {
     filter === 'Items' ? (
       <ItemCard
         id={item.id}
-        name={item.category}
+        name={item.name}
         //Fixme: item.imageUrl is not working
         image={IMAGES.default_item_image}
-        fiatAmount={item.fiatAmount}
-        fiatCurrency={item.fiatCurrency}
+        fiatAmount={item.defaultPrice}
+        fiatCurrency={item.defaultPriceCurrency}
       />
     ) : (
       <TopupCard
         id={item.id}
         backgroundImage={<TopUpBackgroundImage type={filter as Currency} />}
-        fiatAmount={item.fiatAmount}
-        fiatCurrency={item.fiatCurrency}
-        toCurrency={item.toCurrency}
-        toAmount={item.toAmount}
+        fiatAmount={item.defaultPrice}
+        fiatCurrency={item.defaultPriceCurrency}
+        toCurrency={item.currency}
+        toAmount={item.amount}
       />
     );
 

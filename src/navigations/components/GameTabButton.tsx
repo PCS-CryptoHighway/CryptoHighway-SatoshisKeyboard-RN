@@ -1,7 +1,7 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { SilkroadTabParamList } from '../types';
+import { MainStackParamList } from '../types';
 import { Fragment, useMemo, useState } from 'react';
 import React from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -14,7 +14,7 @@ import {
 import { IMAGES } from '../../constants/images';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-type TabNav = NativeStackNavigationProp<SilkroadTabParamList>;
+type TabNav = NativeStackNavigationProp<MainStackParamList>;
 
 const GameTabButton = (props: BottomTabBarButtonProps) => {
   const navigation = useNavigation<TabNav>();
@@ -36,27 +36,21 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         name: 'PVPArena',
         icon: IMAGES.minerift,
         onPress: () => {
-          navigation.navigate('Game', {
-            screen: 'PVPArena',
-          });
+          navigation.navigate('MineRift');
         },
       },
       {
         name: 'MineRift',
         icon: IMAGES.minerift,
         onPress: () => {
-          navigation.navigate('Game', {
-            screen: 'MineRift',
-          });
+          navigation.navigate('MineRift');
         },
       },
       {
         name: 'MergeFall',
         icon: IMAGES.minerift,
         onPress: () => {
-          navigation.navigate('Game', {
-            screen: 'MergeFall',
-          });
+          navigation.navigate('MineRift');
         },
       },
     ],

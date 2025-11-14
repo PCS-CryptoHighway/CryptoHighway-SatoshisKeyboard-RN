@@ -4,6 +4,7 @@ import { MainStackParamList } from './types';
 import SilkroadNavigator from './SilkroadNavigator';
 import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import LinkSolanaWalletScreen from '../screens/LinkSolanaWalletScreen';
+import MineRift from '../screens/MineRiftScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -30,6 +31,11 @@ export default function MainNavigator() {
         name="LinkSolanaWallet"
         component={LinkSolanaWalletScreen}
         options={{ presentation: 'modal', headerShown: false }} // isteğe bağlı
+      />
+      <MainStack.Screen
+        name="MineRift"
+        component={MineRift}
+        options={{ gestureEnabled: false }}
       />
     </MainStack.Navigator>
   );

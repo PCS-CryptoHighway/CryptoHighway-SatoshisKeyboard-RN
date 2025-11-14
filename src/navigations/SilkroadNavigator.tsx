@@ -50,7 +50,7 @@ const SilkroadNavigator = () => {
     >
       <Tab.Screen
         name="Game"
-        component={GameNavigator}
+        component={() => null}
         options={({
           route,
         }: {
