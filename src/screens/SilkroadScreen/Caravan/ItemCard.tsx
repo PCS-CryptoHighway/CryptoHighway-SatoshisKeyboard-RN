@@ -19,8 +19,6 @@ import GradientText from '../../../components/GradientText';
 import { COLORS } from '../../../theme/colors';
 import { t } from 'i18next';
 import LinearGradient from 'react-native-linear-gradient';
-import { IMAGES } from '../../../constants/images';
-import Spacer from '../../../components/Spacer';
 
 type ItemCardProps = {
   id: string;
@@ -52,17 +50,20 @@ const ItemCard: React.FC<ItemCardProps> = ({
           { borderRadius: moderateScale(4) },
         ]}
       />
-      <Spacer height={verticalScale(3)} />
-      <Image source={image} style={styles.image} />
-      <Spacer height={verticalScale(3)} />
-      <Text style={[styles.name, { color: theme.colors.onBackground }]}>
-        {name}
-      </Text>
-      <Spacer height={verticalScale(3)} />
+      <View
+        style={[
+          styles.nameContainer,
+          { backgroundColor: theme.colors.background },
+        ]}
+      >
+        <Image source={image} style={styles.itemImage} resizeMode="contain" />
+        <Text style={[styles.nameText, { color: theme.colors.onBackground }]}>
+          {name}
+        </Text>
+      </View>
       <Text style={[styles.text, { color: theme.colors.onBackground }]}>
         {fiatAmount + ' ' + fiatCurrency}
       </Text>
-      <Spacer height={verticalScale(3)} />
       <TouchableOpacity
         style={{
           backgroundColor: theme.colors.surface,
@@ -89,19 +90,35 @@ export default React.memo(ItemCard);
 
 const styles = StyleSheet.create({
   container: {
+    justifyContent: 'center',
     alignItems: 'center',
-    height: verticalScale(118),
+    height: verticalScale(105),
     width: horizontalScale(86),
   },
   text: {
     ...TYPOGRAPHY.caption,
+    marginTop: verticalScale(11),
+    marginBottom: verticalScale(3),
   },
-  name: {
-    ...TYPOGRAPHY.caption,
+  nameContainer: {
+    width: horizontalScale(64),
+    height: verticalScale(36),
+    borderRadius: moderateScale(4),
+    justifyContent: 'center',
+    alignItems: 'center',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  itemImage: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+    opacity: 0.3,
+  },
+  nameText: {
+    fontSize: moderateScale(10),
     fontFamily: 'DMSans-Medium',
-  },
-  image: {
-    width: horizontalScale(50),
-    height: verticalScale(50),
+    zIndex: 1,
+    textAlign: 'center',
   },
 });
