@@ -151,7 +151,6 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: horizontalScale(16),
   },
   header: {
     paddingTop: verticalScale(20),
@@ -170,7 +169,6 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-SemiBold',
   },
   itemSection: {
-    marginBottom: verticalScale(32),
     alignItems: 'center',
   },
   formSection: {
@@ -224,14 +222,14 @@ const styles = StyleSheet.create({
   },
   buttonRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: verticalScale(24),
+    gap: horizontalScale(20),
+    marginBottom: verticalScale(48),
   },
   buttonContainer: {
-    flex: 0,
+    flex: 1,
   },
   button: {
-    width: horizontalScale(170),
+    width: '100%',
     height: verticalScale(45),
     borderRadius: moderateScale(16),
   },

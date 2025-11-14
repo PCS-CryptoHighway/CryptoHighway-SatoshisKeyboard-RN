@@ -52,7 +52,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(12),
-    marginBottom: verticalScale(8),
   },
   itemImage: {
     width: moderateScale(30),
