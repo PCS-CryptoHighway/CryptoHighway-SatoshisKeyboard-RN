@@ -9,11 +9,25 @@ import BuyPopUp from './Pop-up';
 import { usePopupStore } from '../../store/popupStore';
 import AddItemButton from '../../components/AddItemButton';
 import { verticalScale } from '../../utils/metrics';
+import { SheetAPI } from '../../store/sheetStore';
+import { InventoryBody } from '../../components/Sheet/InventoryBody';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
   const { item } = usePopupStore();
   const [isMerchantSearchActive, setIsMerchantSearchActive] = useState(false);
+
+  const handleOpenInventory = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <InventoryBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+      },
+    );
+  };
 
   return (
     <View
@@ -34,7 +48,7 @@ const SilkroadScreen = () => {
           right: verticalScale(16),
           zIndex: 20,
         }}
-        onPress={() => {}}
+        onPress={handleOpenInventory}
       />
       {isMerchantSearchActive && (
         <Pressable

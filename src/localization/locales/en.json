@@ -176,5 +176,12 @@
     "title": "Connect your Solana wallet",
     "subtitle": "Securely link a wallet to trade and manage your assets.",
     "button": "Connect Solana Wallet"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "empty": {
+      "title": "No items in your inventory",
+      "description": "No items yet.\nExplore the market to start trading."
+    }
   }
 }
