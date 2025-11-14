@@ -1,7 +1,6 @@
 import { SilkroadTabParamList } from './types';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import SilkroadScreen from '../screens/SilkroadScreen';
-import MarketScreen from '../screens/MarketScreen';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { verticalScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,13 +8,13 @@ import TabBarIcon from './components/TabBarIcon';
 import TabBarLabel from './components/TabBarLabel';
 import TabBarHeader from './components/TabBarHeader';
 import CenterTabButton from './components/CenterTabButton';
-import GameNavigator from './GameNavigator';
 import GameTabButton from './components/GameTabButton';
 import {
   getFocusedRouteNameFromRoute,
   RouteProp,
 } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import SignalScreen from '../screens/SignalScreen';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
 
@@ -49,29 +48,9 @@ const SilkroadNavigator = () => {
       }}
     >
       <Tab.Screen
-        name="Game"
-        component={() => null}
-        options={({
-          route,
-        }: {
-          route: RouteProp<SilkroadTabParamList, 'Game'>;
-        }) => {
-          const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub'; // GameNavigator'ın initial route'u
-          const title =
-            focused === 'PVPArena'
-              ? 'PVP Arena'
-              : focused === 'MineRift'
-              ? 'Mine Rift'
-              : focused === 'MergeFall'
-              ? 'Merge Fall'
-              : 'Game';
-
-          return {
-            tabBarIcon: p => <TabBarIcon icon="game" {...p} />,
-            tabBarButton: props => <GameTabButton {...props} />,
-            headerTitle: title,
-          };
-        }}
+        name="Signal"
+        component={SignalScreen}
+        options={{ tabBarIcon: p => <TabBarIcon icon="signal" {...p} /> }}
       />
       <Tab.Screen
         name="Silkroad"
@@ -85,9 +64,31 @@ const SilkroadNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Market"
-        component={MarketScreen}
-        options={{ tabBarIcon: p => <TabBarIcon icon="market" {...p} /> }}
+        name="Game"
+        component={() => null}
+        options={({
+          route,
+        }: {
+          route: RouteProp<SilkroadTabParamList, 'Game'>;
+        }) => {
+          const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub'; // GameNavigator'ın initial route'u
+          const title =
+            focused === 'Market'
+              ? 'Market'
+              : focused === 'PVPArena'
+              ? 'PVP Arena'
+              : focused === 'MineRift'
+              ? 'Mine Rift'
+              : focused === 'MergeFall'
+              ? 'Merge Fall'
+              : 'Game';
+
+          return {
+            tabBarIcon: p => <TabBarIcon icon="game" {...p} />,
+            tabBarButton: props => <GameTabButton {...props} />,
+            headerTitle: title,
+          };
+        }}
       />
     </Tab.Navigator>
   );

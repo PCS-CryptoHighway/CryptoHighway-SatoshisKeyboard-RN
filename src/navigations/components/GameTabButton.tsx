@@ -33,7 +33,14 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
   const items = React.useMemo(
     () => [
       {
-        name: 'PVPArena',
+        name: 'Market',
+        icon: IMAGES.minerift,
+        onPress: () => {
+          navigation.navigate('MineRift');
+        },
+      },
+      {
+        name: 'FightArena',
         icon: IMAGES.minerift,
         onPress: () => {
           navigation.navigate('MineRift');
@@ -116,6 +123,6 @@ const styles = StyleSheet.create({
   },
   menuContainer: {
     position: 'absolute',
-    left: horizontalScale(8),
+    right: horizontalScale(8),
   },
 });

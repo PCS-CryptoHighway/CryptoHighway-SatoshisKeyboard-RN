@@ -17,13 +17,14 @@ export type MainStackParamList = {
 export type SilkroadTabParamList = {
   Game: NavigatorScreenParams<GameStackParamList>;
   Silkroad: undefined;
-  Market: undefined;
+  Signal: undefined;
 };
 
 export type GameStackParamList = {
   MineRift: undefined;
   PVPArena: undefined;
   MergeFall: undefined;
+  Market: undefined;
 };
 
 export type CryptoHighwayTabParamList = {
