@@ -6,15 +6,21 @@ import {
 import {
   getCaravanItems,
   getTopUps,
+  purchase,
+  PurchasePayload,
 } from '../../services/caravan/caravan.service';
 import {
   buyStoreItem,
   bidStoreItem,
   getStoreItems,
+  addStoreItems,
 } from '../../services/store-item/storeItem.service';
 import { Query, Sort } from '../../services/apiClient';
 import { useAuthStore } from '../../store/authStore';
-import { BidStoreItemPayload } from '../../services/store-item/storeItem.types';
+import {
+  AddStoreItemPayload,
+  BidStoreItemPayload,
+} from '../../services/store-item/storeItem.types';
 
 export const useCaravanItems = () =>
   useInfiniteQuery({
@@ -93,6 +99,43 @@ export const useBidStoreItem = (id: string) => {
   return useMutation({
     mutationFn: async ({ bid, note }: BidStoreItemPayload) => {
       await bidStoreItem(id, { bid, note });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+      queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+    },
+  });
+};
+
+export const useAddStoreItem = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      userItemId,
+      price,
+      quantity,
+      note,
+    }: AddStoreItemPayload) => {
+      await addStoreItems({ userItemId, price, quantity, note });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+    },
+  });
+};
+
+export const usePurchase = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+  return useMutation({
+    mutationFn: async ({
+      provider,
+      type,
+      caravanItemId,
+      topupId,
+      receipt,
+    }: PurchasePayload) => {
+      await purchase({ provider, type, caravanItemId, topupId, receipt });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });

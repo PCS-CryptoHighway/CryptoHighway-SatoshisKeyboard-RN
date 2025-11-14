@@ -76,3 +76,37 @@ export const getTopUps = async ({
   });
   return { data, cursor: cursorResponse, limit: limitResponse };
 };
+
+export type PurchasePayload = {
+  provider: 'GOOGLE';
+  type: 'ITEM' | 'TOPUP';
+  caravanItemId?: string;
+  topupId?: string;
+  receipt: string;
+};
+
+export const purchase = async ({
+  provider,
+  type,
+  caravanItemId,
+  topupId,
+  receipt,
+}: PurchasePayload) => {
+  try {
+    const { error } = await caravanClient.post('/purchases', {
+      provider,
+      type,
+      caravanItemId,
+      topupId,
+      receipt,
+    });
+    if (error) {
+      throw error;
+    }
+    console.log('purchase success');
+    return;
+  } catch (error) {
+    console.error('purchase error', error);
+    throw toAppError(error);
+  }
+};

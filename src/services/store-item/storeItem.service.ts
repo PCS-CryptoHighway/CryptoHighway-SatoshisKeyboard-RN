@@ -1,5 +1,9 @@
 import { Params, toQueryParam, toSortParam } from '../apiClient';
-import { BidStoreItemPayload, IStoreItem } from './storeItem.types';
+import {
+  AddStoreItemPayload,
+  BidStoreItemPayload,
+  IStoreItem,
+} from './storeItem.types';
 import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
 
@@ -70,6 +74,30 @@ export const bidStoreItem = async (
     return;
   } catch (error) {
     console.error('bidStoreItem error', error);
+    throw toAppError(error);
+  }
+};
+
+export const addStoreItems = async ({
+  userItemId,
+  price,
+  quantity,
+  note,
+}: AddStoreItemPayload) => {
+  try {
+    const { data, error } = await apiClient.post<IStoreItem>('/store/items', {
+      userItemId,
+      price,
+      quantity,
+      note,
+    });
+    if (error) {
+      throw error;
+    }
+    console.log('addStoreItems success');
+    return data;
+  } catch (error) {
+    console.error('addStoreItems error', error);
     throw toAppError(error);
   }
 };

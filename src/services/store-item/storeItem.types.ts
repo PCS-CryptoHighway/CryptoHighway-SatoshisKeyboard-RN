@@ -13,3 +13,10 @@ export type BidStoreItemPayload = {
   bid: string;
   note?: string;
 };
+
+export type AddStoreItemPayload = {
+  userItemId: string;
+  price: string;
+  quantity: number;
+  note?: string;
+};

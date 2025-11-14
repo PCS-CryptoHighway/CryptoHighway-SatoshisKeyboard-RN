@@ -95,5 +95,6 @@ const styles = StyleSheet.create({
   listContent: {
     paddingBottom: verticalScale(20),
     alignItems: 'center',
+    gap: verticalScale(8),
   },
 });
