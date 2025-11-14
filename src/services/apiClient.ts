@@ -28,6 +28,11 @@ export type UrlParams = {
   size?: number;
 };
 
+export type ListParams = {
+  cursor?: string;
+  limit?: number;
+};
+
 // ---- NEW: ortak options tipi
 type RequestOptions = {
   headers?: Record<string, string>;

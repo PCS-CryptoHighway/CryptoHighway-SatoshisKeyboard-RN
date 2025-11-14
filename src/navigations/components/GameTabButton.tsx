@@ -36,7 +36,10 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         name: 'Market',
         icon: IMAGES.minerift,
         onPress: () => {
-          navigation.navigate('MineRift');
+          navigation.navigate('SilkroadTab', {
+            screen: 'Game',
+            params: { screen: 'Market' },
+          });
         },
       },
       {

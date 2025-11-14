@@ -12,6 +12,7 @@ export type MainStackParamList = {
     | { redirectTo?: 'CryptoHighwayTab' | 'SilkroadTab' }
     | undefined;
   MineRift: undefined;
+  Market: undefined;
 };
 
 export type SilkroadTabParamList = {

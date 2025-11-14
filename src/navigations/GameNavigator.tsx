@@ -1,18 +1,29 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  createNativeStackNavigator,
+  NativeStackHeaderProps,
+} from '@react-navigation/native-stack';
+import TabBarHeader from './components/TabBarHeader';
 import { GameStackParamList } from './types';
-import MineRift from '../screens/MineRiftScreen';
-import PVPArena from '../screens/PVPArenaScreen';
-import MergeFall from '../screens/MergeFallScreen';
+import MarketScreen from '../screens/MarketScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 
-export default function GameNavigator() {
+const renderHeader = (props: NativeStackHeaderProps) => (
+  <TabBarHeader {...(props as any)} />
+);
+
+const GameNavigator = () => {
   return (
     <Stack.Navigator
-      screenOptions={{ headerShown: false, animation: 'slide_from_bottom' }}
+      initialRouteName="Market"
+      screenOptions={{
+        headerShown: true,
+        header: renderHeader,
+      }}
     >
-      <Stack.Screen name="MergeFall" component={MergeFall} />
-      <Stack.Screen name="PVPArena" component={PVPArena} />
+      <Stack.Screen name="Market" component={MarketScreen} />
     </Stack.Navigator>
   );
-}
+};
+
+export default GameNavigator;

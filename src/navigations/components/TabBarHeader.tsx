@@ -1,6 +1,7 @@
 // src/navigation/TabBarHeader.tsx
 import React from 'react';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
+import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import {
   View,
   Text,
@@ -20,7 +21,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3'; // geçici varsayılan url
 
-const TabBarHeader: React.FC<BottomTabHeaderProps> = ({
+type TabHeaderProps = BottomTabHeaderProps | NativeStackHeaderProps;
+
+const TabBarHeader: React.FC<TabHeaderProps> = ({
   route,
   navigation,
   options,

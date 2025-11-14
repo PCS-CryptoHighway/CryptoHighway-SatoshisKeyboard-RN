@@ -9,6 +9,7 @@ import TabBarLabel from './components/TabBarLabel';
 import TabBarHeader from './components/TabBarHeader';
 import CenterTabButton from './components/CenterTabButton';
 import GameTabButton from './components/GameTabButton';
+import GameNavigator from './GameNavigator';
 import {
   getFocusedRouteNameFromRoute,
   RouteProp,
@@ -65,7 +66,7 @@ const SilkroadNavigator = () => {
       />
       <Tab.Screen
         name="Game"
-        component={() => null}
+        component={GameNavigator}
         options={({
           route,
         }: {
@@ -87,6 +88,7 @@ const SilkroadNavigator = () => {
             tabBarIcon: p => <TabBarIcon icon="game" {...p} />,
             tabBarButton: props => <GameTabButton {...props} />,
             headerTitle: title,
+            headerShown: false,
           };
         }}
       />

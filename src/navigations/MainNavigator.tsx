@@ -5,6 +5,7 @@ import SilkroadNavigator from './SilkroadNavigator';
 import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import LinkSolanaWalletScreen from '../screens/LinkSolanaWalletScreen';
 import MineRift from '../screens/MineRiftScreen';
+import MarketScreen from '../screens/MarketScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
