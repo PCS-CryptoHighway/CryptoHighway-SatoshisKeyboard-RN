@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: horizontalScale(200),
     zIndex: 1,
-    marginTop: verticalScale(40),
+    marginTop: verticalScale(8),
   },
   description: {
     fontSize: moderateScale(12),

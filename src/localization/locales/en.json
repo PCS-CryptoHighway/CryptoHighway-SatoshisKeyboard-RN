@@ -183,5 +183,14 @@
       "title": "No items in your inventory",
       "description": "No items yet.\nExplore the market to start trading."
     }
+  },
+  "openMerchant": {
+    "title": "Open Merchant",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "notePlaceholder": "Add a note for buyers (optional)",
+    "cancel": "Cancel",
+    "listForSale": "List for Sale"
   }
 }

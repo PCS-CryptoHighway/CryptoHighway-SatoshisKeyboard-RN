@@ -9,8 +9,10 @@ import {
 } from '../../utils/metrics';
 import { useUserItems } from '../../hook/inventory/inventory.hook';
 import { IUserItem } from '../../services/inventory/inventory.types';
-import { COLORS } from '../../theme/colors';
 import { InventoryEmptyState } from './InventoryEmptyState';
+import { ItemCard } from './ItemCard';
+import { SheetAPI } from '../../store/sheetStore';
+import { OpenMerchantBody } from './OpenMerchantBody';
 
 type Props = { id: string };
 
@@ -19,26 +21,23 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
   const { theme } = useTheme();
   const { data, isLoading, fetchNextPage, hasNextPage } = useUserItems();
 
-  const items: IUserItem[] = []; // data?.pages.flatMap(p => p.data) ?? []; // Geçici olarak empty state test için
+  const items = data?.pages.flatMap(p => p.data) ?? [];
+
+  const handleItemPress = (item: IUserItem) => {
+    SheetAPI.close(id);
+    SheetAPI.open(
+      'custom',
+      {
+        render: newId => <OpenMerchantBody id={newId} item={item} />,
+      },
+      {
+        allowBackdropClose: true,
+      },
+    );
+  };
 
   const renderItem = ({ item }: { item: IUserItem }) => (
-    <View style={[styles.itemCard, { backgroundColor: COLORS.surfaceDark3 }]}>
-      <Image
-        source={{ uri: item.imageUrl }}
-        style={styles.itemImage}
-        resizeMode="cover"
-      />
-      <View style={styles.itemContent}>
-        <Text style={[styles.itemName, { color: theme.colors.onBackground }]}>
-          {item.name}
-        </Text>
-        <Text
-          style={[styles.itemDescription, { color: theme.colors.text.muted2 }]}
-        >
-          {item.description}
-        </Text>
-      </View>
-    </View>
+    <ItemCard item={item} onPress={() => handleItemPress(item)} />
   );
 
   return (
@@ -79,7 +78,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingTop: verticalScale(20),
-    marginBottom: 0,
+    marginBottom: verticalScale(32),
     alignItems: 'center',
   },
   titleBox: {
@@ -96,32 +95,5 @@ const styles = StyleSheet.create({
   listContent: {
     paddingBottom: verticalScale(20),
     alignItems: 'center',
-  },
-  itemCard: {
-    width: horizontalScale(360),
-    height: verticalScale(50),
-    borderRadius: moderateScale(4),
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: horizontalScale(12),
-    marginBottom: verticalScale(8),
-  },
-  itemImage: {
-    width: moderateScale(30),
-    height: moderateScale(30),
-    borderRadius: moderateScale(4),
-  },
-  itemContent: {
-    flex: 1,
-    marginLeft: horizontalScale(12),
-  },
-  itemName: {
-    fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
-    marginBottom: verticalScale(2),
-  },
-  itemDescription: {
-    fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
   },
 });
