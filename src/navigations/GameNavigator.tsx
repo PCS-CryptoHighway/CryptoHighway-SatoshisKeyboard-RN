@@ -11,7 +11,6 @@ export default function GameNavigator() {
     <Stack.Navigator
       screenOptions={{ headerShown: false, animation: 'slide_from_bottom' }}
     >
-      <Stack.Screen name="MineRift" component={MineRift} />
       <Stack.Screen name="MergeFall" component={MergeFall} />
       <Stack.Screen name="PVPArena" component={PVPArena} />
     </Stack.Navigator>

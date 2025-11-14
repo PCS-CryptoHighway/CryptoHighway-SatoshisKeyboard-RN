@@ -11,6 +11,7 @@ export type MainStackParamList = {
   LinkSolanaWallet:
     | { redirectTo?: 'CryptoHighwayTab' | 'SilkroadTab' }
     | undefined;
+  MineRift: undefined;
 };
 
 export type SilkroadTabParamList = {

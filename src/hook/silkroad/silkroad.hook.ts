@@ -4,7 +4,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import {
-  getCurrentRotation,
+  getCaravanItems,
   getTopUps,
 } from '../../services/caravan/caravan.service';
 import {
@@ -16,13 +16,13 @@ import { Query, Sort } from '../../services/apiClient';
 import { useAuthStore } from '../../store/authStore';
 import { BidStoreItemPayload } from '../../services/store-item/storeItem.types';
 
-export const useCurrentRotation = () =>
+export const useCaravanItems = () =>
   useInfiniteQuery({
-    queryKey: ['current'],
-    initialPageParam: '', // senin backend için sorun yok diyorsun
+    queryKey: ['caravan-items'],
+    initialPageParam: '',
     queryFn: async ({ pageParam }) => {
-      const { data, cursor, limit } = await getCurrentRotation({
-        cursor: pageParam, // istersen pageParam ?? undefined yapabilirsin
+      const { data, cursor, limit } = await getCaravanItems({
+        cursor: pageParam,
         limit: undefined,
       });
       return { data, cursor, limit };
@@ -31,15 +31,15 @@ export const useCurrentRotation = () =>
       lastPage.data.length > 0 ? lastPage.cursor : undefined,
   });
 
-export const useTopUps = (toCurrency: 'PCS' | 'USD') =>
+export const useTopUps = (currency: 'PCS' | 'USD') =>
   useInfiniteQuery({
-    queryKey: ['topUps', toCurrency],
+    queryKey: ['top-ups', currency],
     initialPageParam: '',
     queryFn: async ({ pageParam }) => {
       const { data, cursor, limit } = await getTopUps({
         cursor: pageParam,
         limit: undefined,
-        toCurrency,
+        currency,
       });
       return { data, cursor, limit };
     },

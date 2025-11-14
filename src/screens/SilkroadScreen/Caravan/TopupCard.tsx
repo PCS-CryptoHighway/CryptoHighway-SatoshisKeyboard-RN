@@ -18,6 +18,7 @@ import GradientText from '../../../components/GradientText';
 import { COLORS } from '../../../theme/colors';
 import { t } from 'i18next';
 import LinearGradient from 'react-native-linear-gradient';
+import { formatNumberShort } from '../../../utils/price';
 
 type TopUpCardProps = {
   backgroundImage: React.ReactNode;
@@ -60,7 +61,7 @@ const TopUpCard: React.FC<TopUpCardProps> = ({
         ]}
       >
         <Text style={[styles.topupText, { color: theme.colors.onBackground }]}>
-          {toAmount + ' ' + toCurrency}
+          {formatNumberShort(toAmount) + ' ' + toCurrency}
         </Text>
       </View>
       <Text style={[styles.text, { color: theme.colors.onBackground }]}>
