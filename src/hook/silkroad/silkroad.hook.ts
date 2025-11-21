@@ -14,6 +14,7 @@ import {
   bidStoreItem,
   getStoreItems,
   addStoreItems,
+  deleteStoreItem,
 } from '../../services/store-item/storeItem.service';
 import { Query, Sort } from '../../services/apiClient';
 import { useAuthStore } from '../../store/authStore';
@@ -140,6 +141,18 @@ export const usePurchase = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
       queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+    },
+  });
+};
+
+export const useDeleteStoreItem = (id: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      await deleteStoreItem(id);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['storeItems'] });
     },
   });
 };

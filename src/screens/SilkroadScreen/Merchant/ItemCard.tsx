@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
   horizontalScale,
@@ -10,6 +10,9 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../../theme/colors';
 import { SheetAPI } from '../../../store/sheetStore';
 import PopUpContent from '../Pop-up/PopUpContent';
+import { useAuthStore } from '../../../store/authStore';
+import { useTranslation } from 'react-i18next';
+import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
 
 type ItemCardProps = {
   imageUrl: string;
@@ -19,6 +22,7 @@ type ItemCardProps = {
   price: string;
   currency: string;
   id: string;
+  sellerId: string;
 };
 
 const ItemCard: React.FC<ItemCardProps> = ({
@@ -29,34 +33,63 @@ const ItemCard: React.FC<ItemCardProps> = ({
   price,
   currency,
   id,
+  sellerId,
 }) => {
   const { theme } = useTheme();
+  const currentUserId = useAuthStore(state => state.user?.uid);
+  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
+  const { mutateAsync: deleteItemAsync } = useDeleteStoreItem(id);
+
+  const handleOwnerSheet = () => {
+    SheetAPI.open('dialog', {
+      title: t('deleteListingTitle'),
+      message: t('deleteListingDescription'),
+      secondary: {
+        label: t('deleteListingCancel'),
+        onPress: async () => {},
+      },
+      primary: {
+        label: t('deleteListingConfirm'),
+        onPress: async () => {
+          await deleteItemAsync();
+        },
+      },
+    });
+  };
+
+  const handleOpenItem = () => {
+    if (currentUserId && currentUserId === sellerId) {
+      handleOwnerSheet();
+      return;
+    }
+
+    SheetAPI.open(
+      'custom',
+      {
+        render: () => {
+          return (
+            <PopUpContent
+              item={{
+                name,
+                description,
+                price,
+                currency,
+                imageUrl,
+                id,
+                itemId,
+              }}
+            />
+          );
+        },
+      },
+      { allowBackdropClose: true },
+    );
+  };
+
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
-      onPress={() => {
-        SheetAPI.open(
-          'custom',
-          {
-            render: () => {
-              return (
-                <PopUpContent
-                  item={{
-                    name,
-                    description,
-                    price,
-                    currency,
-                    imageUrl,
-                    id,
-                    itemId,
-                  }}
-                />
-              );
-            },
-          },
-          { allowBackdropClose: true },
-        );
-      }}
+      onPress={handleOpenItem}
     >
       <View style={{ flexDirection: 'row' }}>
         <Image source={{ uri: imageUrl }} style={styles.image} />

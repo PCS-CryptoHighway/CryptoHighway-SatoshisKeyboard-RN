@@ -2,10 +2,18 @@ import React, { useEffect } from 'react';
 import { Text, View, StyleSheet, Pressable } from 'react-native';
 import { NoticeProps } from './types';
 import { SheetAPI } from '../../store/sheetStore';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 
 type Props = { id: string; props: NoticeProps };
 
 export const NoticeBody: React.FC<Props> = ({ id, props }) => {
+  console.log('NoticeBody Rendered');
+  const { theme } = useTheme();
   useEffect(() => {
     if (props.autoDismissMs && props.autoDismissMs > 0) {
       const t = setTimeout(() => SheetAPI.close(id), props.autoDismissMs);
@@ -16,7 +24,11 @@ export const NoticeBody: React.FC<Props> = ({ id, props }) => {
   return (
     <View style={styles.wrap}>
       <View style={styles.icon}>{props.icon ?? <Text>✅</Text>}</View>
-      {props.title ? <Text style={styles.title}>{props.title}</Text> : null}
+      {props.title ? (
+        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          {props.title}
+        </Text>
+      ) : null}
       <Text style={styles.msg}>{props.message}</Text>
 
       {props.primaryAction ? (
@@ -29,15 +41,19 @@ export const NoticeBody: React.FC<Props> = ({ id, props }) => {
 };
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', gap: 8 },
-  icon: { marginBottom: 4 },
-  title: { fontSize: 16, fontWeight: '700' },
-  msg: { fontSize: 14, textAlign: 'center' },
+  wrap: {
+    alignItems: 'center',
+    paddingTop: verticalScale(40),
+    paddingBottom: verticalScale(60),
+  },
+  icon: { marginBottom: verticalScale(12) },
+  title: { fontSize: moderateScale(16), fontFamily: 'DMSans-SemiBold' },
+  msg: { fontSize: moderateScale(14), textAlign: 'center' },
   btn: {
-    marginTop: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 10,
+    marginTop: verticalScale(10),
+    paddingHorizontal: horizontalScale(14),
+    paddingVertical: verticalScale(10),
+    borderRadius: moderateScale(10),
     backgroundColor: '#222',
   },
   btnText: { color: 'white', fontWeight: '600' },

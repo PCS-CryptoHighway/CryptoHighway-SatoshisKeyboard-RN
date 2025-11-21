@@ -33,7 +33,7 @@ export const getStoreItems = async ({
       throw error;
     }
     console.log('getStoreItems -> ', {
-      data,
+      count: data?.length,
       cursor: cursorResponse,
       limit: limitResponse,
     });
@@ -98,6 +98,20 @@ export const addStoreItems = async ({
     return data;
   } catch (error) {
     console.error('addStoreItems error', error);
+    throw toAppError(error);
+  }
+};
+
+export const deleteStoreItem = async (id: string) => {
+  try {
+    const { error } = await apiClient.delete(`/store/items/${id}`);
+    if (error) {
+      throw error;
+    }
+    console.log('deleteStoreItem success');
+    return;
+  } catch (error) {
+    console.error('deleteStoreItem error', error);
     throw toAppError(error);
   }
 };

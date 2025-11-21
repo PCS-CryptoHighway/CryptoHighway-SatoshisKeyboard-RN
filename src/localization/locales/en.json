@@ -169,7 +169,12 @@
     "sheet": {
       "bid": "BID/ASK",
       "buy": "BUY",
-      "notePlaceholder": "Add a short note for the seller (optional)."
+      "notePlaceholder": "Add a short note for the seller (optional).",
+      "purchaseSuccess": "Item purchased successfully!",
+      "deleteListingTitle": "Delete listing?",
+      "deleteListingDescription": "This will remove your listing from the market. You can't undo this action.",
+      "deleteListingCancel": "Cancel",
+      "deleteListingConfirm": "Delete"
     }
   },
   "linkSolanaWallet": {

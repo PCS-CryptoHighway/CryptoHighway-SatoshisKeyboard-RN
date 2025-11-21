@@ -17,4 +17,5 @@ export const IMAGES = {
   default_item_image: require('../assets/images/joystick.png'),
   wallet: require('../assets/images/wallet.png'),
   box: require('../assets/images/box.png'),
+  success: require('../assets/images/success.png'),
 };

@@ -2,11 +2,20 @@ import React, { useState } from 'react';
 import { Text, View, StyleSheet, Pressable } from 'react-native';
 import { DialogProps } from './types';
 import { SheetAPI } from '../../store/sheetStore';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { Button } from '../Button';
+import Spacer from '../Spacer';
 
 type Props = { id: string; props: DialogProps };
 
 export const DialogBody: React.FC<Props> = ({ id, props }) => {
   const [busy, setBusy] = useState(false);
+  const { theme } = useTheme();
 
   const run = (fn?: () => void | Promise<void>) => async () => {
     if (!fn || busy) return;
@@ -21,37 +30,70 @@ export const DialogBody: React.FC<Props> = ({ id, props }) => {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.title}>{props.title}</Text>
-      {props.message ? <Text style={styles.msg}>{props.message}</Text> : null}
+      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        {props.title}
+      </Text>
+      {props.message ? (
+        <Text style={[styles.msg, { color: theme.colors.text.muted }]}>
+          {props.message}
+        </Text>
+      ) : null}
 
       <View style={styles.row}>
-        {props.secondary ? (
-          <Pressable
-            style={[styles.btn, styles.secondary]}
-            onPress={run(props.secondary.onPress)}
-            disabled={busy}
-          >
-            <Text style={styles.secondaryText}>{props.secondary.label}</Text>
-          </Pressable>
-        ) : null}
-        <Pressable
-          style={[styles.btn, styles.primary]}
-          onPress={run(props.primary.onPress)}
-          disabled={busy}
-        >
-          <Text style={styles.primaryText}>{props.primary.label}</Text>
-        </Pressable>
+        <View style={styles.buttonContainer}>
+          {props.secondary ? (
+            <Button
+              label={props.secondary.label}
+              filled={true}
+              color={[
+                theme.colors.surfaceVariant,
+                theme.colors.onSurfaceVariant,
+              ]}
+              style={[styles.button, undefined]}
+              onPress={run(props.secondary.onPress)}
+            />
+          ) : null}
+        </View>
+        <Spacer width={horizontalScale(40)} />
+        <View style={styles.buttonContainer}>
+          <Button
+            label={props.primary.label}
+            filled={true}
+            style={[styles.button, undefined]}
+            onPress={run(props.primary.onPress)}
+          />
+        </View>
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  wrap: { gap: 10 },
-  title: { fontSize: 16, fontWeight: '700' },
-  msg: { fontSize: 14, opacity: 0.9 },
-  row: { flexDirection: 'row', gap: 10, marginTop: 8 },
-  btn: { flex: 1, paddingVertical: 12, borderRadius: 12, alignItems: 'center' },
+  wrap: {
+    paddingTop: verticalScale(20),
+    paddingVertical: verticalScale(20),
+    alignItems: 'center',
+  },
+  title: { fontSize: moderateScale(16), fontFamily: 'DMSans-SemiBold' },
+  msg: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-SemiBold',
+    marginVertical: verticalScale(22),
+    textAlign: 'center',
+    maxWidth: '75%',
+  },
+  row: {
+    flexDirection: 'row',
+    marginBottom: verticalScale(20),
+  },
+  button: {
+    width: '100%',
+    height: verticalScale(45),
+    borderRadius: moderateScale(16),
+  },
+  buttonContainer: {
+    flex: 1,
+  },
   secondary: { backgroundColor: '#eee' },
   primary: { backgroundColor: '#222' },
   secondaryText: { color: '#111', fontWeight: '600' },

@@ -19,12 +19,15 @@ import {
 import { IMAGES } from '../../../constants/images';
 import { NoteField } from '../../../components/NoteField';
 import { COLORS } from '../../../theme/colors';
+import { SheetAPI } from '../../../store/sheetStore';
+import { usePopupStore } from '../../../store/popupStore';
 
-type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt'> };
+type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
 const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
+  const { setItem } = usePopupStore();
   const [isBidMode, setIsBidMode] = useState(false);
   const [bidText, setBidText] = useState('');
   const [noteText, setNoteText] = useState('');
@@ -53,8 +56,22 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   };
 
   const handleBuy = async () => {
-    console.log('handleBuy');
-    await buyStoreItemAsync();
+    try {
+      await buyStoreItemAsync();
+      setItem(null);
+      SheetAPI.open('notice', {
+        icon: (
+          <Image
+            source={IMAGES.success}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: t('purchaseSuccess'),
+      });
+    } catch (error) {
+      console.error('handleBuy', error);
+    }
   };
 
   const isPending = isBidPending || isBuyPending;
@@ -173,5 +190,10 @@ const styles = StyleSheet.create({
   },
   leftColumn: {
     width: horizontalScale(147.5),
+  },
+  noticeIcon: {
+    height: verticalScale(60),
+    width: verticalScale(60),
+    marginBottom: verticalScale(8),
   },
 });

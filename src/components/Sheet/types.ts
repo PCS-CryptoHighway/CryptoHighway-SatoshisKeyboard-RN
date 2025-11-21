@@ -7,7 +7,7 @@ export type Priority = 'low' | 'normal' | 'high';
 export type NoticeProps = {
   icon?: React.ReactNode;
   title?: string;
-  message: string;
+  message?: string;
   autoDismissMs?: number;
   primaryAction?: { label: string; onPress: () => void | Promise<void> };
 };

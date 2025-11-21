@@ -1,6 +1,7 @@
 export interface IStoreItem {
   id: string;
   name: string;
+  sellerId: string;
   description: string;
   currency: string;
   price: string;
