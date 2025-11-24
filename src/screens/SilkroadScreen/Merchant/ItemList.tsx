@@ -10,6 +10,7 @@ import {
 import ItemCard from './ItemCard';
 import { verticalScale } from '../../../utils/metrics';
 import { IStoreItem } from '../../../services/store-item/storeItem.types';
+import { StoreItemsEmpty } from './StoreItemsEmpty';
 
 type ItemListProps = {
   items: IStoreItem[];
@@ -40,6 +41,7 @@ const ItemList: React.FC<
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
       overScrollMode="never"
+      ListEmptyComponent={<StoreItemsEmpty />}
       onEndReached={() => {
         if (hasNextPage && fetchNextPage) {
           fetchNextPage();

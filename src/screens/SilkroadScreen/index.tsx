@@ -25,6 +25,8 @@ const SilkroadScreen = () => {
       },
       {
         allowBackdropClose: true,
+        snapPoints: ['75%'],
+        wrapWithBase: false,
       },
     );
   };

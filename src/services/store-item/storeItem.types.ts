@@ -7,6 +7,7 @@ export interface IStoreItem {
   price: string;
   imageUrl: string;
   itemId: string;
+  quantity?: number;
   createdAt: string;
 }
 

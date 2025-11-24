@@ -23,6 +23,7 @@ type ItemCardProps = {
   currency: string;
   id: string;
   sellerId: string;
+  quantity?: number;
 };
 
 const ItemCard: React.FC<ItemCardProps> = ({
@@ -34,31 +35,41 @@ const ItemCard: React.FC<ItemCardProps> = ({
   currency,
   id,
   sellerId,
+  quantity,
 }) => {
   const { theme } = useTheme();
   const currentUserId = useAuthStore(state => state.user?.uid);
   const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
   const { mutateAsync: deleteItemAsync } = useDeleteStoreItem(id);
+  const isOwner = currentUserId && currentUserId === sellerId;
 
   const handleOwnerSheet = () => {
-    SheetAPI.open('dialog', {
-      title: t('deleteListingTitle'),
-      message: t('deleteListingDescription'),
-      secondary: {
-        label: t('deleteListingCancel'),
-        onPress: async () => {},
-      },
-      primary: {
-        label: t('deleteListingConfirm'),
-        onPress: async () => {
-          await deleteItemAsync();
+    SheetAPI.open(
+      'dialog',
+      {
+        title: t('deleteListingTitle'),
+        message: t('deleteListingDescription'),
+        secondary: {
+          label: t('deleteListingCancel'),
+          onPress: async () => {},
+        },
+        primary: {
+          label: t('deleteListingConfirm'),
+          onPress: async () => {
+            await deleteItemAsync();
+          },
         },
       },
-    });
+      {
+        allowBackdropClose: true,
+        snapPoints: ['30%'],
+        initialSnapIndex: 0,
+      },
+    );
   };
 
   const handleOpenItem = () => {
-    if (currentUserId && currentUserId === sellerId) {
+    if (isOwner) {
       handleOwnerSheet();
       return;
     }

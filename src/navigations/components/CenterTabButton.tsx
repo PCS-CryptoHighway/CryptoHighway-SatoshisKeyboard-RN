@@ -24,7 +24,6 @@ import TabBarIcon from './TabBarIcon';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
-import { useWallet } from '../../hook/profile/profile.hook';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
   routeName: 'Silkroad' | 'CryptoHighway';
@@ -41,7 +40,6 @@ const CenterTabButton: React.FC<Props> = ({
 }) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const { data: wallet } = useWallet();
 
   const nav = useNavigation<any>();
   const parent = nav.getParent?.();
@@ -77,15 +75,7 @@ const CenterTabButton: React.FC<Props> = ({
             color={theme.colors.onBackground}
           />
         ),
-        onPress: () => {
-          if (!wallet?.solanaPublicKey) {
-            nav.navigate('LinkSolanaWallet');
-            return;
-          }
-          setOpen(false);
-          if (routeName !== 'CryptoHighway')
-            parent?.replace?.('CryptoHighwayTab');
-        },
+        onPress: () => {},
       },
     ],
     [parent, routeName],

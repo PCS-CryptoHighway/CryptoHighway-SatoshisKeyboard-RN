@@ -1,5 +1,6 @@
-import React from 'react';
-import { Text, View, StyleSheet, FlatList, Image } from 'react-native';
+import React, { useMemo } from 'react';
+import { Text, View, StyleSheet } from 'react-native';
+import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -21,17 +22,23 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
   const { theme } = useTheme();
   const { data, isLoading, fetchNextPage, hasNextPage } = useUserItems();
 
-  const items = data?.pages.flatMap(p => p.data) ?? [];
+  const items = useMemo(() => {
+    const list = data?.pages.flatMap(p => p.data) ?? [];
+    return list.filter(
+      item => (item.availableQuantity ?? item.quantity ?? 0) > 0,
+    );
+  }, [data]);
 
   const handleItemPress = (item: IUserItem) => {
-    SheetAPI.close(id);
-    SheetAPI.open(
+    SheetAPI.replace(
       'custom',
       {
         render: newId => <OpenMerchantBody id={newId} item={item} />,
       },
       {
         allowBackdropClose: true,
+        snapPoints: ['65%', '95%'],
+        initialSnapIndex: 0,
       },
     );
   };
@@ -40,42 +47,47 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
     <ItemCard item={item} onPress={() => handleItemPress(item)} />
   );
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <View
-          style={[styles.titleBox, { borderBottomColor: theme.colors.primary }]}
-        >
-          <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-            {t('inventory.title')}
-          </Text>
-        </View>
+  const Header = () => (
+    <View style={styles.header}>
+      <View
+        style={[styles.titleBox, { borderBottomColor: theme.colors.primary }]}
+      >
+        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          {t('inventory.title')}
+        </Text>
       </View>
-
-      {items.length === 0 && !isLoading ? (
-        <InventoryEmptyState />
-      ) : (
-        <FlatList
-          data={items}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          contentContainerStyle={styles.listContent}
-          onEndReached={() => {
-            if (hasNextPage && !isLoading) {
-              fetchNextPage();
-            }
-          }}
-          onEndReachedThreshold={0.5}
-        />
-      )}
     </View>
+  );
+
+  return (
+    <BottomSheetFlatList
+      style={styles.list}
+      data={items}
+      renderItem={renderItem}
+      keyExtractor={(item: IUserItem) => item.id}
+      ListHeaderComponent={Header}
+      ListEmptyComponent={
+        !isLoading ? (
+          <View style={styles.emptyStateContainer}>
+            <InventoryEmptyState />
+          </View>
+        ) : null
+      }
+      contentContainerStyle={styles.listContent}
+      nestedScrollEnabled
+      keyboardShouldPersistTaps="handled"
+      onEndReached={() => {
+        if (hasNextPage && !isLoading) {
+          fetchNextPage();
+        }
+      }}
+      onEndReachedThreshold={0.5}
+      showsVerticalScrollIndicator={false}
+    />
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     paddingTop: verticalScale(20),
     marginBottom: verticalScale(32),
@@ -92,9 +104,18 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(16),
     fontFamily: 'DMSans-SemiBold',
   },
+  list: {
+    flex: 1,
+    alignSelf: 'stretch',
+  },
   listContent: {
     paddingBottom: verticalScale(20),
-    alignItems: 'center',
+    paddingHorizontal: horizontalScale(16),
     gap: verticalScale(8),
+  },
+  emptyStateContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: verticalScale(40),
   },
 });

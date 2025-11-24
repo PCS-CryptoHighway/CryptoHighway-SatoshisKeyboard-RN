@@ -52,6 +52,11 @@ export type CommonSheet = {
   priority?: Priority;
   allowBackdropClose?: boolean;
   analyticsKey?: string;
+  snapPoints?: Array<string | number>;
+  initialSnapIndex?: number;
+  enableDynamicSizing?: boolean;
+  maxDynamicContentSize?: number;
+  wrapWithBase?: boolean;
 };
 
 /* ===== Discriminated Sheets ===== */

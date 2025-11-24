@@ -118,7 +118,10 @@
     "buy": "BUY"
   },
   "merchant": {
-    "title": "Merchant"
+    "title": "Merchant",
+    "empty": {
+      "title": "No items found"
+    }
   },
   "verifyOtp": {
     "title": "Please check your email",
@@ -169,6 +172,7 @@
     "sheet": {
       "bid": "BID/ASK",
       "buy": "BUY",
+      "ownerTag": "Owner",
       "notePlaceholder": "Add a short note for the seller (optional).",
       "purchaseSuccess": "Item purchased successfully!",
       "deleteListingTitle": "Delete listing?",
@@ -196,6 +200,13 @@
     "total": "Total",
     "notePlaceholder": "Add a note for buyers (optional)",
     "cancel": "Cancel",
-    "listForSale": "List for Sale"
+    "listForSale": "List for Sale",
+    "available": "Available: {{count}}",
+    "errors": {
+      "priceRequired": "Enter a valid USD amount.",
+      "quantityTooLow": "Quantity must be at least 1.",
+      "quantityTooHigh": "You can't list more than {{max}}.",
+      "unknown": "Unable to list the item right now. Please try again."
+    }
   }
 }

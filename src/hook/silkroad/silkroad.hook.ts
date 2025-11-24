@@ -2,6 +2,7 @@ import {
   useInfiniteQuery,
   useMutation,
   useQueryClient,
+  InfiniteData,
 } from '@tanstack/react-query';
 import {
   getCaravanItems,
@@ -22,6 +23,13 @@ import {
   AddStoreItemPayload,
   BidStoreItemPayload,
 } from '../../services/store-item/storeItem.types';
+import { IUserItem } from '../../services/inventory/inventory.types';
+
+type UserItemsPage = {
+  data: IUserItem[];
+  cursor?: string;
+  limit?: number;
+};
 
 export const useCaravanItems = () =>
   useInfiniteQuery({
@@ -119,8 +127,41 @@ export const useAddStoreItem = () => {
     }: AddStoreItemPayload) => {
       await addStoreItems({ userItemId, price, quantity, note });
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      const uid = useAuthStore.getState().user?.uid;
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+      if (uid) {
+        queryClient.setQueryData<InfiniteData<UserItemsPage>>(
+          ['user-items', uid],
+          old => {
+            if (!old) return old;
+            return {
+              ...old,
+              pages: old.pages.map(page => ({
+                ...page,
+                data: page.data.map(item => {
+                  if (item.id !== variables.userItemId) {
+                    return item;
+                  }
+                  const currentAvailable =
+                    item.availableQuantity ?? item.quantity ?? 0;
+                  const nextAvailable = Math.max(
+                    0,
+                    currentAvailable - variables.quantity,
+                  );
+                  return {
+                    ...item,
+                    availableQuantity: nextAvailable,
+                  };
+                }),
+              })),
+            };
+          },
+        );
+        queryClient.invalidateQueries({ queryKey: ['user-items', uid] });
+      } else {
+        queryClient.invalidateQueries({ queryKey: ['user-items'] });
+      }
     },
   });
 };

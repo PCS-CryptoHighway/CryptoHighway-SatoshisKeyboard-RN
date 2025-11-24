@@ -4,32 +4,33 @@ import BottomSheet, {
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import { useSheetStore } from '../../store/sheetStore';
-import { isCustom } from './types';
+import { SheetType, isCustom } from './types';
 import { NoticeBody } from './NoticeBody';
 import { DialogBody } from './DialogBody';
 import { FormBody } from './FormBody';
 import { BaseSheet } from './BaseSheet';
 import { StyleSheet, ViewStyle } from 'react-native';
-import { moderateScale } from '../../utils/metrics';
+import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 
 type Props = {
   containerStyle?: ViewStyle;
 };
 
+const DEFAULT_FALLBACK_SNAP_POINTS: Array<string | number> = ['40%', '75%'];
+const DEFAULT_SNAP_POINTS: Record<SheetType, Array<string | number>> = {
+  notice: ['30%'],
+  dialog: ['35%', '55%'],
+  form: ['45%', '75%'],
+  custom: ['50%', '80%'],
+};
+const MAX_SHEET_HEIGHT = verticalScale(852 * 0.7);
+
 export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
   const present = useSheetStore(s => s.present);
   const close = useSheetStore(s => s.close);
   const sheetRef = useRef<BottomSheet>(null);
   const { theme } = useTheme();
-
-  useEffect(() => {
-    if (present) {
-      sheetRef.current?.expand();
-    } else {
-      sheetRef.current?.close();
-    }
-  }, [present]);
 
   const backdrop = (props: any) => (
     <BottomSheetBackdrop
@@ -52,12 +53,42 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
     return null;
   }, [present]);
 
+  const snapPoints = useMemo(() => {
+    if (!present) return DEFAULT_FALLBACK_SNAP_POINTS;
+    const defaults =
+      DEFAULT_SNAP_POINTS[present.type] ?? DEFAULT_FALLBACK_SNAP_POINTS;
+    return present.snapPoints?.length ? present.snapPoints : defaults;
+  }, [present]);
+
+  const initialSnapIndex = useMemo(() => {
+    if (!present) return 0;
+    const idx = present.initialSnapIndex ?? (snapPoints.length > 1 ? 1 : 0);
+    return Math.max(0, Math.min(idx, snapPoints.length - 1));
+  }, [present, snapPoints]);
+
+  const enableDynamicSizing = present?.enableDynamicSizing ?? false;
+  const resolvedMaxDynamicSize =
+    present?.maxDynamicContentSize ?? MAX_SHEET_HEIGHT;
+
+  useEffect(() => {
+    if (present) {
+      sheetRef.current?.snapToIndex(initialSnapIndex);
+    } else {
+      sheetRef.current?.close();
+    }
+  }, [present, initialSnapIndex]);
+
+  const shouldWrapWithBase = present?.wrapWithBase ?? true;
+
   return (
     <BottomSheet
       ref={sheetRef}
-      index={present ? 0 : -1}
-      // snapPoints={snapPoints}
-      enableDynamicSizing
+      index={present ? initialSnapIndex : -1}
+      snapPoints={snapPoints}
+      enableDynamicSizing={enableDynamicSizing}
+      maxDynamicContentSize={
+        enableDynamicSizing ? resolvedMaxDynamicSize : undefined
+      }
       enablePanDownToClose={!!present?.allowBackdropClose}
       onChange={idx => {
         if (idx === -1 && present) close(present.id);
@@ -75,9 +106,13 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
       android_keyboardInputMode="adjustResize"
       keyboardBehavior="interactive"
     >
-      <BottomSheetView>
-        <BaseSheet>{Body}</BaseSheet>
-      </BottomSheetView>
+      {shouldWrapWithBase ? (
+        <BottomSheetView style={styles.sheetView}>
+          <BaseSheet>{Body}</BaseSheet>
+        </BottomSheetView>
+      ) : (
+        Body
+      )}
     </BottomSheet>
   );
 };
@@ -87,5 +122,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     borderTopLeftRadius: moderateScale(24),
     borderTopRightRadius: moderateScale(24),
+  },
+  sheetView: {
+    maxHeight: MAX_SHEET_HEIGHT,
   },
 });

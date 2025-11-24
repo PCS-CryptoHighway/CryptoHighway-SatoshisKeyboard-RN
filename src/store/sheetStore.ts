@@ -87,6 +87,11 @@ export const useSheetStore = create<State>((set, get) => ({
       priority: options?.priority ?? 'normal',
       allowBackdropClose: options?.allowBackdropClose ?? type === 'notice',
       analyticsKey: options?.analyticsKey,
+      snapPoints: options?.snapPoints,
+      initialSnapIndex: options?.initialSnapIndex,
+      enableDynamicSizing: options?.enableDynamicSizing,
+      maxDynamicContentSize: options?.maxDynamicContentSize,
+      wrapWithBase: options?.wrapWithBase ?? true,
     };
 
     const incoming: AnySheet =
@@ -139,6 +144,11 @@ export const useSheetStore = create<State>((set, get) => ({
       priority: options?.priority ?? 'normal',
       allowBackdropClose: options?.allowBackdropClose ?? type === 'notice',
       analyticsKey: options?.analyticsKey,
+      snapPoints: options?.snapPoints,
+      initialSnapIndex: options?.initialSnapIndex,
+      enableDynamicSizing: options?.enableDynamicSizing,
+      maxDynamicContentSize: options?.maxDynamicContentSize,
+      wrapWithBase: options?.wrapWithBase ?? true,
     };
 
     const incoming: AnySheet =
@@ -243,10 +253,13 @@ const open: OpenFn = ((...args: any[]) =>
 const replace: ReplaceFn = ((...args: any[]) =>
   (useSheetStore.getState().replace as any)(...args)) as ReplaceFn;
 
-// 3) Export et
+const update = (id: string, patch: Partial<AnySheet>) =>
+  useSheetStore.getState().update(id, patch);
+
 export const SheetAPI = {
   open,
   replace,
+  update,
   close: (id?: string) => useSheetStore.getState().close(id),
   closeAll: () => useSheetStore.getState().closeAll(),
 };

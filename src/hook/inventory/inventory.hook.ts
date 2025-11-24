@@ -3,12 +3,14 @@ import { getUserItems } from '../../services/inventory/inventory.service';
 import { useAuthStore } from '../../store/authStore';
 
 export const useUserItems = () => {
-  const user = useAuthStore(state => state.user);
+  const uid = useAuthStore(state => state.user?.uid);
+
   return useInfiniteQuery({
-    queryKey: ['user-items', user?.uid],
+    queryKey: ['user-items', uid],
     initialPageParam: '',
+    enabled: !!uid,
     queryFn: async ({ pageParam }) => {
-      const { data, cursor, limit } = await getUserItems(user?.uid ?? '', {
+      const { data, cursor, limit } = await getUserItems(uid!, {
         cursor: pageParam,
         limit: 20,
       });

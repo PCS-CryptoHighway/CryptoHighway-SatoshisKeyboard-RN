@@ -27,6 +27,7 @@ export type AppError = {
   code: AppErrorCode;
   /** i18n key (örn: "errors.auth.emailAlreadyInUse") */
   key: string;
+  status?: number;
   /** Orijinal Firebase error (debug için) */
   original?: unknown;
 };
@@ -111,6 +112,10 @@ export function toAppError(error: any): AppError {
   console.log(error);
   const fbCode: string | undefined = error?.code;
   const beCode: string | undefined = error?.code;
+  const status =
+    typeof error?.status === 'number' && Number.isFinite(error.status)
+      ? error.status
+      : undefined;
   const mapping =
     (fbCode && FIREBASE_TO_APP[fbCode]) ||
     (beCode && BACKEND_TO_APP[beCode]) ||
@@ -119,6 +124,7 @@ export function toAppError(error: any): AppError {
   return {
     code: mapping.code,
     key: mapping.key,
+    status,
     original: __DEV__ ? error : undefined,
   };
 }

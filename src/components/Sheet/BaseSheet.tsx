@@ -24,8 +24,15 @@ export const BaseSheet: React.FC<BaseSheetProps> = ({
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 16,
+    width: '100%',
+    maxHeight: '100%',
+    flexGrow: 1,
   },
   header: {},
-  body: {},
+  body: {
+    flexGrow: 1,
+    flex: 1,
+    width: '100%',
+  },
   footer: {},
 });
