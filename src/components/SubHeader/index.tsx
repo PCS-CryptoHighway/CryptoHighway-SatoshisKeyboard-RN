@@ -9,6 +9,7 @@ import CurrencyCard from './CurrencyCard';
 import { useWallet } from '../../hook/profile/profile.hook';
 import { toNum } from '../../utils/numbers';
 import { formatCompact } from '../../utils/numbers';
+import { usePresence } from '../../hook/usePresence';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
@@ -17,22 +18,13 @@ type SubHeaderProps = {
 const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
   const { theme } = useTheme();
 
+  const onlineCount = usePresence();
+
   const { data: wallet, isLoading, isError } = useWallet();
 
   // Loading durumunda kısa placeholder; error’da da '-' gösterelim
   const usdText = isLoading ? '...' : formatCompact(toNum(wallet?.usdBalance));
   const pcsText = isLoading ? '...' : formatCompact(toNum(wallet?.pcsBalance));
-  // opsiyoneller: yoksa '-' (isteğin doğrultusunda)
-  const usdtText = isLoading
-    ? '...'
-    : wallet?.usdtBalance != null
-    ? formatCompact(toNum(wallet.usdtBalance))
-    : '-';
-  const pixText = isLoading
-    ? '...'
-    : wallet?.pixBalance != null
-    ? formatCompact(toNum(wallet.pixBalance))
-    : '-';
 
   return (
     <View style={[styles.container, style]}>
@@ -61,7 +53,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
               height={horizontalScale(8)}
             />
           }
-          number="587"
+          number={onlineCount !== null ? onlineCount.toString() : '-'}
         />
       </View>
       <View style={{ flexDirection: 'row' }}>
@@ -76,20 +68,10 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
         <CurrencyCard
           style={{
             ...styles.border,
-            borderRightColor: theme.colors.text.muted2,
           }}
           currency="PCS"
           number={pcsText}
         />
-        <CurrencyCard
-          style={{
-            ...styles.border,
-            borderRightColor: theme.colors.text.muted2,
-          }}
-          currency="USDT"
-          number={usdtText}
-        />
-        <CurrencyCard currency="P1X" number={pixText} />
       </View>
     </View>
   );
@@ -101,7 +83,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     width: '100%',
-    paddingLeft: horizontalScale(16),
     justifyContent: 'space-between',
     height: verticalScale(30),
   },

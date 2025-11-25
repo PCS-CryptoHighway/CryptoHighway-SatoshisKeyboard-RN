@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    paddingHorizontal: horizontalScale(16),
   },
 });

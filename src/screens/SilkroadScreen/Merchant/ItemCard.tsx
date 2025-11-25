@@ -13,6 +13,8 @@ import PopUpContent from '../Pop-up/PopUpContent';
 import { useAuthStore } from '../../../store/authStore';
 import { useTranslation } from 'react-i18next';
 import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
+import { getCurrencySymbol } from '../../../utils/price';
+import { formatNumberShort } from '../../../utils/price';
 
 type ItemCardProps = {
   imageUrl: string;
@@ -102,21 +104,24 @@ const ItemCard: React.FC<ItemCardProps> = ({
       style={[styles.container, { backgroundColor: COLORS.surfaceDark2 }]}
       onPress={handleOpenItem}
     >
+      {isOwner ? <View style={styles.ribbon} /> : null}
       <View style={{ flexDirection: 'row' }}>
         <Image source={{ uri: imageUrl }} style={styles.image} />
-        <View>
+        <View style={styles.textColumn}>
           <Text style={[styles.name, { color: theme.colors.onBackground }]}>
             {name}
           </Text>
           <Text
             style={[styles.description, { color: theme.colors.text.muted2 }]}
+            numberOfLines={1}
+            ellipsizeMode="tail"
           >
             {description}
           </Text>
         </View>
       </View>
       <Text style={[styles.name, { color: theme.colors.onBackground }]}>
-        {price + ' ' + currency}
+        {formatNumberShort(price) + ' ' + getCurrencySymbol(currency)}
       </Text>
     </TouchableOpacity>
   );
@@ -133,11 +138,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: moderateScale(4),
     width: '100%',
+    overflow: 'hidden',
   },
   image: {
     height: moderateScale(32),
     width: moderateScale(32),
     marginRight: horizontalScale(10),
+  },
+  textColumn: {
+    maxWidth: horizontalScale(180),
+  },
+  ribbon: {
+    position: 'absolute',
+    top: verticalScale(-15),
+    left: -horizontalScale(-15),
+    width: horizontalScale(7),
+    height: verticalScale(70),
+    backgroundColor: COLORS.ribbonRed,
+    borderColor: COLORS.ribbonRedDark,
+    borderWidth: 2,
+    transform: [{ rotate: '45deg' }],
+    borderRadius: moderateScale(2),
   },
   name: {
     ...TYPOGRAPHY.bodySmall,
@@ -145,5 +166,6 @@ const styles = StyleSheet.create({
   },
   description: {
     ...TYPOGRAPHY.caption,
+    flexShrink: 1,
   },
 });
