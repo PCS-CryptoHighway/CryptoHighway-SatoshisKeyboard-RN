@@ -1,11 +1,7 @@
-import React, { memo, useState } from 'react';
-import {
-  LayoutChangeEvent,
-  PanResponder,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import React, { memo, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, View, Text, LayoutChangeEvent } from 'react-native';
+import { Slider } from 'react-native-awesome-slider';
+import Animated, { useSharedValue } from 'react-native-reanimated';
 import {
   horizontalScale,
   moderateScale,
@@ -18,9 +14,8 @@ type SliderControlProps = {
   max: number;
   value: number;
   step?: number;
-  segments?: number; // kaç nokta (default 4)
+  segments?: number; // default 4 nokta
   fillColor?: string;
-  disabled?: boolean;
   startLabel?: string;
   endLabel?: string;
   hintFormatter?: (value: number) => string;
@@ -37,126 +32,135 @@ const SliderControl = ({
   step = 1,
   segments = 4,
   fillColor,
-  disabled = false,
-  startLabel,
-  endLabel,
+  startLabel = '1x',
+  endLabel = '1000x',
   hintFormatter,
   onChange,
 }: SliderControlProps) => {
   const { theme } = useTheme();
+
+  // Awesome slider core shared values
+  const progress = useSharedValue(value);
+  const minSV = useSharedValue(min);
+  const maxSV = useSharedValue(max);
+
+  // Sadece noktaları hizalamak için track genişliği
   const [trackWidth, setTrackWidth] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
 
-  const normalizedValue = clamp(value, min, max);
-  const ratio = max === min ? 0 : (normalizedValue - min) / (max - min);
-  const thumbOffset = trackWidth * ratio;
-
-  const handleTrackLayout = (event: LayoutChangeEvent) => {
-    setTrackWidth(event.nativeEvent.layout.width);
+  const handleLayout = (e: LayoutChangeEvent) => {
+    setTrackWidth(e.nativeEvent.layout.width);
   };
 
-  const updateValueFromX = (x: number) => {
-    if (disabled || trackWidth === 0) return;
-    const clampedX = clamp(x, 0, trackWidth);
-    const percent = clampedX / trackWidth;
-    const nextValue = min + percent * (max - min);
-    const snapped = Math.round(nextValue / step) * step;
-    onChange(Number(snapped.toFixed(6)));
+  // Dışarıdan value değişince slider’ı sync et
+  useEffect(() => {
+    progress.value = value;
+  }, [value, progress]);
+
+  useEffect(() => {
+    minSV.value = min;
+    maxSV.value = max;
+  }, [min, max, minSV, maxSV]);
+
+  const handleValueChange = (raw: number) => {
+    const snapped = Math.round(raw / step) * step;
+    const clamped = clamp(snapped, min, max);
+    if (clamped !== value) {
+      onChange(clamped);
+    }
   };
 
-  const panResponder = PanResponder.create({
-    onStartShouldSetPanResponder: () => !disabled,
-    onMoveShouldSetPanResponder: () => !disabled,
-    onPanResponderGrant: event => {
-      setIsDragging(true);
-      updateValueFromX(event.nativeEvent.locationX);
-    },
-    onPanResponderMove: event => {
-      updateValueFromX(event.nativeEvent.locationX);
-    },
-    onPanResponderRelease: () => setIsDragging(false),
-    onPanResponderTerminate: () => setIsDragging(false),
-  });
+  const ratio = max === min ? 0 : (clamp(value, min, max) - min) / (max - min);
 
-  const hint = hintFormatter
-    ? hintFormatter(normalizedValue)
-    : `${normalizedValue}`;
-
-  // 4 nokta: 1/4, 2/4, 3/4, 4/4
-  const dotCount = segments > 0 ? segments : 4;
-  const dotPositions = Array.from(
-    { length: dotCount },
-    (_, i) => (i + 1) / dotCount,
+  // 4 nokta: 25%, 50%, 75%, 100%
+  const dotFractions = useMemo(
+    () =>
+      Array.from(
+        { length: segments > 0 ? segments : 4 },
+        (_, i) =>
+          // 0 yerine 1/segments'ten başlasın
+          (i + 1) / (segments > 0 ? segments : 4),
+      ),
+    [segments],
   );
+
+  const effectiveFillColor = fillColor ?? theme.colors.secondary;
+  const baseDotBorder = theme.colors.text.muted2;
 
   return (
     <View style={styles.rootRow}>
-      {/* Sol label (1x) */}
+      {/* Sol label */}
       <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
         {startLabel}
       </Text>
 
-      {/* Bar + dots + thumb */}
-      <View
-        style={[styles.trackTouchable, { opacity: disabled ? 0.5 : 1 }]}
-        onLayout={handleTrackLayout}
-        {...panResponder.panHandlers}
-      >
-        {/* İnce bar (2px), boşken muted2 */}
-        <View
-          style={[styles.bar, { backgroundColor: theme.colors.text.muted2 }]}
-        />
-
-        {/* Dolu kısım */}
-        <View
-          style={[
-            styles.fill,
-            {
-              backgroundColor: fillColor ?? theme.colors.secondary,
-              width: thumbOffset,
-            },
-          ]}
-        />
-
-        {/* Segment noktaları: 6x6, içi siyah, 1px muted2 border */}
-        {trackWidth > 0 &&
-          dotPositions.map((pos, index) => {
-            const DOT_SIZE = 6;
-            const left = trackWidth * pos - DOT_SIZE / 2;
-            return (
-              <View
-                key={index}
-                style={[
-                  styles.dot,
-                  {
-                    left,
-                    backgroundColor: '#000',
-                    borderColor: theme.colors.text.muted2,
-                  },
-                ]}
-              />
-            );
-          })}
-
-        {/* Thumb: 8x8 secondary küre + sürüklerken hint */}
-        <View
-          style={[
-            styles.thumb,
-            {
-              left: Math.max(0, thumbOffset - 4), // 8x8 -> yarısı 4
-              backgroundColor: fillColor ?? theme.colors.secondary,
-            },
-          ]}
-        >
-          {isDragging && (
-            <View style={styles.hintBubble}>
-              <Text style={styles.hintLabel}>{hint}</Text>
-            </View>
+      {/* Slider + overlay dots */}
+      <View style={styles.sliderWrapper} onLayout={handleLayout}>
+        {/* Awesome slider: sadece track + thumb + bubble */}
+        <Slider
+          progress={progress}
+          minimumValue={minSV}
+          maximumValue={maxSV}
+          step={step}
+          snapToStep
+          sliderHeight={2} // 2px track
+          thumbWidth={8}
+          theme={{
+            minimumTrackTintColor: effectiveFillColor,
+            maximumTrackTintColor: theme.colors.text.muted2,
+            cacheTrackTintColor: theme.colors.text.muted2,
+            disableMinTrackTintColor: theme.colors.text.muted2,
+            bubbleBackgroundColor: 'rgba(0,0,0,0.6)',
+            heartbeatColor: effectiveFillColor,
+          }}
+          // Bubble metni (hint)
+          bubble={val =>
+            hintFormatter ? hintFormatter(val) : `${Math.round(val)}x`
+          }
+          bubbleTranslateY={-18}
+          bubbleTextStyle={styles.hintLabel}
+          // Custom thumb: 8x8 küre
+          renderThumb={() => (
+            <View
+              style={[
+                styles.thumb,
+                {
+                  backgroundColor: effectiveFillColor,
+                },
+              ]}
+            />
           )}
-        </View>
+          // Tap'le de zıplamasın istiyorsan true bırak, istersen false yap
+          disableTapEvent={false}
+          onValueChange={handleValueChange}
+        />
+
+        {/* Dots overlay */}
+        {trackWidth > 0 && (
+          <View style={styles.dotsOverlay} pointerEvents="none">
+            {dotFractions.map((fraction, index) => {
+              const DOT_SIZE = 6;
+              const left = trackWidth * fraction - DOT_SIZE / 2;
+              const passed = ratio + 0.0001 >= fraction;
+
+              return (
+                <View
+                  key={index}
+                  style={[
+                    styles.dot,
+                    {
+                      left,
+                      backgroundColor: passed ? effectiveFillColor : '#000',
+                      borderColor: passed ? effectiveFillColor : baseDotBorder,
+                    },
+                  ]}
+                />
+              );
+            })}
+          </View>
+        )}
       </View>
 
-      {/* Sağ label (1000x) */}
+      {/* Sağ label */}
       <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
         {endLabel}
       </Text>
@@ -174,25 +178,23 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(10),
     marginHorizontal: horizontalScale(4),
   },
-  // Parmağın rahat dokunabilmesi için yüksek, ama bar ortada 2px
-  trackTouchable: {
+  sliderWrapper: {
     flex: 1,
     height: verticalScale(24),
     justifyContent: 'center',
     position: 'relative',
   },
-  bar: {
+  thumb: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  dotsOverlay: {
     position: 'absolute',
     left: 0,
     right: 0,
-    height: 2,
-    borderRadius: 1,
-  },
-  fill: {
-    position: 'absolute',
-    left: 0,
-    height: 2,
-    borderRadius: 1,
+    top: 0,
+    bottom: 0,
   },
   dot: {
     position: 'absolute',
@@ -201,25 +203,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     borderWidth: 1,
     top: '50%',
-    marginTop: -3, // 6/2
-  },
-  thumb: {
-    position: 'absolute',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    top: '50%',
-    marginTop: -4, // 8/2
-  },
-  hintBubble: {
-    position: 'absolute',
-    bottom: verticalScale(18),
-    paddingHorizontal: horizontalScale(6),
-    paddingVertical: verticalScale(2),
-    borderRadius: moderateScale(12),
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    marginTop: -3,
   },
   hintLabel: {
     color: '#fff',

@@ -8,10 +8,6 @@ import { useCoinStore } from '../../../store/coinStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { useMarketData } from '../../../hook/useMarketData';
 
-const MIN_LEVERAGE = 1;
-const MAX_LEVERAGE = 1000;
-const LEVERAGE_SEGMENTS = 4;
-
 const PERCENT_SEGMENTS = 4;
 
 const formatCurrency = (value: number, decimals = 0) => {
@@ -91,7 +87,6 @@ const ActionPanel = () => {
           max={1000}
           value={speed}
           step={1}
-          segments={4}
           startLabel="1x"
           endLabel="1000x"
           hintFormatter={v => `${Math.round(v)}x`}
@@ -185,13 +180,8 @@ const ActionPanel = () => {
             min={0}
             max={walletBalance}
             value={amountValue}
-            step={percentStep}
-            segments={PERCENT_SEGMENTS}
-            hintFormatter={() => amountHint}
-            startLabel="0%"
-            endLabel="100%"
-            fillColor={theme.colors.secondary}
-            disabled={walletBalance <= 0}
+            step={1}
+            hintFormatter={v => `${Math.round(v)}x`}
             onChange={setAmountValue}
           />
         </View>
