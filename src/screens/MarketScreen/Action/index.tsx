@@ -7,6 +7,10 @@ import styles from './styles';
 import { useCoinStore } from '../../../store/coinStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { useMarketData } from '../../../hook/useMarketData';
+import ActionBar from './ActionBar';
+import OrderCard from './OrderCard';
+import Spacer from '../../../components/Spacer';
+import { verticalScale } from '../../../utils/metrics';
 
 const PERCENT_SEGMENTS = 4;
 
@@ -93,99 +97,12 @@ const ActionPanel = () => {
           onChange={setSpeed}
         />
       </View>
-
       <View style={styles.cardsRow}>
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: theme.colors.surfaceVariant,
-            },
-          ]}
-        >
-          <Text style={[styles.cardLabel, { color: theme.colors.text.muted2 }]}>
-            Order value
-          </Text>
-          <TextInput
-            style={[
-              styles.cardInput,
-              {
-                color: theme.colors.onSurface,
-              },
-            ]}
-            value={limitDisplay}
-            onChangeText={text => setLimitPrice(text)}
-            placeholder="0.00"
-            placeholderTextColor={theme.colors.text.muted}
-            keyboardType="numeric"
-            editable={orderType === 'limit'}
-          />
-          <View style={styles.segmented}>
-            {(['limit', 'market'] as const).map(type => {
-              const isActive = orderType === type;
-              return (
-                <Pressable
-                  key={type}
-                  style={[
-                    styles.segmentButton,
-                    {
-                      backgroundColor: isActive
-                        ? theme.colors.secondary
-                        : 'transparent',
-                      borderColor: isActive
-                        ? theme.colors.secondary
-                        : theme.colors.surface,
-                    },
-                  ]}
-                  onPress={() => handleOrderTypeChange(type)}
-                >
-                  <Text
-                    style={[
-                      styles.segmentText,
-                      {
-                        color: isActive
-                          ? theme.colors.onPrimary
-                          : theme.colors.text.muted2,
-                      },
-                    ]}
-                  >
-                    {type === 'limit' ? 'Limit' : 'Market'}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: theme.colors.surfaceVariant,
-            },
-          ]}
-        >
-          <Text style={[styles.cardLabel, { color: theme.colors.text.muted2 }]}>
-            Amount
-          </Text>
-          <Text style={[styles.amountValue, { color: theme.colors.onSurface }]}>
-            {`${amountValue.toFixed(0)} USDT`}
-          </Text>
-          <Text
-            style={[styles.balanceText, { color: theme.colors.text.muted }]}
-          >
-            Balance: {formatCurrency(walletBalance, 2)}
-          </Text>
-          <SliderControl
-            min={0}
-            max={walletBalance}
-            value={amountValue}
-            step={1}
-            hintFormatter={v => `${Math.round(v)}x`}
-            onChange={setAmountValue}
-          />
-        </View>
+        <OrderCard />
+        <OrderCard />
       </View>
+      <Spacer height={verticalScale(20)} />
+      <ActionBar shortPress={() => {}} longPress={() => {}} />
     </View>
   );
 };

@@ -56,3 +56,4 @@ const styles = StyleSheet.create({
 });
 
 export default memo(PnLTag);
+

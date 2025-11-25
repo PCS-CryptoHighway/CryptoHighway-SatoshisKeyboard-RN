@@ -47,7 +47,7 @@ export default StyleSheet.create({
   },
   cardsRow: {
     flexDirection: 'row',
-    columnGap: horizontalScale(12),
+    justifyContent: 'space-between',
   },
   card: {
     flex: 1,
@@ -88,5 +88,38 @@ export default StyleSheet.create({
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(10),
     marginBottom: verticalScale(12),
+  },
+  actionBar: {
+    flexDirection: 'row',
+    width: '100%',
+    height: verticalScale(32),
+    borderRadius: moderateScale(8),
+    overflow: 'hidden',
+  },
+  actionButton: {
+    flex: 1,
+    height: '100%',
+    paddingHorizontal: horizontalScale(12),
+  },
+
+  alignLeft: {
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+  },
+
+  alignRight: {
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+  },
+  actionButtonText: {
+    fontFamily: 'DMSans-SemiBold',
+    fontSize: moderateScale(14),
+    paddingHorizontal: horizontalScale(1),
+  },
+  actionTextWrapper: {
+    paddingHorizontal: horizontalScale(14),
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexShrink: 0,
   },
 });

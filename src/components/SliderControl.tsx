@@ -1,7 +1,16 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View, Text, LayoutChangeEvent } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  Text,
+  LayoutChangeEvent,
+  Platform,
+} from 'react-native';
 import { Slider } from 'react-native-awesome-slider';
-import Animated, { useSharedValue } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated';
 import {
   horizontalScale,
   moderateScale,
@@ -14,7 +23,7 @@ type SliderControlProps = {
   max: number;
   value: number;
   step?: number;
-  segments?: number; // default 4 nokta
+  segments?: number;
   fillColor?: string;
   startLabel?: string;
   endLabel?: string;
@@ -24,6 +33,9 @@ type SliderControlProps = {
 
 const clamp = (val: number, min: number, max: number) =>
   Math.min(Math.max(val, min), max);
+
+const THUMB_SIZE = 8;
+const TRACK_HEIGHT = 2;
 
 const SliderControl = ({
   min,
@@ -39,27 +51,52 @@ const SliderControl = ({
 }: SliderControlProps) => {
   const { theme } = useTheme();
 
-  // Awesome slider core shared values
+  // --- RENK AYARLARI ---
+  const activeTrackColor = fillColor ?? theme.colors.secondary; // Çubuğun dolan kısmı
+  const inactiveTrackColor = theme.colors.text.muted2; // Çubuğun boş kısmı
+
+  // İSTEK 1: Üzerinden geçince border BEYAZ olsun
+  const activeDotBorder = theme.colors.onBackground;
+  // Geçilmeyen border GRİ
+  const inactiveDotBorder = theme.colors.text.muted2;
+
+  // İSTEK 2: Noktanın içi her zaman SİYAH olsun (Yarım ay görüntüsünü engeller)
+  const dotBackgroundColor = '#000';
+
+  // Animasyon değerleri
   const progress = useSharedValue(value);
   const minSV = useSharedValue(min);
   const maxSV = useSharedValue(max);
 
-  // Sadece noktaları hizalamak için track genişliği
   const [trackWidth, setTrackWidth] = useState(0);
+  const [isSliding, setIsSliding] = useState(false);
 
   const handleLayout = (e: LayoutChangeEvent) => {
     setTrackWidth(e.nativeEvent.layout.width);
   };
 
-  // Dışarıdan value değişince slider’ı sync et
   useEffect(() => {
-    progress.value = value;
-  }, [value, progress]);
+    if (!isSliding) {
+      progress.value = value;
+    }
+  }, [value, isSliding, progress]);
 
   useEffect(() => {
     minSV.value = min;
     maxSV.value = max;
   }, [min, max, minSV, maxSV]);
+
+  // Özel Track (Çubuk) Animasyonu
+  const animatedTrackStyle = useAnimatedStyle(() => {
+    if (trackWidth === 0) return { width: 0 };
+
+    const currentRatio = (progress.value - min) / (max - min);
+    const clampedRatio = Math.min(Math.max(currentRatio, 0), 1);
+
+    return {
+      width: trackWidth * clampedRatio,
+    };
+  });
 
   const handleValueChange = (raw: number) => {
     const snapped = Math.round(raw / step) * step;
@@ -71,70 +108,40 @@ const SliderControl = ({
 
   const ratio = max === min ? 0 : (clamp(value, min, max) - min) / (max - min);
 
-  // 4 nokta: 25%, 50%, 75%, 100%
   const dotFractions = useMemo(
     () =>
       Array.from(
         { length: segments > 0 ? segments : 4 },
-        (_, i) =>
-          // 0 yerine 1/segments'ten başlasın
-          (i + 1) / (segments > 0 ? segments : 4),
+        (_, i) => (i + 1) / (segments > 0 ? segments : 4),
       ),
     [segments],
   );
 
-  const effectiveFillColor = fillColor ?? theme.colors.secondary;
-  const baseDotBorder = theme.colors.text.muted2;
-
   return (
     <View style={styles.rootRow}>
-      {/* Sol label */}
       <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
         {startLabel}
       </Text>
 
-      {/* Slider + overlay dots */}
-      <View style={styles.sliderWrapper} onLayout={handleLayout}>
-        {/* Awesome slider: sadece track + thumb + bubble */}
-        <Slider
-          progress={progress}
-          minimumValue={minSV}
-          maximumValue={maxSV}
-          step={step}
-          snapToStep
-          sliderHeight={2} // 2px track
-          thumbWidth={8}
-          theme={{
-            minimumTrackTintColor: effectiveFillColor,
-            maximumTrackTintColor: theme.colors.text.muted2,
-            cacheTrackTintColor: theme.colors.text.muted2,
-            disableMinTrackTintColor: theme.colors.text.muted2,
-            bubbleBackgroundColor: 'rgba(0,0,0,0.6)',
-            heartbeatColor: effectiveFillColor,
-          }}
-          // Bubble metni (hint)
-          bubble={val =>
-            hintFormatter ? hintFormatter(val) : `${Math.round(val)}x`
-          }
-          bubbleTranslateY={-18}
-          bubbleTextStyle={styles.hintLabel}
-          // Custom thumb: 8x8 küre
-          renderThumb={() => (
-            <View
-              style={[
-                styles.thumb,
-                {
-                  backgroundColor: effectiveFillColor,
-                },
-              ]}
-            />
-          )}
-          // Tap'le de zıplamasın istiyorsan true bırak, istersen false yap
-          disableTapEvent={false}
-          onValueChange={handleValueChange}
+      <View style={styles.wrapper} onLayout={handleLayout}>
+        {/* KATMAN 1: Arka Plan Çubuğu */}
+        <View
+          style={[
+            styles.customTrackBackground,
+            { backgroundColor: inactiveTrackColor },
+          ]}
         />
 
-        {/* Dots overlay */}
+        {/* KATMAN 2: Aktif Çubuk (Animasyonlu) */}
+        <Animated.View
+          style={[
+            styles.customTrackActive,
+            { backgroundColor: activeTrackColor },
+            animatedTrackStyle,
+          ]}
+        />
+
+        {/* KATMAN 3: Noktalar */}
         {trackWidth > 0 && (
           <View style={styles.dotsOverlay} pointerEvents="none">
             {dotFractions.map((fraction, index) => {
@@ -149,8 +156,8 @@ const SliderControl = ({
                     styles.dot,
                     {
                       left,
-                      backgroundColor: passed ? effectiveFillColor : '#000',
-                      borderColor: passed ? effectiveFillColor : baseDotBorder,
+                      backgroundColor: dotBackgroundColor, // Hep siyah
+                      borderColor: passed ? activeDotBorder : inactiveDotBorder, // Border değişiyor
                     },
                   ]}
                 />
@@ -158,9 +165,57 @@ const SliderControl = ({
             })}
           </View>
         )}
+
+        {/* KATMAN 4: Slider (Top) */}
+        <View
+          style={[
+            styles.sliderContainer,
+            {
+              marginHorizontal: -THUMB_SIZE / 2,
+              width: trackWidth + THUMB_SIZE,
+            },
+          ]}
+        >
+          <Slider
+            progress={progress}
+            minimumValue={minSV}
+            maximumValue={maxSV}
+            step={step}
+            sliderHeight={TRACK_HEIGHT}
+            thumbWidth={THUMB_SIZE}
+            theme={{
+              minimumTrackTintColor: 'transparent',
+              maximumTrackTintColor: 'transparent',
+              cacheTrackTintColor: 'transparent',
+              disableMinTrackTintColor: 'transparent',
+              bubbleBackgroundColor: 'rgba(0,0,0,0.6)',
+              heartbeatColor: activeTrackColor,
+            }}
+            bubble={val =>
+              hintFormatter ? hintFormatter(val) : `${Math.round(val)}x`
+            }
+            bubbleTranslateY={-22}
+            bubbleTextStyle={styles.hintLabel}
+            renderThumb={() => (
+              <View
+                style={[
+                  styles.thumb,
+                  {
+                    backgroundColor: activeTrackColor,
+                  },
+                ]}
+              />
+            )}
+            disableTapEvent={false}
+            onSlidingStart={() => setIsSliding(true)}
+            onSlidingComplete={val => {
+              setIsSliding(false);
+              handleValueChange(val);
+            }}
+          />
+        </View>
       </View>
 
-      {/* Sağ label */}
       <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
         {endLabel}
       </Text>
@@ -172,22 +227,34 @@ const styles = StyleSheet.create({
   rootRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    overflow: 'visible',
   },
   sideLabel: {
     fontFamily: 'DMSans-Medium',
     fontSize: moderateScale(10),
     marginHorizontal: horizontalScale(4),
   },
-  sliderWrapper: {
+  wrapper: {
     flex: 1,
     height: verticalScale(24),
     justifyContent: 'center',
     position: 'relative',
+    zIndex: 1,
   },
-  thumb: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+  customTrackBackground: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: TRACK_HEIGHT,
+    borderRadius: TRACK_HEIGHT / 2,
+    zIndex: 1,
+  },
+  customTrackActive: {
+    position: 'absolute',
+    left: 0,
+    height: TRACK_HEIGHT,
+    borderRadius: TRACK_HEIGHT / 2,
+    zIndex: 2,
   },
   dotsOverlay: {
     position: 'absolute',
@@ -195,6 +262,13 @@ const styles = StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0,
+    zIndex: 3,
+  },
+  sliderContainer: {
+    zIndex: 10,
+    elevation: 10,
+    justifyContent: 'center',
+    position: 'relative',
   },
   dot: {
     position: 'absolute',
@@ -204,6 +278,23 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     top: '50%',
     marginTop: -3,
+  },
+  thumb: {
+    width: THUMB_SIZE,
+    height: THUMB_SIZE,
+    borderRadius: THUMB_SIZE / 2,
+    ...Platform.select({
+      ios: {
+        zIndex: 999,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.3,
+        shadowRadius: 1,
+      },
+      android: {
+        elevation: 15,
+      },
+    }),
   },
   hintLabel: {
     color: '#fff',
