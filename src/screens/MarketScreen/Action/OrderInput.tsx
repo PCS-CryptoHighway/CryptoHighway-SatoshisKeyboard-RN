@@ -1,5 +1,4 @@
-import { View, TextInput, StyleSheet } from 'react-native';
-import { COLORS } from '../../../theme/colors';
+import { View, TextInput, Text, StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -11,10 +10,19 @@ type OrderInputProps = {
   value: string;
   onChange: (value: string) => void;
   enabled: boolean;
+  currency?: string; // Opsiyonel string (örn: "$", "USDT")
+  left?: boolean; // true ise solda, false ise sağda
 };
 
-const OrderInput = ({ value, onChange, enabled }: OrderInputProps) => {
+const OrderInput = ({
+  value,
+  onChange,
+  enabled,
+  currency,
+  left = false, // Varsayılan olarak sağda olsun
+}: OrderInputProps) => {
   const { theme } = useTheme();
+
   return (
     <View
       style={[
@@ -22,12 +30,31 @@ const OrderInput = ({ value, onChange, enabled }: OrderInputProps) => {
         { backgroundColor: theme.colors.surfaceVariant },
       ]}
     >
+      {/* SOL TARAFTA İSE BURADA GÖSTER */}
+      {left && currency && (
+        <Text
+          style={[styles.currencyText, { color: theme.colors.text.muted2 }]}
+        >
+          {currency}
+        </Text>
+      )}
+
       <TextInput
         editable={enabled}
         value={value}
         onChangeText={onChange}
+        // flex: 1 ekledik ki currency varsa kalan alanı doldursun
         style={[styles.input, { color: theme.colors.onBackground }]}
       />
+
+      {/* SAĞ TARAFTA İSE (ve sol true değilse) BURADA GÖSTER */}
+      {!left && currency && (
+        <Text
+          style={[styles.currencyText, { color: theme.colors.text.muted2 }]}
+        >
+          {currency}
+        </Text>
+      )}
     </View>
   );
 };
@@ -39,14 +66,25 @@ const styles = StyleSheet.create({
     height: verticalScale(20),
     width: horizontalScale(140),
     borderRadius: moderateScale(4),
+    // İçerikleri yan yana dizmek için row yapıyoruz
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: horizontalScale(8), // Kenarlardan biraz boşluk
   },
   input: {
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
-    width: '100%',
+    // width: '100%' yerine flex: 1 kullanıyoruz ki currency ile sığsın
+    flex: 1,
     height: '100%',
     padding: 0,
+  },
+  currencyText: {
+    fontFamily: 'DMSans-Medium',
+    fontSize: moderateScale(14),
+    // Input ile text arasına hafif boşluk bırakmak istersen margin ekleyebilirsin
+    marginHorizontal: horizontalScale(2),
   },
 });

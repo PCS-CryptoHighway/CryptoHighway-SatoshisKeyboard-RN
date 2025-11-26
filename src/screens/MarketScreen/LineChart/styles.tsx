@@ -70,7 +70,7 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   chartContainer: {
-    height: verticalScale(260),
+    height: verticalScale(200),
     width: horizontalScale(360),
     backgroundColor: COLORS.surfaceDark2,
   },

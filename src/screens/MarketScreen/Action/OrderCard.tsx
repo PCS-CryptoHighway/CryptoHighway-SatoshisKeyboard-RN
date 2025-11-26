@@ -19,6 +19,8 @@ const OrderCard = () => {
         value={value}
         onChange={setValue}
         enabled={orderType === 'LIMIT'}
+        left={true}
+        currency="$"
       />
       <Spacer height={verticalScale(4)} />
       <View style={styles.orderWrapper}>

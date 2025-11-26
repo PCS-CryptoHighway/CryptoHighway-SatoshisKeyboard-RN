@@ -11,7 +11,6 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: verticalScale(16),
   },
   coinColumn: {
     flexDirection: 'row',
@@ -25,9 +24,6 @@ export default StyleSheet.create({
   priceText: {
     fontFamily: 'DMSans-Medium',
     fontSize: moderateScale(16),
-  },
-  section: {
-    marginBottom: verticalScale(20),
   },
   sectionHeader: {
     flexDirection: 'row',

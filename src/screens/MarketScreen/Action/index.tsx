@@ -11,6 +11,7 @@ import ActionBar from './ActionBar';
 import OrderCard from './OrderCard';
 import Spacer from '../../../components/Spacer';
 import { verticalScale } from '../../../utils/metrics';
+import MarginCard from './MarginCard';
 
 const PERCENT_SEGMENTS = 4;
 
@@ -84,24 +85,24 @@ const ActionPanel = () => {
           {formatPrice(referencePrice)}
         </Text>
       </View>
-
-      <View style={styles.section}>
-        <SliderControl
-          min={1}
-          max={1000}
-          value={speed}
-          step={1}
-          startLabel="1x"
-          endLabel="1000x"
-          hintFormatter={v => `${Math.round(v)}x`}
-          onChange={setSpeed}
-        />
-      </View>
+      <Spacer height={verticalScale(8)} />
+      <SliderControl
+        min={1}
+        max={1000}
+        value={speed}
+        step={1}
+        startLabel="1x"
+        endLabel="1000x"
+        showHint={true}
+        hintFormatter={v => `${Math.round(v)}x`}
+        onChange={setSpeed}
+      />
+      <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
         <OrderCard />
-        <OrderCard />
+        <MarginCard />
       </View>
-      <Spacer height={verticalScale(20)} />
+      <Spacer height={verticalScale(8)} />
       <ActionBar shortPress={() => {}} longPress={() => {}} />
     </View>
   );

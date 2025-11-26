@@ -1,4 +1,11 @@
-import { View } from 'react-native';
+import React from 'react';
+import {
+  View,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
+} from 'react-native'; // Gerekli importlar eklendi
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -11,16 +18,28 @@ import { verticalScale } from '../../utils/metrics';
 const MarketScreen = () => {
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'market' });
+
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
-      <SubHeader />
-      <Spacer height={verticalScale(30)} />
-      <LineChart />
-      <Spacer height={verticalScale(16)} />
-      <ActionPanel />
-    </View>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View
+          style={[
+            styles.container,
+            { backgroundColor: theme.colors.background },
+          ]}
+        >
+          <SubHeader />
+          <Spacer height={verticalScale(10)} />
+          <LineChart />
+          <Spacer height={verticalScale(16)} />
+          <ActionPanel />
+        </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 };
 

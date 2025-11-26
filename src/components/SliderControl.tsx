@@ -22,13 +22,14 @@ type SliderControlProps = {
   min: number;
   max: number;
   value: number;
+  onChange: (nextValue: number) => void;
   step?: number;
   segments?: number;
   fillColor?: string;
   startLabel?: string;
   endLabel?: string;
+  showHint?: boolean;
   hintFormatter?: (value: number) => string;
-  onChange: (nextValue: number) => void;
 };
 
 const clamp = (val: number, min: number, max: number) =>
@@ -41,29 +42,24 @@ const SliderControl = ({
   min,
   max,
   value,
+  onChange,
   step = 1,
   segments = 4,
   fillColor,
-  startLabel = '1x',
-  endLabel = '1000x',
+  startLabel,
+  endLabel,
+  showHint = false,
   hintFormatter,
-  onChange,
 }: SliderControlProps) => {
   const { theme } = useTheme();
 
-  // --- RENK AYARLARI ---
-  const activeTrackColor = fillColor ?? theme.colors.secondary; // Çubuğun dolan kısmı
-  const inactiveTrackColor = theme.colors.text.muted2; // Çubuğun boş kısmı
+  const activeTrackColor = fillColor ?? theme.colors.secondary;
+  const inactiveTrackColor = theme.colors.text.muted2;
 
-  // İSTEK 1: Üzerinden geçince border BEYAZ olsun
   const activeDotBorder = theme.colors.onBackground;
-  // Geçilmeyen border GRİ
   const inactiveDotBorder = theme.colors.text.muted2;
-
-  // İSTEK 2: Noktanın içi her zaman SİYAH olsun (Yarım ay görüntüsünü engeller)
   const dotBackgroundColor = '#000';
 
-  // Animasyon değerleri
   const progress = useSharedValue(value);
   const minSV = useSharedValue(min);
   const maxSV = useSharedValue(max);
@@ -86,13 +82,10 @@ const SliderControl = ({
     maxSV.value = max;
   }, [min, max, minSV, maxSV]);
 
-  // Özel Track (Çubuk) Animasyonu
   const animatedTrackStyle = useAnimatedStyle(() => {
     if (trackWidth === 0) return { width: 0 };
-
     const currentRatio = (progress.value - min) / (max - min);
     const clampedRatio = Math.min(Math.max(currentRatio, 0), 1);
-
     return {
       width: trackWidth * clampedRatio,
     };
@@ -111,7 +104,7 @@ const SliderControl = ({
   const dotFractions = useMemo(
     () =>
       Array.from(
-        { length: segments > 0 ? segments : 4 },
+        { length: segments > 0 ? segments - 1 : 3 },
         (_, i) => (i + 1) / (segments > 0 ? segments : 4),
       ),
     [segments],
@@ -119,12 +112,13 @@ const SliderControl = ({
 
   return (
     <View style={styles.rootRow}>
-      <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
-        {startLabel}
-      </Text>
+      {startLabel && (
+        <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
+          {startLabel}
+        </Text>
+      )}
 
       <View style={styles.wrapper} onLayout={handleLayout}>
-        {/* KATMAN 1: Arka Plan Çubuğu */}
         <View
           style={[
             styles.customTrackBackground,
@@ -132,7 +126,6 @@ const SliderControl = ({
           ]}
         />
 
-        {/* KATMAN 2: Aktif Çubuk (Animasyonlu) */}
         <Animated.View
           style={[
             styles.customTrackActive,
@@ -141,7 +134,6 @@ const SliderControl = ({
           ]}
         />
 
-        {/* KATMAN 3: Noktalar */}
         {trackWidth > 0 && (
           <View style={styles.dotsOverlay} pointerEvents="none">
             {dotFractions.map((fraction, index) => {
@@ -156,8 +148,10 @@ const SliderControl = ({
                     styles.dot,
                     {
                       left,
-                      backgroundColor: dotBackgroundColor, // Hep siyah
-                      borderColor: passed ? activeDotBorder : inactiveDotBorder, // Border değişiyor
+                      backgroundColor: passed
+                        ? theme.colors.onBackground
+                        : dotBackgroundColor,
+                      borderColor: passed ? activeDotBorder : inactiveDotBorder,
                     },
                   ]}
                 />
@@ -166,7 +160,6 @@ const SliderControl = ({
           </View>
         )}
 
-        {/* KATMAN 4: Slider (Top) */}
         <View
           style={[
             styles.sliderContainer,
@@ -188,22 +181,27 @@ const SliderControl = ({
               maximumTrackTintColor: 'transparent',
               cacheTrackTintColor: 'transparent',
               disableMinTrackTintColor: 'transparent',
-              bubbleBackgroundColor: 'rgba(0,0,0,0.6)',
+              // Arka planı gizle
+              bubbleBackgroundColor: showHint
+                ? 'rgba(0,0,0,0.6)'
+                : 'transparent',
+              // Yazıyı gizle (kütüphanenin default text rengi kalmasın)
+              bubbleTextColor: showHint ? '#fff' : 'transparent',
               heartbeatColor: activeTrackColor,
             }}
+            // ÇÖZÜM BURADA: undefined verirsen default çalışır, boş string dönmelisin.
             bubble={val =>
-              hintFormatter ? hintFormatter(val) : `${Math.round(val)}x`
+              showHint
+                ? hintFormatter
+                  ? hintFormatter(val)
+                  : `${Math.round(val)}`
+                : ''
             }
             bubbleTranslateY={-22}
             bubbleTextStyle={styles.hintLabel}
             renderThumb={() => (
               <View
-                style={[
-                  styles.thumb,
-                  {
-                    backgroundColor: activeTrackColor,
-                  },
-                ]}
+                style={[styles.thumb, { backgroundColor: activeTrackColor }]}
               />
             )}
             disableTapEvent={false}
@@ -216,9 +214,11 @@ const SliderControl = ({
         </View>
       </View>
 
-      <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
-        {endLabel}
-      </Text>
+      {endLabel && (
+        <Text style={[styles.sideLabel, { color: theme.colors.text.muted2 }]}>
+          {endLabel}
+        </Text>
+      )}
     </View>
   );
 };
@@ -228,6 +228,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     overflow: 'visible',
+    width: '100%',
   },
   sideLabel: {
     fontFamily: 'DMSans-Medium',

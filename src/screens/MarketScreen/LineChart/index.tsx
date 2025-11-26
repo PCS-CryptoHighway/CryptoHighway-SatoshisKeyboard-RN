@@ -11,9 +11,9 @@ const LineChart = () => {
   return (
     <View>
       <Time selected={selectedTime} onChange={setSelectedTime} />
-      <Spacer height={verticalScale(10)} />
+      <Spacer height={verticalScale(5)} />
       <CoinList />
-      <Spacer height={verticalScale(10)} />
+      <Spacer height={verticalScale(5)} />
       <Chart />
     </View>
   );
