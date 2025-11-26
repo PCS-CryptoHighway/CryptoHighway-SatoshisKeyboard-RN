@@ -70,7 +70,6 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
     <FlatList
       data={data}
       keyExtractor={item => item.id}
-      scrollEnabled={false}
       renderItem={({ item }) => (
         <TradeCard
           id={item.id}

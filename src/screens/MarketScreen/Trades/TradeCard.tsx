@@ -154,11 +154,9 @@ const TradeCard: React.FC<TradeCardProps> = ({
       {hasFooterActions && (
         <View style={styles.actionsRow}>
           <View style={{ flex: 1 }} />
-
           <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
             <Text style={styles.actionText}>TP / SL</Text>
           </Pressable>
-
           <Pressable style={styles.actionRight} onPress={onPressClose}>
             <Text style={styles.actionText}>
               {isOrder ? 'Close Order' : 'Close Position'}
