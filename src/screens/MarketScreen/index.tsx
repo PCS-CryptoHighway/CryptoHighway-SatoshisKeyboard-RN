@@ -14,6 +14,7 @@ import LineChart from './LineChart';
 import ActionPanel from './Action';
 import Spacer from '../../components/Spacer';
 import { verticalScale } from '../../utils/metrics';
+import Trades from './Trades';
 
 const MarketScreen = () => {
   const { theme } = useTheme();
@@ -35,8 +36,10 @@ const MarketScreen = () => {
           <SubHeader />
           <Spacer height={verticalScale(10)} />
           <LineChart />
-          <Spacer height={verticalScale(16)} />
+          <Spacer height={verticalScale(10)} />
           <ActionPanel />
+          <Spacer height={verticalScale(10)} />
+          <Trades />
         </View>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

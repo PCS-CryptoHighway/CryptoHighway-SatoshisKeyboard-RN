@@ -5,19 +5,21 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../../components/Spacer';
+import { useOpenOrderStore } from '../../../store/openOrderStore';
 
 const OrderCard = () => {
-  const [value, setValue] = useState('');
-  const [orderType, setOrderType] = useState<'LIMIT' | 'MARKET'>('LIMIT');
+  const value = useOpenOrderStore(state => state.price);
+  const orderType = useOpenOrderStore(state => state.type);
+  const setPrice = useOpenOrderStore(state => state.setPrice);
+  const setOrderType = useOpenOrderStore(state => state.setType);
   return (
     <View>
       <OrderInput
         value={value}
-        onChange={setValue}
+        onChange={setPrice}
         enabled={orderType === 'LIMIT'}
         left={true}
         currency="$"

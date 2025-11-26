@@ -6,4 +6,7 @@ export default StyleSheet.create({
     flex: 1,
     paddingHorizontal: horizontalScale(16),
   },
+  tradesHeader: {
+    flexDirection: 'row',
+  },
 });

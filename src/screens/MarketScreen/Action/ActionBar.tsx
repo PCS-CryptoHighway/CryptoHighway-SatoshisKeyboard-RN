@@ -1,4 +1,4 @@
-import { View, Text, Pressable } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
@@ -7,9 +7,14 @@ import LinearGradient from 'react-native-linear-gradient';
 type ActionBarProps = {
   shortPress: () => void;
   longPress: () => void;
+  disabled?: boolean;
 };
 
-const ActionBar: React.FC<ActionBarProps> = ({ shortPress, longPress }) => {
+const ActionBar: React.FC<ActionBarProps> = ({
+  shortPress,
+  longPress,
+  disabled = false,
+}) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   return (
@@ -18,6 +23,7 @@ const ActionBar: React.FC<ActionBarProps> = ({ shortPress, longPress }) => {
         label={t('action.short')}
         color={theme.colors.error}
         onPress={shortPress}
+        disabled={disabled}
         align="left"
       />
       <LinearGradient
@@ -32,6 +38,7 @@ const ActionBar: React.FC<ActionBarProps> = ({ shortPress, longPress }) => {
         label={t('action.long')}
         color={theme.colors.primary}
         onPress={longPress}
+        disabled={disabled}
         align="right"
       />
     </View>
@@ -45,23 +52,27 @@ type ActionButtonProps = {
   onPress: () => void;
   color: string;
   align: 'left' | 'right';
+  disabled?: boolean;
 };
 const ActionButton: React.FC<ActionButtonProps> = ({
   label,
   onPress,
   color,
   align,
+  disabled = false,
 }) => {
   return (
-    <Pressable
+    <TouchableOpacity
       onPress={onPress}
+      disabled={disabled}
       style={[
         styles.actionButton,
         { backgroundColor: color },
         align === 'left' ? styles.alignLeft : styles.alignRight,
+        disabled ? styles.disabled : null,
       ]}
     >
       <Text style={styles.actionButtonText}>{label}</Text>
-    </Pressable>
+    </TouchableOpacity>
   );
 };

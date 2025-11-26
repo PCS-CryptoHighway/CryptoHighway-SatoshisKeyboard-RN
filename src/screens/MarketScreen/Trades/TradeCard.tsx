@@ -1,0 +1,275 @@
+import React from 'react';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import PnLTag from '../../../components/PnLTag';
+
+type TradeCardVariant = 'POSITION' | 'ORDER' | 'TRADE';
+
+type TradeCardProps = {
+  id: string;
+  symbol: string;
+  leverage: number;
+  side: 'LONG' | 'SHORT';
+
+  variant: TradeCardVariant;
+
+  size?: string;
+  marginUsd?: string;
+  entryPrice?: string;
+  currentPrice?: string;
+  pnlUsd?: string;
+  pnlPercent?: number; // PnLTag için numeric
+  liqPrice?: string;
+
+  onPressTpSl?: () => void;
+  onPressClose?: () => void;
+};
+
+type InfoRowProps = {
+  label: string;
+  value?: string;
+  valueStyle?: any;
+};
+
+const InfoRow: React.FC<InfoRowProps> = ({ label, value, valueStyle }) => {
+  if (!value) return null;
+
+  return (
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.value, valueStyle]}>{value}</Text>
+    </View>
+  );
+};
+
+const TradeCard: React.FC<TradeCardProps> = ({
+  symbol,
+  leverage,
+  side,
+  variant,
+  size,
+  marginUsd,
+  entryPrice,
+  currentPrice,
+  pnlUsd,
+  pnlPercent,
+  liqPrice,
+  onPressTpSl,
+  onPressClose,
+}) => {
+  const { theme } = useTheme();
+  const isLong = side === 'LONG';
+  const sideLabel = isLong ? 'Bull' : 'Bear';
+
+  const isPosition = variant === 'POSITION';
+  const isOrder = variant === 'ORDER';
+  const isTrade = variant === 'TRADE';
+
+  const hasFooterActions = !isTrade;
+
+  // amount rengini +/- göre ayarla (string içinden - var mı diye bakıyoruz)
+  const isPnlNegative = pnlUsd?.includes('-');
+  const pnlColor = isPnlNegative ? theme.colors.error : theme.colors.primary;
+
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: theme.colors.surface + 'A6' }, // yarı saydam bg
+      ]}
+    >
+      {/* Header */}
+      <View
+        style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}
+      >
+        <Text style={styles.symbol}>{symbol}</Text>
+
+        <Text style={styles.leverage}>{leverage}x</Text>
+
+        <Text
+          style={[styles.side, isLong ? styles.sideLong : styles.sideShort]}
+        >
+          {sideLabel}
+        </Text>
+      </View>
+
+      {/* Üst blok: Size / Net Value / (Position'da PNL) */}
+      <View style={styles.block}>
+        <InfoRow label="Size" value={size} />
+        <InfoRow label="Net Value" value={marginUsd} />
+
+        {isPosition && pnlUsd && (
+          <View style={styles.row}>
+            <Text style={styles.label}>PNL</Text>
+            <View style={styles.pnlRight}>
+              <Text style={[styles.value, { color: pnlColor }]}>{pnlUsd}</Text>
+              {typeof pnlPercent === 'number' && (
+                <PnLTag
+                  value={pnlPercent}
+                  suffix="%"
+                  style={styles.pnlTagInline}
+                />
+              )}
+            </View>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.divider} />
+
+      {/* Alt blok */}
+      <View style={styles.block}>
+        <InfoRow label="Entry Price" value={entryPrice} />
+        <InfoRow label="Current Price" value={currentPrice} />
+
+        {/* Order’da liq yok, ama yine de value gelmezse zaten InfoRow render etmiyor */}
+        {!isOrder && <InfoRow label="Liq. Price" value={liqPrice} />}
+
+        {/* Trade kartı: en altta Realize PNL */}
+        {isTrade && pnlUsd && (
+          <View style={styles.realizedWrapper}>
+            <View style={styles.row}>
+              <Text style={styles.label}>Realize PNL</Text>
+              <Text style={[styles.value, { color: pnlColor }]}>{pnlUsd}</Text>
+            </View>
+
+            {typeof pnlPercent === 'number' && (
+              <PnLTag
+                value={pnlPercent}
+                suffix="%"
+                style={styles.pnlTagRealized}
+              />
+            )}
+          </View>
+        )}
+      </View>
+
+      {/* Footer: sadece POSITION & ORDER için */}
+      {hasFooterActions && (
+        <View style={styles.actionsRow}>
+          <View style={{ flex: 1 }} />
+
+          <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
+            <Text style={styles.actionText}>TP / SL</Text>
+          </Pressable>
+
+          <Pressable style={styles.actionRight} onPress={onPressClose}>
+            <Text style={styles.actionText}>
+              {isOrder ? 'Close Order' : 'Close Position'}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: moderateScale(2),
+  },
+  headerRow: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    borderTopLeftRadius: moderateScale(2),
+    borderTopRightRadius: moderateScale(2),
+    gap: horizontalScale(30),
+  },
+  symbol: {
+    color: COLORS.white,
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Bold',
+  },
+  leverage: {
+    color: COLORS.white,
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Regular',
+  },
+  side: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-SemiBold',
+  },
+  sideLong: {
+    color: COLORS.primary,
+  },
+  sideShort: {
+    color: COLORS.error,
+  },
+  block: {
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    paddingRight: horizontalScale(100),
+    gap: horizontalScale(6),
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  label: {
+    color: COLORS.white,
+    opacity: 0.8,
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
+    width: horizontalScale(220),
+  },
+  value: {
+    color: COLORS.white,
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
+    textAlign: 'left',
+    flexShrink: 1,
+  },
+  pnlRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  pnlTagInline: {
+    marginLeft: horizontalScale(4),
+    paddingHorizontal: horizontalScale(4),
+    paddingVertical: verticalScale(2),
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: COLORS.textMutedDark2,
+    marginVertical: verticalScale(10),
+  },
+  realizedWrapper: {
+    marginTop: verticalScale(4),
+  },
+  pnlTagRealized: {
+    alignSelf: 'flex-end',
+    marginTop: verticalScale(2),
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+  },
+  actionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: verticalScale(8),
+    paddingHorizontal: verticalScale(10),
+    paddingBottom: verticalScale(8),
+  },
+  actionCenter: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  actionRight: {
+    flex: 1,
+    alignItems: 'flex-end',
+  },
+  actionText: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
+    color: COLORS.white,
+  },
+});
+
+export default TradeCard;

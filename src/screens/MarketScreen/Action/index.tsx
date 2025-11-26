@@ -1,25 +1,18 @@
-import React, { useMemo, useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import React, { useEffect, useMemo, useCallback } from 'react';
+import { Text, View } from 'react-native';
 import PnLTag from '../../../components/PnLTag';
 import SliderControl from '../../../components/SliderControl';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import { useCoinStore } from '../../../store/coinStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
-import { useMarketData } from '../../../hook/useMarketData';
 import ActionBar from './ActionBar';
 import OrderCard from './OrderCard';
 import Spacer from '../../../components/Spacer';
 import { verticalScale } from '../../../utils/metrics';
 import MarginCard from './MarginCard';
-
-const PERCENT_SEGMENTS = 4;
-
-const formatCurrency = (value: number, decimals = 0) => {
-  if (!Number.isFinite(value)) return '$0';
-  const fixed = value.toFixed(decimals);
-  return `$${fixed}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
+import { useOpenOrderStore } from '../../../store/openOrderStore';
+import { useOpenOrder } from '../../../hook/market/market.hook';
 
 const formatPrice = (value: number) => {
   if (!Number.isFinite(value)) return '$0.0000';
@@ -38,39 +31,50 @@ const ActionPanel = () => {
   const { theme } = useTheme();
   const selectedCoin = useCoinStore(state => state.selectedCoin);
   const { data: wallet } = useWallet();
+  const leverage = useOpenOrderStore(state => state.leverage);
+  const setLeverage = useOpenOrderStore(state => state.setLeverage);
+  const setSymbol = useOpenOrderStore(state => state.setSymbol);
+  const setSide = useOpenOrderStore(state => state.setSide);
+  const orderType = useOpenOrderStore(state => state.type);
+  const price = useOpenOrderStore(state => state.price);
+  const setPrice = useOpenOrderStore(state => state.setPrice);
+  const { submitLong, submitShort } = useOpenOrder();
 
-  const [speed, setSpeed] = useState(1);
-  const [orderType, setOrderType] = useState<'limit' | 'market'>('limit');
-  const [limitPrice, setLimitPrice] = useState('');
   const walletBalance = useMemo(
     () => Number.parseFloat(wallet?.usdBalance ?? '0') || 0,
     [wallet?.usdBalance],
   );
-  const [amountValue, setAmountValue] = useState(0);
+
+  useEffect(() => {
+    setSymbol(selectedCoin);
+  }, [selectedCoin, setSymbol]);
 
   const referencePrice = useMemo(
     () => deriveMockPrice(selectedCoin),
     [selectedCoin],
   );
 
-  const limitDisplay =
-    orderType === 'limit'
-      ? limitPrice
-      : formatPrice(referencePrice).replace('$', '');
-
-  const handleOrderTypeChange = (type: 'limit' | 'market') => {
-    setOrderType(type);
-    if (type === 'market') {
-      setLimitPrice('');
+  useEffect(() => {
+    if (orderType === 'LIMIT') {
+      if (!price) {
+        setPrice(referencePrice.toFixed(4));
+      }
+    } else if (orderType === 'MARKET' && price) {
+      setPrice('');
     }
-  };
+  }, [orderType, price, referencePrice, setPrice]);
 
-  const amountHint = useMemo(
-    () => `${amountValue.toFixed(0)} USDT`,
-    [amountValue],
-  );
+  const handleShort = useCallback(() => {
+    setSide('SHORT');
+    submitShort();
+  }, [setSide, submitShort]);
 
-  const percentStep = walletBalance > 0 ? walletBalance / 100 : 1;
+  const handleLong = useCallback(() => {
+    setSide('LONG');
+    submitLong();
+  }, [setSide, submitLong]);
+
+  const isLimitPriceMissing = orderType === 'LIMIT' && !price;
 
   return (
     <View style={[styles.container]}>
@@ -89,13 +93,13 @@ const ActionPanel = () => {
       <SliderControl
         min={1}
         max={1000}
-        value={speed}
+        value={leverage}
         step={1}
         startLabel="1x"
         endLabel="1000x"
         showHint={true}
         hintFormatter={v => `${Math.round(v)}x`}
-        onChange={setSpeed}
+        onChange={setLeverage}
       />
       <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
@@ -103,7 +107,11 @@ const ActionPanel = () => {
         <MarginCard />
       </View>
       <Spacer height={verticalScale(8)} />
-      <ActionBar shortPress={() => {}} longPress={() => {}} />
+      <ActionBar
+        shortPress={handleShort}
+        longPress={handleLong}
+        disabled={isLimitPriceMissing}
+      />
     </View>
   );
 };

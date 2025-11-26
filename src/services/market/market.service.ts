@@ -6,16 +6,27 @@ import {
   IPositionUpdate,
   ITrades,
 } from './market.types';
-import { ApiClient, apiClient } from '../apiClient';
+import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
-import { API_URL } from '@env';
-import { useAuthStore } from '../../store/authStore';
-import { getIdToken } from '@react-native-firebase/auth';
 import { ListParams } from '../apiClient';
+
+const appendUsdtPair = (symbol: string) => {
+  if (!symbol) {
+    return symbol;
+  }
+  const normalized = symbol.trim().toUpperCase();
+  return normalized.endsWith('USDT') ? normalized : `${normalized}USDT`;
+};
+
+const normalizeOrderPayload = (order: IOrderCreate): IOrderCreate => ({
+  ...order,
+  symbol: appendUsdtPair(order.symbol),
+});
 
 export const createOrder = async (order: IOrderCreate) => {
   try {
-    const { data, error } = await apiClient.post<IOrder>('/orders', order);
+    const payload = normalizeOrderPayload(order);
+    const { data, error } = await apiClient.post<IOrder>('/orders', payload);
     if (error) {
       throw error;
     }

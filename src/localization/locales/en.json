@@ -217,5 +217,18 @@
   "orderCard": {
     "limit": "Limit",
     "market": "Market"
+  },
+  "trades": {
+    "filter": {
+      "positions": "Positions",
+      "orders": "Orders",
+      "trades": "Trades"
+    }
+  },
+  "bullBear": {
+    "close": "Close",
+    "bear": "Bear",
+    "bull": "Bull",
+    "all": "All"
   }
 }
