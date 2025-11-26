@@ -1,6 +1,7 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import TradeCard from './TradeCard';
+import { verticalScale } from '../../../utils/metrics';
 
 type TradeListProps = {
   filter: string;
@@ -86,6 +87,11 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
           liqPrice={item.liqPrice}
         />
       )}
+      ItemSeparatorComponent={() => (
+        <View style={{ height: verticalScale(8) }} />
+      )}
+      scrollEnabled={false}
+      showsVerticalScrollIndicator={false}
     />
   );
 };
