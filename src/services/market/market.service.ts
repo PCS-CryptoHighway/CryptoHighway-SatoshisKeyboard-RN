@@ -151,7 +151,7 @@ export const getTrades = async ({ cursor, limit }: ListParams) => {
       error,
       cursor: cursorResponse,
       limit: limitResponse,
-    } = await apiClient.get<ITrades[]>('/trades', {
+    } = await apiClient.get<ITrades[]>('/positions', {
       params: { cursor, limit, query: ['status==CLOSED'] },
     });
     if (error) {

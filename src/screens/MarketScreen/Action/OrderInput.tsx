@@ -1,4 +1,11 @@
-import { View, TextInput, Text, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import {
+  View,
+  TextInput,
+  Text,
+  StyleSheet,
+  TextInputProps,
+} from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -12,6 +19,8 @@ type OrderInputProps = {
   enabled: boolean;
   currency?: string; // Opsiyonel string (örn: "$", "USDT")
   left?: boolean; // true ise solda, false ise sağda
+  formatValue?: (value: string) => string;
+  inputProps?: TextInputProps;
 };
 
 const OrderInput = ({
@@ -20,8 +29,18 @@ const OrderInput = ({
   enabled,
   currency,
   left = false, // Varsayılan olarak sağda olsun
+  formatValue,
+  inputProps,
 }: OrderInputProps) => {
   const { theme } = useTheme();
+  const [isFocused, setIsFocused] = useState(false);
+
+  const displayValue = useMemo(() => {
+    if (!formatValue || isFocused) {
+      return value;
+    }
+    return formatValue(value);
+  }, [formatValue, isFocused, value]);
 
   return (
     <View
@@ -41,10 +60,13 @@ const OrderInput = ({
 
       <TextInput
         editable={enabled}
-        value={value}
+        value={displayValue}
         onChangeText={onChange}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
         // flex: 1 ekledik ki currency varsa kalan alanı doldursun
         style={[styles.input, { color: theme.colors.onBackground }]}
+        {...inputProps}
       />
 
       {/* SAĞ TARAFTA İSE (ve sol true değilse) BURADA GÖSTER */}

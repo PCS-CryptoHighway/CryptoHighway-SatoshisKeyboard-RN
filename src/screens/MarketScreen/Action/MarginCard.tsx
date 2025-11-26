@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import SliderControl from '../../../components/SliderControl';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
+import { formatNumberShort } from '../../../utils/price';
 
 const MIN_MARGIN = 1000;
 
@@ -74,6 +75,7 @@ const MarginCard = () => {
         enabled={true}
         left={false}
         currency="USD"
+        formatValue={value => (value ? formatNumberShort(value) : '')}
       />
       <View style={styles.sliderWrapper}>
         <SliderControl

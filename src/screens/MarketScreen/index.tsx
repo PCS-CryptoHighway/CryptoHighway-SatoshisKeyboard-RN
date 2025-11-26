@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import {
   View,
   KeyboardAvoidingView,
@@ -18,23 +18,38 @@ import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Filter from './Trades/Filter';
 import BullBear from './Trades/BullBear';
 import TradeList from './Trades/TradeList';
+import Time, { TimeOption } from './LineChart/Time';
+import CoinList from './LineChart/CoinList';
 
 const MarketScreen = () => {
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'market' });
-  const [tradeFilter, setTradeFilter] = useState<string>('positions');
+  const [tradeFilter, setTradeFilter] = useState<
+    'positions' | 'orders' | 'trades'
+  >('positions');
+  const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
 
-  const stickyHeader = useMemo(
+  const handleTimeChange = useCallback(
+    (value: TimeOption) => setSelectedTime(value),
+    [],
+  );
+
+  const filterHeader = useMemo(
     () => (
       <View
-        key="trades-header"
+        key="filter-header"
         style={[
-          styles.stickyHeaderWrapper,
+          styles.filterSticky,
           { backgroundColor: theme.colors.background },
         ]}
       >
         <View style={styles.tradesHeader}>
-          <Filter value={tradeFilter} onChange={setTradeFilter} />
+          <Filter
+            value={tradeFilter}
+            onChange={value =>
+              setTradeFilter(value as 'positions' | 'orders' | 'trades')
+            }
+          />
           <Spacer width={horizontalScale(8)} />
           <BullBear />
         </View>
@@ -45,18 +60,16 @@ const MarketScreen = () => {
   );
 
   const scrollChildren = [
-    <SubHeader key="subheader" />,
-    <Spacer key="spacer-1" height={verticalScale(10)} />,
     <LineChart key="line-chart" />,
     <Spacer key="spacer-2" height={verticalScale(10)} />,
     <ActionPanel key="action-panel" />,
     <Spacer key="spacer-3" height={verticalScale(10)} />,
-    stickyHeader,
+    filterHeader,
     <TradeList key="trade-list" filter={tradeFilter} />,
   ];
 
-  const stickyIndex = scrollChildren.findIndex(
-    child => child && child.key === 'trades-header',
+  const stickyIndices = scrollChildren.findIndex(
+    child => child && child.key === 'filter-header',
   );
 
   return (
@@ -66,14 +79,28 @@ const MarketScreen = () => {
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView
-          style={{ flex: 1, backgroundColor: theme.colors.background }}
-          contentContainerStyle={styles.container}
-          stickyHeaderIndices={stickyIndex >= 0 ? [stickyIndex] : undefined}
-          showsVerticalScrollIndicator={false}
+        <View
+          style={[styles.screen, { backgroundColor: theme.colors.background }]}
         >
-          {scrollChildren}
-        </ScrollView>
+          <View style={styles.fixedHeader}>
+            <SubHeader />
+            <Spacer height={verticalScale(10)} />
+            <Time selected={selectedTime} onChange={handleTimeChange} />
+            <Spacer height={verticalScale(8)} />
+            <CoinList />
+            <Spacer height={verticalScale(10)} />
+          </View>
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.container}
+            stickyHeaderIndices={
+              stickyIndices >= 0 ? [stickyIndices] : undefined
+            }
+            showsVerticalScrollIndicator={false}
+          >
+            {scrollChildren}
+          </ScrollView>
+        </View>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );
