@@ -1,11 +1,5 @@
 import React, { useMemo, useState, useCallback } from 'react';
-import {
-  View,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard,
-} from 'react-native';
+import { View } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -59,31 +53,22 @@ const MarketScreen = () => {
   }, [tradeFilter]);
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View
-          style={[styles.screen, { backgroundColor: theme.colors.background }]}
-        >
-          <View style={styles.fixedHeader}>
-            <SubHeader />
-            <Spacer height={verticalScale(10)} />
-            <Time selected={selectedTime} onChange={handleTimeChange} />
-            <Spacer height={verticalScale(8)} />
-            <CoinList />
-            <Spacer height={verticalScale(10)} />
-          </View>
+    <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
+      <View style={styles.fixedHeader}>
+        <SubHeader />
+        <Spacer height={verticalScale(10)} />
+        <Time selected={selectedTime} onChange={handleTimeChange} />
+        <Spacer height={verticalScale(8)} />
+        <CoinList />
+        <Spacer height={verticalScale(10)} />
+      </View>
 
-          <TradeList
-            filter={tradeFilter}
-            ListHeaderComponent={ScrollableHeader}
-            StickyHeaderComponent={StickyFilterHeader}
-          />
-        </View>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
+      <TradeList
+        filter={tradeFilter}
+        ListHeaderComponent={ScrollableHeader}
+        StickyHeaderComponent={StickyFilterHeader}
+      />
+    </View>
   );
 };
 

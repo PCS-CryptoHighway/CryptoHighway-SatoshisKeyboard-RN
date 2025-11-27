@@ -325,4 +325,13 @@ const styles = StyleSheet.create({
   },
 });
 
-export default React.memo(TradeCard);
+const arePropsEqual = (prev: TradeCardProps, next: TradeCardProps) => {
+  return (
+    prev.id === next.id &&
+    prev.pnlUsd === next.pnlUsd &&
+    prev.currentPrice === next.currentPrice &&
+    prev.marginUsd === next.marginUsd
+  );
+};
+
+export default React.memo(TradeCard, arePropsEqual);

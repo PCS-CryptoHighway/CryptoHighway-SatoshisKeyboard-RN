@@ -56,7 +56,7 @@ const logger = createUILogger('MarketData');
  * Parametre almaz. Bağlandığı anda kullanıcının TÜM açık pozisyonlarını dinlemeye başlar.
  * Sadece component mount olduğunda veya bağlantı koptuğunda çalışır.
  */
-export const useMarketData = () => {
+export const useMarketData = (isEnabled: boolean) => {
   const { sendMessage, lastMessage, isConnected } = useWebSocket();
   const queryClient = useQueryClient();
 
@@ -89,6 +89,7 @@ export const useMarketData = () => {
   }, [isConnected, sendMessage]);
 
   useEffect(() => {
+    if (!isEnabled) return;
     if (lastMessage?.type !== 'pnlUpdate') return;
 
     const updates = normalizePnlUpdates(lastMessage.payload);
@@ -130,9 +131,10 @@ export const useMarketData = () => {
         return hasChanges ? { ...oldData, pages } : oldData;
       },
     );
-  }, [lastMessage, queryClient]);
+  }, [lastMessage, queryClient, isEnabled]);
 
   useEffect(() => {
+    if (!isEnabled) return;
     if (lastMessage?.type !== 'positionsDirty') return;
 
     const payload = lastMessage.payload as { reason: string };
@@ -145,5 +147,5 @@ export const useMarketData = () => {
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
     }
     queryClient.invalidateQueries({ queryKey: ['wallet'] });
-  }, [lastMessage, queryClient]);
+  }, [lastMessage, queryClient, isEnabled]);
 };

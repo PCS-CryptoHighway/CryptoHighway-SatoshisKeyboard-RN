@@ -24,7 +24,7 @@ import { useOpenOrderStore } from '../../store/openOrderStore';
 import { createUILogger } from '../../utils/logger';
 
 export const OPEN_ORDERS_QUERY_KEY = ['orders', 'pending'];
-const MARKET_PAGE_LIMIT = 5;
+const MARKET_PAGE_LIMIT = 20;
 
 type MarketFeedType = 'positions' | 'orders' | 'trades';
 

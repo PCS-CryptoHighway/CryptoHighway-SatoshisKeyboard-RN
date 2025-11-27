@@ -115,7 +115,7 @@ const TradeList: React.FC<TradeListProps> = ({
     isFetchingNextPage,
     refetch,
   } = useMarketFeed(filter);
-  useMarketData();
+  useMarketData(filter === 'positions');
   const sections = useMemo(() => {
     if (!data) return [{ data: [] }];
     const pages = data.pages as Array<{ data: MarketItem[] }>;
@@ -218,9 +218,9 @@ const TradeList: React.FC<TradeListProps> = ({
       contentContainerStyle={{ paddingBottom: verticalScale(20) }}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={0.5}
-      initialNumToRender={5}
-      maxToRenderPerBatch={5}
-      windowSize={5}
+      initialNumToRender={10}
+      maxToRenderPerBatch={10}
+      windowSize={10}
     />
   );
 };
