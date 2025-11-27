@@ -13,6 +13,7 @@ export type MainStackParamList = {
     | undefined;
   MineRift: undefined;
   Market: undefined;
+  MergeFall: undefined;
 };
 
 export type SilkroadTabParamList = {

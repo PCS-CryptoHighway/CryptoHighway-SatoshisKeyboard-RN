@@ -24,7 +24,6 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
 
   // Loading durumunda kısa placeholder; error’da da '-' gösterelim
   const usdText = isLoading ? '...' : formatCompact(toNum(wallet?.usdBalance));
-  const pcsText = isLoading ? '...' : formatCompact(toNum(wallet?.pcsBalance));
 
   return (
     <View style={[styles.container, style]}>
@@ -64,13 +63,6 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
           }}
           currency="USD"
           number={usdText}
-        />
-        <CurrencyCard
-          style={{
-            ...styles.border,
-          }}
-          currency="PCS"
-          number={pcsText}
         />
       </View>
     </View>

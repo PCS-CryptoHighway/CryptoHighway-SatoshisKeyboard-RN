@@ -18,6 +18,7 @@ export type Theme = {
     surface: string;
     onSurface: string;
     surfaceVariant: string;
+    surfaceVariant2: string;
     onSurfaceVariant: string;
     error: string;
   };
@@ -31,6 +32,7 @@ export const darkTheme: Theme = {
     surface: COLORS.surfaceDark,
     onSurface: COLORS.white,
     surfaceVariant: COLORS.surfaceDark4,
+    surfaceVariant2: COLORS.surfaceDark2,
     onSurfaceVariant: COLORS.white,
     secondary: COLORS.secondary,
     background: COLORS.black,
