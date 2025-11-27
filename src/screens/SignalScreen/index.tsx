@@ -1,6 +1,21 @@
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import styles from './styles';
+import SubHeader from '../../components/SubHeader';
+import TruePositionsCard from './TruePositionsCard';
+import RingChart from './RingChart';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+import CenterZeroBar from './CenterZeroBar';
+import ArrowValues from '../../assets/icons/arrowValues.svg';
+import SignalArrow from '../../assets/icons/signalArrow.svg';
+import TrendChart from './TrendChart';
+import Cancel from '../../assets/icons/cancel.svg';
+import Info from '../../assets/icons/info.svg';
+import React from 'react';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -8,9 +23,165 @@ const SignalScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <Text>Signal</Text>
+      <SubHeader />
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: verticalScale(20) }}
+      >
+        <TruePositionsCard />
+
+        <View
+          style={[
+            currentMarket.container,
+            { backgroundColor: theme.colors.surface },
+          ]}
+        >
+          <View style={currentMarket.titleContainer}>
+            <Text
+              style={[
+                currentMarket.title,
+                { color: theme.colors.onBackground },
+              ]}
+            >
+              Current Market
+            </Text>
+            <Text
+              style={[
+                currentMarket.titleDescription,
+                { color: theme.colors.error },
+              ]}
+            >
+              Mean Reverting
+            </Text>
+            <Cancel style={currentMarket.cancel} color={theme.colors.error} />
+            <Info
+              style={currentMarket.info}
+              color={theme.colors.surfaceVariant}
+            />
+          </View>
+          <View
+            style={[
+              currentMarket.divider,
+              { backgroundColor: theme.colors.surfaceVariant },
+            ]}
+          />
+
+          <Text
+            style={[
+              currentMarket.chartTitle,
+              { color: theme.colors.onBackground },
+            ]}
+          >
+            NO TREND
+          </Text>
+          <TrendChart />
+          <View style={currentMarket.MTPIContainer}>
+            <Text
+              style={[
+                currentMarket.MTPIValue,
+                { color: theme.colors.onBackground },
+              ]}
+            >
+              Medium Term Probability:
+            </Text>
+            <Text
+              style={[
+                currentMarket.MTPIValueDescription,
+                { color: theme.colors.text.muted2 },
+              ]}
+            >
+              Positive & +ROC
+            </Text>
+          </View>
+          <RingChart rightProgress={0.5} leftProgress={0.0} label="MTPI" />
+
+          <View style={currentMarket.LTPIContainer}>
+            <Text
+              style={[
+                currentMarket.MTPIValue,
+                { color: theme.colors.onBackground },
+              ]}
+            >
+              Long Term Probability:
+            </Text>
+            <Text
+              style={[
+                currentMarket.MTPIValueDescription,
+                { color: theme.colors.text.muted2 },
+              ]}
+            >
+              Positive & Normal
+            </Text>
+          </View>
+          <RingChart rightProgress={0.0} leftProgress={0.5} label="LTPI" />
+        </View>
+      </ScrollView>
     </View>
   );
 };
 
 export default SignalScreen;
+
+const currentMarket = StyleSheet.create({
+  container: {
+    marginTop: verticalScale(56),
+    marginHorizontal: horizontalScale(16),
+    alignItems: 'center',
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: verticalScale(10),
+  },
+  title: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(16),
+  },
+  titleDescription: {
+    fontFamily: 'DMSans-Regular',
+    fontSize: moderateScale(14),
+    marginLeft: horizontalScale(16),
+  },
+  cancel: {
+    marginLeft: horizontalScale(4),
+  },
+  info: {
+    marginLeft: horizontalScale(27),
+    width: moderateScale(24),
+    height: moderateScale(24),
+  },
+  divider: {
+    width: '100%',
+    height: 1,
+    marginTop: verticalScale(10),
+  },
+  chartContainer: {},
+  chartTitle: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(14),
+    marginTop: verticalScale(20),
+    marginBottom: verticalScale(24),
+  },
+  MTPIContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: verticalScale(54),
+    marginBottom: verticalScale(24),
+  },
+  MTPIValue: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(14),
+  },
+  MTPIValueDescription: {
+    fontFamily: 'DMSans-Regular',
+    fontSize: moderateScale(14),
+    marginLeft: horizontalScale(8),
+  },
+  LTPIContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: verticalScale(40),
+    marginBottom: verticalScale(24),
+  },
+});
