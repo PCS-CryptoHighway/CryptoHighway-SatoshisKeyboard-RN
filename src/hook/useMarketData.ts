@@ -56,13 +56,13 @@ const logger = createUILogger('MarketData');
  * Parametre almaz. Bağlandığı anda kullanıcının TÜM açık pozisyonlarını dinlemeye başlar.
  * Sadece component mount olduğunda veya bağlantı koptuğunda çalışır.
  */
-export const useMarketData = (isEnabled: boolean) => {
+export const useMarketData = (isEnabled: boolean = true) => {
   const { sendMessage, lastMessage, isConnected } = useWebSocket();
   const queryClient = useQueryClient();
 
   // 1. ABONELİK YÖNETİMİ (Sadece 1 kez çalışır)
   useEffect(() => {
-    if (!isConnected) return;
+    if (!isEnabled || !isConnected) return;
 
     logger.info('Subscribing to global PnL stream');
 
@@ -86,7 +86,7 @@ export const useMarketData = (isEnabled: boolean) => {
       };
       sendMessage(unsubscribeMsg);
     };
-  }, [isConnected, sendMessage]);
+  }, [isConnected, isEnabled, sendMessage]);
 
   useEffect(() => {
     if (!isEnabled) return;

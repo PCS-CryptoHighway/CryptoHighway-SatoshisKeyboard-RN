@@ -10,7 +10,7 @@ const sanitizeIntegerString = (value: string) =>
 
 const DEFAULT_STATE = {
   side: 'LONG' as Side,
-  type: 'LIMIT' as OrderType,
+  type: 'MARKET' as OrderType,
   leverage: 1,
   marginUsd: '1000',
   price: '',

@@ -126,3 +126,81 @@ const mapSocketPayload = (payload: any): BinanceCandle => ({
   close: Number(payload.c),
   volume: Number(payload.v),
 });
+
+export type BinanceMiniTicker = {
+  eventTime: number;
+  symbol: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+  quoteVolume: number;
+  changePercent: number;
+};
+
+type MiniTickerParams = {
+  symbol: string;
+  onMessage: (ticker: BinanceMiniTicker) => void;
+  onError?: (error: Error) => void;
+};
+
+export function subscribeToMiniTicker({
+  symbol,
+  onMessage,
+  onError,
+}: MiniTickerParams): () => void {
+  const stream = `${symbol.toLowerCase()}@miniTicker`;
+  const ws = new WebSocket(`${BINANCE_WS_URL}/${stream}`);
+
+  const safeEmitError = (error: Error) => {
+    logger.warn('MiniTicker stream error', { symbol, error });
+    onError?.(error);
+  };
+
+  ws.onmessage = event => {
+    try {
+      const data = JSON.parse(event.data);
+      if (!data) {
+        return;
+      }
+
+      const ticker: BinanceMiniTicker = {
+        eventTime: Number(data.E),
+        symbol: data.s,
+        open: Number(data.o),
+        high: Number(data.h),
+        low: Number(data.l),
+        close: Number(data.c),
+        volume: Number(data.v),
+        quoteVolume: Number(data.q),
+        changePercent:
+          data.P !== undefined
+            ? Number(data.P)
+            : ((Number(data.c) - Number(data.o)) / Number(data.o || 1)) * 100,
+      };
+      onMessage(ticker);
+    } catch (error: any) {
+      safeEmitError(error instanceof Error ? error : new Error('parse error'));
+    }
+  };
+
+  ws.onerror = e => {
+    const message =
+      typeof (e as { message?: string }).message === 'string'
+        ? (e as { message: string }).message
+        : 'unknown';
+    safeEmitError(new Error(message));
+  };
+
+  ws.onclose = evt => {
+    if (evt.code !== 1000) {
+      safeEmitError(new Error(`close code=${evt.code}`));
+    }
+  };
+
+  return () => {
+    logger.info('Closing MiniTicker stream', { stream });
+    ws.close();
+  };
+}

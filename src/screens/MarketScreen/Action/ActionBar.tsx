@@ -30,9 +30,19 @@ const ActionBar: React.FC<ActionBarProps> = ({
         colors={[theme.colors.error, theme.colors.primary]}
         start={{ x: 0, y: 0.5 }}
         end={{ x: 1, y: 0.5 }}
-        style={[styles.actionTextWrapper, { height: '100%' }]}
+        style={[
+          styles.actionTextWrapper,
+          { height: '100%', opacity: disabled ? 0.4 : 1 },
+        ]}
       >
-        <Text style={styles.actionButtonText}>{t('action.text')}</Text>
+        <Text
+          style={[
+            styles.actionButtonText,
+            { color: disabled ? theme.colors.text.muted2 : undefined },
+          ]}
+        >
+          {t('action.text')}
+        </Text>
       </LinearGradient>
       <ActionButton
         label={t('action.long')}

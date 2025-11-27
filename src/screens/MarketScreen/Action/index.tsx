@@ -12,18 +12,11 @@ import { verticalScale } from '../../../utils/metrics';
 import MarginCard from './MarginCard';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
+import { useLiveTicker } from '../../../hook/useLiveTicker';
 
-const formatPrice = (value: number) => {
-  if (!Number.isFinite(value)) return '$0.0000';
-  return `$${value.toFixed(4)}`;
-};
-
-const deriveMockPrice = (symbol?: string | null) => {
-  if (!symbol) return 0;
-  const seed = symbol
-    .split('')
-    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  return (seed % 10_000) / 10000;
+const formatPrice = (value: number | null | undefined) => {
+  if (!Number.isFinite(value)) return '$111111';
+  return `$${value!.toFixed(4)}`;
 };
 
 const ActionPanel = () => {
@@ -42,20 +35,15 @@ const ActionPanel = () => {
     setSymbol(selectedCoin);
   }, [selectedCoin, setSymbol]);
 
-  const referencePrice = useMemo(
-    () => deriveMockPrice(selectedCoin),
-    [selectedCoin],
-  );
+  const liveTicker = useLiveTicker(selectedCoin);
+  const livePrice = liveTicker.price;
+  const priceDisplay = useMemo(() => formatPrice(livePrice), [livePrice]);
 
   useEffect(() => {
-    if (orderType === 'LIMIT') {
-      if (!price) {
-        setPrice(referencePrice.toFixed(4));
-      }
-    } else if (orderType === 'MARKET' && price) {
+    if (orderType === 'MARKET' && price) {
       setPrice('');
     }
-  }, [orderType, price, referencePrice, setPrice]);
+  }, [orderType, price, setPrice]);
 
   const handleShort = useCallback(() => {
     setSide('SHORT');
@@ -76,10 +64,16 @@ const ActionPanel = () => {
           <Text style={[styles.coinSymbol, { color: theme.colors.onSurface }]}>
             {selectedCoin ?? '-'}
           </Text>
-          <PnLTag value={100} />
+          <PnLTag
+            value={
+              Number.isFinite(liveTicker.changePercent)
+                ? liveTicker.changePercent
+                : 0
+            }
+          />
         </View>
         <Text style={[styles.priceText, { color: theme.colors.onSurface }]}>
-          {formatPrice(referencePrice)}
+          {priceDisplay}
         </Text>
       </View>
       <Spacer height={verticalScale(8)} />
@@ -96,7 +90,10 @@ const ActionPanel = () => {
       />
       <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
-        <OrderCard />
+        <OrderCard
+          livePrice={livePrice}
+          livePriceDisplay={priceDisplay}
+        />
         <MarginCard />
       </View>
       <Spacer height={verticalScale(8)} />

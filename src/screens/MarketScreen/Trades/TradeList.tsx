@@ -21,6 +21,7 @@ import {
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { useMarketData } from '../../../hook/useMarketData';
 import { createUILogger } from '../../../utils/logger';
+import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
@@ -37,7 +38,11 @@ const formatUsd = (value?: string | null) => {
   return trimmed.startsWith('$') ? trimmed : `$${trimmed}`;
 };
 
-const mapPositionToCard = (item: IPosition, onClose: (id: string) => void) => {
+const mapPositionToCard = (
+  item: IPosition,
+  onClose: (id: string) => void,
+  livePrice?: string,
+) => {
   let pnlPercent: number | undefined = undefined;
   if (item.pnlUsd && item.marginUsd) {
     const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
@@ -56,15 +61,21 @@ const mapPositionToCard = (item: IPosition, onClose: (id: string) => void) => {
     size: formatUsd(item.sizeUsd),
     marginUsd: formatUsd(item.marginUsd),
     entryPrice: formatUsd(item.entryPrice),
-    currentPrice: undefined,
+    currentPrice: livePrice,
     pnlUsd: formatUsd(item.pnlUsd),
     pnlPercent,
-    liqPrice: formatUsd(item.liqPrice ?? undefined),
+    liqPrice: item.liqPrice
+      ? formatUsd(item.liqPrice)
+      : livePrice,
     onPressClose: () => onClose(item.id),
   };
 };
 
-const mapOrderToCard = (item: IOrder, onClose: (id: string) => void) => ({
+const mapOrderToCard = (
+  item: IOrder,
+  onClose: (id: string) => void,
+  livePrice?: string,
+) => ({
   id: item.id,
   variant: 'ORDER' as const,
   symbol: item.symbol,
@@ -73,27 +84,43 @@ const mapOrderToCard = (item: IOrder, onClose: (id: string) => void) => ({
   size: formatUsd(item.sizeUsd),
   marginUsd: formatUsd(item.marginUsd),
   entryPrice: formatUsd(item.price ?? item.entryPrice),
-  currentPrice: undefined,
+  currentPrice: livePrice,
   pnlUsd: undefined,
   pnlPercent: undefined,
-  liqPrice: undefined,
+  liqPrice: item.liqPrice
+    ? formatUsd(item.liqPrice)
+    : livePrice,
   onPressClose: () => onClose(item.id),
 });
 
-const mapTradeToCard = (item: ITrades) => ({
-  id: item.id,
-  variant: 'TRADE' as const,
-  symbol: item.symbol,
-  leverage: item.leverage,
-  side: item.side,
-  size: formatUsd(item.sizeUsd),
-  marginUsd: formatUsd(item.marginUsd),
-  entryPrice: formatUsd(item.entryPrice),
-  currentPrice: formatUsd(item.closePrice),
-  pnlUsd: formatUsd(item.pnlUsd),
-  pnlPercent: undefined,
-  liqPrice: formatUsd(item.liqPrice ?? undefined),
-});
+const mapTradeToCard = (item: ITrades) => {
+  let pnlPercent: number | undefined;
+  if (item.marginUsd) {
+    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
+    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
+    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
+      pnlPercent = (pnl / margin) * 100;
+    }
+  }
+
+  return {
+    id: item.id,
+    variant: 'TRADE' as const,
+    symbol: item.symbol,
+    leverage: item.leverage,
+    side: item.side,
+    size: formatUsd(item.sizeUsd),
+    marginUsd: formatUsd(item.marginUsd),
+    entryPrice: formatUsd(item.entryPrice),
+    currentPrice: undefined,
+    pnlUsd: formatUsd(item.pnlUsd),
+    pnlPercent,
+    liqPrice: undefined,
+    closePrice: formatUsd(item.closePrice),
+    closeReason: item.closeReason,
+    closedAt: item.closedAt,
+  };
+};
 
 const logger = createUILogger('MarketScreen:TradeList');
 
@@ -116,15 +143,24 @@ const TradeList: React.FC<TradeListProps> = ({
     refetch,
   } = useMarketFeed(filter);
   useMarketData(filter === 'positions');
-  const sections = useMemo(() => {
-    if (!data) return [{ data: [] }];
+
+  const items = useMemo(() => {
+    if (!data) return [] as MarketItem[];
     const pages = data.pages as Array<{ data: MarketItem[] }>;
     const list: MarketItem[] = [];
     pages.forEach(page => {
       list.push(...page.data);
     });
-    return [{ data: list }];
+    return list;
   }, [data]);
+
+  const sections = useMemo(() => [{ data: items }], [items]);
+
+  const liveSymbols = useMemo(() => {
+    if (filter === 'trades') return [];
+    return items.map(item => item.symbol);
+  }, [filter, items]);
+  const livePrices = useLiveTickerBatch(liveSymbols);
 
   useEffect(() => {
     logger.info('Filter changed', { filter });
@@ -173,11 +209,19 @@ const TradeList: React.FC<TradeListProps> = ({
 
   const renderItem = useCallback(
     ({ item }: { item: MarketItem }) => {
+      const ticker = livePrices[item.symbol];
+      const currentPrice =
+        ticker && Number.isFinite(ticker.price)
+          ? formatUsd(ticker.price.toString())
+          : undefined;
+
       if (filter === 'positions') {
         return (
           <TradeCard
-            {...mapPositionToCard(item as IPosition, id =>
-              closePositionMutation.mutate(id),
+            {...mapPositionToCard(
+              item as IPosition,
+              id => closePositionMutation.mutate(id),
+              currentPrice,
             )}
           />
         );
@@ -185,15 +229,17 @@ const TradeList: React.FC<TradeListProps> = ({
       if (filter === 'orders') {
         return (
           <TradeCard
-            {...mapOrderToCard(item as IOrder, id =>
-              closeOrderMutation.mutate(id),
+            {...mapOrderToCard(
+              item as IOrder,
+              id => closeOrderMutation.mutate(id),
+              currentPrice,
             )}
           />
         );
       }
       return <TradeCard {...mapTradeToCard(item as ITrades)} />;
     },
-    [closeOrderMutation, closePositionMutation, filter],
+    [closeOrderMutation, closePositionMutation, filter, livePrices],
   );
 
   return (

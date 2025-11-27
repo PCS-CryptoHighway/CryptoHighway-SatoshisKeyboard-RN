@@ -25,8 +25,11 @@ type TradeCardProps = {
   entryPrice?: string;
   currentPrice?: string;
   pnlUsd?: string;
-  pnlPercent?: number; // PnLTag için numeric
+  pnlPercent?: number;
   liqPrice?: string;
+  closePrice?: string;
+  closeReason?: string;
+  closedAt?: string;
 
   onPressTpSl?: () => void;
   onPressClose?: () => void;
@@ -67,6 +70,9 @@ const TradeCard: React.FC<TradeCardProps> = ({
   pnlUsd,
   pnlPercent,
   liqPrice,
+  closePrice,
+  closeReason,
+  closedAt,
   onPressTpSl,
   onPressClose,
 }) => {
@@ -154,46 +160,73 @@ const TradeCard: React.FC<TradeCardProps> = ({
               : undefined
           }
         />
-        <InfoRow
-          label="Current Price"
-          value={
-            currentPrice
-              ? formatNumberWithSeparators(currentPrice, 0, 8)
-              : undefined
-          }
-        />
-
-        {/* Order'da liq yok, ama yine de value gelmezse zaten InfoRow render etmiyor */}
-        {!isOrder && (
+        {!isTrade && (
           <InfoRow
-            label="Liq. Price"
+            label="Current Price"
             value={
-              liqPrice ? formatNumberWithSeparators(liqPrice, 0, 8) : undefined
+              currentPrice
+                ? formatNumberWithSeparators(currentPrice, 0, 8)
+                : undefined
             }
           />
         )}
 
-        {/* Trade kartı: en altta Realize PNL */}
+        {!isTrade && (
+          <InfoRow
+            label="Liq. Price"
+            value={
+              liqPrice
+                ? formatNumberWithSeparators(liqPrice, 0, 8)
+                : currentPrice
+                ? formatNumberWithSeparators(currentPrice, 0, 8)
+                : undefined
+            }
+          />
+        )}
+
+        {isTrade && (
+          <>
+            <InfoRow
+              label="Close Price"
+              value={
+                closePrice
+                  ? formatNumberWithSeparators(closePrice, 0, 8)
+                  : undefined
+              }
+            />
+            <InfoRow
+              label="Close Reason"
+              value={closeReason ?? undefined}
+              valueStyle={{ textTransform: 'capitalize' }}
+            />
+            <InfoRow
+              label="Closed At"
+              value={closedAt ? new Date(closedAt).toLocaleString() : undefined}
+            />
+          </>
+        )}
+
         {isTrade && pnlUsd && (
           <View style={styles.realizedWrapper}>
             <View style={styles.row}>
               <Text style={styles.label}>Realize PNL</Text>
-              <Text
-                style={[styles.value, { color: pnlColor }]}
-                numberOfLines={1}
-                ellipsizeMode="tail"
-              >
-                {formatNumberWithSeparators(pnlUsd, 0, 2)}
-              </Text>
+              <View style={styles.pnlRight}>
+                <Text
+                  style={[styles.value, { color: pnlColor }]}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                >
+                  {formatNumberWithSeparators(pnlUsd, 0, 2)}
+                </Text>
+                {typeof pnlPercent === 'number' && (
+                  <PnLTag
+                    value={pnlPercent}
+                    suffix="%"
+                    style={styles.pnlTagInline}
+                  />
+                )}
+              </View>
             </View>
-
-            {typeof pnlPercent === 'number' && (
-              <PnLTag
-                value={pnlPercent}
-                suffix="%"
-                style={styles.pnlTagRealized}
-              />
-            )}
           </View>
         )}
       </View>
@@ -330,7 +363,11 @@ const arePropsEqual = (prev: TradeCardProps, next: TradeCardProps) => {
     prev.id === next.id &&
     prev.pnlUsd === next.pnlUsd &&
     prev.currentPrice === next.currentPrice &&
-    prev.marginUsd === next.marginUsd
+    prev.marginUsd === next.marginUsd &&
+    prev.closePrice === next.closePrice &&
+    prev.closedAt === next.closedAt &&
+    prev.closeReason === next.closeReason &&
+    prev.liqPrice === next.liqPrice
   );
 };
 
