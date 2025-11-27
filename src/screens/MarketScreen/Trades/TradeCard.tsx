@@ -325,4 +325,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TradeCard;
+export default React.memo(TradeCard);

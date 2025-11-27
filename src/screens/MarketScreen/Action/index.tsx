@@ -1,11 +1,10 @@
-import React, { useEffect, useMemo, useCallback } from 'react';
+import React, { useEffect, useMemo, useCallback, memo } from 'react';
 import { Text, View } from 'react-native';
 import PnLTag from '../../../components/PnLTag';
 import SliderControl from '../../../components/SliderControl';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import { useCoinStore } from '../../../store/coinStore';
-import { useWallet } from '../../../hook/profile/profile.hook';
 import ActionBar from './ActionBar';
 import OrderCard from './OrderCard';
 import Spacer from '../../../components/Spacer';
@@ -30,7 +29,6 @@ const deriveMockPrice = (symbol?: string | null) => {
 const ActionPanel = () => {
   const { theme } = useTheme();
   const selectedCoin = useCoinStore(state => state.selectedCoin);
-  const { data: wallet } = useWallet();
   const leverage = useOpenOrderStore(state => state.leverage);
   const setLeverage = useOpenOrderStore(state => state.setLeverage);
   const setSymbol = useOpenOrderStore(state => state.setSymbol);
@@ -39,11 +37,6 @@ const ActionPanel = () => {
   const price = useOpenOrderStore(state => state.price);
   const setPrice = useOpenOrderStore(state => state.setPrice);
   const { submitLong, submitShort } = useOpenOrder();
-
-  const walletBalance = useMemo(
-    () => Number.parseFloat(wallet?.usdBalance ?? '0') || 0,
-    [wallet?.usdBalance],
-  );
 
   useEffect(() => {
     setSymbol(selectedCoin);
@@ -116,4 +109,4 @@ const ActionPanel = () => {
   );
 };
 
-export default ActionPanel;
+export default memo(ActionPanel);

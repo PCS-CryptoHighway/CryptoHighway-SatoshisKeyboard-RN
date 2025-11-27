@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { horizontalScale, verticalScale } from '../../../utils/metrics';
+import { horizontalScale } from '../../../utils/metrics';
 import OrderInput from './OrderInput';
-import { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import SliderControl from '../../../components/SliderControl';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
@@ -99,4 +99,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default MarginCard;
+export default React.memo(MarginCard);

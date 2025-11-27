@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../../components/Spacer';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
+import React from 'react';
 
 const OrderCard = () => {
   const value = useOpenOrderStore(state => state.price);
@@ -41,7 +42,7 @@ const OrderCard = () => {
   );
 };
 
-export default OrderCard;
+export default React.memo(OrderCard);
 
 const OrderItem = ({
   orderType,

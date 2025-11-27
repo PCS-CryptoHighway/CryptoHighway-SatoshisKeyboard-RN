@@ -81,7 +81,7 @@ const OrderInput = ({
   );
 };
 
-export default OrderInput;
+export default React.memo(OrderInput);
 
 const styles = StyleSheet.create({
   inputContainer: {

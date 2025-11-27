@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
 import {
   ActivityIndicator,
-  FlatList,
+  SectionList,
   Pressable,
   Text,
   View,
@@ -24,6 +24,8 @@ import { createUILogger } from '../../../utils/logger';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
+  ListHeaderComponent?: React.ReactElement;
+  StickyHeaderComponent?: React.ReactElement;
 };
 
 type MarketItem = IPosition | IOrder | ITrades;
@@ -36,7 +38,6 @@ const formatUsd = (value?: string | null) => {
 };
 
 const mapPositionToCard = (item: IPosition, onClose: (id: string) => void) => {
-  // PnL percent hesapla: (pnlUsd / marginUsd) * 100
   let pnlPercent: number | undefined = undefined;
   if (item.pnlUsd && item.marginUsd) {
     const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
@@ -96,10 +97,15 @@ const mapTradeToCard = (item: ITrades) => ({
 
 const logger = createUILogger('MarketScreen:TradeList');
 
-const TradeList: React.FC<TradeListProps> = ({ filter }) => {
+const TradeList: React.FC<TradeListProps> = ({
+  filter,
+  ListHeaderComponent,
+  StickyHeaderComponent,
+}) => {
   const { theme } = useTheme();
   const closePositionMutation = useClosePosition();
   const closeOrderMutation = useCloseOrder();
+
   const {
     data,
     isLoading,
@@ -109,34 +115,23 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
     isFetchingNextPage,
     refetch,
   } = useMarketFeed(filter);
-
-  const items = useMemo(() => {
-    if (!data) {
-      return [] as MarketItem[];
-    }
+  useMarketData();
+  const sections = useMemo(() => {
+    if (!data) return [{ data: [] }];
     const pages = data.pages as Array<{ data: MarketItem[] }>;
     const list: MarketItem[] = [];
     pages.forEach(page => {
       list.push(...page.data);
     });
-    return list;
+    return [{ data: list }];
   }, [data]);
-
-  useMarketData();
 
   useEffect(() => {
     logger.info('Filter changed', { filter });
   }, [filter]);
 
-  useEffect(() => {
-    logger.debug('Item list updated', { filter, count: items.length });
-  }, [filter, items.length]);
-
   const handleLoadMore = useCallback(() => {
-    if (!hasNextPage || isFetchingNextPage) {
-      logger.debug('Load more skipped', { hasNextPage, isFetchingNextPage });
-      return;
-    }
+    if (!hasNextPage || isFetchingNextPage) return;
     logger.info('Load more requested', { filter });
     fetchNextPage();
   }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
@@ -149,19 +144,11 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
         </View>
       );
     }
-    if (hasNextPage) {
-      return (
-        <Pressable style={footerStyles.loadMore} onPress={handleLoadMore}>
-          <Text style={footerStyles.loadMoreText}>Load more</Text>
-        </Pressable>
-      );
-    }
-    return null;
-  }, [handleLoadMore, hasNextPage, isFetchingNextPage, theme.colors.primary]);
+    return <View style={{ height: verticalScale(20) }} />;
+  }, [isFetchingNextPage, theme.colors.primary]);
 
   const renderEmpty = () => {
     if (isLoading) {
-      logger.debug('Render empty state: loading');
       return (
         <View style={footerStyles.emptyWrapper}>
           <ActivityIndicator color={theme.colors.primary} />
@@ -169,7 +156,6 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
       );
     }
     if (isError) {
-      logger.warn('Render empty state: error');
       return (
         <Pressable style={footerStyles.emptyWrapper} onPress={() => refetch()}>
           <Text style={footerStyles.emptyText}>
@@ -178,7 +164,6 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
         </Pressable>
       );
     }
-    logger.debug('Render empty state: no data');
     return (
       <View style={footerStyles.emptyWrapper}>
         <Text style={footerStyles.emptyText}>No data</Text>
@@ -187,7 +172,7 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
   };
 
   const renderItem = useCallback(
-    ({ item }: { item: IPosition | IOrder | ITrades }) => {
+    ({ item }: { item: MarketItem }) => {
       if (filter === 'positions') {
         return (
           <TradeCard
@@ -212,31 +197,35 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
   );
 
   return (
-    <FlatList
-      data={items}
+    <SectionList
+      sections={sections}
       keyExtractor={item => item.id}
       renderItem={renderItem}
+      scrollEnabled={true}
+      stickySectionHeadersEnabled={true}
+      ListHeaderComponent={ListHeaderComponent}
+      renderSectionHeader={() => (
+        <View style={{ backgroundColor: theme.colors.background }}>
+          {StickyHeaderComponent}
+        </View>
+      )}
       ItemSeparatorComponent={() => (
         <View style={{ height: verticalScale(8) }} />
       )}
       ListFooterComponent={renderFooter}
       ListEmptyComponent={renderEmpty}
-      scrollEnabled={false}
       showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: verticalScale(20) }}
+      onEndReached={handleLoadMore}
+      onEndReachedThreshold={0.5}
+      initialNumToRender={5}
+      maxToRenderPerBatch={5}
+      windowSize={5}
     />
   );
 };
 
 const footerStyles = {
-  loadMore: {
-    alignItems: 'center' as const,
-    paddingVertical: verticalScale(12),
-  },
-  loadMoreText: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: 14,
-    color: '#fff',
-  },
   emptyWrapper: {
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
