@@ -8,6 +8,7 @@ import {
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import PnLTag from '../../../components/PnLTag';
+import { formatNumberWithSeparators } from '../../../utils/price';
 
 type TradeCardVariant = 'POSITION' | 'ORDER' | 'TRADE';
 
@@ -43,7 +44,13 @@ const InfoRow: React.FC<InfoRowProps> = ({ label, value, valueStyle }) => {
   return (
     <View style={styles.row}>
       <Text style={styles.label}>{label}</Text>
-      <Text style={[styles.value, valueStyle]}>{value}</Text>
+      <Text
+        style={[styles.value, valueStyle]}
+        numberOfLines={1}
+        ellipsizeMode="tail"
+      >
+        {value}
+      </Text>
     </View>
   );
 };
@@ -101,14 +108,28 @@ const TradeCard: React.FC<TradeCardProps> = ({
 
       {/* Üst blok: Size / Net Value / (Position'da PNL) */}
       <View style={styles.block}>
-        <InfoRow label="Size" value={size} />
-        <InfoRow label="Net Value" value={marginUsd} />
+        <InfoRow
+          label="Size"
+          value={size ? formatNumberWithSeparators(size, 0, 8) : undefined}
+        />
+        <InfoRow
+          label="Net Value"
+          value={
+            marginUsd ? formatNumberWithSeparators(marginUsd, 0, 2) : undefined
+          }
+        />
 
         {isPosition && pnlUsd && (
           <View style={styles.row}>
             <Text style={styles.label}>PNL</Text>
             <View style={styles.pnlRight}>
-              <Text style={[styles.value, { color: pnlColor }]}>{pnlUsd}</Text>
+              <Text
+                style={[styles.value, { color: pnlColor }]}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+                {formatNumberWithSeparators(pnlUsd, 0, 2)}
+              </Text>
               {typeof pnlPercent === 'number' && (
                 <PnLTag
                   value={pnlPercent}
@@ -125,18 +146,45 @@ const TradeCard: React.FC<TradeCardProps> = ({
 
       {/* Alt blok */}
       <View style={styles.block}>
-        <InfoRow label="Entry Price" value={entryPrice} />
-        <InfoRow label="Current Price" value={currentPrice} />
+        <InfoRow
+          label="Entry Price"
+          value={
+            entryPrice
+              ? formatNumberWithSeparators(entryPrice, 0, 8)
+              : undefined
+          }
+        />
+        <InfoRow
+          label="Current Price"
+          value={
+            currentPrice
+              ? formatNumberWithSeparators(currentPrice, 0, 8)
+              : undefined
+          }
+        />
 
-        {/* Order’da liq yok, ama yine de value gelmezse zaten InfoRow render etmiyor */}
-        {!isOrder && <InfoRow label="Liq. Price" value={liqPrice} />}
+        {/* Order'da liq yok, ama yine de value gelmezse zaten InfoRow render etmiyor */}
+        {!isOrder && (
+          <InfoRow
+            label="Liq. Price"
+            value={
+              liqPrice ? formatNumberWithSeparators(liqPrice, 0, 8) : undefined
+            }
+          />
+        )}
 
         {/* Trade kartı: en altta Realize PNL */}
         {isTrade && pnlUsd && (
           <View style={styles.realizedWrapper}>
             <View style={styles.row}>
               <Text style={styles.label}>Realize PNL</Text>
-              <Text style={[styles.value, { color: pnlColor }]}>{pnlUsd}</Text>
+              <Text
+                style={[styles.value, { color: pnlColor }]}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+                {formatNumberWithSeparators(pnlUsd, 0, 2)}
+              </Text>
             </View>
 
             {typeof pnlPercent === 'number' && (
@@ -203,26 +251,33 @@ const styles = StyleSheet.create({
   block: {
     paddingVertical: verticalScale(6),
     paddingHorizontal: verticalScale(10),
-    paddingRight: horizontalScale(100),
+    paddingRight: horizontalScale(50),
     gap: horizontalScale(6),
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: verticalScale(20),
+    gap: horizontalScale(8),
   },
   label: {
     color: COLORS.white,
     opacity: 0.8,
     fontSize: moderateScale(12),
     fontFamily: 'DMSans-Medium',
-    width: horizontalScale(220),
+    width: horizontalScale(153),
+    flexShrink: 0,
+  },
+  valueContainer: {
+    flex: 1,
+    flexShrink: 1,
+    minWidth: 0,
   },
   value: {
     color: COLORS.white,
     fontSize: moderateScale(12),
     fontFamily: 'DMSans-Medium',
     textAlign: 'left',
-    flexShrink: 1,
   },
   pnlRight: {
     flexDirection: 'row',

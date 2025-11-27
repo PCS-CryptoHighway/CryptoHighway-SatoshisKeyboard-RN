@@ -76,7 +76,6 @@ const ItemCard: React.FC<ItemCardProps> = ({
     return () => clearInterval(interval);
   }, [endsAt]);
 
-  console.log('ItemCard Render ', id);
   return (
     <View style={[styles.container, style]}>
       <Text style={[styles.timerText, { color: theme.colors.text.muted2 }]}>

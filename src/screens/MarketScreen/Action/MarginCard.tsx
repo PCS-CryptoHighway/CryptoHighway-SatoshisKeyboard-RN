@@ -7,7 +7,7 @@ import SliderControl from '../../../components/SliderControl';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { formatNumberShort } from '../../../utils/price';
 
-const MIN_MARGIN = 1000;
+const MIN_MARGIN = 1;
 
 const MarginCard = () => {
   const { data } = useWallet();

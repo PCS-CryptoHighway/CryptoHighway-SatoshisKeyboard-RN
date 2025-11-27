@@ -6,6 +6,9 @@ import {
 } from './storeItem.types';
 import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Store');
 
 export const getStoreItems = async ({
   cursor,
@@ -15,6 +18,8 @@ export const getStoreItems = async ({
   sort,
 }: Params) => {
   try {
+    const queryParam = toQueryParam(query);
+    const sortParam = toSortParam(sort);
     const {
       data,
       error,
@@ -24,22 +29,25 @@ export const getStoreItems = async ({
       params: {
         cursor,
         limit,
-        query: toQueryParam(query),
+        query: queryParam,
         search,
-        sort: toSortParam(sort),
+        sort: sortParam,
       },
     });
     if (error) {
       throw error;
     }
-    console.log('getStoreItems -> ', {
-      count: data?.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+    logger.info('getStoreItems success', {
+      count: data?.length ?? 0,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
+      query: queryParam ?? null,
+      sort: sortParam ?? null,
+      search: search ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getStoreItems error', error);
+    logger.error('getStoreItems error', error);
     throw toAppError(error);
   }
 };
@@ -50,10 +58,10 @@ export const buyStoreItem = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('buyStoreItem success');
+    logger.info('buyStoreItem success', { id });
     return;
   } catch (error) {
-    console.error('buyStoreItem error', error);
+    logger.error('buyStoreItem error', error);
     throw toAppError(error);
   }
 };
@@ -70,10 +78,10 @@ export const bidStoreItem = async (
     if (error) {
       throw error;
     }
-    console.log('bidStoreItem success');
+    logger.info('bidStoreItem success', { id, bid, hasNote: Boolean(note) });
     return;
   } catch (error) {
-    console.error('bidStoreItem error', error);
+    logger.error('bidStoreItem error', error);
     throw toAppError(error);
   }
 };
@@ -94,10 +102,10 @@ export const addStoreItems = async ({
     if (error) {
       throw error;
     }
-    console.log('addStoreItems success');
+    logger.info('addStoreItems success', { userItemId, quantity });
     return data;
   } catch (error) {
-    console.error('addStoreItems error', error);
+    logger.error('addStoreItems error', error);
     throw toAppError(error);
   }
 };
@@ -108,10 +116,10 @@ export const deleteStoreItem = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('deleteStoreItem success');
+    logger.info('deleteStoreItem success', { id });
     return;
   } catch (error) {
-    console.error('deleteStoreItem error', error);
+    logger.error('deleteStoreItem error', error);
     throw toAppError(error);
   }
 };

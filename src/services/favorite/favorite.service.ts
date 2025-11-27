@@ -1,6 +1,9 @@
 import { toAppError } from '../../utils/error';
 import { apiClient } from '../apiClient';
 import { IFavorite, IFavoriteCreate } from './favorite.types';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Favorite');
 
 export const getFavorites = async () => {
   try {
@@ -8,9 +11,10 @@ export const getFavorites = async () => {
     if (error) {
       throw error;
     }
+    logger.info('getFavorites success', { count: data.length });
     return data;
   } catch (error) {
-    console.error('getFavorites error', error);
+    logger.error('getFavorites error', error);
     throw toAppError(error);
   }
 };
@@ -24,9 +28,10 @@ export const createFavorite = async (favorite: IFavoriteCreate) => {
     if (error) {
       throw error;
     }
+    logger.info('createFavorite success', { coin: favorite.coin });
     return data;
   } catch (error) {
-    console.error('createFavorite error', error);
+    logger.error('createFavorite error', error);
     throw toAppError(error);
   }
 };
@@ -37,10 +42,10 @@ export const deleteFavorite = async (coin: string) => {
     if (error) {
       throw error;
     }
-    console.log('deleteFavorite success');
+    logger.info('deleteFavorite success', { coin });
     return;
   } catch (error) {
-    console.error('deleteFavorite error', error);
+    logger.error('deleteFavorite error', error);
     throw toAppError(error);
   }
 };

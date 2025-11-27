@@ -21,6 +21,7 @@ import {
 import { ListParams } from '../../services/apiClient';
 import { AppError } from '../../utils/error';
 import { useOpenOrderStore } from '../../store/openOrderStore';
+import { createUILogger } from '../../utils/logger';
 
 export const OPEN_ORDERS_QUERY_KEY = ['orders', 'pending'];
 const MARKET_PAGE_LIMIT = 20;
@@ -48,8 +49,13 @@ const feedFetcherMap: Record<
   trades: getTrades,
 };
 
-export const useMarketFeed = <T extends MarketFeedType>(type: T) =>
-  useInfiniteQuery<MarketPage<MarketEntityMap[T]>>({
+export const useMarketFeed = <T extends MarketFeedType>(type: T) => {
+  const feedLogger = useMemo(
+    () => createUILogger(`MarketFeed:${type}`),
+    [type],
+  );
+
+  return useInfiniteQuery<MarketPage<MarketEntityMap[T]>>({
     queryKey: ['market-feed', type],
     initialPageParam: '',
     queryFn: async ({ pageParam }) => {
@@ -58,15 +64,31 @@ export const useMarketFeed = <T extends MarketFeedType>(type: T) =>
         typeof pageParam === 'string' && pageParam.length > 0
           ? pageParam
           : undefined;
-      const response = await fetcher({
-        cursor,
-        limit: MARKET_PAGE_LIMIT,
+
+      feedLogger.debug('Fetching market feed', {
+        type,
+        cursor: cursor ?? null,
       });
-      return response as MarketPage<MarketEntityMap[T]>;
+      try {
+        const response = await fetcher({
+          cursor,
+          limit: MARKET_PAGE_LIMIT,
+        });
+        feedLogger.info('Market feed fetched', {
+          type,
+          items: response.data.length,
+          nextCursor: response.cursor ?? null,
+        });
+        return response as MarketPage<MarketEntityMap[T]>;
+      } catch (error) {
+        feedLogger.error('Market feed fetch failed', { type, error });
+        throw error;
+      }
     },
     getNextPageParam: lastPage =>
       lastPage.data.length > 0 && lastPage.cursor ? lastPage.cursor : undefined,
   });
+};
 
 const buildOrderPayload = (side: IOrderCreate['side']): IOrderCreate => {
   const state = useOpenOrderStore.getState();
@@ -99,9 +121,22 @@ export const useOpenOrder = () => {
   const queryClient = useQueryClient();
   const resetStore = useOpenOrderStore(state => state.reset);
 
+  const openOrderLogger = useMemo(() => createUILogger('Market:OpenOrder'), []);
   const mutation = useMutation<IOrder, AppError, IOrderCreate>({
-    mutationFn: variables => createOrder(variables),
-    onSuccess: (_data, variables) => {
+    mutationFn: variables => {
+      openOrderLogger.info('Submitting order', {
+        side: variables.side,
+        type: variables.type,
+        symbol: variables.symbol,
+      });
+      return createOrder(variables);
+    },
+    onSuccess: (data, variables) => {
+      openOrderLogger.info('Order created', {
+        id: data.id,
+        type: variables.type,
+        symbol: variables.symbol,
+      });
       queryClient.invalidateQueries({ queryKey: OPEN_ORDERS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
       const targetFeed = variables.type === 'MARKET' ? 'positions' : 'orders';
@@ -110,18 +145,28 @@ export const useOpenOrder = () => {
       });
       resetStore({ keepSymbol: true });
     },
+    onError: error => {
+      openOrderLogger.error('Order creation failed', {
+        message: error?.original,
+        code: (error as AppError)?.code,
+      });
+    },
   });
 
   const submit = useCallback(
     (side: IOrderCreate['side']) => {
       try {
         const payload = buildOrderPayload(side);
+        openOrderLogger.debug('Submitting order payload', { side });
         mutation.mutate(payload);
       } catch (error) {
-        console.warn('useOpenOrder submit aborted', error);
+        openOrderLogger.warn('useOpenOrder submit aborted', {
+          side,
+          error,
+        });
       }
     },
-    [mutation],
+    [mutation, openOrderLogger],
   );
 
   const submitLong = useCallback(() => submit('LONG'), [submit]);
@@ -140,23 +185,45 @@ export const useOpenOrder = () => {
 
 export const useClosePosition = () => {
   const queryClient = useQueryClient();
+  const closePositionLogger = useMemo(
+    () => createUILogger('Market:ClosePosition'),
+    [],
+  );
   return useMutation({
-    mutationFn: (id: string) => closePosition(id),
-    onSuccess: () => {
+    mutationFn: (id: string) => {
+      closePositionLogger.info('Closing position requested', { id });
+      return closePosition(id);
+    },
+    onSuccess: (_data, id) => {
+      closePositionLogger.info('Position closed', { id });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
+    },
+    onError: (error, id) => {
+      closePositionLogger.error('Close position failed', { id, error });
     },
   });
 };
 
 export const useCloseOrder = () => {
   const queryClient = useQueryClient();
+  const closeOrderLogger = useMemo(
+    () => createUILogger('Market:CloseOrder'),
+    [],
+  );
   return useMutation({
-    mutationFn: (id: string) => closeOrder(id),
-    onSuccess: () => {
+    mutationFn: (id: string) => {
+      closeOrderLogger.info('Closing order requested', { id });
+      return closeOrder(id);
+    },
+    onSuccess: (_data, id) => {
+      closeOrderLogger.info('Order closed', { id });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
+    },
+    onError: (error, id) => {
+      closeOrderLogger.error('Close order failed', { id, error });
     },
   });
 };

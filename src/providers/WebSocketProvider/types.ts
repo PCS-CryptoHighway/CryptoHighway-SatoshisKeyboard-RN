@@ -17,7 +17,7 @@ export interface OnlineCountPayload {
 export interface PnlUpdatePayload {
   positionId: string;
   userId: string;
-  pnl: string;
+  pnl: string | number;
 }
 
 export interface WSMessageIn {

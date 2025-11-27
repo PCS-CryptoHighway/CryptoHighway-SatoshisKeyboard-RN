@@ -4,11 +4,11 @@ import { Pressable, Text, View } from 'react-native';
 import styles from './styles';
 
 type FilterProps = {
-  value: string;
-  onChange: (value: string) => void;
+  value: 'positions' | 'orders' | 'trades';
+  onChange: (value: 'positions' | 'orders' | 'trades') => void;
 };
 
-const FILTER_ITEMS = ['positions', 'orders', 'trades'];
+const FILTER_ITEMS: FilterProps['value'][] = ['positions', 'orders', 'trades'];
 
 const Filter: React.FC<FilterProps> = ({ value, onChange }) => {
   return (

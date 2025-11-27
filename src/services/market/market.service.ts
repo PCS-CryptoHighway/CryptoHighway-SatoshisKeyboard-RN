@@ -9,6 +9,9 @@ import {
 import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
 import { ListParams } from '../apiClient';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Market');
 
 const appendUsdtPair = (symbol: string) => {
   if (!symbol) {
@@ -32,7 +35,7 @@ export const createOrder = async (order: IOrderCreate) => {
     }
     return data;
   } catch (error) {
-    console.error('createOrder error', error);
+    logger.error('createOrder error', error);
     throw toAppError(error);
   }
 };
@@ -45,7 +48,7 @@ export const updateOrder = async (id: string, order: IOrderUpdate) => {
     }
     return data;
   } catch (error) {
-    console.error('updateOrder error', error);
+    logger.error('updateOrder error', error);
     throw toAppError(error);
   }
 };
@@ -56,10 +59,10 @@ export const closeOrder = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('closeOrder success');
+    logger.info('closeOrder success', { id });
     return;
   } catch (error) {
-    console.error('closeOrder error', error);
+    logger.error('closeOrder error', error);
     throw toAppError(error);
   }
 };
@@ -77,14 +80,14 @@ export const getOrders = async ({ cursor, limit }: ListParams) => {
     if (error) {
       throw error;
     }
-    console.log('getOrders -> ', {
+    logger.info('getOrders success', {
       count: data.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getOrders error', error);
+    logger.error('getOrders error', error);
     throw toAppError(error);
   }
 };
@@ -102,14 +105,14 @@ export const getPositions = async ({ cursor, limit }: ListParams) => {
     if (error) {
       throw error;
     }
-    console.log('getPositions -> ', {
+    logger.info('getPositions success', {
       count: data.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getPositions error', error);
+    logger.error('getPositions error', error);
     throw toAppError(error);
   }
 };
@@ -125,7 +128,7 @@ export const updatePosition = async (id: string, position: IPositionUpdate) => {
     }
     return data;
   } catch (error) {
-    console.error('updatePosition error', error);
+    logger.error('updatePosition error', error);
     throw toAppError(error);
   }
 };
@@ -136,10 +139,10 @@ export const closePosition = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('closePosition success');
+    logger.info('closePosition success', { id });
     return;
   } catch (error) {
-    console.error('closePosition error', error);
+    logger.error('closePosition error', error);
     throw toAppError(error);
   }
 };
@@ -157,14 +160,14 @@ export const getTrades = async ({ cursor, limit }: ListParams) => {
     if (error) {
       throw error;
     }
-    console.log('getTrades -> ', {
+    logger.info('getTrades success', {
       count: data.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getTrades error', error);
+    logger.error('getTrades error', error);
     throw toAppError(error);
   }
 };

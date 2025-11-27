@@ -9,7 +9,9 @@ import TradeCard from './TradeCard';
 import TradeList from './TradeList';
 
 const Trades = () => {
-  const [filter, setFilter] = useState<string>('positions');
+  const [filter, setFilter] = useState<'positions' | 'orders' | 'trades'>(
+    'positions',
+  );
   return (
     <View>
       <View style={styles.tradesHeader}>

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -19,6 +19,8 @@ import {
   ITrades,
 } from '../../../services/market/market.types';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useMarketData } from '../../../hook/useMarketData';
+import { createUILogger } from '../../../utils/logger';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
@@ -33,21 +35,33 @@ const formatUsd = (value?: string | null) => {
   return trimmed.startsWith('$') ? trimmed : `$${trimmed}`;
 };
 
-const mapPositionToCard = (item: IPosition, onClose: (id: string) => void) => ({
-  id: item.id,
-  variant: 'POSITION' as const,
-  symbol: item.symbol,
-  leverage: item.leverage,
-  side: item.side,
-  size: formatUsd(item.sizeUsd),
-  marginUsd: formatUsd(item.marginUsd),
-  entryPrice: formatUsd(item.entryPrice),
-  currentPrice: undefined,
-  pnlUsd: formatUsd(item.pnlUsd),
-  pnlPercent: undefined,
-  liqPrice: formatUsd(item.liqPrice ?? undefined),
-  onPressClose: () => onClose(item.id),
-});
+const mapPositionToCard = (item: IPosition, onClose: (id: string) => void) => {
+  // PnL percent hesapla: (pnlUsd / marginUsd) * 100
+  let pnlPercent: number | undefined = undefined;
+  if (item.pnlUsd && item.marginUsd) {
+    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
+    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
+    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
+      pnlPercent = (pnl / margin) * 100;
+    }
+  }
+
+  return {
+    id: item.id,
+    variant: 'POSITION' as const,
+    symbol: item.symbol,
+    leverage: item.leverage,
+    side: item.side,
+    size: formatUsd(item.sizeUsd),
+    marginUsd: formatUsd(item.marginUsd),
+    entryPrice: formatUsd(item.entryPrice),
+    currentPrice: undefined,
+    pnlUsd: formatUsd(item.pnlUsd),
+    pnlPercent,
+    liqPrice: formatUsd(item.liqPrice ?? undefined),
+    onPressClose: () => onClose(item.id),
+  };
+};
 
 const mapOrderToCard = (item: IOrder, onClose: (id: string) => void) => ({
   id: item.id,
@@ -80,6 +94,8 @@ const mapTradeToCard = (item: ITrades) => ({
   liqPrice: formatUsd(item.liqPrice ?? undefined),
 });
 
+const logger = createUILogger('MarketScreen:TradeList');
+
 const TradeList: React.FC<TradeListProps> = ({ filter }) => {
   const { theme } = useTheme();
   const closePositionMutation = useClosePosition();
@@ -106,12 +122,36 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
     return list;
   }, [data]);
 
+  const positionIds = useMemo(() => {
+    if (filter !== 'positions') return [];
+    return (items as IPosition[]).map(position => position.id);
+  }, [filter, items]);
+
+  useMarketData(positionIds);
+
+  useEffect(() => {
+    logger.info('Filter changed', { filter });
+  }, [filter]);
+
+  useEffect(() => {
+    logger.debug('Item list updated', { filter, count: items.length });
+  }, [filter, items.length]);
+
+  useEffect(() => {
+    if (filter !== 'positions') return;
+    logger.debug('Position subscriptions updated', {
+      count: positionIds.length,
+    });
+  }, [filter, positionIds.length]);
+
   const handleLoadMore = useCallback(() => {
     if (!hasNextPage || isFetchingNextPage) {
+      logger.debug('Load more skipped', { hasNextPage, isFetchingNextPage });
       return;
     }
+    logger.info('Load more requested', { filter });
     fetchNextPage();
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+  }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
 
   const renderFooter = useCallback(() => {
     if (isFetchingNextPage) {
@@ -133,6 +173,7 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
 
   const renderEmpty = () => {
     if (isLoading) {
+      logger.debug('Render empty state: loading');
       return (
         <View style={footerStyles.emptyWrapper}>
           <ActivityIndicator color={theme.colors.primary} />
@@ -140,6 +181,7 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
       );
     }
     if (isError) {
+      logger.warn('Render empty state: error');
       return (
         <Pressable style={footerStyles.emptyWrapper} onPress={() => refetch()}>
           <Text style={footerStyles.emptyText}>
@@ -148,6 +190,7 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
         </Pressable>
       );
     }
+    logger.debug('Render empty state: no data');
     return (
       <View style={footerStyles.emptyWrapper}>
         <Text style={footerStyles.emptyText}>No data</Text>

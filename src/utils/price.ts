@@ -86,3 +86,91 @@ export function getCurrencySymbol(currency: string): string {
 
   return currencyMap[currency.toUpperCase()] || currency;
 }
+
+/**
+ * US/Binance standardına göre sayı formatlama
+ * Binlik ayırıcı: virgül (,)
+ * Ondalık ayırıcı: nokta (.)
+ * Örnek: 1,234,567.89
+ *
+ * @param value - Formatlanacak sayı (string veya number)
+ * @param minDecimals - Minimum ondalık basamak sayısı (varsayılan: 0)
+ * @param maxDecimals - Maksimum ondalık basamak sayısı (varsayılan: 2)
+ * @returns Formatlanmış sayı string'i
+ */
+export function formatNumberWithSeparators(
+  value: string | number | null | undefined,
+  minDecimals: number = 0,
+  maxDecimals: number = 2,
+): string {
+  if (value === null || value === undefined || value === '') {
+    return '';
+  }
+
+  // $ işareti ve diğer prefix'leri koru
+  let prefix = '';
+  let cleanValue = String(value);
+
+  if (typeof value === 'string') {
+    // Başındaki $, -, + gibi işaretleri ayır
+    const prefixMatch = cleanValue.match(/^([$+-]+)/);
+    if (prefixMatch) {
+      prefix = prefixMatch[1];
+      cleanValue = cleanValue.replace(/^[$+-]+/, '');
+    }
+  }
+
+  let num: number;
+  if (typeof value === 'string') {
+    // String'den sayıya çevir: virgülleri temizle (binlik ayırıcılar), sadece sayısal karakterleri al
+    const normalized = cleanValue
+      .replace(/[^\d.,-]/g, '') // Sadece rakam, nokta, virgül ve eksi işareti bırak
+      .replace(/,/g, ''); // Virgülleri temizle (binlik ayırıcılar)
+    num = parseFloat(normalized);
+  } else {
+    num = value;
+  }
+
+  if (isNaN(num) || !isFinite(num)) {
+    return String(value);
+  }
+
+  // Ondalık kısmı hesapla
+  const fixed = num.toFixed(maxDecimals);
+  const parts = fixed.split('.');
+  const integerPart = parts[0];
+  const decimalPart = parts[1] || '';
+
+  // Binlik ayırıcıları ekle (virgül ile)
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  // Ondalık kısmı işle
+  let formattedDecimal = decimalPart;
+
+  // Gereksiz sıfırları temizle (ama minDecimals'a uy)
+  if (formattedDecimal) {
+    // Son sıfırları temizle
+    formattedDecimal = formattedDecimal.replace(/0+$/, '');
+    // MinDecimals'a göre sıfır ekle
+    if (formattedDecimal.length < minDecimals) {
+      formattedDecimal = formattedDecimal.padEnd(minDecimals, '0');
+    }
+  } else if (minDecimals > 0) {
+    formattedDecimal = '0'.repeat(minDecimals);
+  }
+
+  // Negatif işareti koru (prefix'te yoksa)
+  const sign = num < 0 && !prefix.includes('-') ? '-' : '';
+  const absInteger = formattedInteger.replace('-', '');
+
+  // Eğer ondalık kısım varsa nokta ile birleştir
+  let result = '';
+  if (formattedDecimal) {
+    result = `${sign}${absInteger}.${formattedDecimal}`;
+  } else {
+    result = `${sign}${absInteger}`;
+  }
+
+  // Prefix'i başa ekle
+  return prefix + result;
+}

@@ -1,6 +1,9 @@
 import { toAppError } from '../../utils/error';
 import { apiClient, ListParams } from '../apiClient';
 import { ICreateFriendRequest, IFriend, IFriendRequest } from './friend.types';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Friend');
 
 export const createFriendRequest = async (request: ICreateFriendRequest) => {
   try {
@@ -11,10 +14,13 @@ export const createFriendRequest = async (request: ICreateFriendRequest) => {
     if (error) {
       throw error;
     }
-    console.log('createFriendRequest success', data);
+    logger.info('createFriendRequest success', {
+      id: data.id,
+      username: data.username,
+    });
     return data;
   } catch (error) {
-    console.error('createFriendRequest error', error);
+    logger.error('createFriendRequest error', error);
     throw toAppError(error);
   }
 };
@@ -35,14 +41,14 @@ export const getFriendRequests = async ({ cursor, limit }: ListParams) => {
     if (error) {
       throw error;
     }
-    console.log('getFriendRequests success', {
+    logger.info('getFriendRequests success', {
       count: data.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getFriendRequests error', error);
+    logger.error('getFriendRequests error', error);
     throw toAppError(error);
   }
 };
@@ -63,14 +69,14 @@ export const getFriends = async ({ cursor, limit }: ListParams) => {
     if (error) {
       throw error;
     }
-    console.log('getFriends -> ', {
+    logger.info('getFriends success', {
       count: data.length,
-      cursor: cursorResponse,
-      limit: limitResponse,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getFriends error', error);
+    logger.error('getFriends error', error);
     throw toAppError(error);
   }
 };
@@ -83,10 +89,10 @@ export const acceptFriendRequest = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('acceptFriendRequest success');
+    logger.info('acceptFriendRequest success', { id });
     return data;
   } catch (error) {
-    console.error('acceptFriendRequest error', error);
+    logger.error('acceptFriendRequest error', error);
     throw toAppError(error);
   }
 };
@@ -99,10 +105,10 @@ export const rejectFriendRequest = async (id: string) => {
     if (error) {
       throw error;
     }
-    console.log('rejectFriendRequest success');
+    logger.info('rejectFriendRequest success', { id });
     return;
   } catch (error) {
-    console.error('rejectFriendRequest error', error);
+    logger.error('rejectFriendRequest error', error);
     throw toAppError(error);
   }
 };

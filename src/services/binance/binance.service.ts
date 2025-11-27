@@ -1,5 +1,8 @@
+import { createUILogger } from '../../utils/logger';
+
 const BINANCE_API_URL = 'https://api.binance.com';
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws';
+const logger = createUILogger('Service:Binance');
 
 export type BinanceInterval =
   | '1m'
@@ -49,14 +52,23 @@ export async function getKlines({
     params.append('endTime', String(endTime));
   }
 
-  const response = await fetch(
-    `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`,
-  );
+  const url = `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`;
+  const response = await fetch(url);
   if (!response.ok) {
+    logger.error('getKlines fetch failed', {
+      symbol,
+      interval,
+      status: response.status,
+    });
     throw new Error('Failed to fetch Binance klines');
   }
 
   const payload: (number | string)[][] = await response.json();
+  logger.info('getKlines success', {
+    symbol,
+    interval,
+    count: payload.length,
+  });
   return payload.map(mapKlineArray);
 }
 
@@ -81,15 +93,16 @@ export function subscribeToKline({
       const candle = mapSocketPayload(data.k);
       onMessage(candle);
     } catch (error) {
-      console.warn('subscribeToKline parse error', error);
+      logger.warn('subscribeToKline parse error', error);
     }
   };
 
   ws.onerror = error => {
-    console.warn('Binance ws error', error);
+    logger.warn('Binance ws error', error);
   };
 
   return () => {
+    logger.info('Closing Binance ws stream', { stream });
     ws.close();
   };
 }
@@ -113,5 +126,3 @@ const mapSocketPayload = (payload: any): BinanceCandle => ({
   close: Number(payload.c),
   volume: Number(payload.v),
 });
-
-

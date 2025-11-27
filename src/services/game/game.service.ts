@@ -1,6 +1,9 @@
 import { apiClient } from '../apiClient';
 import { IGame } from './game.types';
 import { toAppError } from '../../utils/error';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Game');
 
 export const getGames = async () => {
   try {
@@ -8,10 +11,10 @@ export const getGames = async () => {
     if (error) {
       throw error;
     }
-    console.log('getGames -> ', data);
+    logger.info('getGames success', { count: data.length });
     return data;
   } catch (error) {
-    console.error('getGames error', error);
+    logger.error('getGames error', error);
     throw toAppError(error);
   }
 };
