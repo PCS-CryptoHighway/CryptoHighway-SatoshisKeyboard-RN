@@ -122,12 +122,7 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
     return list;
   }, [data]);
 
-  const positionIds = useMemo(() => {
-    if (filter !== 'positions') return [];
-    return (items as IPosition[]).map(position => position.id);
-  }, [filter, items]);
-
-  useMarketData(positionIds);
+  useMarketData();
 
   useEffect(() => {
     logger.info('Filter changed', { filter });
@@ -136,13 +131,6 @@ const TradeList: React.FC<TradeListProps> = ({ filter }) => {
   useEffect(() => {
     logger.debug('Item list updated', { filter, count: items.length });
   }, [filter, items.length]);
-
-  useEffect(() => {
-    if (filter !== 'positions') return;
-    logger.debug('Position subscriptions updated', {
-      count: positionIds.length,
-    });
-  }, [filter, positionIds.length]);
 
   const handleLoadMore = useCallback(() => {
     if (!hasNextPage || isFetchingNextPage) {

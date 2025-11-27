@@ -7,8 +7,8 @@ import {
 import { createUILogger } from '../utils/logger';
 
 export const usePresence = () => {
-  const { lastMessage, isConnected, sendMessage } = useWebSocket();
-  const [onlineCount, setOnlineCount] = useState<number | null>(null);
+  const { isConnected, sendMessage, onlineCount } = useWebSocket();
+
   const loggerRef = useRef(createUILogger('Hook:Presence'));
 
   useEffect(() => {
@@ -29,26 +29,6 @@ export const usePresence = () => {
         sendMessage(unsubscribeMsg);
       };
     }
-    if (!isConnected) {
-      loggerRef.current.debug('Presence socket disconnected');
-    }
   }, [isConnected, sendMessage]);
-
-  useEffect(() => {
-    if (lastMessage?.type === 'onlineCount') {
-      const payload = lastMessage.payload as OnlineCountPayload;
-      setOnlineCount(prev => {
-        if (prev !== payload.count) {
-          loggerRef.current.info('Online count updated', {
-            from: prev,
-            to: payload.count,
-          });
-          return payload.count;
-        }
-        return prev;
-      });
-    }
-  }, [lastMessage]);
-
   return onlineCount;
 };

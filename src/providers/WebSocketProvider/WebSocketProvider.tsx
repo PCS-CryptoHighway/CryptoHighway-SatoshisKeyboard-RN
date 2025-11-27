@@ -8,7 +8,12 @@ import React, {
   ReactNode,
 } from 'react';
 import { AppState } from 'react-native';
-import { WebSocketContextType, WSMessageOut, WSMessageIn } from './types';
+import {
+  WebSocketContextType,
+  WSMessageOut,
+  WSMessageIn,
+  OnlineCountPayload,
+} from './types';
 
 const WebSocketContext = createContext<WebSocketContextType | null>(null);
 
@@ -20,6 +25,8 @@ interface Props {
 export const WebSocketProvider = ({ children, token }: Props) => {
   const [isConnected, setIsConnected] = useState(false);
   const [lastMessage, setLastMessage] = useState<WSMessageIn | null>(null);
+
+  const [onlineCount, setOnlineCount] = useState<number | null>(null);
 
   const socket = useRef<WebSocket | null>(null);
   const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -92,6 +99,12 @@ export const WebSocketProvider = ({ children, token }: Props) => {
       ws.onmessage = event => {
         try {
           const data = JSON.parse(event.data) as WSMessageIn;
+
+          if (data.type === 'onlineCount') {
+            const payload = data.payload as OnlineCountPayload;
+            setOnlineCount(payload.count);
+          }
+
           setLastMessage(data);
         } catch (err) {
           console.error('WS: Parse Error', err);
@@ -136,7 +149,7 @@ export const WebSocketProvider = ({ children, token }: Props) => {
 
   return (
     <WebSocketContext.Provider
-      value={{ isConnected, sendMessage, lastMessage }}
+      value={{ isConnected, sendMessage, lastMessage, onlineCount }}
     >
       {children}
     </WebSocketContext.Provider>
