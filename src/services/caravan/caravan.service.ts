@@ -4,6 +4,9 @@ import { ApiClient } from '../apiClient';
 import { getIdToken } from '@react-native-firebase/auth';
 import { ICaravanItem, ICaravanTopUp } from './caravan.type';
 import { toAppError } from '../../utils/error';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Caravan');
 
 const caravanClient = new ApiClient({
   baseURL: API_URL + '/caravan',
@@ -31,13 +34,13 @@ export const getCaravanItems = async ({
     params: { cursor, limit },
   });
   if (error) {
-    console.error('getCaravanItems error', error);
+    logger.error('getCaravanItems error', error);
     throw toAppError(error);
   }
-  console.log('getCaravanItems -> ', {
-    data,
-    cursor: cursorResponse,
-    limit: limitResponse,
+  logger.info('getCaravanItems success', {
+    count: data.length,
+    cursor: cursorResponse ?? null,
+    limit: limitResponse ?? null,
   });
   return { data, cursor: cursorResponse, limit: limitResponse };
 };
@@ -66,13 +69,13 @@ export const getTopUps = async ({
     },
   });
   if (error) {
-    console.error('getTopUps error', error);
+    logger.error('getTopUps error', error);
     throw toAppError(error);
   }
-  console.log('getTopUps -> ', {
-    data,
-    cursor: cursorResponse,
-    limit: limitResponse,
+  logger.info('getTopUps success', {
+    count: data.length,
+    cursor: cursorResponse ?? null,
+    limit: limitResponse ?? null,
   });
   return { data, cursor: cursorResponse, limit: limitResponse };
 };
@@ -103,10 +106,15 @@ export const purchase = async ({
     if (error) {
       throw error;
     }
-    console.log('purchase success');
+    logger.info('purchase success', {
+      type,
+      provider,
+      caravanItemId: caravanItemId ?? null,
+      topupId: topupId ?? null,
+    });
     return;
   } catch (error) {
-    console.error('purchase error', error);
+    logger.error('purchase error', error);
     throw toAppError(error);
   }
 };

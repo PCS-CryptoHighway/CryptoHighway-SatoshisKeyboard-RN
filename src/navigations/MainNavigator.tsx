@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MainStackParamList } from './types';
 
@@ -6,11 +7,18 @@ import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import LinkSolanaWalletScreen from '../screens/LinkSolanaWalletScreen';
 import MineRift from '../screens/MineRiftScreen';
 import MarketScreen from '../screens/MarketScreen';
+import { createUILogger } from '../utils/logger';
 import MergeFallScreen from '../screens/MergeFallScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
 export default function MainNavigator() {
+  const logger = useMemo(() => createUILogger('Nav:Main'), []);
+
+  useEffect(() => {
+    logger.info('MainNavigator mounted', { initialRoute: 'SilkroadTab' });
+  }, [logger]);
+
   return (
     <MainStack.Navigator
       initialRouteName="SilkroadTab"
@@ -18,6 +26,10 @@ export default function MainNavigator() {
         headerShown: false,
         animationTypeForReplace: 'push',
       }}
+      screenListeners={({ route }) => ({
+        focus: () =>
+          logger.debug('Main stack screen focused', { screen: route.name }),
+      })}
     >
       <MainStack.Screen
         name="SilkroadTab"
@@ -29,11 +41,12 @@ export default function MainNavigator() {
         component={CryptoHighwayNavigator}
         options={{ animation: 'ios_from_right' }}
       />
-      <MainStack.Screen
+      {/* TODO: LinkSolanaWalletScreen İleriki update'de kullanılacak */}
+      {/* <MainStack.Screen
         name="LinkSolanaWallet"
         component={LinkSolanaWalletScreen}
         options={{ presentation: 'modal', headerShown: false }} // isteğe bağlı
-      />
+      /> */}
       <MainStack.Screen
         name="MineRift"
         component={MineRift}

@@ -3,6 +3,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, Dimensions, StyleSheet, View, Platform } from 'react-native';
 import Video from 'react-native-video';
 import { useAppStore } from '../../store/appStore';
+import { createUILogger } from '../../utils/logger';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 
@@ -10,6 +11,7 @@ export default function SplashScreen() {
   const setSplashFinished = useAppStore(s => s.setSplashFinished);
   const [ready, setReady] = useState(false);
   const opacity = useRef(new Animated.Value(0)).current;
+  const loggerRef = useRef(createUILogger('Screen:Splash'));
 
   const videoStyle = useMemo(
     () => [
@@ -29,7 +31,10 @@ export default function SplashScreen() {
       toValue: 1,
       duration: 120,
       useNativeDriver: true,
-    }).start(() => setReady(true));
+    }).start(() => {
+      setReady(true);
+      loggerRef.current.debug('Splash video fade-in complete');
+    });
   };
 
   return (
@@ -55,12 +60,21 @@ export default function SplashScreen() {
             ? { useTextureView: false, hideShutterView: true }
             : {})}
           // İlk frame render tamamlanınca görünür yap
-          onLoad={() => fadeIn()}
+          onLoad={() => {
+            loggerRef.current.info('Splash video loaded');
+            fadeIn();
+          }}
           // Bazı cihazlarda artifact’ı azaltır
           onReadyForDisplay={() => {
-            if (!ready) fadeIn();
+            if (!ready) {
+              loggerRef.current.debug('Splash readyForDisplay');
+              fadeIn();
+            }
           }}
-          onEnd={() => setSplashFinished(true)}
+          onEnd={() => {
+            loggerRef.current.info('Splash video finished');
+            setSplashFinished(true);
+          }}
         />
       </Animated.View>
     </View>

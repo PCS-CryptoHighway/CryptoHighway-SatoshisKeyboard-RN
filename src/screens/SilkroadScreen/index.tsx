@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 import SubHeader from '../../components/SubHeader';
 import Caravan from './Caravan';
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Merchant from './Merchant';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -11,13 +11,20 @@ import AddItemButton from '../../components/AddItemButton';
 import { verticalScale } from '../../utils/metrics';
 import { SheetAPI } from '../../store/sheetStore';
 import { InventoryBody } from '../../components/Sheet/InventoryBody';
+import { createUILogger } from '../../utils/logger';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
   const { item } = usePopupStore();
   const [isMerchantSearchActive, setIsMerchantSearchActive] = useState(false);
+  const logger = useMemo(() => createUILogger('Screen:Silkroad'), []);
+
+  useEffect(() => {
+    logger.info('Silkroad screen mounted');
+  }, [logger]);
 
   const handleOpenInventory = () => {
+    logger.info('Opening inventory sheet');
     SheetAPI.open(
       'custom',
       {
@@ -39,8 +46,14 @@ const SilkroadScreen = () => {
       <Caravan />
       <Merchant
         isSearchActive={isMerchantSearchActive}
-        onOpenSearch={() => setIsMerchantSearchActive(true)}
-        onCloseSearch={() => setIsMerchantSearchActive(false)}
+        onOpenSearch={() => {
+          logger.debug('Merchant search opened');
+          setIsMerchantSearchActive(true);
+        }}
+        onCloseSearch={() => {
+          logger.debug('Merchant search closed');
+          setIsMerchantSearchActive(false);
+        }}
       />
       <BuyPopUp item={item} />
       <AddItemButton
@@ -55,7 +68,10 @@ const SilkroadScreen = () => {
       {isMerchantSearchActive && (
         <Pressable
           style={styles.screenBackdrop}
-          onPress={() => setIsMerchantSearchActive(false)}
+          onPress={() => {
+            logger.debug('Merchant search dismissed via backdrop');
+            setIsMerchantSearchActive(false);
+          }}
         />
       )}
     </View>

@@ -1,26 +1,44 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import OrderInput from './OrderInput';
+import OrderInput, { formatOrderInputNumber } from './OrderInput';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../../components/Spacer';
+import { useOpenOrderStore } from '../../../store/openOrderStore';
+import React, { useMemo } from 'react';
 
-const OrderCard = () => {
-  const [value, setValue] = useState('');
-  const [orderType, setOrderType] = useState<'LIMIT' | 'MARKET'>('LIMIT');
+type OrderCardProps = {
+  livePrice: number | null;
+  livePriceDisplay: string;
+};
+
+const OrderCard = ({ livePrice, livePriceDisplay }: OrderCardProps) => {
+  const value = useOpenOrderStore(state => state.price);
+  const orderType = useOpenOrderStore(state => state.type);
+  const setPrice = useOpenOrderStore(state => state.setPrice);
+  const setOrderType = useOpenOrderStore(state => state.setType);
+
+  const placeholderValue = useMemo(() => {
+    if (!Number.isFinite(livePrice)) return undefined;
+    const formatted = formatOrderInputNumber(Number(livePrice), {
+      decimals: 2,
+    });
+    return formatted || undefined;
+  }, [livePrice]);
+
   return (
     <View>
       <OrderInput
-        value={value}
-        onChange={setValue}
+        value={orderType === 'MARKET' ? '' : value}
+        onChange={setPrice}
         enabled={orderType === 'LIMIT'}
         left={true}
         currency="$"
+        placeholder={placeholderValue}
       />
       <Spacer height={verticalScale(4)} />
       <View style={styles.orderWrapper}>
@@ -39,7 +57,7 @@ const OrderCard = () => {
   );
 };
 
-export default OrderCard;
+export default React.memo(OrderCard);
 
 const OrderItem = ({
   orderType,

@@ -17,11 +17,17 @@ export interface OnlineCountPayload {
 export interface PnlUpdatePayload {
   positionId: string;
   userId: string;
-  pnl: string;
+  pnl: string | number;
 }
 
 export interface WSMessageIn {
-  type: 'onlineCount' | 'pnlUpdate' | 'subscribed' | 'positionsReady' | 'error';
+  type:
+    | 'onlineCount'
+    | 'pnlUpdate'
+    | 'subscribed'
+    | 'positionsReady'
+    | 'positionsDirty'
+    | 'error';
   payload?: OnlineCountPayload | PnlUpdatePayload | any;
 }
 
@@ -29,4 +35,5 @@ export interface WebSocketContextType {
   isConnected: boolean;
   sendMessage: (msg: WSMessageOut) => void;
   lastMessage: WSMessageIn | null;
+  onlineCount: number | null;
 }

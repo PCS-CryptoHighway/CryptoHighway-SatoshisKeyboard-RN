@@ -1,6 +1,9 @@
 import { apiClient, ListParams } from '../apiClient';
 import { IUserItem } from './inventory.types';
 import { toAppError } from '../../utils/error';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Inventory');
 
 export const getUserItems = async (
   userId: string,
@@ -16,17 +19,18 @@ export const getUserItems = async (
       params: { cursor, limit },
     });
     if (error) {
-      console.error('getUserItems error', error);
+      logger.error('getUserItems error', error);
       throw toAppError(error);
     }
-    console.log('getUserItems -> ', {
-      data,
-      cursor: cursorResponse,
-      limit: limitResponse,
+    logger.info('getUserItems success', {
+      userId,
+      count: data.length,
+      cursor: cursorResponse ?? null,
+      limit: limitResponse ?? null,
     });
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
-    console.error('getUserItems error', error);
+    logger.error('getUserItems error', error);
     throw toAppError(error);
   }
 };

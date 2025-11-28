@@ -97,7 +97,6 @@ export default StyleSheet.create({
     height: '100%',
     paddingHorizontal: horizontalScale(12),
   },
-
   alignLeft: {
     justifyContent: 'center',
     alignItems: 'flex-start',
@@ -117,5 +116,8 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexShrink: 0,
+  },
+  disabled: {
+    opacity: 0.5,
   },
 });

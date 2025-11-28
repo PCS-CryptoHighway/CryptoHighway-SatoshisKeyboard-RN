@@ -1,0 +1,287 @@
+import React, { useCallback, useEffect, useMemo } from 'react';
+import {
+  ActivityIndicator,
+  SectionList,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
+import TradeCard from './TradeCard';
+import { verticalScale } from '../../../utils/metrics';
+import {
+  useMarketFeed,
+  useCloseOrder,
+  useClosePosition,
+} from '../../../hook/market/market.hook';
+import {
+  IOrder,
+  IPosition,
+  ITrades,
+} from '../../../services/market/market.types';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useMarketData } from '../../../hook/useMarketData';
+import { createUILogger } from '../../../utils/logger';
+import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
+
+type TradeListProps = {
+  filter: 'positions' | 'orders' | 'trades';
+  ListHeaderComponent?: React.ReactElement;
+  StickyHeaderComponent?: React.ReactElement;
+};
+
+type MarketItem = IPosition | IOrder | ITrades;
+
+const formatUsd = (value?: string | null) => {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  return trimmed.startsWith('$') ? trimmed : `$${trimmed}`;
+};
+
+const mapPositionToCard = (
+  item: IPosition,
+  onClose: (id: string) => void,
+  livePrice?: string,
+) => {
+  let pnlPercent: number | undefined = undefined;
+  if (item.pnlUsd && item.marginUsd) {
+    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
+    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
+    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
+      pnlPercent = (pnl / margin) * 100;
+    }
+  }
+
+  return {
+    id: item.id,
+    variant: 'POSITION' as const,
+    symbol: item.symbol,
+    leverage: item.leverage,
+    side: item.side,
+    size: formatUsd(item.sizeUsd),
+    marginUsd: formatUsd(item.marginUsd),
+    entryPrice: formatUsd(item.entryPrice),
+    currentPrice: livePrice,
+    pnlUsd: formatUsd(item.pnlUsd),
+    pnlPercent,
+    liqPrice: item.liqPrice
+      ? formatUsd(item.liqPrice)
+      : livePrice,
+    onPressClose: () => onClose(item.id),
+  };
+};
+
+const mapOrderToCard = (
+  item: IOrder,
+  onClose: (id: string) => void,
+  livePrice?: string,
+) => ({
+  id: item.id,
+  variant: 'ORDER' as const,
+  symbol: item.symbol,
+  leverage: item.leverage,
+  side: item.side,
+  size: formatUsd(item.sizeUsd),
+  marginUsd: formatUsd(item.marginUsd),
+  entryPrice: formatUsd(item.price ?? item.entryPrice),
+  currentPrice: livePrice,
+  pnlUsd: undefined,
+  pnlPercent: undefined,
+  liqPrice: item.liqPrice
+    ? formatUsd(item.liqPrice)
+    : livePrice,
+  onPressClose: () => onClose(item.id),
+});
+
+const mapTradeToCard = (item: ITrades) => {
+  let pnlPercent: number | undefined;
+  if (item.marginUsd) {
+    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
+    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
+    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
+      pnlPercent = (pnl / margin) * 100;
+    }
+  }
+
+  return {
+    id: item.id,
+    variant: 'TRADE' as const,
+    symbol: item.symbol,
+    leverage: item.leverage,
+    side: item.side,
+    size: formatUsd(item.sizeUsd),
+    marginUsd: formatUsd(item.marginUsd),
+    entryPrice: formatUsd(item.entryPrice),
+    currentPrice: undefined,
+    pnlUsd: formatUsd(item.pnlUsd),
+    pnlPercent,
+    liqPrice: undefined,
+    closePrice: formatUsd(item.closePrice),
+    closeReason: item.closeReason,
+    closedAt: item.closedAt,
+  };
+};
+
+const logger = createUILogger('MarketScreen:TradeList');
+
+const TradeList: React.FC<TradeListProps> = ({
+  filter,
+  ListHeaderComponent,
+  StickyHeaderComponent,
+}) => {
+  const { theme } = useTheme();
+  const closePositionMutation = useClosePosition();
+  const closeOrderMutation = useCloseOrder();
+
+  const {
+    data,
+    isLoading,
+    isError,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch,
+  } = useMarketFeed(filter);
+  useMarketData(filter === 'positions');
+
+  const items = useMemo(() => {
+    if (!data) return [] as MarketItem[];
+    const pages = data.pages as Array<{ data: MarketItem[] }>;
+    const list: MarketItem[] = [];
+    pages.forEach(page => {
+      list.push(...page.data);
+    });
+    return list;
+  }, [data]);
+
+  const sections = useMemo(() => [{ data: items }], [items]);
+
+  const liveSymbols = useMemo(() => {
+    if (filter === 'trades') return [];
+    return items.map(item => item.symbol);
+  }, [filter, items]);
+  const livePrices = useLiveTickerBatch(liveSymbols);
+
+  useEffect(() => {
+    logger.info('Filter changed', { filter });
+  }, [filter]);
+
+  const handleLoadMore = useCallback(() => {
+    if (!hasNextPage || isFetchingNextPage) return;
+    logger.info('Load more requested', { filter });
+    fetchNextPage();
+  }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
+
+  const renderFooter = useCallback(() => {
+    if (isFetchingNextPage) {
+      return (
+        <View style={{ paddingVertical: verticalScale(12) }}>
+          <ActivityIndicator color={theme.colors.primary} />
+        </View>
+      );
+    }
+    return <View style={{ height: verticalScale(20) }} />;
+  }, [isFetchingNextPage, theme.colors.primary]);
+
+  const renderEmpty = () => {
+    if (isLoading) {
+      return (
+        <View style={footerStyles.emptyWrapper}>
+          <ActivityIndicator color={theme.colors.primary} />
+        </View>
+      );
+    }
+    if (isError) {
+      return (
+        <Pressable style={footerStyles.emptyWrapper} onPress={() => refetch()}>
+          <Text style={footerStyles.emptyText}>
+            Failed to load. Tap to retry.
+          </Text>
+        </Pressable>
+      );
+    }
+    return (
+      <View style={footerStyles.emptyWrapper}>
+        <Text style={footerStyles.emptyText}>No data</Text>
+      </View>
+    );
+  };
+
+  const renderItem = useCallback(
+    ({ item }: { item: MarketItem }) => {
+      const ticker = livePrices[item.symbol];
+      const currentPrice =
+        ticker && Number.isFinite(ticker.price)
+          ? formatUsd(ticker.price.toString())
+          : undefined;
+
+      if (filter === 'positions') {
+        return (
+          <TradeCard
+            {...mapPositionToCard(
+              item as IPosition,
+              id => closePositionMutation.mutate(id),
+              currentPrice,
+            )}
+          />
+        );
+      }
+      if (filter === 'orders') {
+        return (
+          <TradeCard
+            {...mapOrderToCard(
+              item as IOrder,
+              id => closeOrderMutation.mutate(id),
+              currentPrice,
+            )}
+          />
+        );
+      }
+      return <TradeCard {...mapTradeToCard(item as ITrades)} />;
+    },
+    [closeOrderMutation, closePositionMutation, filter, livePrices],
+  );
+
+  return (
+    <SectionList
+      sections={sections}
+      keyExtractor={item => item.id}
+      renderItem={renderItem}
+      scrollEnabled={true}
+      stickySectionHeadersEnabled={true}
+      ListHeaderComponent={ListHeaderComponent}
+      renderSectionHeader={() => (
+        <View style={{ backgroundColor: theme.colors.background }}>
+          {StickyHeaderComponent}
+        </View>
+      )}
+      ItemSeparatorComponent={() => (
+        <View style={{ height: verticalScale(8) }} />
+      )}
+      ListFooterComponent={renderFooter}
+      ListEmptyComponent={renderEmpty}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: verticalScale(20) }}
+      onEndReached={handleLoadMore}
+      onEndReachedThreshold={0.5}
+      initialNumToRender={10}
+      maxToRenderPerBatch={10}
+      windowSize={10}
+    />
+  );
+};
+
+const footerStyles = {
+  emptyWrapper: {
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    paddingVertical: verticalScale(16),
+  },
+  emptyText: {
+    fontFamily: 'DMSans-Regular',
+    fontSize: 14,
+    color: '#fff',
+  },
+};
+
+export default TradeList;

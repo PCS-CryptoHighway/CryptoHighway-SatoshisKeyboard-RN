@@ -1,19 +1,10 @@
 import { View } from 'react-native';
-import React, { useState } from 'react';
-import Time, { TimeOption } from './Time';
-import CoinList from './CoinList';
+import React from 'react';
 import Chart from './Chart';
-import Spacer from '../../../components/Spacer';
-import { verticalScale } from '../../../utils/metrics';
 
 const LineChart = () => {
-  const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
   return (
     <View>
-      <Time selected={selectedTime} onChange={setSelectedTime} />
-      <Spacer height={verticalScale(5)} />
-      <CoinList />
-      <Spacer height={verticalScale(5)} />
       <Chart />
     </View>
   );

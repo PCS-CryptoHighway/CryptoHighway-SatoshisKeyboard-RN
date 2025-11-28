@@ -1,45 +1,74 @@
-import React from 'react';
-import {
-  View,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard,
-} from 'react-native'; // Gerekli importlar eklendi
+import React, { useMemo, useState, useCallback } from 'react';
+import { View } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { useTranslation } from 'react-i18next';
 import LineChart from './LineChart';
 import ActionPanel from './Action';
 import Spacer from '../../components/Spacer';
-import { verticalScale } from '../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
+import Filter from './Trades/Filter';
+import BullBear from './Trades/BullBear';
+import TradeList from './Trades/TradeList';
+import Time, { TimeOption } from './LineChart/Time';
+import CoinList from './LineChart/CoinList';
 
 const MarketScreen = () => {
   const { theme } = useTheme();
-  const { t } = useTranslation(undefined, { keyPrefix: 'market' });
+  const [tradeFilter, setTradeFilter] = useState<
+    'positions' | 'orders' | 'trades'
+  >('positions');
+  const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
+
+  const handleTimeChange = useCallback(
+    (value: TimeOption) => setSelectedTime(value),
+    [],
+  );
+
+  const ScrollableHeader = useMemo(() => {
+    return (
+      <View>
+        <LineChart />
+        <Spacer height={verticalScale(10)} />
+        <ActionPanel />
+        <Spacer height={verticalScale(10)} />
+      </View>
+    );
+  }, []);
+
+  const StickyFilterHeader = useMemo(() => {
+    return (
+      <View>
+        <View style={styles.tradesHeader}>
+          <Filter
+            value={tradeFilter}
+            onChange={value => setTradeFilter(value as any)}
+          />
+          <Spacer width={horizontalScale(8)} />
+          <BullBear />
+        </View>
+        <Spacer height={verticalScale(10)} />
+      </View>
+    );
+  }, [tradeFilter]);
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
-    >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View
-          style={[
-            styles.container,
-            { backgroundColor: theme.colors.background },
-          ]}
-        >
-          <SubHeader />
-          <Spacer height={verticalScale(10)} />
-          <LineChart />
-          <Spacer height={verticalScale(16)} />
-          <ActionPanel />
-        </View>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
+    <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
+      <View style={styles.fixedHeader}>
+        <SubHeader />
+        <Spacer height={verticalScale(10)} />
+        <Time selected={selectedTime} onChange={handleTimeChange} />
+        <Spacer height={verticalScale(8)} />
+        <CoinList />
+        <Spacer height={verticalScale(10)} />
+      </View>
+
+      <TradeList
+        filter={tradeFilter}
+        ListHeaderComponent={ScrollableHeader}
+        StickyHeaderComponent={StickyFilterHeader}
+      />
+    </View>
   );
 };
 

@@ -7,8 +7,7 @@ import Ellipse from '../../assets/icons/ellipse.svg';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import CurrencyCard from './CurrencyCard';
 import { useWallet } from '../../hook/profile/profile.hook';
-import { toNum } from '../../utils/numbers';
-import { formatCompact } from '../../utils/numbers';
+import { formatNumberShort } from '../../utils/price';
 import { usePresence } from '../../hook/usePresence';
 
 type SubHeaderProps = {
@@ -23,7 +22,12 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
   const { data: wallet, isLoading, isError } = useWallet();
 
   // Loading durumunda kısa placeholder; error’da da '-' gösterelim
-  const usdText = isLoading ? '...' : formatCompact(toNum(wallet?.usdBalance));
+  const formatBalance = (value?: string | null) => {
+    if (!value) return '-';
+    return formatNumberShort(value);
+  };
+
+  const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
 
   return (
     <View style={[styles.container, style]}>

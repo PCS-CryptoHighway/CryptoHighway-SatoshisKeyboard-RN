@@ -1,23 +1,30 @@
 import { apiClient } from '../apiClient';
 import { ICreateProfile, IProfile, IWallet } from './profile.types';
 import { toAppError } from '../../utils/error';
+import { createUILogger } from '../../utils/logger';
+
+const logger = createUILogger('Service:Profile');
 
 export const getProfile = async (id: string) => {
   try {
     const { data, error } = await apiClient.get<IProfile>(`/users/${id}`);
-    console.log('getProfile -> ', { data, error });
+    logger.info('getProfile response', {
+      id,
+      hasData: Boolean(data),
+      hasError: Boolean(error),
+    });
     if (error) {
-      console.error(error);
+      logger.error('getProfile error', error);
       if (error?.status === 404) {
-        console.error(error);
+        logger.warn('getProfile not found', { id });
         return { data: null, error: undefined };
       }
       return { data: undefined, error: toAppError(error) };
     }
-    console.debug('Profil getiriliyor -> ', data);
+    logger.info('getProfile success', { id });
     return { data: data!, error: undefined };
   } catch (error: any) {
-    console.error(error);
+    logger.error('getProfile exception', error);
     return { data: undefined, error: toAppError(error) };
   }
 };
@@ -26,12 +33,13 @@ export const createProfile = async (profile: ICreateProfile) => {
   try {
     const { data, error } = await apiClient.post<IProfile>('/users', profile);
     if (error) {
-      console.error(error);
+      logger.error('createProfile error', error);
       return { data: undefined, error: toAppError(error) };
     }
+    logger.info('createProfile success', { id: data?.id });
     return { data: data!, error: undefined };
   } catch (error) {
-    console.error(error);
+    logger.error('createProfile exception', error);
     return { data: undefined, error: toAppError(error) };
   }
 };
@@ -42,9 +50,15 @@ export const getWallet = async (id: string) => {
     if (error) {
       throw error;
     }
+    logger.info('getWallet success', {
+      id,
+      usdBalance: data?.usdBalance ?? null,
+      pcsBalance: data?.pcsBalance ?? null,
+      hasSolanaWallet: Boolean(data?.solanaPublicKey),
+    });
     return data;
   } catch (error) {
-    console.error(error);
+    logger.error('getWallet error', error);
     throw toAppError(error);
   }
 };

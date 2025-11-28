@@ -40,7 +40,6 @@ const TopUpCard: React.FC<TopUpCardProps> = ({
   backgroundImage,
 }) => {
   const { theme } = useTheme();
-  console.log('TopUpCard Render');
   return (
     <View style={[styles.container, style]}>
       <LinearGradient
