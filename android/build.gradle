@@ -11,6 +11,10 @@ buildscript {
     repositories {
         google()
         mavenCentral()
+        // TODO: Unity streaming assets uncomment this line
+        // flatDir {
+        //     dirs "${project(':unityLibrary').projectDir}/libs"
+        // }
     }
     dependencies {
         classpath("com.android.tools.build:gradle")
@@ -21,3 +25,4 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
