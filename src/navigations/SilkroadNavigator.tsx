@@ -16,6 +16,8 @@ import {
 } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import SignalScreen from '../screens/SignalScreen';
+import LeaderboardScreen from '../screens/LeaderboardScreen';
+import ProfileNavigator from './ProfileNavigator';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
 
@@ -26,6 +28,7 @@ const SilkroadNavigator = () => {
   return (
     <Tab.Navigator
       initialRouteName="Silkroad"
+      backBehavior="history"
       screenOptions={{
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
@@ -90,6 +93,23 @@ const SilkroadNavigator = () => {
             headerTitle: title,
             headerShown: false,
           };
+        }}
+      />
+      <Tab.Screen
+        name="Leaderboard"
+        component={LeaderboardScreen}
+        options={{
+          tabBarButton: () => null,
+          tabBarItemStyle: { display: 'none' },
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileNavigator}
+        options={{
+          tabBarButton: () => null,
+          tabBarItemStyle: { display: 'none' },
+          headerShown: false,
         }}
       />
     </Tab.Navigator>

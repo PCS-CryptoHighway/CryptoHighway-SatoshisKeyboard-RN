@@ -12,6 +12,7 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { formatNumberShort } from '../../../utils/price';
 
 const MAX_INTEGER_DIGITS = 9;
 const MAX_DECIMAL_DIGITS = 6;
@@ -62,6 +63,12 @@ const sanitizeIntegerValue = (
   const normalized = raw.replace(/\s+/g, '').replace(/[^0-9]/g, '');
   if (!normalized) return '';
   return normalized.slice(0, integerLimit);
+};
+const formatIntegerShort = (value: string) => {
+  if (!value) return '';
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return value;
+  return formatNumberShort(numeric);
 };
 
 const formatWithSeparators = (
@@ -139,8 +146,8 @@ const OrderInput = ({
       return (val: string) =>
         formatWithSeparators(val, maxIntegerDigits, maxDecimalDigits);
     }
-    return (val: string) => val;
-  }, [formatValue, variant, maxIntegerDigits, maxDecimalDigits]);
+    return formatIntegerShort;
+  }, [formatValue, maxDecimalDigits, maxIntegerDigits, variant]);
 
   const sanitizeFn = useMemo(() => {
     if (variant === 'price') {

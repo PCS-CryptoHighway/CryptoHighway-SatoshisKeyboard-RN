@@ -1,4 +1,10 @@
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import {
+  StyleProp,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import React, { useMemo } from 'react';
 import LeftCard from './LeftCard';
@@ -9,6 +15,8 @@ import CurrencyCard from './CurrencyCard';
 import { useWallet } from '../../hook/profile/profile.hook';
 import { formatNumberShort } from '../../utils/price';
 import { usePresence } from '../../hook/usePresence';
+import { SilkroadTabParamList } from '../../navigations/types';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
@@ -18,6 +26,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
   const { theme } = useTheme();
 
   const onlineCount = usePresence();
+
+  const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
   const { data: wallet, isLoading, isError } = useWallet();
 
@@ -47,6 +57,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
             />
           }
           number="+097"
+          onPress={() => navigation.navigate('Signal')}
         />
         <LeftCard
           icon={
@@ -57,6 +68,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
             />
           }
           number={onlineCount !== null ? onlineCount.toString() : '-'}
+          onPress={() => navigation.navigate('Leaderboard')}
         />
       </View>
       <View style={{ flexDirection: 'row' }}>

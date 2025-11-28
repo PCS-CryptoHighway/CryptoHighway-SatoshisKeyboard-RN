@@ -90,10 +90,7 @@ const ActionPanel = () => {
       />
       <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
-        <OrderCard
-          livePrice={livePrice}
-          livePriceDisplay={priceDisplay}
-        />
+        <OrderCard livePrice={livePrice} livePriceDisplay={priceDisplay} />
         <MarginCard />
       </View>
       <Spacer height={verticalScale(8)} />

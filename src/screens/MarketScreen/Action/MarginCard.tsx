@@ -78,7 +78,6 @@ const MarginCard = () => {
         variant="integer"
         maxIntegerDigits={12}
         formatValue={value => (value ? formatNumberShort(value) : '')}
-        disableAutoFormat={true}
       />
       <View style={styles.sliderWrapper}>
         <SliderControl

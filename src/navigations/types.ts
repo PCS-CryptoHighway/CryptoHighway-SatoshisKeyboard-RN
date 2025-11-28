@@ -1,3 +1,5 @@
+import { NETLIFY } from './../../node_modules/ci-info/index.d';
+import { InventoryBody } from './../components/Sheet/InventoryBody';
 import { NavigatorScreenParams } from '@react-navigation/native';
 
 export type RootStackParamList = {
@@ -20,11 +22,18 @@ export type SilkroadTabParamList = {
   Silkroad: undefined;
   Signal: undefined;
   Leaderboard: undefined;
-  Profile: NavigatorScreenParams<ProfileParamList>;
+  Profile: NavigatorScreenParams<ProfileStackParamList>;
 };
 
-export type ProfileParamList = {
+export type ProfileStackParamList = {
   Profile: undefined;
+  AccountInfo: undefined;
+  Wallet: undefined;
+  Settings: undefined;
+  SalesHistory: undefined;
+  Inventory: undefined;
+  Friends: undefined;
+  Notifications: undefined;
 };
 
 export type GameStackParamList = {

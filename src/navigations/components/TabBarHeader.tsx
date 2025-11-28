@@ -36,6 +36,10 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
       ? options.headerTitle
       : (options.title as string) ?? route.name;
 
+  const handleProfilePress = () => {
+    navigation.navigate('Profile');
+  };
+
   return (
     <View
       style={[
@@ -59,13 +63,7 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
         {title}
       </Text>
 
-      <TouchableOpacity
-        onPress={async () => {
-          await signOut(getAuth());
-          setAuthenticated(false);
-        }}
-        style={styles.avatarBtn}
-      >
+      <TouchableOpacity style={styles.avatarBtn} onPress={handleProfilePress}>
         <Image source={{ uri: DEFAULT_AVATAR }} style={[styles.avatar]} />
       </TouchableOpacity>
     </View>

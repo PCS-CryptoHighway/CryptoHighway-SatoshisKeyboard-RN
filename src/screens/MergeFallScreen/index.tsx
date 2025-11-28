@@ -1,33 +1,12 @@
-import { View } from 'react-native';
-import styles from './styles';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import SubHeader from '../../components/SubHeader';
-import FilterPickers from './FilterPickers';
-import LeaderboardTable from './LeaderboardTable';
+import { View, Text } from 'react-native';
+import React from 'react';
 
-const MergeFallScreen = () => {
-  const { theme } = useTheme();
-
-  const handleRangeChange = (range: string) => {
-    console.log('Range changed:', range);
-  };
-
-  const handleGameChange = (game: string) => {
-    console.log('Game changed:', game);
-  };
-
+const index = () => {
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
-      <SubHeader />
-      <FilterPickers
-        onRangeChange={handleRangeChange}
-        onGameChange={handleGameChange}
-      />
-      <LeaderboardTable />
+    <View>
+      <Text>index</Text>
     </View>
   );
 };
 
-export default MergeFallScreen;
+export default index;

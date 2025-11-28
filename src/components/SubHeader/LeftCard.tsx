@@ -3,21 +3,25 @@ import { horizontalScale, moderateScale } from '../../utils/metrics';
 import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
-
+import { TouchableOpacity } from 'react-native';
 type LeftCardProps = {
   icon: React.ReactNode;
   number: string;
+  onPress?: () => void;
 };
 
-const LeftCard: React.FC<LeftCardProps> = ({ icon, number }) => {
+const LeftCard: React.FC<LeftCardProps> = ({ icon, number, onPress }) => {
   const { theme } = useTheme();
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.surface }]}>
+    <TouchableOpacity
+      style={[styles.container, { backgroundColor: theme.colors.surface }]}
+      onPress={onPress}
+    >
       {icon}
       <Text style={(styles.text, { color: theme.colors.onSurface })}>
         {number}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 };
 

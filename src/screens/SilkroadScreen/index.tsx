@@ -8,7 +8,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import BuyPopUp from './Pop-up';
 import { usePopupStore } from '../../store/popupStore';
 import AddItemButton from '../../components/AddItemButton';
-import { verticalScale } from '../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { SheetAPI } from '../../store/sheetStore';
 import { InventoryBody } from '../../components/Sheet/InventoryBody';
 import { createUILogger } from '../../utils/logger';
@@ -42,7 +42,7 @@ const SilkroadScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader />
+      <SubHeader style={{ paddingHorizontal: horizontalScale(16) }} />
       <Caravan />
       <Merchant
         isSearchActive={isMerchantSearchActive}
