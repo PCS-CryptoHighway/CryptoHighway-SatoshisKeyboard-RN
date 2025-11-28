@@ -40,11 +40,12 @@ export default function MainNavigator() {
         component={CryptoHighwayNavigator}
         options={{ animation: 'ios_from_right' }}
       />
-      <MainStack.Screen
+      {/* TODO: LinkSolanaWalletScreen İleriki update'de kullanılacak */}
+      {/* <MainStack.Screen
         name="LinkSolanaWallet"
         component={LinkSolanaWalletScreen}
         options={{ presentation: 'modal', headerShown: false }} // isteğe bağlı
-      />
+      /> */}
       <MainStack.Screen
         name="MineRift"
         component={MineRift}
