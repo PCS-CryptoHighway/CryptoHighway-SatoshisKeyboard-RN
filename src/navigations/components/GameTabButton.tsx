@@ -60,7 +60,10 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         name: 'MergeFall',
         icon: IMAGES.minerift,
         onPress: () => {
-          navigation.navigate('MineRift');
+          navigation.navigate('SilkroadTab', {
+            screen: 'Game',
+            params: { screen: 'MergeFall' },
+          });
         },
       },
     ],

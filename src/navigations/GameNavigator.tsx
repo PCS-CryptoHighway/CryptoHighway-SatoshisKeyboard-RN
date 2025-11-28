@@ -5,6 +5,9 @@ import {
 import TabBarHeader from './components/TabBarHeader';
 import { GameStackParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
+import PVPArenaScreen from '../screens/PVPArenaScreen';
+import MineRiftScreen from '../screens/MineRiftScreen';
+import MergeFallScreen from '../screens/MergeFallScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 
@@ -15,13 +18,13 @@ const renderHeader = (props: NativeStackHeaderProps) => (
 const GameNavigator = () => {
   return (
     <Stack.Navigator
-      initialRouteName="Market"
       screenOptions={{
         headerShown: true,
         header: renderHeader,
       }}
     >
       <Stack.Screen name="Market" component={MarketScreen} />
+      <Stack.Screen name="MergeFall" component={MergeFallScreen} />
     </Stack.Navigator>
   );
 };

@@ -28,7 +28,6 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
   };
 
   const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
-  const pcsText = isLoading ? '...' : formatBalance(wallet?.pcsBalance);
 
   return (
     <View style={[styles.container, style]}>
@@ -68,13 +67,6 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
           }}
           currency="USD"
           number={usdText}
-        />
-        <CurrencyCard
-          style={{
-            ...styles.border,
-          }}
-          currency="PCS"
-          number={pcsText}
         />
       </View>
     </View>

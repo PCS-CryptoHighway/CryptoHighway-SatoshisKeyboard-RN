@@ -8,6 +8,7 @@ import LinkSolanaWalletScreen from '../screens/LinkSolanaWalletScreen';
 import MineRift from '../screens/MineRiftScreen';
 import MarketScreen from '../screens/MarketScreen';
 import { createUILogger } from '../utils/logger';
+import MergeFallScreen from '../screens/MergeFallScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
