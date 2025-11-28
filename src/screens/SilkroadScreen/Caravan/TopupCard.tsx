@@ -18,26 +18,28 @@ import GradientText from '../../../components/GradientText';
 import { COLORS } from '../../../theme/colors';
 import { t } from 'i18next';
 import LinearGradient from 'react-native-linear-gradient';
-import { formatNumberShort, getCurrencySymbol } from '../../../utils/price';
+import { formatNumberShort } from '../../../utils/price';
 
 type TopUpCardProps = {
   backgroundImage: React.ReactNode;
   id: string;
-  fiatAmount: string;
-  fiatCurrency: string;
   toCurrency: string;
   toAmount: string;
   style?: StyleProp<ViewStyle>;
+  priceLabel: string;
+  onBuy: () => void;
+  disabled?: boolean;
 };
 
 const TopUpCard: React.FC<TopUpCardProps> = ({
   id,
-  fiatAmount,
-  fiatCurrency,
   toCurrency,
   toAmount,
   style,
   backgroundImage,
+  priceLabel,
+  onBuy,
+  disabled = false,
 }) => {
   const { theme } = useTheme();
   return (
@@ -64,14 +66,16 @@ const TopUpCard: React.FC<TopUpCardProps> = ({
         </Text>
       </View>
       <Text style={[styles.text, { color: theme.colors.onBackground }]}>
-        {getCurrencySymbol(fiatCurrency) + fiatAmount}
+        {priceLabel}
       </Text>
       <TouchableOpacity
         style={{
           backgroundColor: theme.colors.surface,
           borderRadius: moderateScale(4),
+          opacity: disabled ? 0.6 : 1,
         }}
-        onPress={() => {}}
+        onPress={onBuy}
+        disabled={disabled}
       >
         <GradientText
           colors={[COLORS.primaryDark, COLORS.primary]}

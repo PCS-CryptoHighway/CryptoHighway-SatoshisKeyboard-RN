@@ -171,7 +171,7 @@ const TradeCard: React.FC<TradeCardProps> = ({
           />
         )}
 
-        {!isTrade && (
+        {isPosition && (
           <InfoRow
             label="Liq. Price"
             value={

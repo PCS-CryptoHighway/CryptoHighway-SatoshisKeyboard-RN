@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
@@ -7,45 +7,78 @@ import Down from '../../assets/icons/down.svg';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import { moderateScale } from '../../utils/metrics';
 import styles from './styles';
-
-type RangeOption = 'Daily' | 'Weekly' | 'Monthly';
-type GameOption = 'Market' | 'MineRift' | 'MergeFall' | 'FightArena';
+import { useTranslation } from 'react-i18next';
+import {
+  LeaderboardPeriod,
+  LeaderboardTitle,
+} from '../../services/leaderboard/leaderboard.types';
 
 interface FilterPickersProps {
-  onRangeChange?: (range: RangeOption) => void;
-  onGameChange?: (game: GameOption) => void;
+  selectedRange: LeaderboardPeriod;
+  selectedGame: LeaderboardTitle;
+  rangeOptions: LeaderboardPeriod[];
+  onRangeChange: (range: LeaderboardPeriod) => void;
+  onGameChange: (game: LeaderboardTitle) => void;
 }
 
-const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
+const GAME_OPTIONS: LeaderboardTitle[] = [
+  'market',
+  'mergefall',
+  'wallet',
+  'fightarena',
+  'minerift',
+];
+
+const periodLabelKey = (period: LeaderboardPeriod) => {
+  switch (period) {
+    case 'DAILY':
+      return 'leaderboard.range.daily';
+    case 'WEEKLY':
+      return 'leaderboard.range.weekly';
+    case 'MOUNTHLY':
+      return 'leaderboard.range.monthly';
+    case 'ALL_TIME':
+    default:
+      return 'leaderboard.range.allTime';
+  }
+};
+
+const gameLabelKey = (title: LeaderboardTitle) => `leaderboard.game.${title}`;
+
+const FilterPickers = ({
+  selectedRange,
+  selectedGame,
+  rangeOptions,
+  onRangeChange,
+  onGameChange,
+}: FilterPickersProps) => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const [isRangeDropdownOpen, setIsRangeDropdownOpen] = useState(false);
   const [isGameDropdownOpen, setIsGameDropdownOpen] = useState(false);
-  const [selectedRange, setSelectedRange] = useState<RangeOption>('Daily');
-  const [selectedGame, setSelectedGame] = useState<GameOption>('Market');
 
-  const rangeOptions: RangeOption[] = ['Daily', 'Weekly', 'Monthly'];
-  const gameOptions: GameOption[] = [
-    'Market',
-    'MineRift',
-    'MergeFall',
-    'FightArena',
-  ];
+  const normalizedRangeOptions = useMemo<LeaderboardPeriod[]>(() => {
+    const unique = Array.from(new Set(rangeOptions)) as LeaderboardPeriod[];
+    if (selectedGame === 'wallet') {
+      return ['ALL_TIME'];
+    }
+    return unique.length
+      ? unique
+      : (['DAILY', 'WEEKLY', 'MOUNTHLY'] as LeaderboardPeriod[]);
+  }, [rangeOptions, selectedGame]);
 
-  const handleSelectRange = (option: RangeOption) => {
-    setSelectedRange(option);
+  const handleSelectRange = (option: LeaderboardPeriod) => {
     setIsRangeDropdownOpen(false);
-    onRangeChange?.(option);
+    onRangeChange(option);
   };
 
-  const handleSelectGame = (option: GameOption) => {
-    setSelectedGame(option);
+  const handleSelectGame = (option: LeaderboardTitle) => {
     setIsGameDropdownOpen(false);
-    onGameChange?.(option);
+    onGameChange(option);
   };
 
   return (
     <View style={styles.pickerContainer}>
-      {/* Range Picker */}
       <View style={styles.pickerContent}>
         <TouchableOpacity
           style={[
@@ -56,13 +89,18 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
               borderBottomRightRadius: 0,
             },
           ]}
-          onPress={() => setIsRangeDropdownOpen(!isRangeDropdownOpen)}
+          onPress={() =>
+            normalizedRangeOptions.length > 1
+              ? setIsRangeDropdownOpen(!isRangeDropdownOpen)
+              : undefined
+          }
+          disabled={normalizedRangeOptions.length <= 1}
         >
           <CalendarBlank />
           <Text
             style={[styles.pickerText, { color: theme.colors.onBackground }]}
           >
-            {selectedRange}
+            {t(periodLabelKey(selectedRange))}
           </Text>
           <Down color={theme.colors.text.muted2} />
         </TouchableOpacity>
@@ -74,7 +112,7 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
               { backgroundColor: theme.colors.surfaceVariant2 },
             ]}
           >
-            {rangeOptions.map((option, index) => (
+            {normalizedRangeOptions.map((option, index) => (
               <View key={option}>
                 <TouchableOpacity
                   style={styles.optionItem}
@@ -86,10 +124,10 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
                       { color: theme.colors.onBackground },
                     ]}
                   >
-                    {option}
+                    {t(periodLabelKey(option))}
                   </Text>
                 </TouchableOpacity>
-                {index < rangeOptions.length - 1 && (
+                {index < normalizedRangeOptions.length - 1 && (
                   <View
                     style={[
                       styles.optionDivider,
@@ -103,7 +141,6 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
         )}
       </View>
 
-      {/* Game Picker */}
       <View style={styles.pickerContent}>
         <TouchableOpacity
           style={[
@@ -120,7 +157,7 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
           <Text
             style={[styles.pickerText, { color: theme.colors.onBackground }]}
           >
-            {selectedGame}
+            {t(gameLabelKey(selectedGame))}
           </Text>
           <Down color={theme.colors.text.muted2} />
         </TouchableOpacity>
@@ -132,7 +169,7 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
               { backgroundColor: theme.colors.surfaceVariant2 },
             ]}
           >
-            {gameOptions.map((option, index) => (
+            {GAME_OPTIONS.map((option, index) => (
               <View key={option}>
                 <TouchableOpacity
                   style={styles.optionItem}
@@ -144,10 +181,10 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
                       { color: theme.colors.onBackground },
                     ]}
                   >
-                    {option}
+                    {t(gameLabelKey(option))}
                   </Text>
                 </TouchableOpacity>
-                {index < gameOptions.length - 1 && (
+                {index < GAME_OPTIONS.length - 1 && (
                   <View
                     style={[
                       styles.optionDivider,
@@ -161,7 +198,6 @@ const FilterPickers = ({ onRangeChange, onGameChange }: FilterPickersProps) => {
         )}
       </View>
 
-      {/* Silkroad Icon */}
       <View
         style={[
           styles.flowIconContainer,

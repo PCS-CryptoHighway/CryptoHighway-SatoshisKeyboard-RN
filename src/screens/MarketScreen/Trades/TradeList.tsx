@@ -64,7 +64,9 @@ const mapPositionToCard = (
     currentPrice: livePrice,
     pnlUsd: formatUsd(item.pnlUsd),
     pnlPercent,
-    liqPrice: item.liqPrice ? formatUsd(item.liqPrice) : livePrice,
+    liqPrice: item.liquidationPrice
+      ? formatUsd(item.liquidationPrice)
+      : livePrice,
     onPressClose: () => onClose(item.id),
   };
 };
@@ -85,7 +87,9 @@ const mapOrderToCard = (
   currentPrice: livePrice,
   pnlUsd: undefined,
   pnlPercent: undefined,
-  liqPrice: item.liqPrice ? formatUsd(item.liqPrice) : livePrice,
+  liqPrice: item.liquidationPrice
+    ? formatUsd(item.liquidationPrice)
+    : livePrice,
   onPressClose: () => onClose(item.id),
 });
 

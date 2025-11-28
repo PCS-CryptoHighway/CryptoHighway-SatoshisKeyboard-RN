@@ -1,19 +1,43 @@
+import { useState, useMemo } from 'react';
 import { View } from 'react-native';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import SubHeader from '../../components/SubHeader';
 import FilterPickers from './FilterPickers';
 import LeaderboardTable from './LeaderboardTable';
+import {
+  LeaderboardPeriod,
+  LeaderboardTitle,
+} from '../../services/leaderboard/leaderboard.types';
 
-const MergeFallScreen = () => {
+const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
+const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
+
+const LeaderboardScreen = () => {
   const { theme } = useTheme();
+  const [selectedTitle, setSelectedTitle] =
+    useState<LeaderboardTitle>(DEFAULT_TITLE);
+  const [selectedPeriod, setSelectedPeriod] =
+    useState<LeaderboardPeriod>(DEFAULT_PERIOD);
 
-  const handleRangeChange = (range: string) => {
-    console.log('Range changed:', range);
+  const allowedPeriods = useMemo<LeaderboardPeriod[]>(() => {
+    if (selectedTitle === 'wallet') {
+      return ['ALL_TIME'];
+    }
+    return ['DAILY', 'WEEKLY', 'MOUNTHLY'];
+  }, [selectedTitle]);
+
+  const handleGameChange = (nextTitle: LeaderboardTitle) => {
+    setSelectedTitle(nextTitle);
+    if (nextTitle === 'wallet') {
+      setSelectedPeriod('ALL_TIME');
+    } else if (selectedPeriod === 'ALL_TIME') {
+      setSelectedPeriod('DAILY');
+    }
   };
 
-  const handleGameChange = (game: string) => {
-    console.log('Game changed:', game);
+  const handleRangeChange = (nextPeriod: LeaderboardPeriod) => {
+    setSelectedPeriod(nextPeriod);
   };
 
   return (
@@ -22,12 +46,15 @@ const MergeFallScreen = () => {
     >
       <SubHeader />
       <FilterPickers
+        selectedRange={selectedPeriod}
+        selectedGame={selectedTitle}
+        rangeOptions={allowedPeriods}
         onRangeChange={handleRangeChange}
         onGameChange={handleGameChange}
       />
-      <LeaderboardTable />
+      <LeaderboardTable title={selectedTitle} period={selectedPeriod} />
     </View>
   );
 };
 
-export default MergeFallScreen;
+export default LeaderboardScreen;
