@@ -1,3 +1,18 @@
+/**
+ * Gereksiz sıfırları temizle (sonundaki sıfırları ve gereksiz noktayı)
+ * Örnek: "43250.50000000" -> "43250.5", "43250.00" -> "43250"
+ */
+export function removeTrailingZeros(value: string): string {
+  if (!value || !value.includes('.')) return value;
+  // Sonundaki sıfırları temizle
+  let cleaned = value.replace(/\.?0+$/, '');
+  // Eğer sadece nokta kaldıysa, onu da temizle
+  if (cleaned.endsWith('.')) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  return cleaned;
+}
+
 export function formatNumberShort(value: string | number): string {
   let num = typeof value === 'string' ? Number(value) : value;
 

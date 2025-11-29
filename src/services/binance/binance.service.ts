@@ -134,6 +134,7 @@ export type BinanceMiniTicker = {
   high: number;
   low: number;
   close: number;
+  closeString: string; // Orijinal string formatı (precision korunur)
   volume: number;
   quoteVolume: number;
   changePercent: number;
@@ -172,6 +173,7 @@ export function subscribeToMiniTicker({
         high: Number(data.h),
         low: Number(data.l),
         close: Number(data.c),
+        closeString: String(data.c || ''), // Orijinal string formatını koru
         volume: Number(data.v),
         quoteVolume: Number(data.q),
         changePercent:

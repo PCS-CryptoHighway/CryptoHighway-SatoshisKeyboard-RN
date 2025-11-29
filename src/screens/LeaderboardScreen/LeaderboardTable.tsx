@@ -23,8 +23,9 @@ import {
   LeaderboardTitle,
 } from '../../services/leaderboard/leaderboard.types';
 import { useLeaderboard } from '../../hook/leaderboard/leaderboard.hook';
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumberShort } from '../../utils/price';
 
 type LeaderboardTableProps = {
   title: LeaderboardTitle;
@@ -44,6 +45,26 @@ const getRankImage = (rank: number) => {
   }
 };
 
+const formatScore = (score: string, title: LeaderboardTitle): string => {
+  const numValue = parseFloat(score);
+  
+  if (isNaN(numValue)) {
+    return score; // Eğer parse edilemezse olduğu gibi döndür
+  }
+
+  if (title === 'market') {
+    // Market için yüzdelik format: %5.20
+    return `%${numValue.toFixed(2)}`;
+  } else if (title === 'wallet') {
+    // Wallet için USD formatı + kısaltma: $100.50 veya $1.2K, $5.3M gibi
+    const formatted = formatNumberShort(numValue);
+    return `$${formatted}`;
+  }
+  
+  // Diğer title'lar için olduğu gibi döndür
+  return score;
+};
+
 const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
@@ -57,12 +78,46 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
     isRefetching,
   } = useLeaderboard(title, period);
 
-  const entries = useMemo<LeaderboardEntry[]>(
-    () => data?.pages.flatMap(page => page.data) ?? [],
-    [data],
-  );
+  console.log('[LeaderboardTable] Hook state:', {
+    title,
+    period,
+    isLoading,
+    isRefetching,
+    isFetchingNextPage,
+    hasNextPage,
+    hasData: !!data,
+    pagesCount: data?.pages?.length ?? 0,
+    rawData: data,
+  });
+
+  const entries = useMemo<LeaderboardEntry[]>(() => {
+    const result = data?.pages.flatMap(page => page.data) ?? [];
+    console.log('[LeaderboardTable] Computed entries:', {
+      pagesCount: data?.pages?.length ?? 0,
+      entriesLength: result.length,
+      entries: result,
+      pagesData: data?.pages?.map((page, idx) => ({
+        pageIndex: idx,
+        dataLength: page.data?.length ?? 0,
+        data: page.data,
+        cursor: page.cursor,
+      })),
+    });
+    return result;
+  }, [data]);
+
+  useEffect(() => {
+    console.log('[LeaderboardTable] Entries changed:', {
+      title,
+      period,
+      entriesLength: entries.length,
+      entries,
+      isLoading,
+    });
+  }, [entries, title, period, isLoading]);
 
   const handleRefresh = useCallback(() => {
+    console.log('[LeaderboardTable] Refreshing...');
     refetch();
   }, [refetch]);
 
@@ -108,11 +163,11 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           </Text>
         </View>
         <Text style={[styles.rankText, { color: theme.colors.onBackground }]}>
-          {item.score}
+          {formatScore(item.score, title)}
         </Text>
       </View>
     ),
-    [entries.length, theme.colors.onBackground, theme.colors.surfaceVariant2],
+    [entries.length, theme.colors.onBackground, theme.colors.surfaceVariant2, title],
   );
 
   return (

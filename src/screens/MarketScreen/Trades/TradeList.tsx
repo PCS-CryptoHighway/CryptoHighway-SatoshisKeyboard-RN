@@ -22,6 +22,7 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { useMarketData } from '../../../hook/useMarketData';
 import { createUILogger } from '../../../utils/logger';
 import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
+import { removeTrailingZeros } from '../../../utils/price';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
@@ -209,10 +210,20 @@ const TradeList: React.FC<TradeListProps> = ({
 
   const renderItem = useCallback(
     ({ item }: { item: MarketItem }) => {
-      const ticker = livePrices[item.symbol];
+      // Symbol'ü normalize et (USDT ekle)
+      const normalizedSymbol = item.symbol
+        ? item.symbol.trim().toUpperCase().endsWith('USDT')
+          ? item.symbol.trim().toUpperCase()
+          : `${item.symbol.trim().toUpperCase()}USDT`
+        : item.symbol;
+      const ticker = livePrices[normalizedSymbol];
+      // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
       const currentPrice =
-        ticker && Number.isFinite(ticker.price)
-          ? formatUsd(ticker.price.toString())
+        ticker &&
+        !ticker.isFallback &&
+        ticker.priceString &&
+        ticker.priceString.trim() !== ''
+          ? formatUsd(removeTrailingZeros(ticker.priceString))
           : undefined;
 
       if (filter === 'positions') {
