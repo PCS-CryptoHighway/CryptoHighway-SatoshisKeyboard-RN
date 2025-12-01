@@ -14,9 +14,16 @@ import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
 import { useLiveTicker } from '../../../hook/useLiveTicker';
 
-const formatPrice = (value: number | null | undefined) => {
-  if (!Number.isFinite(value)) return '$111111';
-  return `$${value!.toFixed(4)}`;
+import { removeTrailingZeros } from '../../../utils/price';
+
+const formatPrice = (
+  priceString: string | undefined,
+  isFallback: boolean,
+) => {
+  if (isFallback || !priceString || priceString.trim() === '') return '-';
+  // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
+  const cleaned = removeTrailingZeros(priceString);
+  return `$${cleaned}`;
 };
 
 const ActionPanel = () => {
@@ -37,7 +44,10 @@ const ActionPanel = () => {
 
   const liveTicker = useLiveTicker(selectedCoin);
   const livePrice = liveTicker.price;
-  const priceDisplay = useMemo(() => formatPrice(livePrice), [livePrice]);
+  const priceDisplay = useMemo(
+    () => formatPrice(liveTicker.priceString, liveTicker.isFallback),
+    [liveTicker.priceString, liveTicker.isFallback],
+  );
 
   useEffect(() => {
     if (orderType === 'MARKET' && price) {
@@ -90,7 +100,12 @@ const ActionPanel = () => {
       />
       <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
-        <OrderCard livePrice={livePrice} livePriceDisplay={priceDisplay} />
+        <OrderCard
+          livePrice={livePrice}
+          livePriceString={liveTicker.priceString}
+          livePriceDisplay={priceDisplay}
+          isFallback={liveTicker.isFallback}
+        />
         <MarginCard />
       </View>
       <Spacer height={verticalScale(8)} />

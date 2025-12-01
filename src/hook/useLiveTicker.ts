@@ -6,6 +6,7 @@ import {
 
 type LiveTickerData = {
   price: number;
+  priceString: string; // Orijinal Binance string formatı
   changePercent: number;
   isFallback: boolean;
 };
@@ -13,6 +14,7 @@ type LiveTickerData = {
 const FALLBACK_PRICE = 111111;
 const FALLBACK_TICKER: LiveTickerData = {
   price: FALLBACK_PRICE,
+  priceString: '',
   changePercent: 0,
   isFallback: true,
 };
@@ -27,8 +29,12 @@ type SymbolEntry = {
 
 const registry = new Map<string, SymbolEntry>();
 
-const normalizeSymbol = (symbol?: string | null) =>
-  symbol?.trim().toUpperCase() ?? null;
+const normalizeSymbol = (symbol?: string | null) => {
+  if (!symbol) return null;
+  const normalized = symbol.trim().toUpperCase();
+  // Binance API için USDT ekle (eğer yoksa)
+  return normalized.endsWith('USDT') ? normalized : `${normalized}USDT`;
+};
 
 const emit = (symbol: string, data: LiveTickerData) => {
   const entry = registry.get(symbol);
@@ -46,6 +52,7 @@ const startStream = (symbol: string) => {
       onMessage: (ticker: BinanceMiniTicker) => {
         emit(symbol, {
           price: ticker.close,
+          priceString: ticker.closeString,
           changePercent: ticker.changePercent,
           isFallback: false,
         });

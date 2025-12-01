@@ -230,5 +230,26 @@
     "bear": "Bear",
     "bull": "Bull",
     "all": "All"
+  },
+  "leaderboard": {
+    "range": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "allTime": "All Time"
+    },
+    "game": {
+      "market": "Market",
+      "mergefall": "MergeFall",
+      "wallet": "Wallet",
+      "fightarena": "FightArena",
+      "minerift": "MineRift"
+    },
+    "table": {
+      "rank": "Rank",
+      "username": "Username",
+      "score": "Score",
+      "empty": "No leaderboard data yet."
+    }
   }
 }

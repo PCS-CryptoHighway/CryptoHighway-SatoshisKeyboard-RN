@@ -158,8 +158,17 @@ const OrderInput = ({
   }, [variant, maxIntegerDigits, maxDecimalDigits]);
 
   const displayValue = useMemo(() => {
-    if (isFocused || disableAutoFormat) return value;
-    return formatter(value);
+    // Value boşsa placeholder gösterilsin diye kesinlikle boş string döndür
+    if (!value || value.trim() === '') {
+      return '';
+    }
+    
+    if (isFocused || disableAutoFormat) {
+      return value;
+    }
+    
+    const formatted = formatter(value);
+    return formatted || '';
   }, [disableAutoFormat, formatter, isFocused, value]);
 
   const handleChange = (text: string) => {

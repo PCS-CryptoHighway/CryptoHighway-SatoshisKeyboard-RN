@@ -19,26 +19,27 @@ import GradientText from '../../../components/GradientText';
 import { COLORS } from '../../../theme/colors';
 import { t } from 'i18next';
 import LinearGradient from 'react-native-linear-gradient';
-import { getCurrencySymbol } from '../../../utils/price';
 
 type ItemCardProps = {
   id: string;
   name: string;
   image: any;
-  fiatAmount: string;
-  fiatCurrency: string;
   endsAt: string;
   style?: StyleProp<ViewStyle>;
+  priceLabel: string;
+  onBuy: () => void;
+  disabled?: boolean;
 };
 
 const ItemCard: React.FC<ItemCardProps> = ({
-  fiatAmount,
-  fiatCurrency,
   style,
   name,
   id,
   image,
   endsAt,
+  priceLabel,
+  onBuy,
+  disabled = false,
 }) => {
   const { theme } = useTheme();
   const [timeLeft, setTimeLeft] = useState<string>('00:00');
@@ -102,14 +103,16 @@ const ItemCard: React.FC<ItemCardProps> = ({
         </Text>
       </View>
       <Text style={[styles.text, { color: theme.colors.onBackground }]}>
-        {getCurrencySymbol(fiatCurrency) + fiatAmount}
+        {priceLabel}
       </Text>
       <TouchableOpacity
         style={{
           backgroundColor: theme.colors.surface,
           borderRadius: moderateScale(4),
+          opacity: disabled ? 0.6 : 1,
         }}
-        onPress={() => {}}
+        onPress={onBuy}
+        disabled={disabled}
       >
         <GradientText
           colors={[COLORS.primaryDark, COLORS.primary]}

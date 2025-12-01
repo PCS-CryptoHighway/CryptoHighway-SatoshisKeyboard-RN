@@ -179,9 +179,19 @@ export const usePurchase = () => {
     }: PurchasePayload) => {
       await purchase({ provider, type, caravanItemId, topupId, receipt });
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
-      queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+      if (variables.type === 'TOPUP') {
+        queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+        queryClient.invalidateQueries({ queryKey: ['top-ups'] });
+      } else if (variables.type === 'ITEM') {
+        if (user?.uid) {
+          queryClient.invalidateQueries({ queryKey: ['user-items', user.uid] });
+        } else {
+          queryClient.invalidateQueries({ queryKey: ['user-items'] });
+        }
+        queryClient.invalidateQueries({ queryKey: ['caravan-items'] });
+      }
     },
   });
 };

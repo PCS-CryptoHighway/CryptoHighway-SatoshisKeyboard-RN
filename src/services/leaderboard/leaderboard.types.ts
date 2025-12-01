@@ -1,0 +1,15 @@
+export type LeaderboardTitle =
+  | 'market'
+  | 'mergefall'
+  | 'wallet'
+  | 'fightarena'
+  | 'minerift';
+
+export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MOUNTHLY' | 'ALL_TIME';
+
+export interface LeaderboardEntry {
+  id: string;
+  username: string;
+  avatarUrl: string | null;
+  score: string;
+}

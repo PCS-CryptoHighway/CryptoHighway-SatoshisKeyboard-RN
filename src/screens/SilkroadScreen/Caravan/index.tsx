@@ -6,6 +6,7 @@ import React, {
   useState,
 } from 'react';
 import {
+  Alert,
   FlatList,
   ListRenderItem,
   StyleSheet,
@@ -21,8 +22,13 @@ import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import TopUpBackgroundImage from './TopUpBackgroundImage';
 import ItemCard from './ItemCard';
 import { IMAGES } from '../../../constants/images';
-import { useCaravanItems } from '../../../hook/silkroad/silkroad.hook';
-import { useTopUps } from '../../../hook/silkroad/silkroad.hook';
+import {
+  useCaravanItems,
+  useTopUps,
+  usePurchase,
+} from '../../../hook/silkroad/silkroad.hook';
+import { getCurrencySymbol } from '../../../utils/price';
+import { useAndroidBilling } from '../../../hook/iap/useAndroidBilling';
 // 🔌 hooks
 
 export type Currency = 'USD' | 'PCS';
@@ -31,6 +37,7 @@ type Filter = Currency | 'Items';
 
 const Caravan = () => {
   const [filter, setFilter] = useState<Filter>('PCS');
+  const purchaseMutation = usePurchase();
 
   const handleFilterChange = useCallback((next: string) => {
     setFilter(next as Filter);
@@ -93,6 +100,101 @@ const Caravan = () => {
     [itemsPages],
   );
 
+  const productIds = useMemo(() => {
+    const ids = new Set<string>();
+    items.forEach(item => {
+      if (item.googleProductId) ids.add(item.googleProductId);
+    });
+    topups.forEach(topup => {
+      if (topup.googleProductId) ids.add(topup.googleProductId);
+    });
+    return Array.from(ids);
+  }, [items, topups]);
+
+  const {
+    isAndroidBillingAvailable,
+    products,
+    requestPurchase,
+    finishPurchase,
+    billingError,
+    resetBillingError,
+  } = useAndroidBilling(productIds);
+
+  useEffect(() => {
+    if (billingError) {
+      Alert.alert('Billing error', billingError.message, [
+        { text: 'OK', onPress: () => resetBillingError() },
+      ]);
+    }
+  }, [billingError, resetBillingError]);
+
+  const resolvePriceLabel = useCallback(
+    (entry: {
+      googleProductId?: string;
+      defaultPrice: string;
+      defaultPriceCurrency: string;
+    }) => {
+      if (entry.googleProductId) {
+        const product = products[entry.googleProductId];
+        if (product?.localizedPrice) {
+          return product.localizedPrice;
+        }
+      }
+      return `${getCurrencySymbol(entry.defaultPriceCurrency)}${
+        entry.defaultPrice
+      }`;
+    },
+    [products],
+  );
+
+  const handlePurchase = useCallback(
+    async (
+      entry: (typeof items)[number] | (typeof topups)[number],
+      type: 'ITEM' | 'TOPUP',
+    ) => {
+      if (!entry.googleProductId) {
+        Alert.alert(
+          'Unavailable',
+          'This product is not configured on Google Play yet.',
+        );
+        return;
+      }
+      if (!isAndroidBillingAvailable) {
+        Alert.alert(
+          'Billing not ready',
+          'Please wait a moment and try again. Billing service is not available yet.',
+        );
+        return;
+      }
+      try {
+        const purchase = await requestPurchase(entry.googleProductId);
+        if (!purchase.transactionReceipt) {
+          throw new Error('Google Play did not return a purchase receipt.');
+        }
+
+        await purchaseMutation.mutateAsync({
+          provider: 'GOOGLE',
+          type,
+          caravanItemId: type === 'ITEM' ? entry.id : undefined,
+          topupId: type === 'TOPUP' ? entry.id : undefined,
+          receipt: purchase.transactionReceipt,
+        });
+
+        await finishPurchase(purchase);
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'An unknown error occurred.';
+        Alert.alert('Purchase failed', message);
+      }
+    },
+    [
+      finishPurchase,
+      isAndroidBillingAvailable,
+      purchaseMutation,
+      requestPurchase,
+    ],
+  );
+
   // aktif listedeki veri + loading flags + nextpage fetch
   const { listData, isLoading, isFetchingNext, fetchNext, hasNext } =
     useMemo(() => {
@@ -152,20 +254,21 @@ const Caravan = () => {
       <ItemCard
         id={item.id}
         name={item.name}
-        //Fixme: item.imageUrl is not working
         image={IMAGES.default_item_image}
-        fiatAmount={item.defaultPrice}
-        fiatCurrency={item.defaultPriceCurrency}
         endsAt={item.endsAt}
+        priceLabel={resolvePriceLabel(item)}
+        onBuy={() => handlePurchase(item, 'ITEM')}
+        disabled={purchaseMutation.isPending}
       />
     ) : (
       <TopupCard
         id={item.id}
         backgroundImage={<TopUpBackgroundImage type={filter as Currency} />}
-        fiatAmount={item.defaultPrice}
-        fiatCurrency={item.defaultPriceCurrency}
         toCurrency={item.currency}
         toAmount={item.amount}
+        priceLabel={resolvePriceLabel(item)}
+        onBuy={() => handlePurchase(item, 'TOPUP')}
+        disabled={purchaseMutation.isPending}
       />
     );
 

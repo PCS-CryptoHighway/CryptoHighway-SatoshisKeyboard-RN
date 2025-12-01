@@ -10,30 +10,52 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../../components/Spacer';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import React, { useMemo } from 'react';
+import { removeTrailingZeros } from '../../../utils/price';
 
 type OrderCardProps = {
   livePrice: number | null;
+  livePriceString?: string; // Orijinal Binance string formatı
   livePriceDisplay: string;
+  isFallback: boolean;
 };
 
-const OrderCard = ({ livePrice, livePriceDisplay }: OrderCardProps) => {
+const OrderCard = ({
+  livePrice,
+  livePriceString,
+  livePriceDisplay,
+  isFallback,
+}: OrderCardProps) => {
   const value = useOpenOrderStore(state => state.price);
   const orderType = useOpenOrderStore(state => state.type);
   const setPrice = useOpenOrderStore(state => state.setPrice);
   const setOrderType = useOpenOrderStore(state => state.setType);
 
   const placeholderValue = useMemo(() => {
-    if (!Number.isFinite(livePrice)) return undefined;
-    const formatted = formatOrderInputNumber(Number(livePrice), {
-      decimals: 2,
-    });
-    return formatted || undefined;
-  }, [livePrice]);
+    // Öncelikle livePriceString'i kontrol et (Binance'den gelen orijinal format)
+    if (livePriceString && livePriceString.trim() !== '' && !isFallback) {
+      // Gereksiz sıfırları temizle
+      return removeTrailingZeros(livePriceString);
+    }
+
+    // Eğer livePriceString yoksa ama livePrice geçerliyse, onu kullan
+    if (!isFallback && Number.isFinite(livePrice) && livePrice !== null) {
+      const fallbackValue = String(livePrice);
+      // Gereksiz sıfırları temizle
+      return removeTrailingZeros(fallbackValue);
+    }
+
+    return undefined;
+  }, [livePrice, livePriceString, isFallback]);
+
+  // Placeholder'ın gösterilmesi için value kesinlikle boş string olmalı
+  const inputValue = orderType === 'MARKET' 
+    ? '' 
+    : (value && value.trim() !== '' ? value : '');
 
   return (
     <View>
       <OrderInput
-        value={orderType === 'MARKET' ? '' : value}
+        value={inputValue}
         onChange={setPrice}
         enabled={orderType === 'LIMIT'}
         left={true}
