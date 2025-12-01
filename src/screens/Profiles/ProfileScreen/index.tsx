@@ -63,205 +63,203 @@ const ProfileScreen = () => {
   const isLoading = false;
 
   return (
-    <ScrollView
-      style={[
-        styles.container,
-        {
-          backgroundColor: theme.colors.background,
-        },
-      ]}
-      showsVerticalScrollIndicator={false}
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
-
-      {/* Wallet */}
-      <ProfileItem
-        icon={<Wallet color={theme.colors.text.muted2} />}
-        text={walletBalance}
-        onPress={() => navigation.navigate('Wallet')}
+      <ScrollView
+        style={[styles.container]}
+        showsVerticalScrollIndicator={false}
       >
-        <View style={{ paddingHorizontal: horizontalScale(10) }}>
-          <Text
-            style={{ color: theme.colors.text.muted2, textAlign: 'center' }}
-          >
-            Your wallet information will be displayed here.
-          </Text>
-        </View>
-      </ProfileItem>
+        {/* Wallet */}
+        <ProfileItem
+          icon={<Wallet color={theme.colors.text.muted2} />}
+          text={walletBalance}
+          onPress={() => navigation.navigate('Wallet')}
+        >
+          <View style={{ paddingHorizontal: horizontalScale(10) }}>
+            <Text
+              style={{ color: theme.colors.text.muted2, textAlign: 'center' }}
+            >
+              Your wallet information will be displayed here.
+            </Text>
+          </View>
+        </ProfileItem>
 
-      {/* Sales History / Trade */}
-      <ProfileItem
-        icon={<CalendarBlank color={theme.colors.text.muted2} />}
-        text="Sales History"
-        onPress={() => navigation.navigate('SalesHistory')}
-      >
-        {isLoading ? (
-          <ActivityIndicator color={theme.colors.primary} />
-        ) : userTrades.length === 0 ? (
-          <Text
-            style={{
-              color: theme.colors.text.muted2,
-              textAlign: 'center',
-              paddingVertical: 12,
-            }}
-          >
-            No Sales Yet!
-          </Text>
-        ) : (
-          <View>
-            {userTrades.slice(0, 3).map(item => (
-              <TradeItem
-                key={item.id}
-                tradeText={item.name}
-                quantity={item.quantity}
-                price={item.price}
-                imageName={item.image}
-                onClose={() => console.log('Close trade', item.id)}
+        {/* Sales History / Trade */}
+        <ProfileItem
+          icon={<CalendarBlank color={theme.colors.text.muted2} />}
+          text="Sales History"
+          onPress={() => navigation.navigate('SalesHistory')}
+        >
+          {isLoading ? (
+            <ActivityIndicator color={theme.colors.primary} />
+          ) : userTrades.length === 0 ? (
+            <Text
+              style={{
+                color: theme.colors.text.muted2,
+                textAlign: 'center',
+                paddingVertical: 12,
+              }}
+            >
+              No Sales Yet!
+            </Text>
+          ) : (
+            <View>
+              {userTrades.slice(0, 3).map(item => (
+                <TradeItem
+                  key={item.id}
+                  tradeText={item.name}
+                  quantity={item.quantity}
+                  price={item.price}
+                  imageName={item.image}
+                  onClose={() => console.log('Close trade', item.id)}
+                />
+              ))}
+              <UnderlineButton
+                text="See all"
+                onPress={() => console.log('Navigate to trades')}
               />
-            ))}
-            <UnderlineButton
-              text="See all"
-              onPress={() => console.log('Navigate to trades')}
-            />
-          </View>
-        )}
-      </ProfileItem>
+            </View>
+          )}
+        </ProfileItem>
 
-      {/* Inventory */}
-      <ProfileItem
-        icon={<Storefront color={theme.colors.text.muted2} />}
-        text="Inventory"
-        onPress={() => navigation.navigate('Inventory')}
-      >
-        {isLoading ? (
-          <ActivityIndicator color={theme.colors.primary} />
-        ) : userItems.length === 0 ? (
-          <Text
-            style={{
-              color: theme.colors.text.muted2,
-              textAlign: 'center',
-              paddingVertical: 12,
-            }}
-          >
-            No Items Yet!
-          </Text>
-        ) : (
-          <View>
-            {userItems.slice(0, 3).map(item => (
-              <InventoryItem
-                key={item.id}
-                title={item.name}
-                description={item.description}
-                imageName={item.imageUrl}
+        {/* Inventory */}
+        <ProfileItem
+          icon={<Storefront color={theme.colors.text.muted2} />}
+          text="Inventory"
+          onPress={() => navigation.navigate('Inventory')}
+        >
+          {isLoading ? (
+            <ActivityIndicator color={theme.colors.primary} />
+          ) : userItems.length === 0 ? (
+            <Text
+              style={{
+                color: theme.colors.text.muted2,
+                textAlign: 'center',
+                paddingVertical: 12,
+              }}
+            >
+              No Items Yet!
+            </Text>
+          ) : (
+            <View>
+              {userItems.slice(0, 3).map(item => (
+                <InventoryItem
+                  key={item.id}
+                  title={item.name}
+                  description={item.description}
+                  imageName={item.imageUrl}
+                />
+              ))}
+              <UnderlineButton
+                text="See all"
+                onPress={() => navigation.navigate('Inventory')}
               />
-            ))}
-            <UnderlineButton
-              text="See all"
-              onPress={() => navigation.navigate('Inventory')}
-            />
-          </View>
-        )}
-      </ProfileItem>
+            </View>
+          )}
+        </ProfileItem>
 
-      {/* Friends */}
-      <ProfileItem
-        icon={<Users color={theme.colors.text.muted2} />}
-        text="Friends"
-        onPress={() => navigation.navigate('Friends')}
-      >
-        {isLoading ? (
-          <ActivityIndicator color={theme.colors.primary} />
-        ) : friends.length === 0 ? (
-          <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
-            <Text
-              style={{
-                color: theme.colors.text.muted2,
-                textAlign: 'center',
-                fontSize: 12,
-              }}
-            >
-              No friends yet
-            </Text>
-            <Text
-              style={{
-                color: theme.colors.text.muted2,
-                textAlign: 'center',
-                fontSize: 12,
-                marginTop: 4,
-              }}
-            >
-              Add players you meet to get matchmaking bonuses.
-            </Text>
-          </View>
-        ) : (
-          <View>
-            {friends.slice(0, 3).map(item => (
-              <FriendsItem key={item.id} username={item.username} />
-            ))}
-            <UnderlineButton
-              text="See all"
-              onPress={() => navigation.navigate('Friends')}
-            />
-          </View>
-        )}
-      </ProfileItem>
-
-      {/* Notifications */}
-      <ProfileItem
-        icon={<Mail color={theme.colors.text.muted2} />}
-        text="Notifications"
-        onPress={() => navigation.navigate('Notifications')}
-      >
-        {isLoading ? (
-          <ActivityIndicator color={theme.colors.primary} />
-        ) : notifications.length === 0 ? (
-          <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
-            <Text
-              style={{
-                color: theme.colors.text.muted2,
-                textAlign: 'center',
-                fontSize: 12,
-              }}
-            >
-              No notifications yet
-            </Text>
-            <Text
-              style={{
-                color: theme.colors.text.muted2,
-                textAlign: 'center',
-                fontSize: 12,
-                marginTop: 4,
-              }}
-            >
-              You will see notifications here when there are any
-            </Text>
-          </View>
-        ) : (
-          <View>
-            {notifications.slice(0, 3).map(item => (
-              <NotificationsItem
-                key={item.id}
-                icon={
-                  <Users
-                    color={theme.colors.text.muted2}
-                    width={horizontalScale(20)}
-                    height={horizontalScale(20)}
-                  />
-                }
-                notificationName="Social"
-                title={item.title}
-                description={item.body}
+        {/* Friends */}
+        <ProfileItem
+          icon={<Users color={theme.colors.text.muted2} />}
+          text="Friends"
+          onPress={() => navigation.navigate('Friends')}
+        >
+          {isLoading ? (
+            <ActivityIndicator color={theme.colors.primary} />
+          ) : friends.length === 0 ? (
+            <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
+              <Text
+                style={{
+                  color: theme.colors.text.muted2,
+                  textAlign: 'center',
+                  fontSize: 12,
+                }}
+              >
+                No friends yet
+              </Text>
+              <Text
+                style={{
+                  color: theme.colors.text.muted2,
+                  textAlign: 'center',
+                  fontSize: 12,
+                  marginTop: 4,
+                }}
+              >
+                Add players you meet to get matchmaking bonuses.
+              </Text>
+            </View>
+          ) : (
+            <View>
+              {friends.slice(0, 3).map(item => (
+                <FriendsItem key={item.id} username={item.username} />
+              ))}
+              <UnderlineButton
+                text="See all"
+                onPress={() => navigation.navigate('Friends')}
               />
-            ))}
-            <UnderlineButton
-              text="See all"
-              onPress={() => console.log('Navigate to notifications')}
-            />
-          </View>
-        )}
-      </ProfileItem>
-      <Spacer height={verticalScale(25)} />
-    </ScrollView>
+            </View>
+          )}
+        </ProfileItem>
+
+        {/* Notifications */}
+        <ProfileItem
+          icon={<Mail color={theme.colors.text.muted2} />}
+          text="Notifications"
+          onPress={() => navigation.navigate('Notifications')}
+        >
+          {isLoading ? (
+            <ActivityIndicator color={theme.colors.primary} />
+          ) : notifications.length === 0 ? (
+            <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
+              <Text
+                style={{
+                  color: theme.colors.text.muted2,
+                  textAlign: 'center',
+                  fontSize: 12,
+                }}
+              >
+                No notifications yet
+              </Text>
+              <Text
+                style={{
+                  color: theme.colors.text.muted2,
+                  textAlign: 'center',
+                  fontSize: 12,
+                  marginTop: 4,
+                }}
+              >
+                You will see notifications here when there are any
+              </Text>
+            </View>
+          ) : (
+            <View>
+              {notifications.slice(0, 3).map(item => (
+                <NotificationsItem
+                  key={item.id}
+                  icon={
+                    <Users
+                      color={theme.colors.text.muted2}
+                      width={horizontalScale(20)}
+                      height={horizontalScale(20)}
+                    />
+                  }
+                  notificationName="Social"
+                  title={item.title}
+                  description={item.body}
+                />
+              ))}
+              <UnderlineButton
+                text="See all"
+                onPress={() => console.log('Navigate to notifications')}
+              />
+            </View>
+          )}
+        </ProfileItem>
+        <Spacer height={verticalScale(25)} />
+      </ScrollView>
+    </View>
   );
 };
 
