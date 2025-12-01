@@ -95,7 +95,7 @@ const Search: React.FC<SearchProps> = ({
           <SortIcon
             width={moderateScale(24)}
             height={moderateScale(24)}
-            fill={theme.colors.onBackground}
+            color={theme.colors.onBackground}
           />
         </TouchableOpacity>
       )}
