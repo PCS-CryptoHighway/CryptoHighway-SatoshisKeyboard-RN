@@ -31,7 +31,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
         styles.container,
         {
           backgroundColor: theme.colors.surface,
-          borderBottomColor: theme.colors.border,
+          borderBottomColor: theme.colors.surfaceVariant,
         },
       ]}
     >
@@ -142,4 +142,3 @@ const styles = StyleSheet.create({
 });
 
 export default TradeItem;
-
