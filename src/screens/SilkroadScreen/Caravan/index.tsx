@@ -28,11 +28,10 @@ import {
   usePurchase,
 } from '../../../hook/silkroad/silkroad.hook';
 import { getCurrencySymbol } from '../../../utils/price';
-import { useAndroidBilling } from '../../../hook/iap/useAndroidBilling';
-// 🔌 hooks
+
+import { useIAPController } from '../../../hook/iap/useIAPController';
 
 export type Currency = 'USD' | 'PCS';
-
 type Filter = Currency | 'Items';
 
 const Caravan = () => {
@@ -43,12 +42,12 @@ const Caravan = () => {
     setFilter(next as Filter);
   }, []);
 
-  // --- layout metrics ---
+  // --- Layout Metrics ---
   const ITEM_WIDTH = horizontalScale(86);
   const ITEM_GAP = horizontalScale(25);
   const PAGE = 3;
 
-  // list ref & visible indices
+  // List refs
   const listRef = useRef<FlatList<any>>(null);
   const [firstVisibleIndex, setFirstVisibleIndex] = useState<number>(0);
 
@@ -70,7 +69,7 @@ const Caravan = () => {
     minimumViewTime: 50,
   }).current;
 
-  // --- data via hooks ---
+  // --- Data Fetching ---
   const {
     data: itemsPages,
     isLoading: isItemsLoading,
@@ -87,9 +86,9 @@ const Caravan = () => {
     fetchNextPage: fetchNextTopups,
     hasNextPage: hasNextTopups,
     refetch: refetchTopups,
-  } = useTopUps(filter === 'PCS' || filter === 'USD' ? filter : 'PCS'); // param gerekli; Items iken önemli değil
+  } = useTopUps(filter === 'PCS' || filter === 'USD' ? filter : 'PCS');
 
-  // flatten helpers
+  // Flatten Data
   const topups = useMemo(
     () => (topupPages?.pages ?? []).flatMap(p => p.data),
     [topupPages],
@@ -100,102 +99,62 @@ const Caravan = () => {
     [itemsPages],
   );
 
+  // 1. Prepare Data for IAP Controller
   const productIds = useMemo(() => {
     const ids = new Set<string>();
-    items.forEach(item => {
-      if (item.googleProductId) ids.add(item.googleProductId);
-    });
-    topups.forEach(topup => {
-      if (topup.googleProductId) ids.add(topup.googleProductId);
-    });
+    items.forEach(
+      item => item.googleProductId && ids.add(item.googleProductId),
+    );
+    topups.forEach(
+      topup => topup.googleProductId && ids.add(topup.googleProductId),
+    );
     return Array.from(ids);
   }, [items, topups]);
 
-  const {
-    isAndroidBillingAvailable,
-    products,
-    requestPurchase,
-    finishPurchase,
-    billingError,
-    resetBillingError,
-  } = useAndroidBilling(productIds);
+  const allBackendItems = useMemo(() => [...items, ...topups], [items, topups]);
 
-  useEffect(() => {
-    if (billingError) {
-      Alert.alert('Billing error', billingError.message, [
-        { text: 'OK', onPress: () => resetBillingError() },
-      ]);
-    }
-  }, [billingError, resetBillingError]);
+  // 2. Initialize IAP Controller 🔌
+  const { isReady, storeProducts, requestPurchase, isProcessing } =
+    useIAPController({
+      productIds,
+      backendItems: allBackendItems,
+      onBackendPurchase: purchaseMutation.mutateAsync,
+    });
 
+  // 3. Price Resolution Logic
   const resolvePriceLabel = useCallback(
     (entry: {
       googleProductId?: string;
       defaultPrice: string;
       defaultPriceCurrency: string;
     }) => {
-      if (entry.googleProductId) {
-        const product = products[entry.googleProductId];
-        if (product?.localizedPrice) {
-          return product.localizedPrice;
-        }
+      if (entry.googleProductId && storeProducts[entry.googleProductId]) {
+        return storeProducts[entry.googleProductId].displayPrice;
       }
+
       return `${getCurrencySymbol(entry.defaultPriceCurrency)}${
         entry.defaultPrice
       }`;
     },
-    [products],
+    [storeProducts],
   );
 
-  const handlePurchase = useCallback(
-    async (
-      entry: (typeof items)[number] | (typeof topups)[number],
-      type: 'ITEM' | 'TOPUP',
-    ) => {
+  const handleBuyPress = useCallback(
+    (entry: { googleProductId?: string }) => {
       if (!entry.googleProductId) {
-        Alert.alert(
-          'Unavailable',
-          'This product is not configured on Google Play yet.',
-        );
+        Alert.alert('Unavailable', 'Product not configured for Google Play.');
         return;
       }
-      if (!isAndroidBillingAvailable) {
-        Alert.alert(
-          'Billing not ready',
-          'Please wait a moment and try again. Billing service is not available yet.',
-        );
+      if (!isReady) {
+        Alert.alert('Loading', 'Store connection is still initializing...');
         return;
       }
-      try {
-        const purchase = await requestPurchase(entry.googleProductId);
-        if (!purchase.transactionReceipt) {
-          throw new Error('Google Play did not return a purchase receipt.');
-        }
 
-        await purchaseMutation.mutateAsync({
-          provider: 'GOOGLE',
-          type,
-          caravanItemId: type === 'ITEM' ? entry.id : undefined,
-          topupId: type === 'TOPUP' ? entry.id : undefined,
-          receipt: purchase.transactionReceipt,
-        });
-
-        await finishPurchase(purchase);
-      } catch (error) {
-        const message =
-          error instanceof Error ? error.message : 'An unknown error occurred.';
-        Alert.alert('Purchase failed', message);
-      }
+      requestPurchase(entry.googleProductId);
     },
-    [
-      finishPurchase,
-      isAndroidBillingAvailable,
-      purchaseMutation,
-      requestPurchase,
-    ],
+    [isReady, requestPurchase],
   );
 
-  // aktif listedeki veri + loading flags + nextpage fetch
   const { listData, isLoading, isFetchingNext, fetchNext, hasNext } =
     useMemo(() => {
       if (filter === 'Items') {
@@ -228,11 +187,9 @@ const Caravan = () => {
       hasNextTopups,
     ]);
 
-  // filtre değiştiğinde başa sar
   useEffect(() => {
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
     setFirstVisibleIndex(0);
-    // mevcut filtre veri kaynağını tazele
     if (filter === 'Items') refetchItems();
     else refetchTopups();
   }, [filter, refetchItems, refetchTopups]);
@@ -248,7 +205,6 @@ const Caravan = () => {
     [firstVisibleIndex, listData.length],
   );
 
-  // renderers
   const renderItem: ListRenderItem<any> = ({ item }) =>
     filter === 'Items' ? (
       <ItemCard
@@ -257,8 +213,8 @@ const Caravan = () => {
         image={IMAGES.default_item_image}
         endsAt={item.endsAt}
         priceLabel={resolvePriceLabel(item)}
-        onBuy={() => handlePurchase(item, 'ITEM')}
-        disabled={purchaseMutation.isPending}
+        onBuy={() => handleBuyPress(item)}
+        disabled={isProcessing}
       />
     ) : (
       <TopupCard
@@ -267,8 +223,8 @@ const Caravan = () => {
         toCurrency={item.currency}
         toAmount={item.amount}
         priceLabel={resolvePriceLabel(item)}
-        onBuy={() => handlePurchase(item, 'TOPUP')}
-        disabled={purchaseMutation.isPending}
+        onBuy={() => handleBuyPress(item)}
+        disabled={isProcessing}
       />
     );
 
@@ -339,7 +295,6 @@ const Caravan = () => {
           windowSize={5}
           onEndReachedThreshold={0.5}
           onEndReached={onEndReached}
-          // basit bir loading boşluğu göstermek istersen:
           ListEmptyComponent={
             isLoading ? (
               <View style={{ width: ITEM_WIDTH, height: verticalScale(105) }} />

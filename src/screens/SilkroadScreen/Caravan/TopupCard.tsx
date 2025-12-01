@@ -118,5 +118,6 @@ const styles = StyleSheet.create({
   topupText: {
     ...TYPOGRAPHY.bodySmall,
     fontFamily: 'DMSans-Medium',
+    fontSize: moderateScale(12),
   },
 });
