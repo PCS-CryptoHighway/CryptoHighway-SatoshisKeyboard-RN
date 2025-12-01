@@ -16,9 +16,18 @@ import TrendChart from './TrendChart';
 import Cancel from '../../assets/icons/cancel.svg';
 import Info from '../../assets/icons/info.svg';
 import React from 'react';
+import { useCurrentSignal } from '../../hook/signal.hook';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
+  const { data: signal } = useCurrentSignal();
+
+  const marketTrendLabel = signal?.marketTrend ?? 'NO TREND';
+  const currentMarketLabel = signal?.currentMarket ?? 'Current Market';
+  const mediumTermLabel =
+    signal?.mediumTermProbability ?? 'Medium Term Probability';
+  const longTermLabel = signal?.longTermProbability ?? 'Long Term Probability';
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -44,7 +53,7 @@ const SignalScreen = () => {
                 { color: theme.colors.onBackground },
               ]}
             >
-              Current Market
+              {currentMarketLabel}
             </Text>
             <Text
               style={[
@@ -52,7 +61,7 @@ const SignalScreen = () => {
                 { color: theme.colors.error },
               ]}
             >
-              Mean Reverting
+              {signal?.currentMarket ?? '—'}
             </Text>
             <Cancel style={currentMarket.cancel} color={theme.colors.error} />
             <Info
@@ -73,7 +82,7 @@ const SignalScreen = () => {
               { color: theme.colors.onBackground },
             ]}
           >
-            NO TREND
+            {marketTrendLabel}
           </Text>
           <TrendChart />
           <View style={currentMarket.MTPIContainer}>
@@ -91,10 +100,14 @@ const SignalScreen = () => {
                 { color: theme.colors.text.muted2 },
               ]}
             >
-              Positive & +ROC
+              {mediumTermLabel}
             </Text>
           </View>
-          <RingChart rightProgress={0.5} leftProgress={0.0} label="MTPI" />
+          <RingChart
+            rightProgress={signal?.mtpiValue ?? 0}
+            leftProgress={0.0}
+            label="MTPI"
+          />
 
           <View style={currentMarket.LTPIContainer}>
             <Text
@@ -111,10 +124,14 @@ const SignalScreen = () => {
                 { color: theme.colors.text.muted2 },
               ]}
             >
-              Positive & Normal
+              {longTermLabel}
             </Text>
           </View>
-          <RingChart rightProgress={0.0} leftProgress={0.5} label="LTPI" />
+          <RingChart
+            rightProgress={0.0}
+            leftProgress={signal?.ltpiValue ?? 0}
+            label="LTPI"
+          />
         </View>
       </ScrollView>
     </View>

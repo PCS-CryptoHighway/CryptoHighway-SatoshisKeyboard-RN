@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -9,9 +9,31 @@ import {
 import Check from '../../assets/icons/Check.svg';
 import Play from '../../assets/icons/play.svg';
 import { SheetAPI } from '../../store/sheetStore';
+import { useApplySignal, useCurrentSignal } from '../../hook/signal.hook';
+import { ISignalAsset } from '../../services/signal/signal.types';
 
 const TruePositionsCard = () => {
   const { theme } = useTheme();
+  const { data: signal, isLoading } = useCurrentSignal();
+  const applySignalMutation = useApplySignal();
+
+  const { variableAssets, usdtAsset } = useMemo(() => {
+    if (!signal || !signal.assets?.length) {
+      return { variableAssets: [], usdtAsset: undefined };
+    }
+
+    const usdt = signal.assets.find(
+      (a: ISignalAsset) => a.symbol.toUpperCase() === 'USDT',
+    );
+
+    const others = signal.assets
+      .filter((a: ISignalAsset) => a.symbol.toUpperCase() !== 'USDT')
+      .sort((a: ISignalAsset, b: ISignalAsset) => b.percentage - a.percentage);
+
+    return { variableAssets: others, usdtAsset: usdt };
+  }, [signal]);
+
+  const truePositionLabel = signal?.truePositionLabel ?? '—';
 
   const handleApplySignal = () => {
     SheetAPI.open(
@@ -19,10 +41,12 @@ const TruePositionsCard = () => {
       {
         title: 'Apply Signal',
         message:
-          'This action will affect open positions. Do you want to continue?',
+          'This action will rebalance your True Positions according to the latest signal. Do you want to continue?',
         primary: {
           label: 'Apply',
-          onPress: async () => {},
+          onPress: async () => {
+            await applySignalMutation.mutateAsync();
+          },
         },
         secondary: {
           label: 'Cancel',
@@ -46,13 +70,15 @@ const TruePositionsCard = () => {
         </Text>
         <View style={styles.descriptionContainer}>
           <Text style={[styles.description, { color: theme.colors.primary }]}>
-            Bull
+            {isLoading ? 'Loading...' : truePositionLabel}
           </Text>
-          <Check
-            color={theme.colors.primary}
-            width={horizontalScale(16)}
-            height={verticalScale(16)}
-          />
+          {!isLoading && signal ? (
+            <Check
+              color={theme.colors.primary}
+              width={horizontalScale(16)}
+              height={verticalScale(16)}
+            />
+          ) : null}
         </View>
       </View>
 
@@ -62,47 +88,73 @@ const TruePositionsCard = () => {
           { backgroundColor: theme.colors.surface + 'a6' },
         ]}
       >
-        <View
-          style={[
-            styles.detailsTextContainer,
-            { marginTop: verticalScale(12) },
-          ]}
-        >
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
+        {variableAssets.length === 0 ? (
+          <View
+            style={[
+              styles.detailsTextContainer,
+              { marginTop: verticalScale(12) },
+            ]}
           >
-            %22
-          </Text>
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
-          >
-            Spot $BTC
-          </Text>
-        </View>
-        <View style={styles.detailsTextContainer}>
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
-          >
-            %16
-          </Text>
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
-          >
-            Spot $ETH
-          </Text>
-        </View>
-        <View style={styles.detailsTextContainer}>
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
-          >
-            %60
-          </Text>
-          <Text
-            style={[styles.detailsText, { color: theme.colors.onBackground }]}
-          >
-            Cash $
-          </Text>
-        </View>
+            <Text
+              style={[styles.detailsText, { color: theme.colors.onBackground }]}
+            >
+              %{usdtAsset?.percentage ?? 100}
+            </Text>
+            <Text
+              style={[styles.detailsText, { color: theme.colors.onBackground }]}
+            >
+              Cash $
+            </Text>
+          </View>
+        ) : (
+          <>
+            {variableAssets.map((asset: ISignalAsset, index: number) => (
+              <View
+                key={`${asset.symbol}-${index}`}
+                style={[
+                  styles.detailsTextContainer,
+                  index === 0 && { marginTop: verticalScale(12) },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.detailsText,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  %{asset.percentage}
+                </Text>
+                <Text
+                  style={[
+                    styles.detailsText,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  Spot ${asset.symbol.toUpperCase()}
+                </Text>
+              </View>
+            ))}
+
+            <View style={styles.detailsTextContainer}>
+              <Text
+                style={[
+                  styles.detailsText,
+                  { color: theme.colors.onBackground },
+                ]}
+              >
+                %{usdtAsset?.percentage ?? 0}
+              </Text>
+              <Text
+                style={[
+                  styles.detailsText,
+                  { color: theme.colors.onBackground },
+                ]}
+              >
+                Cash $
+              </Text>
+            </View>
+          </>
+        )}
       </View>
 
       {/* Buton wrapper'ın içinde ve kartın üzerinde */}
