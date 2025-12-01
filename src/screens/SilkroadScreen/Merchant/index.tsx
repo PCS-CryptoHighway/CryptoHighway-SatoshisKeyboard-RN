@@ -119,7 +119,7 @@ const Merchant: React.FC<MerchantProps> = ({
               <SortIcon
                 width={moderateScale(22)}
                 height={moderateScale(22)}
-                fill={theme.colors.onBackground}
+                color={theme.colors.onBackground}
               />
             </TouchableOpacity>
           </View>

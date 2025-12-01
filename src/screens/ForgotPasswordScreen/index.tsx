@@ -150,7 +150,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
                   channel === 'email'
                     ? () => (
                         <Email
-                          fill={theme.colors.text.muted}
+                          color={theme.colors.text.muted}
                           width={moderateScale(20)}
                           height={moderateScale(20)}
                         />
