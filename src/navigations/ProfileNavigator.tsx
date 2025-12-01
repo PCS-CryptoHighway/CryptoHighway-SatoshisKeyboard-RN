@@ -12,6 +12,9 @@ import SalesHistoryScreen from '../screens/Profiles/SalesHistoryScreen';
 import InventoryScreen from '../screens/Profiles/InventoryScreen';
 import FriendsScreen from '../screens/Profiles/FriendsScreen';
 import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
+import ProfileHeader from './components/ProfileHeader';
+import ArrowHeader from './components/ArrowHeader';
+import SimpleHeader from './components/SimpleHeader';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
@@ -19,23 +22,62 @@ const renderHeader = (props: NativeStackHeaderProps) => (
   <TabBarHeader {...(props as any)} />
 );
 
+const renderProfileHeader = (props: NativeStackHeaderProps) => (
+  <ProfileHeader {...(props as any)} />
+);
+
+const renderArrowHeader = (props: NativeStackHeaderProps) => (
+  <ArrowHeader {...(props as any)} />
+);
+
+const renderSimpleHeader = (props: NativeStackHeaderProps) => (
+  <SimpleHeader {...(props as any)} />
+);
 const ProfileNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        header: renderHeader,
+        header: renderProfileHeader,
       }}
       initialRouteName="Profile"
     >
       <Stack.Screen name="Profile" component={ProfileScreen} />
-      <Stack.Screen name="AccountInfo" component={AccountInfoScreen} />
-      <Stack.Screen name="Wallet" component={WalletScreen} />
-      <Stack.Screen name="Settings" component={SettingsScreen} />
-      <Stack.Screen name="SalesHistory" component={SalesHistoryScreen} />
-      <Stack.Screen name="Inventory" component={InventoryScreen} />
-      <Stack.Screen name="Friends" component={FriendsScreen} />
-      <Stack.Screen name="Notifications" component={NotificationsScreen} />
+      <Stack.Screen
+        name="AccountInfo"
+        component={AccountInfoScreen}
+        options={{ header: renderArrowHeader }}
+      />
+      <Stack.Screen
+        name="Wallet"
+        component={WalletScreen}
+        options={{ header: renderHeader }}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ header: renderSimpleHeader }}
+      />
+      <Stack.Screen
+        name="SalesHistory"
+        component={SalesHistoryScreen}
+        options={{ header: renderHeader }}
+      />
+      <Stack.Screen
+        name="Inventory"
+        component={InventoryScreen}
+        options={{ header: renderHeader }}
+      />
+      <Stack.Screen
+        name="Friends"
+        component={FriendsScreen}
+        options={{ header: renderHeader }}
+      />
+      <Stack.Screen
+        name="Notifications"
+        component={NotificationsScreen}
+        options={{ header: renderHeader }}
+      />
     </Stack.Navigator>
   );
 };
