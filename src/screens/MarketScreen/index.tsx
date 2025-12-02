@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback } from 'react';
+import React, { useMemo, useState, useCallback, useRef } from 'react';
 import { View } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
@@ -9,16 +9,21 @@ import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Filter from './Trades/Filter';
 import BullBear from './Trades/BullBear';
-import TradeList from './Trades/TradeList';
+import TradeList, { TradeListHandle } from './Trades/TradeList';
 import Time, { TimeOption } from './LineChart/Time';
 import CoinList from './LineChart/CoinList';
+import { useScreenRefresh } from '../../store/refreshStore';
 
 const MarketScreen = () => {
   const { theme } = useTheme();
+  const listRef = useRef<TradeListHandle>(null);
   const [tradeFilter, setTradeFilter] = useState<
     'positions' | 'orders' | 'trades'
   >('positions');
   const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
+
+  // Sayfa yenileme için hook - scroll to top + data refresh
+  useScreenRefresh('Market', listRef);
 
   const handleTimeChange = useCallback(
     (value: TimeOption) => setSelectedTime(value),
@@ -64,6 +69,7 @@ const MarketScreen = () => {
       </View>
 
       <TradeList
+        ref={listRef}
         filter={tradeFilter}
         ListHeaderComponent={ScrollableHeader}
         StickyHeaderComponent={StickyFilterHeader}

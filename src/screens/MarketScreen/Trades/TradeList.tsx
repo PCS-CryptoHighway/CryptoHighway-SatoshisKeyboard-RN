@@ -1,7 +1,15 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  forwardRef,
+  useRef,
+  useImperativeHandle,
+} from 'react';
 import {
   ActivityIndicator,
   SectionList,
+  SectionListProps,
   Pressable,
   Text,
   View,
@@ -125,14 +133,51 @@ const mapTradeToCard = (item: ITrades) => {
 
 const logger = createUILogger('MarketScreen:TradeList');
 
-const TradeList: React.FC<TradeListProps> = ({
-  filter,
-  ListHeaderComponent,
-  StickyHeaderComponent,
-}) => {
+// Dışarıya expose edilen metodlar
+export type TradeListHandle = {
+  scrollToTop: () => void;
+  scrollToOffset: (params: { offset: number; animated?: boolean }) => void;
+};
+
+const TradeList = forwardRef<TradeListHandle, TradeListProps>(
+  ({ filter, ListHeaderComponent, StickyHeaderComponent }, ref) => {
   const { theme } = useTheme();
+  const internalListRef = useRef<SectionList>(null);
   const closePositionMutation = useClosePosition();
   const closeOrderMutation = useCloseOrder();
+
+  // Dışarıya scrollToTop ve scrollToOffset metodlarını expose et
+  useImperativeHandle(ref, () => ({
+    scrollToTop: () => {
+      try {
+        // getScrollResponder kullanarak underlying scroll'a eriş
+        const scrollResponder = (internalListRef.current as any)?.getScrollResponder?.();
+        if (scrollResponder?.scrollTo) {
+          scrollResponder.scrollTo({ y: 0, animated: true });
+        } else if (internalListRef.current?.scrollToLocation) {
+          internalListRef.current.scrollToLocation({
+            sectionIndex: 0,
+            itemIndex: 0,
+            animated: true,
+            viewOffset: 0,
+            viewPosition: 0,
+          });
+        }
+      } catch (e) {
+        console.debug('TradeList scrollToTop failed:', e);
+      }
+    },
+    scrollToOffset: (params) => {
+      try {
+        const scrollResponder = (internalListRef.current as any)?.getScrollResponder?.();
+        if (scrollResponder?.scrollTo) {
+          scrollResponder.scrollTo({ y: params.offset, animated: params.animated });
+        }
+      } catch (e) {
+        console.debug('TradeList scrollToOffset failed:', e);
+      }
+    },
+  }), []);
 
   const {
     data,
@@ -253,34 +298,36 @@ const TradeList: React.FC<TradeListProps> = ({
     [closeOrderMutation, closePositionMutation, filter, livePrices],
   );
 
-  return (
-    <SectionList
-      sections={sections}
-      keyExtractor={item => item.id}
-      renderItem={renderItem}
-      scrollEnabled={true}
-      stickySectionHeadersEnabled={true}
-      ListHeaderComponent={ListHeaderComponent}
-      renderSectionHeader={() => (
-        <View style={{ backgroundColor: theme.colors.background }}>
-          {StickyHeaderComponent}
-        </View>
-      )}
-      ItemSeparatorComponent={() => (
-        <View style={{ height: verticalScale(8) }} />
-      )}
-      ListFooterComponent={renderFooter}
-      ListEmptyComponent={renderEmpty}
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: verticalScale(20) }}
-      onEndReached={handleLoadMore}
-      onEndReachedThreshold={0.5}
-      initialNumToRender={10}
-      maxToRenderPerBatch={10}
-      windowSize={10}
-    />
-  );
-};
+    return (
+      <SectionList
+        ref={internalListRef}
+        sections={sections}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        scrollEnabled={true}
+        stickySectionHeadersEnabled={true}
+        ListHeaderComponent={ListHeaderComponent}
+        renderSectionHeader={() => (
+          <View style={{ backgroundColor: theme.colors.background }}>
+            {StickyHeaderComponent}
+          </View>
+        )}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: verticalScale(8) }} />
+        )}
+        ListFooterComponent={renderFooter}
+        ListEmptyComponent={renderEmpty}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: verticalScale(20) }}
+        onEndReached={handleLoadMore}
+        onEndReachedThreshold={0.5}
+        initialNumToRender={10}
+        maxToRenderPerBatch={10}
+        windowSize={10}
+      />
+    );
+  },
+);
 
 const footerStyles = {
   emptyWrapper: {

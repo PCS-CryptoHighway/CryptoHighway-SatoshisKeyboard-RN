@@ -3,7 +3,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-export type SelectedGame = 'Game' | 'Market' | 'MineRift' | 'MergeFall' | 'PVPArena';
+export type SelectedGame =
+  | 'Game'
+  | 'Market'
+  | 'MineRift'
+  | 'MergeFall'
+  | 'PVPArena';
 
 type GameState = {
   selectedGame: SelectedGame;
@@ -12,9 +17,9 @@ type GameState = {
 
 export const useGameStore = create<GameState>()(
   persist(
-    (set) => ({
+    set => ({
       selectedGame: 'Game',
-      setSelectedGame: (game) => set({ selectedGame: game }),
+      setSelectedGame: game => set({ selectedGame: game }),
     }),
     {
       name: 'game-storage',
@@ -22,4 +27,3 @@ export const useGameStore = create<GameState>()(
     },
   ),
 );
-

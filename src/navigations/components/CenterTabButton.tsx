@@ -24,6 +24,7 @@ import TabBarIcon from './TabBarIcon';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
+import { triggerFullRefresh } from '../../store/refreshStore';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
   routeName: 'Silkroad' | 'CryptoHighway';
@@ -88,6 +89,10 @@ const CenterTabButton: React.FC<Props> = ({
       <PlatformPressable
         {...rest}
         onPress={(e: any) => {
+          // Eğer zaten bu tab aktifse (selected), sayfayı refresh et
+          if (isSelected) {
+            triggerFullRefresh(routeName);
+          }
           onPress?.(e);
         }}
         onLongPress={(e: any) => {

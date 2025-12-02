@@ -15,12 +15,17 @@ import SignalArrow from '../../assets/icons/signalArrow.svg';
 import TrendChart from './TrendChart';
 import Cancel from '../../assets/icons/cancel.svg';
 import Info from '../../assets/icons/info.svg';
-import React from 'react';
+import React, { useRef } from 'react';
 import { useCurrentSignal } from '../../hook/signal.hook';
+import { useScreenRefresh } from '../../store/refreshStore';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
+  const scrollRef = useRef<ScrollView>(null);
   const { data: signal } = useCurrentSignal();
+
+  // Sayfa yenileme için hook - scroll to top + data refresh
+  useScreenRefresh('Signal', scrollRef);
 
   const marketTrendLabel = signal?.marketTrend ?? 'NO TREND';
   const currentMarketLabel = signal?.currentMarket ?? 'Current Market';
@@ -35,6 +40,7 @@ const SignalScreen = () => {
       <SubHeader />
 
       <ScrollView
+        ref={scrollRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: verticalScale(20) }}
       >

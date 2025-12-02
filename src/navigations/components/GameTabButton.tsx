@@ -1,18 +1,16 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useNavigationState } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MainStackParamList } from '../types';
 import { Fragment, useCallback, useState } from 'react';
 import React from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import List from '../../components/List';
-import {
-  horizontalScale,
-  verticalScale,
-} from '../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { IMAGES } from '../../constants/images';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SelectedGame, useGameStore } from '../../store/gameStore';
+import { triggerFullRefresh } from '../../store/refreshStore';
 
 type TabNav = NativeStackNavigationProp<MainStackParamList>;
 
@@ -22,13 +20,15 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
   const insets = useSafeAreaInsets();
   const { selectedGame, setSelectedGame } = useGameStore();
 
-  const {
-    accessibilityState,
-    accessibilityLabel,
-    testID,
-    style,
-    children,
-  } = props;
+  // Navigation state'den Game tab'ın seçili olup olmadığını kontrol et
+  const isGameTabFocused = useNavigationState(state => {
+    // SilkroadTab içindeki aktif route'u bul
+    const currentRoute = state.routes[state.index];
+    return currentRoute?.name === 'Game';
+  });
+
+  const { accessibilityState, accessibilityLabel, testID, style, children } =
+    props;
 
   const navigateToGame = useCallback(
     (game: SelectedGame) => {
@@ -67,13 +67,26 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
   );
 
   const handlePress = useCallback(() => {
+    console.debug('[GameTabButton] handlePress:', {
+      selectedGame,
+      isGameTabFocused,
+    });
+
     // Eğer seçili oyun "Game" ise menüyü aç, değilse direkt o oyuna git
     if (selectedGame === 'Game') {
       setOpen(true);
     } else {
+      // Eğer zaten Game tab aktifse, sadece sayfayı refresh et
+      if (isGameTabFocused) {
+        console.debug('[GameTabButton] Triggering refresh for:', selectedGame);
+        triggerFullRefresh(selectedGame);
+        // Zaten bu sayfadayız, navigate etmeye gerek yok
+        return;
+      }
+      // Farklı tab'dan geliyorsak navigate et
       navigateToGame(selectedGame);
     }
-  }, [selectedGame, navigateToGame]);
+  }, [selectedGame, navigateToGame, isGameTabFocused]);
 
   const handleLongPress = useCallback(() => {
     // Basılı tutulunca her zaman menüyü aç

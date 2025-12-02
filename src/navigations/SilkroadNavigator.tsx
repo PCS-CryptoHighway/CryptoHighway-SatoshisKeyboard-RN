@@ -19,6 +19,7 @@ import SignalScreen from '../screens/SignalScreen';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 import ProfileNavigator from './ProfileNavigator';
 import { useGameStore } from '../store/gameStore';
+import { triggerFullRefresh } from '../store/refreshStore';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
 
@@ -72,7 +73,17 @@ const SilkroadNavigator = () => {
       <Tab.Screen
         name="Signal"
         component={SignalScreen}
-        options={{ tabBarIcon: p => <TabBarIcon icon="signal" {...p} /> }}
+        options={{
+          tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
+        }}
+        listeners={({ navigation, route }) => ({
+          tabPress: e => {
+            // Eğer zaten bu tab'daysa sayfayı yenile
+            if (navigation.isFocused()) {
+              triggerFullRefresh('Signal');
+            }
+          },
+        })}
       />
       <Tab.Screen
         name="Silkroad"
@@ -84,6 +95,14 @@ const SilkroadNavigator = () => {
             <CenterTabButton {...btnProps} routeName="Silkroad" />
           ),
         }}
+        listeners={({ navigation, route }) => ({
+          tabPress: e => {
+            // Eğer zaten bu tab'daysa sayfayı yenile
+            if (navigation.isFocused()) {
+              triggerFullRefresh('Silkroad');
+            }
+          },
+        })}
       />
       <Tab.Screen
         name="Game"
