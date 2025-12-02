@@ -88,6 +88,14 @@ export type PurchasePayload = {
   receipt: string;
 };
 
+const purhaseClient = new ApiClient({
+  baseURL: API_URL + '/purchases',
+  getToken: async () => {
+    const user = useAuthStore.getState().user;
+    if (user) return await getIdToken(user);
+  },
+});
+
 export const purchase = async ({
   provider,
   type,
@@ -96,7 +104,7 @@ export const purchase = async ({
   receipt,
 }: PurchasePayload) => {
   try {
-    const { error } = await caravanClient.post('/purchases', {
+    const { error } = await purhaseClient.post('/purchases', {
       provider,
       type,
       caravanItemId,
