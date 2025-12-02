@@ -12,12 +12,16 @@ import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { SheetAPI } from '../../store/sheetStore';
 import { InventoryBody } from '../../components/Sheet/InventoryBody';
 import { createUILogger } from '../../utils/logger';
+import { useScreenRefresh } from '../../store/refreshStore';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
   const { item } = usePopupStore();
   const [isMerchantSearchActive, setIsMerchantSearchActive] = useState(false);
   const logger = useMemo(() => createUILogger('Screen:Silkroad'), []);
+
+  // Sayfa yenileme için hook - veri refresh
+  useScreenRefresh('Silkroad');
 
   useEffect(() => {
     logger.info('Silkroad screen mounted');

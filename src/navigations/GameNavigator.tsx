@@ -25,6 +25,8 @@ const GameNavigator = () => {
     >
       <Stack.Screen name="Market" component={MarketScreen} />
       <Stack.Screen name="MergeFall" component={MergeFallScreen} />
+      <Stack.Screen name="PVPArena" component={PVPArenaScreen} />
+      <Stack.Screen name="MineRift" component={MineRiftScreen} />
     </Stack.Navigator>
   );
 };

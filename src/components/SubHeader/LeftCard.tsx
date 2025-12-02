@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(4),
+    width: horizontalScale(60),
   },
   text: {
     ...TYPOGRAPHY.caption,

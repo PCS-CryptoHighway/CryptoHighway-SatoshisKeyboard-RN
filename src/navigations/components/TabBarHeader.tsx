@@ -1,5 +1,5 @@
 // src/navigation/TabBarHeader.tsx
-import React from 'react';
+import React, { useCallback } from 'react';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import {
@@ -7,17 +7,15 @@ import {
   Text,
   StyleSheet,
   Image,
-  Pressable,
   TouchableOpacity,
-  Platform,
 } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
 import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
-import { getAuth, signOut } from '@react-native-firebase/auth';
 import { useAuthStore } from '../../store/authStore';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { triggerFullRefresh } from '../../store/refreshStore';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3'; // geçici varsayılan url
 
@@ -30,7 +28,6 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
 }) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const title =
     typeof options.headerTitle === 'string'
       ? options.headerTitle
@@ -39,6 +36,11 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
   const handleProfilePress = () => {
     navigation.navigate('Profile');
   };
+
+  const handleTitlePress = useCallback(() => {
+    // Mevcut sayfayı yenile (scroll + data)
+    triggerFullRefresh(route.name);
+  }, [route.name]);
 
   return (
     <View
@@ -55,13 +57,15 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
         },
       ]}
     >
-      <Text
-        numberOfLines={1}
-        ellipsizeMode="tail"
-        style={[TYPOGRAPHY.tabTitle, { color: theme.colors.onBackground }]}
-      >
-        {title}
-      </Text>
+      <TouchableOpacity onPress={handleTitlePress} activeOpacity={0.7}>
+        <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={[TYPOGRAPHY.tabTitle, { color: theme.colors.onBackground }]}
+        >
+          {title}
+        </Text>
+      </TouchableOpacity>
 
       <TouchableOpacity style={styles.avatarBtn} onPress={handleProfilePress}>
         <Image source={{ uri: DEFAULT_AVATAR }} style={[styles.avatar]} />

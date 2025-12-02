@@ -18,12 +18,31 @@ import { Platform } from 'react-native';
 import SignalScreen from '../screens/SignalScreen';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 import ProfileNavigator from './ProfileNavigator';
+import { useGameStore } from '../store/gameStore';
+import { triggerFullRefresh } from '../store/refreshStore';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
+
+// Seçili oyuna göre tab bar label'ı döndür
+const getGameTabLabel = (selectedGame: string): string => {
+  switch (selectedGame) {
+    case 'Market':
+      return 'Market';
+    case 'MineRift':
+      return 'Mine Rift';
+    case 'MergeFall':
+      return 'Merge Fall';
+    case 'PVPArena':
+      return 'PVP Arena';
+    default:
+      return 'Game';
+  }
+};
 
 const SilkroadNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const { selectedGame } = useGameStore();
   console.debug('SilkroadNavigator Render');
   return (
     <Tab.Navigator
@@ -54,7 +73,17 @@ const SilkroadNavigator = () => {
       <Tab.Screen
         name="Signal"
         component={SignalScreen}
-        options={{ tabBarIcon: p => <TabBarIcon icon="signal" {...p} /> }}
+        options={{
+          tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
+        }}
+        listeners={({ navigation, route }) => ({
+          tabPress: e => {
+            // Eğer zaten bu tab'daysa sayfayı yenile
+            if (navigation.isFocused()) {
+              triggerFullRefresh('Signal');
+            }
+          },
+        })}
       />
       <Tab.Screen
         name="Silkroad"
@@ -66,6 +95,14 @@ const SilkroadNavigator = () => {
             <CenterTabButton {...btnProps} routeName="Silkroad" />
           ),
         }}
+        listeners={({ navigation, route }) => ({
+          tabPress: e => {
+            // Eğer zaten bu tab'daysa sayfayı yenile
+            if (navigation.isFocused()) {
+              triggerFullRefresh('Silkroad');
+            }
+          },
+        })}
       />
       <Tab.Screen
         name="Game"
@@ -75,7 +112,7 @@ const SilkroadNavigator = () => {
         }: {
           route: RouteProp<SilkroadTabParamList, 'Game'>;
         }) => {
-          const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub'; // GameNavigator'ın initial route'u
+          const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub';
           const title =
             focused === 'Market'
               ? 'Market'
@@ -87,8 +124,17 @@ const SilkroadNavigator = () => {
               ? 'Merge Fall'
               : 'Game';
 
+          // Tab bar'da seçili oyunun adını göster
+          const tabLabel = getGameTabLabel(selectedGame);
+
           return {
-            tabBarIcon: p => <TabBarIcon icon="game" {...p} />,
+            tabBarIcon: p => (
+              <TabBarIcon
+                icon={selectedGame === 'Market' ? 'market' : 'game'}
+                {...p}
+              />
+            ),
+            tabBarLabel: p => <TabBarLabel {...p}>{tabLabel}</TabBarLabel>,
             tabBarButton: props => <GameTabButton {...props} />,
             headerTitle: title,
             headerShown: false,
