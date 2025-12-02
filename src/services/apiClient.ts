@@ -120,7 +120,9 @@ export class ApiClient {
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
     try {
-      console.log('request url -> ', url);
+      const startedAt = Date.now();
+      console.log('[API] request -> ', { method, url, body });
+
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
 
@@ -131,6 +133,15 @@ export class ApiClient {
 
       const text = await res.text();
       const payload = safeJsonParse(text);
+
+      console.log('[API] response <- ', {
+        method,
+        url,
+        status: res.status,
+        ok: res.ok,
+        durationMs: Date.now() - startedAt,
+        payload,
+      });
 
       if (!res.ok) {
         const error: ApiError =
@@ -172,13 +183,19 @@ export class ApiClient {
     } catch (e: any) {
       clearTimeout(timer);
       const isAbort = e?.name === 'AbortError';
+      const errorPayload = {
+        message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
+      };
+
+      console.log('[API] response error <- ', {
+        method,
+        url,
+        error: errorPayload,
+      });
+
       return {
         data: undefined,
-        error: {
-          message: isAbort
-            ? 'Request timed out'
-            : e?.message ?? 'Network error',
-        },
+        error: errorPayload,
       };
     }
   }

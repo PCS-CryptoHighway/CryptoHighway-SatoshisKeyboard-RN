@@ -5,7 +5,15 @@ import React from 'react';
 import SignalArrow from '../../assets/icons/signalArrow.svg';
 import ArrowValues from '../../assets/icons/arrowValues.svg';
 
-const TrendChart = () => {
+type TrendChartProps = {
+  amount: number;
+};
+
+const TrendChart: React.FC<TrendChartProps> = ({ amount }) => {
+  // CenterZeroBar amount parametresi 0-1 arası POZİTİF değer bekliyor.
+  // Negatif trendte yönü 'left' yapıp, mutlak değeri gönderiyoruz.
+  const magnitude = Math.max(0, Math.min(1, Math.abs(amount)));
+
   return (
     <View style={layerStyles.container}>
       <SignalArrow style={layerStyles.signalArrow} />
@@ -13,8 +21,8 @@ const TrendChart = () => {
         <CenterZeroBar
           width={horizontalScale(180)}
           height={verticalScale(20)}
-          amount={0.5}
-          direction="right"
+          amount={magnitude}
+          direction={amount > 0 ? 'right' : 'left'}
         />
       </View>
       <ArrowValues style={layerStyles.arrowValues} />

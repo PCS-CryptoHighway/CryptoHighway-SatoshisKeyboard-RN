@@ -95,8 +95,6 @@ export const useMarketData = (isEnabled: boolean = true) => {
     const updates = normalizePnlUpdates(lastMessage.payload);
     if (updates.length === 0) return;
 
-    logger.debug('PnL update received', { count: updates.length });
-
     const updateMap = new Map(
       updates.map(update => [update.positionId, update.pnl]),
     );

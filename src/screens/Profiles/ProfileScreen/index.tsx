@@ -42,10 +42,8 @@ const ProfileScreen = () => {
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
-  const {
-    data: tradesData,
-    isLoading: isTradesLoading,
-  } = useMarketFeed('trades');
+  const { data: tradesData, isLoading: isTradesLoading } =
+    useMarketFeed('trades');
 
   const userTrades = React.useMemo(() => {
     const items =

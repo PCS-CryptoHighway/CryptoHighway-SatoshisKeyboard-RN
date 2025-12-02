@@ -1,5 +1,5 @@
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import TruePositionsCard from './TruePositionsCard';
@@ -18,14 +18,15 @@ import Info from '../../assets/icons/info.svg';
 import React, { useRef } from 'react';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useScreenRefresh } from '../../store/refreshStore';
+import TradeList, { TradeListHandle } from '../MarketScreen/Trades/TradeList';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
-  const scrollRef = useRef<ScrollView>(null);
+  const listRef = useRef<TradeListHandle | null>(null);
   const { data: signal } = useCurrentSignal();
 
   // Sayfa yenileme için hook - scroll to top + data refresh
-  useScreenRefresh('Signal', scrollRef);
+  useScreenRefresh('Signal', listRef);
 
   const marketTrendLabel = signal?.marketTrend ?? 'NO TREND';
   const currentMarketLabel = signal?.currentMarket ?? 'Current Market';
@@ -51,107 +52,117 @@ const SignalScreen = () => {
     >
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
 
-      <ScrollView
-        ref={scrollRef}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: verticalScale(20) }}
-      >
-        <TruePositionsCard />
-
-        <View
-          style={[
-            currentMarket.container,
-            { backgroundColor: theme.colors.surface },
-          ]}
-        >
-          <View style={currentMarket.titleContainer}>
-            <Text
-              style={[
-                currentMarket.title,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              {currentMarketLabel}
-            </Text>
-            <Text
-              style={[
-                currentMarket.titleDescription,
-                { color: theme.colors.error },
-              ]}
-            >
-              {signal?.currentMarket ?? '—'}
-            </Text>
-            <Cancel style={currentMarket.cancel} color={theme.colors.error} />
-            <Info
-              style={currentMarket.info}
-              color={theme.colors.surfaceVariant}
-            />
-          </View>
+      <TradeList
+        ref={listRef}
+        filter="positions"
+        ListHeaderComponent={
           <View
-            style={[
-              currentMarket.divider,
-              { backgroundColor: theme.colors.surfaceVariant },
-            ]}
-          />
-
-          <Text
-            style={[
-              currentMarket.chartTitle,
-              { color: theme.colors.onBackground },
-            ]}
+            style={{
+              paddingHorizontal: horizontalScale(16),
+              paddingBottom: verticalScale(20),
+            }}
           >
-            {marketTrendLabel}
-          </Text>
-          <TrendChart />
-          <View style={currentMarket.MTPIContainer}>
-            <Text
-              style={[
-                currentMarket.MTPIValue,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              Medium Term Probability:
-            </Text>
-            <Text
-              style={[
-                currentMarket.MTPIValueDescription,
-                { color: theme.colors.text.muted2 },
-              ]}
-            >
-              {mediumTermLabel}
-            </Text>
-          </View>
-          <RingChart
-            rightProgress={mtpiRight}
-            leftProgress={mtpiLeft}
-            label="MTPI"
-          />
+            <TruePositionsCard />
 
-          <View style={currentMarket.LTPIContainer}>
-            <Text
+            <View
               style={[
-                currentMarket.MTPIValue,
-                { color: theme.colors.onBackground },
+                currentMarket.container,
+                { backgroundColor: theme.colors.surface },
               ]}
             >
-              Long Term Probability:
-            </Text>
-            <Text
-              style={[
-                currentMarket.MTPIValueDescription,
-                { color: theme.colors.text.muted2 },
-              ]}
-            >
-              {longTermLabel}
-            </Text>
+              <View style={currentMarket.titleContainer}>
+                <Text
+                  style={[
+                    currentMarket.title,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  {currentMarketLabel}
+                </Text>
+                <Text
+                  style={[
+                    currentMarket.titleDescription,
+                    { color: theme.colors.error },
+                  ]}
+                >
+                  {signal?.currentMarket ?? '—'}
+                </Text>
+                <Cancel
+                  style={currentMarket.cancel}
+                  color={theme.colors.error}
+                />
+                <Info
+                  style={currentMarket.info}
+                  color={theme.colors.surfaceVariant}
+                />
+              </View>
+              <View
+                style={[
+                  currentMarket.divider,
+                  { backgroundColor: theme.colors.surfaceVariant },
+                ]}
+              />
+
+              <Text
+                style={[
+                  currentMarket.chartTitle,
+                  { color: theme.colors.onBackground },
+                ]}
+              >
+                {marketTrendLabel}
+              </Text>
+              <TrendChart amount={signal?.trendValue ?? 0} />
+              <View style={currentMarket.MTPIContainer}>
+                <Text
+                  style={[
+                    currentMarket.MTPIValue,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  Medium Term Probability:
+                </Text>
+                <Text
+                  style={[
+                    currentMarket.MTPIValueDescription,
+                    { color: theme.colors.text.muted2 },
+                  ]}
+                >
+                  {mediumTermLabel}
+                </Text>
+              </View>
+              <RingChart
+                rightProgress={mtpiRight}
+                leftProgress={mtpiLeft}
+                label="MTPI"
+              />
+
+              <View style={currentMarket.LTPIContainer}>
+                <Text
+                  style={[
+                    currentMarket.MTPIValue,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  Long Term Probability:
+                </Text>
+                <Text
+                  style={[
+                    currentMarket.MTPIValueDescription,
+                    { color: theme.colors.text.muted2 },
+                  ]}
+                >
+                  {longTermLabel}
+                </Text>
+              </View>
+              <RingChart
+                rightProgress={ltpiRight}
+                leftProgress={ltpiLeft}
+                label="LTPI"
+              />
+            </View>
           </View>
-          <RingChart
-            rightProgress={ltpiRight}
-            leftProgress={ltpiLeft}
-            label="LTPI"
-          />
-        </View>
-      </ScrollView>
+        }
+      />
     </View>
   );
 };
@@ -161,7 +172,6 @@ export default SignalScreen;
 const currentMarket = StyleSheet.create({
   container: {
     marginTop: verticalScale(56),
-    marginHorizontal: horizontalScale(16),
     alignItems: 'center',
   },
   titleContainer: {
