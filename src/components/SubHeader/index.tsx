@@ -48,26 +48,26 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
 
   const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
 
-  // MTPI değerini formatla (+ veya - prefix ile)
-  const mtpiDisplay = useMemo(() => {
-    if (signal?.mtpiValue === undefined || signal?.mtpiValue === null) {
+  // LTPI (Long Term Probability Index) değerini formatla (+ veya - prefix ile)
+  const ltpiDisplay = useMemo(() => {
+    if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
       return '-';
     }
-    const value = signal.mtpiValue;
+    const value = signal.ltpiValue;
     const prefix = value >= 0 ? '+' : '';
     // Yüzdelik değer olarak göster (0-100 arası değer * 100 veya direkt)
     const displayValue =
       Math.abs(value) < 1 ? (value * 100).toFixed(0) : value.toFixed(0);
     return `${prefix}${displayValue}`;
-  }, [signal?.mtpiValue]);
+  }, [signal?.ltpiValue]);
 
-  // MTPI değerine göre renk
-  const mtpiColor = useMemo(() => {
-    if (signal?.mtpiValue === undefined || signal?.mtpiValue === null) {
+  // LTPI değerine göre renk
+  const ltpiColor = useMemo(() => {
+    if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
       return theme.colors.text.muted2;
     }
-    return signal.mtpiValue >= 0 ? theme.colors.success : theme.colors.error;
-  }, [signal?.mtpiValue, theme.colors]);
+    return signal.ltpiValue >= 0 ? theme.colors.success : theme.colors.error;
+  }, [signal?.ltpiValue, theme.colors]);
 
   const handleCurrencyPress = useCallback(() => {
     // null verilmişse hiçbir şey yapma (disabled)
@@ -96,13 +96,13 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
         <LeftCard
           icon={
             <Signal
-              fill={mtpiColor}
+              fill={ltpiColor}
               width={horizontalScale(13)}
               height={horizontalScale(13)}
             />
           }
-          number={mtpiDisplay}
-          numberColor={mtpiColor}
+          number={ltpiDisplay}
+          numberColor={ltpiColor}
           onPress={() => navigation.navigate('Signal')}
         />
         <LeftCard
