@@ -27,7 +27,10 @@ const AccountInfoScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <SubHeader
+        style={{ paddingLeft: horizontalScale(16) }}
+        onCurrencyPress={() => navigation.navigate('Wallet')}
+      />
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Avatar + Username Card */}

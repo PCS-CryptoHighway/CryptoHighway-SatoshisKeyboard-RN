@@ -46,7 +46,7 @@ const SilkroadScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingHorizontal: horizontalScale(16) }} />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <Caravan />
       <Merchant
         isSearchActive={isMerchantSearchActive}

@@ -58,22 +58,26 @@ const MarketScreen = () => {
   }, [tradeFilter]);
 
   return (
-    <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
-      <View style={styles.fixedHeader}>
-        <SubHeader />
-        <Spacer height={verticalScale(10)} />
-        <Time selected={selectedTime} onChange={handleTimeChange} />
-        <Spacer height={verticalScale(8)} />
-        <CoinList />
-        <Spacer height={verticalScale(10)} />
-      </View>
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <View style={[styles.screen]}>
+        <View style={styles.fixedHeader}>
+          <Spacer height={verticalScale(10)} />
+          <Time selected={selectedTime} onChange={handleTimeChange} />
+          <Spacer height={verticalScale(8)} />
+          <CoinList />
+          <Spacer height={verticalScale(10)} />
+        </View>
 
-      <TradeList
-        ref={listRef}
-        filter={tradeFilter}
-        ListHeaderComponent={ScrollableHeader}
-        StickyHeaderComponent={StickyFilterHeader}
-      />
+        <TradeList
+          ref={listRef}
+          filter={tradeFilter}
+          ListHeaderComponent={ScrollableHeader}
+          StickyHeaderComponent={StickyFilterHeader}
+        />
+      </View>
     </View>
   );
 };

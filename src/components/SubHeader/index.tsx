@@ -6,7 +6,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import LeftCard from './LeftCard';
 import Signal from '../../assets/icons/signal.svg';
 import Ellipse from '../../assets/icons/ellipse.svg';
@@ -17,27 +17,72 @@ import { formatNumberShort } from '../../utils/price';
 import { usePresence } from '../../hook/usePresence';
 import { SilkroadTabParamList } from '../../navigations/types';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { useCurrentSignal } from '../../hook/signal.hook';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
+  /**
+   * Currency kartına tıklanınca çalışacak fonksiyon.
+   * - undefined: Hiçbir şey yapmaz (disabled)
+   * - Fonksiyon: Verilen fonksiyonu çalıştırır
+   * - Belirtilmezse: Default olarak Wallet sayfasına gider
+   */
+  onCurrencyPress?: (() => void) | null;
 };
 
-const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
+const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   const { theme } = useTheme();
 
   const onlineCount = usePresence();
+  const { data: signal } = useCurrentSignal();
 
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
-  const { data: wallet, isLoading, isError } = useWallet();
+  const { data: wallet, isLoading } = useWallet();
 
-  // Loading durumunda kısa placeholder; error’da da '-' gösterelim
+  // Loading durumunda kısa placeholder; error'da da '-' gösterelim
   const formatBalance = (value?: string | null) => {
     if (!value) return '-';
     return formatNumberShort(value);
   };
 
   const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
+
+  // MTPI değerini formatla (+ veya - prefix ile)
+  const mtpiDisplay = useMemo(() => {
+    if (signal?.mtpiValue === undefined || signal?.mtpiValue === null) {
+      return '-';
+    }
+    const value = signal.mtpiValue;
+    const prefix = value >= 0 ? '+' : '';
+    // Yüzdelik değer olarak göster (0-100 arası değer * 100 veya direkt)
+    const displayValue =
+      Math.abs(value) < 1 ? (value * 100).toFixed(0) : value.toFixed(0);
+    return `${prefix}${displayValue}`;
+  }, [signal?.mtpiValue]);
+
+  // MTPI değerine göre renk
+  const mtpiColor = useMemo(() => {
+    if (signal?.mtpiValue === undefined || signal?.mtpiValue === null) {
+      return theme.colors.text.muted2;
+    }
+    return signal.mtpiValue >= 0 ? theme.colors.success : theme.colors.error;
+  }, [signal?.mtpiValue, theme.colors]);
+
+  const handleCurrencyPress = useCallback(() => {
+    // null verilmişse hiçbir şey yapma (disabled)
+    if (onCurrencyPress === null) return;
+    // Fonksiyon verilmişse onu çalıştır
+    if (onCurrencyPress) {
+      onCurrencyPress();
+      return;
+    }
+    // Default: Wallet'a git
+    navigation.navigate('Profile', { screen: 'Wallet' });
+  }, [onCurrencyPress, navigation]);
+
+  // Currency kartı disabled mı?
+  const isCurrencyDisabled = onCurrencyPress === null;
 
   return (
     <View style={[styles.container, style]}>
@@ -51,12 +96,13 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
         <LeftCard
           icon={
             <Signal
-              fill={theme.colors.text.muted2}
+              fill={mtpiColor}
               width={horizontalScale(13)}
               height={horizontalScale(13)}
             />
           }
-          number="+097"
+          number={mtpiDisplay}
+          numberColor={mtpiColor}
           onPress={() => navigation.navigate('Signal')}
         />
         <LeftCard
@@ -71,7 +117,12 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
           onPress={() => navigation.navigate('Leaderboard')}
         />
       </View>
-      <View style={{ flexDirection: 'row' }}>
+      <TouchableOpacity
+        style={{ flexDirection: 'row' }}
+        onPress={handleCurrencyPress}
+        activeOpacity={isCurrencyDisabled ? 1 : 0.7}
+        disabled={isCurrencyDisabled}
+      >
         <CurrencyCard
           style={{
             ...styles.border,
@@ -80,7 +131,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style }) => {
           currency="USD"
           number={usdText}
         />
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };

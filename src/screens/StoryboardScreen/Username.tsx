@@ -26,21 +26,32 @@ export const validateUsername = (
     return { isValid: false };
   }
   if (username.length < MIN_LEN) {
-    return { isValid: false, error: `Username must be at least ${MIN_LEN} characters` };
+    return {
+      isValid: false,
+      error: `Username must be at least ${MIN_LEN} characters`,
+    };
   }
   if (username.length > MAX_LEN) {
-    return { isValid: false, error: `Username must be at most ${MAX_LEN} characters` };
+    return {
+      isValid: false,
+      error: `Username must be at most ${MAX_LEN} characters`,
+    };
   }
   if (!USERNAME_REGEX.test(username)) {
     return {
       isValid: false,
-      error: 'Username must start with a letter and can only contain letters, numbers, underscores, and dots',
+      error:
+        'Username must start with a letter and can only contain letters, numbers, underscores, and dots',
     };
   }
   return { isValid: true };
 };
 
-const Username: React.FC<UsernameProps> = ({ value, onChange, onValidChange }) => {
+const Username: React.FC<UsernameProps> = ({
+  value,
+  onChange,
+  onValidChange,
+}) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'storyboard.username' });
   const { theme } = useTheme();
 

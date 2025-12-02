@@ -223,6 +223,21 @@
       "positions": "Positions",
       "orders": "Orders",
       "trades": "Trades"
+    },
+    "empty": {
+      "positions": {
+        "title": "No Open Positions",
+        "description": "You don't have any active positions yet.\nStart trading to see them here."
+      },
+      "orders": {
+        "title": "No Pending Orders",
+        "description": "You don't have any pending orders.\nPlace an order to get started."
+      },
+      "trades": {
+        "title": "No Trade History",
+        "description": "Your completed trades will appear here."
+      },
+      "error": "Failed to load. Tap to retry."
     }
   },
   "bullBear": {

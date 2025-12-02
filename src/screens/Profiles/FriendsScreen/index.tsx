@@ -91,7 +91,10 @@ const FriendsScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <SubHeader
+        style={{ paddingLeft: horizontalScale(16) }}
+        onCurrencyPress={() => navigation.navigate('Wallet')}
+      />
       <BackHeader
         onPress={() => navigation.goBack()}
         style={{

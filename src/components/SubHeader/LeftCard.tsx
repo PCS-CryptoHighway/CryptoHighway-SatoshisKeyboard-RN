@@ -7,10 +7,16 @@ import { TouchableOpacity } from 'react-native';
 type LeftCardProps = {
   icon: React.ReactNode;
   number: string;
+  numberColor?: string;
   onPress?: () => void;
 };
 
-const LeftCard: React.FC<LeftCardProps> = ({ icon, number, onPress }) => {
+const LeftCard: React.FC<LeftCardProps> = ({
+  icon,
+  number,
+  numberColor,
+  onPress,
+}) => {
   const { theme } = useTheme();
   return (
     <TouchableOpacity
@@ -18,7 +24,9 @@ const LeftCard: React.FC<LeftCardProps> = ({ icon, number, onPress }) => {
       onPress={onPress}
     >
       {icon}
-      <Text style={(styles.text, { color: theme.colors.onSurface })}>
+      <Text
+        style={[styles.text, { color: numberColor ?? theme.colors.onSurface }]}
+      >
         {number}
       </Text>
     </TouchableOpacity>

@@ -2,13 +2,7 @@
 import React, { useCallback } from 'react';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
 import { verticalScale } from '../../utils/metrics';
@@ -34,7 +28,7 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
       : (options.title as string) ?? route.name;
 
   const handleProfilePress = () => {
-    navigation.navigate('Profile');
+    navigation.navigate('Profile', { screen: 'Profile' });
   };
 
   const handleTitlePress = useCallback(() => {

@@ -37,7 +37,7 @@ const SignalScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
 
       <ScrollView
         ref={scrollRef}

@@ -39,6 +39,8 @@ const ProfileNavigator = () => {
       screenOptions={{
         headerShown: true,
         header: renderProfileHeader,
+        animation: 'fade_from_bottom',
+        animationDuration: 200,
       }}
       initialRouteName="Profile"
     >

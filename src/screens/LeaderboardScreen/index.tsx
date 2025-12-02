@@ -9,6 +9,7 @@ import {
   LeaderboardPeriod,
   LeaderboardTitle,
 } from '../../services/leaderboard/leaderboard.types';
+import { horizontalScale } from '../../utils/metrics';
 
 const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
 const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
@@ -44,7 +45,7 @@ const LeaderboardScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <FilterPickers
         selectedRange={selectedPeriod}
         selectedGame={selectedTitle}

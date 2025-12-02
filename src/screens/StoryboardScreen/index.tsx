@@ -48,8 +48,8 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   const [selectedAvatar, setSelectedAvatar] =
     useState<ImageSourcePropType | null>(null);
 
-  const [isUsernameValid, setIsUsernameValid] = useState(() =>
-    validateUsername(sanitizeGoogleName(name)).isValid,
+  const [isUsernameValid, setIsUsernameValid] = useState(
+    () => validateUsername(sanitizeGoogleName(name)).isValid,
   );
   const [storyDisabled, setStoryDisabled] = useState(false);
 

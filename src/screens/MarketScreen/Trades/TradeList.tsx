@@ -9,13 +9,17 @@ import React, {
 import {
   ActivityIndicator,
   SectionList,
-  SectionListProps,
   Pressable,
   Text,
   View,
+  StyleSheet,
 } from 'react-native';
 import TradeCard from './TradeCard';
-import { verticalScale } from '../../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
 import {
   useMarketFeed,
   useCloseOrder,
@@ -31,6 +35,7 @@ import { useMarketData } from '../../../hook/useMarketData';
 import { createUILogger } from '../../../utils/logger';
 import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
 import { removeTrailingZeros } from '../../../utils/price';
+import { useTranslation } from 'react-i18next';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
@@ -141,162 +146,186 @@ export type TradeListHandle = {
 
 const TradeList = forwardRef<TradeListHandle, TradeListProps>(
   ({ filter, ListHeaderComponent, StickyHeaderComponent }, ref) => {
-  const { theme } = useTheme();
-  const internalListRef = useRef<SectionList>(null);
-  const closePositionMutation = useClosePosition();
-  const closeOrderMutation = useCloseOrder();
+    const { theme } = useTheme();
+    const { t } = useTranslation(undefined, { keyPrefix: 'trades' });
+    const internalListRef = useRef<SectionList>(null);
+    const closePositionMutation = useClosePosition();
+    const closeOrderMutation = useCloseOrder();
 
-  // Dışarıya scrollToTop ve scrollToOffset metodlarını expose et
-  useImperativeHandle(ref, () => ({
-    scrollToTop: () => {
-      try {
-        // getScrollResponder kullanarak underlying scroll'a eriş
-        const scrollResponder = (internalListRef.current as any)?.getScrollResponder?.();
-        if (scrollResponder?.scrollTo) {
-          scrollResponder.scrollTo({ y: 0, animated: true });
-        } else if (internalListRef.current?.scrollToLocation) {
-          internalListRef.current.scrollToLocation({
-            sectionIndex: 0,
-            itemIndex: 0,
-            animated: true,
-            viewOffset: 0,
-            viewPosition: 0,
-          });
-        }
-      } catch (e) {
-        console.debug('TradeList scrollToTop failed:', e);
-      }
-    },
-    scrollToOffset: (params) => {
-      try {
-        const scrollResponder = (internalListRef.current as any)?.getScrollResponder?.();
-        if (scrollResponder?.scrollTo) {
-          scrollResponder.scrollTo({ y: params.offset, animated: params.animated });
-        }
-      } catch (e) {
-        console.debug('TradeList scrollToOffset failed:', e);
-      }
-    },
-  }), []);
-
-  const {
-    data,
-    isLoading,
-    isError,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    refetch,
-  } = useMarketFeed(filter);
-  useMarketData(filter === 'positions');
-
-  const items = useMemo(() => {
-    if (!data) return [] as MarketItem[];
-    const pages = data.pages as Array<{ data: MarketItem[] }>;
-    const list: MarketItem[] = [];
-    pages.forEach(page => {
-      list.push(...page.data);
-    });
-    return list;
-  }, [data]);
-
-  const sections = useMemo(() => [{ data: items }], [items]);
-
-  const liveSymbols = useMemo(() => {
-    if (filter === 'trades') return [];
-    return items.map(item => item.symbol);
-  }, [filter, items]);
-  const livePrices = useLiveTickerBatch(liveSymbols);
-
-  useEffect(() => {
-    logger.info('Filter changed', { filter });
-  }, [filter]);
-
-  const handleLoadMore = useCallback(() => {
-    if (!hasNextPage || isFetchingNextPage) return;
-    logger.info('Load more requested', { filter });
-    fetchNextPage();
-  }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
-
-  const renderFooter = useCallback(() => {
-    if (isFetchingNextPage) {
-      return (
-        <View style={{ paddingVertical: verticalScale(12) }}>
-          <ActivityIndicator color={theme.colors.primary} />
-        </View>
-      );
-    }
-    return <View style={{ height: verticalScale(20) }} />;
-  }, [isFetchingNextPage, theme.colors.primary]);
-
-  const renderEmpty = () => {
-    if (isLoading) {
-      return (
-        <View style={footerStyles.emptyWrapper}>
-          <ActivityIndicator color={theme.colors.primary} />
-        </View>
-      );
-    }
-    if (isError) {
-      return (
-        <Pressable style={footerStyles.emptyWrapper} onPress={() => refetch()}>
-          <Text style={footerStyles.emptyText}>
-            Failed to load. Tap to retry.
-          </Text>
-        </Pressable>
-      );
-    }
-    return (
-      <View style={footerStyles.emptyWrapper}>
-        <Text style={footerStyles.emptyText}>No data</Text>
-      </View>
+    // Dışarıya scrollToTop ve scrollToOffset metodlarını expose et
+    useImperativeHandle(
+      ref,
+      () => ({
+        scrollToTop: () => {
+          try {
+            // getScrollResponder kullanarak underlying scroll'a eriş
+            const scrollResponder = (
+              internalListRef.current as any
+            )?.getScrollResponder?.();
+            if (scrollResponder?.scrollTo) {
+              scrollResponder.scrollTo({ y: 0, animated: true });
+            } else if (internalListRef.current?.scrollToLocation) {
+              internalListRef.current.scrollToLocation({
+                sectionIndex: 0,
+                itemIndex: 0,
+                animated: true,
+                viewOffset: 0,
+                viewPosition: 0,
+              });
+            }
+          } catch (e) {
+            console.debug('TradeList scrollToTop failed:', e);
+          }
+        },
+        scrollToOffset: params => {
+          try {
+            const scrollResponder = (
+              internalListRef.current as any
+            )?.getScrollResponder?.();
+            if (scrollResponder?.scrollTo) {
+              scrollResponder.scrollTo({
+                y: params.offset,
+                animated: params.animated,
+              });
+            }
+          } catch (e) {
+            console.debug('TradeList scrollToOffset failed:', e);
+          }
+        },
+      }),
+      [],
     );
-  };
 
-  const renderItem = useCallback(
-    ({ item }: { item: MarketItem }) => {
-      // Symbol'ü normalize et (USDT ekle)
-      const normalizedSymbol = item.symbol
-        ? item.symbol.trim().toUpperCase().endsWith('USDT')
-          ? item.symbol.trim().toUpperCase()
-          : `${item.symbol.trim().toUpperCase()}USDT`
-        : item.symbol;
-      const ticker = livePrices[normalizedSymbol];
-      // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
-      const currentPrice =
-        ticker &&
-        !ticker.isFallback &&
-        ticker.priceString &&
-        ticker.priceString.trim() !== ''
-          ? formatUsd(removeTrailingZeros(ticker.priceString))
-          : undefined;
+    const {
+      data,
+      isLoading,
+      isError,
+      fetchNextPage,
+      hasNextPage,
+      isFetchingNextPage,
+      refetch,
+    } = useMarketFeed(filter);
+    useMarketData(filter === 'positions');
 
-      if (filter === 'positions') {
+    const items = useMemo(() => {
+      if (!data) return [] as MarketItem[];
+      const pages = data.pages as Array<{ data: MarketItem[] }>;
+      const list: MarketItem[] = [];
+      pages.forEach(page => {
+        list.push(...page.data);
+      });
+      return list;
+    }, [data]);
+
+    const sections = useMemo(() => [{ data: items }], [items]);
+
+    const liveSymbols = useMemo(() => {
+      if (filter === 'trades') return [];
+      return items.map(item => item.symbol);
+    }, [filter, items]);
+    const livePrices = useLiveTickerBatch(liveSymbols);
+
+    useEffect(() => {
+      logger.info('Filter changed', { filter });
+    }, [filter]);
+
+    const handleLoadMore = useCallback(() => {
+      if (!hasNextPage || isFetchingNextPage) return;
+      logger.info('Load more requested', { filter });
+      fetchNextPage();
+    }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
+
+    const renderFooter = useCallback(() => {
+      if (isFetchingNextPage) {
         return (
-          <TradeCard
-            {...mapPositionToCard(
-              item as IPosition,
-              id => closePositionMutation.mutate(id),
-              currentPrice,
-            )}
-          />
+          <View style={{ paddingVertical: verticalScale(12) }}>
+            <ActivityIndicator color={theme.colors.primary} />
+          </View>
         );
       }
-      if (filter === 'orders') {
+      return <View style={{ height: verticalScale(20) }} />;
+    }, [isFetchingNextPage, theme.colors.primary]);
+
+    const renderEmpty = () => {
+      if (isLoading) {
         return (
-          <TradeCard
-            {...mapOrderToCard(
-              item as IOrder,
-              id => closeOrderMutation.mutate(id),
-              currentPrice,
-            )}
-          />
+          <View style={emptyStyles.container}>
+            <ActivityIndicator color={theme.colors.primary} />
+          </View>
         );
       }
-      return <TradeCard {...mapTradeToCard(item as ITrades)} />;
-    },
-    [closeOrderMutation, closePositionMutation, filter, livePrices],
-  );
+      if (isError) {
+        return (
+          <Pressable style={emptyStyles.container} onPress={() => refetch()}>
+            <Text style={[emptyStyles.title, { color: theme.colors.error }]}>
+              {t('empty.error')}
+            </Text>
+          </Pressable>
+        );
+      }
+      return (
+        <View style={emptyStyles.container}>
+          <Text
+            style={[emptyStyles.title, { color: theme.colors.onBackground }]}
+          >
+            {t(`empty.${filter}.title`)}
+          </Text>
+          <Text
+            style={[
+              emptyStyles.description,
+              { color: theme.colors.text.muted2 },
+            ]}
+          >
+            {t(`empty.${filter}.description`)}
+          </Text>
+        </View>
+      );
+    };
+
+    const renderItem = useCallback(
+      ({ item }: { item: MarketItem }) => {
+        // Symbol'ü normalize et (USDT ekle)
+        const normalizedSymbol = item.symbol
+          ? item.symbol.trim().toUpperCase().endsWith('USDT')
+            ? item.symbol.trim().toUpperCase()
+            : `${item.symbol.trim().toUpperCase()}USDT`
+          : item.symbol;
+        const ticker = livePrices[normalizedSymbol];
+        // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
+        const currentPrice =
+          ticker &&
+          !ticker.isFallback &&
+          ticker.priceString &&
+          ticker.priceString.trim() !== ''
+            ? formatUsd(removeTrailingZeros(ticker.priceString))
+            : undefined;
+
+        if (filter === 'positions') {
+          return (
+            <TradeCard
+              {...mapPositionToCard(
+                item as IPosition,
+                id => closePositionMutation.mutate(id),
+                currentPrice,
+              )}
+            />
+          );
+        }
+        if (filter === 'orders') {
+          return (
+            <TradeCard
+              {...mapOrderToCard(
+                item as IOrder,
+                id => closeOrderMutation.mutate(id),
+                currentPrice,
+              )}
+            />
+          );
+        }
+        return <TradeCard {...mapTradeToCard(item as ITrades)} />;
+      },
+      [closeOrderMutation, closePositionMutation, filter, livePrices],
+    );
 
     return (
       <SectionList
@@ -318,7 +347,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         ListFooterComponent={renderFooter}
         ListEmptyComponent={renderEmpty}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: verticalScale(20) }}
+        contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
         initialNumToRender={10}
@@ -329,17 +358,25 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
   },
 );
 
-const footerStyles = {
-  emptyWrapper: {
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: verticalScale(16),
+const emptyStyles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: verticalScale(60),
+    paddingHorizontal: horizontalScale(32),
   },
-  emptyText: {
+  title: {
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(16),
+    textAlign: 'center',
+    marginBottom: verticalScale(8),
+  },
+  description: {
     fontFamily: 'DMSans-Regular',
-    fontSize: 14,
-    color: '#fff',
+    fontSize: moderateScale(14),
+    textAlign: 'center',
+    lineHeight: moderateScale(20),
   },
-};
+});
 
 export default TradeList;

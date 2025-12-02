@@ -8,13 +8,21 @@ import { ScrollView } from 'react-native-gesture-handler';
 import SettingsSectionTitle from './SettingsSectionTitle';
 import SettingsSectionItem from './SettingsSectionItem';
 import UpDown from '../../../assets/icons/up-down.svg';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { ProfileStackParamList } from '../../../navigations/types';
+
 const SettingsScreen = () => {
   const { theme } = useTheme();
+  const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <SubHeader
+        style={{ paddingLeft: horizontalScale(16) }}
+        onCurrencyPress={() => navigation.navigate('Wallet')}
+      />
 
       <ScrollView style={styles.scrollView}>
         <SettingsSectionTitle title="General" />

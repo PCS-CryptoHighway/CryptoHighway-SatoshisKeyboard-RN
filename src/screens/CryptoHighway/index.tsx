@@ -3,6 +3,7 @@ import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import React from 'react';
+import { horizontalScale } from '../../utils/metrics';
 
 export default function CryptoHighwayScreen() {
   const { theme } = useTheme();
@@ -10,9 +11,9 @@ export default function CryptoHighwayScreen() {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader />
+      {/* <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <TimeMachine />
-      <HighwayStore />
+      <HighwayStore /> */}
     </View>
   );
 }
