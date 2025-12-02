@@ -11,6 +11,8 @@ import {
   ITrades,
 } from '../../services/market/market.types';
 import {
+  closeAllPositions,
+  CloseAllSide,
   closeOrder,
   closePosition,
   createOrder,
@@ -226,4 +228,47 @@ export const useCloseOrder = () => {
       closeOrderLogger.error('Close order failed', { id, error });
     },
   });
+};
+
+export const useCloseAllPositions = () => {
+  const queryClient = useQueryClient();
+  const closeAllLogger = useMemo(
+    () => createUILogger('Market:CloseAllPositions'),
+    [],
+  );
+  const mutation = useMutation({
+    mutationFn: (side?: CloseAllSide) => {
+      closeAllLogger.info('Closing all positions requested', {
+        side: side ?? null,
+      });
+      return closeAllPositions(side);
+    },
+    onSuccess: (_data, side) => {
+      closeAllLogger.info('All positions closed', { side: side ?? null });
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
+    },
+    onError: (error, side) => {
+      closeAllLogger.error('Close all positions failed', {
+        side: side ?? null,
+        error,
+      });
+    },
+  });
+
+  const closeAll = useCallback(() => mutation.mutate(undefined), [mutation]);
+  const closeLong = useCallback(() => mutation.mutate('LONG'), [mutation]);
+  const closeShort = useCallback(() => mutation.mutate('SHORT'), [mutation]);
+
+  return useMemo(
+    () => ({
+      closeAll,
+      closeLong,
+      closeShort,
+      isClosing: mutation.isPending,
+      error: mutation.error,
+    }),
+    [closeAll, closeLong, closeShort, mutation.isPending, mutation.error],
+  );
 };

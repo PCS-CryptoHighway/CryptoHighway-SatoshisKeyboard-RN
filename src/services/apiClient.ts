@@ -26,6 +26,7 @@ export type UrlParams = {
   sort?: string; // <--- önemli
   page?: number;
   size?: number;
+  side?: string;
 };
 
 export type ListParams = {
