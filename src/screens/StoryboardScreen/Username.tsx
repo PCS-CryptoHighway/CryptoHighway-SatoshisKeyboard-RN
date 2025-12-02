@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   moderateScale,
@@ -12,28 +12,48 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 type UsernameProps = {
   value?: string;
   onChange: (text: string) => void;
+  onValidChange?: (isValid: boolean) => void;
 };
 
-const MAX_LEN = 20;
+const MIN_LEN = 3;
+const MAX_LEN = 30;
+const USERNAME_REGEX = /^[a-zA-Z][a-zA-Z0-9_.]*$/;
 
-const Username: React.FC<UsernameProps> = ({ value, onChange }) => {
+export const validateUsername = (
+  username: string,
+): { isValid: boolean; error?: string } => {
+  if (!username || username.length === 0) {
+    return { isValid: false };
+  }
+  if (username.length < MIN_LEN) {
+    return { isValid: false, error: `Username must be at least ${MIN_LEN} characters` };
+  }
+  if (username.length > MAX_LEN) {
+    return { isValid: false, error: `Username must be at most ${MAX_LEN} characters` };
+  }
+  if (!USERNAME_REGEX.test(username)) {
+    return {
+      isValid: false,
+      error: 'Username must start with a letter and can only contain letters, numbers, underscores, and dots',
+    };
+  }
+  return { isValid: true };
+};
+
+const Username: React.FC<UsernameProps> = ({ value, onChange, onValidChange }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'storyboard.username' });
   const { theme } = useTheme();
 
+  const validation = useMemo(() => validateUsername(value ?? ''), [value]);
+
+  useEffect(() => {
+    onValidChange?.(validation.isValid);
+  }, [validation.isValid, onValidChange]);
+
   const handleChange = (txt: string) => {
-    if (txt.includes(' ')) {
-      // Boşlukları tamamen yok et
-      const noSpace = txt.replace(/ /g, '').slice(0, MAX_LEN);
-
-      // Yalnızca boşluk eklenmişse (başka değişiklik yoksa) hiç set etme → sıfır etki
-      if (noSpace === value) return;
-
-      // Boşluk içeren paste vb. durumlarda boşluksuz halini set et
-      onChange(noSpace);
-      return;
-    }
-    // Normal akış: boşluk yoksa direkt set et (max len güvence)
-    onChange(txt.slice(0, MAX_LEN));
+    // Boşlukları otomatik kaldır
+    const noSpace = txt.replace(/ /g, '').slice(0, MAX_LEN);
+    onChange(noSpace);
   };
 
   return (
@@ -52,6 +72,18 @@ const Username: React.FC<UsernameProps> = ({ value, onChange }) => {
         underlineColorAndroid="transparent"
         autoFocus
       />
+      {validation.error && (
+        <>
+          <Spacer height={verticalScale(8)} />
+          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            {validation.error}
+          </Text>
+        </>
+      )}
+      <Spacer height={verticalScale(4)} />
+      <Text style={[styles.counter, { color: theme.colors.onSurfaceVariant }]}>
+        {value?.length ?? 0}/{MAX_LEN}
+      </Text>
     </View>
   );
 };
@@ -72,7 +104,10 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   counter: {
-    marginTop: verticalScale(8),
+    fontFamily: 'DMSans-Regular',
+    fontSize: moderateScale(12),
+  },
+  errorText: {
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(12),
   },

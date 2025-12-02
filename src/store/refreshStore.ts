@@ -55,7 +55,9 @@ export const triggerFullRefresh = (screenName: string) => {
   console.debug('[RefreshStore] triggerFullRefresh called:', {
     screenName,
     hasCallback: !!state.callbacks[screenName],
-    registeredScreens: Object.keys(state.callbacks).filter(k => state.callbacks[k] !== null),
+    registeredScreens: Object.keys(state.callbacks).filter(
+      k => state.callbacks[k] !== null,
+    ),
   });
   state.triggerRefresh(screenName);
 };
@@ -122,7 +124,7 @@ export const useScreenRefresh = <T = any>(
     console.debug('[RefreshStore] handleRefresh called for:', screenName, {
       hasScrollRef: !!scrollRef?.current,
     });
-    
+
     // 1. Scroll to top
     if (scrollRef?.current) {
       scrollToTop(scrollRef.current);
@@ -133,10 +135,16 @@ export const useScreenRefresh = <T = any>(
   }, [screenName, scrollRef]);
 
   useEffect(() => {
-    console.debug('[RefreshStore] Registering refresh callback for:', screenName);
+    console.debug(
+      '[RefreshStore] Registering refresh callback for:',
+      screenName,
+    );
     registerRefresh(screenName, handleRefresh);
     return () => {
-      console.debug('[RefreshStore] Unregistering refresh callback for:', screenName);
+      console.debug(
+        '[RefreshStore] Unregistering refresh callback for:',
+        screenName,
+      );
       unregisterRefresh(screenName);
     };
   }, [screenName, handleRefresh, registerRefresh, unregisterRefresh]);

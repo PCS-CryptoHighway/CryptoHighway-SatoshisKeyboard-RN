@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import AppContainer from '../../components/AppContainer';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button';
@@ -7,7 +7,7 @@ import ProgressBar from './ProgressBar';
 import styles from './styles';
 import { ImageSourcePropType, Platform, View } from 'react-native';
 import Spacer from '../../components/Spacer';
-import Username from './Username';
+import Username, { validateUsername } from './Username';
 import AvatarSelect from './AvatarSelect';
 import Storyboard from './Storyboard';
 import { AuthParamList } from '../../navigations/types';
@@ -24,6 +24,12 @@ const PERCENT_MAP: Record<Step, number> = {
   story: 100,
 };
 
+// Google'dan gelen ismi username formatına çevir (boşlukları kaldır, küçük harf yap)
+const sanitizeGoogleName = (name?: string): string => {
+  if (!name) return '';
+  return name.replace(/\s+/g, '').toLowerCase().slice(0, 30);
+};
+
 type StoryboardScreenProps = NativeStackScreenProps<
   AuthParamList,
   'Storyboard'
@@ -38,14 +44,28 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   const percent = useMemo(() => PERCENT_MAP[step], [step]);
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
 
-  const [username, setUsername] = useState(name ?? '');
+  const [username, setUsername] = useState(sanitizeGoogleName(name));
   const [selectedAvatar, setSelectedAvatar] =
     useState<ImageSourcePropType | null>(null);
 
-  const [disabled, setDisabled] = useState<boolean>(false);
+  const [isUsernameValid, setIsUsernameValid] = useState(() =>
+    validateUsername(sanitizeGoogleName(name)).isValid,
+  );
+  const [storyDisabled, setStoryDisabled] = useState(false);
+
+  const onUsernameValidChange = useCallback((isValid: boolean) => {
+    setIsUsernameValid(isValid);
+  }, []);
+
+  // Button disabled durumu step'e göre belirlenir
+  const disabled = useMemo(() => {
+    if (step === 'username') return !isUsernameValid;
+    if (step === 'story') return storyDisabled;
+    return false;
+  }, [step, isUsernameValid, storyDisabled]);
 
   useEffect(() => {
-    if (step === 'story') setDisabled(true);
+    if (step === 'story') setStoryDisabled(true);
   }, [step]);
 
   const handleContinue = async () => {
@@ -69,7 +89,11 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
       <Spacer height={verticalScale(16)} />
       <View style={styles.container}>
         {step === 'username' && (
-          <Username value={username} onChange={setUsername} />
+          <Username
+            value={username}
+            onChange={setUsername}
+            onValidChange={onUsernameValidChange}
+          />
         )}
         {step === 'avatar' && (
           <AvatarSelect
@@ -81,7 +105,7 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
           />
         )}
         {step === 'story' && (
-          <Storyboard onSequenceEnd={() => setDisabled(false)} />
+          <Storyboard onSequenceEnd={() => setStoryDisabled(false)} />
         )}
       </View>
       <Button

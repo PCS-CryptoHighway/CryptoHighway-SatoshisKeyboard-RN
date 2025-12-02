@@ -68,7 +68,7 @@ export const signInWithPassword = async (email: string, password: string) => {
 export const signInWithGoogle = async () => {
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-
+    await GoogleSignin.signOut();
     const { data, type } = await GoogleSignin.signIn();
     if (type === 'cancelled') {
       const error = {

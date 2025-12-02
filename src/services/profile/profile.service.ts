@@ -14,9 +14,20 @@ export const getProfile = async (id: string) => {
       hasError: Boolean(error),
     });
     if (error) {
-      logger.error('getProfile error', error);
-      if (error?.status === 404) {
-        logger.warn('getProfile not found', { id });
+      logger.info('getProfile error details', error);
+      // 404: Kullanıcı bulunamadı
+      // 403 + INVALID_CREDENTIAL: Kullanıcı backend'de henüz oluşturulmamış (Google sign-in sonrası)
+      const isNotFound = error?.status === 404;
+      const isNewUser =
+        error?.status === 403 &&
+        (error?.code === 'INVALID_CREDENTIAL' ||
+          error?.code === 'INVALID_CREDENTİAL'); // Backend Türkçe karakter dönüyor
+      if (isNotFound || isNewUser) {
+        logger.warn('getProfile - profile not found or new user', {
+          id,
+          status: error?.status,
+          code: error?.code,
+        });
         return { data: null, error: undefined };
       }
       return { data: undefined, error: toAppError(error) };
