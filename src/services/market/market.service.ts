@@ -171,3 +171,21 @@ export const getTrades = async ({ cursor, limit }: ListParams) => {
     throw toAppError(error);
   }
 };
+
+export type CloseAllSide = 'LONG' | 'SHORT';
+
+export const closeAllPositions = async (side?: CloseAllSide) => {
+  try {
+    const { error } = await apiClient.delete('/positions/close-all', {
+      params: side ? { side } : undefined,
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('closeAllPositions success', { side: side ?? null });
+    return;
+  } catch (error) {
+    logger.error('closeAllPositions error', error);
+    throw toAppError(error);
+  }
+};
