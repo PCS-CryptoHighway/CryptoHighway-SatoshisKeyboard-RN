@@ -33,6 +33,18 @@ const SignalScreen = () => {
     signal?.mediumTermProbability ?? 'Medium Term Probability';
   const longTermLabel = signal?.longTermProbability ?? 'Long Term Probability';
 
+  // MTPI için progress (pozitif → right, negatif → left)
+  const mtpiRight =
+    signal?.mtpiValue && signal.mtpiValue > 0 ? Math.abs(signal.mtpiValue) : 0;
+  const mtpiLeft =
+    signal?.mtpiValue && signal.mtpiValue < 0 ? Math.abs(signal.mtpiValue) : 0;
+
+  // LTPI için progress (pozitif → right, negatif → left)
+  const ltpiRight =
+    signal?.ltpiValue && signal.ltpiValue > 0 ? Math.abs(signal.ltpiValue) : 0;
+  const ltpiLeft =
+    signal?.ltpiValue && signal.ltpiValue < 0 ? Math.abs(signal.ltpiValue) : 0;
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -110,8 +122,8 @@ const SignalScreen = () => {
             </Text>
           </View>
           <RingChart
-            rightProgress={signal?.mtpiValue ?? 0}
-            leftProgress={0.0}
+            rightProgress={mtpiRight}
+            leftProgress={mtpiLeft}
             label="MTPI"
           />
 
@@ -134,8 +146,8 @@ const SignalScreen = () => {
             </Text>
           </View>
           <RingChart
-            rightProgress={0.0}
-            leftProgress={signal?.ltpiValue ?? 0}
+            rightProgress={ltpiRight}
+            leftProgress={ltpiLeft}
             label="LTPI"
           />
         </View>

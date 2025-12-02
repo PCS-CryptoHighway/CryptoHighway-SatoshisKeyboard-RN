@@ -266,5 +266,33 @@
       "score": "Score",
       "empty": "No leaderboard data yet."
     }
+  },
+  "profileScreen": {
+    "wallet": {
+      "title": "Wallet",
+      "description": "Your wallet information will be displayed here."
+    },
+    "sales": {
+      "title": "Sales History",
+      "empty": "No sales yet.",
+      "seeAll": "See all"
+    },
+    "inventory": {
+      "title": "Inventory",
+      "empty": "No items yet.",
+      "seeAll": "See all"
+    },
+    "friends": {
+      "title": "Friends",
+      "emptyTitle": "No friends yet",
+      "emptyDescription": "Add players you meet to get matchmaking bonuses.",
+      "seeAll": "See all"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "emptyTitle": "No notifications yet",
+      "emptyDescription": "You will see notifications here when there are any",
+      "seeAll": "See all"
+    }
   }
 }

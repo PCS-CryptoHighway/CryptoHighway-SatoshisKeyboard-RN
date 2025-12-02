@@ -65,7 +65,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
     if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
       return theme.colors.text.muted2;
     }
-    return signal.ltpiValue >= 0 ? theme.colors.success : theme.colors.error;
+    return signal.ltpiValue >= 0 ? theme.colors.primary : theme.colors.error;
   }, [signal?.ltpiValue, theme.colors]);
 
   const handleCurrencyPress = useCallback(() => {

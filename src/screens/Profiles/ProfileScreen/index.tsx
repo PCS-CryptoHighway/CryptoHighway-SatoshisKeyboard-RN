@@ -18,49 +18,69 @@ import UnderlineButton from './UnderlineButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import Spacer from '../../../components/Spacer';
+import { useWallet } from '../../../hook/profile/profile.hook';
+import { useUserItems } from '../../../hook/inventory/inventory.hook';
+import { useMarketFeed } from '../../../hook/market/market.hook';
+import { useTranslation } from 'react-i18next';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
-  // Mock data - replace with real data from hooks
-  const walletBalance = '0.0004 BTC';
-  const userTrades = [
-    {
-      id: '1',
-      name: 'Diamond Sword',
-      quantity: 2,
-      price: '5000 USD',
-      image: '',
-    },
-    {
-      id: '2',
-      name: 'Golden Armor',
-      quantity: 1,
-      price: '3500 USD',
-      image: '',
-    },
-  ];
-  const userItems = [
-    {
-      id: '1',
-      name: 'Legendary Shield',
-      description: 'Epic defense item',
-      imageUrl: '',
-    },
-  ];
-  const friends = [
-    { id: '1', username: 'player123' },
-    { id: '2', username: 'cryptomaster' },
-  ];
-  const notifications = [
-    {
-      id: '1',
-      title: 'New Friend Request',
-      body: '@johndoe wants to be your friend',
-    },
-  ];
+  const { t } = useTranslation(undefined, { keyPrefix: 'profileScreen' });
 
-  const isLoading = false;
+  // Wallet
+  const {
+    data: wallet,
+    isLoading: isWalletLoading,
+    isError: isWalletError,
+  } = useWallet();
+
+  const walletBalance = React.useMemo(() => {
+    if (isWalletLoading) return '...';
+    if (!wallet || isWalletError) return '0 USD';
+    return `${wallet.usdBalance} USD`;
+  }, [isWalletLoading, isWalletError, wallet]);
+
+  // Trades (Sales History preview) - use first 3 trades
+  const {
+    data: tradesData,
+    isLoading: isTradesLoading,
+  } = useMarketFeed('trades');
+
+  const userTrades = React.useMemo(() => {
+    const items =
+      tradesData?.pages.flatMap(page => (page.data ? page.data : [])) ?? [];
+    return items.slice(0, 3);
+  }, [tradesData]);
+
+  // Inventory preview - use first 3 items
+  const { data: inventoryData, isLoading: isInventoryLoading } = useUserItems();
+
+  const userItems = React.useMemo(() => {
+    const items =
+      inventoryData?.pages.flatMap(page => (page.data ? page.data : [])) ?? [];
+    return items.slice(0, 3);
+  }, [inventoryData]);
+
+  // Friends & notifications - henüz backend entegrasyonu yok, mock olarak kalsın
+  const friends = React.useMemo(
+    () => [
+      { id: '1', username: 'player123' },
+      { id: '2', username: 'cryptomaster' },
+    ],
+    [],
+  );
+
+  const notifications = React.useMemo(
+    () => [
+      {
+        id: '1',
+        title: 'New Friend Request',
+        body: '@johndoe wants to be your friend',
+      },
+    ],
+    [],
+  );
 
   return (
     <View
@@ -84,7 +104,7 @@ const ProfileScreen = () => {
             <Text
               style={{ color: theme.colors.text.muted2, textAlign: 'center' }}
             >
-              Your wallet information will be displayed here.
+              {t('wallet.description')}
             </Text>
           </View>
         </ProfileItem>
@@ -92,10 +112,10 @@ const ProfileScreen = () => {
         {/* Sales History / Trade */}
         <ProfileItem
           icon={<CalendarBlank color={theme.colors.text.muted2} />}
-          text="Sales History"
+          text={t('sales.title')}
           onPress={() => navigation.navigate('SalesHistory')}
         >
-          {isLoading ? (
+          {isTradesLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : userTrades.length === 0 ? (
             <Text
@@ -105,23 +125,23 @@ const ProfileScreen = () => {
                 paddingVertical: 12,
               }}
             >
-              No Sales Yet!
+              {t('sales.empty')}
             </Text>
           ) : (
             <View>
-              {userTrades.slice(0, 3).map(item => (
+              {userTrades.map(item => (
                 <TradeItem
                   key={item.id}
-                  tradeText={item.name}
-                  quantity={item.quantity}
-                  price={item.price}
-                  imageName={item.image}
+                  tradeText={item.symbol}
+                  quantity={1}
+                  price={item.sizeUsd}
+                  imageName={''}
                   onClose={() => console.log('Close trade', item.id)}
                 />
               ))}
               <UnderlineButton
-                text="See all"
-                onPress={() => console.log('Navigate to trades')}
+                text={t('sales.seeAll')}
+                onPress={() => navigation.navigate('SalesHistory')}
               />
             </View>
           )}
@@ -130,10 +150,10 @@ const ProfileScreen = () => {
         {/* Inventory */}
         <ProfileItem
           icon={<Storefront color={theme.colors.text.muted2} />}
-          text="Inventory"
+          text={t('inventory.title')}
           onPress={() => navigation.navigate('Inventory')}
         >
-          {isLoading ? (
+          {isInventoryLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : userItems.length === 0 ? (
             <Text
@@ -143,11 +163,11 @@ const ProfileScreen = () => {
                 paddingVertical: 12,
               }}
             >
-              No Items Yet!
+              {t('inventory.empty')}
             </Text>
           ) : (
             <View>
-              {userItems.slice(0, 3).map(item => (
+              {userItems.map(item => (
                 <InventoryItem
                   key={item.id}
                   title={item.name}
@@ -156,7 +176,7 @@ const ProfileScreen = () => {
                 />
               ))}
               <UnderlineButton
-                text="See all"
+                text={t('inventory.seeAll')}
                 onPress={() => navigation.navigate('Inventory')}
               />
             </View>
@@ -166,10 +186,10 @@ const ProfileScreen = () => {
         {/* Friends */}
         <ProfileItem
           icon={<Users color={theme.colors.text.muted2} />}
-          text="Friends"
+          text={t('friends.title')}
           onPress={() => navigation.navigate('Friends')}
         >
-          {isLoading ? (
+          {false ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : friends.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
@@ -180,7 +200,7 @@ const ProfileScreen = () => {
                   fontSize: 12,
                 }}
               >
-                No friends yet
+                {t('friends.emptyTitle')}
               </Text>
               <Text
                 style={{
@@ -190,7 +210,7 @@ const ProfileScreen = () => {
                   marginTop: 4,
                 }}
               >
-                Add players you meet to get matchmaking bonuses.
+                {t('friends.emptyDescription')}
               </Text>
             </View>
           ) : (
@@ -199,7 +219,7 @@ const ProfileScreen = () => {
                 <FriendsItem key={item.id} username={item.username} />
               ))}
               <UnderlineButton
-                text="See all"
+                text={t('friends.seeAll')}
                 onPress={() => navigation.navigate('Friends')}
               />
             </View>
@@ -209,10 +229,10 @@ const ProfileScreen = () => {
         {/* Notifications */}
         <ProfileItem
           icon={<Mail color={theme.colors.text.muted2} />}
-          text="Notifications"
+          text={t('notifications.title')}
           onPress={() => navigation.navigate('Notifications')}
         >
-          {isLoading ? (
+          {false ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : notifications.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
@@ -223,7 +243,7 @@ const ProfileScreen = () => {
                   fontSize: 12,
                 }}
               >
-                No notifications yet
+                {t('notifications.emptyTitle')}
               </Text>
               <Text
                 style={{
@@ -233,7 +253,7 @@ const ProfileScreen = () => {
                   marginTop: 4,
                 }}
               >
-                You will see notifications here when there are any
+                {t('notifications.emptyDescription')}
               </Text>
             </View>
           ) : (
