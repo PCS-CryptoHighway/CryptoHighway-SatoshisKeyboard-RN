@@ -55,9 +55,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
     }
     const value = signal.ltpiValue;
     const prefix = value >= 0 ? '+' : '';
-    // Yüzdelik değer olarak göster (0-100 arası değer * 100 veya direkt)
-    const displayValue =
-      Math.abs(value) < 1 ? (value * 100).toFixed(0) : value.toFixed(0);
+    // Backend zaten normalize edilmiş bir skor dönüyor; ekstra çarpma yapmadan göster
+    const displayValue = value.toFixed(2);
     return `${prefix}${displayValue}`;
   }, [signal?.ltpiValue]);
 
