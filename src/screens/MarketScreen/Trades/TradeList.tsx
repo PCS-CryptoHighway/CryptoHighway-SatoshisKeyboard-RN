@@ -36,11 +36,15 @@ import { createUILogger } from '../../../utils/logger';
 import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
 import { removeTrailingZeros } from '../../../utils/price';
 import { useTranslation } from 'react-i18next';
+import { SheetAPI } from '../../../store/sheetStore';
+import { TpSlBody } from '../../../components/Sheet/TpSlBody';
 
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
   ListHeaderComponent?: React.ReactElement;
   StickyHeaderComponent?: React.ReactElement;
+  enableButtons?: boolean;
+  onPress?: () => void;
 };
 
 type MarketItem = IPosition | IOrder | ITrades;
@@ -145,7 +149,16 @@ export type TradeListHandle = {
 };
 
 const TradeList = forwardRef<TradeListHandle, TradeListProps>(
-  ({ filter, ListHeaderComponent, StickyHeaderComponent }, ref) => {
+  (
+    {
+      filter,
+      ListHeaderComponent,
+      StickyHeaderComponent,
+      enableButtons = true,
+      onPress,
+    },
+    ref,
+  ) => {
     const { theme } = useTheme();
     const { t } = useTranslation(undefined, { keyPrefix: 'trades' });
     const internalListRef = useRef<SectionList>(null);
@@ -301,24 +314,95 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
             : undefined;
 
         if (filter === 'positions') {
+          const position = item as IPosition;
           return (
             <TradeCard
               {...mapPositionToCard(
                 item as IPosition,
-                id => closePositionMutation.mutate(id),
+                id => {
+                  if (!enableButtons) return;
+                  closePositionMutation.mutate(id);
+                },
                 currentPrice,
               )}
+              showActions={enableButtons}
+              onPressTpSl={
+                enableButtons
+                  ? () => {
+                      SheetAPI.open(
+                        'custom',
+                        {
+                          render: sheetId => (
+                            <TpSlBody
+                              id={sheetId}
+                              initialStopLoss=""
+                              initialTakeProfit=""
+                              onSave={(tp, sl) => {
+                                console.log('POSITION TP/SL save', {
+                                  id: position.id,
+                                  tp,
+                                  sl,
+                                });
+                              }}
+                            />
+                          ),
+                        },
+                        {
+                          snapPoints: ['30%'],
+                          allowBackdropClose: true,
+                          wrapWithBase: true,
+                        },
+                      );
+                    }
+                  : undefined
+              }
+              onPress={onPress}
             />
           );
         }
         if (filter === 'orders') {
+          const order = item as IOrder;
           return (
             <TradeCard
               {...mapOrderToCard(
                 item as IOrder,
-                id => closeOrderMutation.mutate(id),
+                id => {
+                  if (!enableButtons) return;
+                  closeOrderMutation.mutate(id);
+                },
                 currentPrice,
               )}
+              showActions={enableButtons}
+              onPressTpSl={
+                enableButtons
+                  ? () => {
+                      SheetAPI.open(
+                        'custom',
+                        {
+                          render: sheetId => (
+                            <TpSlBody
+                              id={sheetId}
+                              initialStopLoss=""
+                              initialTakeProfit=""
+                              onSave={(tp, sl) => {
+                                console.log('ORDER TP/SL save', {
+                                  id: order.id,
+                                  tp,
+                                  sl,
+                                });
+                              }}
+                            />
+                          ),
+                        },
+                        {
+                          snapPoints: ['30%'],
+                          allowBackdropClose: true,
+                          wrapWithBase: true,
+                        },
+                      );
+                    }
+                  : undefined
+              }
             />
           );
         }
