@@ -33,6 +33,8 @@ type TradeCardProps = {
 
   onPressTpSl?: () => void;
   onPressClose?: () => void;
+  onPress?: () => void;
+  showActions?: boolean;
 };
 
 type InfoRowProps = {
@@ -75,6 +77,8 @@ const TradeCard: React.FC<TradeCardProps> = ({
   closedAt,
   onPressTpSl,
   onPressClose,
+  onPress,
+  showActions = true,
 }) => {
   const { theme } = useTheme();
   const isLong = side === 'LONG';
@@ -84,18 +88,19 @@ const TradeCard: React.FC<TradeCardProps> = ({
   const isOrder = variant === 'ORDER';
   const isTrade = variant === 'TRADE';
 
-  const hasFooterActions = !isTrade;
+  const hasFooterActions = !isTrade && showActions;
 
   // amount rengini +/- göre ayarla (string içinden - var mı diye bakıyoruz)
   const isPnlNegative = pnlUsd?.includes('-');
   const pnlColor = isPnlNegative ? theme.colors.error : theme.colors.primary;
 
   return (
-    <View
+    <Pressable
       style={[
         styles.card,
         { backgroundColor: theme.colors.surface + 'A6' }, // yarı saydam bg
       ]}
+      onPress={onPress}
     >
       {/* Header */}
       <View
@@ -245,7 +250,7 @@ const TradeCard: React.FC<TradeCardProps> = ({
           </Pressable>
         </View>
       )}
-    </View>
+    </Pressable>
   );
 };
 

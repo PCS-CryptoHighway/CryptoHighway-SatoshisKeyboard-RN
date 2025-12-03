@@ -19,11 +19,16 @@ import React, { useRef } from 'react';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useScreenRefresh } from '../../store/refreshStore';
 import TradeList, { TradeListHandle } from '../MarketScreen/Trades/TradeList';
+import { useNavigation } from '@react-navigation/native';
+import { SilkroadTabParamList } from '../../navigations/types';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
   const listRef = useRef<TradeListHandle | null>(null);
   const { data: signal } = useCurrentSignal();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
 
   // Sayfa yenileme için hook - scroll to top + data refresh
   useScreenRefresh('Signal', listRef);
@@ -56,6 +61,12 @@ const SignalScreen = () => {
         <TradeList
           ref={listRef}
           filter="positions"
+          enableButtons={false}
+          onPress={() => {
+            navigation.navigate('Game', {
+              screen: 'Market',
+            });
+          }}
           ListHeaderComponent={
             <View style={{ paddingBottom: verticalScale(20) }}>
               <TruePositionsCard />
