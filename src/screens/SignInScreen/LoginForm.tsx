@@ -170,7 +170,7 @@ export const LoginForm = () => {
         name="identifier"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');
@@ -201,7 +201,7 @@ export const LoginForm = () => {
         name="password"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');
