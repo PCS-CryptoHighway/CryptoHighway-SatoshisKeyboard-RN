@@ -8,64 +8,125 @@ import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { formatNumberShort } from '../../../utils/price';
 
 const MIN_MARGIN = 1;
+const MIN_PERCENT = 1;
+const MAX_PERCENT = 100;
+
+// Büyük bakiyeleri güvenli şekilde BigInt'e çevir
+const parseBigInt = (value?: string | null): bigint => {
+  if (!value) return 0n;
+  const cleaned = value.replace(/[^0-9]/g, '');
+  if (!cleaned) return 0n;
+  try {
+    return BigInt(cleaned);
+  } catch {
+    return 0n;
+  }
+};
+
+const safeMarginFromText = (text: string): string => {
+  const cleaned = text.replace(/[^0-9]/g, '');
+  if (!cleaned) return MIN_MARGIN.toString();
+  // Leading zero temizliği
+  const trimmed = cleaned.replace(/^0+(?=\d)/, '');
+  return trimmed || MIN_MARGIN.toString();
+};
 
 const MarginCard = () => {
   const { data } = useWallet();
 
-  const rawBalance = data?.usdBalance;
-  const usdBalance = rawBalance ? Number(rawBalance) : 0;
+  const walletBalanceStr = data?.usdBalance ?? '0';
+  const walletBalanceBig = useMemo(
+    () => parseBigInt(walletBalanceStr),
+    [walletBalanceStr],
+  );
+
   const marginUsd = useOpenOrderStore(state => state.marginUsd);
   const setMarginUsd = useOpenOrderStore(state => state.setMarginUsd);
 
-  const clampToBalance = useCallback(
-    (value: number) => {
-      const maxSlider =
-        usdBalance > MIN_MARGIN ? usdBalance : MIN_MARGIN + 1000;
-      const upper = usdBalance > 0 ? usdBalance : maxSlider;
-      const safeValue = Math.min(Math.max(value, MIN_MARGIN), upper);
-      return Number.isFinite(safeValue) ? safeValue : MIN_MARGIN;
+  const clampMarginToWallet = useCallback(
+    (rawText: string): string => {
+      const safeText = safeMarginFromText(rawText);
+      const marginBig = parseBigInt(safeText);
+
+      if (walletBalanceBig <= 0n) {
+        // Cüzdan boşsa en az MIN_MARGIN kullan
+        return MIN_MARGIN.toString();
+      }
+
+      const minBig = BigInt(MIN_MARGIN);
+      let clamped = marginBig;
+
+      if (clamped < minBig) clamped = minBig;
+      if (clamped > walletBalanceBig) clamped = walletBalanceBig;
+
+      return clamped.toString();
     },
-    [usdBalance],
+    [walletBalanceBig],
   );
 
   const handleInputChange = useCallback(
     (text: string) => {
-      const formattedText = text.replace(/[^0-9]/g, '');
-      if (!formattedText) {
-        setMarginUsd(MIN_MARGIN.toString());
-        return;
-      }
-      const numericVal = Number.parseInt(formattedText, 10);
-      const clamped = clampToBalance(numericVal);
-      setMarginUsd(Math.round(clamped).toString());
+      const clamped = clampMarginToWallet(text);
+      setMarginUsd(clamped);
     },
-    [clampToBalance, setMarginUsd],
+    [clampMarginToWallet, setMarginUsd],
   );
 
   const handleSliderChange = useCallback(
-    (val: number) => {
-      const clamped = clampToBalance(val);
-      setMarginUsd(Math.round(clamped).toString());
+    (percent: number) => {
+      if (walletBalanceBig <= 0n) {
+        setMarginUsd(MIN_MARGIN.toString());
+        return;
+      }
+
+      const safePercent = Math.min(
+        MAX_PERCENT,
+        Math.max(MIN_PERCENT, Math.round(percent)),
+      );
+
+      const percentBig = BigInt(safePercent);
+      const marginBig = (walletBalanceBig * percentBig) / BigInt(100);
+      const minBig = BigInt(MIN_MARGIN);
+      const finalMargin =
+        marginBig < minBig ? minBig : marginBig > walletBalanceBig ? walletBalanceBig : marginBig;
+
+      setMarginUsd(finalMargin.toString());
     },
-    [clampToBalance, setMarginUsd],
+    [setMarginUsd, walletBalanceBig],
   );
 
+  // Slider'ı yüzde (1-100) bazlı çalıştırıyoruz, gerçek margin BigInt ile hesaplanıyor
   const sliderValue = useMemo(() => {
-    const numericVal = Number.parseInt(marginUsd, 10);
-    if (Number.isNaN(numericVal)) {
-      return MIN_MARGIN;
+    if (walletBalanceBig <= 0n) {
+      return MIN_PERCENT;
     }
-    return clampToBalance(numericVal);
-  }, [marginUsd, clampToBalance]);
 
-  useEffect(() => {
-    if (usdBalance > 0) {
-      const numericVal = Number.parseInt(marginUsd, 10) || MIN_MARGIN;
-      if (numericVal > usdBalance) {
-        setMarginUsd(Math.round(clampToBalance(usdBalance)).toString());
-      }
+    const currentMarginBig = parseBigInt(marginUsd);
+    if (currentMarginBig <= 0n) {
+      return MIN_PERCENT;
     }
-  }, [usdBalance, marginUsd, setMarginUsd, clampToBalance]);
+
+    const percent =
+      Number((currentMarginBig * BigInt(100)) / walletBalanceBig) || MIN_PERCENT;
+
+    if (!Number.isFinite(percent)) {
+      return MIN_PERCENT;
+    }
+
+    return Math.min(MAX_PERCENT, Math.max(MIN_PERCENT, Math.round(percent)));
+  }, [marginUsd, walletBalanceBig]);
+
+  // Eğer manuel girilen margin cüzdan bakiyesini aşarsa BigInt ile tekrar sınırla
+  useEffect(() => {
+    if (walletBalanceBig <= 0n) return;
+
+    const currentMarginBig = parseBigInt(marginUsd);
+    if (currentMarginBig > walletBalanceBig) {
+      setMarginUsd(walletBalanceBig.toString());
+    } else if (currentMarginBig < BigInt(MIN_MARGIN)) {
+      setMarginUsd(BigInt(MIN_MARGIN).toString());
+    }
+  }, [walletBalanceBig, marginUsd, setMarginUsd]);
 
   return (
     <View>
@@ -81,8 +142,8 @@ const MarginCard = () => {
       />
       <View style={styles.sliderWrapper}>
         <SliderControl
-          min={MIN_MARGIN}
-          max={usdBalance > MIN_MARGIN ? usdBalance : MIN_MARGIN + 1000}
+          min={MIN_PERCENT}
+          max={MAX_PERCENT}
           value={sliderValue}
           onChange={handleSliderChange}
           showHint={false}
