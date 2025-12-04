@@ -294,5 +294,57 @@
       "emptyDescription": "You will see notifications here when there are any",
       "seeAll": "See all"
     }
+  },
+  "friendsScreen": {
+    "tabs": {
+      "friends": "Friends",
+      "requests": "Requests"
+    },
+    "empty": {
+      "friends": "No friends yet. Add players you meet to get matchmaking bonuses.",
+      "requests": "No friend requests yet."
+    },
+    "deleteDialog": {
+      "title": "Delete Friend",
+      "message": "Are you sure you want to delete this friend?",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
+    "acceptDialog": {
+      "title": "Accept Request",
+      "message": "Are you sure you want to accept this request?",
+      "accept": "Accept",
+      "cancel": "Cancel"
+    },
+    "rejectDialog": {
+      "title": "Reject Request",
+      "message": "Are you sure you want to reject this request?",
+      "reject": "Reject",
+      "cancel": "Cancel"
+    }
+  },
+  "notificationsScreen": {
+    "filters": {
+      "all": "All",
+      "marketplace": "Marketplace",
+      "trade": "Trade",
+      "social": "Social",
+      "system": "System",
+      "marketing": "Marketing"
+    },
+    "header": {
+      "all": "All Notifications",
+      "specific": "{{filter}} Notifications"
+    },
+    "markAll": "Mark all as read",
+    "emptyTitle": "No notifications yet",
+    "emptyDescription": "You'll see notifications here when they arrive.",
+    "topics": {
+      "MARKETPLACE": "Marketplace",
+      "TRADE": "Trade",
+      "SOCIAL": "Social",
+      "SYSTEM": "System",
+      "MARKETING": "Marketing"
+    }
   }
 }

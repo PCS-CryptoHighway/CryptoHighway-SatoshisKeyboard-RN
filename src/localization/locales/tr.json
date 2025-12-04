@@ -5,5 +5,57 @@
     "subtitle": "Deneyerek öğren, risk yok,",
     "subtitle2": "%100 ücretsiz",
     "button": "Başla"
+  },
+  "friendsScreen": {
+    "tabs": {
+      "friends": "Arkadaşlar",
+      "requests": "İstekler"
+    },
+    "empty": {
+      "friends": "Henüz arkadaş yok. Tanıştığınız oyuncuları ekleyerek eşleşme bonusları kazanın.",
+      "requests": "Henüz arkadaşlık isteği yok."
+    },
+    "deleteDialog": {
+      "title": "Arkadaşı Sil",
+      "message": "Bu arkadaşı silmek istediğinize emin misiniz?",
+      "cancel": "İptal",
+      "delete": "Sil"
+    },
+    "acceptDialog": {
+      "title": "İsteği Kabul Et",
+      "message": "Bu isteği kabul etmek istediğinize emin misiniz?",
+      "accept": "Kabul Et",
+      "cancel": "İptal"
+    },
+    "rejectDialog": {
+      "title": "İsteği Reddet",
+      "message": "Bu isteği reddetmek istediğinize emin misiniz?",
+      "reject": "Reddet",
+      "cancel": "İptal"
+    }
+  },
+  "notificationsScreen": {
+    "filters": {
+      "all": "Tümü",
+      "marketplace": "Pazar",
+      "trade": "Trade",
+      "social": "Sosyal",
+      "system": "Sistem",
+      "marketing": "Pazarlama"
+    },
+    "header": {
+      "all": "Tüm Bildirimler",
+      "specific": "{{filter}} Bildirimleri"
+    },
+    "markAll": "Tümünü okundu işaretle",
+    "emptyTitle": "Henüz bildirim yok",
+    "emptyDescription": "Bir şeyler olduğunda bildirimler burada görünecek.",
+    "topics": {
+      "MARKETPLACE": "Pazar",
+      "TRADE": "Trade",
+      "SOCIAL": "Sosyal",
+      "SYSTEM": "Sistem",
+      "MARKETING": "Pazarlama"
+    }
   }
 }
