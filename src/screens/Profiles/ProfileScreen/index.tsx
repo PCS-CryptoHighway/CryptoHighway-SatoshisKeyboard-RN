@@ -9,6 +9,7 @@ import Users from '../../../assets/icons/Users.svg';
 import Storefront from '../../../assets/icons/Storefront.svg';
 import CalendarBlank from '../../../assets/icons/CalendarBlank.svg';
 import Mail from '../../../assets/icons/email.svg';
+import Signal from '../../../assets/icons/signal.svg';
 import ProfileItem from './ProfileItem';
 import TradeItem from './TradeItem';
 import InventoryItem from './InventoryItem';
@@ -18,15 +19,21 @@ import UnderlineButton from './UnderlineButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import Spacer from '../../../components/Spacer';
-import { useWallet } from '../../../hook/profile/profile.hook';
+import { useWallet, useFriends } from '../../../hook/profile/profile.hook';
 import { useUserItems } from '../../../hook/inventory/inventory.hook';
 import { useMarketFeed } from '../../../hook/market/market.hook';
+import { useLatestNotifications } from '../../../hook/notification.hook';
+import { NotificationTopic } from '../../../services/notification/notification.types';
+import { triggerFullRefresh } from '../../../store/refreshStore';
 import { useTranslation } from 'react-i18next';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { t } = useTranslation(undefined, { keyPrefix: 'profileScreen' });
+  const { t: tNotificationLabels } = useTranslation(undefined, {
+    keyPrefix: 'notificationsScreen',
+  });
 
   // Wallet
   const {
@@ -60,25 +67,74 @@ const ProfileScreen = () => {
     return items.slice(0, 3);
   }, [inventoryData]);
 
-  // Friends & notifications - henüz backend entegrasyonu yok, mock olarak kalsın
-  const friends = React.useMemo(
-    () => [
-      { id: '1', username: 'player123' },
-      { id: '2', username: 'cryptomaster' },
-    ],
-    [],
+  // Friends - hook ile backend'den çekiliyor
+  const { data: friendsData, isLoading: isFriendsLoading } = useFriends();
+
+  const friends = React.useMemo(() => {
+    if (!friendsData) return [];
+    return friendsData.pages.flatMap(page => page.data).slice(0, 3);
+  }, [friendsData]);
+
+  const getNotificationIcon = React.useCallback(
+    (topic?: NotificationTopic | null) => {
+      switch (topic) {
+        case 'MARKETPLACE':
+          return (
+            <Storefront
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'TRADE':
+          return (
+            <Wallet
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'SYSTEM':
+          return (
+            <Signal
+              fill={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'MARKETING':
+          return (
+            <Mail
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'SOCIAL':
+          return (
+            <Users
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        default:
+          return (
+            <Users
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+      }
+    },
+    [theme.colors.text.muted2],
   );
 
-  const notifications = React.useMemo(
-    () => [
-      {
-        id: '1',
-        title: 'New Friend Request',
-        body: '@johndoe wants to be your friend',
-      },
-    ],
-    [],
-  );
+  const { data: latestNotifications, isLoading: isNotificationsLoading } =
+    useLatestNotifications(3);
+
+  const notifications = latestNotifications ?? [];
 
   return (
     <View
@@ -185,9 +241,13 @@ const ProfileScreen = () => {
         <ProfileItem
           icon={<Users color={theme.colors.text.muted2} />}
           text={t('friends.title')}
-          onPress={() => navigation.navigate('Friends')}
+          onPress={() => {
+            navigation.navigate('Friends');
+            // FriendsScreen'e gidince refresh tetikle
+            triggerFullRefresh('Friends');
+          }}
         >
-          {false ? (
+          {isFriendsLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : friends.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
@@ -213,13 +273,20 @@ const ProfileScreen = () => {
             </View>
           ) : (
             <View>
-              {friends.slice(0, 3).map(item => (
-                <FriendsItem key={item.id} username={item.username} />
+              {friends.map(item => (
+                <FriendsItem
+                  key={item.id}
+                  username={item.username}
+                  avatar={item.avatarUrl}
+                />
               ))}
-              <UnderlineButton
-                text={t('friends.seeAll')}
-                onPress={() => navigation.navigate('Friends')}
-              />
+              {friendsData &&
+                friendsData.pages.flatMap(page => page.data).length > 3 && (
+                  <UnderlineButton
+                    text={t('friends.seeAll')}
+                    onPress={() => navigation.navigate('Friends')}
+                  />
+                )}
             </View>
           )}
         </ProfileItem>
@@ -230,7 +297,7 @@ const ProfileScreen = () => {
           text={t('notifications.title')}
           onPress={() => navigation.navigate('Notifications')}
         >
-          {false ? (
+          {isNotificationsLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : notifications.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
@@ -256,24 +323,20 @@ const ProfileScreen = () => {
             </View>
           ) : (
             <View>
-              {notifications.slice(0, 3).map(item => (
+              {notifications.map(item => (
                 <NotificationsItem
                   key={item.id}
-                  icon={
-                    <Users
-                      color={theme.colors.text.muted2}
-                      width={horizontalScale(20)}
-                      height={horizontalScale(20)}
-                    />
-                  }
-                  notificationName="Social"
+                  icon={getNotificationIcon(item.topic)}
+                  notificationName={tNotificationLabels(
+                    `topics.${item.topic ?? 'SYSTEM'}`,
+                  )}
                   title={item.title}
                   description={item.body}
                 />
               ))}
               <UnderlineButton
-                text="See all"
-                onPress={() => console.log('Navigate to notifications')}
+                text={t('notifications.seeAll')}
+                onPress={() => navigation.navigate('Notifications')}
               />
             </View>
           )}

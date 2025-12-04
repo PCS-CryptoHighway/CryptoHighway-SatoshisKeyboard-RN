@@ -88,7 +88,7 @@ export default StyleSheet.create({
   actionBar: {
     flexDirection: 'row',
     width: '100%',
-    height: verticalScale(32),
+    height: verticalScale(34),
     borderRadius: moderateScale(8),
     overflow: 'hidden',
   },

@@ -35,8 +35,8 @@ type SliderControlProps = {
 const clamp = (val: number, min: number, max: number) =>
   Math.min(Math.max(val, min), max);
 
-const THUMB_SIZE = 8;
-const TRACK_HEIGHT = 2;
+const THUMB_SIZE = 10;
+const TRACK_HEIGHT = 4;
 
 const SliderControl = ({
   min,
@@ -229,6 +229,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     overflow: 'visible',
     width: '100%',
+    opacity: 0.8,
   },
   sideLabel: {
     fontFamily: 'DMSans-Medium',

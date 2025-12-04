@@ -49,6 +49,8 @@ export const SCREEN_QUERY_KEYS: Record<string, string[][]> = {
   Signal: [['signal']],
   Leaderboard: [['leaderboard']],
   Profile: [['profile'], ['wallet'], ['user-items']],
+  Friends: [['friends'], ['friendRequests']],
+  Notifications: [['notifications']],
   Game: [['games']],
   MineRift: [['games']],
   MergeFall: [['games']],

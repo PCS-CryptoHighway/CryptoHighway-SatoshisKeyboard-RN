@@ -1,12 +1,17 @@
 import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   ActivityIndicator,
-  StyleSheet,
+  FlatList,
 } from 'react-native';
-import React, { useState, useMemo } from 'react';
+import React, {
+  useState,
+  useMemo,
+  useCallback,
+  useRef,
+  useEffect,
+} from 'react';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import SubHeader from '../../../components/SubHeader';
 import {
@@ -22,82 +27,210 @@ import NotificationsItem from '../ProfileScreen/NotificationsItem';
 import Users from '../../../assets/icons/Users.svg';
 import Storefront from '../../../assets/icons/Storefront.svg';
 import styles from './styles';
+import { useNotifications } from '../../../hook/notification.hook';
+import {
+  INotification,
+  NotificationTopic,
+} from '../../../services/notification/notification.types';
+import Wallet from '../../../assets/icons/Wallet.svg';
+import Signal from '../../../assets/icons/signal.svg';
+import Mail from '../../../assets/icons/email.svg';
+import { useTranslation } from 'react-i18next';
+import { useRefreshStore } from '../../../store/refreshStore';
+
+type FilterId =
+  | 'all'
+  | 'marketplace'
+  | 'trade'
+  | 'social'
+  | 'system'
+  | 'marketing';
+
+const filterConfig: Array<{ id: FilterId; topic?: NotificationTopic }> = [
+  { id: 'all' },
+  { id: 'marketplace', topic: 'MARKETPLACE' },
+  { id: 'trade', topic: 'TRADE' },
+  { id: 'social', topic: 'SOCIAL' },
+  { id: 'system', topic: 'SYSTEM' },
+  { id: 'marketing', topic: 'MARKETING' },
+];
 
 const NotificationsScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
-  const [selectedFilter, setSelectedFilter] = useState('all');
+  const { t } = useTranslation(undefined, { keyPrefix: 'notificationsScreen' });
+  const [selectedFilter, setSelectedFilter] = useState<FilterId>('all');
+  const [refreshing, setRefreshing] = useState(false);
+  const listRef = useRef<FlatList<INotification>>(null);
+  const { registerRefresh, unregisterRefresh } = useRefreshStore();
 
   // Filter tabs data
-  const notificationFilters: FilterItem[] = [
-    { id: 'marketplace', name: 'MarketPlace' },
-    { id: 'trade', name: 'Trade' },
-    { id: 'social', name: 'Social' },
-    { id: 'system', name: 'System' },
-    { id: 'marketing', name: 'Marketing' },
-  ];
+  const notificationFilters: FilterItem[] = useMemo(
+    () =>
+      filterConfig.map(filter => ({
+        id: filter.id,
+        name: t(`filters.${filter.id}`),
+      })),
+    [t],
+  );
 
-  // Mock data - Replace with real hook
-  const isLoading = false;
-  const notifications = [
-    {
-      id: '1',
-      type: 'social',
-      title: 'Friend Request',
-      body: '@johndoe wants to be your friend',
-    },
-    {
-      id: '2',
-      type: 'marketplace',
-      title: 'Item Sold',
-      body: 'Your item has been sold for 5000 USD',
-    },
-    {
-      id: '3',
-      type: 'system',
-      title: 'System Update',
-      body: 'New features are now available',
-    },
-  ];
+  const activeTopic =
+    filterConfig.find(filter => filter.id === selectedFilter)?.topic ?? 'ALL';
 
-  // Header title based on selected filter
+  const {
+    data,
+    isLoading,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage,
+    refetch,
+  } = useNotifications(activeTopic);
+
+  const notifications = data?.pages.flatMap(page => page.data) ?? [];
+
+  console.log({ notifications, activeTopic });
+
   const headerTitle = useMemo(() => {
-    if (selectedFilter === 'all') return 'All Notifications';
+    if (selectedFilter === 'all') return t('header.all');
     const selected = notificationFilters.find(f => f.id === selectedFilter);
-    return selected ? `${selected.name} Notifications` : 'Notifications';
-  }, [selectedFilter, notificationFilters]);
-
-  // Filter notifications based on selected filter
-  const filteredNotifications = useMemo(() => {
-    if (selectedFilter === 'all') return notifications;
-    return notifications.filter(n => n.type === selectedFilter);
-  }, [selectedFilter, notifications]);
+    return selected
+      ? t('header.specific', { filter: selected.name })
+      : t('header.all');
+  }, [selectedFilter, notificationFilters, t]);
 
   const handleMarkAllAsRead = () => {
     console.log('Mark all as read');
   };
 
-  const getIconForType = (type: string) => {
-    switch (type) {
-      case 'marketplace':
-        return (
-          <Storefront
-            color={theme.colors.text.muted2}
-            width={horizontalScale(20)}
-            height={horizontalScale(20)}
-          />
-        );
-      case 'social':
-      default:
-        return (
-          <Users
-            color={theme.colors.text.muted2}
-            width={horizontalScale(20)}
-            height={horizontalScale(20)}
-          />
-        );
+  const getIconForTopic = useCallback(
+    (topic?: NotificationTopic | null) => {
+      switch (topic) {
+        case 'MARKETPLACE':
+          return (
+            <Storefront
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'TRADE':
+          return (
+            <Wallet
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'SYSTEM':
+          return (
+            <Signal
+              fill={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'MARKETING':
+          return (
+            <Mail
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        case 'SOCIAL':
+          return (
+            <Users
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+        default:
+          return (
+            <Users
+              color={theme.colors.text.muted2}
+              width={horizontalScale(20)}
+              height={horizontalScale(20)}
+            />
+          );
+      }
+    },
+    [theme.colors.text.muted2],
+  );
+
+  const renderNotificationItem = useCallback(
+    ({ item }: { item: INotification }) => (
+      <NotificationsItem
+        key={item.id}
+        icon={getIconForTopic(item.topic)}
+        notificationName={t(`topics.${item.topic ?? 'SYSTEM'}`)}
+        title={item.title}
+        description={item.body}
+        isDetail={true}
+      />
+    ),
+    [getIconForTopic, t],
+  );
+
+  const handleLoadMore = () => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
     }
   };
+
+  const handleRefresh = useCallback(async () => {
+    // Scroll to top
+    if (listRef.current) {
+      listRef.current.scrollToOffset({ offset: 0, animated: true });
+    }
+
+    setRefreshing(true);
+    try {
+      await refetch();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [refetch]);
+
+  useEffect(() => {
+    // Title’a basınca global refresh tetiklenebilsin diye kaydediyoruz
+    registerRefresh('Notifications', handleRefresh);
+    return () => {
+      unregisterRefresh('Notifications');
+    };
+  }, [handleRefresh, registerRefresh, unregisterRefresh]);
+
+  const ListEmpty = () => (
+    <View style={styles.emptyContainer}>
+      <Text
+        style={[
+          styles.emptyTitle,
+          {
+            color: theme.colors.text.muted2,
+          },
+        ]}
+      >
+        {t('emptyTitle')}
+      </Text>
+      <Text
+        style={[
+          styles.emptySubtitle,
+          {
+            color: theme.colors.text.muted2,
+          },
+        ]}
+      >
+        {t('emptyDescription')}
+      </Text>
+    </View>
+  );
+
+  const ListFooter = () =>
+    isFetchingNextPage ? (
+      <View style={styles.centerContainer}>
+        <ActivityIndicator size="small" color={theme.colors.primary} />
+      </View>
+    ) : null;
 
   return (
     <View
@@ -120,8 +253,8 @@ const NotificationsScreen = () => {
       <GenericFilter
         items={notificationFilters}
         selectedId={selectedFilter}
-        onSelect={setSelectedFilter}
-        showAll={true}
+        onSelect={(id: string) => setSelectedFilter(id as FilterId)}
+        showAll={false}
         style={{
           marginHorizontal: horizontalScale(16),
           marginTop: verticalScale(12),
@@ -150,59 +283,34 @@ const NotificationsScreen = () => {
               },
             ]}
           >
-            Mark all as read
+            {t('markAll')}
           </Text>
         </TouchableOpacity>
       </View>
 
       {/* Content */}
-      {isLoading ? (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
-      ) : filteredNotifications.length === 0 ? (
-        <View style={styles.emptyContainer}>
-          <Text
-            style={[
-              styles.emptyTitle,
-              {
-                color: theme.colors.text.muted2,
-              },
-            ]}
-          >
-            No notifications yet
-          </Text>
-          <Text
-            style={[
-              styles.emptySubtitle,
-              {
-                color: theme.colors.text.muted2,
-              },
-            ]}
-          >
-            You will see notifications here when there are any
-          </Text>
-        </View>
-      ) : (
-        <ScrollView
-          style={styles.notificationsList}
-          showsVerticalScrollIndicator={false}
-        >
-          {filteredNotifications.map(notification => (
-            <NotificationsItem
-              key={notification.id}
-              icon={getIconForType(notification.type)}
-              notificationName={
-                notification.type.charAt(0).toUpperCase() +
-                notification.type.slice(1)
-              }
-              title={notification.title}
-              description={notification.body}
-              isDetail={true}
-            />
-          ))}
-        </ScrollView>
-      )}
+      <FlatList
+        ref={listRef}
+        data={notifications}
+        keyExtractor={item => item.id}
+        renderItem={renderNotificationItem}
+        contentContainerStyle={styles.notificationsList}
+        showsVerticalScrollIndicator={false}
+        refreshing={refreshing}
+        onRefresh={handleRefresh}
+        ListEmptyComponent={
+          isLoading ? (
+            <View style={styles.centerContainer}>
+              <ActivityIndicator size="large" color={theme.colors.primary} />
+            </View>
+          ) : (
+            ListEmpty
+          )
+        }
+        ListFooterComponent={ListFooter}
+        onEndReached={handleLoadMore}
+        onEndReachedThreshold={0.5}
+      />
     </View>
   );
 };

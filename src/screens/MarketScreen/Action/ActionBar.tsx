@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
@@ -81,6 +81,7 @@ const ActionButton: React.FC<ActionButtonProps> = ({
         align === 'left' ? styles.alignLeft : styles.alignRight,
         disabled ? styles.disabled : null,
       ]}
+      activeOpacity={0.8}
     >
       <Text style={styles.actionButtonText}>{label}</Text>
     </TouchableOpacity>
