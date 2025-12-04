@@ -50,10 +50,9 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(4),
   },
   value: {
-    fontFamily: 'DMSans-SemiBold',
-    fontSize: moderateScale(10),
+    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(14),
   },
 });
 
 export default memo(PnLTag);
-
