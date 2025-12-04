@@ -9,6 +9,7 @@ import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import PnLTag from '../../../components/PnLTag';
 import { formatNumberWithSeparators } from '../../../utils/price';
+import Spacer from '../../../components/Spacer';
 
 type TradeCardVariant = 'POSITION' | 'ORDER' | 'TRADE';
 
@@ -82,7 +83,7 @@ const TradeCard: React.FC<TradeCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const isLong = side === 'LONG';
-  const sideLabel = isLong ? 'Bull' : 'Bear';
+  const sideLabel = isLong ? 'BULL' : 'BEAR';
 
   const isPosition = variant === 'POSITION';
   const isOrder = variant === 'ORDER';
@@ -92,7 +93,7 @@ const TradeCard: React.FC<TradeCardProps> = ({
 
   // amount rengini +/- göre ayarla (string içinden - var mı diye bakıyoruz)
   const isPnlNegative = pnlUsd?.includes('-');
-  const pnlColor = isPnlNegative ? theme.colors.error : theme.colors.primary;
+  const pnlColor = theme.colors.onBackground;
 
   return (
     <Pressable
@@ -108,34 +109,21 @@ const TradeCard: React.FC<TradeCardProps> = ({
       >
         <Text style={styles.symbol}>{symbol}</Text>
 
-        <Text style={styles.leverage}>{leverage}x</Text>
+        <Text style={styles.leverage}>{leverage}X</Text>
 
         <Text
           style={[styles.side, isLong ? styles.sideLong : styles.sideShort]}
         >
           {sideLabel}
         </Text>
-      </View>
 
-      {/* Üst blok: Size / Net Value / (Position'da PNL) */}
-      <View style={styles.block}>
-        <InfoRow
-          label="Size"
-          value={size ? formatNumberWithSeparators(size, 0, 8) : undefined}
-        />
-        <InfoRow
-          label="Net Value"
-          value={
-            marginUsd ? formatNumberWithSeparators(marginUsd, 0, 2) : undefined
-          }
-        />
+        <Spacer />
 
         {isPosition && pnlUsd && (
           <View style={styles.row}>
-            <Text style={styles.label}>PNL</Text>
             <View style={styles.pnlRight}>
               <Text
-                style={[styles.value, { color: pnlColor }]}
+                style={[styles.pnlValue, { color: pnlColor }]}
                 numberOfLines={1}
                 ellipsizeMode="tail"
               >
@@ -151,6 +139,43 @@ const TradeCard: React.FC<TradeCardProps> = ({
             </View>
           </View>
         )}
+
+        {isTrade && pnlUsd && (
+          <View>
+            <View style={styles.row}>
+              <View style={styles.pnlRight}>
+                <Text
+                  style={[styles.pnlValue, { color: pnlColor }]}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                >
+                  {formatNumberWithSeparators(pnlUsd, 0, 2)}
+                </Text>
+                {typeof pnlPercent === 'number' && (
+                  <PnLTag
+                    value={pnlPercent}
+                    suffix="%"
+                    style={styles.pnlTagInline}
+                  />
+                )}
+              </View>
+            </View>
+          </View>
+        )}
+      </View>
+
+      {/* Üst blok: Size / Net Value / (Position'da PNL) */}
+      <View style={styles.block}>
+        <InfoRow
+          label="Size"
+          value={size ? formatNumberWithSeparators(size, 0, 8) : undefined}
+        />
+        <InfoRow
+          label="Net Value"
+          value={
+            marginUsd ? formatNumberWithSeparators(marginUsd, 0, 2) : undefined
+          }
+        />
       </View>
 
       <View style={styles.divider} />
@@ -210,30 +235,6 @@ const TradeCard: React.FC<TradeCardProps> = ({
             />
           </>
         )}
-
-        {isTrade && pnlUsd && (
-          <View style={styles.realizedWrapper}>
-            <View style={styles.row}>
-              <Text style={styles.label}>Realize PNL</Text>
-              <View style={styles.pnlRight}>
-                <Text
-                  style={[styles.value, { color: pnlColor }]}
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
-                >
-                  {formatNumberWithSeparators(pnlUsd, 0, 2)}
-                </Text>
-                {typeof pnlPercent === 'number' && (
-                  <PnLTag
-                    value={pnlPercent}
-                    suffix="%"
-                    style={styles.pnlTagInline}
-                  />
-                )}
-              </View>
-            </View>
-          </View>
-        )}
       </View>
 
       {/* Footer: sadece POSITION & ORDER için */}
@@ -260,6 +261,8 @@ const styles = StyleSheet.create({
   },
   headerRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingVertical: verticalScale(6),
     paddingHorizontal: verticalScale(10),
     borderTopLeftRadius: moderateScale(2),
@@ -274,11 +277,12 @@ const styles = StyleSheet.create({
   leverage: {
     color: COLORS.white,
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'DMSans-Bold',
   },
   side: {
+    color: COLORS.white,
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'DMSans-Bold',
   },
   sideLong: {
     color: COLORS.primary,
@@ -317,6 +321,12 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Medium',
     textAlign: 'left',
   },
+  pnlValue: {
+    color: COLORS.white,
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Bold',
+    textAlign: 'left',
+  },
   pnlRight: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -331,16 +341,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.textMutedDark2,
     marginVertical: verticalScale(10),
   },
-  realizedWrapper: {
-    marginTop: verticalScale(4),
-  },
-  pnlTagRealized: {
-    alignSelf: 'flex-end',
-    marginTop: verticalScale(2),
-    backgroundColor: 'transparent',
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-  },
+  realizedWrapper: {},
   actionsRow: {
     flexDirection: 'row',
     alignItems: 'center',
