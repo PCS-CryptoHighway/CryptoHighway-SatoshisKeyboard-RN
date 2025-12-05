@@ -6,5 +6,5 @@ include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
 
 // TODO: Unity streaming assets uncomment this line
-// include ':unityLibrary'
-// project(':unityLibrary').projectDir=new File('..\\unity\\builds\\android\\unityLibrary')
+include ':unityLibrary'
+project(':unityLibrary').projectDir=new File('..\\unity\\builds\\android\\unityLibrary')
