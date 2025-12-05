@@ -9,9 +9,6 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import CenterZeroBar from './CenterZeroBar';
-import ArrowValues from '../../assets/icons/arrowValues.svg';
-import SignalArrow from '../../assets/icons/signalArrow.svg';
 import TrendChart from './TrendChart';
 import Cancel from '../../assets/icons/cancel.svg';
 import Info from '../../assets/icons/info.svg';
@@ -22,7 +19,7 @@ import TradeList, { TradeListHandle } from '../MarketScreen/Trades/TradeList';
 import { useNavigation } from '@react-navigation/native';
 import { SilkroadTabParamList } from '../../navigations/types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
+import FireButton from './FireButton';
 const SignalScreen = () => {
   const { theme } = useTheme();
   const listRef = useRef<TradeListHandle | null>(null);
@@ -50,6 +47,10 @@ const SignalScreen = () => {
     signal?.ltpiValue && signal.ltpiValue > 0 ? Math.abs(signal.ltpiValue) : 0;
   const ltpiLeft =
     signal?.ltpiValue && signal.ltpiValue < 0 ? Math.abs(signal.ltpiValue) : 0;
+
+  const handleFireAction = () => {
+    console.log('YANDI! Action tetiklendi.');
+  };
 
   return (
     <View
@@ -169,6 +170,13 @@ const SignalScreen = () => {
               </View>
             </View>
           }
+        />
+      </View>
+
+      <View style={styles.floatingButtonContainer}>
+        <FireButton
+          onAction={handleFireAction}
+          color={theme.colors.secondary}
         />
       </View>
     </View>
