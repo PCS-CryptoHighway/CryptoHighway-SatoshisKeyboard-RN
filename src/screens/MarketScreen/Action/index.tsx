@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useCallback, memo } from 'react';
-import { Text, View } from 'react-native';
+import React, { useEffect, useMemo, useCallback, memo, useRef } from 'react';
+import { Text, View, Platform, Vibration } from 'react-native';
 import PnLTag from '../../../components/PnLTag';
 import SliderControl from '../../../components/SliderControl';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -13,15 +13,68 @@ import MarginCard from './MarginCard';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
 import { useLiveTicker } from '../../../hook/useLiveTicker';
-
 import { removeTrailingZeros } from '../../../utils/price';
+import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { HapticFeedbackTypes } from 'react-native-haptic-feedback';
 
-const formatPrice = (
-  priceString: string | undefined,
-  isFallback: boolean,
+const BULL_PATTERNS = {
+  LEVEL_1: [0, 10],
+  LEVEL_2: [0, 12, 8, 18],
+  LEVEL_3: [0, 15, 10, 15, 10, 25],
+  LEVEL_4: [0, 12, 6, 15, 6, 18, 8, 35],
+  LEVEL_5: [0, 15, 5, 18, 5, 22, 5, 28, 8, 45],
+  LEVEL_6: [0, 12, 4, 15, 4, 18, 4, 22, 4, 28, 6, 35, 6, 55],
+  LEVEL_7: [0, 10, 3, 12, 3, 15, 3, 18, 3, 22, 3, 28, 5, 40, 8, 65],
+  LEVEL_8: [
+    0, 8, 2, 10, 2, 12, 2, 15, 2, 18, 2, 22, 2, 28, 4, 35, 4, 45, 6, 60, 8, 80,
+  ],
+};
+
+const BEAR_PATTERNS = {
+  LEVEL_1: [0, 20],
+  LEVEL_2: [0, 25, 12, 35],
+  LEVEL_3: [0, 30, 15, 40, 15, 55],
+  LEVEL_4: [0, 35, 10, 25, 8, 30, 8, 35, 12, 65],
+  LEVEL_5: [0, 45, 8, 30, 6, 35, 6, 40, 8, 50, 10, 75],
+  LEVEL_6: [0, 50, 8, 40, 6, 45, 6, 35, 5, 40, 5, 50, 8, 60, 10, 90],
+  LEVEL_7: [0, 60, 6, 45, 5, 50, 5, 40, 4, 45, 4, 55, 6, 70, 8, 85, 10, 110],
+  LEVEL_8: [
+    0, 70, 5, 55, 4, 60, 4, 50, 3, 55, 3, 65, 4, 75, 5, 85, 6, 95, 8, 110, 10,
+    130,
+  ],
+};
+
+export const triggerCryptoHaptic = (
+  type: 'BULL' | 'BEAR',
+  leverage: number,
 ) => {
+  let selectedPattern = [];
+
+  if (type === 'BULL') {
+    if (leverage >= 900) selectedPattern = BULL_PATTERNS.LEVEL_8;
+    else if (leverage >= 750) selectedPattern = BULL_PATTERNS.LEVEL_7;
+    else if (leverage >= 500) selectedPattern = BULL_PATTERNS.LEVEL_6;
+    else if (leverage >= 250) selectedPattern = BULL_PATTERNS.LEVEL_5;
+    else if (leverage >= 100) selectedPattern = BULL_PATTERNS.LEVEL_4;
+    else if (leverage >= 50) selectedPattern = BULL_PATTERNS.LEVEL_3;
+    else if (leverage > 1) selectedPattern = BULL_PATTERNS.LEVEL_2;
+    else selectedPattern = BULL_PATTERNS.LEVEL_1;
+  } else {
+    if (leverage >= 900) selectedPattern = BEAR_PATTERNS.LEVEL_8;
+    else if (leverage >= 750) selectedPattern = BEAR_PATTERNS.LEVEL_7;
+    else if (leverage >= 500) selectedPattern = BEAR_PATTERNS.LEVEL_6;
+    else if (leverage >= 250) selectedPattern = BEAR_PATTERNS.LEVEL_5;
+    else if (leverage >= 100) selectedPattern = BEAR_PATTERNS.LEVEL_4;
+    else if (leverage >= 50) selectedPattern = BEAR_PATTERNS.LEVEL_3;
+    else if (leverage > 1) selectedPattern = BEAR_PATTERNS.LEVEL_2;
+    else selectedPattern = BEAR_PATTERNS.LEVEL_1;
+  }
+
+  Vibration.cancel();
+  Vibration.vibrate(selectedPattern);
+};
+const formatPrice = (priceString: string | undefined, isFallback: boolean) => {
   if (isFallback || !priceString || priceString.trim() === '') return '-';
-  // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
   const cleaned = removeTrailingZeros(priceString);
   return `$${cleaned}`;
 };
@@ -37,6 +90,9 @@ const ActionPanel = () => {
   const price = useOpenOrderStore(state => state.price);
   const setPrice = useOpenOrderStore(state => state.setPrice);
   const { submitLong, submitShort } = useOpenOrder();
+
+  // Aktif titreşimleri temizlemek için referans
+  const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     setSymbol(selectedCoin);
@@ -56,14 +112,18 @@ const ActionPanel = () => {
   }, [orderType, price, setPrice]);
 
   const handleShort = useCallback(() => {
+    triggerCryptoHaptic('BEAR', leverage);
+
     setSide('SHORT');
     submitShort();
-  }, [setSide, submitShort]);
+  }, [setSide, submitShort, leverage]);
 
   const handleLong = useCallback(() => {
+    triggerCryptoHaptic('BULL', leverage);
+
     setSide('LONG');
     submitLong();
-  }, [setSide, submitLong]);
+  }, [setSide, submitLong, leverage]);
 
   const isLimitPriceMissing = orderType === 'LIMIT' && !price;
 
