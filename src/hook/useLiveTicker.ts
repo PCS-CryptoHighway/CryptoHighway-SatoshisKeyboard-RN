@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AppState, AppStateStatus } from 'react-native';
 import {
   BinanceMiniTicker,
   subscribeToMiniTicker,
@@ -28,6 +29,38 @@ type SymbolEntry = {
 };
 
 const registry = new Map<string, SymbolEntry>();
+
+// AppState listener - uygulama foreground'a geldiğinde tüm bağlantıları yeniden başlat
+let appStateListener: (() => void) | null = null;
+let currentAppState: AppStateStatus = AppState.currentState;
+
+const reconnectAllStreams = () => {
+  const symbols = Array.from(registry.keys());
+  symbols.forEach(symbol => {
+    const entry = registry.get(symbol);
+    if (entry && entry.listeners.size > 0) {
+      // Eski bağlantıyı kapat
+      entry.unsubscribe?.();
+      // Yeni bağlantı başlat
+      entry.unsubscribe = startStream(symbol);
+    }
+  });
+};
+
+const setupAppStateListener = () => {
+  if (appStateListener) return; // Zaten kurulmuş
+
+  appStateListener = AppState.addEventListener('change', nextAppState => {
+    if (
+      currentAppState.match(/inactive|background/) &&
+      nextAppState === 'active'
+    ) {
+      // Uygulama foreground'a geldi, tüm WebSocket bağlantılarını yeniden başlat
+      reconnectAllStreams();
+    }
+    currentAppState = nextAppState;
+  });
+};
 
 const normalizeSymbol = (symbol?: string | null) => {
   if (!symbol) return null;
@@ -69,6 +102,9 @@ const startStream = (symbol: string) => {
 };
 
 const subscribeSymbol = (symbol: string, listener: Listener) => {
+  // İlk subscription'da AppState listener'ı kur
+  setupAppStateListener();
+
   let entry = registry.get(symbol);
   if (!entry) {
     entry = {

@@ -66,7 +66,7 @@ const TruePositionsCard = () => {
         style={[styles.container, { backgroundColor: theme.colors.surface }]}
       >
         <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          True Positions
+          True Position
         </Text>
         <View style={styles.descriptionContainer}>
           <Text style={[styles.description, { color: theme.colors.primary }]}>

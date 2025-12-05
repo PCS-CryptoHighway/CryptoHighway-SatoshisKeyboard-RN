@@ -43,3 +43,8 @@ export interface IOrderUpdate {
 }
 
 export interface IPositionUpdate extends IOrderUpdate {}
+
+export interface IAddOrderToPosition {
+  takeProfitPrice: string;
+  stopLossPrice: string;
+}
