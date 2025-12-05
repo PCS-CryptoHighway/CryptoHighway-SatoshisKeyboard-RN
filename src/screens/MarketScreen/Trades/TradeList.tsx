@@ -49,7 +49,7 @@ type TradeListProps = {
 
 type MarketItem = IPosition | IOrder | ITrades;
 
-const formatUsd = (value?: string | null) => {
+export const formatUsd = (value?: string | null) => {
   if (!value) return undefined;
   const trimmed = value.trim();
   if (!trimmed) return undefined;
