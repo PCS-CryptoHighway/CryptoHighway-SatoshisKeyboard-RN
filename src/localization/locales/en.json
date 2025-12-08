@@ -346,5 +346,15 @@
       "SYSTEM": "System",
       "MARKETING": "Marketing"
     }
+  },
+  "logoutSheet": {
+    "logout": "Logout",
+    "deleteAccount": "Delete Account"
+  },
+  "deleteAccount": {
+    "title": "Delete Account",
+    "message": "Are you sure you want to delete your account? This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Delete"
   }
 }

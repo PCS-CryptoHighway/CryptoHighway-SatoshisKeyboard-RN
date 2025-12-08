@@ -73,3 +73,17 @@ export const getWallet = async (id: string) => {
     throw toAppError(error);
   }
 };
+
+export const deleteAccount = async (id: string) => {
+  try {
+    const { error } = await apiClient.delete<void>(`/users/${id}`);
+    if (error) {
+      throw error;
+    }
+    logger.info('deleteAccount success', { id });
+    return;
+  } catch (error) {
+    logger.error('deleteAccount error', error);
+    throw toAppError(error);
+  }
+};

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useWebSocket } from '../providers/WebSocketProvider/WebSocketProvider';
 import {
   PnlUpdatePayload,
@@ -7,6 +7,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { IPosition } from '../services/market/market.types';
 import { createUILogger } from '../utils/logger';
+import throttle from 'lodash/throttle';
 
 type PositionsQueryData = {
   pages: Array<{ data: IPosition[]; cursor?: string; limit?: number }>;
@@ -60,6 +61,54 @@ export const useMarketData = (isEnabled: boolean = true) => {
   const { sendMessage, lastMessage, isConnected } = useWebSocket();
   const queryClient = useQueryClient();
 
+  // Throttle edilmiş update fonksiyonunu ref içinde tutuyoruz
+  // Böylece her render'da yeniden oluşturulmuyor.
+  const throttledUpdate = useRef(
+    throttle((updates: NormalizedPnlUpdate[]) => {
+      const updateMap = new Map(
+        updates.map(update => [update.positionId, update.pnl]),
+      );
+
+      queryClient.setQueryData<PositionsQueryData>(
+        ['market-feed', 'positions'],
+        oldData => {
+          if (!oldData) return oldData;
+
+          let hasChanges = false;
+          const pages = oldData.pages.map(page => {
+            let pageChanged = false;
+            const data = page.data.map(position => {
+              const nextPnl = updateMap.get(position.id);
+
+              // Eğer güncelleme bu pozisyon için değilse veya değer aynıysa elleme
+              if (nextPnl === undefined || position.pnlUsd === nextPnl) {
+                return position;
+              }
+
+              pageChanged = true;
+              hasChanges = true;
+              return {
+                ...position,
+                pnlUsd: nextPnl,
+              };
+            });
+
+            return pageChanged ? { ...page, data } : page;
+          });
+
+          return hasChanges ? { ...oldData, pages } : oldData;
+        },
+      );
+    }, 1000), // 1 saniyede en fazla 1 güncelleme
+  ).current;
+
+  // Cleanup throttle on unmount
+  useEffect(() => {
+    return () => {
+      throttledUpdate.cancel();
+    };
+  }, [throttledUpdate]);
+
   // 1. ABONELİK YÖNETİMİ (Sadece 1 kez çalışır)
   useEffect(() => {
     if (!isEnabled || !isConnected) return;
@@ -95,41 +144,9 @@ export const useMarketData = (isEnabled: boolean = true) => {
     const updates = normalizePnlUpdates(lastMessage.payload);
     if (updates.length === 0) return;
 
-    const updateMap = new Map(
-      updates.map(update => [update.positionId, update.pnl]),
-    );
-
-    queryClient.setQueryData<PositionsQueryData>(
-      ['market-feed', 'positions'],
-      oldData => {
-        if (!oldData) return oldData;
-
-        let hasChanges = false;
-        const pages = oldData.pages.map(page => {
-          let pageChanged = false;
-          const data = page.data.map(position => {
-            const nextPnl = updateMap.get(position.id);
-
-            // Eğer güncelleme bu pozisyon için değilse veya değer aynıysa elleme
-            if (nextPnl === undefined || position.pnlUsd === nextPnl) {
-              return position;
-            }
-
-            pageChanged = true;
-            hasChanges = true;
-            return {
-              ...position,
-              pnlUsd: nextPnl,
-            };
-          });
-
-          return pageChanged ? { ...page, data } : page;
-        });
-
-        return hasChanges ? { ...oldData, pages } : oldData;
-      },
-    );
-  }, [lastMessage, queryClient, isEnabled]);
+    // Gelen güncellemeleri throttle fonksiyonuna iletiyoruz
+    throttledUpdate(updates);
+  }, [lastMessage, isEnabled, throttledUpdate]);
 
   useEffect(() => {
     if (!isEnabled) return;
@@ -141,6 +158,7 @@ export const useMarketData = (isEnabled: boolean = true) => {
     logger.info('Market structure changed', { reason });
     queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
     queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+    queryClient.invalidateQueries({ queryKey: ['signal', 'positions'] }); // Signal positions
     if (reason === 'CLOSED') {
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
     }

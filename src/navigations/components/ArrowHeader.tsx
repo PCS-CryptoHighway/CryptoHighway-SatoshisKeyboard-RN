@@ -30,7 +30,7 @@ const ArrowHeader: React.FC = () => {
         render: id => <LogoutSheet id={id} />,
       },
       {
-        snapPoints: ['25%'],
+        snapPoints: ['30%'],
         allowBackdropClose: true,
         initialSnapIndex: 0,
       },

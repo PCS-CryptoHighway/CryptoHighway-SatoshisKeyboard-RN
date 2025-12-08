@@ -12,7 +12,6 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 type Props = { id: string; props: NoticeProps };
 
 export const NoticeBody: React.FC<Props> = ({ id, props }) => {
-  console.log('NoticeBody Rendered');
   const { theme } = useTheme();
   useEffect(() => {
     if (props.autoDismissMs && props.autoDismissMs > 0) {

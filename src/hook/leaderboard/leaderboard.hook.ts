@@ -28,14 +28,14 @@ export const useLeaderboard = (
       console.log('[Leaderboard Hook] Fetching with params:', {
         title,
         period,
-        cursor: pageParam,
+        cursor: pageParam as string | undefined,
         limit: DEFAULT_LIMIT,
       });
 
       const response = await getLeaderboard({
         title,
         period,
-        cursor: pageParam,
+        cursor: pageParam as string | undefined,
         limit: DEFAULT_LIMIT,
       });
 
@@ -55,7 +55,9 @@ export const useLeaderboard = (
       };
 
       console.log('[Leaderboard Hook] Returning page result:', {
-        dataLength: Array.isArray(pageResult.data) ? pageResult.data.length : 'N/A',
+        dataLength: Array.isArray(pageResult.data)
+          ? pageResult.data.length
+          : 'N/A',
         cursor: pageResult.cursor,
         limit: pageResult.limit,
       });
@@ -65,23 +67,30 @@ export const useLeaderboard = (
     getNextPageParam: lastPage => {
       // Eğer data yoksa veya boşsa, daha fazla sayfa yok
       if (!lastPage.data || lastPage.data.length === 0) {
-        console.log('[Leaderboard Hook] getNextPageParam: No data, no more pages');
+        console.log(
+          '[Leaderboard Hook] getNextPageParam: No data, no more pages',
+        );
         return undefined;
       }
 
       // Eğer cursor yoksa veya boşsa, daha fazla sayfa yok
       if (!lastPage.cursor || lastPage.cursor.trim() === '') {
-        console.log('[Leaderboard Hook] getNextPageParam: No cursor, no more pages');
+        console.log(
+          '[Leaderboard Hook] getNextPageParam: No cursor, no more pages',
+        );
         return undefined;
       }
 
       // Eğer gelen data limit'ten azsa, bu son sayfa
       const limit = lastPage.limit ?? DEFAULT_LIMIT;
       if (lastPage.data.length < limit) {
-        console.log('[Leaderboard Hook] getNextPageParam: Data length less than limit, last page', {
-          dataLength: lastPage.data.length,
-          limit,
-        });
+        console.log(
+          '[Leaderboard Hook] getNextPageParam: Data length less than limit, last page',
+          {
+            dataLength: lastPage.data.length,
+            limit,
+          },
+        );
         return undefined;
       }
 
