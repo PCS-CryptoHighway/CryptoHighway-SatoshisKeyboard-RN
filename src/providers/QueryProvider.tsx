@@ -44,17 +44,17 @@ AppState.addEventListener('change', onAppStateChange);
 // - favorite.hook.ts: ['favorites']
 // - game.hook.ts: ['games']
 export const SCREEN_QUERY_KEYS: Record<string, string[][]> = {
-  Market: [['market-feed'], ['wallet'], ['favorites']],
+  Market: [['market-feed'], ['wallet'], ['favorites'], ['wallet']],
   Silkroad: [['caravan-items'], ['storeItems'], ['top-ups'], ['wallet']],
-  Signal: [['signal']],
-  Leaderboard: [['leaderboard']],
+  Signal: [['signal', 'current'], ['signal', 'positions'], ['wallet']],
+  Leaderboard: [['leaderboard'], ['wallet']],
   Profile: [['profile'], ['wallet'], ['user-items']],
-  Friends: [['friends'], ['friendRequests']],
-  Notifications: [['notifications']],
-  Game: [['games']],
-  MineRift: [['games']],
-  MergeFall: [['games']],
-  PVPArena: [['games']],
+  Friends: [['friends'], ['friendRequests'], ['wallet']],
+  Notifications: [['notifications'], ['wallet']],
+  Game: [['games'], ['wallet']],
+  MineRift: [['games'], ['wallet']],
+  MergeFall: [['games'], ['wallet']],
+  PVPArena: [['games'], ['wallet']],
 };
 
 // Belirli bir sayfanın verilerini yenile (sadece react-query data)

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import {
   horizontalScale,
@@ -9,7 +9,6 @@ import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import PnLTag from '../../../components/PnLTag';
 import { formatNumberWithSeparators } from '../../../utils/price';
-import Spacer from '../../../components/Spacer';
 
 type TradeCardVariant = 'POSITION' | 'ORDER' | 'TRADE';
 
@@ -34,6 +33,8 @@ type TradeCardProps = {
 
   onPressTpSl?: () => void;
   onPressClose?: () => void;
+  tpPrice?: string;
+  slPrice?: string;
   onPress?: () => void;
   showActions?: boolean;
 };
@@ -80,16 +81,31 @@ const TradeCard: React.FC<TradeCardProps> = ({
   onPressClose,
   onPress,
   showActions = true,
+  tpPrice,
+  slPrice,
 }) => {
   const { theme } = useTheme();
   const isLong = side === 'LONG';
-  const sideLabel = isLong ? 'BULL' : 'BEAR';
 
   const isPosition = variant === 'POSITION';
   const isOrder = variant === 'ORDER';
   const isTrade = variant === 'TRADE';
 
   const hasFooterActions = !isTrade && showActions;
+
+  const symbolText = useMemo(() => {
+    return leverage === 1 && isLong
+      ? symbol.substring(0, symbol.length - 4)
+      : symbol;
+  }, [leverage, isLong, symbol]);
+
+  const leverageText = useMemo(() => {
+    return leverage === 1 && isLong ? 'HOLD' : `${leverage}X`;
+  }, [leverage, isLong]);
+
+  const sideText = useMemo(() => {
+    return leverage === 1 && isLong ? 'SPOT' : isLong ? 'LONG' : 'SHORT';
+  }, [leverage, isLong]);
 
   // amount rengini +/- göre ayarla (string içinden - var mı diye bakıyoruz)
   const isPnlNegative = pnlUsd?.includes('-');
@@ -107,18 +123,13 @@ const TradeCard: React.FC<TradeCardProps> = ({
       <View
         style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}
       >
-        <Text style={styles.symbol}>{symbol}</Text>
-
-        <Text style={styles.leverage}>{leverage}X</Text>
-
+        <Text style={styles.symbol}>{symbolText}</Text>
+        <Text style={styles.leverage}>{leverageText}</Text>
         <Text
           style={[styles.side, isLong ? styles.sideLong : styles.sideShort]}
         >
-          {sideLabel}
+          {sideText}
         </Text>
-
-        <Spacer />
-
         {isPosition && pnlUsd && (
           <View style={styles.row}>
             <View style={styles.pnlRight}>
@@ -191,14 +202,28 @@ const TradeCard: React.FC<TradeCardProps> = ({
           }
         />
         {!isTrade && (
-          <InfoRow
-            label="Current Price"
-            value={
-              currentPrice
-                ? formatNumberWithSeparators(currentPrice, 0, 8)
-                : undefined
-            }
-          />
+          <>
+            <InfoRow
+              label="Current Price"
+              value={
+                currentPrice
+                  ? formatNumberWithSeparators(currentPrice, 0, 8)
+                  : undefined
+              }
+            />
+            <InfoRow
+              label="TP Price"
+              value={
+                tpPrice ? formatNumberWithSeparators(tpPrice, 0, 8) : undefined
+              }
+            />
+            <InfoRow
+              label="SL Price"
+              value={
+                slPrice ? formatNumberWithSeparators(slPrice, 0, 8) : undefined
+              }
+            />
+          </>
         )}
 
         {isPosition && (
@@ -267,7 +292,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(10),
     borderTopLeftRadius: moderateScale(2),
     borderTopRightRadius: moderateScale(2),
-    gap: horizontalScale(30),
   },
   symbol: {
     color: COLORS.white,
@@ -323,8 +347,8 @@ const styles = StyleSheet.create({
   },
   pnlValue: {
     color: COLORS.white,
-    fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
     textAlign: 'left',
   },
   pnlRight: {
@@ -373,7 +397,12 @@ const arePropsEqual = (prev: TradeCardProps, next: TradeCardProps) => {
     prev.closePrice === next.closePrice &&
     prev.closedAt === next.closedAt &&
     prev.closeReason === next.closeReason &&
-    prev.liqPrice === next.liqPrice
+    prev.liqPrice === next.liqPrice &&
+    prev.tpPrice === next.tpPrice &&
+    prev.slPrice === next.slPrice &&
+    prev.symbol === next.symbol &&
+    prev.leverage === next.leverage &&
+    prev.side === next.side
   );
 };
 

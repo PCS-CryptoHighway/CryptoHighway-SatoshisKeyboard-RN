@@ -152,57 +152,119 @@ export function subscribeToMiniTicker({
   onError,
 }: MiniTickerParams): () => void {
   const stream = `${symbol.toLowerCase()}@miniTicker`;
-  const ws = new WebSocket(`${BINANCE_WS_URL}/${stream}`);
+  let ws: WebSocket | null = null;
+  let reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
+  let isClosed = false;
 
   const safeEmitError = (error: Error) => {
     logger.warn('MiniTicker stream error', { symbol, error });
     onError?.(error);
   };
 
-  ws.onmessage = event => {
+  const connect = () => {
+    if (isClosed) return;
+
     try {
-      const data = JSON.parse(event.data);
-      if (!data) {
-        return;
-      }
+      ws = new WebSocket(`${BINANCE_WS_URL}/${stream}`);
 
-      const ticker: BinanceMiniTicker = {
-        eventTime: Number(data.E),
-        symbol: data.s,
-        open: Number(data.o),
-        high: Number(data.h),
-        low: Number(data.l),
-        close: Number(data.c),
-        closeString: String(data.c || ''), // Orijinal string formatını koru
-        volume: Number(data.v),
-        quoteVolume: Number(data.q),
-        changePercent:
-          data.P !== undefined
-            ? Number(data.P)
-            : ((Number(data.c) - Number(data.o)) / Number(data.o || 1)) * 100,
+      ws.onopen = () => {
+        logger.info('MiniTicker stream connected', { symbol });
+        if (reconnectTimeout) {
+          clearTimeout(reconnectTimeout);
+          reconnectTimeout = null;
+        }
       };
-      onMessage(ticker);
-    } catch (error: any) {
-      safeEmitError(error instanceof Error ? error : new Error('parse error'));
+
+      ws.onmessage = event => {
+        try {
+          const data = JSON.parse(event.data);
+          if (!data) {
+            return;
+          }
+
+          const ticker: BinanceMiniTicker = {
+            eventTime: Number(data.E),
+            symbol: data.s,
+            open: Number(data.o),
+            high: Number(data.h),
+            low: Number(data.l),
+            close: Number(data.c),
+            closeString: String(data.c || ''), // Orijinal string formatını koru
+            volume: Number(data.v),
+            quoteVolume: Number(data.q),
+            changePercent:
+              data.P !== undefined
+                ? Number(data.P)
+                : ((Number(data.c) - Number(data.o)) / Number(data.o || 1)) *
+                  100,
+          };
+          onMessage(ticker);
+        } catch (error: any) {
+          safeEmitError(
+            error instanceof Error ? error : new Error('parse error'),
+          );
+        }
+      };
+
+      ws.onerror = e => {
+        const message =
+          typeof (e as { message?: string }).message === 'string'
+            ? (e as { message: string }).message
+            : 'unknown';
+        safeEmitError(new Error(message));
+      };
+
+      ws.onclose = evt => {
+        if (isClosed) return;
+
+        // Normal kapanma değilse reconnect dene
+        if (evt.code !== 1000 && evt.code !== 1001) {
+          logger.warn('MiniTicker stream closed unexpectedly', {
+            symbol,
+            code: evt.code,
+          });
+          safeEmitError(new Error(`close code=${evt.code}`));
+
+          // Reconnect after delay
+          if (!reconnectTimeout) {
+            reconnectTimeout = setTimeout(() => {
+              if (!isClosed) {
+                logger.info('Reconnecting MiniTicker stream', { symbol });
+                connect();
+              }
+            }, 3000);
+          }
+        } else {
+          logger.info('MiniTicker stream closed normally', { symbol });
+        }
+      };
+    } catch (error) {
+      safeEmitError(
+        error instanceof Error ? error : new Error('connection error'),
+      );
+      // Reconnect after delay
+      if (!reconnectTimeout && !isClosed) {
+        reconnectTimeout = setTimeout(() => {
+          if (!isClosed) {
+            connect();
+          }
+        }, 3000);
+      }
     }
   };
 
-  ws.onerror = e => {
-    const message =
-      typeof (e as { message?: string }).message === 'string'
-        ? (e as { message: string }).message
-        : 'unknown';
-    safeEmitError(new Error(message));
-  };
-
-  ws.onclose = evt => {
-    if (evt.code !== 1000) {
-      safeEmitError(new Error(`close code=${evt.code}`));
-    }
-  };
+  connect();
 
   return () => {
+    isClosed = true;
+    if (reconnectTimeout) {
+      clearTimeout(reconnectTimeout);
+      reconnectTimeout = null;
+    }
     logger.info('Closing MiniTicker stream', { stream });
-    ws.close();
+    if (ws) {
+      ws.close(1000); // Normal closure
+      ws = null;
+    }
   };
 }

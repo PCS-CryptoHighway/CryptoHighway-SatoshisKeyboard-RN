@@ -1,7 +1,8 @@
-import { apiClient } from '../apiClient';
+import { apiClient, ListParams } from '../apiClient';
 import { ICurrentSignal } from './signal.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
+import { IPosition } from '../market/market.types';
 
 const logger = createUILogger('Service:Signal');
 
@@ -39,6 +40,24 @@ export const applySignal = async () => {
     return data;
   } catch (error) {
     logger.error('applySignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getSignalPositions = async () => {
+  try {
+    const { data, error } = await apiClient.get<IPosition[]>('/positions', {
+      params: { query: ['status==OPEN', 'source==SIGNAL'] },
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('getSignalPositions success', {
+      count: data.length,
+    });
+    return data;
+  } catch (error) {
+    logger.error('getSignalPositions error', error);
     throw toAppError(error);
   }
 };

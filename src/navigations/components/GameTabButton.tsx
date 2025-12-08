@@ -1,7 +1,7 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
 import { useNavigation, useNavigationState } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MainStackParamList } from '../types';
+import { MainStackParamList } from '../types'; // MainStackParamList import ettiğine emin ol
 import { Fragment, useCallback, useState } from 'react';
 import React from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -20,9 +20,7 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
   const insets = useSafeAreaInsets();
   const { selectedGame, setSelectedGame } = useGameStore();
 
-  // Navigation state'den Game tab'ın seçili olup olmadığını kontrol et
   const isGameTabFocused = useNavigationState(state => {
-    // SilkroadTab içindeki aktif route'u bul
     const currentRoute = state.routes[state.index];
     return currentRoute?.name === 'Game';
   });
@@ -33,32 +31,32 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
   const navigateToGame = useCallback(
     (game: SelectedGame) => {
       switch (game) {
+        case 'MineRift':
+          navigation.navigate('MineRift');
+          break;
+
         case 'Market':
           navigation.navigate('SilkroadTab', {
             screen: 'Game',
             params: { screen: 'Market' },
           });
           break;
-        case 'MineRift':
-          navigation.navigate('SilkroadTab', {
-            screen: 'Game',
-            params: { screen: 'MineRift' },
-          });
-          break;
+
         case 'MergeFall':
           navigation.navigate('SilkroadTab', {
             screen: 'Game',
             params: { screen: 'MergeFall' },
           });
           break;
+
         case 'PVPArena':
           navigation.navigate('SilkroadTab', {
             screen: 'Game',
             params: { screen: 'PVPArena' },
           });
           break;
+
         default:
-          // "Game" seçiliyse menüyü aç
           setOpen(true);
           break;
       }
@@ -72,24 +70,24 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
       isGameTabFocused,
     });
 
-    // Eğer seçili oyun "Game" ise menüyü aç, değilse direkt o oyuna git
     if (selectedGame === 'Game') {
       setOpen(true);
     } else {
-      // Eğer zaten Game tab aktifse, sadece sayfayı refresh et
+      if (selectedGame === 'MineRift') {
+        navigateToGame(selectedGame);
+        return;
+      }
+
       if (isGameTabFocused) {
         console.debug('[GameTabButton] Triggering refresh for:', selectedGame);
         triggerFullRefresh(selectedGame);
-        // Zaten bu sayfadayız, navigate etmeye gerek yok
         return;
       }
-      // Farklı tab'dan geliyorsak navigate et
       navigateToGame(selectedGame);
     }
   }, [selectedGame, navigateToGame, isGameTabFocused]);
 
   const handleLongPress = useCallback(() => {
-    // Basılı tutulunca her zaman menüyü aç
     setOpen(true);
   }, []);
 
@@ -147,9 +145,7 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         animationType="fade"
         onRequestClose={() => setOpen(false)}
       >
-        {/* backdrop: tüm alanı kaplasın; tıklayınca kapansın */}
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          {/* Menüyü absolute pozisyonla sabitliyoruz */}
           <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
             <View
               style={[

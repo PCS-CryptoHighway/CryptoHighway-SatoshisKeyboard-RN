@@ -14,6 +14,7 @@ import {
 } from '../../utils/metrics';
 import { TYPOGRAPHY } from '../../theme/typography';
 import { SheetAPI } from '../../store/sheetStore';
+import { useBottomSheet } from '@gorhom/bottom-sheet';
 
 type Props = {
   id: string;
@@ -33,6 +34,8 @@ export const TpSlBody: React.FC<Props> = ({
   const [takeProfit, setTakeProfit] = useState(initialTakeProfit);
   const [stopLoss, setStopLoss] = useState(initialStopLoss);
 
+  const { snapToIndex } = useBottomSheet();
+
   const handleCancel = () => {
     SheetAPI.close(id);
   };
@@ -40,6 +43,10 @@ export const TpSlBody: React.FC<Props> = ({
   const handleSave = () => {
     onSave?.(takeProfit.trim(), stopLoss.trim());
     SheetAPI.close(id);
+  };
+
+  const handleFocus = () => {
+    snapToIndex(1);
   };
 
   return (
@@ -84,6 +91,7 @@ export const TpSlBody: React.FC<Props> = ({
               keyboardType="numeric"
               value={takeProfit}
               onChangeText={setTakeProfit}
+              onFocus={handleFocus}
             />
           </View>
         </View>
@@ -120,6 +128,7 @@ export const TpSlBody: React.FC<Props> = ({
               keyboardType="numeric"
               value={stopLoss}
               onChangeText={setStopLoss}
+              onFocus={handleFocus}
             />
           </View>
         </View>

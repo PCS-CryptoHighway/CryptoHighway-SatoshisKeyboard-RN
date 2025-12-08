@@ -5,6 +5,7 @@ import {
   IPosition,
   IPositionUpdate,
   ITrades,
+  IAddOrderToPosition,
 } from './market.types';
 import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
@@ -186,6 +187,44 @@ export const closeAllPositions = async (side?: CloseAllSide) => {
     return;
   } catch (error) {
     logger.error('closeAllPositions error', error);
+    throw toAppError(error);
+  }
+};
+
+export const addOrderToPosition = async (
+  id: string,
+  order: IAddOrderToPosition,
+) => {
+  try {
+    const { data, error } = await apiClient.put<IPosition>(`/positions/${id}`, {
+      ...order,
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('addOrderToPosition success', { id });
+    return data;
+  } catch (error) {
+    logger.error('addOrderToPosition error', error);
+    throw toAppError(error);
+  }
+};
+
+export const addOrderToOrder = async (
+  id: string,
+  order: IAddOrderToPosition,
+) => {
+  try {
+    const { data, error } = await apiClient.put<IOrder>(`/orders/${id}`, {
+      ...order,
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('useAddOrderToOrder success', { id });
+    return data;
+  } catch (error) {
+    logger.error('useAddOrderToOrder error', error);
     throw toAppError(error);
   }
 };

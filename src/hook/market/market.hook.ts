@@ -2,12 +2,14 @@ import { useCallback, useMemo } from 'react';
 import {
   useInfiniteQuery,
   useMutation,
+  UseMutationOptions,
   useQueryClient,
 } from '@tanstack/react-query';
 import {
   IOrder,
   IOrderCreate,
   IPosition,
+  IAddOrderToPosition,
   ITrades,
 } from '../../services/market/market.types';
 import {
@@ -19,6 +21,8 @@ import {
   getOrders,
   getPositions,
   getTrades,
+  addOrderToPosition,
+  addOrderToOrder,
 } from '../../services/market/market.service';
 import { ListParams } from '../../services/apiClient';
 import { AppError } from '../../utils/error';
@@ -271,4 +275,37 @@ export const useCloseAllPositions = () => {
     }),
     [closeAll, closeLong, closeShort, mutation.isPending, mutation.error],
   );
+};
+
+type AddOrderVariables = {
+  id: string;
+  order: IAddOrderToPosition;
+};
+
+export const useAddOrderToPosition = (
+  options?: UseMutationOptions<IPosition, Error, AddOrderVariables>,
+) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, order }: AddOrderVariables) =>
+      addOrderToPosition(id, order),
+    ...options,
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
+    },
+  });
+};
+
+export const useAddOrderToOrder = (
+  options?: UseMutationOptions<IOrder, Error, AddOrderVariables>,
+) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, order }: AddOrderVariables) =>
+      addOrderToOrder(id, order),
+    ...options,
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+    },
+  });
 };

@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(4),
   },
   value: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Medium',
+    fontSize: moderateScale(12),
   },
 });
 
