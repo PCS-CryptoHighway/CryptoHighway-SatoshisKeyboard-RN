@@ -14,6 +14,7 @@ export const COLORS = {
   textMutedDark2: '#8E8E8E',
   border: '#2C2C2C',
   error: '#FF3B30',
+  errorOpacity: '#FF3B3060',
   ribbonRed: '#FF0303',
   ribbonRedDark: '#6D0000',
 };

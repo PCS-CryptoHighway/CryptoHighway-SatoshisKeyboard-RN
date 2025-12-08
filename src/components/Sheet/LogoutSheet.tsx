@@ -11,6 +11,8 @@ import { SheetAPI } from '../../store/sheetStore';
 import { deleteUser, getAuth, signOut } from '@react-native-firebase/auth';
 import { useAuthStore } from '../../store/authStore';
 import { useTranslation } from 'react-i18next';
+import { useDeleteAccount } from '../../hook/profile/profile.hook';
+import Spacer from '../Spacer';
 
 interface LogoutSheetProps {
   id: string;
@@ -21,6 +23,7 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
   const { t } = useTranslation();
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const user = useAuthStore(state => state.user);
+  const { mutateAsync: deleteAccount } = useDeleteAccount();
   const handleLogout = async () => {
     try {
       await signOut(getAuth());
@@ -32,6 +35,7 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
   };
 
   const handleDeleteAccount = () => {
+    SheetAPI.close(id);
     SheetAPI.open(
       'dialog',
       {
@@ -42,6 +46,7 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
           onPress: async () => {
             try {
               if (user) {
+                await deleteAccount();
                 await deleteUser(user);
               }
               setAuthenticated(false);
@@ -73,6 +78,7 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
         },
       ]}
     >
+      <Spacer height={verticalScale(45)} />
       <TouchableOpacity
         onPress={handleLogout}
         style={[
@@ -94,13 +100,13 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
           {t('logoutSheet.logout')}
         </Text>
       </TouchableOpacity>
-      <View style={styles.spacer} />
+      <Spacer height={verticalScale(16)} />
       <TouchableOpacity
         onPress={handleDeleteAccount}
         style={[
           styles.logoutButton,
           {
-            backgroundColor: theme.colors.error,
+            backgroundColor: theme.colors.errorOpacity,
           },
         ]}
         activeOpacity={0.3}
@@ -130,15 +136,11 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     paddingVertical: verticalScale(16),
     paddingHorizontal: horizontalScale(16),
-    marginTop: verticalScale(45),
     alignItems: 'center',
   },
   logoutText: {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(16),
-  },
-  spacer: {
-    flex: 1,
   },
 });
 

@@ -1,4 +1,8 @@
-import { getProfile, getWallet } from '../../services/profile/profile.service';
+import {
+  deleteAccount,
+  getProfile,
+  getWallet,
+} from '../../services/profile/profile.service';
 import {
   useQuery,
   useInfiniteQuery,
@@ -117,6 +121,19 @@ export const useRejectFriendRequest = () => {
       queryClient.invalidateQueries({
         queryKey: ['friendRequests', user?.uid],
       });
+    },
+  });
+};
+
+export const useDeleteAccount = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+  return useMutation<void, AppError>({
+    mutationFn: async () => {
+      return await deleteAccount(user?.uid ?? '');
+    },
+    onSuccess: () => {
+      queryClient.clear();
     },
   });
 };
