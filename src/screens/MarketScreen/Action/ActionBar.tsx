@@ -8,15 +8,20 @@ type ActionBarProps = {
   shortPress: () => void;
   longPress: () => void;
   disabled?: boolean;
+  onActionPress?: () => void;
+  actionDisabled?: boolean;
 };
 
 const ActionBar: React.FC<ActionBarProps> = ({
   shortPress,
   longPress,
   disabled = false,
+  onActionPress,
+  actionDisabled = false,
 }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const actionIsDisabled = disabled || actionDisabled || !onActionPress;
   return (
     <View style={styles.actionBar}>
       <ActionButton
@@ -26,24 +31,35 @@ const ActionBar: React.FC<ActionBarProps> = ({
         disabled={disabled}
         align="left"
       />
-      <LinearGradient
-        colors={[theme.colors.error, theme.colors.primary]}
-        start={{ x: 0, y: 0.5 }}
-        end={{ x: 1, y: 0.5 }}
-        style={[
-          styles.actionTextWrapper,
-          { height: '100%', opacity: disabled ? 0.4 : 1 },
-        ]}
+      <Pressable
+        disabled={actionIsDisabled}
+        onPress={onActionPress}
+        style={{ flex: 1 }}
       >
-        <Text
+        <LinearGradient
+          colors={[theme.colors.error, theme.colors.primary]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
           style={[
-            styles.actionButtonText,
-            { color: disabled ? theme.colors.text.muted2 : undefined },
+            styles.actionTextWrapper,
+            {
+              height: '100%',
+              opacity: actionIsDisabled ? 0.4 : 1,
+            },
           ]}
         >
-          {t('action.text')}
-        </Text>
-      </LinearGradient>
+          <Text
+            style={[
+              styles.actionButtonText,
+              {
+                color: actionIsDisabled ? theme.colors.text.muted2 : undefined,
+              },
+            ]}
+          >
+            {t('action.text')}
+          </Text>
+        </LinearGradient>
+      </Pressable>
       <ActionButton
         label={t('action.long')}
         color={theme.colors.primary}

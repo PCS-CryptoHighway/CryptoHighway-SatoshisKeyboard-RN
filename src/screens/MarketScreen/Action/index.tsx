@@ -14,8 +14,14 @@ import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
 import { useLiveTicker } from '../../../hook/useLiveTicker';
 import { removeTrailingZeros } from '../../../utils/price';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
-import { HapticFeedbackTypes } from 'react-native-haptic-feedback';
+import { SheetAPI } from '../../../store/sheetStore';
+import {
+  useHarvestProfits,
+  useHarvestProfitsCost,
+} from '../../../hook/market/market.hook';
+import { useWallet } from '../../../hook/profile/profile.hook';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { SilkroadTabParamList } from '../../../navigations/types';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -90,9 +96,105 @@ const ActionPanel = () => {
   const price = useOpenOrderStore(state => state.price);
   const setPrice = useOpenOrderStore(state => state.setPrice);
   const { submitLong, submitShort } = useOpenOrder();
+  const {
+    data: harvestCost,
+    refetch: refetchHarvestCost,
+    isFetching: isCostLoading,
+  } = useHarvestProfitsCost();
+  const harvestMutation = useHarvestProfits();
+  const { data: wallet } = useWallet();
+  const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
-  // Aktif titreşimleri temizlemek için referans
-  const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const openInsufficientDialog = useCallback(
+    (goldNeed?: number | string) => {
+      const goldHave = wallet?.goldBalance ?? '-';
+      SheetAPI.closeAll();
+      SheetAPI.open(
+        'dialog',
+        {
+          title: 'Insufficient Gold',
+          message: `You need ${
+            goldNeed ?? '-'
+          } GOLD to harvest. You have ${goldHave} GOLD.`,
+          primary: {
+            label: 'Buy Gold',
+            onPress: () => {
+              navigation.navigate('Silkroad', {
+                screen: 'Caravan',
+              } as any);
+            },
+          },
+          secondary: {
+            label: 'Cancel',
+            onPress: async () => {},
+          },
+        },
+        {
+          allowBackdropClose: true,
+          wrapWithBase: true,
+          snapPoints: ['30%'],
+          initialSnapIndex: 0,
+        },
+      );
+    },
+    [navigation, wallet?.goldBalance],
+  );
+
+  const openHarvestDialog = useCallback(
+    (opts: { goldCost?: number; harvested?: number; totalProfit?: string }) => {
+      const { goldCost, harvested, totalProfit } = opts;
+      const hasHarvest =
+        (harvested ?? 0) > 0 &&
+        !!totalProfit &&
+        totalProfit !== '0' &&
+        totalProfit !== '0.0';
+
+      SheetAPI.open(
+        'dialog',
+        {
+          title: 'Harvest Profits',
+          message: hasHarvest
+            ? goldCost !== undefined
+              ? `Harvest ${harvested ?? ''} positions for ${
+                  totalProfit ?? ''
+                } USD profit. Fee: ${goldCost} GOLD. Proceed?`
+              : 'Harvest open positions now?'
+            : 'No profits available to harvest right now.',
+          primary: {
+            label: hasHarvest ? 'Confirm' : 'Close',
+            onPress: async () => {
+              if (!hasHarvest) return;
+              await harvestMutation.mutateAsync(undefined, {
+                onError: async err => {
+                  const msg =
+                    (err as any)?.code === 'INSUFFICIENT_FUNDS' ||
+                    (err as any)?.message
+                      ?.toLowerCase?.()
+                      ?.includes('insufficient');
+                  if (msg) {
+                    openInsufficientDialog(goldCost);
+                  }
+                },
+              });
+            },
+          },
+          secondary: hasHarvest
+            ? {
+                label: 'Cancel',
+                onPress: async () => {},
+              }
+            : undefined,
+        },
+        {
+          allowBackdropClose: true,
+          wrapWithBase: true,
+          snapPoints: ['30%'],
+          initialSnapIndex: 0,
+        },
+      );
+    },
+    [harvestMutation, openInsufficientDialog],
+  );
 
   useEffect(() => {
     setSymbol(selectedCoin);
@@ -124,6 +226,26 @@ const ActionPanel = () => {
     setSide('LONG');
     submitLong();
   }, [setSide, submitLong, leverage]);
+
+  const handleHarvestConfirm = useCallback(async () => {
+    const costResult = await refetchHarvestCost();
+    const goldCost =
+      costResult.data?.fee.GOLD ?? harvestCost?.fee.GOLD ?? undefined;
+    const harvested = costResult.data?.harvested ?? harvestCost?.harvested;
+    const totalProfit =
+      costResult.data?.totalProfitUsd ?? harvestCost?.totalProfitUsd;
+    openHarvestDialog({
+      goldCost,
+      harvested,
+      totalProfit,
+    });
+  }, [
+    refetchHarvestCost,
+    harvestCost?.fee.GOLD,
+    harvestCost?.harvested,
+    harvestCost?.totalProfitUsd,
+    openHarvestDialog,
+  ]);
 
   const isLimitPriceMissing = orderType === 'LIMIT' && !price;
 
@@ -173,6 +295,8 @@ const ActionPanel = () => {
         shortPress={handleShort}
         longPress={handleLong}
         disabled={isLimitPriceMissing}
+        onActionPress={handleHarvestConfirm}
+        actionDisabled={harvestMutation.isPending || isCostLoading}
       />
     </View>
   );

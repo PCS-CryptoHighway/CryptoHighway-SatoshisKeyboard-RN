@@ -5,6 +5,7 @@ import React, {
   forwardRef,
   useRef,
   useImperativeHandle,
+  useState,
 } from 'react';
 import {
   ActivityIndicator,
@@ -86,6 +87,8 @@ const mapPositionToCard = (
       ? formatUsd(item.liquidationPrice)
       : livePrice,
     onPressClose: () => onClose(item.id),
+    actioned: item.actioned,
+    fee: item.fee,
   };
 };
 
@@ -220,6 +223,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       refetch,
     } = useMarketFeed(filter);
     useMarketData(filter === 'positions');
+    const [isRefreshing, setIsRefreshing] = useState(false);
 
     const items = useMemo(() => {
       if (!data) return [] as MarketItem[];
@@ -251,12 +255,16 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
 
     const handleRefresh = useCallback(async () => {
       try {
-        const scrollResponder = (internalListRef.current as any)
-          ?.getScrollResponder?.();
+        const scrollResponder = (
+          internalListRef.current as any
+        )?.getScrollResponder?.();
         scrollResponder?.scrollTo?.({ y: 0, animated: true });
+        setIsRefreshing(true);
         await refetch();
       } catch (e) {
         logger.warn('Refresh failed', { error: e });
+      } finally {
+        setIsRefreshing(false);
       }
     }, [refetch]);
 
@@ -447,7 +455,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
-        refreshing={isFetching && !isFetchingNextPage}
+        refreshing={isRefreshing}
         onRefresh={handleRefresh}
         initialNumToRender={10}
         maxToRenderPerBatch={10}

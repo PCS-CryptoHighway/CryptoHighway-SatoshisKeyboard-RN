@@ -30,6 +30,8 @@ type TradeCardProps = {
   closePrice?: string;
   closeReason?: string;
   closedAt?: string;
+  actioned?: boolean;
+  fee?: string;
 
   onPressTpSl?: () => void;
   onPressClose?: () => void;
@@ -83,6 +85,8 @@ const TradeCard: React.FC<TradeCardProps> = ({
   showActions = true,
   tpPrice,
   slPrice,
+  actioned,
+  fee,
 }) => {
   const { theme } = useTheme();
   const isLong = side === 'LONG';
@@ -104,7 +108,8 @@ const TradeCard: React.FC<TradeCardProps> = ({
   }, [leverage, isLong]);
 
   const sideText = useMemo(() => {
-    return leverage === 1 && isLong ? 'SPOT' : isLong ? 'LONG' : 'SHORT';
+    if (leverage === 1 && isLong) return 'SPOT';
+    return isLong ? 'BULL' : 'BEAR';
   }, [leverage, isLong]);
 
   // amount rengini +/- göre ayarla (string içinden - var mı diye bakıyoruz)
@@ -187,6 +192,15 @@ const TradeCard: React.FC<TradeCardProps> = ({
             marginUsd ? formatNumberWithSeparators(marginUsd, 0, 2) : undefined
           }
         />
+        {isPosition && actioned !== undefined && (
+          <InfoRow label="Harvested" value={actioned ? 'Yes' : 'No'} />
+        )}
+        {isPosition && fee && (
+          <InfoRow
+            label="Harvest Fee"
+            value={formatNumberWithSeparators(fee, 0, 2)}
+          />
+        )}
       </View>
 
       <View style={styles.divider} />
@@ -402,7 +416,9 @@ const arePropsEqual = (prev: TradeCardProps, next: TradeCardProps) => {
     prev.slPrice === next.slPrice &&
     prev.symbol === next.symbol &&
     prev.leverage === next.leverage &&
-    prev.side === next.side
+    prev.side === next.side &&
+    prev.actioned === next.actioned &&
+    prev.fee === next.fee
   );
 };
 

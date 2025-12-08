@@ -18,6 +18,7 @@ import { usePresence } from '../../hook/usePresence';
 import { SilkroadTabParamList } from '../../navigations/types';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { useCurrentSignal } from '../../hook/signal.hook';
+import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
@@ -35,6 +36,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
 
   const onlineCount = usePresence();
   const { data: signal } = useCurrentSignal();
+  useUnrealizedPnl(true);
 
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
@@ -47,6 +49,15 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   };
 
   const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
+  const goldText = isLoading ? '...' : formatBalance(wallet?.goldBalance);
+  const projectedValue = wallet?.projectedUsd;
+  const projectedText = isLoading ? '...' : formatBalance(projectedValue);
+  const projectedColor = useMemo(() => {
+    if (!projectedValue) return theme.colors.text.muted2;
+    const num = Number(projectedValue);
+    if (Number.isNaN(num)) return theme.colors.text.muted2;
+    return num >= 0 ? theme.colors.primary : theme.colors.error;
+  }, [projectedValue, theme.colors]);
 
   // LTPI (Long Term Probability Index) değerini formatla (+ veya - prefix ile)
   const ltpiDisplay = useMemo(() => {
@@ -127,9 +138,19 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
             ...styles.border,
             borderRightColor: theme.colors.text.muted2,
           }}
-          currency="USD"
-          number={usdText}
+          currency="GOLD"
+          number={goldText}
         />
+        <CurrencyCard
+          style={{
+            ...styles.border,
+            borderRightColor: theme.colors.text.muted2,
+          }}
+          currency="uPNL"
+          number={projectedText}
+          numberColor={projectedColor}
+        />
+        <CurrencyCard currency="USD" number={usdText} />
       </TouchableOpacity>
     </View>
   );

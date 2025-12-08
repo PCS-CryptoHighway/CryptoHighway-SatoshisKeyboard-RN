@@ -28,6 +28,8 @@ export const DialogBody: React.FC<Props> = ({ id, props }) => {
     }
   };
 
+  const hasSecondary = Boolean(props.secondary);
+
   return (
     <View style={styles.wrap}>
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
@@ -39,31 +41,42 @@ export const DialogBody: React.FC<Props> = ({ id, props }) => {
         </Text>
       ) : null}
 
-      <View style={styles.row}>
-        <View style={styles.buttonContainer}>
-          {props.secondary ? (
+      {hasSecondary ? (
+        <View style={styles.row}>
+          <View style={styles.buttonContainer}>
+            {props.secondary ? (
+              <Button
+                label={props.secondary.label}
+                filled={true}
+                color={[
+                  theme.colors.surfaceVariant,
+                  theme.colors.onSurfaceVariant,
+                ]}
+                style={[styles.button]}
+                onPress={run(props.secondary.onPress)}
+              />
+            ) : null}
+          </View>
+          <Spacer width={horizontalScale(40)} />
+          <View style={styles.buttonContainer}>
             <Button
-              label={props.secondary.label}
+              label={props.primary.label}
               filled={true}
-              color={[
-                theme.colors.surfaceVariant,
-                theme.colors.onSurfaceVariant,
-              ]}
-              style={[styles.button, undefined]}
-              onPress={run(props.secondary.onPress)}
+              style={[styles.button]}
+              onPress={run(props.primary.onPress)}
             />
-          ) : null}
+          </View>
         </View>
-        <Spacer width={horizontalScale(40)} />
-        <View style={styles.buttonContainer}>
+      ) : (
+        <View style={styles.singleRow}>
           <Button
             label={props.primary.label}
             filled={true}
-            style={[styles.button, undefined]}
+            style={[styles.button, styles.singleButton]}
             onPress={run(props.primary.onPress)}
           />
         </View>
-      </View>
+      )}
     </View>
   );
 };
@@ -85,6 +98,15 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     marginBottom: verticalScale(20),
+  },
+  singleRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: verticalScale(20),
+  },
+  singleButton: {
+    width: horizontalScale(180),
   },
   button: {
     width: '100%',

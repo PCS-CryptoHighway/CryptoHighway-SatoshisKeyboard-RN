@@ -31,11 +31,11 @@ import { getCurrencySymbol } from '../../../utils/price';
 
 import { useIAPController } from '../../../hook/iap/useIAPController';
 
-export type Currency = 'USD' | 'PCS';
+export type Currency = 'USD' | 'GOLD';
 type Filter = Currency | 'Items';
 
 const Caravan = () => {
-  const [filter, setFilter] = useState<Filter>('PCS');
+  const [filter, setFilter] = useState<Filter>('GOLD');
   const purchaseMutation = usePurchase();
 
   const handleFilterChange = useCallback((next: string) => {
@@ -86,7 +86,7 @@ const Caravan = () => {
     fetchNextPage: fetchNextTopups,
     hasNextPage: hasNextTopups,
     refetch: refetchTopups,
-  } = useTopUps(filter === 'PCS' || filter === 'USD' ? filter : 'PCS');
+  } = useTopUps(filter === 'GOLD' || filter === 'USD' ? filter : 'GOLD');
 
   // Flatten Data
   const topups = useMemo(

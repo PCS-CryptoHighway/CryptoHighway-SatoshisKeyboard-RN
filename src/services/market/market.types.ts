@@ -11,6 +11,8 @@ export interface IPosition {
   stopLossPrice: string | null;
   takeProfitPrice: string | null;
   openedAt: string;
+  fee?: string;
+  actioned?: boolean;
 }
 
 type Side = 'LONG' | 'SHORT';

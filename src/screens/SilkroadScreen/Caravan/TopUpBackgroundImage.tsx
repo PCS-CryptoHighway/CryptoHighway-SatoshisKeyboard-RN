@@ -4,21 +4,22 @@ import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import { IMAGES } from '../../../constants/images';
 
 type TopUpBackgroundImageProps = {
-  type: 'PCS' | 'USD';
+  type: 'GOLD' | 'USD';
 };
 
 const TopUpBackgroundImage: React.FC<TopUpBackgroundImageProps> = ({
   type,
 }) => {
-  return type === 'PCS' ? (
-    <Image
-      source={IMAGES.pcs_logo}
-      style={[StyleSheet.absoluteFillObject, styles.pcs]}
-      resizeMode="contain"
-    />
-  ) : (
-    <Image source={IMAGES.usd_logo} style={[styles.usd]} />
-  );
+  if (type === 'GOLD') {
+    return (
+      <Image
+        source={IMAGES.star}
+        style={[StyleSheet.absoluteFillObject, styles.gold]}
+        resizeMode="contain"
+      />
+    );
+  }
+  return <Image source={IMAGES.usd_logo} style={[styles.usd]} />;
 };
 
 export default TopUpBackgroundImage;
@@ -35,5 +36,5 @@ const styles = StyleSheet.create({
       { translateY: -verticalScale(91) / 2 },
     ],
   },
-  pcs: { top: 6, left: 3 },
+  gold: { top: 6, left: 3 },
 });

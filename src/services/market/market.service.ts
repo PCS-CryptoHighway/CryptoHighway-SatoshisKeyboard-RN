@@ -228,3 +228,45 @@ export const addOrderToOrder = async (
     throw toAppError(error);
   }
 };
+
+export const harvestOpenPositionsProfits = async () => {
+  try {
+    const { error } = await apiClient.post('/positions/harvest-profits');
+    if (error) {
+      throw error;
+    }
+    logger.info('harvestOpenPositionsProfits success');
+    return;
+  } catch (error) {
+    logger.error('harvestOpenPositionsProfits error', error);
+    throw toAppError(error);
+  }
+};
+
+export type HarvestPreview = {
+  harvested: number;
+  totalProfitUsd: string;
+  fee: {
+    GOLD: number;
+    PCS?: number;
+  };
+};
+
+export const getHarvestProfitsCost = async () => {
+  try {
+    const { data, error } = await apiClient.get<HarvestPreview>(
+      '/positions/harvest-profits/preview',
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('getHarvestProfitsCost success', {
+      harvested: data?.harvested ?? null,
+      goldCost: data?.fee?.GOLD ?? null,
+    });
+    return data;
+  } catch (error) {
+    logger.error('getHarvestProfitsCost error', error);
+    throw toAppError(error);
+  }
+};

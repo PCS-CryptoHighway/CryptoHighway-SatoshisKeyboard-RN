@@ -46,7 +46,7 @@ export const useCaravanItems = () =>
       lastPage.data.length > 0 ? lastPage.cursor : undefined,
   });
 
-export const useTopUps = (currency: 'PCS' | 'USD') =>
+export const useTopUps = (currency: 'GOLD' | 'USD') =>
   useInfiniteQuery({
     queryKey: ['top-ups', currency],
     initialPageParam: '',

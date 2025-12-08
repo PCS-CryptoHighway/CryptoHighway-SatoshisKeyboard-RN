@@ -48,7 +48,7 @@ export const getCaravanItems = async ({
 type GetTopUpsParams = {
   cursor?: string;
   limit?: number;
-  currency?: 'PCS' | 'USD';
+  currency?: 'GOLD' | 'USD';
 };
 
 export const getTopUps = async ({

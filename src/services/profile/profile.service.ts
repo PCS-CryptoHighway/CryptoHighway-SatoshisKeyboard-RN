@@ -64,7 +64,7 @@ export const getWallet = async (id: string) => {
     logger.info('getWallet success', {
       id,
       usdBalance: data?.usdBalance ?? null,
-      pcsBalance: data?.pcsBalance ?? null,
+      goldBalance: data?.goldBalance ?? null,
       hasSolanaWallet: Boolean(data?.solanaPublicKey),
     });
     return data;

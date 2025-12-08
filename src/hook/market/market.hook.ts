@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import {
   useInfiniteQuery,
   useMutation,
+  useQuery,
   UseMutationOptions,
   useQueryClient,
 } from '@tanstack/react-query';
@@ -23,11 +24,15 @@ import {
   getTrades,
   addOrderToPosition,
   addOrderToOrder,
+  harvestOpenPositionsProfits,
+  getHarvestProfitsCost,
+  HarvestPreview,
 } from '../../services/market/market.service';
 import { ListParams } from '../../services/apiClient';
 import { AppError } from '../../utils/error';
 import { useOpenOrderStore } from '../../store/openOrderStore';
 import { createUILogger } from '../../utils/logger';
+import { useAuthStore } from '../../store/authStore';
 
 export const OPEN_ORDERS_QUERY_KEY = ['orders', 'pending'];
 const MARKET_PAGE_LIMIT = 20;
@@ -275,6 +280,31 @@ export const useCloseAllPositions = () => {
     }),
     [closeAll, closeLong, closeShort, mutation.isPending, mutation.error],
   );
+};
+
+export const useHarvestProfitsCost = () =>
+  useQuery<HarvestPreview>({
+    queryKey: ['harvest-profits-cost'],
+    queryFn: async () => {
+      return await getHarvestProfitsCost();
+    },
+    staleTime: 1000 * 30,
+  });
+
+export const useHarvestProfits = () => {
+  const queryClient = useQueryClient();
+  const uid = useAuthStore.getState().user?.uid;
+  return useMutation({
+    mutationFn: async () => {
+      await harvestOpenPositionsProfits();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+      queryClient.invalidateQueries({ queryKey: ['wallet', uid] });
+      queryClient.invalidateQueries({ queryKey: ['harvest-profits-cost'] });
+    },
+  });
 };
 
 type AddOrderVariables = {

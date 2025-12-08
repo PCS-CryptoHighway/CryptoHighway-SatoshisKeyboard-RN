@@ -19,8 +19,8 @@ const CaravanFilter: React.FC<CaravanFilterProps> = ({
   return (
     <View style={[styles.container, style]}>
       <FilterCard
-        filter="PCS"
-        focused={filter === 'PCS'}
+        filter="GOLD"
+        focused={filter === 'GOLD'}
         onFilter={onFilter}
         style={{
           borderTopLeftRadius: 2,

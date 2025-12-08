@@ -11,12 +11,16 @@ type CurrencyCardProps = {
   currency: string;
   number: string;
   style?: StyleProp<ViewStyle>;
+  currencyColor?: string;
+  numberColor?: string;
 };
 
 const CurrencyCard: React.FC<CurrencyCardProps> = ({
   currency,
   number,
   style,
+  currencyColor,
+  numberColor,
 }) => {
   const { theme } = useTheme();
   return (
@@ -27,10 +31,20 @@ const CurrencyCard: React.FC<CurrencyCardProps> = ({
         style,
       ]}
     >
-      <Text style={[styles.text, { color: theme.colors.text.muted2 }]}>
+      <Text
+        style={[
+          styles.text,
+          { color: currencyColor ?? theme.colors.text.muted2 },
+        ]}
+      >
         {currency}
       </Text>
-      <Text style={[styles.text, { color: theme.colors.text.muted2 }]}>
+      <Text
+        style={[
+          styles.text,
+          { color: numberColor ?? theme.colors.text.muted2 },
+        ]}
+      >
         {number}
       </Text>
     </View>
@@ -41,7 +55,8 @@ export default React.memo(CurrencyCard);
 
 const styles = StyleSheet.create({
   container: {
-    width: horizontalScale(40),
+    minWidth: horizontalScale(52),
+    paddingHorizontal: horizontalScale(6),
     height: verticalScale(30),
     justifyContent: 'center',
     alignItems: 'center',

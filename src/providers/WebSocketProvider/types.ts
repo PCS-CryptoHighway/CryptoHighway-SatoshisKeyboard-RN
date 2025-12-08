@@ -20,15 +20,25 @@ export interface PnlUpdatePayload {
   pnl: string | number;
 }
 
+export interface EquityUpdatePayload {
+  userId: string;
+  balanceUsd: string;
+  reservedUsd: string;
+  marginUsd: string;
+  unrealizedPnlUsd: string;
+  projectedUsd: string;
+}
+
 export interface WSMessageIn {
   type:
     | 'onlineCount'
     | 'pnlUpdate'
+    | 'equityUpdate'
     | 'subscribed'
     | 'positionsReady'
     | 'positionsDirty'
     | 'error';
-  payload?: OnlineCountPayload | PnlUpdatePayload | any;
+  payload?: OnlineCountPayload | PnlUpdatePayload | EquityUpdatePayload | any;
 }
 
 export type WSMessageListener = (msg: WSMessageIn) => void;
