@@ -58,7 +58,7 @@ const logger = createUILogger('MarketData');
  * Sadece component mount olduğunda veya bağlantı koptuğunda çalışır.
  */
 export const useMarketData = (isEnabled: boolean = true) => {
-  const { sendMessage, lastMessage, isConnected } = useWebSocket();
+  const { sendMessage, isConnected, subscribeMessages } = useWebSocket();
   const queryClient = useQueryClient();
 
   // Throttle edilmiş update fonksiyonunu ref içinde tutuyoruz
@@ -139,29 +139,31 @@ export const useMarketData = (isEnabled: boolean = true) => {
 
   useEffect(() => {
     if (!isEnabled) return;
-    if (lastMessage?.type !== 'pnlUpdate') return;
 
-    const updates = normalizePnlUpdates(lastMessage.payload);
-    if (updates.length === 0) return;
+    return subscribeMessages(message => {
+      if (message.type === 'pnlUpdate') {
+        const updates = normalizePnlUpdates(message.payload);
+        if (updates.length === 0) return;
+        throttledUpdate(updates);
+        return;
+      }
 
-    // Gelen güncellemeleri throttle fonksiyonuna iletiyoruz
-    throttledUpdate(updates);
-  }, [lastMessage, isEnabled, throttledUpdate]);
-
-  useEffect(() => {
-    if (!isEnabled) return;
-    if (lastMessage?.type !== 'positionsDirty') return;
-
-    const payload = lastMessage.payload as { reason: string };
-    const reason = payload.reason;
-
-    logger.info('Market structure changed', { reason });
-    queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
-    queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
-    queryClient.invalidateQueries({ queryKey: ['signal', 'positions'] }); // Signal positions
-    if (reason === 'CLOSED') {
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
-    }
-    queryClient.invalidateQueries({ queryKey: ['wallet'] });
-  }, [lastMessage, queryClient, isEnabled]);
+      if (message.type === 'positionsDirty') {
+        const payload = message.payload as { reason: string };
+        const reason = payload?.reason;
+        logger.info('Market structure changed', { reason });
+        queryClient.invalidateQueries({
+          queryKey: ['market-feed', 'positions'],
+        });
+        queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+        queryClient.invalidateQueries({ queryKey: ['signal', 'positions'] }); // Signal positions
+        if (reason === 'CLOSED') {
+          queryClient.invalidateQueries({
+            queryKey: ['market-feed', 'trades'],
+          });
+        }
+        queryClient.invalidateQueries({ queryKey: ['wallet'] });
+      }
+    });
+  }, [isEnabled, subscribeMessages, throttledUpdate, queryClient]);
 };

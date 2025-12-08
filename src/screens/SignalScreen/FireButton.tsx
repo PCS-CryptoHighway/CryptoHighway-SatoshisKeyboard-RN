@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Defs, Mask, G } from 'react-native-svg';
 import Animated, {
@@ -30,6 +30,7 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
   const totalSteps = 10;
+  const cooldownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Shared Values
   const fillProgress = useSharedValue(0);
@@ -48,6 +49,14 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
       -1,
       false,
     );
+    return () => {
+      // Infinite animation cleanup to avoid leaking worklets when unmounted
+      cancelAnimation(wavePhase);
+      if (cooldownTimer.current) {
+        clearTimeout(cooldownTimer.current);
+        cooldownTimer.current = null;
+      }
+    };
   }, []);
 
   // Popup Animasyon Stili
@@ -111,7 +120,7 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
 
       onAction();
 
-      setTimeout(() => {
+      cooldownTimer.current = setTimeout(() => {
         fillProgress.value = withTiming(
           0,
           { duration: 800, easing: Easing.inOut(Easing.ease) },

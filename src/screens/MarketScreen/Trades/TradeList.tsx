@@ -216,6 +216,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       fetchNextPage,
       hasNextPage,
       isFetchingNextPage,
+      isFetching,
       refetch,
     } = useMarketFeed(filter);
     useMarketData(filter === 'positions');
@@ -247,6 +248,17 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       logger.info('Load more requested', { filter });
       fetchNextPage();
     }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
+
+    const handleRefresh = useCallback(async () => {
+      try {
+        const scrollResponder = (internalListRef.current as any)
+          ?.getScrollResponder?.();
+        scrollResponder?.scrollTo?.({ y: 0, animated: true });
+        await refetch();
+      } catch (e) {
+        logger.warn('Refresh failed', { error: e });
+      }
+    }, [refetch]);
 
     const renderFooter = useCallback(() => {
       if (isFetchingNextPage) {
@@ -435,6 +447,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
+        refreshing={isFetching && !isFetchingNextPage}
+        onRefresh={handleRefresh}
         initialNumToRender={10}
         maxToRenderPerBatch={10}
         windowSize={10}

@@ -31,9 +31,11 @@ export interface WSMessageIn {
   payload?: OnlineCountPayload | PnlUpdatePayload | any;
 }
 
+export type WSMessageListener = (msg: WSMessageIn) => void;
+
 export interface WebSocketContextType {
   isConnected: boolean;
   sendMessage: (msg: WSMessageOut) => void;
-  lastMessage: WSMessageIn | null;
+  subscribeMessages: (listener: WSMessageListener) => () => void;
   onlineCount: number | null;
 }

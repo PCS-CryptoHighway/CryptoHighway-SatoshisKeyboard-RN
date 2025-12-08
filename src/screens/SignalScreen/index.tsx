@@ -34,10 +34,15 @@ import { removeTrailingZeros } from '../../utils/price';
 const SignalScreen = () => {
   const { theme } = useTheme();
   const flatListRef = useRef<FlatList>(null);
-  const { data: signal, refetch: refetchSignal } = useCurrentSignal();
+  const {
+    data: signal,
+    refetch: refetchSignal,
+    isFetching: isFetchingSignal,
+  } = useCurrentSignal();
   const {
     data: positions,
     isLoading: isLoadingPositions,
+    isFetching: isFetchingPositions,
     refetch: refetchPositions,
   } = useSignalPositions();
   const navigation =
@@ -311,6 +316,8 @@ const SignalScreen = () => {
           data={positions || []}
           keyExtractor={item => item.id}
           renderItem={renderItem}
+          onRefresh={handleRefresh}
+          refreshing={isFetchingSignal || isFetchingPositions}
           ListHeaderComponent={ListHeaderComponent}
           ListFooterComponent={ListFooterComponent}
           ListEmptyComponent={renderEmpty}
