@@ -8,8 +8,9 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { SheetAPI } from '../../store/sheetStore';
-import { getAuth, signOut } from '@react-native-firebase/auth';
+import { deleteUser, getAuth, signOut } from '@react-native-firebase/auth';
 import { useAuthStore } from '../../store/authStore';
+import { useTranslation } from 'react-i18next';
 
 interface LogoutSheetProps {
   id: string;
@@ -17,8 +18,9 @@ interface LogoutSheetProps {
 
 const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
-
+  const user = useAuthStore(state => state.user);
   const handleLogout = async () => {
     try {
       await signOut(getAuth());
@@ -27,6 +29,39 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
     } catch (error) {
       console.error('Logout error:', error);
     }
+  };
+
+  const handleDeleteAccount = () => {
+    SheetAPI.open(
+      'dialog',
+      {
+        title: t('deleteAccount.title'),
+        message: t('deleteAccount.message'),
+        primary: {
+          label: t('deleteAccount.confirm'),
+          onPress: async () => {
+            try {
+              if (user) {
+                await deleteUser(user);
+              }
+              setAuthenticated(false);
+              SheetAPI.close(id);
+            } catch (error) {
+              console.error('Delete account error:', error);
+            }
+          },
+        },
+        secondary: {
+          label: t('deleteAccount.cancel'),
+          onPress: () => {},
+        },
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['30%'],
+        initialSnapIndex: 0,
+      },
+    );
   };
 
   return (
@@ -56,11 +91,31 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
             },
           ]}
         >
-          Logout
+          {t('logoutSheet.logout')}
         </Text>
       </TouchableOpacity>
-
       <View style={styles.spacer} />
+      <TouchableOpacity
+        onPress={handleDeleteAccount}
+        style={[
+          styles.logoutButton,
+          {
+            backgroundColor: theme.colors.error,
+          },
+        ]}
+        activeOpacity={0.3}
+      >
+        <Text
+          style={[
+            styles.logoutText,
+            {
+              color: theme.colors.error,
+            },
+          ]}
+        >
+          {t('logoutSheet.deleteAccount')}
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };

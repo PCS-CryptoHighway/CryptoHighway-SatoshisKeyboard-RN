@@ -120,29 +120,14 @@ export class ApiClient {
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
     try {
-      const startedAt = Date.now();
-      console.log('[API] request -> ', { method, url, body });
-
       const res = await fetch(url, { ...init, signal: controller.signal });
       clearTimeout(timer);
-
       // 204: veri yok -> data: undefined döndür (Ok yerine pratikte "boş başarı")
       if (res.status === 204) {
         return { data: undefined as unknown as T, error: undefined };
       }
-
       const text = await res.text();
       const payload = safeJsonParse(text);
-
-      console.log('[API] response <- ', {
-        method,
-        url,
-        status: res.status,
-        ok: res.ok,
-        durationMs: Date.now() - startedAt,
-        payload,
-      });
-
       if (!res.ok) {
         const error: ApiError =
           payload && typeof payload === 'object'
@@ -186,12 +171,6 @@ export class ApiClient {
       const errorPayload = {
         message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
       };
-
-      console.log('[API] response error <- ', {
-        method,
-        url,
-        error: errorPayload,
-      });
 
       return {
         data: undefined,

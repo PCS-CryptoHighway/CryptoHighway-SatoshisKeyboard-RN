@@ -26,6 +26,7 @@ export const useApplySignal = () => {
       queryClient.invalidateQueries({
         queryKey: [...SIGNAL_POSITIONS_QUERY_KEY, userId],
       });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
   });
 };
