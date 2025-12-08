@@ -270,6 +270,8 @@ const NotificationsScreen = () => {
               color: theme.colors.onBackground,
             },
           ]}
+          numberOfLines={1}
+          ellipsizeMode="tail"
         >
           {headerTitle}
         </Text>

@@ -6,6 +6,7 @@ import React, {
   useState,
   useCallback,
   ReactNode,
+  useMemo,
 } from 'react';
 import { AppState } from 'react-native';
 import {
@@ -13,6 +14,7 @@ import {
   WSMessageOut,
   WSMessageIn,
   OnlineCountPayload,
+  WSMessageListener,
 } from './types';
 
 const WebSocketContext = createContext<WebSocketContextType | null>(null);
@@ -24,8 +26,6 @@ interface Props {
 
 export const WebSocketProvider = ({ children, token }: Props) => {
   const [isConnected, setIsConnected] = useState(false);
-  const [lastMessage, setLastMessage] = useState<WSMessageIn | null>(null);
-
   const [onlineCount, setOnlineCount] = useState<number | null>(null);
 
   const socket = useRef<WebSocket | null>(null);
@@ -33,6 +33,14 @@ export const WebSocketProvider = ({ children, token }: Props) => {
   const appState = useRef(AppState.currentState);
 
   const tokenRef = useRef(token);
+  const messageListeners = useRef<Set<WSMessageListener>>(new Set());
+
+  const subscribeMessages = useCallback((listener: WSMessageListener) => {
+    messageListeners.current.add(listener);
+    return () => {
+      messageListeners.current.delete(listener);
+    };
+  }, []);
 
   useEffect(() => {
     tokenRef.current = token;
@@ -105,7 +113,7 @@ export const WebSocketProvider = ({ children, token }: Props) => {
             setOnlineCount(payload.count);
           }
 
-          setLastMessage(data);
+          messageListeners.current.forEach(listener => listener(data));
         } catch (err) {
           console.error('WS: Parse Error', err);
         }
@@ -147,10 +155,18 @@ export const WebSocketProvider = ({ children, token }: Props) => {
     }
   }, []);
 
+  const contextValue = useMemo(
+    () => ({
+      isConnected,
+      sendMessage,
+      subscribeMessages,
+      onlineCount,
+    }),
+    [isConnected, sendMessage, subscribeMessages, onlineCount],
+  );
+
   return (
-    <WebSocketContext.Provider
-      value={{ isConnected, sendMessage, lastMessage, onlineCount }}
-    >
+    <WebSocketContext.Provider value={contextValue}>
       {children}
     </WebSocketContext.Provider>
   );

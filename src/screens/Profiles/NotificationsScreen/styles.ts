@@ -19,6 +19,7 @@ export default StyleSheet.create({
   headerTitle: {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(20),
+    flexShrink: 1,
   },
   markAllText: {
     fontFamily: 'DMSans-Bold',
@@ -48,7 +49,7 @@ export default StyleSheet.create({
     marginTop: verticalScale(4),
   },
   notificationsList: {
-    flex: 1,
-    marginTop: verticalScale(16),
+    paddingTop: verticalScale(16),
+    paddingBottom: verticalScale(32), // tab bar altında kalmasın
   },
 });
