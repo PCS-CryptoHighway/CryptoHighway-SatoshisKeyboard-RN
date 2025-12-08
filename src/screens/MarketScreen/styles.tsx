@@ -9,8 +9,13 @@ export default StyleSheet.create({
     flex: 1,
     paddingHorizontal: horizontalScale(16),
   },
-  fixedHeader: {
-    paddingHorizontal: horizontalScale(16),
+  listContainer: {
+    flex: 1,
+  },
+  listHeader: {
+    paddingBottom: verticalScale(4),
+  },
+  actionContainer: {
     paddingBottom: verticalScale(8),
   },
   tradesHeader: {

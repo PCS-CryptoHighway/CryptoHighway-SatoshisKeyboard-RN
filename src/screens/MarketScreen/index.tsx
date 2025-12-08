@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import LineChart from './LineChart';
 import ActionPanel from './Action';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
@@ -12,6 +11,7 @@ import BullBear from './Trades/BullBear';
 import TradeList, { TradeListHandle } from './Trades/TradeList';
 import Time, { TimeOption } from './LineChart/Time';
 import CoinList from './LineChart/CoinList';
+import Chart from './LineChart/Chart';
 import { useScreenRefresh } from '../../store/refreshStore';
 
 const MarketScreen = () => {
@@ -30,16 +30,19 @@ const MarketScreen = () => {
     [],
   );
 
-  const ScrollableHeader = useMemo(() => {
+  const ListHeaderComponent = useMemo(() => {
     return (
-      <View>
-        <LineChart />
+      <View style={styles.listHeader}>
         <Spacer height={verticalScale(10)} />
-        <ActionPanel />
-        <Spacer height={verticalScale(10)} />
+        <Time selected={selectedTime} onChange={handleTimeChange} />
+        <Spacer height={verticalScale(8)} />
+        <CoinList />
+        <Spacer height={verticalScale(12)} />
+        <Chart />
+        <Spacer height={verticalScale(12)} />
       </View>
     );
-  }, []);
+  }, [handleTimeChange, selectedTime]);
 
   const StickyFilterHeader = useMemo(() => {
     return (
@@ -63,20 +66,18 @@ const MarketScreen = () => {
     >
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <View style={[styles.screen]}>
-        <View style={styles.fixedHeader}>
-          <Spacer height={verticalScale(10)} />
-          <Time selected={selectedTime} onChange={handleTimeChange} />
-          <Spacer height={verticalScale(8)} />
-          <CoinList />
-          <Spacer height={verticalScale(10)} />
+        <View style={styles.listContainer}>
+          <TradeList
+            ref={listRef}
+            filter={tradeFilter}
+            ListHeaderComponent={ListHeaderComponent}
+            StickyHeaderComponent={StickyFilterHeader}
+          />
         </View>
-
-        <TradeList
-          ref={listRef}
-          filter={tradeFilter}
-          ListHeaderComponent={ScrollableHeader}
-          StickyHeaderComponent={StickyFilterHeader}
-        />
+        <Spacer height={verticalScale(12)} />
+        <View style={styles.actionContainer}>
+          <ActionPanel />
+        </View>
       </View>
     </View>
   );
