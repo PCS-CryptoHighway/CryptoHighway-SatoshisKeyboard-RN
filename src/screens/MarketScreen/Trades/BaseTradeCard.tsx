@@ -1,0 +1,196 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+
+export const InfoRow = ({
+  label,
+  value,
+  valueStyle,
+}: {
+  label: string;
+  value?: string | null;
+  valueStyle?: any;
+}) => {
+  if (!value) return null;
+  const { theme } = useTheme();
+  return (
+    <View style={styles.row}>
+      <Text style={[styles.label, { color: theme.colors.onBackground }]}>
+        {label}
+      </Text>
+      <Text
+        style={[styles.value, valueStyle, { color: theme.colors.onBackground }]}
+      >
+        {value}
+      </Text>
+    </View>
+  );
+};
+
+type BaseTradeCardProps = {
+  symbol: string;
+  leverage: number;
+  side: 'LONG' | 'SHORT';
+  headerRightComponent?: React.ReactNode;
+  bodyComponent: React.ReactNode;
+  footerComponent?: React.ReactNode;
+  onPress?: () => void;
+};
+
+export const BaseTradeCard: React.FC<BaseTradeCardProps> = ({
+  symbol,
+  leverage,
+  side,
+  headerRightComponent,
+  bodyComponent,
+  footerComponent,
+  onPress,
+}) => {
+  const { theme } = useTheme();
+  const isLong = side === 'LONG';
+  const sideText = leverage === 1 && isLong ? 'SPOT' : isLong ? 'BULL' : 'BEAR';
+  return (
+    <Pressable
+      style={[styles.card, { backgroundColor: theme.colors.surface + 'A6' }]}
+      onPress={onPress}
+    >
+      <Header
+        symbol={symbol}
+        side={sideText}
+        rightComponent={headerRightComponent}
+      />
+      {bodyComponent}
+      {footerComponent}
+    </Pressable>
+  );
+};
+
+const Header = ({
+  symbol,
+  side,
+  rightComponent,
+}: {
+  symbol: string;
+  side: 'BULL' | 'BEAR' | 'SPOT';
+  rightComponent: React.ReactNode;
+}) => {
+  const isLong = side === 'BULL' || side === 'SPOT';
+  const { theme } = useTheme();
+
+  return (
+    <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
+      <Text style={styles.symbol}>{symbol}</Text>
+      <Text
+        style={[
+          styles.side,
+          { color: isLong ? theme.colors.primary : theme.colors.error },
+        ]}
+      >
+        {side}
+      </Text>
+      {rightComponent}
+    </View>
+  );
+};
+
+export const Footer = ({
+  leverage,
+  isOrder,
+  onPressTpSl,
+  onPressClose,
+}: {
+  leverage: number;
+  isOrder: boolean;
+  onPressTpSl: () => void;
+  onPressClose: () => void;
+}) => {
+  const isSpot = leverage === 1;
+  return (
+    <View style={styles.footerRow}>
+      <Text style={styles.leverage}>{isSpot ? 'SPOT' : `${leverage}X`}</Text>
+      <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
+        <Text style={styles.actionText}>TP / SL</Text>
+      </Pressable>
+      <Pressable style={styles.actionRight} onPress={onPressClose}>
+        <Text style={styles.actionText}>
+          {isOrder ? 'Cancel Order' : 'Close Position'}
+        </Text>
+      </Pressable>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: moderateScale(2),
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    borderTopLeftRadius: moderateScale(2),
+    borderTopRightRadius: moderateScale(2),
+  },
+  symbol: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Bold',
+  },
+  side: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Bold',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(2),
+  },
+  label: { fontSize: moderateScale(12), flex: 1 },
+  value: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
+  },
+  footerRow: {
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  leverage: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Bold',
+  },
+  actionCenter: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  actionRight: {
+    flex: 1,
+    alignItems: 'flex-end',
+  },
+  actionText: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
+    color: COLORS.white,
+  },
+});
+
+export const baseTradeCardStyles = StyleSheet.create({
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: COLORS.textMutedDark2,
+    marginVertical: verticalScale(10),
+  },
+  block: {
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    gap: horizontalScale(6),
+  },
+});

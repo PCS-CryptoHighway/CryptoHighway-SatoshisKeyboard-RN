@@ -16,7 +16,6 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import TradeCard from './TradeCard';
 import {
   horizontalScale,
   moderateScale,
@@ -41,6 +40,13 @@ import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../../store/sheetStore';
 import { TpSlBody } from '../../../components/Sheet/TpSlBody';
 
+// YENİ BİLEŞENLERİN IMPORTLARI (Yollarını projene göre ayarla)
+import { BaseTradeCard, Footer } from './BaseTradeCard';
+import { PositionBody } from './PositionBody';
+import { OrderBody } from './OrderBody';
+import { TradeBody } from './TradeBody';
+import PnLTag from '../../../components/PnLTag'; // PnL Tag bileşenin
+
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
   ListHeaderComponent?: React.ReactElement;
@@ -49,104 +55,18 @@ type TradeListProps = {
   onPress?: () => void;
 };
 
-// MarketItem tipine EMPTY durumunu ekliyoruz ki TS kızmasın
+// MarketItem tipine EMPTY durumunu ekliyoruz
 type MarketItem =
   | IPosition
   | IOrder
   | ITrades
   | { id: string; variant: 'EMPTY'; symbol: string };
 
-export const formatUsd = (value?: string | null) => {
-  if (!value) return undefined;
-  const trimmed = value.trim();
-  if (!trimmed) return undefined;
-  return trimmed.startsWith('$') ? trimmed : `$${trimmed}`;
-};
-
-const mapPositionToCard = (
-  item: IPosition,
-  onClose: (id: string) => void,
-  livePrice?: string,
-) => {
-  let pnlPercent: number | undefined = undefined;
-  if (item.pnlUsd && item.marginUsd) {
-    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
-    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
-    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
-      pnlPercent = (pnl / margin) * 100;
-    }
-  }
-
-  return {
-    id: item.id,
-    variant: 'POSITION' as const,
-    symbol: item.symbol,
-    leverage: item.leverage,
-    side: item.side,
-    size: formatUsd(item.sizeUsd),
-    marginUsd: formatUsd(item.marginUsd),
-    entryPrice: formatUsd(item.entryPrice),
-    currentPrice: livePrice,
-    pnlUsd: formatUsd(item.pnlUsd),
-    pnlPercent,
-    liqPrice: item.liquidationPrice
-      ? formatUsd(item.liquidationPrice)
-      : livePrice,
-    onPressClose: () => onClose(item.id),
-    actioned: item.actioned,
-    fee: item.fee,
-  };
-};
-
-const mapOrderToCard = (
-  item: IOrder,
-  onClose: (id: string) => void,
-  livePrice?: string,
-) => ({
-  id: item.id,
-  variant: 'ORDER' as const,
-  symbol: item.symbol,
-  leverage: item.leverage,
-  side: item.side,
-  size: formatUsd(item.sizeUsd),
-  marginUsd: formatUsd(item.marginUsd),
-  entryPrice: formatUsd(item.price ?? item.entryPrice),
-  currentPrice: livePrice,
-  pnlUsd: undefined,
-  pnlPercent: undefined,
-  liqPrice: item.liquidationPrice
-    ? formatUsd(item.liquidationPrice)
-    : livePrice,
-  onPressClose: () => onClose(item.id),
-});
-
-const mapTradeToCard = (item: ITrades) => {
-  let pnlPercent: number | undefined;
-  if (item.marginUsd) {
-    const pnl = parseFloat(item.pnlUsd.replace(/[^0-9.-]/g, ''));
-    const margin = parseFloat(item.marginUsd.replace(/[^0-9.-]/g, ''));
-    if (!isNaN(pnl) && !isNaN(margin) && margin !== 0) {
-      pnlPercent = (pnl / margin) * 100;
-    }
-  }
-
-  return {
-    id: item.id,
-    variant: 'TRADE' as const,
-    symbol: item.symbol,
-    leverage: item.leverage,
-    side: item.side,
-    size: formatUsd(item.sizeUsd),
-    marginUsd: formatUsd(item.marginUsd),
-    entryPrice: formatUsd(item.entryPrice),
-    currentPrice: undefined,
-    pnlUsd: formatUsd(item.pnlUsd),
-    pnlPercent,
-    liqPrice: undefined,
-    closePrice: formatUsd(item.closePrice),
-    closeReason: item.closeReason,
-    closedAt: item.closedAt,
-  };
+export const formatUsd = (value?: string | number | null) => {
+  if (value === undefined || value === null) return undefined;
+  const strVal = String(value).trim();
+  if (!strVal) return undefined;
+  return strVal.startsWith('$') ? strVal : `$${strVal}`;
 };
 
 const logger = createUILogger('MarketScreen:TradeList');
@@ -156,6 +76,7 @@ export type TradeListHandle = {
   scrollToOffset: (params: { offset: number; animated?: boolean }) => void;
 };
 
+// --- EMPTY COMPONENT ---
 const TradeListEmptyComponent = ({
   filter,
   containerStyle,
@@ -172,28 +93,22 @@ const TradeListEmptyComponent = ({
         return {
           title: t('empty.positions.title') || 'No Open Positions',
           desc:
-            t('empty.positions.description') ||
-            'You have no active positions at the moment.',
+            t('empty.positions.description') || 'You have no active positions.',
         };
       case 'orders':
         return {
           title: t('empty.orders.title') || 'No Open Orders',
           desc:
             t('empty.orders.description') ||
-            'Any open limit or stop orders will appear here.',
+            'Any open orders will appear here.',
         };
       case 'trades':
         return {
           title: t('empty.trades.title') || 'No Trade History',
-          desc:
-            t('empty.trades.description') ||
-            'Your closed trades history will be listed here.',
+          desc: t('empty.trades.description') || 'Your closed trades history.',
         };
       default:
-        return {
-          title: 'No Data',
-          desc: 'There is nothing to display here.',
-        };
+        return { title: 'No Data', desc: 'Nothing to display.' };
     }
   };
 
@@ -225,48 +140,23 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     ref,
   ) => {
     const { theme } = useTheme();
-    const { t } = useTranslation(undefined, { keyPrefix: 'trades' });
     const internalListRef = useRef<SectionList>(null);
     const closePositionMutation = useClosePosition();
     const closeOrderMutation = useCloseOrder();
 
+    // Scroll metodlarını expose et
     useImperativeHandle(
       ref,
       () => ({
         scrollToTop: () => {
-          try {
-            const scrollResponder = (
-              internalListRef.current as any
-            )?.getScrollResponder?.();
-            if (scrollResponder?.scrollTo) {
-              scrollResponder.scrollTo({ y: 0, animated: true });
-            } else if (internalListRef.current?.scrollToLocation) {
-              internalListRef.current.scrollToLocation({
-                sectionIndex: 0,
-                itemIndex: 0,
-                animated: true,
-                viewOffset: 0,
-                viewPosition: 0,
-              });
-            }
-          } catch (e) {
-            console.debug('TradeList scrollToTop failed:', e);
-          }
+          (internalListRef.current as any)
+            ?.getScrollResponder?.()
+            ?.scrollTo({ y: 0, animated: true });
         },
         scrollToOffset: params => {
-          try {
-            const scrollResponder = (
-              internalListRef.current as any
-            )?.getScrollResponder?.();
-            if (scrollResponder?.scrollTo) {
-              scrollResponder.scrollTo({
-                y: params.offset,
-                animated: params.animated,
-              });
-            }
-          } catch (e) {
-            console.debug('TradeList scrollToOffset failed:', e);
-          }
+          (internalListRef.current as any)
+            ?.getScrollResponder?.()
+            ?.scrollTo({ y: params.offset, animated: params.animated });
         },
       }),
       [],
@@ -279,34 +169,29 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       fetchNextPage,
       hasNextPage,
       isFetchingNextPage,
-      isFetching,
       refetch,
     } = useMarketFeed(filter);
+
     useMarketData(filter === 'positions');
     const [isRefreshing, setIsRefreshing] = useState(false);
 
-    // Verileri düzleştiriyoruz
+    // Data Flattening
     const rawItems = useMemo(() => {
       if (!data) return [] as MarketItem[];
-      const pages = data.pages as Array<{ data: MarketItem[] }>;
-      const list: MarketItem[] = [];
-      pages.forEach(page => {
-        list.push(...page.data);
-      });
-      return list;
+      return data.pages.flatMap(page => page.data);
     }, [data]);
 
-    // Header'ın kaybolmaması için, veri yoksa bile bir 'EMPTY' item oluşturuyoruz.
-    // Bu sayede SectionList render ediliyor, header görünüyor,
-    // ama içerik olarak TradeListEmptyComponent basılıyor.
-    const sections = useMemo(() => {
-      if (isLoading && rawItems.length === 0) {
-        // Loading anında boş bir dizi dönelim, renderEmpty(Loading) çalışsın
-        return [{ data: [] }];
-      }
+    // Live Prices Logic
+    const liveSymbols = useMemo(() => {
+      if (filter === 'trades') return [];
+      return rawItems.map(item => item.symbol);
+    }, [filter, rawItems]);
+    const livePrices = useLiveTickerBatch(liveSymbols);
 
+    // Sections Logic with Fake Empty Item
+    const sections = useMemo(() => {
+      if (isLoading && rawItems.length === 0) return [{ data: [] }];
       if (!isLoading && !isError && rawItems.length === 0) {
-        // Veri yoksa, FAKE bir item ekle
         return [
           {
             data: [
@@ -315,203 +200,228 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           },
         ];
       }
-
       return [{ data: rawItems }];
     }, [rawItems, isLoading, isError]);
 
-    const liveSymbols = useMemo(() => {
-      if (filter === 'trades') return [];
-      return rawItems.map(item => item.symbol);
-    }, [filter, rawItems]);
-    const livePrices = useLiveTickerBatch(liveSymbols);
-
-    useEffect(() => {
-      logger.info('Filter changed', { filter });
-    }, [filter]);
-
-    const handleLoadMore = useCallback(() => {
-      if (!hasNextPage || isFetchingNextPage) return;
-      // Eğer fake empty item varsa yüklemeye çalışma
-      if (sections[0].data.some(i => (i as any).variant === 'EMPTY')) return;
-
-      logger.info('Load more requested', { filter });
-      fetchNextPage();
-    }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage, sections]);
-
-    const handleRefresh = useCallback(async () => {
-      try {
-        const scrollResponder = (
-          internalListRef.current as any
-        )?.getScrollResponder?.();
-        scrollResponder?.scrollTo?.({ y: 0, animated: true });
-        setIsRefreshing(true);
-        await refetch();
-      } catch (e) {
-        logger.warn('Refresh failed', { error: e });
-      } finally {
-        setIsRefreshing(false);
-      }
-    }, [refetch]);
-
-    const renderFooter = useCallback(() => {
-      if (isFetchingNextPage) {
-        return (
-          <View style={{ paddingVertical: verticalScale(12) }}>
-            <ActivityIndicator color={theme.colors.primary} />
-          </View>
+    // --- ACTIONS ---
+    const handleTpSlSheet = useCallback(
+      (id: string, initialTp?: string, initialSl?: string) => {
+        SheetAPI.open(
+          'custom',
+          {
+            render: sheetId => (
+              <TpSlBody
+                id={sheetId}
+                initialTakeProfit={initialTp || ''}
+                initialStopLoss={initialSl || ''}
+                onSave={(tp, sl) => console.log('Save TP/SL', { id, tp, sl })}
+              />
+            ),
+          },
+          { snapPoints: ['30%', '65%'], wrapWithBase: true },
         );
-      }
-      return <View style={{ height: verticalScale(20) }} />;
-    }, [isFetchingNextPage, theme.colors.primary]);
+      },
+      [],
+    );
 
-    const renderEmpty = () => {
-      // Sadece Yükleniyor veya Hata durumunda burası çalışsın.
-      // Boş veri durumu artık renderItem içinde yönetiliyor.
-      if (isLoading) {
-        return (
-          <View style={emptyStyles.container}>
-            <ActivityIndicator color={theme.colors.primary} />
-          </View>
-        );
-      }
-      if (isError) {
-        return (
-          <Pressable style={emptyStyles.container} onPress={() => refetch()}>
-            <Text style={[emptyStyles.title, { color: theme.colors.error }]}>
-              {t('empty.error')}
-            </Text>
-          </Pressable>
-        );
-      }
-      return null;
-    };
-
+    // --- RENDER ITEM ---
     const renderItem = useCallback(
       ({ item }: { item: MarketItem }) => {
-        // Eğer fake empty item geldiyse, direkt empty component'i bas
+        // 1. EMPTY CHECK
         if ('variant' in item && item.variant === 'EMPTY') {
           return <TradeListEmptyComponent filter={filter} />;
         }
 
+        // 2. LIVE PRICE CALC
         const normalizedSymbol = item.symbol
           ? item.symbol.trim().toUpperCase().endsWith('USDT')
             ? item.symbol.trim().toUpperCase()
             : `${item.symbol.trim().toUpperCase()}USDT`
-          : item.symbol;
+          : '';
         const ticker = livePrices[normalizedSymbol];
         const currentPrice =
-          ticker &&
-          !ticker.isFallback &&
-          ticker.priceString &&
-          ticker.priceString.trim() !== ''
+          ticker && !ticker.isFallback && ticker.priceString
             ? formatUsd(removeTrailingZeros(ticker.priceString))
             : undefined;
 
+        // 3. RENDER BY TYPE
         if (filter === 'positions') {
-          const position = item as IPosition;
+          const pos = item as IPosition;
+
+          // PnL Calculation
+          let pnlPercent = 0;
+          if (pos.pnlUsd && pos.marginUsd) {
+            const p = parseFloat(pos.pnlUsd.replace(/[^0-9.-]/g, ''));
+            const m = parseFloat(pos.marginUsd.replace(/[^0-9.-]/g, ''));
+            if (m !== 0) pnlPercent = (p / m) * 100;
+          }
+          const pnlColor = (pos.pnlUsd || '').includes('-')
+            ? theme.colors.error
+            : theme.colors.primary;
+
           return (
-            <TradeCard
-              {...mapPositionToCard(
-                item as IPosition,
-                id => {
-                  if (!enableButtons) return;
-                  closePositionMutation.mutate(id);
-                },
-                currentPrice,
-              )}
-              showActions={enableButtons}
-              onPressTpSl={
-                enableButtons
-                  ? () => {
-                      SheetAPI.open(
-                        'custom',
-                        {
-                          render: sheetId => (
-                            <TpSlBody
-                              id={sheetId}
-                              initialStopLoss=""
-                              initialTakeProfit=""
-                              onSave={(tp, sl) => {
-                                console.log('POSITION TP/SL save', {
-                                  id: position.id,
-                                  tp,
-                                  sl,
-                                });
-                              }}
-                            />
-                          ),
-                        },
-                        {
-                          snapPoints: ['30%', '65%'],
-                          allowBackdropClose: true,
-                          wrapWithBase: true,
-                          initialSnapIndex: 0,
-                        },
-                      );
-                    }
-                  : undefined
+            <BaseTradeCard
+              symbol={pos.symbol}
+              leverage={pos.leverage}
+              side={pos.side}
+              headerRightComponent={
+                <View
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}
+                >
+                  <Text
+                    style={{
+                      color: pnlColor,
+                      fontSize: moderateScale(12),
+                      fontFamily: 'DMSans-Medium',
+                    }}
+                  >
+                    {formatUsd(pos.pnlUsd)}
+                  </Text>
+                  <PnLTag value={pnlPercent} suffix="%" />
+                </View>
+              }
+              bodyComponent={
+                <PositionBody
+                  size={formatUsd(pos.sizeUsd) || ''}
+                  marginUsd={formatUsd(pos.marginUsd) || ''}
+                  entryPrice={formatUsd(pos.entryPrice) || ''}
+                  currentPrice={currentPrice || formatUsd(pos.entryPrice) || ''}
+                  liqudationPrice={formatUsd(pos.liquidationPrice) || ''}
+                  harvested={pos.actioned || false}
+                />
+              }
+              footerComponent={
+                enableButtons ? (
+                  <Footer
+                    leverage={pos.leverage}
+                    isOrder={false}
+                    onPressClose={() => closePositionMutation.mutate(pos.id)}
+                    onPressTpSl={() => handleTpSlSheet(pos.id)}
+                  />
+                ) : undefined
               }
               onPress={onPress}
             />
           );
         }
+
         if (filter === 'orders') {
-          const order = item as IOrder;
+          const ord = item as IOrder;
           return (
-            <TradeCard
-              {...mapOrderToCard(
-                item as IOrder,
-                id => {
-                  if (!enableButtons) return;
-                  closeOrderMutation.mutate(id);
-                },
-                currentPrice,
-              )}
-              showActions={enableButtons}
-              onPressTpSl={
-                enableButtons
-                  ? () => {
-                      SheetAPI.open(
-                        'custom',
-                        {
-                          render: sheetId => (
-                            <TpSlBody
-                              id={sheetId}
-                              initialStopLoss=""
-                              initialTakeProfit=""
-                              onSave={(tp, sl) => {
-                                console.log('ORDER TP/SL save', {
-                                  id: order.id,
-                                  tp,
-                                  sl,
-                                });
-                              }}
-                            />
-                          ),
-                        },
-                        {
-                          snapPoints: ['30%'],
-                          allowBackdropClose: true,
-                          wrapWithBase: true,
-                        },
-                      );
-                    }
-                  : undefined
+            <BaseTradeCard
+              symbol={ord.symbol}
+              leverage={ord.leverage}
+              side={ord.side}
+              bodyComponent={
+                <OrderBody
+                  size={formatUsd(ord.sizeUsd) || ''}
+                  marginUsd={formatUsd(ord.marginUsd) || ''}
+                  entryPrice={formatUsd(ord.price || ord.entryPrice) || ''}
+                  currentPrice={currentPrice || ''}
+                />
+              }
+              footerComponent={
+                enableButtons ? (
+                  <Footer
+                    leverage={ord.leverage}
+                    isOrder={true}
+                    onPressClose={() => closeOrderMutation.mutate(ord.id)}
+                    onPressTpSl={() => handleTpSlSheet(ord.id)}
+                  />
+                ) : undefined
               }
             />
           );
         }
-        return <TradeCard {...mapTradeToCard(item as ITrades)} />;
+
+        if (filter === 'trades') {
+          const trd = item as ITrades;
+          const pnlColor = (trd.pnlUsd || '').includes('-')
+            ? theme.colors.error
+            : theme.colors.primary;
+          return (
+            <BaseTradeCard
+              symbol={trd.symbol}
+              leverage={trd.leverage}
+              side={trd.side}
+              headerRightComponent={
+                <Text
+                  style={{
+                    color: pnlColor,
+                    fontSize: moderateScale(12),
+                    fontFamily: 'DMSans-Medium',
+                  }}
+                >
+                  {formatUsd(trd.pnlUsd)}
+                </Text>
+              }
+              bodyComponent={
+                <TradeBody
+                  size={formatUsd(trd.sizeUsd) || ''}
+                  marginUsd={formatUsd(trd.marginUsd) || ''}
+                  leverage={trd.leverage}
+                  entryPrice={formatUsd(trd.entryPrice) || ''}
+                  closePrice={formatUsd(trd.closePrice) || ''}
+                  closedAt={
+                    trd.closedAt ? new Date(trd.closedAt).toLocaleString() : ''
+                  }
+                  closeReason={trd.closeReason || ''}
+                />
+              }
+            />
+          );
+        }
+
+        return null;
       },
       [
-        closeOrderMutation,
-        closePositionMutation,
         filter,
         livePrices,
         enableButtons,
+        closePositionMutation,
+        closeOrderMutation,
+        theme.colors,
+        handleTpSlSheet,
         onPress,
       ],
     );
+
+    const handleLoadMore = useCallback(() => {
+      if (!hasNextPage || isFetchingNextPage) return;
+      if (sections[0].data.some(i => (i as any).variant === 'EMPTY')) return;
+      fetchNextPage();
+    }, [fetchNextPage, hasNextPage, isFetchingNextPage, sections]);
+
+    const handleRefresh = useCallback(async () => {
+      setIsRefreshing(true);
+      await refetch();
+      setIsRefreshing(false);
+    }, [refetch]);
+
+    const renderEmpty = () => {
+      if (isLoading)
+        return (
+          <ActivityIndicator
+            color={theme.colors.primary}
+            style={{ marginTop: 20 }}
+          />
+        );
+      if (isError)
+        return (
+          <Pressable onPress={() => refetch()}>
+            <Text
+              style={{
+                color: theme.colors.error,
+                textAlign: 'center',
+                marginTop: 20,
+              }}
+            >
+              Tap to retry
+            </Text>
+          </Pressable>
+        );
+      return null;
+    };
 
     return (
       <SectionList
@@ -519,7 +429,6 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         sections={sections}
         keyExtractor={item => item.id}
         renderItem={renderItem}
-        scrollEnabled={true}
         stickySectionHeadersEnabled={true}
         ListHeaderComponent={ListHeaderComponent}
         renderSectionHeader={() => (
@@ -528,20 +437,27 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           </View>
         )}
         ItemSeparatorComponent={() => {
-          // Empty durumunda separator olmasın
+          if (
+            sections[0].data[0] &&
+            'variant' in sections[0].data[0] &&
+            sections[0].data[0].variant === 'EMPTY'
+          )
+            return null;
           return <View style={{ height: verticalScale(8) }} />;
         }}
-        ListFooterComponent={renderFooter}
+        ListFooterComponent={() =>
+          isFetchingNextPage ? (
+            <ActivityIndicator color={theme.colors.primary} />
+          ) : (
+            <View style={{ height: 20 }} />
+          )
+        }
         ListEmptyComponent={renderEmpty}
-        showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
         refreshing={isRefreshing}
         onRefresh={handleRefresh}
-        initialNumToRender={10}
-        maxToRenderPerBatch={10}
-        windowSize={10}
       />
     );
   },

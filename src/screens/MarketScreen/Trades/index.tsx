@@ -5,7 +5,6 @@ import BullBear from './BullBear';
 import styles from './styles';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import Spacer from '../../../components/Spacer';
-import TradeCard from './TradeCard';
 import TradeList from './TradeList';
 
 const Trades = () => {
