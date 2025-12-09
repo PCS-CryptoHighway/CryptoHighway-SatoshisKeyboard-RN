@@ -1,12 +1,14 @@
 import { View } from 'react-native';
 import { InfoRow, baseTradeCardStyles } from './BaseTradeCard';
+import { CurrentPriceRow } from './CurrentPriceRow';
+import { formatSmartPrice } from '../../../utils/formatter';
 
 type PositionBodyProps = {
   size: string;
   marginUsd: string;
   entryPrice: string;
-  currentPrice: string;
   liqudationPrice: string;
+  symbol: string;
   takeProfitPrice?: string;
   stopLossPrice?: string;
   harvested: boolean;
@@ -16,8 +18,8 @@ export const PositionBody: React.FC<PositionBodyProps> = ({
   size,
   marginUsd,
   entryPrice,
-  currentPrice,
   liqudationPrice,
+  symbol,
   takeProfitPrice,
   stopLossPrice,
   harvested,
@@ -28,7 +30,7 @@ export const PositionBody: React.FC<PositionBodyProps> = ({
       <View style={baseTradeCardStyles.divider} />
       <PositionLowerBody
         entryPrice={entryPrice}
-        currentPrice={currentPrice}
+        symbol={symbol}
         liqudationPrice={liqudationPrice}
         takeProfitPrice={takeProfitPrice}
         stopLossPrice={stopLossPrice}
@@ -49,15 +51,15 @@ export const PositionUpperBody: React.FC<PositionUpperBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={size} />
-      <InfoRow label="Net Value" value={marginUsd} />
+      <InfoRow label="Size" value={formatSmartPrice(size)} />
+      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
     </View>
   );
 };
 
 type PositionLowerBodyProps = {
   entryPrice: string;
-  currentPrice: string;
+  symbol: string;
   liqudationPrice: string;
   takeProfitPrice?: string;
   stopLossPrice?: string;
@@ -66,7 +68,7 @@ type PositionLowerBodyProps = {
 
 export const PositionLowerBody: React.FC<PositionLowerBodyProps> = ({
   entryPrice,
-  currentPrice,
+  symbol,
   liqudationPrice,
   takeProfitPrice,
   stopLossPrice,
@@ -74,11 +76,19 @@ export const PositionLowerBody: React.FC<PositionLowerBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={entryPrice} />
-      <InfoRow label="Current Price" value={currentPrice} />
-      <InfoRow label="Liq. Price" value={liqudationPrice} />
-      {takeProfitPrice && <InfoRow label="TP Price" value={takeProfitPrice} />}
-      {stopLossPrice && <InfoRow label="SL Price" value={stopLossPrice} />}
+      <InfoRow label="Entry Price" value={formatSmartPrice(entryPrice)} />
+      <CurrentPriceRow
+        label="Current Price"
+        symbol={symbol}
+        initialPrice={formatSmartPrice(entryPrice)}
+      />
+      <InfoRow label="Liq. Price" value={formatSmartPrice(liqudationPrice)} />
+      {takeProfitPrice && (
+        <InfoRow label="TP Price" value={formatSmartPrice(takeProfitPrice)} />
+      )}
+      {stopLossPrice && (
+        <InfoRow label="SL Price" value={formatSmartPrice(stopLossPrice)} />
+      )}
       {harvested && <InfoRow label="Harvested" value={''} />}
     </View>
   );

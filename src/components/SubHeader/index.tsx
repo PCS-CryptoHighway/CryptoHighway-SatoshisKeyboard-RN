@@ -77,14 +77,6 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
     !Number.isNaN(Number(upnlState.unrealizedPnlUsd)) &&
     Number(upnlState.unrealizedPnlUsd) < 0;
 
-  // Renk unRealizedPnl'den, gösterilen değer projectedUsd
-  const projectedColor = useMemo(() => {
-    if (upnlNumber === null) {
-      return theme.colors.text.muted2;
-    }
-    return upnlNumber < 0 ? theme.colors.error : theme.colors.primary;
-  }, [upnlNumber, theme.colors]);
-
   // LTPI (Long Term Probability Index) değerini formatla (+ veya - prefix ile)
   const ltpiDisplay = useMemo(() => {
     if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
@@ -144,7 +136,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
         <LeftCard
           icon={
             <Ellipse
-              fill={theme.colors.primary}
+              color={theme.colors.primary}
               width={horizontalScale(8)}
               height={horizontalScale(8)}
             />

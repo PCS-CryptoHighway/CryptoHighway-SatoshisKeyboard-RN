@@ -393,5 +393,12 @@
     "message": "Are you sure you want to delete your account? This action cannot be undone.",
     "cancel": "Cancel",
     "confirm": "Delete"
+  },
+  "signal": {
+    "currentMarket": "Current Market",
+    "mediumTermProbability": "Medium Term Probability",
+    "longTermProbability": "Long Term Probability",
+    "mtpi": "MTPI",
+    "ltpi": "LTPI"
   }
 }

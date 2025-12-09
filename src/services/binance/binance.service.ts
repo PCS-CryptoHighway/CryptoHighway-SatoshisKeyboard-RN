@@ -1,4 +1,5 @@
 import { createUILogger } from '../../utils/logger';
+import { formatSmartPrice } from '../../utils/formatter';
 
 const BINANCE_API_URL = 'https://api.binance.com';
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws';
@@ -30,6 +31,20 @@ export type BinanceCandle = {
   volume: number;
 };
 
+export type BinanceMiniTicker = {
+  eventTime: number;
+  symbol: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  closeString: string;
+  formattedPrice: string;
+  volume: number;
+  quoteVolume: number;
+  changePercent: number;
+};
+
 type GetKlinesParams = {
   symbol: string;
   interval: BinanceInterval;
@@ -52,93 +67,21 @@ export async function getKlines({
     params.append('endTime', String(endTime));
   }
 
-  const url = `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    logger.error('getKlines fetch failed', {
-      symbol,
-      interval,
-      status: response.status,
-    });
-    throw new Error('Failed to fetch Binance klines');
-  }
+  try {
+    const url = `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`;
+    const response = await fetch(url);
 
-  const payload: (number | string)[][] = await response.json();
-  logger.info('getKlines success', {
-    symbol,
-    interval,
-    count: payload.length,
-  });
-  return payload.map(mapKlineArray);
-}
-
-export function subscribeToKline({
-  symbol,
-  interval,
-  onMessage,
-}: {
-  symbol: string;
-  interval: BinanceInterval;
-  onMessage: (candle: BinanceCandle) => void;
-}): () => void {
-  const stream = `${symbol.toLowerCase()}@kline_${interval}`;
-  const ws = new WebSocket(`${BINANCE_WS_URL}/${stream}`);
-
-  ws.onmessage = event => {
-    try {
-      const data = JSON.parse(event.data);
-      if (!data?.k) {
-        return;
-      }
-      const candle = mapSocketPayload(data.k);
-      onMessage(candle);
-    } catch (error) {
-      logger.warn('subscribeToKline parse error', error);
+    if (!response.ok) {
+      throw new Error(`Status: ${response.status}`);
     }
-  };
 
-  ws.onerror = error => {
-    logger.warn('Binance ws error', error);
-  };
-
-  return () => {
-    logger.info('Closing Binance ws stream', { stream });
-    ws.close();
-  };
+    const payload: (number | string)[][] = await response.json();
+    return payload.map(mapKlineArray);
+  } catch (error) {
+    logger.error('getKlines error', { symbol, error });
+    throw error;
+  }
 }
-
-const mapKlineArray = (row: (number | string)[]): BinanceCandle => ({
-  openTime: Number(row[0]),
-  open: Number(row[1]),
-  high: Number(row[2]),
-  low: Number(row[3]),
-  close: Number(row[4]),
-  volume: Number(row[5]),
-  closeTime: Number(row[6]),
-});
-
-const mapSocketPayload = (payload: any): BinanceCandle => ({
-  openTime: Number(payload.t),
-  closeTime: Number(payload.T),
-  open: Number(payload.o),
-  high: Number(payload.h),
-  low: Number(payload.l),
-  close: Number(payload.c),
-  volume: Number(payload.v),
-});
-
-export type BinanceMiniTicker = {
-  eventTime: number;
-  symbol: string;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  closeString: string; // Orijinal string formatı (precision korunur)
-  volume: number;
-  quoteVolume: number;
-  changePercent: number;
-};
 
 type MiniTickerParams = {
   symbol: string;
@@ -151,36 +94,23 @@ export function subscribeToMiniTicker({
   onMessage,
   onError,
 }: MiniTickerParams): () => void {
-  const stream = `${symbol.toLowerCase()}@miniTicker`;
+  const streamName = `${symbol.toLowerCase()}@miniTicker`;
   let ws: WebSocket | null = null;
   let reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
   let isClosed = false;
-
-  const safeEmitError = (error: Error) => {
-    logger.warn('MiniTicker stream error', { symbol, error });
-    onError?.(error);
-  };
 
   const connect = () => {
     if (isClosed) return;
 
     try {
-      ws = new WebSocket(`${BINANCE_WS_URL}/${stream}`);
-
-      ws.onopen = () => {
-        logger.info('MiniTicker stream connected', { symbol });
-        if (reconnectTimeout) {
-          clearTimeout(reconnectTimeout);
-          reconnectTimeout = null;
-        }
-      };
+      ws = new WebSocket(`${BINANCE_WS_URL}/${streamName}`);
 
       ws.onmessage = event => {
         try {
           const data = JSON.parse(event.data);
-          if (!data) {
-            return;
-          }
+          if (!data || data.e !== '24hrMiniTicker') return;
+
+          const priceNumber = Number(data.c);
 
           const ticker: BinanceMiniTicker = {
             eventTime: Number(data.E),
@@ -188,8 +118,9 @@ export function subscribeToMiniTicker({
             open: Number(data.o),
             high: Number(data.h),
             low: Number(data.l),
-            close: Number(data.c),
-            closeString: String(data.c || ''), // Orijinal string formatını koru
+            close: priceNumber,
+            closeString: data.c,
+            formattedPrice: formatSmartPrice(data.c),
             volume: Number(data.v),
             quoteVolume: Number(data.q),
             changePercent:
@@ -198,58 +129,24 @@ export function subscribeToMiniTicker({
                 : ((Number(data.c) - Number(data.o)) / Number(data.o || 1)) *
                   100,
           };
+
           onMessage(ticker);
-        } catch (error: any) {
-          safeEmitError(
-            error instanceof Error ? error : new Error('parse error'),
-          );
+        } catch (error) {}
+      };
+
+      ws.onerror = (e: any) => {
+        const msg = e?.message || 'WebSocket Error';
+        onError?.(new Error(msg));
+      };
+
+      ws.onclose = () => {
+        if (!isClosed) {
+          reconnectTimeout = setTimeout(connect, 3000);
         }
       };
-
-      ws.onerror = e => {
-        const message =
-          typeof (e as { message?: string }).message === 'string'
-            ? (e as { message: string }).message
-            : 'unknown';
-        safeEmitError(new Error(message));
-      };
-
-      ws.onclose = evt => {
-        if (isClosed) return;
-
-        // Normal kapanma değilse reconnect dene
-        if (evt.code !== 1000 && evt.code !== 1001) {
-          logger.warn('MiniTicker stream closed unexpectedly', {
-            symbol,
-            code: evt.code,
-          });
-          safeEmitError(new Error(`close code=${evt.code}`));
-
-          // Reconnect after delay
-          if (!reconnectTimeout) {
-            reconnectTimeout = setTimeout(() => {
-              if (!isClosed) {
-                logger.info('Reconnecting MiniTicker stream', { symbol });
-                connect();
-              }
-            }, 3000);
-          }
-        } else {
-          logger.info('MiniTicker stream closed normally', { symbol });
-        }
-      };
-    } catch (error) {
-      safeEmitError(
-        error instanceof Error ? error : new Error('connection error'),
-      );
-      // Reconnect after delay
-      if (!reconnectTimeout && !isClosed) {
-        reconnectTimeout = setTimeout(() => {
-          if (!isClosed) {
-            connect();
-          }
-        }, 3000);
-      }
+    } catch (err) {
+      onError?.(err instanceof Error ? err : new Error('Connection failed'));
+      reconnectTimeout = setTimeout(connect, 3000);
     }
   };
 
@@ -257,14 +154,20 @@ export function subscribeToMiniTicker({
 
   return () => {
     isClosed = true;
-    if (reconnectTimeout) {
-      clearTimeout(reconnectTimeout);
-      reconnectTimeout = null;
-    }
-    logger.info('Closing MiniTicker stream', { stream });
+    if (reconnectTimeout) clearTimeout(reconnectTimeout);
     if (ws) {
-      ws.close(1000); // Normal closure
+      ws.close();
       ws = null;
     }
   };
 }
+
+const mapKlineArray = (row: (number | string)[]): BinanceCandle => ({
+  openTime: Number(row[0]),
+  open: Number(row[1]),
+  high: Number(row[2]),
+  low: Number(row[3]),
+  close: Number(row[4]),
+  volume: Number(row[5]),
+  closeTime: Number(row[6]),
+});

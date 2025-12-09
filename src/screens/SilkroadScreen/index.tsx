@@ -13,6 +13,7 @@ import { SheetAPI } from '../../store/sheetStore';
 import { InventoryBody } from '../../components/Sheet/InventoryBody';
 import { createUILogger } from '../../utils/logger';
 import { useScreenRefresh } from '../../store/refreshStore';
+import TabHeader from '../../components/TabHeader';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
@@ -46,6 +47,12 @@ const SilkroadScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
+      <TabHeader
+        title="Silkroad"
+        onTitlePress={() => {
+          logger.info('Silkroad screen mounted');
+        }}
+      />
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <Caravan />
       <Merchant

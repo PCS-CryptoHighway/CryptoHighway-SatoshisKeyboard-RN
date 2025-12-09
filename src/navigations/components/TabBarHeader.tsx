@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    // borderBottomWidth: 0, // çizgi istemiyorsan transparan bırakıyoruz
   },
   avatarBtn: {
     alignItems: 'center',

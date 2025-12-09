@@ -5,114 +5,106 @@ import {
   subscribeToMiniTicker,
 } from '../services/binance/binance.service';
 
-type LiveTickerData = {
+export type LiveTickerData = {
   price: number;
-  priceString: string; // Orijinal Binance string formatı
+  formattedPrice: string;
   changePercent: number;
   isFallback: boolean;
 };
 
-const FALLBACK_PRICE = 111111;
 const FALLBACK_TICKER: LiveTickerData = {
-  price: FALLBACK_PRICE,
-  priceString: '',
+  price: 0,
+  formattedPrice: '...',
   changePercent: 0,
   isFallback: true,
 };
 
 type Listener = (data: LiveTickerData) => void;
 
-type SymbolEntry = {
+type RegistryEntry = {
   listeners: Set<Listener>;
   lastValue: LiveTickerData;
-  unsubscribe?: () => void;
+  unsubscribeStream?: () => void;
 };
 
-const registry = new Map<string, SymbolEntry>();
-
-// AppState listener - uygulama foreground'a geldiğinde tüm bağlantıları yeniden başlat
-let appStateListener: (() => void) | null = null;
+const registry = new Map<string, RegistryEntry>();
+let appStateSubscription: { remove: () => void } | null = null;
 let currentAppState: AppStateStatus = AppState.currentState;
 
-const reconnectAllStreams = () => {
-  const symbols = Array.from(registry.keys());
-  symbols.forEach(symbol => {
-    const entry = registry.get(symbol);
-    if (entry && entry.listeners.size > 0) {
-      // Eski bağlantıyı kapat
-      entry.unsubscribe?.();
-      // Yeni bağlantı başlat
-      entry.unsubscribe = startStream(symbol);
-    }
-  });
-};
-
-const setupAppStateListener = () => {
-  if (appStateListener) return; // Zaten kurulmuş
-
-  appStateListener = AppState.addEventListener('change', nextAppState => {
-    if (
-      currentAppState.match(/inactive|background/) &&
-      nextAppState === 'active'
-    ) {
-      // Uygulama foreground'a geldi, tüm WebSocket bağlantılarını yeniden başlat
-      reconnectAllStreams();
-    }
-    currentAppState = nextAppState;
-  });
-};
-
-const normalizeSymbol = (symbol?: string | null) => {
+const normalizeSymbol = (symbol?: string | null): string | null => {
   if (!symbol) return null;
-  const normalized = symbol.trim().toUpperCase();
-  // Binance API için USDT ekle (eğer yoksa)
-  return normalized.endsWith('USDT') ? normalized : `${normalized}USDT`;
+  const upper = symbol.trim().toUpperCase();
+  return upper.endsWith('USDT') ? upper : `${upper}USDT`;
 };
 
-const emit = (symbol: string, data: LiveTickerData) => {
+const notifyListeners = (symbol: string, data: LiveTickerData) => {
   const entry = registry.get(symbol);
   if (!entry) return;
+
   entry.lastValue = data;
-  entry.listeners.forEach(listener => {
-    listener(data);
-  });
+  entry.listeners.forEach(listener => listener(data));
 };
 
-const startStream = (symbol: string) => {
+const startStreamForSymbol = (symbol: string) => {
   try {
-    const unsubscribe = subscribeToMiniTicker({
+    return subscribeToMiniTicker({
       symbol,
       onMessage: (ticker: BinanceMiniTicker) => {
-        emit(symbol, {
+        notifyListeners(symbol, {
           price: ticker.close,
-          priceString: ticker.closeString,
+          formattedPrice: ticker.formattedPrice,
           changePercent: ticker.changePercent,
           isFallback: false,
         });
       },
       onError: () => {
-        emit(symbol, FALLBACK_TICKER);
+        const entry = registry.get(symbol);
+        const lastKnownData = entry?.lastValue || FALLBACK_TICKER;
+
+        notifyListeners(symbol, {
+          ...lastKnownData,
+          isFallback: true,
+        });
       },
     });
-    return unsubscribe;
-  } catch {
-    emit(symbol, FALLBACK_TICKER);
+  } catch (error) {
+    notifyListeners(symbol, FALLBACK_TICKER);
     return undefined;
   }
 };
 
-const subscribeSymbol = (symbol: string, listener: Listener) => {
-  // İlk subscription'da AppState listener'ı kur
-  setupAppStateListener();
+const handleAppStateChange = (nextAppState: AppStateStatus) => {
+  if (
+    currentAppState.match(/inactive|background/) &&
+    nextAppState === 'active'
+  ) {
+    registry.forEach((entry, symbol) => {
+      if (entry.listeners.size > 0) {
+        entry.unsubscribeStream?.();
+        entry.unsubscribeStream = startStreamForSymbol(symbol);
+      }
+    });
+  }
+  currentAppState = nextAppState;
+};
+
+const registerListener = (symbol: string, listener: Listener) => {
+  if (!appStateSubscription) {
+    appStateSubscription = AppState.addEventListener(
+      'change',
+      handleAppStateChange,
+    );
+  }
 
   let entry = registry.get(symbol);
+
   if (!entry) {
     entry = {
       listeners: new Set(),
       lastValue: FALLBACK_TICKER,
     };
     registry.set(symbol, entry);
-    entry.unsubscribe = startStream(symbol);
+    entry.unsubscribeStream = startStreamForSymbol(symbol);
   }
 
   entry.listeners.add(listener);
@@ -121,74 +113,69 @@ const subscribeSymbol = (symbol: string, listener: Listener) => {
   return () => {
     const currentEntry = registry.get(symbol);
     if (!currentEntry) return;
+
     currentEntry.listeners.delete(listener);
+
     if (currentEntry.listeners.size === 0) {
-      currentEntry.unsubscribe?.();
+      currentEntry.unsubscribeStream?.();
       registry.delete(symbol);
+    }
+
+    if (registry.size === 0 && appStateSubscription) {
+      appStateSubscription.remove();
+      appStateSubscription = null;
     }
   };
 };
 
 export const useLiveTicker = (symbol?: string | null) => {
-  const normalized = useMemo(() => normalizeSymbol(symbol), [symbol]);
-  const [state, setState] = useState<LiveTickerData>(FALLBACK_TICKER);
+  const normalizedSymbol = useMemo(() => normalizeSymbol(symbol), [symbol]);
+  const [ticker, setTicker] = useState<LiveTickerData>(FALLBACK_TICKER);
 
   useEffect(() => {
-    if (!normalized) {
-      setState(FALLBACK_TICKER);
+    if (!normalizedSymbol) {
+      setTicker(FALLBACK_TICKER);
       return;
     }
-    return subscribeSymbol(normalized, setState);
-  }, [normalized]);
+    const unsubscribe = registerListener(normalizedSymbol, setTicker);
+    return unsubscribe;
+  }, [normalizedSymbol]);
 
-  return state;
+  return ticker;
 };
 
 export const useLiveTickerBatch = (symbols: string[]) => {
-  const uniqueSymbols = useMemo(() => {
-    const set = new Set<string>();
-    symbols.forEach(symbol => {
-      const normalized = normalizeSymbol(symbol);
-      if (normalized) {
-        set.add(normalized);
-      }
+  const normalizedSymbols = useMemo(() => {
+    const unique = new Set<string>();
+    symbols.forEach(s => {
+      const n = normalizeSymbol(s);
+      if (n) unique.add(n);
     });
-    return Array.from(set).sort();
+    return Array.from(unique);
   }, [symbols]);
 
-  const [state, setState] = useState<Record<string, LiveTickerData>>({});
-  const symbolsKey = uniqueSymbols.join('|');
+  const [tickers, setTickers] = useState<Record<string, LiveTickerData>>({});
 
   useEffect(() => {
-    if (uniqueSymbols.length === 0) {
-      setState({});
+    if (normalizedSymbols.length === 0) {
+      setTickers({});
       return;
     }
-
-    setState(prev => {
-      const next: Record<string, LiveTickerData> = {};
-      uniqueSymbols.forEach(symbol => {
-        if (prev[symbol]) {
-          next[symbol] = prev[symbol];
-        }
+    const unsubscribes: (() => void)[] = [];
+    normalizedSymbols.forEach(sym => {
+      const unsub = registerListener(sym, data => {
+        setTickers(prev => ({
+          ...prev,
+          [sym]: data,
+        }));
       });
-      return next;
+      unsubscribes.push(unsub);
     });
 
-    const unsubs = uniqueSymbols.map(symbol =>
-      subscribeSymbol(symbol, data =>
-        setState(prev => ({
-          ...prev,
-          [symbol]: data,
-        })),
-      ),
-    );
-
     return () => {
-      unsubs.forEach(unsub => unsub());
+      unsubscribes.forEach(u => u());
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [symbolsKey]);
+  }, [normalizedSymbols]);
 
-  return state;
+  return tickers;
 };

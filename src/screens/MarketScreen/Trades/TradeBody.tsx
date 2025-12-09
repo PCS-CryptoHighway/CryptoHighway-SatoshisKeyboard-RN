@@ -3,6 +3,7 @@ import { baseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { horizontalScale } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
 import { moderateScale } from '../../../utils/metrics';
+import { formatSmartPrice } from '../../../utils/formatter';
 
 type TradeBodyProps = {
   size: string;
@@ -51,12 +52,12 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
   return (
     <View style={baseTradeCardStyles.block}>
       <View style={styles.row}>
-        <InfoRow label="Size" value={size} />
+        <InfoRow label="Size" value={formatSmartPrice(size)} />
         <Text style={styles.leverage}>
           {leverage === 1 ? 'HOLD' : `${leverage}X`}
         </Text>
       </View>
-      <InfoRow label="Net Value" value={marginUsd} />
+      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
     </View>
   );
 };
@@ -76,8 +77,8 @@ export const TradeLowerBody: React.FC<TradeLowerBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={entryPrice} />
-      <InfoRow label="Close Price" value={closePrice} />
+      <InfoRow label="Entry Price" value={formatSmartPrice(entryPrice)} />
+      <InfoRow label="Close Price" value={formatSmartPrice(closePrice)} />
       <InfoRow label="Close Reason" value={closeReason} />
       <InfoRow label="Closed At" value={closedAt} />
     </View>

@@ -1,6 +1,5 @@
 import React, {
   useCallback,
-  useEffect,
   useMemo,
   forwardRef,
   useRef,
@@ -32,21 +31,16 @@ import {
   ITrades,
 } from '../../../services/market/market.types';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { useMarketData } from '../../../hook/useMarketData';
-import { createUILogger } from '../../../utils/logger';
-import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
-import { removeTrailingZeros } from '../../../utils/price';
 import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../../store/sheetStore';
 import { TpSlBody } from '../../../components/Sheet/TpSlBody';
-
-// YENİ BİLEŞENLERİN IMPORTLARI (Yollarını projene göre ayarla)
 import { BaseTradeCard, Footer } from './BaseTradeCard';
 import { PositionBody } from './PositionBody';
 import { OrderBody } from './OrderBody';
 import { TradeBody } from './TradeBody';
-import PnLTag from '../../../components/PnLTag'; // PnL Tag bileşenin
 
+import { StaticPnLBadge } from '../../../components/StaticPnLBadge';
+import { LivePnLBadge } from '../../../components/LivePnLBadge';
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
   ListHeaderComponent?: React.ReactElement;
@@ -55,28 +49,17 @@ type TradeListProps = {
   onPress?: () => void;
 };
 
-// MarketItem tipine EMPTY durumunu ekliyoruz
 type MarketItem =
   | IPosition
   | IOrder
   | ITrades
   | { id: string; variant: 'EMPTY'; symbol: string };
 
-export const formatUsd = (value?: string | number | null) => {
-  if (value === undefined || value === null) return undefined;
-  const strVal = String(value).trim();
-  if (!strVal) return undefined;
-  return strVal.startsWith('$') ? strVal : `$${strVal}`;
-};
-
-const logger = createUILogger('MarketScreen:TradeList');
-
 export type TradeListHandle = {
   scrollToTop: () => void;
   scrollToOffset: (params: { offset: number; animated?: boolean }) => void;
 };
 
-// --- EMPTY COMPONENT ---
 const TradeListEmptyComponent = ({
   filter,
   containerStyle,
@@ -144,7 +127,6 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     const closePositionMutation = useClosePosition();
     const closeOrderMutation = useCloseOrder();
 
-    // Scroll metodlarını expose et
     useImperativeHandle(
       ref,
       () => ({
@@ -172,23 +154,13 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       refetch,
     } = useMarketFeed(filter);
 
-    useMarketData(filter === 'positions');
     const [isRefreshing, setIsRefreshing] = useState(false);
 
-    // Data Flattening
     const rawItems = useMemo(() => {
       if (!data) return [] as MarketItem[];
       return data.pages.flatMap(page => page.data);
     }, [data]);
 
-    // Live Prices Logic
-    const liveSymbols = useMemo(() => {
-      if (filter === 'trades') return [];
-      return rawItems.map(item => item.symbol);
-    }, [filter, rawItems]);
-    const livePrices = useLiveTickerBatch(liveSymbols);
-
-    // Sections Logic with Fake Empty Item
     const sections = useMemo(() => {
       if (isLoading && rawItems.length === 0) return [{ data: [] }];
       if (!isLoading && !isError && rawItems.length === 0) {
@@ -203,7 +175,6 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       return [{ data: rawItems }];
     }, [rawItems, isLoading, isError]);
 
-    // --- ACTIONS ---
     const handleTpSlSheet = useCallback(
       (id: string, initialTp?: string, initialSl?: string) => {
         SheetAPI.open(
@@ -224,40 +195,14 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       [],
     );
 
-    // --- RENDER ITEM ---
     const renderItem = useCallback(
       ({ item }: { item: MarketItem }) => {
-        // 1. EMPTY CHECK
         if ('variant' in item && item.variant === 'EMPTY') {
           return <TradeListEmptyComponent filter={filter} />;
         }
 
-        // 2. LIVE PRICE CALC
-        const normalizedSymbol = item.symbol
-          ? item.symbol.trim().toUpperCase().endsWith('USDT')
-            ? item.symbol.trim().toUpperCase()
-            : `${item.symbol.trim().toUpperCase()}USDT`
-          : '';
-        const ticker = livePrices[normalizedSymbol];
-        const currentPrice =
-          ticker && !ticker.isFallback && ticker.priceString
-            ? formatUsd(removeTrailingZeros(ticker.priceString))
-            : undefined;
-
-        // 3. RENDER BY TYPE
         if (filter === 'positions') {
           const pos = item as IPosition;
-
-          // PnL Calculation
-          let pnlPercent = 0;
-          if (pos.pnlUsd && pos.marginUsd) {
-            const p = parseFloat(pos.pnlUsd.replace(/[^0-9.-]/g, ''));
-            const m = parseFloat(pos.marginUsd.replace(/[^0-9.-]/g, ''));
-            if (m !== 0) pnlPercent = (p / m) * 100;
-          }
-          const pnlColor = (pos.pnlUsd || '').includes('-')
-            ? theme.colors.error
-            : theme.colors.primary;
 
           return (
             <BaseTradeCard
@@ -265,28 +210,19 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
               leverage={pos.leverage}
               side={pos.side}
               headerRightComponent={
-                <View
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}
-                >
-                  <Text
-                    style={{
-                      color: pnlColor,
-                      fontSize: moderateScale(12),
-                      fontFamily: 'DMSans-Medium',
-                    }}
-                  >
-                    {formatUsd(pos.pnlUsd)}
-                  </Text>
-                  <PnLTag value={pnlPercent} suffix="%" />
-                </View>
+                <LivePnLBadge
+                  positionId={pos.id}
+                  initialPnl={pos.pnlUsd}
+                  marginUsd={pos.marginUsd}
+                />
               }
               bodyComponent={
                 <PositionBody
-                  size={formatUsd(pos.sizeUsd) || ''}
-                  marginUsd={formatUsd(pos.marginUsd) || ''}
-                  entryPrice={formatUsd(pos.entryPrice) || ''}
-                  currentPrice={currentPrice || formatUsd(pos.entryPrice) || ''}
-                  liqudationPrice={formatUsd(pos.liquidationPrice) || ''}
+                  size={pos.sizeUsd}
+                  marginUsd={pos.marginUsd}
+                  entryPrice={pos.entryPrice}
+                  symbol={pos.symbol}
+                  liqudationPrice={pos.liquidationPrice}
                   harvested={pos.actioned || false}
                 />
               }
@@ -314,10 +250,10 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
               side={ord.side}
               bodyComponent={
                 <OrderBody
-                  size={formatUsd(ord.sizeUsd) || ''}
-                  marginUsd={formatUsd(ord.marginUsd) || ''}
-                  entryPrice={formatUsd(ord.price || ord.entryPrice) || ''}
-                  currentPrice={currentPrice || ''}
+                  size={ord.sizeUsd}
+                  marginUsd={ord.marginUsd}
+                  entryPrice={ord.price || ord.entryPrice}
+                  symbol={ord.symbol}
                 />
               }
               footerComponent={
@@ -336,32 +272,21 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
 
         if (filter === 'trades') {
           const trd = item as ITrades;
-          const pnlColor = (trd.pnlUsd || '').includes('-')
-            ? theme.colors.error
-            : theme.colors.primary;
           return (
             <BaseTradeCard
               symbol={trd.symbol}
               leverage={trd.leverage}
               side={trd.side}
               headerRightComponent={
-                <Text
-                  style={{
-                    color: pnlColor,
-                    fontSize: moderateScale(12),
-                    fontFamily: 'DMSans-Medium',
-                  }}
-                >
-                  {formatUsd(trd.pnlUsd)}
-                </Text>
+                <StaticPnLBadge pnl={trd.pnlUsd} margin={trd.marginUsd} />
               }
               bodyComponent={
                 <TradeBody
-                  size={formatUsd(trd.sizeUsd) || ''}
-                  marginUsd={formatUsd(trd.marginUsd) || ''}
+                  size={trd.sizeUsd}
+                  marginUsd={trd.marginUsd}
                   leverage={trd.leverage}
-                  entryPrice={formatUsd(trd.entryPrice) || ''}
-                  closePrice={formatUsd(trd.closePrice) || ''}
+                  entryPrice={trd.entryPrice}
+                  closePrice={trd.closePrice}
                   closedAt={
                     trd.closedAt ? new Date(trd.closedAt).toLocaleString() : ''
                   }
@@ -376,11 +301,9 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       },
       [
         filter,
-        livePrices,
         enableButtons,
         closePositionMutation,
         closeOrderMutation,
-        theme.colors,
         handleTpSlSheet,
         onPress,
       ],

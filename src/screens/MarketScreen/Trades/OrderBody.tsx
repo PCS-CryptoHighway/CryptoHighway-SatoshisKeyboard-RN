@@ -1,22 +1,24 @@
 import { View } from 'react-native';
 import { baseTradeCardStyles, InfoRow } from './BaseTradeCard';
+import { CurrentPriceRow } from './CurrentPriceRow';
+import { formatSmartPrice } from '../../../utils/formatter';
 
 type OrderBodyProps = {
   size: string;
   marginUsd: string;
   entryPrice: string;
-  currentPrice: string;
   takeProfitPrice?: string;
   stopLossPrice?: string;
+  symbol: string;
 };
 
 export const OrderBody: React.FC<OrderBodyProps> = ({
   size,
   marginUsd,
   entryPrice,
-  currentPrice,
   takeProfitPrice,
   stopLossPrice,
+  symbol,
 }) => {
   return (
     <View>
@@ -24,7 +26,7 @@ export const OrderBody: React.FC<OrderBodyProps> = ({
       <View style={baseTradeCardStyles.divider} />
       <OrderLowerBody
         entryPrice={entryPrice}
-        currentPrice={currentPrice}
+        symbol={symbol}
         takeProfitPrice={takeProfitPrice}
         stopLossPrice={stopLossPrice}
       />
@@ -43,31 +45,39 @@ export const OrderUpperBody: React.FC<OrderUpperBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={size} />
-      <InfoRow label="Net Value" value={marginUsd} />
+      <InfoRow label="Size" value={formatSmartPrice(size)} />
+      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
     </View>
   );
 };
 
 type OrderLowerBodyProps = {
   entryPrice: string;
-  currentPrice: string;
   takeProfitPrice?: string;
   stopLossPrice?: string;
+  symbol: string;
 };
 
 export const OrderLowerBody: React.FC<OrderLowerBodyProps> = ({
   entryPrice,
-  currentPrice,
   takeProfitPrice,
   stopLossPrice,
+  symbol,
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Limit Price" value={entryPrice} />
-      <InfoRow label="Current Price" value={currentPrice} />
-      {takeProfitPrice && <InfoRow label="TP Price" value={takeProfitPrice} />}
-      {stopLossPrice && <InfoRow label="SL Price" value={stopLossPrice} />}
+      <InfoRow label="Limit Price" value={formatSmartPrice(entryPrice)} />
+      <CurrentPriceRow
+        label="Current Price"
+        symbol={symbol}
+        initialPrice={formatSmartPrice(entryPrice)}
+      />
+      {takeProfitPrice && (
+        <InfoRow label="TP Price" value={formatSmartPrice(takeProfitPrice)} />
+      )}
+      {stopLossPrice && (
+        <InfoRow label="SL Price" value={formatSmartPrice(stopLossPrice)} />
+      )}
     </View>
   );
 };

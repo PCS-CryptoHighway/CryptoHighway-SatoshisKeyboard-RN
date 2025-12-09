@@ -5,6 +5,11 @@ export default StyleSheet.create({
   container: {
     flex: 1,
   },
+  listContainer: {
+    flex: 1,
+    paddingHorizontal: horizontalScale(16),
+    marginTop: verticalScale(16),
+  },
   floatingButtonContainer: {
     position: 'absolute',
     bottom: verticalScale(10), // Alt boşluk

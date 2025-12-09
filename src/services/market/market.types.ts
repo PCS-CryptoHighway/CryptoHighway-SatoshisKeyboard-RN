@@ -6,7 +6,7 @@ export interface IPosition {
   entryPrice: string;
   sizeUsd: string;
   marginUsd: string;
-  liquidationPrice: string | null;
+  liquidationPrice: string;
   pnlUsd: string;
   stopLossPrice: string | null;
   takeProfitPrice: string | null;

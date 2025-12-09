@@ -22,7 +22,6 @@ const MarketScreen = () => {
   >('positions');
   const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
 
-  // Sayfa yenileme için hook - scroll to top + data refresh
   useScreenRefresh('Market', listRef);
 
   const handleTimeChange = useCallback(

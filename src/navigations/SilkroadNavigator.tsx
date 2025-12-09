@@ -60,7 +60,7 @@ const SilkroadNavigator = () => {
             ios: insets.bottom,
           }),
         },
-        header: props => <TabBarHeader {...props} />,
+        headerShown: false,
         tabBarLabel: props => <TabBarLabel {...props} />,
         tabBarActiveTintColor: theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.onBackground,
@@ -78,7 +78,6 @@ const SilkroadNavigator = () => {
         }}
         listeners={({ navigation, route }) => ({
           tabPress: e => {
-            // Eğer zaten bu tab'daysa sayfayı yenile
             if (navigation.isFocused()) {
               triggerFullRefresh('Signal');
             }

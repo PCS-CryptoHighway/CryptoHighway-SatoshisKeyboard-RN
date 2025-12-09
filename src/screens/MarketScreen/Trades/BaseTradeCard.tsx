@@ -19,12 +19,21 @@ export const InfoRow = ({
   if (!value) return null;
   const { theme } = useTheme();
   return (
-    <View style={styles.row}>
-      <Text style={[styles.label, { color: theme.colors.onBackground }]}>
+    <View style={baseTradeCardStyles.row}>
+      <Text
+        style={[
+          baseTradeCardStyles.label,
+          { color: theme.colors.onBackground },
+        ]}
+      >
         {label}
       </Text>
       <Text
-        style={[styles.value, valueStyle, { color: theme.colors.onBackground }]}
+        style={[
+          baseTradeCardStyles.value,
+          valueStyle,
+          { color: theme.colors.onBackground },
+        ]}
       >
         {value}
       </Text>
@@ -80,11 +89,14 @@ const Header = ({
   rightComponent: React.ReactNode;
 }) => {
   const isLong = side === 'BULL' || side === 'SPOT';
+  const symbolText = symbol.replace('USDT', '');
   const { theme } = useTheme();
 
   return (
     <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
-      <Text style={styles.symbol}>{symbol}</Text>
+      <Text style={[styles.symbol, { color: theme.colors.onBackground }]}>
+        {symbolText}
+      </Text>
       <Text
         style={[
           styles.side,
@@ -146,16 +158,6 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(14),
     fontFamily: 'DMSans-Bold',
   },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: verticalScale(2),
-  },
-  label: { fontSize: moderateScale(12), flex: 1 },
-  value: {
-    fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
-  },
   footerRow: {
     paddingVertical: verticalScale(6),
     paddingHorizontal: verticalScale(10),
@@ -192,5 +194,15 @@ export const baseTradeCardStyles = StyleSheet.create({
     paddingVertical: verticalScale(6),
     paddingHorizontal: verticalScale(10),
     gap: horizontalScale(6),
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(2),
+  },
+  label: { fontSize: moderateScale(12), flex: 1 },
+  value: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Medium',
   },
 });
