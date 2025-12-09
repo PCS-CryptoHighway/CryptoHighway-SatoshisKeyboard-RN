@@ -55,8 +55,13 @@ const SignalScreen = () => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await Promise.all([refetchSignal(), refetchPositions()]);
-    setRefreshing(false);
+    try {
+      await Promise.all([refetchSignal(), refetchPositions()]);
+    } catch (error) {
+      console.error('Refresh sırasında hata oluştu:', error);
+    } finally {
+      setRefreshing(false);
+    }
   }, [refetchSignal, refetchPositions]);
 
   const handleTitlePress = useCallback(() => {
