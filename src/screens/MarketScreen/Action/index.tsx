@@ -251,6 +251,14 @@ const ActionPanel = () => {
 
   return (
     <View style={[styles.container]}>
+      <ActionBar
+        shortPress={handleShort}
+        longPress={handleLong}
+        disabled={isLimitPriceMissing}
+        onActionPress={handleHarvestConfirm}
+        actionDisabled={harvestMutation.isPending || isCostLoading}
+      />
+      <Spacer height={verticalScale(8)} />
       <View style={styles.headerRow}>
         <View style={styles.coinColumn}>
           <Text style={[styles.coinSymbol, { color: theme.colors.onSurface }]}>
@@ -290,14 +298,6 @@ const ActionPanel = () => {
         />
         <MarginCard />
       </View>
-      <Spacer height={verticalScale(8)} />
-      <ActionBar
-        shortPress={handleShort}
-        longPress={handleLong}
-        disabled={isLimitPriceMissing}
-        onActionPress={handleHarvestConfirm}
-        actionDisabled={harvestMutation.isPending || isCostLoading}
-      />
     </View>
   );
 };

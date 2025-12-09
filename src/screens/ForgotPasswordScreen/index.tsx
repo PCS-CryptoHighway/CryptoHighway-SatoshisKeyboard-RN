@@ -104,19 +104,30 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
   const onSubmit = async (data: FormData) => {
     Keyboard.dismiss();
     setLoading(true);
-    console.log('Send Code Tıklanıyor');
-    await sendVerificationCode(data.identifier);
-    setSubmittedIdentifier(data.identifier);
-    sheetRef.current?.present();
-    setLoading(false);
-    setTimeout(() => {
-      sheetRef.current?.dismiss();
-      navigation.navigate('VerifyOtp', {
+    try {
+      await sendVerificationCode(data.identifier);
+      setSubmittedIdentifier(data.identifier);
+      sheetRef.current?.present();
+      setTimeout(() => {
+        sheetRef.current?.dismiss();
+        navigation.navigate('VerifyOtp', {
+          identifier: data.identifier,
+          type: 'reset-password',
+          transition: 'slide_from_right',
+        });
+      }, 3000);
+    } catch (error) {
+      console.error('[ForgotPassword] sendVerificationCode failed', {
         identifier: data.identifier,
-        type: 'reset-password',
-        transition: 'slide_from_right',
+        error,
       });
-    }, 3000);
+      setError('identifier', {
+        type: 'manual',
+        message: t('error.generic'),
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

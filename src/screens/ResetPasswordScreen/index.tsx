@@ -26,6 +26,16 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
   const { resetToken, identifier } = route.params;
   const { t } = useTranslation(undefined, { keyPrefix: 'resetpassword' });
   const sheetRef = useRef<BottomSheetModal>(null);
+
+  const handleSuccess = () => {
+    sheetRef.current?.present();
+    // Sheet gösterildikten kısa süre sonra login'e yönlendir
+    setTimeout(() => {
+      sheetRef.current?.dismiss();
+      navigation.replace('SignIn', { transition: 'slide_from_left' });
+    }, 1500);
+  };
+
   return (
     <AppContainer paddingHorizontal={horizontalScale(16)}>
       <BackHeader onPress={navigation.goBack} />
@@ -42,6 +52,7 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
           sheetRef={sheetRef}
           identifier={identifier}
           resetToken={resetToken}
+          onSuccess={handleSuccess}
         />
       </View>
       <ResetPasswordBottomSheet

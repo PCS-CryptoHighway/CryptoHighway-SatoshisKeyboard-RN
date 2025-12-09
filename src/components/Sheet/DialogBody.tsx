@@ -72,7 +72,7 @@ export const DialogBody: React.FC<Props> = ({ id, props }) => {
           <Button
             label={props.primary.label}
             filled={true}
-            style={[styles.button, styles.singleButton]}
+            style={[styles.singleButton]}
             onPress={run(props.primary.onPress)}
           />
         </View>
@@ -105,11 +105,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: verticalScale(20),
   },
-  singleButton: {
-    width: horizontalScale(180),
-  },
   button: {
     width: '100%',
+    height: verticalScale(45),
+    borderRadius: moderateScale(16),
+  },
+  singleButton: {
+    width: '50%',
     height: verticalScale(45),
     borderRadius: moderateScale(16),
   },

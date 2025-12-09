@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, memo, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -9,140 +9,111 @@ import {
 import Check from '../../assets/icons/Check.svg';
 import Play from '../../assets/icons/play.svg';
 import { SheetAPI } from '../../store/sheetStore';
-import { useApplySignal, useCurrentSignal } from '../../hook/signal.hook';
-import { ISignalAsset } from '../../services/signal/signal.types';
+import { useApplySignal } from '../../hook/signal.hook';
+import {
+  ICurrentSignal,
+  ISignalAsset,
+} from '../../services/signal/signal.types';
 
-const TruePositionsCard = () => {
-  const { theme } = useTheme();
-  const { data: signal, isLoading } = useCurrentSignal();
-  const applySignalMutation = useApplySignal();
+type TruePositionsCardProps = {
+  signal?: ICurrentSignal;
+  isLoadingSignal: boolean;
+};
 
-  const { variableAssets, usdtAsset } = useMemo(() => {
-    if (!signal || !signal.assets?.length) {
-      return { variableAssets: [], usdtAsset: undefined };
-    }
+const TruePositionsCard = memo(
+  ({ signal, isLoadingSignal }: TruePositionsCardProps) => {
+    const { theme } = useTheme();
+    const applySignalMutation = useApplySignal();
 
-    const usdt = signal.assets.find(
-      (a: ISignalAsset) => a.symbol.toUpperCase() === 'USDT',
-    );
+    // Hesaplamalar doğru, aynen koruyoruz
+    const { variableAssets, usdtAsset } = useMemo(() => {
+      if (!signal?.assets?.length) {
+        return { variableAssets: [], usdtAsset: undefined };
+      }
 
-    const others = signal.assets
-      .filter((a: ISignalAsset) => a.symbol.toUpperCase() !== 'USDT')
-      .sort((a: ISignalAsset, b: ISignalAsset) => b.percentage - a.percentage);
+      const usdt = signal.assets.find(
+        (a: ISignalAsset) => a.symbol.toUpperCase() === 'USDT',
+      );
 
-    return { variableAssets: others, usdtAsset: usdt };
-  }, [signal]);
+      const others = signal.assets
+        .filter((a: ISignalAsset) => a.symbol.toUpperCase() !== 'USDT')
+        .sort(
+          (a: ISignalAsset, b: ISignalAsset) => b.percentage - a.percentage,
+        );
 
-  const truePositionLabel = signal?.truePositionLabel ?? '—';
+      return { variableAssets: others, usdtAsset: usdt };
+    }, [signal]);
 
-  const handleApplySignal = () => {
-    SheetAPI.open(
-      'dialog',
-      {
-        title: 'Apply Signal',
-        message:
-          'This action will rebalance your True Positions according to the latest signal. Do you want to continue?',
-        primary: {
-          label: 'Apply',
-          onPress: async () => {
-            await applySignalMutation.mutateAsync();
+    const truePositionLabel = signal?.truePositionLabel ?? '—';
+
+    // Handler'ı useCallback içine aldık
+    const handleApplySignal = useCallback(() => {
+      SheetAPI.open(
+        'dialog',
+        {
+          title: 'Apply Signal',
+          message:
+            'This action will rebalance your True Positions according to the latest signal. Do you want to continue?',
+          primary: {
+            label: 'Apply',
+            onPress: async () => {
+              await applySignalMutation.mutateAsync();
+            },
+          },
+          secondary: {
+            label: 'Cancel',
+            onPress: async () => {},
           },
         },
-        secondary: {
-          label: 'Cancel',
-          onPress: async () => {},
+        {
+          allowBackdropClose: true,
+          snapPoints: ['30%'],
         },
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['30%'],
-      },
-    );
-  };
+      );
+    }, [applySignalMutation]);
 
-  return (
-    <View style={styles.wrapper}>
-      <View
-        style={[styles.container, { backgroundColor: theme.colors.surface }]}
-      >
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          True Position
-        </Text>
-        <View style={styles.descriptionContainer}>
-          <Text style={[styles.description, { color: theme.colors.primary }]}>
-            {isLoading ? 'Loading...' : truePositionLabel}
+    return (
+      <View style={styles.wrapper}>
+        <View
+          style={[styles.container, { backgroundColor: theme.colors.surface }]}
+        >
+          <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+            True Position
           </Text>
-          {!isLoading && signal ? (
-            <Check
-              color={theme.colors.primary}
-              width={horizontalScale(16)}
-              height={verticalScale(16)}
-            />
-          ) : null}
-        </View>
-      </View>
-
-      <View
-        style={[
-          styles.detailsContainer,
-          { backgroundColor: theme.colors.surface + 'a6' },
-        ]}
-      >
-        {variableAssets.length === 0 ? (
-          <View
-            style={[
-              styles.detailsTextContainer,
-              { marginTop: verticalScale(12) },
-            ]}
-          >
-            <Text
-              style={[styles.detailsText, { color: theme.colors.onBackground }]}
-            >
-              %{usdtAsset?.percentage ?? 100}
+          <View style={styles.descriptionContainer}>
+            <Text style={[styles.description, { color: theme.colors.primary }]}>
+              {isLoadingSignal ? 'Loading...' : truePositionLabel}
             </Text>
-            <Text
-              style={[styles.detailsText, { color: theme.colors.onBackground }]}
-            >
-              Cash $
-            </Text>
+            {!isLoadingSignal && signal ? (
+              <Check
+                color={theme.colors.primary}
+                width={horizontalScale(16)}
+                height={verticalScale(16)}
+              />
+            ) : null}
           </View>
-        ) : (
-          <>
-            {variableAssets.map((asset: ISignalAsset, index: number) => (
-              <View
-                key={`${asset.symbol}-${index}`}
-                style={[
-                  styles.detailsTextContainer,
-                  index === 0 && { marginTop: verticalScale(12) },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.detailsText,
-                    { color: theme.colors.onBackground },
-                  ]}
-                >
-                  %{asset.percentage}
-                </Text>
-                <Text
-                  style={[
-                    styles.detailsText,
-                    { color: theme.colors.onBackground },
-                  ]}
-                >
-                  Spot ${asset.symbol.toUpperCase()}
-                </Text>
-              </View>
-            ))}
+        </View>
 
-            <View style={styles.detailsTextContainer}>
+        <View
+          style={[
+            styles.detailsContainer,
+            { backgroundColor: theme.colors.surface + 'a6' },
+          ]}
+        >
+          {variableAssets.length === 0 ? (
+            <View
+              style={[
+                styles.detailsTextContainer,
+                { marginTop: verticalScale(12) },
+              ]}
+            >
               <Text
                 style={[
                   styles.detailsText,
                   { color: theme.colors.onBackground },
                 ]}
               >
-                %{usdtAsset?.percentage ?? 0}
+                %{usdtAsset?.percentage ?? 100}
               </Text>
               <Text
                 style={[
@@ -153,29 +124,77 @@ const TruePositionsCard = () => {
                 Cash $
               </Text>
             </View>
-          </>
-        )}
-      </View>
+          ) : (
+            <>
+              {variableAssets.map((asset: ISignalAsset, index: number) => (
+                <View
+                  key={`${asset.symbol}-${index}`}
+                  style={[
+                    styles.detailsTextContainer,
+                    index === 0 && { marginTop: verticalScale(12) },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.detailsText,
+                      { color: theme.colors.onBackground },
+                    ]}
+                  >
+                    %{asset.percentage}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.detailsText,
+                      { color: theme.colors.onBackground },
+                    ]}
+                  >
+                    Spot ${asset.symbol.toUpperCase()}
+                  </Text>
+                </View>
+              ))}
 
-      {/* Buton wrapper'ın içinde ve kartın üzerinde */}
-      <TouchableOpacity
-        style={[
-          styles.floatingButton,
-          { backgroundColor: theme.colors.primary },
-        ]}
-        onPress={handleApplySignal}
-      >
-        <View style={styles.iconContainer}>
-          <Play
-            width={moderateScale(16)}
-            height={moderateScale(16)}
-            fill={theme.colors.background}
-          />
+              <View style={styles.detailsTextContainer}>
+                <Text
+                  style={[
+                    styles.detailsText,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  %{usdtAsset?.percentage ?? 0}
+                </Text>
+                <Text
+                  style={[
+                    styles.detailsText,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
+                  Cash $
+                </Text>
+              </View>
+            </>
+          )}
         </View>
-      </TouchableOpacity>
-    </View>
-  );
-};
+
+        <TouchableOpacity
+          style={[
+            styles.floatingButton,
+            { backgroundColor: theme.colors.primary },
+          ]}
+          onPress={handleApplySignal}
+          activeOpacity={0.8}
+        >
+          <View style={styles.iconContainer}>
+            <Play
+              width={moderateScale(16)}
+              height={moderateScale(16)}
+              fill={theme.colors.background}
+            />
+          </View>
+        </TouchableOpacity>
+      </View>
+    );
+  },
+);
 
 export default TruePositionsCard;
 
@@ -192,6 +211,7 @@ const styles = StyleSheet.create({
     columnGap: horizontalScale(16),
     width: moderateScale(280),
     height: verticalScale(33),
+    borderRadius: moderateScale(8), // Köşeleri biraz yumuşatmak isteyebilirsin
   },
   title: {
     fontFamily: 'DMSans-Bold',
@@ -209,6 +229,8 @@ const styles = StyleSheet.create({
   detailsContainer: {
     width: moderateScale(280),
     height: verticalScale(93),
+    borderRadius: moderateScale(8),
+    marginTop: verticalScale(2), // Üstteki kartla biraz boşluk
   },
   detailsTextContainer: {
     flexDirection: 'row',
@@ -233,5 +255,10 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(16),
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
 });

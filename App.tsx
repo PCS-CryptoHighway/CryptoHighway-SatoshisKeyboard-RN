@@ -8,14 +8,24 @@ import SplashScreen from './src/screens/SplashScreen';
 import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
-import { SheetHost } from './src/components/Sheet';
+import { sendConsoleErrorLog } from './src/services/log/log.service';
+
+const installConsoleErrorForwarder = () => {
+  const originalConsoleError = console.error;
+  console.error = (...args: any[]) => {
+    originalConsoleError(...args);
+    sendConsoleErrorLog(...args);
+  };
+};
 
 if (!__DEV__) {
-  console.log = () => {};
-  console.debug = () => {};
-  console.warn = () => {};
-  console.error = () => {};
-  console.info = () => {};
+  // console.log = () => {};
+  // console.debug = () => {};
+  // console.warn = () => {};
+  // console.info = () => {};
+  installConsoleErrorForwarder();
+} else {
+  // installConsoleErrorForwarder();
 }
 
 function App() {

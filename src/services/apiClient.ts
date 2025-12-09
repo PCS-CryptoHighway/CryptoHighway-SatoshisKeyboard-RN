@@ -136,6 +136,29 @@ export class ApiClient {
                 message: res.statusText || 'Request failed',
                 status: res.status,
               };
+
+        const errorCode = (payload as any)?.code ?? error.code;
+        const isUnknown = errorCode === 'UNKNOWN_ERROR';
+
+        // 5xx veya status bilinmiyorsa: kritik hata → console.error (backend’e gider)
+        // 4xx: beklenen validasyon/iş kuralı hataları → console.warn
+        if (isUnknown || !error.status || error.status >= 500) {
+          console.error('[ApiClient] Request failed (server)', {
+            method,
+            url,
+            status: res.status,
+            bodyPreview:
+              typeof body === 'string' ? body.slice(0, 512) : undefined,
+            payload,
+          });
+        } else if (error.status >= 400 && error.status < 500) {
+          console.warn('[ApiClient] Request failed (client)', {
+            method,
+            url,
+            status: res.status,
+            payload,
+          });
+        }
         return { data: undefined, error };
       }
 
@@ -163,14 +186,21 @@ export class ApiClient {
         };
       }
 
-      // Beklenmedik ama 2xx başarı: data alanı yoksa data: undefined
-      return { data: undefined as unknown as T, error: undefined };
+      // Backend data sarmalamadıysa: payload'ı direkt data olarak döndür
+      return { data: payload as T, error: undefined };
     } catch (e: any) {
       clearTimeout(timer);
       const isAbort = e?.name === 'AbortError';
       const errorPayload = {
         message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
       };
+
+      // Timeout / network / bilinmeyen: console.error
+      console.error('[ApiClient] Request exception', {
+        method,
+        url,
+        message: errorPayload.message,
+      });
 
       return {
         data: undefined,

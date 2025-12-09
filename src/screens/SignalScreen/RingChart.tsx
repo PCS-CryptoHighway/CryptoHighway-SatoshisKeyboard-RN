@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, memo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { moderateScale } from '../../utils/metrics';
@@ -6,116 +6,118 @@ import { COLORS } from '../../theme/colors';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 
 interface RingChartProps {
-  rightProgress?: number; // 0.0 - 1.0 arası (yeşil - sağ)
-  leftProgress?: number; // 0.0 - 1.0 arası (kırmızı - sol)
-  label?: string; // Ortadaki text (örn: "MTPI", "LTPI")
+  rightProgress?: number;
+  leftProgress?: number;
+  label?: string;
 }
 
-const RingChart: React.FC<RingChartProps> = ({
-  rightProgress = 0.0,
-  leftProgress = 0.0,
-  label,
-}) => {
-  const { theme } = useTheme();
-  const size = moderateScale(100);
-  const strokeWidth = moderateScale(10);
-  const radius = (size - strokeWidth) / 2;
-  const centerX = size / 2;
-  const centerY = size / 2;
+// Helper fonksiyonları component dışına alalım ki her renderda tanımlanmasın
+const map01ToRing = (v: number, cap: number = 0.4): number => {
+  const clamped = Math.max(0.0, Math.min(1.0, v));
+  return clamped * cap;
+};
 
-  // 0...1  -->  0...0.4
-  const map01ToRing = (v: number, cap: number = 0.4): number => {
-    const clamped = Math.max(0.0, Math.min(1.0, v));
-    return clamped * cap;
-  };
+const createArcPath = (
+  centerX: number,
+  centerY: number,
+  radius: number,
+  progress: number,
+  isLeft: boolean,
+): string => {
+  if (progress === 0) return '';
+  const clampedProgress = Math.max(0, Math.min(progress, 0.5));
+  const angle = clampedProgress * 360;
+  const startAngle = 270;
+  const endAngle = isLeft ? startAngle - angle : startAngle + angle;
 
-  // Progress'leri map et
-  const mappedRightProgress = map01ToRing(rightProgress);
-  const mappedLeftProgress = map01ToRing(leftProgress);
+  const startRad = (startAngle * Math.PI) / 180;
+  const endRad = (endAngle * Math.PI) / 180;
 
-  // Yarım daire için arc path oluştur
-  const createArcPath = (progress: number, isLeft: boolean): string => {
-    if (progress === 0) return '';
+  const x1 = centerX + radius * Math.cos(startRad);
+  const y1 = centerY + radius * Math.sin(startRad);
+  const x2 = centerX + radius * Math.cos(endRad);
+  const y2 = centerY + radius * Math.sin(endRad);
 
-    // progress: 0...0.5 (0...0.4 kullanacağız max)
-    const clampedProgress = Math.max(0, Math.min(progress, 0.5));
+  const largeArcFlag = angle > 180 ? 1 : 0;
+  const sweepFlag = isLeft ? 0 : 1;
 
-    // Açı hesaplama: progress * 360° (0.4 = 144°, 0.5 = 180°)
-    const angle = clampedProgress * 360;
+  return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} ${sweepFlag} ${x2} ${y2}`;
+};
 
-    // Sağ yarım: üstten (270°) başlayıp saat yönünde
-    // Sol yarım: üstten (270°) başlayıp saat yönünün tersine
-    const startAngle = 270; // Üstten başla (12 yönü)
-    const endAngle = isLeft ? startAngle - angle : startAngle + angle;
+const RingChart: React.FC<RingChartProps> = memo(
+  ({ rightProgress = 0.0, leftProgress = 0.0, label }) => {
+    const { theme } = useTheme();
 
-    // Polar koordinatları Cartesian'a çevir
-    const startRad = (startAngle * Math.PI) / 180;
-    const endRad = (endAngle * Math.PI) / 180;
+    // Boyut hesaplamaları sabit olduğu için useMemo'ya gerek yok ama
+    // path hesaplamaları kesinlikle useMemo içinde olmalı.
+    const size = moderateScale(100);
+    const strokeWidth = moderateScale(10);
+    const radius = (size - strokeWidth) / 2;
+    const centerX = size / 2;
+    const centerY = size / 2;
 
-    const x1 = centerX + radius * Math.cos(startRad);
-    const y1 = centerY + radius * Math.sin(startRad);
-    const x2 = centerX + radius * Math.cos(endRad);
-    const y2 = centerY + radius * Math.sin(endRad);
+    // Path'leri memoize et: Sadece progress değişirse hesapla
+    const paths = useMemo(() => {
+      const mappedRight = map01ToRing(rightProgress);
+      const mappedLeft = map01ToRing(leftProgress);
 
-    // SVG Arc: largeArcFlag = angle > 180 ? 1 : 0
-    const largeArcFlag = angle > 180 ? 1 : 0;
-    const sweepFlag = isLeft ? 0 : 1; // Sol için counter-clockwise
+      return {
+        rightPath: createArcPath(centerX, centerY, radius, mappedRight, false),
+        leftPath: createArcPath(centerX, centerY, radius, mappedLeft, true),
+        baseRightPath: createArcPath(centerX, centerY, radius, 0.4, false),
+        baseLeftPath: createArcPath(centerX, centerY, radius, 0.4, true),
+        mappedRight,
+        mappedLeft,
+      };
+    }, [rightProgress, leftProgress, centerX, centerY, radius]);
 
-    return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} ${sweepFlag} ${x2} ${y2}`;
-  };
-
-  // Yarım daire render et
-  const halfRing = (progress: number, color: string, isLeft: boolean) => {
-    const path = createArcPath(progress, isLeft);
-    if (!path) return null;
+    const renderPath = (d: string, color: string) => {
+      if (!d) return null;
+      return (
+        <Path
+          d={d}
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          fill="none"
+        />
+      );
+    };
 
     return (
-      <Path
-        d={path}
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        fill="none"
-      />
-    );
-  };
+      <View style={styles.container}>
+        <Svg width={size} height={size}>
+          {/* Render sırası mantığı: Büyük olan üste gelsin veya highlight edilsin */}
+          {paths.mappedLeft > paths.mappedRight ? (
+            <>
+              {renderPath(paths.baseRightPath, COLORS.surfaceDark2)}
+              {renderPath(paths.rightPath, COLORS.primary)}
 
-  return (
-    <View style={styles.container}>
-      <Svg width={size} height={size}>
-        {mappedLeftProgress > mappedRightProgress ? (
-          <>
-            {/* SAĞ YARIM (referans): tepe noktasından sağa doğru */}
-            {halfRing(0.4, COLORS.surfaceDark2, false)}
-            {halfRing(mappedRightProgress, COLORS.primary, false)}
+              {renderPath(paths.baseLeftPath, COLORS.surfaceDark2)}
+              {renderPath(paths.leftPath, COLORS.error)}
+            </>
+          ) : (
+            <>
+              {renderPath(paths.baseLeftPath, COLORS.surfaceDark2)}
+              {renderPath(paths.leftPath, COLORS.error)}
 
-            {/* SOL YARIM: tepe noktasından sola doğru */}
-            {halfRing(0.4, COLORS.surfaceDark2, true)}
-            {halfRing(mappedLeftProgress, COLORS.error, true)}
-          </>
-        ) : (
-          <>
-            {/* SOL YARIM: tepe noktasından sola doğru */}
-            {halfRing(0.4, COLORS.surfaceDark2, true)}
-            {halfRing(mappedLeftProgress, COLORS.error, true)}
+              {renderPath(paths.baseRightPath, COLORS.surfaceDark2)}
+              {renderPath(paths.rightPath, COLORS.primary)}
+            </>
+          )}
+        </Svg>
 
-            {/* SAĞ YARIM (referans): tepe noktasından sağa doğru */}
-            {halfRing(0.4, COLORS.surfaceDark2, false)}
-            {halfRing(mappedRightProgress, COLORS.primary, false)}
-          </>
+        {label && (
+          <View style={styles.labelContainer}>
+            <Text style={[styles.label, { color: theme.colors.onBackground }]}>
+              {label}
+            </Text>
+          </View>
         )}
-      </Svg>
-
-      {label && (
-        <View style={styles.labelContainer}>
-          <Text style={[styles.label, { color: theme.colors.onBackground }]}>
-            {label}
-          </Text>
-        </View>
-      )}
-    </View>
-  );
-};
+      </View>
+    );
+  },
+);
 
 export default RingChart;
 

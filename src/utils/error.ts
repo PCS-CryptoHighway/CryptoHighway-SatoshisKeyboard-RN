@@ -109,7 +109,6 @@ const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
 const FALLBACK = { code: 'UNKNOWN' as const, key: 'errors.auth.unknown' };
 
 export function toAppError(error: any): AppError {
-  console.log(error);
   const fbCode: string | undefined = error?.code;
   const beCode: string | undefined = error?.code;
   const status =

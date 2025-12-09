@@ -18,7 +18,6 @@ export interface IWallet {
   userId: string;
   usdBalance: string;
   goldBalance?: string;
-  projectedUsd?: string;
   solanaPublicKey: string | null;
   solanaProvider: string | null;
   solanaLinkStatus: string;

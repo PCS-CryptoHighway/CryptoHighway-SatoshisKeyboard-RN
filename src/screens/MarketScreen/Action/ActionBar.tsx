@@ -31,7 +31,8 @@ const ActionBar: React.FC<ActionBarProps> = ({
         disabled={disabled}
         align="left"
       />
-      <Pressable
+      <TouchableOpacity
+        activeOpacity={0.8}
         disabled={actionIsDisabled}
         onPress={onActionPress}
         style={{ flex: 1 }}
@@ -44,22 +45,12 @@ const ActionBar: React.FC<ActionBarProps> = ({
             styles.actionTextWrapper,
             {
               height: '100%',
-              opacity: actionIsDisabled ? 0.4 : 1,
             },
           ]}
         >
-          <Text
-            style={[
-              styles.actionButtonText,
-              {
-                color: actionIsDisabled ? theme.colors.text.muted2 : undefined,
-              },
-            ]}
-          >
-            {t('action.text')}
-          </Text>
+          <Text style={[styles.actionButtonText]}>{t('action.text')}</Text>
         </LinearGradient>
-      </Pressable>
+      </TouchableOpacity>
       <ActionButton
         label={t('action.long')}
         color={theme.colors.primary}
@@ -95,7 +86,6 @@ const ActionButton: React.FC<ActionButtonProps> = ({
         styles.actionButton,
         { backgroundColor: color },
         align === 'left' ? styles.alignLeft : styles.alignRight,
-        disabled ? styles.disabled : null,
       ]}
       activeOpacity={0.8}
     >

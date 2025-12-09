@@ -13,6 +13,7 @@ type UsernameProps = {
   value?: string;
   onChange: (text: string) => void;
   onValidChange?: (isValid: boolean) => void;
+  serverError?: string;
 };
 
 const MIN_LEN = 3;
@@ -51,6 +52,7 @@ const Username: React.FC<UsernameProps> = ({
   value,
   onChange,
   onValidChange,
+  serverError,
 }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'storyboard.username' });
   const { theme } = useTheme();
@@ -88,6 +90,14 @@ const Username: React.FC<UsernameProps> = ({
           <Spacer height={verticalScale(8)} />
           <Text style={[styles.errorText, { color: theme.colors.error }]}>
             {validation.error}
+          </Text>
+        </>
+      )}
+      {!validation.error && serverError && (
+        <>
+          <Spacer height={verticalScale(8)} />
+          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            {serverError}
           </Text>
         </>
       )}

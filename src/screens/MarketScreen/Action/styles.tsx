@@ -117,7 +117,4 @@ export default StyleSheet.create({
     alignItems: 'center',
     flexShrink: 0,
   },
-  disabled: {
-    opacity: 0.5,
-  },
 });

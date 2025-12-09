@@ -2,23 +2,37 @@
 // Sayfa yenileme event sistemi
 import { create } from 'zustand';
 import { useEffect, useCallback } from 'react';
-import { refreshScreenData } from '../providers/QueryProvider';
+import {
+  refreshScreenData,
+  SCREEN_QUERY_KEYS,
+  queryClient,
+} from '../providers/QueryProvider';
 
-type RefreshCallback = () => void;
+type RefreshCallback = () => void | Promise<void>;
 
 type RefreshState = {
   // Her ekran için callback kayıt sistemi
   callbacks: Record<string, RefreshCallback | null>;
+  // Eşzamanlı çağrıları önlemek için refresh durumları
+  refreshing: Record<string, boolean>;
   // Callback kaydet
   registerRefresh: (screenName: string, callback: RefreshCallback) => void;
   // Callback kaldır
   unregisterRefresh: (screenName: string) => void;
   // Refresh tetikle
-  triggerRefresh: (screenName: string) => void;
+  triggerRefresh: (screenName: string) => Promise<void>;
+};
+
+// İlgili query'ler hâlihazırda fetch ediliyorsa tetiklemeyi atla
+const isScreenFetching = (screenName: string) => {
+  const queryKeys = SCREEN_QUERY_KEYS[screenName];
+  if (!queryKeys) return false;
+  return queryKeys.some(key => queryClient.isFetching({ queryKey: key }) > 0);
 };
 
 export const useRefreshStore = create<RefreshState>((set, get) => ({
   callbacks: {},
+  refreshing: {},
 
   registerRefresh: (screenName, callback) => {
     set(state => ({
@@ -31,20 +45,56 @@ export const useRefreshStore = create<RefreshState>((set, get) => ({
 
   unregisterRefresh: screenName => {
     set(state => ({
-      callbacks: {
-        ...state.callbacks,
-        [screenName]: null,
-      },
+      callbacks: Object.fromEntries(
+        Object.entries(state.callbacks).filter(([key]) => key !== screenName),
+      ),
+      refreshing: Object.fromEntries(
+        Object.entries(state.refreshing).filter(([key]) => key !== screenName),
+      ),
     }));
   },
 
-  triggerRefresh: screenName => {
+  triggerRefresh: async screenName => {
+    const state = get();
+    const isAlreadyRefreshing = state.refreshing[screenName];
+    if (isAlreadyRefreshing) {
+      console.debug('[RefreshStore] Skip refresh (already running):', {
+        screenName,
+      });
+      return;
+    }
+
+    if (isScreenFetching(screenName)) {
+      console.debug('[RefreshStore] Skip refresh (queries loading):', {
+        screenName,
+      });
+      return;
+    }
+
     const callback = get().callbacks[screenName];
-    if (callback) {
-      callback();
-    } else {
-      // Callback yoksa sadece data refresh yap
-      refreshScreenData(screenName);
+    set(state => ({
+      refreshing: {
+        ...state.refreshing,
+        [screenName]: true,
+      },
+    }));
+
+    try {
+      if (callback) {
+        await callback();
+      } else {
+        // Callback yoksa sadece data refresh yap
+        await Promise.resolve(refreshScreenData(screenName));
+      }
+    } catch (e) {
+      console.debug('[RefreshStore] triggerRefresh failed:', e);
+    } finally {
+      set(state => ({
+        refreshing: {
+          ...state.refreshing,
+          [screenName]: false,
+        },
+      }));
     }
   },
 }));

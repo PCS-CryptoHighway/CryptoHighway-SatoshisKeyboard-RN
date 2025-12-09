@@ -36,7 +36,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
 
   const onlineCount = usePresence();
   const { data: signal } = useCurrentSignal();
-  useUnrealizedPnl(true);
+  const upnlState = useUnrealizedPnl(true);
 
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
@@ -50,14 +50,40 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
 
   const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
   const goldText = isLoading ? '...' : formatBalance(wallet?.goldBalance);
-  const projectedValue = wallet?.projectedUsd;
-  const projectedText = isLoading ? '...' : formatBalance(projectedValue);
+  // WS'ten gelen upnl değeri geçerli mi?
+  const upnlNumber = useMemo(() => {
+    if (
+      upnlState.unrealizedPnlUsd === undefined ||
+      upnlState.unrealizedPnlUsd === null
+    ) {
+      return null;
+    }
+    const n = Number(upnlState.unrealizedPnlUsd);
+    return Number.isNaN(n) ? null : n;
+  }, [upnlState.unrealizedPnlUsd]);
+
+  const hasUpnl = upnlNumber !== null;
+
+  const projectedText =
+    isLoading || !hasUpnl
+      ? '-'
+      : upnlState.projectedUsd
+      ? formatBalance(upnlState.projectedUsd)
+      : '-';
+
+  const upnlIsNegative =
+    upnlState.unrealizedPnlUsd !== undefined &&
+    upnlState.unrealizedPnlUsd !== null &&
+    !Number.isNaN(Number(upnlState.unrealizedPnlUsd)) &&
+    Number(upnlState.unrealizedPnlUsd) < 0;
+
+  // Renk unRealizedPnl'den, gösterilen değer projectedUsd
   const projectedColor = useMemo(() => {
-    if (!projectedValue) return theme.colors.text.muted2;
-    const num = Number(projectedValue);
-    if (Number.isNaN(num)) return theme.colors.text.muted2;
-    return num >= 0 ? theme.colors.primary : theme.colors.error;
-  }, [projectedValue, theme.colors]);
+    if (upnlNumber === null) {
+      return theme.colors.text.muted2;
+    }
+    return upnlNumber < 0 ? theme.colors.error : theme.colors.primary;
+  }, [upnlNumber, theme.colors]);
 
   // LTPI (Long Term Probability Index) değerini formatla (+ veya - prefix ile)
   const ltpiDisplay = useMemo(() => {
@@ -118,7 +144,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
         <LeftCard
           icon={
             <Ellipse
-              fill={theme.colors.text.muted2}
+              fill={theme.colors.primary}
               width={horizontalScale(8)}
               height={horizontalScale(8)}
             />
@@ -140,6 +166,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
           }}
           currency="GOLD"
           number={goldText}
+          numberColor={theme.colors.secondary}
         />
         <CurrencyCard
           style={{
@@ -148,7 +175,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
           }}
           currency="uPNL"
           number={projectedText}
-          numberColor={projectedColor}
+          numberColor={
+            upnlIsNegative ? theme.colors.error : theme.colors.primary
+          }
         />
         <CurrencyCard currency="USD" number={usdText} />
       </TouchableOpacity>

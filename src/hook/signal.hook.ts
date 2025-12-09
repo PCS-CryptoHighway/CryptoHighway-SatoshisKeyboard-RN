@@ -11,11 +11,20 @@ import { useAuthStore } from '../store/authStore.ts';
 export const CURRENT_SIGNAL_QUERY_KEY = ['signal', 'current'];
 export const SIGNAL_POSITIONS_QUERY_KEY = ['signal', 'positions'];
 
-export const useCurrentSignal = () =>
-  useQuery<ICurrentSignal, AppError>({
-    queryKey: CURRENT_SIGNAL_QUERY_KEY,
+export const useCurrentSignal = () => {
+  const userId = useAuthStore(state => state.user?.uid);
+
+  return useQuery<ICurrentSignal, AppError>({
+    queryKey: [...CURRENT_SIGNAL_QUERY_KEY, userId],
     queryFn: () => getCurrentSignal(),
+    enabled: !!userId,
+    // Prevent back-to-back refetches when navigating fast between tabs
+    staleTime: 20_000,
+    retry: 1,
+    refetchOnReconnect: true,
+    refetchOnMount: false,
   });
+};
 
 export const useApplySignal = () => {
   const queryClient = useQueryClient();
@@ -37,5 +46,9 @@ export const useSignalPositions = () => {
     queryKey: [...SIGNAL_POSITIONS_QUERY_KEY, userId],
     queryFn: () => getSignalPositions(),
     enabled: !!userId,
+    staleTime: 10_000,
+    retry: 1,
+    refetchOnReconnect: true,
+    refetchOnMount: false,
   });
 };

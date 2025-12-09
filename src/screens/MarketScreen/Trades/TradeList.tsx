@@ -14,6 +14,7 @@ import {
   Text,
   View,
   StyleSheet,
+  ViewStyle,
 } from 'react-native';
 import TradeCard from './TradeCard';
 import {
@@ -48,7 +49,12 @@ type TradeListProps = {
   onPress?: () => void;
 };
 
-type MarketItem = IPosition | IOrder | ITrades;
+// MarketItem tipine EMPTY durumunu ekliyoruz ki TS kızmasın
+type MarketItem =
+  | IPosition
+  | IOrder
+  | ITrades
+  | { id: string; variant: 'EMPTY'; symbol: string };
 
 export const formatUsd = (value?: string | null) => {
   if (!value) return undefined;
@@ -145,10 +151,66 @@ const mapTradeToCard = (item: ITrades) => {
 
 const logger = createUILogger('MarketScreen:TradeList');
 
-// Dışarıya expose edilen metodlar
 export type TradeListHandle = {
   scrollToTop: () => void;
   scrollToOffset: (params: { offset: number; animated?: boolean }) => void;
+};
+
+const TradeListEmptyComponent = ({
+  filter,
+  containerStyle,
+}: {
+  filter: 'positions' | 'orders' | 'trades';
+  containerStyle?: ViewStyle;
+}) => {
+  const { theme } = useTheme();
+  const { t } = useTranslation(undefined, { keyPrefix: 'trades' });
+
+  const getEmptyContent = () => {
+    switch (filter) {
+      case 'positions':
+        return {
+          title: t('empty.positions.title') || 'No Open Positions',
+          desc:
+            t('empty.positions.description') ||
+            'You have no active positions at the moment.',
+        };
+      case 'orders':
+        return {
+          title: t('empty.orders.title') || 'No Open Orders',
+          desc:
+            t('empty.orders.description') ||
+            'Any open limit or stop orders will appear here.',
+        };
+      case 'trades':
+        return {
+          title: t('empty.trades.title') || 'No Trade History',
+          desc:
+            t('empty.trades.description') ||
+            'Your closed trades history will be listed here.',
+        };
+      default:
+        return {
+          title: 'No Data',
+          desc: 'There is nothing to display here.',
+        };
+    }
+  };
+
+  const content = getEmptyContent();
+
+  return (
+    <View style={[emptyStyles.container, containerStyle]}>
+      <Text style={[emptyStyles.title, { color: theme.colors.onBackground }]}>
+        {content.title}
+      </Text>
+      <Text
+        style={[emptyStyles.description, { color: theme.colors.text.muted2 }]}
+      >
+        {content.desc}
+      </Text>
+    </View>
+  );
 };
 
 const TradeList = forwardRef<TradeListHandle, TradeListProps>(
@@ -168,13 +230,11 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     const closePositionMutation = useClosePosition();
     const closeOrderMutation = useCloseOrder();
 
-    // Dışarıya scrollToTop ve scrollToOffset metodlarını expose et
     useImperativeHandle(
       ref,
       () => ({
         scrollToTop: () => {
           try {
-            // getScrollResponder kullanarak underlying scroll'a eriş
             const scrollResponder = (
               internalListRef.current as any
             )?.getScrollResponder?.();
@@ -225,7 +285,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     useMarketData(filter === 'positions');
     const [isRefreshing, setIsRefreshing] = useState(false);
 
-    const items = useMemo(() => {
+    // Verileri düzleştiriyoruz
+    const rawItems = useMemo(() => {
       if (!data) return [] as MarketItem[];
       const pages = data.pages as Array<{ data: MarketItem[] }>;
       const list: MarketItem[] = [];
@@ -235,12 +296,33 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       return list;
     }, [data]);
 
-    const sections = useMemo(() => [{ data: items }], [items]);
+    // Header'ın kaybolmaması için, veri yoksa bile bir 'EMPTY' item oluşturuyoruz.
+    // Bu sayede SectionList render ediliyor, header görünüyor,
+    // ama içerik olarak TradeListEmptyComponent basılıyor.
+    const sections = useMemo(() => {
+      if (isLoading && rawItems.length === 0) {
+        // Loading anında boş bir dizi dönelim, renderEmpty(Loading) çalışsın
+        return [{ data: [] }];
+      }
+
+      if (!isLoading && !isError && rawItems.length === 0) {
+        // Veri yoksa, FAKE bir item ekle
+        return [
+          {
+            data: [
+              { id: 'empty_placeholder', variant: 'EMPTY', symbol: '' },
+            ] as MarketItem[],
+          },
+        ];
+      }
+
+      return [{ data: rawItems }];
+    }, [rawItems, isLoading, isError]);
 
     const liveSymbols = useMemo(() => {
       if (filter === 'trades') return [];
-      return items.map(item => item.symbol);
-    }, [filter, items]);
+      return rawItems.map(item => item.symbol);
+    }, [filter, rawItems]);
     const livePrices = useLiveTickerBatch(liveSymbols);
 
     useEffect(() => {
@@ -249,9 +331,12 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
 
     const handleLoadMore = useCallback(() => {
       if (!hasNextPage || isFetchingNextPage) return;
+      // Eğer fake empty item varsa yüklemeye çalışma
+      if (sections[0].data.some(i => (i as any).variant === 'EMPTY')) return;
+
       logger.info('Load more requested', { filter });
       fetchNextPage();
-    }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage]);
+    }, [fetchNextPage, filter, hasNextPage, isFetchingNextPage, sections]);
 
     const handleRefresh = useCallback(async () => {
       try {
@@ -280,6 +365,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     }, [isFetchingNextPage, theme.colors.primary]);
 
     const renderEmpty = () => {
+      // Sadece Yükleniyor veya Hata durumunda burası çalışsın.
+      // Boş veri durumu artık renderItem içinde yönetiliyor.
       if (isLoading) {
         return (
           <View style={emptyStyles.container}>
@@ -296,35 +383,22 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           </Pressable>
         );
       }
-      return (
-        <View style={emptyStyles.container}>
-          <Text
-            style={[emptyStyles.title, { color: theme.colors.onBackground }]}
-          >
-            {t(`empty.${filter}.title`)}
-          </Text>
-          <Text
-            style={[
-              emptyStyles.description,
-              { color: theme.colors.text.muted2 },
-            ]}
-          >
-            {t(`empty.${filter}.description`)}
-          </Text>
-        </View>
-      );
+      return null;
     };
 
     const renderItem = useCallback(
       ({ item }: { item: MarketItem }) => {
-        // Symbol'ü normalize et (USDT ekle)
+        // Eğer fake empty item geldiyse, direkt empty component'i bas
+        if ('variant' in item && item.variant === 'EMPTY') {
+          return <TradeListEmptyComponent filter={filter} />;
+        }
+
         const normalizedSymbol = item.symbol
           ? item.symbol.trim().toUpperCase().endsWith('USDT')
             ? item.symbol.trim().toUpperCase()
             : `${item.symbol.trim().toUpperCase()}USDT`
           : item.symbol;
         const ticker = livePrices[normalizedSymbol];
-        // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
         const currentPrice =
           ticker &&
           !ticker.isFallback &&
@@ -429,7 +503,14 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         }
         return <TradeCard {...mapTradeToCard(item as ITrades)} />;
       },
-      [closeOrderMutation, closePositionMutation, filter, livePrices],
+      [
+        closeOrderMutation,
+        closePositionMutation,
+        filter,
+        livePrices,
+        enableButtons,
+        onPress,
+      ],
     );
 
     return (
@@ -446,9 +527,10 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
             {StickyHeaderComponent}
           </View>
         )}
-        ItemSeparatorComponent={() => (
-          <View style={{ height: verticalScale(8) }} />
-        )}
+        ItemSeparatorComponent={() => {
+          // Empty durumunda separator olmasın
+          return <View style={{ height: verticalScale(8) }} />;
+        }}
         ListFooterComponent={renderFooter}
         ListEmptyComponent={renderEmpty}
         showsVerticalScrollIndicator={false}

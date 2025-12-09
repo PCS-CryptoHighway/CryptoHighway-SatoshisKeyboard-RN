@@ -14,7 +14,6 @@ import EyeClose from '../../assets/icons/password-eye-close.svg';
 import Info from '../../assets/icons/info.svg';
 import {
   sendVerificationCode,
-  signInWithPassword,
   signUpWithPassword,
 } from '../../services/auth/auth.service';
 import { useAuthStore } from '../../store/authStore';
@@ -109,7 +108,7 @@ export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
         name="password"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');
@@ -152,7 +151,7 @@ export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
         name="passwordConfirm"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');

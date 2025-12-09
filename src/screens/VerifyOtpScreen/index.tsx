@@ -18,7 +18,10 @@ import { OtpInput } from 'react-native-otp-entry';
 import { COLORS } from '../../theme/colors';
 import { FormError } from '../../components/Auth/FormError';
 import { formatMMSS } from '../../utils/time';
-import { confirmation } from '../../services/auth/auth.service';
+import {
+  confirmation,
+  sendVerificationCode,
+} from '../../services/auth/auth.service';
 
 type VerifyOtpScreenProps = NativeStackScreenProps<AuthParamList, 'VerifyOtp'>;
 
@@ -70,11 +73,16 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   const handleResend = async () => {
     try {
       setError(undefined);
-      // TODO: burada resend API'nı çağır (identifier, type, channel vs.)
-      // await sendVerificationCode({ identifier, type, channel });
+      await sendVerificationCode(identifier);
       startTimer();
+      setSuccess(false);
     } catch (e: any) {
-      setError(e?.message || 'Something went wrong');
+      console.error('[VerifyOtp] resend failed', {
+        identifier,
+        type,
+        error: e,
+      });
+      setError(t('errors.backend.unknown'));
       setResending(false);
       clearTimer();
     }
@@ -98,6 +106,11 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   const verifyOtp = async (code: string) => {
     const { error, resetToken } = await confirmation(identifier, code, type);
     if (error) {
+      console.error('[VerifyOtp] confirmation failed', {
+        identifier,
+        type,
+        error,
+      });
       setError(t(error.key));
       return;
     }

@@ -1,4 +1,4 @@
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import React, { useRef, useCallback, useMemo, useState, memo } from 'react';
 import {
   View,
   Text,
@@ -6,60 +6,198 @@ import {
   FlatList,
   ActivityIndicator,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import TruePositionsCard from './TruePositionsCard';
 import RingChart from './RingChart';
+import TrendChart from './TrendChart';
+import FireButton from './FireButton';
+import TradeCard from '../MarketScreen/Trades/TradeCard';
+
+import Cancel from '../../assets/icons/cancel.svg';
+import Info from '../../assets/icons/info.svg';
+
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import TrendChart from './TrendChart';
-import Cancel from '../../assets/icons/cancel.svg';
-import Info from '../../assets/icons/info.svg';
-import React, { useRef, useCallback, useMemo } from 'react';
 import { useCurrentSignal, useSignalPositions } from '../../hook/signal.hook';
 import { useRefreshStore } from '../../store/refreshStore';
-import { useNavigation } from '@react-navigation/native';
-import { SilkroadTabParamList } from '../../navigations/types';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import FireButton from './FireButton';
-import TradeCard from '../MarketScreen/Trades/TradeCard';
-import { IPosition } from '../../services/market/market.types';
 import { useLiveTickerBatch } from '../../hook/useLiveTicker';
+import { SilkroadTabParamList } from '../../navigations/types';
 import { formatUsd } from '../MarketScreen/Trades/TradeList';
 import { removeTrailingZeros } from '../../utils/price';
+
+const SignalHeader = memo(
+  ({ signal, isLoading }: { signal: any; isLoading: boolean }) => {
+    return (
+      <View style={{ paddingBottom: verticalScale(20) }}>
+        <TruePositionsCard signal={signal} isLoadingSignal={isLoading} />
+      </View>
+    );
+  },
+);
+
+const SignalFooter = memo(({ signal, theme }: { signal: any; theme: any }) => {
+  const marketTrendLabel = signal?.marketTrend ?? 'NO TREND';
+  const currentMarketLabel = signal?.currentMarket ?? 'Current Market';
+  const mediumTermLabel =
+    signal?.mediumTermProbability ?? 'Medium Term Probability';
+  const longTermLabel = signal?.longTermProbability ?? 'Long Term Probability';
+
+  const mtpiRight =
+    signal?.mtpiValue && signal.mtpiValue > 0 ? Math.abs(signal.mtpiValue) : 0;
+  const mtpiLeft =
+    signal?.mtpiValue && signal.mtpiValue < 0 ? Math.abs(signal.mtpiValue) : 0;
+
+  const ltpiRight =
+    signal?.ltpiValue && signal.ltpiValue > 0 ? Math.abs(signal.ltpiValue) : 0;
+  const ltpiLeft =
+    signal?.ltpiValue && signal.ltpiValue < 0 ? Math.abs(signal.ltpiValue) : 0;
+
+  return (
+    <View>
+      <View
+        style={[
+          footerStyles.container,
+          { backgroundColor: theme.colors.surface },
+        ]}
+      >
+        <View style={footerStyles.titleContainer}>
+          <Text
+            style={[footerStyles.title, { color: theme.colors.onBackground }]}
+          >
+            {currentMarketLabel}
+          </Text>
+          <Text
+            style={[
+              footerStyles.titleDescription,
+              { color: theme.colors.error },
+            ]}
+          >
+            {signal?.currentMarket ?? '—'}
+          </Text>
+          <Cancel style={footerStyles.cancel} color={theme.colors.error} />
+          <Info style={footerStyles.info} color={theme.colors.surfaceVariant} />
+        </View>
+        <View
+          style={[
+            footerStyles.divider,
+            { backgroundColor: theme.colors.surfaceVariant },
+          ]}
+        />
+
+        <Text
+          style={[
+            footerStyles.chartTitle,
+            { color: theme.colors.onBackground },
+          ]}
+        >
+          {marketTrendLabel}
+        </Text>
+
+        <TrendChart amount={signal?.trendValue ?? 0} />
+
+        <View style={footerStyles.MTPIContainer}>
+          <Text
+            style={[
+              footerStyles.MTPIValue,
+              { color: theme.colors.onBackground },
+            ]}
+          >
+            Medium Term Probability:
+          </Text>
+          <Text
+            style={[
+              footerStyles.MTPIValueDescription,
+              { color: theme.colors.text.muted2 },
+            ]}
+          >
+            {mediumTermLabel}
+          </Text>
+        </View>
+        <RingChart
+          rightProgress={mtpiRight}
+          leftProgress={mtpiLeft}
+          label="MTPI"
+        />
+
+        <View style={footerStyles.LTPIContainer}>
+          <Text
+            style={[
+              footerStyles.MTPIValue,
+              { color: theme.colors.onBackground },
+            ]}
+          >
+            Long Term Probability:
+          </Text>
+          <Text
+            style={[
+              footerStyles.MTPIValueDescription,
+              { color: theme.colors.text.muted2 },
+            ]}
+          >
+            {longTermLabel}
+          </Text>
+        </View>
+        <RingChart
+          rightProgress={ltpiRight}
+          leftProgress={ltpiLeft}
+          label="LTPI"
+        />
+      </View>
+    </View>
+  );
+});
 
 const SignalScreen = () => {
   const { theme } = useTheme();
   const flatListRef = useRef<FlatList>(null);
+  const navigation =
+    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
+
   const {
     data: signal,
     refetch: refetchSignal,
+    isLoading: isLoadingSignal,
     isFetching: isFetchingSignal,
   } = useCurrentSignal();
+
   const {
     data: positions,
     isLoading: isLoadingPositions,
     isFetching: isFetchingPositions,
     refetch: refetchPositions,
   } = useSignalPositions();
-  const navigation =
-    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
 
-  // Custom refresh handler - scroll to top + data refresh
+  const [refreshing, setRefreshing] = useState(false);
+  const isQueryLoading =
+    isLoadingSignal ||
+    isLoadingPositions ||
+    isFetchingSignal ||
+    isFetchingPositions;
+
   const handleRefresh = useCallback(async () => {
-    // 1. Scroll to top
-    if (flatListRef.current) {
-      flatListRef.current.scrollToOffset({ offset: 0, animated: true });
+    if (refreshing || isQueryLoading) return;
+    setRefreshing(true);
+    try {
+      if (flatListRef.current) {
+        flatListRef.current.scrollToOffset({ offset: 0, animated: true });
+      }
+      await Promise.all([
+        refetchSignal({ cancelRefetch: false }),
+        refetchPositions({ cancelRefetch: false }),
+      ]);
+    } finally {
+      setRefreshing(false);
     }
+  }, [refreshing, isQueryLoading, refetchSignal, refetchPositions]);
 
-    // 2. React-query verilerini yenile
-    await Promise.all([refetchSignal(), refetchPositions()]);
-  }, [refetchSignal, refetchPositions]);
-
-  // RefreshStore'a custom handler'ı kaydet
   React.useEffect(() => {
     const { registerRefresh, unregisterRefresh } = useRefreshStore.getState();
     registerRefresh('Signal', handleRefresh);
@@ -68,25 +206,6 @@ const SignalScreen = () => {
     };
   }, [handleRefresh]);
 
-  const marketTrendLabel = signal?.marketTrend ?? 'NO TREND';
-  const currentMarketLabel = signal?.currentMarket ?? 'Current Market';
-  const mediumTermLabel =
-    signal?.mediumTermProbability ?? 'Medium Term Probability';
-  const longTermLabel = signal?.longTermProbability ?? 'Long Term Probability';
-
-  // MTPI için progress (pozitif → right, negatif → left)
-  const mtpiRight =
-    signal?.mtpiValue && signal.mtpiValue > 0 ? Math.abs(signal.mtpiValue) : 0;
-  const mtpiLeft =
-    signal?.mtpiValue && signal.mtpiValue < 0 ? Math.abs(signal.mtpiValue) : 0;
-
-  // LTPI için progress (pozitif → right, negatif → left)
-  const ltpiRight =
-    signal?.ltpiValue && signal.ltpiValue > 0 ? Math.abs(signal.ltpiValue) : 0;
-  const ltpiLeft =
-    signal?.ltpiValue && signal.ltpiValue < 0 ? Math.abs(signal.ltpiValue) : 0;
-
-  // Live prices için symbol'leri hazırla
   const liveSymbols = useMemo(() => {
     if (!positions || positions.length === 0) return [];
     return positions.map(item => item.symbol);
@@ -94,17 +213,18 @@ const SignalScreen = () => {
 
   const livePrices = useLiveTickerBatch(liveSymbols);
 
-  // Position'ı TradeCard'a map et
-  const mapPositionToCard = useCallback(
-    (item: IPosition) => {
-      // Symbol'ü normalize et (USDT ekle)
+  const positionCards = useMemo(() => {
+    if (!positions) return [];
+
+    return positions.map(item => {
       const normalizedSymbol = item.symbol
         ? item.symbol.trim().toUpperCase().endsWith('USDT')
           ? item.symbol.trim().toUpperCase()
           : `${item.symbol.trim().toUpperCase()}USDT`
         : item.symbol;
+
       const ticker = livePrices[normalizedSymbol];
-      // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
+
       const currentPrice =
         ticker &&
         !ticker.isFallback &&
@@ -137,23 +257,37 @@ const SignalScreen = () => {
         liqPrice: item.liquidationPrice
           ? formatUsd(item.liquidationPrice)
           : currentPrice,
-        onPressClose: undefined, // enableButtons false olduğu için
+        onPressClose: undefined,
         showActions: false,
-        onPress: () => {
-          navigation.navigate('Game', {
-            screen: 'Market',
-          });
-        },
+        originalItem: item,
       };
-    },
-    [livePrices, navigation],
-  );
+    });
+  }, [positions, livePrices]);
+
+  const handleCardPress = useCallback(() => {
+    navigation.navigate('Game', { screen: 'Market' });
+  }, [navigation]);
 
   const renderItem = useCallback(
-    ({ item }: { item: IPosition }) => {
-      return <TradeCard {...mapPositionToCard(item)} />;
-    },
-    [mapPositionToCard],
+    ({ item }: { item: any }) => (
+      <TradeCard {...item} onPress={handleCardPress} />
+    ),
+    [handleCardPress],
+  );
+
+  const renderHeader = useCallback(
+    () => (
+      <SignalHeader
+        signal={signal}
+        isLoading={isLoadingSignal || isFetchingSignal}
+      />
+    ),
+    [signal, isLoadingSignal, isFetchingSignal],
+  );
+
+  const renderFooter = useCallback(
+    () => <SignalFooter signal={signal} theme={theme} />,
+    [signal, theme],
   );
 
   const renderEmpty = useCallback(() => {
@@ -182,126 +316,9 @@ const SignalScreen = () => {
     console.log('YANDI! Action tetiklendi.');
   };
 
-  const ListHeaderComponent = useCallback(
-    () => (
-      <View style={{ paddingBottom: verticalScale(20) }}>
-        <TruePositionsCard />
-      </View>
-    ),
+  const itemSeparator = useCallback(
+    () => <View style={{ height: verticalScale(8) }} />,
     [],
-  );
-
-  const ListFooterComponent = useCallback(
-    () => (
-      <View>
-        <View
-          style={[
-            currentMarket.container,
-            { backgroundColor: theme.colors.surface },
-          ]}
-        >
-          <View style={currentMarket.titleContainer}>
-            <Text
-              style={[
-                currentMarket.title,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              {currentMarketLabel}
-            </Text>
-            <Text
-              style={[
-                currentMarket.titleDescription,
-                { color: theme.colors.error },
-              ]}
-            >
-              {signal?.currentMarket ?? '—'}
-            </Text>
-            <Cancel style={currentMarket.cancel} color={theme.colors.error} />
-            <Info
-              style={currentMarket.info}
-              color={theme.colors.surfaceVariant}
-            />
-          </View>
-          <View
-            style={[
-              currentMarket.divider,
-              { backgroundColor: theme.colors.surfaceVariant },
-            ]}
-          />
-
-          <Text
-            style={[
-              currentMarket.chartTitle,
-              { color: theme.colors.onBackground },
-            ]}
-          >
-            {marketTrendLabel}
-          </Text>
-          <TrendChart amount={signal?.trendValue ?? 0} />
-          <View style={currentMarket.MTPIContainer}>
-            <Text
-              style={[
-                currentMarket.MTPIValue,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              Medium Term Probability:
-            </Text>
-            <Text
-              style={[
-                currentMarket.MTPIValueDescription,
-                { color: theme.colors.text.muted2 },
-              ]}
-            >
-              {mediumTermLabel}
-            </Text>
-          </View>
-          <RingChart
-            rightProgress={mtpiRight}
-            leftProgress={mtpiLeft}
-            label="MTPI"
-          />
-
-          <View style={currentMarket.LTPIContainer}>
-            <Text
-              style={[
-                currentMarket.MTPIValue,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              Long Term Probability:
-            </Text>
-            <Text
-              style={[
-                currentMarket.MTPIValueDescription,
-                { color: theme.colors.text.muted2 },
-              ]}
-            >
-              {longTermLabel}
-            </Text>
-          </View>
-          <RingChart
-            rightProgress={ltpiRight}
-            leftProgress={ltpiLeft}
-            label="LTPI"
-          />
-        </View>
-      </View>
-    ),
-    [
-      theme.colors,
-      currentMarketLabel,
-      signal?.currentMarket,
-      marketTrendLabel,
-      signal?.trendValue,
-      mediumTermLabel,
-      mtpiRight,
-      mtpiLeft,
-      longTermLabel,
-      ltpiRight,
-      ltpiLeft,
-    ],
   );
 
   return (
@@ -313,20 +330,21 @@ const SignalScreen = () => {
       <View style={{ flex: 1, paddingHorizontal: horizontalScale(16) }}>
         <FlatList
           ref={flatListRef}
-          data={positions || []}
+          data={positionCards}
           keyExtractor={item => item.id}
           renderItem={renderItem}
           onRefresh={handleRefresh}
-          refreshing={isFetchingSignal || isFetchingPositions}
-          ListHeaderComponent={ListHeaderComponent}
-          ListFooterComponent={ListFooterComponent}
+          refreshing={refreshing}
+          ListHeaderComponent={renderHeader}
+          ListFooterComponent={renderFooter}
           ListEmptyComponent={renderEmpty}
-          ItemSeparatorComponent={() => (
-            <View style={{ height: verticalScale(8) }} />
-          )}
+          ItemSeparatorComponent={itemSeparator}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: verticalScale(24) }}
-          scrollEnabled={true}
+          removeClippedSubviews={true}
+          initialNumToRender={5}
+          maxToRenderPerBatch={5}
+          windowSize={5}
         />
       </View>
 
@@ -342,10 +360,12 @@ const SignalScreen = () => {
 
 export default SignalScreen;
 
-const currentMarket = StyleSheet.create({
+const footerStyles = StyleSheet.create({
   container: {
     marginTop: verticalScale(16),
     alignItems: 'center',
+    borderRadius: moderateScale(12),
+    paddingBottom: verticalScale(16),
   },
   titleContainer: {
     flexDirection: 'row',
@@ -374,7 +394,6 @@ const currentMarket = StyleSheet.create({
     height: 1,
     marginTop: verticalScale(10),
   },
-  chartContainer: {},
   chartTitle: {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(14),

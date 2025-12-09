@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, memo } from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Defs, Mask, G } from 'react-native-svg';
 import Animated, {
@@ -10,6 +10,8 @@ import Animated, {
   withSpring,
   Easing,
   runOnJS,
+  SharedValue,
+  cancelAnimation,
 } from 'react-native-reanimated';
 
 // Reanimated ile çalışabilen Path
@@ -21,6 +23,55 @@ const FLAME_PATH =
 const SVG_WIDTH = 32.9102;
 const SVG_HEIGHT = 45.8008;
 
+interface FlameIconProps {
+  fillProgress: SharedValue<number>;
+  wavePhase: SharedValue<number>;
+  color: string;
+}
+
+// 1. AĞIR SVG BİLEŞENİ AYRILDI VE MEMOIZE EDİLDİ
+// Bu bileşen, üstteki "currentStep" state'i değişse bile TEKRAR RENDER OLMAZ.
+// Animasyonları doğrudan Reanimated SharedValue üzerinden okur.
+const FlameIcon = memo(({ fillProgress, wavePhase, color }: FlameIconProps) => {
+  const animatedPathProps = useAnimatedProps(() => {
+    const width = SVG_WIDTH;
+    const height = SVG_HEIGHT;
+    const waveHeight = 2.5;
+    const yOffset =
+      (1 - fillProgress.value) * (height + waveHeight) - waveHeight;
+
+    let d = `M 0 ${yOffset}`;
+    // Döngü optimizasyonu: Basit bir çizim olduğu için worklet içinde kalabilir
+    for (let x = 0; x <= width; x += 2) {
+      const relativeX = x / width;
+      const sine = Math.sin(wavePhase.value + relativeX * 2 * Math.PI);
+      const y = yOffset + waveHeight * sine;
+      d += ` L ${x} ${y}`;
+    }
+    d += ` L ${width} ${height} L 0 ${height} Z`;
+
+    return { d };
+  });
+
+  return (
+    <Svg
+      width={60}
+      height={60 * (SVG_HEIGHT / SVG_WIDTH)}
+      viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+    >
+      <Defs>
+        <Mask id="flameMask">
+          <Path d={FLAME_PATH} fill="white" />
+        </Mask>
+      </Defs>
+      <Path d={FLAME_PATH} fill={color} fillOpacity={0.2} />
+      <G mask="url(#flameMask)">
+        <AnimatedPath animatedProps={animatedPathProps} fill={color} />
+      </G>
+    </Svg>
+  );
+});
+
 interface FireButtonProps {
   onAction: () => void;
   color?: string;
@@ -30,6 +81,9 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
   const totalSteps = 10;
+
+  // Logic için Ref kullanımı (Closure sorunlarını önlemek için)
+  const currentStepRef = useRef(0);
   const cooldownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Shared Values
@@ -50,16 +104,13 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
       false,
     );
     return () => {
-      // Infinite animation cleanup to avoid leaking worklets when unmounted
       cancelAnimation(wavePhase);
       if (cooldownTimer.current) {
         clearTimeout(cooldownTimer.current);
-        cooldownTimer.current = null;
       }
     };
   }, []);
 
-  // Popup Animasyon Stili
   const floatingLabelStyle = useAnimatedStyle(() => {
     return {
       opacity: labelOpacity.value,
@@ -67,32 +118,17 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
     };
   });
 
-  const animatedPathProps = useAnimatedProps(() => {
-    const width = SVG_WIDTH;
-    const height = SVG_HEIGHT;
-    const waveHeight = 2.5;
-    const yOffset =
-      (1 - fillProgress.value) * (height + waveHeight) - waveHeight;
-
-    let d = `M 0 ${yOffset}`;
-    for (let x = 0; x <= width; x += 2) {
-      const relativeX = x / width;
-      const sine = Math.sin(wavePhase.value + relativeX * 2 * Math.PI);
-      const y = yOffset + waveHeight * sine;
-      d += ` L ${x} ${y}`;
-    }
-    d += ` L ${width} ${height} L 0 ${height} Z`;
-
-    return { d };
-  });
-
   const handlePress = () => {
     if (isCoolingDown) return;
 
-    const nextStep = currentStep + 1;
+    // Ref üzerinden okuma yaparak en güncel değeri alıyoruz
+    const nextStep = currentStepRef.current + 1;
+
+    // UI Güncellemesi (Sadece Text için re-render tetikler)
+    setCurrentStep(nextStep);
+    currentStepRef.current = nextStep;
 
     if (nextStep <= totalSteps) {
-      setCurrentStep(nextStep);
       fillProgress.value = withSpring(nextStep / totalSteps, {
         damping: 12,
         stiffness: 100,
@@ -102,12 +138,10 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
     if (nextStep >= totalSteps) {
       setIsCoolingDown(true);
 
-      // --- POPUP ANİMASYONU BAŞLAT ---
-      // 1. Pozisyonu ve opaklığı sıfırla (görünür yap)
+      // --- POPUP ANİMASYONU ---
       labelOpacity.value = 1;
       labelTranslateY.value = 0;
 
-      // 2. Yukarı kaydır ve yok et
       labelTranslateY.value = withTiming(-40, {
         duration: 1000,
         easing: Easing.out(Easing.exp),
@@ -116,7 +150,7 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
         duration: 1000,
         easing: Easing.in(Easing.ease),
       });
-      // -------------------------------
+      // ------------------------
 
       onAction();
 
@@ -124,18 +158,22 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
         fillProgress.value = withTiming(
           0,
           { duration: 800, easing: Easing.inOut(Easing.ease) },
-          () => {
-            runOnJS(setCurrentStep)(0);
-            runOnJS(setIsCoolingDown)(false);
+          finished => {
+            if (finished) {
+              runOnJS(setCurrentStep)(0);
+              // Ref'i de sıfırlamayı unutma
+              runOnJS(setIsCoolingDown)(false);
+            }
           },
         );
+        // JS thread tarafındaki ref'i manuel sıfırla (timeout içinde olduğumuz için)
+        currentStepRef.current = 0;
       }, 500);
     }
   };
 
   return (
     <View style={styles.wrapper}>
-      {/* Floating Label: Butonun hemen üzerinde belirecek */}
       <Animated.Text style={[styles.floatingText, floatingLabelStyle]}>
         +1 USD
       </Animated.Text>
@@ -147,21 +185,12 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
         style={styles.container}
       >
         <View style={styles.contentWrapper}>
-          <Svg
-            width={60}
-            height={60 * (SVG_HEIGHT / SVG_WIDTH)}
-            viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          >
-            <Defs>
-              <Mask id="flameMask">
-                <Path d={FLAME_PATH} fill="white" />
-              </Mask>
-            </Defs>
-            <Path d={FLAME_PATH} fill={color} fillOpacity={0.2} />
-            <G mask="url(#flameMask)">
-              <AnimatedPath animatedProps={animatedPathProps} fill={color} />
-            </G>
-          </Svg>
+          {/* FlameIcon Memoize edildiği için currentStep değişince render olmaz */}
+          <FlameIcon
+            fillProgress={fillProgress}
+            wavePhase={wavePhase}
+            color={color}
+          />
 
           <View style={styles.textContainer}>
             <Text style={styles.text}>
@@ -181,11 +210,11 @@ const styles = StyleSheet.create({
   },
   floatingText: {
     position: 'absolute',
-    top: -20, // Butonun biraz üzerinde başla
-    color: '#4CAF50', // Para rengi yeşil :)
+    top: -20,
+    color: '#4CAF50',
     fontWeight: 'bold',
     fontSize: 16,
-    zIndex: 100, // En üstte görünsün
+    zIndex: 100,
     textShadowColor: 'rgba(0,0,0,0.3)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 2,

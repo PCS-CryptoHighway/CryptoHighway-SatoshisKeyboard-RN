@@ -14,6 +14,7 @@ import { AuthParamList } from '../../navigations/types';
 import { useAuthStore } from '../../store/authStore';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { createProfile } from '../../services/profile/profile.service';
+import { useCheckUsername } from '../../hook/profile/useCheckUsername';
 
 type Step = 'username' | 'avatar' | 'story';
 
@@ -52,6 +53,9 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
     () => validateUsername(sanitizeGoogleName(name)).isValid,
   );
   const [storyDisabled, setStoryDisabled] = useState(false);
+  const [usernameServerError, setUsernameServerError] = useState<string>();
+
+  const checkUsernameMutation = useCheckUsername();
 
   const onUsernameValidChange = useCallback((isValid: boolean) => {
     setIsUsernameValid(isValid);
@@ -69,6 +73,22 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   }, [step]);
 
   const handleContinue = async () => {
+    if (step === 'username') {
+      if (!isUsernameValid) return;
+      setUsernameServerError(undefined);
+      try {
+        const res = await checkUsernameMutation.mutateAsync(username);
+        if (res.exists) {
+          setUsernameServerError(t('username.taken'));
+          return;
+        }
+      } catch (error) {
+        console.error('[Storyboard] checkUsername failed', { error, username });
+        setUsernameServerError(t('username.error'));
+        return;
+      }
+    }
+
     if (step === 'story') {
       const { data, error } = await createProfile({
         username,
@@ -93,6 +113,7 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
             value={username}
             onChange={setUsername}
             onValidChange={onUsernameValidChange}
+            serverError={usernameServerError}
           />
         )}
         {step === 'avatar' && (

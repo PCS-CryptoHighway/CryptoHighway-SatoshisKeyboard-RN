@@ -8,7 +8,7 @@ import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { Input } from '../../components/Auth/Input';
 import { useTranslation } from 'react-i18next';
-import Password from '../../assets/icons/password.svg'; 
+import Password from '../../assets/icons/password.svg';
 import Eye from '../../assets/icons/password-eye-open.svg';
 import EyeClose from '../../assets/icons/password-eye-close.svg';
 import { TYPOGRAPHY } from '../../theme/typography';
@@ -40,12 +40,14 @@ type ResetPasswordFormProps = {
   sheetRef: React.RefObject<BottomSheetModal | null>;
   identifier: string;
   resetToken?: string;
+  onSuccess?: () => void;
 };
 
 export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   sheetRef,
   resetToken,
   identifier,
+  onSuccess,
 }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'resetpassword' });
   const [secureText, setSecureText] = useState<boolean>(true);
@@ -71,12 +73,17 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
       resetToken ?? '',
     );
     if (error) {
+      console.error('[ResetPassword] resetPassword failed', {
+        identifier,
+        resetToken: !!resetToken,
+        error,
+      });
       setLoading(false);
       setError('root', { message: t(error.key), type: 'server' });
       return;
     }
     setLoading(false);
-    sheetRef?.current?.present();
+    onSuccess?.();
   };
 
   return (
@@ -86,7 +93,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
         name="password"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');
@@ -129,7 +136,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
         name="passwordConfirm"
         render={({ field: { onChange, value } }) => (
           <Input
-            value={value}
+            value={value ?? ''}
             onChange={t => {
               onChange(t);
               clearErrors('root');

@@ -19,7 +19,6 @@ export const signUpWithPassword = async (email: string, password: string) => {
   try {
     console.debug('Kullanıcı giriş yapıyor...', {
       email,
-      password,
     });
     const { user } = await createUserWithEmailAndPassword(
       getAuth(),
@@ -40,17 +39,43 @@ export const checkEmail = async (email: string) => {
     { email },
   );
   if (error) {
-    console.error(error);
+    // check-email 4xx beklenebilir; error status 5xx ise console.error, 4xx ise warn
+    if (!error.status || error.status >= 500) {
+      console.error('checkEmail failed', { error });
+    } else {
+      console.warn('checkEmail failed (client)', { error });
+    }
     return { exists: undefined, error: toAppError(error) };
   }
   return { exists: data?.exists, error: undefined };
+};
+
+export const checkUsername = async (username: string) => {
+  const { data, error } = await apiClient.post<{ exists: boolean }>(
+    '/auth/check-username',
+    { username },
+  );
+
+  if (error) {
+    if (!error.status || error.status >= 500) {
+      console.error('checkUsername failed', { error });
+    } else {
+      console.warn('checkUsername failed (client)', { error });
+    }
+    return { exists: undefined, error: toAppError(error) };
+  }
+
+  const exists =
+    (data as any)?.exists ??
+    (typeof (data as any) === 'boolean' ? (data as any) : undefined);
+
+  return { exists, error: undefined };
 };
 
 export const signInWithPassword = async (email: string, password: string) => {
   try {
     console.debug('Kullanıcı kayıt yapıyor...', {
       email,
-      password,
     });
     const { user } = await signInWithEmailAndPassword(
       getAuth(),
@@ -88,7 +113,7 @@ export const signInWithGoogle = async () => {
 
     return { user };
   } catch (error) {
-    console.error(error);
+    console.error('Google signin failed', error);
     return { error: toAppError(error) };
   }
 };
