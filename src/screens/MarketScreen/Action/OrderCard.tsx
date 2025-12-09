@@ -1,5 +1,4 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import OrderInput, { formatOrderInputNumber } from './OrderInput';
 import {
   horizontalScale,
   moderateScale,
@@ -11,6 +10,7 @@ import Spacer from '../../../components/Spacer';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import React, { useMemo } from 'react';
 import { removeTrailingZeros } from '../../../utils/price';
+import OrderInput from './OrderInput';
 
 type OrderCardProps = {
   livePrice: number | null;
@@ -48,9 +48,8 @@ const OrderCard = ({
   }, [livePrice, livePriceString, isFallback]);
 
   // Placeholder'ın gösterilmesi için value kesinlikle boş string olmalı
-  const inputValue = orderType === 'MARKET' 
-    ? '' 
-    : (value && value.trim() !== '' ? value : '');
+  const inputValue =
+    orderType === 'MARKET' ? '' : value && value.trim() !== '' ? value : '';
 
   return (
     <View>
@@ -58,9 +57,8 @@ const OrderCard = ({
         value={inputValue}
         onChange={setPrice}
         enabled={orderType === 'LIMIT'}
-        left={true}
-        currency="$"
         placeholder={placeholderValue}
+        currency="$" // Left side logic is built-in
       />
       <Spacer height={verticalScale(4)} />
       <View style={styles.orderWrapper}>

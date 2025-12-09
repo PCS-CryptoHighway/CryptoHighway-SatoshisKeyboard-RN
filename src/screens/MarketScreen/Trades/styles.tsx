@@ -29,5 +29,6 @@ export default StyleSheet.create({
   },
   tradesHeader: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });

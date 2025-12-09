@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { moderateScale } from '../utils/metrics';
+import { formatNumberShort } from '../utils/price';
 
 type StaticPnLBadgeProps = {
   pnl: string | number;
@@ -30,7 +31,9 @@ export const StaticPnLBadge = ({ pnl, margin }: StaticPnLBadgeProps) => {
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.pnlText, { color }]}>{formattedPnl}</Text>
+      <Text style={[styles.pnlText, { color }]}>
+        {formatNumberShort(formattedPnl)}
+      </Text>
       <View
         style={[
           styles.badge,

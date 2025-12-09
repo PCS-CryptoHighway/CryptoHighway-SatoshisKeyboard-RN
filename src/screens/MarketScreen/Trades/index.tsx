@@ -15,7 +15,7 @@ const Trades = () => {
     <View>
       <View style={styles.tradesHeader}>
         <Filter value={filter} onChange={setFilter} />
-        <Spacer width={horizontalScale(10)} /> <BullBear />
+        <BullBear />
       </View>
       <Spacer height={verticalScale(10)} />
       <TradeList filter={filter} />

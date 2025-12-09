@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useCallback, memo, useRef } from 'react';
-import { Text, View, Platform, Vibration } from 'react-native';
+import { Text, View, Vibration } from 'react-native';
 import PnLTag from '../../../components/PnLTag';
 import SliderControl from '../../../components/SliderControl';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -13,7 +13,6 @@ import MarginCard from './MarginCard';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
 import { useLiveTicker } from '../../../hook/useLiveTicker';
-import { removeTrailingZeros } from '../../../utils/price';
 import { SheetAPI } from '../../../store/sheetStore';
 import {
   useHarvestProfits,
@@ -78,11 +77,6 @@ export const triggerCryptoHaptic = (
 
   Vibration.cancel();
   Vibration.vibrate(selectedPattern);
-};
-const formatPrice = (priceString: string | undefined, isFallback: boolean) => {
-  if (isFallback || !priceString || priceString.trim() === '') return '-';
-  const cleaned = removeTrailingZeros(priceString);
-  return `$${cleaned}`;
 };
 
 const ActionPanel = () => {
@@ -202,10 +196,9 @@ const ActionPanel = () => {
 
   const liveTicker = useLiveTicker(selectedCoin);
   const livePrice = liveTicker.price;
-  const priceDisplay = useMemo(
-    () => formatPrice(liveTicker.priceString, liveTicker.isFallback),
-    [liveTicker.priceString, liveTicker.isFallback],
-  );
+  const priceDisplay = liveTicker.isFallback
+    ? '-'
+    : `$${liveTicker.formattedPrice}`;
 
   useEffect(() => {
     if (orderType === 'MARKET' && price) {
@@ -292,7 +285,7 @@ const ActionPanel = () => {
       <View style={styles.cardsRow}>
         <OrderCard
           livePrice={livePrice}
-          livePriceString={liveTicker.priceString}
+          livePriceString={liveTicker.formattedPrice}
           livePriceDisplay={priceDisplay}
           isFallback={liveTicker.isFallback}
         />

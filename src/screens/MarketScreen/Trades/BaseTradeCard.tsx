@@ -94,18 +94,26 @@ const Header = ({
 
   return (
     <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
-      <Text style={[styles.symbol, { color: theme.colors.onBackground }]}>
-        {symbolText}
-      </Text>
-      <Text
-        style={[
-          styles.side,
-          { color: isLong ? theme.colors.primary : theme.colors.error },
-        ]}
-      >
-        {side}
-      </Text>
-      {rightComponent}
+      <View style={styles.headerLeft}>
+        <Text
+          style={[styles.symbol, { color: theme.colors.onBackground }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          {symbolText}
+        </Text>
+      </View>
+      <View style={styles.headerCenter}>
+        <Text
+          style={[
+            styles.side,
+            { color: isLong ? theme.colors.primary : theme.colors.error },
+          ]}
+        >
+          {side}
+        </Text>
+      </View>
+      <View style={styles.headerRight}>{rightComponent}</View>
     </View>
   );
 };
@@ -122,9 +130,14 @@ export const Footer = ({
   onPressClose: () => void;
 }) => {
   const isSpot = leverage === 1;
+  const { theme } = useTheme();
   return (
     <View style={styles.footerRow}>
-      <Text style={styles.leverage}>{isSpot ? 'SPOT' : `${leverage}X`}</Text>
+      <View style={styles.leverageContainer}>
+        <Text style={[styles.leverage, { color: theme.colors.onBackground }]}>
+          {isSpot ? 'SPOT' : `${leverage}X`}
+        </Text>
+      </View>
       <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
         <Text style={styles.actionText}>TP / SL</Text>
       </Pressable>
@@ -150,6 +163,18 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: moderateScale(2),
     borderTopRightRadius: moderateScale(2),
   },
+  headerLeft: {
+    width: '33.33%',
+    alignItems: 'flex-start',
+  },
+  headerCenter: {
+    width: '33.33%',
+    alignItems: 'center',
+  },
+  headerRight: {
+    width: '33.33%',
+    alignItems: 'flex-end',
+  },
   symbol: {
     fontSize: moderateScale(14),
     fontFamily: 'DMSans-Bold',
@@ -165,16 +190,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  leverageContainer: {
+    width: '33.33%',
+    alignItems: 'flex-start',
+  },
   leverage: {
     fontSize: moderateScale(14),
     fontFamily: 'DMSans-Bold',
+    textAlign: 'left',
   },
   actionCenter: {
-    flex: 1,
+    width: '33.33%',
     alignItems: 'center',
   },
   actionRight: {
-    flex: 1,
+    width: '33.33%',
     alignItems: 'flex-end',
   },
   actionText: {

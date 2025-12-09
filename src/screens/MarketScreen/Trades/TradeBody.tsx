@@ -51,12 +51,13 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <View style={styles.row}>
-        <InfoRow label="Size" value={formatSmartPrice(size)} />
-        <Text style={styles.leverage}>
+      <InfoRow
+        label={'Size ' + leverage + 'X'}
+        value={formatSmartPrice(size)}
+      />
+      {/* <Text style={styles.leverage}>
           {leverage === 1 ? 'HOLD' : `${leverage}X`}
-        </Text>
-      </View>
+        </Text> */}
       <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
     </View>
   );

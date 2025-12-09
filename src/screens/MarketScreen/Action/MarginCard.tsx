@@ -1,21 +1,18 @@
 import { StyleSheet, View } from 'react-native';
 import { horizontalScale } from '../../../utils/metrics';
-import OrderInput from './OrderInput';
 import React, { useCallback, useEffect, useMemo } from 'react';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import SliderControl from '../../../components/SliderControl';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
-import { formatNumberShort } from '../../../utils/price';
+import MarginInput from './MarginInput';
 
 const MIN_MARGIN = 1;
 const MIN_PERCENT = 1;
 const MAX_PERCENT = 100;
 const ALLOWED_PERCENTS: number[] = [1, 25, 50, 75, 100];
 
-// Büyük bakiyeleri güvenli şekilde BigInt'e çevir (ondalıkları floor'lar)
 const parseAmountToBigInt = (value?: string | null): bigint => {
   if (!value) return 0n;
-  // Virgül ve boşlukları temizle
   const normalized = value.replace(/,/g, '').trim();
   const num = Number.parseFloat(normalized);
   if (!Number.isFinite(num) || num <= 0) return 0n;
@@ -25,7 +22,6 @@ const parseAmountToBigInt = (value?: string | null): bigint => {
 const safeMarginFromText = (text: string): string => {
   const cleaned = text.replace(/[^0-9]/g, '');
   if (!cleaned) return MIN_MARGIN.toString();
-  // Leading zero temizliği
   const trimmed = cleaned.replace(/^0+(?=\d)/, '');
   return trimmed || MIN_MARGIN.toString();
 };
@@ -48,7 +44,6 @@ const MarginCard = () => {
       const marginBig = parseAmountToBigInt(safeText);
 
       if (walletBalanceBig <= 0n) {
-        // Cüzdan boşsa en az MIN_MARGIN kullan
         return MIN_MARGIN.toString();
       }
 
@@ -110,7 +105,6 @@ const MarginCard = () => {
     [getNearestAllowedPercent, percentToMargin, setMarginUsd],
   );
 
-  // Slider'ı yüzde (1-100) bazlı çalıştırıyoruz, gerçek margin BigInt ile hesaplanıyor
   const sliderValue = useMemo(() => {
     if (walletBalanceBig <= 0n) {
       return MIN_PERCENT;
@@ -137,7 +131,6 @@ const MarginCard = () => {
     );
   }, [marginUsd, walletBalanceBig, getNearestAllowedPercent]);
 
-  // Eğer manuel girilen margin cüzdan bakiyesini aşarsa BigInt ile tekrar sınırla
   useEffect(() => {
     if (walletBalanceBig <= 0n) return;
 
@@ -151,15 +144,10 @@ const MarginCard = () => {
 
   return (
     <View>
-      <OrderInput
+      <MarginInput
         value={marginUsd}
         onChange={handleInputChange}
-        enabled={true}
-        left={false}
         currency="USD"
-        variant="integer"
-        maxIntegerDigits={12}
-        formatValue={value => (value ? formatNumberShort(value) : '')}
       />
       <View style={styles.sliderWrapper}>
         <SliderControl

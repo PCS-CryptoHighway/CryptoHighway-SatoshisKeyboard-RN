@@ -7,9 +7,14 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import StarIcon from '../../../assets/icons/star.svg';
 import StarIconFill from '../../../assets/icons/star-fill.svg';
 import SearchIcon from '../../../assets/icons/search.svg';
-import { horizontalScale, moderateScale } from '../../../utils/metrics';
+import { moderateScale } from '../../../utils/metrics';
 import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
-import { removeTrailingZeros } from '../../../utils/price';
+
+// Yardımcı fonksiyon: Symbol'ü her yerde aynı şekilde normalize edelim
+const getSymbolKey = (symbol: string) => {
+  const clean = symbol.trim().toUpperCase();
+  return clean.endsWith('USDT') ? clean : `${clean}USDT`;
+};
 
 const CoinList = () => {
   const { theme } = useTheme();
@@ -19,8 +24,10 @@ const CoinList = () => {
 
   const { toggleFavorite, togglingCoin } = useFavorite();
 
-  // Tüm coin'lerin symbol'lerini al ve batch olarak fiyatları çek
+  // 1. Sembol listesini oluştur
   const coinSymbols = useMemo(() => coins.map(coin => coin.symbol), [coins]);
+
+  // 2. Batch hook ile hepsini dinle
   const livePrices = useLiveTickerBatch(coinSymbols);
 
   const selectedCoinEntry = useMemo(
@@ -30,9 +37,7 @@ const CoinList = () => {
   const isSelectedFavorite = selectedCoinEntry?.isFavorite ?? false;
 
   const handleToggleFavorite = useCallback(() => {
-    if (!selectedCoin) {
-      return;
-    }
+    if (!selectedCoin) return;
     toggleFavorite(selectedCoin);
   }, [selectedCoin, toggleFavorite]);
 
@@ -43,16 +48,16 @@ const CoinList = () => {
     [setSelectedCoin],
   );
 
+  const handleSearchPress = useCallback(() => {
+    console.log('Search icon pressed');
+  }, []);
+
   const renderItem: ListRenderItem<CoinListEntry> = useCallback(
     ({ item }) => {
-      // Symbol'ü normalize et (USDT ekle)
-      const normalizedSymbol = item.symbol
-        ? item.symbol.trim().toUpperCase().endsWith('USDT')
-          ? item.symbol.trim().toUpperCase()
-          : `${item.symbol.trim().toUpperCase()}USDT`
-        : item.symbol;
-      const ticker = livePrices[normalizedSymbol];
-      
+      // Temizlenmiş ve USDT eklenmiş key ile veriyi çekiyoruz
+      const tickerKey = getSymbolKey(item.symbol);
+      const ticker = livePrices[tickerKey];
+
       return (
         <CoinItem
           coin={item}
@@ -64,10 +69,6 @@ const CoinList = () => {
     },
     [handleSelect, selectedCoin, livePrices],
   );
-
-  const handleSearchPress = useCallback(() => {
-    console.log('Search icon pressed');
-  }, []);
 
   return (
     <View style={styles.coinListContainer}>
@@ -112,61 +113,55 @@ const CoinList = () => {
 
 export default CoinList;
 
+// --- COIN ITEM ---
+
 type CoinItemProps = {
   coin: CoinListEntry;
   isSelected: boolean;
   onPress: () => void;
+  // LivePrice tipi hook'tan gelenle uyumlu olmalı
   livePrice?: {
     price: number;
-    priceString: string;
+    formattedPrice: string; // <-- Önceden formatlanmış veri buradan geliyor
     changePercent: number;
     isFallback: boolean;
   };
 };
 
-const CoinItem = memo(({ coin, isSelected, onPress, livePrice }: CoinItemProps) => {
-  const { theme } = useTheme();
-  const backgroundColor = isSelected
-    ? theme.colors.surface
-    : theme.colors.background;
-  const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
-  
-  // Fiyat formatla - Binance'den gelen orijinal string formatını kullan
-  const priceDisplay = useMemo(() => {
-    if (
-      !livePrice ||
-      livePrice.isFallback ||
-      !livePrice.priceString ||
-      livePrice.priceString.trim() === ''
-    ) {
-      return '-';
-    }
-    // Binance'den gelen orijinal string formatını kullan, gereksiz sıfırları temizle
-    const cleaned = removeTrailingZeros(livePrice.priceString);
-    return `$${cleaned}`;
-  }, [livePrice]);
+const CoinItem = memo(
+  ({ coin, isSelected, onPress, livePrice }: CoinItemProps) => {
+    const { theme } = useTheme();
 
-  return (
-    <Pressable
-      style={[
-        styles.coinItem,
-        {
-          backgroundColor,
-        },
-      ]}
-      onPress={onPress}
-    >
-      <View style={styles.coinItemHeader}>
-        <Text style={[styles.coinSymbol, { fontFamily }]}>{coin.symbol}</Text>
-      </View>
-      <View
-        style={{
-          borderBottomWidth: isSelected ? 1 : 0,
-          borderBottomColor: theme.colors.secondary,
-          width: '100%',
-        }}
-      ></View>
-      <Text style={styles.coinPricePlaceholder}>{priceDisplay}</Text>
-    </Pressable>
-  );
-});
+    const backgroundColor = isSelected
+      ? theme.colors.surface
+      : theme.colors.background;
+    const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
+
+    // Sadece görüntüleme formatı (Sadece $ ekliyoruz)
+    const priceDisplay = useMemo(() => {
+      if (!livePrice || livePrice.isFallback || !livePrice.formattedPrice) {
+        return '-';
+      }
+      return `$${livePrice.formattedPrice}`;
+    }, [livePrice]);
+
+    return (
+      <Pressable
+        style={[styles.coinItem, { backgroundColor }]}
+        onPress={onPress}
+      >
+        <View style={styles.coinItemHeader}>
+          <Text style={[styles.coinSymbol, { fontFamily }]}>{coin.symbol}</Text>
+        </View>
+        <View
+          style={{
+            borderBottomWidth: isSelected ? 1 : 0,
+            borderBottomColor: theme.colors.secondary,
+            width: '100%',
+          }}
+        />
+        <Text style={styles.coinPricePlaceholder}>{priceDisplay}</Text>
+      </Pressable>
+    );
+  },
+);

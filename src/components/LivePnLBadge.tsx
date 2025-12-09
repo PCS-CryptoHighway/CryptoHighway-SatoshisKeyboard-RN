@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useLivePnL } from '../hook/market/useLivePnl';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { moderateScale } from '../utils/metrics';
+import { formatNumberShort } from '../utils/price';
 
 type LivePnLBadgeProps = {
   positionId: string;
@@ -24,7 +25,9 @@ export const LivePnLBadge = memo(
 
     return (
       <View style={styles.container}>
-        <Text style={[styles.pnlText, { color }]}>{formattedPnl}</Text>
+        <Text style={[styles.pnlText, { color }]}>
+          {formatNumberShort(formattedPnl)}
+        </Text>
 
         <View
           style={[
