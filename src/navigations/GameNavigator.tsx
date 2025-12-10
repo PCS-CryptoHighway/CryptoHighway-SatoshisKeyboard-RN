@@ -1,26 +1,14 @@
-import {
-  createNativeStackNavigator,
-  NativeStackHeaderProps,
-} from '@react-navigation/native-stack';
-import TabBarHeader from './components/TabBarHeader';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { GameStackParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
-import PVPArenaScreen from '../screens/PVPArenaScreen';
-import MineRiftScreen from '../screens/MineRiftScreen';
-import MergeFallScreen from '../screens/MergeFallScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
-
-const renderHeader = (props: NativeStackHeaderProps) => (
-  <TabBarHeader {...(props as any)} />
-);
 
 const GameNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: true,
-        header: renderHeader,
+        headerShown: false,
       }}
     >
       <Stack.Screen name="Market" component={MarketScreen} />

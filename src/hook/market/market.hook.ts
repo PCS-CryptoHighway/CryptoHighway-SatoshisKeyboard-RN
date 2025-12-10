@@ -196,6 +196,7 @@ export const useOpenOrder = () => {
 
 export const useClosePosition = () => {
   const queryClient = useQueryClient();
+  const queryKey = ['market-feed', 'positions'];
   const closePositionLogger = useMemo(
     () => createUILogger('Market:ClosePosition'),
     [],
@@ -205,7 +206,20 @@ export const useClosePosition = () => {
       closePositionLogger.info('Closing position requested', { id });
       return closePosition(id);
     },
-    onSuccess: (_data, id) => {
+    onMutate: async id => {
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, (oldData: any) => {
+        if (!oldData) return oldData;
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page: any) => ({
+            ...page,
+            data: page.data.filter((item: IPosition) => item.id !== id),
+          })),
+        };
+      });
+    },
+    onSettled: (_data, id) => {
       closePositionLogger.info('Position closed', { id });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
@@ -219,6 +233,7 @@ export const useClosePosition = () => {
 
 export const useCloseOrder = () => {
   const queryClient = useQueryClient();
+  const queryKey = ['market-feed', 'orders'];
   const closeOrderLogger = useMemo(
     () => createUILogger('Market:CloseOrder'),
     [],
@@ -228,9 +243,22 @@ export const useCloseOrder = () => {
       closeOrderLogger.info('Closing order requested', { id });
       return closeOrder(id);
     },
-    onSuccess: (_data, id) => {
+    onMutate: async id => {
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, (oldData: any) => {
+        if (!oldData) return oldData;
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page: any) => ({
+            ...page,
+            data: page.data.filter((item: IOrder) => item.id !== id),
+          })),
+        };
+      });
+    },
+    onSettled: (_data, id) => {
       closeOrderLogger.info('Order closed', { id });
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+      queryClient.invalidateQueries({ queryKey });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
     onError: (error, id) => {
@@ -241,6 +269,7 @@ export const useCloseOrder = () => {
 
 export const useCloseAllPositions = () => {
   const queryClient = useQueryClient();
+  const queryKey = ['market-feed', 'positions'];
   const closeAllLogger = useMemo(
     () => createUILogger('Market:CloseAllPositions'),
     [],
@@ -252,7 +281,33 @@ export const useCloseAllPositions = () => {
       });
       return closeAllPositions(side);
     },
-    onSuccess: (_data, side) => {
+    onMutate: async side => {
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, (oldData: any) => {
+        if (!oldData) return oldData;
+
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page: any) => {
+            let newData = [];
+
+            if (!side) {
+              newData = [];
+            } else {
+              newData = page.data.filter(
+                (item: IPosition) => item.side !== side,
+              );
+            }
+
+            return {
+              ...page,
+              data: newData,
+            };
+          }),
+        };
+      });
+    },
+    onSettled: (_data, side) => {
       closeAllLogger.info('All positions closed', { side: side ?? null });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
       queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });

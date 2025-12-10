@@ -18,18 +18,12 @@ export const useCurrentSignal = () => {
     queryKey: [...CURRENT_SIGNAL_QUERY_KEY, userId],
     queryFn: () => getCurrentSignal(),
     enabled: !!userId,
-    // Prevent back-to-back refetches when navigating fast between tabs
-    staleTime: 20_000,
-    retry: 1,
-    refetchOnReconnect: true,
-    refetchOnMount: false,
   });
 };
 
 export const useApplySignal = () => {
   const queryClient = useQueryClient();
-  const userId = useAuthStore(state => state.user?.uid);
-  const queryKey = [...SIGNAL_POSITIONS_QUERY_KEY, userId];
+  const queryKey = SIGNAL_POSITIONS_QUERY_KEY;
 
   return useMutation<ICurrentSignal, AppError, void>({
     mutationFn: () => applySignal(),
@@ -53,6 +47,7 @@ export const useApplySignal = () => {
 
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
   });
@@ -64,9 +59,5 @@ export const useSignalPositions = () => {
     queryKey: [...SIGNAL_POSITIONS_QUERY_KEY, userId],
     queryFn: () => getSignalPositions(),
     enabled: !!userId,
-    staleTime: 10_000,
-    retry: 1,
-    refetchOnReconnect: true,
-    refetchOnMount: false,
   });
 };

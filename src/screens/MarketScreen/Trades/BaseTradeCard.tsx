@@ -142,7 +142,17 @@ export const Footer = ({
         <Text style={styles.actionText}>TP / SL</Text>
       </Pressable>
       <Pressable style={styles.actionRight} onPress={onPressClose}>
-        <Text style={styles.actionText}>
+        <Text
+          style={[
+            styles.actionText,
+            {
+              backgroundColor: theme.colors.surface,
+              paddingVertical: moderateScale(4),
+              paddingHorizontal: moderateScale(8),
+              borderRadius: moderateScale(4),
+            },
+          ]}
+        >
           {isOrder ? 'Cancel Order' : 'Close Position'}
         </Text>
       </Pressable>
@@ -184,7 +194,7 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Bold',
   },
   footerRow: {
-    paddingVertical: verticalScale(6),
+    paddingVertical: verticalScale(12),
     paddingHorizontal: verticalScale(10),
     flexDirection: 'row',
     justifyContent: 'space-between',

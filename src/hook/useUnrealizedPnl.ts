@@ -1,89 +1,74 @@
-import { useEffect, useState } from 'react';
-import { useWebSocket } from '../providers/WebSocketProvider/WebSocketProvider';
-import { useAuthStore } from '../store/authStore';
-import {
-  EquityUpdatePayload,
-  WSMessageOut,
-} from '../providers/WebSocketProvider/types';
+import { useEffect, useState, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import {
+  subscribeEquity,
+  EquityData,
+  DEFAULT_EQUITY,
+} from '../services/market/pnl.registry';
 
-type UpnlState = {
-  balanceUsd?: string;
-  projectedUsd?: string;
-  unrealizedPnlUsd?: string;
-};
-
-export const useUnrealizedPnl = (isEnabled: boolean = true) => {
-  const { sendMessage, isConnected, subscribeMessages } = useWebSocket();
-  const uid = useAuthStore(state => state.user?.uid);
+export const useUnrealizedPnl = () => {
+  const [registryData, setRegistryData] = useState<EquityData>(DEFAULT_EQUITY);
   const queryClient = useQueryClient();
-  const [state, setState] = useState<UpnlState>({});
   const [hasPositions, setHasPositions] = useState(false);
 
-  // positions feed boş mu kontrol et
+  // 1. Registry Dinleyicisi (WebSocket verisi)
   useEffect(() => {
-    const computeHasPositions = () => {
+    const unsubscribe = subscribeEquity(data => {
+      setRegistryData(data);
+    });
+    return unsubscribe;
+  }, []);
+
+  // 2. Pozisyon Kontrolü (DÜZELTİLDİ)
+  useEffect(() => {
+    const checkPositions = () => {
       const data = queryClient.getQueryData<any>(['market-feed', 'positions']);
-      const pages = data?.pages as Array<{ data?: any[] }> | undefined;
-      const has =
-        Array.isArray(pages) &&
-        pages.some(p => Array.isArray(p.data) && p.data.length > 0);
-      setHasPositions(Boolean(has));
+
+      const hasActivePositions = data?.pages?.some(
+        (page: any) => page.data?.length > 0,
+      );
+
+      // Gereksiz render'ı önlemek için state kontrolü
+      setHasPositions(prev => {
+        const newVal = !!hasActivePositions;
+        return prev === newVal ? prev : newVal;
+      });
     };
 
-    computeHasPositions();
-    const unsubscribe = queryClient.getQueryCache().subscribe(() => {
-      computeHasPositions();
+    // İlk açılışta kontrol et
+    checkPositions();
+
+    // Cache dinleyicisi
+    const unsubscribe = queryClient.getQueryCache().subscribe(event => {
+      // Sadece bizim ilgilendiğimiz query güncellendiyse işlem yap (Performans)
+      const queryKey = event?.query.queryKey;
+      if (
+        Array.isArray(queryKey) &&
+        queryKey[0] === 'market-feed' &&
+        queryKey[1] === 'positions'
+      ) {
+        // KRİTİK DÜZELTME: setTimeout ile güncellemeyi bir sonraki tick'e atıyoruz.
+        // Bu sayede "Render sırasında güncelleme" hatasından kurtuluyoruz.
+        setTimeout(() => {
+          checkPositions();
+        }, 0);
+      }
     });
+
     return unsubscribe;
   }, [queryClient]);
 
-  useEffect(() => {
-    if (!isEnabled || !isConnected || !uid || !hasPositions) return;
-
-    const subscribeMsg: WSMessageOut = {
-      type: 'subscribe',
-      payload: {
-        topics: ['pnl'],
-        positionIds: [],
-      },
-    };
-    sendMessage(subscribeMsg);
-
-    return () => {
-      const unsubscribeMsg: WSMessageOut = {
-        type: 'unsubscribe',
-        payload: {
-          topics: ['pnl'],
-          positionIds: [],
-        },
+  // 3. Veriyi birleştir
+  const finalData = useMemo(() => {
+    if (!hasPositions) {
+      return {
+        ...registryData,
+        unrealizedPnlUsd: '0',
+        projectedUsd: '-',
       };
-      sendMessage(unsubscribeMsg);
-      // Temizleme: pozisyonlar kapandıysa eski upnl state'ini sıfırla
-      setState({});
-    };
-  }, [isEnabled, isConnected, sendMessage, uid, hasPositions]);
-
-  // Listen for equityUpdate messages and update wallet cache
-  useEffect(() => {
-    if (!isEnabled || !uid || !hasPositions) {
-      // pozisyon yokken state'i boşalt
-      setState({});
-      return;
     }
+    return registryData;
+  }, [hasPositions, registryData]);
 
-    return subscribeMessages(message => {
-      if (message.type !== 'equityUpdate') return;
-      const payload = message.payload as EquityUpdatePayload;
-      if (!payload?.userId || payload.userId !== uid) return;
-
-      setState({
-        balanceUsd: payload.balanceUsd,
-        projectedUsd: payload.projectedUsd,
-        unrealizedPnlUsd: payload.unrealizedPnlUsd,
-      });
-    });
-  }, [isEnabled, subscribeMessages, uid, hasPositions]);
-
-  return state;
+  return { ...finalData, hasPositions };
 };

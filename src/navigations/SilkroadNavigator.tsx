@@ -94,14 +94,14 @@ const SilkroadNavigator = () => {
             <CenterTabButton {...btnProps} routeName="Silkroad" />
           ),
         }}
-        listeners={({ navigation, route }) => ({
-          tabPress: e => {
-            // Eğer zaten bu tab'daysa sayfayı yenile
-            if (navigation.isFocused()) {
-              triggerFullRefresh('Silkroad');
-            }
-          },
-        })}
+        // listeners={({ navigation, route }) => ({
+        //   tabPress: e => {
+        //     // Eğer zaten bu tab'daysa sayfayı yenile
+        //     if (navigation.isFocused()) {
+        //       triggerFullRefresh('Silkroad');
+        //     }
+        //   },
+        // })}
       />
       <Tab.Screen
         name="Game"

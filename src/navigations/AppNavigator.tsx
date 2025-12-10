@@ -9,6 +9,7 @@ import { WebSocketProvider } from '../providers/WebSocketProvider/WebSocketProvi
 import { useSocketToken } from '../hook/useSocketToken';
 import { useEffect, useMemo, useRef } from 'react';
 import { createUILogger } from '../utils/logger';
+import { PnLFeedHandler } from '../components/PnLFeedHandler';
 
 export default function AppNavigator() {
   const { token } = useSocketToken();
@@ -23,6 +24,7 @@ export default function AppNavigator() {
   return (
     <AppProvider>
       <WebSocketProvider token={token}>
+        <PnLFeedHandler />
         <NavigationContainer
           ref={navigationRef}
           onReady={() => {

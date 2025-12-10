@@ -57,7 +57,8 @@ const SignalScreen = () => {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await Promise.all([refetchSignal(), refetchPositions()]);
+      await refetchPositions();
+      await refetchSignal();
     } catch (error) {
       console.error('Refresh sırasında hata oluştu:', error);
     } finally {

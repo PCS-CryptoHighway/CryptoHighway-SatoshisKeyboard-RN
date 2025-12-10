@@ -35,3 +35,39 @@ export const subscribePnl = (positionId: string, listener: Listener) => {
     }
   };
 };
+
+export type EquityData = {
+  balanceUsd: string;
+  projectedUsd: string;
+  unrealizedPnlUsd: string;
+};
+
+export const DEFAULT_EQUITY: EquityData = {
+  balanceUsd: '0',
+  projectedUsd: '0',
+  unrealizedPnlUsd: '0',
+};
+
+type EquityListener = (data: EquityData) => void;
+const equityListeners = new Set<EquityListener>();
+
+let lastEquityData: EquityData | null = null;
+
+export const emitEquityUpdate = (data: EquityData) => {
+  lastEquityData = data;
+  equityListeners.forEach(listener => listener(data));
+};
+
+export const resetEquity = () => {
+  lastEquityData = DEFAULT_EQUITY;
+  equityListeners.forEach(listener => listener(DEFAULT_EQUITY));
+};
+
+export const subscribeEquity = (listener: EquityListener) => {
+  equityListeners.add(listener);
+  listener(lastEquityData || DEFAULT_EQUITY);
+
+  return () => {
+    equityListeners.delete(listener);
+  };
+};

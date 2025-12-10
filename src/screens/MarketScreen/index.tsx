@@ -14,8 +14,6 @@ import CoinList from './LineChart/CoinList';
 import Chart from './LineChart/Chart';
 import { useScreenRefresh } from '../../store/refreshStore';
 
-import { PnLFeedHandler } from '../../components/PnLFeedHandler';
-
 const MarketScreen = () => {
   const { theme } = useTheme();
   const listRef = useRef<TradeListHandle>(null);
@@ -65,8 +63,6 @@ const MarketScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      {tradeFilter === 'positions' && <PnLFeedHandler />}
-
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <View style={[styles.screen]}>
         <View style={styles.listContainer}>

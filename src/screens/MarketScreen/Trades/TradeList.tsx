@@ -381,6 +381,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         onEndReachedThreshold={0.5}
         refreshing={isRefreshing}
         onRefresh={handleRefresh}
+        showsVerticalScrollIndicator={false}
       />
     );
   },

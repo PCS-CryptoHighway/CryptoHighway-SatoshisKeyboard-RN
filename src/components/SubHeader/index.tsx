@@ -1,126 +1,100 @@
+import React, { useCallback, useMemo } from 'react';
 import {
-  StyleProp,
   StyleSheet,
   TouchableOpacity,
   View,
+  StyleProp,
   ViewStyle,
 } from 'react-native';
-import { horizontalScale, verticalScale } from '../../utils/metrics';
-import React, { useCallback, useMemo } from 'react';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+
 import LeftCard from './LeftCard';
+import CurrencyCard from './CurrencyCard';
 import Signal from '../../assets/icons/signal.svg';
 import Ellipse from '../../assets/icons/ellipse.svg';
+
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import CurrencyCard from './CurrencyCard';
 import { useWallet } from '../../hook/profile/profile.hook';
-import { formatNumberShort } from '../../utils/price';
 import { usePresence } from '../../hook/usePresence';
-import { SilkroadTabParamList } from '../../navigations/types';
-import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
+import { SilkroadTabParamList } from '../../navigations/types';
+import { formatNumberShort } from '../../utils/price';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
-  /**
-   * Currency kartına tıklanınca çalışacak fonksiyon.
-   * - undefined: Hiçbir şey yapmaz (disabled)
-   * - Fonksiyon: Verilen fonksiyonu çalıştırır
-   * - Belirtilmezse: Default olarak Wallet sayfasına gider
-   */
   onCurrencyPress?: (() => void) | null;
 };
 
 const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   const { theme } = useTheme();
-
-  const onlineCount = usePresence();
-  const { data: signal } = useCurrentSignal();
-  const upnlState = useUnrealizedPnl(true);
-
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
-  const { data: wallet, isLoading } = useWallet();
+  // --- HOOKS ---
+  const onlineCount = usePresence();
+  const { data: signal } = useCurrentSignal();
+  const { data: wallet, isLoading: isWalletLoading } = useWallet();
+  const { projectedUsd, unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
 
-  // Loading durumunda kısa placeholder; error'da da '-' gösterelim
+  // --- FORMATTERS & HELPERS ---
   const formatBalance = (value?: string | null) => {
     if (!value) return '-';
     return formatNumberShort(value);
   };
 
-  const usdText = isLoading ? '...' : formatBalance(wallet?.usdBalance);
-  const goldText = isLoading ? '...' : formatBalance(wallet?.goldBalance);
-  // WS'ten gelen upnl değeri geçerli mi?
-  const upnlNumber = useMemo(() => {
-    if (
-      upnlState.unrealizedPnlUsd === undefined ||
-      upnlState.unrealizedPnlUsd === null
-    ) {
-      return null;
-    }
-    const n = Number(upnlState.unrealizedPnlUsd);
-    return Number.isNaN(n) ? null : n;
-  }, [upnlState.unrealizedPnlUsd]);
+  // --- DATA PREPARATION ---
 
-  const hasUpnl = upnlNumber !== null;
+  // 1. Wallet Data
+  const usdText = isWalletLoading ? '...' : formatBalance(wallet?.usdBalance);
+  const goldText = isWalletLoading ? '...' : formatBalance(wallet?.goldBalance);
 
+  // 2. uPNL & Projected Data
   const projectedText =
-    isLoading || !hasUpnl
-      ? '-'
-      : upnlState.projectedUsd
-      ? formatBalance(upnlState.projectedUsd)
-      : '-';
+    hasPositions && projectedUsd ? formatBalance(projectedUsd) : '-';
 
-  const upnlIsNegative =
-    upnlState.unrealizedPnlUsd !== undefined &&
-    upnlState.unrealizedPnlUsd !== null &&
-    !Number.isNaN(Number(upnlState.unrealizedPnlUsd)) &&
-    Number(upnlState.unrealizedPnlUsd) < 0;
+  // 3. uPNL Color Logic
+  const upnlColor = useMemo(() => {
+    const val = Number(unrealizedPnlUsd);
 
-  // LTPI (Long Term Probability Index) değerini formatla (+ veya - prefix ile)
-  const ltpiDisplay = useMemo(() => {
-    if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
-      return '-';
+    // Geçersiz veya 0 ise standart renk
+    if (!hasPositions || isNaN(val) || val === 0) {
+      return theme.colors.onBackground;
     }
-    const value = signal.ltpiValue;
-    const prefix = value >= 0 ? '+' : '';
-    // Backend zaten normalize edilmiş bir skor dönüyor; ekstra çarpma yapmadan göster
-    const displayValue = value.toFixed(2);
-    return `${prefix}${displayValue}`;
-  }, [signal?.ltpiValue]);
+    // Pozitif -> Primary (Yeşil), Negatif -> Error (Kırmızı)
+    return val > 0 ? theme.colors.primary : theme.colors.error;
+  }, [unrealizedPnlUsd, hasPositions, theme.colors]);
 
-  // LTPI değerine göre renk
-  const ltpiColor = useMemo(() => {
-    if (signal?.ltpiValue === undefined || signal?.ltpiValue === null) {
-      return theme.colors.text.muted2;
+  // 4. Signal (LTPI) Data
+  const { ltpiDisplay, ltpiColor } = useMemo(() => {
+    const val = signal?.ltpiValue;
+    if (val === undefined || val === null) {
+      return { ltpiDisplay: '-', ltpiColor: theme.colors.text.muted2 };
     }
-    return signal.ltpiValue >= 0 ? theme.colors.primary : theme.colors.error;
+
+    const prefix = val >= 0 ? '+' : '';
+    return {
+      ltpiDisplay: `${prefix}${val.toFixed(2)}`,
+      ltpiColor: val >= 0 ? theme.colors.primary : theme.colors.error,
+    };
   }, [signal?.ltpiValue, theme.colors]);
 
+  // --- HANDLERS ---
   const handleCurrencyPress = useCallback(() => {
-    // null verilmişse hiçbir şey yapma (disabled)
-    if (onCurrencyPress === null) return;
-    // Fonksiyon verilmişse onu çalıştır
+    if (onCurrencyPress === null) return; // Disabled
     if (onCurrencyPress) {
       onCurrencyPress();
-      return;
+    } else {
+      navigation.navigate('Profile', { screen: 'Wallet' });
     }
-    // Default: Wallet'a git
-    navigation.navigate('Profile', { screen: 'Wallet' });
   }, [onCurrencyPress, navigation]);
 
-  // Currency kartı disabled mı?
   const isCurrencyDisabled = onCurrencyPress === null;
 
   return (
     <View style={[styles.container, style]}>
-      <View
-        style={{
-          flexDirection: 'row',
-          paddingVertical: verticalScale(3),
-          gap: horizontalScale(8),
-        }}
-      >
+      {/* SOL KISIM: Signal & Online Count */}
+      <View style={styles.leftGroup}>
         <LeftCard
           icon={
             <Signal
@@ -145,31 +119,31 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
           onPress={() => navigation.navigate('Leaderboard')}
         />
       </View>
+
+      {/* SAĞ KISIM: Currency Cards */}
       <TouchableOpacity
-        style={{ flexDirection: 'row' }}
+        style={styles.currencyGroup}
         onPress={handleCurrencyPress}
         activeOpacity={isCurrencyDisabled ? 1 : 0.7}
         disabled={isCurrencyDisabled}
       >
         <CurrencyCard
-          style={{
-            ...styles.border,
-            borderRightColor: theme.colors.text.muted2,
-          }}
+          style={[
+            styles.border,
+            { borderRightColor: theme.colors.text.muted2 },
+          ]}
           currency="GOLD"
           number={goldText}
           numberColor={theme.colors.secondary}
         />
         <CurrencyCard
-          style={{
-            ...styles.border,
-            borderRightColor: theme.colors.text.muted2,
-          }}
+          style={[
+            styles.border,
+            { borderRightColor: theme.colors.text.muted2 },
+          ]}
           currency="uPNL"
           number={projectedText}
-          numberColor={
-            upnlIsNegative ? theme.colors.error : theme.colors.primary
-          }
+          numberColor={upnlColor} // Hesaplanan renk
         />
         <CurrencyCard currency="USD" number={usdText} />
       </TouchableOpacity>
@@ -185,6 +159,14 @@ const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'space-between',
     height: verticalScale(30),
+  },
+  leftGroup: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(3),
+    gap: horizontalScale(8),
+  },
+  currencyGroup: {
+    flexDirection: 'row',
   },
   border: {
     borderRightWidth: 1,
