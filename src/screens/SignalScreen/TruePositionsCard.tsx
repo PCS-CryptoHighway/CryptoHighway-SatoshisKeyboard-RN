@@ -21,7 +21,7 @@ type TruePositionsCardProps = {
 
 const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   const { theme } = useTheme();
-  const applySignalMutation = useApplySignal();
+  const { mutate: applySignal } = useApplySignal();
 
   const { variableAssets, usdtAsset } = useMemo(() => {
     if (!signal?.assets?.length) {
@@ -49,7 +49,8 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
         primary: {
           label: 'Apply',
           onPress: async () => {
-            await applySignalMutation.mutateAsync();
+            applySignal();
+            SheetAPI.close('dialog');
           },
         },
         secondary: {
@@ -62,7 +63,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
         snapPoints: ['30%'],
       },
     );
-  }, [applySignalMutation]);
+  }, [applySignal]);
 
   return (
     <View style={styles.wrapper}>

@@ -89,7 +89,7 @@ export type PurchasePayload = {
 };
 
 const purhaseClient = new ApiClient({
-  baseURL: API_URL + '/purchases',
+  baseURL: API_URL,
   getToken: async () => {
     const user = useAuthStore.getState().user;
     if (user) return await getIdToken(user);

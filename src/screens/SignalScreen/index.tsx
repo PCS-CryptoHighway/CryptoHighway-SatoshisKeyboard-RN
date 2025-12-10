@@ -30,6 +30,7 @@ import TabHeader from '../../components/TabHeader';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
+import { LivePnLBadge } from '../../components/LivePnLBadge';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -81,6 +82,13 @@ const SignalScreen = () => {
           leverage={item.leverage}
           side={item.side}
           onPress={handleCardPress}
+          headerRightComponent={
+            <LivePnLBadge
+              positionId={item.id}
+              initialPnl={item.pnlUsd}
+              marginUsd={item.marginUsd}
+            />
+          }
           bodyComponent={
             <PositionBody
               size={item.sizeUsd}
@@ -148,6 +156,7 @@ const SignalScreen = () => {
               </>
             )
           }
+          ListEmptyComponent={renderEmpty}
           renderItem={renderItem}
           ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
           ListFooterComponent={() =>

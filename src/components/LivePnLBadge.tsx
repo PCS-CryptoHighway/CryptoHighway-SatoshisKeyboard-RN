@@ -21,7 +21,8 @@ export const LivePnLBadge = memo(
       marginUsd,
     );
 
-    const color = isProfit ? theme.colors.primary : theme.colors.error;
+    const color = theme.colors.onBackground;
+    const pnlColor = isProfit ? theme.colors.primary : theme.colors.error;
 
     return (
       <View style={styles.container}>
@@ -39,7 +40,7 @@ export const LivePnLBadge = memo(
             },
           ]}
         >
-          <Text style={[styles.percentText, { color }]}>
+          <Text style={[styles.percentText, { color: pnlColor }]}>
             {formattedPercent}
           </Text>
         </View>

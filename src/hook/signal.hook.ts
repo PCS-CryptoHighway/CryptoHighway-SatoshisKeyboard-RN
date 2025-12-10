@@ -29,12 +29,30 @@ export const useCurrentSignal = () => {
 export const useApplySignal = () => {
   const queryClient = useQueryClient();
   const userId = useAuthStore(state => state.user?.uid);
+  const queryKey = [...SIGNAL_POSITIONS_QUERY_KEY, userId];
+
   return useMutation<ICurrentSignal, AppError, void>({
     mutationFn: () => applySignal(),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: [...SIGNAL_POSITIONS_QUERY_KEY, userId],
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousPositions = queryClient.getQueryData(queryKey);
+      queryClient.setQueryData(queryKey, () => {
+        return [];
       });
+
+      return { previousPositions };
+    },
+    onError: (err, _variables, context) => {
+      const { previousPositions } = context as {
+        previousPositions: ICurrentSignal[];
+      };
+      if (previousPositions) {
+        queryClient.setQueryData(queryKey, previousPositions);
+      }
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
   });
