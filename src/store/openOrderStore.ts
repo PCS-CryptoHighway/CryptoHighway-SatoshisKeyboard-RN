@@ -12,7 +12,7 @@ const DEFAULT_STATE = {
   side: 'LONG' as Side,
   type: 'MARKET' as OrderType,
   leverage: 1,
-  marginUsd: '1000',
+  marginUsd: '1',
   price: '',
 };
 

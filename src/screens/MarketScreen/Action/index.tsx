@@ -21,6 +21,7 @@ import {
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { SilkroadTabParamList } from '../../../navigations/types';
+import { AppError } from '../../../utils/error';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -100,48 +101,87 @@ const ActionPanel = () => {
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
 
   const openInsufficientDialog = useCallback(
-    (goldNeed?: number | string) => {
-      const goldHave = wallet?.goldBalance ?? '-';
+    (type: 'GOLD' | 'USD', amountNeeded?: number | string) => {
+      // Sheet'leri temizle
       SheetAPI.closeAll();
-      SheetAPI.open(
-        'dialog',
-        {
-          title: 'Insufficient Gold',
-          message: `You need ${
-            goldNeed ?? '-'
-          } GOLD to harvest. You have ${goldHave} GOLD.`,
-          primary: {
-            label: 'Buy Gold',
-            onPress: () => {
-              navigation.navigate('Silkroad', {
-                screen: 'Caravan',
-              } as any);
+
+      const isGold = type === 'GOLD';
+      const currentBalance = isGold
+        ? wallet?.goldBalance ?? '0'
+        : wallet?.usdBalance ?? '0';
+
+      const currencyName = isGold ? 'GOLD' : 'USD';
+
+      // Mesajı duruma göre ayarla
+      const message = isGold
+        ? `You need ${
+            amountNeeded ?? '-'
+          } GOLD to execute this action. You have ${currentBalance} GOLD.`
+        : `Insufficient USD balance to open this position. You have ${currentBalance} USD.`;
+
+      const primaryLabel = isGold ? 'Buy Gold' : 'Deposit USD';
+
+      // Gidilecek sayfa
+      const handlePress = () => {
+        if (isGold) {
+          navigation.navigate('Silkroad', { screen: 'Caravan' } as any);
+        } else {
+          navigation.navigate('Profile', { screen: 'Wallet' } as any); // Wallet sayfasına yönlendir
+        }
+      };
+
+      // UI rahatlasın diye minik gecikme
+      setTimeout(() => {
+        SheetAPI.open(
+          'dialog',
+          {
+            title: `Insufficient ${currencyName}`,
+            message,
+            primary: {
+              label: primaryLabel,
+              onPress: handlePress,
+            },
+            secondary: {
+              label: 'Cancel',
+              onPress: async () => {},
             },
           },
-          secondary: {
-            label: 'Cancel',
-            onPress: async () => {},
+          {
+            allowBackdropClose: true,
+            wrapWithBase: true,
+            snapPoints: ['30%'],
+            initialSnapIndex: 0,
           },
-        },
-        {
-          allowBackdropClose: true,
-          wrapWithBase: true,
-          snapPoints: ['30%'],
-          initialSnapIndex: 0,
-        },
-      );
+        );
+      }, 100);
     },
-    [navigation, wallet?.goldBalance],
+    [navigation, wallet],
+  );
+
+  const handleOrderError = useCallback(
+    (error: AppError) => {
+      console.log('ActionPanel Order Error Code:', error.code);
+
+      if (error.code === 'INSUFFICIENT_GOLD') {
+        const requiredGold = Math.floor(leverage / 100) || 1;
+        openInsufficientDialog('GOLD', requiredGold);
+        return;
+      }
+
+      if (error.code === 'INSUFFICIENT_USD') {
+        openInsufficientDialog('USD');
+        return;
+      }
+
+      console.error('Order Failed:', error);
+    },
+    [leverage, openInsufficientDialog],
   );
 
   const openHarvestDialog = useCallback(
     (opts: { goldCost?: number; harvested?: number; totalProfit?: string }) => {
       const { goldCost, harvested, totalProfit } = opts;
-      const hasHarvest =
-        (harvested ?? 0) > 0 &&
-        !!totalProfit &&
-        totalProfit !== '0' &&
-        totalProfit !== '0.0';
+      const hasHarvest = (harvested ?? 0) > 0;
 
       SheetAPI.open(
         'dialog',
@@ -149,24 +189,22 @@ const ActionPanel = () => {
           title: 'Harvest Profits',
           message: hasHarvest
             ? goldCost !== undefined
-              ? `Harvest ${harvested ?? ''} positions for ${
-                  totalProfit ?? ''
-                } USD profit. Fee: ${goldCost} GOLD. Proceed?`
+              ? `Harvest ${harvested} positions for ${totalProfit} USD profit. Fee: ${goldCost} GOLD. Proceed?`
               : 'Harvest open positions now?'
-            : 'No profits available to harvest right now.',
+            : 'No profits available.',
           primary: {
             label: hasHarvest ? 'Confirm' : 'Close',
             onPress: async () => {
               if (!hasHarvest) return;
               await harvestMutation.mutateAsync(undefined, {
-                onError: async err => {
-                  const msg =
-                    (err as any)?.code === 'INSUFFICIENT_FUNDS' ||
-                    (err as any)?.message
-                      ?.toLowerCase?.()
-                      ?.includes('insufficient');
-                  if (msg) {
-                    openInsufficientDialog(goldCost);
+                onError: (err: any) => {
+                  const code = err?.code || err?.message;
+
+                  if (
+                    code === 'INSUFFICIENT_GOLD' ||
+                    code?.includes('INSUFFICIENT_GOLD')
+                  ) {
+                    openInsufficientDialog('GOLD', goldCost);
                   }
                 },
               });
@@ -208,16 +246,14 @@ const ActionPanel = () => {
 
   const handleShort = useCallback(() => {
     triggerCryptoHaptic('BEAR', leverage);
-
     setSide('SHORT');
-    submitShort();
+    submitShort({ onError: handleOrderError });
   }, [setSide, submitShort, leverage]);
 
   const handleLong = useCallback(() => {
     triggerCryptoHaptic('BULL', leverage);
-
     setSide('LONG');
-    submitLong();
+    submitLong({ onError: handleOrderError });
   }, [setSide, submitLong, leverage]);
 
   const handleHarvestConfirm = useCallback(async () => {

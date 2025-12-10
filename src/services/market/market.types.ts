@@ -40,13 +40,13 @@ export interface IOrderCreate {
 }
 
 export interface IOrderUpdate {
-  stopLossPrice?: string;
-  takeProfitPrice?: string;
+  stopLossPrice?: string | null;
+  takeProfitPrice?: string | null;
 }
 
 export interface IPositionUpdate extends IOrderUpdate {}
 
 export interface IAddOrderToPosition {
-  takeProfitPrice: string;
-  stopLossPrice: string;
+  takeProfitPrice?: string | null;
+  stopLossPrice?: string | null;
 }

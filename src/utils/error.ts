@@ -21,6 +21,8 @@ export type AppErrorCode =
   | 'VALIDATION_ERROR'
   | 'INTERNAL_ERROR'
   | 'LIMIT_REACHED'
+  | 'INSUFFICIENT_GOLD'
+  | 'INSUFFICIENT_USD'
   | 'UNKNOWN';
 
 export type AppError = {
@@ -104,6 +106,14 @@ const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
   INTERNAL_ERROR: { code: 'INTERNAL_ERROR', key: 'errors.backend.internal' },
   EXPIRED_TOKEN: { code: 'EXPIRED_TOKEN', key: 'errors.backend.expiredToken' },
   LIMIT_REACHED: { code: 'LIMIT_REACHED', key: 'errors.backend.limitReached' },
+  INSUFFICIENT_GOLD: {
+    code: 'INSUFFICIENT_GOLD',
+    key: 'errors.backend.insufficientFundsGold',
+  },
+  INSUFFICIENT_USD: {
+    code: 'INSUFFICIENT_USD',
+    key: 'errors.backend.insufficientFundsUsd',
+  },
 };
 
 const FALLBACK = { code: 'UNKNOWN' as const, key: 'errors.auth.unknown' };

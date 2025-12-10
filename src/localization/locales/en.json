@@ -187,7 +187,9 @@
       "foreignKeyConstraintFailed": "Operation cannot be completed due to related data.",
       "internal": "A server error occurred. Please try again later.",
       "expiredToken": "Token is invalid or expired.",
-      "limitReached": "Limit reached. Please try again later."
+      "limitReached": "Limit reached. Please try again later.",
+      "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
+      "insufficientFundsUsd": "You don't have enough USD to open this position. Please buy more USD."
     }
   },
   "storyboard": {

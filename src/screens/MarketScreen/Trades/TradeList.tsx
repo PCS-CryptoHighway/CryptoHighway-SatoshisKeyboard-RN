@@ -176,20 +176,30 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     }, [rawItems, isLoading, isError]);
 
     const handleTpSlSheet = useCallback(
-      (id: string, initialTp?: string, initialSl?: string) => {
+      (
+        id: string,
+        type: 'position' | 'order',
+        side: 'LONG' | 'SHORT',
+        entryPrice: string,
+        initialTp?: string,
+        initialSl?: string,
+      ) => {
         SheetAPI.open(
           'custom',
           {
             render: sheetId => (
               <TpSlBody
                 id={sheetId}
+                targetId={id}
+                type={type}
+                side={side}
+                entryPrice={parseFloat(entryPrice)}
                 initialTakeProfit={initialTp || ''}
                 initialStopLoss={initialSl || ''}
-                onSave={(tp, sl) => console.log('Save TP/SL', { id, tp, sl })}
               />
             ),
           },
-          { snapPoints: ['30%', '65%'], wrapWithBase: true },
+          { snapPoints: ['40%', '75%'], wrapWithBase: true },
         );
       },
       [],
@@ -224,6 +234,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
                   symbol={pos.symbol}
                   liqudationPrice={pos.liquidationPrice}
                   harvested={pos.actioned || false}
+                  takeProfitPrice={pos.takeProfitPrice ?? undefined}
+                  stopLossPrice={pos.stopLossPrice ?? undefined}
                 />
               }
               footerComponent={
@@ -232,7 +244,16 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
                     leverage={pos.leverage}
                     isOrder={false}
                     onPressClose={() => closePositionMutation.mutate(pos.id)}
-                    onPressTpSl={() => handleTpSlSheet(pos.id)}
+                    onPressTpSl={() =>
+                      handleTpSlSheet(
+                        pos.id,
+                        'position',
+                        pos.side,
+                        pos.entryPrice,
+                        pos.takeProfitPrice ?? undefined,
+                        pos.stopLossPrice ?? undefined,
+                      )
+                    }
                   />
                 ) : undefined
               }
@@ -254,6 +275,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
                   marginUsd={ord.marginUsd}
                   entryPrice={ord.price || ord.entryPrice}
                   symbol={ord.symbol}
+                  takeProfitPrice={ord.takeProfitPrice ?? undefined}
+                  stopLossPrice={ord.stopLossPrice ?? undefined}
                 />
               }
               footerComponent={
@@ -262,7 +285,16 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
                     leverage={ord.leverage}
                     isOrder={true}
                     onPressClose={() => closeOrderMutation.mutate(ord.id)}
-                    onPressTpSl={() => handleTpSlSheet(ord.id)}
+                    onPressTpSl={() =>
+                      handleTpSlSheet(
+                        ord.id,
+                        'order',
+                        ord.side,
+                        ord.price || ord.entryPrice,
+                        ord.takeProfitPrice ?? undefined,
+                        ord.stopLossPrice ?? undefined,
+                      )
+                    }
                   />
                 ) : undefined
               }

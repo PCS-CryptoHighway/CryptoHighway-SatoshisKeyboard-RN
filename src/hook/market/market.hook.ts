@@ -129,59 +129,40 @@ const buildOrderPayload = (side: IOrderCreate['side']): IOrderCreate => {
 };
 
 export const useOpenOrder = () => {
-  const queryClient = useQueryClient();
   const resetStore = useOpenOrderStore(state => state.reset);
-
   const openOrderLogger = useMemo(() => createUILogger('Market:OpenOrder'), []);
+
   const mutation = useMutation<IOrder, AppError, IOrderCreate>({
-    mutationFn: variables => {
-      openOrderLogger.info('Submitting order', {
-        side: variables.side,
-        type: variables.type,
-        symbol: variables.symbol,
-      });
-      return createOrder(variables);
-    },
+    mutationFn: variables => createOrder(variables),
     onSuccess: (data, variables) => {
-      openOrderLogger.info('Order created', {
-        id: data.id,
-        type: variables.type,
-        symbol: variables.symbol,
-      });
-      queryClient.invalidateQueries({ queryKey: OPEN_ORDERS_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ['wallet'] });
-      const targetFeed = variables.type === 'MARKET' ? 'positions' : 'orders';
-      queryClient.invalidateQueries({
-        queryKey: ['market-feed', targetFeed],
-      });
       resetStore({ keepSymbol: true });
     },
-    onError: error => {
-      openOrderLogger.error('Order creation failed', {
-        message: error?.original,
-        code: (error as AppError)?.code,
-      });
-    },
   });
-
   const submit = useCallback(
-    (side: IOrderCreate['side']) => {
+    (
+      side: IOrderCreate['side'],
+      options?: { onError?: (error: AppError) => void },
+    ) => {
       try {
         const payload = buildOrderPayload(side);
-        openOrderLogger.debug('Submitting order payload', { side });
-        mutation.mutate(payload);
+        mutation.mutate(payload, options);
       } catch (error) {
-        openOrderLogger.warn('useOpenOrder submit aborted', {
-          side,
-          error,
-        });
+        if (options?.onError) {
+          options.onError(error as AppError);
+        }
       }
     },
     [mutation, openOrderLogger],
   );
 
-  const submitLong = useCallback(() => submit('LONG'), [submit]);
-  const submitShort = useCallback(() => submit('SHORT'), [submit]);
+  const submitLong = useCallback(
+    (opts?: { onError?: (e: any) => void }) => submit('LONG', opts),
+    [submit],
+  );
+  const submitShort = useCallback(
+    (opts?: { onError?: (e: any) => void }) => submit('SHORT', opts),
+    [submit],
+  );
 
   return useMemo(
     () => ({
@@ -269,11 +250,13 @@ export const useCloseOrder = () => {
 
 export const useCloseAllPositions = () => {
   const queryClient = useQueryClient();
-  const queryKey = ['market-feed', 'positions'];
   const closeAllLogger = useMemo(
     () => createUILogger('Market:CloseAllPositions'),
     [],
   );
+
+  const queryKey = ['market-feed', 'positions'];
+
   const mutation = useMutation({
     mutationFn: (side?: CloseAllSide) => {
       closeAllLogger.info('Closing all positions requested', {
@@ -281,43 +264,58 @@ export const useCloseAllPositions = () => {
       });
       return closeAllPositions(side);
     },
+
+    // --- SADELEŞTİRİLMİŞ OPTIMISTIC UPDATE ---
     onMutate: async side => {
+      // 1. Çakışmaları durdur
       await queryClient.cancelQueries({ queryKey });
+
+      // 2. "Previous Data" yedeği almıyoruz.
+      // Sadece UI'ı anında güncelliyoruz (Hız hissi için).
       queryClient.setQueryData(queryKey, (oldData: any) => {
         if (!oldData) return oldData;
 
+        // Infinite Query yapısına uygun filtreleme
         return {
           ...oldData,
           pages: oldData.pages.map((page: any) => {
             let newData = [];
 
             if (!side) {
+              // Close All -> Hepsini sil
               newData = [];
             } else {
+              // Close Long/Short -> Sadece kalması gerekenleri tut
               newData = page.data.filter(
                 (item: IPosition) => item.side !== side,
               );
             }
 
-            return {
-              ...page,
-              data: newData,
-            };
+            return { ...page, data: newData };
           }),
         };
       });
+
+      // return { previousData } YOK
     },
-    onSettled: (_data, side) => {
-      closeAllLogger.info('All positions closed', { side: side ?? null });
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
-      queryClient.invalidateQueries({ queryKey: ['wallet'] });
-    },
+
     onError: (error, side) => {
+      // Rollback yapmıyoruz, sadece logluyoruz.
+      // Zaten onSettled çalışınca doğru veri geri gelecek.
       closeAllLogger.error('Close all positions failed', {
         side: side ?? null,
         error,
       });
+    },
+
+    onSettled: (_data, _error, side) => {
+      closeAllLogger.info('All positions closed settled', {
+        side: side ?? null,
+      });
+      // Hata olsa da olmasa da sunucudan en güncel hali çek
+      queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey: ['market-feed', 'trades'] });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
   });
 
@@ -371,13 +369,41 @@ export const useAddOrderToPosition = (
   options?: UseMutationOptions<IPosition, Error, AddOrderVariables>,
 ) => {
   const queryClient = useQueryClient();
+  const queryKey = ['market-feed', 'positions'];
+
   return useMutation({
     mutationFn: ({ id, order }: AddOrderVariables) =>
       addOrderToPosition(id, order),
-    ...options,
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'positions'] });
+
+    onMutate: async ({ id, order }) => {
+      await queryClient.cancelQueries({ queryKey });
+
+      queryClient.setQueryData(queryKey, (oldData: any) => {
+        if (!oldData) return oldData;
+
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page: any) => ({
+            ...page,
+            data: page.data.map((item: IPosition) => {
+              if (item.id === id) {
+                return { ...item, ...order };
+              }
+              return item;
+            }),
+          })),
+        };
+      });
     },
+
+    onError: _err => {
+      console.error('Add order to position failed (Optimistic UI)');
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey });
+    },
+    ...options,
   });
 };
 
@@ -385,12 +411,39 @@ export const useAddOrderToOrder = (
   options?: UseMutationOptions<IOrder, Error, AddOrderVariables>,
 ) => {
   const queryClient = useQueryClient();
+  const queryKey = ['market-feed', 'orders'];
+
   return useMutation({
     mutationFn: ({ id, order }: AddOrderVariables) =>
       addOrderToOrder(id, order),
-    ...options,
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['market-feed', 'orders'] });
+    onMutate: async ({ id, order }) => {
+      await queryClient.cancelQueries({ queryKey });
+
+      queryClient.setQueryData(queryKey, (oldData: any) => {
+        if (!oldData) return oldData;
+
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page: any) => ({
+            ...page,
+            data: page.data.map((item: IOrder) => {
+              if (item.id === id) {
+                return { ...item, ...order };
+              }
+              return item;
+            }),
+          })),
+        };
+      });
     },
+
+    onError: _err => {
+      console.error('Add order to order failed (Optimistic UI)');
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey });
+    },
+    ...options,
   });
 };
