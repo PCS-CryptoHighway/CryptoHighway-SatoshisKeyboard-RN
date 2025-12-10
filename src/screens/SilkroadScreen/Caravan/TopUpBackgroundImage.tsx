@@ -12,11 +12,7 @@ const TopUpBackgroundImage: React.FC<TopUpBackgroundImageProps> = ({
 }) => {
   if (type === 'GOLD') {
     return (
-      <Image
-        source={IMAGES.star}
-        style={[StyleSheet.absoluteFillObject, styles.gold]}
-        resizeMode="contain"
-      />
+      <Image source={IMAGES.gold} style={[styles.gold]} resizeMode="contain" />
     );
   }
   return <Image source={IMAGES.usd_logo} style={[styles.usd]} />;
@@ -36,5 +32,10 @@ const styles = StyleSheet.create({
       { translateY: -verticalScale(91) / 2 },
     ],
   },
-  gold: { top: 6, left: 3 },
+  gold: {
+    position: 'absolute',
+    width: horizontalScale(120),
+    height: verticalScale(120),
+    opacity: 0.3,
+  },
 });

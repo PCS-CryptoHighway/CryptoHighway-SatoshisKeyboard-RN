@@ -5,9 +5,6 @@ import {
 import TabBarHeader from './components/TabBarHeader';
 import { GameStackParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
-import PVPArenaScreen from '../screens/PVPArenaScreen';
-import MineRiftScreen from '../screens/MineRiftScreen';
-import MergeFallScreen from '../screens/MergeFallScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 

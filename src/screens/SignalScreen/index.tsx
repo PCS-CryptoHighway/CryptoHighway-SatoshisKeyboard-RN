@@ -166,12 +166,7 @@ const SignalScreen = () => {
         />
       </View>
       <View style={styles.floatingButtonContainer}>
-        <FireButton
-          onAction={() => {
-            console.log('Fire action');
-          }}
-          color={theme.colors.secondary}
-        />
+        <FireButton color={theme.colors.secondary} />
       </View>
     </View>
   );

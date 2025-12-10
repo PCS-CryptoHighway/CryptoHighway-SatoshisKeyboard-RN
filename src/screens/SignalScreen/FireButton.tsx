@@ -13,6 +13,7 @@ import Animated, {
   SharedValue,
   cancelAnimation,
 } from 'react-native-reanimated';
+import { useClick } from '../../hook/click.hook';
 
 // Reanimated ile çalışabilen Path
 const AnimatedPath = Animated.createAnimatedComponent(Path);
@@ -73,14 +74,15 @@ const FlameIcon = memo(({ fillProgress, wavePhase, color }: FlameIconProps) => {
 });
 
 interface FireButtonProps {
-  onAction: () => void;
   color?: string;
 }
 
-const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
+const FireButton = ({ color = '#FF5722' }: FireButtonProps) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
   const totalSteps = 10;
+
+  const { mutate: click } = useClick();
 
   // Logic için Ref kullanımı (Closure sorunlarını önlemek için)
   const currentStepRef = useRef(0);
@@ -152,7 +154,7 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
       });
       // ------------------------
 
-      onAction();
+      click();
 
       cooldownTimer.current = setTimeout(() => {
         fillProgress.value = withTiming(
@@ -161,7 +163,6 @@ const FireButton = ({ onAction, color = '#FF5722' }: FireButtonProps) => {
           finished => {
             if (finished) {
               runOnJS(setCurrentStep)(0);
-              // Ref'i de sıfırlamayı unutma
               runOnJS(setIsCoolingDown)(false);
             }
           },

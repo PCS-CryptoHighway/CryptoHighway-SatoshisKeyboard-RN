@@ -19,4 +19,5 @@ export const IMAGES = {
   box: require('../assets/images/box.png'),
   success: require('../assets/images/success.png'),
   star: require('../assets/images/star.png'),
+  gold: require('../assets/images/gold-icon.png'),
 };
