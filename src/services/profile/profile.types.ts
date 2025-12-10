@@ -38,6 +38,7 @@ export interface ISalesHistory {
   storeItemPrice: string;
   storeItemSoldPrice?: string | null;
   storeItemCurrency: 'USD';
+  storeItemQuantity: number;
   createdAt: Date;
 }
 
@@ -52,6 +53,7 @@ export interface IPurchaseHistory {
   storeItemPrice: string;
   storeItemSoldPrice?: string | null;
   storeItemCurrency: 'USD';
+  storeItemQuantity: number;
   createdAt: Date;
 }
 
@@ -60,6 +62,7 @@ export interface IStoreBid {
   storeItemId: string;
   bid: string;
   currency: 'USD';
+  storeItemQuantity: number;
   createdAt: Date;
   storeItemName: string;
   storeItemDescription: string;
@@ -75,6 +78,7 @@ export interface IStoreItemBid {
   storeItemId: string;
   bid: string;
   currency: 'USD';
+  storeItemQuantity: number;
   createdAt: Date;
   storeItemName: string;
   storeItemDescription: string;

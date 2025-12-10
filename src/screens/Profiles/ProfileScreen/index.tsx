@@ -190,7 +190,7 @@ const ProfileScreen = () => {
                   key={item.id}
                   imageName={item.storeItemImageUrl}
                   tradeText={item.storeItemName}
-                  quantity={item.quantity ?? 1}
+                  quantity={item.storeItemQuantity ?? 1}
                   price={`${item.storeItemPrice} ${item.storeItemCurrency}`}
                 />
               ))}
