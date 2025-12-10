@@ -26,6 +26,7 @@ import { useLatestNotifications } from '../../../hook/notification.hook';
 import { NotificationTopic } from '../../../services/notification/notification.types';
 import { triggerFullRefresh } from '../../../store/refreshStore';
 import { useTranslation } from 'react-i18next';
+import { useSalesHistory } from '../../../hook/profile/sale.hook';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
@@ -45,18 +46,19 @@ const ProfileScreen = () => {
   const walletBalance = React.useMemo(() => {
     if (isWalletLoading) return '...';
     if (!wallet || isWalletError) return '0 USD';
-    return `${wallet.usdBalance} USD`;
+    return `${wallet.btcBalance ?? '0'} BTC`;
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
-  const { data: tradesData, isLoading: isTradesLoading } =
-    useMarketFeed('trades');
+  const { data: salesHistoryData, isLoading: isSalesHistoryLoading } =
+    useSalesHistory();
 
-  const userTrades = React.useMemo(() => {
+  const userSales = React.useMemo(() => {
     const items =
-      tradesData?.pages.flatMap(page => (page.data ? page.data : [])) ?? [];
+      salesHistoryData?.pages.flatMap(page => (page.data ? page.data : [])) ??
+      [];
     return items.slice(0, 3);
-  }, [tradesData]);
+  }, [salesHistoryData]);
 
   // Inventory preview - use first 3 items
   const { data: inventoryData, isLoading: isInventoryLoading } = useUserItems();
@@ -169,9 +171,9 @@ const ProfileScreen = () => {
           text={t('sales.title')}
           onPress={() => navigation.navigate('SalesHistory')}
         >
-          {isTradesLoading ? (
+          {isSalesHistoryLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
-          ) : userTrades.length === 0 ? (
+          ) : userSales.length === 0 ? (
             <Text
               style={{
                 color: theme.colors.text.muted2,
@@ -183,14 +185,13 @@ const ProfileScreen = () => {
             </Text>
           ) : (
             <View>
-              {userTrades.map(item => (
+              {userSales.map(item => (
                 <TradeItem
                   key={item.id}
-                  tradeText={item.symbol}
-                  quantity={1}
-                  price={item.sizeUsd}
-                  imageName={''}
-                  onClose={() => console.log('Close trade', item.id)}
+                  imageName={item.storeItemImageUrl}
+                  tradeText={item.storeItemName}
+                  quantity={item.quantity ?? 1}
+                  price={`${item.storeItemPrice} ${item.storeItemCurrency}`}
                 />
               ))}
               <UnderlineButton

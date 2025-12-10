@@ -9,11 +9,14 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import UnderlineSegmentedPickerWithoutFrame from '../SalesHistoryScreen/UnderlineSegmentedPickerWithoutFrame';
 import CryptoCard from './CryptoCard';
+import { useWallet } from '../../../hook/profile/profile.hook';
 const WalletScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
+  const { data: wallet, isLoading: isWalletLoading } = useWallet();
   const tabs = ['Play Money'];
+  const btcBalance = wallet?.btcBalance ?? '0';
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}

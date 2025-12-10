@@ -1,7 +1,13 @@
-import { apiClient } from '../apiClient';
+import { apiClient, ListParams } from '../apiClient';
 import { ICreateProfile, IProfile, IWallet } from './profile.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
+import {
+  ISalesHistory,
+  IPurchaseHistory,
+  IStoreBid,
+  IStoreItemBid,
+} from './profile.types';
 
 const logger = createUILogger('Service:Profile');
 
@@ -84,6 +90,105 @@ export const deleteAccount = async (id: string) => {
     return;
   } catch (error) {
     logger.error('deleteAccount error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getSalesHistory = async (
+  id: string,
+  { cursor, limit }: ListParams,
+) => {
+  try {
+    const {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      error,
+    } = await apiClient.get<ISalesHistory[]>(`/users/${id}/store/sales`, {
+      params: { cursor, limit },
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('getSalesHistory success', { id });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    logger.error('getSalesHistory error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getPurchaseHistory = async (
+  id: string,
+  { cursor, limit }: ListParams,
+) => {
+  try {
+    const {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      error,
+    } = await apiClient.get<IPurchaseHistory[]>(
+      `/users/${id}/store/purchases`,
+      {
+        params: { cursor, limit },
+      },
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('getPurchaseHistory success', { id });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    logger.error('getPurchaseHistory error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getUserStoreBids = async (
+  id: string,
+  { cursor, limit }: ListParams,
+) => {
+  try {
+    const {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      error,
+    } = await apiClient.get<IStoreBid[]>(`/users/${id}/store/bids`, {
+      params: { cursor, limit },
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('getUserStoreBids success', { id });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    logger.error('getUserStoreBids error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getUserStoreItemBids = async (
+  id: string,
+  { cursor, limit }: ListParams,
+) => {
+  try {
+    const {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      error,
+    } = await apiClient.get<IStoreItemBid[]>(`/users/${id}/store/items/bids`, {
+      params: { cursor, limit },
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('getUserStoreItemBids success', { id });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    logger.error('getUserStoreItemBids error', error);
     throw toAppError(error);
   }
 };
