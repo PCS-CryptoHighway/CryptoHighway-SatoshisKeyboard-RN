@@ -2074,6 +2074,11 @@
   dependencies:
     plist "^3.1.0"
 
+"@react-native-firebase/messaging@^23.7.0":
+  version "23.7.0"
+  resolved "https://registry.yarnpkg.com/@react-native-firebase/messaging/-/messaging-23.7.0.tgz#fd5eafbe728cf81015acf1ac4b676e2ab411884a"
+  integrity sha512-MFrV2WMnKzsmfkFNY8XLqBlV0FS1VCJC1HAMbXEBjJblVlVLOM+kap08SyHh1qqoXdfaf0mtzGQtpya/kHaAqg==
+
 "@react-native-firebase/storage@^23.1.2":
   version "23.5.0"
   resolved "https://registry.yarnpkg.com/@react-native-firebase/storage/-/storage-23.5.0.tgz#5e5929e57f824e839fd1629d396b1a99b1ec2dc5"
