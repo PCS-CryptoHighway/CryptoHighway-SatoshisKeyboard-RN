@@ -6,6 +6,7 @@ import SilkroadNavigator from './SilkroadNavigator';
 import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
+import LockScreen from '../screens/LockScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -36,6 +37,11 @@ export default function MainNavigator() {
       <MainStack.Screen
         name="CryptoHighwayTab"
         component={CryptoHighwayNavigator}
+        options={{ animation: 'ios_from_right' }}
+      />
+      <MainStack.Screen
+        name="LockScreen"
+        component={LockScreen}
         options={{ animation: 'ios_from_right' }}
       />
       {/* TODO: LinkSolanaWalletScreen İleriki update'de kullanılacak */}
