@@ -1,5 +1,10 @@
 import { apiClient, ListParams, Query, toQueryParam } from '../apiClient';
-import { INotification, NotificationListResponse } from './notification.types';
+import {
+  DeviceRegisterPayload,
+  INotification,
+  NotificationListResponse,
+  PreferencesUpdatePayload,
+} from './notification.types';
 import { toAppError } from '../../utils/error';
 
 type GetNotificationsParams = ListParams & {
@@ -36,6 +41,34 @@ export const getNotifications = async ({
       cursor: cursorResponse,
       limit: limitResponse,
     };
+  } catch (error) {
+    throw toAppError(error);
+  }
+};
+
+export const registerDevice = async (payload: DeviceRegisterPayload) => {
+  try {
+    const { error } = await apiClient.post(
+      `/notifications/devices/register`,
+      payload,
+    );
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    throw toAppError(error);
+  }
+};
+
+export const updateNotificationPreferences = async (
+  payload: PreferencesUpdatePayload,
+) => {
+  try {
+    const { error } = await apiClient.put(
+      `/notifications/preferences`,
+      payload,
+    );
+    if (error) throw error;
+    return { success: true };
   } catch (error) {
     throw toAppError(error);
   }

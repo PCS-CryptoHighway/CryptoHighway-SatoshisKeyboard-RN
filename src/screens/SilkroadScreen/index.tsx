@@ -14,15 +14,19 @@ import { InventoryBody } from '../../components/Sheet/InventoryBody';
 import { createUILogger } from '../../utils/logger';
 import { useScreenRefresh } from '../../store/refreshStore';
 import TabHeader from '../../components/TabHeader';
+import { usePushNotification } from '../../hook/usePushNotification';
+import { useAuthStore } from '../../store/authStore';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
   const { item } = usePopupStore();
   const [isMerchantSearchActive, setIsMerchantSearchActive] = useState(false);
   const logger = useMemo(() => createUILogger('Screen:Silkroad'), []);
+  const userId = useAuthStore(state => state.user?.uid);
 
   // Sayfa yenileme için hook - veri refresh
   useScreenRefresh('Silkroad');
+  usePushNotification(userId);
 
   useEffect(() => {
     logger.info('Silkroad screen mounted');

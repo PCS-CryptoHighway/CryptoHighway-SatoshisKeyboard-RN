@@ -5,6 +5,14 @@ export type NotificationTopic =
   | 'MARKETPLACE'
   | 'SOCIAL';
 
+export const ALL_TOPICS: NotificationTopic[] = [
+  'SYSTEM',
+  'MARKETPLACE',
+  'TRADE',
+  'MARKETING',
+  'SOCIAL',
+];
+
 export interface INotificationDataPayload {
   [key: string]: any;
 }
@@ -43,3 +51,18 @@ export type NotificationListResponse = {
   cursor?: string;
   limit?: number;
 };
+
+export interface DeviceRegisterPayload {
+  token: string;
+  platform: 'ANDROID' | 'IOS' | 'WEB';
+  locale: string;
+  timezone: string;
+  appVersion: string;
+}
+
+export interface PreferencesUpdatePayload {
+  pushEnabled: boolean;
+  locale: string;
+  timezone: string;
+  allowedTopics: NotificationTopic[];
+}
