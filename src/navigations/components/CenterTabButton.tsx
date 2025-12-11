@@ -25,6 +25,7 @@ import { TYPOGRAPHY } from '../../theme/typography';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
 import { triggerFullRefresh } from '../../store/refreshStore';
+import LockIcon from '../../assets/icons/password.svg';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
   routeName: 'Silkroad' | 'CryptoHighway';
@@ -76,7 +77,10 @@ const CenterTabButton: React.FC<Props> = ({
             color={theme.colors.onBackground}
           />
         ),
-        onPress: () => {},
+        onPress: () => {
+          setOpen(false);
+          parent?.navigate?.('LockScreen');
+        },
       },
     ],
     [parent, routeName],
@@ -204,6 +208,16 @@ const CenterTabItem: React.FC<CenterTabItemProps> = ({
       <Text style={[styles.name, { color: theme.colors.onBackground }]}>
         {name}
       </Text>
+
+      {name === 'CryptoHighway' && (
+        <View style={styles.lockIconContainer}>
+          <LockIcon
+            height={verticalScale(18)}
+            width={horizontalScale(12)}
+            fill={theme.colors.onBackground}
+          />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };
@@ -243,6 +257,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(10),
     flexDirection: 'row',
     gap: horizontalScale(10),
+  },
+  lockIconContainer: {
+    marginLeft: 'auto',
   },
   name: {
     ...TYPOGRAPHY.caption,
