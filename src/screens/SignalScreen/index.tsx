@@ -13,7 +13,6 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import TruePositionsCard from './TruePositionsCard';
-import FireButton from './FireButton';
 
 import { BaseTradeCard } from '../MarketScreen/Trades/BaseTradeCard';
 import { PositionBody } from '../MarketScreen/Trades/PositionBody';
@@ -31,7 +30,7 @@ import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
-import CenterBar from '../../components/CenterBar';
+import ComboBar from '../../components/CenterBar';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -166,7 +165,7 @@ const SignalScreen = () => {
           }
         />
       </View>
-      <CenterBar style={styles.floatingButtonContainer} />
+      <ComboBar style={styles.floatingButtonContainer} />
     </View>
   );
 };

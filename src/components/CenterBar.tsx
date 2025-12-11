@@ -6,6 +6,7 @@ import {
   Pressable,
   Image,
   View,
+  Text,
 } from 'react-native';
 import {
   horizontalScale,
@@ -20,16 +21,20 @@ import Circle from '../assets/icons/circle.svg';
 import { useState } from 'react';
 import { useClick } from '../hook/click.hook';
 
-type CenterBarProps = {
+type ComboBarProps = {
   style: StyleProp<ViewStyle>;
 };
 
-const CenterBar: React.FC<CenterBarProps> = ({ style }) => {
+const ComboBar: React.FC<ComboBarProps> = ({ style }) => {
   const { theme } = useTheme();
   const backgroundColor = theme.colors.onBackground + '1A';
   const centerButtonColor = theme.colors.onBackground;
   const { mutate: click } = useClick();
   const [combo, setCombo] = useState<number>(0);
+
+  const handleComboBarSettings = () => {
+    console.log('combo bar settings');
+  };
 
   const handleComboClick = () => {
     if (combo % 10 === 0) {
@@ -45,28 +50,27 @@ const CenterBar: React.FC<CenterBarProps> = ({ style }) => {
         { backgroundColor, borderColor: backgroundColor },
         style,
       ]}
+      onLongPress={handleComboBarSettings}
     >
       <Electric />
-      <View style={styles.glowContainer}>
-        <TouchableOpacity
-          style={[
-            styles.centerButton,
-            {
-              backgroundColor: centerButtonColor,
-            },
-          ]}
-          activeOpacity={0.8}
-          onPress={handleComboClick}
-        >
-          <Down width={horizontalScale(16)} height={horizontalScale(8)} />
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        style={[
+          styles.centerButton,
+          {
+            backgroundColor: centerButtonColor,
+          },
+        ]}
+        activeOpacity={0.8}
+        onPress={handleComboClick}
+      >
+        <Down width={horizontalScale(16)} height={horizontalScale(8)} />
+      </TouchableOpacity>
       <Circle />
     </Pressable>
   );
 };
 
-export default CenterBar;
+export default ComboBar;
 
 const styles = StyleSheet.create({
   container: {
@@ -88,13 +92,6 @@ const styles = StyleSheet.create({
     width: moderateScale(36),
     height: moderateScale(36),
   },
-  glowContainer: {
-    padding: moderateScale(4),
-    borderRadius: moderateScale(100),
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   centerButton: {
     height: verticalScale(42),
     width: horizontalScale(42),
@@ -102,5 +99,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#fff',
+  },
+  comboText: {
+    color: '#000',
+    fontSize: moderateScale(12),
+    fontWeight: 'bold',
   },
 });
