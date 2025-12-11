@@ -1,9 +1,17 @@
 import { useEffect, useCallback } from 'react';
 import { Platform } from 'react-native';
-import messaging, {
+import {
   FirebaseMessagingTypes,
+  AuthorizationStatus,
+  requestPermission,
+  getToken,
+  getMessaging,
+  onTokenRefresh,
+  hasPermission,
 } from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as RNLocalize from 'react-native-localize';
+
 import {
   registerDevice,
   updateNotificationPreferences,
@@ -16,11 +24,23 @@ const STORAGE_KEY_PERMISSION = '@push_permission_status';
 
 export const usePushNotification = (userId?: string) => {
   const getDeviceLocales = () => {
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const locale =
-      Platform.OS === 'ios'
-        ? Intl.DateTimeFormat().resolvedOptions().locale || 'en-US'
-        : Intl.NumberFormat().resolvedOptions().locale || 'en-US';
+    const rawTimezone = RNLocalize.getTimeZone();
+
+    createUILogger('usePushNotification').info(
+      `[DEBUG_TIMEZONE] Raw value from device: '${rawTimezone}'`,
+    );
+
+    let timezone = rawTimezone;
+
+    if (!timezone || !timezone.includes('/')) {
+      createUILogger('usePushNotification').warn(
+        `[DEBUG_TIMEZONE] Invalid format detected ('${timezone}'). Forcing fallback to 'Europe/Istanbul'`,
+      );
+      timezone = 'Europe/Istanbul';
+    }
+
+    const locales = RNLocalize.getLocales();
+    const locale = locales[0]?.languageTag || 'en-US';
 
     return { timezone, locale };
   };
@@ -40,8 +60,8 @@ export const usePushNotification = (userId?: string) => {
 
         const currentPermissionStr = String(permissionStatus);
         const isGranted =
-          permissionStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          permissionStatus === messaging.AuthorizationStatus.PROVISIONAL;
+          permissionStatus === AuthorizationStatus.AUTHORIZED ||
+          permissionStatus === AuthorizationStatus.PROVISIONAL;
 
         if (
           token === storedToken &&
@@ -51,6 +71,10 @@ export const usePushNotification = (userId?: string) => {
         }
 
         const { locale, timezone } = getDeviceLocales();
+
+        createUILogger('usePushNotification').info(
+          `[DEBUG_PAYLOAD] Sending to Backend -> Timezone: '${timezone}', Locale: '${locale}'`,
+        );
 
         if (isGranted && token) {
           await registerDevice({
@@ -94,16 +118,16 @@ export const usePushNotification = (userId?: string) => {
     if (!userId) return;
 
     try {
-      const authStatus = await messaging().requestPermission();
+      const authStatus = await requestPermission(getMessaging());
 
       let token: string | null = null;
 
       if (
-        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-        authStatus === messaging.AuthorizationStatus.PROVISIONAL
+        authStatus === AuthorizationStatus.AUTHORIZED ||
+        authStatus === AuthorizationStatus.PROVISIONAL
       ) {
         try {
-          token = await messaging().getToken();
+          token = await getToken(getMessaging());
         } catch (error) {
           createUILogger('usePushNotification').warn(
             '[usePushNotification] Failed to get FCM token',
@@ -126,10 +150,11 @@ export const usePushNotification = (userId?: string) => {
   useEffect(() => {
     initNotificationSetup();
 
-    const unsubscribeTokenRefresh = messaging().onTokenRefresh(
+    const unsubscribeTokenRefresh = onTokenRefresh(
+      getMessaging(),
       async newToken => {
         if (!userId) return;
-        const authStatus = await messaging().hasPermission();
+        const authStatus = await hasPermission(getMessaging());
         await syncStateWithBackend(newToken, authStatus);
       },
     );

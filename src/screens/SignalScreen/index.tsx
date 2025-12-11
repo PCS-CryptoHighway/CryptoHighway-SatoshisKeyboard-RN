@@ -31,6 +31,7 @@ import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
+import CenterBar from '../../components/CenterBar';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -165,9 +166,7 @@ const SignalScreen = () => {
           }
         />
       </View>
-      <View style={styles.floatingButtonContainer}>
-        <FireButton color={theme.colors.secondary} />
-      </View>
+      <CenterBar style={styles.floatingButtonContainer} />
     </View>
   );
 };

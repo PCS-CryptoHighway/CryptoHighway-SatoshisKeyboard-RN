@@ -63,7 +63,7 @@ export const updateNotificationPreferences = async (
   payload: PreferencesUpdatePayload,
 ) => {
   try {
-    const { error } = await apiClient.put(
+    const { error } = await apiClient.post(
       `/notifications/preferences`,
       payload,
     );

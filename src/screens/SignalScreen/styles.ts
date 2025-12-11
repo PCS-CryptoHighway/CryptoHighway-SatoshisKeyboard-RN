@@ -1,5 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
+
+const { width } = Dimensions.get('window');
 
 export default StyleSheet.create({
   container: {
@@ -12,8 +14,8 @@ export default StyleSheet.create({
   },
   floatingButtonContainer: {
     position: 'absolute',
-    bottom: verticalScale(10), // Alt boşluk
-    right: horizontalScale(10), // Sağ boşluk
-    zIndex: 999, // Diğer öğelerin üstünde kalsın
+    bottom: verticalScale(20),
+    right: width / 2 - horizontalScale(130) / 2,
+    zIndex: 999,
   },
 });
