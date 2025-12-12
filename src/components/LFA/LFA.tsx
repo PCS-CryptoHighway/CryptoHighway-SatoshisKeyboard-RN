@@ -11,7 +11,6 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { useAuthStore } from '../../store/authStore';
 
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
