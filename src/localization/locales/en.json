@@ -402,5 +402,25 @@
     "longTermProbability": "Long Term Probability",
     "mtpi": "MTPI",
     "ltpi": "LTPI"
+  },
+  "lfa": {
+    "settings": {
+      "title": "LFA Visibility Settings",
+      "subtitle": "Select which pages the LFA bar should appear on"
+    },
+    "visibility": {
+      "everywhere": {
+        "label": "Everywhere",
+        "description": "LFA is visible on all pages"
+      },
+      "signalOnly": {
+        "label": "Signal Only",
+        "description": "LFA is only visible on the Signal screen"
+      },
+      "hidden": {
+        "label": "Hidden",
+        "description": "LFA is not visible anywhere"
+      }
+    }
   }
 }

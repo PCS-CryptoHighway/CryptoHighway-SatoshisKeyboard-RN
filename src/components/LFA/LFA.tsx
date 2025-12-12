@@ -11,6 +11,9 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { Dimensions } from 'react-native';
+
+const { width } = Dimensions.get('window');
 
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
@@ -86,8 +89,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    width: horizontalScale(130),
+    width: horizontalScale(160),
     height: verticalScale(60),
     borderRadius: moderateScale(32),
+    position: 'absolute',
+    bottom: verticalScale(110),
+    right: width / 2 - horizontalScale(160) / 2,
+    zIndex: 999,
   },
 });

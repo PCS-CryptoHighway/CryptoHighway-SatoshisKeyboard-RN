@@ -17,7 +17,7 @@ const ListItem: React.FC<ListItemProps> = ({ name, icon, onPress }) => {
       <Text style={[styles.text, { color: theme.colors.onSurface }]}>
         {name}
       </Text>
-      <Image source={icon} />
+      <Image source={icon} style={styles.icon} />
     </TouchableOpacity>
   );
 };

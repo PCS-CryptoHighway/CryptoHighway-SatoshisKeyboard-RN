@@ -32,7 +32,7 @@ export const StaticPnLBadge = ({ pnl, margin }: StaticPnLBadgeProps) => {
   return (
     <View style={styles.container}>
       <Text style={[styles.pnlText, { color }]}>
-        {formatNumberShort(formattedPnl)}
+        {'$' + formatNumberShort(formattedPnl)}
       </Text>
       <View
         style={[

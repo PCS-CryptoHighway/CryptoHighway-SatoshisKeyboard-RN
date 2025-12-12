@@ -56,6 +56,13 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
           });
           break;
 
+        case 'LFA':
+          navigation.navigate('SilkroadTab', {
+            screen: 'Game',
+            params: { screen: 'LFA' },
+          });
+          break;
+
         default:
           setOpen(true);
           break;
@@ -121,6 +128,11 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         name: 'Merge Fall',
         icon: IMAGES.minerift,
         onPress: () => handleSelectGame('MergeFall'),
+      },
+      {
+        name: 'LFA',
+        icon: IMAGES.lfa,
+        onPress: () => handleSelectGame('LFA'),
       },
     ],
     [handleSelectGame],

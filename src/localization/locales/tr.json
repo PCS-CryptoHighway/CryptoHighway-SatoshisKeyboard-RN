@@ -57,5 +57,25 @@
       "SYSTEM": "Sistem",
       "MARKETING": "Pazarlama"
     }
+  },
+  "lfa": {
+    "settings": {
+      "title": "LFA Görünürlük Ayarları",
+      "subtitle": "LFA bar'ının hangi sayfalarda görüneceğini seçin"
+    },
+    "visibility": {
+      "everywhere": {
+        "label": "Her Sayfada",
+        "description": "LFA tüm sayfalarda görünür"
+      },
+      "signalOnly": {
+        "label": "Sadece Signal",
+        "description": "LFA yalnızca Signal ekranında görünür"
+      },
+      "hidden": {
+        "label": "Gizli",
+        "description": "LFA hiçbir yerde görünmez"
+      }
+    }
   }
 }

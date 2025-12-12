@@ -27,7 +27,7 @@ export const LivePnLBadge = memo(
     return (
       <View style={styles.container}>
         <Text style={[styles.pnlText, { color }]}>
-          {formatNumberShort(formattedPnl)}
+          {'$' + formatNumberShort(formattedPnl)}
         </Text>
 
         <View

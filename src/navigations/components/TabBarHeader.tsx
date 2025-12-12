@@ -7,7 +7,6 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
 import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
-import { useAuthStore } from '../../store/authStore';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { triggerFullRefresh } from '../../store/refreshStore';
 
@@ -32,7 +31,6 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
   };
 
   const handleTitlePress = useCallback(() => {
-    // Mevcut sayfayı yenile (scroll + data)
     triggerFullRefresh(route.name);
   }, [route.name]);
 

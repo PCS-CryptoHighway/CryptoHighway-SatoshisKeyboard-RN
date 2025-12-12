@@ -13,13 +13,17 @@ import GameNavigator from './GameNavigator';
 import {
   getFocusedRouteNameFromRoute,
   RouteProp,
+  useNavigationState,
 } from '@react-navigation/native';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import SignalScreen from '../screens/SignalScreen';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 import ProfileNavigator from './ProfileNavigator';
 import { useGameStore } from '../store/gameStore';
 import { triggerFullRefresh } from '../store/refreshStore';
+import { NativeStackHeaderProps } from '@react-navigation/native-stack';
+import LFA from '../components/LFA/LFA';
+import { useLFAStore } from '../store/LFA/LFAStore';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
 
@@ -34,6 +38,8 @@ const getGameTabLabel = (selectedGame: string): string => {
       return 'Merge Fall';
     case 'PVPArena':
       return 'PVP Arena';
+    case 'LFA':
+      return 'LFA';
     default:
       return 'Game';
   }
@@ -43,121 +49,144 @@ const SilkroadNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { selectedGame } = useGameStore();
+  const visibility = useLFAStore(state => state.visibility);
+
+  // Mevcut route'u al
+  const currentRoute = useNavigationState(state => {
+    const route = state?.routes[state.index];
+    return route?.name;
+  });
+
+  // LFA görünürlük kontrolü
+  const shouldShowLFA = () => {
+    if (visibility === 'hidden') return false;
+    if (visibility === 'signalOnly') return currentRoute === 'Signal';
+    return true; // everywhere
+  };
+
   console.debug('SilkroadNavigator Render');
   return (
-    <Tab.Navigator
-      initialRouteName="Silkroad"
-      backBehavior="history"
-      screenOptions={{
-        tabBarStyle: {
-          backgroundColor: theme.colors.surface,
-          height:
-            verticalScale(70) +
-            (insets.bottom === 0 ? verticalScale(15) : insets.bottom),
-          borderTopWidth: 0,
-          paddingBottom: Platform.select({
-            android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
-            ios: insets.bottom,
-          }),
-        },
-        headerShown: false,
-        tabBarLabel: props => <TabBarLabel {...props} />,
-        tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: theme.colors.onBackground,
-        tabBarItemStyle: {
-          alignItems: 'center',
-          flexDirection: 'row',
-        },
-      }}
-    >
-      <Tab.Screen
-        name="Signal"
-        component={SignalScreen}
-        options={{
-          tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
-        }}
-        listeners={({ navigation, route }) => ({
-          tabPress: e => {
-            if (navigation.isFocused()) {
-              triggerFullRefresh('Signal');
-            }
+    <View style={{ flex: 1 }}>
+      <Tab.Navigator
+        initialRouteName="Silkroad"
+        backBehavior="history"
+        screenOptions={{
+          tabBarStyle: {
+            backgroundColor: theme.colors.surface,
+            height:
+              verticalScale(70) +
+              (insets.bottom === 0 ? verticalScale(15) : insets.bottom),
+            borderTopWidth: 0,
+            paddingBottom: Platform.select({
+              android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
+              ios: insets.bottom,
+            }),
           },
-        })}
-      />
-      <Tab.Screen
-        name="Silkroad"
-        component={SilkroadScreen}
-        options={{
-          tabBarIcon: p => <TabBarIcon icon="silkroad" {...p} />,
-          tabBarLabel: () => null,
-          tabBarButton: btnProps => (
-            <CenterTabButton {...btnProps} routeName="Silkroad" />
-          ),
+          headerShown: true,
+          header: props => <TabBarHeader {...props} />,
+          tabBarLabel: props => <TabBarLabel {...props} />,
+          tabBarActiveTintColor: theme.colors.primary,
+          tabBarInactiveTintColor: theme.colors.onBackground,
+          tabBarItemStyle: {
+            alignItems: 'center',
+            flexDirection: 'row',
+          },
         }}
-        // listeners={({ navigation, route }) => ({
-        //   tabPress: e => {
-        //     // Eğer zaten bu tab'daysa sayfayı yenile
-        //     if (navigation.isFocused()) {
-        //       triggerFullRefresh('Silkroad');
-        //     }
-        //   },
-        // })}
-      />
-      <Tab.Screen
-        name="Game"
-        component={GameNavigator}
-        options={({
-          route,
-        }: {
-          route: RouteProp<SilkroadTabParamList, 'Game'>;
-        }) => {
-          const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub';
-          const title =
-            focused === 'Market'
-              ? 'Market'
-              : focused === 'PVPArena'
-              ? 'PVP Arena'
-              : focused === 'MineRift'
-              ? 'Mine Rift'
-              : focused === 'MergeFall'
-              ? 'Merge Fall'
-              : 'Game';
-
-          // Tab bar'da seçili oyunun adını göster
-          const tabLabel = getGameTabLabel(selectedGame);
-
-          return {
-            tabBarIcon: p => (
-              <TabBarIcon
-                icon={selectedGame === 'Market' ? 'market' : 'game'}
-                {...p}
-              />
+      >
+        <Tab.Screen
+          name="Signal"
+          component={SignalScreen}
+          options={{
+            tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
+          }}
+          listeners={({ navigation, route }) => ({
+            tabPress: e => {
+              if (navigation.isFocused()) {
+                triggerFullRefresh('Signal');
+              }
+            },
+          })}
+        />
+        <Tab.Screen
+          name="Silkroad"
+          component={SilkroadScreen}
+          options={{
+            tabBarIcon: p => <TabBarIcon icon="silkroad" {...p} />,
+            tabBarLabel: () => null,
+            tabBarButton: btnProps => (
+              <CenterTabButton {...btnProps} routeName="Silkroad" />
             ),
-            tabBarLabel: p => <TabBarLabel {...p}>{tabLabel}</TabBarLabel>,
-            tabBarButton: props => <GameTabButton {...props} />,
-            headerTitle: title,
+          }}
+          // listeners={({ navigation, route }) => ({
+          //   tabPress: e => {
+          //     // Eğer zaten bu tab'daysa sayfayı yenile
+          //     if (navigation.isFocused()) {
+          //       triggerFullRefresh('Silkroad');
+          //     }
+          //   },
+          // })}
+        />
+        <Tab.Screen
+          name="Game"
+          component={GameNavigator}
+          options={({
+            route,
+          }: {
+            route: RouteProp<SilkroadTabParamList, 'Game'>;
+          }) => {
+            const focused = getFocusedRouteNameFromRoute(route) ?? 'GameHub';
+            const title =
+              focused === 'Market'
+                ? 'Market'
+                : focused === 'PVPArena'
+                ? 'PVP Arena'
+                : focused === 'MineRift'
+                ? 'Mine Rift'
+                : focused === 'MergeFall'
+                ? 'Merge Fall'
+                : focused === 'LFA'
+                ? 'LFA'
+                : 'Game';
+
+            // Tab bar'da seçili oyunun adını göster
+            const tabLabel = getGameTabLabel(selectedGame);
+
+            return {
+              tabBarIcon: p => (
+                <TabBarIcon
+                  icon={selectedGame === 'Market' ? 'market' : 'game'}
+                  {...p}
+                />
+              ),
+              tabBarLabel: p => <TabBarLabel {...p}>{tabLabel}</TabBarLabel>,
+              tabBarButton: props => <GameTabButton {...props} />,
+              headerTitle: title,
+              headerShown: false,
+            };
+          }}
+        />
+        <Tab.Screen
+          name="Leaderboard"
+          component={LeaderboardScreen}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
+        <Tab.Screen
+          name="Profile"
+          component={ProfileNavigator}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
             headerShown: false,
-          };
-        }}
-      />
-      <Tab.Screen
-        name="Leaderboard"
-        component={LeaderboardScreen}
-        options={{
-          tabBarButton: () => null,
-          tabBarItemStyle: { display: 'none' },
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileNavigator}
-        options={{
-          tabBarButton: () => null,
-          tabBarItemStyle: { display: 'none' },
-          headerShown: false,
-        }}
-      />
-    </Tab.Navigator>
+          }}
+        />
+      </Tab.Navigator>
+
+      {/* Global LFA Overlay */}
+      {shouldShowLFA() && <LFA />}
+    </View>
   );
 };
 

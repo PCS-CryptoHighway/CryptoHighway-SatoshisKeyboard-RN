@@ -21,4 +21,5 @@ export const IMAGES = {
   star: require('../assets/images/star.png'),
   gold: require('../assets/images/gold-icon.png'),
   equipment: require('../assets/images/equipment.png'),
+  lfa: require('../assets/images/lfa.png'),
 };

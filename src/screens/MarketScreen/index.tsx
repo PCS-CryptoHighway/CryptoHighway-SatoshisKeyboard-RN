@@ -13,7 +13,6 @@ import Time, { TimeOption } from './LineChart/Time';
 import CoinList from './LineChart/CoinList';
 import Chart from './LineChart/Chart';
 import { useScreenRefresh } from '../../store/refreshStore';
-import TabHeader from '../../components/TabHeader';
 
 const MarketScreen = () => {
   const { theme } = useTheme();

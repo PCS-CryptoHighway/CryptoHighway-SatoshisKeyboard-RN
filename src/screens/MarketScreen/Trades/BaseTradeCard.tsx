@@ -62,7 +62,7 @@ export const BaseTradeCard: React.FC<BaseTradeCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const isLong = side === 'LONG';
-  const sideText = leverage === 1 && isLong ? 'SPOT' : isLong ? 'BULL' : 'BEAR';
+  const sideText = leverage === 1 && isLong ? 'HOLD' : isLong ? 'BULL' : 'BEAR';
   return (
     <Pressable
       style={[styles.card, { backgroundColor: theme.colors.surface + 'A6' }]}
@@ -85,10 +85,10 @@ const Header = ({
   rightComponent,
 }: {
   symbol: string;
-  side: 'BULL' | 'BEAR' | 'SPOT';
+  side: 'BULL' | 'BEAR' | 'HOLD';
   rightComponent: React.ReactNode;
 }) => {
-  const isLong = side === 'BULL' || side === 'SPOT';
+  const isLong = side === 'BULL' || side === 'HOLD';
   const symbolText = symbol.replace('USDT', '');
   const { theme } = useTheme();
 

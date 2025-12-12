@@ -5,6 +5,7 @@ import {
 import TabBarHeader from './components/TabBarHeader';
 import { GameStackParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
+import LFAScreen from '../screens/LFAScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 
@@ -21,6 +22,7 @@ const GameNavigator = () => {
       }}
     >
       <Stack.Screen name="Market" component={MarketScreen} />
+      <Stack.Screen name="LFA" component={LFAScreen} />
     </Stack.Navigator>
   );
 };

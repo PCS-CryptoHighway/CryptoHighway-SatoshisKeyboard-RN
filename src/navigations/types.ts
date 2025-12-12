@@ -42,6 +42,7 @@ export type GameStackParamList = {
   PVPArena: undefined;
   MergeFall: undefined;
   Market: undefined;
+  LFA: undefined;
 };
 
 export type CryptoHighwayTabParamList = {

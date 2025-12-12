@@ -53,12 +53,12 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
     <View style={baseTradeCardStyles.block}>
       <InfoRow
         label={'Size ' + leverage + 'X'}
-        value={formatSmartPrice(size)}
+        value={'$' + formatSmartPrice(size)}
       />
       {/* <Text style={styles.leverage}>
           {leverage === 1 ? 'HOLD' : `${leverage}X`}
         </Text> */}
-      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
+      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
     </View>
   );
 };
@@ -78,8 +78,8 @@ export const TradeLowerBody: React.FC<TradeLowerBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={formatSmartPrice(entryPrice)} />
-      <InfoRow label="Close Price" value={formatSmartPrice(closePrice)} />
+      <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />
+      <InfoRow label="Close Price" value={'$' + formatSmartPrice(closePrice)} />
       <InfoRow label="Close Reason" value={closeReason} />
       <InfoRow label="Closed At" value={closedAt} />
     </View>

@@ -25,12 +25,10 @@ import {
 import { useCurrentSignal, useSignalPositions } from '../../hook/signal.hook';
 import { SilkroadTabParamList } from '../../navigations/types';
 import { NavigationProp } from '@react-navigation/native';
-import TabHeader from '../../components/TabHeader';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
-import LFA from '../../components/LFA/LFA';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -65,11 +63,6 @@ const SignalScreen = () => {
       setRefreshing(false);
     }
   }, [refetchSignal, refetchPositions]);
-
-  const handleTitlePress = useCallback(() => {
-    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
-    onRefresh();
-  }, [onRefresh]);
 
   const handleCardPress = useCallback(() => {
     navigation.navigate('Game', { screen: 'Market' });
@@ -132,13 +125,6 @@ const SignalScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <TabHeader
-        title="Signal"
-        onTitlePress={handleTitlePress}
-        onAvatarPress={() =>
-          navigation.navigate('Profile', { screen: 'Profile' })
-        }
-      />
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
       <View style={styles.listContainer}>
         <FlatList
@@ -165,7 +151,6 @@ const SignalScreen = () => {
           }
         />
       </View>
-      <LFA style={styles.floatingButtonContainer} />
     </View>
   );
 };

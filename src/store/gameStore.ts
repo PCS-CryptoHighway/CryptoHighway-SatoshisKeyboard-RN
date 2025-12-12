@@ -8,7 +8,8 @@ export type SelectedGame =
   | 'Market'
   | 'MineRift'
   | 'MergeFall'
-  | 'PVPArena';
+  | 'PVPArena'
+  | 'LFA';
 
 type GameState = {
   selectedGame: SelectedGame;

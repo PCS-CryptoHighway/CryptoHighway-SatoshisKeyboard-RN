@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 
+// LFA görünürlük modları
+export type LFAVisibility = 'everywhere' | 'signalOnly' | 'hidden';
+
 interface LFAState {
   combo: number;
   cps: number;
@@ -9,12 +12,14 @@ interface LFAState {
   maxIdleTime: number;
   isOnegetsuActive: boolean;
   accumulator: number;
+  visibility: LFAVisibility;
 
   setItems: (items: ILFAGameItem[]) => void;
   click: () => void;
   tick: (amountToAdd: number) => void;
   resetGame: () => void;
   claim: () => void;
+  setVisibility: (visibility: LFAVisibility) => void;
 }
 
 export const useLFAStore = create<LFAState>((set, get) => ({
@@ -25,6 +30,7 @@ export const useLFAStore = create<LFAState>((set, get) => ({
   maxIdleTime: 100 * 1000,
   isOnegetsuActive: false,
   accumulator: 0,
+  visibility: 'everywhere',
 
   setItems: items => set({ items }),
 
@@ -111,4 +117,6 @@ export const useLFAStore = create<LFAState>((set, get) => ({
       }
     }
   },
+
+  setVisibility: visibility => set({ visibility }),
 }));

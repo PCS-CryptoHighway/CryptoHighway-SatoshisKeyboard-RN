@@ -51,8 +51,8 @@ export const PositionUpperBody: React.FC<PositionUpperBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={formatSmartPrice(size)} />
-      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
+      <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
+      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
     </View>
   );
 };
@@ -76,18 +76,27 @@ export const PositionLowerBody: React.FC<PositionLowerBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={formatSmartPrice(entryPrice)} />
+      <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />
       <CurrentPriceRow
         label="Current Price"
         symbol={symbol}
         initialPrice={formatSmartPrice(entryPrice)}
       />
-      <InfoRow label="Liq. Price" value={formatSmartPrice(liqudationPrice)} />
+      <InfoRow
+        label="Liq. Price"
+        value={'$' + formatSmartPrice(liqudationPrice)}
+      />
       {takeProfitPrice && (
-        <InfoRow label="TP Price" value={formatSmartPrice(takeProfitPrice)} />
+        <InfoRow
+          label="TP Price"
+          value={'$' + formatSmartPrice(takeProfitPrice)}
+        />
       )}
       {stopLossPrice && (
-        <InfoRow label="SL Price" value={formatSmartPrice(stopLossPrice)} />
+        <InfoRow
+          label="SL Price"
+          value={'$' + formatSmartPrice(stopLossPrice)}
+        />
       )}
       {harvested && <InfoRow label="Harvested" value={''} />}
     </View>

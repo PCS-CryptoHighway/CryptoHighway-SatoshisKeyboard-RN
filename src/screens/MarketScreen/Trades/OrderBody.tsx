@@ -45,8 +45,8 @@ export const OrderUpperBody: React.FC<OrderUpperBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={formatSmartPrice(size)} />
-      <InfoRow label="Net Value" value={formatSmartPrice(marginUsd)} />
+      <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
+      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
     </View>
   );
 };
@@ -66,17 +66,23 @@ export const OrderLowerBody: React.FC<OrderLowerBodyProps> = ({
 }) => {
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Limit Price" value={formatSmartPrice(entryPrice)} />
+      <InfoRow label="Limit Price" value={'$' + formatSmartPrice(entryPrice)} />
       <CurrentPriceRow
         label="Current Price"
         symbol={symbol}
         initialPrice={formatSmartPrice(entryPrice)}
       />
       {takeProfitPrice && (
-        <InfoRow label="TP Price" value={formatSmartPrice(takeProfitPrice)} />
+        <InfoRow
+          label="TP Price"
+          value={'$' + formatSmartPrice(takeProfitPrice)}
+        />
       )}
       {stopLossPrice && (
-        <InfoRow label="SL Price" value={formatSmartPrice(stopLossPrice)} />
+        <InfoRow
+          label="SL Price"
+          value={'$' + formatSmartPrice(stopLossPrice)}
+        />
       )}
     </View>
   );
