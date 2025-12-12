@@ -30,7 +30,7 @@ import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
-import ComboBar from '../../components/CenterBar';
+import LFA from '../../components/LFA/LFA';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -165,7 +165,7 @@ const SignalScreen = () => {
           }
         />
       </View>
-      <ComboBar style={styles.floatingButtonContainer} />
+      <LFA style={styles.floatingButtonContainer} />
     </View>
   );
 };

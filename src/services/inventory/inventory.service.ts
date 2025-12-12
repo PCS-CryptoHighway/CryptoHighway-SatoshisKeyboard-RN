@@ -1,5 +1,5 @@
 import { apiClient, ListParams } from '../apiClient';
-import { IUserItem } from './inventory.types';
+import { ILFAGameItem, IUserItem } from './inventory.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 
@@ -31,6 +31,26 @@ export const getUserItems = async (
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
     logger.error('getUserItems error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getLFAGameItems = async (userId: string) => {
+  try {
+    const { data, error } = await apiClient.get<ILFAGameItem[]>(
+      `/users/${userId}/items/game/lfa`,
+    );
+    if (error) {
+      logger.error('getLFAGameItems error', error);
+      throw toAppError(error);
+    }
+    logger.info('getLFAGameItems success', {
+      userId,
+      count: data.length,
+    });
+    return { data };
+  } catch (error) {
+    logger.error('getLFAGameItems error', error);
     throw toAppError(error);
   }
 };

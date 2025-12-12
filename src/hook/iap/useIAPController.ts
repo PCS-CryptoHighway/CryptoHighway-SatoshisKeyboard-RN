@@ -88,14 +88,9 @@ export const useIAPController = ({
       try {
         await handlePurchaseSuccess(purchase);
 
-        const matchedItem = backendItems.find(
-          i => i.googleProductId === purchase.productId,
-        );
-        const isConsumable = !!matchedItem?.currency;
-
         await finishTransaction({
           purchase,
-          isConsumable,
+          isConsumable: false,
         });
 
         Alert.alert('Success', 'Purchase Successful!');
