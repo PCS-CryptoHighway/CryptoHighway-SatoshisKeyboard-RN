@@ -15,7 +15,7 @@ export default StyleSheet.create({
   floatingButtonContainer: {
     position: 'absolute',
     bottom: verticalScale(20),
-    right: width / 2 - horizontalScale(130) / 2,
+    right: width / 2 - horizontalScale(160) / 2,
     zIndex: 999,
   },
 });

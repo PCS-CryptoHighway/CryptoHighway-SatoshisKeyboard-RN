@@ -29,11 +29,13 @@ import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
+import LFA from '../../components/LFA/LFA';
+import { useLFAStore } from '../../store/LFA/LFAStore';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
-
+  const visibility = useLFAStore(state => state.visibility);
   const flatListRef = useRef<FlatList<IPosition>>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -151,6 +153,9 @@ const SignalScreen = () => {
           }
         />
       </View>
+      {visibility === 'signalOnly' && (
+        <LFA style={styles.floatingButtonContainer} />
+      )}
     </View>
   );
 };
