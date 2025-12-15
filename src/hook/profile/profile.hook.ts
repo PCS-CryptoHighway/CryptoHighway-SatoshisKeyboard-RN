@@ -42,8 +42,10 @@ export const useWallet = () => {
     queryFn: async () => {
       return await getWallet(user?.uid ?? '');
     },
-    staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 30,
     gcTime: 1000 * 60 * 30,
+    refetchInterval: 1000 * 30,
+    refetchIntervalInBackground: false,
     enabled: !!user?.uid,
   });
 };

@@ -126,7 +126,6 @@ export const useIAPController = ({
     try {
       setProcessingSku(sku);
       iapLogger.info('Requesting purchase...', sku);
-
       const purchaseParams: RequestPurchaseProps = Platform.select({
         android: {
           type: 'in-app',

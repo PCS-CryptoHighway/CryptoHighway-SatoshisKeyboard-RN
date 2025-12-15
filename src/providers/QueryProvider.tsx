@@ -11,10 +11,12 @@ import { AppState, AppStateStatus } from 'react-native';
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5,
+      staleTime: 1000 * 60 * 3,
+      refetchInterval: 1000 * 60 * 3,
+      refetchIntervalInBackground: false,
       retry: false,
       refetchOnReconnect: true,
-      refetchOnMount: false,
+      refetchOnMount: true,
       refetchOnWindowFocus: false,
     },
   },

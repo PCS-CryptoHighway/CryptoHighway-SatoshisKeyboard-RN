@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, ActivityIndicator } from 'react-native';
 import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -67,11 +67,15 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
       keyExtractor={(item: IUserItem) => item.id}
       ListHeaderComponent={Header}
       ListEmptyComponent={
-        !isLoading ? (
+        isLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={theme.colors.primary} />
+          </View>
+        ) : (
           <View style={styles.emptyStateContainer}>
             <InventoryEmptyState />
           </View>
-        ) : null
+        )
       }
       contentContainerStyle={styles.listContent}
       nestedScrollEnabled
@@ -117,5 +121,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: verticalScale(40),
+  },
+  loadingContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: verticalScale(60),
   },
 });

@@ -95,9 +95,10 @@ export const useBuyStoreItem = (id: string) => {
     mutationFn: async () => {
       await buyStoreItem(id);
     },
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
-      queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
+      queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
     },
   });
 };
@@ -109,59 +110,38 @@ export const useBidStoreItem = (id: string) => {
     mutationFn: async ({ bid, note }: BidStoreItemPayload) => {
       await bidStoreItem(id, { bid, note });
     },
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
-      queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
+      queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
     },
   });
 };
 
 export const useAddStoreItem = () => {
   const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
   return useMutation({
-    mutationFn: async ({
-      userItemId,
-      price,
-      quantity,
-      note,
-    }: AddStoreItemPayload) => {
-      await addStoreItems({ userItemId, price, quantity, note });
+    mutationFn: async (payload: AddStoreItemPayload) => {
+      await addStoreItems(payload);
     },
-    onSuccess: (_, variables) => {
-      const uid = useAuthStore.getState().user?.uid;
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
-      if (uid) {
-        queryClient.setQueryData<InfiniteData<UserItemsPage>>(
-          ['user-items', uid],
-          old => {
-            if (!old) return old;
-            return {
-              ...old,
-              pages: old.pages.map(page => ({
-                ...page,
-                data: page.data.map(item => {
-                  if (item.id !== variables.userItemId) {
-                    return item;
-                  }
-                  const currentAvailable =
-                    item.availableQuantity ?? item.quantity ?? 0;
-                  const nextAvailable = Math.max(
-                    0,
-                    currentAvailable - variables.quantity,
-                  );
-                  return {
-                    ...item,
-                    availableQuantity: nextAvailable,
-                  };
-                }),
-              })),
-            };
-          },
-        );
-        queryClient.invalidateQueries({ queryKey: ['user-items', uid] });
-      } else {
-        queryClient.invalidateQueries({ queryKey: ['user-items'] });
-      }
+      queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
+    },
+  });
+};
+
+export const useDeleteStoreItem = (id: string) => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+  return useMutation({
+    mutationFn: async () => {
+      await deleteStoreItem(id);
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+      queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
     },
   });
 };
@@ -170,40 +150,15 @@ export const usePurchase = () => {
   const queryClient = useQueryClient();
   const user = useAuthStore(state => state.user);
   return useMutation({
-    mutationFn: async ({
-      provider,
-      type,
-      caravanItemId,
-      topupId,
-      receipt,
-    }: PurchasePayload) => {
-      await purchase({ provider, type, caravanItemId, topupId, receipt });
+    mutationFn: async (payload: PurchasePayload) => {
+      await purchase(payload);
     },
-    onSuccess: (_data, variables) => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
-      if (variables.type === 'TOPUP') {
-        queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
-        queryClient.invalidateQueries({ queryKey: ['top-ups'] });
-      } else if (variables.type === 'ITEM') {
-        if (user?.uid) {
-          queryClient.invalidateQueries({ queryKey: ['user-items', user.uid] });
-        } else {
-          queryClient.invalidateQueries({ queryKey: ['user-items'] });
-        }
-        queryClient.invalidateQueries({ queryKey: ['caravan-items'] });
-      }
-    },
-  });
-};
-
-export const useDeleteStoreItem = (id: string) => {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async () => {
-      await deleteStoreItem(id);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] });
+      queryClient.invalidateQueries({ queryKey: ['top-ups'] });
+      queryClient.invalidateQueries({ queryKey: ['caravan-items'] });
+      queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
     },
   });
 };

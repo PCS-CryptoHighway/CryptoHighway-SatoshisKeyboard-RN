@@ -9,6 +9,7 @@ export const useUserItems = () => {
     queryKey: ['user-items', uid],
     initialPageParam: '',
     enabled: !!uid,
+    gcTime: 0,
     queryFn: async ({ pageParam }) => {
       const { data, cursor, limit } = await getUserItems(uid!, {
         cursor: pageParam,

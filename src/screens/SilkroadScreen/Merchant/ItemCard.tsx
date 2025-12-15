@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
 import { getCurrencySymbol } from '../../../utils/price';
 import { formatNumberShort } from '../../../utils/price';
+import { CountCircular } from '../../../components/CountCircular';
 
 type ItemCardProps = {
   imageUrl: string;
@@ -105,10 +106,15 @@ const ItemCard: React.FC<ItemCardProps> = ({
       onPress={handleOpenItem}
     >
       {isOwner ? <View style={styles.ribbon} /> : null}
-      <View style={{ flexDirection: 'row' }}>
+      <View style={styles.leftContent}>
         <Image source={{ uri: imageUrl }} style={styles.image} />
+        <CountCircular count={quantity ?? 1} />
         <View style={styles.textColumn}>
-          <Text style={[styles.name, { color: theme.colors.onBackground }]}>
+          <Text
+            style={[styles.name, { color: theme.colors.onBackground }]}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
             {name}
           </Text>
           <Text
@@ -120,7 +126,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
           </Text>
         </View>
       </View>
-      <Text style={[styles.name, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.price, { color: theme.colors.onBackground }]}>
         {formatNumberShort(price) + ' ' + getCurrencySymbol(currency)}
       </Text>
     </TouchableOpacity>
@@ -140,13 +146,30 @@ const styles = StyleSheet.create({
     width: '100%',
     overflow: 'hidden',
   },
+  leftContent: {
+    flexDirection: 'row',
+    flex: 1,
+    flexShrink: 1,
+    overflow: 'hidden',
+    alignItems: 'center',
+  },
   image: {
     height: moderateScale(32),
     width: moderateScale(32),
     marginRight: horizontalScale(10),
+    flexShrink: 0,
   },
   textColumn: {
-    maxWidth: horizontalScale(180),
+    flex: 1,
+    flexShrink: 1,
+    marginLeft: horizontalScale(12),
+    overflow: 'hidden',
+  },
+  price: {
+    ...TYPOGRAPHY.bodySmall,
+    fontFamily: 'DMSans-Medium',
+    flexShrink: 0,
+    marginLeft: horizontalScale(8),
   },
   ribbon: {
     position: 'absolute',
