@@ -217,7 +217,11 @@
       "deleteListingTitle": "Delete listing?",
       "deleteListingDescription": "This will remove your listing from the market. You can't undo this action.",
       "deleteListingCancel": "Cancel",
-      "deleteListingConfirm": "Delete"
+      "deleteListingConfirm": "Delete",
+      "insufficientFundsTitle": "Insufficient Funds",
+      "insufficientFundsMessage": "You don't have enough balance to purchase this item.",
+      "insufficientFundsBalance": "Your balance: {{balance}} {{currency}}",
+      "insufficientFundsPrice": "Item price: {{price}} {{currency}}"
     }
   },
   "linkSolanaWallet": {

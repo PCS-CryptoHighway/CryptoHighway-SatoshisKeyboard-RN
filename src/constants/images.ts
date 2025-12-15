@@ -23,4 +23,5 @@ export const IMAGES = {
   equipment: require('../assets/images/equipment.png'),
   lfa: require('../assets/images/lfa.png'),
   market: require('../assets/images/market.png'),
+  error2: require('../assets/images/error2.png'),
 };

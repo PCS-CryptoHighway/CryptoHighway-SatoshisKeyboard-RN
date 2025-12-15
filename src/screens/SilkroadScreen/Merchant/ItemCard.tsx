@@ -96,7 +96,11 @@ const ItemCard: React.FC<ItemCardProps> = ({
           );
         },
       },
-      { allowBackdropClose: true },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['55%', '85%'],
+        initialSnapIndex: 0,
+      },
     );
   };
 

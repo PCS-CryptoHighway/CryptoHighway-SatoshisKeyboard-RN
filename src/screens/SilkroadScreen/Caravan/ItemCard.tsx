@@ -23,7 +23,7 @@ import LinearGradient from 'react-native-linear-gradient';
 type ItemCardProps = {
   id: string;
   name: string;
-  image: any;
+  imageUrl: string;
   endsAt: string;
   style?: StyleProp<ViewStyle>;
   priceLabel: string;
@@ -35,7 +35,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
   style,
   name,
   id,
-  image,
+  imageUrl,
   endsAt,
   priceLabel,
   onBuy,
@@ -97,7 +97,11 @@ const ItemCard: React.FC<ItemCardProps> = ({
           { backgroundColor: theme.colors.background },
         ]}
       >
-        <Image source={image} style={styles.itemImage} resizeMode="contain" />
+        <Image
+          source={{ uri: imageUrl }}
+          style={styles.itemImage}
+          resizeMode="contain"
+        />
         <Text style={[styles.nameText, { color: theme.colors.onBackground }]}>
           {name}
         </Text>

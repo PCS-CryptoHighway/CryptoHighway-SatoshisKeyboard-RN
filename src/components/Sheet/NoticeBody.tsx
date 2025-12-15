@@ -28,7 +28,11 @@ export const NoticeBody: React.FC<Props> = ({ id, props }) => {
           {props.title}
         </Text>
       ) : null}
-      <Text style={styles.msg}>{props.message}</Text>
+      {props.message ? (
+        <Text style={[styles.msg, { color: theme.colors.text.muted2 }]}>
+          {props.message}
+        </Text>
+      ) : null}
 
       {props.primaryAction ? (
         <Pressable style={styles.btn} onPress={props.primaryAction.onPress}>
@@ -42,8 +46,8 @@ export const NoticeBody: React.FC<Props> = ({ id, props }) => {
 const styles = StyleSheet.create({
   wrap: {
     alignItems: 'center',
-    paddingTop: verticalScale(40),
-    paddingBottom: verticalScale(60),
+    paddingTop: verticalScale(16),
+    paddingBottom: verticalScale(32),
   },
   icon: { marginBottom: verticalScale(12) },
   title: { fontSize: moderateScale(16), fontFamily: 'DMSans-SemiBold' },

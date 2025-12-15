@@ -18,6 +18,7 @@ type NoteFieldProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   style?: StyleProp<ViewStyle>;
+  onFocus?: () => void;
 };
 
 export const NoteField = ({
@@ -25,6 +26,7 @@ export const NoteField = ({
   onChange,
   placeholder,
   style,
+  onFocus,
 }: NoteFieldProps) => {
   const { theme } = useTheme();
   return (
@@ -46,6 +48,7 @@ export const NoteField = ({
         multiline={true}
         numberOfLines={3}
         textAlignVertical="top"
+        onFocus={onFocus}
       />
     </View>
   );

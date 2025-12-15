@@ -21,7 +21,6 @@ import { COLORS } from '../../../theme/colors';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import TopUpBackgroundImage from './TopUpBackgroundImage';
 import ItemCard from './ItemCard';
-import { IMAGES } from '../../../constants/images';
 import {
   useCaravanItems,
   useTopUps,
@@ -210,7 +209,7 @@ const Caravan = () => {
       <ItemCard
         id={item.id}
         name={item.name}
-        image={IMAGES.default_item_image}
+        imageUrl={item.imageUrl}
         endsAt={item.endsAt}
         priceLabel={resolvePriceLabel(item)}
         onBuy={() => handleBuyPress(item)}

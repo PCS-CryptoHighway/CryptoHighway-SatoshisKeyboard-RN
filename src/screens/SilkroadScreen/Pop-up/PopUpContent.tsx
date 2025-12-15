@@ -19,8 +19,11 @@ import {
 import { IMAGES } from '../../../constants/images';
 import { NoteField } from '../../../components/NoteField';
 import { COLORS } from '../../../theme/colors';
-import { SheetAPI } from '../../../store/sheetStore';
+import { SheetAPI, useSheetStore } from '../../../store/sheetStore';
 import { usePopupStore } from '../../../store/popupStore';
+import { useWallet } from '../../../hook/profile/profile.hook';
+import { AppError } from '../../../utils/error';
+import { getCurrencySymbol } from '../../../utils/price';
 
 type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
@@ -36,6 +39,14 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
     useBidStoreItem(item.id);
   const { mutateAsync: buyStoreItemAsync, isPending: isBuyPending } =
     useBuyStoreItem(item.id);
+  const { data: wallet } = useWallet();
+  const presentSheet = useSheetStore(state => state.present);
+
+  const handleNoteFocus = () => {
+    if (presentSheet?.id) {
+      SheetAPI.update(presentSheet.id, { initialSnapIndex: 1 });
+    }
+  };
 
   useEffect(() => {
     if (isBidMode) {
@@ -59,7 +70,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
     try {
       await buyStoreItemAsync();
       setItem(null);
-      SheetAPI.open('notice', {
+      SheetAPI.replace('notice', {
         icon: (
           <Image
             source={IMAGES.success}
@@ -70,7 +81,37 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         title: t('purchaseSuccess'),
       });
     } catch (error) {
-      console.error('handleBuy', error);
+      const appError = error as AppError;
+      if (
+        appError?.code === 'INSUFFICIENT_GOLD' ||
+        appError?.code === 'INSUFFICIENT_USD'
+      ) {
+        const userBalance =
+          item.currency === 'GOLD'
+            ? wallet?.goldBalance ?? '0'
+            : wallet?.usdBalance ?? '0';
+        const currencySymbol = getCurrencySymbol(item.currency);
+
+        SheetAPI.replace('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('insufficientFundsTitle'),
+          message: `${t('insufficientFundsMessage')}\n\n${t(
+            'insufficientFundsBalance',
+            { balance: userBalance, currency: currencySymbol },
+          )}\n${t('insufficientFundsPrice', {
+            price: item.price,
+            currency: currencySymbol,
+          })}`,
+        });
+      } else {
+        console.error('handleBuy', error);
+      }
     }
   };
 
@@ -99,6 +140,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         onChange={setNoteText}
         placeholder={t('notePlaceholder')}
         style={styles.input}
+        onFocus={handleNoteFocus}
       />
       <Spacer height={verticalScale(32)} />
       <View style={styles.actionsRow}>
