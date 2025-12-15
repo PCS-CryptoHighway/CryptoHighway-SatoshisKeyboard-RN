@@ -22,4 +22,5 @@ export const IMAGES = {
   gold: require('../assets/images/gold-icon.png'),
   equipment: require('../assets/images/equipment.png'),
   lfa: require('../assets/images/lfa.png'),
+  market: require('../assets/images/market.png'),
 };

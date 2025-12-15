@@ -111,21 +111,21 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
     () => [
       {
         name: 'Market',
-        icon: IMAGES.minerift,
+        icon: IMAGES.market,
         onPress: () => handleSelectGame('Market'),
       },
       {
-        name: 'PVP Arena',
+        name: 'FightArena',
         icon: IMAGES.minerift,
         onPress: () => handleSelectGame('PVPArena'),
       },
       {
-        name: 'Mine Rift',
+        name: 'MineRift',
         icon: IMAGES.minerift,
         onPress: () => handleSelectGame('MineRift'),
       },
       {
-        name: 'Merge Fall',
+        name: 'MergeFall',
         icon: IMAGES.minerift,
         onPress: () => handleSelectGame('MergeFall'),
       },

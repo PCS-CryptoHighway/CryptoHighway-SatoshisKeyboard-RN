@@ -46,8 +46,11 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
 
   const [username, setUsername] = useState(sanitizeGoogleName(name));
-  const [selectedAvatar, setSelectedAvatar] =
-    useState<ImageSourcePropType | null>(null);
+  const [selectedAvatar, setSelectedAvatar] = useState<string | undefined>(
+    undefined,
+  );
+
+  console.log('selectedAvatar', selectedAvatar);
 
   const [isUsernameValid, setIsUsernameValid] = useState(
     () => validateUsername(sanitizeGoogleName(name)).isValid,
@@ -93,6 +96,8 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
       const { data, error } = await createProfile({
         username,
         platform: Platform.OS.toUpperCase(),
+        avatarUrl: selectedAvatar ?? undefined,
+        name,
       });
       if (error) return;
       setAuthenticated(true);
@@ -120,8 +125,8 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
           <AvatarSelect
             value={username}
             onChange={setUsername}
-            onAvatarChange={({ image }) => {
-              setSelectedAvatar(image);
+            onAvatarChange={({ url }) => {
+              setSelectedAvatar(url);
             }}
           />
         )}

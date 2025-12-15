@@ -8,6 +8,7 @@ export interface IProfile {
 }
 
 export interface ICreateProfile {
+  name?: string;
   username: string;
   platform: string;
   avatarUrl?: string;

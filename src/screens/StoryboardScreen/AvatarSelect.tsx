@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  ImageSourcePropType,
   Pressable,
   StyleSheet,
   Text,
@@ -12,19 +11,19 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Avatar from '../../components/Avatar';
-import { IMAGES } from '../../constants/images';
 import Edit from '../../assets/icons/edit.svg';
 import { useAvatarSelect } from '../../hook/useAvatarSelect';
 import { useMemo, useRef, useState } from 'react';
 import Filter from './Filter';
 import { TYPOGRAPHY } from '../../theme/typography';
 
+// Props artık ImageSourcePropType beklemiyor, string bekliyor
 type AvatarSelectProps = {
   value: string;
   onChange: (value: string) => void;
   onAvatarChange?: (payload: {
     id: string;
-    image: ImageSourcePropType;
+    url: string; // image yerine url
   }) => void;
 };
 
@@ -40,40 +39,36 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
 
   const { categories, filteredAvatars, avatars, filter, setFilter } =
     useAvatarSelect({
-      defaultFilter: 'animal',
+      defaultFilter: 'ANIMAL',
     });
 
   const [selectedAvatarId, setSelectedAvatarId] = useState<string | undefined>(
     undefined,
   );
-
   const inputRef = useRef<TextInput>(null);
 
-  const selectedAvatarImage = useMemo(() => {
-    const chosen = selectedAvatarId
-      ? avatars.find(a => a.avatarId === selectedAvatarId)?.image
-      : undefined;
-
-    if (chosen) return chosen;
-    if (filteredAvatars[0]) return filteredAvatars[0].image;
-
-    // fallback olarak animal avatar
-    return IMAGES.animal_avatar;
+  // String URL hesaplama
+  const selectedAvatarUrl = useMemo(() => {
+    // 1. Kullanıcı bir şeye tıkladıysa onu bul
+    if (selectedAvatarId) {
+      const chosen = avatars.find(a => a.avatarId === selectedAvatarId);
+      if (chosen) return chosen.url;
+    }
+    // 2. Tıklamadıysa listedeki ilk elemanı göster (Varsayılan)
+    if (filteredAvatars.length > 0) {
+      return filteredAvatars[0].url;
+    }
+    // 3. O da yoksa boş string (veya placeholder bir url)
+    return '';
   }, [selectedAvatarId, avatars, filteredAvatars]);
 
   const handleChange = (txt: string) => {
     if (txt.includes(' ')) {
-      // Boşlukları tamamen yok et
       const noSpace = txt.replace(/ /g, '').slice(0, 20);
-
-      // Yalnızca boşluk eklenmişse (başka değişiklik yoksa) hiç set etme → sıfır etki
       if (noSpace === value) return;
-
-      // Boşluk içeren paste vb. durumlarda boşluksuz halini set et
       onChange(noSpace);
       return;
     }
-    // Normal akış: boşluk yoksa direkt set et (max len güvence)
     onChange(txt.slice(0, 20));
   };
 
@@ -83,18 +78,24 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         {t('title')}
       </Text>
       <Spacer height={verticalScale(8)} />
-      <Avatar size={horizontalScale(120)} avatar={selectedAvatarImage} />
+
+      {/* Büyük Seçili Avatar */}
+      {/* Not: Avatar bileşenin source objesi beklediği için { uri: ... } yapıyoruz */}
+      <Avatar
+        size={horizontalScale(120)}
+        avatar={selectedAvatarUrl ? { uri: selectedAvatarUrl } : undefined}
+      />
+
       <View style={styles.usernameSection}>
         <TextInput
           ref={inputRef}
           style={[styles.username, { color: theme.colors.onBackground }]}
           value={value}
-          onChangeText={txt => handleChange(txt)}
+          onChangeText={handleChange}
           maxLength={20}
         />
         <Pressable
           onPress={() => {
-            console.log('tıklandı');
             inputRef.current?.focus();
           }}
         >
@@ -102,6 +103,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         </Pressable>
       </View>
       <Spacer height={verticalScale(40)} />
+
       <View style={styles.filterSection}>
         {categories.map(cat => (
           <Filter
@@ -113,6 +115,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         ))}
       </View>
       <Spacer height={verticalScale(22)} />
+
       <FlatList
         data={filteredAvatars}
         keyExtractor={item => item.avatarId}
@@ -123,14 +126,15 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         )}
         contentContainerStyle={{ paddingBottom: verticalScale(16) }}
         renderItem={({ item }) => {
-          const isSelected = selectedAvatarId === item.avatarId;
           return (
             <Avatar
               size={horizontalScale(105)}
-              avatar={item.image}
+              // Listeleme elemanlarında da string'i objeye çeviriyoruz
+              avatar={{ uri: item.url }}
               onPress={() => {
-                setSelectedAvatarId(item.avatarId),
-                  onAvatarChange?.({ id: item.avatarId, image: item.image });
+                setSelectedAvatarId(item.avatarId);
+                // Parent'a sadece string URL gönderiyoruz
+                onAvatarChange?.({ id: item.avatarId, url: item.url });
               }}
             />
           );
@@ -142,6 +146,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
 
 export default AvatarSelect;
 
+// Styles aynı kalabilir...
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
@@ -165,12 +170,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: horizontalScale(8),
-  },
-  gridItem: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: StyleSheet.hairlineWidth * 2,
-    borderRadius: horizontalScale(12),
-    overflow: 'hidden',
   },
 });

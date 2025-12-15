@@ -199,7 +199,11 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
               />
             ),
           },
-          { snapPoints: ['40%', '75%'], wrapWithBase: true },
+          {
+            snapPoints: ['40%', '75%'],
+            wrapWithBase: true,
+            initialSnapIndex: 0,
+          },
         );
       },
       [],

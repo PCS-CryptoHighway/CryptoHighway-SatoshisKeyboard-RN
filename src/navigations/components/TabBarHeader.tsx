@@ -9,8 +9,7 @@ import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { triggerFullRefresh } from '../../store/refreshStore';
-
-const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3'; // geçici varsayılan url
+import { useProfile } from '../../hook/profile/profile.hook';
 
 type TabHeaderProps = BottomTabHeaderProps | NativeStackHeaderProps;
 
@@ -21,6 +20,7 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
 }) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const { data: profile } = useProfile();
   const title =
     typeof options.headerTitle === 'string'
       ? options.headerTitle
@@ -60,7 +60,7 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.avatarBtn} onPress={handleProfilePress}>
-        <Image source={{ uri: DEFAULT_AVATAR }} style={[styles.avatar]} />
+        <Image source={{ uri: profile?.avatarUrl }} style={[styles.avatar]} />
       </TouchableOpacity>
     </View>
   );

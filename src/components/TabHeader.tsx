@@ -7,6 +7,7 @@ import { TYPOGRAPHY } from '../theme/typography';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { SilkroadTabParamList } from '../navigations/types';
 import React from 'react';
+import { useProfile } from '../hook/profile/profile.hook';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3';
 
@@ -20,7 +21,7 @@ const TabHeader = ({ title, onTitlePress, onAvatarPress }: TabHeaderProps) => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
-
+  const { data: profile } = useProfile();
   const handleAvatarPress =
     onAvatarPress ??
     (() => navigation.navigate('Profile', { screen: 'Profile' }));
@@ -51,7 +52,10 @@ const TabHeader = ({ title, onTitlePress, onAvatarPress }: TabHeaderProps) => {
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.avatarBtn} onPress={handleAvatarPress}>
-        <Image source={{ uri: DEFAULT_AVATAR }} style={[styles.avatar]} />
+        <Image
+          source={{ uri: profile?.avatarUrl || DEFAULT_AVATAR }}
+          style={[styles.avatar]}
+        />
       </TouchableOpacity>
     </View>
   );
