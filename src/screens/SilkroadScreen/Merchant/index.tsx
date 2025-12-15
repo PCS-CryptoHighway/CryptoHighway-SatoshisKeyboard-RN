@@ -36,8 +36,8 @@ const Merchant: React.FC<MerchantProps> = ({
   const { theme } = useTheme();
 
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<string>('all'); // <-- id olarak 'all'
-  const [sort, setSort] = useState<'asc' | 'desc'>('desc');
+  const [filter, setFilter] = useState<string>('all');
+  const [sort, setSort] = useState<'asc' | 'desc'>('asc');
 
   const searchInputRef = useRef<TextInput>(null);
 

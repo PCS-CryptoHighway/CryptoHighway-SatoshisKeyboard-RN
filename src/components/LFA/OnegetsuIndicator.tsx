@@ -14,6 +14,7 @@ import Animated, {
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import Circle from '../../assets/icons/circle.svg';
 import { useLFAStore } from '../../store/LFA/LFAStore';
+import { useLFASubmit } from '../../hook/LFA/lfa.hook';
 import { moderateScale } from '../../utils/metrics';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -32,6 +33,7 @@ const GLOW_COLOR = '#FFFFFF';
 const OnegetsuIndicator = () => {
   const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
   const hapticIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const { mutate: submitScore } = useLFASubmit();
 
   const [showOverlay, setShowOverlay] = useState(false);
   const clickCountRef = useRef(0);
@@ -186,8 +188,12 @@ const OnegetsuIndicator = () => {
 
     setTimeout(() => {
       setShowOverlay(false);
+      // Submit the click count when overlay closes
+      if (clickCountRef.current > 0) {
+        submitScore({ score: clickCountRef.current });
+      }
     }, OVERLAY_DURATION);
-  }, [isOnegetsuActive, triggerSlash]);
+  }, [isOnegetsuActive, triggerSlash, submitScore]);
 
   const handleOverlayPress = useCallback(() => {
     clickCountRef.current += 1;

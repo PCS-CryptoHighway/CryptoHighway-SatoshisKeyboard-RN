@@ -58,7 +58,7 @@ interface LFASubmitPayload {
 }
 
 const lfaSubmit = async (payload: LFASubmitPayload) => {
-  const { error } = await apiClient.post(`lfa/submit`, {
+  const { error } = await apiClient.post(`lfa/score`, {
     combo: payload.score,
   });
   if (error) {

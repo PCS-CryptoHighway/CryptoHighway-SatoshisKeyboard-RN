@@ -27,6 +27,7 @@ const GAME_OPTIONS: LeaderboardTitle[] = [
   'wallet',
   'fightarena',
   'minerift',
+  'lfa',
 ];
 
 const periodLabelKey = (period: LeaderboardPeriod) => {

@@ -3,7 +3,8 @@ export type LeaderboardTitle =
   | 'mergefall'
   | 'wallet'
   | 'fightarena'
-  | 'minerift';
+  | 'minerift'
+  | 'lfa';
 
 export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MOUNTHLY' | 'ALL_TIME';
 

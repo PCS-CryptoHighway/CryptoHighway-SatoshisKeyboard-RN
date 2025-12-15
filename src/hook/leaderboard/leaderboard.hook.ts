@@ -24,6 +24,8 @@ export const useLeaderboard = (
   useInfiniteQuery<LeaderboardPage>({
     queryKey: ['leaderboard', title, period],
     initialPageParam: '',
+    staleTime: 0,
+    refetchOnMount: 'always',
     queryFn: async ({ pageParam }) => {
       console.log('[Leaderboard Hook] Fetching with params:', {
         title,

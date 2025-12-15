@@ -301,7 +301,8 @@
       "mergefall": "MergeFall",
       "wallet": "Wallet",
       "fightarena": "FightArena",
-      "minerift": "MineRift"
+      "minerift": "MineRift",
+      "lfa": "LFA"
     },
     "table": {
       "rank": "Rank",
