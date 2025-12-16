@@ -9,13 +9,16 @@ import { COLORS } from '../../../theme/colors';
 export default StyleSheet.create({
   timeContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingHorizontal: horizontalScale(8),
   },
   timeItem: {
-    width: horizontalScale(32),
-    height: verticalScale(16),
+    paddingHorizontal: horizontalScale(8),
+    paddingVertical: verticalScale(4),
+    borderRadius: moderateScale(4),
   },
   timeLabel: {
-    fontSize: moderateScale(12),
+    fontSize: moderateScale(11),
     fontFamily: 'DMSans-Medium',
     color: COLORS.textMutedDark2,
   },
@@ -70,8 +73,9 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   chartContainer: {
-    height: verticalScale(200),
+    height: verticalScale(220),
     width: horizontalScale(360),
     backgroundColor: COLORS.surfaceDark2,
+    borderRadius: moderateScale(4),
   },
 });

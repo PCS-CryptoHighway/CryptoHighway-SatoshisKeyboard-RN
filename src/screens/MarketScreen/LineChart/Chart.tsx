@@ -1,8 +1,348 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import styles from './styles';
-const Chart = () => {
-  return <View style={styles.chartContainer}></View>;
+import React, {
+  useMemo,
+  useEffect,
+  useRef,
+  useCallback,
+  useState,
+} from 'react';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { WebView, WebViewMessageEvent } from 'react-native-webview';
+import { useBinanceChart } from '../../../hook/useBinanceChart';
+import { useCoinStore } from '../../../store/coinStore';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import {
+  horizontalScale,
+  verticalScale,
+  moderateScale,
+} from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
+import { TimeOption } from './Time';
+
+type ChartProps = {
+  interval: TimeOption;
 };
 
-export default Chart;
+const Chart: React.FC<ChartProps> = ({ interval }) => {
+  const { theme } = useTheme();
+  const webViewRef = useRef<WebView>(null);
+  const selectedCoin = useCoinStore(state => state.selectedCoin);
+
+  const [isWebViewReady, setIsWebViewReady] = useState(false);
+
+  const { candles, isLoading, isLoadingMore, error, loadMore, hasMore } =
+    useBinanceChart({
+      symbol: selectedCoin,
+      interval,
+      limit: 300,
+    });
+
+  const isDark = theme.mode === 'dark';
+  const backgroundColor = isDark ? '#0D0D0D' : '#FFFFFF';
+  const textColor = isDark ? '#9CA3AF' : '#6B7280';
+  const gridColor = isDark ? '#1F1F1F' : '#E5E7EB';
+  const lineColor = theme.colors.primary;
+  const crosshairColor = isDark ? '#4B5563' : '#9CA3AF';
+
+  const userTimezone = useMemo(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch (e) {
+      return 'Europe/Istanbul';
+    }
+  }, []);
+
+  const chartHTML = useMemo(() => {
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { 
+      width: 100%; height: 100%; overflow: hidden;
+      background: ${backgroundColor}; 
+      touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #chart { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    const chartContainer = document.getElementById('chart');
+    
+    const formatTime = (time) => {
+        const date = new Date(time * 1000);
+        return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', hour12: false });
+    };
+
+    const chart = LightweightCharts.createChart(chartContainer, {
+      width: chartContainer.clientWidth,
+      height: chartContainer.clientHeight,
+      layout: {
+        background: { type: 'solid', color: '${backgroundColor}' },
+        textColor: '${textColor}',
+        fontFamily: "'DM Sans', sans-serif",
+      },
+      grid: {
+        vertLines: { color: '${gridColor}', style: 1 },
+        horzLines: { color: '${gridColor}', style: 1 },
+      },
+      crosshair: {
+        mode: LightweightCharts.CrosshairMode.Normal,
+        vertLine: {
+            color: '${crosshairColor}', width: 1, style: LightweightCharts.LineStyle.Dashed, labelBackgroundColor: '${lineColor}',
+        },
+        horzLine: {
+            color: '${crosshairColor}', width: 1, style: LightweightCharts.LineStyle.Dashed, labelBackgroundColor: '${lineColor}',
+        },
+      },
+      localization: {
+        locale: 'tr-TR',
+        timeFormatter: formatTime, 
+      },
+      timeScale: {
+        borderColor: '${gridColor}',
+        timeVisible: true,
+        secondsVisible: ${interval === '1s'},
+        fixLeftEdge: false,
+        rightOffset: 5,
+        tickMarkFormatter: (time, tickMarkType, locale) => {
+            const date = new Date(time * 1000);
+            if (${interval === '1s'}) {
+                 return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+            }
+            return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', hour12: false });
+        },
+      },
+      handleScroll: {
+        mouseWheel: true,
+        pressedMouseMove: true,
+        horzTouchDrag: true,
+        vertTouchDrag: false,
+      },
+      handleScale: {
+        axisPressedMouseMove: true,
+        mouseWheel: true,
+        pinch: true,
+      },
+      kineticScroll: {
+        touch: true,
+        mouse: true,
+      }
+    });
+
+    const lineSeries = chart.addAreaSeries({
+      lineColor: '${lineColor}',
+      lineWidth: 2,
+      topColor: '${lineColor}33',
+      bottomColor: '${lineColor}00',
+    });
+
+    chart.subscribeClick(() => {
+        chart.clearCrosshairPosition();
+    });
+
+    new ResizeObserver(entries => {
+      if (entries.length === 0 || entries[0].target !== chartContainer) { return; }
+      const newRect = entries[0].contentRect;
+      chart.applyOptions({ width: newRect.width, height: newRect.height });
+    }).observe(chartContainer);
+
+    let isRequestingMore = false;
+    
+    chart.timeScale().subscribeVisibleLogicalRangeChange((logicalRange) => {
+        // INFINITE SCROLL FIX: 
+        // 1. "from < 50" yaptık. Kullanıcı sola yaklaştığı an (daha çarpmadan) yüklemeye başla.
+        // 2. Debounce süresini 200ms yaptık, çok daha seri tepki verecek.
+        if (logicalRange && logicalRange.from < 50 && !isRequestingMore) {
+            isRequestingMore = true;
+            window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'loadMore' }));
+            setTimeout(() => { isRequestingMore = false; }, 200); 
+        }
+    });
+
+    window.clearData = () => {
+       lineSeries.setData([]);
+    };
+
+    window.setData = (data) => {
+        const sorted = data.sort((a, b) => a.time - b.time);
+        lineSeries.setData(sorted);
+        chart.timeScale().scrollToRealTime();
+    };
+
+    window.prependData = (data) => {
+        const currentData = lineSeries.data();
+        const newData = [...data, ...currentData];
+        newData.sort((a, b) => a.time - b.time);
+        lineSeries.setData(newData);
+    };
+
+    window.updateLast = (candle) => {
+        lineSeries.update(candle);
+        
+        const logicalRange = chart.timeScale().getVisibleLogicalRange();
+        if (logicalRange) {
+            const dataLength = lineSeries.data().length;
+            const distanceToRight = dataLength - logicalRange.to;
+            if (distanceToRight < 10) { 
+                chart.timeScale().scrollToRealTime();
+            }
+        }
+    };
+
+    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'ready' }));
+
+  </script>
+</body>
+</html>
+    `;
+  }, [
+    backgroundColor,
+    textColor,
+    gridColor,
+    lineColor,
+    crosshairColor,
+    interval,
+    userTimezone,
+  ]);
+
+  const prevCandlesLength = useRef(0);
+  const currentSymbol = useRef(selectedCoin);
+
+  useEffect(() => {
+    if (selectedCoin !== currentSymbol.current || interval) {
+      currentSymbol.current = selectedCoin;
+      prevCandlesLength.current = 0;
+
+      if (isWebViewReady && webViewRef.current) {
+        webViewRef.current.injectJavaScript(`window.clearData(); true;`);
+      }
+    }
+  }, [selectedCoin, interval, isWebViewReady]);
+
+  useEffect(() => {
+    if (
+      !candles ||
+      candles.length === 0 ||
+      !webViewRef.current ||
+      !isWebViewReady
+    )
+      return;
+
+    const formattedData = candles.map(c => ({
+      time: Math.floor(c.openTime / 1000),
+      value: c.close,
+    }));
+
+    if (prevCandlesLength.current === 0) {
+      formattedData.sort((a, b) => a.time - b.time);
+      webViewRef.current.injectJavaScript(
+        `window.setData(${JSON.stringify(formattedData)}); true;`,
+      );
+      prevCandlesLength.current = candles.length;
+    } else if (candles.length > prevCandlesLength.current && isLoadingMore) {
+      const diffCount = candles.length - prevCandlesLength.current;
+      const newHistoryChunk = formattedData.slice(0, diffCount);
+
+      webViewRef.current.injectJavaScript(
+        `window.prependData(${JSON.stringify(newHistoryChunk)}); true;`,
+      );
+      prevCandlesLength.current = candles.length;
+    } else if (candles.length >= prevCandlesLength.current) {
+      const lastCandle = formattedData[formattedData.length - 1];
+      webViewRef.current.injectJavaScript(
+        `window.updateLast(${JSON.stringify(lastCandle)}); true;`,
+      );
+      prevCandlesLength.current = candles.length;
+    }
+  }, [candles, isLoadingMore, isWebViewReady]);
+
+  const handleMessage = useCallback(
+    (event: WebViewMessageEvent) => {
+      try {
+        const message = JSON.parse(event.nativeEvent.data);
+        if (message.type === 'ready') {
+          setIsWebViewReady(true);
+        } else if (message.type === 'loadMore') {
+          if (hasMore && !isLoadingMore) {
+            loadMore();
+          }
+        }
+      } catch (e) {}
+    },
+    [hasMore, isLoadingMore, loadMore],
+  );
+
+  const showLoading = !isWebViewReady || (isLoading && candles.length === 0);
+
+  return (
+    <View style={styles.container}>
+      <WebView
+        ref={webViewRef}
+        source={{ html: chartHTML }}
+        style={[styles.webView, { opacity: showLoading ? 0 : 1 }]}
+        scrollEnabled={false}
+        bounces={false}
+        javaScriptEnabled={true}
+        domStorageEnabled={true}
+        originWhitelist={['*']}
+        onMessage={handleMessage}
+        androidLayerType="hardware"
+        renderToHardwareTextureAndroid={true}
+        nestedScrollEnabled={true}
+      />
+
+      {showLoading && (
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+        </View>
+      )}
+
+      {/* Pagination loader sadece kullanıcı çok hızlı çekip veriyi beklerse görünür */}
+      {isLoadingMore && isWebViewReady && candles.length > 0 && (
+        <View style={styles.paginationLoader}>
+          <ActivityIndicator size="small" color={theme.colors.primary} />
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default React.memo(Chart);
+
+const styles = StyleSheet.create({
+  container: {
+    height: verticalScale(240),
+    width: horizontalScale(360),
+    backgroundColor: COLORS.surfaceDark2,
+    borderRadius: moderateScale(8),
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  webView: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: COLORS.surfaceDark2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 20,
+  },
+  paginationLoader: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    zIndex: 10,
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    borderRadius: 20,
+    padding: 4,
+  },
+});

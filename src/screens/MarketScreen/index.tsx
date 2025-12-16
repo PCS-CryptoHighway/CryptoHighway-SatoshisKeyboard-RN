@@ -20,7 +20,8 @@ const MarketScreen = () => {
   const [tradeFilter, setTradeFilter] = useState<
     'positions' | 'orders' | 'trades'
   >('positions');
-  const [selectedTime, setSelectedTime] = useState<TimeOption>('1 m');
+  const [selectedTime, setSelectedTime] = useState<TimeOption>('1s');
+  const [isChartActive, setIsChartActive] = useState(false);
 
   useScreenRefresh('Market', listRef);
 
@@ -28,6 +29,14 @@ const MarketScreen = () => {
     (value: TimeOption) => setSelectedTime(value),
     [],
   );
+
+  const handleChartTouchStart = useCallback(() => {
+    setIsChartActive(true);
+  }, []);
+
+  const handleChartTouchEnd = useCallback(() => {
+    setIsChartActive(false);
+  }, []);
 
   const ListHeaderComponent = useMemo(() => {
     return (
@@ -37,12 +46,22 @@ const MarketScreen = () => {
         <Spacer height={verticalScale(8)} />
         <CoinList />
         <Spacer height={verticalScale(12)} />
-        <Chart />
+        <View
+          onTouchStart={handleChartTouchStart}
+          onTouchEnd={handleChartTouchEnd}
+          onTouchCancel={handleChartTouchEnd}
+        >
+          <Chart interval={selectedTime} />
+        </View>
         <Spacer height={verticalScale(12)} />
       </View>
     );
-  }, [handleTimeChange, selectedTime]);
-
+  }, [
+    handleTimeChange,
+    selectedTime,
+    handleChartTouchStart,
+    handleChartTouchEnd,
+  ]);
   const StickyFilterHeader = useMemo(() => {
     return (
       <View>
@@ -71,6 +90,7 @@ const MarketScreen = () => {
             filter={tradeFilter}
             ListHeaderComponent={ListHeaderComponent}
             StickyHeaderComponent={StickyFilterHeader}
+            scrollEnabled={!isChartActive}
           />
         </View>
         <Spacer height={verticalScale(12)} />

@@ -6,6 +6,7 @@ const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws';
 const logger = createUILogger('Service:Binance');
 
 export type BinanceInterval =
+  | '1s'
   | '1m'
   | '3m'
   | '5m'
@@ -67,18 +68,39 @@ export async function getKlines({
     params.append('endTime', String(endTime));
   }
 
+  const url = `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`;
+
   try {
-    const url = `${BINANCE_API_URL}/api/v3/klines?${params.toString()}`;
+    logger.info('getKlines request', { url, symbol, interval, limit, endTime });
+
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(`Status: ${response.status}`);
+      // Try to get error message from Binance
+      let errorMsg = `Status: ${response.status}`;
+      try {
+        const errorBody = await response.json();
+        errorMsg = `${response.status}: ${
+          errorBody.msg || JSON.stringify(errorBody)
+        }`;
+      } catch {
+        // Ignore parse error
+      }
+      throw new Error(errorMsg);
     }
 
     const payload: (number | string)[][] = await response.json();
+    logger.info('getKlines success', { symbol, count: payload.length });
     return payload.map(mapKlineArray);
   } catch (error) {
-    logger.error('getKlines error', { symbol, error });
+    logger.error('getKlines error', {
+      url,
+      symbol,
+      interval,
+      limit,
+      endTime,
+      error,
+    });
     throw error;
   }
 }
@@ -171,3 +193,80 @@ const mapKlineArray = (row: (number | string)[]): BinanceCandle => ({
   volume: Number(row[5]),
   closeTime: Number(row[6]),
 });
+
+// Kline/Candlestick WebSocket stream for real-time chart updates
+type KlineStreamParams = {
+  symbol: string;
+  interval: BinanceInterval;
+  onMessage: (candle: BinanceCandle) => void;
+  onError?: (error: Error) => void;
+};
+
+export function subscribeToKline({
+  symbol,
+  interval,
+  onMessage,
+  onError,
+}: KlineStreamParams): () => void {
+  const streamName = `${symbol.toLowerCase()}@kline_${interval}`;
+  let ws: WebSocket | null = null;
+  let reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
+  let isClosed = false;
+
+  const connect = () => {
+    if (isClosed) return;
+
+    try {
+      ws = new WebSocket(`${BINANCE_WS_URL}/${streamName}`);
+
+      ws.onmessage = event => {
+        try {
+          const data = JSON.parse(event.data);
+          if (!data || data.e !== 'kline') return;
+
+          const k = data.k;
+          const candle: BinanceCandle = {
+            openTime: Number(k.t),
+            closeTime: Number(k.T),
+            open: Number(k.o),
+            high: Number(k.h),
+            low: Number(k.l),
+            close: Number(k.c),
+            volume: Number(k.v),
+          };
+
+          onMessage(candle);
+        } catch (error) {
+          // Parse error, ignore
+        }
+      };
+
+      ws.onerror = (e: any) => {
+        const msg = e?.message || 'Kline WebSocket Error';
+        onError?.(new Error(msg));
+      };
+
+      ws.onclose = () => {
+        if (!isClosed) {
+          reconnectTimeout = setTimeout(connect, 3000);
+        }
+      };
+    } catch (err) {
+      onError?.(
+        err instanceof Error ? err : new Error('Kline connection failed'),
+      );
+      reconnectTimeout = setTimeout(connect, 3000);
+    }
+  };
+
+  connect();
+
+  return () => {
+    isClosed = true;
+    if (reconnectTimeout) clearTimeout(reconnectTimeout);
+    if (ws) {
+      ws.close();
+      ws = null;
+    }
+  };
+}

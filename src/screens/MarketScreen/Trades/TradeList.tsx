@@ -47,6 +47,7 @@ type TradeListProps = {
   StickyHeaderComponent?: React.ReactElement;
   enableButtons?: boolean;
   onPress?: () => void;
+  scrollEnabled?: boolean;
 };
 
 type MarketItem =
@@ -119,6 +120,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       StickyHeaderComponent,
       enableButtons = true,
       onPress,
+      scrollEnabled = true,
     },
     ref,
   ) => {
@@ -418,6 +420,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         refreshing={isRefreshing}
         onRefresh={handleRefresh}
         showsVerticalScrollIndicator={false}
+        scrollEnabled={scrollEnabled}
       />
     );
   },
