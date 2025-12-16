@@ -154,15 +154,15 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
     }).observe(chartContainer);
 
     let isRequestingMore = false;
+
+    window.loadingComplete = () => {
+        isRequestingMore = false;
+    };
     
     chart.timeScale().subscribeVisibleLogicalRangeChange((logicalRange) => {
-        // INFINITE SCROLL FIX: 
-        // 1. "from < 50" yaptık. Kullanıcı sola yaklaştığı an (daha çarpmadan) yüklemeye başla.
-        // 2. Debounce süresini 200ms yaptık, çok daha seri tepki verecek.
-        if (logicalRange && logicalRange.from < 50 && !isRequestingMore) {
+        if (logicalRange && logicalRange.from < 10 && !isRequestingMore) {
             isRequestingMore = true;
             window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'loadMore' }));
-            setTimeout(() => { isRequestingMore = false; }, 200); 
         }
     });
 
@@ -170,17 +170,40 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
        lineSeries.setData([]);
     };
 
+    // İLK YÜKLEME (En sağa atar)
     window.setData = (data) => {
         const sorted = data.sort((a, b) => a.time - b.time);
         lineSeries.setData(sorted);
         chart.timeScale().scrollToRealTime();
+        window.loadingComplete();
     };
 
-    window.prependData = (data) => {
-        const currentData = lineSeries.data();
-        const newData = [...data, ...currentData];
-        newData.sort((a, b) => a.time - b.time);
-        lineSeries.setData(newData);
+    // GEÇMİŞ YÜKLEME (Kullanıcının baktığı yeri korur - SCROLL FIX)
+    window.prependData = (newData) => {
+        const oldData = lineSeries.data();
+        const oldRange = chart.timeScale().getVisibleLogicalRange();
+        
+        // Yeni gelen veri ile eski veriyi birleştir
+        // Not: React zaten full listeyi gönderiyor, o yüzden direkt onu kullanacağız.
+        // Ama önce React'ten gelen full listenin ne kadarının yeni olduğunu anlamalıyız.
+        // Bu versiyonda React bize FULL listeyi atıyor ('newData' aslında full liste).
+        
+        const sortedFullData = newData.sort((a, b) => a.time - b.time);
+        lineSeries.setData(sortedFullData);
+
+        // --- KRİTİK NOKTA: SCROLL RESTORASYONU ---
+        // Eğer eski bir range varsa, yeni eklenen veri kadar sağa kaydır.
+        if (oldRange) {
+            const newItemsCount = sortedFullData.length - oldData.length;
+            if (newItemsCount > 0) {
+                chart.timeScale().setVisibleLogicalRange({
+                    from: oldRange.from + newItemsCount,
+                    to: oldRange.to + newItemsCount
+                });
+            }
+        }
+        
+        window.loadingComplete();
     };
 
     window.updateLast = (candle) => {
@@ -215,6 +238,7 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
   const prevCandlesLength = useRef(0);
   const currentSymbol = useRef(selectedCoin);
 
+  // Coin veya Interval değişince reset
   useEffect(() => {
     if (selectedCoin !== currentSymbol.current || interval) {
       currentSymbol.current = selectedCoin;
@@ -226,6 +250,16 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
     }
   }, [selectedCoin, interval, isWebViewReady]);
 
+  // Loading bitince kilidi aç
+  useEffect(() => {
+    if (!isLoadingMore && isWebViewReady) {
+      webViewRef.current?.injectJavaScript(
+        'if(window.loadingComplete) window.loadingComplete(); true;',
+      );
+    }
+  }, [isLoadingMore, isWebViewReady]);
+
+  // Data Injection
   useEffect(() => {
     if (
       !candles ||
@@ -241,20 +275,26 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
     }));
 
     if (prevCandlesLength.current === 0) {
+      // İLK YÜKLEME
       formattedData.sort((a, b) => a.time - b.time);
       webViewRef.current.injectJavaScript(
         `window.setData(${JSON.stringify(formattedData)}); true;`,
       );
       prevCandlesLength.current = candles.length;
     } else if (candles.length > prevCandlesLength.current && isLoadingMore) {
-      const diffCount = candles.length - prevCandlesLength.current;
-      const newHistoryChunk = formattedData.slice(0, diffCount);
+      // PAGINATION (DİKKAT: ARTIK FULL LİSTEYİ GÖNDERİYORUZ)
+      // Chunk yerine full listeyi 'prependData'ya atıyoruz.
+      // JS tarafı eski uzunlukla kıyaslayıp scroll'u düzeltecek.
+
+      // Güvenlik için sortlayalım
+      formattedData.sort((a, b) => a.time - b.time);
 
       webViewRef.current.injectJavaScript(
-        `window.prependData(${JSON.stringify(newHistoryChunk)}); true;`,
+        `window.prependData(${JSON.stringify(formattedData)}); true;`,
       );
       prevCandlesLength.current = candles.length;
     } else if (candles.length >= prevCandlesLength.current) {
+      // LIVE UPDATE
       const lastCandle = formattedData[formattedData.length - 1];
       webViewRef.current.injectJavaScript(
         `window.updateLast(${JSON.stringify(lastCandle)}); true;`,
@@ -272,6 +312,10 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
         } else if (message.type === 'loadMore') {
           if (hasMore && !isLoadingMore) {
             loadMore();
+          } else if (!hasMore) {
+            webViewRef.current?.injectJavaScript(
+              'window.loadingComplete(); true;',
+            );
           }
         }
       } catch (e) {}
@@ -304,7 +348,6 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
         </View>
       )}
 
-      {/* Pagination loader sadece kullanıcı çok hızlı çekip veriyi beklerse görünür */}
       {isLoadingMore && isWebViewReady && candles.length > 0 && (
         <View style={styles.paginationLoader}>
           <ActivityIndicator size="small" color={theme.colors.primary} />
