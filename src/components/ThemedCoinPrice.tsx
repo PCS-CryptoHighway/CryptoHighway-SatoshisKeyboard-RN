@@ -92,7 +92,7 @@ export const ThemedCoinPrice = memo(
     const displayText = isFallback ? fallbackText : `${prefix}${formattedPrice}`;
 
     return (
-      <AnimatedText style={[{ color: getColor() }, style, animatedStyle]}>
+      <AnimatedText style={[style, { color: getColor() }, animatedStyle]}>
         {displayText}
       </AnimatedText>
     );
@@ -148,7 +148,7 @@ export const ThemedCoinPriceSimple = memo(
     const displayText = isFallback ? fallbackText : `${prefix}${formattedPrice}`;
 
     return (
-      <Text style={[{ color: getColor(), opacity: isFallback ? 0.6 : 1 }, style]}>
+      <Text style={[style, { color: getColor(), opacity: isFallback ? 0.6 : 1 }]}>
         {displayText}
       </Text>
     );
