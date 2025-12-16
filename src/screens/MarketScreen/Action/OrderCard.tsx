@@ -15,14 +15,12 @@ import OrderInput from './OrderInput';
 type OrderCardProps = {
   livePrice: number | null;
   livePriceString?: string; // Orijinal Binance string formatı
-  livePriceDisplay: string;
   isFallback: boolean;
 };
 
 const OrderCard = ({
   livePrice,
   livePriceString,
-  livePriceDisplay,
   isFallback,
 }: OrderCardProps) => {
   const value = useOpenOrderStore(state => state.price);

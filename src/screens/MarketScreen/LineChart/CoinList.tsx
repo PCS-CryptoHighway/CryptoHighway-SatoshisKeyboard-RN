@@ -1,4 +1,4 @@
-import React, { useCallback, memo, useMemo } from 'react';
+import React, { useCallback, memo } from 'react';
 import { View, Text, Pressable, FlatList, ListRenderItem } from 'react-native';
 import styles from './styles';
 import { useFavorite } from '../../../hook/favorite/favorite.hook';
@@ -8,13 +8,7 @@ import StarIcon from '../../../assets/icons/star.svg';
 import StarIconFill from '../../../assets/icons/star-fill.svg';
 import SearchIcon from '../../../assets/icons/search.svg';
 import { moderateScale } from '../../../utils/metrics';
-import { useLiveTickerBatch } from '../../../hook/useLiveTicker';
-
-// Yardımcı fonksiyon: Symbol'ü her yerde aynı şekilde normalize edelim
-const getSymbolKey = (symbol: string) => {
-  const clean = symbol.trim().toUpperCase();
-  return clean.endsWith('USDT') ? clean : `${clean}USDT`;
-};
+import { ThemedCoinPriceSimple } from '../../../components/ThemedCoinPrice';
 
 const CoinList = () => {
   const { theme } = useTheme();
@@ -24,16 +18,7 @@ const CoinList = () => {
 
   const { toggleFavorite, togglingCoin } = useFavorite();
 
-  // 1. Sembol listesini oluştur
-  const coinSymbols = useMemo(() => coins.map(coin => coin.symbol), [coins]);
-
-  // 2. Batch hook ile hepsini dinle
-  const livePrices = useLiveTickerBatch(coinSymbols);
-
-  const selectedCoinEntry = useMemo(
-    () => coins.find(coin => coin.symbol === selectedCoin) ?? null,
-    [coins, selectedCoin],
-  );
+  const selectedCoinEntry = coins.find(coin => coin.symbol === selectedCoin) ?? null;
   const isSelectedFavorite = selectedCoinEntry?.isFavorite ?? false;
 
   const handleToggleFavorite = useCallback(() => {
@@ -54,20 +39,15 @@ const CoinList = () => {
 
   const renderItem: ListRenderItem<CoinListEntry> = useCallback(
     ({ item }) => {
-      // Temizlenmiş ve USDT eklenmiş key ile veriyi çekiyoruz
-      const tickerKey = getSymbolKey(item.symbol);
-      const ticker = livePrices[tickerKey];
-
       return (
         <CoinItem
           coin={item}
           isSelected={item.symbol === selectedCoin}
           onPress={() => handleSelect(item.symbol)}
-          livePrice={ticker}
         />
       );
     },
-    [handleSelect, selectedCoin, livePrices],
+    [handleSelect, selectedCoin],
   );
 
   return (
@@ -119,49 +99,37 @@ type CoinItemProps = {
   coin: CoinListEntry;
   isSelected: boolean;
   onPress: () => void;
-  // LivePrice tipi hook'tan gelenle uyumlu olmalı
-  livePrice?: {
-    price: number;
-    formattedPrice: string; // <-- Önceden formatlanmış veri buradan geliyor
-    changePercent: number;
-    isFallback: boolean;
-  };
 };
 
-const CoinItem = memo(
-  ({ coin, isSelected, onPress, livePrice }: CoinItemProps) => {
-    const { theme } = useTheme();
+const CoinItem = memo(({ coin, isSelected, onPress }: CoinItemProps) => {
+  const { theme } = useTheme();
 
-    const backgroundColor = isSelected
-      ? theme.colors.surface
-      : theme.colors.background;
-    const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
+  const backgroundColor = isSelected
+    ? theme.colors.surface
+    : theme.colors.background;
+  const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
 
-    // Sadece görüntüleme formatı (Sadece $ ekliyoruz)
-    const priceDisplay = useMemo(() => {
-      if (!livePrice || livePrice.isFallback || !livePrice.formattedPrice) {
-        return '-';
-      }
-      return `$${livePrice.formattedPrice}`;
-    }, [livePrice]);
-
-    return (
-      <Pressable
-        style={[styles.coinItem, { backgroundColor }]}
-        onPress={onPress}
-      >
-        <View style={styles.coinItemHeader}>
-          <Text style={[styles.coinSymbol, { fontFamily }]}>{coin.symbol}</Text>
-        </View>
-        <View
-          style={{
-            borderBottomWidth: isSelected ? 1 : 0,
-            borderBottomColor: theme.colors.secondary,
-            width: '100%',
-          }}
-        />
-        <Text style={styles.coinPricePlaceholder}>{priceDisplay}</Text>
-      </Pressable>
-    );
-  },
-);
+  return (
+    <Pressable
+      style={[styles.coinItem, { backgroundColor }]}
+      onPress={onPress}
+    >
+      <View style={styles.coinItemHeader}>
+        <Text style={[styles.coinSymbol, { fontFamily }]}>{coin.symbol}</Text>
+      </View>
+      <View
+        style={{
+          borderBottomWidth: isSelected ? 1 : 0,
+          borderBottomColor: theme.colors.secondary,
+          width: '100%',
+        }}
+      />
+      <ThemedCoinPriceSimple
+        symbol={coin.symbol}
+        prefix="$"
+        fallbackText="-"
+        style={styles.coinPricePlaceholder}
+      />
+    </Pressable>
+  );
+});

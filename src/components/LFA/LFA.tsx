@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { StyleSheet, StyleProp, ViewStyle, Pressable } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useLFAStore } from '../../store/LFA/LFAStore';
@@ -15,6 +15,9 @@ import { Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
+const LFA_WIDTH = horizontalScale(160);
+const LFA_HEIGHT = verticalScale(60);
+
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
 };
@@ -25,6 +28,7 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
   const setItems = useLFAStore(state => state.setItems);
   const tick = useLFAStore(state => state.tick);
   const cps = useLFAStore(state => state.cps);
+  const position = useLFAStore(state => state.position);
 
   const requestRef = useRef<number | undefined>(undefined);
   const previousTimeRef = useRef<number | undefined>(undefined);
@@ -62,18 +66,46 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
     };
   }, []);
 
-  const handleComboBarSettings = () => {
-    console.log('Open combo bar settings modal...');
-  };
+  const positionStyle = useMemo((): ViewStyle => {
+    const offset = (LFA_WIDTH - LFA_HEIGHT) / 2;
+    const safeMargin = verticalScale(110);
+
+    switch (position) {
+      case 'top-center':
+        return {
+          top: safeMargin,
+          alignSelf: 'center',
+        };
+      case 'left-center':
+        return {
+          left: -offset,
+          top: '50%',
+          marginTop: -LFA_HEIGHT / 2,
+          transform: [{ rotate: '90deg' }],
+        };
+      case 'right-center':
+        return {
+          right: -offset,
+          top: '50%',
+          marginTop: -LFA_HEIGHT / 2,
+          transform: [{ rotate: '90deg' }],
+        };
+      case 'bottom-center':
+      default:
+        return {
+          bottom: safeMargin,
+          alignSelf: 'center',
+        };
+    }
+  }, [position]);
 
   return (
     <Pressable
       style={[
         styles.container,
+        positionStyle,
         { backgroundColor, borderColor: backgroundColor },
-        style,
       ]}
-      onLongPress={handleComboBarSettings}
     >
       <ClaimButton />
       <ClickerButton />

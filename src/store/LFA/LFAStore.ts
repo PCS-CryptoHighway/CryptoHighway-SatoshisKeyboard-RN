@@ -4,6 +4,12 @@ import { ILFAGameItem } from '../../services/inventory/inventory.types';
 // LFA görünürlük modları
 export type LFAVisibility = 'everywhere' | 'signalOnly' | 'hidden';
 
+export type LFAPosition =
+  | 'bottom-center'
+  | 'top-center'
+  | 'left-center'
+  | 'right-center';
+
 interface LFAState {
   combo: number;
   cps: number;
@@ -12,13 +18,16 @@ interface LFAState {
   maxIdleTime: number;
   isOnegetsuActive: boolean;
   accumulator: number;
-  visibility: LFAVisibility;
-
   setItems: (items: ILFAGameItem[]) => void;
   click: () => void;
   tick: (amountToAdd: number) => void;
   resetGame: () => void;
   claim: () => void;
+
+  position: LFAPosition;
+  setPosition: (position: LFAPosition) => void;
+
+  visibility: LFAVisibility;
   setVisibility: (visibility: LFAVisibility) => void;
 }
 
@@ -30,7 +39,6 @@ export const useLFAStore = create<LFAState>((set, get) => ({
   maxIdleTime: 100 * 1000,
   isOnegetsuActive: false,
   accumulator: 0,
-  visibility: 'everywhere',
 
   setItems: items => set({ items }),
 
@@ -118,5 +126,9 @@ export const useLFAStore = create<LFAState>((set, get) => ({
     }
   },
 
+  position: 'bottom-center',
+  setPosition: position => set({ position }),
+
+  visibility: 'everywhere',
   setVisibility: visibility => set({ visibility }),
 }));

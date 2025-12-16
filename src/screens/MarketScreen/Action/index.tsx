@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useCallback, memo, useRef } from 'react';
+import React, { useEffect, useCallback, memo } from 'react';
 import { Text, View, Vibration } from 'react-native';
 import PnLTag from '../../../components/PnLTag';
 import SliderControl from '../../../components/SliderControl';
@@ -22,6 +22,7 @@ import { useWallet } from '../../../hook/profile/profile.hook';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { SilkroadTabParamList } from '../../../navigations/types';
 import { AppError } from '../../../utils/error';
+import { ThemedCoinPrice } from '../../../components/ThemedCoinPrice';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -234,9 +235,6 @@ const ActionPanel = () => {
 
   const liveTicker = useLiveTicker(selectedCoin);
   const livePrice = liveTicker.price;
-  const priceDisplay = liveTicker.isFallback
-    ? '-'
-    : `$${liveTicker.formattedPrice}`;
 
   useEffect(() => {
     if (orderType === 'MARKET' && price) {
@@ -301,9 +299,12 @@ const ActionPanel = () => {
             }
           />
         </View>
-        <Text style={[styles.priceText, { color: theme.colors.onSurface }]}>
-          {priceDisplay}
-        </Text>
+        <ThemedCoinPrice
+          symbol={selectedCoin ?? ''}
+          prefix="$"
+          fallbackText="-"
+          style={styles.priceText}
+        />
       </View>
       <Spacer height={verticalScale(8)} />
       <SliderControl
@@ -322,7 +323,6 @@ const ActionPanel = () => {
         <OrderCard
           livePrice={livePrice}
           livePriceString={liveTicker.formattedPrice}
-          livePriceDisplay={priceDisplay}
           isFallback={liveTicker.isFallback}
         />
         <MarginCard />

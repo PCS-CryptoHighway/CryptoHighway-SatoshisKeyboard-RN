@@ -1,26 +1,18 @@
 import React, { memo } from 'react';
-import { View, Text, TextStyle } from 'react-native';
-import { baseTradeCardStyles } from './BaseTradeCard'; // Mevcut stillerin
-import { useLiveTicker } from '../../../hook/useLiveTicker';
+import { View, Text } from 'react-native';
+import { baseTradeCardStyles } from './BaseTradeCard';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { ThemedCoinPriceSimple } from '../../../components/ThemedCoinPrice';
 
 type CurrentPriceRowProps = {
   label: string;
   symbol: string;
-  initialPrice: string;
+  initialPrice?: string;
 };
 
 export const CurrentPriceRow = memo(
   ({ label, symbol, initialPrice }: CurrentPriceRowProps) => {
-    const { formattedPrice, isFallback } = useLiveTicker(symbol);
     const { theme } = useTheme();
-
-    const displayPrice =
-      isFallback && initialPrice ? initialPrice : formattedPrice;
-
-    const statusStyle: TextStyle = isFallback
-      ? { opacity: 0.6 }
-      : { opacity: 1 };
 
     return (
       <View style={baseTradeCardStyles.row}>
@@ -32,15 +24,12 @@ export const CurrentPriceRow = memo(
         >
           {label}
         </Text>
-        <Text
-          style={[
-            baseTradeCardStyles.value,
-            statusStyle,
-            { color: theme.colors.onBackground },
-          ]}
-        >
-          {displayPrice}
-        </Text>
+        <ThemedCoinPriceSimple
+          symbol={symbol}
+          prefix="$"
+          fallbackText={initialPrice ? `$${initialPrice}` : '-'}
+          style={baseTradeCardStyles.value}
+        />
       </View>
     );
   },
