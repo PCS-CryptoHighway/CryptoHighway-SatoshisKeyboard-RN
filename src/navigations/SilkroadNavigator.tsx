@@ -151,13 +151,16 @@ const SilkroadNavigator = () => {
             // Tab bar'da seçili oyunun adını göster
             const tabLabel = getGameTabLabel(selectedGame);
 
+            // Icon'u seçili oyuna göre belirle
+            const gameIcon: 'game' | 'market' | 'lfa' =
+              selectedGame === 'Market'
+                ? 'market'
+                : selectedGame === 'LFA'
+                ? 'lfa'
+                : 'game';
+
             return {
-              tabBarIcon: p => (
-                <TabBarIcon
-                  icon={selectedGame === 'Market' ? 'market' : 'game'}
-                  {...p}
-                />
-              ),
+              tabBarIcon: p => <TabBarIcon icon={gameIcon} {...p} />,
               tabBarLabel: p => <TabBarLabel {...p}>{tabLabel}</TabBarLabel>,
               tabBarButton: props => <GameTabButton {...props} />,
               headerTitle: title,

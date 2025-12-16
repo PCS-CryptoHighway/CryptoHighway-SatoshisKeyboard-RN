@@ -4,6 +4,7 @@ import Market from '../../assets/icons/market.svg';
 import Signal from '../../assets/icons/signal.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
 import X from '../../assets/icons/cancel.svg';
+import LFAIcon from '../../assets/icons/lfa.svg';
 import { View } from 'react-native';
 import { COLORS } from '../../theme/colors';
 import { verticalScale } from '../../utils/metrics';
@@ -13,7 +14,14 @@ type TabBarIconProps = {
   focused: boolean;
   size: number;
   color: string;
-  icon: 'game' | 'silkroad' | 'market' | 'signal' | 'cryptohighway' | 'cancel';
+  icon:
+    | 'game'
+    | 'silkroad'
+    | 'market'
+    | 'signal'
+    | 'cryptohighway'
+    | 'cancel'
+    | 'lfa';
 };
 
 const TabBarIcon: React.FC<TabBarIconProps> = ({
@@ -85,6 +93,11 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
           />
         </View>
       );
+    case 'lfa':
+      // Renk: React Navigation `color` prop'u üzerinden geliyor
+      // inactive: theme.colors.onBackground (~#86868B)
+      // active: theme.colors.primary
+      return <LFAIcon stroke={color} width={size} height={size} />;
     default:
       return null;
   }

@@ -1,9 +1,12 @@
 import { getLFAGameItems } from '../../services/inventory/inventory.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../store/authStore';
-import { apiClient } from '../../services/apiClient';
 import { createUILogger } from '../../utils/logger';
-import { toAppError } from '../../utils/error';
+import {
+  LFAClaimPayload,
+  LFASubmitPayload,
+} from '../../services/lfa/lfa.types';
+import { lfaClaim, lfaSubmit } from '../../services/lfa/lfa.service';
 
 const logger = createUILogger('Hook:LFA');
 
@@ -35,36 +38,4 @@ export const useLFASubmit = () => {
       queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
     },
   });
-};
-
-interface LFAClaimPayload {
-  combo: number;
-}
-
-const lfaClaim = async (payload: LFAClaimPayload) => {
-  const { error } = await apiClient.post(`lfa/claim`, {
-    combo: payload.combo,
-  });
-  if (error) {
-    logger.error('lfaClaim error', error);
-    throw toAppError(error);
-  }
-  logger.info('lfaClaim success', { payload });
-  return;
-};
-
-interface LFASubmitPayload {
-  score: number;
-}
-
-const lfaSubmit = async (payload: LFASubmitPayload) => {
-  const { error } = await apiClient.post(`lfa/score`, {
-    score: payload.score,
-  });
-  if (error) {
-    logger.error('lfaSubmit error', error);
-    throw toAppError(error);
-  }
-  logger.info('lfaSubmit success', { payload });
-  return;
 };
