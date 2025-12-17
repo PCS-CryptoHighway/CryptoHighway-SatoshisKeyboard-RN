@@ -11,17 +11,17 @@ import {
 
 const DEFAULT_LIMIT = 20;
 
-type LeaderboardPage = {
-  data: LeaderboardEntry[];
+type LeaderboardPage<T extends LeaderboardEntry = LeaderboardEntry> = {
+  data: T[];
   cursor?: string;
   limit?: number;
 };
 
-export const useLeaderboard = (
+export const useLeaderboard = <T extends LeaderboardEntry = LeaderboardEntry>(
   title: LeaderboardTitle,
   period: LeaderboardPeriod,
 ) =>
-  useInfiniteQuery<LeaderboardPage>({
+  useInfiniteQuery<LeaderboardPage<T>>({
     queryKey: ['leaderboard', title, period],
     initialPageParam: '',
     staleTime: 0,
@@ -34,7 +34,7 @@ export const useLeaderboard = (
         limit: DEFAULT_LIMIT,
       });
 
-      const response = await getLeaderboard({
+      const response = await getLeaderboard<T>({
         title,
         period,
         cursor: pageParam as string | undefined,
@@ -67,7 +67,6 @@ export const useLeaderboard = (
       return pageResult;
     },
     getNextPageParam: lastPage => {
-      // Eğer data yoksa veya boşsa, daha fazla sayfa yok
       if (!lastPage.data || lastPage.data.length === 0) {
         console.log(
           '[Leaderboard Hook] getNextPageParam: No data, no more pages',
@@ -75,7 +74,6 @@ export const useLeaderboard = (
         return undefined;
       }
 
-      // Eğer cursor yoksa veya boşsa, daha fazla sayfa yok
       if (!lastPage.cursor || lastPage.cursor.trim() === '') {
         console.log(
           '[Leaderboard Hook] getNextPageParam: No cursor, no more pages',
@@ -83,7 +81,6 @@ export const useLeaderboard = (
         return undefined;
       }
 
-      // Eğer gelen data limit'ten azsa, bu son sayfa
       const limit = lastPage.limit ?? DEFAULT_LIMIT;
       if (lastPage.data.length < limit) {
         console.log(
@@ -96,7 +93,6 @@ export const useLeaderboard = (
         return undefined;
       }
 
-      // Cursor varsa ve data limit kadar ise, bir sonraki sayfa var
       console.log('[Leaderboard Hook] getNextPageParam: Has more pages', {
         dataLength: lastPage.data.length,
         limit,

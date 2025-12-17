@@ -23,7 +23,7 @@ export type GetLeaderboardParams = {
   limit?: number;
 };
 
-export const getLeaderboard = async ({
+export const getLeaderboard = async <T = LeaderboardEntry>({
   title,
   period,
   cursor,
@@ -34,7 +34,7 @@ export const getLeaderboard = async ({
     limit,
     query: `periodType==${period}`,
   };
-  
+
   console.log('[Leaderboard Service] Request params:', {
     title,
     period,
@@ -42,12 +42,9 @@ export const getLeaderboard = async ({
     url: `/leaderboards/${title}`,
   });
 
-  const response = await leaderboardClient.get<LeaderboardEntry[]>(
-    `/leaderboards/${title}`,
-    {
-      params,
-    },
-  );
+  const response = await leaderboardClient.get<T[]>(`/leaderboards/${title}`, {
+    params,
+  });
 
   console.log('[Leaderboard Service] Full response:', {
     hasError: !!response.error,

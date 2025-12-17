@@ -15,7 +15,8 @@ import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import Circle from '../../assets/icons/circle.svg';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { useLFASubmit } from '../../hook/LFA/lfa.hook';
-import { moderateScale } from '../../utils/metrics';
+import { moderateScale, verticalScale } from '../../utils/metrics';
+import { calculateMR } from './calculateMR'; // <-- YENİ IMPORT
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -33,10 +34,16 @@ const GLOW_COLOR = '#FFFFFF';
 const OnegetsuIndicator = () => {
   const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
   const hapticIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Submit Hook'u
   const { mutate: submitScore } = useLFASubmit();
 
   const [showOverlay, setShowOverlay] = useState(false);
+
+  // Tıklama Sayacı
   const clickCountRef = useRef(0);
+  // Zaman Damgaları (MR hesabı için)
+  const timestampsRef = useRef<number[]>([]);
 
   const lineHeight = useSharedValue(0);
   const lineOpacity = useSharedValue(0);
@@ -173,7 +180,10 @@ const OnegetsuIndicator = () => {
   const handleIndicatorPress = useCallback(() => {
     if (!isOnegetsuActive) return;
 
+    // Resetleme işlemleri
     clickCountRef.current = 0;
+    timestampsRef.current = []; // Array'i temizle
+
     setShowOverlay(true);
 
     ReactNativeHapticFeedback.trigger('impactHeavy', hapticOptions);
@@ -186,17 +196,31 @@ const OnegetsuIndicator = () => {
       easing: Easing.linear,
     });
 
+    // Oyun bittiğinde çalışacak kısım
     setTimeout(() => {
       setShowOverlay(false);
-      // Submit the click count when overlay closes
+
+      // Eğer kullanıcı hiç tıklamazsa boş yere istek atma
       if (clickCountRef.current > 0) {
-        submitScore({ score: clickCountRef.current });
+        // 1. MR Hesapla
+        const calculatedMR = calculateMR(timestampsRef.current);
+
+        // 2. Score ve MR ile birlikte sunucuya gönder
+        submitScore({
+          score: clickCountRef.current,
+          mr: calculatedMR,
+        });
       }
     }, OVERLAY_DURATION);
   }, [isOnegetsuActive, triggerSlash, submitScore]);
 
   const handleOverlayPress = useCallback(() => {
+    // 1. Tıklamayı say
     clickCountRef.current += 1;
+
+    // 2. Zaman damgasını kaydet
+    timestampsRef.current.push(Date.now());
+
     ReactNativeHapticFeedback.trigger('impactLight', hapticOptions);
     triggerSlash();
   }, [triggerSlash]);
@@ -323,15 +347,15 @@ const styles = StyleSheet.create({
   },
   lineGlowOuter: {
     position: 'absolute',
-    width: 60,
+    width: verticalScale(60),
     backgroundColor: 'rgba(255, 255, 255, 0.03)',
-    borderRadius: 30,
+    borderRadius: 100,
   },
   lineGlowMiddle: {
     position: 'absolute',
-    width: 30,
+    width: verticalScale(30),
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 15,
+    borderRadius: 100,
   },
   lineGlowInner: {
     position: 'absolute',

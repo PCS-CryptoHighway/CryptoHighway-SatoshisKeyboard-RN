@@ -21,6 +21,7 @@ import {
   LeaderboardEntry,
   LeaderboardPeriod,
   LeaderboardTitle,
+  LFALeaderboardEntry,
 } from '../../services/leaderboard/leaderboard.types';
 import { useLeaderboard } from '../../hook/leaderboard/leaderboard.hook';
 import { useMemo, useCallback, useEffect } from 'react';
@@ -45,23 +46,35 @@ const getRankImage = (rank: number) => {
   }
 };
 
-const formatScore = (score: string, title: LeaderboardTitle): string => {
+const formatScore = (
+  item: LeaderboardEntry | LFALeaderboardEntry,
+  title: LeaderboardTitle,
+): string => {
+  const score = item.score;
+  console.log('[LeaderboardTable] Formatting score:', {
+    score,
+    title,
+    item,
+  });
   const numValue = parseFloat(score);
-  
-  if (isNaN(numValue)) {
-    return score; // Eğer parse edilemezse olduğu gibi döndür
-  }
+
+  if (isNaN(numValue)) return score;
 
   if (title === 'market') {
-    // Market için yüzdelik format: %5.20
     return `%${numValue.toFixed(2)}`;
-  } else if (title === 'wallet') {
-    // Wallet için USD formatı + kısaltma: $100.50 veya $1.2K, $5.3M gibi
+  }
+
+  if (title === 'wallet') {
     const formatted = formatNumberShort(numValue);
     return `$${formatted}`;
   }
-  
-  // Diğer title'lar için olduğu gibi döndür
+
+  if (title === 'lfa') {
+    if ('mr' in item) {
+      return `${formatNumberShort(numValue)} (MR ${item.mr})`;
+    }
+  }
+
   return score;
 };
 
@@ -76,7 +89,7 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
     hasNextPage,
     refetch,
     isRefetching,
-  } = useLeaderboard(title, period);
+  } = useLeaderboard<LeaderboardEntry | LFALeaderboardEntry>(title, period);
 
   console.log('[LeaderboardTable] Hook state:', {
     title,
@@ -128,14 +141,14 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   const renderItem = useCallback(
-    ({ item, index }: { item: LeaderboardEntry; index: number }) => (
-      <View
-        style={[
-          styles.rankRow,
-          index === 0 && styles.firstRankRow,
-          index === entries.length - 1 && styles.lastRankRow,
-        ]}
-      >
+    ({
+      item,
+      index,
+    }: {
+      item: LeaderboardEntry | LFALeaderboardEntry;
+      index: number;
+    }) => (
+      <View style={[styles.rankRow]}>
         <View style={styles.rankImageContainer}>
           <Image source={getRankImage(index + 1)} style={styles.rankImage} />
           <Text
@@ -163,11 +176,16 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           </Text>
         </View>
         <Text style={[styles.rankText, { color: theme.colors.onBackground }]}>
-          {formatScore(item.score, title)}
+          {formatScore(item, title)}
         </Text>
       </View>
     ),
-    [entries.length, theme.colors.onBackground, theme.colors.surfaceVariant2, title],
+    [
+      entries.length,
+      theme.colors.onBackground,
+      theme.colors.surfaceVariant2,
+      title,
+    ],
   );
 
   return (
@@ -194,9 +212,6 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           data={entries}
           keyExtractor={item => item.id}
           renderItem={renderItem}
-          contentContainerStyle={{
-            paddingBottom: verticalScale(16),
-          }}
           style={styles.list}
           refreshControl={
             <RefreshControl
@@ -261,14 +276,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginHorizontal: horizontalScale(32),
-    marginTop: verticalScale(16),
-  },
-  firstRankRow: {
-    marginTop: verticalScale(12),
-  },
-  lastRankRow: {
-    marginBottom: verticalScale(16),
+    paddingVertical: verticalScale(8),
+    paddingHorizontal: horizontalScale(16),
   },
   rankText: {
     fontFamily: 'DMSans-Medium',

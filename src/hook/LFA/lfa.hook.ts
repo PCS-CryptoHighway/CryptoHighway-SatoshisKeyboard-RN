@@ -6,7 +6,11 @@ import {
   LFAClaimPayload,
   LFASubmitPayload,
 } from '../../services/lfa/lfa.types';
-import { lfaClaim, lfaSubmit } from '../../services/lfa/lfa.service';
+import {
+  getUserLfaStats,
+  lfaClaim,
+  lfaSubmit,
+} from '../../services/lfa/lfa.service';
 
 const logger = createUILogger('Hook:LFA');
 
@@ -37,5 +41,14 @@ export const useLFASubmit = () => {
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
     },
+  });
+};
+
+export const useUserLfaStats = () => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['lfa-stats', uid],
+    queryFn: () => getUserLfaStats(),
+    enabled: !!uid,
   });
 };

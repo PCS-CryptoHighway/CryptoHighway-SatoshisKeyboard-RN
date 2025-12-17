@@ -14,3 +14,7 @@ export interface LeaderboardEntry {
   avatarUrl: string | null;
   score: string;
 }
+
+export interface LFALeaderboardEntry extends LeaderboardEntry {
+  mr: number;
+}

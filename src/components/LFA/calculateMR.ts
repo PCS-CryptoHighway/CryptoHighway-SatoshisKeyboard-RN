@@ -18,6 +18,5 @@ export const calculateMR = (timestamps: number[]) => {
       }
     }
   }
-
-  return maxCPS;
+  return parseFloat(maxCPS.toFixed(6));
 };
