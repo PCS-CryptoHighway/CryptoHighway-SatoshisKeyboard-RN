@@ -4,6 +4,8 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import { useMemo } from 'react';
 import { InfoRow } from './InfoRow';
+import { formatSmartPrice } from '../../utils/formatter';
+import { formatNumberShort } from '../../utils/price';
 
 const TradeHistoryCard: React.FC<ITradeCardProps> = ({
   symbol,
@@ -134,13 +136,13 @@ const TradeCardPnlRow = ({
     <View style={styles.headerRow}>
       <View style={styles.headerLeft}>
         <Text style={[styles.headerText, { color: textColor }]}>
-          {formattedPercent}
+          {'$' + formatNumberShort(formattedPercent)}
         </Text>
       </View>
       <View style={styles.headerCenter} />
       <View style={styles.headerRight}>
         <Text style={[styles.headerText, { color: textColor }]}>
-          {formattedPnl}
+          {'$' + formatNumberShort(formattedPnl)}
         </Text>
       </View>
     </View>
@@ -173,14 +175,26 @@ const TradeCardBody = ({
 
   return (
     <View style={styles.bodyContainer}>
-      <InfoRow label="Size" value={size} color={theme.colors.onBackground} />
-      <InfoRow label="Net Value" value={netValue} color={'yellow'} />
       <InfoRow
-        label="Entry Price"
-        value={entryPrice}
+        label="Size"
+        value={'$' + formatSmartPrice(size)}
         color={theme.colors.onBackground}
       />
-      <InfoRow label="Close Price" value={closePrice} color={closePriceColor} />
+      <InfoRow
+        label="Net Value"
+        value={'$' + formatSmartPrice(netValue)}
+        color={'yellow'}
+      />
+      <InfoRow
+        label="Entry Price"
+        value={'$' + formatSmartPrice(entryPrice)}
+        color={theme.colors.onBackground}
+      />
+      <InfoRow
+        label="Close Price"
+        value={'$' + formatSmartPrice(closePrice)}
+        color={closePriceColor}
+      />
       <InfoRow
         label="Close Reason"
         value={closeReason}

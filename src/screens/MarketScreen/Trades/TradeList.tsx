@@ -20,11 +20,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import {
-  useMarketFeed,
-  useCloseOrder,
-  useClosePosition,
-} from '../../../hook/market/market.hook';
+import { useMarketFeed } from '../../../hook/market/market.hook';
 import {
   IOrder,
   IPosition,
@@ -32,15 +28,7 @@ import {
 } from '../../../services/market/market.types';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
-import { SheetAPI } from '../../../store/sheetStore';
-import { TpSlBody } from '../../../components/Sheet/TpSlBody';
-import { BaseTradeCard, Footer } from './BaseTradeCard';
-import { PositionBody } from './PositionBody';
-import { OrderBody } from './OrderBody';
-import { TradeBody } from './TradeBody';
-
-import { StaticPnLBadge } from '../../../components/StaticPnLBadge';
-import { LivePnLBadge } from '../../../components/LivePnLBadge';
+import { TradeCard } from '../../../components/TradeCard';
 type TradeListProps = {
   filter: 'positions' | 'orders' | 'trades';
   ListHeaderComponent?: React.ReactElement;
@@ -126,8 +114,6 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
   ) => {
     const { theme } = useTheme();
     const internalListRef = useRef<SectionList>(null);
-    const closePositionMutation = useClosePosition();
-    const closeOrderMutation = useCloseOrder();
 
     useImperativeHandle(
       ref,
@@ -177,40 +163,6 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       return [{ data: rawItems }];
     }, [rawItems, isLoading, isError]);
 
-    const handleTpSlSheet = useCallback(
-      (
-        id: string,
-        type: 'position' | 'order',
-        side: 'LONG' | 'SHORT',
-        entryPrice: string,
-        initialTp?: string,
-        initialSl?: string,
-      ) => {
-        SheetAPI.open(
-          'custom',
-          {
-            render: sheetId => (
-              <TpSlBody
-                id={sheetId}
-                targetId={id}
-                type={type}
-                side={side}
-                entryPrice={parseFloat(entryPrice)}
-                initialTakeProfit={initialTp || ''}
-                initialStopLoss={initialSl || ''}
-              />
-            ),
-          },
-          {
-            snapPoints: ['40%', '75%'],
-            wrapWithBase: true,
-            initialSnapIndex: 0,
-          },
-        );
-      },
-      [],
-    );
-
     const renderItem = useCallback(
       ({ item }: { item: MarketItem }) => {
         if ('variant' in item && item.variant === 'EMPTY') {
@@ -221,49 +173,17 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           const pos = item as IPosition;
 
           return (
-            <BaseTradeCard
+            <TradeCard
+              variant="POSITION"
+              positionId={pos.id}
+              liqudationPrice={pos.liquidationPrice}
+              pnlSnapshot={pos.pnlUsd}
+              size={pos.sizeUsd}
+              netValue={pos.marginUsd}
+              entryPrice={pos.entryPrice}
               symbol={pos.symbol}
               leverage={pos.leverage}
               side={pos.side}
-              headerRightComponent={
-                <LivePnLBadge
-                  positionId={pos.id}
-                  initialPnl={pos.pnlUsd}
-                  marginUsd={pos.marginUsd}
-                />
-              }
-              bodyComponent={
-                <PositionBody
-                  size={pos.sizeUsd}
-                  marginUsd={pos.marginUsd}
-                  entryPrice={pos.entryPrice}
-                  symbol={pos.symbol}
-                  liqudationPrice={pos.liquidationPrice}
-                  harvested={pos.actioned || false}
-                  takeProfitPrice={pos.takeProfitPrice ?? undefined}
-                  stopLossPrice={pos.stopLossPrice ?? undefined}
-                />
-              }
-              footerComponent={
-                enableButtons ? (
-                  <Footer
-                    leverage={pos.leverage}
-                    isOrder={false}
-                    onPressClose={() => closePositionMutation.mutate(pos.id)}
-                    onPressTpSl={() =>
-                      handleTpSlSheet(
-                        pos.id,
-                        'position',
-                        pos.side,
-                        pos.entryPrice,
-                        pos.takeProfitPrice ?? undefined,
-                        pos.stopLossPrice ?? undefined,
-                      )
-                    }
-                  />
-                ) : undefined
-              }
-              onPress={onPress}
             />
           );
         }
@@ -271,39 +191,16 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         if (filter === 'orders') {
           const ord = item as IOrder;
           return (
-            <BaseTradeCard
+            <TradeCard
+              variant="ORDER"
+              orderId={ord.id}
+              limit={ord.entryPrice}
+              estimatedLiqPrice={ord.entryPrice}
+              size={ord.sizeUsd}
+              netValue={ord.marginUsd}
               symbol={ord.symbol}
               leverage={ord.leverage}
               side={ord.side}
-              bodyComponent={
-                <OrderBody
-                  size={ord.sizeUsd}
-                  marginUsd={ord.marginUsd}
-                  entryPrice={ord.price || ord.entryPrice}
-                  symbol={ord.symbol}
-                  takeProfitPrice={ord.takeProfitPrice ?? undefined}
-                  stopLossPrice={ord.stopLossPrice ?? undefined}
-                />
-              }
-              footerComponent={
-                enableButtons ? (
-                  <Footer
-                    leverage={ord.leverage}
-                    isOrder={true}
-                    onPressClose={() => closeOrderMutation.mutate(ord.id)}
-                    onPressTpSl={() =>
-                      handleTpSlSheet(
-                        ord.id,
-                        'order',
-                        ord.side,
-                        ord.price || ord.entryPrice,
-                        ord.takeProfitPrice ?? undefined,
-                        ord.stopLossPrice ?? undefined,
-                      )
-                    }
-                  />
-                ) : undefined
-              }
             />
           );
         }
@@ -311,40 +208,25 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         if (filter === 'trades') {
           const trd = item as ITrades;
           return (
-            <BaseTradeCard
+            <TradeCard
+              variant="TRADE"
+              entryPrice={trd.entryPrice}
+              closePrice={trd.closePrice}
+              closedAt={trd.closedAt}
+              closeReason={trd.closeReason}
+              realizedPnl={trd.pnlUsd}
+              size={trd.sizeUsd}
+              netValue={trd.marginUsd}
               symbol={trd.symbol}
               leverage={trd.leverage}
               side={trd.side}
-              headerRightComponent={
-                <StaticPnLBadge pnl={trd.pnlUsd} margin={trd.marginUsd} />
-              }
-              bodyComponent={
-                <TradeBody
-                  size={trd.sizeUsd}
-                  marginUsd={trd.marginUsd}
-                  leverage={trd.leverage}
-                  entryPrice={trd.entryPrice}
-                  closePrice={trd.closePrice}
-                  closedAt={
-                    trd.closedAt ? new Date(trd.closedAt).toLocaleString() : ''
-                  }
-                  closeReason={trd.closeReason || ''}
-                />
-              }
             />
           );
         }
 
         return null;
       },
-      [
-        filter,
-        enableButtons,
-        closePositionMutation,
-        closeOrderMutation,
-        handleTpSlSheet,
-        onPress,
-      ],
+      [filter, enableButtons, onPress],
     );
 
     const handleLoadMore = useCallback(() => {

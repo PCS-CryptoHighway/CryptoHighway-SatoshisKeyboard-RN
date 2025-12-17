@@ -18,6 +18,7 @@ import { TpSlBody } from '../Sheet/TpSlBody';
 import { SheetAPI } from '../../store/sheetStore';
 import { useClosePosition } from '../../hook/market/market.hook';
 import styles from './styles';
+import { formatSmartPrice } from '../../utils/formatter';
 
 const PositionCard: React.FC<IPositionTradeCardProps> = ({
   positionId,
@@ -219,7 +220,7 @@ const PositionCardBody = ({
       <InfoRow label="Net Value" value={netValue} color={'yellow'} />
       <InfoRow
         label="Entry Price"
-        value={entryPrice}
+        value={'$' + formatSmartPrice(entryPrice)}
         color={theme.colors.onBackground}
       />
       <InfoRow
