@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { createUILogger } from '../utils/logger';
 import { PnLFeedHandler } from '../components/PnLFeedHandler';
 import { PositionsFeedHandler } from '../components/PositionsFeedHandler';
+import DynamicIslandNotification from '../components/DynamicIslandNotification';
 
 export default function AppNavigator() {
   const { token } = useSocketToken();
@@ -25,6 +26,7 @@ export default function AppNavigator() {
   return (
     <AppProvider>
       <WebSocketProvider token={token}>
+        <DynamicIslandNotification />
         <PnLFeedHandler />
         <PositionsFeedHandler />
         <NavigationContainer

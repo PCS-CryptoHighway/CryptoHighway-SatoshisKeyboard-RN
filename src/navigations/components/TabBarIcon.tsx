@@ -97,7 +97,7 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
       // Renk: React Navigation `color` prop'u üzerinden geliyor
       // inactive: theme.colors.onBackground (~#86868B)
       // active: theme.colors.primary
-      return <LFAIcon stroke={color} width={size} height={size} />;
+      return <LFAIcon width={size} height={size} color={color} />;
     default:
       return null;
   }

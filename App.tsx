@@ -1,5 +1,5 @@
 import 'react-native-url-polyfill/auto';
-import React from 'react';
+import React, { useEffect } from 'react';
 import AppNavigator from './src/navigations/AppNavigator';
 import { initializeI18Next } from './src/localization/i18n';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -9,6 +9,8 @@ import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
 import { sendConsoleErrorLog } from './src/services/log/log.service';
+import { Alert } from 'react-native';
+import { getMessaging, onMessage } from '@react-native-firebase/messaging';
 
 const installConsoleErrorForwarder = () => {
   const originalConsoleError = console.error;

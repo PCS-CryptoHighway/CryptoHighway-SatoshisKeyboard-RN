@@ -15,6 +15,7 @@ import { createUILogger } from '../../utils/logger';
 import { triggerFullRefresh, useScreenRefresh } from '../../store/refreshStore';
 import { usePushNotification } from '../../hook/usePushNotification';
 import { useAuthStore } from '../../store/authStore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();

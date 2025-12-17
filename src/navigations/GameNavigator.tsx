@@ -1,14 +1,20 @@
 import {
   createNativeStackNavigator,
   NativeStackHeaderProps,
+  NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
 import TabBarHeader from './components/TabBarHeader';
-import { GameStackParamList } from './types';
+import { GameStackParamList, SilkroadTabParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
 import { useGameStore, SelectedGame } from '../store/gameStore';
-import { useEffect } from 'react';
-import { useNavigationState } from '@react-navigation/native';
+import { useCallback, useEffect } from 'react';
+import {
+  useFocusEffect,
+  useNavigation,
+  useNavigationState,
+} from '@react-navigation/native';
+import { BackHandler } from 'react-native';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 
@@ -18,14 +24,13 @@ const renderHeader = (props: NativeStackHeaderProps) => (
 
 const GameNavigator = () => {
   const setSelectedGame = useGameStore(state => state.setSelectedGame);
-
-  // Get current route name from navigation state
+  const navigation =
+    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
   const currentRouteName = useNavigationState(state => {
     if (!state || !state.routes || state.routes.length === 0) return null;
     return state.routes[state.index]?.name as SelectedGame | null;
   });
 
-  // Sync navigation state with gameStore (handles back button navigation)
   useEffect(() => {
     if (
       currentRouteName &&
@@ -34,6 +39,20 @@ const GameNavigator = () => {
       setSelectedGame(currentRouteName);
     }
   }, [currentRouteName, setSelectedGame]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        navigation.navigate('Silkroad');
+        return true;
+      };
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+      return () => subscription.remove();
+    }, [navigation]),
+  );
 
   return (
     <Stack.Navigator

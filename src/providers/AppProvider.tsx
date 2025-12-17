@@ -2,6 +2,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import ThemeProvider from './ThemeProvider/ThemeProvider';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { ReactQueryProvider } from './QueryProvider';
+import DynamicIslandNotification from '../components/DynamicIslandNotification';
 
 type AppProviderProps = {
   children: React.ReactNode;

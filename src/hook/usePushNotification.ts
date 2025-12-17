@@ -1,16 +1,13 @@
 import { useEffect, useCallback } from 'react';
-import { Platform } from 'react-native';
+import { Platform, PermissionsAndroid } from 'react-native';
 import {
-  FirebaseMessagingTypes,
-  AuthorizationStatus,
-  requestPermission,
   getToken,
   getMessaging,
   onTokenRefresh,
-  hasPermission,
 } from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as RNLocalize from 'react-native-localize';
+import { useNavigation } from '@react-navigation/native';
 
 import {
   registerDevice,
@@ -18,24 +15,23 @@ import {
 } from '../services/notification/notification.service';
 import { ALL_TOPICS } from '../services/notification/notification.types';
 import { createUILogger } from '../utils/logger';
+import { useNotificationStore } from '../store/notificationStore';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { SilkroadTabParamList } from '../navigations/types';
 
-const STORAGE_KEY_TOKEN = '@fcm_token_synced';
-const STORAGE_KEY_PERMISSION = '@push_permission_status';
+const STORAGE_KEY_TOKEN = '@fcm_token_android_final_v1';
+const STORAGE_KEY_PERMISSION = '@push_permission_status_final_v1';
+const STORAGE_KEY_USER_ID = '@push_user_id_final_v1';
 
 export const usePushNotification = (userId?: string) => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
+
   const getDeviceLocales = () => {
     const rawTimezone = RNLocalize.getTimeZone();
-
-    createUILogger('usePushNotification').info(
-      `[DEBUG_TIMEZONE] Raw value from device: '${rawTimezone}'`,
-    );
-
     let timezone = rawTimezone;
 
     if (!timezone || !timezone.includes('/')) {
-      createUILogger('usePushNotification').warn(
-        `[DEBUG_TIMEZONE] Invalid format detected ('${timezone}'). Forcing fallback to 'Europe/Istanbul'`,
-      );
       timezone = 'Europe/Istanbul';
     }
 
@@ -46,10 +42,7 @@ export const usePushNotification = (userId?: string) => {
   };
 
   const syncStateWithBackend = useCallback(
-    async (
-      token: string | null,
-      permissionStatus: FirebaseMessagingTypes.AuthorizationStatus,
-    ) => {
+    async (token: string | null, permissionGranted: boolean) => {
       if (!userId) return;
 
       try {
@@ -57,29 +50,27 @@ export const usePushNotification = (userId?: string) => {
         const storedPermission = await AsyncStorage.getItem(
           STORAGE_KEY_PERMISSION,
         );
+        const storedUserId = await AsyncStorage.getItem(STORAGE_KEY_USER_ID);
 
-        const currentPermissionStr = String(permissionStatus);
-        const isGranted =
-          permissionStatus === AuthorizationStatus.AUTHORIZED ||
-          permissionStatus === AuthorizationStatus.PROVISIONAL;
+        const currentPermissionStr = permissionGranted ? 'GRANTED' : 'DENIED';
 
-        if (
+        const isStateSame =
           token === storedToken &&
-          currentPermissionStr === storedPermission
-        ) {
-          return;
-        }
+          currentPermissionStr === storedPermission &&
+          userId === storedUserId;
+
+        if (isStateSame) return;
 
         const { locale, timezone } = getDeviceLocales();
 
         createUILogger('usePushNotification').info(
-          `[DEBUG_PAYLOAD] Sending to Backend -> Timezone: '${timezone}', Locale: '${locale}'`,
+          `[SYNC] Android -> User: ${userId} | Permission: ${currentPermissionStr}`,
         );
 
-        if (isGranted && token) {
+        if (token) {
           await registerDevice({
             token,
-            platform: Platform.OS === 'ios' ? 'IOS' : 'ANDROID',
+            platform: 'ANDROID',
             locale,
             timezone,
             appVersion: '1.0.0',
@@ -87,28 +78,24 @@ export const usePushNotification = (userId?: string) => {
         }
 
         await updateNotificationPreferences({
-          pushEnabled: isGranted,
+          pushEnabled: permissionGranted,
           locale,
           timezone,
           allowedTopics: ALL_TOPICS,
         });
 
-        if (token) {
-          await AsyncStorage.setItem(STORAGE_KEY_TOKEN, token);
-        }
+        if (token) await AsyncStorage.setItem(STORAGE_KEY_TOKEN, token);
         await AsyncStorage.setItem(
           STORAGE_KEY_PERMISSION,
           currentPermissionStr,
         );
+        await AsyncStorage.setItem(STORAGE_KEY_USER_ID, userId);
 
         createUILogger('usePushNotification').info(
-          '[usePushNotification] Sync completed successfully.',
+          'Sync completed successfully.',
         );
       } catch (error) {
-        createUILogger('usePushNotification').error(
-          '[usePushNotification] Sync failed',
-          { error },
-        );
+        createUILogger('usePushNotification').error('Sync failed', { error });
       }
     },
     [userId],
@@ -118,32 +105,31 @@ export const usePushNotification = (userId?: string) => {
     if (!userId) return;
 
     try {
-      const authStatus = await requestPermission(getMessaging());
+      let isGranted = true;
+
+      if (Number(Platform.Version) >= 33) {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+        );
+        isGranted = granted === PermissionsAndroid.RESULTS.GRANTED;
+      }
 
       let token: string | null = null;
 
-      if (
-        authStatus === AuthorizationStatus.AUTHORIZED ||
-        authStatus === AuthorizationStatus.PROVISIONAL
-      ) {
-        try {
-          token = await getToken(getMessaging());
-        } catch (error) {
-          createUILogger('usePushNotification').warn(
-            '[usePushNotification] Failed to get FCM token',
-            {
-              error,
-            },
-          );
-        }
+      try {
+        token = await getToken(getMessaging());
+        createUILogger('usePushNotification').debug(
+          'Token retrieved successfully',
+        );
+      } catch (error) {
+        createUILogger('usePushNotification').warn('Failed to get FCM token', {
+          error,
+        });
       }
 
-      await syncStateWithBackend(token, authStatus);
+      await syncStateWithBackend(token, isGranted);
     } catch (error) {
-      createUILogger('usePushNotification').error(
-        '[usePushNotification] Initialization failed',
-        { error },
-      );
+      createUILogger('usePushNotification').error('Init failed', { error });
     }
   }, [userId, syncStateWithBackend]);
 
@@ -154,13 +140,61 @@ export const usePushNotification = (userId?: string) => {
       getMessaging(),
       async newToken => {
         if (!userId) return;
-        const authStatus = await hasPermission(getMessaging());
-        await syncStateWithBackend(newToken, authStatus);
+
+        let isGranted = true;
+        if (Number(Platform.Version) >= 33) {
+          const check = await PermissionsAndroid.check(
+            PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+          );
+          isGranted = check;
+        }
+
+        await syncStateWithBackend(newToken, isGranted);
+      },
+    );
+
+    const unsubscribeOnMessage = getMessaging().onMessage(
+      async remoteMessage => {
+        createUILogger('usePushNotification').info(
+          'Foreground Message Received:',
+          remoteMessage,
+        );
+
+        const title =
+          remoteMessage.notification?.title ||
+          remoteMessage.data?.title ||
+          'Bildirim';
+        const body =
+          remoteMessage.notification?.body ||
+          remoteMessage.data?.body ||
+          'Yeni bir gelişme var.';
+        const data = remoteMessage.data || {};
+
+        useNotificationStore.getState().showNotification({
+          title: title as string,
+          body: body as string,
+          duration: 5000,
+          onPress: () => {
+            createUILogger('usePushNotification').info(
+              'Dynamic Island Clicked',
+              {
+                data,
+              },
+            );
+
+            if (data.path === 'sales') {
+              console.log('Satış ekranına git');
+            } else if (data.topic === 'MARKETPLACE') {
+              console.log('Markete git');
+            }
+          },
+        });
       },
     );
 
     return () => {
       unsubscribeTokenRefresh();
+      unsubscribeOnMessage();
     };
-  }, [initNotificationSetup, userId, syncStateWithBackend]);
+  }, [initNotificationSetup, userId, syncStateWithBackend, navigation]);
 };
