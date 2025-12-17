@@ -17,4 +17,12 @@ export const COLORS = {
   errorOpacity: '#FF3B3060',
   ribbonRed: '#FF0303',
   ribbonRedDark: '#6D0000',
+  neonBlue: '#00D3F2',
+  neonBlue2Alpha: '#00D3F22A',
+  neonBlue3: '#53EAFD',
+  neonBlue4: '#00B8DB',
+
+  purpleStart: '#C27AFF',
+  purpleMid: '#DAB2FF',
+  purpleEnd: '#AD46FF',
 };

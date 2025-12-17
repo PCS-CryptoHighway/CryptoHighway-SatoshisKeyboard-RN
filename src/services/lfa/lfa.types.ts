@@ -10,14 +10,14 @@ export interface LFASubmitPayload {
 export interface IUserLfaStats {
   periodType: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
   best: {
-    score: number;
-    mr: number;
-    rank: number;
+    score: string;
+    mr: string;
+    rank: string;
   } | null;
   last: {
-    score: number;
-    mr: number;
-    rank: number;
+    score: string;
+    mr: string;
+    rank: string;
     isBest: boolean;
   } | null;
 }

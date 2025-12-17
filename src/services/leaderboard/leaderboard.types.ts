@@ -16,5 +16,5 @@ export interface LeaderboardEntry {
 }
 
 export interface LFALeaderboardEntry extends LeaderboardEntry {
-  mr: number;
+  mr: string;
 }

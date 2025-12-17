@@ -11,10 +11,10 @@ export const getUserLfaStats = async () => {
     if (error) {
       throw error;
     }
-    return { data, error: undefined };
+    return data;
   } catch (error) {
     logger.error('getUserLfaStats error', error);
-    return { data: undefined, error: toAppError(error) };
+    throw toAppError(error);
   }
 };
 

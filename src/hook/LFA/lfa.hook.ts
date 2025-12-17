@@ -40,6 +40,7 @@ export const useLFASubmit = () => {
     mutationFn: (payload: LFASubmitPayload) => lfaSubmit(payload),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
+      queryClient.invalidateQueries({ queryKey: ['lfa-stats'] });
     },
   });
 };

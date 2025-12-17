@@ -71,7 +71,9 @@ const formatScore = (
 
   if (title === 'lfa') {
     if ('mr' in item) {
-      return `${formatNumberShort(numValue)} (MR ${item.mr})`;
+      return `${formatNumberShort(numValue)} (MR ${parseFloat(item.mr).toFixed(
+        4,
+      )})`;
     }
   }
 
@@ -149,35 +151,41 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
       index: number;
     }) => (
       <View style={[styles.rankRow]}>
-        <View style={styles.rankImageContainer}>
-          <Image source={getRankImage(index + 1)} style={styles.rankImage} />
-          <Text
-            style={[styles.rankNumber, { color: theme.colors.onBackground }]}
-          >
-            {index + 1}
+        <View style={styles.leftCol}>
+          <View style={styles.rankImageContainer}>
+            <Image source={getRankImage(index + 1)} style={styles.rankImage} />
+            <Text
+              style={[styles.rankNumber, { color: theme.colors.onBackground }]}
+            >
+              {index + 1}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.centerCol}>
+          <View style={styles.userInfoContainer}>
+            {item.avatarUrl ? (
+              <Image source={{ uri: item.avatarUrl }} style={styles.avatar} />
+            ) : (
+              <View
+                style={[
+                  styles.avatar,
+                  { backgroundColor: theme.colors.surfaceVariant2 },
+                ]}
+              />
+            )}
+            <Text
+              style={[styles.rankText, { color: theme.colors.onBackground }]}
+              numberOfLines={1}
+            >
+              {item.username}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.rightCol}>
+          <Text style={[styles.rankText, { color: theme.colors.onBackground }]}>
+            {formatScore(item, title)}
           </Text>
         </View>
-        <View style={styles.userInfoContainer}>
-          {item.avatarUrl ? (
-            <Image source={{ uri: item.avatarUrl }} style={styles.avatar} />
-          ) : (
-            <View
-              style={[
-                styles.avatar,
-                { backgroundColor: theme.colors.surfaceVariant2 },
-              ]}
-            />
-          )}
-          <Text
-            style={[styles.rankText, { color: theme.colors.onBackground }]}
-            numberOfLines={1}
-          >
-            {item.username}
-          </Text>
-        </View>
-        <Text style={[styles.rankText, { color: theme.colors.onBackground }]}>
-          {formatScore(item, title)}
-        </Text>
       </View>
     ),
     [
@@ -260,6 +268,17 @@ const styles = StyleSheet.create({
   },
   list: {
     maxHeight: verticalScale(498),
+  },
+  leftCol: {
+    width: '33.33%',
+    alignItems: 'flex-start',
+  },
+  centerCol: {
+    width: '33.33%',
+  },
+  rightCol: {
+    width: '33.33%',
+    alignItems: 'flex-end',
   },
   headerContainer: {
     flexDirection: 'row',

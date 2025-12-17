@@ -9,6 +9,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useLFAStore, LFAVisibility } from '../../store/LFA/LFAStore';
+import LFAStats from './LFAStats';
 
 const LFAScreen = () => {
   const { theme } = useTheme();
@@ -45,7 +46,7 @@ const LFAScreen = () => {
       ]}
     >
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
-
+      <LFAStats />
       <View style={screenStyles.content}>
         <Text
           style={[screenStyles.title, { color: theme.colors.onBackground }]}

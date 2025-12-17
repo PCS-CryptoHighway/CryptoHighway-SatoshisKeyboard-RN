@@ -409,6 +409,12 @@
     "ltpi": "LTPI"
   },
   "lfa": {
+    "stats": {
+      "title": "🌙 MY STATS",
+      "text": "LFA | Laser Focus! Again.",
+      "best": "Best",
+      "last": "Last"
+    },
     "settings": {
       "title": "LFA Visibility Settings",
       "subtitle": "Select which pages the LFA bar should appear on"
