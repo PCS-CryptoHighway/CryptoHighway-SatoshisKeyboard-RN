@@ -43,6 +43,7 @@ export type GameStackParamList = {
   MergeFall: undefined;
   Market: undefined;
   LFA: undefined;
+  Test: undefined;
 };
 
 export type CryptoHighwayTabParamList = {

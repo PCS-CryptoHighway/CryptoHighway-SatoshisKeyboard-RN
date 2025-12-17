@@ -259,7 +259,8 @@
   },
   "orderCard": {
     "limit": "Limit",
-    "market": "Market"
+    "market": "Market",
+    "cancelOrder": "Cancel Order"
   },
   "trades": {
     "filter": {
@@ -433,5 +434,8 @@
         "description": "LFA is not visible anywhere"
       }
     }
+  },
+  "positionCard": {
+    "releasePnl": "Release PnL"
   }
 }

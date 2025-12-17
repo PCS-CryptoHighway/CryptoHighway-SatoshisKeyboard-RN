@@ -15,6 +15,7 @@ import {
   useNavigationState,
 } from '@react-navigation/native';
 import { BackHandler } from 'react-native';
+import TestScreen from '../screens/TestScreen';
 
 const Stack = createNativeStackNavigator<GameStackParamList>();
 
@@ -63,6 +64,7 @@ const GameNavigator = () => {
     >
       <Stack.Screen name="Market" component={MarketScreen} />
       <Stack.Screen name="LFA" component={LFAScreen} />
+      <Stack.Screen name="Test" component={TestScreen} />
     </Stack.Navigator>
   );
 };

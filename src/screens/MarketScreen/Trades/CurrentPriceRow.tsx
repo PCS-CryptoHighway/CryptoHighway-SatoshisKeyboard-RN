@@ -1,8 +1,8 @@
-import React, { memo } from 'react';
+import React, { memo, useRef, useEffect } from 'react';
 import { View, Text } from 'react-native';
 import { baseTradeCardStyles } from './BaseTradeCard';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { ThemedCoinPriceSimple } from '../../../components/ThemedCoinPrice';
+import { useLiveTicker } from '../../../hook/useLiveTicker';
 
 type CurrentPriceRowProps = {
   label: string;
@@ -10,26 +10,83 @@ type CurrentPriceRowProps = {
   initialPrice?: string;
 };
 
+type PriceDirection = 'up' | 'down' | 'neutral';
+
 export const CurrentPriceRow = memo(
   ({ label, symbol, initialPrice }: CurrentPriceRowProps) => {
     const { theme } = useTheme();
+    const { price, formattedPrice, isFallback } = useLiveTicker(symbol);
+
+    // Yön ve fiyat takibi için Ref'ler (Re-render tetiklemeden hafızada tutmak için)
+    const prevPriceRef = useRef<number>(0);
+    const directionRef = useRef<PriceDirection>('neutral');
+
+    // --- Yön Hesaplama Mantığı (ThemedCoinPrice ile aynı) ---
+    // Render esnasında senkron hesaplıyoruz ki renk anında değişsin
+    let direction: PriceDirection = directionRef.current;
+
+    if (!isFallback && price > 0 && prevPriceRef.current > 0) {
+      if (price > prevPriceRef.current) {
+        direction = 'up';
+      } else if (price < prevPriceRef.current) {
+        direction = 'down';
+      }
+      // Fiyat eşitse eski yönü koru
+    }
+
+    // Render bittikten sonra ref'leri güncelle
+    useEffect(() => {
+      if (price > 0) {
+        directionRef.current = direction;
+        prevPriceRef.current = price;
+      }
+    }, [price, direction]);
+
+    // --- Renk Belirleme ---
+    const getColor = () => {
+      if (isFallback) {
+        return theme.colors.onBackground;
+      }
+      switch (direction) {
+        case 'up':
+          return theme.colors.primary; // Yeşil
+        case 'down':
+          return theme.colors.error; // Kırmızı
+        default:
+          return theme.colors.onBackground;
+      }
+    };
+
+    const activeColor = getColor();
+    const displayText = isFallback
+      ? initialPrice
+        ? `$${initialPrice}`
+        : '-'
+      : `$${formattedPrice}`;
 
     return (
       <View style={baseTradeCardStyles.row}>
         <Text
           style={[
             baseTradeCardStyles.label,
-            { color: theme.colors.onBackground },
+            { color: activeColor, opacity: isFallback ? 0.6 : 1 },
           ]}
         >
           {label}
         </Text>
-        <ThemedCoinPriceSimple
-          symbol={symbol}
-          prefix="$"
-          fallbackText={initialPrice ? `$${initialPrice}` : '-'}
-          style={baseTradeCardStyles.value}
-        />
+
+        {/* Value da aynı renge sahip */}
+        <Text
+          style={[
+            baseTradeCardStyles.value,
+            {
+              color: activeColor,
+              opacity: isFallback ? 0.6 : 1,
+            },
+          ]}
+        >
+          {displayText}
+        </Text>
       </View>
     );
   },

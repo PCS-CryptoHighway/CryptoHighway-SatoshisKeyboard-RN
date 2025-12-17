@@ -52,7 +52,7 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
         case 'PVPArena':
           navigation.navigate('SilkroadTab', {
             screen: 'Game',
-            params: { screen: 'PVPArena' },
+            params: { screen: 'Test' },
           });
           break;
 
