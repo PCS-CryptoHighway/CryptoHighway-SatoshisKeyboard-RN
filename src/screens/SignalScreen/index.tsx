@@ -8,15 +8,12 @@ import {
   Text,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import TruePositionsCard from './TruePositionsCard';
-
 import { BaseTradeCard } from '../MarketScreen/Trades/BaseTradeCard';
 import { PositionBody } from '../MarketScreen/Trades/PositionBody';
-
 import {
   horizontalScale,
   moderateScale,
@@ -31,6 +28,7 @@ import { IPosition } from '../../services/market/market.types';
 import { LivePnLBadge } from '../../components/LivePnLBadge';
 import LFA from '../../components/LFA/LFA';
 import { useLFAStore } from '../../store/LFA/LFAStore';
+import { TradeCard } from '../../components/TradeCard';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
@@ -73,28 +71,18 @@ const SignalScreen = () => {
   const renderItem = useCallback(
     ({ item }: { item: IPosition }) => {
       return (
-        <BaseTradeCard
+        <TradeCard
+          variant="POSITION"
+          positionId={item.id}
+          liqudationPrice={item.liquidationPrice}
+          pnlSnapshot={item.pnlUsd}
+          size={item.sizeUsd}
+          netValue={item.marginUsd}
+          entryPrice={item.entryPrice}
           symbol={item.symbol}
           leverage={item.leverage}
           side={item.side}
-          onPress={handleCardPress}
-          headerRightComponent={
-            <LivePnLBadge
-              positionId={item.id}
-              initialPnl={item.pnlUsd}
-              marginUsd={item.marginUsd}
-            />
-          }
-          bodyComponent={
-            <PositionBody
-              size={item.sizeUsd}
-              marginUsd={item.marginUsd}
-              entryPrice={item.entryPrice}
-              symbol={item.symbol}
-              liqudationPrice={item.liquidationPrice}
-              harvested={item.actioned || false}
-            />
-          }
+          source={'SIGNAL'}
         />
       );
     },

@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { InfoRow } from './InfoRow';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
+import { formattedDate } from '../../utils/time';
 
 const TradeHistoryCard: React.FC<ITradeCardProps> = ({
   symbol,
@@ -67,7 +68,7 @@ const TradeCardHeader = ({
   const isSpot = leverage === 1 && side === 'LONG';
   const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
   const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
-
+  const displaySymbol = symbol.replace('USDT', '');
   const sideColor = useMemo(() => {
     if (side === 'SHORT') return theme.colors.error;
     if (isSpot) return theme.colors.text.muted;
@@ -78,7 +79,7 @@ const TradeCardHeader = ({
     <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
       <View style={styles.headerLeft}>
         <Text style={[styles.headerText, { color: theme.colors.onBackground }]}>
-          {symbol + ' ' + displayLeverage}
+          {displaySymbol + ' ' + displayLeverage}
         </Text>
       </View>
       <View style={styles.headerCenter}>
@@ -106,7 +107,7 @@ const TradeCardPnlRow = ({
 }) => {
   const { theme } = useTheme();
 
-  const { isProfit, formattedPnl, formattedPercent } = useMemo(() => {
+  const { isProfit, pnl, formattedPercent } = useMemo(() => {
     const pnlVal = parseFloat(realizedPnl) || 0;
     const entry = parseFloat(entryPrice) || 0;
     const close = parseFloat(closePrice) || 0;
@@ -122,10 +123,13 @@ const TradeCardPnlRow = ({
 
     const isProfit = pnlVal >= 0;
     const sign = isProfit ? '+' : '-';
+    const shortValue = formatNumberShort(Math.abs(pnlVal));
+    const displayPnl = `${sign}$${shortValue}`;
+    percentVal = Math.max(percentVal, -100);
 
     return {
       isProfit,
-      formattedPnl: `${sign}$${Math.abs(pnlVal).toFixed(2)}`,
+      pnl: displayPnl,
       formattedPercent: `${sign}%${Math.abs(percentVal).toFixed(2)}`,
     };
   }, [realizedPnl, entryPrice, closePrice, leverage, side]);
@@ -136,14 +140,12 @@ const TradeCardPnlRow = ({
     <View style={styles.headerRow}>
       <View style={styles.headerLeft}>
         <Text style={[styles.headerText, { color: textColor }]}>
-          {'$' + formatNumberShort(formattedPercent)}
+          {formattedPercent}
         </Text>
       </View>
       <View style={styles.headerCenter} />
       <View style={styles.headerRight}>
-        <Text style={[styles.headerText, { color: textColor }]}>
-          {'$' + formatNumberShort(formattedPnl)}
-        </Text>
+        <Text style={[styles.headerText, { color: textColor }]}>{pnl}</Text>
       </View>
     </View>
   );
@@ -202,7 +204,7 @@ const TradeCardBody = ({
       />
       <InfoRow
         label="Closed At"
-        value={closedAt}
+        value={formattedDate(closedAt)}
         color={theme.colors.secondary}
       />
     </View>

@@ -3,7 +3,8 @@ import React from 'react';
 import PositionCard from '../../components/TradeCard/PositionCard';
 import { COLORS } from '../../theme/colors';
 import OrderCard from '../../components/TradeCard/OrderCard';
-import TradeCard from '../../components/TradeCard/TradeCard';
+import TradeHistoryCard from '../../components/TradeCard/TradeCard';
+import { TradeCard } from '../../components/TradeCard';
 
 const TestScreen = () => {
   return (
@@ -15,49 +16,18 @@ const TestScreen = () => {
         backgroundColor: COLORS.black,
       }}
     >
-      <PositionCard
-        positionId="123"
-        symbol="BTC"
-        leverage={10}
-        side="LONG"
-        size="100"
-        netValue="1000"
-        entryPrice="100"
-        liqudationPrice="100"
-        pnlSnapshot="100"
-      />
-      <OrderCard
-        orderId="123"
-        symbol="BTC"
-        leverage={10}
-        side="LONG"
-        size="100"
-        netValue="1000"
-        limit="100"
-        estimatedLiqPrice="100"
-      />
-      <PositionCard
-        positionId="123"
-        symbol="BTC"
-        leverage={1}
-        side="LONG"
-        size="100"
-        netValue="100"
-        entryPrice="100"
-        liqudationPrice="100"
-        pnlSnapshot="100"
-      />
       <TradeCard
-        symbol="BTC"
-        leverage={10}
-        side="LONG"
+        variant="POSITION"
+        positionId="123"
+        liqudationPrice="100"
+        pnlSnapshot="100"
         size="100"
         netValue="1000"
         entryPrice="100"
-        closePrice="200"
-        closedAt="2025-01-01"
-        closeReason="TAKE_PROFIT"
-        realizedPnl="1000"
+        symbol="BTC"
+        leverage={10}
+        side="LONG"
+        source={'SIGNAL'}
       />
     </View>
   );

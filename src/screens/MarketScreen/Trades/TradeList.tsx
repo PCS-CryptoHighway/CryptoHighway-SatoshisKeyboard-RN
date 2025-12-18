@@ -184,6 +184,9 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
               symbol={pos.symbol}
               leverage={pos.leverage}
               side={pos.side}
+              source={'MANUAL'}
+              tpPrice={pos.takeProfitPrice || undefined}
+              slPrice={pos.stopLossPrice || undefined}
             />
           );
         }

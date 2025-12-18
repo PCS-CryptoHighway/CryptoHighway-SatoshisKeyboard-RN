@@ -60,6 +60,7 @@ const OrderCardHeader = ({
   const isSpot = leverage === 1 && side === 'LONG';
   const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
   const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
+  const displaySymbol = symbol.replace('USDT', '');
 
   const sideColor = useMemo(() => {
     if (side === 'SHORT') return theme.colors.error;
@@ -71,7 +72,7 @@ const OrderCardHeader = ({
     <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
       <View style={styles.headerLeft}>
         <Text style={[styles.headerText, { color: theme.colors.onBackground }]}>
-          {symbol + ' ' + displayLeverage}
+          {displaySymbol + ' ' + displayLeverage}
         </Text>
       </View>
       <View style={styles.headerCenter}>
@@ -162,6 +163,7 @@ const Footer = ({
           snapPoints: ['40%', '75%'],
           wrapWithBase: true,
           initialSnapIndex: 0,
+          allowBackdropClose: true,
         },
       );
     },

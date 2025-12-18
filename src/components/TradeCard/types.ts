@@ -15,12 +15,17 @@ export interface IPositionTradeCardProps extends IBaseTradeCardProps {
   entryPrice: string;
   liqudationPrice: string;
   pnlSnapshot: string;
+  source: 'SIGNAL' | 'MANUAL';
+  tpPrice?: string;
+  slPrice?: string;
 }
 
 export interface IOrderTradeCardProps extends IBaseTradeCardProps {
   orderId: string;
   limit: string;
   estimatedLiqPrice: string;
+  tpPrice?: string;
+  slPrice?: string;
 }
 
 export interface ITradeCardProps extends IBaseTradeCardProps {

@@ -19,6 +19,7 @@ import { SheetAPI } from '../../store/sheetStore';
 import { useClosePosition } from '../../hook/market/market.hook';
 import styles from './styles';
 import { formatSmartPrice } from '../../utils/formatter';
+import { formatNumberShort } from '../../utils/price';
 
 const PositionCard: React.FC<IPositionTradeCardProps> = ({
   positionId,
@@ -30,6 +31,9 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
   entryPrice,
   liqudationPrice,
   pnlSnapshot,
+  source,
+  tpPrice,
+  slPrice,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const { theme } = useTheme();
@@ -51,13 +55,15 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
         side={side}
         expanded={expanded}
         toggleExpand={toggleExpand}
+        source={source}
       />
       <PositionCardSummaryBody
         positionId={positionId}
         pnlSnapshot={pnlSnapshot}
-        size={size}
+        netValue={netValue}
         symbol={symbol}
         entryPrice={entryPrice}
+        source={source}
       />
 
       {expanded && (
@@ -70,6 +76,9 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
           pnlSnapshot={pnlSnapshot}
           symbol={symbol}
           side={side}
+          source={source}
+          tpPrice={tpPrice}
+          slPrice={slPrice}
         />
       )}
     </View>
@@ -84,12 +93,14 @@ const PositionCardHeader = ({
   side,
   expanded,
   toggleExpand,
+  source,
 }: {
   symbol: string;
   leverage: number; // Artık number geliyor
-  side: 'LONG' | 'SHORT'; // Artık LONG | SHORT geliyor
+  side: 'LONG' | 'SHORT';
   expanded: boolean;
   toggleExpand: () => void;
+  source: 'SIGNAL' | 'MANUAL';
 }) => {
   const { theme } = useTheme();
   const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
@@ -99,6 +110,7 @@ const PositionCardHeader = ({
 
   const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
   const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
+  const displaySymbol = symbol.replace('USDT', '');
 
   // Renk Mantığı:
   // Short ise Kırmızı (Error)
@@ -114,10 +126,14 @@ const PositionCardHeader = ({
     <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
       <Pressable
         style={styles.headerLeft}
-        onPress={() => setSelectedCoin(symbol)}
+        onPress={() => {
+          if (source === 'MANUAL') {
+            setSelectedCoin(symbol);
+          }
+        }}
       >
         <Text style={[styles.headerText, { color: theme.colors.onBackground }]}>
-          {symbol + ' ' + displayLeverage}
+          {displaySymbol + ' ' + displayLeverage}
         </Text>
       </Pressable>
       <Pressable style={styles.headerCenter} onPress={toggleExpand}>
@@ -147,29 +163,39 @@ const PositionCardHeader = ({
 const PositionCardSummaryBody = ({
   positionId,
   pnlSnapshot,
-  size,
+  netValue,
   symbol,
   entryPrice,
+  source,
 }: {
   positionId: string;
   pnlSnapshot: string;
-  size: string;
+  netValue: string;
   symbol: string;
   entryPrice: string;
+  source: 'SIGNAL' | 'MANUAL';
 }) => {
   const { theme } = useTheme();
-  const { formattedPnl, formattedPercent, isProfit } = useLivePnL(
+  const { pnl, formattedPercent, isProfit } = useLivePnL(
     positionId,
     pnlSnapshot,
-    size,
+    netValue,
   );
   const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
+  const { mutate: closePosition } = useClosePosition();
   const pnlColor = isProfit ? theme.colors.primary : theme.colors.error;
+  const sign = isProfit ? '+' : '-';
+  const shortValue = formatNumberShort(Math.abs(pnl));
+  const displayPnl = `${sign}$${shortValue}`;
   return (
     <View style={[styles.headerRow]}>
       <Pressable
         style={styles.headerLeft}
-        onPress={() => setSelectedCoin(symbol)}
+        onPress={() => {
+          if (source === 'MANUAL') {
+            setSelectedCoin(symbol);
+          }
+        }}
       >
         <Text style={[styles.headerText, { color: pnlColor }]}>
           {formattedPercent}
@@ -183,9 +209,16 @@ const PositionCardSummaryBody = ({
           style={styles.headerText}
         />
       </View>
-      <Pressable style={styles.headerRight}>
+      <Pressable
+        style={styles.headerRight}
+        onPress={() => {
+          if (source === 'MANUAL') {
+            closePosition(positionId);
+          }
+        }}
+      >
         <Text style={[styles.headerText, { color: pnlColor }]}>
-          {formattedPnl}
+          {displayPnl}
         </Text>
       </Pressable>
     </View>
@@ -201,6 +234,9 @@ const PositionCardBody = ({
   pnlSnapshot,
   symbol,
   side,
+  source,
+  tpPrice,
+  slPrice,
 }: {
   size: string;
   netValue: string;
@@ -210,14 +246,25 @@ const PositionCardBody = ({
   pnlSnapshot: string;
   symbol: string;
   side: 'LONG' | 'SHORT';
+  source: 'SIGNAL' | 'MANUAL';
+  tpPrice?: string;
+  slPrice?: string;
 }) => {
   const { theme } = useTheme();
   const { isProfit } = useLivePnL(positionId, pnlSnapshot, size);
   const { formattedPrice: currentPrice } = useLiveTicker(symbol);
   return (
     <View style={styles.bodyContainer}>
-      <InfoRow label="Size" value={size} color={theme.colors.onBackground} />
-      <InfoRow label="Net Value" value={netValue} color={'yellow'} />
+      <InfoRow
+        label="Size"
+        value={'$' + formatSmartPrice(size)}
+        color={theme.colors.onBackground}
+      />
+      <InfoRow
+        label="Net Value"
+        value={'$' + formatSmartPrice(netValue)}
+        color={'yellow'}
+      />
       <InfoRow
         label="Entry Price"
         value={'$' + formatSmartPrice(entryPrice)}
@@ -225,16 +272,24 @@ const PositionCardBody = ({
       />
       <InfoRow
         label="Current Price"
-        value={currentPrice}
+        value={'$' + currentPrice}
         color={isProfit ? theme.colors.primary : theme.colors.error}
       />
       <InfoRow
         label="Liq. Price"
-        value={liqudationPrice}
+        value={'$' + formatSmartPrice(liqudationPrice)}
         color={theme.colors.secondary}
       />
 
-      <Footer positionId={positionId} side={side} entryPrice={entryPrice} />
+      {source === 'MANUAL' && (
+        <Footer
+          positionId={positionId}
+          side={side}
+          entryPrice={entryPrice}
+          tpPrice={tpPrice}
+          slPrice={slPrice}
+        />
+      )}
     </View>
   );
 };
@@ -243,10 +298,14 @@ const Footer = ({
   positionId,
   side,
   entryPrice,
+  tpPrice,
+  slPrice,
 }: {
   positionId: string;
   side: 'LONG' | 'SHORT';
   entryPrice: string;
+  tpPrice?: string;
+  slPrice?: string;
 }) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
@@ -275,9 +334,10 @@ const Footer = ({
           ),
         },
         {
-          snapPoints: ['40%', '75%'],
+          snapPoints: ['35%', '65%'],
           wrapWithBase: true,
           initialSnapIndex: 0,
+          allowBackdropClose: true,
         },
       );
     },
@@ -291,7 +351,9 @@ const Footer = ({
       <View style={styles.headerLeft} />
       <TouchableOpacity
         style={styles.headerCenter}
-        onPress={() => handleTpSlSheet(positionId, side, entryPrice)}
+        onPress={() =>
+          handleTpSlSheet(positionId, side, entryPrice, tpPrice, slPrice)
+        }
       >
         <Text style={[styles.bodyText, { color: theme.colors.onBackground }]}>
           TP / SL

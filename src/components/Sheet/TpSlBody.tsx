@@ -23,11 +23,11 @@ import {
 
 type Props = {
   id: string;
-  targetId: string; // Position ID veya Order ID
+  targetId: string;
   type: 'position' | 'order';
   side: 'LONG' | 'SHORT';
-  entryPrice: number; // Validasyon için gerekli
-  currentPrice?: number; // Validasyon için opsiyonel
+  entryPrice: number;
+  currentPrice?: number;
   initialTakeProfit?: string;
   initialStopLoss?: string;
 };
@@ -61,7 +61,6 @@ export const TpSlBody: React.FC<Props> = ({
     const sl = parseFloat(stopLoss);
 
     if (isNaN(tp) && isNaN(sl)) {
-      // İkisi de boşsa hata değil, temizleme işlemidir.
       return true;
     }
 
@@ -97,7 +96,7 @@ export const TpSlBody: React.FC<Props> = ({
     const payload = {
       id: targetId,
       order: {
-        takeProfitPrice: takeProfit || null, // Boş string ise null gönder (silmek için)
+        takeProfitPrice: takeProfit || null,
         stopLossPrice: stopLoss || null,
       },
     };
@@ -121,7 +120,7 @@ export const TpSlBody: React.FC<Props> = ({
 
   const handleFocus = () => {
     snapToIndex(1);
-    setError(null); // Focus olunca hatayı temizle
+    setError(null);
   };
 
   return (
@@ -130,7 +129,6 @@ export const TpSlBody: React.FC<Props> = ({
         TP/SL (Entry: {entryPrice})
       </Text>
 
-      {/* Hata Mesajı */}
       {error && (
         <Text style={[styles.errorText, { color: theme.colors.error }]}>
           {error}
@@ -138,7 +136,6 @@ export const TpSlBody: React.FC<Props> = ({
       )}
 
       <View style={styles.row}>
-        {/* Take Profit */}
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: theme.colors.text.muted }]}>
             Take Profit
@@ -150,7 +147,7 @@ export const TpSlBody: React.FC<Props> = ({
             ]}
           >
             <TextInput
-              style={[styles.input, { color: theme.colors.primary }]}
+              style={[styles.input, { color: theme.colors.onBackground }]}
               placeholder="Price"
               placeholderTextColor={theme.colors.text.muted}
               keyboardType="numeric"
@@ -166,7 +163,6 @@ export const TpSlBody: React.FC<Props> = ({
 
         <View style={{ width: horizontalScale(40) }} />
 
-        {/* Stop Loss */}
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: theme.colors.text.muted }]}>
             Stop Loss
@@ -178,7 +174,7 @@ export const TpSlBody: React.FC<Props> = ({
             ]}
           >
             <TextInput
-              style={[styles.input, { color: theme.colors.primary }]}
+              style={[styles.input, { color: theme.colors.onBackground }]}
               placeholder="Price"
               placeholderTextColor={theme.colors.text.muted}
               keyboardType="numeric"
