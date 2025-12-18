@@ -127,7 +127,7 @@ const CryptoCard: React.FC<CryptoCardProps> = ({
         </Text>
       </View>
 
-      {/* Row 4: Average Price */}
+      {/* Row 4: Average Price
       <View style={[styles.row, styles.subRow]}>
         <Text
           style={[
@@ -150,9 +150,9 @@ const CryptoCard: React.FC<CryptoCardProps> = ({
         >
           {averagePrice}
         </Text>
-      </View>
+      </View> */}
 
-      {/* Row 5: Buttons */}
+      {/* Row 5: Buttons
       <View style={[styles.row, styles.buttonRow]}>
         <View style={styles.buttonSpacer} />
 
@@ -197,7 +197,7 @@ const CryptoCard: React.FC<CryptoCardProps> = ({
             Trade
           </Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
     </View>
   );
 };

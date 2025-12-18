@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -8,181 +8,200 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { useLFAStore, LFAVisibility } from '../../store/LFA/LFAStore';
+import {
+  useLFAStore,
+  LFAVisibility,
+  LFAPosition,
+} from '../../store/LFA/LFAStore';
 import LFAStats from './LFAStats';
+import Spacer from '../../components/Spacer';
 
 const LFAScreen = () => {
   const { theme } = useTheme();
   const { t } = useTranslation();
+
   const visibility = useLFAStore(state => state.visibility);
   const setVisibility = useLFAStore(state => state.setVisibility);
+
+  const position = useLFAStore(state => state.position);
+  const setPosition = useLFAStore(state => state.setPosition);
 
   const visibilityOptions = useMemo(
     () => [
       {
-        value: 'everywhere' as LFAVisibility,
+        value: 'everywhere',
         label: t('lfa.visibility.everywhere.label'),
-        description: t('lfa.visibility.everywhere.description'),
+        icon: '🌐',
       },
       {
-        value: 'signalOnly' as LFAVisibility,
+        value: 'signalOnly',
         label: t('lfa.visibility.signalOnly.label'),
-        description: t('lfa.visibility.signalOnly.description'),
+        icon: '📡',
       },
+      { value: 'hidden', label: t('lfa.visibility.hidden.label'), icon: '🚫' },
+    ],
+    [t],
+  );
+
+  const positionOptions = useMemo(
+    () => [
+      { value: 'top-center', label: t('lfa.position.top.label'), icon: '⬆️' },
       {
-        value: 'hidden' as LFAVisibility,
-        label: t('lfa.visibility.hidden.label'),
-        description: t('lfa.visibility.hidden.description'),
+        value: 'bottom-center',
+        label: t('lfa.position.bottom.label'),
+        icon: '⬇️',
+      },
+      { value: 'left-center', label: t('lfa.position.left.label'), icon: '⬅️' },
+      {
+        value: 'right-center',
+        label: t('lfa.position.right.label'),
+        icon: '➡️',
       },
     ],
     [t],
   );
 
-  return (
+  const renderOptionRow = (
+    options: any[],
+    currentValue: string,
+    onSelect: (val: any) => void,
+  ) => (
     <View
       style={[
-        screenStyles.container,
-        { backgroundColor: theme.colors.background },
+        styles.rowContainer,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.surfaceVariant,
+        },
       ]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
-      <LFAStats />
-      <View style={screenStyles.content}>
-        <Text
-          style={[screenStyles.title, { color: theme.colors.onBackground }]}
-        >
-          {t('lfa.settings.title')}
-        </Text>
-        <Text
-          style={[screenStyles.subtitle, { color: theme.colors.text.muted2 }]}
-        >
-          {t('lfa.settings.subtitle')}
-        </Text>
-
-        <View style={screenStyles.optionsContainer}>
-          {visibilityOptions.map(option => {
-            const isSelected = visibility === option.value;
-            return (
-              <Pressable
-                key={option.value}
+      {options.map((option, index) => {
+        const isSelected = currentValue === option.value;
+        const isLast = index === options.length - 1;
+        return (
+          <View key={option.value} style={{ flex: 1 }}>
+            <Pressable
+              style={[
+                styles.rowOption,
+                isSelected && { backgroundColor: theme.colors.primary + '15' },
+              ]}
+              onPress={() => onSelect(option.value)}
+            >
+              <Text style={styles.optionIcon}>{option.icon}</Text>
+              <Text
                 style={[
-                  screenStyles.optionCard,
+                  styles.optionLabel,
                   {
-                    backgroundColor: isSelected
-                      ? theme.colors.primary + '20'
-                      : theme.colors.surface,
-                    borderColor: isSelected
+                    color: isSelected
                       ? theme.colors.primary
-                      : theme.colors.surfaceVariant,
+                      : theme.colors.onBackground,
                   },
                 ]}
-                onPress={() => setVisibility(option.value)}
               >
-                <View style={screenStyles.optionHeader}>
-                  <View
-                    style={[
-                      screenStyles.radioOuter,
-                      {
-                        borderColor: isSelected
-                          ? theme.colors.primary
-                          : theme.colors.text.muted2,
-                      },
-                    ]}
-                  >
-                    {isSelected && (
-                      <View
-                        style={[
-                          screenStyles.radioInner,
-                          { backgroundColor: theme.colors.primary },
-                        ]}
-                      />
-                    )}
-                  </View>
-                  <Text
-                    style={[
-                      screenStyles.optionLabel,
-                      {
-                        color: isSelected
-                          ? theme.colors.primary
-                          : theme.colors.onBackground,
-                      },
-                    ]}
-                  >
-                    {option.label}
-                  </Text>
-                </View>
-                <Text
-                  style={[
-                    screenStyles.optionDescription,
-                    { color: theme.colors.text.muted2 },
-                  ]}
-                >
-                  {option.description}
-                </Text>
-              </Pressable>
-            );
-          })}
+                {option.label}
+              </Text>
+            </Pressable>
+            {!isLast && (
+              <View
+                style={[
+                  styles.innerDivider,
+                  { backgroundColor: theme.colors.surfaceVariant },
+                ]}
+              />
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+
+  return (
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <LFAStats />
+
+        <View style={styles.settingsWrapper}>
+          <Text
+            style={[styles.sectionHeader, { color: theme.colors.text.muted2 }]}
+          >
+            {t('lfa.sections.visibility').toUpperCase()}
+          </Text>
+          {renderOptionRow(visibilityOptions, visibility, setVisibility)}
+
+          <Spacer height={verticalScale(24)} />
+
+          <Text
+            style={[styles.sectionHeader, { color: theme.colors.text.muted2 }]}
+          >
+            {t('lfa.sections.position').toUpperCase()}
+          </Text>
+          {renderOptionRow(positionOptions, position, setPosition)}
+
+          <Spacer height={verticalScale(20)} />
+          <Text style={[styles.infoText, { color: theme.colors.text.muted2 }]}>
+            {t('lfa.settings.subtitle')}
+          </Text>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 };
 
 export default LFAScreen;
 
-const screenStyles = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  content: {
-    flex: 1,
+  scrollContent: {
+    paddingBottom: verticalScale(40),
+  },
+  settingsWrapper: {
     paddingHorizontal: horizontalScale(16),
-    paddingTop: verticalScale(20),
+    marginTop: verticalScale(16),
   },
-  title: {
+  sectionHeader: {
     fontFamily: 'DMSans-Bold',
-    fontSize: moderateScale(20),
+    fontSize: moderateScale(12),
+    letterSpacing: 1.2,
     marginBottom: verticalScale(8),
+    marginLeft: horizontalScale(4),
   },
-  subtitle: {
-    fontFamily: 'DMSans-Regular',
-    fontSize: moderateScale(14),
-    marginBottom: verticalScale(24),
+  rowContainer: {
+    borderRadius: moderateScale(14),
+    borderWidth: 1,
+    overflow: 'hidden',
   },
-  optionsContainer: {
-    gap: verticalScale(12),
-  },
-  optionCard: {
-    borderRadius: moderateScale(12),
-    borderWidth: 2,
-    padding: moderateScale(16),
-  },
-  optionHeader: {
+  rowOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: verticalScale(6),
+    paddingVertical: verticalScale(14),
+    paddingHorizontal: horizontalScale(16),
   },
-  radioOuter: {
-    width: moderateScale(22),
-    height: moderateScale(22),
-    borderRadius: moderateScale(11),
-    borderWidth: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
+  innerDivider: {
+    height: 1,
+    marginHorizontal: horizontalScale(16),
+  },
+  optionIcon: {
+    fontSize: moderateScale(18),
     marginRight: horizontalScale(12),
   },
-  radioInner: {
-    width: moderateScale(12),
-    height: moderateScale(12),
-    borderRadius: moderateScale(6),
-  },
   optionLabel: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: moderateScale(16),
+    fontFamily: 'DMSans-Medium',
+    fontSize: moderateScale(14),
   },
-  optionDescription: {
+  infoText: {
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(13),
-    marginLeft: moderateScale(34),
+    textAlign: 'center',
+    paddingHorizontal: horizontalScale(20),
+    lineHeight: moderateScale(18),
   },
 });

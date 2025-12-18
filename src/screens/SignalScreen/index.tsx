@@ -141,9 +141,6 @@ const SignalScreen = () => {
           }
         />
       </View>
-      {visibility === 'signalOnly' && (
-        <LFA style={styles.floatingButtonContainer} />
-      )}
     </View>
   );
 };

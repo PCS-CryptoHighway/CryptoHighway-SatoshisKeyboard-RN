@@ -413,29 +413,54 @@
     "stats": {
       "title": "🌙 MY STATS",
       "text": "LFA | Laser Focus! Again.",
-      "best": "Best",
-      "last": "Last"
+      "best": "Best Score",
+      "last": "Last Score"
     },
     "settings": {
-      "title": "LFA Visibility Settings",
-      "subtitle": "Select which pages the LFA bar should appear on"
+      "title": "LFA Settings",
+      "subtitle": "Configure how and where your focus bar appears across the application."
+    },
+    "sections": {
+      "visibility": "Appearance Mode",
+      "position": "Screen Position"
     },
     "visibility": {
       "everywhere": {
         "label": "Everywhere",
-        "description": "LFA is visible on all pages"
+        "description": "Visible on all screens"
       },
       "signalOnly": {
         "label": "Signal Only",
-        "description": "LFA is only visible on the Signal screen"
+        "description": "Visible only on Signal screen"
       },
       "hidden": {
         "label": "Hidden",
-        "description": "LFA is not visible anywhere"
+        "description": "Disabled on all screens"
+      }
+    },
+    "position": {
+      "top": {
+        "label": "Top Center"
+      },
+      "bottom": {
+        "label": "Bottom Center"
+      },
+      "left": {
+        "label": "Left Side"
+      },
+      "right": {
+        "label": "Right Side"
       }
     }
   },
   "positionCard": {
     "releasePnl": "Release PnL"
+  },
+  "walletScreen": {
+    "header": {
+      "description": "Est. Total Value",
+      "todayPnl": "Today PNL"
+    },
+    "playMoney": "Play Money"
   }
 }

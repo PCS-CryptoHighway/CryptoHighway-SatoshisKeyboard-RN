@@ -69,9 +69,11 @@ export const getWallet = async (id: string) => {
     }
     logger.info('getWallet success', {
       id,
-      usdBalance: data?.usdBalance ?? null,
-      goldBalance: data?.goldBalance ?? null,
-      hasSolanaWallet: Boolean(data?.solanaPublicKey),
+      usdBalance: data.usdBalance,
+      goldBalance: data.goldBalance,
+      usdReserved: data.usdReserved,
+      goldReserved: data.goldReserved,
+      btcBalance: data.btcBalance,
     });
     return data;
   } catch (error) {

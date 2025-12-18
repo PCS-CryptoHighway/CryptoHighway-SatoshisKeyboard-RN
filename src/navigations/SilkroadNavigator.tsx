@@ -13,7 +13,6 @@ import GameNavigator from './GameNavigator';
 import {
   getFocusedRouteNameFromRoute,
   RouteProp,
-  useNavigationState,
 } from '@react-navigation/native';
 import { Platform, View } from 'react-native';
 import SignalScreen from '../screens/SignalScreen';
@@ -21,9 +20,9 @@ import LeaderboardScreen from '../screens/LeaderboardScreen';
 import ProfileNavigator from './ProfileNavigator';
 import { useGameStore } from '../store/gameStore';
 import { triggerFullRefresh } from '../store/refreshStore';
-import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import LFA from '../components/LFA/LFA';
 import { useLFAStore } from '../store/LFA/LFAStore';
+import { useState } from 'react';
 
 const Tab = createBottomTabNavigator<SilkroadTabParamList>();
 
@@ -45,23 +44,27 @@ const getGameTabLabel = (selectedGame: string): string => {
   }
 };
 
+const getActiveRouteName = (state: any): string => {
+  const route = state.routes[state.index];
+  if (route.state) {
+    return getActiveRouteName(route.state);
+  }
+  return route.name;
+};
+
 const SilkroadNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { selectedGame } = useGameStore();
   const visibility = useLFAStore(state => state.visibility);
 
-  // Mevcut route'u al
-  const currentRoute = useNavigationState(state => {
-    const route = state?.routes[state.index];
-    return route?.name;
-  });
+  const [currentRoute, setCurrentRoute] = useState('Silkroad');
 
-  // LFA görünürlük kontrolü
   const shouldShowLFA = () => {
+    if (currentRoute === 'LFA') return true;
     if (visibility === 'hidden') return false;
     if (visibility === 'signalOnly') return currentRoute === 'Signal';
-    return true; // everywhere
+    return true;
   };
 
   console.debug('SilkroadNavigator Render');
@@ -70,6 +73,12 @@ const SilkroadNavigator = () => {
       <Tab.Navigator
         initialRouteName="Silkroad"
         backBehavior="history"
+        screenListeners={{
+          state: e => {
+            const name = getActiveRouteName(e.data.state);
+            setCurrentRoute(name);
+          },
+        }}
         screenOptions={{
           tabBarStyle: {
             backgroundColor: theme.colors.surface,
@@ -99,13 +108,13 @@ const SilkroadNavigator = () => {
           options={{
             tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
           }}
-          listeners={({ navigation, route }) => ({
-            tabPress: e => {
-              if (navigation.isFocused()) {
-                triggerFullRefresh('Signal');
-              }
-            },
-          })}
+          // listeners={({ navigation, route }) => ({
+          //   tabPress: e => {
+          //     if (navigation.isFocused()) {
+          //       triggerFullRefresh('Signal');
+          //     }
+          //   },
+          // })}
         />
         <Tab.Screen
           name="Silkroad"

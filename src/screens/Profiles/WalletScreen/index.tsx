@@ -10,13 +10,15 @@ import { ProfileStackParamList } from '../../../navigations/types';
 import UnderlineSegmentedPickerWithoutFrame from '../SalesHistoryScreen/UnderlineSegmentedPickerWithoutFrame';
 import CryptoCard from './CryptoCard';
 import { useWallet } from '../../../hook/profile/profile.hook';
+import WalletHeader from './WalletHeader';
+import { useTranslation } from 'react-i18next';
 const WalletScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
-  const { data: wallet, isLoading: isWalletLoading } = useWallet();
-  const tabs = ['Play Money'];
-  const btcBalance = wallet?.btcBalance ?? '0';
+  const { data: wallet } = useWallet();
+  const { t } = useTranslation();
+  const tabs = [t('walletScreen.playMoney')];
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -32,6 +34,7 @@ const WalletScreen = () => {
           paddingTop: verticalScale(16),
         }}
       />
+      <WalletHeader />
 
       <View
         style={{
@@ -48,10 +51,18 @@ const WalletScreen = () => {
 
       <CryptoCard
         coinSymbol="USD"
-        coinName="Bitcoin"
-        coinPrice="10000"
-        tetherPrice="10000"
-        pnl="1000"
+        coinName="USD"
+        coinPrice={wallet?.usdBalance ?? '0'}
+        tetherPrice={`${wallet?.usdBalance ?? '0'} USD`}
+        pnl={wallet?.pnl.usd.amount ?? '0'}
+        averagePrice="10000"
+      />
+      <CryptoCard
+        coinSymbol="GOLD"
+        coinName="GOLD"
+        coinPrice={wallet?.goldBalance ?? '0'}
+        tetherPrice={`${wallet?.goldBalance ?? '0'} GOLD`}
+        pnl={wallet?.pnl.gold.amount ?? '0'}
         averagePrice="10000"
       />
     </View>

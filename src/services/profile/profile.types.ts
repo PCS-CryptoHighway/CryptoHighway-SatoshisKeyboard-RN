@@ -18,14 +18,26 @@ export interface IWallet {
   id: string;
   userId: string;
   usdBalance: string;
-  goldBalance?: string;
-  btcBalance?: string | null;
-  solanaPublicKey: string | null;
-  solanaProvider: string | null;
-  solanaLinkStatus: string;
-  solanaLinkedAt: string | null;
-  solanaRevokedAt: string | null;
-  solanaRevokeReason: string | null;
+  goldBalance: string;
+  usdReserved: string;
+  goldReserved: string;
+  btcBalance: string;
+  pnl: WalletPnl;
+}
+
+export interface WalletPnl {
+  total: {
+    amount: string;
+    percentage: number;
+  };
+  usd: {
+    amount: string;
+    percentage: number;
+  };
+  gold: {
+    amount: string;
+    percentage: number;
+  };
 }
 
 export interface ISalesHistory {
