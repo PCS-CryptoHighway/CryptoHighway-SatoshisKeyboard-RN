@@ -93,12 +93,12 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(6),
     marginTop: verticalScale(16),
     marginHorizontal: horizontalScale(16),
+    paddingHorizontal: horizontalScale(10),
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: verticalScale(6),
-    paddingHorizontal: horizontalScale(10),
     alignItems: 'center',
   },
   leftContent: {

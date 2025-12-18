@@ -104,3 +104,8 @@ export interface IStoreItemBid {
   bidderUsername: string;
   bidderAvatarUrl: string;
 }
+
+export type HandleStoreItemBidPayload = {
+  bidId: string;
+  action: 'accept' | 'reject';
+};

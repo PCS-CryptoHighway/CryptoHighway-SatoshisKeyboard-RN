@@ -13,8 +13,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: horizontalScale(16),
     marginTop: verticalScale(12),
+    marginBottom: verticalScale(4),
   },
   headerTitle: {
     fontFamily: 'DMSans-Bold',
@@ -26,21 +26,19 @@ export default StyleSheet.create({
     fontSize: moderateScale(12),
   },
   centerContainer: {
-    flex: 1,
+    paddingVertical: verticalScale(20),
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: verticalScale(12),
   },
   emptyContainer: {
-    flex: 1,
+    flex: 1, // Boşken ortalaması için
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: verticalScale(16),
     paddingHorizontal: horizontalScale(32),
   },
   emptyTitle: {
     fontFamily: 'DMSans-Medium',
-    fontSize: moderateScale(12),
+    fontSize: moderateScale(14),
   },
   emptySubtitle: {
     fontFamily: 'DMSans-Medium',
@@ -49,7 +47,7 @@ export default StyleSheet.create({
     marginTop: verticalScale(4),
   },
   notificationsList: {
-    paddingTop: verticalScale(16),
-    paddingBottom: verticalScale(32), // tab bar altında kalmasın
+    paddingVertical: verticalScale(16),
+    paddingHorizontal: horizontalScale(16),
   },
 });

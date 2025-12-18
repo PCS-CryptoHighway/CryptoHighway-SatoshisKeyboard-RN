@@ -103,7 +103,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(14),
     paddingVertical: verticalScale(10),
     borderRadius: moderateScale(4),
-    marginHorizontal: horizontalScale(16),
     marginBottom: verticalScale(8),
   },
   imageContainer: {
@@ -146,7 +145,3 @@ const styles = StyleSheet.create({
 });
 
 export default InventoryPageItem;
-
-
-
-

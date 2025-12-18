@@ -1,332 +1,163 @@
+import React, { useCallback, useState, useMemo } from 'react';
 import {
   View,
-  Text,
-  ScrollView,
+  FlatList,
   ActivityIndicator,
   RefreshControl,
+  Text,
 } from 'react-native';
-import React, { useState } from 'react';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import styles from './styles';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import SubHeader from '../../../components/SubHeader';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import BackHeader from '../../../components/BackHeader';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import UnderlineSegmentedPicker from './UnderlineSegmentedPicker';
 import TradeItem from '../ProfileScreen/TradeItem';
 import InteractiveTradeItem from '../ProfileScreen/InteractiveTradeItem';
+import Spacer from '../../../components/Spacer';
+import {
+  useUserStoreItems,
+  useUserStoreItemBids,
+  useUserStoreBids,
+  useHandleStoreItemBid,
+} from '../../../hook/profile/sale.hook';
+import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
+import { IStoreItem } from '../../../services/store-item/storeItem.types';
+import {
+  IStoreItemBid,
+  IStoreBid,
+} from '../../../services/profile/profile.types';
 
-// Mock data - Replace with real hooks
-const useMockData = () => {
-  const [refreshing, setRefreshing] = useState(false);
-
-  const onRefresh = () => {
-    setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 1000);
-  };
-
-  return {
-    // Trades (Your Sales)
-    userStoreItems: [
-      {
-        id: '1',
-        name: 'Diamond Sword',
-        quantity: 2,
-        price: '5000',
-        currency: 'USD',
-        imageUrl: '',
-      },
-    ],
-    isLoadingUserItems: false,
-    userItemsError: null,
-
-    // Requests (Bids on your items)
-    userStoreItemsBids: [
-      {
-        id: '1',
-        storeItemName: 'Golden',
-        storeItemPrice: '3500',
-        storeItemCurrency: 'USD',
-        bid: '3800',
-        currency: 'USD',
-        storeItemImageUrl: '',
-      },
-    ],
-    isLoadingUserItemsBids: false,
-    userItemsBidsError: null,
-
-    // Your Requests (Your bids)
-    userStoreBids: [
-      {
-        id: '1',
-        storeItemName: 'Magic Potion',
-        storeItemPrice: '1000',
-        storeItemCurrency: 'USD',
-        bid: '1200',
-        currency: 'USD',
-        storeItemImageUrl: '',
-      },
-    ],
-    isLoadingUserStoreBids: false,
-    userStoreBidsError: null,
-
-    refreshing,
-    onRefresh,
-  };
-};
+type SalesHistoryItem = IStoreItem | IStoreItemBid | IStoreBid;
 
 const SalesHistoryScreen = () => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
-  const tabs = ['Trades', 'Requests', 'Your Requests'];
 
-  // Replace with real hooks
+  const tabs = useMemo(
+    () => [
+      t('profileScreen.sales.tabs.listings'),
+      t('profileScreen.sales.tabs.incoming'),
+      t('profileScreen.sales.tabs.outgoing'),
+    ],
+    [t],
+  );
+
   const {
-    userStoreItems,
-    isLoadingUserItems,
-    userItemsError,
-    userStoreItemsBids,
-    isLoadingUserItemsBids,
-    userItemsBidsError,
-    userStoreBids,
-    isLoadingUserStoreBids,
-    userStoreBidsError,
-    refreshing,
-    onRefresh,
-  } = useMockData();
+    data: listingsData,
+    isLoading: isLoadingListings,
+    refetch: refetchListings,
+    isFetching: isFetchingListings,
+    fetchNextPage: fetchNextListings,
+    hasNextPage: hasNextListings,
+  } = useUserStoreItems();
 
-  // Handlers
-  const handleDeleteTrade = (id: string) => {
-    console.log('Delete trade:', id);
-    // Show delete confirmation modal
-  };
+  const {
+    data: incomingData,
+    isLoading: isLoadingIncoming,
+    refetch: refetchIncoming,
+    isFetching: isFetchingIncoming,
+    fetchNextPage: fetchNextIncoming,
+    hasNextPage: hasNextIncoming,
+  } = useUserStoreItemBids();
 
-  const handleAcceptBid = (id: string) => {
-    console.log('Accept bid:', id);
-    // Show accept confirmation modal
-  };
+  const {
+    data: outgoingData,
+    isLoading: isLoadingOutgoing,
+    refetch: refetchOutgoing,
+    isFetching: isFetchingOutgoing,
+    fetchNextPage: fetchNextOutgoing,
+    hasNextPage: hasNextOutgoing,
+  } = useUserStoreBids();
 
-  const handleRejectBid = (id: string) => {
-    console.log('Reject bid:', id);
-    // Show reject confirmation modal
-  };
+  const { mutate: handleBid } = useHandleStoreItemBid();
+  const { mutate: deleteItem } = useDeleteStoreItem();
 
-  const handleRetry = (type: 'trades' | 'requests' | 'yourRequests') => {
-    console.log('Retry:', type);
-    // Retry loading data
-  };
+  const onRefresh = useCallback(() => {
+    if (selectedTab === 0) refetchListings();
+    else if (selectedTab === 1) refetchIncoming();
+    else if (selectedTab === 2) refetchOutgoing();
+  }, [selectedTab, refetchListings, refetchIncoming, refetchOutgoing]);
 
-  // Render Tab 0: Trades
-  const renderTrades = () => {
-    if (isLoadingUserItems && userStoreItems.length === 0) {
+  const handleLoadMore = useCallback(() => {
+    if (selectedTab === 0 && hasNextListings) fetchNextListings();
+    else if (selectedTab === 1 && hasNextIncoming) fetchNextIncoming();
+    else if (selectedTab === 2 && hasNextOutgoing) fetchNextOutgoing();
+  }, [selectedTab, hasNextListings, hasNextIncoming, hasNextOutgoing]);
+
+  const listData = useMemo<SalesHistoryItem[]>(() => {
+    if (selectedTab === 0)
+      return (listingsData?.pages.flatMap(p => p.data) || []) as IStoreItem[];
+    if (selectedTab === 1)
+      return (incomingData?.pages.flatMap(p => p.data) ||
+        []) as IStoreItemBid[];
+    if (selectedTab === 2)
+      return (outgoingData?.pages.flatMap(p => p.data) || []) as IStoreBid[];
+    return [];
+  }, [selectedTab, listingsData, incomingData, outgoingData]);
+
+  const renderMainItem = ({ item }: { item: SalesHistoryItem }) => {
+    if (selectedTab === 0) {
+      const listingItem = item as IStoreItem;
       return (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
+        <TradeItem
+          imageName={listingItem.imageUrl}
+          tradeText={listingItem.name}
+          quantity={listingItem.quantity ?? 1}
+          price={`${listingItem.price} ${listingItem.currency}`}
+          onClose={() => deleteItem(listingItem.id)}
+        />
       );
     }
 
-    if (userItemsError && userStoreItems.length === 0) {
+    if (selectedTab === 1) {
+      const incomingBid = item as IStoreItemBid;
       return (
-        <View style={styles.centerContainer}>
-          <Text
-            style={[
-              styles.errorText,
-              { color: theme.colors.error, marginBottom: verticalScale(12) },
-            ]}
-          >
-            {userItemsError}
-          </Text>
-          <Text
-            style={[styles.retryButton, { color: theme.colors.primary }]}
-            onPress={() => handleRetry('trades')}
-          >
-            Retry
-          </Text>
-        </View>
+        <InteractiveTradeItem
+          isInteractive={true}
+          imageName={incomingBid.storeItemImageUrl}
+          tradeText={incomingBid.storeItemName}
+          price={`${incomingBid.storeItemPrice} ${incomingBid.storeItemCurrency}`}
+          requestPrice={`${incomingBid.bid} ${incomingBid.currency}`}
+          onAccept={() =>
+            handleBid({ bidId: incomingBid.id, action: 'accept' })
+          }
+          onReject={() =>
+            handleBid({ bidId: incomingBid.id, action: 'reject' })
+          }
+        />
       );
     }
 
-    if (userStoreItems.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <Text style={[styles.emptyText, { color: theme.colors.text.muted2 }]}>
-            No Sales Yet!
-          </Text>
-        </View>
-      );
-    }
-
+    const outgoingBid = item as IStoreBid;
     return (
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={theme.colors.primary}
-          />
-        }
-      >
-        <View style={{ marginTop: verticalScale(16) }}>
-          {userStoreItems.map(item => (
-            <TradeItem
-              key={item.id}
-              imageName={item.imageUrl}
-              tradeText={item.name}
-              quantity={item.quantity}
-              price={`${item.price} ${item.currency}`}
-              onClose={() => handleDeleteTrade(item.id)}
-            />
-          ))}
-        </View>
-      </ScrollView>
+      <InteractiveTradeItem
+        isInteractive={false}
+        imageName={outgoingBid.storeItemImageUrl}
+        tradeText={outgoingBid.storeItemName}
+        price={`${outgoingBid.storeItemPrice} ${outgoingBid.storeItemCurrency}`}
+        requestPrice={`${outgoingBid.bid} ${outgoingBid.currency}`}
+      />
     );
   };
 
-  // Render Tab 1: Requests (Bids on your items)
-  const renderRequests = () => {
-    if (isLoadingUserItemsBids && userStoreItemsBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
-      );
-    }
-
-    if (userItemsBidsError && userStoreItemsBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <Text
-            style={[
-              styles.errorText,
-              { color: theme.colors.error, marginBottom: verticalScale(12) },
-            ]}
-          >
-            {userItemsBidsError}
-          </Text>
-          <Text
-            style={[styles.retryButton, { color: theme.colors.primary }]}
-            onPress={() => handleRetry('requests')}
-          >
-            Retry
-          </Text>
-        </View>
-      );
-    }
-
-    if (userStoreItemsBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <Text style={[styles.emptyText, { color: theme.colors.text.muted2 }]}>
-            No Requests Yet!
-          </Text>
-        </View>
-      );
-    }
-
-    return (
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={theme.colors.primary}
-          />
-        }
-      >
-        <View style={{ marginTop: verticalScale(16) }}>
-          {userStoreItemsBids.map(item => (
-            <InteractiveTradeItem
-              key={item.id}
-              isInteractive={true}
-              imageName={item.storeItemImageUrl}
-              tradeText={item.storeItemName}
-              price={`${item.storeItemPrice} ${item.storeItemCurrency}`}
-              requestPrice={`${item.bid} ${item.currency}`}
-              onAccept={() => handleAcceptBid(item.id)}
-              onReject={() => handleRejectBid(item.id)}
-            />
-          ))}
-        </View>
-      </ScrollView>
-    );
-  };
-
-  // Render Tab 2: Your Requests (Your bids)
-  const renderYourRequests = () => {
-    if (isLoadingUserStoreBids && userStoreBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
-      );
-    }
-
-    if (userStoreBidsError && userStoreBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <Text
-            style={[
-              styles.errorText,
-              { color: theme.colors.error, marginBottom: verticalScale(12) },
-            ]}
-          >
-            {userStoreBidsError}
-          </Text>
-          <Text
-            style={[styles.retryButton, { color: theme.colors.primary }]}
-            onPress={() => handleRetry('yourRequests')}
-          >
-            Retry
-          </Text>
-        </View>
-      );
-    }
-
-    if (userStoreBids.length === 0) {
-      return (
-        <View style={styles.centerContainer}>
-          <Text style={[styles.emptyText, { color: theme.colors.text.muted2 }]}>
-            No Requests Yet!
-          </Text>
-        </View>
-      );
-    }
-
-    return (
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={theme.colors.primary}
-          />
-        }
-      >
-        <View style={{ marginTop: verticalScale(16) }}>
-          {userStoreBids.map(item => (
-            <InteractiveTradeItem
-              key={item.id}
-              isInteractive={false}
-              imageName={item.storeItemImageUrl}
-              tradeText={item.storeItemName}
-              price={`${item.storeItemPrice} ${item.storeItemCurrency}`}
-              requestPrice={`${item.bid} ${item.currency}`}
-            />
-          ))}
-        </View>
-      </ScrollView>
-    );
-  };
+  const isLoading =
+    selectedTab === 0
+      ? isLoadingListings
+      : selectedTab === 1
+      ? isLoadingIncoming
+      : isLoadingOutgoing;
+  const isRefreshing =
+    selectedTab === 0
+      ? isFetchingListings
+      : selectedTab === 1
+      ? isFetchingIncoming
+      : isFetchingOutgoing;
 
   return (
     <View
@@ -358,12 +189,38 @@ const SalesHistoryScreen = () => {
         />
       </View>
 
-      {/* Tab Content */}
-      <View style={{ flex: 1 }}>
-        {selectedTab === 0 && renderTrades()}
-        {selectedTab === 1 && renderRequests()}
-        {selectedTab === 2 && renderYourRequests()}
-      </View>
+      <FlatList<SalesHistoryItem>
+        data={listData}
+        keyExtractor={item => item.id}
+        renderItem={renderMainItem}
+        contentContainerStyle={{
+          paddingHorizontal: horizontalScale(16),
+          paddingVertical: verticalScale(16),
+        }}
+        ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+        onEndReached={handleLoadMore}
+        onEndReachedThreshold={0.4}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing && !isLoading}
+            onRefresh={onRefresh}
+            tintColor={theme.colors.primary}
+          />
+        }
+        ListEmptyComponent={() => (
+          <View style={styles.centerContainer}>
+            {isLoading ? (
+              <ActivityIndicator color={theme.colors.primary} />
+            ) : (
+              <Text
+                style={[styles.emptyText, { color: theme.colors.text.muted2 }]}
+              >
+                {t('profileScreen.sales.empty_state')}
+              </Text>
+            )}
+          </View>
+        )}
+      />
     </View>
   );
 };

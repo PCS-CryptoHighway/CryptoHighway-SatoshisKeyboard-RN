@@ -1,5 +1,10 @@
 import { apiClient, ListParams } from '../apiClient';
-import { ICreateProfile, IProfile, IWallet } from './profile.types';
+import {
+  HandleStoreItemBidPayload,
+  ICreateProfile,
+  IProfile,
+  IWallet,
+} from './profile.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 import {
@@ -8,6 +13,7 @@ import {
   IStoreBid,
   IStoreItemBid,
 } from './profile.types';
+import { IStoreItem } from '../store-item/storeItem.types';
 
 const logger = createUILogger('Service:Profile');
 
@@ -191,6 +197,53 @@ export const getUserStoreItemBids = async (
     return { data, cursor: cursorResponse, limit: limitResponse };
   } catch (error) {
     logger.error('getUserStoreItemBids error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getUserStoreItems = async (
+  id: string,
+  { cursor, limit }: ListParams,
+) => {
+  try {
+    const {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      error,
+    } = await apiClient.get<IStoreItem[]>(`/users/${id}/store/items`, {
+      params: { cursor, limit },
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('getUserStoreItems success', { id });
+    return { data, cursor: cursorResponse, limit: limitResponse };
+  } catch (error) {
+    logger.error('getUserStoreItems error', error);
+    throw toAppError(error);
+  }
+};
+
+export const handleStoreItemBid = async (
+  payload: HandleStoreItemBidPayload,
+  userId: string,
+) => {
+  try {
+    const { error } = await apiClient.post(
+      `/users/${userId}/store/items/bids/${payload.bidId}/${payload.action}`,
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('handleStoreItemBid success', {
+      userId,
+      bidId: payload.bidId,
+      action: payload.action,
+    });
+    return;
+  } catch (error) {
+    logger.error('handleStoreItemBid error', error);
     throw toAppError(error);
   }
 };

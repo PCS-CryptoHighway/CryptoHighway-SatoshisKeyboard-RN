@@ -75,7 +75,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: horizontalScale(26),
     paddingVertical: verticalScale(8),
   },
   iconContainer: {
@@ -103,4 +102,3 @@ const styles = StyleSheet.create({
 });
 
 export default NotificationsItem;
-

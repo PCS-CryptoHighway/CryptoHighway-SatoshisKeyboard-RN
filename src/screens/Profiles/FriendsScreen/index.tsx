@@ -1,5 +1,11 @@
-import { View, Text, ActivityIndicator, FlatList } from 'react-native';
-import React, { useState, useRef } from 'react';
+import {
+  View,
+  Text,
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+} from 'react-native';
+import React, { useState, useCallback, useMemo } from 'react';
 import styles from './styles';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import SubHeader from '../../../components/SubHeader';
@@ -18,22 +24,17 @@ import {
   useRejectFriendRequest,
 } from '../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
-import { useRefreshStore } from '../../../store/refreshStore';
 import { IFriend, IFriendRequest } from '../../../services/friend/friend.types';
-import { refreshScreenData } from '../../../providers/QueryProvider';
+import Spacer from '../../../components/Spacer';
+
 const FriendsScreen = () => {
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'friendsScreen' });
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+
   const tabs = [t('tabs.friends'), t('tabs.requests')];
-
-  // FlatList refs for scroll to top
-  const friendsListRef = useRef<FlatList<IFriend>>(null);
-  const requestsListRef = useRef<FlatList<IFriendRequest>>(null);
-
-  const { registerRefresh, unregisterRefresh } = useRefreshStore();
 
   // Hooks
   const {
@@ -57,41 +58,45 @@ const FriendsScreen = () => {
   const acceptMutation = useAcceptFriendRequest();
   const rejectMutation = useRejectFriendRequest();
 
-  // Flatten friends data
-  const friends = React.useMemo(() => {
-    if (!friendsData) return [];
-    return friendsData.pages.flatMap(page => page.data);
-  }, [friendsData]);
+  // Dinamik Veri ve Durum Yönetimi
+  const listData = useMemo(() => {
+    if (selectedTab === 0)
+      return friendsData?.pages.flatMap(page => page.data) ?? [];
+    return requestsData?.pages.flatMap(page => page.data) ?? [];
+  }, [selectedTab, friendsData, requestsData]);
 
-  // Flatten requests data
-  const requests = React.useMemo(() => {
-    if (!requestsData) return [];
-    return requestsData.pages.flatMap(page => page.data);
-  }, [requestsData]);
+  const isLoading = selectedTab === 0 ? isFriendsLoading : isRequestsLoading;
+  const isFetchingNextPage =
+    selectedTab === 0 ? isFetchingNextFriends : isFetchingNextRequests;
 
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    if (selectedTab === 0) await refetchFriends();
+    else await refetchRequests();
+    setRefreshing(false);
+  }, [selectedTab, refetchFriends, refetchRequests]);
+
+  const handleLoadMore = () => {
+    if (selectedTab === 0 && hasNextFriends && !isFetchingNextFriends)
+      fetchNextFriends();
+    if (selectedTab === 1 && hasNextRequests && !isFetchingNextRequests)
+      fetchNextRequests();
+  };
+
+  // Dialog Handlers
   const handleDeleteFriend = (friendId: string) => {
     SheetAPI.open(
       'dialog',
       {
         title: t('deleteDialog.title'),
         message: t('deleteDialog.message'),
-        secondary: {
-          label: t('deleteDialog.cancel'),
-          onPress: () => {},
-        },
+        secondary: { label: t('deleteDialog.cancel'), onPress: () => {} },
         primary: {
           label: t('deleteDialog.delete'),
-          onPress: () => {
-            // TODO: Implement delete friend API call
-            console.log('Delete friend', friendId);
-          },
+          onPress: () => console.log('Delete friend', friendId),
         },
       },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['30%'],
-        initialSnapIndex: 0,
-      },
+      { snapPoints: ['30%'] },
     );
   };
 
@@ -103,20 +108,11 @@ const FriendsScreen = () => {
         message: t('acceptDialog.message'),
         primary: {
           label: t('acceptDialog.accept'),
-          onPress: () => {
-            acceptMutation.mutate(requestId);
-          },
+          onPress: () => acceptMutation.mutate(requestId),
         },
-        secondary: {
-          label: t('acceptDialog.cancel'),
-          onPress: () => {},
-        },
+        secondary: { label: t('acceptDialog.cancel'), onPress: () => {} },
       },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['30%'],
-        initialSnapIndex: 0,
-      },
+      { snapPoints: ['30%'] },
     );
   };
 
@@ -128,52 +124,33 @@ const FriendsScreen = () => {
         message: t('rejectDialog.message'),
         primary: {
           label: t('rejectDialog.reject'),
-          onPress: () => {
-            rejectMutation.mutate(requestId);
-          },
+          onPress: () => rejectMutation.mutate(requestId),
         },
-        secondary: {
-          label: t('rejectDialog.cancel'),
-          onPress: () => {},
-        },
+        secondary: { label: t('rejectDialog.cancel'), onPress: () => {} },
       },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['30%'],
-        initialSnapIndex: 0,
-      },
+      { snapPoints: ['30%'] },
     );
   };
 
-  // Custom refresh handler - tab reset + scroll + data refresh
-  const handleRefresh = React.useCallback(async () => {
-    // 1. Tab'ı ilk haline döndür (Friends tab'ına)
-    setSelectedTab(0);
-
-    // 2. Scroll to top - friends listesine
-    if (friendsListRef.current) {
-      friendsListRef.current.scrollToOffset({ offset: 0, animated: true });
+  const renderItem = ({ item }: { item: any }) => {
+    if (selectedTab === 0) {
+      return (
+        <FriendsDetailItem
+          username={item.username}
+          avatar={item.avatarUrl}
+          onDelete={() => handleDeleteFriend(item.id)}
+        />
+      );
     }
-
-    // 3. React-query data refresh (friends ve friendRequests)
-    setRefreshing(true);
-    try {
-      await Promise.all([refetchFriends(), refetchRequests()]);
-    } finally {
-      setRefreshing(false);
-    }
-
-    // Ekstra güvenlik için global query invalidate
-    refreshScreenData('Friends');
-  }, [refetchFriends, refetchRequests]);
-
-  // RefreshStore'a custom handler'ı kaydet
-  React.useEffect(() => {
-    registerRefresh('Friends', handleRefresh);
-    return () => {
-      unregisterRefresh('Friends');
-    };
-  }, [handleRefresh, registerRefresh, unregisterRefresh]);
+    return (
+      <FriendsRequestDetailItem
+        username={item.username}
+        avatar={item.avatarUrl}
+        onAccept={() => handleAcceptRequest(item.id)}
+        onReject={() => handleRejectRequest(item.id)}
+      />
+    );
+  };
 
   return (
     <View
@@ -205,27 +182,36 @@ const FriendsScreen = () => {
         />
       </View>
 
-      {selectedTab === 0 && (
-        <View style={{ flex: 1 }}>
-          {isFriendsLoading ? (
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
+      <FlatList
+        data={listData}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        onEndReached={handleLoadMore}
+        onEndReachedThreshold={0.5}
+        contentContainerStyle={{
+          paddingBottom: verticalScale(16),
+          flexGrow: 1,
+        }}
+        ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={theme.colors.primary}
+          />
+        }
+        ListEmptyComponent={() => (
+          <View
+            style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignItems: 'center',
+              paddingHorizontal: horizontalScale(16),
+            }}
+          >
+            {isLoading ? (
               <ActivityIndicator color={theme.colors.primary} size="large" />
-            </View>
-          ) : friends.length === 0 ? (
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-                paddingHorizontal: horizontalScale(16),
-              }}
-            >
+            ) : (
               <Text
                 style={{
                   color: theme.colors.text.muted2,
@@ -233,105 +219,19 @@ const FriendsScreen = () => {
                   fontSize: 14,
                 }}
               >
-                {t('empty.friends')}
+                {selectedTab === 0 ? t('empty.friends') : t('empty.requests')}
               </Text>
+            )}
+          </View>
+        )}
+        ListFooterComponent={
+          isFetchingNextPage ? (
+            <View style={{ paddingVertical: verticalScale(16) }}>
+              <ActivityIndicator color={theme.colors.primary} />
             </View>
-          ) : (
-            <FlatList
-              ref={friendsListRef}
-              data={friends}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => (
-                <FriendsDetailItem
-                  username={item.username}
-                  avatar={item.avatarUrl}
-                  onDelete={() => handleDeleteFriend(item.id)}
-                />
-              )}
-              onEndReached={() => {
-                if (hasNextFriends && !isFetchingNextFriends) {
-                  fetchNextFriends();
-                }
-              }}
-              onEndReachedThreshold={0.5}
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              ListFooterComponent={
-                isFetchingNextFriends ? (
-                  <View style={{ paddingVertical: verticalScale(16) }}>
-                    <ActivityIndicator color={theme.colors.primary} />
-                  </View>
-                ) : null
-              }
-              contentContainerStyle={{ paddingBottom: verticalScale(16) }}
-            />
-          )}
-        </View>
-      )}
-      {selectedTab === 1 && (
-        <View style={{ flex: 1 }}>
-          {isRequestsLoading ? (
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <ActivityIndicator color={theme.colors.primary} size="large" />
-            </View>
-          ) : requests.length === 0 ? (
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-                paddingHorizontal: horizontalScale(16),
-              }}
-            >
-              <Text
-                style={{
-                  color: theme.colors.text.muted2,
-                  textAlign: 'center',
-                  fontSize: 14,
-                }}
-              >
-                {t('empty.requests')}
-              </Text>
-            </View>
-          ) : (
-            <FlatList
-              ref={requestsListRef}
-              data={requests}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => (
-                <FriendsRequestDetailItem
-                  username={item.username}
-                  avatar={item.avatarUrl}
-                  onAccept={() => handleAcceptRequest(item.id)}
-                  onReject={() => handleRejectRequest(item.id)}
-                />
-              )}
-              onEndReached={() => {
-                if (hasNextRequests && !isFetchingNextRequests) {
-                  fetchNextRequests();
-                }
-              }}
-              onEndReachedThreshold={0.5}
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              ListFooterComponent={
-                isFetchingNextRequests ? (
-                  <View style={{ paddingVertical: verticalScale(16) }}>
-                    <ActivityIndicator color={theme.colors.primary} />
-                  </View>
-                ) : null
-              }
-              contentContainerStyle={{ paddingBottom: verticalScale(16) }}
-            />
-          )}
-        </View>
-      )}
+          ) : null
+        }
+      />
     </View>
   );
 };

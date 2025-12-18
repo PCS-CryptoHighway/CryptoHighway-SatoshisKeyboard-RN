@@ -319,13 +319,20 @@
     },
     "sales": {
       "title": "Sales History",
-      "empty": "No sales yet.",
-      "seeAll": "See all"
+      "empty_state": "No items or bids found here yet.",
+      "seeAll": "See All",
+      "tabs": {
+        "listings": "My Sales",
+        "incoming": "Incoming Bids",
+        "outgoing": "My Bids"
+      }
     },
     "inventory": {
       "title": "Inventory",
       "empty": "No items yet.",
-      "seeAll": "See all"
+      "seeAll": "See all",
+      "empty_state": "Your inventory is empty.",
+      "empty_description": "Buy first item from silkroad to expand your collection and gain advantages."
     },
     "friends": {
       "title": "Friends",

@@ -43,7 +43,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
   const { theme } = useTheme();
   const currentUserId = useAuthStore(state => state.user?.uid);
   const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
-  const { mutateAsync: deleteItemAsync } = useDeleteStoreItem(id);
+  const { mutateAsync: deleteItemAsync } = useDeleteStoreItem();
   const isOwner = currentUserId && currentUserId === sellerId;
 
   const handleOwnerSheet = () => {
@@ -59,7 +59,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
         primary: {
           label: t('deleteListingConfirm'),
           onPress: async () => {
-            await deleteItemAsync();
+            await deleteItemAsync(id);
           },
         },
       },

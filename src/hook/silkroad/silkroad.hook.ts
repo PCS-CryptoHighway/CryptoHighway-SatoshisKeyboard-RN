@@ -132,11 +132,11 @@ export const useAddStoreItem = () => {
   });
 };
 
-export const useDeleteStoreItem = (id: string) => {
+export const useDeleteStoreItem = () => {
   const queryClient = useQueryClient();
   const user = useAuthStore(state => state.user);
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (id: string) => {
       await deleteStoreItem(id);
     },
     onSettled: () => {

@@ -21,12 +21,11 @@ import { ProfileStackParamList } from '../../../navigations/types';
 import Spacer from '../../../components/Spacer';
 import { useWallet, useFriends } from '../../../hook/profile/profile.hook';
 import { useUserItems } from '../../../hook/inventory/inventory.hook';
-import { useMarketFeed } from '../../../hook/market/market.hook';
 import { useLatestNotifications } from '../../../hook/notification.hook';
 import { NotificationTopic } from '../../../services/notification/notification.types';
 import { triggerFullRefresh } from '../../../store/refreshStore';
 import { useTranslation } from 'react-i18next';
-import { useSalesHistory } from '../../../hook/profile/sale.hook';
+import { useUserStoreItems } from '../../../hook/profile/sale.hook';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
@@ -50,15 +49,14 @@ const ProfileScreen = () => {
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
-  const { data: salesHistoryData, isLoading: isSalesHistoryLoading } =
-    useSalesHistory();
+  const { data: userStoreItems, isLoading: isUserStoreItemsLoading } =
+    useUserStoreItems();
 
-  const userSales = React.useMemo(() => {
+  const userStoreItemsPreview = React.useMemo(() => {
     const items =
-      salesHistoryData?.pages.flatMap(page => (page.data ? page.data : [])) ??
-      [];
+      userStoreItems?.pages.flatMap(page => (page.data ? page.data : [])) ?? [];
     return items.slice(0, 3);
-  }, [salesHistoryData]);
+  }, [userStoreItems]);
 
   // Inventory preview - use first 3 items
   const { data: inventoryData, isLoading: isInventoryLoading } = useUserItems();
@@ -171,9 +169,9 @@ const ProfileScreen = () => {
           text={t('sales.title')}
           onPress={() => navigation.navigate('SalesHistory')}
         >
-          {isSalesHistoryLoading ? (
+          {isUserStoreItemsLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
-          ) : userSales.length === 0 ? (
+          ) : userStoreItemsPreview.length === 0 ? (
             <Text
               style={{
                 color: theme.colors.text.muted2,
@@ -181,17 +179,17 @@ const ProfileScreen = () => {
                 paddingVertical: 12,
               }}
             >
-              {t('sales.empty')}
+              {t('sales.empty_state')}
             </Text>
           ) : (
             <View>
-              {userSales.map(item => (
+              {userStoreItemsPreview.map(item => (
                 <TradeItem
                   key={item.id}
-                  imageName={item.storeItemImageUrl}
-                  tradeText={item.storeItemName}
-                  quantity={item.storeItemQuantity ?? 1}
-                  price={`${item.storeItemPrice} ${item.storeItemCurrency}`}
+                  imageName={item.imageUrl}
+                  tradeText={item.name}
+                  quantity={item.quantity ?? 1}
+                  price={`${item.price} ${item.currency}`}
                 />
               ))}
               <UnderlineButton
