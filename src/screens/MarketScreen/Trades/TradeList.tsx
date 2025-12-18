@@ -229,7 +229,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
 
         return null;
       },
-      [filter, enableButtons, onPress],
+      [filter],
     );
 
     const handleLoadMore = useCallback(() => {
@@ -332,4 +332,4 @@ const emptyStyles = StyleSheet.create({
   },
 });
 
-export default TradeList;
+export default React.memo(TradeList);

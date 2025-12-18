@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 import { ITradeCardProps } from './types';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
-import { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { InfoRow } from './InfoRow';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
@@ -52,161 +52,171 @@ const TradeHistoryCard: React.FC<ITradeCardProps> = ({
   );
 };
 
-export default TradeHistoryCard;
+export default React.memo(TradeHistoryCard);
 
-const TradeCardHeader = ({
-  symbol,
-  leverage,
-  side,
-}: {
-  symbol: string;
-  leverage: number;
-  side: 'LONG' | 'SHORT';
-}) => {
-  const { theme } = useTheme();
+const TradeCardHeader = React.memo(
+  ({
+    symbol,
+    leverage,
+    side,
+  }: {
+    symbol: string;
+    leverage: number;
+    side: 'LONG' | 'SHORT';
+  }) => {
+    const { theme } = useTheme();
 
-  const isSpot = leverage === 1 && side === 'LONG';
-  const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
-  const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
-  const displaySymbol = symbol.replace('USDT', '');
-  const sideColor = useMemo(() => {
-    if (side === 'SHORT') return theme.colors.error;
-    if (isSpot) return theme.colors.text.muted;
-    return theme.colors.primary;
-  }, [side, isSpot, theme.colors]);
+    const isSpot = leverage === 1 && side === 'LONG';
+    const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
+    const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
+    const displaySymbol = symbol.replace('USDT', '');
+    const sideColor = useMemo(() => {
+      if (side === 'SHORT') return theme.colors.error;
+      if (isSpot) return theme.colors.text.muted;
+      return theme.colors.primary;
+    }, [side, isSpot, theme.colors]);
 
-  return (
-    <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
-      <View style={styles.headerLeft}>
-        <Text style={[styles.headerText, { color: theme.colors.onBackground }]}>
-          {displaySymbol + ' ' + displayLeverage}
-        </Text>
+    return (
+      <View
+        style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}
+      >
+        <View style={styles.headerLeft}>
+          <Text
+            style={[styles.headerText, { color: theme.colors.onBackground }]}
+          >
+            {displaySymbol + ' ' + displayLeverage}
+          </Text>
+        </View>
+        <View style={styles.headerCenter}>
+          <Text style={[styles.headerText, { color: sideColor }]}>
+            {displaySide}
+          </Text>
+        </View>
+        <View style={styles.headerRight} />
       </View>
-      <View style={styles.headerCenter}>
-        <Text style={[styles.headerText, { color: sideColor }]}>
-          {displaySide}
-        </Text>
-      </View>
-      <View style={styles.headerRight} />
-    </View>
-  );
-};
+    );
+  },
+);
 
-const TradeCardPnlRow = ({
-  realizedPnl,
-  entryPrice,
-  closePrice,
-  leverage,
-  side,
-}: {
-  realizedPnl: string;
-  entryPrice: string;
-  closePrice: string;
-  leverage: number;
-  side: 'LONG' | 'SHORT';
-}) => {
-  const { theme } = useTheme();
+const TradeCardPnlRow = React.memo(
+  ({
+    realizedPnl,
+    entryPrice,
+    closePrice,
+    leverage,
+    side,
+  }: {
+    realizedPnl: string;
+    entryPrice: string;
+    closePrice: string;
+    leverage: number;
+    side: 'LONG' | 'SHORT';
+  }) => {
+    const { theme } = useTheme();
 
-  const { isProfit, pnl, formattedPercent } = useMemo(() => {
-    const pnlVal = parseFloat(realizedPnl) || 0;
-    const entry = parseFloat(entryPrice) || 0;
-    const close = parseFloat(closePrice) || 0;
+    const { isProfit, pnl, formattedPercent } = useMemo(() => {
+      const pnlVal = parseFloat(realizedPnl) || 0;
+      const entry = parseFloat(entryPrice) || 0;
+      const close = parseFloat(closePrice) || 0;
 
-    let percentVal = 0;
-    if (entry > 0) {
-      if (side === 'SHORT') {
-        percentVal = ((entry - close) / entry) * 100 * leverage;
-      } else {
-        percentVal = ((close - entry) / entry) * 100 * leverage;
+      let percentVal = 0;
+      if (entry > 0) {
+        if (side === 'SHORT') {
+          percentVal = ((entry - close) / entry) * 100 * leverage;
+        } else {
+          percentVal = ((close - entry) / entry) * 100 * leverage;
+        }
       }
-    }
 
-    const isProfit = pnlVal >= 0;
-    const sign = isProfit ? '+' : '-';
-    const shortValue = formatNumberShort(Math.abs(pnlVal));
-    const displayPnl = `${sign}$${shortValue}`;
-    percentVal = Math.max(percentVal, -100);
+      const isProfit = pnlVal >= 0;
+      const sign = isProfit ? '+' : '-';
+      const shortValue = formatNumberShort(Math.abs(pnlVal));
+      const displayPnl = `${sign}$${shortValue}`;
+      percentVal = Math.max(percentVal, -100);
 
-    return {
-      isProfit,
-      pnl: displayPnl,
-      formattedPercent: `${sign}%${Math.abs(percentVal).toFixed(2)}`,
-    };
-  }, [realizedPnl, entryPrice, closePrice, leverage, side]);
+      return {
+        isProfit,
+        pnl: displayPnl,
+        formattedPercent: `${sign}%${Math.abs(percentVal).toFixed(2)}`,
+      };
+    }, [realizedPnl, entryPrice, closePrice, leverage, side]);
 
-  const textColor = isProfit ? theme.colors.primary : theme.colors.error;
+    const textColor = isProfit ? theme.colors.primary : theme.colors.error;
 
-  return (
-    <View style={styles.headerRow}>
-      <View style={styles.headerLeft}>
-        <Text style={[styles.headerText, { color: textColor }]}>
-          {formattedPercent}
-        </Text>
+    return (
+      <View style={styles.headerRow}>
+        <View style={styles.headerLeft}>
+          <Text style={[styles.headerText, { color: textColor }]}>
+            {formattedPercent}
+          </Text>
+        </View>
+        <View style={styles.headerCenter} />
+        <View style={styles.headerRight}>
+          <Text style={[styles.headerText, { color: textColor }]}>{pnl}</Text>
+        </View>
       </View>
-      <View style={styles.headerCenter} />
-      <View style={styles.headerRight}>
-        <Text style={[styles.headerText, { color: textColor }]}>{pnl}</Text>
+    );
+  },
+);
+
+const TradeCardBody = React.memo(
+  ({
+    size,
+    netValue,
+    entryPrice,
+    closePrice,
+    closedAt,
+    closeReason,
+    realizedPnl,
+  }: {
+    size: string;
+    netValue: string;
+    entryPrice: string;
+    closePrice: string;
+    closedAt: string;
+    closeReason: string;
+    realizedPnl: string;
+  }) => {
+    const { theme } = useTheme();
+
+    const closePriceColor = useMemo(() => {
+      const pnl = parseFloat(realizedPnl) || 0;
+      return pnl >= 0 ? theme.colors.primary : theme.colors.error;
+    }, [realizedPnl, theme.colors]);
+
+    return (
+      <View style={styles.bodyContainer}>
+        <InfoRow
+          label="Size"
+          value={'$' + formatSmartPrice(size)}
+          color={theme.colors.onBackground}
+        />
+        <InfoRow
+          label="Net Value"
+          value={'$' + formatSmartPrice(netValue)}
+          color={'yellow'}
+        />
+        <InfoRow
+          label="Entry Price"
+          value={'$' + formatSmartPrice(entryPrice)}
+          color={theme.colors.onBackground}
+        />
+        <InfoRow
+          label="Close Price"
+          value={'$' + formatSmartPrice(closePrice)}
+          color={closePriceColor}
+        />
+        <InfoRow
+          label="Close Reason"
+          value={closeReason}
+          color={theme.colors.onBackground}
+        />
+        <InfoRow
+          label="Closed At"
+          value={formattedDate(closedAt)}
+          color={theme.colors.secondary}
+        />
       </View>
-    </View>
-  );
-};
-
-const TradeCardBody = ({
-  size,
-  netValue,
-  entryPrice,
-  closePrice,
-  closedAt,
-  closeReason,
-  realizedPnl,
-}: {
-  size: string;
-  netValue: string;
-  entryPrice: string;
-  closePrice: string;
-  closedAt: string;
-  closeReason: string;
-  realizedPnl: string;
-}) => {
-  const { theme } = useTheme();
-
-  const closePriceColor = useMemo(() => {
-    const pnl = parseFloat(realizedPnl) || 0;
-    return pnl >= 0 ? theme.colors.primary : theme.colors.error;
-  }, [realizedPnl, theme.colors]);
-
-  return (
-    <View style={styles.bodyContainer}>
-      <InfoRow
-        label="Size"
-        value={'$' + formatSmartPrice(size)}
-        color={theme.colors.onBackground}
-      />
-      <InfoRow
-        label="Net Value"
-        value={'$' + formatSmartPrice(netValue)}
-        color={'yellow'}
-      />
-      <InfoRow
-        label="Entry Price"
-        value={'$' + formatSmartPrice(entryPrice)}
-        color={theme.colors.onBackground}
-      />
-      <InfoRow
-        label="Close Price"
-        value={'$' + formatSmartPrice(closePrice)}
-        color={closePriceColor}
-      />
-      <InfoRow
-        label="Close Reason"
-        value={closeReason}
-        color={theme.colors.onBackground}
-      />
-      <InfoRow
-        label="Closed At"
-        value={formattedDate(closedAt)}
-        color={theme.colors.secondary}
-      />
-    </View>
-  );
-};
+    );
+  },
+);

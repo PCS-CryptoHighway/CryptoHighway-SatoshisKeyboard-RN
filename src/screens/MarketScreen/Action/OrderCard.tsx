@@ -11,41 +11,30 @@ import { useOpenOrderStore } from '../../../store/openOrderStore';
 import React, { useMemo } from 'react';
 import { removeTrailingZeros } from '../../../utils/price';
 import OrderInput from './OrderInput';
+import { useLiveTicker } from '../../../hook/useLiveTicker';
 
-type OrderCardProps = {
-  livePrice: number | null;
-  livePriceString?: string; // Orijinal Binance string formatı
-  isFallback: boolean;
-};
+const OrderCard = ({ symbol }: { symbol: string }) => {
+  const {
+    price: livePrice,
+    formattedPrice: livePriceString,
+    isFallback,
+  } = useLiveTicker(symbol);
 
-const OrderCard = ({
-  livePrice,
-  livePriceString,
-  isFallback,
-}: OrderCardProps) => {
   const value = useOpenOrderStore(state => state.price);
   const orderType = useOpenOrderStore(state => state.type);
   const setPrice = useOpenOrderStore(state => state.setPrice);
   const setOrderType = useOpenOrderStore(state => state.setType);
 
   const placeholderValue = useMemo(() => {
-    // Öncelikle livePriceString'i kontrol et (Binance'den gelen orijinal format)
     if (livePriceString && livePriceString.trim() !== '' && !isFallback) {
-      // Gereksiz sıfırları temizle
       return removeTrailingZeros(livePriceString);
     }
-
-    // Eğer livePriceString yoksa ama livePrice geçerliyse, onu kullan
     if (!isFallback && Number.isFinite(livePrice) && livePrice !== null) {
-      const fallbackValue = String(livePrice);
-      // Gereksiz sıfırları temizle
-      return removeTrailingZeros(fallbackValue);
+      return removeTrailingZeros(String(livePrice));
     }
-
     return undefined;
   }, [livePrice, livePriceString, isFallback]);
 
-  // Placeholder'ın gösterilmesi için value kesinlikle boş string olmalı
   const inputValue =
     orderType === 'MARKET' ? '' : value && value.trim() !== '' ? value : '';
 
@@ -56,7 +45,7 @@ const OrderCard = ({
         onChange={setPrice}
         enabled={orderType === 'LIMIT'}
         placeholder={placeholderValue}
-        currency="$" // Left side logic is built-in
+        currency="$"
       />
       <Spacer height={verticalScale(4)} />
       <View style={styles.orderWrapper}>

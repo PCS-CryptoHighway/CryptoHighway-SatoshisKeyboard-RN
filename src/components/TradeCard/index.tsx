@@ -2,8 +2,9 @@ import OrderCard from './OrderCard';
 import PositionCard from './PositionCard';
 import TradeHistoryCard from './TradeCard';
 import { TradeCardComponentProps } from './types';
+import React from 'react';
 
-export const TradeCard = (props: TradeCardComponentProps) => {
+export const TradeCard = React.memo((props: TradeCardComponentProps) => {
   switch (props.variant) {
     case 'POSITION':
       return <PositionCard {...props} />;
@@ -14,4 +15,4 @@ export const TradeCard = (props: TradeCardComponentProps) => {
     default:
       return null;
   }
-};
+});

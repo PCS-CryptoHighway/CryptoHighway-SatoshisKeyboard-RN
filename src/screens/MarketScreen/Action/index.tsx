@@ -23,6 +23,7 @@ import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { SilkroadTabParamList } from '../../../navigations/types';
 import { AppError } from '../../../utils/error';
 import { ThemedCoinPrice } from '../../../components/ThemedCoinPrice';
+import { ActionPanelHeader } from './ActionHeader';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -83,7 +84,7 @@ export const triggerCryptoHaptic = (
 
 const ActionPanel = () => {
   const { theme } = useTheme();
-  const selectedCoin = useCoinStore(state => state.selectedCoin);
+  const selectedCoin = useCoinStore(state => state.selectedCoin) ?? '';
   const leverage = useOpenOrderStore(state => state.leverage);
   const setLeverage = useOpenOrderStore(state => state.setLeverage);
   const setSymbol = useOpenOrderStore(state => state.setSymbol);
@@ -91,6 +92,7 @@ const ActionPanel = () => {
   const orderType = useOpenOrderStore(state => state.type);
   const price = useOpenOrderStore(state => state.price);
   const setPrice = useOpenOrderStore(state => state.setPrice);
+
   const { submitLong, submitShort } = useOpenOrder();
   const {
     data: harvestCost,
@@ -233,9 +235,6 @@ const ActionPanel = () => {
     setSymbol(selectedCoin);
   }, [selectedCoin, setSymbol]);
 
-  const liveTicker = useLiveTicker(selectedCoin);
-  const livePrice = liveTicker.price;
-
   useEffect(() => {
     if (orderType === 'MARKET' && price) {
       setPrice('');
@@ -246,13 +245,13 @@ const ActionPanel = () => {
     triggerCryptoHaptic('BEAR', leverage);
     setSide('SHORT');
     submitShort({ onError: handleOrderError });
-  }, [setSide, submitShort, leverage]);
+  }, [setSide, submitShort, leverage, handleOrderError]);
 
   const handleLong = useCallback(() => {
     triggerCryptoHaptic('BULL', leverage);
     setSide('LONG');
     submitLong({ onError: handleOrderError });
-  }, [setSide, submitLong, leverage]);
+  }, [setSide, submitLong, leverage, handleOrderError]);
 
   const handleHarvestConfirm = useCallback(async () => {
     const costResult = await refetchHarvestCost();
@@ -261,18 +260,8 @@ const ActionPanel = () => {
     const harvested = costResult.data?.harvested ?? harvestCost?.harvested;
     const totalProfit =
       costResult.data?.totalProfitUsd ?? harvestCost?.totalProfitUsd;
-    openHarvestDialog({
-      goldCost,
-      harvested,
-      totalProfit,
-    });
-  }, [
-    refetchHarvestCost,
-    harvestCost?.fee.GOLD,
-    harvestCost?.harvested,
-    harvestCost?.totalProfitUsd,
-    openHarvestDialog,
-  ]);
+    openHarvestDialog({ goldCost, harvested, totalProfit });
+  }, [refetchHarvestCost, harvestCost, openHarvestDialog]);
 
   const isLimitPriceMissing = orderType === 'LIMIT' && !price;
 
@@ -286,26 +275,10 @@ const ActionPanel = () => {
         actionDisabled={harvestMutation.isPending || isCostLoading}
       />
       <Spacer height={verticalScale(8)} />
-      <View style={styles.headerRow}>
-        <View style={styles.coinColumn}>
-          <Text style={[styles.coinSymbol, { color: theme.colors.onSurface }]}>
-            {selectedCoin ?? '-'}
-          </Text>
-          <PnLTag
-            value={
-              Number.isFinite(liveTicker.changePercent)
-                ? liveTicker.changePercent
-                : 0
-            }
-          />
-        </View>
-        <ThemedCoinPrice
-          symbol={selectedCoin ?? ''}
-          prefix="$"
-          fallbackText="-"
-          style={styles.priceText}
-        />
-      </View>
+
+      {/* Yeni izole edilmiş header */}
+      <ActionPanelHeader symbol={selectedCoin} />
+
       <Spacer height={verticalScale(8)} />
       <SliderControl
         min={1}
@@ -320,11 +293,8 @@ const ActionPanel = () => {
       />
       <Spacer height={verticalScale(8)} />
       <View style={styles.cardsRow}>
-        <OrderCard
-          livePrice={livePrice}
-          livePriceString={liveTicker.formattedPrice}
-          isFallback={liveTicker.isFallback}
-        />
+        {/* OrderCard artık kendi ticker hook'una sahip */}
+        <OrderCard symbol={selectedCoin} />
         <MarginCard />
       </View>
     </View>
