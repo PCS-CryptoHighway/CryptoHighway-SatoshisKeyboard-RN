@@ -23,7 +23,7 @@ import { SheetAPI, useSheetStore } from '../../../store/sheetStore';
 import { usePopupStore } from '../../../store/popupStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { AppError } from '../../../utils/error';
-import { getCurrencySymbol } from '../../../utils/price';
+import { getCurrencySymbol, formatNumberShort } from '../../../utils/price';
 
 type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
@@ -60,10 +60,98 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   };
 
   const handleSubmitBid = async () => {
-    console.log('handleSubmitBid');
-    await bidStoreItemAsync({ bid: bidText, note: noteText });
-    setIsBidMode(false);
-    setBidText('');
+    const bidValue = Number(bidText);
+    const itemPrice = Number(item.price);
+
+    // Basit client-side validation: teklif item fiyatından yüksek olamaz
+    if (
+      !Number.isNaN(itemPrice) &&
+      !Number.isNaN(bidValue) &&
+      bidValue > itemPrice
+    ) {
+      const currencySymbol = getCurrencySymbol(item.currency);
+      SheetAPI.replace('notice', {
+        icon: (
+          <Image
+            source={IMAGES.error2}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: t('bidTooHighTitle'),
+        message: t('bidTooHighMessage', {
+          price: item.price,
+          currency: currencySymbol,
+        }),
+      });
+      return;
+    }
+
+    try {
+      await bidStoreItemAsync({ bid: bidText, note: noteText });
+      setIsBidMode(false);
+      setBidText('');
+      setNoteText('');
+      SheetAPI.replace('notice', {
+        icon: (
+          <Image
+            source={IMAGES.success}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: t('bidSuccessTitle'),
+        message: t('bidSuccessMessage', {
+          price: bidText,
+          currency: item.currency,
+          item: item.name,
+        }),
+      });
+    } catch (error) {
+      const appError = error as AppError;
+
+      // Backend şu an özel kodu AppErrorCode'a map etmiyor, bu yüzden message'a bakıyoruz
+      if (appError?.status === 400) {
+        SheetAPI.replace('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('bidAlreadyPlacedTitle'),
+          message: t('bidAlreadyPlacedMessage'),
+        });
+      } else if (
+        appError?.code === 'INSUFFICIENT_USD' ||
+        appError?.code === 'INSUFFICIENT_GOLD'
+      ) {
+        const isGold = appError.code === 'INSUFFICIENT_GOLD';
+        const currencySymbol = getCurrencySymbol(isGold ? 'GOLD' : 'USD');
+        const userBalance = isGold
+          ? wallet?.goldBalance ?? '0'
+          : wallet?.usdBalance ?? '0';
+
+        SheetAPI.replace('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('bidInsufficientFundsTitle'),
+          message: t('bidInsufficientFundsMessage', {
+            balance: userBalance,
+            price: bidText,
+            currency: currencySymbol,
+          }),
+        });
+      } else {
+        console.error('handleSubmitBid', error);
+      }
+    }
   };
 
   const handleBuy = async () => {
@@ -127,7 +215,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
           {item.name}
         </Text>
         <Text style={[styles.price, { color: theme.colors.onBackground }]}>
-          {item.price} {item.currency}
+          {formatNumberShort(item.price)} {item.currency}
         </Text>
       </View>
       <Spacer height={verticalScale(16)} />
@@ -234,8 +322,9 @@ const styles = StyleSheet.create({
     width: horizontalScale(147.5),
   },
   noticeIcon: {
-    height: verticalScale(60),
-    width: verticalScale(60),
+    width: horizontalScale(64),
+    height: horizontalScale(64),
+    alignSelf: 'center',
     marginBottom: verticalScale(8),
   },
 });
