@@ -8,7 +8,6 @@ import {
 } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import { IUserItem } from '../../services/inventory/inventory.types';
-import { CountCircular } from '../CountCircular';
 
 type ItemCardProps = {
   item: IUserItem;
@@ -25,10 +24,9 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onPress }) => {
         style={styles.itemImage}
         resizeMode="cover"
       />
-      <CountCircular count={item.availableQuantity} />
       <View style={styles.itemContent}>
         <Text style={[styles.itemName, { color: theme.colors.onBackground }]}>
-          {item.name}
+          {`${item.name} x${item.availableQuantity}`}
         </Text>
         <Text
           style={[styles.itemDescription, { color: theme.colors.text.muted2 }]}

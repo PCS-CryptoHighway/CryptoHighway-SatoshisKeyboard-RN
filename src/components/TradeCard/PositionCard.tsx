@@ -9,7 +9,6 @@ import {
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import Right from '../../assets/icons/right.svg';
 import { useCoinStore } from '../../store/coinStore';
-import { useLivePnL } from '../../hook/market/useLivePnl';
 import { ThemedCoinPrice } from '../ThemedCoinPrice';
 import { InfoRow } from './InfoRow';
 import { useLiveTicker } from '../../hook/useLiveTicker';
@@ -20,6 +19,7 @@ import { useClosePosition } from '../../hook/market/market.hook';
 import styles from './styles';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
+import { useCalculatedPnL } from '../../hook/useCalculatedPnl';
 
 const PositionCard: React.FC<IPositionTradeCardProps> = ({
   positionId,
@@ -60,10 +60,14 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
       <PositionCardSummaryBody
         positionId={positionId}
         pnlSnapshot={pnlSnapshot}
-        netValue={netValue}
         symbol={symbol}
         entryPrice={entryPrice}
+        leverage={leverage}
+        side={side}
+        size={size}
         source={source}
+        expanded={expanded}
+        onPress={toggleExpand}
       />
 
       {expanded && (
@@ -77,6 +81,7 @@ const PositionCard: React.FC<IPositionTradeCardProps> = ({
           symbol={symbol}
           side={side}
           source={source}
+          leverage={leverage}
           tpPrice={tpPrice}
           slPrice={slPrice}
         />
@@ -165,26 +170,37 @@ const PositionCardSummaryBody = React.memo(
   ({
     positionId,
     pnlSnapshot,
-    netValue,
+    leverage,
+    side,
+    size,
     symbol,
     entryPrice,
     source,
+    expanded,
+    onPress,
   }: {
     positionId: string;
     pnlSnapshot: string;
-    netValue: string;
     symbol: string;
     entryPrice: string;
+    leverage: number;
+    side: 'LONG' | 'SHORT';
+    size: string;
     source: 'SIGNAL' | 'MANUAL';
+    expanded: boolean;
+    onPress: () => void;
   }) => {
     const { theme } = useTheme();
-    const { pnl, formattedPercent, isProfit } = useLivePnL(
-      positionId,
-      pnlSnapshot,
-      netValue,
-    );
     const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
     const { mutate: closePosition } = useClosePosition();
+    const { pnl, formattedPercent, isProfit } = useCalculatedPnL(
+      symbol,
+      parseFloat(entryPrice),
+      leverage,
+      side,
+      parseFloat(size),
+      pnlSnapshot,
+    );
     const pnlColor = isProfit ? theme.colors.primary : theme.colors.error;
     const sign = isProfit ? '+' : '-';
     const shortValue = formatNumberShort(Math.abs(pnl));
@@ -203,18 +219,20 @@ const PositionCardSummaryBody = React.memo(
             {formattedPercent}
           </Text>
         </Pressable>
-        <View style={styles.headerCenter}>
-          <ThemedCoinPrice
-            symbol={symbol}
-            fallbackText={entryPrice}
-            prefix="$"
-            style={styles.headerText}
-          />
-        </View>
+        <Pressable style={styles.headerCenter} onPress={onPress}>
+          {!expanded && (
+            <ThemedCoinPrice
+              symbol={symbol}
+              fallbackText={entryPrice}
+              prefix="$"
+              style={styles.headerText}
+            />
+          )}
+        </Pressable>
         <Pressable
           style={styles.headerRight}
           onPress={() => {
-            if (source === 'MANUAL') {
+            if (source === 'MANUAL' && !expanded) {
               closePosition(positionId);
             }
           }}
@@ -241,6 +259,7 @@ const PositionCardBody = React.memo(
     source,
     tpPrice,
     slPrice,
+    leverage,
   }: {
     size: string;
     netValue: string;
@@ -253,9 +272,17 @@ const PositionCardBody = React.memo(
     source: 'SIGNAL' | 'MANUAL';
     tpPrice?: string;
     slPrice?: string;
+    leverage: number;
   }) => {
     const { theme } = useTheme();
-    const { isProfit } = useLivePnL(positionId, pnlSnapshot, size);
+    const { isProfit } = useCalculatedPnL(
+      symbol,
+      parseFloat(entryPrice),
+      leverage,
+      side,
+      parseFloat(size),
+      pnlSnapshot,
+    );
     const { formattedPrice: currentPrice } = useLiveTicker(symbol);
     return (
       <View style={styles.bodyContainer}>

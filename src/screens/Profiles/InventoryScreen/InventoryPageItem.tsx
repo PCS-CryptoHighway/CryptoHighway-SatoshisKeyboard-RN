@@ -31,43 +31,12 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
         },
       ]}
     >
-      <View
-        style={[
-          styles.imageContainer,
-          {
-            backgroundColor: theme.colors.background,
-          },
-        ]}
-      >
+      <View style={[styles.imageContainer]}>
         <Image
-          source={
-            imageName && imageName.startsWith('http')
-              ? { uri: imageName }
-              : require('../../../assets/images/box.png')
-          }
+          source={{ uri: imageName }}
           style={styles.image}
           resizeMode="contain"
         />
-      </View>
-
-      <View
-        style={[
-          styles.quantityBadge,
-          {
-            backgroundColor: theme.colors.text.muted2,
-          },
-        ]}
-      >
-        <Text
-          style={[
-            styles.quantityText,
-            {
-              color: theme.colors.onBackground,
-            },
-          ]}
-        >
-          {quantity}
-        </Text>
       </View>
 
       <View style={styles.textContainer}>
@@ -79,7 +48,7 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
             },
           ]}
         >
-          {title}
+          {`${title} x${quantity}`}
         </Text>
         <Text
           style={[

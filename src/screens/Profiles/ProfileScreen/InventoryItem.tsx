@@ -22,14 +22,7 @@ const InventoryItem: React.FC<InventoryItemProps> = ({
 
   return (
     <View style={styles.container}>
-      <View
-        style={[
-          styles.imageContainer,
-          {
-            backgroundColor: theme.colors.background,
-          },
-        ]}
-      >
+      <View style={[styles.imageContainer]}>
         <Image
           source={
             imageName && imageName.startsWith('http')
