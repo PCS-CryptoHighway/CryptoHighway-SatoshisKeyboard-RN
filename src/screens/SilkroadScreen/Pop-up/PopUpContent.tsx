@@ -208,7 +208,14 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   return (
     <View style={styles.container}>
       <Spacer height={verticalScale(32)} />
-      <Image source={IMAGES.default_item_image} style={styles.image} />
+      <Image
+        source={
+          item.imageUrl && item.imageUrl.startsWith('http')
+            ? { uri: item.imageUrl }
+            : IMAGES.default_item_image
+        }
+        style={styles.image}
+      />
       <Spacer height={verticalScale(8)} />
       <View style={styles.titleContainer}>
         <Text style={[styles.title, { color: theme.colors.onBackground }]}>
