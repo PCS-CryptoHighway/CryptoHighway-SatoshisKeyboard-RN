@@ -9,6 +9,8 @@ import StarIconFill from '../../../assets/icons/star-fill.svg';
 import SearchIcon from '../../../assets/icons/search.svg';
 import { moderateScale } from '../../../utils/metrics';
 import { ThemedCoinPriceSimple } from '../../../components/ThemedCoinPrice';
+import { CoinListBody } from '../CoinSheet/CoinListBody';
+import { SheetAPI } from '../../../store/sheetStore';
 
 const CoinList = () => {
   const { theme } = useTheme();
@@ -18,7 +20,8 @@ const CoinList = () => {
 
   const { toggleFavorite, togglingCoin } = useFavorite();
 
-  const selectedCoinEntry = coins.find(coin => coin.symbol === selectedCoin) ?? null;
+  const selectedCoinEntry =
+    coins.find(coin => coin.symbol === selectedCoin) ?? null;
   const isSelectedFavorite = selectedCoinEntry?.isFavorite ?? false;
 
   const handleToggleFavorite = useCallback(() => {
@@ -34,7 +37,19 @@ const CoinList = () => {
   );
 
   const handleSearchPress = useCallback(() => {
-    console.log('Search icon pressed');
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <CoinListBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['65%', '95%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+        enableDynamicSizing: false,
+      },
+    );
   }, []);
 
   const renderItem: ListRenderItem<CoinListEntry> = useCallback(
@@ -110,10 +125,7 @@ const CoinItem = memo(({ coin, isSelected, onPress }: CoinItemProps) => {
   const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
 
   return (
-    <Pressable
-      style={[styles.coinItem, { backgroundColor }]}
-      onPress={onPress}
-    >
+    <Pressable style={[styles.coinItem, { backgroundColor }]} onPress={onPress}>
       <View style={styles.coinItemHeader}>
         <Text style={[styles.coinSymbol, { fontFamily }]}>{coin.symbol}</Text>
       </View>

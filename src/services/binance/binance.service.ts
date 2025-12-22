@@ -1,5 +1,6 @@
 import { createUILogger } from '../../utils/logger';
 import { formatSmartPrice } from '../../utils/formatter';
+import { BinanceTickerMetadata, mapTickerToMetadata } from './binance.types';
 
 const BINANCE_API_URL = 'https://api.binance.com';
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws';
@@ -269,4 +270,59 @@ export function subscribeToKline({
       ws = null;
     }
   };
+}
+
+export async function getAllCoinsWithMetadata(
+  page: number = 0,
+  limit: number = 20,
+): Promise<BinanceTickerMetadata[]> {
+  try {
+    const response = await fetch(`${BINANCE_API_URL}/api/v3/ticker/24hr`);
+    if (!response.ok) throw new Error('Ticker fetch failed');
+
+    const data = await response.json();
+
+    const filtered = data
+      .filter((item: any) => item.symbol.endsWith('USDT'))
+      .sort(
+        (a: any, b: any) =>
+          parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume),
+      );
+
+    const start = page * limit;
+    const paginatedData = filtered.slice(start, start + limit);
+
+    return paginatedData.map(mapTickerToMetadata);
+  } catch (error) {
+    logger.error('getAllCoinsWithMetadata error', error);
+    throw error;
+  }
+}
+
+export async function searchCoinsWithMetadata(
+  query: string,
+): Promise<BinanceTickerMetadata[]> {
+  try {
+    if (!query) return [];
+
+    const response = await fetch(`${BINANCE_API_URL}/api/v3/ticker/24hr`);
+    if (!response.ok) throw new Error('Ticker search fetch failed');
+
+    const data = await response.json();
+    const searchTerm = query.toUpperCase();
+
+    return data
+      .filter(
+        (item: any) =>
+          item.symbol.endsWith('USDT') && item.symbol.includes(searchTerm),
+      )
+      .sort(
+        (a: any, b: any) =>
+          parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume),
+      )
+      .map(mapTickerToMetadata);
+  } catch (error) {
+    logger.error('searchCoinsWithMetadata error', { query, error });
+    throw error;
+  }
 }
