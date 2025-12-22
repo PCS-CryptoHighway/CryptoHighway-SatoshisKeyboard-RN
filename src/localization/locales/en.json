@@ -407,6 +407,36 @@
       "MARKETING": "Marketing"
     }
   },
+  "settingsScreen": {
+    "general": {
+      "title": "General",
+      "theme": "Theme",
+      "themeValue": "Light",
+      "notifications": "Notifications",
+      "language": "Language",
+      "languageValue": "English",
+      "languageEnglish": "English",
+      "languageTurkish": "Turkish",
+      "languageSheetTitle": "Select language",
+      "languageSheetMessage": "Choose the app language."
+    },
+    "account": {
+      "title": "Account & Security",
+      "changeEmail": "Change Email",
+      "changePassword": "Change Password"
+    },
+    "legal": {
+      "title": "Legal & Policies",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    },
+    "about": {
+      "title": "About",
+      "appVersion": "App Version",
+      "checkUpdates": "Check for Updates",
+      "followUs": "Follow Us"
+    }
+  },
   "logoutSheet": {
     "logout": "Logout",
     "deleteAccount": "Delete Account"

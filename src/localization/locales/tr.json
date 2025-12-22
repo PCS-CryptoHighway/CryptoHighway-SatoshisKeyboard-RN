@@ -1,10 +1,359 @@
 {
+  "common": {
+    "signInGoogle": "Google ile giriş yap",
+    "appName": "CryptoHighway",
+    "or": "veya"
+  },
   "onboarding": {
     "title": "Para Kazandıran Sistem",
     "highlightedTitle": "CryptoHighway",
     "subtitle": "Deneyerek öğren, risk yok,",
     "subtitle2": "%100 ücretsiz",
     "button": "Başla"
+  },
+  "welcome": {
+    "title": "CryptoHighway",
+    "button": {
+      "signin": "Giriş Yap",
+      "signup": "Yeni hesap oluştur"
+    },
+    "footer": "{{appName}} kullanarak, <0>Kullanım Şartları</0> ve <1>Gizlilik Politikası</1>'nı kabul etmiş sayılırsınız."
+  },
+  "signup": {
+    "signup": "Yeni hesap oluştur",
+    "identifier": "E-posta veya telefon",
+    "name": "İsim",
+    "footer": {
+      "prefix": "Zaten bir hesabınız var mı? ",
+      "link": "Giriş Yap"
+    },
+    "validation": {
+      "email": "E-posta geçersiz",
+      "phone": "Telefon geçersiz",
+      "required_phone": "Telefon gerekli",
+      "required_email": "E-posta gerekli",
+      "required_identifier": "E-posta veya telefon gerekli",
+      "name": "İsim gerekli"
+    },
+    "button": "Hesabını oluştur",
+    "errors": {
+      "auth": {
+        "unknown": "Beklenmedik bir hata oluştu.",
+        "emailAlreadyInUse": "Bu e-posta ile kayıtlı bir hesap zaten var."
+      }
+    }
+  },
+  "signin": {
+    "signin": "Giriş Yap",
+    "identifier": "E-posta veya telefon",
+    "rememberMe": "Beni Hatırla",
+    "forgotPassword": "Şifremi unuttum",
+    "password": "Şifre",
+    "footer": {
+      "prefix": "Hesabınız yok mu? ",
+      "link": "Kayıt Ol"
+    },
+    "validation": {
+      "email": "E-posta geçersiz",
+      "phone": "Telefon geçersiz",
+      "required_email": "E-posta gerekli",
+      "required_password": "Şifre gerekli",
+      "required_identifier": "E-posta veya telefon gerekli"
+    },
+    "errors": {
+      "auth": {
+        "emailAlreadyInUse": "Bu e-posta ile kayıtlı bir hesap zaten var.",
+        "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+        "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre deneyin.",
+        "userDisabled": "Bu hesap devre dışı bırakıldı.",
+        "userNotFound": "Bu e-posta ile kayıtlı kullanıcı bulunamadı.",
+        "wrongPassword": "E-posta veya şifre hatalı.",
+        "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin.",
+        "network": "Bir ağ hatası oluştu. İnternet bağlantınızı kontrol edin.",
+        "operationNotAllowed": "Bu işleme şu anda izin verilmiyor.",
+        "expiredActionCode": "İşlem bağlantısının süresi dolmuş.",
+        "invalidCredential": "Sağlanan bilgiler geçersiz.",
+        "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yapın.",
+        "unknown": "Beklenmedik bir hata oluştu."
+      }
+    }
+  },
+  "forgotPassword": {
+    "title": "Şifremi Unuttum",
+    "subtitle": "Endişelenmeyin! Olabilir. Lütfen hesabınızla ilişkili e-posta adresini girin.",
+    "label": "E-posta veya telefon",
+    "button": "Kod Gönder",
+    "footer": {
+      "prefix": "Şifrenizi hatırladınız mı? ",
+      "link": "Giriş Yap"
+    },
+    "validation": {
+      "email": "E-posta geçersiz",
+      "required_email": "E-posta gerekli",
+      "phone": "Telefon geçersiz"
+    },
+    "sheet": {
+      "title": "E-postanızı kontrol edin",
+      "subtitle": "Şifre sıfırlama bağlantısını şu adrese gönderdik:"
+    }
+  },
+  "createpassword": {
+    "title": "Şifre oluştur",
+    "password": "Şifre",
+    "passwordConfirm": "Şifreyi Onayla",
+    "button": "Şifre oluştur",
+    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullanın.",
+    "validation": {
+      "required_password": "Şifre gerekli",
+      "password_uppercase": "En az bir büyük harf gerekli",
+      "password_lowercase": "En az bir küçük harf gerekli",
+      "password_number": "En az bir rakam gerekli",
+      "password_special": "En az bir özel karakter gerekli",
+      "required_password_confirm": "Şifre onayı gerekli",
+      "password_mismatch": "Şifreler eşleşmiyor"
+    }
+  },
+  "caravan": {
+    "title": "Caravan",
+    "buy": "Satın Al"
+  },
+  "merchant": {
+    "title": "Merchant",
+    "empty": {
+      "title": "Öge bulunamadı"
+    }
+  },
+  "verifyOtp": {
+    "title": "Lütfen e-postanızı kontrol edin",
+    "subtitle": "Kodu şuraya gönderdik: ",
+    "resend": "Yeniden Gönder",
+    "resendText": "Kod gelmedi mi? ",
+    "resendedText": "Kodu tekrar gönder",
+    "button": "Devam Et",
+    "errors": {
+      "auth": {
+        "unknown": "Beklenmedik bir hata oluştu."
+      },
+      "backend": {
+        "expiredToken": "Token geçersiz veya süresi dolmuş",
+        "unknown": "Kod doğrulanamadı. Lütfen tekrar deneyin."
+      }
+    }
+  },
+  "resetpassword": {
+    "title": "Şifreyi Sıfırla",
+    "subtitle": "Yeni şifreniz önceki şifrenizden farklı olmalıdır.",
+    "button": "Şifreyi Sıfırla",
+    "newpassword": "Yeni Şifre",
+    "newpasswordconfirm": "Yeni Şifreyi Onayla",
+    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullanın.",
+    "bottomsheet": {
+      "title": "Şifre Değiştirildi",
+      "subtitle": "Şifreniz başarıyla değiştirildi"
+    },
+    "validation": {
+      "required_password": "Şifre gerekli",
+      "required_password_confirm": "Şifreler eşleşmiyor"
+    },
+    "errors": {
+      "backend": {
+        "expiredToken": "Bu sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
+        "entityNotFound": "Bu sıfırlama isteği artık geçerli değil.",
+        "unknown": "Şifre sıfırlanamadı. Lütfen tekrar deneyin."
+      }
+    }
+  },
+  "errors": {
+    "auth": {
+      "unknown": "Beklenmedik bir hata oluştu. Lütfen tekrar deneyin.",
+      "emailAlreadyInUse": "Bu e-posta ile kayıtlı bir hesap zaten var.",
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+      "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre deneyin.",
+      "userDisabled": "Bu hesap devre dışı bırakıldı.",
+      "userNotFound": "Bu kimlik bilgileriyle eşleşen kullanıcı bulunamadı.",
+      "wrongPassword": "E-posta veya şifre hatalı.",
+      "tooManyRequests": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
+      "network": "Bir ağ hatası oluştu. İnternet bağlantınızı kontrol edin.",
+      "operationNotAllowed": "Bu işleme şu anda izin verilmiyor.",
+      "expiredActionCode": "İşlem bağlantısının süresi dolmuş.",
+      "invalidCredential": "Sağlanan bilgiler geçersiz.",
+      "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yapın."
+    },
+    "backend": {
+      "unknown": "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.",
+      "validation": "Bazı alanlar geçersiz. Lütfen kontrol edip tekrar deneyin.",
+      "entityAlreadyExists": "Bu kayıt zaten mevcut.",
+      "entityNotFound": "Bu istek artık geçerli değil veya süresi dolmuş.",
+      "foreignKeyConstraintFailed": "İlişkili veriler nedeniyle işlem tamamlanamıyor.",
+      "internal": "Bir sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
+      "expiredToken": "Token geçersiz veya süresi dolmuş.",
+      "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
+      "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
+      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli USD bakiyeniz yok. Lütfen daha fazla USD alın."
+    }
+  },
+  "storyboard": {
+    "username": {
+      "title": "kullanıcı adı*",
+      "label": "CryptoHighway",
+      "taken": "Bu kullanıcı adı zaten alınmış.",
+      "error": "Kullanıcı adı doğrulanamadı. Lütfen tekrar deneyin."
+    },
+    "avatarselect": {
+      "title": "bir avatar seç*"
+    },
+    "storyscreen": {
+      "skip": "Geç"
+    },
+    "button": "Devam Et"
+  },
+  "silkroad": {
+    "sheet": {
+      "bid": "Teklif/Satış",
+      "buy": "Satın Al",
+      "ownerTag": "Sahibi",
+      "notePlaceholder": "Satıcı için kısa bir not ekleyin (isteğe bağlı).",
+      "purchaseSuccess": "Öge başarıyla satın alındı!",
+      "bidSuccessTitle": "Teklif gönderildi",
+      "bidSuccessMessage": "{{item}} için {{price}} {{currency}} tutarındaki Teklif işleminiz gönderildi.",
+      "bidAlreadyPlacedTitle": "Teklif zaten var",
+      "bidAlreadyPlacedMessage": "Bu öge için zaten aktif bir Teklif işleminiz var.",
+      "bidTooHighTitle": "Teklif çok yüksek",
+      "bidTooHighMessage": "Teklif miktarınız öge fiyatından ({{price}} {{currency}}) yüksek olamaz.",
+      "bidInsufficientFundsTitle": "Yetersiz bakiye",
+      "bidInsufficientFundsMessage": "Yeterli bakiyeniz yok. Bakiye: {{balance}} {{currency}}. Teklif: {{price}} {{currency}}.",
+      "deleteListingTitle": "İlanı sil?",
+      "deleteListingDescription": "Bu işlem ilanınızı pazardan kaldıracaktır. Bu işlem geri alınamaz.",
+      "deleteListingCancel": "İptal",
+      "deleteListingConfirm": "Sil",
+      "insufficientFundsTitle": "Yetersiz Bakiye",
+      "insufficientFundsMessage": "Bu ögeyi satın almak için yeterli bakiyeniz yok.",
+      "insufficientFundsBalance": "Bakiyeniz: {{balance}} {{currency}}",
+      "insufficientFundsPrice": "Öge fiyatı: {{price}} {{currency}}"
+    }
+  },
+  "linkSolanaWallet": {
+    "title": "Solana cüzdanınızı bağlayın",
+    "subtitle": "Varlıklarınızı yönetmek ve trade yapmak için bir cüzdan bağlayın.",
+    "button": "Solana Cüzdanını Bağla"
+  },
+  "inventory": {
+    "title": "Envanter",
+    "empty": {
+      "title": "Envanterinizde öge yok",
+      "description": "Henüz öge yok.\nTrade yapmaya başlamak için pazara göz atın."
+    }
+  },
+  "openMerchant": {
+    "title": "Merchant Aç",
+    "price": "Fiyat",
+    "quantity": "Miktar",
+    "total": "Toplam",
+    "notePlaceholder": "Alıcılar için not ekleyin (isteğe bağlı)",
+    "cancel": "İptal",
+    "listForSale": "Satışa Çıkar",
+    "available": "Mevcut: {{count}}",
+    "errors": {
+      "priceRequired": "Geçerli bir USD miktarı girin.",
+      "quantityTooLow": "Miktar en az 1 olmalıdır.",
+      "quantityTooHigh": "Sahip olduğunuzdan ({{max}}) fazlasını listeleyemezsiniz.",
+      "unknown": "Öge şu an listelenemiyor. Lütfen tekrar deneyin."
+    }
+  },
+  "action": {
+    "short": "S",
+    "long": "L",
+    "text": "Aksiyon"
+  },
+  "orderCard": {
+    "limit": "Limit",
+    "market": "Market",
+    "cancelOrder": "Emri İptal Et"
+  },
+  "trades": {
+    "filter": {
+      "positions": "Pozisyonlar",
+      "orders": "Emirler",
+      "trades": "Geçmiş"
+    },
+    "empty": {
+      "positions": {
+        "title": "Açık Pozisyon Yok",
+        "description": "Henüz aktif bir pozisyonunuz yok.\nBurada görmek için trade yapmaya başlayın."
+      },
+      "orders": {
+        "title": "Bekleyen Emir Yok",
+        "description": "Henüz bekleyen bir emriniz yok.\nBaşlamak için bir emir verin."
+      },
+      "trades": {
+        "title": "Trade Geçmişi Yok",
+        "description": "Tamamlanan trade işlemleriniz burada görünecek."
+      },
+      "error": "Yüklenemedi. Tekrar denemek için dokunun."
+    }
+  },
+  "bullBear": {
+    "close": "Kapat",
+    "bear": "Bear",
+    "bull": "Bull",
+    "all": "Tümü"
+  },
+  "leaderboard": {
+    "range": {
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "allTime": "Tüm Zamanlar"
+    },
+    "game": {
+      "market": "Market",
+      "mergefall": "MergeFall",
+      "wallet": "Cüzdan",
+      "fightarena": "FightArena",
+      "minerift": "MineRift",
+      "lfa": "LFA"
+    },
+    "table": {
+      "rank": "Sıralama",
+      "username": "Kullanıcı Adı",
+      "score": "Skor",
+      "empty": "Henüz sıralama verisi yok."
+    }
+  },
+  "profileScreen": {
+    "wallet": {
+      "title": "Cüzdan",
+      "description": "Cüzdan bilgileriniz burada görüntülenecek."
+    },
+    "sales": {
+      "title": "Satış Geçmişi",
+      "empty_state": "Burada henüz bir öge veya BID bulunamadı.",
+      "seeAll": "Tümünü Gör",
+      "tabs": {
+        "listings": "Satışlarım",
+        "incoming": "Gelen Teklifler",
+        "outgoing": "Tekliflerim"
+      }
+    },
+    "inventory": {
+      "title": "Envanter",
+      "empty": "Henüz öge yok.",
+      "seeAll": "Tümünü gör",
+      "empty_state": "Envanteriniz boş.",
+      "empty_description": "Koleksiyonunuzu genişletmek ve avantajlar elde etmek için Silkroad'dan ilk ögenizi satın alın."
+    },
+    "friends": {
+      "title": "Arkadaşlar",
+      "emptyTitle": "Henüz arkadaş yok",
+      "emptyDescription": "Eşleşme bonusları kazanmak için karşılaştığınız oyuncuları ekleyin.",
+      "seeAll": "Tümünü gör"
+    },
+    "notifications": {
+      "title": "Bildirimler",
+      "emptyTitle": "Henüz bildirim yok",
+      "emptyDescription": "Herhangi bir bildirim olduğunda burada göreceksiniz",
+      "seeAll": "Tümünü gör"
+    }
   },
   "friendsScreen": {
     "tabs": {
@@ -58,10 +407,67 @@
       "MARKETING": "Pazarlama"
     }
   },
+  "settingsScreen": {
+    "general": {
+      "title": "Genel",
+      "theme": "Tema",
+      "themeValue": "Açık",
+      "notifications": "Bildirimler",
+      "language": "Dil",
+      "languageValue": "Türkçe",
+      "languageEnglish": "İngilizce",
+      "languageTurkish": "Türkçe",
+      "languageSheetTitle": "Dil Seçimi",
+      "languageSheetMessage": "Uygulama dilini seçin."
+    },
+    "account": {
+      "title": "Hesap & Güvenlik",
+      "changeEmail": "E-posta Değiştir",
+      "changePassword": "Şifre Değiştir"
+    },
+    "legal": {
+      "title": "Gizlilik ve Politikalar",
+      "privacy": "Gizlilik Politikası",
+      "terms": "Kullanım Şartları"
+    },
+    "about": {
+      "title": "Hakkında",
+      "appVersion": "Uygulama Sürümü",
+      "checkUpdates": "Güncellemeleri Kontrol Et",
+      "followUs": "Bizi Takip Et"
+    }
+  },
+  "logoutSheet": {
+    "logout": "Çıkış Yap",
+    "deleteAccount": "Hesabı Sil"
+  },
+  "deleteAccount": {
+    "title": "Hesabı Sil",
+    "message": "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "cancel": "İptal",
+    "confirm": "Sil"
+  },
+  "signal": {
+    "currentMarket": "Güncel Market",
+    "mediumTermProbability": "Orta Vadeli Olasılık",
+    "longTermProbability": "Uzun Vadeli Olasılık",
+    "mtpi": "MTPI",
+    "ltpi": "LTPI"
+  },
   "lfa": {
+    "stats": {
+      "title": "🌙 İSTATİSTİKLERİM",
+      "text": "LFA | Laser Focus! Again.",
+      "best": "En İyi Skor",
+      "last": "Son Skor"
+    },
     "settings": {
       "title": "LFA Görünürlük Ayarları",
       "subtitle": "LFA bar'ının hangi sayfalarda görüneceğini seçin"
+    },
+    "sections": {
+      "visibility": "Görünüm Modu",
+      "position": "Ekran Pozisyonu"
     },
     "visibility": {
       "everywhere": {
@@ -76,6 +482,30 @@
         "label": "Gizli",
         "description": "LFA hiçbir yerde görünmez"
       }
+    },
+    "position": {
+      "top": {
+        "label": "Üst Orta"
+      },
+      "bottom": {
+        "label": "Alt Orta"
+      },
+      "left": {
+        "label": "Sol Taraf"
+      },
+      "right": {
+        "label": "Sağ Taraf"
+      }
     }
+  },
+  "positionCard": {
+    "releasePnl": "PnL'i Serbest Bırak"
+  },
+  "walletScreen": {
+    "header": {
+      "description": "Tahmini Toplam Değer",
+      "todayPnl": "Günlük PNL"
+    },
+    "playMoney": "Oyun Parası"
   }
 }

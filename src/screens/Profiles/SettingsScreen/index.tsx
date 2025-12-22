@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
@@ -7,13 +7,47 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { ScrollView } from 'react-native-gesture-handler';
 import SettingsSectionTitle from './SettingsSectionTitle';
 import SettingsSectionItem from './SettingsSectionItem';
-import UpDown from '../../../assets/icons/up-down.svg';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
+import { useTranslation } from 'react-i18next';
+import { SheetAPI } from '../../../store/sheetStore';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
+  const { t, i18n } = useTranslation(undefined, {
+    keyPrefix: 'settingsScreen',
+  });
+
+  const languageSubtitle = i18n.language?.startsWith('tr')
+    ? t('general.languageTurkish')
+    : t('general.languageEnglish');
+
+  const openLanguageSheet = () => {
+    SheetAPI.open(
+      'dialog',
+      {
+        title: t('general.languageSheetTitle'),
+        message: t('general.languageSheetMessage'),
+        primary: {
+          label: t('general.languageEnglish'),
+          onPress: async () => {
+            await i18n.changeLanguage('en');
+          },
+        },
+        secondary: {
+          label: t('general.languageTurkish'),
+          onPress: async () => {
+            await i18n.changeLanguage('tr');
+          },
+        },
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['35%'],
+      },
+    );
+  };
 
   return (
     <View
@@ -25,39 +59,30 @@ const SettingsScreen = () => {
       />
 
       <ScrollView style={styles.scrollView}>
-        <SettingsSectionTitle title="General" />
-        <SettingsSectionItem title="Language" subtitle="English" />
-        <SettingsSectionItem title="Currency Display" subtitle="USD" />
-        <SettingsSectionItem title="Payment Currency" subtitle="TRY" />
+        <SettingsSectionTitle title={t('general.title')} />
+        {/* <SettingsSectionItem
+          title={t('general.theme')}
+          subtitle={t('general.themeValue')}
+        /> */}
+        <SettingsSectionItem title={t('general.notifications')} />
         <SettingsSectionItem
-          title="Timezone & Chart Settings"
-          subtitle="GMT+3"
+          title={t('general.language')}
+          subtitle={languageSubtitle}
+          onPress={openLanguageSheet}
         />
-        <SettingsSectionTitle title="Appearance & Sound" />
-        <SettingsSectionItem title="Theme" subtitle="Light" />
-        <SettingsSectionItem title="Price Color Preference" icon={<UpDown />} />
-        <SettingsSectionItem title="Sound" subtitle="TRY" />
-        <SettingsSectionTitle title="Account & Security" />
-        <SettingsSectionItem title="Username" subtitle="The_Reader" />
-        <SettingsSectionItem title="Linked Accounts" />
-        <SettingsSectionItem title="Security" />
-        <SettingsSectionTitle title="App Management" />
-        <SettingsSectionItem title="Notifications" />
-        <SettingsSectionItem title="Clear Cache" />
-        <SettingsSectionItem title="Permissions" />
-        <SettingsSectionTitle title="Help & Support" />
-        <SettingsSectionItem title="Help Center" />
-        <SettingsSectionItem title="Support / Live Chat" />
-        <SettingsSectionItem title="Network Test" />
-        <SettingsSectionTitle title="Legal & Policies" />
-        <SettingsSectionItem title="Privacy Policy" />
-        <SettingsSectionItem title="Terms of Use" />
-        <SettingsSectionItem title="Risk Disclaimer" />
-        <SettingsSectionItem title="Code of Conduct" />
-        <SettingsSectionTitle title="About" />
-        <SettingsSectionItem title="App Version" />
-        <SettingsSectionItem title="Check for Updates" />
-        <SettingsSectionItem title="Follow Us" />
+
+        <SettingsSectionTitle title={t('account.title')} />
+        <SettingsSectionItem title={t('account.changeEmail')} />
+        <SettingsSectionItem title={t('account.changePassword')} />
+
+        <SettingsSectionTitle title={t('legal.title')} />
+        <SettingsSectionItem title={t('legal.privacy')} />
+        <SettingsSectionItem title={t('legal.terms')} />
+
+        <SettingsSectionTitle title={t('about.title')} />
+        <SettingsSectionItem title={t('about.appVersion')} />
+        <SettingsSectionItem title={t('about.checkUpdates')} />
+        <SettingsSectionItem title={t('about.followUs')} />
       </ScrollView>
     </View>
   );

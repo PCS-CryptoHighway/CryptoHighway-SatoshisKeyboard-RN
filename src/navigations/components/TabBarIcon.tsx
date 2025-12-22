@@ -1,5 +1,4 @@
 import Game from '../../assets/icons/game.svg';
-import Silkroad from '../../assets/icons/silkroad.svg';
 import Market from '../../assets/icons/market.svg';
 import Signal from '../../assets/icons/signal.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
@@ -62,10 +61,10 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
             paddingTop: 4,
           }}
         >
-          <Silkroad
-            width={verticalScale(24)}
-            height={verticalScale(24)}
-            fill={COLORS.black}
+          <CryptoHighway
+            width={verticalScale(32)}
+            height={verticalScale(32)}
+            stroke={COLORS.black}
           />
         </View>
       );

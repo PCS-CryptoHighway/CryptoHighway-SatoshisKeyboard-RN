@@ -57,10 +57,10 @@ const CenterTabButton: React.FC<Props> = ({
       {
         name: 'Silkroad',
         icon: (
-          <Silkroad
+          <CryptoHighway
             height={verticalScale(18)}
-            width={horizontalScale(12)}
-            fill={theme.colors.onBackground}
+            width={horizontalScale(16)}
+            color={theme.colors.onBackground}
           />
         ),
         onPress: () => {
@@ -99,11 +99,11 @@ const CenterTabButton: React.FC<Props> = ({
           }
           onPress?.(e);
         }}
-        onLongPress={(e: any) => {
-          e?.preventDefault?.();
-          setOpen(prev => !prev);
-        }}
-        delayLongPress={300} // (opsiyonel) 300ms sonrası uzun basış
+        // onLongPress={(e: any) => {
+        //   e?.preventDefault?.();
+        //   setOpen(prev => !prev);
+        // }}
+        // delayLongPress={300} // (opsiyonel) 300ms sonrası uzun basış
         style={[style as ViewStyle, styles.centerItem]}
         hitSlop={8}
       >

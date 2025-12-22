@@ -61,7 +61,7 @@ const SettingsSectionItem: React.FC<SettingsSectionItemProps> = ({
       <Right
         width={horizontalScale(16)}
         height={horizontalScale(16)}
-        fill={theme.colors.text.muted2}
+        color={theme.colors.onBackground}
       />
     </TouchableOpacity>
   );
