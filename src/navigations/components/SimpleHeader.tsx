@@ -11,11 +11,13 @@ import ArrowLeft from '../../assets/icons/ArrowLeft.svg';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 const SimpleHeader: React.FC = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
+  const { t } = useTranslation(undefined, { keyPrefix: 'settingsScreen' });
   const handleBack = () => {
     navigation.goBack();
   };
@@ -52,7 +54,7 @@ const SimpleHeader: React.FC = () => {
             },
           ]}
         >
-          Settings
+          {t('title')}
         </Text>
 
         {/* Spacer */}

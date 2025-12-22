@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   },
   gold: {
     position: 'absolute',
-    width: horizontalScale(120),
-    height: verticalScale(120),
+    width: horizontalScale(70),
+    height: verticalScale(70),
     opacity: 0.3,
   },
 });

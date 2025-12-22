@@ -408,6 +408,7 @@
     }
   },
   "settingsScreen": {
+    "title": "Ayarlar",
     "general": {
       "title": "Genel",
       "theme": "Tema",

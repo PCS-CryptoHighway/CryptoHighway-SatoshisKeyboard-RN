@@ -408,6 +408,7 @@
     }
   },
   "settingsScreen": {
+    "title": "Settings",
     "general": {
       "title": "General",
       "theme": "Theme",
