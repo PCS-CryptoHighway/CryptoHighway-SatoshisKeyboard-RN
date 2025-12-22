@@ -13,8 +13,11 @@ interface InteractiveTradeItemProps {
   isInteractive?: boolean;
   imageName?: string;
   tradeText: string;
+  quantity?: number;
   price?: string;
   requestPrice: string;
+  status?: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+  onPress?: () => void;
   onAccept?: () => void;
   onReject?: () => void;
 }
@@ -23,21 +26,32 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
   isInteractive = false,
   imageName = 'bodies_circle',
   tradeText,
+  quantity,
   price = '5000 USD',
   requestPrice = '5200 USD',
+  status,
+  onPress,
   onAccept,
   onReject,
 }) => {
   const { theme } = useTheme();
 
+  const displayName =
+    typeof quantity === 'number' && quantity > 0
+      ? `${tradeText} x${quantity}`
+      : tradeText;
+
+  const Container: React.ElementType = onPress ? TouchableOpacity : View;
+
   return (
-    <View
+    <Container
       style={[
         styles.container,
         {
           backgroundColor: theme.colors.surface,
         },
       ]}
+      {...(onPress ? { onPress } : {})}
     >
       {/* Left Side: Image + Text */}
       <View style={styles.leftSection}>
@@ -58,7 +72,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
             },
           ]}
         >
-          {tradeText}
+          {displayName}
         </Text>
       </View>
 
@@ -127,7 +141,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
           </>
         )}
       </View>
-    </View>
+    </Container>
   );
 };
 

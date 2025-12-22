@@ -18,11 +18,13 @@ import UnderlineSegmentedPicker from './UnderlineSegmentedPicker';
 import TradeItem from '../ProfileScreen/TradeItem';
 import InteractiveTradeItem from '../ProfileScreen/InteractiveTradeItem';
 import Spacer from '../../../components/Spacer';
+import { SheetAPI } from '../../../store/sheetStore';
 import {
   useUserStoreItems,
   useUserStoreItemBids,
   useUserStoreBids,
   useHandleStoreItemBid,
+  useCancelStoreBid,
 } from '../../../hook/profile/sale.hook';
 import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
 import { IStoreItem } from '../../../services/store-item/storeItem.types';
@@ -75,6 +77,7 @@ const SalesHistoryScreen = () => {
     fetchNextPage: fetchNextOutgoing,
     hasNextPage: hasNextOutgoing,
   } = useUserStoreBids();
+  const { mutate: cancelStoreBid } = useCancelStoreBid();
 
   const { mutate: handleBid } = useHandleStoreItemBid();
   const { mutate: deleteItem } = useDeleteStoreItem();
@@ -129,6 +132,7 @@ const SalesHistoryScreen = () => {
           isInteractive={true}
           imageName={incomingBid.storeItemImageUrl}
           tradeText={incomingBid.storeItemName}
+          quantity={incomingBid.storeItemQuantity}
           price={formatPrice(
             incomingBid.storeItemPrice,
             incomingBid.storeItemCurrency,
@@ -150,11 +154,47 @@ const SalesHistoryScreen = () => {
         isInteractive={false}
         imageName={outgoingBid.storeItemImageUrl}
         tradeText={outgoingBid.storeItemName}
+        quantity={outgoingBid.storeItemQuantity}
         price={formatPrice(
           outgoingBid.storeItemPrice,
           outgoingBid.storeItemCurrency,
         )}
         requestPrice={formatPrice(outgoingBid.bid, outgoingBid.currency)}
+        onPress={() => {
+          const statusLabel =
+            outgoingBid.status === 'ACCEPTED'
+              ? 'Accepted'
+              : outgoingBid.status === 'REJECTED'
+              ? 'Rejected'
+              : 'Pending';
+
+          const messageLines = [
+            `You bid ${formatPrice(
+              outgoingBid.bid,
+              outgoingBid.currency,
+            )} for ${outgoingBid.storeItemName} x${
+              outgoingBid.storeItemQuantity
+            }.`,
+            `Status: ${statusLabel}.`,
+          ];
+          if (outgoingBid.note) {
+            messageLines.push(`Note: ${outgoingBid.note}`);
+          }
+
+          SheetAPI.open(
+            'dialog',
+            {
+              title: 'Bid Details',
+              message: messageLines.join('\n'),
+              primary: {
+                label: 'Delete',
+                onPress: () => cancelStoreBid(outgoingBid.id),
+              },
+              secondary: { label: 'Cancel', onPress: () => {} },
+            },
+            { snapPoints: ['35%'] },
+          );
+        }}
       />
     );
   };

@@ -277,3 +277,19 @@ export const handleStoreItemBid = async (
     throw toAppError(error);
   }
 };
+
+export const cancelStoreBid = async (bidId: string, userId: string) => {
+  try {
+    const { error } = await apiClient.post(
+      `/users/${userId}/store/bids/${bidId}/cancel`,
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('cancelStoreBid success', { userId, bidId });
+    return;
+  } catch (error) {
+    logger.error('cancelStoreBid error', error);
+    throw toAppError(error);
+  }
+};

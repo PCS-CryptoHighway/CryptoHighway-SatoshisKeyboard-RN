@@ -6,6 +6,7 @@ import {
   getUserStoreItemBids,
   getUserStoreItems,
   handleStoreItemBid,
+  cancelStoreBid,
 } from '../../services/profile/profile.service';
 import { useAuthStore } from '../../store/authStore';
 import { HandleStoreItemBidPayload } from '../../services/profile/profile.types';
@@ -128,6 +129,21 @@ export const useHandleStoreItemBid = () => {
       });
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
       queryClient.invalidateQueries({ queryKey: ['user-items', userId] });
+    },
+  });
+};
+
+export const useCancelStoreBid = () => {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore(state => state.user?.uid);
+
+  return useMutation({
+    mutationFn: async (bidId: string) => {
+      return await cancelStoreBid(bidId, userId ?? '');
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['wallet', userId] });
+      queryClient.invalidateQueries({ queryKey: ['user-store-bids', userId] });
     },
   });
 };

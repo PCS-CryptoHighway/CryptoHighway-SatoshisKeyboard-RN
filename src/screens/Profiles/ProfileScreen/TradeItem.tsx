@@ -44,26 +44,6 @@ const TradeItem: React.FC<TradeItemProps> = ({
         style={styles.image}
       />
 
-      <View
-        style={[
-          styles.quantityBadge,
-          {
-            backgroundColor: theme.colors.text.muted2,
-          },
-        ]}
-      >
-        <Text
-          style={[
-            styles.quantityText,
-            {
-              color: theme.colors.onBackground,
-            },
-          ]}
-        >
-          {quantity}
-        </Text>
-      </View>
-
       <Text
         style={[
           styles.tradeText,
@@ -72,7 +52,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
           },
         ]}
       >
-        {tradeText}
+        {`${tradeText} x${quantity}`}
       </Text>
 
       <Text
@@ -102,27 +82,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: verticalScale(10),
-    paddingHorizontal: horizontalScale(4),
+    paddingHorizontal: horizontalScale(8),
     borderRadius: moderateScale(4),
     borderBottomWidth: 1,
   },
   image: {
     width: horizontalScale(30),
     height: horizontalScale(30),
-    borderRadius: moderateScale(15),
-    marginLeft: horizontalScale(8),
-  },
-  quantityBadge: {
-    width: horizontalScale(30),
-    height: horizontalScale(30),
-    borderRadius: horizontalScale(15),
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: horizontalScale(16),
-  },
-  quantityText: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: moderateScale(16),
   },
   tradeText: {
     fontFamily: 'DMSans-Medium',
