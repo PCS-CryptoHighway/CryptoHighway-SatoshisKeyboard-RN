@@ -1,4 +1,4 @@
-import { apiClient, ListParams } from '../apiClient';
+import { apiClient, ListParams, Query, toQueryParam } from '../apiClient';
 import {
   HandleStoreItemBidPayload,
   ICreateProfile,
@@ -153,9 +153,13 @@ export const getPurchaseHistory = async (
   }
 };
 
+type GetUserStoreBidsParams = ListParams & {
+  query?: Query[];
+};
+
 export const getUserStoreBids = async (
   id: string,
-  { cursor, limit }: ListParams,
+  { cursor, limit, query }: GetUserStoreBidsParams,
 ) => {
   try {
     const {
@@ -164,7 +168,18 @@ export const getUserStoreBids = async (
       limit: limitResponse,
       error,
     } = await apiClient.get<IStoreBid[]>(`/users/${id}/store/bids`, {
-      params: { cursor, limit },
+      params: {
+        cursor,
+        limit,
+        query: toQueryParam(
+          query ?? [
+            {
+              field: 'status',
+              value: 'PLACED',
+            },
+          ],
+        ),
+      },
     });
     if (error) {
       throw error;
@@ -177,9 +192,13 @@ export const getUserStoreBids = async (
   }
 };
 
+type GetUserStoreItemBidsParams = ListParams & {
+  query?: Query[];
+};
+
 export const getUserStoreItemBids = async (
   id: string,
-  { cursor, limit }: ListParams,
+  { cursor, limit, query }: GetUserStoreItemBidsParams,
 ) => {
   try {
     const {
@@ -188,7 +207,18 @@ export const getUserStoreItemBids = async (
       limit: limitResponse,
       error,
     } = await apiClient.get<IStoreItemBid[]>(`/users/${id}/store/items/bids`, {
-      params: { cursor, limit },
+      params: {
+        cursor,
+        limit,
+        query: toQueryParam(
+          query ?? [
+            {
+              field: 'status',
+              value: 'PLACED',
+            },
+          ],
+        ),
+      },
     });
     if (error) {
       throw error;

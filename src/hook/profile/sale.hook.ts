@@ -57,6 +57,12 @@ export const useUserStoreBids = () => {
       const { data, cursor, limit } = await getUserStoreBids(userId ?? '', {
         cursor: pageParam,
         limit: undefined,
+        query: [
+          {
+            field: 'status',
+            value: 'PLACED',
+          },
+        ],
       });
       return { data, cursor, limit };
     },
@@ -75,6 +81,12 @@ export const useUserStoreItemBids = () => {
       const { data, cursor, limit } = await getUserStoreItemBids(userId ?? '', {
         cursor: pageParam,
         limit: undefined,
+        query: [
+          {
+            field: 'status',
+            value: 'PLACED',
+          },
+        ],
       });
       return { data, cursor, limit };
     },

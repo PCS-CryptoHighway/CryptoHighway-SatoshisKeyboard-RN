@@ -105,7 +105,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(4),
     borderRadius: moderateScale(4),
     borderBottomWidth: 1,
-    marginHorizontal: horizontalScale(16),
   },
   image: {
     width: horizontalScale(30),

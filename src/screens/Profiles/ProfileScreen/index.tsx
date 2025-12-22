@@ -3,7 +3,11 @@ import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { horizontalScale, verticalScale } from '../../../utils/metrics';
+import {
+  horizontalScale,
+  verticalScale,
+  moderateScale,
+} from '../../../utils/metrics';
 import Wallet from '../../../assets/icons/Wallet.svg';
 import Users from '../../../assets/icons/Users.svg';
 import Storefront from '../../../assets/icons/Storefront.svg';
@@ -26,6 +30,7 @@ import { NotificationTopic } from '../../../services/notification/notification.t
 import { triggerFullRefresh } from '../../../store/refreshStore';
 import { useTranslation } from 'react-i18next';
 import { useUserStoreItems } from '../../../hook/profile/sale.hook';
+import { formatNumberShort } from '../../../utils/price';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
@@ -154,12 +159,69 @@ const ProfileScreen = () => {
           text={walletBalance}
           onPress={() => navigation.navigate('Wallet')}
         >
-          <View style={{ paddingHorizontal: horizontalScale(10) }}>
-            <Text
-              style={{ color: theme.colors.text.muted2, textAlign: 'center' }}
-            >
-              {t('wallet.description')}
-            </Text>
+          <View
+            style={{
+              paddingHorizontal: horizontalScale(10),
+              paddingVertical: verticalScale(12),
+            }}
+          >
+            {/* USD Balance */}
+            <View style={{ marginBottom: verticalScale(12) }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <Text
+                  style={{
+                    color: theme.colors.text.muted2,
+                    fontSize: moderateScale(12),
+                  }}
+                >
+                  USD
+                </Text>
+                <Text
+                  style={{
+                    color: theme.colors.onBackground,
+                    fontSize: moderateScale(14),
+                    fontFamily: 'DMSans-Bold',
+                  }}
+                >
+                  {formatNumberShort(wallet?.usdBalance ?? '0')} USD
+                </Text>
+              </View>
+            </View>
+
+            {/* Gold Balance */}
+            <View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <Text
+                  style={{
+                    color: theme.colors.text.muted2,
+                    fontSize: moderateScale(12),
+                  }}
+                >
+                  GOLD
+                </Text>
+                <Text
+                  style={{
+                    color: theme.colors.onBackground,
+                    fontSize: moderateScale(14),
+                    fontFamily: 'DMSans-Bold',
+                  }}
+                >
+                  {formatNumberShort(wallet?.goldBalance ?? '0')} GOLD
+                </Text>
+              </View>
+            </View>
           </View>
         </ProfileItem>
 

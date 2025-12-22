@@ -136,16 +136,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center', // Changed from 'center' to allow height expansion
     paddingVertical: verticalScale(10),
-    paddingHorizontal: horizontalScale(4),
+    paddingHorizontal: horizontalScale(8),
     borderRadius: moderateScale(4),
-    marginHorizontal: horizontalScale(16),
     marginBottom: verticalScale(8),
   },
   leftSection: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     flex: 1,
-    marginLeft: horizontalScale(8),
   },
   rightSection: {
     flexDirection: 'row',

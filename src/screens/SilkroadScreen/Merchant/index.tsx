@@ -25,12 +25,16 @@ type MerchantProps = {
   isSearchActive: boolean;
   onOpenSearch: () => void;
   onCloseSearch: () => void;
+  refreshing?: boolean;
+  onRefresh?: () => void;
 };
 
 const Merchant: React.FC<MerchantProps> = ({
   isSearchActive,
   onOpenSearch,
   onCloseSearch,
+  refreshing,
+  onRefresh,
 }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -155,6 +159,8 @@ const Merchant: React.FC<MerchantProps> = ({
         fetchNextPage={fetchNextPage}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isLoading}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
       />
 
       {/* İsteğe bağlı: isLoading/isError/Load More UI */}

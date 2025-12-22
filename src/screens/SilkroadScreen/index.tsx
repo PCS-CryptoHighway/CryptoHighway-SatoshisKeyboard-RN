@@ -1,4 +1,4 @@
-import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import SubHeader from '../../components/SubHeader';
 import Caravan from './Caravan';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -15,7 +15,6 @@ import { createUILogger } from '../../utils/logger';
 import { triggerFullRefresh, useScreenRefresh } from '../../store/refreshStore';
 import { usePushNotification } from '../../hook/usePushNotification';
 import { useAuthStore } from '../../store/authStore';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SilkroadScreen = () => {
   const { theme } = useTheme();
@@ -61,14 +60,9 @@ const SilkroadScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <ScrollView
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-        scrollEnabled={false}
-      >
-        <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
-        <Caravan />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <Caravan />
+      <View style={{ flex: 1 }}>
         <Merchant
           isSearchActive={isMerchantSearchActive}
           onOpenSearch={() => {
@@ -79,9 +73,11 @@ const SilkroadScreen = () => {
             logger.debug('Merchant search closed');
             setIsMerchantSearchActive(false);
           }}
+          refreshing={refreshing}
+          onRefresh={onRefresh}
         />
-        <BuyPopUp item={item} />
-      </ScrollView>
+      </View>
+      <BuyPopUp item={item} />
       <AddItemButton
         style={{
           position: 'absolute',

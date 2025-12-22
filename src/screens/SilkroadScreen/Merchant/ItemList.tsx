@@ -18,6 +18,8 @@ type ItemListProps = {
   fetchNextPage?: () => void;
   hasNextPage?: boolean;
   isFetchingNextPage?: boolean;
+  refreshing?: boolean;
+  onRefresh?: () => void;
 };
 
 const ItemList: React.FC<
@@ -28,6 +30,8 @@ const ItemList: React.FC<
   fetchNextPage,
   hasNextPage,
   isFetchingNextPage,
+  refreshing,
+  onRefresh,
   ...rest
 }) => {
   const renderItem = ({ item }: { item: IStoreItem }) => <ItemCard {...item} />;
@@ -55,6 +59,8 @@ const ItemList: React.FC<
           </View>
         ) : null
       }
+      refreshing={refreshing}
+      onRefresh={onRefresh}
       {...rest}
     />
   );

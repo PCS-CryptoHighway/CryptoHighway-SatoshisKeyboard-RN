@@ -30,6 +30,7 @@ import {
   IStoreItemBid,
   IStoreBid,
 } from '../../../services/profile/profile.types';
+import { formatNumberShort } from '../../../utils/price';
 
 type SalesHistoryItem = IStoreItem | IStoreItemBid | IStoreBid;
 
@@ -101,6 +102,12 @@ const SalesHistoryScreen = () => {
     return [];
   }, [selectedTab, listingsData, incomingData, outgoingData]);
 
+  const formatPrice = (price: string | number, currency: string): string => {
+    const formattedPrice =
+      currency === 'USD' ? formatNumberShort(price) : String(price);
+    return `${formattedPrice} ${currency}`;
+  };
+
   const renderMainItem = ({ item }: { item: SalesHistoryItem }) => {
     if (selectedTab === 0) {
       const listingItem = item as IStoreItem;
@@ -109,7 +116,7 @@ const SalesHistoryScreen = () => {
           imageName={listingItem.imageUrl}
           tradeText={listingItem.name}
           quantity={listingItem.quantity ?? 1}
-          price={`${listingItem.price} ${listingItem.currency}`}
+          price={formatPrice(listingItem.price, listingItem.currency)}
           onClose={() => deleteItem(listingItem.id)}
         />
       );
@@ -122,8 +129,11 @@ const SalesHistoryScreen = () => {
           isInteractive={true}
           imageName={incomingBid.storeItemImageUrl}
           tradeText={incomingBid.storeItemName}
-          price={`${incomingBid.storeItemPrice} ${incomingBid.storeItemCurrency}`}
-          requestPrice={`${incomingBid.bid} ${incomingBid.currency}`}
+          price={formatPrice(
+            incomingBid.storeItemPrice,
+            incomingBid.storeItemCurrency,
+          )}
+          requestPrice={formatPrice(incomingBid.bid, incomingBid.currency)}
           onAccept={() =>
             handleBid({ bidId: incomingBid.id, action: 'accept' })
           }
@@ -140,8 +150,11 @@ const SalesHistoryScreen = () => {
         isInteractive={false}
         imageName={outgoingBid.storeItemImageUrl}
         tradeText={outgoingBid.storeItemName}
-        price={`${outgoingBid.storeItemPrice} ${outgoingBid.storeItemCurrency}`}
-        requestPrice={`${outgoingBid.bid} ${outgoingBid.currency}`}
+        price={formatPrice(
+          outgoingBid.storeItemPrice,
+          outgoingBid.storeItemCurrency,
+        )}
+        requestPrice={formatPrice(outgoingBid.bid, outgoingBid.currency)}
       />
     );
   };
