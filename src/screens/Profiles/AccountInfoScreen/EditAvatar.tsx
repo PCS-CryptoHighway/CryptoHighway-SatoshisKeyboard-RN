@@ -1,29 +1,47 @@
 // src/screens/Profiles/AccountInfoScreen/EditAvatar.tsx
-import React from 'react';
+import React, { useCallback } from 'react';
 import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import Edit from '../../../assets/icons/edit.svg';
+import { CoinListBody } from '../../MarketScreen/CoinSheet/CoinListBody';
+import { AvatarSelectBody } from './AvatarSelectBody';
+import { SheetAPI } from '../../../store/sheetStore';
 
 interface EditAvatarProps {
   avatarUri?: string;
   onEdit?: () => void;
 }
 
-const DEFAULT_AVATAR = 'https://i.pravatar.cc/100?img=3';
-
 const EditAvatar: React.FC<EditAvatarProps> = ({ avatarUri, onEdit }) => {
   const { theme } = useTheme();
 
+  const handleEditAvatar = useCallback(() => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => (
+          <AvatarSelectBody
+            id={id}
+            initialAvatarUrl={avatarUri || ''}
+            onAvatarChange={onAvatarChange}
+          />
+        ),
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['65%', '95%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+        enableDynamicSizing: false,
+      },
+    );
+  }, []);
+
   return (
     <View style={styles.container}>
-      {/* Avatar */}
-      <Image
-        source={{ uri: avatarUri || DEFAULT_AVATAR }}
-        style={styles.avatar}
-      />
+      <Image source={{ uri: avatarUri }} style={styles.avatar} />
 
-      {/* Edit Button */}
       <TouchableOpacity
         onPress={onEdit}
         style={[
