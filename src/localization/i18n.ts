@@ -30,21 +30,16 @@ function detectDeviceLanguage(fallback: Languages = 'en'): Languages {
 export async function initializeI18Next() {
   let lng: Languages = 'en'; // default
 
-  if (__DEV__) {
-    // Dev build: her zaman EN
-    lng = 'en';
-  } else {
-    // Prod build: önce storage, yoksa device locale
-    try {
-      const saved = await AsyncStorage.getItem(STORAGE_KEY);
-      if (saved && supportedLanguages.includes(saved as Languages)) {
-        lng = saved as Languages;
-      } else {
-        lng = detectDeviceLanguage('en');
-      }
-    } catch (e) {
+  // Önce storage, yoksa cihaz dili, o da yoksa en (hem dev hem prod için aynı mantık)
+  try {
+    const saved = await AsyncStorage.getItem(STORAGE_KEY);
+    if (saved && supportedLanguages.includes(saved as Languages)) {
+      lng = saved as Languages;
+    } else {
       lng = detectDeviceLanguage('en');
     }
+  } catch (e) {
+    lng = detectDeviceLanguage('en');
   }
 
   await i18n.use(initReactI18next).init({

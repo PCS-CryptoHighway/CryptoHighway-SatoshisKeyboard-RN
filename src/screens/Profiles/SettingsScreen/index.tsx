@@ -11,6 +11,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../../store/sheetStore';
+import { setLanguage } from '../../../localization/i18n';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
@@ -32,13 +33,13 @@ const SettingsScreen = () => {
         primary: {
           label: t('general.languageEnglish'),
           onPress: async () => {
-            await i18n.changeLanguage('en');
+            await setLanguage('en');
           },
         },
         secondary: {
           label: t('general.languageTurkish'),
           onPress: async () => {
-            await i18n.changeLanguage('tr');
+            await setLanguage('tr');
           },
         },
       },

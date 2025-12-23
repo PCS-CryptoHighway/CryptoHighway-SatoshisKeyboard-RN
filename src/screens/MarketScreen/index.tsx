@@ -70,7 +70,7 @@ const MarketScreen = () => {
             value={tradeFilter}
             onChange={value => setTradeFilter(value as any)}
           />
-          <Spacer width={horizontalScale(8)} />
+          <View style={{ flex: 1 }} />
           <BullBear />
         </View>
         <Spacer height={verticalScale(10)} />
