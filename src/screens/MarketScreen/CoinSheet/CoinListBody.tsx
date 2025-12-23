@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
 import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -17,6 +17,7 @@ import { CoinListHeader } from './CoinListHeader';
 type FilterType = 'favorites' | 'all';
 
 export const CoinListBody: React.FC<{ id: string }> = ({ id }) => {
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
@@ -49,9 +50,62 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id }) => {
       <CoinCard
         item={item}
         isFavorite={favorites.includes(baseSymbol)}
-        onToggleFavorite={toggleFavorite}
+        onToggleFavorite={() => toggleFavorite(baseSymbol)}
       />
     );
+  };
+
+  const renderEmptyComponent = () => {
+    if (isLoading) {
+      return (
+        <ActivityIndicator
+          style={{ marginTop: 20 }}
+          color={theme.colors.primary}
+        />
+      );
+    }
+
+    if (activeFilter === 'favorites' && filteredList.length === 0) {
+      return (
+        <View style={styles.emptyContainer}>
+          <Text
+            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+          >
+            {t('coinList.empty.favorites.title', 'No Favorites Yet')}
+          </Text>
+          <Text
+            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+          >
+            {t(
+              'coinList.empty.favorites.subtitle',
+              'Add coins to your favorites to see them here.',
+            )}
+          </Text>
+        </View>
+      );
+    }
+
+    if (searchQuery && filteredList.length === 0) {
+      return (
+        <View style={styles.emptyContainer}>
+          <Text
+            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+          >
+            {t('coinList.empty.search.title', 'No Results Found')}
+          </Text>
+          <Text
+            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+          >
+            {t(
+              'coinList.empty.search.subtitle',
+              'Try searching for a different coin.',
+            )}
+          </Text>
+        </View>
+      );
+    }
+
+    return null;
   };
 
   return (
@@ -87,14 +141,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id }) => {
           </View>
         ) : null
       }
-      ListEmptyComponent={
-        isLoading ? (
-          <ActivityIndicator
-            style={{ marginTop: 20 }}
-            color={theme.colors.primary}
-          />
-        ) : null
-      }
+      ListEmptyComponent={renderEmptyComponent}
     />
   );
 };
@@ -103,11 +150,29 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: horizontalScale(16),
     paddingBottom: verticalScale(40),
+    minHeight: verticalScale(300),
   },
-  // YENI KISIM
   footerLoader: {
     paddingVertical: verticalScale(20),
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: verticalScale(60),
+    paddingHorizontal: horizontalScale(20),
+  },
+  emptyTitle: {
+    fontSize: moderateScale(18),
+    fontFamily: 'DMSans-Bold',
+    textAlign: 'center',
+    marginBottom: verticalScale(8),
+  },
+  emptySubtitle: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-Regular',
+    textAlign: 'center',
+    lineHeight: verticalScale(20),
   },
 });

@@ -34,7 +34,10 @@ export default StyleSheet.create({
     columnGap: horizontalScale(8),
     paddingHorizontal: horizontalScale(4),
   },
-  coinListHeader: {},
+  coinListHeader: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   coinItem: {
     width: horizontalScale(56),
     height: verticalScale(32),

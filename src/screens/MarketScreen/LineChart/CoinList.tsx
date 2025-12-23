@@ -61,25 +61,23 @@ const CoinList = () => {
 
   return (
     <View style={styles.coinListContainer}>
-      <View style={styles.coinListHeader}>
-        <Pressable
-          style={[
-            styles.favoriteStandaloneButton,
-            {
-              borderColor: isListVisible
-                ? theme.colors.secondary
-                : theme.colors.text.muted2,
-            },
-          ]}
-          onPress={handleToggleVisibility}
-        >
-          {isListVisible ? (
-            <StarIconFill color={theme.colors.secondary} />
-          ) : (
-            <StarIcon color={theme.colors.text.muted} />
-          )}
-        </Pressable>
-      </View>
+      <Pressable
+        style={[
+          styles.favoriteStandaloneButton,
+          {
+            borderColor: isListVisible
+              ? theme.colors.secondary
+              : theme.colors.text.muted2,
+          },
+        ]}
+        onPress={handleToggleVisibility}
+      >
+        {isListVisible ? (
+          <StarIconFill color={theme.colors.secondary} />
+        ) : (
+          <StarIcon color={theme.colors.text.muted} />
+        )}
+      </Pressable>
 
       <View
         style={{ flex: 1, opacity: isListVisible ? 1 : 0 }}

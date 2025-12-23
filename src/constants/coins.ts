@@ -8,7 +8,6 @@ export const POPULAR_COINS = [
   'BNB',
   'AVAX',
   'DOT',
-  'MATIC',
 ] as const;
 
 export type PopularCoinSymbol = (typeof POPULAR_COINS)[number];

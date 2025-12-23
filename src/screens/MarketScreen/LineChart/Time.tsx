@@ -3,14 +3,13 @@ import React from 'react';
 import styles from './styles';
 import { BinanceInterval } from '../../../services/binance/binance.service';
 
-// Map UI labels to Binance intervals
 export const TIME_OPTIONS: { label: string; interval: BinanceInterval }[] = [
   { label: '1s', interval: '1s' },
   { label: '1m', interval: '1m' },
-  { label: '3m', interval: '3m' },
-  { label: '5m', interval: '5m' },
-  { label: '30m', interval: '30m' },
+  { label: '15m', interval: '15m' },
   { label: '1h', interval: '1h' },
+  { label: '1d', interval: '1d' },
+  { label: '1w', interval: '1w' },
 ];
 
 export type TimeOption = BinanceInterval;

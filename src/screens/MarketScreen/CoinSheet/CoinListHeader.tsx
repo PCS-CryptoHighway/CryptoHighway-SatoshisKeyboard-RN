@@ -1,7 +1,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { StyleSheet, View, TextInput, Pressable, Text } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  TextInput,
+  Pressable,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
 import SearchIcon from '../../../assets/icons/search.svg';
 import RefreshIcon from '../../../assets/icons/refresh.svg';
 import {
@@ -83,13 +90,13 @@ export const CoinListHeader: React.FC<{
           </Pressable>
         ))}
 
-        <Pressable onPress={onRefresh} style={styles.refreshButton}>
+        <TouchableOpacity onPress={onRefresh} style={styles.refreshButton}>
           <RefreshIcon
             width={moderateScale(20)}
             height={moderateScale(20)}
             fill={theme.colors.onBackground}
           />
-        </Pressable>
+        </TouchableOpacity>
       </View>
     </View>
   );
