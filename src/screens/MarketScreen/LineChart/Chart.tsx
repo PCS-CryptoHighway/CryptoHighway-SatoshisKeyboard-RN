@@ -77,7 +77,25 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
     
     const formatTime = (time) => {
         const date = new Date(time * 1000);
+        const interval = '${interval}';
+
+        if (interval === '1w') {
+             return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: '2-digit' });
+        }
+        
+        if (interval === '1d' || interval === '3d') {
+            return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+        }
         return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', hour12: false });
+    };
+
+    // DÜZELTME 1: FİYAT FORMATLAYICI (Y EKSENİ - Dinamik Ondalık)
+    const formatPrice = (price) => {
+        if (price >= 1000) return price.toFixed(2);
+        if (price >= 1) return price.toFixed(2);
+        if (price >= 0.1) return price.toFixed(4);
+        if (price >= 0.001) return price.toFixed(6);
+        return price.toFixed(8); // Sadece çok küçük coinler için 8 basamak
     };
 
     const chart = LightweightCharts.createChart(chartContainer, {
@@ -92,6 +110,15 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
         vertLines: { color: '${gridColor}', style: 1 },
         horzLines: { color: '${gridColor}', style: 1 },
       },
+      rightPriceScale: {
+        visible: true,
+        borderColor: '${gridColor}',
+        autoScale: true, 
+        scaleMargins: {
+            top: 0.1,
+            bottom: 0.1,
+        },
+      },
       crosshair: {
         mode: LightweightCharts.CrosshairMode.Normal,
         vertLine: {
@@ -104,6 +131,7 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
       localization: {
         locale: 'tr-TR',
         timeFormatter: formatTime, 
+        priceFormatter: formatPrice, // Dinamik formatlayıcıyı buraya bağladık
       },
       timeScale: {
         borderColor: '${gridColor}',
@@ -113,7 +141,16 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
         rightOffset: 5,
         tickMarkFormatter: (time, tickMarkType, locale) => {
             const date = new Date(time * 1000);
-            if (${interval === '1s'}) {
+            const interval = '${interval}';
+
+            if (interval === '1w') {
+                 return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: '2-digit' });
+            }
+
+            if (interval === '1d' || interval === '3d') {
+                 return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+            }
+            if (interval === '1s') {
                  return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
             }
             return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -141,6 +178,11 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
       lineWidth: 2,
       topColor: '${lineColor}33',
       bottomColor: '${lineColor}00',
+      priceFormat: {
+        type: 'custom',
+        formatter: formatPrice, // Custom formatter kullan
+        minMove: 0.00000001, 
+      },
     });
 
     chart.subscribeClick(() => {
@@ -170,29 +212,20 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
        lineSeries.setData([]);
     };
 
-    // İLK YÜKLEME (En sağa atar)
     window.setData = (data) => {
         const sorted = data.sort((a, b) => a.time - b.time);
         lineSeries.setData(sorted);
-        chart.timeScale().scrollToRealTime();
+        chart.timeScale().fitContent(); 
         window.loadingComplete();
     };
 
-    // GEÇMİŞ YÜKLEME (Kullanıcının baktığı yeri korur - SCROLL FIX)
     window.prependData = (newData) => {
         const oldData = lineSeries.data();
         const oldRange = chart.timeScale().getVisibleLogicalRange();
         
-        // Yeni gelen veri ile eski veriyi birleştir
-        // Not: React zaten full listeyi gönderiyor, o yüzden direkt onu kullanacağız.
-        // Ama önce React'ten gelen full listenin ne kadarının yeni olduğunu anlamalıyız.
-        // Bu versiyonda React bize FULL listeyi atıyor ('newData' aslında full liste).
-        
         const sortedFullData = newData.sort((a, b) => a.time - b.time);
         lineSeries.setData(sortedFullData);
 
-        // --- KRİTİK NOKTA: SCROLL RESTORASYONU ---
-        // Eğer eski bir range varsa, yeni eklenen veri kadar sağa kaydır.
         if (oldRange) {
             const newItemsCount = sortedFullData.length - oldData.length;
             if (newItemsCount > 0) {
@@ -202,21 +235,11 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
                 });
             }
         }
-        
         window.loadingComplete();
     };
 
     window.updateLast = (candle) => {
         lineSeries.update(candle);
-        
-        const logicalRange = chart.timeScale().getVisibleLogicalRange();
-        if (logicalRange) {
-            const dataLength = lineSeries.data().length;
-            const distanceToRight = dataLength - logicalRange.to;
-            if (distanceToRight < 10) { 
-                chart.timeScale().scrollToRealTime();
-            }
-        }
     };
 
     window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'ready' }));
@@ -274,34 +297,34 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
       value: c.close,
     }));
 
+    // DÜZELTME 2: PAGINATION MANTIĞI
+    // isLoadingMore kontrolüne güvenmek yerine, gelen veri miktarındaki değişime bakıyoruz.
     if (prevCandlesLength.current === 0) {
-      // İLK YÜKLEME
+      // 1. İLK YÜKLEME
       formattedData.sort((a, b) => a.time - b.time);
       webViewRef.current.injectJavaScript(
         `window.setData(${JSON.stringify(formattedData)}); true;`,
       );
       prevCandlesLength.current = candles.length;
-    } else if (candles.length > prevCandlesLength.current && isLoadingMore) {
-      // PAGINATION (DİKKAT: ARTIK FULL LİSTEYİ GÖNDERİYORUZ)
-      // Chunk yerine full listeyi 'prependData'ya atıyoruz.
-      // JS tarafı eski uzunlukla kıyaslayıp scroll'u düzeltecek.
-
-      // Güvenlik için sortlayalım
+    } else if (candles.length > prevCandlesLength.current + 2) {
+      // 2. PAGINATION (GEÇMİŞ YÜKLEME)
+      // Eğer mevcut uzunluktan 2'den fazla veri geldiyse, bu bir loadMore işlemidir.
+      // (Canlı veride genelde 0 veya 1 artar)
       formattedData.sort((a, b) => a.time - b.time);
-
       webViewRef.current.injectJavaScript(
         `window.prependData(${JSON.stringify(formattedData)}); true;`,
       );
       prevCandlesLength.current = candles.length;
-    } else if (candles.length >= prevCandlesLength.current) {
-      // LIVE UPDATE
+    } else {
+      // 3. LIVE UPDATE
+      // Sadece son mumu güncelle
       const lastCandle = formattedData[formattedData.length - 1];
       webViewRef.current.injectJavaScript(
         `window.updateLast(${JSON.stringify(lastCandle)}); true;`,
       );
       prevCandlesLength.current = candles.length;
     }
-  }, [candles, isLoadingMore, isWebViewReady]);
+  }, [candles, isWebViewReady]); // isLoadingMore dependency'den çıkarıldı
 
   const handleMessage = useCallback(
     (event: WebViewMessageEvent) => {
