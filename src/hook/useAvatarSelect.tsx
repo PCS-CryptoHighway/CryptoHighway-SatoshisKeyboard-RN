@@ -4,7 +4,7 @@ import { useAvatar } from './avatar.hook';
 
 export type Category = {
   categoryId: AvatarKind;
-  categoryName: string;
+  categoryKey: string;
 };
 
 // ARTIK SADECE URL STRING VAR
@@ -20,9 +20,9 @@ export type CategoryWithAvatars = {
 };
 
 const CATEGORIES: Category[] = [
-  { categoryId: 'AI', categoryName: 'AI' },
-  { categoryId: 'HUMAN', categoryName: 'Human' },
-  { categoryId: 'ANIMAL', categoryName: 'Animal' },
+  { categoryId: 'AI', categoryKey: 'ai' },
+  { categoryId: 'HUMAN', categoryKey: 'human' },
+  { categoryId: 'ANIMAL', categoryKey: 'animal' },
 ];
 
 // Backend verisini basit objeye çeviriyoruz

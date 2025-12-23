@@ -27,13 +27,11 @@ export const getProfile = async (id: string) => {
     });
     if (error) {
       logger.info('getProfile error details', error);
-      // 404: Kullanıcı bulunamadı
-      // 403 + INVALID_CREDENTIAL: Kullanıcı backend'de henüz oluşturulmamış (Google sign-in sonrası)
       const isNotFound = error?.status === 404;
       const isNewUser =
         error?.status === 403 &&
         (error?.code === 'INVALID_CREDENTIAL' ||
-          error?.code === 'INVALID_CREDENTİAL'); // Backend Türkçe karakter dönüyor
+          error?.code === 'INVALID_CREDENTİAL');
       if (isNotFound || isNewUser) {
         logger.warn('getProfile - profile not found or new user', {
           id,
@@ -64,6 +62,22 @@ export const createProfile = async (profile: ICreateProfile) => {
   } catch (error) {
     logger.error('createProfile exception', error);
     return { data: undefined, error: toAppError(error) };
+  }
+};
+
+export const changeAvatar = async (id: string, avatarUrl: string) => {
+  try {
+    const { error } = await apiClient.put<IProfile>(`/users/${id}`, {
+      avatarUrl,
+    });
+    if (error) {
+      throw error;
+    }
+    logger.info('changeAvatar success', { id, avatarUrl });
+    return;
+  } catch (error) {
+    logger.error('changeAvatar error', error);
+    throw toAppError(error);
   }
 };
 

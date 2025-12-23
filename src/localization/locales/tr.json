@@ -508,5 +508,30 @@
       "todayPnl": "Günlük PNL"
     },
     "playMoney": "Oyun Parası"
+  },
+  "accountInfoScreen": {
+    "registrationInfo": "Kayıt Bilgileri",
+    "verifications": "Doğrulamalar",
+    "security": "Güvenlik",
+    "registrationDate": "Kayıt Tarihi",
+    "verified": "Doğrulandı"
+  },
+  "avatarSelectBody": {
+    "title": "Avatar Seç",
+    "category": {
+      "ai": "AI",
+      "human": "İnsan",
+      "animal": "Hayvan"
+    },
+    "save": "Kaydet"
+  },
+  "routeTitle": {
+    "accountInfo": "Hesap Bilgileri",
+    "wallet": "Cüzdan",
+    "settings": "Ayarlar",
+    "salesHistory": "Satış Geçmişi",
+    "inventory": "Envanter",
+    "friends": "Arkadaşlar",
+    "notifications": "Bildirimler"
   }
 }

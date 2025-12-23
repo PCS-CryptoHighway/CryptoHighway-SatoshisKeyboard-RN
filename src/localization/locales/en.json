@@ -515,5 +515,28 @@
       "favorites": "Favorites",
       "all": "All"
     }
+  },
+  "accountInfoScreen": {
+    "registrationInfo": "Registration Info",
+    "verifications": "Verifications",
+    "security": "Security"
+  },
+  "routeTitle": {
+    "accountInfo": "Account Info",
+    "wallet": "Wallet",
+    "settings": "Settings",
+    "salesHistory": "Sales History",
+    "inventory": "Inventory",
+    "friends": "Friends",
+    "notifications": "Notifications"
+  },
+  "avatarSelectBody": {
+    "title": "Select Avatar",
+    "category": {
+      "ai": "AI",
+      "human": "Human",
+      "animal": "Animal"
+    },
+    "save": "Save"
   }
 }

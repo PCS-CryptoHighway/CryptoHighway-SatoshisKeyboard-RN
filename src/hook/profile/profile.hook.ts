@@ -2,6 +2,7 @@ import {
   deleteAccount,
   getProfile,
   getWallet,
+  changeAvatar,
 } from '../../services/profile/profile.service';
 import {
   useQuery,
@@ -32,6 +33,19 @@ export const useProfile = () => {
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 30,
     enabled: !!user?.uid,
+  });
+};
+
+export const useChangeAvatar = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+  return useMutation<void, AppError, string>({
+    mutationFn: async (avatarUrl: string) => {
+      return await changeAvatar(user?.uid ?? '', avatarUrl);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profile', user?.uid] });
+    },
   });
 };
 

@@ -4,7 +4,8 @@ export interface IProfile {
   username: string;
   email: string;
   avatarUrl: string;
-  isVerified: false;
+  createdAt: string;
+  isVerified: boolean;
 }
 
 export interface ICreateProfile {

@@ -14,11 +14,13 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../types';
 import LogoutSheet from '../../components/Sheet/LogoutSheet';
 import { SheetAPI } from '../../store/sheetStore';
+import { useTranslation } from 'react-i18next';
 
 const ArrowHeader: React.FC = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
+  const { t } = useTranslation(undefined, { keyPrefix: 'routeTitle' });
   const handleBack = () => {
     navigation.goBack();
   };
@@ -68,7 +70,7 @@ const ArrowHeader: React.FC = () => {
             },
           ]}
         >
-          Account Info
+          {t('accountInfo', 'Account Info')}
         </Text>
 
         {/* Spacer */}

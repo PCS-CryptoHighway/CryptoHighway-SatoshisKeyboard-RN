@@ -4,29 +4,19 @@ import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import Edit from '../../../assets/icons/edit.svg';
-import { CoinListBody } from '../../MarketScreen/CoinSheet/CoinListBody';
 import { AvatarSelectBody } from './AvatarSelectBody';
 import { SheetAPI } from '../../../store/sheetStore';
+import { useProfile } from '../../../hook/profile/profile.hook';
 
-interface EditAvatarProps {
-  avatarUri?: string;
-  onEdit?: () => void;
-}
-
-const EditAvatar: React.FC<EditAvatarProps> = ({ avatarUri, onEdit }) => {
+const EditAvatar = () => {
   const { theme } = useTheme();
+  const initialAvatarUrl = useProfile().data?.avatarUrl ?? '';
 
   const handleEditAvatar = useCallback(() => {
     SheetAPI.open(
       'custom',
       {
-        render: id => (
-          <AvatarSelectBody
-            id={id}
-            initialAvatarUrl={avatarUri || ''}
-            onAvatarChange={onAvatarChange}
-          />
-        ),
+        render: id => <AvatarSelectBody id={id} />,
       },
       {
         allowBackdropClose: true,
@@ -40,10 +30,10 @@ const EditAvatar: React.FC<EditAvatarProps> = ({ avatarUri, onEdit }) => {
 
   return (
     <View style={styles.container}>
-      <Image source={{ uri: avatarUri }} style={styles.avatar} />
+      <Image source={{ uri: initialAvatarUrl }} style={styles.avatar} />
 
       <TouchableOpacity
-        onPress={onEdit}
+        onPress={handleEditAvatar}
         style={[
           styles.editButton,
           {

@@ -15,6 +15,7 @@ import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
 import ProfileHeader from './components/ProfileHeader';
 import ArrowHeader from './components/ArrowHeader';
 import SimpleHeader from './components/SimpleHeader';
+import { useTranslation } from 'react-i18next';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
@@ -33,7 +34,9 @@ const renderArrowHeader = (props: NativeStackHeaderProps) => (
 const renderSimpleHeader = (props: NativeStackHeaderProps) => (
   <SimpleHeader {...(props as any)} />
 );
+
 const ProfileNavigator = () => {
+  const { t } = useTranslation(undefined, { keyPrefix: 'routeTitle' });
   return (
     <Stack.Navigator
       screenOptions={{
@@ -48,37 +51,52 @@ const ProfileNavigator = () => {
       <Stack.Screen
         name="AccountInfo"
         component={AccountInfoScreen}
-        options={{ header: renderArrowHeader }}
+        options={{
+          header: renderArrowHeader,
+          headerTitle: t('accountInfo', 'Account Info'),
+        }}
       />
       <Stack.Screen
         name="Wallet"
         component={WalletScreen}
-        options={{ header: renderHeader }}
+        options={{ header: renderHeader, headerTitle: t('wallet', 'Wallet') }}
       />
       <Stack.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{ header: renderSimpleHeader }}
+        options={{
+          header: renderSimpleHeader,
+          headerTitle: t('settings', 'Settings'),
+        }}
       />
       <Stack.Screen
         name="SalesHistory"
         component={SalesHistoryScreen}
-        options={{ header: renderHeader }}
+        options={{
+          header: renderHeader,
+          headerTitle: t('salesHistory', 'Sales History'),
+        }}
       />
       <Stack.Screen
         name="Inventory"
         component={InventoryScreen}
-        options={{ header: renderHeader }}
+        options={{
+          header: renderHeader,
+          headerTitle: t('inventory', 'Inventory'),
+        }}
       />
       <Stack.Screen
         name="Friends"
         component={FriendsScreen}
-        options={{ header: renderHeader }}
+        options={{ header: renderHeader, headerTitle: t('friends', 'Friends') }}
       />
       <Stack.Screen
         name="Notifications"
         component={NotificationsScreen}
-        options={{ header: renderHeader }}
+        options={{
+          header: renderHeader,
+          headerTitle: t('notifications', 'Notifications'),
+        }}
       />
     </Stack.Navigator>
   );

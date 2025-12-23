@@ -2,27 +2,31 @@ import { View, Text, ScrollView } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
-import { horizontalScale } from '../../../utils/metrics';
+import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { SheetAPI } from '../../../store/sheetStore';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import { useProfile } from '../../../hook/profile/profile.hook';
 import { useAuthStore } from '../../../store/authStore';
-import LogoutSheet from '../../../components/Sheet/LogoutSheet';
 import AccountInfoItem from './AccountInfoItem';
 import EditItem from './EditItem';
 import EditAvatar from './EditAvatar';
 import UserCircle from '../../../assets/icons/UserCircleGear.svg';
 import Right from '../../../assets/icons/right.svg';
 import FingerprintSimple from '../../../assets/icons/FingerprintSimple.svg';
+import { useTranslation } from 'react-i18next';
+import { formatDate } from '../../../utils/formatter';
+import Spacer from '../../../components/Spacer';
+
 const AccountInfoScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { data: profile } = useProfile();
   const user = useAuthStore(state => state.user);
-
+  const { t, i18n } = useTranslation(undefined, {
+    keyPrefix: 'accountInfoScreen',
+  });
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -33,7 +37,6 @@ const AccountInfoScreen = () => {
       />
 
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Avatar + Username Card */}
         <View
           style={[
             styles.profileCard,
@@ -43,10 +46,7 @@ const AccountInfoScreen = () => {
           ]}
         >
           <View style={styles.avatarRow}>
-            <EditAvatar
-              avatarUri={profile?.avatarUrl || ''}
-              onEdit={() => console.log('Edit avatar')}
-            />
+            <EditAvatar />
 
             <Text
               style={[
@@ -61,13 +61,20 @@ const AccountInfoScreen = () => {
           </View>
 
           <EditItem
-            title="Registration Info"
+            title={t('registrationInfo', 'Registration Info')}
             info={user?.email || 'No email'}
+          />
+          <Spacer height={verticalScale(8)} />
+          <EditItem
+            title={t('registrationDate', 'Registration Date')}
+            info={
+              formatDate(profile?.createdAt, i18n.language) ||
+              'No registration date'
+            }
           />
         </View>
 
-        {/* Verifications */}
-        <View style={styles.itemsContainer}>
+        {/* <View style={styles.itemsContainer}>
           <AccountInfoItem
             icon={
               <UserCircle
@@ -76,8 +83,8 @@ const AccountInfoScreen = () => {
                 fill={theme.colors.onBackground}
               />
             }
-            title="Verifications"
-            subtitle="Verified"
+            title={t('verifications', 'Verifications')}
+            subtitle={t('verified', 'Verified')}
             buttonIcon={
               <Right
                 width={horizontalScale(16)}
@@ -85,10 +92,9 @@ const AccountInfoScreen = () => {
                 fill={theme.colors.text.muted2}
               />
             }
-            onPress={() => console.log('Verifications')}
+            onPress={() => {}}
           />
 
-          {/* Security */}
           <AccountInfoItem
             icon={
               <FingerprintSimple
@@ -97,7 +103,7 @@ const AccountInfoScreen = () => {
                 fill={theme.colors.onBackground}
               />
             }
-            title="Security"
+            title={t('security', 'Security')}
             buttonIcon={
               <Right
                 width={horizontalScale(16)}
@@ -105,9 +111,9 @@ const AccountInfoScreen = () => {
                 fill={theme.colors.text.muted2}
               />
             }
-            onPress={() => console.log('Security')}
+            onPress={() => {}}
           />
-        </View>
+        </View> */}
       </ScrollView>
     </View>
   );
