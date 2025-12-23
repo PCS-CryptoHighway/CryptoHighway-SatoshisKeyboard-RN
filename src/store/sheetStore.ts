@@ -92,6 +92,7 @@ export const useSheetStore = create<State>((set, get) => ({
       enableDynamicSizing: options?.enableDynamicSizing,
       maxDynamicContentSize: options?.maxDynamicContentSize,
       wrapWithBase: options?.wrapWithBase ?? true,
+      onClose: options?.onClose,
     };
 
     const incoming: AnySheet =
@@ -183,6 +184,13 @@ export const useSheetStore = create<State>((set, get) => ({
     if (!present) return;
 
     if (!id || id === present.id) {
+      if (present.onClose) {
+        try {
+          present.onClose();
+        } catch (e) {
+          console.warn('Sheet onClose error:', e);
+        }
+      }
       const next = queue[0];
       set({ present: next, queue: next ? queue.slice(1) : [] });
       return;

@@ -57,6 +57,7 @@ export type CommonSheet = {
   enableDynamicSizing?: boolean;
   maxDynamicContentSize?: number;
   wrapWithBase?: boolean;
+  onClose?: () => void;
 };
 
 /* ===== Discriminated Sheets ===== */

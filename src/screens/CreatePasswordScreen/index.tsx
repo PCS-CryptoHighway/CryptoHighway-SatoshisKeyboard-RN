@@ -43,7 +43,10 @@ const CreatePasswordScreen: React.FC<CreatePasswordScreenProps> = ({
               {t('title')}
             </Text>
             <Spacer height={verticalScale(90)} />
-            <CreatePasswordForm identifier={identifier} name={name} />
+            <CreatePasswordForm
+              identifier={identifier ?? ''}
+              name={name ?? ''}
+            />
           </View>
           <FooterAgreement onPressPolicy={() => {}} onPressTerms={() => {}} />
         </AppContainer>

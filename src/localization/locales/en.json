@@ -538,5 +538,34 @@
       "animal": "Animal"
     },
     "save": "Save"
+  },
+  "changepassword": {
+    "title": "Change Password",
+    "subtitle": "Enter your current password and choose a new one to update your account security.",
+    "old_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm New Password",
+    "button_update": "Update Password",
+    "success_title": "Password Changed",
+    "success_message": "Your password has been successfully updated. Please log in again with your new password.",
+    "validation": {
+      "required_old_password": "Current password is required",
+      "required_password": "New password is required",
+      "password_same_as_old": "New password cannot be the same as the old password",
+      "password_uppercase": "Password must contain at least one uppercase letter",
+      "password_lowercase": "Password must contain at least one lowercase letter",
+      "password_number": "Password must contain at least one number",
+      "password_special": "Password must contain at least one special character",
+      "required_password_confirm": "Please confirm your password",
+      "password_mismatch": "Passwords do not match",
+      "wrong_old_password": "The current password you entered is incorrect"
+    },
+    "auth": {
+      "user_not_found": "User session not found",
+      "requires_recent_login": "For security reasons, please log out and log in again before changing your password."
+    },
+    "common": {
+      "unknown_error": "An unknown error occurred. Please try again later."
+    }
   }
 }

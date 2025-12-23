@@ -12,6 +12,7 @@ import { ProfileStackParamList } from '../../../navigations/types';
 import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../../store/sheetStore';
 import { setLanguage } from '../../../localization/i18n';
+import ChangePasswordSheet from './ChangePasswordSheet';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
@@ -50,6 +51,20 @@ const SettingsScreen = () => {
     );
   };
 
+  const openChangePasswordSheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <ChangePasswordSheet id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['90%'],
+        initialSnapIndex: 0,
+      },
+    );
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -73,8 +88,10 @@ const SettingsScreen = () => {
         />
 
         <SettingsSectionTitle title={t('account.title')} />
-        <SettingsSectionItem title={t('account.changeEmail')} />
-        <SettingsSectionItem title={t('account.changePassword')} />
+        <SettingsSectionItem
+          title={t('account.changePassword')}
+          onPress={openChangePasswordSheet}
+        />
 
         <SettingsSectionTitle title={t('legal.title')} />
         <SettingsSectionItem title={t('legal.privacy')} />

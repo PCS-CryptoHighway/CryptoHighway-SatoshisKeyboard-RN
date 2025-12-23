@@ -533,5 +533,34 @@
     "inventory": "Envanter",
     "friends": "Arkadaşlar",
     "notifications": "Bildirimler"
+  },
+  "changepassword": {
+    "title": "Şifre Değiştir",
+    "subtitle": "Mevcut şifrenizi girin ve yeni bir şifre seçin.",
+    "old_password": "Mevcut Şifre",
+    "new_password": "Yeni Şifre",
+    "confirm_password": "Yeni Şifreyi Onayla",
+    "button_update": "Şifre Değiştir",
+    "success_title": "Şifre Değiştirildi",
+    "success_message": "Şifreniz başarıyla güncellendi. Lütfen yeni şifrenizle tekrar giriş yapın.",
+    "validation": {
+      "required_old_password": "Mevcut şifre gerekli",
+      "required_password": "Yeni şifre gerekli",
+      "password_same_as_old": "Yeni şifre mevcut şifre ile aynı olamaz",
+      "password_uppercase": "Şifre en az bir büyük harf içermelidir",
+      "password_lowercase": "Şifre en az bir küçük harf içermelidir",
+      "password_number": "Şifre en az bir rakam içermelidir",
+      "password_special": "Şifre en az bir özel karakter içermelidir",
+      "required_password_confirm": "Şifrenizi onaylayın",
+      "password_mismatch": "Şifreler eşleşmiyor",
+      "wrong_old_password": "Mevcut şifrenizi yanlış girdiniz"
+    },
+    "auth": {
+      "user_not_found": "Kullanıcı oturumu bulunamadı",
+      "requires_recent_login": "Güvenlik nedenleriyle, lütfen şifrenizi değiştirmeden önce çıkış yapın ve tekrar giriş yapın."
+    },
+    "common": {
+      "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+    }
   }
 }

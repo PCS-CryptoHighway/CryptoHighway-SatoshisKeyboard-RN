@@ -4,6 +4,7 @@ import {
   GoogleAuthProvider,
   signInWithCredential,
   signInWithEmailAndPassword,
+  updatePassword,
 } from '@react-native-firebase/auth';
 import { AppError, toAppError } from '../../utils/error';
 import { ApiClient } from '../apiClient';
@@ -30,6 +31,19 @@ export const signUpWithPassword = async (email: string, password: string) => {
   } catch (error) {
     console.error('Kullanıcı giriş yaparken hata', { error });
     return { user: undefined, error: toAppError(error) };
+  }
+};
+
+export const changePassword = async (newPassword: string) => {
+  try {
+    const user = getAuth().currentUser;
+    if (!user) {
+      throw new Error('Kullanıcı bulunamadı');
+    }
+    await updatePassword(user, newPassword);
+  } catch (error) {
+    console.error('Şifre değiştirirken hata', { error });
+    throw toAppError(error);
   }
 };
 
