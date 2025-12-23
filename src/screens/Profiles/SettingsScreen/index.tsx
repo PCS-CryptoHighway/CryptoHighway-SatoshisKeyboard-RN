@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
@@ -65,6 +65,17 @@ const SettingsScreen = () => {
     );
   };
 
+  const handleCheckUpdates = async () => {
+    const packageName = 'com.pcs.cryptohighway';
+    const url = `https://play.google.com/store/apps/details?id=${packageName}`;
+
+    try {
+      await Linking.openURL(url);
+    } catch (error) {
+      console.error('Check updates failed:', error);
+    }
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -99,7 +110,10 @@ const SettingsScreen = () => {
 
         <SettingsSectionTitle title={t('about.title')} />
         <SettingsSectionItem title={t('about.appVersion')} />
-        <SettingsSectionItem title={t('about.checkUpdates')} />
+        <SettingsSectionItem
+          title={t('about.checkUpdates')}
+          onPress={handleCheckUpdates}
+        />
         <SettingsSectionItem title={t('about.followUs')} />
       </ScrollView>
     </View>
