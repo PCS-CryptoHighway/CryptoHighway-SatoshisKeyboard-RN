@@ -23,12 +23,7 @@ type TabBarIconProps = {
     | 'lfa';
 };
 
-const TabBarIcon: React.FC<TabBarIconProps> = ({
-  focused,
-  color,
-  icon,
-  size,
-}) => {
+const TabBarIcon: React.FC<TabBarIconProps> = ({ color, icon, size }) => {
   switch (icon) {
     case 'cancel':
       return (
@@ -57,8 +52,7 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
             borderRadius: verticalScale(56 / 2),
             justifyContent: 'center',
             alignItems: 'center',
-            marginTop: -verticalScale(14 + 24),
-            paddingTop: 4,
+            marginTop: -verticalScale(26 + 15),
           }}
         >
           <CryptoHighway
@@ -93,9 +87,6 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({
         </View>
       );
     case 'lfa':
-      // Renk: React Navigation `color` prop'u üzerinden geliyor
-      // inactive: theme.colors.onBackground (~#86868B)
-      // active: theme.colors.primary
       return <LFAIcon width={size} height={size} color={color} />;
     default:
       return null;

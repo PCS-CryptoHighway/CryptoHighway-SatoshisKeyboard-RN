@@ -25,12 +25,13 @@ export const CoinCard: React.FC<CoinCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const isPositive = parseFloat(item.priceChangePercent) >= 0;
+  const baseSymbol = item.symbol.replace('USDT', '');
 
   return (
     <Pressable style={styles.container} onPress={onPress}>
       <View style={styles.leftSection}>
         <Pressable
-          onPress={() => onToggleFavorite(item.symbol)}
+          onPress={() => onToggleFavorite(baseSymbol)}
           style={styles.starButton}
           hitSlop={10}
         >
@@ -48,7 +49,7 @@ export const CoinCard: React.FC<CoinCardProps> = ({
           <Text
             style={[styles.symbolText, { color: theme.colors.onBackground }]}
           >
-            {item.symbol}
+            {baseSymbol + '/' + 'USDT'}
           </Text>
           <Text style={[styles.volumeText, { color: theme.colors.text.muted }]}>
             Vol: {parseFloat(item.quoteVolume).toLocaleString()}

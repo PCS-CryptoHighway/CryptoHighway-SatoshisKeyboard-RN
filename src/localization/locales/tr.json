@@ -272,8 +272,8 @@
   },
   "trades": {
     "filter": {
-      "positions": "Pozisyonlar",
-      "orders": "Emirler",
+      "positions": "Pozisyon",
+      "orders": "Emir",
       "trades": "Geçmiş"
     },
     "empty": {

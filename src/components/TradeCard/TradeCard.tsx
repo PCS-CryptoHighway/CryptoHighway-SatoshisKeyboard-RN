@@ -188,12 +188,12 @@ const TradeCardBody = React.memo(
       <View style={styles.bodyContainer}>
         <InfoRow
           label="Size"
-          value={'$' + formatSmartPrice(size)}
+          value={'$' + formatNumberShort(size)}
           color={theme.colors.onBackground}
         />
         <InfoRow
           label="Net Value"
-          value={'$' + formatSmartPrice(netValue)}
+          value={'$' + formatNumberShort(netValue)}
           color={'yellow'}
         />
         <InfoRow

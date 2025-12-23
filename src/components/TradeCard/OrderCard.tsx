@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../store/sheetStore';
 import { TpSlBody } from '../Sheet/TpSlBody';
 import { moderateScale } from '../../utils/metrics';
+import { formatNumberShort } from '../../utils/price';
 
 const OrderCard: React.FC<IOrderTradeCardProps> = ({
   orderId,
@@ -112,8 +113,16 @@ const OrderCardBody = React.memo(
     const { theme } = useTheme();
     return (
       <View style={styles.bodyContainer}>
-        <InfoRow label="Size" value={size} color={theme.colors.onBackground} />
-        <InfoRow label="Net Value" value={netValue} color={'yellow'} />
+        <InfoRow
+          label="Size"
+          value={'$' + formatNumberShort(size)}
+          color={theme.colors.onBackground}
+        />
+        <InfoRow
+          label="Net Value"
+          value={'$' + formatNumberShort(netValue)}
+          color={'yellow'}
+        />
         <InfoRow
           label="Limit"
           value={limit}

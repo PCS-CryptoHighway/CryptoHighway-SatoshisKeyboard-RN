@@ -2,7 +2,8 @@
   "common": {
     "signInGoogle": "Sign in with Google",
     "appName": "CryptoHighway",
-    "or": "or"
+    "or": "or",
+    "search": "Search"
   },
   "onboarding": {
     "title": "Welcome to",
@@ -508,5 +509,11 @@
       "todayPnl": "Today PNL"
     },
     "playMoney": "Play Money"
+  },
+  "coinList": {
+    "filters": {
+      "favorites": "Favorites",
+      "all": "All"
+    }
   }
 }
