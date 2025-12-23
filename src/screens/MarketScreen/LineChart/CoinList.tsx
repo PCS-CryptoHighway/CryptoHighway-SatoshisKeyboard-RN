@@ -1,7 +1,6 @@
-import React, { useCallback, memo } from 'react';
+import React, { useCallback, memo, useState } from 'react';
 import { View, Text, Pressable, FlatList, ListRenderItem } from 'react-native';
 import styles from './styles';
-import { useFavorite } from '../../../hook/favorite/favorite.hook';
 import { CoinListEntry, useCoinStore } from '../../../store/coinStore';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import StarIcon from '../../../assets/icons/star.svg';
@@ -18,16 +17,11 @@ const CoinList = () => {
   const selectedCoin = useCoinStore(state => state.selectedCoin);
   const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
 
-  const { toggleFavorite, togglingCoin } = useFavorite();
+  const [isListVisible, setIsListVisible] = useState(true);
 
-  const selectedCoinEntry =
-    coins.find(coin => coin.symbol === selectedCoin) ?? null;
-  const isSelectedFavorite = selectedCoinEntry?.isFavorite ?? false;
-
-  const handleToggleFavorite = useCallback(() => {
-    if (!selectedCoin) return;
-    toggleFavorite(selectedCoin);
-  }, [selectedCoin, toggleFavorite]);
+  const handleToggleVisibility = useCallback(() => {
+    setIsListVisible(prev => !prev);
+  }, []);
 
   const handleSelect = useCallback(
     (symbol: string) => {
@@ -72,29 +66,35 @@ const CoinList = () => {
           style={[
             styles.favoriteStandaloneButton,
             {
-              borderColor: isSelectedFavorite
+              borderColor: isListVisible
                 ? theme.colors.secondary
                 : theme.colors.text.muted2,
             },
           ]}
-          onPress={handleToggleFavorite}
-          disabled={!selectedCoin || togglingCoin === selectedCoin}
+          onPress={handleToggleVisibility}
         >
-          {isSelectedFavorite ? (
+          {isListVisible ? (
             <StarIconFill color={theme.colors.secondary} />
           ) : (
             <StarIcon color={theme.colors.text.muted} />
           )}
         </Pressable>
       </View>
-      <FlatList
-        horizontal
-        data={coins}
-        keyExtractor={item => item.symbol}
-        renderItem={renderItem}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.coinList}
-      />
+
+      <View
+        style={{ flex: 1, opacity: isListVisible ? 1 : 0 }}
+        pointerEvents={isListVisible ? 'auto' : 'none'}
+      >
+        <FlatList
+          horizontal
+          data={coins}
+          keyExtractor={item => item.symbol}
+          renderItem={renderItem}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.coinList}
+        />
+      </View>
+
       <Pressable style={styles.searchButtonWrapper} onPress={handleSearchPress}>
         <SearchIcon
           width={moderateScale(24)}
@@ -107,8 +107,6 @@ const CoinList = () => {
 };
 
 export default CoinList;
-
-// --- COIN ITEM ---
 
 type CoinItemProps = {
   coin: CoinListEntry;
