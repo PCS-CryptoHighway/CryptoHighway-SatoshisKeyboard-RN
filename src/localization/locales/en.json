@@ -451,7 +451,14 @@
       "title": "About",
       "appVersion": "App Version",
       "checkUpdates": "Check for Updates",
-      "followUs": "Follow Us"
+      "followUs": "Follow Us",
+      "appInfo": "Application Information",
+      "version": "Version",
+      "buildNumber": "Build Number",
+      "platform": "Platform",
+      "osVersion": "OS Version",
+      "appSize": "App Size",
+      "notAvailable": "N/A"
     }
   },
   "logoutSheet": {

@@ -450,7 +450,14 @@
       "title": "Hakkında",
       "appVersion": "Uygulama Sürümü",
       "checkUpdates": "Güncellemeleri Kontrol Et",
-      "followUs": "Bizi Takip Et"
+      "followUs": "Bizi Takip Et",
+      "appInfo": "Uygulama Bilgileri",
+      "version": "Sürüm",
+      "buildNumber": "Build Numarası",
+      "platform": "Platform",
+      "osVersion": "İşletim Sistemi Sürümü",
+      "appSize": "Uygulama Boyutu",
+      "notAvailable": "Bilinmiyor"
     }
   },
   "logoutSheet": {

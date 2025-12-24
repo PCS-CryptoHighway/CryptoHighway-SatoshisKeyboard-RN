@@ -18,6 +18,7 @@ import {
   TermsOfUseBody,
   PrivacyPolicyBody,
 } from '../../../components/Sheet/TermsOfUseBody';
+import AppVersionBody from '../../../components/Sheet/AppVersionBody';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
@@ -125,6 +126,21 @@ const SettingsScreen = () => {
     );
   };
 
+  const openAppVersionSheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <AppVersionBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['40%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+      },
+    );
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -167,12 +183,14 @@ const SettingsScreen = () => {
         />
 
         <SettingsSectionTitle title={t('about.title')} />
-        <SettingsSectionItem title={t('about.appVersion')} />
+        <SettingsSectionItem
+          title={t('about.appVersion')}
+          onPress={openAppVersionSheet}
+        />
         <SettingsSectionItem
           title={t('about.checkUpdates')}
           onPress={handleCheckUpdates}
         />
-        <SettingsSectionItem title={t('about.followUs')} />
       </ScrollView>
     </View>
   );
