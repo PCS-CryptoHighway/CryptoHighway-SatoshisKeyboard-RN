@@ -14,6 +14,10 @@ import { SheetAPI } from '../../../store/sheetStore';
 import { setLanguage } from '../../../localization/i18n';
 import ChangePasswordSheet from './ChangePasswordSheet';
 import NotificationBody from '../../../components/Sheet/NotificationBody';
+import {
+  TermsOfUseBody,
+  PrivacyPolicyBody,
+} from '../../../components/Sheet/TermsOfUseBody';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
@@ -91,6 +95,36 @@ const SettingsScreen = () => {
     }
   };
 
+  const openTermsOfUseSheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <TermsOfUseBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['80%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+      },
+    );
+  };
+
+  const openPrivacyPolicySheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <PrivacyPolicyBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['80%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+      },
+    );
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -123,8 +157,14 @@ const SettingsScreen = () => {
         />
 
         <SettingsSectionTitle title={t('legal.title')} />
-        <SettingsSectionItem title={t('legal.privacy')} />
-        <SettingsSectionItem title={t('legal.terms')} />
+        <SettingsSectionItem
+          title={t('legal.privacy')}
+          onPress={openPrivacyPolicySheet}
+        />
+        <SettingsSectionItem
+          title={t('legal.terms')}
+          onPress={openTermsOfUseSheet}
+        />
 
         <SettingsSectionTitle title={t('about.title')} />
         <SettingsSectionItem title={t('about.appVersion')} />

@@ -582,5 +582,85 @@
     "common": {
       "unknown_error": "An unknown error occurred. Please try again later."
     }
+  },
+  "termsOfUse": {
+    "screenTitle": "Terms & Conditions",
+    "lastUpdated": "Last Updated: 24.12.2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCTION AND PARTIES",
+        "content": "These Terms and Conditions (\"Terms\") govern the use of the CryptoHighway mobile application (\"App\" or \"Service\") developed and operated by PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ (\"Company\").\n\nBy downloading, creating an account, or using the App, you declare that you have read, understood, and accepted these Terms and our Privacy Policy."
+      },
+      {
+        "title": "2. DESCRIPTION OF SERVICE AND GAMEPLAY",
+        "content": "CryptoHighway is a mobile simulation game that allows users to experience stock market and cryptocurrency trading in a simulated environment, featuring various mini-games and activities.\n\nThe App features two main virtual currencies: \"Gold\" and \"USD\" (Virtual Dollar). Users can earn these currencies through in-game activities or acquire them via in-app purchases. These currencies are used to trade in the in-game leveraged exchange simulation and to purchase in-game items."
+      },
+      {
+        "title": "3. VIRTUAL ASSETS, VIRTUAL CURRENCY, AND OWNERSHIP",
+        "content": "A. No Real Monetary Value\n\"USD\", \"Gold\", and any cryptocurrency representations (Bitcoin/BTC, Ethereum/ETH equivalents, etc.) shown in the wallet balance within the App are entirely fictional, in-game virtual values. These units have NO cash equivalent, investment value, or validity in real-world cryptocurrency exchanges.\n\nB. Important Notice Regarding BTC/Crypto Display\nYou may see a total asset value represented in Bitcoin (BTC) or other cryptocurrencies in your in-app wallet. This display is for simulation and visual purposes only. The user acknowledges that this display does not grant any real Bitcoin or cryptocurrency ownership and that the Company does not hold any real cryptocurrency on behalf of the user.\n\nC. No Cash-Out\nNo Virtual Currency or Virtual Item earned or purchased within the App can be converted into real money, real cryptocurrency, or any financial instrument. They cannot be transferred outside the App, refunded, or sold.\n\nD. License Rights\nIn-app purchases made with real money grant the user a limited, revocable, and non-transferable license to use the relevant virtual content only within the App. Ownership rights always remain with the Company."
+      },
+      {
+        "title": "4. EXCHANGE SIMULATION AND FINANCIAL DISCLAIMERS",
+        "content": "A. Not Investment Advice\nThe charts, market movements, leveraged trades, and exchange simulation within the App are for ENTERTAINMENT purposes only. The App does not provide any investment consultancy, financial advice, or brokerage services.\n\nB. No Real Risk\nTransactions (profits or losses) made in the simulation environment do not affect the user's real-world financial situation. Success here is not a guarantee of success in real stock markets."
+      },
+      {
+        "title": "5. USER ACCOUNT AND PROHIBITED ACTIVITIES",
+        "content": "A. Account Security\nThe user is personally responsible for the security of their account information and all transactions occurring through their account.\n\nB. Prohibited Actions\nThe account may be permanently banned if the following actions are detected:\n• Gaining unfair advantage using App exploits, cheats, bots, or automation software.\n• Attempting to sell in-game virtual units (Gold/USD) to third parties for real money (Real World Trading).\n• Attempting to manipulate the system to alter simulation data."
+      },
+      {
+        "title": "6. DISCLAIMER OF WARRANTIES AND LIMITATION OF LIABILITY",
+        "content": "The App is provided on an \"as is\" basis. The Company does not guarantee that it will be error-free regarding technical faults, server interruptions, or data losses (including virtual balance errors). To the extent permitted by law, the Company cannot be held liable for any damages arising from the loss of in-game virtual assets."
+      },
+      {
+        "title": "7. IN-APP PURCHASES AND REFUNDS",
+        "content": "In-app purchases are processed through Apple App Store and Google Play Store payment systems. Refund requests are subject to the refund policies of the respective Store. The Company does not provide direct cash refunds at its own initiative."
+      },
+      {
+        "title": "8. CHANGES AND TERMINATION",
+        "content": "The Company reserves the right to update these terms at any time. In the event of a violation of these Terms by the user, the Company has the right to suspend or delete the user's account and confiscate virtual assets without prior notice."
+      },
+      {
+        "title": "9. GOVERNING LAW AND JURISDICTION",
+        "content": "The laws of the Republic of Turkey shall apply to the resolution of any disputes arising from these Terms, and Istanbul Courts and Enforcement Offices shall have jurisdiction."
+      },
+      {
+        "title": "10. CONTACT",
+        "content": "For support, suggestions, and complaints regarding the App:\n\nCompany Name: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nEmail: info@cryptohighway.app\nAddress: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+      }
+    ]
+  },
+  "privacyPolicy": {
+    "screenTitle": "Privacy Policy",
+    "lastUpdated": "Last Updated: 24.12.2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCTION",
+        "content": "This Privacy Policy explains how user data is collected, used, and protected in the CryptoHighway mobile application developed by PCS Yazılım ve Organizasyon LTD. ŞTİ. (\"Company\")."
+      },
+      {
+        "title": "2. COLLECTED DATA",
+        "content": "In accordance with our Data Safety declaration, we collect the following data types:\n\nA. Personal Information\n• Name and Email Address: Collected for Account Management and App Functionality.\n• User IDs: Unique identifiers associated with your account for App Functionality.\n• Other Info: Optional profile details you provide.\n\nB. Device or Other IDs\n• Device IDs: We collect device identifiers for App Functionality, security, and to send notifications."
+      },
+      {
+        "title": "3. PURPOSE OF DATA USE",
+        "content": "The collected data is processed for the following specific purposes:\n• App Functionality: To enable the core features of the game, save progress, and execute simulations.\n• Account Management: To create your account, verify your identity (authentication), and manage your preferences.\n• Security: To prevent fraud and ensure a fair gaming environment."
+      },
+      {
+        "title": "4. DATA SHARING",
+        "content": "Your personal data is strictly NOT sold to third parties. Data is only shared with service providers (e.g., Firebase, Cloud Infrastructure) solely for technical purposes required for App Functionality."
+      },
+      {
+        "title": "5. DATA RETENTION AND DELETION",
+        "content": "Your data is retained as long as you use the application. You can request the deletion of your account and associated data through the 'Delete Account' option in the Settings menu. Upon request, your data will be permanently removed from our servers."
+      },
+      {
+        "title": "6. SECURITY",
+        "content": "We use industry-standard security measures (HTTPS/SSL encryption) to protect your data during transmission and storage."
+      },
+      {
+        "title": "7. CONTACT",
+        "content": "For privacy-related inquiries:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nEmail: info@cryptohighway.app\nAddress: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+      }
+    ]
   }
 }

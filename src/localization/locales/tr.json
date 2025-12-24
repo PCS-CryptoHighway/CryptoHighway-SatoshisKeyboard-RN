@@ -577,5 +577,85 @@
     "common": {
       "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin."
     }
+  },
+  "termsOfUse": {
+    "screenTitle": "Kullanım Şartları ve Koşulları",
+    "lastUpdated": "Son Güncelleme: 24.12.2025",
+    "sections": [
+      {
+        "title": "1. GİRİŞ VE TARAFLAR",
+        "content": "Bu Kullanım Şartları ve Koşulları (\"Şartlar\"), PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ (\"Şirket\") tarafından geliştirilen ve işletilen CryptoHighway mobil uygulamasının (\"Uygulama\" veya \"Hizmet\") kullanımını düzenler.\n\nUygulamayı indirerek, hesap oluşturarak veya kullanarak; bu Şartları ve Gizlilik Politikamızı okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan edersiniz."
+      },
+      {
+        "title": "2. HİZMETİN TANIMI VE OYUN YAPISI",
+        "content": "CryptoHighway, kullanıcıların simüle edilmiş bir ortamda borsa ve kripto para ticari deneyimi yaşamalarını sağlayan, çeşitli mini oyunlar ve aktiviteler içeren bir mobil simülasyon oyunudur.\n\nUygulama içerisinde iki temel sanal birim bulunmaktadır: \"Gold\" ve \"USD\" (Sanal Dolar). Kullanıcılar bu birimleri oyun içi aktivitelerle kazanabilir veya uygulama içi satın alma yoluyla edinebilirler. Bu birimler, oyun içindeki kaldıraçlı borsa simülasyonunda işlem yapmak ve oyun içi öğeler (Itemler) satın almak için kullanılır."
+      },
+      {
+        "title": "3. SANAL VARLIKLAR, SANAL PARA VE MÜLKİYET",
+        "content": "A. Gerçek Parasal Değeri Yoktur\nUygulama içindeki \"USD\", \"Gold\" ve cüzdan bakiyesinde gösterilen herhangi bir kripto para birimi (Bitcoin/BTC, Ethereum/ETH vb. karşılıkları); tamamen kurgusal, oyun içi sanal değerlerdir. Bu birimlerin gerçek dünyada bir nakdi karşılığı, yatırım değeri veya kripto para borsalarında bir geçerliliği YOKTUR.\n\nB. BTC/Kripto Gösterimi Hakkında Önemli Bildirim\nUygulama içerisindeki cüzdanınızda, toplam varlığınızın Bitcoin (BTC) veya diğer kripto para birimleri cinsinden karşılığını görebilirsiniz. Bu gösterim sadece simülasyon ve görsel amaçlıdır. Kullanıcı, bu gösterimin kendisine gerçek bir Bitcoin veya kripto para mülkiyeti kazandırmadığını, Şirket'in kullanıcı adına herhangi bir gerçek kripto para saklamadığını kabul eder.\n\nC. Nakde Çevrilemez (No Cash-Out)\nUygulama içerisinde kazanılan veya satın alınan hiçbir Sanal Para veya Sanal Eşya; gerçek paraya, gerçek kripto paraya veya herhangi bir menkul kıymete dönüştürülemez. Uygulama dışına transfer edilemez, iade edilemez ve satılamaz.\n\nD. Lisans Hakkı\nKullanıcının gerçek parayla yaptığı uygulama içi satın alımlar, kullanıcıya yalnızca ilgili sanal içerikleri Uygulama dahilinde kullanması için sınırlı, geri alınabilir ve devredilemez bir lisans hakkı sağlar. Mülkiyet hakları daima Şirket'e aittir."
+      },
+      {
+        "title": "4. BORSA SİMÜLASYONU VE FİNANSAL UYARILAR",
+        "content": "A. Yatırım Tavsiyesi Değildir\nUygulama içerisindeki grafikler, piyasa hareketleri, kaldıraçlı işlemler ve borsa simülasyonu sadece EĞLENCE amaçlıdır. Uygulama, herhangi bir yatırım danışmanlığı, finansal tavsiye veya aracılık hizmeti sunmamaktadır.\n\nB. Gerçek Risk Yoktur\nSimülasyon ortamında yapılan işlemler (kâr veya zarar), kullanıcının gerçek dünyadaki mali durumunu etkilemez. Buradaki başarı, gerçek borsalarda başarılı olunacağının garantisi değildir."
+      },
+      {
+        "title": "5. KULLANICI HESABI VE YASAKLI FAALİYETLER",
+        "content": "A. Hesap Güvenliği\nKullanıcı, hesap bilgilerinin güvenliğinden ve hesabı üzerinden gerçekleşen tüm işlemlerden bizzat sorumludur.\n\nB. Yasaklı Eylemler\nAşağıdaki eylemlerin tespiti halinde hesap kalıcı olarak kapatılabilir:\n• Uygulama açıkları, hile (cheat), bot veya otomasyon yazılımları kullanarak haksız kazanç sağlamak.\n• Uygulama içi sanal birimleri (Gold/USD) gerçek para karşılığında üçüncü şahıslara satmaya çalışmak (Real World Trading).\n• Sistemi manipüle ederek simülasyon verilerini değiştirmeye çalışmak."
+      },
+      {
+        "title": "6. GARANTİDEN FERAGAT VE SORUMLULUK SINIRI",
+        "content": "Uygulama \"olduğu gibi\" sunulmaktadır. Şirket; teknik hatalar, sunucu kesintileri veya veri kayıpları (sanal bakiye hataları dahil) konusunda kusursuzluk garantisi vermez. Hukukun izin verdiği ölçüde Şirket, oyun içi sanal varlıkların kaybından doğabilecek hiçbir zarardan sorumlu tutulamaz."
+      },
+      {
+        "title": "7. UYGULAMA İÇİ SATIN ALIMLAR VE İADELER",
+        "content": "Uygulama içi satın alımlar, Apple App Store ve Google Play Store ödeme sistemleri üzerinden gerçekleştirilir. İade talepleri, ilgili mağazanın (Store) iade politikalarına tabidir. Şirket, kendi inisiyatifiyle doğrudan nakit iadesi yapmaz."
+      },
+      {
+        "title": "8. DEĞİŞİKLİKLER VE FESİH",
+        "content": "Şirket, bu şartları dilediği zaman güncelleme hakkını saklı tutar. Kullanıcının bu Şartları ihlal etmesi durumunda, Şirket önceden bildirimde bulunmaksızın kullanıcının hesabını askıya alma, silme ve sanal varlıklarına el koyma hakkına sahiptir."
+      },
+      {
+        "title": "9. YETKİLİ MAHKEME",
+        "content": "Bu Şartlardan doğabilecek her türlü ihtilafın çözümünde, Türkiye Cumhuriyeti Kanunları geçerli olup, İstanbul Mahkemeleri ve İcra Daireleri yetkilidir."
+      },
+      {
+        "title": "10. İLETİŞİM",
+        "content": "Uygulama ile ilgili destek, öneri ve şikayetleriniz için:\n\nŞirket Ünvanı: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+      }
+    ]
+  },
+  "privacyPolicy": {
+    "screenTitle": "Gizlilik Politikası",
+    "lastUpdated": "Son Güncelleme: 24.12.2025",
+    "sections": [
+      {
+        "title": "1. GİRİŞ",
+        "content": "Bu Gizlilik Politikası, PCS Yazılım ve Organizasyon LTD. ŞTİ. (\"Şirket\") tarafından geliştirilen CryptoHighway mobil uygulamasında verilerin nasıl toplandığını ve kullanıldığını açıklar."
+      },
+      {
+        "title": "2. TOPLANAN VERİLER",
+        "content": "Veri Güvenliği beyanımıza uygun olarak aşağıdaki veri türlerini toplamaktayız:\n\nA. Kişisel Bilgiler\n• Ad ve E-posta Adresi: Hesap Yönetimi ve Uygulama İşlevselliği için toplanır.\n• Kullanıcı Kimlikleri: Hesabınızla ilişkilendirilen benzersiz tanımlayıcılar.\n• Diğer Bilgiler: Profiliniz için sağladığınız ek bilgiler.\n\nB. Cihaz veya Diğer Kimlikler\n• Cihaz Kimlikleri: Uygulama İşlevselliği, güvenlik ve bildirim gönderimi için toplanır."
+      },
+      {
+        "title": "3. VERİLERİN KULLANIM AMACI",
+        "content": "Toplanan veriler şu temel amaçlarla işlenmektedir:\n• Uygulama İşlevselliği: Oyunun temel özelliklerini sunmak, ilerlemenizi kaydetmek ve simülasyonu çalıştırmak.\n• Hesap Yönetimi: Kimliğinizi doğrulamak, hesabınızı oluşturmak ve tercihlerinizi yönetmek.\n• Güvenlik: Hile ve dolandırıcılığı önlemek."
+      },
+      {
+        "title": "4. VERİLERİN PAYLAŞIMI",
+        "content": "Kişisel verileriniz kesinlikle üçüncü taraflara satılmaz. Veriler, yalnızca Uygulama İşlevselliği için gerekli olan teknik altyapı sağlayıcıları (örn. Firebase, Bulut Sunucular) ile paylaşılabilir."
+      },
+      {
+        "title": "5. VERİ SAKLAMA VE SİLME",
+        "content": "Verileriniz, uygulamayı kullandığınız süre boyunca saklanır. Ayarlar menüsündeki 'Hesabı Sil' seçeneği ile hesabınızın ve ilişkili verilerin silinmesini talep edebilirsiniz. Talep üzerine verileriniz sunucularımızdan kalıcı olarak silinir."
+      },
+      {
+        "title": "6. GÜVENLİK",
+        "content": "Verilerinizi korumak için endüstri standardı güvenlik önlemleri (HTTPS/SSL şifreleme) kullanılmaktadır."
+      },
+      {
+        "title": "7. İLETİŞİM",
+        "content": "Gizlilik ile ilgili sorularınız için:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+      }
+    ]
   }
 }
