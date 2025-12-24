@@ -421,6 +421,21 @@
       "languageSheetTitle": "Dil Seçimi",
       "languageSheetMessage": "Uygulama dilini seçin."
     },
+    "notifications": {
+      "title": "Bildirim Ayarları",
+      "pushEnabled": "Anlık Bildirimler",
+      "pushDescription": "Anlık bildirimleri aç veya kapat",
+      "topicsTitle": "Bildirim Konuları",
+      "topicsDescription": "Almak istediğiniz bildirim türlerini seçin",
+      "save": "Kaydet",
+      "topics": {
+        "SYSTEM": "Sistem",
+        "MARKETPLACE": "Pazar Yeri",
+        "TRADE": "Ticaret",
+        "MARKETING": "Pazarlama",
+        "SOCIAL": "Sosyal"
+      }
+    },
     "account": {
       "title": "Hesap & Güvenlik",
       "changeEmail": "E-posta Değiştir",

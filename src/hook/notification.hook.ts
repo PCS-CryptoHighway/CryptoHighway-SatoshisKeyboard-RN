@@ -1,9 +1,20 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { getNotifications } from '../services/notification/notification.service';
+import {
+  useInfiniteQuery,
+  useQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
+import {
+  getNotifications,
+  getNotificationPreferences,
+  updateNotificationPreferences,
+} from '../services/notification/notification.service';
 import {
   INotification,
   NotificationTopic,
   NotificationListResponse,
+  INotificationPreferences,
+  PreferencesUpdatePayload,
 } from '../services/notification/notification.types';
 import { useAuthStore } from '../store/authStore';
 import { AppError } from '../utils/error';
@@ -54,5 +65,35 @@ export const useLatestNotifications = (limit = 3, query: Query[] = []) => {
     enabled: !!user?.uid,
     staleTime: 1000 * 60 * 2,
     gcTime: 1000 * 60 * 10,
+  });
+};
+
+export const useNotificationPreferences = () => {
+  const user = useAuthStore(state => state.user);
+
+  return useQuery<INotificationPreferences, AppError>({
+    queryKey: ['notifications', 'preferences', user?.uid],
+    queryFn: async () => {
+      return await getNotificationPreferences();
+    },
+    enabled: !!user?.uid,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 30,
+  });
+};
+
+export const useUpdateNotificationPreferences = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+
+  return useMutation<{ success: boolean }, AppError, PreferencesUpdatePayload>({
+    mutationFn: async (payload: PreferencesUpdatePayload) => {
+      return await updateNotificationPreferences(payload);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['notifications', 'preferences', user?.uid],
+      });
+    },
   });
 };

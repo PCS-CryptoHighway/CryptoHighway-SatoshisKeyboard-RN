@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../../store/sheetStore';
 import { setLanguage } from '../../../localization/i18n';
 import ChangePasswordSheet from './ChangePasswordSheet';
+import NotificationBody from '../../../components/Sheet/NotificationBody';
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
@@ -65,6 +66,20 @@ const SettingsScreen = () => {
     );
   };
 
+  const openNotificationSheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <NotificationBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['85%'],
+        initialSnapIndex: 0,
+      },
+    );
+  };
+
   const handleCheckUpdates = async () => {
     const packageName = 'com.pcs.cryptohighway';
     const url = `https://play.google.com/store/apps/details?id=${packageName}`;
@@ -91,7 +106,10 @@ const SettingsScreen = () => {
           title={t('general.theme')}
           subtitle={t('general.themeValue')}
         /> */}
-        <SettingsSectionItem title={t('general.notifications')} />
+        <SettingsSectionItem
+          title={t('general.notifications')}
+          onPress={openNotificationSheet}
+        />
         <SettingsSectionItem
           title={t('general.language')}
           subtitle={languageSubtitle}

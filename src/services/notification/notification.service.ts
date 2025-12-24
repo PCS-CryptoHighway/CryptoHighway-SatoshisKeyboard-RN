@@ -4,6 +4,7 @@ import {
   INotification,
   NotificationListResponse,
   PreferencesUpdatePayload,
+  INotificationPreferences,
 } from './notification.types';
 import { toAppError } from '../../utils/error';
 
@@ -69,6 +70,18 @@ export const updateNotificationPreferences = async (
     );
     if (error) throw error;
     return { success: true };
+  } catch (error) {
+    throw toAppError(error);
+  }
+};
+
+export const getNotificationPreferences = async () => {
+  try {
+    const { data, error } = await apiClient.get<INotificationPreferences>(
+      '/notifications/preferences',
+    );
+    if (error) throw error;
+    return data;
   } catch (error) {
     throw toAppError(error);
   }

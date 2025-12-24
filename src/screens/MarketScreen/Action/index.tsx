@@ -267,6 +267,9 @@ const ActionPanel = () => {
 
   return (
     <View style={[styles.container]}>
+      {/* Yeni izole edilmiş header */}
+      <ActionPanelHeader symbol={selectedCoin} />
+      <Spacer height={verticalScale(8)} />
       <ActionBar
         shortPress={handleShort}
         longPress={handleLong}
@@ -274,11 +277,6 @@ const ActionPanel = () => {
         onActionPress={handleHarvestConfirm}
         actionDisabled={harvestMutation.isPending || isCostLoading}
       />
-      <Spacer height={verticalScale(8)} />
-
-      {/* Yeni izole edilmiş header */}
-      <ActionPanelHeader symbol={selectedCoin} />
-
       <Spacer height={verticalScale(8)} />
       <SliderControl
         min={1}

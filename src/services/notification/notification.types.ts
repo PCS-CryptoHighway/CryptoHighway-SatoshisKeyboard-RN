@@ -66,3 +66,10 @@ export interface PreferencesUpdatePayload {
   timezone: string;
   allowedTopics: NotificationTopic[];
 }
+
+export interface INotificationPreferences {
+  pushEnabled: boolean;
+  locale: string;
+  timezone: string;
+  allowedTopics: NotificationTopic[];
+}

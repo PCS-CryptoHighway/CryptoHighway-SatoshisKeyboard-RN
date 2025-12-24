@@ -422,6 +422,21 @@
       "languageSheetTitle": "Select language",
       "languageSheetMessage": "Choose the app language."
     },
+    "notifications": {
+      "title": "Notification Settings",
+      "pushEnabled": "Push Notifications",
+      "pushDescription": "Enable or disable push notifications",
+      "topicsTitle": "Notification Topics",
+      "topicsDescription": "Select which types of notifications you want to receive",
+      "save": "Save",
+      "topics": {
+        "SYSTEM": "System",
+        "MARKETPLACE": "Marketplace",
+        "TRADE": "Trade",
+        "MARKETING": "Marketing",
+        "SOCIAL": "Social"
+      }
+    },
     "account": {
       "title": "Account & Security",
       "changeEmail": "Change Email",
