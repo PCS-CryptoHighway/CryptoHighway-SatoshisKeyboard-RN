@@ -11,7 +11,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { Input } from '../../components/Auth/Input';
 import Email from '../../assets/icons/email.svg';
 import * as yup from 'yup';
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
@@ -22,8 +22,7 @@ import styles from './styles';
 import BackHeader from '../../components/BackHeader';
 import ForgotPasswordBottomSheet from './ForgotPasswordBottomSheet';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { getChannel, isEmailFormatValid } from '../../utils/validation';
-import PhoneInput from '../../components/Auth/PhoneInput';
+import { isEmailFormatValid } from '../../utils/validation';
 import { sendVerificationCode } from '../../services/auth/auth.service';
 
 type ForgotPasswordProps = NativeStackScreenProps<
@@ -34,42 +33,23 @@ type ForgotPasswordProps = NativeStackScreenProps<
 const schema = yup.object({
   identifier: yup
     .string()
-    .defined()
+    .required('validation.required_email')
     .trim()
-    .test('identifier-required-or-valid', function (value) {
+    .test('email-format', function (value) {
       const v = (value ?? '').trim();
-      const channel = getChannel(v);
-
-      // Boşsa, kanala göre required mesajı
       if (v.length === 0) {
         return this.createError({
           path: this.path,
-          message:
-            channel === 'phone'
-              ? 'validation.required_phone'
-              : 'validation.required_email',
+          message: 'validation.required_email',
         });
       }
-
-      // Heuristiğe göre phone ise geçer
-      if (channel === 'phone') return true;
-
-      // Email ise geçerli format bekle
-      if (channel === 'email') {
-        if (!isEmailFormatValid(v)) {
-          return this.createError({
-            path: this.path,
-            message: 'validation.email',
-          });
-        }
-        return true;
+      if (!isEmailFormatValid(v)) {
+        return this.createError({
+          path: this.path,
+          message: 'validation.email',
+        });
       }
-
-      // Ne email ne phone: genel invalid
-      return this.createError({
-        path: this.path,
-        message: 'validation.invalid_identifier',
-      });
+      return true;
     }),
 });
 
@@ -94,9 +74,6 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
     resolver: yupResolver(schema),
     reValidateMode: 'onSubmit',
   });
-
-  const identifierVal = watch('identifier') ?? '';
-  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const [submittedIdentifier, setSubmittedIdentifier] = useState('');
@@ -157,18 +134,14 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
                   onChange(t);
                   clearErrors(['identifier']);
                 }}
-                leftIcon={
-                  channel === 'email'
-                    ? () => (
-                        <Email
-                          color={theme.colors.text.muted}
-                          width={moderateScale(20)}
-                          height={moderateScale(20)}
-                        />
-                      )
-                    : focused => <PhoneInput focused={focused} />
-                }
-                placeHolder={t('label')}
+                leftIcon={() => (
+                  <Email
+                    color={theme.colors.text.muted}
+                    width={moderateScale(20)}
+                    height={moderateScale(20)}
+                  />
+                )}
+                placeHolder={t('email')}
                 error={
                   errors.identifier?.message
                     ? t(errors.identifier?.message)

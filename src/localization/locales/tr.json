@@ -21,7 +21,7 @@
   },
   "signup": {
     "signup": "Yeni hesap oluştur",
-    "identifier": "E-posta veya telefon",
+    "email": "E-posta",
     "name": "İsim",
     "footer": {
       "prefix": "Zaten bir hesabınız var mı? ",
@@ -29,10 +29,7 @@
     },
     "validation": {
       "email": "E-posta geçersiz",
-      "phone": "Telefon geçersiz",
-      "required_phone": "Telefon gerekli",
       "required_email": "E-posta gerekli",
-      "required_identifier": "E-posta veya telefon gerekli",
       "name": "İsim gerekli"
     },
     "button": "Hesabını oluştur",
@@ -45,7 +42,7 @@
   },
   "signin": {
     "signin": "Giriş Yap",
-    "identifier": "E-posta veya telefon",
+    "email": "E-posta",
     "rememberMe": "Beni Hatırla",
     "forgotPassword": "Şifremi unuttum",
     "password": "Şifre",
@@ -55,10 +52,8 @@
     },
     "validation": {
       "email": "E-posta geçersiz",
-      "phone": "Telefon geçersiz",
       "required_email": "E-posta gerekli",
-      "required_password": "Şifre gerekli",
-      "required_identifier": "E-posta veya telefon gerekli"
+      "required_password": "Şifre gerekli"
     },
     "errors": {
       "auth": {
@@ -81,7 +76,7 @@
   "forgotPassword": {
     "title": "Şifremi Unuttum",
     "subtitle": "Endişelenmeyin! Olabilir. Lütfen hesabınızla ilişkili e-posta adresini girin.",
-    "label": "E-posta veya telefon",
+    "label": "E-posta",
     "button": "Kod Gönder",
     "footer": {
       "prefix": "Şifrenizi hatırladınız mı? ",
@@ -89,8 +84,7 @@
     },
     "validation": {
       "email": "E-posta geçersiz",
-      "required_email": "E-posta gerekli",
-      "phone": "Telefon geçersiz"
+      "required_email": "E-posta gerekli"
     },
     "sheet": {
       "title": "E-postanızı kontrol edin",

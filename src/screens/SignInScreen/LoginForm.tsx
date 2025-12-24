@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import * as yup from 'yup';
@@ -28,49 +28,29 @@ import { FormError } from '../../components/Auth/FormError';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
-import { getChannel, isEmailFormatValid } from '../../utils/validation';
-import PhoneInput from '../../components/Auth/PhoneInput';
+import { isEmailFormatValid } from '../../utils/validation';
 import { decideNextStep } from '../../utils/handlers';
 
 const schema = yup.object().shape({
   identifier: yup
     .string()
-    .defined()
+    .required('validation.required_email')
     .trim()
-    .test('identifier-required-or-valid', function (value) {
+    .test('email-format', function (value) {
       const v = (value ?? '').trim();
-      const channel = getChannel(v);
-
-      // Boşsa, kanala göre required mesajı
       if (v.length === 0) {
         return this.createError({
           path: this.path,
-          message:
-            channel === 'phone'
-              ? 'validation.required_phone'
-              : 'validation.required_email',
+          message: 'validation.required_email',
         });
       }
-
-      // Heuristiğe göre phone ise geçer
-      if (channel === 'phone') return true;
-
-      // Email ise geçerli format bekle
-      if (channel === 'email') {
-        if (!isEmailFormatValid(v)) {
-          return this.createError({
-            path: this.path,
-            message: 'validation.email',
-          });
-        }
-        return true;
+      if (!isEmailFormatValid(v)) {
+        return this.createError({
+          path: this.path,
+          message: 'validation.email',
+        });
       }
-
-      // Ne email ne phone: genel invalid
-      return this.createError({
-        path: this.path,
-        message: 'validation.invalid_identifier',
-      });
+      return true;
     }),
   password: yup.string().required('validation.required_password'),
 });
@@ -102,16 +82,10 @@ export const LoginForm = () => {
     resolver: yupResolver(schema),
   });
 
-  const identifierVal = watch('identifier') ?? '';
-  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
-
   const onSubmit = async (data: FormData) => {
     setLoading(true);
     clearErrors('root');
     try {
-      if (getChannel(data.identifier) !== 'email') {
-        throw new Error('Unsupported channel');
-      }
       const { user, error } = await signInWithPassword(
         data.identifier,
         data.password,
@@ -175,18 +149,14 @@ export const LoginForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            leftIcon={
-              channel === 'email'
-                ? () => (
-                    <Email
-                      color={theme.colors.text.muted}
-                      width={moderateScale(20)}
-                      height={moderateScale(20)}
-                    />
-                  )
-                : focused => <PhoneInput focused={focused} />
-            }
-            placeHolder={t('identifier')}
+            leftIcon={() => (
+              <Email
+                color={theme.colors.text.muted}
+                width={moderateScale(20)}
+                height={moderateScale(20)}
+              />
+            )}
+            placeHolder={t('email')}
             error={
               errors.identifier?.message
                 ? t(errors.identifier?.message)

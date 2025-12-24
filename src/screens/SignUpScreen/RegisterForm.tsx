@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import * as yup from 'yup';
@@ -12,8 +12,7 @@ import Person from '../../assets/icons/person.svg';
 import { FormError } from '../../components/Auth/FormError';
 import Button from '../../components/Button';
 import Spacer from '../../components/Spacer';
-import { getChannel, isEmailFormatValid } from '../../utils/validation';
-import PhoneInput from '../../components/Auth/PhoneInput';
+import { isEmailFormatValid } from '../../utils/validation';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { AuthParamList } from '../../navigations/types';
@@ -22,38 +21,23 @@ import { checkEmail } from '../../services/auth/auth.service';
 const schema = yup.object().shape({
   identifier: yup
     .string()
-    .defined()
+    .required('validation.required_email')
     .trim()
-    .test('identifier-required-or-valid', function (value) {
+    .test('email-format', function (value) {
       const v = (value ?? '').trim();
-      const channel = getChannel(v);
-
       if (v.length === 0) {
         return this.createError({
           path: this.path,
-          message:
-            channel === 'phone'
-              ? 'validation.required_phone'
-              : 'validation.required_email',
+          message: 'validation.required_email',
         });
       }
-
-      if (channel === 'phone') return true;
-
-      if (channel === 'email') {
-        if (!isEmailFormatValid(v)) {
-          return this.createError({
-            path: this.path,
-            message: 'validation.email',
-          });
-        }
-        return true;
+      if (!isEmailFormatValid(v)) {
+        return this.createError({
+          path: this.path,
+          message: 'validation.email',
+        });
       }
-
-      return this.createError({
-        path: this.path,
-        message: 'validation.invalid_identifier',
-      });
+      return true;
     }),
   name: yup.string().required('validation.name'),
 });
@@ -74,14 +58,10 @@ export const RegisterForm = () => {
     handleSubmit,
     formState: { errors },
     setError,
-    watch,
     clearErrors,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
   });
-
-  const identifierVal = watch('identifier') ?? '';
-  const channel = useMemo(() => getChannel(identifierVal), [identifierVal]);
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
@@ -130,18 +110,14 @@ export const RegisterForm = () => {
               onChange(t);
               clearErrors('root');
             }}
-            placeHolder={t('identifier')}
-            leftIcon={
-              channel === 'email'
-                ? () => (
-                    <Email
-                      color={theme.colors.text.muted}
-                      width={moderateScale(20)}
-                      height={moderateScale(20)}
-                    />
-                  )
-                : focused => <PhoneInput focused={focused} />
-            }
+            leftIcon={() => (
+              <Email
+                color={theme.colors.text.muted}
+                width={moderateScale(20)}
+                height={moderateScale(20)}
+              />
+            )}
+            placeHolder={t('email')}
             error={
               errors.identifier?.message
                 ? t(errors.identifier?.message)
