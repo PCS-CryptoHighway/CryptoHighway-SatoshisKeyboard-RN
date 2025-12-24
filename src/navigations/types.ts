@@ -5,6 +5,7 @@ import { NavigatorScreenParams } from '@react-navigation/native';
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthParamList> | undefined;
   Main: NavigatorScreenParams<MainStackParamList>;
+  UpdateRequired: undefined;
 };
 
 export type MainStackParamList = {

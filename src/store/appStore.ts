@@ -6,6 +6,18 @@ type AppState = {
   setReady: (v: boolean) => void;
   splashFinished: boolean; // video bitti mi
   setSplashFinished: (v: boolean) => void;
+  requiresUpdate: boolean; // uygulama güncelleme gerektiriyor mu
+  setRequiresUpdate: (v: boolean) => void;
+  appInfo: {
+    minVersion: string;
+    currentVersion: string;
+  } | null;
+  setAppInfo: (
+    info: {
+      minVersion: string;
+      currentVersion: string;
+    } | null,
+  ) => void;
 };
 
 export const useAppStore = create<AppState>(set => ({
@@ -13,4 +25,8 @@ export const useAppStore = create<AppState>(set => ({
   setReady: v => set({ isReady: v }),
   splashFinished: false,
   setSplashFinished: v => set({ splashFinished: v }),
+  requiresUpdate: false,
+  setRequiresUpdate: v => set({ requiresUpdate: v }),
+  appInfo: null,
+  setAppInfo: info => set({ appInfo: info }),
 }));

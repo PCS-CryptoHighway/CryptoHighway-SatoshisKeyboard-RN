@@ -461,6 +461,11 @@
       "notAvailable": "N/A"
     }
   },
+  "lockScreen": {
+    "updateRequired": "Update Required",
+    "updateSubtitle": "Your app version ({{currentVersion}}) is outdated. Please update to version {{minVersion}} or higher to continue.\n\nCurrent version: {{currentVersion}}\nMinimum required: {{minVersion}}",
+    "updateButton": "Update Now"
+  },
   "logoutSheet": {
     "logout": "Logout",
     "deleteAccount": "Delete Account"

@@ -460,6 +460,11 @@
       "notAvailable": "Bilinmiyor"
     }
   },
+  "lockScreen": {
+    "updateRequired": "Güncelleme Gerekli",
+    "updateSubtitle": "Uygulama sürümünüz ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelleyin.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
+    "updateButton": "Şimdi Güncelle"
+  },
   "logoutSheet": {
     "logout": "Çıkış Yap",
     "deleteAccount": "Hesabı Sil"
