@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MainStackParamList } from './types';
 
-import SilkroadNavigator from './SilkroadNavigator';
+import TerminalNavigator from './TerminalNavigator';
 import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
@@ -14,12 +14,12 @@ export default function MainNavigator() {
   const logger = useMemo(() => createUILogger('Nav:Main'), []);
 
   useEffect(() => {
-    logger.info('MainNavigator mounted', { initialRoute: 'SilkroadTab' });
+    logger.info('MainNavigator mounted', { initialRoute: 'TerminalTab' });
   }, [logger]);
 
   return (
     <MainStack.Navigator
-      initialRouteName="SilkroadTab"
+      initialRouteName="TerminalTab"
       screenOptions={{
         headerShown: false,
         animationTypeForReplace: 'push',
@@ -30,8 +30,8 @@ export default function MainNavigator() {
       })}
     >
       <MainStack.Screen
-        name="SilkroadTab"
-        component={SilkroadNavigator}
+        name="TerminalTab"
+        component={TerminalNavigator}
         options={{ animation: 'ios_from_left' }}
       />
       <MainStack.Screen

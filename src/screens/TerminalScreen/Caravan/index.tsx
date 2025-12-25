@@ -25,7 +25,7 @@ import {
   useCaravanItems,
   useTopUps,
   usePurchase,
-} from '../../../hook/silkroad/silkroad.hook';
+} from '../../../hook/terminal/terminal.hook';
 import { getCurrencySymbol } from '../../../utils/price';
 
 import { useIAPController } from '../../../hook/iap/useIAPController';

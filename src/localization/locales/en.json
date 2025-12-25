@@ -208,7 +208,7 @@
     },
     "button": "Continue"
   },
-  "silkroad": {
+  "terminal": {
     "sheet": {
       "bid": "BID/ASK",
       "buy": "BUY",
@@ -341,7 +341,7 @@
       "empty": "No items yet.",
       "seeAll": "See all",
       "empty_state": "Your inventory is empty.",
-      "empty_description": "Buy first item from silkroad to expand your collection and gain advantages."
+      "empty_description": "Buy first item from terminal to expand your collection and gain advantages."
     },
     "friends": {
       "title": "Friends",

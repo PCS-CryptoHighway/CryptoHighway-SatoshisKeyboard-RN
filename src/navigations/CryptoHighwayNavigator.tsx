@@ -1,7 +1,7 @@
 import { CryptoHighwayTabParamList } from './types';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import GameScreen from '../screens/PVPArenaScreen';
-import SilkroadScreen from '../screens/SilkroadScreen';
+import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { verticalScale } from '../utils/metrics';
@@ -48,7 +48,7 @@ const CryptoHighwayNavigator = () => {
       />
       <Tab.Screen
         name="CryptoHighway"
-        component={SilkroadScreen}
+        component={TerminalScreen}
         options={{
           tabBarIcon: p => <TabBarIcon icon="cryptohighway" {...p} />,
           tabBarLabel: () => null,

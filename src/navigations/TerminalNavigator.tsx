@@ -1,6 +1,6 @@
-import { SilkroadTabParamList } from './types';
+import { TerminalTabParamList } from './types';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import SilkroadScreen from '../screens/SilkroadScreen';
+import TerminalScreen from '../screens/TerminalScreen';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { verticalScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,23 +8,16 @@ import TabBarIcon from './components/TabBarIcon';
 import TabBarLabel from './components/TabBarLabel';
 import TabBarHeader from './components/TabBarHeader';
 import CenterTabButton from './components/CenterTabButton';
-import GameTabButton from './components/GameTabButton'; // No longer strictly needed might reuse or remove
-import MarketScreen from '../screens/MarketScreen'; // Direct import
-import {
-  getFocusedRouteNameFromRoute,
-  RouteProp,
-} from '@react-navigation/native';
+import MarketScreen from '../screens/MarketScreen';
 import { Platform, View } from 'react-native';
 import SignalScreen from '../screens/SignalScreen';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 import ProfileNavigator from './ProfileNavigator';
-import { useGameStore } from '../store/gameStore';
-import { triggerFullRefresh } from '../store/refreshStore';
 import LFA from '../components/LFA/LFA';
 import { useLFAStore } from '../store/LFA/LFAStore';
 import { useState } from 'react';
 
-const Tab = createBottomTabNavigator<SilkroadTabParamList>();
+const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
 const getActiveRouteName = (state: any): string => {
   const route = state.routes[state.index];
@@ -34,12 +27,12 @@ const getActiveRouteName = (state: any): string => {
   return route.name;
 };
 
-const SilkroadNavigator = () => {
+const TerminalNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const visibility = useLFAStore(state => state.visibility);
 
-  const [currentRoute, setCurrentRoute] = useState('Silkroad');
+  const [currentRoute, setCurrentRoute] = useState('Terminal');
 
   const shouldShowLFA = () => {
     if (currentRoute === 'LFA') return true;
@@ -48,11 +41,11 @@ const SilkroadNavigator = () => {
     return true;
   };
 
-  console.debug('SilkroadNavigator Render');
+  console.debug('TerminalNavigator Render');
   return (
     <View style={{ flex: 1 }}>
       <Tab.Navigator
-        initialRouteName="Silkroad"
+        initialRouteName="Terminal"
         backBehavior="history"
         screenListeners={{
           state: e => {
@@ -91,13 +84,13 @@ const SilkroadNavigator = () => {
           }}
         />
         <Tab.Screen
-          name="Silkroad"
-          component={SilkroadScreen}
+          name="Terminal"
+          component={TerminalScreen}
           options={{
-            tabBarIcon: p => <TabBarIcon icon="silkroad" {...p} />,
+            tabBarIcon: p => <TabBarIcon icon="terminal" {...p} />,
             tabBarLabel: () => null,
             tabBarButton: btnProps => (
-              <CenterTabButton {...btnProps} routeName="Silkroad" />
+              <CenterTabButton {...btnProps} routeName="Terminal" />
             ),
           }}
         />
@@ -140,4 +133,4 @@ const SilkroadNavigator = () => {
   );
 };
 
-export default SilkroadNavigator;
+export default TerminalNavigator;
