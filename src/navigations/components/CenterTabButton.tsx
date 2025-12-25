@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   View,
   ViewStyle,
+  Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -24,20 +25,29 @@ import TabBarIcon from './TabBarIcon';
 import { TYPOGRAPHY } from '../../theme/typography';
 import Silkroad from '../../assets/icons/silkroad.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
-import { triggerFullRefresh } from '../../store/refreshStore';
 import LockIcon from '../../assets/icons/password.svg';
+import GearIcon from '../../assets/icons/GearSix.svg'; 
+import { triggerFullRefresh } from '../../store/refreshStore';
+
+// Icons
+import GameIcon from '../../assets/icons/game.svg';
+import MarketIcon from '../../assets/icons/market.svg';
+import LFAIcon from '../../assets/icons/lfa.svg';
+import SwordIcon from '../../assets/icons/DiamondsFour.svg';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
-  routeName: 'Silkroad' | 'CryptoHighway';
+  routeName: 'Silkroad' | 'CryptoHighway' | 'Market';
   tabBarHeight?: number;
 };
+
+type MenuState = 'LOCKED' | 'CONSTRUCTION' | 'ACTIVE';
 
 const CenterTabButton: React.FC<Props> = ({
   routeName,
   onPress,
   tabBarHeight = 60,
   children,
-  style, // 🔹 style’ı al
+  style,
   ...rest
 }) => {
   const { theme } = useTheme();
@@ -56,54 +66,78 @@ const CenterTabButton: React.FC<Props> = ({
     () => [
       {
         name: 'Silkroad',
-        icon: (
-          <CryptoHighway
-            height={verticalScale(18)}
-            width={horizontalScale(16)}
-            color={theme.colors.onBackground}
-          />
-        ),
+        state: 'ACTIVE' as MenuState,
+        icon: <Silkroad height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          if (routeName !== 'Silkroad') parent?.replace?.('SilkroadTab');
+          parent?.navigate('Silkroad'); 
         },
       },
       {
         name: 'CryptoHighway',
-        icon: (
-          <CryptoHighway
-            height={verticalScale(18)}
-            width={horizontalScale(16)}
-            color={theme.colors.onBackground}
-          />
-        ),
+        state: 'LOCKED' as MenuState,
+        icon: <CryptoHighway height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate?.('LockScreen');
+          parent?.navigate('LockScreen', { title: 'CryptoHighway', subtitle: 'Coming soon.' });
+        },
+      },
+      {
+        name: 'MergeFall',
+        state: 'LOCKED' as MenuState,
+        icon: <GameIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
+        onPress: () => {
+          setOpen(false);
+          parent?.navigate('LockScreen', { title: 'MergeFall', subtitle: 'Coming soon.' });
+        },
+      },
+      {
+        name: 'MineRift',
+        state: 'LOCKED' as MenuState,
+        icon: <MarketIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
+        onPress: () => {
+          setOpen(false);
+          parent?.navigate('LockScreen', { title: 'MineRift', subtitle: 'Coming soon.' });
+        },
+      },
+      {
+        name: 'FightArena',
+        state: 'LOCKED' as MenuState,
+        icon: <SwordIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
+        onPress: () => {
+          setOpen(false);
+          parent?.navigate('LockScreen', { title: 'FightArena', subtitle: 'Coming soon.' });
+        },
+      },
+      {
+        name: 'LFA',
+        state: 'CONSTRUCTION' as MenuState,
+        icon: <LFAIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
+        onPress: () => {
+          setOpen(false);
+           parent?.navigate('LockScreen', { title: 'LFA', subtitle: 'Under Construction.' });
         },
       },
     ],
-    [parent, routeName],
+    [parent, theme.colors.onBackground],
   );
 
   const BUTTON_SIZE = verticalScale(56);
+  
+  const BUBBLE_HEIGHT = verticalScale(312); 
+  const BUBBLE_WIDTH = horizontalScale(253);
 
   return (
     <>
       <PlatformPressable
         {...rest}
         onPress={(e: any) => {
-          // Eğer zaten bu tab aktifse (selected), sayfayı refresh et
-          if (isSelected) {
-            triggerFullRefresh(routeName);
-          }
-          onPress?.(e);
+          if (isSelected) triggerFullRefresh(routeName);
+          onPress?.(e); 
         }}
-        // onLongPress={(e: any) => {
-        //   e?.preventDefault?.();
-        //   setOpen(prev => !prev);
-        // }}
-        // delayLongPress={300} // (opsiyonel) 300ms sonrası uzun basış
+        onLongPress={(e: any) => {
+          setOpen(true);
+        }}
         style={[style as ViewStyle, styles.centerItem]}
         hitSlop={8}
       >
@@ -120,45 +154,69 @@ const CenterTabButton: React.FC<Props> = ({
         animationType="fade"
         onRequestClose={() => setOpen(false)}
       >
-        {/* 1) KARARTMA: tüm ekran + tab bar dahil */}
+        {/* BACKDROP */}
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)} />
 
-        {/* 2) İÇERİK (arka planın ÜSTÜNDE): cancel FAB + menü */}
+        {/* CONTAINER */}
         <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
-          {/* CANCEL FAB: tam ortada, tab bar yüksekliğine göre konumlanır */}
-          <Pressable
-            onPress={() => setOpen(false)}
-            hitSlop={10}
-            style={[
-              styles.cancelFab,
-              {
-                bottom:
-                  verticalScale(32) +
-                  (insets.bottom === 0 ? verticalScale(12) : 0),
-              },
-            ]}
+          
+          {/* FAKE TAB BAR CONTAINER */}
+          <View
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              // TabBar yüksekliğini simüle ediyoruz (70 + safe area)
+              height: verticalScale(70) + (insets.bottom === 0 ? verticalScale(15) : insets.bottom),
+              backgroundColor: 'transparent',
+              alignItems: 'center',
+              justifyContent: 'center', // İçindeki butonu dikey ortalar
+              paddingBottom: Platform.select({
+                 android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
+                 ios: insets.bottom,
+              }),
+            }}
+            pointerEvents="box-none"
           >
-            <TabBarIcon
-              focused
-              size={24}
-              color={theme.colors.onBackground}
-              icon="cancel"
-            />
-          </Pressable>
+            {/* CANCEL BUTTON */}
+            <Pressable
+              onPress={() => setOpen(false)}
+              hitSlop={10}
+              style={{
+                backgroundColor: COLORS.white,
+                height: verticalScale(56),
+                width: verticalScale(56),
+                borderRadius: verticalScale(56 / 2),
+                justifyContent: 'center',
+                alignItems: 'center',
+                // Floating offset (Yukarı itme)
+                marginTop: -verticalScale(26 + 15), 
+                
+                elevation: 4,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.25,
+                shadowRadius: 3.84,
+              }}
+            >
+              <TabBarIcon focused size={24} color={theme.colors.onBackground} icon="cancel" />
+            </Pressable>
+          </View>
 
-          {/* MENÜ BALONU: tab barın üstünde, ortalanmış */}
+          {/* MENU BUBBLE */}
           <View
             style={[
               styles.menuAnchor,
               {
-                alignSelf: 'center',
-                bottom: verticalScale(tabBarHeight) + moderateScale(16),
-              },
+                 alignSelf: 'center',
+                 bottom: verticalScale(tabBarHeight) + moderateScale(16),
+              }
             ]}
           >
             <BubbleCard
-              width={horizontalScale(253)}
-              height={verticalScale(107)}
+              width={BUBBLE_WIDTH}
+              height={BUBBLE_HEIGHT}
               fill={COLORS.surfaceDark3}
             >
               <View style={styles.listWrap}>
@@ -167,7 +225,7 @@ const CenterTabButton: React.FC<Props> = ({
                     <CenterTabItem
                       key={index}
                       {...item}
-                      selected={item.name === routeName}
+                      currentDetails={routeName === item.name} 
                     />
                   );
                 })}
@@ -186,38 +244,41 @@ type CenterTabItemProps = {
   icon: React.ReactNode;
   name: string;
   onPress: () => void;
-  selected: boolean;
+  state: MenuState;
+  currentDetails: boolean;
 };
 
 const CenterTabItem: React.FC<CenterTabItemProps> = ({
   icon,
   name,
   onPress,
-  selected,
+  state,
+  currentDetails,
 }) => {
   const { theme } = useTheme();
+
   return (
     <TouchableOpacity
       style={[
         styles.centerTabItemContainer,
-        { backgroundColor: selected ? COLORS.surfaceDark4 : 'transparent' },
+        { backgroundColor: currentDetails ? COLORS.surfaceDark4 : 'transparent' },
       ]}
       onPress={onPress}
+      activeOpacity={0.7}
     >
-      {icon}
+      <View style={styles.iconWrapper}>{icon}</View>
       <Text style={[styles.name, { color: theme.colors.onBackground }]}>
         {name}
       </Text>
 
-      {name === 'CryptoHighway' && (
-        <View style={styles.lockIconContainer}>
-          <LockIcon
-            height={verticalScale(18)}
-            width={horizontalScale(12)}
-            fill={theme.colors.onBackground}
-          />
-        </View>
-      )}
+      <View style={styles.statusContainer}>
+        {state === 'LOCKED' && (
+          <LockIcon height={verticalScale(16)} width={horizontalScale(12)} fill={theme.colors.onBackground} style={{ opacity: 0.6 }} />
+        )}
+        {state === 'CONSTRUCTION' && (
+          <GearIcon height={verticalScale(16)} width={horizontalScale(16)} fill={theme.colors.onBackground} />
+        )}
+      </View>
     </TouchableOpacity>
   );
 };
@@ -228,41 +289,49 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  // 🔸 Tüm ekranı karart (tab bar dahil)
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.35)',
+    backgroundColor: 'rgba(0,0,0,0.5)', 
   },
-  // 🔸 Cancel FAB tam ekran üstünde, ortalanmış
   cancelFab: {
     position: 'absolute',
     left: 0,
     right: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    width: undefined, // genişliği container’dan alıyor (ortalamak için)
     height: moderateScale(44),
+    zIndex: 999,
   },
   menuAnchor: {
     position: 'absolute',
   },
-  listWrap: {
+  listWrap: { 
+    width: '100%',
     paddingHorizontal: moderateScale(12),
-    paddingVertical: moderateScale(10),
+    paddingTop: moderateScale(12),
+    paddingBottom: verticalScale(42), 
+    
+    gap: verticalScale(4),
   },
   centerTabItemContainer: {
-    width: horizontalScale(226),
-    borderRadius: moderateScale(6),
-    paddingVertical: verticalScale(8),
-    paddingHorizontal: horizontalScale(10),
     flexDirection: 'row',
-    gap: horizontalScale(10),
+    alignItems: 'center',
+    paddingVertical: verticalScale(10),
+    paddingHorizontal: horizontalScale(10),
+    borderRadius: moderateScale(8),
   },
-  lockIconContainer: {
+  iconWrapper: {
+    marginRight: horizontalScale(12),
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: horizontalScale(20),
+  },
+  statusContainer: {
     marginLeft: 'auto',
   },
   name: {
     ...TYPOGRAPHY.caption,
     fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(14),
   },
 });

@@ -20,7 +20,7 @@ export type MainStackParamList = {
 };
 
 export type SilkroadTabParamList = {
-  Game: NavigatorScreenParams<GameStackParamList>;
+  Market: undefined;
   Silkroad: undefined;
   Signal: undefined;
   Leaderboard: undefined;

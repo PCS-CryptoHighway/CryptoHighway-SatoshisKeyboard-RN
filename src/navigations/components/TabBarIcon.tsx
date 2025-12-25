@@ -35,6 +35,7 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({ color, icon, size }) => {
             borderRadius: verticalScale(56 / 2),
             justifyContent: 'center',
             alignItems: 'center',
+            // Removed negative marginTop to allow parent (Pressable) to handle positioning
           }}
         >
           <X width={verticalScale(12)} height={verticalScale(12)} />
