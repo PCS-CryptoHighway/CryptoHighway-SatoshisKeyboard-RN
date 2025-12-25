@@ -23,7 +23,7 @@ import { COLORS } from '../../theme/colors';
 import BubbleCard from '../../components/BubbleCard';
 import TabBarIcon from './TabBarIcon';
 import { TYPOGRAPHY } from '../../theme/typography';
-import Silkroad from '../../assets/icons/silkroad.svg';
+import Terminal from '../../assets/icons/terminal.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
 import LockIcon from '../../assets/icons/password.svg';
 import GearIcon from '../../assets/icons/GearSix.svg'; 
@@ -36,7 +36,7 @@ import LFAIcon from '../../assets/icons/lfa.svg';
 import SwordIcon from '../../assets/icons/DiamondsFour.svg';
 
 type Props = React.ComponentProps<typeof PlatformPressable> & {
-  routeName: 'Silkroad' | 'CryptoHighway' | 'Market';
+  routeName: 'Terminal' | 'CryptoHighway' | 'Market';
   tabBarHeight?: number;
 };
 
@@ -65,12 +65,12 @@ const CenterTabButton: React.FC<Props> = ({
   const items = useMemo(
     () => [
       {
-        name: 'Silkroad',
+        name: 'Terminal',
         state: 'ACTIVE' as MenuState,
-        icon: <Silkroad height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
+        icon: <Terminal height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate('Silkroad'); 
+          nav.navigate('Terminal'); 
         },
       },
       {
@@ -79,7 +79,10 @@ const CenterTabButton: React.FC<Props> = ({
         icon: <CryptoHighway height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate('LockScreen', { title: 'CryptoHighway', subtitle: 'Coming soon.' });
+          parent?.navigate('LockScreen', { 
+            title: 'CryptoHighway', 
+            subtitle: "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future." 
+          });
         },
       },
       {
@@ -88,7 +91,10 @@ const CenterTabButton: React.FC<Props> = ({
         icon: <GameIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate('LockScreen', { title: 'MergeFall', subtitle: 'Coming soon.' });
+          parent?.navigate('LockScreen', { 
+            title: 'MergeFall', 
+            subtitle: "The merge is coming! Prepare for a strategic falling puzzle game that will test your reflexes and planning. We're polishing the blocks for the ultimate drop!" 
+          });
         },
       },
       {
@@ -97,7 +103,10 @@ const CenterTabButton: React.FC<Props> = ({
         icon: <MarketIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate('LockScreen', { title: 'MineRift', subtitle: 'Coming soon.' });
+          parent?.navigate('LockScreen', { 
+            title: 'MineRift', 
+            subtitle: "Digging deep into the rift! Our miners are hard at work uncovering gems and resources. A deep mining adventure awaits you soon." 
+          });
         },
       },
       {
@@ -106,7 +115,10 @@ const CenterTabButton: React.FC<Props> = ({
         icon: <SwordIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-          parent?.navigate('LockScreen', { title: 'FightArena', subtitle: 'Coming soon.' });
+          parent?.navigate('LockScreen', { 
+            title: 'FightArena', 
+            subtitle: "The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction." 
+          });
         },
       },
       {
@@ -115,7 +127,10 @@ const CenterTabButton: React.FC<Props> = ({
         icon: <LFAIcon height={verticalScale(18)} width={horizontalScale(16)} color={theme.colors.onBackground} />,
         onPress: () => {
           setOpen(false);
-           parent?.navigate('LockScreen', { title: 'LFA', subtitle: 'Under Construction.' });
+           parent?.navigate('LockScreen', { 
+             title: 'LFA', 
+             subtitle: "LFA is currently in the workshop! We're crafting something special here. Check back later to see what we've built for you." 
+           });
         },
       },
     ],

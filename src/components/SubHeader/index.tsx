@@ -18,7 +18,7 @@ import { useWallet } from '../../hook/profile/profile.hook';
 import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
-import { SilkroadTabParamList } from '../../navigations/types';
+import { TerminalTabParamList } from '../../navigations/types';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 
@@ -29,7 +29,7 @@ type SubHeaderProps = {
 
 const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   const { theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
+  const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
 
   // --- HOOKS ---
   const onlineCount = usePresence();

@@ -9,19 +9,16 @@ export type RootStackParamList = {
 };
 
 export type MainStackParamList = {
-  SilkroadTab: NavigatorScreenParams<SilkroadTabParamList>;
+  TerminalTab: NavigatorScreenParams<TerminalTabParamList>;
   CryptoHighwayTab: NavigatorScreenParams<CryptoHighwayTabParamList>;
   LockScreen: { title?: string; subtitle?: string };
-  // LinkSolanaWallet:
-  //   | { redirectTo?: 'CryptoHighwayTab' | 'SilkroadTab' }
-  //   | undefined;
   MineRift: undefined;
   MergeFall: undefined;
 };
 
-export type SilkroadTabParamList = {
+export type TerminalTabParamList = {
   Market: undefined;
-  Silkroad: undefined;
+  Terminal: undefined;
   Signal: undefined;
   Leaderboard: undefined;
   Profile: NavigatorScreenParams<ProfileStackParamList>;

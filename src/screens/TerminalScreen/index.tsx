@@ -16,26 +16,26 @@ import { triggerFullRefresh, useScreenRefresh } from '../../store/refreshStore';
 import { usePushNotification } from '../../hook/usePushNotification';
 import { useAuthStore } from '../../store/authStore';
 
-const SilkroadScreen = () => {
+const TerminalScreen = () => {
   const { theme } = useTheme();
   const { item } = usePopupStore();
   const [isMerchantSearchActive, setIsMerchantSearchActive] = useState(false);
-  const logger = useMemo(() => createUILogger('Screen:Silkroad'), []);
+  const logger = useMemo(() => createUILogger('Screen:Terminal'), []);
   const userId = useAuthStore(state => state.user?.uid);
   const [refreshing, setRefreshing] = useState(false);
 
   // Sayfa yenileme için hook - veri refresh
-  useScreenRefresh('Silkroad');
+  useScreenRefresh('Terminal');
   usePushNotification(userId);
 
   useEffect(() => {
-    logger.info('Silkroad screen mounted');
+    logger.info('Terminal screen mounted');
   }, [logger]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      triggerFullRefresh('Silkroad');
+      triggerFullRefresh('Terminal');
     } finally {
       setRefreshing(false);
     }
@@ -100,4 +100,4 @@ const SilkroadScreen = () => {
   );
 };
 
-export default SilkroadScreen;
+export default TerminalScreen;

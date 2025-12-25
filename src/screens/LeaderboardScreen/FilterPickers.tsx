@@ -4,7 +4,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
 import DiamondsFour from '../../assets/icons/DiamondsFour.svg';
 import Down from '../../assets/icons/down.svg';
-import Silkroad from '../../assets/icons/silkroad.svg';
+import Terminal from '../../assets/icons/terminal.svg';
 import { moderateScale } from '../../utils/metrics';
 import styles from './styles';
 import { useTranslation } from 'react-i18next';
@@ -205,7 +205,7 @@ const FilterPickers = ({
           { borderBottomColor: theme.colors.primary },
         ]}
       >
-        <Silkroad
+        <Terminal
           fill={theme.colors.text.muted}
           width={moderateScale(16)}
           height={moderateScale(16)}

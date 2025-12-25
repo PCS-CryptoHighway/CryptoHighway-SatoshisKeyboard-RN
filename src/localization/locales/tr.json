@@ -201,7 +201,7 @@
     },
     "button": "Devam Et"
   },
-  "silkroad": {
+  "terminal": {
     "sheet": {
       "bid": "Teklif/Satış",
       "buy": "Satın Al",
@@ -334,7 +334,7 @@
       "empty": "Henüz öge yok.",
       "seeAll": "Tümünü gör",
       "empty_state": "Envanteriniz boş.",
-      "empty_description": "Koleksiyonunuzu genişletmek ve avantajlar elde etmek için Silkroad'dan ilk ögenizi satın alın."
+      "empty_description": "Koleksiyonunuzu genişletmek ve avantajlar elde etmek için Terminal'den ilk ögenizi satın alın."
     },
     "friends": {
       "title": "Arkadaşlar",

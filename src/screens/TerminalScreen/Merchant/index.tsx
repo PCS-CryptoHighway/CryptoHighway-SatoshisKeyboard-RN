@@ -17,7 +17,7 @@ import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../../theme/typography';
 import Filter from './Filter';
 import ItemList from './ItemList';
-import { useStoreItems } from '../../../hook/silkroad/silkroad.hook';
+import { useStoreItems } from '../../../hook/terminal/terminal.hook';
 import SearchIcon from '../../../assets/icons/search.svg';
 import SortIcon from '../../../assets/icons/up-down.svg';
 

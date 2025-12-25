@@ -20,7 +20,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useCurrentSignal, useSignalPositions } from '../../hook/signal.hook';
-import { SilkroadTabParamList } from '../../navigations/types';
+import { TerminalTabParamList } from '../../navigations/types';
 import { NavigationProp } from '@react-navigation/native';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
@@ -32,7 +32,7 @@ import { TradeCard } from '../../components/TradeCard';
 
 const SignalScreen = () => {
   const { theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
+  const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
   const visibility = useLFAStore(state => state.visibility);
   const flatListRef = useRef<FlatList<IPosition>>(null);
 
@@ -65,7 +65,7 @@ const SignalScreen = () => {
   }, [refetchSignal, refetchPositions]);
 
   const handleCardPress = useCallback(() => {
-    navigation.navigate('Game', { screen: 'Market' });
+    navigation.navigate('Market');
   }, [navigation]);
 
   const renderItem = useCallback(

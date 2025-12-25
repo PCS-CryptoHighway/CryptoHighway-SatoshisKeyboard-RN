@@ -19,7 +19,7 @@ import { IUserItem } from '../../services/inventory/inventory.types';
 import { ItemCard } from './ItemCard';
 import Button from '../../components/Button';
 import { SheetAPI } from '../../store/sheetStore';
-import { useAddStoreItem } from '../../hook/silkroad/silkroad.hook';
+import { useAddStoreItem } from '../../hook/terminal/terminal.hook';
 import { AppError } from '../../utils/error';
 
 type Props = {

@@ -12,7 +12,7 @@ import { SheetAPI } from '../../../store/sheetStore';
 import PopUpContent from '../Pop-up/PopUpContent';
 import { useAuthStore } from '../../../store/authStore';
 import { useTranslation } from 'react-i18next';
-import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
+import { useDeleteStoreItem } from '../../../hook/terminal/terminal.hook';
 import { getCurrencySymbol } from '../../../utils/price';
 import { formatNumberShort } from '../../../utils/price';
 
@@ -41,7 +41,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const currentUserId = useAuthStore(state => state.user?.uid);
-  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
+  const { t } = useTranslation(undefined, { keyPrefix: 'terminal.sheet' });
   const { mutateAsync: deleteItemAsync } = useDeleteStoreItem();
   const isOwner = currentUserId && currentUserId === sellerId;
 

@@ -20,7 +20,7 @@ import {
 } from '../../../hook/market/market.hook';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
-import { SilkroadTabParamList } from '../../../navigations/types';
+import { TerminalTabParamList } from '../../../navigations/types';
 import { AppError } from '../../../utils/error';
 import { ThemedCoinPrice } from '../../../components/ThemedCoinPrice';
 import { ActionPanelHeader } from './ActionHeader';
@@ -101,7 +101,7 @@ const ActionPanel = () => {
   } = useHarvestProfitsCost();
   const harvestMutation = useHarvestProfits();
   const { data: wallet } = useWallet();
-  const navigation = useNavigation<NavigationProp<SilkroadTabParamList>>();
+  const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
 
   const openInsufficientDialog = useCallback(
     (type: 'GOLD' | 'USD', amountNeeded?: number | string) => {
@@ -122,12 +122,12 @@ const ActionPanel = () => {
           } GOLD to execute this action. You have ${currentBalance} GOLD.`
         : `Insufficient USD balance to open this position. You have ${currentBalance} USD.`;
 
-      const primaryLabel = isGold ? 'Buy Gold' : 'Deposit USD';
+      const primaryLabel = "Top Up";
 
       // Gidilecek sayfa
       const handlePress = () => {
         if (isGold) {
-          navigation.navigate('Silkroad', { screen: 'Caravan' } as any);
+          navigation.navigate('Terminal', { screen: 'Caravan' } as any);
         } else {
           navigation.navigate('Profile', { screen: 'Wallet' } as any); // Wallet sayfasına yönlendir
         }

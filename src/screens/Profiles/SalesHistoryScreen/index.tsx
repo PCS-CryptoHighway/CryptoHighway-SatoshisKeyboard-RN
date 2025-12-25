@@ -26,7 +26,7 @@ import {
   useHandleStoreItemBid,
   useCancelStoreBid,
 } from '../../../hook/profile/sale.hook';
-import { useDeleteStoreItem } from '../../../hook/silkroad/silkroad.hook';
+import { useDeleteStoreItem } from '../../../hook/terminal/terminal.hook';
 import { IStoreItem } from '../../../services/store-item/storeItem.types';
 import {
   IStoreItemBid,

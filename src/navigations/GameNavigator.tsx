@@ -4,7 +4,7 @@ import {
   NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
 import TabBarHeader from './components/TabBarHeader';
-import { GameStackParamList, SilkroadTabParamList } from './types';
+import { GameStackParamList, TerminalTabParamList } from './types';
 import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
 import { useGameStore, SelectedGame } from '../store/gameStore';
@@ -26,7 +26,7 @@ const renderHeader = (props: NativeStackHeaderProps) => (
 const GameNavigator = () => {
   const setSelectedGame = useGameStore(state => state.setSelectedGame);
   const navigation =
-    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
+    useNavigation<NativeStackNavigationProp<TerminalTabParamList>>();
   const currentRouteName = useNavigationState(state => {
     if (!state || !state.routes || state.routes.length === 0) return null;
     return state.routes[state.index]?.name as SelectedGame | null;
@@ -44,7 +44,7 @@ const GameNavigator = () => {
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        navigation.navigate('Silkroad');
+        navigation.navigate('Terminal');
         return true;
       };
       const subscription = BackHandler.addEventListener(

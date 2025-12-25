@@ -36,28 +36,28 @@ const GameTabButton = (props: BottomTabBarButtonProps) => {
           break;
 
         case 'Market':
-          navigation.navigate('SilkroadTab', {
+          navigation.navigate('TerminalTab', {
             screen: 'Game',
             params: { screen: 'Market' },
           });
           break;
 
         case 'MergeFall':
-          navigation.navigate('SilkroadTab', {
+          navigation.navigate('TerminalTab', {
             screen: 'Game',
             params: { screen: 'MergeFall' },
           });
           break;
 
         case 'PVPArena':
-          navigation.navigate('SilkroadTab', {
+          navigation.navigate('TerminalTab', {
             screen: 'Game',
             params: { screen: 'Test' },
           });
           break;
 
         case 'LFA':
-          navigation.navigate('SilkroadTab', {
+          navigation.navigate('TerminalTab', {
             screen: 'Game',
             params: { screen: 'LFA' },
           });

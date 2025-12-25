@@ -15,7 +15,7 @@ import { IStoreItem } from '../../../services/store-item/storeItem.types';
 import {
   useBidStoreItem,
   useBuyStoreItem,
-} from '../../../hook/silkroad/silkroad.hook';
+} from '../../../hook/terminal/terminal.hook';
 import { IMAGES } from '../../../constants/images';
 import { NoteField } from '../../../components/NoteField';
 import { COLORS } from '../../../theme/colors';
@@ -29,7 +29,7 @@ type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
 const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   const { theme } = useTheme();
-  const { t } = useTranslation(undefined, { keyPrefix: 'silkroad.sheet' });
+  const { t } = useTranslation(undefined, { keyPrefix: 'terminal.sheet' });
   const { setItem } = usePopupStore();
   const [isBidMode, setIsBidMode] = useState(false);
   const [bidText, setBidText] = useState('');

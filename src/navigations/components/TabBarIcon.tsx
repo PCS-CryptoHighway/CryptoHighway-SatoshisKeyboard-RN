@@ -15,7 +15,7 @@ type TabBarIconProps = {
   color: string;
   icon:
     | 'game'
-    | 'silkroad'
+    | 'terminal'
     | 'market'
     | 'signal'
     | 'cryptohighway'
@@ -43,7 +43,7 @@ const TabBarIcon: React.FC<TabBarIconProps> = ({ color, icon, size }) => {
       );
     case 'game':
       return <Game fill={color} width={size} height={size} />;
-    case 'silkroad':
+    case 'terminal':
       return (
         <View
           style={{

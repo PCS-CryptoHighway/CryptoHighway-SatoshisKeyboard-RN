@@ -39,7 +39,7 @@ AppState.addEventListener('change', onAppStateChange);
 // Hook'lardan alınan query key'ler:
 // - signal.hook.ts: ['signal', 'current']
 // - market.hook.ts: ['market-feed'], ['orders', 'pending']
-// - silkroad.hook.ts: ['caravan-items'], ['storeItems'], ['top-ups']
+// - terminal.hook.ts: ['caravan-items'], ['storeItems'], ['top-ups']
 // - leaderboard.hook.ts: ['leaderboard']
 // - profile.hook.ts: ['profile'], ['wallet']
 // - inventory.hook.ts: ['user-items']
@@ -47,7 +47,7 @@ AppState.addEventListener('change', onAppStateChange);
 // - game.hook.ts: ['games']
 export const SCREEN_QUERY_KEYS: Record<string, string[][]> = {
   Market: [['market-feed'], ['wallet'], ['favorites'], ['wallet']],
-  Silkroad: [['caravan-items'], ['storeItems'], ['top-ups'], ['wallet']],
+  Terminal: [['caravan-items'], ['storeItems'], ['top-ups'], ['wallet']],
   Signal: [['signal', 'current'], ['signal', 'positions'], ['wallet']],
   Leaderboard: [['leaderboard'], ['wallet']],
   Profile: [['profile'], ['wallet'], ['user-items']],

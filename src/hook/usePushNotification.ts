@@ -17,7 +17,7 @@ import { ALL_TOPICS } from '../services/notification/notification.types';
 import { createUILogger } from '../utils/logger';
 import { useNotificationStore } from '../store/notificationStore';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { SilkroadTabParamList } from '../navigations/types';
+import { TerminalTabParamList } from '../navigations/types';
 
 const STORAGE_KEY_TOKEN = '@fcm_token_android_final_v1';
 const STORAGE_KEY_PERMISSION = '@push_permission_status_final_v1';
@@ -25,7 +25,7 @@ const STORAGE_KEY_USER_ID = '@push_user_id_final_v1';
 
 export const usePushNotification = (userId?: string) => {
   const navigation =
-    useNavigation<NativeStackNavigationProp<SilkroadTabParamList>>();
+    useNavigation<NativeStackNavigationProp<TerminalTabParamList>>();
 
   const getDeviceLocales = () => {
     const rawTimezone = RNLocalize.getTimeZone();

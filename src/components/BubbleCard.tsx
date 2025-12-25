@@ -16,7 +16,7 @@ type Props = {
   notchSpread?: number; 
 };
 
-export default function SilkroadBubble({
+export default function TerminalBubble({
   width,
   height,
   fill = '#404040',
