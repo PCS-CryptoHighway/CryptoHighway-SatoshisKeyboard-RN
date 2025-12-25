@@ -6,6 +6,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
 import Down from '../../../assets/icons/down.svg';
 import Up from '../../../assets/icons/up.svg';
 import { StyleSheet } from 'react-native';
@@ -16,6 +17,7 @@ interface ProfileItemProps {
   children?: React.ReactNode;
   defaultExpanded?: boolean;
   onPress: () => void;
+  badgeCount?: number;
 }
 
 const ProfileItem: React.FC<ProfileItemProps> = ({
@@ -24,6 +26,7 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
   children,
   defaultExpanded = false,
   onPress,
+  badgeCount,
 }) => {
   const { theme } = useTheme();
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
@@ -58,6 +61,14 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
         </View>
 
         <View style={styles.rightContent}>
+          {typeof badgeCount === 'number' && badgeCount > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>
+                {badgeCount > 9 ? '+9' : badgeCount}
+              </Text>
+            </View>
+          )}
+
           <TouchableOpacity
             onPress={toggleExpand}
             style={styles.expandButton}
@@ -121,6 +132,18 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     paddingBottom: verticalScale(10),
+  },
+  badge: {
+    backgroundColor: COLORS.error,
+    borderRadius: moderateScale(10),
+    paddingHorizontal: horizontalScale(6),
+    paddingVertical: verticalScale(2),
+    marginRight: horizontalScale(4),
+  },
+  badgeText: {
+    color: COLORS.white,
+    fontSize: moderateScale(10),
+    fontWeight: 'bold',
   },
 });
 

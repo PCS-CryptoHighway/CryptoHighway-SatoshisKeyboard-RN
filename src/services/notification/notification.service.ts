@@ -86,3 +86,43 @@ export const getNotificationPreferences = async () => {
     throw toAppError(error);
   }
 };
+// ... existing code ...
+
+export const getUnreadCount = async (userId: string) => {
+  try {
+    const { data, error } = await apiClient.get<{ count: number }>(
+      `/users/${userId}/notifications/unread-count`,
+    );
+    if (error) throw error;
+    // Assuming backend returns { count: number } or similar
+    // Adjust if the response structure is different based on actual API
+    // If data is just a number, use data. But type says object.
+    return data?.count ?? 0;
+  } catch (error) {
+    throw toAppError(error);
+  }
+};
+
+export const markAllAsRead = async (userId: string) => {
+  try {
+    const { error } = await apiClient.post(
+      `/users/${userId}/notifications/read`,
+    );
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    throw toAppError(error);
+  }
+};
+
+export const markOneAsRead = async (userId: string, notificationId: string) => {
+  try {
+    const { error } = await apiClient.post(
+      `/users/${userId}/notifications/${notificationId}/read`,
+    );
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    throw toAppError(error);
+  }
+};

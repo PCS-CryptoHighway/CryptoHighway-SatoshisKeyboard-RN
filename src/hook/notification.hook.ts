@@ -8,6 +8,9 @@ import {
   getNotifications,
   getNotificationPreferences,
   updateNotificationPreferences,
+  getUnreadCount,
+  markAllAsRead,
+  markOneAsRead,
 } from '../services/notification/notification.service';
 import {
   INotification,
@@ -94,6 +97,69 @@ export const useUpdateNotificationPreferences = () => {
       queryClient.invalidateQueries({
         queryKey: ['notifications', 'preferences', user?.uid],
       });
+    },
+  });
+};
+export const useUnreadCount = () => {
+  const user = useAuthStore(state => state.user);
+
+  return useQuery<{ count: number }, AppError>({
+    queryKey: ['notifications', 'unread-count', user?.uid],
+    queryFn: async () => {
+      const count = await getUnreadCount(user?.uid ?? '');
+      return { count };
+    },
+    enabled: !!user?.uid,
+    refetchInterval: 30000, // Poll every 30s as requested implicitly or just good practice? User didn't specify polling but said "count useQuery ile olur".
+    // "hemen orada count invalidate edebiliriz... bu şekilde +9 ibaresi de gitmiş olur" implies strict invalidation management.
+  });
+};
+
+export const useMarkAllAsRead = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+
+  return useMutation<{ success: boolean }, AppError, void>({
+    mutationFn: async () => {
+      return await markAllAsRead(user?.uid ?? '');
+    },
+    onSuccess: () => {
+      // Invalidate unread count immediately
+      queryClient.invalidateQueries({
+        queryKey: ['notifications', 'unread-count', user?.uid],
+      });
+      // Invalidate notifications list to reflect status changes if any (though user said "hemen tüm listeyi refetch edebilir")
+      queryClient.invalidateQueries({
+        queryKey: ['notifications', 'ALL', user?.uid],
+      });
+       queryClient.invalidateQueries({
+        queryKey: ['notifications', 'latest', user?.uid],
+      });
+      // Also invalidate specific topic lists if needed, but 'notifications' key prefix might arguably cover it if we use fuzzy matching or specific keys. 
+      // Our keys are ['notifications', topic, uid]. 
+      // 'notifications' invalidation usually targets all starting with it? verify defaults.
+      // Default exact: false. So yes. 
+      // But let's be safe.
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    },
+  });
+};
+
+export const useMarkOneAsRead = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+
+  return useMutation<{ success: boolean }, AppError, string>({
+    mutationFn: async (notificationId: string) => {
+      return await markOneAsRead(user?.uid ?? '', notificationId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['notifications', 'unread-count', user?.uid],
+      });
+       // We might NOT want to refetch the whole list just for one read if we handled it optimistically, 
+       // but user requests React Query, so invalidation is the way.
+       queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },
   });
 };

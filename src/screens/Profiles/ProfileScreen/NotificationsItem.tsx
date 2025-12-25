@@ -13,6 +13,7 @@ interface NotificationsItemProps {
   title: string;
   description: string;
   isDetail?: boolean;
+  isUnread?: boolean;
 }
 
 const NotificationsItem: React.FC<NotificationsItemProps> = ({
@@ -21,6 +22,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
   title,
   description,
   isDetail = false,
+  isUnread = false,
 }) => {
   const { theme } = useTheme();
 
@@ -67,6 +69,11 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
           {truncatedDescription}
         </Text>
       </View>
+      {isUnread && (
+        <View
+          style={[styles.unreadDot, { backgroundColor: theme.colors.error }]}
+        />
+      )}
     </View>
   );
 };
@@ -98,6 +105,14 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(10),
     marginTop: verticalScale(2),
+  },
+  unreadDot: {
+    width: horizontalScale(8),
+    height: horizontalScale(8),
+    borderRadius: horizontalScale(4),
+    position: 'absolute',
+    top: verticalScale(0),
+    right: horizontalScale(0),
   },
 });
 

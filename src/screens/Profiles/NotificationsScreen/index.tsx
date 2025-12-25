@@ -18,7 +18,7 @@ import NotificationsItem from '../ProfileScreen/NotificationsItem';
 import Users from '../../../assets/icons/Users.svg';
 import Storefront from '../../../assets/icons/Storefront.svg';
 import styles from './styles';
-import { useNotifications } from '../../../hook/notification.hook';
+import { useNotifications, useMarkAllAsRead } from '../../../hook/notification.hook';
 import {
   INotification,
   NotificationTopic,
@@ -51,6 +51,12 @@ const NotificationsScreen = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'notificationsScreen' });
   const [selectedFilter, setSelectedFilter] = useState<FilterId>('all');
   const [refreshing, setRefreshing] = useState(false);
+  const { mutate: markAll } = useMarkAllAsRead();
+
+  React.useEffect(() => {
+    markAll();
+    // Intentionally empty dependency array to run only on mount
+  }, [markAll]);
 
   const notificationFilters: FilterItem[] = useMemo(
     () =>
@@ -126,6 +132,7 @@ const NotificationsScreen = () => {
         title={item.title}
         description={item.body}
         isDetail={true}
+        isUnread={!item.openedAt} // Assuming null means unread
       />
     ),
     [getIconForTopic, t],

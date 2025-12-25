@@ -10,6 +10,8 @@ import { COLORS } from '../../theme/colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { triggerFullRefresh } from '../../store/refreshStore';
 import { useProfile } from '../../hook/profile/profile.hook';
+import { useUnreadCount } from '../../hook/notification.hook';
+import { horizontalScale, moderateScale } from '../../utils/metrics';
 
 type TabHeaderProps = BottomTabHeaderProps | NativeStackHeaderProps;
 
@@ -61,7 +63,24 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
 
       <TouchableOpacity style={styles.avatarBtn} onPress={handleProfilePress}>
         <Image source={{ uri: profile?.avatarUrl }} style={[styles.avatar]} />
+        <Badge />
       </TouchableOpacity>
+    </View>
+  );
+};
+
+const Badge = () => {
+  const { data: unreadData } = useUnreadCount();
+  const unreadCount = unreadData?.count ?? 0;
+  const { theme } = useTheme();
+
+  if (unreadCount <= 0) return null;
+
+  const countDisplay = unreadCount > 9 ? '+9' : unreadCount;
+
+  return (
+    <View style={[styles.badgeContainer, { backgroundColor: theme.colors.error }]}>
+      <Text style={styles.badgeText}>{countDisplay}</Text>
     </View>
   );
 };
@@ -83,6 +102,26 @@ const styles = StyleSheet.create({
     borderRadius: verticalScale(16),
     backgroundColor: '#D9D9D9',
     borderWidth: StyleSheet.hairlineWidth,
+  },
+  badgeContainer: {
+    position: 'absolute',
+    top: -verticalScale(4),
+    right: -horizontalScale(4),
+    minWidth: horizontalScale(16),
+    height: verticalScale(16),
+    borderRadius: verticalScale(8),
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: horizontalScale(2),
+    borderWidth: 1,
+    borderColor: COLORS.black, // Match header bg to create cutoff effect
+  },
+  badgeText: {
+    ...TYPOGRAPHY.caption,
+    fontSize: moderateScale(9),
+    color: COLORS.white,
+    fontWeight: 'bold',
+    lineHeight: verticalScale(14), // Adjust for vertical centering
   },
 });
 

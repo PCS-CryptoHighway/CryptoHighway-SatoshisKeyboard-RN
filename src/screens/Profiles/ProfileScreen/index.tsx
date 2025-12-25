@@ -31,6 +31,7 @@ import { triggerFullRefresh } from '../../../store/refreshStore';
 import { useTranslation } from 'react-i18next';
 import { useUserStoreItems } from '../../../hook/profile/sale.hook';
 import { formatNumberShort } from '../../../utils/price';
+import { useUnreadCount } from '../../../hook/notification.hook';
 
 const ProfileScreen = () => {
   const { theme } = useTheme();
@@ -39,6 +40,8 @@ const ProfileScreen = () => {
   const { t: tNotificationLabels } = useTranslation(undefined, {
     keyPrefix: 'notificationsScreen',
   });
+  const { data: unreadData } = useUnreadCount();
+  const unreadCount = unreadData?.count ?? 0;
 
   // Wallet
   const {
@@ -357,6 +360,7 @@ const ProfileScreen = () => {
           icon={<Mail color={theme.colors.text.muted2} />}
           text={t('notifications.title')}
           onPress={() => navigation.navigate('Notifications')}
+          badgeCount={unreadCount}
         >
           {isNotificationsLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
