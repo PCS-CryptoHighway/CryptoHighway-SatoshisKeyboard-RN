@@ -5,6 +5,7 @@ import {
   getMessaging,
   onTokenRefresh,
 } from '@react-native-firebase/messaging';
+import { useQueryClient } from '@tanstack/react-query';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as RNLocalize from 'react-native-localize';
 import { useNavigation } from '@react-navigation/native';
@@ -26,6 +27,7 @@ const STORAGE_KEY_USER_ID = '@push_user_id_final_v1';
 export const usePushNotification = (userId?: string) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<TerminalTabParamList>>();
+  const queryClient = useQueryClient();
 
   const getDeviceLocales = () => {
     const rawTimezone = RNLocalize.getTimeZone();
@@ -169,6 +171,46 @@ export const usePushNotification = (userId?: string) => {
           remoteMessage.data?.body ||
           'Yeni bir gelişme var.';
         const data = remoteMessage.data || {};
+        const topic = data.topic as string | undefined;
+
+        // Invalidate queries to update badges and lists immediately
+        if (userId) {
+          // Always invalidate notifications (unread count, lists)
+          queryClient.invalidateQueries({ queryKey: ['notifications'] });
+
+          if (topic) {
+            switch (topic) {
+              case 'TRADE':
+                // Invalidate market hooks
+                queryClient.invalidateQueries({ queryKey: ['market-feed'] }); // positions, orders, trades
+                queryClient.invalidateQueries({
+                  queryKey: ['orders', 'pending'],
+                });
+                queryClient.invalidateQueries({ queryKey: ['wallet', userId] });
+                break;
+
+              case 'MARKETPLACE':
+                // Invalidate marketplace/terminal hooks
+                queryClient.invalidateQueries({ queryKey: ['storeItems'] });
+                queryClient.invalidateQueries({
+                  queryKey: ['user-store-items', userId],
+                });
+                queryClient.invalidateQueries({
+                  queryKey: ['sales-history', userId],
+                });
+                queryClient.invalidateQueries({ queryKey: ['wallet', userId] });
+                break;
+
+              case 'MARKETING':
+              case 'SOCIAL':
+              case 'SYSTEM':
+              default:
+                // Check if wallet update is needed for other types
+                queryClient.invalidateQueries({ queryKey: ['wallet', userId] });
+                break;
+            }
+          }
+        }
 
         useNotificationStore.getState().showNotification({
           title: title as string,
