@@ -4,9 +4,9 @@ import {
   View,
   StyleSheet,
   TextInput,
-  Keyboard,
   Alert,
 } from 'react-native';
+import { useBottomSheet } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -45,28 +45,16 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
   const [quantityError, setQuantityError] = useState<string | null>(null);
 
   const { mutate: addStoreItem, isPending } = useAddStoreItem();
+  const { snapToIndex } = useBottomSheet();
 
   useEffect(() => {
     setQuantity(defaultQuantityValue);
     setQuantityError(null);
   }, [defaultQuantityValue, item.id]);
 
-  useEffect(() => {
-    const handleShow = () => {
-      SheetAPI.update(id, { initialSnapIndex: 1 });
-    };
-    const handleHide = () => {
-      SheetAPI.update(id, { initialSnapIndex: 0 });
-    };
-
-    const showSub = Keyboard.addListener('keyboardWillShow', handleShow);
-    const hideSub = Keyboard.addListener('keyboardWillHide', handleHide);
-
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, [id]);
+  const handleFocus = () => {
+    snapToIndex(1);
+  };
 
   const total =
     (parseFloat(price || '0') || 0) * (parseInt(quantity || '0', 10) || 0);
@@ -204,6 +192,7 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
                 onChangeText={handlePriceChange}
                 keyboardType="number-pad"
                 maxLength={15}
+                onFocus={handleFocus}
               />
             </View>
           </View>
@@ -240,6 +229,7 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
                 onChangeText={handleQuantityChange}
                 keyboardType="number-pad"
                 maxLength={15}
+                onFocus={handleFocus}
               />
             </View>
           </View>
@@ -290,6 +280,7 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
             value={note}
             onChangeText={setNote}
             multiline
+            onFocus={handleFocus}
           />
         </View>
       </View>
