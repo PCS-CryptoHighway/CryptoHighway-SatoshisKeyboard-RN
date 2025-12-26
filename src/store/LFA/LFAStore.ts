@@ -99,7 +99,7 @@ export const useLFAStore = create<LFAState>()(
       },
       position: 'bottom-center',
       setPosition: position => set({ position }),
-      visibility: 'everywhere',
+      visibility: 'signalOnly',
       setVisibility: visibility => set({ visibility }),
     }),
     {

@@ -18,6 +18,7 @@ type NavigationProps = NativeStackScreenProps<AuthParamList, 'Welcome'>;
 const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const { theme } = useTheme();
   const { t } = useTranslation(undefined, { keyPrefix: 'welcome' });
+
   return (
     <AppContainer>
       <View style={styles.container}>
@@ -44,7 +45,7 @@ const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
         <OrSeperator />
         <SocialSection />
       </View>
-      <FooterAgreement onPressPolicy={() => {}} onPressTerms={() => {}} />
+      <FooterAgreement />
     </AppContainer>
   );
 };

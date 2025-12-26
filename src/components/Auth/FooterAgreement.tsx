@@ -5,18 +5,51 @@ import { TYPOGRAPHY } from '../../theme/typography';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../theme/colors';
 
+import { SheetAPI } from '../../store/sheetStore';
+import {
+  PrivacyPolicyBody,
+  TermsOfUseBody,
+} from '../Sheet/TermsOfUseBody';
+
 type Props = {
-  onPressTerms: () => void;
-  onPressPolicy: () => void;
   appName?: string;
 };
 
 export const FooterAgreement: React.FC<Props> = ({
-  onPressTerms,
-  onPressPolicy,
   appName = 'CryptoHighway',
 }) => {
   const { theme } = useTheme();
+
+  const openTermsOfUseSheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <TermsOfUseBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['80%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+      },
+    );
+  };
+
+  const openPrivacyPolicySheet = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => <PrivacyPolicyBody id={id} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['80%'],
+        initialSnapIndex: 0,
+        wrapWithBase: false,
+      },
+    );
+  };
+
   return (
     <Text style={[styles.footer, { color: theme.colors.onBackground }]}>
       <Trans
@@ -27,14 +60,14 @@ export const FooterAgreement: React.FC<Props> = ({
           <Text
             key="terms"
             style={styles.link}
-            onPress={onPressTerms}
+            onPress={openTermsOfUseSheet}
             accessibilityRole="link"
           />,
           // <1>...</1> → Privacy Policy
           <Text
             key="policy"
             style={styles.link}
-            onPress={onPressPolicy}
+            onPress={openPrivacyPolicySheet}
             accessibilityRole="link"
           />,
         ]}

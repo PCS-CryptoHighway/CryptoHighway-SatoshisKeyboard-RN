@@ -99,13 +99,7 @@ const TerminalNavigator = () => {
           component={MarketScreen}
           options={{
             tabBarIcon: p => <TabBarIcon icon="market" {...p} />,
-            tabBarLabel: p => <TabBarLabel {...p}>Market</TabBarLabel>,
-            // We can use standard button or keep GameTabButton if needed for special styling, 
-            // but standard behavior is requested.
-            // Using standard button simplifies things unless GameTabButton had specific animation logic 
-            // unrelated to the removed menus.
-            // Assuming standard behavior is fine for now as it is just Market.
-            headerShown: false, 
+            tabBarLabel: p => <TabBarLabel {...p}>Market</TabBarLabel>, 
           }}
         />
         <Tab.Screen
