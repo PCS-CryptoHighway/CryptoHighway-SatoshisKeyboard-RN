@@ -155,14 +155,54 @@ export const WebSocketProvider = ({ children, token }: Props) => {
     }
   }, []);
 
+  const reconnect = useCallback(async () => {
+    console.log('WS: Force Reconnect Requested');
+    if (socket.current) {
+      socket.current.close();
+      socket.current = null;
+    }
+    setIsConnected(false);
+
+    // Give a small delay to ensure cleanup
+    await new Promise<void>(resolve => setTimeout(() => resolve(), 500));
+
+    return new Promise<void>((resolve, reject) => {
+      // Create a temporary listener to detect connection
+      const checkConnection = () => {
+        if (socket.current?.readyState === WebSocket.OPEN) {
+          resolve();
+          return true;
+        }
+        return false;
+      };
+
+      // Poll for connection
+      let attempts = 0;
+      const pollInterval = setInterval(() => {
+        attempts++;
+        if (checkConnection()) {
+          clearInterval(pollInterval);
+        } else if (attempts > 20) {
+          // 10 seconds timeout (20 * 500ms)
+          clearInterval(pollInterval);
+          reject(new Error('WS Reconnect Timeout'));
+        }
+      }, 500);
+
+      // Trigger connect
+      connect();
+    });
+  }, [connect]);
+
   const contextValue = useMemo(
     () => ({
       isConnected,
       sendMessage,
       subscribeMessages,
       onlineCount,
+      reconnect,
     }),
-    [isConnected, sendMessage, subscribeMessages, onlineCount],
+    [isConnected, sendMessage, subscribeMessages, onlineCount, reconnect],
   );
 
   return (

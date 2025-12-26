@@ -48,4 +48,5 @@ export interface WebSocketContextType {
   sendMessage: (msg: WSMessageOut) => void;
   subscribeMessages: (listener: WSMessageListener) => () => void;
   onlineCount: number | null;
+  reconnect: () => Promise<void>;
 }

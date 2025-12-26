@@ -5,7 +5,12 @@
     "or": "or",
     "search": "Search",
     "searchPlaceholder": "Search...",
-    "price": "Price"
+    "price": "Price",
+    "network": {
+      "title": "Connection Lost",
+      "description": "Waiting for network...",
+      "reconnecting": "Reconnecting..."
+    }
   },
   "onboarding": {
     "title": "Welcome to",

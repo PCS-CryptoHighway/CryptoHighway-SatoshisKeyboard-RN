@@ -6,6 +6,7 @@ import RootNavigator from './RootNavigator';
 import AppProvider from '../providers/AppProvider';
 import { SheetHost } from '../components/Sheet';
 import { WebSocketProvider } from '../providers/WebSocketProvider/WebSocketProvider';
+import { NetworkBarrier } from '../components/NetworkBarrier';
 import { useSocketToken } from '../hook/useSocketToken';
 import { useEffect, useMemo, useRef } from 'react';
 import { createUILogger } from '../utils/logger';
@@ -85,6 +86,7 @@ export default function AppNavigator() {
   return (
     <AppProvider>
       <WebSocketProvider token={token}>
+        <NetworkBarrier />
         <DynamicIslandNotification />
         <PnLFeedHandler />
         <PositionsFeedHandler />
