@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View,
   Text,
@@ -41,6 +42,7 @@ export const TpSlBody: React.FC<Props> = ({
   initialTakeProfit = '',
   initialStopLoss = '',
 }) => {
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const [takeProfit, setTakeProfit] = useState(initialTakeProfit);
   const [stopLoss, setStopLoss] = useState(initialStopLoss);
@@ -148,7 +150,7 @@ export const TpSlBody: React.FC<Props> = ({
           >
             <TextInput
               style={[styles.input, { color: theme.colors.onBackground }]}
-              placeholder="Price"
+              placeholder={t('common.price')}
               placeholderTextColor={theme.colors.text.muted}
               keyboardType="numeric"
               value={takeProfit}
@@ -175,7 +177,7 @@ export const TpSlBody: React.FC<Props> = ({
           >
             <TextInput
               style={[styles.input, { color: theme.colors.onBackground }]}
-              placeholder="Price"
+              placeholder={t('common.price')}
               placeholderTextColor={theme.colors.text.muted}
               keyboardType="numeric"
               value={stopLoss}

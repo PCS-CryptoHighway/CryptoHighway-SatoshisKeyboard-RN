@@ -2,7 +2,9 @@
   "common": {
     "signInGoogle": "Google ile giriş yap",
     "appName": "CryptoHighway",
-    "or": "veya"
+    "or": "veya",
+    "searchPlaceholder": "Ara...",
+    "price": "Fiyat"
   },
   "onboarding": {
     "title": "Para Kazandıran Sistem",
@@ -313,6 +315,12 @@
       "score": "Skor",
       "empty": "Henüz sıralama verisi yok."
     }
+  },
+  "mergeFall": {
+    "title": "Merge Fall"
+  },
+  "pvpArena": {
+    "title": "PVP Arena"
   },
   "profileScreen": {
     "wallet": {

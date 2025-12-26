@@ -9,6 +9,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 // Projendeki gerçek ikon yollarını kullan
 import SearchIcon from '../assets/icons/search.svg';
@@ -43,6 +44,7 @@ const Search: React.FC<SearchProps> = ({
   style,
   inputStyle,
 }) => {
+  const { t } = useTranslation();
   const { theme } = useTheme();
 
   return (
@@ -64,7 +66,7 @@ const Search: React.FC<SearchProps> = ({
         <TextInput
           value={search}
           onChangeText={onSearch}
-          placeholder="Search..."
+          placeholder={t('common.searchPlaceholder')}
           placeholderTextColor={theme.colors.text.muted}
           style={[styles.input, { color: theme.colors.onSurface }, inputStyle]}
           returnKeyType="search"

@@ -3,7 +3,9 @@
     "signInGoogle": "Sign in with Google",
     "appName": "CryptoHighway",
     "or": "or",
-    "search": "Search"
+    "search": "Search",
+    "searchPlaceholder": "Search...",
+    "price": "Price"
   },
   "onboarding": {
     "title": "Welcome to",
@@ -314,6 +316,12 @@
       "score": "Score",
       "empty": "No leaderboard data yet."
     }
+  },
+  "mergeFall": {
+    "title": "Merge Fall"
+  },
+  "pvpArena": {
+    "title": "PVP Arena"
   },
   "profileScreen": {
     "wallet": {
