@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View,
   StyleSheet,
@@ -12,8 +13,6 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
 import TruePositionsCard from './TruePositionsCard';
-import { BaseTradeCard } from '../MarketScreen/Trades/BaseTradeCard';
-import { PositionBody } from '../MarketScreen/Trades/PositionBody';
 import {
   horizontalScale,
   moderateScale,
@@ -25,16 +24,18 @@ import { NavigationProp } from '@react-navigation/native';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
-import { LivePnLBadge } from '../../components/LivePnLBadge';
-import LFA from '../../components/LFA/LFA';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { TradeCard } from '../../components/TradeCard';
+import { useScreenRefresh } from '../../store/refreshStore';
 
 const SignalScreen = () => {
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
   const visibility = useLFAStore(state => state.visibility);
   const flatListRef = useRef<FlatList<IPosition>>(null);
+  
+  useScreenRefresh('Signal', flatListRef);
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -100,12 +101,12 @@ const SignalScreen = () => {
     return (
       <View style={emptyStyles.container}>
         <Text style={[emptyStyles.title, { color: theme.colors.onBackground }]}>
-          No Signal Positions
+          {t('signal.empty.title')}
         </Text>
         <Text
           style={[emptyStyles.description, { color: theme.colors.text.muted2 }]}
         >
-          You don't have any signal positions yet.
+          {t('signal.empty.description')}
         </Text>
       </View>
     );

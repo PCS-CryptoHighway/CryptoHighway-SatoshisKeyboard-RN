@@ -474,7 +474,11 @@
     "mediumTermProbability": "Orta Vadeli Olasılık",
     "longTermProbability": "Uzun Vadeli Olasılık",
     "mtpi": "MTPI",
-    "ltpi": "LTPI"
+    "ltpi": "LTPI",
+    "empty": {
+      "title": "Sinyal Pozisyonu Yok",
+      "description": "Henüz herhangi bir sinyal pozisyonunuz yok."
+    }
   },
   "lfa": {
     "stats": {

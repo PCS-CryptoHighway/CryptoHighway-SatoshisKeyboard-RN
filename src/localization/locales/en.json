@@ -475,7 +475,11 @@
     "mediumTermProbability": "Medium Term Probability",
     "longTermProbability": "Long Term Probability",
     "mtpi": "MTPI",
-    "ltpi": "LTPI"
+    "ltpi": "LTPI",
+    "empty": {
+      "title": "No Signal Positions",
+      "description": "You don't have any signal positions yet."
+    }
   },
   "lfa": {
     "stats": {

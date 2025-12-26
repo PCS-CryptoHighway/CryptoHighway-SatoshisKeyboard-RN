@@ -16,6 +16,7 @@ import ProfileNavigator from './ProfileNavigator';
 import LFA from '../components/LFA/LFA';
 import { useLFAStore } from '../store/LFA/LFAStore';
 import { useState } from 'react';
+import { triggerFullRefresh } from '../store/refreshStore';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
@@ -82,6 +83,14 @@ const TerminalNavigator = () => {
           options={{
             tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              if (navigation.isFocused()) {
+                e.preventDefault();
+                triggerFullRefresh('Signal');
+              }
+            },
+          })}
         />
         <Tab.Screen
           name="Terminal"
@@ -93,6 +102,14 @@ const TerminalNavigator = () => {
               <CenterTabButton {...btnProps} routeName="Terminal" />
             ),
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              if (navigation.isFocused()) {
+                e.preventDefault();
+                triggerFullRefresh('Terminal');
+              }
+            },
+          })}
         />
         <Tab.Screen
           name="Market"
@@ -101,6 +118,14 @@ const TerminalNavigator = () => {
             tabBarIcon: p => <TabBarIcon icon="market" {...p} />,
             tabBarLabel: p => <TabBarLabel {...p}>Market</TabBarLabel>, 
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              if (navigation.isFocused()) {
+                e.preventDefault();
+                triggerFullRefresh('Market');
+              }
+            },
+          })}
         />
         <Tab.Screen
           name="Leaderboard"
