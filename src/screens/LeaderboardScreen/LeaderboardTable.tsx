@@ -71,8 +71,8 @@ const formatScore = (
 
   if (title === 'lfa') {
     if ('mr' in item) {
-      return `${formatNumberShort(numValue)} (MR ${parseFloat(item.mr).toFixed(
-        4,
+      return `${formatNumberShort(numValue)}(MR ${parseFloat(item.mr).toFixed(
+        2,
       )})`;
     }
   }
@@ -197,23 +197,34 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   );
 
   return (
-    <View>
+    <View style={styles.root}>
       <View style={styles.headerContainer}>
-        <Text style={[styles.headerTitle, { color: theme.colors.text.muted }]}>
-          {t('leaderboard.table.rank')}
-        </Text>
-        <Text style={[styles.headerTitle, { color: theme.colors.text.muted }]}>
-          {t('leaderboard.table.username')}
-        </Text>
-        <Text style={[styles.headerTitle, { color: theme.colors.text.muted }]}>
-          {t('leaderboard.table.score')}
-        </Text>
+        <View style={styles.headerLeftCol}>
+          <Text
+            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
+          >
+            {t('leaderboard.table.rank')}
+          </Text>
+        </View>
+        <View style={styles.headerCenterCol}>
+          <Text
+            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
+          >
+            {t('leaderboard.table.username')}
+          </Text>
+        </View>
+        <View style={styles.headerRightCol}>
+          <Text
+            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
+          >
+            {t('leaderboard.table.score')}
+          </Text>
+        </View>
       </View>
 
       <View
         style={[
           styles.container,
-          { backgroundColor: theme.colors.surfaceVariant2 },
         ]}
       >
         <FlatList
@@ -262,28 +273,48 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
 export default LeaderboardTable;
 
 const styles = StyleSheet.create({
+  root: {
+    paddingHorizontal: horizontalScale(16),
+  },
   container: {
-    marginHorizontal: horizontalScale(16),
     borderRadius: moderateScale(12),
   },
   list: {
     maxHeight: verticalScale(498),
   },
+  // --- ITEM STYLES ---
   leftCol: {
-    width: '33.33%',
+    width: '33%', // User requested 33% (3ün1i)
     alignItems: 'flex-start',
   },
   centerCol: {
-    width: '33.33%',
+    flex: 1, // Fills remaining space
+    paddingHorizontal: horizontalScale(8),
+    alignItems: 'flex-start',
   },
   rightCol: {
-    width: '33.33%',
+    // Auto width (no flex, no fixed width)
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+  },
+
+  // --- HEADER STYLES (3 Equal Parts) ---
+  headerLeftCol: {
+    flex: 1,
+    alignItems: 'flex-start',
+  },
+  headerCenterCol: {
+    flex: 1,
+    paddingHorizontal: horizontalScale(8),
+    alignItems: 'center',
+  },
+  headerRightCol: {
+    flex: 1,
     alignItems: 'flex-end',
   },
+  
   headerContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginHorizontal: horizontalScale(32),
     marginTop: verticalScale(16),
     marginBottom: verticalScale(8),
   },
@@ -296,7 +327,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: verticalScale(8),
-    paddingHorizontal: horizontalScale(16),
   },
   rankText: {
     fontFamily: 'DMSans-Medium',
@@ -319,11 +349,11 @@ const styles = StyleSheet.create({
   userInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    columnGap: horizontalScale(8),
+    columnGap: horizontalScale(4),
   },
   avatar: {
-    width: verticalScale(24),
-    height: verticalScale(24),
+    width: verticalScale(20),
+    height: verticalScale(20),
     borderRadius: verticalScale(16),
   },
   emptyState: {

@@ -326,3 +326,12 @@ export async function searchCoinsWithMetadata(
     throw error;
   }
 }
+
+export async function checkConnection(): Promise<boolean> {
+  try {
+    const response = await fetch(`${BINANCE_API_URL}/api/v3/ping`);
+    return response.ok;
+  } catch (error) {
+    return false;
+  }
+}
