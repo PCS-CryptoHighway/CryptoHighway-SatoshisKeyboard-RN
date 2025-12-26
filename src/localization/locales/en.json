@@ -6,6 +6,7 @@
     "search": "Search",
     "searchPlaceholder": "Search...",
     "price": "Price",
+    "close": "Close",
     "network": {
       "title": "Connection Lost",
       "description": "Waiting for network...",

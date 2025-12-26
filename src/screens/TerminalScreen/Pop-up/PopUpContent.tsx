@@ -24,6 +24,7 @@ import { usePopupStore } from '../../../store/popupStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { AppError } from '../../../utils/error';
 import { getCurrencySymbol, formatNumberShort } from '../../../utils/price';
+import { ItemDetailBody } from '../../../components/Sheet/ItemDetailBody';
 
 type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
@@ -57,6 +58,22 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
 
   const handleBidToggle = () => {
     setIsBidMode(true);
+  };
+
+  const handleOpenDetail = () => {
+    // The itemId prop here is expected to be the Definition ID (which is needed for the hook)
+    // If item.itemId is correct, we use it.
+    SheetAPI.replace(
+      'custom',
+      {
+        render: sheetId => <ItemDetailBody id={sheetId} itemId={item.itemId} />,
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['55%', '85%'],
+        initialSnapIndex: 0,
+      },
+    );
   };
 
   const handleSubmitBid = async () => {
@@ -284,7 +301,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         height={verticalScale(22)}
         width={verticalScale(22)}
         color={theme.colors.text.muted2}
-        onPress={() => {}}
+        onPress={handleOpenDetail}
         style={styles.info}
       />
     </View>

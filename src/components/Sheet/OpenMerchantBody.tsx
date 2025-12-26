@@ -317,6 +317,7 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(20),
     marginBottom: verticalScale(32),
     alignItems: 'center',
+    position: 'relative',
   },
   titleBox: {
     width: horizontalScale(120),
