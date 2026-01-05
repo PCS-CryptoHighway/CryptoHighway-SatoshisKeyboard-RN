@@ -1,5 +1,3 @@
-import { NETLIFY } from './../../node_modules/ci-info/index.d';
-import { InventoryBody } from './../components/Sheet/InventoryBody';
 import { NavigatorScreenParams } from '@react-navigation/native';
 
 export type RootStackParamList = {
@@ -10,16 +8,14 @@ export type RootStackParamList = {
 
 export type MainStackParamList = {
   TerminalTab: NavigatorScreenParams<TerminalTabParamList>;
-  CryptoHighwayTab: NavigatorScreenParams<CryptoHighwayTabParamList>;
   LockScreen: { title?: string; subtitle?: string };
   MineRift: undefined;
-  MergeFall: undefined;
 };
 
 export type TerminalTabParamList = {
-  Market: undefined;
-  Terminal: undefined;
   Signal: undefined;
+  ModuleMain: undefined;
+  ModulePro: undefined;
   Leaderboard: undefined;
   Profile: NavigatorScreenParams<ProfileStackParamList>;
 };
@@ -33,21 +29,6 @@ export type ProfileStackParamList = {
   Inventory: undefined;
   Friends: undefined;
   Notifications: undefined;
-};
-
-export type GameStackParamList = {
-  MineRift: undefined;
-  PVPArena: undefined;
-  MergeFall: undefined;
-  Market: undefined;
-  LFA: undefined;
-  Test: undefined;
-};
-
-export type CryptoHighwayTabParamList = {
-  Signal: undefined;
-  CryptoHighway: undefined;
-  CryptoMarket: undefined;
 };
 
 export type AuthParamList = {

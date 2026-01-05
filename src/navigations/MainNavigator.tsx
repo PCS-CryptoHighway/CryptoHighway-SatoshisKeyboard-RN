@@ -3,7 +3,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MainStackParamList } from './types';
 
 import TerminalNavigator from './TerminalNavigator';
-import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
 import LockScreen from '../screens/LockScreen';
@@ -33,11 +32,6 @@ export default function MainNavigator() {
         name="TerminalTab"
         component={TerminalNavigator}
         options={{ animation: 'ios_from_left' }}
-      />
-      <MainStack.Screen
-        name="CryptoHighwayTab"
-        component={CryptoHighwayNavigator}
-        options={{ animation: 'ios_from_right' }}
       />
       <MainStack.Screen
         name="LockScreen"
