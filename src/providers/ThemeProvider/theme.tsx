@@ -6,14 +6,17 @@ export type Theme = {
   mode: ThemeMode;
   colors: {
     primary: string;
+    primaryActive: string;
     onPrimary: string;
     secondary: string;
+    success: string;
     text: {
       muted: string;
       muted2: string;
     };
     //onSecondary: string;
     background: string;
+    background2: string;
     onBackground: string;
     surface: string;
     onSurface: string;
@@ -29,6 +32,7 @@ export const darkTheme: Theme = {
   mode: 'dark',
   colors: {
     primary: COLORS.primary,
+    primaryActive: COLORS.primaryActive,
     onPrimary: COLORS.surfaceDark,
     surface: COLORS.surfaceDark,
     onSurface: COLORS.white,
@@ -36,7 +40,9 @@ export const darkTheme: Theme = {
     surfaceVariant2: COLORS.surfaceDark2,
     onSurfaceVariant: COLORS.white,
     secondary: COLORS.secondary,
+    success: COLORS.success,
     background: COLORS.black,
+    background2: COLORS.black2,
     onBackground: COLORS.white2,
     error: COLORS.error,
     errorOpacity: COLORS.errorOpacity,

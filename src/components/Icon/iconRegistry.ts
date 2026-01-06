@@ -1,4 +1,9 @@
-// Icon Registry - tüm iconları buradan import edip export ediyoruz
+// Icon Registry - SVG ve PNG iconları buradan yönetiyoruz
+import { ImageSourcePropType } from 'react-native';
+import { SvgProps } from 'react-native-svg';
+import { FC } from 'react';
+
+// ===== SVG IMPORTS =====
 import ArrowLeft from '../../assets/icons/ArrowLeft.svg';
 import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
 import Check from '../../assets/icons/Check.svg';
@@ -50,17 +55,14 @@ import Signal from '../../assets/icons/signal.svg';
 import SignalArrow from '../../assets/icons/signalArrow.svg';
 import StarFill from '../../assets/icons/star-fill.svg';
 import Star from '../../assets/icons/star.svg';
-import Swap from '../../assets/icons/swap.svg';
 import Terminal from '../../assets/icons/terminal.svg';
 import UpDown from '../../assets/icons/up-down.svg';
 import Up from '../../assets/icons/up.svg';
 import UserSettings from '../../assets/icons/user-settings.svg';
 import Warning from '../../assets/icons/warning.svg';
-import { SvgProps } from 'react-native-svg';
-import { FC } from 'react';
 
-// Icon map - type-safe icon names
-export const IconMap = {
+// ===== SVG ICON MAP =====
+export const SvgIconMap = {
   'arrow-left': ArrowLeft,
   'calendar-blank': CalendarBlank,
   check: Check,
@@ -112,7 +114,6 @@ export const IconMap = {
   'signal-arrow': SignalArrow,
   'star-fill': StarFill,
   star: Star,
-  swap: Swap,
   terminal: Terminal,
   'up-down': UpDown,
   up: Up,
@@ -120,5 +121,34 @@ export const IconMap = {
   warning: Warning,
 } as const;
 
-export type IconName = keyof typeof IconMap;
+// ===== PNG ICON MAP =====
+// PNG iconları için require kullan
+export const PngIconMap = {
+  // Activity icons
+  'activity-active': require('../../assets/icons/activity-active.png'),
+  'activity-inactive': require('../../assets/icons/activity-inactive.png'),
+  // Arrow left icons
+  'arrow-left-active': require('../../assets/icons/arrow-left-active.png'),
+  'arrow-left-inactive': require('../../assets/icons/arrow-left-inactive.png'),
+  // Pro icons
+  'pro-active': require('../../assets/icons/pro-active.png'),
+  'pro-inactive': require('../../assets/icons/pro-inactive.png'),
+  // Swap icons
+  'swap-active': require('../../assets/icons/swap-active.png'),
+  'swap-inactive': require('../../assets/icons/swap-inactive.png'),
+} as const;
+
+// ===== TYPE DEFINITIONS =====
+export type SvgIconName = keyof typeof SvgIconMap;
+export type PngIconName = keyof typeof PngIconMap;
+export type IconName = SvgIconName | PngIconName;
+
 export type IconComponent = FC<SvgProps>;
+
+// Type guard to check if icon is SVG
+export const isSvgIcon = (name: IconName): name is SvgIconName => {
+  return name in SvgIconMap;
+};
+
+// For backwards compatibility
+export const IconMap = { ...SvgIconMap } as const;

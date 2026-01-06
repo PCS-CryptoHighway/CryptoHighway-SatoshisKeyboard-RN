@@ -5,8 +5,8 @@ import { verticalScale, moderateScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ModuleSelectionMenu from './components/ModuleSelectionMenu';
 import TabBarHeader from './components/TabBarHeader';
-import { Platform, View, Text, StyleSheet } from 'react-native';
-import SignalScreen from '../screens/SignalScreen';
+import { View, Text, StyleSheet } from 'react-native';
+import ActivityScreen from '../screens/ActivityScreen';
 import ProfileNavigator from './ProfileNavigator';
 import { useLFAStore } from '../store/LFA/LFAStore';
 import LFA from '../components/LFA/LFA';
@@ -16,6 +16,7 @@ import {
   useSelectedModuleConfig,
   ModuleId,
 } from '../store/moduleStore';
+import { Icon } from '../components/Icon';
 
 // Screens
 import TerminalScreen from '../screens/TerminalScreen';
@@ -49,18 +50,19 @@ const getProScreenComponent = (moduleId: ModuleId) => {
   }
 };
 
-const TabLabel: React.FC<{ children: string; focused: boolean }> = ({
-  children,
-  focused,
-}) => {
+type TabLabelProps = {
+  children: string;
+  focused: boolean;
+};
+
+const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
   const { theme } = useTheme();
   return (
     <Text
       style={[
         styles.tabLabel,
         {
-          color: focused ? theme.colors.primary : theme.colors.onBackground,
-          fontFamily: focused ? 'DMSans-Bold' : 'DMSans-SemiBold',
+          color: focused ? theme.colors.primaryActive : theme.colors.primary,
         },
       ]}
     >
@@ -80,7 +82,7 @@ const TerminalNavigator = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const tabBarHeight =
-    verticalScale(60) +
+    verticalScale(65) +
     (insets.bottom === 0 ? verticalScale(10) : insets.bottom);
 
   useEffect(() => {
@@ -116,34 +118,46 @@ const TerminalNavigator = () => {
         backBehavior="history"
         screenOptions={{
           tabBarStyle: {
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.background2,
             height: tabBarHeight,
             borderTopWidth: 0,
+            paddingTop: verticalScale(8),
+          },
+          tabBarItemStyle: {
+            justifyContent: 'center',
+            alignItems: 'center',
           },
           headerShown: true,
           header: props => <TabBarHeader {...props} />,
         }}
       >
+        {/* Left Tab - Activity */}
         <Tab.Screen
-          name="Signal"
-          component={SignalScreen}
+          name="Activity"
+          component={ActivityScreen}
           options={{
-            headerTitle: 'Signal',
+            headerTitle: 'Activity',
             tabBarLabel: ({ focused }) => (
-              <TabLabel focused={focused}>Signal</TabLabel>
+              <TabLabel focused={focused}>Activity</TabLabel>
             ),
-            tabBarIcon: () => null,
+            tabBarIcon: ({ focused }) => (
+              <Icon
+                name={focused ? 'activity-active' : 'activity-inactive'}
+                size={24}
+              />
+            ),
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
               if (nav.isFocused()) {
                 e.preventDefault();
-                triggerFullRefresh('Signal');
+                triggerFullRefresh('Activity');
               }
             },
           })}
         />
 
+        {/* Center Tab - Module Main */}
         <Tab.Screen
           name="ModuleMain"
           component={MainScreen}
@@ -152,8 +166,12 @@ const TerminalNavigator = () => {
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),
-            tabBarIcon: () => null,
-            // Removed custom tabBarButton as per user request
+            tabBarIcon: ({ focused }) => (
+              <Icon
+                name={focused ? 'swap-active' : 'swap-inactive'}
+                size={24}
+              />
+            ),
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
@@ -177,7 +195,9 @@ const TerminalNavigator = () => {
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>Pro</TabLabel>
             ),
-            tabBarIcon: () => null,
+            tabBarIcon: ({ focused }) => (
+              <Icon name={focused ? 'pro-active' : 'pro-inactive'} size={24} />
+            ),
           }}
         />
 
@@ -208,8 +228,9 @@ const TerminalNavigator = () => {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: moderateScale(14),
+    fontSize: moderateScale(12),
     fontFamily: 'DMSans-SemiBold',
+    marginTop: verticalScale(4),
   },
 });
 

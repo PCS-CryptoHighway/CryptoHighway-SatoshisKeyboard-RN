@@ -1,10 +1,13 @@
 export const COLORS = {
-  primary: '#32D77E',
-  primaryDark: '#1A7142',
+  primary: '#0E7471',
+  primaryActive: '#00E6CF',
+  primaryDark: '#0A5553',
+  success: '#32D77E', // Eski primary - PnL pozitif rengi için
   secondary: '#F7A600',
   white: '#FFFFFF',
   white2: '#F0F0F0',
   black: '#121212',
+  black2: '#021118', // Yeni sayfalar için background2
   dark: '#000000',
   surfaceDark: '#2E2E2E',
   surfaceDark2: '#1E1E1E',

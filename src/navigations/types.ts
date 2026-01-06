@@ -13,7 +13,7 @@ export type MainStackParamList = {
 };
 
 export type TerminalTabParamList = {
-  Signal: undefined;
+  Activity: undefined;
   ModuleMain: undefined;
   ModulePro: undefined;
   Leaderboard: undefined;
