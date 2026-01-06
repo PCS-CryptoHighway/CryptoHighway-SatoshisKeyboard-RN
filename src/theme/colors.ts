@@ -13,6 +13,8 @@ export const COLORS = {
   surfaceDark2: '#1E1E1E',
   surfaceDark3: '#404040',
   surfaceDark4: '#505050',
+  surface2: '#020E14', // FilterBar container background
+  surface2Active: '#031822', // FilterBar active item background
   textMutedDark: '#BEBEBE',
   textMutedDark2: '#8E8E8E',
   border: '#2C2C2C',

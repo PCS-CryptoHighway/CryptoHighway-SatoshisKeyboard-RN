@@ -20,6 +20,7 @@ import ArrowValues from '../../assets/icons/arrowValues.svg';
 import Back from '../../assets/icons/back.svg';
 import Cancel from '../../assets/icons/cancel.svg';
 import Circle from '../../assets/icons/circle.svg';
+import ClockWise from '../../assets/icons/clock-wise.svg';
 import Close from '../../assets/icons/close.svg';
 import CryptoHighway from '../../assets/icons/cryptohighway.svg';
 import Down from '../../assets/icons/down.svg';
@@ -42,6 +43,7 @@ import PasswordEyeClose from '../../assets/icons/password-eye-close.svg';
 import PasswordEyeOpen from '../../assets/icons/password-eye-open.svg';
 import Password from '../../assets/icons/password.svg';
 import Person from '../../assets/icons/person.svg';
+import People from '../../assets/icons/people.svg';
 import Play from '../../assets/icons/play.svg';
 import Plus from '../../assets/icons/plus.svg';
 import Profile from '../../assets/icons/profile.svg';
@@ -60,6 +62,7 @@ import UpDown from '../../assets/icons/up-down.svg';
 import Up from '../../assets/icons/up.svg';
 import UserSettings from '../../assets/icons/user-settings.svg';
 import Warning from '../../assets/icons/warning.svg';
+import Info2 from '../../assets/icons/info2.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -79,6 +82,7 @@ export const SvgIconMap = {
   back: Back,
   cancel: Cancel,
   circle: Circle,
+  'clock-wise': ClockWise,
   close: Close,
   cryptohighway: CryptoHighway,
   down: Down,
@@ -101,6 +105,7 @@ export const SvgIconMap = {
   'password-eye-open': PasswordEyeOpen,
   password: Password,
   person: Person,
+  people: People,
   play: Play,
   plus: Plus,
   profile: Profile,
@@ -119,6 +124,7 @@ export const SvgIconMap = {
   up: Up,
   'user-settings': UserSettings,
   warning: Warning,
+  info2: Info2,
 } as const;
 
 // ===== PNG ICON MAP =====

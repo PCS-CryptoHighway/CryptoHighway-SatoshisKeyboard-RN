@@ -19,7 +19,7 @@ import {
 import { Icon } from '../components/Icon';
 
 // Screens
-import TerminalScreen from '../screens/TerminalScreen';
+import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
@@ -33,13 +33,13 @@ const Tab = createBottomTabNavigator<TerminalTabParamList>();
 const getMainScreenComponent = (moduleId: ModuleId) => {
   switch (moduleId) {
     case 'Terminal':
-      return TerminalScreen;
+      return TerminalScreenV2;
     case 'Market':
       return MarketScreen;
     case 'LFA':
       return LFAScreen;
     default:
-      return TerminalScreen;
+      return TerminalScreenV2;
   }
 };
 
@@ -163,6 +163,7 @@ const TerminalNavigator = () => {
           component={MainScreen}
           options={{
             headerTitle: moduleConfig.label,
+            headerShown: moduleConfig.label !== 'Terminal',
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),
@@ -228,7 +229,7 @@ const TerminalNavigator = () => {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: moderateScale(12),
+    fontSize: moderateScale(10),
     fontFamily: 'DMSans-SemiBold',
     marginTop: verticalScale(4),
   },
