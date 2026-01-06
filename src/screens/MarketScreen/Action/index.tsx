@@ -1,6 +1,5 @@
 import React, { useEffect, useCallback, memo } from 'react';
-import { Text, View, Vibration } from 'react-native';
-import PnLTag from '../../../components/PnLTag';
+import { View, Vibration } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
@@ -12,7 +11,6 @@ import { verticalScale } from '../../../utils/metrics';
 import MarginCard from './MarginCard';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
-import { useLiveTicker } from '../../../hook/useLiveTicker';
 import { SheetAPI } from '../../../store/sheetStore';
 import {
   useHarvestProfits,
@@ -22,8 +20,10 @@ import { useWallet } from '../../../hook/profile/profile.hook';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { TerminalTabParamList } from '../../../navigations/types';
 import { AppError } from '../../../utils/error';
-import { ThemedCoinPrice } from '../../../components/ThemedCoinPrice';
 import { ActionPanelHeader } from './ActionHeader';
+import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBody';
+import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
+import { useModuleStore } from '../../../store/moduleStore';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -122,14 +122,16 @@ const ActionPanel = () => {
           } GOLD to execute this action. You have ${currentBalance} GOLD.`
         : `Insufficient USD balance to open this position. You have ${currentBalance} USD.`;
 
-      const primaryLabel = "Top Up";
+      const primaryLabel = 'Top Up';
 
       // Gidilecek sayfa
       const handlePress = () => {
         if (isGold) {
-          navigation.navigate('Terminal', { screen: 'Caravan' } as any);
+          // Terminal modülüne geçiş yap ve ModuleMain'e navigate et
+          useModuleStore.getState().setSelectedModule('Terminal');
+          navigation.navigate('ModuleMain');
         } else {
-          navigation.navigate('Profile', { screen: 'Wallet' } as any); // Wallet sayfasına yönlendir
+          navigation.navigate('Profile', { screen: 'Wallet' });
         }
       };
 
@@ -241,17 +243,52 @@ const ActionPanel = () => {
     }
   }, [orderType, price, setPrice]);
 
-  const handleShort = useCallback(() => {
+  const executeShort = useCallback(() => {
     triggerCryptoHaptic('BEAR', leverage);
     setSide('SHORT');
     submitShort({ onError: handleOrderError });
   }, [setSide, submitShort, leverage, handleOrderError]);
 
-  const handleLong = useCallback(() => {
+  const executeLong = useCallback(() => {
     triggerCryptoHaptic('BULL', leverage);
     setSide('LONG');
     submitLong({ onError: handleOrderError });
   }, [setSide, submitLong, leverage, handleOrderError]);
+
+  const showLeverageWarning = useCallback((onConfirm: () => void) => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: (id: string) => (
+          <LeverageWarningBody id={id} onConfirm={onConfirm} />
+        ),
+      },
+      {
+        allowBackdropClose: true,
+        wrapWithBase: true,
+        snapPoints: ['50%'],
+        initialSnapIndex: 0,
+      },
+    );
+  }, []);
+
+  const handleShort = useCallback(async () => {
+    const shouldShow = await shouldShowLeverageWarning();
+    if (shouldShow) {
+      showLeverageWarning(executeShort);
+    } else {
+      executeShort();
+    }
+  }, [showLeverageWarning, executeShort]);
+
+  const handleLong = useCallback(async () => {
+    const shouldShow = await shouldShowLeverageWarning();
+    if (shouldShow) {
+      showLeverageWarning(executeLong);
+    } else {
+      executeLong();
+    }
+  }, [showLeverageWarning, executeLong]);
 
   const handleHarvestConfirm = useCallback(async () => {
     const costResult = await refetchHarvestCost();
