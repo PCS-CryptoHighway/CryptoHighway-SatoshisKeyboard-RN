@@ -60,7 +60,7 @@ const TabLabel: React.FC<{ children: string; focused: boolean }> = ({
         styles.tabLabel,
         {
           color: focused ? theme.colors.primary : theme.colors.onBackground,
-          fontFamily: focused ? 'DMSans-Bold' : 'DMSans-Medium',
+          fontFamily: focused ? 'DMSans-Bold' : 'DMSans-SemiBold',
         },
       ]}
     >
@@ -80,8 +80,8 @@ const TerminalNavigator = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const tabBarHeight =
-    verticalScale(55) +
-    (insets.bottom === 0 ? verticalScale(15) : insets.bottom);
+    verticalScale(60) +
+    (insets.bottom === 0 ? verticalScale(10) : insets.bottom);
 
   useEffect(() => {
     if (moduleConfig.state === 'locked') {
@@ -119,16 +119,7 @@ const TerminalNavigator = () => {
             backgroundColor: theme.colors.surface,
             height: tabBarHeight,
             borderTopWidth: 0,
-            paddingBottom: Platform.select({
-              android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
-              ios: insets.bottom,
-            }),
           },
-          tabBarItemStyle: {
-            justifyContent: 'center',
-            alignItems: 'center',
-          },
-          tabBarLabelPosition: 'beside-icon', // Forces vertical centering for text-only tabs
           headerShown: true,
           header: props => <TabBarHeader {...props} />,
         }}
@@ -217,10 +208,8 @@ const TerminalNavigator = () => {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: moderateScale(11),
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-SemiBold',
   },
 });
 

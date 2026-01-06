@@ -39,7 +39,10 @@ const ModuleSelectionMenu: React.FC<Props> = ({
   tabBarHeight,
 }) => {
   const { theme } = useTheme();
-  const nav = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
+  // Get the parent stack navigator for LockScreen navigation
+  const stackNav =
+    useNavigation<NativeStackNavigationProp<MainStackParamList>>();
+  // Get the tab navigator - we need to use getParent or navigate through TerminalTab
   const { selectedModule, setSelectedModule } = useModuleStore();
 
   const moduleList = useMemo(() => getModuleList(), []);
@@ -49,12 +52,14 @@ const ModuleSelectionMenu: React.FC<Props> = ({
     onClose();
 
     if (config.state === 'locked') {
-      nav.navigate('LockScreen', {
+      stackNav.navigate('LockScreen', {
         title: config.label,
         subtitle: config.lockMessage,
       });
     } else {
       setSelectedModule(moduleId);
+      // Navigate to ModuleMain through the TerminalTab nested navigator
+      stackNav.navigate('TerminalTab', { screen: 'ModuleMain' });
     }
   };
 
