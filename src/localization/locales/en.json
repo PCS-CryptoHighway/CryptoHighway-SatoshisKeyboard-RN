@@ -686,5 +686,32 @@
         "content": "For privacy-related inquiries:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nEmail: info@cryptohighway.app\nAddress: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
+  },
+  "sidebar": {
+    "profile": "Profile",
+    "sections": {
+      "account": {
+        "title": "Account",
+        "wallet": "Wallet",
+        "signals": "Signals",
+        "activity": "Activity"
+      },
+      "train": {
+        "title": "Train",
+        "crypto": "CryptoMarket",
+        "lfa": "LFA"
+      },
+      "games": {
+        "title": "Games",
+        "terminal": "Terminal",
+        "rift": "Rift (Soon)",
+        "fall": "Fall (Soon)"
+      },
+      "inventory": {
+        "title": "Inventory",
+        "items": "Items",
+        "nfts": "NFTs (Soon)"
+      }
+    }
   }
 }

@@ -17,6 +17,9 @@ export const COLORS = {
   surface2Active: '#031822', // FilterBar active item background
   textMutedDark: '#BEBEBE',
   textMutedDark2: '#8E8E8E',
+  textMutedDark3: '#787D8F',
+  sectionTitle: '#6D7E82',
+  sectionLabel: '#B9C7C7',
   border: '#2C2C2C',
   error: '#FF3B30',
   errorOpacity: '#FF3B3060',
@@ -30,4 +33,6 @@ export const COLORS = {
   purpleStart: '#C27AFF',
   purpleMid: '#DAB2FF',
   purpleEnd: '#AD46FF',
+
+  sidebarIcon: '#55666C',
 };

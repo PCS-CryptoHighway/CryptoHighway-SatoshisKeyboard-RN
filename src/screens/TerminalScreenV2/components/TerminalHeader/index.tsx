@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -7,13 +7,17 @@ import {
 } from '../../../../utils/metrics';
 import { Icon } from '../../../../components/Icon';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import { useSidebarStore } from '../../../../store/sidebarStore';
 
 const TerminalHeader = () => {
   const { theme } = useTheme();
+  const { open: openSidebar } = useSidebarStore();
   const color = theme.colors.onBackground;
   return (
     <View style={styles.header}>
-      <Text style={[styles.headerTitle, { color }]}>Terminal</Text>
+      <TouchableOpacity onPress={openSidebar} activeOpacity={0.7}>
+        <Text style={[styles.headerTitle, { color }]}>Terminal</Text>
+      </TouchableOpacity>
       <View style={styles.iconContainer}>
         <Icon name="clock-wise" height={24} width={24} />
         <Icon name="people" height={24} width={24} />
@@ -34,7 +38,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   iconContainer: {
     flexDirection: 'row',

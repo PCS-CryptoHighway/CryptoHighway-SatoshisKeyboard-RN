@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { moderateScale } from '../../../../utils/metrics';
+import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { COLORS } from '../../../../theme/colors';
 import { useTerminalStore, FilterType } from '../../store/terminalStore';
 import FilterItem from './FilterItem';
@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface2,
     borderRadius: moderateScale(12),
     padding: moderateScale(2.5),
+    height: verticalScale(33),
     borderWidth: 1,
-    borderColor: COLORS.surface2Active,
+    borderColor: COLORS.white + '1A',
   },
 });

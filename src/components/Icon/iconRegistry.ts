@@ -63,6 +63,11 @@ import Up from '../../assets/icons/up.svg';
 import UserSettings from '../../assets/icons/user-settings.svg';
 import Warning from '../../assets/icons/warning.svg';
 import Info2 from '../../assets/icons/info2.svg';
+import Activity from '../../assets/icons/activity.svg';
+import Robot from '../../assets/icons/robot.svg';
+import Store from '../../assets/icons/store.svg';
+import Swap from '../../assets/icons/swap.svg';
+import Box from '../../assets/icons/box.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -125,6 +130,11 @@ export const SvgIconMap = {
   'user-settings': UserSettings,
   warning: Warning,
   info2: Info2,
+  activity: Activity,
+  robot: Robot,
+  store: Store,
+  swap: Swap,
+  box: Box,
 } as const;
 
 // ===== PNG ICON MAP =====
@@ -142,6 +152,9 @@ export const PngIconMap = {
   // Swap icons
   'swap-active': require('../../assets/icons/swap-active.png'),
   'swap-inactive': require('../../assets/icons/swap-inactive.png'),
+
+  'swap-sell': require('../../assets/icons/swap-sell.png'),
+  'swap-buy': require('../../assets/icons/swap-buy.png'),
 } as const;
 
 // ===== TYPE DEFINITIONS =====

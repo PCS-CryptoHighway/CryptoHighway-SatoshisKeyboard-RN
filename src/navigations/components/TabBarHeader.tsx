@@ -8,7 +8,7 @@ import { TYPOGRAPHY } from '../../theme/typography';
 import { verticalScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { triggerFullRefresh } from '../../store/refreshStore';
+import { useSidebarStore } from '../../store/sidebarStore';
 import { useProfile } from '../../hook/profile/profile.hook';
 import { useUnreadCount } from '../../hook/notification.hook';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
@@ -23,6 +23,7 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { data: profile } = useProfile();
+  const openSidebar = useSidebarStore(state => state.open);
   const title =
     typeof options.headerTitle === 'string'
       ? options.headerTitle
@@ -33,8 +34,8 @@ const TabBarHeader: React.FC<TabHeaderProps> = ({
   };
 
   const handleTitlePress = useCallback(() => {
-    triggerFullRefresh(route.name);
-  }, [route.name]);
+    openSidebar();
+  }, [openSidebar]);
 
   return (
     <View
@@ -79,7 +80,9 @@ const Badge = () => {
   const countDisplay = unreadCount > 9 ? '+9' : unreadCount;
 
   return (
-    <View style={[styles.badgeContainer, { backgroundColor: theme.colors.error }]}>
+    <View
+      style={[styles.badgeContainer, { backgroundColor: theme.colors.error }]}
+    >
       <Text style={styles.badgeText}>{countDisplay}</Text>
     </View>
   );

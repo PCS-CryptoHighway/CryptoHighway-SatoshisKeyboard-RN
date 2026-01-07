@@ -1,12 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, Pressable } from 'react-native';
-import {
-  moderateScale,
-  horizontalScale,
-  verticalScale,
-} from '../../../../utils/metrics';
+import { StyleSheet, Pressable } from 'react-native';
+import { moderateScale } from '../../../../utils/metrics';
 import { COLORS } from '../../../../theme/colors';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import GradientText from '../../../../components/GradientText';
 
 type FilterItemProps = {
   label: string;
@@ -15,8 +11,6 @@ type FilterItemProps = {
 };
 
 const FilterItem = ({ label, isActive, onPress }: FilterItemProps) => {
-  const { theme } = useTheme();
-
   // Capitalize first letter
   const displayLabel = label.charAt(0).toUpperCase() + label.slice(1);
 
@@ -25,18 +19,13 @@ const FilterItem = ({ label, isActive, onPress }: FilterItemProps) => {
       style={[styles.container, isActive && styles.activeContainer]}
       onPress={onPress}
     >
-      <Text
-        style={[
-          styles.label,
-          {
-            color: isActive
-              ? theme.colors.onBackground
-              : theme.colors.text.muted,
-          },
-        ]}
+      <GradientText
+        color={['#0E7471', '#FFFFFF']}
+        fontSize={moderateScale(11)}
+        fontFamily="Inter-SemiBold"
       >
         {displayLabel}
-      </Text>
+      </GradientText>
     </Pressable>
   );
 };
@@ -46,8 +35,6 @@ export default FilterItem;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingVertical: verticalScale(10),
-    paddingHorizontal: horizontalScale(16),
     borderRadius: moderateScale(10),
     alignItems: 'center',
     justifyContent: 'center',
@@ -56,7 +43,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface2Active,
   },
   label: {
-    fontSize: moderateScale(14),
-    fontFamily: 'DMSans-SemiBold',
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-SemiBold',
   },
 });

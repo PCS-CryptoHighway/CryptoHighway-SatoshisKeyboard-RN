@@ -3,7 +3,6 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import ModuleSelectionMenu from './components/ModuleSelectionMenu';
 import TabBarHeader from './components/TabBarHeader';
 import { View, Text, StyleSheet } from 'react-native';
 import ActivityScreen from '../screens/ActivityScreen';
@@ -22,10 +21,12 @@ import { Icon } from '../components/Icon';
 import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
+import SignalScreen from '../screens/SignalScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { COLORS } from '../theme/colors';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
@@ -38,6 +39,8 @@ const getMainScreenComponent = (moduleId: ModuleId) => {
       return MarketScreen;
     case 'LFA':
       return LFAScreen;
+    case 'Signal':
+      return SignalScreen;
     default:
       return TerminalScreenV2;
   }
@@ -79,7 +82,6 @@ const TerminalNavigator = () => {
   const moduleConfig = useSelectedModuleConfig();
   const navigation =
     useNavigation<NativeStackNavigationProp<MainStackParamList>>();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const tabBarHeight =
     verticalScale(65) +
@@ -120,8 +122,9 @@ const TerminalNavigator = () => {
           tabBarStyle: {
             backgroundColor: theme.colors.background2,
             height: tabBarHeight,
-            borderTopWidth: 0,
+            borderTopWidth: 0.5,
             paddingTop: verticalScale(8),
+            borderColor: COLORS.white + '1A',
           },
           tabBarItemStyle: {
             justifyContent: 'center',
@@ -181,9 +184,6 @@ const TerminalNavigator = () => {
                 triggerFullRefresh(selectedModule);
               }
             },
-            tabLongPress: _e => {
-              setIsMenuOpen(true);
-            },
           })}
         />
 
@@ -216,13 +216,6 @@ const TerminalNavigator = () => {
 
       {/* Global LFA Overlay */}
       {shouldShowLFA && <LFA />}
-
-      {/* Module Selection Menu (Modal) */}
-      <ModuleSelectionMenu
-        visible={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        tabBarHeight={tabBarHeight}
-      />
     </View>
   );
 };

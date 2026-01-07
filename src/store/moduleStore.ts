@@ -7,6 +7,7 @@ export type ModuleId =
   | 'Terminal'
   | 'Market'
   | 'LFA'
+  | 'Signal'
   | 'CryptoHighway'
   | 'MineRift'
   | 'MergeFall'
@@ -35,6 +36,11 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
   LFA: {
     id: 'LFA',
     label: 'LFA',
+    state: 'active',
+  },
+  Signal: {
+    id: 'Signal',
+    label: 'Signal',
     state: 'active',
   },
   CryptoHighway: {
