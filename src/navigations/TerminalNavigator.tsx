@@ -117,7 +117,7 @@ const TerminalNavigator = () => {
     <View style={{ flex: 1 }}>
       <Tab.Navigator
         initialRouteName="ModuleMain"
-        backBehavior="history"
+        backBehavior="initialRoute"
         screenOptions={{
           tabBarStyle: {
             backgroundColor: theme.colors.background2,

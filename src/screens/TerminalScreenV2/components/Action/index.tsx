@@ -8,6 +8,8 @@ import {
   horizontalScale,
 } from '../../../../utils/metrics';
 import NumpadItem from './NumpadItem';
+import { useTerminalStore } from '../../store/terminalStore';
+import { useWallet } from '../../../../hook/profile/profile.hook';
 
 const NUMPAD_LAYOUT = [
   [
@@ -38,10 +40,54 @@ const NUMPAD_LAYOUT = [
 
 const Action = () => {
   const { theme } = useTheme();
+  const { data: wallet } = useWallet();
+  const appendDigit = useTerminalStore(s => s.appendDigit);
+  const appendDecimal = useTerminalStore(s => s.appendDecimal);
+  const removeDigit = useTerminalStore(s => s.removeDigit);
+  const clear = useTerminalStore(s => s.clear);
+  const setMax = useTerminalStore(s => s.setMax);
+  const applyPercentage = useTerminalStore(s => s.applyPercentage);
+
+  // Gerçek USD bakiyesi
+  const maxBalance = parseFloat(wallet?.usdBalance ?? '0');
 
   const handleNumpadPress = (value: string) => {
-    console.log('Numpad pressed:', value);
-    // TODO: Handle numpad input
+    // Sayı tuşları
+    if (/^[0-9]$/.test(value)) {
+      appendDigit(value);
+      return;
+    }
+
+    // Virgül = ondalık
+    if (value === ',') {
+      appendDecimal();
+      return;
+    }
+
+    // Backspace
+    if (value === 'backspace') {
+      removeDigit();
+      return;
+    }
+
+    // CLEAR
+    if (value === 'CLEAR') {
+      clear();
+      return;
+    }
+
+    // MAX - gerçek bakiyeyi kullan
+    if (value === 'MAX') {
+      setMax(maxBalance);
+      return;
+    }
+
+    // Yüzde butonları (%55, %73) - gerçek bakiyeden hesapla
+    if (value.startsWith('%')) {
+      const percent = parseInt(value.slice(1), 10);
+      applyPercentage(percent, maxBalance);
+      return;
+    }
   };
 
   const handleActionPress = () => {

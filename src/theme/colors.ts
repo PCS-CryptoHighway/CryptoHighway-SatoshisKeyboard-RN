@@ -8,6 +8,7 @@ export const COLORS = {
   white2: '#F0F0F0',
   black: '#121212',
   black2: '#021118', // Yeni sayfalar için background2
+  black3: 'rgba(0, 3, 4, 0.29)', // Sidebar bottom button background
   dark: '#000000',
   surfaceDark: '#2E2E2E',
   surfaceDark2: '#1E1E1E',

@@ -1,14 +1,17 @@
 import { View, StyleSheet, Image, Text } from 'react-native';
 import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import { useTerminalStore } from '../../store/terminalStore';
 
 const Display = () => {
   const { theme } = useTheme();
   const color = theme.colors.onBackground;
+  const displayValue = useTerminalStore(s => s.displayValue);
+
   return (
     <View style={styles.container}>
       <Image style={styles.itemImage} />
-      <Text style={[styles.amountText, { color }]}>$121,234,123.23</Text>
+      <Text style={[styles.amountText, { color }]}>${displayValue}</Text>
       <Text
         style={[styles.goldAmountText, { color: theme.colors.text.muted3 }]}
       >

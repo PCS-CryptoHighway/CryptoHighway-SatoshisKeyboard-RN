@@ -6,12 +6,14 @@ import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import InformationDisplay from './components/InformationDisplay';
 import Action from './components/Action';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const TerminalScreenV2 = () => {
   const { theme } = useTheme();
   const backgroundColor = theme.colors.background2;
+  const { top } = useSafeAreaInsets();
   return (
-    <View style={[styles.container, { backgroundColor }]}>
+    <View style={[styles.container, { backgroundColor, paddingTop: top }]}>
       <TerminalHeader />
       <FilterBar />
       <Spacer height={verticalScale(8)} />

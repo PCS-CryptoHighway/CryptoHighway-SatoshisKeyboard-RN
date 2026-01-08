@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View, Text } from 'react-native';
+import { Image, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -7,21 +7,34 @@ import {
 import { Icon } from '../../../../components/Icon';
 import { COLORS } from '../../../../theme/colors';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import Spacer from '../../../../components/Spacer';
+import { useWallet } from '../../../../hook/profile/profile.hook';
+import { formatDisplayValue } from '../../store/terminalStore';
 
 const BaseAsset = () => {
   const { theme } = useTheme();
   const color = theme.colors.onBackground;
+  const { data: wallet } = useWallet();
+
+  // USD bakiyesini formatla
+  const usdBalance = wallet?.usdBalance ?? '0';
+  const formattedBalance = formatDisplayValue(usdBalance);
+
   return (
-    <View style={styles.baseAssetContainer}>
+    <TouchableOpacity style={styles.baseAssetContainer}>
       <Image style={styles.baseAssetImage} />
       <View style={styles.baseAssetInfoContainer}>
         <Text style={[styles.baseAssetName, { color }]}>USD</Text>
         <View style={styles.baseAssetAmountContainer}>
           <Icon name="wallet" height={12} width={12} color={'#343330'} />
-          <Text style={[styles.baseAssetAmount, { color }]}>100</Text>
+          <Text style={[styles.baseAssetAmount, { color }]}>
+            {formattedBalance}
+          </Text>
         </View>
       </View>
-    </View>
+      <Spacer width={horizontalScale(8)} />
+      <Icon name="right" height={14} width={8} color={COLORS.sectionTitle} />
+    </TouchableOpacity>
   );
 };
 

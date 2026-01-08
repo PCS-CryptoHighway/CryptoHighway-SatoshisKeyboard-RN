@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { COLORS } from '../../theme/colors';
-import { moderateScale, verticalScale } from '../../utils/metrics';
+import { moderateScale } from '../../utils/metrics';
 
 type SectionTitleProps = {
   title: string;
@@ -9,7 +9,7 @@ type SectionTitleProps = {
 
 const SectionTitle = ({ title }: SectionTitleProps) => {
   return (
-    <View style={styles.container}>
+    <View>
       <Text style={styles.title}>{title}</Text>
     </View>
   );
@@ -18,9 +18,6 @@ const SectionTitle = ({ title }: SectionTitleProps) => {
 export default SectionTitle;
 
 const styles = StyleSheet.create({
-  container: {
-    marginBottom: verticalScale(8),
-  },
   title: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
