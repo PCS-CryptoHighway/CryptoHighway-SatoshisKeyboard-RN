@@ -36,7 +36,7 @@ export const darkTheme: Theme = {
     surfaceVariant2: COLORS.surfaceDark2,
     onSurfaceVariant: COLORS.white,
     secondary: COLORS.secondary,
-    background: COLORS.black,
+    background: COLORS.black2,
     onBackground: COLORS.white2,
     error: COLORS.error,
     errorOpacity: COLORS.errorOpacity,
