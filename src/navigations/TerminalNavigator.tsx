@@ -166,7 +166,8 @@ const TerminalNavigator = () => {
           component={MainScreen}
           options={{
             headerTitle: moduleConfig.label,
-            headerShown: moduleConfig.label !== 'Terminal',
+            headerShown:
+              selectedModule !== 'LFA' && moduleConfig.label !== 'Terminal',
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),
@@ -214,8 +215,8 @@ const TerminalNavigator = () => {
         />
       </Tab.Navigator>
 
-      {/* Global LFA Overlay */}
-      {shouldShowLFA && <LFA />}
+      {/* Global LFA Overlay - Temporarily disabled */}
+      {/* {shouldShowLFA && <LFA />} */}
     </View>
   );
 };

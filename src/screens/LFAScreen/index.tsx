@@ -1,156 +1,113 @@
-import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
-import React, { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+/**
+ * LFAScreen - Main game screen for LFA (Laser Focus Again)
+ *
+ * OPTIMIZED: Uses LFAAnimatedProvider for SharedValue-based combo updates
+ * This eliminates re-renders on tap for HUD components
+ */
+
+import React, { useEffect, useRef, useCallback } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useLFAGameStore } from '../../store/LFA/LFAStore';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import SubHeader from '../../components/SubHeader';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../../utils/metrics';
-import {
-  useLFAStore,
-  LFAVisibility,
-  LFAPosition,
-} from '../../store/LFA/LFAStore';
-import LFAStats from './LFAStats';
-import Spacer from '../../components/Spacer';
+import { horizontalScale } from '../../utils/metrics';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LFAAnimatedProvider } from '../../contexts/LFAAnimatedContext';
+import { TheCore } from '../../components/LFAGame';
+import { HUD } from '../../components/LFAGame';
+import { ControlDeck } from '../../components/LFAGame';
+import { LaserOrbit } from '../../components/LFAGame';
+import { FloatingText } from '../../components/LFAGame';
+import { UpgradeModal } from '../../components/LFAGame';
 
-const LFAScreen = () => {
+const TICK_INTERVAL_MS = 250;
+
+const LFAScreenContent: React.FC = () => {
   const { theme } = useTheme();
-  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const tick = useLFAGameStore(state => state.tick);
 
-  const visibility = useLFAStore(state => state.visibility);
-  const setVisibility = useLFAStore(state => state.setVisibility);
+  const cpsRef = useRef(useLFAGameStore.getState().totalCps);
+  const tickIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const position = useLFAStore(state => state.position);
-  const setPosition = useLFAStore(state => state.setPosition);
+  useEffect(() => {
+    const unsubscribe = useLFAGameStore.subscribe(state => {
+      cpsRef.current = state.totalCps;
+    });
+    return () => unsubscribe();
+  }, []);
 
-  const visibilityOptions = useMemo(
-    () => [
-      {
-        value: 'everywhere',
-        label: t('lfa.visibility.everywhere.label'),
-        icon: '🌐',
-      },
-      {
-        value: 'signalOnly',
-        label: t('lfa.visibility.signalOnly.label'),
-        icon: '📡',
-      },
-      { value: 'hidden', label: t('lfa.visibility.hidden.label'), icon: '🚫' },
-    ],
-    [t],
-  );
+  useEffect(() => {
+    tickIntervalRef.current = setInterval(() => {
+      if (cpsRef.current > 0) {
+        tick(TICK_INTERVAL_MS / 1000);
+      }
+    }, TICK_INTERVAL_MS);
 
-  const positionOptions = useMemo(
-    () => [
-      { value: 'top-center', label: t('lfa.position.top.label'), icon: '⬆️' },
-      {
-        value: 'bottom-center',
-        label: t('lfa.position.bottom.label'),
-        icon: '⬇️',
-      },
-      { value: 'left-center', label: t('lfa.position.left.label'), icon: '⬅️' },
-      {
-        value: 'right-center',
-        label: t('lfa.position.right.label'),
-        icon: '➡️',
-      },
-    ],
-    [t],
-  );
+    return () => {
+      if (tickIntervalRef.current) {
+        clearInterval(tickIntervalRef.current);
+      }
+    };
+  }, [tick]);
 
-  const renderOptionRow = (
-    options: any[],
-    currentValue: string,
-    onSelect: (val: any) => void,
-  ) => (
-    <View
-      style={[
-        styles.rowContainer,
-        {
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.surfaceVariant,
-        },
-      ]}
-    >
-      {options.map((option, index) => {
-        const isSelected = currentValue === option.value;
-        const isLast = index === options.length - 1;
-        return (
-          <View key={option.value} style={{ flex: 1 }}>
-            <Pressable
-              style={[
-                styles.rowOption,
-                isSelected && { backgroundColor: theme.colors.primary + '15' },
-              ]}
-              onPress={() => onSelect(option.value)}
-            >
-              <Text style={styles.optionIcon}>{option.icon}</Text>
-              <Text
-                style={[
-                  styles.optionLabel,
-                  {
-                    color: isSelected
-                      ? theme.colors.primary
-                      : theme.colors.onBackground,
-                  },
-                ]}
-              >
-                {option.label}
-              </Text>
-            </Pressable>
-            {!isLast && (
-              <View
-                style={[
-                  styles.innerDivider,
-                  { backgroundColor: theme.colors.surfaceVariant },
-                ]}
-              />
-            )}
-          </View>
-        );
-      })}
-    </View>
-  );
+  const handleOverloadComplete = useCallback((usdEarned: number) => {
+    console.log(`Overload completed! Earned: $${usdEarned}`);
+  }, []);
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[
+        styles.container,
+        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+      ]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <LFAStats />
-
-        <View style={styles.settingsWrapper}>
-          <Text
-            style={[styles.sectionHeader, { color: theme.colors.text.muted2 }]}
-          >
-            {t('lfa.sections.visibility').toUpperCase()}
-          </Text>
-          {renderOptionRow(visibilityOptions, visibility, setVisibility)}
-
-          <Spacer height={verticalScale(24)} />
-
-          <Text
-            style={[styles.sectionHeader, { color: theme.colors.text.muted2 }]}
-          >
-            {t('lfa.sections.position').toUpperCase()}
-          </Text>
-          {renderOptionRow(positionOptions, position, setPosition)}
-
-          <Spacer height={verticalScale(20)} />
-          <Text style={[styles.infoText, { color: theme.colors.text.muted2 }]}>
-            {t('lfa.settings.subtitle')}
-          </Text>
+      <FloatingText />
+      <View style={styles.hudSection}>
+        <HUD />
+      </View>
+      <View style={styles.arenaSection}>
+        <View style={styles.coreContainer}>
+          <LaserOrbit />
+          <TheCore />
         </View>
-      </ScrollView>
+      </View>
+      <View style={styles.controlDeckSection}>
+        <ControlDeck onOverloadComplete={handleOverloadComplete} />
+      </View>
+      <UpgradeModal />
     </View>
+  );
+};
+
+// Helper function to calculate laser investment for overload value
+const getLaserInvestment = (): number => {
+  const state = useLFAGameStore.getState();
+  let investment = 0;
+  ([1, 2, 3, 4, 5] as const).forEach(tier => {
+    const count = state.ownedLasers[tier];
+    const baseCost =
+      tier === 1
+        ? 10
+        : tier === 2
+        ? 100
+        : tier === 3
+        ? 500
+        : tier === 4
+        ? 2500
+        : 10000;
+    for (let i = 0; i < count; i++) {
+      investment += Math.floor(baseCost * Math.pow(1.15, i));
+    }
+  });
+  return investment;
+};
+
+// Main screen wrapped with AnimatedProvider
+const LFAScreen: React.FC = () => {
+  return (
+    <LFAAnimatedProvider getLaserInvestment={getLaserInvestment}>
+      <LFAScreenContent />
+    </LFAAnimatedProvider>
   );
 };
 
@@ -159,49 +116,23 @@ export default LFAScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    padding: horizontalScale(16),
   },
-  scrollContent: {
-    paddingBottom: verticalScale(40),
+  hudSection: {
+    flex: 1,
+    justifyContent: 'center',
   },
-  settingsWrapper: {
-    paddingHorizontal: horizontalScale(16),
-    marginTop: verticalScale(16),
-  },
-  sectionHeader: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: moderateScale(12),
-    letterSpacing: 1.2,
-    marginBottom: verticalScale(8),
-    marginLeft: horizontalScale(4),
-  },
-  rowContainer: {
-    borderRadius: moderateScale(14),
-    borderWidth: 1,
-    overflow: 'hidden',
-  },
-  rowOption: {
-    flexDirection: 'row',
+  arenaSection: {
+    flex: 2,
     alignItems: 'center',
-    paddingVertical: verticalScale(14),
-    paddingHorizontal: horizontalScale(16),
+    justifyContent: 'center',
   },
-  innerDivider: {
-    height: 1,
-    marginHorizontal: horizontalScale(16),
+  coreContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  optionIcon: {
-    fontSize: moderateScale(18),
-    marginRight: horizontalScale(12),
-  },
-  optionLabel: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: moderateScale(14),
-  },
-  infoText: {
-    fontFamily: 'DMSans-Regular',
-    fontSize: moderateScale(13),
-    textAlign: 'center',
-    paddingHorizontal: horizontalScale(20),
-    lineHeight: moderateScale(18),
+  controlDeckSection: {
+    flex: 1,
+    justifyContent: 'flex-start',
   },
 });
