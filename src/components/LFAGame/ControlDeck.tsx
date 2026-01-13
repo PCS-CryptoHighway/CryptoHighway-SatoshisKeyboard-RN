@@ -15,9 +15,9 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
 import ItemSlots from './ItemSlots';
 import OverloadButton from './OverloadButton';
+import { openUpgradeSheet } from '../Sheet/UpgradeBody';
 
 // Colors
 const COLORS = {
@@ -38,10 +38,6 @@ const ControlDeck: React.FC<ControlDeckProps> = ({
   onUpgradePress,
   onOverloadComplete,
 }) => {
-  const setUpgradeModalOpen = useLFAGameStore(
-    state => state.setUpgradeModalOpen,
-  );
-
   // Upgrade button animation
   const upgradeScale = useSharedValue(1);
 
@@ -55,7 +51,7 @@ const ControlDeck: React.FC<ControlDeckProps> = ({
 
   const handleUpgradePressOut = () => {
     upgradeScale.value = withSpring(1, { damping: 15, stiffness: 300 });
-    setUpgradeModalOpen(true);
+    openUpgradeSheet();
     onUpgradePress?.();
   };
 

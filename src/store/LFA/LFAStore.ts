@@ -72,7 +72,7 @@ export interface LFAGameState {
     value: number;
     x: number;
     y: number;
-    type: 'manual' | 'auto';
+    type: 'manual' | 'auto' | 'crit';
   }>;
 
   // Actions
@@ -277,8 +277,22 @@ export const useLFAGameStore = create<LFAGameState>()(
         const state = get();
         const now = Date.now();
 
-        // Calculate manual combo dealt
-        const comboGain = state.baseCpt;
+        // Check if Prism Refractor is active (x1.5 laser efficiency)
+        const hasPrismRefractor = state.equippedItems.some(
+          item => item.type === 'prism_refractor' && item.isActive,
+        );
+        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
+
+        // Check if Critical Overdrive is active (5% chance for x10 crit)
+        const hasCriticalOverdrive = state.equippedItems.some(
+          item => item.type === 'critical_overdrive' && item.isActive,
+        );
+        const isCriticalHit = hasCriticalOverdrive && Math.random() < 0.05;
+        const critMultiplier = isCriticalHit ? 10 : 1;
+
+        // Calculate manual combo dealt with all multipliers
+        const baseCombo = state.baseCpt * prismMultiplier;
+        const comboGain = Math.floor(baseCombo * critMultiplier);
 
         // Update manual accumulator for Momentum Lens
         let newManualAccumulator = state.manualComboAccumulator + comboGain;
@@ -309,7 +323,7 @@ export const useLFAGameStore = create<LFAGameState>()(
               value: comboGain,
               x: position.x,
               y: position.y,
-              type: 'manual' as const,
+              type: isCriticalHit ? ('crit' as const) : ('manual' as const),
             }
           : null;
 
@@ -353,7 +367,13 @@ export const useLFAGameStore = create<LFAGameState>()(
 
         if (state.totalCps <= 0) return;
 
-        const comboFromCps = state.totalCps * deltaTime;
+        // Check if Prism Refractor is active (x1.5 laser efficiency for CPS too)
+        const hasPrismRefractor = state.equippedItems.some(
+          item => item.type === 'prism_refractor' && item.isActive,
+        );
+        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
+
+        const comboFromCps = state.totalCps * deltaTime * prismMultiplier;
 
         if (comboFromCps > 0) {
           set({

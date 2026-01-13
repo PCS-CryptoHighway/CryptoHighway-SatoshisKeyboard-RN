@@ -15,9 +15,7 @@ import { LFAAnimatedProvider } from '../../contexts/LFAAnimatedContext';
 import { TheCore } from '../../components/LFAGame';
 import { HUD } from '../../components/LFAGame';
 import { ControlDeck } from '../../components/LFAGame';
-import { LaserOrbit } from '../../components/LFAGame';
 import { FloatingText } from '../../components/LFAGame';
-import { UpgradeModal } from '../../components/LFAGame';
 
 const TICK_INTERVAL_MS = 250;
 
@@ -67,14 +65,12 @@ const LFAScreenContent: React.FC = () => {
       </View>
       <View style={styles.arenaSection}>
         <View style={styles.coreContainer}>
-          <LaserOrbit />
           <TheCore />
         </View>
       </View>
       <View style={styles.controlDeckSection}>
         <ControlDeck onOverloadComplete={handleOverloadComplete} />
       </View>
-      <UpgradeModal />
     </View>
   );
 };

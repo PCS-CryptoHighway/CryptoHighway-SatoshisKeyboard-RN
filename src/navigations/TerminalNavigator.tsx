@@ -166,8 +166,7 @@ const TerminalNavigator = () => {
           component={MainScreen}
           options={{
             headerTitle: moduleConfig.label,
-            headerShown:
-              selectedModule !== 'LFA' && moduleConfig.label !== 'Terminal',
+            headerShown: selectedModule && moduleConfig.label !== 'Terminal',
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),

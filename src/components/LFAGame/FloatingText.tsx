@@ -29,6 +29,7 @@ interface FloatingTextItemProps {
   value: number;
   x: number;
   y: number;
+  type: 'manual' | 'auto' | 'crit';
   onComplete: (id: string) => void;
 }
 
@@ -37,14 +38,15 @@ const FloatingTextItem: React.FC<FloatingTextItemProps> = ({
   value,
   x,
   y,
+  type,
   onComplete,
 }) => {
   const opacity = useSharedValue(1);
   const translateY = useSharedValue(0);
-  const scale = useSharedValue(value >= 10 ? 1.5 : 1);
+  const isCritical = type === 'crit';
+  const scale = useSharedValue(isCritical ? 1.5 : 1);
 
-  const isCritical = value >= 10;
-  const displayText = isCritical ? `+${value}!` : `+${value}`;
+  const displayText = isCritical ? `CRIT! +${value}` : `+${value}`;
   const color = isCritical ? VALUE_COLORS.critical : VALUE_COLORS.normal;
 
   useEffect(() => {
@@ -119,6 +121,7 @@ const FloatingText: React.FC = () => {
           value={ft.value}
           x={ft.x}
           y={ft.y}
+          type={ft.type}
           onComplete={handleComplete}
         />
       ))}

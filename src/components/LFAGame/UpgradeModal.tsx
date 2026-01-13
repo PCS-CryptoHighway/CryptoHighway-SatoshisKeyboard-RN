@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   },
   laserColorBar: {
     width: horizontalScale(4),
-    height: '100%',
+    height: verticalScale(40),
     borderRadius: 2,
     marginRight: horizontalScale(12),
   },

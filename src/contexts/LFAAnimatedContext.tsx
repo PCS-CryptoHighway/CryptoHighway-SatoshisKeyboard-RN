@@ -57,37 +57,24 @@ export const LFAAnimatedProvider: React.FC<LFAAnimatedProviderProps> = ({
     return Math.floor(usdValue * 100) / 100;
   }, []);
 
-  // Sync combo from store on mount and subscribe to CPS tick updates
+  // Sync combo from store on mount and subscribe to all combo changes
   useEffect(() => {
     // Initial sync
     const initialCombo = useLFAGameStore.getState().combo;
     comboValue.value = initialCombo;
     laserInvestmentRef.current = getLaserInvestment();
 
-    // Subscribe to store combo changes
+    // Subscribe to store combo changes - ALWAYS sync to prevent drift
     const unsubscribe = useLFAGameStore.subscribe((state, prevState) => {
       // Update laser investment when lasers change
       if (state.ownedLasers !== prevState.ownedLasers) {
         laserInvestmentRef.current = getLaserInvestment();
       }
 
-      // SYNC LOGIC:
-
-      // 1. Initial Hydration Sync: If local is 0 but store has value (app launch)
-      if (comboValue.value === 0 && state.combo > 0) {
+      // Always sync comboValue from store to prevent drift
+      // This ensures HUD and UpgradeBody show the same value
+      if (state.combo !== comboValue.value) {
         comboValue.value = state.combo;
-        return;
-      }
-
-      // 2. CPS Tick Sync: If CPS is active, sync from store to keep drift in check
-      // We check if change is NOT from manual tap (simplified check)
-      if (state.totalCps > 0 && state.combo !== prevState.combo) {
-        // If the difference is small (likely a tick update), sync it
-        // This prevents overwriting the immediate visual feedback of rapid manual taps too often
-        const diff = Math.abs(state.combo - comboValue.value);
-        if (diff < state.baseCpt * 5) {
-          comboValue.value = state.combo;
-        }
       }
     });
 
