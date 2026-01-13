@@ -18,4 +18,11 @@ export interface ILFAGameItem {
   description?: string;
   imageUrl?: string;
   metadata: ItemMetadata;
+  equippedSlot: number | null;
+}
+
+export interface EquipItemPayload {
+  userItemId: string;
+  gameSlug: string;
+  slot: number;
 }

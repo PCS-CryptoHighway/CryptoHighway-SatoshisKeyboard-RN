@@ -70,11 +70,8 @@ const formatScore = (
   }
 
   if (title === 'lfa') {
-    if ('mr' in item) {
-      return `${formatNumberShort(numValue)}(MR ${parseFloat(item.mr).toFixed(
-        2,
-      )})`;
-    }
+    // LFA için score = combo, sadece formatla
+    return formatNumberShort(numValue);
   }
 
   return score;
@@ -222,11 +219,7 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
         </View>
       </View>
 
-      <View
-        style={[
-          styles.container,
-        ]}
-      >
+      <View style={[styles.container]}>
         <FlatList
           data={entries}
           keyExtractor={item => item.id}
@@ -312,7 +305,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'flex-end',
   },
-  
+
   headerContainer: {
     flexDirection: 'row',
     marginTop: verticalScale(16),
