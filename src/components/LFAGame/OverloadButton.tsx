@@ -23,6 +23,7 @@ import {
 import { useLFAGameStore } from '../../store/LFA/LFAStore';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedOverloadText from './AnimatedOverloadText';
+import { useLFAClaim } from '../../hook/LFA/lfa.hook';
 
 const HOLD_DURATION = 1500;
 
@@ -41,6 +42,12 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
 }) => {
   const overload = useLFAGameStore(state => state.overload);
   const combo = useLFAGameStore(state => state.combo);
+  const calculateOverloadValue = useLFAGameStore(
+    state => state.calculateOverloadValue,
+  );
+
+  // Backend claim mutation - invalidates wallet on success
+  const { mutateAsync: claimLfa } = useLFAClaim();
 
   // Get SharedValue for display
   const { overloadValue, resetValues } = useLFAAnimatedValues();
@@ -52,7 +59,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
 
   const canOverload = combo > 0;
 
-  const triggerOverload = useCallback(() => {
+  const triggerOverload = useCallback(async () => {
     if (!canOverload) return;
 
     ReactNativeHapticFeedback.trigger('notificationSuccess', {
@@ -60,22 +67,46 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
       ignoreAndroidSystemSettings: false,
     });
 
-    const earned = overload();
+    // Hesapla overload değerini
+    const earned = calculateOverloadValue();
+    const currentCombo = Math.floor(combo); // Integer olarak gönder
 
-    // Reset SharedValues
-    resetValues();
+    if (currentCombo <= 0) return;
 
-    if (earned > 0) {
-      Alert.alert(
-        '⚡ OVERLOAD COMPLETE',
-        `You earned $${earned.toFixed(
-          2,
-        )} Virtual USD!\n\nYour game has been reset.`,
-        [{ text: 'OK', style: 'default' }],
-      );
-      onOverloadComplete?.(earned);
+    try {
+      // Backend'e combo gönder - cüzdana USD eklenecek ve wallet invalidate edilecek
+      await claimLfa({ combo: currentCombo });
+
+      // Local state'i resetle
+      overload();
+
+      // Reset SharedValues
+      resetValues();
+
+      if (earned > 0) {
+        Alert.alert(
+          '⚡ OVERLOAD COMPLETE',
+          `You earned $${earned.toFixed(
+            2,
+          )} Virtual USD!\n\nYour game has been reset.`,
+          [{ text: 'OK', style: 'default' }],
+        );
+        onOverloadComplete?.(earned);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Failed to claim overload. Please try again.', [
+        { text: 'OK', style: 'default' },
+      ]);
     }
-  }, [canOverload, overload, resetValues, onOverloadComplete]);
+  }, [
+    canOverload,
+    combo,
+    calculateOverloadValue,
+    claimLfa,
+    overload,
+    resetValues,
+    onOverloadComplete,
+  ]);
 
   const handlePressIn = useCallback(() => {
     if (!canOverload) return;

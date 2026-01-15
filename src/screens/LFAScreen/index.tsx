@@ -3,6 +3,8 @@
  *
  * OPTIMIZED: Uses LFAAnimatedProvider for SharedValue-based combo updates
  * This eliminates re-renders on tap for HUD components
+ *
+ * NOTE: Offline earnings are claimed automatically in LFAStore's onRehydrateStorage callback
  */
 
 import React, { useEffect, useRef, useCallback } from 'react';
@@ -24,19 +26,18 @@ const LFAScreenContent: React.FC = () => {
   const insets = useSafeAreaInsets();
   const tick = useLFAGameStore(state => state.tick);
 
-  const cpsRef = useRef(useLFAGameStore.getState().totalCps);
   const tickIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => {
-    const unsubscribe = useLFAGameStore.subscribe(state => {
-      cpsRef.current = state.totalCps;
-    });
-    return () => unsubscribe();
-  }, []);
+  // Note: Offline earnings are now claimed automatically in onRehydrateStorage
+  // when the store hydrates from AsyncStorage. No need to handle it here.
 
+  // Start CPS tick loop
+  // Read directly from store to avoid stale ref after hydration
   useEffect(() => {
     tickIntervalRef.current = setInterval(() => {
-      if (cpsRef.current > 0) {
+      // Get fresh value from store each tick to handle hydration
+      const currentCps = useLFAGameStore.getState().totalCps;
+      if (currentCps > 0) {
         tick(TICK_INTERVAL_MS / 1000);
       }
     }, TICK_INTERVAL_MS);
@@ -79,18 +80,22 @@ const LFAScreenContent: React.FC = () => {
 const getLaserInvestment = (): number => {
   const state = useLFAGameStore.getState();
   let investment = 0;
-  ([1, 2, 3, 4, 5] as const).forEach(tier => {
-    const count = state.ownedLasers[tier];
-    const baseCost =
-      tier === 1
-        ? 10
-        : tier === 2
-        ? 100
-        : tier === 3
-        ? 500
-        : tier === 4
-        ? 2500
-        : 10000;
+  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).forEach(tier => {
+    const count = state.ownedLasers[tier] || 0;
+    // Use baseCost from store's calculateOverloadValue logic
+    const baseCosts: Record<number, number> = {
+      1: 10,
+      2: 100,
+      3: 500,
+      4: 2500,
+      5: 10000,
+      6: 15,
+      7: 150,
+      8: 750,
+      9: 3500,
+      10: 15000,
+    };
+    const baseCost = baseCosts[tier] || 100;
     for (let i = 0; i < count; i++) {
       investment += Math.floor(baseCost * Math.pow(1.15, i));
     }

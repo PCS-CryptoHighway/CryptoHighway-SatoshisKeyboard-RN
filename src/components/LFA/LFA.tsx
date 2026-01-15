@@ -5,7 +5,7 @@ import { useLFAStore } from '../../store/LFA/LFAStore';
 import ClaimButton from './ClaimButton';
 import ClickerButton from './ClickerButton';
 import OnegetsuIndicator from './OnegetsuIndicator';
-import { useLFAGameItems } from '../../hook/LFA/lfa.hook';
+import { useEquippedLFAItems } from '../../hook/LFA/lfa.hook';
 import {
   horizontalScale,
   moderateScale,
@@ -34,13 +34,15 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
   const previousTimeRef = useRef<number | undefined>(undefined);
   const cpsRef = useRef<number>(cps);
 
-  const { data: inventoryData, isLoading } = useLFAGameItems();
+  // Fetch equipped items from backend
+  const { data: equippedItemsData, isLoading } = useEquippedLFAItems();
 
+  // Sync backend items to store
   useEffect(() => {
-    if (inventoryData?.data) {
-      setItems(inventoryData.data);
+    if (equippedItemsData?.data) {
+      setItems(equippedItemsData.data);
     }
-  }, [inventoryData, setItems]);
+  }, [equippedItemsData, setItems]);
 
   useEffect(() => {
     cpsRef.current = cps;

@@ -15,7 +15,7 @@ import { useAuthStore } from '../authStore';
 
 // ============== TYPES ==============
 
-export type LaserTier = 1 | 2 | 3 | 4 | 5;
+export type LaserTier = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 export type LaserType = 'cps' | 'cpt'; // CPS boosting or CPT boosting
 
 export interface LaserConfig {
@@ -32,13 +32,29 @@ export type ItemType =
   | 'prism_refractor'
   | 'critical_overdrive';
 
+// Backend item structure
 export interface LFAItem {
   id: string;
-  type: ItemType;
+  itemCode: string;
   name: string;
-  description: string;
+  description?: string;
+  imageUrl?: string;
+  metadata: {
+    color?: string;
+    effects?: Array<{
+      type: string;
+      value?: number;
+      chance?: number;
+      multiplier?: number;
+      threshold?: number;
+      bonus?: number;
+    }>;
+  };
+  equippedSlot: number | null; // null = not equipped, 0-2 = slot index
+  // Derived for game logic
   isActive: boolean;
-  color: string; // Item's unique color for UI
+  type: ItemType;
+  color: string;
 }
 
 export interface LFAGameState {
@@ -65,6 +81,9 @@ export interface LFAGameState {
   // Economy
   totalUsdEarned: number;
 
+  // Idle System
+  lastTickTime: number; // Last time CPS was calculated (for offline earnings)
+
   // UI State
   isUpgradeModalOpen: boolean;
   floatingTexts: Array<{
@@ -84,6 +103,10 @@ export interface LFAGameState {
   setUpgradeModalOpen: (open: boolean) => void;
   removeFloatingText: (id: string) => void;
   calculateOverloadValue: () => number;
+
+  // Idle System Actions
+  calculateOfflineEarnings: () => { elapsed: number; earned: number }; // Calculate offline combo
+  claimOfflineEarnings: () => number; // Claim and add offline combo, returns amount
 
   // Legacy compatibility
   cps: number;
@@ -105,8 +128,9 @@ export interface LFAGameState {
 
 // ============== CONSTANTS ==============
 
-// Lasers - some boost CPS, some boost CPT
+// Lasers - CPS lasers (1-5), CPT lasers (6-10)
 export const LASER_CONFIGS: Record<LaserTier, LaserConfig> = {
+  // CPS Lasers (Auto combo per second)
   1: {
     id: 1,
     name: 'Red Pointer',
@@ -117,71 +141,108 @@ export const LASER_CONFIGS: Record<LaserTier, LaserConfig> = {
   },
   2: {
     id: 2,
-    name: 'Industrial Beam',
+    name: 'Green Scanner',
     baseCost: 100,
     type: 'cps',
     value: 5,
-    color: '#FF9933',
+    color: '#33FF33',
   },
   3: {
     id: 3,
-    name: 'Plasma Cutter',
+    name: 'Industrial Beam',
     baseCost: 500,
-    type: 'cpt',
-    value: 1,
-    color: '#9933FF',
+    type: 'cps',
+    value: 15,
+    color: '#FF9933',
   },
   4: {
     id: 4,
     name: 'Orbital Cannon',
     baseCost: 2500,
     type: 'cps',
-    value: 25,
-    color: '#3399FF',
+    value: 50,
+    color: '#FFFF33',
   },
   5: {
     id: 5,
-    name: 'Dyson Beam',
+    name: 'Dyson Array',
     baseCost: 10000,
+    type: 'cps',
+    value: 150,
+    color: '#FF6633',
+  },
+  // CPT Lasers (Combo per tap - manual click)
+  6: {
+    id: 6,
+    name: 'Pulse Striker',
+    baseCost: 15,
     type: 'cpt',
-    value: 5,
+    value: 1,
+    color: '#9933FF',
+  },
+  7: {
+    id: 7,
+    name: 'Plasma Cutter',
+    baseCost: 150,
+    type: 'cpt',
+    value: 3,
+    color: '#CC33FF',
+  },
+  8: {
+    id: 8,
+    name: 'Quantum Blade',
+    baseCost: 750,
+    type: 'cpt',
+    value: 8,
+    color: '#3399FF',
+  },
+  9: {
+    id: 9,
+    name: 'Void Piercer',
+    baseCost: 3500,
+    type: 'cpt',
+    value: 20,
+    color: '#33CCFF',
+  },
+  10: {
+    id: 10,
+    name: 'Infinity Beam',
+    baseCost: 15000,
+    type: 'cpt',
+    value: 50,
     color: '#FFFFFF',
   },
 };
 
-// Item colors for UI
-export const ITEM_COLORS = {
-  momentum_lens: '#00FFFF', // Cyan
-  prism_refractor: '#9933FF', // Purple
-  critical_overdrive: '#FF0033', // Red
+// Item colors for UI (fallback colors if metadata doesn't have color)
+export const ITEM_COLORS: Record<string, string> = {
+  MOMENTUM_LENS: '#00FFFF', // Cyan
+  PRISM_REFRACTOR: '#9933FF', // Purple
+  CRITICAL_OVERDRIVE: '#FF0033', // Red
+  momentum_lens: '#00FFFF',
+  prism_refractor: '#9933FF',
+  critical_overdrive: '#FF0033',
 };
 
-export const DEFAULT_ITEMS: LFAItem[] = [
-  {
-    id: 'momentum_lens',
-    type: 'momentum_lens',
-    name: 'Momentum Lens',
-    description: 'Every 10 manual combo → +1 CPS bonus',
-    isActive: true,
-    color: ITEM_COLORS.momentum_lens,
-  },
-  {
-    id: 'prism_refractor',
-    type: 'prism_refractor',
-    name: 'Prism Refractor',
-    description: 'Boosts laser efficiency by x1.5.',
-    isActive: false,
-    color: ITEM_COLORS.prism_refractor,
-  },
-  {
-    id: 'critical_overdrive',
-    type: 'critical_overdrive',
-    name: 'Critical Overdrive',
-    description: '5% chance for x10 critical hit.',
-    isActive: false,
-    color: ITEM_COLORS.critical_overdrive,
-  },
-];
+// Helper to derive item type from itemCode
+const deriveItemType = (itemCode: string): ItemType => {
+  const code = itemCode.toLowerCase();
+  if (code.includes('momentum')) return 'momentum_lens';
+  if (code.includes('prism')) return 'prism_refractor';
+  if (code.includes('critical')) return 'critical_overdrive';
+  return 'momentum_lens'; // fallback
+};
+
+// Helper to get item color
+const getItemColor = (
+  itemCode: string,
+  metadata?: { color?: string },
+): string => {
+  if (metadata?.color) return metadata.color;
+  return (
+    ITEM_COLORS[itemCode] || ITEM_COLORS[itemCode.toLowerCase()] || '#00FFFF'
+  );
+};
 
 const MOMENTUM_THRESHOLD = 10; // Every 10 manual combo = +1 CPS
 export const MOMENTUM_IDLE_TIMEOUT_MS = 60000; // 60 seconds - momentum resets if idle
@@ -196,7 +257,7 @@ const calculateLaserCost = (tier: LaserTier, owned: number): number => {
 
 const calculateBaseCps = (ownedLasers: Record<LaserTier, number>): number => {
   let total = 0;
-  ([1, 2, 3, 4, 5] as LaserTier[]).forEach(tier => {
+  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as LaserTier[]).forEach(tier => {
     const config = LASER_CONFIGS[tier];
     if (config.type === 'cps') {
       total += config.value * ownedLasers[tier];
@@ -207,7 +268,7 @@ const calculateBaseCps = (ownedLasers: Record<LaserTier, number>): number => {
 
 const calculateBaseCpt = (ownedLasers: Record<LaserTier, number>): number => {
   let total = 1; // Starts at 1
-  ([1, 2, 3, 4, 5] as LaserTier[]).forEach(tier => {
+  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as LaserTier[]).forEach(tier => {
     const config = LASER_CONFIGS[tier];
     if (config.type === 'cpt') {
       total += config.value * ownedLasers[tier];
@@ -229,9 +290,21 @@ const initialState = {
   totalCps: 0,
   baseCpt: 1,
   manualComboAccumulator: 0,
-  equippedItems: DEFAULT_ITEMS,
-  ownedLasers: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } as Record<LaserTier, number>,
+  equippedItems: [] as LFAItem[], // Now fetched from backend
+  ownedLasers: {
+    1: 0,
+    2: 0,
+    3: 0,
+    4: 0,
+    5: 0,
+    6: 0,
+    7: 0,
+    8: 0,
+    9: 0,
+    10: 0,
+  } as Record<LaserTier, number>,
   totalUsdEarned: 0,
+  lastTickTime: Date.now(), // For offline earnings calculation
   isUpgradeModalOpen: false,
   floatingTexts: [] as Array<{
     id: string;
@@ -244,7 +317,7 @@ const initialState = {
   cps: 0,
   visibility: 'signalOnly' as const,
   position: 'bottom-center' as const,
-  items: DEFAULT_ITEMS,
+  items: [] as LFAItem[],
   isOnegetsuActive: false,
   maxIdleTime: 100 * 1000,
   accumulator: 0,
@@ -259,7 +332,16 @@ export const useLFAGameStore = create<LFAGameState>()(
       // Legacy compatibility
       setVisibility: visibility => set({ visibility }),
       setPosition: position => set({ position }),
-      setItems: items => set({ items, equippedItems: items }),
+      setItems: (backendItems: any[]) => {
+        // Transform backend items to LFAItem format
+        const transformedItems: LFAItem[] = backendItems.map(item => ({
+          ...item,
+          isActive: item.equippedSlot !== null,
+          type: deriveItemType(item.itemCode),
+          color: getItemColor(item.itemCode, item.metadata),
+        }));
+        set({ items: transformedItems, equippedItems: transformedItems });
+      },
       claim: () => {
         const state = get();
         if (state.combo === 0) return;
@@ -361,11 +443,16 @@ export const useLFAGameStore = create<LFAGameState>()(
             manualComboAccumulator: 0,
             totalCps: state.baseCps,
             cps: state.baseCps,
+            lastTickTime: now,
           });
           return;
         }
 
-        if (state.totalCps <= 0) return;
+        // Always update lastTickTime even if no CPS
+        if (state.totalCps <= 0) {
+          set({ lastTickTime: now });
+          return;
+        }
 
         // Check if Prism Refractor is active (x1.5 laser efficiency for CPS too)
         const hasPrismRefractor = state.equippedItems.some(
@@ -378,7 +465,10 @@ export const useLFAGameStore = create<LFAGameState>()(
         if (comboFromCps > 0) {
           set({
             combo: state.combo + comboFromCps,
+            lastTickTime: now,
           });
+        } else {
+          set({ lastTickTime: now });
         }
       },
 
@@ -415,7 +505,7 @@ export const useLFAGameStore = create<LFAGameState>()(
       calculateOverloadValue: () => {
         const state = get();
         let laserInvestment = 0;
-        ([1, 2, 3, 4, 5] as LaserTier[]).forEach(tier => {
+        ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as LaserTier[]).forEach(tier => {
           const count = state.ownedLasers[tier];
           for (let i = 0; i < count; i++) {
             laserInvestment += calculateLaserCost(tier, i);
@@ -434,12 +524,69 @@ export const useLFAGameStore = create<LFAGameState>()(
           ...initialState,
           totalUsdEarned: state.totalUsdEarned + usdEarned,
           lastInteractionTime: Date.now(),
+          lastTickTime: Date.now(),
         });
         return usdEarned;
       },
 
+      // Idle System - Calculate offline earnings without claiming
+      calculateOfflineEarnings: () => {
+        const state = get();
+        const now = Date.now();
+        const elapsedMs = now - state.lastTickTime;
+
+        // Cap at 8 hours (28800000 ms)
+        const MAX_OFFLINE_MS = 8 * 60 * 60 * 1000;
+        const cappedElapsedMs = Math.min(elapsedMs, MAX_OFFLINE_MS);
+        const elapsedSeconds = cappedElapsedMs / 1000;
+
+        // No CPS = no offline earnings
+        if (state.baseCps <= 0) {
+          return { elapsed: elapsedSeconds, earned: 0 };
+        }
+
+        // Use baseCps only (no momentum bonus for offline)
+        // Check if Prism Refractor is active
+        const hasPrismRefractor = state.equippedItems.some(
+          item => item.type === 'prism_refractor' && item.isActive,
+        );
+        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
+
+        const earned = Math.floor(
+          state.baseCps * elapsedSeconds * prismMultiplier,
+        );
+
+        return { elapsed: elapsedSeconds, earned };
+      },
+
+      // Idle System - Claim offline earnings and add to combo
+      claimOfflineEarnings: () => {
+        const state = get();
+        const { earned } = state.calculateOfflineEarnings();
+
+        if (earned > 0) {
+          set({
+            combo: state.combo + earned,
+            lastTickTime: Date.now(),
+            // Reset momentum when coming back from offline
+            momentumCpsBonus: 0,
+            manualComboAccumulator: 0,
+            totalCps: state.baseCps,
+            cps: state.baseCps,
+          });
+        } else {
+          set({ lastTickTime: Date.now() });
+        }
+
+        return earned;
+      },
+
       resetGame: () => {
-        set({ ...initialState, lastInteractionTime: Date.now() });
+        set({
+          ...initialState,
+          lastInteractionTime: Date.now(),
+          lastTickTime: Date.now(),
+        });
       },
 
       setUpgradeModalOpen: open => set({ isUpgradeModalOpen: open }),
@@ -451,7 +598,7 @@ export const useLFAGameStore = create<LFAGameState>()(
       },
     }),
     {
-      name: 'lfa-game-storage-v2',
+      name: 'lfa-game-storage-v3', // Bump version to force fresh hydration
       storage: createJSONStorage(() => ({
         getItem: async name => {
           const uid = useAuthStore.getState().user?.uid;
@@ -478,7 +625,49 @@ export const useLFAGameStore = create<LFAGameState>()(
         ownedLasers: state.ownedLasers,
         totalUsdEarned: state.totalUsdEarned,
         equippedItems: state.equippedItems,
+        lastTickTime: state.lastTickTime,
       }),
+      // After hydration, recalculate totalCps AND claim offline earnings
+      onRehydrateStorage: () => (state, error) => {
+        if (error) {
+          console.log('LFA hydrate error:', error);
+          return;
+        }
+        if (state) {
+          const now = Date.now();
+
+          // Recalculate totalCps from baseCps after hydration
+          const newTotalCps = state.baseCps + state.momentumCpsBonus;
+
+          // Calculate offline earnings
+          let offlineCombo = 0;
+          if (state.baseCps > 0 && state.lastTickTime > 0) {
+            const elapsedMs = now - state.lastTickTime;
+            // Cap at 8 hours
+            const MAX_OFFLINE_MS = 8 * 60 * 60 * 1000;
+            const cappedElapsedMs = Math.min(elapsedMs, MAX_OFFLINE_MS);
+            const elapsedSeconds = cappedElapsedMs / 1000;
+
+            // Calculate combo earned while offline (no momentum, no prism for simplicity)
+            offlineCombo = Math.floor(state.baseCps * elapsedSeconds);
+
+            console.log(
+              `LFA Offline: elapsed=${elapsedSeconds}s, baseCps=${state.baseCps}, earned=${offlineCombo}`,
+            );
+          }
+
+          // Update state with new totalCps and add offline combo
+          useLFAGameStore.setState({
+            totalCps: newTotalCps,
+            cps: newTotalCps,
+            combo: state.combo + offlineCombo,
+            lastTickTime: now,
+            // Reset momentum after offline
+            momentumCpsBonus: 0,
+            manualComboAccumulator: 0,
+          });
+        }
+      },
     },
   ),
 );

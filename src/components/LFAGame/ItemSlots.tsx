@@ -3,7 +3,7 @@
  * Shows equipped items with colored backgrounds and labels
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -15,47 +15,46 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { useLFAGameStore, LFAItem } from '../../store/LFA/LFAStore';
+import {
+  useLFAGameStore,
+  LFAItem,
+  ITEM_COLORS,
+} from '../../store/LFA/LFAStore';
+import { openLoadoutSheet } from '../Sheet/LoadoutBody';
 
-// Item type to color mapping
-const ITEM_COLORS: Record<
-  string,
-  { bg: string; border: string; label: string }
-> = {
-  momentum_lens: {
-    bg: 'rgba(0, 255, 255, 0.15)',
-    border: '#00FFFF',
-    label: 'M',
-  },
-  prism_refractor: {
-    bg: 'rgba(153, 51, 255, 0.15)',
-    border: '#9933FF',
-    label: 'P',
-  },
-  critical_overdrive: {
-    bg: 'rgba(255, 0, 51, 0.15)',
-    border: '#FF0033',
-    label: 'C',
-  },
-  empty: {
-    bg: 'rgba(255, 255, 255, 0.05)',
-    border: 'rgba(255, 255, 255, 0.2)',
-    label: '+',
-  },
+// Get visual properties for an item
+const getItemVisuals = (
+  item: LFAItem | null,
+): { bg: string; border: string; label: string } => {
+  if (!item || !item.isActive) {
+    return {
+      bg: 'rgba(255, 255, 255, 0.05)',
+      border: 'rgba(255, 255, 255, 0.2)',
+      label: '+',
+    };
+  }
+
+  const color = item.color || ITEM_COLORS[item.itemCode] || '#00FFFF';
+  const label = item.name ? item.name.charAt(0).toUpperCase() : '?';
+
+  return {
+    bg: color + '26', // ~15% opacity
+    border: color,
+    label,
+  };
 };
 
 interface ItemSlotProps {
   item: LFAItem | null;
   index: number;
-  onPress?: (index: number) => void;
+  onPress?: () => void;
 }
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const ItemSlot: React.FC<ItemSlotProps> = ({ item, index, onPress }) => {
   const scale = useSharedValue(1);
-
-  const colors = item?.isActive ? ITEM_COLORS[item.type] : ITEM_COLORS.empty;
+  const visuals = getItemVisuals(item);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -67,7 +66,7 @@ const ItemSlot: React.FC<ItemSlotProps> = ({ item, index, onPress }) => {
 
   const handlePressOut = () => {
     scale.value = withSpring(1, { damping: 15, stiffness: 300 });
-    onPress?.(index);
+    onPress?.();
   };
 
   return (
@@ -75,8 +74,8 @@ const ItemSlot: React.FC<ItemSlotProps> = ({ item, index, onPress }) => {
       style={[
         styles.slot,
         {
-          backgroundColor: colors.bg,
-          borderColor: colors.border,
+          backgroundColor: visuals.bg,
+          borderColor: visuals.border,
           opacity: item?.isActive ? 1 : 0.5,
         },
         animatedStyle,
@@ -84,10 +83,10 @@ const ItemSlot: React.FC<ItemSlotProps> = ({ item, index, onPress }) => {
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
     >
-      <Text style={[styles.slotLabel, { color: colors.border }]}>
-        {colors.label}
+      <Text style={[styles.slotLabel, { color: visuals.border }]}>
+        {visuals.label}
       </Text>
-      {item && (
+      {item && item.isActive && (
         <Text style={styles.slotName} numberOfLines={1}>
           {item.name.split(' ')[0]}
         </Text>
@@ -103,17 +102,37 @@ interface ItemSlotsProps {
 const ItemSlots: React.FC<ItemSlotsProps> = ({ onItemPress }) => {
   const equippedItems = useLFAGameStore(state => state.equippedItems);
 
-  // Ensure we always have 3 slots (fill with null for empty)
-  const slots: (LFAItem | null)[] = [
-    equippedItems[0] || null,
-    equippedItems[1] || null,
-    equippedItems[2] || null,
-  ];
+  // Map items to slots based on equippedSlot field
+  const slots = useMemo(() => {
+    const slotArray: (LFAItem | null)[] = [null, null, null];
+
+    equippedItems.forEach(item => {
+      if (
+        item.equippedSlot !== null &&
+        item.equippedSlot >= 0 &&
+        item.equippedSlot < 3
+      ) {
+        slotArray[item.equippedSlot] = item;
+      }
+    });
+
+    return slotArray;
+  }, [equippedItems]);
+
+  const handleSlotPress = () => {
+    // Open the loadout sheet to manage items
+    openLoadoutSheet();
+  };
 
   return (
     <View style={styles.container}>
       {slots.map((item, index) => (
-        <ItemSlot key={index} item={item} index={index} onPress={onItemPress} />
+        <ItemSlot
+          key={index}
+          item={item}
+          index={index}
+          onPress={handleSlotPress}
+        />
       ))}
     </View>
   );

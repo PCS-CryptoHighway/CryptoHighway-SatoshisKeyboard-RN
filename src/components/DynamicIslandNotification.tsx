@@ -148,12 +148,13 @@ const styles = StyleSheet.create({
   title: {
     color: 'white',
     fontSize: verticalScale(14),
-    fontWeight: '600',
+    fontFamily: 'Inter-SemiBold',
   },
   body: {
     color: '#cccccc',
     fontSize: verticalScale(12),
     marginTop: verticalScale(2),
+    fontFamily: 'Inter-Regular',
   },
 });
 

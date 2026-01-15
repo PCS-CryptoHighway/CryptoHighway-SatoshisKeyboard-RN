@@ -1,9 +1,9 @@
 /**
  * UpgradeBody - Sheet body for purchasing laser upgrades
- * Shows all 5 laser tiers with costs and owned counts
+ * Shows CPS or CPT lasers based on filter selection
  */
 
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import Animated, {
@@ -23,7 +23,6 @@ import {
   LaserTier,
   selectLaserCost,
   selectCanAffordLaser,
-  LFAItem,
 } from '../../store/LFA/LFAStore';
 import { SheetAPI } from '../../store/sheetStore';
 
@@ -164,100 +163,21 @@ const StatsDisplay: React.FC = React.memo(() => {
   );
 });
 
-// Individual item card - isolated re-renders
-interface ItemCardProps {
-  item: LFAItem;
-  onToggle: (id: string) => void;
-}
-
-const ItemCard: React.FC<ItemCardProps> = React.memo(({ item, onToggle }) => {
-  const scale = useSharedValue(1);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
-  const handlePressIn = () => {
-    scale.value = withSpring(0.98, { damping: 15, stiffness: 300 });
-  };
-
-  const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
-    onToggle(item.id);
-    ReactNativeHapticFeedback.trigger('impactLight', {
-      enableVibrateFallback: true,
-      ignoreAndroidSystemSettings: false,
-    });
-  };
-
-  return (
-    <AnimatedPressable
-      style={[
-        styles.itemCard,
-        item.isActive && styles.itemCardActive,
-        { borderColor: item.isActive ? item.color : COLORS.border },
-        animatedStyle,
-      ]}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
-    >
-      <View style={[styles.itemColorDot, { backgroundColor: item.color }]} />
-      <View style={styles.itemInfo}>
-        <Text style={[styles.itemName, item.isActive && { color: item.color }]}>
-          {item.name}
-        </Text>
-        <Text style={styles.itemDescription}>{item.description}</Text>
-      </View>
-      <View
-        style={[
-          styles.itemStatus,
-          item.isActive && { backgroundColor: item.color + '30' },
-        ]}
-      >
-        <Text
-          style={[
-            styles.itemStatusText,
-            item.isActive && { color: item.color },
-          ]}
-        >
-          {item.isActive ? 'ON' : 'OFF'}
-        </Text>
-      </View>
-    </AnimatedPressable>
-  );
-});
-
-// Isolated items section - only re-renders when equippedItems change
-const ItemsSection: React.FC = React.memo(() => {
-  const equippedItems = useLFAGameStore(state => state.equippedItems);
-  const setItems = useLFAGameStore(state => state.setItems);
-
-  const handleToggleItem = useCallback(
-    (id: string) => {
-      const updatedItems = equippedItems.map(item =>
-        item.id === id ? { ...item, isActive: !item.isActive } : item,
-      );
-      setItems(updatedItems);
-    },
-    [equippedItems, setItems],
-  );
-
-  return (
-    <View style={styles.itemsSection}>
-      <Text style={styles.sectionTitle}>ITEMS</Text>
-      <View style={styles.itemsList}>
-        {equippedItems.map(item => (
-          <ItemCard key={item.id} item={item} onToggle={handleToggleItem} />
-        ))}
-      </View>
-    </View>
-  );
-});
+type FilterType = 'cps' | 'cpt';
 
 export const UpgradeBody: React.FC<Props> = ({ id }) => {
+  const [activeFilter, setActiveFilter] = useState<FilterType>('cps');
+
   const handleClose = useCallback(() => {
     SheetAPI.close(id);
   }, [id]);
+
+  // CPS Lasers: tiers 1-5
+  const cpsLasers: LaserTier[] = [1, 2, 3, 4, 5];
+  // CPT Lasers: tiers 6-10
+  const cptLasers: LaserTier[] = [6, 7, 8, 9, 10];
+
+  const currentLasers = activeFilter === 'cps' ? cpsLasers : cptLasers;
 
   return (
     <BottomSheetScrollView
@@ -277,15 +197,50 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
         </View>
       </View>
 
-      {/* Laser list */}
+      {/* Filter Bar */}
+      <View style={styles.filterBar}>
+        <Pressable
+          style={[
+            styles.filterTab,
+            activeFilter === 'cps' && styles.filterTabActive,
+          ]}
+          onPress={() => setActiveFilter('cps')}
+        >
+          <Text
+            style={[
+              styles.filterTabText,
+              activeFilter === 'cps' && styles.filterTabTextActive,
+            ]}
+          >
+            ⚡ CPS
+          </Text>
+          <Text style={styles.filterTabSubtext}>Auto/Second</Text>
+        </Pressable>
+        <Pressable
+          style={[
+            styles.filterTab,
+            activeFilter === 'cpt' && styles.filterTabActiveCpt,
+          ]}
+          onPress={() => setActiveFilter('cpt')}
+        >
+          <Text
+            style={[
+              styles.filterTabText,
+              activeFilter === 'cpt' && styles.filterTabTextActiveCpt,
+            ]}
+          >
+            👆 CPT
+          </Text>
+          <Text style={styles.filterTabSubtext}>Per Tap</Text>
+        </Pressable>
+      </View>
+
+      {/* Laser list - shows based on active filter */}
       <View style={styles.laserList}>
-        {([1, 2, 3, 4, 5] as LaserTier[]).map(tier => (
+        {currentLasers.map(tier => (
           <LaserItem key={tier} tier={tier} />
         ))}
       </View>
-
-      {/* Items section */}
-      <ItemsSection />
 
       {/* Close button */}
       <Pressable style={styles.closeButton} onPress={handleClose}>
@@ -447,61 +402,63 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     letterSpacing: 2,
   },
-  // Item styles
-  itemsSection: {
-    marginTop: verticalScale(20),
+  sectionContainer: {
+    marginBottom: verticalScale(20),
   },
   sectionTitle: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(12),
+    fontSize: moderateScale(14),
+    color: COLORS.success,
+    letterSpacing: 1,
+    marginBottom: verticalScale(12),
+  },
+  sectionTitleCpt: {
+    color: COLORS.cyan,
+  },
+  sectionSubtitle: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(11),
     color: COLORS.textMuted,
-    letterSpacing: 2,
-    marginBottom: verticalScale(10),
+    letterSpacing: 0,
   },
-  itemsList: {
-    gap: verticalScale(8),
-  },
-  itemCard: {
+  filterBar: {
     flexDirection: 'row',
-    alignItems: 'center',
+    gap: horizontalScale(10),
+    marginBottom: verticalScale(16),
+  },
+  filterTab: {
+    flex: 1,
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: horizontalScale(16),
     backgroundColor: COLORS.surface,
     borderRadius: moderateScale(12),
-    padding: moderateScale(12),
     borderWidth: 1,
     borderColor: COLORS.border,
+    alignItems: 'center',
   },
-  itemCardActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+  filterTabActive: {
+    backgroundColor: 'rgba(0, 255, 65, 0.15)',
+    borderColor: COLORS.success,
   },
-  itemColorDot: {
-    width: moderateScale(10),
-    height: moderateScale(10),
-    borderRadius: moderateScale(5),
-    marginRight: horizontalScale(12),
+  filterTabActiveCpt: {
+    backgroundColor: 'rgba(0, 255, 255, 0.15)',
+    borderColor: COLORS.cyan,
   },
-  itemInfo: {
-    flex: 1,
-  },
-  itemName: {
+  filterTabText: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(13),
-    color: COLORS.text,
+    fontSize: moderateScale(14),
+    color: COLORS.textMuted,
   },
-  itemDescription: {
+  filterTabTextActive: {
+    color: COLORS.success,
+  },
+  filterTabTextActiveCpt: {
+    color: COLORS.cyan,
+  },
+  filterTabSubtext: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
     color: COLORS.textMuted,
     marginTop: verticalScale(2),
-  },
-  itemStatus: {
-    paddingHorizontal: horizontalScale(10),
-    paddingVertical: verticalScale(4),
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: moderateScale(6),
-  },
-  itemStatusText: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(10),
-    color: COLORS.textMuted,
   },
 });

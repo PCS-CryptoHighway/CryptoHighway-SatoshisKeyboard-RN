@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '../../../../components/Button';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
@@ -9,8 +9,10 @@ import {
 } from '../../../../utils/metrics';
 import NumpadItem from './NumpadItem';
 import { useTerminalStore } from '../../store/terminalStore';
-import { useWallet } from '../../../../hook/profile/profile.hook';
+import { useUserItems } from '../../../../hook/inventory/inventory.hook';
+import { useMarketSnapshot } from '../../../../hook/marketplace/marketplace.hook';
 
+// Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
   [
     { value: 'MAX', type: 'action' as const },
@@ -19,13 +21,13 @@ const NUMPAD_LAYOUT = [
     { value: '3', type: 'number' as const },
   ],
   [
-    { value: '%73', type: 'action' as const },
+    { value: '%75', type: 'action' as const },
     { value: '4', type: 'number' as const },
     { value: '5', type: 'number' as const },
     { value: '6', type: 'number' as const },
   ],
   [
-    { value: '%55', type: 'action' as const },
+    { value: '%50', type: 'action' as const },
     { value: '7', type: 'number' as const },
     { value: '8', type: 'number' as const },
     { value: '9', type: 'number' as const },
@@ -40,16 +42,48 @@ const NUMPAD_LAYOUT = [
 
 const Action = () => {
   const { theme } = useTheme();
-  const { data: wallet } = useWallet();
+  const { data: userItemsData } = useUserItems();
+
   const appendDigit = useTerminalStore(s => s.appendDigit);
-  const appendDecimal = useTerminalStore(s => s.appendDecimal);
   const removeDigit = useTerminalStore(s => s.removeDigit);
   const clear = useTerminalStore(s => s.clear);
   const setMax = useTerminalStore(s => s.setMax);
   const applyPercentage = useTerminalStore(s => s.applyPercentage);
+  const setMaxQuantity = useTerminalStore(s => s.setMaxQuantity);
+  const selectedPair = useTerminalStore(s => s.selectedPair);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
 
-  // Gerçek USD bakiyesi
-  const maxBalance = parseFloat(wallet?.usdBalance ?? '0');
+  // Snapshot - satışta kaç adet var
+  const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);
+
+  // Max quantity hesapla ve store'a yaz
+  useEffect(() => {
+    if (!selectedPair) {
+      setMaxQuantity(0);
+      return;
+    }
+
+    // BUY modunda: satışta olan miktar (availableForSale)
+    if (tradeMode === 'BUY') {
+      const max = snapshot?.availableForSale ?? 0;
+      setMaxQuantity(max);
+      return;
+    }
+
+    // SELL modunda: kullanıcının envanterdeki item sayısı
+    const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
+    const userItem = userItems.find(
+      item => item.itemId === selectedPair.baseItemId,
+    );
+    const max = userItem?.availableQuantity ?? 0;
+    setMaxQuantity(max);
+  }, [
+    selectedPair,
+    tradeMode,
+    snapshot?.availableForSale,
+    userItemsData,
+    setMaxQuantity,
+  ]);
 
   const handleNumpadPress = (value: string) => {
     // Sayı tuşları
@@ -58,9 +92,8 @@ const Action = () => {
       return;
     }
 
-    // Virgül = ondalık
+    // Virgül - şimdilik bir şey yapmasın (integer mode)
     if (value === ',') {
-      appendDecimal();
       return;
     }
 
@@ -76,31 +109,38 @@ const Action = () => {
       return;
     }
 
-    // MAX - gerçek bakiyeyi kullan
+    // MAX
     if (value === 'MAX') {
-      setMax(maxBalance);
+      setMax();
       return;
     }
 
-    // Yüzde butonları (%55, %73) - gerçek bakiyeden hesapla
+    // Yüzde butonları (%25, %50, %75)
     if (value.startsWith('%')) {
       const percent = parseInt(value.slice(1), 10);
-      applyPercentage(percent, maxBalance);
+      applyPercentage(percent);
       return;
     }
   };
 
   const handleActionPress = () => {
     console.log('Action button pressed');
-    // TODO: Handle action
+    // TODO: Marketplace order API call
   };
+
+  // Button label - BUY/SELL moduna göre değişir
+  const actionLabel = tradeMode === 'BUY' ? 'BUY' : 'SELL';
+  const actionColor: [string, string] =
+    tradeMode === 'BUY'
+      ? [theme.colors.primary, theme.colors.background2]
+      : [theme.colors.error, theme.colors.background2];
 
   return (
     <View style={styles.container}>
       <Button
-        label="Action"
+        label={actionLabel}
         filled={true}
-        color={[theme.colors.primary, theme.colors.background2]}
+        color={actionColor}
         style={[
           { height: verticalScale(48), borderRadius: moderateScale(12) },
           { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(20) },

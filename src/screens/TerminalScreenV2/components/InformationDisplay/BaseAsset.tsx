@@ -9,26 +9,68 @@ import { COLORS } from '../../../../theme/colors';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../../../components/Spacer';
 import { useWallet } from '../../../../hook/profile/profile.hook';
-import { formatDisplayValue } from '../../store/terminalStore';
+import { TradePairListBody } from '../../../../components/Sheet/TradePairListBody';
+import { SheetAPI } from '../../../../store/sheetStore';
+import { useTerminalStore } from '../../store/terminalStore';
 
 const BaseAsset = () => {
   const { theme } = useTheme();
   const color = theme.colors.onBackground;
   const { data: wallet } = useWallet();
 
-  // USD bakiyesini formatla
-  const usdBalance = wallet?.usdBalance ?? '0';
-  const formattedBalance = formatDisplayValue(usdBalance);
+  // Store'dan seçili pair'i al
+  const selectedPair = useTerminalStore(s => s.selectedPair);
+  const setSelectedPair = useTerminalStore(s => s.setSelectedPair);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // BUY modunda: quote asset (USD veya item) verdiğimiz şey
+  // SELL modunda: base item verdiğimiz şey
+  const assetName =
+    tradeMode === 'BUY'
+      ? selectedPair?.quoteAsset === 'USD'
+        ? 'USD'
+        : selectedPair?.quoteItemName ?? 'Select Pair'
+      : selectedPair?.baseItemName ?? 'Select Pair';
+
+  // USD bakiyesini formatla (sadece USD quote için göster)
+  const usdBalance = parseFloat(wallet?.usdBalance ?? '0');
+  const formattedBalance = usdBalance.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  // Quote asset USD ise bakiyeyi göster
+  const showUsdBalance =
+    tradeMode === 'BUY' && selectedPair?.quoteAsset === 'USD';
+
+  const openTradePairList = () => {
+    SheetAPI.open(
+      'custom',
+      {
+        render: id => (
+          <TradePairListBody id={id} onSelect={pair => setSelectedPair(pair)} />
+        ),
+      },
+      {
+        allowBackdropClose: true,
+        snapPoints: ['90%'],
+        wrapWithBase: false,
+      },
+    );
+  };
 
   return (
-    <TouchableOpacity style={styles.baseAssetContainer}>
-      <Image style={styles.baseAssetImage} />
+    <TouchableOpacity
+      style={styles.baseAssetContainer}
+      onPress={openTradePairList}
+    >
+      <View style={styles.baseAssetImage} />
       <View style={styles.baseAssetInfoContainer}>
-        <Text style={[styles.baseAssetName, { color }]}>USD</Text>
+        <Text style={[styles.baseAssetName, { color }]}>{assetName}</Text>
         <View style={styles.baseAssetAmountContainer}>
           <Icon name="wallet" height={12} width={12} color={'#343330'} />
           <Text style={[styles.baseAssetAmount, { color }]}>
-            {formattedBalance}
+            {showUsdBalance ? formattedBalance : '--'}
           </Text>
         </View>
       </View>
@@ -52,6 +94,8 @@ const styles = StyleSheet.create({
   baseAssetImage: {
     width: horizontalScale(32),
     height: horizontalScale(32),
+    borderRadius: horizontalScale(16),
+    backgroundColor: '#2a2a3a',
   },
   baseAssetInfoContainer: {
     marginLeft: horizontalScale(8),

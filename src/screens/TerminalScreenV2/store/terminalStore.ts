@@ -1,108 +1,120 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import {
+  ITradePair,
+  MarketOrderSide,
+} from '../../../services/marketplace/marketplace.types';
 
 export type FilterType = 'merchants' | 'time' | 'camel';
 
-// Binance formatı: binlik virgül, ondalık nokta (123,456.789)
-export const formatDisplayValue = (value: string): string => {
-  if (!value || value === '') return '0';
-
-  // Ondalık ayırıcı kontrolü
-  const hasDecimal = value.includes('.');
-  const [integerPart, decimalPart] = value.split('.');
-
-  // Binlik ayırıcı ekle
-  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-
-  if (hasDecimal) {
-    return `${formattedInteger}.${decimalPart || ''}`;
-  }
-  return formattedInteger;
+// Integer quantity için binlik ayırıcılı format
+export const formatQuantity = (value: number): string => {
+  if (value === 0) return '0';
+  return value.toLocaleString('en-US');
 };
 
 interface TerminalState {
   activeFilter: FilterType;
   setActiveFilter: (filter: FilterType) => void;
 
-  // Numpad input
-  inputValue: string; // Raw değer (123456.78 formatında)
-  displayValue: string; // Formatlanmış değer (123,456.78 formatında)
+  // Quantity input (integer - adet)
+  quantity: number;
+  maxQuantity: number; // Snapshot'tan gelen max available
 
-  // Numpad actions
+  // Quantity actions
   appendDigit: (digit: string) => void;
-  appendDecimal: () => void;
   removeDigit: () => void;
   clear: () => void;
-  setMax: (maxValue: number) => void;
-  applyPercentage: (percent: number, maxValue: number) => void;
+  setMax: () => void;
+  applyPercentage: (percent: number) => void;
+  setMaxQuantity: (max: number) => void;
+
+  // Marketplace state (persist edilecek)
+  selectedPair: ITradePair | null;
+  tradeMode: MarketOrderSide; // 'BUY' | 'SELL'
+  setSelectedPair: (pair: ITradePair | null) => void;
+  toggleTradeMode: () => void;
 }
 
-export const useTerminalStore = create<TerminalState>((set, get) => ({
-  activeFilter: 'merchants',
-  setActiveFilter: filter => set({ activeFilter: filter }),
+export const useTerminalStore = create<TerminalState>()(
+  persist(
+    (set, get) => ({
+      activeFilter: 'merchants',
+      setActiveFilter: filter => set({ activeFilter: filter }),
 
-  // Numpad state
-  inputValue: '',
-  displayValue: '0',
+      // Marketplace state (persist edilir)
+      selectedPair: null,
+      tradeMode: 'BUY',
+      setSelectedPair: pair =>
+        set({ selectedPair: pair, quantity: 0, maxQuantity: 0 }),
+      toggleTradeMode: () =>
+        set(state => ({
+          tradeMode: state.tradeMode === 'BUY' ? 'SELL' : 'BUY',
+          quantity: 0,
+        })),
 
-  appendDigit: (digit: string) => {
-    const current = get().inputValue;
-    // Sıfırla başlayamazlar (0 hariç)
-    if (current === '' && digit === '0') {
-      return;
-    }
-    // Ondalık kısımda max 8 digit
-    if (current.includes('.')) {
-      const decimalPart = current.split('.')[1];
-      if (decimalPart && decimalPart.length >= 8) return;
-    }
-    const newValue = current + digit;
-    set({
-      inputValue: newValue,
-      displayValue: formatDisplayValue(newValue),
-    });
-  },
+      // Quantity state (persist edilmez)
+      quantity: 0,
+      maxQuantity: 0,
 
-  appendDecimal: () => {
-    const current = get().inputValue;
-    if (current.includes('.')) return; // Zaten var
-    const newValue = current === '' ? '0.' : current + '.';
-    set({
-      inputValue: newValue,
-      displayValue: formatDisplayValue(newValue),
-    });
-  },
+      setMaxQuantity: (max: number) => {
+        const current = get().quantity;
+        // Mevcut quantity max'ı aşıyorsa düzelt
+        if (current > max) {
+          set({ maxQuantity: max, quantity: max });
+        } else {
+          set({ maxQuantity: max });
+        }
+      },
 
-  removeDigit: () => {
-    const current = get().inputValue;
-    if (current.length <= 1) {
-      set({ inputValue: '', displayValue: '0' });
-      return;
-    }
-    const newValue = current.slice(0, -1);
-    set({
-      inputValue: newValue,
-      displayValue: formatDisplayValue(newValue),
-    });
-  },
+      appendDigit: (digit: string) => {
+        const { quantity, maxQuantity } = get();
 
-  clear: () => {
-    set({ inputValue: '', displayValue: '0' });
-  },
+        // Sadece rakam kabul et
+        if (!/^[0-9]$/.test(digit)) return;
 
-  setMax: (maxValue: number) => {
-    const stringValue = maxValue.toString();
-    set({
-      inputValue: stringValue,
-      displayValue: formatDisplayValue(stringValue),
-    });
-  },
+        // Max 0 ise giriş yapılamaz
+        if (maxQuantity === 0) return;
 
-  applyPercentage: (percent: number, maxValue: number) => {
-    const value = (maxValue * percent) / 100;
-    const stringValue = value.toFixed(2).replace(/\.?0+$/, '');
-    set({
-      inputValue: stringValue,
-      displayValue: formatDisplayValue(stringValue),
-    });
-  },
-}));
+        // Yeni değeri hesapla
+        const newValue = quantity * 10 + parseInt(digit, 10);
+
+        // Max'ı aşıyorsa izin verme
+        if (newValue > maxQuantity) return;
+
+        set({ quantity: newValue });
+      },
+
+      removeDigit: () => {
+        const current = get().quantity;
+        const newValue = Math.floor(current / 10);
+        set({ quantity: newValue });
+      },
+
+      clear: () => {
+        set({ quantity: 0 });
+      },
+
+      setMax: () => {
+        const maxQuantity = get().maxQuantity;
+        set({ quantity: maxQuantity });
+      },
+
+      applyPercentage: (percent: number) => {
+        const maxQuantity = get().maxQuantity;
+        const value = Math.floor((maxQuantity * percent) / 100);
+        set({ quantity: value });
+      },
+    }),
+    {
+      name: 'terminal-storage',
+      storage: createJSONStorage(() => AsyncStorage),
+      // Sadece selectedPair ve tradeMode persist edilsin
+      partialize: state => ({
+        selectedPair: state.selectedPair,
+        tradeMode: state.tradeMode,
+      }),
+    },
+  ),
+);

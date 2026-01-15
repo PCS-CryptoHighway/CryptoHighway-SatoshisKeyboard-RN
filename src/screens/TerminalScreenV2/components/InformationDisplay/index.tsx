@@ -1,27 +1,35 @@
-import { StyleSheet, View } from 'react-native';
-import BaseAsset from './BaseAsset';
+import { StyleSheet, View, Pressable } from 'react-native';
+import PayAsset from './PayAsset';
 import { COLORS } from '../../../../theme/colors';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import Display from './Display';
 import { Icon } from '../../../../components/Icon';
-import QuoteAsset from './QuoteAsset';
+import ReceiveAsset from './ReceiveAsset';
 import ItemDescription from './ItemDescription';
+import { useTerminalStore } from '../../store/terminalStore';
 
 const InformationDisplay = () => {
   const { theme } = useTheme();
+  const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
+
   return (
     <>
       <View style={[styles.topContainer, { backgroundColor: COLORS.surface2 }]}>
-        <BaseAsset />
+        <PayAsset />
         <Display />
       </View>
-      <View style={styles.swapContainer}>
-        <Icon name="swap-buy" height={24} width={24} />
-      </View>
+      <Pressable style={styles.swapContainer} onPress={toggleTradeMode}>
+        <Icon
+          name={tradeMode === 'BUY' ? 'swap-buy' : 'swap-sell'}
+          height={24}
+          width={24}
+        />
+      </Pressable>
       <View
         style={[styles.bottomContainer, { backgroundColor: COLORS.surface2 }]}
       >
-        <QuoteAsset />
+        <ReceiveAsset />
         <ItemDescription />
       </View>
     </>
