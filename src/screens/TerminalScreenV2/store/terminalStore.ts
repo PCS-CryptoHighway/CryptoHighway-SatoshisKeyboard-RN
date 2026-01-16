@@ -102,10 +102,12 @@ export const useTerminalStore = create<TerminalState>()(
         // Yeni değeri hesapla
         const newValue = quantity * 10 + parseInt(digit, 10);
 
-        // Max'ı aşıyorsa izin verme
-        if (newValue > maxQuantity) return;
-
-        set({ quantity: newValue });
+        // Max'ı aşıyorsa max'a sabitle
+        if (newValue > maxQuantity) {
+          set({ quantity: maxQuantity });
+        } else {
+          set({ quantity: newValue });
+        }
       },
 
       removeDigit: () => {

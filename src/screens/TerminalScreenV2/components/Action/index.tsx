@@ -14,9 +14,11 @@ import {
   useMarketSnapshot,
   useMarketBuy,
   useMarketSell,
+  useCreateOrder,
 } from '../../../../hook/marketplace/marketplace.hook';
 import { SheetAPI } from '../../../../store/sheetStore';
 import { IMAGES } from '../../../../constants/images';
+import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
 
 // Integer quantity için numpad layout
@@ -61,13 +63,17 @@ const Action = () => {
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
   const quantity = useTerminalStore(s => s.quantity);
+  const activeFilter = useTerminalStore(s => s.activeFilter);
+  const limitPrice = useTerminalStore(s => s.limitPrice);
 
   // Mutation hooks
   const marketBuyMutation = useMarketBuy();
   const marketSellMutation = useMarketSell();
+  const createOrderMutation = useCreateOrder();
 
   // Snapshot - order book durumu
   const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);
+  const { data: wallet } = useWallet();
 
   // Max quantity hesapla ve store'a yaz
   useEffect(() => {
@@ -76,29 +82,60 @@ const Action = () => {
       return;
     }
 
+    // Envanter kontrolü (ortak)
+    const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
+    const userItem = userItems.find(
+      item => item.itemId === selectedPair.baseItemId,
+    );
+    const inventoryQty = userItem?.availableQuantity ?? 0;
+
+    // --- TIME (LIMIT) MODE ---
+    if (activeFilter === 'time') {
+      if (tradeMode === 'SELL') {
+        // Satarken: Sadece envanterim kadar
+        setMaxQuantity(inventoryQty);
+      } else {
+        // Alırken: Paramın yettiği kadar (USD / LimitPrice)
+        const price =
+          limitPrice > 0
+            ? limitPrice
+            : parseFloat(selectedPair.lastPrice ?? '0');
+
+        if (price <= 0) {
+          setMaxQuantity(0);
+          return;
+        }
+
+        const balance = parseFloat(wallet?.usdBalance ?? '0');
+        const maxAffordable = Math.floor(balance / price);
+        setMaxQuantity(maxAffordable);
+      }
+      return;
+    }
+
+    // --- MERCHANT (MARKET) MODE ---
     // BUY modunda: satışta olan miktar (availableForSale)
     if (tradeMode === 'BUY') {
       const max = snapshot?.availableForSale ?? 0;
+      // İstersek buraya da bakiye kontrolü ekleyebiliriz ama orijinal istekte yoktu
       setMaxQuantity(max);
       return;
     }
 
     // SELL modunda: min(envanter, alıcı talebi)
     // Sadece envanterin olması yetmez, alıcı da olmalı
-    const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-    const userItem = userItems.find(
-      item => item.itemId === selectedPair.baseItemId,
-    );
-    const inventoryQty = userItem?.availableQuantity ?? 0;
     const buyerDemand = snapshot?.availableForBuy ?? 0;
     const max = Math.min(inventoryQty, buyerDemand);
     setMaxQuantity(max);
   }, [
     selectedPair,
     tradeMode,
+    activeFilter,
+    limitPrice,
     snapshot?.availableForSale,
     snapshot?.availableForBuy,
     userItemsData,
+    wallet?.usdBalance,
     setMaxQuantity,
   ]);
 
@@ -172,6 +209,62 @@ const Action = () => {
       return;
     }
 
+    // Limit Order Logic (Time Mode)
+    if (activeFilter === 'time') {
+      if (limitPrice <= 0) {
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: 'Error',
+          message: 'Please set a valid limit price',
+        });
+        return;
+      }
+
+      try {
+        await createOrderMutation.mutateAsync({
+          tradePairId: selectedPair.id,
+          side: tradeMode,
+          price: limitPrice.toString(),
+          quantity: quantity,
+          type: 'LIMIT',
+        });
+
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.success}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: 'Success',
+          message: `Limit order created: ${tradeMode} ${quantity} ${selectedPair.baseItemName} @ ${limitPrice}`,
+        });
+        clear();
+      } catch (error: any) {
+        const appError = error as import('../../../../utils/error').AppError;
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('common.error'),
+          message: appError?.message || 'Failed to create limit order',
+        });
+      }
+      return;
+    }
+
+    // Market Order Logic (Merchants Mode)
     try {
       if (tradeMode === 'BUY') {
         await marketBuyMutation.mutateAsync({
