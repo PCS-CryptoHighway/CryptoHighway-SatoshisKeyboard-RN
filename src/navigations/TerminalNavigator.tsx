@@ -19,6 +19,7 @@ import { Icon } from '../components/Icon';
 
 // Screens
 import TerminalScreenV2 from '../screens/TerminalScreenV2';
+import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
 import SignalScreen from '../screens/SignalScreen';
@@ -210,6 +211,16 @@ const TerminalNavigator = () => {
             tabBarButton: () => null,
             tabBarItemStyle: { display: 'none' },
             headerShown: false,
+          }}
+        />
+        <Tab.Screen
+          name="OldTerminal"
+          component={TerminalScreen}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+            headerShown: true,
+            headerTitle: 'Camel',
           }}
         />
       </Tab.Navigator>

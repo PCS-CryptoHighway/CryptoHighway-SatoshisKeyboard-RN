@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Image } from 'react-native';
 import { Button } from '../../../../components/Button';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -10,7 +10,13 @@ import {
 import NumpadItem from './NumpadItem';
 import { useTerminalStore } from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
-import { useMarketSnapshot } from '../../../../hook/marketplace/marketplace.hook';
+import {
+  useMarketSnapshot,
+  useMarketBuy,
+  useMarketSell,
+} from '../../../../hook/marketplace/marketplace.hook';
+import { SheetAPI } from '../../../../store/sheetStore';
+import { IMAGES } from '../../../../constants/images';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -52,8 +58,13 @@ const Action = () => {
   const setMaxQuantity = useTerminalStore(s => s.setMaxQuantity);
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+  const quantity = useTerminalStore(s => s.quantity);
 
-  // Snapshot - satışta kaç adet var
+  // Mutation hooks
+  const marketBuyMutation = useMarketBuy();
+  const marketSellMutation = useMarketSell();
+
+  // Snapshot - order book durumu
   const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);
 
   // Max quantity hesapla ve store'a yaz
@@ -70,17 +81,21 @@ const Action = () => {
       return;
     }
 
-    // SELL modunda: kullanıcının envanterdeki item sayısı
+    // SELL modunda: min(envanter, alıcı talebi)
+    // Sadece envanterin olması yetmez, alıcı da olmalı
     const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
     const userItem = userItems.find(
       item => item.itemId === selectedPair.baseItemId,
     );
-    const max = userItem?.availableQuantity ?? 0;
+    const inventoryQty = userItem?.availableQuantity ?? 0;
+    const buyerDemand = snapshot?.availableForBuy ?? 0;
+    const max = Math.min(inventoryQty, buyerDemand);
     setMaxQuantity(max);
   }, [
     selectedPair,
     tradeMode,
     snapshot?.availableForSale,
+    snapshot?.availableForBuy,
     userItemsData,
     setMaxQuantity,
   ]);
@@ -123,17 +138,98 @@ const Action = () => {
     }
   };
 
-  const handleActionPress = () => {
-    console.log('Action button pressed');
-    // TODO: Marketplace order API call
+  const handleActionPress = async () => {
+    // Validation
+    if (!selectedPair) {
+      SheetAPI.open('notice', {
+        icon: (
+          <Image
+            source={IMAGES.error2}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: 'Error',
+        message: 'Please select a trading pair first',
+      });
+      return;
+    }
+
+    if (quantity <= 0) {
+      SheetAPI.open('notice', {
+        icon: (
+          <Image
+            source={IMAGES.error2}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: 'Error',
+        message: 'Please enter a quantity',
+      });
+      return;
+    }
+
+    try {
+      if (tradeMode === 'BUY') {
+        await marketBuyMutation.mutateAsync({
+          tradePairId: selectedPair.id,
+          quantity: quantity,
+        });
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.success}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: 'Success',
+          message: `Successfully bought ${quantity} ${selectedPair.baseItemName}`,
+        });
+      } else {
+        await marketSellMutation.mutateAsync({
+          tradePairId: selectedPair.id,
+          quantity: quantity,
+        });
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.success}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: 'Success',
+          message: `Successfully sold ${quantity} ${selectedPair.baseItemName}`,
+        });
+      }
+      // İşlem başarılı, quantity'yi sıfırla
+      clear();
+    } catch (error: any) {
+      SheetAPI.open('notice', {
+        icon: (
+          <Image
+            source={IMAGES.error2}
+            style={styles.noticeIcon}
+            resizeMode="contain"
+          />
+        ),
+        title: 'Error',
+        message:
+          error?.message ?? 'An error occurred while processing your order',
+      });
+    }
   };
+
+  const isLoading = marketBuyMutation.isPending || marketSellMutation.isPending;
 
   // Button label - BUY/SELL moduna göre değişir
   const actionLabel = tradeMode === 'BUY' ? 'BUY' : 'SELL';
   const actionColor: [string, string] =
     tradeMode === 'BUY'
       ? [theme.colors.primary, theme.colors.background2]
-      : [theme.colors.error, theme.colors.background2];
+      : [theme.colors.secondary, theme.colors.background2];
 
   return (
     <View style={styles.container}>
@@ -176,5 +272,11 @@ const styles = StyleSheet.create({
   },
   numpadRow: {
     flexDirection: 'row',
+  },
+  noticeIcon: {
+    width: horizontalScale(64),
+    height: horizontalScale(64),
+    alignSelf: 'center',
+    marginBottom: verticalScale(8),
   },
 });

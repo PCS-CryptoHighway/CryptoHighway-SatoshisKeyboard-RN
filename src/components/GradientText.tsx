@@ -52,7 +52,7 @@ const GradientText = forwardRef<Text, GradientTextProps>(
       fontSize = 14,
       fontFamily = 'DMSans-Regular',
       direction = 'horizontal',
-      color = 'purple',
+      color = 'primary',
       style,
       locations,
       ...rest
