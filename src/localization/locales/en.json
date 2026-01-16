@@ -11,7 +11,8 @@
       "title": "Connection Lost",
       "description": "Waiting for network...",
       "reconnecting": "Reconnecting..."
-    }
+    },
+    "error": "Error"
   },
   "onboarding": {
     "title": "Welcome to",

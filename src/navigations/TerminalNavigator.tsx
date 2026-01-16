@@ -8,7 +8,6 @@ import { View, Text, StyleSheet } from 'react-native';
 import ActivityScreen from '../screens/ActivityScreen';
 import ProfileNavigator from './ProfileNavigator';
 import { useLFAStore } from '../store/LFA/LFAStore';
-import LFA from '../components/LFA/LFA';
 import { triggerFullRefresh } from '../store/refreshStore';
 import {
   useModuleStore,
@@ -24,6 +23,7 @@ import MarketScreen from '../screens/MarketScreen';
 import LFAScreen from '../screens/LFAScreen';
 import SignalScreen from '../screens/SignalScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
+import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo } from 'react';
@@ -49,6 +49,8 @@ const getMainScreenComponent = (moduleId: ModuleId) => {
 
 const getProScreenComponent = (moduleId: ModuleId) => {
   switch (moduleId) {
+    case 'Terminal':
+      return ProScreen;
     default:
       return ProPlaceholderScreen;
   }

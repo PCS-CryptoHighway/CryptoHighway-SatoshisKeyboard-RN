@@ -10,7 +10,8 @@
       "title": "Bağlantı Koptu",
       "description": "Ağ bağlantısı bekleniyor...",
       "reconnecting": "Yeniden Bağlanılıyor..."
-    }
+    },
+    "error": "Hata"
   },
   "onboarding": {
     "title": "Para Kazandıran Sistem",

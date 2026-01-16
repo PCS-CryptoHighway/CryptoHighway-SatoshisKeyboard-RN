@@ -29,6 +29,8 @@ export type AppError = {
   code: AppErrorCode;
   /** i18n key (örn: "errors.auth.emailAlreadyInUse") */
   key: string;
+  /** Original error message for display */
+  message?: string;
   status?: number;
   /** Orijinal Firebase error (debug için) */
   original?: unknown;
@@ -114,6 +116,23 @@ const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
     code: 'INSUFFICIENT_USD',
     key: 'errors.backend.insufficientFundsUsd',
   },
+  // Marketplace specific errors
+  INSUFFICIENT_ITEMS: {
+    code: 'INSUFFICIENT_GOLD', // Map to gold for display purposes
+    key: 'errors.backend.insufficientItems',
+  },
+  INSUFFICIENT_QUOTE_ITEMS: {
+    code: 'INSUFFICIENT_GOLD',
+    key: 'errors.backend.insufficientFundsGold',
+  },
+  INSUFFICIENT_AVAILABLE_QUOTE_ITEMS: {
+    code: 'INSUFFICIENT_GOLD',
+    key: 'errors.backend.insufficientFundsGold',
+  },
+  NOT_ENOUGH_SELL_ORDERS: {
+    code: 'UNKNOWN',
+    key: 'errors.backend.notEnoughOrders',
+  },
 };
 
 const FALLBACK = { code: 'UNKNOWN' as const, key: 'errors.auth.unknown' };
@@ -130,9 +149,17 @@ export function toAppError(error: any): AppError {
     (beCode && BACKEND_TO_APP[beCode]) ||
     FALLBACK;
 
+  // Extract message from various possible locations
+  const message =
+    error?.message ||
+    error?.response?.data?.message ||
+    error?.data?.message ||
+    undefined;
+
   return {
     code: mapping.code,
     key: mapping.key,
+    message,
     status,
     original: __DEV__ ? error : undefined,
   };

@@ -145,6 +145,7 @@ export const useMarketBuy = () => {
     mutationFn: (payload: MarketBuyPayload) => marketBuy(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
+      queryClient.invalidateQueries({ queryKey: ['user-items'] }); // Inventory update
     },
   });
 };
@@ -159,6 +160,7 @@ export const useMarketSell = () => {
     mutationFn: (payload: MarketSellPayload) => marketSell(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
+      queryClient.invalidateQueries({ queryKey: ['user-items'] }); // Inventory update
     },
   });
 };

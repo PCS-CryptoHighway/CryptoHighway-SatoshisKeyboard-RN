@@ -93,11 +93,14 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
       onChange={idx => {
         if (idx === -1 && present) close(present.id);
       }}
-      backgroundStyle={{
-        borderTopLeftRadius: moderateScale(24),
-        borderTopRightRadius: moderateScale(24),
-        backgroundColor: theme.colors.surface,
-      }}
+      backgroundStyle={[
+        {
+          borderTopLeftRadius: moderateScale(24),
+          borderTopRightRadius: moderateScale(24),
+          backgroundColor: theme.colors.surface,
+        },
+        present?.backgroundStyle,
+      ]}
       backdropComponent={backdrop}
       handleIndicatorStyle={{
         backgroundColor: theme.colors.text.muted,

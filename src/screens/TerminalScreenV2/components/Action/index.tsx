@@ -17,6 +17,7 @@ import {
 } from '../../../../hook/marketplace/marketplace.hook';
 import { SheetAPI } from '../../../../store/sheetStore';
 import { IMAGES } from '../../../../constants/images';
+import { useTranslation } from 'react-i18next';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -48,6 +49,7 @@ const NUMPAD_LAYOUT = [
 
 const Action = () => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const { data: userItemsData } = useUserItems();
 
   const appendDigit = useTerminalStore(s => s.appendDigit);
@@ -207,18 +209,45 @@ const Action = () => {
       // İşlem başarılı, quantity'yi sıfırla
       clear();
     } catch (error: any) {
-      SheetAPI.open('notice', {
-        icon: (
-          <Image
-            source={IMAGES.error2}
-            style={styles.noticeIcon}
-            resizeMode="contain"
-          />
-        ),
-        title: 'Error',
-        message:
-          error?.message ?? 'An error occurred while processing your order',
-      });
+      // Cast to AppError and handle by code (same pattern as old Terminal)
+      const appError = error as import('../../../../utils/error').AppError;
+
+      // Check for specific error codes
+      if (
+        appError?.code === 'INSUFFICIENT_GOLD' ||
+        appError?.code === 'INSUFFICIENT_USD'
+      ) {
+        const isGold = appError.code === 'INSUFFICIENT_GOLD';
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('common.error'),
+          message: t(
+            isGold
+              ? 'errors.backend.insufficientFundsGold'
+              : 'errors.backend.insufficientFundsUsd',
+          ),
+        });
+      } else {
+        // Fallback to generic error with translation key
+        const errorKey = appError?.key ?? 'errors.backend.unknown';
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('common.error'),
+          message: t(errorKey),
+        });
+      }
     }
   };
 

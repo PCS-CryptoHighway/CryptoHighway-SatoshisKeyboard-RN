@@ -58,18 +58,16 @@ const Display = () => {
         />
       )}
 
-      {/* Tahmini toplam fiyat - Quote API'den */}
+      {/* Quantity bilgisi - Main Display */}
       <Text style={[styles.amountText, { color }]}>
-        {quantity === 0 ? '$0.00' : isQuoteLoading ? '...' : formattedTotal}
+        {formatQuantity(quantity)}
       </Text>
 
-      {/* Quantity bilgisi ve max available */}
+      {/* Tahmini toplam fiyat (Quote API) - Sub Display */}
       <Text
         style={[styles.quoteAmountText, { color: theme.colors.text.muted3 }]}
       >
-        ~{formatQuantity(quantity)} {itemName}
-        {maxQuantity > 0 && ` (max: ${formatQuantity(maxQuantity)})`}
-        {maxQuantity === 0 && selectedPair && ' (not available)'}
+        ≈ {quantity === 0 ? '$0.00' : isQuoteLoading ? '...' : formattedTotal}
       </Text>
     </View>
   );

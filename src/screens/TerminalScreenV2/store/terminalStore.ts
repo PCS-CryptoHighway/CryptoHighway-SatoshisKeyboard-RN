@@ -33,26 +33,48 @@ interface TerminalState {
   // Marketplace state (persist edilecek)
   selectedPair: ITradePair | null;
   tradeMode: MarketOrderSide; // 'BUY' | 'SELL'
+  limitPrice: number;
   setSelectedPair: (pair: ITradePair | null) => void;
   toggleTradeMode: () => void;
+  setLimitPrice: (price: number) => void;
 }
 
 export const useTerminalStore = create<TerminalState>()(
   persist(
     (set, get) => ({
       activeFilter: 'merchants',
-      setActiveFilter: filter => set({ activeFilter: filter }),
+      setActiveFilter: filter => {
+        const state = get();
+        let newLimitPrice = state.limitPrice;
+        // If switching to 'time' (Limit) mode and limitPrice is 0, init with lastPrice
+        if (
+          filter === 'time' &&
+          newLimitPrice === 0 &&
+          state.selectedPair?.lastPrice
+        ) {
+          newLimitPrice = parseFloat(state.selectedPair.lastPrice);
+        }
+        set({ activeFilter: filter, limitPrice: newLimitPrice });
+      },
 
       // Marketplace state (persist edilir)
       selectedPair: null,
       tradeMode: 'BUY',
+      limitPrice: 0,
       setSelectedPair: pair =>
-        set({ selectedPair: pair, quantity: 0, maxQuantity: 0 }),
+        set({
+          selectedPair: pair,
+          quantity: 0,
+          maxQuantity: 0,
+          limitPrice: pair?.lastPrice ? parseFloat(pair.lastPrice) : 0,
+        }),
       toggleTradeMode: () =>
         set(state => ({
           tradeMode: state.tradeMode === 'BUY' ? 'SELL' : 'BUY',
           quantity: 0,
         })),
+
+      setLimitPrice: (price: number) => set({ limitPrice: price }),
 
       // Quantity state (persist edilmez)
       quantity: 0,

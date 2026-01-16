@@ -27,6 +27,13 @@ export type Theme = {
     onSurfaceVariant: string;
     error: string;
     errorOpacity: string;
+    // Trading colors
+    trade: {
+      buy: string;
+      buyDim: string;
+      sell: string;
+      sellDim: string;
+    };
   };
 };
 
@@ -53,6 +60,12 @@ export const darkTheme: Theme = {
       muted: COLORS.textMutedDark,
       muted2: COLORS.textMutedDark2,
       muted3: COLORS.textMutedDark3,
+    },
+    trade: {
+      buy: COLORS.tradeBuy,
+      buyDim: COLORS.tradeBuyDim,
+      sell: COLORS.tradeSell,
+      sellDim: COLORS.tradeSellDim,
     },
   },
 };

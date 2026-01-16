@@ -154,7 +154,9 @@ export const marketBuy = async (payload: MarketBuyPayload) => {
       logger.error('marketBuy error', error);
       throw toAppError(error);
     }
-    logger.info('marketBuy success', { tradesCount: data.trades.length });
+    logger.info('marketBuy success', {
+      tradesCount: data?.trades?.length ?? 0,
+    });
     return data;
   } catch (error) {
     logger.error('marketBuy error', error);
@@ -175,7 +177,9 @@ export const marketSell = async (payload: MarketSellPayload) => {
       logger.error('marketSell error', error);
       throw toAppError(error);
     }
-    logger.info('marketSell success', { tradesCount: data.trades.length });
+    logger.info('marketSell success', {
+      tradesCount: data?.trades?.length ?? 0,
+    });
     return data;
   } catch (error) {
     logger.error('marketSell error', error);

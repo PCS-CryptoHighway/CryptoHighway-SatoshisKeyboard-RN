@@ -36,4 +36,10 @@ export const COLORS = {
   purpleEnd: '#AD46FF',
 
   sidebarIcon: '#55666C',
+
+  // Trading colors - independent from success/error
+  tradeBuy: '#00FF88', // Bright neon green for buy/bid orders
+  tradeBuyDim: '#00FF8860', // More visible depth bars
+  tradeSell: '#FF4466', // Bright red-pink for sell/ask orders
+  tradeSellDim: '#FF446660', // More visible depth bars
 };
