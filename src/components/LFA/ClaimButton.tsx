@@ -26,7 +26,7 @@ const ClaimButton = () => {
         activeOpacity={0.7}
         style={styles.container}
       >
-        <Electric width={moderateScale(24)} height={moderateScale(24)} />
+        <Electric width={moderateScale(22)} height={moderateScale(22)} />
         {combo > 0 && (
           <View style={styles.comboContainer}>
             <ComboText value={combo} />

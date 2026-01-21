@@ -12,7 +12,7 @@ import Animated, {
   cancelAnimation,
 } from 'react-native-reanimated';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
-import Circle from '../../assets/icons/circle.svg';
+import { Icon } from '../Icon';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { useLFASubmit } from '../../hook/LFA/lfa.hook';
 import { moderateScale, verticalScale } from '../../utils/metrics';
@@ -227,7 +227,7 @@ const OnegetsuIndicator = () => {
 
   const containerAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: shakeX.value }],
-    opacity: isOnegetsuActive ? 1 : 0.3,
+    opacity: 1,
   }));
 
   const innerGlowStyle = useAnimatedStyle(() => {
@@ -281,10 +281,10 @@ const OnegetsuIndicator = () => {
         <AnimatedView
           style={[styles.container, containerAnimatedStyle, innerGlowStyle]}
         >
-          <Circle
-            width={moderateScale(24)}
-            height={moderateScale(24)}
-            color={isOnegetsuActive ? GLOW_COLOR : undefined}
+          <Icon
+            name="mugetsu"
+            width={moderateScale(14)}
+            height={moderateScale(14)}
           />
         </AnimatedView>
       </Pressable>

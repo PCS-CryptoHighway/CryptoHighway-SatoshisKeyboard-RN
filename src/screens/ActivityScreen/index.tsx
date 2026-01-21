@@ -1,46 +1,38 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, verticalScale } from '../../utils/metrics';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
+import WalletTitle from './components/WalletTitle';
+import Spacer from '../../components/Spacer';
+import Title from './components/Title';
+import LfaCard from './components/LfaCard';
+import SignalCard from './components/SignalCard';
+import CryptoMarketCard from './components/CryptoMarketCard';
 
 const ActivityScreen: React.FC = () => {
   const { theme } = useTheme();
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: theme.colors.background2 }]}
-      edges={['bottom']}
+    <View
+      style={[styles.content, { backgroundColor: theme.colors.background2 }]}
     >
-      <View style={styles.content}>
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Activity
-        </Text>
-        <Text style={[styles.subtitle, { color: theme.colors.text.muted }]}>
-          Coming soon...
-        </Text>
-      </View>
-    </SafeAreaView>
+      <WalletTitle />
+      <Spacer height={verticalScale(100)} />
+      <Title />
+      <Spacer height={verticalScale(32)} />
+      <LfaCard />
+      <Spacer height={verticalScale(32)} />
+      <SignalCard />
+      <Spacer height={verticalScale(32)} />
+      <CryptoMarketCard />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: moderateScale(24),
-    fontFamily: 'DMSans-Bold',
-    marginBottom: verticalScale(8),
-  },
-  subtitle: {
-    fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Regular',
+    padding: horizontalScale(16),
   },
 });
 

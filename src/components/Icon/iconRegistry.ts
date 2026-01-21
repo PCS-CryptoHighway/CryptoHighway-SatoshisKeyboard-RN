@@ -68,6 +68,7 @@ import Robot from '../../assets/icons/robot.svg';
 import Store from '../../assets/icons/store.svg';
 import Swap from '../../assets/icons/swap.svg';
 import Box from '../../assets/icons/box.svg';
+import Mugetsu from '../../assets/icons/mugetsu.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -135,6 +136,7 @@ export const SvgIconMap = {
   store: Store,
   swap: Swap,
   box: Box,
+  mugetsu: Mugetsu,
 } as const;
 
 // ===== PNG ICON MAP =====
@@ -155,6 +157,8 @@ export const PngIconMap = {
 
   'swap-sell': require('../../assets/icons/swap-sell.png'),
   'swap-buy': require('../../assets/icons/swap-buy.png'),
+
+  'lfa-button': require('../../assets/icons/lfa-button.png'),
 } as const;
 
 // ===== TYPE DEFINITIONS =====

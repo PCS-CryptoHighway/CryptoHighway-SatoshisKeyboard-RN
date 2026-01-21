@@ -714,5 +714,8 @@
         "nfts": "NFTs (Soon)"
       }
     }
+  },
+  "activity": {
+    "title": "Activity"
   }
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleSheet, StyleProp, ViewStyle, Pressable } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useLFAStore } from '../../store/LFA/LFAStore';
@@ -11,12 +11,6 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { Dimensions } from 'react-native';
-
-const { width } = Dimensions.get('window');
-
-const LFA_WIDTH = horizontalScale(160);
-const LFA_HEIGHT = verticalScale(60);
 
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
@@ -24,11 +18,9 @@ type LFAProps = {
 
 const LFA: React.FC<LFAProps> = ({ style }) => {
   const { theme } = useTheme();
-  const backgroundColor = theme.colors.onBackground + '1A';
   const setItems = useLFAStore(state => state.setItems);
   const tick = useLFAStore(state => state.tick);
   const cps = useLFAStore(state => state.cps);
-  const position = useLFAStore(state => state.position);
 
   const requestRef = useRef<number | undefined>(undefined);
   const previousTimeRef = useRef<number | undefined>(undefined);
@@ -68,45 +60,15 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
     };
   }, []);
 
-  const positionStyle = useMemo((): ViewStyle => {
-    const offset = (LFA_WIDTH - LFA_HEIGHT) / 2;
-    const safeMargin = verticalScale(110);
-
-    switch (position) {
-      case 'top-center':
-        return {
-          top: safeMargin,
-          alignSelf: 'center',
-        };
-      case 'left-center':
-        return {
-          left: -offset,
-          top: '50%',
-          marginTop: -LFA_HEIGHT / 2,
-          transform: [{ rotate: '90deg' }],
-        };
-      case 'right-center':
-        return {
-          right: -offset,
-          top: '50%',
-          marginTop: -LFA_HEIGHT / 2,
-          transform: [{ rotate: '90deg' }],
-        };
-      case 'bottom-center':
-      default:
-        return {
-          bottom: safeMargin,
-          alignSelf: 'center',
-        };
-    }
-  }, [position]);
-
   return (
     <Pressable
       style={[
         styles.container,
-        positionStyle,
-        { backgroundColor, borderColor: backgroundColor },
+        {
+          backgroundColor: '#FFFFFF1A',
+          borderColor: '#FFFFFF1A',
+          borderWidth: 0.65,
+        },
       ]}
     >
       <ClaimButton />
@@ -123,12 +85,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    width: horizontalScale(160),
-    height: verticalScale(60),
+    width: horizontalScale(130),
+    height: verticalScale(55),
     borderRadius: moderateScale(32),
-    position: 'absolute',
-    bottom: verticalScale(110),
-    right: width / 2 - horizontalScale(160) / 2,
-    zIndex: 999,
   },
 });

@@ -15,6 +15,7 @@ export type Theme = {
       muted: string;
       muted2: string;
       muted3: string;
+      muted4: string;
     };
     //onSecondary: string;
     background: string;
@@ -34,6 +35,7 @@ export type Theme = {
       sell: string;
       sellDim: string;
     };
+    activityCardStart: string;
   };
 };
 
@@ -60,6 +62,7 @@ export const darkTheme: Theme = {
       muted: COLORS.textMutedDark,
       muted2: COLORS.textMutedDark2,
       muted3: COLORS.textMutedDark3,
+      muted4: COLORS.textMutedDark4,
     },
     trade: {
       buy: COLORS.tradeBuy,
@@ -67,6 +70,7 @@ export const darkTheme: Theme = {
       sell: COLORS.tradeSell,
       sellDim: COLORS.tradeSellDim,
     },
+    activityCardStart: COLORS.activityCardStart,
   },
 };
 
