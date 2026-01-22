@@ -91,11 +91,13 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
 
     // DÜZELTME 1: FİYAT FORMATLAYICI (Y EKSENİ - Dinamik Ondalık)
     const formatPrice = (price) => {
-        if (price >= 1000) return price.toFixed(2);
-        if (price >= 1) return price.toFixed(2);
-        if (price >= 0.1) return price.toFixed(4);
-        if (price >= 0.001) return price.toFixed(6);
-        return price.toFixed(8); // Sadece çok küçük coinler için 8 basamak
+        if (price >= 10000) return price.toFixed(0);  // BTC: 89324
+        if (price >= 1000) return price.toFixed(1);   // ETH: 2965.3
+        if (price >= 100) return price.toFixed(2);    // SOL: 127.45
+        if (price >= 1) return price.toFixed(4);      // XRP: 1.9082
+        if (price >= 0.01) return price.toFixed(5);   // DOGE: 0.12452
+        if (price >= 0.0001) return price.toFixed(6); // SHIB etc
+        return price.toFixed(8);                      // Very small coins
     };
 
     const chart = LightweightCharts.createChart(chartContainer, {
@@ -210,12 +212,48 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
 
     window.clearData = () => {
        lineSeries.setData([]);
+       // Force price scale full reset by toggling autoScale off then on
+       const rightScale = chart.priceScale('right');
+       rightScale.applyOptions({ autoScale: false });
+       rightScale.applyOptions({ 
+         autoScale: true,
+         scaleMargins: { top: 0.1, bottom: 0.1 }
+       });
+       // Also reset time scale zoom level
+       chart.timeScale().resetTimeScale();
     };
 
     window.setData = (data) => {
         const sorted = data.sort((a, b) => a.time - b.time);
         lineSeries.setData(sorted);
-        chart.timeScale().fitContent(); 
+        // Force price scale to recalculate by toggling autoScale
+        const rightScale = chart.priceScale('right');
+        rightScale.applyOptions({ autoScale: false });
+        rightScale.applyOptions({ 
+          autoScale: true,
+          scaleMargins: { top: 0.1, bottom: 0.1 }
+        });
+        
+        // Determine visible bars based on interval
+        const interval = '${interval}';
+        let targetVisibleBars = 80; // default
+        if (interval === '1s') targetVisibleBars = 120; // 2 minutes for 1s
+        else if (interval === '1m' || interval === '5m') targetVisibleBars = 60;
+        else if (interval === '15m' || interval === '1h') targetVisibleBars = 50;
+        else if (interval === '1d' || interval === '1w') targetVisibleBars = 40;
+        
+        const dataLength = sorted.length;
+        
+        // Only use custom range if we have enough data, otherwise fitContent
+        if (dataLength >= targetVisibleBars) {
+          chart.timeScale().setVisibleLogicalRange({
+            from: dataLength - targetVisibleBars,
+            to: dataLength + 5
+          });
+        } else {
+          // Not enough data yet, let chart auto-fit
+          chart.timeScale().fitContent();
+        }
         window.loadingComplete();
     };
 

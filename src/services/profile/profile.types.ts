@@ -1,3 +1,16 @@
+export interface IRole {
+  id: string;
+  name: string;
+  status: string;
+}
+
+export interface IUserRole {
+  id: string;
+  roleId: string;
+  role: IRole;
+  assignedAt: string;
+}
+
 export interface IProfile {
   id: string;
   name: string;
@@ -6,6 +19,7 @@ export interface IProfile {
   avatarUrl: string;
   createdAt: string;
   isVerified: boolean;
+  roles?: string[];
 }
 
 export interface ICreateProfile {

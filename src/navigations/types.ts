@@ -1,8 +1,10 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { AdminStackParamList } from './AdminNavigator';
 
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthParamList> | undefined;
   Main: NavigatorScreenParams<MainStackParamList>;
+  Admin: NavigatorScreenParams<AdminStackParamList>;
   UpdateRequired: undefined;
 };
 

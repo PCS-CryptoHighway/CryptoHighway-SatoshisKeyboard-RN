@@ -8,10 +8,10 @@ type NextStep = 'HOME' | 'VERIFY_EMAIL' | 'COMPLETE_PROFILE' | 'ERROR';
 export async function decideNextStep(
   user: FirebaseAuthTypes.User,
 ): Promise<{ step: NextStep; profile?: IProfile | null; error?: AppError }> {
-  if (!user.emailVerified) {
-    console.log('decideNextStep -> ', { step: 'VERIFY_EMAIL' });
-    return { step: 'VERIFY_EMAIL' };
-  }
+  // if (!user.emailVerified) {
+  //   console.log('decideNextStep -> ', { step: 'VERIFY_EMAIL' });
+  //   return { step: 'VERIFY_EMAIL' };
+  // }
 
   const { data: profile, error } = await getProfile(user.uid);
 

@@ -97,7 +97,7 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
         {
           borderTopLeftRadius: moderateScale(24),
           borderTopRightRadius: moderateScale(24),
-          backgroundColor: theme.colors.surface,
+          backgroundColor: theme.colors.background,
         },
         present?.backgroundStyle,
       ]}

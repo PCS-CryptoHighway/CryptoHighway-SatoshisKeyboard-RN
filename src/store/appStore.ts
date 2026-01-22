@@ -18,6 +18,8 @@ type AppState = {
       currentVersion: string;
     } | null,
   ) => void;
+  isAdminMode: boolean;
+  setAdminMode: (v: boolean) => void;
 };
 
 export const useAppStore = create<AppState>(set => ({
@@ -29,4 +31,6 @@ export const useAppStore = create<AppState>(set => ({
   setRequiresUpdate: v => set({ requiresUpdate: v }),
   appInfo: null,
   setAppInfo: info => set({ appInfo: info }),
+  isAdminMode: false,
+  setAdminMode: v => set({ isAdminMode: v }),
 }));
