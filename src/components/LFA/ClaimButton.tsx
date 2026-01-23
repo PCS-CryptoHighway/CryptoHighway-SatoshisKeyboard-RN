@@ -27,11 +27,6 @@ const ClaimButton = () => {
         style={styles.container}
       >
         <Electric width={moderateScale(22)} height={moderateScale(22)} />
-        {combo > 0 && (
-          <View style={styles.comboContainer}>
-            <ComboText value={combo} />
-          </View>
-        )}
       </TouchableOpacity>
     </View>
   );
@@ -49,10 +44,6 @@ const styles = StyleSheet.create({
     height: BUTTON_SIZE,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  comboContainer: {
-    position: 'absolute',
-    zIndex: 999,
   },
 });
 

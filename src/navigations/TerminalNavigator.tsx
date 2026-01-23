@@ -7,7 +7,6 @@ import TabBarHeader from './components/TabBarHeader';
 import { View, Text, StyleSheet } from 'react-native';
 import ActivityScreen from '../screens/ActivityScreen';
 import ProfileNavigator from './ProfileNavigator';
-import { useLFAStore } from '../store/LFA/LFAStore';
 import { triggerFullRefresh } from '../store/refreshStore';
 import {
   useModuleStore,
@@ -80,7 +79,6 @@ const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
 const TerminalNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const visibility = useLFAStore(state => state.visibility);
   const selectedModule = useModuleStore(state => state.selectedModule);
   const moduleConfig = useSelectedModuleConfig();
   const navigation =
@@ -98,13 +96,6 @@ const TerminalNavigator = () => {
       });
     }
   }, [moduleConfig, navigation]);
-
-  const shouldShowLFA = useMemo(() => {
-    if (selectedModule === 'LFA') return true;
-    if (visibility === 'hidden') return false;
-    if (visibility === 'signalOnly') return selectedModule === 'Terminal';
-    return true;
-  }, [selectedModule, visibility]);
 
   // Memoize screen components to prevent re-renders
   const MainScreen = useMemo(

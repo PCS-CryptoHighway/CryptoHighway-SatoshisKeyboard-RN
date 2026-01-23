@@ -28,8 +28,15 @@ const ItemListScreen = () => {
   const fetchItems = async () => {
     try {
       setLoading(true);
-      const res = await apiClient.get('/items');
-      setItems((res.data as any).data || []);
+      const { data, error } = await apiClient.get('/items');
+      if (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to fetch items');
+        return;
+      }
+      // Items API returns { data, totalItems } or { data, page, size, ... } structure
+      const itemsData = (data as any)?.data || data || [];
+      setItems(Array.isArray(itemsData) ? itemsData : []);
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to fetch items');

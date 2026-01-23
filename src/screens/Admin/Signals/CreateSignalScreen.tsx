@@ -71,13 +71,52 @@ const CreateSignalScreen = () => {
     );
   };
 
-  const handleSubmit = async () => {
+  const validateForm = (): string | null => {
+    // Validate MTPI value (-1 to 1)
+    const mtpiNum = Number(form.mtpiValue);
+    if (isNaN(mtpiNum) || mtpiNum < -1 || mtpiNum > 1) {
+      return 'MTPI Value must be between -1 and 1 (e.g., 0.54, -0.54)';
+    }
+
+    // Validate LTPI value (-1 to 1)
+    const ltpiNum = Number(form.ltpiValue);
+    if (isNaN(ltpiNum) || ltpiNum < -1 || ltpiNum > 1) {
+      return 'LTPI Value must be between -1 and 1 (e.g., 0.54, -0.54)';
+    }
+
+    // Validate required fields
+    if (!form.currentMarket?.trim()) {
+      return 'Current Market is required';
+    }
+
+    // Validate assets
+    if (form.assets.length === 0) {
+      return 'At least one asset is required';
+    }
+
+    for (const asset of form.assets) {
+      if (!asset.symbol?.trim()) {
+        return 'All assets must have a symbol';
+      }
+      const percentage = Number(asset.percentage);
+      if (isNaN(percentage) || percentage < 0 || percentage > 100) {
+        return 'Asset percentages must be between 0 and 100';
+      }
+    }
+
+    // Validate total percentage
     const totalPercentage = calculateTotalPercentage();
     if (Math.abs(totalPercentage - 100) > 0.1) {
-      Alert.alert(
-        'Validation Error',
-        `Total percentage must be 100%. Current: ${totalPercentage}%`,
-      );
+      return `Total percentage must be 100%. Current: ${totalPercentage}%`;
+    }
+
+    return null;
+  };
+
+  const handleSubmit = async () => {
+    const validationError = validateForm();
+    if (validationError) {
+      Alert.alert('Validation Error', validationError);
       return;
     }
 
@@ -185,12 +224,30 @@ const CreateSignalScreen = () => {
             </View>
             <View style={{ flex: 1 }}>
               <Input
-                label="MTPI Value"
+                label="MTPI Value (-1 to 1)"
                 value={form.mtpiValue}
-                onChangeText={(t: string) => setForm({ ...form, mtpiValue: t })}
+                onChangeText={(t: string) => {
+                  // Allow only numbers, decimal point, and minus sign
+                  const cleaned = t.replace(/[^0-9.-]/g, '');
+                  // Ensure only one decimal point
+                  const parts = cleaned.split('.');
+                  const sanitized = parts.length > 2 
+                    ? parts[0] + '.' + parts.slice(1).join('')
+                    : cleaned;
+                  setForm({ ...form, mtpiValue: sanitized });
+                }}
                 keyboardType="numeric"
                 theme={theme}
               />
+              {form.mtpiValue && (() => {
+                const num = Number(form.mtpiValue);
+                const isValid = !isNaN(num) && num >= -1 && num <= 1;
+                return isValid ? null : (
+                  <Text style={{ color: theme.colors.error, fontSize: 12, marginTop: 4 }}>
+                    Must be between -1 and 1
+                  </Text>
+                );
+              })()}
             </View>
           </View>
 
@@ -208,12 +265,30 @@ const CreateSignalScreen = () => {
             </View>
             <View style={{ flex: 1 }}>
               <Input
-                label="LTPI Value"
+                label="LTPI Value (-1 to 1)"
                 value={form.ltpiValue}
-                onChangeText={(t: string) => setForm({ ...form, ltpiValue: t })}
+                onChangeText={(t: string) => {
+                  // Allow only numbers, decimal point, and minus sign
+                  const cleaned = t.replace(/[^0-9.-]/g, '');
+                  // Ensure only one decimal point
+                  const parts = cleaned.split('.');
+                  const sanitized = parts.length > 2 
+                    ? parts[0] + '.' + parts.slice(1).join('')
+                    : cleaned;
+                  setForm({ ...form, ltpiValue: sanitized });
+                }}
                 keyboardType="numeric"
                 theme={theme}
               />
+              {form.ltpiValue && (() => {
+                const num = Number(form.ltpiValue);
+                const isValid = !isNaN(num) && num >= -1 && num <= 1;
+                return isValid ? null : (
+                  <Text style={{ color: theme.colors.error, fontSize: 12, marginTop: 4 }}>
+                    Must be between -1 and 1
+                  </Text>
+                );
+              })()}
             </View>
           </View>
 

@@ -716,6 +716,15 @@
     }
   },
   "activity": {
-    "title": "Activity"
+    "title": "Welcome to Crypto",
+    "subtitle": "You need `NOTHING to get started!",
+    "lfa": {
+      "title": "Instant Combo",
+      "click": "Click"
+    }
+  },
+  "earlyBird": {
+    "title": "Early Bird Bonus!",
+    "description": "Special for the first 10,000 users! {{remaining}} spots remaining."
   }
 }

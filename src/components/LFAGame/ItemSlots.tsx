@@ -19,7 +19,7 @@ import {
   useLFAGameStore,
   LFAItem,
   ITEM_COLORS,
-} from '../../store/LFA/LFAStore';
+} from '../../store/LFA/LFA3Store';
 import { openLoadoutSheet } from '../Sheet/LoadoutBody';
 
 // Get visual properties for an item

@@ -157,6 +157,11 @@ const Sidebar = () => {
     navigation.navigate('Profile', { screen: 'Profile' });
   }, [close, navigation]);
 
+  const handleNavigateToSettings = useCallback(() => {
+    close();
+    navigation.navigate('Profile', { screen: 'Settings' });
+  }, [close, navigation]);
+
   // Pan gesture for swipe to close - runs on JS thread
   const panGesture = Gesture.Pan()
     .onStart(() => handleGestureStart())
@@ -348,9 +353,7 @@ const Sidebar = () => {
             {/* Settings Button */}
             <Pressable
               style={styles.settingsButton}
-              onPress={() => {
-                // TODO: Navigate to Settings
-              }}
+              onPress={handleNavigateToSettings}
             >
               <Svg width={16} height={16} viewBox="0 0 22 20" fill="none">
                 <Path

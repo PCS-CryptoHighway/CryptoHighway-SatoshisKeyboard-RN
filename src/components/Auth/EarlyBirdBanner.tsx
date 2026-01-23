@@ -57,12 +57,11 @@ export const EarlyBirdBanner: React.FC<EarlyBirdBannerProps> = ({ style }) => {
       <Text style={[styles.emoji]}>🎁</Text>
       <View style={styles.textContainer}>
         <Text style={[styles.title, { color: theme.colors.primary }]}>
-          {t('earlyBird.title', { defaultValue: 'Early Bird Bonus!' })}
+          {t('earlyBird.title')}
         </Text>
         <Text style={[styles.subtitle, { color: theme.colors.text.muted }]}>
           {t('earlyBird.description', {
             remaining: data.remaining.toLocaleString(),
-            defaultValue: `İlk 10.000 kullanıcıya özel! ${data.remaining.toLocaleString()} kişilik yer kaldı.`,
           })}
         </Text>
       </View>

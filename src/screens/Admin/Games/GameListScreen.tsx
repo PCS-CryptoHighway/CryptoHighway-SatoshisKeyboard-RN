@@ -28,8 +28,17 @@ const GameListScreen = () => {
   const fetchGames = async () => {
     try {
       setLoading(true);
-      const res = await apiClient.get('/games');
-      setGames((res.data as any).data || []);
+      const { data, error } = await apiClient.get('/games', {
+        params: { limit: 100 },
+      });
+      if (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to fetch games');
+        return;
+      }
+      // Games API returns { data, cursor, limit } structure
+      const gamesData = (data as any)?.data || data || [];
+      setGames(Array.isArray(gamesData) ? gamesData : []);
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to fetch games');

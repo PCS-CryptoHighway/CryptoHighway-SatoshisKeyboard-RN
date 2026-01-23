@@ -3,17 +3,18 @@ export interface LFAClaimPayload {
 }
 
 export interface LFASubmitPayload {
-  combo: number;
+  score: number;
+  mr: number;
 }
 
 export interface IUserLfaStats {
   periodType: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
   best: {
-    combo: string;
+    score: string;
     rank: string | null;
   } | null;
   last: {
-    combo: string;
+    score: string;
     rank: string | null;
     isBest: boolean;
   } | null;

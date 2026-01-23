@@ -24,12 +24,24 @@ const NotificationTemplateListScreen = () => {
   const isFocused = useIsFocused();
   const [templates, setTemplates] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(new Set());
+  const [variants, setVariants] = useState<Record<string, any[]>>({});
+  const [loadingVariants, setLoadingVariants] = useState<Set<string>>(new Set());
 
   const fetchTemplates = async () => {
     try {
       setLoading(true);
-      const res = await apiClient.get('/notifications/templates'); // Assuming valid endpoint
-      setTemplates((res.data as any).data || []);
+      const { data, error } = await apiClient.get('/notifications/templates', {
+        params: { limit: 100 },
+      });
+      if (error) {
+        console.error(error);
+        Alert.alert('Error', 'Failed to fetch templates');
+        return;
+      }
+      // Templates API returns { data, cursor, limit } structure
+      const templatesData = (data as any)?.data || data || [];
+      setTemplates(Array.isArray(templatesData) ? templatesData : []);
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to fetch templates');
@@ -44,29 +56,131 @@ const NotificationTemplateListScreen = () => {
     }
   }, [isFocused]);
 
-  const renderItem = ({ item }: { item: any }) => (
-    <View
-      style={[
-        styles.card,
+  const fetchVariants = async (templateId: string) => {
+    if (variants[templateId] || loadingVariants.has(templateId)) {
+      return;
+    }
+
+    try {
+      setLoadingVariants(prev => new Set(prev).add(templateId));
+      const { data, error } = await apiClient.get(
+        `/notifications/templates/${templateId}/variants`,
         {
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.text.muted,
+          params: { limit: 100 },
         },
-      ]}
-    >
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
-          {item.key}
-        </Text>
-        <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
-          {item.category} - {item.target}
-        </Text>
-        <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-          Active: {item.isActive ? 'Yes' : 'No'}
-        </Text>
+      );
+      if (error) {
+        console.error(error);
+        return;
+      }
+      const variantsData = (data as any)?.data || data || [];
+      setVariants(prev => ({
+        ...prev,
+        [templateId]: Array.isArray(variantsData) ? variantsData : [],
+      }));
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoadingVariants(prev => {
+        const next = new Set(prev);
+        next.delete(templateId);
+        return next;
+      });
+    }
+  };
+
+  const toggleTemplate = (templateId: string) => {
+    const isExpanded = expandedTemplates.has(templateId);
+    if (isExpanded) {
+      setExpandedTemplates(prev => {
+        const next = new Set(prev);
+        next.delete(templateId);
+        return next;
+      });
+    } else {
+      setExpandedTemplates(prev => new Set(prev).add(templateId));
+      fetchVariants(templateId);
+    }
+  };
+
+  const renderItem = ({ item }: { item: any }) => {
+    const isExpanded = expandedTemplates.has(item.id);
+    const templateVariants = variants[item.id] || [];
+    const isLoadingVariants = loadingVariants.has(item.id);
+
+    return (
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.text.muted,
+          },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={() => toggleTemplate(item.id)}
+          style={{ flex: 1 }}
+        >
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+                {item.key}
+              </Text>
+              <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+                {item.category} - {item.target}
+              </Text>
+              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+                Active: {item.isActive ? 'Yes' : 'No'}
+              </Text>
+            </View>
+            <Text style={{ color: theme.colors.primary, fontSize: 20 }}>
+              {isExpanded ? '▼' : '▶'}
+            </Text>
+          </View>
+        </TouchableOpacity>
+
+        {isExpanded && (
+          <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: theme.colors.text.muted }}>
+            {isLoadingVariants ? (
+              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+                Loading variants...
+              </Text>
+            ) : templateVariants.length > 0 ? (
+              <>
+                <Text style={[styles.variantTitle, { color: theme.colors.onBackground }]}>
+                  Variants ({templateVariants.length}):
+                </Text>
+                {templateVariants.map((variant: any, idx: number) => (
+                  <View
+                    key={variant.id || idx}
+                    style={[
+                      styles.variantCard,
+                      { backgroundColor: theme.colors.background },
+                    ]}
+                  >
+                    <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+                      Locale: {variant.locale}
+                    </Text>
+                    <Text style={{ color: theme.colors.onBackground, fontSize: 12, marginTop: 4 }}>
+                      {variant.title}
+                    </Text>
+                    <Text style={{ color: theme.colors.text.muted, fontSize: 11, marginTop: 2 }}>
+                      {variant.body}
+                    </Text>
+                  </View>
+                ))}
+              </>
+            ) : (
+              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+                No variants found
+              </Text>
+            )}
+          </View>
+        )}
       </View>
-    </View>
-  );
+    );
+  };
 
   return (
     <View
@@ -139,6 +253,16 @@ const styles = StyleSheet.create({
   cardSubtitle: {
     fontSize: 14,
     fontFamily: 'DMSans-Regular',
+  },
+  variantTitle: {
+    fontSize: 14,
+    fontFamily: 'DMSans-Bold',
+    marginBottom: 8,
+  },
+  variantCard: {
+    padding: 10,
+    borderRadius: 8,
+    marginBottom: 8,
   },
 });
 

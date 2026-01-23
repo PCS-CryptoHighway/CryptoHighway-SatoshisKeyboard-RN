@@ -20,7 +20,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedOverloadText from './AnimatedOverloadText';
 import { useLFAClaim } from '../../hook/LFA/lfa.hook';

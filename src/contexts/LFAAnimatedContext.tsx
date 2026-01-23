@@ -17,7 +17,7 @@ import {
   useDerivedValue,
   SharedValue,
 } from 'react-native-reanimated';
-import { useLFAGameStore } from '../store/LFA/LFAStore';
+import { useLFAGameStore } from '../store/LFA/LFA3Store';
 
 // Types
 interface LFAAnimatedContextType {

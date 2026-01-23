@@ -69,6 +69,9 @@ import Store from '../../assets/icons/store.svg';
 import Swap from '../../assets/icons/swap.svg';
 import Box from '../../assets/icons/box.svg';
 import Mugetsu from '../../assets/icons/mugetsu.svg';
+import Pencil from '../../assets/icons/pencil.svg';
+import Punch from '../../assets/icons/punch.svg';
+import Dollar from '../../assets/icons/dollar.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -137,6 +140,9 @@ export const SvgIconMap = {
   swap: Swap,
   box: Box,
   mugetsu: Mugetsu,
+  pencil: Pencil,
+  punch: Punch,
+  dollar: Dollar,
 } as const;
 
 // ===== PNG ICON MAP =====

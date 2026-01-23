@@ -9,7 +9,7 @@
 
 import React, { useEffect, useRef, useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { horizontalScale } from '../../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

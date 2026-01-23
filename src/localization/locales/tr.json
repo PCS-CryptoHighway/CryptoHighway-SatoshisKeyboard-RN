@@ -709,5 +709,9 @@
         "nfts": "NFTs (Yakında)"
       }
     }
+  },
+  "earlyBird": {
+    "title": "Early Bird Bonus!",
+    "description": "İlk 10.000 kullanıcıya özel! {{remaining}} kişilik yer kaldı."
   }
 }

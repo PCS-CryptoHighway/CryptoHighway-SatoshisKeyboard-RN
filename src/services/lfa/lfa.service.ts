@@ -32,7 +32,8 @@ export const lfaClaim = async (payload: LFAClaimPayload) => {
 
 export const lfaSubmit = async (payload: LFASubmitPayload) => {
   const { error } = await apiClient.post(`lfa/score`, {
-    combo: payload.combo,
+    score: payload.score,
+    mr: payload.mr,
   });
   if (error) {
     logger.error('lfaSubmit error', error);

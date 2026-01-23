@@ -28,35 +28,65 @@ const UserListScreen = () => {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
+  const [cursor, setCursor] = useState<string | undefined>();
+  const [hasMore, setHasMore] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
 
-  const fetchUsers = async () => {
+  const fetchUsers = async (reset = false) => {
     try {
-      setLoading(true);
-      const { data, error } = await apiClient.get<AdminUser[]>('/users', {
-        params: { search },
+      if (reset) {
+        setLoading(true);
+        setUsers([]);
+        setCursor(undefined);
+        setHasMore(true);
+      } else {
+        setLoadingMore(true);
+      }
+
+      const { data, error, cursor: nextCursor } = await apiClient.get<AdminUser[]>('/users', {
+        params: {
+          search: search || undefined,
+          cursor: reset ? undefined : cursor,
+          limit: 20,
+        },
       });
       if (error) {
         console.error(error);
         Alert.alert('Error', 'Failed to fetch users');
         return;
       }
-      setUsers(data || []);
+      
+      if (reset) {
+        setUsers(data || []);
+      } else {
+        setUsers(prev => [...prev, ...(data || [])]);
+      }
+      
+      setCursor(nextCursor);
+      setHasMore(!!nextCursor);
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to fetch users');
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
   };
 
   useEffect(() => {
     if (isFocused) {
-      fetchUsers();
+      fetchUsers(true);
     }
-  }, [isFocused]); // Search trigger handled manually or debounce could be added
+  }, [isFocused]);
 
   const handleSearch = () => {
-    fetchUsers();
+    fetchUsers(true);
+  };
+
+  const handleLoadMore = () => {
+    if (!loadingMore && hasMore && cursor) {
+      fetchUsers(false);
+    }
   };
 
   const renderItem = ({ item }: { item: AdminUser }) => (
@@ -146,7 +176,9 @@ const UserListScreen = () => {
           renderItem={renderItem}
           keyExtractor={item => item.id}
           refreshing={loading}
-          onRefresh={fetchUsers}
+          onRefresh={() => fetchUsers(true)}
+          onEndReached={handleLoadMore}
+          onEndReachedThreshold={0.5}
           ListEmptyComponent={
             <Text
               style={{
@@ -157,6 +189,19 @@ const UserListScreen = () => {
             >
               No users found
             </Text>
+          }
+          ListFooterComponent={
+            loadingMore ? (
+              <Text
+                style={{
+                  color: theme.colors.text.muted,
+                  textAlign: 'center',
+                  padding: 20,
+                }}
+              >
+                Loading more...
+              </Text>
+            ) : null
           }
         />
       </View>

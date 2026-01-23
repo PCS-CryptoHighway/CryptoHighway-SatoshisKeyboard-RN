@@ -23,7 +23,7 @@ import {
   LaserTier,
   selectLaserCost,
   selectCanAffordLaser,
-} from '../../store/LFA/LFAStore';
+} from '../../store/LFA/LFA3Store';
 import { SheetAPI } from '../../store/sheetStore';
 
 // Colors
