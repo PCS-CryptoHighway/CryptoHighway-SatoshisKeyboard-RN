@@ -1,154 +1,204 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, verticalScale } from '../../utils/metrics';
+/**
+ * ProScreen
+ * Jupiter-inspired professional trading terminal
+ * 
+ * Features:
+ * - Real-time price ticker with animations
+ * - Order book visualization with depth bars
+ * - Market statistics grid
+ * - Depth chart visualization
+ * - Market depth summary cards
+ */
+
+import React, { useState, useCallback, useMemo } from 'react';
+import { View, Text, ScrollView, Pressable, RefreshControl } from 'react-native';
+import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+
 import { useTerminalStore } from '../TerminalScreenV2/store/terminalStore';
 import {
   useMarketSnapshot,
   useTradePairs,
 } from '../../hook/marketplace/marketplace.hook';
-import PairHeader from './components/PairHeader';
-import MarketStats from './components/MarketStats';
-import OrderBook from './components/OrderBook';
-import DepthSummary from './components/DepthSummary';
-import PairSelectorModal from './components/PairSelectorModal';
+
+// Components
+import PairHeaderPro from './components/PairHeaderPro';
+import LiveTicker from './components/LiveTicker';
+import MarketStatsGrid from './components/MarketStatsGrid';
+import OrderBookPro from './components/OrderBookPro';
+import DepthChartPro from './components/DepthChartPro';
+import DepthSummaryPro from './components/DepthSummaryPro';
+import PairSelectorModalPro from './components/PairSelectorModalPro';
+
+// Styles
+import { styles, PRO_COLORS } from './styles';
+
+// Icons
+const ChartIcon = () => (
+  <Svg width={48} height={48} viewBox="0 0 24 24" fill="none">
+    <Path
+      d="M3 3V21H21"
+      stroke={PRO_COLORS.textMuted}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <Path
+      d="M7 14L11 10L15 14L21 8"
+      stroke={PRO_COLORS.accentPurple}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </Svg>
+);
 
 const ProScreen: React.FC = () => {
-  const { theme } = useTheme();
-  const [isPairModalVisible, setIsPairModalVisible] = React.useState(false);
+  const [isPairModalVisible, setIsPairModalVisible] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
+  // Terminal store
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const setSelectedPair = useTerminalStore(s => s.setSelectedPair);
 
-  const { data: snapshot, isLoading } = useMarketSnapshot(
+  // Data hooks
+  const { data: snapshot, isLoading, refetch } = useMarketSnapshot(
     selectedPair?.id ?? null,
     {
-      refetchInterval: 3000, // 3 second polling for live updates
+      refetchInterval: 2000, // 2 second polling for live updates
     },
   );
 
   const { data: pairs } = useTradePairs();
 
-  return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+  // Calculate total open orders
+  const totalOpenOrders = useMemo(() => {
+    const bidOrders = snapshot?.bids?.reduce((sum, b) => sum + b.orderCount, 0) ?? 0;
+    const askOrders = snapshot?.asks?.reduce((sum, a) => sum + a.orderCount, 0) ?? 0;
+    return bidOrders + askOrders;
+  }, [snapshot?.bids, snapshot?.asks]);
+
+  // Quote symbol helper
+  const quoteSymbol = useMemo(() => {
+    if (!selectedPair) return 'USD';
+    return selectedPair.quoteAsset === 'USD' ? 'USD' : selectedPair.quoteItemName ?? '';
+  }, [selectedPair]);
+
+  // Handlers
+  const handleOpenModal = useCallback(() => {
+    setIsPairModalVisible(true);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setIsPairModalVisible(false);
+  }, []);
+
+  const handleSelectPair = useCallback((pair: typeof selectedPair) => {
+    setSelectedPair(pair);
+    setIsPairModalVisible(false);
+  }, [setSelectedPair]);
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+    await refetch();
+    setIsRefreshing(false);
+  }, [refetch]);
+
+  // Render empty state
+  const renderEmptyState = () => (
+    <Animated.View 
+      entering={FadeInUp.duration(400)}
+      style={styles.emptyContainer}
     >
-      {/* Pair Header with selector */}
-      <PairHeader
-        pair={selectedPair}
-        onPress={() => setIsPairModalVisible(true)}
+      <View style={styles.emptyIcon}>
+        <ChartIcon />
+      </View>
+      <Text style={styles.emptyTitle}>Select a Trading Pair</Text>
+      <Text style={styles.emptySubtitle}>
+        Choose a pair to view real-time order book, market depth, and trading statistics
+      </Text>
+      <Pressable style={styles.emptyButton} onPress={handleOpenModal}>
+        <ChartIcon />
+        <Text style={styles.emptyButtonText}>Browse Pairs</Text>
+      </Pressable>
+    </Animated.View>
+  );
+
+  // Render main content
+  const renderContent = () => (
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl
+          refreshing={isRefreshing}
+          onRefresh={handleRefresh}
+          tintColor={PRO_COLORS.accentPurple}
+          colors={[PRO_COLORS.accentPurple]}
+        />
+      }
+    >
+      {/* Live Price Ticker */}
+      <LiveTicker
+        price={snapshot?.lastPrice ?? selectedPair?.lastPrice ?? null}
+        priceChange24h={snapshot?.priceChange24h ?? selectedPair?.priceChange24h ?? '0'}
+        quoteSymbol={quoteSymbol}
       />
 
-      {selectedPair ? (
-        <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-          {/* Market Stats Bar */}
-          <MarketStats
-            lastPrice={snapshot?.lastPrice ?? selectedPair.lastPrice}
-            priceChange24h={
-              snapshot?.priceChange24h ?? selectedPair.priceChange24h
-            }
-            volume24h={snapshot?.volume24h ?? selectedPair.volume24h}
-            bestBid={snapshot?.bestBid}
-            bestAsk={snapshot?.bestAsk}
-            quoteAsset={selectedPair.quoteAsset}
-            quoteItemName={selectedPair.quoteItemName}
-          />
+      {/* Market Stats Grid */}
+      <MarketStatsGrid
+        volume24h={snapshot?.volume24h ?? selectedPair?.volume24h ?? '0'}
+        high24h={snapshot?.high24h ?? null}
+        low24h={snapshot?.low24h ?? null}
+        bestBid={snapshot?.bestBid ?? null}
+        bestAsk={snapshot?.bestAsk ?? null}
+        openOrders={totalOpenOrders}
+        quoteAsset={selectedPair?.quoteAsset ?? 'USD'}
+        quoteItemName={selectedPair?.quoteItemName ?? null}
+      />
 
-          {/* Order Book */}
-          <OrderBook
-            bids={snapshot?.bids ?? []}
-            asks={snapshot?.asks ?? []}
-            isLoading={isLoading}
-          />
+      {/* Order Book */}
+      <OrderBookPro
+        bids={snapshot?.bids ?? []}
+        asks={snapshot?.asks ?? []}
+        isLoading={isLoading}
+      />
 
-          {/* Depth Summary */}
-          <DepthSummary
-            bids={snapshot?.bids ?? []}
-            asks={snapshot?.asks ?? []}
-            availableForBuy={snapshot?.availableForBuy ?? 0}
-            availableForSale={snapshot?.availableForSale ?? 0}
-          />
-        </ScrollView>
-      ) : (
-        <View style={styles.emptyState}>
-          <Text
-            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
-          >
-            Select a Trading Pair
-          </Text>
-          <Text
-            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
-          >
-            Tap above to choose a pair and view the order book
-          </Text>
-          <Pressable
-            style={[
-              styles.selectButton,
-              { backgroundColor: theme.colors.primary },
-            ]}
-            onPress={() => setIsPairModalVisible(true)}
-          >
-            <Text
-              style={[
-                styles.selectButtonText,
-                { color: theme.colors.onBackground },
-              ]}
-            >
-              Select Pair
-            </Text>
-          </Pressable>
-        </View>
-      )}
+      {/* Depth Chart */}
+      <DepthChartPro
+        bids={snapshot?.bids ?? []}
+        asks={snapshot?.asks ?? []}
+      />
+
+      {/* Depth Summary Cards */}
+      <DepthSummaryPro
+        bids={snapshot?.bids ?? []}
+        asks={snapshot?.asks ?? []}
+        availableForBuy={snapshot?.availableForBuy ?? 0}
+        availableForSale={snapshot?.availableForSale ?? 0}
+      />
+    </ScrollView>
+  );
+
+  return (
+    <View style={styles.container}>
+      {/* Pair Header */}
+      <PairHeaderPro pair={selectedPair} onPress={handleOpenModal} />
+
+      {/* Main Content or Empty State */}
+      {selectedPair ? renderContent() : renderEmptyState()}
 
       {/* Pair Selector Modal */}
-      <PairSelectorModal
+      <PairSelectorModalPro
         visible={isPairModalVisible}
-        onClose={() => setIsPairModalVisible(false)}
+        onClose={handleCloseModal}
         pairs={pairs ?? []}
         selectedPairId={selectedPair?.id}
-        onSelectPair={pair => {
-          setSelectedPair(pair);
-          setIsPairModalVisible(false);
-        }}
+        onSelectPair={handleSelectPair}
       />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: moderateScale(16),
-  },
-  emptyState: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: moderateScale(32),
-  },
-  emptyTitle: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: moderateScale(20),
-    marginBottom: verticalScale(8),
-  },
-  emptySubtitle: {
-    fontFamily: 'DMSans-Regular',
-    fontSize: moderateScale(14),
-    textAlign: 'center',
-    marginBottom: verticalScale(24),
-  },
-  selectButton: {
-    paddingHorizontal: moderateScale(32),
-    paddingVertical: verticalScale(12),
-    borderRadius: moderateScale(8),
-  },
-  selectButtonText: {
-    fontFamily: 'DMSans-SemiBold',
-    fontSize: moderateScale(16),
-  },
-});
 
 export default ProScreen;

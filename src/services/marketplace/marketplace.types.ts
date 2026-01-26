@@ -30,6 +30,8 @@ export interface ITradePair {
   lastPrice: string | null;
   volume24h: string;
   priceChange24h: string;
+  high24h: string | null;
+  low24h: string | null;
 }
 
 /**
@@ -51,6 +53,8 @@ export interface IMarketSnapshot {
   lastPrice: string | null;
   volume24h: string;
   priceChange24h: string;
+  high24h: string | null;
+  low24h: string | null;
   bestBid: string | null;
   bestAsk: string | null;
   bids: IOrderBookEntry[];
