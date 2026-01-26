@@ -310,7 +310,9 @@ const Sidebar = () => {
             <Pressable
               style={styles.purchaseButtonWrapper}
               onPress={() => {
-                // TODO: Navigate to Purchase
+                close();
+                const { openSubscriptionSheet } = require('../Sheet/SubscriptionBody');
+                openSubscriptionSheet();
               }}
             >
               <LinearGradient
