@@ -2,8 +2,13 @@ import { View, StyleSheet, Image, Text } from 'react-native';
 import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
-import { useMarketQuote } from '../../../../hook/marketplace/marketplace.hook';
+import {
+  useMarketQuote,
+  useTradePairs,
+} from '../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
+
+import { COLORS } from '../../../../theme/colors';
 
 const Display = () => {
   const { theme } = useTheme();
@@ -11,9 +16,11 @@ const Display = () => {
 
   // Store'dan state al
   const quantity = useTerminalStore(s => s.quantity);
-  const maxQuantity = useTerminalStore(s => s.maxQuantity);
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // Data fetching
+  const { data: allPairs } = useTradePairs();
 
   // Quote API'den gerçek fiyat hesapla
   const quoteParams = useMemo(() => {
@@ -28,24 +35,29 @@ const Display = () => {
   const { data: quoteData, isLoading: isQuoteLoading } =
     useMarketQuote(quoteParams);
 
-  // Tahmini toplam fiyat (quote API'den geliyor)
-  const estimatedTotal = quoteData?.estimatedTotal
+  // Calculate Values
+
+  // 1. Actual Cost (USD)
+  const actualCost = quoteData?.estimatedTotal
     ? parseFloat(quoteData.estimatedTotal)
     : 0;
 
-  // Fiyat formatla
-  const formattedTotal = estimatedTotal.toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  // 2. Gold Equivalent
+  // Base Item 'Gold' ve Quote 'USD' olan pair
+  const goldPair = useMemo(() => {
+    return allPairs?.find(
+      p => p.baseItemName?.toLowerCase() === 'gold' && p.quoteAsset === 'USD',
+    );
+  }, [allPairs]);
+
+  const goldLastPrice = goldPair?.lastPrice
+    ? parseFloat(goldPair.lastPrice)
+    : 0;
+  const goldEquivalent =
+    goldLastPrice > 0 && actualCost > 0 ? actualCost / goldLastPrice : 0;
 
   // Seçili item bilgileri
-  const itemName = selectedPair?.baseItemName ?? 'Select Pair';
   const itemImage = selectedPair?.baseItemImageUrl;
-
-  console.log('selectedPair', selectedPair);
 
   return (
     <View style={styles.container}>
@@ -63,11 +75,15 @@ const Display = () => {
         {formatQuantity(quantity)}
       </Text>
 
-      {/* Tahmini toplam fiyat (Quote API) - Sub Display */}
-      <Text
-        style={[styles.quoteAmountText, { color: theme.colors.text.muted3 }]}
-      >
-        ≈ {quantity === 0 ? '$0.00' : isQuoteLoading ? '...' : formattedTotal}
+      {/* Gold Equivalent - Sub Display */}
+      <Text style={[styles.quoteAmountText, { color: COLORS.secondary }]}>
+        {isQuoteLoading
+          ? 'Calculating...'
+          : quantity === 0
+          ? '≈ 0.00 Gold'
+          : `≈ ${goldEquivalent.toLocaleString('en-US', {
+              maximumFractionDigits: 2,
+            })} Gold`}
       </Text>
     </View>
   );
@@ -90,9 +106,6 @@ const styles = StyleSheet.create({
     opacity: 0.25,
     backgroundColor: 'transparent',
   },
-  imagePlaceholder: {
-    backgroundColor: '#2a2a3a',
-  },
   amountText: {
     fontSize: moderateScale(26),
     fontFamily: 'Inter-Bold',
@@ -100,5 +113,6 @@ const styles = StyleSheet.create({
   quoteAmountText: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
+    marginTop: 4,
   },
 });

@@ -8,6 +8,7 @@ import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useMemo } from 'react';
+import { useMarketQuote } from '../../../../hook/marketplace/marketplace.hook';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir
@@ -24,6 +25,14 @@ const ReceiveAsset = () => {
   const quantity = useTerminalStore(s => s.quantity);
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // Market Quote - Gerçek maliyet hesabı için
+  // BUY yapıyorsak BUY, SELL yapıyorsak SELL tarafına bakacağız (ama quote cost verecek)
+  const { data: quote, isLoading: quoteLoading } = useMarketQuote(
+    selectedPair && quantity > 0
+      ? { tradePairId: selectedPair.id, side: tradeMode, quantity }
+      : null,
+  );
 
   // Trade mode'a göre gösterilecek asset
   const assetInfo = useMemo(() => {
@@ -70,25 +79,31 @@ const ReceiveAsset = () => {
     }
   }, [selectedPair, tradeMode, wallet, userItemsData]);
 
-  // Tahmini alınacak miktar bilgisi (Display'den gelecek veya burada hesaplanacak)
+  // Calculations
   const lastPrice = selectedPair?.lastPrice
     ? parseFloat(selectedPair.lastPrice)
     : 0;
-  const priceChange = selectedPair?.priceChange24h
-    ? parseFloat(selectedPair.priceChange24h)
-    : 0;
 
-  // Tahmini toplam değer (basit hesaplama - gerçek değer Quote API'den gelecek)
-  const estimatedValue = quantity * lastPrice;
-  const formattedValue = estimatedValue.toLocaleString('en-US', {
+  // 1. Actual Cost (Quote API'den gelen gerçek değer)
+  const actualCost = quote?.estimatedTotal
+    ? parseFloat(quote.estimatedTotal)
+    : quantity * lastPrice;
+
+  // 2. Projected Cost (LastPrice * Quantity)
+  const projectedCost = quantity * lastPrice;
+
+  // 3. Percentage Difference
+  const diffPercentage =
+    projectedCost > 0
+      ? ((actualCost - projectedCost) / projectedCost) * 100
+      : 0;
+
+  const formattedActualCost = actualCost.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  const priceChangeText = `(${priceChange >= 0 ? '+' : ''}${priceChange.toFixed(
-    2,
-  )}%)`;
 
   return (
     <View style={styles.container}>
@@ -120,13 +135,45 @@ const ReceiveAsset = () => {
         </View>
       </View>
       <View style={styles.rightSection}>
-        {/* Quantity - numpad ile değişen kısım */}
+        {/* Top Right: Actual Cost (Money I will give) */}
         <Text style={[styles.quantityText, { color }]}>
-          {formatQuantity(quantity)}
+          {formattedActualCost}
         </Text>
-        <Text style={[styles.valueText, { color: theme.colors.text.muted3 }]}>
-          {formattedValue} {priceChangeText}
-        </Text>
+
+        {/* Bottom Right: Actual Cost + Percentage Diff */}
+        <View style={{ alignItems: 'flex-end' }}>
+          {quoteLoading ? (
+            <Text
+              style={[styles.valueText, { color: theme.colors.text.muted3 }]}
+            >
+              Loading...
+            </Text>
+          ) : (
+            <View
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+            >
+              <Text
+                style={[styles.valueText, { color: theme.colors.text.muted3 }]}
+              >
+                {formattedActualCost}
+              </Text>
+              {quantity > 0 && Math.abs(diffPercentage) > 0.01 && (
+                <Text
+                  style={[
+                    styles.valueText,
+                    {
+                      color: diffPercentage > 0 ? COLORS.success : COLORS.error,
+                      fontSize: moderateScale(10),
+                    },
+                  ]}
+                >
+                  ({diffPercentage > 0 ? '+' : ''}
+                  {diffPercentage.toFixed(2)}%)
+                </Text>
+              )}
+            </View>
+          )}
+        </View>
       </View>
     </View>
   );
