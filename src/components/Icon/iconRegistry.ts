@@ -3,8 +3,15 @@ import { ImageSourcePropType } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import { FC } from 'react';
 
-// ===== SVG IMPORTS =====
-import ArrowLeft from '../../assets/icons/ArrowLeft.svg';
+import Lock from '../../assets/icons/lock.svg';
+
+// ... other imports
+
+export const SvgIconMap = {
+  // ... existing mappings
+  lock: Lock,
+  // ... existing mappings
+} as const;
 import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
 import Check from '../../assets/icons/Check.svg';
 import DiamondsFour from '../../assets/icons/DiamondsFour.svg';
@@ -37,6 +44,7 @@ import Greater from '../../assets/icons/greater.svg';
 import Info from '../../assets/icons/info.svg';
 import Left from '../../assets/icons/left.svg';
 import Lfa from '../../assets/icons/lfa.svg';
+import Lock from '../../assets/icons/lock.svg';
 import Market from '../../assets/icons/market.svg';
 import Minus from '../../assets/icons/minus.svg';
 import PasswordEyeClose from '../../assets/icons/password-eye-close.svg';
@@ -108,6 +116,7 @@ export const SvgIconMap = {
   info: Info,
   left: Left,
   lfa: Lfa,
+  lock: Lock,
   market: Market,
   minus: Minus,
   'password-eye-close': PasswordEyeClose,
