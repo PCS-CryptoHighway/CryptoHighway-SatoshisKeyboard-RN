@@ -3,15 +3,8 @@ import { ImageSourcePropType } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import { FC } from 'react';
 
-import Lock from '../../assets/icons/lock.svg';
-
-// ... other imports
-
-export const SvgIconMap = {
-  // ... existing mappings
-  lock: Lock,
-  // ... existing mappings
-} as const;
+// ===== SVG IMPORTS =====
+import ArrowLeft from '../../assets/icons/ArrowLeft.svg';
 import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
 import Check from '../../assets/icons/Check.svg';
 import DiamondsFour from '../../assets/icons/DiamondsFour.svg';

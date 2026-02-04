@@ -257,6 +257,8 @@ const Sidebar = () => {
                 iconColor={COLORS.sidebarIcon}
                 label={t('sidebar.sections.train.lfa')}
                 onPress={() => handleSelectModule('LFA')}
+                rightIcon="lock"
+                rightIconColor={COLORS.sidebarIcon}
               />
             </View>
 
@@ -295,6 +297,7 @@ const Sidebar = () => {
               <SectionItem
                 iconName="robot"
                 label={t('sidebar.sections.inventory.nfts')}
+                onPress={() => handleSelectModule('NFTs')}
               />
             </View>
           </ScrollView>
@@ -311,7 +314,9 @@ const Sidebar = () => {
               style={styles.purchaseButtonWrapper}
               onPress={() => {
                 close();
-                const { openSubscriptionSheet } = require('../Sheet/SubscriptionBody');
+                const {
+                  openSubscriptionSheet,
+                } = require('../Sheet/SubscriptionBody');
                 openSubscriptionSheet();
               }}
             >

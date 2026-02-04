@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   text: {
-    fontFamily: 'DM-Sans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
   },
 });

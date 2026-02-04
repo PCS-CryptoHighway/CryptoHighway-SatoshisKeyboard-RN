@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, Pressable, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../../theme/colors';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -8,37 +9,40 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { useAuthStore } from '../../store/authStore';
+import { useProfile } from '../../hook/profile/profile.hook';
+import { useSidebarStore } from '../../store/sidebarStore';
 
 const ProfileContainer = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const navigation = useNavigation<any>();
+  const closeSidebar = useSidebarStore(s => s.close);
 
-  const handlePress = () => {
-    // TODO: Navigate to profile
-    console.log('Profile pressed');
-  };
+  const user = useAuthStore(s => s.user);
+  const { data: profile } = useProfile();
 
-  const handleSwitchPress = () => {
-    // TODO: Navigate to profile
-    console.log('Profile pressed');
+  const handleProfilePress = () => {
+    closeSidebar();
+    navigation.navigate('Profile', { screen: 'Profile' });
   };
 
   return (
-    <Pressable style={styles.container} onPress={handlePress}>
-      <Image
-        style={styles.profileImage}
-        // TODO: Add actual profile image source
-      />
+    <Pressable style={styles.container} onPress={handleProfilePress}>
+      <Image style={styles.profileImage} source={{ uri: profile?.avatarUrl }} />
       <View style={styles.nameContainer}>
         <Text style={[styles.username, { color: COLORS.sectionTitle }]}>
-          Username
+          {profile?.username || 'User'}
         </Text>
-        <Text style={[styles.email, { color: COLORS.textMutedDark3 }]}>
-          Username
+        <Text
+          style={[styles.email, { color: COLORS.textMutedDark3 }]}
+          numberOfLines={1}
+        >
+          {user?.email || ''}
         </Text>
       </View>
-      <Pressable style={styles.switchContainer} onPress={handleSwitchPress}>
-        <Text style={styles.switchText}>Switch</Text>
+      <Pressable style={styles.switchContainer} onPress={handleProfilePress}>
+        <Text style={styles.switchText}>Profile</Text>
       </Pressable>
     </Pressable>
   );
@@ -62,6 +66,7 @@ const styles = StyleSheet.create({
   nameContainer: {
     flex: 1,
     marginLeft: horizontalScale(12),
+    marginRight: horizontalScale(8),
   },
   username: {
     fontSize: moderateScale(15),

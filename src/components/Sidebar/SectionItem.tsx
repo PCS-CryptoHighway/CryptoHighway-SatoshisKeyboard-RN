@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Icon, IconName } from '../Icon';
 import { COLORS } from '../../theme/colors';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
@@ -10,6 +10,8 @@ type SectionItemProps = {
   label: string;
   iconColor?: string;
   onPress?: () => void;
+  rightIcon?: IconName;
+  rightIconColor?: string;
 };
 
 const SectionItem = ({
@@ -17,6 +19,8 @@ const SectionItem = ({
   label,
   iconColor,
   onPress,
+  rightIcon,
+  rightIconColor,
 }: SectionItemProps) => {
   return (
     <TouchableOpacity
@@ -24,9 +28,22 @@ const SectionItem = ({
       onPress={onPress}
       activeOpacity={0.7}
     >
-      <Icon name={iconName} height={24} width={24} color={iconColor} />
-      <Spacer width={horizontalScale(12)} />
-      <Text style={styles.label}>{label}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+        <Icon name={iconName} height={24} width={24} color={iconColor} />
+        <Spacer width={horizontalScale(12)} />
+        <Text style={styles.label}>{label}</Text>
+        {rightIcon && (
+          <>
+            <Spacer width={horizontalScale(8)} />
+            <Icon
+              name={rightIcon}
+              height={16}
+              width={16}
+              color={rightIconColor || COLORS.textMutedDark3}
+            />
+          </>
+        )}
+      </View>
     </TouchableOpacity>
   );
 };
@@ -38,6 +55,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: moderateScale(8),
+    justifyContent: 'space-between',
   },
   label: {
     fontSize: moderateScale(15),

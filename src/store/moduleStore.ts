@@ -11,7 +11,8 @@ export type ModuleId =
   | 'CryptoHighway'
   | 'MineRift'
   | 'MergeFall'
-  | 'FightArena';
+  | 'FightArena'
+  | 'NFTs';
 
 export type ModuleState = 'active' | 'locked';
 
@@ -36,7 +37,9 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
   LFA: {
     id: 'LFA',
     label: 'LFA',
-    state: 'active',
+    state: 'locked',
+    lockMessage:
+      'Training grounds are under maintenance. Prepare your lasers for the upcoming challenges!',
   },
   Signal: {
     id: 'Signal',
@@ -70,6 +73,13 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
     state: 'locked',
     lockMessage:
       'The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction.',
+  },
+  NFTs: {
+    id: 'NFTs',
+    label: 'NFTs',
+    state: 'locked',
+    lockMessage:
+      'The gallery is being curated. Collect unique digital assets and trade them in the upcoming marketplace.',
   },
 };
 
