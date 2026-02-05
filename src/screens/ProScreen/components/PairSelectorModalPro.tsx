@@ -110,7 +110,8 @@ const PairItem = memo(({ pair, isSelected, onPress, index }: PairItemProps) => {
           <Text style={styles.modalPairName}>
             {pair.baseItemName}
             <Text style={{ color: PRO_COLORS.textMuted }}>
-              {' '}/ {pair.quoteAsset === 'USD' ? 'USD' : pair.quoteItemName}
+              {' '}
+              / {pair.quoteAsset === 'USD' ? 'USD' : pair.quoteItemName}
             </Text>
           </Text>
           <Text style={styles.modalPairVolume}>
@@ -122,16 +123,25 @@ const PairItem = memo(({ pair, isSelected, onPress, index }: PairItemProps) => {
         <View style={styles.modalPairPriceContainer}>
           <Text style={styles.modalPairPrice}>
             {pair.lastPrice
-              ? `$${parseFloat(pair.lastPrice).toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+              ? pair.quoteAsset === 'USD'
+                ? `$${parseFloat(pair.lastPrice).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                  })}`
+                : `${parseFloat(pair.lastPrice).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                  })}G`
               : '—'}
           </Text>
           <Text
             style={[
               styles.modalPairChange,
-              isPositive ? styles.modalPairChangeUp : styles.modalPairChangeDown,
+              isPositive
+                ? styles.modalPairChangeUp
+                : styles.modalPairChangeDown,
             ]}
           >
-            {isPositive ? '+' : ''}{priceChange.toFixed(2)}%
+            {isPositive ? '+' : ''}
+            {priceChange.toFixed(2)}%
           </Text>
         </View>
 
@@ -146,102 +156,105 @@ const PairItem = memo(({ pair, isSelected, onPress, index }: PairItemProps) => {
   );
 });
 
-const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(({
-  visible,
-  onClose,
-  pairs,
-  selectedPairId,
-  onSelectPair,
-}) => {
-  const [searchQuery, setSearchQuery] = useState('');
+const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
+  ({ visible, onClose, pairs, selectedPairId, onSelectPair }) => {
+    const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter pairs by search query
-  const filteredPairs = useMemo(() => {
-    if (!searchQuery.trim()) return pairs;
-    
-    const query = searchQuery.toLowerCase();
-    return pairs.filter(
-      pair =>
-        pair.baseItemName.toLowerCase().includes(query) ||
-        (pair.quoteItemName?.toLowerCase().includes(query) ?? false)
+    // Filter pairs by search query
+    const filteredPairs = useMemo(() => {
+      if (!searchQuery.trim()) return pairs;
+
+      const query = searchQuery.toLowerCase();
+      return pairs.filter(
+        pair =>
+          pair.baseItemName.toLowerCase().includes(query) ||
+          (pair.quoteItemName?.toLowerCase().includes(query) ?? false),
+      );
+    }, [pairs, searchQuery]);
+
+    const handleSelect = useCallback(
+      (pair: ITradePair) => {
+        onSelectPair(pair);
+        setSearchQuery('');
+      },
+      [onSelectPair],
     );
-  }, [pairs, searchQuery]);
 
-  const handleSelect = useCallback((pair: ITradePair) => {
-    onSelectPair(pair);
-    setSearchQuery('');
-  }, [onSelectPair]);
+    const handleClose = useCallback(() => {
+      setSearchQuery('');
+      onClose();
+    }, [onClose]);
 
-  const handleClose = useCallback(() => {
-    setSearchQuery('');
-    onClose();
-  }, [onClose]);
-
-  const renderItem = useCallback(({ item, index }: { item: ITradePair; index: number }) => (
-    <PairItem
-      pair={item}
-      isSelected={item.id === selectedPairId}
-      onPress={() => handleSelect(item)}
-      index={index}
-    />
-  ), [selectedPairId, handleSelect]);
-
-  const keyExtractor = useCallback((item: ITradePair) => item.id, []);
-
-  return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      presentationStyle="pageSheet"
-      onRequestClose={handleClose}
-    >
-      <SafeAreaView style={styles.modalContainer}>
-        {/* Header */}
-        <View style={styles.modalHeader}>
-          <Text style={styles.modalTitle}>Select Trading Pair</Text>
-          <Pressable style={styles.modalCloseButton} onPress={handleClose}>
-            <CloseIcon />
-          </Pressable>
-        </View>
-
-        {/* Search */}
-        <Animated.View 
-          entering={FadeIn.duration(300)}
-          style={styles.modalSearchContainer}
-        >
-          <SearchIcon />
-          <TextInput
-            style={styles.modalSearchInput}
-            placeholder="Search pairs..."
-            placeholderTextColor={PRO_COLORS.textMuted}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-        </Animated.View>
-
-        {/* Pairs List */}
-        <FlatList
-          data={filteredPairs}
-          keyExtractor={keyExtractor}
-          renderItem={renderItem}
-          showsVerticalScrollIndicator={false}
-          initialNumToRender={15}
-          maxToRenderPerBatch={10}
-          windowSize={10}
-          ListEmptyComponent={
-            <View style={styles.loadingContainer}>
-              <Text style={styles.loadingText}>
-                {searchQuery ? 'No pairs found' : 'No trading pairs available'}
-              </Text>
-            </View>
-          }
+    const renderItem = useCallback(
+      ({ item, index }: { item: ITradePair; index: number }) => (
+        <PairItem
+          pair={item}
+          isSelected={item.id === selectedPairId}
+          onPress={() => handleSelect(item)}
+          index={index}
         />
-      </SafeAreaView>
-    </Modal>
-  );
-});
+      ),
+      [selectedPairId, handleSelect],
+    );
+
+    const keyExtractor = useCallback((item: ITradePair) => item.id, []);
+
+    return (
+      <Modal
+        visible={visible}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={handleClose}
+      >
+        <SafeAreaView style={styles.modalContainer}>
+          {/* Header */}
+          <View style={styles.modalHeader}>
+            <Text style={styles.modalTitle}>Select Trading Pair</Text>
+            <Pressable style={styles.modalCloseButton} onPress={handleClose}>
+              <CloseIcon />
+            </Pressable>
+          </View>
+
+          {/* Search */}
+          <Animated.View
+            entering={FadeIn.duration(300)}
+            style={styles.modalSearchContainer}
+          >
+            <SearchIcon />
+            <TextInput
+              style={styles.modalSearchInput}
+              placeholder="Search pairs..."
+              placeholderTextColor={PRO_COLORS.textMuted}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              autoCapitalize="none"
+              autoCorrect={false}
+            />
+          </Animated.View>
+
+          {/* Pairs List */}
+          <FlatList
+            data={filteredPairs}
+            keyExtractor={keyExtractor}
+            renderItem={renderItem}
+            showsVerticalScrollIndicator={false}
+            initialNumToRender={15}
+            maxToRenderPerBatch={10}
+            windowSize={10}
+            ListEmptyComponent={
+              <View style={styles.loadingContainer}>
+                <Text style={styles.loadingText}>
+                  {searchQuery
+                    ? 'No pairs found'
+                    : 'No trading pairs available'}
+                </Text>
+              </View>
+            }
+          />
+        </SafeAreaView>
+      </Modal>
+    );
+  },
+);
 
 export default PairSelectorModalPro;
-

@@ -7,6 +7,7 @@ export const COLORS = {
   white: '#FFFFFF',
   white2: '#F0F0F0',
   white3: '#E8F7F5',
+  white20: '#00000020',
   black: '#121212',
   black2: '#021118', // Yeni sayfalar için background2
   black3: 'rgba(0, 3, 4, 0.29)', // Sidebar bottom button background
@@ -46,4 +47,7 @@ export const COLORS = {
   tradeSellDim: '#FF446660', // More visible depth bars
 
   activityCardStart: '#008B78',
+
+  // Badge/Indicator colors
+  cyan: '#20FFEA',
 };

@@ -95,7 +95,7 @@ const Action = () => {
         // Satarken: Sadece envanterim kadar
         setMaxQuantity(inventoryQty);
       } else {
-        // Alırken: Paramın yettiği kadar (USD / LimitPrice)
+        // Alırken: Paramın yettiği kadar (Balance / LimitPrice)
         const price =
           limitPrice > 0
             ? limitPrice
@@ -106,7 +106,17 @@ const Action = () => {
           return;
         }
 
-        const balance = parseFloat(wallet?.usdBalance ?? '0');
+        let balance = 0;
+        if (selectedPair.quoteAsset === 'USD') {
+          balance = parseFloat(wallet?.usdBalance ?? '0');
+        } else {
+          // Quote Item Balance (e.g. Gold)
+          const quoteItem = userItems.find(
+            item => item.itemId === selectedPair.quoteItemId,
+          );
+          balance = quoteItem?.availableQuantity ?? 0;
+        }
+
         const maxAffordable = Math.floor(balance / price);
         setMaxQuantity(maxAffordable);
       }
@@ -114,10 +124,31 @@ const Action = () => {
     }
 
     // --- MERCHANT (MARKET) MODE ---
-    // BUY modunda: satışta olan miktar (availableForSale)
+    // BUY modunda: Hem satışta olan miktar hem de bakiye kontrolü
     if (tradeMode === 'BUY') {
-      const max = snapshot?.availableForSale ?? 0;
-      // İstersek buraya da bakiye kontrolü ekleyebiliriz ama orijinal istekte yoktu
+      const price = parseFloat(
+        snapshot?.bestAsk ?? selectedPair.lastPrice ?? '0',
+      );
+      let maxAffordable = 0;
+
+      if (price > 0) {
+        let balance = 0;
+        if (selectedPair.quoteAsset === 'USD') {
+          balance = parseFloat(wallet?.usdBalance ?? '0');
+        } else {
+          // Quote Item Balance (e.g. Gold)
+          const quoteItem = userItems.find(
+            item => item.itemId === selectedPair.quoteItemId,
+          );
+          balance = quoteItem?.availableQuantity ?? 0;
+        }
+        maxAffordable = Math.floor(balance / price);
+      }
+
+      const marketAvailable = snapshot?.availableForSale ?? 0;
+      // Min(Market, Affordability)
+      const max = Math.min(marketAvailable, maxAffordable);
+
       setMaxQuantity(max);
       return;
     }
@@ -134,6 +165,7 @@ const Action = () => {
     limitPrice,
     snapshot?.availableForSale,
     snapshot?.availableForBuy,
+    snapshot?.bestAsk,
     userItemsData,
     wallet?.usdBalance,
     setMaxQuantity,

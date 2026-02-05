@@ -11,6 +11,8 @@ import { SheetAPI } from '../../../../store/sheetStore';
 import LimitPriceSheet from '../Sheet/LimitPriceSheet'; // Will create this next
 import EditIcon from '../../../../assets/icons/edit.svg'; // Hypothetical icon, or use text decoration
 
+import { useMarketSnapshot } from '../../../../hook/marketplace/marketplace.hook';
+
 /**
  * ItemDescription - Seçili moda göre (Market/Limit) bilgi gösterir
  * Market: "1 GOLD ~ $1,900"
@@ -22,6 +24,9 @@ const ItemDescription = () => {
   const activeFilter = useTerminalStore(s => s.activeFilter);
   const limitPrice = useTerminalStore(s => s.limitPrice);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // Real-time data fetching
+  const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);
 
   // Pair seçili değilse boş göster
   if (!selectedPair) {
@@ -81,21 +86,26 @@ const ItemDescription = () => {
   }
 
   // Market Mode Text (Default)
-  const lastPrice = selectedPair.lastPrice
-    ? parseFloat(selectedPair.lastPrice)
-    : 0;
+  // Snapshot varsa onu kullan (Canlı), yoksa statik veriyi kullan
+  const lastPriceStr = snapshot?.lastPrice ?? selectedPair.lastPrice;
+  const lastPrice = lastPriceStr ? parseFloat(lastPriceStr) : 0;
 
-  const formattedPrice = lastPrice.toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
+  const isUSD = selectedPair.quoteAsset === 'USD';
 
-  const quoteLabel =
-    selectedPair.quoteAsset === 'USD'
-      ? ''
-      : ` ${selectedPair.quoteItemName ?? ''}`;
+  const formattedPrice = isUSD
+    ? lastPrice.toLocaleString('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      })
+    : `${lastPrice.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      })}G`;
+
+  // USD ise label boş, G ise zaten suffix ekledik o yüzden label'a gerek yok
+  // const quoteLabel = '';
 
   return (
     <View style={styles.container}>
@@ -105,7 +115,6 @@ const ItemDescription = () => {
         fontFamily="Inter-SemiBold"
       >
         1 {itemName} ~ {formattedPrice}
-        {quoteLabel}
       </GradientText>
     </View>
   );

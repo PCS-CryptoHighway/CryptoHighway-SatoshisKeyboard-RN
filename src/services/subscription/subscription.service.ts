@@ -5,6 +5,8 @@ import type {
   StoreProduct,
   UserSubscription,
   PurchaseSubscriptionPayload,
+  RestoreSubscriptionPayload,
+  SubscriptionPlanResponse,
 } from './subscription.types';
 
 const logger = createUILogger('Service:Subscription');
@@ -14,21 +16,18 @@ const logger = createUILogger('Service:Subscription');
  */
 export const getSubscriptionPlans = async () => {
   try {
-    const { data, error } = await apiClient.get<StoreProduct[]>('/store/products');
+    const { data, error } = await apiClient.get<SubscriptionPlanResponse[]>(
+      '/subscriptions/plans',
+    );
     if (error) {
       throw error;
     }
 
-    // Sadece subscription plan'ı olan store product'ları filtrele
-    const plansWithSubscriptions = (data || []).filter(
-      product => product.subscriptionPlans && product.subscriptionPlans.length > 0,
-    );
-
     logger.info('getSubscriptionPlans success', {
-      count: plansWithSubscriptions.length,
+      count: data?.length || 0,
     });
 
-    return plansWithSubscriptions;
+    return data || [];
   } catch (error) {
     logger.error('getSubscriptionPlans error', error);
     throw toAppError(error);
@@ -63,7 +62,9 @@ export const getUserActiveSubscription = async () => {
  */
 export const getUserSubscriptions = async () => {
   try {
-    const { data, error } = await apiClient.get<UserSubscription[]>('/subscriptions');
+    const { data, error } = await apiClient.get<UserSubscription[]>(
+      '/subscriptions',
+    );
     if (error) {
       throw error;
     }
@@ -82,7 +83,9 @@ export const getUserSubscriptions = async () => {
 /**
  * Abonelik satın alır
  */
-export const purchaseSubscription = async (payload: PurchaseSubscriptionPayload) => {
+export const purchaseSubscription = async (
+  payload: PurchaseSubscriptionPayload,
+) => {
   try {
     const { data, error } = await apiClient.post<UserSubscription>(
       '/subscriptions/purchase',
@@ -104,3 +107,29 @@ export const purchaseSubscription = async (payload: PurchaseSubscriptionPayload)
   }
 };
 
+/**
+ * Aboneliği geri yükler (cihaz değişikliği / uygulama yeniden yükleme)
+ */
+export const restoreSubscription = async (
+  payload: RestoreSubscriptionPayload,
+) => {
+  try {
+    const { data, error } = await apiClient.post<UserSubscription>(
+      '/subscriptions/restore',
+      payload,
+    );
+    if (error) {
+      throw error;
+    }
+
+    logger.info('restoreSubscription success', {
+      subscriptionId: data?.id,
+      productId: payload.productId,
+    });
+
+    return data;
+  } catch (error) {
+    logger.error('restoreSubscription error', error);
+    throw toAppError(error);
+  }
+};

@@ -1,30 +1,28 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { horizontalScale, verticalScale } from '../../utils/metrics';
-import WalletTitle from './components/WalletTitle';
+import { View, StyleSheet, Image, StatusBar } from 'react-native';
+import ActivityHeader from './components/ActivityHeader';
+import { COLORS } from '../../theme/colors';
+import { IMAGES } from '../../constants/images';
 import Spacer from '../../components/Spacer';
-import Title from './components/Title';
-import LfaCard from './components/LfaCard';
-import SignalCard from './components/SignalCard';
-import CryptoMarketCard from './components/CryptoMarketCard';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { verticalScale } from '../../utils/metrics';
 
 const ActivityScreen: React.FC = () => {
-  const { theme } = useTheme();
-
+  const insets = useSafeAreaInsets();
   return (
-    <View
-      style={[styles.content, { backgroundColor: theme.colors.background2 }]}
-    >
-      <WalletTitle />
-      <Spacer height={verticalScale(100)} />
-      <Title />
-      <Spacer height={verticalScale(32)} />
-      <LfaCard />
-      <Spacer height={verticalScale(32)} />
-      <SignalCard />
-      <Spacer height={verticalScale(32)} />
-      <CryptoMarketCard />
+    <View style={[styles.content, { backgroundColor: COLORS.surface2Active }]}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      />
+      <Image
+        source={IMAGES.activityBg}
+        style={styles.backgroundImage}
+        resizeMode="cover"
+      />
+      <Spacer height={verticalScale(insets.top)} />
+      <ActivityHeader />
     </View>
   );
 };
@@ -32,7 +30,15 @@ const ActivityScreen: React.FC = () => {
 const styles = StyleSheet.create({
   content: {
     flex: 1,
-    padding: horizontalScale(16),
+  },
+  backgroundImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: undefined,
+    aspectRatio: 1, // Görselin gerçek aspect ratio'suna göre ayarla
   },
 });
 

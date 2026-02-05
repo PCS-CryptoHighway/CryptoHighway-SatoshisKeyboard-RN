@@ -98,12 +98,18 @@ const ReceiveAsset = () => {
       ? ((actualCost - projectedCost) / projectedCost) * 100
       : 0;
 
-  const formattedActualCost = actualCost.toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  const formattedActualCost =
+    selectedPair?.quoteAsset === 'USD'
+      ? actualCost.toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })
+      : `${actualCost.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}G`;
 
   return (
     <View style={styles.container}>

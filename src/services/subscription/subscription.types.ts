@@ -4,13 +4,20 @@ export type SubscriptionDuration = 'MONTHLY' | 'YEARLY' | 'LIFETIME';
 
 export type SubscriptionStatus = 'ACTIVE' | 'EXPIRED' | 'CANCELED' | 'PAST_DUE';
 
+export interface SubscriptionPlanResponse {
+  id: string;
+  name: string;
+  duration: SubscriptionDuration;
+  tierLevel: number;
+  googleProductId: string | null;
+  storeProductId: string | null;
+}
+
 export interface SubscriptionPlan {
   id: string;
   name: string;
   duration: SubscriptionDuration;
   tierLevel: number;
-  roleToAssignId: string;
-  storeProductId: string | null;
 }
 
 export interface StoreProduct {
@@ -19,7 +26,6 @@ export interface StoreProduct {
   description: string | null;
   appleProductId: string | null;
   googleProductId: string | null;
-  subscriptionPlans: SubscriptionPlan[];
 }
 
 export interface UserSubscription {
@@ -46,3 +52,7 @@ export interface PurchaseSubscriptionPayload {
   provider: PaymentProvider;
 }
 
+export interface RestoreSubscriptionPayload {
+  purchaseToken: string;
+  productId: string;
+}

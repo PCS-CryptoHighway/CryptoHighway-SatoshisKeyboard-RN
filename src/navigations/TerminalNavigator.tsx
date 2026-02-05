@@ -133,7 +133,7 @@ const TerminalNavigator = () => {
           name="Activity"
           component={ActivityScreen}
           options={{
-            headerTitle: 'Activity',
+            headerShown: false,
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>Activity</TabLabel>
             ),

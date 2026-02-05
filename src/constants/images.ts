@@ -24,4 +24,7 @@ export const IMAGES = {
   lfa: require('../assets/images/lfa.png'),
   market: require('../assets/images/market.png'),
   error2: require('../assets/images/error2.png'),
+  activityBg: require('../assets/images/activity-bg.png'),
+  cryptoMarketBg: require('../assets/images/crypto-market-bg.png'),
+  signalBg: require('../assets/images/signal-bg.png'),
 };

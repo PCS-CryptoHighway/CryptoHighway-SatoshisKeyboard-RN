@@ -77,9 +77,17 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
     return pair.quoteItemName || 'ITEM';
   };
 
-  const formatPrice = (price: string | null): string => {
+  const formatPrice = (price: string | null, quoteAsset: string): string => {
     if (!price) return '-';
-    return parseFloat(price).toString();
+    const num = parseFloat(price);
+
+    // If quote asset is USD, format as currency
+    if (quoteAsset === 'USD') {
+      return `$${num.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    }
+
+    // Otherwise assume it's Gold (or Item)
+    return `${num.toLocaleString('en-US', { minimumFractionDigits: 2 })}G`;
   };
 
   const formatVolume = (volume: string): string => {
@@ -187,7 +195,7 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
           <Text
             style={[styles.priceText, { color: theme.colors.onBackground }]}
           >
-            {formatPrice(item.lastPrice)}
+            {formatPrice(item.lastPrice, item.quoteAsset)}
           </Text>
           <Text
             style={[

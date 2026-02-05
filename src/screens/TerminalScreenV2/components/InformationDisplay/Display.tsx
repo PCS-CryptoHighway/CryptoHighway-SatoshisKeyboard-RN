@@ -53,8 +53,16 @@ const Display = () => {
   const goldLastPrice = goldPair?.lastPrice
     ? parseFloat(goldPair.lastPrice)
     : 0;
-  const goldEquivalent =
-    goldLastPrice > 0 && actualCost > 0 ? actualCost / goldLastPrice : 0;
+
+  // If quoteAsset is already Gold (i.e. NOT USD), then actualCost IS the gold value.
+  // If quoteAsset is USD, we divide by Gold Price to get Gold amount.
+  const isQuoteUSD = selectedPair?.quoteAsset === 'USD';
+
+  const goldEquivalent = useMemo(() => {
+    if (actualCost <= 0) return 0;
+    if (!isQuoteUSD) return actualCost; // Already in Gold
+    return goldLastPrice > 0 ? actualCost / goldLastPrice : 0;
+  }, [actualCost, isQuoteUSD, goldLastPrice]);
 
   // Seçili item bilgileri
   const itemImage = selectedPair?.baseItemImageUrl;

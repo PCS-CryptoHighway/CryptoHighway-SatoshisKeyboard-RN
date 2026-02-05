@@ -73,6 +73,13 @@ import Mugetsu from '../../assets/icons/mugetsu.svg';
 import Pencil from '../../assets/icons/pencil.svg';
 import Punch from '../../assets/icons/punch.svg';
 import Dollar from '../../assets/icons/dollar.svg';
+import ChartLine from '../../assets/icons/chart-line.svg';
+import CheckBadge from '../../assets/icons/check-badge.svg';
+import ClockClockwise from '../../assets/icons/clock-clockwise.svg';
+import Cup from '../../assets/icons/cup.svg';
+import Inbox from '../../assets/icons/inbox.svg';
+import LineChart from '../../assets/icons/line-chart.svg';
+import WalletBold from '../../assets/icons/wallet-bold.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -145,6 +152,13 @@ export const SvgIconMap = {
   pencil: Pencil,
   punch: Punch,
   dollar: Dollar,
+  'chart-line': ChartLine,
+  'check-badge': CheckBadge,
+  'clock-clockwise': ClockClockwise,
+  cup: Cup,
+  inbox: Inbox,
+  'line-chart': LineChart,
+  'wallet-bold': WalletBold,
 } as const;
 
 // ===== PNG ICON MAP =====
@@ -167,6 +181,7 @@ export const PngIconMap = {
   'swap-buy': require('../../assets/icons/swap-buy.png'),
 
   'lfa-button': require('../../assets/icons/lfa-button.png'),
+  'bank-card': require('../../assets/icons/bank-card.png'),
 } as const;
 
 // ===== TYPE DEFINITIONS =====

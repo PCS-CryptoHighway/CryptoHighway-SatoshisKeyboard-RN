@@ -1,0 +1,98 @@
+import { View, Text, StyleSheet } from 'react-native';
+import Avatar from '../../../../components/Avatar';
+import HeaderToggle from './HeaderToggle';
+import {
+  horizontalScale,
+  verticalScale,
+  moderateScale,
+} from '../../../../utils/metrics';
+import HeaderButton from './HeaderButton';
+import { usePresence } from '../../../../hook/usePresence';
+import { COLORS } from '../../../../theme/colors';
+
+// Badge dot component
+const BadgeDot = () => <View style={styles.badgeDot} />;
+
+// Online count badge component
+const OnlineBadge = ({ count }: { count: number | null }) => {
+  if (count === null) return null;
+
+  // Format: 25.546 gibi
+  const formatted =
+    count >= 1000
+      ? (count / 1000).toFixed(3).replace('.', '.')
+      : count.toString();
+
+  return (
+    <View style={styles.onlineBadge}>
+      <Text style={styles.onlineBadgeText}>{formatted}</Text>
+    </View>
+  );
+};
+
+const ActivityHeader = () => {
+  const onlineCount = usePresence();
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.headerRow}>
+        <Avatar size={36} />
+        <HeaderToggle />
+      </View>
+      <View style={styles.headerRow}>
+        <HeaderButton
+          icon="line-chart"
+          onPress={() => {}}
+          badge={<BadgeDot />}
+        />
+        <HeaderButton
+          icon="cup"
+          onPress={() => {}}
+          badge={<OnlineBadge count={onlineCount} />}
+        />
+        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
+      </View>
+    </View>
+  );
+};
+
+export default ActivityHeader;
+
+const styles = StyleSheet.create({
+  container: {
+    height: verticalScale(70),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: horizontalScale(16),
+  },
+  headerRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(8),
+  },
+  badgeDot: {
+    position: 'absolute',
+    top: 4,
+    right: 4,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: COLORS.cyan,
+  },
+  onlineBadge: {
+    position: 'absolute',
+    bottom: -8,
+    right: -12,
+    backgroundColor: COLORS.cyan,
+    paddingHorizontal: horizontalScale(6),
+    paddingVertical: verticalScale(2),
+    borderRadius: moderateScale(8),
+    minWidth: horizontalScale(40),
+    alignItems: 'center',
+  },
+  onlineBadgeText: {
+    color: COLORS.black,
+    fontSize: moderateScale(10),
+    fontWeight: '700',
+  },
+});
