@@ -9,6 +9,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { Icon } from '../Icon';
+import { COLORS } from '../../theme/colors';
 const ClickerButton = () => {
   const { theme } = useTheme();
   const click = useLFAStore(state => state.click);
@@ -50,10 +51,7 @@ const ClickerButton = () => {
       </Svg>
 
       <TouchableOpacity
-        style={[
-          styles.centerButton,
-          { backgroundColor: theme.colors.onBackground },
-        ]}
+        style={[styles.centerButton]}
         activeOpacity={0.8}
         onPress={() => click()}
       >
@@ -77,6 +75,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(100),
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: COLORS.cyan,
   },
 });
 

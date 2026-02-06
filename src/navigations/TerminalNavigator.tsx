@@ -27,6 +27,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo } from 'react';
 import { COLORS } from '../theme/colors';
+import LeaderboardScreen from '../screens/LeaderboardScreen';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
@@ -214,6 +215,16 @@ const TerminalNavigator = () => {
             tabBarItemStyle: { display: 'none' },
             headerShown: true,
             headerTitle: 'Camel',
+          }}
+        />
+        <Tab.Screen
+          name="Leaderboard"
+          component={LeaderboardScreen}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+            headerShown: true,
+            headerTitle: 'Leaderboard',
           }}
         />
       </Tab.Navigator>

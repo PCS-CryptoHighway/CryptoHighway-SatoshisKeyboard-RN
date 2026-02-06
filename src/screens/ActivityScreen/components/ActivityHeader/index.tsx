@@ -9,6 +9,7 @@ import {
 import HeaderButton from './HeaderButton';
 import { usePresence } from '../../../../hook/usePresence';
 import { COLORS } from '../../../../theme/colors';
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 
 // Badge dot component
 const BadgeDot = () => <View style={styles.badgeDot} />;
@@ -32,7 +33,7 @@ const OnlineBadge = ({ count }: { count: number | null }) => {
 
 const ActivityHeader = () => {
   const onlineCount = usePresence();
-
+  const { navigateTo } = useAppNavigation();
   return (
     <View style={styles.container}>
       <View style={styles.headerRow}>
@@ -47,7 +48,9 @@ const ActivityHeader = () => {
         />
         <HeaderButton
           icon="cup"
-          onPress={() => {}}
+          onPress={() => {
+            navigateTo('Leaderboard');
+          }}
           badge={<OnlineBadge count={onlineCount} />}
         />
         <HeaderButton icon="clock-clockwise" onPress={() => {}} />
@@ -64,7 +67,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: horizontalScale(16),
   },
   headerRow: {
     flexDirection: 'row',
@@ -72,8 +74,8 @@ const styles = StyleSheet.create({
   },
   badgeDot: {
     position: 'absolute',
-    top: 4,
-    right: 4,
+    top: 2,
+    right: 2,
     width: 8,
     height: 8,
     borderRadius: 4,
@@ -81,13 +83,12 @@ const styles = StyleSheet.create({
   },
   onlineBadge: {
     position: 'absolute',
-    bottom: -8,
-    right: -12,
+    bottom: -verticalScale(10),
+    right: 0,
     backgroundColor: COLORS.cyan,
-    paddingHorizontal: horizontalScale(6),
-    paddingVertical: verticalScale(2),
     borderRadius: moderateScale(8),
-    minWidth: horizontalScale(40),
+    minWidth: horizontalScale(36),
+    height: verticalScale(14),
     alignItems: 'center',
   },
   onlineBadgeText: {

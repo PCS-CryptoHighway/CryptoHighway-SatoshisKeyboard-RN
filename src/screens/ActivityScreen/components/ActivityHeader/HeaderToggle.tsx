@@ -1,5 +1,5 @@
-import { View } from 'react-native';
-import BlurBackground from '../../../../components/BlurBackground';
+import { View, Pressable, StyleSheet } from 'react-native';
+
 import {
   horizontalScale,
   moderateScale,
@@ -11,31 +11,40 @@ import { COLORS } from '../../../../theme/colors';
 
 const HeaderToggle = () => {
   const [active, setActive] = useState<'inbox' | 'bank-card'>('inbox');
+
+  const toggleActive = () => {
+    setActive(prev => (prev === 'inbox' ? 'bank-card' : 'inbox'));
+  };
+
   return (
-    <BlurBackground
-      height={verticalScale(36)}
-      width={horizontalScale(80)}
-      borderRadius={moderateScale(24)}
-      contentStyle={{ flexDirection: 'row' }}
-      blurType="light"
-      blurAmount={1}
-    >
-      <HeaderButton
-        icon="inbox"
-        onPress={() => setActive('inbox')}
-        active={active === 'inbox'}
-        activeColor={COLORS.white20}
-        showBlur={false}
-      />
-      <HeaderButton
-        icon="bank-card"
-        onPress={() => setActive('bank-card')}
-        active={active === 'bank-card'}
-        activeColor={COLORS.white20}
-        showBlur={false}
-      />
-    </BlurBackground>
+    <Pressable onPress={toggleActive}>
+      <View style={styles.container}>
+        <HeaderButton
+          icon="inbox"
+          active={active === 'inbox'}
+          activeColor={COLORS.white20}
+          showBlur={false}
+        />
+        <HeaderButton
+          icon="bank-card"
+          active={active === 'bank-card'}
+          activeColor={COLORS.white20}
+          showBlur={false}
+        />
+      </View>
+    </Pressable>
   );
 };
 
 export default HeaderToggle;
+
+const styles = StyleSheet.create({
+  container: {
+    padding: moderateScale(2),
+    borderRadius: moderateScale(24),
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+  },
+});

@@ -1,11 +1,11 @@
-import { Pressable, StyleSheet } from 'react-native';
-import BlurBackground from '../../../../components/BlurBackground';
+import { Pressable, StyleSheet, View } from 'react-native';
+
 import { Icon, IconName } from '../../../../components/Icon';
 import { verticalScale } from '../../../../utils/metrics';
 
 type HeaderButtonProps = {
   icon: IconName;
-  onPress: () => void;
+  onPress?: () => void;
   badge?: React.ReactNode;
   size?: number;
   active?: boolean;
@@ -28,6 +28,7 @@ const HeaderButton = ({
   const buttonContent = (
     <Pressable
       onPress={onPress}
+      disabled={!onPress}
       style={[
         styles.button,
         {
@@ -48,21 +49,29 @@ const HeaderButton = ({
   }
 
   return (
-    <BlurBackground
-      height={verticalScale(sizeValue)}
-      width={verticalScale(sizeValue)}
-      borderRadius={sizeValue / 2}
-      blurType="light"
-      blurAmount={1}
+    <View
+      style={[
+        {
+          height: verticalScale(sizeValue),
+          width: verticalScale(sizeValue),
+        },
+        styles.container,
+      ]}
     >
       {buttonContent}
-    </BlurBackground>
+    </View>
   );
 };
 
 export default HeaderButton;
 
 const styles = StyleSheet.create({
+  container: {
+    borderRadius: 100,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   button: {
     justifyContent: 'center',
     alignItems: 'center',

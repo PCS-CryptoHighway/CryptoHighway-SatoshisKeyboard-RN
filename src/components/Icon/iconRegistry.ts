@@ -80,6 +80,8 @@ import Cup from '../../assets/icons/cup.svg';
 import Inbox from '../../assets/icons/inbox.svg';
 import LineChart from '../../assets/icons/line-chart.svg';
 import WalletBold from '../../assets/icons/wallet-bold.svg';
+import BankCard from '../../assets/icons/bank-card.svg';
+import Chart from '../../assets/icons/chart.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -159,6 +161,8 @@ export const SvgIconMap = {
   inbox: Inbox,
   'line-chart': LineChart,
   'wallet-bold': WalletBold,
+  'bank-card': BankCard,
+  chart: Chart,
 } as const;
 
 // ===== PNG ICON MAP =====
@@ -181,7 +185,6 @@ export const PngIconMap = {
   'swap-buy': require('../../assets/icons/swap-buy.png'),
 
   'lfa-button': require('../../assets/icons/lfa-button.png'),
-  'bank-card': require('../../assets/icons/bank-card.png'),
 } as const;
 
 // ===== TYPE DEFINITIONS =====

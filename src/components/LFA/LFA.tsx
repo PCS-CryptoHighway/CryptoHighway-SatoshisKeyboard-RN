@@ -26,10 +26,8 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
   const previousTimeRef = useRef<number | undefined>(undefined);
   const cpsRef = useRef<number>(cps);
 
-  // Fetch equipped items from backend
   const { data: equippedItemsData, isLoading } = useEquippedLFAItems();
 
-  // Sync backend items to store
   useEffect(() => {
     if (equippedItemsData?.data) {
       setItems(equippedItemsData.data);
