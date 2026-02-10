@@ -1,27 +1,61 @@
-import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Avatar from '../../../../components/Avatar';
 import {
   horizontalScale,
-  moderateScale,
   verticalScale,
+  moderateScale,
 } from '../../../../utils/metrics';
-import { Icon } from '../../../../components/Icon';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import HeaderButton from './HeaderButton';
+import { usePresence } from '../../../../hook/usePresence';
+import { COLORS } from '../../../../theme/colors';
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
+
+// Badge dot component
+const BadgeDot = () => <View style={styles.badgeDot} />;
+
+// Online count badge component
+const OnlineBadge = ({ count }: { count: number | null }) => {
+  if (count === null) return null;
+
+  // Format: 25.546 gibi
+  const formatted =
+    count >= 1000
+      ? (count / 1000).toFixed(3).replace('.', '.')
+      : count.toString();
+
+  return (
+    <View style={styles.onlineBadge}>
+      <Text style={styles.onlineBadgeText}>{formatted}</Text>
+    </View>
+  );
+};
+
 import { useSidebarStore } from '../../../../store/sidebarStore';
 
 const TerminalHeader = () => {
-  const { theme } = useTheme();
-  const { open: openSidebar } = useSidebarStore();
-  const color = theme.colors.onBackground;
+  const onlineCount = usePresence();
+  const { navigateTo } = useAppNavigation();
+  const openSidebar = useSidebarStore(state => state.open);
+
   return (
-    <View style={styles.header}>
-      <TouchableOpacity onPress={openSidebar} activeOpacity={0.7}>
-        <Text style={[styles.headerTitle, { color }]}>Terminal</Text>
-      </TouchableOpacity>
-      <View style={styles.iconContainer}>
-        <Icon name="clock-wise" height={24} width={24} />
-        <Icon name="people" height={24} width={24} />
-        <Icon name="info2" height={24} width={24} />
+    <View style={styles.container}>
+      <View style={styles.headerRow}>
+        <Avatar size={36} onPress={openSidebar} />
+      </View>
+      <View style={styles.headerRow}>
+        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
+        <HeaderButton
+          icon="line-chart"
+          onPress={() => {}}
+          badge={<BadgeDot />}
+        />
+        <HeaderButton
+          icon="cup"
+          onPress={() => {
+            navigateTo('Leaderboard');
+          }}
+          badge={<OnlineBadge count={onlineCount} />}
+        />
       </View>
     </View>
   );
@@ -30,19 +64,38 @@ const TerminalHeader = () => {
 export default TerminalHeader;
 
 const styles = StyleSheet.create({
-  header: {
+  container: {
+    height: verticalScale(70),
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: verticalScale(60),
   },
-  headerTitle: {
-    fontSize: moderateScale(16),
-    fontFamily: 'Inter-SemiBold',
-  },
-  iconContainer: {
+  headerRow: {
     flexDirection: 'row',
+    gap: horizontalScale(8),
+  },
+  badgeDot: {
+    position: 'absolute',
+    top: 2,
+    right: 2,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: COLORS.cyan,
+  },
+  onlineBadge: {
+    position: 'absolute',
+    bottom: -verticalScale(10),
+    right: 0,
+    backgroundColor: COLORS.cyan,
+    borderRadius: moderateScale(8),
+    minWidth: horizontalScale(36),
+    height: verticalScale(14),
     alignItems: 'center',
-    gap: horizontalScale(16),
+  },
+  onlineBadgeText: {
+    color: COLORS.black,
+    fontSize: moderateScale(10),
+    fontWeight: '700',
   },
 });

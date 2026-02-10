@@ -717,10 +717,25 @@
   },
   "activity": {
     "title": "Welcome to Crypto",
-    "subtitle": "You need `NOTHING to get started!",
-    "lfa": {
+    "subtitle": "You need NOTHING to get started!",
+    "openLfa": "Open LFA",
+    "openMarket": "Open Market",
+    "showcaseSlot": "Showcase\nSlot",
+    "instantCombo": "Instant Combo",
+    "instantComboDescription": "Fast-paced LFA action! Click to join and test your focus.",
+    "lfaCard": {
       "title": "Instant Combo",
       "click": "Click"
+    },
+    "signalCard": {
+      "title": "Implement Signals",
+      "description": "Follow expert signals and open positions instantly.",
+      "openSignal": "Active Signals:"
+    },
+    "cryptoMarketCard": {
+      "title": "Crypto Market",
+      "description": "Real-time Simulation. Trade with leverage and master the market.",
+      "openPositions": "Open Positions:"
     }
   },
   "earlyBird": {

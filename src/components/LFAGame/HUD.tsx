@@ -12,7 +12,7 @@ import {
   useLFAGameStore,
   ITEM_COLORS,
   MOMENTUM_IDLE_TIMEOUT_MS,
-} from '../../store/LFA/LFAStore';
+} from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedComboText from './AnimatedComboText';
 import AnimatedOverloadText from './AnimatedOverloadText';

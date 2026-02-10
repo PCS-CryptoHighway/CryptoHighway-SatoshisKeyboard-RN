@@ -22,7 +22,7 @@ import Animated, {
 import LinearGradient from 'react-native-linear-gradient';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { moderateScale } from '../../utils/metrics';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 
 const CORE_SIZE = moderateScale(140);

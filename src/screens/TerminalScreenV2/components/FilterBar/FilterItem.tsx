@@ -1,16 +1,18 @@
 import React from 'react';
-import { StyleSheet, Pressable } from 'react-native';
-import { moderateScale } from '../../../../utils/metrics';
+import { StyleSheet, Pressable, Text } from 'react-native';
+import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { COLORS } from '../../../../theme/colors';
-import GradientText from '../../../../components/GradientText';
+
+import { Icon, IconName } from '../../../../components/Icon';
 
 type FilterItemProps = {
   label: string;
+  icon: IconName;
   isActive: boolean;
   onPress: () => void;
 };
 
-const FilterItem = ({ label, isActive, onPress }: FilterItemProps) => {
+const FilterItem = ({ label, icon, isActive, onPress }: FilterItemProps) => {
   // Capitalize first letter
   const displayLabel = label.charAt(0).toUpperCase() + label.slice(1);
 
@@ -19,13 +21,15 @@ const FilterItem = ({ label, isActive, onPress }: FilterItemProps) => {
       style={[styles.container, isActive && styles.activeContainer]}
       onPress={onPress}
     >
-      <GradientText
-        color={['#0E7471', '#FFFFFF']}
-        fontSize={moderateScale(11)}
-        fontFamily="Inter-SemiBold"
-      >
+      <Icon
+        name={icon}
+        size={12}
+        fill="none"
+        color={isActive ? COLORS.cyan : COLORS.white60}
+      />
+      <Text style={[styles.label, isActive && styles.activeLabel]}>
         {displayLabel}
-      </GradientText>
+      </Text>
     </Pressable>
   );
 };
@@ -35,15 +39,23 @@ export default FilterItem;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    borderRadius: moderateScale(10),
+    borderRadius: moderateScale(12),
     alignItems: 'center',
     justifyContent: 'center',
+    height: verticalScale(28),
+    flexDirection: 'row',
+    gap: moderateScale(8),
   },
   activeContainer: {
-    backgroundColor: COLORS.surface2Active,
+    backgroundColor: COLORS.cyan10,
   },
   label: {
     fontSize: moderateScale(11),
+    fontFamily: 'Inter-Regular',
+    color: COLORS.white60,
+  },
+  activeLabel: {
     fontFamily: 'Inter-SemiBold',
+    color: COLORS.cyan,
   },
 });

@@ -123,12 +123,6 @@ const Sidebar = () => {
     navigation.navigate('Profile', { screen: 'Wallet' });
   }, [close, navigation]);
 
-  const handleNavigateToSignals = useCallback(() => {
-    close();
-    setSelectedModule('Signal');
-    navigation.navigate('ModuleMain');
-  }, [close, navigation, setSelectedModule]);
-
   const handleNavigateToActivity = useCallback(() => {
     close();
     navigation.navigate('Activity');
@@ -232,7 +226,7 @@ const Sidebar = () => {
                 iconName="signal"
                 iconColor={COLORS.sidebarIcon}
                 label={t('sidebar.sections.account.signals')}
-                onPress={handleNavigateToSignals}
+                onPress={() => handleSelectModule('Signal')}
               />
               <SectionItem
                 iconName="activity"

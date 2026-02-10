@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { Text, TextStyle, StyleProp } from 'react-native';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 
 interface OverloadValueTextProps {
   style?: StyleProp<TextStyle>;

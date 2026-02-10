@@ -44,14 +44,18 @@ type Ok<T> = {
   data: T;
   limit?: number;
   cursor?: string;
+  count?: number; // <-- New field
   error: undefined;
 };
 type Err = {
   data: undefined;
   limit?: undefined;
   cursor?: undefined;
+  count?: undefined;
   error: ApiError;
 };
+
+// ... inside request method ...
 
 export class ApiClient {
   private baseURL: string;
@@ -177,11 +181,16 @@ export class ApiClient {
           typeof obj.cursor === 'string' && obj.cursor.length > 0
             ? obj.cursor
             : undefined;
+        const countVal =
+          typeof obj.count === 'number' && Number.isFinite(obj.count) // <-- New field
+            ? obj.count
+            : undefined;
 
         return {
           data: obj.data as T,
           ...(limitVal !== undefined ? { limit: limitVal } : {}),
           ...(cursorVal !== undefined ? { cursor: cursorVal } : {}),
+          ...(countVal !== undefined ? { count: countVal } : {}),
           error: undefined,
         };
       }

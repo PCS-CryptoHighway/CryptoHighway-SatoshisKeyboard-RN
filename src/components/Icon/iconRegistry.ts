@@ -82,6 +82,9 @@ import LineChart from '../../assets/icons/line-chart.svg';
 import WalletBold from '../../assets/icons/wallet-bold.svg';
 import BankCard from '../../assets/icons/bank-card.svg';
 import Chart from '../../assets/icons/chart.svg';
+import Update from '../../assets/icons/update.svg';
+import Flash from '../../assets/icons/flash.svg';
+import Notification from '../../assets/icons/notification.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -163,6 +166,9 @@ export const SvgIconMap = {
   'wallet-bold': WalletBold,
   'bank-card': BankCard,
   chart: Chart,
+  update: Update,
+  flash: Flash,
+  notification: Notification,
 } as const;
 
 // ===== PNG ICON MAP =====

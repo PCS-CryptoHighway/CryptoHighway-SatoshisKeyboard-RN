@@ -9,8 +9,18 @@ import { Icon } from '../../../../components/Icon';
 import Spacer from '../../../../components/Spacer';
 import Pnl24h from './Pnl24h';
 import Pnl7d from './Pnl7d';
+import { usePnL } from '../../hooks/usePnL';
 
 const PnlStats = () => {
+  const { data, isLoading } = usePnL();
+
+  // Determine percentage values
+  // If loading, show 0 or maybe a loader if desired, but user didn't ask for loader.
+  // Let's show 0.00% or empty if loading.
+  // Maybe better to show existing UI with 0 if loading to avoid layout shift.
+  const pnl24h = data?.pnl24h.percentage || 0;
+  const pnl7d = data?.pnl7d.percentage || 0;
+
   return (
     <View style={styles.container}>
       <Icon name="chart" height={16} width={16} />
@@ -19,13 +29,13 @@ const PnlStats = () => {
       <Spacer width={horizontalScale(24)} />
       <Text style={styles.pnlText}>24h</Text>
       <Spacer width={horizontalScale(8)} />
-      <Pnl24h />
+      <Pnl24h percentage={pnl24h} />
       <Spacer width={horizontalScale(8)} />
       <View style={styles.dot} />
       <Spacer width={horizontalScale(8)} />
       <Text style={styles.pnlText}>7d</Text>
       <Spacer width={horizontalScale(8)} />
-      <Pnl7d />
+      <Pnl7d percentage={pnl7d} />
       <View style={{ flex: 1 }} />
       <Icon name="right" height={16} width={16} color={COLORS.white20} />
     </View>

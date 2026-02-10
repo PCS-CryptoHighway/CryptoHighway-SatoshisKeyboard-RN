@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, Image } from 'react-native';
+import { Text, View, StyleSheet, Image, Pressable, Alert } from 'react-native';
 import { useProfile, useWallet } from '../../../../hook/profile/profile.hook';
 import Spacer from '../../../../components/Spacer';
 import {
@@ -8,11 +8,20 @@ import {
 } from '../../../../utils/metrics';
 import { COLORS } from '../../../../theme/colors';
 import { formatNumberShort } from '../../../../utils/price';
+import { useShowcaseQuery } from '../../hooks/useShowcase';
+import { useTranslation } from 'react-i18next';
+import { ShowcaseItem } from '../../services/showcase.service';
 
 const AccountInfo = () => {
   const { data: profile } = useProfile();
   const { data: wallet } = useWallet();
+  const { data: showcase } = useShowcaseQuery();
+  const { t } = useTranslation();
+
   const balance = wallet?.usdBalance || 0;
+  const items = showcase || [];
+  const slots = [0, 1, 2];
+
   return (
     <View style={styles.container}>
       <Text style={styles.name}>{profile?.name}</Text>
@@ -20,9 +29,16 @@ const AccountInfo = () => {
       <Text style={styles.balance}>{'$' + formatNumberShort(balance)}</Text>
       <Spacer height={verticalScale(24)} />
       <View style={styles.itemSection}>
-        <EquippedItemCard name="Item Name" image="" />
-        <EquippedItemCard name="Item Name" image="" />
-        <EquippedItemCard name="Item Name" image="" />
+        {slots.map(index => {
+          const item = items[index];
+          return (
+            <ShowcaseSlot
+              key={index}
+              item={item}
+              emptyText={t('activity.showcaseSlot')}
+            />
+          );
+        })}
       </View>
     </View>
   );
@@ -30,17 +46,31 @@ const AccountInfo = () => {
 
 export default AccountInfo;
 
-type EquippedItemCardProps = {
-  name: string;
-  image: string;
+type ShowcaseSlotProps = {
+  item?: ShowcaseItem;
+  emptyText: string;
 };
 
-const EquippedItemCard = ({ name, image }: EquippedItemCardProps) => {
+const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
+  const handlePress = () => {
+    // Placeholder for future implementation
+    Alert.alert('Info', 'Showcase management coming soon');
+  };
+
   return (
-    <View style={styles.itemContainer}>
-      <Image source={{ uri: image }} style={styles.itemImage} />
-      <Text style={styles.itemName}>{name}</Text>
-    </View>
+    <Pressable onPress={handlePress} style={styles.itemContainer}>
+      {item ? (
+        <>
+          <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
+          {/* Optional: Show level if needed, e.g. item.level */}
+          <Text style={styles.itemName} numberOfLines={1}>
+            {item.name} {item.level > 0 ? `+${item.level}` : ''}
+          </Text>
+        </>
+      ) : (
+        <Text style={styles.emptyText}>{emptyText}</Text>
+      )}
+    </Pressable>
   );
 };
 
@@ -58,6 +88,7 @@ export const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.05)',
     justifyContent: 'center',
     alignItems: 'center',
+    padding: moderateScale(4),
   },
   name: {
     fontFamily: 'Inter-SemiBold',
@@ -77,11 +108,20 @@ export const styles = StyleSheet.create({
   },
   itemName: {
     fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(12),
+    fontSize: moderateScale(10),
     color: COLORS.white + 'CC',
+    marginTop: verticalScale(4),
+    textAlign: 'center',
   },
   itemImage: {
-    width: moderateScale(24),
-    height: moderateScale(24),
+    width: moderateScale(32),
+    height: moderateScale(32),
+    resizeMode: 'contain',
+  },
+  emptyText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white + '80',
+    textAlign: 'center',
   },
 });

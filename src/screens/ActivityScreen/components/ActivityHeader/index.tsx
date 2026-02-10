@@ -31,16 +31,21 @@ const OnlineBadge = ({ count }: { count: number | null }) => {
   );
 };
 
+import { useSidebarStore } from '../../../../store/sidebarStore';
+
 const ActivityHeader = () => {
   const onlineCount = usePresence();
   const { navigateTo } = useAppNavigation();
+  const openSidebar = useSidebarStore(state => state.open);
+
   return (
     <View style={styles.container}>
       <View style={styles.headerRow}>
-        <Avatar size={36} />
+        <Avatar size={36} onPress={openSidebar} />
         <HeaderToggle />
       </View>
       <View style={styles.headerRow}>
+        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
         <HeaderButton
           icon="line-chart"
           onPress={() => {}}
@@ -53,7 +58,6 @@ const ActivityHeader = () => {
           }}
           badge={<OnlineBadge count={onlineCount} />}
         />
-        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
       </View>
     </View>
   );
@@ -67,6 +71,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginHorizontal: horizontalScale(16),
   },
   headerRow: {
     flexDirection: 'row',

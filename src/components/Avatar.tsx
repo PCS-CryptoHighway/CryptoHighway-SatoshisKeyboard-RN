@@ -44,7 +44,12 @@ const Avatar: React.FC<AvatarProps> = ({
         source={avatarSource}
         style={[
           styles.avatar,
-          { height: size, width: size, borderRadius: size / 2 },
+          {
+            height: size,
+            width: size,
+            borderRadius: size / 2,
+            backgroundColor: '#2A2A2A', // COLORS.surfaceDark3 hardcoded or import if possible. Let's use hex for safety or import.
+          },
         ]}
       />
     </Pressable>

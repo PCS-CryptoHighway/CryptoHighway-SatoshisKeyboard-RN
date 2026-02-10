@@ -14,7 +14,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { moderateScale } from '../../utils/metrics';
-import { useLFAGameStore } from '../../store/LFA/LFAStore';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 

@@ -62,7 +62,7 @@ export const useLFAStore = create<LFAState>()((set, get) => ({
     let newCps = state.cps;
 
     state.items.forEach(item => {
-      (item.metadata.triggers || []).forEach(trigger => {
+      (item.metadata?.triggers || []).forEach(trigger => {
         if (
           trigger.conditionType === 'MODULO_CLICK' &&
           newCombo % trigger.conditionValue === 0

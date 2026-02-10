@@ -19,7 +19,6 @@ import { Icon } from '../components/Icon';
 import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
-import LFAScreen from '../screens/LFAScreen';
 import SignalScreen from '../screens/SignalScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
@@ -38,8 +37,6 @@ const getMainScreenComponent = (moduleId: ModuleId) => {
       return TerminalScreenV2;
     case 'Market':
       return MarketScreen;
-    case 'LFA':
-      return LFAScreen;
     case 'Signal':
       return SignalScreen;
     default:

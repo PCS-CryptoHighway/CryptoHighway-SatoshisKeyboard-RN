@@ -18,7 +18,7 @@ import {
   LASER_CONFIGS,
   LaserTier,
   selectTotalLasersOwned,
-} from '../../store/LFA/LFAStore';
+} from '../../store/LFA/LFA3Store';
 
 const ORBIT_RADIUS = moderateScale(100); // Distance from center
 const LASER_LENGTH = moderateScale(40);
