@@ -22,7 +22,6 @@ import { useMemo } from 'react';
  */
 const PayAsset = () => {
   const { theme } = useTheme();
-  const color = theme.colors.onBackground;
   const { data: wallet } = useWallet();
   const { data: userItemsData } = useUserItems();
 
@@ -105,16 +104,19 @@ const PayAsset = () => {
         </View>
       )}
       <View style={styles.infoContainer}>
-        <Text style={[styles.assetName, { color }]}>{assetInfo.name}</Text>
+        <View style={styles.assetNameContainer}>
+          <Text style={styles.assetName}>{assetInfo.name}</Text>
+          <Icon name="check-badge" height={12} width={12} />
+          <Icon name="right" height={12} width={12} color={COLORS.white} />
+        </View>
+
         <View style={styles.balanceContainer}>
-          <Icon name="wallet" height={12} width={12} color={'#343330'} />
-          <Text style={[styles.balanceText, { color }]}>
+          <Icon name="wallet" height={12} width={12} color={COLORS.white40} />
+          <Text style={[styles.balanceText, { color: COLORS.white40 }]}>
             {assetInfo.balance}
           </Text>
         </View>
       </View>
-      <Spacer width={horizontalScale(8)} />
-      <Icon name="right" height={14} width={8} color={COLORS.sectionTitle} />
     </TouchableOpacity>
   );
 };
@@ -131,8 +133,8 @@ const styles = StyleSheet.create({
     height: verticalScale(55),
   },
   assetImage: {
-    width: horizontalScale(32),
-    height: horizontalScale(32),
+    width: horizontalScale(28),
+    height: horizontalScale(28),
     borderRadius: horizontalScale(16),
   },
   imagePlaceholder: {
@@ -159,6 +161,12 @@ const styles = StyleSheet.create({
   },
   assetName: {
     fontSize: moderateScale(13),
-    fontFamily: 'Inter-Regular',
+    fontFamily: 'Inter-Bold',
+    color: COLORS.white,
+  },
+  assetNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(4),
   },
 });

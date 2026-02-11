@@ -11,18 +11,7 @@ import UserDetailScreen from '../screens/Admin/Users/UserDetailScreen';
 import NotificationTemplateListScreen from '../screens/Admin/Notifications/NotificationTemplateListScreen';
 import NotificationTemplateFormScreen from '../screens/Admin/Notifications/NotificationTemplateFormScreen';
 
-export type AdminStackParamList = {
-  AdminDashboard: undefined;
-  CreateSignal: undefined;
-  GameList: undefined;
-  GameForm: undefined;
-  ItemList: undefined;
-  ItemForm: undefined;
-  UserList: undefined;
-  UserDetail: { userId: string };
-  NotificationTemplateList: undefined;
-  NotificationTemplateForm: undefined;
-};
+import { AdminStackParamList } from './types';
 
 const AdminStack = createNativeStackNavigator<AdminStackParamList>();
 

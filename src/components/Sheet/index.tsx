@@ -12,6 +12,7 @@ import { BaseSheet } from './BaseSheet';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../theme/colors';
 
 type Props = {
   containerStyle?: ViewStyle;
@@ -97,7 +98,7 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
         {
           borderTopLeftRadius: moderateScale(24),
           borderTopRightRadius: moderateScale(24),
-          backgroundColor: theme.colors.background,
+          backgroundColor: COLORS.surface2Active,
         },
         present?.backgroundStyle,
       ]}

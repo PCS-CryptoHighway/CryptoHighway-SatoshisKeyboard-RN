@@ -234,7 +234,13 @@
       "insufficientFundsMessage": "You don't have enough balance to purchase this item.",
       "insufficientFundsBalance": "Your balance: {{balance}} {{currency}}",
       "insufficientFundsPrice": "Item price: {{price}} {{currency}}"
-    }
+    },
+    "gasless": "Gasless",
+    "priceInfo": "Price Info",
+    "rate": "Rate",
+    "priceImpact": "Price Impact",
+    "minimumReceived": "Minimum Received",
+    "limitTrigger": "Trigger when"
   },
   "linkSolanaWallet": {
     "title": "Connect your Solana wallet",

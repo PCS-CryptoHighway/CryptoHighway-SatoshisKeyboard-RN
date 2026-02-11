@@ -23,6 +23,7 @@ import {
 } from '../../services/marketplace/marketplace.types';
 import { SheetAPI } from '../../store/sheetStore';
 import SearchIcon from '../../assets/icons/search.svg';
+import { COLORS } from '../../theme/colors';
 
 type Props = {
   id: string;
@@ -102,15 +103,12 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
     <View
       style={[
         styles.headerContainer,
-        { backgroundColor: theme.colors.surface },
+        { backgroundColor: COLORS.surface2Active },
       ]}
     >
       {/* Search Bar */}
       <View
-        style={[
-          styles.searchBar,
-          { backgroundColor: theme.colors.surfaceVariant },
-        ]}
+        style={[styles.searchBar, { backgroundColor: COLORS.surface2Active }]}
       >
         <SearchIcon
           width={moderateScale(20)}

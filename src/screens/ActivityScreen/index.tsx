@@ -75,11 +75,6 @@ const ActivityScreen: React.FC = () => {
 
   return (
     <View style={[styles.content, { backgroundColor: COLORS.surface2Active }]}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="light-content"
-      />
       <Image
         source={IMAGES.activityBg}
         style={styles.backgroundImage}

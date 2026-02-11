@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(24),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(12),
     textAlign: 'center',
   },
@@ -182,17 +182,17 @@ const styles = StyleSheet.create({
   },
   tagText: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   description: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     lineHeight: verticalScale(20),
     textAlign: 'center',
   },
   errorText: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   footer: {
     paddingHorizontal: horizontalScale(24),

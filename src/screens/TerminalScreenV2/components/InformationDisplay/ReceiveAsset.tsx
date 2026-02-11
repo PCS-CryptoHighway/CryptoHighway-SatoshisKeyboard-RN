@@ -8,7 +8,10 @@ import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useMemo } from 'react';
-import { useMarketQuote } from '../../../../hook/marketplace/marketplace.hook';
+import {
+  useMarketQuote,
+  useTradePairs,
+} from '../../../../hook/marketplace/marketplace.hook';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir
@@ -17,7 +20,6 @@ import { useMarketQuote } from '../../../../hook/marketplace/marketplace.hook';
  */
 const ReceiveAsset = () => {
   const { theme } = useTheme();
-  const color = theme.colors.onBackground;
   const { data: wallet } = useWallet();
   const { data: userItemsData } = useUserItems();
 
@@ -25,6 +27,14 @@ const ReceiveAsset = () => {
   const quantity = useTerminalStore(s => s.quantity);
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // Data fetching - Live Pair Data
+  const { data: allPairs } = useTradePairs();
+
+  // Find Live Pair Data (to ensure Last Price is fresh)
+  const currentPair = useMemo(() => {
+    return allPairs?.find(p => p.id === selectedPair?.id) || selectedPair;
+  }, [allPairs, selectedPair]);
 
   // Market Quote - Gerçek maliyet hesabı için
   // BUY yapıyorsak BUY, SELL yapıyorsak SELL tarafına bakacağız (ama quote cost verecek)
@@ -80,8 +90,8 @@ const ReceiveAsset = () => {
   }, [selectedPair, tradeMode, wallet, userItemsData]);
 
   // Calculations
-  const lastPrice = selectedPair?.lastPrice
-    ? parseFloat(selectedPair.lastPrice)
+  const lastPrice = currentPair?.lastPrice
+    ? parseFloat(currentPair.lastPrice)
     : 0;
 
   // 1. Actual Cost (Quote API'den gelen gerçek değer)
@@ -125,10 +135,14 @@ const ReceiveAsset = () => {
           </View>
         )}
         <View style={styles.infoContainer}>
-          <Text style={[styles.assetName, { color }]}>{assetInfo.name}</Text>
+          <View style={styles.assetNameContainer}>
+            <Text style={styles.assetName}>{assetInfo.name}</Text>
+            <Icon name="check-badge" height={12} width={12} />
+            <Icon name="right" height={12} width={12} color={COLORS.white} />
+          </View>
           <View style={styles.balanceContainer}>
-            <Icon name="wallet" height={12} width={12} color={'#343330'} />
-            <Text style={[styles.balanceText, { color }]}>
+            <Icon name="wallet" height={12} width={12} color={COLORS.white40} />
+            <Text style={styles.balanceText}>
               {typeof assetInfo.ownedBalance === 'number' &&
               assetInfo.name === 'USD'
                 ? assetInfo.ownedBalance.toLocaleString('en-US', {
@@ -142,9 +156,7 @@ const ReceiveAsset = () => {
       </View>
       <View style={styles.rightSection}>
         {/* Top Right: Actual Cost (Money I will give) */}
-        <Text style={[styles.quantityText, { color }]}>
-          {formattedActualCost}
-        </Text>
+        <Text style={styles.quantityText}>{formattedActualCost}</Text>
 
         {/* Bottom Right: Actual Cost + Percentage Diff */}
         <View style={{ alignItems: 'flex-end' }}>
@@ -202,8 +214,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   assetImage: {
-    width: horizontalScale(32),
-    height: horizontalScale(32),
+    width: horizontalScale(28),
+    height: horizontalScale(28),
     borderRadius: horizontalScale(16),
   },
   imagePlaceholder: {
@@ -225,23 +237,31 @@ const styles = StyleSheet.create({
   },
   balanceText: {
     fontSize: moderateScale(11),
-    fontFamily: 'Inter-SemiBold',
+    fontFamily: 'Inter-Regular',
     marginLeft: horizontalScale(4),
+    color: COLORS.white40,
+  },
+  assetNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(4),
   },
   assetName: {
     fontSize: moderateScale(13),
-    fontFamily: 'Inter-Regular',
+    fontFamily: 'Inter-Bold',
+    color: COLORS.white,
   },
   rightSection: {
     alignItems: 'flex-end',
   },
   quantityText: {
-    fontSize: moderateScale(17),
+    fontSize: moderateScale(13),
     fontFamily: 'Inter-Bold',
     textAlign: 'right',
+    color: COLORS.white,
   },
   valueText: {
     fontSize: moderateScale(11),
-    fontFamily: 'Inter-Medium',
+    fontFamily: 'Inter-Regular',
   },
 });

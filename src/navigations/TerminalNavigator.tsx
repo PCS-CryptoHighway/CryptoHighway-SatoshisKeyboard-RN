@@ -114,9 +114,9 @@ const TerminalNavigator = () => {
           tabBarStyle: {
             backgroundColor: theme.colors.background2,
             height: tabBarHeight,
-            borderTopWidth: 0.5,
+            borderTopWidth: 1,
             paddingTop: verticalScale(8),
-            borderColor: COLORS.white + '1A',
+            borderColor: COLORS.white5,
           },
           tabBarItemStyle: {
             justifyContent: 'center',

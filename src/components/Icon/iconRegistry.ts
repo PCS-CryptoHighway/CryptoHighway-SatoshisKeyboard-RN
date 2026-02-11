@@ -85,6 +85,9 @@ import Chart from '../../assets/icons/chart.svg';
 import Update from '../../assets/icons/update.svg';
 import Flash from '../../assets/icons/flash.svg';
 import Notification from '../../assets/icons/notification.svg';
+import Eraser from '../../assets/icons/eraser.svg';
+import Fire from '../../assets/icons/fire.svg';
+import X from '../../assets/icons/x.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -169,6 +172,9 @@ export const SvgIconMap = {
   update: Update,
   flash: Flash,
   notification: Notification,
+  eraser: Eraser,
+  fire: Fire,
+  x: X,
 } as const;
 
 // ===== PNG ICON MAP =====
@@ -186,6 +192,7 @@ export const PngIconMap = {
   // Swap icons
   'swap-active': require('../../assets/icons/swap-active.png'),
   'swap-inactive': require('../../assets/icons/swap-inactive.png'),
+  'swap-png': require('../../assets/icons/swap-png.png'),
 
   'swap-sell': require('../../assets/icons/swap-sell.png'),
   'swap-buy': require('../../assets/icons/swap-buy.png'),

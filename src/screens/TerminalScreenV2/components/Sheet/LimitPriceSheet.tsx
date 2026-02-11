@@ -123,9 +123,7 @@ const LimitPriceSheet = ({ id }: LimitPriceSheetProps) => {
     : '$0.00';
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
+    <View style={styles.container}>
       {/* Header / Drag Handle Area */}
       <View style={styles.header}>
         <View style={styles.dragHandle} />

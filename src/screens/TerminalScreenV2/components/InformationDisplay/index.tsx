@@ -7,27 +7,23 @@ import { Icon } from '../../../../components/Icon';
 import ReceiveAsset from './ReceiveAsset';
 import ItemDescription from './ItemDescription';
 import { useTerminalStore } from '../../store/terminalStore';
+import { verticalScale } from '../../../../utils/metrics';
 
 const InformationDisplay = () => {
   const { theme } = useTheme();
   const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);
-  const tradeMode = useTerminalStore(s => s.tradeMode);
 
   return (
     <>
-      <View style={[styles.topContainer, { backgroundColor: COLORS.surface2 }]}>
+      <View style={[styles.topContainer, { backgroundColor: COLORS.black20 }]}>
         <PayAsset />
         <Display />
       </View>
       <Pressable style={styles.swapContainer} onPress={toggleTradeMode}>
-        <Icon
-          name={tradeMode === 'BUY' ? 'swap-buy' : 'swap-sell'}
-          height={24}
-          width={24}
-        />
+        <Icon name={'swap-png'} height={32} width={32} />
       </Pressable>
       <View
-        style={[styles.bottomContainer, { backgroundColor: COLORS.surface2 }]}
+        style={[styles.bottomContainer, { backgroundColor: COLORS.black20 }]}
       >
         <ReceiveAsset />
         <ItemDescription />
@@ -40,20 +36,15 @@ export default InformationDisplay;
 
 const styles = StyleSheet.create({
   topContainer: {
-    borderWidth: 1,
-    borderColor: COLORS.white + '1A',
     borderRadius: 12,
   },
   swapContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -10.5,
-    marginBottom: -10.5,
+    marginVertical: -verticalScale(14),
     zIndex: 10,
   },
   bottomContainer: {
-    borderWidth: 1,
-    borderColor: COLORS.white + '1A',
     borderRadius: 12,
   },
 });

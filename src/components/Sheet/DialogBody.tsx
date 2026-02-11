@@ -118,8 +118,4 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flex: 1,
   },
-  secondary: { backgroundColor: '#eee' },
-  primary: { backgroundColor: '#222' },
-  secondaryText: { color: '#111', fontWeight: '600' },
-  primaryText: { color: 'white', fontWeight: '700' },
 });

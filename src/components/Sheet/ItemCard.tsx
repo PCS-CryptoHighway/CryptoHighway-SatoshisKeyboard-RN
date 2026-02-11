@@ -18,7 +18,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onPress }) => {
   const { theme } = useTheme();
 
   const content = (
-    <View style={[styles.itemCard, { backgroundColor: COLORS.surfaceDark3 }]}>
+    <View style={[styles.itemCard, { backgroundColor: COLORS.surface2Active }]}>
       <Image
         source={{ uri: item.imageUrl }}
         style={styles.itemImage}

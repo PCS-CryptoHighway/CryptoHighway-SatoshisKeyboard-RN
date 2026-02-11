@@ -67,7 +67,7 @@ export default ActivityHeader;
 
 const styles = StyleSheet.create({
   container: {
-    height: verticalScale(70),
+    height: verticalScale(36),
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

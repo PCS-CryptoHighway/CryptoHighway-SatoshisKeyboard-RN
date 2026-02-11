@@ -18,18 +18,19 @@ const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
     onPress(value);
   };
 
+  const isAction = type === 'action';
+
   const renderContent = () => {
     if (type === 'icon') {
-      return <Icon name="arrow-left-active" height={24} width={24} />;
+      return <Icon name="eraser" height={20} width={20} />;
     }
 
-    const isAction = type === 'action';
     return (
       <Text
         style={[
           styles.text,
           {
-            color: theme.colors.text.muted3,
+            color: isAction ? COLORS.cyan : COLORS.white,
             fontSize: isAction ? moderateScale(14) : moderateScale(32),
           },
         ]}
@@ -41,7 +42,10 @@ const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
 
   return (
     <TouchableOpacity
-      style={styles.container}
+      style={[
+        styles.container,
+        { backgroundColor: type !== 'number' ? COLORS.cyan5 : 'transparent' },
+      ]}
       onPress={handlePress}
       activeOpacity={0.7}
     >
@@ -55,11 +59,10 @@ export default NumpadItem;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.surface2,
     alignItems: 'center',
     justifyContent: 'center',
-    height: verticalScale(45),
-    borderRadius: moderateScale(8),
+    height: verticalScale(44),
+    borderRadius: moderateScale(12),
     margin: 2,
   },
   text: {

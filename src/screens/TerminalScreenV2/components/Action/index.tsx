@@ -20,6 +20,7 @@ import { SheetAPI } from '../../../../store/sheetStore';
 import { IMAGES } from '../../../../constants/images';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
+import { COLORS } from '../../../../theme/colors';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -379,11 +380,11 @@ const Action = () => {
   const isLoading = marketBuyMutation.isPending || marketSellMutation.isPending;
 
   // Button label - BUY/SELL moduna göre değişir
-  const actionLabel = tradeMode === 'BUY' ? 'BUY' : 'SELL';
+  const actionLabel = tradeMode === 'BUY' ? 'Buy' : 'Sell';
   const actionColor: [string, string] =
     tradeMode === 'BUY'
-      ? [theme.colors.primary, theme.colors.background2]
-      : [theme.colors.secondary, theme.colors.background2];
+      ? [COLORS.cyan, COLORS.dark2]
+      : [theme.colors.secondary, COLORS.dark2];
 
   return (
     <View style={styles.container}>

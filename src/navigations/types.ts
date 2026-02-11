@@ -1,11 +1,22 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
-import { AdminStackParamList } from './AdminNavigator';
-
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthParamList> | undefined;
   Main: NavigatorScreenParams<MainStackParamList>;
   Admin: NavigatorScreenParams<AdminStackParamList>;
   UpdateRequired: undefined;
+};
+
+export type AdminStackParamList = {
+  AdminDashboard: undefined;
+  CreateSignal: undefined;
+  GameList: undefined;
+  GameForm: undefined;
+  ItemList: undefined;
+  ItemForm: undefined;
+  UserList: undefined;
+  UserDetail: { userId: string };
+  NotificationTemplateList: undefined;
+  NotificationTemplateForm: undefined;
 };
 
 export type MainStackParamList = {
@@ -24,7 +35,7 @@ export type TerminalTabParamList = {
 };
 
 export type ProfileStackParamList = {
-  Profile: undefined;
+  ProfileScreen: undefined;
   AccountInfo: undefined;
   Wallet: undefined;
   Settings: undefined;
@@ -58,3 +69,18 @@ export type AuthParamList = {
     name?: string;
   };
 };
+
+// Combine all param lists into one for easier usage.
+// Note: We use strict types where possible, but intersection (&) or union (|)
+// of these large types can sometimes cause TS performance issues or conflicts if keys overlap.
+// A widespread practice for a "god navigator" helper is to merge them carefully.
+// However, the cleanest way to support "navigate('Screen')" for deeply nested screens
+// is often to utilize the fact that React Navigation handles nested screens via string names
+// if they are unique.
+
+export interface AppStackParamList
+  extends RootStackParamList,
+    MainStackParamList,
+    TerminalTabParamList,
+    ProfileStackParamList,
+    AuthParamList {}

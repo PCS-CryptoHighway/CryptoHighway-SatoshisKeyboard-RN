@@ -13,6 +13,7 @@ import { useAuthStore } from '../../store/authStore';
 import { useTranslation } from 'react-i18next';
 import { useDeleteAccount } from '../../hook/profile/profile.hook';
 import Spacer from '../Spacer';
+import { COLORS } from '../../theme/colors';
 
 interface LogoutSheetProps {
   id: string;
@@ -74,7 +75,7 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
+          backgroundColor: COLORS.surface2Active,
         },
       ]}
     >

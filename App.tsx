@@ -45,6 +45,11 @@ function App() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      />
       <AppNavigator />
       {showSplash && <SplashScreen /* absoluteFillObject ile tam ekran */ />}
     </GestureHandlerRootView>

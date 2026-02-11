@@ -15,6 +15,7 @@ const TerminalScreenV2 = () => {
   return (
     <View style={[styles.container, { backgroundColor, paddingTop: top }]}>
       <TerminalHeader />
+      <Spacer height={verticalScale(8)} />
       <FilterBar />
       <Spacer height={verticalScale(8)} />
       <InformationDisplay />

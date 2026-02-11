@@ -65,7 +65,7 @@ export default TerminalHeader;
 
 const styles = StyleSheet.create({
   container: {
-    height: verticalScale(70),
+    height: verticalScale(36),
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
     minWidth: horizontalScale(36),
     height: verticalScale(14),
     alignItems: 'center',
+    zIndex: 1000,
   },
   onlineBadgeText: {
     color: COLORS.black,

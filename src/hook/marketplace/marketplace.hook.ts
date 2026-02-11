@@ -43,7 +43,7 @@ export const useTradePairs = () => {
       const result = await getTradePairs();
       return result.data;
     },
-    staleTime: 30_000, // 30 saniye
+    staleTime: 15_000, // 15 saniye
   });
 };
 
@@ -58,7 +58,7 @@ export const usePairsForItem = (baseItemId: string | null) => {
       return result.data;
     },
     enabled: !!baseItemId,
-    staleTime: 30_000,
+    staleTime: 15_000,
   });
 };
 
@@ -116,6 +116,7 @@ export const useCreateOrder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.orders() });
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] }); // Bakiye güncellemesi (blocked/available)
     },
   });
 };
@@ -131,6 +132,7 @@ export const useCancelOrder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.orders() });
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
+      queryClient.invalidateQueries({ queryKey: ['wallet'] }); // Bakiye iadesi
     },
   });
 };
@@ -146,6 +148,7 @@ export const useMarketBuy = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
       queryClient.invalidateQueries({ queryKey: ['user-items'] }); // Inventory update
+      queryClient.invalidateQueries({ queryKey: ['wallet'] }); // Bakiye güncellemesi
     },
   });
 };
@@ -161,6 +164,7 @@ export const useMarketSell = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
       queryClient.invalidateQueries({ queryKey: ['user-items'] }); // Inventory update
+      queryClient.invalidateQueries({ queryKey: ['wallet'] }); // Bakiye güncellemesi
     },
   });
 };

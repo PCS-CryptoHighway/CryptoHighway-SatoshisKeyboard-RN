@@ -7,13 +7,16 @@ export const COLORS = {
   white: '#FFFFFF',
   white2: '#F0F0F0',
   white3: '#E8F7F5',
+  white5: '#FFFFFF0D',
   white20: '#FFFFFF33',
+  white40: '#FFFFFF66',
   white60: '#FFFFFF99',
   black: '#121212',
   black2: '#031822', // Yeni sayfalar için background2
   black3: 'rgba(0, 3, 4, 0.29)', // Sidebar bottom button background
   black20: '#00000033',
   dark: '#000000',
+  dark2: '#002420',
   surfaceDark: '#2E2E2E',
   surfaceDark2: '#1E1E1E',
   surfaceDark3: '#404040',
@@ -31,6 +34,8 @@ export const COLORS = {
   errorOpacity: '#FF3B3060',
   ribbonRed: '#FF0303',
   ribbonRedDark: '#6D0000',
+  fire: '#7CCF00',
+  fire20: '#7CCF0033',
   red20: '#FF2B2B33',
   neonBlue: '#00D3F2',
   neonBlue2Alpha: '#00D3F22A',
@@ -54,5 +59,6 @@ export const COLORS = {
   // Badge/Indicator colors
   cyan: '#20FFEA',
   cyanDark: '#009EA7',
+  cyan5: '#20FFEA0D',
   cyan10: '#20FFEA1A',
 };
