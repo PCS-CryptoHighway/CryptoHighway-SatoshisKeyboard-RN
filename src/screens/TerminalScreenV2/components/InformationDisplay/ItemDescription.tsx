@@ -4,11 +4,11 @@ import {
   horizontalScale,
   moderateScale,
 } from '../../../../utils/metrics';
-import GradientText from '../../../../components/GradientText';
 import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import { useTerminalStore } from '../../store/terminalStore';
 import { SheetAPI } from '../../../../store/sheetStore';
-import LimitPriceSheet from '../Sheet/LimitPriceSheet'; // Will create this next
+// import LimitPriceSheet from '../Sheet/LimitPriceSheet'; // Deprecated
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 
 import { useMarketSnapshot } from '../../../../hook/marketplace/marketplace.hook';
 import { COLORS } from '../../../../theme/colors';
@@ -31,6 +31,7 @@ const ItemDescription = () => {
 
   // Real-time data fetching
   const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);
+  const { navigateTo } = useAppNavigation();
 
   // Pair seçili değilse boş göster
   if (!selectedPair) {
@@ -42,18 +43,7 @@ const ItemDescription = () => {
 
   const handlePressLimit = () => {
     if (!isLimitMode) return;
-    // Sheet aç
-    SheetAPI.open(
-      'custom',
-      {
-        render: id => <LimitPriceSheet id={id} />,
-      },
-      {
-        snapPoints: ['90%'],
-        backgroundStyle: { backgroundColor: theme.colors.background },
-        allowBackdropClose: true,
-      },
-    );
+    navigateTo('LimitOrderScreen');
   };
 
   // Limit Mode Text

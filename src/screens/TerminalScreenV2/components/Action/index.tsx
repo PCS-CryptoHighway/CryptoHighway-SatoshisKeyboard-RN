@@ -7,7 +7,7 @@ import {
   verticalScale,
   horizontalScale,
 } from '../../../../utils/metrics';
-import NumpadItem from './NumpadItem';
+import Numpad from '../../../../components/Numpad';
 import { useTerminalStore } from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
 import {
@@ -398,20 +398,7 @@ const Action = () => {
         ]}
         onPress={handleActionPress}
       />
-      <View style={styles.numpadContainer}>
-        {NUMPAD_LAYOUT.map((row, rowIndex) => (
-          <View key={rowIndex} style={styles.numpadRow}>
-            {row.map(item => (
-              <NumpadItem
-                key={item.value}
-                value={item.value}
-                type={item.type}
-                onPress={handleNumpadPress}
-              />
-            ))}
-          </View>
-        ))}
-      </View>
+      <Numpad layout={NUMPAD_LAYOUT} onPress={handleNumpadPress} />
     </View>
   );
 };

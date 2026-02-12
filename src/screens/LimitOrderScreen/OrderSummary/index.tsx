@@ -1,0 +1,118 @@
+import React from 'react';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
+import { useTranslation } from 'react-i18next';
+import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
+import { Icon } from '../../../components/Icon';
+
+const OrderSummary = () => {
+  const { t } = useTranslation();
+  const selectedPair = useTerminalStore(s => s.selectedPair);
+  const limitPrice = useTerminalStore(s => s.limitPrice);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  if (!selectedPair) {
+    return null;
+  }
+
+  const itemName = selectedPair.baseItemName;
+  const leftImage =
+    tradeMode === 'BUY'
+      ? selectedPair.quoteItemImageUrl
+      : selectedPair.baseItemImageUrl;
+  const rightImage =
+    tradeMode === 'BUY'
+      ? selectedPair.baseItemImageUrl
+      : selectedPair.quoteItemImageUrl;
+
+  const formattedLimit = limitPrice.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.summaryContainer}>
+        <Text style={styles.summaryText}>{t('limitOrder.orderSummary')}</Text>
+        <View style={styles.swapContainer}>
+          <Image
+            style={styles.assetImage}
+            source={leftImage ? { uri: leftImage } : undefined}
+          />
+          <Icon name="arrow-right" size={12} color={COLORS.white} />
+          <Image
+            style={styles.assetImage}
+            source={rightImage ? { uri: rightImage } : undefined}
+          />
+        </View>
+      </View>
+      <View style={styles.separator} />
+      <View style={styles.limitContainer}>
+        <Text style={styles.limitText}>{t('limitOrder.triggerWhen')}</Text>
+        <Text style={styles.limitValue}>
+          1 {itemName} <Text style={{ color: COLORS.white }}>=</Text>{' '}
+          {formattedLimit}
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+export default OrderSummary;
+
+const styles = StyleSheet.create({
+  container: {
+    marginHorizontal: horizontalScale(16),
+    paddingHorizontal: horizontalScale(16),
+    paddingVertical: verticalScale(16),
+    borderRadius: moderateScale(16),
+    backgroundColor: COLORS.black20,
+  },
+  summaryContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  summaryText: {
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+    color: COLORS.white60,
+  },
+  separator: {
+    height: horizontalScale(1),
+    backgroundColor: COLORS.white10,
+    marginVertical: verticalScale(16),
+  },
+  swapContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(6),
+  },
+  assetImage: {
+    width: horizontalScale(24),
+    height: horizontalScale(24),
+    borderRadius: 24,
+  },
+  limitContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  limitText: {
+    fontSize: moderateScale(12),
+    fontFamily: 'Inter-Regular',
+    color: COLORS.white,
+    marginRight: horizontalScale(4),
+  },
+  limitValue: {
+    fontSize: moderateScale(12),
+    fontFamily: 'Inter-Medium',
+    color: COLORS.cyan,
+  },
+});

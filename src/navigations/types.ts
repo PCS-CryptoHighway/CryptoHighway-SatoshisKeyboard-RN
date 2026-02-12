@@ -23,6 +23,7 @@ export type MainStackParamList = {
   TerminalTab: NavigatorScreenParams<TerminalTabParamList>;
   LockScreen: { title?: string; subtitle?: string };
   MineRift: undefined;
+  LimitOrderScreen: undefined;
 };
 
 export type TerminalTabParamList = {

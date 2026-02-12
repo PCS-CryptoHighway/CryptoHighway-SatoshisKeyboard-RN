@@ -8,6 +8,7 @@ export const COLORS = {
   white2: '#F0F0F0',
   white3: '#E8F7F5',
   white5: '#FFFFFF0D',
+  white10: '#FFFFFF1A',
   white20: '#FFFFFF33',
   white40: '#FFFFFF66',
   white60: '#FFFFFF99',

@@ -6,6 +6,7 @@ import TerminalNavigator from './TerminalNavigator';
 import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
 import LockScreen from '../screens/LockScreen';
+import LimitOrderScreen from '../screens/LimitOrderScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -48,6 +49,11 @@ export default function MainNavigator() {
         name="MineRift"
         component={MineRift}
         options={{ gestureEnabled: false }}
+      />
+      <MainStack.Screen
+        name="LimitOrderScreen"
+        component={LimitOrderScreen}
+        options={{ animation: 'slide_from_right' }} // Using slide_from_right as standard equivalent
       />
     </MainStack.Navigator>
   );

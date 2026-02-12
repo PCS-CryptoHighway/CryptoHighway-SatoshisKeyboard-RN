@@ -747,5 +747,16 @@
   "earlyBird": {
     "title": "Early Bird Bonus!",
     "description": "Special for the first 10,000 users! {{remaining}} spots remaining."
+  },
+  "limitOrder": {
+    "title": "Edit Limit Order",
+    "triggerPrice": "Trigger Price",
+    "useMarket": "Use Market",
+    "expiry": "Expiry",
+    "never": "Never",
+    "orderSummary": "Order Summary",
+    "triggerWhen": "Trigger When",
+    "save": "Save",
+    "clear": "Clear"
   }
 }

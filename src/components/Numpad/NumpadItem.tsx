@@ -1,9 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import { COLORS } from '../../../../theme/colors';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, verticalScale } from '../../../../utils/metrics';
-import { Icon } from '../../../../components/Icon';
+import { COLORS } from '../../theme/colors';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { moderateScale, verticalScale } from '../../utils/metrics';
+import { Icon } from '../Icon';
+
+export type NumpadItemData = {
+  value: string;
+  type?: 'number' | 'action' | 'icon';
+};
 
 type NumpadItemProps = {
   value: string;
@@ -22,6 +27,8 @@ const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
 
   const renderContent = () => {
     if (type === 'icon') {
+      // Assuming 'backspace' is the main icon used here, or we can pass icon name if needed
+      // For now keeping it simple as per original
       return <Icon name="eraser" height={20} width={20} />;
     }
 

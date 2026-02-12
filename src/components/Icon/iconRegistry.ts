@@ -88,6 +88,8 @@ import Notification from '../../assets/icons/notification.svg';
 import Eraser from '../../assets/icons/eraser.svg';
 import Fire from '../../assets/icons/fire.svg';
 import X from '../../assets/icons/x.svg';
+import CaretDown from '../../assets/icons/caret-down.svg';
+import ArrowRight from '../../assets/icons/arrow-right.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -175,6 +177,8 @@ export const SvgIconMap = {
   eraser: Eraser,
   fire: Fire,
   x: X,
+  'caret-down': CaretDown,
+  'arrow-right': ArrowRight,
 } as const;
 
 // ===== PNG ICON MAP =====

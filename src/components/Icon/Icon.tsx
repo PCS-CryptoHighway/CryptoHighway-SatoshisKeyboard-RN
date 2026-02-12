@@ -63,6 +63,7 @@ export const Icon: React.FC<IconProps> = ({
         fill={finalFill}
         stroke={finalStroke}
         color={color}
+        style={style}
       />
     );
   }
