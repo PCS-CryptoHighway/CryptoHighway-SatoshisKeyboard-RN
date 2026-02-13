@@ -24,6 +24,7 @@ export type MainStackParamList = {
   LockScreen: { title?: string; subtitle?: string };
   MineRift: undefined;
   LimitOrderScreen: undefined;
+  LastTransactionScreen: undefined;
 };
 
 export type TerminalTabParamList = {

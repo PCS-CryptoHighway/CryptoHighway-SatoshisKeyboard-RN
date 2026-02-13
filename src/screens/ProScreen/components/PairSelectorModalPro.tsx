@@ -84,7 +84,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index }: PairItemProps) => {
   };
 
   return (
-    <Animated.View entering={FadeInDown.delay(index * 30).duration(200)}>
+    <Animated.View>
       <Pressable
         style={[
           styles.modalPairItem,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Numpad from '../../../components/Numpad';
-import { NUMPAD_LAYOUT } from './types';
+import { getNumpadLayout } from './types';
 import Button from '../../../components/Button';
 import { COLORS } from '../../../theme/colors';
 import { useTranslation } from 'react-i18next';
@@ -21,14 +21,29 @@ import Animated, {
 
 import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
 
-const LimitOrderAction = () => {
+interface LimitOrderActionProps {
+  limitPrice?: number;
+  setLimitPrice?: (price: number) => void;
+  onSave?: () => void;
+}
+
+const LimitOrderAction = ({
+  limitPrice: propLimitPrice,
+  setLimitPrice: propSetLimitPrice,
+  onSave,
+}: LimitOrderActionProps) => {
   const { t } = useTranslation();
   const [isNumpadVisible, setIsNumpadVisible] = React.useState(true);
   const rotation = useSharedValue(180);
 
   const selectedPair = useTerminalStore(s => s.selectedPair);
-  const limitPrice = useTerminalStore(s => s.limitPrice);
-  const setLimitPrice = useTerminalStore(s => s.setLimitPrice);
+  const storeLimitPrice = useTerminalStore(s => s.limitPrice);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
+  const storeSetLimitPrice = useTerminalStore(s => s.setLimitPrice);
+
+  const limitPrice =
+    propLimitPrice !== undefined ? propLimitPrice : storeLimitPrice;
+  const setLimitPrice = propSetLimitPrice || storeSetLimitPrice;
 
   // Helper to format/parse price
   const updatePrice = (newPrice: number) => {
@@ -43,8 +58,8 @@ const LimitOrderAction = () => {
     const lastPrice = parseFloat(selectedPair.lastPrice || '0');
 
     if (value === 'CLEAR') {
-      // Reset to lastPrice
-      updatePrice(lastPrice);
+      // Reset to 0
+      updatePrice(0);
       return;
     }
 
@@ -108,7 +123,13 @@ const LimitOrderAction = () => {
           <Button
             color={[COLORS.cyan, COLORS.dark2]}
             label={t('limitOrder.save')}
-            onPress={() => {}}
+            onPress={() => {
+              if (onSave) {
+                onSave();
+              } else {
+                // Default behavior if no onSave prop provided (maybe just log or do nothing)
+              }
+            }}
           />
         </View>
         <Pressable style={style.iconContainer} onPress={handleToggleNumpad}>
@@ -120,7 +141,11 @@ const LimitOrderAction = () => {
       {isNumpadVisible && (
         <>
           <Spacer height={verticalScale(32)} />
-          <Numpad layout={NUMPAD_LAYOUT} onPress={handleNumpadPress} />
+          <Spacer height={verticalScale(32)} />
+          <Numpad
+            layout={getNumpadLayout(tradeMode === 'BUY')}
+            onPress={handleNumpadPress}
+          />
         </>
       )}
     </View>

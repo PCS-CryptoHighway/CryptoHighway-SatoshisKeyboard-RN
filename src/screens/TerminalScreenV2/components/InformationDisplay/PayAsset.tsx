@@ -45,8 +45,8 @@ const PayAsset = () => {
       if (selectedPair.quoteAsset === 'USD') {
         const usdBalance = parseFloat(wallet?.usdBalance ?? '0');
         return {
-          name: 'USD',
-          imageUrl: null, // USD için statik icon kullanılabilir
+          name: selectedPair.quoteItemName || 'USD',
+          imageUrl: selectedPair.quoteItemImageUrl,
           balance: usdBalance.toLocaleString('en-US', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
@@ -96,13 +96,10 @@ const PayAsset = () => {
 
   return (
     <TouchableOpacity style={styles.container} onPress={openTradePairList}>
-      {assetInfo.imageUrl ? (
-        <Image source={{ uri: assetInfo.imageUrl }} style={styles.assetImage} />
-      ) : (
-        <View style={[styles.assetImage, styles.imagePlaceholder]}>
-          {assetInfo.name === 'USD' && <Text style={styles.usdIcon}>$</Text>}
-        </View>
-      )}
+      <Image
+        source={{ uri: assetInfo.imageUrl || undefined }}
+        style={styles.assetImage}
+      />
       <View style={styles.infoContainer}>
         <View style={styles.assetNameContainer}>
           <Text style={styles.assetName}>{assetInfo.name}</Text>
@@ -137,16 +134,7 @@ const styles = StyleSheet.create({
     height: horizontalScale(28),
     borderRadius: horizontalScale(16),
   },
-  imagePlaceholder: {
-    backgroundColor: '#2a2a3a',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  usdIcon: {
-    fontSize: moderateScale(18),
-    fontFamily: 'Inter-Bold',
-    color: '#4CAF50',
-  },
+
   infoContainer: {
     marginLeft: horizontalScale(8),
   },

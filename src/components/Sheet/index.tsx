@@ -106,7 +106,7 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
       handleIndicatorStyle={{
         backgroundColor: theme.colors.text.muted,
       }}
-      style={[{ shadowOpacity: 0.1, shadowRadius: 10 }, containerStyle]}
+      style={[containerStyle]}
       android_keyboardInputMode="adjustResize"
       keyboardBehavior="interactive"
     >

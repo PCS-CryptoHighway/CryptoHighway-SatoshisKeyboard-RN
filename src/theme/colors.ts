@@ -62,4 +62,5 @@ export const COLORS = {
   cyanDark: '#009EA7',
   cyan5: '#20FFEA0D',
   cyan10: '#20FFEA1A',
+  cyan20: '#20FFEA33',
 };

@@ -30,142 +30,127 @@ type Props = {
   onSelect?: (pair: ITradePair) => void;
 };
 
-type QuoteFilter = 'ALL' | TradeQuoteAsset;
-const QUOTE_FILTERS: QuoteFilter[] = ['ALL', 'USD', 'ITEM'];
+type QuoteFilter = 'All' | 'USD' | 'Gold';
+const QUOTE_FILTERS: QuoteFilter[] = ['All', 'USD', 'Gold'];
 
-export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
-  const { t } = useTranslation();
-  const { theme } = useTheme();
-  const { data: pairs, isLoading, refetch } = useTradePairs();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeQuoteFilter, setActiveQuoteFilter] =
-    useState<QuoteFilter>('ALL');
+// Header Component (Extracted for performance & focus stability)
+const FilterHeader = React.memo(
+  ({
+    searchQuery,
+    setSearchQuery,
+    activeQuoteFilter,
+    setActiveQuoteFilter,
+  }: {
+    searchQuery: string;
+    setSearchQuery: (text: string) => void;
+    activeQuoteFilter: QuoteFilter;
+    setActiveQuoteFilter: (filter: QuoteFilter) => void;
+  }) => {
+    const { t } = useTranslation();
+    const { theme } = useTheme();
 
-  // Filter pairs by quote asset and search query
-  const filteredPairs = useMemo(() => {
-    if (!pairs) return [];
-
-    let filtered = pairs;
-
-    // Filter by quote asset
-    if (activeQuoteFilter !== 'ALL') {
-      filtered = filtered.filter(p => p.quoteAsset === activeQuoteFilter);
-    }
-
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase().trim();
-      filtered = filtered.filter(
-        p =>
-          p.baseItemName.toLowerCase().includes(query) ||
-          (p.quoteItemName && p.quoteItemName.toLowerCase().includes(query)),
-      );
-    }
-
-    return filtered;
-  }, [pairs, activeQuoteFilter, searchQuery]);
-
-  const handlePairPress = useCallback(
-    (pair: ITradePair) => {
-      onSelect?.(pair);
-      SheetAPI.close(id);
-    },
-    [id, onSelect],
-  );
-
-  const getQuoteLabel = (pair: ITradePair): string => {
-    if (pair.quoteAsset === 'USD') return 'USD';
-    return pair.quoteItemName || 'ITEM';
-  };
-
-  const formatPrice = (price: string | null, quoteAsset: string): string => {
-    if (!price) return '-';
-    const num = parseFloat(price);
-
-    // If quote asset is USD, format as currency
-    if (quoteAsset === 'USD') {
-      return `$${num.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-    }
-
-    // Otherwise assume it's Gold (or Item)
-    return `${num.toLocaleString('en-US', { minimumFractionDigits: 2 })}G`;
-  };
-
-  const formatVolume = (volume: string): string => {
-    const num = parseFloat(volume);
-    if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
-    if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
-    return num.toLocaleString();
-  };
-
-  // Header Component (CoinListHeader style)
-  const Header = () => (
-    <View
-      style={[
-        styles.headerContainer,
-        { backgroundColor: COLORS.surface2Active },
-      ]}
-    >
-      {/* Search Bar */}
+    return (
       <View
-        style={[styles.searchBar, { backgroundColor: COLORS.surface2Active }]}
+        style={[
+          styles.headerContainer,
+          { backgroundColor: COLORS.surface2Active },
+        ]}
       >
-        <SearchIcon
-          width={moderateScale(20)}
-          height={moderateScale(20)}
-          fill={theme.colors.onBackground}
-        />
-        <TextInput
-          style={[styles.searchInput, { color: theme.colors.onBackground }]}
-          placeholder={t('common.search', 'Search')}
-          placeholderTextColor={theme.colors.text.muted}
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          autoCapitalize="none"
-        />
-      </View>
+        {/* Search Bar */}
+        <View style={[styles.searchBar, { backgroundColor: COLORS.black20 }]}>
+          <SearchIcon
+            width={moderateScale(20)}
+            height={moderateScale(20)}
+            fill={theme.colors.onBackground}
+          />
+          <TextInput
+            style={[styles.searchInput, { color: theme.colors.onBackground }]}
+            placeholder={t('common.search', 'Search')}
+            placeholderTextColor={theme.colors.text.muted}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            autoCapitalize="none"
+          />
+        </View>
 
-      {/* Quote Filter Tabs */}
-      <View style={styles.filterBar}>
-        {QUOTE_FILTERS.map(filter => {
-          const isActive = activeQuoteFilter === filter;
-          return (
-            <Pressable
-              key={filter}
-              onPress={() => setActiveQuoteFilter(filter)}
-              style={[
-                styles.filterTab,
-                isActive && { borderBottomColor: theme.colors.secondary },
-              ]}
-            >
-              <Text
+        {/* Quote Filter Tabs */}
+        <View style={styles.filterBar}>
+          {QUOTE_FILTERS.map(filter => {
+            const isActive = activeQuoteFilter === filter;
+            return (
+              <Pressable
+                key={filter}
+                onPress={() => setActiveQuoteFilter(filter)}
                 style={[
-                  styles.filterText,
-                  {
-                    color: theme.colors.onBackground,
-                    fontFamily: isActive ? 'DMSans-Bold' : 'DMSans-Medium',
-                  },
+                  styles.filterTab,
+                  isActive && { backgroundColor: COLORS.cyan },
                 ]}
               >
-                {filter === 'ALL' ? t('marketplace.all', 'All') : filter}
-              </Text>
-            </Pressable>
-          );
-        })}
+                <Text
+                  style={[
+                    styles.filterText,
+                    {
+                      color: isActive ? COLORS.dark : COLORS.white,
+                    },
+                  ]}
+                >
+                  {filter === 'All' ? t('marketplace.all', 'All') : filter}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
-    </View>
-  );
+    );
+  },
+);
 
-  // Pair Card (CoinCard style)
-  const renderPairItem = ({ item }: { item: ITradePair }) => {
+const TradePairItem = React.memo(
+  ({
+    item,
+    onPress,
+    theme,
+  }: {
+    item: ITradePair;
+    onPress: (pair: ITradePair) => void;
+    theme: any;
+  }) => {
     const priceChange = parseFloat(item.priceChange24h);
     const isPositive = priceChange >= 0;
 
+    const getQuoteLabel = (pair: ITradePair): string => {
+      if (pair.quoteAsset === 'USD') return 'USD';
+      return pair.quoteItemName || 'ITEM';
+    };
+
+    const formatPrice = (price: string | null, quoteAsset: string): string => {
+      if (!price) return '-';
+      const num = parseFloat(price);
+
+      // If quote asset is USD, format as currency
+      if (quoteAsset === 'USD') {
+        return `$${num.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`;
+      }
+
+      // Otherwise assume it's Gold (or Item)
+      return `${num.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}G`;
+    };
+
+    const formatVolume = (volume: string): string => {
+      const num = parseFloat(volume);
+      if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
+      if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
+      return num.toLocaleString();
+    };
+
     return (
-      <Pressable
-        style={styles.pairContainer}
-        onPress={() => handlePairPress(item)}
-      >
+      <Pressable style={styles.pairContainer} onPress={() => onPress(item)}>
         <View style={styles.leftSection}>
           {item.baseItemImageUrl ? (
             <Image
@@ -207,10 +192,60 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
         </View>
       </Pressable>
     );
-  };
+  },
+);
+
+export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
+  const { t } = useTranslation();
+  const { theme } = useTheme();
+  const { data: pairs, isLoading } = useTradePairs();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeQuoteFilter, setActiveQuoteFilter] =
+    useState<QuoteFilter>('All');
+
+  // Filter pairs by quote asset and search query
+  const filteredPairs = useMemo(() => {
+    if (!pairs) return [];
+
+    let filtered = pairs;
+
+    // Filter by quote asset
+    if (activeQuoteFilter !== 'All') {
+      filtered = filtered.filter(p => p.quoteAsset === activeQuoteFilter);
+    }
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(
+        p =>
+          p.baseItemName.toLowerCase().includes(query) ||
+          (p.quoteItemName && p.quoteItemName.toLowerCase().includes(query)),
+      );
+    }
+
+    return filtered;
+  }, [pairs, activeQuoteFilter, searchQuery]);
+
+  const handlePairPress = useCallback(
+    (pair: ITradePair) => {
+      onSelect?.(pair);
+      SheetAPI.close(id);
+    },
+    [id, onSelect],
+  );
+
+  const renderPairItem = useCallback(
+    ({ item }: { item: ITradePair }) => {
+      return (
+        <TradePairItem item={item} onPress={handlePairPress} theme={theme} />
+      );
+    },
+    [handlePairPress, theme],
+  );
 
   // Empty State
-  const renderEmptyComponent = () => {
+  const renderEmptyComponent = useCallback(() => {
     if (isLoading) {
       return (
         <ActivityIndicator
@@ -258,20 +293,35 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
     }
 
     return null;
-  };
+  }, [isLoading, searchQuery, filteredPairs.length, theme, t]);
 
   return (
-    <BottomSheetFlatList
-      data={filteredPairs}
-      keyExtractor={(item: ITradePair) => item.id}
-      renderItem={renderPairItem}
-      ListHeaderComponent={Header}
-      stickyHeaderIndices={[0]}
-      contentContainerStyle={styles.listContent}
-      ListEmptyComponent={renderEmptyComponent}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-    />
+    <View style={{ flex: 1, backgroundColor: COLORS.surface2Active }}>
+      <FilterHeader
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        activeQuoteFilter={activeQuoteFilter}
+        setActiveQuoteFilter={setActiveQuoteFilter}
+      />
+      <BottomSheetFlatList
+        data={filteredPairs}
+        keyExtractor={(item: ITradePair) => item.id}
+        renderItem={renderPairItem}
+        contentContainerStyle={styles.listContent}
+        ListEmptyComponent={renderEmptyComponent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        initialNumToRender={5}
+        maxToRenderPerBatch={5}
+        windowSize={3}
+        removeClippedSubviews={true}
+        getItemLayout={(data: ITradePair[], index: number) => ({
+          length: verticalScale(68), // 40 (height) + 28 (gap)
+          offset: verticalScale(68) * index + verticalScale(16), // + 16 (paddingTop)
+          index,
+        })}
+      />
+    </View>
   );
 };
 
@@ -283,12 +333,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(16),
   },
   searchBar: {
-    height: verticalScale(35),
+    height: verticalScale(48),
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(12),
-    borderRadius: moderateScale(8),
+    borderRadius: moderateScale(16),
     marginBottom: verticalScale(16),
   },
   searchInput: {
@@ -300,28 +350,33 @@ const styles = StyleSheet.create({
   filterBar: {
     flexDirection: 'row',
     width: '100%',
-    gap: horizontalScale(24),
+    gap: horizontalScale(8),
     paddingHorizontal: horizontalScale(4),
     alignItems: 'center',
   },
   filterTab: {
     paddingVertical: verticalScale(8),
-    borderBottomWidth: 1,
-    borderBottomColor: 'transparent',
+    paddingHorizontal: horizontalScale(16),
+    borderRadius: verticalScale(12),
+    backgroundColor: COLORS.white5,
   },
   filterText: {
-    fontSize: moderateScale(16),
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+    color: COLORS.white,
   },
 
   // List Styles
   listContent: {
     paddingBottom: verticalScale(40),
+    paddingTop: verticalScale(16),
+    gap: verticalScale(28),
     minHeight: verticalScale(300),
   },
 
   // Pair Card Styles (CoinCard style)
   pairContainer: {
-    height: verticalScale(48),
+    height: verticalScale(40),
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
@@ -331,12 +386,12 @@ const styles = StyleSheet.create({
   leftSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: horizontalScale(12),
+    gap: horizontalScale(16),
   },
   pairIcon: {
-    width: moderateScale(28),
-    height: moderateScale(28),
-    borderRadius: moderateScale(14),
+    width: verticalScale(40),
+    height: verticalScale(40),
+    borderRadius: 100,
   },
   pairIconPlaceholder: {
     backgroundColor: '#2a2a3a',
@@ -345,19 +400,20 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   symbolText: {
-    fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(15),
+    fontFamily: 'DMSans-Medium',
   },
   volumeText: {
-    fontSize: moderateScale(10),
-    fontFamily: 'DMSans-Medium',
+    fontSize: moderateScale(11),
+    fontFamily: 'DMSans-Regular',
+    color: COLORS.white40,
   },
   rightSection: {
     alignItems: 'flex-end',
   },
   priceText: {
-    fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Bold',
+    fontSize: moderateScale(15),
+    fontFamily: 'DMSans-Medium',
   },
   pnlText: {
     fontSize: moderateScale(11),

@@ -10,11 +10,18 @@ import { useTranslation } from 'react-i18next';
 import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
 import { Icon } from '../../../components/Icon';
 
-const OrderSummary = () => {
+interface OrderSummaryProps {
+  limitPrice?: number;
+}
+
+const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
   const { t } = useTranslation();
   const selectedPair = useTerminalStore(s => s.selectedPair);
-  const limitPrice = useTerminalStore(s => s.limitPrice);
+  const storeLimitPrice = useTerminalStore(s => s.limitPrice);
   const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  const limitPrice =
+    propLimitPrice !== undefined ? propLimitPrice : storeLimitPrice;
 
   if (!selectedPair) {
     return null;

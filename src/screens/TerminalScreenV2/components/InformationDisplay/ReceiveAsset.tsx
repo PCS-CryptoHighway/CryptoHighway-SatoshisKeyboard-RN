@@ -70,8 +70,8 @@ const ReceiveAsset = () => {
       if (selectedPair.quoteAsset === 'USD') {
         const usdBalance = parseFloat(wallet?.usdBalance ?? '0');
         return {
-          name: 'USD',
-          imageUrl: null, // USD için statik icon
+          name: selectedPair.quoteItemName || 'USD',
+          imageUrl: selectedPair.quoteItemImageUrl,
           ownedBalance: usdBalance,
         };
       } else {
@@ -94,15 +94,24 @@ const ReceiveAsset = () => {
     ? parseFloat(currentPair.lastPrice)
     : 0;
 
-  // 1. Actual Cost (Quote API'den gelen gerçek değer)
-  const actualCost = quote?.estimatedTotal
-    ? parseFloat(quote.estimatedTotal)
-    : quantity * lastPrice;
+  // Store'dan state al
+  const activeFilter = useTerminalStore(s => s.activeFilter);
+  const limitPrice = useTerminalStore(s => s.limitPrice);
 
-  // 2. Projected Cost (LastPrice * Quantity)
+  // 1. Actual Cost (Limit Mode -> Limit Price * Quantity, Market Mode -> Quote API)
+  const actualCost =
+    activeFilter === 'time'
+      ? quantity * limitPrice
+      : quote?.estimatedTotal
+      ? parseFloat(quote.estimatedTotal)
+      : quantity * lastPrice;
+
+  // 2. Projected Cost (LastPrice * Quantity - Market Value)
   const projectedCost = quantity * lastPrice;
 
   // 3. Percentage Difference
+  // Market Mode: (Quote - LastPrice) / LastPrice -> Slippage/Impact
+  // Limit Mode: (Limit - LastPrice) / LastPrice -> Distance from Market
   const diffPercentage =
     projectedCost > 0
       ? ((actualCost - projectedCost) / projectedCost) * 100
@@ -124,16 +133,10 @@ const ReceiveAsset = () => {
   return (
     <View style={styles.container}>
       <View style={styles.leftSection}>
-        {assetInfo.imageUrl ? (
-          <Image
-            source={{ uri: assetInfo.imageUrl }}
-            style={styles.assetImage}
-          />
-        ) : (
-          <View style={[styles.assetImage, styles.imagePlaceholder]}>
-            {assetInfo.name === 'USD' && <Text style={styles.usdIcon}>$</Text>}
-          </View>
-        )}
+        <Image
+          source={{ uri: assetInfo.imageUrl || undefined }}
+          style={styles.assetImage}
+        />
         <View style={styles.infoContainer}>
           <View style={styles.assetNameContainer}>
             <Text style={styles.assetName}>{assetInfo.name}</Text>
@@ -218,16 +221,7 @@ const styles = StyleSheet.create({
     height: horizontalScale(28),
     borderRadius: horizontalScale(16),
   },
-  imagePlaceholder: {
-    backgroundColor: '#2a2a3a',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  usdIcon: {
-    fontSize: moderateScale(18),
-    fontFamily: 'Inter-Bold',
-    color: '#4CAF50',
-  },
+
   infoContainer: {
     marginLeft: horizontalScale(8),
   },

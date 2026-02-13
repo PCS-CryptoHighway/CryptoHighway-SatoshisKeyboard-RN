@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -10,11 +10,22 @@ import { COLORS } from '../../../theme/colors';
 import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
 import { Icon } from '../../../components/Icon';
 
-const LimitForm = () => {
+interface LimitFormProps {
+  limitPrice?: number;
+  onUseMarket?: () => void;
+}
+
+const LimitForm = ({
+  limitPrice: propLimitPrice,
+  onUseMarket,
+}: LimitFormProps) => {
   const { t } = useTranslation();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
-  const triggerPrice = useTerminalStore(s => s.limitPrice);
+  const storeLimitPrice = useTerminalStore(s => s.limitPrice);
+
+  const triggerPrice =
+    propLimitPrice !== undefined ? propLimitPrice : storeLimitPrice;
   if (!selectedPair) return null;
   const assetName =
     tradeMode === 'BUY'
@@ -30,7 +41,9 @@ const LimitForm = () => {
       >
         <View style={styles.inputLabelContainer}>
           <Text style={styles.label}>{t('limitOrder.triggerPrice')}</Text>
-          <Text style={styles.useMarket}>{t('limitOrder.useMarket')}</Text>
+          <Pressable onPress={onUseMarket}>
+            <Text style={styles.useMarket}>{t('limitOrder.useMarket')}</Text>
+          </Pressable>
         </View>
         <Text style={styles.inputValue}>
           {triggerPrice} {assetName}

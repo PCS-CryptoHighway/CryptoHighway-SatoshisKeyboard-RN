@@ -43,7 +43,10 @@ const TerminalHeader = () => {
         <Avatar size={36} onPress={openSidebar} />
       </View>
       <View style={styles.headerRow}>
-        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
+        <HeaderButton
+          icon="clock-clockwise"
+          onPress={() => navigateTo('LastTransactionScreen')}
+        />
         <HeaderButton
           icon="line-chart"
           onPress={() => {}}

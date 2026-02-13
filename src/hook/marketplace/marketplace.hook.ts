@@ -1,4 +1,9 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from '@tanstack/react-query';
 import {
   getTradePairs,
   getPairsForItem,
@@ -9,12 +14,14 @@ import {
   marketBuy,
   marketSell,
   getMarketQuote,
+  getUserTrades,
 } from '../../services/marketplace/marketplace.service';
 import {
   CreateLimitOrderPayload,
   MarketBuyPayload,
   MarketSellPayload,
   GetMarketQuoteParams,
+  IMarketTrade,
 } from '../../services/marketplace/marketplace.types';
 
 // ===================== Query Keys =====================
@@ -103,6 +110,22 @@ export const useMarketQuote = (params: GetMarketQuoteParams | null) => {
   });
 };
 
+/**
+ * Kullanıcının trade geçmişini listeler (Cursor Pagination)
+ */
+export const useUserTrades = () => {
+  return useInfiniteQuery({
+    queryKey: ['user-trades'],
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }) =>
+      getUserTrades({ cursor: pageParam ?? undefined, limit: 20 }),
+    getNextPageParam: (lastPage: {
+      data: IMarketTrade[];
+      cursor: string | null;
+    }) => (lastPage.data?.length ? lastPage.cursor : undefined),
+  });
+};
+
 // ===================== Mutations =====================
 
 /**
@@ -117,6 +140,7 @@ export const useCreateOrder = () => {
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.orders() });
       queryClient.invalidateQueries({ queryKey: marketplaceKeys.all });
       queryClient.invalidateQueries({ queryKey: ['wallet'] }); // Bakiye güncellemesi (blocked/available)
+      queryClient.invalidateQueries({ queryKey: ['user-items'] }); // Envanter güncellemesi (locked balance)
     },
   });
 };

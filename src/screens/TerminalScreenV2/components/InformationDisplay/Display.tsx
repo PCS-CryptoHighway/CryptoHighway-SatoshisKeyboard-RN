@@ -38,9 +38,16 @@ const Display = () => {
   // Calculate Values
 
   // 1. Actual Cost (USD)
-  const actualCost = quoteData?.estimatedTotal
-    ? parseFloat(quoteData.estimatedTotal)
-    : 0;
+  // 1. Actual Cost (USD)
+  const activeFilter = useTerminalStore(s => s.activeFilter);
+  const limitPrice = useTerminalStore(s => s.limitPrice);
+
+  const actualCost =
+    activeFilter === 'time'
+      ? quantity * limitPrice
+      : quoteData?.estimatedTotal
+      ? parseFloat(quoteData.estimatedTotal)
+      : 0;
 
   // 2. Gold Equivalent
   // Base Item 'Gold' ve Quote 'USD' olan pair

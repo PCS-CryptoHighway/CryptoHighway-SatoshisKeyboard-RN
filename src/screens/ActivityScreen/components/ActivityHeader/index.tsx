@@ -45,7 +45,10 @@ const ActivityHeader = () => {
         <HeaderToggle />
       </View>
       <View style={styles.headerRow}>
-        <HeaderButton icon="clock-clockwise" onPress={() => {}} />
+        <HeaderButton
+          icon="clock-clockwise"
+          onPress={() => navigateTo('LastTransactionScreen')}
+        />
         <HeaderButton
           icon="line-chart"
           onPress={() => {}}

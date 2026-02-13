@@ -384,7 +384,7 @@ const Action = () => {
   const actionColor: [string, string] =
     tradeMode === 'BUY'
       ? [COLORS.cyan, COLORS.dark2]
-      : [theme.colors.secondary, COLORS.dark2];
+      : [COLORS.tradeSell, COLORS.white];
 
   return (
     <View style={styles.container}>

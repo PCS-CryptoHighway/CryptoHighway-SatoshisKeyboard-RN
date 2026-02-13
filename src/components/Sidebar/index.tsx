@@ -148,7 +148,7 @@ const Sidebar = () => {
 
   const handleNavigateToItems = useCallback(() => {
     close();
-    navigation.navigate('Profile', { screen: 'Profile' });
+    navigation.navigate('Profile', { screen: 'ProfileScreen' });
   }, [close, navigation]);
 
   const handleNavigateToSettings = useCallback(() => {

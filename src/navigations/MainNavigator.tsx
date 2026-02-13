@@ -7,6 +7,7 @@ import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
 import LockScreen from '../screens/LockScreen';
 import LimitOrderScreen from '../screens/LimitOrderScreen';
+import LastTransactionScreen from '../screens/LastTransactionScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -54,6 +55,11 @@ export default function MainNavigator() {
         name="LimitOrderScreen"
         component={LimitOrderScreen}
         options={{ animation: 'slide_from_right' }} // Using slide_from_right as standard equivalent
+      />
+      <MainStack.Screen
+        name="LastTransactionScreen"
+        component={LastTransactionScreen}
+        options={{ animation: 'slide_from_right' }}
       />
     </MainStack.Navigator>
   );

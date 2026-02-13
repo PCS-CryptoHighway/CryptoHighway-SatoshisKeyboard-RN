@@ -12,6 +12,19 @@ export type MarketOrderStatus =
   | 'FILLED'
   | 'CANCELLED';
 
+export interface IMarketTrade {
+  id: string;
+  price: string;
+  quantity: number;
+  totalAmount: string;
+  executedAt: string;
+  baseItemName: string;
+  baseItemImageUrl: string | null;
+  quoteItemName: string | null;
+  quoteItemImageUrl: string | null;
+  role: 'buyer' | 'seller';
+}
+
 /**
  * TradePair - İşlem yapılabilir parite
  * Örnek: GOLD/USD, DIAMOND/GOLD

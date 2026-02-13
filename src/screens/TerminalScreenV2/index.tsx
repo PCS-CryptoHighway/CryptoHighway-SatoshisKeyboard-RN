@@ -13,12 +13,19 @@ const TerminalScreenV2 = () => {
   const backgroundColor = theme.colors.background2;
   const { top } = useSafeAreaInsets();
   return (
-    <View style={[styles.container, { backgroundColor, paddingTop: top }]}>
-      <TerminalHeader />
-      <Spacer height={verticalScale(8)} />
-      <FilterBar />
-      <Spacer height={verticalScale(8)} />
-      <InformationDisplay />
+    <View
+      style={[
+        styles.container,
+        { backgroundColor, paddingTop: top + verticalScale(16) },
+      ]}
+    >
+      <View style={styles.content}>
+        <TerminalHeader />
+        <Spacer height={verticalScale(8)} />
+        <FilterBar />
+        <Spacer height={verticalScale(8)} />
+        <InformationDisplay />
+      </View>
       <Action />
     </View>
   );
@@ -30,5 +37,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
+    paddingBottom: verticalScale(16),
+  },
+  content: {
+    flex: 1,
   },
 });

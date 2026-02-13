@@ -10,11 +10,28 @@ import OrderSummary from './OrderSummary';
 import { COLORS } from '../../theme/colors';
 import LimitForm from './LimitForm';
 import Spacer from '../../components/Spacer';
+import { useTerminalStore } from '../TerminalScreenV2/store/terminalStore';
+import { useMarketSnapshot } from '../../hook/marketplace/marketplace.hook';
 const LimitOrderScreen = () => {
   const { theme } = useTheme();
   const backgroundColor = theme.colors.background2;
   const { goBack } = useAppNavigation();
   const { top } = useSafeAreaInsets();
+
+  const storeLimitPrice = useTerminalStore(s => s.limitPrice);
+  const setStoreLimitPrice = useTerminalStore(s => s.setLimitPrice);
+  const storeSelectedPair = useTerminalStore(s => s.selectedPair);
+
+  const { data: snapshot } = useMarketSnapshot(storeSelectedPair?.id ?? null);
+
+  // Local state for editing
+  const [localLimitPrice, setLocalLimitPrice] =
+    React.useState<number>(storeLimitPrice);
+
+  const handleSave = () => {
+    setStoreLimitPrice(localLimitPrice);
+    goBack();
+  };
 
   return (
     <View
@@ -26,11 +43,25 @@ const LimitOrderScreen = () => {
       <View style={styles.mainContainer}>
         <Header />
         <Spacer height={verticalScale(16)} />
-        <LimitForm />
+        <LimitForm
+          limitPrice={localLimitPrice}
+          onUseMarket={() => {
+            const price = parseFloat(
+              snapshot?.lastPrice ?? storeSelectedPair?.lastPrice ?? '0',
+            );
+            if (price > 0) {
+              setLocalLimitPrice(price);
+            }
+          }}
+        />
         <View style={styles.separator} />
-        <OrderSummary />
+        <OrderSummary limitPrice={localLimitPrice} />
       </View>
-      <Action />
+      <Action
+        limitPrice={localLimitPrice}
+        setLimitPrice={setLocalLimitPrice}
+        onSave={handleSave}
+      />
     </View>
   );
 };

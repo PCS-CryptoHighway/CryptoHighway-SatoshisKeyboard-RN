@@ -27,48 +27,51 @@ const ChevronDown = () => (
   </Svg>
 );
 
-const PairHeaderPro: React.FC<PairHeaderProProps> = memo(({ pair, onPress }) => {
-  return (
-    <Animated.View entering={FadeIn.duration(300)}>
-      <Pressable style={styles.pairHeader} onPress={onPress}>
-        <View style={styles.pairInfo}>
-          {/* Pair Icon */}
-          {pair?.baseItemImageUrl ? (
-            <Image
-              source={{ uri: pair.baseItemImageUrl }}
-              style={styles.pairIcon}
-              resizeMode="contain"
-            />
-          ) : (
-            <View style={styles.pairIconPlaceholder}>
-              <Text style={{ color: PRO_COLORS.textMuted, fontSize: 18 }}>?</Text>
+const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
+  ({ pair, onPress }) => {
+    return (
+      <Animated.View>
+        <Pressable style={styles.pairHeader} onPress={onPress}>
+          <View style={styles.pairInfo}>
+            {/* Pair Icon */}
+            {pair?.baseItemImageUrl ? (
+              <Image
+                source={{ uri: pair.baseItemImageUrl }}
+                style={styles.pairIcon}
+                resizeMode="contain"
+              />
+            ) : (
+              <View style={styles.pairIconPlaceholder}>
+                <Text style={{ color: PRO_COLORS.textMuted, fontSize: 18 }}>
+                  ?
+                </Text>
+              </View>
+            )}
+
+            {/* Pair Name */}
+            <View style={styles.pairTextContainer}>
+              <Text style={styles.pairName}>
+                {pair ? pair.baseItemName : 'Select Pair'}
+              </Text>
+              <Text style={styles.pairQuote}>
+                {pair
+                  ? pair.quoteAsset === 'USD'
+                    ? '/ USD'
+                    : `/ ${pair.quoteItemName}`
+                  : 'Tap to choose a trading pair'}
+              </Text>
             </View>
-          )}
-
-          {/* Pair Name */}
-          <View style={styles.pairTextContainer}>
-            <Text style={styles.pairName}>
-              {pair ? pair.baseItemName : 'Select Pair'}
-            </Text>
-            <Text style={styles.pairQuote}>
-              {pair
-                ? pair.quoteAsset === 'USD'
-                  ? '/ USD'
-                  : `/ ${pair.quoteItemName}`
-                : 'Tap to choose a trading pair'}
-            </Text>
           </View>
-        </View>
 
-        {/* Selector Button */}
-        <View style={styles.pairSelector}>
-          <Text style={styles.pairSelectorText}>Change</Text>
-          <ChevronDown />
-        </View>
-      </Pressable>
-    </Animated.View>
-  );
-});
+          {/* Selector Button */}
+          <View style={styles.pairSelector}>
+            <Text style={styles.pairSelectorText}>Change</Text>
+            <ChevronDown />
+          </View>
+        </Pressable>
+      </Animated.View>
+    );
+  },
+);
 
 export default PairHeaderPro;
-

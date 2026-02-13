@@ -24,7 +24,7 @@ const ProfileContainer = () => {
 
   const handleProfilePress = () => {
     closeSidebar();
-    navigation.navigate('Profile', { screen: 'Profile' });
+    navigation.navigate('Profile', { screen: 'ProfileScreen' });
   };
 
   return (

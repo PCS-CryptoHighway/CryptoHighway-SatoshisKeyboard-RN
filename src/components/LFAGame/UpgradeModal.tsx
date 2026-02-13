@@ -43,7 +43,7 @@ const COLORS = {
   text: '#FFFFFF',
   textMuted: 'rgba(255, 255, 255, 0.5)',
   cyan: '#00FFFF',
-  success: '#00FF41',
+  success: '#00BC7D',
 };
 
 interface LaserItemProps {

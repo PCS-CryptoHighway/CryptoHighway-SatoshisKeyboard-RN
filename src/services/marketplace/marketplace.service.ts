@@ -8,11 +8,38 @@ import {
   MarketBuyPayload,
   MarketSellPayload,
   GetMarketQuoteParams,
+  IMarketTrade,
 } from './marketplace.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 
 const logger = createUILogger('Service:Marketplace');
+
+// ===================== Trades =====================
+
+/**
+ * Kullanıcının geçmiş işlemlerini listeler
+ */
+export const getUserTrades = async ({ cursor, limit = 20 }: ListParams) => {
+  try {
+    const {
+      data,
+      cursor: nextCursor,
+      error,
+    } = await apiClient.get<IMarketTrade[]>('/marketplace/trades/me', {
+      params: { cursor, limit },
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    return { data, cursor: nextCursor ?? null };
+  } catch (error) {
+    logger.error('getUserTrades error', error);
+    throw toAppError(error);
+  }
+};
 
 // ===================== Trade Pairs =====================
 

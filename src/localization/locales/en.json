@@ -758,5 +758,14 @@
     "triggerWhen": "Trigger When",
     "save": "Save",
     "clear": "Clear"
+  },
+  "lastTransaction": {
+    "title": "History",
+    "filter": {
+      "swap": "Swap",
+      "limit": "Limit",
+      "recurring": "Recurring",
+      "transfers": "Transfers"
+    }
   }
 }
