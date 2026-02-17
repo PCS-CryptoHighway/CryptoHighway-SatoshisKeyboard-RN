@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  SectionList,
+  FlatList,
   ActivityIndicator,
 } from 'react-native';
 import {
@@ -22,66 +22,43 @@ import Swap from './components/Swap';
 import { useUserTrades } from '../../hook/marketplace/marketplace.hook';
 import { IMarketTrade } from '../../services/marketplace/marketplace.types';
 import dayjs from 'dayjs';
-import 'dayjs/locale/tr'; // Import locale if needed
+import 'dayjs/locale/tr';
+import 'dayjs/locale/en'; // Ensure English locale is available
 
 const LastTransactionScreen = () => {
   const { top } = useSafeAreaInsets();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { goBack } = useAppNavigation();
   const [filter, setFilter] = React.useState<LastTransactionFilterType>('swap');
 
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-    refetch,
-    isRefetching,
-  } = useUserTrades();
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useUserTrades();
 
-  // Group trades by date
-  const sections = useMemo(() => {
-    if (!data?.pages) return [];
+  const allTrades = data?.pages.flatMap(page => page.data) || [];
 
-    const allTrades = data.pages.flatMap(page => page.data);
-    const grouped: { [key: string]: IMarketTrade[] } = {};
-
-    allTrades.forEach(trade => {
-      // Create date key (e.g., "16 February")
-      const date = dayjs(trade.executedAt).locale('tr').format('D MMMM');
-      if (!grouped[date]) {
-        grouped[date] = [];
-      }
-      grouped[date].push(trade);
-    });
-
-    // Create sections array
-    // Since backend returns trades sorted by Date DESC, the `allTrades` is already sorted.
-    // Iterating through it will naturally create groups in order of appearance (Newest -> Oldest).
-    // However, Object.keys() order is not guaranteed.
-    // So we should map the keys respecting the original insertion order or sort explicitly.
-
-    // Better approach: Reduce into array of sections to preserve order
-    const sectionsArray: { title: string; data: IMarketTrade[] }[] = [];
-
-    allTrades.forEach(trade => {
-      const dateTitle = dayjs(trade.executedAt).locale('tr').format('D MMMM');
-      const existingSection = sectionsArray.find(s => s.title === dateTitle);
-
-      if (existingSection) {
-        existingSection.data.push(trade);
-      } else {
-        sectionsArray.push({ title: dateTitle, data: [trade] });
-      }
-    });
-
-    return sectionsArray;
-  }, [data]);
-
-  const renderItem = ({ item }: { item: IMarketTrade }) => {
+  const renderItem = ({
+    item,
+    index,
+  }: {
+    item: IMarketTrade;
+    index: number;
+  }) => {
     if (filter !== 'swap') return null;
 
+    // Date Header Logic
+    const currentDate = dayjs(item.executedAt)
+      .locale(i18n.language)
+      .format('D MMMM YYYY');
+    const prevDate =
+      index > 0
+        ? dayjs(allTrades[index - 1].executedAt)
+            .locale(i18n.language)
+            .format('D MMMM YYYY')
+        : null;
+
+    const showDateHeader = index === 0 || currentDate !== prevDate;
+
+    // Swap Logic
     const isBuyer = item.role === 'buyer';
 
     // Data from backend is now fully populated
@@ -120,18 +97,25 @@ const LastTransactionScreen = () => {
     }
 
     return (
-      <View style={styles.itemContainer}>
-        <Swap
-          from={fromName}
-          to={toName}
-          fromImage={fromImage}
-          toImage={toImage}
-          amountText={receivedText}
-          valueText={spentText}
-          time={dayjs(item.executedAt).format('HH:mm')}
-          tradePair={`${baseName}/${quoteName}`}
-          lastPrice={`${Number(item.price).toLocaleString()} ${quoteName}`}
-        />
+      <View>
+        {showDateHeader && (
+          <Text style={styles.sectionHeader}>{currentDate}</Text>
+        )}
+        <View style={styles.itemContainer}>
+          <Swap
+            from={fromName}
+            to={toName}
+            fromImage={fromImage}
+            toImage={toImage}
+            amountText={receivedText}
+            valueText={spentText}
+            time={dayjs(item.executedAt)
+              .locale(i18n.language)
+              .format('D MMMM YYYY, HH:mm:ss')}
+            tradePair={`${baseName}/${quoteName}`}
+            lastPrice={`${Number(item.price).toLocaleString()} ${quoteName}`}
+          />
+        </View>
       </View>
     );
   };
@@ -147,13 +131,10 @@ const LastTransactionScreen = () => {
           <ActivityIndicator color={COLORS.cyan} />
         </View>
       ) : (
-        <SectionList
-          sections={sections}
+        <FlatList
+          data={allTrades}
           keyExtractor={item => item.id}
           renderItem={renderItem}
-          renderSectionHeader={({ section: { title } }) => (
-            <Text style={styles.sectionHeader}>{title}</Text>
-          )}
           contentContainerStyle={styles.listContent}
           onEndReached={() => {
             if (hasNextPage) fetchNextPage();
@@ -167,13 +148,11 @@ const LastTransactionScreen = () => {
               />
             ) : null
           }
-          stickySectionHeadersEnabled={false}
         />
       )}
     </View>
   );
 };
-
 export default LastTransactionScreen;
 
 const styles = StyleSheet.create({
@@ -189,11 +168,12 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(16),
   },
   sectionHeader: {
-    color: COLORS.white40,
+    color: COLORS.white,
     fontSize: moderateScale(13),
-    fontFamily: 'Inter-Medium',
+    fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(12),
     marginTop: verticalScale(8),
+    marginLeft: horizontalScale(4),
   },
   listContent: {
     paddingBottom: verticalScale(20),

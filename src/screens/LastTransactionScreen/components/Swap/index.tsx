@@ -48,12 +48,22 @@ const Swap = ({
         <View style={styles.imageWrapper}>
           <Image
             source={{ uri: fromImage }}
-            style={[styles.assetImage, { left: 0, top: 0, zIndex: 0 }]}
+            style={[styles.assetImage, { left: -4, top: -4, zIndex: 0 }]}
           />
-          <Image
-            source={{ uri: toImage }}
-            style={[styles.assetImage, { right: 0, bottom: 0, zIndex: 1 }]}
-          />
+          <View
+            style={{
+              backgroundColor: COLORS.surface2Active,
+              right: 0,
+              bottom: 0,
+              zIndex: 1,
+              position: 'absolute',
+              borderRadius: 100,
+            }}
+          >
+            <View style={styles.toImageWrapper}>
+              <Image source={{ uri: toImage }} style={styles.assetImage} />
+            </View>
+          </View>
         </View>
         <View style={styles.swapContainer}>
           <View style={styles.assetNameContainer}>
@@ -118,15 +128,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: horizontalScale(8),
   },
   imageWrapper: {
     height: horizontalScale(40),
     width: horizontalScale(40),
   },
   assetImage: {
-    height: horizontalScale(32),
-    width: horizontalScale(32),
+    height: horizontalScale(28),
+    width: horizontalScale(28),
     position: 'absolute',
+    borderRadius: horizontalScale(16),
+  },
+  toImageWrapper: {
+    height: horizontalScale(36),
+    width: horizontalScale(36),
+    borderRadius: 100,
+    backgroundColor: COLORS.white5,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   swapContainer: {
     flex: 1,
