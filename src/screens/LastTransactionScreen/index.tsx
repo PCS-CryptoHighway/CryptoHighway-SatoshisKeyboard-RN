@@ -28,7 +28,7 @@ import 'dayjs/locale/en'; // Ensure English locale is available
 const LastTransactionScreen = () => {
   const { top } = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
-  const { goBack } = useAppNavigation();
+  const { goBack, navigateTo } = useAppNavigation();
   const [filter, setFilter] = React.useState<LastTransactionFilterType>('swap');
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
@@ -114,6 +114,7 @@ const LastTransactionScreen = () => {
               .format('D MMMM YYYY, HH:mm:ss')}
             tradePair={`${baseName}/${quoteName}`}
             lastPrice={`${Number(item.price).toLocaleString()} ${quoteName}`}
+            onPress={() => navigateTo('SwapDetailScreen', { trade: item })}
           />
         </View>
       </View>
@@ -135,6 +136,7 @@ const LastTransactionScreen = () => {
           data={allTrades}
           keyExtractor={item => item.id}
           renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.listContent}
           onEndReached={() => {
             if (hasNextPage) fetchNextPage();

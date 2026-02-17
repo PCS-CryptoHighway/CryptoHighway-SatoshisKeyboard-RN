@@ -15,11 +15,12 @@
     "error": "Error"
   },
   "onboarding": {
-    "title": "Welcome to",
-    "highlightedTitle": "CryptoHighway",
-    "subtitle": "Ready to explore the world of",
-    "subtitle2": "investing through simulation?",
-    "button": "Get Started"
+    "title": "Welcome to CryptoHighway",
+    "description1": "Trade crypto with zero risk using virtual funds. Master the market with real-time simulation data.",
+    "description2": "Compete on global leaderboards and challenge players worldwide. Prove your trading skills.",
+    "description3": "Explore mini-games, collect rare items, and grow your virtual portfolio in one place.",
+    "register": "Register",
+    "login": "Login"
   },
   "welcome": {
     "title": "CryptoHighway",
@@ -767,5 +768,14 @@
       "recurring": "Recurring",
       "transfers": "Transfers"
     }
+  },
+  "swapDetail": {
+    "title": "Transaction Detail",
+    "paid": "Paid",
+    "received": "Received",
+    "rate": "Rate",
+    "status": "Status",
+    "date created": "Date Created",
+    "dismiss": "Dismiss"
   }
 }

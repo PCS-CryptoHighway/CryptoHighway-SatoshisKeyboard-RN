@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -19,6 +19,7 @@ type SwapProps = {
   time: string;
   tradePair: string;
   lastPrice: string;
+  onPress?: () => void;
 };
 
 const Swap = ({
@@ -31,10 +32,11 @@ const Swap = ({
   time,
   tradePair,
   lastPrice,
+  onPress,
 }: SwapProps) => {
   const { t } = useTranslation();
   return (
-    <View style={styles.container}>
+    <Pressable style={styles.container} onPress={onPress}>
       <View style={styles.header}>
         <View style={styles.swap}>
           <Icon name="flash" size={12} color={COLORS.white} />
@@ -82,7 +84,7 @@ const Swap = ({
           <Text style={styles.mutedText}>{valueText}</Text>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 

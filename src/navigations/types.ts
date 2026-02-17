@@ -1,4 +1,5 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { IMarketTrade } from '../services/marketplace/marketplace.types';
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthParamList> | undefined;
   Main: NavigatorScreenParams<MainStackParamList>;
@@ -25,6 +26,7 @@ export type MainStackParamList = {
   MineRift: undefined;
   LimitOrderScreen: undefined;
   LastTransactionScreen: undefined;
+  SwapDetailScreen: { trade: IMarketTrade };
 };
 
 export type TerminalTabParamList = {

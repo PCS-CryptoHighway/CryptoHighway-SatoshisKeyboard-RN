@@ -1,74 +1,163 @@
-import { Text, View } from 'react-native';
-import AppContainer from '../../components/AppContainer';
-import Logo from '../../components/Logo';
-import { horizontalScale } from '../../utils/metrics';
-import styles from './styles';
+import React, { useCallback, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  Image,
+  FlatList,
+  Dimensions,
+  StatusBar,
+  ViewToken,
+  ListRenderItemInfo,
+  ImageSourcePropType,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
-import GradientButton from '../../components/GradientButton';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import GradientText from '../../components/GradientText';
+import Button from '../../components/Button';
 import { AuthParamList } from '../../navigations/types';
-import React, { useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { COLORS } from '../../theme/colors';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { moderateScale, verticalScale, horizontalScale } from '../../utils/metrics';
+import styles from './styles';
 
-type NavigationProps = NativeStackScreenProps<AuthParamList, 'Onboarding'>;
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-const OnboardingScreen: React.FC<NavigationProps> = ({ navigation }) => {
-  const { t, i18n } = useTranslation(undefined, { keyPrefix: 'onboarding' });
+interface PageData {
+  image: ImageSourcePropType;
+  descriptionKey: string;
+}
+
+const PAGES: PageData[] = [
+  {
+    image: require('../../assets/images/onboarding-1.png'),
+    descriptionKey: 'description1',
+  },
+  {
+    image: require('../../assets/images/onboarding-2.png'),
+    descriptionKey: 'description2',
+  },
+  {
+    image: require('../../assets/images/onboarding-3.png'),
+    descriptionKey: 'description3',
+  },
+];
+
+type Props = NativeStackScreenProps<AuthParamList, 'Onboarding'>;
+
+const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useTranslation(undefined, { keyPrefix: 'onboarding' });
   const { theme } = useTheme();
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  // İlk açılışta daha önce görüldüyse doğrudan Welcome'a yönlendir
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const seen = await AsyncStorage.getItem('onboarding.seen');
-        if (mounted && seen === '1') {
-          navigation.replace('Welcome', { transition: 'slide_from_right' });
-        }
-      } catch {
-        // sessiz geç
+  const viewabilityConfig = useRef({
+    viewAreaCoveragePercentThreshold: 50,
+  }).current;
+
+  const onViewableItemsChanged = useRef(
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+      if (viewableItems.length > 0 && viewableItems[0].index != null) {
+        setActiveIndex(viewableItems[0].index);
       }
-    })();
-    return () => {
-      mounted = false;
-    };
+    },
+  ).current;
+
+  const handleRegister = useCallback(() => {
+    navigation.replace('SignUp', { transition: 'slide_from_right' });
   }, [navigation]);
 
-  const handleContinue = useCallback(async () => {
-    try {
-      await AsyncStorage.setItem('onboarding.seen', '1');
-      // mevcut locale'i sakla (i18n initialize ile aynı anahtarı kullan)
-      await AsyncStorage.setItem('app.lang', i18n.language);
-    } catch {
-      // storage hatası olsa da akışı engelleme
-    }
-    navigation.replace('Welcome', { transition: 'slide_from_right' });
-  }, [i18n.language, navigation]);
+  const handleLogin = useCallback(() => {
+    navigation.replace('SignIn', { transition: 'slide_from_right' });
+  }, [navigation]);
+
+  const renderPage = useCallback(
+    ({ item }: ListRenderItemInfo<PageData>) => (
+      <View style={styles.page}>
+        <Image source={item.image} style={styles.image} resizeMode="cover" />
+        <View style={styles.textContent}>
+          <GradientText
+            fontSize={moderateScale(34)}
+            fontFamily="Inter-Bold"
+            color={['#00F5A0', '#00D9F5']}
+            style={styles.title}>
+            {t('title')}
+          </GradientText>
+          <Text style={styles.description}>{t(item.descriptionKey)}</Text>
+        </View>
+      </View>
+    ),
+    [t],
+  );
+
+  const keyExtractor = useCallback(
+    (_: PageData, index: number) => String(index),
+    [],
+  );
+
+  const getItemLayout = useCallback(
+    (_: ArrayLike<PageData> | null | undefined, index: number) => ({
+      length: SCREEN_WIDTH,
+      offset: SCREEN_WIDTH * index,
+      index,
+    }),
+    [],
+  );
 
   return (
-    <AppContainer>
-      <View style={styles.container}>
-        <Logo size={horizontalScale(250)} style={styles.logo} />
-        <View style={styles.titleContainer}>
-          <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-            {t('title')}
-          </Text>
-          <Text style={[styles.title, { color: theme.colors.primary }]}>
-            {t('highlightedTitle')}
-          </Text>
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      />
+
+      <FlatList
+        data={PAGES}
+        renderItem={renderPage}
+        keyExtractor={keyExtractor}
+        getItemLayout={getItemLayout}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={viewabilityConfig}
+        bounces={false}
+        style={styles.pageList}
+      />
+
+      <View style={styles.bottomSection}>
+        <View style={styles.dotsContainer}>
+          {PAGES.map((_, i) => (
+            <View
+              key={i}
+              style={[styles.dot, activeIndex === i && styles.dotActive]}
+            />
+          ))}
         </View>
-        <View style={styles.subtitleContainer}>
-          <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
-            {t('subtitle')}
-          </Text>
-          <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
-            {t('subtitle2')}
-          </Text>
-        </View>
-        <GradientButton label={t('button')} onPress={handleContinue} />
+
+        <Button
+          label={t('register')}
+          onPress={handleRegister}
+          color={['#00FFE6', COLORS.dark2]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
+
+        <View style={styles.buttonGap} />
+
+        <Button
+          label={t('login')}
+          onPress={handleLogin}
+          color={['transparent', COLORS.white]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
       </View>
-    </AppContainer>
+    </View>
   );
 };
 

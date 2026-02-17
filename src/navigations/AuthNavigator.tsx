@@ -9,36 +9,13 @@ import VerifyOtpScreen from '../screens/VerifyOtpScreen';
 import ResetPasswordScreen from '../screens/ResetPasswordScreen';
 import CreatePasswordScreen from '../screens/CreatePasswordScreen';
 import StoryboardScreen from '../screens/StoryboardScreen';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
-
 const AuthStack = createNativeStackNavigator<AuthParamList>();
 
 export default function AuthNavigator() {
-  const [initialRoute, setInitialRoute] = useState<keyof AuthParamList | null>(
-    null,
-  );
-
-  useEffect(() => {
-    const checkOnboarding = async () => {
-      try {
-        const seen = await AsyncStorage.getItem('onboarding.seen');
-        setInitialRoute(seen === '1' ? 'Welcome' : 'Onboarding');
-      } catch (error) {
-        setInitialRoute('Onboarding');
-      }
-    };
-    checkOnboarding();
-  }, []);
-
-  if (initialRoute === null) {
-    return null;
-  }
-
   return (
     <AuthStack.Navigator
       screenOptions={{ headerShown: false }}
-      initialRouteName={initialRoute}
+      initialRouteName="Onboarding"
     >
       <AuthStack.Screen name="Onboarding" component={OnboardingScreen} />
       <AuthStack.Screen

@@ -8,6 +8,7 @@ import { createUILogger } from '../utils/logger';
 import LockScreen from '../screens/LockScreen';
 import LimitOrderScreen from '../screens/LimitOrderScreen';
 import LastTransactionScreen from '../screens/LastTransactionScreen';
+import SwapDetailScreen from '../screens/SwapDetailScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -59,6 +60,11 @@ export default function MainNavigator() {
       <MainStack.Screen
         name="LastTransactionScreen"
         component={LastTransactionScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
+      <MainStack.Screen
+        name="SwapDetailScreen"
+        component={SwapDetailScreen}
         options={{ animation: 'slide_from_right' }}
       />
     </MainStack.Navigator>

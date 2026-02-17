@@ -14,11 +14,12 @@
     "error": "Hata"
   },
   "onboarding": {
-    "title": "Para Kazandıran Sistem",
-    "highlightedTitle": "CryptoHighway",
-    "subtitle": "Deneyerek öğren, risk yok,",
-    "subtitle2": "%100 ücretsiz",
-    "button": "Başla"
+    "title": "CryptoHighway'e Hoş Geldin",
+    "description1": "Sanal bakiye ile sıfır riskle kripto trade yap. Gerçek zamanlı simülasyon verileriyle piyasayı öğren.",
+    "description2": "Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. Trade yeteneklerini kanıtla.",
+    "description3": "Mini oyunları keşfet, nadir öğeler topla ve sanal portföyünü tek bir yerde büyüt.",
+    "register": "Kayıt Ol",
+    "login": "Giriş Yap"
   },
   "welcome": {
     "title": "CryptoHighway",
