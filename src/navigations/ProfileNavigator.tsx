@@ -45,9 +45,9 @@ const ProfileNavigator = () => {
         animation: 'fade_from_bottom',
         animationDuration: 200,
       }}
-      initialRouteName="Profile"
+      initialRouteName="ProfileScreen"
     >
-      <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
       <Stack.Screen
         name="AccountInfo"
         component={AccountInfoScreen}

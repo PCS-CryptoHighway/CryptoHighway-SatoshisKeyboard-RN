@@ -5,17 +5,25 @@ import {
   StyleProp,
   TouchableOpacity,
   Pressable,
+  Text,
 } from 'react-native';
-import Left from '../assets/icons/left.svg';
-import { verticalScale } from '../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../utils/metrics';
+import { COLORS } from '../theme/colors';
+import { Icon } from './Icon';
 
 const BackHeader: React.FC<{
   style?: StyleProp<ViewStyle>;
   onPress: () => void;
-}> = ({ style, onPress }) => {
+  title?: string;
+}> = ({ style, onPress, title }) => {
   return (
     <Pressable style={[styles.container, style]} onPress={onPress}>
-      <Left width={verticalScale(24)} height={verticalScale(24)} />
+      <Icon name="arrow-left" color={COLORS.white} size={20} />
+      {title && <Text style={styles.title}>{title}</Text>}
     </Pressable>
   );
 };
@@ -24,8 +32,16 @@ export default BackHeader;
 
 const styles = StyleSheet.create({
   container: {
+    flexDirection: 'row',
+    alignItems: 'center',
     height: verticalScale(60),
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
+    gap: horizontalScale(16),
     width: '100%',
+  },
+  title: {
+    fontSize: moderateScale(18),
+    fontFamily: 'Inter-Bold',
+    color: COLORS.white,
   },
 });

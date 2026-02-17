@@ -45,6 +45,8 @@ export type CustomProps = {
   render: (id: string) => React.ReactNode;
 };
 
+import { ViewStyle } from 'react-native';
+
 /* ===== Common ===== */
 export type CommonSheet = {
   id: string;
@@ -58,6 +60,7 @@ export type CommonSheet = {
   maxDynamicContentSize?: number;
   wrapWithBase?: boolean;
   onClose?: () => void;
+  backgroundStyle?: ViewStyle;
 };
 
 /* ===== Discriminated Sheets ===== */

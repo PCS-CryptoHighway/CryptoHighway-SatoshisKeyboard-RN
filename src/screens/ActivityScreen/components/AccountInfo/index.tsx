@@ -1,0 +1,127 @@
+import { Text, View, StyleSheet, Image, Pressable, Alert } from 'react-native';
+import { useProfile, useWallet } from '../../../../hook/profile/profile.hook';
+import Spacer from '../../../../components/Spacer';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../utils/metrics';
+import { COLORS } from '../../../../theme/colors';
+import { formatNumberShort } from '../../../../utils/price';
+import { useShowcaseQuery } from '../../hooks/useShowcase';
+import { useTranslation } from 'react-i18next';
+import { ShowcaseItem } from '../../services/showcase.service';
+
+const AccountInfo = () => {
+  const { data: profile } = useProfile();
+  const { data: wallet } = useWallet();
+  const { data: showcase } = useShowcaseQuery();
+  const { t } = useTranslation();
+
+  const balance = wallet?.usdBalance || 0;
+  const items = showcase || [];
+  const slots = [0, 1, 2];
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.name}>{profile?.name}</Text>
+      <Spacer height={verticalScale(8)} />
+      <Text style={styles.balance}>{'$' + formatNumberShort(balance)}</Text>
+      <Spacer height={verticalScale(24)} />
+      <View style={styles.itemSection}>
+        {slots.map(index => {
+          const item = items[index];
+          return (
+            <ShowcaseSlot
+              key={index}
+              item={item}
+              emptyText={t('activity.showcaseSlot')}
+            />
+          );
+        })}
+      </View>
+    </View>
+  );
+};
+
+export default AccountInfo;
+
+type ShowcaseSlotProps = {
+  item?: ShowcaseItem;
+  emptyText: string;
+};
+
+const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
+  const handlePress = () => {
+    // Placeholder for future implementation
+    Alert.alert('Info', 'Showcase management coming soon');
+  };
+
+  return (
+    <Pressable onPress={handlePress} style={styles.itemContainer}>
+      {item ? (
+        <>
+          <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
+          {/* Optional: Show level if needed, e.g. item.level */}
+          <Text style={styles.itemName} numberOfLines={1}>
+            {item.name} {item.level > 0 ? `+${item.level}` : ''}
+          </Text>
+        </>
+      ) : (
+        <Text style={styles.emptyText}>{emptyText}</Text>
+      )}
+    </Pressable>
+  );
+};
+
+export const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  itemContainer: {
+    height: verticalScale(64),
+    width: horizontalScale(72),
+    borderRadius: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.05)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: moderateScale(4),
+  },
+  name: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(14),
+    color: COLORS.white + 'CC',
+  },
+  balance: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(40),
+    color: COLORS.white,
+  },
+  itemSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: horizontalScale(8),
+  },
+  itemName: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(10),
+    color: COLORS.white + 'CC',
+    marginTop: verticalScale(4),
+    textAlign: 'center',
+  },
+  itemImage: {
+    width: moderateScale(32),
+    height: moderateScale(32),
+    resizeMode: 'contain',
+  },
+  emptyText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white + '80',
+    textAlign: 'center',
+  },
+});

@@ -11,13 +11,11 @@ export interface IUserLfaStats {
   periodType: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
   best: {
     score: string;
-    mr: string;
-    rank: string;
+    rank: string | null;
   } | null;
   last: {
     score: string;
-    mr: string;
-    rank: string;
+    rank: string | null;
     isBest: boolean;
   } | null;
 }

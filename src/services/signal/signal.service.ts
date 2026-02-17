@@ -46,7 +46,11 @@ export const applySignal = async () => {
 
 export const getSignalPositions = async () => {
   try {
-    const { data, error } = await apiClient.get<IPosition[]>('/positions', {
+    const {
+      data,
+      error,
+      count: countResponse,
+    } = await apiClient.get<IPosition[]>('/positions', {
       params: { query: ['status==OPEN', 'source==SIGNAL'] },
     });
     if (error) {
@@ -54,8 +58,9 @@ export const getSignalPositions = async () => {
     }
     logger.info('getSignalPositions success', {
       count: data.length,
+      totalCount: countResponse ?? null,
     });
-    return data;
+    return { data, count: countResponse };
   } catch (error) {
     logger.error('getSignalPositions error', error);
     throw toAppError(error);

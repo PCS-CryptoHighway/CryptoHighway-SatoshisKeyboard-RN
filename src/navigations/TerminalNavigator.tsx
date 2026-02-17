@@ -1,140 +1,200 @@
-import { TerminalTabParamList } from './types';
+import { TerminalTabParamList, MainStackParamList } from './types';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import TerminalScreen from '../screens/TerminalScreen';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
-import { verticalScale } from '../utils/metrics';
+import { verticalScale, moderateScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import TabBarIcon from './components/TabBarIcon';
-import TabBarLabel from './components/TabBarLabel';
 import TabBarHeader from './components/TabBarHeader';
-import CenterTabButton from './components/CenterTabButton';
-import MarketScreen from '../screens/MarketScreen';
-import { Platform, View } from 'react-native';
-import SignalScreen from '../screens/SignalScreen';
-import LeaderboardScreen from '../screens/LeaderboardScreen';
+import { View, Text, StyleSheet } from 'react-native';
+import ActivityScreen from '../screens/ActivityScreen';
 import ProfileNavigator from './ProfileNavigator';
-import LFA from '../components/LFA/LFA';
-import { useLFAStore } from '../store/LFA/LFAStore';
-import { useState } from 'react';
 import { triggerFullRefresh } from '../store/refreshStore';
+import {
+  useModuleStore,
+  useSelectedModuleConfig,
+  ModuleId,
+} from '../store/moduleStore';
+import { Icon } from '../components/Icon';
+
+// Screens
+import TerminalScreenV2 from '../screens/TerminalScreenV2';
+import TerminalScreen from '../screens/TerminalScreen';
+import MarketScreen from '../screens/MarketScreen';
+import SignalScreen from '../screens/SignalScreen';
+import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
+import ProScreen from '../screens/ProScreen';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import React, { useEffect, useMemo } from 'react';
+import { COLORS } from '../theme/colors';
+import LeaderboardScreen from '../screens/LeaderboardScreen';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
-const getActiveRouteName = (state: any): string => {
-  const route = state.routes[state.index];
-  if (route.state) {
-    return getActiveRouteName(route.state);
+// Helper to get main screen component based on module
+const getMainScreenComponent = (moduleId: ModuleId) => {
+  switch (moduleId) {
+    case 'Terminal':
+      return TerminalScreenV2;
+    case 'Market':
+      return MarketScreen;
+    case 'Signal':
+      return SignalScreen;
+    default:
+      return TerminalScreenV2;
   }
-  return route.name;
+};
+
+const getProScreenComponent = (moduleId: ModuleId) => {
+  switch (moduleId) {
+    case 'Terminal':
+      return ProScreen;
+    default:
+      return ProPlaceholderScreen;
+  }
+};
+
+type TabLabelProps = {
+  children: string;
+  focused: boolean;
+};
+
+const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
+  const { theme } = useTheme();
+  return (
+    <Text
+      style={[
+        styles.tabLabel,
+        {
+          color: focused ? theme.colors.primaryActive : theme.colors.primary,
+        },
+      ]}
+    >
+      {children}
+    </Text>
+  );
 };
 
 const TerminalNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const visibility = useLFAStore(state => state.visibility);
+  const selectedModule = useModuleStore(state => state.selectedModule);
+  const moduleConfig = useSelectedModuleConfig();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<MainStackParamList>>();
 
-  const [currentRoute, setCurrentRoute] = useState('Terminal');
+  const tabBarHeight =
+    verticalScale(65) +
+    (insets.bottom === 0 ? verticalScale(10) : insets.bottom);
 
-  const shouldShowLFA = () => {
-    if (currentRoute === 'LFA') return true;
-    if (visibility === 'hidden') return false;
-    if (visibility === 'signalOnly') return currentRoute === 'Signal';
-    return true;
-  };
+  useEffect(() => {
+    if (moduleConfig.state === 'locked') {
+      navigation.navigate('LockScreen', {
+        title: moduleConfig.label,
+        subtitle: moduleConfig.lockMessage,
+      });
+    }
+  }, [moduleConfig, navigation]);
 
-  console.debug('TerminalNavigator Render');
+  // Memoize screen components to prevent re-renders
+  const MainScreen = useMemo(
+    () => getMainScreenComponent(selectedModule),
+    [selectedModule],
+  );
+  const ProScreen = useMemo(
+    () => getProScreenComponent(selectedModule),
+    [selectedModule],
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <Tab.Navigator
-        initialRouteName="Terminal"
-        backBehavior="history"
-        screenListeners={{
-          state: e => {
-            const name = getActiveRouteName(e.data.state);
-            setCurrentRoute(name);
-          },
-        }}
+        initialRouteName="ModuleMain"
+        backBehavior="initialRoute"
         screenOptions={{
           tabBarStyle: {
-            backgroundColor: theme.colors.surface,
-            height:
-              verticalScale(70) +
-              (insets.bottom === 0 ? verticalScale(15) : insets.bottom),
-            borderTopWidth: 0,
-            paddingBottom: Platform.select({
-              android: insets.bottom === 0 ? verticalScale(15) : insets.bottom,
-              ios: insets.bottom,
-            }),
+            backgroundColor: theme.colors.background2,
+            height: tabBarHeight,
+            borderTopWidth: 1,
+            paddingTop: verticalScale(8),
+            borderColor: COLORS.white5,
+          },
+          tabBarItemStyle: {
+            justifyContent: 'center',
+            alignItems: 'center',
           },
           headerShown: true,
           header: props => <TabBarHeader {...props} />,
-          tabBarLabel: props => <TabBarLabel {...props} />,
-          tabBarActiveTintColor: theme.colors.primary,
-          tabBarInactiveTintColor: theme.colors.onBackground,
-          tabBarItemStyle: {
-            alignItems: 'center',
-            flexDirection: 'row',
-          },
         }}
       >
+        {/* Left Tab - Activity */}
         <Tab.Screen
-          name="Signal"
-          component={SignalScreen}
+          name="Activity"
+          component={ActivityScreen}
           options={{
-            tabBarIcon: p => <TabBarIcon icon="signal" {...p} />,
-          }}
-          listeners={({ navigation }) => ({
-            tabPress: e => {
-              if (navigation.isFocused()) {
-                e.preventDefault();
-                triggerFullRefresh('Signal');
-              }
-            },
-          })}
-        />
-        <Tab.Screen
-          name="Terminal"
-          component={TerminalScreen}
-          options={{
-            tabBarIcon: p => <TabBarIcon icon="terminal" {...p} />,
-            tabBarLabel: () => null,
-            tabBarButton: btnProps => (
-              <CenterTabButton {...btnProps} routeName="Terminal" />
+            headerShown: false,
+            tabBarLabel: ({ focused }) => (
+              <TabLabel focused={focused}>Activity</TabLabel>
+            ),
+            tabBarIcon: ({ focused }) => (
+              <Icon
+                name={focused ? 'activity-active' : 'activity-inactive'}
+                size={24}
+              />
             ),
           }}
-          listeners={({ navigation }) => ({
+          listeners={({ navigation: nav }) => ({
             tabPress: e => {
-              if (navigation.isFocused()) {
+              if (nav.isFocused()) {
                 e.preventDefault();
-                triggerFullRefresh('Terminal');
+                triggerFullRefresh('Activity');
               }
             },
           })}
         />
+
+        {/* Center Tab - Module Main */}
         <Tab.Screen
-          name="Market"
-          component={MarketScreen}
+          name="ModuleMain"
+          component={MainScreen}
           options={{
-            tabBarIcon: p => <TabBarIcon icon="market" {...p} />,
-            tabBarLabel: p => <TabBarLabel {...p}>Market</TabBarLabel>, 
+            headerTitle: moduleConfig.label,
+            headerShown: selectedModule && moduleConfig.label !== 'Terminal',
+            tabBarLabel: ({ focused }) => (
+              <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
+            ),
+            tabBarIcon: ({ focused }) => (
+              <Icon
+                name={focused ? 'swap-active' : 'swap-inactive'}
+                size={24}
+              />
+            ),
           }}
-          listeners={({ navigation }) => ({
+          listeners={({ navigation: nav }) => ({
             tabPress: e => {
-              if (navigation.isFocused()) {
+              if (nav.isFocused()) {
                 e.preventDefault();
-                triggerFullRefresh('Market');
+                triggerFullRefresh(selectedModule);
               }
             },
           })}
         />
+
+        {/* Right Tab - Pro Mode */}
         <Tab.Screen
-          name="Leaderboard"
-          component={LeaderboardScreen}
+          name="ModulePro"
+          component={ProScreen}
           options={{
-            tabBarButton: () => null,
-            tabBarItemStyle: { display: 'none' },
+            headerTitle: 'Pro',
+            tabBarLabel: ({ focused }) => (
+              <TabLabel focused={focused}>Pro</TabLabel>
+            ),
+            tabBarIcon: ({ focused }) => (
+              <Icon name={focused ? 'pro-active' : 'pro-inactive'} size={24} />
+            ),
           }}
         />
+
+        {/* Hidden tabs */}
         <Tab.Screen
           name="Profile"
           component={ProfileNavigator}
@@ -144,12 +204,40 @@ const TerminalNavigator = () => {
             headerShown: false,
           }}
         />
+        <Tab.Screen
+          name="OldTerminal"
+          component={TerminalScreen}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+            headerShown: true,
+            headerTitle: 'Camel',
+          }}
+        />
+        <Tab.Screen
+          name="Leaderboard"
+          component={LeaderboardScreen}
+          options={{
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+            headerShown: true,
+            headerTitle: 'Leaderboard',
+          }}
+        />
       </Tab.Navigator>
 
-      {/* Global LFA Overlay */}
-      {shouldShowLFA() && <LFA />}
+      {/* Global LFA Overlay - Temporarily disabled */}
+      {/* {shouldShowLFA && <LFA />} */}
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  tabLabel: {
+    fontSize: moderateScale(10),
+    fontFamily: 'DMSans-SemiBold',
+    marginTop: verticalScale(4),
+  },
+});
 
 export default TerminalNavigator;

@@ -16,6 +16,7 @@ import DynamicIslandNotification from '../components/DynamicIslandNotification';
 import { useAppInfo } from '../hook/app.hook';
 import { useAppStore } from '../store/appStore';
 import DeviceInfo from 'react-native-device-info';
+import Sidebar from '../components/Sidebar';
 
 export default function AppNavigator() {
   const { token } = useSocketToken();
@@ -110,6 +111,7 @@ export default function AppNavigator() {
           }}
         >
           <RootNavigator />
+          <Sidebar />
         </NavigationContainer>
         <SheetHost />
       </WebSocketProvider>

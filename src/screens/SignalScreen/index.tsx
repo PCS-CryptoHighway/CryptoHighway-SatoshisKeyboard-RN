@@ -24,7 +24,6 @@ import { NavigationProp } from '@react-navigation/native';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
-import { useLFAStore } from '../../store/LFA/LFAStore';
 import { TradeCard } from '../../components/TradeCard';
 import { useScreenRefresh } from '../../store/refreshStore';
 
@@ -32,7 +31,6 @@ const SignalScreen = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
-  const visibility = useLFAStore(state => state.visibility);
   const flatListRef = useRef<FlatList<IPosition>>(null);
   
   useScreenRefresh('Signal', flatListRef);

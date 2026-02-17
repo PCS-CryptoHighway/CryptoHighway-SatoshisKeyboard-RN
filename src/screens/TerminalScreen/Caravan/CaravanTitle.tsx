@@ -6,7 +6,11 @@ import GradientText from '../../../components/GradientText';
 
 const CaravanTitle = () => {
   const { t } = useTranslation();
-  return <GradientText style={styles.title}>{t('caravan.title')}</GradientText>;
+  return (
+    <GradientText style={styles.title} color="primary">
+      {t('caravan.title')}
+    </GradientText>
+  );
 };
 
 export default React.memo(CaravanTitle);

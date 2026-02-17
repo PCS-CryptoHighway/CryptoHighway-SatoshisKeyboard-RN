@@ -25,7 +25,7 @@ const LeaderboardScreen = () => {
     if (selectedTitle === 'wallet') {
       return ['ALL_TIME'];
     }
-    return ['DAILY', 'WEEKLY', 'MOUNTHLY', 'ALL_TIME'];
+    return ['DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME'];
   }, [selectedTitle]);
 
   const handleGameChange = (nextTitle: LeaderboardTitle) => {

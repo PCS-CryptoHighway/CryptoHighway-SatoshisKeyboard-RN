@@ -10,7 +10,8 @@
       "title": "Bağlantı Koptu",
       "description": "Ağ bağlantısı bekleniyor...",
       "reconnecting": "Yeniden Bağlanılıyor..."
-    }
+    },
+    "error": "Hata"
   },
   "onboarding": {
     "title": "Para Kazandıran Sistem",
@@ -681,5 +682,53 @@
         "content": "Gizlilik ile ilgili sorularınız için:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
+  },
+  "sidebar": {
+    "profile": "Profil",
+    "sections": {
+      "account": {
+        "title": "Hesap",
+        "wallet": "Cüzdan",
+        "signals": "Sinyaller",
+        "activity": "Aktivite"
+      },
+      "train": {
+        "title": "Eğitim",
+        "crypto": "CryptoMarket",
+        "lfa": "LFA"
+      },
+      "games": {
+        "title": "Oyunlar",
+        "terminal": "Terminal",
+        "rift": "Rift (Yakında)",
+        "fall": "Fall (Yakında)"
+      },
+      "inventory": {
+        "title": "Envanter",
+        "items": "Öğeler",
+        "nfts": "NFTs (Yakında)"
+      }
+    }
+  },
+  "earlyBird": {
+    "title": "Early Bird Bonus!",
+    "description": "İlk 10.000 kullanıcıya özel! {{remaining}} kişilik yer kaldı."
+  },
+  "activity": {
+    "title": "Kripto Dünyasına Hoşgeldin",
+    "subtitle": "Başlamak için HİÇBİR ŞEYE ihtiyacın yok!",
+    "openLfa": "LFA'yı Aç",
+    "instantCombo": "Anlık Kombo",
+    "instantComboDescription": "Hızlı LFA aksiyonu! Katılmak ve odaklanmanı test etmek için tıkla.",
+    "signalCard": {
+      "title": "Sinyalleri Uygula",
+      "description": "İşlemlerini otomatize et. Uzman sinyallerini takip et ve anında pozisyon aç.",
+      "openSignal": "Aktif Sinyaller:"
+    },
+    "cryptoMarketCard": {
+      "title": "Kripto Market",
+      "description": "Gerçek Zamanlı Simülasyon. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
+      "openPositions": "Açık Pozisyonlar:"
+    }
   }
 }

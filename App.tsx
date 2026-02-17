@@ -9,7 +9,7 @@ import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
 import { sendConsoleErrorLog } from './src/services/log/log.service';
-import { Alert } from 'react-native';
+import { Alert, StatusBar } from 'react-native';
 import { getMessaging, onMessage } from '@react-native-firebase/messaging';
 
 const installConsoleErrorForwarder = () => {
@@ -45,6 +45,11 @@ function App() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      />
       <AppNavigator />
       {showSplash && <SplashScreen /* absoluteFillObject ile tam ekran */ />}
     </GestureHandlerRootView>

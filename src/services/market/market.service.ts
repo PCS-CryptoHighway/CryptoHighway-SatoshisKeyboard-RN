@@ -100,6 +100,7 @@ export const getPositions = async ({ cursor, limit }: ListParams) => {
       error,
       cursor: cursorResponse,
       limit: limitResponse,
+      count: countResponse,
     } = await apiClient.get<IPosition[]>('/positions', {
       params: { cursor, limit, query: ['status==OPEN'] },
     });
@@ -110,8 +111,14 @@ export const getPositions = async ({ cursor, limit }: ListParams) => {
       count: data.length,
       cursor: cursorResponse ?? null,
       limit: limitResponse ?? null,
+      totalCount: countResponse ?? null,
     });
-    return { data, cursor: cursorResponse, limit: limitResponse };
+    return {
+      data,
+      cursor: cursorResponse,
+      limit: limitResponse,
+      count: countResponse,
+    };
   } catch (error) {
     logger.error('getPositions error', error);
     throw toAppError(error);

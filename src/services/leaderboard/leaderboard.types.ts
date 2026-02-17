@@ -6,15 +6,16 @@ export type LeaderboardTitle =
   | 'minerift'
   | 'lfa';
 
-export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MOUNTHLY' | 'ALL_TIME';
+export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
 
 export interface LeaderboardEntry {
   id: string;
   username: string;
   avatarUrl: string | null;
-  score: string;
+  score: string; // LFA için bu combo değeri
 }
 
+// LFA için score = combo, mr artık kullanılmıyor
 export interface LFALeaderboardEntry extends LeaderboardEntry {
-  mr: string;
+  // score zaten combo değerini tutuyor, ek field gerekmiyor
 }

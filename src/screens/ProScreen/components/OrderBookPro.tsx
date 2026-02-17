@@ -1,0 +1,191 @@
+/**
+ * OrderBookPro Component
+ * Professional order book with animated depth bars
+ */
+
+import React, { memo, useMemo } from 'react';
+import { View, Text, ActivityIndicator } from 'react-native';
+import Animated, { FadeIn, FadeInRight, FadeInLeft } from 'react-native-reanimated';
+import { styles, PRO_COLORS } from '../styles';
+import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+
+interface OrderBookProProps {
+  bids: IOrderBookEntry[];
+  asks: IOrderBookEntry[];
+  isLoading: boolean;
+}
+
+const MAX_ROWS = 10;
+
+// Single order row component
+interface OrderRowProps {
+  entry: IOrderBookEntry;
+  side: 'bid' | 'ask';
+  depthPercent: number;
+  index: number;
+}
+
+const OrderRow = memo(({ entry, side, depthPercent, index }: OrderRowProps) => {
+  const isBid = side === 'bid';
+  const price = parseFloat(entry.price);
+  
+  return (
+    <Animated.View
+      entering={isBid ? FadeInRight.delay(index * 30) : FadeInLeft.delay(index * 30)}
+      style={styles.orderBookRow}
+    >
+      {/* Depth Bar */}
+      <View
+        style={[
+          styles.orderBookDepthBar,
+          isBid ? styles.orderBookDepthBarBid : styles.orderBookDepthBarAsk,
+          { width: `${Math.min(depthPercent, 100)}%` },
+        ]}
+      />
+
+      {/* Content - Bid side (right aligned) */}
+      {isBid ? (
+        <>
+          <Text style={[styles.orderBookQty, styles.orderBookQtyBid]}>
+            {entry.quantity.toLocaleString()}
+          </Text>
+          <Text style={[styles.orderBookPrice, styles.orderBookPriceBid]}>
+            ${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+          </Text>
+        </>
+      ) : (
+        <>
+          <Text style={[styles.orderBookPrice, styles.orderBookPriceAsk]}>
+            ${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+          </Text>
+          <Text style={[styles.orderBookQty, styles.orderBookQtyAsk]}>
+            {entry.quantity.toLocaleString()}
+          </Text>
+        </>
+      )}
+    </Animated.View>
+  );
+});
+
+const OrderBookPro: React.FC<OrderBookProProps> = memo(({
+  bids,
+  asks,
+  isLoading,
+}) => {
+  // Calculate max quantities for depth bars
+  const { displayedBids, displayedAsks, maxQty, spread, spreadPercent } = useMemo(() => {
+    const limitedBids = bids.slice(0, MAX_ROWS);
+    const limitedAsks = asks.slice(0, MAX_ROWS);
+    
+    const maxBidQty = Math.max(...limitedBids.map(b => b.quantity), 1);
+    const maxAskQty = Math.max(...limitedAsks.map(a => a.quantity), 1);
+    const maxQuantity = Math.max(maxBidQty, maxAskQty);
+
+    // Calculate spread
+    const bestBid = limitedBids[0]?.price ? parseFloat(limitedBids[0].price) : 0;
+    const bestAsk = limitedAsks[0]?.price ? parseFloat(limitedAsks[0].price) : 0;
+    const spreadValue = bestAsk > 0 && bestBid > 0 ? bestAsk - bestBid : 0;
+    const spreadPercentValue = bestBid > 0 ? (spreadValue / bestBid) * 100 : 0;
+
+    return {
+      displayedBids: limitedBids,
+      displayedAsks: limitedAsks,
+      maxQty: maxQuantity,
+      spread: spreadValue,
+      spreadPercent: spreadPercentValue,
+    };
+  }, [bids, asks]);
+
+  // Loading state
+  if (isLoading && bids.length === 0 && asks.length === 0) {
+    return (
+      <View style={styles.orderBookContainer}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="small" color={PRO_COLORS.accentPurple} />
+          <Text style={styles.loadingText}>Loading order book...</Text>
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <Animated.View 
+      entering={FadeIn.duration(400)}
+      style={styles.orderBookContainer}
+    >
+      {/* Header */}
+      <View style={styles.orderBookHeader}>
+        <View style={styles.orderBookHeaderCell}>
+          <Text style={styles.orderBookHeaderText}>Qty</Text>
+        </View>
+        <View style={styles.orderBookHeaderCell}>
+          <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight, { color: PRO_COLORS.buyGreen }]}>
+            Bid
+          </Text>
+        </View>
+        <View style={styles.orderBookHeaderCell}>
+          <Text style={[styles.orderBookHeaderText, { color: PRO_COLORS.sellRed }]}>
+            Ask
+          </Text>
+        </View>
+        <View style={styles.orderBookHeaderCell}>
+          <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight]}>
+            Qty
+          </Text>
+        </View>
+      </View>
+
+      {/* Order Book Body */}
+      <View style={styles.orderBookBody}>
+        {/* Bids Side */}
+        <View style={styles.orderBookSide}>
+          {displayedBids.length > 0 ? (
+            displayedBids.map((bid, index) => (
+              <OrderRow
+                key={`bid-${index}`}
+                entry={bid}
+                side="bid"
+                depthPercent={(bid.quantity / maxQty) * 100}
+                index={index}
+              />
+            ))
+          ) : (
+            <View style={styles.loadingContainer}>
+              <Text style={styles.loadingText}>No bids</Text>
+            </View>
+          )}
+        </View>
+
+        {/* Asks Side */}
+        <View style={styles.orderBookSide}>
+          {displayedAsks.length > 0 ? (
+            displayedAsks.map((ask, index) => (
+              <OrderRow
+                key={`ask-${index}`}
+                entry={ask}
+                side="ask"
+                depthPercent={(ask.quantity / maxQty) * 100}
+                index={index}
+              />
+            ))
+          ) : (
+            <View style={styles.loadingContainer}>
+              <Text style={styles.loadingText}>No asks</Text>
+            </View>
+          )}
+        </View>
+      </View>
+
+      {/* Spread */}
+      <View style={styles.orderBookSpread}>
+        <Text style={styles.orderBookSpreadText}>Spread:</Text>
+        <Text style={styles.orderBookSpreadValue}>
+          ${spread.toFixed(2)} ({spreadPercent.toFixed(2)}%)
+        </Text>
+      </View>
+    </Animated.View>
+  );
+});
+
+export default OrderBookPro;
+

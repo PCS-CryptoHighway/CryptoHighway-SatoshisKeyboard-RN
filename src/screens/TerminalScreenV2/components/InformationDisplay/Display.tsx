@@ -1,0 +1,133 @@
+import { View, StyleSheet, Image, Text } from 'react-native';
+import { moderateScale, verticalScale } from '../../../../utils/metrics';
+import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
+import {
+  useMarketQuote,
+  useTradePairs,
+} from '../../../../hook/marketplace/marketplace.hook';
+import { useMemo } from 'react';
+
+import { COLORS } from '../../../../theme/colors';
+
+const Display = () => {
+  const { theme } = useTheme();
+  const color = theme.colors.onBackground;
+
+  // Store'dan state al
+  const quantity = useTerminalStore(s => s.quantity);
+  const selectedPair = useTerminalStore(s => s.selectedPair);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
+
+  // Data fetching
+  const { data: allPairs } = useTradePairs();
+
+  // Quote API'den gerçek fiyat hesapla
+  const quoteParams = useMemo(() => {
+    if (!selectedPair?.id || quantity <= 0) return null;
+    return {
+      tradePairId: selectedPair.id,
+      side: tradeMode,
+      quantity: quantity,
+    };
+  }, [selectedPair?.id, tradeMode, quantity]);
+
+  const { data: quoteData, isLoading: isQuoteLoading } =
+    useMarketQuote(quoteParams);
+
+  // Calculate Values
+
+  // 1. Actual Cost (USD)
+  // 1. Actual Cost (USD)
+  const activeFilter = useTerminalStore(s => s.activeFilter);
+  const limitPrice = useTerminalStore(s => s.limitPrice);
+
+  const actualCost =
+    activeFilter === 'time'
+      ? quantity * limitPrice
+      : quoteData?.estimatedTotal
+      ? parseFloat(quoteData.estimatedTotal)
+      : 0;
+
+  // 2. Gold Equivalent
+  // Base Item 'Gold' ve Quote 'USD' olan pair
+  const goldPair = useMemo(() => {
+    return allPairs?.find(
+      p => p.baseItemName?.toLowerCase() === 'gold' && p.quoteAsset === 'USD',
+    );
+  }, [allPairs]);
+
+  const goldLastPrice = goldPair?.lastPrice
+    ? parseFloat(goldPair.lastPrice)
+    : 0;
+
+  // If quoteAsset is already Gold (i.e. NOT USD), then actualCost IS the gold value.
+  // If quoteAsset is USD, we divide by Gold Price to get Gold amount.
+  const isQuoteUSD = selectedPair?.quoteAsset === 'USD';
+
+  const goldEquivalent = useMemo(() => {
+    if (actualCost <= 0) return 0;
+    if (!isQuoteUSD) return actualCost; // Already in Gold
+    return goldLastPrice > 0 ? actualCost / goldLastPrice : 0;
+  }, [actualCost, isQuoteUSD, goldLastPrice]);
+
+  // Seçili item bilgileri
+  const itemImage = selectedPair?.baseItemImageUrl;
+
+  return (
+    <View style={styles.container}>
+      {/* Item görseli - background */}
+      {itemImage && (
+        <Image
+          source={{ uri: itemImage }}
+          style={styles.itemImage}
+          resizeMode="contain"
+        />
+      )}
+
+      {/* Quantity bilgisi - Main Display */}
+      <Text style={[styles.amountText, { color }]}>
+        {formatQuantity(quantity)}
+      </Text>
+
+      {/* Gold Equivalent - Sub Display */}
+      <Text style={[styles.quoteAmountText, { color: COLORS.secondary }]}>
+        {isQuoteLoading
+          ? 'Calculating...'
+          : quantity === 0
+          ? '≈ 0.00 Gold'
+          : `≈ ${goldEquivalent.toLocaleString('en-US', {
+              maximumFractionDigits: 2,
+            })} Gold`}
+      </Text>
+    </View>
+  );
+};
+
+export default Display;
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: verticalScale(200),
+  },
+  itemImage: {
+    width: verticalScale(100),
+    position: 'absolute',
+    zIndex: 0,
+    height: verticalScale(100),
+    borderRadius: verticalScale(50),
+    opacity: 0.25,
+    backgroundColor: 'transparent',
+  },
+  amountText: {
+    fontSize: moderateScale(26),
+    fontFamily: 'Inter-Bold',
+  },
+  quoteAmountText: {
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Medium',
+    marginTop: 4,
+  },
+});

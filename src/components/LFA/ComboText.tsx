@@ -42,7 +42,7 @@ const ComboText: React.FC<ComboTextProps> = ({ value }) => {
         y="80%"
         textAnchor="middle"
       >
-        {formatNumberShort(value) + 'X'}
+        {formatNumberShort(value)}
       </SvgText>
     </Svg>
   );

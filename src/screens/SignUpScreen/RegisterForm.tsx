@@ -17,6 +17,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { AuthParamList } from '../../navigations/types';
 import { checkEmail } from '../../services/auth/auth.service';
+import { EarlyBirdBanner } from '../../components/Auth/EarlyBirdBanner';
 
 const schema = yup.object().shape({
   identifier: yup
@@ -81,6 +82,7 @@ export const RegisterForm = () => {
 
   return (
     <View style={styles.formContainer}>
+      <EarlyBirdBanner />
       <Controller
         control={control}
         name="name"

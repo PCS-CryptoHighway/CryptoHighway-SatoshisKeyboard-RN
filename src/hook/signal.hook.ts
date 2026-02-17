@@ -57,7 +57,10 @@ export const useSignalPositions = () => {
   const userId = useAuthStore(state => state.user?.uid);
   return useQuery({
     queryKey: [...SIGNAL_POSITIONS_QUERY_KEY, userId],
-    queryFn: () => getSignalPositions(),
+    queryFn: async () => {
+      const result = await getSignalPositions();
+      return result; // Wrapper component handles { data, count } or we can flatten it here if needed, but returning full object is better for flexibility.
+    },
     enabled: !!userId,
   });
 };

@@ -11,7 +11,8 @@
       "title": "Connection Lost",
       "description": "Waiting for network...",
       "reconnecting": "Reconnecting..."
-    }
+    },
+    "error": "Error"
   },
   "onboarding": {
     "title": "Welcome to",
@@ -233,7 +234,13 @@
       "insufficientFundsMessage": "You don't have enough balance to purchase this item.",
       "insufficientFundsBalance": "Your balance: {{balance}} {{currency}}",
       "insufficientFundsPrice": "Item price: {{price}} {{currency}}"
-    }
+    },
+    "gasless": "Gasless",
+    "priceInfo": "Price Info",
+    "rate": "Rate",
+    "priceImpact": "Price Impact",
+    "minimumReceived": "Minimum Received",
+    "limitTrigger": "Trigger when"
   },
   "linkSolanaWallet": {
     "title": "Connect your Solana wallet",
@@ -686,5 +693,79 @@
         "content": "For privacy-related inquiries:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nEmail: info@cryptohighway.app\nAddress: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
+  },
+  "sidebar": {
+    "profile": "Profile",
+    "sections": {
+      "account": {
+        "title": "Account",
+        "wallet": "Wallet",
+        "signals": "Signals",
+        "activity": "Activity"
+      },
+      "train": {
+        "title": "Train",
+        "crypto": "CryptoMarket",
+        "lfa": "LFA"
+      },
+      "games": {
+        "title": "Games",
+        "terminal": "Terminal",
+        "rift": "Rift (Soon)",
+        "fall": "Fall (Soon)"
+      },
+      "inventory": {
+        "title": "Inventory",
+        "items": "Items",
+        "nfts": "NFTs (Soon)"
+      }
+    }
+  },
+  "activity": {
+    "title": "Welcome to Crypto",
+    "subtitle": "You need NOTHING to get started!",
+    "openLfa": "Open LFA",
+    "openMarket": "Open Market",
+    "showcaseSlot": "Showcase\nSlot",
+    "instantCombo": "Instant Combo",
+    "instantComboDescription": "Fast-paced LFA action! Click to join and test your focus.",
+    "lfaCard": {
+      "title": "Instant Combo",
+      "click": "Click"
+    },
+    "signalCard": {
+      "title": "Implement Signals",
+      "description": "Follow expert signals and open positions instantly.",
+      "openSignal": "Active Signals:"
+    },
+    "cryptoMarketCard": {
+      "title": "Crypto Market",
+      "description": "Real-time Simulation. Trade with leverage and master the market.",
+      "openPositions": "Open Positions:"
+    }
+  },
+  "earlyBird": {
+    "title": "Early Bird Bonus!",
+    "description": "Special for the first 10,000 users! {{remaining}} spots remaining."
+  },
+  "limitOrder": {
+    "title": "Edit Limit Order",
+    "triggerPrice": "Trigger Price",
+    "useMarket": "Use Market",
+    "expiry": "Expiry",
+    "never": "Never",
+    "orderSummary": "Order Summary",
+    "triggerWhen": "Trigger When",
+    "save": "Save",
+    "clear": "Clear"
+  },
+  "lastTransaction": {
+    "title": "History",
+    "filter": {
+      "swap": "Swap",
+      "limit": "Limit",
+      "recurring": "Recurring",
+      "transfers": "Transfers"
+    }
   }
 }

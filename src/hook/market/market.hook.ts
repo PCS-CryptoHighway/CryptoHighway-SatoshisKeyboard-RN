@@ -49,6 +49,7 @@ type MarketPage<T> = {
   data: T[];
   cursor?: string;
   limit?: number;
+  count?: number;
 };
 
 const feedFetcherMap: Record<

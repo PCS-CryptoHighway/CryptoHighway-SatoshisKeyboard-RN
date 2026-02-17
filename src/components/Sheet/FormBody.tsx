@@ -93,7 +93,7 @@ export const FormBody: React.FC<Props> = ({ id, props }) => {
 
 const styles = StyleSheet.create({
   wrap: { gap: 12 },
-  title: { fontSize: 16, fontWeight: '700' },
+  title: { fontSize: 16, fontFamily: 'Inter-Bold' },
   label: { fontSize: 13, marginBottom: 6 },
   input: {
     borderWidth: 1,

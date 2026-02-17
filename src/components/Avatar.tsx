@@ -4,24 +4,52 @@ import {
   StyleProp,
   ViewStyle,
   Pressable,
+  ImageSourcePropType,
 } from 'react-native';
 import React from 'react';
+import { useProfile } from '../hook/profile/profile.hook';
 
 type AvatarProps = {
-  avatar: any;
-  size: number;
+  /** Avatar source - eğer verilmezse useProfile'dan alınır */
+  avatar?: ImageSourcePropType;
+  /** Avatar boyutu (varsayılan: 40) */
+  size?: number;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
 };
 
-const Avatar: React.FC<AvatarProps> = ({ avatar, size, style, onPress }) => {
+const DEFAULT_AVATAR = require('../assets/images/human-avatar.png');
+
+const Avatar: React.FC<AvatarProps> = ({
+  avatar,
+  size = 40,
+  style,
+  onPress,
+}) => {
+  const { data: profile } = useProfile();
+
+  const avatarSource = React.useMemo(() => {
+    if (avatar) return avatar;
+    if (profile?.avatarUrl) return { uri: profile.avatarUrl };
+    return DEFAULT_AVATAR;
+  }, [avatar, profile?.avatarUrl]);
+
   return (
-    <Pressable style={[styles.avatarWrapper, style]} onPress={onPress}>
+    <Pressable
+      style={[styles.avatarWrapper, style]}
+      onPress={onPress}
+      disabled={!onPress}
+    >
       <Image
-        source={avatar}
+        source={avatarSource}
         style={[
           styles.avatar,
-          { height: size, width: size, borderRadius: size },
+          {
+            height: size,
+            width: size,
+            borderRadius: size / 2,
+            backgroundColor: '#2A2A2A', // COLORS.surfaceDark3 hardcoded or import if possible. Let's use hex for safety or import.
+          },
         ]}
       />
     </Pressable>
@@ -32,5 +60,7 @@ export default Avatar;
 
 const styles = StyleSheet.create({
   avatarWrapper: {},
-  avatar: {},
+  avatar: {
+    resizeMode: 'cover',
+  },
 });

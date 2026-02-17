@@ -93,6 +93,7 @@ export const useSheetStore = create<State>((set, get) => ({
       maxDynamicContentSize: options?.maxDynamicContentSize,
       wrapWithBase: options?.wrapWithBase ?? true,
       onClose: options?.onClose,
+      backgroundStyle: options?.backgroundStyle,
     };
 
     const incoming: AnySheet =
@@ -150,6 +151,8 @@ export const useSheetStore = create<State>((set, get) => ({
       enableDynamicSizing: options?.enableDynamicSizing,
       maxDynamicContentSize: options?.maxDynamicContentSize,
       wrapWithBase: options?.wrapWithBase ?? true,
+      onClose: options?.onClose,
+      backgroundStyle: options?.backgroundStyle,
     };
 
     const incoming: AnySheet =

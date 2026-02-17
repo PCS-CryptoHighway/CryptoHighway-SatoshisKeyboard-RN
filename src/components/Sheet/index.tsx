@@ -12,6 +12,7 @@ import { BaseSheet } from './BaseSheet';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../theme/colors';
 
 type Props = {
   containerStyle?: ViewStyle;
@@ -93,16 +94,19 @@ export const SheetHost: React.FC<Props> = ({ containerStyle }) => {
       onChange={idx => {
         if (idx === -1 && present) close(present.id);
       }}
-      backgroundStyle={{
-        borderTopLeftRadius: moderateScale(24),
-        borderTopRightRadius: moderateScale(24),
-        backgroundColor: theme.colors.surface,
-      }}
+      backgroundStyle={[
+        {
+          borderTopLeftRadius: moderateScale(24),
+          borderTopRightRadius: moderateScale(24),
+          backgroundColor: COLORS.surface2Active,
+        },
+        present?.backgroundStyle,
+      ]}
       backdropComponent={backdrop}
       handleIndicatorStyle={{
         backgroundColor: theme.colors.text.muted,
       }}
-      style={[{ shadowOpacity: 0.1, shadowRadius: 10 }, containerStyle]}
+      style={[containerStyle]}
       android_keyboardInputMode="adjustResize"
       keyboardBehavior="interactive"
     >

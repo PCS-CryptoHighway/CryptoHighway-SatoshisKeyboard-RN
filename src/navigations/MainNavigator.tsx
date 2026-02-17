@@ -3,10 +3,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MainStackParamList } from './types';
 
 import TerminalNavigator from './TerminalNavigator';
-import CryptoHighwayNavigator from './CryptoHighwayNavigator';
 import MineRift from '../screens/MineRiftScreen';
 import { createUILogger } from '../utils/logger';
 import LockScreen from '../screens/LockScreen';
+import LimitOrderScreen from '../screens/LimitOrderScreen';
+import LastTransactionScreen from '../screens/LastTransactionScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -35,11 +36,6 @@ export default function MainNavigator() {
         options={{ animation: 'ios_from_left' }}
       />
       <MainStack.Screen
-        name="CryptoHighwayTab"
-        component={CryptoHighwayNavigator}
-        options={{ animation: 'ios_from_right' }}
-      />
-      <MainStack.Screen
         name="LockScreen"
         component={LockScreen}
         options={{ animation: 'ios_from_right' }}
@@ -54,6 +50,16 @@ export default function MainNavigator() {
         name="MineRift"
         component={MineRift}
         options={{ gestureEnabled: false }}
+      />
+      <MainStack.Screen
+        name="LimitOrderScreen"
+        component={LimitOrderScreen}
+        options={{ animation: 'slide_from_right' }} // Using slide_from_right as standard equivalent
+      />
+      <MainStack.Screen
+        name="LastTransactionScreen"
+        component={LastTransactionScreen}
+        options={{ animation: 'slide_from_right' }}
       />
     </MainStack.Navigator>
   );

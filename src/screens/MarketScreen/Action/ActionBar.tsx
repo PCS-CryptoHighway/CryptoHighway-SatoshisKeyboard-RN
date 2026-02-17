@@ -25,9 +25,9 @@ const ActionBar: React.FC<ActionBarProps> = ({
   return (
     <View style={styles.actionBar}>
       <ActionButton
-        label={t('action.short')}
-        color={theme.colors.error}
-        onPress={shortPress}
+        label={t('action.long')}
+        color={theme.colors.primary}
+        onPress={longPress}
         disabled={disabled}
         align="left"
       />
@@ -38,7 +38,7 @@ const ActionBar: React.FC<ActionBarProps> = ({
         style={{ flex: 1 }}
       >
         <LinearGradient
-          colors={[theme.colors.error, theme.colors.primary]}
+          colors={[theme.colors.primary, theme.colors.secondary]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
           style={[
@@ -52,9 +52,9 @@ const ActionBar: React.FC<ActionBarProps> = ({
         </LinearGradient>
       </TouchableOpacity>
       <ActionButton
-        label={t('action.long')}
-        color={theme.colors.primary}
-        onPress={longPress}
+        label={t('action.short')}
+        color={theme.colors.secondary}
+        onPress={shortPress}
         disabled={disabled}
         align="right"
       />
