@@ -53,8 +53,11 @@
   },
   "signin": {
     "signin": "Sign In",
+    "header": "Sign in to your account",
+    "subtitle": "Sign in to your CryptoHighway account.",
+    "emailPlaceholder": "Your email address",
+    "passwordPlaceholder": "Your password",
     "email": "Email",
-    "rememberMe": "Remember Me",
     "forgotPassword": "Forgot password?",
     "password": "Password",
     "footer": {
@@ -195,6 +198,76 @@
       "limitReached": "Limit reached. Please try again later.",
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
       "insufficientFundsUsd": "You don't have enough USD to open this position. Please buy more USD."
+    }
+  },
+  "registration": {
+    "stepOf": "{{step}} / {{total}}",
+    "email": {
+      "header": "Create Account",
+      "subtitle": "Enter your email address to get started.",
+      "placeholder": "Your email address",
+      "button": "Continue",
+      "validation": {
+        "invalid": "Please enter a valid email address.",
+        "alreadyExists": "An account with this email already exists."
+      }
+    },
+    "otp": {
+      "header": "Verify Email",
+      "subtitle": "We sent a verification code to {{email}}",
+      "resend": "Resend",
+      "resendText": "Didn't receive a code? ",
+      "resendedText": "Code sent!",
+      "verifying": "Verifying..."
+    },
+    "name": {
+      "header": "Your Name",
+      "subtitle": "Enter your display name.",
+      "placeholder": "Your full name",
+      "button": "Continue",
+      "validation": {
+        "minLength": "Name must be at least 2 characters."
+      }
+    },
+    "username": {
+      "header": "Choose Username",
+      "subtitle": "Pick a unique username for your profile.",
+      "placeholder": "Username",
+      "button": "Continue",
+      "validation": {
+        "minLength": "Username must be at least 3 characters.",
+        "maxLength": "Username can be at most 30 characters.",
+        "format": "Must start with a letter and contain only letters, numbers, _ or .",
+        "taken": "This username is already taken."
+      }
+    },
+    "password": {
+      "header": "Create Password",
+      "subtitle": "Choose a strong password.",
+      "placeholder": "Your password",
+      "button": "Continue",
+      "strength": {
+        "minLength": "At least 8 characters",
+        "uppercase": "At least one uppercase letter",
+        "lowercase": "At least one lowercase letter",
+        "number": "At least one number",
+        "special": "At least one special character"
+      }
+    },
+    "avatar": {
+      "header": "Choose Avatar",
+      "subtitle": "Pick an avatar for your profile.",
+      "button": "Continue",
+      "skip": "Skip"
+    },
+    "final": {
+      "header": "All Set!",
+      "subtitle": "Review your details and start your journey.",
+      "button": "Start",
+      "summaryAvatar": "Avatar",
+      "summaryName": "Name",
+      "summaryUsername": "Username",
+      "summaryEmail": "Email"
     }
   },
   "storyboard": {

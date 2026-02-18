@@ -9,6 +9,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import React from 'react';
+import { Icon } from '../Icon';
 
 type SocialButtonProps = {
   icon: any;
@@ -21,19 +22,18 @@ const SocialButton: React.FC<SocialButtonProps> = ({
   onPress,
   style,
 }) => {
-  const { theme } = useTheme();
   return (
     <TouchableOpacity
       style={[
         styles.container,
         {
-          backgroundColor: theme.mode == 'light' ? COLORS.dark : COLORS.white,
+          backgroundColor: COLORS.white5,
         },
         style,
       ]}
       onPress={onPress}
     >
-      <Image source={icon} style={styles.icon} />
+      <Icon name={icon} size={20} />
     </TouchableOpacity>
   );
 };
@@ -44,12 +44,12 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: horizontalScale(44),
-    width: horizontalScale(44),
-    borderRadius: moderateScale(14),
+    height: horizontalScale(52),
+    width: horizontalScale(52),
+    borderRadius: 100,
   },
   icon: {
-    height: moderateScale(25),
-    width: moderateScale(25),
+    height: moderateScale(20),
+    width: moderateScale(20),
   },
 });

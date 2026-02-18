@@ -40,8 +40,8 @@ import Lfa from '../../assets/icons/lfa.svg';
 import Lock from '../../assets/icons/lock.svg';
 import Market from '../../assets/icons/market.svg';
 import Minus from '../../assets/icons/minus.svg';
-import PasswordEyeClose from '../../assets/icons/password-eye-close.svg';
-import PasswordEyeOpen from '../../assets/icons/password-eye-open.svg';
+import PasswordEyeClose from '../../assets/icons/eye-close.svg';
+import PasswordEyeOpen from '../../assets/icons/eye-open.svg';
 import Password from '../../assets/icons/password.svg';
 import Person from '../../assets/icons/person.svg';
 import People from '../../assets/icons/people.svg';
@@ -90,6 +90,8 @@ import Fire from '../../assets/icons/fire.svg';
 import X from '../../assets/icons/x.svg';
 import CaretDown from '../../assets/icons/caret-down.svg';
 import ArrowRight from '../../assets/icons/arrow-right.svg';
+import Fish from '../../assets/icons/fish.svg';
+import Danger from '../../assets/icons/danger.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -179,6 +181,8 @@ export const SvgIconMap = {
   x: X,
   'caret-down': CaretDown,
   'arrow-right': ArrowRight,
+  fish: Fish,
+  danger: Danger,
 } as const;
 
 // ===== PNG ICON MAP =====

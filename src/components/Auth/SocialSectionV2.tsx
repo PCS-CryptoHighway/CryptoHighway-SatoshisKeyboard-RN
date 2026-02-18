@@ -11,9 +11,9 @@ const SocialSection: React.FC<SocialSectionProps> = ({ style }) => {
   return (
     <View style={[styles.container, style]}>
       {Platform.OS === 'ios' && (
-        <SocialButtonV2 icon={IMAGES.appleDark} onPress={() => {}} />
+        <SocialButtonV2 icon="apple" onPress={() => {}} />
       )}
-      <SocialButtonV2 icon={IMAGES.google} onPress={() => {}} />
+      <SocialButtonV2 icon="google" onPress={() => {}} />
     </View>
   );
 };

@@ -49,11 +49,20 @@ export type ProfileStackParamList = {
   Notifications: undefined;
 };
 
+export type RegistrationParamList = {
+  RegEmail: undefined;
+  RegOtp: undefined;
+  RegName: undefined;
+  RegUsername: undefined;
+  RegPassword: undefined;
+  RegAvatar: undefined;
+  RegFinal: undefined;
+};
+
 export type AuthParamList = {
   Onboarding: undefined;
   Welcome: { transition?: 'slide_from_right' | 'slide_from_left' };
   SignIn: { transition?: 'slide_from_right' | 'slide_from_left' };
-  SignUp: { transition?: 'slide_from_right' };
   VerifyOtp: {
     transition?: 'slide_from_right';
     identifier: string;
@@ -72,6 +81,7 @@ export type AuthParamList = {
     identifier: string;
     name?: string;
   };
+  Registration: NavigatorScreenParams<RegistrationParamList>;
 };
 
 // Combine all param lists into one for easier usage.
@@ -87,4 +97,5 @@ export interface AppStackParamList
     MainStackParamList,
     TerminalTabParamList,
     ProfileStackParamList,
-    AuthParamList {}
+    AuthParamList,
+    RegistrationParamList {}

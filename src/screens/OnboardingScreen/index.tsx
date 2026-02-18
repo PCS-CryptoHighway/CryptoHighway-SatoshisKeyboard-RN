@@ -62,7 +62,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   ).current;
 
   const handleRegister = useCallback(() => {
-    navigation.replace('SignUp', { transition: 'slide_from_right' });
+    navigation.navigate('Registration');
   }, [navigation]);
 
   const handleLogin = useCallback(() => {

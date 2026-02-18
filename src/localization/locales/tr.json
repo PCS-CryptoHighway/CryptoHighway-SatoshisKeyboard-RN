@@ -52,8 +52,11 @@
   },
   "signin": {
     "signin": "Giriş Yap",
+    "header": "Hesabınıza giriş yapın",
+    "subtitle": "CryptoHighway hesabınıza giriş yapın.",
+    "emailPlaceholder": "E-Posta adresiniz",
+    "passwordPlaceholder": "Şifreniz",
     "email": "E-posta",
-    "rememberMe": "Beni Hatırla",
     "forgotPassword": "Şifremi unuttum",
     "password": "Şifre",
     "footer": {
@@ -194,6 +197,76 @@
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
       "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli USD bakiyeniz yok. Lütfen daha fazla USD alın."
+    }
+  },
+  "registration": {
+    "stepOf": "{{step}} / {{total}}",
+    "email": {
+      "header": "Hesap Oluştur",
+      "subtitle": "Başlamak için e-posta adresinizi girin.",
+      "placeholder": "E-posta adresiniz",
+      "button": "Devam Et",
+      "validation": {
+        "invalid": "Lütfen geçerli bir e-posta adresi girin.",
+        "alreadyExists": "Bu e-posta ile kayıtlı bir hesap zaten var."
+      }
+    },
+    "otp": {
+      "header": "E-postayı Doğrula",
+      "subtitle": "{{email}} adresine doğrulama kodu gönderdik.",
+      "resend": "Tekrar Gönder",
+      "resendText": "Kodu almadınız mı? ",
+      "resendedText": "Kod gönderildi!",
+      "verifying": "Doğrulanıyor..."
+    },
+    "name": {
+      "header": "Adınız",
+      "subtitle": "Görünen adınızı girin.",
+      "placeholder": "Adınız ve soyadınız",
+      "button": "Devam Et",
+      "validation": {
+        "minLength": "Ad en az 2 karakter olmalıdır."
+      }
+    },
+    "username": {
+      "header": "Kullanıcı Adı Seç",
+      "subtitle": "Profiliniz için benzersiz bir kullanıcı adı seçin.",
+      "placeholder": "Kullanıcı adı",
+      "button": "Devam Et",
+      "validation": {
+        "minLength": "Kullanıcı adı en az 3 karakter olmalıdır.",
+        "maxLength": "Kullanıcı adı en fazla 30 karakter olabilir.",
+        "format": "Harf ile başlamalı ve yalnızca harf, rakam, _ veya . içermelidir.",
+        "taken": "Bu kullanıcı adı zaten alınmış."
+      }
+    },
+    "password": {
+      "header": "Şifre Oluştur",
+      "subtitle": "Güçlü bir şifre seçin.",
+      "placeholder": "Şifreniz",
+      "button": "Devam Et",
+      "strength": {
+        "minLength": "En az 8 karakter",
+        "uppercase": "En az bir büyük harf",
+        "lowercase": "En az bir küçük harf",
+        "number": "En az bir rakam",
+        "special": "En az bir özel karakter"
+      }
+    },
+    "avatar": {
+      "header": "Avatar Seç",
+      "subtitle": "Profiliniz için bir avatar seçin.",
+      "button": "Devam Et",
+      "skip": "Atla"
+    },
+    "final": {
+      "header": "Hazırsın!",
+      "subtitle": "Bilgilerini gözden geçir ve yolculuğuna başla.",
+      "button": "Başla",
+      "summaryAvatar": "Avatar",
+      "summaryName": "Ad",
+      "summaryUsername": "Kullanıcı Adı",
+      "summaryEmail": "E-posta"
     }
   },
   "storyboard": {

@@ -1,0 +1,78 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
+import { useRegistrationStore } from '../../../../store/registrationStore';
+import { preVerifyEmail, sendVerificationCode } from '../../../../services/auth/auth.service';
+
+export const useRegOtp = () => {
+  const { navigateTo } = useAppNavigation();
+  const email = useRegistrationStore(state => state.email);
+
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+  const [resending, setResending] = useState(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const clearTimer = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
+
+  const startTimer = useCallback(() => {
+    clearTimer();
+    setResending(true);
+    setRemaining(60);
+    intervalRef.current = setInterval(() => {
+      setRemaining(prev => {
+        if (prev <= 1) {
+          clearTimer();
+          setResending(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  }, [clearTimer]);
+
+  useEffect(() => {
+    sendVerificationCode(email).then(({ error: sendError }) => {
+      if (sendError) {
+        setError('errors.backend.unknown');
+      } else {
+        startTimer();
+      }
+    });
+    return () => clearTimer();
+  }, [email, startTimer, clearTimer]);
+
+  const onFilled = useCallback(async (code: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { error: verifyError } = await preVerifyEmail(email, code);
+      if (verifyError) {
+        setError(verifyError.key);
+        return;
+      }
+      navigateTo('RegName');
+    } finally {
+      setLoading(false);
+    }
+  }, [email, navigation]);
+
+  const handleResend = useCallback(async () => {
+    setError(null);
+    const { error: sendError } = await sendVerificationCode(email);
+    if (sendError) {
+      setError('errors.backend.unknown');
+      return;
+    }
+    startTimer();
+  }, [email, startTimer]);
+
+  const clearError = useCallback(() => setError(null), []);
+
+  return { email, error, loading, remaining, resending, onFilled, handleResend, clearError };
+};

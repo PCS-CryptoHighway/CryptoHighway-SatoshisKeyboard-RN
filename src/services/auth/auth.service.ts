@@ -7,7 +7,7 @@ import {
   updatePassword,
 } from '@react-native-firebase/auth';
 import { AppError, toAppError } from '../../utils/error';
-import { ApiClient } from '../apiClient';
+import { ApiClient, apiClient as globalApiClient } from '../apiClient';
 import { API_URL } from '@env';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 console.log('API_URL -> ', API_URL);
@@ -141,6 +141,37 @@ export const sendVerificationCode = async (email: string) => {
     return { error: toAppError(error) };
   }
   return { error: undefined };
+};
+
+export const preVerifyEmail = async (
+  email: string,
+  code: string,
+): Promise<{ error?: AppError }> => {
+  console.debug('preVerifyEmail - pre-verify otp kontrol ediliyor');
+  const { error } = await apiClient.post('/auth/verifications/confirm', {
+    email,
+    code,
+    type: 'pre-verify',
+  });
+  if (error) {
+    console.error('preVerifyEmail hata', { error });
+    return { error: toAppError(error) };
+  }
+  return { error: undefined };
+};
+
+export const createUserProfile = async (data: {
+  name: string;
+  username: string;
+  avatarUrl?: string;
+  platform: 'IOS' | 'ANDROID' | 'WEB';
+}) => {
+  const { data: profile, error } = await globalApiClient.post('/users', data);
+  if (error) {
+    console.error('createUserProfile hata', { error });
+    return { profile: undefined, error: toAppError(error) };
+  }
+  return { profile, error: undefined };
 };
 
 export const confirmation = async (
