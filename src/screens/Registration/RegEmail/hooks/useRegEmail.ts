@@ -39,7 +39,7 @@ export const useRegEmail = () => {
     } finally {
       setLoading(false);
     }
-  }, [email, navigation, setEmail]);
+  }, [email, navigateTo, setEmail]);
 
   return { email, setLocalEmail, loading, error, isFilled, clearError, onSubmit };
 };

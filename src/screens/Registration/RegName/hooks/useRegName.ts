@@ -21,7 +21,7 @@ export const useRegName = () => {
     }
     setName(trimmed);
     navigateTo('RegUsername');
-  }, [name, navigation, setName]);
+  }, [name, navigateTo, setName]);
 
   return { name, setLocalName, error, isFilled, clearError, onSubmit };
 };

@@ -48,7 +48,7 @@ export const useRegUsername = () => {
     } finally {
       setLoading(false);
     }
-  }, [username, navigation, setUsername]);
+  }, [username, navigateTo, setUsername]);
 
   return { username, setLocalUsername, loading, error, isFilled, clearError, onSubmit };
 };

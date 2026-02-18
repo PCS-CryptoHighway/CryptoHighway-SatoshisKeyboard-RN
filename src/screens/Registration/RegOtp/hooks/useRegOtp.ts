@@ -60,7 +60,7 @@ export const useRegOtp = () => {
     } finally {
       setLoading(false);
     }
-  }, [email, navigation]);
+  }, [email, navigateTo]);
 
   const handleResend = useCallback(async () => {
     setError(null);

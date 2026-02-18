@@ -34,7 +34,7 @@ export const useRegPassword = () => {
     if (!isAllValid) return;
     setPassword(password);
     navigateTo('RegAvatar');
-  }, [password, isAllValid, setPassword, navigation]);
+  }, [password, isAllValid, setPassword, navigateTo]);
 
   return { password, setLocalPassword, secureText, toggleSecure, strength, isAllValid, onSubmit };
 };

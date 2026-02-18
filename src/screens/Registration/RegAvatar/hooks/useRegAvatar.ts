@@ -34,7 +34,7 @@ export const useRegAvatar = () => {
       setAvatarUrl(selectedId);
     }
     navigateTo('RegFinal');
-  }, [selectedId, setAvatarUrl, navigation]);
+  }, [selectedId, setAvatarUrl, navigateTo]);
 
   return { selectedId, selectAvatar, onSubmit };
 };
