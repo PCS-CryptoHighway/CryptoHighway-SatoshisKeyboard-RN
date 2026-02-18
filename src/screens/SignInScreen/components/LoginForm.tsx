@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import { View, TextInput, Text, Pressable, StyleSheet } from 'react-native';
 import { Controller, Control, FieldErrors } from 'react-hook-form';
 import { Icon } from '../../../components/Icon';
@@ -35,6 +35,12 @@ const LoginForm: React.FC<LoginFormProps> = ({
   const navigation =
     useNavigation<NativeStackNavigationProp<AuthParamList>>();
 
+  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+
+  const handleEmailFocus = useCallback(() => setFocusedField('email'), []);
+  const handlePasswordFocus = useCallback(() => setFocusedField('password'), []);
+  const handleBlur = useCallback(() => setFocusedField(null), []);
+
   const errorMessage = useMemo(() => {
     if (formError) {
       return t(formError);
@@ -54,7 +60,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         control={control}
         name="email"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={[styles.inputContainer, error && styles.inputError]}>
+          <View style={[styles.inputContainer, focusedField === 'email' && styles.inputFocused, error && styles.inputError]}>
             <Icon name="email" size={20} color='none'/>
             <TextInput
               style={styles.textInput}
@@ -67,6 +73,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
               }}
               autoCapitalize="none"
               keyboardType="email-address"
+              onFocus={handleEmailFocus}
+              onBlur={handleBlur}
             />
           </View>
         )}
@@ -78,7 +86,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         control={control}
         name="password"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={[styles.inputContainer, error && styles.inputError]}>
+          <View style={[styles.inputContainer, focusedField === 'password' && styles.inputFocused, error && styles.inputError]}>
             <Icon name="password" size={20} color='none'/>
             <TextInput
               style={styles.textInput}
@@ -90,6 +98,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
                 clearFormError();
               }}
               secureTextEntry={secureText}
+              onFocus={handlePasswordFocus}
+              onBlur={handleBlur}
             />
             <Pressable onPress={toggleSecure} hitSlop={8}>
               <Icon
@@ -136,6 +146,11 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(16),
     paddingHorizontal: horizontalScale(16),
     gap: horizontalScale(10),
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  inputFocused: {
+    borderColor: COLORS.white,
   },
   textInput: {
     flex: 1,
@@ -151,7 +166,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(12),
   },
   inputError: {
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: COLORS.error,
     backgroundColor: COLORS.error10,
   },
@@ -178,3 +193,4 @@ const styles = StyleSheet.create({
     color: COLORS.error,
   },
 });
+

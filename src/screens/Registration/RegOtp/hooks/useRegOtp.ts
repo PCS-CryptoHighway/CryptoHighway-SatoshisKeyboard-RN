@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { StackActions } from '@react-navigation/native';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useRegistrationStore } from '../../../../store/registrationStore';
 import { preVerifyEmail, sendVerificationCode } from '../../../../services/auth/auth.service';
 
 export const useRegOtp = () => {
-  const { navigateTo } = useAppNavigation();
+  const { navigation } = useAppNavigation();
   const email = useRegistrationStore(state => state.email);
 
   const [code, setCode] = useState('');
@@ -58,11 +59,11 @@ export const useRegOtp = () => {
         setError(verifyError.key);
         return;
       }
-      navigateTo('RegName');
+      navigation.dispatch(StackActions.replace('RegName'));
     } finally {
       setLoading(false);
     }
-  }, [email, navigateTo]);
+  }, [email, navigation]);
 
   const handleResend = useCallback(async () => {
     setError(null);

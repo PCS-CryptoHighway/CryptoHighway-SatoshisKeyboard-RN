@@ -1,40 +1,53 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useRegistrationStore } from '../../../../store/registrationStore';
-
-export interface PresetAvatar {
-  id: string;
-  color: string;
-  label: string;
-}
-
-export const PRESET_AVATARS: PresetAvatar[] = [
-  { id: 'avatar-1', color: '#20FFEA', label: 'A' },
-  { id: 'avatar-2', color: '#FF6B6B', label: 'B' },
-  { id: 'avatar-3', color: '#FFD93D', label: 'C' },
-  { id: 'avatar-4', color: '#6BCB77', label: 'D' },
-  { id: 'avatar-5', color: '#4D96FF', label: 'E' },
-  { id: 'avatar-6', color: '#C77DFF', label: 'F' },
-  { id: 'avatar-7', color: '#FF9F43', label: 'G' },
-  { id: 'avatar-8', color: '#00D3F2', label: 'H' },
-];
+import { useAvatarSelect, Avatar } from '../../../../hook/useAvatarSelect';
+import { AvatarKind } from '../../../../services/avatar/avatar.types';
 
 export const useRegAvatar = () => {
   const { navigateTo } = useAppNavigation();
   const setAvatarUrl = useRegistrationStore(state => state.setAvatarUrl);
+  const name = useRegistrationStore(state => state.name);
+  const username = useRegistrationStore(state => state.username);
+
+  const { categories, filteredAvatars, filter, setFilter, isReady } = useAvatarSelect({
+    defaultFilter: 'AI',
+  });
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const selectAvatar = useCallback((id: string) => {
-    setSelectedId(id);
+  const selectedAvatar = useMemo<Avatar | null>(() => {
+    if (!selectedId) return null;
+    return filteredAvatars?.find(a => a.avatarId === selectedId) ?? null;
+  }, [selectedId, filteredAvatars]);
+
+  const selectAvatar = useCallback((avatar: Avatar) => {
+    setSelectedId(avatar.avatarId);
   }, []);
 
-  const onSubmit = useCallback((skip = false) => {
-    if (!skip && selectedId) {
-      setAvatarUrl(selectedId);
+  const onFilterChange = useCallback((kind: AvatarKind) => {
+    setFilter(kind);
+    setSelectedId(null);
+  }, [setFilter]);
+
+  const onSubmit = useCallback((skip: boolean) => {
+    if (!skip && selectedAvatar) {
+      setAvatarUrl(selectedAvatar.url);
     }
     navigateTo('RegFinal');
-  }, [selectedId, setAvatarUrl, navigateTo]);
+  }, [selectedAvatar, setAvatarUrl, navigateTo]);
 
-  return { selectedId, selectAvatar, onSubmit };
+  return {
+    name,
+    username,
+    categories,
+    filteredAvatars,
+    filter,
+    onFilterChange,
+    selectedId,
+    selectedAvatar,
+    selectAvatar,
+    isReady,
+    onSubmit,
+  };
 };

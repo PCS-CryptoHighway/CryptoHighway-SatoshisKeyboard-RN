@@ -12,6 +12,7 @@ export const COLORS = {
   white20: '#FFFFFF33',
   white40: '#FFFFFF66',
   white60: '#FFFFFF99',
+  white80: '#FFFFFFCC',
   black: '#121212',
   black2: '#031822', // Yeni sayfalar için background2
   black3: 'rgba(0, 3, 4, 0.29)', // Sidebar bottom button background

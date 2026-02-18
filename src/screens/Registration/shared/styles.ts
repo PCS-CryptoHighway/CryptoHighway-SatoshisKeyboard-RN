@@ -25,6 +25,11 @@ export const sharedStyles = StyleSheet.create({
     borderRadius: moderateScale(16),
     paddingHorizontal: horizontalScale(16),
     gap: horizontalScale(10),
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  inputContainerFocused: {
+    borderColor: COLORS.white,
   },
   inputContainerError: {
     borderWidth: 1,
@@ -53,4 +58,37 @@ export const sharedStyles = StyleSheet.create({
   bottomContainer: {
     paddingHorizontal: horizontalScale(16),
   },
+  infoCard: {
+    borderWidth: 2,
+    borderColor: COLORS.white5,
+    borderRadius: moderateScale(16),
+    padding: moderateScale(16),
+    marginTop: verticalScale(16),
+  },
+  infoCardTitle: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(13),
+    color: COLORS.white40,
+    marginBottom: verticalScale(8),
+  },
+  infoCardRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: horizontalScale(8),
+    marginTop: verticalScale(6),
+  },
+  infoCardNumber: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(13),
+    color: COLORS.white40,
+    lineHeight: moderateScale(18),
+  },
+  infoCardText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(13),
+    color: COLORS.white40,
+    lineHeight: moderateScale(18),
+    flex: 1,
+  },
 });
+

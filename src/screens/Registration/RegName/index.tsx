@@ -19,6 +19,7 @@ import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
+import styles from './styles';
 import { useRegName } from './hooks/useRegName';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegName'>;
@@ -34,22 +35,18 @@ const RegNameScreen: React.FC<Props> = () => {
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
       <ScrollView
-        contentContainerStyle={[sharedStyles.scrollContent, { paddingBottom: Math.max(insets.bottom, verticalScale(30)) }]}
+        contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
         <BackHeader onPress={goBack} title={t('registration.name.header')} />
-        <Text style={sharedStyles.subtitle}>{t('registration.name.subtitle')}</Text>
 
-        <Spacer height={verticalScale(24)} />
-
-        <View style={[sharedStyles.inputContainer, error ? sharedStyles.inputContainerError : undefined]}>
-          <Icon name="profile" size={20} color="none" />
+        <View style={styles.inputArea}>
           <TextInput
-            style={sharedStyles.textInput}
+            style={styles.bigTextInput}
             placeholder={t('registration.name.placeholder')}
-            placeholderTextColor={COLORS.white40}
+            placeholderTextColor={COLORS.white20}
             value={name}
             onChangeText={text => { setLocalName(text); clearError(); }}
             autoCapitalize="words"

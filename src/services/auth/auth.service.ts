@@ -166,7 +166,12 @@ export const createUserProfile = async (data: {
   avatarUrl?: string;
   platform: 'IOS' | 'ANDROID' | 'WEB';
 }) => {
-  const { data: profile, error } = await globalApiClient.post('/users', data);
+  /* console.log('createUserProfile gönderilen data:', data); */
+  const payload = {
+    ...data,
+    avatar: data.avatarUrl,
+  };
+  const { data: profile, error } = await globalApiClient.post('/users', payload);
   if (error) {
     console.error('createUserProfile hata', { error });
     return { profile: undefined, error: toAppError(error) };

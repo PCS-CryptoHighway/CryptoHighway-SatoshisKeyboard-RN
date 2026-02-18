@@ -19,12 +19,16 @@ const BackHeader: React.FC<{
   style?: StyleProp<ViewStyle>;
   onPress: () => void;
   title?: string;
-}> = ({ style, onPress, title }) => {
+  rightComponent?: React.ReactNode;
+}> = ({ style, onPress, title, rightComponent }) => {
   return (
-    <Pressable style={[styles.container, style]} onPress={onPress}>
-      <Icon name="arrow-left" color={COLORS.white} size={20} />
-      {title && <Text style={styles.title}>{title}</Text>}
-    </Pressable>
+    <View style={[styles.container, style]}>
+      <Pressable style={styles.leftSection} onPress={onPress}>
+        <Icon name="arrow-left" color={COLORS.white} size={20} />
+        {title && <Text style={styles.title}>{title}</Text>}
+      </Pressable>
+      {rightComponent && <View>{rightComponent}</View>}
+    </View>
   );
 };
 
@@ -35,12 +39,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: verticalScale(60),
-    justifyContent: 'flex-start',
-    gap: horizontalScale(16),
+    justifyContent: 'space-between',
     width: '100%',
   },
+  leftSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(16),
+  },
   title: {
-    fontSize: moderateScale(18),
+    fontSize: moderateScale(20),
     fontFamily: 'Inter-Bold',
     color: COLORS.white,
   },

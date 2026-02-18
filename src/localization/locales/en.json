@@ -225,9 +225,8 @@
       "verifying": "Verifying..."
     },
     "name": {
-      "header": "Your Name",
-      "subtitle": "Enter your display name.",
-      "placeholder": "Your full name",
+      "header": "Create new account",
+      "placeholder": "Enter your name...",
       "button": "Continue",
       "validation": {
         "minLength": "Name must be at least 2 characters."
@@ -242,36 +241,37 @@
         "minLength": "Username must be at least 3 characters.",
         "maxLength": "Username can be at most 30 characters.",
         "format": "Must start with a letter and contain only letters, numbers, _ or .",
-        "taken": "This username is already taken."
+        "taken": "This username is already taken.",
+        "valid": "Available."
       }
     },
     "password": {
-      "header": "Create Password",
-      "subtitle": "Choose a strong password.",
-      "placeholder": "Your password",
-      "button": "Continue",
-      "strength": {
-        "minLength": "At least 8 characters",
-        "uppercase": "At least one uppercase letter",
-        "lowercase": "At least one lowercase letter",
-        "number": "At least one number",
-        "special": "At least one special character"
+      "header": "Set your password",
+      "placeholder": "New Password",
+      "placeHolderAgain": "New Password (Confirm)",
+      "button": "Create Password",
+      "suggestions": {
+        "title": "Suggestions",
+        "validation": "Use a mix of numbers, letters and symbols in your password.",
+        "security": "We recommend not using personal data like birthdays or names."
       }
     },
     "avatar": {
       "header": "Choose Avatar",
-      "subtitle": "Pick an avatar for your profile.",
-      "button": "Continue",
+      "filters": {
+        "ai": "Robotic",
+        "animals": "Animals",
+        "humans": "Humans"
+      },
+      "button": "Select Avatar",
       "skip": "Skip"
     },
     "final": {
-      "header": "All Set!",
-      "subtitle": "Review your details and start your journey.",
+      "title": "To CryptoHighway",
+      "welcome": "Welcome {{name}}",
+      "subtitle": "It's time to start having fun and earning!",
       "button": "Start",
-      "summaryAvatar": "Avatar",
-      "summaryName": "Name",
-      "summaryUsername": "Username",
-      "summaryEmail": "Email"
+      "footer": "By pressing Start, you agree to CryptoHighway's <bold>Terms of Use</bold> and <bold>Privacy Policy</bold>."
     }
   },
   "storyboard": {

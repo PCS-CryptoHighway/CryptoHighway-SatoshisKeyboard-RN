@@ -32,6 +32,7 @@ const RegEmailScreen: React.FC<Props> = () => {
   const { goBack, navigateTo } = useAppNavigation();
   const { email, setLocalEmail, loading, error, isFilled, clearError, onSubmit } = useRegEmail();
   const keyboardHeight = useKeyboardHeight();
+  const [focused, setFocused] = React.useState(false);
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -46,7 +47,7 @@ const RegEmailScreen: React.FC<Props> = () => {
 
         <Spacer height={verticalScale(24)} />
 
-        <View style={[sharedStyles.inputContainer, error ? sharedStyles.inputContainerError : undefined]}>
+        <View style={[sharedStyles.inputContainer, focused && sharedStyles.inputContainerFocused, error ? sharedStyles.inputContainerError : undefined]}>
           <Icon name="email" size={20} color="none" />
           <TextInput
             style={sharedStyles.textInput}
@@ -57,6 +58,8 @@ const RegEmailScreen: React.FC<Props> = () => {
             autoCapitalize="none"
             keyboardType="email-address"
             autoFocus
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
           />
         </View>
 

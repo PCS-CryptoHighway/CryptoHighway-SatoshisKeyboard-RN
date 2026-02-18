@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useRegistrationStore } from '../../../../store/registrationStore';
 import { checkUsername } from '../../../../services/auth/auth.service';
@@ -19,36 +19,64 @@ export const useRegUsername = () => {
   const [username, setLocalUsername] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isAvailable, setIsAvailable] = useState(false);
+  const [checking, setChecking] = useState(false);
+
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const validation = validateUsername(username);
-  const isFilled = validation.isValid;
+  const isFilled = validation.isValid && isAvailable;
 
   const clearError = useCallback(() => setError(null), []);
 
-  const onSubmit = useCallback(async () => {
-    const { isValid, errorKey } = validateUsername(username);
+  // Debounced username availability check
+  useEffect(() => {
+    setIsAvailable(false);
+
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    const { isValid } = validateUsername(username);
     if (!isValid) {
-      setError(errorKey ?? 'registration.username.validation.format');
+      setChecking(false);
       return;
     }
-    setLoading(true);
-    setError(null);
-    try {
-      const { exists, error: checkError } = await checkUsername(username);
-      if (checkError) {
-        setError('errors.backend.unknown');
-        return;
-      }
-      if (exists) {
-        setError('registration.username.validation.taken');
-        return;
-      }
-      setUsername(username);
-      navigateTo('RegPassword');
-    } finally {
-      setLoading(false);
-    }
-  }, [username, navigateTo, setUsername]);
 
-  return { username, setLocalUsername, loading, error, isFilled, clearError, onSubmit };
+    setChecking(true);
+
+    debounceRef.current = setTimeout(async () => {
+      try {
+        const { exists, error: checkError } = await checkUsername(username);
+        if (checkError) {
+          setError('errors.backend.unknown');
+          setIsAvailable(false);
+          return;
+        }
+        if (exists) {
+          setError('registration.username.validation.taken');
+          setIsAvailable(false);
+        } else {
+          setError(null);
+          setIsAvailable(true);
+        }
+      } finally {
+        setChecking(false);
+      }
+    }, 500);
+
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
+  }, [username]);
+
+  const onSubmit = useCallback(() => {
+    if (!isAvailable) return;
+    setUsername(username);
+    navigateTo('RegPassword');
+  }, [username, isAvailable, navigateTo, setUsername]);
+
+  return { username, setLocalUsername, loading, error, isFilled, isAvailable, checking, clearError, onSubmit };
 };

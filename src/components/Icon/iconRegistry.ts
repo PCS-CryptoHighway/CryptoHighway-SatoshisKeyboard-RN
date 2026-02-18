@@ -92,9 +92,12 @@ import CaretDown from '../../assets/icons/caret-down.svg';
 import ArrowRight from '../../assets/icons/arrow-right.svg';
 import Fish from '../../assets/icons/fish.svg';
 import Danger from '../../assets/icons/danger.svg';
+import Tick from '../../assets/icons/tick.svg';
+import Logo from '../../assets/icons/logo.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
+  'header-logo': Logo,
   'arrow-left': ArrowLeft,
   'calendar-blank': CalendarBlank,
   check: Check,
@@ -183,6 +186,7 @@ export const SvgIconMap = {
   'arrow-right': ArrowRight,
   fish: Fish,
   danger: Danger,
+  tick: Tick,
 } as const;
 
 // ===== PNG ICON MAP =====

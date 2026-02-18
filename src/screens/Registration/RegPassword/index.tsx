@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -20,30 +20,23 @@ import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
-import styles from './styles';
 import { useRegPassword } from './hooks/useRegPassword';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegPassword'>;
-
-interface StrengthItemProps {
-  met: boolean;
-  label: string;
-}
-
-const StrengthItem: React.FC<StrengthItemProps> = ({ met, label }) => (
-  <View style={styles.strengthRow}>
-    <View style={[styles.strengthDot, { backgroundColor: met ? COLORS.cyan : COLORS.white20 }]} />
-    <Text style={[styles.strengthText, { color: met ? COLORS.cyan : COLORS.white40 }]}>{label}</Text>
-  </View>
-);
 
 const RegPasswordScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
-  const { password, setLocalPassword, secureText, toggleSecure, strength, isAllValid, onSubmit } = useRegPassword();
+  const { password, setLocalPassword, passwordConfirm, setLocalPasswordConfirm, secureText, toggleSecure, secureTextConfirm, toggleSecureConfirm, isAllValid, onSubmit } = useRegPassword();
   const keyboardHeight = useKeyboardHeight();
+
+  const [focusedField, setFocusedField] = useState<'password' | 'confirm' | null>(null);
+
+  const handlePasswordFocus = useCallback(() => setFocusedField('password'), []);
+  const handleConfirmFocus = useCallback(() => setFocusedField('confirm'), []);
+  const handleBlur = useCallback(() => setFocusedField(null), []);
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -54,11 +47,10 @@ const RegPasswordScreen: React.FC<Props> = () => {
         showsVerticalScrollIndicator={false}
       >
         <BackHeader onPress={goBack} title={t('registration.password.header')} />
-        <Text style={sharedStyles.subtitle}>{t('registration.password.subtitle')}</Text>
 
         <Spacer height={verticalScale(24)} />
 
-        <View style={sharedStyles.inputContainer}>
+        <View style={[sharedStyles.inputContainer, focusedField === 'password' && sharedStyles.inputContainerFocused]}>
           <Icon name="password" size={20} color="none" />
           <TextInput
             style={sharedStyles.textInput}
@@ -68,18 +60,43 @@ const RegPasswordScreen: React.FC<Props> = () => {
             onChangeText={setLocalPassword}
             secureTextEntry={secureText}
             autoFocus
+            onFocus={handlePasswordFocus}
+            onBlur={handleBlur}
           />
           <Pressable onPress={toggleSecure} hitSlop={8}>
             <Icon name={secureText ? 'password-eye-close' : 'password-eye-open'} size={20} color="none" />
           </Pressable>
         </View>
 
-        <View style={styles.strengthContainer}>
-          <StrengthItem met={strength.hasMinLength} label={t('registration.password.strength.minLength')} />
-          <StrengthItem met={strength.hasUppercase} label={t('registration.password.strength.uppercase')} />
-          <StrengthItem met={strength.hasLowercase} label={t('registration.password.strength.lowercase')} />
-          <StrengthItem met={strength.hasNumber} label={t('registration.password.strength.number')} />
-          <StrengthItem met={strength.hasSpecial} label={t('registration.password.strength.special')} />
+        <Spacer height={verticalScale(12)} />
+
+        <View style={[sharedStyles.inputContainer, focusedField === 'confirm' && sharedStyles.inputContainerFocused]}>
+          <Icon name="password" size={20} color="none" />
+          <TextInput
+            style={sharedStyles.textInput}
+            placeholder={t('registration.password.placeHolderAgain')}
+            placeholderTextColor={COLORS.white40}
+            value={passwordConfirm}
+            onChangeText={setLocalPasswordConfirm}
+            secureTextEntry={secureTextConfirm}
+            onFocus={handleConfirmFocus}
+            onBlur={handleBlur}
+          />
+          <Pressable onPress={toggleSecureConfirm} hitSlop={8}>
+            <Icon name={secureTextConfirm ? 'password-eye-close' : 'password-eye-open'} size={20} color="none" />
+          </Pressable>
+        </View>
+
+        <View style={sharedStyles.infoCard}>
+          <Text style={sharedStyles.infoCardTitle}>{t('registration.password.suggestions.title')}</Text>
+          <View style={sharedStyles.infoCardRow}>
+            <Text style={sharedStyles.infoCardNumber}>1.</Text>
+            <Text style={sharedStyles.infoCardText}>{t('registration.password.suggestions.validation')}</Text>
+          </View>
+          <View style={sharedStyles.infoCardRow}>
+            <Text style={sharedStyles.infoCardNumber}>2.</Text>
+            <Text style={sharedStyles.infoCardText}>{t('registration.password.suggestions.security')}</Text>
+          </View>
         </View>
       </ScrollView>
 

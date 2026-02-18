@@ -224,53 +224,52 @@
       "verifying": "Doğrulanıyor..."
     },
     "name": {
-      "header": "Adınız",
-      "subtitle": "Görünen adınızı girin.",
-      "placeholder": "Adınız ve soyadınız",
+      "header": "Yeni hesap oluşturun",
+      "placeholder": "Adınızı yazın...",
       "button": "Devam Et",
       "validation": {
         "minLength": "Ad en az 2 karakter olmalıdır."
       }
     },
     "username": {
-      "header": "Kullanıcı Adı Seç",
-      "subtitle": "Profiliniz için benzersiz bir kullanıcı adı seçin.",
+      "header": "Kullanıcı adınızı belirleyin",
       "placeholder": "Kullanıcı adı",
       "button": "Devam Et",
       "validation": {
         "minLength": "Kullanıcı adı en az 3 karakter olmalıdır.",
         "maxLength": "Kullanıcı adı en fazla 30 karakter olabilir.",
         "format": "Harf ile başlamalı ve yalnızca harf, rakam, _ veya . içermelidir.",
-        "taken": "Bu kullanıcı adı zaten alınmış."
+        "taken": "Bu kullanıcı adı zaten alınmış.",
+        "valid": "Kullanıma uygun."
       }
     },
     "password": {
-      "header": "Şifre Oluştur",
-      "subtitle": "Güçlü bir şifre seçin.",
-      "placeholder": "Şifreniz",
-      "button": "Devam Et",
-      "strength": {
-        "minLength": "En az 8 karakter",
-        "uppercase": "En az bir büyük harf",
-        "lowercase": "En az bir küçük harf",
-        "number": "En az bir rakam",
-        "special": "En az bir özel karakter"
+      "header": "Şifrenizi belirleyin",
+      "placeholder": "Yeni Şifreniz",
+      "placeHolderAgain": "Yeni Şifreniz (Tekrardan)",
+      "button": "Şifremi Oluştur",
+      "suggestions": {
+        "title": "Öneriler",
+        "validation": "Şifrenizde sayılar, yazılar ve semboller karışık olsun.",
+        "security": "Doğum tarihi, isim-soyisim gibi verileri kullanmamanızı tavsiye ederiz."
       }
     },
     "avatar": {
-      "header": "Avatar Seç",
-      "subtitle": "Profiliniz için bir avatar seçin.",
-      "button": "Devam Et",
+      "header": "Bir avatar Seç",
+      "filters": {
+        "ai": "Robotik",
+        "animals": "Hayvanlar",
+        "humans": "İnsanlar"
+      },
+      "button": "Avatar'ı Seç",
       "skip": "Atla"
     },
     "final": {
-      "header": "Hazırsın!",
-      "subtitle": "Bilgilerini gözden geçir ve yolculuğuna başla.",
+      "title": "CryptoHighway'e",
+      "welcome": "Hoşgeldin {{name}}",
+      "subtitle": "Şimdi eğlenmeye ve kazanmaya başlama zamanı!",
       "button": "Başla",
-      "summaryAvatar": "Avatar",
-      "summaryName": "Ad",
-      "summaryUsername": "Kullanıcı Adı",
-      "summaryEmail": "E-posta"
+      "footer":"Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."
     }
   },
   "storyboard": {

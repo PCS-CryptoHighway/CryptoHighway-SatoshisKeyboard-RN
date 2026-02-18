@@ -27,4 +27,5 @@ export const IMAGES = {
   activityBg: require('../assets/images/activity-bg.png'),
   cryptoMarketBg: require('../assets/images/crypto-market-bg.png'),
   signalBg: require('../assets/images/signal-bg.png'),
+  mainBg: require('../assets/images/main-bg.png'),
 };

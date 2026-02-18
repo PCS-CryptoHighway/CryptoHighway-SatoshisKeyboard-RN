@@ -1,50 +1,76 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
-import { sharedStyles } from '../shared/styles';
+
+const { width, height } = Dimensions.get('window');
 
 export default StyleSheet.create({
-  ...sharedStyles,
-  summaryContainer: {
-    backgroundColor: COLORS.white5,
-    borderRadius: moderateScale(16),
-    paddingHorizontal: horizontalScale(16),
-    paddingVertical: verticalScale(16),
-    gap: verticalScale(12),
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: horizontalScale(12),
-  },
-  summaryAvatar: {
-    width: moderateScale(40),
-    height: moderateScale(40),
-    borderRadius: moderateScale(20),
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  summaryAvatarText: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(16),
-    color: COLORS.dark,
-  },
-  summaryLabel: {
-    fontFamily: 'Inter-Regular',
-    fontSize: moderateScale(12),
-    color: COLORS.white40,
-  },
-  summaryValue: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(14),
-    color: COLORS.white,
-  },
-  summaryItem: {
-    gap: verticalScale(2),
+  container: {
     flex: 1,
+    paddingBottom: verticalScale(16),
   },
-  divider: {
-    height: 1,
-    backgroundColor: COLORS.white10,
+  backgroundImage: {
+    position: 'absolute',
+    width,
+    height,
+    resizeMode: 'cover',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: horizontalScale(24),
+  },
+  logoContainer: {
+    position: 'absolute',
+    top: verticalScale(20),
+    alignSelf: 'center',
+  },
+  avatarContainer: {
+    alignItems: 'center',
+    marginBottom: verticalScale(24),
+  },
+  avatarImage: {
+    width: moderateScale(128),
+    height: moderateScale(128),
+    borderRadius: 100,
+  },
+  titleText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(24),
+    color: COLORS.white,
+    textAlign: 'center',
+  },
+  welcomeText: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(32),
+    color: COLORS.white,
+    textAlign: 'center',
+    marginTop: verticalScale(4),
+  },
+  subtitleText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(14),
+    color: COLORS.white80,
+    textAlign: 'center',
+    marginTop: verticalScale(8),
+    lineHeight: moderateScale(20),
+  },
+  buttonContainer: {
+    width: '100%',
+    marginTop: verticalScale(32),
+  },
+  footerText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+    color: COLORS.white40,
+    textAlign: 'center',
+    lineHeight: moderateScale(16),
+    marginTop: verticalScale(16),
+    paddingHorizontal: horizontalScale(16),
+  },
+  footerBold: {
+    fontFamily: 'Inter-Bold',
+    color: COLORS.white60,
   },
 });

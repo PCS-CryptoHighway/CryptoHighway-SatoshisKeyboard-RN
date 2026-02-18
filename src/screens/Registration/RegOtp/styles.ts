@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { moderateScale, verticalScale } from '../../../utils/metrics';
+import { horizontalScale, moderateScale, verticalScale } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
 import { sharedStyles } from '../shared/styles';
 
@@ -8,7 +8,7 @@ export default StyleSheet.create({
   pinCodeContainer: {
     borderWidth: moderateScale(1),
     borderColor: COLORS.white10,
-    width: moderateScale(64),
+    width: horizontalScale(85),
     height: verticalScale(64),
     borderRadius: moderateScale(16),
     backgroundColor: "transparent",

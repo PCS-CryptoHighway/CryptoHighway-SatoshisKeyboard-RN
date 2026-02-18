@@ -15,10 +15,11 @@ import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { verticalScale, moderateScale } from '../../../utils/metrics';
+import { verticalScale, moderateScale, horizontalScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
+import styles from './styles';
 import { useRegUsername } from './hooks/useRegUsername';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegUsername'>;
@@ -28,8 +29,9 @@ const RegUsernameScreen: React.FC<Props> = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
-  const { username, setLocalUsername, loading, error, isFilled, clearError, onSubmit } = useRegUsername();
+  const { username, setLocalUsername, loading, error, isFilled, isAvailable, checking, clearError, onSubmit } = useRegUsername();
   const keyboardHeight = useKeyboardHeight();
+  const [focused, setFocused] = React.useState(false);
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -40,11 +42,9 @@ const RegUsernameScreen: React.FC<Props> = () => {
         showsVerticalScrollIndicator={false}
       >
         <BackHeader onPress={goBack} title={t('registration.username.header')} />
-        <Text style={sharedStyles.subtitle}>{t('registration.username.subtitle')}</Text>
+        <Spacer height={verticalScale(4)} />
 
-        <Spacer height={verticalScale(24)} />
-
-        <View style={[sharedStyles.inputContainer, error ? sharedStyles.inputContainerError : undefined]}>
+        <View style={[sharedStyles.inputContainer, focused && sharedStyles.inputContainerFocused, error ? sharedStyles.inputContainerError : undefined]}>
           <Icon name="person" size={20} color="none" />
           <TextInput
             style={sharedStyles.textInput}
@@ -55,6 +55,8 @@ const RegUsernameScreen: React.FC<Props> = () => {
             autoCapitalize="none"
             autoCorrect={false}
             autoFocus
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
           />
         </View>
 
@@ -64,13 +66,20 @@ const RegUsernameScreen: React.FC<Props> = () => {
             <Text style={sharedStyles.errorText}>{t(error)}</Text>
           </View>
         )}
+
+        {isAvailable && !error && (
+          <View style={styles.availableContainer}>
+            <Icon name="tick" size={16} />
+            <Text style={styles.availableText}>{t('registration.username.validation.valid')}</Text>
+          </View>
+        )}
       </ScrollView>
 
       <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
         <Button
           label={t('registration.username.button')}
           onPress={onSubmit}
-          loading={loading}
+          loading={loading || checking}
           color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
           style={[
             { height: verticalScale(52) },
