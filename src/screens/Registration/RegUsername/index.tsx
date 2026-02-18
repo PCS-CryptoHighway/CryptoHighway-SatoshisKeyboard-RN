@@ -4,8 +4,6 @@ import {
   Text,
   TextInput,
   ScrollView,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -19,6 +17,7 @@ import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
 import { useRegUsername } from './hooks/useRegUsername';
 
@@ -30,6 +29,7 @@ const RegUsernameScreen: React.FC<Props> = () => {
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { username, setLocalUsername, loading, error, isFilled, clearError, onSubmit } = useRegUsername();
+  const keyboardHeight = useKeyboardHeight();
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -41,7 +41,6 @@ const RegUsernameScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.username.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.username.subtitle')}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 4, total: 7 })}</Text>
 
         <Spacer height={verticalScale(24)} />
 
@@ -67,25 +66,19 @@ const RegUsernameScreen: React.FC<Props> = () => {
         )}
       </ScrollView>
 
-      <KeyboardAvoidingView
-        behavior="padding"
-        enabled={Platform.OS === 'android'}
-        keyboardVerticalOffset={0}
-      >
-        <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: Math.max(insets.bottom, verticalScale(16)) }]}>
-          <Button
-            label={t('registration.username.button')}
-            onPress={onSubmit}
-            loading={loading}
-            color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
-            style={[
-              { height: verticalScale(52) },
-              { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
-            ]}
-          />
-          <Spacer height={verticalScale(16)} />
-        </View>
-      </KeyboardAvoidingView>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
+        <Button
+          label={t('registration.username.button')}
+          onPress={onSubmit}
+          loading={loading}
+          color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
+        <Spacer height={verticalScale(16)} />
+      </View>
     </View>
   );
 };

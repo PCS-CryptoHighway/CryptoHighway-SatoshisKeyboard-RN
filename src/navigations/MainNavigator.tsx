@@ -9,6 +9,7 @@ import LockScreen from '../screens/LockScreen';
 import LimitOrderScreen from '../screens/LimitOrderScreen';
 import LastTransactionScreen from '../screens/LastTransactionScreen';
 import SwapDetailScreen from '../screens/SwapDetailScreen';
+import { COLORS } from '../theme/colors';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -25,6 +26,7 @@ export default function MainNavigator() {
       screenOptions={{
         headerShown: false,
         animationTypeForReplace: 'push',
+        contentStyle: { backgroundColor: COLORS.black2 },
       }}
       screenListeners={({ route }) => ({
         focus: () =>

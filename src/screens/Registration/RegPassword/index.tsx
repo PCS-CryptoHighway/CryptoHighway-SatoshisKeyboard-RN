@@ -4,8 +4,6 @@ import {
   Text,
   TextInput,
   ScrollView,
-  KeyboardAvoidingView,
-  Platform,
   Pressable,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,6 +18,7 @@ import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
 import styles from './styles';
 import { useRegPassword } from './hooks/useRegPassword';
@@ -44,6 +43,7 @@ const RegPasswordScreen: React.FC<Props> = () => {
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { password, setLocalPassword, secureText, toggleSecure, strength, isAllValid, onSubmit } = useRegPassword();
+  const keyboardHeight = useKeyboardHeight();
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -55,7 +55,6 @@ const RegPasswordScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.password.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.password.subtitle')}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 5, total: 7 })}</Text>
 
         <Spacer height={verticalScale(24)} />
 
@@ -84,24 +83,18 @@ const RegPasswordScreen: React.FC<Props> = () => {
         </View>
       </ScrollView>
 
-      <KeyboardAvoidingView
-        behavior="padding"
-        enabled={Platform.OS === 'android'}
-        keyboardVerticalOffset={0}
-      >
-        <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: Math.max(insets.bottom, verticalScale(16)) }]}>
-          <Button
-            label={t('registration.password.button')}
-            onPress={onSubmit}
-            color={isAllValid ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
-            style={[
-              { height: verticalScale(52) },
-              { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
-            ]}
-          />
-          <Spacer height={verticalScale(16)} />
-        </View>
-      </KeyboardAvoidingView>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
+        <Button
+          label={t('registration.password.button')}
+          onPress={onSubmit}
+          color={isAllValid ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
+        <Spacer height={verticalScale(16)} />
+      </View>
     </View>
   );
 };

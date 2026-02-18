@@ -7,12 +7,14 @@ import { OtpInput } from 'react-native-otp-entry';
 import { RegistrationParamList } from '../../../navigations/types';
 import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
+import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { formatMMSS } from '../../../utils/time';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
 import styles from './styles';
 import { useRegOtp } from './hooks/useRegOtp';
@@ -24,7 +26,8 @@ const RegOtpScreen: React.FC<Props> = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
-  const { email, error, loading, remaining, resending, onFilled, handleResend, clearError } = useRegOtp();
+  const { email, code, setCode, isFilled, error, loading, remaining, resending, onFilled, onSubmit, handleResend, clearError } = useRegOtp();
+  const keyboardHeight = useKeyboardHeight();
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -36,7 +39,6 @@ const RegOtpScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.otp.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.otp.subtitle', { email })}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 2, total: 7 })}</Text>
 
         <Spacer height={verticalScale(40)} />
 
@@ -48,12 +50,15 @@ const RegOtpScreen: React.FC<Props> = () => {
             pinCodeContainerStyle: styles.pinCodeContainer,
             pinCodeTextStyle: styles.pinCodeText,
             filledPinCodeContainerStyle: {
-              borderWidth: moderateScale(1.5),
-              borderColor: error ? COLORS.error : COLORS.cyan,
+              borderWidth: moderateScale(1),
+              borderColor: error ? COLORS.error : COLORS.cyan20,
+              backgroundColor: error ? COLORS.error10 : COLORS.white5,
             },
+            focusedPinCodeContainerStyle: styles.pinCodeContainer,
+            focusStickStyle: { backgroundColor: COLORS.white },
           }}
           onFilled={onFilled}
-          onTextChange={() => clearError()}
+          onTextChange={text => { setCode(text); clearError(); }}
         />
 
         {loading && (
@@ -86,6 +91,20 @@ const RegOtpScreen: React.FC<Props> = () => {
           )}
         </View>
       </ScrollView>
+
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
+        <Button
+          label={t('registration.otp.button')}
+          onPress={onSubmit}
+          loading={loading}
+          color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
+        <Spacer height={verticalScale(16)} />
+      </View>
     </View>
   );
 };

@@ -6,16 +6,16 @@ import { sharedStyles } from '../shared/styles';
 export default StyleSheet.create({
   ...sharedStyles,
   pinCodeContainer: {
-    borderBottomWidth: moderateScale(1.5),
-    borderColor: COLORS.white20,
+    borderWidth: moderateScale(1),
+    borderColor: COLORS.white10,
     width: moderateScale(64),
     height: verticalScale(64),
-    borderRadius: moderateScale(12),
-    backgroundColor: COLORS.white5,
+    borderRadius: moderateScale(16),
+    backgroundColor: "transparent",
   },
   pinCodeText: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(24),
+    fontSize: moderateScale(20),
     color: COLORS.white,
   },
   resendRow: {

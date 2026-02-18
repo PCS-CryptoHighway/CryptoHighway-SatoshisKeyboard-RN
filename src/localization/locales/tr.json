@@ -200,20 +200,24 @@
     }
   },
   "registration": {
-    "stepOf": "{{step}} / {{total}}",
     "email": {
-      "header": "Hesap Oluştur",
-      "subtitle": "Başlamak için e-posta adresinizi girin.",
+      "header": "Yeni hesap oluşturun",
+      "subtitle": "CryptoHighway’da yeni hesabınızı oluşturun.",
       "placeholder": "E-posta adresiniz",
       "button": "Devam Et",
+      "footer": {
+        "prefix": "Hesabın var mı? ",
+        "link": "Giriş Yap"
+      },
       "validation": {
         "invalid": "Lütfen geçerli bir e-posta adresi girin.",
         "alreadyExists": "Bu e-posta ile kayıtlı bir hesap zaten var."
       }
     },
     "otp": {
-      "header": "E-postayı Doğrula",
-      "subtitle": "{{email}} adresine doğrulama kodu gönderdik.",
+      "header": "Doğrulama kodunu giriniz",
+      "subtitle": "{{email}} adresinize 4 haneli bir kod gönderdik. Lütfen gelen kutunuzu kontrol edin ve kodu aşağıya girin.",
+      "button": "Kodu Doğrula",
       "resend": "Tekrar Gönder",
       "resendText": "Kodu almadınız mı? ",
       "resendedText": "Kod gönderildi!",

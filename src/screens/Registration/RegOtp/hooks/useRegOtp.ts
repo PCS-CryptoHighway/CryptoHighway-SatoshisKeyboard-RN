@@ -7,10 +7,12 @@ export const useRegOtp = () => {
   const { navigateTo } = useAppNavigation();
   const email = useRegistrationStore(state => state.email);
 
+  const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [remaining, setRemaining] = useState(0);
   const [resending, setResending] = useState(false);
+  const isFilled = code.length === 4;
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const clearTimer = useCallback(() => {
@@ -74,5 +76,9 @@ export const useRegOtp = () => {
 
   const clearError = useCallback(() => setError(null), []);
 
-  return { email, error, loading, remaining, resending, onFilled, handleResend, clearError };
+  const onSubmit = useCallback(() => {
+    if (isFilled) onFilled(code);
+  }, [isFilled, code, onFilled]);
+
+  return { email, code, setCode, isFilled, error, loading, remaining, resending, onFilled, onSubmit, handleResend, clearError };
 };

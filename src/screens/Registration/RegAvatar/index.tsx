@@ -38,7 +38,6 @@ const RegAvatarScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.avatar.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.avatar.subtitle')}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 6, total: 7 })}</Text>
 
         <Spacer height={verticalScale(32)} />
 

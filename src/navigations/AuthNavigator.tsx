@@ -9,12 +9,13 @@ import ResetPasswordScreen from '../screens/ResetPasswordScreen';
 import CreatePasswordScreen from '../screens/CreatePasswordScreen';
 import StoryboardScreen from '../screens/StoryboardScreen';
 import RegistrationNavigator from './RegistrationNavigator';
+import { COLORS } from '../theme/colors';
 const AuthStack = createNativeStackNavigator<AuthParamList>();
 
 export default function AuthNavigator() {
   return (
     <AuthStack.Navigator
-      screenOptions={{ headerShown: false }}
+      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.black2 } }}
       initialRouteName="Onboarding"
     >
       <AuthStack.Screen name="Onboarding" component={OnboardingScreen} />

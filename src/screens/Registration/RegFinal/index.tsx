@@ -41,7 +41,6 @@ const RegFinalScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.final.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.final.subtitle')}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 7, total: 7 })}</Text>
 
         <Spacer height={verticalScale(32)} />
 

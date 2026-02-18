@@ -201,12 +201,15 @@
     }
   },
   "registration": {
-    "stepOf": "{{step}} / {{total}}",
     "email": {
       "header": "Create Account",
       "subtitle": "Enter your email address to get started.",
       "placeholder": "Your email address",
       "button": "Continue",
+      "footer": {
+        "prefix": "Already have an account? ",
+        "link": "Sign In"
+      },
       "validation": {
         "invalid": "Please enter a valid email address.",
         "alreadyExists": "An account with this email already exists."
@@ -215,6 +218,7 @@
     "otp": {
       "header": "Verify Email",
       "subtitle": "We sent a verification code to {{email}}",
+      "button": "Verify Code",
       "resend": "Resend",
       "resendText": "Didn't receive a code? ",
       "resendedText": "Code sent!",

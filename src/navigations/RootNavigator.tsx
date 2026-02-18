@@ -11,6 +11,7 @@ import DeviceInfo from 'react-native-device-info';
 import { useTranslation } from 'react-i18next';
 import AdminNavigator from './AdminNavigator';
 import FloatingAdminSwitch from '../components/Admin/FloatingAdminSwitch';
+import { COLORS } from '../theme/colors';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
@@ -59,7 +60,8 @@ export default function RootNavigator() {
         screenOptions={{
           headerShown: false,
           statusBarStyle: 'light',
-          statusBarBackgroundColor: '#121212',
+          statusBarBackgroundColor: COLORS.black2,
+          contentStyle: { backgroundColor: COLORS.black2 },
         }}
       >
         <RootStack.Screen
@@ -76,7 +78,8 @@ export default function RootNavigator() {
         screenOptions={{
           headerShown: false,
           statusBarStyle: 'light',
-          statusBarBackgroundColor: '#121212',
+          statusBarBackgroundColor: COLORS.black2,
+          contentStyle: { backgroundColor: COLORS.black2 },
         }}
       >
         {isAuthenticated ? (

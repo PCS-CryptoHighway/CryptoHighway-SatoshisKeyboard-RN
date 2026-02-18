@@ -1,6 +1,7 @@
 import {
   NavigationContainer,
   useNavigationContainerRef,
+  DarkTheme,
 } from '@react-navigation/native';
 import RootNavigator from './RootNavigator';
 import AppProvider from '../providers/AppProvider';
@@ -17,6 +18,20 @@ import { useAppInfo } from '../hook/app.hook';
 import { useAppStore } from '../store/appStore';
 import DeviceInfo from 'react-native-device-info';
 import Sidebar from '../components/Sidebar';
+import { COLORS } from '../theme/colors';
+
+/**
+ * Custom dark navigation theme to prevent white flash during screen transitions.
+ * Overrides React Navigation's default white background with the app's dark background.
+ */
+const appNavigationTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: COLORS.black2,
+    card: COLORS.black2,
+  },
+};
 
 export default function AppNavigator() {
   const { token } = useSocketToken();
@@ -93,6 +108,7 @@ export default function AppNavigator() {
         <PositionsFeedHandler />
         <NavigationContainer
           ref={navigationRef}
+          theme={appNavigationTheme}
           onReady={() => {
             const routeName = navigationRef.getCurrentRoute()?.name ?? null;
             currentRouteNameRef.current = routeName;

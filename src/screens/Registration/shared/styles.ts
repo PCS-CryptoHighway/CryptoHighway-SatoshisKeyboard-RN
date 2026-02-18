@@ -17,13 +17,6 @@ export const sharedStyles = StyleSheet.create({
     marginLeft: moderateScale(20) + horizontalScale(16),
     marginTop: verticalScale(4),
   },
-  stepIndicator: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(12),
-    color: COLORS.white40,
-    textAlign: 'right',
-    paddingRight: horizontalScale(4),
-  },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',

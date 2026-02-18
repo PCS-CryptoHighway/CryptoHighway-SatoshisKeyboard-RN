@@ -7,6 +7,7 @@ import RegUsernameScreen from '../screens/Registration/RegUsername';
 import RegPasswordScreen from '../screens/Registration/RegPassword';
 import RegAvatarScreen from '../screens/Registration/RegAvatar';
 import RegFinalScreen from '../screens/Registration/RegFinal';
+import { COLORS } from '../theme/colors';
 
 const RegStack = createNativeStackNavigator<RegistrationParamList>();
 
@@ -16,6 +17,7 @@ export default function RegistrationNavigator() {
       screenOptions={{
         headerShown: false,
         animation: 'slide_from_right',
+        contentStyle: { backgroundColor: COLORS.black2 },
       }}
       initialRouteName="RegEmail"
     >

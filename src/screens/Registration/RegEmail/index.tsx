@@ -4,8 +4,6 @@ import {
   Text,
   TextInput,
   ScrollView,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -15,11 +13,14 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
+import SocialSectionV2 from '../../../components/Auth/SocialSectionV2';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';
+import styles from './styles';
 import { useRegEmail } from './hooks/useRegEmail';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegEmail'>;
@@ -28,8 +29,9 @@ const RegEmailScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const { goBack } = useAppNavigation();
+  const { goBack, navigateTo } = useAppNavigation();
   const { email, setLocalEmail, loading, error, isFilled, clearError, onSubmit } = useRegEmail();
+  const keyboardHeight = useKeyboardHeight();
 
   return (
     <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
@@ -41,7 +43,6 @@ const RegEmailScreen: React.FC<Props> = () => {
       >
         <BackHeader onPress={goBack} title={t('registration.email.header')} />
         <Text style={sharedStyles.subtitle}>{t('registration.email.subtitle')}</Text>
-        <Text style={[sharedStyles.stepIndicator, { marginTop: verticalScale(4) }]}>{t('registration.stepOf', { step: 1, total: 7 })}</Text>
 
         <Spacer height={verticalScale(24)} />
 
@@ -65,27 +66,40 @@ const RegEmailScreen: React.FC<Props> = () => {
             <Text style={sharedStyles.errorText}>{t(error)}</Text>
           </View>
         )}
+
+        <Spacer height={verticalScale(24)} />
+
+        <View style={styles.divider}>
+          <View style={styles.dividerLine} />
+          <Text style={styles.dividerText}>{t('common.or')}</Text>
+          <View style={styles.dividerLine} />
+        </View>
+
+        <Spacer height={verticalScale(16)} />
+
+        <SocialSectionV2 style={{ justifyContent: 'center' }} />
       </ScrollView>
 
-      <KeyboardAvoidingView
-        behavior="padding"
-        enabled={Platform.OS === 'android'}
-        keyboardVerticalOffset={0}
-      >
-        <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: Math.max(insets.bottom, verticalScale(16)) }]}>
-          <Button
-            label={t('registration.email.button')}
-            onPress={onSubmit}
-            loading={loading}
-            color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
-            style={[
-              { height: verticalScale(52) },
-              { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
-            ]}
-          />
-          <Spacer height={verticalScale(16)} />
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
+        <Button
+          label={t('registration.email.button')}
+          onPress={onSubmit}
+          loading={loading}
+          color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          style={[
+            { height: verticalScale(52) },
+            { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
+          ]}
+        />
+        <Spacer height={verticalScale(16)} />
+        <View style={styles.footerRow}>
+          <Text style={styles.footerText}>{t('registration.email.footer.prefix')}</Text>
+          <Text style={styles.footerLink} onPress={() => navigateTo('SignIn')}>
+            {t('registration.email.footer.link')}
+          </Text>
         </View>
-      </KeyboardAvoidingView>
+        <Spacer height={verticalScale(16)} />
+      </View>
     </View>
   );
 };
