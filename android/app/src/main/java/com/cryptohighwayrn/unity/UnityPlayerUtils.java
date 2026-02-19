@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.os.Looper;
+import android.view.Choreographer;
 
 import com.unity3d.player.IUnityPlayerLifecycleEvents;
 import com.unity3d.player.UnityPlayer;
@@ -81,7 +82,7 @@ public class UnityPlayerUtils {
         if (pauseAfterDetach) {
             player.onPause();
         }
-        removeUnityViewFromParent();
+        removeUnityViewFromParentNextFrame();
 
         synchronized (LOCK) {
             isViewAttached = false;
@@ -100,7 +101,7 @@ public class UnityPlayerUtils {
             if (pauseAfterDetach) {
                 player.onPause();
             }
-            group.removeView(player);
+            removeUnityViewFromGroupNextFrame(group, player);
             synchronized (LOCK) {
                 isViewAttached = false;
             }
@@ -115,5 +116,24 @@ public class UnityPlayerUtils {
                 ((ViewGroup) parent).removeView(player);
             }
         }
+    }
+
+    private static void removeUnityViewFromParentNextFrame() {
+        Choreographer.getInstance()
+            .postFrameCallback(
+                frameTimeNanos -> {
+                    removeUnityViewFromParent();
+                });
+    }
+
+    private static void removeUnityViewFromGroupNextFrame(ViewGroup group, UnityPlayer player) {
+        Choreographer.getInstance()
+            .postFrameCallback(
+                frameTimeNanos -> {
+                    ViewParent parent = player.getParent();
+                    if (parent == group) {
+                        group.removeView(player);
+                    }
+                });
     }
 }

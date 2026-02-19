@@ -86,8 +86,11 @@ const MergeFallScreen = () => {
     console.log('[Bridge] Message received:', message);
 
     if (message === 'GAME_UNLOAD') {
-       // Oyun bitti, Terminal'e dön
-       setSelectedModule('Terminal');
+      // Pause first to stop rendering before detaching SurfaceView.
+      unityRef.current?.pause();
+      setTimeout(() => {
+        setSelectedModule('Terminal');
+      }, 32);
     }
   };
 
