@@ -63,7 +63,7 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
   MergeFall: {
     id: 'MergeFall',
     label: 'MergeFall',
-    state: 'locked',
+    state: 'active',
     lockMessage:
       "The merge is coming! Prepare for a strategic falling puzzle game that will test your reflexes and planning. We're polishing the blocks for the ultimate drop!",
   },

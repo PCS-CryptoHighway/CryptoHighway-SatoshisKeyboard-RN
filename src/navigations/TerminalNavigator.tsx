@@ -20,6 +20,7 @@ import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
+import MergeFallScreen from '../screens/MergeFallScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
@@ -39,6 +40,8 @@ const getMainScreenComponent = (moduleId: ModuleId) => {
       return MarketScreen;
     case 'Signal':
       return SignalScreen;
+    case 'MergeFall':
+      return MergeFallScreen;
     default:
       return TerminalScreenV2;
   }

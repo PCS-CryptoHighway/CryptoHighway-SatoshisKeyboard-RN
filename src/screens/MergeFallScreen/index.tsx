@@ -1,14 +1,50 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import React, { useRef, useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import UnityView, { UnityViewRef } from '../../components/UnityView';
+import { useFocusEffect } from '@react-navigation/native';
 
-const MergeFall = () => {
-  const { t } = useTranslation();
+const MergeFallScreen = () => {
+  const unityRef = useRef<UnityViewRef>(null);
+
+  // Focus olduğunda oyunu devam ettir, blur olduğunda duraklat
+  useFocusEffect(
+    React.useCallback(() => {
+      unityRef.current?.resume();
+      
+      return () => {
+        unityRef.current?.pause();
+      };
+    }, [])
+  );
+
+  const handleUnityMessage = (message: string) => {
+    console.log('Message from Unity (MergeFall):', message);
+    
+    // Örnek: Oyun bitti mesajı gelirse bir şeyler yapabiliriz
+    if (message === 'GAME_OVER') {
+      // Handle game over
+    }
+  };
+
   return (
-    <View>
-      <Text>{t('mergeFall.title')}</Text>
+    <View style={styles.container}>
+      <UnityView
+        ref={unityRef}
+        style={styles.unityView}
+        onUnityMessage={handleUnityMessage}
+      />
     </View>
   );
 };
 
-export default MergeFall;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  unityView: {
+    flex: 1,
+  },
+});
+
+export default MergeFallScreen;
