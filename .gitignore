@@ -35,7 +35,6 @@ local.properties
 !debug.keystore
 .kotlin/
 upload-keystore.jks
-gradle.properties
 
 # node.js
 #
