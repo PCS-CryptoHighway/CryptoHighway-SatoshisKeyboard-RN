@@ -114,6 +114,9 @@ const TerminalNavigator = () => {
         initialRouteName="ModuleMain"
         backBehavior="initialRoute"
         screenOptions={{
+          lazy: true,
+          detachInactiveScreens: true,
+          freezeOnBlur: true,
           tabBarStyle: {
             backgroundColor: theme.colors.background2,
             height: tabBarHeight,
@@ -160,6 +163,7 @@ const TerminalNavigator = () => {
           name="ModuleMain"
           component={MainScreen}
           options={{
+            unmountOnBlur: true,
             headerTitle: moduleConfig.label,
             headerShown:
               selectedModule &&

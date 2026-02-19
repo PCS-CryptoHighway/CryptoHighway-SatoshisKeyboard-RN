@@ -86,6 +86,28 @@ export const checkUsername = async (username: string) => {
   return { exists, error: undefined };
 };
 
+export const checkUserExistence = async (email: string) => {
+  const { data, error } = await apiClient.post<{ exists: boolean }>(
+    '/auth/check-user-existence',
+    { email },
+  );
+
+  if (error) {
+    if (!error.status || error.status >= 500) {
+      console.error('checkUserExistence failed', { error });
+    } else {
+      console.warn('checkUserExistence failed (client)', { error });
+    }
+    return { exists: undefined, error: toAppError(error) };
+  }
+
+  const exists =
+    (data as any)?.exists ??
+    (typeof (data as any) === 'boolean' ? (data as any) : undefined);
+
+  return { exists, error: undefined };
+};
+
 export const signInWithPassword = async (email: string, password: string) => {
   try {
     console.debug('Kullanıcı kayıt yapıyor...', {

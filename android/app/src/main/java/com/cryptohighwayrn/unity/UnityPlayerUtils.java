@@ -1,50 +1,119 @@
 package com.cryptohighwayrn.unity;
 
 import android.app.Activity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.os.Looper;
 
+import com.unity3d.player.IUnityPlayerLifecycleEvents;
 import com.unity3d.player.UnityPlayer;
 
 public class UnityPlayerUtils {
+    private static final Object LOCK = new Object();
     private static UnityPlayer mUnityPlayer;
+    private static boolean isViewAttached;
+
+    public static UnityPlayer getOrCreateUnityPlayer(Activity activity) {
+        synchronized (LOCK) {
+            if (mUnityPlayer == null && activity instanceof IUnityPlayerLifecycleEvents) {
+                mUnityPlayer = new UnityPlayer(activity, (IUnityPlayerLifecycleEvents) activity);
+            }
+            return mUnityPlayer;
+        }
+    }
 
     public static void setUnityPlayer(UnityPlayer player) {
-        mUnityPlayer = player;
+        synchronized (LOCK) {
+            mUnityPlayer = player;
+        }
     }
 
     public static UnityPlayer getUnityPlayer() {
-        return mUnityPlayer;
+        synchronized (LOCK) {
+            return mUnityPlayer;
+        }
     }
 
-    public static View getUnityView() {
-        if (mUnityPlayer != null) {
-            return mUnityPlayer.getView(); // getView() might be deprecated in newer Unity versions? No, it's usually frame layout or surface view.
-            // Actually UnityPlayer extends FrameLayout in many versions or has a getView().
-            // Wait, UnityPlayer IS a FrameLayout.
+    public static boolean isUnityViewAttached() {
+        synchronized (LOCK) {
+            return isViewAttached;
         }
-        return null;
     }
-    
-    // Add logic to detach unity player from its current parent
-    public static void removeUnityViewFromParent() {
-        if (mUnityPlayer != null) {
-            ViewParent parent = mUnityPlayer.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(mUnityPlayer);
+
+    public static void runOnUiThread(Activity activity, Runnable runnable) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            runnable.run();
+            return;
+        }
+        activity.runOnUiThread(runnable);
+    }
+
+    public static void attachUnityPlayerToGroup(ViewGroup group) {
+        UnityPlayer player = getUnityPlayer();
+        if (player == null) {
+            return;
+        }
+
+        removeUnityViewFromParent();
+
+        if (player.getParent() != group) {
+            group.addView(
+                player,
+                new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+
+        player.requestFocus();
+        player.windowFocusChanged(true);
+        synchronized (LOCK) {
+            isViewAttached = true;
+        }
+    }
+
+    public static void detachUnityPlayerFromParent(boolean pauseAfterDetach) {
+        UnityPlayer player = getUnityPlayer();
+        if (player == null) {
+            return;
+        }
+
+        removeUnityViewFromParent();
+        player.windowFocusChanged(false);
+        if (pauseAfterDetach) {
+            player.onPause();
+        }
+
+        synchronized (LOCK) {
+            isViewAttached = false;
+        }
+    }
+
+    public static void detachUnityPlayerFromGroup(ViewGroup group, boolean pauseAfterDetach) {
+        UnityPlayer player = getUnityPlayer();
+        if (player == null) {
+            return;
+        }
+
+        ViewParent parent = player.getParent();
+        if (parent == group) {
+            group.removeView(player);
+            player.windowFocusChanged(false);
+            if (pauseAfterDetach) {
+                player.onPause();
+            }
+            synchronized (LOCK) {
+                isViewAttached = false;
             }
         }
     }
-    
-    public static void addUnityViewToGroup(ViewGroup group) {
-        removeUnityViewFromParent();
-        if (mUnityPlayer != null) {
-             group.addView(mUnityPlayer, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-             mUnityPlayer.requestFocus();
-             mUnityPlayer.windowFocusChanged(true);
+
+    private static void removeUnityViewFromParent() {
+        UnityPlayer player = getUnityPlayer();
+        if (player != null) {
+            ViewParent parent = player.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(player);
+            }
         }
     }
 }

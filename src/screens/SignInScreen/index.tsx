@@ -47,7 +47,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [navigation]);
 
   const handleRegister = useCallback(() => {
-    navigateTo('Registration');
+    // Nested navigation: Registration (Parent) -> RegUsername (Child)
+    // "RegUsername" direkt çağrılamaz çünkü RegistrationNavigator henüz mount edilmemiştir.
+    // @ts-ignore
+    navigateTo('Registration', { screen: 'RegUsername' });
   }, [navigateTo]);
 
   return (
@@ -95,8 +98,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
       {/* Button ve Footer ScrollView DIŞINDA */}
     <KeyboardAvoidingView
-      behavior="padding"
-      enabled={Platform.OS === 'android'}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      enabled={Platform.OS === 'ios'}
       keyboardVerticalOffset={0}
     >
       <View style={{

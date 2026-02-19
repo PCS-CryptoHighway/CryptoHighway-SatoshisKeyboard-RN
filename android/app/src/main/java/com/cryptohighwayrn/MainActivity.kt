@@ -4,16 +4,13 @@ import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
-import android.os.Bundle;
+import android.os.Bundle
 
 import com.unity3d.player.IUnityPlayerLifecycleEvents
-import com.unity3d.player.UnityPlayer
 import com.cryptohighwayrn.unity.UnityPlayerUtils
-import android.content.Intent
 import android.content.res.Configuration
 
 class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
-  private var mUnityPlayer: UnityPlayer? = null
 
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule
@@ -29,10 +26,6 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    // Initialize UnityPlayer
-    mUnityPlayer = UnityPlayer(this, this)
-    UnityPlayerUtils.setUnityPlayer(mUnityPlayer)
-
     setTheme(R.style.AppTheme)
     super.onCreate(null) // React Native handles savedInstanceState
   }
@@ -47,40 +40,55 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
   }
 
   // Forward lifecycle events to UnityPlayer
+  override fun onStart() {
+    super.onStart()
+    UnityPlayerUtils.getUnityPlayer()?.onStart()
+  }
+
+  override fun onStop() {
+    UnityPlayerUtils.getUnityPlayer()?.onStop()
+    super.onStop()
+  }
+
   override fun onPause() {
     super.onPause()
-    mUnityPlayer?.onPause()
+    UnityPlayerUtils.getUnityPlayer()?.onPause()
   }
 
   override fun onResume() {
     super.onResume()
-    mUnityPlayer?.onResume()
+    if (UnityPlayerUtils.isUnityViewAttached()) {
+      UnityPlayerUtils.getUnityPlayer()?.onResume()
+    }
   }
 
   override fun onDestroy() {
-    mUnityPlayer?.destroy()
+    UnityPlayerUtils.getUnityPlayer()?.destroy()
+    UnityPlayerUtils.setUnityPlayer(null)
     super.onDestroy()
   }
 
   override fun onLowMemory() {
     super.onLowMemory()
-    mUnityPlayer?.lowMemory()
+    UnityPlayerUtils.getUnityPlayer()?.lowMemory()
   }
 
   override fun onTrimMemory(level: Int) {
     super.onTrimMemory(level)
     if (level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) {
-      mUnityPlayer?.lowMemory()
+      UnityPlayerUtils.getUnityPlayer()?.lowMemory()
     }
   }
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
-    mUnityPlayer?.windowFocusChanged(hasFocus)
+    if (UnityPlayerUtils.isUnityViewAttached()) {
+      UnityPlayerUtils.getUnityPlayer()?.windowFocusChanged(hasFocus)
+    }
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
-    mUnityPlayer?.configurationChanged(newConfig)
+    UnityPlayerUtils.getUnityPlayer()?.configurationChanged(newConfig)
   }
 }
