@@ -64,10 +64,13 @@ public class UnityModule extends ReactContextBaseJavaModule {
 
     // Called from Unity (C#)
     public static void onMessageFromUnity(String message) {
+        android.util.Log.d("UnityModule", "onMessageFromUnity: " + message);
         if (reactContext != null) {
             reactContext
                 .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
                 .emit("onUnityMessage", message);
+        } else {
+            android.util.Log.e("UnityModule", "reactContext is NULL, cannot emit message!");
         }
     }
 }

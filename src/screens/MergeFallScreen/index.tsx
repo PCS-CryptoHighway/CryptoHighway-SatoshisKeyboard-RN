@@ -1,28 +1,75 @@
-import React, { useRef, useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import UnityView, { UnityViewRef } from '../../components/UnityView';
-import { useFocusEffect } from '@react-navigation/native';
+import { useRef, useCallback } from 'react';
+import { useAuthStore } from '../../store/authStore';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useQueryClient } from '@tanstack/react-query';
+
+const REFRESH_INTERVAL = 15 * 60 * 1000;
 
 const MergeFallScreen = () => {
   const unityRef = useRef<UnityViewRef>(null);
+  const user = useAuthStore(s => s.user);
+  const queryClient = useQueryClient();
+  const navigation = useNavigation();
 
-  // Focus olduğunda oyunu devam ettir, blur olduğunda duraklat
+  const sendTokenToUnity = useCallback(async () => {
+    if (!unityRef.current || !user) return;
+    try {
+      const idToken = await user.getIdToken();
+
+      console.log('[UnityBridge] Sending fresh token to Unity...');
+
+      // GameObject: MergeFall
+      // Method: MergeFallLoadData
+      // Msg: JSON { idToken, userId }
+      unityRef.current.postMessage(
+        'MergeFall',
+        'MergeFallLoadData',
+        JSON.stringify({ idToken, userId: user.uid }),
+      );
+    } catch (e) {
+      console.warn('[UnityBridge] token/post error', e);
+    }
+  }, [user]);
+
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
+      console.log('Unity Screen Focused');
+      
+      // Resume Unity
       unityRef.current?.resume();
       
+      // Token gönder (Unity hazır olunca alacak)
+      // Kısa bir gecikme Unity'nin sahneyi yüklemesine yardımcı olabilir
+      setTimeout(() => {
+          sendTokenToUnity();
+      }, 1000);
+
+      const intervalId = setInterval(() => {
+        sendTokenToUnity();
+      }, REFRESH_INTERVAL);
+
       return () => {
+        console.log('Unity Screen Unfocused - Clearing Interval');
+        clearInterval(intervalId);
+        
+        // Pause Unity
         unityRef.current?.pause();
+        
+        // Wallet'ı güncel tutmak için sayfadan çıkınca invalidate et
+        if (user?.uid) {
+          queryClient.invalidateQueries({ queryKey: ['wallet', user.uid] });
+        }
       };
-    }, [])
+    }, [sendTokenToUnity, queryClient, user?.uid]),
   );
 
   const handleUnityMessage = (message: string) => {
-    console.log('Message from Unity (MergeFall):', message);
-    
-    // Örnek: Oyun bitti mesajı gelirse bir şeyler yapabiliriz
-    if (message === 'GAME_OVER') {
-      // Handle game over
+    console.log('[Bridge] Message received:', message);
+
+    if (message === 'GAME_UNLOAD') {
+      if (navigation.canGoBack()) navigation.goBack();
     }
   };
 
