@@ -11,10 +11,9 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        // TODO: Unity streaming assets uncomment this line
-        // flatDir {
-        //     dirs "${project(':unityLibrary').projectDir}/libs"
-        // }
+        flatDir {
+            dirs "${project(':unityLibrary').projectDir}/libs"
+        }
     }
     dependencies {
         classpath("com.android.tools.build:gradle")
