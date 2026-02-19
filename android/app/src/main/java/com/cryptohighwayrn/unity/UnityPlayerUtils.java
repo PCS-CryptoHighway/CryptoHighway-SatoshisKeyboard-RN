@@ -77,11 +77,11 @@ public class UnityPlayerUtils {
             return;
         }
 
-        removeUnityViewFromParent();
         player.windowFocusChanged(false);
         if (pauseAfterDetach) {
             player.onPause();
         }
+        removeUnityViewFromParent();
 
         synchronized (LOCK) {
             isViewAttached = false;
@@ -96,11 +96,11 @@ public class UnityPlayerUtils {
 
         ViewParent parent = player.getParent();
         if (parent == group) {
-            group.removeView(player);
             player.windowFocusChanged(false);
             if (pauseAfterDetach) {
                 player.onPause();
             }
+            group.removeView(player);
             synchronized (LOCK) {
                 isViewAttached = false;
             }
