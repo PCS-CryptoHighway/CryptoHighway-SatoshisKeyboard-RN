@@ -4,6 +4,7 @@ import { useRef, useCallback } from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
+import { useModuleStore } from '../../store/moduleStore';
 
 const REFRESH_INTERVAL = 15 * 60 * 1000;
 
@@ -12,6 +13,7 @@ const MergeFallScreen = () => {
   const user = useAuthStore(s => s.user);
   const queryClient = useQueryClient();
   const navigation = useNavigation();
+  const setSelectedModule = useModuleStore(s => s.setSelectedModule);
 
   const sendTokenToUnity = useCallback(async () => {
     if (!unityRef.current || !user) return;
@@ -69,7 +71,8 @@ const MergeFallScreen = () => {
     console.log('[Bridge] Message received:', message);
 
     if (message === 'GAME_UNLOAD') {
-      if (navigation.canGoBack()) navigation.goBack();
+       // Oyun bitti, Terminal'e dön
+       setSelectedModule('Terminal');
     }
   };
 

@@ -42,8 +42,9 @@ public class UnityModule extends ReactContextBaseJavaModule {
             UnityPlayer.currentActivity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    if (UnityPlayer.currentActivity instanceof Activity) {
-                        // ((UnityPlayerActivity) UnityPlayer.currentActivity).mUnityPlayer.pause();
+                    UnityPlayer player = UnityPlayerUtils.getUnityPlayer();
+                    if (player != null) {
+                        player.onPause();
                     }
                 }
             });
@@ -56,7 +57,10 @@ public class UnityModule extends ReactContextBaseJavaModule {
              UnityPlayer.currentActivity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    // Resume logic if needed
+                    UnityPlayer player = UnityPlayerUtils.getUnityPlayer();
+                    if (player != null) {
+                        player.onResume();
+                    }
                 }
             });
         }
