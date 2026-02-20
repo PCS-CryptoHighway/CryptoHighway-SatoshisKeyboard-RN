@@ -15,22 +15,14 @@ import android.content.res.Configuration
 
 class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
-  /**
-   * Returns the name of the main component registered from JavaScript. This is used to schedule
-   * rendering of the component.
-   */
   override fun getMainComponentName(): String = "CryptoHighway"
 
-  /**
-   * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
-   * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
-   */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     setTheme(R.style.AppTheme)
-    super.onCreate(null) // React Native handles savedInstanceState
+    super.onCreate(null)
     enforceStatusBarConfig()
   }
 
@@ -64,8 +56,6 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
     }
-    // Unity's onResume may alter system UI flags — revert immediately
-    enforceStatusBarConfig()
   }
 
   override fun onDestroy() {
@@ -88,11 +78,10 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
-    if (UnityPlayerUtils.isUnityViewAttached()) {
-      UnityPlayerUtils.getUnityPlayer()?.windowFocusChanged(hasFocus)
-    }
-    // Unity's windowFocusChanged modifies system UI flags — revert immediately
-    enforceStatusBarConfig()
+    // NOTE: We intentionally do NOT forward windowFocusChanged to UnityPlayer.
+    // Unity uses this callback to enter immersive/fullscreen mode, which
+    // modifies system UI flags and shifts the entire React Native layout.
+    // onResume/onPause already handle Unity's rendering lifecycle.
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
@@ -101,17 +90,14 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
   }
 
   /**
-   * Force the status bar configuration that React Native expects.
-   * Unity's internal code sets SYSTEM_UI_FLAG_FULLSCREEN / IMMERSIVE flags
-   * which shifts the entire RN layout down by the status bar height (~24dp).
-   * This method reverts those flags every time Unity touches them.
+   * Set the translucent status bar layout that React Native expects.
+   * Called once in onCreate. No longer needs to fight Unity because
+   * we no longer call player.windowFocusChanged() anywhere.
    */
   @Suppress("DEPRECATION")
   private fun enforceStatusBarConfig() {
     window.apply {
-      // Clear any fullscreen flags Unity may have added
       clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
-      // Ensure translucent status bar (matches RN's StatusBar translucent prop)
       addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
       statusBarColor = Color.TRANSPARENT
       decorView.systemUiVisibility =

@@ -72,16 +72,11 @@ public class UnityPlayerUtils {
         }
 
         player.requestFocus();
-        player.windowFocusChanged(true);
+        // NOTE: We intentionally do NOT call player.windowFocusChanged(true).
+        // That triggers Unity's internal immersive mode setup which modifies
+        // the Activity's system UI flags, causing the entire RN layout to shift.
+        // requestFocus() handles touch input; onResume() handles rendering.
         player.onResume();
-
-        // Unity's windowFocusChanged + onResume modify the Activity's system UI
-        // flags (fullscreen/immersive) which shifts the entire RN layout.
-        // Re-apply the correct flags immediately after.
-        Activity activity = getActivityFromView(group);
-        if (activity != null) {
-            enforceStatusBar(activity);
-        }
 
         synchronized (LOCK) {
             isViewAttached = true;
@@ -94,7 +89,6 @@ public class UnityPlayerUtils {
             return;
         }
 
-        player.windowFocusChanged(false);
         if (pauseAfterDetach) {
             player.onPause();
         }
@@ -113,7 +107,6 @@ public class UnityPlayerUtils {
 
         ViewParent parent = player.getParent();
         if (parent == group) {
-            player.windowFocusChanged(false);
             if (pauseAfterDetach) {
                 player.onPause();
             }
