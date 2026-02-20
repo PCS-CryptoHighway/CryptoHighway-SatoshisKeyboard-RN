@@ -1,8 +1,12 @@
 package com.cryptohighwayrn.unity;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.Window;
+import android.view.WindowManager;
 import android.os.Looper;
 import android.view.Choreographer;
 
@@ -18,6 +22,8 @@ public class UnityPlayerUtils {
         synchronized (LOCK) {
             if (mUnityPlayer == null && activity instanceof IUnityPlayerLifecycleEvents) {
                 mUnityPlayer = new UnityPlayer(activity, (IUnityPlayerLifecycleEvents) activity);
+                // Unity player constructor may set system UI flags — revert
+                enforceStatusBar(activity);
             }
             return mUnityPlayer;
         }
@@ -68,6 +74,15 @@ public class UnityPlayerUtils {
         player.requestFocus();
         player.windowFocusChanged(true);
         player.onResume();
+
+        // Unity's windowFocusChanged + onResume modify the Activity's system UI
+        // flags (fullscreen/immersive) which shifts the entire RN layout.
+        // Re-apply the correct flags immediately after.
+        Activity activity = getActivityFromView(group);
+        if (activity != null) {
+            enforceStatusBar(activity);
+        }
+
         synchronized (LOCK) {
             isViewAttached = true;
         }
@@ -107,6 +122,41 @@ public class UnityPlayerUtils {
                 isViewAttached = false;
             }
         }
+    }
+
+    // ── Status bar enforcement ─────────────────────────────────────────
+
+    /**
+     * Re-apply the translucent status bar configuration that React Native expects.
+     * Must be called after any Unity operation that may modify system UI flags.
+     */
+    @SuppressWarnings("deprecation")
+    static void enforceStatusBar(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        Window window = activity.getWindow();
+        if (window == null) return;
+
+        window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.getDecorView().setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+    }
+
+    // ── Internal helpers ───────────────────────────────────────────────
+
+    private static Activity getActivityFromView(View view) {
+        if (view.getContext() instanceof Activity) {
+            return (Activity) view.getContext();
+        }
+        // ThemedReactContext wraps the Activity — try unwrapping
+        if (view.getContext() instanceof android.content.ContextWrapper) {
+            android.content.Context base = ((android.content.ContextWrapper) view.getContext()).getBaseContext();
+            if (base instanceof Activity) {
+                return (Activity) base;
+            }
+        }
+        return null;
     }
 
     private static void removeUnityViewFromParent() {

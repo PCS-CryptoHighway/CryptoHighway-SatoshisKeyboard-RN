@@ -7,6 +7,14 @@ import {
 } from '../../../services/marketplace/marketplace.types';
 
 export type FilterType = 'merchants' | 'time' | 'camel';
+export type LimitExpiryPreset = '15m' | '1h' | '4h' | '24h' | 'never' | 'custom';
+
+const EXPIRY_MS_MAP: Record<Exclude<LimitExpiryPreset, 'never' | 'custom'>, number> = {
+  '15m': 15 * 60 * 1000,
+  '1h': 60 * 60 * 1000,
+  '4h': 4 * 60 * 60 * 1000,
+  '24h': 24 * 60 * 60 * 1000,
+};
 
 // Integer quantity için binlik ayırıcılı format
 export const formatQuantity = (value: number): string => {
@@ -34,9 +42,14 @@ interface TerminalState {
   selectedPair: ITradePair | null;
   tradeMode: MarketOrderSide; // 'BUY' | 'SELL'
   limitPrice: number;
+  limitExpiryPreset: LimitExpiryPreset;
+  customLimitExpiryAt: string | null;
   setSelectedPair: (pair: ITradePair | null) => void;
   toggleTradeMode: () => void;
   setLimitPrice: (price: number) => void;
+  setLimitExpiryPreset: (preset: LimitExpiryPreset) => void;
+  setCustomLimitExpiryAt: (iso: string | null) => void;
+  buildLimitExpiryPayload: () => string | 'never' | null;
 }
 
 export const useTerminalStore = create<TerminalState>()(
@@ -61,12 +74,16 @@ export const useTerminalStore = create<TerminalState>()(
       selectedPair: null,
       tradeMode: 'BUY',
       limitPrice: 0,
+      limitExpiryPreset: '1h',
+      customLimitExpiryAt: null,
       setSelectedPair: pair =>
         set({
           selectedPair: pair,
           quantity: 0,
           maxQuantity: 0,
           limitPrice: pair?.lastPrice ? parseFloat(pair.lastPrice) : 0,
+          limitExpiryPreset: '1h',
+          customLimitExpiryAt: null,
         }),
       toggleTradeMode: () =>
         set(state => ({
@@ -75,6 +92,17 @@ export const useTerminalStore = create<TerminalState>()(
         })),
 
       setLimitPrice: (price: number) => set({ limitPrice: price }),
+      setLimitExpiryPreset: preset => set({ limitExpiryPreset: preset }),
+      setCustomLimitExpiryAt: iso => set({ customLimitExpiryAt: iso }),
+      buildLimitExpiryPayload: () => {
+        const { limitExpiryPreset, customLimitExpiryAt } = get();
+        if (limitExpiryPreset === 'never') return 'never';
+        if (limitExpiryPreset === 'custom') return customLimitExpiryAt;
+
+        const expiryMs = EXPIRY_MS_MAP[limitExpiryPreset];
+        if (!expiryMs) return null;
+        return new Date(Date.now() + expiryMs).toISOString();
+      },
 
       // Quantity state (persist edilmez)
       quantity: 0,

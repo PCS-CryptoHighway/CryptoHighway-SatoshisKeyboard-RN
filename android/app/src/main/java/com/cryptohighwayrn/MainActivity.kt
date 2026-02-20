@@ -5,6 +5,9 @@ import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import android.os.Bundle
+import android.graphics.Color
+import android.view.View
+import android.view.WindowManager
 
 import com.unity3d.player.IUnityPlayerLifecycleEvents
 import com.cryptohighwayrn.unity.UnityPlayerUtils
@@ -28,6 +31,7 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
   override fun onCreate(savedInstanceState: Bundle?) {
     setTheme(R.style.AppTheme)
     super.onCreate(null) // React Native handles savedInstanceState
+    enforceStatusBarConfig()
   }
 
   // IUnityPlayerLifecycleEvents implementation
@@ -60,6 +64,8 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
     }
+    // Unity's onResume may alter system UI flags — revert immediately
+    enforceStatusBarConfig()
   }
 
   override fun onDestroy() {
@@ -85,10 +91,31 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.windowFocusChanged(hasFocus)
     }
+    // Unity's windowFocusChanged modifies system UI flags — revert immediately
+    enforceStatusBarConfig()
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
     UnityPlayerUtils.getUnityPlayer()?.configurationChanged(newConfig)
+  }
+
+  /**
+   * Force the status bar configuration that React Native expects.
+   * Unity's internal code sets SYSTEM_UI_FLAG_FULLSCREEN / IMMERSIVE flags
+   * which shifts the entire RN layout down by the status bar height (~24dp).
+   * This method reverts those flags every time Unity touches them.
+   */
+  @Suppress("DEPRECATION")
+  private fun enforceStatusBarConfig() {
+    window.apply {
+      // Clear any fullscreen flags Unity may have added
+      clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+      // Ensure translucent status bar (matches RN's StatusBar translucent prop)
+      addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+      statusBarColor = Color.TRANSPARENT
+      decorView.systemUiVisibility =
+        View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+    }
   }
 }

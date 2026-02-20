@@ -90,6 +90,7 @@ export interface IMarketOrder {
   quantity: number;
   filledQuantity: number;
   remainingQty: number;
+  expiresAt: string | null;
   createdAt: string;
   filledAt: string | null;
   cancelledAt: string | null;
@@ -120,6 +121,7 @@ export interface CreateLimitOrderPayload {
   type: 'LIMIT';
   price: string;
   quantity: number;
+  expiresAt: string | 'never';
 }
 
 export interface MarketBuyPayload {

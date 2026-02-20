@@ -1,14 +1,16 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, Pressable, Text } from 'react-native';
 import { Button } from '../../../../components/Button';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import {
   moderateScale,
   verticalScale,
   horizontalScale,
 } from '../../../../utils/metrics';
 import Numpad from '../../../../components/Numpad';
-import { useTerminalStore } from '../../store/terminalStore';
+import {
+  LimitExpiryPreset,
+  useTerminalStore,
+} from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
 import {
   useMarketSnapshot,
@@ -50,8 +52,16 @@ const NUMPAD_LAYOUT = [
   ],
 ];
 
+const LIMIT_EXPIRY_OPTIONS: Array<{ key: LimitExpiryPreset; label: string }> = [
+  { key: '15m', label: '15m' },
+  { key: '1h', label: '1h' },
+  { key: '4h', label: '4h' },
+  { key: '24h', label: '24h' },
+  { key: 'never', label: 'Never' },
+  { key: 'custom', label: 'Custom' },
+];
+
 const Action = () => {
-  const { theme } = useTheme();
   const { t } = useTranslation();
   const { data: userItemsData } = useUserItems();
 
@@ -66,6 +76,11 @@ const Action = () => {
   const quantity = useTerminalStore(s => s.quantity);
   const activeFilter = useTerminalStore(s => s.activeFilter);
   const limitPrice = useTerminalStore(s => s.limitPrice);
+  const limitExpiryPreset = useTerminalStore(s => s.limitExpiryPreset);
+  const customLimitExpiryAt = useTerminalStore(s => s.customLimitExpiryAt);
+  const setLimitExpiryPreset = useTerminalStore(s => s.setLimitExpiryPreset);
+  const setCustomLimitExpiryAt = useTerminalStore(s => s.setCustomLimitExpiryAt);
+  const buildLimitExpiryPayload = useTerminalStore(s => s.buildLimitExpiryPayload);
 
   // Mutation hooks
   const marketBuyMutation = useMarketBuy();
@@ -259,6 +274,22 @@ const Action = () => {
         return;
       }
 
+      const expiresAt = buildLimitExpiryPayload();
+      if (!expiresAt) {
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: 'Error',
+          message: 'Please set order expiry',
+        });
+        return;
+      }
+
       try {
         await createOrderMutation.mutateAsync({
           tradePairId: selectedPair.id,
@@ -266,8 +297,13 @@ const Action = () => {
           price: limitPrice.toString(),
           quantity: quantity,
           type: 'LIMIT',
+          expiresAt,
         });
 
+        const expiryLabel =
+          expiresAt === 'never'
+            ? 'Never'
+            : new Date(expiresAt).toLocaleString();
         SheetAPI.open('notice', {
           icon: (
             <Image
@@ -277,7 +313,7 @@ const Action = () => {
             />
           ),
           title: 'Success',
-          message: `Limit order created: ${tradeMode} ${quantity} ${selectedPair.baseItemName} @ ${limitPrice}`,
+          message: `Limit order created: ${tradeMode} ${quantity} ${selectedPair.baseItemName} @ ${limitPrice} until ${expiryLabel}`,
         });
         clear();
       } catch (error: any) {
@@ -377,7 +413,86 @@ const Action = () => {
     }
   };
 
-  const isLoading = marketBuyMutation.isPending || marketSellMutation.isPending;
+  const openCustomExpiryForm = () => {
+    const baseDate = customLimitExpiryAt
+      ? new Date(customLimitExpiryAt)
+      : new Date(Date.now() + 60 * 60 * 1000);
+
+    SheetAPI.open(
+      'form',
+      {
+        title: 'Custom Expiry (Local Time)',
+        submitLabel: 'Set Expiry',
+        fields: [
+          { key: 'year', type: 'number', label: 'Year' },
+          { key: 'month', type: 'number', label: 'Month (1-12)' },
+          { key: 'day', type: 'number', label: 'Day' },
+          { key: 'hour', type: 'number', label: 'Hour (0-23)' },
+          { key: 'minute', type: 'number', label: 'Minute (0-59)' },
+        ],
+        defaultValues: {
+          year: baseDate.getFullYear(),
+          month: baseDate.getMonth() + 1,
+          day: baseDate.getDate(),
+          hour: baseDate.getHours(),
+          minute: baseDate.getMinutes(),
+        },
+        onSubmit: async values => {
+          const year = Number(values.year);
+          const month = Number(values.month);
+          const day = Number(values.day);
+          const hour = Number(values.hour);
+          const minute = Number(values.minute);
+
+          if (
+            !Number.isInteger(year) ||
+            !Number.isInteger(month) ||
+            !Number.isInteger(day) ||
+            !Number.isInteger(hour) ||
+            !Number.isInteger(minute)
+          ) {
+            return { ok: false as const, error: 'Invalid date values' };
+          }
+
+          const localDate = new Date(year, month - 1, day, hour, minute, 0, 0);
+          if (
+            localDate.getFullYear() !== year ||
+            localDate.getMonth() !== month - 1 ||
+            localDate.getDate() !== day ||
+            localDate.getHours() !== hour ||
+            localDate.getMinutes() !== minute
+          ) {
+            return { ok: false as const, error: 'Invalid date' };
+          }
+
+          if (localDate.getTime() <= Date.now()) {
+            return { ok: false as const, error: 'Expiry must be in the future' };
+          }
+
+          setCustomLimitExpiryAt(localDate.toISOString());
+          setLimitExpiryPreset('custom');
+          return { ok: true as const };
+        },
+      },
+      {
+        snapPoints: ['60%'],
+        initialSnapIndex: 0,
+      },
+    );
+  };
+
+  const onPressExpiryOption = (key: LimitExpiryPreset) => {
+    if (key === 'custom') {
+      openCustomExpiryForm();
+      return;
+    }
+    setLimitExpiryPreset(key);
+  };
+
+  const isLoading =
+    marketBuyMutation.isPending ||
+    marketSellMutation.isPending ||
+    createOrderMutation.isPending;
 
   // Button label - BUY/SELL moduna göre değişir
   const actionLabel = tradeMode === 'BUY' ? 'Buy' : 'Sell';
@@ -388,15 +503,49 @@ const Action = () => {
 
   return (
     <View style={styles.container}>
+      {activeFilter === 'time' && (
+        <View style={styles.expiryContainer}>
+          <Text style={styles.expiryLabel}>Order Expiry</Text>
+          <View style={styles.expiryOptionsRow}>
+            {LIMIT_EXPIRY_OPTIONS.map(option => {
+              const selected = option.key === limitExpiryPreset;
+              return (
+                <Pressable
+                  key={option.key}
+                  onPress={() => onPressExpiryOption(option.key)}
+                  style={[
+                    styles.expiryChip,
+                    selected && { borderColor: COLORS.cyan },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.expiryChipText,
+                      selected && { color: COLORS.cyan },
+                    ]}
+                  >
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          {limitExpiryPreset === 'custom' && (
+            <Text style={styles.customExpiryValue}>
+              {customLimitExpiryAt
+                ? `Until ${new Date(customLimitExpiryAt).toLocaleString()}`
+                : 'Select custom expiry'}
+            </Text>
+          )}
+        </View>
+      )}
       <Button
         label={actionLabel}
         filled={true}
         color={actionColor}
-        style={[
-          { height: verticalScale(48), borderRadius: moderateScale(12) },
-          { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(20) },
-        ]}
+        style={[styles.actionButton, styles.actionButtonText]}
         onPress={handleActionPress}
+        loading={isLoading}
       />
       <Numpad layout={NUMPAD_LAYOUT} onPress={handleNumpadPress} />
     </View>
@@ -408,6 +557,46 @@ export default Action;
 const styles = StyleSheet.create({
   container: {
     marginTop: verticalScale(8),
+  },
+  actionButton: {
+    height: verticalScale(48),
+    borderRadius: moderateScale(12),
+  },
+  actionButtonText: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(20),
+  },
+  expiryContainer: {
+    marginBottom: verticalScale(12),
+    gap: verticalScale(8),
+  },
+  expiryLabel: {
+    color: COLORS.white60,
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(12),
+  },
+  expiryOptionsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: moderateScale(8),
+  },
+  expiryChip: {
+    borderWidth: 1,
+    borderColor: COLORS.white10,
+    borderRadius: moderateScale(8),
+    paddingHorizontal: horizontalScale(10),
+    paddingVertical: verticalScale(6),
+    backgroundColor: COLORS.white5,
+  },
+  expiryChipText: {
+    color: COLORS.white60,
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(11),
+  },
+  customExpiryValue: {
+    color: COLORS.white60,
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(11),
   },
   numpadContainer: {
     marginTop: verticalScale(12),
