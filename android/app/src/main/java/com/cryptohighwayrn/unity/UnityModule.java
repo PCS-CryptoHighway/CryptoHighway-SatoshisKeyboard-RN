@@ -1,6 +1,7 @@
 package com.cryptohighwayrn.unity;
 
 import android.app.Activity;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -14,6 +15,7 @@ import com.unity3d.player.UnityPlayer;
 import java.lang.ref.WeakReference;
 
 public class UnityModule extends ReactContextBaseJavaModule {
+    private static final String TAG = "UnityModule";
     // WeakReference prevents the static field from leaking the Activity/Context
     // when the React host is recreated (e.g. configuration change).
     private static WeakReference<ReactApplicationContext> reactContextRef;
@@ -35,6 +37,14 @@ public class UnityModule extends ReactContextBaseJavaModule {
 
     @ReactMethod
     public void postMessage(String gameObject, String methodName, String message) {
+        Log.d(
+            TAG,
+            "postMessage gameObject="
+                + gameObject
+                + " method="
+                + methodName
+                + " messageLen="
+                + (message != null ? message.length() : 0));
         withUnityPlayer(
             true,
             player -> UnityPlayer.UnitySendMessage(gameObject, methodName, message));
@@ -42,11 +52,13 @@ public class UnityModule extends ReactContextBaseJavaModule {
 
     @ReactMethod
     public void pause() {
+        Log.d(TAG, "pause");
         withUnityPlayer(false, UnityPlayer::onPause);
     }
 
     @ReactMethod
     public void resume() {
+        Log.d(TAG, "resume");
         withUnityPlayer(true, UnityPlayer::onResume);
     }
 
@@ -58,20 +70,21 @@ public class UnityModule extends ReactContextBaseJavaModule {
      */
     @ReactMethod
     public void preWarmUnity() {
+        Log.d(TAG, "preWarmUnity");
         withUnityPlayer(true, UnityPlayer::onPause);
     }
 
     // ── Unity → RN message bridge ──────────────────────────────────────────
 
     public static void onMessageFromUnity(String message) {
-        android.util.Log.d("UnityModule", "onMessageFromUnity: " + message);
+        Log.d(TAG, "onMessageFromUnity: " + message);
         ReactApplicationContext context = reactContextRef != null ? reactContextRef.get() : null;
         if (context != null) {
             context
                 .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
                 .emit("onUnityMessage", message);
         } else {
-            android.util.Log.e("UnityModule", "reactContext is NULL (GC'd or not set), cannot emit message!");
+            Log.e(TAG, "reactContext is NULL (GC'd or not set), cannot emit message!");
         }
     }
 
@@ -79,7 +92,21 @@ public class UnityModule extends ReactContextBaseJavaModule {
 
     private void withUnityPlayer(boolean createIfNeeded, UnityPlayerOperation operation) {
         Activity activity = getCurrentActivity();
+        UnityPlayer existingPlayer = UnityPlayerUtils.getUnityPlayer();
         if (!(activity instanceof IUnityPlayerLifecycleEvents)) {
+            if (existingPlayer != null) {
+                Log.w(
+                    TAG,
+                    "withUnityPlayer: currentActivity unavailable, using existing player "
+                        + "(createIfNeeded="
+                        + createIfNeeded
+                        + ")");
+                UnityPlayerUtils.runOnMainThread(() -> operation.run(existingPlayer));
+            } else if (createIfNeeded) {
+                Log.e(TAG, "withUnityPlayer: currentActivity unavailable, cannot create player");
+            } else {
+                Log.d(TAG, "withUnityPlayer: no-op (player missing and createIfNeeded=false)");
+            }
             return;
         }
 
@@ -92,6 +119,13 @@ public class UnityModule extends ReactContextBaseJavaModule {
                         : UnityPlayerUtils.getUnityPlayer();
                 if (player != null) {
                     operation.run(player);
+                } else {
+                    Log.w(
+                        TAG,
+                        "withUnityPlayer: player is null after lookup "
+                            + "(createIfNeeded="
+                            + createIfNeeded
+                            + ")");
                 }
             });
     }

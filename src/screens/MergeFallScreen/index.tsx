@@ -15,9 +15,6 @@ const MergeFallScreen = () => {
 
   useUnityScene({
     sceneName: 'MergeFall',
-    gameObject: 'MergeFall',
-    loadDataMethod: 'MergeFallLoadData',
-    restartMethod: 'OnMessageFromReact',
     onGameUnload: handleGameUnload,
   });
 

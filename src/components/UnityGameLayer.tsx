@@ -13,6 +13,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
+import { useModuleStore } from '../store/moduleStore';
 import { useAppStore } from '../store/appStore';
 import {
   registerUnityRef,
@@ -23,18 +24,28 @@ import {
 const UnityGameLayer: React.FC = () => {
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
+  const selectedModule = useModuleStore(s => s.selectedModule);
   const splashFinished = useAppStore(s => s.splashFinished);
   const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
-
   // Once a Unity scene has been requested we mount the native view.
   // We never unmount it again to avoid SurfaceView destroy/recreate flicker.
   const [nativeViewMounted, setNativeViewMounted] = useState(false);
 
   useEffect(() => {
-    if (activeScene && splashFinished && !nativeViewMounted) {
+    // Mount the native Unity view as soon as:
+    // 1) splash is finished AND
+    // 2) either a Unity scene is active OR selected module is a Unity module.
+    // This avoids race conditions where activeScene flips before mount.
+    const unityModuleSelected =
+      selectedModule === 'MergeFall' || selectedModule === 'MineRift';
+    if (splashFinished && (activeScene !== null || unityModuleSelected) && !nativeViewMounted) {
+      console.log('[UnityGameLayer] Mounting native UnityView', {
+        activeScene,
+        selectedModule,
+      });
       setNativeViewMounted(true);
     }
-  }, [activeScene, splashFinished, nativeViewMounted]);
+  }, [activeScene, splashFinished, nativeViewMounted, selectedModule]);
 
   // Register the ref with the bridge singleton
   useEffect(() => {
@@ -44,14 +55,23 @@ const UnityGameLayer: React.FC = () => {
     }
   }, [nativeViewMounted]);
 
-  // Intercept global Unity messages before routing to active scene handler.
-  // This catches system-level messages like ROUTER_AVAILABLE.
+  // ROUTER_AVAILABLE is intercepted here (not forwarded to scene handlers).
+  // All other messages are dispatched to the active scene's handler.
   const handleUnityMessage = useCallback(
     (message: string) => {
-      if (message === 'ROUTER_AVAILABLE') {
-        console.log('[UnityGameLayer] SceneRouter detected — switching to router protocol');
+      const normalizedMessage = message
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z_]/g, '');
+      const isRouterAvailableMessage =
+        normalizedMessage.includes('ROUTER') &&
+        (normalizedMessage.includes('AVAILABLE') ||
+          normalizedMessage.includes('READY'));
+
+      if (isRouterAvailableMessage) {
+        console.log('[UnityGameLayer] Router available message received:', message);
         setRouterAvailable(true);
-        return; // Don't forward system messages to scene handlers
+        return;
       }
       dispatchUnityMessage(message);
     },

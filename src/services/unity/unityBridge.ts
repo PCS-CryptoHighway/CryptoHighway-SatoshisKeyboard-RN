@@ -13,9 +13,19 @@ const { UnityModule } = NativeModules;
 // ---------------------------------------------------------------------------
 
 let viewRef: React.RefObject<UnityViewRef | null> | null = null;
+const pendingCommands: Array<{
+  gameObject: string;
+  methodName: string;
+  message: string;
+}> = [];
+let pendingLifecycle: 'pause' | 'resume' | null = null;
+const MAX_PENDING_COMMANDS = 64;
 
 export function registerUnityRef(ref: React.RefObject<UnityViewRef | null>) {
   viewRef = ref;
+  flushPending();
+  setTimeout(flushPending, 0);
+  setTimeout(flushPending, 300);
 }
 
 export function unregisterUnityRef() {
@@ -31,15 +41,36 @@ export function postMessage(
   methodName: string,
   message: string,
 ) {
-  viewRef?.current?.postMessage(gameObject, methodName, message);
+  const unity = viewRef?.current;
+  if (unity) {
+    unity.postMessage(gameObject, methodName, message);
+    return;
+  }
+
+  if (pendingCommands.length >= MAX_PENDING_COMMANDS) {
+    pendingCommands.shift();
+  }
+  pendingCommands.push({ gameObject, methodName, message });
 }
 
 export function pauseUnity() {
-  viewRef?.current?.pause();
+  const unity = viewRef?.current;
+  if (unity) {
+    unity.pause();
+    pendingLifecycle = null;
+    return;
+  }
+  pendingLifecycle = 'pause';
 }
 
 export function resumeUnity() {
-  viewRef?.current?.resume();
+  const unity = viewRef?.current;
+  if (unity) {
+    unity.resume();
+    pendingLifecycle = null;
+    return;
+  }
+  pendingLifecycle = 'resume';
 }
 
 /**
@@ -70,4 +101,24 @@ export function setMessageHandler(handler: MessageHandler | null) {
  */
 export function dispatchUnityMessage(message: string) {
   activeHandler?.(message);
+}
+
+function flushPending() {
+  const unity = viewRef?.current;
+  if (!unity) return;
+
+  if (pendingLifecycle) {
+    if (pendingLifecycle === 'resume') {
+      unity.resume();
+    } else {
+      unity.pause();
+    }
+    pendingLifecycle = null;
+  }
+
+  while (pendingCommands.length > 0) {
+    const command = pendingCommands.shift();
+    if (!command) continue;
+    unity.postMessage(command.gameObject, command.methodName, command.message);
+  }
 }

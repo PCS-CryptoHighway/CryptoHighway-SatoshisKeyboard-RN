@@ -19,9 +19,9 @@ interface UnityStoreState {
   /** UnityPlayer native instance has been created at least once */
   playerInitialized: boolean;
   /**
-   * Whether Unity's SceneRouter is available.
+   * SceneRouter is alive and ready to receive LoadScene commands.
    * Set to true when Unity sends 'ROUTER_AVAILABLE' on startup.
-   * When false, the legacy direct-message protocol is used.
+   * Stays true for the lifetime of the session (Unity doesn't restart).
    */
   routerAvailable: boolean;
 

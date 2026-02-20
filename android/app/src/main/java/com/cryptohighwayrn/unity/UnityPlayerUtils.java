@@ -8,6 +8,7 @@ import android.view.ViewParent;
 import android.view.Window;
 import android.view.WindowManager;
 import android.os.Looper;
+import android.os.Handler;
 import android.view.Choreographer;
 
 import com.unity3d.player.IUnityPlayerLifecycleEvents;
@@ -48,11 +49,23 @@ public class UnityPlayerUtils {
     }
 
     public static void runOnUiThread(Activity activity, Runnable runnable) {
+        if (activity == null) {
+            runOnMainThread(runnable);
+            return;
+        }
         if (Looper.myLooper() == Looper.getMainLooper()) {
             runnable.run();
             return;
         }
         activity.runOnUiThread(runnable);
+    }
+
+    public static void runOnMainThread(Runnable runnable) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            runnable.run();
+            return;
+        }
+        new Handler(Looper.getMainLooper()).post(runnable);
     }
 
     public static void attachUnityPlayerToGroup(ViewGroup group) {
@@ -138,16 +151,21 @@ public class UnityPlayerUtils {
 
     // ── Internal helpers ───────────────────────────────────────────────
 
-    private static Activity getActivityFromView(View view) {
-        if (view.getContext() instanceof Activity) {
-            return (Activity) view.getContext();
-        }
-        // ThemedReactContext wraps the Activity — try unwrapping
-        if (view.getContext() instanceof android.content.ContextWrapper) {
-            android.content.Context base = ((android.content.ContextWrapper) view.getContext()).getBaseContext();
-            if (base instanceof Activity) {
-                return (Activity) base;
+    public static Activity resolveActivity(android.content.Context context) {
+        android.content.Context current = context;
+        while (current instanceof android.content.ContextWrapper) {
+            if (current instanceof Activity) {
+                return (Activity) current;
             }
+            android.content.Context base =
+                ((android.content.ContextWrapper) current).getBaseContext();
+            if (base == current) {
+                break;
+            }
+            current = base;
+        }
+        if (current instanceof Activity) {
+            return (Activity) current;
         }
         return null;
     }
