@@ -18,18 +18,27 @@ interface UnityStoreState {
   sceneReady: boolean;
   /** UnityPlayer native instance has been created at least once */
   playerInitialized: boolean;
+  /**
+   * Whether Unity's SceneRouter is available.
+   * Set to true when Unity sends 'ROUTER_AVAILABLE' on startup.
+   * When false, the legacy direct-message protocol is used.
+   */
+  routerAvailable: boolean;
 
   setActiveScene: (scene: string | null) => void;
   setSceneReady: (ready: boolean) => void;
   setPlayerInitialized: (initialized: boolean) => void;
+  setRouterAvailable: (available: boolean) => void;
 }
 
 export const useUnityStore = create<UnityStoreState>(set => ({
   activeScene: null,
   sceneReady: false,
   playerInitialized: false,
+  routerAvailable: false,
 
   setActiveScene: scene => set({ activeScene: scene, sceneReady: false }),
   setSceneReady: ready => set({ sceneReady: ready }),
   setPlayerInitialized: initialized => set({ playerInitialized: initialized }),
+  setRouterAvailable: available => set({ routerAvailable: available }),
 }));

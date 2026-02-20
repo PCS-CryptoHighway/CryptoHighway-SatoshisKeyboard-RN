@@ -13,6 +13,24 @@
 
 ---
 
+## Otomatik Uyumluluk (Backward Compatibility)
+
+RN tarafı **dual-mode** çalışır — SceneRouter olsun ya da olmasın:
+
+| Durum | RN Davranışı |
+|-------|-------------|
+| Unity **SceneRouter yok** (mevcut durum) | Eski format: `postMessage('MergeFall', 'MergeFallLoadData', ...)` — her şey eskisi gibi çalışır |
+| Unity **SceneRouter var** (yeni export) | Yeni format: `postMessage('SceneRouter', 'LoadScene', 'MergeFall')` — otomatik geçer |
+
+**Nasıl çalışıyor:** Unity başladığında SceneRouter varsa `ROUTER_AVAILABLE` mesajı gönderir. RN bu mesajı alırsa yeni protokole geçer. Mesaj gelmezse eski protokolde kalır. **Hiçbir config, flag veya build farkı gerekmez.**
+
+Bu sayede:
+- Lansmana **SceneRouter olmadan** çıkabilirsiniz — MergeFall aynen çalışır
+- Unity ekibi hazır olduğunda yeni export yüklersiniz — RN otomatik algılar
+- İki güncellemenin aynı anda çıkması **gerekmez**
+
+---
+
 ## Genel Mimari
 
 React Native tarafında artık **tek bir UnityPlayer** ve **tek bir UnityView** kullanılıyor. Bu view hiçbir zaman destroy edilmiyor — sadece pause/resume ve show/hide yapılıyor. Scene geçişleri tamamen **mesaj tabanlı** olacak.
@@ -75,6 +93,13 @@ public class SceneRouter : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // RN'e SceneRouter'ın mevcut olduğunu bildir.
+        // RN bu mesajı alırsa yeni protokolü (LoadScene/UnloadScene) kullanır.
+        // Bu mesaj gelmezse RN eski protokolü kullanmaya devam eder.
+        // Yani bu satır sayesinde Unity güncellemesi ile RN güncellemesinin
+        // aynı anda çıkması GEREKMEZ — her ikisi bağımsız deploy edilebilir.
+        SendMessageToHost("ROUTER_AVAILABLE");
     }
 
     // ── RN'den çağrılacak metodlar ──────────────────────────────

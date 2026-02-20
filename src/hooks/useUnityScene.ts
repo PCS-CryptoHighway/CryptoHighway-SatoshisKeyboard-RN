@@ -1,11 +1,16 @@
 // src/hooks/useUnityScene.ts
 //
-// Reusable hook that manages the full lifecycle of a Unity scene:
-//   - Activates/deactivates the scene via unityStore
-//   - Resumes/pauses the Unity player on focus/blur
-//   - Sends authentication token on focus + periodic refresh
-//   - Routes Unity→RN messages to the provided handler
-//   - Cleans up on blur/unmount
+// Reusable hook that manages the full lifecycle of a Unity scene.
+//
+// DUAL-MODE: Automatically detects whether Unity's SceneRouter is available.
+//   - SceneRouter available (routerAvailable=true):
+//       Uses SceneRouter protocol — LoadScene/UnloadScene/ReceiveToken
+//   - SceneRouter NOT available (routerAvailable=false):
+//       Uses legacy protocol — direct postMessage to the game's GameObject
+//
+// This allows shipping with or without SceneRouter. When the Unity team
+// deploys the SceneRouter update, the app switches automatically — no
+// RN code changes or config toggles needed.
 
 import { useCallback, useEffect, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -24,11 +29,11 @@ const TOKEN_REFRESH_INTERVAL = 15 * 60 * 1000; // 15 min
 export interface UnitySceneConfig {
   /** Unity scene / module identifier (e.g. 'MergeFall') */
   sceneName: string;
-  /** GameObject that receives the load-data message */
+  /** GameObject that receives the load-data message (legacy mode) */
   gameObject: string;
-  /** Method name on the GameObject for receiving auth data */
+  /** Method name on the GameObject for receiving auth data (legacy mode) */
   loadDataMethod: string;
-  /** Method name on the GameObject for the restart command */
+  /** Method name on the GameObject for the restart command (legacy mode) */
   restartMethod?: string;
   /** Callback when Unity sends a message (optional, raw handler) */
   onMessage?: (message: string) => void;
@@ -50,32 +55,38 @@ export function useUnityScene(config: UnitySceneConfig) {
   const queryClient = useQueryClient();
   const setActiveScene = useUnityStore(s => s.setActiveScene);
   const setSceneReady = useUnityStore(s => s.setSceneReady);
+  const routerAvailable = useUnityStore(s => s.routerAvailable);
 
   // Keep latest callbacks in refs to avoid re-triggering useFocusEffect
   const onMessageRef = useRef(onMessage);
   const onGameUnloadRef = useRef(onGameUnload);
-  useEffect(() => {
-    onMessageRef.current = onMessage;
-  }, [onMessage]);
-  useEffect(() => {
-    onGameUnloadRef.current = onGameUnload;
-  }, [onGameUnload]);
+  const routerAvailableRef = useRef(routerAvailable);
+  useEffect(() => { onMessageRef.current = onMessage; }, [onMessage]);
+  useEffect(() => { onGameUnloadRef.current = onGameUnload; }, [onGameUnload]);
+  useEffect(() => { routerAvailableRef.current = routerAvailable; }, [routerAvailable]);
+
+  // ── Token sending (works in both modes) ──────────────────────
 
   const sendTokenToUnity = useCallback(async () => {
     if (!user) return;
     try {
       const idToken = await user.getIdToken();
-      postMessage(
-        gameObject,
-        loadDataMethod,
-        JSON.stringify({ idToken, userId: user.uid }),
-      );
+      const payload = JSON.stringify({ idToken, userId: user.uid });
+
+      if (routerAvailableRef.current) {
+        // SceneRouter mode: token goes through the router
+        postMessage('SceneRouter', 'ReceiveToken', payload);
+      } else {
+        // Legacy mode: token goes directly to the game object
+        postMessage(gameObject, loadDataMethod, payload);
+      }
     } catch (e) {
       console.warn(`[UnityBridge:${sceneName}] token/post error`, e);
     }
   }, [user, gameObject, loadDataMethod, sceneName]);
 
-  // Register message handler for this scene
+  // ── Message handler ──────────────────────────────────────────
+
   const handleMessage = useCallback(
     (message: string) => {
       // Forward to custom handler first
@@ -87,13 +98,16 @@ export function useUnityScene(config: UnitySceneConfig) {
         onGameUnloadRef.current?.();
       }
 
-      // Future: handle SCENE_READY:<sceneName> from SceneRouter
+      // SceneRouter mode: scene is loaded and ready
       if (message === `SCENE_READY:${sceneName}`) {
         setSceneReady(true);
+        sendTokenToUnity();
       }
     },
-    [sceneName, setSceneReady],
+    [sceneName, setSceneReady, sendTokenToUnity],
   );
+
+  // ── Focus / Blur lifecycle ───────────────────────────────────
 
   useFocusEffect(
     useCallback(() => {
@@ -102,19 +116,31 @@ export function useUnityScene(config: UnitySceneConfig) {
       resumeUnity();
       setMessageHandler(handleMessage);
 
-      // Send restart + token after a brief delay for Unity to stabilize.
-      // TODO: Replace with SCENE_READY callback when Unity implements SceneRouter.
-      const bootstrapTimer = setTimeout(() => {
-        postMessage(gameObject, restartMethod, 'RESTART_GAME');
-        sendTokenToUnity();
-      }, 400);
+      let bootstrapTimer: ReturnType<typeof setTimeout> | null = null;
+
+      if (routerAvailableRef.current) {
+        // SceneRouter mode: request scene load, wait for SCENE_READY
+        postMessage('SceneRouter', 'LoadScene', sceneName);
+        // Token will be sent when SCENE_READY is received (in handleMessage)
+      } else {
+        // Legacy mode: send restart + token after a brief delay
+        bootstrapTimer = setTimeout(() => {
+          postMessage(gameObject, restartMethod, 'RESTART_GAME');
+          sendTokenToUnity();
+        }, 400);
+      }
 
       const tokenInterval = setInterval(sendTokenToUnity, TOKEN_REFRESH_INTERVAL);
 
       // ── BLUR / UNMOUNT ──
       return () => {
-        clearTimeout(bootstrapTimer);
+        if (bootstrapTimer) clearTimeout(bootstrapTimer);
         clearInterval(tokenInterval);
+
+        if (routerAvailableRef.current) {
+          // SceneRouter mode: tell Unity to unload the scene
+          postMessage('SceneRouter', 'UnloadScene', '');
+        }
 
         pauseUnity();
         setActiveScene(null);

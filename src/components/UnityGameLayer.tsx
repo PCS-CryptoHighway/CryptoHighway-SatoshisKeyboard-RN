@@ -9,7 +9,7 @@
 // Rendered as an absolute overlay inside the tab content area so the
 // bottom tab bar remains visible and interactive.
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
@@ -24,6 +24,7 @@ const UnityGameLayer: React.FC = () => {
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
   const splashFinished = useAppStore(s => s.splashFinished);
+  const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
 
   // Once a Unity scene has been requested we mount the native view.
   // We never unmount it again to avoid SurfaceView destroy/recreate flicker.
@@ -43,6 +44,20 @@ const UnityGameLayer: React.FC = () => {
     }
   }, [nativeViewMounted]);
 
+  // Intercept global Unity messages before routing to active scene handler.
+  // This catches system-level messages like ROUTER_AVAILABLE.
+  const handleUnityMessage = useCallback(
+    (message: string) => {
+      if (message === 'ROUTER_AVAILABLE') {
+        console.log('[UnityGameLayer] SceneRouter detected — switching to router protocol');
+        setRouterAvailable(true);
+        return; // Don't forward system messages to scene handlers
+      }
+      dispatchUnityMessage(message);
+    },
+    [setRouterAvailable],
+  );
+
   const isVisible = activeScene !== null;
 
   if (!nativeViewMounted) {
@@ -57,7 +72,7 @@ const UnityGameLayer: React.FC = () => {
       <UnityView
         ref={unityRef}
         style={styles.unity}
-        onUnityMessage={dispatchUnityMessage}
+        onUnityMessage={handleUnityMessage}
       />
     </View>
   );
