@@ -29,6 +29,77 @@ Bu sayede:
 - Unity ekibi hazır olduğunda yeni export yüklersiniz — RN otomatik algılar
 - İki güncellemenin aynı anda çıkması **gerekmez**
 
+## Unity Validation Checklist (Net 1-7)
+
+Unity ekibi "hangi madde eksik" karismamasi icin bu liste birebir takip edilmelidir:
+
+1. Build Settings:
+- `Bootstrap` scene index `0`
+- `MergeFall` scene listede
+
+2. Bootstrap sahnesinde aktif GameObject:
+- Isim birebir `SceneRouter` (veya alternatifte `SceneRoute`)
+- Script bagli ve obje aktif
+
+3. Router method imzalari:
+- `public void LoadScene(string sceneName)`
+- `public void UnloadScene(string unused)` (veya parametresiz overload)
+- `public void ReceiveToken(string json)`
+
+4. Router acilista host'a hazir mesaji atar:
+- `SendMessageToHost("ROUTER_AVAILABLE");`
+
+5. Scene yuklenince hazir mesaji atar:
+- `SendMessageToHost("SCENE_READY:MergeFall");`
+
+6. Android bridge class adi birebir:
+- `com.cryptohighwayrn.unity.UnityModule`
+
+7. Gecis doneminde legacy fallback korunur:
+- `MergeFallLoadData(string json)`
+- `OnMessageFromReact(string msg)`
+
+### 4. Maddeyi Nasil Eklerler? (Copy/Paste)
+
+Eger Unity tarafinda zaten `SceneRouter` (veya `SceneRoute`) scripti varsa ve sadece 4. madde eksikse:
+
+1. `Awake()` icine, `DontDestroyOnLoad(gameObject);` satirindan hemen sonra su satiri ekleyin:
+
+```csharp
+SendMessageToHost("ROUTER_AVAILABLE");
+```
+
+2. `SendMessageToHost` metodu yoksa asagidaki minimum Android bridge kodunu ekleyin:
+
+```csharp
+using UnityEngine;
+
+private void SendMessageToHost(string message)
+{
+#if UNITY_ANDROID && !UNITY_EDITOR
+    try
+    {
+        using (var unityModule = new AndroidJavaClass("com.cryptohighwayrn.unity.UnityModule"))
+        {
+            unityModule.CallStatic("onMessageFromUnity", message);
+        }
+    }
+    catch (System.Exception e)
+    {
+        Debug.LogError("[SceneRouter] Android SendMessage failed: " + e.Message);
+    }
+#else
+    Debug.Log("[SceneRouter] Editor message (no host): " + message);
+#endif
+}
+```
+
+3. Dogrulama:
+- Uygulamayi acinca logcat'te su mesaji gorun:
+  - `onMessageFromUnity: ROUTER_AVAILABLE`
+- RN tarafinda da su log gorunmeli:
+  - `[UnityGameLayer] Router available message received: ROUTER_AVAILABLE`
+
 ---
 
 ## Genel Mimari
