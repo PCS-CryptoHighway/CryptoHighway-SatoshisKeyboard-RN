@@ -9,8 +9,9 @@ import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
 import { sendConsoleErrorLog } from './src/services/log/log.service';
-import { Alert, StatusBar } from 'react-native';
+import { Alert, Platform, StatusBar } from 'react-native';
 import { getMessaging, onMessage } from '@react-native-firebase/messaging';
+import { preWarmUnity } from './src/services/unity/unityBridge';
 
 const installConsoleErrorForwarder = () => {
   const originalConsoleError = console.error;
@@ -40,6 +41,14 @@ function App() {
     initializeI18Next().then(() => setReady(true));
     GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
   }, []);
+
+  // Pre-warm Unity player after splash so first game open is instant
+  useEffect(() => {
+    if (splashFinished) {
+      const timer = setTimeout(preWarmUnity, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [splashFinished]);
 
   const showSplash = !(isReady && !loading) || !splashFinished;
 

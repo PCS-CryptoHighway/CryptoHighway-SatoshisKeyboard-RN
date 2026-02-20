@@ -11,8 +11,12 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.unity3d.player.IUnityPlayerLifecycleEvents;
 import com.unity3d.player.UnityPlayer;
 
+import java.lang.ref.WeakReference;
+
 public class UnityModule extends ReactContextBaseJavaModule {
-    private static ReactApplicationContext reactContext;
+    // WeakReference prevents the static field from leaking the Activity/Context
+    // when the React host is recreated (e.g. configuration change).
+    private static WeakReference<ReactApplicationContext> reactContextRef;
 
     private interface UnityPlayerOperation {
         void run(UnityPlayer player);
@@ -20,7 +24,7 @@ public class UnityModule extends ReactContextBaseJavaModule {
 
     public UnityModule(ReactApplicationContext context) {
         super(context);
-        reactContext = context;
+        reactContextRef = new WeakReference<>(context);
     }
 
     @NonNull
@@ -46,16 +50,32 @@ public class UnityModule extends ReactContextBaseJavaModule {
         withUnityPlayer(true, UnityPlayer::onResume);
     }
 
+    /**
+     * Pre-warm the UnityPlayer during splash / early app lifecycle.
+     * Creates the native player instance (expensive) so the first game open
+     * does not pay the full initialisation cost.
+     * The player is immediately paused to avoid consuming CPU/GPU.
+     */
+    @ReactMethod
+    public void preWarmUnity() {
+        withUnityPlayer(true, UnityPlayer::onPause);
+    }
+
+    // ── Unity → RN message bridge ──────────────────────────────────────────
+
     public static void onMessageFromUnity(String message) {
         android.util.Log.d("UnityModule", "onMessageFromUnity: " + message);
-        if (reactContext != null) {
-            reactContext
+        ReactApplicationContext context = reactContextRef != null ? reactContextRef.get() : null;
+        if (context != null) {
+            context
                 .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
                 .emit("onUnityMessage", message);
         } else {
-            android.util.Log.e("UnityModule", "reactContext is NULL, cannot emit message!");
+            android.util.Log.e("UnityModule", "reactContext is NULL (GC'd or not set), cannot emit message!");
         }
     }
+
+    // ── Helpers ────────────────────────────────────────────────────────────
 
     private void withUnityPlayer(boolean createIfNeeded, UnityPlayerOperation operation) {
         Activity activity = getCurrentActivity();
