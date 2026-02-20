@@ -67,6 +67,7 @@ public class UnityPlayerUtils {
 
         player.requestFocus();
         player.windowFocusChanged(true);
+        player.onResume();
         synchronized (LOCK) {
             isViewAttached = true;
         }
