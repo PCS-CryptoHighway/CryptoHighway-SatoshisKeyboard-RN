@@ -1,53 +1,53 @@
 ﻿Applications Memory Usage (in Kilobytes):
-Uptime: 34155671 Realtime: 263176002
+Uptime: 34825533 Realtime: 263845864
 
-** MEMINFO in pid 18555 [com.pcs.cryptohighway] **
+** MEMINFO in pid 19454 [com.pcs.cryptohighway] **
                    Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
                  Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
                 ------   ------   ------   ------   ------   ------   ------   ------
-  Native Heap   229357   229332        0        0   233116   257452   225133    27145
-  Dalvik Heap    15843    15772        0        0    23332    27032    13516    13516
- Dalvik Other    18737     6860        0        0    31064                           
-        Stack     4588     4588        0        0     4600                           
-       Ashmem       45        0        0        0      864                           
-      Gfx dev     2944     2944        0        0     2948                           
+  Native Heap   261479   261452        0        0   265444   284512   246801    33154
+  Dalvik Heap    24889    24816        0        0    32372    27461    13731    13730
+ Dalvik Other    19621     7172        0        0    32524                           
+        Stack     4364     4364        0        0     4376                           
+       Ashmem       51        0        0        0      876                           
+      Gfx dev     3632     3632        0        0     3636                           
     Other dev       40        0       40        0      460                           
-     .so mmap     2517      332       88        0    52176                           
-    .jar mmap     1494        0        0        0    43088                           
-    .apk mmap    63296     4632    54448        0    80476                           
-    .ttf mmap      327        0       84        0    11948                           
-    .dex mmap    44620    44600        0        0    45340                           
-    .oat mmap       18        0        0        0     1840                           
-    .art mmap     8128     7948        0        0    26844                           
-   Other mmap      246        8       56        0     7952                           
-   EGL mtrack    41936    41936        0        0    41936                           
-    GL mtrack     8532     8532        0        0     8532                           
-      Unknown    34251    33840      408        0    35284                           
-        TOTAL   476919   401324    55124        0   651800   284484   238649    40661
+     .so mmap     4348      352      136        0    61340                           
+    .jar mmap     1532        0        0        0    43356                           
+    .apk mmap    82372     5100    73080        0    99620                           
+    .ttf mmap      349        0      104        0    11932                           
+    .dex mmap    44624    44604        0        0    45344                           
+    .oat mmap       19        0        0        0     1840                           
+    .art mmap     8226     8044        0        0    26844                           
+   Other mmap     7904        8     7712        0    15608                           
+   EGL mtrack    70712    70712        0        0    70712                           
+    GL mtrack   156888   156888        0        0   156888                           
+      Unknown    93311    92924      384        0    94296                           
+        TOTAL   784361   680068    81456        0   967468   311973   260532    46884
  
  App Summary
                        Pss(KB)                        Rss(KB)
                         ------                         ------
-           Java Heap:    23720                          50176
-         Native Heap:   229332                         233116
-                Code:   104288                         258744
-               Stack:     4588                           4600
-            Graphics:    53412                          53416
-       Private Other:    41108
-              System:    20471
-             Unknown:                                   51748
+           Java Heap:    32860                          59216
+         Native Heap:   261452                         265444
+                Code:   123528                         288500
+               Stack:     4364                           4376
+            Graphics:   231232                         231236
+       Private Other:   108088
+              System:    22837
+             Unknown:                                  118696
  
-           TOTAL PSS:   476919            TOTAL RSS:   651800      TOTAL SWAP (KB):        0
+           TOTAL PSS:   784361            TOTAL RSS:   967468      TOTAL SWAP (KB):        0
  
  Objects
-               Views:      400         ViewRootImpl:        1
+               Views:      352         ViewRootImpl:        1
          AppContexts:        7           Activities:        1
               Assets:       34        AssetManagers:        0
-       Local Binders:       47        Proxy Binders:       46
-       Parcel memory:       21         Parcel count:       67
+       Local Binders:       43        Proxy Binders:       49
+       Parcel memory:       28         Parcel count:       73
     Death Recipients:        5      OpenSSL Sockets:        6
-            WebViews:        0              Bitmaps:       58
-             Threads:       82
+            WebViews:        0              Bitmaps:       45
+             Threads:       77
  
  SQL
          MEMORY_USED:      451
@@ -55,11 +55,11 @@ Uptime: 34155671 Realtime: 263176002
  
  DATABASES
       pgsz     dbsz   Lookaside(b)          cache  Dbname
+         4       20             34        20/35/3  /data/user/0/com.pcs.cryptohighway/databases/RKStorage
          4       56             60        32/30/5  /data/user/0/com.pcs.cryptohighway/databases/com.google.android.datatransport.events
          4       96            123         7/36/9  /data/user/0/com.pcs.cryptohighway/no_backup/androidx.work.workdb
          4        8                         0/0/0    (attached) temp
          4       96             32         2/14/3  /data/user/0/com.pcs.cryptohighway/no_backup/androidx.work.workdb (2)
-         4       20             34        22/37/3  /data/user/0/com.pcs.cryptohighway/databases/RKStorage
  
  EXTRA INFO
-           Total VSS: 50532460
+           Total VSS: 54420296
