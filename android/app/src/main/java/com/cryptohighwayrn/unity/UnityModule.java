@@ -53,13 +53,19 @@ public class UnityModule extends ReactContextBaseJavaModule {
     @ReactMethod
     public void pause() {
         Log.d(TAG, "pause");
-        withUnityPlayer(false, UnityPlayer::onPause);
+        withUnityPlayer(false, player -> {
+            UnityPlayerUtils.setUnityResumed(false);
+            player.onPause();
+        });
     }
 
     @ReactMethod
     public void resume() {
         Log.d(TAG, "resume");
-        withUnityPlayer(true, UnityPlayer::onResume);
+        withUnityPlayer(true, player -> {
+            player.onResume();
+            UnityPlayerUtils.setUnityResumed(true);
+        });
     }
 
     /**

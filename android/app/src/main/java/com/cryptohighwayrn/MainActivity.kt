@@ -53,8 +53,9 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
   override fun onResume() {
     super.onResume()
-    if (UnityPlayerUtils.isUnityViewAttached()) {
+    if (UnityPlayerUtils.isUnityActive()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
+      UnityPlayerUtils.setUnityResumed(true)
       if (hasWindowFocus()) {
         UnityPlayerUtils.notifyUnityWindowFocus(this, true)
       }
@@ -83,7 +84,7 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
-    if (UnityPlayerUtils.isUnityViewAttached()) {
+    if (UnityPlayerUtils.isUnityActive()) {
       if (hasFocus) {
         UnityPlayerUtils.notifyUnityWindowFocus(this, true)
       }

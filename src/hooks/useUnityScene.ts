@@ -42,14 +42,17 @@ export function useUnityScene(config: UnitySceneConfig) {
   const setActiveScene = useUnityStore(s => s.setActiveScene);
   const setSceneReady = useUnityStore(s => s.setSceneReady);
   const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
+  const setLoadedSceneName = useUnityStore(s => s.setLoadedSceneName);
   const sceneReady = useUnityStore(s => s.sceneReady);
   const routerAvailable = useUnityStore(s => s.routerAvailable);
+  const loadedSceneName = useUnityStore(s => s.loadedSceneName);
 
   // Keep latest values in refs to use inside stable callbacks
   const onMessageRef = useRef(onMessage);
   const onGameUnloadRef = useRef(onGameUnload);
   const sceneReadyRef = useRef(sceneReady);
   const routerAvailableRef = useRef(routerAvailable);
+  const loadedSceneNameRef = useRef(loadedSceneName);
   const isFocusedRef = useRef(false);
 
   useEffect(() => {
@@ -64,6 +67,9 @@ export function useUnityScene(config: UnitySceneConfig) {
   useEffect(() => {
     routerAvailableRef.current = routerAvailable;
   }, [routerAvailable]);
+  useEffect(() => {
+    loadedSceneNameRef.current = loadedSceneName;
+  }, [loadedSceneName]);
 
   const postRouterCommand = useCallback((methodName: string, message: string) => {
     postMessage(ROUTER_GAME_OBJECT, methodName, message);
@@ -98,22 +104,27 @@ export function useUnityScene(config: UnitySceneConfig) {
       onMessageRef.current?.(message);
 
       if (message === 'GAME_UNLOAD') {
+        setLoadedSceneName(null);
         pauseUnity();
         onGameUnloadRef.current?.();
       }
 
-      if (message === 'SCENE_UNLOADED' && isFocusedRef.current) {
-        // Unload can finish after quick tab back/forward. Re-request load.
-        requestLoadScene('scene-unloaded-while-focused');
+      if (message === 'SCENE_UNLOADED') {
+        setLoadedSceneName(null);
+        if (isFocusedRef.current) {
+          // Unload can finish after quick tab back/forward. Re-request load.
+          requestLoadScene('scene-unloaded-while-focused');
+        }
       }
 
       if (message === `SCENE_READY:${sceneName}`) {
         setRouterAvailable(true);
         setSceneReady(true);
+        setLoadedSceneName(sceneName);
         sendTokenToUnity();
       }
     },
-    [sceneName, setRouterAvailable, setSceneReady, sendTokenToUnity, requestLoadScene],
+    [sceneName, setRouterAvailable, setSceneReady, setLoadedSceneName, sendTokenToUnity, requestLoadScene],
   );
 
   // ── Send LoadScene when router becomes available ──────────────
@@ -133,7 +144,17 @@ export function useUnityScene(config: UnitySceneConfig) {
       resumeUnity();
       setMessageHandler(handleMessage);
 
-      requestLoadScene('focus');
+      const alreadyLoaded = loadedSceneNameRef.current === sceneName;
+      if (alreadyLoaded) {
+        // Scene is still in Unity memory from a previous visit — skip the
+        // full LoadScene round-trip and mark ready immediately.
+        console.log(`[UnityBridge:${sceneName}] resume: scene already loaded, skipping LoadScene`);
+        setSceneReady(true);
+        sendTokenToUnity();
+      } else if (routerAvailableRef.current) {
+        requestLoadScene('focus');
+      }
+      // If router is not yet available, the routerAvailable effect handles it.
 
       const loadWatchdogTimer = setTimeout(() => {
         if (!isFocusedRef.current || sceneReadyRef.current) return;
@@ -150,7 +171,9 @@ export function useUnityScene(config: UnitySceneConfig) {
         clearTimeout(loadWatchdogTimer);
         clearInterval(tokenInterval);
 
-        postRouterCommand('UnloadScene', '');
+        // Do NOT send UnloadScene here — the scene stays in Unity memory so
+        // quick tab switches resume instantly without a reload penalty.
+        // Unity unloads itself on GAME_UNLOAD; we clear loadedSceneName then.
 
         pauseUnity();
         setActiveScene(null);
@@ -164,9 +187,9 @@ export function useUnityScene(config: UnitySceneConfig) {
       sceneName,
       sendTokenToUnity,
       handleMessage,
-      postRouterCommand,
       requestLoadScene,
       setActiveScene,
+      setSceneReady,
       queryClient,
       user?.uid,
     ]),

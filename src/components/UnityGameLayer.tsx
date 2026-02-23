@@ -10,7 +10,7 @@
 // bottom tab bar remains visible and interactive.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
 import { useModuleStore } from '../store/moduleStore';
@@ -81,6 +81,17 @@ const UnityGameLayer: React.FC = () => {
 
   const isVisible = activeScene !== null;
   const isSceneLoading = isVisible && !sceneReady;
+
+  // On Android, Unity takes over the full screen (hiding the status bar).
+  // We drive that transition explicitly from JS so it happens in a single
+  // clean step rather than fighting Unity's internal flag changes.
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    StatusBar.setHidden(isVisible, 'none');
+    return () => {
+      if (isVisible) StatusBar.setHidden(false, 'none');
+    };
+  }, [isVisible]);
 
   if (!nativeViewMounted) {
     return null;

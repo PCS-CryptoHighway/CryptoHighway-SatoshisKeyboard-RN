@@ -20,6 +20,7 @@ public class UnityPlayerUtils {
     private static final Object LOCK = new Object();
     private static UnityPlayer mUnityPlayer;
     private static boolean isViewAttached;
+    private static boolean isUnityResumed;
     private static Boolean lastWindowFocus;
 
     public static UnityPlayer getOrCreateUnityPlayer(Activity activity) {
@@ -48,6 +49,24 @@ public class UnityPlayerUtils {
     public static boolean isUnityViewAttached() {
         synchronized (LOCK) {
             return isViewAttached;
+        }
+    }
+
+    /**
+     * Returns true only when Unity is both attached to the view hierarchy
+     * AND currently resumed (i.e. the game scene is active and visible).
+     * Use this instead of isUnityViewAttached() for decisions about forwarding
+     * window focus or skipping RN status bar enforcement.
+     */
+    public static boolean isUnityActive() {
+        synchronized (LOCK) {
+            return isViewAttached && isUnityResumed;
+        }
+    }
+
+    public static void setUnityResumed(boolean resumed) {
+        synchronized (LOCK) {
+            isUnityResumed = resumed;
         }
     }
 
@@ -89,6 +108,7 @@ public class UnityPlayerUtils {
 
         synchronized (LOCK) {
             isViewAttached = true;
+            isUnityResumed = true;
             // Reset focus-forward state for the new attach cycle.
             lastWindowFocus = null;
         }
@@ -165,6 +185,7 @@ public class UnityPlayerUtils {
 
         synchronized (LOCK) {
             isViewAttached = false;
+            isUnityResumed = false;
             lastWindowFocus = null;
         }
         Activity activity = resolveActivity(player.getContext());
@@ -185,6 +206,7 @@ public class UnityPlayerUtils {
             removeUnityViewFromGroupNextFrame(group, player);
             synchronized (LOCK) {
                 isViewAttached = false;
+                isUnityResumed = false;
                 lastWindowFocus = null;
             }
             enforceStatusBar(resolveActivity(group.getContext()));
