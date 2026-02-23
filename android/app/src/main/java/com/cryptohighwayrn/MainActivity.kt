@@ -56,7 +56,9 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
       UnityPlayerUtils.notifyUnityWindowFocus(this, hasWindowFocus())
+      return
     }
+    enforceStatusBarConfig()
   }
 
   override fun onDestroy() {
@@ -81,9 +83,8 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     super.onWindowFocusChanged(hasFocus)
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.notifyUnityWindowFocus(this, hasFocus)
+      return
     }
-    // Unity may touch system UI flags on focus callbacks; immediately restore
-    // the RN-compatible status bar layout.
     if (hasFocus) {
       enforceStatusBarConfig()
     }

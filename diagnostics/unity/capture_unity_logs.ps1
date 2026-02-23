@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$filterRegex = "UnityModule|UnityBridge|UnityGameLayer|ROUTER_AVAILABLE|SCENE_READY|SCENE_LOAD_FAILED|GAME_UNLOAD|SceneRouter|UnityPlayerUtils|windowFocus"
+$filterRegex = "UnityModule|UnityBridge|UnityGameLayer|ROUTER_AVAILABLE|SCENE_READY|SCENE_LOAD_FAILED|SCENE_UNLOADED|GAME_UNLOAD|SceneRouter|UnityPlayerUtils|windowFocus|WINDOW_STATE_(HIDDEN|SHOWING)|GameObject .*not found|UnitySendMessage"
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {
     throw "adb bulunamadi. Android platform-tools PATH'e ekli olmali."

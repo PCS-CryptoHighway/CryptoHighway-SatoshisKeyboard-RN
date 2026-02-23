@@ -20,6 +20,7 @@ public class UnityPlayerUtils {
     private static final Object LOCK = new Object();
     private static UnityPlayer mUnityPlayer;
     private static boolean isViewAttached;
+    private static Boolean lastWindowFocus;
 
     public static UnityPlayer getOrCreateUnityPlayer(Activity activity) {
         synchronized (LOCK) {
@@ -89,7 +90,6 @@ public class UnityPlayerUtils {
         player.requestFocus();
         player.onResume();
         // Unity may stay on a blank splash color until it receives window focus.
-        // Re-apply RN status-bar flags right after focus to prevent layout shifts.
         // First attach can happen before the view is fully attached to window, so
         // we send focus immediately and then re-check on posted frames.
         Activity activity = resolveActivity(group.getContext());
@@ -115,6 +115,7 @@ public class UnityPlayerUtils {
 
         synchronized (LOCK) {
             isViewAttached = true;
+            lastWindowFocus = null;
         }
     }
 
@@ -123,11 +124,16 @@ public class UnityPlayerUtils {
         if (player == null) {
             return;
         }
+        boolean shouldForward;
+        synchronized (LOCK) {
+            shouldForward = lastWindowFocus == null || lastWindowFocus != hasFocus;
+            lastWindowFocus = hasFocus;
+        }
+        if (!shouldForward) {
+            return;
+        }
         try {
             player.windowFocusChanged(hasFocus);
-            if (hasFocus) {
-                enforceStatusBar(activity);
-            }
         } catch (Throwable t) {
             Log.w(TAG, "notifyUnityWindowFocus failed (hasFocus=" + hasFocus + ")", t);
         }
@@ -146,7 +152,10 @@ public class UnityPlayerUtils {
 
         synchronized (LOCK) {
             isViewAttached = false;
+            lastWindowFocus = null;
         }
+        Activity activity = resolveActivity(player.getContext());
+        enforceStatusBar(activity);
     }
 
     public static void detachUnityPlayerFromGroup(ViewGroup group, boolean pauseAfterDetach) {
@@ -163,7 +172,9 @@ public class UnityPlayerUtils {
             removeUnityViewFromGroupNextFrame(group, player);
             synchronized (LOCK) {
                 isViewAttached = false;
+                lastWindowFocus = null;
             }
+            enforceStatusBar(resolveActivity(group.getContext()));
         }
     }
 
