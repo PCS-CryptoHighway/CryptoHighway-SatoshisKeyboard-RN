@@ -55,7 +55,9 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     super.onResume()
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
-      UnityPlayerUtils.notifyUnityWindowFocus(this, hasWindowFocus())
+      if (hasWindowFocus()) {
+        UnityPlayerUtils.notifyUnityWindowFocus(this, true)
+      }
       return
     }
     enforceStatusBarConfig()
@@ -82,7 +84,9 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
     if (UnityPlayerUtils.isUnityViewAttached()) {
-      UnityPlayerUtils.notifyUnityWindowFocus(this, hasFocus)
+      if (hasFocus) {
+        UnityPlayerUtils.notifyUnityWindowFocus(this, true)
+      }
       return
     }
     if (hasFocus) {

@@ -126,14 +126,20 @@ public class UnityPlayerUtils {
         }
         boolean shouldForward;
         synchronized (LOCK) {
-            shouldForward = lastWindowFocus == null || lastWindowFocus != hasFocus;
-            lastWindowFocus = hasFocus;
+            if (!hasFocus) {
+                // Ignore transient focus-loss callbacks (system overlays / edge gesture windows).
+                // Unity repeatedly toggles system UI on false/true bursts which causes status bar flicker.
+                lastWindowFocus = false;
+                return;
+            }
+            shouldForward = lastWindowFocus == null || !lastWindowFocus;
+            lastWindowFocus = true;
         }
         if (!shouldForward) {
             return;
         }
         try {
-            player.windowFocusChanged(hasFocus);
+            player.windowFocusChanged(true);
         } catch (Throwable t) {
             Log.w(TAG, "notifyUnityWindowFocus failed (hasFocus=" + hasFocus + ")", t);
         }

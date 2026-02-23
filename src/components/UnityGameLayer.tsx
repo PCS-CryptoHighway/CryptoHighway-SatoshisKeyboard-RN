@@ -10,7 +10,7 @@
 // bottom tab bar remains visible and interactive.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
 import { useModuleStore } from '../store/moduleStore';
@@ -24,6 +24,7 @@ import {
 const UnityGameLayer: React.FC = () => {
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
+  const sceneReady = useUnityStore(s => s.sceneReady);
   const selectedModule = useModuleStore(s => s.selectedModule);
   const splashFinished = useAppStore(s => s.splashFinished);
   const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
@@ -79,6 +80,7 @@ const UnityGameLayer: React.FC = () => {
   );
 
   const isVisible = activeScene !== null;
+  const isSceneLoading = isVisible && !sceneReady;
 
   if (!nativeViewMounted) {
     return null;
@@ -94,6 +96,12 @@ const UnityGameLayer: React.FC = () => {
         style={styles.unity}
         onUnityMessage={handleUnityMessage}
       />
+      {isSceneLoading && (
+        <View style={styles.loadingOverlay} pointerEvents="auto">
+          <ActivityIndicator size="large" color="#22d3ee" />
+          <Text style={styles.loadingText}>Loading {activeScene}...</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -108,6 +116,18 @@ const styles = StyleSheet.create({
   },
   unity: {
     flex: 1,
+  },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0, 0, 0, 0.88)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontFamily: 'DMSans-SemiBold',
+    marginTop: 12,
   },
 });
 

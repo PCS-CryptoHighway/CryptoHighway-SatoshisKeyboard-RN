@@ -17,7 +17,9 @@ import {
 
 const TOKEN_REFRESH_INTERVAL = 15 * 60 * 1000; // 15 min
 const LOAD_WATCHDOG_MS = 4500;
-const ROUTER_GAME_OBJECT = 'SceneRouter';
+// Temporary diagnostic target:
+// Some Unity logs show `ROUTER_AVAILABLE:SceneRouter ` (trailing space).
+const ROUTER_GAME_OBJECT = 'SceneRouter ';
 
 export interface UnitySceneConfig {
   /** Unity scene name — must match the scene name in Unity Build Settings */
@@ -67,6 +69,14 @@ export function useUnityScene(config: UnitySceneConfig) {
     postMessage(ROUTER_GAME_OBJECT, methodName, message);
   }, []);
 
+  const requestLoadScene = useCallback(
+    (reason: string) => {
+      console.log(`[UnityBridge:${sceneName}] load request (${reason})`);
+      postRouterCommand('LoadScene', sceneName);
+    },
+    [sceneName, postRouterCommand],
+  );
+
   // ── Token sending ─────────────────────────────────────────────
 
   const sendTokenToUnity = useCallback(async () => {
@@ -92,22 +102,27 @@ export function useUnityScene(config: UnitySceneConfig) {
         onGameUnloadRef.current?.();
       }
 
+      if (message === 'SCENE_UNLOADED' && isFocusedRef.current) {
+        // Unload can finish after quick tab back/forward. Re-request load.
+        requestLoadScene('scene-unloaded-while-focused');
+      }
+
       if (message === `SCENE_READY:${sceneName}`) {
         setRouterAvailable(true);
         setSceneReady(true);
         sendTokenToUnity();
       }
     },
-    [sceneName, setRouterAvailable, setSceneReady, sendTokenToUnity],
+    [sceneName, setRouterAvailable, setSceneReady, sendTokenToUnity, requestLoadScene],
   );
 
   // ── Send LoadScene when router becomes available ──────────────
 
   useEffect(() => {
     if (routerAvailable && isFocusedRef.current) {
-      postRouterCommand('LoadScene', sceneName);
+      requestLoadScene('router-available');
     }
-  }, [routerAvailable, sceneName, postRouterCommand]);
+  }, [routerAvailable, requestLoadScene]);
 
   // ── Focus / Blur lifecycle ────────────────────────────────────
 
@@ -118,8 +133,7 @@ export function useUnityScene(config: UnitySceneConfig) {
       resumeUnity();
       setMessageHandler(handleMessage);
 
-      console.log(`[UnityBridge:${sceneName}] focus -> router LoadScene`);
-      postRouterCommand('LoadScene', sceneName);
+      requestLoadScene('focus');
 
       const loadWatchdogTimer = setTimeout(() => {
         if (!isFocusedRef.current || sceneReadyRef.current) return;
@@ -151,6 +165,7 @@ export function useUnityScene(config: UnitySceneConfig) {
       sendTokenToUnity,
       handleMessage,
       postRouterCommand,
+      requestLoadScene,
       setActiveScene,
       queryClient,
       user?.uid,
