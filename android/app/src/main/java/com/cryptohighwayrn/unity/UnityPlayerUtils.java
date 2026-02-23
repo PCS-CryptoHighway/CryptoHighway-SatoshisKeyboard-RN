@@ -87,6 +87,12 @@ public class UnityPlayerUtils {
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
 
+        synchronized (LOCK) {
+            isViewAttached = true;
+            // Reset focus-forward state for the new attach cycle.
+            lastWindowFocus = null;
+        }
+
         player.requestFocus();
         player.onResume();
         // Unity may stay on a blank splash color until it receives window focus.
@@ -113,10 +119,6 @@ public class UnityPlayerUtils {
             },
             120L);
 
-        synchronized (LOCK) {
-            isViewAttached = true;
-            lastWindowFocus = null;
-        }
     }
 
     public static void notifyUnityWindowFocus(Activity activity, boolean hasFocus) {
@@ -128,17 +130,22 @@ public class UnityPlayerUtils {
         synchronized (LOCK) {
             if (!hasFocus) {
                 // Ignore transient focus-loss callbacks (system overlays / edge gesture windows).
-                // Unity repeatedly toggles system UI on false/true bursts which causes status bar flicker.
-                lastWindowFocus = false;
+                // Keeping last focus state avoids forwarding a new TRUE after every short overlay pulse.
+                Log.v(TAG, "notifyUnityWindowFocus: ignore hasFocus=false");
                 return;
             }
-            shouldForward = lastWindowFocus == null || !lastWindowFocus;
+            // Forward TRUE only once per attach cycle.
+            // Repeated TRUE callbacks tend to re-trigger Unity's system UI mode changes and cause
+            // status/navigation bar flicker on some OEM builds.
+            shouldForward = lastWindowFocus == null;
             lastWindowFocus = true;
         }
         if (!shouldForward) {
+            Log.v(TAG, "notifyUnityWindowFocus: skip duplicate hasFocus=true");
             return;
         }
         try {
+            Log.d(TAG, "notifyUnityWindowFocus: forward hasFocus=true to UnityPlayer");
             player.windowFocusChanged(true);
         } catch (Throwable t) {
             Log.w(TAG, "notifyUnityWindowFocus failed (hasFocus=" + hasFocus + ")", t);
