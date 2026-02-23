@@ -105,6 +105,8 @@ export function useUnityScene(config: UnitySceneConfig) {
 
       if (message === 'GAME_UNLOAD') {
         setLoadedSceneName(null);
+        setActiveScene(null);
+        setMessageHandler(null);
         pauseUnity();
         onGameUnloadRef.current?.();
       }
@@ -124,7 +126,7 @@ export function useUnityScene(config: UnitySceneConfig) {
         sendTokenToUnity();
       }
     },
-    [sceneName, setRouterAvailable, setSceneReady, setLoadedSceneName, sendTokenToUnity, requestLoadScene],
+    [sceneName, setActiveScene, setRouterAvailable, setSceneReady, setLoadedSceneName, sendTokenToUnity, requestLoadScene],
   );
 
   // ── Send LoadScene when router becomes available ──────────────
@@ -148,9 +150,12 @@ export function useUnityScene(config: UnitySceneConfig) {
       if (alreadyLoaded) {
         // Scene is still in Unity memory from a previous visit — skip the
         // full LoadScene round-trip and mark ready immediately.
+        // Do NOT call sendTokenToUnity() here: the token from the initial
+        // load is still valid, and re-sending it triggers Unity's
+        // initialization logic which would spawn objects on top of the
+        // existing scene state. The tokenInterval handles periodic refresh.
         console.log(`[UnityBridge:${sceneName}] resume: scene already loaded, skipping LoadScene`);
         setSceneReady(true);
-        sendTokenToUnity();
       } else if (routerAvailableRef.current) {
         requestLoadScene('focus');
       }

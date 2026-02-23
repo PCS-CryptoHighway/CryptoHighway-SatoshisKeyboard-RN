@@ -23,6 +23,7 @@ import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
 import MergeFallScreen from '../screens/MergeFallScreen';
+import MergeFallRNScreen from '../screens/MergeFallRNScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
@@ -54,6 +55,8 @@ const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
       // lifecycle management (token refresh, pause/resume, messages).
       case 'MergeFall':
         return <MergeFallScreen />;
+      case 'MergeFallRN':
+        return <MergeFallRNScreen />;
       default:
         return <TerminalScreenV2 />;
     }
@@ -197,7 +200,8 @@ const TerminalNavigator = () => {
             headerShown:
               selectedModule &&
               moduleConfig.label !== 'Terminal' &&
-              moduleConfig.label !== 'MergeFall',
+              moduleConfig.label !== 'MergeFall' &&
+              moduleConfig.label !== 'MergeFallRN',
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),

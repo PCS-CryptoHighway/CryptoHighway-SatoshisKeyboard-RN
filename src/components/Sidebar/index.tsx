@@ -156,6 +156,7 @@ const Sidebar = () => {
     navigation.navigate('Profile', { screen: 'Settings' });
   }, [close, navigation]);
 
+
   // Pan gesture for swipe to close - runs on JS thread
   const panGesture = Gesture.Pan()
     .onStart(() => handleGestureStart())
@@ -275,6 +276,11 @@ const Sidebar = () => {
                 iconName="store"
                 label={t('sidebar.sections.games.fall')}
                 onPress={() => handleSelectModule('MergeFall')}
+              />
+              <SectionItem
+                iconName="store"
+                label="FallRN"
+                onPress={() => handleSelectModule('MergeFallRN')}
               />
             </View>
 

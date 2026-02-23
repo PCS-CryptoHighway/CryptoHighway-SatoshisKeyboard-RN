@@ -3,14 +3,21 @@
 // Persistent Unity rendering layer.
 // Mounts the native UnityView ONCE and never unmounts it.
 // Visibility is controlled by the unityStore's activeScene:
-//   - activeScene !== null  → visible, receives touch, Unity resumed
-//   - activeScene === null  → hidden (opacity 0, no touch), Unity paused
+//   - activeScene !== null  → fades in, receives touch, Unity resumed
+//   - activeScene === null  → fades out (opacity 0→1→0), Unity paused
 //
 // Rendered as an absolute overlay inside the tab content area so the
 // bottom tab bar remains visible and interactive.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, StatusBar, StyleSheet } from 'react-native';
+import Animated, {
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
 import { useModuleStore } from '../store/moduleStore';
@@ -21,6 +28,14 @@ import {
   dispatchUnityMessage,
 } from '../services/unity/unityBridge';
 
+const FADE_IN_MS = 300;
+const FADE_OUT_MS = 200;
+// Overlay fades in with a small delay so instant resumes (Aşama 2 — scene
+// already loaded) never flash the overlay at all.
+const OVERLAY_APPEAR_DELAY_MS = 60;
+const OVERLAY_FADE_IN_MS = 200;
+const OVERLAY_FADE_OUT_MS = 350;
+
 const UnityGameLayer: React.FC = () => {
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
@@ -28,15 +43,20 @@ const UnityGameLayer: React.FC = () => {
   const selectedModule = useModuleStore(s => s.selectedModule);
   const splashFinished = useAppStore(s => s.splashFinished);
   const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
+
   // Once a Unity scene has been requested we mount the native view.
   // We never unmount it again to avoid SurfaceView destroy/recreate flicker.
   const [nativeViewMounted, setNativeViewMounted] = useState(false);
+  // Keeps the loading overlay in the tree until its fade-out finishes.
+  const [overlayMounted, setOverlayMounted] = useState(false);
+
+  const containerOpacity = useSharedValue(0);
+  const overlayOpacity = useSharedValue(0);
 
   useEffect(() => {
     // Mount the native Unity view as soon as:
     // 1) splash is finished AND
     // 2) either a Unity scene is active OR selected module is a Unity module.
-    // This avoids race conditions where activeScene flips before mount.
     const unityModuleSelected =
       selectedModule === 'MergeFall' || selectedModule === 'MineRift';
     if (splashFinished && (activeScene !== null || unityModuleSelected) && !nativeViewMounted) {
@@ -82,9 +102,16 @@ const UnityGameLayer: React.FC = () => {
   const isVisible = activeScene !== null;
   const isSceneLoading = isVisible && !sceneReady;
 
-  // On Android, Unity takes over the full screen (hiding the status bar).
-  // We drive that transition explicitly from JS so it happens in a single
-  // clean step rather than fighting Unity's internal flag changes.
+  // ── Container fade ─────────────────────────────────────────────────────────
+  useEffect(() => {
+    containerOpacity.value = withTiming(isVisible ? 1 : 0, {
+      duration: isVisible ? FADE_IN_MS : FADE_OUT_MS,
+    });
+  }, [isVisible, containerOpacity]);
+
+  // ── Status bar ─────────────────────────────────────────────────────────────
+  // Driven from JS so it transitions once, cleanly, instead of fighting
+  // Unity's native window-flag changes.
   useEffect(() => {
     if (Platform.OS !== 'android') return;
     StatusBar.setHidden(isVisible, 'none');
@@ -93,13 +120,38 @@ const UnityGameLayer: React.FC = () => {
     };
   }, [isVisible]);
 
+  // ── Loading overlay fade ───────────────────────────────────────────────────
+  useEffect(() => {
+    if (isSceneLoading) {
+      setOverlayMounted(true);
+      // Delay before appearing: if the scene is already in memory (Aşama 2),
+      // sceneReady flips before the delay fires and users see no overlay at all.
+      overlayOpacity.value = withDelay(
+        OVERLAY_APPEAR_DELAY_MS,
+        withTiming(1, { duration: OVERLAY_FADE_IN_MS }),
+      );
+    } else {
+      overlayOpacity.value = withTiming(0, { duration: OVERLAY_FADE_OUT_MS }, finished => {
+        if (finished) runOnJS(setOverlayMounted)(false);
+      });
+    }
+  }, [isSceneLoading, overlayOpacity]);
+
+  const containerAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: containerOpacity.value,
+  }));
+
+  const overlayAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: overlayOpacity.value,
+  }));
+
   if (!nativeViewMounted) {
     return null;
   }
 
   return (
-    <View
-      style={[styles.container, !isVisible && styles.hidden]}
+    <Animated.View
+      style={[styles.container, containerAnimatedStyle]}
       pointerEvents={isVisible ? 'auto' : 'none'}
     >
       <UnityView
@@ -107,13 +159,15 @@ const UnityGameLayer: React.FC = () => {
         style={styles.unity}
         onUnityMessage={handleUnityMessage}
       />
-      {isSceneLoading && (
-        <View style={styles.loadingOverlay} pointerEvents="auto">
+      {overlayMounted && (
+        <Animated.View
+          style={[styles.overlay, overlayAnimatedStyle]}
+          pointerEvents="auto"
+        >
           <ActivityIndicator size="large" color="#22d3ee" />
-          <Text style={styles.loadingText}>Loading {activeScene}...</Text>
-        </View>
+        </Animated.View>
       )}
-    </View>
+    </Animated.View>
   );
 };
 
@@ -122,23 +176,14 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     backgroundColor: '#000',
   },
-  hidden: {
-    opacity: 0,
-  },
   unity: {
     flex: 1,
   },
-  loadingOverlay: {
+  overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.88)',
+    backgroundColor: '#000',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  loadingText: {
-    color: '#ffffff',
-    fontSize: 14,
-    fontFamily: 'DMSans-SemiBold',
-    marginTop: 12,
   },
 });
 

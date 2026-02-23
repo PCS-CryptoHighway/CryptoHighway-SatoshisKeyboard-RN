@@ -7,10 +7,9 @@ const MergeFallScreen = () => {
   const setSelectedModule = useModuleStore(s => s.setSelectedModule);
 
   const handleGameUnload = useCallback(() => {
-    // Small delay to let Unity's pause settle before we hide the layer
-    setTimeout(() => {
-      setSelectedModule('Terminal');
-    }, 32);
+    // activeScene and messageHandler are already cleared in useUnityScene
+    // before this callback fires — safe to switch module immediately.
+    setSelectedModule('Terminal');
   }, [setSelectedModule]);
 
   useUnityScene({
