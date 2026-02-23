@@ -1,0 +1,113 @@
+﻿02-23 11:34:30.544 I/ReactNativeJS(18151): [UnityBridge:MergeFall] focus -> router probe + legacy fallback
+02-23 11:34:31.755 I/ReactNativeJS(18151): [UnityBridge:MergeFall] fallback -> legacy bootstrap
+02-23 11:34:31.781 I/ReactNativeJS(18151): [UnityBridge:MergeFall] send token via probe (router+legacy)
+02-23 11:34:33.616 I/ReactNativeJS(18151): '[UnityGameLayer] Mounting native UnityView', { activeScene: 'MergeFall', selectedModule: 'MergeFall' }
+02-23 11:34:33.628 D/UnityModule(18151): resume
+02-23 11:34:33.628 D/UnityModule(18151): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
+02-23 11:34:33.628 D/UnityModule(18151): postMessage gameObject=SceneRoute method=LoadScene messageLen=9
+02-23 11:34:33.628 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=LoadScene messageLen=9
+02-23 11:34:33.628 D/UnityModule(18151): postMessage gameObject=GameObject method=LoadScene messageLen=9
+02-23 11:34:33.628 D/UnityModule(18151): postMessage gameObject=MergeFall method=OnMessageFromReact messageLen=12
+02-23 11:34:33.651 D/UnityModule(18151): postMessage gameObject=SceneRouter method=ReceiveToken messageLen=1196
+02-23 11:34:33.651 D/UnityModule(18151): postMessage gameObject=SceneRoute method=ReceiveToken messageLen=1196
+02-23 11:34:33.651 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=ReceiveToken messageLen=1196
+02-23 11:34:33.651 D/UnityModule(18151): postMessage gameObject=GameObject method=ReceiveToken messageLen=1196
+02-23 11:34:33.651 D/UnityModule(18151): postMessage gameObject=MergeFall method=MergeFallLoadData messageLen=1196
+02-23 11:34:33.940 D/UnityModule(18151): preWarmUnity
+02-23 11:34:36.135 I/ReactNativeJS(18151): [UnityBridge:MergeFall] blur -> cleanup
+02-23 11:34:36.135 D/UnityModule(18151): postMessage gameObject=SceneRouter method=UnloadScene messageLen=0
+02-23 11:34:36.136 D/UnityModule(18151): postMessage gameObject=SceneRoute method=UnloadScene messageLen=0
+02-23 11:34:36.136 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=UnloadScene messageLen=0
+02-23 11:34:36.136 D/UnityModule(18151): postMessage gameObject=GameObject method=UnloadScene messageLen=0
+02-23 11:34:36.136 D/UnityModule(18151): pause
+02-23 11:34:39.714 D/UnityModule(18151): resume
+02-23 11:34:39.715 I/ReactNativeJS(18151): [UnityBridge:MergeFall] focus -> router probe + legacy fallback
+02-23 11:34:39.715 D/UnityModule(18151): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
+02-23 11:34:39.715 D/UnityModule(18151): postMessage gameObject=SceneRoute method=LoadScene messageLen=9
+02-23 11:34:39.715 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=LoadScene messageLen=9
+02-23 11:34:39.715 D/UnityModule(18151): postMessage gameObject=GameObject method=LoadScene messageLen=9
+02-23 11:34:40.905 I/ReactNativeJS(18151): [UnityBridge:MergeFall] blur -> cleanup
+02-23 11:34:40.906 D/UnityModule(18151): postMessage gameObject=SceneRouter method=UnloadScene messageLen=0
+02-23 11:34:40.906 D/UnityModule(18151): postMessage gameObject=SceneRoute method=UnloadScene messageLen=0
+02-23 11:34:40.906 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=UnloadScene messageLen=0
+02-23 11:34:40.906 D/UnityModule(18151): postMessage gameObject=GameObject method=UnloadScene messageLen=0
+02-23 11:34:40.906 D/UnityModule(18151): pause
+02-23 11:34:46.202 D/UnityModule(18151): resume
+02-23 11:34:46.203 I/ReactNativeJS(18151): [UnityBridge:MergeFall] focus -> router probe + legacy fallback
+02-23 11:34:46.203 D/UnityModule(18151): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
+02-23 11:34:46.203 D/UnityModule(18151): postMessage gameObject=SceneRoute method=LoadScene messageLen=9
+02-23 11:34:46.203 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=LoadScene messageLen=9
+02-23 11:34:46.203 D/UnityModule(18151): postMessage gameObject=GameObject method=LoadScene messageLen=9
+02-23 11:34:47.420 I/ReactNativeJS(18151): [UnityBridge:MergeFall] fallback -> legacy bootstrap
+02-23 11:34:47.421 D/UnityModule(18151): postMessage gameObject=MergeFall method=OnMessageFromReact messageLen=12
+02-23 11:34:47.426 I/ReactNativeJS(18151): [UnityBridge:MergeFall] send token via probe (router+legacy)
+02-23 11:34:47.427 D/UnityModule(18151): postMessage gameObject=SceneRouter method=ReceiveToken messageLen=1196
+02-23 11:34:47.427 D/UnityModule(18151): postMessage gameObject=SceneRoute method=ReceiveToken messageLen=1196
+02-23 11:34:47.427 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=ReceiveToken messageLen=1196
+02-23 11:34:47.428 D/UnityModule(18151): postMessage gameObject=GameObject method=ReceiveToken messageLen=1196
+02-23 11:34:47.428 D/UnityModule(18151): postMessage gameObject=MergeFall method=MergeFallLoadData messageLen=1196
+02-23 11:34:51.314 I/ReactNativeJS(18151): [UnityBridge:MergeFall] blur -> cleanup
+02-23 11:34:51.314 D/UnityModule(18151): postMessage gameObject=SceneRouter method=UnloadScene messageLen=0
+02-23 11:34:51.314 D/UnityModule(18151): postMessage gameObject=SceneRoute method=UnloadScene messageLen=0
+02-23 11:34:51.314 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=UnloadScene messageLen=0
+02-23 11:34:51.314 D/UnityModule(18151): postMessage gameObject=GameObject method=UnloadScene messageLen=0
+02-23 11:34:51.314 D/UnityModule(18151): pause
+02-23 11:35:01.235 D/UnityModule(18151): resume
+02-23 11:35:01.236 I/ReactNativeJS(18151): [UnityBridge:MergeFall] focus -> router probe + legacy fallback
+02-23 11:35:01.236 D/UnityModule(18151): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
+02-23 11:35:01.236 D/UnityModule(18151): postMessage gameObject=SceneRoute method=LoadScene messageLen=9
+02-23 11:35:01.236 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=LoadScene messageLen=9
+02-23 11:35:01.236 D/UnityModule(18151): postMessage gameObject=GameObject method=LoadScene messageLen=9
+02-23 11:35:02.446 I/ReactNativeJS(18151): [UnityBridge:MergeFall] fallback -> legacy bootstrap
+02-23 11:35:02.447 D/UnityModule(18151): postMessage gameObject=MergeFall method=OnMessageFromReact messageLen=12
+02-23 11:35:02.450 I/ReactNativeJS(18151): [UnityBridge:MergeFall] send token via probe (router+legacy)
+02-23 11:35:02.450 D/UnityModule(18151): postMessage gameObject=SceneRouter method=ReceiveToken messageLen=1196
+02-23 11:35:02.451 D/UnityModule(18151): postMessage gameObject=SceneRoute method=ReceiveToken messageLen=1196
+02-23 11:35:02.451 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=ReceiveToken messageLen=1196
+02-23 11:35:02.451 D/UnityModule(18151): postMessage gameObject=GameObject method=ReceiveToken messageLen=1196
+02-23 11:35:02.451 D/UnityModule(18151): postMessage gameObject=MergeFall method=MergeFallLoadData messageLen=1196
+02-23 11:35:02.789 I/ReactNativeJS(18151): [UnityBridge:MergeFall] blur -> cleanup
+02-23 11:35:02.789 D/UnityModule(18151): postMessage gameObject=SceneRouter method=UnloadScene messageLen=0
+02-23 11:35:02.789 D/UnityModule(18151): postMessage gameObject=SceneRoute method=UnloadScene messageLen=0
+02-23 11:35:02.789 D/UnityModule(18151): postMessage gameObject=SCENE_ROUTER method=UnloadScene messageLen=0
+02-23 11:35:02.789 D/UnityModule(18151): postMessage gameObject=GameObject method=UnloadScene messageLen=0
+02-23 11:35:02.789 D/UnityModule(18151): pause
+02-23 11:35:06.758 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = true, QuickstepLauncher@504076f
+02-23 11:35:06.758 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
+02-23 11:35:18.329 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = false, QuickstepLauncher@504076f
+02-23 11:35:18.329 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
+02-23 11:35:19.174 W/unknown:BridgelessReact(18555): ReactHost{0}.raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
+02-23 11:35:19.175 E/unknown:ReactHost(18555): com.facebook.react.bridge.ReactNoCrashSoftException: raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.facebook.react.runtime.ReactHostImpl.onWindowFocusChange(ReactHostImpl.kt:589)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.facebook.react.ReactDelegate.onWindowFocusChanged(ReactDelegate.kt:217)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.facebook.react.ReactActivityDelegate.onWindowFocusChanged(ReactActivityDelegate.java:235)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.facebook.react.ReactActivity.onWindowFocusChanged(ReactActivity.java:158)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.pcs.cryptohighway.MainActivity.onWindowFocusChanged(MainActivity.kt:80)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at androidx.appcompat.view.WindowCallbackWrapper.onWindowFocusChanged(WindowCallbackWrapper.java:124)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at com.android.internal.policy.DecorView.onWindowFocusChanged(DecorView.java:1846)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at android.view.View.dispatchWindowFocusChanged(View.java:15298)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at android.view.ViewGroup.dispatchWindowFocusChanged(ViewGroup.java:1509)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at android.view.ViewRootImpl.handleWindowFocusChanged(ViewRootImpl.java:3823)
+02-23 11:35:19.175 E/unknown:ReactHost(18555): 	at android.view.ViewRootImpl.-$$Nest$mhandleWindowFocusChanged(Unknown Source:0)
+02-23 11:35:26.035 D/UnityModule(18555): preWarmUnity
+02-23 11:35:30.779 I/ReactNativeJS(18555): [UnityBridge:MergeFall] focus -> router probe + legacy fallback
+02-23 11:35:30.781 I/ReactNativeJS(18555): '[UnityGameLayer] Mounting native UnityView', { activeScene: null, selectedModule: 'MergeFall' }
+02-23 11:35:30.794 D/UnityModule(18555): resume
+02-23 11:35:30.794 D/UnityModule(18555): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
+02-23 11:35:30.794 D/UnityModule(18555): postMessage gameObject=SceneRoute method=LoadScene messageLen=9
+02-23 11:35:30.795 D/UnityModule(18555): postMessage gameObject=SCENE_ROUTER method=LoadScene messageLen=9
+02-23 11:35:30.795 D/UnityModule(18555): postMessage gameObject=GameObject method=LoadScene messageLen=9
+02-23 11:35:31.993 I/ReactNativeJS(18555): [UnityBridge:MergeFall] fallback -> legacy bootstrap
+02-23 11:35:31.994 D/UnityModule(18555): postMessage gameObject=MergeFall method=OnMessageFromReact messageLen=12
+02-23 11:35:32.019 I/ReactNativeJS(18555): [UnityBridge:MergeFall] send token via probe (router+legacy)
+02-23 11:35:32.020 D/UnityModule(18555): postMessage gameObject=SceneRouter method=ReceiveToken messageLen=1196
+02-23 11:35:32.020 D/UnityModule(18555): postMessage gameObject=SceneRoute method=ReceiveToken messageLen=1196
+02-23 11:35:32.020 D/UnityModule(18555): postMessage gameObject=SCENE_ROUTER method=ReceiveToken messageLen=1196
+02-23 11:35:32.020 D/UnityModule(18555): postMessage gameObject=GameObject method=ReceiveToken messageLen=1196
+02-23 11:35:32.020 D/UnityModule(18555): postMessage gameObject=MergeFall method=MergeFallLoadData messageLen=1196
+02-23 11:35:34.121 I/ReactNativeJS(18555): [UnityBridge:MergeFall] blur -> cleanup
+02-23 11:35:34.121 D/UnityModule(18555): postMessage gameObject=SceneRouter method=UnloadScene messageLen=0
+02-23 11:35:34.121 D/UnityModule(18555): postMessage gameObject=SceneRoute method=UnloadScene messageLen=0
+02-23 11:35:34.121 D/UnityModule(18555): postMessage gameObject=SCENE_ROUTER method=UnloadScene messageLen=0
+02-23 11:35:34.121 D/UnityModule(18555): postMessage gameObject=GameObject method=UnloadScene messageLen=0
+02-23 11:35:34.121 D/UnityModule(18555): pause
