@@ -55,6 +55,7 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
     super.onResume()
     if (UnityPlayerUtils.isUnityViewAttached()) {
       UnityPlayerUtils.getUnityPlayer()?.onResume()
+      UnityPlayerUtils.notifyUnityWindowFocus(this, hasWindowFocus())
     }
   }
 

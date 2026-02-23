@@ -90,8 +90,28 @@ public class UnityPlayerUtils {
         player.onResume();
         // Unity may stay on a blank splash color until it receives window focus.
         // Re-apply RN status-bar flags right after focus to prevent layout shifts.
+        // First attach can happen before the view is fully attached to window, so
+        // we send focus immediately and then re-check on posted frames.
         Activity activity = resolveActivity(group.getContext());
-        notifyUnityWindowFocus(activity, group.hasWindowFocus());
+        boolean initialFocus = activity != null ? activity.hasWindowFocus() : group.hasWindowFocus();
+        notifyUnityWindowFocus(activity, initialFocus);
+        group.post(
+            () -> {
+                Activity postedActivity = resolveActivity(group.getContext());
+                boolean postedFocus =
+                    postedActivity != null ? postedActivity.hasWindowFocus() : group.hasWindowFocus();
+                notifyUnityWindowFocus(postedActivity, postedFocus);
+            });
+        group.postDelayed(
+            () -> {
+                Activity delayedActivity = resolveActivity(group.getContext());
+                boolean delayedFocus =
+                    delayedActivity != null
+                        ? delayedActivity.hasWindowFocus()
+                        : group.hasWindowFocus();
+                notifyUnityWindowFocus(delayedActivity, delayedFocus);
+            },
+            120L);
 
         synchronized (LOCK) {
             isViewAttached = true;
