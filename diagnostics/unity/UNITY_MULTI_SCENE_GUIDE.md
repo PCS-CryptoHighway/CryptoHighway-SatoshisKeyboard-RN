@@ -38,7 +38,7 @@ Unity ekibi "hangi madde eksik" karismamasi icin bu liste birebir takip edilmeli
 - `MergeFall` scene listede
 
 2. Bootstrap sahnesinde aktif GameObject:
-- Isim birebir `SceneRouter` (veya alternatifte `SceneRoute`)
+- Isim birebir `SceneRouter` (onerilen tek standart)
 - Script bagli ve obje aktif
 
 3. Router method imzalari:
@@ -61,7 +61,7 @@ Unity ekibi "hangi madde eksik" karismamasi icin bu liste birebir takip edilmeli
 
 ### 4. Maddeyi Nasil Eklerler? (Copy/Paste)
 
-Eger Unity tarafinda zaten `SceneRouter` (veya `SceneRoute`) scripti varsa ve sadece 4. madde eksikse:
+Eger Unity tarafinda zaten `SceneRouter` scripti varsa ve sadece 4. madde eksikse:
 
 1. `Awake()` icine, `DontDestroyOnLoad(gameObject);` satirindan hemen sonra su satiri ekleyin:
 

@@ -2,6 +2,7 @@ package com.cryptohighwayrn.unity;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -15,6 +16,7 @@ import com.unity3d.player.IUnityPlayerLifecycleEvents;
 import com.unity3d.player.UnityPlayer;
 
 public class UnityPlayerUtils {
+    private static final String TAG = "UnityPlayerUtils";
     private static final Object LOCK = new Object();
     private static UnityPlayer mUnityPlayer;
     private static boolean isViewAttached;
@@ -85,14 +87,29 @@ public class UnityPlayerUtils {
         }
 
         player.requestFocus();
-        // NOTE: We intentionally do NOT call player.windowFocusChanged(true).
-        // That triggers Unity's internal immersive mode setup which modifies
-        // the Activity's system UI flags, causing the entire RN layout to shift.
-        // requestFocus() handles touch input; onResume() handles rendering.
         player.onResume();
+        // Unity may stay on a blank splash color until it receives window focus.
+        // Re-apply RN status-bar flags right after focus to prevent layout shifts.
+        Activity activity = resolveActivity(group.getContext());
+        notifyUnityWindowFocus(activity, group.hasWindowFocus());
 
         synchronized (LOCK) {
             isViewAttached = true;
+        }
+    }
+
+    public static void notifyUnityWindowFocus(Activity activity, boolean hasFocus) {
+        UnityPlayer player = getUnityPlayer();
+        if (player == null) {
+            return;
+        }
+        try {
+            player.windowFocusChanged(hasFocus);
+            if (hasFocus) {
+                enforceStatusBar(activity);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "notifyUnityWindowFocus failed (hasFocus=" + hasFocus + ")", t);
         }
     }
 

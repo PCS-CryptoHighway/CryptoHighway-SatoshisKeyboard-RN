@@ -78,10 +78,14 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
-    // NOTE: We intentionally do NOT forward windowFocusChanged to UnityPlayer.
-    // Unity uses this callback to enter immersive/fullscreen mode, which
-    // modifies system UI flags and shifts the entire React Native layout.
-    // onResume/onPause already handle Unity's rendering lifecycle.
+    if (UnityPlayerUtils.isUnityViewAttached()) {
+      UnityPlayerUtils.notifyUnityWindowFocus(this, hasFocus)
+    }
+    // Unity may touch system UI flags on focus callbacks; immediately restore
+    // the RN-compatible status bar layout.
+    if (hasFocus) {
+      enforceStatusBarConfig()
+    }
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
@@ -91,8 +95,7 @@ class MainActivity : ReactActivity(), IUnityPlayerLifecycleEvents {
 
   /**
    * Set the translucent status bar layout that React Native expects.
-   * Called once in onCreate. No longer needs to fight Unity because
-   * we no longer call player.windowFocusChanged() anywhere.
+   * Called in onCreate and after focus regain to undo Unity UI-flag changes.
    */
   @Suppress("DEPRECATION")
   private fun enforceStatusBarConfig() {

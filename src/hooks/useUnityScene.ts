@@ -3,7 +3,7 @@
 // Reusable hook that manages the full lifecycle of a Unity scene via SceneRouter.
 //
 // DUAL-MODE:
-//   - Router mode (SceneRouter/SceneRoute available):
+//   - Router mode (router object available):
 //       LoadScene/UnloadScene/ReceiveToken through router object
 //   - Legacy mode (router unavailable):
 //       Direct postMessage to game object
@@ -22,7 +22,10 @@ import {
 
 const TOKEN_REFRESH_INTERVAL = 15 * 60 * 1000; // 15 min
 const ROUTER_FALLBACK_DELAY_MS = 1200;
-const ROUTER_GAME_OBJECTS = ['SceneRouter', 'SceneRoute'] as const;
+// Temporary compatibility:
+// - Preferred contract: SceneRouter
+// - Transitional aliases: SceneRoute, SCENE_ROUTER, GameObject
+const ROUTER_GAME_OBJECTS = ['SceneRouter', 'SceneRoute', 'SCENE_ROUTER', 'GameObject'] as const;
 
 export interface UnitySceneConfig {
   /** Unity scene name — must match the scene name in Unity Build Settings */
@@ -82,7 +85,7 @@ export function useUnityScene(config: UnitySceneConfig) {
           postMessage(routerObject, 'ReceiveToken', payload);
         });
       } else {
-        // Router probe + legacy fallback for exports that switched to SceneRouter
+        // Router probe + legacy fallback for exports that switched to router flow
         // but forgot to send ROUTER_AVAILABLE.
         console.log(`[UnityBridge:${sceneName}] send token via probe (router+legacy)`);
         ROUTER_GAME_OBJECTS.forEach(routerObject => {
