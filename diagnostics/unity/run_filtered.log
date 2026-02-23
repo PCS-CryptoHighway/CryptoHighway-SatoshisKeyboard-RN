@@ -1,49 +1,112 @@
-﻿02-23 12:41:36.627 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = false, QuickstepLauncher@504076f
-02-23 12:41:36.627 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
-02-23 12:41:37.563 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:41:37.566 D/NavigationBar( 2752): Navigation bar WINDOW_STATE_HIDDEN
-02-23 12:41:40.147 D/UnityModule(28162): onMessageFromUnity: ROUTER_AVAILABLE:SceneRouter 
-02-23 12:41:40.147 E/UnityModule(28162): reactContext is NULL (GC'd or not set), cannot emit message!
-02-23 12:41:49.160 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:41:49.162 D/NavigationBar( 2752): Navigation bar WINDOW_STATE_SHOWING
-02-23 12:41:50.070 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = true, QuickstepLauncher@504076f
-02-23 12:41:50.070 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
-02-23 12:41:51.641 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = false, QuickstepLauncher@504076f
-02-23 12:41:51.641 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
-02-23 12:41:52.512 W/unknown:BridgelessReact(28388): ReactHost{0}.raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
-02-23 12:41:52.513 E/unknown:ReactHost(28388): com.facebook.react.bridge.ReactNoCrashSoftException: raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.facebook.react.runtime.ReactHostImpl.onWindowFocusChange(ReactHostImpl.kt:589)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.facebook.react.ReactDelegate.onWindowFocusChanged(ReactDelegate.kt:217)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.facebook.react.ReactActivityDelegate.onWindowFocusChanged(ReactActivityDelegate.java:235)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.facebook.react.ReactActivity.onWindowFocusChanged(ReactActivity.java:158)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.pcs.cryptohighway.MainActivity.onWindowFocusChanged(MainActivity.kt:83)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at androidx.appcompat.view.WindowCallbackWrapper.onWindowFocusChanged(WindowCallbackWrapper.java:124)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at com.android.internal.policy.DecorView.onWindowFocusChanged(DecorView.java:1846)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at android.view.View.dispatchWindowFocusChanged(View.java:15298)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at android.view.ViewGroup.dispatchWindowFocusChanged(ViewGroup.java:1509)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at android.view.ViewRootImpl.handleWindowFocusChanged(ViewRootImpl.java:3823)
-02-23 12:41:52.513 E/unknown:ReactHost(28388): 	at android.view.ViewRootImpl.-$$Nest$mhandleWindowFocusChanged(Unknown Source:0)
-02-23 12:42:00.080 D/UnityModule(28388): preWarmUnity
-02-23 12:42:11.629 I/ReactNativeJS(28388): [UnityBridge:MergeFall] focus -> router LoadScene
-02-23 12:42:11.631 I/ReactNativeJS(28388): '[UnityGameLayer] Mounting native UnityView', { activeScene: null, selectedModule: 'MergeFall' }
-02-23 12:42:11.651 D/UnityModule(28388): resume
-02-23 12:42:11.651 D/UnityModule(28388): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
-02-23 12:42:11.717 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:11.719 D/NavigationBar( 2752): Navigation bar WINDOW_STATE_HIDDEN
-02-23 12:42:11.795 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:11.826 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:11.883 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:11.965 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:11.991 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:12.739 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:12.838 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:12.848 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:12.918 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:13.000 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:13.051 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:13.755 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
-02-23 12:42:13.837 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
-02-23 12:42:13.998 D/UnityModule(28388): onMessageFromUnity: ROUTER_AVAILABLE:SceneRouter 
-02-23 12:42:14.000 I/ReactNativeJS(28388): '[UnityGameLayer] Router available message received:', 'ROUTER_AVAILABLE:SceneRouter '
-02-23 12:42:14.004 D/UnityModule(28388): postMessage gameObject=SceneRouter method=LoadScene messageLen=9
-02-23 12:42:16.143 W/ReactNativeJS(28388): [UnityBridge:MergeFall] LoadScene timeout: no SCENE_READY/SCENE_LOAD_FAILED (target=SceneRouter)
+﻿02-23 12:57:41.701 D/NavigationBar( 2752): Navigation bar WINDOW_STATE_SHOWING
+02-23 12:57:42.593 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = true, QuickstepLauncher@504076f
+02-23 12:57:42.593 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
+02-23 12:57:44.137 W/LauncherLife( 3233): [onWindowFocusChanged] called, hasFocus = false, QuickstepLauncher@504076f
+02-23 12:57:44.137 V/LauncherLife( 3233): Time spent in onWindowFocusChanged: 0 ms
+02-23 12:57:44.976 W/unknown:BridgelessReact(30124): ReactHost{0}.raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
+02-23 12:57:44.977 E/unknown:ReactHost(30124): com.facebook.react.bridge.ReactNoCrashSoftException: raiseSoftException(onWindowFocusChange(hasFocus = "true")): Tried to access onWindowFocusChange while context is not ready
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.facebook.react.runtime.ReactHostImpl.onWindowFocusChange(ReactHostImpl.kt:589)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.facebook.react.ReactDelegate.onWindowFocusChanged(ReactDelegate.kt:217)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.facebook.react.ReactActivityDelegate.onWindowFocusChanged(ReactActivityDelegate.java:235)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.facebook.react.ReactActivity.onWindowFocusChanged(ReactActivity.java:158)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.pcs.cryptohighway.MainActivity.onWindowFocusChanged(MainActivity.kt:83)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at androidx.appcompat.view.WindowCallbackWrapper.onWindowFocusChanged(WindowCallbackWrapper.java:124)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at com.android.internal.policy.DecorView.onWindowFocusChanged(DecorView.java:1846)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at android.view.View.dispatchWindowFocusChanged(View.java:15298)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at android.view.ViewGroup.dispatchWindowFocusChanged(ViewGroup.java:1509)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at android.view.ViewRootImpl.handleWindowFocusChanged(ViewRootImpl.java:3823)
+02-23 12:57:44.977 E/unknown:ReactHost(30124): 	at android.view.ViewRootImpl.-$$Nest$mhandleWindowFocusChanged(Unknown Source:0)
+02-23 12:57:48.841 I/ReactNativeJS(30124): [UnityBridge:MergeFall] focus -> router LoadScene
+02-23 12:57:52.041 I/ReactNativeJS(30124): '[UnityGameLayer] Mounting native UnityView', { activeScene: 'MergeFall', selectedModule: 'MergeFall' }
+02-23 12:57:52.057 D/UnityModule(30124): resume
+02-23 12:57:52.074 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:57:52.148 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:52.151 D/NavigationBar( 2752): Navigation bar WINDOW_STATE_HIDDEN
+02-23 12:57:52.229 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:52.273 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:52.322 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:52.401 D/UnityModule(30124): preWarmUnity
+02-23 12:57:52.401 D/UnityModule(30124): preWarmUnity skipped: Unity view already attached/active
+02-23 12:57:52.420 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:52.499 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:53.162 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:53.249 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:53.287 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:53.339 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:53.418 W/ReactNativeJS(30124): [UnityBridge:MergeFall] LoadScene timeout: no SCENE_READY/SCENE_LOAD_FAILED (target=SceneRouter )
+02-23 12:57:53.446 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:53.573 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:54.180 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:54.306 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:54.349 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:54.396 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:54.437 D/UnityModule(30124): onMessageFromUnity: ROUTER_AVAILABLE:SceneRouter 
+02-23 12:57:54.455 I/ReactNativeJS(30124): '[UnityGameLayer] Router available message received:', 'ROUTER_AVAILABLE:SceneRouter '
+02-23 12:57:54.471 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:54.483 I/Unity   (30124): Object name: SceneRouter  - Scene: Bootstrap->MergeFall
+02-23 12:57:54.483 I/Unity   (30124): SceneRouter:LoadScene(String)
+02-23 12:57:54.483 D/UnityModule(30124): onMessageFromUnity: SCENE_LOAD_START:MergeFall
+02-23 12:57:54.487 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:54.527 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:57:54.589 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:54.661 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:55.194 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:55.279 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:55.312 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:55.387 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:55.404 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:55.485 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:55.610 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:55.737 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:56.212 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_HIDDEN
+02-23 12:57:56.320 D/CentralSurfaces( 2752): Status bar WINDOW_STATE_SHOWING
+02-23 12:57:58.424 D/UnityModule(30124): onMessageFromUnity: SCENE_READY:MergeFall
+02-23 12:57:58.428 I/ReactNativeJS(30124): [UnityBridge:MergeFall] send token via router
+02-23 12:57:58.429 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=ReceiveToken messageLen=1196
+02-23 12:58:01.650 I/Unity   (30124): [MergeFall] SceneRouter'dan Token Al─▒nd─▒!
+02-23 12:58:14.257 D/UnityModule(30124): onMessageFromUnity: GAME_UNLOAD
+02-23 12:58:14.258 D/UnityModule(30124): pause
+02-23 12:58:14.492 I/ReactNativeJS(30124): [UnityBridge:MergeFall] blur -> cleanup
+02-23 12:58:14.492 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=UnloadScene messageLen=0
+02-23 12:58:14.493 D/UnityModule(30124): pause
+02-23 12:58:23.885 D/UnityModule(30124): resume
+02-23 12:58:23.887 I/ReactNativeJS(30124): [UnityBridge:MergeFall] focus -> router LoadScene
+02-23 12:58:23.887 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:58:23.982 D/UnityModule(30124): onMessageFromUnity: SCENE_UNLOADED
+02-23 12:58:28.394 W/ReactNativeJS(30124): [UnityBridge:MergeFall] LoadScene timeout: no SCENE_READY/SCENE_LOAD_FAILED (target=SceneRouter )
+02-23 12:58:32.695 I/ReactNativeJS(30124): [UnityBridge:MergeFall] blur -> cleanup
+02-23 12:58:32.695 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=UnloadScene messageLen=0
+02-23 12:58:32.696 D/UnityModule(30124): pause
+02-23 12:58:33.352 D/UnityModule(30124): resume
+02-23 12:58:33.354 I/ReactNativeJS(30124): [UnityBridge:MergeFall] focus -> router LoadScene
+02-23 12:58:33.354 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:58:33.458 I/Unity   (30124): Object name: SceneRouter  - Scene: Bootstrap->MergeFall
+02-23 12:58:33.458 I/Unity   (30124): SceneRouter:LoadScene(String)
+02-23 12:58:33.458 D/UnityModule(30124): onMessageFromUnity: SCENE_LOAD_START:MergeFall
+02-23 12:58:36.308 D/UnityModule(30124): onMessageFromUnity: SCENE_READY:MergeFall
+02-23 12:58:36.320 I/ReactNativeJS(30124): [UnityBridge:MergeFall] send token via router
+02-23 12:58:36.320 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=ReceiveToken messageLen=1196
+02-23 12:58:36.335 I/Unity   (30124): [MergeFall] SceneRouter'dan Token Al─▒nd─▒!
+02-23 12:58:44.872 D/UnityModule(30124): onMessageFromUnity: GAME_UNLOAD
+02-23 12:58:44.873 D/UnityModule(30124): pause
+02-23 12:58:45.075 I/ReactNativeJS(30124): [UnityBridge:MergeFall] blur -> cleanup
+02-23 12:58:45.075 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=UnloadScene messageLen=0
+02-23 12:58:45.075 D/UnityModule(30124): pause
+02-23 12:58:47.959 D/UnityModule(30124): resume
+02-23 12:58:47.960 I/ReactNativeJS(30124): [UnityBridge:MergeFall] focus -> router LoadScene
+02-23 12:58:47.961 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:58:48.108 D/UnityModule(30124): onMessageFromUnity: SCENE_UNLOADED
+02-23 12:58:52.463 W/ReactNativeJS(30124): [UnityBridge:MergeFall] LoadScene timeout: no SCENE_READY/SCENE_LOAD_FAILED (target=SceneRouter )
+02-23 12:58:54.067 I/ReactNativeJS(30124): [UnityBridge:MergeFall] blur -> cleanup
+02-23 12:58:54.068 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=UnloadScene messageLen=0
+02-23 12:58:54.068 D/UnityModule(30124): pause
+02-23 12:58:54.651 D/UnityModule(30124): resume
+02-23 12:58:54.653 I/ReactNativeJS(30124): [UnityBridge:MergeFall] focus -> router LoadScene
+02-23 12:58:54.653 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=LoadScene messageLen=9
+02-23 12:58:54.752 I/Unity   (30124): Object name: SceneRouter  - Scene: Bootstrap->MergeFall
+02-23 12:58:54.752 I/Unity   (30124): SceneRouter:LoadScene(String)
+02-23 12:58:54.752 D/UnityModule(30124): onMessageFromUnity: SCENE_LOAD_START:MergeFall
+02-23 12:58:57.704 D/UnityModule(30124): onMessageFromUnity: SCENE_READY:MergeFall
+02-23 12:58:57.710 I/ReactNativeJS(30124): [UnityBridge:MergeFall] send token via router
+02-23 12:58:57.711 D/UnityModule(30124): postMessage gameObject=SceneRouter  method=ReceiveToken messageLen=1196
+02-23 12:58:57.715 I/Unity   (30124): [MergeFall] SceneRouter'dan Token Al─▒nd─▒!
