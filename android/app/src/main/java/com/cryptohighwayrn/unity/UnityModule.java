@@ -71,7 +71,19 @@ public class UnityModule extends ReactContextBaseJavaModule {
     @ReactMethod
     public void preWarmUnity() {
         Log.d(TAG, "preWarmUnity");
-        withUnityPlayer(true, UnityPlayer::onPause);
+        if (UnityPlayerUtils.isUnityViewAttached()) {
+            Log.d(TAG, "preWarmUnity skipped: Unity view already attached/active");
+            return;
+        }
+        withUnityPlayer(
+            true,
+            player -> {
+                if (UnityPlayerUtils.isUnityViewAttached()) {
+                    Log.d(TAG, "preWarmUnity pause skipped: Unity became active");
+                    return;
+                }
+                player.onPause();
+            });
     }
 
     // ── Unity → RN message bridge ──────────────────────────────────────────
