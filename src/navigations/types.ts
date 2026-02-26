@@ -59,6 +59,13 @@ export type RegistrationParamList = {
   RegFinal: undefined;
 };
 
+export type ForgotPasswordParamList = {
+  FPEmail: undefined;
+  FPOtp: undefined;
+  FPPassword: undefined;
+  FPResult: { success: boolean };
+};
+
 export type AuthParamList = {
   Onboarding: undefined;
   Welcome: { transition?: 'slide_from_right' | 'slide_from_left' };
@@ -69,7 +76,7 @@ export type AuthParamList = {
     type: 'signup' | 'reset-password';
     name?: string;
   };
-  ForgotPassword: { transition?: 'slide_from_right' };
+  ForgotPasswordFlow: NavigatorScreenParams<ForgotPasswordParamList>;
   ResetPassword: {
     transition?: 'slide_from_right';
     identifier: string;
@@ -98,4 +105,5 @@ export interface AppStackParamList
     TerminalTabParamList,
     ProfileStackParamList,
     AuthParamList,
-    RegistrationParamList {}
+    RegistrationParamList,
+    ForgotPasswordParamList {}

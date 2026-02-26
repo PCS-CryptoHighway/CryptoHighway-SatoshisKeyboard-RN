@@ -105,6 +105,54 @@
       "subtitle": "We’ve sent a password reset link to"
     }
   },
+  "forgotPasswordFlow": {
+    "email": {
+      "header": "Forgot Password",
+      "subtitle": "You can reset your CryptoHighway password from this page. A verification code will be sent to your email address.",
+      "placeholder": "Your email address",
+      "button": "Send Code",
+      "footer": {
+        "prefix": "Remember your password? ",
+        "link": "Sign In"
+      },
+      "validation": {
+        "invalid": "Please enter a valid email address.",
+        "notFound": "No account found with this email address."
+      }
+    },
+    "otp": {
+      "header": "Enter verification code",
+      "subtitle": "We sent a 4-digit code to {{email}}. Please check your inbox and enter the code below.",
+      "button": "Verify Code",
+      "resend": "Resend",
+      "resendText": "Didn't receive a code? ",
+      "resendedText": "Code sent!",
+      "verifying": "Verifying..."
+    },
+    "password": {
+      "header": "Set your new password",
+      "placeholder": "New Password",
+      "placeHolderAgain": "New Password (Confirm)",
+      "button": "Change Password",
+      "suggestions": {
+        "title": "Suggestions",
+        "validation": "Use a mix of numbers, letters and symbols in your password.",
+        "security": "We recommend not using personal data like birthdays or names."
+      }
+    },
+    "result": {
+      "success": {
+        "title": "Password Changed Successfully",
+        "description": "Your password has been updated successfully. You can sign in with your new password.",
+        "button": "Sign In Again"
+      },
+      "error": {
+        "title": "Error Changing Password",
+        "description": "An error occurred while resetting your password. Please try again.",
+        "button": "Try Again"
+      }
+    }
+  },
   "createpassword": {
     "title": "Create password",
     "password": "Password",
