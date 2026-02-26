@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -10,9 +10,10 @@ import Spacer from '../../../../components/Spacer';
 import Pnl24h from './Pnl24h';
 import Pnl7d from './Pnl7d';
 import { usePnL } from '../../hooks/usePnL';
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 
 const PnlStats = () => {
-  const { data, isLoading } = usePnL();
+  const { data } = usePnL();
 
   // Determine percentage values
   // If loading, show 0 or maybe a loader if desired, but user didn't ask for loader.
@@ -20,9 +21,13 @@ const PnlStats = () => {
   // Maybe better to show existing UI with 0 if loading to avoid layout shift.
   const pnl24h = data?.pnl24h.percentage || 0;
   const pnl7d = data?.pnl7d.percentage || 0;
+  const { navigateTo } = useAppNavigation();
 
   return (
-    <View style={styles.container}>
+    <Pressable
+      style={styles.container}
+      onPress={() => navigateTo('PnlAnalysis')}
+    >
       <Icon name="chart" height={16} width={16} />
       <Spacer width={horizontalScale(2)} />
       <Text style={styles.title}>PnL</Text>
@@ -36,9 +41,9 @@ const PnlStats = () => {
       <Text style={styles.pnlText}>7d</Text>
       <Spacer width={horizontalScale(8)} />
       <Pnl7d percentage={pnl7d} />
-      <View style={{ flex: 1 }} />
+      <View style={styles.flex} />
       <Icon name="right" height={16} width={16} color={COLORS.white20} />
-    </View>
+    </Pressable>
   );
 };
 
@@ -69,5 +74,8 @@ const styles = StyleSheet.create({
     height: horizontalScale(4),
     borderRadius: 8,
     backgroundColor: COLORS.white20,
+  },
+  flex: {
+    flex: 1,
   },
 });

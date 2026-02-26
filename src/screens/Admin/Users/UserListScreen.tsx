@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   StyleSheet,
   Alert,
   TouchableOpacity,
-  KeyboardAvoidingView,
   Platform,
 } from 'react-native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -32,52 +31,59 @@ const UserListScreen = () => {
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
 
-  const fetchUsers = async (reset = false) => {
-    try {
-      if (reset) {
-        setLoading(true);
-        setUsers([]);
-        setCursor(undefined);
-        setHasMore(true);
-      } else {
-        setLoadingMore(true);
-      }
+  const fetchUsers = useCallback(
+    async (reset = false) => {
+      try {
+        if (reset) {
+          setLoading(true);
+          setUsers([]);
+          setCursor(undefined);
+          setHasMore(true);
+        } else {
+          setLoadingMore(true);
+        }
 
-      const { data, error, cursor: nextCursor } = await apiClient.get<AdminUser[]>('/users', {
-        params: {
-          search: search || undefined,
-          cursor: reset ? undefined : cursor,
-          limit: 20,
-        },
-      });
-      if (error) {
+        const {
+          data,
+          error,
+          cursor: nextCursor,
+        } = await apiClient.get<AdminUser[]>('/users', {
+          params: {
+            search: search || undefined,
+            cursor: reset ? undefined : cursor,
+            limit: 20,
+          },
+        });
+        if (error) {
+          console.error(error);
+          Alert.alert('Error', 'Failed to fetch users');
+          return;
+        }
+
+        if (reset) {
+          setUsers(data || []);
+        } else {
+          setUsers(prev => [...prev, ...(data || [])]);
+        }
+
+        setCursor(nextCursor);
+        setHasMore(!!nextCursor);
+      } catch (error) {
         console.error(error);
         Alert.alert('Error', 'Failed to fetch users');
-        return;
+      } finally {
+        setLoading(false);
+        setLoadingMore(false);
       }
-      
-      if (reset) {
-        setUsers(data || []);
-      } else {
-        setUsers(prev => [...prev, ...(data || [])]);
-      }
-      
-      setCursor(nextCursor);
-      setHasMore(!!nextCursor);
-    } catch (error) {
-      console.error(error);
-      Alert.alert('Error', 'Failed to fetch users');
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
-    }
-  };
+    },
+    [cursor, search],
+  );
 
   useEffect(() => {
     if (isFocused) {
       fetchUsers(true);
     }
-  }, [isFocused]);
+  }, [isFocused, fetchUsers]);
 
   const handleSearch = () => {
     fetchUsers(true);

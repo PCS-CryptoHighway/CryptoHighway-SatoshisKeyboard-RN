@@ -9,8 +9,7 @@ import { useAppStore } from './src/store/appStore';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '@env';
 import { sendConsoleErrorLog } from './src/services/log/log.service';
-import { Alert, Platform, StatusBar } from 'react-native';
-import { getMessaging, onMessage } from '@react-native-firebase/messaging';
+import { StatusBar } from 'react-native';
 import { preWarmUnity } from './src/services/unity/unityBridge';
 
 const installConsoleErrorForwarder = () => {
@@ -40,7 +39,7 @@ function App() {
   React.useEffect(() => {
     initializeI18Next().then(() => setReady(true));
     GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
-  }, []);
+  }, [setReady]);
 
   // Pre-warm Unity player after splash so first game open is instant
   useEffect(() => {

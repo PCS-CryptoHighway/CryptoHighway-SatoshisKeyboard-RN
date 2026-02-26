@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import NetInfo, { NetInfoState } from '@react-native-community/netinfo';
 import RNRestart from 'react-native-restart';
 import { useTranslation } from 'react-i18next';
@@ -15,25 +15,7 @@ export const NetworkBarrier = () => {
   const [isOffline, setIsOffline] = useState(false);
   const isRecovering = useRef(false);
 
-  useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener((state: NetInfoState) => {
-      const offline = state.isConnected === false; // Explicit check for false (null is determining)
-
-      if (offline && !isOffline) {
-        // Detected Offline
-        setIsOffline(true);
-        showBlockingSheet();
-      } else if (!offline && isOffline) {
-        // Detected Online (Recovery)
-        setIsOffline(false);
-        handleRecovery();
-      }
-    });
-
-    return () => unsubscribe();
-  }, [isOffline]);
-
-  const showBlockingSheet = () => {
+  const showBlockingSheet = useCallback(() => {
     SheetAPI.open(
       'notice',
       {
@@ -49,9 +31,9 @@ export const NetworkBarrier = () => {
         // Note: 'any' cast might be needed if types are strict and options are limited
       } as any,
     );
-  };
+  }, [t]);
 
-  const handleRecovery = async () => {
+  const handleRecovery = useCallback(async () => {
     if (isRecovering.current) return;
     isRecovering.current = true;
 
@@ -88,7 +70,25 @@ export const NetworkBarrier = () => {
     } finally {
       isRecovering.current = false;
     }
-  };
+  }, [reconnectWS, t]);
+
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener((state: NetInfoState) => {
+      const offline = state.isConnected === false; // Explicit check for false (null is determining)
+
+      if (offline && !isOffline) {
+        // Detected Offline
+        setIsOffline(true);
+        showBlockingSheet();
+      } else if (!offline && isOffline) {
+        // Detected Online (Recovery)
+        setIsOffline(false);
+        handleRecovery();
+      }
+    });
+
+    return () => unsubscribe();
+  }, [isOffline, showBlockingSheet, handleRecovery]);
 
   return null;
 };

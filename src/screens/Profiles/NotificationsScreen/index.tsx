@@ -6,7 +6,7 @@ import {
   FlatList,
   RefreshControl,
 } from 'react-native';
-import React, { useState, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import SubHeader from '../../../components/SubHeader';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
@@ -18,7 +18,10 @@ import NotificationsItem from '../ProfileScreen/NotificationsItem';
 import Users from '../../../assets/icons/Users.svg';
 import Storefront from '../../../assets/icons/Storefront.svg';
 import styles from './styles';
-import { useNotifications, useMarkAllAsRead } from '../../../hook/notification.hook';
+import {
+  useNotifications,
+  useMarkAllAsRead,
+} from '../../../hook/notification.hook';
 import {
   INotification,
   NotificationTopic,
@@ -147,15 +150,20 @@ const NotificationsScreen = () => {
     }
   }, [refetch]);
 
-  const ListEmpty = () => (
-    <View style={styles.emptyContainer}>
-      <Text style={[styles.emptyTitle, { color: theme.colors.text.muted2 }]}>
-        {t('emptyTitle')}
-      </Text>
-      <Text style={[styles.emptySubtitle, { color: theme.colors.text.muted2 }]}>
-        {t('emptyDescription')}
-      </Text>
-    </View>
+  const ListEmpty = useCallback(
+    () => (
+      <View style={styles.emptyContainer}>
+        <Text style={[styles.emptyTitle, { color: theme.colors.text.muted2 }]}>
+          {t('emptyTitle')}
+        </Text>
+        <Text
+          style={[styles.emptySubtitle, { color: theme.colors.text.muted2 }]}
+        >
+          {t('emptyDescription')}
+        </Text>
+      </View>
+    ),
+    [theme.colors.text.muted2, t],
   );
 
   const listHeader = useMemo(

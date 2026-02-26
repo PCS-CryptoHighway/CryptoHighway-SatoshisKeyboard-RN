@@ -1,9 +1,7 @@
 import { View } from 'react-native';
-import SubHeader from '../../components/SubHeader';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import React from 'react';
-import { horizontalScale } from '../../utils/metrics';
 
 export default function CryptoHighwayScreen() {
   const { theme } = useTheme();

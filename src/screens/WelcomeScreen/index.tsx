@@ -37,7 +37,7 @@ const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Button
             label={t('button.signup')}
             onPress={() => {
-              navigation.navigate('Registration');
+              navigation.navigate('Registration', { screen: 'RegEmail' });
             }}
             color={[theme.colors.surface, theme.colors.onSurface]}
           />

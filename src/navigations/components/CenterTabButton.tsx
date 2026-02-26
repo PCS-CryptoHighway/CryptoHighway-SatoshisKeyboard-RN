@@ -23,7 +23,6 @@ import { COLORS } from '../../theme/colors';
 import BubbleCard from '../../components/BubbleCard';
 import { TYPOGRAPHY } from '../../theme/typography';
 import LockIcon from '../../assets/icons/password.svg';
-import GearIcon from '../../assets/icons/GearSix.svg';
 import { triggerFullRefresh } from '../../store/refreshStore';
 import {
   useModuleStore,
@@ -43,7 +42,7 @@ const CenterTabButton: React.FC<Props> = ({
   routeName,
   onPress,
   tabBarHeight = 60,
-  children,
+  children: _children,
   style,
   ...rest
 }) => {
@@ -60,13 +59,13 @@ const CenterTabButton: React.FC<Props> = ({
   const moduleList = useMemo(() => getModuleList(), []);
 
   const handleSelectModule = (moduleId: ModuleId) => {
-    const config = MODULE_REGISTRY[moduleId];
+    const selectedConfig = MODULE_REGISTRY[moduleId];
     setOpen(false);
 
-    if (config.state === 'locked') {
+    if (selectedConfig.state === 'locked') {
       nav.navigate('LockScreen', {
-        title: config.label,
-        subtitle: config.lockMessage,
+        title: selectedConfig.label,
+        subtitle: selectedConfig.lockMessage,
       });
     } else {
       setSelectedModule(moduleId);

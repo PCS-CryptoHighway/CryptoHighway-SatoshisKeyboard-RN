@@ -65,6 +65,7 @@ export const COLORS = {
   cyan5: '#20FFEA0D',
   cyan10: '#20FFEA1A',
   cyan20: '#20FFEA33',
+  cyan40: '#20FFEA66',
 
   dropdownBg: '#072736',
 };

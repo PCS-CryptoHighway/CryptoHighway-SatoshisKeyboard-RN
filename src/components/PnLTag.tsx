@@ -16,8 +16,11 @@ type PnLTagProps = {
 const hexToRgba = (hex: string, alpha: number) => {
   const sanitized = hex.replace('#', '');
   const bigint = Number.parseInt(sanitized, 16);
+  // eslint-disable-next-line no-bitwise
   const r = (bigint >> 16) & 255;
+  // eslint-disable-next-line no-bitwise
   const g = (bigint >> 8) & 255;
+  // eslint-disable-next-line no-bitwise
   const b = bigint & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };

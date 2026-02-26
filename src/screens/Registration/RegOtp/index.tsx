@@ -26,7 +26,7 @@ const RegOtpScreen: React.FC<Props> = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
-  const { email, code, setCode, isFilled, error, loading, remaining, resending, onFilled, onSubmit, handleResend, clearError } = useRegOtp();
+  const { email, setCode, isFilled, error, loading, remaining, resending, onFilled, onSubmit, handleResend, clearError } = useRegOtp();
   const keyboardHeight = useKeyboardHeight();
 
   return (

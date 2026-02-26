@@ -17,7 +17,7 @@ import { OpenMerchantBody } from './OpenMerchantBody';
 
 type Props = { id: string };
 
-export const InventoryBody: React.FC<Props> = ({ id }) => {
+export const InventoryBody: React.FC<Props> = ({ id: _id }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const { data, isLoading, fetchNextPage, hasNextPage } = useUserItems();
@@ -47,7 +47,7 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
     <ItemCard item={item} onPress={() => handleItemPress(item)} />
   );
 
-  const Header = () => (
+  const renderHeader = () => (
     <View style={styles.header}>
       <View
         style={[styles.titleBox, { borderBottomColor: theme.colors.primary }]}
@@ -65,7 +65,7 @@ export const InventoryBody: React.FC<Props> = ({ id }) => {
       data={items}
       renderItem={renderItem}
       keyExtractor={(item: IUserItem) => item.id}
-      ListHeaderComponent={Header}
+      ListHeaderComponent={renderHeader()}
       ListEmptyComponent={
         isLoading ? (
           <View style={styles.loadingContainer}>

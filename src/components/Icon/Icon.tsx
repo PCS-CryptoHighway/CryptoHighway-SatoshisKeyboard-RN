@@ -52,20 +52,27 @@ export const Icon: React.FC<IconProps> = ({
       return null;
     }
 
-    // color prop sets both fill and stroke for convenience
+    // color prop sets fill by default; stroke only when explicitly provided
     const finalFill = fill ?? color;
-    const finalStroke = stroke ?? color;
+    const finalStroke = stroke;
 
-    return (
-      <SvgComponent
-        width={finalWidth}
-        height={finalHeight}
-        fill={finalFill}
-        stroke={finalStroke}
-        color={color}
-        style={style}
-      />
-    );
+    // Build props object, only include stroke if explicitly set
+    const svgProps: Record<string, unknown> = {
+      width: finalWidth,
+      height: finalHeight,
+      fill: finalFill,
+      style,
+    };
+
+    if (color) {
+      svgProps.color = color;
+    }
+
+    if (finalStroke) {
+      svgProps.stroke = finalStroke;
+    }
+
+    return <SvgComponent {...svgProps} />;
   }
 
   // It's a PNG icon

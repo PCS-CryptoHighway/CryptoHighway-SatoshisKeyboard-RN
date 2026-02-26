@@ -267,6 +267,8 @@ const Caravan = () => {
     }
   }, [hasNext, isFetchingNext, fetchNext]);
 
+  const gap = () => <View style={{ width: ITEM_GAP }} />;
+
   return (
     <View style={styles.container}>
       <CaravanTitle />
@@ -280,7 +282,7 @@ const Caravan = () => {
           renderItem={renderItem}
           keyExtractor={item => item.id}
           showsHorizontalScrollIndicator={false}
-          ItemSeparatorComponent={() => <View style={{ width: ITEM_GAP }} />}
+          ItemSeparatorComponent={gap}
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={viewabilityConfig}
           getItemLayout={getItemLayout}

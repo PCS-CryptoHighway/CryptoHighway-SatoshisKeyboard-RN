@@ -52,6 +52,7 @@ export const ThemedCoinPrice = memo(
     }
 
     // Update refs and trigger flash after render
+
     useEffect(() => {
       if (price > 0) {
         // Detect actual price change for flash
@@ -69,7 +70,7 @@ export const ThemedCoinPrice = memo(
         directionRef.current = direction;
         prevPriceRef.current = price;
       }
-    }, [price, direction, showFlash]);
+    }, [price, direction, showFlash, flashOpacity]);
 
     const getColor = () => {
       if (isFallback) {
@@ -89,7 +90,9 @@ export const ThemedCoinPrice = memo(
       opacity: isFallback ? 0.6 : flashOpacity.value,
     }));
 
-    const displayText = isFallback ? fallbackText : `${prefix}${formattedPrice}`;
+    const displayText = isFallback
+      ? fallbackText
+      : `${prefix}${formattedPrice}`;
 
     return (
       <AnimatedText style={[style, { color: getColor() }, animatedStyle]}>
@@ -145,13 +148,16 @@ export const ThemedCoinPriceSimple = memo(
       }
     };
 
-    const displayText = isFallback ? fallbackText : `${prefix}${formattedPrice}`;
+    const displayText = isFallback
+      ? fallbackText
+      : `${prefix}${formattedPrice}`;
 
     return (
-      <Text style={[style, { color: getColor(), opacity: isFallback ? 0.6 : 1 }]}>
+      <Text
+        style={[style, { color: getColor(), opacity: isFallback ? 0.6 : 1 }]}
+      >
         {displayText}
       </Text>
     );
   },
 );
-

@@ -6,8 +6,6 @@ import {
 } from '../../../../utils/metrics';
 import { Icon } from '../../../../components/Icon';
 import { COLORS } from '../../../../theme/colors';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
-import Spacer from '../../../../components/Spacer';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { TradePairListBody } from '../../../../components/Sheet/TradePairListBody';
 import { SheetAPI } from '../../../../store/sheetStore';
@@ -21,7 +19,6 @@ import { useMemo } from 'react';
  * SELL modunda: Base asset (Item)
  */
 const PayAsset = () => {
-  const { theme } = useTheme();
   const { data: wallet } = useWallet();
   const { data: userItemsData } = useUserItems();
 

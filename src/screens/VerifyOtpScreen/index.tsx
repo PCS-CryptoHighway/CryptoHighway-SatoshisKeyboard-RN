@@ -104,18 +104,19 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   };
 
   const verifyOtp = async (code: string) => {
-    const { error, resetToken } = await confirmation(identifier, code, type);
-    if (error) {
+    const { error: errorConfirmation, resetToken: resetTokenConfirmation } =
+      await confirmation(identifier, code, type);
+    if (errorConfirmation) {
       console.error('[VerifyOtp] confirmation failed', {
         identifier,
         type,
-        error,
+        error: errorConfirmation,
       });
-      setError(t(error.key));
+      setError(t(errorConfirmation.key));
       return;
     }
     setSuccess(true);
-    setResetToken(resetToken);
+    setResetToken(resetTokenConfirmation);
   };
 
   return (

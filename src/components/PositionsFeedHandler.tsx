@@ -1,5 +1,5 @@
 // PositionsFeedHandler.tsx
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useWebSocket } from '../providers/WebSocketProvider/WebSocketProvider';
 import { WSMessageOut } from '../providers/WebSocketProvider/types';

@@ -32,7 +32,7 @@ type TopUpCardProps = {
 };
 
 const TopUpCard: React.FC<TopUpCardProps> = ({
-  id,
+  id: _id,
   toCurrency,
   toAmount,
   style,
@@ -78,7 +78,7 @@ const TopUpCard: React.FC<TopUpCardProps> = ({
         disabled={disabled}
       >
         <GradientText
-          colors={[COLORS.primaryDark, COLORS.primary]}
+          color={[COLORS.primaryDark, COLORS.primary]}
           style={{
             paddingVertical: verticalScale(2),
             paddingHorizontal: horizontalScale(10),

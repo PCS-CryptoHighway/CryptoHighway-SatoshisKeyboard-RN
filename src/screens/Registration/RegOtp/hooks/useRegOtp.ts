@@ -2,7 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { StackActions } from '@react-navigation/native';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useRegistrationStore } from '../../../../store/registrationStore';
-import { preVerifyEmail, sendVerificationCode } from '../../../../services/auth/auth.service';
+import {
+  preVerifyEmail,
+  sendVerificationCode,
+} from '../../../../services/auth/auth.service';
 
 export const useRegOtp = () => {
   const { navigation } = useAppNavigation();
@@ -50,20 +53,23 @@ export const useRegOtp = () => {
     return () => clearTimer();
   }, [email, startTimer, clearTimer]);
 
-  const onFilled = useCallback(async (code: string) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const { error: verifyError } = await preVerifyEmail(email, code);
-      if (verifyError) {
-        setError(verifyError.key);
-        return;
+  const onFilled = useCallback(
+    async (enteredCode: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const { error: verifyError } = await preVerifyEmail(email, enteredCode);
+        if (verifyError) {
+          setError(verifyError.key);
+          return;
+        }
+        navigation.dispatch(StackActions.replace('RegName'));
+      } finally {
+        setLoading(false);
       }
-      navigation.dispatch(StackActions.replace('RegName'));
-    } finally {
-      setLoading(false);
-    }
-  }, [email, navigation]);
+    },
+    [email, navigation],
+  );
 
   const handleResend = useCallback(async () => {
     setError(null);
@@ -81,5 +87,18 @@ export const useRegOtp = () => {
     if (isFilled) onFilled(code);
   }, [isFilled, code, onFilled]);
 
-  return { email, code, setCode, isFilled, error, loading, remaining, resending, onFilled, onSubmit, handleResend, clearError };
+  return {
+    email,
+    code,
+    setCode,
+    isFilled,
+    error,
+    loading,
+    remaining,
+    resending,
+    onFilled,
+    onSubmit,
+    handleResend,
+    clearError,
+  };
 };

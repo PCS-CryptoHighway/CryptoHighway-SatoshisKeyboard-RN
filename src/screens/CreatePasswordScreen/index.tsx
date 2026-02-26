@@ -48,7 +48,7 @@ const CreatePasswordScreen: React.FC<CreatePasswordScreenProps> = ({
               name={name ?? ''}
             />
           </View>
-          <FooterAgreement onPressPolicy={() => {}} onPressTerms={() => {}} />
+          <FooterAgreement />
         </AppContainer>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

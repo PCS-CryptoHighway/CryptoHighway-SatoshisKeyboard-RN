@@ -5,7 +5,6 @@ import {
   ViewStyle,
 } from 'react-native';
 import React from 'react';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { verticalScale } from '../utils/metrics';
 import { COLORS } from '../theme/colors';
 import Plus from '../assets/icons/plus.svg';

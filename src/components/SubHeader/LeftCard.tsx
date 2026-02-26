@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
 import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';

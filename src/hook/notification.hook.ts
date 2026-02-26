@@ -15,7 +15,6 @@ import {
 import {
   INotification,
   NotificationTopic,
-  NotificationListResponse,
   INotificationPreferences,
   PreferencesUpdatePayload,
 } from '../services/notification/notification.types';

@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { click } from '../services/click/click.service';
-import { AppError } from '../utils/error';
 import { useAuthStore } from '../store/authStore';
 import { IWallet } from '../services/profile/profile.types';
 

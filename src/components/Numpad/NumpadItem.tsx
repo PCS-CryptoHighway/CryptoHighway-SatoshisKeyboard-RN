@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { COLORS } from '../../theme/colors';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { Icon } from '../Icon';
 
@@ -17,8 +16,6 @@ type NumpadItemProps = {
 };
 
 const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
-  const { theme } = useTheme();
-
   const handlePress = () => {
     onPress(value);
   };

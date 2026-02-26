@@ -72,6 +72,8 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
     onChange(txt.slice(0, 20));
   };
 
+  const seperator = () => <View style={{ height: verticalScale(16) }} />;
+
   return (
     <View style={styles.container}>
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
@@ -108,7 +110,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         {categories.map(cat => (
           <Filter
             key={cat.categoryId}
-            value={cat.categoryName}
+            value={cat.categoryKey}
             focused={filter === cat.categoryId}
             onChange={() => setFilter(cat.categoryId)}
           />
@@ -121,9 +123,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
         keyExtractor={item => item.avatarId}
         numColumns={3}
         columnWrapperStyle={{ gap: horizontalScale(16) }}
-        ItemSeparatorComponent={() => (
-          <View style={{ height: verticalScale(16) }} />
-        )}
+        ItemSeparatorComponent={seperator}
         contentContainerStyle={{ paddingBottom: verticalScale(16) }}
         renderItem={({ item }) => {
           return (

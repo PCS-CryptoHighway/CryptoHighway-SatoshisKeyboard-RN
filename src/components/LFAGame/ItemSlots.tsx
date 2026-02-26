@@ -52,7 +52,7 @@ interface ItemSlotProps {
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const ItemSlot: React.FC<ItemSlotProps> = ({ item, index, onPress }) => {
+const ItemSlot: React.FC<ItemSlotProps> = ({ item, index: _index, onPress }) => {
   const scale = useSharedValue(1);
   const visuals = getItemVisuals(item);
 
@@ -99,7 +99,7 @@ interface ItemSlotsProps {
   onItemPress?: (index: number) => void;
 }
 
-const ItemSlots: React.FC<ItemSlotsProps> = ({ onItemPress }) => {
+const ItemSlots: React.FC<ItemSlotsProps> = ({ onItemPress: _onItemPress }) => {
   const equippedItems = useLFAGameStore(state => state.equippedItems);
 
   // Map items to slots based on equippedSlot field

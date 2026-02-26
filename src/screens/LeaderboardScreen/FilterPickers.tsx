@@ -36,7 +36,7 @@ const periodLabelKey = (period: LeaderboardPeriod) => {
       return 'leaderboard.range.daily';
     case 'WEEKLY':
       return 'leaderboard.range.weekly';
-    case 'MOUNTHLY':
+    case 'MONTHLY':
       return 'leaderboard.range.monthly';
     case 'ALL_TIME':
     default:

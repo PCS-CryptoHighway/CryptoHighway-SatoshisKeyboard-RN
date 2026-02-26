@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { TYPOGRAPHY } from '../../../theme/typography';
 import GradientText from '../../../components/GradientText';
 

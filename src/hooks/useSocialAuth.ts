@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../store/authStore';
 import { useRegistrationStore } from '../store/registrationStore';
 import { useAppNavigation } from './useAppNavigation';
@@ -7,7 +6,6 @@ import { checkUserExistence, signInWithGoogle } from '../services/auth/auth.serv
 import { AppError } from '../utils/error';
 
 export const useSocialAuth = () => {
-  const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
   const { setUser, setAuthenticated } = useAuthStore();
   const registrationStore = useRegistrationStore();

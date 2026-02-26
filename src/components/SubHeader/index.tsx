@@ -19,6 +19,7 @@ import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
 import { TerminalTabParamList } from '../../navigations/types';
+import { useModuleStore } from '../../store/moduleStore';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 
@@ -30,6 +31,7 @@ type SubHeaderProps = {
 const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
+  const setSelectedModule = useModuleStore(s => s.setSelectedModule);
 
   // --- HOOKS ---
   const onlineCount = usePresence();
@@ -105,7 +107,10 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
           }
           number={ltpiDisplay}
           numberColor={ltpiColor}
-          onPress={() => navigation.navigate('Signal')}
+          onPress={() => {
+            setSelectedModule('Signal');
+            navigation.navigate('ModuleMain');
+          }}
         />
         <LeftCard
           icon={

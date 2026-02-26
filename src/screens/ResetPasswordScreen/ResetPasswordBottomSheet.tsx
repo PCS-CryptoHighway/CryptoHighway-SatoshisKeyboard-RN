@@ -1,6 +1,6 @@
 import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
-import { forwardRef, useRef } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { forwardRef } from 'react';
+import { Image, Pressable, StyleSheet, Text } from 'react-native';
 import { IMAGES } from '../../constants/images';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';

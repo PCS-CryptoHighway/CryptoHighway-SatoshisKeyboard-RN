@@ -92,7 +92,15 @@ const SalesHistoryScreen = () => {
     if (selectedTab === 0 && hasNextListings) fetchNextListings();
     else if (selectedTab === 1 && hasNextIncoming) fetchNextIncoming();
     else if (selectedTab === 2 && hasNextOutgoing) fetchNextOutgoing();
-  }, [selectedTab, hasNextListings, hasNextIncoming, hasNextOutgoing]);
+  }, [
+    selectedTab,
+    hasNextListings,
+    hasNextIncoming,
+    hasNextOutgoing,
+    fetchNextListings,
+    fetchNextIncoming,
+    fetchNextOutgoing,
+  ]);
 
   const listData = useMemo<SalesHistoryItem[]>(() => {
     if (selectedTab === 0)
@@ -250,7 +258,12 @@ const SalesHistoryScreen = () => {
           paddingHorizontal: horizontalScale(16),
           paddingVertical: verticalScale(16),
         }}
-        ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+        ItemSeparatorComponent={useCallback(
+          () => (
+            <Spacer height={verticalScale(8)} />
+          ),
+          [],
+        )}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.4}
         refreshControl={
@@ -260,18 +273,24 @@ const SalesHistoryScreen = () => {
             tintColor={theme.colors.primary}
           />
         }
-        ListEmptyComponent={() => (
-          <View style={styles.centerContainer}>
-            {isLoading ? (
-              <ActivityIndicator color={theme.colors.primary} />
-            ) : (
-              <Text
-                style={[styles.emptyText, { color: theme.colors.text.muted2 }]}
-              >
-                {t('profileScreen.sales.empty_state')}
-              </Text>
-            )}
-          </View>
+        ListEmptyComponent={useCallback(
+          () => (
+            <View style={styles.centerContainer}>
+              {isLoading ? (
+                <ActivityIndicator color={theme.colors.primary} />
+              ) : (
+                <Text
+                  style={[
+                    styles.emptyText,
+                    { color: theme.colors.text.muted2 },
+                  ]}
+                >
+                  {t('profileScreen.sales.empty_state')}
+                </Text>
+              )}
+            </View>
+          ),
+          [isLoading, theme.colors.primary, theme.colors.text.muted2, t],
         )}
       />
     </View>

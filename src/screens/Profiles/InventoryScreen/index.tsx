@@ -124,7 +124,12 @@ const InventoryScreen = () => {
           renderItem={renderItem}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.listContent}
-          ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+          ItemSeparatorComponent={useCallback(
+            () => (
+              <Spacer height={verticalScale(8)} />
+            ),
+            [],
+          )}
           ListEmptyComponent={ListEmptyComponent}
           ListFooterComponent={ListFooterComponent}
           refreshing={refreshing}

@@ -1,7 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import {
   getLeaderboard,
-  GetLeaderboardParams,
 } from '../../services/leaderboard/leaderboard.service';
 import {
   LeaderboardEntry,

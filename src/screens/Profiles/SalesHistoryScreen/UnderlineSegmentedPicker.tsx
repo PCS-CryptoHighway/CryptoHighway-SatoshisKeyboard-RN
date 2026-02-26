@@ -2,7 +2,6 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import {
-  horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';

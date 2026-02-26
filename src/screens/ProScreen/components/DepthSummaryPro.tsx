@@ -6,7 +6,7 @@
 import React, { memo, useMemo } from 'react';
 import { View, Text } from 'react-native';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
-import { styles, PRO_COLORS } from '../styles';
+import { styles } from '../styles';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
 interface DepthSummaryProProps {

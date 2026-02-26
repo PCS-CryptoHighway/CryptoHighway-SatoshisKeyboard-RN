@@ -2,7 +2,6 @@ import {
   useInfiniteQuery,
   useMutation,
   useQueryClient,
-  InfiniteData,
 } from '@tanstack/react-query';
 import {
   getCaravanItems,
@@ -23,14 +22,6 @@ import {
   AddStoreItemPayload,
   BidStoreItemPayload,
 } from '../../services/store-item/storeItem.types';
-import { IUserItem } from '../../services/inventory/inventory.types';
-
-type UserItemsPage = {
-  data: IUserItem[];
-  cursor?: string;
-  limit?: number;
-};
-
 export const useCaravanItems = () =>
   useInfiniteQuery({
     queryKey: ['caravan-items'],

@@ -186,7 +186,6 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
       </View>
     ),
     [
-      entries.length,
       theme.colors.onBackground,
       theme.colors.surfaceVariant2,
       title,

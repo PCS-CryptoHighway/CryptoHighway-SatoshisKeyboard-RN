@@ -114,6 +114,15 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
     );
   };
 
+  const ItemSeparator = React.useCallback(
+    () => (
+      <View
+        style={[styles.separator, { backgroundColor: theme.colors.surface }]}
+      />
+    ),
+    [theme.colors.surface],
+  );
+
   return (
     <Modal
       visible={visible}
@@ -143,14 +152,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
           renderItem={renderItem}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
-          ItemSeparatorComponent={() => (
-            <View
-              style={[
-                styles.separator,
-                { backgroundColor: theme.colors.surface },
-              ]}
-            />
-          )}
+          ItemSeparatorComponent={ItemSeparator}
         />
       </SafeAreaView>
     </Modal>

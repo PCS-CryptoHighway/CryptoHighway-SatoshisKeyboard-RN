@@ -18,7 +18,7 @@ import { useLFASubmit } from '../../hook/LFA/lfa.hook';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { calculateMR } from './calculateMR'; // <-- YENİ IMPORT
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 const hapticOptions = {
   enableVibrateFallback: true,

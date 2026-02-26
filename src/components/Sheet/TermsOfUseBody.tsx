@@ -33,7 +33,7 @@ const LegalDocumentBody: React.FC<LegalDocumentBodyProps> = ({ baseKey }) => {
     [t, baseKey],
   );
 
-  const Header = () => (
+  const renderHeader = () => (
     <View style={styles.header}>
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
         {t(`${baseKey}.screenTitle`)}
@@ -63,7 +63,7 @@ const LegalDocumentBody: React.FC<LegalDocumentBodyProps> = ({ baseKey }) => {
         `${item.title}-${index}`
       }
       renderItem={renderItem}
-      ListHeaderComponent={Header}
+      ListHeaderComponent={renderHeader()}
       contentContainerStyle={styles.listContent}
       nestedScrollEnabled
       keyboardShouldPersistTaps="handled"

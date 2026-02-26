@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { horizontalScale } from '../../utils/metrics';
 
 export default StyleSheet.create({
   container: {

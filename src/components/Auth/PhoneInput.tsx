@@ -1,7 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React, { useState } from 'react';
-import { string } from 'yup';
-import { IMAGES } from '../../constants/images';
 import CountryFlag from 'react-native-country-flag';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
 import { TYPOGRAPHY } from '../../theme/typography';
@@ -14,7 +12,7 @@ interface IPhone {
 }
 
 const PhoneInput: React.FC<{ focused: boolean }> = ({ focused }) => {
-  const [phone, setPhone] = useState<IPhone>({
+  const [phone, _setPhone] = useState<IPhone>({
     code: 'tr',
     prefix: '+90',
   });

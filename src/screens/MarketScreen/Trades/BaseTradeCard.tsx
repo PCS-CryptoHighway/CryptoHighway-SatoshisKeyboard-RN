@@ -16,8 +16,8 @@ export const InfoRow = ({
   value?: string | null;
   valueStyle?: any;
 }) => {
-  if (!value) return null;
   const { theme } = useTheme();
+  if (!value) return null;
   return (
     <View style={baseTradeCardStyles.row}>
       <Text

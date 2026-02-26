@@ -14,7 +14,7 @@ import Animated, {
   interpolateColor,
   FadeIn,
 } from 'react-native-reanimated';
-import { styles, PRO_COLORS, PRO_FONTS } from '../styles';
+import { styles, PRO_COLORS } from '../styles';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import Svg, { Path } from 'react-native-svg';
 

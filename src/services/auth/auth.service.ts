@@ -26,7 +26,7 @@ export const signUpWithPassword = async (email: string, password: string) => {
       email,
       password,
     );
-    console.debug('Kullanıcı giriş yapma tamamlandı'), { user };
+    console.debug('Kullanıcı giriş yapma tamamlandı', { user });
     return { user, error: undefined };
   } catch (error) {
     console.error('Kullanıcı giriş yaparken hata', { error });
@@ -118,7 +118,7 @@ export const signInWithPassword = async (email: string, password: string) => {
       email,
       password,
     );
-    console.debug('Kullanıcı kayıt yapma tamamlandı'), { user };
+    console.debug('Kullanıcı kayıt yapma tamamlandı', { user });
     return { user, error: undefined };
   } catch (error) {
     console.error('Kullanıcı kayıt yaparken hata', { error });
@@ -193,7 +193,10 @@ export const createUserProfile = async (data: {
     ...data,
     avatar: data.avatarUrl,
   };
-  const { data: profile, error } = await globalApiClient.post('/users', payload);
+  const { data: profile, error } = await globalApiClient.post(
+    '/users',
+    payload,
+  );
   if (error) {
     console.error('createUserProfile hata', { error });
     return { profile: undefined, error: toAppError(error) };

@@ -1,12 +1,11 @@
 import React, { useCallback } from 'react';
-import { View, Text, ScrollView, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
 import { useTranslation } from 'react-i18next';
 import BackHeader from '../../components/BackHeader';
 import Spacer from '../../components/Spacer';
-import SocialSection from '../../components/Auth/SocialSection';
 import Button from '../../components/Button';
 import { COLORS } from '../../theme/colors';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';

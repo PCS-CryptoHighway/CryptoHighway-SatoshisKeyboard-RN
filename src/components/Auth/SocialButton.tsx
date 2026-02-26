@@ -30,7 +30,7 @@ const SocialButton: React.FC<SocialButtonProps> = ({
       style={[
         styles.container,
         {
-          backgroundColor: theme.mode == 'light' ? COLORS.dark : COLORS.white,
+          backgroundColor: theme.mode === 'light' ? COLORS.dark : COLORS.white,
         },
         style,
       ]}

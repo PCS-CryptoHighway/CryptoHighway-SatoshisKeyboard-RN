@@ -82,6 +82,7 @@ export class ApiClient {
   ): Promise<Ok<T> | Err>;
 
   // ------ IMPLEMENTATION ------
+  // eslint-disable-next-line no-dupe-class-members
   async request<T>(
     path: string,
     method: HttpMethod,

@@ -5,7 +5,7 @@
 
 import React, { memo } from 'react';
 import { View, Text, Pressable, Image } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { styles, PRO_COLORS } from '../styles';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';

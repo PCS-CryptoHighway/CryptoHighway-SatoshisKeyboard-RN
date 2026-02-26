@@ -198,25 +198,6 @@ export const ITEM_COLORS: Record<string, string> = {
   critical_overdrive: '#FF0033',
 };
 
-// Helper to derive item type from itemCode
-const deriveItemType = (itemCode: string): ItemType => {
-  const code = itemCode.toLowerCase();
-  if (code.includes('momentum')) return 'momentum_lens';
-  if (code.includes('prism')) return 'prism_refractor';
-  if (code.includes('critical')) return 'critical_overdrive';
-  return 'momentum_lens'; // fallback
-};
-
-// Helper to get item color
-const getItemColor = (
-  itemCode: string,
-  metadata?: { color?: string },
-): string => {
-  if (metadata?.color) return metadata.color;
-  return (
-    ITEM_COLORS[itemCode] || ITEM_COLORS[itemCode.toLowerCase()] || '#00FFFF'
-  );
-};
 
 const MOMENTUM_THRESHOLD = 10; // Every 10 manual combo = +1 CPS
 export const MOMENTUM_IDLE_TIMEOUT_MS = 60000; // 60 seconds - momentum resets if idle

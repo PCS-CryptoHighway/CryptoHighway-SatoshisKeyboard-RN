@@ -17,18 +17,27 @@ import {
 } from 'react-native-reanimated';
 
 // Premium Crown SVG Icon
-export const CrownIcon = ({ size = 48, animated = false }: { size?: number; animated?: boolean }) => {
+export const CrownIcon = ({
+  size = 48,
+  animated = false,
+}: {
+  size?: number;
+  animated?: boolean;
+}) => {
   const glowOpacity = useSharedValue(0.5);
-  
+
   useEffect(() => {
     if (animated) {
       glowOpacity.value = withRepeat(
         withSequence(
           withTiming(1, { duration: 1200, easing: Easing.inOut(Easing.ease) }),
-          withTiming(0.5, { duration: 1200, easing: Easing.inOut(Easing.ease) })
+          withTiming(0.5, {
+            duration: 1200,
+            easing: Easing.inOut(Easing.ease),
+          }),
         ),
         -1,
-        true
+        true,
       );
     }
   }, [animated]);
@@ -62,7 +71,13 @@ export const CrownIcon = ({ size = 48, animated = false }: { size?: number; anim
 };
 
 // Sparkle/Star Icon
-export const SparkleIcon = ({ color = '#00E6CF', size = 16 }: { color?: string; size?: number }) => (
+export const SparkleIcon = ({
+  color = '#00E6CF',
+  size = 16,
+}: {
+  color?: string;
+  size?: number;
+}) => (
   <Svg width={size} height={size} viewBox="0 0 24 24">
     <Path
       d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"
@@ -106,9 +121,29 @@ export const TerminalIcon = ({ size = 24 }: { size?: number }) => (
         <Stop offset="1" stopColor="#AD46FF" />
       </SvgLinearGradient>
     </Defs>
-    <Rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="url(#terminalGrad)" strokeWidth="2" />
-    <Path d="M6 8L10 12L6 16" fill="none" stroke="url(#terminalGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <Path d="M12 16H18" stroke="url(#terminalGrad)" strokeWidth="2" strokeLinecap="round" />
+    <Rect
+      x="2"
+      y="4"
+      width="20"
+      height="16"
+      rx="2"
+      fill="none"
+      stroke="url(#terminalGrad)"
+      strokeWidth="2"
+    />
+    <Path
+      d="M6 8L10 12L6 16"
+      fill="none"
+      stroke="url(#terminalGrad)"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <Path
+      d="M12 16H18"
+      stroke="url(#terminalGrad)"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
   </Svg>
 );
-

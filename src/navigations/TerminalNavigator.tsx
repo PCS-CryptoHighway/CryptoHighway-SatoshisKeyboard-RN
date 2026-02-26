@@ -23,12 +23,11 @@ import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
 import MergeFallScreen from '../screens/MergeFallScreen';
-import MergeFallRNScreen from '../screens/MergeFallRNScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useCallback } from 'react';
 import { COLORS } from '../theme/colors';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 
@@ -55,8 +54,6 @@ const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
       // lifecycle management (token refresh, pause/resume, messages).
       case 'MergeFall':
         return <MergeFallScreen />;
-      case 'MergeFallRN':
-        return <MergeFallRNScreen />;
       default:
         return <TerminalScreenV2 />;
     }
@@ -140,6 +137,52 @@ const TerminalNavigator = () => {
     [selectedModule],
   );
 
+  const ActivityLabel = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <TabLabel focused={focused}>Activity</TabLabel>
+    ),
+    [],
+  );
+  const ActivityIcon = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <Icon
+        name={focused ? 'activity-active' : 'activity-inactive'}
+        size={24}
+      />
+    ),
+    [],
+  );
+
+  const ModuleMainLabel = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
+    ),
+    [moduleConfig.label],
+  );
+  const ModuleMainIcon = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <Icon name={focused ? 'swap-active' : 'swap-inactive'} size={24} />
+    ),
+    [],
+  );
+
+  const ProLabel = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <TabLabel focused={focused}>Pro</TabLabel>
+    ),
+    [],
+  );
+  const ProIcon = useCallback(
+    ({ focused }: { focused: boolean }) => (
+      <Icon name={focused ? 'pro-active' : 'pro-inactive'} size={24} />
+    ),
+    [],
+  );
+  const renderTabBarHeader = useCallback(
+    (props: any) => <TabBarHeader {...props} />,
+    [],
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <Tab.Navigator
@@ -160,7 +203,7 @@ const TerminalNavigator = () => {
             alignItems: 'center',
           },
           headerShown: true,
-          header: props => <TabBarHeader {...props} />,
+          header: renderTabBarHeader,
         }}
       >
         {/* Left Tab - Activity */}
@@ -169,15 +212,8 @@ const TerminalNavigator = () => {
           component={ActivityScreen}
           options={{
             headerShown: false,
-            tabBarLabel: ({ focused }) => (
-              <TabLabel focused={focused}>Activity</TabLabel>
-            ),
-            tabBarIcon: ({ focused }) => (
-              <Icon
-                name={focused ? 'activity-active' : 'activity-inactive'}
-                size={24}
-              />
-            ),
+            tabBarLabel: ActivityLabel,
+            tabBarIcon: ActivityIcon,
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
@@ -200,17 +236,9 @@ const TerminalNavigator = () => {
             headerShown:
               selectedModule &&
               moduleConfig.label !== 'Terminal' &&
-              moduleConfig.label !== 'MergeFall' &&
-              moduleConfig.label !== 'MergeFallRN',
-            tabBarLabel: ({ focused }) => (
-              <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
-            ),
-            tabBarIcon: ({ focused }) => (
-              <Icon
-                name={focused ? 'swap-active' : 'swap-inactive'}
-                size={24}
-              />
-            ),
+              moduleConfig.label !== 'MergeFall',
+            tabBarLabel: ModuleMainLabel,
+            tabBarIcon: ModuleMainIcon,
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
@@ -228,12 +256,8 @@ const TerminalNavigator = () => {
           component={ProScreenComponent}
           options={{
             headerTitle: 'Pro',
-            tabBarLabel: ({ focused }) => (
-              <TabLabel focused={focused}>Pro</TabLabel>
-            ),
-            tabBarIcon: ({ focused }) => (
-              <Icon name={focused ? 'pro-active' : 'pro-inactive'} size={24} />
-            ),
+            tabBarLabel: ProLabel,
+            tabBarIcon: ProIcon,
           }}
         />
 

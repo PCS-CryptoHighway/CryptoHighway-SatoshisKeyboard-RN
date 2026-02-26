@@ -1,10 +1,9 @@
-import { StyleSheet, View, Pressable, Image, Text, Modal } from 'react-native';
+import { StyleSheet, View, Pressable, Text } from 'react-native';
 import {
   verticalScale,
   horizontalScale,
   moderateScale,
 } from '../../../../utils/metrics';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import { useTerminalStore } from '../../store/terminalStore';
 import { SheetAPI } from '../../../../store/sheetStore';
 // import LimitPriceSheet from '../Sheet/LimitPriceSheet'; // Deprecated
@@ -22,12 +21,10 @@ import PriceInfoSheet from '../Sheet/PriceInfoSheet';
  * Limit: "BUY WHEN $1,800" (Tıklanabilir)
  */
 const ItemDescription = () => {
-  const { theme } = useTheme();
   const { t } = useTranslation();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const activeFilter = useTerminalStore(s => s.activeFilter);
   const limitPrice = useTerminalStore(s => s.limitPrice);
-  const tradeMode = useTerminalStore(s => s.tradeMode);
 
   // Real-time data fetching
   const { data: snapshot } = useMarketSnapshot(selectedPair?.id ?? null);

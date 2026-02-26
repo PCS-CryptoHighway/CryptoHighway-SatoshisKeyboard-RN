@@ -1,6 +1,6 @@
 // src/screens/Profiles/SettingsScreen/SettingsSectionItem.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,

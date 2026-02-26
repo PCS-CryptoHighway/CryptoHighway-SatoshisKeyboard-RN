@@ -17,7 +17,7 @@ import Button from '../../components/Button';
 import { AuthParamList } from '../../navigations/types';
 import { COLORS } from '../../theme/colors';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, verticalScale, horizontalScale } from '../../utils/metrics';
+import { moderateScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -62,7 +62,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   ).current;
 
   const handleRegister = useCallback(() => {
-    navigation.navigate('Registration');
+    navigation.navigate('Registration', { screen: 'RegEmail' });
   }, [navigation]);
 
   const handleLogin = useCallback(() => {

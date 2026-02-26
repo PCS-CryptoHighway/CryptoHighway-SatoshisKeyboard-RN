@@ -1,7 +1,6 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import PayAsset from './PayAsset';
 import { COLORS } from '../../../../theme/colors';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import Display from './Display';
 import { Icon } from '../../../../components/Icon';
 import ReceiveAsset from './ReceiveAsset';
@@ -10,7 +9,6 @@ import { useTerminalStore } from '../../store/terminalStore';
 import { verticalScale } from '../../../../utils/metrics';
 
 const InformationDisplay = () => {
-  const { theme } = useTheme();
   const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);
 
   return (

@@ -3,8 +3,6 @@ import {
   View,
   Text,
   Image,
-  ImageBackground,
-  SafeAreaView,
   StatusBar,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';

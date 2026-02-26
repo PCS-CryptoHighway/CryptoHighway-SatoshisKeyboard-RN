@@ -1,11 +1,9 @@
 import {
-  Image,
   StyleProp,
   StyleSheet,
   TouchableOpacity,
   ViewStyle,
 } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { horizontalScale, moderateScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
 import React from 'react';

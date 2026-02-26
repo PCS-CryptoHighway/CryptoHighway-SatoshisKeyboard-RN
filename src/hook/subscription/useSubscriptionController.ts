@@ -196,7 +196,7 @@ export const useSubscriptionController = () => {
       // Backend'de aktif abonelik yoksa, Play Store'dan restore etmeyi dene
       restoreFromPlayStore();
     }
-  }, [connected, activeSubscription]);
+  }, [connected, activeSubscription, restoreFromPlayStore]);
 
   // IAP bağlantısı hazır olduğunda ve planlar yüklendiğinde ürünleri çek
   useEffect(() => {

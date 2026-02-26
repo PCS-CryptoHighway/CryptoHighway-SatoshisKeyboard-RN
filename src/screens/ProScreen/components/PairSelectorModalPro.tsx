@@ -14,7 +14,7 @@ import {
   Image,
   TextInput,
 } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { styles, PRO_COLORS } from '../styles';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
@@ -72,7 +72,7 @@ interface PairItemProps {
   index: number;
 }
 
-const PairItem = memo(({ pair, isSelected, onPress, index }: PairItemProps) => {
+const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemProps) => {
   const priceChange = parseFloat(pair.priceChange24h || '0');
   const isPositive = priceChange >= 0;
 

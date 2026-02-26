@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { horizontalScale, moderateScale, verticalScale } from '../../../utils/metrics';
+import { horizontalScale, moderateScale } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
 import { sharedStyles } from '../shared/styles';
 

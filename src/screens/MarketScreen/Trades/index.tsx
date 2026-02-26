@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import Filter from './Filter';
 import BullBear from './BullBear';
 import styles from './styles';
-import { horizontalScale, verticalScale } from '../../../utils/metrics';
+import { verticalScale } from '../../../utils/metrics';
 import Spacer from '../../../components/Spacer';
 import TradeList from './TradeList';
 

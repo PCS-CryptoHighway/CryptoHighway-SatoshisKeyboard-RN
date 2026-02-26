@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
-import { Text, StyleSheet, Pressable, View, Platform } from 'react-native';
+import { Text, StyleSheet, Pressable, Platform } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
-  withTiming,
   interpolate,
   Extrapolation,
 } from 'react-native-reanimated';
@@ -39,6 +38,7 @@ const DynamicIslandNotification = () => {
     } else {
       progress.value = withSpring(0, SPRING_CONFIG);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isVisible]);
 
   const animatedStyle = useAnimatedStyle(() => {

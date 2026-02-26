@@ -23,7 +23,6 @@ import { FormError } from '../../components/Auth/FormError';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthParamList } from '../../navigations/types';
-import { getChannel } from '../../utils/validation';
 
 const schema = yup.object({
   password: yup
@@ -109,8 +108,8 @@ export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
         render={({ field: { onChange, value } }) => (
           <Input
             value={value ?? ''}
-            onChange={t => {
-              onChange(t);
+            onChange={text => {
+              onChange(text);
               clearErrors('root');
             }}
             leftIcon={() => (
@@ -152,8 +151,8 @@ export const CreatePasswordForm: React.FC<CreatePasswordFormProps> = ({
         render={({ field: { onChange, value } }) => (
           <Input
             value={value ?? ''}
-            onChange={t => {
-              onChange(t);
+            onChange={text => {
+              onChange(text);
               clearErrors('root');
             }}
             leftIcon={() => (

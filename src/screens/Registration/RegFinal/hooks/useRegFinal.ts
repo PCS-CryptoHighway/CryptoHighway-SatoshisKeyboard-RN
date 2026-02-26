@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Platform } from 'react-native';
 import { useRegistrationStore } from '../../../../store/registrationStore';
 import { useAuthStore } from '../../../../store/authStore';
@@ -12,6 +13,7 @@ export const useRegFinal = () => {
   const setUser = useAuthStore(state => state.setUser);
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
 
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,8 +67,6 @@ export const useRegFinal = () => {
       // Since setUser(user) triggers useProfile query earlier (with potentially stale/default data),
       // we must manually update the cache with the newly created profile data to ensure
       // the UI reflects the user's choices (e.g. avatar) immediately.
-      const { useQueryClient } = require('@tanstack/react-query');
-      const queryClient = useQueryClient();
       queryClient.setQueryData(['profile', user.uid], profile);
 
       clear();
@@ -74,7 +74,7 @@ export const useRegFinal = () => {
     } finally {
       setLoading(false);
     }
-  }, [email, name, username, password, avatarUrl, isSocial, setUser, setAuthenticated, clear]);
+  }, [email, name, username, password, avatarUrl, isSocial, setUser, setAuthenticated, clear, queryClient]);
 
   return { email, name, username, avatarUrl, loading, error, onStart };
 };

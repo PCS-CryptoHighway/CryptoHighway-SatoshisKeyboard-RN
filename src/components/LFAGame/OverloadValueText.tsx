@@ -21,8 +21,6 @@ const OverloadValueText: React.FC<OverloadValueTextProps> = ({
   const calculateOverloadValue = useLFAGameStore(
     state => state.calculateOverloadValue,
   );
-  const combo = useLFAGameStore(state => state.combo); // Trigger on combo change
-
   const usdValue = calculateOverloadValue();
 
   return (

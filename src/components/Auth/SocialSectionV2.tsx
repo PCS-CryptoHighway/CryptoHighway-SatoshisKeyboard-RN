@@ -1,6 +1,5 @@
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import SocialButtonV2 from './SocialButtonV2';
-import { IMAGES } from '../../constants/images';
 import React from 'react';
 import { horizontalScale } from '../../utils/metrics';
 
@@ -10,7 +9,7 @@ type SocialSectionProps = {
   style?: StyleProp<ViewStyle>;
 };
 const SocialSection: React.FC<SocialSectionProps> = ({ style }) => {
-  const { handleGoogleSignIn, loading } = useSocialAuth();
+  const { handleGoogleSignIn } = useSocialAuth();
 
   return (
     <View style={[styles.container, style]}>

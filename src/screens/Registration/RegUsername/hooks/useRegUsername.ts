@@ -17,7 +17,7 @@ export const useRegUsername = () => {
   const setUsername = useRegistrationStore(state => state.setUsername);
 
   const [username, setLocalUsername] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, _setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isAvailable, setIsAvailable] = useState(false);
   const [checking, setChecking] = useState(false);

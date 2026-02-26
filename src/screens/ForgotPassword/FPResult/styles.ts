@@ -1,4 +1,4 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
 import {
   moderateScale,
   verticalScale,
@@ -6,39 +6,36 @@ import {
 } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
 
-const { width, height } = Dimensions.get('window');
-
 export default StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: horizontalScale(16),
+  },
+  imageContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: -horizontalScale(16),
   },
   backgroundImage: {
-    position: 'absolute',
-    width,
-    height,
+    width: '100%',
+    height: '100%',
     resizeMode: 'cover',
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: horizontalScale(24),
-  },
-  logoContainer: {
-    position: 'absolute',
-    top: verticalScale(20),
-    alignSelf: 'center',
+    overflow: 'visible',
   },
   titleText: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(24),
+    fontSize: moderateScale(28),
     color: COLORS.white,
     textAlign: 'center',
   },
   descriptionText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
-    color: COLORS.white80,
+    color: COLORS.white60,
     textAlign: 'center',
     marginTop: verticalScale(8),
     lineHeight: moderateScale(20),

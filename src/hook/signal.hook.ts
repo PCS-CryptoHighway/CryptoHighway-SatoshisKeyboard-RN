@@ -36,6 +36,7 @@ export const useApplySignal = () => {
 
       return { previousPositions };
     },
+    // eslint-disable-next-line handle-callback-err
     onError: (err, _variables, context) => {
       const { previousPositions } = context as {
         previousPositions: ICurrentSignal[];

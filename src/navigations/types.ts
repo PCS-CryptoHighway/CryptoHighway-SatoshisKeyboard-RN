@@ -27,6 +27,7 @@ export type MainStackParamList = {
   LimitOrderScreen: undefined;
   LastTransactionScreen: undefined;
   SwapDetailScreen: { trade: IMarketTrade };
+  PnlAnalysis: undefined;
 };
 
 export type TerminalTabParamList = {

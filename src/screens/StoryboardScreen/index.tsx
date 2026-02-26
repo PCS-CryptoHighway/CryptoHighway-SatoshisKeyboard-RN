@@ -5,7 +5,7 @@ import Button from '../../components/Button';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import ProgressBar from './ProgressBar';
 import styles from './styles';
-import { ImageSourcePropType, Platform, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Spacer from '../../components/Spacer';
 import Username, { validateUsername } from './Username';
 import AvatarSelect from './AvatarSelect';
@@ -93,7 +93,7 @@ const StoryboardScreen: React.FC<StoryboardScreenProps> = ({ route }) => {
     }
 
     if (step === 'story') {
-      const { data, error } = await createProfile({
+      const { error } = await createProfile({
         username,
         platform: Platform.OS.toUpperCase(),
         avatarUrl: selectedAvatar ?? undefined,

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { StyleSheet, StyleProp, ViewStyle, Pressable } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import ClaimButton from './ClaimButton';
 import ClickerButton from './ClickerButton';
@@ -16,8 +15,7 @@ type LFAProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-const LFA: React.FC<LFAProps> = ({ style }) => {
-  const { theme } = useTheme();
+const LFA: React.FC<LFAProps> = ({ style: _style }) => {
   const setItems = useLFAStore(state => state.setItems);
   const tick = useLFAStore(state => state.tick);
   const cps = useLFAStore(state => state.cps);
@@ -26,7 +24,7 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
   const previousTimeRef = useRef<number | undefined>(undefined);
   const cpsRef = useRef<number>(cps);
 
-  const { data: equippedItemsData, isLoading } = useEquippedLFAItems();
+  const { data: equippedItemsData } = useEquippedLFAItems();
 
   useEffect(() => {
     if (equippedItemsData?.data) {
@@ -56,6 +54,7 @@ const LFA: React.FC<LFAProps> = ({ style }) => {
         cancelAnimationFrame(requestRef.current);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

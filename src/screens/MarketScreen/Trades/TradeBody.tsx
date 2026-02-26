@@ -1,8 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { baseTradeCardStyles, InfoRow } from './BaseTradeCard';
-import { horizontalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
-import { moderateScale } from '../../../utils/metrics';
 import { formatSmartPrice } from '../../../utils/formatter';
 
 type TradeBodyProps = {
@@ -55,9 +52,6 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
         label={'Size ' + leverage + 'X'}
         value={'$' + formatSmartPrice(size)}
       />
-      {/* <Text style={styles.leverage}>
-          {leverage === 1 ? 'HOLD' : `${leverage}X`}
-        </Text> */}
       <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
     </View>
   );
@@ -85,15 +79,3 @@ export const TradeLowerBody: React.FC<TradeLowerBodyProps> = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: horizontalScale(8),
-  },
-  leverage: {
-    color: COLORS.white,
-    fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
-  },
-});

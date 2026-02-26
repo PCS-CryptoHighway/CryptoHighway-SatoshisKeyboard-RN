@@ -4,7 +4,6 @@ import FilterItem from './FilterItem';
 import { LastTransactionFilterType } from '../../types';
 import { useTranslation } from 'react-i18next';
 import { horizontalScale, verticalScale } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
 
 type FilterProps = {
   filter: LastTransactionFilterType;

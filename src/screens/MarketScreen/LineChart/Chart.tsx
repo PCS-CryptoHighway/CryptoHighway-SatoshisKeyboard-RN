@@ -29,7 +29,7 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
 
   const [isWebViewReady, setIsWebViewReady] = useState(false);
 
-  const { candles, isLoading, isLoadingMore, error, loadMore, hasMore } =
+  const { candles, isLoading, isLoadingMore, loadMore, hasMore } =
     useBinanceChart({
       symbol: selectedCoin,
       interval,
@@ -42,14 +42,6 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
   const gridColor = isDark ? '#1F1F1F' : '#E5E7EB';
   const lineColor = theme.colors.primary;
   const crosshairColor = isDark ? '#4B5563' : '#9CA3AF';
-
-  const userTimezone = useMemo(() => {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone;
-    } catch (e) {
-      return 'Europe/Istanbul';
-    }
-  }, []);
 
   const chartHTML = useMemo(() => {
     return `
@@ -293,7 +285,6 @@ const Chart: React.FC<ChartProps> = ({ interval }) => {
     lineColor,
     crosshairColor,
     interval,
-    userTimezone,
   ]);
 
   const prevCandlesLength = useRef(0);

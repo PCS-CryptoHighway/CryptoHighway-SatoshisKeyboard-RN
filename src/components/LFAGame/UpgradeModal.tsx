@@ -58,7 +58,6 @@ const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
   const cost = useLFAGameStore(selectLaserCost(tier));
   const canAfford = useLFAGameStore(selectCanAffordLaser(tier));
   const purchaseLaser = useLFAGameStore(state => state.purchaseLaser);
-  const combo = useLFAGameStore(state => state.combo);
 
   const scale = useSharedValue(1);
 

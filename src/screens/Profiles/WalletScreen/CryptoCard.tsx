@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -25,9 +25,9 @@ const CryptoCard: React.FC<CryptoCardProps> = ({
   coinPrice,
   tetherPrice,
   pnl,
-  averagePrice,
-  onEarn,
-  onTrade,
+  averagePrice: _averagePrice,
+  onEarn: _onEarn,
+  onTrade: _onTrade,
   isPnlPositive = false,
 }) => {
   const { theme } = useTheme();

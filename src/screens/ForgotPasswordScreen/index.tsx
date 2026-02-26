@@ -25,10 +25,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { isEmailFormatValid } from '../../utils/validation';
 import { sendVerificationCode } from '../../services/auth/auth.service';
 
-type ForgotPasswordProps = NativeStackScreenProps<
-  AuthParamList,
-  'ForgotPassword'
->;
+type ForgotPasswordProps = NativeStackScreenProps<AuthParamList, 'SignIn'>;
 
 const schema = yup.object({
   identifier: yup
@@ -69,7 +66,6 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
     formState: { errors },
     setError,
     clearErrors,
-    watch,
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     reValidateMode: 'onSubmit',
@@ -130,8 +126,8 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordProps> = ({
             render={({ field: { onChange, value } }) => (
               <Input
                 value={value}
-                onChange={t => {
-                  onChange(t);
+                onChange={text => {
+                  onChange(text);
                   clearErrors(['identifier']);
                 }}
                 leftIcon={() => (

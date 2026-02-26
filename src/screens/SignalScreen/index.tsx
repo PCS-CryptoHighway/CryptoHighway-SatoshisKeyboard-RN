@@ -8,7 +8,6 @@ import {
   ActivityIndicator,
   Text,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
@@ -19,8 +18,6 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useCurrentSignal, useSignalPositions } from '../../hook/signal.hook';
-import { TerminalTabParamList } from '../../navigations/types';
-import { NavigationProp } from '@react-navigation/native';
 import Spacer from '../../components/Spacer';
 import CurrentMarket from './CurrentMarket';
 import { IPosition } from '../../services/market/market.types';
@@ -30,24 +27,17 @@ import { useScreenRefresh } from '../../store/refreshStore';
 const SignalScreen = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
   const flatListRef = useRef<FlatList<IPosition>>(null);
-  
+
   useScreenRefresh('Signal', flatListRef);
 
   const [refreshing, setRefreshing] = useState(false);
 
-  const {
-    data: signal,
-    refetch: refetchSignal,
-    isLoading: isLoadingSignal,
-    isFetching: isFetchingSignal,
-  } = useCurrentSignal();
+  const { data: signal, refetch: refetchSignal } = useCurrentSignal();
 
   const {
     data: positions,
     isLoading: isLoadingPositions,
-    isFetching: isFetchingPositions,
     refetch: refetchPositions,
   } = useSignalPositions();
 
@@ -63,30 +53,23 @@ const SignalScreen = () => {
     }
   }, [refetchSignal, refetchPositions]);
 
-  const handleCardPress = useCallback(() => {
-    navigation.navigate('Market');
-  }, [navigation]);
-
-  const renderItem = useCallback(
-    ({ item }: { item: IPosition }) => {
-      return (
-        <TradeCard
-          variant="POSITION"
-          positionId={item.id}
-          liqudationPrice={item.liquidationPrice}
-          pnlSnapshot={item.pnlUsd}
-          size={item.sizeUsd}
-          netValue={item.marginUsd}
-          entryPrice={item.entryPrice}
-          symbol={item.symbol}
-          leverage={item.leverage}
-          side={item.side}
-          source={'SIGNAL'}
-        />
-      );
-    },
-    [handleCardPress],
-  );
+  const renderItem = useCallback(({ item }: { item: IPosition }) => {
+    return (
+      <TradeCard
+        variant="POSITION"
+        positionId={item.id}
+        liqudationPrice={item.liquidationPrice}
+        pnlSnapshot={item.pnlUsd}
+        size={item.sizeUsd}
+        netValue={item.marginUsd}
+        entryPrice={item.entryPrice}
+        symbol={item.symbol}
+        leverage={item.leverage}
+        side={item.side}
+        source={'SIGNAL'}
+      />
+    );
+  }, []);
 
   const renderEmpty = useCallback(() => {
     if (isLoadingPositions) {
@@ -108,7 +91,7 @@ const SignalScreen = () => {
         </Text>
       </View>
     );
-  }, [isLoadingPositions, theme.colors]);
+  }, [isLoadingPositions, theme.colors, t]);
 
   return (
     <View
@@ -118,26 +101,34 @@ const SignalScreen = () => {
       <View style={styles.listContainer}>
         <FlatList
           ref={flatListRef}
-          data={positions}
+          data={positions?.data ?? []}
           keyExtractor={item => item.id}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
-          ListHeaderComponent={() =>
-            signal && (
-              <>
-                <TruePositionsCard signal={signal} />
-                <Spacer height={verticalScale(16)} />
-              </>
-            )
-          }
+          ListHeaderComponent={useCallback(
+            () =>
+              signal && (
+                <>
+                  <TruePositionsCard signal={signal} />
+                  <Spacer height={verticalScale(16)} />
+                </>
+              ),
+            [signal],
+          )}
           ListEmptyComponent={renderEmpty}
           renderItem={renderItem}
-          ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
-          ListFooterComponent={() =>
-            signal && <CurrentMarket signal={signal} />
-          }
+          ItemSeparatorComponent={useCallback(
+            () => (
+              <Spacer height={verticalScale(8)} />
+            ),
+            [],
+          )}
+          ListFooterComponent={useCallback(
+            () => signal && <CurrentMarket signal={signal} />,
+            [signal],
+          )}
         />
       </View>
     </View>

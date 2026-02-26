@@ -16,7 +16,7 @@ import { CoinListHeader } from './CoinListHeader';
 
 type FilterType = 'favorites' | 'all';
 
-export const CoinListBody: React.FC<{ id: string }> = ({ id }) => {
+export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');

@@ -38,7 +38,6 @@ const ModuleSelectionMenu: React.FC<Props> = ({
   onClose,
   tabBarHeight,
 }) => {
-  const { theme } = useTheme();
   // Get the parent stack navigator for LockScreen navigation
   const stackNav =
     useNavigation<NativeStackNavigationProp<MainStackParamList>>();

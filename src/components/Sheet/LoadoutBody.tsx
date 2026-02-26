@@ -148,7 +148,6 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
   const {
     data: itemsData,
     isLoading: isFetching,
-    refetch,
   } = useEquippedLFAItems();
   const equipMutation = useEquipItem();
   const unequipMutation = useUnequipItem();

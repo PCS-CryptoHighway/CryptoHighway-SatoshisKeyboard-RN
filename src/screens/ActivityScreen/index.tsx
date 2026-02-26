@@ -2,7 +2,6 @@ import {
   View,
   StyleSheet,
   Image,
-  StatusBar,
   Text,
   ScrollView,
 } from 'react-native';

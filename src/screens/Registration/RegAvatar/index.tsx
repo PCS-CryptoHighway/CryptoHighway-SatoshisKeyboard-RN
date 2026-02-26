@@ -17,7 +17,11 @@ import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { verticalScale, moderateScale, horizontalScale } from '../../../utils/metrics';
+import {
+  verticalScale,
+  moderateScale,
+  horizontalScale,
+} from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { sharedStyles } from '../shared/styles';
 import styles from './styles';
@@ -53,24 +57,26 @@ const RegAvatarScreen: React.FC<Props> = () => {
 
   const previewUri = selectedAvatar?.url ?? null;
 
-  const renderAvatarItem = useCallback(({ item }: { item: Avatar }) => {
-    const isSelected = selectedId === item.avatarId;
-    return (
-      <Pressable
-        style={styles.avatarItem}
-        onPress={() => selectAvatar(item)}
-      >
-        <View style={[styles.avatarRing, isSelected && styles.avatarRingSelected]}>
-          <Image source={{ uri: item.url }} style={styles.avatarImage} />
-          {isSelected && (
-            <View style={styles.checkBadge}>
-              <Icon name="tick" size={20} />
-            </View>
-          )}
-        </View>
-      </Pressable>
-    );
-  }, [selectedId, selectAvatar]);
+  const renderAvatarItem = useCallback(
+    ({ item }: { item: Avatar }) => {
+      const isSelected = selectedId === item.avatarId;
+      return (
+        <Pressable style={styles.avatarItem} onPress={() => selectAvatar(item)}>
+          <View
+            style={[styles.avatarRing, isSelected && styles.avatarRingSelected]}
+          >
+            <Image source={{ uri: item.url }} style={styles.avatarImage} />
+            {isSelected && (
+              <View style={styles.checkBadge}>
+                <Icon name="tick" size={20} />
+              </View>
+            )}
+          </View>
+        </Pressable>
+      );
+    },
+    [selectedId, selectAvatar],
+  );
 
   const keyExtractor = useCallback((item: Avatar) => item.avatarId, []);
 
@@ -81,7 +87,9 @@ const RegAvatarScreen: React.FC<Props> = () => {
           {previewUri ? (
             <Image source={{ uri: previewUri }} style={styles.previewAvatar} />
           ) : (
-            <View style={[styles.previewAvatar, { backgroundColor: COLORS.white5 }]} />
+            <View
+              style={[styles.previewAvatar, { backgroundColor: COLORS.white5 }]}
+            />
           )}
         </View>
         <Text style={styles.previewName}>{name}</Text>
@@ -92,10 +100,18 @@ const RegAvatarScreen: React.FC<Props> = () => {
         {FILTER_KEYS.map(({ kind, labelKey }) => (
           <Pressable
             key={kind}
-            style={[styles.filterItem, filter === kind && styles.filterItemActive]}
+            style={[
+              styles.filterItem,
+              filter === kind && styles.filterItemActive,
+            ]}
             onPress={() => onFilterChange(kind)}
           >
-            <Text style={[styles.filterText, filter === kind && styles.filterTextActive]}>
+            <Text
+              style={[
+                styles.filterText,
+                filter === kind && styles.filterTextActive,
+              ]}
+            >
               {t(labelKey)}
             </Text>
           </Pressable>
@@ -107,7 +123,12 @@ const RegAvatarScreen: React.FC<Props> = () => {
   );
 
   return (
-    <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
+    <View
+      style={[
+        sharedStyles.container,
+        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+      ]}
+    >
       {/* Header with Skip */}
       <View style={{ paddingHorizontal: horizontalScale(16) }}>
         <BackHeader
@@ -115,14 +136,18 @@ const RegAvatarScreen: React.FC<Props> = () => {
           title={t('registration.avatar.header')}
           rightComponent={
             <Pressable onPress={() => onSubmit(true)}>
-              <Text style={styles.skipText}>{t('registration.avatar.skip')}</Text>
+              <Text style={styles.skipText}>
+                {t('registration.avatar.skip')}
+              </Text>
             </Pressable>
           }
         />
       </View>
 
       {!isReady ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View
+          style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
+        >
           <ActivityIndicator color={COLORS.cyan} size="large" />
         </View>
       ) : (
@@ -136,7 +161,12 @@ const RegAvatarScreen: React.FC<Props> = () => {
             gap: horizontalScale(16),
             paddingHorizontal: horizontalScale(16),
           }}
-          ItemSeparatorComponent={() => <Spacer height={verticalScale(16)} />}
+          ItemSeparatorComponent={useCallback(
+            () => (
+              <Spacer height={verticalScale(16)} />
+            ),
+            [],
+          )}
           contentContainerStyle={{
             paddingBottom: Math.max(insets.bottom, verticalScale(100)),
           }}
@@ -144,11 +174,23 @@ const RegAvatarScreen: React.FC<Props> = () => {
         />
       )}
 
-      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: Math.max(insets.bottom, verticalScale(16)) }]}>
+      <View
+        style={[
+          sharedStyles.bottomContainer,
+          {
+            backgroundColor: theme.colors.background,
+            paddingBottom: Math.max(insets.bottom, verticalScale(16)),
+          },
+        ]}
+      >
         <Button
           label={t('registration.avatar.button')}
           onPress={() => onSubmit(false)}
-          color={selectedId ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          color={
+            selectedId
+              ? [COLORS.cyan, COLORS.dark2]
+              : [COLORS.cyan10, COLORS.white40]
+          }
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

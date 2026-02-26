@@ -16,7 +16,7 @@ import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { verticalScale, moderateScale, horizontalScale } from '../../../utils/metrics';
+import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
 import { sharedStyles } from '../shared/styles';

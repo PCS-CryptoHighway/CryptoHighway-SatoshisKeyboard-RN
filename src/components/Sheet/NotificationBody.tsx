@@ -58,7 +58,7 @@ const NotificationBody: React.FC<NotificationBodyProps> = ({ id }) => {
   const handleToggleTopic = (topic: NotificationTopic) => {
     setAllowedTopics(prev => {
       if (prev.includes(topic)) {
-        return prev.filter(t => t !== topic);
+        return prev.filter(topicItem => topicItem !== topic);
       } else {
         return [...prev, topic];
       }

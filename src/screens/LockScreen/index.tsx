@@ -3,7 +3,7 @@ import React from 'react';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MainStackParamList } from '../../navigations/types';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { RouteProp, useRoute } from '@react-navigation/native';
 import { IMAGES } from '../../constants/images';
 import {
   horizontalScale,
@@ -28,7 +28,6 @@ const LockScreen: React.FC<LockScreenProps> = ({
 }) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
-  const navigation = useNavigation<NavigationProp>();
   const route = useRoute<RouteProp<MainStackParamList, 'LockScreen'>>();
   const actualRoute = routeProp || route;
   const title = actualRoute.params?.title ?? 'Coming Soon';

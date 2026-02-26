@@ -128,14 +128,14 @@ const TradeCardPnlRow = React.memo(
         }
       }
 
-      const isProfit = pnlVal >= 0;
-      const sign = isProfit ? '+' : '-';
+      const isTradeProfit = pnlVal >= 0;
+      const sign = isTradeProfit ? '+' : '-';
       const shortValue = formatNumberShort(Math.abs(pnlVal));
       const displayPnl = `${sign}$${shortValue}`;
       percentVal = Math.max(percentVal, -100);
 
       return {
-        isProfit,
+        isProfit: isTradeProfit,
         pnl: displayPnl,
         formattedPercent: `${sign}%${Math.abs(percentVal).toFixed(2)}`,
       };

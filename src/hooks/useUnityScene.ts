@@ -19,7 +19,7 @@ const TOKEN_REFRESH_INTERVAL = 15 * 60 * 1000; // 15 min
 const LOAD_WATCHDOG_MS = 4500;
 // Temporary diagnostic target:
 // Some Unity logs show `ROUTER_AVAILABLE:SceneRouter ` (trailing space).
-const ROUTER_GAME_OBJECT = 'SceneRouter ';
+const ROUTER_GAME_OBJECT = 'SceneRouter';
 
 export interface UnitySceneConfig {
   /** Unity scene name — must match the scene name in Unity Build Settings */
@@ -31,11 +31,7 @@ export interface UnitySceneConfig {
 }
 
 export function useUnityScene(config: UnitySceneConfig) {
-  const {
-    sceneName,
-    onMessage,
-    onGameUnload,
-  } = config;
+  const { sceneName, onMessage, onGameUnload } = config;
 
   const user = useAuthStore(s => s.user);
   const queryClient = useQueryClient();
@@ -71,9 +67,12 @@ export function useUnityScene(config: UnitySceneConfig) {
     loadedSceneNameRef.current = loadedSceneName;
   }, [loadedSceneName]);
 
-  const postRouterCommand = useCallback((methodName: string, message: string) => {
-    postMessage(ROUTER_GAME_OBJECT, methodName, message);
-  }, []);
+  const postRouterCommand = useCallback(
+    (methodName: string, message: string) => {
+      postMessage(ROUTER_GAME_OBJECT, methodName, message);
+    },
+    [],
+  );
 
   const requestLoadScene = useCallback(
     (reason: string) => {
@@ -126,7 +125,15 @@ export function useUnityScene(config: UnitySceneConfig) {
         sendTokenToUnity();
       }
     },
-    [sceneName, setActiveScene, setRouterAvailable, setSceneReady, setLoadedSceneName, sendTokenToUnity, requestLoadScene],
+    [
+      sceneName,
+      setActiveScene,
+      setRouterAvailable,
+      setSceneReady,
+      setLoadedSceneName,
+      sendTokenToUnity,
+      requestLoadScene,
+    ],
   );
 
   // ── Send LoadScene when router becomes available ──────────────
@@ -154,7 +161,9 @@ export function useUnityScene(config: UnitySceneConfig) {
         // load is still valid, and re-sending it triggers Unity's
         // initialization logic which would spawn objects on top of the
         // existing scene state. The tokenInterval handles periodic refresh.
-        console.log(`[UnityBridge:${sceneName}] resume: scene already loaded, skipping LoadScene`);
+        console.log(
+          `[UnityBridge:${sceneName}] resume: scene already loaded, skipping LoadScene`,
+        );
         setSceneReady(true);
       } else if (routerAvailableRef.current) {
         requestLoadScene('focus');
@@ -168,7 +177,10 @@ export function useUnityScene(config: UnitySceneConfig) {
         );
       }, LOAD_WATCHDOG_MS);
 
-      const tokenInterval = setInterval(sendTokenToUnity, TOKEN_REFRESH_INTERVAL);
+      const tokenInterval = setInterval(
+        sendTokenToUnity,
+        TOKEN_REFRESH_INTERVAL,
+      );
 
       return () => {
         console.log(`[UnityBridge:${sceneName}] blur -> cleanup`);

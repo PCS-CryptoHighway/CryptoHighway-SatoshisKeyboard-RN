@@ -2,7 +2,6 @@ import { apiClient } from '../apiClient';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 import type {
-  StoreProduct,
   UserSubscription,
   PurchaseSubscriptionPayload,
   RestoreSubscriptionPayload,

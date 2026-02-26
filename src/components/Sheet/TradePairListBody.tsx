@@ -19,7 +19,6 @@ import {
 import { useTradePairs } from '../../hook/marketplace/marketplace.hook';
 import {
   ITradePair,
-  TradeQuoteAsset,
 } from '../../services/marketplace/marketplace.types';
 import { SheetAPI } from '../../store/sheetStore';
 import SearchIcon from '../../assets/icons/search.svg';

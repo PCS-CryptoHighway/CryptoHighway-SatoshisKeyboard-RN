@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { TYPOGRAPHY } from '../../theme/typography';
-import { horizontalScale, verticalScale } from '../../utils/metrics';
+import { horizontalScale } from '../../utils/metrics';
 
 export default StyleSheet.create({
   container: {

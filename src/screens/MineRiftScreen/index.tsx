@@ -1,17 +1,4 @@
-import { Text, View } from 'react-native';
-// import UnityView from '@azesmway/react-native-unity';
-import { useRef, useCallback } from 'react';
-import { useAuthStore } from '../../store/authStore';
-import { useFocusEffect } from '@react-navigation/native';
-import { useQueryClient } from '@tanstack/react-query';
-
-interface IMessage {
-  gameObject: string;
-  methodName: string;
-  message: string;
-}
-
-const REFRESH_INTERVAL = 15 * 60 * 1000;
+import { View } from 'react-native';
 
 const MineRiftScreen = () => {
   // const unityRef = useRef<UnityView>(null);

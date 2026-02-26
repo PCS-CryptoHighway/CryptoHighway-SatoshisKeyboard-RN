@@ -3,7 +3,6 @@ import { Alert } from 'react-native';
 import { getUserActiveSubscription } from '../../services/subscription/subscription.service';
 import type { UserSubscription } from '../../services/subscription/subscription.types';
 import { createUILogger } from '../../utils/logger';
-import { SheetAPI } from '../../store/sheetStore';
 
 const logger = createUILogger('Hook:SubscriptionCheck');
 

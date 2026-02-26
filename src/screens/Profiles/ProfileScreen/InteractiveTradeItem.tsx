@@ -29,7 +29,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
   quantity,
   price = '5000 USD',
   requestPrice = '5200 USD',
-  status,
+  status: _status,
   onPress,
   onAccept,
   onReject,

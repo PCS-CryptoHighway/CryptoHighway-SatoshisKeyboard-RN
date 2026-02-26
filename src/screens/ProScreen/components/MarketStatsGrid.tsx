@@ -4,7 +4,7 @@
  */
 
 import React, { memo } from 'react';
-import { View, Text } from 'react-native';
+import { Text } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { styles, PRO_COLORS } from '../styles';
 import { TradeQuoteAsset } from '../../../services/marketplace/marketplace.types';

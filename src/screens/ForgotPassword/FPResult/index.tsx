@@ -1,10 +1,9 @@
 import React from 'react';
-import { View, Text, Image, StatusBar } from 'react-native';
+import { View, Text, Image } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { ForgotPasswordParamList } from '../../../navigations/types';
 import Button from '../../../components/Button';
-import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { IMAGES } from '../../../constants/images';
 import { verticalScale } from '../../../utils/metrics';
@@ -12,6 +11,7 @@ import Spacer from '../../../components/Spacer';
 import styles from './styles';
 import { useFPResult } from './hooks/useFPResult';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import BackHeader from '../../../components/BackHeader';
 
 type Props = NativeStackScreenProps<ForgotPasswordParamList, 'FPResult'>;
 
@@ -45,34 +45,23 @@ const FPResultScreen: React.FC<Props> = ({ route }) => {
         },
       ]}
     >
-      <StatusBar
-        barStyle="light-content"
-        translucent
-        backgroundColor="transparent"
-      />
-
-      {/* Fullscreen Background */}
-      <Image source={bgImage} style={styles.backgroundImage} />
-
-      {/* Main Content */}
+      <BackHeader title="" onPress={onPress} />
       <View style={styles.content}>
-        <View style={styles.logoContainer}>
-          <Icon name="header-logo" size={40} color="none" />
-        </View>
-
+        <Spacer height={verticalScale(16)} />
         <Text style={styles.titleText}>{t(titleKey)}</Text>
         <Spacer height={verticalScale(16)} />
         <Text style={styles.descriptionText}>{t(descKey)}</Text>
-
-        {/* Action Button */}
-        <View style={styles.buttonContainer}>
-          <Button
-            label={t(buttonKey)}
-            onPress={onPress}
-            color={[COLORS.cyan, COLORS.dark2]}
-            style={[styles.buttonStyle, styles.buttonTextStyle]}
-          />
+        <View style={styles.imageContainer}>
+          <Image source={bgImage} style={styles.backgroundImage} />
         </View>
+      </View>
+      <View style={styles.buttonContainer}>
+        <Button
+          label={t(buttonKey)}
+          onPress={onPress}
+          color={[COLORS.cyan, COLORS.dark2]}
+          style={[styles.buttonStyle, styles.buttonTextStyle]}
+        />
       </View>
     </View>
   );

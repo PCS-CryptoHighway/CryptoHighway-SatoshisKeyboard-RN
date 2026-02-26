@@ -1,0 +1,581 @@
+﻿
+C:\CryptoHighwayRN\App.tsx
+  55:36  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Avatar.tsx
+  47:11  warning  Inline style: { backgroundColor: '#2A2A2A' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\BlurBackground.tsx
+  47:9  warning  Inline style: { overflow: 'hidden' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Button.tsx
+  50:9   warning  Inline style: {
+  borderWidth: 'filled ? 0 : 1',
+  opacity: 'loading || disabled ? 0.6 : 1'
+}  react-native/no-inline-styles
+  64:18  warning  Inline style: { marginVertical: 2 }                                                            react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\LFAGame\ItemSlots.tsx
+  76:9  warning  Inline style: { opacity: 'item?.isActive ? 1 : 0.5' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\LFA\LFA.tsx
+  64:9  warning  Inline style: {
+  backgroundColor: '#FFFFFF1A',
+  borderColor: '#FFFFFF1A',
+  borderWidth: 0.65
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\LivePnLBadge.tsx
+  36:13  warning  Inline style: {
+  backgroundColor: 'isProfit\r\n' +
+    "                ? 'rgba(0, 255, 0, 0.1)'\r\n" +
+    "                : 'rgba(255, 0, 0, 0.1)'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\NetworkBarrier.tsx
+  34:6   error    React Hook useEffect has missing dependencies: 'handleRecovery' and 'showBlockingSheet'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  42:28  warning  Inline style: { fontSize: 40 }                                                                                                               react-native/no-inline-styles
+  63:28  warning  Inline style: { fontSize: 40 }                                                                                                               react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Numpad\NumpadItem.tsx
+  51:9  warning  Inline style: { backgroundColor: "type !== 'number' ? COLORS.cyan5 : 'transparent'" }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\PnLTag.tsx
+  19:13  warning  Unexpected use of '&'   no-bitwise
+  19:14  warning  Unexpected use of '>>'  no-bitwise
+  20:13  warning  Unexpected use of '&'   no-bitwise
+  20:14  warning  Unexpected use of '>>'  no-bitwise
+  21:13  warning  Unexpected use of '&'   no-bitwise
+
+C:\CryptoHighwayRN\src\components\Sheet\AppVersionBody.tsx
+  49:18  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£AppVersionBodyÔÇØ and pass data as props  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\components\Sheet\FormBody.tsx
+  47:20  warning  Inline style: { gap: 12 }       react-native/no-inline-styles
+  84:40  warning  Inline style: { opacity: 0.7 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\InventoryBody.tsx
+  50:18  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£InventoryBodyÔÇØ and pass data as props  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\components\Sheet\ItemDetailBody.tsx
+  48:19  warning  Inline style: { marginTop: 20, width: 200 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\LeverageWarningBody.tsx
+  64:13  warning  Inline style: {
+  backgroundColor: 'dontShowFor30Days\r\n' +
+    '                ? theme.colors.primary\r\n' +
+    "                : 'transparent'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\NotificationBody.tsx
+   61:28  warning  't' is already declared in the upper scope on line 36 column 11  @typescript-eslint/no-shadow
+  187:46  warning  Inline style: { opacity: 0.4 }                                   react-native/no-inline-styles
+  187:65  warning  Inline style: { opacity: 1 }                                     react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\SubscriptionBody\SubscriptionBody.tsx
+  166:45  warning  Inline style: { opacity: 0 }                         react-native/no-inline-styles
+  233:30  warning  Inline style: { flex: 1 }                            react-native/no-inline-styles
+  238:25  warning  Inline style: { color: '#A0A0A0', marginBottom: 4 }  react-native/no-inline-styles
+  244:51  warning  Inline style: { color: '#A0A0A0' }                   react-native/no-inline-styles
+  268:47  warning  Inline style: { marginTop: 4, opacity: 0.7 }         react-native/no-inline-styles
+  308:47  warning  Inline style: { color: '#FFF' }                      react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\TermsOfUseBody.tsx
+  36:18  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£LegalDocumentBodyÔÇØ and pass data as props  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\components\Sheet\TpSlBody.tsx
+  198:34  warning  Inline style: { backgroundColor: 'transparent' }  react-native/no-inline-styles
+  214:13  warning  Inline style: { opacity: 'isLoading ? 0.6 : 1' }  react-native/no-inline-styles
+  231:20  warning  Inline style: { flex: 1 }                         react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\Sheet\TradePairListBody.tsx
+  251:18  warning  Inline style: { marginTop: 20 }  react-native/no-inline-styles
+  298:18  warning  Inline style: { flex: 1 }        react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\StaticPnLBadge.tsx
+  40:11  warning  Inline style: {
+  backgroundColor: 'isProfit\r\n' +
+    "              ? 'rgba(0, 255, 0, 0.1)'\r\n" +
+    "              : 'rgba(255, 0, 0, 0.1)'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\TabHeader.tsx
+  37:9  warning  Inline style: { borderBottomWidth: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\ThemedCoinPrice.tsx
+   73:8   error    React Hook useEffect has a missing dependency: 'flashOpacity'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  152:28  warning  Inline style: { opacity: 'isFallback ? 0.6 : 1' }                                                                react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\TradeCard\OrderCard.tsx
+  164:9   warning  'side' is already declared in the upper scope on line 151 column 5        @typescript-eslint/no-shadow
+  165:9   warning  'limitPrice' is already declared in the upper scope on line 152 column 5  @typescript-eslint/no-shadow
+  198:39  warning  Inline style: { paddingHorizontal: 0 }                                    react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\TradeCard\PositionCard.tsx
+  349:9   warning  'side' is already declared in the upper scope on line 332 column 5        @typescript-eslint/no-shadow
+  350:9   warning  'entryPrice' is already declared in the upper scope on line 333 column 5  @typescript-eslint/no-shadow
+  383:39  warning  Inline style: { paddingHorizontal: 0 }                                    react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\components\TradeCard\TradeCard.tsx
+  131:13  warning  'isProfit' is already declared in the upper scope on line 117 column 13  @typescript-eslint/no-shadow
+
+C:\CryptoHighwayRN\src\hook\signal.hook.ts
+  39:14  warning  Expected error to be handled  handle-callback-err
+
+C:\CryptoHighwayRN\src\hook\subscription\useSubscriptionController.ts
+  199:6  error  React Hook useEffect has a missing dependency: 'restoreFromPlayStore'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\CryptoHighwayRN\src\hook\usePresence.ts
+  23:19  error  The ref value 'loggerRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'loggerRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+C:\CryptoHighwayRN\src\navigations\RootNavigator.tsx
+  33:32  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£RootNavigatorÔÇØ and pass data as props  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\navigations\TerminalNavigator.tsx
+  141:18  warning  Inline style: { flex: 1 }                                                                                                                                                                                                                                                                                                                                                                                                       react-native/no-inline-styles
+  160:19  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  169:26  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  172:25  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  201:26  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  204:25  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  227:26  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  230:25  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£TerminalNavigatorÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\navigations\components\CenterTabButton.tsx
+   62:11  warning  'config' is already declared in the upper scope on line 57 column 9                                                               @typescript-eslint/no-shadow
+   96:20  warning  Inline style: {
+  textAlign: 'center',
+  textAlignVertical: 'center',
+  includeFontPadding: false,
+  fontFamily: 'DMSans-Bold'
+}  react-native/no-inline-styles
+  203:9   warning  Inline style: { backgroundColor: "isSelected ? COLORS.surfaceDark4 : 'transparent'" }                                             react-native/no-inline-styles
+  220:20  warning  Inline style: { opacity: 0.6 }                                                                                                    react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\CenterTabMenu.tsx
+  158:9   warning  Inline style: { backgroundColor: "isSelected ? COLORS.surfaceDark4 : 'transparent'" }  react-native/no-inline-styles
+  175:20  warning  Inline style: { opacity: 0.6 }                                                         react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\ModuleSelectionMenu.tsx
+  136:9   warning  Inline style: { backgroundColor: "isSelected ? COLORS.surfaceDark4 : 'transparent'" }  react-native/no-inline-styles
+  153:20  warning  Inline style: { opacity: 0.6 }                                                         react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\ProfileHeader.tsx
+  39:9  warning  Inline style: { borderBottomWidth: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\TabBarHeader.tsx
+  48:9  warning  Inline style: { borderBottomWidth: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\TabBarIcon.tsx
+  31:18  warning  Inline style: { justifyContent: 'center', alignItems: 'center' }  react-native/no-inline-styles
+  49:18  warning  Inline style: { justifyContent: 'center', alignItems: 'center' }  react-native/no-inline-styles
+  73:18  warning  Inline style: { justifyContent: 'center', alignItems: 'center' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\navigations\components\TabBarLabel.tsx
+  28:9  warning  Inline style: { includeFontPadding: false }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\providers\WebSocketProvider\WebSocketProvider.tsx
+  59:6  error  React Hook useEffect has missing dependencies: 'connect' and 'isConnected'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\CryptoHighwayRN\src\screens\ActivityScreen\components\ActivityHeader\HeaderButton.tsx
+  34:9  warning  Inline style: { backgroundColor: "active ? activeColor : 'transparent'" }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ActivityScreen\components\PnlStats\index.tsx
+  39:20  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Dashboard\AdminDashboardScreen.tsx
+  61:22  warning  Inline style: { marginTop: 20 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Games\GameFormScreen.tsx
+   71:64  warning  Inline style: { width: 50 }      react-native/no-inline-styles
+   79:16  warning  Inline style: { flex: 1 }        react-native/no-inline-styles
+  134:21  warning  Inline style: { marginTop: 20 }  react-native/no-inline-styles
+  166:9   warning  Inline style: { height: 50 }     react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Games\GameListScreen.tsx
+   88:20  warning  Inline style: { flex: 1 }              react-native/no-inline-styles
+   95:22  warning  Inline style: { fontSize: 12 }         react-native/no-inline-styles
+  113:64  warning  Inline style: { width: 50 }            react-native/no-inline-styles
+  123:19  warning  Inline style: { marginBottom: 15 }     react-native/no-inline-styles
+  134:22  warning  Inline style: { textAlign: 'center' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Items\ItemFormScreen.tsx
+   73:64  warning  Inline style: { width: 50 }                                                                              react-native/no-inline-styles
+   81:16  warning  Inline style: { flex: 1 }                                                                                react-native/no-inline-styles
+  145:21  warning  Inline style: { marginTop: 20 }                                                                          react-native/no-inline-styles
+  179:9   warning  Inline style: {
+  height: 'multiline ? 100 : 50',
+  textAlignVertical: "multiline ? 'top' : 'center'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Items\ItemListScreen.tsx
+   86:20  warning  Inline style: { flex: 1 }              react-native/no-inline-styles
+   94:24  warning  Inline style: { fontSize: 12 }         react-native/no-inline-styles
+  113:64  warning  Inline style: { width: 50 }            react-native/no-inline-styles
+  123:19  warning  Inline style: { marginBottom: 15 }     react-native/no-inline-styles
+  134:22  warning  Inline style: { textAlign: 'center' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Notifications\NotificationTemplateFormScreen.tsx
+   75:64  warning  Inline style: { width: 50 }                                                                              react-native/no-inline-styles
+   83:16  warning  Inline style: { flex: 1 }                                                                                react-native/no-inline-styles
+  130:21  warning  Inline style: { marginTop: 20 }                                                                          react-native/no-inline-styles
+  164:9   warning  Inline style: {
+  height: 'multiline ? 100 : 50',
+  textAlignVertical: "multiline ? 'top' : 'center'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Notifications\NotificationTemplateListScreen.tsx
+  123:18  warning  Inline style: { flex: 1 }                                                                            react-native/no-inline-styles
+  125:24  warning  Inline style: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center'
+}  react-native/no-inline-styles
+  126:26  warning  Inline style: { flex: 1 }                                                                            react-native/no-inline-styles
+  133:28  warning  Inline style: { fontSize: 12 }                                                                       react-native/no-inline-styles
+  137:26  warning  Inline style: { fontSize: 20 }                                                                       react-native/no-inline-styles
+  144:24  warning  Inline style: { marginTop: 10, paddingTop: 10, borderTopWidth: 1 }                                   react-native/no-inline-styles
+  146:28  warning  Inline style: { fontSize: 12 }                                                                       react-native/no-inline-styles
+  162:34  warning  Inline style: { fontSize: 12 }                                                                       react-native/no-inline-styles
+  165:34  warning  Inline style: { fontSize: 12, marginTop: 4 }                                                         react-native/no-inline-styles
+  168:34  warning  Inline style: { fontSize: 11, marginTop: 2 }                                                         react-native/no-inline-styles
+  175:28  warning  Inline style: { fontSize: 12 }                                                                       react-native/no-inline-styles
+  190:64  warning  Inline style: { width: 50 }                                                                          react-native/no-inline-styles
+  200:19  warning  Inline style: { marginBottom: 15 }                                                                   react-native/no-inline-styles
+  211:22  warning  Inline style: { textAlign: 'center' }                                                                react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Signals\CreateSignalScreen.tsx
+  160:64  warning  Inline style: { width: 50 }                                                                                           react-native/no-inline-styles
+  168:16  warning  Inline style: { flex: 1 }                                                                                             react-native/no-inline-styles
+  189:26  warning  Inline style: { flex: 1, marginRight: 10 }                                                                            react-native/no-inline-styles
+  200:26  warning  Inline style: { flex: 1 }                                                                                             react-native/no-inline-styles
+  214:26  warning  Inline style: { flex: 1, marginRight: 10 }                                                                            react-native/no-inline-styles
+  225:26  warning  Inline style: { flex: 1 }                                                                                             react-native/no-inline-styles
+  246:32  warning  Inline style: { fontSize: 12, marginTop: 4 }                                                                          react-native/no-inline-styles
+  255:26  warning  Inline style: { flex: 1, marginRight: 10 }                                                                            react-native/no-inline-styles
+  266:26  warning  Inline style: { flex: 1 }                                                                                             react-native/no-inline-styles
+  287:32  warning  Inline style: { fontSize: 12, marginTop: 4 }                                                                          react-native/no-inline-styles
+  304:20  warning  Inline style: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  marginTop: 10
+}  react-native/no-inline-styles
+  314:17  warning  Inline style: { marginBottom: 0 }                                                                                     react-native/no-inline-styles
+  321:24  warning  Inline style: { fontFamily: 'DMSans-Bold' }                                                                           react-native/no-inline-styles
+  333:28  warning  Inline style: { flex: 2, marginRight: 10 }                                                                            react-native/no-inline-styles
+  341:28  warning  Inline style: { flex: 1, marginRight: 10 }                                                                            react-native/no-inline-styles
+  353:26  warning  Inline style: { marginTop: 25 }                                                                                       react-native/no-inline-styles
+  355:32  warning  Inline style: { fontSize: 20 }                                                                                        react-native/no-inline-styles
+  363:20  warning  Inline style: { textAlign: 'right', marginTop: 5 }                                                                    react-native/no-inline-styles
+  376:21  warning  Inline style: { marginTop: 20 }                                                                                       react-native/no-inline-styles
+  410:9   warning  Inline style: {
+  height: 'multiline ? 100 : 50',
+  textAlignVertical: "multiline ? 'top' : 'center'"
+}               react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Users\UserDetailScreen.tsx
+   84:6   error    React Hook useEffect has a missing dependency: 'fetchUserStart'. Either include it or remove the dependency array                                                                             react-hooks/exhaustive-deps
+  118:11  warning  Inline style: { justifyContent: 'center', alignItems: 'center' }                                                                                                                              react-native/no-inline-styles
+  135:64  warning  Inline style: { width: 50 }                                                                                                                                                                   react-native/no-inline-styles
+  200:15  warning  Inline style: { marginBottom: 10 }                                                                                                                                                            react-native/no-inline-styles
+  205:24  warning  Inline style: { flexDirection: 'row', flexWrap: 'wrap' }                                                                                                                                      react-native/no-inline-styles
+  221:26  warning  Inline style: {
+  color: 'selectedRoles.includes(role)\r\n' +
+    "                      ? '#fff'\r\n" +
+    '                      : theme.colors.primary',
+  fontFamily: 'DMSans-Medium'
+}  react-native/no-inline-styles
+  237:21  warning  Inline style: { marginTop: 15 }                                                                                                                                                               react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Admin\Users\UserListScreen.tsx
+   79:6   error    React Hook useEffect has a missing dependency: 'fetchUsers'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  102:20  warning  Inline style: { flex: 1 }                                                                                      react-native/no-inline-styles
+  109:22  warning  Inline style: { fontSize: 12 }                                                                                 react-native/no-inline-styles
+  112:22  warning  Inline style: { flexDirection: 'row', marginTop: 5 }                                                           react-native/no-inline-styles
+  116:22  warning  Inline style: { fontSize: 10, marginRight: 5, padding: 2, borderRadius: 4 }                                    react-native/no-inline-styles
+  139:64  warning  Inline style: { width: 50 }                                                                                    react-native/no-inline-styles
+  169:26  warning  Inline style: { color: '#fff' }                                                                                react-native/no-inline-styles
+  183:22  warning  Inline style: { textAlign: 'center', marginTop: 20 }                                                           react-native/no-inline-styles
+  195:24  warning  Inline style: { textAlign: 'center', padding: 20 }                                                             react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\CreatePasswordScreen\CreatePasswordForm.tsx
+  111:23  warning  't' is already declared in the upper scope on line 58 column 11                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-shadow
+  115:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£CreatePasswordFormÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  154:23  warning  't' is already declared in the upper scope on line 58 column 11                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-shadow
+  158:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£CreatePasswordFormÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  197:18  warning  Inline style: { textAlign: 'center', width: '100%' }                                                                                                                                                                                                                                                                                                                                                                             react-native/no-inline-styles
+  212:20  warning  Inline style: { flexDirection: 'row' }                                                                                                                                                                                                                                                                                                                                                                                           react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\CreatePasswordScreen\index.tsx
+  34:14  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ForgotPasswordScreen\index.tsx
+  113:14  warning  Inline style: { flex: 1 }                                                                                                                                                                                                                                                                                                                                                                                                          react-native/no-inline-styles
+  132:27  warning  't' is already declared in the upper scope on line 63 column 11                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-shadow
+  136:27  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ForgotPasswordScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\LFAScreen\LFAStats.tsx
+  28:30  warning  Inline style: { backgroundColor: 'transparent' }  react-native/no-inline-styles
+  36:30  warning  Inline style: { opacity: 0 }                      react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\LastTransactionScreen\components\Filter\FilterItem.tsx
+  25:20  warning  Inline style: { borderWidth: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\LastTransactionScreen\components\Swap\index.tsx
+  53:40  warning  Inline style: { left: -4, top: -4, zIndex: 0 }                                                       react-native/no-inline-styles
+  56:20  warning  Inline style: {
+  right: 0,
+  bottom: 0,
+  zIndex: 1,
+  position: 'absolute',
+  borderRadius: 100
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\LeaderboardScreen\FilterPickers.tsx
+   88:36  warning  Inline style: { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }  react-native/no-inline-styles
+  150:35  warning  Inline style: { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\LimitOrderScreen\Action\index.tsx
+  122:22  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Action\ActionBar.tsx
+  38:16  warning  Inline style: { flex: 1 }         react-native/no-inline-styles
+  46:13  warning  Inline style: { height: '100%' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Action\OrderCard.tsx
+  86:9   warning  Inline style: { backgroundColor: "selected ? theme.colors.surface : 'transparent'" }  react-native/no-inline-styles
+  95:11  warning  Inline style: { fontFamily: "selected ? 'DMSans-SemiBold' : 'DMSans-Regular'" }       react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\CoinSheet\CoinListBody.tsx
+  62:18  warning  Inline style: { marginTop: 20 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\CoinSheet\CoinListHeader.tsx
+  82:17  warning  Inline style: {
+  fontFamily: "activeFilter === filter ? 'DMSans-Bold' : 'DMSans-Medium'"
+}  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\LineChart\Chart.tsx
+  385:33  warning  Inline style: { opacity: 'showLoading ? 0 : 1' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\LineChart\CoinList.tsx
+   83:16  warning  Inline style: { flex: 1, opacity: 'isListVisible ? 1 : 0' }               react-native/no-inline-styles
+  129:16  warning  Inline style: { borderBottomWidth: 'isSelected ? 1 : 0', width: '100%' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Trades\BullBear.tsx
+  16:16  warning  Inline style: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12 }  react-native/no-inline-styles
+  28:18  warning  Inline style: { flexDirection: 'row' }                                               react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Trades\CurrentPriceRow.tsx
+  72:13  warning  Inline style: { opacity: 'isFallback ? 0.6 : 1' }  react-native/no-inline-styles
+  82:13  warning  Inline style: { opacity: 'isFallback ? 0.6 : 1' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Trades\Filter.tsx
+  39:9   warning  Inline style: { borderBottomWidth: 'focused ? 2 : 0' }                     react-native/no-inline-styles
+  49:11  warning  Inline style: { fontFamily: "focused ? 'DMSans-Bold' : 'DMSans-Medium'" }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\Trades\TradeList.tsx
+  252:20  warning  Inline style: { marginTop: 20 }                                                                                                                                                                                                                                                                                                                                                                             react-native/no-inline-styles
+  259:22  warning  Inline style: { textAlign: 'center', marginTop: 20 }                                                                                                                                                                                                                                                                                                                                                        react-native/no-inline-styles
+  285:33  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  294:30  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  298:26  warning  Inline style: { height: 20 }                                                                                                                                                                                                                                                                                                                                                                                react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MarketScreen\index.tsx
+  73:24  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\MineRiftScreen\index.tsx
+  44:18  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\OnboardingScreen\index.tsx
+  144:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+  156:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\DepthChartPro.tsx
+  91:22  warning  Inline style: { width: 2, marginHorizontal: 4 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\LiveTicker.tsx
+  128:13  warning  Inline style: { marginLeft: 4 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\OrderBook.tsx
+  45:13  warning  Inline style: { undefined: 0 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\PairHeaderPro.tsx
+  45:30  warning  Inline style: { fontSize: 18 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\PairSelectorModal.tsx
+   43:11  warning  Inline style: {
+  backgroundColor: 'isSelected\r\n' +
+    '              ? theme.colors.surfaceVariant2\r\n' +
+    "              : 'transparent'"
+}                                                                                                                                                                                                                                                                            react-native/no-inline-styles
+  146:35  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£PairSelectorModalÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\ProScreen\components\PairSelectorModalPro.tsx
+  150:24  warning  Inline style: { marginLeft: 8 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ProScreen\index.tsx
+  130:14  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Profiles\AccountInfoScreen\AvatarSelectBody.tsx
+   96:49  warning  Inline style: { opacity: 0.5 }  react-native/no-inline-styles
+  105:18  warning  Inline style: { flex: 1 }       react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Profiles\FriendsScreen\index.tsx
+  190:32  warning  Inline style: { flexGrow: 1 }                                                                                                                                                                                                                                                                                                                                                                                               react-native/no-inline-styles
+  194:33  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£FriendsScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  202:29  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£FriendsScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  204:20  warning  Inline style: { flex: 1, justifyContent: 'center', alignItems: 'center' }                                                                                                                                                                                                                                                                                                                                                   react-native/no-inline-styles
+  215:24  warning  Inline style: { textAlign: 'center', fontSize: 14 }                                                                                                                                                                                                                                                                                                                                                                         react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Profiles\InventoryScreen\index.tsx
+  127:35  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£InventoryScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\Profiles\NotificationsScreen\index.tsx
+  150:21  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£NotificationsScreenÔÇØ and pass data as props  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\Profiles\ProfileScreen\index.tsx
+  174:24  warning  Inline style: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center'
+}  react-native/no-inline-styles
+  189:26  warning  Inline style: { fontFamily: 'DMSans-Bold' }                                                          react-native/no-inline-styles
+  203:24  warning  Inline style: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center'
+}  react-native/no-inline-styles
+  218:26  warning  Inline style: { fontFamily: 'DMSans-Bold' }                                                          react-native/no-inline-styles
+  241:22  warning  Inline style: { textAlign: 'center', paddingVertical: 12 }                                           react-native/no-inline-styles
+  278:22  warning  Inline style: { textAlign: 'center', paddingVertical: 12 }                                           react-native/no-inline-styles
+  317:26  warning  Inline style: { paddingVertical: 12, paddingHorizontal: 16 }                                         react-native/no-inline-styles
+  319:24  warning  Inline style: { textAlign: 'center', fontSize: 12 }                                                  react-native/no-inline-styles
+  328:24  warning  Inline style: { textAlign: 'center', fontSize: 12, marginTop: 4 }                                    react-native/no-inline-styles
+  368:26  warning  Inline style: { paddingVertical: 12, paddingHorizontal: 16 }                                         react-native/no-inline-styles
+  370:24  warning  Inline style: { textAlign: 'center', fontSize: 12 }                                                  react-native/no-inline-styles
+  379:24  warning  Inline style: { textAlign: 'center', fontSize: 12, marginTop: 4 }                                    react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Profiles\SalesHistoryScreen\UnderlineSegmentedPickerWithoutFrame.tsx
+  40:19  warning  Inline style: { fontFamily: "isSelected ? 'DMSans-Bold' : 'DMSans-Regular'" }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Profiles\SalesHistoryScreen\index.tsx
+   95:6   error    React Hook useCallback has missing dependencies: 'fetchNextIncoming', 'fetchNextListings', and 'fetchNextOutgoing'. Either include them or remove the dependency array                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+  253:33  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£SalesHistoryScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  263:29  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£SalesHistoryScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\Profiles\SettingsScreen\ChangePasswordSheet\index.tsx
+  166:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ChangePasswordSheetBodyÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  213:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ChangePasswordSheetBodyÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  258:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ChangePasswordSheetBodyÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\Registration\RegAvatar\index.tsx
+  125:22  warning  Inline style: { flex: 1, justifyContent: 'center', alignItems: 'center' }                                                                                                                                                                                                                                                                                                                                                     react-native/no-inline-styles
+  139:35  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£RegAvatarScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  154:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }                                                                                                                                                                                                                                                                                                                                                                                react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegEmail\index.tsx
+  84:33  warning  Inline style: { justifyContent: 'center' }      react-native/no-inline-styles
+  95:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegFinal\index.tsx
+  66:15  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegName\index.tsx
+  73:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegOtp\hooks\useRegOtp.ts
+  53:39  warning  'code' is already declared in the upper scope on line 11 column 10  @typescript-eslint/no-shadow
+
+C:\CryptoHighwayRN\src\screens\Registration\RegOtp\index.tsx
+   65:24  warning  Inline style: { alignItems: 'center' }          react-native/no-inline-styles
+   66:26  warning  Inline style: { fontFamily: 'Inter-Regular' }   react-native/no-inline-styles
+   73:54  warning  Inline style: { justifyContent: 'center' }      react-native/no-inline-styles
+  103:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegPassword\index.tsx
+  111:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\Registration\RegUsername\index.tsx
+  87:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\ResetPasswordScreen\ResetPassowordForm.tsx
+   97:23  warning  't' is already declared in the upper scope on line 52 column 11                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-shadow
+  101:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ResetPasswordFormÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  140:23  warning  't' is already declared in the upper scope on line 52 column 11                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-shadow
+  144:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£ResetPasswordFormÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  183:18  warning  Inline style: { textAlign: 'center', width: '100%' }                                                                                                                                                                                                                                                                                                                                                                            react-native/no-inline-styles
+  198:20  warning  Inline style: { flexDirection: 'row' }                                                                                                                                                                                                                                                                                                                                                                                          react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\SignInScreen\index.tsx
+   95:33  warning  Inline style: { justifyContent: 'center' }      react-native/no-inline-styles
+  115:13  warning  Inline style: { fontFamily: 'Inter-SemiBold' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\SignalScreen\index.tsx
+  116:32  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£SignalScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  126:35  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£SignalScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  127:32  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtreeÔÇÖs DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component ÔÇ£SignalScreenÔÇØ and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+C:\CryptoHighwayRN\src\screens\StoryboardScreen\ProgressBar.tsx
+  28:13  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreenV2\components\InformationDisplay\ReceiveAsset.tsx
+  165:22  warning  Inline style: { alignItems: 'flex-end' }                              react-native/no-inline-styles
+  174:22  warning  Inline style: { flexDirection: 'row', alignItems: 'center', gap: 4 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreenV2\components\Sheet\PriceInfoSheet.tsx
+  192:22  warning  Inline style: { flex: 1 }                        react-native/no-inline-styles
+  193:22  warning  Inline style: { flex: 1, alignItems: 'center' }  react-native/no-inline-styles
+  196:22  warning  Inline style: { flex: 1 }                        react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreenV2\components\TerminalHeader\HeaderButton.tsx
+  34:9  warning  Inline style: { backgroundColor: "active ? activeColor : 'transparent'" }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\Caravan\CaravanFilter.tsx
+  25:16  warning  Inline style: { borderTopLeftRadius: 2, borderBottomLeftRadius: 2 }    react-native/no-inline-styles
+  34:16  warning  Inline style: { borderRightWidth: 1, borderLeftWidth: 1 }              react-native/no-inline-styles
+  45:16  warning  Inline style: { borderTopRightRadius: 2, borderBottomRightRadius: 2 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\Caravan\ItemCard.tsx
+  113:16  warning  Inline style: { opacity: 'disabled ? 0.6 : 1' }  react-native/no-inline-styles
+  123:18  warning  Inline style: { fontFamily: 'DMSans-Bold' }      react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\Caravan\TopupCard.tsx
+  72:16  warning  Inline style: { opacity: 'disabled ? 0.6 : 1' }  react-native/no-inline-styles
+  82:18  warning  Inline style: { fontFamily: 'DMSans-Bold' }      react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\FilterCard.tsx
+  35:9  warning  Inline style: { justifyContent: 'center', alignItems: 'center' }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\Merchant\ItemList.tsx
+  41:15  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\Merchant\index.tsx
+  83:20  warning  Inline style: { marginBottom: 16 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TerminalScreen\index.tsx
+  65:20  warning  Inline style: { flex: 1 }                           react-native/no-inline-styles
+  82:16  warning  Inline style: { position: 'absolute', zIndex: 20 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\TestScreen\index.tsx
+  9:14  warning  Inline style: { flex: 1, padding: 16, gap: 16 }  react-native/no-inline-styles
+
+C:\CryptoHighwayRN\src\screens\VerifyOtpScreen\index.tsx
+  136:15  warning  Inline style: { fontFamily: 'DMSans-SemiBold' }                                                                react-native/no-inline-styles
+  172:20  warning  Inline style: { textAlign: 'center', width: '100%' }                                                           react-native/no-inline-styles
+  187:13  warning  Inline style: {
+  opacity: 'success ? 1 : 0',
+  pointerEvents: "success ? 'auto' : 'none'"
+}                   react-native/no-inline-styles
+  197:18  warning  Inline style: {
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: '100%'
+}  react-native/no-inline-styles
+  208:15  warning  Inline style: { fontFamily: "resending ? 'DMSans-SemiBold' : 'DMSans-Regular'" }                               react-native/no-inline-styles
+  218:17  warning  Inline style: { fontFamily: 'DMSans-SemiBold' }                                                                react-native/no-inline-styles
+  227:17  warning  Inline style: { fontFamily: 'DMSans-SemiBold' }                                                                react-native/no-inline-styles
+
+Ô£û 281 problems (8 errors, 273 warnings)
+

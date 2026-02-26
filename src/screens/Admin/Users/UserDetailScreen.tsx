@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   ScrollView,
   Alert,
   TouchableOpacity,
-  KeyboardAvoidingView,
   Platform,
 } from 'react-native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -35,7 +34,7 @@ const UserDetailScreen = () => {
 
   const AVAILABLE_ROLES = ['USER', 'ADMIN', 'SUPER_ADMIN'];
 
-  const fetchUserStart = async () => {
+  const fetchUserStart = useCallback(async () => {
     try {
       setLoading(true);
       const [userRes, walletRes] = await Promise.all([
@@ -76,13 +75,13 @@ const UserDetailScreen = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
 
   useEffect(() => {
     if (userId) {
       fetchUserStart();
     }
-  }, [userId]);
+  }, [userId, fetchUserStart]);
 
   const toggleRole = (role: string) => {
     if (selectedRoles.includes(role)) {

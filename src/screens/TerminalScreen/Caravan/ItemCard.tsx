@@ -34,7 +34,7 @@ type ItemCardProps = {
 const ItemCard: React.FC<ItemCardProps> = ({
   style,
   name,
-  id,
+  id: _id,
   imageUrl,
   endsAt,
   priceLabel,
@@ -119,7 +119,7 @@ const ItemCard: React.FC<ItemCardProps> = ({
         disabled={disabled}
       >
         <GradientText
-          colors={[COLORS.primaryDark, COLORS.primary]}
+          color={[COLORS.primaryDark, COLORS.primary]}
           style={{
             paddingVertical: verticalScale(2),
             paddingHorizontal: horizontalScale(10),

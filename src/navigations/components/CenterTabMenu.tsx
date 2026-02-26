@@ -43,7 +43,6 @@ const CenterTabMenu: React.FC<Props> = ({
   style,
   ...rest
 }) => {
-  const { theme } = useTheme();
   const nav = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
   const { selectedModule, setSelectedModule } = useModuleStore();
   const [open, setOpen] = useState(false);

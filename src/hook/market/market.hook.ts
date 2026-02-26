@@ -131,11 +131,9 @@ const buildOrderPayload = (side: IOrderCreate['side']): IOrderCreate => {
 
 export const useOpenOrder = () => {
   const resetStore = useOpenOrderStore(state => state.reset);
-  const openOrderLogger = useMemo(() => createUILogger('Market:OpenOrder'), []);
-
   const mutation = useMutation<IOrder, AppError, IOrderCreate>({
     mutationFn: variables => createOrder(variables),
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, _variables) => {
       resetStore({ keepSymbol: true });
     },
   });
@@ -153,7 +151,7 @@ export const useOpenOrder = () => {
         }
       }
     },
-    [mutation, openOrderLogger],
+    [mutation],
   );
 
   const submitLong = useCallback(

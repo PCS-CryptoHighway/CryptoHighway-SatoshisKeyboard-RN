@@ -8,7 +8,10 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import styles from './styles';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
+// TODO: Solana entegrasyonu ileriki update'de aktif edilecek
+// @ts-expect-error — module henüz implement edilmedi
 import { signChallenge } from '../../services/solana/mwa';
+// @ts-expect-error — module henüz implement edilmedi
 import { linkSolanaWallet } from '../../services/solana/solana.service';
 
 const LinkSolanaWalletScreen = () => {

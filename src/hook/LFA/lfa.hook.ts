@@ -7,7 +7,6 @@ import {
 import { EquipItemPayload } from '../../services/inventory/inventory.types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../store/authStore';
-import { createUILogger } from '../../utils/logger';
 import {
   LFAClaimPayload,
   LFASubmitPayload,
@@ -17,8 +16,6 @@ import {
   lfaClaim,
   lfaSubmit,
 } from '../../services/lfa/lfa.service';
-
-const logger = createUILogger('Hook:LFA');
 
 export const useLFAGameItems = () => {
   const uid = useAuthStore(state => state.user?.uid);

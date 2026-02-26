@@ -44,7 +44,7 @@ type ResetPasswordFormProps = {
 };
 
 export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
-  sheetRef,
+  sheetRef: _sheetRef,
   resetToken,
   identifier,
   onSuccess,
@@ -94,8 +94,8 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
         render={({ field: { onChange, value } }) => (
           <Input
             value={value ?? ''}
-            onChange={t => {
-              onChange(t);
+            onChange={text => {
+              onChange(text);
               clearErrors('root');
             }}
             leftIcon={() => (
@@ -137,8 +137,8 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
         render={({ field: { onChange, value } }) => (
           <Input
             value={value ?? ''}
-            onChange={t => {
-              onChange(t);
+            onChange={text => {
+              onChange(text);
               clearErrors('root');
             }}
             leftIcon={() => (

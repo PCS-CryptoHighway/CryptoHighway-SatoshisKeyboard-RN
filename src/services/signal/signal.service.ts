@@ -1,4 +1,4 @@
-import { apiClient, ListParams } from '../apiClient';
+import { apiClient } from '../apiClient';
 import { ICurrentSignal } from './signal.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';

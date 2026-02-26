@@ -346,8 +346,8 @@ const Footer = React.memo(
     const handleTpSlSheet = useCallback(
       (
         id: string,
-        side: 'LONG' | 'SHORT',
-        entryPrice: string,
+        posSide: 'LONG' | 'SHORT',
+        posEntryPrice: string,
         initialTp?: string,
         initialSl?: string,
       ) => {
@@ -359,8 +359,8 @@ const Footer = React.memo(
                 id={sheetId}
                 targetId={id}
                 type={'position'}
-                side={side}
-                entryPrice={parseFloat(entryPrice)}
+                side={posSide}
+                entryPrice={parseFloat(posEntryPrice)}
                 initialTakeProfit={initialTp || ''}
                 initialStopLoss={initialSl || ''}
               />

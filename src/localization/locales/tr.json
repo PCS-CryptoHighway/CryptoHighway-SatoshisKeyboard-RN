@@ -11,7 +11,8 @@
       "description": "Ağ bağlantısı bekleniyor...",
       "reconnecting": "Yeniden Bağlanılıyor..."
     },
-    "error": "Hata"
+    "error": "Hata",
+    "locked": "Yakında geliyor"
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
@@ -825,14 +826,16 @@
       "games": {
         "title": "Oyunlar",
         "terminal": "Terminal",
-        "rift": "Rift (Yakında)",
-        "fall": "Fall (Yakında)"
+        "rift": "Rift",
+        "fall": "Fall"
       },
       "inventory": {
         "title": "Envanter",
         "items": "Öğeler",
-        "nfts": "NFTs (Yakında)"
-      }
+        "nfts": "NFTs"
+      },
+      "purchase": "Abone Ol",
+      "settings": "Ayarlar"
     }
   },
   "earlyBird": {
@@ -854,6 +857,15 @@
       "title": "Kripto Market",
       "description": "Gerçek Zamanlı Simülasyon. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
       "openPositions": "Açık Pozisyonlar:"
+    }
+  },
+  "pnlAnalysis": {
+    "title": "PNL Analizi",
+    "filters": {
+      "all": "Tümü",
+      "24h": "24s",
+      "7d": "7g",
+      "1m": "1a"
     }
   }
 }

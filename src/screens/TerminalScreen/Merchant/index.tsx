@@ -69,7 +69,7 @@ const Merchant: React.FC<MerchantProps> = ({
 
   const normalizedSearch = useMemo(() => search.trim() || undefined, [search]);
 
-  const { data, isLoading, isError, fetchNextPage, hasNextPage } =
+  const { data, isLoading, fetchNextPage, hasNextPage } =
     useStoreItems({
       query,
       search: normalizedSearch,

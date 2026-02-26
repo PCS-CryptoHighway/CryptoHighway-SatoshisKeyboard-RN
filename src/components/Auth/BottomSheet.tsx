@@ -4,7 +4,6 @@ import { Image, Pressable, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import X from '../assets/icons/cancel.svg';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { useTranslation } from 'react-i18next';
 import {
   horizontalScale,
   moderateScale,
@@ -26,9 +25,6 @@ const ForgotPasswordBottomSheet = forwardRef<
   BottomSheetModelProps
 >(({ image, title, subtitle, onClose }, ref) => {
   const { theme } = useTheme();
-  const { t } = useTranslation(undefined, {
-    keyPrefix: 'forgotPassword.sheet',
-  });
   const insets = useSafeAreaInsets();
   return (
     <BottomSheetModal

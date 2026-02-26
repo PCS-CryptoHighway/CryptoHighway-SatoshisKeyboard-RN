@@ -24,7 +24,7 @@ const TabHeader = ({ title, onTitlePress, onAvatarPress }: TabHeaderProps) => {
   const { data: profile } = useProfile();
   const handleAvatarPress =
     onAvatarPress ??
-    (() => navigation.navigate('Profile', { screen: 'Profile' }));
+    (() => navigation.navigate('Profile', { screen: 'ProfileScreen' }));
 
   return (
     <View

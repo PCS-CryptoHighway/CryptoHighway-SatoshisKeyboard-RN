@@ -3,7 +3,6 @@ import {
   ScrollView,
   StyleProp,
   StyleSheet,
-  View,
   ViewStyle,
 } from 'react-native';
 import FilterCard from '../FilterCard';

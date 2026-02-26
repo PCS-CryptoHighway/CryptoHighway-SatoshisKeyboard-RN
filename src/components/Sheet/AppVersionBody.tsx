@@ -46,7 +46,7 @@ const AppVersionBody: React.FC<AppVersionBodyProps> = () => {
     ];
   }, [t]);
 
-  const Header = () => (
+  const renderHeader = () => (
     <View style={styles.header}>
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
         {t('appVersion', 'App Version')}
@@ -74,7 +74,7 @@ const AppVersionBody: React.FC<AppVersionBodyProps> = () => {
       data={appInfo}
       keyExtractor={(item: InfoItem, index: number) => `${item.label}-${index}`}
       renderItem={renderItem}
-      ListHeaderComponent={Header}
+      ListHeaderComponent={renderHeader()}
       contentContainerStyle={styles.listContent}
       nestedScrollEnabled
       keyboardShouldPersistTaps="handled"

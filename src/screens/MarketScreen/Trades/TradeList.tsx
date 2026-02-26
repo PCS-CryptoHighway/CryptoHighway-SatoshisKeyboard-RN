@@ -106,8 +106,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       filter,
       ListHeaderComponent,
       StickyHeaderComponent,
-      enableButtons = true,
-      onPress,
+      enableButtons: _enableButtons = true,
+      onPress: _onPress,
       scrollEnabled = true,
     },
     ref,
@@ -269,6 +269,35 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       return null;
     };
 
+    const ItemSeparator = useCallback(() => {
+      if (
+        sections[0].data[0] &&
+        'variant' in sections[0].data[0] &&
+        sections[0].data[0].variant === 'EMPTY'
+      )
+        return null;
+      return <View style={{ height: verticalScale(8) }} />;
+    }, [sections]);
+
+    const ListFooter = useCallback(
+      () =>
+        isFetchingNextPage ? (
+          <ActivityIndicator color={theme.colors.primary} />
+        ) : (
+          <View style={{ height: 20 }} />
+        ),
+      [isFetchingNextPage, theme.colors.primary],
+    );
+
+    const SectionHeader = useCallback(
+      () => (
+        <View style={{ backgroundColor: theme.colors.background }}>
+          {StickyHeaderComponent}
+        </View>
+      ),
+      [StickyHeaderComponent, theme.colors.background],
+    );
+
     return (
       <SectionList
         ref={internalListRef}
@@ -277,27 +306,9 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         renderItem={renderItem}
         stickySectionHeadersEnabled={true}
         ListHeaderComponent={ListHeaderComponent}
-        renderSectionHeader={() => (
-          <View style={{ backgroundColor: theme.colors.background }}>
-            {StickyHeaderComponent}
-          </View>
-        )}
-        ItemSeparatorComponent={() => {
-          if (
-            sections[0].data[0] &&
-            'variant' in sections[0].data[0] &&
-            sections[0].data[0].variant === 'EMPTY'
-          )
-            return null;
-          return <View style={{ height: verticalScale(8) }} />;
-        }}
-        ListFooterComponent={() =>
-          isFetchingNextPage ? (
-            <ActivityIndicator color={theme.colors.primary} />
-          ) : (
-            <View style={{ height: 20 }} />
-          )
-        }
+        renderSectionHeader={SectionHeader}
+        ItemSeparatorComponent={ItemSeparator}
+        ListFooterComponent={ListFooter}
         ListEmptyComponent={renderEmpty}
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}

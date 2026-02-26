@@ -24,7 +24,6 @@ import {
   useRejectFriendRequest,
 } from '../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
-import { IFriend, IFriendRequest } from '../../../services/friend/friend.types';
 import Spacer from '../../../components/Spacer';
 
 const FriendsScreen = () => {
@@ -192,7 +191,12 @@ const FriendsScreen = () => {
           paddingBottom: verticalScale(16),
           flexGrow: 1,
         }}
-        ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+        ItemSeparatorComponent={useCallback(
+          () => (
+            <Spacer height={verticalScale(8)} />
+          ),
+          [],
+        )}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -200,29 +204,38 @@ const FriendsScreen = () => {
             tintColor={theme.colors.primary}
           />
         }
-        ListEmptyComponent={() => (
-          <View
-            style={{
-              flex: 1,
-              justifyContent: 'center',
-              alignItems: 'center',
-              paddingHorizontal: horizontalScale(16),
-            }}
-          >
-            {isLoading ? (
-              <ActivityIndicator color={theme.colors.primary} size="large" />
-            ) : (
-              <Text
-                style={{
-                  color: theme.colors.text.muted2,
-                  textAlign: 'center',
-                  fontSize: 14,
-                }}
-              >
-                {selectedTab === 0 ? t('empty.friends') : t('empty.requests')}
-              </Text>
-            )}
-          </View>
+        ListEmptyComponent={useCallback(
+          () => (
+            <View
+              style={{
+                flex: 1,
+                justifyContent: 'center',
+                alignItems: 'center',
+                paddingHorizontal: horizontalScale(16),
+              }}
+            >
+              {isLoading ? (
+                <ActivityIndicator color={theme.colors.primary} size="large" />
+              ) : (
+                <Text
+                  style={{
+                    color: theme.colors.text.muted2,
+                    textAlign: 'center',
+                    fontSize: 14,
+                  }}
+                >
+                  {selectedTab === 0 ? t('empty.friends') : t('empty.requests')}
+                </Text>
+              )}
+            </View>
+          ),
+          [
+            isLoading,
+            theme.colors.primary,
+            theme.colors.text.muted2,
+            selectedTab,
+            t,
+          ],
         )}
         ListFooterComponent={
           isFetchingNextPage ? (

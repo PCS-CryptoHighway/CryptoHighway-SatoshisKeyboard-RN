@@ -1,9 +1,6 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
-import PositionCard from '../../components/TradeCard/PositionCard';
 import { COLORS } from '../../theme/colors';
-import OrderCard from '../../components/TradeCard/OrderCard';
-import TradeHistoryCard from '../../components/TradeCard/TradeCard';
 import { TradeCard } from '../../components/TradeCard';
 
 const TestScreen = () => {

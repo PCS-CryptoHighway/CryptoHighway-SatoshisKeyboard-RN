@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useWebSocket } from '../providers/WebSocketProvider/WebSocketProvider';
-import {
-  OnlineCountPayload,
-  WSMessageOut,
-} from '../providers/WebSocketProvider/types';
+import { WSMessageOut } from '../providers/WebSocketProvider/types';
 import { createUILogger } from '../utils/logger';
 
 export const usePresence = () => {
@@ -12,8 +9,9 @@ export const usePresence = () => {
   const loggerRef = useRef(createUILogger('Hook:Presence'));
 
   useEffect(() => {
+    const logger = loggerRef.current;
     if (isConnected) {
-      loggerRef.current.info('Subscribing presence topic');
+      logger.info('Subscribing presence topic');
       const subscribeMsg: WSMessageOut = {
         type: 'subscribe',
         payload: { topics: ['presence'] },
@@ -21,7 +19,7 @@ export const usePresence = () => {
       sendMessage(subscribeMsg);
 
       return () => {
-        loggerRef.current.info('Unsubscribing presence topic');
+        logger.info('Unsubscribing presence topic');
         const unsubscribeMsg: WSMessageOut = {
           type: 'unsubscribe',
           payload: { topics: ['presence'] },

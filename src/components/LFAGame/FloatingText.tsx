@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useCallback } from 'react';
-import { StyleSheet, View, Text, Dimensions } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -15,8 +15,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { moderateScale } from '../../utils/metrics';
 import { useLFAGameStore } from '../../store/LFA/LFA3Store';
-
-const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 // Colors for different values
 const VALUE_COLORS = {

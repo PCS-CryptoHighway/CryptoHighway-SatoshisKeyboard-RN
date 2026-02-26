@@ -18,7 +18,6 @@ import { useSubscriptionController } from '../../../hook/subscription/useSubscri
 import {
   CrownIcon,
   SparkleIcon,
-  CheckIcon,
   SignalIcon,
   TerminalIcon,
 } from './icons';
@@ -28,7 +27,7 @@ import { styles } from './styles';
 
 type Props = { id: string };
 
-export const SubscriptionBody: React.FC<Props> = ({ id }) => {
+export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
   const {
     plans,
     activeSubscription,
@@ -55,6 +54,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id }) => {
       -1,
       true,
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const headerAnimatedStyle = useAnimatedStyle(() => ({

@@ -15,6 +15,30 @@ import { COLORS } from '../theme/colors';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
+const UpdateRequiredScreen = () => {
+  const { t } = useTranslation();
+  const appInfo = useAppStore(state => state.appInfo);
+  const currentVersion = DeviceInfo.getVersion();
+  const subtitle = t('lockScreen.updateSubtitle', {
+    currentVersion,
+    minVersion: appInfo?.minVersion || 'N/A',
+  });
+
+  return (
+    <LockScreen
+      route={
+        {
+          params: {
+            title: t('lockScreen.updateRequired', 'Update Required'),
+            subtitle,
+          },
+        } as any
+      }
+      showUpdateButton={true}
+    />
+  );
+};
+
 export default function RootNavigator() {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const isAdminMode = useAppStore(state => state.isAdminMode);
@@ -28,30 +52,6 @@ export default function RootNavigator() {
       requiresUpdate,
     });
   }, [isAuthenticated, requiresUpdate, logger]);
-
-  // Update required screen component
-  const UpdateRequiredScreen = () => {
-    const { t } = useTranslation();
-    const currentVersion = DeviceInfo.getVersion();
-    const subtitle = t('lockScreen.updateSubtitle', {
-      currentVersion,
-      minVersion: appInfo?.minVersion || 'N/A',
-    });
-
-    return (
-      <LockScreen
-        route={
-          {
-            params: {
-              title: t('lockScreen.updateRequired', 'Update Required'),
-              subtitle,
-            },
-          } as any
-        }
-        showUpdateButton={true}
-      />
-    );
-  };
 
   // Eğer update gerekiyorsa, her durumda UpdateRequired göster
   if (requiresUpdate) {

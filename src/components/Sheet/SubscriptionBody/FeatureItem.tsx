@@ -24,6 +24,7 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({ icon, title, descripti
   useEffect(() => {
     opacity.value = withDelay(delay, withTiming(1, { duration: 400 }));
     translateX.value = withDelay(delay, withSpring(0, { damping: 15 }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const animatedStyle = useAnimatedStyle(() => ({

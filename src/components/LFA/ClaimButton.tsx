@@ -4,7 +4,6 @@ import Electric from '../../assets/icons/electric.svg';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { moderateScale } from '../../utils/metrics';
 import { useLFAClaim } from '../../hook/LFA/lfa.hook';
-import ComboText from './ComboText';
 
 const BUTTON_SIZE = moderateScale(40);
 

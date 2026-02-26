@@ -72,9 +72,9 @@ export const useRefreshStore = create<RefreshState>((set, get) => ({
     }
 
     const callback = get().callbacks[screenName];
-    set(state => ({
+    set(s => ({
       refreshing: {
-        ...state.refreshing,
+        ...s.refreshing,
         [screenName]: true,
       },
     }));
@@ -89,9 +89,9 @@ export const useRefreshStore = create<RefreshState>((set, get) => ({
     } catch (e) {
       console.debug('[RefreshStore] triggerRefresh failed:', e);
     } finally {
-      set(state => ({
+      set(s => ({
         refreshing: {
-          ...state.refreshing,
+          ...s.refreshing,
           [screenName]: false,
         },
       }));
@@ -113,7 +113,7 @@ export const triggerFullRefresh = (screenName: string) => {
 };
 
 // Scrollable ref tipi - tüm scroll component'lerini destekle
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 type ScrollableRef = any;
 
 // Scroll to top helper - farklı scroll tiplerini destekler

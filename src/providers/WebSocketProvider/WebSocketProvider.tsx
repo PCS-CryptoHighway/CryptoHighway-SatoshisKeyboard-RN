@@ -42,22 +42,6 @@ export const WebSocketProvider = ({ children, token }: Props) => {
     };
   }, []);
 
-  useEffect(() => {
-    tokenRef.current = token;
-
-    if (socket.current?.readyState === WebSocket.OPEN && token) {
-      console.log('WS: Refreshing Auth Token...');
-      socket.current.send(
-        JSON.stringify({
-          type: 'refreshAuth',
-          payload: { token },
-        }),
-      );
-    } else if (token && !isConnected) {
-      connect();
-    }
-  }, [token]);
-
   const connect = useCallback(() => {
     if (
       socket.current?.readyState === WebSocket.OPEN ||
@@ -123,6 +107,22 @@ export const WebSocketProvider = ({ children, token }: Props) => {
       setIsConnected(false);
     }
   }, []);
+
+  useEffect(() => {
+    tokenRef.current = token;
+
+    if (socket.current?.readyState === WebSocket.OPEN && token) {
+      console.log('WS: Refreshing Auth Token...');
+      socket.current.send(
+        JSON.stringify({
+          type: 'refreshAuth',
+          payload: { token },
+        }),
+      );
+    } else if (token && !isConnected) {
+      connect();
+    }
+  }, [token, isConnected, connect]);
 
   useEffect(() => {
     connect();

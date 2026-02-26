@@ -238,5 +238,5 @@ export const usePushNotification = (userId?: string) => {
       unsubscribeTokenRefresh();
       unsubscribeOnMessage();
     };
-  }, [initNotificationSetup, userId, syncStateWithBackend, navigation]);
+  }, [initNotificationSetup, userId, syncStateWithBackend, navigation, queryClient]);
 };

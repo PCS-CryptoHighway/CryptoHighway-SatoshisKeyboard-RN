@@ -1,9 +1,7 @@
 import { View, Pressable, StyleSheet } from 'react-native';
 
 import {
-  horizontalScale,
   moderateScale,
-  verticalScale,
 } from '../../../../utils/metrics';
 import HeaderButton from './HeaderButton';
 import { useState } from 'react';

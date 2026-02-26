@@ -1,6 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
-import { useAuthStore } from '../../store/authStore';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useAppStore } from '../../store/appStore';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { moderateScale } from '../../utils/metrics';
