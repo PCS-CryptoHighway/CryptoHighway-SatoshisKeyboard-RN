@@ -1,22 +1,19 @@
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   RefreshControl,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { COLORS } from '../../theme/colors';
+import FastImage from '@d11/react-native-fast-image';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-const GoldRank = require('../../assets/images/goldRank.png');
-const SilverRank = require('../../assets/images/silverRank.png');
-const BronzeRank = require('../../assets/images/bronzeRank.png');
-const IronRank = require('../../assets/images/ironRank.png');
 import {
   LeaderboardEntry,
   LeaderboardPeriod,
@@ -27,6 +24,8 @@ import { useLeaderboard } from '../../hook/leaderboard/leaderboard.hook';
 import { useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumberShort } from '../../utils/price';
+import { IMAGES } from '../../constants/images';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type LeaderboardTableProps = {
   title: LeaderboardTitle;
@@ -36,13 +35,17 @@ type LeaderboardTableProps = {
 const getRankImage = (rank: number) => {
   switch (rank) {
     case 1:
-      return GoldRank;
+      return IMAGES.rank1;
     case 2:
-      return SilverRank;
+      return IMAGES.rank2;
     case 3:
-      return BronzeRank;
+      return IMAGES.rank3;
+    case 4:
+      return IMAGES.rank4;
+    case 5:
+      return IMAGES.rank5;
     default:
-      return IronRank;
+      return IMAGES.rank;
   }
 };
 
@@ -80,6 +83,7 @@ const formatScore = (
 const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const {
     data,
     isLoading,
@@ -147,74 +151,38 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
       item: LeaderboardEntry | LFALeaderboardEntry;
       index: number;
     }) => (
-      <View style={[styles.rankRow]}>
-        <View style={styles.leftCol}>
-          <View style={styles.rankImageContainer}>
-            <Image source={getRankImage(index + 1)} style={styles.rankImage} />
-            <Text
-              style={[styles.rankNumber, { color: theme.colors.onBackground }]}
-            >
-              {index + 1}
-            </Text>
-          </View>
-        </View>
+      <View style={[styles.rankRow, index > 0 && styles.rankRowBorder]}>
+        <FastImage source={getRankImage(index + 1)} style={styles.rankImage} />
         <View style={styles.centerCol}>
           <View style={styles.userInfoContainer}>
-            {item.avatarUrl ? (
-              <Image source={{ uri: item.avatarUrl }} style={styles.avatar} />
-            ) : (
-              <View
-                style={[
-                  styles.avatar,
-                  { backgroundColor: theme.colors.surfaceVariant2 },
-                ]}
-              />
-            )}
-            <Text
-              style={[styles.rankText, { color: theme.colors.onBackground }]}
-              numberOfLines={1}
-            >
+            <FastImage
+              source={{ uri: item.avatarUrl! }}
+              style={styles.avatar}
+            />
+            <Text style={styles.username} numberOfLines={1}>
               {item.username}
             </Text>
           </View>
         </View>
-        <View style={styles.rightCol}>
-          <Text style={[styles.rankText, { color: theme.colors.onBackground }]}>
-            {formatScore(item, title)}
-          </Text>
-        </View>
+        <Text style={styles.score}>{formatScore(item, title)}</Text>
       </View>
     ),
-    [
-      theme.colors.onBackground,
-      theme.colors.surfaceVariant2,
-      title,
-    ],
+    [title],
   );
 
   return (
     <View style={styles.root}>
       <View style={styles.headerContainer}>
         <View style={styles.headerLeftCol}>
-          <Text
-            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
-          >
-            {t('leaderboard.table.rank')}
-          </Text>
+          <Text style={styles.headerTitle}>{t('leaderboard.table.rank')}</Text>
         </View>
         <View style={styles.headerCenterCol}>
-          <Text
-            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
-          >
+          <Text style={styles.headerTitle}>
             {t('leaderboard.table.username')}
           </Text>
         </View>
         <View style={styles.headerRightCol}>
-          <Text
-            style={[styles.headerTitle, { color: theme.colors.text.muted }]}
-          >
-            {t('leaderboard.table.score')}
-          </Text>
+          <Text style={styles.headerTitle}>{t('leaderboard.table.score')}</Text>
         </View>
       </View>
 
@@ -223,7 +191,8 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           data={entries}
           keyExtractor={item => item.id}
           renderItem={renderItem}
-          style={styles.list}
+          style={styles.flatList}
+          contentContainerStyle={{ paddingBottom: insets.bottom }}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
@@ -258,6 +227,8 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           showsVerticalScrollIndicator={false}
         />
       </View>
+
+      <View style={styles.tableDivider} />
     </View>
   );
 };
@@ -266,43 +237,37 @@ export default LeaderboardTable;
 
 const styles = StyleSheet.create({
   root: {
-    paddingHorizontal: horizontalScale(16),
+    flex: 1,
+    paddingBottom: verticalScale(16),
   },
   container: {
-    borderRadius: moderateScale(12),
+    flex: 1,
+    borderRadius: moderateScale(16),
+    backgroundColor: COLORS.black20,
+    overflow: 'hidden',
   },
-  list: {
-    maxHeight: verticalScale(498),
-  },
-  // --- ITEM STYLES ---
-  leftCol: {
-    width: '33%', // User requested 33% (3ün1i)
-    alignItems: 'flex-start',
+  tableDivider: {
+    height: verticalScale(1),
+    width: '100%',
+    backgroundColor: COLORS.white10,
+    marginTop: verticalScale(12),
   },
   centerCol: {
     flex: 1, // Fills remaining space
-    paddingHorizontal: horizontalScale(8),
+    paddingLeft: horizontalScale(20),
     alignItems: 'flex-start',
   },
-  rightCol: {
-    // Auto width (no flex, no fixed width)
-    alignItems: 'flex-end',
-    justifyContent: 'flex-end',
-  },
-
-  // --- HEADER STYLES (3 Equal Parts) ---
   headerLeftCol: {
-    flex: 1,
+    paddingLeft: horizontalScale(16),
     alignItems: 'flex-start',
   },
   headerCenterCol: {
     flex: 1,
-    paddingHorizontal: horizontalScale(8),
-    alignItems: 'center',
+    paddingLeft: horizontalScale(44),
   },
   headerRightCol: {
-    flex: 1,
     alignItems: 'flex-end',
+    paddingRight: horizontalScale(16),
   },
 
   headerContainer: {
@@ -311,41 +276,54 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(8),
   },
   headerTitle: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: moderateScale(14),
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(11),
+    color: COLORS.white60,
   },
   rankRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: verticalScale(8),
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: horizontalScale(16),
+  },
+  rankRowBorder: {
+    borderTopWidth: 1,
+    borderTopColor: COLORS.white10,
+  },
+  username: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(14),
+    color: COLORS.white,
+  },
+  score: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(15),
+    color: COLORS.cyan,
   },
   rankText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-  },
-  rankImageContainer: {
-    position: 'relative',
-    justifyContent: 'center',
-    alignItems: 'center',
+    color: COLORS.white,
   },
   rankImage: {
-    zIndex: 0,
+    height: horizontalScale(28),
+    width: horizontalScale(28),
   },
   rankNumber: {
     position: 'absolute',
     zIndex: 1,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
   userInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    columnGap: horizontalScale(4),
+    gap: horizontalScale(12),
   },
   avatar: {
-    width: verticalScale(20),
-    height: verticalScale(20),
+    width: horizontalScale(32),
+    height: horizontalScale(32),
     borderRadius: verticalScale(16),
   },
   emptyState: {
@@ -355,5 +333,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingVertical: verticalScale(12),
+  },
+  flatList: {
+    flex: 1,
   },
 });

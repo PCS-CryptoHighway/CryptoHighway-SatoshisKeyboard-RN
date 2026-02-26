@@ -28,13 +28,13 @@ export type MainStackParamList = {
   LastTransactionScreen: undefined;
   SwapDetailScreen: { trade: IMarketTrade };
   PnlAnalysis: undefined;
+  Leaderboard: undefined;
 };
 
 export type TerminalTabParamList = {
   Activity: undefined;
   ModuleMain: undefined;
   ModulePro: undefined;
-  Leaderboard: undefined;
   OldTerminal: undefined;
   Profile: NavigatorScreenParams<ProfileStackParamList>;
 };

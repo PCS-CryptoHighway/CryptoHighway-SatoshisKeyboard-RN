@@ -11,6 +11,7 @@ import LastTransactionScreen from '../screens/LastTransactionScreen';
 import SwapDetailScreen from '../screens/SwapDetailScreen';
 import { COLORS } from '../theme/colors';
 import PnlAnalysis from '../screens/PnlAnalysis';
+import LeaderboardScreen from '../screens/LeaderboardScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -73,6 +74,11 @@ export default function MainNavigator() {
       <MainStack.Screen
         name="PnlAnalysis"
         component={PnlAnalysis}
+        options={{ animation: 'slide_from_right' }}
+      />
+      <MainStack.Screen
+        name="Leaderboard"
+        component={LeaderboardScreen}
         options={{ animation: 'slide_from_right' }}
       />
     </MainStack.Navigator>

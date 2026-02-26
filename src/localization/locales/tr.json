@@ -428,6 +428,7 @@
     "all": "Tümü"
   },
   "leaderboard": {
+    "title": "Liderlik Tablosu",
     "range": {
       "daily": "Günlük",
       "weekly": "Haftalık",

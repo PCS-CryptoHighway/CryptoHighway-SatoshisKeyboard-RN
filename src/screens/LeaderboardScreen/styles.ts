@@ -4,59 +4,65 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { COLORS } from '../../theme/colors';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: horizontalScale(16),
+    paddingTop: verticalScale(16),
   },
   pickerContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    marginHorizontal: horizontalScale(16),
-    marginTop: verticalScale(16),
+    gap: horizontalScale(12),
   },
   pickerContent: {
-    position: 'relative',
-    width: horizontalScale(155),
+    flex: 1,
   },
   pickerButton: {
+    height: verticalScale(44),
     flexDirection: 'row',
     alignItems: 'center',
-    columnGap: horizontalScale(8),
-    paddingVertical: verticalScale(8),
-    paddingHorizontal: horizontalScale(12),
-    borderRadius: moderateScale(6),
-    width: horizontalScale(155),
+    justifyContent: 'space-between',
+    paddingHorizontal: horizontalScale(16),
+    borderRadius: moderateScale(12),
+    backgroundColor: COLORS.white5,
   },
   pickerText: {
-    flex: 1,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
+    color: COLORS.white,
+  },
+  dropdownOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 10,
   },
   dropdownContainer: {
     position: 'absolute',
     top: '100%',
     left: 0,
     right: 0,
-    marginTop: 0,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
-    borderBottomLeftRadius: moderateScale(6),
-    borderBottomRightRadius: moderateScale(6),
-    overflow: 'hidden',
-    zIndex: 1000,
+    marginTop: verticalScale(4),
+    zIndex: 11,
+    backgroundColor: COLORS.dropdownBg,
+    borderRadius: moderateScale(20),
+    paddingVertical: verticalScale(4),
   },
   optionItem: {
-    paddingVertical: verticalScale(10),
-    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: horizontalScale(16),
+  },
+  optionItemBorder: {
+    borderTopWidth: 1,
+    borderTopColor: COLORS.white10,
   },
   optionText: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: moderateScale(14),
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(15),
+    color: COLORS.white,
   },
-  optionDivider: {
-    height: verticalScale(1),
-    marginHorizontal: horizontalScale(12),
+  optionTextSelected: {
+    color: COLORS.cyan,
   },
   flowIconContainer: {
     justifyContent: 'center',

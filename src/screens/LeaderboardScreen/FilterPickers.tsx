@@ -1,11 +1,7 @@
-import { useMemo, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import CalendarBlank from '../../assets/icons/CalendarBlank.svg';
-import DiamondsFour from '../../assets/icons/DiamondsFour.svg';
 import Down from '../../assets/icons/down.svg';
-import Terminal from '../../assets/icons/terminal.svg';
-import { moderateScale } from '../../utils/metrics';
 import styles from './styles';
 import { useTranslation } from 'react-i18next';
 import {
@@ -68,28 +64,37 @@ const FilterPickers = ({
       : (['DAILY', 'WEEKLY', 'MOUNTHLY'] as LeaderboardPeriod[]);
   }, [rangeOptions, selectedGame]);
 
-  const handleSelectRange = (option: LeaderboardPeriod) => {
-    setIsRangeDropdownOpen(false);
-    onRangeChange(option);
-  };
+  const handleSelectRange = useCallback(
+    (option: LeaderboardPeriod) => {
+      setIsRangeDropdownOpen(false);
+      onRangeChange(option);
+    },
+    [onRangeChange],
+  );
 
-  const handleSelectGame = (option: LeaderboardTitle) => {
+  const handleSelectGame = useCallback(
+    (option: LeaderboardTitle) => {
+      setIsGameDropdownOpen(false);
+      onGameChange(option);
+    },
+    [onGameChange],
+  );
+
+  const closeAllDropdowns = useCallback(() => {
+    setIsRangeDropdownOpen(false);
     setIsGameDropdownOpen(false);
-    onGameChange(option);
-  };
+  }, []);
 
   return (
     <View style={styles.pickerContainer}>
+      {/* Backdrop overlay to close on outside tap */}
+      {(isRangeDropdownOpen || isGameDropdownOpen) && (
+        <Pressable style={styles.dropdownOverlay} onPress={closeAllDropdowns} />
+      )}
+
       <View style={styles.pickerContent}>
         <TouchableOpacity
-          style={[
-            styles.pickerButton,
-            { backgroundColor: theme.colors.surfaceVariant2 },
-            isRangeDropdownOpen && {
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 0,
-            },
-          ]}
+          style={[styles.pickerButton]}
           onPress={() =>
             normalizedRangeOptions.length > 1
               ? setIsRangeDropdownOpen(!isRangeDropdownOpen)
@@ -97,7 +102,6 @@ const FilterPickers = ({
           }
           disabled={normalizedRangeOptions.length <= 1}
         >
-          <CalendarBlank />
           <Text
             style={[styles.pickerText, { color: theme.colors.onBackground }]}
           >
@@ -107,54 +111,38 @@ const FilterPickers = ({
         </TouchableOpacity>
 
         {isRangeDropdownOpen && (
-          <View
-            style={[
-              styles.dropdownContainer,
-              { backgroundColor: theme.colors.surfaceVariant2 },
-            ]}
-          >
-            {normalizedRangeOptions.map((option, index) => (
-              <View key={option}>
-                <TouchableOpacity
-                  style={styles.optionItem}
+          <View style={styles.dropdownContainer}>
+            {normalizedRangeOptions.map((option, index) => {
+              const isSelected = option === selectedRange;
+              return (
+                <Pressable
+                  key={option}
+                  style={[
+                    styles.optionItem,
+                    index > 0 && styles.optionItemBorder,
+                  ]}
                   onPress={() => handleSelectRange(option)}
                 >
                   <Text
                     style={[
                       styles.optionText,
-                      { color: theme.colors.onBackground },
+                      isSelected && styles.optionTextSelected,
                     ]}
                   >
                     {t(periodLabelKey(option))}
                   </Text>
-                </TouchableOpacity>
-                {index < normalizedRangeOptions.length - 1 && (
-                  <View
-                    style={[
-                      styles.optionDivider,
-                      { backgroundColor: theme.colors.text.muted2 },
-                    ]}
-                  />
-                )}
-              </View>
-            ))}
+                </Pressable>
+              );
+            })}
           </View>
         )}
       </View>
 
       <View style={styles.pickerContent}>
         <TouchableOpacity
-          style={[
-            styles.pickerButton,
-            { backgroundColor: theme.colors.surfaceVariant2 },
-            isGameDropdownOpen && {
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 0,
-            },
-          ]}
+          style={[styles.pickerButton]}
           onPress={() => setIsGameDropdownOpen(!isGameDropdownOpen)}
         >
-          <DiamondsFour />
           <Text
             style={[styles.pickerText, { color: theme.colors.onBackground }]}
           >
@@ -164,52 +152,31 @@ const FilterPickers = ({
         </TouchableOpacity>
 
         {isGameDropdownOpen && (
-          <View
-            style={[
-              styles.dropdownContainer,
-              { backgroundColor: theme.colors.surfaceVariant2 },
-            ]}
-          >
-            {GAME_OPTIONS.map((option, index) => (
-              <View key={option}>
-                <TouchableOpacity
-                  style={styles.optionItem}
+          <View style={styles.dropdownContainer}>
+            {GAME_OPTIONS.map((option, index) => {
+              const isSelected = option === selectedGame;
+              return (
+                <Pressable
+                  key={option}
+                  style={[
+                    styles.optionItem,
+                    index > 0 && styles.optionItemBorder,
+                  ]}
                   onPress={() => handleSelectGame(option)}
                 >
                   <Text
                     style={[
                       styles.optionText,
-                      { color: theme.colors.onBackground },
+                      isSelected && styles.optionTextSelected,
                     ]}
                   >
                     {t(gameLabelKey(option))}
                   </Text>
-                </TouchableOpacity>
-                {index < GAME_OPTIONS.length - 1 && (
-                  <View
-                    style={[
-                      styles.optionDivider,
-                      { backgroundColor: theme.colors.text.muted2 },
-                    ]}
-                  />
-                )}
-              </View>
-            ))}
+                </Pressable>
+              );
+            })}
           </View>
         )}
-      </View>
-
-      <View
-        style={[
-          styles.flowIconContainer,
-          { borderBottomColor: theme.colors.primary },
-        ]}
-      >
-        <Terminal
-          fill={theme.colors.text.muted}
-          width={moderateScale(16)}
-          height={moderateScale(16)}
-        />
       </View>
     </View>
   );

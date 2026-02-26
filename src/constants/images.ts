@@ -30,4 +30,10 @@ export const IMAGES = {
   mainBg: require('../assets/images/main-bg.png'),
   forgotPasswordBg: require('../assets/images/forgot-password-bg.png'),
   forgotPasswordBgError: require('../assets/images/forgot-password-bg-error.png'),
+  rank1: require('../assets/images/rank-1.png'),
+  rank2: require('../assets/images/rank-2.png'),
+  rank3: require('../assets/images/rank-3.png'),
+  rank4: require('../assets/images/rank-4.png'),
+  rank5: require('../assets/images/rank-5.png'),
+  rank: require('../assets/images/rank.png'),
 };

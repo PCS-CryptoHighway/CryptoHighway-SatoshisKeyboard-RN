@@ -2,20 +2,25 @@ import { useState, useMemo } from 'react';
 import { View } from 'react-native';
 import styles from './styles';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import SubHeader from '../../components/SubHeader';
 import FilterPickers from './FilterPickers';
 import LeaderboardTable from './LeaderboardTable';
 import {
   LeaderboardPeriod,
   LeaderboardTitle,
 } from '../../services/leaderboard/leaderboard.types';
-import { horizontalScale } from '../../utils/metrics';
+import BackHeader from '../../components/BackHeader';
+import { useTranslation } from 'react-i18next';
+import { useAppNavigation } from '../../hooks/useAppNavigation';
+import Spacer from '../../components/Spacer';
+import { verticalScale } from '../../utils/metrics';
 
 const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
 const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
 
 const LeaderboardScreen = () => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
+  const { goBack } = useAppNavigation();
   const [selectedTitle, setSelectedTitle] =
     useState<LeaderboardTitle>(DEFAULT_TITLE);
   const [selectedPeriod, setSelectedPeriod] =
@@ -45,7 +50,8 @@ const LeaderboardScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <BackHeader title={t('leaderboard.title')} onPress={goBack} />
+      <Spacer height={verticalScale(16)} />
       <FilterPickers
         selectedRange={selectedPeriod}
         selectedGame={selectedTitle}
