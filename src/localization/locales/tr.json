@@ -104,6 +104,54 @@
       "subtitle": "Şifre sıfırlama bağlantısını şu adrese gönderdik:"
     }
   },
+  "forgotPasswordFlow": {
+    "email": {
+      "header": "Şifremi unuttum",
+      "subtitle": "Bu menüden CryptoHighway şifrenizi sıfırlayabilirsiniz. E-Posta adresinize bir doğrulama kodu gidecektir.",
+      "placeholder": "E-posta adresiniz",
+      "button": "Kodu Gönder",
+      "footer": {
+        "prefix": "Şifrenizi hatırladınız mı? ",
+        "link": "Giriş Yap"
+      },
+      "validation": {
+        "invalid": "Lütfen geçerli bir e-posta adresi girin.",
+        "notFound": "Bu e-posta ile kayıtlı bir hesap bulunamadı."
+      }
+    },
+    "otp": {
+      "header": "Doğrulama kodunu giriniz",
+      "subtitle": "{{email}} E-Posta adresinize 4 haneli bir kod gönderdik. Lütfen gelen kutunuzu kontrol edin ve kodu aşağıya girin.",
+      "button": "Kodu Doğrula",
+      "resend": "Tekrar Gönder",
+      "resendText": "Kodu almadınız mı? ",
+      "resendedText": "Kod gönderildi!",
+      "verifying": "Doğrulanıyor..."
+    },
+    "password": {
+      "header": "Yeni şifrenizi belirleyin",
+      "placeholder": "Yeni Şifreniz",
+      "placeHolderAgain": "Yeni Şifreniz (Tekrardan)",
+      "button": "Şifremi Değiştir",
+      "suggestions": {
+        "title": "Öneriler",
+        "validation": "Şifrenizde sayılar, yazılar ve semboller karışık olsun.",
+        "security": "Doğum tarihi, isim-soyisim gibi verileri kullanmamanızı tavsiye ederiz."
+      }
+    },
+    "result": {
+      "success": {
+        "title": "Şifreniz Başarıyla Değiştirildi",
+        "description": "Şifreniz başarıyla güncellendi. Yeni şifrenizi kullanarak giriş yapabilirsiniz.",
+        "button": "Tekrar Giriş Yap"
+      },
+      "error": {
+        "title": "Şifre değiştirilirken hata",
+        "description": "Şifre sıfırlama işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.",
+        "button": "Yeniden Dene"
+      }
+    }
+  },
   "createpassword": {
     "title": "Şifre oluştur",
     "password": "Şifre",
@@ -269,7 +317,7 @@
       "welcome": "Hoşgeldin {{name}}",
       "subtitle": "Şimdi eğlenmeye ve kazanmaya başlama zamanı!",
       "button": "Başla",
-      "footer":"Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."
+      "footer": "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."
     }
   },
   "storyboard": {

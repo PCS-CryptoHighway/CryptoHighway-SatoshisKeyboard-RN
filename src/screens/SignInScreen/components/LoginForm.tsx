@@ -9,9 +9,7 @@ import {
   horizontalScale,
 } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AuthParamList } from '../../../navigations/types';
+import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { LoginFormData } from '../hooks/useLoginForm';
 
 interface LoginFormProps {
@@ -32,13 +30,17 @@ const LoginForm: React.FC<LoginFormProps> = ({
   clearFormError,
 }) => {
   const { t } = useTranslation();
-  const navigation =
-    useNavigation<NativeStackNavigationProp<AuthParamList>>();
+  const { navigateTo } = useAppNavigation();
 
-  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(
+    null,
+  );
 
   const handleEmailFocus = useCallback(() => setFocusedField('email'), []);
-  const handlePasswordFocus = useCallback(() => setFocusedField('password'), []);
+  const handlePasswordFocus = useCallback(
+    () => setFocusedField('password'),
+    [],
+  );
   const handleBlur = useCallback(() => setFocusedField(null), []);
 
   const errorMessage = useMemo(() => {
@@ -60,8 +62,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
         control={control}
         name="email"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={[styles.inputContainer, focusedField === 'email' && styles.inputFocused, error && styles.inputError]}>
-            <Icon name="email" size={20} color='none'/>
+          <View
+            style={[
+              styles.inputContainer,
+              focusedField === 'email' && styles.inputFocused,
+              error && styles.inputError,
+            ]}
+          >
+            <Icon name="email" size={20} color="none" />
             <TextInput
               style={styles.textInput}
               placeholder={t('signin.emailPlaceholder')}
@@ -86,8 +94,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
         control={control}
         name="password"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={[styles.inputContainer, focusedField === 'password' && styles.inputFocused, error && styles.inputError]}>
-            <Icon name="password" size={20} color='none'/>
+          <View
+            style={[
+              styles.inputContainer,
+              focusedField === 'password' && styles.inputFocused,
+              error && styles.inputError,
+            ]}
+          >
+            <Icon name="password" size={20} color="none" />
             <TextInput
               style={styles.textInput}
               placeholder={t('signin.passwordPlaceholder')}
@@ -105,7 +119,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
               <Icon
                 name={secureText ? 'password-eye-close' : 'password-eye-open'}
                 size={20}
-                color='none'
+                color="none"
               />
             </Pressable>
           </View>
@@ -114,20 +128,17 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       {errorMessage && (
         <View style={styles.errorContainer}>
-          <Icon name="danger" size={16}/>
+          <Icon name="danger" size={16} />
           <Text style={styles.errorText}>{errorMessage}</Text>
         </View>
       )}
 
       <View style={styles.forgotRow}>
         <Pressable
-        style={styles.forgotRowButton}
-          onPress={() =>
-            navigation.navigate('ForgotPassword', {
-              transition: 'slide_from_right',
-            })
-          }>
-            <Icon name="fish" size={16} color='none'/>
+          style={styles.forgotRowButton}
+          onPress={() => navigateTo('ForgotPasswordFlow')}
+        >
+          <Icon name="fish" size={16} color="none" />
           <Text style={styles.forgotText}>{t('signin.forgotPassword')}</Text>
         </Pressable>
       </View>
@@ -178,7 +189,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(8),
   },
   forgotRowButton: {
-    flexDirection: "row",
+    flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(8),
   },
@@ -193,4 +204,3 @@ const styles = StyleSheet.create({
     color: COLORS.error,
   },
 });
-

@@ -3,7 +3,7 @@ import OnboardingScreen from '../screens/OnboardingScreen';
 import { AuthParamList } from './types';
 import WelcomeScreen from '../screens/WelcomeScreen';
 import SignInScreen from '../screens/SignInScreen';
-import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
+import ForgotPasswordNavigator from './ForgotPasswordNavigator';
 import VerifyOtpScreen from '../screens/VerifyOtpScreen';
 import ResetPasswordScreen from '../screens/ResetPasswordScreen';
 import CreatePasswordScreen from '../screens/CreatePasswordScreen';
@@ -15,7 +15,10 @@ const AuthStack = createNativeStackNavigator<AuthParamList>();
 export default function AuthNavigator() {
   return (
     <AuthStack.Navigator
-      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.black2 } }}
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: COLORS.black2 },
+      }}
       initialRouteName="Onboarding"
     >
       <AuthStack.Screen name="Onboarding" component={OnboardingScreen} />
@@ -34,11 +37,9 @@ export default function AuthNavigator() {
         })}
       />
       <AuthStack.Screen
-        name="ForgotPassword"
-        component={ForgotPasswordScreen}
-        options={({ route }) => ({
-          animation: route.params?.transition ?? 'default',
-        })}
+        name="ForgotPasswordFlow"
+        component={ForgotPasswordNavigator}
+        options={{ animation: 'slide_from_right' }}
       />
       <AuthStack.Screen
         name="VerifyOtp"

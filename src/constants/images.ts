@@ -28,4 +28,6 @@ export const IMAGES = {
   cryptoMarketBg: require('../assets/images/crypto-market-bg.png'),
   signalBg: require('../assets/images/signal-bg.png'),
   mainBg: require('../assets/images/main-bg.png'),
+  forgotPasswordBg: require('../assets/images/forgot-password-bg.png'),
+  forgotPasswordBgError: require('../assets/images/forgot-password-bg-error.png'),
 };
