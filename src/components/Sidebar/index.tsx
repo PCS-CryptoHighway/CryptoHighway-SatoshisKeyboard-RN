@@ -125,6 +125,16 @@ const Sidebar = () => {
     navigation.navigate('Activity');
   }, [close, navigation]);
 
+  const handleNavigateToMergeFall = useCallback(() => {
+    close();
+    navigation.navigate('MergeFall');
+  }, [close, navigation]);
+
+  const handleNavigateToMineRift = useCallback(() => {
+    close();
+    navigation.navigate('MineRift');
+  }, [close, navigation]);
+
   const handleSelectModule = useCallback(
     (moduleId: ModuleId) => {
       const config = MODULE_REGISTRY[moduleId];
@@ -267,14 +277,13 @@ const Sidebar = () => {
                 iconName="flash"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.rift')}
-                onPress={() => handleSelectModule('MineRift')}
-                locked
+                onPress={handleNavigateToMineRift}
               />
               <SectionItem
                 iconName="chart-tree-line"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.fall')}
-                onPress={() => handleSelectModule('MergeFall')}
+                onPress={handleNavigateToMergeFall}
               />
             </View>
 

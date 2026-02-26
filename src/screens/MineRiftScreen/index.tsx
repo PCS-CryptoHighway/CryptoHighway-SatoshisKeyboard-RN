@@ -1,56 +1,29 @@
-import { View } from 'react-native';
+import { useCallback } from 'react';
+import { View, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useUnityScene } from '../../hooks/useUnityScene';
 
 const MineRiftScreen = () => {
-  // const unityRef = useRef<UnityView>(null);
-  // const user = useAuthStore(s => s.user);
-  // const queryClient = useQueryClient();
-  // const sendTokenToUnity = useCallback(async () => {
-  //   if (!unityRef.current || !user) return;
-  //   try {
-  //     const idToken = await user.getIdToken();
+  const navigation = useNavigation();
 
-  //     console.log('[UnityBridge] Sending fresh token to Unity...');
+  const handleGameUnload = useCallback(() => {
+    navigation.goBack();
+  }, [navigation]);
 
-  //     unityRef.current.postMessage(
-  //       'Rift',
-  //       'RiftLoadData',
-  //       JSON.stringify({ idToken, userId: user.uid }),
-  //     );
-  //   } catch (e) {
-  //     console.warn('[UnityBridge] token/post error', e);
-  //   }
-  // }, [user]);
+  useUnityScene({
+    sceneName: 'MineRift',
+    onGameUnload: handleGameUnload,
+  });
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     console.log('Unity Screen Focused');
-  //     sendTokenToUnity();
-  //     const intervalId = setInterval(() => {
-  //       sendTokenToUnity();
-  //     }, REFRESH_INTERVAL);
-  //     return () => {
-  //       console.log('Unity Screen Unfocused - Clearing Interval');
-  //       clearInterval(intervalId);
-  //       unityRef.current?.unloadUnity?.();
-  //       // Wallet'ı güncel tutmak için sayfadan çıkınca invalidate et
-  //       if (user?.uid) {
-  //         queryClient.invalidateQueries({ queryKey: ['wallet', user.uid] });
-  //       }
-  //     };
-  //   }, [sendTokenToUnity, queryClient, user?.uid]),
-  // );
-
-  return (
-    <View style={{ flex: 1 }}>
-      {/* <UnityView
-        ref={unityRef}
-        style={{ flex: 1 }}
-        onUnityMessage={result => {
-          console.log('onUnityMessage', result.nativeEvent.message);
-        }}
-      /> */}
-    </View>
-  );
+  // No visual content — UnityGameLayer (rendered in MainNavigator) handles rendering.
+  return <View style={styles.container} />;
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+});
 
 export default MineRiftScreen;

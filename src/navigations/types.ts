@@ -29,6 +29,7 @@ export type MainStackParamList = {
   SwapDetailScreen: { trade: IMarketTrade };
   PnlAnalysis: undefined;
   Leaderboard: undefined;
+  MergeFall: undefined;
 };
 
 export type TerminalTabParamList = {

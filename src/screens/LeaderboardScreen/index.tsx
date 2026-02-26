@@ -37,8 +37,6 @@ const LeaderboardScreen = () => {
     setSelectedTitle(nextTitle);
     if (nextTitle === 'wallet') {
       setSelectedPeriod('ALL_TIME');
-    } else if (selectedPeriod === 'ALL_TIME') {
-      setSelectedPeriod('DAILY');
     }
   };
 

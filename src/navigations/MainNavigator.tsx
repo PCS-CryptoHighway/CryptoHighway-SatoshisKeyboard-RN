@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { View, StyleSheet } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { MainStackParamList } from './types';
 
@@ -12,6 +13,8 @@ import SwapDetailScreen from '../screens/SwapDetailScreen';
 import { COLORS } from '../theme/colors';
 import PnlAnalysis from '../screens/PnlAnalysis';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
+import MergeFallScreen from '../screens/MergeFallScreen';
+import UnityGameLayer from '../components/UnityGameLayer';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -23,64 +26,80 @@ export default function MainNavigator() {
   }, [logger]);
 
   return (
-    <MainStack.Navigator
-      initialRouteName="TerminalTab"
-      screenOptions={{
-        headerShown: false,
-        animationTypeForReplace: 'push',
-        contentStyle: { backgroundColor: COLORS.black2 },
-      }}
-      screenListeners={({ route }) => ({
-        focus: () =>
-          logger.debug('Main stack screen focused', { screen: route.name }),
-      })}
-    >
-      <MainStack.Screen
-        name="TerminalTab"
-        component={TerminalNavigator}
-        options={{ animation: 'ios_from_left' }}
-      />
-      <MainStack.Screen
-        name="LockScreen"
-        component={LockScreen}
-        options={{ animation: 'ios_from_right' }}
-      />
-      {/* TODO: LinkSolanaWalletScreen İleriki update'de kullanılacak */}
-      {/* <MainStack.Screen
-        name="LinkSolanaWallet"
-        component={LinkSolanaWalletScreen}
-        options={{ presentation: 'modal', headerShown: false }} // isteğe bağlı
-      /> */}
-      <MainStack.Screen
-        name="MineRift"
-        component={MineRift}
-        options={{ gestureEnabled: false }}
-      />
-      <MainStack.Screen
-        name="LimitOrderScreen"
-        component={LimitOrderScreen}
-        options={{ animation: 'slide_from_right' }} // Using slide_from_right as standard equivalent
-      />
-      <MainStack.Screen
-        name="LastTransactionScreen"
-        component={LastTransactionScreen}
-        options={{ animation: 'slide_from_right' }}
-      />
-      <MainStack.Screen
-        name="SwapDetailScreen"
-        component={SwapDetailScreen}
-        options={{ animation: 'slide_from_right' }}
-      />
-      <MainStack.Screen
-        name="PnlAnalysis"
-        component={PnlAnalysis}
-        options={{ animation: 'slide_from_right' }}
-      />
-      <MainStack.Screen
-        name="Leaderboard"
-        component={LeaderboardScreen}
-        options={{ animation: 'slide_from_right' }}
-      />
-    </MainStack.Navigator>
+    <View style={styles.root}>
+      <MainStack.Navigator
+        initialRouteName="TerminalTab"
+        screenOptions={{
+          headerShown: false,
+          animationTypeForReplace: 'push',
+          contentStyle: { backgroundColor: COLORS.black2 },
+        }}
+        screenListeners={({ route }) => ({
+          focus: () =>
+            logger.debug('Main stack screen focused', { screen: route.name }),
+        })}
+      >
+        <MainStack.Screen
+          name="TerminalTab"
+          component={TerminalNavigator}
+          options={{ animation: 'ios_from_left' }}
+        />
+        <MainStack.Screen
+          name="LockScreen"
+          component={LockScreen}
+          options={{ animation: 'ios_from_right' }}
+        />
+        {/* TODO: LinkSolanaWalletScreen İleriki update'de kullanılacak */}
+        {/* <MainStack.Screen
+          name="LinkSolanaWallet"
+          component={LinkSolanaWalletScreen}
+          options={{ presentation: 'modal', headerShown: false }}
+        /> */}
+        <MainStack.Screen
+          name="MineRift"
+          component={MineRift}
+          options={{ gestureEnabled: false }}
+        />
+        <MainStack.Screen
+          name="LimitOrderScreen"
+          component={LimitOrderScreen}
+          options={{ animation: 'slide_from_right' }} // Using slide_from_right as standard equivalent
+        />
+        <MainStack.Screen
+          name="LastTransactionScreen"
+          component={LastTransactionScreen}
+          options={{ animation: 'slide_from_right' }}
+        />
+        <MainStack.Screen
+          name="SwapDetailScreen"
+          component={SwapDetailScreen}
+          options={{ animation: 'slide_from_right' }}
+        />
+        <MainStack.Screen
+          name="PnlAnalysis"
+          component={PnlAnalysis}
+          options={{ animation: 'slide_from_right' }}
+        />
+        <MainStack.Screen
+          name="Leaderboard"
+          component={LeaderboardScreen}
+          options={{ animation: 'slide_from_right' }}
+        />
+        <MainStack.Screen
+          name="MergeFall"
+          component={MergeFallScreen}
+          options={{ gestureEnabled: false }}
+        />
+      </MainStack.Navigator>
+      {/* Unity overlay — renders above all stack screens so MergeFall
+          (and future Unity games) can display their native view correctly. */}
+      <UnityGameLayer />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});

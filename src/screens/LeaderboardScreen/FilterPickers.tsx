@@ -107,7 +107,9 @@ const FilterPickers = ({
           >
             {t(periodLabelKey(selectedRange))}
           </Text>
-          <Down color={theme.colors.text.muted2} />
+          {normalizedRangeOptions.length > 1 && (
+            <Down color={theme.colors.text.muted2} />
+          )}
         </TouchableOpacity>
 
         {isRangeDropdownOpen && (

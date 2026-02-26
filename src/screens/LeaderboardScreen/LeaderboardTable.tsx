@@ -25,7 +25,6 @@ import { useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumberShort } from '../../utils/price';
 import { IMAGES } from '../../constants/images';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type LeaderboardTableProps = {
   title: LeaderboardTitle;
@@ -83,7 +82,6 @@ const formatScore = (
 const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const {
     data,
     isLoading,
@@ -151,7 +149,14 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
       item: LeaderboardEntry | LFALeaderboardEntry;
       index: number;
     }) => (
-      <View style={[styles.rankRow, index > 0 && styles.rankRowBorder]}>
+      <View
+        style={[
+          styles.rankRow,
+          index > 0 && styles.rankRowBorder,
+          index === 0 && styles.rankRowFirst,
+          index === entries.length - 1 && styles.rankRowLast,
+        ]}
+      >
         <FastImage source={getRankImage(index + 1)} style={styles.rankImage} />
         <View style={styles.centerCol}>
           <View style={styles.userInfoContainer}>
@@ -159,15 +164,20 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
               source={{ uri: item.avatarUrl! }}
               style={styles.avatar}
             />
-            <Text style={styles.username} numberOfLines={1}>
-              {item.username}
-            </Text>
+            <View style={styles.userTextContainer}>
+              <Text style={styles.name} numberOfLines={1}>
+                {item.name ?? item.username}
+              </Text>
+              <Text style={styles.usernameText} numberOfLines={1}>
+                @{item.username}
+              </Text>
+            </View>
           </View>
         </View>
         <Text style={styles.score}>{formatScore(item, title)}</Text>
       </View>
     ),
-    [title],
+    [title, entries.length],
   );
 
   return (
@@ -192,7 +202,6 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           keyExtractor={item => item.id}
           renderItem={renderItem}
           style={styles.flatList}
-          contentContainerStyle={{ paddingBottom: insets.bottom }}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
@@ -222,13 +231,13 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
               <View style={styles.footer}>
                 <ActivityIndicator color={theme.colors.primary} />
               </View>
-            ) : null
+            ) : (
+              <View style={styles.tableDivider} />
+            )
           }
           showsVerticalScrollIndicator={false}
         />
       </View>
-
-      <View style={styles.tableDivider} />
     </View>
   );
 };
@@ -242,9 +251,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    borderRadius: moderateScale(16),
-    backgroundColor: COLORS.black20,
-    overflow: 'hidden',
   },
   tableDivider: {
     height: verticalScale(1),
@@ -286,15 +292,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(12),
     paddingHorizontal: horizontalScale(16),
+    backgroundColor: COLORS.black20,
   },
   rankRowBorder: {
     borderTopWidth: 1,
     borderTopColor: COLORS.white10,
   },
-  username: {
+  rankRowFirst: {
+    borderTopLeftRadius: moderateScale(16),
+    borderTopRightRadius: moderateScale(16),
+  },
+  rankRowLast: {
+    borderBottomLeftRadius: moderateScale(16),
+    borderBottomRightRadius: moderateScale(16),
+  },
+  userTextContainer: {
+    flex: 1,
+  },
+  name: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
     color: COLORS.white,
+  },
+  usernameText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(12),
+    color: COLORS.white40,
   },
   score: {
     fontFamily: 'Inter-SemiBold',

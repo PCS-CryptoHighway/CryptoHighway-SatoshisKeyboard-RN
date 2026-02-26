@@ -20,7 +20,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import UnityView, { UnityViewRef } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
-import { useModuleStore } from '../store/moduleStore';
 import { useAppStore } from '../store/appStore';
 import {
   registerUnityRef,
@@ -40,7 +39,6 @@ const UnityGameLayer: React.FC = () => {
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
   const sceneReady = useUnityStore(s => s.sceneReady);
-  const selectedModule = useModuleStore(s => s.selectedModule);
   const splashFinished = useAppStore(s => s.splashFinished);
   const setRouterAvailable = useUnityStore(s => s.setRouterAvailable);
 
@@ -54,19 +52,12 @@ const UnityGameLayer: React.FC = () => {
   const overlayOpacity = useSharedValue(0);
 
   useEffect(() => {
-    // Mount the native Unity view as soon as:
-    // 1) splash is finished AND
-    // 2) either a Unity scene is active OR selected module is a Unity module.
-    const unityModuleSelected =
-      selectedModule === 'MergeFall' || selectedModule === 'MineRift';
-    if (splashFinished && (activeScene !== null || unityModuleSelected) && !nativeViewMounted) {
-      console.log('[UnityGameLayer] Mounting native UnityView', {
-        activeScene,
-        selectedModule,
-      });
+    // Mount the native Unity view as soon as splash is finished and a scene is requested.
+    if (splashFinished && activeScene !== null && !nativeViewMounted) {
+      console.log('[UnityGameLayer] Mounting native UnityView', { activeScene });
       setNativeViewMounted(true);
     }
-  }, [activeScene, splashFinished, nativeViewMounted, selectedModule]);
+  }, [activeScene, splashFinished, nativeViewMounted]);
 
   // Register the ref with the bridge singleton
   useEffect(() => {

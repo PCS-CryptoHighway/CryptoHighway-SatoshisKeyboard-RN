@@ -9,8 +9,6 @@ export type ModuleId =
   | 'LFA'
   | 'Signal'
   | 'CryptoHighway'
-  | 'MineRift'
-  | 'MergeFall'
   | 'FightArena'
   | 'NFTs';
 
@@ -52,20 +50,6 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
     state: 'locked',
     lockMessage:
       "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future.",
-  },
-  MineRift: {
-    id: 'MineRift',
-    label: 'MineRift',
-    state: 'locked',
-    lockMessage:
-      'Digging deep into the rift! Our miners are hard at work uncovering gems and resources. A deep mining adventure awaits you soon.',
-  },
-  MergeFall: {
-    id: 'MergeFall',
-    label: 'MergeFall',
-    state: 'active',
-    lockMessage:
-      "The merge is coming! Prepare for a strategic falling puzzle game that will test your reflexes and planning. We're polishing the blocks for the ultimate drop!",
   },
   FightArena: {
     id: 'FightArena',
@@ -119,5 +103,6 @@ export const useSelectedModule = () =>
 
 export const useSelectedModuleConfig = () => {
   const selectedModule = useModuleStore(state => state.selectedModule);
-  return MODULE_REGISTRY[selectedModule];
+  // Fallback to Terminal if persisted value is no longer a valid ModuleId
+  return MODULE_REGISTRY[selectedModule] ?? MODULE_REGISTRY['Terminal'];
 };

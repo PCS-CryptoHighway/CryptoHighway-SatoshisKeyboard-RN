@@ -10,6 +10,7 @@ export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
 
 export interface LeaderboardEntry {
   id: string;
+  name: string | null;
   username: string;
   avatarUrl: string | null;
   score: string; // LFA için bu combo değeri

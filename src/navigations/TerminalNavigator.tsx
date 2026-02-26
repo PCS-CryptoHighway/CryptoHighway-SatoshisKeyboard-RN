@@ -13,16 +13,13 @@ import {
   useSelectedModuleConfig,
   ModuleId,
 } from '../store/moduleStore';
-import { isUnityModule } from '../store/unityStore';
 import { Icon } from '../components/Icon';
-import UnityGameLayer from '../components/UnityGameLayer';
 
 // Screens
 import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
-import MergeFallScreen from '../screens/MergeFallScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
@@ -48,11 +45,6 @@ const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
         return <MarketScreen />;
       case 'Signal':
         return <SignalScreen />;
-      // Unity modules render nothing here — UnityGameLayer handles the view.
-      // The game screen components (MergeFallScreen) only run hooks for
-      // lifecycle management (token refresh, pause/resume, messages).
-      case 'MergeFall':
-        return <MergeFallScreen />;
       default:
         return <TerminalScreenV2 />;
     }
@@ -61,19 +53,10 @@ const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
 
 const ModuleMainScreen: React.FC = () => {
   const selectedModule = useModuleStore(s => s.selectedModule);
-  const isUnity = isUnityModule(selectedModule);
 
   return (
     <View style={styles.moduleMainContainer}>
-      {/* Regular screen content — hidden when a Unity scene is active */}
-      {!isUnity && <ModuleContent moduleId={selectedModule} />}
-
-      {/* Unity game lifecycle hooks (render no visual content) */}
-      {isUnity && <ModuleContent moduleId={selectedModule} />}
-
-      {/* Persistent Unity layer — mounts once, never unmounts.
-          Becomes visible (opacity 1) when activeScene !== null. */}
-      <UnityGameLayer />
+      <ModuleContent moduleId={selectedModule} />
     </View>
   );
 };
@@ -233,9 +216,7 @@ const TerminalNavigator = () => {
           options={{
             headerTitle: moduleConfig.label,
             headerShown:
-              selectedModule &&
-              moduleConfig.label !== 'Terminal' &&
-              moduleConfig.label !== 'MergeFall',
+              selectedModule && moduleConfig.label !== 'Terminal',
             tabBarLabel: ModuleMainLabel,
             tabBarIcon: ModuleMainIcon,
           }}

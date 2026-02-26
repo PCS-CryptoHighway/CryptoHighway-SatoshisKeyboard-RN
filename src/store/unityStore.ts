@@ -1,15 +1,5 @@
 // src/store/unityStore.ts
 import { create } from 'zustand';
-import { ModuleId } from './moduleStore';
-
-/** Unity module IDs that require the Unity player */
-export const UNITY_MODULES: ReadonlySet<ModuleId> = new Set([
-  'MergeFall',
-  'MineRift',
-]);
-
-export const isUnityModule = (moduleId: ModuleId): boolean =>
-  UNITY_MODULES.has(moduleId);
 
 interface UnityStoreState {
   /** Currently active Unity scene name (null = no scene active) */
