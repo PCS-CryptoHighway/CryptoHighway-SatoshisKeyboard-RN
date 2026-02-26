@@ -156,7 +156,6 @@ const Sidebar = () => {
     navigation.navigate('Profile', { screen: 'Settings' });
   }, [close, navigation]);
 
-
   // Pan gesture for swipe to close - runs on JS thread
   const panGesture = Gesture.Pan()
     .onStart(() => handleGestureStart())
@@ -218,20 +217,20 @@ const Sidebar = () => {
             <View style={styles.section}>
               <SectionTitle title={t('sidebar.sections.account.title')} />
               <SectionItem
-                iconName="wallet"
-                iconColor={COLORS.sidebarIcon}
+                iconName="wallet-bold"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.account.wallet')}
                 onPress={handleNavigateToWallet}
               />
               <SectionItem
-                iconName="signal"
-                iconColor={COLORS.sidebarIcon}
+                iconName="flash"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.account.signals')}
                 onPress={() => handleSelectModule('Signal')}
               />
               <SectionItem
-                iconName="activity"
-                iconColor={COLORS.sidebarIcon}
+                iconName="chart-tree-line"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.account.activity')}
                 onPress={handleNavigateToActivity}
               />
@@ -244,16 +243,15 @@ const Sidebar = () => {
               <SectionTitle title={t('sidebar.sections.train.title')} />
               <SectionItem
                 iconName="swap"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.train.crypto')}
                 onPress={() => handleSelectModule('Market')}
               />
               <SectionItem
-                iconName="circle"
-                iconColor={COLORS.sidebarIcon}
+                iconName="chart-circle"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.train.lfa')}
                 onPress={() => handleSelectModule('LFA')}
-                rightIcon="lock"
-                rightIconColor={COLORS.sidebarIcon}
               />
             </View>
 
@@ -263,7 +261,8 @@ const Sidebar = () => {
             <View style={styles.section}>
               <SectionTitle title={t('sidebar.sections.games.title')} />
               <SectionItem
-                iconName="swap"
+                iconName="wallet-bold"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.terminal')}
                 onPress={() => handleSelectModule('Terminal')}
               />
@@ -271,16 +270,13 @@ const Sidebar = () => {
                 iconName="store"
                 label={t('sidebar.sections.games.rift')}
                 onPress={() => handleSelectModule('MineRift')}
+                locked
               />
               <SectionItem
-                iconName="store"
+                iconName="flash"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.fall')}
                 onPress={() => handleSelectModule('MergeFall')}
-              />
-              <SectionItem
-                iconName="store"
-                label="FallRN"
-                onPress={() => handleSelectModule('MergeFallRN')}
               />
             </View>
 
@@ -290,14 +286,17 @@ const Sidebar = () => {
             <View style={styles.section}>
               <SectionTitle title={t('sidebar.sections.inventory.title')} />
               <SectionItem
-                iconName="box"
+                iconName="wallet-bold"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.inventory.items')}
                 onPress={handleNavigateToItems}
               />
               <SectionItem
-                iconName="robot"
+                iconName="flash"
+                iconColor={COLORS.white60}
                 label={t('sidebar.sections.inventory.nfts')}
                 onPress={() => handleSelectModule('NFTs')}
+                locked
               />
             </View>
           </ScrollView>

@@ -1,9 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, Pressable, Image } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../../theme/colors';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
   moderateScale,
@@ -14,8 +12,6 @@ import { useProfile } from '../../hook/profile/profile.hook';
 import { useSidebarStore } from '../../store/sidebarStore';
 
 const ProfileContainer = () => {
-  const { t } = useTranslation();
-  const { theme } = useTheme();
   const navigation = useNavigation<any>();
   const closeSidebar = useSidebarStore(s => s.close);
 

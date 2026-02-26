@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import {
   horizontalScale,
@@ -9,6 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../../theme/colors';
 import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
 import { Icon } from '../../../components/Icon';
+import ExpiryDropdown, { getExpiryLabel } from '../components/ExpiryDropdown';
+import { LimitExpiryPreset } from '../../TerminalScreenV2/store/terminalStore';
+import CustomExpiryPicker from '../components/CustomExpiryPicker';
 
 interface LimitFormProps {
   limitPrice?: number;
@@ -23,22 +26,42 @@ const LimitForm = ({
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
   const storeLimitPrice = useTerminalStore(s => s.limitPrice);
+  const limitExpiryPreset = useTerminalStore(s => s.limitExpiryPreset);
+  const setLimitExpiryPreset = useTerminalStore(s => s.setLimitExpiryPreset);
+
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const triggerPrice =
     propLimitPrice !== undefined ? propLimitPrice : storeLimitPrice;
+
+  const handleToggleDropdown = useCallback(() => {
+    setIsDropdownOpen(prev => !prev);
+  }, []);
+
+  const handleCloseDropdown = useCallback(() => {
+    setIsDropdownOpen(false);
+  }, []);
+
+  const handleSelectPreset = useCallback(
+    (preset: LimitExpiryPreset) => {
+      setLimitExpiryPreset(preset);
+      setIsDropdownOpen(false);
+    },
+    [setLimitExpiryPreset],
+  );
+
   if (!selectedPair) return null;
+
   const assetName =
     tradeMode === 'BUY'
       ? selectedPair.quoteItemName
       : selectedPair.baseItemName;
+
+  const isCustom = limitExpiryPreset === 'custom';
+
   return (
     <View style={styles.container}>
-      <View
-        style={[
-          styles.inputContainer,
-          { borderColor: COLORS.cyan, borderWidth: 1 },
-        ]}
-      >
+      <View style={[styles.inputContainer, styles.limitInputContainer]}>
         <View style={styles.inputLabelContainer}>
           <Text style={styles.label}>{t('limitOrder.triggerPrice')}</Text>
           <Pressable onPress={onUseMarket}>
@@ -49,20 +72,37 @@ const LimitForm = ({
           {triggerPrice} {assetName}
         </Text>
       </View>
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>{t('limitOrder.expiry')}</Text>
-        <View style={styles.inputValueContainer}>
-          <Text style={styles.inputValue}>{t('limitOrder.never')}</Text>
-          <Icon
-            name="caret-down"
-            color={COLORS.white}
-            size={16}
-            style={{
-              transform: [{ rotate: '180deg' }],
-              marginTop: verticalScale(3),
-            }}
-          />
+
+      {/* Expiry section */}
+      <View style={styles.expiryWrapper}>
+        <View style={styles.expiryContainer}>
+          {/* Top row: label + value — Pressable */}
+          <Pressable style={styles.expiryTopRow} onPress={handleToggleDropdown}>
+            <Text style={styles.label}>{t('limitOrder.expiry')}</Text>
+            <View style={styles.inputValueContainer}>
+              <Text style={styles.inputValue}>
+                {getExpiryLabel(limitExpiryPreset)}
+              </Text>
+              <Icon
+                name="caret-down"
+                color={COLORS.white}
+                size={16}
+                style={styles.caretIcon}
+              />
+            </View>
+          </Pressable>
+
+          {/* Custom picker — inline below the top row */}
+          {isCustom && <CustomExpiryPicker />}
         </View>
+
+        {/* Dropdown menu — positioned absolutely below the expiry container */}
+        <ExpiryDropdown
+          visible={isDropdownOpen}
+          selected={limitExpiryPreset}
+          onSelect={handleSelectPreset}
+          onClose={handleCloseDropdown}
+        />
       </View>
     </View>
   );
@@ -75,6 +115,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(16),
     gap: verticalScale(8),
   },
+  expiryWrapper: {
+    position: 'relative',
+    zIndex: 10,
+  },
+  expiryContainer: {
+    paddingHorizontal: verticalScale(16),
+    paddingVertical: verticalScale(12),
+    borderRadius: moderateScale(16),
+    backgroundColor: COLORS.black20,
+  },
+  expiryTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -84,6 +139,10 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(16),
     backgroundColor: COLORS.black20,
   },
+  limitInputContainer: {
+    borderColor: COLORS.cyan,
+    borderWidth: 1,
+  },
   inputLabelContainer: {
     gap: verticalScale(4),
   },
@@ -91,6 +150,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: verticalScale(4),
+  },
+  caretIcon: {
+    transform: [{ rotate: '180deg' }],
+    marginTop: verticalScale(3),
   },
   label: {
     fontSize: moderateScale(13),

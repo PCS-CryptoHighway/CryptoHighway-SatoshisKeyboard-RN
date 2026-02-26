@@ -1,5 +1,4 @@
 // Icon Registry - SVG ve PNG iconları buradan yönetiyoruz
-import { ImageSourcePropType } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import { FC } from 'react';
 
@@ -94,6 +93,9 @@ import Fish from '../../assets/icons/fish.svg';
 import Danger from '../../assets/icons/danger.svg';
 import Tick from '../../assets/icons/tick.svg';
 import Logo from '../../assets/icons/logo.svg';
+import Comet from '../../assets/icons/comet.svg';
+import ChartCircle from '../../assets/icons/chart-circle.svg';
+import ChartTreeLine from '../../assets/icons/chart-tree-line.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -187,6 +189,9 @@ export const SvgIconMap = {
   fish: Fish,
   danger: Danger,
   tick: Tick,
+  comet: Comet,
+  'chart-circle': ChartCircle,
+  'chart-tree-line': ChartTreeLine,
 } as const;
 
 // ===== PNG ICON MAP =====
