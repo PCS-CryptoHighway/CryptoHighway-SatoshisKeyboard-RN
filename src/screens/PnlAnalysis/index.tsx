@@ -9,6 +9,9 @@ import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTranslation } from 'react-i18next';
 import Filter from './components/Filter';
 import { useState } from 'react';
+import { useUnifiedPnl } from './hooks/useUnifiedPnl';
+import { Text, ActivityIndicator } from 'react-native';
+import { COLORS } from '../../theme/colors';
 import {
   PnlFilterList,
   PnlFilterType,
@@ -24,6 +27,30 @@ const PnlAnalysis = () => {
   const [activePnlFilter, setActivePnlFilter] = useState<PnlFilterType>('all');
   const [activePositionFilter, setActivePositionFilter] =
     useState<PositionFilterType>('all');
+
+  const {
+    data: unifiedData,
+    isLoading,
+    isError,
+  } = useUnifiedPnl(activePnlFilter);
+
+  // Formatting helpers
+  const formatCurrency = (val: number | undefined) => {
+    if (val === undefined) return '$0.00';
+    return `$${val.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+  };
+
+  const formatPercentage = (
+    val: number | undefined,
+    trend: string | undefined,
+  ) => {
+    if (!val) return '0.00%';
+    const sign = trend === 'negative' ? '-' : trend === 'positive' ? '+' : '';
+    return `${sign}${Math.abs(val).toFixed(2)}%`;
+  };
   return (
     <View style={styles.container}>
       <BackHeader title={t('pnlAnalysis.title')} onPress={goBack} />
@@ -34,31 +61,54 @@ const PnlAnalysis = () => {
           filters={PnlFilterList}
         />
         <Spacer height={verticalScale(16)} />
-        <View style={styles.row}>
-          <PnlCard
-            title={t('pnlAnalysis.pnl.balance')}
-            value="$0,00"
-            percentage="0"
+        {isLoading ? (
+          <ActivityIndicator
+            size="large"
+            color="#fff"
+            style={styles.centerLoading}
           />
-          <PnlCard
-            title={t('pnlAnalysis.pnl.totalPnl')}
-            value="$0,00"
-            percentage="0%"
-          />
-        </View>
-        <Spacer height={verticalScale(12)} />
-        <View style={styles.row}>
-          <PnlCard
-            title={t('pnlAnalysis.pnl.unRealizedPnl')}
-            value="$0,00"
-            percentage="0%"
-          />
-          <PnlCard
-            title={t('pnlAnalysis.pnl.realizedPnl')}
-            value="$0,00"
-            percentage="0%"
-          />
-        </View>
+        ) : isError ? (
+          <Text style={styles.errorText}>{t('common.error')}</Text>
+        ) : (
+          <View>
+            <View style={styles.row}>
+              <PnlCard
+                title={t('pnlAnalysis.pnl.balance')}
+                value={formatCurrency(unifiedData?.balance.value)}
+                percentage={`Gold: ${
+                  unifiedData?.balance.goldValue?.toFixed(2) ?? '0.00'
+                }`}
+              />
+              <PnlCard
+                title={t('pnlAnalysis.pnl.totalPnl')}
+                value={formatCurrency(unifiedData?.totalPnl.value)}
+                percentage={formatPercentage(
+                  unifiedData?.totalPnl.percentage,
+                  unifiedData?.totalPnl.trend,
+                )}
+              />
+            </View>
+            <Spacer height={verticalScale(12)} />
+            <View style={styles.row}>
+              <PnlCard
+                title={t('pnlAnalysis.pnl.unrealizedPnl')}
+                value={formatCurrency(unifiedData?.unrealizedPnl.value)}
+                percentage={formatPercentage(
+                  unifiedData?.unrealizedPnl.percentage,
+                  unifiedData?.unrealizedPnl.trend,
+                )}
+              />
+              <PnlCard
+                title={t('pnlAnalysis.pnl.realizedPnl')}
+                value={formatCurrency(unifiedData?.realizedPnl.value)}
+                percentage={formatPercentage(
+                  unifiedData?.realizedPnl.percentage,
+                  unifiedData?.realizedPnl.trend,
+                )}
+              />
+            </View>
+          </View>
+        )}
         <Spacer height={verticalScale(34)} />
         <Filter
           activeFilter={activePositionFilter}
@@ -85,5 +135,14 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: moderateScale(12),
+  },
+  centerLoading: {
+    marginTop: verticalScale(50),
+  },
+  errorText: {
+    color: COLORS.error || 'red',
+    textAlign: 'center',
+    marginTop: verticalScale(50),
+    fontFamily: 'Inter-Medium',
   },
 });

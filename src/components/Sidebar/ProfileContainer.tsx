@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, Pressable, Image } from 'react-native';
+import { StyleSheet, Text, View, Pressable } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../../theme/colors';
 import {
@@ -10,6 +10,7 @@ import {
 import { useAuthStore } from '../../store/authStore';
 import { useProfile } from '../../hook/profile/profile.hook';
 import { useSidebarStore } from '../../store/sidebarStore';
+import Avatar from '../Avatar';
 
 const ProfileContainer = () => {
   const navigation = useNavigation<any>();
@@ -25,7 +26,7 @@ const ProfileContainer = () => {
 
   return (
     <Pressable style={styles.container} onPress={handleProfilePress}>
-      <Image style={styles.profileImage} source={{ uri: profile?.avatarUrl }} />
+      <Avatar />
       <View style={styles.nameContainer}>
         <Text style={[styles.username, { color: COLORS.sectionTitle }]}>
           {profile?.username || 'User'}

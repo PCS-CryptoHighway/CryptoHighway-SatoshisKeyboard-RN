@@ -84,6 +84,6 @@ const styles = StyleSheet.create({
   filterItem: {
     paddingVertical: verticalScale(7.5),
     paddingHorizontal: horizontalScale(12),
-    borderRadius: moderateScale(8),
+    borderRadius: moderateScale(38),
   },
 });

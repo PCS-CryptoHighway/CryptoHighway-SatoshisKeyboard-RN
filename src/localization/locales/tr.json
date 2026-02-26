@@ -865,7 +865,15 @@
       "all": "Tümü",
       "24h": "24s",
       "7d": "7g",
-      "1m": "1a"
+      "1m": "1a",
+      "open": "Açık",
+      "closed": "Kapanmış"
+    },
+    "pnl": {
+      "balance": "Bakiye",
+      "totalPnl": "Toplam PNL",
+      "unrealizedPnl": "Unrealized PNL",
+      "realizedPnl": "Realized PNL"
     }
   }
 }
