@@ -4,16 +4,20 @@ import { IMAGES } from '../../constants/images';
 import React from 'react';
 import { horizontalScale } from '../../utils/metrics';
 
+import { useSocialAuth } from '../../hooks/useSocialAuth';
+
 type SocialSectionProps = {
   style?: StyleProp<ViewStyle>;
 };
 const SocialSection: React.FC<SocialSectionProps> = ({ style }) => {
+  const { handleGoogleSignIn, loading } = useSocialAuth();
+
   return (
     <View style={[styles.container, style]}>
       {Platform.OS === 'ios' && (
         <SocialButtonV2 icon="apple" onPress={() => {}} />
       )}
-      <SocialButtonV2 icon="google" onPress={() => {}} />
+      <SocialButtonV2 icon="google" onPress={handleGoogleSignIn} />
     </View>
   );
 };

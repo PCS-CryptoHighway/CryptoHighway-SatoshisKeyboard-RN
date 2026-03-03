@@ -4,6 +4,7 @@ import {
   Text,
   TextInput,
   ScrollView,
+  Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -62,7 +63,7 @@ const RegNameScreen: React.FC<Props> = () => {
         )}
       </ScrollView>
 
-      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: keyboardHeight || Math.max(insets.bottom, verticalScale(16)) }]}>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
         <Button
           label={t('registration.name.button')}
           onPress={onSubmit}

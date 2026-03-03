@@ -1,0 +1,65 @@
+﻿Applications Memory Usage (in Kilobytes):
+Uptime: 153087081 Realtime: 539552945
+
+** MEMINFO in pid 4095 [com.pcs.cryptohighway] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   305623   305588        0        0   309468   323772   289072    28172
+  Dalvik Heap    22563    22472        0        0    29980    32144    16072    16072
+ Dalvik Other    21966     7516        0        0    36816                           
+        Stack     6740     6740        0        0     6752                           
+       Ashmem      229      176        0        0     1052                           
+      Gfx dev    11616    11616        0        0    11620                           
+    Other dev      113        0       56        0      884                           
+     .so mmap     5923      428      948        0    63796                           
+    .jar mmap     1805        0        0        0    44132                           
+    .apk mmap   117411     5128    92388        0   150004                           
+    .ttf mmap      358        0       28        0    11972                           
+    .dex mmap    44641    44596        0        0    45360                           
+    .oat mmap       24        0        0        0     1968                           
+    .art mmap     8433     8208        0        0    26696                           
+   Other mmap     8734      224     7872        0    16820                           
+   EGL mtrack    70712    70712        0        0    70712                           
+    GL mtrack    84252    84252        0        0    84252                           
+      Unknown   198817   198268      544        0   199760                           
+        TOTAL   909960   765924   101836        0  1112044   355916   305144    44244
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    30680                          56676
+         Native Heap:   305588                         309468
+                Code:   143516                         346148
+               Stack:     6740                           6752
+            Graphics:   166580                         166584
+       Private Other:   214656
+              System:    42200
+             Unknown:                                  226416
+ 
+           TOTAL PSS:   909960            TOTAL RSS:  1112044      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:      414         ViewRootImpl:        1
+         AppContexts:        9           Activities:        1
+              Assets:       37        AssetManagers:        0
+       Local Binders:       98        Proxy Binders:       65
+       Parcel memory:       29         Parcel count:       99
+    Death Recipients:        9      OpenSSL Sockets:       16
+            WebViews:        0              Bitmaps:       75
+             Threads:      110
+ 
+ SQL
+         MEMORY_USED:      451
+  PAGECACHE_OVERFLOW:      133          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b)          cache  Dbname
+         4       96            123         7/36/9  /data/user/0/com.pcs.cryptohighway/no_backup/androidx.work.workdb
+         4        8                         0/0/0    (attached) temp
+         4       96             32         2/14/3  /data/user/0/com.pcs.cryptohighway/no_backup/androidx.work.workdb (2)
+         4       20             34        26/41/3  /data/user/0/com.pcs.cryptohighway/databases/RKStorage
+         4       56             60        32/30/5  /data/user/0/com.pcs.cryptohighway/databases/com.google.android.datatransport.events
+ 
+ EXTRA INFO
+           Total VSS: 56086364

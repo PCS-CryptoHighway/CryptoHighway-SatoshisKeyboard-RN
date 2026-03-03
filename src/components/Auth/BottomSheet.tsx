@@ -38,7 +38,7 @@ const ForgotPasswordBottomSheet = forwardRef<
       backgroundStyle={{
         borderTopLeftRadius: moderateScale(36),
         borderTopRightRadius: moderateScale(36),
-        backgroundColor: theme.colors.surface,
+        backgroundColor: COLORS.surface2Active,
       }}
     >
       <BottomSheetView style={[styles.container]}>

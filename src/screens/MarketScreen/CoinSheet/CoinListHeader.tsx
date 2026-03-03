@@ -16,6 +16,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
 
 type FilterType = 'favorites' | 'all';
 
@@ -39,7 +40,7 @@ export const CoinListHeader: React.FC<{
     <View
       style={[
         styles.headerContainer,
-        { backgroundColor: theme.colors.surface },
+        { backgroundColor: COLORS.surface2Active },
       ]}
     >
       <View

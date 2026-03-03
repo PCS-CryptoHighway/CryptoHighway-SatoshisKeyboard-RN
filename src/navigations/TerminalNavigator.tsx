@@ -13,13 +13,17 @@ import {
   useSelectedModuleConfig,
   ModuleId,
 } from '../store/moduleStore';
+import { isUnityModule } from '../store/unityStore';
 import { Icon } from '../components/Icon';
+import UnityGameLayer from '../components/UnityGameLayer';
 
 // Screens
 import TerminalScreenV2 from '../screens/TerminalScreenV2';
 import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
+import MergeFallScreen from '../screens/MergeFallScreen';
+import MergeFallRNScreen from '../screens/MergeFallRNScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
 import ProScreen from '../screens/ProScreen';
 import { useNavigation } from '@react-navigation/native';
@@ -30,19 +34,55 @@ import LeaderboardScreen from '../screens/LeaderboardScreen';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
-// Helper to get main screen component based on module
-const getMainScreenComponent = (moduleId: ModuleId) => {
-  switch (moduleId) {
-    case 'Terminal':
-      return TerminalScreenV2;
-    case 'Market':
-      return MarketScreen;
-    case 'Signal':
-      return SignalScreen;
-    default:
-      return TerminalScreenV2;
-  }
+// ---------------------------------------------------------------------------
+// ModuleMainScreen — single component for the center tab.
+// By always using the same component reference, React Navigation never
+// unmounts/remounts the tab content when the selected module changes.
+// This is critical for Unity: the UnityGameLayer inside stays alive.
+// ---------------------------------------------------------------------------
+
+const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
+  ({ moduleId }) => {
+    switch (moduleId) {
+      case 'Terminal':
+        return <TerminalScreenV2 />;
+      case 'Market':
+        return <MarketScreen />;
+      case 'Signal':
+        return <SignalScreen />;
+      // Unity modules render nothing here — UnityGameLayer handles the view.
+      // The game screen components (MergeFallScreen) only run hooks for
+      // lifecycle management (token refresh, pause/resume, messages).
+      case 'MergeFall':
+        return <MergeFallScreen />;
+      case 'MergeFallRN':
+        return <MergeFallRNScreen />;
+      default:
+        return <TerminalScreenV2 />;
+    }
+  },
+);
+
+const ModuleMainScreen: React.FC = () => {
+  const selectedModule = useModuleStore(s => s.selectedModule);
+  const isUnity = isUnityModule(selectedModule);
+
+  return (
+    <View style={styles.moduleMainContainer}>
+      {/* Regular screen content — hidden when a Unity scene is active */}
+      {!isUnity && <ModuleContent moduleId={selectedModule} />}
+
+      {/* Unity game lifecycle hooks (render no visual content) */}
+      {isUnity && <ModuleContent moduleId={selectedModule} />}
+
+      {/* Persistent Unity layer — mounts once, never unmounts.
+          Becomes visible (opacity 1) when activeScene !== null. */}
+      <UnityGameLayer />
+    </View>
+  );
 };
+
+// ---------------------------------------------------------------------------
 
 const getProScreenComponent = (moduleId: ModuleId) => {
   switch (moduleId) {
@@ -95,12 +135,7 @@ const TerminalNavigator = () => {
     }
   }, [moduleConfig, navigation]);
 
-  // Memoize screen components to prevent re-renders
-  const MainScreen = useMemo(
-    () => getMainScreenComponent(selectedModule),
-    [selectedModule],
-  );
-  const ProScreen = useMemo(
+  const ProScreenComponent = useMemo(
     () => getProScreenComponent(selectedModule),
     [selectedModule],
   );
@@ -111,6 +146,8 @@ const TerminalNavigator = () => {
         initialRouteName="ModuleMain"
         backBehavior="initialRoute"
         screenOptions={{
+          lazy: true,
+          freezeOnBlur: true,
           tabBarStyle: {
             backgroundColor: theme.colors.background2,
             height: tabBarHeight,
@@ -152,13 +189,19 @@ const TerminalNavigator = () => {
           })}
         />
 
-        {/* Center Tab - Module Main */}
+        {/* Center Tab - Module Main
+            IMPORTANT: Always the same component (ModuleMainScreen).
+            No unmountOnBlur — keeps the UnityGameLayer alive across tab switches. */}
         <Tab.Screen
           name="ModuleMain"
-          component={MainScreen}
+          component={ModuleMainScreen}
           options={{
             headerTitle: moduleConfig.label,
-            headerShown: selectedModule && moduleConfig.label !== 'Terminal',
+            headerShown:
+              selectedModule &&
+              moduleConfig.label !== 'Terminal' &&
+              moduleConfig.label !== 'MergeFall' &&
+              moduleConfig.label !== 'MergeFallRN',
             tabBarLabel: ({ focused }) => (
               <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
             ),
@@ -182,7 +225,7 @@ const TerminalNavigator = () => {
         {/* Right Tab - Pro Mode */}
         <Tab.Screen
           name="ModulePro"
-          component={ProScreen}
+          component={ProScreenComponent}
           options={{
             headerTitle: 'Pro',
             tabBarLabel: ({ focused }) => (
@@ -225,9 +268,6 @@ const TerminalNavigator = () => {
           }}
         />
       </Tab.Navigator>
-
-      {/* Global LFA Overlay - Temporarily disabled */}
-      {/* {shouldShowLFA && <LFA />} */}
     </View>
   );
 };
@@ -237,6 +277,10 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(10),
     fontFamily: 'DMSans-SemiBold',
     marginTop: verticalScale(4),
+  },
+  moduleMainContainer: {
+    flex: 1,
+    backgroundColor: '#000',
   },
 });
 

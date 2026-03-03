@@ -72,11 +72,17 @@ export const useRegUsername = () => {
     };
   }, [username]);
 
+  const isSocial = useRegistrationStore(state => state.isSocial);
+
   const onSubmit = useCallback(() => {
     if (!isAvailable) return;
     setUsername(username);
-    navigateTo('RegPassword');
-  }, [username, isAvailable, navigateTo, setUsername]);
+    if (isSocial) {
+        navigateTo('RegAvatar');
+    } else {
+        navigateTo('RegPassword');
+    }
+  }, [username, isAvailable, navigateTo, setUsername, isSocial]);
 
   return { username, setLocalUsername, loading, error, isFilled, isAvailable, checking, clearError, onSubmit };
 };
