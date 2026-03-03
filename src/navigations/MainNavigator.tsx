@@ -15,6 +15,7 @@ import PnlAnalysis from '../screens/PnlAnalysis';
 import LeaderboardScreen from '../screens/LeaderboardScreen';
 import MergeFallScreen from '../screens/MergeFallScreen';
 import UnityGameLayer from '../components/UnityGameLayer';
+import TradePairDetailScreen from '../screens/TerminalProScreen/TradePairDetailScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -89,6 +90,11 @@ export default function MainNavigator() {
           name="MergeFall"
           component={MergeFallScreen}
           options={{ gestureEnabled: false }}
+        />
+        <MainStack.Screen
+          name="TradePairDetailScreen"
+          component={TradePairDetailScreen}
+          options={{ animation: 'slide_from_right' }}
         />
       </MainStack.Navigator>
       {/* Unity overlay — renders above all stack screens so MergeFall

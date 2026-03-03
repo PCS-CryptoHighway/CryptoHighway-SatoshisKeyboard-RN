@@ -1,5 +1,8 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
-import { IMarketTrade } from '../services/marketplace/marketplace.types';
+import {
+  IMarketTrade,
+  ITradePair,
+} from '../services/marketplace/marketplace.types';
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthParamList> | undefined;
   Main: NavigatorScreenParams<MainStackParamList>;
@@ -30,6 +33,7 @@ export type MainStackParamList = {
   PnlAnalysis: undefined;
   Leaderboard: undefined;
   MergeFall: undefined;
+  TradePairDetailScreen: { pair: ITradePair };
 };
 
 export type TerminalTabParamList = {

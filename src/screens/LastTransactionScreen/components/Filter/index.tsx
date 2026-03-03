@@ -22,9 +22,9 @@ const Filter = ({ filter, setFilter }: FilterProps) => {
       />
       <FilterItem
         icon="notification"
-        title={t('lastTransaction.filter.limit')}
-        focused={filter === 'limit'}
-        onPress={() => setFilter('limit')}
+        title={t('lastTransaction.filter.time', 'Time')}
+        focused={filter === 'time'}
+        onPress={() => setFilter('time')}
       />
       <FilterItem
         icon="update"

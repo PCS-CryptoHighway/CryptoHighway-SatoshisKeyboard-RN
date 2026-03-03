@@ -209,8 +209,10 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
     let filtered = pairs;
 
     // Filter by quote asset
-    if (activeQuoteFilter !== 'All') {
-      filtered = filtered.filter(p => p.quoteAsset === activeQuoteFilter);
+    if (activeQuoteFilter === 'USD') {
+      filtered = filtered.filter(p => p.quoteAsset === 'USD');
+    } else if (activeQuoteFilter === 'Gold') {
+      filtered = filtered.filter(p => p.quoteAsset !== 'USD');
     }
 
     // Filter by search query

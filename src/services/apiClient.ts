@@ -44,6 +44,7 @@ type Ok<T> = {
   data: T;
   limit?: number;
   cursor?: string;
+  meta?: unknown;
   count?: number; // <-- New field
   error: undefined;
 };
@@ -191,6 +192,7 @@ export class ApiClient {
           data: obj.data as T,
           ...(limitVal !== undefined ? { limit: limitVal } : {}),
           ...(cursorVal !== undefined ? { cursor: cursorVal } : {}),
+          ...('meta' in obj ? { meta: obj.meta } : {}),
           ...(countVal !== undefined ? { count: countVal } : {}),
           error: undefined,
         };

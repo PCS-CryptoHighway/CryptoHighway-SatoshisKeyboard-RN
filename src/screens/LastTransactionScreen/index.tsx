@@ -5,6 +5,7 @@ import {
   StyleSheet,
   FlatList,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import {
   horizontalScale,
@@ -16,36 +17,108 @@ import BackHeader from '../../components/BackHeader';
 import { useTranslation } from 'react-i18next';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import Filter from './components/Filter';
-import { LastTransactionFilterType } from './types';
+import { LastTransactionFilterType, TimeOrderFilterType } from './types';
 import { COLORS } from '../../theme/colors';
 import Swap from './components/Swap';
-import { useUserTrades } from '../../hook/marketplace/marketplace.hook';
-import { IMarketTrade } from '../../services/marketplace/marketplace.types';
+import TimeCard from './components/TimeCard';
+import {
+  useUserOrdersHistory,
+  useTradePairs,
+  useUserTrades,
+} from '../../hook/marketplace/marketplace.hook';
+import {
+  IMarketOrder,
+  IMarketTrade,
+  MarketOrderStatus,
+} from '../../services/marketplace/marketplace.types';
 import dayjs from 'dayjs';
 import 'dayjs/locale/tr';
-import 'dayjs/locale/en'; // Ensure English locale is available
+import 'dayjs/locale/en';
 
 const LastTransactionScreen = () => {
   const { top } = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
   const { goBack, navigateTo } = useAppNavigation();
   const [filter, setFilter] = React.useState<LastTransactionFilterType>('swap');
+  const [timeFilter, setTimeFilter] = React.useState<TimeOrderFilterType>('open');
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useUserTrades();
+  const {
+    data: tradesData,
+    fetchNextPage: fetchNextTrades,
+    hasNextPage: hasNextTrades,
+    isFetchingNextPage: isFetchingNextTrades,
+    isLoading: isTradesLoading,
+  } = useUserTrades();
 
-  const allTrades = data?.pages.flatMap(page => page.data) || [];
+  const {
+    data: ordersData,
+    fetchNextPage: fetchNextOrders,
+    hasNextPage: hasNextOrders,
+    isFetchingNextPage: isFetchingNextOrders,
+    isLoading: isOrdersLoading,
+  } = useUserOrdersHistory(filter === 'time');
+  const { data: tradePairs } = useTradePairs();
 
-  const renderItem = ({
+  const allTrades = tradesData?.pages.flatMap(page => page.data) || [];
+  const allOrders = ordersData?.pages.flatMap(page => page.data) || [];
+  const pairMap = React.useMemo(
+    () => new Map((tradePairs ?? []).map(pair => [pair.id, pair])),
+    [tradePairs],
+  );
+
+  const isTurkish = i18n.language?.toLowerCase().startsWith('tr');
+  const timeFilterLabels = React.useMemo(
+    () =>
+      isTurkish
+        ? {
+            open: 'Acik Olan',
+            filled: 'Dolmus Olan',
+            closedExpired: 'Kapanmis / Suresi Gecmis',
+          }
+        : {
+            open: 'Open',
+            filled: 'Filled',
+            closedExpired: 'Closed / Expired',
+          },
+    [isTurkish],
+  );
+
+  const filteredOrders = React.useMemo(() => {
+    const now = dayjs();
+
+    return allOrders.filter(order => {
+      const status = order.status as MarketOrderStatus;
+      const isExpiredByTime =
+        !!order.expiresAt &&
+        dayjs(order.expiresAt).isValid() &&
+        dayjs(order.expiresAt).isBefore(now) &&
+        (status === 'OPEN' ||
+          status === 'PARTIAL' ||
+          status === 'PARTIALLY_FILLED');
+
+      if (timeFilter === 'open') {
+        return (
+          status === 'OPEN' ||
+          status === 'PARTIAL' ||
+          status === 'PARTIALLY_FILLED'
+        );
+      }
+
+      if (timeFilter === 'filled') {
+        return status === 'FILLED';
+      }
+
+      return status === 'CANCELLED' || status === 'EXPIRED' || isExpiredByTime;
+    });
+  }, [allOrders, timeFilter]);
+
+  const renderSwapItem = ({
     item,
     index,
   }: {
     item: IMarketTrade;
     index: number;
   }) => {
-    if (filter !== 'swap') return null;
-
-    // Date Header Logic
     const currentDate = dayjs(item.executedAt)
       .locale(i18n.language)
       .format('D MMMM YYYY');
@@ -58,49 +131,33 @@ const LastTransactionScreen = () => {
 
     const showDateHeader = index === 0 || currentDate !== prevDate;
 
-    // Swap Logic
     const isBuyer = item.role === 'buyer';
 
-    // Data from backend is now fully populated
     const quoteName = item.quoteItemName ?? '';
     const quoteImage = item.quoteItemImageUrl ?? '';
     const baseName = item.baseItemName;
     const baseImage = item.baseItemImageUrl ?? '';
 
-    // If Buyer: Spent Quote (From) -> Received Base (To)
-    // If Seller: Spent Base (From) -> Received Quote (To)
     const fromName = isBuyer ? quoteName : baseName;
     const toName = isBuyer ? baseName : quoteName;
 
     const fromImage = isBuyer ? quoteImage : baseImage;
     const toImage = isBuyer ? baseImage : quoteImage;
 
-    // Logic: Top (amountText) is always RECEIVED (+), Bottom (valueText) is always SPENT (-)
-
     let receivedText = '';
     let spentText = '';
 
     if (isBuyer) {
-      // Buyer buys Base with Quote
-      // Received: +Quantity Base
-      // Spent: -TotalAmount Quote
       receivedText = `+${item.quantity} ${baseName}`;
       spentText = `-${Number(item.totalAmount).toLocaleString()} ${quoteName}`;
     } else {
-      // Seller sells Base for Quote
-      // Received: +TotalAmount Quote
-      // Spent: -Quantity Base
-      receivedText = `+${Number(
-        item.totalAmount,
-      ).toLocaleString()} ${quoteName}`;
+      receivedText = `+${Number(item.totalAmount).toLocaleString()} ${quoteName}`;
       spentText = `-${item.quantity} ${baseName}`;
     }
 
     return (
       <View>
-        {showDateHeader && (
-          <Text style={styles.sectionHeader}>{currentDate}</Text>
-        )}
+        {showDateHeader && <Text style={styles.sectionHeader}>{currentDate}</Text>}
         <View style={styles.itemContainer}>
           <Swap
             from={fromName}
@@ -121,33 +178,162 @@ const LastTransactionScreen = () => {
     );
   };
 
+  const renderTimeItem = ({
+    item,
+    index,
+  }: {
+    item: IMarketOrder;
+    index: number;
+  }) => {
+    const currentDate = dayjs(item.createdAt)
+      .locale(i18n.language)
+      .format('D MMMM YYYY');
+    const prevDate =
+      index > 0
+        ? dayjs(filteredOrders[index - 1].createdAt)
+            .locale(i18n.language)
+            .format('D MMMM YYYY')
+        : null;
+
+    const showDateHeader = index === 0 || currentDate !== prevDate;
+    const pair = pairMap.get(item.tradePairId);
+
+    const quoteName =
+      pair?.quoteAsset === 'USD' ? 'USD' : (pair?.quoteItemName ?? 'ITEM');
+    const baseName = pair?.baseItemName ?? item.tradePairId;
+    const baseImage = pair?.baseItemImageUrl ?? null;
+    const quoteImage = pair?.quoteItemImageUrl ?? null;
+
+    const isBuy = item.side === 'BUY';
+    const fromName = isBuy ? quoteName : baseName;
+    const toName = isBuy ? baseName : quoteName;
+    const fromImage = isBuy ? quoteImage : baseImage;
+    const toImage = isBuy ? baseImage : quoteImage;
+    const pairLabel = `${baseName}/${quoteName}`;
+
+    return (
+      <View>
+        {showDateHeader && <Text style={styles.sectionHeader}>{currentDate}</Text>}
+        <View style={styles.itemContainer}>
+          <TimeCard
+            order={item}
+            pairLabel={pairLabel}
+            from={fromName}
+            to={toName}
+            fromImage={fromImage}
+            toImage={toImage}
+            quoteLabel={quoteName}
+            time={dayjs(item.createdAt)
+              .locale(i18n.language)
+              .format('D MMMM YYYY, HH:mm:ss')}
+          />
+        </View>
+      </View>
+    );
+  };
+
+  const isLoading = filter === 'time' ? isOrdersLoading : isTradesLoading;
+
   return (
     <View style={[styles.container, { paddingTop: top }]}>
       <BackHeader title={t('lastTransaction.title')} onPress={goBack} />
       <Filter filter={filter} setFilter={setFilter} />
+
+      {filter === 'time' && (
+        <View style={styles.secondaryFilterContainer}>
+          <Pressable
+            style={[
+              styles.secondaryFilterItem,
+              timeFilter === 'open' && styles.secondaryFilterItemFocused,
+            ]}
+            onPress={() => setTimeFilter('open')}
+          >
+            <Text
+              style={[
+                styles.secondaryFilterText,
+                timeFilter === 'open' && styles.secondaryFilterTextFocused,
+              ]}
+            >
+              {timeFilterLabels.open}
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[
+              styles.secondaryFilterItem,
+              timeFilter === 'filled' && styles.secondaryFilterItemFocused,
+            ]}
+            onPress={() => setTimeFilter('filled')}
+          >
+            <Text
+              style={[
+                styles.secondaryFilterText,
+                timeFilter === 'filled' && styles.secondaryFilterTextFocused,
+              ]}
+            >
+              {timeFilterLabels.filled}
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[
+              styles.secondaryFilterItem,
+              timeFilter === 'closedExpired' && styles.secondaryFilterItemFocused,
+            ]}
+            onPress={() => setTimeFilter('closedExpired')}
+          >
+            <Text
+              style={[
+                styles.secondaryFilterText,
+                timeFilter === 'closedExpired' &&
+                  styles.secondaryFilterTextFocused,
+              ]}
+            >
+              {timeFilterLabels.closedExpired}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+
       <View style={styles.divider} />
 
-      {isLoading && !data ? (
+      {isLoading && !(filter === 'time' ? filteredOrders.length : allTrades.length) ? (
         <View style={styles.center}>
           <ActivityIndicator color={COLORS.cyan} />
         </View>
-      ) : (
+      ) : filter === 'time' ? (
         <FlatList
-          data={allTrades}
-          keyExtractor={item => item.id}
-          renderItem={renderItem}
+          data={filteredOrders}
+          keyExtractor={(item: IMarketOrder) => item.id}
+          renderItem={renderTimeItem}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.listContent}
           onEndReached={() => {
-            if (hasNextPage) fetchNextPage();
+            if (hasNextOrders) {
+              fetchNextOrders();
+            }
           }}
           onEndReachedThreshold={0.5}
           ListFooterComponent={
-            isFetchingNextPage ? (
-              <ActivityIndicator
-                color={COLORS.cyan}
-                style={styles.footerLoader}
-              />
+            isFetchingNextOrders ? (
+              <ActivityIndicator color={COLORS.cyan} style={styles.footerLoader} />
+            ) : null
+          }
+        />
+      ) : (
+        <FlatList
+          data={allTrades}
+          keyExtractor={(item: IMarketTrade) => item.id}
+          renderItem={renderSwapItem}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.listContent}
+          onEndReached={() => {
+            if (hasNextTrades) {
+              fetchNextTrades();
+            }
+          }}
+          onEndReachedThreshold={0.5}
+          ListFooterComponent={
+            isFetchingNextTrades ? (
+              <ActivityIndicator color={COLORS.cyan} style={styles.footerLoader} />
             ) : null
           }
         />
@@ -155,6 +341,7 @@ const LastTransactionScreen = () => {
     </View>
   );
 };
+
 export default LastTransactionScreen;
 
 const styles = StyleSheet.create({
@@ -190,5 +377,30 @@ const styles = StyleSheet.create({
   },
   footerLoader: {
     marginVertical: verticalScale(16),
+  },
+  secondaryFilterContainer: {
+    flexDirection: 'row',
+    gap: horizontalScale(8),
+    paddingBottom: verticalScale(12),
+    flexWrap: 'wrap',
+  },
+  secondaryFilterItem: {
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(9),
+    borderRadius: moderateScale(24),
+    backgroundColor: COLORS.white5,
+  },
+  secondaryFilterItemFocused: {
+    borderWidth: 1,
+    borderColor: COLORS.cyan20,
+    backgroundColor: COLORS.cyan5,
+  },
+  secondaryFilterText: {
+    color: COLORS.white60,
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-SemiBold',
+  },
+  secondaryFilterTextFocused: {
+    color: COLORS.cyan,
   },
 });

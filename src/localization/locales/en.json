@@ -368,6 +368,9 @@
     "minimumReceived": "Minimum Received",
     "limitTrigger": "Trigger when"
   },
+  "terminalPro": {
+    "detailTitle": "Trade Pair Detail"
+  },
   "linkSolanaWallet": {
     "title": "Connect your Solana wallet",
     "subtitle": "Securely link a wallet to trade and manage your assets.",
@@ -889,9 +892,36 @@
     "title": "History",
     "filter": {
       "swap": "Swap",
+      "time": "Time",
       "limit": "Limit",
       "recurring": "Recurring",
       "transfers": "Transfers"
+    },
+    "timeFilters": {
+      "open": "Open",
+      "filled": "Filled",
+      "closedExpired": "Closed / Expired"
+    },
+    "meaning": {
+      "buy": "Buy",
+      "sell": "Sell"
+    },
+    "timeCard": {
+      "type": "Type",
+      "status": "Status",
+      "price": "Price",
+      "progress": "Fill Progress",
+      "remaining": "Remaining Qty"
+    },
+    "timeTypeDesc": {
+      "limit": "LIMIT: Executes at target price",
+      "market": "MARKET: Executes at best available price"
+    },
+    "timeStatusDesc": {
+      "open": "Order is waiting in book",
+      "partial": "Partially filled, remaining is still open",
+      "filled": "Order is fully completed",
+      "closedExpired": "Order was cancelled or expired"
     }
   },
   "swapDetail": {

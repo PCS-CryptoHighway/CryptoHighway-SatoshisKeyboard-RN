@@ -10,6 +10,7 @@ import {
   getMarketSnapshot,
   createLimitOrder,
   getUserOrders,
+  getUserOrdersHistory,
   cancelOrder,
   marketBuy,
   marketSell,
@@ -22,6 +23,7 @@ import {
   MarketSellPayload,
   GetMarketQuoteParams,
   IMarketTrade,
+  IMarketOrder,
 } from '../../services/marketplace/marketplace.types';
 
 // ===================== Query Keys =====================
@@ -123,6 +125,27 @@ export const useUserTrades = () => {
       data: IMarketTrade[];
       cursor: string | null;
     }) => (lastPage.data?.length ? lastPage.cursor : undefined),
+  });
+};
+
+/**
+ * Kullanıcının emir geçmişini listeler (Cursor Pagination)
+ */
+export const useUserOrdersHistory = (enabled = true) => {
+  return useInfiniteQuery({
+    queryKey: ['user-orders-history'],
+    initialPageParam: null as string | null,
+    enabled,
+    queryFn: ({ pageParam }) =>
+      getUserOrdersHistory({
+        cursor: pageParam ?? undefined,
+        limit: 10,
+        sort: 'createdAt:desc',
+      }),
+    getNextPageParam: (lastPage: {
+      data: IMarketOrder[];
+      meta: { nextCursor: string | null; hasNextPage: boolean };
+    }) => (lastPage.meta?.hasNextPage ? lastPage.meta.nextCursor : undefined),
   });
 };
 

@@ -8,9 +8,11 @@ export type MarketOrderSide = 'BUY' | 'SELL';
 export type MarketOrderType = 'LIMIT' | 'MARKET';
 export type MarketOrderStatus =
   | 'OPEN'
+  | 'PARTIAL'
   | 'PARTIALLY_FILLED'
   | 'FILLED'
-  | 'CANCELLED';
+  | 'CANCELLED'
+  | 'EXPIRED';
 
 export interface IMarketTrade {
   id: string;

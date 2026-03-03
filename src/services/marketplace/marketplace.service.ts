@@ -150,6 +150,57 @@ export const getUserOrders = async (params?: ListParams) => {
 };
 
 /**
+ * Kullanıcının emir geçmişini cursor pagination ile listeler
+ * Backend response: { data: IMarketOrder[], meta: { nextCursor, hasNextPage } }
+ */
+export const getUserOrdersHistory = async ({
+  cursor,
+  limit = 10,
+  sort = 'createdAt:desc',
+  query = 'type==LIMIT',
+}: {
+  cursor?: string | null;
+  limit?: number;
+  sort?: string;
+  query?: string;
+}) => {
+  try {
+    const response = await apiClient.get<IMarketOrder[]>(
+      '/marketplace/orders',
+      {
+        params: {
+          cursor: cursor ?? undefined,
+          limit,
+          sort,
+          query,
+        },
+      },
+    );
+
+    if (response.error) {
+      logger.error('getUserOrdersHistory error', response.error);
+      throw toAppError(response.error);
+    }
+
+    const typedMeta = ((response as { meta?: unknown }).meta ?? {}) as {
+      nextCursor?: string | null;
+      hasNextPage?: boolean;
+    };
+
+    return {
+      data: response.data ?? [],
+      meta: {
+        nextCursor: typedMeta.nextCursor ?? null,
+        hasNextPage: typedMeta.hasNextPage ?? false,
+      },
+    };
+  } catch (error) {
+    logger.error('getUserOrdersHistory error', error);
+    throw toAppError(error);
+  }
+};
+
+/**
  * Bir emri iptal eder
  */
 export const cancelOrder = async (orderId: string) => {

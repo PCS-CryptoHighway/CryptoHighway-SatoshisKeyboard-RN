@@ -9,6 +9,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { COLORS } from '../../theme/colors';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // COLOR PALETTE - Jupiter-inspired dark theme
@@ -180,7 +181,7 @@ export const styles = StyleSheet.create({
   tickerContainer: {
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(16),
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: COLORS.white5,
   },
   tickerRow: {
     flexDirection: 'row',
@@ -237,10 +238,10 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(12),
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: COLORS.white5,
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: PRO_COLORS.border,
+    borderColor: COLORS.white10,
     overflow: 'hidden',
   },
   statItem: {
@@ -248,9 +249,9 @@ export const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     paddingHorizontal: horizontalScale(12),
     borderRightWidth: 1,
-    borderRightColor: PRO_COLORS.border,
+    borderRightColor: COLORS.white10,
     borderBottomWidth: 1,
-    borderBottomColor: PRO_COLORS.border,
+    borderBottomColor: COLORS.white10,
   },
   statItemLast: {
     borderRightWidth: 0,
@@ -284,10 +285,10 @@ export const styles = StyleSheet.create({
   orderBookContainer: {
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(16),
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: COLORS.white5,
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: PRO_COLORS.border,
+    borderColor: COLORS.white10,
     overflow: 'hidden',
   },
   orderBookHeader: {
@@ -295,7 +296,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(10),
     borderBottomWidth: 1,
-    borderBottomColor: PRO_COLORS.border,
+    borderBottomColor: COLORS.white10,
   },
   orderBookHeaderCell: {
     flex: 1,
@@ -374,8 +375,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(8),
     borderTopWidth: 1,
-    borderTopColor: PRO_COLORS.border,
-    backgroundColor: PRO_COLORS.bgTertiary,
+    borderTopColor: COLORS.white10,
+    backgroundColor: COLORS.white5,
   },
   orderBookSpreadText: {
     fontFamily: PRO_FONTS.mono,
@@ -395,10 +396,10 @@ export const styles = StyleSheet.create({
   depthChartContainer: {
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(16),
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: COLORS.white5,
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: PRO_COLORS.border,
+    borderColor: COLORS.white10,
     padding: horizontalScale(16),
   },
   depthChartTitle: {
@@ -446,7 +447,7 @@ export const styles = StyleSheet.create({
   },
   depthCard: {
     flex: 1,
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: COLORS.white5,
     borderRadius: moderateScale(12),
     padding: horizontalScale(14),
     borderWidth: 1,

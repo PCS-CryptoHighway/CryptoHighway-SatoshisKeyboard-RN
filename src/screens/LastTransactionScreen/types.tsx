@@ -1,5 +1,7 @@
 export type LastTransactionFilterType =
   | 'swap'
-  | 'limit'
+  | 'time'
   | 'recurring'
   | 'transfers';
+
+export type TimeOrderFilterType = 'open' | 'filled' | 'closedExpired';

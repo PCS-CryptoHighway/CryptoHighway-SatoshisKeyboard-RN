@@ -1,0 +1,317 @@
+import React from 'react';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
+import { Icon } from '../../../components/Icon';
+import { IMarketOrder } from '../../../services/marketplace/marketplace.types';
+import { useTranslation } from 'react-i18next';
+
+type TimeCardProps = {
+  order: IMarketOrder;
+  time: string;
+  pairLabel: string;
+  from: string;
+  to: string;
+  fromImage?: string | null;
+  toImage?: string | null;
+  quoteLabel?: string;
+};
+
+const TimeCard = ({
+  order,
+  time,
+  pairLabel,
+  from,
+  to,
+  fromImage,
+  toImage,
+  quoteLabel,
+}: TimeCardProps) => {
+  const { i18n } = useTranslation();
+  const isTurkish = i18n.language?.toLowerCase().startsWith('tr');
+
+  const totalQty = Math.max(order.quantity || 0, 1);
+  const progress = Math.min(
+    100,
+    Math.max(0, ((order.filledQuantity || 0) / totalQty) * 100),
+  );
+
+  const sideColor = order.side === 'BUY' ? COLORS.success : COLORS.error;
+  const statusColor =
+    order.status === 'FILLED'
+      ? COLORS.success
+      : order.status === 'OPEN' || order.status === 'PARTIAL'
+      ? COLORS.cyan
+      : COLORS.white60;
+
+  const formatPrice = (raw: string) => {
+    const num = Number(raw);
+    if (!Number.isFinite(num)) return raw;
+    const formatted = num.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const normalizedQuote = (quoteLabel ?? '').toUpperCase();
+
+    if (normalizedQuote === 'USD') {
+      return `$${formatted}`;
+    }
+    if (normalizedQuote) {
+      return `${formatted} ${normalizedQuote}`;
+    }
+    return formatted;
+  };
+
+  const priceText = order.price ? formatPrice(order.price) : '-';
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <View style={styles.badge}>
+          <Icon name="notification" size={12} color={COLORS.white} />
+          <Text style={styles.badgeText}>{isTurkish ? 'Time' : 'Time'}</Text>
+        </View>
+        <Text style={styles.time}>{time}</Text>
+      </View>
+
+      <View style={styles.topRow}>
+        <View style={styles.assetContainer}>
+          <View style={styles.imageWrapper}>
+            <View style={styles.assetImageOuter}>
+              {fromImage ? (
+                <Image source={{ uri: fromImage }} style={styles.assetImage} />
+              ) : (
+                <View
+                  style={[styles.assetImage, styles.assetImagePlaceholder]}
+                />
+              )}
+            </View>
+            <View style={styles.toImageWrapperOuter}>
+              <View style={styles.toImageWrapper}>
+                {toImage ? (
+                  <Image source={{ uri: toImage }} style={styles.assetImage} />
+                ) : (
+                  <View
+                    style={[styles.assetImage, styles.assetImagePlaceholder]}
+                  />
+                )}
+              </View>
+            </View>
+          </View>
+          <View style={styles.swapContainer}>
+            <View style={styles.assetNameContainer}>
+              <Text style={styles.assetName}>{from}</Text>
+              <Icon name="arrow-right" size={12} color={COLORS.white} />
+              <Text style={styles.assetName}>{to}</Text>
+            </View>
+            <Text style={styles.mutedText}>{pairLabel}</Text>
+          </View>
+        </View>
+        <View style={styles.directionWrap}>
+          <Text style={[styles.direction, { color: sideColor }]}>
+            {order.side}
+          </Text>
+          <Text style={styles.mutedText}>
+            {order.side === 'BUY'
+              ? isTurkish
+                ? 'Alis'
+                : 'Buy'
+              : isTurkish
+              ? 'Satis'
+              : 'Sell'}
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.details}>
+        <View style={styles.detailRow}>
+          <Text style={styles.label}>{isTurkish ? 'Durum' : 'Status'}</Text>
+          <Text style={[styles.value, { color: statusColor }]}>
+            {order.status}
+          </Text>
+        </View>
+        <View style={styles.detailRow}>
+          <Text style={styles.label}>{isTurkish ? 'Fiyat' : 'Price'}</Text>
+          <Text style={styles.value}>{priceText}</Text>
+        </View>
+
+        <View style={styles.detailRow}>
+          <Text style={styles.label}>
+            {isTurkish ? 'Dolum Orani' : 'Fill Progress'}
+          </Text>
+          <Text style={styles.value}>
+            {order.filledQuantity}/{order.quantity} ({progress.toFixed(0)}%)
+          </Text>
+        </View>
+
+        <View style={styles.progressTrack}>
+          <View style={[styles.progressFill, { width: `${progress}%` }]} />
+        </View>
+
+        <View style={styles.detailRow}>
+          <Text style={styles.label}>
+            {isTurkish ? 'Kalan Miktar' : 'Remaining Qty'}
+          </Text>
+          <Text style={styles.value}>{order.remainingQty}</Text>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default TimeCard;
+
+const styles = StyleSheet.create({
+  container: {
+    padding: horizontalScale(8),
+    backgroundColor: COLORS.white5,
+    borderRadius: horizontalScale(12),
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBottom: horizontalScale(8),
+    marginHorizontal: -horizontalScale(8),
+    paddingHorizontal: horizontalScale(8),
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.white5,
+    marginBottom: verticalScale(12),
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: horizontalScale(8),
+    gap: horizontalScale(4),
+    borderRadius: horizontalScale(8),
+    backgroundColor: COLORS.white5,
+  },
+  badgeText: {
+    color: COLORS.white,
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Medium',
+  },
+  time: {
+    color: COLORS.white40,
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Regular',
+  },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: verticalScale(10),
+    gap: horizontalScale(8),
+  },
+  assetContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(8),
+    flex: 1,
+  },
+  imageWrapper: {
+    height: horizontalScale(40),
+    width: horizontalScale(40),
+  },
+  assetImageOuter: {
+    position: 'absolute',
+    left: -4,
+    top: -4,
+    zIndex: 0,
+  },
+  toImageWrapperOuter: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    zIndex: 1,
+    borderRadius: 100,
+    backgroundColor: COLORS.surface2Active,
+  },
+  assetImage: {
+    height: horizontalScale(28),
+    width: horizontalScale(28),
+    borderRadius: horizontalScale(16),
+  },
+  assetImagePlaceholder: {
+    backgroundColor: COLORS.white10,
+  },
+  toImageWrapper: {
+    height: horizontalScale(36),
+    width: horizontalScale(36),
+    borderRadius: 100,
+    backgroundColor: COLORS.white5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  swapContainer: {
+    gap: horizontalScale(4),
+  },
+  assetNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(4),
+  },
+  assetName: {
+    color: COLORS.white,
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+  },
+  pairText: {
+    color: COLORS.white,
+    fontSize: moderateScale(14),
+    fontFamily: 'Inter-SemiBold',
+  },
+  directionWrap: {
+    alignItems: 'flex-end',
+  },
+  direction: {
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-SemiBold',
+  },
+  mutedText: {
+    color: COLORS.white40,
+    fontSize: moderateScale(10),
+    fontFamily: 'Inter-Regular',
+  },
+  details: {
+    gap: verticalScale(8),
+  },
+  detailRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: verticalScale(2),
+  },
+  label: {
+    color: COLORS.white60,
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Regular',
+  },
+  value: {
+    color: COLORS.white,
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-SemiBold',
+  },
+  description: {
+    color: COLORS.white40,
+    fontSize: moderateScale(10),
+    fontFamily: 'Inter-Regular',
+    marginBottom: verticalScale(4),
+  },
+  progressTrack: {
+    height: verticalScale(6),
+    borderRadius: verticalScale(999),
+    backgroundColor: COLORS.white10,
+    overflow: 'hidden',
+    marginVertical: verticalScale(8),
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: COLORS.cyan,
+  },
+});

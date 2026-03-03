@@ -96,6 +96,10 @@ import Logo from '../../assets/icons/logo.svg';
 import Comet from '../../assets/icons/comet.svg';
 import ChartCircle from '../../assets/icons/chart-circle.svg';
 import ChartTreeLine from '../../assets/icons/chart-tree-line.svg';
+import Hearth from '../../assets/icons/hearth.svg';
+import SealPercent from '../../assets/icons/seal-percent.svg';
+import ShoppingCart from '../../assets/icons/shopping-cart.svg';
+import TrendUp from '../../assets/icons/trend-up.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -192,6 +196,10 @@ export const SvgIconMap = {
   comet: Comet,
   'chart-circle': ChartCircle,
   'chart-tree-line': ChartTreeLine,
+  'trend-up': TrendUp,
+  'shopping-cart': ShoppingCart,
+  'seal-percent': SealPercent,
+  hearth: Hearth,
 } as const;
 
 // ===== PNG ICON MAP =====

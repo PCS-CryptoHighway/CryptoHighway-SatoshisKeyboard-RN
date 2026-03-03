@@ -361,6 +361,9 @@
       "insufficientFundsPrice": "Öge fiyatı: {{price}} {{currency}}"
     }
   },
+  "terminalPro": {
+    "detailTitle": "Parite Detayı"
+  },
   "linkSolanaWallet": {
     "title": "Solana cüzdanınızı bağlayın",
     "subtitle": "Varlıklarınızı yönetmek ve trade yapmak için bir cüzdan bağlayın.",
@@ -398,6 +401,42 @@
     "limit": "Limit",
     "market": "Market",
     "cancelOrder": "Emri İptal Et"
+  },
+  "lastTransaction": {
+    "title": "Geçmiş",
+    "filter": {
+      "swap": "Swap",
+      "time": "Time",
+      "limit": "Limit",
+      "recurring": "Recurring",
+      "transfers": "Transfers"
+    },
+    "timeFilters": {
+      "open": "Açık",
+      "filled": "Dolmuş",
+      "closedExpired": "Kapanmış / Süresi Geçmiş"
+    },
+    "meaning": {
+      "buy": "Alış",
+      "sell": "Satış"
+    },
+    "timeCard": {
+      "type": "Tip",
+      "status": "Durum",
+      "price": "Fiyat",
+      "progress": "Dolum Oranı",
+      "remaining": "Kalan Miktar"
+    },
+    "timeTypeDesc": {
+      "limit": "LIMIT: Hedef fiyattan gerçekleşir",
+      "market": "MARKET: En iyi mevcut fiyattan anında gerçekleşir"
+    },
+    "timeStatusDesc": {
+      "open": "Emir tahtada bekliyor",
+      "partial": "Bir kısmı doldu, kalan miktar açıkta bekliyor",
+      "filled": "Emrin tamamı gerçekleşti",
+      "closedExpired": "Emir iptal edildi veya süresi doldu"
+    }
   },
   "trades": {
     "filter": {

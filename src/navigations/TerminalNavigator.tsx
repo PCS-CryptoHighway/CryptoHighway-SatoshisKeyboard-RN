@@ -21,7 +21,7 @@ import TerminalScreen from '../screens/TerminalScreen';
 import MarketScreen from '../screens/MarketScreen';
 import SignalScreen from '../screens/SignalScreen';
 import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
-import ProScreen from '../screens/ProScreen';
+import TerminalProScreen from '../screens/TerminalProScreen';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo, useCallback } from 'react';
@@ -66,7 +66,7 @@ const ModuleMainScreen: React.FC = () => {
 const getProScreenComponent = (moduleId: ModuleId) => {
   switch (moduleId) {
     case 'Terminal':
-      return ProScreen;
+      return TerminalProScreen;
     default:
       return ProPlaceholderScreen;
   }
@@ -235,7 +235,7 @@ const TerminalNavigator = () => {
           name="ModulePro"
           component={ProScreenComponent}
           options={{
-            headerTitle: 'Pro',
+            headerTitle: 'Terminal Pro',
             tabBarLabel: ProLabel,
             tabBarIcon: ProIcon,
           }}
