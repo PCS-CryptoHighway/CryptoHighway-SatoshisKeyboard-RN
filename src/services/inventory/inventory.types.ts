@@ -22,6 +22,7 @@ export interface ILFAGameItem {
   imageUrl?: string;
   metadata: ItemMetadata;
   equippedSlot: number | null;
+  level: number;
 }
 
 export interface EquipItemPayload {

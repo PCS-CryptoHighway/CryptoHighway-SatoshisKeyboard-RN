@@ -1,99 +1,251 @@
 import { create } from 'zustand';
-import { ILFAGameItem } from '../../services/inventory/inventory.types';
+import { calcLFAItemStats, ITEM_CODES } from '../../constants/items';
+
+// ============================================================
+// TYPES
+// ============================================================
+
+/** Equipped item bilgisi (itemCode → level) */
+export type EquippedItemMap = Record<string, number>;
 
 interface LFAState {
+  // Core stats
   combo: number;
-  cps: number;
-  items: ILFAGameItem[];
+  cps: number; // Fire'dan biriken auto-CPS (her tick combo'ya eklenir)
+  cpc: number; // Combo Per Click (default 1, CPS_MASTER varsa sliding window)
+
+  // Tracking
+  clickCount: number; // Fire için mod-N kontrolü
+  lastWindowCombo: number; // CPS_MASTER sliding window: önceki snapshot combo
+  lastWindowTime: number; // CPS_MASTER sliding window: önceki snapshot zaman
+
+  // Idle
   lastInteractionTime: number;
-  maxIdleTime: number;
+  maxIdleTime: number; // 100 saniye hard reset
+
+  // Equipped items (itemCode → level)
+  equippedItems: EquippedItemMap;
+
+  // Misc
+  accumulator: number; // CPS tick için kesir biriktirir
   isOnegetsuActive: boolean;
-  accumulator: number;
-  setItems: (items: ILFAGameItem[]) => void;
+
+  // Actions
+  setEquippedItems: (items: EquippedItemMap) => void;
   click: () => void;
   tick: (amountToAdd: number) => void;
   resetGame: () => void;
-  claim: () => void;
+  claim: () => number; // combonun son değerini döner (final hesaplı)
 }
+
+// ============================================================
+// CONSTANTS
+// ============================================================
+
+const IDLE_TIMEOUT_MS = 100_000; // 100 saniye hard reset
+const CPC_WINDOW_MS = 10_000; // CPC her 10 saniyede bir yeniden hesaplanır
+
+/**
+ * Fire (ITM_104): her N click'te artacak CPS miktarı.
+ */
+const fireStats = (
+  level: number,
+): { cpsPerTrigger: number; triggerEveryNClicks: number } => {
+  const stats = calcLFAItemStats(ITEM_CODES.FIRE, level);
+  return {
+    cpsPerTrigger: stats?.cpsPerTrigger ?? 1.0,
+    triggerEveryNClicks: stats?.triggerEveryNClicks ?? 10,
+  };
+};
+
+/**
+ * CPS_MASTER: sliding window ile ölçülen CPC üst sınırı.
+ */
+const cpsMasterMaxLimit = (level: number): number => {
+  const stats = calcLFAItemStats(ITEM_CODES.CPS_MASTER, level);
+  return stats?.cpsMaxLimit ?? 5;
+};
+
+// ============================================================
+// STORE
+// ============================================================
 
 export const useLFAStore = create<LFAState>()((set, get) => ({
   combo: 0,
   cps: 0,
-  items: [],
+  cpc: 1,
+  clickCount: 0,
+  lastWindowCombo: 0,
+  lastWindowTime: Date.now(),
   lastInteractionTime: Date.now(),
-  maxIdleTime: 100 * 1000,
-  isOnegetsuActive: false,
+  maxIdleTime: IDLE_TIMEOUT_MS,
+  equippedItems: {},
   accumulator: 0,
+  isOnegetsuActive: false,
 
-  setItems: items => set({ items }),
+  setEquippedItems: (items: EquippedItemMap) =>
+    set({
+      equippedItems: items,
+      cps: 0,
+      cpc: 1,
+      clickCount: 0,
+      combo: 0,
+      accumulator: 0,
+    }),
 
   resetGame: () =>
     set({
       combo: 0,
       cps: 0,
+      cpc: 1,
+      clickCount: 0,
       accumulator: 0,
+      lastWindowCombo: 0,
+      lastWindowTime: Date.now(),
       lastInteractionTime: Date.now(),
     }),
-
-  claim: () => {
-    const state = get();
-    if (state.combo === 0) return;
-
-    set({
-      combo: 0,
-      cps: 0,
-      accumulator: 0,
-      lastInteractionTime: Date.now(),
-      isOnegetsuActive: true,
-    });
-
-    setTimeout(() => set({ isOnegetsuActive: false }), 1000);
-  },
 
   click: () => {
     const state = get();
     const now = Date.now();
 
-    if (now - state.lastInteractionTime > state.maxIdleTime) {
-      state.resetGame();
+    // Hard idle reset
+    if (now - state.lastInteractionTime > IDLE_TIMEOUT_MS) {
+      get().resetGame();
+      return;
     }
 
-    let newCombo = state.combo + 1;
-    let newCps = state.cps;
+    const { equippedItems } = state;
+    const newClickCount = state.clickCount + 1;
 
-    state.items.forEach(item => {
-      (item.metadata?.triggers || []).forEach(trigger => {
-        if (
-          trigger.conditionType === 'MODULO_CLICK' &&
-          newCombo % trigger.conditionValue === 0
-        ) {
-          trigger.effects.forEach(effect => {
-            if (effect.type === 'INCREASE_CPS') {
-              newCps += effect.value || 0;
-            }
-          });
+    // === 1. CPC Hesapla (CPS_MASTER varsa, 10s pencere dolunca) ===
+    let newCpc = state.cpc; // Varsayılan: mevcut değeri koru
+    let newLastWindowCombo = state.lastWindowCombo;
+    let newLastWindowTime = state.lastWindowTime;
+
+    const cpsMasterLevel = equippedItems[ITEM_CODES.CPS_MASTER];
+    if (cpsMasterLevel !== undefined) {
+      const timeDeltaSec = (now - state.lastWindowTime) / 1000;
+      const windowElapsed = now - state.lastWindowTime;
+
+      if (windowElapsed >= CPC_WINDOW_MS) {
+        // 10 saniye doldu — yeni CPC hesapla ve pencereyi sıfırla
+        if (timeDeltaSec > 0) {
+          const comboDelta = state.combo - state.lastWindowCombo;
+          const measuredRate = comboDelta / timeDeltaSec;
+          const maxLimit = cpsMasterMaxLimit(cpsMasterLevel);
+          newCpc = Math.max(1, Math.min(measuredRate, maxLimit));
         }
-      });
-    });
+        newLastWindowCombo = state.combo;
+        newLastWindowTime = now;
+      }
+      // Pencere dolmadıysa mevcut CPC korunur, snapshot güncellenmez
+    } else {
+      // CPS_MASTER yoksa CPC her zaman 1
+      newCpc = 1;
+    }
 
-    set({ combo: newCombo, cps: newCps, lastInteractionTime: now });
+    // === 2. Combo artışı (CPC ile) ===
+    const newCombo = state.combo + newCpc;
+
+    // === 3. Fire trigger kontrolü ===
+    let newCps = state.cps;
+    const fireLevel = equippedItems[ITEM_CODES.FIRE];
+    if (fireLevel !== undefined) {
+      const { cpsPerTrigger, triggerEveryNClicks } = fireStats(fireLevel);
+      if (newClickCount % triggerEveryNClicks === 0) {
+        newCps += cpsPerTrigger;
+      }
+    }
+
+    set({
+      combo: newCombo,
+      cpc: newCpc,
+      cps: newCps,
+      clickCount: newClickCount,
+      lastWindowCombo: newLastWindowCombo,
+      lastWindowTime: newLastWindowTime,
+      lastInteractionTime: now,
+    });
   },
 
   tick: (amountToAdd = 0) => {
     const state = get();
+    const now = Date.now();
 
-    if (Date.now() - state.lastInteractionTime > state.maxIdleTime) {
-      if (state.combo > 0) state.resetGame();
+    // Hard idle reset
+    if (now - state.lastInteractionTime > IDLE_TIMEOUT_MS) {
+      if (state.combo > 0 || state.cps > 0) {
+        get().resetGame();
+      }
       return;
     }
 
+    // === CPC Pencere Kontrolü (tıklama olmasa bile 10s bitince hesapla) ===
+    const cpsMasterLevel = state.equippedItems[ITEM_CODES.CPS_MASTER];
+    if (
+      cpsMasterLevel !== undefined &&
+      now - state.lastWindowTime >= CPC_WINDOW_MS
+    ) {
+      const timeDeltaSec = (now - state.lastWindowTime) / 1000;
+      if (timeDeltaSec > 0) {
+        const comboDelta = state.combo - state.lastWindowCombo;
+        const measuredRate = comboDelta / timeDeltaSec;
+        const maxLimit = cpsMasterMaxLimit(cpsMasterLevel);
+        const newCpc = Math.max(1, Math.min(measuredRate, maxLimit));
+        set({
+          cpc: newCpc,
+          lastWindowCombo: state.combo,
+          lastWindowTime: now,
+        });
+      }
+    }
+
+    // CPS auto-tick: Fire'dan gelen CPS birikiyor
     if (amountToAdd > 0) {
       const total = state.accumulator + amountToAdd;
       const integerPart = Math.floor(total);
-      set({
-        combo: state.combo + integerPart,
-        accumulator: total - integerPart,
-      });
+      if (integerPart > 0) {
+        set({
+          combo: state.combo + integerPart,
+          accumulator: total - integerPart,
+        });
+      } else {
+        set({ accumulator: total });
+      }
     }
+  },
+
+  claim: () => {
+    const state = get();
+    if (state.combo === 0) return 0;
+
+    const { equippedItems } = state;
+
+    // ULTIMATE_MASTER: frontend çarpanı uygula
+    let finalCombo = state.combo;
+    const ultimateLevel = equippedItems[ITEM_CODES.ULTIMATE_MASTER];
+    if (ultimateLevel !== undefined) {
+      const stats = calcLFAItemStats(ITEM_CODES.ULTIMATE_MASTER, ultimateLevel);
+      if (stats?.usdMultiplier) {
+        finalCombo = state.combo * stats.usdMultiplier;
+      }
+    }
+
+    set({
+      combo: 0,
+      cps: 0,
+      cpc: 1,
+      clickCount: 0,
+      accumulator: 0,
+      lastWindowCombo: 0,
+      lastWindowTime: Date.now(),
+      lastInteractionTime: Date.now(),
+      isOnegetsuActive: true,
+    });
+
+    setTimeout(() => set({ isOnegetsuActive: false }), 1000);
+
+    return finalCombo;
   },
 }));

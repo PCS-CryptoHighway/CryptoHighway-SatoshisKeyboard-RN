@@ -33,6 +33,9 @@ const RefinementScreen = () => {
 
   const [selectedItem, setSelectedItem] = useState<RefinementItem | null>(null);
   const [isItemOnAnvil, setIsItemOnAnvil] = useState(false);
+  const [failedImageIds, setFailedImageIds] = useState<Record<string, boolean>>(
+    {},
+  );
 
   // Data fetching
   const { data: inventoryData, isLoading: isLoadingInventory } = useUserItems();
@@ -74,14 +77,25 @@ const RefinementScreen = () => {
 
   const handleSelectItem = useCallback((item: RefinementItem) => {
     setSelectedItem(item);
-    setIsItemOnAnvil(false); // Reset anvil state if new item chosen
+    setIsItemOnAnvil(true); // Place selected item on anvil directly
   }, []);
 
-  const handleDropOnAnvil = useCallback(() => {
-    if (selectedItem) {
-      setIsItemOnAnvil(true);
+  const handleInventoryImageError = useCallback((id: string) => {
+    setFailedImageIds(prev => {
+      if (prev[id]) return prev;
+      return { ...prev, [id]: true };
+    });
+  }, []);
+
+  const selectedItemImageSource = useMemo(() => {
+    if (!selectedItem) return null;
+
+    if (selectedItem.imageUrl && !failedImageIds[selectedItem.id]) {
+      return { uri: selectedItem.imageUrl };
     }
-  }, [selectedItem]);
+
+    return IMAGES.box;
+  }, [selectedItem, failedImageIds]);
 
   const handleRefine = useCallback(() => {
     if (!selectedItem || !isItemOnAnvil || !previewData) return;
@@ -128,9 +142,12 @@ const RefinementScreen = () => {
       >
         <Image
           source={
-            item.imageUrl ? { uri: item.imageUrl } : IMAGES.default_item_image
+            item.imageUrl && !failedImageIds[item.id]
+              ? { uri: item.imageUrl }
+              : IMAGES.box
           }
           style={styles.inventoryImage}
+          onError={() => handleInventoryImageError(item.id)}
         />
         <Text style={styles.inventoryName} numberOfLines={2}>
           {item.name}
@@ -144,22 +161,10 @@ const RefinementScreen = () => {
       <BackHeader
         title={t('refinement.title', 'Refinement')}
         onPress={() => navigation.goBack()}
+        paddingHorizontal={16}
       />
 
       <View style={styles.content}>
-        <View style={styles.smithCard}>
-          <Image source={IMAGES.anvil} style={styles.smithImage} />
-          <View style={styles.smithTextContainer}>
-            <Text style={styles.title}>Onegetsu</Text>
-            <Text style={styles.subtitle}>
-              {t(
-                'refinement.forgeDesc',
-                'Select an item and drag it to the anvil.',
-              )}
-            </Text>
-          </View>
-        </View>
-
         {/* Inventory List */}
         <View style={styles.inventoryContainer}>
           <Text style={styles.sectionTitle}>
@@ -183,6 +188,7 @@ const RefinementScreen = () => {
               data={userItems}
               renderItem={renderInventoryItem}
               keyExtractor={item => item.id}
+              style={styles.inventoryList}
               horizontal
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.inventoryContent}
@@ -193,19 +199,19 @@ const RefinementScreen = () => {
         {/* Anvil Area */}
         <AnvilMechanic
           selectedImage={
-            !isItemOnAnvil && selectedItem
-              ? selectedItem.imageUrl
-                ? { uri: selectedItem.imageUrl }
-                : IMAGES.default_item_image
-              : null
+            isItemOnAnvil && selectedItem ? selectedItemImageSource : null
           }
-          onDropOnAnvil={handleDropOnAnvil}
           isProcessing={isRefining}
+          onSelectedImageError={() => {
+            if (selectedItem) {
+              handleInventoryImageError(selectedItem.id);
+            }
+          }}
         />
 
         <RefinementStats
           preview={previewData ?? null}
-          isLoading={isLoadingPreview || isFetchingPreview}
+          isLoading={!previewData && (isLoadingPreview || isFetchingPreview)}
           blueprint={
             selectedItem && blueprints
               ? blueprints[selectedItem.itemCode]

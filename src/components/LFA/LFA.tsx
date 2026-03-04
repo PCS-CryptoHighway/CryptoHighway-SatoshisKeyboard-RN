@@ -4,7 +4,6 @@ import { useLFAStore } from '../../store/LFA/LFAStore';
 import ClaimButton from './ClaimButton';
 import ClickerButton from './ClickerButton';
 import OnegetsuIndicator from './OnegetsuIndicator';
-import { useEquippedLFAItems } from '../../hook/LFA/lfa.hook';
 import {
   horizontalScale,
   moderateScale,
@@ -13,25 +12,15 @@ import {
 
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
-  disableRemoteSync?: boolean;
 };
 
-const LFA: React.FC<LFAProps> = ({ style: _style, disableRemoteSync = false }) => {
-  const setItems = useLFAStore(state => state.setItems);
+const LFA: React.FC<LFAProps> = () => {
   const tick = useLFAStore(state => state.tick);
   const cps = useLFAStore(state => state.cps);
 
   const requestRef = useRef<number | undefined>(undefined);
   const previousTimeRef = useRef<number | undefined>(undefined);
   const cpsRef = useRef<number>(cps);
-
-  const { data: equippedItemsData } = useEquippedLFAItems(!disableRemoteSync);
-
-  useEffect(() => {
-    if (!disableRemoteSync && equippedItemsData?.data) {
-      setItems(equippedItemsData.data);
-    }
-  }, [disableRemoteSync, equippedItemsData, setItems]);
 
   useEffect(() => {
     cpsRef.current = cps;

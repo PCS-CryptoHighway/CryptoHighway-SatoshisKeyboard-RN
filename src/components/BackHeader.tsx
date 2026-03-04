@@ -19,9 +19,10 @@ const BackHeader: React.FC<{
   onPress: () => void;
   title?: string;
   rightComponent?: React.ReactNode;
-}> = ({ style, onPress, title, rightComponent }) => {
+  paddingHorizontal?: number;
+}> = ({ style, onPress, title, rightComponent, paddingHorizontal = 0 }) => {
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, { paddingHorizontal }, style]}>
       <Pressable style={styles.leftSection} onPress={onPress}>
         <Icon name="arrow-left" color={COLORS.white} size={20} />
         {title && <Text style={styles.title}>{title}</Text>}

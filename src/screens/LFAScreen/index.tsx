@@ -1,195 +1,521 @@
-import React, { useMemo } from 'react';
-import { StyleSheet, View, Text, ScrollView, Pressable } from 'react-native';
+import React, { useMemo, useCallback, useState, useEffect } from 'react';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
+import { horizontalScale, verticalScale } from '../../utils/metrics';
+import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
 import { useLFAStore } from '../../store/LFA/LFAStore';
+import {
+  useEquippedLFAItems,
+  useLFAGameItems,
+  useEquipItem,
+  useUnequipItem,
+} from '../../hook/LFA/lfa.hook';
+import {
+  LFA_ITEMS,
+  LFAItemDefinition,
+  calcLFAItemStats,
+  ITEM_CODES,
+} from '../../constants/items';
+import { ILFAGameItem } from '../../services/inventory/inventory.types';
+import { styles } from './styles';
 
 const SLOT_COUNT = 3;
+
+// ── Item icons (emoji fallback) ──────────────────────────────
+const ITEM_ICONS: Record<string, string> = {
+  [ITEM_CODES.FIRE]: '🔥',
+  [ITEM_CODES.ULTIMATE_MASTER]: '👑',
+  [ITEM_CODES.CPS_MASTER]: '⚡',
+  [ITEM_CODES.MUGETSU_MASTER]: '🌙',
+};
+
+// ── Stat formatter ───────────────────────────────────────────
+const formatStatValue = (itemCode: string, level: number): string => {
+  const stats = calcLFAItemStats(itemCode, level);
+  if (!stats) return '—';
+
+  switch (itemCode) {
+    case ITEM_CODES.FIRE:
+      return `+${stats.cpsPerTrigger} CPS / ${stats.triggerEveryNClicks} tap`;
+    case ITEM_CODES.ULTIMATE_MASTER:
+      return `${stats.usdMultiplier}× USD`;
+    case ITEM_CODES.CPS_MASTER:
+      return `Max ${stats.cpsMaxLimit} CPC`;
+    case ITEM_CODES.MUGETSU_MASTER:
+      return `${stats.mugetsuMultiplier}× Tap`;
+    default:
+      return '—';
+  }
+};
+
+// ============================================================
+// SCREEN
+// ============================================================
 
 const LFAScreen = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
+  const { t } = useTranslation();
 
   const combo = useLFAStore(state => state.combo);
   const cps = useLFAStore(state => state.cps);
-  const items = useLFAStore(state => state.items);
+  const cpc = useLFAStore(state => state.cpc);
+  const clickCount = useLFAStore(state => state.clickCount);
+  const lastInteractionTime = useLFAStore(state => state.lastInteractionTime);
+  const lastWindowTime = useLFAStore(state => state.lastWindowTime);
+  const equippedItems = useLFAStore(state => state.equippedItems);
 
-  const slots = useMemo(() => {
-    const nextSlots: (typeof items[number] | null)[] = Array(SLOT_COUNT).fill(
-      null,
-    );
+  // ── Live countdown timers (1s refresh) ───────────────────
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
-    items.forEach(item => {
-      if (
-        item.equippedSlot !== null &&
-        item.equippedSlot >= 0 &&
-        item.equippedSlot < SLOT_COUNT
-      ) {
-        nextSlots[item.equippedSlot] = item;
+  const idleSecondsLeft = Math.max(
+    0,
+    Math.ceil((100_000 - (now - lastInteractionTime)) / 1000),
+  );
+  const cpcRefreshSecondsLeft = Math.max(
+    0,
+    Math.ceil((10_000 - (now - lastWindowTime)) / 1000),
+  );
+  const hasFireEquipped = equippedItems[ITEM_CODES.FIRE] !== undefined;
+  const fireNClicks = 10; // triggerEveryNClicks sabit
+  const clicksUntilFire = hasFireEquipped
+    ? fireNClicks - (clickCount % fireNClicks)
+    : null;
+
+  const { data: equippedData } = useEquippedLFAItems(true);
+  const { data: inventoryData } = useLFAGameItems();
+
+  const equipMutation = useEquipItem();
+  const unequipMutation = useUnequipItem();
+
+  // Build lookup: itemCode → equipped item
+  const equippedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
+    const map: Record<string, ILFAGameItem> = {};
+    equippedData?.data?.forEach(item => {
+      if (item.equippedSlot !== null) {
+        map[item.itemCode] = item;
       }
     });
+    return map;
+  }, [equippedData]);
 
-    return nextSlots;
-  }, [items]);
+  // Build lookup: itemCode → owned user item (ILFAGameItem)
+  const ownedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
+    const map: Record<string, ILFAGameItem> = {};
+    inventoryData?.data?.forEach(item => {
+      map[item.itemCode] = item;
+    });
+    return map;
+  }, [inventoryData]);
+
+  // Slot array
+  const slots = useMemo<Array<ILFAGameItem | null>>(() => {
+    const arr: Array<ILFAGameItem | null> = Array(SLOT_COUNT).fill(null);
+    equippedData?.data?.forEach(item => {
+      if (item.equippedSlot !== null && item.equippedSlot < SLOT_COUNT) {
+        arr[item.equippedSlot] = item;
+      }
+    });
+    return arr;
+  }, [equippedData]);
+
+  // Find next free slot
+  const nextFreeSlot = useMemo(() => slots.findIndex(s => s === null), [slots]);
+
+  const handleEquip = useCallback(
+    (userItemId: string) => {
+      if (nextFreeSlot === -1) return;
+      equipMutation.mutate({ userItemId, slot: nextFreeSlot });
+    },
+    [equipMutation, nextFreeSlot],
+  );
+
+  const handleUnequip = useCallback(
+    (slot: number) => {
+      unequipMutation.mutate(slot);
+    },
+    [unequipMutation],
+  );
+
+  const C = theme.colors;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: C.background }]}>
+      {/* ── Header ────────────────────────────────────────── */}
+      <View
+        style={{
+          paddingTop: insets.top,
+          paddingHorizontal: horizontalScale(16),
+        }}
+      >
+        <BackHeader
+          title="LFA - Laser Focus Again"
+          onPress={() => navigation.goBack()}
+        />
+      </View>
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
           {
-            paddingTop: insets.top + verticalScale(16),
-            paddingBottom: insets.bottom + verticalScale(180),
+            paddingTop: verticalScale(4),
+            paddingBottom: insets.bottom + verticalScale(200),
           },
         ]}
       >
+        {/* ── Stats Card ─────────────────────────────────── */}
         <View
-          style={[styles.statsCard, { backgroundColor: theme.colors.surfaceVariant2 }]}
+          style={[
+            styles.statsCard,
+            {
+              backgroundColor: COLORS.white10,
+              borderColor: C.onBackground + '12',
+            },
+          ]}
         >
-          <View style={styles.statRow}>
-            <Text style={[styles.statLabel, { color: theme.colors.text.muted }]}>
-              Combo
+          {/* Idle countdown banner */}
+          <View style={styles.idleRow}>
+            <Text style={[styles.idleLabel, { color: C.text.muted2 }]}>
+              ⏱ {t('lfa.screen.idleReset')}
             </Text>
-            <Text style={[styles.statValue, { color: theme.colors.onBackground }]}>
-              {Math.floor(combo).toLocaleString()}
+            <Text
+              style={[
+                styles.idleValue,
+                idleSecondsLeft <= 10
+                  ? styles.idleValueDanger
+                  : { color: C.text.muted },
+              ]}
+            >
+              {idleSecondsLeft}s
             </Text>
           </View>
-          <View style={[styles.divider, { backgroundColor: COLORS.white10 }]} />
-          <View style={styles.statRow}>
-            <Text style={[styles.statLabel, { color: theme.colors.text.muted }]}>
-              CPS
-            </Text>
-            <Text style={[styles.statValue, { color: '#00F6FF' }]}>
-              {cps.toFixed(1)}
-            </Text>
+
+          <View style={styles.statsRow}>
+            {/* Combo */}
+            <View style={[styles.statBox, styles.statBoxCombo]}>
+              <Text style={[styles.statBoxLabel, styles.statBoxComboLabel]}>
+                {t('lfa.screen.combo')}
+              </Text>
+              <Text style={[styles.statBoxValue, styles.statBoxComboValue]}>
+                {Math.floor(combo).toLocaleString()}
+              </Text>
+            </View>
+
+            {/* CPS */}
+            <View style={[styles.statBox, styles.statBoxCps]}>
+              <Text style={[styles.statBoxLabel, styles.statBoxCpsLabel]}>
+                {t('lfa.screen.cps')}
+              </Text>
+              <Text style={[styles.statBoxValue, styles.statBoxCpsValue]}>
+                {cps.toFixed(1)}
+              </Text>
+              {clicksUntilFire !== null ? (
+                <Text style={[styles.statBoxSub, styles.statBoxCpsHot]}>
+                  🔥 {clicksUntilFire} {t('lfa.screen.tap')}
+                </Text>
+              ) : (
+                <Text style={[styles.statBoxSub, { color: C.text.muted }]}>
+                  {t('lfa.screen.autoPerSec')}
+                </Text>
+              )}
+            </View>
+
+            {/* CPC */}
+            <View style={[styles.statBox, styles.statBoxCpc]}>
+              <Text style={[styles.statBoxLabel, styles.statBoxCpcLabel]}>
+                {t('lfa.screen.cpc')}
+              </Text>
+              <Text style={[styles.statBoxValue, styles.statBoxCpcValue]}>
+                {cpc.toFixed(1)}
+              </Text>
+              <Text style={[styles.statBoxSub, { color: C.text.muted }]}>
+                ↻ {cpcRefreshSecondsLeft}s
+              </Text>
+            </View>
           </View>
         </View>
 
+        {/* ── Slots ──────────────────────────────────────── */}
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
-            Item Slots
+          <Text style={[styles.sectionTitle, { color: C.onBackground }]}>
+            {t('lfa.screen.itemSlots')}
           </Text>
-          <Text style={[styles.sectionMeta, { color: theme.colors.text.muted2 }]}>
-            3 Slot
-          </Text>
+          <View style={[styles.sectionBadge, styles.sectionBadgePurple]}>
+            <Text
+              style={[styles.sectionBadgeText, styles.sectionBadgePurpleText]}
+            >
+              {slots.filter(Boolean).length} / {SLOT_COUNT}
+            </Text>
+          </View>
         </View>
 
         <View style={styles.slotsRow}>
           {slots.map((slotItem, index) => {
-            const slotColor = slotItem?.metadata?.color || COLORS.white10;
+            const def = slotItem
+              ? LFA_ITEMS.find(d => d.itemCode === slotItem.itemCode)
+              : null;
+            const color = def?.themeColor ?? '#4B5563';
 
             return (
-              <View
+              <Pressable
                 key={`slot-${index}`}
+                onPress={() => slotItem && handleUnequip(index)}
                 style={[
                   styles.slotCard,
                   {
-                    borderColor: slotColor,
-                    backgroundColor: slotItem
-                      ? `${slotColor}22`
-                      : theme.colors.surfaceVariant,
+                    borderColor: slotItem
+                      ? color + '60'
+                      : C.onBackground + '18',
+                    backgroundColor: slotItem ? color + '12' : C.surfaceVariant,
                   },
                 ]}
               >
-                <Text
-                  style={[styles.slotIndex, { color: theme.colors.text.muted2 }]}
-                >
-                  SLOT {index + 1}
+                <View style={[styles.slotGlow, { backgroundColor: color }]} />
+                <Text style={[styles.slotLabel, { color: C.text.muted2 }]}>
+                  {t('lfa.screen.slot')} {index + 1}
                 </Text>
-                <Text
-                  style={[
-                    styles.slotName,
-                    {
-                      color: slotItem ? slotColor : theme.colors.text.muted,
-                    },
-                  ]}
-                >
-                  {slotItem ? slotItem.name : 'Empty'}
-                </Text>
-              </View>
+                {slotItem ? (
+                  <>
+                    <Text style={styles.itemIconText}>
+                      {ITEM_ICONS[slotItem.itemCode] ?? '📦'}
+                    </Text>
+                    <Text
+                      style={[styles.slotItemName, { color }]}
+                      numberOfLines={1}
+                    >
+                      {def?.name ?? slotItem.name}
+                    </Text>
+                  </>
+                ) : (
+                  <Text style={[styles.slotEmpty, { color: C.text.muted }]}>
+                    {t('lfa.screen.empty')}
+                  </Text>
+                )}
+              </Pressable>
             );
           })}
         </View>
 
+        {/* ── Item List ──────────────────────────────────── */}
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
-            Items
-          </Text>
-          <Text style={[styles.sectionMeta, { color: theme.colors.text.muted2 }]}>
-            {items.length}
+          <Text style={[styles.sectionTitle, { color: C.onBackground }]}>
+            LFA Items
           </Text>
         </View>
 
-        {items.map(item => {
-          const equipped = item.equippedSlot !== null;
-          const color = item.metadata?.color || '#8E8E93';
+        {LFA_ITEMS.map((def: LFAItemDefinition) => {
+          const owned = ownedByCode[def.itemCode];
+          const equipped = equippedByCode[def.itemCode];
+          const level = equipped?.level ?? owned?.level ?? 0;
+          const isEquipped = !!equipped;
+          const isOwned = !!owned;
 
-          return (
-            <View
-              key={item.id}
-              style={[
-                styles.itemCard,
-                {
-                  borderColor: equipped ? color : COLORS.white10,
-                  backgroundColor: theme.colors.surfaceVariant2,
-                },
-              ]}
-            >
-              <View style={[styles.itemDot, { backgroundColor: color }]} />
-
-              <View style={styles.itemInfo}>
-                <Text style={[styles.itemName, { color: theme.colors.onBackground }]}>
-                  {item.name}
-                </Text>
-                <Text
-                  style={[styles.itemDescription, { color: theme.colors.text.muted }]}
-                >
-                  {item.description || item.itemCode}
-                </Text>
-              </View>
-
+          if (!isOwned) {
+            return (
               <View
+                key={def.itemCode}
                 style={[
-                  styles.itemBadge,
+                  styles.notOwnedCard,
                   {
-                    backgroundColor: equipped
-                      ? `${color}22`
-                      : theme.colors.surfaceVariant,
-                    borderColor: equipped ? color : COLORS.white10,
+                    borderColor: def.themeColor + '30',
+                    backgroundColor: C.surfaceVariant,
                   },
                 ]}
               >
+                <View
+                  style={[
+                    styles.notOwnedIcon,
+                    { backgroundColor: def.themeColor + '18' },
+                  ]}
+                >
+                  <Text style={styles.itemIconText}>
+                    {ITEM_ICONS[def.itemCode] ?? '📦'}
+                  </Text>
+                </View>
+                <View style={styles.notOwnedInfo}>
+                  <Text style={[styles.notOwnedName, { color: C.text.muted }]}>
+                    {def.name}
+                  </Text>
+                  <Text style={[styles.notOwnedDesc, { color: C.text.muted2 }]}>
+                    {def.description}
+                  </Text>
+                </View>
                 <Text
                   style={[
-                    styles.itemBadgeText,
+                    styles.notOwnedTag,
                     {
-                      color: equipped ? color : theme.colors.onBackground,
+                      color: C.text.muted2,
+                      borderColor: C.onBackground + '20',
                     },
                   ]}
                 >
-                  {equipped ? `Equipped #${(item.equippedSlot ?? 0) + 1}` : 'In Bag'}
+                  {t('lfa.screen.notOwned')}
                 </Text>
+              </View>
+            );
+          }
+
+          return (
+            <View
+              key={def.itemCode}
+              style={[
+                styles.itemCard,
+                {
+                  borderColor: isEquipped
+                    ? def.themeColor + '50'
+                    : C.onBackground + '14',
+                  backgroundColor: COLORS.white10,
+                },
+              ]}
+            >
+              {/* Left color bar */}
+              <View
+                style={[
+                  styles.itemColorBar,
+                  {
+                    backgroundColor: isEquipped
+                      ? def.themeColor
+                      : 'transparent',
+                  },
+                ]}
+              />
+
+              <View style={styles.itemCardInner}>
+                {/* Icon */}
+                <View
+                  style={[
+                    styles.itemIcon,
+                    { backgroundColor: def.themeColor + '20' },
+                  ]}
+                >
+                  <Text style={styles.itemIconText}>
+                    {ITEM_ICONS[def.itemCode] ?? '📦'}
+                  </Text>
+                </View>
+
+                {/* Info */}
+                <View style={styles.itemInfo}>
+                  <Text style={[styles.itemName, { color: C.onBackground }]}>
+                    {def.name}
+                  </Text>
+                  <Text
+                    style={[styles.itemDescription, { color: C.text.muted }]}
+                    numberOfLines={2}
+                  >
+                    {def.description}
+                  </Text>
+
+                  {/* Stat row */}
+                  <View style={styles.itemStatRow}>
+                    <Text
+                      style={[styles.itemStatLabel, { color: C.text.muted2 }]}
+                    >
+                      {def.statLabel}:
+                    </Text>
+                    <Text
+                      style={[styles.itemStatValue, { color: def.themeColor }]}
+                    >
+                      {formatStatValue(def.itemCode, level)}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Actions */}
+                <View style={styles.itemActions}>
+                  {/* Level badge */}
+                  <View
+                    style={[
+                      styles.levelBadge,
+                      { backgroundColor: def.themeColor + '20' },
+                    ]}
+                  >
+                    <Text
+                      style={[styles.levelBadgeText, { color: def.themeColor }]}
+                    >
+                      Lv.{level}
+                    </Text>
+                  </View>
+
+                  {isEquipped ? (
+                    <Pressable
+                      onPress={() =>
+                        equipped.equippedSlot !== null &&
+                        handleUnequip(equipped.equippedSlot)
+                      }
+                      style={[
+                        styles.equipButton,
+                        {
+                          backgroundColor: def.themeColor + '18',
+                          borderColor: def.themeColor + '60',
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.equipButtonText,
+                          { color: def.themeColor },
+                        ]}
+                      >
+                        {t('lfa.screen.unequip')}
+                      </Text>
+                    </Pressable>
+                  ) : (
+                    <Pressable
+                      onPress={() => owned && handleEquip(owned.id)}
+                      disabled={nextFreeSlot === -1}
+                      style={[
+                        styles.equipButton,
+                        {
+                          backgroundColor:
+                            nextFreeSlot === -1
+                              ? C.surfaceVariant
+                              : def.themeColor + '22',
+                          borderColor:
+                            nextFreeSlot === -1
+                              ? C.onBackground + '20'
+                              : def.themeColor + '80',
+                          opacity: nextFreeSlot === -1 ? 0.5 : 1,
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.equipButtonText,
+                          {
+                            color:
+                              nextFreeSlot === -1
+                                ? C.text.muted
+                                : def.themeColor,
+                          },
+                        ]}
+                      >
+                        {nextFreeSlot === -1
+                          ? t('lfa.screen.full')
+                          : t('lfa.screen.equip')}
+                      </Text>
+                    </Pressable>
+                  )}
+                </View>
               </View>
             </View>
           );
         })}
       </ScrollView>
 
+      {/* ── LFA Dock ─────────────────────────────────────── */}
       <View
-        style={[
-          styles.lfaDock,
-          {
-            bottom: insets.bottom + verticalScale(78),
-          },
-        ]}
+        style={[styles.lfaDock, { bottom: insets.bottom + verticalScale(4) }]}
       >
         <LFA />
       </View>
@@ -198,115 +524,3 @@ const LFAScreen = () => {
 };
 
 export default LFAScreen;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  contentContainer: {
-    paddingHorizontal: horizontalScale(16),
-  },
-  statsCard: {
-    marginTop: verticalScale(8),
-    borderRadius: moderateScale(14),
-    padding: moderateScale(14),
-  },
-  statRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  statLabel: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(12),
-  },
-  statValue: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(20),
-  },
-  divider: {
-    marginVertical: verticalScale(10),
-    height: 1,
-  },
-  sectionHeader: {
-    marginTop: verticalScale(20),
-    marginBottom: verticalScale(10),
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  sectionTitle: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(16),
-  },
-  sectionMeta: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(12),
-  },
-  slotsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: horizontalScale(8),
-  },
-  slotCard: {
-    flex: 1,
-    minHeight: verticalScale(78),
-    borderRadius: moderateScale(12),
-    borderWidth: 1,
-    padding: moderateScale(10),
-    justifyContent: 'space-between',
-  },
-  slotIndex: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(10),
-  },
-  slotName: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(12),
-  },
-  itemCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: moderateScale(12),
-    borderWidth: 1,
-    paddingVertical: verticalScale(10),
-    paddingHorizontal: horizontalScale(12),
-    marginBottom: verticalScale(8),
-  },
-  itemDot: {
-    width: moderateScale(10),
-    height: moderateScale(10),
-    borderRadius: moderateScale(5),
-    marginRight: horizontalScale(10),
-  },
-  itemInfo: {
-    flex: 1,
-  },
-  itemName: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(13),
-  },
-  itemDescription: {
-    marginTop: verticalScale(2),
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(11),
-  },
-  itemBadge: {
-    borderRadius: moderateScale(8),
-    borderWidth: 1,
-    paddingHorizontal: horizontalScale(10),
-    paddingVertical: verticalScale(6),
-    minWidth: horizontalScale(90),
-    alignItems: 'center',
-  },
-  itemBadgeText: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(10),
-  },
-  lfaDock: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-  },
-});

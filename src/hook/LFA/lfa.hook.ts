@@ -4,7 +4,10 @@ import {
   equipItem,
   unequipItem,
 } from '../../services/inventory/inventory.service';
-import { EquipItemPayload } from '../../services/inventory/inventory.types';
+import {
+  EquipItemPayload,
+  ILFAGameItem,
+} from '../../services/inventory/inventory.types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../store/authStore';
 import {
@@ -16,6 +19,13 @@ import {
   lfaClaim,
   lfaSubmit,
 } from '../../services/lfa/lfa.service';
+import { useEffect } from 'react';
+import { useLFAStore, EquippedItemMap } from '../../store/LFA/LFAStore';
+import { calcLFAItemStats, ITEM_CODES } from '../../constants/items';
+
+// ============================================================
+// INVENTORY HOOKS
+// ============================================================
 
 export const useLFAGameItems = () => {
   const uid = useAuthStore(state => state.user?.uid);
@@ -28,21 +38,39 @@ export const useLFAGameItems = () => {
 };
 
 /**
- * Equipped itemleri slot bilgisiyle birlikte getirir.
+ * Equipped LFA itemleri çeker ve LFAStore'a senkronize eder.
  */
 export const useEquippedLFAItems = (enabled = true) => {
   const uid = useAuthStore(state => state.user?.uid);
-  return useQuery({
+  const setEquippedItems = useLFAStore(state => state.setEquippedItems);
+
+  const query = useQuery({
     queryKey: ['equipped-items', uid, 'lfa'],
     queryFn: () => getEquippedLFAItems(uid!),
     enabled: !!uid && enabled,
     staleTime: 1000 * 60 * 5,
   });
+
+  // Equipped items değişince store'u güncelle (itemCode → level map)
+  useEffect(() => {
+    if (query.data?.data) {
+      const map: EquippedItemMap = {};
+      query.data.data.forEach((item: ILFAGameItem) => {
+        if (item.equippedSlot !== null) {
+          map[item.itemCode] = item.level ?? 0;
+        }
+      });
+      setEquippedItems(map);
+    }
+  }, [query.data, setEquippedItems]);
+
+  return query;
 };
 
-/**
- * Item equip mutation hook.
- */
+// ============================================================
+// EQUIP / UNEQUIP MUTATIONS
+// ============================================================
+
 export const useEquipItem = () => {
   const uid = useAuthStore(state => state.user?.uid);
   const queryClient = useQueryClient();
@@ -59,9 +87,6 @@ export const useEquipItem = () => {
   });
 };
 
-/**
- * Item unequip mutation hook.
- */
 export const useUnequipItem = () => {
   const uid = useAuthStore(state => state.user?.uid);
   const queryClient = useQueryClient();
@@ -76,26 +101,60 @@ export const useUnequipItem = () => {
   });
 };
 
+// ============================================================
+// CLAIM — ULTIMATE_MASTER çarpanı store'da hesaplanır
+// ============================================================
+
 export const useLFAClaim = () => {
   const queryClient = useQueryClient();
+  const claimStore = useLFAStore(state => state.claim);
+
   return useMutation({
-    mutationFn: (payload: LFAClaimPayload) => lfaClaim(payload),
+    mutationFn: async (_payload: LFAClaimPayload) => {
+      // Store'da claim() zaten ULTIMATE_MASTER çarpanını uygular ve final combo döner
+      const finalCombo = claimStore();
+      if (finalCombo <= 0) return { skipped: true };
+      return lfaClaim({ combo: finalCombo });
+    },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
     },
   });
 };
 
+// ============================================================
+// SUBMIT — MUGETSU_MASTER çarpanı frontend'de uygulanır
+// ============================================================
+
 export const useLFASubmit = () => {
   const queryClient = useQueryClient();
+  const equippedItems = useLFAStore(state => state.equippedItems);
+
   return useMutation({
-    mutationFn: (payload: LFASubmitPayload) => lfaSubmit(payload),
+    mutationFn: (payload: LFASubmitPayload) => {
+      let finalMr = payload.mr;
+
+      // MUGETSU_MASTER equipped ise mr çarpanı uygula
+      const mugetsuLevel = equippedItems[ITEM_CODES.MUGETSU_MASTER];
+      if (mugetsuLevel !== undefined) {
+        const stats = calcLFAItemStats(ITEM_CODES.MUGETSU_MASTER, mugetsuLevel);
+        if (stats?.mugetsuMultiplier) {
+          finalMr = payload.mr * stats.mugetsuMultiplier;
+        }
+      }
+
+      return lfaSubmit({ score: payload.score, mr: finalMr });
+    },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
       queryClient.invalidateQueries({ queryKey: ['lfa-stats'] });
     },
   });
 };
+
+// ============================================================
+// LFA STATS
+// ============================================================
 
 export const useUserLfaStats = () => {
   const uid = useAuthStore(state => state.user?.uid);

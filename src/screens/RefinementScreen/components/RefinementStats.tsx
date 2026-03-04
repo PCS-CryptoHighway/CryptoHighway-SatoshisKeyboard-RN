@@ -21,23 +21,23 @@ const RefinementStats: React.FC<Props> = ({
 }) => {
   const { t } = useTranslation();
 
-  if (isLoading) {
-    return (
-      <View style={styles.statsContainer}>
-        <Text style={styles.statsLabel}>
-          {t('refinement.loading', 'Loading preview...')}
-        </Text>
-      </View>
-    );
-  }
-
   if (!preview) {
+    if (isLoading) {
+      return (
+        <View style={styles.statsContainer}>
+          <Text style={styles.statsLabel}>
+            {t('refinement.loading', 'Loading preview...')}
+          </Text>
+        </View>
+      );
+    }
+
     return (
       <View style={styles.statsContainer}>
         <Text style={styles.statsLabel}>
           {t(
             'refinement.selectItemDesc',
-            'Select an item and drag it to the anvil to see refinement details.',
+            'Select an item to see refinement details.',
           )}
         </Text>
       </View>
@@ -75,6 +75,8 @@ const RefinementStats: React.FC<Props> = ({
       {/* Dynamic Item Stat Calculations */}
       {blueprint &&
         Object.keys(blueprint.baseStats).map(statKey => {
+          const statLabelKey =
+            blueprint.translationKey || `item_stats.${statKey}`;
           const currentStats = calculateItemStats(
             blueprint,
             preview.currentLevel,
@@ -84,10 +86,7 @@ const RefinementStats: React.FC<Props> = ({
           return (
             <View key={statKey} style={styles.statsRow}>
               <Text style={styles.statsLabel}>
-                {t(
-                  blueprint.translationKey || `item_stats.${statKey}`,
-                  statKey,
-                )}
+                {t(statLabelKey)}
               </Text>
               <Text style={styles.statsValue}>
                 {currentStats[statKey]} →{' '}

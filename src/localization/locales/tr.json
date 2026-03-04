@@ -3,6 +3,7 @@
     "signInGoogle": "Google ile giriş yap",
     "appName": "CryptoHighway",
     "or": "veya",
+    "search": "Ara",
     "searchPlaceholder": "Ara...",
     "price": "Fiyat",
     "close": "Kapat",
@@ -282,6 +283,7 @@
     },
     "username": {
       "header": "Kullanıcı adınızı belirleyin",
+      "subtitle": "Profiliniz için benzersiz bir kullanıcı adı seçin.",
       "placeholder": "Kullanıcı adı",
       "button": "Devam Et",
       "validation": {
@@ -359,7 +361,13 @@
       "insufficientFundsMessage": "Bu ögeyi satın almak için yeterli bakiyeniz yok.",
       "insufficientFundsBalance": "Bakiyeniz: {{balance}} {{currency}}",
       "insufficientFundsPrice": "Öge fiyatı: {{price}} {{currency}}"
-    }
+    },
+    "gasless": "Gasless",
+    "priceInfo": "Fiyat Bilgisi",
+    "rate": "Oran",
+    "priceImpact": "Fiyat Etkisi",
+    "minimumReceived": "Minimum Alınacak",
+    "limitTrigger": "Tetikleme Koşulu"
   },
   "terminalPro": {
     "detailTitle": "Parite Detayı"
@@ -662,6 +670,23 @@
     }
   },
   "lfa": {
+    "screen": {
+      "title": "LFA - Laser Focus Again",
+      "idleReset": "Oto Sıfırlama",
+      "combo": "Kombo",
+      "cps": "SBT",
+      "cpc": "TBT",
+      "autoPerSec": "oto / sn",
+      "perClick": "tık başına",
+      "tap": "tık",
+      "itemSlots": "Eşya Yuvaları",
+      "equip": "Kuşan",
+      "unequip": "Çıkar",
+      "notOwned": "Sahip Değilsin",
+      "slot": "SLOT",
+      "empty": "Boş",
+      "full": "Dolu"
+    },
     "stats": {
       "title": "🌙 İSTATİSTİKLERİM",
       "text": "LFA | Laser Focus! Again.",
@@ -715,6 +740,12 @@
       "todayPnl": "Günlük PNL"
     },
     "playMoney": "Oyun Parası"
+  },
+  "coinList": {
+    "filters": {
+      "favorites": "Favoriler",
+      "all": "Tümü"
+    }
   },
   "accountInfoScreen": {
     "registrationInfo": "Kayıt Bilgileri",
@@ -887,8 +918,14 @@
     "title": "Kripto Dünyasına Hoşgeldin",
     "subtitle": "Başlamak için HİÇBİR ŞEYE ihtiyacın yok!",
     "openLfa": "LFA'yı Aç",
+    "openMarket": "Marketi Aç",
+    "showcaseSlot": "Showcase\nSlot",
     "instantCombo": "Anlık Kombo",
     "instantComboDescription": "Hızlı LFA aksiyonu! Katılmak ve odaklanmanı test etmek için tıkla.",
+    "lfaCard": {
+      "title": "Anlık Kombo",
+      "click": "Tıkla"
+    },
     "signalCard": {
       "title": "Sinyalleri Uygula",
       "description": "İşlemlerini otomatize et. Uzman sinyallerini takip et ve anında pozisyon aç.",
@@ -899,6 +936,17 @@
       "description": "Gerçek Zamanlı Simülasyon. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
       "openPositions": "Açık Pozisyonlar:"
     }
+  },
+  "limitOrder": {
+    "title": "Limit Emri Düzenle",
+    "triggerPrice": "Tetik Fiyatı",
+    "useMarket": "Market Kullan",
+    "expiry": "Süre",
+    "never": "Asla",
+    "orderSummary": "Emir Özeti",
+    "triggerWhen": "Tetikleme Zamanı",
+    "save": "Kaydet",
+    "clear": "Temizle"
   },
   "pnlAnalysis": {
     "title": "PNL Analizi",
@@ -916,5 +964,22 @@
       "unrealizedPnl": "Unrealized PNL",
       "realizedPnl": "Realized PNL"
     }
+  },
+  "item_stats": {
+    "mugetsu_multiplier": "Mugetsu Carpani",
+    "cps_limit": "CPS Limiti",
+    "usd_multiplier": "USD Carpani"
+  },
+  "item_status": {
+    "usd_multiplier": "USD Carpani"
+  },
+  "swapDetail": {
+    "title": "İşlem Detayı",
+    "paid": "Ödenen",
+    "received": "Alınan",
+    "rate": "Oran",
+    "status": "Durum",
+    "date created": "Tarih",
+    "dismiss": "Kapat"
   }
 }

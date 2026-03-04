@@ -9,13 +9,12 @@ const BUTTON_SIZE = moderateScale(40);
 
 const ClaimButton = () => {
   const combo = useLFAStore(state => state.combo);
-  const claim = useLFAStore(state => state.claim);
   const { mutate: claimMutation } = useLFAClaim();
 
   const handleClaim = () => {
     if (combo <= 0) return;
+    // useLFAClaim içinde store.claim() çağrılır; combo hesaplanır ve sıfırlanır
     claimMutation({ combo });
-    claim();
   };
 
   return (

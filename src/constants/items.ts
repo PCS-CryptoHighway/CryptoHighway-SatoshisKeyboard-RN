@@ -29,3 +29,122 @@ export const ITEM_CODES = {
 } as const;
 
 export type ItemCode = (typeof ITEM_CODES)[keyof typeof ITEM_CODES];
+
+// ============================================================
+// LFA ITEMS — Statik tanım (frontend her itemi önceden bilir)
+// ============================================================
+
+export interface LFAItemDefinition {
+  itemCode: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  themeColor: string;
+  /** Her iteme özel stat etiketi (UI'da gösterilir) */
+  statLabel: string;
+}
+
+export const LFA_ITEMS: LFAItemDefinition[] = [
+  {
+    itemCode: ITEM_CODES.FIRE,
+    name: 'Fire',
+    description: 'Her 10 tıklamada otomatik CPS kazandırır.',
+    imageUrl:
+      'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fonegetsu.png?alt=media',
+    themeColor: '#FF4500',
+    statLabel: 'CPS per trigger',
+  },
+  {
+    itemCode: ITEM_CODES.ULTIMATE_MASTER,
+    name: 'Ultimate Master',
+    description: 'Claim ettiğindeki USD çarpanını katlar.',
+    imageUrl:
+      'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fultimate_master.png?alt=media',
+    themeColor: '#FFD700',
+    statLabel: 'USD Multiplier',
+  },
+  {
+    itemCode: ITEM_CODES.CPS_MASTER,
+    name: 'CPS Master',
+    description: "Tıklama hızını ölçüp CPC'yi (tıklama başına combo) artırır.",
+    imageUrl:
+      'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fcps_master.png?alt=media',
+    themeColor: '#00BFFF',
+    statLabel: 'Max CPC Limit',
+  },
+  {
+    itemCode: ITEM_CODES.MUGETSU_MASTER,
+    name: 'Mugetsu Master',
+    description: '3.7 saniyelik pencerede tüm tıklamalarını çarpar.',
+    imageUrl:
+      'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fmugetsu_master.png?alt=media',
+    themeColor: '#A855F7',
+    statLabel: 'Tap Multiplier',
+  },
+];
+
+// ============================================================
+// Blueprint hesaplama (backend formülü ile birebir aynı)
+// ============================================================
+
+const BLUEPRINTS: Record<
+  string,
+  {
+    baseStats: Record<string, number>;
+    standardScaling: number;
+    paragonScaling: number;
+  }
+> = {
+  ITM_104: {
+    baseStats: { cpsPerTrigger: 1.0, triggerEveryNClicks: 10 },
+    standardScaling: 0.5,
+    paragonScaling: 0.2,
+  },
+  ULTIMATE_MASTER: {
+    baseStats: { usdMultiplier: 20.0 },
+    standardScaling: 5.0,
+    paragonScaling: 1.0,
+  },
+  CPS_MASTER: {
+    baseStats: { cpsMaxLimit: 5 },
+    standardScaling: 2.0,
+    paragonScaling: 1.0,
+  },
+  MUGETSU_MASTER: {
+    baseStats: { mugetsuMultiplier: 2.0 },
+    standardScaling: 0.8,
+    paragonScaling: 0.5,
+  },
+};
+
+/**
+ * Bir LFA item'ının level'a göre istatistiklerini hesaplar.
+ * Backend'deki calculateItemStats ile aynı formülü kullanır.
+ */
+export const calcLFAItemStats = (
+  itemCode: string,
+  level: number,
+): Record<string, number> | null => {
+  const bp = BLUEPRINTS[itemCode];
+  if (!bp) return null;
+
+  const stdLevels = Math.min(level, 10);
+  const paragonLevels = Math.max(0, level - 10);
+  const stats: Record<string, number> = {};
+
+  for (const [stat, base] of Object.entries(bp.baseStats)) {
+    if (stat === 'triggerEveryNClicks') {
+      stats[stat] = base;
+      continue;
+    }
+    stats[stat] = Number(
+      (
+        base +
+        stdLevels * bp.standardScaling +
+        paragonLevels * bp.paragonScaling
+      ).toFixed(4),
+    );
+  }
+
+  return stats;
+};

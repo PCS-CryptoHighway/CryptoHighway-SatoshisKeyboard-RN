@@ -12,7 +12,8 @@
       "description": "Waiting for network...",
       "reconnecting": "Reconnecting..."
     },
-    "error": "Error"
+    "error": "Error",
+    "locked": "Coming soon"
   },
   "onboarding": {
     "title": "Welcome to CryptoHighway",
@@ -438,6 +439,7 @@
     "all": "All"
   },
   "leaderboard": {
+    "title": "Leaderboard",
     "range": {
       "daily": "Daily",
       "weekly": "Weekly",
@@ -632,6 +634,23 @@
     }
   },
   "lfa": {
+    "screen": {
+      "title": "LFA - Laser Focus Again",
+      "idleReset": "Idle reset",
+      "combo": "Combo",
+      "cps": "CPS",
+      "cpc": "CPC",
+      "autoPerSec": "auto / sec",
+      "perClick": "per click",
+      "tap": "tap",
+      "itemSlots": "Item Slots",
+      "equip": "Equip",
+      "unequip": "Unequip",
+      "notOwned": "Not owned",
+      "slot": "SLOT",
+      "empty": "Empty",
+      "full": "Full"
+    },
     "stats": {
       "title": "🌙 MY STATS",
       "text": "LFA | Laser Focus! Again.",
@@ -695,7 +714,9 @@
   "accountInfoScreen": {
     "registrationInfo": "Registration Info",
     "verifications": "Verifications",
-    "security": "Security"
+    "security": "Security",
+    "registrationDate": "Registration Date",
+    "verified": "Verified"
   },
   "routeTitle": {
     "accountInfo": "Account Info",
@@ -848,7 +869,9 @@
         "title": "Inventory",
         "items": "Items",
         "nfts": "NFTs (Soon)"
-      }
+      },
+      "purchase": "Subscribe",
+      "settings": "Settings"
     }
   },
   "activity": {
@@ -924,6 +947,31 @@
       "filled": "Order is fully completed",
       "closedExpired": "Order was cancelled or expired"
     }
+  },
+  "pnlAnalysis": {
+    "title": "PNL Analysis",
+    "filters": {
+      "all": "All",
+      "24h": "24h",
+      "7d": "7d",
+      "1m": "1m",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "pnl": {
+      "balance": "Balance",
+      "totalPnl": "Total PNL",
+      "unrealizedPnl": "Unrealized PNL",
+      "realizedPnl": "Realized PNL"
+    }
+  },
+  "item_stats": {
+    "mugetsu_multiplier": "Mugetsu Multiplier",
+    "cps_limit": "CPS Limit",
+    "usd_multiplier": "USD Multiplier"
+  },
+  "item_status": {
+    "usd_multiplier": "USD Multiplier"
   },
   "swapDetail": {
     "title": "Transaction Detail",
