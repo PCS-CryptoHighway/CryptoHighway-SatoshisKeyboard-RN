@@ -709,6 +709,7 @@
     "releasePnl": "PnL'i Serbest Bırak"
   },
   "walletScreen": {
+    "title": "Cüzdan",
     "header": {
       "description": "Tahmini Toplam Değer",
       "todayPnl": "Günlük PNL"

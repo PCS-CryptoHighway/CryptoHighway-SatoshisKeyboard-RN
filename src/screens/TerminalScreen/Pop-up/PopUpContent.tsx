@@ -22,6 +22,8 @@ import { COLORS } from '../../../theme/colors';
 import { SheetAPI, useSheetStore } from '../../../store/sheetStore';
 import { usePopupStore } from '../../../store/popupStore';
 import { useWallet } from '../../../hook/profile/profile.hook';
+import { useUserItem } from '../../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../../constants/items';
 import { AppError } from '../../../utils/error';
 import { getCurrencySymbol, formatNumberShort } from '../../../utils/price';
 import { ItemDetailBody } from '../../../components/Sheet/ItemDetailBody';
@@ -41,6 +43,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
   const { mutateAsync: buyStoreItemAsync, isPending: isBuyPending } =
     useBuyStoreItem(item.id);
   const { data: wallet } = useWallet();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
   const presentSheet = useSheetStore(state => state.present);
 
   const handleNoteFocus = () => {
@@ -147,7 +150,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         const isGold = appError.code === 'INSUFFICIENT_GOLD';
         const currencySymbol = getCurrencySymbol(isGold ? 'GOLD' : 'USD');
         const userBalance = isGold
-          ? wallet?.goldBalance ?? '0'
+          ? String(goldItem?.quantity ?? '0')
           : wallet?.usdBalance ?? '0';
 
         SheetAPI.replace('notice', {
@@ -193,7 +196,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
       ) {
         const userBalance =
           item.currency === 'GOLD'
-            ? wallet?.goldBalance ?? '0'
+            ? String(goldItem?.quantity ?? '0')
             : wallet?.usdBalance ?? '0';
         const currencySymbol = getCurrencySymbol(item.currency);
 

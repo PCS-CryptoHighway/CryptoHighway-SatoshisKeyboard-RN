@@ -6,7 +6,6 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 export type ModuleId =
   | 'Terminal'
   | 'Market'
-  | 'LFA'
   | 'Signal'
   | 'CryptoHighway'
   | 'FightArena'
@@ -31,13 +30,6 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
     id: 'Market',
     label: 'Market',
     state: 'active',
-  },
-  LFA: {
-    id: 'LFA',
-    label: 'LFA',
-    state: 'locked',
-    lockMessage:
-      'Training grounds are under maintenance. Prepare your lasers for the upcoming challenges!',
   },
   Signal: {
     id: 'Signal',

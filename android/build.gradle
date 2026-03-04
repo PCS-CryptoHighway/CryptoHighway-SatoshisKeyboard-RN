@@ -11,8 +11,13 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        flatDir {
-            dirs "${project(':unityLibrary').projectDir}/libs"
+        // Unity: unityLibrary klasörü varsa libs dizinini ekle, yoksa atla.
+        def unityLibDir = new File(rootProject.projectDir, 'unityLibrary')
+        def useUnity = rootProject.hasProperty("useUnity") && rootProject.property("useUnity") == "true"
+        if (useUnity && unityLibDir.exists()) {
+            flatDir {
+                dirs "${unityLibDir}/libs"
+            }
         }
     }
     dependencies {

@@ -90,10 +90,10 @@ export const getWallet = async (id: string) => {
     logger.info('getWallet success', {
       id,
       usdBalance: data.usdBalance,
-      goldBalance: data.goldBalance,
       usdReserved: data.usdReserved,
-      goldReserved: data.goldReserved,
-      btcBalance: data.btcBalance,
+      mode: data.mode,
+      distributionType: data.distributionType,
+      pools: data.poolBalances?.length,
     });
     return data;
   } catch (error) {

@@ -18,7 +18,7 @@ import Animated, {
   withDelay,
   withTiming,
 } from 'react-native-reanimated';
-import UnityView, { UnityViewRef } from './UnityView';
+import UnityView, { UnityViewRef, isUnityNativeAvailable } from './UnityView';
 import { useUnityStore } from '../store/unityStore';
 import { useAppStore } from '../store/appStore';
 import {
@@ -36,6 +36,10 @@ const OVERLAY_FADE_IN_MS = 200;
 const OVERLAY_FADE_OUT_MS = 350;
 
 const UnityGameLayer: React.FC = () => {
+  if (!isUnityNativeAvailable) {
+    return null;
+  }
+
   const unityRef = useRef<UnityViewRef>(null);
   const activeScene = useUnityStore(s => s.activeScene);
   const sceneReady = useUnityStore(s => s.sceneReady);

@@ -15,7 +15,7 @@ export type ApiClientOptions = {
   baseURL: string;
   getToken?: () => string | undefined | Promise<string | undefined>;
   defaultHeaders?: Record<string, string>;
-  timeoutMs?: number; // default: 15000
+  timeoutMs?: number; // default: 30000
 };
 
 export type UrlParams = {
@@ -65,13 +65,13 @@ export class ApiClient {
   private timeoutMs: number;
 
   constructor(opts: ApiClientOptions) {
-    this.baseURL = opts.baseURL.replace(/\/+$/, '');
+    this.baseURL = normalizeBaseURL(opts.baseURL);
     this.getToken = opts.getToken;
     this.defaultHeaders = {
       'Content-Type': 'application/json',
       ...(opts.defaultHeaders ?? {}),
     };
-    this.timeoutMs = opts.timeoutMs ?? 15000;
+    this.timeoutMs = opts.timeoutMs ?? 30000;
   }
 
   // ------ OVERLOADS ------
@@ -122,12 +122,8 @@ export class ApiClient {
           : JSON.stringify(body),
     };
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
-
     try {
-      const res = await fetch(url, { ...init, signal: controller.signal });
-      clearTimeout(timer);
+      const res = await this.fetchWithRetry(url, init);
       // 204: veri yok -> data: undefined döndür (Ok yerine pratikte "boş başarı")
       if (res.status === 204) {
         return { data: undefined as unknown as T, error: undefined };
@@ -201,7 +197,6 @@ export class ApiClient {
       // Backend data sarmalamadıysa: payload'ı direkt data olarak döndür
       return { data: payload as T, error: undefined };
     } catch (e: any) {
-      clearTimeout(timer);
       const isAbort = e?.name === 'AbortError';
       const errorPayload = {
         message: isAbort ? 'Request timed out' : e?.message ?? 'Network error',
@@ -218,6 +213,38 @@ export class ApiClient {
         data: undefined,
         error: errorPayload,
       };
+    }
+  }
+
+  private async fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
+    try {
+      return await this.fetchWithTimeout(url, init);
+    } catch (error: any) {
+      const isAbort = error?.name === 'AbortError';
+      const isNetworkError =
+        typeof error?.message === 'string' &&
+        error.message.toLowerCase().includes('network request failed');
+
+      if (!isAbort && !isNetworkError) {
+        throw error;
+      }
+
+      // Mobilde DNS/TLS gecikmelerinde ilk deneme timeout olabilir.
+      // Kisa bekleme sonrasi 1 kez daha dene.
+      await new Promise<void>(resolve => {
+        setTimeout(() => resolve(), 350);
+      });
+      return this.fetchWithTimeout(url, init);
+    }
+  }
+
+  private async fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    try {
+      return await fetch(url, { ...init, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -266,6 +293,13 @@ function safeJsonParse(text: string) {
   } catch {
     return text;
   }
+}
+
+function normalizeBaseURL(baseURL: string): string {
+  return String(baseURL ?? '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\/+$/, '');
 }
 
 export const apiClient = new ApiClient({

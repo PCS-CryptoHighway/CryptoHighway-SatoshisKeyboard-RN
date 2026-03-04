@@ -3,11 +3,14 @@ import { ItemMetadata } from '../../store/LFA/types';
 export interface IUserItem {
   id: string;
   itemId: string;
+  itemCode?: string;
   quantity: number;
   availableQuantity: number;
   name: string;
   description: string;
   imageUrl: string;
+  level?: number;
+  consumable?: boolean;
   createdAt: string;
 }
 

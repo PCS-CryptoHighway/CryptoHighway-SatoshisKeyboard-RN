@@ -14,7 +14,8 @@ const WalletHeader: React.FC = () => {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { data: wallet } = useWallet();
-  const btcBalance = wallet?.btcBalance ?? '0';
+  // btcBalance removed - showing usdBalance as main header value
+  const usdBalance = wallet?.usdBalance ?? '0';
   return (
     <View style={styles.container}>
       <Text style={[styles.description, { color: theme.colors.text.muted }]}>
@@ -23,7 +24,7 @@ const WalletHeader: React.FC = () => {
       <Spacer height={verticalScale(10)} />
       <View style={styles.btcBalanceContainer}>
         <Text style={[styles.btcBalance, { color: theme.colors.onBackground }]}>
-          {btcBalance}
+          {usdBalance}
         </Text>
         <Spacer width={horizontalScale(16)} />
         <Text
@@ -32,12 +33,12 @@ const WalletHeader: React.FC = () => {
             { color: theme.colors.onBackground },
           ]}
         >
-          BTC
+          USD
         </Text>
       </View>
       <Spacer height={verticalScale(10)} />
       <Text style={[styles.todayPnl, { color: theme.colors.onBackground }]}>
-        {t('walletScreen.header.todayPnl')} {wallet?.pnl.total.percentage}%
+        {t('walletScreen.header.todayPnl')}
       </Text>
     </View>
   );

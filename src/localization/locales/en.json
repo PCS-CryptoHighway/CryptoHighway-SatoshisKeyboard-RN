@@ -679,6 +679,7 @@
     "releasePnl": "Release PnL"
   },
   "walletScreen": {
+    "title": "Wallet",
     "header": {
       "description": "Est. Total Value",
       "todayPnl": "Today PNL"

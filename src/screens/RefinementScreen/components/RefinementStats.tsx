@@ -1,15 +1,24 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { styles } from '../styles';
-import { RefinementPreview } from '../../../services/refinement/refinement.types';
+import {
+  ItemStatBlueprint,
+  RefinementPreview,
+} from '../../../services/refinement/refinement.types';
 import { useTranslation } from 'react-i18next';
+import { calculateItemStats } from '../../../utils/refinementUtils';
 
 interface Props {
   preview: RefinementPreview | null;
   isLoading: boolean;
+  blueprint: ItemStatBlueprint | null;
 }
 
-const RefinementStats: React.FC<Props> = ({ preview, isLoading }) => {
+const RefinementStats: React.FC<Props> = ({
+  preview,
+  isLoading,
+  blueprint,
+}) => {
   const { t } = useTranslation();
 
   if (isLoading) {
@@ -62,6 +71,33 @@ const RefinementStats: React.FC<Props> = ({ preview, isLoading }) => {
         </Text>
         <Text style={styles.statsValue}>{preview.goldCost} Gold</Text>
       </View>
+
+      {/* Dynamic Item Stat Calculations */}
+      {blueprint &&
+        Object.keys(blueprint.baseStats).map(statKey => {
+          const currentStats = calculateItemStats(
+            blueprint,
+            preview.currentLevel,
+          );
+          const nextStats = calculateItemStats(blueprint, preview.nextLevel);
+
+          return (
+            <View key={statKey} style={styles.statsRow}>
+              <Text style={styles.statsLabel}>
+                {t(
+                  blueprint.translationKey || `item_stats.${statKey}`,
+                  statKey,
+                )}
+              </Text>
+              <Text style={styles.statsValue}>
+                {currentStats[statKey]} →{' '}
+                <Text style={styles.statsValueHighlight}>
+                  {nextStats[statKey]}
+                </Text>
+              </Text>
+            </View>
+          );
+        })}
     </View>
   );
 };

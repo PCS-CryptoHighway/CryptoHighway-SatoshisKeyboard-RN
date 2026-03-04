@@ -17,12 +17,14 @@ import { useUserItems } from '../../hook/inventory/inventory.hook';
 import {
   useRefinementPreview,
   useRefine,
+  useRefinementBlueprints,
 } from '../../hook/refinement/useRefinement';
 import { RefinementItem } from './types';
 import { styles } from './styles';
 import AnvilMechanic from './components/AnvilMechanic';
 import RefinementStats from './components/RefinementStats';
 import { IMAGES } from '../../constants/images';
+import { COLORS } from '../../theme/colors';
 
 const RefinementScreen = () => {
   const { top } = useSafeAreaInsets();
@@ -34,10 +36,33 @@ const RefinementScreen = () => {
 
   // Data fetching
   const { data: inventoryData, isLoading: isLoadingInventory } = useUserItems();
+  const { data: blueprints, isLoading: isLoadingBlueprints } =
+    useRefinementBlueprints();
+
+  const rawInventoryItems = useMemo(
+    () => inventoryData?.pages.flatMap(p => p.data) ?? [],
+    [inventoryData],
+  );
+
   const userItems: RefinementItem[] = useMemo(() => {
-    return (inventoryData?.pages.flatMap(p => p.data) ||
-      []) as unknown as RefinementItem[];
-  }, [inventoryData]);
+    return rawInventoryItems
+      .filter((item: any) => !!item?.itemCode)
+      .filter((item: any) => (blueprints ? !!blueprints[item.itemCode] : true))
+      .map((raw: any) => ({
+        id: raw.id,
+        itemCode: raw.itemCode,
+        name: raw.name,
+        description: raw.description,
+        imageUrl: raw.imageUrl,
+        level: raw.level ?? 0,
+        quantity: raw.quantity ?? 0,
+      }));
+  }, [rawInventoryItems, blueprints]);
+
+  const hasInventoryButNoItemCode = useMemo(() => {
+    if (rawInventoryItems.length === 0) return false;
+    return rawInventoryItems.every((item: any) => !item?.itemCode);
+  }, [rawInventoryItems]);
 
   // Refinement hooks
   const {
@@ -108,7 +133,7 @@ const RefinementScreen = () => {
           style={styles.inventoryImage}
         />
         <Text style={styles.inventoryName} numberOfLines={2}>
-          {item.name} {item.level ? `+${item.level}` : ''}
+          {item.name}
         </Text>
       </Pressable>
     );
@@ -122,25 +147,35 @@ const RefinementScreen = () => {
       />
 
       <View style={styles.content}>
-        <Text style={styles.title}>{t('refinement.forge', 'The Forge')}</Text>
-        <Text style={styles.subtitle}>
-          {t(
-            'refinement.forgeDesc',
-            'Select an item and drag it to the anvil.',
-          )}
-        </Text>
+        <View style={styles.smithCard}>
+          <Image source={IMAGES.anvil} style={styles.smithImage} />
+          <View style={styles.smithTextContainer}>
+            <Text style={styles.title}>Onegetsu</Text>
+            <Text style={styles.subtitle}>
+              {t(
+                'refinement.forgeDesc',
+                'Select an item and drag it to the anvil.',
+              )}
+            </Text>
+          </View>
+        </View>
 
         {/* Inventory List */}
         <View style={styles.inventoryContainer}>
           <Text style={styles.sectionTitle}>
             {t('refinement.yourItems', 'Your Items')}
           </Text>
-          {isLoadingInventory ? (
-            <ActivityIndicator color={styles.title.color} />
+          {isLoadingInventory || isLoadingBlueprints ? (
+            <ActivityIndicator color={COLORS.cyan} />
           ) : userItems.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyText}>
-                {t('refinement.noItems', 'You have no items to refine.')}
+                {hasInventoryButNoItemCode
+                  ? t(
+                      'refinement.noItemsBackend',
+                      'Inventory loaded but itemCode is missing in /users/:id/items response.',
+                    )
+                  : t('refinement.noItems', 'You have no items to refine.')}
               </Text>
             </View>
           ) : (
@@ -168,10 +203,14 @@ const RefinementScreen = () => {
           isProcessing={isRefining}
         />
 
-        {/* Stats & Actions */}
         <RefinementStats
           preview={previewData ?? null}
           isLoading={isLoadingPreview || isFetchingPreview}
+          blueprint={
+            selectedItem && blueprints
+              ? blueprints[selectedItem.itemCode]
+              : null
+          }
         />
 
         <Pressable

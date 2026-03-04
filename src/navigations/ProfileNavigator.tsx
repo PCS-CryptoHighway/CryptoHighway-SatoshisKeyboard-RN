@@ -60,7 +60,7 @@ const ProfileNavigator = () => {
       <Stack.Screen
         name="Wallet"
         component={WalletScreen}
-        options={{ header: renderHeader, headerTitle: t('wallet', 'Wallet') }}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Settings"

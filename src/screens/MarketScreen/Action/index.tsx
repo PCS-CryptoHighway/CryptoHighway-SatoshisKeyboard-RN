@@ -16,6 +16,8 @@ import {
   useHarvestProfitsCost,
 } from '../../../hook/market/market.hook';
 import { useWallet } from '../../../hook/profile/profile.hook';
+import { useUserItem } from '../../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../../constants/items';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { TerminalTabParamList } from '../../../navigations/types';
 import { AppError } from '../../../utils/error';
@@ -99,6 +101,7 @@ const ActionPanel = () => {
   } = useHarvestProfitsCost();
   const harvestMutation = useHarvestProfits();
   const { data: wallet } = useWallet();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
   const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
 
   const openInsufficientDialog = useCallback(
@@ -108,7 +111,7 @@ const ActionPanel = () => {
 
       const isGold = type === 'GOLD';
       const currentBalance = isGold
-        ? wallet?.goldBalance ?? '0'
+        ? String(goldItem?.quantity ?? '0')
         : wallet?.usdBalance ?? '0';
 
       const currencyName = isGold ? 'GOLD' : 'USD';
@@ -158,7 +161,7 @@ const ActionPanel = () => {
         );
       }, 100);
     },
-    [navigation, wallet],
+    [navigation, wallet, goldItem],
   );
 
   const handleOrderError = useCallback(

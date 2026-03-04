@@ -7,6 +7,7 @@ import TabBarHeader from './components/TabBarHeader';
 import { View, Text, StyleSheet } from 'react-native';
 import ActivityScreen from '../screens/ActivityScreen';
 import ProfileNavigator from './ProfileNavigator';
+import LFAScreen from '../screens/LFAScreen';
 import { triggerFullRefresh } from '../store/refreshStore';
 import {
   useModuleStore,
@@ -242,6 +243,15 @@ const TerminalNavigator = () => {
         />
 
         {/* Hidden tabs */}
+        <Tab.Screen
+          name="LFA"
+          component={LFAScreen}
+          options={{
+            headerShown: false,
+            tabBarButton: () => null,
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
         <Tab.Screen
           name="Profile"
           component={ProfileNavigator}

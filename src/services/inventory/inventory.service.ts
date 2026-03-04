@@ -122,3 +122,45 @@ export const unequipItem = async (
     throw toAppError(error);
   }
 };
+
+/**
+ * Belirli bir item code'una sahip kullanıcının item'ini getirir.
+ * Backend filter-parser query syntax'ı kullanır: item.itemCode==CODE
+ */
+export const getUserItemByCode = async (
+  userId: string,
+  itemCode: string,
+  level: number = 0,
+) => {
+  try {
+    const response = await apiClient.get<unknown>(`/users/${userId}/items`, {
+      params: {
+        query: `item.itemCode==${itemCode}`,
+        limit: 10,
+      },
+    });
+    if (response.error) {
+      logger.error('getUserItemByCode error', response.error);
+      throw toAppError(response.error);
+    }
+    // Backend returns { data: IUserItem[], cursor, limit }
+    // apiClient may unwrap the outer envelope, so handle both cases
+    const rawData = response.data as any;
+    const items: IUserItem[] = Array.isArray(rawData)
+      ? rawData
+      : Array.isArray(rawData?.data)
+      ? rawData.data
+      : [];
+
+    const match = items.find(i => ((i as any).level ?? 0) === level) ?? null;
+    logger.info('getUserItemByCode success', {
+      userId,
+      itemCode,
+      found: !!match,
+    });
+    return match;
+  } catch (error) {
+    logger.error('getUserItemByCode error', error);
+    throw toAppError(error);
+  }
+};

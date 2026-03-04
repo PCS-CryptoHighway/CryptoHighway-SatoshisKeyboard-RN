@@ -7,9 +7,15 @@ import {
   StyleSheet,
   ViewStyle,
   StyleProp,
+  Platform,
+  UIManager,
+  View,
 } from 'react-native';
 
 const { UnityModule } = NativeModules;
+export const isUnityNativeAvailable =
+  Platform.OS === 'android' &&
+  Boolean(UIManager.getViewManagerConfig?.('UnityView'));
 
 interface UnityViewProps extends ViewProps {
   onUnityMessage?: (message: string) => void;
@@ -22,24 +28,29 @@ export interface UnityViewRef {
   resume: () => void;
 }
 
-const NativeUnityView = requireNativeComponent<UnityViewProps>('UnityView');
+const NativeUnityView = isUnityNativeAvailable
+  ? requireNativeComponent<UnityViewProps>('UnityView')
+  : View;
 
 const UnityView = forwardRef<UnityViewRef, UnityViewProps>(
   ({ onUnityMessage, style, ...props }, ref) => {
     
     useImperativeHandle(ref, () => ({
       postMessage: (gameObject: string, methodName: string, message: string) => {
-        UnityModule.postMessage(gameObject, methodName, message);
+        UnityModule?.postMessage?.(gameObject, methodName, message);
       },
       pause: () => {
-        UnityModule.pause();
+        UnityModule?.pause?.();
       },
       resume: () => {
-        UnityModule.resume();
-      }
+        UnityModule?.resume?.();
+      },
     }));
 
     useEffect(() => {
+      if (!UnityModule) {
+        return;
+      }
       const listener = DeviceEventEmitter.addListener('onUnityMessage', (message) => {
         if (onUnityMessage) {
           onUnityMessage(message);

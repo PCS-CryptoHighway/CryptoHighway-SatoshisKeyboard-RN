@@ -5,5 +5,11 @@ rootProject.name = 'CryptoHighway'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
 
-include ':unityLibrary'
-project(':unityLibrary').projectDir=new File(rootProject.projectDir, './unityLibrary')
+// Unity: varsayilan kapali. Sadece -PuseUnity=true verilirse include edilir.
+// Ornek: ./gradlew assembleRelease -PuseUnity=true
+def unityLibDir = new File(rootProject.projectDir, './unityLibrary')
+def useUnity = (settings.hasProperty("useUnity") && settings.getProperty("useUnity") == "true")
+if (useUnity && unityLibDir.exists()) {
+    include ':unityLibrary'
+    project(':unityLibrary').projectDir = unityLibDir
+}

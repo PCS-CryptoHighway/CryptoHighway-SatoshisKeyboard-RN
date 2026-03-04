@@ -13,9 +13,10 @@ import {
 
 type LFAProps = {
   style?: StyleProp<ViewStyle>;
+  disableRemoteSync?: boolean;
 };
 
-const LFA: React.FC<LFAProps> = ({ style: _style }) => {
+const LFA: React.FC<LFAProps> = ({ style: _style, disableRemoteSync = false }) => {
   const setItems = useLFAStore(state => state.setItems);
   const tick = useLFAStore(state => state.tick);
   const cps = useLFAStore(state => state.cps);
@@ -24,13 +25,13 @@ const LFA: React.FC<LFAProps> = ({ style: _style }) => {
   const previousTimeRef = useRef<number | undefined>(undefined);
   const cpsRef = useRef<number>(cps);
 
-  const { data: equippedItemsData } = useEquippedLFAItems();
+  const { data: equippedItemsData } = useEquippedLFAItems(!disableRemoteSync);
 
   useEffect(() => {
-    if (equippedItemsData?.data) {
+    if (!disableRemoteSync && equippedItemsData?.data) {
       setItems(equippedItemsData.data);
     }
-  }, [equippedItemsData, setItems]);
+  }, [disableRemoteSync, equippedItemsData, setItems]);
 
   useEffect(() => {
     cpsRef.current = cps;

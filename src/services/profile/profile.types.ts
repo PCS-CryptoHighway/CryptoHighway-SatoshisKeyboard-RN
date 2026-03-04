@@ -29,15 +29,45 @@ export interface ICreateProfile {
   avatarUrl?: string;
 }
 
+export type WalletPool = 'MAIN' | 'ACTIVITY' | 'TERMINAL' | 'MARKET';
+export type WalletMode = 'CROSS' | 'ISOLATED';
+export type DistributionType = 'MANUAL' | 'AUTOMATIC';
+export type SolanaLinkStatus = 'NONE' | 'LINKED' | 'REVOKED';
+
+export interface IWalletPoolBalance {
+  id: string;
+  walletId: string;
+  pool: WalletPool;
+  usdBalance: string;
+  usdReserved: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface IWalletDistribution {
+  id: string;
+  walletId: string;
+  pool: WalletPool;
+  percentage: number;
+}
+
 export interface IWallet {
   id: string;
   userId: string;
+  mode: WalletMode;
+  distributionType: DistributionType;
+  // Computed totals (sum of all pools)
   usdBalance: string;
-  goldBalance: string;
   usdReserved: string;
-  goldReserved: string;
-  btcBalance: string;
-  pnl: WalletPnl;
+  // Solana
+  solanaPublicKey: string | null;
+  solanaLinkStatus: SolanaLinkStatus;
+  // Pools
+  poolBalances: IWalletPoolBalance[];
+  distributions: IWalletDistribution[];
+  // Timestamps
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface WalletPnl {
@@ -46,10 +76,6 @@ export interface WalletPnl {
     percentage: number;
   };
   usd: {
-    amount: string;
-    percentage: number;
-  };
-  gold: {
     amount: string;
     percentage: number;
   };

@@ -30,12 +30,12 @@ export const useLFAGameItems = () => {
 /**
  * Equipped itemleri slot bilgisiyle birlikte getirir.
  */
-export const useEquippedLFAItems = () => {
+export const useEquippedLFAItems = (enabled = true) => {
   const uid = useAuthStore(state => state.user?.uid);
   return useQuery({
     queryKey: ['equipped-items', uid, 'lfa'],
     queryFn: () => getEquippedLFAItems(uid!),
-    enabled: !!uid,
+    enabled: !!uid && enabled,
     staleTime: 1000 * 60 * 5,
   });
 };

@@ -34,16 +34,7 @@ const ActivityScreen: React.FC = () => {
   const setSelectedModule = useModuleStore(state => state.setSelectedModule);
 
   const handleOpenLfa = () => {
-    const config = MODULE_REGISTRY.LFA;
-    if (config.state === 'locked') {
-      navigateTo('LockScreen', {
-        title: config.label,
-        subtitle: config.lockMessage || '',
-      });
-      return;
-    }
-    setSelectedModule('LFA');
-    navigateTo('ModuleMain');
+    navigateTo('LFA');
   };
 
   const handleOpenSignal = () => {

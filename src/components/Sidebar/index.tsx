@@ -263,7 +263,10 @@ const Sidebar = () => {
                 iconName="chart-circle"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.train.lfa')}
-                onPress={() => handleSelectModule('LFA')}
+                onPress={() => {
+                  close();
+                  navigation.navigate('LFA');
+                }}
               />
             </View>
 

@@ -179,10 +179,11 @@ const UserDetailScreen = () => {
                 theme={theme}
               />
               <DetailRow
-                label="Gold"
-                value={`${wallet.goldBalance} g`}
+                label="Reserved"
+                value={`${wallet.usdReserved} USD`}
                 theme={theme}
               />
+              <DetailRow label="Mode" value={wallet.mode} theme={theme} />
             </>
           ) : (
             <Text style={{ color: theme.colors.text.muted }}>

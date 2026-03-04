@@ -72,6 +72,7 @@ def enableProguardInReleaseBuilds = false
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+def useUnity = project.hasProperty("useUnity") && project.property("useUnity") == "true"
 
 android {
     ndkVersion rootProject.ext.ndkVersion
@@ -102,6 +103,19 @@ android {
             }
         }
     }
+    // Unity: unityLibrary varsa src/unity/java devreye girer (tam implementasyon).
+    // unityLibrary yoksa src/main/java'daki stub'lar kullanılır. Hiç patlamaz.
+    sourceSets {
+        main {
+            if (useUnity && findProject(':unityLibrary') != null) {
+                java.exclude 'com/cryptohighwayrn/unity/**'
+                java.exclude 'com/cryptohighwayrn/MainActivity.kt'
+                java.exclude 'com/cryptohighwayrn/MainApplication.kt'
+                java.srcDirs += ['src/unity/java']
+            }
+        }
+    }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
@@ -125,6 +139,8 @@ dependencies {
     } else {
         implementation jscFlavor
     }
-    implementation project(':unityLibrary')
-    implementation fileTree(dir: project(':unityLibrary').getProjectDir().toString() + ('/libs'), include: ['*.jar'])
+    if (useUnity && findProject(':unityLibrary') != null) {
+        implementation project(':unityLibrary')
+        implementation fileTree(dir: project(':unityLibrary').getProjectDir().toString() + ('/libs'), include: ['*.jar'])
+    }
 }

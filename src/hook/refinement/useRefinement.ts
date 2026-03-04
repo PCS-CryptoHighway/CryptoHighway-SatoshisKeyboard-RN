@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  getRefinementBlueprints,
   getRefinementPreview,
   refineItem,
 } from '../../services/refinement/refinement.service';
@@ -9,6 +10,7 @@ export const refinementKeys = {
   all: ['refinement'] as const,
   preview: (userItemId: string) =>
     [...refinementKeys.all, 'preview', userItemId] as const,
+  blueprints: ['refinement-blueprints'] as const,
 };
 
 /**
@@ -21,6 +23,17 @@ export const useRefinementPreview = (userItemId: string | null) => {
     enabled: !!userItemId,
     // Preview verisi anlık değişebilir (para veya level değişince), bu yüzden staleTime 0
     staleTime: 0,
+  });
+};
+
+/**
+ * Sistemdeki tüm refinement item blueprint (stat çarpan) verisini getirir.
+ */
+export const useRefinementBlueprints = () => {
+  return useQuery({
+    queryKey: refinementKeys.blueprints,
+    queryFn: getRefinementBlueprints,
+    staleTime: 1000 * 60 * 60, // 1 hour caching
   });
 };
 

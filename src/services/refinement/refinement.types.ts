@@ -28,3 +28,11 @@ export interface RefineItemPayload {
   copyItemUserItemId?: string;
   boostItemCount?: number;
 }
+
+export interface ItemStatBlueprint {
+  itemCode: string;
+  baseStats: Record<string, number>;
+  standardScaling: number;
+  paragonScaling: number;
+  translationKey?: string;
+}

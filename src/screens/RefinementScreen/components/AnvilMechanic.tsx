@@ -84,7 +84,7 @@ const AnvilMechanic: React.FC<Props> = ({
     <View style={styles.anvilArea}>
       <Animated.View style={[animatedAnvilStyle]}>
         <Image
-          source={IMAGES.equipment}
+          source={IMAGES.anvil}
           style={[styles.anvilImage, isProcessing && styles.anvilActive]}
           resizeMode="contain"
         />

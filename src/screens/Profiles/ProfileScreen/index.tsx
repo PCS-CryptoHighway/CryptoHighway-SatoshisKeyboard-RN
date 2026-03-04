@@ -24,7 +24,11 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import Spacer from '../../../components/Spacer';
 import { useWallet, useFriends } from '../../../hook/profile/profile.hook';
-import { useUserItems } from '../../../hook/inventory/inventory.hook';
+import {
+  useUserItems,
+  useUserItem,
+} from '../../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../../constants/items';
 import { useLatestNotifications } from '../../../hook/notification.hook';
 import { NotificationTopic } from '../../../services/notification/notification.types';
 import { triggerFullRefresh } from '../../../store/refreshStore';
@@ -49,11 +53,12 @@ const ProfileScreen = () => {
     isLoading: isWalletLoading,
     isError: isWalletError,
   } = useWallet();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
 
   const walletBalance = React.useMemo(() => {
     if (isWalletLoading) return '...';
     if (!wallet || isWalletError) return '0 USD';
-    return `${wallet.btcBalance ?? '0'} BTC`;
+    return `${wallet.usdBalance ?? '0'} USD`;
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
@@ -221,7 +226,7 @@ const ProfileScreen = () => {
                     fontFamily: 'DMSans-Bold',
                   }}
                 >
-                  {formatNumberShort(wallet?.goldBalance ?? '0')} GOLD
+                  {formatNumberShort(String(goldItem?.quantity ?? '0'))} GOLD
                 </Text>
               </View>
             </View>

@@ -15,6 +15,8 @@ import Ellipse from '../../assets/icons/ellipse.svg';
 
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useWallet } from '../../hook/profile/profile.hook';
+import { useUserItem } from '../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../constants/items';
 import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
@@ -37,6 +39,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   const onlineCount = usePresence();
   const { data: signal } = useCurrentSignal();
   const { data: wallet, isLoading: isWalletLoading } = useWallet();
+  const { data: goldItem, isLoading: isGoldLoading } = useUserItem(
+    ITEM_CODES.GOLD,
+  );
   const { projectedUsd, unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
 
   // --- FORMATTERS & HELPERS ---
@@ -49,7 +54,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
 
   // 1. Wallet Data
   const usdText = isWalletLoading ? '...' : formatBalance(wallet?.usdBalance);
-  const goldText = isWalletLoading ? '...' : formatBalance(wallet?.goldBalance);
+  const goldText = isGoldLoading
+    ? '...'
+    : formatBalance(String(goldItem?.quantity ?? '0'));
 
   // 2. uPNL & Projected Data
   const projectedText =
