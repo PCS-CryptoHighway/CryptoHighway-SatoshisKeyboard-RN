@@ -53,6 +53,7 @@ export type ProfileStackParamList = {
   Inventory: undefined;
   Friends: undefined;
   Notifications: undefined;
+  Refinement: undefined;
 };
 
 export type RegistrationParamList = {

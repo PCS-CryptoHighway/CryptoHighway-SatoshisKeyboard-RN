@@ -12,6 +12,7 @@ import SalesHistoryScreen from '../screens/Profiles/SalesHistoryScreen';
 import InventoryScreen from '../screens/Profiles/InventoryScreen';
 import FriendsScreen from '../screens/Profiles/FriendsScreen';
 import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
+import RefinementScreen from '../screens/RefinementScreen';
 import ProfileHeader from './components/ProfileHeader';
 import ArrowHeader from './components/ArrowHeader';
 import SimpleHeader from './components/SimpleHeader';
@@ -96,6 +97,13 @@ const ProfileNavigator = () => {
         options={{
           header: renderHeader,
           headerTitle: t('notifications', 'Notifications'),
+        }}
+      />
+      <Stack.Screen
+        name="Refinement"
+        component={RefinementScreen}
+        options={{
+          headerShown: false, // Refinement has its own BackHeader
         }}
       />
     </Stack.Navigator>

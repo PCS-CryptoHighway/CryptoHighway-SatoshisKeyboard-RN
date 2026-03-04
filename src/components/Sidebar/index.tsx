@@ -155,7 +155,12 @@ const Sidebar = () => {
 
   const handleNavigateToItems = useCallback(() => {
     close();
-    navigation.navigate('Profile', { screen: 'ProfileScreen' });
+    navigation.navigate('Profile', { screen: 'Inventory' });
+  }, [close, navigation]);
+
+  const handleNavigateToRefinement = useCallback(() => {
+    close();
+    navigation.navigate('Profile', { screen: 'Refinement' });
   }, [close, navigation]);
 
   const handleNavigateToSettings = useCallback(() => {
@@ -301,9 +306,8 @@ const Sidebar = () => {
               <SectionItem
                 iconName="flash"
                 iconColor={COLORS.white60}
-                label={t('sidebar.sections.inventory.nfts')}
-                onPress={() => handleSelectModule('NFTs')}
-                locked
+                label={t('sidebar.sections.inventory.refinement', 'Refinement')}
+                onPress={handleNavigateToRefinement}
               />
             </View>
           </ScrollView>
