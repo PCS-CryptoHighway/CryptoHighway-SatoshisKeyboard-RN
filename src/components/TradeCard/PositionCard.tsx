@@ -118,9 +118,9 @@ const PositionCardHeader = React.memo(
     const displaySymbol = symbol.replace('USDT', '');
 
     const sideColor = useMemo(() => {
-      if (side === 'SHORT') return theme.colors.error;
+      if (side === 'SHORT') return theme.colors.tradeSell;
       if (isSpot) return theme.colors.text.muted;
-      return theme.colors.primary;
+      return theme.colors.tradeBuy;
     }, [side, isSpot, theme.colors]);
 
     return (
@@ -201,7 +201,7 @@ const PositionCardSummaryBody = React.memo(
       parseFloat(size),
       pnlSnapshot,
     );
-    const pnlColor = isProfit ? theme.colors.primary : theme.colors.error;
+    const pnlColor = isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell;
     const sign = isProfit ? '+' : '-';
     const shortValue = formatNumberShort(Math.abs(pnl));
     const displayPnl = `${sign}$${shortValue}`;
@@ -304,7 +304,7 @@ const PositionCardBody = React.memo(
         <InfoRow
           label="Current Price"
           value={'$' + currentPrice}
-          color={isProfit ? theme.colors.primary : theme.colors.error}
+          color={isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell}
         />
         <InfoRow
           label="Liq. Price"

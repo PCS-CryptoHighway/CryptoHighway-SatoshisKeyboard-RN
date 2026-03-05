@@ -12,6 +12,7 @@ import { SheetAPI } from '../../../../store/sheetStore';
 import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
 import { useUserItems } from '../../../../hook/inventory/inventory.hook';
 import { useMemo } from 'react';
+import { getActiveDisplayBalance } from '../../../../utils/balance';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir
@@ -40,7 +41,9 @@ const PayAsset = () => {
     if (tradeMode === 'BUY') {
       // BUY modunda Quote asset veriyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = parseFloat(wallet?.usdBalance ?? '0');
+        const usdBalance = parseFloat(
+          getActiveDisplayBalance(wallet, 'TERMINAL'),
+        );
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,

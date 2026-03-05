@@ -82,7 +82,7 @@ const MarketScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} pool="MARKET" />
       <View style={[styles.screen]}>
         <View style={styles.listContainer}>
           <TradeList

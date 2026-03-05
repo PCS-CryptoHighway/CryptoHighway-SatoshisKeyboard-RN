@@ -27,6 +27,7 @@ import { ITEM_CODES } from '../../../constants/items';
 import { AppError } from '../../../utils/error';
 import { getCurrencySymbol, formatNumberShort } from '../../../utils/price';
 import { ItemDetailBody } from '../../../components/Sheet/ItemDetailBody';
+import { getActiveDisplayBalance } from '../../../utils/balance';
 
 type PopUpContentProps = { item: Omit<IStoreItem, 'createdAt' | 'sellerId'> };
 
@@ -151,7 +152,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         const currencySymbol = getCurrencySymbol(isGold ? 'GOLD' : 'USD');
         const userBalance = isGold
           ? String(goldItem?.quantity ?? '0')
-          : wallet?.usdBalance ?? '0';
+          : getActiveDisplayBalance(wallet, 'TERMINAL');
 
         SheetAPI.replace('notice', {
           icon: (
@@ -197,7 +198,7 @@ const PopUpContent: React.FC<PopUpContentProps> = ({ item }) => {
         const userBalance =
           item.currency === 'GOLD'
             ? String(goldItem?.quantity ?? '0')
-            : wallet?.usdBalance ?? '0';
+            : getActiveDisplayBalance(wallet, 'TERMINAL');
         const currencySymbol = getCurrencySymbol(item.currency);
 
         SheetAPI.replace('notice', {

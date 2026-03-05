@@ -49,9 +49,9 @@ export const CurrentPriceRow = memo(
       }
       switch (direction) {
         case 'up':
-          return theme.colors.primary; // Yeşil
+          return theme.colors.tradeBuy; // Yeşil
         case 'down':
-          return theme.colors.error; // Kırmızı
+          return theme.colors.tradeSell; // Kırmızı
         default:
           return theme.colors.onBackground;
       }

@@ -5,6 +5,7 @@ import { useWallet } from '../../../hook/profile/profile.hook';
 import SliderControl from '../../../components/SliderControl';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import MarginInput from './MarginInput';
+import { getActiveDisplayBalance } from '../../../utils/balance';
 
 const MIN_MARGIN = 1;
 const MIN_PERCENT = 1;
@@ -29,7 +30,7 @@ const safeMarginFromText = (text: string): string => {
 const MarginCard = () => {
   const { data } = useWallet();
 
-  const walletBalanceStr = data?.usdBalance ?? '0';
+  const walletBalanceStr = getActiveDisplayBalance(data, 'MARKET');
   const walletBalanceBig = useMemo(
     () => parseAmountToBigInt(walletBalanceStr),
     [walletBalanceStr],

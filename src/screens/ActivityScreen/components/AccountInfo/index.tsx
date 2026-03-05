@@ -11,6 +11,7 @@ import { formatNumberShort } from '../../../../utils/price';
 import { useShowcaseQuery } from '../../hooks/useShowcase';
 import { useTranslation } from 'react-i18next';
 import { ShowcaseItem } from '../../services/showcase.service';
+import { getActiveDisplayBalance } from '../../../../utils/balance';
 
 const AccountInfo = () => {
   const { data: profile } = useProfile();
@@ -18,7 +19,7 @@ const AccountInfo = () => {
   const { data: showcase } = useShowcaseQuery();
   const { t } = useTranslation();
 
-  const balance = wallet?.usdBalance || 0;
+  const balance = getActiveDisplayBalance(wallet, 'ACTIVITY');
   const items = showcase || [];
   const slots = [0, 1, 2];
 

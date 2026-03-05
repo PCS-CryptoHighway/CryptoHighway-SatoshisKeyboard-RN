@@ -97,7 +97,7 @@ const SignalScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <SubHeader style={{ paddingLeft: horizontalScale(16) }} />
+      <SubHeader style={{ paddingLeft: horizontalScale(16) }} pool="ACTIVITY" />
       <View style={styles.listContainer}>
         <FlatList
           ref={flatListRef}

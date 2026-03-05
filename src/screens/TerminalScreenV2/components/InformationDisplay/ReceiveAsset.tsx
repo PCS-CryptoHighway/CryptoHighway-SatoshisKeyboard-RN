@@ -12,6 +12,7 @@ import {
   useMarketQuote,
   useTradePairs,
 } from '../../../../hook/marketplace/marketplace.hook';
+import { getActiveDisplayBalance } from '../../../../utils/balance';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir
@@ -68,7 +69,9 @@ const ReceiveAsset = () => {
     } else {
       // SELL modunda Quote asset alıyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = parseFloat(wallet?.usdBalance ?? '0');
+        const usdBalance = parseFloat(
+          getActiveDisplayBalance(wallet, 'TERMINAL'),
+        );
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,

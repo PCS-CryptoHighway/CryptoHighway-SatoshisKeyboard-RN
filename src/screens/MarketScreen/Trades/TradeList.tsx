@@ -248,7 +248,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       if (isLoading)
         return (
           <ActivityIndicator
-            color={theme.colors.primary}
+            color={theme.colors.tradeBuy}
             style={{ marginTop: 20 }}
           />
         );
@@ -257,7 +257,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           <Pressable onPress={() => refetch()}>
             <Text
               style={{
-                color: theme.colors.error,
+                color: theme.colors.tradeSell,
                 textAlign: 'center',
                 marginTop: 20,
               }}
@@ -282,11 +282,11 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     const ListFooter = useCallback(
       () =>
         isFetchingNextPage ? (
-          <ActivityIndicator color={theme.colors.primary} />
+          <ActivityIndicator color={theme.colors.tradeBuy} />
         ) : (
           <View style={{ height: 20 }} />
         ),
-      [isFetchingNextPage, theme.colors.primary],
+      [isFetchingNextPage, theme.colors.tradeBuy],
     );
 
     const SectionHeader = useCallback(

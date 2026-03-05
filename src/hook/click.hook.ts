@@ -17,11 +17,25 @@ export const useClick = () => {
       await queryClient.cancelQueries({ queryKey });
       queryClient.setQueryData<IWallet | undefined>(queryKey, oldData => {
         if (!oldData) return oldData;
-        const currentBalance = parseFloat(oldData.usdBalance || '0');
-        const newBalance = currentBalance + 1;
+
+        const currentTotalBalance = parseFloat(oldData.usdBalance || '0');
+        const newTotalBalance = currentTotalBalance + 1;
+
+        const targetPoolName =
+          oldData.mode === 'ISOLATED' ? 'ACTIVITY' : 'MAIN';
+
         return {
           ...oldData,
-          usdBalance: newBalance.toString(),
+          usdBalance: newTotalBalance.toString(),
+          poolBalances: oldData.poolBalances?.map(pool => {
+            if (pool.pool === targetPoolName) {
+              return {
+                ...pool,
+                usdBalance: (parseFloat(pool.usdBalance || '0') + 1).toString(),
+              };
+            }
+            return pool;
+          }),
         };
       });
     },

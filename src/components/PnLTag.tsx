@@ -30,14 +30,20 @@ const PnLTag = ({ value, suffix = '%', style }: PnLTagProps) => {
   const isPositive = value >= 0;
 
   const { backgroundColor, textColor, label } = useMemo(() => {
-    const color = isPositive ? theme.colors.primary : theme.colors.error;
+    const color = isPositive ? theme.colors.tradeBuy : theme.colors.tradeSell;
     const formatted = `${isPositive ? '+ ' : ''}${value.toFixed(2)}${suffix}`;
     return {
       backgroundColor: hexToRgba(color, 0.16),
       textColor: color,
       label: formatted,
     };
-  }, [isPositive, suffix, theme.colors.error, theme.colors.primary, value]);
+  }, [
+    isPositive,
+    suffix,
+    theme.colors.tradeSell,
+    theme.colors.tradeBuy,
+    value,
+  ]);
 
   return (
     <View style={[styles.container, { backgroundColor }, style]}>

@@ -6,7 +6,6 @@ import {
   StyleProp,
   ViewStyle,
 } from 'react-native';
-import { useNavigation, NavigationProp } from '@react-navigation/native';
 
 import LeftCard from './LeftCard';
 import CurrencyCard from './CurrencyCard';
@@ -20,19 +19,26 @@ import { ITEM_CODES } from '../../constants/items';
 import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
-import { TerminalTabParamList } from '../../navigations/types';
 import { useModuleStore } from '../../store/moduleStore';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
+import { WalletPool } from '../../services/profile/profile.types';
+import { getActiveDisplayBalance } from '../../utils/balance';
+import { useAppNavigation } from '../../hooks/useAppNavigation';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
   onCurrencyPress?: (() => void) | null;
+  pool?: WalletPool;
 };
 
-const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
+const SubHeader: React.FC<SubHeaderProps> = ({
+  style,
+  onCurrencyPress,
+  pool,
+}) => {
   const { theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<TerminalTabParamList>>();
+  const { navigateTo } = useAppNavigation();
   const setSelectedModule = useModuleStore(s => s.setSelectedModule);
 
   // --- HOOKS ---
@@ -53,7 +59,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
   // --- DATA PREPARATION ---
 
   // 1. Wallet Data
-  const usdText = isWalletLoading ? '...' : formatBalance(wallet?.usdBalance);
+  const usdText = isWalletLoading
+    ? '...'
+    : formatBalance(getActiveDisplayBalance(wallet, pool));
   const goldText = isGoldLoading
     ? '...'
     : formatBalance(String(goldItem?.quantity ?? '0'));
@@ -94,9 +102,9 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
     if (onCurrencyPress) {
       onCurrencyPress();
     } else {
-      navigation.navigate('Profile', { screen: 'Wallet' });
+      navigateTo('Profile', { screen: 'Wallet' });
     }
-  }, [onCurrencyPress, navigation]);
+  }, [onCurrencyPress, navigateTo]);
 
   const isCurrencyDisabled = onCurrencyPress === null;
 
@@ -116,7 +124,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
           numberColor={ltpiColor}
           onPress={() => {
             setSelectedModule('Signal');
-            navigation.navigate('ModuleMain');
+            navigateTo('ModuleMain');
           }}
         />
         <LeftCard
@@ -128,7 +136,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({ style, onCurrencyPress }) => {
             />
           }
           number={onlineCount !== null ? onlineCount.toString() : '-'}
-          onPress={() => navigation.navigate('Leaderboard')}
+          onPress={() => navigateTo('Leaderboard' as never)}
         />
       </View>
 

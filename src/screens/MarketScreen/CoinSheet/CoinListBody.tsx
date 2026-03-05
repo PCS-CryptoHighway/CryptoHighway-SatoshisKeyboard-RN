@@ -60,7 +60,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       return (
         <ActivityIndicator
           style={{ marginTop: 20 }}
-          color={theme.colors.primary}
+          color={theme.colors.tradeBuy}
         />
       );
     }
@@ -137,7 +137,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       ListFooterComponent={
         isFetchingNextPage ? (
           <View style={styles.footerLoader}>
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={theme.colors.tradeBuy} />
           </View>
         ) : null
       }

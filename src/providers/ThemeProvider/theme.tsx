@@ -28,6 +28,8 @@ export type Theme = {
     onSurfaceVariant: string;
     error: string;
     errorOpacity: string;
+    tradeBuy: string;
+    tradeSell: string;
     // Trading colors
     trade: {
       buy: string;
@@ -42,7 +44,7 @@ export type Theme = {
 export const darkTheme: Theme = {
   mode: 'dark',
   colors: {
-    primary: COLORS.primary,
+    primary: COLORS.cyan,
     primaryDark: COLORS.primaryDark,
     primaryActive: COLORS.primaryActive,
     onPrimary: COLORS.surfaceDark,
@@ -58,6 +60,8 @@ export const darkTheme: Theme = {
     onBackground: COLORS.white2,
     error: COLORS.error,
     errorOpacity: COLORS.errorOpacity,
+    tradeBuy: COLORS.tradeBuy,
+    tradeSell: COLORS.tradeSell,
     text: {
       muted: COLORS.textMutedDark,
       muted2: COLORS.textMutedDark2,

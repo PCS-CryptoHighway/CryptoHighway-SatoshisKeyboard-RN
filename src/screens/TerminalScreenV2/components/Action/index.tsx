@@ -20,6 +20,7 @@ import { IMAGES } from '../../../../constants/images';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../../../theme/colors';
+import { getActiveDisplayBalance } from '../../../../utils/balance';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -110,7 +111,7 @@ const Action = () => {
 
         let balance = 0;
         if (selectedPair.quoteAsset === 'USD') {
-          balance = parseFloat(wallet?.usdBalance ?? '0');
+          balance = parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'));
         } else {
           // Quote Item Balance (e.g. Gold)
           const quoteItem = userItems.find(
@@ -136,7 +137,7 @@ const Action = () => {
       if (price > 0) {
         let balance = 0;
         if (selectedPair.quoteAsset === 'USD') {
-          balance = parseFloat(wallet?.usdBalance ?? '0');
+          balance = parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'));
         } else {
           // Quote Item Balance (e.g. Gold)
           const quoteItem = userItems.find(

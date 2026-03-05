@@ -71,9 +71,9 @@ const TradeCardHeader = React.memo(
     const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
     const displaySymbol = symbol.replace('USDT', '');
     const sideColor = useMemo(() => {
-      if (side === 'SHORT') return theme.colors.error;
+      if (side === 'SHORT') return theme.colors.tradeSell;
       if (isSpot) return theme.colors.text.muted;
-      return theme.colors.primary;
+      return theme.colors.tradeBuy;
     }, [side, isSpot, theme.colors]);
 
     return (
@@ -141,7 +141,7 @@ const TradeCardPnlRow = React.memo(
       };
     }, [realizedPnl, entryPrice, closePrice, leverage, side]);
 
-    const textColor = isProfit ? theme.colors.primary : theme.colors.error;
+    const textColor = isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell;
 
     return (
       <View style={styles.headerRow}>
@@ -181,7 +181,7 @@ const TradeCardBody = React.memo(
 
     const closePriceColor = useMemo(() => {
       const pnl = parseFloat(realizedPnl) || 0;
-      return pnl >= 0 ? theme.colors.primary : theme.colors.error;
+      return pnl >= 0 ? theme.colors.tradeBuy : theme.colors.tradeSell;
     }, [realizedPnl, theme.colors]);
 
     return (

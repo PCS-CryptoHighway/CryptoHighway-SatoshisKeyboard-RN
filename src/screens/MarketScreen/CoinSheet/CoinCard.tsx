@@ -64,7 +64,11 @@ export const CoinCard: React.FC<CoinCardProps> = ({
         <Text
           style={[
             styles.pnlText,
-            { color: isPositive ? theme.colors.primary : theme.colors.error },
+            {
+              color: isPositive
+                ? theme.colors.tradeBuy
+                : theme.colors.tradeSell,
+            },
           ]}
         >
           {isPositive ? '+' : ''}

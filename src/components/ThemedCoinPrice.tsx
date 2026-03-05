@@ -78,9 +78,9 @@ export const ThemedCoinPrice = memo(
       }
       switch (direction) {
         case 'up':
-          return theme.colors.primary;
+          return theme.colors.tradeBuy;
         case 'down':
-          return theme.colors.error;
+          return theme.colors.tradeSell;
         default:
           return neutralColor || theme.colors.onBackground;
       }
@@ -140,9 +140,9 @@ export const ThemedCoinPriceSimple = memo(
       }
       switch (direction) {
         case 'up':
-          return theme.colors.primary;
+          return theme.colors.tradeBuy;
         case 'down':
-          return theme.colors.error;
+          return theme.colors.tradeSell;
         default:
           return neutralColor || theme.colors.onBackground;
       }

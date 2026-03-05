@@ -107,7 +107,7 @@ const Header = ({
         <Text
           style={[
             styles.side,
-            { color: isLong ? theme.colors.primary : theme.colors.error },
+            { color: isLong ? theme.colors.tradeBuy : theme.colors.tradeSell },
           ]}
         >
           {side}

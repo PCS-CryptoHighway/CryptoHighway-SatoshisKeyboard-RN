@@ -25,6 +25,7 @@ import { ActionPanelHeader } from './ActionHeader';
 import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBody';
 import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
 import { useModuleStore } from '../../../store/moduleStore';
+import { getActiveDisplayBalance } from '../../../utils/balance';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -112,7 +113,7 @@ const ActionPanel = () => {
       const isGold = type === 'GOLD';
       const currentBalance = isGold
         ? String(goldItem?.quantity ?? '0')
-        : wallet?.usdBalance ?? '0';
+        : getActiveDisplayBalance(wallet, 'MARKET');
 
       const currencyName = isGold ? 'GOLD' : 'USD';
 
