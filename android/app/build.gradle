@@ -84,7 +84,7 @@ android {
         applicationId "com.pcs.cryptohighway"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 38
+        versionCode 39
         versionName "1.0.0"
     }
     signingConfigs {
@@ -108,10 +108,9 @@ android {
     sourceSets {
         main {
             if (useUnity && findProject(':unityLibrary') != null) {
-                java.exclude 'com/cryptohighwayrn/unity/**'
-                java.exclude 'com/cryptohighwayrn/MainActivity.kt'
-                java.exclude 'com/cryptohighwayrn/MainApplication.kt'
-                java.srcDirs += ['src/unity/java']
+                java.setSrcDirs(['src/unity/java'])
+            } else {
+                java.setSrcDirs(['src/main/java'])
             }
         }
     }
@@ -141,6 +140,7 @@ dependencies {
     }
     if (useUnity && findProject(':unityLibrary') != null) {
         implementation project(':unityLibrary')
+        compileOnly files(project(':unityLibrary').getProjectDir().toString() + ('/libs/unity-classes.jar'))
         implementation fileTree(dir: project(':unityLibrary').getProjectDir().toString() + ('/libs'), include: ['*.jar'])
     }
 }
