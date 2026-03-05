@@ -187,11 +187,11 @@ const styles = StyleSheet.create({
   },
   symbol: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   side: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   footerRow: {
     paddingVertical: verticalScale(12),
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   },
   leverage: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     textAlign: 'left',
   },
   actionCenter: {
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   },
   actionText: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     color: COLORS.white,
   },
 });
@@ -243,6 +243,6 @@ export const baseTradeCardStyles = StyleSheet.create({
   label: { fontSize: moderateScale(12), flex: 1 },
   value: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 });

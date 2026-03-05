@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   text: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
     textDecorationLine: 'underline',
   },

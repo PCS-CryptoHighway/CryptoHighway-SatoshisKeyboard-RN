@@ -41,7 +41,7 @@ const UnderlineSegmentedPickerWithoutFrame: React.FC<
                     color: isSelected
                       ? theme.colors.onBackground
                       : theme.colors.text.muted2,
-                    fontFamily: isSelected ? 'DMSans-Bold' : 'DMSans-Regular',
+                    fontFamily: isSelected ? 'Inter-Bold' : 'Inter-Regular',
                   },
                 ]}
               >

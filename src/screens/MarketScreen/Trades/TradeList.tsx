@@ -330,13 +330,13 @@ const emptyStyles = StyleSheet.create({
     paddingHorizontal: horizontalScale(32),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
     textAlign: 'center',
     marginBottom: verticalScale(8),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     lineHeight: moderateScale(20),

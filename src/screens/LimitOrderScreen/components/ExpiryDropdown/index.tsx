@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { LimitExpiryPreset } from '../../../TerminalScreenV2/store/terminalStore';
+import { LimitExpiryPreset } from '../../../TerminalScreen/store/terminalStore';
 import styles from './styles';
 
 interface ExpiryMenuItem {

@@ -17,12 +17,12 @@ export default StyleSheet.create({
     marginBottom: verticalScale(4),
   },
   headerTitle: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
     flexShrink: 1,
   },
   markAllText: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
   },
   centerContainer: {
@@ -37,11 +37,11 @@ export default StyleSheet.create({
     paddingHorizontal: horizontalScale(32),
   },
   emptyTitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   emptySubtitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     textAlign: 'center',
     marginTop: verticalScale(4),

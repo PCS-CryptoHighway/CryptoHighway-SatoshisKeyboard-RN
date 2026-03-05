@@ -21,7 +21,7 @@ export default StyleSheet.create({
   },
   headerText: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   headerCenter: {
     width: '33.33%',
@@ -37,6 +37,6 @@ export default StyleSheet.create({
   },
   bodyText: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 });

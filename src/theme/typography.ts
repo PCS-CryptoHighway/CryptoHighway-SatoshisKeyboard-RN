@@ -2,35 +2,35 @@ import { moderateScale } from '../utils/metrics';
 
 export const TYPOGRAPHY = {
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(30),
   },
   tabTitle: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(22),
   },
   subtitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(20),
   },
   body: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(16),
   },
   bodySmall: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
   },
   caption: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
   button: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   overline: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(10),
   },
 };

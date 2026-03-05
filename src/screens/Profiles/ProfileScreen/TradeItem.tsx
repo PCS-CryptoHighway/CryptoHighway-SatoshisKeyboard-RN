@@ -91,13 +91,13 @@ const styles = StyleSheet.create({
     height: horizontalScale(30),
   },
   tradeText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(16),
     flex: 1,
   },
   priceText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
     marginRight: horizontalScale(8),
   },

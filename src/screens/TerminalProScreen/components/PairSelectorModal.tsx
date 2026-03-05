@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#2C2C2C20',
   },
   headerTitle: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
   },
   closeButton: {
@@ -209,17 +209,17 @@ const styles = StyleSheet.create({
   },
   iconText: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   pairInfo: {
     marginLeft: moderateScale(12),
   },
   pairName: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
   },
   pairQuote: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
     marginTop: verticalScale(2),
   },
@@ -228,11 +228,11 @@ const styles = StyleSheet.create({
     marginRight: moderateScale(12),
   },
   pairPrice: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
   },
   pairChange: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     marginTop: verticalScale(2),
   },

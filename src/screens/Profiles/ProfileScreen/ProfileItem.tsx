@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     gap: horizontalScale(8),
   },
   profileItemText: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(8),
   },

@@ -10,7 +10,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale } from '../../utils/metrics';
 import { MainStackParamList } from '../../navigations/types';
 
-import { useTerminalStore } from '../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { useMarketSnapshot } from '../../hook/marketplace/marketplace.hook';
 
 import LiveTicker from './components/LiveTicker';

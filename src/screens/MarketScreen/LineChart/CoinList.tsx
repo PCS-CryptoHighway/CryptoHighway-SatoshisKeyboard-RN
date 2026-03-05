@@ -118,7 +118,7 @@ const CoinItem = memo(({ coin, isSelected, onPress }: CoinItemProps) => {
   const backgroundColor = isSelected
     ? theme.colors.surface
     : theme.colors.background;
-  const fontFamily = isSelected ? 'DMSans-Bold' : 'DMSans-Regular';
+  const fontFamily = isSelected ? 'Inter-Bold' : 'Inter-Regular';
 
   return (
     <Pressable style={[styles.coinItem, { backgroundColor }]} onPress={onPress}>

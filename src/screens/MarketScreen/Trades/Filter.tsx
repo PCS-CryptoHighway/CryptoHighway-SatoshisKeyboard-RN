@@ -47,7 +47,7 @@ const FilterItem = ({ value, onChange, focused }: FilterItemProps) => {
         style={[
           styles.filterText,
           {
-            fontFamily: focused ? 'DMSans-Bold' : 'DMSans-Medium',
+            fontFamily: focused ? 'Inter-Bold' : 'Inter-Medium',
             color: theme.colors.onBackground,
           },
         ]}

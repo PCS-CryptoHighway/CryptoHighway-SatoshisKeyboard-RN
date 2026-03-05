@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(16),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
   btcBalanceContainer: {
@@ -59,15 +59,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   btcBalance: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(32),
   },
   btcBalanceSymbol: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   todayPnl: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
   },
 });

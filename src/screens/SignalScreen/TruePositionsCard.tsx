@@ -196,11 +196,11 @@ const styles = StyleSheet.create({
     height: verticalScale(33),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
   },
   descriptionContainer: {
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(2),
   },
   detailsText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
   },
   iconContainer: {

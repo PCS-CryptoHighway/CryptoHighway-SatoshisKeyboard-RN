@@ -82,7 +82,7 @@ export const CoinListHeader: React.FC<{
                 {
                   color: theme.colors.onBackground,
                   fontFamily:
-                    activeFilter === filter ? 'DMSans-Bold' : 'DMSans-Medium',
+                    activeFilter === filter ? 'Inter-Bold' : 'Inter-Medium',
                 },
               ]}
             >

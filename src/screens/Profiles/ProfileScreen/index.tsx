@@ -194,7 +194,7 @@ const ProfileScreen = () => {
                   style={{
                     color: theme.colors.onBackground,
                     fontSize: moderateScale(14),
-                    fontFamily: 'DMSans-Bold',
+                    fontFamily: 'Inter-Bold',
                   }}
                 >
                   {formatNumberShort(wallet?.usdBalance ?? '0')} USD
@@ -223,7 +223,7 @@ const ProfileScreen = () => {
                   style={{
                     color: theme.colors.onBackground,
                     fontSize: moderateScale(14),
-                    fontFamily: 'DMSans-Bold',
+                    fontFamily: 'Inter-Bold',
                   }}
                 >
                   {formatNumberShort(String(goldItem?.quantity ?? '0'))} GOLD

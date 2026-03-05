@@ -14,7 +14,7 @@ export default StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.subtitle,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   subtitle: {
     ...TYPOGRAPHY.body,

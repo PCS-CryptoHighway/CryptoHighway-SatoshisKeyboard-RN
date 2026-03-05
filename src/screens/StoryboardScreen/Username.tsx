@@ -116,20 +116,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(10),
   },
   title: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(24),
   },
   input: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(32),
     textDecorationLine: 'underline',
   },
   counter: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
   errorText: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
 });

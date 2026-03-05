@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(32),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
     marginBottom: verticalScale(12),
   },
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     padding: moderateScale(14),
   },
   cardTitle: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
     marginBottom: verticalScale(12),
     letterSpacing: 1,
@@ -175,11 +175,11 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(8),
   },
   cardLabel: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
   cardValue: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
   },
 });

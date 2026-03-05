@@ -24,7 +24,7 @@ import { AppError } from '../../../utils/error';
 import { ActionPanelHeader } from './ActionHeader';
 import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBody';
 import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
-import { useModuleStore } from '../../../store/moduleStore';
+import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { getActiveDisplayBalance } from '../../../utils/balance';
 
 const BULL_PATTERNS = {
@@ -130,7 +130,7 @@ const ActionPanel = () => {
       const handlePress = () => {
         if (isGold) {
           // Terminal modülüne geçiş yap ve ModuleMain'e navigate et
-          useModuleStore.getState().setSelectedModule('Terminal');
+          useTerminalStore.getState().setActiveModule('merchant');
           navigation.navigate('ModuleMain');
         } else {
           navigation.navigate('Profile', { screen: 'Wallet' });

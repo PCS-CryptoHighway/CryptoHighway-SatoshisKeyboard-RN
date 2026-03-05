@@ -14,7 +14,7 @@ export default StyleSheet.create({
     paddingVertical: verticalScale(4),
   },
   filterText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   bullBearButton: {
@@ -23,7 +23,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
   },
   bullBearText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
     textAlign: 'center',
   },

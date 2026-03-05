@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     marginLeft: horizontalScale(16),
   },
   quantityText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
   },
   textContainer: {
@@ -103,11 +103,11 @@ const styles = StyleSheet.create({
     marginLeft: horizontalScale(16),
   },
   title: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
     marginTop: verticalScale(2),
   },

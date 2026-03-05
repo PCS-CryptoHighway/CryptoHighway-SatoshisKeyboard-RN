@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     borderColor: '#CCC',
   },
   username: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(22),
     marginLeft: horizontalScale(8),
   },

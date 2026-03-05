@@ -41,7 +41,6 @@ export type TerminalTabParamList = {
   ModuleMain: undefined;
   ModulePro: undefined;
   LFA: undefined;
-  OldTerminal: undefined;
   Profile: NavigatorScreenParams<ProfileStackParamList>;
 };
 

@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     borderRadius: horizontalScale(24),
   },
   username: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
   },
   spacer: {

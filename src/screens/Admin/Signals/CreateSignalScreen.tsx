@@ -231,23 +231,31 @@ const CreateSignalScreen = () => {
                   const cleaned = t.replace(/[^0-9.-]/g, '');
                   // Ensure only one decimal point
                   const parts = cleaned.split('.');
-                  const sanitized = parts.length > 2 
-                    ? parts[0] + '.' + parts.slice(1).join('')
-                    : cleaned;
+                  const sanitized =
+                    parts.length > 2
+                      ? parts[0] + '.' + parts.slice(1).join('')
+                      : cleaned;
                   setForm({ ...form, mtpiValue: sanitized });
                 }}
                 keyboardType="numeric"
                 theme={theme}
               />
-              {form.mtpiValue && (() => {
-                const num = Number(form.mtpiValue);
-                const isValid = !isNaN(num) && num >= -1 && num <= 1;
-                return isValid ? null : (
-                  <Text style={{ color: theme.colors.error, fontSize: 12, marginTop: 4 }}>
-                    Must be between -1 and 1
-                  </Text>
-                );
-              })()}
+              {form.mtpiValue &&
+                (() => {
+                  const num = Number(form.mtpiValue);
+                  const isValid = !isNaN(num) && num >= -1 && num <= 1;
+                  return isValid ? null : (
+                    <Text
+                      style={{
+                        color: theme.colors.error,
+                        fontSize: 12,
+                        marginTop: 4,
+                      }}
+                    >
+                      Must be between -1 and 1
+                    </Text>
+                  );
+                })()}
             </View>
           </View>
 
@@ -272,23 +280,31 @@ const CreateSignalScreen = () => {
                   const cleaned = t.replace(/[^0-9.-]/g, '');
                   // Ensure only one decimal point
                   const parts = cleaned.split('.');
-                  const sanitized = parts.length > 2 
-                    ? parts[0] + '.' + parts.slice(1).join('')
-                    : cleaned;
+                  const sanitized =
+                    parts.length > 2
+                      ? parts[0] + '.' + parts.slice(1).join('')
+                      : cleaned;
                   setForm({ ...form, ltpiValue: sanitized });
                 }}
                 keyboardType="numeric"
                 theme={theme}
               />
-              {form.ltpiValue && (() => {
-                const num = Number(form.ltpiValue);
-                const isValid = !isNaN(num) && num >= -1 && num <= 1;
-                return isValid ? null : (
-                  <Text style={{ color: theme.colors.error, fontSize: 12, marginTop: 4 }}>
-                    Must be between -1 and 1
-                  </Text>
-                );
-              })()}
+              {form.ltpiValue &&
+                (() => {
+                  const num = Number(form.ltpiValue);
+                  const isValid = !isNaN(num) && num >= -1 && num <= 1;
+                  return isValid ? null : (
+                    <Text
+                      style={{
+                        color: theme.colors.error,
+                        fontSize: 12,
+                        marginTop: 4,
+                      }}
+                    >
+                      Must be between -1 and 1
+                    </Text>
+                  );
+                })()}
             </View>
           </View>
 
@@ -320,7 +336,7 @@ const CreateSignalScreen = () => {
               <Text
                 style={{
                   color: theme.colors.primary,
-                  fontFamily: 'DMSans-Bold',
+                  fontFamily: 'Inter-Bold',
                 }}
               >
                 + Add Asset
@@ -436,7 +452,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: { padding: horizontalScale(20), paddingBottom: verticalScale(50) },
@@ -444,17 +460,17 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: verticalScale(5),
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   input: {
     borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: horizontalScale(15),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   sectionTitle: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginTop: verticalScale(10),
     marginBottom: verticalScale(10),
   },

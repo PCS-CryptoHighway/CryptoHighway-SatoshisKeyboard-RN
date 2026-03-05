@@ -17,7 +17,7 @@ const TabBarLabel: React.FC<TabBarLabelProps> = ({
   children,
 }) => {
   const baseStyle = focused
-    ? { ...TYPOGRAPHY.caption, fontFamily: 'DMSans-Bold' }
+    ? { ...TYPOGRAPHY.caption, fontFamily: 'Inter-Bold' }
     : TYPOGRAPHY.caption;
 
   return (

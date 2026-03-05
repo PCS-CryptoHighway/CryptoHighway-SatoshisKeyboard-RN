@@ -4,6 +4,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
 
 export default StyleSheet.create({
   container: {},
@@ -18,11 +19,11 @@ export default StyleSheet.create({
     columnGap: horizontalScale(8),
   },
   coinSymbol: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   priceText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
   },
   sectionHeader: {
@@ -32,13 +33,13 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   sectionLabel: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   sectionValue: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
   cardsRow: {
@@ -51,12 +52,12 @@ export default StyleSheet.create({
     padding: horizontalScale(14),
   },
   cardLabel: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     marginBottom: verticalScale(8),
   },
   cardInput: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
     marginBottom: verticalScale(12),
   },
@@ -72,16 +73,16 @@ export default StyleSheet.create({
     borderWidth: 1,
   },
   segmentText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
   },
   amountValue: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
     marginBottom: verticalScale(4),
   },
   balanceText: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
     marginBottom: verticalScale(12),
   },
@@ -107,9 +108,10 @@ export default StyleSheet.create({
     alignItems: 'flex-end',
   },
   actionButtonText: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     paddingHorizontal: horizontalScale(1),
+    color: COLORS.black2,
   },
   actionTextWrapper: {
     paddingHorizontal: horizontalScale(14),

@@ -104,21 +104,21 @@ const styles = StyleSheet.create({
   },
   symbolText: {
     fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   volumeText: {
     fontSize: moderateScale(10),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   rightSection: {
     alignItems: 'flex-end',
   },
   priceText: {
     fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   pnlText: {
     fontSize: moderateScale(11),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 });

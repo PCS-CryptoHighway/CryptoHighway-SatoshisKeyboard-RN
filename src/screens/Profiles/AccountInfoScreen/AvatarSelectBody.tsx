@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.title,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     alignSelf: 'flex-start',
     marginLeft: horizontalScale(12),
   },

@@ -1,11 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Text,
-  View,
-  StyleSheet,
-  TextInput,
-  Alert,
-} from 'react-native';
+import { Text, View, StyleSheet, TextInput, Alert } from 'react-native';
 import { useBottomSheet } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -328,7 +322,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   itemSection: {
     alignItems: 'center',
@@ -350,14 +344,14 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   labelColumn: {
     flex: 1,
   },
   subLabel: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     marginTop: verticalScale(2),
   },
   inputField: {
@@ -369,7 +363,7 @@ const styles = StyleSheet.create({
   },
   inputText: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     width: '100%',
     height: '100%',
     textAlignVertical: 'center',
@@ -385,14 +379,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(8),
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   placeholderText: {
     position: 'absolute',
     top: verticalScale(8),
     left: horizontalScale(12),
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Italic',
+    fontFamily: 'Inter-Italic',
     pointerEvents: 'none',
   },
   buttonRow: {
@@ -411,6 +405,6 @@ const styles = StyleSheet.create({
   errorText: {
     marginTop: verticalScale(4),
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
 });

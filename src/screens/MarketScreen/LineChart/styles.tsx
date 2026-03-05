@@ -19,12 +19,12 @@ export default StyleSheet.create({
   },
   timeLabel: {
     fontSize: moderateScale(11),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     color: COLORS.textMutedDark2,
   },
   selected: {
     color: COLORS.white,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   coinListContainer: {
     flexDirection: 'row',
@@ -52,17 +52,17 @@ export default StyleSheet.create({
   },
   coinSymbol: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     color: COLORS.white,
   },
   coinSymbolSelected: {
     color: COLORS.white,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   coinPricePlaceholder: {
     marginTop: verticalScale(4),
     fontSize: moderateScale(8),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     color: COLORS.white,
   },
   favoriteStandaloneButton: {

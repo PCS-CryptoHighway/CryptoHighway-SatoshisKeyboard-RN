@@ -24,9 +24,13 @@ const NotificationTemplateListScreen = () => {
   const isFocused = useIsFocused();
   const [templates, setTemplates] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
-  const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(new Set());
+  const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(
+    new Set(),
+  );
   const [variants, setVariants] = useState<Record<string, any[]>>({});
-  const [loadingVariants, setLoadingVariants] = useState<Set<string>>(new Set());
+  const [loadingVariants, setLoadingVariants] = useState<Set<string>>(
+    new Set(),
+  );
 
   const fetchTemplates = async () => {
     try {
@@ -122,12 +126,25 @@ const NotificationTemplateListScreen = () => {
           onPress={() => toggleTemplate(item.id)}
           style={{ flex: 1 }}
         >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <View style={{ flex: 1 }}>
-              <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+              <Text
+                style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+              >
                 {item.key}
               </Text>
-              <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+              <Text
+                style={[
+                  styles.cardSubtitle,
+                  { color: theme.colors.text.muted },
+                ]}
+              >
                 {item.category} - {item.target}
               </Text>
               <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
@@ -141,14 +158,26 @@ const NotificationTemplateListScreen = () => {
         </TouchableOpacity>
 
         {isExpanded && (
-          <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: theme.colors.text.muted }}>
+          <View
+            style={{
+              marginTop: 10,
+              paddingTop: 10,
+              borderTopWidth: 1,
+              borderTopColor: theme.colors.text.muted,
+            }}
+          >
             {isLoadingVariants ? (
               <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
                 Loading variants...
               </Text>
             ) : templateVariants.length > 0 ? (
               <>
-                <Text style={[styles.variantTitle, { color: theme.colors.onBackground }]}>
+                <Text
+                  style={[
+                    styles.variantTitle,
+                    { color: theme.colors.onBackground },
+                  ]}
+                >
                   Variants ({templateVariants.length}):
                 </Text>
                 {templateVariants.map((variant: any, idx: number) => (
@@ -159,13 +188,27 @@ const NotificationTemplateListScreen = () => {
                       { backgroundColor: theme.colors.background },
                     ]}
                   >
-                    <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+                    <Text
+                      style={{ color: theme.colors.text.muted, fontSize: 12 }}
+                    >
                       Locale: {variant.locale}
                     </Text>
-                    <Text style={{ color: theme.colors.onBackground, fontSize: 12, marginTop: 4 }}>
+                    <Text
+                      style={{
+                        color: theme.colors.onBackground,
+                        fontSize: 12,
+                        marginTop: 4,
+                      }}
+                    >
                       {variant.title}
                     </Text>
-                    <Text style={{ color: theme.colors.text.muted, fontSize: 11, marginTop: 2 }}>
+                    <Text
+                      style={{
+                        color: theme.colors.text.muted,
+                        fontSize: 11,
+                        marginTop: 2,
+                      }}
+                    >
                       {variant.body}
                     </Text>
                   </View>
@@ -230,7 +273,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: {
@@ -248,15 +291,15 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 16,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
     fontSize: 14,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   variantTitle: {
     fontSize: 14,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: 8,
   },
   variantCard: {

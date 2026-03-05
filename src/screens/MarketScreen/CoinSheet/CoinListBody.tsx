@@ -165,13 +165,13 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     textAlign: 'center',
     marginBottom: verticalScale(8),
   },
   emptySubtitle: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     textAlign: 'center',
     lineHeight: verticalScale(20),
   },

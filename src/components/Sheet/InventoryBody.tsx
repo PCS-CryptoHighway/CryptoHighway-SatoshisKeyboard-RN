@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   list: {
     flex: 1,

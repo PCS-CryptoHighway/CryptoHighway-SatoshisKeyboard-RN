@@ -6,10 +6,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../theme/colors';
 
 import { SheetAPI } from '../../store/sheetStore';
-import {
-  PrivacyPolicyBody,
-  TermsOfUseBody,
-} from '../Sheet/TermsOfUseBody';
+import { PrivacyPolicyBody, TermsOfUseBody } from '../Sheet/TermsOfUseBody';
 
 type Props = {
   appName?: string;
@@ -79,7 +76,7 @@ export const FooterAgreement: React.FC<Props> = ({
 const styles = StyleSheet.create({
   footer: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     textAlign: 'center',
     width: '60%',
   },

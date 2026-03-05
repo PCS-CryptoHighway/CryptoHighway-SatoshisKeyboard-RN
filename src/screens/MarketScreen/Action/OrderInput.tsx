@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   currency: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
     marginRight: horizontalScale(4),
   },
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   input: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     padding: 0,

@@ -53,9 +53,14 @@ type ShowcaseSlotProps = {
 };
 
 const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
+  const { t } = useTranslation();
+
   const handlePress = () => {
     // Placeholder for future implementation
-    Alert.alert('Info', 'Showcase management coming soon');
+    Alert.alert(
+      t('activity.showcaseAlert.title'),
+      t('activity.showcaseAlert.message'),
+    );
   };
 
   return (

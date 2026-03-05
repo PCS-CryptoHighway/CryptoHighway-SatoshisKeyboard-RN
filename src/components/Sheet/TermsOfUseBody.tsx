@@ -88,12 +88,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(4),
   },
   lastUpdated: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   list: {
     flex: 1,
@@ -108,12 +108,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(4),
   },
   sectionContent: {
     fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     lineHeight: moderateScale(18),
   },
 });

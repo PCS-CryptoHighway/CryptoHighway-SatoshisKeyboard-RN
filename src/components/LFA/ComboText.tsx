@@ -36,7 +36,7 @@ const ComboText: React.FC<ComboTextProps> = ({ value }) => {
         stroke={theme.colors.primary}
         strokeWidth={strokeWidth}
         fontSize={fontSize}
-        fontFamily="DMSans-Bold"
+        fontFamily="Inter-Bold"
         fontWeight="bold"
         x="50%"
         y="80%"

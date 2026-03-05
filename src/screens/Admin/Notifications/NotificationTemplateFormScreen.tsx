@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: { padding: horizontalScale(20), paddingBottom: verticalScale(50) },
@@ -198,17 +198,17 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: verticalScale(5),
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   input: {
     borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: horizontalScale(15),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   sectionTitle: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginTop: verticalScale(10),
     marginBottom: verticalScale(10),
   },

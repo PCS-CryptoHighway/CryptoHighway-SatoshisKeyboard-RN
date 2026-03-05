@@ -95,14 +95,14 @@ const styles = StyleSheet.create({
     marginRight: horizontalScale(12),
   },
   title: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(16),
   },
   spacer: {
     flex: 1,
   },
   subtitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     marginRight: horizontalScale(8),
   },

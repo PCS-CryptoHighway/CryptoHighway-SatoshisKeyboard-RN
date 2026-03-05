@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(16),
     textAlign: 'center',
   },
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     lineHeight: moderateScale(22),
     marginBottom: verticalScale(4),
   },
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   },
   checkboxLabel: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   button: {
     width: '100%',
@@ -147,6 +147,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: 'white',
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
 });

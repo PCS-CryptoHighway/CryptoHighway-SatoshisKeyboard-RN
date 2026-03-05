@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { useTerminalStore } from '../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../../TerminalScreen/store/terminalStore';
 import TimeWheelPicker from '../TimeWheelPicker';
 import styles from './styles';
 

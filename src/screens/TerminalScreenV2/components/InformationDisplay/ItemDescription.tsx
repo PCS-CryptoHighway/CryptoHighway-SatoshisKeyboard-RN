@@ -24,6 +24,8 @@ const ItemDescription = () => {
   const { t } = useTranslation();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const activeFilter = useTerminalStore(s => s.activeFilter);
+  const orderMode = useTerminalStore(s => s.orderMode);
+  const setOrderMode = useTerminalStore(s => s.setOrderMode);
   const limitPrice = useTerminalStore(s => s.limitPrice);
 
   // Real-time data fetching
@@ -36,7 +38,48 @@ const ItemDescription = () => {
   }
 
   const itemName = selectedPair.baseItemName;
-  const isLimitMode = activeFilter === 'time'; // 'time' = Limit Order
+  const isLimitMode = orderMode === 'limit' || activeFilter === 'time';
+
+  const handleModeChange = (mode: 'market' | 'limit') => {
+    setOrderMode(mode);
+  };
+
+  const modeSwitch = (
+    <View style={styles.modeSwitchContainer}>
+      <Pressable
+        style={[
+          styles.modeSwitchButton,
+          !isLimitMode && styles.modeSwitchButtonActive,
+        ]}
+        onPress={() => handleModeChange('market')}
+      >
+        <Text
+          style={[
+            styles.modeSwitchText,
+            !isLimitMode && styles.modeSwitchTextActive,
+          ]}
+        >
+          {t('terminal.mode.market')}
+        </Text>
+      </Pressable>
+      <Pressable
+        style={[
+          styles.modeSwitchButton,
+          isLimitMode && styles.modeSwitchButtonActive,
+        ]}
+        onPress={() => handleModeChange('limit')}
+      >
+        <Text
+          style={[
+            styles.modeSwitchText,
+            isLimitMode && styles.modeSwitchTextActive,
+          ]}
+        >
+          {t('terminal.mode.limit')}
+        </Text>
+      </Pressable>
+    </View>
+  );
 
   const handlePressLimit = () => {
     if (!isLimitMode) return;
@@ -54,12 +97,15 @@ const ItemDescription = () => {
 
     return (
       <Pressable onPress={handlePressLimit} style={styles.container}>
-        <View style={styles.limitContainer}>
-          <Text style={styles.limitText}>{t('terminal.limitTrigger')}</Text>
-          <Text style={styles.limitValue}>
-            1 {itemName} <Text style={{ color: COLORS.white }}>=</Text>{' '}
-            {formattedLimit}
-          </Text>
+        <View style={styles.leftColumn}>
+          {modeSwitch}
+          <View style={styles.limitContainer}>
+            <Text style={styles.limitText}>{t('terminal.limitTrigger')}</Text>
+            <Text style={styles.limitValue}>
+              1 {itemName} <Text style={{ color: COLORS.white }}>=</Text>{' '}
+              {formattedLimit}
+            </Text>
+          </View>
         </View>
         <Icon name={'right'} height={12} width={12} color={COLORS.white40} />
       </Pressable>
@@ -105,10 +151,13 @@ const ItemDescription = () => {
 
   return (
     <Pressable style={styles.container} onPress={handlePriceInfo}>
-      <View style={styles.rowContainer}>
-        <Text style={styles.text}>
-          1 {itemName} = {formattedPrice}
-        </Text>
+      <View style={styles.leftColumn}>
+        {modeSwitch}
+        <View style={styles.rowContainer}>
+          <Text style={styles.text}>
+            1 {itemName} = {formattedPrice}
+          </Text>
+        </View>
       </View>
       <View style={styles.rowContainer}>
         <View style={styles.fireContainer}>
@@ -125,7 +174,8 @@ export default ItemDescription;
 
 const styles = StyleSheet.create({
   container: {
-    height: verticalScale(40),
+    minHeight: verticalScale(52),
+    paddingVertical: verticalScale(6),
     alignItems: 'center',
     justifyContent: 'space-between', // Center content
     flexDirection: 'row',
@@ -135,6 +185,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(8),
+  },
+  leftColumn: {
+    flex: 1,
+    gap: verticalScale(4),
+  },
+  modeSwitchContainer: {
+    alignSelf: 'flex-start',
+    borderRadius: moderateScale(8),
+    padding: moderateScale(2),
+    backgroundColor: COLORS.black20,
+    flexDirection: 'row',
+    gap: horizontalScale(4),
+  },
+  modeSwitchButton: {
+    borderRadius: moderateScale(6),
+    paddingVertical: verticalScale(2),
+    paddingHorizontal: horizontalScale(8),
+  },
+  modeSwitchButtonActive: {
+    backgroundColor: COLORS.cyan10,
+  },
+  modeSwitchText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white60,
+  },
+  modeSwitchTextActive: {
+    fontFamily: 'Inter-SemiBold',
+    color: COLORS.cyan,
   },
   limitContainer: {
     flexDirection: 'row',

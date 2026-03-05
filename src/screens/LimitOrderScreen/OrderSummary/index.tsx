@@ -7,7 +7,7 @@ import {
 } from '../../../utils/metrics';
 import { COLORS } from '../../../theme/colors';
 import { useTranslation } from 'react-i18next';
-import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { Icon } from '../../../components/Icon';
 
 interface OrderSummaryProps {

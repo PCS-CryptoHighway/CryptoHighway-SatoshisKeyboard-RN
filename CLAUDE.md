@@ -32,6 +32,7 @@ After `yarn install`, `patch-package` runs automatically via postinstall.
 ### API Client
 
 Custom `ApiClient` class in `src/services/apiClient.ts` wraps `fetch` with:
+
 - Automatic Firebase ID token injection
 - 15s default timeout with AbortController
 - Typed `ApiResponse<T>` / `ApiErrorResponse` return format
@@ -55,5 +56,5 @@ Firebase Authentication (email/password + Google Sign-In) → backend email veri
 - **Animations**: React Native Reanimated v4. Keep animation logic in custom hooks. Ensure UI thread execution (`worklet`).
 - **State decisions**: React Query for cached/refetchable server data. Simple `useEffect`+`useState` for fire-and-forget fetches. Zustand for global UI state. Avoid prop drilling beyond 2 levels.
 - **Services**: All API calls go through `src/services/` using the global `apiClient`. Group by API controller/route.
-- **Fonts**: DMSans family (Bold, Medium, Regular).
+- **Fonts**: Inter family (Bold, Medium, Regular).
 - **Forms**: react-hook-form + yup validation.

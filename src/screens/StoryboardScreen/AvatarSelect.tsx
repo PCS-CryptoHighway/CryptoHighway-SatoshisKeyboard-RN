@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.body,
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     alignSelf: 'flex-start',
   },
   usernameSection: {
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   },
   username: {
     ...TYPOGRAPHY.body,
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     width: horizontalScale(172),
     textAlign: 'center',
   },

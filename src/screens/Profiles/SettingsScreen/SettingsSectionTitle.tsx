@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(12),
   },
   title: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
 });

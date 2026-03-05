@@ -17,9 +17,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useTradePairs } from '../../hook/marketplace/marketplace.hook';
-import {
-  ITradePair,
-} from '../../services/marketplace/marketplace.types';
+import { ITradePair } from '../../services/marketplace/marketplace.types';
 import { SheetAPI } from '../../store/sheetStore';
 import SearchIcon from '../../assets/icons/search.svg';
 import { COLORS } from '../../theme/colors';
@@ -402,11 +400,11 @@ const styles = StyleSheet.create({
   },
   symbolText: {
     fontSize: moderateScale(15),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   volumeText: {
     fontSize: moderateScale(11),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     color: COLORS.white40,
   },
   rightSection: {
@@ -414,11 +412,11 @@ const styles = StyleSheet.create({
   },
   priceText: {
     fontSize: moderateScale(15),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   pnlText: {
     fontSize: moderateScale(11),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 
   // Empty State
@@ -430,13 +428,13 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     textAlign: 'center',
     marginBottom: verticalScale(8),
   },
   emptySubtitle: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     textAlign: 'center',
     lineHeight: verticalScale(20),
   },

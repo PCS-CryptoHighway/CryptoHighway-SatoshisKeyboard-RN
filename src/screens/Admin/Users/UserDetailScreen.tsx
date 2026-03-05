@@ -223,7 +223,7 @@ const UserDetailScreen = () => {
                     color: selectedRoles.includes(role)
                       ? '#fff'
                       : theme.colors.primary,
-                    fontFamily: 'DMSans-Medium',
+                    fontFamily: 'Inter-Medium',
                   }}
                 >
                   {role}
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: { padding: horizontalScale(20), paddingBottom: verticalScale(50) },
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: 5,
   },
   row: {
@@ -288,11 +288,11 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   value: {
     fontSize: 14,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     maxWidth: '70%',
     textAlign: 'right',
   },

@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.subtitle,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
   },
   subtitle: {
     ...TYPOGRAPHY.body,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   },
   mail: {
     ...TYPOGRAPHY.body,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     textAlign: 'center',
   },
 });
