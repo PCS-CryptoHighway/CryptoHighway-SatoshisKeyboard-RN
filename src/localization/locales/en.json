@@ -568,6 +568,12 @@
       "languageSheetTitle": "Select language",
       "languageSheetMessage": "Choose the app language."
     },
+    "premium": {
+      "title": "CryptoHighway Premium",
+      "upgrade": "Upgrade to Premium",
+      "upgradeCta": "Upgrade",
+      "restorePurchases": "Restore Purchases"
+    },
     "notifications": {
       "title": "Notification Settings",
       "pushEnabled": "Push Notifications",
@@ -584,17 +590,19 @@
       }
     },
     "account": {
-      "title": "Account & Security",
+      "title": "Account and Security",
       "changeEmail": "Change Email",
-      "changePassword": "Change Password"
+      "changePassword": "Change My Password"
     },
     "legal": {
-      "title": "Legal & Policies",
+      "title": "Privacy and Policies",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
     "about": {
       "title": "About",
+      "contact": "Contact Us",
+      "contactEmail": "info@cryptohighway.app",
       "appVersion": "App Version",
       "checkUpdates": "Check for Updates",
       "followUs": "Follow Us",
