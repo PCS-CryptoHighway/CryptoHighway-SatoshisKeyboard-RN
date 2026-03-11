@@ -1,4 +1,4 @@
-import { Linking, Text, View } from 'react-native';
+import { Clipboard, Linking, Text, View } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
@@ -11,9 +11,8 @@ import Spacer from '../../../components/Spacer';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
 import { useTranslation } from 'react-i18next';
-import { SheetAPI } from '../../../store/sheetStore';
-import { setLanguage } from '../../../localization/i18n';
 import { verticalScale } from '../../../utils/metrics';
+import { SheetAPI } from '../../../store/sheetStore';
 import ChangePasswordSheet from './ChangePasswordSheet';
 import NotificationBody from '../../../components/Sheet/NotificationBody';
 import {
@@ -32,31 +31,6 @@ const SettingsScreen = () => {
     ? t('general.languageTurkish')
     : t('general.languageEnglish');
 
-  const openLanguageSheet = () => {
-    SheetAPI.open(
-      'dialog',
-      {
-        title: t('general.languageSheetTitle'),
-        message: t('general.languageSheetMessage'),
-        primary: {
-          label: t('general.languageEnglish'),
-          onPress: async () => {
-            await setLanguage('en');
-          },
-        },
-        secondary: {
-          label: t('general.languageTurkish'),
-          onPress: async () => {
-            await setLanguage('tr');
-          },
-        },
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['35%'],
-      },
-    );
-  };
 
   const openChangePasswordSheet = () => {
     SheetAPI.open(
@@ -84,6 +58,11 @@ const SettingsScreen = () => {
         initialSnapIndex: 0,
       },
     );
+  };
+
+  const handleCopyEmail = () => {
+    const email = t('about.contactEmail');
+    Clipboard.setString(email);
   };
 
   const handleCheckUpdates = async () => {
@@ -150,7 +129,7 @@ const SettingsScreen = () => {
             {
               title: t('general.language'),
               rightText: languageSubtitle,
-              onPress: openLanguageSheet,
+              onPress: () => navigation.navigate('LanguageSelect'),
             },
           ]}
         />
@@ -214,6 +193,7 @@ const SettingsScreen = () => {
               title: t('about.contact'),
               rightText: t('about.contactEmail'),
               hideArrow: true,
+              onPress: handleCopyEmail,
             },
             {
               title: t('about.checkUpdates'),

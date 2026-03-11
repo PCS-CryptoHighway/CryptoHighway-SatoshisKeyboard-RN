@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -80,46 +80,54 @@ const RegAvatarScreen: React.FC<Props> = () => {
 
   const keyExtractor = useCallback((item: Avatar) => item.avatarId, []);
 
-  const ListHeader = (
-    <View style={{ paddingHorizontal: horizontalScale(16) }}>
-      <View style={styles.previewSection}>
-        <View style={styles.previewRing}>
-          {previewUri ? (
-            <Image source={{ uri: previewUri }} style={styles.previewAvatar} />
-          ) : (
-            <View
-              style={[styles.previewAvatar, { backgroundColor: COLORS.white5 }]}
-            />
-          )}
+  const ItemSeparator = useCallback(
+    () => <Spacer height={verticalScale(16)} />,
+    [],
+  );
+
+  const ListHeader = useMemo(
+    () => (
+      <View style={{ paddingHorizontal: horizontalScale(16) }}>
+        <View style={styles.previewSection}>
+          <View style={styles.previewRing}>
+            {previewUri ? (
+              <Image source={{ uri: previewUri }} style={styles.previewAvatar} />
+            ) : (
+              <View
+                style={[styles.previewAvatar, { backgroundColor: COLORS.white5 }]}
+              />
+            )}
+          </View>
+          <Text style={styles.previewName}>{name}</Text>
+          <Text style={styles.previewUsername}>@{username}</Text>
         </View>
-        <Text style={styles.previewName}>{name}</Text>
-        <Text style={styles.previewUsername}>@{username}</Text>
-      </View>
 
-      <View style={styles.filterBar}>
-        {FILTER_KEYS.map(({ kind, labelKey }) => (
-          <Pressable
-            key={kind}
-            style={[
-              styles.filterItem,
-              filter === kind && styles.filterItemActive,
-            ]}
-            onPress={() => onFilterChange(kind)}
-          >
-            <Text
+        <View style={styles.filterBar}>
+          {FILTER_KEYS.map(({ kind, labelKey }) => (
+            <Pressable
+              key={kind}
               style={[
-                styles.filterText,
-                filter === kind && styles.filterTextActive,
+                styles.filterItem,
+                filter === kind && styles.filterItemActive,
               ]}
+              onPress={() => onFilterChange(kind)}
             >
-              {t(labelKey)}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+              <Text
+                style={[
+                  styles.filterText,
+                  filter === kind && styles.filterTextActive,
+                ]}
+              >
+                {t(labelKey)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
 
-      <Spacer height={verticalScale(20)} />
-    </View>
+        <Spacer height={verticalScale(20)} />
+      </View>
+    ),
+    [previewUri, name, username, filter, onFilterChange, t],
   );
 
   return (
@@ -161,12 +169,7 @@ const RegAvatarScreen: React.FC<Props> = () => {
             gap: horizontalScale(16),
             paddingHorizontal: horizontalScale(16),
           }}
-          ItemSeparatorComponent={useCallback(
-            () => (
-              <Spacer height={verticalScale(16)} />
-            ),
-            [],
-          )}
+          ItemSeparatorComponent={ItemSeparator}
           contentContainerStyle={{
             paddingBottom: Math.max(insets.bottom, verticalScale(100)),
           }}

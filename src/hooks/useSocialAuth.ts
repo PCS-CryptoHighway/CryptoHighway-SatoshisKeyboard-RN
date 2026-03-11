@@ -43,10 +43,13 @@ export const useSocialAuth = () => {
         });
 
         // İsim varsa direkt kullanıcı adına, yoksa isme yönlendir
+        // RegUsername ve RegName, RegistrationNavigator içindedir — nested navigation gerekiyor.
         if (user.displayName) {
-          navigateTo('RegUsername');
+          // @ts-ignore
+          navigateTo('Registration', { screen: 'RegUsername' });
         } else {
-          navigateTo('RegName');
+          // @ts-ignore
+          navigateTo('Registration', { screen: 'RegName' });
         }
       }
     } catch (err: any) {
