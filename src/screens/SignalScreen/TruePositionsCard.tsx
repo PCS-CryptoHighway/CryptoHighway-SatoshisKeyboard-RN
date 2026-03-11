@@ -193,7 +193,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     columnGap: horizontalScale(16),
     width: moderateScale(280),
-    height: verticalScale(33),
+    minHeight: verticalScale(33),
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: horizontalScale(8),
   },
   title: {
     fontFamily: 'DMSans-Bold',
@@ -202,11 +204,15 @@ const styles = StyleSheet.create({
   description: {
     fontFamily: 'DMSans-Regular',
     fontSize: moderateScale(14),
+    flexShrink: 1,
   },
   descriptionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(4),
+    flex: 1,
+    flexShrink: 1,
+    flexWrap: 'wrap',
   },
   detailsContainer: {
     width: moderateScale(280),

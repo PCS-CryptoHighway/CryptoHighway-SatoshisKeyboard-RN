@@ -50,6 +50,7 @@ export type ProfileStackParamList = {
   AccountInfo: undefined;
   Wallet: undefined;
   Settings: undefined;
+  LanguageSelect: undefined;
   SalesHistory: undefined;
   Inventory: undefined;
   Friends: undefined;

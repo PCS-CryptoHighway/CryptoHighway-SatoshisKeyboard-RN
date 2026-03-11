@@ -13,6 +13,7 @@ import InventoryScreen from '../screens/Profiles/InventoryScreen';
 import FriendsScreen from '../screens/Profiles/FriendsScreen';
 import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
 import RefinementScreen from '../screens/RefinementScreen';
+import LanguageSelectScreen from '../screens/Profiles/LanguageSelectScreen';
 import ProfileHeader from './components/ProfileHeader';
 import ArrowHeader from './components/ArrowHeader';
 import { useTranslation } from 'react-i18next';
@@ -90,6 +91,11 @@ const ProfileNavigator = () => {
           header: renderHeader,
           headerTitle: t('notifications', 'Notifications'),
         }}
+      />
+      <Stack.Screen
+        name="LanguageSelect"
+        component={LanguageSelectScreen}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Refinement"
