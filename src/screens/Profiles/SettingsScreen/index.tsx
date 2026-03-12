@@ -1,5 +1,5 @@
 import { Clipboard, Linking, Text, View } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './styles';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -8,21 +8,23 @@ import BackHeader from '../../../components/BackHeader';
 import ProfileCard from './components/ProfileCard';
 import SectionCard from './components/SectionCard';
 import Spacer from '../../../components/Spacer';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { ProfileStackParamList } from '../../../navigations/types';
+import { NavigationProp, useNavigation, CompositeNavigationProp } from '@react-navigation/native';
+import { ProfileStackParamList, RootStackParamList } from '../../../navigations/types';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { verticalScale } from '../../../utils/metrics';
 import { SheetAPI } from '../../../store/sheetStore';
 import ChangePasswordSheet from './ChangePasswordSheet';
 import NotificationBody from '../../../components/Sheet/NotificationBody';
-import {
-  TermsOfUseBody,
-  PrivacyPolicyBody,
-} from '../../../components/Sheet/TermsOfUseBody';
+
+type NavigationType = CompositeNavigationProp<
+  NativeStackNavigationProp<ProfileStackParamList, 'Settings'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
 const SettingsScreen = () => {
   const { theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
+  const navigation = useNavigation<NavigationType>();
   const { t, i18n } = useTranslation(undefined, {
     keyPrefix: 'settingsScreen',
   });
@@ -76,35 +78,8 @@ const SettingsScreen = () => {
     }
   };
 
-  const openTermsOfUseSheet = () => {
-    SheetAPI.open(
-      'custom',
-      {
-        render: id => <TermsOfUseBody id={id} />,
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['80%'],
-        initialSnapIndex: 0,
-        wrapWithBase: false,
-      },
-    );
-  };
-
-  const openPrivacyPolicySheet = () => {
-    SheetAPI.open(
-      'custom',
-      {
-        render: id => <PrivacyPolicyBody id={id} />,
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['80%'],
-        initialSnapIndex: 0,
-        wrapWithBase: false,
-      },
-    );
-  };
+  const openTermsOfUseSheet = () => navigation.navigate('TermsOfUse');
+  const openPrivacyPolicySheet = () => navigation.navigate('PrivacyPolicy');
 
   return (
     <View

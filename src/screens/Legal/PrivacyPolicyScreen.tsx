@@ -1,0 +1,116 @@
+import React, { useMemo } from 'react';
+import { View, Text, StyleSheet, FlatList, StatusBar } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import BackHeader from '../../components/BackHeader';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../navigations/types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'PrivacyPolicy'>;
+
+type LegalSection = {
+  title: string;
+  content: string;
+};
+
+const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
+  const { t } = useTranslation();
+  const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+
+  const sections: LegalSection[] = useMemo(
+    () =>
+      ((t('privacyPolicy.sections', {
+        returnObjects: true,
+      }) as LegalSection[]) ?? []) as LegalSection[],
+    [t],
+  );
+
+  const renderHeader = () => (
+    <View style={styles.header}>
+      <Text style={[styles.lastUpdated, { color: theme.colors.text.muted }]}>
+        {t('privacyPolicy.lastUpdated')}
+      </Text>
+    </View>
+  );
+
+  const renderItem = ({ item }: { item: LegalSection }) => (
+    <View style={styles.section}>
+      <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
+        {item.title}
+      </Text>
+      <Text style={[styles.sectionContent, { color: theme.colors.text.muted }]}>
+        {item.content}
+      </Text>
+    </View>
+  );
+
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: theme.colors.background,
+          paddingTop: insets.top,
+        },
+      ]}
+    >
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <BackHeader
+        title="Privacy Policy"
+        onPress={() => navigation.goBack()}
+        paddingHorizontal={horizontalScale(16)}
+      />
+      <FlatList
+        data={sections}
+        keyExtractor={(item, index) => `${item.title}-${index}`}
+        renderItem={renderItem}
+        ListHeaderComponent={renderHeader()}
+        contentContainerStyle={[
+          styles.listContent,
+          { paddingBottom: insets.bottom + verticalScale(16) },
+        ]}
+        showsVerticalScrollIndicator={false}
+      />
+    </View>
+  );
+};
+
+export default PrivacyPolicyScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  header: {
+    paddingTop: verticalScale(4),
+    paddingBottom: verticalScale(12),
+    paddingHorizontal: horizontalScale(16),
+  },
+  lastUpdated: {
+    fontSize: moderateScale(12),
+    fontFamily: 'DMSans-Regular',
+  },
+  listContent: {
+    paddingHorizontal: horizontalScale(16),
+  },
+  section: {
+    marginBottom: verticalScale(16),
+  },
+  sectionTitle: {
+    fontSize: moderateScale(14),
+    fontFamily: 'DMSans-SemiBold',
+    marginBottom: verticalScale(4),
+  },
+  sectionContent: {
+    fontSize: moderateScale(13),
+    fontFamily: 'DMSans-Regular',
+    lineHeight: moderateScale(18),
+  },
+});

@@ -12,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import AdminNavigator from './AdminNavigator';
 import FloatingAdminSwitch from '../components/Admin/FloatingAdminSwitch';
 import { COLORS } from '../theme/colors';
+import TermsOfUseScreen from '../screens/Legal/TermsOfUseScreen';
+import PrivacyPolicyScreen from '../screens/Legal/PrivacyPolicyScreen';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
@@ -82,15 +84,22 @@ export default function RootNavigator() {
           contentStyle: { backgroundColor: COLORS.black2 },
         }}
       >
-        {isAuthenticated ? (
-          isAdminMode ? (
-            <RootStack.Screen name="Admin" component={AdminNavigator} />
+        <RootStack.Group>
+          {isAuthenticated ? (
+            isAdminMode ? (
+              <RootStack.Screen name="Admin" component={AdminNavigator} />
+            ) : (
+              <RootStack.Screen name="Main" component={MainNavigator} />
+            )
           ) : (
-            <RootStack.Screen name="Main" component={MainNavigator} />
-          )
-        ) : (
-          <RootStack.Screen name="Auth" component={AuthNavigator} />
-        )}
+            <RootStack.Screen name="Auth" component={AuthNavigator} />
+          )}
+        </RootStack.Group>
+        
+        <RootStack.Group screenOptions={{ presentation: 'fullScreenModal' }}>
+          <RootStack.Screen name="TermsOfUse" component={TermsOfUseScreen} />
+          <RootStack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+        </RootStack.Group>
       </RootStack.Navigator>
       {isAuthenticated && <FloatingAdminSwitch />}
     </React.Fragment>
