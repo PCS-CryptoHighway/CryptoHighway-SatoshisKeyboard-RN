@@ -285,13 +285,13 @@ const Sidebar = () => {
                 iconName="flash"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.rift')}
-                onPress={handleNavigateToMineRift}
+                locked={true}
               />
               <SectionItem
                 iconName="chart-tree-line"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.fall')}
-                onPress={handleNavigateToMergeFall}
+                locked={true}
               />
             </View>
 

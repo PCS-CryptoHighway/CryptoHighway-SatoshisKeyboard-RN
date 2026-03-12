@@ -1,39 +1,76 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
   Image,
   StatusBar,
 } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { RegistrationParamList } from '../../../navigations/types';
 import Button from '../../../components/Button';
-import { Icon } from '../../../components/Icon'; 
+import { Icon } from '../../../components/Icon';
 import { COLORS } from '../../../theme/colors';
 import { IMAGES } from '../../../constants/images';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import styles from './styles';
 import { useRegFinal } from './hooks/useRegFinal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CompositeScreenProps } from '@react-navigation/native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RegistrationParamList, RootStackParamList } from '../../../navigations/types';
 
-type Props = NativeStackScreenProps<RegistrationParamList, 'RegFinal'>;
+type Props = CompositeScreenProps<
+  NativeStackScreenProps<RegistrationParamList, 'RegFinal'>,
+  NativeStackScreenProps<RootStackParamList>
+>;
 
-const RegFinalScreen: React.FC<Props> = () => {
+const RegFinalScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
   const { name, avatarUrl, loading, onStart } = useRegFinal();
   const insets = useSafeAreaInsets();
 
+  const openTermsOfUse = useCallback(() => navigation.navigate('TermsOfUse'), [navigation]);
+  const openPrivacyPolicy = useCallback(() => navigation.navigate('PrivacyPolicy'), [navigation]);
+
+  const renderFooter = useCallback(() => {
+    const raw = t('registration.final.footer');
+    const parts = raw.split(/(<bold>.*?<\/bold>)/g);
+
+    const handlers: Record<string, () => void> = {
+      'Terms of Use': openTermsOfUse,
+      'Kullanım Koşulları': openTermsOfUse,
+      'Privacy Policy': openPrivacyPolicy,
+      "Gizlilik Sözleşmesi'ni": openPrivacyPolicy,
+    };
+
+    return parts.map((part, index) => {
+      if (part.startsWith('<bold>')) {
+        const content = part.replace(/<\/?bold>/g, '');
+        const onPress = handlers[content];
+        return (
+          <Text
+            key={index}
+            style={styles.footerBold}
+            onPress={onPress}
+            suppressHighlighting
+          >
+            {content}
+          </Text>
+        );
+      }
+      return part;
+    });
+  }, [t, openTermsOfUse, openPrivacyPolicy]);
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom === 0 ? verticalScale(16) : insets.bottom, paddingTop: insets.top }]}>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-      
+
       {/* Fullscreen Background */}
       <Image source={IMAGES.mainBg} style={styles.backgroundImage} />
 
       {/* Main Content */}
       <View style={styles.content}>
-        
+
         <View style={styles.logoContainer}>
           <Icon name="header-logo" size={40} color="none" />
         </View>
@@ -68,16 +105,9 @@ const RegFinalScreen: React.FC<Props> = () => {
           />
         </View>
       </View>
-              {/* Footer / Legal Text */}
-        <Text style={styles.footerText}>
-            {t('registration.final.footer').split(/(<bold>.*?<\/bold>)/g).map((part, index) => {
-                if (part.startsWith('<bold>')) {
-                    const content = part.replace(/<\/?bold>/g, '');
-                    return <Text key={index} style={styles.footerBold}>{content}</Text>;
-                }
-                return part;
-            })}
-        </Text>
+
+      {/* Footer / Legal Text */}
+      <Text style={styles.footerText}>{renderFooter()}</Text>
     </View>
   );
 };

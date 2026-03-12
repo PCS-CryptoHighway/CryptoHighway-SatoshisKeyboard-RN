@@ -8,6 +8,8 @@ export type RootStackParamList = {
   Main: NavigatorScreenParams<MainStackParamList>;
   Admin: NavigatorScreenParams<AdminStackParamList>;
   UpdateRequired: undefined;
+  TermsOfUse: undefined;
+  PrivacyPolicy: undefined;
 };
 
 export type AdminStackParamList = {

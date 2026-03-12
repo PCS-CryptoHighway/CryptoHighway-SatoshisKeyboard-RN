@@ -5,11 +5,8 @@ import { TYPOGRAPHY } from '../../theme/typography';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../theme/colors';
 
-import { SheetAPI } from '../../store/sheetStore';
-import {
-  PrivacyPolicyBody,
-  TermsOfUseBody,
-} from '../Sheet/TermsOfUseBody';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { RootStackParamList } from '../../navigations/types';
 
 type Props = {
   appName?: string;
@@ -19,35 +16,14 @@ export const FooterAgreement: React.FC<Props> = ({
   appName = 'CryptoHighway',
 }) => {
   const { theme } = useTheme();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
 
   const openTermsOfUseSheet = () => {
-    SheetAPI.open(
-      'custom',
-      {
-        render: id => <TermsOfUseBody id={id} />,
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['80%'],
-        initialSnapIndex: 0,
-        wrapWithBase: false,
-      },
-    );
+    navigation.navigate('TermsOfUse');
   };
 
   const openPrivacyPolicySheet = () => {
-    SheetAPI.open(
-      'custom',
-      {
-        render: id => <PrivacyPolicyBody id={id} />,
-      },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['80%'],
-        initialSnapIndex: 0,
-        wrapWithBase: false,
-      },
-    );
+    navigation.navigate('PrivacyPolicy');
   };
 
   return (

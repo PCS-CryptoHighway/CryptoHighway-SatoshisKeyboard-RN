@@ -316,8 +316,8 @@
       "skip": "Skip"
     },
     "final": {
-      "title": "To CryptoHighway",
-      "welcome": "Welcome {{name}}",
+      "title": "Welcome to",
+      "welcome": "CryptoHighway {{name}}",
       "subtitle": "It's time to start having fun and earning!",
       "button": "Start",
       "footer": "By pressing Start, you agree to CryptoHighway's <bold>Terms of Use</bold> and <bold>Privacy Policy</bold>."
@@ -870,8 +870,8 @@
       "games": {
         "title": "Games",
         "terminal": "Terminal",
-        "rift": "Rift (Soon)",
-        "fall": "Fall (Soon)"
+        "rift": "Rift",
+        "fall": "Fall"
       },
       "inventory": {
         "title": "Inventory",
