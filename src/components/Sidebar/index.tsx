@@ -23,11 +23,7 @@ import {
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSidebarStore } from '../../store/sidebarStore';
-import {
-  useModuleStore,
-  MODULE_REGISTRY,
-  ModuleId,
-} from '../../store/moduleStore';
+import { MODULE_REGISTRY, ModuleId } from '../../store/moduleStore';
 import { COLORS } from '../../theme/colors';
 import {
   horizontalScale,
@@ -44,6 +40,7 @@ import {
   MainStackParamList,
 } from '../../navigations/types';
 import { Icon } from '../Icon';
+import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -67,7 +64,7 @@ const Sidebar = () => {
   const { t } = useTranslation();
   const { isOpen, close } = useSidebarStore();
   const navigation = useNavigation<SidebarNavigationProp>();
-  const setSelectedModule = useModuleStore(state => state.setSelectedModule);
+  const setActiveModule = useTerminalStore(state => state.setActiveModule);
   const insets = useSafeAreaInsets();
 
   // Minimum padding değerleri (emülatör için fallback)
@@ -146,11 +143,17 @@ const Sidebar = () => {
         });
       } else {
         close();
-        setSelectedModule(moduleId);
+        if (moduleId === 'Signal') {
+          setActiveModule('signal');
+        } else if (moduleId === 'Market') {
+          setActiveModule('crypto');
+        } else {
+          setActiveModule('merchant');
+        }
         navigation.navigate('ModuleMain');
       }
     },
-    [close, navigation, setSelectedModule],
+    [close, navigation, setActiveModule],
   );
 
   const handleNavigateToItems = useCallback(() => {
@@ -260,13 +263,10 @@ const Sidebar = () => {
                 onPress={() => handleSelectModule('Market')}
               />
               <SectionItem
-                iconName="chart-circle"
+                iconName="shopping-cart"
                 iconColor={COLORS.white60}
-                label={t('sidebar.sections.train.lfa')}
-                onPress={() => {
-                  close();
-                  navigation.navigate('LFA');
-                }}
+                label={t('sidebar.sections.train.merchant')}
+                onPress={() => handleSelectModule('Terminal')}
               />
             </View>
 
@@ -276,10 +276,13 @@ const Sidebar = () => {
             <View style={styles.section}>
               <SectionTitle title={t('sidebar.sections.games.title')} />
               <SectionItem
-                iconName="wallet-bold"
+                iconName="chart-circle"
                 iconColor={COLORS.white60}
-                label={t('sidebar.sections.games.terminal')}
-                onPress={() => handleSelectModule('Terminal')}
+                label={t('sidebar.sections.games.lfa')}
+                onPress={() => {
+                  close();
+                  navigation.navigate('LFA');
+                }}
               />
               <SectionItem
                 iconName="flash"

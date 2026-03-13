@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(24),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     textAlign: 'center',
     maxWidth: horizontalScale(200),
     zIndex: 1,
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     textAlign: 'center',
     marginTop: verticalScale(33),
     marginBottom: verticalScale(200),

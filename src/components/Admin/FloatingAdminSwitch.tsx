@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#fff',
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
   },
 });

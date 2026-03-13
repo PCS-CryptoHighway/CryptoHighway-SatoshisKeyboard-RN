@@ -29,13 +29,13 @@ export default StyleSheet.create({
     borderBottomColor: COLORS.primary,
   },
   pinCodeText: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(40),
     color: COLORS.white,
   },
   resendText: {
     ...TYPOGRAPHY.bodySmall,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     color: COLORS.white,
   },
   resendTime: {

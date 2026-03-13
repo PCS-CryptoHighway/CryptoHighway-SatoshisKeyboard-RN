@@ -66,11 +66,11 @@ const styles = StyleSheet.create({
   },
   itemName: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     marginBottom: verticalScale(2),
   },
   itemDescription: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
 });

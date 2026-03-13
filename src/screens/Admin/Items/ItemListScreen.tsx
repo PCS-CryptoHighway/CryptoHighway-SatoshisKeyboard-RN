@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: {
@@ -171,11 +171,11 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 16,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
     fontSize: 14,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   deleteBtn: {
     padding: 8,

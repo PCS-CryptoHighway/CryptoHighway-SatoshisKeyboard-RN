@@ -121,12 +121,12 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(16),
   },
   mainStatLabel: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
     marginBottom: verticalScale(4),
   },
   mainStatValue: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(32),
   },
   statsRow: {
@@ -138,12 +138,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statLabel: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
     marginBottom: verticalScale(4),
   },
   statValue: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
   },
 });

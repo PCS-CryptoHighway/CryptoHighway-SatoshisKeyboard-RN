@@ -88,17 +88,17 @@ const styles = StyleSheet.create({
   },
   pairIconText: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   pairDetails: {
     marginLeft: moderateScale(12),
   },
   pairName: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
   },
   pairQuote: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
     marginTop: verticalScale(2),
   },

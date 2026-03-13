@@ -34,17 +34,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: moderateScale(24),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(32),
     marginBottom: moderateScale(8),
   },
   subtitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(18),
     marginBottom: moderateScale(16),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
   },

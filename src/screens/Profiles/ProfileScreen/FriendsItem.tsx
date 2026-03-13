@@ -57,11 +57,10 @@ const styles = StyleSheet.create({
     borderRadius: horizontalScale(16),
   },
   username: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
     marginLeft: horizontalScale(8),
   },
 });
 
 export default FriendsItem;
-

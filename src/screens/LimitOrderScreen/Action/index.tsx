@@ -19,7 +19,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 
 interface LimitOrderActionProps {
   limitPrice?: number;

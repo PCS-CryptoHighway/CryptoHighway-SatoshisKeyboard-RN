@@ -110,11 +110,11 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(10),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   titleDescription: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     marginLeft: horizontalScale(16),
   },
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(10),
   },
   chartTitle: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     marginTop: verticalScale(20),
     marginBottom: verticalScale(24),
@@ -144,11 +144,11 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(24),
   },
   MTPIValue: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
   MTPIValueDescription: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     marginLeft: horizontalScale(8),
   },

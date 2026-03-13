@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     marginRight: horizontalScale(8),
   },
   notificationName: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     width: horizontalScale(90),
   },
@@ -98,11 +98,11 @@ const styles = StyleSheet.create({
     marginLeft: horizontalScale(8),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(10),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
     marginTop: verticalScale(2),
   },

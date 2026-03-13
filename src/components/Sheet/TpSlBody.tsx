@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   // Sadece errorText ekleyelim:
   errorText: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     textAlign: 'center',
     marginTop: verticalScale(8),
   },
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.bodySmall,
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     textAlign: 'center', // Başlığı ortala
   },
   row: {

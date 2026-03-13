@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(8),
   },
   input: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     flex: 1,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   currency: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
     marginLeft: horizontalScale(4),
   },

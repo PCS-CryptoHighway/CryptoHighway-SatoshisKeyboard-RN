@@ -28,11 +28,11 @@ const styles = StyleSheet.create({
   },
   textPrefix: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   link: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     color: COLORS.primary,
   },
 });

@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(22),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(8),
   },
   section: {
@@ -258,21 +258,21 @@ const styles = StyleSheet.create({
   },
   switchLabel: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(4),
   },
   switchDescription: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   sectionTitle: {
     fontSize: moderateScale(18),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(4),
   },
   sectionDescription: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   topicRow: {
     flexDirection: 'row',
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   },
   topicLabel: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 });
 

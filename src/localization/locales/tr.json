@@ -367,7 +367,39 @@
     "rate": "Oran",
     "priceImpact": "Fiyat Etkisi",
     "minimumReceived": "Minimum Alınacak",
-    "limitTrigger": "Tetikleme Koşulu"
+    "limitTrigger": "Tetikleme Koşulu",
+    "mode": {
+      "market": "Market",
+      "limit": "Limit"
+    },
+    "modules": {
+      "merchant": "Merchant",
+      "caravan": "Caravan",
+      "signal": "Signal",
+      "crypto": "Crypto"
+    },
+    "contents": {
+      "caravan": {
+        "title": "Caravan",
+        "description": "Caravan içeriği ayrı bir iterasyonda eklenecek."
+      }
+    }
+  },
+  "pro": {
+    "contents": {
+      "signal": {
+        "title": "Signal Pro",
+        "description": "Signal Pro içeriği bir sonraki iterasyonda uygulanacak."
+      },
+      "crypto": {
+        "title": "Crypto Pro",
+        "description": "Crypto Pro içeriği bir sonraki iterasyonda uygulanacak."
+      },
+      "caravan": {
+        "title": "Caravan Pro",
+        "description": "Caravan Pro içeriği bir sonraki iterasyonda uygulanacak."
+      }
+    }
   },
   "terminalPro": {
     "detailTitle": "Parite Detayı"
@@ -901,11 +933,13 @@
       "train": {
         "title": "Eğitim",
         "crypto": "CryptoMarket",
+        "merchant": "Merchant",
         "lfa": "LFA"
       },
       "games": {
         "title": "Oyunlar",
         "terminal": "Terminal",
+        "lfa": "LFA",
         "rift": "Rift",
         "fall": "Fall"
       },
@@ -928,6 +962,16 @@
     "openLfa": "LFA'yı Aç",
     "openMarket": "Marketi Aç",
     "showcaseSlot": "Showcase\nSlot",
+    "showcaseAlert": {
+      "title": "Bilgi",
+      "message": "Showcase yönetimi yakında eklenecek"
+    },
+    "pnl": {
+      "title": "PnL",
+      "range24h": "24s",
+      "range7d": "7g",
+      "error": "PnL verileri alınamadı"
+    },
     "instantCombo": "Anlık Kombo",
     "instantComboDescription": "Hızlı LFA aksiyonu! Katılmak ve odaklanmanı test etmek için tıkla.",
     "lfaCard": {

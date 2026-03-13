@@ -91,12 +91,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(4),
   },
   subtitle: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   list: {
     flex: 1,
@@ -116,12 +116,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     flex: 1,
   },
   value: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     flex: 1,
     textAlign: 'right',
   },

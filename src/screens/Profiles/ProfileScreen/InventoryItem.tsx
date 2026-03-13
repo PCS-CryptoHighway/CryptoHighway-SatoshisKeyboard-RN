@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
     marginLeft: horizontalScale(12),
   },
   title: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   description: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
     marginTop: verticalScale(2),
   },

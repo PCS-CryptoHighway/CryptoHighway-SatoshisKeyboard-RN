@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(4),
   },
   value: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
   },
 });

@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   sideLabel: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
     marginHorizontal: horizontalScale(4),
   },
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
   },
   hintLabel: {
     color: '#fff',
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(10),
   },
 });

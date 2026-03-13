@@ -24,6 +24,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: verticalScale(4),
   },
-  label: { fontSize: moderateScale(12), fontFamily: 'DMSans-Medium' },
-  value: { fontSize: moderateScale(12), fontFamily: 'DMSans-Medium' },
+  label: { fontSize: moderateScale(12), fontFamily: 'Inter-Medium' },
+  value: { fontSize: moderateScale(12), fontFamily: 'Inter-Medium' },
 });

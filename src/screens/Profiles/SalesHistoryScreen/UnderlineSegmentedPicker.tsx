@@ -1,10 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import {
-  moderateScale,
-  verticalScale,
-} from '../../../utils/metrics';
+import { moderateScale, verticalScale } from '../../../utils/metrics';
 
 interface UnderlineSegmentedPickerProps {
   selection: number;
@@ -73,7 +70,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(6),
   },
   itemText: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
   underline: {

@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   },
   menuItemLabel: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
   statusContainer: {

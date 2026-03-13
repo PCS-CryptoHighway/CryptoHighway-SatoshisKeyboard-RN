@@ -7,10 +7,10 @@ import {
 } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../../theme/colors';
-import { useTerminalStore } from '../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { Icon } from '../../../components/Icon';
 import ExpiryDropdown, { getExpiryLabel } from '../components/ExpiryDropdown';
-import { LimitExpiryPreset } from '../../TerminalScreenV2/store/terminalStore';
+import { LimitExpiryPreset } from '../../TerminalScreen/store/terminalStore';
 import CustomExpiryPicker from '../components/CustomExpiryPicker';
 
 interface LimitFormProps {

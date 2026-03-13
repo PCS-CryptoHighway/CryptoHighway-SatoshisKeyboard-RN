@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     paddingBottom: verticalScale(12),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(22),
     marginLeft: horizontalScale(12),
   },

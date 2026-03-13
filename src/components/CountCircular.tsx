@@ -30,6 +30,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
 });

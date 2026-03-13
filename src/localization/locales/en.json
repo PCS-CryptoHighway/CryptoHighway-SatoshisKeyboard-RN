@@ -367,7 +367,39 @@
     "rate": "Rate",
     "priceImpact": "Price Impact",
     "minimumReceived": "Minimum Received",
-    "limitTrigger": "Trigger when"
+    "limitTrigger": "Trigger when",
+    "mode": {
+      "market": "Market",
+      "limit": "Limit"
+    },
+    "modules": {
+      "merchant": "Merchant",
+      "caravan": "Caravan",
+      "signal": "Signal",
+      "crypto": "Crypto"
+    },
+    "contents": {
+      "caravan": {
+        "title": "Caravan",
+        "description": "Caravan content will be added in a dedicated iteration."
+      }
+    }
+  },
+  "pro": {
+    "contents": {
+      "signal": {
+        "title": "Signal Pro",
+        "description": "Signal Pro content will be implemented in the next iteration."
+      },
+      "crypto": {
+        "title": "Crypto Pro",
+        "description": "Crypto Pro content will be implemented in the next iteration."
+      },
+      "caravan": {
+        "title": "Caravan Pro",
+        "description": "Caravan Pro content will be implemented in the next iteration."
+      }
+    }
   },
   "terminalPro": {
     "detailTitle": "Trade Pair Detail"
@@ -865,11 +897,13 @@
       "train": {
         "title": "Train",
         "crypto": "CryptoMarket",
+        "merchant": "Merchant",
         "lfa": "LFA"
       },
       "games": {
         "title": "Games",
         "terminal": "Terminal",
+        "lfa": "LFA",
         "rift": "Rift",
         "fall": "Fall"
       },
@@ -888,6 +922,16 @@
     "openLfa": "Open LFA",
     "openMarket": "Open Market",
     "showcaseSlot": "Showcase\nSlot",
+    "showcaseAlert": {
+      "title": "Info",
+      "message": "Showcase management coming soon"
+    },
+    "pnl": {
+      "title": "PnL",
+      "range24h": "24h",
+      "range7d": "7d",
+      "error": "Failed to fetch PnL stats"
+    },
     "instantCombo": "Instant Combo",
     "instantComboDescription": "Fast-paced LFA action! Click to join and test your focus.",
     "lfaCard": {

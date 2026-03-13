@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS.white80,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     marginBottom: verticalScale(10),
     marginTop: verticalScale(8),
@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   },
   inventoryName: {
     color: COLORS.white80,
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
     lineHeight: moderateScale(14),
     textAlign: 'center',
@@ -107,17 +107,17 @@ export const styles = StyleSheet.create({
   },
   statsLabel: {
     color: COLORS.white60,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
   },
   statsValue: {
     color: COLORS.white80,
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   statsValueHighlight: {
     color: COLORS.cyan,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   button: {
     backgroundColor: COLORS.cyanDark,
@@ -135,7 +135,7 @@ export const styles = StyleSheet.create({
   },
   buttonText: {
     color: COLORS.white,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   buttonTextDisabled: {
@@ -149,7 +149,7 @@ export const styles = StyleSheet.create({
   },
   emptyText: {
     color: COLORS.white60,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     marginTop: verticalScale(16),

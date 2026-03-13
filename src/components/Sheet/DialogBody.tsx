@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(20),
     alignItems: 'center',
   },
-  title: { fontSize: moderateScale(16), fontFamily: 'DMSans-SemiBold' },
+  title: { fontSize: moderateScale(16), fontFamily: 'Inter-SemiBold' },
   msg: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginVertical: verticalScale(22),
     textAlign: 'center',
     maxWidth: '75%',

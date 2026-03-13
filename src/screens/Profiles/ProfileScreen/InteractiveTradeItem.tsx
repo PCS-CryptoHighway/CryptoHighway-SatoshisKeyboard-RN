@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(2), // Align with text
   },
   tradeText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(6),
     flex: 1,
@@ -179,12 +179,12 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap', // Allow text to wrap to multiple lines
   },
   price: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(6),
   },
   requestPrice: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(6),
   },

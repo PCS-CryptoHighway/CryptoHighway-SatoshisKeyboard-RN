@@ -10,7 +10,7 @@ import OrderSummary from './OrderSummary';
 import { COLORS } from '../../theme/colors';
 import LimitForm from './LimitForm';
 import Spacer from '../../components/Spacer';
-import { useTerminalStore } from '../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { useMarketSnapshot } from '../../hook/marketplace/marketplace.hook';
 const LimitOrderScreen = () => {
   const { theme } = useTheme();

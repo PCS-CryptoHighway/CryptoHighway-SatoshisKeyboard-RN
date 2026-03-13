@@ -91,13 +91,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(26),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     textAlign: 'center',
     marginTop: verticalScale(58),
   },
   subtitle: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     textAlign: 'center',
     alignSelf: 'center',
     marginTop: verticalScale(38),

@@ -34,13 +34,13 @@ export default StyleSheet.create({
     resizeMode: 'contain',
   },
   emptyTitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(18),
     textAlign: 'center',
     marginBottom: verticalScale(16),
   },
   emptySubtitle: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     lineHeight: moderateScale(22),

@@ -11,8 +11,10 @@ import Pnl24h from './Pnl24h';
 import Pnl7d from './Pnl7d';
 import { usePnL } from '../../hooks/usePnL';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
+import { useTranslation } from 'react-i18next';
 
 const PnlStats = () => {
+  const { t } = useTranslation();
   const { data } = usePnL();
 
   // Determine percentage values
@@ -30,15 +32,15 @@ const PnlStats = () => {
     >
       <Icon name="chart" height={16} width={16} />
       <Spacer width={horizontalScale(2)} />
-      <Text style={styles.title}>PnL</Text>
+      <Text style={styles.title}>{t('activity.pnl.title')}</Text>
       <Spacer width={horizontalScale(24)} />
-      <Text style={styles.pnlText}>24h</Text>
+      <Text style={styles.pnlText}>{t('activity.pnl.range24h')}</Text>
       <Spacer width={horizontalScale(8)} />
       <Pnl24h percentage={pnl24h} />
       <Spacer width={horizontalScale(8)} />
       <View style={styles.dot} />
       <Spacer width={horizontalScale(8)} />
-      <Text style={styles.pnlText}>7d</Text>
+      <Text style={styles.pnlText}>{t('activity.pnl.range7d')}</Text>
       <Spacer width={horizontalScale(8)} />
       <Pnl7d percentage={pnl7d} />
       <View style={styles.flex} />

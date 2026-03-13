@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     paddingBottom: verticalScale(32),
   },
   icon: { marginBottom: verticalScale(12) },
-  title: { fontSize: moderateScale(16), fontFamily: 'DMSans-SemiBold' },
+  title: { fontSize: moderateScale(16), fontFamily: 'Inter-SemiBold' },
   msg: { fontSize: moderateScale(14), textAlign: 'center' },
   btn: {
     marginTop: verticalScale(10),

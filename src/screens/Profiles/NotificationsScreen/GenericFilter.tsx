@@ -1,7 +1,7 @@
 // src/components/GenericFilter.tsx
 import React from 'react';
 import { ScrollView, StyleProp, StyleSheet, ViewStyle } from 'react-native';
-import FilterCard from '../../TerminalScreen/FilterCard';
+import FilterCard from '../../../components/FilterCard';
 import {
   horizontalScale,
   moderateScale,

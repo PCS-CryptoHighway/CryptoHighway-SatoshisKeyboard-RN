@@ -94,12 +94,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(28),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginBottom: verticalScale(5),
   },
   subtitle: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   content: {
     padding: horizontalScale(20),
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   },
   menuText: {
     fontSize: moderateScale(16),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
 });
 

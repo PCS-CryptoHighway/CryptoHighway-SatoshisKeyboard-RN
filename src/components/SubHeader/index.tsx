@@ -19,12 +19,12 @@ import { ITEM_CODES } from '../../constants/items';
 import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
-import { useModuleStore } from '../../store/moduleStore';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { WalletPool } from '../../services/profile/profile.types';
 import { getActiveDisplayBalance } from '../../utils/balance';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
+import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 
 type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
@@ -39,7 +39,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
 }) => {
   const { theme } = useTheme();
   const { navigateTo } = useAppNavigation();
-  const setSelectedModule = useModuleStore(s => s.setSelectedModule);
+  const setActiveModule = useTerminalStore(s => s.setActiveModule);
 
   // --- HOOKS ---
   const onlineCount = usePresence();
@@ -123,7 +123,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
           number={ltpiDisplay}
           numberColor={ltpiColor}
           onPress={() => {
-            setSelectedModule('Signal');
+            setActiveModule('signal');
             navigateTo('ModuleMain');
           }}
         />

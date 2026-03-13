@@ -74,14 +74,14 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(6),
   },
   title: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(16),
   },
   spacer: {
     flex: 1,
   },
   subtitle: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(16),
     marginRight: horizontalScale(8),
   },

@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   pnlText: {
     fontSize: moderateScale(12),
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
   },
   badge: {
     paddingHorizontal: 4,
@@ -66,6 +66,6 @@ const styles = StyleSheet.create({
   },
   percentText: {
     fontSize: moderateScale(10),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
 });

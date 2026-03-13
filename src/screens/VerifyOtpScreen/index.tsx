@@ -135,7 +135,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
               styles.subtitle,
               {
                 color: theme.colors.onBackground,
-                fontFamily: 'DMSans-SemiBold',
+                fontFamily: 'Inter-SemiBold',
               },
             ]}
           >
@@ -205,7 +205,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
           <Text
             style={[
               styles.resendText,
-              { fontFamily: resending ? 'DMSans-SemiBold' : 'DMSans-Regular' },
+              { fontFamily: resending ? 'Inter-SemiBold' : 'Inter-Regular' },
             ]}
           >
             {t(resending ? 'resendedText' : 'resendText')}
@@ -215,7 +215,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
             <Text
               style={[
                 styles.resendTime,
-                { fontFamily: 'DMSans-SemiBold', color: COLORS.primary },
+                { fontFamily: 'Inter-SemiBold', color: COLORS.primary },
               ]}
             >
               {formatMMSS(remaining)}
@@ -225,7 +225,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
               style={[
                 styles.resendTime,
                 {
-                  fontFamily: 'DMSans-SemiBold',
+                  fontFamily: 'Inter-SemiBold',
                   color: COLORS.primary,
                 },
               ]}

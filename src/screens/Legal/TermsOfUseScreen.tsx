@@ -61,7 +61,11 @@ const TermsOfUseScreen: React.FC<Props> = ({ navigation }) => {
         },
       ]}
     >
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar
+        barStyle="light-content"
+        translucent
+        backgroundColor="transparent"
+      />
       <BackHeader
         title="Terms of Use"
         onPress={() => navigation.goBack()}
@@ -93,9 +97,18 @@ const styles = StyleSheet.create({
     paddingBottom: verticalScale(12),
     paddingHorizontal: horizontalScale(16),
   },
+  title: {
+    fontSize: moderateScale(20),
+    fontFamily: 'Inter-Bold',
+    marginBottom: verticalScale(4),
+  },
   lastUpdated: {
     fontSize: moderateScale(12),
     fontFamily: 'DMSans-Regular',
+  },
+  list: {
+    flex: 1,
+    alignSelf: 'stretch',
   },
   listContent: {
     paddingHorizontal: horizontalScale(16),
@@ -105,12 +118,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: moderateScale(14),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(4),
   },
   sectionContent: {
     fontSize: moderateScale(13),
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     lineHeight: moderateScale(18),
   },
 });

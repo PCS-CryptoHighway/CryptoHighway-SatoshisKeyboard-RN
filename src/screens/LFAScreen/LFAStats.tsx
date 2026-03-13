@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     marginRight: horizontalScale(5),
   },
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     gap: horizontalScale(4),
   },
   statItemTitle: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
   },
   statItem: {
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   statItemText: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
   },
   content: {
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   rightContentText: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
     color: COLORS.white,
     textAlign: 'center',

@@ -19,12 +19,14 @@ const HeaderToggle = () => {
       <View style={styles.container}>
         <HeaderButton
           icon="inbox"
+          size={32}
           active={active === 'inbox'}
           activeColor={COLORS.white20}
           showBlur={false}
         />
         <HeaderButton
           icon="bank-card"
+          size={32}
           active={active === 'bank-card'}
           activeColor={COLORS.white20}
           showBlur={false}

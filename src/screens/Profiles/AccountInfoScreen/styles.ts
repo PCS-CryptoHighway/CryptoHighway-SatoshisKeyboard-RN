@@ -22,7 +22,7 @@ export default StyleSheet.create({
     marginBottom: verticalScale(8),
   },
   username: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
     marginLeft: horizontalScale(12),
   },

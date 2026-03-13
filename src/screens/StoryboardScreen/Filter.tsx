@@ -16,7 +16,7 @@ type FilterProps = {
 
 const Filter: React.FC<FilterProps> = ({ value, onChange, focused }) => {
   const { theme } = useTheme();
-  const fontFamily = focused ? 'DMSans-Bold' : 'DMSans-Regular';
+  const fontFamily = focused ? 'Inter-Bold' : 'Inter-Regular';
   const backgroundColor = focused
     ? theme.colors.surfaceVariant
     : theme.colors.surface;

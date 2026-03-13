@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(24),
   },
   title: {
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
     marginBottom: verticalScale(12),
   },
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     paddingLeft: moderateScale(8),
   },
   headerText: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
     textTransform: 'uppercase',
   },
@@ -232,17 +232,17 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   price: {
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
     minWidth: moderateScale(60),
   },
   quantity: {
-    fontFamily: 'DMSans-Medium',
+    fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
     minWidth: moderateScale(40),
   },
   orderCount: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
   },
   loadingContainer: {
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
   },
 });

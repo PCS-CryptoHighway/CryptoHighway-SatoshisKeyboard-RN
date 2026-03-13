@@ -94,7 +94,7 @@ const OrderItem = ({
           styles.orderButtonText,
           {
             color: theme.colors.onBackground,
-            fontFamily: selected ? 'DMSans-SemiBold' : 'DMSans-Regular',
+            fontFamily: selected ? 'Inter-SemiBold' : 'Inter-Regular',
           },
         ]}
       >
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(2),
   },
   orderButtonText: {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
   },
 });

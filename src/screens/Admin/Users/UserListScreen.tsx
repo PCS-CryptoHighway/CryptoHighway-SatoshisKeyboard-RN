@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: moderateScale(20),
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     marginLeft: horizontalScale(10),
   },
   content: {
@@ -244,11 +244,11 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 16,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
     fontSize: 14,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   searchContainer: {
     flexDirection: 'row',
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     marginRight: 10,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   searchButton: {
     justifyContent: 'center',

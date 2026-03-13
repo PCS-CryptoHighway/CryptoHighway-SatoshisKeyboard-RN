@@ -1,77 +1,23 @@
-import { TerminalTabParamList, MainStackParamList } from './types';
+import React, { useCallback } from 'react';
+import { Text, StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
-import { verticalScale, moderateScale } from '../utils/metrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import TabBarHeader from './components/TabBarHeader';
-import { View, Text, StyleSheet } from 'react-native';
-import ActivityScreen from '../screens/ActivityScreen';
-import ProfileNavigator from './ProfileNavigator';
-import LFAScreen from '../screens/LFAScreen';
-import { triggerFullRefresh } from '../store/refreshStore';
-import {
-  useModuleStore,
-  useSelectedModuleConfig,
-  ModuleId,
-} from '../store/moduleStore';
+import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { moderateScale, verticalScale } from '../utils/metrics';
 import { Icon } from '../components/Icon';
-
-// Screens
-import TerminalScreenV2 from '../screens/TerminalScreenV2';
-import TerminalScreen from '../screens/TerminalScreen';
-import MarketScreen from '../screens/MarketScreen';
-import SignalScreen from '../screens/SignalScreen';
-import ProPlaceholderScreen from '../screens/ProPlaceholderScreen';
-import TerminalProScreen from '../screens/TerminalProScreen';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo, useCallback } from 'react';
 import { COLORS } from '../theme/colors';
+import TabBarHeader from './components/TabBarHeader';
+import ActivityScreen from '../screens/ActivityScreen';
+import TerminalScreen from '../screens/TerminalScreen';
+import ProScreen from '../screens/ProScreen';
+import LFAScreen from '../screens/LFAScreen';
+import ProfileNavigator from './ProfileNavigator';
+import { triggerFullRefresh } from '../store/refreshStore';
+import { TerminalTabParamList } from './types';
+import { useTerminalStore } from '../screens/TerminalScreen/store/terminalStore';
+import { getRefreshScopeForModule } from '../screens/TerminalScreen/services/terminalModule.service';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
-
-// ---------------------------------------------------------------------------
-// ModuleMainScreen — single component for the center tab.
-// By always using the same component reference, React Navigation never
-// unmounts/remounts the tab content when the selected module changes.
-// This is critical for Unity: the UnityGameLayer inside stays alive.
-// ---------------------------------------------------------------------------
-
-const ModuleContent: React.FC<{ moduleId: ModuleId }> = React.memo(
-  ({ moduleId }) => {
-    switch (moduleId) {
-      case 'Terminal':
-        return <TerminalScreenV2 />;
-      case 'Market':
-        return <MarketScreen />;
-      case 'Signal':
-        return <SignalScreen />;
-      default:
-        return <TerminalScreenV2 />;
-    }
-  },
-);
-
-const ModuleMainScreen: React.FC = () => {
-  const selectedModule = useModuleStore(s => s.selectedModule);
-
-  return (
-    <View style={styles.moduleMainContainer}>
-      <ModuleContent moduleId={selectedModule} />
-    </View>
-  );
-};
-
-// ---------------------------------------------------------------------------
-
-const getProScreenComponent = (moduleId: ModuleId) => {
-  switch (moduleId) {
-    case 'Terminal':
-      return TerminalProScreen;
-    default:
-      return ProPlaceholderScreen;
-  }
-};
 
 type TabLabelProps = {
   children: string;
@@ -97,28 +43,11 @@ const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
 const TerminalNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const selectedModule = useModuleStore(state => state.selectedModule);
-  const moduleConfig = useSelectedModuleConfig();
-  const navigation =
-    useNavigation<NativeStackNavigationProp<MainStackParamList>>();
+  const activeModule = useTerminalStore(state => state.activeModule);
 
   const tabBarHeight =
     verticalScale(65) +
     (insets.bottom === 0 ? verticalScale(10) : insets.bottom);
-
-  useEffect(() => {
-    if (moduleConfig.state === 'locked') {
-      navigation.navigate('LockScreen', {
-        title: moduleConfig.label,
-        subtitle: moduleConfig.lockMessage,
-      });
-    }
-  }, [moduleConfig, navigation]);
-
-  const ProScreenComponent = useMemo(
-    () => getProScreenComponent(selectedModule),
-    [selectedModule],
-  );
 
   const ActivityLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
@@ -135,12 +64,11 @@ const TerminalNavigator = () => {
     ),
     [],
   );
-
   const ModuleMainLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
-      <TabLabel focused={focused}>{moduleConfig.label}</TabLabel>
+      <TabLabel focused={focused}>Terminal</TabLabel>
     ),
-    [moduleConfig.label],
+    [],
   );
   const ModuleMainIcon = useCallback(
     ({ focused }: { focused: boolean }) => (
@@ -148,7 +76,6 @@ const TerminalNavigator = () => {
     ),
     [],
   );
-
   const ProLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
       <TabLabel focused={focused}>Pro</TabLabel>
@@ -165,6 +92,10 @@ const TerminalNavigator = () => {
     (props: any) => <TabBarHeader {...props} />,
     [],
   );
+
+  const refreshCurrentModule = useCallback(() => {
+    triggerFullRefresh(getRefreshScopeForModule(activeModule));
+  }, [activeModule]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -189,7 +120,6 @@ const TerminalNavigator = () => {
           header: renderTabBarHeader,
         }}
       >
-        {/* Left Tab - Activity */}
         <Tab.Screen
           name="Activity"
           component={ActivityScreen}
@@ -208,16 +138,11 @@ const TerminalNavigator = () => {
           })}
         />
 
-        {/* Center Tab - Module Main
-            IMPORTANT: Always the same component (ModuleMainScreen).
-            No unmountOnBlur — keeps the UnityGameLayer alive across tab switches. */}
         <Tab.Screen
           name="ModuleMain"
-          component={ModuleMainScreen}
+          component={TerminalScreen}
           options={{
-            headerTitle: moduleConfig.label,
-            headerShown:
-              selectedModule && moduleConfig.label !== 'Terminal',
+            headerShown: false,
             tabBarLabel: ModuleMainLabel,
             tabBarIcon: ModuleMainIcon,
           }}
@@ -225,24 +150,30 @@ const TerminalNavigator = () => {
             tabPress: e => {
               if (nav.isFocused()) {
                 e.preventDefault();
-                triggerFullRefresh(selectedModule);
+                refreshCurrentModule();
               }
             },
           })}
         />
 
-        {/* Right Tab - Pro Mode */}
         <Tab.Screen
           name="ModulePro"
-          component={ProScreenComponent}
+          component={ProScreen}
           options={{
-            headerTitle: 'Terminal Pro',
+            headerShown: false,
             tabBarLabel: ProLabel,
             tabBarIcon: ProIcon,
           }}
+          listeners={({ navigation: nav }) => ({
+            tabPress: e => {
+              if (nav.isFocused()) {
+                e.preventDefault();
+                refreshCurrentModule();
+              }
+            },
+          })}
         />
 
-        {/* Hidden tabs */}
         <Tab.Screen
           name="LFA"
           component={LFAScreen}
@@ -261,16 +192,6 @@ const TerminalNavigator = () => {
             headerShown: false,
           }}
         />
-        <Tab.Screen
-          name="OldTerminal"
-          component={TerminalScreen}
-          options={{
-            tabBarButton: () => null,
-            tabBarItemStyle: { display: 'none' },
-            headerShown: true,
-            headerTitle: 'Camel',
-          }}
-        />
       </Tab.Navigator>
     </View>
   );
@@ -279,12 +200,8 @@ const TerminalNavigator = () => {
 const styles = StyleSheet.create({
   tabLabel: {
     fontSize: moderateScale(10),
-    fontFamily: 'DMSans-SemiBold',
+    fontFamily: 'Inter-SemiBold',
     marginTop: verticalScale(4),
-  },
-  moduleMainContainer: {
-    flex: 1,
-    backgroundColor: '#000',
   },
 });
 

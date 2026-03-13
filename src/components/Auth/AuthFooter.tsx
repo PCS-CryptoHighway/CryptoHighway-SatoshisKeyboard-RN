@@ -32,11 +32,11 @@ const styles = StyleSheet.create({
   },
   textPrefix: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Regular',
+    fontFamily: 'Inter-Regular',
   },
   link: {
     ...TYPOGRAPHY.caption,
-    fontFamily: 'DMSans-Bold',
+    fontFamily: 'Inter-Bold',
     color: COLORS.primary,
   },
 });

@@ -1,10 +1,4 @@
-import {
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  ScrollView,
-} from 'react-native';
+import { View, StyleSheet, Image, Text, ScrollView } from 'react-native';
 import ActivityHeader from './components/ActivityHeader';
 import { COLORS } from '../../theme/colors';
 import { IMAGES } from '../../constants/images';
@@ -25,13 +19,14 @@ import { useAppNavigation } from '../../hooks/useAppNavigation';
 import SignalCard from './components/SignalCard';
 import CryptoMarketCard from './components/CryptoMarketCard';
 
-import { useModuleStore, MODULE_REGISTRY } from '../../store/moduleStore';
+import { MODULE_REGISTRY } from '../../store/moduleStore';
+import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 
 const ActivityScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
-  const setSelectedModule = useModuleStore(state => state.setSelectedModule);
+  const setActiveModule = useTerminalStore(state => state.setActiveModule);
 
   const handleOpenLfa = () => {
     navigateTo('LFA');
@@ -46,7 +41,7 @@ const ActivityScreen: React.FC = () => {
       });
       return;
     }
-    setSelectedModule('Signal');
+    setActiveModule('signal');
     navigateTo('ModuleMain');
   };
 
@@ -59,12 +54,20 @@ const ActivityScreen: React.FC = () => {
       });
       return;
     }
-    setSelectedModule('Market');
+    setActiveModule('crypto');
     navigateTo('ModuleMain');
   };
 
   return (
-    <View style={[styles.content, { backgroundColor: COLORS.surface2Active }]}>
+    <View
+      style={[
+        styles.content,
+        {
+          backgroundColor: COLORS.surface2Active,
+          paddingTop: insets.top + verticalScale(16),
+        },
+      ]}
+    >
       <Image
         source={IMAGES.activityBg}
         style={styles.backgroundImage}
@@ -74,7 +77,6 @@ const ActivityScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
       >
-        <Spacer height={verticalScale(insets.top)} />
         <ActivityHeader />
         <Spacer height={verticalScale(24)} />
         <AccountInfo />
