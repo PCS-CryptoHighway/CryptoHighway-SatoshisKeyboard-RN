@@ -31,6 +31,7 @@ const SectionItem = ({
       style={styles.container}
       onPress={onPress}
       activeOpacity={0.7}
+      disabled={!onPress}
     >
       <View style={styles.labelContainer}>
         <Icon name={iconName} height={24} width={24} color={iconColor} />
@@ -39,7 +40,7 @@ const SectionItem = ({
         <Spacer width={horizontalScale(12)} />
         {locked && (
           <View style={styles.lockContainer}>
-            <Text style={styles.lockText}>{t('common.locked')}</Text>
+            <Text style={styles.lockText}>Coming Soon</Text>
           </View>
         )}
       </View>

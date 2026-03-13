@@ -316,8 +316,8 @@
       "skip": "Skip"
     },
     "final": {
-      "title": "To CryptoHighway",
-      "welcome": "Welcome {{name}}",
+      "title": "Welcome to",
+      "welcome": "CryptoHighway {{name}}",
       "subtitle": "It's time to start having fun and earning!",
       "button": "Start",
       "footer": "By pressing Start, you agree to CryptoHighway's <bold>Terms of Use</bold> and <bold>Privacy Policy</bold>."
@@ -600,6 +600,12 @@
       "languageSheetTitle": "Select language",
       "languageSheetMessage": "Choose the app language."
     },
+    "premium": {
+      "title": "CryptoHighway Premium",
+      "upgrade": "Upgrade to Premium",
+      "upgradeCta": "Upgrade",
+      "restorePurchases": "Restore Purchases"
+    },
     "notifications": {
       "title": "Notification Settings",
       "pushEnabled": "Push Notifications",
@@ -616,17 +622,19 @@
       }
     },
     "account": {
-      "title": "Account & Security",
+      "title": "Account and Security",
       "changeEmail": "Change Email",
-      "changePassword": "Change Password"
+      "changePassword": "Change My Password"
     },
     "legal": {
-      "title": "Legal & Policies",
+      "title": "Privacy and Policies",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
     "about": {
       "title": "About",
+      "contact": "Contact Us",
+      "contactEmail": "info@cryptohighway.app",
       "appVersion": "App Version",
       "checkUpdates": "Check for Updates",
       "followUs": "Follow Us",
@@ -896,8 +904,8 @@
         "title": "Games",
         "terminal": "Terminal",
         "lfa": "LFA",
-        "rift": "Rift (Soon)",
-        "fall": "Fall (Soon)"
+        "rift": "Rift",
+        "fall": "Fall"
       },
       "inventory": {
         "title": "Inventory",

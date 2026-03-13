@@ -8,6 +8,8 @@ export type RootStackParamList = {
   Main: NavigatorScreenParams<MainStackParamList>;
   Admin: NavigatorScreenParams<AdminStackParamList>;
   UpdateRequired: undefined;
+  TermsOfUse: undefined;
+  PrivacyPolicy: undefined;
 };
 
 export type AdminStackParamList = {
@@ -49,6 +51,7 @@ export type ProfileStackParamList = {
   AccountInfo: undefined;
   Wallet: undefined;
   Settings: undefined;
+  LanguageSelect: undefined;
   SalesHistory: undefined;
   Inventory: undefined;
   Friends: undefined;

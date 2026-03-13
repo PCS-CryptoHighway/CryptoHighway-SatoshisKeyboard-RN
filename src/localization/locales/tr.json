@@ -636,6 +636,12 @@
       "languageSheetTitle": "Dil Seçimi",
       "languageSheetMessage": "Uygulama dilini seçin."
     },
+    "premium": {
+      "title": "CryptoHighway Premium",
+      "upgrade": "Premium'a yükselt",
+      "upgradeCta": "Yükselt",
+      "restorePurchases": "Ödemeleri geri yükle"
+    },
     "notifications": {
       "title": "Bildirim Ayarları",
       "pushEnabled": "Anlık Bildirimler",
@@ -652,9 +658,9 @@
       }
     },
     "account": {
-      "title": "Hesap & Güvenlik",
+      "title": "Hesap ve Güvenlik",
       "changeEmail": "E-posta Değiştir",
-      "changePassword": "Şifre Değiştir"
+      "changePassword": "Şifremi değiştir"
     },
     "legal": {
       "title": "Gizlilik ve Politikalar",
@@ -663,6 +669,8 @@
     },
     "about": {
       "title": "Hakkında",
+      "contact": "İletişime geç",
+      "contactEmail": "info@cryptohighway.app",
       "appVersion": "Uygulama Sürümü",
       "checkUpdates": "Güncellemeleri Kontrol Et",
       "followUs": "Bizi Takip Et",

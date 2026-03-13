@@ -1,8 +1,8 @@
 // src/screens/Profiles/SettingsScreen/SettingsSectionTitle.tsx
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, verticalScale } from '../../../utils/metrics';
+import { horizontalScale, moderateScale } from '../../../utils/metrics';
+import { COLORS } from '../../../theme/colors';
 
 interface SettingsSectionTitleProps {
   title: string;
@@ -11,20 +11,9 @@ interface SettingsSectionTitleProps {
 const SettingsSectionTitle: React.FC<SettingsSectionTitleProps> = ({
   title,
 }) => {
-  const { theme } = useTheme();
-
   return (
     <View style={styles.container}>
-      <Text
-        style={[
-          styles.title,
-          {
-            color: theme.colors.text.muted2,
-          },
-        ]}
-      >
-        {title}
-      </Text>
+      <Text style={styles.title}>{title}</Text>
     </View>
   );
 };
@@ -32,11 +21,12 @@ const SettingsSectionTitle: React.FC<SettingsSectionTitleProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    marginTop: verticalScale(12),
+    paddingLeft: horizontalScale(12),
   },
   title: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(14),
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(12),
+    color: COLORS.white60,
   },
 });
 

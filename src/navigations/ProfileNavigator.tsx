@@ -13,9 +13,9 @@ import InventoryScreen from '../screens/Profiles/InventoryScreen';
 import FriendsScreen from '../screens/Profiles/FriendsScreen';
 import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
 import RefinementScreen from '../screens/RefinementScreen';
+import LanguageSelectScreen from '../screens/Profiles/LanguageSelectScreen';
 import ProfileHeader from './components/ProfileHeader';
 import ArrowHeader from './components/ArrowHeader';
-import SimpleHeader from './components/SimpleHeader';
 import { useTranslation } from 'react-i18next';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -30,10 +30,6 @@ const renderProfileHeader = (props: NativeStackHeaderProps) => (
 
 const renderArrowHeader = (props: NativeStackHeaderProps) => (
   <ArrowHeader {...(props as any)} />
-);
-
-const renderSimpleHeader = (props: NativeStackHeaderProps) => (
-  <SimpleHeader {...(props as any)} />
 );
 
 const ProfileNavigator = () => {
@@ -65,10 +61,7 @@ const ProfileNavigator = () => {
       <Stack.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{
-          header: renderSimpleHeader,
-          headerTitle: t('settings', 'Settings'),
-        }}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="SalesHistory"
@@ -98,6 +91,11 @@ const ProfileNavigator = () => {
           header: renderHeader,
           headerTitle: t('notifications', 'Notifications'),
         }}
+      />
+      <Stack.Screen
+        name="LanguageSelect"
+        component={LanguageSelectScreen}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Refinement"
