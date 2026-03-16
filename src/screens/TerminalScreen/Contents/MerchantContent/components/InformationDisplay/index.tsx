@@ -1,12 +1,12 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import PayAsset from './PayAsset';
-import { COLORS } from '../../../../theme/colors';
+import { COLORS } from '../../../../../../theme/colors';
 import Display from './Display';
-import { Icon } from '../../../../components/Icon';
+import { Icon } from '../../../../../../components/Icon';
 import ReceiveAsset from './ReceiveAsset';
 import ItemDescription from './ItemDescription';
-import { useTerminalStore } from '../../store/terminalStore';
-import { verticalScale } from '../../../../utils/metrics';
+import { useTerminalStore } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { verticalScale } from '../../../../../../utils/metrics';
 
 const InformationDisplay = () => {
   const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);

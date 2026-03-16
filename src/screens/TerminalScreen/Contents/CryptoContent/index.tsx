@@ -3,21 +3,20 @@ import { View } from 'react-native';
 import styles from '../../../MarketScreen/styles';
 import Spacer from '../../../../components/Spacer';
 import { verticalScale } from '../../../../utils/metrics';
-import Time from '../../../MarketScreen/LineChart/Time';
-import CoinList from '../../../MarketScreen/LineChart/CoinList';
-import Chart from '../../../MarketScreen/LineChart/Chart';
+import Symbols from './components/Symbols';
+import Chart from './components/Chart';
 import TradeList from '../../../MarketScreen/Trades/TradeList';
 import ActionPanel from '../../../MarketScreen/Action';
 import CryptoStickyHeader from './components/CryptoStickyHeader';
 import { useCryptoContentController } from './hooks/useCryptoContentController';
+import { useCryptoContentStore } from './stores/cryptoContent.store';
 
 const CryptoContent = () => {
+  const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const {
     listRef,
     tradeFilter,
-    selectedTime,
     isChartActive,
-    handleTimeChange,
     handleChartTouchStart,
     handleChartTouchEnd,
     stickyHeaderConfig,
@@ -26,17 +25,15 @@ const CryptoContent = () => {
   const listHeaderComponent = useMemo(
     () => (
       <View style={styles.listHeader}>
-        <Spacer height={verticalScale(10)} />
-        <Time selected={selectedTime} onChange={handleTimeChange} />
-        <Spacer height={verticalScale(8)} />
-        <CoinList />
-        <Spacer height={verticalScale(12)} />
+        <Spacer height={verticalScale(20)} />
+        <Symbols />
+        <Spacer height={verticalScale(20)} />
         <View
           onTouchStart={handleChartTouchStart}
           onTouchEnd={handleChartTouchEnd}
           onTouchCancel={handleChartTouchEnd}
         >
-          <Chart interval={selectedTime} />
+        <Chart />
         </View>
         <Spacer height={verticalScale(12)} />
       </View>
@@ -44,8 +41,7 @@ const CryptoContent = () => {
     [
       handleChartTouchEnd,
       handleChartTouchStart,
-      handleTimeChange,
-      selectedTime,
+      selectedSymbol,
     ],
   );
 

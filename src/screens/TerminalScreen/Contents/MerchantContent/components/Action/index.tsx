@@ -1,26 +1,26 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, View, Image } from 'react-native';
-import { Button } from '../../../../components/Button';
+import { Button } from '../../../../../../components/Button';
 import {
   moderateScale,
   verticalScale,
   horizontalScale,
-} from '../../../../utils/metrics';
-import Numpad from '../../../../components/Numpad';
-import { useTerminalStore } from '../../store/terminalStore';
-import { useUserItems } from '../../../../hook/inventory/inventory.hook';
+} from '../../../../../../utils/metrics';
+import Numpad from '../../../../../../components/Numpad';
+import { useTerminalStore } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import {
   useMarketSnapshot,
   useMarketBuy,
   useMarketSell,
   useCreateOrder,
-} from '../../../../hook/marketplace/marketplace.hook';
-import { SheetAPI } from '../../../../store/sheetStore';
-import { IMAGES } from '../../../../constants/images';
-import { useWallet } from '../../../../hook/profile/profile.hook';
+} from '../../../../../../hook/marketplace/marketplace.hook';
+import { SheetAPI } from '../../../../../../store/sheetStore';
+import { IMAGES } from '../../../../../../constants/images';
+import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../../../theme/colors';
-import { getActiveDisplayBalance } from '../../../../utils/balance';
+import { COLORS } from '../../../../../../theme/colors';
+import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -304,7 +304,7 @@ const Action = () => {
         });
         clear();
       } catch (error: any) {
-        const appError = error as import('../../../../utils/error').AppError;
+        const appError = error as import('../../../../../../utils/error').AppError;
         SheetAPI.open('notice', {
           icon: (
             <Image
@@ -359,7 +359,7 @@ const Action = () => {
       clear();
     } catch (error: any) {
       // Cast to AppError and handle by code (same pattern as old Terminal)
-      const appError = error as import('../../../../utils/error').AppError;
+      const appError = error as import('../../../../../../utils/error').AppError;
 
       // Check for specific error codes
       if (

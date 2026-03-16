@@ -1,17 +1,15 @@
 import { TerminalModule } from '../store/terminalStore';
-import { IconName } from '../../../components/Icon';
 
 export type TerminalFilterItem = {
   id: TerminalModule;
   labelKey: string;
-  icon: IconName;
 };
 
 export const TERMINAL_FILTER_ITEMS: TerminalFilterItem[] = [
-  { id: 'merchant', labelKey: 'terminal.modules.merchant', icon: 'shopping-cart' },
-  { id: 'caravan', labelKey: 'terminal.modules.caravan', icon: 'store' },
-  { id: 'signal', labelKey: 'terminal.modules.signal', icon: 'flash' },
-  { id: 'crypto', labelKey: 'terminal.modules.crypto', icon: 'line-chart' },
+  { id: 'caravan', labelKey: 'terminal.modules.caravan' },
+  { id: 'signal', labelKey: 'terminal.modules.signal' },
+  { id: 'item', labelKey: 'terminal.modules.item' },
+  { id: 'crypto', labelKey: 'terminal.modules.crypto' },
 ];
 
 export const getRefreshScopeForModule = (module: TerminalModule): string => {
@@ -22,7 +20,7 @@ export const getRefreshScopeForModule = (module: TerminalModule): string => {
       return 'Market';
     case 'caravan':
       return 'Terminal';
-    case 'merchant':
+    case 'item':
     default:
       return 'Terminal';
   }

@@ -6,4 +6,6 @@ export type CryptoContentState = {
   tradeFilter: CryptoTradeFilter;
   selectedTime: TimeOption;
   isChartActive: boolean;
+  selectedSymbol: string;
+  selectedInterval: string;
 };

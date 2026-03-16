@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { verticalScale } from '../../../../../utils/metrics';
-import InformationDisplay from '../../../../TerminalScreenV2/components/InformationDisplay';
-import Action from '../../../../TerminalScreenV2/components/Action';
+import InformationDisplay from './InformationDisplay';
+import Action from './Action';
 
 const MerchantTradePanel = () => {
   return (

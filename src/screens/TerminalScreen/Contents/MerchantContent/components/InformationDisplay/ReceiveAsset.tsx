@@ -1,18 +1,18 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
-import { COLORS } from '../../../../theme/colors';
-import { verticalScale } from '../../../../utils/metrics';
-import { Icon } from '../../../../components/Icon';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
-import { moderateScale, horizontalScale } from '../../../../utils/metrics';
-import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
-import { useUserItems } from '../../../../hook/inventory/inventory.hook';
-import { useWallet } from '../../../../hook/profile/profile.hook';
+import { COLORS } from '../../../../../../theme/colors';
+import { verticalScale } from '../../../../../../utils/metrics';
+import { Icon } from '../../../../../../components/Icon';
+import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
+import { moderateScale, horizontalScale } from '../../../../../../utils/metrics';
+import { useTerminalStore, formatQuantity } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
+import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { useMemo } from 'react';
 import {
   useMarketQuote,
   useTradePairs,
-} from '../../../../hook/marketplace/marketplace.hook';
-import { getActiveDisplayBalance } from '../../../../utils/balance';
+} from '../../../../../../hook/marketplace/marketplace.hook';
+import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir

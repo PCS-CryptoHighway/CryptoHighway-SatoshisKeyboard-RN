@@ -25,7 +25,7 @@ const TerminalScreen = () => {
         return <SignalContent />;
       case 'crypto':
         return <CryptoContent />;
-      case 'merchant':
+      case 'item':
       default:
         return <MerchantContent />;
     }

@@ -12,14 +12,7 @@ export const useCryptoContentController = () => {
   const tradeFilter = useCryptoContentStore(state => state.tradeFilter);
   const setTradeFilter = useCryptoContentStore(state => state.setTradeFilter);
 
-  const [selectedTime, setSelectedTime] = useState<TimeOption>(
-    DEFAULT_CRYPTO_TIME_OPTION,
-  );
   const [isChartActive, setIsChartActive] = useState(false);
-
-  const handleTimeChange = useCallback((value: TimeOption) => {
-    setSelectedTime(value);
-  }, []);
 
   const handleChartTouchStart = useCallback(() => {
     setIsChartActive(true);
@@ -40,10 +33,8 @@ export const useCryptoContentController = () => {
   return {
     listRef,
     tradeFilter,
-    selectedTime,
     isChartActive,
     stickyHeaderConfig,
-    handleTimeChange,
     handleChartTouchStart,
     handleChartTouchEnd,
   };

@@ -4,8 +4,8 @@ import FilterBar from './components/FilterBar';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
-import InformationDisplay from './components/InformationDisplay';
-import Action from './components/Action';
+import InformationDisplay from '../TerminalScreen/Contents/MerchantContent/components/InformationDisplay';
+import Action from '../TerminalScreen/Contents/MerchantContent/components/Action';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const TerminalScreenV2 = () => {

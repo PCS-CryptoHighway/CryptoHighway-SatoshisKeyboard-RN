@@ -6,7 +6,7 @@ import {
   MarketOrderSide,
 } from '../../../services/marketplace/marketplace.types';
 
-export type TerminalModule = 'merchant' | 'caravan' | 'signal' | 'crypto';
+export type TerminalModule = 'caravan' | 'signal' | 'item' | 'crypto';
 export type OrderMode = 'market' | 'limit';
 export type FilterType = 'merchants' | 'time' | 'camel';
 
@@ -89,7 +89,7 @@ interface TerminalState {
 export const useTerminalStore = create<TerminalState>()(
   persist(
     (set, get) => ({
-      activeModule: 'merchant',
+      activeModule: 'caravan',
       setActiveModule: module => set({ activeModule: module }),
 
       orderMode: 'market',

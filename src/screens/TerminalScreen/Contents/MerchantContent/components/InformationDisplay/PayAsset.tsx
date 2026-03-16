@@ -3,16 +3,16 @@ import {
   horizontalScale,
   moderateScale,
   verticalScale,
-} from '../../../../utils/metrics';
-import { Icon } from '../../../../components/Icon';
-import { COLORS } from '../../../../theme/colors';
-import { useWallet } from '../../../../hook/profile/profile.hook';
-import { TradePairListBody } from '../../../../components/Sheet/TradePairListBody';
-import { SheetAPI } from '../../../../store/sheetStore';
-import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
-import { useUserItems } from '../../../../hook/inventory/inventory.hook';
+} from '../../../../../../utils/metrics';
+import { Icon } from '../../../../../../components/Icon';
+import { COLORS } from '../../../../../../theme/colors';
+import { useWallet } from '../../../../../../hook/profile/profile.hook';
+import { TradePairListBody } from '../../../../../../components/Sheet/TradePairListBody';
+import { SheetAPI } from '../../../../../../store/sheetStore';
+import { useTerminalStore, formatQuantity } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useMemo } from 'react';
-import { getActiveDisplayBalance } from '../../../../utils/balance';
+import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir

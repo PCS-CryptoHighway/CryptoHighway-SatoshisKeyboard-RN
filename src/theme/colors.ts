@@ -30,6 +30,7 @@ export const COLORS = {
   textMutedDark2: '#8E8E8E',
   textMutedDark3: '#787D8F',
   textMutedDark4: '#90ADAB',
+  textMutedDark5: '#5B6C73',
   sectionTitle: '#6D7E82',
   sectionLabel: '#B9C7C7',
   border: '#2C2C2C',

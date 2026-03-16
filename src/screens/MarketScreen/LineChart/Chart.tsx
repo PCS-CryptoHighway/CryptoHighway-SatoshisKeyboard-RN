@@ -20,12 +20,14 @@ import { TimeOption } from './Time';
 
 type ChartProps = {
   interval: TimeOption;
+  symbol?: string;
 };
 
-const Chart: React.FC<ChartProps> = ({ interval }) => {
+const Chart: React.FC<ChartProps> = ({ interval, symbol }) => {
   const { theme } = useTheme();
   const webViewRef = useRef<WebView>(null);
-  const selectedCoin = useCoinStore(state => state.selectedCoin);
+  const globalSelectedCoin = useCoinStore(state => state.selectedCoin);
+  const selectedCoin = symbol || globalSelectedCoin;
 
   const [isWebViewReady, setIsWebViewReady] = useState(false);
 

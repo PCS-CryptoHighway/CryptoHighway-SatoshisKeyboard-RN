@@ -174,8 +174,8 @@
     "title": "Caravan",
     "buy": "Satın Al"
   },
-  "merchant": {
-    "title": "Merchant",
+  "item": {
+    "title": "Item",
     "empty": {
       "title": "Öge bulunamadı"
     }
@@ -373,7 +373,7 @@
       "limit": "Limit"
     },
     "modules": {
-      "merchant": "Merchant",
+      "item": "Item",
       "caravan": "Caravan",
       "signal": "Signal",
       "crypto": "Crypto"

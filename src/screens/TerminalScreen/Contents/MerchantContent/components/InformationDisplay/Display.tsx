@@ -1,14 +1,14 @@
 import { View, StyleSheet, Image, Text } from 'react-native';
-import { moderateScale, verticalScale } from '../../../../utils/metrics';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
-import { useTerminalStore, formatQuantity } from '../../store/terminalStore';
+import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
+import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
+import { useTerminalStore, formatQuantity } from '../../../../../TerminalScreenV2/store/terminalStore';
 import {
   useMarketQuote,
   useTradePairs,
-} from '../../../../hook/marketplace/marketplace.hook';
+} from '../../../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
 
-import { COLORS } from '../../../../theme/colors';
+import { COLORS } from '../../../../../../theme/colors';
 
 const Display = () => {
   const { theme } = useTheme();
