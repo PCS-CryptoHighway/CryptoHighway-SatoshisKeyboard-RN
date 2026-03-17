@@ -1,0 +1,274 @@
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { Vibration } from 'react-native';
+import { useOpenOrderStore } from '../../../store/openOrderStore';
+import { useOpenOrder } from '../../../hook/market/market.hook';
+import { useWallet } from '../../../hook/profile/profile.hook';
+import { useUserItem } from '../../../hook/inventory/inventory.hook';
+import { useSymbolStats } from '../../../hook/useSymbolStats';
+import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { getActiveDisplayBalance } from '../../../utils/balance';
+import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
+import { SheetAPI } from '../../../store/sheetStore';
+import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBody';
+import { AppError } from '../../../utils/error';
+import { formatSmartPrice } from '../../../utils/formatter';
+import { ITEM_CODES } from '../../../constants/items';
+
+const MIN_MARGIN = 1;
+const ALLOWED_PERCENTS = [1, 25, 50, 75, 100];
+
+const parseAmountToBigInt = (value?: string | null): bigint => {
+  if (!value) return 0n;
+  const num = Number.parseFloat(value.replace(/,/g, '').trim());
+  if (!Number.isFinite(num) || num <= 0) return 0n;
+  return BigInt(Math.floor(num));
+};
+
+const snapToAllowed = (raw: number): number => {
+  let nearest = ALLOWED_PERCENTS[0];
+  let bestDiff = Math.abs(raw - nearest);
+  ALLOWED_PERCENTS.forEach(p => {
+    const diff = Math.abs(raw - p);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      nearest = p;
+    }
+  });
+  return nearest;
+};
+
+export const useCreateOrder = (
+  symbol: string,
+  initialSide: 'LONG' | 'SHORT',
+) => {
+  const { goBack } = useAppNavigation();
+
+  const side = useOpenOrderStore(s => s.side);
+  const setSide = useOpenOrderStore(s => s.setSide);
+  const orderType = useOpenOrderStore(s => s.type);
+  const setType = useOpenOrderStore(s => s.setType);
+  const leverage = useOpenOrderStore(s => s.leverage);
+  const setLeverage = useOpenOrderStore(s => s.setLeverage);
+  const marginUsd = useOpenOrderStore(s => s.marginUsd);
+  const setMarginUsd = useOpenOrderStore(s => s.setMarginUsd);
+  const price = useOpenOrderStore(s => s.price);
+  const setPrice = useOpenOrderStore(s => s.setPrice);
+  const setSymbol = useOpenOrderStore(s => s.setSymbol);
+  const reset = useOpenOrderStore(s => s.reset);
+
+  const {
+    submitLong,
+    submitShort,
+    isSubmitting,
+    error: orderError,
+  } = useOpenOrder();
+  const { data: wallet } = useWallet();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
+  const stats = useSymbolStats(symbol);
+  const didSubmitRef = useRef(false);
+
+  useEffect(() => {
+    setSymbol(symbol);
+    setSide(initialSide);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Clear price when switching to Market
+  useEffect(() => {
+    if (orderType === 'MARKET') {
+      setPrice('');
+    }
+  }, [orderType, setPrice]);
+
+  const walletBalanceStr = getActiveDisplayBalance(wallet, 'MARKET');
+  const walletBalanceBig = useMemo(
+    () => parseAmountToBigInt(walletBalanceStr),
+    [walletBalanceStr],
+  );
+
+  const marginSliderValue = useMemo(() => {
+    if (walletBalanceBig <= 0n) return 1;
+    const currentMarginBig = parseAmountToBigInt(marginUsd);
+    if (currentMarginBig <= 0n) return 1;
+    const percent = Number((currentMarginBig * 100n) / walletBalanceBig);
+    return snapToAllowed(Math.min(100, Math.max(1, Math.round(percent))));
+  }, [marginUsd, walletBalanceBig]);
+
+  const handleMarginSlider = useCallback(
+    (percent: number) => {
+      const snapped = snapToAllowed(percent);
+      if (snapped === 1) {
+        setMarginUsd(MIN_MARGIN.toString());
+        return;
+      }
+      if (walletBalanceBig <= 0n) {
+        setMarginUsd(MIN_MARGIN.toString());
+        return;
+      }
+      const marginBig = (walletBalanceBig * BigInt(snapped)) / 100n;
+      const minBig = BigInt(MIN_MARGIN);
+      const clamped =
+        marginBig < minBig
+          ? minBig
+          : marginBig > walletBalanceBig
+          ? walletBalanceBig
+          : marginBig;
+      setMarginUsd(clamped.toString());
+    },
+    [walletBalanceBig, setMarginUsd],
+  );
+
+  const handleNumpadPress = useCallback(
+    (value: string) => {
+      if (value === 'CLEAR') {
+        setPrice('');
+        return;
+      }
+      if (value === 'BACKSPACE') {
+        setPrice(price.length > 1 ? price.slice(0, -1) : '');
+        return;
+      }
+      if (value === '.') {
+        if (!price.includes('.')) setPrice(price + '.');
+        return;
+      }
+      const newStr = !price || price === '0' ? value : price + value;
+      setPrice(newStr);
+    },
+    [price, setPrice],
+  );
+
+  const handleOrderError = useCallback(
+    (error: AppError) => {
+      if (error.code === 'INSUFFICIENT_GOLD') {
+        const requiredGold = Math.floor(leverage / 100) || 1;
+        const currentGold = goldItem?.quantity ?? 0;
+        const missing = Math.max(0, requiredGold - currentGold);
+
+        SheetAPI.open(
+          'dialog',
+          {
+            title: 'Insufficient GOLD',
+            message: `You need ${requiredGold} GOLD to open this position at ${leverage}x leverage.\n\nYou have: ${currentGold} GOLD\nMissing: ${missing} GOLD`,
+            primary: {
+              label: 'Top Up',
+              onPress: async () => {
+                SheetAPI.close('dialog');
+              },
+            },
+            secondary: {
+              label: 'Cancel',
+              onPress: async () => {},
+            },
+          },
+          {
+            allowBackdropClose: true,
+            wrapWithBase: true,
+            snapPoints: ['32%'],
+            initialSnapIndex: 0,
+          },
+        );
+        return;
+      }
+
+      console.error('CreateOrderScreen error:', error.code, error.message);
+    },
+    [leverage, goldItem],
+  );
+
+  // Navigate back when submission completes without error
+  const prevIsSubmitting = useRef(false);
+  useEffect(() => {
+    if (
+      prevIsSubmitting.current &&
+      !isSubmitting &&
+      didSubmitRef.current &&
+      !orderError
+    ) {
+      didSubmitRef.current = false;
+      goBack();
+    }
+    prevIsSubmitting.current = isSubmitting;
+  }, [isSubmitting, orderError, goBack]);
+
+  const execute = useCallback(
+    (targetSide: 'LONG' | 'SHORT') => {
+      setSide(targetSide);
+      const pattern = targetSide === 'LONG' ? [0, 10, 8, 18] : [0, 25, 12, 35];
+      Vibration.vibrate(pattern);
+      didSubmitRef.current = true;
+      if (targetSide === 'LONG') {
+        submitLong({ onError: handleOrderError });
+      } else {
+        submitShort({ onError: handleOrderError });
+      }
+    },
+    [setSide, submitLong, submitShort, handleOrderError],
+  );
+
+  const handleSubmit = useCallback(async () => {
+    const show = await shouldShowLeverageWarning();
+    if (show) {
+      SheetAPI.open(
+        'custom',
+        {
+          render: (id: string) =>
+            React.createElement(LeverageWarningBody, {
+              id,
+              onConfirm: () => execute(side),
+            }),
+        },
+        {
+          allowBackdropClose: true,
+          wrapWithBase: true,
+          snapPoints: ['50%'],
+          initialSnapIndex: 0,
+        },
+      );
+    } else {
+      execute(side);
+    }
+  }, [side, execute]);
+
+  const formattedCurrentPrice = useMemo(
+    () => (stats.currentPrice > 0 ? formatSmartPrice(stats.currentPrice) : '-'),
+    [stats.currentPrice],
+  );
+
+  const estLiqPrice = useMemo(() => {
+    const entry =
+      orderType === 'LIMIT' && price ? parseFloat(price) : stats.currentPrice;
+    if (!entry || entry <= 0 || leverage <= 1) return null;
+    const raw =
+      side === 'LONG' ? entry * (1 - 1 / leverage) : entry * (1 + 1 / leverage);
+    return raw > 0 ? raw : null;
+  }, [side, leverage, orderType, price, stats.currentPrice]);
+
+  const formattedLiqPrice = useMemo(
+    () => (estLiqPrice ? `$${formatSmartPrice(estLiqPrice)}` : '-'),
+    [estLiqPrice],
+  );
+
+  const isLimitPriceMissing = orderType === 'LIMIT' && !price;
+
+  return {
+    side,
+    setSide,
+    orderType,
+    setType,
+    leverage,
+    setLeverage,
+    marginUsd,
+    marginSliderValue,
+    handleMarginSlider,
+    price,
+    handleNumpadPress,
+    stats,
+    formattedCurrentPrice,
+    formattedLiqPrice,
+    walletBalanceStr,
+    isSubmitting,
+    isLimitPriceMissing,
+    handleSubmit,
+    goBack,
+  };
+};

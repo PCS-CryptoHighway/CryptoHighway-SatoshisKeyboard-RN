@@ -7,7 +7,7 @@ import {
   horizontalScale,
 } from '../../../../../../utils/metrics';
 import Numpad from '../../../../../../components/Numpad';
-import { useTerminalStore } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import {
   useMarketSnapshot,

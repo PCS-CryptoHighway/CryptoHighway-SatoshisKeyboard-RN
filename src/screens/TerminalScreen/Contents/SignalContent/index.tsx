@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
-import TruePositionsCard from '../../../SignalScreen/TruePositionsCard';
+import TruePositionsCard from './components/TruePositionsCard';
 import Spacer from '../../../../components/Spacer';
-import CurrentMarket from '../../../SignalScreen/CurrentMarket';
+import CurrentMarket from './components/CurrentMarket';
 import { IPosition } from '../../../../services/market/market.types';
 import { TradeCard } from '../../../../components/TradeCard';
 import { verticalScale } from '../../../../utils/metrics';

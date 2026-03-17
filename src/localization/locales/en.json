@@ -1033,5 +1033,25 @@
     "status": "Status",
     "date created": "Date Created",
     "dismiss": "Dismiss"
+  },
+  "tradeCards": {
+    "value": "Value",
+    "pnl": "PnL",
+    "entryMarkPrice": "Entry / Mark Price",
+    "entryPrice": "Entry Price",
+    "liqPrice": "Liq. Price",
+    "size": "Size",
+    "limitPrice": "Limit Price",
+    "estLiqPrice": "Est. Liq. Price",
+    "closePrice": "Close Price",
+    "closeReason": "Close Reason",
+    "addTpsl": "Add TP/SL",
+    "close": "Close",
+    "cancel": "Cancel",
+    "goBack": "Go Back",
+    "closePosition": "Close Position",
+    "closePositionConfirm": "Are you sure you want to close this position?",
+    "cancelOrder": "Cancel Order",
+    "cancelOrderConfirm": "Are you sure you want to cancel this order?"
   }
 }

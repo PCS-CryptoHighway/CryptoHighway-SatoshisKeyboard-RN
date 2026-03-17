@@ -101,6 +101,7 @@ import SealPercent from '../../assets/icons/seal-percent.svg';
 import ShoppingCart from '../../assets/icons/shopping-cart.svg';
 import TrendUp from '../../assets/icons/trend-up.svg';
 import PlusCircle from '../../assets/icons/plus-circle.svg';
+import Share from '../../assets/icons/share.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -202,6 +203,7 @@ export const SvgIconMap = {
   'seal-percent': SealPercent,
   hearth: Hearth,
   'plus-circle': PlusCircle,
+  share: Share,
 } as const;
 
 // ===== PNG ICON MAP =====

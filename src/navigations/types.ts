@@ -36,6 +36,7 @@ export type MainStackParamList = {
   Leaderboard: undefined;
   MergeFall: undefined;
   TradePairDetailScreen: { pair: ITradePair };
+  CreateOrderScreen: { symbol: string; initialSide: 'LONG' | 'SHORT' };
 };
 
 export type TerminalTabParamList = {

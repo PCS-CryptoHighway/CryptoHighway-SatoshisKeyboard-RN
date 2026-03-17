@@ -26,6 +26,7 @@ export const COLORS = {
   surfaceDark4: '#505050',
   surface2: '#020E14', // FilterBar container background
   surface2Active: '#031822', // FilterBar active item background
+  cardBg: '#001E2B',
   textMutedDark: '#BEBEBE',
   textMutedDark2: '#8E8E8E',
   textMutedDark3: '#787D8F',
@@ -53,11 +54,21 @@ export const COLORS = {
 
   sidebarIcon: '#55666C',
 
+  // PnL badge colors (24h stats)
+  pnlGreen: '#29C78A',
+  pnlGreenBg: '#29C78A1A',
+
+  // Trade card PnL colors
+  pnlPositive: '#00B37A',
+  pnlPositiveBg: '#00B37A1A',
+  pnlNegative: '#FF4F58',
+  pnlNegativeBg: '#FF4F581A',
+
   // Trading colors - independent from success/error
-  tradeBuy: '#00C950', // Bright neon green for buy/bid orders
-  tradeBuyDim: '#00FF8860', // More visible depth bars
-  tradeSell: '#FB2C36', // Bright red-pink for sell/ask orders
-  tradeSellDim: '#FF446660', // More visible depth bars
+  tradeBuy: '#00CD87', // Bright neon green for buy/bid orders
+  tradeBuyDim: '#00433B', // More visible depth bars
+  tradeSell: '#FF4F58', // Bright red-pink for sell/ask orders
+  tradeSellDim: '#402027', // More visible depth bars
 
   activityCardStart: '#008B78',
 

@@ -1,8 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { TimeOption } from '../../../../MarketScreen/LineChart/Time';
 import { useScreenRefresh } from '../../../../../store/refreshStore';
-import { TradeListHandle } from '../../../../MarketScreen/Trades/TradeList';
-import { DEFAULT_CRYPTO_TIME_OPTION } from '../services/cryptoContent.service';
+import { TradeListHandle } from '../components/TradeList';
 import { useCryptoContentStore } from '../stores/cryptoContent.store';
 
 export const useCryptoContentController = () => {

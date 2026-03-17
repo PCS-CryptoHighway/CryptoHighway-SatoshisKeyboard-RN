@@ -1,7 +1,7 @@
 import { View, StyleSheet, Image, Text } from 'react-native';
 import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
 import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
-import { useTerminalStore, formatQuantity } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import {
   useMarketQuote,
   useTradePairs,

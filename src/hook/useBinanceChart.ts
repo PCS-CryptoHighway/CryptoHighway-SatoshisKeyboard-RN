@@ -76,22 +76,25 @@ export const useBinanceChart = ({
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(true);
 
-  const isMountedRef = useRef(true);
+  const generationRef = useRef(0);
   const candlesRef = useRef<BinanceCandle[]>([]);
   candlesRef.current = candles;
 
   useEffect(() => {
-    isMountedRef.current = true;
-    let unsubscribe: (() => void) | undefined;
-
     if (!interval) return;
+
+    const gen = ++generationRef.current;
+    let unsubscribe: (() => void) | undefined;
 
     setCandles([]);
     setIsLoading(true);
     setError(null);
     setHasMore(true);
 
-    const loadInitial = async () => {
+    const MAX_RETRIES = 3;
+    const RETRY_DELAY_MS = 1500;
+
+    const fetchWithRetry = async (retryCount = 0): Promise<void> => {
       try {
         const initial = await getKlines({
           symbol: normalizedSymbol,
@@ -99,19 +102,32 @@ export const useBinanceChart = ({
           limit,
         });
 
-        if (isMountedRef.current) {
-          const sorted = initial.sort((a, b) => a.openTime - b.openTime);
-          setCandles(sorted);
-          setHasMore(sorted.length >= limit);
-        }
+        if (gen !== generationRef.current) return;
+
+        const sorted = initial.sort((a, b) => a.openTime - b.openTime);
+        setCandles(sorted);
+        setHasMore(sorted.length >= limit);
       } catch (err) {
-        if (isMountedRef.current) {
-          setError(
-            err instanceof Error ? err.message : 'Unable to load Binance data',
+        if (gen !== generationRef.current) return;
+
+        if (retryCount < MAX_RETRIES) {
+          await new Promise(resolve =>
+            setTimeout(resolve, RETRY_DELAY_MS * (retryCount + 1)),
           );
+          return fetchWithRetry(retryCount + 1);
         }
+
+        setError(
+          err instanceof Error ? err.message : 'Unable to load Binance data',
+        );
+      }
+    };
+
+    const loadInitial = async () => {
+      try {
+        await fetchWithRetry();
       } finally {
-        if (isMountedRef.current) {
+        if (gen === generationRef.current) {
           setIsLoading(false);
         }
       }
@@ -124,7 +140,7 @@ export const useBinanceChart = ({
         symbol: normalizedSymbol,
         interval,
         onMessage: candle => {
-          if (!isMountedRef.current) return;
+          if (gen !== generationRef.current) return;
           setCandles(prev => updateSeries(prev, candle));
         },
         onError: err => {
@@ -136,7 +152,6 @@ export const useBinanceChart = ({
     }
 
     return () => {
-      isMountedRef.current = false;
       unsubscribe?.();
     };
   }, [normalizedSymbol, interval, limit]);
@@ -144,32 +159,50 @@ export const useBinanceChart = ({
   const loadMore = useCallback(async () => {
     if (isLoadingMore || !hasMore || candlesRef.current.length === 0) return;
 
+    const gen = generationRef.current;
     setIsLoadingMore(true);
 
-    try {
-      const oldestCandle = candlesRef.current[0];
-      const endTime = oldestCandle.openTime - 1;
+    const MAX_RETRIES = 3;
+    const RETRY_DELAY_MS = 1500;
 
-      const olderCandles = await getKlines({
-        symbol: normalizedSymbol,
-        interval,
-        limit: PAGINATION_BATCH,
-        endTime,
-      });
+    const attempt = async (retryCount: number): Promise<void> => {
+      try {
+        const oldestCandle = candlesRef.current[0];
+        const endTime = oldestCandle.openTime - 1;
 
-      if (isMountedRef.current) {
+        const olderCandles = await getKlines({
+          symbol: normalizedSymbol,
+          interval,
+          limit: PAGINATION_BATCH,
+          endTime,
+        });
+
+        if (gen !== generationRef.current) return;
+
         if (olderCandles.length === 0) {
-          console.log('End of history reached');
           setHasMore(false);
         } else {
           setCandles(prev => prependCandles(prev, olderCandles));
           setHasMore(olderCandles.length >= PAGINATION_BATCH);
         }
+      } catch (err) {
+        if (gen !== generationRef.current) return;
+
+        if (retryCount < MAX_RETRIES) {
+          await new Promise(resolve =>
+            setTimeout(resolve, RETRY_DELAY_MS * (retryCount + 1)),
+          );
+          return attempt(retryCount + 1);
+        }
+
+        console.warn('Failed to load more candles after retries:', err);
       }
-    } catch (err) {
-      console.warn('Failed to load more candles:', err);
+    };
+
+    try {
+      await attempt(0);
     } finally {
-      if (isMountedRef.current) {
+      if (gen === generationRef.current) {
         setIsLoadingMore(false);
       }
     }

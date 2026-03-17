@@ -4,7 +4,7 @@ import {
   horizontalScale,
   moderateScale,
 } from '../../../../../../utils/metrics';
-import { useTerminalStore } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../../../store/terminalStore';
 import { SheetAPI } from '../../../../../../store/sheetStore';
 // import LimitPriceSheet from '../Sheet/LimitPriceSheet'; // Deprecated
 import { useAppNavigation } from '../../../../../../hooks/useAppNavigation';
@@ -13,7 +13,7 @@ import { useMarketSnapshot } from '../../../../../../hook/marketplace/marketplac
 import { COLORS } from '../../../../../../theme/colors';
 import { Icon } from '../../../../../../components/Icon';
 import { useTranslation } from 'react-i18next';
-import PriceInfoSheet from '../../../../../TerminalScreenV2/components/Sheet/PriceInfoSheet';
+import PriceInfoSheet from '../Sheet/PriceInfoSheet';
 
 /**
  * ItemDescription - Seçili moda göre (Market/Limit) bilgi gösterir

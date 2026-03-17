@@ -1,0 +1,91 @@
+import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Share } from 'react-native';
+import CardContainer from '../shared/CardContainer';
+import CardHeader from '../shared/CardHeader';
+import CardRow from '../shared/CardRow';
+import CardActions from '../shared/CardActions';
+import { useOrderCard } from './useOrderCard';
+import { useCloseOrder } from '../../../../../hook/market/market.hook';
+import { SheetAPI } from '../../../../../store/sheetStore';
+import { COLORS } from '../../../../../theme/colors';
+
+type OrderCardProps = {
+  id: string;
+};
+
+const OrderCard = ({ id }: OrderCardProps) => {
+  const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
+  const { order, formatted, isLoading } = useOrderCard(id);
+  const { mutate: closeOrder } = useCloseOrder();
+
+  const handleShare = useCallback(() => {
+    if (!order || !formatted) return;
+    Share.share({
+      message: `${order.symbol} ${order.side} ${order.leverage}x\nLimit: ${formatted.limitPrice}\nSize: ${formatted.size}`,
+    });
+  }, [order, formatted]);
+
+  const handleCancel = useCallback(() => {
+    SheetAPI.open(
+      'dialog',
+      {
+        title: t('cancelOrder'),
+        message: t('cancelOrderConfirm'),
+        primary: {
+          label: t('cancelOrder'),
+          onPress: async () => {
+            closeOrder(id);
+            SheetAPI.close('dialog');
+          },
+        },
+        secondary: {
+          label: t('goBack'),
+          onPress: async () => {},
+        },
+      },
+      { allowBackdropClose: true, snapPoints: ['28%'] },
+    );
+  }, [id, closeOrder, t]);
+
+  const handleAddTPSL = useCallback(() => {}, []);
+
+  if (isLoading || !order || !formatted) return null;
+
+  const actions = [
+    { label: t('addTpsl'), onPress: handleAddTPSL },
+    { label: t('cancel'), onPress: handleCancel, variant: 'danger' as const },
+  ];
+
+  return (
+    <CardContainer>
+      <CardHeader
+        symbol={order.symbol}
+        leverage={order.leverage}
+        side={order.side}
+        timestamp={order.openedAt}
+        onShare={handleShare}
+      />
+      <CardRow
+        label={t('value')}
+        value={formatted.value}
+        rightLabel={t('limitPrice')}
+        rightValue={formatted.limitPrice}
+        rightSmallValue
+      />
+      <CardRow
+        label={t('size')}
+        value={formatted.size}
+        smallValue
+        rightLabel={t('estLiqPrice')}
+        rightValue={formatted.liqPrice}
+        rightSmallValue
+        rightValueColor={COLORS.secondary}
+        last
+      />
+      <CardActions actions={actions} />
+    </CardContainer>
+  );
+};
+
+export default React.memo(OrderCard);

@@ -1,6 +1,12 @@
 import { create } from 'zustand';
 import { CryptoTradeFilter } from '../types';
-import { DEFAULT_CRYPTO_TRADE_FILTER, DEFAULT_CRYPTO_SYMBOL, DEFAULT_CRYPTO_INTERVAL } from '../services/cryptoContent.service';
+import {
+  DEFAULT_CRYPTO_TRADE_FILTER,
+  DEFAULT_CRYPTO_SYMBOL,
+  DEFAULT_CRYPTO_INTERVAL,
+} from '../services/cryptoContent.service';
+
+export type ChartType = 'line' | 'candle';
 
 type CryptoContentStore = {
   tradeFilter: CryptoTradeFilter;
@@ -9,6 +15,8 @@ type CryptoContentStore = {
   setSelectedSymbol: (symbol: string) => void;
   selectedInterval: string;
   setSelectedInterval: (interval: string) => void;
+  chartType: ChartType;
+  toggleChartType: () => void;
 };
 
 export const useCryptoContentStore = create<CryptoContentStore>(set => ({
@@ -18,4 +26,9 @@ export const useCryptoContentStore = create<CryptoContentStore>(set => ({
   setSelectedSymbol: selectedSymbol => set({ selectedSymbol }),
   selectedInterval: DEFAULT_CRYPTO_INTERVAL,
   setSelectedInterval: selectedInterval => set({ selectedInterval }),
+  chartType: 'line',
+  toggleChartType: () =>
+    set(state => ({
+      chartType: state.chartType === 'line' ? 'candle' : 'line',
+    })),
 }));

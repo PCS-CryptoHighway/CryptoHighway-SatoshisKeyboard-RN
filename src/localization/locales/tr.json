@@ -1033,5 +1033,25 @@
     "status": "Durum",
     "date created": "Tarih",
     "dismiss": "Kapat"
+  },
+  "tradeCards": {
+    "value": "Değer",
+    "pnl": "PnL",
+    "entryMarkPrice": "Giriş / İşaret Fiyatı",
+    "entryPrice": "Giriş Fiyatı",
+    "liqPrice": "Lik. Fiyatı",
+    "size": "Boyut",
+    "limitPrice": "Limit Fiyatı",
+    "estLiqPrice": "Tah. Lik. Fiyatı",
+    "closePrice": "Kapanış Fiyatı",
+    "closeReason": "Kapanış Sebebi",
+    "addTpsl": "TP/SL Ekle",
+    "close": "Kapat",
+    "cancel": "İptal",
+    "goBack": "Geri Dön",
+    "closePosition": "Pozisyonu Kapat",
+    "closePositionConfirm": "Bu pozisyonu kapatmak istediğinizden emin misiniz?",
+    "cancelOrder": "Emri İptal Et",
+    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?"
   }
 }

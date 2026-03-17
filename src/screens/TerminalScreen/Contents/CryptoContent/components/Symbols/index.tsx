@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import { moderateScale } from '../../../../../../utils/metrics';
 import { COLORS } from '../../../../../../theme/colors';
+import CoinIcon from '../../../../../../components/CoinIcon';
 
 const SYMBOLS = ['SOL', 'ETH', 'BTC'];
 
@@ -25,7 +26,7 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
         },
       ]}
     >
-      <View style={[styles.iconPlaceholder, { backgroundColor: COLORS.textMutedDark5 }]} />
+      <CoinIcon symbol={symbol} size={20} />
       <Text
         style={[
           styles.symbolText,
@@ -40,13 +41,15 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
 
 const Symbols = () => {
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
-  const setSelectedSymbol = useCryptoContentStore(state => state.setSelectedSymbol);
+  const setSelectedSymbol = useCryptoContentStore(
+    state => state.setSelectedSymbol,
+  );
 
   const handlePress = useCallback(
     (symbol: string) => {
       setSelectedSymbol(symbol);
     },
-    [setSelectedSymbol]
+    [setSelectedSymbol],
   );
 
   return (
@@ -80,11 +83,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(16),
     gap: 8,
   },
-  iconPlaceholder: {
-    width: moderateScale(20),
-    height: moderateScale(20),
-    borderRadius: moderateScale(10),
-  },
+
   symbolText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),

@@ -1,0 +1,196 @@
+import React, { useCallback } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  ActivityIndicator,
+  StyleSheet,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { Icon } from '../../components/Icon';
+import CoinIcon from '../../components/CoinIcon';
+import SideToggle from './components/SideToggle';
+import OrderTypeToggle from './components/OrderTypeToggle';
+import PriceSection from './components/PriceSection';
+import LeverageSection from './components/LeverageSection';
+import MarginSection from './components/MarginSection';
+import OrderSummaryRow from './components/OrderSummaryRow';
+import { useCreateOrder } from './hooks/useCreateOrder';
+import { useOpenOrderStore } from '../../store/openOrderStore';
+import { MainStackParamList } from '../../navigations/types';
+import { COLORS } from '../../theme/colors';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
+
+type CreateOrderRouteProp = RouteProp<MainStackParamList, 'CreateOrderScreen'>;
+
+const CreateOrderScreen = () => {
+  const { top, bottom } = useSafeAreaInsets();
+  const { params } = useRoute<CreateOrderRouteProp>();
+  const { symbol, initialSide } = params;
+
+  const {
+    side,
+    setSide,
+    orderType,
+    setType,
+    leverage,
+    setLeverage,
+    marginUsd,
+    marginSliderValue,
+    handleMarginSlider,
+    price,
+    handleNumpadPress,
+    stats,
+    formattedCurrentPrice,
+    formattedLiqPrice,
+    walletBalanceStr,
+    isSubmitting,
+    isLimitPriceMissing,
+    handleSubmit,
+    goBack,
+  } = useCreateOrder(symbol, initialSide);
+
+  const handleUseMarket = useCallback(() => {
+    if (stats.currentPrice > 0) {
+      handleNumpadPress('CLEAR');
+      // Pre-fill with current price digits
+      stats.currentPrice
+        .toString()
+        .split('')
+        .forEach(ch => handleNumpadPress(ch));
+    }
+  }, [stats.currentPrice, handleNumpadPress]);
+
+  const isLong = side === 'LONG';
+  const submitBg = isLong ? COLORS.tradeBuy : COLORS.tradeSell;
+  const baseAsset = /USDT|USDC|BUSD$/i.test(symbol)
+    ? symbol.replace(/USDT|USDC|BUSD$/i, '')
+    : symbol.toUpperCase();
+
+  return (
+    <View style={[styles.container, { paddingTop: top }]}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Pressable onPress={goBack} hitSlop={8}>
+          <Icon name="arrow-left" height={20} width={20} color={COLORS.white} />
+        </Pressable>
+        <CoinIcon symbol={symbol} size={22} />
+        <Text style={styles.headerTitle}>{baseAsset} / USDT</Text>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: bottom + verticalScale(24) },
+        ]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Side toggle */}
+        <SideToggle side={side} onSelect={setSide} />
+
+        {/* Order type */}
+        <OrderTypeToggle value={orderType} onSelect={setType} />
+
+        {/* Price */}
+        <PriceSection
+          orderType={orderType}
+          currentPrice={formattedCurrentPrice}
+          limitPrice={price}
+          onUseMarket={handleUseMarket}
+          onNumpadPress={handleNumpadPress}
+        />
+
+        {/* Leverage */}
+        <LeverageSection leverage={leverage} onChange={setLeverage} />
+
+        {/* Margin */}
+        <MarginSection
+          marginUsd={marginUsd}
+          sliderValue={marginSliderValue}
+          walletBalance={walletBalanceStr}
+          onMarginChange={useOpenOrderStore.getState().setMarginUsd}
+          onSliderChange={handleMarginSlider}
+        />
+
+        {/* Summary */}
+        <OrderSummaryRow
+          symbol={symbol}
+          marginUsd={marginUsd}
+          leverage={leverage}
+          orderType={orderType}
+          limitPrice={price}
+          currentPrice={stats.currentPrice}
+          estLiqPrice={formattedLiqPrice}
+        />
+      </ScrollView>
+
+      {/* Submit */}
+      <View
+        style={[styles.footer, { paddingBottom: bottom + verticalScale(8) }]}
+      >
+        <Pressable
+          style={[styles.submitButton, { backgroundColor: submitBg }]}
+          onPress={handleSubmit}
+          disabled={isSubmitting || isLimitPriceMissing}
+        >
+          {isSubmitting ? (
+            <ActivityIndicator color={COLORS.white} />
+          ) : (
+            <Text style={styles.submitLabel}>
+              {isLong ? 'Open Long' : 'Open Short'}
+            </Text>
+          )}
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+
+export default CreateOrderScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.black2,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(10),
+    paddingHorizontal: horizontalScale(16),
+    height: verticalScale(52),
+  },
+  headerTitle: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(18),
+    color: COLORS.white,
+  },
+  scrollContent: {
+    paddingHorizontal: horizontalScale(16),
+    gap: verticalScale(12),
+  },
+  footer: {
+    paddingHorizontal: horizontalScale(16),
+    paddingTop: verticalScale(12),
+    borderTopWidth: 1,
+    borderTopColor: COLORS.white10,
+  },
+  submitButton: {
+    height: verticalScale(52),
+    borderRadius: moderateScale(14),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  submitLabel: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(16),
+    color: COLORS.white,
+  },
+});

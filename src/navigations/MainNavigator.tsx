@@ -16,6 +16,7 @@ import LeaderboardScreen from '../screens/LeaderboardScreen';
 import MergeFallScreen from '../screens/MergeFallScreen';
 import UnityGameLayer from '../components/UnityGameLayer';
 import TradePairDetailScreen from '../screens/TerminalProScreen/TradePairDetailScreen';
+import CreateOrderScreen from '../screens/CreateOrderScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -95,6 +96,11 @@ export default function MainNavigator() {
           name="TradePairDetailScreen"
           component={TradePairDetailScreen}
           options={{ animation: 'slide_from_right' }}
+        />
+        <MainStack.Screen
+          name="CreateOrderScreen"
+          component={CreateOrderScreen}
+          options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
         />
       </MainStack.Navigator>
       {/* Unity overlay — renders above all stack screens so MergeFall

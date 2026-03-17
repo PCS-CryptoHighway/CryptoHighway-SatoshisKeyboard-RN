@@ -4,7 +4,7 @@ import { verticalScale } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
 import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
 import { moderateScale, horizontalScale } from '../../../../../../utils/metrics';
-import { useTerminalStore, formatQuantity } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { useMemo } from 'react';

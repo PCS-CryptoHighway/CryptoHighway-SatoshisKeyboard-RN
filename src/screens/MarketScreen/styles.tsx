@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { horizontalScale, verticalScale } from '../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../utils/metrics';
 
 export default StyleSheet.create({
   container: {
@@ -16,7 +20,16 @@ export default StyleSheet.create({
     paddingBottom: verticalScale(4),
   },
   actionContainer: {
-    paddingBottom: verticalScale(8),
+    flexDirection: 'row',
+    gap: horizontalScale(8),
+  },
+  actionButton: {
+    flex: 1,
+    height: verticalScale(48),
+  },
+  actionButtonText: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(16),
   },
   tradesHeader: {
     flexDirection: 'row',

@@ -1,0 +1,53 @@
+import { useMemo } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { IPosition } from '../../../../../services/market/market.types';
+import { useCalculatedPnL } from '../../../../../hook/useCalculatedPnl';
+import { useLiveTicker } from '../../../../../hook/useLiveTicker';
+import { formatSmartPrice } from '../../../../../utils/formatter';
+import { formatNumberShort } from '../../../../../utils/price';
+
+export function usePositionCard(id: string) {
+  const queryClient = useQueryClient();
+
+  const position = useMemo(() => {
+    const data = queryClient.getQueryData<any>(['market-feed', 'positions']);
+    if (!data?.pages) return null;
+    for (const page of data.pages) {
+      const found = page.data?.find((p: IPosition) => p.id === id);
+      if (found) return found as IPosition;
+    }
+    return null;
+  }, [id, queryClient]);
+
+  const { price: markPrice, formattedPrice: formattedMarkPrice } =
+    useLiveTicker(position?.symbol);
+
+  const { pnl, pnlPercent, isProfit, formattedPercent } = useCalculatedPnL(
+    position?.symbol ?? '',
+    Number(position?.entryPrice ?? 0),
+    position?.leverage ?? 1,
+    position?.side ?? 'LONG',
+    Number(position?.sizeUsd ?? 0),
+    position?.pnlUsd ?? '0',
+  );
+
+  const formatted = useMemo(() => {
+    if (!position) return null;
+    return {
+      value: '$' + formatNumberShort(position.marginUsd),
+      entryPrice: '$' + formatSmartPrice(position.entryPrice),
+      markPrice: markPrice > 0 ? '$' + formattedMarkPrice : '-',
+      liqPrice: '$' + formatSmartPrice(position.liquidationPrice),
+      size: '$' + formatNumberShort(position.sizeUsd),
+      pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
+      pnlPercent: `${isProfit ? '+' : ''}%${Math.abs(pnlPercent).toFixed(2)}`,
+    };
+  }, [position, markPrice, formattedMarkPrice, pnl, pnlPercent, isProfit]);
+
+  return {
+    position,
+    formatted,
+    isProfit,
+    isLoading: !position,
+  };
+}

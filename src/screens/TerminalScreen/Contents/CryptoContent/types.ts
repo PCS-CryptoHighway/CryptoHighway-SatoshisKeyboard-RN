@@ -1,4 +1,6 @@
-import { TimeOption } from '../../../MarketScreen/LineChart/Time';
+import { BinanceInterval } from '../../../../services/binance/binance.service';
+
+export type TimeOption = BinanceInterval;
 
 export type CryptoTradeFilter = 'positions' | 'orders' | 'trades';
 

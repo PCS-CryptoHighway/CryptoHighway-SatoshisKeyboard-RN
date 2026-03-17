@@ -5,7 +5,7 @@ import Display from './Display';
 import { Icon } from '../../../../../../components/Icon';
 import ReceiveAsset from './ReceiveAsset';
 import ItemDescription from './ItemDescription';
-import { useTerminalStore } from '../../../../../TerminalScreenV2/store/terminalStore';
+import { useTerminalStore } from '../../../../store/terminalStore';
 import { verticalScale } from '../../../../../../utils/metrics';
 
 const InformationDisplay = () => {
