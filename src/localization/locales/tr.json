@@ -442,6 +442,35 @@
     "market": "Market",
     "cancelOrder": "Emri İptal Et"
   },
+  "caravan": {
+    "header": {
+      "title": "Kervan",
+      "subtitle": "Bakiyenizi yükleyin veya sınırlı süreli ürünleri kaçırmayın."
+    },
+    "tab": {
+      "items": "Ürünler",
+      "gold": "GOLD Yükle",
+      "usd": "USD Yükle"
+    },
+    "item": {
+      "buy": "Satın Al",
+      "expired": "Süresi Doldu",
+      "endsIn": "Kalan"
+    },
+    "topup": {
+      "buy": "Satın Al",
+      "usdLabel": "USD Paketleri"
+    },
+    "ad": {
+      "title": "Reklam İzle",
+      "subtitle": "Kısa video izleyerek USD kazan.",
+      "comingSoon": "Yakında",
+      "loading": "Reklam yükleniyor...",
+      "watchBtn": "İzle"
+    },
+    "empty": "Şu anda mevcut ürün bulunmuyor.",
+    "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak."
+  },
   "lastTransaction": {
     "title": "Geçmiş",
     "filter": {
@@ -483,6 +512,22 @@
       "positions": "Pozisyon",
       "orders": "Emir",
       "trades": "Geçmiş"
+    },
+    "harvest": {
+      "button": "Hasat",
+      "dialog": {
+        "title": "Kar Hasatı",
+        "message": "{{count}} pozisyon için ${{profit}} kar hasatı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
+        "noProfit": "Açık pozisyonlarınızın mevcut fiyatlarda hasat edilecek karı yok.",
+        "freeHarvest": "{{count}} pozisyon için ${{profit}} kar hasatı.\nÜcretsiz. Devam edilsin mi?",
+        "confirm": "Onayla",
+        "close": "Kapat",
+        "cancel": "İptal"
+      },
+      "error": {
+        "title": "Yetersiz GOLD",
+        "message": "Hasat için {{required}} GOLD gerekiyor.\nŞu an {{available}} GOLD'unuz var."
+      }
     },
     "empty": {
       "positions": {

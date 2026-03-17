@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 
+export type CaravanTab = 'items' | 'gold' | 'usd';
+
 type CaravanContentStore = {
-  visited: boolean;
-  markVisited: () => void;
+  activeTab: CaravanTab;
+  setActiveTab: (tab: CaravanTab) => void;
 };
 
 export const useCaravanContentStore = create<CaravanContentStore>(set => ({
-  visited: false,
-  markVisited: () => set({ visited: true }),
+  activeTab: 'items',
+  setActiveTab: tab => set({ activeTab: tab }),
 }));

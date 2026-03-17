@@ -18,8 +18,11 @@ import { COLORS } from '../../../../../../theme/colors';
 import {
   useHarvestProfits,
   useHarvestProfitsCost,
+  useMarketFeed,
 } from '../../../../../../hook/market/market.hook';
 import { SheetAPI } from '../../../../../../store/sheetStore';
+import { useUserItem } from '../../../../../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../../../../../constants/items';
 
 const Filter = () => {
   const { tradeFilter, setTradeFilter } = useCryptoContentStore();
@@ -32,23 +35,42 @@ const Filter = () => {
     isFetching: isCostLoading,
   } = useHarvestProfitsCost();
   const harvestMutation = useHarvestProfits();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
 
   const openHarvestDialog = useCallback(
-    (opts: { goldCost?: number; harvested?: number; totalProfit?: string }) => {
-      const { goldCost, harvested, totalProfit } = opts;
+    (opts: {
+      goldCost?: number;
+      harvested?: number;
+      totalProfit?: string;
+      availableGold?: number;
+    }) => {
+      const { goldCost, harvested, totalProfit, availableGold } = opts;
       const hasHarvest = (harvested ?? 0) > 0;
+      const formattedProfit = parseFloat(totalProfit ?? '0').toFixed(2);
+      const isFree = (goldCost ?? 0) === 0;
+
+      const message = hasHarvest
+        ? isFree
+          ? t('trades.harvest.dialog.freeHarvest', {
+              count: harvested,
+              profit: formattedProfit,
+            })
+          : t('trades.harvest.dialog.message', {
+              count: harvested,
+              profit: formattedProfit,
+              gold: goldCost,
+            })
+        : t('trades.harvest.dialog.noProfit');
 
       SheetAPI.open(
         'dialog',
         {
-          title: 'Harvest Profits',
-          message: hasHarvest
-            ? goldCost !== undefined
-              ? `Harvest ${harvested} positions for ${totalProfit} USD profit. Fee: ${goldCost} GOLD. Proceed?`
-              : 'Harvest open positions now?'
-            : 'No profits available.',
+          title: t('trades.harvest.dialog.title'),
+          message,
           primary: {
-            label: hasHarvest ? 'Confirm' : 'Close',
+            label: hasHarvest
+              ? t('trades.harvest.dialog.confirm')
+              : t('trades.harvest.dialog.close'),
             onPress: async () => {
               if (!hasHarvest) return;
               await harvestMutation.mutateAsync(undefined, {
@@ -61,14 +83,20 @@ const Filter = () => {
                     SheetAPI.open(
                       'dialog',
                       {
-                        title: 'Insufficient GOLD',
-                        message: `You need ${goldCost} GOLD to harvest. Top up your GOLD balance.`,
-                        primary: { label: 'OK', onPress: async () => {} },
+                        title: t('trades.harvest.error.title'),
+                        message: t('trades.harvest.error.message', {
+                          required: goldCost ?? 0,
+                          available: availableGold ?? 0,
+                        }),
+                        primary: {
+                          label: t('trades.harvest.dialog.close'),
+                          onPress: async () => {},
+                        },
                       },
                       {
                         allowBackdropClose: true,
                         wrapWithBase: true,
-                        snapPoints: ['28%'],
+                        snapPoints: ['30%'],
                       },
                     );
                   }
@@ -77,7 +105,10 @@ const Filter = () => {
             },
           },
           secondary: hasHarvest
-            ? { label: 'Cancel', onPress: async () => {} }
+            ? {
+                label: t('trades.harvest.dialog.cancel'),
+                onPress: async () => {},
+              }
             : undefined,
         },
         {
@@ -88,7 +119,7 @@ const Filter = () => {
         },
       );
     },
-    [harvestMutation],
+    [harvestMutation, t],
   );
 
   const handleHarvest = useCallback(async () => {
@@ -97,10 +128,14 @@ const Filter = () => {
     const harvested = costResult.data?.harvested ?? harvestCost?.harvested;
     const totalProfit =
       costResult.data?.totalProfitUsd ?? harvestCost?.totalProfitUsd;
-    openHarvestDialog({ goldCost, harvested, totalProfit });
-  }, [refetchHarvestCost, harvestCost, openHarvestDialog]);
+    const availableGold = goldItem?.quantity ?? 0;
+    openHarvestDialog({ goldCost, harvested, totalProfit, availableGold });
+  }, [refetchHarvestCost, harvestCost, goldItem, openHarvestDialog]);
 
   const isHarvestBusy = harvestMutation.isPending || isCostLoading;
+
+  const { data: positionsData } = useMarketFeed('positions');
+  const positionCount = positionsData?.pages[0]?.count;
 
   const handleFocus = (filter: CryptoTradeFilter) => {
     setTradeFilter(filter);
@@ -110,7 +145,11 @@ const Filter = () => {
     <View style={styles.container}>
       <FilterItem
         focused={tradeFilter === 'positions'}
-        label={t('trades.filter.positions')}
+        label={
+          positionCount != null
+            ? `${t('trades.filter.positions')} (${positionCount})`
+            : t('trades.filter.positions')
+        }
         onFocus={() => handleFocus('positions')}
       />
       <FilterItem
@@ -139,7 +178,9 @@ const Filter = () => {
           {isHarvestBusy ? (
             <ActivityIndicator size="small" color={COLORS.secondary} />
           ) : (
-            <Text style={styles.harvestText}>🌾 Harvest</Text>
+            <Text style={styles.harvestText}>
+              🌾 {t('trades.harvest.button')}
+            </Text>
           )}
         </Pressable>
       )}

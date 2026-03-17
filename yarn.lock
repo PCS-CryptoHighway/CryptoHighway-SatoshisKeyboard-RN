@@ -6777,10 +6777,10 @@ react-native-gesture-handler@^2.28.0:
     hoist-non-react-statics "^3.3.0"
     invariant "^2.2.4"
 
-react-native-google-mobile-ads@^16.0.1:
-  version "16.0.1"
-  resolved "https://registry.yarnpkg.com/react-native-google-mobile-ads/-/react-native-google-mobile-ads-16.0.1.tgz#b4814563e8cea368ff9257ddcecd64d2f7690192"
-  integrity sha512-fBbJ34LAHb9Z2agVocqYMgj45UGGh7epMdaT5E3tbZEWTMN+nNxXnK9BVH9RQXD51D9AgEOcxvIIf4um5gIaYA==
+react-native-google-mobile-ads@^16.3.0:
+  version "16.3.0"
+  resolved "https://registry.yarnpkg.com/react-native-google-mobile-ads/-/react-native-google-mobile-ads-16.3.0.tgz#a689e6c2cfd0bb92004ddaaa71710043ba18b214"
+  integrity sha512-YzUbCCi7UFVVWZpxVsCbab8euSUzUtwvlouimjqqfja8LexY3KT07fL6+kKsmhCa7v4R1xnHEFfEmeMWRSzcGA==
   dependencies:
     "@iabtcf/core" "^1.5.6"
     use-deep-compare-effect "^1.8.1"

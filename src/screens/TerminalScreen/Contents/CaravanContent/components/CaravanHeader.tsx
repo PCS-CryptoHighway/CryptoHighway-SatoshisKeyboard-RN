@@ -1,0 +1,106 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useWallet } from '../../../../../hook/profile/profile.hook';
+import { useUserItem } from '../../../../../hook/inventory/inventory.hook';
+import { ITEM_CODES } from '../../../../../constants/items';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../../utils/metrics';
+import { COLORS } from '../../../../../theme/colors';
+import { formatNumberWithSeparators } from '../../../../../utils/price';
+import { Icon } from '../../../../../components/Icon';
+
+const CaravanHeader = () => {
+  const { t } = useTranslation();
+  const { data: wallet } = useWallet();
+  const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
+
+  const usdBalance = wallet?.usdBalance
+    ? parseFloat(wallet.usdBalance).toFixed(2)
+    : '0.00';
+  const goldBalance = goldItem?.quantity ?? 0;
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.titleRow}>
+        <Icon name="storefront" size={20} color={COLORS.secondary} />
+        <Text style={styles.title}>{t('caravan.header.title')}</Text>
+      </View>
+      <Text style={styles.subtitle}>{t('caravan.header.subtitle')}</Text>
+
+      <View style={styles.balanceRow}>
+        <View style={[styles.balanceChip, styles.goldChip]}>
+          <Text style={styles.goldEmoji}>🏅</Text>
+          <Text style={styles.goldBalance}>
+            {formatNumberWithSeparators(goldBalance)} GOLD
+          </Text>
+        </View>
+        <View style={[styles.balanceChip, styles.usdChip]}>
+          <Icon name="dollar" size={12} color={COLORS.cyan} />
+          <Text style={styles.usdBalance}>${usdBalance}</Text>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default React.memo(CaravanHeader);
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: moderateScale(16),
+    paddingBottom: verticalScale(16),
+    gap: verticalScale(4),
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(8),
+    marginBottom: verticalScale(2),
+  },
+  title: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(20),
+    color: COLORS.white,
+  },
+  subtitle: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(12),
+    color: COLORS.textMutedDark5,
+    marginBottom: verticalScale(8),
+  },
+  balanceRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(8),
+  },
+  balanceChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(5),
+    paddingHorizontal: horizontalScale(10),
+    paddingVertical: verticalScale(5),
+    borderRadius: moderateScale(8),
+  },
+  goldChip: {
+    backgroundColor: `${COLORS.secondary}15`,
+  },
+  usdChip: {
+    backgroundColor: `${COLORS.cyan}10`,
+  },
+  goldEmoji: {
+    fontSize: moderateScale(12),
+  },
+  goldBalance: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(12),
+    color: COLORS.secondary,
+  },
+  usdBalance: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(12),
+    color: COLORS.cyan,
+  },
+});

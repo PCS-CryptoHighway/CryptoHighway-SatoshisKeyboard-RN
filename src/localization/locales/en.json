@@ -442,11 +442,56 @@
     "market": "Market",
     "cancelOrder": "Cancel Order"
   },
+  "caravan": {
+    "header": {
+      "title": "Caravan",
+      "subtitle": "Top up your balance or grab limited-time items."
+    },
+    "tab": {
+      "items": "Items",
+      "gold": "Top Up GOLD",
+      "usd": "Top Up USD"
+    },
+    "item": {
+      "buy": "Buy",
+      "expired": "Expired",
+      "endsIn": "Ends in"
+    },
+    "topup": {
+      "buy": "Buy",
+      "usdLabel": "USD Packages"
+    },
+    "ad": {
+      "title": "Watch Ad",
+      "subtitle": "Earn USD by watching a short video.",
+      "comingSoon": "Coming Soon",
+      "loading": "Loading ad...",
+      "watchBtn": "Watch Now"
+    },
+    "empty": "No items available right now.",
+    "iapNotReady": "Store connection is initializing. Purchases will be available shortly."
+  },
   "trades": {
     "filter": {
       "positions": "Positions",
       "orders": "Orders",
       "trades": "Trades"
+    },
+    "harvest": {
+      "button": "Harvest",
+      "dialog": {
+        "title": "Harvest Profits",
+        "message": "Harvest {{count}} positions for ${{profit}} profit.\nFee: {{gold}} GOLD. Proceed?",
+        "noProfit": "Your open positions have no profit to harvest at current prices.",
+        "freeHarvest": "Harvest {{count}} positions for ${{profit}} profit.\nNo fee required. Proceed?",
+        "confirm": "Confirm",
+        "close": "Close",
+        "cancel": "Cancel"
+      },
+      "error": {
+        "title": "Insufficient GOLD",
+        "message": "You need {{required}} GOLD to harvest.\nYou currently have {{available}} GOLD."
+      }
     },
     "empty": {
       "positions": {

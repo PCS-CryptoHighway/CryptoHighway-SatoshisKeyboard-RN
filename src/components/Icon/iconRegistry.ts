@@ -102,6 +102,9 @@ import ShoppingCart from '../../assets/icons/shopping-cart.svg';
 import TrendUp from '../../assets/icons/trend-up.svg';
 import PlusCircle from '../../assets/icons/plus-circle.svg';
 import Share from '../../assets/icons/share.svg';
+import ActivityTab from '../../assets/icons/activity-tab.svg';
+import TerminalTab from '../../assets/icons/terminal-tab.svg';
+import Pro from '../../assets/icons/pro.svg';
 
 // ===== SVG ICON MAP =====
 export const SvgIconMap = {
@@ -204,6 +207,9 @@ export const SvgIconMap = {
   hearth: Hearth,
   'plus-circle': PlusCircle,
   share: Share,
+  'activity-tab': ActivityTab,
+  'terminal-tab': TerminalTab,
+  pro: Pro,
 } as const;
 
 // ===== PNG ICON MAP =====

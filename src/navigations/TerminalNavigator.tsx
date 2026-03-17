@@ -31,7 +31,7 @@ const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
       style={[
         styles.tabLabel,
         {
-          color: focused ? theme.colors.primaryActive : theme.colors.primary,
+          color: focused ? theme.colors.primaryActive : COLORS.white,
         },
       ]}
     >
@@ -58,11 +58,13 @@ const TerminalNavigator = () => {
   const ActivityIcon = useCallback(
     ({ focused }: { focused: boolean }) => (
       <Icon
-        name={focused ? 'activity-active' : 'activity-inactive'}
-        size={24}
+        name="activity-tab"
+        size={20}
+        color={focused ? theme.colors.primaryActive : COLORS.white}
+        fill="none"
       />
     ),
-    [],
+    [theme.colors.primaryActive],
   );
   const ModuleMainLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
@@ -72,9 +74,14 @@ const TerminalNavigator = () => {
   );
   const ModuleMainIcon = useCallback(
     ({ focused }: { focused: boolean }) => (
-      <Icon name={focused ? 'swap-active' : 'swap-inactive'} size={24} />
+      <Icon
+        name="terminal-tab"
+        size={20}
+        color={focused ? theme.colors.primaryActive : COLORS.white}
+        fill="none"
+      />
     ),
-    [],
+    [theme.colors.primaryActive],
   );
   const ProLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
@@ -84,9 +91,14 @@ const TerminalNavigator = () => {
   );
   const ProIcon = useCallback(
     ({ focused }: { focused: boolean }) => (
-      <Icon name={focused ? 'pro-active' : 'pro-inactive'} size={24} />
+      <Icon
+        name="pro"
+        size={20}
+        color={focused ? theme.colors.primaryActive : COLORS.white}
+        fill="none"
+      />
     ),
-    [],
+    [theme.colors.primaryActive],
   );
   const renderTabBarHeader = useCallback(
     (props: any) => <TabBarHeader {...props} />,

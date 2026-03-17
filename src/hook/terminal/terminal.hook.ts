@@ -7,6 +7,7 @@ import {
   getCaravanItems,
   getTopUps,
   purchase,
+  claimAdReward,
   PurchasePayload,
 } from '../../services/caravan/caravan.service';
 import {
@@ -150,6 +151,19 @@ export const usePurchase = () => {
       queryClient.invalidateQueries({ queryKey: ['top-ups'] });
       queryClient.invalidateQueries({ queryKey: ['caravan-items'] });
       queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
+    },
+  });
+};
+
+export const useClaimAdReward = () => {
+  const queryClient = useQueryClient();
+  const user = useAuthStore(state => state.user);
+  return useMutation({
+    mutationFn: async () => {
+      return await claimAdReward();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['wallet', user?.uid] });
     },
   });
 };

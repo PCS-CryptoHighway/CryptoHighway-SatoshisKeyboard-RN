@@ -96,6 +96,26 @@ const purhaseClient = new ApiClient({
   },
 });
 
+export type AdRewardResponse = {
+  rewarded: string;
+};
+
+export const claimAdReward = async (): Promise<AdRewardResponse> => {
+  try {
+    const { data, error } = await caravanClient.post<AdRewardResponse>(
+      '/ad-reward',
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('claimAdReward success', { rewarded: data?.rewarded ?? null });
+    return data;
+  } catch (error) {
+    logger.error('claimAdReward error', error);
+    throw toAppError(error);
+  }
+};
+
 export const purchase = async ({
   provider,
   type,
