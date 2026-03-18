@@ -39,30 +39,26 @@ const CaravanContentInner = () => {
     handleRefresh,
   } = useCaravanController();
 
-  const renderCaravanItem = useCallback<ListRenderItem<ICaravanItem>>(
-    ({ item }) => (
-      <CaravanItemCard
-        item={item}
-        storeProduct={storeProducts[item.googleProductId]}
-        isIAPReady={isReady}
-        isProcessing={isProcessing}
-        onBuy={handleBuyItem}
-      />
-    ),
-    [storeProducts, isReady, isProcessing, handleBuyItem],
-  );
-
-  const renderTopUpItem = useCallback<ListRenderItem<ICaravanTopUp>>(
-    ({ item }) => (
-      <TopUpCard
-        topUp={item}
-        storeProduct={storeProducts[item.googleProductId]}
-        isIAPReady={isReady}
-        isProcessing={isProcessing}
-        onBuy={handleBuyItem}
-      />
-    ),
-    [storeProducts, isReady, isProcessing, handleBuyItem],
+  const renderItem = useCallback<ListRenderItem<ICaravanItem | ICaravanTopUp>>(
+    ({ item }) =>
+      activeTab === 'items' ? (
+        <CaravanItemCard
+          item={item as ICaravanItem}
+          storeProduct={storeProducts[item.googleProductId]}
+          isIAPReady={isReady}
+          isProcessing={isProcessing}
+          onBuy={handleBuyItem}
+        />
+      ) : (
+        <TopUpCard
+          topUp={item as ICaravanTopUp}
+          storeProduct={storeProducts[item.googleProductId]}
+          isIAPReady={isReady}
+          isProcessing={isProcessing}
+          onBuy={handleBuyItem}
+        />
+      ),
+    [activeTab, storeProducts, isReady, isProcessing, handleBuyItem],
   );
 
   const renderEmpty = () => {
@@ -97,11 +93,6 @@ const CaravanContentInner = () => {
       : activeTab === 'gold'
       ? goldTopUps
       : usdTopUps;
-
-  const renderItem =
-    activeTab === 'items'
-      ? renderCaravanItem
-      : (renderTopUpItem as ListRenderItem<ICaravanItem | ICaravanTopUp>);
 
   const keyExtractor = useCallback(
     (item: ICaravanItem | ICaravanTopUp) => item.id,

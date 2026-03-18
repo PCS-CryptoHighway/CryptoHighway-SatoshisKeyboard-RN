@@ -1,184 +1,332 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
   Alert,
-  TouchableOpacity,
+  FlatList,
+  ListRenderItemInfo,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { apiClient } from '../../../services/apiClient';
-import BackHeader from '../../../components/BackHeader';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
-import { useNavigation, useIsFocused } from '@react-navigation/native';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../../theme/colors';
 import {
+  deleteGame,
+  getGames,
+} from '../../../services/admin/catalogManagement/catalogManagement.service';
+import { AdminGame } from '../../../services/admin/catalogManagement/catalogManagement.types';
+import {
+  AdminHeader,
+  HeroCard,
+  MetricChip,
+  StateCard,
+  formatAdminDateTime,
+  resolveErrorMessage,
+} from '../Caravan/CaravanAdminShared';
+import {
+  horizontalScale,
   moderateScale,
   verticalScale,
-  horizontalScale,
 } from '../../../utils/metrics';
+
+const getStatusColors = (status: AdminGame['status'], theme: any) => {
+  if (status === 'ACTIVE') {
+    return {
+      backgroundColor: theme.colors.primaryDark,
+      textColor: theme.colors.primary,
+    };
+  }
+
+  return {
+    backgroundColor: COLORS.white10,
+    textColor: theme.colors.text.muted,
+  };
+};
 
 const GameListScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<any>();
-  const isFocused = useIsFocused();
-  const [games, setGames] = useState<any[]>([]);
+  const [games, setGames] = useState<AdminGame[]>([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const fetchGames = async () => {
+  const loadGames = async (mode: 'initial' | 'refresh') => {
     try {
-      setLoading(true);
-      const { data, error } = await apiClient.get('/games', {
-        params: { limit: 100 },
-      });
-      if (error) {
-        console.error(error);
-        Alert.alert('Error', 'Failed to fetch games');
-        return;
-      }
-      // Games API returns { data, cursor, limit } structure
-      const gamesData = (data as any)?.data || data || [];
-      setGames(Array.isArray(gamesData) ? gamesData : []);
+      if (mode === 'initial') setLoading(true);
+      if (mode === 'refresh') setRefreshing(true);
+      const response = await getGames();
+      setGames(response);
+      setErrorMessage(null);
     } catch (error) {
-      console.error(error);
-      Alert.alert('Error', 'Failed to fetch games');
+      setGames([]);
+      setErrorMessage(resolveErrorMessage(error, 'Games could not be loaded.'));
     } finally {
-      setLoading(false);
+      if (mode === 'initial') setLoading(false);
+      if (mode === 'refresh') setRefreshing(false);
     }
   };
 
-  useEffect(() => {
-    if (isFocused) {
-      fetchGames();
-    }
-  }, [isFocused]);
+  useFocusEffect(
+    useCallback(() => {
+      loadGames('initial');
+    }, []),
+  );
 
-  const handleDelete = (id: string) => {
-    Alert.alert(
-      'Confirm Delete',
-      'Are you sure you want to delete this game?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await apiClient.delete(`/games/${id}`);
-              fetchGames();
-            } catch (error) {
-              Alert.alert('Error', 'Failed to delete game');
-            }
-          },
+  const handleDelete = (game: AdminGame) => {
+    Alert.alert('Delete Game', `${game.name} will be removed from the game catalog.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteGame(game.id);
+            await loadGames('refresh');
+          } catch (error) {
+            Alert.alert(
+              'Delete Failed',
+              resolveErrorMessage(error, 'Game could not be deleted.'),
+            );
+          }
         },
-      ],
+      },
+    ]);
+  };
+
+  const renderItem = ({ item }: ListRenderItemInfo<AdminGame>) => {
+    const statusColors = getStatusColors(item.status, theme);
+
+    return (
+      <View style={styles.card}>
+        <View style={styles.cardHeader}>
+          <View style={styles.cardCopy}>
+            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+              {item.name}
+            </Text>
+            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+              {item.gameCode}
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.statusBadge,
+              { backgroundColor: statusColors.backgroundColor },
+            ]}
+          >
+            <Text style={[styles.statusText, { color: statusColors.textColor }]}>
+              {item.status}
+            </Text>
+          </View>
+        </View>
+
+        <Text style={[styles.description, { color: theme.colors.text.muted }]}>
+          {item.description}
+        </Text>
+
+        <View style={styles.metricsRow}>
+          <MetricChip label="Slug" value={item.slug || 'Auto'} theme={theme} />
+          <MetricChip
+            label="Updated"
+            value={item.updatedAt ? formatAdminDateTime(item.updatedAt) : 'Not available'}
+            theme={theme}
+          />
+        </View>
+
+        <Text style={[styles.metaText, { color: theme.colors.text.muted }]} numberOfLines={1}>
+          Icon: {item.icon}
+        </Text>
+
+        <View style={styles.actionsRow}>
+          <Pressable
+            onPress={() => navigation.navigate('GameForm', { mode: 'edit', gameId: item.id })}
+            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+          >
+            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => handleDelete(item)}
+            style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+          >
+            <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          </Pressable>
+        </View>
+      </View>
     );
   };
 
-  const renderItem = ({ item }: { item: any }) => (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.text.muted,
-        },
-      ]}
-    >
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
-          {item.name}
-        </Text>
-        <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
-          {item.provider} - {item.category}
-        </Text>
-        <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-          ID: {item.id}
-        </Text>
-      </View>
-      <TouchableOpacity
-        onPress={() => handleDelete(item.id)}
-        style={styles.deleteBtn}
-      >
-        <Text style={{ color: theme.colors.error }}>Delete</Text>
-      </TouchableOpacity>
-    </View>
-  );
+  const activeCount = games.filter(game => game.status === 'ACTIVE').length;
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Games
-        </Text>
-      </View>
+    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <AdminHeader
+        title="Game Management"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'Game List', body: 'View all registered games with their current status and metadata.' },
+          { title: 'Create', body: 'Tap "Create Game" to add a new game to the catalog. You will need a name, code, icon URL, and description.' },
+          { title: 'Edit & Delete', body: 'Use the Edit button to modify a game, or Delete to permanently remove it. Deleting a game with linked items may cause issues.' },
+        ]}
+      />
 
-      <View style={styles.content}>
-        <Button
-          label="Add New Game"
-          onPress={() => navigation.navigate('GameForm')}
-          style={[{ marginBottom: 15 }]}
-        />
-
-        <FlatList
-          data={games}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          refreshing={loading}
-          onRefresh={fetchGames}
-          ListEmptyComponent={
-            <Text
-              style={{ color: theme.colors.text.muted, textAlign: 'center' }}
+      <FlatList
+        data={games}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        refreshControl={
+          <RefreshControl
+            tintColor={theme.colors.primary}
+            refreshing={refreshing}
+            onRefresh={() => loadGames('refresh')}
+          />
+        }
+        ListHeaderComponent={
+          <View style={styles.content}>
+            <HeroCard
+              title="Game catalog"
+              description="Create, review and maintain game records that drive item and gameplay mappings."
+              theme={theme}
             >
-              No games found
-            </Text>
-          }
-        />
-      </View>
+              <View style={styles.heroMetrics}>
+                <MetricChip label="Total" value={String(games.length)} theme={theme} />
+                <MetricChip label="Active" value={String(activeCount)} theme={theme} />
+                <MetricChip
+                  label="Inactive"
+                  value={String(Math.max(games.length - activeCount, 0))}
+                  theme={theme}
+                />
+              </View>
+            </HeroCard>
+
+            <Button
+              label="Create Game"
+              onPress={() => navigation.navigate('GameForm', { mode: 'create' })}
+              style={[styles.primaryButton]}
+            />
+
+            {loading ? (
+              <StateCard
+                theme={theme}
+                title="Loading games"
+                description="Game records are being fetched from the backend."
+                loading
+              />
+            ) : null}
+
+            {!loading && errorMessage ? (
+              <StateCard
+                theme={theme}
+                title="Game list unavailable"
+                description={errorMessage}
+              />
+            ) : null}
+
+            {!loading && !errorMessage && games.length === 0 ? (
+              <StateCard
+                theme={theme}
+                title="No games yet"
+                description="Create the first game record to start building the catalog."
+              />
+            ) : null}
+          </View>
+        }
+        ListFooterComponent={<View style={styles.footerSpacing} />}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingTop: verticalScale(60),
-    paddingBottom: verticalScale(10),
-    paddingHorizontal: horizontalScale(10),
-  },
-  title: {
-    fontSize: moderateScale(20),
-    fontFamily: 'Inter-Bold',
-    marginLeft: horizontalScale(10),
-  },
+  listContent: { paddingBottom: verticalScale(32) },
   content: {
-    flex: 1,
-    padding: horizontalScale(20),
+    paddingHorizontal: horizontalScale(20),
+    gap: verticalScale(16),
+  },
+  heroMetrics: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+    marginTop: verticalScale(16),
+  },
+  primaryButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: moderateScale(18),
   },
   card: {
-    flexDirection: 'row',
-    padding: 15,
-    borderRadius: 12,
+    marginHorizontal: horizontalScale(20),
+    marginTop: verticalScale(14),
+    padding: horizontalScale(18),
+    borderRadius: moderateScale(22),
+    backgroundColor: COLORS.cardBg,
     borderWidth: 1,
-    marginBottom: 10,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    borderColor: COLORS.white10,
+    gap: verticalScale(12),
   },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: horizontalScale(12),
+  },
+  cardCopy: { flex: 1 },
   cardTitle: {
-    fontSize: 16,
+    fontSize: moderateScale(18),
     fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
-    fontSize: 14,
+    marginTop: verticalScale(6),
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+  },
+  description: {
+    fontSize: moderateScale(14),
+    lineHeight: moderateScale(20),
     fontFamily: 'Inter-Regular',
   },
-  deleteBtn: {
-    padding: 8,
+  metricsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+  },
+  metaText: {
+    fontSize: moderateScale(12),
+    fontFamily: 'Inter-Regular',
+  },
+  statusBadge: {
+    borderRadius: 999,
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(8),
+  },
+  statusText: {
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Bold',
+    letterSpacing: 0.3,
+  },
+  actionsRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(10),
+  },
+  actionButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: moderateScale(16),
+    paddingVertical: verticalScale(14),
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.surface2,
+  },
+  actionText: {
+    fontSize: moderateScale(14),
+    fontFamily: 'Inter-Bold',
+  },
+  footerSpacing: {
+    height: verticalScale(24),
   },
 });
 

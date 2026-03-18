@@ -1,184 +1,372 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
   Alert,
-  TouchableOpacity,
+  FlatList,
+  ListRenderItemInfo,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { apiClient } from '../../../services/apiClient';
-import BackHeader from '../../../components/BackHeader';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
-import { useNavigation, useIsFocused } from '@react-navigation/native';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../../theme/colors';
 import {
+  deleteItem,
+  getCategories,
+  getGames,
+  getItems,
+} from '../../../services/admin/catalogManagement/catalogManagement.service';
+import {
+  AdminCategory,
+  AdminGame,
+  AdminItem,
+} from '../../../services/admin/catalogManagement/catalogManagement.types';
+import {
+  AdminHeader,
+  HeroCard,
+  MetricChip,
+  StateCard,
+  formatAdminDateTime,
+  resolveErrorMessage,
+} from '../Caravan/CaravanAdminShared';
+import {
+  horizontalScale,
   moderateScale,
   verticalScale,
-  horizontalScale,
 } from '../../../utils/metrics';
+
+const getStatusColors = (status: AdminItem['status'], theme: any) => {
+  if (status === 'ACTIVE') {
+    return {
+      backgroundColor: theme.colors.primaryDark,
+      textColor: theme.colors.primary,
+    };
+  }
+
+  return {
+    backgroundColor: COLORS.white10,
+    textColor: theme.colors.text.muted,
+  };
+};
 
 const ItemListScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<any>();
-  const isFocused = useIsFocused();
-  const [items, setItems] = useState<any[]>([]);
+  const [items, setItems] = useState<AdminItem[]>([]);
+  const [games, setGames] = useState<AdminGame[]>([]);
+  const [categories, setCategories] = useState<AdminCategory[]>([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const fetchItems = async () => {
+  const loadCatalog = async (mode: 'initial' | 'refresh') => {
     try {
-      setLoading(true);
-      const { data, error } = await apiClient.get('/items');
-      if (error) {
-        console.error(error);
-        Alert.alert('Error', 'Failed to fetch items');
-        return;
-      }
-      // Items API returns { data, totalItems } or { data, page, size, ... } structure
-      const itemsData = (data as any)?.data || data || [];
-      setItems(Array.isArray(itemsData) ? itemsData : []);
+      if (mode === 'initial') setLoading(true);
+      if (mode === 'refresh') setRefreshing(true);
+
+      const [itemsResponse, gamesResponse, categoriesResponse] = await Promise.all([
+        getItems(),
+        getGames(),
+        getCategories(),
+      ]);
+
+      setItems(itemsResponse);
+      setGames(gamesResponse);
+      setCategories(categoriesResponse);
+      setErrorMessage(null);
     } catch (error) {
-      console.error(error);
-      Alert.alert('Error', 'Failed to fetch items');
+      setItems([]);
+      setGames([]);
+      setCategories([]);
+      setErrorMessage(resolveErrorMessage(error, 'Items could not be loaded.'));
     } finally {
-      setLoading(false);
+      if (mode === 'initial') setLoading(false);
+      if (mode === 'refresh') setRefreshing(false);
     }
   };
 
-  useEffect(() => {
-    if (isFocused) {
-      fetchItems();
-    }
-  }, [isFocused]);
+  useFocusEffect(
+    useCallback(() => {
+      loadCatalog('initial');
+    }, []),
+  );
 
-  const handleDelete = (id: string) => {
-    Alert.alert(
-      'Confirm Delete',
-      'Are you sure you want to delete this item?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await apiClient.delete(`/items/${id}`);
-              fetchItems();
-            } catch (error) {
-              Alert.alert('Error', 'Failed to delete item');
-            }
-          },
+  const gameNameMap = useMemo(
+    () => new Map(games.map(game => [game.id, game.name])),
+    [games],
+  );
+  const categoryNameMap = useMemo(
+    () => new Map(categories.map(category => [category.id, category.name])),
+    [categories],
+  );
+
+  const handleDelete = (item: AdminItem) => {
+    Alert.alert('Delete Item', `${item.name} will be removed from the item catalog.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteItem(item.id);
+            await loadCatalog('refresh');
+          } catch (error) {
+            Alert.alert(
+              'Delete Failed',
+              resolveErrorMessage(error, 'Item could not be deleted.'),
+            );
+          }
         },
-      ],
+      },
+    ]);
+  };
+
+  const renderItem = ({ item }: ListRenderItemInfo<AdminItem>) => {
+    const statusColors = getStatusColors(item.status, theme);
+    const gameName = item.gameId ? gameNameMap.get(item.gameId) : undefined;
+    const categoryName = item.categoryId ? categoryNameMap.get(item.categoryId) : undefined;
+
+    return (
+      <View style={styles.card}>
+        <View style={styles.cardHeader}>
+          <View style={styles.cardCopy}>
+            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+              {item.name}
+            </Text>
+            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+              {item.itemCode}
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.statusBadge,
+              { backgroundColor: statusColors.backgroundColor },
+            ]}
+          >
+            <Text style={[styles.statusText, { color: statusColors.textColor }]}>
+              {item.status}
+            </Text>
+          </View>
+        </View>
+
+        <Text style={[styles.description, { color: theme.colors.text.muted }]}>
+          {item.description}
+        </Text>
+
+        <View style={styles.metricsRow}>
+          <MetricChip label="Consumable" value={item.consumable ? 'Yes' : 'No'} theme={theme} />
+          <MetricChip
+            label="Game"
+            value={gameName || 'Unassigned'}
+            theme={theme}
+          />
+          <MetricChip
+            label="Category"
+            value={categoryName || 'Unassigned'}
+            theme={theme}
+          />
+        </View>
+
+        <Text style={[styles.metaText, { color: theme.colors.text.muted }]} numberOfLines={1}>
+          Image: {item.imageUrl}
+        </Text>
+        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+          Updated: {item.updatedAt ? formatAdminDateTime(item.updatedAt) : 'Not available'}
+        </Text>
+
+        <View style={styles.actionsRow}>
+          <Pressable
+            onPress={() =>
+              navigation.navigate('ItemForm', {
+                mode: 'edit',
+                itemId: item.id,
+                initialItem: item,
+              })
+            }
+            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+          >
+            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => handleDelete(item)}
+            style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+          >
+            <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          </Pressable>
+        </View>
+      </View>
     );
   };
 
-  const renderItem = ({ item }: { item: any }) => (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.text.muted,
-        },
-      ]}
-    >
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
-          {item.name}
-        </Text>
-        <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
-          {item.rarity} - {item.type}
-        </Text>
-        {item.game && (
-          <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-            Game: {item.game.name}
-          </Text>
-        )}
-      </View>
-      <TouchableOpacity
-        onPress={() => handleDelete(item.id)}
-        style={styles.deleteBtn}
-      >
-        <Text style={{ color: theme.colors.error }}>Delete</Text>
-      </TouchableOpacity>
-    </View>
-  );
+  const activeCount = items.filter(item => item.status === 'ACTIVE').length;
+  const consumableCount = items.filter(item => item.consumable).length;
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Items
-        </Text>
-      </View>
+    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <AdminHeader
+        title="Item Management"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'Item List', body: 'Browse all inventory items in the catalog with their game associations and status.' },
+          { title: 'Create', body: 'Add new items with name, code, image, game link, and optional category assignment.' },
+          { title: 'Consumable Flag', body: 'Consumable items are used up after one use. Non-consumable items persist in the user inventory.' },
+        ]}
+      />
 
-      <View style={styles.content}>
-        <Button
-          label="Add New Item"
-          onPress={() => navigation.navigate('ItemForm')}
-          style={[{ marginBottom: 15 }]}
-        />
-
-        <FlatList
-          data={items}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          refreshing={loading}
-          onRefresh={fetchItems}
-          ListEmptyComponent={
-            <Text
-              style={{ color: theme.colors.text.muted, textAlign: 'center' }}
+      <FlatList
+        data={items}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        refreshControl={
+          <RefreshControl
+            tintColor={theme.colors.primary}
+            refreshing={refreshing}
+            onRefresh={() => loadCatalog('refresh')}
+          />
+        }
+        ListHeaderComponent={
+          <View style={styles.content}>
+            <HeroCard
+              title="Item catalog"
+              description="Manage inventory definitions, game links and category assignments used across the app."
+              theme={theme}
             >
-              No items found
-            </Text>
-          }
-        />
-      </View>
+              <View style={styles.heroMetrics}>
+                <MetricChip label="Total" value={String(items.length)} theme={theme} />
+                <MetricChip label="Active" value={String(activeCount)} theme={theme} />
+                <MetricChip label="Consumable" value={String(consumableCount)} theme={theme} />
+              </View>
+            </HeroCard>
+
+            <Button
+              label="Create Item"
+              onPress={() => navigation.navigate('ItemForm', { mode: 'create' })}
+              style={[styles.primaryButton]}
+            />
+
+            {loading ? (
+              <StateCard
+                theme={theme}
+                title="Loading items"
+                description="Item records are being fetched from the backend."
+                loading
+              />
+            ) : null}
+
+            {!loading && errorMessage ? (
+              <StateCard
+                theme={theme}
+                title="Item list unavailable"
+                description={errorMessage}
+              />
+            ) : null}
+
+            {!loading && !errorMessage && items.length === 0 ? (
+              <StateCard
+                theme={theme}
+                title="No items yet"
+                description="Create the first item to populate the inventory catalog."
+              />
+            ) : null}
+          </View>
+        }
+        ListFooterComponent={<View style={styles.footerSpacing} />}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingTop: verticalScale(60),
-    paddingBottom: verticalScale(10),
-    paddingHorizontal: horizontalScale(10),
-  },
-  title: {
-    fontSize: moderateScale(20),
-    fontFamily: 'Inter-Bold',
-    marginLeft: horizontalScale(10),
-  },
+  listContent: { paddingBottom: verticalScale(32) },
   content: {
-    flex: 1,
-    padding: horizontalScale(20),
+    paddingHorizontal: horizontalScale(20),
+    gap: verticalScale(16),
+  },
+  heroMetrics: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+    marginTop: verticalScale(16),
+  },
+  primaryButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: moderateScale(18),
   },
   card: {
-    flexDirection: 'row',
-    padding: 15,
-    borderRadius: 12,
+    marginHorizontal: horizontalScale(20),
+    marginTop: verticalScale(14),
+    padding: horizontalScale(18),
+    borderRadius: moderateScale(22),
+    backgroundColor: COLORS.cardBg,
     borderWidth: 1,
-    marginBottom: 10,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    borderColor: COLORS.white10,
+    gap: verticalScale(12),
   },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: horizontalScale(12),
+  },
+  cardCopy: { flex: 1 },
   cardTitle: {
-    fontSize: 16,
+    fontSize: moderateScale(18),
     fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
-    fontSize: 14,
+    marginTop: verticalScale(6),
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+  },
+  description: {
+    fontSize: moderateScale(14),
+    lineHeight: moderateScale(20),
     fontFamily: 'Inter-Regular',
   },
-  deleteBtn: {
-    padding: 8,
+  metricsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+  },
+  metaText: {
+    fontSize: moderateScale(12),
+    fontFamily: 'Inter-Regular',
+  },
+  statusBadge: {
+    borderRadius: 999,
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(8),
+  },
+  statusText: {
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Bold',
+    letterSpacing: 0.3,
+  },
+  actionsRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(10),
+  },
+  actionButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: moderateScale(16),
+    paddingVertical: verticalScale(14),
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.surface2,
+  },
+  actionText: {
+    fontSize: moderateScale(14),
+    fontFamily: 'Inter-Bold',
+  },
+  footerSpacing: {
+    height: verticalScale(24),
   },
 });
 

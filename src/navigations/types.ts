@@ -12,17 +12,109 @@ export type RootStackParamList = {
   PrivacyPolicy: undefined;
 };
 
+export type SignalManagementStackParamList = {
+  SignalManagementHome: undefined;
+  CreateSignal: undefined;
+  UpdateSignal: undefined;
+  SignalHistory: undefined;
+};
+
+export type CaravanManagementStackParamList = {
+  CaravanManagementHome: undefined;
+  StoreProductsList: undefined;
+  StoreProductForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; storeProductId: string };
+  TopUpsList: undefined;
+  TopUpForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; topUpId: string };
+  CaravanItemsList: undefined;
+  CaravanItemForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; caravanItemId: string };
+};
+
+export type GameManagementStackParamList = {
+  GameManagementHome: undefined;
+  GameList: undefined;
+  GameForm: { mode: 'create' } | { mode: 'edit'; gameId: string };
+};
+
+export type ItemManagementStackParamList = {
+  ItemManagementHome: undefined;
+  ItemList: undefined;
+  ItemForm:
+    | { mode: 'create' }
+    | {
+        mode: 'edit';
+        itemId: string;
+        initialItem?: {
+          id: string;
+          name: string;
+          description: string;
+          status: string;
+          imageUrl: string;
+          itemCode: string;
+          gameId?: string | null;
+          categoryId?: string | null;
+          metadata?: unknown;
+          consumable?: boolean;
+          createdAt?: string;
+          updatedAt?: string;
+        };
+      };
+  CategoryList: undefined;
+  CategoryForm: { mode: 'create' } | { mode: 'edit'; categoryId: string };
+};
+
+export type SubscriptionManagementStackParamList = {
+  SubscriptionManagementHome: undefined;
+  SubscriptionPlansList: undefined;
+  SubscriptionPlanForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; subscriptionPlanId: string };
+  UserSubscriptionsList: undefined;
+  UserSubscriptionForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; userSubscriptionId: string };
+};
+
+export type LeaderboardRewardsStackParamList = {
+  LeaderboardRewardsHome: undefined;
+  RewardConfigsList: undefined;
+  RewardConfigForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; configId: string };
+  DistributionsList: undefined;
+  ManualDistribution: undefined;
+};
+
+export type NotificationManagementStackParamList = {
+  NotificationManagementHome: undefined;
+  CampaignsList: undefined;
+  CampaignForm:
+    | { mode: 'create' }
+    | { mode: 'edit'; campaignId: string };
+  CampaignDetail: { campaignId: string };
+  TemplatesList: undefined;
+  TemplateForm: undefined;
+  TemplateVariantForm: { templateId: string };
+  DeliveryLog: undefined;
+};
+
 export type AdminStackParamList = {
   AdminDashboard: undefined;
-  CreateSignal: undefined;
-  GameList: undefined;
-  GameForm: undefined;
-  ItemList: undefined;
-  ItemForm: undefined;
+  SignalManagement: NavigatorScreenParams<SignalManagementStackParamList>;
+  CaravanManagement: NavigatorScreenParams<CaravanManagementStackParamList>;
+  GameManagement: NavigatorScreenParams<GameManagementStackParamList>;
+  ItemManagement: NavigatorScreenParams<ItemManagementStackParamList>;
+  SubscriptionManagement: NavigatorScreenParams<SubscriptionManagementStackParamList>;
+  LeaderboardRewards: NavigatorScreenParams<LeaderboardRewardsStackParamList>;
+  NotificationManagement: NavigatorScreenParams<NotificationManagementStackParamList>;
+  AppVersionManagement: undefined;
   UserList: undefined;
   UserDetail: { userId: string };
-  NotificationTemplateList: undefined;
-  NotificationTemplateForm: undefined;
 };
 
 export type MainStackParamList = {
@@ -118,3 +210,5 @@ export interface AppStackParamList
     AuthParamList,
     RegistrationParamList,
     ForgotPasswordParamList {}
+
+

@@ -5,6 +5,11 @@ export interface ISignalAsset {
   signalId: string;
 }
 
+export interface ISignalAssetInput {
+  symbol: string;
+  percentage: number;
+}
+
 export interface ICurrentSignal {
   id: string;
   truePositionLabel: string; // e.g. 'Bull'
@@ -37,6 +42,40 @@ export interface ISignalCard {
   playerPnlPercent: number | null;
   cycleId: string;
   assets: ISignalCardAsset[];
+}
+
+export interface CreateSignalRequest {
+  truePositionLabel?: string;
+  currentMarket: string;
+  marketTrend: string;
+  trendValue: number;
+  mediumTermProbability: string;
+  mtpiValue: number;
+  longTermProbability: string;
+  ltpiValue: number;
+  description: string;
+  assets: ISignalAssetInput[];
+}
+
+export interface UpdateSignalRequest {
+  truePositionLabel?: string;
+  currentMarket?: string;
+  marketTrend?: string;
+  trendValue?: number;
+  mediumTermProbability?: string;
+  mtpiValue?: number;
+  longTermProbability?: string;
+  ltpiValue?: number;
+  description?: string;
+  assets?: ISignalAssetInput[];
+}
+
+export interface SignalHistoryParams {
+  cursor?: string;
+  limit?: number;
+  from?: string;
+  to?: string;
+  includeCurrent?: boolean;
 }
 
 export interface IPaginatedResponse<T> {

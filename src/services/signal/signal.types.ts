@@ -1,5 +1,9 @@
 // Re-export from consolidated signal feature location
 export type {
+  CreateSignalRequest,
+  UpdateSignalRequest,
+  SignalHistoryParams,
+  ISignalAssetInput,
   ISignalAsset,
   ICurrentSignal,
   ISignalCard,

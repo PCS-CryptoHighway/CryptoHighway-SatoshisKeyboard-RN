@@ -10,6 +10,10 @@ export type ProFilterItem = {
 export const PRO_FILTER_ITEMS: ProFilterItem[] = [
   { id: 'caravan', labelKey: 'terminal.modules.caravan', icon: 'store' },
   { id: 'signal', labelKey: 'terminal.modules.signal', icon: 'flash' },
-  { id: 'item', labelKey: 'terminal.modules.item', icon: 'shopping-cart' },
+  {
+    id: 'item',
+    labelKey: 'terminal.modules.item',
+    icon: 'shopping-cart',
+  },
   { id: 'crypto', labelKey: 'terminal.modules.crypto', icon: 'line-chart' },
 ];

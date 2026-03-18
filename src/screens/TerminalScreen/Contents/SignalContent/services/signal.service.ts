@@ -1,14 +1,38 @@
 import { apiClient } from '../../../../../services/apiClient';
 import {
+  CreateSignalRequest,
   ICurrentSignal,
   ISignalCard,
   IPaginatedResponse,
+  SignalHistoryParams,
+  UpdateSignalRequest,
 } from './signal.types';
 import { toAppError } from '../../../../../utils/error';
 import { createUILogger } from '../../../../../utils/logger';
 import { IPosition } from '../../../../../services/market/market.types';
 
 const logger = createUILogger('Service:Signal');
+
+export const createSignal = async (payload: CreateSignalRequest) => {
+  try {
+    const { data, error } = await apiClient.post<ICurrentSignal>(
+      '/signals',
+      payload,
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('createSignal success', {
+      id: data.id,
+      truePositionLabel: data.truePositionLabel,
+      marketTrend: data.marketTrend,
+    });
+    return data;
+  } catch (error) {
+    logger.error('createSignal error', error);
+    throw toAppError(error);
+  }
+};
 
 export const getCurrentSignal = async () => {
   try {
@@ -26,6 +50,27 @@ export const getCurrentSignal = async () => {
     return data;
   } catch (error) {
     logger.error('getCurrentSignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const updateCurrentSignal = async (payload: UpdateSignalRequest) => {
+  try {
+    const { data, error } = await apiClient.patch<ICurrentSignal>(
+      '/signals/current',
+      payload,
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('updateCurrentSignal success', {
+      id: data.id,
+      truePositionLabel: data.truePositionLabel,
+      marketTrend: data.marketTrend,
+    });
+    return data;
+  } catch (error) {
+    logger.error('updateCurrentSignal error', error);
     throw toAppError(error);
   }
 };
@@ -69,14 +114,6 @@ export const getSignalPositions = async () => {
     logger.error('getSignalPositions error', error);
     throw toAppError(error);
   }
-};
-
-type SignalHistoryParams = {
-  cursor?: string;
-  limit?: number;
-  from?: string;
-  to?: string;
-  includeCurrent?: boolean;
 };
 
 export const getSignalHistory = async (

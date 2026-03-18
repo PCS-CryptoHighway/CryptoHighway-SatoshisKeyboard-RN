@@ -1,133 +1,160 @@
 import React, { useState } from 'react';
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  ScrollView,
   Alert,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
+  StyleSheet,
+  View,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../../theme/colors';
+import { createTemplate } from '../../../services/admin/notificationManagement/notificationManagement.service';
 import {
+  AdminHeader,
+  HeroCard,
+  InputField,
+  SectionCard,
+  resolveErrorMessage,
+} from '../Caravan/CaravanAdminShared';
+import {
+  horizontalScale,
   moderateScale,
   verticalScale,
-  horizontalScale,
 } from '../../../utils/metrics';
-import Button from '../../../components/Button';
-import BackHeader from '../../../components/BackHeader';
-import { apiClient } from '../../../services/apiClient';
-import { useNavigation } from '@react-navigation/native';
 
 const NotificationTemplateFormScreen = () => {
   const { theme } = useTheme();
-  const navigation = useNavigation();
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    key: '',
-    category: 'SYSTEM',
-    target: 'ALL_USERS',
-    isActive: 'true',
-    // Variant data (simplified for now, usually needs array)
-    locale: 'en',
-    title: '',
-    body: '',
-  });
+  const navigation = useNavigation<any>();
+
+  const [key, setKey] = useState('');
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [deepLink, setDeepLink] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [sound, setSound] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-    try {
-      setLoading(true);
-      const payload = {
-        key: form.key,
-        category: form.category,
-        target: form.target,
-        isActive: form.isActive === 'true',
-        variants: [
-          {
-            locale: form.locale,
-            title: form.title,
-            body: form.body,
-            data: {},
-          },
-        ],
-      };
+    if (!key.trim()) {
+      Alert.alert('Validation Error', 'Template key is required.');
+      return;
+    }
+    if (!title.trim()) {
+      Alert.alert('Validation Error', 'Title is required.');
+      return;
+    }
+    if (!body.trim()) {
+      Alert.alert('Validation Error', 'Body is required.');
+      return;
+    }
 
-      await apiClient.post('/notifications/templates', payload); // Assuming endpoint
-      Alert.alert('Success', 'Template created successfully', [
+    try {
+      setSubmitting(true);
+      await createTemplate({
+        key: key.trim(),
+        title: title.trim(),
+        body: body.trim(),
+        deepLink: deepLink.trim() || undefined,
+        imageUrl: imageUrl.trim() || undefined,
+        sound: sound.trim() || undefined,
+      });
+      Alert.alert('Success', 'Template created.', [
         { text: 'OK', onPress: () => navigation.goBack() },
       ]);
-    } catch (error: any) {
+    } catch (error) {
       Alert.alert(
-        'Error',
-        error?.response?.data?.message || 'Failed to create template',
+        'Creation Failed',
+        resolveErrorMessage(error, 'Template could not be created.'),
       );
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Add Template
-        </Text>
-      </View>
+    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <AdminHeader
+        title="Create Template"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'Template Form', body: 'Create a reusable notification template with default content.' },
+          { title: 'Template Key', body: 'A unique identifier used to reference this template in campaigns and code. Use lowercase with underscores (e.g. welcome_push).' },
+          { title: 'Content', body: 'Title and body define the default notification content. You can add locale-specific variants after creation.' },
+          { title: 'Deep Link', body: 'Optional URL that opens a specific screen when the user taps the notification.' },
+        ]}
+      />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={{ flex: 1 }}
+        style={styles.flex}
       >
-        <ScrollView contentContainerStyle={styles.content}>
-          <Input
-            label="Template Key"
-            value={form.key}
-            onChangeText={(t: string) => setForm({ ...form, key: t })}
-            theme={theme}
-          />
-          <Input
-            label="Category"
-            value={form.category}
-            onChangeText={(t: string) => setForm({ ...form, category: t })}
-            placeholder="SYSTEM | GAME | PROMO"
-            theme={theme}
-          />
-          <Input
-            label="Target"
-            value={form.target}
-            onChangeText={(t: string) => setForm({ ...form, target: t })}
-            placeholder="ALL_USERS"
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <HeroCard
+            title="New template"
+            description="Create a reusable notification template. Add locale variants after creation."
             theme={theme}
           />
 
-          <Text
-            style={[styles.sectionTitle, { color: theme.colors.onBackground }]}
-          >
-            Default Variant (EN)
-          </Text>
-          <Input
-            label="Title"
-            value={form.title}
-            onChangeText={(t: string) => setForm({ ...form, title: t })}
-            theme={theme}
-          />
-          <Input
-            label="Body"
-            value={form.body}
-            onChangeText={(t: string) => setForm({ ...form, body: t })}
-            multiline
-            theme={theme}
-          />
+          <SectionCard title="Template Identity" subtitle="Key and base content." theme={theme}>
+            <InputField
+              label="Key"
+              value={key}
+              onChangeText={setKey}
+              placeholder="e.g. welcome_push"
+              theme={theme}
+            />
+            <InputField
+              label="Title"
+              value={title}
+              onChangeText={setTitle}
+              placeholder="Notification title"
+              theme={theme}
+            />
+            <InputField
+              label="Body"
+              value={body}
+              onChangeText={setBody}
+              placeholder="Notification body text"
+              theme={theme}
+            />
+          </SectionCard>
+
+          <SectionCard title="Optional Fields" subtitle="Deep link, image and sound." theme={theme}>
+            <InputField
+              label="Deep Link"
+              value={deepLink}
+              onChangeText={setDeepLink}
+              placeholder="app://screen"
+              theme={theme}
+            />
+            <InputField
+              label="Image URL"
+              value={imageUrl}
+              onChangeText={setImageUrl}
+              placeholder="https://..."
+              theme={theme}
+            />
+            <InputField
+              label="Sound"
+              value={sound}
+              onChangeText={setSound}
+              placeholder="default"
+              theme={theme}
+            />
+          </SectionCard>
 
           <Button
             label="Create Template"
             onPress={handleSubmit}
-            loading={loading}
-            style={[{ marginTop: 20 }]}
+            loading={submitting}
+            style={[styles.primaryButton]}
           />
         </ScrollView>
       </KeyboardAvoidingView>
@@ -135,82 +162,17 @@ const NotificationTemplateFormScreen = () => {
   );
 };
 
-interface InputProps {
-  label: string;
-  value: string;
-  onChangeText: (text: string) => void;
-  placeholder?: string;
-  keyboardType?: 'default' | 'numeric';
-  multiline?: boolean;
-  theme: any;
-}
-
-const Input = ({
-  label,
-  value,
-  onChangeText,
-  placeholder,
-  keyboardType,
-  multiline,
-  theme,
-}: InputProps) => (
-  <View style={styles.inputContainer}>
-    <Text style={[styles.label, { color: theme.colors.text.muted }]}>
-      {label}
-    </Text>
-    <TextInput
-      style={[
-        styles.input,
-        {
-          backgroundColor: theme.colors.surface,
-          color: theme.colors.onBackground,
-          borderColor: theme.colors.text.muted,
-          height: multiline ? 100 : 50,
-          textAlignVertical: multiline ? 'top' : 'center',
-        },
-      ]}
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      placeholderTextColor={theme.colors.text.muted}
-      keyboardType={keyboardType}
-      multiline={multiline}
-    />
-  </View>
-);
-
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingTop: verticalScale(Platform.OS === 'android' ? 40 : 60),
-    paddingBottom: verticalScale(10),
-    paddingHorizontal: horizontalScale(10),
+  flex: { flex: 1 },
+  content: {
+    paddingHorizontal: horizontalScale(20),
+    paddingBottom: verticalScale(32),
+    gap: verticalScale(16),
   },
-  title: {
-    fontSize: moderateScale(20),
-    fontFamily: 'Inter-Bold',
-    marginLeft: horizontalScale(10),
-  },
-  content: { padding: horizontalScale(20), paddingBottom: verticalScale(50) },
-  inputContainer: { marginBottom: verticalScale(15) },
-  label: {
-    marginBottom: verticalScale(5),
-    fontSize: moderateScale(14),
-    fontFamily: 'Inter-Medium',
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: horizontalScale(15),
-    fontFamily: 'Inter-Regular',
-  },
-  sectionTitle: {
-    fontSize: moderateScale(18),
-    fontFamily: 'Inter-Bold',
-    marginTop: verticalScale(10),
-    marginBottom: verticalScale(10),
+  primaryButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: moderateScale(18),
   },
 });
 

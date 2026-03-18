@@ -130,7 +130,7 @@ const ActionPanel = () => {
       const handlePress = () => {
         if (isGold) {
           // Terminal modülüne geçiş yap ve ModuleMain'e navigate et
-          useTerminalStore.getState().setActiveModule('merchant');
+          useTerminalStore.getState().setActiveModule('item');
           navigation.navigate('ModuleMain');
         } else {
           navigation.navigate('Profile', { screen: 'Wallet' });

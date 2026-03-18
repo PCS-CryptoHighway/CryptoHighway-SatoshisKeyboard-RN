@@ -30,7 +30,7 @@ export const getCaravanItems = async ({
     error,
     cursor: cursorResponse,
     limit: limitResponse,
-  } = await caravanClient.get<ICaravanItem[]>('/items', {
+  } = await caravanClient.get<ICaravanItem[]>('/items/current', {
     params: { cursor, limit },
   });
   if (error) {
@@ -146,3 +146,4 @@ export const purchase = async ({
     throw toAppError(error);
   }
 };
+

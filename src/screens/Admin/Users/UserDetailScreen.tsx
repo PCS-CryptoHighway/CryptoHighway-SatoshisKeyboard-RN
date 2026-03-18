@@ -11,6 +11,7 @@ import {
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { apiClient } from '../../../services/apiClient';
 import BackHeader from '../../../components/BackHeader';
+import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import Button from '../../../components/Button';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
@@ -131,12 +132,14 @@ const UserDetailScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          User Details
-        </Text>
-      </View>
+      <AdminHeader
+        title="User Details"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'User Detail', body: 'View detailed information about a specific user including their profile, wallet, and subscription.' },
+          { title: 'Admin Actions', body: 'From here you can review user data for support purposes. Subscription and role changes are managed through their respective admin modules.' },
+        ]}
+      />
 
       <ScrollView contentContainerStyle={styles.content}>
         <View

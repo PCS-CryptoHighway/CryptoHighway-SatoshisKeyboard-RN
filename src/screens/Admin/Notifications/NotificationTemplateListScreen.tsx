@@ -1,311 +1,343 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
-  View,
-  Text,
   FlatList,
+  ListRenderItemInfo,
+  Pressable,
+  RefreshControl,
   StyleSheet,
-  Alert,
-  TouchableOpacity,
+  Text,
+  View,
 } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { apiClient } from '../../../services/apiClient';
-import BackHeader from '../../../components/BackHeader';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
-import { useNavigation, useIsFocused } from '@react-navigation/native';
+import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../../theme/colors';
 import {
+  getTemplates,
+  getTemplateVariants,
+} from '../../../services/admin/notificationManagement/notificationManagement.service';
+import {
+  AdminNotificationTemplate,
+  AdminTemplateVariant,
+} from '../../../services/admin/notificationManagement/notificationManagement.types';
+import {
+  AdminHeader,
+  HeroCard,
+  MetricChip,
+  StateCard,
+  formatAdminDateTime,
+  resolveErrorMessage,
+} from '../Caravan/CaravanAdminShared';
+import {
+  horizontalScale,
   moderateScale,
   verticalScale,
-  horizontalScale,
 } from '../../../utils/metrics';
 
 const NotificationTemplateListScreen = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<any>();
-  const isFocused = useIsFocused();
-  const [templates, setTemplates] = useState<any[]>([]);
+  const [templates, setTemplates] = useState<AdminNotificationTemplate[]>([]);
   const [loading, setLoading] = useState(false);
-  const [expandedTemplates, setExpandedTemplates] = useState<Set<string>>(
-    new Set(),
-  );
-  const [variants, setVariants] = useState<Record<string, any[]>>({});
-  const [loadingVariants, setLoadingVariants] = useState<Set<string>>(
-    new Set(),
-  );
+  const [refreshing, setRefreshing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [variants, setVariants] = useState<Record<string, AdminTemplateVariant[]>>({});
 
-  const fetchTemplates = async () => {
+  const loadTemplates = async (mode: 'initial' | 'refresh') => {
     try {
-      setLoading(true);
-      const { data, error } = await apiClient.get('/notifications/templates', {
-        params: { limit: 100 },
-      });
-      if (error) {
-        console.error(error);
-        Alert.alert('Error', 'Failed to fetch templates');
-        return;
-      }
-      // Templates API returns { data, cursor, limit } structure
-      const templatesData = (data as any)?.data || data || [];
-      setTemplates(Array.isArray(templatesData) ? templatesData : []);
+      if (mode === 'initial') setLoading(true);
+      if (mode === 'refresh') setRefreshing(true);
+      const response = await getTemplates();
+      setTemplates(response);
+      setErrorMessage(null);
     } catch (error) {
-      console.error(error);
-      Alert.alert('Error', 'Failed to fetch templates');
+      setTemplates([]);
+      setErrorMessage(resolveErrorMessage(error, 'Templates could not be loaded.'));
     } finally {
-      setLoading(false);
+      if (mode === 'initial') setLoading(false);
+      if (mode === 'refresh') setRefreshing(false);
     }
   };
 
-  useEffect(() => {
-    if (isFocused) {
-      fetchTemplates();
-    }
-  }, [isFocused]);
+  useFocusEffect(
+    useCallback(() => {
+      loadTemplates('initial');
+    }, []),
+  );
 
-  const fetchVariants = async (templateId: string) => {
-    if (variants[templateId] || loadingVariants.has(templateId)) {
+  const handleToggle = async (templateId: string) => {
+    if (expandedId === templateId) {
+      setExpandedId(null);
       return;
     }
 
-    try {
-      setLoadingVariants(prev => new Set(prev).add(templateId));
-      const { data, error } = await apiClient.get(
-        `/notifications/templates/${templateId}/variants`,
-        {
-          params: { limit: 100 },
-        },
-      );
-      if (error) {
-        console.error(error);
-        return;
+    setExpandedId(templateId);
+
+    if (!variants[templateId]) {
+      try {
+        const data = await getTemplateVariants(templateId);
+        setVariants(prev => ({ ...prev, [templateId]: data }));
+      } catch {
+        // silently fail - variants section will show empty
       }
-      const variantsData = (data as any)?.data || data || [];
-      setVariants(prev => ({
-        ...prev,
-        [templateId]: Array.isArray(variantsData) ? variantsData : [],
-      }));
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoadingVariants(prev => {
-        const next = new Set(prev);
-        next.delete(templateId);
-        return next;
-      });
     }
   };
 
-  const toggleTemplate = (templateId: string) => {
-    const isExpanded = expandedTemplates.has(templateId);
-    if (isExpanded) {
-      setExpandedTemplates(prev => {
-        const next = new Set(prev);
-        next.delete(templateId);
-        return next;
-      });
-    } else {
-      setExpandedTemplates(prev => new Set(prev).add(templateId));
-      fetchVariants(templateId);
-    }
-  };
-
-  const renderItem = ({ item }: { item: any }) => {
-    const isExpanded = expandedTemplates.has(item.id);
-    const templateVariants = variants[item.id] || [];
-    const isLoadingVariants = loadingVariants.has(item.id);
+  const renderItem = ({ item }: ListRenderItemInfo<AdminNotificationTemplate>) => {
+    const isExpanded = expandedId === item.id;
+    const templateVariants = variants[item.id] ?? [];
 
     return (
-      <View
-        style={[
-          styles.card,
-          {
-            backgroundColor: theme.colors.surface,
-            borderColor: theme.colors.text.muted,
-          },
-        ]}
-      >
-        <TouchableOpacity
-          onPress={() => toggleTemplate(item.id)}
-          style={{ flex: 1 }}
-        >
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <View style={{ flex: 1 }}>
-              <Text
-                style={[styles.cardTitle, { color: theme.colors.onBackground }]}
-              >
-                {item.key}
-              </Text>
-              <Text
-                style={[
-                  styles.cardSubtitle,
-                  { color: theme.colors.text.muted },
-                ]}
-              >
-                {item.category} - {item.target}
-              </Text>
-              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-                Active: {item.isActive ? 'Yes' : 'No'}
-              </Text>
-            </View>
-            <Text style={{ color: theme.colors.primary, fontSize: 20 }}>
-              {isExpanded ? '▼' : '▶'}
+      <View style={styles.card}>
+        <Pressable onPress={() => handleToggle(item.id)} style={styles.cardHeader}>
+          <View style={styles.cardCopy}>
+            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+              {item.key}
+            </Text>
+            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+              {item.title}
             </Text>
           </View>
-        </TouchableOpacity>
+          <Text style={[styles.expandIcon, { color: theme.colors.primary }]}>
+            {isExpanded ? '▼' : '▶'}
+          </Text>
+        </Pressable>
 
-        {isExpanded && (
-          <View
-            style={{
-              marginTop: 10,
-              paddingTop: 10,
-              borderTopWidth: 1,
-              borderTopColor: theme.colors.text.muted,
-            }}
-          >
-            {isLoadingVariants ? (
-              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-                Loading variants...
-              </Text>
-            ) : templateVariants.length > 0 ? (
-              <>
-                <Text
-                  style={[
-                    styles.variantTitle,
-                    { color: theme.colors.onBackground },
-                  ]}
+        <View style={styles.metricsRow}>
+          <MetricChip
+            label="Updated"
+            value={formatAdminDateTime(item.updatedAt)}
+            theme={theme}
+          />
+          {item.deepLink ? (
+            <MetricChip label="Deep Link" value="Yes" theme={theme} />
+          ) : null}
+        </View>
+
+        {isExpanded ? (
+          <View style={styles.variantsSection}>
+            <Text style={[styles.variantsTitle, { color: theme.colors.onBackground }]}>
+              Variants ({templateVariants.length})
+            </Text>
+            {templateVariants.length > 0 ? (
+              templateVariants.map(v => (
+                <View
+                  key={v.id}
+                  style={[styles.variantCard, { backgroundColor: theme.colors.background }]}
                 >
-                  Variants ({templateVariants.length}):
-                </Text>
-                {templateVariants.map((variant: any, idx: number) => (
-                  <View
-                    key={variant.id || idx}
-                    style={[
-                      styles.variantCard,
-                      { backgroundColor: theme.colors.background },
-                    ]}
-                  >
-                    <Text
-                      style={{ color: theme.colors.text.muted, fontSize: 12 }}
-                    >
-                      Locale: {variant.locale}
-                    </Text>
-                    <Text
-                      style={{
-                        color: theme.colors.onBackground,
-                        fontSize: 12,
-                        marginTop: 4,
-                      }}
-                    >
-                      {variant.title}
-                    </Text>
-                    <Text
-                      style={{
-                        color: theme.colors.text.muted,
-                        fontSize: 11,
-                        marginTop: 2,
-                      }}
-                    >
-                      {variant.body}
+                  <View style={styles.variantHeader}>
+                    <Text style={[styles.variantLocale, { color: theme.colors.primary }]}>
+                      {v.locale.toUpperCase()}
                     </Text>
                   </View>
-                ))}
-              </>
+                  <Text style={[styles.variantTitle, { color: theme.colors.onBackground }]}>
+                    {v.title}
+                  </Text>
+                  <Text style={[styles.variantBody, { color: theme.colors.text.muted }]}>
+                    {v.body}
+                  </Text>
+                </View>
+              ))
             ) : (
-              <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
-                No variants found
+              <Text style={[styles.noVariants, { color: theme.colors.text.muted }]}>
+                No variants. Base template content is used for all locales.
               </Text>
             )}
+
+            <Pressable
+              onPress={() =>
+                navigation.navigate('TemplateVariantForm', { templateId: item.id })
+              }
+              style={[styles.addVariantButton, { borderColor: theme.colors.primary }]}
+            >
+              <Text style={[styles.addVariantText, { color: theme.colors.primary }]}>
+                + Add Variant
+              </Text>
+            </Pressable>
           </View>
-        )}
+        ) : null}
       </View>
     );
   };
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Notification Templates
-        </Text>
-      </View>
+    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <AdminHeader
+        title="Templates"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'Templates', body: 'Reusable notification content templates referenced by campaigns and system events.' },
+          { title: 'Template Key', body: 'A unique string identifier used to reference this template programmatically.' },
+          { title: 'Variants', body: 'Locale-specific overrides. Expand a template to see its variants and add new ones.' },
+          { title: 'Usage', body: 'Templates can be attached to campaigns. The system automatically selects the correct variant based on user locale.' },
+        ]}
+      />
 
-      <View style={styles.content}>
-        <Button
-          label="Add New Template"
-          onPress={() => navigation.navigate('NotificationTemplateForm')}
-          style={[{ marginBottom: 15 }]}
-        />
-
-        <FlatList
-          data={templates}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          refreshing={loading}
-          onRefresh={fetchTemplates}
-          ListEmptyComponent={
-            <Text
-              style={{ color: theme.colors.text.muted, textAlign: 'center' }}
+      <FlatList
+        data={templates}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        refreshControl={
+          <RefreshControl
+            tintColor={theme.colors.primary}
+            refreshing={refreshing}
+            onRefresh={() => loadTemplates('refresh')}
+          />
+        }
+        ListHeaderComponent={
+          <View style={styles.content}>
+            <HeroCard
+              title="Notification templates"
+              description="Manage reusable notification content with multi-language support."
+              theme={theme}
             >
-              No templates found
-            </Text>
-          }
-        />
-      </View>
+              <View style={styles.heroMetrics}>
+                <MetricChip label="Total" value={String(templates.length)} theme={theme} />
+              </View>
+            </HeroCard>
+
+            <Button
+              label="Create Template"
+              onPress={() => navigation.navigate('TemplateForm')}
+              style={[styles.primaryButton]}
+            />
+
+            {loading ? (
+              <StateCard
+                theme={theme}
+                title="Loading templates"
+                description="Templates are being fetched."
+                loading
+              />
+            ) : null}
+
+            {!loading && errorMessage ? (
+              <StateCard
+                theme={theme}
+                title="Templates unavailable"
+                description={errorMessage}
+              />
+            ) : null}
+
+            {!loading && !errorMessage && templates.length === 0 ? (
+              <StateCard
+                theme={theme}
+                title="No templates yet"
+                description="Create your first notification template."
+              />
+            ) : null}
+          </View>
+        }
+        ListFooterComponent={<View style={styles.footerSpacing} />}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingTop: verticalScale(60),
-    paddingBottom: verticalScale(10),
-    paddingHorizontal: horizontalScale(10),
-  },
-  title: {
-    fontSize: moderateScale(20),
-    fontFamily: 'Inter-Bold',
-    marginLeft: horizontalScale(10),
-  },
+  listContent: { paddingBottom: verticalScale(32) },
   content: {
-    flex: 1,
-    padding: horizontalScale(20),
+    paddingHorizontal: horizontalScale(20),
+    gap: verticalScale(16),
+  },
+  heroMetrics: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+    marginTop: verticalScale(16),
+  },
+  primaryButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: moderateScale(18),
   },
   card: {
-    flexDirection: 'row',
-    padding: 15,
-    borderRadius: 12,
+    marginHorizontal: horizontalScale(20),
+    marginTop: verticalScale(14),
+    padding: horizontalScale(18),
+    borderRadius: moderateScale(22),
+    backgroundColor: COLORS.cardBg,
     borderWidth: 1,
-    marginBottom: 10,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    borderColor: COLORS.white10,
+    gap: verticalScale(12),
   },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: horizontalScale(12),
+  },
+  cardCopy: { flex: 1 },
   cardTitle: {
-    fontSize: 16,
+    fontSize: moderateScale(18),
     fontFamily: 'Inter-Bold',
   },
   cardSubtitle: {
-    fontSize: 14,
-    fontFamily: 'Inter-Regular',
+    marginTop: verticalScale(4),
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
   },
-  variantTitle: {
-    fontSize: 14,
+  expandIcon: {
+    fontSize: moderateScale(16),
+    marginTop: verticalScale(4),
+  },
+  metricsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(10),
+  },
+  variantsSection: {
+    gap: verticalScale(8),
+    borderTopWidth: 1,
+    borderTopColor: COLORS.white10,
+    paddingTop: verticalScale(12),
+  },
+  variantsTitle: {
+    fontSize: moderateScale(14),
     fontFamily: 'Inter-Bold',
-    marginBottom: 8,
   },
   variantCard: {
-    padding: 10,
-    borderRadius: 8,
-    marginBottom: 8,
+    padding: horizontalScale(12),
+    borderRadius: moderateScale(12),
+    gap: verticalScale(4),
+  },
+  variantHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(8),
+  },
+  variantLocale: {
+    fontSize: moderateScale(11),
+    fontFamily: 'Inter-Bold',
+    letterSpacing: 0.3,
+  },
+  variantTitle: {
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Medium',
+  },
+  variantBody: {
+    fontSize: moderateScale(12),
+    fontFamily: 'Inter-Regular',
+  },
+  noVariants: {
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Regular',
+  },
+  addVariantButton: {
+    borderWidth: 1,
+    borderRadius: moderateScale(12),
+    paddingVertical: verticalScale(10),
+    alignItems: 'center',
+  },
+  addVariantText: {
+    fontSize: moderateScale(13),
+    fontFamily: 'Inter-Bold',
+  },
+  footerSpacing: {
+    height: verticalScale(24),
   },
 });
 

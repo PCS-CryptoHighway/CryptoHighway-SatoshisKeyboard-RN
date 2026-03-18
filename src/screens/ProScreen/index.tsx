@@ -25,7 +25,7 @@ const ProScreen = () => {
         return <CryptoProContent />;
       case 'caravan':
         return <CaravanProContent />;
-      case 'merchant':
+      case 'item':
       default:
         return <MerchantProContent />;
     }

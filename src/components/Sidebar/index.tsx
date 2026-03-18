@@ -122,16 +122,6 @@ const Sidebar = () => {
     navigation.navigate('Activity');
   }, [close, navigation]);
 
-  const handleNavigateToMergeFall = useCallback(() => {
-    close();
-    navigation.navigate('MergeFall');
-  }, [close, navigation]);
-
-  const handleNavigateToMineRift = useCallback(() => {
-    close();
-    navigation.navigate('MineRift');
-  }, [close, navigation]);
-
   const handleSelectModule = useCallback(
     (moduleId: ModuleId) => {
       const config = MODULE_REGISTRY[moduleId];
@@ -148,7 +138,7 @@ const Sidebar = () => {
         } else if (moduleId === 'Market') {
           setActiveModule('crypto');
         } else {
-          setActiveModule('merchant');
+          setActiveModule('item');
         }
         navigation.navigate('ModuleMain');
       }

@@ -111,9 +111,9 @@ export const useBinanceChart = ({
         if (gen !== generationRef.current) return;
 
         if (retryCount < MAX_RETRIES) {
-          await new Promise(resolve =>
-            setTimeout(resolve, RETRY_DELAY_MS * (retryCount + 1)),
-          );
+          await new Promise<void>(resolve => {
+            setTimeout(() => resolve(), RETRY_DELAY_MS * (retryCount + 1));
+          });
           return fetchWithRetry(retryCount + 1);
         }
 
@@ -189,9 +189,9 @@ export const useBinanceChart = ({
         if (gen !== generationRef.current) return;
 
         if (retryCount < MAX_RETRIES) {
-          await new Promise(resolve =>
-            setTimeout(resolve, RETRY_DELAY_MS * (retryCount + 1)),
-          );
+          await new Promise<void>(resolve => {
+            setTimeout(() => resolve(), RETRY_DELAY_MS * (retryCount + 1));
+          });
           return attempt(retryCount + 1);
         }
 

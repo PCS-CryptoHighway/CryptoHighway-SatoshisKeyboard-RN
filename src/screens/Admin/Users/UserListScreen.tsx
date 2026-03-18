@@ -11,6 +11,7 @@ import {
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { apiClient } from '../../../services/apiClient';
 import BackHeader from '../../../components/BackHeader';
+import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import {
   moderateScale,
@@ -142,12 +143,14 @@ const UserListScreen = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <View style={styles.header}>
-        <BackHeader onPress={() => navigation.goBack()} style={{ width: 50 }} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          Users
-        </Text>
-      </View>
+      <AdminHeader
+        title="Users"
+        onBack={() => navigation.goBack()}
+        guide={[
+          { title: 'User Management', body: 'Browse and search platform users. Use the search bar to find users by name or email.' },
+          { title: 'User Details', body: 'Tap a user to view their full profile, wallet balance, subscription status, and activity.' },
+        ]}
+      />
 
       <View style={styles.content}>
         <View style={styles.searchContainer}>
