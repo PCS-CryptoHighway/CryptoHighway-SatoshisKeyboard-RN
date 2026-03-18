@@ -52,7 +52,7 @@ const TopUpCard = ({
       : null;
   // IAP store price → backend non-zero price → null
   // Spinner shown only while IAP is still initializing; "—" shown when ready but no price found
-  const price = storeProduct?.localizedPrice ?? (isIAPReady ? backendPrice : null);
+  const price = storeProduct?.displayPrice ?? (isIAPReady ? backendPrice : null);
 
   const amountNum = parseFloat(topUp.amount);
   const formattedAmount =

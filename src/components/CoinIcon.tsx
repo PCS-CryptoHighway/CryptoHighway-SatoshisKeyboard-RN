@@ -26,7 +26,14 @@ const CoinIcon = ({ symbol, size = 20 }: CoinIconProps) => {
   const scaled = moderateScale(size);
 
   if (hasError) {
-    return <View style={[styles.fallback, { width: scaled, height: scaled, borderRadius: scaled / 2 }]} />;
+    return (
+      <View
+        style={[
+          styles.fallback,
+          { width: scaled, height: scaled, borderRadius: scaled / 2 },
+        ]}
+      />
+    );
   }
 
   return (

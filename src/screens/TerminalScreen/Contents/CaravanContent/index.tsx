@@ -8,7 +8,6 @@ import {
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { IAPProvider } from '../../../../providers/IAPProvider';
 import { useCaravanController } from './hooks/useCaravanController';
 import CaravanHeader from './components/CaravanHeader';
 import CaravanTabBar from './components/CaravanTabBar';
@@ -145,10 +144,4 @@ const CaravanContentInner = () => {
   );
 };
 
-const CaravanContent = () => (
-  <IAPProvider>
-    <CaravanContentInner />
-  </IAPProvider>
-);
-
-export default React.memo(CaravanContent);
+export default React.memo(CaravanContentInner);

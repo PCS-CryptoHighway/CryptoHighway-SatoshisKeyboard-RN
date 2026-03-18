@@ -51,7 +51,7 @@ const CaravanItemCard = ({
     item.defaultPrice && parseFloat(item.defaultPrice) > 0
       ? `${item.defaultPrice} ${item.defaultPriceCurrency}`
       : null;
-  const price = storeProduct?.localizedPrice ?? (isIAPReady ? backendPrice : null);
+  const price = storeProduct?.displayPrice ?? (isIAPReady ? backendPrice : null);
 
   const timeLeft = useMemo(() => formatTimeLeft(item.endsAt), [item.endsAt]);
   const isExpired = new Date(item.endsAt).getTime() < Date.now();

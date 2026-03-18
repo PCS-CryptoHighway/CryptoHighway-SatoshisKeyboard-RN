@@ -39,6 +39,13 @@ export const useRewardedAd = ({
   const rewardedRef = useRef(false);
 
   const createAd = useCallback(() => {
+    // Production'da customData (userId) olmadan reklam oluşturma — SSV callback çalışmaz
+    if (!__DEV__ && !customData) {
+      logger.info('Waiting for customData (userId) before creating ad');
+      setStatus('idle');
+      return () => {};
+    }
+
     const ad = RewardedAd.createForAdRequest(adUnitId, {
       requestNonPersonalizedAdsOnly: false,
       // SSV seçenekleri: customData → backend'e gelen callback'te custom_data parametresi olarak gelir.
@@ -90,13 +97,12 @@ export const useRewardedAd = ({
       unsubscribeClosed();
       unsubscribeError();
     };
-  }, [onRewarded]);
+  }, [onRewarded, customData]);
 
   useEffect(() => {
     const cleanup = createAd();
     return cleanup;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [createAd]);
 
   const showAd = useCallback(() => {
     if (status !== 'ready' || !adRef.current) {
