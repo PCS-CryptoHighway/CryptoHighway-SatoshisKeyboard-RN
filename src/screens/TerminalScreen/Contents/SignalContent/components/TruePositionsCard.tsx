@@ -8,12 +8,12 @@ import {
 } from '../../../../../utils/metrics';
 import Check from '../../../../../assets/icons/Check.svg';
 import Play from '../../../../../assets/icons/play.svg';
+import Info from '../../../../../assets/icons/info.svg';
 import { SheetAPI } from '../../../../../store/sheetStore';
-import { useApplySignal } from '../../../../../hook/signal.hook';
-import {
-  ICurrentSignal,
-  ISignalAsset,
-} from '../../../../../services/signal/signal.types';
+import { useApplySignal } from '../hooks/signal.hook';
+import { ICurrentSignal, ISignalAsset } from '../services/signal.types';
+import { COLORS } from '../../../../../theme/colors';
+import { useTranslation } from 'react-i18next';
 
 type TruePositionsCardProps = {
   signal: ICurrentSignal;
@@ -21,11 +21,12 @@ type TruePositionsCardProps = {
 
 const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const { mutate: applySignal } = useApplySignal();
 
-  const { variableAssets, usdtAsset } = useMemo(() => {
+  const { variableAssets, cashPercentage } = useMemo(() => {
     if (!signal?.assets?.length) {
-      return { variableAssets: [], usdtAsset: undefined };
+      return { variableAssets: [], cashPercentage: 100 };
     }
 
     const usdt = signal.assets.find(
@@ -36,7 +37,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
       .filter((a: ISignalAsset) => a.symbol.toUpperCase() !== 'USDT')
       .sort((a: ISignalAsset, b: ISignalAsset) => b.percentage - a.percentage);
 
-    return { variableAssets: others, usdtAsset: usdt };
+    return { variableAssets: others, cashPercentage: usdt?.percentage ?? 0 };
   }, [signal]);
 
   const handleApplySignal = useCallback(() => {
@@ -66,115 +67,101 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   }, [applySignal]);
 
   return (
-    <View style={styles.wrapper}>
-      <View
-        style={[styles.container, { backgroundColor: theme.colors.surface }]}
-      >
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-          True Position
-        </Text>
-        <View style={styles.descriptionContainer}>
-          <Text style={[styles.description, { color: theme.colors.primary }]}>
-            {signal.truePositionLabel}
+    <View style={[styles.card, { backgroundColor: COLORS.cardBg }]}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.titleBlock}>
+          <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+            True Position
           </Text>
-          <Check
-            color={theme.colors.primary}
-            width={horizontalScale(16)}
-            height={verticalScale(16)}
-          />
+          {signal.truePositionLabel ? (
+            <View
+              style={[
+                styles.labelBadge,
+                { backgroundColor: theme.colors.primary + '12' },
+              ]}
+            >
+              <View
+                style={[
+                  styles.labelIconWrap,
+                  { backgroundColor: theme.colors.primary + '20' },
+                ]}
+              >
+                <Check
+                  color={theme.colors.primary}
+                  width={horizontalScale(14)}
+                  height={verticalScale(14)}
+                />
+              </View>
+              <Text style={[styles.labelText, { color: theme.colors.primary }]}>
+                {signal.truePositionLabel}
+              </Text>
+            </View>
+          ) : null}
+          {signal.description ? (
+            <View
+              style={[
+                styles.descriptionCard,
+                { backgroundColor: theme.colors.primary + '12' },
+              ]}
+            >
+              <View
+                style={[
+                  styles.descriptionIconWrap,
+                  { backgroundColor: theme.colors.primary + '20' },
+                ]}
+              >
+                <Info
+                  width={moderateScale(12)}
+                  height={moderateScale(12)}
+                  color={theme.colors.primary}
+                />
+              </View>
+              <Text
+                style={[styles.description, { color: theme.colors.text.muted }]}
+              >
+                {signal.description}
+              </Text>
+            </View>
+          ) : null}
         </View>
       </View>
 
-      <View
-        style={[
-          styles.detailsContainer,
-          { backgroundColor: theme.colors.surface + 'a6' },
-        ]}
-      >
-        {variableAssets.length === 0 ? (
+      {/* Asset allocation pills */}
+      <View style={styles.assetsContainer}>
+        {variableAssets.map((asset: ISignalAsset) => (
           <View
-            style={[
-              styles.detailsTextContainer,
-              { marginTop: verticalScale(12) },
-            ]}
+            key={asset.id}
+            style={[styles.assetPill, { backgroundColor: COLORS.white5 }]}
           >
-            <Text
-              style={[styles.detailsText, { color: theme.colors.onBackground }]}
-            >
-              %{usdtAsset?.percentage ?? 100}
-            </Text>
-            <Text
-              style={[styles.detailsText, { color: theme.colors.onBackground }]}
-            >
-              Cash $
+            <Text style={styles.assetPercentage}>%{asset.percentage}</Text>
+            <Text style={styles.assetSymbol}>
+              {asset.symbol.toUpperCase()}
             </Text>
           </View>
-        ) : (
-          <>
-            {variableAssets.map((asset: ISignalAsset, index: number) => (
-              <View
-                key={`${asset.symbol}-${index}`}
-                style={[
-                  styles.detailsTextContainer,
-                  index === 0 && { marginTop: verticalScale(12) },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.detailsText,
-                    { color: theme.colors.onBackground },
-                  ]}
-                >
-                  %{asset.percentage}
-                </Text>
-                <Text
-                  style={[
-                    styles.detailsText,
-                    { color: theme.colors.onBackground },
-                  ]}
-                >
-                  Spot ${asset.symbol.toUpperCase()}
-                </Text>
-              </View>
-            ))}
-
-            <View style={styles.detailsTextContainer}>
-              <Text
-                style={[
-                  styles.detailsText,
-                  { color: theme.colors.onBackground },
-                ]}
-              >
-                %{usdtAsset?.percentage ?? 0}
-              </Text>
-              <Text
-                style={[
-                  styles.detailsText,
-                  { color: theme.colors.onBackground },
-                ]}
-              >
-                Cash $
-              </Text>
-            </View>
-          </>
+        ))}
+        {cashPercentage > 0 && (
+          <View style={[styles.assetPill, { backgroundColor: COLORS.white5 }]}>
+            <Text style={styles.assetPercentage}>%{cashPercentage}</Text>
+            <Text style={styles.assetSymbol}>CASH</Text>
+          </View>
         )}
       </View>
 
+      {/* Apply button */}
       <TouchableOpacity
-        style={[
-          styles.floatingButton,
-          { backgroundColor: theme.colors.primary },
-        ]}
+        style={[styles.applyButton, { backgroundColor: theme.colors.primary }]}
         onPress={handleApplySignal}
         activeOpacity={0.8}
       >
-        <View style={styles.iconContainer}>
-          <Play
-            width={moderateScale(16)}
-            height={moderateScale(16)}
-            fill={theme.colors.background}
-          />
-        </View>
+        <Play
+          width={moderateScale(14)}
+          height={moderateScale(14)}
+          fill={theme.colors.background}
+        />
+        <Text style={[styles.applyText, { color: theme.colors.background }]}>
+          {t('signal.applySignal', 'Apply Signal')}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -183,68 +170,102 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
 export default memo(TruePositionsCard);
 
 const styles = StyleSheet.create({
-  wrapper: {
-    alignSelf: 'center',
-    borderRadius: moderateScale(2),
+  card: {
+    borderRadius: moderateScale(16),
+    padding: moderateScale(14),
   },
-  container: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    columnGap: horizontalScale(16),
-    width: moderateScale(280),
-    minHeight: verticalScale(33),
-    paddingVertical: verticalScale(6),
-    paddingHorizontal: horizontalScale(8),
+  header: {
+    gap: verticalScale(10),
+    marginBottom: verticalScale(14),
+  },
+  titleBlock: {
+    gap: verticalScale(8),
   },
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
-  description: {
-    fontFamily: 'Inter-Regular',
-    fontSize: moderateScale(14),
-    flexShrink: 1,
+  labelBadge: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: horizontalScale(8),
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(10),
+    borderRadius: moderateScale(8),
   },
-  descriptionContainer: {
+  labelIconWrap: {
+    width: moderateScale(20),
+    height: moderateScale(20),
+    borderRadius: moderateScale(6),
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: verticalScale(1),
+  },
+  labelText: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(12),
+    flexShrink: 1,
+    lineHeight: moderateScale(18),
+  },
+  descriptionCard: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: horizontalScale(8),
+    marginRight: horizontalScale(20),
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(9),
+    borderRadius: moderateScale(8),
+  },
+  descriptionIconWrap: {
+    width: moderateScale(20),
+    height: moderateScale(20),
+    borderRadius: moderateScale(6),
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: verticalScale(1),
+  },
+  assetsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(6),
+    marginBottom: verticalScale(14),
+  },
+  assetPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(4),
-    flex: 1,
-    flexShrink: 1,
-    flexWrap: 'wrap',
+    paddingHorizontal: horizontalScale(10),
+    paddingVertical: verticalScale(5),
+    borderRadius: moderateScale(8),
   },
-  detailsContainer: {
-    width: moderateScale(280),
-    height: verticalScale(93),
-  },
-  detailsTextContainer: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-    columnGap: horizontalScale(8),
-    paddingHorizontal: horizontalScale(16),
-    paddingVertical: verticalScale(2),
-  },
-  detailsText: {
-    fontFamily: 'Inter-Medium',
+  assetPercentage: {
+    fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
+    color: COLORS.white,
   },
-  iconContainer: {
-    marginLeft: horizontalScale(2),
+  assetSymbol: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+    color: COLORS.white60,
   },
-  floatingButton: {
-    position: 'absolute',
-    bottom: verticalScale(8),
-    right: horizontalScale(8),
-    width: moderateScale(32),
-    height: moderateScale(32),
-    borderRadius: moderateScale(16),
-    justifyContent: 'center',
+  description: {
+    flexShrink: 1,
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+    lineHeight: moderateScale(16),
+  },
+  applyButton: {
+    flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    justifyContent: 'center',
+    gap: horizontalScale(6),
+    paddingVertical: verticalScale(10),
+    borderRadius: moderateScale(10),
+  },
+  applyText: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(13),
   },
 });

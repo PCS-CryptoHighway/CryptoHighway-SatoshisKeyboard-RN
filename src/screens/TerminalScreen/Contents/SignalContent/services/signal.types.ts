@@ -1,0 +1,46 @@
+export interface ISignalAsset {
+  id: string;
+  symbol: string; // e.g. 'BTC', 'ETH', 'USDT'
+  percentage: number;
+  signalId: string;
+}
+
+export interface ICurrentSignal {
+  id: string;
+  truePositionLabel: string; // e.g. 'Bull'
+  currentMarket: string; // e.g. 'Mean Reverting'
+  marketTrend: string; // e.g. 'NO TREND'
+  trendValue: number;
+  mediumTermProbability: string; // e.g. 'Positive & +ROC'
+  mtpiValue: number;
+  longTermProbability: string; // e.g. 'Positive & Normal'
+  ltpiValue: number;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+  assets: ISignalAsset[];
+}
+
+export interface ISignalCardAsset {
+  symbol: string;
+  percentage: number;
+}
+
+export interface ISignalCard {
+  id: string;
+  status: 'OPEN' | 'CLOSED';
+  entryAt: string;
+  exitAt: string | null;
+  officialEntryAt: string;
+  officialExitAt: string | null;
+  officialPnlPercent: number | null;
+  playerPnlPercent: number | null;
+  cycleId: string;
+  assets: ISignalCardAsset[];
+}
+
+export interface IPaginatedResponse<T> {
+  data: T[];
+  cursor?: string;
+  limit: number;
+}

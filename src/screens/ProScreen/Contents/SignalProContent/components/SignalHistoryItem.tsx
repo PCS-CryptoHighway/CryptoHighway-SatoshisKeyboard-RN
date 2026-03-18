@@ -1,0 +1,234 @@
+import React, { memo, useCallback, useMemo, useState } from 'react';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { ICurrentSignal, ISignalAsset } from '../../../../TerminalScreen/Contents/SignalContent/services/signal.types';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../../utils/metrics';
+import { COLORS } from '../../../../../theme/colors';
+import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+
+type SignalHistoryItemProps = {
+  signal: ICurrentSignal;
+};
+
+const SignalHistoryItem = ({ signal }: SignalHistoryItemProps) => {
+  const { theme } = useTheme();
+  const { i18n, t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+
+  const toggleExpand = useCallback(() => {
+    setExpanded(prev => !prev);
+  }, []);
+
+  const formattedDate = useMemo(() => {
+    return new Date(signal.createdAt).toLocaleDateString(i18n.language, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  }, [signal.createdAt, i18n.language]);
+
+  const variableAssets = useMemo(() => {
+    return signal.assets
+      .filter((a: ISignalAsset) => a.symbol.toUpperCase() !== 'USDT')
+      .sort((a: ISignalAsset, b: ISignalAsset) => b.percentage - a.percentage);
+  }, [signal.assets]);
+
+  return (
+    <Pressable
+      onPress={toggleExpand}
+      style={[styles.card, { backgroundColor: COLORS.cardBg }]}
+    >
+      {/* Summary */}
+      <View style={styles.summaryRow}>
+        <View style={styles.summaryLeft}>
+          <Text style={[styles.date, { color: COLORS.white40 }]}>
+            {formattedDate}
+          </Text>
+          <View style={styles.labelRow}>
+            <Text style={[styles.label, { color: theme.colors.primary }]}>
+              {signal.truePositionLabel}
+            </Text>
+            <Text style={[styles.trend, { color: COLORS.white60 }]}>
+              {signal.marketTrend}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.pillsRow}>
+          {variableAssets.slice(0, 3).map((asset: ISignalAsset) => (
+            <View
+              key={asset.id}
+              style={[styles.pill, { backgroundColor: COLORS.white5 }]}
+            >
+              <Text style={styles.pillText}>
+                {asset.symbol.toUpperCase()} {asset.percentage}%
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* Expanded detail */}
+      {expanded && (
+        <View style={styles.detail}>
+          <View style={styles.divider} />
+
+          <View style={styles.detailSection}>
+            <Text style={[styles.detailLabel, { color: COLORS.white40 }]}>
+              {t('signal.currentMarket')}
+            </Text>
+            <Text style={[styles.detailValue, { color: theme.colors.onBackground }]}>
+              {signal.currentMarket}
+            </Text>
+          </View>
+
+          <View style={styles.detailSection}>
+            <Text style={[styles.detailLabel, { color: COLORS.white40 }]}>
+              {t('signal.mediumTermProbability')}
+            </Text>
+            <Text style={[styles.detailValue, { color: theme.colors.onBackground }]}>
+              {signal.mediumTermProbability} ({signal.mtpiValue})
+            </Text>
+          </View>
+
+          <View style={styles.detailSection}>
+            <Text style={[styles.detailLabel, { color: COLORS.white40 }]}>
+              {t('signal.longTermProbability')}
+            </Text>
+            <Text style={[styles.detailValue, { color: theme.colors.onBackground }]}>
+              {signal.longTermProbability} ({signal.ltpiValue})
+            </Text>
+          </View>
+
+          <View style={styles.allAssetsRow}>
+            {signal.assets.map((asset: ISignalAsset) => (
+              <View
+                key={asset.id}
+                style={[styles.assetPill, { backgroundColor: COLORS.white5 }]}
+              >
+                <Text style={styles.assetPercent}>%{asset.percentage}</Text>
+                <Text style={styles.assetSymbol}>
+                  {asset.symbol.toUpperCase() === 'USDT'
+                    ? 'CASH'
+                    : asset.symbol.toUpperCase()}
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          {signal.description ? (
+            <Text style={[styles.description, { color: COLORS.white60 }]}>
+              {signal.description}
+            </Text>
+          ) : null}
+        </View>
+      )}
+    </Pressable>
+  );
+};
+
+export default memo(SignalHistoryItem);
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: moderateScale(16),
+    padding: moderateScale(12),
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  summaryLeft: {
+    flex: 1,
+    gap: verticalScale(4),
+  },
+  date: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+  },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(8),
+  },
+  label: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(13),
+  },
+  trend: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+  },
+  pillsRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(4),
+  },
+  pill: {
+    paddingHorizontal: horizontalScale(6),
+    paddingVertical: verticalScale(2),
+    borderRadius: moderateScale(4),
+  },
+  pillText: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(10),
+    color: COLORS.white60,
+  },
+  detail: {
+    marginTop: verticalScale(8),
+  },
+  divider: {
+    height: 1,
+    backgroundColor: COLORS.white5,
+    marginBottom: verticalScale(12),
+  },
+  detailSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(8),
+  },
+  detailLabel: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+  },
+  detailValue: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(12),
+  },
+  allAssetsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: horizontalScale(6),
+    marginTop: verticalScale(8),
+    marginBottom: verticalScale(8),
+  },
+  assetPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(4),
+    paddingHorizontal: horizontalScale(8),
+    paddingVertical: verticalScale(4),
+    borderRadius: moderateScale(6),
+  },
+  assetPercent: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(11),
+    color: COLORS.white,
+  },
+  assetSymbol: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white60,
+  },
+  description: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+    lineHeight: moderateScale(16),
+  },
+});

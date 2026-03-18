@@ -752,6 +752,17 @@
     "empty": {
       "title": "Sinyal Pozisyonu Yok",
       "description": "Henüz herhangi bir sinyal pozisyonunuz yok."
+    },
+    "tabs": {
+      "current": "Güncel",
+      "history": "Geçmiş",
+      "myCards": "Kartlarım"
+    },
+    "cards": {
+      "entry": "Giriş",
+      "exit": "Çıkış",
+      "signalPnl": "Sinyal PnL",
+      "myPnl": "Benim PnL"
     }
   },
   "lfa": {
@@ -1088,6 +1099,7 @@
     "size": "Boyut",
     "limitPrice": "Limit Fiyatı",
     "estLiqPrice": "Tah. Lik. Fiyatı",
+    "currentPrice": "Güncel Fiyat",
     "closePrice": "Kapanış Fiyatı",
     "closeReason": "Kapanış Sebebi",
     "addTpsl": "TP/SL Ekle",

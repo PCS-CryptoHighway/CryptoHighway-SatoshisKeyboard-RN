@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
-import { useCurrentSignal, useSignalPositions } from '../../../../../hook/signal.hook';
+import { useCurrentSignal, useSignalPositions } from './signal.hook';
 import { useScreenRefresh } from '../../../../../store/refreshStore';
 import { IPosition } from '../../../../../services/market/market.types';
 import { normalizeSignalPositions } from '../services/signalContent.service';

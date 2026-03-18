@@ -14,6 +14,7 @@ type CardHeaderProps = {
   symbol: string;
   leverage: number;
   side: 'LONG' | 'SHORT';
+  mode?: 'futures' | 'spot';
   timestamp?: string;
   timestampFormat?: 'time' | 'datetime';
   onShare?: () => void;
@@ -23,14 +24,24 @@ const CardHeader = ({
   symbol,
   leverage,
   side,
+  mode = 'futures',
   timestamp,
   timestampFormat = 'time',
   onShare,
 }: CardHeaderProps) => {
   const { i18n } = useTranslation();
+  const isSpot = mode === 'spot';
   const isLong = side === 'LONG';
-  const sideColor = isLong ? COLORS.pnlGreen : COLORS.tradeSell;
-  const sideBg = isLong ? COLORS.pnlGreenBg : COLORS.error10;
+  const sideColor = isSpot
+    ? COLORS.white40
+    : isLong
+      ? COLORS.pnlGreen
+      : COLORS.tradeSell;
+  const sideBg = isSpot
+    ? COLORS.white5
+    : isLong
+      ? COLORS.pnlGreenBg
+      : COLORS.error10;
 
   const formattedTime = timestamp
     ? timestampFormat === 'datetime'
@@ -56,7 +67,7 @@ const CardHeader = ({
         <Text style={styles.symbol}>{symbol.replace('USDT', '')}</Text>
         <View style={[styles.badge, { backgroundColor: sideBg }]}>
           <Text style={[styles.badgeText, { color: sideColor }]}>
-            {leverage}x {side === 'LONG' ? 'Long' : 'Short'}
+            {isSpot ? 'SPOT Hold' : `${leverage}x ${side === 'LONG' ? 'Long' : 'Short'}`}
           </Text>
         </View>
       </View>

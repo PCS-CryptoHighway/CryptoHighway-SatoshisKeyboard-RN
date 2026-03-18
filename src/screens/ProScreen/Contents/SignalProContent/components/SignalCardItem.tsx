@@ -1,0 +1,205 @@
+import React, { memo, useMemo } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { ISignalCard } from '../../../../TerminalScreen/Contents/SignalContent/services/signal.types';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../../utils/metrics';
+import { COLORS } from '../../../../../theme/colors';
+import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+
+type SignalCardItemProps = {
+  card: ISignalCard;
+};
+
+const SignalCardItem = ({ card }: SignalCardItemProps) => {
+  const { theme } = useTheme();
+  const { i18n, t } = useTranslation();
+
+  const isOpen = card.status === 'OPEN';
+
+  const formatDate = useMemo(() => {
+    const opts: Intl.DateTimeFormatOptions = {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    };
+    return (dateStr: string | null) => {
+      if (!dateStr) return '-';
+      return new Date(dateStr).toLocaleDateString(i18n.language, opts);
+    };
+  }, [i18n.language]);
+
+  const officialPnl = card.officialPnlPercent;
+  const playerPnl = card.playerPnlPercent;
+  const officialIsProfit = officialPnl !== null && officialPnl >= 0;
+  const playerIsProfit = playerPnl !== null && playerPnl >= 0;
+
+  return (
+    <View style={[styles.card, { backgroundColor: COLORS.cardBg }]}>
+      <View style={styles.headerRow}>
+        <View
+          style={[
+            styles.statusBadge,
+            {
+              backgroundColor: isOpen ? COLORS.pnlPositiveBg : COLORS.white5,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.statusText,
+              { color: isOpen ? COLORS.pnlPositive : COLORS.white40 },
+            ]}
+          >
+            {isOpen ? 'OPEN' : 'CLOSED'}
+          </Text>
+        </View>
+        <View style={styles.assetsRow}>
+          {card.assets.map((asset, idx) => (
+            <Text key={idx} style={styles.assetText}>
+              {asset.symbol.toUpperCase()} {asset.percentage}%
+            </Text>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.datesRow}>
+        <View style={styles.dateCol}>
+          <Text style={styles.dateLabel}>{t('signal.cards.entry')}</Text>
+          <Text style={[styles.dateValue, { color: theme.colors.onBackground }]}>
+            {formatDate(card.entryAt)}
+          </Text>
+        </View>
+        <View style={[styles.dateCol, styles.dateColRight]}>
+          <Text style={styles.dateLabel}>{t('signal.cards.exit')}</Text>
+          <Text style={[styles.dateValue, { color: theme.colors.onBackground }]}>
+            {formatDate(card.exitAt)}
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.pnlRow}>
+        <View style={styles.pnlCol}>
+          <Text style={styles.pnlLabel}>{t('signal.cards.signalPnl')}</Text>
+          {officialPnl !== null ? (
+            <Text
+              style={[
+                styles.pnlValue,
+                {
+                  color: officialIsProfit
+                    ? COLORS.pnlPositive
+                    : COLORS.pnlNegative,
+                },
+              ]}
+            >
+              {officialIsProfit ? '+' : ''}
+              {officialPnl.toFixed(2)}%
+            </Text>
+          ) : (
+            <Text style={[styles.pnlValue, { color: COLORS.white40 }]}>-</Text>
+          )}
+        </View>
+        <View style={[styles.pnlCol, styles.pnlColRight]}>
+          <Text style={styles.pnlLabel}>{t('signal.cards.myPnl')}</Text>
+          {playerPnl !== null ? (
+            <Text
+              style={[
+                styles.pnlValue,
+                {
+                  color: playerIsProfit
+                    ? COLORS.pnlPositive
+                    : COLORS.pnlNegative,
+                },
+              ]}
+            >
+              {playerIsProfit ? '+' : ''}
+              {playerPnl.toFixed(2)}%
+            </Text>
+          ) : (
+            <Text style={[styles.pnlValue, { color: COLORS.white40 }]}>-</Text>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default memo(SignalCardItem);
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: moderateScale(16),
+    padding: moderateScale(12),
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(12),
+  },
+  statusBadge: {
+    paddingHorizontal: horizontalScale(8),
+    paddingVertical: verticalScale(3),
+    borderRadius: moderateScale(6),
+  },
+  statusText: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(11),
+  },
+  assetsRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(8),
+  },
+  assetText: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(10),
+    color: COLORS.white60,
+  },
+  datesRow: {
+    flexDirection: 'row',
+    marginBottom: verticalScale(12),
+  },
+  dateCol: {
+    flex: 1,
+  },
+  dateColRight: {
+    alignItems: 'flex-end',
+  },
+  dateLabel: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white40,
+    marginBottom: verticalScale(4),
+  },
+  dateValue: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(12),
+  },
+  pnlRow: {
+    flexDirection: 'row',
+    paddingTop: verticalScale(12),
+    borderTopWidth: 1,
+    borderTopColor: COLORS.white5,
+  },
+  pnlCol: {
+    flex: 1,
+  },
+  pnlColRight: {
+    alignItems: 'flex-end',
+  },
+  pnlLabel: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(10),
+    color: COLORS.white40,
+    marginBottom: verticalScale(4),
+  },
+  pnlValue: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(15),
+  },
+});

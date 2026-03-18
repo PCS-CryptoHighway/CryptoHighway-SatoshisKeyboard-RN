@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Icon, IconName } from '../../../../components/Icon';
 import { verticalScale } from '../../../../utils/metrics';
+import { COLORS } from '../../../../theme/colors';
 
 type HeaderButtonProps = {
   icon: IconName;
@@ -38,7 +39,7 @@ const HeaderButton = ({
         },
       ]}
     >
-      <Icon name={icon} fill="none" height={18} width={18} />
+      <Icon name={icon} fill="none" height={18} width={18} color={COLORS.white} />
       {badge}
     </Pressable>
   );

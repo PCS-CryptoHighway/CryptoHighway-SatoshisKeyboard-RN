@@ -716,6 +716,17 @@
     "empty": {
       "title": "No Signal Positions",
       "description": "You don't have any signal positions yet."
+    },
+    "tabs": {
+      "current": "Current",
+      "history": "History",
+      "myCards": "My Cards"
+    },
+    "cards": {
+      "entry": "Entry",
+      "exit": "Exit",
+      "signalPnl": "Signal PnL",
+      "myPnl": "My PnL"
     }
   },
   "lfa": {
@@ -1088,6 +1099,7 @@
     "size": "Size",
     "limitPrice": "Limit Price",
     "estLiqPrice": "Est. Liq. Price",
+    "currentPrice": "Current Price",
     "closePrice": "Close Price",
     "closeReason": "Close Reason",
     "addTpsl": "Add TP/SL",

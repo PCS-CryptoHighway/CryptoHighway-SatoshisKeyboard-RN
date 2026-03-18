@@ -111,7 +111,7 @@ const PositionCardHeader = React.memo(
     const { theme } = useTheme();
     const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
 
-    const isSpot = leverage === 1 && side === 'LONG';
+    const isSpot = source === 'SIGNAL';
 
     const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
     const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';

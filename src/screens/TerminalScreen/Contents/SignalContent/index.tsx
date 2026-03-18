@@ -4,7 +4,7 @@ import TruePositionsCard from './components/TruePositionsCard';
 import Spacer from '../../../../components/Spacer';
 import CurrentMarket from './components/CurrentMarket';
 import { IPosition } from '../../../../services/market/market.types';
-import { TradeCard } from '../../../../components/TradeCard';
+import { SignalCard } from '../../components/TradeCards';
 import { verticalScale } from '../../../../utils/metrics';
 import SignalEmptyState from './components/SignalEmptyState';
 import { useSignalContentData } from './hooks/useSignalContentData';
@@ -20,21 +20,7 @@ const SignalContent = () => {
   } = useSignalContentData();
 
   const renderItem = useCallback(({ item }: { item: IPosition }) => {
-    return (
-      <TradeCard
-        variant="POSITION"
-        positionId={item.id}
-        liqudationPrice={item.liquidationPrice}
-        pnlSnapshot={item.pnlUsd}
-        size={item.sizeUsd}
-        netValue={item.marginUsd}
-        entryPrice={item.entryPrice}
-        symbol={item.symbol}
-        leverage={item.leverage}
-        side={item.side}
-        source="SIGNAL"
-      />
-    );
+    return <SignalCard position={item} />;
   }, []);
 
   const listHeader = useMemo(

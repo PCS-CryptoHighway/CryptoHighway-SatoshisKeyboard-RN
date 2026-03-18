@@ -1,10 +1,10 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '../../../../components/Icon';
 import { COLORS } from '../../../../theme/colors';
 import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { ProFilterItem } from '../../services/proModule.service';
+import GradientText from '../../../../components/GradientText';
 
 type Props = {
   item: ProFilterItem;
@@ -20,15 +20,17 @@ const FilterItem = ({ item, active, onPress }: Props) => {
       style={[styles.container, active && styles.activeContainer]}
       onPress={onPress}
     >
-      <Icon
-        name={item.icon}
-        size={12}
-        fill="none"
-        color={active ? COLORS.cyan : COLORS.white60}
-      />
-      <Text style={[styles.label, active && styles.activeLabel]}>
-        {t(item.labelKey)}
-      </Text>
+      {active ? (
+        <GradientText
+          color={['#20FFEA', '#B5E3A3']}
+          fontSize={moderateScale(11)}
+          fontFamily="Inter-SemiBold"
+        >
+          {t(item.labelKey)}
+        </GradientText>
+      ) : (
+        <Text style={styles.label}>{t(item.labelKey)}</Text>
+      )}
     </Pressable>
   );
 };
@@ -38,7 +40,7 @@ export default React.memo(FilterItem);
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    borderRadius: moderateScale(12),
+    borderRadius: moderateScale(8),
     alignItems: 'center',
     justifyContent: 'center',
     height: verticalScale(28),
@@ -52,9 +54,5 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
     color: COLORS.white60,
-  },
-  activeLabel: {
-    fontFamily: 'Inter-SemiBold',
-    color: COLORS.cyan,
   },
 });

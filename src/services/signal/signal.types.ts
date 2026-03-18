@@ -1,22 +1,8 @@
-export interface ISignalAsset {
-  id: string;
-  symbol: string; // e.g. 'BTC', 'ETH', 'USDT'
-  percentage: number;
-  signalId: string;
-}
-
-export interface ICurrentSignal {
-  id: string;
-  truePositionLabel: string; // e.g. 'Bull'
-  currentMarket: string; // e.g. 'Mean Reverting'
-  marketTrend: string; // e.g. 'NO TREND'
-  trendValue: number;
-  mediumTermProbability: string; // e.g. 'Positive & +ROC'
-  mtpiValue: number;
-  longTermProbability: string; // e.g. 'Positive & Normal'
-  ltpiValue: number;
-  description: string;
-  createdAt: string;
-  updatedAt: string;
-  assets: ISignalAsset[];
-}
+// Re-export from consolidated signal feature location
+export type {
+  ISignalAsset,
+  ICurrentSignal,
+  ISignalCard,
+  ISignalCardAsset,
+  IPaginatedResponse,
+} from '../../screens/TerminalScreen/Contents/SignalContent/services/signal.types';
