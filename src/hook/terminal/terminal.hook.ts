@@ -151,6 +151,7 @@ export const usePurchase = () => {
       queryClient.invalidateQueries({ queryKey: ['top-ups'] });
       queryClient.invalidateQueries({ queryKey: ['caravan-items'] });
       queryClient.invalidateQueries({ queryKey: ['user-items', user?.uid] });
+      queryClient.invalidateQueries({ queryKey: ['user-item-by-code', user?.uid] });
     },
   });
 };
