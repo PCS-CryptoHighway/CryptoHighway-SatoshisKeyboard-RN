@@ -19,11 +19,28 @@ export function useOrderCard(id: string) {
 
   const formatted = useMemo(() => {
     if (!order) return null;
+
+    const backendLiqPrice = parseFloat(order.liquidationPrice);
+    const liqPrice =
+      backendLiqPrice > 0
+        ? '$' + formatSmartPrice(backendLiqPrice)
+        : (() => {
+            const limitPriceNum = parseFloat(order.price ?? order.entryPrice);
+            const leverage = Number(order.leverage) || 0;
+            if (limitPriceNum > 0 && leverage > 0) {
+              const raw =
+                order.side === 'LONG'
+                  ? limitPriceNum * (1 - 1 / leverage)
+                  : limitPriceNum * (1 + 1 / leverage);
+              return raw > 0 ? '$' + formatSmartPrice(raw) : '-';
+            }
+            return '-';
+          })();
     return {
       value: '$' + formatNumberShort(order.marginUsd),
-      limitPrice: '$' + formatSmartPrice(order.entryPrice),
+      limitPrice: '$' + formatSmartPrice(order.price ?? order.entryPrice),
       size: '$' + formatNumberShort(order.sizeUsd),
-      liqPrice: '$' + formatSmartPrice(order.liquidationPrice),
+      liqPrice: liqPrice,
     };
   }, [order]);
 
