@@ -81,4 +81,12 @@ export const COLORS = {
   cyan40: '#20FFEA66',
 
   dropdownBg: '#072736',
+
+  // LFA Visual Overhaul
+  lfaBg: '#131418',
+  lfaAccent: '#C7F284',
+  lfaGold: '#FFD700',
+  lfaEmerald: '#10b981',
+  lfaAmber: '#F59E0B',
+  lfaOrange: '#FF8904',
 };

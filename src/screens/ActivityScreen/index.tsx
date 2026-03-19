@@ -21,6 +21,7 @@ import CryptoMarketCard from './components/CryptoMarketCard';
 
 import { MODULE_REGISTRY } from '../../store/moduleStore';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
+import { SlashFXContainer } from '../../components/LFA/SlashFX';
 
 const ActivityScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -101,6 +102,9 @@ const ActivityScreen: React.FC = () => {
           <Icon name="right" height={16} width={16} color={COLORS.white} />
         </View>
       </ScrollView>
+
+      {/* ── Slash FX ─────────────────────────────────────── */}
+      <SlashFXContainer />
     </View>
   );
 };

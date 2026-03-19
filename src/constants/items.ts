@@ -74,11 +74,11 @@ export const LFA_ITEMS: LFAItemDefinition[] = [
   },
   {
     itemCode: ITEM_CODES.MUGETSU_MASTER,
-    name: 'Mugetsu Master',
+    name: 'Karanlık Usta',
     description: '3.7 saniyelik pencerede tüm tıklamalarını çarpar.',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fmugetsu_master.png?alt=media',
-    themeColor: '#A855F7',
+    themeColor: '#000000',
     statLabel: 'Tap Multiplier',
   },
 ];

@@ -10,7 +10,6 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { formatNumberShort } from '../../utils/price';
 
 const GradientText = ({
@@ -48,23 +47,24 @@ const LFAStats = () => {
   const lastScore = useMemo(() => data?.last?.score ?? '-', [data]);
 
   const { t } = useTranslation();
-  const { theme } = useTheme();
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text
-          style={[styles.title, { color: theme.colors.onBackground + '5A' }]}
-        >
-          {t('lfa.stats.title')}
-        </Text>
-        <View
-          style={[
-            styles.divider,
-            { backgroundColor: theme.colors.onBackground + '1A' },
-          ]}
+        <Text style={styles.sparkleIcon}>✨</Text>
+        <GradientText
+          colors={[COLORS.lfaGold, COLORS.lfaEmerald, COLORS.lfaGold]}
+          text={t('lfa.stats.title')}
+          style={styles.title}
         />
+        <Text style={styles.sparkleIcon}>✨</Text>
       </View>
+      <LinearGradient
+        colors={['transparent', COLORS.lfaGold, COLORS.lfaEmerald, COLORS.lfaGold, 'transparent']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.gradientDivider}
+      />
 
       <View style={styles.content}>
         <View style={styles.leftContent}>
@@ -152,13 +152,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(12),
-    marginRight: horizontalScale(5),
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(14),
+    textTransform: 'uppercase' as const,
+    letterSpacing: 1,
   },
-  divider: {
-    flex: 1,
+  sparkleIcon: {
+    fontSize: moderateScale(12),
+    marginHorizontal: horizontalScale(4),
+  },
+  gradientDivider: {
+    width: '60%',
     height: 1,
+    alignSelf: 'center' as const,
+    marginTop: verticalScale(4),
     borderRadius: 100,
   },
   statItemContainer: {

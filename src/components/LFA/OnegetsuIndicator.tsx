@@ -18,11 +18,53 @@ import { useLFASubmit } from '../../hook/LFA/lfa.hook';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { calculateMR } from './calculateMR'; // <-- YENİ IMPORT
 
-const { height: SCREEN_HEIGHT } = Dimensions.get('window');
+const { height: SCREEN_HEIGHT, width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const hapticOptions = {
   enableVibrateFallback: true,
   ignoreAndroidSystemSettings: false,
+};
+
+// ── Mugetsu Explosion Circle ─────────────────────────────────
+const MugetsuExplosionCircle = ({ delay }: { delay: number }) => {
+  const circleScale = useSharedValue(0);
+  const circleOpacity = useSharedValue(0.8);
+
+  useEffect(() => {
+    circleScale.value = withDelay(
+      delay,
+      withTiming(2.5, { duration: 1200, easing: Easing.out(Easing.cubic) }),
+    );
+    circleOpacity.value = withDelay(
+      delay,
+      withTiming(0, { duration: 1200, easing: Easing.out(Easing.cubic) }),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const circleStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: circleScale.value }],
+    opacity: circleOpacity.value,
+  }));
+
+  return (
+    <Animated.View
+      style={[
+        {
+          position: 'absolute',
+          width: 20,
+          height: 20,
+          borderRadius: 10,
+          borderWidth: 2,
+          borderColor: 'rgba(0,0,0,0.4)',
+          alignSelf: 'center',
+          top: SCREEN_HEIGHT / 2 - 10,
+          left: SCREEN_WIDTH / 2 - 10,
+        },
+        circleStyle,
+      ]}
+    />
+  );
 };
 
 const AnimatedView = Animated.createAnimatedComponent(View);
@@ -299,6 +341,11 @@ const OnegetsuIndicator = () => {
           style={[styles.overlayContainer, blackOverlayStyle]}
           onPress={handleOverlayPress}
         >
+          {/* Mugetsu Explosion Circles */}
+          {[0, 1, 2].map(i => (
+            <MugetsuExplosionCircle key={i} delay={i * 400} />
+          ))}
+
           <View style={StyleSheet.absoluteFillObject}>
             <View style={styles.centerLines}>
               <AnimatedView style={[styles.lineGlowOuter, whiteLineStyle]} />

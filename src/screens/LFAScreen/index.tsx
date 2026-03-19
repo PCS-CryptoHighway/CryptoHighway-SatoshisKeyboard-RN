@@ -1,5 +1,11 @@
 import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +14,8 @@ import { COLORS } from '../../theme/colors';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
+import MRBox from '../../components/LFA/MRBox';
+import { SlashFXContainer } from '../../components/LFA/SlashFX';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import {
   useEquippedLFAItems,
@@ -53,9 +61,27 @@ const formatStatValue = (itemCode: string, level: number): string => {
   }
 };
 
-// ============================================================
-// SCREEN
-// ============================================================
+// ── CPS-based gradient colors ────────────────────────────────
+const getCpsGradient = (cpsVal: number): string[] => {
+  if (cpsVal >= 8) return ['#FFFFFF', '#F1F5F9', '#E2E8F0']; // White
+  if (cpsVal === 7) return ['#16A34A', '#10B981', '#0D9488']; // Green
+  if (cpsVal === 6) return ['#DC2626', '#EF4444', '#EC4899']; // Red
+  if (cpsVal === 5) return ['#EAB308', '#FACC15', '#F59E0B']; // Yellow
+  if (cpsVal === 4) return ['#F97316', '#FB923C', '#D97706']; // Orange
+  return ['#000000', '#1F2937', '#000000']; // Black (< 4)
+};
+
+// ── Pixel Corner ─────────────────────────────────────────────
+const PixelCorner = ({ position }: { position: 'tl' | 'tr' | 'bl' | 'br' }) => {
+  const isTop = position === 'tl' || position === 'tr';
+  const isLeft = position === 'tl' || position === 'bl';
+  return (
+    <View style={{ position: 'absolute', ...(isTop ? { top: 0 } : { bottom: 0 }), ...(isLeft ? { left: 0 } : { right: 0 }) }}>
+      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: 'rgba(255,255,255,0.4)', ...(isTop ? { top: isLeft ? 8 : 8 } : { bottom: isLeft ? 8 : 8 }), ...(isLeft ? { left: 0 } : { right: 0 }) }} />
+      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: 'rgba(255,255,255,0.4)', ...(isTop ? { top: 0 } : { bottom: 0 }), ...(isLeft ? { left: 8 } : { right: 8 }) }} />
+    </View>
+  );
+};
 
 const LFAScreen = () => {
   const { theme } = useTheme();
@@ -70,6 +96,16 @@ const LFAScreen = () => {
   const lastInteractionTime = useLFAStore(state => state.lastInteractionTime);
   const lastWindowTime = useLFAStore(state => state.lastWindowTime);
   const equippedItems = useLFAStore(state => state.equippedItems);
+  const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
+
+  // ── Ghost UI ───────────────────────────────────────────
+  const ghostOpacity = useSharedValue(1);
+  useEffect(() => {
+    ghostOpacity.value = withTiming(isOnegetsuActive ? 0 : 1, { duration: 500 });
+  }, [isOnegetsuActive, ghostOpacity]);
+  const ghostStyle = useAnimatedStyle(() => ({
+    opacity: ghostOpacity.value,
+  }));
 
   // ── Live countdown timers (1s refresh) ───────────────────
   const [now, setNow] = useState(() => Date.now());
@@ -150,7 +186,7 @@ const LFAScreen = () => {
   const C = theme.colors;
 
   return (
-    <View style={[styles.container, { backgroundColor: C.background }]}>
+    <View style={[styles.container, { backgroundColor: COLORS.lfaBg }]}>
       {/* ── Header ────────────────────────────────────────── */}
       <View
         style={{
@@ -164,6 +200,7 @@ const LFAScreen = () => {
         />
       </View>
 
+      <Animated.View style={[{ flex: 1 }, ghostStyle]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
@@ -174,16 +211,27 @@ const LFAScreen = () => {
           },
         ]}
       >
+        {/* ── MR Box ───────────────────────────────────── */}
+        <MRBox />
+
         {/* ── Stats Card ─────────────────────────────────── */}
-        <View
+        <LinearGradient
+          colors={getCpsGradient(cps)}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
           style={[
             styles.statsCard,
             {
-              backgroundColor: COLORS.white10,
               borderColor: C.onBackground + '12',
             },
           ]}
         >
+          {/* 16-bit Pixel Corners */}
+          <PixelCorner position="tl" />
+          <PixelCorner position="tr" />
+          <PixelCorner position="bl" />
+          <PixelCorner position="br" />
+
           {/* Idle countdown banner */}
           <View style={styles.idleRow}>
             <Text style={[styles.idleLabel, { color: C.text.muted2 }]}>
@@ -244,7 +292,7 @@ const LFAScreen = () => {
               </Text>
             </View>
           </View>
-        </View>
+        </LinearGradient>
 
         {/* ── Slots ──────────────────────────────────────── */}
         <View style={styles.sectionHeader}>
@@ -512,6 +560,7 @@ const LFAScreen = () => {
           );
         })}
       </ScrollView>
+      </Animated.View>
 
       {/* ── LFA Dock ─────────────────────────────────────── */}
       <View
@@ -519,6 +568,9 @@ const LFAScreen = () => {
       >
         <LFA />
       </View>
+
+      {/* ── Slash FX ─────────────────────────────────────── */}
+      <SlashFXContainer />
     </View>
   );
 };
