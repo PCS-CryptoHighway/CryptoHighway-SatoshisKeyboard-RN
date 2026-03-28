@@ -1,11 +1,11 @@
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import { ICurrentSignal } from '../../services/signal/signal.types';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
-import Cancel from '../../assets/icons/cancel.svg';
-import Info from '../../assets/icons/info.svg';
 import TrendChart from './TrendChart';
 import RingChart from './RingChart';
+import MacroEnvironmentBar from './MacroEnvironmentBar';
 import {
   horizontalScale,
   moderateScale,
@@ -15,147 +15,235 @@ import {
 type CurrentMarketProps = {
   signal: ICurrentSignal;
 };
-const CurrentMarket = ({ signal }: CurrentMarketProps) => {
+
+const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
 
-  const mtpiRight =
-    signal?.mtpiValue && signal.mtpiValue > 0 ? Math.abs(signal.mtpiValue) : 0;
-  const mtpiLeft =
-    signal?.mtpiValue && signal.mtpiValue < 0 ? Math.abs(signal.mtpiValue) : 0;
+  const mtpiValues = useMemo(() => {
+    const right =
+      signal?.mtpiValue && signal.mtpiValue > 0
+        ? Math.abs(signal.mtpiValue)
+        : 0;
+    const left =
+      signal?.mtpiValue && signal.mtpiValue < 0
+        ? Math.abs(signal.mtpiValue)
+        : 0;
+    return { right, left };
+  }, [signal?.mtpiValue]);
 
-  const ltpiRight =
-    signal?.ltpiValue && signal.ltpiValue > 0 ? Math.abs(signal.ltpiValue) : 0;
-  const ltpiLeft =
-    signal?.ltpiValue && signal.ltpiValue < 0 ? Math.abs(signal.ltpiValue) : 0;
+  const ltpiValues = useMemo(() => {
+    const right =
+      signal?.ltpiValue && signal.ltpiValue > 0
+        ? Math.abs(signal.ltpiValue)
+        : 0;
+    const left =
+      signal?.ltpiValue && signal.ltpiValue < 0
+        ? Math.abs(signal.ltpiValue)
+        : 0;
+    return { right, left };
+  }, [signal?.ltpiValue]);
+
+  const mtpiDisplayValue = useMemo(
+    () => (signal?.mtpiValue ?? 0).toFixed(2),
+    [signal?.mtpiValue],
+  );
+  const ltpiDisplayValue = useMemo(
+    () => (signal?.ltpiValue ?? 0).toFixed(2),
+    [signal?.ltpiValue],
+  );
+
+  const isMtpiPositive = (signal?.mtpiValue ?? 0) >= 0;
+  const isLtpiPositive = (signal?.ltpiValue ?? 0) >= 0;
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.surface }]}>
-      <View style={styles.titleContainer}>
-        <Text style={[styles.title, { color: theme.colors.onSurface }]}>
-          {t('signal.currentMarket')}
-        </Text>
-        <Text style={[styles.titleDescription, { color: theme.colors.error }]}>
-          {signal.currentMarket}
-        </Text>
-        <Cancel style={styles.cancel} color={theme.colors.error} />
-        <Info style={styles.info} color={theme.colors.surfaceVariant} />
+      {/* ── Top Section: Current Market = {marketTrend} + Slider ── */}
+      <View style={styles.topSection}>
+        <View style={styles.titleRow}>
+          <Text style={[styles.titleLabel, { color: theme.colors.onBackground }]}>
+            Current Market
+          </Text>
+          <Text style={[styles.titleEquals, { color: theme.colors.text.muted2 }]}>
+            {' = '}
+          </Text>
+          <Text
+            style={[
+              styles.titleValue,
+              {
+                color:
+                  (signal?.trendValue ?? 0) >= 0
+                    ? theme.colors.primary
+                    : theme.colors.error,
+              },
+            ]}
+          >
+            {signal.marketTrend}
+          </Text>
+        </View>
+
+        <TrendChart amount={signal.trendValue} />
       </View>
+
       <View
         style={[
           styles.divider,
           { backgroundColor: theme.colors.surfaceVariant },
         ]}
       />
-      <Text style={[styles.chartTitle, { color: theme.colors.onBackground }]}>
-        {signal.marketTrend}
-      </Text>
 
-      <TrendChart amount={signal.trendValue} />
-
-      <View style={styles.MTPIContainer}>
-        <Text style={[styles.MTPIValue, { color: theme.colors.onBackground }]}>
-          {t('signal.mediumTermProbability')}
-        </Text>
-        <Text
+      {/* ── Bottom Section: 3 Cards Row ── */}
+      <View style={styles.cardsRow}>
+        {/* Card 1: Medium MTPI */}
+        <View
           style={[
-            styles.MTPIValueDescription,
-            { color: theme.colors.text.muted2 },
+            styles.card,
+            { backgroundColor: theme.colors.surfaceVariant + '40' },
           ]}
         >
-          {signal.mediumTermProbability}
-        </Text>
-      </View>
+          <Text
+            style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+          >
+            Medium
+          </Text>
+          <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted2 }]}>
+            {t('signal.mediumTermProbability')}
+          </Text>
 
-      <RingChart
-        rightProgress={mtpiRight}
-        leftProgress={mtpiLeft}
-        label={t('signal.mtpi')}
-      />
-      <View style={styles.LTPIContainer}>
-        <Text style={[styles.MTPIValue, { color: theme.colors.onBackground }]}>
-          {t('signal.longTermProbability')}
-        </Text>
-        <Text
+          <View style={styles.gaugeContainer}>
+            <RingChart
+              rightProgress={mtpiValues.right}
+              leftProgress={mtpiValues.left}
+              label={t('signal.mtpi')}
+            />
+          </View>
+
+          <Text
+            style={[
+              styles.cardValue,
+              { color: isMtpiPositive ? theme.colors.primary : theme.colors.error },
+            ]}
+          >
+            {mtpiDisplayValue}
+          </Text>
+        </View>
+
+        {/* Card 2: Long LTPI */}
+        <View
           style={[
-            styles.MTPIValueDescription,
-            { color: theme.colors.text.muted2 },
+            styles.card,
+            { backgroundColor: theme.colors.surfaceVariant + '40' },
           ]}
         >
-          {signal.longTermProbability}
-        </Text>
+          <Text
+            style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+          >
+            Long
+          </Text>
+          <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted2 }]}>
+            {t('signal.longTermProbability')}
+          </Text>
+
+          <View style={styles.gaugeContainer}>
+            <RingChart
+              rightProgress={ltpiValues.right}
+              leftProgress={ltpiValues.left}
+              label={t('signal.ltpi')}
+            />
+          </View>
+
+          <Text
+            style={[
+              styles.cardValue,
+              { color: isLtpiPositive ? theme.colors.primary : theme.colors.error },
+            ]}
+          >
+            {ltpiDisplayValue}
+          </Text>
+        </View>
+
+        {/* Card 3: Macro Environment */}
+        <View
+          style={[
+            styles.card,
+            { backgroundColor: theme.colors.surfaceVariant + '40' },
+          ]}
+        >
+          <MacroEnvironmentBar
+            value={signal.trendValue}
+            label={'Macro\nEnvironment'}
+          />
+        </View>
       </View>
-      <RingChart
-        rightProgress={ltpiRight}
-        leftProgress={ltpiLeft}
-        label={t('signal.ltpi')}
-      />
     </View>
   );
-};
+});
 
 export default CurrentMarket;
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: verticalScale(16),
-    alignItems: 'center',
-    borderRadius: moderateScale(2),
-    paddingBottom: verticalScale(16),
-    marginBottom: verticalScale(32),
+    borderRadius: moderateScale(8),
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: horizontalScale(12),
   },
-  titleContainer: {
+  topSection: {
+    alignItems: 'center',
+  },
+  titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: verticalScale(10),
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    marginBottom: verticalScale(12),
   },
-  title: {
+  titleLabel: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(16),
+    fontSize: moderateScale(15),
   },
-  titleDescription: {
+  titleEquals: {
     fontFamily: 'Inter-Regular',
-    fontSize: moderateScale(14),
-    marginLeft: horizontalScale(16),
+    fontSize: moderateScale(15),
   },
-  cancel: {
-    marginLeft: horizontalScale(4),
-  },
-  info: {
-    marginLeft: horizontalScale(27),
-    width: moderateScale(24),
-    height: moderateScale(24),
+  titleValue: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(15),
   },
   divider: {
     width: '100%',
     height: 1,
-    marginTop: verticalScale(10),
+    marginVertical: verticalScale(12),
   },
-  chartTitle: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(14),
-    marginTop: verticalScale(20),
-    marginBottom: verticalScale(24),
-  },
-  MTPIContainer: {
+  cardsRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: horizontalScale(8),
+  },
+  card: {
+    flex: 1,
+    borderRadius: moderateScale(8),
+    paddingVertical: verticalScale(10),
+    paddingHorizontal: horizontalScale(6),
     alignItems: 'center',
-    marginTop: verticalScale(54),
-    marginBottom: verticalScale(24),
   },
-  MTPIValue: {
+  cardTitle: {
     fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(14),
+    fontSize: moderateScale(13),
+    textAlign: 'center',
   },
-  MTPIValueDescription: {
+  cardSubtitle: {
     fontFamily: 'Inter-Regular',
-    fontSize: moderateScale(14),
-    marginLeft: horizontalScale(8),
+    fontSize: moderateScale(8),
+    textAlign: 'center',
+    marginTop: verticalScale(2),
+    marginBottom: verticalScale(8),
   },
-  LTPIContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: verticalScale(40),
-    marginBottom: verticalScale(24),
+  gaugeContainer: {
+    marginVertical: verticalScale(4),
+  },
+  cardValue: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(14),
+    marginTop: verticalScale(4),
   },
 });

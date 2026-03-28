@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -21,6 +21,7 @@ import type {
   ICaravanTopUp,
 } from '../../../../services/caravan/caravan.type';
 import { Icon } from '../../../../components/Icon';
+import { useTerminalStore } from '../../store/terminalStore';
 
 const CaravanContentInner = () => {
   const { t } = useTranslation();
@@ -38,6 +39,29 @@ const CaravanContentInner = () => {
     handleAdRewarded,
     handleRefresh,
   } = useCaravanController();
+
+  const flatListRef = useRef<FlatList>(null);
+  const scrollToTopTrigger = useTerminalStore(s => s.scrollToTopTrigger);
+  const scrollOffsetRef = useRef(0);
+  const isFirstMount = useRef(true);
+
+  const handleScroll = useCallback((event: any) => {
+    scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
+  }, []);
+
+  useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    if (scrollToTopTrigger === 0) return;
+
+    if (scrollOffsetRef.current <= 5) {
+      handleRefresh();
+    } else {
+      flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+    }
+  }, [scrollToTopTrigger, handleRefresh]);
 
   const renderItem = useCallback<ListRenderItem<ICaravanItem | ICaravanTopUp>>(
     ({ item }) =>
@@ -115,6 +139,7 @@ const CaravanContentInner = () => {
       )}
 
       <FlatList
+        ref={flatListRef}
         data={currentData as (ICaravanItem | ICaravanTopUp)[]}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
@@ -126,10 +151,13 @@ const CaravanContentInner = () => {
           <RefreshControl
             refreshing={isCurrentTabLoading}
             onRefresh={handleRefresh}
-            tintColor={COLORS.cyan}
-            colors={[COLORS.cyan]}
+            tintColor={'#FFFFFF'}
+            colors={['#FFFFFF']}
+            progressBackgroundColor={'transparent'}
           />
         }
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
       />
     </View>
   );

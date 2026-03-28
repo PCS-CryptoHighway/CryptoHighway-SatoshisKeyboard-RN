@@ -9,6 +9,7 @@ import {
 export type TerminalModule = 'caravan' | 'signal' | 'item' | 'crypto';
 export type OrderMode = 'market' | 'limit';
 export type FilterType = 'merchants' | 'time' | 'camel';
+export type AppViewMode = 'game' | 'web';
 
 export type LimitExpiryPreset =
   | 'never'
@@ -47,6 +48,10 @@ export const formatQuantity = (value: number): string => {
 };
 
 interface TerminalState {
+  // Global View Mode
+  appViewMode: AppViewMode;
+  setAppViewMode: (mode: AppViewMode) => void;
+
   // Shared module state for TerminalScreen and ProScreen.
   activeModule: TerminalModule;
   setActiveModule: (module: TerminalModule) => void;
@@ -84,11 +89,18 @@ interface TerminalState {
   setCustomExpiryHours: (hours: number) => void;
   setCustomExpiryMinutes: (minutes: number) => void;
   buildLimitExpiryPayload: () => string | 'never' | null;
+
+  // Scroll-to-top event trigger (incremented on tab re-tap)
+  scrollToTopTrigger: number;
+  triggerScrollToTop: () => void;
 }
 
 export const useTerminalStore = create<TerminalState>()(
   persist(
     (set, get) => ({
+      appViewMode: 'game',
+      setAppViewMode: mode => set({ appViewMode: mode }),
+
       activeModule: 'caravan',
       setActiveModule: module => set({ activeModule: module }),
 
@@ -217,6 +229,10 @@ export const useTerminalStore = create<TerminalState>()(
         const value = Math.floor((maxQuantity * percent) / 100);
         set({ quantity: value });
       },
+
+      scrollToTopTrigger: 0,
+      triggerScrollToTop: () =>
+        set(s => ({ scrollToTopTrigger: s.scrollToTopTrigger + 1 })),
     }),
     {
       name: 'terminal-storage',
@@ -224,7 +240,6 @@ export const useTerminalStore = create<TerminalState>()(
       partialize: state => ({
         selectedPair: state.selectedPair,
         tradeMode: state.tradeMode,
-        activeModule: state.activeModule,
         orderMode: state.orderMode,
         activeFilter: state.activeFilter,
       }),

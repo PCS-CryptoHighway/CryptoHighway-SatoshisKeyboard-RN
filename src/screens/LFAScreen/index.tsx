@@ -187,19 +187,6 @@ const LFAScreen = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: COLORS.lfaBg }]}>
-      {/* ── Header ────────────────────────────────────────── */}
-      <View
-        style={{
-          paddingTop: insets.top,
-          paddingHorizontal: horizontalScale(16),
-        }}
-      >
-        <BackHeader
-          title="LFA - Laser Focus Again"
-          onPress={() => navigation.goBack()}
-        />
-      </View>
-
       <Animated.View style={[{ flex: 1 }, ghostStyle]}>
       <ScrollView
         showsVerticalScrollIndicator={false}

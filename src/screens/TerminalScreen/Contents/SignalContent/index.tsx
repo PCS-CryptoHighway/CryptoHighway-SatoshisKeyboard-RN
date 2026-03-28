@@ -8,6 +8,8 @@ import { SignalCard } from '../../components/TradeCards';
 import { verticalScale } from '../../../../utils/metrics';
 import SignalEmptyState from './components/SignalEmptyState';
 import { useSignalContentData } from './hooks/useSignalContentData';
+import { useScrollToTopOrRefresh } from '../../hooks/useScrollToTopOrRefresh';
+import { COLORS } from '../../../../theme/colors';
 
 const SignalContent = () => {
   const {
@@ -19,6 +21,8 @@ const SignalContent = () => {
     onRefresh,
   } = useSignalContentData();
 
+  const { handleScroll } = useScrollToTopOrRefresh(flatListRef, onRefresh);
+
   const renderItem = useCallback(({ item }: { item: IPosition }) => {
     return <SignalCard position={item} />;
   }, []);
@@ -27,15 +31,11 @@ const SignalContent = () => {
     () =>
       signal ? (
         <>
+          <CurrentMarket signal={signal} />
           <TruePositionsCard signal={signal} />
           <Spacer height={verticalScale(16)} />
         </>
       ) : null,
-    [signal],
-  );
-
-  const listFooter = useMemo(
-    () => (signal ? <CurrentMarket signal={signal} /> : null),
     [signal],
   );
 
@@ -47,13 +47,20 @@ const SignalContent = () => {
         keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={'#FFFFFF'}
+            colors={['#FFFFFF']}
+            progressBackgroundColor={'transparent'}
+          />
         }
         renderItem={renderItem}
         ListHeaderComponent={listHeader}
-        ListFooterComponent={listFooter}
         ListEmptyComponent={<SignalEmptyState loading={isLoadingPositions} />}
         ItemSeparatorComponent={() => <Spacer height={verticalScale(8)} />}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
       />
     </View>
   );
@@ -64,6 +71,7 @@ export default React.memo(SignalContent);
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: verticalScale(12),
+    marginTop: 3,
+    backgroundColor: '#031822',
   },
 });

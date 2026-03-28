@@ -1,9 +1,7 @@
 import { View, StyleSheet, Image, Text, ScrollView } from 'react-native';
-import ActivityHeader from './components/ActivityHeader';
 import { COLORS } from '../../theme/colors';
 import { IMAGES } from '../../constants/images';
 import Spacer from '../../components/Spacer';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   horizontalScale,
   moderateScale,
@@ -24,14 +22,10 @@ import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
 
 const ActivityScreen: React.FC = () => {
-  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
 
-  const handleOpenLfa = () => {
-    navigateTo('LFA');
-  };
 
   const handleOpenSignal = () => {
     const config = MODULE_REGISTRY.Signal;
@@ -65,7 +59,6 @@ const ActivityScreen: React.FC = () => {
         styles.content,
         {
           backgroundColor: COLORS.surface2Active,
-          paddingTop: insets.top + verticalScale(16),
         },
       ]}
     >
@@ -78,29 +71,17 @@ const ActivityScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
       >
-        <ActivityHeader />
-        <Spacer height={verticalScale(24)} />
+        <Spacer height={verticalScale(16)} />
         <AccountInfo />
         <Spacer height={verticalScale(36)} />
         <PnlStats />
         <Spacer height={verticalScale(12)} />
         <LfaCard />
-        <View style={styles.openLfa}>
-          <Text onPress={handleOpenLfa} style={styles.openLfaText}>
-            {t('activity.openLfa')}
-          </Text>
-          <Icon name="right" height={16} width={16} color={COLORS.white} />
-        </View>
         <Spacer height={verticalScale(20)} />
         <SignalCard onPress={handleOpenSignal} />
         <Spacer height={verticalScale(20)} />
         <CryptoMarketCard onPress={handleOpenMarket} />
-        <View style={styles.openLfa}>
-          <Text onPress={handleOpenMarket} style={styles.openLfaText}>
-            {t('activity.openMarket')}
-          </Text>
-          <Icon name="right" height={16} width={16} color={COLORS.white} />
-        </View>
+
       </ScrollView>
 
       {/* ── Slash FX ─────────────────────────────────────── */}
@@ -121,18 +102,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: undefined,
     aspectRatio: 1, // Görselin gerçek aspect ratio'suna göre ayarla
-  },
-  openLfa: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: verticalScale(12),
-    flexDirection: 'row',
-    gap: horizontalScale(4),
-  },
-  openLfaText: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(13),
-    color: COLORS.white,
   },
 });
 

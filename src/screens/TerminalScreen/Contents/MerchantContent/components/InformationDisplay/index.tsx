@@ -10,6 +10,7 @@ import { verticalScale } from '../../../../../../utils/metrics';
 
 const InformationDisplay = () => {
   const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);
+  const tradeMode = useTerminalStore(s => s.tradeMode);
 
   return (
     <>
@@ -18,7 +19,11 @@ const InformationDisplay = () => {
         <Display />
       </View>
       <Pressable style={styles.swapContainer} onPress={toggleTradeMode}>
-        <Icon name={'swap-png'} height={32} width={32} />
+        <Icon
+          name={tradeMode === 'BUY' ? 'swap-buy' : 'swap-sell'}
+          height={32}
+          width={32}
+        />
       </Pressable>
       <View
         style={[styles.bottomContainer, { backgroundColor: COLORS.black20 }]}

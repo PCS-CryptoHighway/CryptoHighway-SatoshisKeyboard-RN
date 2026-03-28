@@ -7,32 +7,35 @@ import HeaderButton from './HeaderButton';
 import { useState } from 'react';
 import { COLORS } from '../../../../theme/colors';
 
-const HeaderToggle = () => {
-  const [active, setActive] = useState<'inbox' | 'bank-card'>('inbox');
+import { useTerminalStore } from '../../../TerminalScreen/store/terminalStore';
 
-  const toggleActive = () => {
-    setActive(prev => (prev === 'inbox' ? 'bank-card' : 'inbox'));
-  };
+const HeaderToggle = () => {
+  const appViewMode = useTerminalStore(s => s.appViewMode);
+  const setAppViewMode = useTerminalStore(s => s.setAppViewMode);
 
   return (
-    <Pressable onPress={toggleActive}>
-      <View style={styles.container}>
+    <View style={styles.container}>
+      <Pressable onPress={() => setAppViewMode('game')}>
         <HeaderButton
           icon="inbox"
           size={32}
-          active={active === 'inbox'}
+          active={appViewMode === 'game'}
           activeColor={COLORS.white20}
           showBlur={false}
+          onPress={() => setAppViewMode('game')}
         />
+      </Pressable>
+      <Pressable onPress={() => setAppViewMode('web')}>
         <HeaderButton
           icon="bank-card"
           size={32}
-          active={active === 'bank-card'}
+          active={appViewMode === 'web'}
           activeColor={COLORS.white20}
           showBlur={false}
+          onPress={() => setAppViewMode('web')}
         />
-      </View>
-    </Pressable>
+      </Pressable>
+    </View>
   );
 };
 

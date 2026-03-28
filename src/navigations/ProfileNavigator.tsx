@@ -5,7 +5,7 @@ import {
 import { ProfileStackParamList } from './types';
 import ProfileScreen from '../screens/Profiles/ProfileScreen';
 import AccountInfoScreen from '../screens/Profiles/AccountInfoScreen';
-import TabBarHeader from './components/TabBarHeader';
+import GlobalHeader from '../components/GlobalHeader';
 import WalletScreen from '../screens/Profiles/WalletScreen';
 import SettingsScreen from '../screens/Profiles/SettingsScreen';
 import SalesHistoryScreen from '../screens/Profiles/SalesHistoryScreen';
@@ -20,8 +20,8 @@ import { useTranslation } from 'react-i18next';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
-const renderHeader = (props: NativeStackHeaderProps) => (
-  <TabBarHeader {...(props as any)} />
+const renderHeader = () => (
+  <GlobalHeader />
 );
 
 const renderProfileHeader = (props: NativeStackHeaderProps) => (

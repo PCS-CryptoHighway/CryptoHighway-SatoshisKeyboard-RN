@@ -111,6 +111,8 @@ const SignalScreen = () => {
             () =>
               signal && (
                 <>
+                  <CurrentMarket signal={signal} />
+                  <Spacer height={verticalScale(16)} />
                   <TruePositionsCard signal={signal} />
                   <Spacer height={verticalScale(16)} />
                 </>
@@ -124,10 +126,6 @@ const SignalScreen = () => {
               <Spacer height={verticalScale(8)} />
             ),
             [],
-          )}
-          ListFooterComponent={useCallback(
-            () => signal && <CurrentMarket signal={signal} />,
-            [signal],
           )}
         />
       </View>

@@ -14,6 +14,7 @@ import {
   View,
   StyleSheet,
   ViewStyle,
+  RefreshControl,
 } from 'react-native';
 import {
   horizontalScale,
@@ -27,6 +28,7 @@ import {
   ITrades,
 } from '../../../../../../services/market/market.types';
 import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
+import { COLORS } from '../../../../../../theme/colors';
 import { useTranslation } from 'react-i18next';
 import {
   PositionCard,
@@ -41,6 +43,7 @@ type TradeListProps = {
   enableButtons?: boolean;
   onPress?: () => void;
   scrollEnabled?: boolean;
+  onScroll?: (event: any) => void;
 };
 
 type MarketItem =
@@ -52,6 +55,7 @@ type MarketItem =
 export type TradeListHandle = {
   scrollToTop: () => void;
   scrollToOffset: (params: { offset: number; animated?: boolean }) => void;
+  refetch: () => void;
 };
 
 const TradeListEmptyComponent = ({
@@ -114,6 +118,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       enableButtons: _enableButtons = true,
       onPress: _onPress,
       scrollEnabled = true,
+      onScroll,
     },
     ref,
   ) => {
@@ -132,6 +137,9 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           (internalListRef.current as any)
             ?.getScrollResponder?.()
             ?.scrollTo({ y: params.offset, animated: params.animated });
+        },
+        refetch: () => {
+          handleRefresh();
         },
       }),
       [],
@@ -272,10 +280,19 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
-        refreshing={isRefreshing}
-        onRefresh={handleRefresh}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={handleRefresh}
+            tintColor={'#FFFFFF'}
+            colors={['#FFFFFF']}
+            progressBackgroundColor={'transparent'}
+          />
+        }
         showsVerticalScrollIndicator={false}
         scrollEnabled={scrollEnabled}
+        onScroll={onScroll}
+        scrollEventThrottle={onScroll ? 16 : undefined}
       />
     );
   },

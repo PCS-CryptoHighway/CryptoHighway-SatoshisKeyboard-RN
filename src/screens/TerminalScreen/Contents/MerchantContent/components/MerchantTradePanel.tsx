@@ -21,7 +21,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  infoArea: {
-    marginTop: verticalScale(8),
-  },
+  infoArea: { marginTop: 3 },
 });

@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
-import { moderateScale } from '../../../../../../utils/metrics';
+import { horizontalScale, moderateScale } from '../../../../../../utils/metrics';
 import { COLORS } from '../../../../../../theme/colors';
 import CoinIcon from '../../../../../../components/CoinIcon';
 
@@ -19,14 +19,10 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
       onPress={() => onPress(symbol)}
       style={[
         styles.itemContainer,
-        {
-          backgroundColor: focused ? COLORS.cyan10 : COLORS.white5,
-          borderWidth: focused ? 1 : 0,
-          borderColor: focused ? COLORS.cyan20 : 'transparent',
-        },
+        focused && styles.itemContainerActive,
       ]}
     >
-      <CoinIcon symbol={symbol} size={20} />
+      <CoinIcon symbol={symbol} size={18} />
       <Text
         style={[
           styles.symbolText,
@@ -39,7 +35,7 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
   );
 };
 
-const Symbols = () => {
+const Symbols = ({ onSymbolPress }: { onSymbolPress?: (symbol: string) => void }) => {
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const setSelectedSymbol = useCryptoContentStore(
     state => state.setSelectedSymbol,
@@ -48,20 +44,23 @@ const Symbols = () => {
   const handlePress = useCallback(
     (symbol: string) => {
       setSelectedSymbol(symbol);
+      onSymbolPress?.(symbol);
     },
-    [setSelectedSymbol],
+    [setSelectedSymbol, onSymbolPress],
   );
 
   return (
-    <View style={styles.container}>
-      {SYMBOLS.map(symbol => (
-        <SymbolItem
-          key={symbol}
-          symbol={symbol}
-          focused={selectedSymbol === symbol}
-          onPress={handlePress}
-        />
-      ))}
+    <View style={styles.balloon}>
+      <View style={styles.container}>
+        {SYMBOLS.map(symbol => (
+          <SymbolItem
+            key={symbol}
+            symbol={symbol}
+            focused={selectedSymbol === symbol}
+            onPress={handlePress}
+          />
+        ))}
+      </View>
     </View>
   );
 };
@@ -69,9 +68,15 @@ const Symbols = () => {
 export default Symbols;
 
 const styles = StyleSheet.create({
+  balloon: {
+    backgroundColor: COLORS.black20,
+    borderRadius: moderateScale(12),
+    padding: moderateScale(4),
+    marginHorizontal: horizontalScale(16),
+  },
   container: {
     flexDirection: 'row',
-    gap: 8,
+    gap: moderateScale(4),
   },
   itemContainer: {
     flex: 1,
@@ -79,11 +84,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: moderateScale(12),
-    borderRadius: moderateScale(16),
-    gap: 8,
+    borderRadius: moderateScale(8),
+    gap: 6,
   },
-
+  itemContainerActive: {
+    backgroundColor: COLORS.cyan10,
+  },
   symbolText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),

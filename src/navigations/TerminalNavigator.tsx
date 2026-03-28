@@ -6,7 +6,7 @@ import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { moderateScale, verticalScale } from '../utils/metrics';
 import { Icon } from '../components/Icon';
 import { COLORS } from '../theme/colors';
-import TabBarHeader from './components/TabBarHeader';
+import GlobalHeader from '../components/GlobalHeader';
 import ActivityScreen from '../screens/ActivityScreen';
 import TerminalScreen from '../screens/TerminalScreen';
 import ProScreen from '../screens/ProScreen';
@@ -15,7 +15,9 @@ import ProfileNavigator from './ProfileNavigator';
 import { triggerFullRefresh } from '../store/refreshStore';
 import { TerminalTabParamList } from './types';
 import { useTerminalStore } from '../screens/TerminalScreen/store/terminalStore';
+import { SidebarAPI } from '../store/sidebarStore';
 import { getRefreshScopeForModule } from '../screens/TerminalScreen/services/terminalModule.service';
+import { WebView } from 'react-native-webview';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
@@ -44,10 +46,13 @@ const TerminalNavigator = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const activeModule = useTerminalStore(state => state.activeModule);
+  const appViewMode = useTerminalStore(state => state.appViewMode);
 
   const tabBarHeight =
-    verticalScale(65) +
+    verticalScale(56) +
     (insets.bottom === 0 ? verticalScale(10) : insets.bottom);
+  
+  const globalHeaderHeight = insets.top + verticalScale(52) + 1;
 
   const ActivityLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
@@ -59,7 +64,7 @@ const TerminalNavigator = () => {
     ({ focused }: { focused: boolean }) => (
       <Icon
         name="activity-tab"
-        size={20}
+        size={moderateScale(18)}
         color={focused ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
@@ -76,7 +81,7 @@ const TerminalNavigator = () => {
     ({ focused }: { focused: boolean }) => (
       <Icon
         name="terminal-tab"
-        size={20}
+        size={moderateScale(22)}
         color={focused ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
@@ -93,15 +98,15 @@ const TerminalNavigator = () => {
     ({ focused }: { focused: boolean }) => (
       <Icon
         name="pro"
-        size={20}
+        size={moderateScale(22)}
         color={focused ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
     ),
     [theme.colors.primaryActive],
   );
-  const renderTabBarHeader = useCallback(
-    (props: any) => <TabBarHeader {...props} />,
+  const renderGlobalHeader = useCallback(
+    () => <GlobalHeader />,
     [],
   );
 
@@ -111,6 +116,21 @@ const TerminalNavigator = () => {
 
   return (
     <View style={{ flex: 1 }}>
+      {appViewMode === 'web' && (
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              top: globalHeaderHeight,
+              bottom: tabBarHeight,
+              zIndex: 10,
+              backgroundColor: theme.colors.background,
+            },
+          ]}
+        >
+          <WebView source={{ uri: 'https://cryptohighway.app' }} style={{ flex: 1, backgroundColor: 'transparent' }} />
+        </View>
+      )}
       <Tab.Navigator
         initialRouteName="ModuleMain"
         backBehavior="initialRoute"
@@ -121,7 +141,7 @@ const TerminalNavigator = () => {
             backgroundColor: theme.colors.background2,
             height: tabBarHeight,
             borderTopWidth: 1,
-            paddingTop: verticalScale(8),
+            paddingTop: 1,
             borderColor: COLORS.white5,
           },
           tabBarItemStyle: {
@@ -129,22 +149,22 @@ const TerminalNavigator = () => {
             alignItems: 'center',
           },
           headerShown: true,
-          header: renderTabBarHeader,
+          header: renderGlobalHeader,
         }}
       >
         <Tab.Screen
           name="Activity"
           component={ActivityScreen}
           options={{
-            headerShown: false,
             tabBarLabel: ActivityLabel,
             tabBarIcon: ActivityIcon,
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
+              useTerminalStore.getState().setAppViewMode('game');
               if (nav.isFocused()) {
                 e.preventDefault();
-                triggerFullRefresh('Activity');
+                SidebarAPI.toggle();
               }
             },
           })}
@@ -154,15 +174,16 @@ const TerminalNavigator = () => {
           name="ModuleMain"
           component={TerminalScreen}
           options={{
-            headerShown: false,
             tabBarLabel: ModuleMainLabel,
             tabBarIcon: ModuleMainIcon,
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
+              useTerminalStore.getState().setAppViewMode('game');
               if (nav.isFocused()) {
                 e.preventDefault();
-                refreshCurrentModule();
+                // First tap: scroll to top / if at top: refresh
+                useTerminalStore.getState().triggerScrollToTop();
               }
             },
           })}
@@ -172,15 +193,15 @@ const TerminalNavigator = () => {
           name="ModulePro"
           component={ProScreen}
           options={{
-            headerShown: false,
             tabBarLabel: ProLabel,
             tabBarIcon: ProIcon,
           }}
           listeners={({ navigation: nav }) => ({
             tabPress: e => {
+              useTerminalStore.getState().setAppViewMode('game');
               if (nav.isFocused()) {
                 e.preventDefault();
-                refreshCurrentModule();
+                useTerminalStore.getState().triggerScrollToTop();
               }
             },
           })}
@@ -190,7 +211,6 @@ const TerminalNavigator = () => {
           name="LFA"
           component={LFAScreen}
           options={{
-            headerShown: false,
             tabBarButton: () => null,
             tabBarItemStyle: { display: 'none' },
           }}
@@ -211,7 +231,7 @@ const TerminalNavigator = () => {
 
 const styles = StyleSheet.create({
   tabLabel: {
-    fontSize: moderateScale(10),
+    fontSize: moderateScale(11),
     fontFamily: 'Inter-SemiBold',
     marginTop: verticalScale(4),
   },
