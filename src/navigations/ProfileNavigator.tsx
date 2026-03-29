@@ -1,6 +1,5 @@
 import {
   createNativeStackNavigator,
-  NativeStackHeaderProps,
 } from '@react-navigation/native-stack';
 import { ProfileStackParamList } from './types';
 import ProfileScreen from '../screens/Profiles/ProfileScreen';
@@ -14,8 +13,6 @@ import FriendsScreen from '../screens/Profiles/FriendsScreen';
 import NotificationsScreen from '../screens/Profiles/NotificationsScreen';
 import RefinementScreen from '../screens/RefinementScreen';
 import LanguageSelectScreen from '../screens/Profiles/LanguageSelectScreen';
-import ProfileHeader from './components/ProfileHeader';
-import ArrowHeader from './components/ArrowHeader';
 import { useTranslation } from 'react-i18next';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -24,21 +21,13 @@ const renderHeader = () => (
   <GlobalHeader />
 );
 
-const renderProfileHeader = (props: NativeStackHeaderProps) => (
-  <ProfileHeader {...(props as any)} />
-);
-
-const renderArrowHeader = (props: NativeStackHeaderProps) => (
-  <ArrowHeader {...(props as any)} />
-);
-
 const ProfileNavigator = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'routeTitle' });
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        header: renderProfileHeader,
+        header: renderHeader,
         animation: 'fade_from_bottom',
         animationDuration: 200,
       }}
@@ -49,7 +38,7 @@ const ProfileNavigator = () => {
         name="AccountInfo"
         component={AccountInfoScreen}
         options={{
-          header: renderArrowHeader,
+          header: renderHeader,
           headerTitle: t('accountInfo', 'Account Info'),
         }}
       />

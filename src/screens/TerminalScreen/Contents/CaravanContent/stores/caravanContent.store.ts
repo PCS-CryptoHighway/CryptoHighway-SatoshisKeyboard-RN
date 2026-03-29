@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type CaravanTab = 'items' | 'gold' | 'usd';
+export type CaravanTab = 'gold' | 'usd' | 'items';
 
 type CaravanContentStore = {
   activeTab: CaravanTab;
@@ -8,6 +8,6 @@ type CaravanContentStore = {
 };
 
 export const useCaravanContentStore = create<CaravanContentStore>(set => ({
-  activeTab: 'items',
+  activeTab: 'gold',
   setActiveTab: tab => set({ activeTab: tab }),
 }));

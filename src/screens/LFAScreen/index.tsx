@@ -546,6 +546,82 @@ const LFAScreen = () => {
             </View>
           );
         })}
+
+        {/* ── Info Section ─────────────────────────────── */}
+        <View style={styles.infoDivider} />
+        <Text style={styles.infoTitle}>📖 LFA Classic — Nasıl Oynanır?</Text>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
+          <Text style={styles.infoCardText}>
+            LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Combo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile USD kazan.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>📊 Stats Card — COMBO / CPS / CPC</Text>
+          <Text style={styles.infoCardText}>
+            COMBO: Toplam biriken puanın. Her tıklamada CPC kadar artar, CPS varsa otomatik olarak da artar.{'\n\n'}
+            CPS (Combo Per Second): Fire item equip edilince aktif olur. Her N tıklamada (örn. 10) CPS değerin artar ve her saniye otomatik combo eklenir.{'\n\n'}
+            CPC (Combo Per Click): Varsayılan 1'dir. CPS Master equip edilince 10 saniyelik pencerede tıklama hızına göre dinamik hesaplanır (max limitle).
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>🎒 Item Slotları (3 Slot)</Text>
+          <Text style={styles.infoCardText}>
+            Üst kısımda 3 slot mevcut. Backend'den sahip olduğun itemleri equip edebilirsin. Bir slottaki iteme tıklayarak unequip yapabilirsin.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>🔥 Fire (ITM_104)</Text>
+          <Text style={styles.infoCardText}>
+            Her N tıklamada (level'a bağlı) CPS'ini artırır. Level arttıkça daha sık tetiklenir ve daha fazla CPS ekler. Otomatik combo biriktirmenin temeli.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>👑 Ultimate Master (ITM_105)</Text>
+          <Text style={styles.infoCardText}>
+            Claim (⚡) sırasında USD çarpanı uygular. Örneğin 2× = biriken combo normalde 100 USD edecekse 200 USD olur. Claim anında büyük fark yaratır.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>⚡ CPS Master (ITM_106)</Text>
+          <Text style={styles.infoCardText}>
+            Combo Per Click üst limitini artırır. 10 saniyelik pencerede ölçülen tıklama hızın kadar CPC alırsın ama bu limit tarafından sınırlanır. Level arttıkça limit yükselir.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>🌙 Mugetsu Master (ITM_107)</Text>
+          <Text style={styles.infoCardText}>
+            MR (Market Rank) submit edilirken çarpan uygular. Leaderboard sıralamasını etkiler — daha yüksek MR ile daha iyi sıraya çıkarsın.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>⏱ Idle Reset</Text>
+          <Text style={styles.infoCardText}>
+            100 saniye boyunca hiç tıklama yapmazsan tüm combo, CPS ve CPC sıfırlanır. Soldaki sayaç geri sayımı gösterir. 10 saniye kala kırmızıya döner — dikkatli ol!
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>🏆 MR Box (Market Rank)</Text>
+          <Text style={styles.infoCardText}>
+            Sayfanın en üstündeki MR kutusu leaderboard sıramanı gösterir. Combo claim ettikçe ve MR submit ettikçe sıralaman güncellenir.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoCardTitle}>📊 Store: LFAStore</Text>
+          <Text style={styles.infoCardText}>
+            Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca combo sıfırlanır. LFA Mini ile aynı store'u paylaşır, yani burda biriktirdiğin combo Activity kartında da görünür.
+          </Text>
+        </View>
       </ScrollView>
       </Animated.View>
 

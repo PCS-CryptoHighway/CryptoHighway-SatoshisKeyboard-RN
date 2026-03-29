@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useCaravanController } from './hooks/useCaravanController';
-import CaravanHeader from './components/CaravanHeader';
 import CaravanTabBar from './components/CaravanTabBar';
-import CaravanItemCard from './components/CaravanItemCard';
-import TopUpCard from './components/TopUpCard';
+import CaravanGridCard from './components/CaravanGridCard';
+import MarketListFilterBar from './components/MarketListFilterBar';
+import MarketItemCard from './components/MarketItemCard';
 import WatchAdSection from './components/WatchAdSection';
 import { COLORS } from '../../../../theme/colors';
 import styles from './styles';
@@ -20,8 +20,14 @@ import type {
   ICaravanItem,
   ICaravanTopUp,
 } from '../../../../services/caravan/caravan.type';
+import type { ITradePair } from '../../../../services/marketplace/marketplace.types';
+import type { MarketCategory, SortOrder } from './components/MarketListFilterBar';
 import { Icon } from '../../../../components/Icon';
 import { useTerminalStore } from '../../store/terminalStore';
+import { useTradePairs } from '../../../../hook/marketplace/marketplace.hook';
+
+const GOLD_BASE_NAME = 'GOLD';
+const MAX_CARDS = 3;
 
 const CaravanContentInner = () => {
   const { t } = useTranslation();
@@ -39,6 +45,13 @@ const CaravanContentInner = () => {
     handleAdRewarded,
     handleRefresh,
   } = useCaravanController();
+
+  // Market list state
+  const [marketCategory, setMarketCategory] = useState<MarketCategory>('all');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const { data: tradePairs, isLoading: isPairsLoading } = useTradePairs();
 
   const flatListRef = useRef<FlatList>(null);
   const scrollToTopTrigger = useTerminalStore(s => s.scrollToTopTrigger);
@@ -63,53 +76,8 @@ const CaravanContentInner = () => {
     }
   }, [scrollToTopTrigger, handleRefresh]);
 
-  const renderItem = useCallback<ListRenderItem<ICaravanItem | ICaravanTopUp>>(
-    ({ item }) =>
-      activeTab === 'items' ? (
-        <CaravanItemCard
-          item={item as ICaravanItem}
-          storeProduct={storeProducts[item.googleProductId]}
-          isIAPReady={isReady}
-          isProcessing={isProcessing}
-          onBuy={handleBuyItem}
-        />
-      ) : (
-        <TopUpCard
-          topUp={item as ICaravanTopUp}
-          storeProduct={storeProducts[item.googleProductId]}
-          isIAPReady={isReady}
-          isProcessing={isProcessing}
-          onBuy={handleBuyItem}
-        />
-      ),
-    [activeTab, storeProducts, isReady, isProcessing, handleBuyItem],
-  );
-
-  const renderEmpty = () => {
-    if (isCurrentTabLoading) {
-      return (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator color={COLORS.cyan} />
-        </View>
-      );
-    }
-    return (
-      <View style={styles.emptyContainer}>
-        <Icon name="box" size={32} color={COLORS.textMutedDark5} />
-        <Text style={styles.emptyText}>{t('caravan.empty')}</Text>
-      </View>
-    );
-  };
-
-  const usdListHeader =
-    activeTab === 'usd' ? (
-      <>
-        <WatchAdSection onRewardEarned={handleAdRewarded} />
-        {usdTopUps.length > 0 && (
-          <Text style={styles.sectionLabel}>{t('caravan.topup.usdLabel')}</Text>
-        )}
-      </>
-    ) : null;
+  // Top-up cards data
+  const tabCurrency = activeTab === 'gold' ? 'GOLD' : activeTab === 'usd' ? 'USD' : 'ITEM';
 
   const currentData =
     activeTab === 'items'
@@ -118,34 +86,186 @@ const CaravanContentInner = () => {
       ? goldTopUps
       : usdTopUps;
 
-  const keyExtractor = useCallback(
-    (item: ICaravanItem | ICaravanTopUp) => item.id,
-    [],
+  // Filtered & sorted market pairs
+  const filteredPairs = useMemo(() => {
+    if (!tradePairs) return [];
+
+    let pairs = [...tradePairs];
+
+    // Category filter
+    if (marketCategory === 'lfa') {
+      pairs = pairs.filter(
+        p => p.baseItemName.toUpperCase() !== GOLD_BASE_NAME,
+      );
+    }
+    // 'all' = GOLD + LFA items = everything
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      pairs = pairs.filter(p => p.baseItemName.toLowerCase().includes(q));
+    }
+
+    // Sort by price
+    pairs.sort((a, b) => {
+      const priceA = parseFloat(a.lastPrice ?? '0');
+      const priceB = parseFloat(b.lastPrice ?? '0');
+      return sortOrder === 'asc' ? priceA - priceB : priceB - priceA;
+    });
+
+    return pairs;
+  }, [tradePairs, marketCategory, sortOrder, searchQuery]);
+
+  const handleSortToggle = useCallback(() => {
+    setSortOrder(prev => (prev === 'asc' ? 'desc' : 'asc'));
+  }, []);
+
+  const handleCategoryChange = useCallback((cat: MarketCategory) => {
+    setMarketCategory(cat);
+  }, []);
+
+  const handleSearchChange = useCallback((query: string) => {
+    setSearchQuery(query);
+  }, []);
+
+  // Render top-up card
+  const renderGridCard = useCallback(
+    (item: ICaravanItem | ICaravanTopUp, index: number) => (
+      <CaravanGridCard
+        key={item.id}
+        item={item}
+        storeProduct={storeProducts[item.googleProductId]}
+        isIAPReady={isReady}
+        isProcessing={isProcessing}
+        onBuy={handleBuyItem}
+        currency={tabCurrency}
+      />
+    ),
+    [storeProducts, isReady, isProcessing, handleBuyItem, tabCurrency],
   );
+
+  // Handle market item press → switch to Item tab + select pair
+  const setActiveModule = useTerminalStore(s => s.setActiveModule);
+  const setSelectedPair = useTerminalStore(s => s.setSelectedPair);
+
+  const handleMarketItemPress = useCallback(
+    (pair: ITradePair) => {
+      setSelectedPair(pair);
+      setActiveModule('item');
+    },
+    [setSelectedPair, setActiveModule],
+  );
+
+  // Render market item
+  const renderMarketItem = useCallback<ListRenderItem<ITradePair>>(
+    ({ item }) => <MarketItemCard pair={item} onPress={handleMarketItemPress} />,
+    [handleMarketItemPress],
+  );
+
+  const marketKeyExtractor = useCallback((item: ITradePair) => item.id, []);
+
+  // List header = top-up cards + filter bar
+  const listHeader = useMemo(() => {
+    const cards = currentData as (ICaravanItem | ICaravanTopUp)[];
+
+    return (
+      <View>
+        {/* IAP Banner */}
+        {!isReady && (
+          <View style={styles.iapNotReadyBanner}>
+            <Icon name="warning" size={14} color={COLORS.secondary} />
+            <Text style={styles.iapNotReadyText}>{t('caravan.iapNotReady')}</Text>
+          </View>
+        )}
+
+        {/* USD tab: Watch Ad */}
+        {activeTab === 'usd' && (
+          <WatchAdSection onRewardEarned={handleAdRewarded} />
+        )}
+
+        {/* Top-up Cards — centered */}
+        {isCurrentTabLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator color={COLORS.cyan} />
+          </View>
+        ) : cards.length > 0 ? (
+          <View style={styles.cardsRow}>
+            {cards.slice(0, MAX_CARDS).map((item, index) => renderGridCard(item, index))}
+          </View>
+        ) : (
+          <View style={styles.emptyContainer}>
+            <Icon name="box" size={24} color={COLORS.textMutedDark5} />
+            <Text style={styles.emptyText}>{t('caravan.empty')}</Text>
+          </View>
+        )}
+
+        {/* Market Filter Bar */}
+        <View style={styles.filterSection}>
+          <MarketListFilterBar
+            category={marketCategory}
+            sortOrder={sortOrder}
+            searchQuery={searchQuery}
+            onCategoryChange={handleCategoryChange}
+            onSortToggle={handleSortToggle}
+            onSearchChange={handleSearchChange}
+          />
+        </View>
+      </View>
+    );
+  }, [
+    isReady,
+    activeTab,
+    isCurrentTabLoading,
+    currentData,
+    marketCategory,
+    sortOrder,
+    searchQuery,
+    renderGridCard,
+    handleAdRewarded,
+    handleCategoryChange,
+    handleSortToggle,
+    handleSearchChange,
+    t,
+  ]);
+
+  const renderMarketEmpty = useCallback(() => {
+    if (isPairsLoading) {
+      return (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator color={COLORS.cyan} />
+        </View>
+      );
+    }
+    return (
+      <View style={styles.emptyContainer}>
+        <Icon name="box" size={24} color={COLORS.textMutedDark5} />
+        <Text style={styles.emptyText}>No items found</Text>
+      </View>
+    );
+  }, [isPairsLoading]);
+
+  // Get USD icon from API (same as Item tab)
+  const usdIconUrl = useMemo(() => {
+    const usdPair = tradePairs?.find(p => p.quoteAsset === 'USD');
+    return usdPair?.quoteItemImageUrl ?? null;
+  }, [tradePairs]);
 
   return (
     <View style={styles.screen}>
-      <CaravanHeader />
-
+      {/* Tab Bar */}
       <View style={styles.tabBarContainer}>
-        <CaravanTabBar activeTab={activeTab} onTabChange={handleTabChange} />
+        <CaravanTabBar activeTab={activeTab} onTabChange={handleTabChange} usdIconUrl={usdIconUrl} />
       </View>
 
-      {!isReady && (
-        <View style={styles.iapNotReadyBanner}>
-          <Icon name="warning" size={14} color={COLORS.secondary} />
-          <Text style={styles.iapNotReadyText}>{t('caravan.iapNotReady')}</Text>
-        </View>
-      )}
-
+      {/* Main list: header (cards + filter) + market items */}
       <FlatList
         ref={flatListRef}
-        data={currentData as (ICaravanItem | ICaravanTopUp)[]}
-        keyExtractor={keyExtractor}
-        renderItem={renderItem}
-        ListHeaderComponent={usdListHeader}
-        ListEmptyComponent={renderEmpty}
-        contentContainerStyle={styles.listContent}
+        data={filteredPairs}
+        keyExtractor={marketKeyExtractor}
+        renderItem={renderMarketItem}
+        ListHeaderComponent={listHeader}
+        ListEmptyComponent={renderMarketEmpty}
+        contentContainerStyle={styles.marketListContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl

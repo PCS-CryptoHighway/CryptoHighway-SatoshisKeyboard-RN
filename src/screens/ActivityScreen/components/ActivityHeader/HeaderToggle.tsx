@@ -18,7 +18,7 @@ const HeaderToggle = () => {
       <Pressable onPress={() => setAppViewMode('game')}>
         <HeaderButton
           icon="inbox"
-          size={32}
+          size={28}
           active={appViewMode === 'game'}
           activeColor={COLORS.white20}
           showBlur={false}
@@ -28,7 +28,7 @@ const HeaderToggle = () => {
       <Pressable onPress={() => setAppViewMode('web')}>
         <HeaderButton
           icon="bank-card"
-          size={32}
+          size={28}
           active={appViewMode === 'web'}
           activeColor={COLORS.white20}
           showBlur={false}

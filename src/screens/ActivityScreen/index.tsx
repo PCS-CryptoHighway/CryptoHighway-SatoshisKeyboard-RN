@@ -77,6 +77,28 @@ const ActivityScreen: React.FC = () => {
         <PnlStats />
         <Spacer height={verticalScale(12)} />
         <LfaCard />
+        <Spacer height={verticalScale(12)} />
+        {/* LFA Experience Selector */}
+        <View style={styles.lfaButtons}>
+          <Text
+            style={styles.lfaBtn}
+            onPress={() => navigateTo('LFAMiniScreen')}
+          >
+            🎯 LFA Mini
+          </Text>
+          <Text
+            style={styles.lfaBtn}
+            onPress={() => navigateTo('LFA')}
+          >
+            👑 LFA Classic
+          </Text>
+          <Text
+            style={styles.lfaBtn}
+            onPress={() => navigateTo('LFALaserScreen')}
+          >
+            🔥 LFA Laser
+          </Text>
+        </View>
         <Spacer height={verticalScale(20)} />
         <SignalCard onPress={handleOpenSignal} />
         <Spacer height={verticalScale(20)} />
@@ -101,7 +123,24 @@ const styles = StyleSheet.create({
     right: 0,
     width: '100%',
     height: undefined,
-    aspectRatio: 1, // Görselin gerçek aspect ratio'suna göre ayarla
+    aspectRatio: 1,
+  },
+  lfaButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: horizontalScale(16),
+    gap: horizontalScale(8),
+  },
+  lfaBtn: {
+    flex: 1,
+    textAlign: 'center',
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(12),
+    color: COLORS.white,
+    backgroundColor: '#00000044',
+    borderRadius: moderateScale(10),
+    paddingVertical: verticalScale(10),
+    overflow: 'hidden',
   },
 });
 

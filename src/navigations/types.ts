@@ -129,6 +129,9 @@ export type MainStackParamList = {
   MergeFall: undefined;
   TradePairDetailScreen: { pair: ITradePair };
   CreateOrderScreen: { symbol: string; initialSide: 'LONG' | 'SHORT' };
+  LFAMiniScreen: undefined;
+  LFALaserScreen: undefined;
+  LfaEquipment: undefined;
 };
 
 export type TerminalTabParamList = {

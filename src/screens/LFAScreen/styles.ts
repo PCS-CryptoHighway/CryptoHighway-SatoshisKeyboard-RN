@@ -288,6 +288,37 @@ export const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
 
+  // ── Info Section ─────────────────────────────────────────
+  infoDivider: {
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.05)',
+    marginVertical: verticalScale(20),
+  },
+  infoTitle: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(18),
+    color: '#FFFFFF',
+    marginBottom: verticalScale(12),
+  },
+  infoCard: {
+    backgroundColor: 'rgba(255,255,255,0.05)',
+    borderRadius: moderateScale(12),
+    padding: moderateScale(16),
+    marginBottom: verticalScale(12),
+  },
+  infoCardTitle: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(14),
+    color: '#A78BFA',
+    marginBottom: verticalScale(6),
+  },
+  infoCardText: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(13),
+    color: 'rgba(255,255,255,0.6)',
+    lineHeight: moderateScale(20),
+  },
+
   // ── LFA dock ────────────────────────────────────────────
   lfaDock: {
     position: 'absolute',

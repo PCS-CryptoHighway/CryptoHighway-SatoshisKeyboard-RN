@@ -448,9 +448,10 @@
       "subtitle": "Top up your balance or grab limited-time items."
     },
     "tab": {
-      "items": "Items",
-      "gold": "Top Up GOLD",
-      "usd": "Top Up USD"
+      "premium": "Premium",
+      "gold": "GOLD",
+      "usd": "USD",
+      "items": "Items"
     },
     "item": {
       "buy": "Buy",

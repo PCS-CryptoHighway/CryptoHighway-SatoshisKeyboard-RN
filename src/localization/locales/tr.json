@@ -448,9 +448,10 @@
       "subtitle": "Bakiyenizi yükleyin veya sınırlı süreli ürünleri kaçırmayın."
     },
     "tab": {
-      "items": "Ürünler",
-      "gold": "GOLD Yükle",
-      "usd": "USD Yükle"
+      "premium": "Premium",
+      "gold": "GOLD",
+      "usd": "USD",
+      "items": "Ürünler"
     },
     "item": {
       "buy": "Satın Al",

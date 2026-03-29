@@ -19,3 +19,15 @@ export interface IUserLfaStats {
     isBest: boolean;
   } | null;
 }
+
+export interface BadgeStatusResponse {
+  setComplete: boolean;
+  setItems: Array<{ itemCode: string; equipped: boolean }>;
+  activeBadge: {
+    setId: string;
+    itemCode: string;
+    displayName: string;
+    description: string;
+    passives: { usdMultiplier: number };
+  } | null;
+}

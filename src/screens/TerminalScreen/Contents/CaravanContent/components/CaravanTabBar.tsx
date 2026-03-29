@@ -1,44 +1,86 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback } from 'react';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
-  horizontalScale,
   moderateScale,
-  verticalScale,
 } from '../../../../../utils/metrics';
 import { COLORS } from '../../../../../theme/colors';
+import GradientText from '../../../../../components/GradientText';
 import type { CaravanTab } from '../stores/caravanContent.store';
+
+const ICON_MAP: Record<CaravanTab, any> = {
+  gold: require('../../../../../assets/images/gold-icon.png'),
+  usd: require('../../../../../assets/images/usd-logo.png'),
+  items: require('../../../../../assets/images/cryptohighway.png'),
+};
+
+const TABS: { key: CaravanTab; label: string }[] = [
+  { key: 'gold', label: 'GOLD' },
+  { key: 'usd', label: 'USD' },
+  { key: 'items', label: 'ITEM' },
+];
 
 type CaravanTabBarProps = {
   activeTab: CaravanTab;
   onTabChange: (tab: CaravanTab) => void;
+  usdIconUrl?: string | null;
 };
 
-const TABS: { key: CaravanTab; labelKey: string }[] = [
-  { key: 'items', labelKey: 'caravan.tab.items' },
-  { key: 'gold', labelKey: 'caravan.tab.gold' },
-  { key: 'usd', labelKey: 'caravan.tab.usd' },
-];
+const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProps) => {
+  const renderTab = useCallback(
+    (tab: (typeof TABS)[number]) => {
+      const focused = activeTab === tab.key;
 
-const CaravanTabBar = ({ activeTab, onTabChange }: CaravanTabBarProps) => {
-  const { t } = useTranslation();
+      const iconSource =
+        tab.key === 'usd' && usdIconUrl
+          ? { uri: usdIconUrl }
+          : ICON_MAP[tab.key];
+
+      return (
+        <Pressable
+          key={tab.key}
+          onPress={() => onTabChange(tab.key)}
+          style={[
+            styles.itemContainer,
+            focused && styles.itemContainerActive,
+            !focused && styles.itemContainerInactive,
+          ]}
+        >
+          {tab.key === 'gold' ? (
+            <View style={styles.iconCrop}>
+              <Image
+                source={ICON_MAP[tab.key]}
+                style={styles.iconGold}
+                resizeMode="cover"
+              />
+            </View>
+          ) : (
+            <Image
+              source={iconSource}
+              style={styles.icon}
+              resizeMode="contain"
+            />
+          )}
+          {focused ? (
+            <GradientText
+              color={['#20FFEA', '#B5E3A3']}
+              fontSize={moderateScale(13)}
+              fontFamily="Inter-SemiBold"
+            >
+              {tab.label}
+            </GradientText>
+          ) : (
+            <Text style={styles.symbolText}>{tab.label}</Text>
+          )}
+        </Pressable>
+      );
+    },
+    [activeTab, onTabChange, usdIconUrl],
+  );
 
   return (
-    <View style={styles.container}>
-      {TABS.map(tab => {
-        const focused = activeTab === tab.key;
-        return (
-          <Pressable
-            key={tab.key}
-            onPress={() => onTabChange(tab.key)}
-            style={[styles.tab, focused && styles.tabFocused]}
-          >
-            <Text style={[styles.label, focused && styles.labelFocused]}>
-              {t(tab.labelKey)}
-            </Text>
-          </Pressable>
-        );
-      })}
+    <View style={styles.balloon}>
+      <View style={styles.container}>{TABS.map(renderTab)}</View>
     </View>
   );
 };
@@ -46,26 +88,50 @@ const CaravanTabBar = ({ activeTab, onTabChange }: CaravanTabBarProps) => {
 export default React.memo(CaravanTabBar);
 
 const styles = StyleSheet.create({
+  balloon: {
+    backgroundColor: COLORS.black20,
+    borderRadius: moderateScale(12),
+    padding: moderateScale(4),
+  },
   container: {
     flexDirection: 'row',
+    gap: moderateScale(4),
+  },
+  itemContainer: {
+    flex: 1,
+    height: moderateScale(32),
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: horizontalScale(4),
-    paddingBottom: verticalScale(12),
-  },
-  tab: {
-    paddingVertical: verticalScale(8),
-    paddingHorizontal: horizontalScale(12),
+    justifyContent: 'center',
     borderRadius: moderateScale(8),
+    gap: 6,
   },
-  tabFocused: {
-    backgroundColor: COLORS.cyan20,
+  itemContainerActive: {
+    backgroundColor: COLORS.cyan10,
   },
-  label: {
+  itemContainerInactive: {
+    opacity: 0.4,
+  },
+  icon: {
+    width: moderateScale(18),
+    height: moderateScale(18),
+    borderRadius: moderateScale(9),
+  },
+  iconCrop: {
+    width: moderateScale(18),
+    height: moderateScale(18),
+    borderRadius: moderateScale(9),
+    overflow: 'hidden',
+  },
+  iconGold: {
+    width: moderateScale(24),
+    height: moderateScale(24),
+    marginTop: moderateScale(-3),
+    marginLeft: moderateScale(-3),
+  },
+  symbolText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
     color: COLORS.textMutedDark5,
-  },
-  labelFocused: {
-    color: COLORS.cyan,
   },
 });

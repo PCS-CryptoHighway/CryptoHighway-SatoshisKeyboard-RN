@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { View } from 'react-native';
 import styles from './styles';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import FilterPickers from './FilterPickers';
 import LeaderboardTable from './LeaderboardTable';
 import {
@@ -18,7 +17,6 @@ const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
 const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
 
 const LeaderboardScreen = () => {
-  const { theme } = useTheme();
   const { t } = useTranslation();
   const { goBack } = useAppNavigation();
   const [selectedTitle, setSelectedTitle] =
@@ -46,7 +44,7 @@ const LeaderboardScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={styles.container}
     >
       <BackHeader title={t('leaderboard.title')} onPress={goBack} />
       <Spacer height={verticalScale(16)} />

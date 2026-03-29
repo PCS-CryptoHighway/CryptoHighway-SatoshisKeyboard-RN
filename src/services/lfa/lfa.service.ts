@@ -1,6 +1,11 @@
 import { toAppError } from '../../utils/error';
 import { apiClient } from '../apiClient';
-import { LFAClaimPayload, LFASubmitPayload, IUserLfaStats } from './lfa.types';
+import {
+  LFAClaimPayload,
+  LFASubmitPayload,
+  IUserLfaStats,
+  BadgeStatusResponse,
+} from './lfa.types';
 import { createUILogger } from '../../utils/logger';
 
 const logger = createUILogger('Service:Statistics');
@@ -41,4 +46,19 @@ export const lfaSubmit = async (payload: LFASubmitPayload) => {
   }
   logger.info('lfaSubmit success', { payload });
   return;
+};
+
+export const getLfaBadgeStatus = async (): Promise<BadgeStatusResponse | null> => {
+  try {
+    const response = await apiClient.get<BadgeStatusResponse>('/lfa/badge');
+    console.log('[BADGE_DEBUG] response:', JSON.stringify(response));
+    if (response.error) {
+      console.warn('[BADGE] API error:', response.error.status, response.error.message);
+      return null;
+    }
+    return response.data ?? null;
+  } catch (error) {
+    console.warn('[BADGE] exception:', error);
+    return null;
+  }
 };

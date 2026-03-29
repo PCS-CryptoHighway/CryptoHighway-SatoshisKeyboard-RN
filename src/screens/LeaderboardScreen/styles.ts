@@ -11,6 +11,7 @@ export default StyleSheet.create({
     flex: 1,
     paddingHorizontal: horizontalScale(16),
     paddingTop: verticalScale(16),
+    backgroundColor: '#031822',
   },
   pickerContainer: {
     flexDirection: 'row',
@@ -26,7 +27,7 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: horizontalScale(16),
     borderRadius: moderateScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: '#00000033',
   },
   pickerText: {
     fontFamily: 'Inter-Medium',
@@ -44,7 +45,7 @@ export default StyleSheet.create({
     right: 0,
     marginTop: verticalScale(4),
     zIndex: 11,
-    backgroundColor: COLORS.dropdownBg,
+    backgroundColor: COLORS.cardBg,
     borderRadius: moderateScale(20),
     paddingVertical: verticalScale(4),
   },
@@ -54,7 +55,7 @@ export default StyleSheet.create({
   },
   optionItemBorder: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
+    borderTopColor: COLORS.white5,
   },
   optionText: {
     fontFamily: 'Inter-Medium',

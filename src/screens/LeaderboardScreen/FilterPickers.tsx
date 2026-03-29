@@ -18,12 +18,9 @@ interface FilterPickersProps {
 }
 
 const GAME_OPTIONS: LeaderboardTitle[] = [
-  'market',
-  'mergefall',
-  'wallet',
-  'fightarena',
-  'minerift',
   'lfa',
+  'market',
+  'wallet',
 ];
 
 const periodLabelKey = (period: LeaderboardPeriod) => {

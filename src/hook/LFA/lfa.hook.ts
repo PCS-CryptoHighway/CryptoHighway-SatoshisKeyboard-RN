@@ -18,6 +18,7 @@ import {
   getUserLfaStats,
   lfaClaim,
   lfaSubmit,
+  getLfaBadgeStatus,
 } from '../../services/lfa/lfa.service';
 import { useEffect } from 'react';
 import { useLFAStore, EquippedItemMap } from '../../store/LFA/LFAStore';
@@ -79,10 +80,12 @@ export const useEquipItem = () => {
       payload: Omit<EquipItemPayload, 'gameSlug'> & { slot: number },
     ) => equipItem(uid!, { ...payload, gameSlug: 'lfa' }),
     onSuccess: () => {
+      console.log('[BADGE_DEBUG] equip onSuccess → invalidating lfa-badge');
       queryClient.invalidateQueries({
         queryKey: ['equipped-items', uid, 'lfa'],
       });
       queryClient.invalidateQueries({ queryKey: ['user-items', uid, 'lfa'] });
+      queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
     },
   });
 };
@@ -93,10 +96,12 @@ export const useUnequipItem = () => {
   return useMutation({
     mutationFn: (slot: number) => unequipItem(uid!, 'lfa', slot),
     onSuccess: () => {
+      console.log('[BADGE_DEBUG] unequip onSuccess → invalidating lfa-badge');
       queryClient.invalidateQueries({
         queryKey: ['equipped-items', uid, 'lfa'],
       });
       queryClient.invalidateQueries({ queryKey: ['user-items', uid, 'lfa'] });
+      queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
     },
   });
 };
@@ -110,9 +115,11 @@ export const useLFAClaim = () => {
   const claimStore = useLFAStore(state => state.claim);
 
   return useMutation({
-    mutationFn: async (_payload: LFAClaimPayload) => {
-      // Store'da claim() zaten ULTIMATE_MASTER çarpanını uygular ve final combo döner
-      const finalCombo = claimStore();
+    mutationFn: async (payload: LFAClaimPayload) => {
+      // Try store claim first (applies ULTIMATE_MASTER multiplier)
+      const storeCombo = claimStore();
+      // Use store combo if available, otherwise use the combo from payload (LFA3Store/OverloadButton)
+      const finalCombo = storeCombo > 0 ? storeCombo : payload.combo;
       if (finalCombo <= 0) return { skipped: true };
       return lfaClaim({ combo: finalCombo });
     },
@@ -162,5 +169,19 @@ export const useUserLfaStats = () => {
     queryKey: ['lfa-stats', uid],
     queryFn: () => getUserLfaStats(),
     enabled: !!uid,
+  });
+};
+
+// ============================================================
+// BADGE STATUS
+// ============================================================
+
+export const useBadgeStatus = () => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['lfa-badge', uid],
+    queryFn: () => getLfaBadgeStatus(),
+    enabled: !!uid,
+    staleTime: 1000 * 60 * 2,
   });
 };

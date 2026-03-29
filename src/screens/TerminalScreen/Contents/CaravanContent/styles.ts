@@ -1,20 +1,37 @@
 import { StyleSheet } from 'react-native';
-import { moderateScale, verticalScale } from '../../../../utils/metrics';
+import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
 import { COLORS } from '../../../../theme/colors';
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    backgroundColor: '#031822',
   },
   tabBarContainer: {
-    paddingHorizontal: moderateScale(16),
+    paddingHorizontal: horizontalScale(16),
+    paddingBottom: verticalScale(3),
+    paddingTop: verticalScale(3),
   },
-  listContent: {
-    paddingHorizontal: moderateScale(16),
+  /* Top-up cards — centered row */
+  cardsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    paddingHorizontal: horizontalScale(12),
+    paddingVertical: verticalScale(8),
+    gap: moderateScale(8),
+  },
+  /* Market list */
+  marketListContent: {
     paddingBottom: verticalScale(24),
   },
+  filterSection: {
+    paddingTop: verticalScale(8),
+    paddingBottom: verticalScale(8),
+  },
+  /* Shared */
   emptyContainer: {
-    paddingVertical: verticalScale(40),
+    paddingVertical: verticalScale(24),
     alignItems: 'center',
     gap: verticalScale(8),
   },
@@ -25,7 +42,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   loadingContainer: {
-    paddingVertical: verticalScale(40),
+    paddingVertical: verticalScale(24),
     alignItems: 'center',
   },
   iapNotReadyBanner: {

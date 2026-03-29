@@ -106,7 +106,7 @@ const LfaCard = () => {
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
             <Animated.Text style={[styles.title, laserFocusAnimatedStyle]}>
-              Laser Focus! &{' '}
+              Laser Focus!{' '}
             </Animated.Text>
             {clickCount > 1 && (
               <Animated.Text

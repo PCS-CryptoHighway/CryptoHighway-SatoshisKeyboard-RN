@@ -17,6 +17,9 @@ import MergeFallScreen from '../screens/MergeFallScreen';
 import UnityGameLayer from '../components/UnityGameLayer';
 import TradePairDetailScreen from '../screens/TerminalProScreen/TradePairDetailScreen';
 import CreateOrderScreen from '../screens/CreateOrderScreen';
+import LFAMiniScreen from '../screens/LFAMiniScreen';
+import LFALaserScreen from '../screens/LFALaserScreen';
+import LfaEquipmentScreen from '../screens/LfaEquipmentScreen';
 
 const MainStack = createNativeStackNavigator<MainStackParamList>();
 
@@ -70,7 +73,7 @@ export default function MainNavigator() {
         <MainStack.Screen
           name="LastTransactionScreen"
           component={LastTransactionScreen}
-          options={{ animation: 'slide_from_right' }}
+          options={{ animation: 'fade', animationDuration: 150 }}
         />
         <MainStack.Screen
           name="SwapDetailScreen"
@@ -85,7 +88,7 @@ export default function MainNavigator() {
         <MainStack.Screen
           name="Leaderboard"
           component={LeaderboardScreen}
-          options={{ animation: 'slide_from_right' }}
+          options={{ animation: 'fade', animationDuration: 150 }}
         />
         <MainStack.Screen
           name="MergeFall"
@@ -101,6 +104,21 @@ export default function MainNavigator() {
           name="CreateOrderScreen"
           component={CreateOrderScreen}
           options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
+        />
+        <MainStack.Screen
+          name="LFAMiniScreen"
+          component={LFAMiniScreen}
+          options={{ animation: 'fade', animationDuration: 150 }}
+        />
+        <MainStack.Screen
+          name="LFALaserScreen"
+          component={LFALaserScreen}
+          options={{ animation: 'fade', animationDuration: 150 }}
+        />
+        <MainStack.Screen
+          name="LfaEquipment"
+          component={LfaEquipmentScreen}
+          options={{ animation: 'slide_from_right' }}
         />
       </MainStack.Navigator>
       {/* Unity overlay — renders above all stack screens so MergeFall

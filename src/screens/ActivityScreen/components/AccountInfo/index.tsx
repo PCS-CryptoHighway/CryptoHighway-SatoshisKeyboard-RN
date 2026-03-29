@@ -1,3 +1,4 @@
+import React, { useMemo } from 'react';
 import { Text, View, StyleSheet, Image, Pressable, Alert } from 'react-native';
 import { useProfile, useWallet } from '../../../../hook/profile/profile.hook';
 import Spacer from '../../../../components/Spacer';
@@ -12,16 +13,26 @@ import { useShowcaseQuery } from '../../hooks/useShowcase';
 import { useTranslation } from 'react-i18next';
 import { ShowcaseItem } from '../../services/showcase.service';
 import { getActiveDisplayBalance } from '../../../../utils/balance';
+import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
+import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 
 const AccountInfo = () => {
   const { data: profile } = useProfile();
   const { data: wallet } = useWallet();
   const { data: showcase } = useShowcaseQuery();
+  const { data: badgeStatus } = useBadgeStatus();
   const { t } = useTranslation();
+  const { navigateTo } = useAppNavigation();
 
   const balance = getActiveDisplayBalance(wallet, 'ACTIVITY');
   const items = showcase || [];
   const slots = [0, 1, 2];
+
+  const equippedCount = useMemo(() => {
+    return badgeStatus?.setItems?.filter(i => i.equipped).length ?? 0;
+  }, [badgeStatus]);
+
+  const isComplete = badgeStatus?.setComplete ?? false;
 
   return (
     <View style={styles.container}>
@@ -31,7 +42,19 @@ const AccountInfo = () => {
       <Spacer height={verticalScale(24)} />
       <View style={styles.itemSection}>
         {slots.map(index => {
-          const item = items[index];
+          if (index === 0) {
+            return (
+              <BadgeSlot
+                key="badge"
+                isComplete={isComplete}
+                equippedCount={equippedCount}
+                displayName={badgeStatus?.activeBadge?.displayName}
+                multiplier={badgeStatus?.activeBadge?.passives?.usdMultiplier}
+                onPress={() => navigateTo('LfaEquipment')}
+              />
+            );
+          }
+          const item = items[index - 1]; // Shift by 1 since slot 0 is badge
           return (
             <ShowcaseSlot
               key={index}
@@ -47,6 +70,52 @@ const AccountInfo = () => {
 
 export default AccountInfo;
 
+// ── Badge Slot ──────────────────────────────────────────
+
+type BadgeSlotProps = {
+  isComplete: boolean;
+  equippedCount: number;
+  displayName?: string;
+  multiplier?: number;
+  onPress: () => void;
+};
+
+const BadgeSlot = ({
+  isComplete,
+  equippedCount,
+  displayName,
+  multiplier,
+  onPress,
+}: BadgeSlotProps) => {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={[
+        styles.itemContainer,
+        isComplete && styles.badgeSlotActive,
+      ]}
+    >
+      {isComplete ? (
+        <>
+          <Text style={styles.badgeIcon}>👑</Text>
+          <Text style={styles.badgeMultiplierText}>
+            {multiplier ? `${multiplier}×` : ''}
+          </Text>
+        </>
+      ) : (
+        <>
+          <Text style={styles.badgeLockIcon}>🔒</Text>
+          <Text style={styles.badgeProgressText}>
+            {equippedCount}/3
+          </Text>
+        </>
+      )}
+    </Pressable>
+  );
+};
+
+// ── Showcase Slot ───────────────────────────────────────
+
 type ShowcaseSlotProps = {
   item?: ShowcaseItem;
   emptyText: string;
@@ -56,7 +125,6 @@ const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
   const { t } = useTranslation();
 
   const handlePress = () => {
-    // Placeholder for future implementation
     Alert.alert(
       t('activity.showcaseAlert.title'),
       t('activity.showcaseAlert.message'),
@@ -68,7 +136,6 @@ const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
       {item ? (
         <>
           <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
-          {/* Optional: Show level if needed, e.g. item.level */}
           <Text style={styles.itemName} numberOfLines={1}>
             {item.name} {item.level > 0 ? `+${item.level}` : ''}
           </Text>
@@ -95,6 +162,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: moderateScale(4),
+  },
+  badgeSlotActive: {
+    borderColor: '#FFD70066',
+    backgroundColor: 'rgba(255, 215, 0, 0.08)',
   },
   name: {
     fontFamily: 'Inter-SemiBold',
@@ -129,5 +200,24 @@ export const styles = StyleSheet.create({
     fontSize: moderateScale(10),
     color: COLORS.white + '80',
     textAlign: 'center',
+  },
+  // Badge slot
+  badgeIcon: {
+    fontSize: moderateScale(22),
+  },
+  badgeMultiplierText: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(11),
+    color: '#FFD700',
+    marginTop: verticalScale(2),
+  },
+  badgeLockIcon: {
+    fontSize: moderateScale(18),
+  },
+  badgeProgressText: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(11),
+    color: COLORS.white + '80',
+    marginTop: verticalScale(2),
   },
 });

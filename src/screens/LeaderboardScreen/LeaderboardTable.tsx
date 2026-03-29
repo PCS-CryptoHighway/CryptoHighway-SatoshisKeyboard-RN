@@ -21,7 +21,7 @@ import {
   LFALeaderboardEntry,
 } from '../../services/leaderboard/leaderboard.types';
 import { useLeaderboard } from '../../hook/leaderboard/leaderboard.hook';
-import { useMemo, useCallback, useEffect } from 'react';
+import { useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumberShort } from '../../utils/price';
 import { IMAGES } from '../../constants/images';
@@ -53,11 +53,6 @@ const formatScore = (
   title: LeaderboardTitle,
 ): string => {
   const score = item.score;
-  console.log('[LeaderboardTable] Formatting score:', {
-    score,
-    title,
-    item,
-  });
   const numValue = parseFloat(score);
 
   if (isNaN(numValue)) return score;
@@ -92,46 +87,14 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
     isRefetching,
   } = useLeaderboard<LeaderboardEntry | LFALeaderboardEntry>(title, period);
 
-  console.log('[LeaderboardTable] Hook state:', {
-    title,
-    period,
-    isLoading,
-    isRefetching,
-    isFetchingNextPage,
-    hasNextPage,
-    hasData: !!data,
-    pagesCount: data?.pages?.length ?? 0,
-    rawData: data,
-  });
+
 
   const entries = useMemo<LeaderboardEntry[]>(() => {
-    const result = data?.pages.flatMap(page => page.data) ?? [];
-    console.log('[LeaderboardTable] Computed entries:', {
-      pagesCount: data?.pages?.length ?? 0,
-      entriesLength: result.length,
-      entries: result,
-      pagesData: data?.pages?.map((page, idx) => ({
-        pageIndex: idx,
-        dataLength: page.data?.length ?? 0,
-        data: page.data,
-        cursor: page.cursor,
-      })),
-    });
-    return result;
+    return data?.pages.flatMap(page => page.data) ?? [];
   }, [data]);
 
-  useEffect(() => {
-    console.log('[LeaderboardTable] Entries changed:', {
-      title,
-      period,
-      entriesLength: entries.length,
-      entries,
-      isLoading,
-    });
-  }, [entries, title, period, isLoading]);
 
   const handleRefresh = useCallback(() => {
-    console.log('[LeaderboardTable] Refreshing...');
     refetch();
   }, [refetch]);
 
@@ -255,11 +218,11 @@ const styles = StyleSheet.create({
   tableDivider: {
     height: verticalScale(1),
     width: '100%',
-    backgroundColor: COLORS.white10,
+    backgroundColor: COLORS.white5,
     marginTop: verticalScale(12),
   },
   centerCol: {
-    flex: 1, // Fills remaining space
+    flex: 1,
     paddingLeft: horizontalScale(20),
     alignItems: 'flex-start',
   },
@@ -292,11 +255,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(12),
     paddingHorizontal: horizontalScale(16),
-    backgroundColor: COLORS.black20,
+    backgroundColor: COLORS.cardBg,
   },
   rankRowBorder: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
+    borderTopColor: COLORS.white5,
   },
   rankRowFirst: {
     borderTopLeftRadius: moderateScale(16),
