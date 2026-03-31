@@ -51,11 +51,14 @@ export interface IWalletDistribution {
   percentage: number;
 }
 
+export type StrategyMode = 'BARBELL' | 'SIGNAL_FOLLOW';
+
 export interface IWallet {
   id: string;
   userId: string;
   mode: WalletMode;
   distributionType: DistributionType;
+  strategyMode: StrategyMode;
   // Computed totals (sum of all pools)
   usdBalance: string;
   usdReserved: string;

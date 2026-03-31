@@ -15,19 +15,19 @@ type SideToggleProps = {
 const SideToggle = ({ side, onSelect }: SideToggleProps) => (
   <View style={styles.container}>
     <Pressable
-      style={[styles.tab, side === 'LONG' && styles.tabActiveLong]}
-      onPress={() => onSelect('LONG')}
-    >
-      <Text style={[styles.label, side === 'LONG' && styles.labelActiveLong]}>
-        Long
-      </Text>
-    </Pressable>
-    <Pressable
       style={[styles.tab, side === 'SHORT' && styles.tabActiveShort]}
       onPress={() => onSelect('SHORT')}
     >
       <Text style={[styles.label, side === 'SHORT' && styles.labelActiveShort]}>
         Short
+      </Text>
+    </Pressable>
+    <Pressable
+      style={[styles.tab, side === 'LONG' && styles.tabActiveLong]}
+      onPress={() => onSelect('LONG')}
+    >
+      <Text style={[styles.label, side === 'LONG' && styles.labelActiveLong]}>
+        Long
       </Text>
     </Pressable>
   </View>

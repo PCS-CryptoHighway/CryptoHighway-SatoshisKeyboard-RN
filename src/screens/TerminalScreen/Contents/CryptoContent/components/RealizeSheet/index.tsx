@@ -1,0 +1,239 @@
+import React, { useCallback, useMemo } from 'react';
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { useUnrealizedPnl } from '../../../../../../hook/useUnrealizedPnl';
+import {
+  useMarketFeed,
+  useCloseAllPositions,
+} from '../../../../../../hook/market/market.hook';
+import { IPosition } from '../../../../../../services/market/market.types';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../../../utils/metrics';
+
+// ── Color tokens ─────────────────────────────────────────
+const C = {
+  bg: '#031822',
+  green: '#32D77E',
+  red: '#FF3B30',
+  neutral: 'rgba(255, 255, 255, 0.5)',
+  white: '#FFFFFF',
+  cardBg: 'rgba(255, 255, 255, 0.05)',
+  divider: 'rgba(255, 255, 255, 0.1)',
+  label: 'rgba(255, 255, 255, 0.6)',
+  bodyText: 'rgba(255, 255, 255, 0.5)',
+};
+
+const getPnlColor = (pnl: number) => {
+  if (pnl === 0) return C.neutral;
+  return pnl > 0 ? C.green : C.red;
+};
+
+const formatPnl = (pnl: number): string => {
+  if (pnl === 0) return '$0.00';
+  const abs = Math.abs(pnl);
+  const sign = pnl > 0 ? '+' : '-';
+  return `${sign}$${abs.toFixed(2)}`;
+};
+
+// ── Props ────────────────────────────────────────────────
+interface RealizeSheetProps {
+  visible: boolean;
+  onClose: () => void;
+}
+
+const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
+  const { unrealizedPnlUsd } = useUnrealizedPnl();
+  const { data: positionsData } = useMarketFeed('positions');
+  const { closeAll, isClosing } = useCloseAllPositions();
+
+  // Get open positions count
+  const openCount = useMemo(() => {
+    if (!positionsData?.pages) return 0;
+    return positionsData.pages.reduce(
+      (sum, page) => sum + (page.data as IPosition[]).length,
+      0,
+    );
+  }, [positionsData]);
+
+  const pnl = parseFloat(unrealizedPnlUsd) || 0;
+  const pnlColor = getPnlColor(pnl);
+  const positionWord = openCount === 1 ? 'position' : 'positions';
+
+  const handleRealize = useCallback(() => {
+    closeAll();
+    // Give optimistic UI time to clear, then dismiss sheet
+    setTimeout(() => {
+      onClose();
+    }, 500);
+  }, [closeAll, onClose]);
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={onClose}
+    >
+      <Pressable style={styles.backdrop} onPress={onClose}>
+        <Pressable style={styles.sheet} onPress={() => {}}>
+          {/* Drag indicator */}
+          <View style={styles.handle} />
+
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* Icon */}
+            <Text style={[styles.icon, { color: pnlColor }]}>♻️</Text>
+
+            {/* Title */}
+            <Text style={styles.title}>Realize All Positions</Text>
+
+            {/* Info Card */}
+            <View style={styles.infoCard}>
+              <View style={styles.infoRow}>
+                <Text style={styles.infoLabel}>Open Positions</Text>
+                <Text style={styles.infoValue}>{openCount}</Text>
+              </View>
+              <View style={styles.divider} />
+              <View style={styles.infoRow}>
+                <Text style={styles.infoLabel}>Unrealized PNL</Text>
+                <Text style={[styles.infoValue, { color: pnlColor }]}>
+                  {formatPnl(pnl)}
+                </Text>
+              </View>
+            </View>
+
+            {/* Explanation */}
+            <Text style={styles.explanation}>
+              {`This will close all ${openCount} open ${positionWord} at current market prices. Your realized profit or loss will be reflected in your wallet balance.`}
+            </Text>
+
+            {/* Action Button */}
+            <Pressable
+              style={[
+                styles.actionButton,
+                { backgroundColor: pnlColor },
+                isClosing && styles.actionButtonDisabled,
+              ]}
+              onPress={handleRealize}
+              disabled={isClosing}
+            >
+              {isClosing ? (
+                <ActivityIndicator color={C.white} />
+              ) : (
+                <Text style={styles.actionButtonText}>
+                  Yes, Realize All
+                </Text>
+              )}
+            </Pressable>
+          </ScrollView>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+};
+
+export default React.memo(RealizeSheet);
+
+// ── Styles ───────────────────────────────────────────────
+const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'flex-end',
+  },
+  sheet: {
+    backgroundColor: C.bg,
+    borderTopLeftRadius: moderateScale(24),
+    borderTopRightRadius: moderateScale(24),
+    paddingTop: verticalScale(12),
+    maxHeight: '50%',
+  },
+  handle: {
+    width: moderateScale(40),
+    height: moderateScale(4),
+    borderRadius: 2,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    alignSelf: 'center',
+    marginBottom: verticalScale(8),
+  },
+  scrollContent: {
+    alignItems: 'center',
+    paddingTop: verticalScale(16),
+    paddingBottom: verticalScale(36),
+    gap: verticalScale(20),
+  },
+  icon: {
+    fontSize: moderateScale(52),
+    marginTop: verticalScale(8),
+  },
+  title: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(20),
+    color: C.white,
+  },
+  infoCard: {
+    backgroundColor: C.cardBg,
+    borderRadius: moderateScale(12),
+    padding: moderateScale(16),
+    marginHorizontal: horizontalScale(24),
+    width: '100%',
+    paddingHorizontal: horizontalScale(40),
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  infoLabel: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(14),
+    color: C.label,
+  },
+  infoValue: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(14),
+    color: C.white,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: C.divider,
+    marginVertical: verticalScale(12),
+  },
+  explanation: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(13),
+    color: C.bodyText,
+    textAlign: 'center',
+    marginHorizontal: horizontalScale(32),
+    lineHeight: moderateScale(20),
+  },
+  actionButton: {
+    borderRadius: moderateScale(12),
+    paddingVertical: verticalScale(14),
+    marginHorizontal: horizontalScale(32),
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    paddingHorizontal: horizontalScale(32),
+  },
+  actionButtonDisabled: {
+    opacity: 0.6,
+  },
+  actionButtonText: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(16),
+    color: C.white,
+  },
+});

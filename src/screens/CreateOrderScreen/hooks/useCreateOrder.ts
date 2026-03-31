@@ -68,6 +68,7 @@ export const useCreateOrder = (
   const didSubmitRef = useRef(false);
 
   useEffect(() => {
+    reset();
     setSymbol(symbol);
     setSide(initialSide);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

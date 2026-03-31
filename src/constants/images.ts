@@ -38,3 +38,8 @@ export const IMAGES = {
   rank5: require('../assets/images/rank-5.png'),
   rank: require('../assets/images/rank.png'),
 };
+
+export const REMOTE_IMAGES = {
+  walletHeroCat:
+    'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/app%2Fwallet-hero-cat.png?alt=media',
+};

@@ -1,319 +1,526 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
+  Alert,
+  Image,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
-  ActivityIndicator,
 } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import BackHeader from '../../../components/BackHeader';
 import { ProfileStackParamList } from '../../../navigations/types';
 import { useWallet } from '../../../hook/profile/profile.hook';
+import { useUserItems } from '../../../hook/inventory/inventory.hook';
+import { useStrategyMode } from './hooks/useWalletSettings';
+import { formatNumberShort } from '../../../utils/price';
+import { REMOTE_IMAGES } from '../../../constants/images';
 import {
-  DistributionType,
-  WalletMode,
-  WalletPool,
-} from '../../../services/profile/profile.types';
-import PixelToggle from './components/PixelToggle';
-import PoolBalanceCard from './components/PoolBalanceCard';
-import DistributionEditor from './components/DistributionEditor';
-import { useWalletSettings } from './hooks/useWalletSettings';
-import { DistributionDraft } from './types';
-import { useTranslation } from 'react-i18next';
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../utils/metrics';
+import S, { WALLET_COLORS as C } from './styles';
 
-const POOLS: WalletPool[] = ['MAIN', 'ACTIVITY', 'TERMINAL', 'MARKET'];
-const MODE_OPTIONS: WalletMode[] = ['CROSS', 'ISOLATED'];
-const DISTRIBUTION_OPTIONS: DistributionType[] = ['MANUAL', 'AUTOMATIC'];
-
-const EMPTY_DRAFT: DistributionDraft = {
-  MAIN: 100,
-  ACTIVITY: 0,
-  TERMINAL: 0,
-  MARKET: 0,
-};
+// ═══════════════════════════════════════════════════════════
+// WALLET SCREEN — Barbell Strategy + Real Data
+// ═══════════════════════════════════════════════════════════
 
 const WalletScreen = () => {
-  const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
-  const { data: wallet, isLoading: isWalletLoading } = useWallet();
-  const { setModeMutation, setDistributionMutation } = useWalletSettings();
+  const { data: wallet, isLoading } = useWallet();
+  const strategyMutation = useStrategyMode();
+  const { data: itemPages } = useUserItems();
 
-  const [distributionDraft, setDistributionDraft] =
-    useState<DistributionDraft>(EMPTY_DRAFT);
-  const [validationError, setValidationError] = useState<string>('');
+  const isBarbell = wallet?.strategyMode === 'BARBELL';
+  const isBusy = strategyMutation.isPending;
 
-  useEffect(() => {
-    if (!wallet) {
-      return;
-    }
-
-    if (wallet.distributions?.length) {
-      const next: DistributionDraft = { ...EMPTY_DRAFT };
-      wallet.distributions.forEach(dist => {
-        next[dist.pool] = dist.percentage;
-      });
-      setDistributionDraft(next);
-      return;
-    }
-
-    setDistributionDraft(EMPTY_DRAFT);
-  }, [wallet]);
-
-  const totalBalance = useMemo(
+  // ── Balances ────────────────────────────────────────────
+  const generalBalance = useMemo(
     () => Number(wallet?.usdBalance ?? 0),
     [wallet?.usdBalance],
   );
 
-  const distributionSum = useMemo(
-    () => POOLS.reduce((sum, pool) => sum + (distributionDraft[pool] ?? 0), 0),
-    [distributionDraft],
+  const terminalBalance = useMemo(
+    () => (isBarbell ? Math.floor(generalBalance * 0.9) : generalBalance),
+    [isBarbell, generalBalance],
   );
 
-  const isBusy = setModeMutation.isPending || setDistributionMutation.isPending;
+  const cryptoBalance = useMemo(
+    () => (isBarbell ? Math.floor(generalBalance * 0.1) : 0),
+    [isBarbell, generalBalance],
+  );
 
-  const handleModeChange = (mode: WalletMode) => {
-    if (!wallet || mode === wallet.mode || isBusy) {
-      return;
-    }
+  // ── Items: flatten, aggregate by name, sort by quantity desc ──
+  const sortedItems = useMemo(() => {
+    if (!itemPages?.pages) return [];
+    const allItems = itemPages.pages.flatMap(page => page.data);
 
-    setModeMutation.mutate({
-      mode,
-      distributionType:
-        mode === 'ISOLATED' ? wallet.distributionType : undefined,
+    // Aggregate by itemId (same item, sum quantities)
+    const map = new Map<
+      string,
+      { name: string; imageUrl: string; quantity: number }
+    >();
+
+    allItems.forEach(item => {
+      const existing = map.get(item.itemId);
+      if (existing) {
+        existing.quantity += item.quantity;
+      } else {
+        map.set(item.itemId, {
+          name: item.name,
+          imageUrl: item.imageUrl,
+          quantity: item.quantity,
+        });
+      }
     });
-  };
 
-  const handleDistributionTypeChange = (distributionType: DistributionType) => {
-    if (!wallet || wallet.mode !== 'ISOLATED' || isBusy) {
-      return;
+    return Array.from(map.values()).sort((a, b) => b.quantity - a.quantity);
+  }, [itemPages]);
+
+  const totalItemCount = useMemo(
+    () => sortedItems.reduce((sum, i) => sum + i.quantity, 0),
+    [sortedItems],
+  );
+
+  // ── Toggle Handler ──────────────────────────────────────
+  const handleToggle = useCallback(() => {
+    if (isBusy) return;
+    const nextMode = isBarbell ? 'SIGNAL_FOLLOW' : 'BARBELL';
+    if (nextMode === 'SIGNAL_FOLLOW') {
+      Alert.alert(
+        'Barbell Strategy',
+        "Barbell Strategy'yi kapatmak açık market pozisyonlarınızı otomatik kapatacaktır. Devam etmek istiyor musunuz?",
+        [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Continue',
+            style: 'destructive',
+            onPress: () => strategyMutation.mutate({ mode: 'SIGNAL_FOLLOW' }),
+          },
+        ],
+      );
+    } else {
+      strategyMutation.mutate({ mode: 'BARBELL' });
     }
+  }, [isBarbell, isBusy, strategyMutation]);
 
-    if (distributionType === wallet.distributionType) {
-      return;
-    }
+  // ── State ───────────────────────────────────────────────
+  const [itemsExpanded, setItemsExpanded] = useState(false);
+  const [cryptoExpanded, setCryptoExpanded] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
-    setModeMutation.mutate({
-      mode: wallet.mode,
-      distributionType,
-    });
-  };
-
-  const handleDistributionDelta = (pool: WalletPool, delta: number) => {
-    if (wallet?.mode !== 'ISOLATED' || isBusy) {
-      return;
-    }
-
-    setDistributionDraft(prev => {
-      const currentValue = prev[pool] ?? 0;
-      const nextValue = Math.max(0, Math.min(100, currentValue + delta));
-      return { ...prev, [pool]: nextValue };
-    });
-  };
-
-  const handleSaveDistribution = () => {
-    if (!wallet || wallet.mode !== 'ISOLATED' || isBusy) {
-      return;
-    }
-
-    if (distributionSum !== 100) {
-      setValidationError('Toplam dagilim %100 olmali.');
-      return;
-    }
-
-    setValidationError('');
-    setDistributionMutation.mutate({
-      distributions: POOLS.map(pool => ({
-        pool,
-        percentage: distributionDraft[pool] ?? 0,
-      })),
-    });
-  };
-
-  const modeError = setModeMutation.error?.message;
-  const distributionError = setDistributionMutation.error?.message;
+  // ── Loading ─────────────────────────────────────────────
+  if (isLoading) {
+    return (
+      <View style={S.screen}>
+        <BackHeader
+          onPress={() => navigation.goBack()}
+          style={S.backHeader}
+          title="Wallet"
+        />
+        <View style={S.loadingContainer}>
+          <ActivityIndicator size="large" color={C.ACCENT} />
+        </View>
+      </View>
+    );
+  }
 
   return (
-    <View style={styles.screen}>
+    <View style={S.screen}>
       <BackHeader
         onPress={() => navigation.goBack()}
-        style={styles.backHeader}
-        title={t('walletScreen.title')}
+        style={S.backHeader}
+        title="Wallet"
       />
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.panel}>
-          <Text style={styles.panelLabel}>TOTAL BALANCE</Text>
-          <Text style={styles.balanceText}>{totalBalance.toFixed(2)} USD</Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>MODE SWITCH</Text>
-          <PixelToggle
-            options={MODE_OPTIONS}
-            value={wallet?.mode ?? 'CROSS'}
-            onChange={handleModeChange}
-            disabled={isBusy || !wallet}
-          />
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>DISTRIBUTION TYPE</Text>
-          <PixelToggle
-            options={DISTRIBUTION_OPTIONS}
-            value={wallet?.distributionType ?? 'MANUAL'}
-            onChange={handleDistributionTypeChange}
-            disabled={isBusy || wallet?.mode !== 'ISOLATED'}
-          />
-          {wallet?.mode !== 'ISOLATED' ? (
-            <Text style={styles.hintText}>
-              DISTRIBUTION SETTINGS ONLY ACTIVE IN ISOLATED MODE
-            </Text>
-          ) : null}
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>POOL BALANCES</Text>
-          <View style={styles.poolGrid}>
-            {POOLS.map(pool => (
-              <PoolBalanceCard
-                key={pool}
-                poolBalance={wallet?.poolBalances?.find(p => p.pool === pool)}
-              />
-            ))}
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>AUTO DISTRIBUTION (%)</Text>
-          <DistributionEditor
-            pools={POOLS}
-            draft={distributionDraft}
-            onChange={handleDistributionDelta}
-            disabled={wallet?.mode !== 'ISOLATED' || isBusy}
-          />
-
-          <Text
-            style={[
-              styles.sumText,
-              distributionSum === 100 ? styles.sumOk : styles.sumWarn,
+      <ScrollView contentContainerStyle={S.scroll}>
+        {/* ── 1. Hero Balance Card ───────────────────── */}
+        <View style={S.heroCard}>
+          <LinearGradient
+            colors={[
+              C.HERO_GRADIENT_START,
+              C.HERO_GRADIENT_MID,
+              C.HERO_GRADIENT_END,
             ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={S.heroGradient}
           >
-            TOTAL: {distributionSum}%
-          </Text>
-
-          <Pressable
-            style={[styles.saveButton, (wallet?.mode !== 'ISOLATED' || isBusy) && styles.buttonDisabled]}
-            onPress={handleSaveDistribution}
-            disabled={wallet?.mode !== 'ISOLATED' || isBusy}
-          >
-            {isBusy ? (
-              <ActivityIndicator size="small" color="#adff2f" />
-            ) : (
-              <Text style={styles.saveButtonText}>SAVE DISTRIBUTION</Text>
-            )}
-          </Pressable>
-
-          {validationError ? <Text style={styles.errorText}>{validationError}</Text> : null}
-          {modeError ? <Text style={styles.errorText}>{modeError}</Text> : null}
-          {distributionError ? <Text style={styles.errorText}>{distributionError}</Text> : null}
+            <View style={S.heroGlow} />
+            <View style={S.heroCatContainer}>
+              <Image
+                source={{ uri: REMOTE_IMAGES.walletHeroCat }}
+                style={S.heroCatImage}
+              />
+            </View>
+            <View style={S.heroBalanceContainer}>
+              <Text style={S.heroBalance}>
+                ${formatNumberShort(generalBalance)}
+              </Text>
+              <Text style={S.heroChange}>Total Balance</Text>
+            </View>
+          </LinearGradient>
         </View>
 
-        {isWalletLoading ? <ActivityIndicator size="small" color="#adff2f" /> : null}
+        {/* ── 2. Barbell Strategy Card ───────────────── */}
+        <View style={S.barbellCard}>
+          <View style={S.barbellLeft}>
+            <View style={S.barbellTitleRow}>
+              <Text style={S.barbellTitle}>Barbell Strategy</Text>
+              <Text style={S.barbellStar}>★</Text>
+            </View>
+            <Text
+              style={[
+                S.barbellSubtitle,
+                isBarbell ? S.barbellActive : S.barbellInactive,
+              ]}
+            >
+              {isBarbell ? 'Aktif' : 'Pasif'}
+            </Text>
+          </View>
+          <Pressable onPress={() => setShowInfo(true)} style={sheetS.infoBtn}>
+            <Text style={sheetS.infoBtnIcon}>ℹ</Text>
+          </Pressable>
+          {isBusy ? (
+            <ActivityIndicator size="small" color={C.ACCENT} />
+          ) : (
+            <Pressable onPress={handleToggle}>
+              <View
+                style={[
+                  S.toggleTrack,
+                  isBarbell ? S.toggleTrackOn : S.toggleTrackOff,
+                ]}
+              >
+                <View
+                  style={[
+                    S.toggleThumb,
+                    { alignSelf: isBarbell ? 'flex-end' : 'flex-start' },
+                  ]}
+                />
+              </View>
+            </Pressable>
+          )}
+        </View>
+
+        {/* ── 3a. ActivityTerminal ─────────────────── */}
+        <CategoryCard
+          name="ActivityTerminal"
+          balance={`$${formatNumberShort(generalBalance)}`}
+        />
+
+        {/* ── 3b. ReaderSignals ─────────────────────── */}
+        <CategoryCard
+          name="ReaderSignals"
+          balance={`$${formatNumberShort(terminalBalance)}`}
+          badge={isBarbell ? '90%' : undefined}
+        />
+
+        {/* ── 3c. Crypto ─────────────────────────────── */}
+        <View style={S.categoryCard}>
+          <View style={S.categoryHeader}>
+            <View style={S.categoryDot} />
+            <Text style={S.categoryName}>CryptoMarket</Text>
+            {isBarbell && (
+              <View style={badgeS.badge}>
+                <Text style={badgeS.badgeText}>10%</Text>
+              </View>
+            )}
+          </View>
+          <Text style={S.categoryBalance}>
+            ${formatNumberShort(cryptoBalance)}
+          </Text>
+          {!isBarbell && (
+            <Text style={S.emptyText}>
+              Barbell Strategy aktif değil
+            </Text>
+          )}
+          {isBarbell && (
+            <>
+              <Pressable
+                style={S.expandRow}
+                onPress={() => setCryptoExpanded(p => !p)}
+              >
+                <Text style={S.expandLabel}>Açık Pozisyonlar</Text>
+                <Text style={S.expandToggle}>
+                  {cryptoExpanded ? 'Gizle' : 'Göster'}
+                </Text>
+              </Pressable>
+              {cryptoExpanded && (
+                <Text style={S.emptyText}>
+                  Henüz açık pozisyon yok
+                </Text>
+              )}
+            </>
+          )}
+        </View>
+
+        {/* ── 3d. Item ───────────────────────────────── */}
+        <View style={S.categoryCard}>
+          <View style={S.categoryHeader}>
+            <View style={S.categoryDot} />
+            <Text style={S.categoryName}>Item</Text>
+          </View>
+          <Text style={S.categoryBalance}>
+            {totalItemCount} adet
+          </Text>
+          <Pressable
+            style={S.expandRow}
+            onPress={() => setItemsExpanded(p => !p)}
+          >
+            <Text style={S.expandLabel}>Sahip Olduğunuz Item'ler</Text>
+            <Text style={S.expandToggle}>
+              {itemsExpanded ? 'Gizle' : 'Göster'}
+            </Text>
+          </Pressable>
+          {itemsExpanded && (
+            <View>
+              {sortedItems.length === 0 ? (
+                <Text style={S.emptyText}>Henüz item yok</Text>
+              ) : (
+                sortedItems.map(item => (
+                  <ItemRow
+                    key={item.name}
+                    imageUrl={item.imageUrl}
+                    name={item.name}
+                    sub=""
+                    value={`${item.quantity} adet`}
+                  />
+                ))
+              )}
+            </View>
+          )}
+        </View>
       </ScrollView>
+
+      {/* ═══════════════════════════════════════════════ */}
+      {/* BARBELL INFO SHEET                              */}
+      {/* ═══════════════════════════════════════════════ */}
+      <Modal
+        visible={showInfo}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowInfo(false)}
+      >
+        <Pressable
+          style={sheetS.backdrop}
+          onPress={() => setShowInfo(false)}
+        >
+          <Pressable style={sheetS.sheet} onPress={() => {}}>
+            <View style={sheetS.handle} />
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={sheetS.sheetScroll}
+            >
+              <View style={sheetS.headerRow}>
+                <Text style={sheetS.headerIcon}>⚖️</Text>
+                <Text style={sheetS.headerTitle}>Barbell Strategy</Text>
+              </View>
+
+              <InfoCard
+                icon="📖"
+                title="What is Barbell Strategy?"
+                body={"Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır."}
+              />
+
+              <InfoCard
+                icon="🎯"
+                title="Why Does CryptoHighway Use It?"
+                body={"Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun."}
+              />
+
+              <InfoCard
+                icon="⚙️"
+                title="How Does It Work?"
+                body={"Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır."}
+              />
+
+              <InfoCard
+                icon="🧠"
+                title="What Will You Learn?"
+                body={"• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin."}
+              />
+
+              <InfoCard
+                icon="🌍"
+                title="Real-World Application"
+                body={"Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi gerçek piyasa koşullarında, gerçek bakiyeyle ama kontrollü risk altında deneyimleme fırsatı sunar."}
+              />
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   );
 };
 
 export default WalletScreen;
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#020503',
+// ═══════════════════════════════════════════════════════════
+// SUB-COMPONENTS
+// ═══════════════════════════════════════════════════════════
+
+interface CategoryCardProps {
+  name: string;
+  balance: string;
+  badge?: string;
+}
+
+const CategoryCard = ({ name, balance, badge }: CategoryCardProps) => (
+  <View style={S.categoryCard}>
+    <View style={S.categoryHeader}>
+      <View style={S.categoryDot} />
+      <Text style={S.categoryName}>{name}</Text>
+      {badge && (
+        <View style={badgeS.badge}>
+          <Text style={badgeS.badgeText}>{badge}</Text>
+        </View>
+      )}
+    </View>
+    <Text style={S.categoryBalance}>{balance}</Text>
+  </View>
+);
+
+interface ItemRowProps {
+  imageUrl: string;
+  name: string;
+  sub: string;
+  value: string;
+}
+
+const ItemRow = ({ imageUrl, name, sub, value }: ItemRowProps) => (
+  <View style={S.listItem}>
+    <View style={S.listItemIcon}>
+      <Image source={{ uri: imageUrl }} style={S.listItemImage} />
+    </View>
+    <View style={S.listItemInfo}>
+      <Text style={S.listItemName}>{name}</Text>
+      {sub ? <Text style={S.listItemSub}>{sub}</Text> : null}
+    </View>
+    <Text style={S.listItemValue}>{value}</Text>
+  </View>
+);
+
+// ── Info Card (for sheet) ─────────────────────────────────
+interface InfoCardProps {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+const InfoCard = ({ icon, title, body }: InfoCardProps) => (
+  <View style={sheetS.card}>
+    <View style={sheetS.cardHeader}>
+      <Text style={sheetS.cardIcon}>{icon}</Text>
+      <Text style={sheetS.cardTitle}>{title}</Text>
+    </View>
+    <Text style={sheetS.cardBody}>{body}</Text>
+  </View>
+);
+
+// ═══════════════════════════════════════════════════════════
+// BADGE STYLES
+// ═══════════════════════════════════════════════════════════
+
+const badgeS = StyleSheet.create({
+  badge: {
+    marginLeft: horizontalScale(8),
+    backgroundColor: 'rgba(45,212,168,0.15)',
+    paddingHorizontal: horizontalScale(8),
+    paddingVertical: verticalScale(2),
+    borderRadius: moderateScale(6),
   },
-  backHeader: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
+  badgeText: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(11),
+    color: '#2DD4A8',
   },
-  content: {
-    padding: 16,
-    paddingBottom: 32,
-  },
-  panel: {
-    borderWidth: 2,
-    borderColor: '#2f8f49',
-    backgroundColor: '#041108',
-    padding: 16,
-    marginBottom: 16,
-  },
-  panelLabel: {
-    color: '#78c98b',
-    fontFamily: 'monospace',
-    fontSize: 11,
-    letterSpacing: 2,
-    marginBottom: 10,
-  },
-  balanceText: {
-    color: '#adff2f',
-    fontFamily: 'monospace',
-    fontSize: 28,
-    fontWeight: '700',
-  },
-  section: {
-    marginBottom: 18,
-  },
-  sectionTitle: {
-    color: '#c7ffd0',
-    fontFamily: 'monospace',
-    fontSize: 12,
-    letterSpacing: 1,
-    marginBottom: 8,
-  },
-  hintText: {
-    color: '#5c8f68',
-    fontFamily: 'monospace',
-    fontSize: 10,
-    marginTop: 6,
-  },
-  poolGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-  sumText: {
-    fontFamily: 'monospace',
-    fontSize: 12,
-    marginTop: 6,
-    marginBottom: 10,
-  },
-  sumOk: {
-    color: '#adff2f',
-  },
-  sumWarn: {
-    color: '#ffcf40',
-  },
-  saveButton: {
-    borderWidth: 2,
-    borderColor: '#2f8f49',
-    backgroundColor: '#0a2b12',
-    paddingVertical: 12,
+});
+
+// ═══════════════════════════════════════════════════════════
+// SHEET STYLES
+// ═══════════════════════════════════════════════════════════
+
+const ACCENT = '#2DD4A8';
+
+const sheetS = StyleSheet.create({
+  infoBtn: {
+    width: moderateScale(32),
+    height: moderateScale(32),
+    borderRadius: moderateScale(16),
+    justifyContent: 'center',
     alignItems: 'center',
+    marginRight: horizontalScale(8),
   },
-  buttonDisabled: {
-    opacity: 0.45,
+  infoBtnIcon: {
+    fontSize: moderateScale(20),
+    color: ACCENT,
+    opacity: 0.7,
   },
-  saveButtonText: {
-    color: '#adff2f',
-    fontFamily: 'monospace',
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+    justifyContent: 'flex-end',
   },
-  errorText: {
-    color: '#ff6c6c',
-    fontFamily: 'monospace',
-    fontSize: 11,
-    marginTop: 8,
+  sheet: {
+    backgroundColor: '#0A0E12',
+    borderTopLeftRadius: moderateScale(24),
+    borderTopRightRadius: moderateScale(24),
+    paddingTop: verticalScale(12),
+    maxHeight: '85%',
+  },
+  sheetScroll: {
+    paddingHorizontal: horizontalScale(20),
+    paddingBottom: verticalScale(40),
+  },
+  handle: {
+    width: moderateScale(40),
+    height: moderateScale(4),
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    alignSelf: 'center',
+    marginBottom: verticalScale(20),
+  },
+  headerRow: {
+    alignItems: 'center',
+    marginBottom: verticalScale(24),
+  },
+  headerIcon: {
+    fontSize: moderateScale(44),
+    marginBottom: verticalScale(8),
+  },
+  headerTitle: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(22),
+    color: '#FFFFFF',
+  },
+  card: {
+    backgroundColor: 'rgba(255,255,255,0.05)',
+    borderRadius: moderateScale(12),
+    padding: moderateScale(16),
+    marginBottom: verticalScale(12),
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: verticalScale(8),
+  },
+  cardIcon: {
+    fontSize: moderateScale(16),
+    marginRight: horizontalScale(8),
+  },
+  cardTitle: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(16),
+    color: '#FFFFFF',
+  },
+  cardBody: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(14),
+    color: 'rgba(255,255,255,0.75)',
+    lineHeight: moderateScale(22),
   },
 });

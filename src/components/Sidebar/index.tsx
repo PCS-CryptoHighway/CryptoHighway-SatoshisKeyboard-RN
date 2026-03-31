@@ -279,12 +279,20 @@ const Sidebar = () => {
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.rift')}
                 locked={true}
+                onPress={() => {
+                  close();
+                  navigation.navigate('ModulePro');
+                }}
               />
               <SectionItem
                 iconName="chart-tree-line"
                 iconColor={COLORS.white60}
                 label={t('sidebar.sections.games.fall')}
                 locked={true}
+                onPress={() => {
+                  close();
+                  navigation.navigate('ModulePro');
+                }}
               />
             </View>
 

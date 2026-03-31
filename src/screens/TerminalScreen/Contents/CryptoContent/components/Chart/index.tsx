@@ -26,11 +26,15 @@ const Chart = () => {
 
   const [isWebViewReady, setIsWebViewReady] = useState(false);
 
+  // Map 'All' to '1w' with large limit for all-time view
+  const actualInterval = selectedInterval === 'All' ? '1w' : selectedInterval;
+  const actualLimit = selectedInterval === 'All' ? 1000 : 300;
+
   const { candles, isLoading, isLoadingMore, loadMore, hasMore } =
     useBinanceChart({
       symbol: selectedSymbol,
-      interval: selectedInterval as any,
-      limit: 300,
+      interval: actualInterval as any,
+      limit: actualLimit,
     });
 
   const isDark = theme.mode === 'dark';
@@ -67,7 +71,7 @@ const Chart = () => {
     
     const formatTime = (time) => {
         const date = new Date(time * 1000);
-        const interval = '${selectedInterval}';
+        const interval = '${actualInterval}';
         if (interval === '1w') {
              return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: '2-digit' });
         }
@@ -105,7 +109,8 @@ const Chart = () => {
       rightPriceScale: {
         visible: true,
         borderVisible: false,
-        autoScale: true, 
+        autoScale: true,
+        mode: 1,
         scaleMargins: { top: 0.1, bottom: 0.1 },
       },
       crosshair: {
@@ -209,12 +214,7 @@ const Chart = () => {
         activeSeries.setData(rawOHLC.map(toLineData));
       }
       resetScale();
-      const len = rawOHLC.length;
-      if (len >= 60) {
-        chart.timeScale().setVisibleLogicalRange({ from: len - 60, to: len + 5 });
-      } else {
-        chart.timeScale().fitContent();
-      }
+      chart.timeScale().fitContent();
       window.loadingComplete();
     };
 
@@ -259,7 +259,7 @@ const Chart = () => {
     topColor,
     bottomColor,
     crosshairColor,
-    selectedInterval,
+    actualInterval,
   ]);
 
   const injectedSymbolRef = useRef<string | null>(null);

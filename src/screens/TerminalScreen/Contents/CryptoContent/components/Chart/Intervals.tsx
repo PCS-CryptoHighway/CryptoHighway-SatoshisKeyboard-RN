@@ -6,7 +6,7 @@ import { COLORS } from '../../../../../../theme/colors';
 import { moderateScale } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
 
-const INTERVALS = ['1m', '1h', '4h', '1d', '1w'];
+const INTERVALS = ['1s', '1m', '1h', '1d', '1w', 'All'];
 
 const Intervals = () => {
   const selectedInterval = useCryptoContentStore(
@@ -29,7 +29,6 @@ const Intervals = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Int.</Text>
       {INTERVALS.map(interval => (
         <IntervalItem
           key={interval}

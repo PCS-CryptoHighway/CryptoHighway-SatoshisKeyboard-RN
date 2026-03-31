@@ -1,11 +1,23 @@
-import React, { useEffect, useRef, useMemo, useCallback } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useRef, useMemo, useCallback, useState } from 'react';
+import {
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import styles from './styles';
 import Spacer from '../../../../components/Spacer';
-import { verticalScale } from '../../../../utils/metrics';
+import {
+  horizontalScale,
+  moderateScale,
+  verticalScale,
+} from '../../../../utils/metrics';
 import Symbols from './components/Symbols';
 import SymbolStats from './components/SymbolStats';
 import Chart from './components/Chart';
+import UPnlBar from './components/UPnlBar';
+import RealizeSheet from './components/RealizeSheet';
 import TradeList from './components/TradeList';
 import { useCryptoContentController } from './hooks/useCryptoContentController';
 import { useCryptoContentStore } from './stores/cryptoContent.store';
@@ -14,10 +26,12 @@ import Button from '../../../../components/Button';
 import { COLORS } from '../../../../theme/colors';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useTerminalStore } from '../../store/terminalStore';
+import { useWallet } from '../../../../hook/profile/profile.hook';
 
 const CryptoContent = () => {
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
-  const { navigateTo } = useAppNavigation();
+  const { navigateTo, navigation } = useAppNavigation();
+  const { data: wallet } = useWallet();
   const {
     listRef,
     tradeFilter,
@@ -29,6 +43,10 @@ const CryptoContent = () => {
   const scrollToTopTrigger = useTerminalStore(s => s.scrollToTopTrigger);
   const scrollOffsetRef = useRef(0);
   const isFirstMount = useRef(true);
+
+  // ── Barbell gate sheet ──────────────────────────────────
+  const [showBarbellSheet, setShowBarbellSheet] = useState(false);
+  const [showRealizeSheet, setShowRealizeSheet] = useState(false);
 
   const handleScroll = useCallback((event: any) => {
     scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
@@ -48,10 +66,37 @@ const CryptoContent = () => {
     }
   }, [scrollToTopTrigger, listRef]);
 
+  const isBarbell = wallet?.strategyMode === 'BARBELL';
+
+  const handleTrade = useCallback(
+    (side: 'LONG' | 'SHORT') => {
+      if (!isBarbell) {
+        setShowBarbellSheet(true);
+        return;
+      }
+      navigateTo('CreateOrderScreen', {
+        symbol: selectedSymbol,
+        initialSide: side,
+      });
+    },
+    [isBarbell, navigateTo, selectedSymbol],
+  );
+
+  const handleGoToWallet = useCallback(() => {
+    setShowBarbellSheet(false);
+    // Navigate to Profile tab → then Wallet screen inside it
+    (navigation as any).navigate('Profile', { screen: 'Wallet' });
+  }, [navigation]);
+
+  const handleOpenRealize = useCallback(() => {
+    setShowRealizeSheet(true);
+  }, []);
+
   const listHeaderComponent = useMemo(
     () => (
       <View style={styles.listHeader}>
         <SymbolStats />
+        <UPnlBar onPress={handleOpenRealize} />
         <Spacer height={verticalScale(12)} />
         <View
           onTouchStart={handleChartTouchStart}
@@ -64,31 +109,21 @@ const CryptoContent = () => {
         <View style={styles.actionContainer}>
           <Button
             style={[styles.actionButton, styles.actionButtonText]}
-            label={'Long'}
-            onPress={() =>
-              navigateTo('CreateOrderScreen', {
-                symbol: selectedSymbol,
-                initialSide: 'LONG',
-              })
-            }
-            color={[COLORS.tradeBuyDim, COLORS.tradeBuy]}
+            label={'S'}
+            onPress={() => handleTrade('SHORT')}
+            color={[COLORS.tradeSellDim, COLORS.tradeSell]}
           />
           <Button
             style={[styles.actionButton, styles.actionButtonText]}
-            label={'Short'}
-            onPress={() =>
-              navigateTo('CreateOrderScreen', {
-                symbol: selectedSymbol,
-                initialSide: 'SHORT',
-              })
-            }
-            color={[COLORS.tradeSellDim, COLORS.tradeSell]}
+            label={'L'}
+            onPress={() => handleTrade('LONG')}
+            color={[COLORS.tradeBuyDim, COLORS.tradeBuy]}
           />
         </View>
         <Spacer height={verticalScale(12)} />
       </View>
     ),
-    [handleChartTouchEnd, handleChartTouchStart, selectedSymbol, navigateTo],
+    [handleChartTouchEnd, handleChartTouchStart, handleTrade, handleOpenRealize],
   );
 
   const stickyHeader = useMemo(() => <TradesFilter />, []);
@@ -96,14 +131,12 @@ const CryptoContent = () => {
   const handleSymbolPress = useCallback(
     (symbol: string) => {
       if (symbol === selectedSymbol) {
-        // Same coin tapped → scroll to top or refresh
         if (scrollOffsetRef.current <= 5) {
           listRef.current?.refetch();
         } else {
           listRef.current?.scrollToTop();
         }
       } else {
-        // Different coin → always scroll to top
         listRef.current?.scrollToTop();
       }
     },
@@ -125,8 +158,96 @@ const CryptoContent = () => {
           onScroll={handleScroll}
         />
       </View>
+
+      {/* ── Barbell Required Bottom Sheet ────────────────── */}
+      <Modal
+        visible={showBarbellSheet}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowBarbellSheet(false)}
+      >
+        <Pressable
+          style={sheetStyles.backdrop}
+          onPress={() => setShowBarbellSheet(false)}
+        >
+          <Pressable style={sheetStyles.sheet} onPress={() => {}}>
+            <View style={sheetStyles.handle} />
+            <Text style={sheetStyles.icon}>⚡</Text>
+            <Text style={sheetStyles.title}>Barbell Strategy Required</Text>
+            <Text style={sheetStyles.desc}>
+              Activate Barbell Strategy from your Wallet to open positions in
+              CryptoMarket.
+            </Text>
+            <Pressable style={sheetStyles.button} onPress={handleGoToWallet}>
+              <Text style={sheetStyles.buttonText}>Go to Wallet</Text>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* ── Realize All Positions Sheet ───────────────────── */}
+      <RealizeSheet
+        visible={showRealizeSheet}
+        onClose={() => setShowRealizeSheet(false)}
+      />
     </View>
   );
 };
 
 export default React.memo(CryptoContent);
+
+const sheetStyles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'flex-end',
+  },
+  sheet: {
+    backgroundColor: '#0A0E12',
+    borderTopLeftRadius: moderateScale(24),
+    borderTopRightRadius: moderateScale(24),
+    paddingHorizontal: horizontalScale(24),
+    paddingTop: verticalScale(12),
+    paddingBottom: verticalScale(36),
+    alignItems: 'center',
+  },
+  handle: {
+    width: moderateScale(40),
+    height: moderateScale(4),
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    marginBottom: verticalScale(20),
+  },
+  icon: {
+    fontSize: moderateScale(36),
+    marginBottom: verticalScale(12),
+  },
+  title: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(18),
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: verticalScale(8),
+  },
+  desc: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(14),
+    color: 'rgba(255,255,255,0.7)',
+    textAlign: 'center',
+    lineHeight: moderateScale(22),
+    marginBottom: verticalScale(24),
+    paddingHorizontal: horizontalScale(8),
+  },
+  button: {
+    width: '100%',
+    backgroundColor: '#2DD4A8',
+    borderRadius: moderateScale(14),
+    paddingVertical: verticalScale(14),
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: 'Inter-Bold',
+    fontSize: moderateScale(15),
+    color: '#0A0E12',
+  },
+});
