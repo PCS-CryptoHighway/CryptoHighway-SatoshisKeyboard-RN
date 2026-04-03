@@ -3,7 +3,7 @@ import { useSignalProContentStore } from '../stores/signalProContent.store';
 import {
   useCurrentSignal,
   useSignalPositions,
-  useApplySignal,
+  useExecuteSignal,
   useSignalHistory,
   useSignalCards,
 } from '../../../../TerminalScreen/Contents/SignalContent/hooks/signal.hook';
@@ -31,7 +31,7 @@ export const useSignalProContentController = () => {
     isLoading: isLoadingPositions,
     refetch: refetchPositions,
   } = useSignalPositions();
-  const { mutate: applySignal, isPending: isApplying } = useApplySignal();
+  const { mutate: executeSignal, isPending: isExecuting } = useExecuteSignal();
 
   // History tab data
   const {
@@ -87,8 +87,8 @@ export const useSignalProContentController = () => {
     signal,
     positions,
     isLoadingPositions,
-    applySignal,
-    isApplying,
+    executeSignal,
+    isExecuting,
     // History
     historyItems,
     fetchNextHistoryPage,

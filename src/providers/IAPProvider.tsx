@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { LogBox } from 'react-native';
 import { initConnection, endConnection } from 'react-native-iap';
 import { createUILogger } from '../utils/logger';
+
+// Suppress RN-IAP red-screen on emulators without Google Play
+LogBox.ignoreLogs(['[RN-IAP] Failed to initialize IAP connection']);
 
 const logger = createUILogger('Provider:IAP');
 

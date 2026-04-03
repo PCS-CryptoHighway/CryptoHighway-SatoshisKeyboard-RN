@@ -6,12 +6,17 @@ import { verticalScale } from '../../utils/metrics';
 import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
 import { useLFAStore } from '../../store/LFA/LFAStore';
+import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import { styles } from './styles';
 
 const LFAMiniScreen = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const combo = useLFAStore(state => state.combo);
+
+  useAutoClaimOnLeave({
+    getCombo: () => useLFAStore.getState().combo,
+  });
   const cps = useLFAStore(state => state.cps);
   const cpc = useLFAStore(state => state.cpc);
   const clickCount = useLFAStore(state => state.clickCount);

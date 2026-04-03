@@ -23,6 +23,7 @@ import {
   useEquipItem,
   useUnequipItem,
 } from '../../hook/LFA/lfa.hook';
+import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import {
   LFA_ITEMS,
   LFAItemDefinition,
@@ -97,6 +98,10 @@ const LFAScreen = () => {
   const lastWindowTime = useLFAStore(state => state.lastWindowTime);
   const equippedItems = useLFAStore(state => state.equippedItems);
   const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
+
+  useAutoClaimOnLeave({
+    getCombo: () => useLFAStore.getState().combo,
+  });
 
   // ── Ghost UI ───────────────────────────────────────────
   const ghostOpacity = useSharedValue(1);

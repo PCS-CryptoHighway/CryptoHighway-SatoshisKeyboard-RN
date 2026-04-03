@@ -15,12 +15,17 @@ import {
   LASER_CONFIGS,
   LaserTier,
 } from '../../store/LFA/LFA3Store';
+import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import { styles } from './styles';
 
 const LFALaserScreen = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const tick = useLFAGameStore(state => state.tick);
+
+  useAutoClaimOnLeave({
+    getCombo: () => useLFAGameStore.getState().combo,
+  });
 
   // getLaserInvestment for AnimatedProvider
   const ownedLasers = useLFAGameStore(state => state.ownedLasers);

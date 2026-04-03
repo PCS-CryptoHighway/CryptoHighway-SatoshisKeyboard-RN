@@ -11,7 +11,7 @@ import Play from '../../../../../assets/icons/play.svg';
 import Info from '../../../../../assets/icons/info.svg';
 import ArrowRight from '../../../../../assets/icons/arrow-right.svg';
 import { SheetAPI } from '../../../../../store/sheetStore';
-import { useApplySignal } from '../hooks/signal.hook';
+import { useExecuteSignal, useCanExecuteSignal } from '../hooks/signal.hook';
 import { ICurrentSignal, ISignalAsset } from '../services/signal.types';
 import { COLORS } from '../../../../../theme/colors';
 import { useTranslation } from 'react-i18next';
@@ -23,9 +23,12 @@ type TruePositionsCardProps = {
 const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
-  const { mutate: applySignal } = useApplySignal();
+  const { mutate: executeSignalMutation } = useExecuteSignal();
+  const { data: canExecuteData } = useCanExecuteSignal();
   const [labelExpanded, setLabelExpanded] = useState(false);
   const [descExpanded, setDescExpanded] = useState(false);
+
+  const canExecute = canExecuteData?.canExecute ?? true;
 
   const { variableAssets, cashPercentage } = useMemo(() => {
     if (!signal?.assets?.length) {
@@ -43,22 +46,31 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
     return { variableAssets: others, cashPercentage: usdt?.percentage ?? 0 };
   }, [signal]);
 
-  const handleApplySignal = useCallback(() => {
+  const handleExecuteSignal = useCallback(() => {
+    if (!canExecute) {
+      SheetAPI.open(
+        'notice',
+        {
+          title: canExecuteData?.message ?? t('signal.execute.cannotExecute'),
+          autoDismissMs: 3000,
+        },
+        { allowBackdropClose: true },
+      );
+      return;
+    }
     SheetAPI.open(
       'dialog',
       {
-        title: 'Apply Signal',
-        message:
-          'This action will rebalance your True Positions according to the latest signal. Do you want to continue?',
+        title: t('signal.execute.confirmTitle'),
+        message: t('signal.execute.confirmMessage'),
         primary: {
-          label: 'Apply',
+          label: t('signal.execute.confirmButton'),
           onPress: async () => {
-            applySignal();
-            SheetAPI.close('dialog');
+            executeSignalMutation();
           },
         },
         secondary: {
-          label: 'Cancel',
+          label: t('common.close'),
           onPress: async () => {},
         },
       },
@@ -67,7 +79,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
         snapPoints: ['30%'],
       },
     );
-  }, [applySignal]);
+  }, [canExecute, canExecuteData, executeSignalMutation, t]);
 
   return (
     <View style={[styles.card, { backgroundColor: '#00000033' }]}>
@@ -78,13 +90,13 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
             True Position
           </Text>
         </View>
-        <TouchableOpacity 
-          style={styles.executeButton}
-          onPress={handleApplySignal}
+        <TouchableOpacity
+          style={[styles.executeButton, !canExecute && { opacity: 0.4 }]}
+          onPress={handleExecuteSignal}
           activeOpacity={0.8}
           hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
         >
-          <Text style={[styles.goText, { color: '#F7931A' }]}>Execute</Text>
+          <Text style={[styles.goText, { color: '#F7931A' }]}>{t('signal.execute.button')}</Text>
           <View style={{ marginTop: verticalScale(1) }}>
             <ArrowRight
               width={moderateScale(12)}

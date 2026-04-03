@@ -18,6 +18,7 @@ import { useAppInfo } from '../hook/app.hook';
 import { useAppStore } from '../store/appStore';
 import DeviceInfo from 'react-native-device-info';
 import Sidebar from '../components/Sidebar';
+import ConfettiOverlay from '../components/ConfettiOverlay';
 import { COLORS } from '../theme/colors';
 
 /**
@@ -130,6 +131,7 @@ export default function AppNavigator() {
           <Sidebar />
         </NavigationContainer>
         <SheetHost />
+        <ConfettiOverlay />
       </WebSocketProvider>
     </AppProvider>
   );

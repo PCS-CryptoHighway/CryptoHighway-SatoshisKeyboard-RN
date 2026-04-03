@@ -6,6 +6,12 @@ import {
   IPaginatedResponse,
   SignalHistoryParams,
   UpdateSignalRequest,
+  ExecuteSignalData,
+  CanExecuteResponse,
+  SignalProgress,
+  SignalReaction,
+  SignalLeaderboardType,
+  SignalLeaderboardResponse,
 } from './signal.types';
 import { toAppError } from '../../../../../utils/error';
 import { createUILogger } from '../../../../../utils/logger';
@@ -89,6 +95,105 @@ export const applySignal = async () => {
     return data;
   } catch (error) {
     logger.error('applySignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const executeSignal = async () => {
+  try {
+    const { data, error } = await apiClient.post<ExecuteSignalData>(
+      '/signals/execute',
+    );
+    if (error) {
+      throw error;
+    }
+    logger.info('executeSignal success', {
+      applied: data.applied,
+      action: data.action,
+    });
+    return data;
+  } catch (error) {
+    logger.error('executeSignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const canExecuteSignal = async () => {
+  try {
+    const { data, error } = await apiClient.get<CanExecuteResponse>(
+      '/signals/can-execute',
+    );
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    logger.error('canExecuteSignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getSignalProgress = async () => {
+  try {
+    const { data, error } = await apiClient.get<SignalProgress>(
+      '/signals/progress',
+    );
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    logger.error('getSignalProgress error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getSignalReactions = async (signalId: string) => {
+  try {
+    const { data, error } = await apiClient.get<SignalReaction[]>(
+      `/signals/${signalId}/reactions`,
+    );
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    logger.error('getSignalReactions error', error);
+    throw toAppError(error);
+  }
+};
+
+export const reactToSignal = async (signalId: string, emoji: string) => {
+  try {
+    const { data, error } = await apiClient.post(
+      `/signals/${signalId}/react`,
+      { emoji },
+    );
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    logger.error('reactToSignal error', error);
+    throw toAppError(error);
+  }
+};
+
+export const getSignalLeaderboard = async (
+  type: SignalLeaderboardType,
+  limit: number = 50,
+) => {
+  try {
+    const { data, error } = await apiClient.get<SignalLeaderboardResponse>(
+      `/signals/leaderboard/${type}`,
+      { params: { limit } },
+    );
+    if (error) {
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    logger.error('getSignalLeaderboard error', error);
     throw toAppError(error);
   }
 };

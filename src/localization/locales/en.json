@@ -728,6 +728,35 @@
       "exit": "Exit",
       "signalPnl": "Signal PnL",
       "myPnl": "My PnL"
+    },
+    "execute": {
+      "button": "Execute",
+      "confirmTitle": "Execute Signal",
+      "confirmMessage": "This action will rebalance your positions according to the latest signal. Do you want to continue?",
+      "confirmButton": "Execute",
+      "cannotExecute": "Cannot execute at this time",
+      "appliedFirstTime": "Signals applied!",
+      "scaledWithNewBalance": "Balance added",
+      "rotatedToNewSignal": "Signal changed",
+      "reopenedAfterManualClose": "Positions reopened",
+      "soldAll": "Positions closed",
+      "noopAlreadyApplied": "Already following",
+      "noopFollowing": "Following signals",
+      "default": "Signal updated"
+    },
+    "streak": {
+      "days": "{{count}} days",
+      "level": "Level {{level}}",
+      "xp": "{{xp}} XP"
+    },
+    "reactions": {
+      "title": "Reactions"
+    },
+    "leaderboard": {
+      "title": "Leaderboard",
+      "streak": "Streak",
+      "executions": "Executions",
+      "yourRank": "Your Rank"
     }
   },
   "lfa": {

@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import TruePositionsCard from './components/TruePositionsCard';
+import StreakBar from './components/StreakBar';
+import SignalReactionsBar from './components/SignalReactionsBar';
 import Spacer from '../../../../components/Spacer';
 import CurrentMarket from './components/CurrentMarket';
 import { IPosition } from '../../../../services/market/market.types';
@@ -32,7 +34,11 @@ const SignalContent = () => {
       signal ? (
         <>
           <CurrentMarket signal={signal} />
+          <StreakBar />
+          <Spacer height={verticalScale(8)} />
           <TruePositionsCard signal={signal} />
+          <Spacer height={verticalScale(8)} />
+          <SignalReactionsBar signalId={signal.id} />
           <Spacer height={verticalScale(16)} />
         </>
       ) : null,

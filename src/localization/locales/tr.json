@@ -764,6 +764,35 @@
       "exit": "Çıkış",
       "signalPnl": "Sinyal PnL",
       "myPnl": "Benim PnL"
+    },
+    "execute": {
+      "button": "Uygula",
+      "confirmTitle": "Sinyali Uygula",
+      "confirmMessage": "Bu işlem pozisyonlarınızı en son sinyale göre yeniden dengeleyecektir. Devam etmek istiyor musunuz?",
+      "confirmButton": "Uygula",
+      "cannotExecute": "Şu anda uygulanamaz",
+      "appliedFirstTime": "Sinyaller uygulandı!",
+      "scaledWithNewBalance": "Bakiye eklendi",
+      "rotatedToNewSignal": "Sinyal değişti",
+      "reopenedAfterManualClose": "Pozisyonlar yeniden açıldı",
+      "soldAll": "Pozisyonlar kapatıldı",
+      "noopAlreadyApplied": "Zaten takip ediyorsun",
+      "noopFollowing": "Sinyalleri takip ediyorsun",
+      "default": "Sinyal güncellendi"
+    },
+    "streak": {
+      "days": "{{count}} gün",
+      "level": "Seviye {{level}}",
+      "xp": "{{xp}} XP"
+    },
+    "reactions": {
+      "title": "Tepkiler"
+    },
+    "leaderboard": {
+      "title": "Sıralama",
+      "streak": "Seri",
+      "executions": "Uygulamalar",
+      "yourRank": "Sıralaman"
     }
   },
   "lfa": {

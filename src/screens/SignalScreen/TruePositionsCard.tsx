@@ -9,7 +9,7 @@ import {
 import Check from '../../assets/icons/Check.svg';
 import Play from '../../assets/icons/play.svg';
 import { SheetAPI } from '../../store/sheetStore';
-import { useApplySignal } from '../../hook/signal.hook';
+import { useExecuteSignal, useCanExecuteSignal } from '../../hook/signal.hook';
 import {
   ICurrentSignal,
   ISignalAsset,
@@ -21,7 +21,9 @@ type TruePositionsCardProps = {
 
 const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   const { theme } = useTheme();
-  const { mutate: applySignal } = useApplySignal();
+  const { mutate: executeSignalMutation } = useExecuteSignal();
+  const { data: canExecuteData } = useCanExecuteSignal();
+  const canExecute = canExecuteData?.canExecute ?? true;
 
   const { variableAssets, usdtAsset } = useMemo(() => {
     if (!signal?.assets?.length) {
@@ -39,18 +41,20 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
     return { variableAssets: others, usdtAsset: usdt };
   }, [signal]);
 
-  const handleApplySignal = useCallback(() => {
+  const handleExecuteSignal = useCallback(() => {
+    if (!canExecute) {
+      return;
+    }
     SheetAPI.open(
       'dialog',
       {
-        title: 'Apply Signal',
+        title: 'Execute Signal',
         message:
           'This action will rebalance your True Positions according to the latest signal. Do you want to continue?',
         primary: {
-          label: 'Apply',
+          label: 'Execute',
           onPress: async () => {
-            applySignal();
-            SheetAPI.close('dialog');
+            executeSignalMutation();
           },
         },
         secondary: {
@@ -63,7 +67,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
         snapPoints: ['30%'],
       },
     );
-  }, [applySignal]);
+  }, [canExecute, executeSignalMutation]);
 
   return (
     <View style={styles.wrapper}>
@@ -165,7 +169,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
           styles.floatingButton,
           { backgroundColor: theme.colors.primary },
         ]}
-        onPress={handleApplySignal}
+        onPress={handleExecuteSignal}
         activeOpacity={0.8}
       >
         <View style={styles.iconContainer}>

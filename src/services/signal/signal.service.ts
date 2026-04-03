@@ -4,7 +4,13 @@ export {
   getCurrentSignal,
   updateCurrentSignal,
   applySignal,
+  executeSignal,
+  canExecuteSignal,
   getSignalPositions,
   getSignalHistory,
   getSignalCards,
+  getSignalProgress,
+  getSignalReactions,
+  reactToSignal,
+  getSignalLeaderboard,
 } from '../../screens/TerminalScreen/Contents/SignalContent/services/signal.service';

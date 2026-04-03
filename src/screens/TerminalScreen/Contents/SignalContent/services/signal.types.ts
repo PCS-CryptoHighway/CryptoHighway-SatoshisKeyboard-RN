@@ -70,6 +70,79 @@ export interface UpdateSignalRequest {
   assets?: ISignalAssetInput[];
 }
 
+// --- Execute Signal types ---
+
+export type ExecuteSignalAction =
+  | 'SOLD_ALL'
+  | 'APPLIED_FIRST_TIME'
+  | 'SCALED_WITH_NEW_BALANCE'
+  | 'ROTATED_TO_NEW_SIGNAL'
+  | 'REOPENED_AFTER_MANUAL_CLOSE'
+  | 'NOOP_ALREADY_APPLIED'
+  | 'NOOP_FOLLOWING';
+
+export interface ExecuteResult {
+  positionId?: string;
+  symbol?: string;
+  side?: string;
+  status?: string;
+}
+
+export interface ExecuteMeta {
+  [key: string]: unknown;
+}
+
+export interface ExecuteSignalData {
+  applied: boolean;
+  action: ExecuteSignalAction;
+  message?: string;
+  signalStatus?: string;
+  results?: ExecuteResult[];
+  meta?: ExecuteMeta;
+}
+
+export interface CanExecuteResponse {
+  canExecute: boolean;
+  message?: string;
+}
+
+// --- Signal Progress types ---
+
+export interface SignalProgress {
+  currentStreak: number;
+  longestStreak: number;
+  totalExecutions: number;
+  signalLevel: number;
+  signalXp: number;
+  paidTier: number;
+  lastActiveDate: string | null;
+}
+
+// --- Signal Reactions types ---
+
+export interface SignalReaction {
+  emoji: string;
+  count: number;
+  reacted: boolean;
+}
+
+// --- Signal Leaderboard types ---
+
+export type SignalLeaderboardType = 'streak' | 'executions';
+
+export interface SignalLeaderboardEntry {
+  rank: number;
+  userId: string;
+  username: string | null;
+  avatarUrl: string | null;
+  value: number;
+}
+
+export interface SignalLeaderboardResponse {
+  data: SignalLeaderboardEntry[];
+  userRank: SignalLeaderboardEntry | null;
+}
+
 export interface SignalHistoryParams {
   cursor?: string;
   limit?: number;
