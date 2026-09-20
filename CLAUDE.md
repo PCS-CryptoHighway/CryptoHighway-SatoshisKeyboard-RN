@@ -1,60 +1,48 @@
-# CLAUDE.md
+# CryptoHighway - Satoshi's Keyboard · **RN** (2.0 hattı)
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+`PCS-CryptoHighway/CryptoHighwayRN`in tam kopyası. Eski repo `eski`
+remote'unda, push URL'si `no_push`.
 
-## Build & Development Commands
+**Durum: uyku.** Android hattı (M7, R0–R8) sırası gelene kadar bu repoda
+ürün kodu yazılmaz; yalnız drift nöbeti için `eski` fetch edilir.
+Eski defter `Arsiv/CLAUDE-1.3.md`de.
+## Protokol — her oturum buradan başlar
 
-```bash
-npx react-native start          # Start Metro dev server
-npx react-native run-android    # Build and run on Android
-npx react-native run-ios        # Build and run on iOS
-yarn lint                        # ESLint
-yarn test                        # Jest tests
-yarn clean                       # Remove node_modules and yarn.lock
-```
+1. **İlk iş:** bu dosyayı ve yanındaki `DURUM.md`yi oku. Ana koşu defteri
+   `~/.claude/plans/humming-yawning-moon.md` §0'dadır (0.5 yürütme listesi,
+   0.6 DURUM imleci); ilk `[ ]` madde alınır, öncesi yeniden yapılmaz.
+2. **Arşiv bütünüyle açılmaz.** `humming-yawning-moon-arsiv.md` yalnız o
+   maddenin gerektirdiği başlık kadar okunur (grep).
+3. **Kesinti kuralı:** her alt adım commit + DURUM satırıyla kapanır. İmleç
+   güncel değilse adım bitmiş sayılmaz. Yeni oturum `git status` + DURUM ile
+   kaldığı yerden devam eder.
+4. **(Reader) maddeleri** kullanıcınındır: iste, beklerken bağımsız maddeye geç.
+5. **Kilitli klasörlere yazılmaz:** `~/Desktop/sk-prototype`, `~/Desktop/ch-repos/*`.
+   Salt okunur referanstır.
+6. **Kimlik girilmez.** PAT, şifre, anahtar değeri istenmez ve yazılmaz.
+   Commit kimliği nötr: `sk-proto <sk-proto@users.noreply.github.com>`,
+   mesajlar İngilizce, sonunda `Co-Authored-By: Claude …`. Commit öncesi
+   **kişisel ad taraması** yapılır (kullanıcının ad ve soyad sözcükleri,
+   büyük/küçük harf duyarsız); isabet varsa commit atılmaz. Adlar buraya
+   yazılmaz — kuralın kendisi taramayı kırmızıya düşürmesin.
+7. **Öneri ≠ KARAR.** Reader "ilerle" demeden o parçanın ürün kodu yazılmaz.
 
-After `yarn install`, `patch-package` runs automatically via postinstall.
+## Değişmez kurallar
 
-## Architecture
+- **Eksiltme yasak.** Resmi CH'de ve local SK'da olan her şey 2.0'da vardır;
+  rayda olmayan çekmecededir. Hiçbir ekran, kart, tören silinmez.
+- **Her şey gerçek.** Sahte oyuncu, uydurma sayı, kayıt oynatma yok. Fiyat
+  yalnız canlı; bağlantı yoksa **OFFLINE** dürüstçe gösterilir.
+- **Koruma kuralı.** App Store'daki 1.3'ün çıktığı **eski repolar ve üretim
+  sunucusu/veritabanı inşaat boyunca yazılmaz.** Bu repo onların kopyasıdır;
+  `eski` remote'unun push URL'si `no_push`tur ve öyle kalır. Telefonda test =
+  TestFlight, aynı kanal, 2.0 treni, build numaraları **2001'den** başlar.
+  Üretime yalnız M9'da, kapalı doğan `SK_*` bayraklarıyla.
+- **Ölçülemeyen şey "ölçülemedi" yazılır.** "İhlal yok" ile "bakamadım" aynı
+  şekle sahip olamaz. Yeşil geçmeyen nöbet, veri eksikse de yeşil sayılmaz.
+- **"Ucuz durmayacak."** 120 Hz kapısı (min fps ≥ 110, hitch ≤ 5 ms/s).
 
-**React Native CLI (no Expo)** project using TypeScript strict mode. Feature-first architecture with Zustand for client state and TanStack React Query v5 for server state.
+## Dil ve rapor
 
-### Key Directories
-
-- `src/screens/` — Each screen is a standalone feature module with its own `index.tsx` (layout only), `styles.tsx`, `components/`, `hooks/`, `stores/`, and `types/`
-- `src/services/` — All backend communication, grouped by API domain. Each has `feature.service.ts` and `feature.types.ts`. All use the shared `apiClient` (fetch-based, auto-injects Firebase Bearer token)
-- `src/store/` — Global Zustand stores (auth, app, coin, notifications, sheets, sidebar, etc.)
-- `src/navigations/` — React Navigation v7 stacks: root splits into Auth, Main (with bottom tabs), Admin, and UpdateRequired flows
-- `src/providers/` — Context providers: QueryProvider (React Query), WebSocketProvider (real-time market data), ThemeProvider (dark/light), IAPProvider (in-app purchases)
-- `src/localization/` — i18next with English and Turkish (`src/localization/locales/`)
-- `src/utils/` — Responsive scaling (`horizontalScale`, `verticalScale`, `moderateScale`), logging (`createUILogger`), error handling
-
-### API Client
-
-Custom `ApiClient` class in `src/services/apiClient.ts` wraps `fetch` with:
-
-- Automatic Firebase ID token injection
-- 15s default timeout with AbortController
-- Typed `ApiResponse<T>` / `ApiErrorResponse` return format
-- Query parameter serialization
-
-### WebSocket
-
-Custom `WebSocketProvider` handles real-time feeds (positions, order fills, P&L, signals, online count) with auto-reconnect and background/foreground awareness.
-
-### Auth Flow
-
-Firebase Authentication (email/password + Google Sign-In) → backend email verification via OTP → profile completion check via `decideNextStep()` → app entry.
-
-## Code Conventions
-
-- **Screen `index.tsx`**: Pure layout composition only. No heavy logic, no raw `Text`/`Image`, no inline styles.
-- **Styles**: Always in separate `styles.tsx` files using `StyleSheet.create()`. Import as `S` or `styles`.
-- **TypeScript**: No `any`. All props, responses, and state must be typed with interfaces.
-- **Memoization**: Always `useCallback` for functions passed to children, `useMemo` for expensive computations.
-- **Lists**: Use `FlashList` or optimized `FlatList` with `keyExtractor`.
-- **Animations**: React Native Reanimated v4. Keep animation logic in custom hooks. Ensure UI thread execution (`worklet`).
-- **State decisions**: React Query for cached/refetchable server data. Simple `useEffect`+`useState` for fire-and-forget fetches. Zustand for global UI state. Avoid prop drilling beyond 2 levels.
-- **Services**: All API calls go through `src/services/` using the global `apiClient`. Group by API controller/route.
-- **Fonts**: Inter family (Bold, Medium, Regular).
-- **Forms**: react-hook-form + yup validation.
+Türkçe, teknik terimler İngilizce. Rapor kısa: ne yapıldı, kanıt, sıradaki
+madde. Geçiştirme yok.
