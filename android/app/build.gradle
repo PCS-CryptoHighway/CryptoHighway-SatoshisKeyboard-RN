@@ -95,11 +95,23 @@ android {
             keyPassword 'android'
         }
         release {
-            if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+            // Parolalar artık depoda DEĞİL (2026-09-21): `~/.gradle/gradle.properties`
+            // ya da CI gizli değişkeni. Üçü birden yoksa imza yapılandırması
+            // KURULMAZ — ve bu SESSİZ kalmaz: eksik olanın adı basılır.
+            // Eskiden yalnız STORE_FILE denetleniyordu; parola eksikken derleme
+            // "MYAPP_UPLOAD_STORE_PASSWORD not found" diye ham bir Gradle
+            // hatasıyla düşerdi ve sebep görünmezdi.
+            if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')
+                    && project.hasProperty('MYAPP_UPLOAD_STORE_PASSWORD')
+                    && project.hasProperty('MYAPP_UPLOAD_KEY_PASSWORD')) {
                 storeFile file("./upload-keystore.jks")
                 storePassword MYAPP_UPLOAD_STORE_PASSWORD
                 keyAlias MYAPP_UPLOAD_KEY_ALIAS
                 keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+            } else {
+                logger.lifecycle("release imzası KURULMADI — eksik: " +
+                    ['MYAPP_UPLOAD_STORE_FILE', 'MYAPP_UPLOAD_STORE_PASSWORD', 'MYAPP_UPLOAD_KEY_PASSWORD']
+                        .findAll { !project.hasProperty(it) }.join(', '))
             }
         }
     }
