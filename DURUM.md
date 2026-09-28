@@ -26,7 +26,11 @@ Kaynak: `ANDROID-MIMARI-NOTU.md` §1.1, §3.3, §5 B2, §8 A-2. Tek kaynak: Serv
 - `src/constants/coins.ts` `POPULAR_COINS` 9 coin; sunucu yalnız BTC·ETH·SOL yayınlıyor → kalan 6'sı dürüstçe OFFLINE/"-" görünür. Kapsam kararı Server `coin-kapsami.ts`in (uyum metni); liste sahibi A-12.
 - `ThemedCoinPrice`/`SymbolStats` OFFLINE'da `fallbackText` ("-"/"...") gösterir; "OFFLINE" sözcüğü için `durum` alanı hazır (A-12).
 
-**İmleç:** A2-2 bitti → A2-3 (rapor + orkestra). Cihaz kanıtı (iki cihaz girişi logu, OFFLINE karesi) **ölçülemedi**: bu Mac'te Android SDK/emülatör yok (Reader).
+| A2-3 | Grafik sayfası tarayıcıda koşturuldu (geçici `127.0.0.1` sunucu, Android WebView değil): `LightweightCharts.version()` = 4.0.0 · `window.grafik` kur/tip/veri/guncelle hatasız · çizgi (Terminal eğri alan, Market ızgaralı) ve mum kareleri çizildi · saat TR biçimli · tek ağ isteği yerel kütüphane dosyası · JS hatası 0. İlk koşuda bir kez sağa sıkışık kare görüldü, 4 tekrarda üretilemedi (not düşüldü) | bu oturumun tarayıcı bölmesi |
+
+**A-2 KOD TAMAM (`origin/sk-ws` @ `381078a` + bu satır).** Kabulün cihaz kısmı **ölçülemedi**: bu Mac'te Android SDK/emülatör yok (Reader). SDK + iki AVD gelince koşulacak üç kanıt: (1) iki emülatörde aynı hesap → ikinci giriş sonrası logda `ws.devredildi`, `ws.acik` döngüsü yok; (2) Wi-Fi kes → grafik ve fiyat satırında OFFLINE karesi, geri gelince LIVE; (3) 1 sn token ömrüyle 5 dk soak (`reauthRequired` → `refreshAuth`, bağlantı sayısı sabit).
+
+**İmleç:** A-2 kapandı (cihaz kanıtı SDK'yı bekler). Birleştirme orkestranın/Reader'ın.
 
 ## 2026-09-21 · Hijyen (G)
 
