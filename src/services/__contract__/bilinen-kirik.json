@@ -8,12 +8,6 @@
       "neden": "Sunucuda /users/:id/wallet yok (Admin ekranı; dosya A-1 sahipliği dışında)."
     },
     {
-      "key": "PATCH /wallets/strategy-mode",
-      "dosya": "src/screens/Profiles/WalletScreen/services/walletScreen.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
       "key": "GET /roles",
       "dosya": "src/services/admin/subscriptionManagement/subscriptionManagement.service.ts",
       "sahip": "Server",
@@ -58,12 +52,6 @@
     {
       "key": "DELETE /marketplace/orders/{}",
       "dosya": "src/services/marketplace/marketplace.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
-      "key": "GET /users/{}/wallet",
-      "dosya": "src/services/profile/profile.service.ts",
       "sahip": "A-1",
       "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
     },

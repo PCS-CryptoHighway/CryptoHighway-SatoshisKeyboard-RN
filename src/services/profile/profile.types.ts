@@ -62,9 +62,15 @@ export interface IWallet {
   // Computed totals (sum of all pools)
   usdBalance: string;
   usdReserved: string;
-  // Solana
-  solanaPublicKey: string | null;
-  solanaLinkStatus: SolanaLinkStatus;
+  /**
+   * Oyuncunun şu an riske atabileceği tutar (sunucu `marketAvailableP1x`).
+   * `null` = sunucu hesaplayamadı; `0` ile aynı değil.
+   */
+  marketAvailableUsd?: string | null;
+  // Solana — sunucunun memory-core yanıtında YOK (bugün hiçbir ekran okumuyor);
+  // uydurulmaz, gelmezse tanımsız kalır.
+  solanaPublicKey?: string | null;
+  solanaLinkStatus?: SolanaLinkStatus;
   // Pools
   poolBalances: IWalletPoolBalance[];
   distributions: IWalletDistribution[];
