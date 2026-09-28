@@ -1,0 +1,146 @@
+/**
+ * GEÇİCİ KANIT (A-4 Android para yolu, 2026-09-28) — commit EDİLMEZ, koşu
+ * bitince silinir. RN `useIAPController`ın gönderdiği GÖVDELER (ITEM · TOPUP ·
+ * PACK · kurtarma dizesi) mock adapter'lı yerel sunucuya (TEST DB) atılır,
+ * gelen (status, code, delivered) RN `teslimKarari` tablosuna verilir.
+ */
+import request from 'supertest';
+import prisma from '../../src/core/config/db';
+import app from '../../src/app';
+import { seed } from '../seed/seed.start';
+import { resetDatabase } from '../utils/resetDatabase';
+import { purchaseSeed } from '../purchase/seed/purchase.start';
+import { signInTestUser } from '../../src/utils/firebaseRestApi';
+import { __setStorefrontAuditForTest } from '../../src/features/purchase/storefront-guard';
+import { teslimKarari, hatadanCevap } from '../../../RN-para/src/hook/iap/teslimKarari';
+
+let user: { idToken: string; localId: string };
+let other: { idToken: string; localId: string };
+const TOPUP_GOOGLE_ID = 'com.pcs.cryptohighway.test.topup.a4.google';
+let TOPUP_ID = '';
+const PACK_GOOGLE_ID = 'com.pcs.cryptohighway.test.pack.a4.google';
+
+let n = 0;
+const tx = () => `tx:a4_${Date.now()}_${++n}`;
+
+const post = (token: string, body: Record<string, unknown>) =>
+  request(app).post('/purchases').set('Authorization', `Bearer ${token}`).send(body);
+
+const cevap = (res: request.Response) => { if (res.status !== 200) console.log("BODY", res.status, JSON.stringify(res.body)); return cevapIc(res); };
+const cevapIc = (res: request.Response) =>
+  res.status === 200
+    ? teslimKarari({ ok: true, delivered: res.body?.data?.delivered === true })
+    : teslimKarari(hatadanCevap({ status: res.status, code: res.body?.code }));
+
+beforeAll(async () => {
+  await resetDatabase();
+  await seed();
+  await purchaseSeed();
+  // Tohum: topup-001 vitrin kalkanınca bloklu (purchase.test.ts:107 bunu 410 bekler) ve
+  // GOLD item yok (pack-purchase.test.ts kendi yaratır). Kanıt RN gövdesi içindir; kalkan boş verilir.
+  __setStorefrontAuditForTest({ violations: [], ranAt: new Date(), blockedPackKeys: new Set(), blockedProductIds: new Set(), blockedCaravanItemIds: new Set(), blockedTopupIds: new Set() });
+  const game = await prisma.game.findFirstOrThrow();
+  const category = await prisma.category.findFirstOrThrow();
+  await prisma.item.upsert({ where: { itemCode: 'GOLD' }, update: {}, create: { itemCode: 'GOLD', name: 'Gold', imageUrl: 'https://placehold.co/1', description: 'gold', status: 'ACTIVE', consumable: true, gameId: game.id, categoryId: category.id } });
+  // topup-001 USD taşır ve sunucu USD TOPUP'ı bilerek teslim etmez (purchase.test.ts:81-103).
+  // RN'in gerçek yolu GOLD topup'tır: kendi tohumumuz.
+  const sp = await prisma.storeProduct.upsert({
+    where: { appleProductId: 'com.pcs.cryptohighway.test.topup.a4' }, update: {},
+    create: { appleProductId: 'com.pcs.cryptohighway.test.topup.a4', googleProductId: TOPUP_GOOGLE_ID, productType: 'CONSUMABLE', status: 'ACTIVE', priceTier: 'tier1', defaultPrice: 0.99 },
+  });
+  const tu = await prisma.topUp.create({ data: { currency: 'GOLD', amount: 500, storeProductId: sp.id } });
+  TOPUP_ID = tu.id;
+  user = await signInTestUser('user@cryptohighway.com', 'Test1234!');
+  other = await signInTestUser('anotheruser@cryptohighway.com', 'Test1234!');
+  await prisma.packDefinition.upsert({
+    where: { key: 'test_a4_pack' },
+    update: { active: true, googleProductId: PACK_GOOGLE_ID },
+    create: {
+      key: 'test_a4_pack',
+      name: 'A4 Pack',
+      appleProductId: 'com.pcs.cryptohighway.test.pack.a4',
+      googleProductId: PACK_GOOGLE_ID,
+      active: true,
+      gold: 100,
+      itemsJson: [],
+      priceUsd: 4.99,
+    },
+  });
+}, 90000);
+afterAll(() => __setStorefrontAuditForTest(null));
+
+describe('RN gövdeleri → POST /purchases (GOOGLE, mock adapter, test DB)', () => {
+  it('ITEM {caravanItemId: UUID} → 200 delivered:true → BİTİR + tören; Purchase satırı GOOGLE/ITEM', async () => {
+    const res = await post(user.idToken, {
+      provider: 'GOOGLE', type: 'ITEM', caravanItemId: 'caravan-item-001', receipt: tx(),
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.data.delivered).toBe(true);
+    expect(cevap(res)).toEqual({ bitir: true, toren: true, akibet: 'delivered' });
+    const row = await prisma.purchase.findFirst({
+      where: { userId: user.localId, type: 'ITEM', provider: 'GOOGLE' }, orderBy: { createdAt: 'desc' },
+    });
+    expect(row?.caravanItemId).toBe('caravan-item-001');
+  }, 30000);
+
+  it('TOPUP {topupId} → 200 delivered:true; AYNI receipt tekrar → 200 delivered:false → BİTİR, tören YOK', async () => {
+    const receipt = tx();
+    const first = await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt });
+    if (first.status !== 200) console.log("BODY", first.status, JSON.stringify(first.body));
+    expect(first.status).toBe(200);
+    expect(first.body.data.delivered).toBe(true);
+    const again = await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt });
+    expect(again.status).toBe(200);
+    expect(again.body.data.delivered).toBe(false);
+    expect(cevap(again)).toEqual({ bitir: true, toren: false, akibet: 'alreadyProcessed' });
+    const count = await prisma.purchase.count({ where: { provider: 'GOOGLE', transactionId: `mock_${receipt}` } });
+    expect(count).toBe(1);
+  }, 30000);
+
+  it('KURTARMA: ITEM {caravanItemId: <TopUp Google ürün dizesi>} → sunucu TOPUP olarak çözer → 200', async () => {
+    const res = await post(user.idToken, {
+      provider: 'GOOGLE', type: 'ITEM', caravanItemId: TOPUP_GOOGLE_ID, receipt: tx(),
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.data.delivered).toBe(true);
+    expect(res.body.data.type).toBe('TOPUP');
+  }, 30000);
+
+  it('PACK {packProductId: Google id} → 200 delivered:true (Android notu §4: PACK RN\'de yoktu)', async () => {
+    const res = await post(user.idToken, { provider: 'GOOGLE', type: 'PACK', packProductId: PACK_GOOGLE_ID, receipt: tx() });
+    if (res.status !== 200) console.log('BODY', res.status, JSON.stringify(res.body), await prisma.packDefinition.findMany({ where: { key: 'test_a4_pack' } }));
+    expect(res.status).toBe(200);
+    expect(res.body.data.delivered).toBe(true);
+    expect(res.body.data.type).toBe('PACK');
+  }, 30000);
+
+  it('SAHİPLİK: başka hesap aynı receipt → 409 TRANSACTION_ALREADY_CLAIMED → BIRAK (ownedByAnother)', async () => {
+    const receipt = tx();
+    expect((await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt })).status).toBe(200);
+    const res = await post(other.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt });
+    expect(res.status).toBe(409);
+    expect(res.body.code).toBe('TRANSACTION_ALREADY_CLAIMED');
+    expect(cevap(res)).toEqual({ bitir: false, akibet: 'ownedByAnother' });
+  }, 30000);
+
+  it('MAKBUZ REDDİ: receipt "invalid…" → 400 PURCHASE_VALIDATION_ERROR → BIRAK (rejected)', async () => {
+    const res = await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt: 'invalid_a4' });
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('PURCHASE_VALIDATION_ERROR');
+    expect(cevap(res)).toEqual({ bitir: false, akibet: 'rejected' });
+  }, 30000);
+
+  it('GEÇİCİ: receipt "transient:…" → 503 PURCHASE_VALIDATION_UNAVAILABLE + PurchaseIncident → BIRAK (queued)', async () => {
+    const res = await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, receipt: 'transient:a4' });
+    expect(res.status).toBe(503);
+    expect(res.body.code).toBe('PURCHASE_VALIDATION_UNAVAILABLE');
+    expect(cevap(res)).toEqual({ bitir: false, akibet: 'queued', neden: 'validationUnavailable' });
+    const inc = await prisma.purchaseIncident.findFirst({ where: { transactionId: 'mock_tx:a4', stage: 'validation_transient' } });
+    expect(inc).not.toBeNull();
+  }, 30000);
+
+  it('PACK/ITEM tiplerinde yabancı kimlik alanı → 400 (REQUEST_SHAPES sıkı; RN gövdesi yalnız kendi alanını taşır)', async () => {
+    const res = await post(user.idToken, { provider: 'GOOGLE', type: 'TOPUP', topupId: TOPUP_ID, caravanItemId: 'x', receipt: tx() });
+    expect(res.status).toBe(400);
+  }, 30000);
+});
