@@ -6,12 +6,14 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { BinanceTickerMetadata } from '../../../services/binance/binance.types';
+import { PazarTicker } from '../../../providers/Price/pazarIstemcisi';
+import { useLiveTicker } from '../../../hook/useLiveTicker';
+import { formatNumberShort } from '../../../utils/price';
 import StarIcon from '../../../assets/icons/star.svg';
 import StarIconFill from '../../../assets/icons/star-fill.svg';
 
 interface CoinCardProps {
-  item: BinanceTickerMetadata;
+  item: PazarTicker;
   isFavorite: boolean;
   onToggleFavorite: (symbol: string) => void;
   onPress?: () => void;
@@ -24,8 +26,11 @@ export const CoinCard: React.FC<CoinCardProps> = ({
   onPress,
 }) => {
   const { theme } = useTheme();
-  const isPositive = parseFloat(item.priceChangePercent) >= 0;
-  const baseSymbol = item.symbol.replace('USDT', '');
+  // Fiyat canlı (Server WS); 24 sa değişim ve hacim `/market/tickers`ten.
+  const canli = useLiveTicker(item.symbol);
+  const yuzde = item.priceChangePercentage24h;
+  const isPositive = (yuzde ?? 0) >= 0;
+  const baseSymbol = item.symbol;
 
   return (
     <Pressable style={styles.container} onPress={onPress}>
@@ -52,14 +57,14 @@ export const CoinCard: React.FC<CoinCardProps> = ({
             {baseSymbol + '/' + 'USDT'}
           </Text>
           <Text style={[styles.volumeText, { color: theme.colors.text.muted }]}>
-            Vol: {parseFloat(item.quoteVolume).toLocaleString()}
+            Vol: {item.totalVolume !== null ? `$${formatNumberShort(item.totalVolume)}` : '-'}
           </Text>
         </View>
       </View>
 
       <View style={styles.rightSection}>
         <Text style={[styles.priceText, { color: theme.colors.onBackground }]}>
-          {parseFloat(item.lastPrice).toString()}
+          {canli.formattedPrice}
         </Text>
         <Text
           style={[
@@ -71,8 +76,7 @@ export const CoinCard: React.FC<CoinCardProps> = ({
             },
           ]}
         >
-          {isPositive ? '+' : ''}
-          {parseFloat(item.priceChangePercent).toFixed(2)}%
+          {yuzde === null ? '-' : `${isPositive ? '+' : ''}${yuzde.toFixed(2)}%`}
         </Text>
       </View>
     </Pressable>

@@ -1,6 +1,6 @@
-import { BinanceInterval } from '../../../../services/binance/binance.service';
+import { PazarAraligi } from '../../../../providers/Price/araliklar';
 
-export type TimeOption = BinanceInterval;
+export type TimeOption = PazarAraligi;
 
 export type CryptoTradeFilter = 'positions' | 'orders' | 'trades';
 

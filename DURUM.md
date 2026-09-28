@@ -7,9 +7,26 @@ Kaynak: `ANDROID-MIMARI-NOTU.md` §1.1, §3.3, §5 B2, §8 A-2. Tek kaynak: Serv
 
 | Adım | Ne | Kanıt |
 |---|---|---|
-| A2-1 | WS çekirdeği `WsIstemcisi` (React'siz) + provider; adres `@env` `WS_URL` (yoksa `API_URL`den); konular `pcs`/`activeMissions` (1.3 `pnl`/`positions` sunucuda yoktu); `sessionReplaced`/4000 → kendiliğinden bağlanma YOK; `reauthRequired` → taze token + `refreshAuth`; 4001 → taze token + tekrar; geri çekilme 1→30 sn, pes etmez; mesaj seti nöbeti (Server'ı okur); fiyat deposu (kare başına tek commit, 15 sn → OFFLINE); `@env` tipleri (tsc 7 → 0) | jest `src/providers` 31/31 · nöbet mutasyonla kırmızı (sahte tip) |
+| A2-1 | WS çekirdeği `WsIstemcisi` (React'siz) + provider; adres `@env` `WS_URL` (yoksa `API_URL`den); konular `pcs`/`activeMissions` (1.3 `pnl`/`positions` sunucuda yoktu); `sessionReplaced`/4000 → kendiliğinden bağlanma YOK; `reauthRequired` → taze token + `refreshAuth`; 4001 → taze token + tekrar; geri çekilme 1→30 sn, pes etmez; mesaj seti nöbeti (Server'ı okur); fiyat deposu (kare başına tek commit, 15 sn → OFFLINE); `WS_URL` tipi (`ws-env.d.ts`) | jest `src/providers` 31/31 · nöbet mutasyonla kırmızı (sahte tip) |
 
-**İmleç:** A2-1 bitti → A2-2 (hook'lar Server'a, Binance klasörü silinir).
+| A2-2 | Binance sökümü: `src/services/binance/**` + `useBinanceChart` silindi; `useLiveTicker`/`useSymbolStats`/`useListCoin` Server'a (canlı = WS deposu, 24 sa = `/market/tickers`, iOS ile aynı uç); OFFLINE'da sayı yok (`formattedPrice` "OFFLINE", `changePercent` NaN — uydurma %0 yok); iki grafik TEK bileşen `FiyatGrafigi` + TEK yerel sayfa `android/app/src/main/assets/charts/grafik.html`; lightweight-charts **4.0.0** = iOS LightweightChartsIOS 4.0.0'ın gömdüğü dosya bayt bayt (sha256 `105d5352…`), tek yer `SURUM.json`; veri `/market/chart` + canlı uç; mum düğmesi kalır, mumlar gerçek noktalardan; aralıklar sunucunun bildiği küme (1s 1m 1h 1D 7D ALL; iOS `MarketIntervals` aynası); OFFLINE rozeti grafikte; `CoinIcon` yerel PNG (BTC·ETH·SOL, iOS'un aynı CDN setinden); `NetworkBarrier` Binance ping'i kalktı | jest `src` 56/56 · `cdn_yok` 708 dosya **0 isabet** (taban `origin/sk` 5) · aralık aynası (Server+iOS) · varlık sürüm kilidi (iOS `Package.resolved`) · tsc: dal tek başına 9 (hepsi `@env` adı yok, taban 7 + benim 2 `API_URL`), A-0'ın `env.d.ts`i ile **0** · eslint sahiplik dosyaları 0 hata |
+
+**Dar istisnalar (sahiplik dışı, gerekçeli):**
+- `src/screens/TerminalScreen/Contents/CryptoContent/types.ts` — tek satır: silinen `BinanceInterval` yerine `PazarAraligi` içe aktarımı (yoksa derlenmez). Kendiliğinden kapanır: A-12 bu dosyayı devralır.
+- `@env` tipleri A-0'ın (`sk-hijyen` @ `8a73295` kök `env.d.ts`, `.gitignore`dan çıkardı). Bu dal yalnız `WS_URL`i ekler: `src/providers/WebSocketProvider/ws-env.d.ts` (ad `env.d.ts` değil, çünkü bu dalın `.gitignore`u o adı yutuyor). İki ambient bildirim birleşir; aynı ad iki yerde yok.
+- `src/assets/coins/{btc,eth,sol}.png` — yeni dosya (CoinIcon'un yerel görselleri).
+
+**Birleştirene notlar:**
+- A-0 `tools/nobet/borc.json` › `cdn_yok.tavan` 5 → **0** (bu dal birleşince aynı commit'te).
+- A-0 `.env.example` zaten `# WS_URL=` taşıyor; boşsa adres `API_URL`den türer.
+- `__tests__/App.test.tsx` bu dalda koşmaz (A-0'ın `jest.config.js` + `tools/jest/setup.js`i yok; `origin/sk`de de koşmuyordu); A-0 ile birleşince koşar.
+
+**Başkalarına devredilen (sahiplik dışı, ölçüldü):**
+- `src/components/Sheet/LeverageWarningBody.tsx:53` "İstatistikler Binance API'den çekilmektedir" artık yanlış (kaynak Server/CoinGecko) → metin sahibi (A-12/i18n).
+- `src/constants/coins.ts` `POPULAR_COINS` 9 coin; sunucu yalnız BTC·ETH·SOL yayınlıyor → kalan 6'sı dürüstçe OFFLINE/"-" görünür. Kapsam kararı Server `coin-kapsami.ts`in (uyum metni); liste sahibi A-12.
+- `ThemedCoinPrice`/`SymbolStats` OFFLINE'da `fallbackText` ("-"/"...") gösterir; "OFFLINE" sözcüğü için `durum` alanı hazır (A-12).
+
+**İmleç:** A2-2 bitti → A2-3 (rapor + orkestra). Cihaz kanıtı (iki cihaz girişi logu, OFFLINE karesi) **ölçülemedi**: bu Mac'te Android SDK/emülatör yok (Reader).
 
 ## 2026-09-21 · Hijyen (G)
 

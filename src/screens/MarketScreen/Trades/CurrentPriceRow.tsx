@@ -15,7 +15,7 @@ type PriceDirection = 'up' | 'down' | 'neutral';
 export const CurrentPriceRow = memo(
   ({ label, symbol, initialPrice }: CurrentPriceRowProps) => {
     const { theme } = useTheme();
-    const { price, formattedPrice, isFallback } = useLiveTicker(symbol);
+    const { price, formattedPrice, isFallback, durum } = useLiveTicker(symbol);
 
     // Yön ve fiyat takibi için Ref'ler (Re-render tetiklemeden hafızada tutmak için)
     const prevPriceRef = useRef<number>(0);
@@ -58,7 +58,10 @@ export const CurrentPriceRow = memo(
     };
 
     const activeColor = getColor();
-    const displayText = isFallback
+    // OFFLINE'da eski anlık görüntü canlı gibi gösterilmez (A-2).
+    const displayText = durum === 'OFFLINE'
+      ? formattedPrice
+      : isFallback
       ? initialPrice
         ? `$${initialPrice}`
         : '-'

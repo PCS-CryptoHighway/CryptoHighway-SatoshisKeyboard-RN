@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 import { SheetAPI } from '../store/sheetStore';
 import { useWebSocket } from '../providers/WebSocketProvider/WebSocketProvider';
-import { checkConnection as checkBinanceConnection } from '../services/binance/binance.service';
 
 const BARRIER_SHEET_ID = 'network-barrier-sheet';
 
@@ -52,12 +51,9 @@ export const NetworkBarrier = () => {
         setTimeout(() => reject(new Error('Recovery Timeout')), 8000),
       );
 
-      const recoveryTask = Promise.all([
-        reconnectWS(),
-        checkBinanceConnection().then(ok => {
-          if (!ok) throw new Error('Binance Connection Failed');
-        }),
-      ]);
+      // Fiyat artık Server WS'ten geliyor (A-2): WS'in açılması kurtarmanın
+      // tek kanıtı. 1.3 ayrıca Binance'e ping atıyordu.
+      const recoveryTask = reconnectWS();
 
       await Promise.race([recoveryTask, timeoutPromise]);
 

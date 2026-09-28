@@ -1,84 +1,56 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  normalizeSymbol,
-  subscribeToMiniTickerFull,
-} from '../services/binance/binance.tickerRegistry';
+import { useMemo } from 'react';
+import { formatSmartPrice } from '../utils/formatter';
+import { useCanliFiyat, usePazarTickeri } from '../providers/Price/hooks';
+import { FiyatDurumu } from '../providers/Price/fiyatDeposu';
+import { PazarTicker } from '../providers/Price/pazarIstemcisi';
 
+/**
+ * Canlı fiyat — tek kaynak Server WS `market:price_update` (A-2). 1.3 her
+ * sembol için Binance'e ayrı soket açıyordu.
+ *
+ * `isFallback` = gösterilecek canlı sayı YOK (bekleniyor ya da OFFLINE).
+ * OFFLINE'da `formattedPrice` "OFFLINE"dır, `price` 0; eski sayı gösterilmez.
+ * `changePercent` 24 sa istatistik gelmediyse NaN (uydurma 0 yok).
+ * (1.3'ün `useLiveTickerBatch`i hiçbir yerden çağrılmıyordu; taşınmadı.)
+ */
 export type LiveTickerData = {
   price: number;
   formattedPrice: string;
   changePercent: number;
   isFallback: boolean;
+  durum: FiyatDurumu;
 };
 
-const FALLBACK_TICKER: LiveTickerData = {
-  price: 0,
-  formattedPrice: '...',
-  changePercent: 0,
-  isFallback: true,
-};
+export const OFFLINE_ETIKETI = 'OFFLINE';
 
-const toLiveTickerData = (ticker: {
-  close: number;
-  formattedPrice: string;
-  changePercent: number;
-}): LiveTickerData => ({
-  price: ticker.close,
-  formattedPrice: ticker.formattedPrice,
-  changePercent: ticker.changePercent,
-  isFallback: false,
-});
-
-export const useLiveTicker = (symbol?: string | null) => {
-  const normalizedSymbol = useMemo(() => normalizeSymbol(symbol), [symbol]);
-  const [ticker, setTicker] = useState<LiveTickerData>(FALLBACK_TICKER);
-
-  useEffect(() => {
-    if (!normalizedSymbol) {
-      setTicker(FALLBACK_TICKER);
-      return;
-    }
-    const unsubscribe = subscribeToMiniTickerFull(normalizedSymbol, t => {
-      setTicker(toLiveTickerData(t));
-    });
-    return unsubscribe;
-  }, [normalizedSymbol]);
-
-  return ticker;
-};
-
-export const useLiveTickerBatch = (symbols: string[]) => {
-  const normalizedSymbols = useMemo(() => {
-    const unique = new Set<string>();
-    symbols.forEach(s => {
-      const n = normalizeSymbol(s);
-      if (n) unique.add(n);
-    });
-    return Array.from(unique);
-  }, [symbols]);
-
-  const [tickers, setTickers] = useState<Record<string, LiveTickerData>>({});
-
-  useEffect(() => {
-    if (normalizedSymbols.length === 0) {
-      setTickers({});
-      return;
-    }
-    const unsubscribes: (() => void)[] = [];
-    normalizedSymbols.forEach(sym => {
-      const unsub = subscribeToMiniTickerFull(sym, t => {
-        setTickers(prev => ({
-          ...prev,
-          [sym]: toLiveTickerData(t),
-        }));
-      });
-      unsubscribes.push(unsub);
-    });
-
-    return () => {
-      unsubscribes.forEach(u => u());
+const tickerVerisi = (
+  fiyat: number | null,
+  durum: FiyatDurumu,
+  ticker: PazarTicker | null | undefined,
+): LiveTickerData => {
+  if (durum !== 'LIVE' || fiyat === null) {
+    return {
+      price: 0,
+      formattedPrice: durum === 'OFFLINE' ? OFFLINE_ETIKETI : '...',
+      changePercent: NaN,
+      isFallback: true,
+      durum,
     };
-  }, [normalizedSymbols]);
+  }
+  return {
+    price: fiyat,
+    formattedPrice: formatSmartPrice(fiyat),
+    changePercent: ticker?.priceChangePercentage24h ?? NaN,
+    isFallback: false,
+    durum,
+  };
+};
 
-  return tickers;
+export const useLiveTicker = (symbol?: string | null): LiveTickerData => {
+  const ani = useCanliFiyat(symbol);
+  const ticker = usePazarTickeri(symbol);
+  return useMemo(
+    () => tickerVerisi(ani.fiyat, ani.durum, ticker),
+    [ani.fiyat, ani.durum, ticker],
+  );
 };
