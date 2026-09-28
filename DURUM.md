@@ -11,6 +11,7 @@ kaynağı: ana `Server/` `sk` @ `13a91769` (salt okundu). `openapi.json`
 |---|---|---|
 | 1 · Sözleşme nöbeti `src/services/__contract__/` | ✅ `53ca125` | 363 sunucu rotası · 0 çözülemeyen · 180 RN çağrısı · başlangıçta **36 kırık** (`bilinen-kirik.json`, sahip+neden; liste yalnız küçülür, bayat kayıt testi kırar) |
 | 2 · `/positions*` → `/active-intel`, `/orders*` → `/processing-queue` | ✅ | jest `market.wire` 5/5; gövde `baseEnergy` + ham enum `REINFORCE/ATTACK` + `X-Side-Semantics: 2`; TP/SL `X-TpSl-Semantics: 2` tam değiştirme; yanıtta `side ← direction`; kırık 36 → 26 |
+| 3 · `/signals*` → `/intel*` (Signal içeriği) | ✅ | Not §1.1 "sunucuda yok" dedi; **ölçüm: var**, `/intel` altına taşınmış (iOS `SignalService.swift` aynı yolları çağırıyor) → OFFLINE gerekmedi. `/positions?source==SIGNAL` → `/intel/positions` (sunucuda kaynak adı `MISSION`, `SIGNAL` hiç yoktu); liderlik iki sabit yol. Kırık 26 → 13 |
 
 **Ölçülemedi:** emülatör/cihaz karesi (Android SDK yok) · yerel sunucuda
 gerçek pozisyon aç/kapat (Firebase test jetonu yok; kimliksiz her yol 401
