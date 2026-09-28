@@ -15,6 +15,8 @@ import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import SocialSectionV2 from '../../../components/Auth/SocialSectionV2';
+import SocialButtonV2 from '../../../components/Auth/SocialButtonV2';
+import { useAuthApple } from '../../../hook/useAuthApple';
 import { COLORS } from '../../../theme/colors';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
@@ -28,6 +30,7 @@ type Props = NativeStackScreenProps<RegistrationParamList, 'RegEmail'>;
 
 const RegEmailScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
+  const apple = useAuthApple();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { goBack, navigateTo } = useAppNavigation();
@@ -81,7 +84,15 @@ const RegEmailScreen: React.FC<Props> = () => {
 
         <Spacer height={verticalScale(16)} />
 
-        <SocialSectionV2 style={{ justifyContent: 'center' }} />
+        {apple.gorunur ? (
+          // A-3: Android'de Apple, bayrak açıkken Google'ın yanında (iOS sırası).
+          <View style={styles.socialRow}>
+            <SocialButtonV2 icon="apple" onPress={apple.handleAppleSignIn} />
+            <SocialSectionV2 />
+          </View>
+        ) : (
+          <SocialSectionV2 style={{ justifyContent: 'center' }} />
+        )}
       </ScrollView>
 
       <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>

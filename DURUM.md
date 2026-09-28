@@ -31,6 +31,24 @@ A-0'ın dosyası); kanıt aynı desen CLI'dan verilerek alındı. A-0 birleşmed
 **Ölçülemedi:** iki kare (Google girişi → `/config/flags` 200 → kapalı/açık).
 Android SDK/AVD bu Mac'te yok (not §1.3).
 
+**Adım 2 — Apple ile giriş (Android), bayrak ardında.**
+- `auth.service.ts › signInWithApple`: `OAuthProvider('apple.com')` +
+  `signInWithPopup` (RNFB'de yerel `signInWithProvider`). İstemcide gizli değer
+  YOK; Firebase konsolunda Apple **Services ID** tanımı Reader'dadır.
+- `hook/useAuthApple.ts`: akış Google'ınkiyle aynı (var → içeri, yok → kayıt,
+  `socialProvider 'apple'`). `gorunur` = Android **ve** `SK_APPLE_OAUTH_ENABLED`.
+  Bayrak girişten önce okunmalı, bu yüzden `SK_` önekli (yalnız o önek
+  `/sk/bootstrap › globalFlags`e girer). Sunucuda satırı yok → **kapalı**.
+- `SignInScreen` + `RegEmail`: bayrak açıkken Apple, Google'ın solunda aynı
+  satırda (iOS sırası); kapalıyken ağaç 1.3'le birebir.
+- **Kanıt (jest):** bayrak yok → görünmez · açık+Android → görünür, iOS →
+  görünmez · var olan kullanıcı içeri · yeni kullanıcı kayda (`RegName`) ·
+  Firebase reddederse içeri alınmaz. Toplam `__tests__/sk-kimlik` **22/22**.
+- **Açan koşul (sıra):** (Reader) Firebase › Authentication › Apple ›
+  Services ID + Apple Developer'da return URL → sonra Server'da
+  `SK_APPLE_OAUTH_ENABLED` satırı (add-only, önce `allowUserIds` test hesabı).
+  Sıra ihlal edilemez: bayrak önce açılırsa düğme `operation-not-allowed` alır.
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

@@ -2,8 +2,10 @@ import {
   createUserWithEmailAndPassword,
   getAuth,
   GoogleAuthProvider,
+  OAuthProvider,
   signInWithCredential,
   signInWithEmailAndPassword,
+  signInWithPopup,
   updatePassword,
 } from '@react-native-firebase/auth';
 import { AppError, toAppError } from '../../utils/error';
@@ -150,6 +152,31 @@ export const signInWithGoogle = async () => {
     return { user };
   } catch (error) {
     console.error('Google signin failed', error);
+    return { error: toAppError(error) };
+  }
+};
+
+/**
+ * Sign in with Apple — Android (A-3 · plan B3).
+ *
+ * Android'de yerel Apple SDK'sı yok; Firebase'in OAuth akışı kullanılır
+ * (`OAuthProvider('apple.com')` → yerel `signInWithProvider`, tarayıcı
+ * sekmesi). Bu akış Firebase konsolunda Apple sağlayıcısına bir **Services
+ * ID** tanımlanmasını ister — o adım Reader'dadır ve istemcide gizli değer
+ * YOKTUR. Tanımlanmadan çağrılırsa Firebase `auth/operation-not-allowed`
+ * döner; bu yüzden düğme `SK_APPLE_OAUTH_ENABLED` bayrağı ardında kapalı
+ * doğar (`hook/useAuthApple.ts`).
+ */
+export const signInWithApple = async () => {
+  try {
+    const provider = new OAuthProvider('apple.com');
+    provider.addScope('email');
+    provider.addScope('name');
+    const { user } = await signInWithPopup(getAuth(), provider);
+    console.debug('Apple ile giriş tamamlandı.', { uid: user.uid });
+    return { user };
+  } catch (error) {
+    console.error('Apple signin failed', error);
     return { error: toAppError(error) };
   }
 };
