@@ -2,7 +2,7 @@
 
 ## 2026-09-28 · A-10 SK kabuğu (dal `sk-kabuk` ← `origin/sk-kimlik` @ `ada9d24` + `origin/sk-hijyen` @ `ea3466a`, worktree `RN-kabuk`)
 
-**Taban:** A-3 (kapı + iskelet) üstüne A-0 birleştirildi (`8214da2`; A-3'ün jest'i A-0'ın
+**Taban:** A-3 (kapı + iskelet) üstüne A-0 birleştirildi (`8d983b4`; A-3'ün jest'i A-0'ın
 `transformIgnorePatterns`ine bağlıydı). Birleşim `App.test.tsx`i düşürdü: `sk.service`
 taban adresi yokken `new URL()` fırlatıyordu → `guvenliGet` (okunamadı = `undefined`).
 **Düzeltme (not §4/§8):** `SK_ENABLED` diye bir bayrak YOK; kabuk kapısı iOS'un kalıcı seçimi
