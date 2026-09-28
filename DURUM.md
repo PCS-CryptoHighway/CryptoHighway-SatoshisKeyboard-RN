@@ -1,5 +1,16 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-28 · A-2 WS + fiyat (`sk-ws`, worktree `RN-ws`)
+
+Kaynak: `ANDROID-MIMARI-NOTU.md` §1.1, §3.3, §5 B2, §8 A-2. Tek kaynak: Server
+`src/sockets/wssOnline.ts` (salt okundu, `sk` @ `13a91769`).
+
+| Adım | Ne | Kanıt |
+|---|---|---|
+| A2-1 | WS çekirdeği `WsIstemcisi` (React'siz) + provider; adres `@env` `WS_URL` (yoksa `API_URL`den); konular `pcs`/`activeMissions` (1.3 `pnl`/`positions` sunucuda yoktu); `sessionReplaced`/4000 → kendiliğinden bağlanma YOK; `reauthRequired` → taze token + `refreshAuth`; 4001 → taze token + tekrar; geri çekilme 1→30 sn, pes etmez; mesaj seti nöbeti (Server'ı okur); fiyat deposu (kare başına tek commit, 15 sn → OFFLINE); `@env` tipleri (tsc 7 → 0) | jest `src/providers` 31/31 · nöbet mutasyonla kırmızı (sahte tip) |
+
+**İmleç:** A2-1 bitti → A2-2 (hook'lar Server'a, Binance klasörü silinir).
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

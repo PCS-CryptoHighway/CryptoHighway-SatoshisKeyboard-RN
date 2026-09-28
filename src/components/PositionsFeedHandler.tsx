@@ -12,15 +12,16 @@ export const PositionsFeedHandler = () => {
   const { subscribeMessages, sendMessage, isConnected } = useWebSocket();
   const queryClient = useQueryClient();
 
-  // WS positions topiğine subscribe / unsubscribe
+  // Sunucu konusu `activeMissions` (wssOnline.ts allowlist). 1.3 `positions`
+  // yolluyordu; sunucu tanımıyordu, `positionsDirty` yalnız bağlanışta
+  // varsayılan abonelik sayesinde geliyordu.
   useEffect(() => {
     if (!isConnected) return;
 
     const subscribeMsg: WSMessageOut = {
       type: 'subscribe',
       payload: {
-        topics: ['positions'],
-        positionIds: [], // backend bunu böyle bekliyordu zaten
+        topics: ['activeMissions'],
       },
     };
 
@@ -32,7 +33,7 @@ export const PositionsFeedHandler = () => {
       const unsubscribeMsg: WSMessageOut = {
         type: 'unsubscribe',
         payload: {
-          topics: ['positions'],
+          topics: ['activeMissions'],
         },
       };
       sendMessage(unsubscribeMsg);
@@ -42,14 +43,13 @@ export const PositionsFeedHandler = () => {
   // positionsDirty / positionsReady geldiğinde react-query invalidate
   useEffect(() => {
     const unsubscribe = subscribeMessages(msg => {
-      if (msg.type === 'positionsDirty') {
+      if (msg.type === 'positionsDirty' || msg.type === 'positionClosedDetail') {
         const payload = msg.payload as PositionsDirtyPayload | undefined;
         console.log(
           'PositionsFeedHandler: positionsDirty received',
           payload?.reason,
         );
 
-        // type'ı siktir et, komple invalid et
         queryClient.invalidateQueries({ queryKey: ['market-feed'] });
         queryClient.invalidateQueries({ queryKey: ['wallet'] });
       }

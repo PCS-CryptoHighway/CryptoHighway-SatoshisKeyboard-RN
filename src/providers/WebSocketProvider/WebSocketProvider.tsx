@@ -9,13 +9,18 @@ import React, {
   useMemo,
 } from 'react';
 import { AppState } from 'react-native';
+import { getAuth, getIdToken } from '@react-native-firebase/auth';
+import { API_URL, WS_URL } from '@env';
 import {
   WebSocketContextType,
   WSMessageOut,
   WSMessageIn,
-  OnlineCountPayload,
   WSMessageListener,
 } from './types';
+import { IstemciDurumu, WsIstemcisi } from './wsIstemcisi';
+import { wsAdresiCoz } from './wsAdresi';
+import { fiyatDeposu } from '../Price/fiyatDeposu';
+import { createUILogger } from '../../utils/logger';
 
 const WebSocketContext = createContext<WebSocketContextType | null>(null);
 
@@ -24,16 +29,67 @@ interface Props {
   token: string | null;
 }
 
-export const WebSocketProvider = ({ children, token }: Props) => {
-  const [isConnected, setIsConnected] = useState(false);
-  const [onlineCount, setOnlineCount] = useState<number | null>(null);
+const logger = createUILogger('WS');
 
-  const socket = useRef<WebSocket | null>(null);
-  const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+const tazeToken = async (zorla: boolean): Promise<string | null> => {
+  const kullanici = getAuth().currentUser;
+  if (!kullanici) return null;
+  return getIdToken(kullanici, zorla);
+};
+
+export const WebSocketProvider = ({ children, token }: Props) => {
+  const istemci = useMemo(() => {
+    const taban = wsAdresiCoz(WS_URL, API_URL);
+    if (!taban) logger.warn('WS adresi yok (WS_URL/API_URL) — fiyat OFFLINE');
+    return new WsIstemcisi(taban, {
+      soketKur: adres => new WebSocket(adres) as any,
+      tokenAl: tazeToken,
+      zamanla: (fn, ms) => setTimeout(fn, ms),
+      iptal: t => clearTimeout(t as ReturnType<typeof setTimeout>),
+      rastgele: Math.random,
+      gunluk: (olay, veri) => logger.info(olay, veri),
+    });
+  }, []);
+
+  const [durum, setDurum] = useState<IstemciDurumu>(istemci.durum);
+  const [onlineCount, setOnlineCount] = useState<number | null>(null);
+  const messageListeners = useRef<Set<WSMessageListener>>(new Set());
   const appState = useRef(AppState.currentState);
 
-  const tokenRef = useRef(token);
-  const messageListeners = useRef<Set<WSMessageListener>>(new Set());
+  useEffect(() => {
+    const durumBitir = istemci.durumDinle(d => {
+      setDurum(d);
+      fiyatDeposu.baglantiDegisti(d === 'acik');
+    });
+    const mesajBitir = istemci.dinle(mesaj => {
+      if (mesaj.type === 'market:price_update') {
+        // Kare başına tek commit: depo tamponlar, rAF'te bir kez yayınlar.
+        fiyatDeposu.fiyatlariAl(mesaj.payload);
+        return;
+      }
+      if (mesaj.type === 'onlineCount' && typeof mesaj.payload?.count === 'number') {
+        setOnlineCount(mesaj.payload.count);
+      }
+      messageListeners.current.forEach(fn => fn(mesaj as WSMessageIn));
+    });
+    const onPlan = AppState.addEventListener('change', sonraki => {
+      if (appState.current.match(/inactive|background/) && sonraki === 'active') {
+        istemci.eylemleYenidenBaglan(); // insan eylemi: devri de geri alır
+      }
+      appState.current = sonraki;
+    });
+    return () => {
+      durumBitir();
+      mesajBitir();
+      onPlan.remove();
+      istemci.kapat();
+      fiyatDeposu.baglantiDegisti(false);
+    };
+  }, [istemci]);
+
+  useEffect(() => {
+    istemci.tokenDegisti(token);
+  }, [istemci, token]);
 
   const subscribeMessages = useCallback((listener: WSMessageListener) => {
     messageListeners.current.add(listener);
@@ -42,167 +98,46 @@ export const WebSocketProvider = ({ children, token }: Props) => {
     };
   }, []);
 
-  const connect = useCallback(() => {
-    if (
-      socket.current?.readyState === WebSocket.OPEN ||
-      socket.current?.readyState === WebSocket.CONNECTING
-    ) {
-      return;
-    }
+  const sendMessage = useCallback(
+    (msg: WSMessageOut) => {
+      if (!istemci.gonder(msg)) logger.warn('WS kapalı, gönderilemedi', { type: msg.type });
+    },
+    [istemci],
+  );
 
-    const currentToken = tokenRef.current;
-    if (!currentToken) return;
-
-    if (reconnectTimeout.current) clearTimeout(reconnectTimeout.current);
-
-    console.log('WS: Connecting...');
-    const url = `wss://api.cryptohighway.app?token=${currentToken}`;
-
-    try {
-      const ws = new WebSocket(url);
-      socket.current = ws;
-
-      ws.onopen = () => {
-        console.log('WS: Connected');
-        setIsConnected(true);
-      };
-
-      ws.onclose = e => {
-        console.log(`WS: Closed code=${e.code}`);
-        setIsConnected(false);
-
-        if (
-          e.code !== 1000 &&
-          e.code !== 1008 &&
-          e.code !== 4001 &&
-          e.code !== 4003
-        ) {
-          reconnectTimeout.current = setTimeout(() => {
-            console.log('WS: Reconnecting...');
-            connect();
-          }, 3000);
-        }
-      };
-
-      ws.onerror = e => {
-        console.log('WS: Error', e.message);
-      };
-
-      ws.onmessage = event => {
-        try {
-          const data = JSON.parse(event.data) as WSMessageIn;
-
-          if (data.type === 'onlineCount') {
-            const payload = data.payload as OnlineCountPayload;
-            setOnlineCount(payload.count);
-          }
-
-          messageListeners.current.forEach(listener => listener(data));
-        } catch (err) {
-          console.error('WS: Parse Error', err);
-        }
-      };
-    } catch (err) {
-      console.log('WS: Init Error', err);
-      setIsConnected(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    tokenRef.current = token;
-
-    if (socket.current?.readyState === WebSocket.OPEN && token) {
-      console.log('WS: Refreshing Auth Token...');
-      socket.current.send(
-        JSON.stringify({
-          type: 'refreshAuth',
-          payload: { token },
-        }),
-      );
-    } else if (token && !isConnected) {
-      connect();
-    }
-  }, [token, isConnected, connect]);
-
-  useEffect(() => {
-    connect();
-
-    const subscription = AppState.addEventListener('change', nextAppState => {
-      if (
-        appState.current.match(/inactive|background/) &&
-        nextAppState === 'active'
-      ) {
-        console.log('WS: App came to foreground');
-        if (!socket.current || socket.current.readyState === WebSocket.CLOSED) {
-          connect();
-        }
-      }
-      appState.current = nextAppState;
-    });
-
-    return () => {
-      subscription.remove();
-      if (reconnectTimeout.current) clearTimeout(reconnectTimeout.current);
-      socket.current?.close();
-    };
-  }, [connect]);
-
-  const sendMessage = useCallback((msg: WSMessageOut) => {
-    if (socket.current && socket.current.readyState === WebSocket.OPEN) {
-      socket.current.send(JSON.stringify(msg));
-    } else {
-      console.warn('WS: Cannot send, socket not open');
-    }
-  }, []);
-
-  const reconnect = useCallback(async () => {
-    console.log('WS: Force Reconnect Requested');
-    if (socket.current) {
-      socket.current.close();
-      socket.current = null;
-    }
-    setIsConnected(false);
-
-    // Give a small delay to ensure cleanup
-    await new Promise<void>(resolve => setTimeout(() => resolve(), 500));
-
-    return new Promise<void>((resolve, reject) => {
-      // Create a temporary listener to detect connection
-      const checkConnection = () => {
-        if (socket.current?.readyState === WebSocket.OPEN) {
-          resolve();
-          return true;
-        }
-        return false;
-      };
-
-      // Poll for connection
-      let attempts = 0;
-      const pollInterval = setInterval(() => {
-        attempts++;
-        if (checkConnection()) {
-          clearInterval(pollInterval);
-        } else if (attempts > 20) {
-          // 10 seconds timeout (20 * 500ms)
-          clearInterval(pollInterval);
-          reject(new Error('WS Reconnect Timeout'));
-        }
-      }, 500);
-
-      // Trigger connect
-      connect();
-    });
-  }, [connect]);
+  /** Zorla yeniden bağlan; 10 sn içinde açılmazsa reddeder. */
+  const reconnect = useCallback(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        let bitti = false;
+        const son = (hata?: Error) => {
+          if (bitti) return;
+          bitti = true;
+          clearTimeout(sure);
+          birak();
+          hata ? reject(hata) : resolve();
+        };
+        const birak = istemci.durumDinle(d => {
+          if (d === 'acik') son();
+        });
+        const sure = setTimeout(() => son(new Error('WS Reconnect Timeout')), 10_000);
+        istemci.zorlaYenidenBaglan();
+        if (istemci.durum === 'acik') son();
+        if (istemci.durum === 'adres_yok') son(new Error('WS adresi yok'));
+      }),
+    [istemci],
+  );
 
   const contextValue = useMemo(
     () => ({
-      isConnected,
+      isConnected: durum === 'acik',
+      durum,
       sendMessage,
       subscribeMessages,
       onlineCount,
       reconnect,
     }),
-    [isConnected, sendMessage, subscribeMessages, onlineCount, reconnect],
+    [durum, sendMessage, subscribeMessages, onlineCount, reconnect],
   );
 
   return (
