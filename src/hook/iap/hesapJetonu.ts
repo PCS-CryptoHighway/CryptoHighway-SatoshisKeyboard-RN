@@ -1,3 +1,4 @@
+/* eslint-disable no-bitwise -- SHA-256 bit aritmetiği; dosya boyunca kasıtlı */
 /**
  * HESAP JETONU — satın almanın hangi oyun hesabından başlatıldığının
  * mağazaya bırakılan izi (Android ikizi).

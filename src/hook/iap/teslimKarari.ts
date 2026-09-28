@@ -93,11 +93,21 @@ export function teslimKarari(cevap: SunucuCevabi): TeslimKarari {
  * `toAppError` sonrası da `status`/`code` korunur; ikisi de yoksa ağ sayılır.
  */
 export function hatadanCevap(error: unknown): SunucuCevabi {
-  const e = (error ?? {}) as { status?: unknown; code?: unknown; original?: { code?: unknown } };
+  const e = (error ?? {}) as {
+    status?: unknown;
+    code?: unknown;
+    backendCode?: unknown;
+    original?: { code?: unknown };
+  };
   const status = typeof e.status === 'number' ? e.status : undefined;
   // `toAppError` sunucu kodunu kendi `AppErrorCode`una ezer; ham kod
-  // `original.code`ta durur (yalnız __DEV__). İkisine de bakılır.
-  const ham = typeof e.original?.code === 'string' ? e.original.code : undefined;
+  // `backendCode`ta (her build) ve `original.code`ta (yalnız __DEV__) durur.
+  const ham =
+    typeof e.backendCode === 'string'
+      ? e.backendCode
+      : typeof e.original?.code === 'string'
+      ? e.original.code
+      : undefined;
   const code = typeof e.code === 'string' ? e.code : undefined;
   return { ok: false, status, code: ham ?? code };
 }

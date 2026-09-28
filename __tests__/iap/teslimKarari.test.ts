@@ -113,6 +113,12 @@ describe('hatadanCevap — ApiError / AppError → SunucuCevabi', () => {
     ).toEqual({ ok: false, status: 503, code: 'PURCHASE_VALIDATION_UNAVAILABLE' });
   });
 
+  it('release: backendCode (original yok) yeter', () => {
+    expect(hatadanCevap({ code: 'UNKNOWN', status: 409, backendCode: 'RESTORE_OWNERSHIP_MISMATCH' })).toEqual(
+      { ok: false, status: 409, code: 'RESTORE_OWNERSHIP_MISMATCH' },
+    );
+  });
+
   it('ağ hatası (status yok) → status undefined → kuyrukta', () => {
     const c = hatadanCevap(new TypeError('Network request failed'));
     expect(c).toEqual({ ok: false, status: undefined, code: undefined });

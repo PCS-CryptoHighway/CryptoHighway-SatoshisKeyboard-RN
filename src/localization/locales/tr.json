@@ -170,10 +170,6 @@
       "password_mismatch": "Şifreler eşleşmiyor"
     }
   },
-  "caravan": {
-    "title": "Caravan",
-    "buy": "Satın Al"
-  },
   "item": {
     "title": "Item",
     "empty": {
@@ -467,7 +463,11 @@
       "subtitle": "Kısa video izleyerek USD kazan.",
       "comingSoon": "Yakında",
       "loading": "Reklam yükleniyor...",
-      "watchBtn": "İzle"
+      "watchBtn": "İzle",
+      "rewardGold": "+{{gold}} Gold",
+      "subtitleGold": "Kısa bir video izle, {{gold}} Gold al.",
+      "remaining": "bugün {{remaining}} hak kaldı",
+      "capReached": "Yarın yeniden gel"
     },
     "empty": "Şu anda mevcut ürün bulunmuyor.",
     "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak."
@@ -1140,5 +1140,68 @@
     "closePositionConfirm": "Bu pozisyonu kapatmak istediğinizden emin misiniz?",
     "cancelOrder": "Emri İptal Et",
     "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?"
+  },
+  "iap": {
+    "success": {
+      "title": "Teslim edildi",
+      "body": "Satın alman hesabında."
+    },
+    "alreadyYours": {
+      "title": "Zaten senin",
+      "body": "Bu satın alma hesabında zaten vardı. Yeniden ücret alınmadı."
+    },
+    "ownedElsewhere": {
+      "title": "Başka hesaba ait",
+      "body": "Bu satın alma başka bir hesaba ait. O hesapla giriş yaptığında oraya teslim edilir."
+    },
+    "paidQueued": {
+      "title": "Ödeme alındı",
+      "body": "Teslim kuyrukta; sunucu onaylayınca kendiliğinden tamamlanır. Yapman gereken bir şey yok."
+    },
+    "rejected": {
+      "title": "Doğrulanamadı",
+      "body": "Sunucu bu satın almayı doğrulayamadı. Ücret alındıysa Google Play onaylanmamış alımları 3 gün içinde iade eder."
+    },
+    "pending": {
+      "title": "Ödeme bekliyor",
+      "body": "Google Play ödemeyi hâlâ işliyor. Tamamlanınca teslim edilir."
+    },
+    "accountLinkRequired": {
+      "title": "Önce hesabını bağla",
+      "body": "Satın alma için giriş yapılmış bir hesap gerekir; böylece her cihazda geri yüklenebilir."
+    },
+    "error": {
+      "title": "Satın alma hatası",
+      "body": "Bir şeyler ters gitti. Ücret alınmadı."
+    },
+    "storeUnavailable": "Google Play şu an kullanılamıyor.",
+    "productMissing": "Bu ürün şu an mağazada yok.",
+    "subs": {
+      "activated": {
+        "title": "Premium etkin",
+        "body": "Aboneliğin etkin."
+      },
+      "restored": {
+        "title": "Abonelik geri yüklendi",
+        "body": "Aboneliğin Google Play'de bulundu ve yeniden etkin."
+      },
+      "restoreNone": {
+        "title": "Geri yüklenecek bir şey yok",
+        "body": "Bu Google hesabında etkin abonelik bulunamadı."
+      },
+      "restoreFailed": {
+        "title": "Geri yükleme tamamlanmadı",
+        "body": "{{failed}} satın alma henüz teslim edilemedi. Daha sonra yeniden dene."
+      },
+      "planMissing": "Plan bulunamadı.",
+      "offerMissing": "Bu plan için şu an teklif yok.",
+      "manageFailed": "Google Play açılamadı.",
+      "premiumRequired": {
+        "title": "Premium gerekir",
+        "body": "{{feature}} için Premium gerekiyor. Şimdi geçmek ister misin?",
+        "cancel": "Şimdi değil",
+        "confirm": "Premium'a geç"
+      }
+    }
   }
 }

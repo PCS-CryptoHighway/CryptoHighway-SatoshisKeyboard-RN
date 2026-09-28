@@ -142,9 +142,7 @@ export const usePurchase = () => {
   const queryClient = useQueryClient();
   const user = useAuthStore(state => state.user);
   return useMutation({
-    mutationFn: async (payload: PurchasePayload) => {
-      await purchase(payload);
-    },
+    mutationFn: async (payload: PurchasePayload) => purchase(payload),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['storeItems'] });
       queryClient.invalidateQueries({ queryKey: ['wallet'] });
