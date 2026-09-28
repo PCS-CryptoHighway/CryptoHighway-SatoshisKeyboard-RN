@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""SK kabuk sözleşmesi ↔ iOS (A-10, ANDROID-MIMARI-NOTU §2.1: `SKDunya.swift` tek kaynak).
+
+Üç üretilmiş dosya kaynağıyla YENİDEN karşılaştırılır (üreticinin `--dogrula`sı):
+  · src/sk/kabuk/sozlesme/skDunya.json  ← IOS SKYol/SKDunya/SKCekmeceIcerigi.swift
+  · src/sk/kabuk/dil/{en,tr}.json        ← IOS Localizable.strings (`sk.*`, kabuk önekleri)
+  · src/sk/bilgi/{icerik,icerik-tr}/*    ← Server craft + IOS kabuk (AYNA.json sha256)
+Ayrıca EN↔TR düz dil tablosu 0 fark. Kaynak klasörü yoksa ⚪ ölçülemedi (yeşil değil).
+"""
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+
+IOS = os.path.join(os.path.dirname(KOK), "IOS", "CryptoHighway", "SK", "Kabuk")
+if not os.path.isdir(IOS):
+    bitir(OLCULEMEDI, "sk_kabuk_sozlesme: IOS reposu yok, iOS ↔ JSON ölçülemedi")
+
+kirmizi = []
+for betik in ("sozlesme-cikar.mjs", "dil-cikar.mjs", "bilgi-ayna.mjs"):
+    r = subprocess.run(["node", os.path.join(KOK, "tools", "sk-kabuk", betik), "--dogrula"],
+                       cwd=KOK, capture_output=True, text=True)
+    if r.returncode == 2:
+        bitir(OLCULEMEDI, f"sk_kabuk_sozlesme: {betik} kaynak bulamadı")
+    if r.returncode != 0:
+        kirmizi.append(f"{betik}: {(r.stderr or r.stdout).strip().splitlines()[-1]}")
+
+kat = os.path.join(KOK, "src/sk/kabuk/dil")
+try:
+    en = json.load(open(os.path.join(kat, "en.json"), encoding="utf-8"))
+    tr = json.load(open(os.path.join(kat, "tr.json"), encoding="utf-8"))
+except (OSError, ValueError) as hata:
+    bitir(OLCULEMEDI, f"sk_kabuk_sozlesme: dil tablosu okunamadı ({hata})")
+fark = set(en) ^ set(tr)
+if fark:
+    kirmizi.append(f"dil EN↔TR {len(fark)} fark")
+
+sayim = json.load(open(os.path.join(KOK, "src/sk/kabuk/sozlesme/skDunya.json"), encoding="utf-8"))["sayim"]
+if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 61, "yol": 60}:
+    kirmizi.append(f"sayım plan §0.3 değil: {sayim}")
+
+if kirmizi:
+    for k in kirmizi:
+        print(f"   {k}")
+    bitir(KIRMIZI, f"sk_kabuk_sozlesme: {len(kirmizi)} fark — üreticileri koş (tools/sk-kabuk/*.mjs)")
+bitir(YESIL, f"sk_kabuk_sozlesme: iOS ↔ JSON birebir · {sayim['cip']} çip · dil {len(en)}/{len(tr)} · ⓘ aynası eş")

@@ -28,10 +28,27 @@ export type SkBootstrap = {
   android?: SkSurum | null;
 };
 
+/**
+ * `apiClient.get` yalnız HTTP hatasını `{ error }` olarak döner; taban adresi
+ * yokken (`API_URL` tanımsız — jest, ya da eksik `.env`) `new URL()` FIRLATIR.
+ * A-0 + A-3 birleşince `App.test.tsx` tam bu yerden düştü (A-10, 2026-09-28).
+ * Fırlayan istek de "okunamadı"dır: `undefined`, uydurma yok.
+ */
+const guvenliGet = async <T>(yol: string) => {
+  try {
+    return await apiClient.get<T>(yol);
+  } catch (e) {
+    return { data: undefined, error: { status: undefined, message: String(e) } } as {
+      data: T | undefined;
+      error: { status?: number; message: string };
+    };
+  }
+};
+
 export const getBootstrap = async (): Promise<SkBootstrap | undefined> => {
   // Açık uç: girişten ÖNCE jetonsuz gider (kullanıcı yok); sonra jeton
   // eklenirse sunucu yok sayar.
-  const { data, error } = await apiClient.get<SkBootstrap>('/sk/bootstrap');
+  const { data, error } = await guvenliGet<SkBootstrap>('/sk/bootstrap');
   if (error || !data || typeof data !== 'object') {
     // 404 = `SK_BOOTSTRAP_ENABLED` şemsiyesi kapalı; o da "bilinmiyor"dur.
     console.warn('[sk] bootstrap okunamadı', { status: error?.status });
@@ -46,7 +63,7 @@ type FlagsYaniti = Record<string, { enabled: boolean; payload?: unknown }>;
 export const getUserFlags = async (): Promise<
   Record<string, boolean> | undefined
 > => {
-  const { data, error } = await apiClient.get<FlagsYaniti>('/config/flags');
+  const { data, error } = await guvenliGet<FlagsYaniti>('/config/flags');
   if (error || !data || typeof data !== 'object') {
     console.warn('[sk] /config/flags okunamadı', { status: error?.status });
     return undefined;

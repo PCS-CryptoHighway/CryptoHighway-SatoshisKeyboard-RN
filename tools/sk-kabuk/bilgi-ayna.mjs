@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+/**
+ * ⓘ kataloğunun kabuk aynası (A-10, 2026-09-28) — iOS `tools/sk-bilgi/ayna.py`
+ * emsali, DAR kapsam: yalnız KABUĞUN çizdiği ⓘ'ler.
+ *
+ *   · `craft.icerik.json` (+ `-tr`)  ← Server `src/content/sk/info[-tr]/`
+ *     (ev Server; Fun/Ranked pilinin ⓘ'si `craft.mode` burada)
+ *   · `kabuk.icerik.json` (+ `-tr`)  ← iOS `SK/Bilgi/icerik[-tr]/`
+ *     (yerli kabuk sayfaları: `pill.mid` · `pill.kb` · `pill.sig` · `pro.market`;
+ *      Server'da yok — iOS'ta da "yerli" işaretli)
+ *
+ * 195 sayfalık tam katalog `@ch/sk-core`nin işidir (ANDROID-MIMARI-NOTU §3.1,
+ * A-6); bu ayna paket doğunca oraya taşınır. Manifest `AYNA.json` sha256 taşır;
+ * nöbet kaynakla eşliği yeniden ölçer. Kaynak yoksa çıkış 2 (ölçülemedi).
+ *
+ * Kullanım: node tools/sk-kabuk/bilgi-ayna.mjs [--dogrula]
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const SERVER = resolve(KOK, '..', 'Server', 'src', 'content', 'sk');
+const IOS = resolve(KOK, '..', 'IOS', 'CryptoHighway', 'SK', 'Bilgi');
+const HEDEF = resolve(KOK, 'src', 'sk', 'bilgi');
+const DOGRULA = process.argv.includes('--dogrula');
+
+const KAYNAKLAR = [
+  { ad: 'craft.icerik.json',    kaynak: resolve(SERVER, 'info', 'craft.icerik.json'),      hedef: 'icerik',    ev: 'Server' },
+  { ad: 'craft.icerik.tr.json', kaynak: resolve(SERVER, 'info-tr', 'craft.icerik.tr.json'), hedef: 'icerik-tr', ev: 'Server' },
+  { ad: 'kabuk.icerik.json',    kaynak: resolve(IOS, 'icerik', 'kabuk.icerik.json'),        hedef: 'icerik',    ev: 'IOS' },
+  { ad: 'kabuk.icerik.tr.json', kaynak: resolve(IOS, 'icerik-tr', 'kabuk.icerik.tr.json'),  hedef: 'icerik-tr', ev: 'IOS' },
+];
+
+const sha = m => createHash('sha256').update(m).digest('hex');
+const manifest = { ne: 'SK kabuk ⓘ aynası (A-10, dar kapsam; tam katalog sk-core A-6)', dosyalar: {}, sayfa: 0 };
+let fark = 0;
+for (const k of KAYNAKLAR) {
+  if (!existsSync(k.kaynak)) {
+    console.error(`⚪ ölçülemedi: ${k.kaynak} yok`);
+    process.exit(2);
+  }
+  const metin = readFileSync(k.kaynak, 'utf8');
+  const hedef = resolve(HEDEF, k.hedef, k.ad);
+  const sayfa = Object.keys(JSON.parse(metin).sayfalar ?? {}).length;
+  manifest.dosyalar[`${k.hedef}/${k.ad}`] = { ev: k.ev, sha256: sha(metin), sayfa };
+  if (!k.ad.includes('.tr.')) manifest.sayfa += sayfa;
+  if (DOGRULA) {
+    if (!existsSync(hedef) || readFileSync(hedef, 'utf8') !== metin) {
+      console.error(`🔴 ${k.hedef}/${k.ad} kaynağıyla uyuşmuyor`);
+      fark++;
+    }
+  } else {
+    writeFileSync(hedef, metin);
+  }
+}
+const manifestMetin = JSON.stringify(manifest, null, 2) + '\n';
+const manifestYol = resolve(HEDEF, 'AYNA.json');
+if (DOGRULA) {
+  if ((existsSync(manifestYol) ? readFileSync(manifestYol, 'utf8') : '') !== manifestMetin) {
+    console.error('🔴 AYNA.json uyuşmuyor');
+    fark++;
+  }
+  if (fark) process.exit(1);
+  console.log(`🟢 ⓘ aynası kaynakla birebir (${manifest.sayfa} EN sayfa)`);
+} else {
+  writeFileSync(manifestYol, manifestMetin);
+  console.log(`yazıldı: ${Object.keys(manifest.dosyalar).length} dosya, ${manifest.sayfa} EN sayfa`);
+}

@@ -1,0 +1,26 @@
+{
+  "ne": "SK kabuk ⓘ aynası (A-10, dar kapsam; tam katalog sk-core A-6)",
+  "dosyalar": {
+    "icerik/craft.icerik.json": {
+      "ev": "Server",
+      "sha256": "1689533aeb9ae4bfb69a35df1268a0832263509b695c22e8b39b0d8c08528f3e",
+      "sayfa": 9
+    },
+    "icerik-tr/craft.icerik.tr.json": {
+      "ev": "Server",
+      "sha256": "1186ba16ecf23dc7400cf472651ca71e9e86269e682d4ea3ef252b3fec1d0ebf",
+      "sayfa": 9
+    },
+    "icerik/kabuk.icerik.json": {
+      "ev": "IOS",
+      "sha256": "7bc4402f613d4c324d0af4cc646b3112aefe03203ea77cacf18a58823f25ea5d",
+      "sayfa": 4
+    },
+    "icerik-tr/kabuk.icerik.tr.json": {
+      "ev": "IOS",
+      "sha256": "9956c8c8c3e50ebb3006eb92371e3cf92fe8c219710472519229382feca8f619",
+      "sayfa": 4
+    }
+  },
+  "sayfa": 13
+}
