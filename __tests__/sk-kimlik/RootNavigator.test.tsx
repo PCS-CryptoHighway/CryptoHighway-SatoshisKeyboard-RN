@@ -2,7 +2,10 @@
  * A-3 · kabuk kapısının iki dalı — gerçek RootNavigator + gerçek native-stack.
  *   kapalı (classic, varsayılan) → 1.3 kökü (MainNavigator)
  *   açık   (sk)                  → boş SK kökü (SkNavigator › sk-kok)
- * Yalnız ağır 1.3 kökleri yer tutucuyla değişir; kapı ve SkNavigator gerçek.
+ * Yalnız ağır kökler yer tutucuyla değişir; kapı gerçek. A-10'a kadar SkNavigator
+ * gerçekti (boş iskelet); A-10 ile kök veri hook'ları (react-query, WebSocket)
+ * taşıyor — kabuğun kendisi `__tests__/sk-kabuk/kabuk.test.tsx`te gerçek ağaçla
+ * ölçülür, burada yer tutucu (`sk-kok`) yalnız kapının hangi kökü kurduğunu söyler.
  */
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -15,6 +18,11 @@ jest.mock('../../src/navigations/MainNavigator', () => {
   const { View } = require('react-native');
   return () => <View testID="classic-kok" />;
 });
+jest.mock('../../src/navigations/SkNavigator', () => {
+  const { View } = require('react-native');
+  return () => <View testID="sk-kok" />;
+});
+jest.mock('../../src/sk/kabuk/SkYeniKabukKarti', () => ({ SkYeniKabukKarti: () => null }));
 jest.mock('../../src/navigations/AuthNavigator', () => {
   const { View } = require('react-native');
   return () => <View testID="auth-kok" />;

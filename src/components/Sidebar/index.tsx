@@ -34,6 +34,7 @@ import ProfileContainer from './ProfileContainer';
 import SectionTitle from './SectionTitle';
 import SectionItem from './SectionItem';
 import Spacer from '../Spacer';
+import { SkKabukAnahtari } from '../../sk/kabuk/SkKabukAnahtari';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   TerminalTabParamList,
@@ -215,6 +216,13 @@ const Sidebar = () => {
           >
             {/* Profile Container */}
             <ProfileContainer />
+
+            <Spacer height={verticalScale(16)} />
+
+            {/* Kabuk anahtarı — plan §0.3 h.46: iki çekmecenin tepesi (A-10).
+                Tek bileşen, tek gerçek (`flagsStore.kabuk`). Classic'in
+                geri kalanı DEĞİŞMEDİ. */}
+            <SkKabukAnahtari kapanis={close} />
 
             <Spacer height={verticalScale(24)} />
 

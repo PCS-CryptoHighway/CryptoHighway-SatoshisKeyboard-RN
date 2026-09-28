@@ -4,6 +4,7 @@ import { RootStackParamList } from './types';
 import AuthNavigator from './AuthNavigator';
 import MainNavigator from './MainNavigator';
 import SkNavigator from './SkNavigator';
+import { SkYeniKabukKarti } from '../sk/kabuk/SkYeniKabukKarti';
 import { useFlagsStore } from '../store/flagsStore';
 import { useAuthStore } from '../store/authStore';
 import { useAppStore } from '../store/appStore';
@@ -131,6 +132,9 @@ export default function RootNavigator() {
         </RootStack.Group>
       </RootStack.Navigator>
       {isAuthenticated && <FloatingAdminSwitch />}
+      {/* A-10 · anahtarın üçüncü yeri: 2.0'ın ilk açılış kartı, iki kökün de
+          ÜSTÜNDE (kart hangi kabukta olursa olsun bir kez sorar). */}
+      {isAuthenticated && !isAdminMode && <SkYeniKabukKarti />}
     </React.Fragment>
   );
 }
