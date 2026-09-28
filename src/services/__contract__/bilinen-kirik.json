@@ -16,20 +16,14 @@
     {
       "key": "GET /roles",
       "dosya": "src/services/admin/subscriptionManagement/subscriptionManagement.service.ts",
-      "sahip": "A-1",
-      "neden": "Server role.route.ts var ama app.ts bağlamıyor; /roles 404/401."
+      "sahip": "Server",
+      "neden": "Server role.route.ts var ama app.ts bağlamıyor (404). RN isteği bilerek atar ve 404'ü \"bağlı değil\" diye gösterir (SubscriptionPlanFormScreen); sunucu bağladığında bu kayıt bayatlar ve silinir."
     },
     {
       "key": "POST /caravan/ad-reward",
       "dosya": "src/services/caravan/caravan.service.ts",
       "sahip": "A-4",
       "neden": "Sunucuda POST /caravan/ad-reward yok; ödül SSV geri çağrısıyla (GET /caravan/ad-reward/callback) ve durum GET /caravan/ad-reward/status ile. Reklam durumu A-4 işi."
-    },
-    {
-      "key": "POST /click",
-      "dosya": "src/services/click/click.service.ts",
-      "sahip": "A-1",
-      "neden": "Sunucuda /click yok; servisin tüketicisi 0 (useClick hiçbir yerden çağrılmıyor)."
     },
     {
       "key": "GET /lfa/stats",
