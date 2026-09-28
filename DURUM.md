@@ -1,5 +1,20 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-28 · A-0 hijyen (`sk-hijyen` ← `sk` @ `bdcced8`)
+
+`sk` dalı `main`den açıldı ve `origin/sk`ye itildi (öteki dört repoda olduğu
+gibi). Çalışma `../RN-hijyen` worktree'sinde, dal `sk-hijyen`; `sk`ye
+birleştirme Reader'ın. Kaynak: `ANDROID-MIMARI-NOTU.md` §5 B6–B8, §7, §8 A-0.
+
+**Taban (dokunmadan önce ölçüldü, `yarn install --frozen-lockfile` sonrası):**
+tsc **7 hata** (hepsi `@env` tipi) · eslint **71 hata / 241 uyarı**, 136
+dosya (hepsi `src/**`) · jest **kırık** (`react-native-url-polyfill` ESM,
+0 test koştu) · CDN/Binance isabeti **5** · ad taraması **0**.
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | Kök artıkları: 6 üretilmiş döküm silindi (geçmişte duruyor), 1.3 araç/not dosyaları `Arsiv/kok-1.3/`e taşındı (silinmedi; tablo `Arsiv/kok-1.3/README.md`), `.gitignore` döküm/log desenleri | `git status` 6 D · 17 R |
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

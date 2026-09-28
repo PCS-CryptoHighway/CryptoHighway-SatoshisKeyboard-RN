@@ -80,3 +80,10 @@ env.d.ts
 
 /unity
 android/unityLibrary*/
+
+# Üretilen çıktılar kökte birikmez (A-0, 2026-09-28): lint/log dökümleri
+# yeniden üretilebilir, izlenmez.
+/eslint*.txt
+/eslint*.json
+*.log
+/tools/nobet/cikti/
