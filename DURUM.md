@@ -1,5 +1,36 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-28 · A-3 kimlik + bayrak (dal `sk-kimlik`, worktree `RN-kimlik`)
+
+**Adım 1 — bayraklar + kabuk kapısı + `SkNavigator` iskeleti.**
+- `src/services/sk/sk.service.ts`: `GET /sk/bootstrap` (açık uç, girişten
+  önce de) + `GET /config/flags` (kimlikli). Okunamadı → `undefined`, uydurulmaz.
+  `androidGuncellemeGerekli()` hazır ama **bağlı değil**: sunucu `android`
+  alanını bugün göndermiyor (S-A1) ve aynı satırı `AppNavigator`
+  `/app-info/ANDROID` ile zaten okuyor.
+- `src/store/flagsStore.ts`: `useFlag(key)` — kullanıcı seti → dünya seti →
+  bilinmiyorsa **KAPALI** (iOS `RemoteConfigManager` ile aynı). Önbellek adı
+  iOS'unki (`remoteConfig.flags.v1`); çıkışta unutulur.
+- **`SK_ENABLED` adı yok** (iOS/Server/web grep 0). iOS'un kabuk kapısı
+  sunucu bayrağı değil, kalıcı seçim: `SKKabukDurumu.swift › KabukModu`,
+  anahtar `sk_kabuk`, `classic | sk`, varsayılan `classic`. RN aynı adı ve
+  aynı değerleri kullanır; **yeni ad açılmadı.**
+- `RootNavigator`: tek `if`, iki kök aynı `Main` yuvasında;
+  `navigationKey={kabuk}` kabuk değişince eski yığını söker (iOS denetim #43).
+  `SkNavigator`: tek rota, boş zemin (`testID sk-kok`), yazı yok.
+- **Kapalı doğar:** `sk`ye geçişin oyuncuya açık yolu yok; anahtarın üç yeri A-10.
+
+**Kanıt (jest, `__tests__/sk-kimlik/`):** kapalı → `classic-kok` var, `sk-kok`
+yok · açık (`sk_kabuk=sk`) → `sk-kok` var, `classic-kok` yok · canlı geçiş
+sk→classic eski kökü söker · girişsizken kabuk ne olursa Auth. tsc: yeni hata
+0 (kalan 7 hata tabandaki `@env` tipi; A-0 `env.d.ts` ekliyor).
+⚠ Jest koşusu A-0'ın `transformIgnorePatterns`ini bekler (`jest.config.js`
+A-0'ın dosyası); kanıt aynı desen CLI'dan verilerek alındı. A-0 birleşmeden
+`yarn test` bu dosyada ESM hatası verir.
+
+**Ölçülemedi:** iki kare (Google girişi → `/config/flags` 200 → kapalı/açık).
+Android SDK/AVD bu Mac'te yok (not §1.3).
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

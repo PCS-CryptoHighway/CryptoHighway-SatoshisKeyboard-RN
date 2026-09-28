@@ -1,8 +1,10 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './types';
 import AuthNavigator from './AuthNavigator';
 import MainNavigator from './MainNavigator';
+import SkNavigator from './SkNavigator';
+import { useFlagsStore } from '../store/flagsStore';
 import { useAuthStore } from '../store/authStore';
 import { useAppStore } from '../store/appStore';
 import { createUILogger } from '../utils/logger';
@@ -48,6 +50,29 @@ export default function RootNavigator() {
   const appInfo = useAppStore(state => state.appInfo);
   const logger = useMemo(() => createUILogger('Nav:Root'), []);
 
+  // ── A-3 · kabuk kapısı + bayraklar (plan B4) ─────────────────────────────
+  // iOS `SKKabukKapisi` ile aynı biçim: TEK `if`, iki kök aynı yuvada. Kabuk
+  // değişince `navigationKey` eski kökün yığınını söker (iOS denetim #43:
+  // bir kabuğun yarım yığını ötekine taşınmaz). Varsayılan `classic`.
+  const kabuk = useFlagsStore(state => state.kabuk);
+  const oncekiGiris = useRef(isAuthenticated);
+
+  useEffect(() => {
+    const { bootstrapYukle, kabukYukle } = useFlagsStore.getState();
+    kabukYukle();
+    bootstrapYukle();
+  }, []);
+
+  useEffect(() => {
+    const flags = useFlagsStore.getState();
+    if (isAuthenticated) {
+      flags.kullaniciBayraklariYukle();
+    } else if (oncekiGiris.current) {
+      flags.kullaniciBayraklariniUnut();
+    }
+    oncekiGiris.current = isAuthenticated;
+  }, [isAuthenticated]);
+
   useEffect(() => {
     logger.info('Auth state -> navigator updated', {
       isAuthenticated,
@@ -89,7 +114,11 @@ export default function RootNavigator() {
             isAdminMode ? (
               <RootStack.Screen name="Admin" component={AdminNavigator} />
             ) : (
-              <RootStack.Screen name="Main" component={MainNavigator} />
+              <RootStack.Screen
+                name="Main"
+                navigationKey={kabuk}
+                component={kabuk === 'sk' ? SkNavigator : MainNavigator}
+              />
             )
           ) : (
             <RootStack.Screen name="Auth" component={AuthNavigator} />
