@@ -56,9 +56,10 @@ react {
 }
 
 /**
- * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
+ * Release derlemesinde R8 (ProGuard) + kaynak küçültme AÇIK (A-0, 2026-09-28;
+ * ANDROID-MIMARI-NOTU §5 B6). Keep kuralları `proguard-rules.pro`da.
  */
-def enableProguardInReleaseBuilds = false
+def enableProguardInReleaseBuilds = true
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -84,8 +85,9 @@ android {
         applicationId "com.pcs.cryptohighway"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 48
-        versionName "1.0.0"
+        // 2.0 treni (A-0): Play'deki son yükleme 48'di; 2.0 49'dan başlar.
+        versionCode 49
+        versionName "2.0.0"
     }
     signingConfigs {
         debug {
@@ -136,7 +138,13 @@ android {
             // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // Play sürümü yalnız 64-bit ARM taşır (not §5 B6). Debug/emülatör
+            // `reactNativeArchitectures` listesinin tamamıyla derlenmeye devam eder.
+            ndk {
+                abiFilters "arm64-v8a"
+            }
         }
     }
 }

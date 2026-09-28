@@ -1,0 +1,45 @@
+# RN CI — yalnız JS tarafı: nöbetler (tsc · eslint · jest · taramalar).
+# ANDROID-MIMARI-NOTU §5 B8 (A-0, 2026-09-28). Gizli değer KULLANMAZ;
+# tek istisna ad taraması: `AD_TARAMASI` gizli değişkeni tanımlı değilse
+# o nöbet ⚪ "ölçülemedi" yazar (yeşil sayılmaz). Android derlemesi (gradle)
+# burada koşmaz; imza hiçbir zaman CI'da değildir.
+# vitest (sk-core vektörleri) A-6'da eklenir.
+name: ci
+
+on:
+  push:
+    branches: [sk, 'sk-*']
+  pull_request:
+    branches: [sk]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nobet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Bağımlılıklar
+        run: yarn install --frozen-lockfile --non-interactive
+      - name: Nöbetler
+        env:
+          AD_TARAMASI: ${{ secrets.AD_TARAMASI }}
+        run: |
+          set +e
+          tools/nobetler.sh
+          kod=$?
+          if [ "$kod" -eq 3 ]; then
+            echo "::warning title=Nöbet::YEŞİL DEĞİL — borç (tools/nobet/borc.json) ya da ölçülemedi var; kırmızı yok."
+            exit 0
+          fi
+          exit "$kod"

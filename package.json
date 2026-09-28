@@ -5,6 +5,10 @@
   "scripts": {
     "android": "react-native run-android",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "nobet": "tools/nobetler.sh",
+    "release:android": "scripts/release-android.sh",
+    "elf:check": "scripts/check-elf-alignment.sh",
     "start": "react-native start",
     "test": "jest",
     "postinstall": "patch-package",

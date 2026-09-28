@@ -76,7 +76,14 @@ yarn-error.log
 !.yarn/versions
 
 .env
-env.d.ts
+# env.d.ts artık izleniyor (A-0): yalnız ADLARI tipler, değer taşımaz.
 
 /unity
 android/unityLibrary*/
+
+# Üretilen çıktılar kökte birikmez (A-0, 2026-09-28): lint/log dökümleri
+# yeniden üretilebilir, izlenmez.
+/eslint*.txt
+/eslint*.json
+*.log
+/tools/nobet/cikti/
