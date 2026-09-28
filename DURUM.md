@@ -15,6 +15,7 @@ dosya (hepsi `src/**`) · jest **kırık** (`react-native-url-polyfill` ESM,
 |---|---|---|
 | 1 | Kök artıkları: 6 üretilmiş döküm silindi (geçmişte duruyor), 1.3 araç/not dosyaları `Arsiv/kok-1.3/`e taşındı (silinmedi; tablo `Arsiv/kok-1.3/README.md`), `.gitignore` döküm/log desenleri | `git status` 6 D · 17 R |
 | 2 | `env.d.ts` izlenir (yalnız `@env` adları; eskiden `.gitignore`daydı → temiz klonda tsc 7 hata) · `.env.example` (3 ad + A-2 için `WS_URL` yorumu, değer yok) | `tsc --noEmit` **0** (önce 7) |
+| 3 | Jest ayağa kalktı: `jest.config.js` (`transformIgnorePatterns` RN paketleri, `setupFiles`, svg eşlemesi) + `tools/jest/setup.js` (önce paketlerin kendi sahteleri: async-storage, netinfo, safe-area, device-info, gesture-handler, worklets+reanimated, localize, bottom-sheet, google-signin; yoksa dar el sahtesi: Firebase auth/messaging/app/storage oturumsuz, IAP bağlı değil, reklam yüklenmez, webview/video/blur/fast-image boş görünüm). Test dosyasına dokunulmadı. Yan bulgu: render sırasında i18n `missingKey sidebar.sections.inventory.refinement` (EN/TR ikisinde de yok; sahibi `src/**`) | `jest` **1/1 PASS** (önce 0 test, suite kırık) |
 
 ## 2026-09-21 · Hijyen (G)
 
