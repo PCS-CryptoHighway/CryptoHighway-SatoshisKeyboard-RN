@@ -1,0 +1,221 @@
+{
+  "not": "Sunucuda karşılığı olmayan RN çağrıları. Liste yalnız küçülür; rest-sozlesme.test.js bayat kaydı da kırar. Alanlar: key (METHOD /yol, {} = çalışma anı segmenti) · dosya · sahip (oturum) · neden.",
+  "kayitlar": [
+    {
+      "key": "GET /users/{}/wallet",
+      "dosya": "src/screens/Admin/Users/UserDetailScreen.tsx",
+      "sahip": "A-12",
+      "neden": "Sunucuda /users/:id/wallet yok (Admin ekranı; dosya A-1 sahipliği dışında)."
+    },
+    {
+      "key": "PATCH /wallets/strategy-mode",
+      "dosya": "src/screens/Profiles/WalletScreen/services/walletScreen.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "POST /signals",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/current",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "PATCH /signals/current",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "POST /signals/apply",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "POST /signals/execute",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/can-execute",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/progress",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/{}/reactions",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "POST /signals/{}/react",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/leaderboard/{}",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /positions",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/history",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /signals/cards",
+      "dosya": "src/screens/TerminalScreen/Contents/SignalContent/services/signal.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /signals→/intel (Server mission.route.ts), /positions?source==SIGNAL→/intel/positions."
+    },
+    {
+      "key": "GET /roles",
+      "dosya": "src/services/admin/subscriptionManagement/subscriptionManagement.service.ts",
+      "sahip": "A-1",
+      "neden": "Server role.route.ts var ama app.ts bağlamıyor; /roles 404/401."
+    },
+    {
+      "key": "POST /caravan/ad-reward",
+      "dosya": "src/services/caravan/caravan.service.ts",
+      "sahip": "A-4",
+      "neden": "Sunucuda POST /caravan/ad-reward yok; ödül SSV geri çağrısıyla (GET /caravan/ad-reward/callback) ve durum GET /caravan/ad-reward/status ile. Reklam durumu A-4 işi."
+    },
+    {
+      "key": "POST /click",
+      "dosya": "src/services/click/click.service.ts",
+      "sahip": "A-1",
+      "neden": "Sunucuda /click yok; servisin tüketicisi 0 (useClick hiçbir yerden çağrılmıyor)."
+    },
+    {
+      "key": "GET /lfa/stats",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "POST /lfa/claim",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "POST /lfa/score",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "POST /orders",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "PUT /orders/{}",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "POST /orders/{}/close",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "GET /orders",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "GET /positions",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "PUT /positions/{}",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "POST /positions/{}/close",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "DELETE /positions/close-all",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "POST /positions/harvest-profits",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "GET /positions/harvest-profits/preview",
+      "dosya": "src/services/market/market.service.ts",
+      "sahip": "A-1",
+      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
+    },
+    {
+      "key": "POST /marketplace/orders",
+      "dosya": "src/services/marketplace/marketplace.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "GET /marketplace/orders",
+      "dosya": "src/services/marketplace/marketplace.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "DELETE /marketplace/orders/{}",
+      "dosya": "src/services/marketplace/marketplace.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "GET /users/{}/wallet",
+      "dosya": "src/services/profile/profile.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    },
+    {
+      "key": "POST /users/{}/store/items/bids/{}/{}",
+      "dosya": "src/services/profile/profile.service.ts",
+      "sahip": "A-1",
+      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+    }
+  ]
+}
