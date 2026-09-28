@@ -706,7 +706,8 @@
     "title": "Delete Account",
     "message": "Are you sure you want to delete your account? This action cannot be undone.",
     "cancel": "Cancel",
-    "confirm": "Delete"
+    "confirm": "Delete",
+    "failed": "The account could not be deleted right now. Nothing was removed. Try again later."
   },
   "signal": {
     "currentMarket": "Current Market",

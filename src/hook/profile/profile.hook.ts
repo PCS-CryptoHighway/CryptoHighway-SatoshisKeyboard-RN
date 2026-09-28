@@ -143,10 +143,9 @@ export const useRejectFriendRequest = () => {
 
 export const useDeleteAccount = () => {
   const queryClient = useQueryClient();
-  const user = useAuthStore(state => state.user);
   return useMutation<void, AppError>({
     mutationFn: async () => {
-      return await deleteAccount(user?.uid ?? '');
+      return await deleteAccount();
     },
     onSuccess: () => {
       queryClient.clear();

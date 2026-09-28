@@ -742,7 +742,8 @@
     "title": "Hesabı Sil",
     "message": "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
     "cancel": "İptal",
-    "confirm": "Sil"
+    "confirm": "Sil",
+    "failed": "Hesap şu an silinemedi. Hiçbir şey kaldırılmadı. Daha sonra yeniden dene."
   },
   "signal": {
     "currentMarket": "Güncel Market",

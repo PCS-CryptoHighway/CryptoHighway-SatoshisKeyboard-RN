@@ -42,6 +42,7 @@ const CaravanContentInner = () => {
     isProcessing,
     isCurrentTabLoading,
     handleBuyItem,
+    adPlacements,
     handleAdRewarded,
     handleRefresh,
   } = useCaravanController();
@@ -180,7 +181,7 @@ const CaravanContentInner = () => {
 
         {/* USD tab: Watch Ad */}
         {activeTab === 'usd' && (
-          <WatchAdSection onRewardEarned={handleAdRewarded} />
+          <WatchAdSection placements={adPlacements} onRewardEarned={handleAdRewarded} />
         )}
 
         {/* Top-up Cards — centered */}
@@ -221,6 +222,7 @@ const CaravanContentInner = () => {
     sortOrder,
     searchQuery,
     renderGridCard,
+    adPlacements,
     handleAdRewarded,
     handleCategoryChange,
     handleSortToggle,

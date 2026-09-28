@@ -102,13 +102,19 @@ export const getWallet = async (id: string) => {
   }
 };
 
-export const deleteAccount = async (id: string) => {
+/**
+ * Hesap silme — `DELETE /users/me` (204). Kimlik JETONDAN gelir; sunucu
+ * satın alma arşivini yazar, Firebase Auth kullanıcısını da KENDİSİ siler
+ * (`user.service.ts › deleteUser`: `admin.auth().deleteUser`). Eski yol
+ * `/users/:id` idi; Play "Data safety › hesap silme" beyanı bu ucu gösterir.
+ */
+export const deleteAccount = async () => {
   try {
-    const { error } = await apiClient.delete<void>(`/users/${id}`);
+    const { error } = await apiClient.delete<void>('/users/me');
     if (error) {
       throw error;
     }
-    logger.info('deleteAccount success', { id });
+    logger.info('deleteAccount success');
     return;
   } catch (error) {
     logger.error('deleteAccount error', error);
