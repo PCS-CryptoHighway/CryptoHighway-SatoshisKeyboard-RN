@@ -32,6 +32,10 @@ Kaynak: `ANDROID-MIMARI-NOTU.md` §1.1, §3.3, §5 B2, §8 A-2. Tek kaynak: Serv
 
 **İmleç:** A-2 kapandı (cihaz kanıtı SDK'yı bekler). Birleştirme orkestranın/Reader'ın.
 
+**S-A1 bulgusu (orkestra, bağlayıcı) — uyum ölçüldü:** `GET /market/prices` (60 sn TTL, zaman damgasız) bu dalda HİÇ çağrılmıyor (grep 0). Canlı fiyat ve OFFLINE kararı yalnız WS `market:price_update` deposundan (`fiyatDeposu`). `/market/tickers` yalnız 24 sa istatistik için; `ticker.currentPrice` ekranda fiyat olarak gösterilmez, yalnız 24 sa referansı (`currentPrice − priceChange24h`) için kullanılır.
+
+REBOOT öncesi (09-28 03:4x): son commit `6087033` (bu satırla bir sonraki), commit'siz dosya 0, açık sunucu/simülatör yok; sıradaki adım: A-2 kod tamam — cihaz kanıtı Android SDK/AVD'yi bekler, birleştirme orkestranın.
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki
