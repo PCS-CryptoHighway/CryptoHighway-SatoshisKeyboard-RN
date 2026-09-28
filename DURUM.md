@@ -1,6 +1,8 @@
 # DURUM — RN (2.0 hattı)
 
 ## 2026-09-28 · A-4 · Para yolu (dal `sk-para`, worktree `../RN-para`, taban `bdcced8` = origin/sk; Fable 5.1 · High; Android notu §1.1 IAP · §4 · §5 B5 · §8 A-4)
+**REBOOT öncesi (09-28 03:4x):** son commit `84b7f0c` (origin/sk-para ile eşit), commit'siz dosya 0, sıradaki adım: orkestra `sk`ye birleştirir → S-A1 iki add-only istek → SDK gelince `assembleDebug` + emülatör.
+
 **Kanıt defteri:** `docs/A4-PARA-YOLU-2026-09-28.md` (karar tablosu, PBL ölçümü, sunucu kanıtı, ölçülemeyenler).
 **Yapılan (4 commit):**
 - `09ccce3` `hook/iap/teslimKarari.ts` — sunucu cevabı → "Play işlemini bitir / bırak" hükmü (iOS `handleIncoming` ikizi; kodlar sunucudan: `TRANSACTION_ALREADY_CLAIMED` · `SUBSCRIPTION_OWNED_BY_OTHER_ACCOUNT` · `RESTORE_OWNERSHIP_MISMATCH` bırak; 410/503/400-reddi/ağ bırak; 200 ve sade 409 bitir) · `hook/iap/hesapJetonu.ts` — Server/iOS ile aynı UUID (saf SHA-256; Server vektörleri) → `obfuscatedAccountIdAndroid`. **42 jest yeşil** (`__tests__/iap`).
