@@ -1,6 +1,7 @@
 import { API_URL } from '@env';
 import { useAuthStore } from '../store/authStore';
 import { getIdToken } from '@react-native-firebase/auth';
+import i18n from 'i18next';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -104,8 +105,13 @@ export class ApiClient {
     const isFormData =
       typeof FormData !== 'undefined' && body instanceof FormData;
 
+    // UYGULAMA dili (cihaz dili değil) — iOS ile aynı; Server
+    // `middleware/resolveLocale.ts` bunu `req.locale`'e çevirir (tr → tr,
+    // gerisi en). i18n henüz açılmadıysa başlık gönderilmez.
+    const appLanguage = i18n.language;
     const headers: Record<string, string> = {
       ...this.defaultHeaders,
+      ...(appLanguage ? { 'Accept-Language': appLanguage } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options?.headers ?? {}),
     };

@@ -22,20 +22,20 @@
     {
       "key": "GET /lfa/stats",
       "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
     },
     {
       "key": "POST /lfa/claim",
       "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
     },
     {
       "key": "POST /lfa/score",
       "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
     }
   ]
 }
