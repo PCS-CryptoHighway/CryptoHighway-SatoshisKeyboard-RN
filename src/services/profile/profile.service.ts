@@ -280,9 +280,16 @@ export const handleStoreItemBid = async (
   userId: string,
 ) => {
   try {
-    const { error } = await apiClient.post(
-      `/users/${userId}/store/items/bids/${payload.bidId}/${payload.action}`,
-    );
+    // İki ayrı sunucu rotası (`.../accept`, `.../reject`); yol sabit yazılır
+    // ki sözleşme nöbeti ikisini de görsün.
+    const { error } =
+      payload.action === 'accept'
+        ? await apiClient.post(
+            `/users/${userId}/store/items/bids/${payload.bidId}/accept`,
+          )
+        : await apiClient.post(
+            `/users/${userId}/store/items/bids/${payload.bidId}/reject`,
+          );
     if (error) {
       throw error;
     }

@@ -36,30 +36,6 @@
       "dosya": "src/services/lfa/lfa.service.ts",
       "sahip": "A-1",
       "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
-      "key": "POST /marketplace/orders",
-      "dosya": "src/services/marketplace/marketplace.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
-      "key": "GET /marketplace/orders",
-      "dosya": "src/services/marketplace/marketplace.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
-      "key": "DELETE /marketplace/orders/{}",
-      "dosya": "src/services/marketplace/marketplace.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
-    },
-    {
-      "key": "POST /users/{}/store/items/bids/{}/{}",
-      "dosya": "src/services/profile/profile.service.ts",
-      "sahip": "A-1",
-      "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
     }
   ]
 }
