@@ -1,0 +1,21 @@
+{
+  "_aciklama": "Bilinen kırmızılar (borç). Tavan AŞILIRSA nöbet 🔴 olur; tavanda ya da altındaysa 🟠 (yeşil DEĞİL). Sahibi borcu kapattıkça tavan aynı commit'te düşürülür; tavan yükseltilmez. Ölçüm tarihi: 2026-09-28, A-0 tabanı.",
+  "eslint_hata": {
+    "tavan": 71,
+    "sahip": "src/** dosya sahipleri (A-1 servisler · A-2 Terminal/Market grafik · A-3 Registration/navigasyon · A-12 ekranlar); UnityGameLayer R8",
+    "not": "43 no-unused-vars · 18 rules-of-hooks · 10 exhaustive-deps"
+  },
+  "eslint_uyari": {
+    "tavan": 241,
+    "sahip": "A-12 (221 no-inline-styles ekran göçüyle) · src/** sahipleri",
+    "not": "221 no-inline-styles · 19 no-unstable-nested-components · 1 dot-notation"
+  },
+  "cdn_yok": {
+    "tavan": 5,
+    "sahip": "A-2 (Binance sökümü, iki grafik yerel asset, CoinIcon yerel)"
+  },
+  "yol_paritesi": {
+    "bilinen_onekler": ["/positions", "/orders", "/signals", "/click", "/roles"],
+    "sahip": "A-1 (REST senkron B1)"
+  }
+}

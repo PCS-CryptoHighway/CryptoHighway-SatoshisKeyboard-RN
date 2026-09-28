@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# RN nöbetleri — tek koşucu (ANDROID-MIMARI-NOTU §7; A-0, 2026-09-28).
+#
+# Her nöbet tools/nobet/ altında; çıkış kodları ortak (tools/nobet/ortak.py):
+#   0 🟢 yeşil · 1 🔴 kırmızı · 2 ⚪ ölçülemedi · 3 🟠 borç (bilinen, tavanda)
+# Özet çıkışı:
+#   1 → en az bir 🔴 (push/CI DURUR)
+#   3 → 🔴 yok ama ⚪/🟠 var: YEŞİL DEĞİL, yalnız durdurmaz (`--siki` ile 1)
+#   0 → hepsi 🟢
+# "Sıfır kırmızı" ile "bakamadım" aynı şekle sahip olamaz: ⚪ her zaman yazılır.
+#
+# Kullanım: tools/nobetler.sh [--siki] [--hizli]   (--hizli: tsc/eslint/jest atlanır)
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+SIKI=0; HIZLI=0
+for a in "$@"; do
+  case "$a" in
+    --siki) SIKI=1 ;;
+    --hizli) HIZLI=1 ;;
+    *) echo "bilinmeyen seçenek: $a"; exit 1 ;;
+  esac
+done
+
+NOBETLER=(
+  "tools/nobet/ad_taramasi.py"
+  "tools/nobet/gizli_deger.py"
+  "tools/nobet/cdn_yok.py"
+  "tools/nobet/simulated_yok.py"
+  "tools/nobet/yol_paritesi.py"
+  "tools/nobet/i18n_parite.py"
+)
+[ "$HIZLI" -eq 1 ] || NOBETLER+=(
+  "tools/nobet/tsc_nobet.sh"
+  "tools/nobet/eslint_nobet.py"
+  "tools/nobet/jest_nobet.sh"
+)
+
+declare -a OZET=()
+YESIL=0; KIRMIZI=0; OLCULEMEDI=0; BORC=0
+SECONDS=0
+for n in "${NOBETLER[@]}"; do
+  if [ ! -f "$n" ]; then
+    echo "🔴 VAKUM: $n yok"; KIRMIZI=$((KIRMIZI+1)); OZET+=("🔴 $n (yok)"); continue
+  fi
+  echo "── $n"
+  case "$n" in
+    *.py) python3 "$n" ;;
+    *.sh) bash "$n" ;;
+  esac
+  kod=$?
+  case "$kod" in
+    0) YESIL=$((YESIL+1)); OZET+=("🟢 $(basename "$n")") ;;
+    2) OLCULEMEDI=$((OLCULEMEDI+1)); OZET+=("⚪ $(basename "$n")") ;;
+    3) BORC=$((BORC+1)); OZET+=("🟠 $(basename "$n")") ;;
+    *) KIRMIZI=$((KIRMIZI+1)); OZET+=("🔴 $(basename "$n")") ;;
+  esac
+done
+
+echo
+echo "═══ NÖBET ÖZETİ (${SECONDS} sn) ═══"
+printf '  %s\n' "${OZET[@]}"
+echo "  🟢 $YESIL · 🔴 $KIRMIZI · 🟠 $BORC borç · ⚪ $OLCULEMEDI ölçülemedi"
+if [ "$KIRMIZI" -gt 0 ]; then echo "SONUÇ: 🔴 KIRMIZI"; exit 1; fi
+if [ $((BORC+OLCULEMEDI)) -gt 0 ]; then
+  echo "SONUÇ: YEŞİL DEĞİL (borç/ölçülemedi var; durdurmaz)"
+  [ "$SIKI" -eq 1 ] && exit 1
+  exit 3
+fi
+echo "SONUÇ: 🟢 YEŞİL"; exit 0
