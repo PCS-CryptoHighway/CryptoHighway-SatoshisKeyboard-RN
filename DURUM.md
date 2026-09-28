@@ -2,6 +2,8 @@
 
 ## 2026-09-28 · A-1 REST senkron (`sk-rest`, worktree `RN-rest`)
 
+**REBOOT öncesi (09-28 03:4x):** son commit `25bceaf`, commit'siz dosyalar 0, sıradaki adım: yok — A-1 bitti, rapor orkestrada; Reader arşivler.
+
 Dal `sk-rest` ← `sk` (= `main` @ `bdcced8`; `sk` zaten vardı). Server
 kaynağı: ana `Server/` `sk` @ `13a91769` (salt okundu). `openapi.json`
 (S-A1) henüz yok → doğruluk kaynağı **Express rota tablosu** (kaynaktan AST;
