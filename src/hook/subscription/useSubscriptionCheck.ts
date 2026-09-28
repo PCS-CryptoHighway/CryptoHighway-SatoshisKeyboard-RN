@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { getUserActiveSubscription } from '../../services/subscription/subscription.service';
 import type { UserSubscription } from '../../services/subscription/subscription.types';
 import { createUILogger } from '../../utils/logger';
@@ -7,9 +8,11 @@ import { createUILogger } from '../../utils/logger';
 const logger = createUILogger('Hook:SubscriptionCheck');
 
 /**
- * Abonelik kontrolü yapar ve gerekirse abonelik sheet'ini açar
+ * Abonelik kontrolü yapar ve gerekirse abonelik sheet'ini açar.
+ * Metinler i18n (eski sürüm EN'de de Türkçe basıyordu — rol kuralı).
  */
 export const useSubscriptionCheck = () => {
+  const { t } = useTranslation();
   const [hasSubscription, setHasSubscription] = useState<boolean | null>(null);
   const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [loading, setLoading] = useState(true);
@@ -42,15 +45,12 @@ export const useSubscriptionCheck = () => {
 
     if (!hasActiveSub) {
       Alert.alert(
-        'Premium Required',
-        `${featureName} için Premium olman gerekiyor. Premium’a geçmek ister misin?`,
+        t('iap.subs.premiumRequired.title'),
+        t('iap.subs.premiumRequired.body', { feature: featureName }),
         [
+          { text: t('iap.subs.premiumRequired.cancel'), style: 'cancel' },
           {
-            text: 'Vazgeç',
-            style: 'cancel',
-          },
-          {
-            text: 'Premium Ol',
+            text: t('iap.subs.premiumRequired.confirm'),
             onPress: () => {
               const { openSubscriptionSheet } = require('../../components/Sheet/SubscriptionBody');
               openSubscriptionSheet();
@@ -75,4 +75,3 @@ export const useSubscriptionCheck = () => {
     requirePremium,
   };
 };
-
