@@ -76,3 +76,5 @@ karar değil.**
 ## 2026-09-20 · M1-A2/A6
 Klon alındı (4 dal, tam geçmiş), `origin` yeni repo, `eski` = `CryptoHighwayRN`
 (`no_push`). Defterler yazıldı. **Sırada bir şey yok:** Android hattı M7'de açılır.
+
+**REBOOT öncesi (09-28 03:4x):** son commit `1b12027`, commit'siz dosyalar 0, sıradaki adım: yok — A-0 bitti; `sk-hijyen` → `sk` birleştirmesi Reader'da, sonra orkestra `tools/nobet/kanca-kur.sh`.
