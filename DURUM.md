@@ -14,6 +14,7 @@ dosya (hepsi `src/**`) · jest **kırık** (`react-native-url-polyfill` ESM,
 | # | Alt adım | Kanıt |
 |---|---|---|
 | 1 | Kök artıkları: 6 üretilmiş döküm silindi (geçmişte duruyor), 1.3 araç/not dosyaları `Arsiv/kok-1.3/`e taşındı (silinmedi; tablo `Arsiv/kok-1.3/README.md`), `.gitignore` döküm/log desenleri | `git status` 6 D · 17 R |
+| 2 | `env.d.ts` izlenir (yalnız `@env` adları; eskiden `.gitignore`daydı → temiz klonda tsc 7 hata) · `.env.example` (3 ad + A-2 için `WS_URL` yorumu, değer yok) | `tsc --noEmit` **0** (önce 7) |
 
 ## 2026-09-21 · Hijyen (G)
 
