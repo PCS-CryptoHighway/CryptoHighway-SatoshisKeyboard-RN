@@ -1,5 +1,21 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-28 · A-1 REST senkron (`sk-rest`, worktree `RN-rest`)
+
+Dal `sk-rest` ← `sk` (= `main` @ `bdcced8`; `sk` zaten vardı). Server
+kaynağı: ana `Server/` `sk` @ `13a91769` (salt okundu). `openapi.json`
+(S-A1) henüz yok → doğruluk kaynağı **Express rota tablosu** (kaynaktan AST;
+`@openapi` blokları gerçek rotadan ayrışıyor, örnek aşağıda).
+
+| Adım | Durum | Kanıt |
+|---|---|---|
+| 1 · Sözleşme nöbeti `src/services/__contract__/` | ✅ `53ca125` | 363 sunucu rotası · 0 çözülemeyen · 180 RN çağrısı · başlangıçta **36 kırık** (`bilinen-kirik.json`, sahip+neden; liste yalnız küçülür, bayat kayıt testi kırar) |
+| 2 · `/positions*` → `/active-intel`, `/orders*` → `/processing-queue` | ✅ | jest `market.wire` 5/5; gövde `baseEnergy` + ham enum `REINFORCE/ATTACK` + `X-Side-Semantics: 2`; TP/SL `X-TpSl-Semantics: 2` tam değiştirme; yanıtta `side ← direction`; kırık 36 → 26 |
+
+**Ölçülemedi:** emülatör/cihaz karesi (Android SDK yok) · yerel sunucuda
+gerçek pozisyon aç/kapat (Firebase test jetonu yok; kimliksiz her yol 401
+döner, bağlı/bağsız ayırt edilemiyor).
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

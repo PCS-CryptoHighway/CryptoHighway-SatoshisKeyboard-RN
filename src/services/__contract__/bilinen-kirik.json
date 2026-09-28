@@ -128,66 +128,6 @@
       "neden": "Başlangıç ölçümü (2026-09-28): sunucuda karşılığı yok ya da adı değişmiş; A-1 aynı türden süpürmede düzeltir."
     },
     {
-      "key": "POST /orders",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "PUT /orders/{}",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "POST /orders/{}/close",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "GET /orders",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "GET /positions",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "PUT /positions/{}",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "POST /positions/{}/close",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "DELETE /positions/close-all",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "POST /positions/harvest-profits",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
-      "key": "GET /positions/harvest-profits/preview",
-      "dosya": "src/services/market/market.service.ts",
-      "sahip": "A-1",
-      "neden": "1.3 yolu; sunucuda /positions→/active-intel, /orders→/processing-queue (Server app.ts:394-395). /orders artık lonca modülü."
-    },
-    {
       "key": "POST /marketplace/orders",
       "dosya": "src/services/marketplace/marketplace.service.ts",
       "sahip": "A-1",

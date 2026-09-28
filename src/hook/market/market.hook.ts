@@ -11,6 +11,7 @@ import {
   IOrderCreate,
   IPosition,
   IAddOrderToPosition,
+  ITpSlWriteResult,
   ITrades,
 } from '../../services/market/market.types';
 import {
@@ -365,7 +366,7 @@ type AddOrderVariables = {
 };
 
 export const useAddOrderToPosition = (
-  options?: UseMutationOptions<IPosition, Error, AddOrderVariables>,
+  options?: UseMutationOptions<ITpSlWriteResult, Error, AddOrderVariables>,
 ) => {
   const queryClient = useQueryClient();
   const queryKey = ['market-feed', 'positions'];

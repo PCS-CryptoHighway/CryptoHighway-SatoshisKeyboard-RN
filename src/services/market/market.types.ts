@@ -1,7 +1,10 @@
+// Yanıtlar `market.wire.ts` `fromWire` ile çevrilir: `side` DOĞRU yönü taşır
+// (sunucunun donuk `side` kelimesi değil, `direction`).
 export interface IPosition {
   id: string;
   symbol: string;
   side: Side;
+  direction?: Side;
   leverage: number;
   entryPrice: string;
   sizeUsd: string;
@@ -13,6 +16,14 @@ export interface IPosition {
   openedAt: string;
   fee?: string;
   actioned?: boolean;
+  /** Sunucunun kabul ettiği TP/SL aralığı (yalnız `/active-intel`). */
+  tpSlBand?: ITpSlBand | null;
+  signalLocked?: boolean;
+}
+
+export interface ITpSlBand {
+  [key: string]: unknown;
+  liquidationPrice?: string | null;
 }
 
 type Side = 'LONG' | 'SHORT';
@@ -35,6 +46,10 @@ export interface IOrderCreate {
   type: 'MARKET' | 'LIMIT';
   mode: 'MARKET';
   marginUsd: string;
+  /**
+   * Sunucuya GÖNDERİLMEZ: kaldıracı sunucu takılı klavyeden türetir ve
+   * gövde şeması `.strict()` (bkz. `market.wire.ts` `toCreateOrderBody`).
+   */
   leverage: number;
   price?: string;
 }
@@ -49,4 +64,14 @@ export interface IPositionUpdate extends IOrderUpdate {}
 export interface IAddOrderToPosition {
   takeProfitPrice?: string | null;
   stopLossPrice?: string | null;
+}
+
+/** `PUT /active-intel/:id` yanıtı (Server `activeMission.service.ts` `addOrder`). */
+export interface ITpSlWriteResult {
+  positionId: string;
+  takeProfitPrice: string | null;
+  stopLossPrice: string | null;
+  band?: ITpSlBand | null;
+  /** Fiyat ölçülemediyse sunucu alanı göndermez (bilinmiyor ≠ false). */
+  willTriggerImmediately?: boolean;
 }
