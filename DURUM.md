@@ -1,5 +1,27 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
+
+Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
+
+| Birleşim etkileşimi | Onarım | Kanıt |
+|---|---|---|
+| A-2 birleştirene notu: `cdn_yok` tavanı | `borc.json` 5 → **0** (ws birleşim commit'inde) | `cdn_yok` 752 dosya 0 isabet |
+| A-1 REST sözleşme nöbeti × A-10 `guvenliGet` (`sk.service.ts`): yol çözülemedi | tarayıcı yerel geçiş sarmalayıcısını tanır `bfc154e` | sözleşme 5/5 · mutasyon: bilinmeyen yol ve değişken yol ikisi de yakalanır |
+| A-0 `eslint .` × A-2 gömülü `lightweight-charts` (13 hata / 4.310 uyarı, tek dosya) | `.eslintignore` yalnız o üçüncü taraf dosya; kural gevşemedi · tavan 71/241 → **69/239** `468bd3d` | eslint 🟠 69/239 (tavanda) |
+
+**Birleşik ağaç:** `yarn install --frozen-lockfile` ✓ · `tsc` **0** · jest **165/166** (24 dosya) · nöbet 🟢 5 · 🟠 1 (eslint borç) · 🔴 2 · ⚪ 2 · ad taraması (elle, ağaç + diff + commit) **0**.
+
+🔴 **İki kırmızı, ikisi de birleşimden değil, 09-28'den beri kayma:**
+1. `mesajSeti.test` — Server `sk` M2 cüzdanla (`5577df7c`) yeni WS tipi `sk:wallet` gönderiyor; RN istemcisi tanımıyor. Sahip: A-2 (WS tip seti) + cüzdan ekranı sahibi (dürtüde bakiye yenileme). Yeşile boyanmadı.
+2. `sk_kabuk_sozlesme` — iOS `sk` `d14debbc` → `7bab2b4e` (134 commit) + Server ⓘ `craft` değişti. Üreticiler koşulunca 8 dosya değişiyor ve `__tests__/sk-kabuk` **8/27 kırılıyor** → `yol.ts` eşlemesi güncellenmeli. Sahip: A-10. Üretim geri alındı, commit'lenmedi.
+
+**Server-birikim'e karşı (`6df614c7`, salt okundu; openapi scratchpad'e üretildi, onların ağacına yazılmadı):** REST sözleşmesi canlı **yeşil** · aralık aynası yeşil · `sk:wallet` aynı kırmızı · `yol_paritesi` (openapi 354 yol / 420 operasyon) 130 istemci yolundan **16'sı belgede yok** — 7'si `bilinen-kirik` (LFA WS, ad-reward POST, admin wallet), kalanı rotası olan ama `@openapi` bloğu olmayan uçlar (`/users/me`, `/app-info/ANDROID`, `/topups`, `/ad-reward/status`, `/pnl/*`, `/items/current`, `/memory-cores/strategy-mode`…) · i18n evi: RN kabuk tablosu 220 anahtarın **219'u** Server'da, **değer farkı 0**; RN'de fazladan `sk.cekmece.onboarding` (iOS'tan), Server'da fazladan 25 `sk.iz.*` (RN önek listesi bilerek almıyor). RN çalışma anında Server i18n'i ya da openapi'yi **okumuyor**; ikisi de derleme/nöbet girdisi.
+
+**Ölçülemedi:** Gradle `assembleDebug` — `SDK location not found` (Android SDK yok, Reader) · emülatör kabuk karesi (SDK/AVD yok) · ad taraması nöbeti ⚪ (kaynak yok; elle yapıldı).
+
+**Açık not (A-10 → A-4):** Ayarlar › Mode anahtarı `src/screens/Profiles/Settings/**`e "A-4 birleşince tek satır" — ürün kodu, bu birleşimde yazılmadı.
+
 ## 2026-09-28 · A-0 hijyen (`sk-hijyen` ← `sk` @ `bdcced8`)
 
 `sk` dalı `main`den açıldı ve `origin/sk`ye itildi (öteki dört repoda olduğu
