@@ -1,0 +1,973 @@
+{
+  "_kaynak": "IOS/CryptoHighway/SK/Kabuk/{SKYol,SKDunya,SKCekmeceIcerigi}.swift — üretilir, elle düzenlenmez (tools/sk-kabuk/sozlesme-cikar.mjs)",
+  "dunyalar": [
+    {
+      "ad": "terminal",
+      "m0Konum": "left",
+      "yigin": "main",
+      "etiket": null,
+      "ikon": {
+        "ranked": "trophy.fill",
+        "fun": "gamecontroller.fill"
+      },
+      "kendiTusu": "tepeYenile",
+      "pil": {
+        "secenekler": [
+          {
+            "anahtar": "fun",
+            "etiket": "FUN"
+          },
+          {
+            "anahtar": "ranked",
+            "etiket": "RANKED"
+          }
+        ],
+        "bilgiKimligi": "craft.mode"
+      },
+      "ray": {
+        "ranked": "rayRanked",
+        "varsayilan": "rayFun"
+      }
+    },
+    {
+      "ad": "train",
+      "m0Konum": "mid",
+      "yigin": "streak",
+      "etiket": "Train",
+      "ikon": "graduationcap.fill",
+      "kendiTusu": "tepeYenile",
+      "pil": {
+        "secenekler": [
+          {
+            "anahtar": "lessons",
+            "etiket": "LESSONS"
+          },
+          {
+            "anahtar": "dojo",
+            "etiket": "DŌJŌ"
+          }
+        ],
+        "bilgiKimligi": "pill.mid"
+      },
+      "ray": {
+        "dojo": "rayDojo",
+        "varsayilan": "rayLessons"
+      }
+    },
+    {
+      "ad": "keyboard",
+      "m0Konum": "kb",
+      "yigin": "lfa",
+      "etiket": "Keyboard",
+      "ikon": "keyboard.fill",
+      "kendiTusu": "tepeYenile",
+      "pil": {
+        "secenekler": [
+          {
+            "anahtar": "workshop",
+            "etiket": "WORKSHOP"
+          },
+          {
+            "anahtar": "legend",
+            "etiket": "LEGEND"
+          }
+        ],
+        "bilgiKimligi": "pill.kb"
+      },
+      "ray": {
+        "legend": "rayLegend",
+        "varsayilan": "rayWorkshop"
+      }
+    },
+    {
+      "ad": "signal",
+      "m0Konum": "sig",
+      "yigin": "activity",
+      "etiket": "Signal",
+      "ikon": "bolt.fill",
+      "kendiTusu": "tepeYenile",
+      "pil": {
+        "secenekler": [
+          {
+            "anahtar": "signals",
+            "etiket": "SIGNALS"
+          },
+          {
+            "anahtar": "ai",
+            "etiket": "SK·AI"
+          }
+        ],
+        "bilgiKimligi": "pill.sig"
+      },
+      "ray": {
+        "ai": "raySkAi",
+        "varsayilan": "raySignals"
+      }
+    },
+    {
+      "ad": "pro",
+      "m0Konum": "right",
+      "yigin": "pro",
+      "etiket": "Pro",
+      "ikon": "chart.line.uptrend.xyaxis",
+      "kendiTusu": "coinDongusu",
+      "pil": {
+        "secenekler": [
+          {
+            "anahtar": "BTC",
+            "etiket": "BTC"
+          },
+          {
+            "anahtar": "ETH",
+            "etiket": "ETH"
+          },
+          {
+            "anahtar": "SOL",
+            "etiket": "SOL"
+          }
+        ],
+        "bilgiKimligi": "pro.market"
+      },
+      "ray": {
+        "varsayilan": "rayPro"
+      }
+    }
+  ],
+  "raylar": {
+    "rayFun": [
+      {
+        "ad": "TERMINAL",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "ARCADE",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "MANIPULATION",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "EVENTS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      }
+    ],
+    "rayRanked": [
+      {
+        "ad": "TERMINAL",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "PVP",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "LSA",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M4"
+        }
+      }
+    ],
+    "rayLessons": [
+      {
+        "ad": "TRAIN",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "LESSONS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "content line"
+        }
+      },
+      {
+        "ad": "PATHS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "content line"
+        }
+      },
+      {
+        "ad": "MASTERCLASS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "content line"
+        }
+      },
+      {
+        "ad": "TRUE MIND",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M1-E"
+        }
+      },
+      {
+        "ad": "TUTORIALS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "tutorials"
+        }
+      },
+      {
+        "ad": "PROGRESS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "content line"
+        }
+      }
+    ],
+    "rayDojo": [
+      {
+        "ad": "LFA",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "LFA PLAY",
+        "hedef": {
+          "tur": "yol",
+          "yol": "lfaPlay"
+        }
+      },
+      {
+        "ad": "LFA EQUIPMENT",
+        "hedef": {
+          "tur": "yol",
+          "yol": "lfaEquipment"
+        }
+      },
+      {
+        "ad": "LFA LASER",
+        "hedef": {
+          "tur": "yol",
+          "yol": "lfaLaser"
+        }
+      },
+      {
+        "ad": "PRACTICE",
+        "hedef": {
+          "tur": "yol",
+          "yol": "dojoHome"
+        }
+      }
+    ],
+    "rayWorkshop": [
+      {
+        "ad": "KEYBOARD",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "LASER",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M4"
+        }
+      },
+      {
+        "ad": "FORGE",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M2"
+        }
+      },
+      {
+        "ad": "QUANTUM REFORGE",
+        "hedef": {
+          "tur": "yol",
+          "yol": "quantumForge"
+        }
+      },
+      {
+        "ad": "PACKS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "packs"
+        }
+      },
+      {
+        "ad": "INVENTORY",
+        "hedef": {
+          "tur": "yol",
+          "yol": "inventory"
+        }
+      }
+    ],
+    "rayLegend": [
+      {
+        "ad": "LEGEND",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "COUNCIL",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "VOTE",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "HALL OF CHAMPIONS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      }
+    ],
+    "raySignals": [
+      {
+        "ad": "SIGNAL",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "SIGNAL BOARD",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "ALERTS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      }
+    ],
+    "raySkAi": [
+      {
+        "ad": "SK·AI",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "LIVE FLOW",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M1-D"
+        }
+      },
+      {
+        "ad": "TOKEN REPORT",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M1-D"
+        }
+      }
+    ],
+    "rayPro": [
+      {
+        "ad": "PRO",
+        "hedef": {
+          "tur": "kok"
+        }
+      },
+      {
+        "ad": "ACTIVITY",
+        "hedef": {
+          "tur": "yol",
+          "yol": "activity"
+        }
+      },
+      {
+        "ad": "ITEM TERMINAL",
+        "hedef": {
+          "tur": "yol",
+          "yol": "itemTerminal"
+        }
+      },
+      {
+        "ad": "QUANTUM REFORGE",
+        "hedef": {
+          "tur": "yol",
+          "yol": "quantumForge"
+        }
+      },
+      {
+        "ad": "INVENTORY",
+        "hedef": {
+          "tur": "yol",
+          "yol": "inventory"
+        }
+      },
+      {
+        "ad": "LEADERBOARDS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "leaderboards"
+        }
+      },
+      {
+        "ad": "WALLET",
+        "hedef": {
+          "tur": "yol",
+          "yol": "wallet"
+        }
+      },
+      {
+        "ad": "STREAK",
+        "hedef": {
+          "tur": "yol",
+          "yol": "streakHub"
+        }
+      },
+      {
+        "ad": "DAILY CHALLENGE",
+        "hedef": {
+          "tur": "yol",
+          "yol": "dailyChallenge"
+        }
+      },
+      {
+        "ad": "ACHIEVEMENTS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "achievements"
+        }
+      },
+      {
+        "ad": "HIGHWAY PASS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "highwayPass"
+        }
+      },
+      {
+        "ad": "LIVE EVENTS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "liveEvents"
+        }
+      },
+      {
+        "ad": "VIP",
+        "hedef": {
+          "tur": "yol",
+          "yol": "vip"
+        }
+      },
+      {
+        "ad": "ORDERS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "orders"
+        }
+      },
+      {
+        "ad": "CLASH",
+        "hedef": {
+          "tur": "yol",
+          "yol": "clash"
+        }
+      },
+      {
+        "ad": "FIGHT ARENA",
+        "hedef": {
+          "tur": "yol",
+          "yol": "fightArena"
+        }
+      },
+      {
+        "ad": "MINERIFT",
+        "hedef": {
+          "tur": "yol",
+          "yol": "rift"
+        }
+      },
+      {
+        "ad": "BTC FALL",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M4"
+        }
+      },
+      {
+        "ad": "SEFER",
+        "hedef": {
+          "tur": "yol",
+          "yol": "sefer"
+        }
+      },
+      {
+        "ad": "HUNT",
+        "hedef": {
+          "tur": "yol",
+          "yol": "hunt"
+        }
+      },
+      {
+        "ad": "TME",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M1-E"
+        }
+      },
+      {
+        "ad": "HONEST PART",
+        "hedef": {
+          "tur": "yol",
+          "yol": "honestPart"
+        }
+      },
+      {
+        "ad": "GAMES",
+        "hedef": {
+          "tur": "yol",
+          "yol": "games"
+        }
+      },
+      {
+        "ad": "TUTORIALS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "tutorials"
+        }
+      },
+      {
+        "ad": "SETTINGS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "settings"
+        }
+      },
+      {
+        "ad": "NOTIFICATIONS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "notifications"
+        }
+      }
+    ]
+  },
+  "yollar": [
+    "activity",
+    "itemTerminal",
+    "quantumForge",
+    "inventory",
+    "leaderboards",
+    "wallet",
+    "streakHub",
+    "dailyChallenge",
+    "achievements",
+    "highwayPass",
+    "liveEvents",
+    "vip",
+    "orders",
+    "clash",
+    "fightArena",
+    "rift",
+    "sefer",
+    "hunt",
+    "honestPart",
+    "games",
+    "tutorials",
+    "settings",
+    "notifications",
+    "signal",
+    "lfa",
+    "lfaPlay",
+    "lfaEquipment",
+    "lfaLaser",
+    "dojoHome",
+    "packs",
+    "profile",
+    "accountInfo",
+    "trade",
+    "friends",
+    "worldChat",
+    "dmInbox",
+    "market",
+    "history",
+    "pnlAnalysis",
+    "dayLedger",
+    "recordHall",
+    "kazanimDolabi",
+    "kazanimSicili",
+    "kanitKozmetikleri",
+    "rewards",
+    "userStats",
+    "showcaseManagement",
+    "stanceChamber",
+    "myOrders",
+    "terminalCaravan",
+    "subscriptionStatus",
+    "purchaseSubscriptions",
+    "purchaseGold",
+    "notificationsSettings",
+    "graphicsSettings",
+    "chooseLanguage",
+    "privacyPolicy",
+    "termsOfUse",
+    "updatePassword",
+    "onboarding"
+  ],
+  "cekmece": {
+    "skFazlasi": [
+      {
+        "ad": "LFK",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M4"
+        }
+      },
+      {
+        "ad": "TOKEN LAUNCH",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "PVP ROYALE",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "MERGE FALL",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M4"
+        }
+      },
+      {
+        "ad": "BOARDS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M2"
+        }
+      },
+      {
+        "ad": "STREAK & QUESTS",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M2"
+        }
+      },
+      {
+        "ad": "INVITE & GIFT",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "TRANSPARENCY",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M3"
+        }
+      },
+      {
+        "ad": "SK WALLET",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M2"
+        }
+      },
+      {
+        "ad": "SK INVENTORY",
+        "hedef": {
+          "tur": "henuzYok",
+          "tas": "M2"
+        }
+      }
+    ],
+    "bolumler": [
+      {
+        "baslik": "ME · ACCOUNT",
+        "satirlar": [
+          {
+            "ad": "PROFILE",
+            "hedef": {
+              "tur": "yol",
+              "yol": "profile"
+            }
+          },
+          {
+            "ad": "ACCOUNT",
+            "hedef": {
+              "tur": "yol",
+              "yol": "accountInfo"
+            }
+          },
+          {
+            "ad": "STATS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "userStats"
+            }
+          },
+          {
+            "ad": "SHOWCASE",
+            "hedef": {
+              "tur": "yol",
+              "yol": "showcaseManagement"
+            }
+          },
+          {
+            "ad": "STANCE CHAMBER",
+            "hedef": {
+              "tur": "yol",
+              "yol": "stanceChamber"
+            }
+          },
+          {
+            "ad": "REWARDS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "rewards"
+            }
+          }
+        ]
+      },
+      {
+        "baslik": "SOCIAL",
+        "satirlar": [
+          {
+            "ad": "FRIENDS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "friends"
+            }
+          },
+          {
+            "ad": "WORLD CHAT",
+            "hedef": {
+              "tur": "yol",
+              "yol": "worldChat"
+            }
+          },
+          {
+            "ad": "MESSAGES",
+            "hedef": {
+              "tur": "yol",
+              "yol": "dmInbox"
+            }
+          }
+        ]
+      },
+      {
+        "baslik": "MARKET · TRADE",
+        "satirlar": [
+          {
+            "ad": "MARKET",
+            "hedef": {
+              "tur": "yol",
+              "yol": "market"
+            }
+          },
+          {
+            "ad": "TRADE",
+            "hedef": {
+              "tur": "yol",
+              "yol": "trade"
+            }
+          },
+          {
+            "ad": "CARAVAN",
+            "hedef": {
+              "tur": "yol",
+              "yol": "terminalCaravan"
+            }
+          },
+          {
+            "ad": "MY ORDERS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "myOrders"
+            }
+          },
+          {
+            "ad": "HISTORY",
+            "hedef": {
+              "tur": "yol",
+              "yol": "history"
+            }
+          },
+          {
+            "ad": "PNL",
+            "hedef": {
+              "tur": "yol",
+              "yol": "pnlAnalysis"
+            }
+          }
+        ]
+      },
+      {
+        "baslik": "LEDGERS",
+        "satirlar": [
+          {
+            "ad": "DAY LEDGER",
+            "hedef": {
+              "tur": "yol",
+              "yol": "dayLedger"
+            }
+          },
+          {
+            "ad": "RECORD HALL",
+            "hedef": {
+              "tur": "yol",
+              "yol": "recordHall"
+            }
+          },
+          {
+            "ad": "LOCKER",
+            "hedef": {
+              "tur": "yol",
+              "yol": "kazanimDolabi"
+            }
+          },
+          {
+            "ad": "SICIL",
+            "hedef": {
+              "tur": "yol",
+              "yol": "kazanimSicili"
+            }
+          },
+          {
+            "ad": "PROOF SKINS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "kanitKozmetikleri"
+            }
+          }
+        ]
+      },
+      {
+        "baslik": "STORE",
+        "satirlar": [
+          {
+            "ad": "SUBSCRIPTIONS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "purchaseSubscriptions"
+            }
+          },
+          {
+            "ad": "GOLD",
+            "hedef": {
+              "tur": "yol",
+              "yol": "purchaseGold"
+            }
+          },
+          {
+            "ad": "PACKS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "packs"
+            }
+          },
+          {
+            "ad": "MEMBERSHIP",
+            "hedef": {
+              "tur": "yol",
+              "yol": "subscriptionStatus"
+            }
+          }
+        ]
+      },
+      {
+        "baslik": "LOOK · SETTINGS",
+        "satirlar": [
+          {
+            "ad": "SETTINGS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "settings"
+            }
+          },
+          {
+            "ad": "GRAPHICS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "graphicsSettings"
+            }
+          },
+          {
+            "ad": "NOTIFICATIONS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "notificationsSettings"
+            }
+          },
+          {
+            "ad": "LANGUAGE",
+            "hedef": {
+              "tur": "yol",
+              "yol": "chooseLanguage"
+            }
+          },
+          {
+            "ad": "PASSWORD",
+            "hedef": {
+              "tur": "yol",
+              "yol": "updatePassword"
+            }
+          },
+          {
+            "ad": "PRIVACY",
+            "hedef": {
+              "tur": "yol",
+              "yol": "privacyPolicy"
+            }
+          },
+          {
+            "ad": "TERMS",
+            "hedef": {
+              "tur": "yol",
+              "yol": "termsOfUse"
+            }
+          },
+          {
+            "ad": "ONBOARDING",
+            "hedef": {
+              "tur": "yol",
+              "yol": "onboarding"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sayim": {
+    "dunya": 5,
+    "pil": 5,
+    "ray": 9,
+    "cip": 61,
+    "yol": 60
+  }
+}

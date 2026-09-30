@@ -23,9 +23,16 @@ jest.mock('react-native-device-info', () =>
 jest.mock('react-native-worklets', () =>
   require('react-native-worklets/lib/module/mock'),
 );
-jest.mock('react-native-reanimated', () =>
-  require('react-native-reanimated/mock'),
-);
+// A-10 (2026-09-28): resmi sahtede `makeMutable` kimlik fonksiyonu (sayı döner);
+// paylaşılan değer `.value` ister. Sahte ölçülerek düzeltildi, gerçek API ile aynı biçim.
+jest.mock('react-native-reanimated', () => ({
+  ...require('react-native-reanimated/mock'),
+  makeMutable: v => ({ value: v }),
+}));
+// A-10: `react-freeze` (bottom-tabs `freezeOnBlur`) react-test-renderer'da
+// hiç çözülmeyen Suspense'e girer — dört sekme açılınca bellek taşıyor
+// (ölçüldü: 3 sekme 0,9 sn · 4 sekme >70 sn / 3 GB). Test ağacında donma yok.
+jest.mock('react-freeze', () => ({ Freeze: ({ children }) => children }));
 
 // Firebase: yerel modül (RNFBAppModule) testte yok. Oturum AÇIK DEĞİL
 // durumunu verir: `currentUser` null, dinleyiciler abonelikten çıkış döner,

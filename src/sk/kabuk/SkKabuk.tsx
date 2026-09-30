@@ -1,0 +1,79 @@
+/**
+ * Üst çubuk + ray satırını bir dünyanın KÖK EKRANINA takan sarmalayıcı
+ * (A-10; iOS `SKKabuk` + `SKUstCam` + `SKSaatSeridi`).
+ *
+ * (B) seçimi iOS'takiyle aynı: chrome dünyanın KÖKÜNDE durur; bir çip bir
+ * CH ekranını ittiğinde o ekran kendi başlığıyla gelir, ray görünmez.
+ *
+ * ═══ CAM CHROME — İÇERİKLE KAYAR (hüküm 37) ═══
+ * Üst çubuk + ray CAM (`BlurView` + `rdlCam` = M0 `.chrome` zemin %62 +
+ * bulanıklık); içerikle 1:1 yukarı kayar, tepeye dönünce geri gelir — solma,
+ * gizlenme YOK. Durum çubuğu şeridi SABİT, malzemesiz: %55 → 0 gradyan.
+ * Ofset dünya başına paylaşılan değer (`kaydirma.ts`); kaydırması olmayan
+ * kökte 0 kalır ⇒ çubuk sabit, cam yine cam (KAYIP YOK — iOS 17.6 dalı).
+ * Çubuk yerinden ayrıldığı an dokunuş kapanır (görünmez çubuk dokunuş yutmaz).
+ */
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { BlurView } from '@react-native-community/blur';
+import LinearGradient from 'react-native-linear-gradient';
+import Animated, { useAnimatedProps, useAnimatedStyle } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { rdl } from './tema';
+import { useSkDurum } from './durum';
+import { SkKaydirma } from './kaydirma';
+import { SkUstBar, UST_BAR_YUKSEKLIGI } from './SkUstBar';
+import { SkRaySatiri, RAY_YUKSEKLIGI } from './SkRaySatiri';
+import { SkDunyaKoku } from './SkDunyaKoku';
+import { KAPSUL } from './SkAltNavigator';
+import { ray, type SkDunyaAdi } from './sozlesme';
+
+/** iOS `SKSaatSeridi.tepe` — gradyanın tepe alfası (Instagram kaydı, ölçüldü). */
+export const SAAT_SERIDI_TEPE = 0.55;
+
+type Props = { dunya: SkDunyaAdi; kokeDon: () => void };
+
+const AnimatedView = Animated.View;
+
+export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
+  const r = rdl();
+  const insets = useSafeAreaInsets();
+  const pilDegeri = useSkDurum(s => s.pilDegeri(dunya));
+  const ofset = SkKaydirma.ustOfset(dunya);
+  const cubukBoyu = insets.top + UST_BAR_YUKSEKLIGI + RAY_YUKSEKLIGI;
+  const altPay = Math.max(insets.bottom + KAPSUL.insetAlt, KAPSUL.insetUst) + KAPSUL.yukseklik + KAPSUL.insetUst;
+
+  const kayma = useAnimatedStyle(() => ({
+    transform: [{ translateY: -Math.min(ofset.value, cubukBoyu) }],
+  }));
+  const dokunus = useAnimatedProps(() => ({
+    pointerEvents: ofset.value <= 0.5 ? ('auto' as const) : ('none' as const),
+  }));
+  const etkinCip = ray(dunya, pilDegeri)[0]?.ad ?? null;
+
+  return (
+    <View testID={`sk-kabuk-${dunya}`} style={[styles.kok, { backgroundColor: r.zemin }]}>
+      <View style={[styles.icerik, { paddingTop: cubukBoyu }]}>
+        <SkDunyaKoku dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />
+      </View>
+      <AnimatedView style={[styles.cam, { paddingTop: insets.top }, kayma]} animatedProps={dokunus}>
+        <BlurView blurType="dark" blurAmount={16} style={StyleSheet.absoluteFill} />
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: r.cam }]} />
+        <SkUstBar dunya={dunya} />
+        <SkRaySatiri dunya={dunya} etkinCip={etkinCip} kokeDon={kokeDon} />
+      </AnimatedView>
+      <LinearGradient
+        pointerEvents="none"
+        colors={[r.zemin.replace('#', 'rgba(').length ? `${r.zemin}${Math.round(SAAT_SERIDI_TEPE * 255).toString(16).padStart(2, '0')}` : r.zemin, 'transparent']}
+        style={[styles.saat, { height: insets.top }]}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  kok: { flex: 1 },
+  icerik: { flex: 1 },
+  cam: { position: 'absolute', left: 0, right: 0, top: 0, overflow: 'hidden' },
+  saat: { position: 'absolute', left: 0, right: 0, top: 0 },
+});

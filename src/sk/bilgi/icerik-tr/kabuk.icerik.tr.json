@@ -1,0 +1,61 @@
+{
+ "grup": "kabuk",
+ "dil": "tr",
+ "durum": "onayli",
+ "kaynak": "yerli — kabuk.icerik.json'un Türkçesi (KABUK DİLİ PARTİSİ). Reader onayı 2026-09-25; SKBilgiKatalog.sayfa TR'de okur.",
+ "sayfalar": {
+  "pill.mid": {
+   "baslik": "Train modları",
+   "nedir": "Bu pilin yanındaki ray Train'in hangi yüzünü listeliyor: LESSONS ya da DŌJŌ.",
+   "nasil": [
+    "Bir yüze basınca pilin yanındaki ray değişir, sonra o rayın ilk durağı açılır.",
+    "LESSONS Train'in okuma yüzünü taşır; DŌJŌ pratik yüzünü.",
+    "Sönük çizilen durağın henüz ekranı yok ve ona basılamaz."
+   ],
+   "prototip": "İki yüz de eksiksiz listelenir. Ekranı olan durak onu açar; kalanlar sönük kalır ve bunu saklamaz.",
+   "dengeler": [
+    "Ekranda aynı anda tek ray durur; öbür yüzün durakları görünmez, bir basış uzaktadır."
+   ]
+  },
+  "pill.kb": {
+   "baslik": "Keyboard modları",
+   "nedir": "Bu pilin yanındaki ray Keyboard'un hangi yüzünü listeliyor: WORKSHOP ya da LEGEND.",
+   "nasil": [
+    "Bir yüze basınca pilin yanındaki ray değişir, sonra o rayın ilk durağı açılır.",
+    "WORKSHOP üretim yüzünü taşır; LEGEND itibar yüzünü.",
+    "Sönük çizilen durağın henüz ekranı yok ve ona basılamaz."
+   ],
+   "prototip": "İki yüz de eksiksiz listelenir. Ekranı olan durak onu açar; kalanlar sönük kalır ve bunu saklamaz.",
+   "dengeler": [
+    "Ekranda aynı anda tek ray durur; öbür yüzün durakları görünmez, bir basış uzaktadır."
+   ]
+  },
+  "pill.sig": {
+   "baslik": "Signal modları",
+   "nedir": "Bu pilin yanındaki ray Signal'in hangi yüzünü listeliyor: SIGNALS ya da SK·AI.",
+   "nasil": [
+    "Bir yüze basınca pilin yanındaki ray değişir, sonra o rayın ilk durağı açılır.",
+    "SIGNALS pano yüzünü taşır; SK·AI ajan yüzünü.",
+    "Sönük çizilen durağın henüz ekranı yok ve ona basılamaz."
+   ],
+   "prototip": "İki yüz de eksiksiz listelenir. Ekranı olan durak onu açar; kalanlar sönük kalır ve bunu saklamaz.",
+   "dengeler": [
+    "Ekranda aynı anda tek ray durur; öbür yüzün durakları görünmez, bir basış uzaktadır."
+   ]
+  },
+  "pro.market": {
+   "baslik": "Piyasa pili",
+   "nedir": "Pro'nun şu an okuduğu piyasa: BTC, ETH ya da SOL.",
+   "nasil": [
+    "Pile basınca Pro gösterilen sırayla bir sonraki piyasaya geçer.",
+    "Yanındaki ray piyasayla değişmez: Pro'nun tek rayı var.",
+    "Bulunduğun piyasa parlak çizilendir."
+   ],
+   "prototip": "Pil bastığın piyasaya doğrudan atlamaz, her basışta bir piyasa ilerler; çünkü piyasayı Pro ekranı kendisi tutar ve dışarıdan henüz okunmaz.",
+   "dengeler": [
+    "Adım adım ilerlediği için üçüncü piyasaya varmak bir değil iki basış ister.",
+    "Sıra sabittir; pille geriye atlanamaz."
+   ]
+  }
+ }
+}

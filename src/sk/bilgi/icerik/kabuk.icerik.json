@@ -1,0 +1,64 @@
+{
+ "grup": "kabuk",
+ "dil": "en",
+ "kaynak": "yerli — M0 karar defteri §0.3 (ray satırı). Prototipte karşılığı yok.",
+ "sayfalar": {
+  "pill.mid": {
+   "baslik": "Train modes",
+   "nedir": "Which side of Train the rail beside this switch lists: LESSONS or DŌJŌ.",
+   "nasil": [
+    "Pressing a side swaps the rail next to the switch, then opens the first stop on that rail.",
+    "LESSONS carries the reading side of Train; DŌJŌ carries the practice side.",
+    "A stop drawn dim has no screen yet and cannot be pressed."
+   ],
+   "prototip": "Both sides are listed in full. Stops that already have a screen open it; the rest stay dim and stay honest about it.",
+   "dengeler": [
+    "One rail is on screen at a time, so the other side's stops are one press away rather than in view."
+   ],
+   "kararRef": "Karar defteri · §0.3 ray satırı (2026-09-19) · h.43"
+  },
+  "pill.kb": {
+   "baslik": "Keyboard modes",
+   "nedir": "Which side of Keyboard the rail beside this switch lists: WORKSHOP or LEGEND.",
+   "nasil": [
+    "Pressing a side swaps the rail next to the switch, then opens the first stop on that rail.",
+    "WORKSHOP carries the making side; LEGEND carries the standing side.",
+    "A stop drawn dim has no screen yet and cannot be pressed."
+   ],
+   "prototip": "Both sides are listed in full. Stops that already have a screen open it; the rest stay dim and stay honest about it.",
+   "dengeler": [
+    "One rail is on screen at a time, so the other side's stops are one press away rather than in view."
+   ],
+   "kararRef": "Karar defteri · §0.3 ray satırı (2026-09-19) · h.43"
+  },
+  "pill.sig": {
+   "baslik": "Signal modes",
+   "nedir": "Which side of Signal the rail beside this switch lists: SIGNALS or SK·AI.",
+   "nasil": [
+    "Pressing a side swaps the rail next to the switch, then opens the first stop on that rail.",
+    "SIGNALS carries the board side; SK·AI carries the agent side.",
+    "A stop drawn dim has no screen yet and cannot be pressed."
+   ],
+   "prototip": "Both sides are listed in full. Stops that already have a screen open it; the rest stay dim and stay honest about it.",
+   "dengeler": [
+    "One rail is on screen at a time, so the other side's stops are one press away rather than in view."
+   ],
+   "kararRef": "Karar defteri · §0.3 ray satırı (2026-09-19) · h.43"
+  },
+  "pro.market": {
+   "baslik": "Market switch",
+   "nedir": "Which market Pro is reading right now: BTC, ETH or SOL.",
+   "nasil": [
+    "Pressing the switch steps Pro to the next market in the order shown.",
+    "The rail beside it does not change with the market: Pro keeps one rail.",
+    "The market you are on is the one drawn bright."
+   ],
+   "prototip": "The switch steps forward one market at a time instead of jumping straight to the one you press, because the Pro screen owns its own market and is not read from the outside yet.",
+   "dengeler": [
+    "Stepping means reaching the third market takes two presses rather than one.",
+    "The order is fixed, so the switch cannot be used to jump backwards."
+   ],
+   "kararRef": "Karar defteri · §0.3 piyasa pili · ölçüm IOS/DURUM.md 2026-09-21 (CryptoView dışarıdan coin okumuyor)"
+  }
+ }
+}
