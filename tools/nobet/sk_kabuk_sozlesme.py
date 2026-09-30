@@ -2,9 +2,9 @@
 """SK kabuk sözleşmesi ↔ iOS (A-10, ANDROID-MIMARI-NOTU §2.1: `SKDunya.swift` tek kaynak).
 
 Üç üretilmiş dosya kaynağıyla YENİDEN karşılaştırılır (üreticinin `--dogrula`sı):
-  · src/sk/kabuk/sozlesme/skDunya.json  ← IOS SKYol/SKDunya/SKCekmeceIcerigi.swift
+  · src/sk/kabuk/sozlesme/skDunya.json  ← IOS SKYol/SKDunya/SKCekmeceIcerigi.swift + Ekranlar/SKRayKoku.swift
   · src/sk/kabuk/dil/{en,tr}.json        ← IOS Localizable.strings (`sk.*`, kabuk önekleri)
-  · src/sk/bilgi/{icerik,icerik-tr}/*    ← Server craft + IOS kabuk (AYNA.json sha256)
+  · src/sk/bilgi/{icerik,icerik-tr}/*    ← Server craft + boş kök grupları + IOS kabuk (AYNA.json sha256)
 Ayrıca EN↔TR düz dil tablosu 0 fark. Kaynak klasörü yoksa ⚪ ölçülemedi (yeşil değil).
 """
 import json
@@ -39,7 +39,9 @@ if fark:
     kirmizi.append(f"dil EN↔TR {len(fark)} fark")
 
 sayim = json.load(open(os.path.join(KOK, "src/sk/kabuk/sozlesme/skDunya.json"), encoding="utf-8"))["sayim"]
-if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 61, "yol": 60}:
+# Plan §0.3 sayımı, iOS `sk` @ abf0592b (sk-kabuk2, 2026-09-30): FORGE çipi QUANTUM
+# REFORGE'a birleşti (M2 D1) → 60 çip; yol 60 + M1-E 2 + M3 9 + M4 7 = 78.
+if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 60, "yol": 78}:
     kirmizi.append(f"sayım plan §0.3 değil: {sayim}")
 
 if kirmizi:

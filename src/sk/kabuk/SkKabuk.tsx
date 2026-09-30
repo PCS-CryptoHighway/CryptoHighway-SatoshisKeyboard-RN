@@ -4,6 +4,8 @@
  *
  * (B) seçimi iOS'takiyle aynı: chrome dünyanın KÖKÜNDE durur; bir çip bir
  * CH ekranını ittiğinde o ekran kendi başlığıyla gelir, ray görünmez.
+ * İstisna (iOS `SKRayKoku`, M3 · I4-A): DÜNYA İÇİNDE açılan çip kökün yerine
+ * geçer — üst çubuk + pil + ray yerinde, çip seçili (`rayCipi`).
  *
  * ═══ CAM CHROME — İÇERİKLE KAYAR (hüküm 37) ═══
  * Üst çubuk + ray CAM (`BlurView` + `rdlCam` = M0 `.chrome` zemin %62 +
@@ -25,6 +27,8 @@ import { SkKaydirma } from './kaydirma';
 import { SkUstBar, UST_BAR_YUKSEKLIGI } from './SkUstBar';
 import { SkRaySatiri, RAY_YUKSEKLIGI } from './SkRaySatiri';
 import { SkDunyaKoku } from './SkDunyaKoku';
+import { SkBosKok } from './SkBosKok';
+import { cipIcerideAcilir } from './SkRaySatiri';
 import { KAPSUL } from './SkAltNavigator';
 import { ray, type SkDunyaAdi } from './sozlesme';
 
@@ -39,6 +43,7 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
   const r = rdl();
   const insets = useSafeAreaInsets();
   const pilDegeri = useSkDurum(s => s.pilDegeri(dunya));
+  const rayCipi = useSkDurum(s => s.rayCipi[dunya]);
   const ofset = SkKaydirma.ustOfset(dunya);
   const cubukBoyu = insets.top + UST_BAR_YUKSEKLIGI + RAY_YUKSEKLIGI;
   const altPay = Math.max(insets.bottom + KAPSUL.insetAlt, KAPSUL.insetUst) + KAPSUL.yukseklik + KAPSUL.insetUst;
@@ -49,12 +54,19 @@ export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
   const dokunus = useAnimatedProps(() => ({
     pointerEvents: ofset.value <= 0.5 ? ('auto' as const) : ('none' as const),
   }));
-  const etkinCip = ray(dunya, pilDegeri)[0]?.ad ?? null;
+  const cipler = ray(dunya, pilDegeri);
+  // Seçili çip bu rayda ve içeride açılıyorsa kök onun boş köküdür (iOS `SKRayKoku.icerik`).
+  const acikCip = rayCipi ? cipler.find(c => c.ad === rayCipi && cipIcerideAcilir(c)) : undefined;
+  const etkinCip = acikCip?.ad ?? cipler[0]?.ad ?? null;
 
   return (
     <View testID={`sk-kabuk-${dunya}`} style={[styles.kok, { backgroundColor: r.zemin }]}>
       <View style={[styles.icerik, { paddingTop: cubukBoyu }]}>
-        <SkDunyaKoku dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />
+        {acikCip && acikCip.hedef.tur === 'yol' ? (
+          <SkBosKok key={acikCip.ad} yol={acikCip.hedef.yol} dunya={dunya} altPay={altPay} />
+        ) : (
+          <SkDunyaKoku dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />
+        )}
       </View>
       <AnimatedView style={[styles.cam, { paddingTop: insets.top }, kayma]} animatedProps={dokunus}>
         <BlurView blurType="dark" blurAmount={16} style={StyleSheet.absoluteFill} />

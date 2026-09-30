@@ -1,0 +1,52 @@
+{
+ "grup": "packs",
+ "dil": "tr",
+ "durum": "onayli",
+ "sayfalar": {
+  "packs.odds": {
+   "baslik": "Açık ihtimaller",
+   "nedir": "Her paket, tam olarak neyi taşıyabileceğini ve her sonucun ihtimalini yazar.",
+   "nasil": [
+    "İhtimaller satın almadan önce gösterilir ve toplamı %100 eder.",
+    "Scroll paketleri ve kozmetik paketleri doğrulanabilir rastgelelikle açılır: sonucu kimse seçemez.",
+    "Her açılışın paketin para biriminde küçük bir ücreti de vardır: 1 gold ya da 0,2 H2O."
+   ],
+   "prototip": "Klavye reforge'uyla aynı doğrulanabilir zar, oyun sunucusunda. Kozmetik paketi, nadirliği içinden bir kozmetik seçmek için ikinci bir atış yapar. Gördüğün ihtimaller oyun sunucusunun attığı ihtimallerin ta kendisidir."
+  },
+  "packs.buyback": {
+   "baslik": "%85 geri satış",
+   "nedir": "Paketten çıkan bir eşya, paket fiyatının %85'ine oyuna geri satılabilir.",
+   "nasil": [
+    "Yalnız açılış anında: eşyayı tuttuğun an teklif kalkar.",
+    "Yalnız paket eşyaları için. Düşüşler paraya çevrilemez.",
+    "Böylece kötü şans en çok paket fiyatının %15'ine mal olur."
+   ],
+   "prototip": "İade açtığın para biriminde ödenir: Scroll paketinde 102 gold, kozmetik paketinde 170 gold.",
+   "dengeler": [
+    "Geri satışlarla bir paketin net geliri fiyatının %15'ine kadar düşebilir.",
+    "Bedavaya gold biriktiren oyuncular gold paketlerini bedavaya açar."
+   ]
+  },
+  "packs.currency": {
+   "baslik": "Paket para birimleri",
+   "nedir": "Buradaki paketler oyun içi parayla açılır: gold ya da H2O.",
+   "nasil": [
+    "Her para biriminin kendi fiyatı ve kendi geri satışı var: Scroll paketi 120 gold ya da 30 H2O, kozmetik paketi 200 gold ya da 45 H2O.",
+    "Bunlar mağazanın paketleri değil: mağaza paketleri App Store'dan gerçek parayla alınır, içerikleri sabittir, ihtimal yoktur."
+   ],
+   "prototip": "Fiyatlar ve ihtimaller oyun sunucusundan gelir; bakiye yetmezse açılış reddedilir ve hiçbir şey alınmaz.",
+   "dengeler": [
+    "gold tek bakiyedir, kazanılmış da olsa satın alınmış da; satın alınan gold da paket açar.",
+    "İkinci pakete indirim yok, yeniden açmak için kısayol yok."
+   ]
+  },
+  "packs.gift": {
+   "baslik": "Açılışların",
+   "nedir": "Açtığın her paket listelenir, en yenisi üstte.",
+   "nasil": [
+    "Her satır paketi, fiyatı, sonucu ve zar atışını tutar; her açılış sonradan denetlenebilir."
+   ],
+   "prototip": "Liste oyun sunucusunda hesabınla birlikte tutulur."
+  }
+ }
+}

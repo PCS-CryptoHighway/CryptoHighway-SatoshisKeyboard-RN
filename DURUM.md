@@ -1,5 +1,26 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-09-30 · A-10 devamı — kabuk sözleşmesi iOS `sk` @ `abf0592b`e hizalandı (dal `sk-kabuk2` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-kabuk2`)
+
+**Bulgu:** iOS `sk` `d14debbc` → `abf0592b` (166 commit), Server ⓘ `craft` değişti → `sk_kabuk_sozlesme` 🔴, üreticiler yeniden koşunca `__tests__/sk-kabuk` 8/27 kırık. Kaynaklar **salt okundu**: iOS `abf0592b` + Server `6df614c7` `git archive` ile scratchpad'e çıkarıldı, üreticiler oradan koştu (onların ağacına yazılmadı).
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | **Üreticiler:** `sozlesme-cikar` Pro piyasa tablosunu (`proPiyasalari`) ve iOS `SK/Ekranlar/SKRayKoku.swift`ten dünya içinde açılan yolları (`icerideAcilanlar`: M3 6 · M4 4 · CH 29) okur; eski hâl Pro pilini beş seçenekli sanıyordu. `dil-cikar` `sk.m3.durum.*` önekini alır. `bilgi-ayna` `--ios/--server` alır ve boş köklerin 14 Server ⓘ grubunu aynalar | sayım **5 dünya · 5 pil · 9 ray · 60 çip · 78 yol** (FORGE → QUANTUM REFORGE birleşti; TME → TRUE MIND; yol 60 + M1-E 2 + M3 9 + M4 7) · dil **226/226** · ⓘ **105 EN sayfa** (13 → 105) · üç `--dogrula` 🟢 hem sabit kaynağa hem `../IOS` (o an `560ddd1a`) |
+| 2 | **`yol.ts` 78/78:** 27 gerçek RN ekranı · **51 dürüst boş kök** (`{ bos: gerekçe, bilgi? }`). Eksiltme yasak: iOS'ta olan her yol Android'de bir yere çıkar. M3/M4/M2 yollarının ⓘ'si iOS kökününki (`council.page` · `arena.duel` · `lfa.focus` · `packs.odds`…; BTC FALL iOS'taki gibi ⓘ'siz). `mergeFall` → boş kök (RN `MergeFallScreen` Classic Unity oyunu, SK MERGE FALL ayrı ekran) | `yol.test` 4/4 (sayı 27/51 kilitli · her ⓘ katalogda) |
+| 3 | **`SkBosKok`** (iOS `SKM3KokIskeleti` + `SKYuzeyKarti` + `SKYuzeyDurumu`): başlık = çipin/satırın KENDİ anahtarı (`yolAdi`), ⓘ, tek satır `OFFLINE · NOT CONNECTED`. İki yerde: ray çipinden **dünya içinde** (iOS `SKRayKoku`: üst çubuk + pil + ray yerinde, çip seçili, `rayCipi`), çekmeceden **itilen** `SkBosKokEkrani` (geri + başlık; `SkNavigator` her yığına kaydeder). **Legend kökü** iOS `SKLegendKoku` gibi boş kök (`legend.page`) | `kabuk.test` ARCADE/EVENTS/PVP/COUNCIL dünya içinde · LFK itilir + geri |
+| 4 | **D7 daraldı:** yalnız `henuzYok` çipler (iOS'ta da kapalı: LESSONS · SIGNAL BOARD…) çizilmez; her `yol` çipi ve çekmece satırı çizilir. SK·AI'nın LIVE FLOW / TOKEN REPORT çipleri artık `kok` (iOS I-d) | `kabuk.test` D7: ARCADE · ACHIEVEMENTS · BTC FALL · TRUE MIND var, TME yok, SIGNAL BOARD yok · çekmece LFK · WORLD CHAT var |
+| 5 | **Pro piyasa pili** (iOS M1-E · E-2): pil seçili coin'in piyasaları (BTC · ETH/PAXG · SOL/KEY); tekrar basış coin'i döndürür, piyasa coin'e döner; pil yalnız piyasayı seçer, kök değişmez; piyasa oturum tercihi (kayıt yok), coin `sk_pil_pro`da kalır. ⓘ NEXT ON PRESS = sıradaki coin | `durum.test` 9/9 · `kabuk.test` Pro piyasa |
+| 6 | Nöbet `sk_kabuk_sozlesme.py` sayım kilidi 61/60 → **60/78** (iOS guard Y1/Y7/Y7b/Y8 tablolarıyla aynı) · `sozlesme.test` iOS tablolarını birebir taşır (RAYLAR · VARISLAR · SK_FAZLASI · Pro piyasa · SKRayKoku kümesi) | nöbet 🟢 · `sozlesme.test` 12/12 |
+
+**Kanıt (bu ağaç):** `__tests__/sk-kabuk` **38/38** (5 dosya) · jest **176/177** — tek kırık `mesajSeti.test` (`sk:wallet`, birleşimden beri bilinen; sahibi paralel `sk-ws-cuzdan`, dokunulmadı) · `tsc` **0** · eslint kendi dosyalarımda 0 (repo 69/239 tavanda) · nöbet: 🟢 6 · 🔴 1 (jest = `mesajSeti`) · 🟠 1 (eslint borç) · ⚪ 2 · ad taraması (elle) **0**.
+
+**Gradle / emülatör:** ölçüm sürüyor — sonuç bir sonraki commit'te bu satırın yerine yazılır.
+
+**Bilinen farklar → sonraki sahibi:** iOS gerçek CH ekranlarına giden ray çiplerini de dünya içinde açar (`SKRayKoku.ekranlar`: ACTIVITY, WALLET…); RN'de gerçek ekranı olan çipler bugün İTİLİR (ekranı kabuğun içine gömmek A-12'nin `contentInset`/kaydırma kanalı işiyle birlikte) · iOS'ta dolu M3/M4 ekranları (Arcade · Events · Manipulation · Token Launch · LSA · Merge Fall · SK Packs) Android'de boş kök → her biri kendi A-işiyle `bos` → `rota` · Pro piyasa seçimi RN `ProScreen`e akmaz (Pro ekranı kendi coin'ini tutuyor, A-10'dan beri bilinen) · TRUE MIND: RN Activity'de kart yok → boş kök.
+
+**Sıradaki:** `sk-kabuk2` → `sk` birleştirme (Reader/orkestra) · `mesajSeti` yeşili `sk-ws-cuzdan`dan · A-12 CH çiplerini dünya içine alır.
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.

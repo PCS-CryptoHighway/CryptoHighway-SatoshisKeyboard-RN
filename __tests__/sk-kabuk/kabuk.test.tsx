@@ -2,7 +2,9 @@
  * A-10 · kabuk ağacı: gerçek `SkNavigator` + gerçek bottom-tabs/native-stack;
  * yalnız ağır CH kökleri ve veri hook'ları yer tutucu. Ölçülen: beş dünya,
  * üst çubuk, ray (pil + ⓘ + D7 süzgeci), bekleyen dünya, sekme geçişi, Pro
- * coin döngüsü, çekmece yalnız ☰'den (iOS nöbet Y5), kabuk anahtarı.
+ * coin döngüsü, çekmece yalnız ☰'den (iOS nöbet Y5), kabuk anahtarı;
+ * sk-kabuk2: dünya içinde açılan boş kök, Legend kökü, Pro piyasa pili,
+ * çekmeceden itilen boş kök.
  */
 import React from 'react';
 import { View } from 'react-native';
@@ -10,7 +12,7 @@ import { View } from 'react-native';
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('i18next', () => ({ language: 'en' }));
+jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../src/screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../src/screens/ProScreen', () => bos('ch-pro'));
@@ -49,6 +51,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import SkNavigator from '../../src/navigations/SkNavigator';
 import { useSkDurum } from '../../src/sk/kabuk/durum';
 import { useFlagsStore } from '../../src/store/flagsStore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const kur = async () => {
@@ -73,9 +76,11 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
 };
 
 afterEach(() => { act(() => son?.unmount()); son = undefined; });
-beforeEach(() => {
+beforeEach(async () => {
+  // Kabuk açılışta kalıcı pilleri okur (`yukle`): önceki testin seçimi sızmasın.
+  await AsyncStorage.clear();
   useSkDurum.setState({
-    mod: 'fun', altPil: { train: 'lessons', keyboard: 'workshop', signal: 'signals' }, proCoin: 'BTC', dunya: 'terminal',
+    mod: 'fun', altPil: { train: 'lessons', keyboard: 'workshop', signal: 'signals' }, proCoin: 'BTC', proPiyasa: 'BTC', rayCipi: {}, dunya: 'terminal',
     tekrarBasis: { terminal: 0, train: 0, keyboard: 0, signal: 0, pro: 0 }, tepeye: { terminal: 0, train: 0, keyboard: 0, signal: 0, pro: 0 },
     cekmeceAcik: false, sonDunyaDegisimi: undefined, sonTekrarBasis: {},
   });
@@ -97,16 +102,72 @@ test('kök: beş sekme, üst çubuk, ray, Fun terminali SEALED (sahte ekran yok)
   expect(var_(r, 'ch-terminal')).toBe(false);
 });
 
-test('D7: kök çipi çizilir, henüz yazılmamış çip (ARCADE) ve RN\'de olmayan yol ÇİZİLMEZ', async () => {
+test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yalnız `henuzYok` düşer', async () => {
   const r = await kur();
   expect(var_(r, 'sk-cip-TERMINAL')).toBe(true);
-  expect(var_(r, 'sk-cip-ARCADE')).toBe(false);
+  expect(var_(r, 'sk-cip-ARCADE')).toBe(true);        // M3: Android'de boş kök
   await bas(r, 'sk-sekme-pro');
   expect(useSkDurum.getState().dunya).toBe('pro');
   expect(var_(r, 'ch-pro')).toBe(true);
-  expect(var_(r, 'sk-cip-ACTIVITY')).toBe(true);     // RN'de var
-  expect(var_(r, 'sk-cip-ACHIEVEMENTS')).toBe(false); // RN 1.3'te yok
-  expect(var_(r, 'sk-cip-BTC FALL')).toBe(false);     // henüz yok (M4)
+  expect(var_(r, 'sk-cip-ACTIVITY')).toBe(true);      // RN'de ekran var
+  expect(var_(r, 'sk-cip-ACHIEVEMENTS')).toBe(true);  // RN'de ekran yok → boş kök (eksiltme yok)
+  expect(var_(r, 'sk-cip-BTC FALL')).toBe(true);      // M4: boş kök
+  expect(var_(r, 'sk-cip-TRUE MIND')).toBe(true);     // TME → TRUE MIND (M1-E · E-2)
+  expect(var_(r, 'sk-cip-TME')).toBe(false);
+  await bas(r, 'sk-sekme-signal');
+  expect(var_(r, 'sk-cip-SIGNAL BOARD')).toBe(false); // henuzYok: iOS'ta da kapalı, çizilmez
+});
+
+test('ray çipi DÜNYA İÇİNDE açılır: ARCADE boş kökü (başlık + ⓘ + OFFLINE), ray yerinde, çip seçili', async () => {
+  const r = await kur();
+  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(true);
+  await bas(r, 'sk-cip-ARCADE');
+  expect(useSkDurum.getState().rayCipi.terminal).toBe('ARCADE');
+  expect(var_(r, 'sk-bos-kok-arcade')).toBe(true);
+  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(false);
+  expect(var_(r, 'sk-ray-terminal')).toBe(true);
+  expect(var_(r, 'sk-bilgi-arcade.page')).toBe(true);
+  expect(bul(r, 'sk-bos-kok-durum')[0].props.children).toBe('OFFLINE · NOT CONNECTED');
+  expect(bul(r, 'sk-cip-ARCADE')[0].props.accessibilityState).toEqual({ selected: true });
+  // Kök çipi köke döner; pil değişimi de açık çipi düşürür.
+  await bas(r, 'sk-cip-TERMINAL');
+  expect(var_(r, 'sk-bos-kok-arcade')).toBe(false);
+  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(true);
+  await bas(r, 'sk-cip-EVENTS');
+  expect(var_(r, 'sk-bos-kok-events')).toBe(true);
+  await bas(r, 'sk-pil-terminal-ranked');
+  expect(var_(r, 'sk-bos-kok-events')).toBe(false);
+  await bas(r, 'sk-cip-PVP');
+  expect(var_(r, 'sk-bos-kok-arenaDuel')).toBe(true);
+  expect(var_(r, 'sk-bilgi-arena.duel')).toBe(true);
+});
+
+test('Legend kökü: M3 boş kökü (iOS SKLegendKoku) — sahte ekran yok, ⓘ legend.page', async () => {
+  const r = await kur();
+  await bas(r, 'sk-sekme-keyboard');
+  await bas(r, 'sk-pil-keyboard-legend');
+  expect(var_(r, 'sk-legend-koku')).toBe(true);
+  expect(var_(r, 'sk-bilgi-legend.page')).toBe(true);
+  expect(var_(r, 'sk-cip-COUNCIL')).toBe(true);
+  await bas(r, 'sk-cip-COUNCIL');
+  expect(var_(r, 'sk-bos-kok-council')).toBe(true);
+});
+
+test('Pro piyasa pili: BTC\'de tek piyasa; coin dönünce ETH · PAXG; pil piyasayı seçer, kök değişmez', async () => {
+  const r = await kur();
+  const simdi = jest.spyOn(Date, 'now').mockReturnValue(1_000);
+  await bas(r, 'sk-sekme-pro');
+  expect(var_(r, 'sk-pil-pro-BTC')).toBe(true);
+  expect(var_(r, 'sk-pil-pro-ETH')).toBe(false);
+  simdi.mockReturnValue(10_000);
+  await bas(r, 'sk-sekme-pro');
+  expect(var_(r, 'sk-pil-pro-ETH')).toBe(true);
+  expect(var_(r, 'sk-pil-pro-PAXG')).toBe(true);
+  await bas(r, 'sk-pil-pro-PAXG');
+  expect(useSkDurum.getState().pilDegeri('pro')).toBe('PAXG');
+  expect(useSkDurum.getState().proCoin).toBe('ETH');
+  expect(var_(r, 'ch-pro')).toBe(true);
+  simdi.mockRestore();
 });
 
 test('pil: Ranked seçilince ray değişir, sohbet susar (M0 chat kuralı)', async () => {
@@ -144,6 +205,19 @@ test('Y5: çekmece yalnız ☰ ile açılır; kapsül tuşları açmaz; tepesind
   expect(var_(r, 'sk-cekmece')).toBe(true);
   expect(var_(r, 'sk-kabuk-anahtari')).toBe(true);
   expect(var_(r, 'sk-cekmece-PROFILE')).toBe(true);      // RN'de var
-  expect(var_(r, 'sk-cekmece-LFK')).toBe(false);          // henüz yok → çizilmez
-  expect(var_(r, 'sk-cekmece-WORLD CHAT')).toBe(false);   // RN 1.3'te yok
+  expect(var_(r, 'sk-cekmece-LFK')).toBe(true);           // M4: boş kök (eksiltme yok)
+  expect(var_(r, 'sk-cekmece-WORLD CHAT')).toBe(true);    // RN'de ekran yok → boş kök
+});
+
+test('çekmece satırı İTİLİR: LFK → boş kök ekranı (geri tuşu + başlık + ⓘ lfa.page + OFFLINE)', async () => {
+  const r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  await bas(r, 'sk-cekmece-LFK');
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'sk-cekmece')).toBe(false);
+  expect(var_(r, 'sk-bos-kok-lfk')).toBe(true);
+  expect(var_(r, 'sk-bos-kok-geri')).toBe(true);
+  expect(var_(r, 'sk-bilgi-lfa.page')).toBe(true);
+  await bas(r, 'sk-bos-kok-geri');
+  expect(var_(r, 'sk-bos-kok-lfk')).toBe(false);
 });

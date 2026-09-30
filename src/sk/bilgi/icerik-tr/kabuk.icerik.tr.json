@@ -45,16 +45,16 @@
   },
   "pro.market": {
    "baslik": "Piyasa pili",
-   "nedir": "Pro'nun şu an okuduğu piyasa: BTC, ETH ya da SOL.",
+   "nedir": "Pro'nun şu an işlem yaptığı piyasa: seçtiğin coinin piyasaları arasından.",
    "nasil": [
-    "Pile basınca Pro gösterilen sırayla bir sonraki piyasaya geçer.",
-    "Yanındaki ray piyasayla değişmez: Pro'nun tek rayı var.",
-    "Bulunduğun piyasa parlak çizilendir."
+    "Coin'i değiştirmek için Pro'ya yeniden bas (BTC, ETH, SOL); pil o coinin piyasalarını sıralar: BTC, ETH · PAXG ya da SOL · KEY.",
+    "PAXG Binance'in canlı PAXG işlemlerini izler. Fiyat gelmezse bölmesi OFFLINE yazar, Long/Short kullanılamaz; fiyat uydurulmaz.",
+    "KEY gerçek piyasası açılana dek OFFLINE kalır: fiyat yok, Long ya da Short yok. Bulunduğun piyasa parlak çizilendir."
    ],
-   "prototip": "Pil bastığın piyasaya doğrudan atlamaz, her basışta bir piyasa ilerler; çünkü piyasayı Pro ekranı kendisi tutar ve dışarıdan henüz okunmaz.",
+   "prototip": "KEY'in fazı açılana dek gerçek piyasası yoktur; tek satırla OFFLINE durur. PAXG sunucudan akışını bekler.",
    "dengeler": [
-    "Adım adım ilerlediği için üçüncü piyasaya varmak bir değil iki basış ister.",
-    "Sıra sabittir; pille geriye atlanamaz."
+    "Coin adım adım ilerlediği için SOL'a varmak bir değil iki basış ister.",
+    "Yalnız bulunduğun coinin piyasaları görünür; pil kısa kalır."
    ]
   }
  }

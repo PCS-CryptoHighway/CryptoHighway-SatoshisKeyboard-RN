@@ -1,5 +1,5 @@
 {
-  "_kaynak": "IOS/CryptoHighway/SK/Kabuk/{SKYol,SKDunya,SKCekmeceIcerigi}.swift — üretilir, elle düzenlenmez (tools/sk-kabuk/sozlesme-cikar.mjs)",
+  "_kaynak": "IOS/CryptoHighway/SK/{Kabuk/SKYol,Kabuk/SKDunya,Kabuk/SKCekmeceIcerigi,Ekranlar/SKRayKoku}.swift — üretilir, elle düzenlenmez (tools/sk-kabuk/sozlesme-cikar.mjs)",
   "dunyalar": [
     {
       "ad": "terminal",
@@ -116,14 +116,6 @@
           {
             "anahtar": "BTC",
             "etiket": "BTC"
-          },
-          {
-            "anahtar": "ETH",
-            "etiket": "ETH"
-          },
-          {
-            "anahtar": "SOL",
-            "etiket": "SOL"
           }
         ],
         "bilgiKimligi": "pro.market"
@@ -131,6 +123,43 @@
       "ray": {
         "varsayilan": "rayPro"
       }
+    }
+  ],
+  "proPiyasalari": [
+    {
+      "coin": "BTC",
+      "piyasalar": [
+        {
+          "anahtar": "BTC",
+          "etiket": "BTC"
+        }
+      ]
+    },
+    {
+      "coin": "ETH",
+      "piyasalar": [
+        {
+          "anahtar": "ETH",
+          "etiket": "ETH"
+        },
+        {
+          "anahtar": "PAXG",
+          "etiket": "PAXG"
+        }
+      ]
+    },
+    {
+      "coin": "SOL",
+      "piyasalar": [
+        {
+          "anahtar": "SOL",
+          "etiket": "SOL"
+        },
+        {
+          "anahtar": "KEY",
+          "etiket": "KEY"
+        }
+      ]
     }
   ],
   "raylar": {
@@ -144,22 +173,22 @@
       {
         "ad": "ARCADE",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "arcade"
         }
       },
       {
         "ad": "MANIPULATION",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "manipulation"
         }
       },
       {
         "ad": "EVENTS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "events"
         }
       }
     ],
@@ -173,15 +202,15 @@
       {
         "ad": "PVP",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "arenaDuel"
         }
       },
       {
         "ad": "LSA",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M4"
+          "tur": "yol",
+          "yol": "lsa"
         }
       }
     ],
@@ -216,8 +245,8 @@
       {
         "ad": "TRUE MIND",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M1-E"
+          "tur": "yol",
+          "yol": "trueMind"
         }
       },
       {
@@ -281,15 +310,8 @@
       {
         "ad": "LASER",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M4"
-        }
-      },
-      {
-        "ad": "FORGE",
-        "hedef": {
-          "tur": "henuzYok",
-          "tas": "M2"
+          "tur": "yol",
+          "yol": "laser"
         }
       },
       {
@@ -303,7 +325,7 @@
         "ad": "PACKS",
         "hedef": {
           "tur": "yol",
-          "yol": "packs"
+          "yol": "skPacks"
         }
       },
       {
@@ -324,22 +346,22 @@
       {
         "ad": "COUNCIL",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "council"
         }
       },
       {
         "ad": "VOTE",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "vote"
         }
       },
       {
         "ad": "HALL OF CHAMPIONS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "hallOfChampions"
         }
       }
     ],
@@ -375,15 +397,13 @@
       {
         "ad": "LIVE FLOW",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M1-D"
+          "tur": "kok"
         }
       },
       {
         "ad": "TOKEN REPORT",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M1-D"
+          "tur": "kok"
         }
       }
     ],
@@ -509,8 +529,8 @@
       {
         "ad": "BTC FALL",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M4"
+          "tur": "yol",
+          "yol": "btcFall"
         }
       },
       {
@@ -528,10 +548,10 @@
         }
       },
       {
-        "ad": "TME",
+        "ad": "TRUE MIND",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M1-E"
+          "tur": "yol",
+          "yol": "trueMind"
         }
       },
       {
@@ -595,6 +615,7 @@
     "tutorials",
     "settings",
     "notifications",
+    "trueMind",
     "signal",
     "lfa",
     "lfaPlay",
@@ -602,6 +623,7 @@
     "lfaLaser",
     "dojoHome",
     "packs",
+    "skPacks",
     "profile",
     "accountInfo",
     "trade",
@@ -631,78 +653,141 @@
     "privacyPolicy",
     "termsOfUse",
     "updatePassword",
-    "onboarding"
+    "onboarding",
+    "arcade",
+    "events",
+    "manipulation",
+    "tokenLaunch",
+    "council",
+    "vote",
+    "hallOfChampions",
+    "transparency",
+    "inviteGift",
+    "lfk",
+    "laser",
+    "lsa",
+    "mergeFall",
+    "arenaDuel",
+    "arenaRoyale",
+    "btcFall"
   ],
+  "icerideAcilanlar": {
+    "m3": [
+      "arcade",
+      "manipulation",
+      "events",
+      "council",
+      "vote",
+      "hallOfChampions"
+    ],
+    "m4": [
+      "arenaDuel",
+      "lsa",
+      "laser",
+      "btcFall"
+    ],
+    "chEkranlari": [
+      "activity",
+      "itemTerminal",
+      "quantumForge",
+      "inventory",
+      "leaderboards",
+      "wallet",
+      "streakHub",
+      "dailyChallenge",
+      "achievements",
+      "highwayPass",
+      "liveEvents",
+      "vip",
+      "orders",
+      "clash",
+      "fightArena",
+      "rift",
+      "sefer",
+      "hunt",
+      "honestPart",
+      "games",
+      "tutorials",
+      "settings",
+      "notifications",
+      "trueMind",
+      "lfaPlay",
+      "lfaEquipment",
+      "lfaLaser",
+      "dojoHome",
+      "skPacks"
+    ]
+  },
   "cekmece": {
     "skFazlasi": [
       {
         "ad": "LFK",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M4"
+          "tur": "yol",
+          "yol": "lfk"
         }
       },
       {
         "ad": "TOKEN LAUNCH",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "tokenLaunch"
         }
       },
       {
         "ad": "PVP ROYALE",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "arenaRoyale"
         }
       },
       {
         "ad": "MERGE FALL",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M4"
+          "tur": "yol",
+          "yol": "mergeFall"
         }
       },
       {
         "ad": "BOARDS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M2"
+          "tur": "yol",
+          "yol": "leaderboards"
         }
       },
       {
         "ad": "STREAK & QUESTS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M2"
+          "tur": "yol",
+          "yol": "streakHub"
         }
       },
       {
         "ad": "INVITE & GIFT",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "inviteGift"
         }
       },
       {
         "ad": "TRANSPARENCY",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "transparency"
         }
       },
       {
         "ad": "SK WALLET",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M2"
+          "tur": "yol",
+          "yol": "wallet"
         }
       },
       {
         "ad": "SK INVENTORY",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M2"
+          "tur": "yol",
+          "yol": "inventory"
         }
       }
     ],
@@ -967,7 +1052,7 @@
     "dunya": 5,
     "pil": 5,
     "ray": 9,
-    "cip": 61,
-    "yol": 60
+    "cip": 60,
+    "yol": 78
   }
 }

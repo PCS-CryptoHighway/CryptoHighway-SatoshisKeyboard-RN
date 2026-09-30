@@ -38,17 +38,23 @@ export type SkDunya = {
 
 export type SkCekmeceBolumu = { baslik: string; satirlar: SkCip[] };
 
+export type SkProPiyasasi = { coin: string; piyasalar: SkPilSecenegi[] };
+
 type Sozlesme = {
   dunyalar: SkDunya[];
+  /** iOS `SKDunya.proPiyasalari` — coin → piyasalar (BTC · ETH/PAXG · SOL/KEY). */
+  proPiyasalari: SkProPiyasasi[];
   raylar: Record<string, SkCip[]>;
   yollar: string[];
+  /** iOS `SKRayKoku` — ray çipi DÜNYA İÇİNDE açılan yollar (M3 · I4-A). */
+  icerideAcilanlar: { m3: string[]; m4: string[]; chEkranlari: string[] };
   cekmece: { skFazlasi: SkCip[]; bolumler: SkCekmeceBolumu[] };
   sayim: { dunya: number; pil: number; ray: number; cip: number; yol: number };
 };
 
 export const SOZLESME = sozlesmeJson as unknown as Sozlesme;
 
-/** iOS `SKYol`un 60 vakası, sırasıyla. */
+/** iOS `SKYol`un 78 vakası, sırasıyla (M2/M3/M4 dahil). */
 export const SK_YOLLAR = SOZLESME.yollar as readonly string[];
 export type SkYol = (typeof SK_YOLLAR)[number];
 
@@ -67,11 +73,35 @@ export const ray = (ad: SkDunyaAdi, pilDegeri: string): SkCip[] => {
   return SOZLESME.raylar[rayAdi] ?? [];
 };
 
-/** iOS `SKPil.varsayilan` — kayıt yoksa bu doğar. */
+/** iOS `SKPil.varsayilan` — kayıt yoksa bu doğar (Pro: açılış coin'inin ilk piyasası). */
 export const pilVarsayilani = (ad: SkDunyaAdi): string => dunya(ad).pil.secenekler[0].anahtar;
 
+/** Pro'nun coin sırası — tekrar basış döngüsü (iOS Y4d: BTC → ETH → SOL). */
+export const PRO_COINLER: readonly string[] = SOZLESME.proPiyasalari.map(p => p.coin);
+
+/** iOS `SKDunya.proPili(coin:)` — coin'in piyasa pili; tanınmayan coin ilk coin'e düşer. */
+export const proPili = (coin: string): SkPil => ({
+  secenekler: (SOZLESME.proPiyasalari.find(p => p.coin === coin) ?? SOZLESME.proPiyasalari[0]).piyasalar,
+  bilgiKimligi: dunya('pro').pil.bilgiKimligi,
+});
+
+/** iOS `SKDunya.proCoin(piyasa:)` — `PAXG` → `ETH`, `KEY` → `SOL`; bilinmeyen → `undefined`. */
+export const proCoinBul = (piyasa: string): string | undefined =>
+  SOZLESME.proPiyasalari.find(p => p.piyasalar.some(s => s.anahtar === piyasa))?.coin;
+
+/** iOS `SKDunya.pil(proCoin:)` — Pro'da seçili coin'in piyasaları, ötekilerde sabit pil. */
+export const dunyaPili = (ad: SkDunyaAdi, proCoin: string): SkPil =>
+  ad === 'pro' ? proPili(proCoin) : dunya(ad).pil;
+
+/** Değer bu dünyanın pilinde var mı. Pro'da BÜTÜN piyasalar (coin'den bağımsız). */
 export const pilSecenegiMi = (ad: SkDunyaAdi, deger: string): boolean =>
-  dunya(ad).pil.secenekler.some(s => s.anahtar === deger);
+  ad === 'pro' ? proCoinBul(deger) !== undefined : dunya(ad).pil.secenekler.some(s => s.anahtar === deger);
+
+/** iOS `SKRayKoku.icindeAcilir` — ray çipi dünya içinde mi açılır (saf küme). */
+const ICERIDE = new Set<string>([
+  ...SOZLESME.icerideAcilanlar.m3, ...SOZLESME.icerideAcilanlar.m4, ...SOZLESME.icerideAcilanlar.chEkranlari,
+]);
+export const icindeAcilir = (yol: SkYol): boolean => ICERIDE.has(yol);
 
 /** iOS `SKMod.tusAdi` — büyük harfi ROL verir, bu dize değil. */
 export const modTusAdi = (mod: SkMod): string => (mod === 'fun' ? 'Fun' : 'Ranked');
@@ -111,4 +141,20 @@ export const kapsananYollar = (): Set<SkYol> => {
   SOZLESME.cekmece.bolumler.forEach(b => b.satirlar.forEach(topla));
   SK_DUNYALAR.forEach(d => d.pil.secenekler.forEach(s => ray(d.ad, s.anahtar).forEach(topla)));
   return k;
+};
+
+/**
+ * Bir yolun ADI ve dil anahtarı — onu çizen ilk çipten (ray) ya da çekmece
+ * satırından. Boş kök başlığını buradan alır: iOS kökleri de çipin kendi
+ * anahtarını kullanır (`sk.cip.council`, `sk.cekmece.lfk`), ikinci ad doğmaz.
+ */
+export const yolAdi = (yol: SkYol): { ad: string; dilAnahtari: string } | undefined => {
+  const eslesir = (c: SkCip) => c.hedef.tur === 'yol' && c.hedef.yol === yol;
+  for (const r of Object.values(SOZLESME.raylar)) {
+    const c = r.find(eslesir);
+    if (c) return { ad: c.ad, dilAnahtari: cipDilAnahtari(c) };
+  }
+  const satirlar = [...SOZLESME.cekmece.skFazlasi, ...SOZLESME.cekmece.bolumler.flatMap(b => b.satirlar)];
+  const c = satirlar.find(eslesir);
+  return c ? { ad: c.ad, dilAnahtari: cekmeceDilAnahtari(c) } : undefined;
 };

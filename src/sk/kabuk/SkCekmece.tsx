@@ -7,9 +7,11 @@
  *
  * ⚠ ÇEKMECE RAYLARI TEKRAR YAZMAZ, sözleşmeden okur. Pro bir kez listelenir
  *   (rayı coin'e göre değişmez).
- * ⚠ D7: RN'de ekranı olmayan satır ÇİZİLMEZ; "SEALED" rozeti yok
- *   (ANDROID-MIMARI-NOTU §2.1 A-10). Bir bölümün hiç satırı kalmazsa bölüm de
- *   çizilmez — boş başlık, bilgi yokluğunu bilgi varmış gibi gösterir.
+ * ⚠ D7 (sk-kabuk2 daralttı): yalnız `henuzYok` satır ÇİZİLMEZ; "SEALED"
+ *   rozeti yok. Her `yol` satırı çizilir (eksiltme yasak) — Android'de ekranı
+ *   yoksa dürüst boş kök İTİLİR (`SkBosKokEkrani`). Bir bölümün hiç satırı
+ *   kalmazsa bölüm de çizilmez — boş başlık, bilgi yokluğunu bilgi varmış
+ *   gibi gösterir.
  * ⚠ REPLAY TOUR satırı yok: RN 1.3'te coachmark turu yok (eksiltme değil, yok).
  */
 import React, { useCallback, useEffect } from 'react';
@@ -31,7 +33,7 @@ import {
   SOZLESME, SK_DUNYALAR, bolumDilAnahtari, cekmeceDilAnahtari, dunyaEtiketi, pilVarsayilani, ray,
   type SkCip, type SkDunyaAdi,
 } from './sozlesme';
-import { yolHazirMi, yolYurut } from './yol';
+import { yolYurut } from './yol';
 import { dunyaRotasi } from './SkAltNavigator';
 
 export const CEKMECE_GENISLIGI = 300;
@@ -63,8 +65,8 @@ export const cekmeceBolumleri = (): Bolum[] => {
     .filter(x => x.satirlar.length > 0);
 };
 
-export const satirCizilirMi = (s: Satir): boolean =>
-  s.cip.hedef.tur === 'kok' || (s.cip.hedef.tur === 'yol' && yolHazirMi(s.cip.hedef.yol));
+/** D7 (sk-kabuk2): yalnız `henuzYok` satır düşer; her `yol` bir yere çıkar (boş kök dahil). */
+export const satirCizilirMi = (s: Satir): boolean => s.cip.hedef.tur !== 'henuzYok';
 
 export const SkCekmece: React.FC = () => {
   const r = rdl();

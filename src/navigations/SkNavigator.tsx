@@ -48,6 +48,8 @@ import LfaEquipmentScreen from '../screens/LfaEquipmentScreen';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
+import { SkBosKokEkrani } from '../sk/kabuk/SkBosKok';
+import { BOS_KOK_ROTASI } from '../sk/kabuk/yol';
 import { useSkDurum } from '../sk/kabuk/durum';
 import { rdl } from '../sk/kabuk/tema';
 import { SK_DUNYALAR, type SkDunyaAdi } from '../sk/kabuk/sozlesme';
@@ -79,6 +81,8 @@ const skCHEkranlari = () => (
     <Yigin.Screen name="LFAMiniScreen" component={LFAMiniScreen} options={{ animation: 'fade', animationDuration: 150 }} />
     <Yigin.Screen name="LFALaserScreen" component={LFALaserScreen} options={{ animation: 'fade', animationDuration: 150 }} />
     <Yigin.Screen name="LfaEquipment" component={LfaEquipmentScreen} options={{ animation: 'slide_from_right' }} />
+    {/* Android'de ekranı olmayan yolların dürüst boş kökü (çekmece satırından itilir). */}
+    <Yigin.Screen name={BOS_KOK_ROTASI} component={SkBosKokEkrani} options={{ animation: 'slide_from_right' }} />
   </>
 );
 

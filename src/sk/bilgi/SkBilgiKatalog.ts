@@ -6,7 +6,8 @@
  * Dosya adları MANİFESTTEN (`AYNA.json`) okunur; klasörde ne bulursa okumaz.
  * Kopya `tools/sk-kabuk/bilgi-ayna.mjs` ile üretilir, nöbet eşliği ölçer.
  *
- * Bugün 13 sayfa: `craft.*` (Server evi) + `kabuk.*` (yerli pil ⓘ'leri).
+ * Bugün 105 sayfa: `craft.*` (Server evi) + `kabuk.*` (yerli pil ⓘ'leri) + boş
+ * köklerin 14 Server grubu (`arcade` … `packs`; sk-kabuk2, `yol.ts` › `bilgi`).
  * 195 sayfalık tam katalog `@ch/sk-core` ile (A-6); o gün bu okuyucu paketten
  * okur, arayüz (`sayfa(kimlik)`) değişmez.
  *
@@ -19,6 +20,35 @@ import craftEn from './icerik/craft.icerik.json';
 import kabukEn from './icerik/kabuk.icerik.json';
 import craftTr from './icerik-tr/craft.icerik.tr.json';
 import kabukTr from './icerik-tr/kabuk.icerik.tr.json';
+// Boş kök grupları (sk-kabuk2): M2/M3/M4 yollarının ⓘ'si, ev Server.
+import arcadeEn from './icerik/arcade.icerik.json';
+import arcadeTr from './icerik-tr/arcade.icerik.tr.json';
+import eventsEn from './icerik/events.icerik.json';
+import eventsTr from './icerik-tr/events.icerik.tr.json';
+import manipEn from './icerik/manip.icerik.json';
+import manipTr from './icerik-tr/manip.icerik.tr.json';
+import launchEn from './icerik/launch.icerik.json';
+import launchTr from './icerik-tr/launch.icerik.tr.json';
+import councilEn from './icerik/council.icerik.json';
+import councilTr from './icerik-tr/council.icerik.tr.json';
+import voteEn from './icerik/vote.icerik.json';
+import voteTr from './icerik-tr/vote.icerik.tr.json';
+import hallEn from './icerik/hall.icerik.json';
+import hallTr from './icerik-tr/hall.icerik.tr.json';
+import transparencyEn from './icerik/transparency.icerik.json';
+import transparencyTr from './icerik-tr/transparency.icerik.tr.json';
+import inviteEn from './icerik/invite.icerik.json';
+import inviteTr from './icerik-tr/invite.icerik.tr.json';
+import legendEn from './icerik/legend.icerik.json';
+import legendTr from './icerik-tr/legend.icerik.tr.json';
+import lfaEn from './icerik/lfa.icerik.json';
+import lfaTr from './icerik-tr/lfa.icerik.tr.json';
+import arenaEn from './icerik/arena.icerik.json';
+import arenaTr from './icerik-tr/arena.icerik.tr.json';
+import mfEn from './icerik/mf.icerik.json';
+import mfTr from './icerik-tr/mf.icerik.tr.json';
+import packsEn from './icerik/packs.icerik.json';
+import packsTr from './icerik-tr/packs.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -37,6 +67,34 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik/kabuk.icerik.json': kabukEn as unknown as Dosya,
   'icerik-tr/craft.icerik.tr.json': craftTr as unknown as Dosya,
   'icerik-tr/kabuk.icerik.tr.json': kabukTr as unknown as Dosya,
+  'icerik/arcade.icerik.json': arcadeEn as unknown as Dosya,
+  'icerik-tr/arcade.icerik.tr.json': arcadeTr as unknown as Dosya,
+  'icerik/events.icerik.json': eventsEn as unknown as Dosya,
+  'icerik-tr/events.icerik.tr.json': eventsTr as unknown as Dosya,
+  'icerik/manip.icerik.json': manipEn as unknown as Dosya,
+  'icerik-tr/manip.icerik.tr.json': manipTr as unknown as Dosya,
+  'icerik/launch.icerik.json': launchEn as unknown as Dosya,
+  'icerik-tr/launch.icerik.tr.json': launchTr as unknown as Dosya,
+  'icerik/council.icerik.json': councilEn as unknown as Dosya,
+  'icerik-tr/council.icerik.tr.json': councilTr as unknown as Dosya,
+  'icerik/vote.icerik.json': voteEn as unknown as Dosya,
+  'icerik-tr/vote.icerik.tr.json': voteTr as unknown as Dosya,
+  'icerik/hall.icerik.json': hallEn as unknown as Dosya,
+  'icerik-tr/hall.icerik.tr.json': hallTr as unknown as Dosya,
+  'icerik/transparency.icerik.json': transparencyEn as unknown as Dosya,
+  'icerik-tr/transparency.icerik.tr.json': transparencyTr as unknown as Dosya,
+  'icerik/invite.icerik.json': inviteEn as unknown as Dosya,
+  'icerik-tr/invite.icerik.tr.json': inviteTr as unknown as Dosya,
+  'icerik/legend.icerik.json': legendEn as unknown as Dosya,
+  'icerik-tr/legend.icerik.tr.json': legendTr as unknown as Dosya,
+  'icerik/lfa.icerik.json': lfaEn as unknown as Dosya,
+  'icerik-tr/lfa.icerik.tr.json': lfaTr as unknown as Dosya,
+  'icerik/arena.icerik.json': arenaEn as unknown as Dosya,
+  'icerik-tr/arena.icerik.tr.json': arenaTr as unknown as Dosya,
+  'icerik/mf.icerik.json': mfEn as unknown as Dosya,
+  'icerik-tr/mf.icerik.tr.json': mfTr as unknown as Dosya,
+  'icerik/packs.icerik.json': packsEn as unknown as Dosya,
+  'icerik-tr/packs.icerik.tr.json': packsTr as unknown as Dosya,
 };
 
 const birlestir = (onek: string): Record<string, SkBilgiSayfa> => {
