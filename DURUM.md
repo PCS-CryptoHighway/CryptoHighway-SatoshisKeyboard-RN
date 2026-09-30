@@ -105,6 +105,55 @@ Kaynak: `ANDROID-MIMARI-NOTU.md` §1.1, §3.3, §5 B2, §8 A-2. Tek kaynak: Serv
 
 REBOOT öncesi (09-28 03:4x): son commit `6087033` (bu satırla bir sonraki), commit'siz dosya 0, açık sunucu/simülatör yok; sıradaki adım: A-2 kod tamam — cihaz kanıtı Android SDK/AVD'yi bekler, birleştirme orkestranın.
 
+## 2026-09-28 · A-3 kimlik + bayrak (dal `sk-kimlik`, worktree `RN-kimlik`)
+
+**Adım 1 — bayraklar + kabuk kapısı + `SkNavigator` iskeleti.**
+- `src/services/sk/sk.service.ts`: `GET /sk/bootstrap` (açık uç, girişten
+  önce de) + `GET /config/flags` (kimlikli). Okunamadı → `undefined`, uydurulmaz.
+  `androidGuncellemeGerekli()` hazır ama **bağlı değil**: sunucu `android`
+  alanını bugün göndermiyor (S-A1) ve aynı satırı `AppNavigator`
+  `/app-info/ANDROID` ile zaten okuyor.
+- `src/store/flagsStore.ts`: `useFlag(key)` — kullanıcı seti → dünya seti →
+  bilinmiyorsa **KAPALI** (iOS `RemoteConfigManager` ile aynı). Önbellek adı
+  iOS'unki (`remoteConfig.flags.v1`); çıkışta unutulur.
+- **`SK_ENABLED` adı yok** (iOS/Server/web grep 0). iOS'un kabuk kapısı
+  sunucu bayrağı değil, kalıcı seçim: `SKKabukDurumu.swift › KabukModu`,
+  anahtar `sk_kabuk`, `classic | sk`, varsayılan `classic`. RN aynı adı ve
+  aynı değerleri kullanır; **yeni ad açılmadı.**
+- `RootNavigator`: tek `if`, iki kök aynı `Main` yuvasında;
+  `navigationKey={kabuk}` kabuk değişince eski yığını söker (iOS denetim #43).
+  `SkNavigator`: tek rota, boş zemin (`testID sk-kok`), yazı yok.
+- **Kapalı doğar:** `sk`ye geçişin oyuncuya açık yolu yok; anahtarın üç yeri A-10.
+
+**Kanıt (jest, `__tests__/sk-kimlik/`):** kapalı → `classic-kok` var, `sk-kok`
+yok · açık (`sk_kabuk=sk`) → `sk-kok` var, `classic-kok` yok · canlı geçiş
+sk→classic eski kökü söker · girişsizken kabuk ne olursa Auth. tsc: yeni hata
+0 (kalan 7 hata tabandaki `@env` tipi; A-0 `env.d.ts` ekliyor).
+⚠ Jest koşusu A-0'ın `transformIgnorePatterns`ini bekler (`jest.config.js`
+A-0'ın dosyası); kanıt aynı desen CLI'dan verilerek alındı. A-0 birleşmeden
+`yarn test` bu dosyada ESM hatası verir.
+
+**Ölçülemedi:** iki kare (Google girişi → `/config/flags` 200 → kapalı/açık).
+Android SDK/AVD bu Mac'te yok (not §1.3).
+
+**Adım 2 — Apple ile giriş (Android), bayrak ardında.**
+- `auth.service.ts › signInWithApple`: `OAuthProvider('apple.com')` +
+  `signInWithPopup` (RNFB'de yerel `signInWithProvider`). İstemcide gizli değer
+  YOK; Firebase konsolunda Apple **Services ID** tanımı Reader'dadır.
+- `hook/useAuthApple.ts`: akış Google'ınkiyle aynı (var → içeri, yok → kayıt,
+  `socialProvider 'apple'`). `gorunur` = Android **ve** `SK_APPLE_OAUTH_ENABLED`.
+  Bayrak girişten önce okunmalı, bu yüzden `SK_` önekli (yalnız o önek
+  `/sk/bootstrap › globalFlags`e girer). Sunucuda satırı yok → **kapalı**.
+- `SignInScreen` + `RegEmail`: bayrak açıkken Apple, Google'ın solunda aynı
+  satırda (iOS sırası); kapalıyken ağaç 1.3'le birebir.
+- **Kanıt (jest):** bayrak yok → görünmez · açık+Android → görünür, iOS →
+  görünmez · var olan kullanıcı içeri · yeni kullanıcı kayda (`RegName`) ·
+  Firebase reddederse içeri alınmaz. Toplam `__tests__/sk-kimlik` **22/22**.
+- **Açan koşul (sıra):** (Reader) Firebase › Authentication › Apple ›
+  Services ID + Apple Developer'da return URL → sonra Server'da
+  `SK_APPLE_OAUTH_ENABLED` satırı (add-only, önce `allowUserIds` test hesabı).
+  Sıra ihlal edilemez: bayrak önce açılırsa düğme `operation-not-allowed` alır.
+
 ## 2026-09-21 · Hijyen (G)
 
 **İmza parolaları HEAD'den çıkarıldı.** `android/gradle.properties` iki

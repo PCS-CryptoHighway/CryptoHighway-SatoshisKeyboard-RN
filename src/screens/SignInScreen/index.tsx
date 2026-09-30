@@ -15,12 +15,15 @@ import { useLoginForm } from './hooks/useLoginForm';
 import { EarlyBirdBanner } from '../../components/Auth/EarlyBirdBanner';
 import styles from './styles';
 import SocialSectionV2 from '../../components/Auth/SocialSectionV2';
+import SocialButtonV2 from '../../components/Auth/SocialButtonV2';
+import { useAuthApple } from '../../hook/useAuthApple';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 
 type Props = NativeStackScreenProps<AuthParamList, 'SignIn'>;
 
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const apple = useAuthApple();
   const { theme } = useTheme();
   const {navigateTo} = useAppNavigation();
   const insets = useSafeAreaInsets();
@@ -92,7 +95,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
         <Spacer height={verticalScale(16)} />
 
-        <SocialSectionV2 style={{ justifyContent: 'center' }} />
+        {apple.gorunur ? (
+          // A-3: Android'de Apple, bayrak açıkken Google'ın yanında (iOS sırası).
+          <View style={styles.socialRow}>
+            <SocialButtonV2 icon="apple" onPress={apple.handleAppleSignIn} />
+            <SocialSectionV2 />
+          </View>
+        ) : (
+          <SocialSectionV2 style={{ justifyContent: 'center' }} />
+        )}
       </ScrollView>
 
       {/* Button ve Footer ScrollView DIŞINDA */}

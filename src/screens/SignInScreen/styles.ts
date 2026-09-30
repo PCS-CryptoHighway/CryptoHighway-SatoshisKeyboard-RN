@@ -55,4 +55,11 @@ export default StyleSheet.create({
     fontSize: moderateScale(13),
     color: COLORS.white60,
   },
+  // A-3: Apple (Android, bayrak açıkken) + SocialSectionV2 aynı satırda;
+  // aralık SocialSectionV2'nin kendi aralığıyla aynı.
+  socialRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: horizontalScale(27),
+  },
 });
