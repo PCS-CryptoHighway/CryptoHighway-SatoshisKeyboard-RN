@@ -15,7 +15,8 @@
 
 **Kanıt (bu ağaç):** `__tests__/sk-kabuk` **38/38** (5 dosya) · jest **176/177** — tek kırık `mesajSeti.test` (`sk:wallet`, birleşimden beri bilinen; sahibi paralel `sk-ws-cuzdan`, dokunulmadı) · `tsc` **0** · eslint kendi dosyalarımda 0 (repo 69/239 tavanda) · nöbet: 🟢 6 · 🔴 1 (jest = `mesajSeti`) · 🟠 1 (eslint borç) · ⚪ 2 · ad taraması (elle) **0**.
 
-**Gradle / emülatör:** ölçüm sürüyor — sonuç bir sonraki commit'te bu satırın yerine yazılır.
+**Gradle:** `assembleDebug` **BUILD SUCCESSFUL** (9 dk 8 sn, 968 görev, `app-debug.apk` 218 MB) — SDK `ustareader`ınki (`ANDROID_HOME=/Users/ustareader/Library/Android/sdk`, orkestra 2026-09-30), JDK 17 Homebrew, `-Pandroid.builder.sdkDownload=false`; `local.properties` yazılmadı, daemon `--stop` ile kapatıldı. ⚠ **O SDK'ya iki yazma oldu:** (1) yazılabilirlik yoklaması boş bir `.w` dosyası yarattı, hemen silindi; (2) Gradle'ın SDK okuyucusu var olan `.knownPackages` önbelleğini (16 bayt paket özeti, Mart'tan beri) yeniden yazdı — eski değer geri getirilemez, Android Studio kendisi yeniden üretir. Sonraki koşular için: SDK'yı kendi kullanıcımıza kopyalamak ya da o dizini salt-okunur açmak.
+**Emülatör karesi: ÖLÇÜLEMEDİ** — SDK'da `cmdline-tools` (avdmanager) yok, AVD kurulamadı; kurulsa da SK kabuğu Google girişinin arkasında ve kimlik girilmez. 13 kabuk karesi + `gfxinfo` hâlâ ölçülemedi.
 
 **Bilinen farklar → sonraki sahibi:** iOS gerçek CH ekranlarına giden ray çiplerini de dünya içinde açar (`SKRayKoku.ekranlar`: ACTIVITY, WALLET…); RN'de gerçek ekranı olan çipler bugün İTİLİR (ekranı kabuğun içine gömmek A-12'nin `contentInset`/kaydırma kanalı işiyle birlikte) · iOS'ta dolu M3/M4 ekranları (Arcade · Events · Manipulation · Token Launch · LSA · Merge Fall · SK Packs) Android'de boş kök → her biri kendi A-işiyle `bos` → `rota` · Pro piyasa seçimi RN `ProScreen`e akmaz (Pro ekranı kendi coin'ini tutuyor, A-10'dan beri bilinen) · TRUE MIND: RN Activity'de kart yok → boş kök.
 
