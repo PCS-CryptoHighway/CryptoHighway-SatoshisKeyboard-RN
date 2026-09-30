@@ -5,7 +5,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -81,6 +80,7 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   const [storeProductModalVisible, setStoreProductModalVisible] = useState(false);
 
   const [roles, setRoles] = useState<AdminRole[]>([]);
+  const [rolesError, setRolesError] = useState<string | null>(null);
   const [storeProducts, setStoreProducts] = useState<
     Array<{ id: string; managementName?: string | null; googleProductId: string }>
   >([]);
@@ -91,14 +91,23 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
     const loadResources = async () => {
       try {
         setLoading(true);
-        const [rolesData, productsData] = await Promise.all([
-          getRoles(),
+        // Roller ayrı yüklenir: `/roles` sunucuda bağlı değilken ürün listesi
+        // de düşmesin; rol alanı "bağlı değil" der (sahte liste yok).
+        const [rolesResult, productsData] = await Promise.all([
+          getRoles().then(
+            data => ({ data, error: null as string | null }),
+            error => ({
+              data: [] as AdminRole[],
+              error: resolveErrorMessage(error, 'Roles could not be loaded.'),
+            }),
+          ),
           getStoreProducts(),
         ]);
 
         if (!active) return;
 
-        setRoles(rolesData);
+        setRoles(rolesResult.data);
+        setRolesError(rolesResult.error);
         setStoreProducts(productsData);
 
         if (isEdit && editingPlanId) {
@@ -137,8 +146,11 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   );
 
   const roleLabel = useMemo(
-    () => roles.find(r => r.id === form.roleToAssignId)?.name || 'Select role',
-    [form.roleToAssignId, roles],
+    () =>
+      rolesError
+        ? 'Not connected'
+        : roles.find(r => r.id === form.roleToAssignId)?.name || 'Select role',
+    [form.roleToAssignId, roles, rolesError],
   );
 
   const storeProductLabel = useMemo(
@@ -156,6 +168,7 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   const validateForm = () => {
     if (!form.name.trim()) return 'Name is required.';
     if (!form.storeProductId) return 'Store product is required.';
+    if (rolesError) return rolesError;
     if (!form.roleToAssignId) return 'Role is required.';
     const tier = Number(form.tierLevel);
     if (!tier || tier < 1) return 'Tier level must be at least 1.';
@@ -297,10 +310,14 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
                   value={roleLabel}
                   placeholder="Select role"
                   theme={theme}
-                  onPress={() => !isEdit && setRoleModalVisible(true)}
-                  disabled={isEdit}
+                  onPress={() => !isEdit && !rolesError && setRoleModalVisible(true)}
+                  disabled={isEdit || !!rolesError}
                 />
               </SectionCard>
+
+              {rolesError ? (
+                <StateCard theme={theme} title="Roles not connected" description={rolesError} />
+              ) : null}
 
               {!isEdit ? (
                 <Button

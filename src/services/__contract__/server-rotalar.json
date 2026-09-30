@@ -1,0 +1,1823 @@
+{
+  "kaynak": "Server sk @ 13a91769",
+  "uretici": "src/services/__contract__/rotalar-uret.js",
+  "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
+  "rotalar": [
+    {
+      "key": "DELETE /active-intel/close-all",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "DELETE /barters/{}",
+      "conditional": false,
+      "file": "src/features/barter/barter.route.ts"
+    },
+    {
+      "key": "DELETE /caravan/items/{}",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "DELETE /caravan/topups/{}",
+      "conditional": false,
+      "file": "src/features/caravan/topup/caravan.topup.route.ts"
+    },
+    {
+      "key": "DELETE /categories/{}",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "DELETE /chat/blocks/{}",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "DELETE /clashes/queue",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "DELETE /configurations/{}",
+      "conditional": false,
+      "file": "src/features/configuration/configuration.route.ts"
+    },
+    {
+      "key": "DELETE /favorites/{}",
+      "conditional": false,
+      "file": "src/features/leverage/favorite/favorite.route.ts"
+    },
+    {
+      "key": "DELETE /games/{}",
+      "conditional": false,
+      "file": "src/features/game/game.route.ts"
+    },
+    {
+      "key": "DELETE /hunt/{}",
+      "conditional": false,
+      "file": "src/features/hunt/hunt.route.ts"
+    },
+    {
+      "key": "DELETE /items/{}",
+      "conditional": false,
+      "file": "src/features/item/item.route.ts"
+    },
+    {
+      "key": "DELETE /marketplace/deployments/{}",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "DELETE /notifications/consent/marketing",
+      "conditional": false,
+      "file": "src/features/notification/consent/marketing-consent.route.ts"
+    },
+    {
+      "key": "DELETE /notifications/deliveries",
+      "conditional": false,
+      "file": "src/features/notification/delivery/delivery.route.ts"
+    },
+    {
+      "key": "DELETE /notifications/devices/{}",
+      "conditional": false,
+      "file": "src/features/notification/device/device.route.ts"
+    },
+    {
+      "key": "DELETE /offers/{}",
+      "conditional": true,
+      "file": "src/features/p2p/offer/offer.route.ts"
+    },
+    {
+      "key": "DELETE /photon/fightarena/{}",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "DELETE /store-products/{}",
+      "conditional": false,
+      "file": "src/features/store-product/store-product.route.ts"
+    },
+    {
+      "key": "DELETE /store/items/{}",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "DELETE /users/{}",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "DELETE /users/{}/items/equip/{}/{}",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "DELETE /users/me",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /",
+      "conditional": false,
+      "file": "src/features/app/landing.route.ts"
+    },
+    {
+      "key": "GET /.well-known/apple-app-site-association",
+      "conditional": false,
+      "file": "src/features/app/well-known.route.ts"
+    },
+    {
+      "key": "GET /active-intel",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "GET /active-intel/harvest-profits/preview",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "GET /admin/intel/current",
+      "conditional": false,
+      "file": "src/features/mission/intel-panel.route.ts"
+    },
+    {
+      "key": "GET /admin/intel/panel",
+      "conditional": false,
+      "file": "src/features/mission/intel-panel.route.ts"
+    },
+    {
+      "key": "GET /admin/kpi",
+      "conditional": false,
+      "file": "src/features/analytics/kpi.admin.route.ts"
+    },
+    {
+      "key": "GET /app-disclaimer",
+      "conditional": false,
+      "file": "src/features/app/disclaimer.route.ts"
+    },
+    {
+      "key": "GET /app-info/{}",
+      "conditional": false,
+      "file": "src/features/app/app.route.ts"
+    },
+    {
+      "key": "GET /apple-app-site-association",
+      "conditional": false,
+      "file": "src/features/app/well-known.route.ts"
+    },
+    {
+      "key": "GET /avatars",
+      "conditional": false,
+      "file": "src/features/avatar/avatar.route.ts"
+    },
+    {
+      "key": "GET /barters",
+      "conditional": false,
+      "file": "src/features/barter/barter.route.ts"
+    },
+    {
+      "key": "GET /caravan/ad-reward/callback",
+      "conditional": false,
+      "file": "src/features/caravan/caravan.public.route.ts"
+    },
+    {
+      "key": "GET /caravan/ad-reward/status",
+      "conditional": false,
+      "file": "src/features/caravan/caravan.route.ts"
+    },
+    {
+      "key": "GET /caravan/items",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "GET /caravan/items/{}",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "GET /caravan/items/current",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "GET /caravan/topups",
+      "conditional": false,
+      "file": "src/features/caravan/topup/caravan.topup.route.ts"
+    },
+    {
+      "key": "GET /caravan/topups/{}",
+      "conditional": false,
+      "file": "src/features/caravan/topup/caravan.topup.route.ts"
+    },
+    {
+      "key": "GET /categories",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "GET /categories/{}",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "GET /categories/{}/items",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "GET /chat/history",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "GET /chat/threads",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "GET /clashes",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "GET /clashes/{}",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "GET /clashes/cards",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "GET /clashes/ladder",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "GET /clashes/queue",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "GET /config/flags",
+      "conditional": false,
+      "file": "src/features/configuration/feature-flag.route.ts"
+    },
+    {
+      "key": "GET /config/flags/admin",
+      "conditional": false,
+      "file": "src/features/configuration/feature-flag.route.ts"
+    },
+    {
+      "key": "GET /configurations",
+      "conditional": false,
+      "file": "src/features/configuration/configuration.route.ts"
+    },
+    {
+      "key": "GET /configurations/{}",
+      "conditional": false,
+      "file": "src/features/configuration/configuration.route.ts"
+    },
+    {
+      "key": "GET /daily-challenge/status",
+      "conditional": false,
+      "file": "src/features/daily-challenge/daily-challenge.route.ts"
+    },
+    {
+      "key": "GET /daily-challenge/today",
+      "conditional": false,
+      "file": "src/features/daily-challenge/daily-challenge.route.ts"
+    },
+    {
+      "key": "GET /daily-return/home",
+      "conditional": false,
+      "file": "src/features/daily-return/daily-return.route.ts"
+    },
+    {
+      "key": "GET /events/{}",
+      "conditional": false,
+      "file": "src/features/events/events.route.ts"
+    },
+    {
+      "key": "GET /events/{}/leaderboard",
+      "conditional": false,
+      "file": "src/features/events/events.route.ts"
+    },
+    {
+      "key": "GET /events/calendar",
+      "conditional": false,
+      "file": "src/features/events/events.route.ts"
+    },
+    {
+      "key": "GET /experiments/assignments",
+      "conditional": false,
+      "file": "src/features/experiment/experiment.route.ts"
+    },
+    {
+      "key": "GET /favorites",
+      "conditional": false,
+      "file": "src/features/leverage/favorite/favorite.route.ts"
+    },
+    {
+      "key": "GET /fight-arena/home",
+      "conditional": false,
+      "file": "src/features/fightarena/fightarena.route.ts"
+    },
+    {
+      "key": "GET /founders",
+      "conditional": false,
+      "file": "src/features/app/site.route.ts"
+    },
+    {
+      "key": "GET /friends",
+      "conditional": false,
+      "file": "src/features/friend/friend.route.ts"
+    },
+    {
+      "key": "GET /friends/requests",
+      "conditional": false,
+      "file": "src/features/friend/friend.route.ts"
+    },
+    {
+      "key": "GET /games",
+      "conditional": false,
+      "file": "src/features/game/game.route.ts"
+    },
+    {
+      "key": "GET /games/{}",
+      "conditional": false,
+      "file": "src/features/game/game.route.ts"
+    },
+    {
+      "key": "GET /health",
+      "conditional": false,
+      "file": "src/features/health/health.routes.ts"
+    },
+    {
+      "key": "GET /honest",
+      "conditional": false,
+      "file": "src/features/app/site.route.ts"
+    },
+    {
+      "key": "GET /how",
+      "conditional": false,
+      "file": "src/features/app/site.route.ts"
+    },
+    {
+      "key": "GET /hunt/durum",
+      "conditional": false,
+      "file": "src/features/hunt/hunt.route.ts"
+    },
+    {
+      "key": "GET /intel/{}/reactions",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/can-execute",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/cards",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/current",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/history",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/leaderboard/executions",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/leaderboard/streak",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/positions",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /intel/progress",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "GET /items",
+      "conditional": false,
+      "file": "src/features/item/item.route.ts"
+    },
+    {
+      "key": "GET /items/{}",
+      "conditional": false,
+      "file": "src/features/item/item.route.ts"
+    },
+    {
+      "key": "GET /leaderboards/{}",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "GET /leaderboards/rewards/config",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "GET /leaderboards/rewards/configs",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "GET /leaderboards/rewards/distributions",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "GET /leaderboards/rewards/preview",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "GET /ledger",
+      "conditional": false,
+      "file": "src/features/defter/defter.route.ts"
+    },
+    {
+      "key": "GET /lfa/badge",
+      "conditional": false,
+      "file": "src/features/lfa/lfa.route.ts"
+    },
+    {
+      "key": "GET /lfa/debug",
+      "conditional": false,
+      "file": "src/features/lfa/lfa.route.ts"
+    },
+    {
+      "key": "GET /logs/error",
+      "conditional": false,
+      "file": "src/features/ui-log/ui-log.private.route.ts"
+    },
+    {
+      "key": "GET /market/chart",
+      "conditional": false,
+      "file": "src/features/market/market.route.ts"
+    },
+    {
+      "key": "GET /market/coins/{}",
+      "conditional": false,
+      "file": "src/features/market/market.route.ts"
+    },
+    {
+      "key": "GET /market/prices",
+      "conditional": false,
+      "file": "src/features/market/market.route.ts"
+    },
+    {
+      "key": "GET /market/tickers",
+      "conditional": false,
+      "file": "src/features/market/market.route.ts"
+    },
+    {
+      "key": "GET /marketplace/deployments",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "GET /marketplace/market/quote",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "GET /marketplace/pairs",
+      "conditional": false,
+      "file": "src/features/marketplace/pair/trade.pair.route.ts"
+    },
+    {
+      "key": "GET /marketplace/pairs/{}",
+      "conditional": false,
+      "file": "src/features/marketplace/pair/trade.pair.route.ts"
+    },
+    {
+      "key": "GET /marketplace/pairs/for-item/{}",
+      "conditional": false,
+      "file": "src/features/marketplace/pair/trade.pair.route.ts"
+    },
+    {
+      "key": "GET /marketplace/pairs/items/tradeable",
+      "conditional": false,
+      "file": "src/features/marketplace/pair/trade.pair.route.ts"
+    },
+    {
+      "key": "GET /marketplace/snapshot/{}",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "GET /marketplace/trades",
+      "conditional": false,
+      "file": "src/features/marketplace/trade/market.trade.route.ts"
+    },
+    {
+      "key": "GET /marketplace/trades/me",
+      "conditional": false,
+      "file": "src/features/marketplace/trade/market.trade.route.ts"
+    },
+    {
+      "key": "GET /marketplace/trades/ohlc/{}",
+      "conditional": false,
+      "file": "src/features/marketplace/trade/market.trade.route.ts"
+    },
+    {
+      "key": "GET /notifications/campaigns",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "GET /notifications/campaigns/{}",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "GET /notifications/campaigns/runs",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "GET /notifications/consent/marketing",
+      "conditional": false,
+      "file": "src/features/notification/consent/marketing-consent.route.ts"
+    },
+    {
+      "key": "GET /notifications/deliveries",
+      "conditional": false,
+      "file": "src/features/notification/delivery/delivery.route.ts"
+    },
+    {
+      "key": "GET /notifications/devices",
+      "conditional": false,
+      "file": "src/features/notification/device/device.route.ts"
+    },
+    {
+      "key": "GET /notifications/preferences",
+      "conditional": false,
+      "file": "src/features/notification/preference/preference.route.ts"
+    },
+    {
+      "key": "GET /notifications/templates",
+      "conditional": false,
+      "file": "src/features/notification/template/template.route.ts"
+    },
+    {
+      "key": "GET /notifications/templates/{}",
+      "conditional": false,
+      "file": "src/features/notification/template/template.route.ts"
+    },
+    {
+      "key": "GET /notifications/templates/{}/variants",
+      "conditional": false,
+      "file": "src/features/notification/template/template.route.ts"
+    },
+    {
+      "key": "GET /offers",
+      "conditional": true,
+      "file": "src/features/p2p/offer/offer.route.ts"
+    },
+    {
+      "key": "GET /orders/feed",
+      "conditional": false,
+      "file": "src/features/orders/orders.route.ts"
+    },
+    {
+      "key": "GET /orders/standings",
+      "conditional": false,
+      "file": "src/features/orders/orders.route.ts"
+    },
+    {
+      "key": "GET /pcs/analysis",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "GET /pcs/stats",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "GET /photon/fightarena",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "GET /photon/fightarena/{}",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "GET /pnl/analysis",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "GET /pnl/stats",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "GET /pre-registrations",
+      "conditional": false,
+      "file": "src/features/pre-registration/pre-registration.route.ts"
+    },
+    {
+      "key": "GET /pre-registrations/verify",
+      "conditional": false,
+      "file": "src/features/pre-registration/pre-registration.route.ts"
+    },
+    {
+      "key": "GET /privacy",
+      "conditional": false,
+      "file": "src/features/app/legal.route.ts"
+    },
+    {
+      "key": "GET /processing-queue",
+      "conditional": false,
+      "file": "src/features/leverage/deployment/deployment.route.ts"
+    },
+    {
+      "key": "GET /purchases",
+      "conditional": false,
+      "file": "src/features/purchase/purchase.route.ts"
+    },
+    {
+      "key": "GET /purchases/packs/catalog",
+      "conditional": false,
+      "file": "src/features/purchase/purchase.route.ts"
+    },
+    {
+      "key": "GET /quests/home",
+      "conditional": false,
+      "file": "src/features/quest/quest.route.ts"
+    },
+    {
+      "key": "GET /refinement/blueprints",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/preview/{}",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/proving",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/refinable-items",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/refine-master-check/{}",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/sacrifice-candidates/{}",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refinement/scrolls",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "GET /refund/{}",
+      "conditional": false,
+      "file": "src/features/refund/refund.route.ts"
+    },
+    {
+      "key": "GET /refund/list",
+      "conditional": false,
+      "file": "src/features/refund/refund.route.ts"
+    },
+    {
+      "key": "GET /rewards/campaigns",
+      "conditional": false,
+      "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "GET /rewards/campaigns/{}",
+      "conditional": false,
+      "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "GET /rewards/campaigns/active",
+      "conditional": false,
+      "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "GET /robots.txt",
+      "conditional": false,
+      "file": "src/features/app/site.route.ts"
+    },
+    {
+      "key": "GET /season/home",
+      "conditional": false,
+      "file": "src/features/season/season.route.ts"
+    },
+    {
+      "key": "GET /sefer/durum",
+      "conditional": false,
+      "file": "src/features/sefer/sefer.route.ts"
+    },
+    {
+      "key": "GET /showcase",
+      "conditional": false,
+      "file": "src/features/showcase/showcase.route.ts"
+    },
+    {
+      "key": "GET /showcases/{}",
+      "conditional": false,
+      "file": "src/features/showcase/seyirci/seyirci.route.ts"
+    },
+    {
+      "key": "GET /sitemap.xml",
+      "conditional": false,
+      "file": "src/features/app/site.route.ts"
+    },
+    {
+      "key": "GET /sk/bootstrap",
+      "conditional": false,
+      "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/kaynak-izi",
+      "conditional": false,
+      "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/kaynak-izi/{}/canli",
+      "conditional": false,
+      "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/onboarding",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/onboarding/arcade/entry/{}",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/onboarding/arcade/round",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/onboarding/strike/{}",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/time",
+      "conditional": false,
+      "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/wallet",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /statistics/{}/{}",
+      "conditional": false,
+      "file": "src/features/statistics/statistics.route.ts"
+    },
+    {
+      "key": "GET /stats/user-count",
+      "conditional": false,
+      "file": "src/features/statistics/statistics.public.route.ts"
+    },
+    {
+      "key": "GET /store-offers/founder",
+      "conditional": false,
+      "file": "src/features/store-offer/store-offer.route.ts"
+    },
+    {
+      "key": "GET /store-offers/rail",
+      "conditional": false,
+      "file": "src/features/store-offer/store-offer.route.ts"
+    },
+    {
+      "key": "GET /store-products",
+      "conditional": false,
+      "file": "src/features/store-product/store-product.route.ts"
+    },
+    {
+      "key": "GET /store-products/{}",
+      "conditional": false,
+      "file": "src/features/store-product/store-product.route.ts"
+    },
+    {
+      "key": "GET /store/items",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "GET /store/items/{}",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "GET /subscriptions",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.route.ts"
+    },
+    {
+      "key": "GET /subscriptions/active",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.route.ts"
+    },
+    {
+      "key": "GET /subscriptions/plans",
+      "conditional": false,
+      "file": "src/features/subscription/plan/subscription.plan.route.ts"
+    },
+    {
+      "key": "GET /subscriptions/users",
+      "conditional": false,
+      "file": "src/features/subscription/user-subscription/user-subscription.route.ts"
+    },
+    {
+      "key": "GET /tally",
+      "conditional": false,
+      "file": "src/features/tally/tally.route.ts"
+    },
+    {
+      "key": "GET /terms",
+      "conditional": false,
+      "file": "src/features/app/legal.route.ts"
+    },
+    {
+      "key": "GET /tme/home",
+      "conditional": false,
+      "file": "src/features/tme/tme.route.ts"
+    },
+    {
+      "key": "GET /trades",
+      "conditional": true,
+      "file": "src/features/p2p/trade/trade.route.ts"
+    },
+    {
+      "key": "GET /trial/reforge/status",
+      "conditional": false,
+      "file": "src/features/trial/trial.route.ts"
+    },
+    {
+      "key": "GET /users",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/{}",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items/{}",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items/equipped/{}",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items/game/{}",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items/harita",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/memory-core",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/{}/notifications",
+      "conditional": false,
+      "file": "src/features/user/notification/user.notification.route.ts"
+    },
+    {
+      "key": "GET /users/{}/notifications/unread-count",
+      "conditional": false,
+      "file": "src/features/user/notification/user.notification.route.ts"
+    },
+    {
+      "key": "GET /users/{}/store/bids",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "GET /users/{}/store/items",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "GET /users/{}/store/items/bids",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "GET /users/{}/store/purchases",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "GET /users/{}/store/sales",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "GET /users/{}/subscriptions",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/{}/subscriptions/active",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/me/cosmetics",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/me/export",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/me/identity-claim",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /users/me/records",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "GET /v3/badges",
+      "conditional": false,
+      "file": "src/features/v3-badge/badge.route.ts"
+    },
+    {
+      "key": "GET /v3/badges/{}",
+      "conditional": false,
+      "file": "src/features/v3-badge/badge.route.ts"
+    },
+    {
+      "key": "GET /v3/prompts/radar",
+      "conditional": true,
+      "file": "src/features/v3-prompt/prompt.route.ts"
+    },
+    {
+      "key": "GET /v3/tycoon/overload/preview",
+      "conditional": false,
+      "file": "src/features/v3-tycoon/tycoon.route.ts"
+    },
+    {
+      "key": "GET /vip/status",
+      "conditional": false,
+      "file": "src/features/vip/vip.route.ts"
+    },
+    {
+      "key": "PATCH /admin/intel/current",
+      "conditional": false,
+      "file": "src/features/mission/intel-panel.route.ts"
+    },
+    {
+      "key": "PATCH /intel/current",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "PATCH /memory-cores/mode",
+      "conditional": false,
+      "file": "src/features/memoryCore/memoryCore.route.ts"
+    },
+    {
+      "key": "PATCH /memory-cores/strategy-mode",
+      "conditional": false,
+      "file": "src/features/memoryCore/memoryCore.route.ts"
+    },
+    {
+      "key": "POST /active-intel/{}/close",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "POST /active-intel/harvest-profits",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "POST /admin/daily-market-offer",
+      "conditional": false,
+      "file": "src/features/daily-challenge/daily-challenge.admin.route.ts"
+    },
+    {
+      "key": "POST /admin/intel",
+      "conditional": false,
+      "file": "src/features/mission/intel-panel.route.ts"
+    },
+    {
+      "key": "POST /analytics/events",
+      "conditional": false,
+      "file": "src/features/analytics/analytics.route.ts"
+    },
+    {
+      "key": "POST /app-info",
+      "conditional": false,
+      "file": "src/features/app/app.route.ts"
+    },
+    {
+      "key": "POST /auth/check-email",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/check-user-existence",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/check-username",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/login",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/reset-password",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/verifications",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /auth/verifications/confirm",
+      "conditional": false,
+      "file": "src/features/auth/auth.route.ts"
+    },
+    {
+      "key": "POST /barters",
+      "conditional": false,
+      "file": "src/features/barter/barter.route.ts"
+    },
+    {
+      "key": "POST /barters/{}/lock",
+      "conditional": false,
+      "file": "src/features/barter/barter.route.ts"
+    },
+    {
+      "key": "POST /caravan/items",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "POST /caravan/topups",
+      "conditional": false,
+      "file": "src/features/caravan/topup/caravan.topup.route.ts"
+    },
+    {
+      "key": "POST /categories",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "POST /chat/blocks",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "POST /chat/read",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "POST /chat/reports",
+      "conditional": false,
+      "file": "src/features/chat/chat.route.ts"
+    },
+    {
+      "key": "POST /clashes",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /clashes/{}/accept",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /clashes/{}/raise",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /clashes/{}/retreat",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /clashes/{}/turn",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /clashes/queue",
+      "conditional": false,
+      "file": "src/features/clash/clash.route.ts"
+    },
+    {
+      "key": "POST /configurations",
+      "conditional": false,
+      "file": "src/features/configuration/configuration.route.ts"
+    },
+    {
+      "key": "POST /daily-challenge/claim",
+      "conditional": false,
+      "file": "src/features/daily-challenge/daily-challenge.route.ts"
+    },
+    {
+      "key": "POST /daily-return/claim",
+      "conditional": false,
+      "file": "src/features/daily-return/daily-return.route.ts"
+    },
+    {
+      "key": "POST /events/{}/enroll",
+      "conditional": false,
+      "file": "src/features/events/events.route.ts"
+    },
+    {
+      "key": "POST /experiments/admin/{}/status",
+      "conditional": false,
+      "file": "src/features/experiment/experiment.route.ts"
+    },
+    {
+      "key": "POST /favorites",
+      "conditional": false,
+      "file": "src/features/leverage/favorite/favorite.route.ts"
+    },
+    {
+      "key": "POST /fight-arena/run/finish",
+      "conditional": false,
+      "file": "src/features/fightarena/fightarena.route.ts"
+    },
+    {
+      "key": "POST /fight-arena/run/start",
+      "conditional": false,
+      "file": "src/features/fightarena/fightarena.route.ts"
+    },
+    {
+      "key": "POST /friends/requests",
+      "conditional": false,
+      "file": "src/features/friend/friend.route.ts"
+    },
+    {
+      "key": "POST /friends/requests/{}/accept",
+      "conditional": false,
+      "file": "src/features/friend/friend.route.ts"
+    },
+    {
+      "key": "POST /friends/requests/{}/reject",
+      "conditional": false,
+      "file": "src/features/friend/friend.route.ts"
+    },
+    {
+      "key": "POST /games",
+      "conditional": false,
+      "file": "src/features/game/game.route.ts"
+    },
+    {
+      "key": "POST /gifts",
+      "conditional": false,
+      "file": "src/features/gift/gift.route.ts"
+    },
+    {
+      "key": "POST /hunt/bildir",
+      "conditional": false,
+      "file": "src/features/hunt/hunt.route.ts"
+    },
+    {
+      "key": "POST /intel",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "POST /intel/{}/react",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "POST /intel/apply",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "POST /intel/execute",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "POST /intel/streak/ceremony-ack",
+      "conditional": false,
+      "file": "src/features/mission/mission.route.ts"
+    },
+    {
+      "key": "POST /items",
+      "conditional": false,
+      "file": "src/features/item/item.route.ts"
+    },
+    {
+      "key": "POST /leaderboards/rewards/config",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "POST /leaderboards/rewards/distribute-manual",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "POST /ledger/claim",
+      "conditional": false,
+      "file": "src/features/defter/defter.route.ts"
+    },
+    {
+      "key": "POST /logs/error",
+      "conditional": false,
+      "file": "src/features/ui-log/ui-log.route.ts"
+    },
+    {
+      "key": "POST /marketplace/deployments",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "POST /marketplace/market/buy",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "POST /marketplace/market/sell",
+      "conditional": false,
+      "file": "src/features/marketplace/deployment/market.deployment.route.ts"
+    },
+    {
+      "key": "POST /marketplace/pairs",
+      "conditional": false,
+      "file": "src/features/marketplace/pair/trade.pair.route.ts"
+    },
+    {
+      "key": "POST /memory-cores/pool-transfer",
+      "conditional": false,
+      "file": "src/features/memoryCore/memoryCore.route.ts"
+    },
+    {
+      "key": "POST /notifications/campaigns",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "POST /notifications/campaigns/{}/execute",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "POST /notifications/consent/marketing",
+      "conditional": false,
+      "file": "src/features/notification/consent/marketing-consent.route.ts"
+    },
+    {
+      "key": "POST /notifications/devices/register",
+      "conditional": false,
+      "file": "src/features/notification/device/device.route.ts"
+    },
+    {
+      "key": "POST /notifications/preferences",
+      "conditional": false,
+      "file": "src/features/notification/preference/preference.route.ts"
+    },
+    {
+      "key": "POST /notifications/templates",
+      "conditional": false,
+      "file": "src/features/notification/template/template.route.ts"
+    },
+    {
+      "key": "POST /notifications/templates/{}/variants",
+      "conditional": false,
+      "file": "src/features/notification/template/template.route.ts"
+    },
+    {
+      "key": "POST /offers",
+      "conditional": true,
+      "file": "src/features/p2p/offer/offer.route.ts"
+    },
+    {
+      "key": "POST /orders/feed/{}/salute",
+      "conditional": false,
+      "file": "src/features/orders/orders.route.ts"
+    },
+    {
+      "key": "POST /pcs/snapshot",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena/{}/complete",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena/{}/join",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena/{}/quit",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena/{}/ready",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/fightarena/{}/run",
+      "conditional": false,
+      "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "POST /photon/key",
+      "conditional": false,
+      "file": "src/features/photon/key/key.route.ts"
+    },
+    {
+      "key": "POST /photon/mergefall",
+      "conditional": false,
+      "file": "src/features/photon/mergefall/mergefall.route.ts"
+    },
+    {
+      "key": "POST /photon/mergefall/{}/finish",
+      "conditional": false,
+      "file": "src/features/photon/mergefall/mergefall.route.ts"
+    },
+    {
+      "key": "POST /photon/mergefall/{}/score",
+      "conditional": false,
+      "file": "src/features/photon/mergefall/mergefall.route.ts"
+    },
+    {
+      "key": "POST /pnl/snapshot",
+      "conditional": false,
+      "file": "src/features/p1xelScore/p1xelScore.route.ts"
+    },
+    {
+      "key": "POST /pre-registrations/request",
+      "conditional": false,
+      "file": "src/features/pre-registration/pre-registration.route.ts"
+    },
+    {
+      "key": "POST /processing-queue",
+      "conditional": false,
+      "file": "src/features/leverage/deployment/deployment.route.ts"
+    },
+    {
+      "key": "POST /processing-queue/{}/close",
+      "conditional": false,
+      "file": "src/features/leverage/deployment/deployment.route.ts"
+    },
+    {
+      "key": "POST /purchases",
+      "conditional": false,
+      "file": "src/features/purchase/purchase.route.ts"
+    },
+    {
+      "key": "POST /quests/claim",
+      "conditional": false,
+      "file": "src/features/quest/quest.route.ts"
+    },
+    {
+      "key": "POST /refinement/refine",
+      "conditional": false,
+      "file": "src/features/refinement/refinement.route.ts"
+    },
+    {
+      "key": "POST /refund/process",
+      "conditional": false,
+      "file": "src/features/refund/refund.route.ts"
+    },
+    {
+      "key": "POST /refund/webhook/google",
+      "conditional": false,
+      "file": "src/features/refund/refund.route.ts"
+    },
+    {
+      "key": "POST /rewards/campaigns",
+      "conditional": false,
+      "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "POST /season/claim",
+      "conditional": false,
+      "file": "src/features/season/season.route.ts"
+    },
+    {
+      "key": "POST /season/claim-all",
+      "conditional": false,
+      "file": "src/features/season/season.route.ts"
+    },
+    {
+      "key": "POST /sefer/gonder",
+      "conditional": false,
+      "file": "src/features/sefer/sefer.route.ts"
+    },
+    {
+      "key": "POST /sefer/topla",
+      "conditional": false,
+      "file": "src/features/sefer/sefer.route.ts"
+    },
+    {
+      "key": "POST /showcase",
+      "conditional": false,
+      "file": "src/features/showcase/showcase.route.ts"
+    },
+    {
+      "key": "POST /sk/onboarding/arcade/entry",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/onboarding/beat",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/onboarding/complete",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/onboarding/strike",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/onboarding/strike/{}/close",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/wallet/defer",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/wallet/link",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /store-offers/event",
+      "conditional": false,
+      "file": "src/features/store-offer/store-offer.route.ts"
+    },
+    {
+      "key": "POST /store-products",
+      "conditional": false,
+      "file": "src/features/store-product/store-product.route.ts"
+    },
+    {
+      "key": "POST /store/items",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "POST /store/items/{}/bid",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "POST /store/items/{}/purchase",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "POST /store/items/market-buy",
+      "conditional": false,
+      "file": "src/features/store/item/store.item.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/apple",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.webhook.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/google",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.webhook.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/plans",
+      "conditional": false,
+      "file": "src/features/subscription/plan/subscription.plan.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/purchase",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/restore",
+      "conditional": false,
+      "file": "src/features/subscription/subscription.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/users",
+      "conditional": false,
+      "file": "src/features/subscription/user-subscription/user-subscription.route.ts"
+    },
+    {
+      "key": "POST /subscriptions/users/{}/cancel",
+      "conditional": false,
+      "file": "src/features/subscription/user-subscription/user-subscription.route.ts"
+    },
+    {
+      "key": "POST /tally/draw",
+      "conditional": false,
+      "file": "src/features/tally/tally.route.ts"
+    },
+    {
+      "key": "POST /trades",
+      "conditional": true,
+      "file": "src/features/p2p/trade/trade.route.ts"
+    },
+    {
+      "key": "POST /trial/reforge/start",
+      "conditional": false,
+      "file": "src/features/trial/trial.route.ts"
+    },
+    {
+      "key": "POST /users",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/{}/items/equip",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "POST /users/{}/notifications/{}/read",
+      "conditional": false,
+      "file": "src/features/user/notification/user.notification.route.ts"
+    },
+    {
+      "key": "POST /users/{}/notifications/read",
+      "conditional": false,
+      "file": "src/features/user/notification/user.notification.route.ts"
+    },
+    {
+      "key": "POST /users/{}/store/bids/{}/cancel",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "POST /users/{}/store/items/bids/{}/accept",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "POST /users/{}/store/items/bids/{}/pending",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "POST /users/{}/store/items/bids/{}/reject",
+      "conditional": false,
+      "file": "src/features/user/store/user.store.route.ts"
+    },
+    {
+      "key": "POST /users/guest",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/me/cosmetics/name-color",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/me/cosmetics/showcase-slot",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/me/identity-claim",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/me/link",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /users/me/records/seed",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    },
+    {
+      "key": "POST /v3/apple/webhook",
+      "conditional": false,
+      "file": "src/features/v3-apple/apple.route.ts"
+    },
+    {
+      "key": "POST /v3/badges/{}/passive",
+      "conditional": false,
+      "file": "src/features/v3-badge/badge.route.ts"
+    },
+    {
+      "key": "POST /v3/exchange/buy/{}",
+      "conditional": true,
+      "file": "src/features/v3-exchange/exchange.route.ts"
+    },
+    {
+      "key": "POST /v3/exchange/cancel/{}",
+      "conditional": true,
+      "file": "src/features/v3-exchange/exchange.route.ts"
+    },
+    {
+      "key": "POST /v3/exchange/list",
+      "conditional": true,
+      "file": "src/features/v3-exchange/exchange.route.ts"
+    },
+    {
+      "key": "POST /v3/prompts/execute",
+      "conditional": true,
+      "file": "src/features/v3-prompt/prompt.route.ts"
+    },
+    {
+      "key": "POST /v3/tycoon/overload",
+      "conditional": false,
+      "file": "src/features/v3-tycoon/tycoon.route.ts"
+    },
+    {
+      "key": "POST /vip/cosmetics",
+      "conditional": false,
+      "file": "src/features/vip/vip.route.ts"
+    },
+    {
+      "key": "PUT /active-intel/{}",
+      "conditional": false,
+      "file": "src/features/leverage/activeMission/activeMission.route.ts"
+    },
+    {
+      "key": "PUT /app-info/{}",
+      "conditional": false,
+      "file": "src/features/app/app.route.ts"
+    },
+    {
+      "key": "PUT /barters/{}/items",
+      "conditional": false,
+      "file": "src/features/barter/barter.route.ts"
+    },
+    {
+      "key": "PUT /caravan/items/{}",
+      "conditional": false,
+      "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "PUT /caravan/topups/{}",
+      "conditional": false,
+      "file": "src/features/caravan/topup/caravan.topup.route.ts"
+    },
+    {
+      "key": "PUT /categories/{}",
+      "conditional": false,
+      "file": "src/features/category/category.route.ts"
+    },
+    {
+      "key": "PUT /config/flags/admin",
+      "conditional": false,
+      "file": "src/features/configuration/feature-flag.route.ts"
+    },
+    {
+      "key": "PUT /configurations/{}",
+      "conditional": false,
+      "file": "src/features/configuration/configuration.route.ts"
+    },
+    {
+      "key": "PUT /experiments/admin",
+      "conditional": false,
+      "file": "src/features/experiment/experiment.route.ts"
+    },
+    {
+      "key": "PUT /games/{}",
+      "conditional": false,
+      "file": "src/features/game/game.route.ts"
+    },
+    {
+      "key": "PUT /items/{}",
+      "conditional": false,
+      "file": "src/features/item/item.route.ts"
+    },
+    {
+      "key": "PUT /leaderboards/rewards/config/{}",
+      "conditional": false,
+      "file": "src/features/leaderboard/leaderboard.route.ts"
+    },
+    {
+      "key": "PUT /memory-cores/distribution",
+      "conditional": false,
+      "file": "src/features/memoryCore/memoryCore.route.ts"
+    },
+    {
+      "key": "PUT /notifications/campaigns/{}",
+      "conditional": false,
+      "file": "src/features/notification/campaign/campaign.route.ts"
+    },
+    {
+      "key": "PUT /processing-queue/{}",
+      "conditional": false,
+      "file": "src/features/leverage/deployment/deployment.route.ts"
+    },
+    {
+      "key": "PUT /rewards/campaigns/{}",
+      "conditional": false,
+      "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "PUT /store-products/{}",
+      "conditional": false,
+      "file": "src/features/store-product/store-product.route.ts"
+    },
+    {
+      "key": "PUT /subscriptions/users/{}",
+      "conditional": false,
+      "file": "src/features/subscription/user-subscription/user-subscription.route.ts"
+    },
+    {
+      "key": "PUT /users/{}",
+      "conditional": false,
+      "file": "src/features/user/user.route.ts"
+    }
+  ],
+  "cozulemeyen": []
+}

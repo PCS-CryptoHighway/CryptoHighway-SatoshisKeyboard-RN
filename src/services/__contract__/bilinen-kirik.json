@@ -1,0 +1,41 @@
+{
+  "not": "Sunucuda karşılığı olmayan RN çağrıları. Liste yalnız küçülür; rest-sozlesme.test.js bayat kaydı da kırar. Alanlar: key (METHOD /yol, {} = çalışma anı segmenti) · dosya · sahip (oturum) · neden.",
+  "kayitlar": [
+    {
+      "key": "GET /users/{}/wallet",
+      "dosya": "src/screens/Admin/Users/UserDetailScreen.tsx",
+      "sahip": "A-12",
+      "neden": "Sunucuda /users/:id/wallet yok (Admin ekranı; dosya A-1 sahipliği dışında)."
+    },
+    {
+      "key": "GET /roles",
+      "dosya": "src/services/admin/subscriptionManagement/subscriptionManagement.service.ts",
+      "sahip": "Server",
+      "neden": "Server role.route.ts var ama app.ts bağlamıyor (404). RN isteği bilerek atar ve 404'ü \"bağlı değil\" diye gösterir (SubscriptionPlanFormScreen); sunucu bağladığında bu kayıt bayatlar ve silinir."
+    },
+    {
+      "key": "POST /caravan/ad-reward",
+      "dosya": "src/services/caravan/caravan.service.ts",
+      "sahip": "A-4",
+      "neden": "Sunucuda POST /caravan/ad-reward yok; ödül SSV geri çağrısıyla (GET /caravan/ad-reward/callback) ve durum GET /caravan/ad-reward/status ile. Reklam durumu A-4 işi."
+    },
+    {
+      "key": "GET /lfa/stats",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
+    },
+    {
+      "key": "POST /lfa/claim",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
+    },
+    {
+      "key": "POST /lfa/score",
+      "dosya": "src/services/lfa/lfa.service.ts",
+      "sahip": "A-2",
+      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
+    }
+  ]
+}

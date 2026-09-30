@@ -14,6 +14,7 @@ import {
   IStoreItemBid,
 } from './profile.types';
 import { IStoreItem } from '../store-item/storeItem.types';
+import { fromMemoryCore } from './wallet.wire';
 
 const logger = createUILogger('Service:Profile');
 
@@ -83,10 +84,15 @@ export const changeAvatar = async (id: string, avatarUrl: string) => {
 
 export const getWallet = async (id: string) => {
   try {
-    const { data, error } = await apiClient.get<IWallet>(`/users/${id}/wallet`);
+    // Sunucuda cüzdan = memory core (iOS ile aynı uç); alan adları
+    // `wallet.wire.ts`te çevrilir.
+    const { data: raw, error } = await apiClient.get<Record<string, unknown>>(
+      `/users/${id}/memory-core`,
+    );
     if (error) {
       throw error;
     }
+    const data: IWallet = fromMemoryCore(raw);
     logger.info('getWallet success', {
       id,
       usdBalance: data.usdBalance,
@@ -274,9 +280,16 @@ export const handleStoreItemBid = async (
   userId: string,
 ) => {
   try {
-    const { error } = await apiClient.post(
-      `/users/${userId}/store/items/bids/${payload.bidId}/${payload.action}`,
-    );
+    // İki ayrı sunucu rotası (`.../accept`, `.../reject`); yol sabit yazılır
+    // ki sözleşme nöbeti ikisini de görsün.
+    const { error } =
+      payload.action === 'accept'
+        ? await apiClient.post(
+            `/users/${userId}/store/items/bids/${payload.bidId}/accept`,
+          )
+        : await apiClient.post(
+            `/users/${userId}/store/items/bids/${payload.bidId}/reject`,
+          );
     if (error) {
       throw error;
     }

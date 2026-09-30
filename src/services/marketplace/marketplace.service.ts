@@ -1,4 +1,4 @@
-import { apiClient, ListParams } from '../apiClient';
+import { apiClient, ListParams, UrlParams } from '../apiClient';
 import {
   ITradePair,
   IMarketSnapshot,
@@ -12,6 +12,16 @@ import {
 } from './marketplace.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
+import {
+  fromWirePair,
+  fromWirePairList,
+  toPageMeta,
+  toWirePair,
+} from './marketplace.wire';
+
+// Server sözleşmesi (`market.deployment.route.ts`, iOS ile aynı): emirler
+// `/marketplace/deployments`, parite kimliği `techNetworkId`. Çeviri
+// `marketplace.wire.ts`te; ekranlar `tradePairId` konuşur.
 
 const logger = createUILogger('Service:Marketplace');
 
@@ -34,7 +44,7 @@ export const getUserTrades = async ({ cursor, limit = 20 }: ListParams) => {
       throw error;
     }
 
-    return { data, cursor: nextCursor ?? null };
+    return { data: fromWirePairList(data), cursor: nextCursor ?? null };
   } catch (error) {
     logger.error('getUserTrades error', error);
     throw toAppError(error);
@@ -113,15 +123,15 @@ export const getMarketSnapshot = async (pairId: string) => {
 export const createLimitOrder = async (payload: CreateLimitOrderPayload) => {
   try {
     const { data, error } = await apiClient.post<IMarketOrder>(
-      '/marketplace/orders',
-      payload,
+      '/marketplace/deployments',
+      toWirePair(payload),
     );
     if (error) {
       logger.error('createLimitOrder error', error);
       throw toAppError(error);
     }
     logger.info('createLimitOrder success', { orderId: data.id });
-    return data;
+    return fromWirePair(data);
   } catch (error) {
     logger.error('createLimitOrder error', error);
     throw toAppError(error);
@@ -134,7 +144,7 @@ export const createLimitOrder = async (payload: CreateLimitOrderPayload) => {
 export const getUserOrders = async (params?: ListParams) => {
   try {
     const { data, error, cursor, limit } = await apiClient.get<IMarketOrder[]>(
-      '/marketplace/orders',
+      '/marketplace/deployments',
       { params },
     );
     if (error) {
@@ -142,7 +152,7 @@ export const getUserOrders = async (params?: ListParams) => {
       throw toAppError(error);
     }
     logger.info('getUserOrders success', { count: data.length });
-    return { data, cursor, limit };
+    return { data: fromWirePairList(data), cursor, limit };
   } catch (error) {
     logger.error('getUserOrders error', error);
     throw toAppError(error);
@@ -166,7 +176,7 @@ export const getUserOrdersHistory = async ({
 }) => {
   try {
     const response = await apiClient.get<IMarketOrder[]>(
-      '/marketplace/orders',
+      '/marketplace/deployments',
       {
         params: {
           cursor: cursor ?? undefined,
@@ -182,17 +192,11 @@ export const getUserOrdersHistory = async ({
       throw toAppError(response.error);
     }
 
-    const typedMeta = ((response as { meta?: unknown }).meta ?? {}) as {
-      nextCursor?: string | null;
-      hasNextPage?: boolean;
-    };
-
+    // Sunucu `{ data, cursor, limit }` döner, `meta` yok: eskiden
+    // `hasNextPage` hep false kalıyor, ikinci sayfa hiç istenmiyordu.
     return {
-      data: response.data ?? [],
-      meta: {
-        nextCursor: typedMeta.nextCursor ?? null,
-        hasNextPage: typedMeta.hasNextPage ?? false,
-      },
+      data: fromWirePairList(response.data),
+      meta: toPageMeta(response),
     };
   } catch (error) {
     logger.error('getUserOrdersHistory error', error);
@@ -205,7 +209,9 @@ export const getUserOrdersHistory = async ({
  */
 export const cancelOrder = async (orderId: string) => {
   try {
-    const { error } = await apiClient.delete(`/marketplace/orders/${orderId}`);
+    const { error } = await apiClient.delete(
+      `/marketplace/deployments/${orderId}`,
+    );
     if (error) {
       logger.error('cancelOrder error', error);
       throw toAppError(error);
@@ -226,7 +232,7 @@ export const marketBuy = async (payload: MarketBuyPayload) => {
   try {
     const { data, error } = await apiClient.post<{ trades: any[] }>(
       '/marketplace/market/buy',
-      payload,
+      toWirePair(payload),
     );
     if (error) {
       logger.error('marketBuy error', error);
@@ -249,7 +255,7 @@ export const marketSell = async (payload: MarketSellPayload) => {
   try {
     const { data, error } = await apiClient.post<{ trades: any[] }>(
       '/marketplace/market/sell',
-      payload,
+      toWirePair(payload),
     );
     if (error) {
       logger.error('marketSell error', error);
@@ -272,7 +278,7 @@ export const getMarketQuote = async (params: GetMarketQuoteParams) => {
   try {
     const { data, error } = await apiClient.get<IMarketQuote>(
       '/marketplace/market/quote',
-      { params },
+      { params: toWirePair(params) as UrlParams },
     );
     if (error) {
       logger.error('getMarketQuote error', error);

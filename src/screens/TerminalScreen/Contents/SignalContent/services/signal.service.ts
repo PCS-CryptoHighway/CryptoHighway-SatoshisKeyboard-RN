@@ -16,13 +16,17 @@ import {
 import { toAppError } from '../../../../../utils/error';
 import { createUILogger } from '../../../../../utils/logger';
 import { IPosition } from '../../../../../services/market/market.types';
+import { fromWireList } from '../../../../../services/market/market.wire';
 
+// Server sözleşmesi (iOS `SignalService.swift` ile aynı): sinyal uçları
+// `/intel` altında (Server `mission.route.ts`, app.ts `/intel`). 1.3'ün
+// `/signals` yolu sunucuda yok.
 const logger = createUILogger('Service:Signal');
 
 export const createSignal = async (payload: CreateSignalRequest) => {
   try {
     const { data, error } = await apiClient.post<ICurrentSignal>(
-      '/signals',
+      '/intel',
       payload,
     );
     if (error) {
@@ -43,7 +47,7 @@ export const createSignal = async (payload: CreateSignalRequest) => {
 export const getCurrentSignal = async () => {
   try {
     const { data, error } = await apiClient.get<ICurrentSignal>(
-      '/signals/current',
+      '/intel/current',
     );
     if (error) {
       throw error;
@@ -63,7 +67,7 @@ export const getCurrentSignal = async () => {
 export const updateCurrentSignal = async (payload: UpdateSignalRequest) => {
   try {
     const { data, error } = await apiClient.patch<ICurrentSignal>(
-      '/signals/current',
+      '/intel/current',
       payload,
     );
     if (error) {
@@ -84,7 +88,7 @@ export const updateCurrentSignal = async (payload: UpdateSignalRequest) => {
 export const applySignal = async () => {
   try {
     const { data, error } = await apiClient.post<ICurrentSignal>(
-      '/signals/apply',
+      '/intel/apply',
     );
     if (error) {
       throw error;
@@ -102,7 +106,7 @@ export const applySignal = async () => {
 export const executeSignal = async () => {
   try {
     const { data, error } = await apiClient.post<ExecuteSignalData>(
-      '/signals/execute',
+      '/intel/execute',
     );
     if (error) {
       throw error;
@@ -121,7 +125,7 @@ export const executeSignal = async () => {
 export const canExecuteSignal = async () => {
   try {
     const { data, error } = await apiClient.get<CanExecuteResponse>(
-      '/signals/can-execute',
+      '/intel/can-execute',
     );
     if (error) {
       throw error;
@@ -136,7 +140,7 @@ export const canExecuteSignal = async () => {
 export const getSignalProgress = async () => {
   try {
     const { data, error } = await apiClient.get<SignalProgress>(
-      '/signals/progress',
+      '/intel/progress',
     );
     if (error) {
       throw error;
@@ -151,7 +155,7 @@ export const getSignalProgress = async () => {
 export const getSignalReactions = async (signalId: string) => {
   try {
     const { data, error } = await apiClient.get<SignalReaction[]>(
-      `/signals/${signalId}/reactions`,
+      `/intel/${signalId}/reactions`,
     );
     if (error) {
       throw error;
@@ -166,7 +170,7 @@ export const getSignalReactions = async (signalId: string) => {
 export const reactToSignal = async (signalId: string, emoji: string) => {
   try {
     const { data, error } = await apiClient.post(
-      `/signals/${signalId}/react`,
+      `/intel/${signalId}/react`,
       { emoji },
     );
     if (error) {
@@ -184,10 +188,19 @@ export const getSignalLeaderboard = async (
   limit: number = 50,
 ) => {
   try {
-    const { data, error } = await apiClient.get<SignalLeaderboardResponse>(
-      `/signals/leaderboard/${type}`,
-      { params: { limit } },
-    );
+    // İki ayrı sunucu rotası (`/intel/leaderboard/streak|executions`); yol
+    // sabit yazılır ki sözleşme nöbeti ikisini de görsün.
+    const options = { params: { limit } };
+    const { data, error } =
+      type === 'streak'
+        ? await apiClient.get<SignalLeaderboardResponse>(
+            '/intel/leaderboard/streak',
+            options,
+          )
+        : await apiClient.get<SignalLeaderboardResponse>(
+            '/intel/leaderboard/executions',
+            options,
+          );
     if (error) {
       throw error;
     }
@@ -200,13 +213,13 @@ export const getSignalLeaderboard = async (
 
 export const getSignalPositions = async () => {
   try {
+    // Sinyal pozisyonları kendi ucundan (sunucu MISSION kaynağını süzer ve
+    // `/active-intel` ile aynı alanları üretir). Sayım alanı dönmez.
     const {
       data,
       error,
       count: countResponse,
-    } = await apiClient.get<IPosition[]>('/positions', {
-      params: { query: ['status==OPEN', 'source==SIGNAL'] },
-    });
+    } = await apiClient.get<IPosition[]>('/intel/positions');
     if (error) {
       throw error;
     }
@@ -214,7 +227,7 @@ export const getSignalPositions = async () => {
       count: data.length,
       totalCount: countResponse ?? null,
     });
-    return { data, count: countResponse };
+    return { data: fromWireList(data), count: countResponse };
   } catch (error) {
     logger.error('getSignalPositions error', error);
     throw toAppError(error);
@@ -226,7 +239,7 @@ export const getSignalHistory = async (
 ): Promise<IPaginatedResponse<ICurrentSignal>> => {
   try {
     const { data, error, cursor, limit } =
-      await apiClient.get<ICurrentSignal[]>('/signals/history', {
+      await apiClient.get<ICurrentSignal[]>('/intel/history', {
         params: {
           cursor: params.cursor,
           limit: params.limit ?? 20,
@@ -255,7 +268,7 @@ export const getSignalCards = async (
 ): Promise<IPaginatedResponse<ISignalCard>> => {
   try {
     const { data, error, cursor, limit } = await apiClient.get<ISignalCard[]>(
-      '/signals/cards',
+      '/intel/cards',
       {
         params: {
           cursor: params.cursor,

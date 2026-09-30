@@ -112,12 +112,25 @@ export const cancelUserSubscription = async (id: string) => {
 
 // ── Supporting Resources ──
 
+/**
+ * `/roles` bugün sunucuda BAĞLI DEĞİL: `Server/src/features/role/role.route.ts`
+ * var ama `app.ts` onu hiçbir yola bağlamıyor → kimlikli istek 404 alır.
+ * İstek yine de atılır: sunucu bağladığı gün ekran kendiliğinden çalışır
+ * (sözleşme nöbetindeki `bilinen-kirik` kaydı o gün bayatlayıp testi kırar).
+ * 404 "yüklenemedi" değil "bağlı değil" diye söylenir.
+ */
+export const ROLES_NOT_CONNECTED =
+  'Roles are not connected: this server has no /roles route yet.';
+
 export const getRoles = async () => {
   const response = await apiClient.get<AdminRole[]>('/roles', {
     params: { limit: DEFAULT_LIMIT },
   });
 
   if (response.error) {
+    if (response.error.status === 404) {
+      throw new Error(ROLES_NOT_CONNECTED);
+    }
     throw new Error(extractErrorMessage('Roles could not be loaded.', response.error));
   }
 
