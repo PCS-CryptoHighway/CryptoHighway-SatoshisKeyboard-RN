@@ -80,13 +80,16 @@ export const getTopUps = async ({
   return { data, cursor: cursorResponse, limit: limitResponse };
 };
 
-export type PurchasePayload = {
-  provider: 'GOOGLE';
-  type: 'ITEM' | 'TOPUP';
-  caravanItemId?: string;
-  topupId?: string;
-  receipt: string;
-};
+/**
+ * `POST /purchases` gövdesi — sunucu `REQUEST_SHAPES` (ITEM · TOPUP · PACK)
+ * ile birebir; tip başına yalnız kendi kimlik alanı bulunur. PACK bu
+ * istemcide 2026-09-28'e kadar yoktu (A-4). Tanım `hook/iap/useIAPController.ts`.
+ */
+export type { PurchaseBody as PurchasePayload } from '../../hook/iap/useIAPController';
+import type { PurchaseBody } from '../../hook/iap/useIAPController';
+
+/** Sunucunun teslim bayrağı — tören yalnız `delivered:true`da hak edilir. */
+export type PurchaseResult = { delivered: boolean };
 
 const purhaseClient = new ApiClient({
   baseURL: API_URL,
@@ -116,31 +119,17 @@ export const claimAdReward = async (): Promise<AdRewardResponse> => {
   }
 };
 
-export const purchase = async ({
-  provider,
-  type,
-  caravanItemId,
-  topupId,
-  receipt,
-}: PurchasePayload) => {
+export const purchase = async (body: PurchaseBody): Promise<PurchaseResult> => {
   try {
-    const { error } = await purhaseClient.post('/purchases', {
-      provider,
-      type,
-      caravanItemId,
-      topupId,
-      receipt,
-    });
+    const { data, error } = await purhaseClient.post<PurchaseResult>('/purchases', body);
     if (error) {
+      // `status` ve `code` AYNEN ilerler: `teslimKarari` bunlardan hüküm verir
+      // (toAppError kodu ezer, hamı `original.code`ta bırakır).
       throw error;
     }
-    logger.info('purchase success', {
-      type,
-      provider,
-      caravanItemId: caravanItemId ?? null,
-      topupId: topupId ?? null,
-    });
-    return;
+    const delivered = data?.delivered === true;
+    logger.info('purchase success', { type: body.type, provider: body.provider, delivered });
+    return { delivered };
   } catch (error) {
     logger.error('purchase error', error);
     throw toAppError(error);

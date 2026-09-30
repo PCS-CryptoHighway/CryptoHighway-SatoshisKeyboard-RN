@@ -7,6 +7,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../../../../store/authStore';
 import { useIAPController } from '../../../../../hook/iap/useIAPController';
+import { useAdPlacementStatus } from '../../../../../hook/ads/useAdPlacementStatus';
 import { useCaravanContentStore } from '../stores/caravanContent.store';
 import type { CaravanTab } from '../stores/caravanContent.store';
 
@@ -32,6 +33,8 @@ export const useCaravanController = () => {
   const purchaseMutation = usePurchase();
   const queryClient = useQueryClient();
   const uid = useAuthStore(state => state.user?.uid);
+  // Reklam rayı: sunucunun bugünkü hükmü (available olmayan çizilmez).
+  const { magazaRayi: adPlacements, refetch: refetchAdStatus } = useAdPlacementStatus();
 
   const caravanItems = useMemo(
     () => caravanItemsData?.pages.flatMap(p => p.data) ?? [],
@@ -85,10 +88,12 @@ export const useCaravanController = () => {
     (activeTab === 'gold' && isGoldLoading) ||
     (activeTab === 'usd' && isUsdLoading);
 
-  // SSV: ödül Google'ın sunucusundan gelir, frontend sadece cache'i yeniler
+  // SSV: ödül Google'ın sunucusundan gelir, frontend sadece cache'i yeniler.
+  // Placement durumu da tazelenir: kalan hak düşer, cap dolunca kart kalkar.
   const handleAdRewarded = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ['wallet', uid] });
-  }, [queryClient, uid]);
+    refetchAdStatus();
+  }, [queryClient, uid, refetchAdStatus]);
 
   const handleRefresh = useCallback(() => {
     if (activeTab === 'items') refetchItems();
@@ -107,6 +112,7 @@ export const useCaravanController = () => {
     isProcessing,
     isCurrentTabLoading,
     handleBuyItem,
+    adPlacements,
     handleAdRewarded,
     handleRefresh,
   };

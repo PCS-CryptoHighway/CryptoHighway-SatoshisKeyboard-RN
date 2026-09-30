@@ -32,6 +32,12 @@ export type AppError = {
   /** Original error message for display */
   message?: string;
   status?: number;
+  /**
+   * Sunucunun HAM `code`u (ör. TRANSACTION_ALREADY_CLAIMED). `code` alanı
+   * `AppErrorCode`a eşlenirken ezilir; para yolu hükmünü (`hook/iap/teslimKarari`)
+   * bu ham koddan verir ve release'de de gerekir — `original` yalnız __DEV__.
+   */
+  backendCode?: string;
   /** Orijinal Firebase error (debug için) */
   original?: unknown;
 };
@@ -161,6 +167,7 @@ export function toAppError(error: any): AppError {
     key: mapping.key,
     message,
     status,
+    backendCode: typeof beCode === 'string' ? beCode : undefined,
     original: __DEV__ ? error : undefined,
   };
 }

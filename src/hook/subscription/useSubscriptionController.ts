@@ -1,6 +1,9 @@
-import { useEffect, useState, useMemo, useCallback } from 'react';
-import { Platform, Alert, Linking } from 'react-native';
+import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
+import { Alert, Linking } from 'react-native';
 import { useIAP, getAvailablePurchases } from 'react-native-iap';
+import type { Purchase, PurchaseError, ProductSubscription } from 'react-native-iap';
+import { getAuth } from '@react-native-firebase/auth';
+import { useTranslation } from 'react-i18next';
 import { createUILogger } from '../../utils/logger';
 import {
   getSubscriptionPlans,
@@ -10,20 +13,88 @@ import {
 } from '../../services/subscription/subscription.service';
 import type {
   UserSubscription,
-  PaymentProvider,
   SubscriptionPlanResponse,
 } from '../../services/subscription/subscription.types';
-import type { Purchase } from 'react-native-iap';
+import { hesapJetonu } from '../iap/hesapJetonu';
+import { teslimKarari, hatadanCevap, finishBitmisSayilir } from '../iap/teslimKarari';
+import type { TeslimKarari } from '../iap/teslimKarari';
 
 const logger = createUILogger('Hook:Subscription');
 
+/**
+ * Geri yükleme akıbeti — iOS `RestoreOutcome` (6 dal, KARAR 19a) ikizi.
+ * Oyuncuya "bekleyen bir şey yoktu" yalnız GERÇEKTEN yoksa denir; teslimi
+ * düşen ve başkasına ait olanlar ayrı sayılır ve söylenir.
+ */
+export type RestoreOzeti = {
+  delivered: number;
+  alreadyOwned: number;
+  ownedElsewhere: number;
+  failed: number;
+  rejected: number;
+  none: boolean;
+};
+
+/**
+ * Android abonelik yolu (A-4, 2026-09-28). Sunucu sözleşmesi:
+ * `POST /subscriptions/purchase {storeProductId, receipt, provider}` ·
+ * `POST /subscriptions/restore {purchaseToken, productId}` (yalnız GOOGLE) ·
+ * `GET /subscriptions/active`.
+ *
+ * Kapatılan kusurlar (ölçüldü, eski dosya):
+ *  - restore etkisi `[connected, activeSubscription, restoreFromPlayStore]`e
+ *    bağlıydı; `isRestoring` her değişince `restoreFromPlayStore` yeniden
+ *    doğuyor ve aboneliği OLMAYAN oyuncuda restore SONSUZ döngüde koşuyordu.
+ *    Artık bağlantı başına BİR kez (`restoreDenendi`).
+ *  - `getAvailablePurchases()` tek seferlik alımları da döndürür; hepsi
+ *    `/subscriptions/restore`a gidip 404 üretiyordu. Artık yalnız plan
+ *    ürünleri.
+ *  - Sunucu 409 (başka hesap / zaten var) ayrımı yoktu; `finishTransaction`
+ *    hükümsüz çağrılıyordu. Artık `teslimKarari`.
+ *  - Metinler koda gömülü Türkçeydi; EN'de de Türkçe çıkıyordu. i18n.
+ */
 export const useSubscriptionController = () => {
+  const { t } = useTranslation();
   const [plans, setPlans] = useState<SubscriptionPlanResponse[]>([]);
-  const [activeSubscription, setActiveSubscription] =
-    useState<UserSubscription | null>(null);
+  const [activeSubscription, setActiveSubscription] = useState<UserSubscription | null>(null);
   const [loading, setLoading] = useState(true);
   const [processingSku, setProcessingSku] = useState<string | null>(null);
   const [isRestoring, setIsRestoring] = useState(false);
+  const restoreDenendi = useRef(false);
+  const plansRef = useRef(plans);
+  plansRef.current = plans;
+
+  const refreshActiveSubscription = useCallback(async () => {
+    try {
+      const subscription = await getUserActiveSubscription();
+      setActiveSubscription(subscription);
+      return subscription;
+    } catch (error) {
+      logger.error('refreshActiveSubscription error', error);
+      return null;
+    }
+  }, []);
+
+  const bitir = useCallback(
+    async (purchase: Purchase, karar: TeslimKarari) => {
+      if (!karar.bitir) {
+        logger.warn('Subscription transaction LEFT UNFINISHED on purpose', {
+          productId: purchase.productId,
+          akibet: karar.akibet,
+        });
+        return;
+      }
+      try {
+        // Abonelik ACKNOWLEDGE edilir (consume değil): `tuketilebilirMi('SUBS')`.
+        await finishTransaction({ purchase, isConsumable: false });
+      } catch (e) {
+        if (!finishBitmisSayilir(e)) throw e;
+      }
+    },
+    // finishTransaction aşağıdaki useIAP'ten gelir; kimliği sabittir.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   const {
     connected,
@@ -35,300 +106,277 @@ export const useSubscriptionController = () => {
     onPurchaseSuccess: async (purchase: Purchase) => {
       try {
         logger.info('Purchase successful callback:', purchase.productId);
-
-        const receipt = purchase.purchaseToken || '';
-
-        if (!receipt) {
-          logger.warn('No receipt found in purchase object');
-          Alert.alert('Error', 'Purchase receipt not found');
+        if (purchase.purchaseState === 'pending') {
+          Alert.alert(t('iap.pending.title'), t('iap.pending.body'));
           return;
         }
-
-        // Planı bul (Sadece Google Product ID üzerinden)
-        const matchedPlan = plans.find(
+        const receipt = purchase.purchaseToken || '';
+        if (!receipt) {
+          logger.warn('No purchaseToken on subscription purchase');
+          return;
+        }
+        const matchedPlan = plansRef.current.find(
           p => p.googleProductId === purchase.productId,
         );
-
         if (!matchedPlan || !matchedPlan.storeProductId) {
-          logger.error('Plan not found for product', purchase.productId);
-          Alert.alert('Error', 'Plan not found');
+          // Tek seferlik ürün de bu dinleyiciye düşebilir (aynı Play kuyruğu);
+          // onun teslimi `useIAPController`ın işidir — burada susulur.
+          logger.info('Purchase is not a subscription plan; ignoring here', purchase.productId);
           return;
         }
 
-        const provider: PaymentProvider = 'GOOGLE';
-
-        // Backend'e gönder
-        logger.info('Verifying with backend...', matchedPlan.storeProductId);
-        await purchaseSubscription({
-          storeProductId: matchedPlan.storeProductId,
-          receipt,
-          provider,
-        });
-
-        // Aboneliği yeniden yükle
+        let karar: TeslimKarari;
+        try {
+          await purchaseSubscription({
+            storeProductId: matchedPlan.storeProductId,
+            receipt,
+            provider: 'GOOGLE',
+          });
+          karar = teslimKarari({ ok: true, delivered: true });
+        } catch (error) {
+          karar = teslimKarari(hatadanCevap(error));
+          logger.warn('Subscription purchase not delivered', { akibet: karar.akibet, error });
+        }
+        await bitir(purchase, karar);
         await refreshActiveSubscription();
 
-        await finishTransaction({
-          purchase,
-          isConsumable: false,
-        });
-
-        Alert.alert('Başarılı', 'Premium aktif edildi!');
-      } catch (error: any) {
-        logger.error('Purchase verification failed', error);
-        Alert.alert(
-          'Doğrulama Hatası',
-          error?.message || 'Lütfen destek ile iletişime geçin.',
-        );
-        throw error;
+        switch (karar.akibet) {
+          case 'delivered':
+            Alert.alert(t('iap.subs.activated.title'), t('iap.subs.activated.body'));
+            break;
+          case 'alreadyProcessed':
+            Alert.alert(t('iap.alreadyYours.title'), t('iap.alreadyYours.body'));
+            break;
+          case 'ownedByAnother':
+            Alert.alert(t('iap.ownedElsewhere.title'), t('iap.ownedElsewhere.body'));
+            break;
+          case 'queued':
+            Alert.alert(t('iap.paidQueued.title'), t('iap.paidQueued.body'));
+            break;
+          case 'rejected':
+            Alert.alert(t('iap.rejected.title'), t('iap.rejected.body'));
+            break;
+        }
+      } catch (error) {
+        logger.error('Subscription pipeline failed', error);
+        Alert.alert(t('iap.error.title'), t('iap.paidQueued.body'));
       } finally {
         setProcessingSku(null);
       }
     },
-    onPurchaseError: (error: any) => {
+    onPurchaseError: (error: PurchaseError) => {
       logger.warn('Purchase failed callback:', error);
       setProcessingSku(null);
-      if (
-        error.code !== 'E_USER_CANCELLED' &&
-        error.code !== 'user-cancelled'
-      ) {
-        Alert.alert(
-          'Satın Alma Hatası',
-          error.message || 'Bir şeyler yanlış gitti',
-        );
+      const code = String(error.code ?? '');
+      if (code !== 'user-cancelled' && code !== 'E_USER_CANCELLED') {
+        Alert.alert(t('iap.error.title'), error.message || t('iap.error.body'));
       }
     },
   });
 
-  // Abonelik planlarını yükle (Backend'den)
-  const loadPlans = async () => {
+  const loadPlans = useCallback(async () => {
     try {
       setLoading(true);
       const subscriptionPlans = await getSubscriptionPlans();
-
       setPlans(subscriptionPlans || []);
-      logger.info('Backend Plans Loaded:', JSON.stringify(subscriptionPlans));
     } catch (error) {
       logger.error('loadPlans error', error);
       setPlans([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  // Aktif aboneliği yükle
-  const refreshActiveSubscription = async () => {
-    try {
-      const subscription = await getUserActiveSubscription();
-      setActiveSubscription(subscription);
-      return subscription;
-    } catch (error) {
-      logger.error('refreshActiveSubscription error', error);
-      return null;
-    }
-  };
-
-  // Google Play'den abonelikleri geri yükle ve backend ile sync et
-  const restoreFromPlayStore = useCallback(async () => {
-    if (isRestoring) return;
-
-    try {
+  /**
+   * Play'deki abonelik alımlarını sunucuyla eşitler. Dönen özet oyuncuya
+   * DÜRÜST söylenir: teslim · zaten vardı · başka hesapta · teslim düştü ·
+   * reddedildi · hiç yok. Bilinçli eylem (`sessiz=false`) sonuç gösterir;
+   * bağlantı sonrası otomatik tarama (`sessiz=true`) yalnız teslimde konuşur.
+   */
+  const restoreFromPlayStore = useCallback(
+    async (sessiz = false): Promise<RestoreOzeti> => {
+      const ozet: RestoreOzeti = {
+        delivered: 0,
+        alreadyOwned: 0,
+        ownedElsewhere: 0,
+        failed: 0,
+        rejected: 0,
+        none: true,
+      };
+      if (isRestoring) return ozet;
       setIsRestoring(true);
-      logger.info('Restoring purchases from Play Store...');
+      try {
+        const planUrunleri = new Set(
+          plansRef.current.map(p => p.googleProductId).filter((x): x is string => !!x),
+        );
+        const purchases = await getAvailablePurchases();
+        const abonelikler = purchases.filter(
+          p => p.purchaseToken && planUrunleri.has(p.productId),
+        );
+        logger.info('Restore: Play purchases', {
+          all: purchases.length,
+          subscriptions: abonelikler.length,
+        });
+        ozet.none = abonelikler.length === 0;
 
-      // Google Play'den aktif satın almaları çek
-      const availablePurchases = await getAvailablePurchases();
-      logger.info('Available purchases:', availablePurchases.length);
-
-      // Her aktif abonelik için backend'e sync et
-      for (const purchase of availablePurchases) {
-        if (!purchase.purchaseToken || !purchase.productId) {
-          logger.warn('Skipping purchase without token/productId', purchase);
-          continue;
+        for (const purchase of abonelikler) {
+          let karar: TeslimKarari;
+          try {
+            await restoreSubscription({
+              purchaseToken: purchase.purchaseToken!,
+              productId: purchase.productId,
+            });
+            karar = teslimKarari({ ok: true, delivered: true });
+          } catch (error) {
+            karar = teslimKarari(hatadanCevap(error));
+            logger.warn('Restore: single purchase not delivered', {
+              productId: purchase.productId,
+              akibet: karar.akibet,
+            });
+          }
+          try {
+            await bitir(purchase, karar);
+          } catch (e) {
+            logger.error('Restore: finish failed', e);
+          }
+          if (karar.akibet === 'delivered') ozet.delivered++;
+          else if (karar.akibet === 'alreadyProcessed') ozet.alreadyOwned++;
+          else if (karar.akibet === 'ownedByAnother') ozet.ownedElsewhere++;
+          else if (karar.akibet === 'rejected') ozet.rejected++;
+          else ozet.failed++;
         }
 
-        try {
-          logger.info('Restoring subscription:', purchase.productId);
-          await restoreSubscription({
-            purchaseToken: purchase.purchaseToken,
-            productId: purchase.productId,
-          });
-        } catch (error: any) {
-          // 404 veya 400 hataları normal olabilir (farklı ürün tipi vs.)
-          logger.warn('Failed to restore single purchase:', error?.message);
+        await refreshActiveSubscription();
+
+        if (!sessiz) {
+          // Öncelik iOS ile aynı: sahiplik çakışması › teslimi düşen › teslim › yok.
+          if (ozet.ownedElsewhere > 0) {
+            Alert.alert(t('iap.ownedElsewhere.title'), t('iap.ownedElsewhere.body'));
+          } else if (ozet.failed > 0 || ozet.rejected > 0) {
+            Alert.alert(
+              t('iap.subs.restoreFailed.title'),
+              t('iap.subs.restoreFailed.body', { failed: ozet.failed + ozet.rejected }),
+            );
+          } else if (ozet.delivered > 0) {
+            Alert.alert(t('iap.subs.restored.title'), t('iap.subs.restored.body'));
+          } else if (ozet.alreadyOwned > 0) {
+            Alert.alert(t('iap.alreadyYours.title'), t('iap.alreadyYours.body'));
+          } else {
+            Alert.alert(t('iap.subs.restoreNone.title'), t('iap.subs.restoreNone.body'));
+          }
+        } else if (ozet.delivered > 0) {
+          Alert.alert(t('iap.subs.restored.title'), t('iap.subs.restored.body'));
         }
+        return ozet;
+      } catch (error) {
+        logger.error('restoreFromPlayStore error:', error);
+        if (!sessiz) Alert.alert(t('iap.error.title'), t('iap.storeUnavailable'));
+        return ozet;
+      } finally {
+        setIsRestoring(false);
       }
+    },
+    [isRestoring, bitir, refreshActiveSubscription, t],
+  );
 
-      // Aktif aboneliği yeniden yükle
-      const subscription = await refreshActiveSubscription();
-
-      if (subscription) {
-        logger.info('Subscription restored successfully:', subscription.id);
-      }
-
-      return subscription;
-    } catch (error: any) {
-      logger.error('restoreFromPlayStore error:', error);
-      return null;
-    } finally {
-      setIsRestoring(false);
-    }
-  }, [isRestoring]);
-
-  // Google Play Store abonelik yönetim sayfasını aç
   const openSubscriptionManagement = useCallback(() => {
     const url = 'https://play.google.com/store/account/subscriptions';
     Linking.openURL(url).catch(err => {
       logger.error('Failed to open Play Store:', err);
-      Alert.alert('Hata', 'Play Store açılamadı');
+      Alert.alert(t('iap.error.title'), t('iap.subs.manageFailed'));
     });
-  }, []);
+  }, [t]);
 
-  // İlk yüklemede backend planlarını ve aktif aboneliği çek
   useEffect(() => {
     loadPlans();
     refreshActiveSubscription();
-  }, []);
+  }, [loadPlans, refreshActiveSubscription]);
 
-  // IAP bağlantısı hazır olduğunda otomatik olarak restore et
+  // Bağlantı + planlar hazır → BİR kez sessiz tarama (bitmemiş abonelik
+  // alımı varsa teslim edilir; oyuncunun aboneliği olsa da olmasa da).
   useEffect(() => {
-    if (connected && !activeSubscription) {
-      // Backend'de aktif abonelik yoksa, Play Store'dan restore etmeyi dene
-      restoreFromPlayStore();
+    if (connected && plans.length > 0 && !restoreDenendi.current) {
+      restoreDenendi.current = true;
+      restoreFromPlayStore(true);
     }
-  }, [connected, activeSubscription, restoreFromPlayStore]);
+  }, [connected, plans, restoreFromPlayStore]);
 
-  // IAP bağlantısı hazır olduğunda ve planlar yüklendiğinde ürünleri çek
   useEffect(() => {
-    const productIds: string[] = [];
-    plans.forEach(plan => {
-      if (plan.googleProductId) {
-        productIds.push(plan.googleProductId);
-      }
-    });
-
+    const productIds = plans
+      .map(p => p.googleProductId)
+      .filter((x): x is string => !!x);
     if (connected && productIds.length > 0) {
       const uniqueIds = [...new Set(productIds)];
-      logger.info('Fetching IAP products with SKUs:', uniqueIds);
-      fetchProducts({
-        skus: uniqueIds,
-        type: 'subs',
-      })
-        .then(() => {
-          logger.info('fetchProducts completed successfully');
-        })
-        .catch(err => {
-          logger.error('fetchProducts failed:', err);
-        });
-    } else if (!connected && plans.length > 0) {
-      logger.warn('Waiting for IAP connection...', {
-        connected,
-        planCount: plans.length,
-      });
+      fetchProducts({ skus: uniqueIds, type: 'subs' }).catch(err =>
+        logger.error('fetchProducts failed:', err),
+      );
     }
   }, [connected, plans, fetchProducts]);
 
-  // IAP subscription'ları plan'larla eşleştir
   const productMap = useMemo(() => {
-    const map: Record<string, any> = {};
-    if (iapSubscriptions && Array.isArray(iapSubscriptions)) {
-      iapSubscriptions.forEach((p: any) => {
-        // Android'de productId kullanılıyor olabilir, güvenli olması için her ikisini de kontrol et
-        const key = p.productId || p.id;
-        logger.info('Mapping IAP Subscription:', {
-          key,
-          price: p.displayPrice,
-        });
-        map[key] = p;
-      });
-    }
+    const map: Record<string, ProductSubscription> = {};
+    (iapSubscriptions ?? []).forEach(p => {
+      map[p.id] = p;
+    });
     return map;
   }, [iapSubscriptions]);
 
-  useEffect(() => {
-    logger.info(
-      'IAP Subscriptions Updated:',
-      iapSubscriptions ? iapSubscriptions.length : 0,
-    );
-    if (iapSubscriptions && iapSubscriptions.length > 0) {
-      logger.info(
-        'First IAP Subscription:',
-        JSON.stringify(iapSubscriptions[0]),
-      );
-    }
-  }, [iapSubscriptions]);
-
-  // Plan'ı IAP product ile birleştir
-  const enrichedPlans = useMemo(() => {
-    return plans.map(plan => {
-      const productId = plan.googleProductId;
-      const iapProduct = productId ? productMap[productId] : null;
-
-      return {
-        ...plan,
-        iapProduct,
-        price: iapProduct?.displayPrice || 'N/A',
-        currency: iapProduct?.currency || '',
-      };
-    });
-  }, [plans, productMap]);
+  const enrichedPlans = useMemo(
+    () =>
+      plans.map(plan => {
+        const iapProduct = plan.googleProductId ? productMap[plan.googleProductId] : null;
+        return {
+          ...plan,
+          iapProduct,
+          // Fiyat YALNIZ mağazadan; yoksa uydurulmaz — yüzey "N/A" değil boş bırakır.
+          price: iapProduct?.displayPrice ?? '',
+          currency: iapProduct?.currency ?? '',
+        };
+      }),
+    [plans, productMap],
+  );
 
   const handlePurchase = async (storeProductId: string) => {
+    const user = getAuth().currentUser;
+    if (!user || user.isAnonymous) {
+      Alert.alert(t('iap.accountLinkRequired.title'), t('iap.accountLinkRequired.body'));
+      return;
+    }
+    const plan = plans.find(p => p.storeProductId === storeProductId);
+    if (!plan || !plan.googleProductId) {
+      Alert.alert(t('iap.error.title'), t('iap.subs.planMissing'));
+      return;
+    }
+    const productId = plan.googleProductId;
+    const iapSubscription = productMap[productId];
+    if (!iapSubscription) {
+      Alert.alert(t('iap.error.title'), t('iap.productMissing'));
+      return;
+    }
+    const offerToken =
+      iapSubscription.platform === 'android'
+        ? iapSubscription.subscriptionOfferDetailsAndroid?.[0]?.offerToken
+        : undefined;
+    if (!offerToken) {
+      Alert.alert(t('iap.error.title'), t('iap.subs.offerMissing'));
+      return;
+    }
     try {
-      // storeProductId backend'deki StoreProduct ID'sidir.
-      const plan = plans.find(p => p.storeProductId === storeProductId);
-
-      if (!plan) {
-        Alert.alert('Hata', 'Plan bulunamadı');
-        return;
-      }
-
-      const productId = plan.googleProductId;
-
-      if (!productId) {
-        Alert.alert('Hata', 'Ürün ID yapılandırılmamış');
-        return;
-      }
-
-      // IAP subscription bilgisini al
-      const iapSubscription = productMap[productId];
-      if (!iapSubscription) {
-        Alert.alert('Hata', 'Abonelik ürünü mağazadan yüklenemedi');
-        return;
-      }
-
       setProcessingSku(productId);
-      logger.info('Requesting subscription purchase...', productId);
-
-      // Android subscription için offerToken gerekli
-      const offerToken =
-        iapSubscription.subscriptionOfferDetailsAndroid?.[0]?.offerToken;
-
-      if (Platform.OS === 'android' && !offerToken) {
-        logger.error('No offerToken found for subscription');
-        Alert.alert('Hata', 'Abonelik teklifi mevcut değil');
-        setProcessingSku(null);
-        return;
-      }
-
       await requestPurchase({
         type: 'subs',
         request: {
-          android: {
+          google: {
             skus: [productId],
-            subscriptionOffers: [
-              {
-                sku: productId,
-                offerToken: offerToken!,
-              },
-            ],
+            obfuscatedAccountIdAndroid: hesapJetonu(user.uid),
+            subscriptionOffers: [{ sku: productId, offerToken }],
           },
         },
-      } as any);
-    } catch (err: any) {
+      });
+    } catch (err) {
       setProcessingSku(null);
       logger.error('Request init failed', err);
-      Alert.alert('Hata', err.message || 'Satın alma başlatılamadı');
+      Alert.alert(t('iap.error.title'), t('iap.error.body'));
     }
   };
 
@@ -341,7 +389,7 @@ export const useSubscriptionController = () => {
     isReady: connected,
     purchase: handlePurchase,
     refresh: refreshActiveSubscription,
-    restore: restoreFromPlayStore,
+    restore: () => restoreFromPlayStore(false),
     openSubscriptionManagement,
   };
 };

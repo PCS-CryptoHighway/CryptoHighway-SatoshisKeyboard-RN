@@ -1,6 +1,6 @@
 // src/components/Sheet/LogoutSheet.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
@@ -45,16 +45,31 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
         primary: {
           label: t('deleteAccount.confirm'),
           onPress: async () => {
+            if (!user) return;
             try {
-              if (user) {
-                await deleteAccount();
-                await deleteUser(user);
-              }
-              setAuthenticated(false);
-              SheetAPI.close(id);
+              // Sunucu (`DELETE /users/me`) hesabı ve Firebase kullanıcısını siler.
+              await deleteAccount();
             } catch (error) {
+              // Sunucu silemediyse hesap DURUR; oyuncuya söylenir, çıkış yapılmaz.
               console.error('Delete account error:', error);
+              Alert.alert(t('deleteAccount.title'), t('deleteAccount.failed'));
+              return;
             }
+            try {
+              // Yerel oturumu kapat. Sunucu Firebase kullanıcısını zaten sildiyse
+              // `auth/user-not-found` gelir — başarıdır. Yeniden giriş isterse
+              // (`auth/requires-recent-login`) sunucu tarafı yine silinmiştir;
+              // yerel oturum signOut ile kapanır.
+              await deleteUser(user);
+            } catch (error: any) {
+              const code = String(error?.code ?? '');
+              if (code !== 'auth/user-not-found') {
+                console.warn('Firebase deleteUser skipped:', code);
+                await signOut(getAuth()).catch(() => undefined);
+              }
+            }
+            setAuthenticated(false);
+            SheetAPI.close(id);
           },
         },
         secondary: {

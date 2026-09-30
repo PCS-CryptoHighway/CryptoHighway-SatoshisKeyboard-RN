@@ -170,10 +170,6 @@
       "password_mismatch": "passwords do not match"
     }
   },
-  "caravan": {
-    "title": "Caravan",
-    "buy": "BUY"
-  },
   "item": {
     "title": "Item",
     "empty": {
@@ -467,7 +463,11 @@
       "subtitle": "Earn USD by watching a short video.",
       "comingSoon": "Coming Soon",
       "loading": "Loading ad...",
-      "watchBtn": "Watch Now"
+      "watchBtn": "Watch Now",
+      "rewardGold": "+{{gold}} Gold",
+      "subtitleGold": "Watch a short video, get {{gold}} Gold.",
+      "remaining": "{{remaining}} left today",
+      "capReached": "Come back tomorrow"
     },
     "empty": "No items available right now.",
     "iapNotReady": "Store connection is initializing. Purchases will be available shortly."
@@ -706,7 +706,8 @@
     "title": "Delete Account",
     "message": "Are you sure you want to delete your account? This action cannot be undone.",
     "cancel": "Cancel",
-    "confirm": "Delete"
+    "confirm": "Delete",
+    "failed": "The account could not be deleted right now. Nothing was removed. Try again later."
   },
   "signal": {
     "currentMarket": "Current Market",
@@ -1140,5 +1141,68 @@
     "closePositionConfirm": "Are you sure you want to close this position?",
     "cancelOrder": "Cancel Order",
     "cancelOrderConfirm": "Are you sure you want to cancel this order?"
+  },
+  "iap": {
+    "success": {
+      "title": "Delivered",
+      "body": "Your purchase is on your account."
+    },
+    "alreadyYours": {
+      "title": "Already yours",
+      "body": "This purchase was already on your account. Nothing was charged again."
+    },
+    "ownedElsewhere": {
+      "title": "Owned by another account",
+      "body": "This purchase belongs to a different account. Sign in with that account and it will be delivered there."
+    },
+    "paidQueued": {
+      "title": "Payment received",
+      "body": "Delivery is queued and will complete automatically when the server confirms it. Nothing more to do."
+    },
+    "rejected": {
+      "title": "Could not verify",
+      "body": "The server could not verify this purchase. If you were charged, Google Play refunds unacknowledged purchases within 3 days."
+    },
+    "pending": {
+      "title": "Payment pending",
+      "body": "Google Play is still processing this payment. It will be delivered when it completes."
+    },
+    "accountLinkRequired": {
+      "title": "Link your account first",
+      "body": "Purchases need a signed-in account so they can be restored on any device."
+    },
+    "error": {
+      "title": "Purchase error",
+      "body": "Something went wrong. Nothing was charged."
+    },
+    "storeUnavailable": "Google Play is not available right now.",
+    "productMissing": "This product is not on the store right now.",
+    "subs": {
+      "activated": {
+        "title": "Premium active",
+        "body": "Your subscription is active."
+      },
+      "restored": {
+        "title": "Subscription restored",
+        "body": "Your subscription was found on Google Play and is active again."
+      },
+      "restoreNone": {
+        "title": "Nothing to restore",
+        "body": "No active subscription was found on this Google account."
+      },
+      "restoreFailed": {
+        "title": "Restore did not complete",
+        "body": "{{failed}} purchase(s) could not be delivered yet. Try again later."
+      },
+      "planMissing": "Plan not found.",
+      "offerMissing": "No offer is available for this plan right now.",
+      "manageFailed": "Google Play could not be opened.",
+      "premiumRequired": {
+        "title": "Premium required",
+        "body": "{{feature}} needs Premium. Upgrade now?",
+        "cancel": "Not now",
+        "confirm": "Go Premium"
+      }
+    }
   }
 }

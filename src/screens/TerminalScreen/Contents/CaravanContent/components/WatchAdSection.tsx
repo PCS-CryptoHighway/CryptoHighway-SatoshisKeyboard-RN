@@ -16,26 +16,55 @@ import { COLORS } from '../../../../../theme/colors';
 import { Icon } from '../../../../../components/Icon';
 import { useRewardedAd } from '../../../../../hook/ads/useRewardedAd';
 import { useAuthStore } from '../../../../../store/authStore';
+import type { AdPlacementStatus } from '../../../../../services/ads/adReward.service';
 
 type WatchAdSectionProps = {
+  /** Sunucunun `available` dediği mağaza-rayı placement'ları; boşsa hiçbir şey çizilmez. */
+  placements: AdPlacementStatus[];
   onRewardEarned?: () => void;
 };
 
-const WatchAdSection = ({ onRewardEarned }: WatchAdSectionProps) => {
-  const { t } = useTranslation();
+/**
+ * Reklam rayı — yalnız sunucunun bugün izin verdiği placement'lar
+ * (`GET /caravan/ad-reward/status › available`). Eski sürüm sunucuya HİÇ
+ * sormuyordu: günlük hakkı dolmuş oyuncu ve abone-bastırılmış oyuncu kartı
+ * görüp reklamı sonuna dek izliyor, hiçbir şey almıyordu (Android notu K5;
+ * iOS'ta aynı kusur 2026-09-08'de kapandı). Ödül miktarı sunucudan gelir;
+ * "USD kazan" yazısı yalan olduğu için kalktı — placement Gold verir.
+ */
+const WatchAdSection = ({ placements, onRewardEarned }: WatchAdSectionProps) => {
+  if (placements.length === 0) return null;
+  return (
+    <>
+      {placements.map(p => (
+        <PlacementCard key={p.code} placement={p} onRewardEarned={onRewardEarned} />
+      ))}
+    </>
+  );
+};
 
+const PlacementCard = ({
+  placement,
+  onRewardEarned,
+}: {
+  placement: AdPlacementStatus;
+  onRewardEarned?: () => void;
+}) => {
+  const { t } = useTranslation();
   const uid = useAuthStore(state => state.user?.uid);
 
   const handleRewarded = useCallback(() => {
     onRewardEarned?.();
   }, [onRewardEarned]);
 
+  // SSV custom_data = "<uid>:<placement>" — sunucu `parseCustomData` bu
+  // biçimi bekler; kolonsuz eski biçim generic yola düşer (iOS ikizi).
   const { isReady, isLoading, showAd } = useRewardedAd({
     onRewarded: handleRewarded,
-    customData: uid, // SSV callback'inde backend userId'yi buradan alacak
+    customData: uid ? `${uid}:${placement.code}` : undefined,
   });
 
-  const canWatch = isReady;
+  const canWatch = isReady && placement.available;
 
   return (
     <View style={styles.card}>
@@ -43,6 +72,13 @@ const WatchAdSection = ({ onRewardEarned }: WatchAdSectionProps) => {
         <View style={styles.adBadge}>
           <Text style={styles.adBadgeText}>AD</Text>
         </View>
+        {placement.rewardGold > 0 && (
+          <View style={styles.loadingBadge}>
+            <Text style={styles.loadingBadgeText}>
+              {t('caravan.ad.rewardGold', { gold: placement.rewardGold })}
+            </Text>
+          </View>
+        )}
         {!canWatch && (
           <View style={styles.loadingBadge}>
             <Text style={styles.loadingBadgeText}>
@@ -53,20 +89,23 @@ const WatchAdSection = ({ onRewardEarned }: WatchAdSectionProps) => {
       </View>
 
       <View style={styles.body}>
-        <View
-          style={[styles.iconWrapper, canWatch && styles.iconWrapperActive]}
-        >
-          <Icon
-            name="play"
-            size={32}
-            color={canWatch ? COLORS.cyan : COLORS.cyan40}
-          />
+        <View style={[styles.iconWrapper, canWatch && styles.iconWrapperActive]}>
+          <Icon name="play" size={32} color={canWatch ? COLORS.cyan : COLORS.cyan40} />
         </View>
         <View style={styles.textBlock}>
           <Text style={[styles.title, canWatch && styles.titleActive]}>
             {t('caravan.ad.title')}
           </Text>
-          <Text style={styles.subtitle}>{t('caravan.ad.subtitle')}</Text>
+          <Text style={styles.subtitle}>
+            {placement.rewardGold > 0
+              ? t('caravan.ad.subtitleGold', { gold: placement.rewardGold })
+              : t('caravan.ad.subtitle')}
+          </Text>
+          <Text style={styles.subtitle}>
+            {placement.remainingToday > 0
+              ? t('caravan.ad.remaining', { remaining: placement.remainingToday })
+              : t('caravan.ad.capReached')}
+          </Text>
         </View>
       </View>
 
@@ -84,12 +123,7 @@ const WatchAdSection = ({ onRewardEarned }: WatchAdSectionProps) => {
               size={14}
               color={canWatch ? COLORS.cyan : COLORS.textMutedDark5}
             />
-            <Text
-              style={[
-                styles.watchBtnLabel,
-                canWatch && styles.watchBtnLabelActive,
-              ]}
-            >
+            <Text style={[styles.watchBtnLabel, canWatch && styles.watchBtnLabelActive]}>
               {t('caravan.ad.watchBtn')}
             </Text>
           </>
