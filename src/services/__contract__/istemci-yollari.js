@@ -7,6 +7,8 @@
  *     ile biten her alıcı). `new ApiClient({ baseURL: API_URL + '/önek' })`
  *     ile kurulan istemcinin öneki yola eklenir.
  *   • `fetch(`${API_URL}/yol`, { method })`.
+ *   • Yerel sarmalayıcı: `guvenliGet('/yol')` — gövdesi ilk parametreyi
+ *     `<ad>Client.<m>(yol)`a aynen geçiren fonksiyon (A-10 `sk.service.ts`).
  * Şablon parçası `${…}` → `{}` (sunucu tarafında `:param`).
  * Binance klasörü dışarıda (A-2'nin sökümü; sunucuya gitmez).
  */
@@ -74,10 +76,47 @@ const istemciYollari = srcRoot => {
     };
     visitNew(sf);
 
+    // Yolu ilk parametresiyle aynen `<ad>Client.<m>(yol)`a geçiren yerel
+    // sarmalayıcı (`const guvenliGet = async (yol) => apiClient.get(yol)`):
+    // çağrı sarmalayıcının kendi yerinde sayılır, içteki `(yol)` sayılmaz.
+    const wrappers = new Map();
+    const icCagrilar = new Set();
+    const visitWrap = n => {
+      if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer &&
+          (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))) {
+        const p0 = n.initializer.parameters[0];
+        const param = p0 && ts.isIdentifier(p0.name) ? p0.name.text : null;
+        const bul = m => {
+          if (param && ts.isCallExpression(m) && ts.isPropertyAccessExpression(m.expression) &&
+              ts.isIdentifier(m.expression.expression) && /Client$/.test(m.expression.expression.text) &&
+              METHODS.has(m.expression.name.text) && m.arguments[0] &&
+              ts.isIdentifier(m.arguments[0]) && m.arguments[0].text === param) {
+            wrappers.set(n.name.text, { method: m.expression.name.text, client: m.expression.expression.text });
+            icCagrilar.add(m);
+          }
+          ts.forEachChild(m, bul);
+        };
+        bul(n.initializer);
+      }
+      ts.forEachChild(n, visitWrap);
+    };
+    visitWrap(sf);
+
     const visit = n => {
       if (ts.isCallExpression(n)) {
         const callee = n.expression;
-        if (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) &&
+        if (ts.isIdentifier(callee) && wrappers.has(callee.text) && n.arguments[0]) {
+          const w = wrappers.get(callee.text);
+          const raw = literalPath(n.arguments[0], sf);
+          const line = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
+          const prefix = prefixes.get(w.client) ?? '';
+          calls.push({
+            method: w.method.toUpperCase(),
+            path: raw === null ? null : normalize(prefix + raw),
+            yer: `${rel}:${line}`,
+          });
+        }
+        if (!icCagrilar.has(n) && ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) &&
             /Client$/.test(callee.expression.text) && METHODS.has(callee.name.text) && n.arguments[0]) {
           const raw = literalPath(n.arguments[0], sf);
           const line = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
