@@ -1,0 +1,9 @@
+{
+  "kutuphane": "lightweight-charts",
+  "surum": "4.0.0",
+  "dosya": "lightweight-charts.standalone.production.js",
+  "sha256": "105d5352773a2778b57c50852f1369ad96630049e2fb422d37e8010b51307474",
+  "lisans": "Apache-2.0 (dosya başlığında)",
+  "kaynak": "iOS LightweightChartsIOS 4.0.0 (rev 5394d40) paketinin gömdüğü dosya, bayt bayt aynı",
+  "not": "Tek yer. Sürüm değişirse iOS Package.resolved ile birlikte değişir; nöbet: src/screens/TerminalScreen/Contents/CryptoContent/components/Chart/__tests__/grafikVarligi.test.ts"
+}

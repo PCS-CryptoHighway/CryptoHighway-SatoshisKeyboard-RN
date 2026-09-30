@@ -1,46 +1,36 @@
-import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
-import {
-  getAllCoinsWithMetadata,
-  searchCoinsWithMetadata,
-} from '../services/binance/binance.service';
-import { BinanceTickerMetadata } from '../services/binance/binance.types';
+import { useMemo } from 'react';
+import { usePazarTickerlari } from '../providers/Price/hooks';
+import { PazarTicker } from '../providers/Price/pazarIstemcisi';
 
 interface UseListCoinProps {
   searchQuery: string;
+  /** 1.3 Binance'in bütün USDT çiftlerini sayfalıyordu; liste artık sunucunun
+   *  ilan ettiği coin kümesi (Server `coin-kapsami.ts`), sayfalama yok. */
   limit?: number;
 }
 
-export function useListCoin({ searchQuery, limit = 20 }: UseListCoinProps) {
-  const isSearchActive = searchQuery.length > 0;
-  const infiniteQuery = useInfiniteQuery({
-    queryKey: ['coins', 'all'],
-    queryFn: ({ pageParam = 0 }) => getAllCoinsWithMetadata(pageParam, limit),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage, allPages) => {
-      return lastPage.length === limit ? allPages.length : undefined;
-    },
-    enabled: !isSearchActive,
-  });
-  const searchQueryKey = ['coins', 'search', searchQuery];
-  const searchQueryResult = useQuery({
-    queryKey: searchQueryKey,
-    queryFn: () => searchCoinsWithMetadata(searchQuery),
-    enabled: isSearchActive,
-  });
-  const list: BinanceTickerMetadata[] = isSearchActive
-    ? searchQueryResult.data ?? []
-    : infiniteQuery.data?.pages.flat() ?? [];
-  const isLoading = isSearchActive
-    ? searchQueryResult.isLoading
-    : infiniteQuery.isLoading;
-  const isFetchingNextPage = infiniteQuery.isFetchingNextPage;
+/** Coin listesi = Server `/market/tickers` (ilan edilen kapsam), hacme göre. */
+export function useListCoin({ searchQuery }: UseListCoinProps) {
+  const sorgu = usePazarTickerlari();
+  const aranan = searchQuery.trim().toUpperCase();
+
+  const list: PazarTicker[] = useMemo(() => {
+    const hepsi = [...(sorgu.data ?? [])].sort(
+      (a, b) => (b.totalVolume ?? 0) - (a.totalVolume ?? 0),
+    );
+    if (!aranan) return hepsi;
+    return hepsi.filter(
+      t => t.symbol.includes(aranan) || t.name.toUpperCase().includes(aranan),
+    );
+  }, [sorgu.data, aranan]);
+
   return {
     list,
-    isLoading,
-    isFetchingNextPage,
-    hasNextPage: infiniteQuery.hasNextPage,
-    fetchNextPage: infiniteQuery.fetchNextPage,
-    refetch: isSearchActive ? searchQueryResult.refetch : infiniteQuery.refetch,
-    isError: isSearchActive ? searchQueryResult.isError : infiniteQuery.isError,
+    isLoading: sorgu.isLoading,
+    isFetchingNextPage: false,
+    hasNextPage: false,
+    fetchNextPage: async () => {},
+    refetch: sorgu.refetch,
+    isError: sorgu.isError,
   };
 }

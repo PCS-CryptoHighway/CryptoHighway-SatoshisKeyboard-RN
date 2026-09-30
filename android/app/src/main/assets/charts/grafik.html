@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!--
+  FİYAT GRAFİĞİ — Android'in iki grafiği (Terminal · Market) bu TEK sayfayı
+  açar (A-2). Kütüphane yerel dosyadır (SURUM.json); ağ isteği yoktur.
+  RN tarafı: FiyatGrafigi.tsx. Sayfanın API'si `window.grafik`.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: transparent;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #grafik { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="grafik"></div>
+<script src="lightweight-charts.standalone.production.js"></script>
+<script>
+(function () {
+  'use strict';
+  var gonder = function (m) {
+    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(m));
+  };
+  var LC = window.LightweightCharts;
+  if (!LC) {
+    gonder({ type: 'hata', mesaj: 'lightweight-charts yuklenemedi' });
+    return;
+  }
+
+  var kap = document.getElementById('grafik');
+  var chart = null;
+  var seri = null;
+  var tip = 'cizgi';
+  var a = null;
+
+  var fiyatBicim = function (p) {
+    if (p >= 10000) return p.toFixed(0);
+    if (p >= 1000) return p.toFixed(1);
+    if (p >= 100) return p.toFixed(2);
+    if (p >= 1) return p.toFixed(4);
+    if (p >= 0.01) return p.toFixed(5);
+    if (p >= 0.0001) return p.toFixed(6);
+    return p.toFixed(8);
+  };
+
+  var zamanBicim = function (t) {
+    var d = new Date(t * 1000);
+    var yer = a.yerel || 'en-US';
+    if (a.aralik === 'ALL') return d.toLocaleDateString(yer, { day: 'numeric', month: 'short', year: '2-digit' });
+    if (a.aralik === '7D' || a.aralik === '1M' || a.aralik === '3M') {
+      return d.toLocaleDateString(yer, { day: 'numeric', month: 'short' });
+    }
+    var s = { hour: '2-digit', minute: '2-digit', hour12: false };
+    if (a.aralik === '1s') s.second = '2-digit';
+    return d.toLocaleTimeString(yer, s);
+  };
+
+  var fiyatBicimi = { type: 'custom', formatter: fiyatBicim, minMove: 0.00000001 };
+
+  var yeniSeri = function (t) {
+    if (t === 'mum') {
+      return chart.addCandlestickSeries({
+        upColor: a.artis, downColor: a.dusus,
+        borderUpColor: a.artis, borderDownColor: a.dusus,
+        wickUpColor: a.artis, wickDownColor: a.dusus,
+        priceFormat: fiyatBicimi
+      });
+    }
+    return chart.addAreaSeries({
+      lineColor: a.cizgi,
+      lineWidth: 2,
+      lineType: a.egri ? LC.LineType.Curved : LC.LineType.Simple,
+      topColor: a.alanUst,
+      bottomColor: a.alanAlt,
+      priceFormat: fiyatBicimi
+    });
+  };
+
+  var olcekSifirla = function () {
+    var r = chart.priceScale('right');
+    r.applyOptions({ autoScale: false });
+    r.applyOptions({ autoScale: true, scaleMargins: { top: 0.1, bottom: 0.1 } });
+  };
+
+  var kur = function (ayar) {
+    a = ayar;
+    if (chart) chart.remove();
+    var izgara = a.izgara ? { color: a.izgara, style: 1, visible: true } : { visible: false };
+    var kenar = a.izgara ? { borderVisible: true, borderColor: a.izgara } : { borderVisible: false };
+    var birlestir = function (x, y) { for (var k in y) x[k] = y[k]; return x; };
+    chart = LC.createChart(kap, {
+      width: kap.clientWidth,
+      height: kap.clientHeight,
+      layout: {
+        background: { type: 'solid', color: a.arkaPlan },
+        textColor: a.yazi,
+        fontFamily: a.yaziTipi,
+        fontSize: a.yaziBoyu
+      },
+      grid: { vertLines: izgara, horzLines: izgara },
+      rightPriceScale: birlestir({
+        visible: true,
+        autoScale: true,
+        scaleMargins: { top: 0.1, bottom: 0.1 }
+      }, kenar),
+      crosshair: {
+        mode: LC.CrosshairMode.Normal,
+        vertLine: { color: a.artiIsaret, width: 1, style: LC.LineStyle.Dashed, labelBackgroundColor: a.cizgi },
+        horzLine: { color: a.artiIsaret, width: 1, style: LC.LineStyle.Dashed, labelBackgroundColor: a.cizgi }
+      },
+      localization: { locale: a.yerel || 'en-US', timeFormatter: zamanBicim, priceFormatter: fiyatBicim },
+      timeScale: birlestir({
+        timeVisible: true,
+        secondsVisible: a.aralik === '1s',
+        rightOffset: a.sagBosluk,
+        tickMarkFormatter: function (t) { return zamanBicim(t); }
+      }, kenar),
+      handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+      handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+      kineticScroll: { touch: true, mouse: true }
+    });
+    seri = yeniSeri(tip);
+  };
+
+  new ResizeObserver(function (e) {
+    if (!chart || e.length === 0) return;
+    var r = e[0].contentRect;
+    chart.applyOptions({ width: r.width, height: r.height });
+  }).observe(kap);
+
+  window.grafik = {
+    kur: kur,
+    tip: function (t) {
+      if (!chart || t === tip) { tip = t; return; }
+      chart.removeSeries(seri);
+      tip = t;
+      seri = yeniSeri(t);
+    },
+    veri: function (dizi) {
+      if (!seri) return;
+      seri.setData(dizi);
+      olcekSifirla();
+      var n = dizi.length;
+      if (a.gorunenCubuk && n >= a.gorunenCubuk) {
+        chart.timeScale().setVisibleLogicalRange({ from: n - a.gorunenCubuk, to: n + a.sagBosluk });
+      } else {
+        chart.timeScale().fitContent();
+      }
+    },
+    guncelle: function (oge) {
+      if (seri) seri.update(oge);
+    }
+  };
+
+  gonder({ type: 'hazir', surum: LC.version() });
+})();
+</script>
+</body>
+</html>

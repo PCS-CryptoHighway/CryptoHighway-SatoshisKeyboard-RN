@@ -1,16 +1,21 @@
 import React, { useCallback } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import IntervalItem from './IntervalItem';
 import { COLORS } from '../../../../../../theme/colors';
 import { moderateScale } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
+import {
+  EKRAN_ARALIKLARI,
+  araligiCoz,
+} from '../../../../../../providers/Price/araliklar';
 
-const INTERVALS = ['1s', '1m', '1h', '1d', '1w', 'All'];
+// Sunucunun bildiği aralıklar (araliklar.ts). 1.3'ün '1d'/'1w'/'All'ı
+// sunucuda '1D'/'7D'/'ALL'dir; eski kayıtlı seçim araligiCoz ile çevrilir.
 
 const Intervals = () => {
-  const selectedInterval = useCryptoContentStore(
-    state => state.selectedInterval,
+  const selectedInterval = araligiCoz(
+    useCryptoContentStore(state => state.selectedInterval),
   );
   const setSelectedInterval = useCryptoContentStore(
     state => state.setSelectedInterval,
@@ -29,7 +34,7 @@ const Intervals = () => {
 
   return (
     <View style={styles.container}>
-      {INTERVALS.map(interval => (
+      {EKRAN_ARALIKLARI.map(interval => (
         <IntervalItem
           key={interval}
           interval={interval}

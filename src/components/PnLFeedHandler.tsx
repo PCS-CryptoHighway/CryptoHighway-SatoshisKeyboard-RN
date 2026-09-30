@@ -13,13 +13,15 @@ import {
 export const PnLFeedHandler = () => {
   const { subscribeMessages, sendMessage, isConnected } = useWebSocket();
 
+  // Sunucu konusu `pcs` (wssOnline.ts allowlist). 1.3 `pnl` yolluyordu ve
+  // sunucu onu tanımadığı için abonelik sessizce boşa gidiyordu.
   useEffect(() => {
     if (!isConnected) return;
 
     const subscribeMsg: WSMessageOut = {
       type: 'subscribe',
       payload: {
-        topics: ['pnl'],
+        topics: ['pcs'],
         positionIds: [],
       },
     };
@@ -32,7 +34,7 @@ export const PnLFeedHandler = () => {
       const unsubscribeMsg: WSMessageOut = {
         type: 'unsubscribe',
         payload: {
-          topics: ['pnl'],
+          topics: ['pcs'],
         },
       };
       sendMessage(unsubscribeMsg);

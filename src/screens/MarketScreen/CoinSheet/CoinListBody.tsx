@@ -11,7 +11,7 @@ import {
 import { useListCoin } from '../../../hook/useCoinList';
 import { useFavorite } from '../../../hook/favorite/favorite.hook';
 import { CoinCard } from './CoinCard';
-import { BinanceTickerMetadata } from '../../../services/binance/binance.types';
+import { PazarTicker } from '../../../providers/Price/pazarIstemcisi';
 import { CoinListHeader } from './CoinListHeader';
 
 type FilterType = 'favorites' | 'all';
@@ -38,14 +38,14 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
   const filteredList = useMemo(() => {
     if (activeFilter === 'favorites') {
       return list.filter(coin =>
-        favorites.includes(coin.symbol.replace('USDT', '')),
+        favorites.includes(coin.symbol),
       );
     }
     return list;
   }, [list, favorites, activeFilter]);
 
-  const renderItem = ({ item }: { item: BinanceTickerMetadata }) => {
-    const baseSymbol = item.symbol.replace('USDT', '');
+  const renderItem = ({ item }: { item: PazarTicker }) => {
+    const baseSymbol = item.symbol;
     return (
       <CoinCard
         item={item}
@@ -111,7 +111,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
   return (
     <BottomSheetFlatList
       data={filteredList}
-      keyExtractor={(item: BinanceTickerMetadata) => item.symbol}
+      keyExtractor={(item: PazarTicker) => item.symbol}
       renderItem={renderItem}
       ListHeaderComponent={
         <CoinListHeader

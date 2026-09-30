@@ -1,18 +1,17 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import styles from './styles';
-import { BinanceInterval } from '../../../services/binance/binance.service';
+import {
+  EKRAN_ARALIKLARI,
+  PazarAraligi,
+} from '../../../providers/Price/araliklar';
 
-export const TIME_OPTIONS: { label: string; interval: BinanceInterval }[] = [
-  { label: '1s', interval: '1s' },
-  { label: '1m', interval: '1m' },
-  { label: '15m', interval: '15m' },
-  { label: '1h', interval: '1h' },
-  { label: '1d', interval: '1d' },
-  { label: '1w', interval: '1w' },
-];
+// Sunucunun bildiği aralıklar (araliklar.ts, iOS MarketIntervals ile aynı).
+// 1.3'ün '15m'i sunucuda yoktu ve sessizce 1 günlük grafik dönüyordu.
+export const TIME_OPTIONS: { label: string; interval: PazarAraligi }[] =
+  EKRAN_ARALIKLARI.map(interval => ({ label: interval, interval }));
 
-export type TimeOption = BinanceInterval;
+export type TimeOption = PazarAraligi;
 
 type Props = {
   selected: TimeOption;

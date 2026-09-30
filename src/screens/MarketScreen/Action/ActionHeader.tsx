@@ -18,13 +18,10 @@ export const ActionPanelHeader = React.memo(
           <Text style={[styles.coinSymbol, { color: theme.colors.onSurface }]}>
             {symbol ?? '-'}
           </Text>
-          <PnLTag
-            value={
-              Number.isFinite(liveTicker.changePercent)
-                ? liveTicker.changePercent
-                : 0
-            }
-          />
+          {/* 24 sa değişim bilinmiyorsa etiket çizilmez: uydurma %0 yok (A-2). */}
+          {Number.isFinite(liveTicker.changePercent) && (
+            <PnLTag value={liveTicker.changePercent} />
+          )}
         </View>
         <ThemedCoinPrice
           symbol={symbol ?? ''}

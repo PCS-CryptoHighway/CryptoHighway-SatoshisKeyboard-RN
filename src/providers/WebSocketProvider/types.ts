@@ -1,14 +1,14 @@
-export type Topic = 'presence' | 'pnl' | 'positions';
+import type { Konu, GelenTip } from './mesajSeti';
+import type { GidenMesaj, IstemciDurumu } from './wsIstemcisi';
+
+export type Topic = Konu;
 
 export interface SubscribePayload {
   topics: Topic[];
   positionIds?: string[];
 }
 
-export interface WSMessageOut {
-  type: 'subscribe' | 'unsubscribe';
-  payload: SubscribePayload;
-}
+export type WSMessageOut = GidenMesaj;
 
 export interface OnlineCountPayload {
   count: number;
@@ -29,15 +29,13 @@ export interface EquityUpdatePayload {
   projectedUsd: string;
 }
 
+export interface MarketPriceUpdatePayload {
+  /** `{ BTC: 78500.5, ETH: 3200.1 }` — taban sembol, USD. */
+  prices: Record<string, number>;
+}
+
 export interface WSMessageIn {
-  type:
-    | 'onlineCount'
-    | 'pnlUpdate'
-    | 'equityUpdate'
-    | 'subscribed'
-    | 'positionsReady'
-    | 'positionsDirty'
-    | 'error';
+  type: GelenTip | (string & {});
   payload?: OnlineCountPayload | PnlUpdatePayload | EquityUpdatePayload | any;
 }
 
@@ -45,6 +43,8 @@ export type WSMessageListener = (msg: WSMessageIn) => void;
 
 export interface WebSocketContextType {
   isConnected: boolean;
+  /** `devredildi` = hesap başka cihazda açıldı; kendiliğinden bağlanılmaz. */
+  durum: IstemciDurumu;
   sendMessage: (msg: WSMessageOut) => void;
   subscribeMessages: (listener: WSMessageListener) => () => void;
   onlineCount: number | null;
