@@ -20,6 +20,9 @@ import {
 import { IstemciDurumu, WsIstemcisi } from './wsIstemcisi';
 import { wsAdresiCoz } from './wsAdresi';
 import { fiyatDeposu } from '../Price/fiyatDeposu';
+import { queryClient } from '../QueryProvider';
+import { useAuthStore } from '../../store/authStore';
+import { cuzdanDurtusunuIsle } from './cuzdanDurtusu';
 import { createUILogger } from '../../utils/logger';
 
 const WebSocketContext = createContext<WebSocketContextType | null>(null);
@@ -69,6 +72,10 @@ export const WebSocketProvider = ({ children, token }: Props) => {
       }
       if (mesaj.type === 'onlineCount' && typeof mesaj.payload?.count === 'number') {
         setOnlineCount(mesaj.payload.count);
+      }
+      // Bakiye taşımayan dürtü → cüzdan REST'ten yeniden okunur.
+      if (cuzdanDurtusunuIsle(mesaj, queryClient, useAuthStore.getState().user?.uid)) {
+        logger.info('ws.cuzdan_durtusu', { reason: mesaj.payload?.reason });
       }
       messageListeners.current.forEach(fn => fn(mesaj as WSMessageIn));
     });
