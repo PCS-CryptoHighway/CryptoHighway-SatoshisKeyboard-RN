@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# RN PRE-PUSH KANCASI — nöbetleri opt-in olmaktan çıkarır (A-0, 2026-09-28).
+# Kaynak burada, versiyonlu; kurulum `tools/nobet/kanca-kur.sh`.
+# 🔴 → push REDDEDİLİR. 🟠/⚪ → push geçer ama "YEŞİL DEĞİL" yazılır.
+# Kaçış kapısı yalnız git'in kendi `--no-verify`ı; ikinci bir "atla" yok.
+set -uo pipefail
+KOK="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -n "$KOK" ] && cd "$KOK" || { echo "🔴 PRE-PUSH VAKUM: depo kökü yok"; exit 1; }
+[ -t 0 ] || cat > /dev/null 2>&1 || true
+if [ ! -f tools/nobetler.sh ]; then
+  echo "🔴 PRE-PUSH VAKUM: tools/nobetler.sh bu dalda yok — nöbet koşmadan push edilmez."
+  echo "   (Dal A-0'dan önce açıldıysa: 'git merge sk' ya da --no-verify ile bilerek geç.)"
+  exit 1
+fi
+bash tools/nobetler.sh --hizli
+case $? in
+  0) exit 0 ;;
+  3) echo "⚠ pre-push: YEŞİL DEĞİL ama kırmızı yok — push geçiyor."; exit 0 ;;
+  *) echo "🔴 pre-push: nöbet kırmızı — push REDDEDİLDİ."; exit 1 ;;
+esac

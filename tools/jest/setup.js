@@ -1,0 +1,169 @@
+/* eslint-env jest */
+// Jest yerel modül sahteleri (A-0). Önce paketlerin KENDİ sahteleri kullanılır;
+// paket sahte taşımıyorsa en dar el yazımı sahte buraya eklenir.
+// Bu dosya ürün davranışı taklit etmez: yalnız yerel köprü (native bridge)
+// olmadan JS ağacının kurulabilmesini sağlar.
+
+require('react-native-gesture-handler/jestSetup');
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+jest.mock('@react-native-community/netinfo', () =>
+  require('@react-native-community/netinfo/jest/netinfo-mock'),
+);
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+jest.mock('react-native-device-info', () =>
+  require('react-native-device-info/jest/react-native-device-info-mock'),
+);
+// Reanimated 4: worklet çalışma zamanı önce sahtelenir, yoksa yerel parça arar.
+jest.mock('react-native-worklets', () =>
+  require('react-native-worklets/lib/module/mock'),
+);
+jest.mock('react-native-reanimated', () =>
+  require('react-native-reanimated/mock'),
+);
+
+// Firebase: yerel modül (RNFBAppModule) testte yok. Oturum AÇIK DEĞİL
+// durumunu verir: `currentUser` null, dinleyiciler abonelikten çıkış döner,
+// hiçbir çağrı kullanıcı uydurmaz.
+jest.mock('@react-native-firebase/auth', () => {
+  const auth = { currentUser: null };
+  const unsubscribe = () => jest.fn();
+  const mod = {
+    __esModule: true,
+    getAuth: jest.fn(() => auth),
+    onAuthStateChanged: jest.fn(unsubscribe),
+    onIdTokenChanged: jest.fn(unsubscribe),
+    getIdToken: jest.fn(async () => null),
+    signOut: jest.fn(async () => undefined),
+    deleteUser: jest.fn(async () => undefined),
+    signInWithCredential: jest.fn(async () => undefined),
+    signInWithEmailAndPassword: jest.fn(async () => undefined),
+    createUserWithEmailAndPassword: jest.fn(async () => undefined),
+    updatePassword: jest.fn(async () => undefined),
+    GoogleAuthProvider: { credential: jest.fn() },
+    EmailAuthProvider: { credential: jest.fn() },
+  };
+  mod.default = Object.assign(() => auth, mod);
+  return mod;
+});
+jest.mock('@react-native-firebase/messaging', () => {
+  const messaging = {};
+  const mod = {
+    __esModule: true,
+    getMessaging: jest.fn(() => messaging),
+    getToken: jest.fn(async () => null),
+    onTokenRefresh: jest.fn(() => jest.fn()),
+    setBackgroundMessageHandler: jest.fn(),
+    onMessage: jest.fn(() => jest.fn()),
+    requestPermission: jest.fn(async () => 0),
+  };
+  mod.default = Object.assign(() => messaging, mod);
+  return mod;
+});
+jest.mock('@react-native-firebase/app', () => ({
+  __esModule: true,
+  getApp: jest.fn(() => ({})),
+  default: jest.fn(() => ({})),
+}));
+jest.mock('@react-native-firebase/storage', () => ({
+  __esModule: true,
+  getStorage: jest.fn(() => ({})),
+  ref: jest.fn(),
+  default: jest.fn(() => ({})),
+}));
+
+// Google Sign-In paketinin kendi sahtesi.
+// Paket `exports` alanı bu yolu açmıyor; dosya yoluyla yüklenir.
+require(require('path').join(
+  __dirname,
+  '../../node_modules/@react-native-google-signin/google-signin/jest/build/jest/setup.js',
+));
+
+jest.mock('react-native-localize', () => require('react-native-localize/mock'));
+// Paket sahtesi `__esModule` taşımıyor; varsayılan içe aktarma nesne olurdu.
+jest.mock('@gorhom/bottom-sheet', () => ({
+  __esModule: true,
+  ...require('@gorhom/bottom-sheet/mock'),
+}));
+
+// Paket sahtesi olmayan yerel modüller: en dar yüzey, hiçbiri başarı
+// uydurmaz (satın alma bağlı değil, reklam yüklenmez).
+jest.mock('react-native-haptic-feedback', () => ({
+  __esModule: true,
+  default: { trigger: jest.fn() },
+  trigger: jest.fn(),
+}));
+jest.mock('react-native-restart', () => ({
+  __esModule: true,
+  default: { restart: jest.fn(), Restart: jest.fn() },
+}));
+jest.mock('react-native-iap', () => ({
+  __esModule: true,
+  useIAP: jest.fn(() => ({
+    connected: false,
+    products: [],
+    subscriptions: [],
+    availablePurchases: [],
+    fetchProducts: jest.fn(async () => undefined),
+    requestPurchase: jest.fn(async () => undefined),
+    finishTransaction: jest.fn(async () => undefined),
+    getAvailablePurchases: jest.fn(async () => undefined),
+  })),
+  initConnection: jest.fn(async () => false),
+  endConnection: jest.fn(async () => undefined),
+  getAvailablePurchases: jest.fn(async () => []),
+}));
+jest.mock('react-native-google-mobile-ads', () => ({
+  __esModule: true,
+  RewardedAd: {
+    createForAdRequest: jest.fn(() => ({
+      addAdEventListener: jest.fn(() => jest.fn()),
+      load: jest.fn(),
+      show: jest.fn(async () => undefined),
+      loaded: false,
+    })),
+  },
+  RewardedAdEventType: { LOADED: 'loaded', EARNED_REWARD: 'earned_reward' },
+  AdEventType: { LOADED: 'loaded', ERROR: 'error', CLOSED: 'closed' },
+  TestIds: { REWARDED: 'test-rewarded' },
+  default: jest.fn(() => ({ initialize: jest.fn(async () => []) })),
+}));
+
+// Yerel görünüm bileşenleri: aynı adla boş ana-bilgisayar öğesi çizer.
+const mockHostView = name => {
+  const ReactLocal = require('react');
+  const C = ReactLocal.forwardRef((props, ref) =>
+    ReactLocal.createElement(name, { ...props, ref }),
+  );
+  C.displayName = name;
+  return C;
+};
+jest.mock('react-native-webview', () => {
+  const WebView = mockHostView('WebView');
+  return { __esModule: true, WebView, default: WebView };
+});
+jest.mock('react-native-video', () => {
+  const Video = mockHostView('Video');
+  return { __esModule: true, default: Video };
+});
+jest.mock('@react-native-community/blur', () => ({
+  __esModule: true,
+  BlurView: mockHostView('BlurView'),
+}));
+jest.mock('@d11/react-native-fast-image', () => {
+  const FastImage = mockHostView('FastImage');
+  FastImage.resizeMode = {
+    contain: 'contain',
+    cover: 'cover',
+    stretch: 'stretch',
+    center: 'center',
+  };
+  FastImage.priority = { low: 'low', normal: 'normal', high: 'high' };
+  FastImage.preload = jest.fn();
+  return { __esModule: true, default: FastImage };
+});
