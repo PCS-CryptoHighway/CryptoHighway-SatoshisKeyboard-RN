@@ -34,11 +34,13 @@ import {
 
 // ── Renk dizesi ──────────────────────────────────────────────────────────
 
-const kanal = (hex: string, kaydir: number) => (parseInt(hex, 16) >> kaydir) & 0xff;
+/** `RRGGBB`in i'nci kanalı (0 kırmızı · 1 yeşil · 2 mavi), 0–255. */
+const kanal = (hex: string, i: 0 | 1 | 2) => parseInt(hex.slice(2 * i, 2 * i + 2), 16);
+const KANALLAR = [0, 1, 2] as const;
 
 /** `#RRGGBB` ya da `rgba(r,g,b,a)` — RN'in iki platformda da okuduğu biçim. */
 export const renkDizesi = (hex: string, alfa = 1): string =>
-  alfa >= 1 ? `#${hex}` : `rgba(${kanal(hex, 16)},${kanal(hex, 8)},${kanal(hex, 0)},${alfa})`;
+  alfa >= 1 ? `#${hex}` : `rgba(${kanal(hex, 0)},${kanal(hex, 1)},${kanal(hex, 2)},${alfa})`;
 
 // ── Tema kuralları ───────────────────────────────────────────────────────
 
@@ -46,7 +48,7 @@ export const renkDizesi = (hex: string, alfa = 1): string =>
 export const acikMi = (tema: SkTemaAdi): boolean => {
   const z = PALETLER[tema].zemin;
   const [kr, kg, kb] = ACIK_KURALI.katsayi;
-  return (kr * kanal(z, 16) + kg * kanal(z, 8) + kb * kanal(z, 0)) / 255 > ACIK_KURALI.esik;
+  return (kr * kanal(z, 0) + kg * kanal(z, 1) + kb * kanal(z, 2)) / 255 > ACIK_KURALI.esik;
 };
 
 /** iOS `SKTema.renkSemasi` — açık zeminli iki tema `light`, öteki yedisi `dark`. */
@@ -60,15 +62,18 @@ export const seciciyeAcikTemalar = (): SkTemaAdi[] =>
 export const etkinTema = (secilen: SkTemaAdi, kapsam: 'classic' | 'sk'): SkTemaAdi =>
   kapsam === 'classic' ? CLASSIC_TEMA : secilen;
 
-/** iOS `TemaYonetici.karisim` — `.rounded()` pozitif değerde `Math.round` ile aynı. */
+const bayt = (v: number) => v.toString(16).toUpperCase().padStart(2, '0');
+
+/**
+ * iOS `TemaYonetici.karisim` — `.rounded()` pozitif değerde `Math.round` ile
+ * aynı; iOS'un `& 0xFF`i 0 ≤ oran ≤ 1'de hiç devreye girmez (sonuç 0–255).
+ */
 export const karisim = (a: string, b: string, oran: number): string =>
-  [16, 8, 0]
-    .map(s => {
-      const p = kanal(a, s);
-      const q = kanal(b, s);
-      return (Math.round(p + (q - p) * oran) & 0xff).toString(16).toUpperCase().padStart(2, '0');
-    })
-    .join('');
+  KANALLAR.map(i => {
+    const p = kanal(a, i);
+    const q = kanal(b, i);
+    return bayt(Math.round(p + (q - p) * oran));
+  }).join('');
 
 /** iOS `rdlDerinlik`: Pro → `colorTabBar`; açık tema → zemin; öteki → zemin↔metin %6. */
 export const derinlikHex = (tema: SkTemaAdi): string => {
@@ -80,9 +85,7 @@ export const derinlikHex = (tema: SkTemaAdi): string => {
 /** iOS `rdlTusGolgesi`: sabit dallar; ötekiler kartın her kanalı × 0,55. */
 export const tusGolgesiHex = (tema: SkTemaAdi): string =>
   TUS_GOLGESI_SABIT[tema] ??
-  [16, 8, 0]
-    .map(s => Math.round(kanal(PALETLER[tema].kart, s) * TUS_GOLGESI_CARPANI).toString(16).toUpperCase().padStart(2, '0'))
-    .join('');
+  KANALLAR.map(i => bayt(Math.round(kanal(PALETLER[tema].kart, i) * TUS_GOLGESI_CARPANI))).join('');
 
 // ── Renk rolleri (iOS `Color.rdl*`) ──────────────────────────────────────
 
