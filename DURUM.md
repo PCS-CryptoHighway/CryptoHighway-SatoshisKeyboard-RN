@@ -310,6 +310,31 @@ iOS `origin/sk` @ `4e6228de` `SK/Paket/**` (6 dosya, 1.306 satır) ve Server `sk
 7. iOS DEBUG probu `-sk_paket onay` (kare kapısı) taşınmadı — emülatör karesi zaten ölçülemiyor.
 
 **Ölçülemedi:** emülatör karesi + M0 taslağıyla yan yana (SDK'da `cmdline-tools`/AVD yok) · `gfxinfo` / 120 Hz kapısı (sarsıntı reanimated `withSequence`, UI thread; döngü yok — ölçüm değil) · yerel Server'da gerçek aç/geri sat (Firebase test jetonu yok; `SK_PACKS_ENABLED` kapalı doğar).
+## 2026-10-01 · A-25 Piyasa — Manipulation + Token Launch (dal `sk-piyasa` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-piyasa`)
+
+iOS `SKManipulationEkrani` (Fun › MANIPULATION) + `SKTokenLaunchEkrani` (çekmece › TOKEN LAUNCH) Android'de, yalnız `src/sk/piyasa/**`. Kaynaklar **salt okundu** (iOS `origin/sk` @ `4e6228de`, Server `origin/sk` @ `07838f36`; `git archive` → scratchpad). **KARAR 29:** istemci hiçbir piyasa aktörü üretmez — balina = sunucunun son 30 dk gerçek büyük işlemi, defter = gerçek limit emirleri (boşsa `EMPTY BOOK · NO OPEN LIMIT ORDERS`), holders = sunucunun saydığı gerçek elde tutan, şerit adsız; bağlantı yoksa `OFFLINE · NOT CONNECTED`, bayrak kapalıysa `NOT OPEN ON THIS SERVER`.
+
+| Ne | Kanıt |
+|---|---|
+| `servis.ts` 16 uç (`/sk/launch/*` 5 · `/sk/manip/*` 11) + bağlantı kapısı + 409/404 sözlüğü · `manipModeli`/`launchModeli` (zustand, ekran başına depo; seçim yarışı, tek eylem kapısı, 5 sn yedek okuma ≤ 4 Hz) | `modeller.test` 35 · `servis.test` 9 · `nabiz.test` 4 · `bicim.test` 32 |
+| **Sözleşme:** `sozlesme/uret.mjs` Server rota → handler → servis dönüş tipi + Prisma enum + zod body, iOS uç kümesi ve `sk.m3.piyasa.*` (135 EN/TR) → `server.json` + `dil/*.json`; `sekil.js` iki tarafı aynı kuralla okur | `sozlesme.test` 29: RN tipleri = Server şekli (16/16) · iOS ile aynı 16 uç · paylaşılan tarayıcı aynı 16 yolu görür · istek gövdesi = zod · koddaki her anahtar tabloda ve varsayılan = EN |
+| Ekranlar (`useTema()` rolleri): alarm şeridi · enstrüman şeridi · piyasa kartı · bilet · pozisyonlar · defter + limit emir · şerit · board / akış · detay (bonding curve gerçek şeritten geriye yürünür) · form · senin tokenlerin | `ekran.test` 14 (EMPTY BOOK · QUIET BOOK · OFFLINE · kapalı · holders birebir · balina bandı yalnız gerçek balinada · rug iki adım · EXPIRED kapı sebebi) |
+| Mum grafiği: A-2'nin yerel sayfası (`GRAFIK_SAYFASI`, `window.grafik`) **salt kullanıldı**; `FiyatGrafigi` bileşeni veriyi kendisi çektiği (`/market/chart`, sembol) için lansman mumlarını alamaz | boş mum → `NO CANDLES YET` (test) |
+| Sahte kalabalık nöbeti `sozlesme/kalabalik.js` + `sozlesme/nobet.sh` (rastgelelik · üretici adları · holders aritmetiği · sentetik satır) | `kalabalik.test` 13 · **iz 0** (19 ürün dosyası) · davranış: boş sunucuya 20 tik → üretilmiş satır 0 · `nobet.sh` 🟢 (kalabalık + `--dogrula` Server `07838f36` · IOS `4e6228de`) |
+| Mutasyon (6/6 kırmızı, geri alındı) | `holders` adı · enum küçük harf · istek alanı (`limit`) · holders +1 · üretilmiş balina (`Math.random`) · EMPTY BOOK satırı silindi |
+| **A-13 kaydı:** `origin/sk-kayit` @ `989b420` birleştirildi; `src/sk/ekranlar/piyasa/rotalar.ts` (A-13'ün boş doğurduğu dosya) dolduruldu: `manipulation` → `SkPiyasaManipulation`, `tokenLaunch` → `SkPiyasaTokenLaunch` (itilen). Tek başına `src/sk/piyasa/rotalar.ts` kaldırıldı. `yol.ts` · `SkNavigator` · `kayit.ts` · `yol.test` **dokunulmadı** | `rotalar.test` 4: `kayitDenetimi` **[]** · birleşik tabloda iki yol gerçek ekran, taban ⓘ (`manip.page`/`launch.page`) yerinde · `yolYurut('tokenLaunch')` → `SkPiyasaTokenLaunch` · `sk-kabuk` + `sk-ekranlar` testleri yeşil |
+
+**Ağaç (A-13 birleşimi sonrası):** `tsc` **0** · jest **442/443** (37 dosya; piyasa 140/140) · eslint `src/sk/piyasa` + grup dosyası **0** (repo 69/239 tavanda) · nöbet `--hizli` 🟢 6 · 🔴 0 · ⚪ 2 (ad listesi · openapi yok) · ad taraması elle **0**.
+⚠ **Düzeltme:** ilk itişte (`b78bbfe`) yazdığım "nöbet 🟢 6" dosyalar henüz izlenmezken ölçülmüştü; `simulated_yok` yalnız izlenen dosyaları tarar ve iki yorumdaki sunucu sabit adı (`DEMO.…`) 🔴 yakıyordu. `40daa5f`te giderildi; yukarıdaki satır izlenen ağaçta yeniden ölçüldü.
+🔴 **Tek kırmızı `rest-sozlesme.test` (snapshot)** — benden değil ama benim çağrılarım yakıyor: `server-rotalar.json` Server `13a91769`den (M3 öncesi); `/sk/launch`, `/sk/manip` orada yok. Canlı Server'a (`../Server` @ `07838f36`) karşı aynı testin 4. adımı **yeşil**. Ölçüldü: snapshot'ı `07838f36`den yeniden üretmek **+111 rota, −0, çözülemeyen 0** (16'sı piyasa) — ortak dosya, sahipliğim dışında, dokunulmadı. A-14…A-24 dilimleri aynı yere çarpacak.
+**Ölçülemedi:** emülatör karesi (SDK'da `cmdline-tools`/AVD yok; SK kabuğu Google girişinin arkasında) · M0 taslağıyla kare karşılaştırması · `gfxinfo` · Gradle (dilim başına koşulmaz, birleşimde).
+
+**Bulgular → sahiplerine:**
+1. **iOS durum harfi:** `/sk/manip/instruments` `status` Prisma enum'u (**BÜYÜK**: `ACTIVE/GRADUATED/RUGGED/EXPIRED`), lansman kartının `status`ı küçük (`TokenStatus`). iOS `SKManipBileti` `status == "expired"` diye bakıyor → EXPIRED enstrümanda bilet kapısı açık kalıyor; `SKTokenDurumRozeti` her enstrümanda "ON THE CURVE" yazıyor. RN doğru eşler (`durumKucuk`). → iOS sahibi.
+2. **A-2 grafik sayfası:** fiyat çizgisi API'si yok → iOS'un grafikteki GİRİŞ/LİKİDASYON çizgileri RN'de grafikte değil, pozisyon kartında satır (ENTRY · LIQUIDATION). `window.grafik.cizgiler()` eklemek A-2 sahibinin işi.
+3. **Parçacık + ses** (pump köz · dump buhar · balina clang · lansman whoosh/damga): RN'de Skia/ses katmanı yok (A-5) → bugün yalnız his (`his()`) + görsel hâl (alev/çatlak/balina bandı).
+
+**Orkestraya (ortak dosya, tek satırlar):** (a) `tools/nobetler.sh` NOBETLER += `"src/sk/piyasa/sozlesme/nobet.sh"` · (b) `node src/services/__contract__/rotalar-uret.js ../Server` (Server `sk` @ `07838f36`) → `rest-sozlesme` yeşil, bütün A-dilimleri için bir kez · (c) ~~A-13 kaydı~~ **yapıldı** (`40daa5f`; A-13 sözleşmesi orkestra mesajıyla geldi).
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
@@ -354,6 +379,7 @@ iOS `origin/sk` @ `4e6228de` `SK/Paket/**` (6 dosya, 1.306 satır) ve Server `sk
 - A-21 (salon) oturumu sözleşmeyi soru-cevapla aldı: dosyayı yaratmayacak, `devralir: ['fightArena']` yazacak.
 
 **Sıradaki:** orkestra `sk-kayit`i `sk-birlesim2`ye (ya da `sk`ye) birleştirir → dilimler son adımda onu alıp kendi `rotalar.ts`ini doldurur.
+
 
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
