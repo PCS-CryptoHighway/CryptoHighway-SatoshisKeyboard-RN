@@ -32,6 +32,18 @@
 | Mutasyon | **9/9 kırmızı**: global tekillik · dinleyici tekilliği · abonelik yönlendirmesi · onaylanmış da kurtarılır · kurtarma kullanıcı başına bir kez · PACK consume · ALREADY_OWNED bitirilir · kancalar yine `useIAP`a dinleyici verir · REFUNDED ayrımı; hepsi geri alındı (`git status` temiz) |
 | Nöbet | 🟢 7 · 🔴 1 · 🟠 1 · ⚪ 2 — 🔴 `sk_kabuk_sozlesme` (bilgi-ayna: kardeş `../IOS` 61f9f620'e ilerledi) **tabanda da kırmızı** (dal kaynaklı değil) · 🟠 eslint 69/239 taban tavanı (değişen dosyalarda 0 hata) · ⚪ ad listesi · openapi · ad taraması elle **0** |
 
+**Taban ilerledi → `origin/sk` 104c411 birleştirildi (`ccf8b62`; orkestra 10-02 00:0x isteği).** Çakışma yalnız `DURUM.md` (iki taraf kaldı). Birleşik ağaçta merkeze bağlanan kancalar: Kervan · `SubscriptionBody` · mağaza `GoldSekmesi` · `PaketSekmesi` · `AbonelikSekmesi` · sezon `PaketRafi` — hepsinin dış API'si aynı kaldı, hiçbiri değişmedi.
+
+| Kanıt (birleşik ağaç) | Dal `ccf8b62` | Saf `origin/sk` 104c411 (ayrı worktree) |
+|---|---|---|
+| `tsc` | **0** | — |
+| jest | 1860 geçti · 3 kırık · 9 atlandı / 1872 | 1848 geçti · **aynı 3 kırık** · 9 atlandı / 1860 |
+| 3 kırık | ayarlar `sozlesme` + `dil` · ilerleme `dil` — iOS ayna testleri, kardeş `../IOS` 61f9f620'e karşı | aynı |
+| Nöbet | 🟢 16 · 🔴 4 · 🟠 1 · ⚪ 2 | **aynı küme** (fark yalnız eslint dosya sayısı 1147→1150 = yeni 3 dosya) |
+| 🔴 4 (dal kaynaklı DEĞİL) | `sk_kabuk_sozlesme` (bilgi-ayna) · `sk_rehber_dil` · `sk_ayarlar` (iOS'ta olmayan 4 parola anahtarı) · `jest_nobet` (yukarıdaki 3) | aynı |
+| ⇒ dal kaynaklı kırmızı | **0** | |
+
+
 ## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
 
 Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazılmadı — yalnız merge, birleşim etkileşimi onarımı (A-8 ↔ A-10 merge commit'i `69ce426` içinde + 3 `fix(merge)` commit'i; her biri dalın kendi DURUM tarifiyle), üç orkestra düzeltmesi. `node_modules` = `RN-birlesim2`den APFS klonu (`yarn.lock` aynı; hiçbir dal `package.json`/`yarn.lock`/`android/`a dokunmadı).
