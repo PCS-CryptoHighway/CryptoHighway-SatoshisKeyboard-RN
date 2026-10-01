@@ -17,6 +17,8 @@ import { ProvingEkrani } from './proving/ProvingEkrani';
 import { GunDefteriEkrani } from './gunDefteri/GunDefteriEkrani';
 import { DolapEkrani } from './dolap/DolapEkrani';
 import { KayitSalonuEkrani } from './kayitSalonu/KayitSalonuEkrani';
+import { SicilEkrani } from './sicil/SicilEkrani';
+import { KanitEkrani } from './kanit/KanitEkrani';
 
 const itilen = { animation: 'slide_from_right' } as const;
 
@@ -26,11 +28,15 @@ export const rotalar: SkGrupRotalari = {
     dayLedger: { rota: 'SkDefterlerGunDefteri' },
     recordHall: { rota: 'SkDefterlerKayitSalonu' },
     kazanimDolabi: { rota: 'SkDefterlerDolap' },
+    kazanimSicili: { rota: 'SkDefterlerSicil' },
+    kanitKozmetikleri: { rota: 'SkDefterlerKanit' },
   },
   ekranlar: [
     { ad: 'SkDefterlerProving', component: ProvingEkrani, options: itilen },
     { ad: 'SkDefterlerGunDefteri', component: GunDefteriEkrani, options: itilen },
     { ad: 'SkDefterlerKayitSalonu', component: KayitSalonuEkrani, options: itilen },
     { ad: 'SkDefterlerDolap', component: DolapEkrani, options: itilen },
+    { ad: 'SkDefterlerSicil', component: SicilEkrani, options: itilen },
+    { ad: 'SkDefterlerKanit', component: KanitEkrani, options: itilen },
   ],
 };

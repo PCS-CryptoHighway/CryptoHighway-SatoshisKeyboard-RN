@@ -221,6 +221,45 @@
         "tekrar",
         "odulGold"
       ]
+    },
+    {
+      "uc": "GET /users/:id/items",
+      "okuyan": "src/sk/ekranlar/defterler/sicil/envanter.servis.ts",
+      "dosyalar": [
+        "src/features/user/item/user.item.service.ts",
+        "src/features/user/item/user.item.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "acquisition",
+        "consumable",
+        "createdAt",
+        "gildedAt",
+        "imageUrl",
+        "itemCode",
+        "level",
+        "masteryCount",
+        "name",
+        "quantity",
+        "sourceLabel",
+        "cursor"
+      ]
+    },
+    {
+      "uc": "GET /statistics/:id/lfa",
+      "okuyan": "src/sk/ekranlar/defterler/kanit/istatistik.servis.ts",
+      "dosyalar": [
+        "src/features/statistics/statistics.service.ts"
+      ],
+      "alanlar": [
+        "daily",
+        "weekly",
+        "monthly",
+        "allTime",
+        "sealed",
+        "rank",
+        "sealedAt"
+      ]
     }
   ],
   "kademeler": {

@@ -14,7 +14,9 @@
     "tr/Locker": 25,
     "tr/Kanit": 35,
     "tr/Sicil": 28,
-    "tr/WhatRemains": 32
+    "tr/WhatRemains": 32,
+    "en/Localizable(seçili)": 8,
+    "tr/Localizable(seçili)": 8
   },
   "trEksik": []
 }

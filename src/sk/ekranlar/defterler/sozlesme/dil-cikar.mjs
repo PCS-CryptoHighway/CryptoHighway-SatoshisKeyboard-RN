@@ -39,6 +39,11 @@ const DOGRULA = args.includes('--dogrula');
  * WHAT REMAINS şeridinin tablosu (`WhatRemainsMetin`). Sıra = çıktı sırası.
  */
 export const TABLOLAR = ['Proving', 'DayLedger', 'RecordHall', 'Locker', 'Kanit', 'Sicil', 'WhatRemains'];
+
+/** Ana tablodan (`Localizable.strings`) adıyla alınan anahtarlar — tek kaynak `localizable-anahtarlari.json`. */
+export const LOCALIZABLE_ANAHTARLARI = JSON.parse(
+  readFileSync(resolve(BURASI, 'localizable-anahtarlari.json'), 'utf8'),
+).anahtarlar;
 const DILLER = ['en', 'tr'];
 const yolu = (dil, tablo) => `CryptoHighway/Localization/${dil}.lproj/${tablo}.strings`;
 
@@ -114,6 +119,18 @@ const uret = () => {
         cikti[dil][k] = v;
       }
     }
+  }
+  for (const dil of DILLER) {
+    const ana = kaynakOku(yolu(dil, 'Localizable'));
+    for (const k of LOCALIZABLE_ANAHTARLARI) {
+      const kac = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const m = new RegExp(`^\\s*"${kac}"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"\\s*;`, 'm').exec(ana);
+      if (!m) kirmizi(`${dil}/Localizable: "${k}" yok`);
+      const { tablo } = stringsAyristir(`"${k}" = "${m[1]}";`, `${dil}/Localizable`);
+      if (k in cikti[dil] && cikti[dil][k] !== tablo[k]) kirmizi(`${dil}: "${k}" iki tabloda farklı değerle`);
+      cikti[dil][k] = tablo[k];
+    }
+    sayim[`${dil}/Localizable(seçili)`] = LOCALIZABLE_ANAHTARLARI.length;
   }
   // Dil paritesi: TR'de olmayan anahtar EN'e düşer, ama iOS'ta da öyle mi ölçülür.
   const enK = Object.keys(cikti.en);

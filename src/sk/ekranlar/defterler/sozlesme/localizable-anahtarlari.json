@@ -1,0 +1,13 @@
+{
+  "not": "Defter ekranlarının kendi tablosu dışında iOS AppLocale.t ile ANA tablodan (Localizable.strings) okuduğu anahtarlar. dil-cikar.mjs yalnız bunları ana tablodan alır. stats.* = KanitRafiView (PROOF SKINS) · koken.gate.hint.* = KokenKapisi (SICIL detay perdesi).",
+  "anahtarlar": [
+    "stats.period.daily",
+    "stats.period.weekly",
+    "stats.period.monthly",
+    "stats.sealed.at",
+    "stats.sealed.pending",
+    "koken.gate.hint.drop",
+    "koken.gate.hint.rank",
+    "koken.gate.hint.none"
+  ]
+}

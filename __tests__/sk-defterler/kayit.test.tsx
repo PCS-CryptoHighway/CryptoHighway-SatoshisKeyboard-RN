@@ -69,6 +69,8 @@ const DEFTERLER: Record<string, string> = {
   dayLedger: 'sk-defter-gun-defteri',
   recordHall: 'sk-defter-recordhall',
   kazanimDolabi: 'sk-defter-dolap',
+  kazanimSicili: 'sk-defter-sicil',
+  kanitKozmetikleri: 'sk-defter-kanit',
 };
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
