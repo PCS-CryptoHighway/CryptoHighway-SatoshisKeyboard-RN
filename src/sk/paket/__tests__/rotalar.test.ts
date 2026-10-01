@@ -4,12 +4,11 @@
  */
 jest.mock('@env', () => ({ API_URL: undefined }), { virtual: true });
 
-import fs from 'fs';
-import path from 'path';
 import { PAKET_ROTASI, paketRotalari } from '../rotalar';
 import { SkPaketlerEkrani, SkPaketlerKoku } from '../SkPaketlerKoku';
-import { BOS_KOK_ROTASI, YOL_TABLOSU } from '../../kabuk/yol';
+import { BOS_KOK_ROTASI, YOL_TABANI } from '../../kabuk/yol';
 import { SK_YOLLAR, icindeAcilir } from '../../kabuk/sozlesme';
+import { SK_KABUK_ROTALARI } from '../../ekranlar/kayit';
 
 describe('paket rota grubu', () => {
   it('tek yol: skPacks → SkPaketler; yol kabuk sözleşmesinde var', () => {
@@ -21,10 +20,8 @@ describe('paket rota grubu', () => {
   it('ekran adı kayıtlı ekranlarla ve boş kök rotasıyla çakışmaz', () => {
     expect(paketRotalari.ekranlar).toEqual([{ ad: PAKET_ROTASI, component: SkPaketlerEkrani }]);
     expect(PAKET_ROTASI).not.toBe(BOS_KOK_ROTASI);
-    const nav = fs.readFileSync(path.resolve(__dirname, '../../../navigations/SkNavigator.tsx'), 'utf8');
-    const adlar = [...nav.matchAll(/name="([^"]+)"/g)].map(m => m[1]);
-    expect(adlar.length).toBeGreaterThan(10);
-    expect(adlar).not.toContain(PAKET_ROTASI);
+    expect(SK_KABUK_ROTALARI.length).toBeGreaterThan(10);
+    expect(SK_KABUK_ROTALARI).not.toContain(PAKET_ROTASI);
   });
 
   it('iOS PACKS\'i dünya içinde açar → gömülebilir kök hazır', () => {
@@ -33,7 +30,7 @@ describe('paket rota grubu', () => {
   });
 
   it('bağlanma hâli: A-13 öncesi dürüst boş kök (ⓘ packs.odds) ya da bu grubun rotası — üçüncüsü yok', () => {
-    const h = YOL_TABLOSU.skPacks;
+    const h = YOL_TABANI.skPacks;
     const bagli = h !== null && 'rota' in h && h.rota === PAKET_ROTASI;
     const bosKok = h !== null && 'bos' in h && h.bilgi === 'packs.odds';
     expect(bagli || bosKok).toBe(true);
