@@ -100,7 +100,7 @@ export const SifreGuncelle: React.FC = () => {
               onPress={degistir}
               style={[stil.dugme, { borderRadius: t.olcu.dugmeKosesi, backgroundColor: kapali ? t.renk.vurgu10 : t.renk.vurgu }]}
             >
-              <Yazi rol="dugme" renk={kapali ? 'soluk' : 'vurguUstu'} tekSatir>{aT('Change Your Password')}</Yazi>
+              <Yazi rol="dugme" renk={kapali ? 'soluk' : 'vurguUstu'} tekSatir>{aT('settings.password.title')}</Yazi>
             </Pressable>
           )}
         </View>
@@ -116,7 +116,7 @@ export const SifreGuncelle: React.FC = () => {
               setKapanis(null);
               navigation.goBack();
             }}
-            dugmeler={[{ etiket: aT('OK'), birincil: true, testID: 'ayar-sifre-basari-tamam', basildi: () => { setKapanis(null); navigation.goBack(); } }]}
+            dugmeler={[{ etiket: aT('common.ok'), birincil: true, testID: 'ayar-sifre-basari-tamam', basildi: () => { setKapanis(null); navigation.goBack(); } }]}
           />
           <UyariKarti
             gorunur={kapanis?.tur === 'hata'}
@@ -128,7 +128,7 @@ export const SifreGuncelle: React.FC = () => {
               setMevcut('');
             }}
             dugmeler={[
-              { etiket: aT('OK'), testID: 'ayar-sifre-hata-tamam', basildi: () => { setKapanis(null); setMevcut(''); } },
+              { etiket: aT('common.ok'), testID: 'ayar-sifre-hata-tamam', basildi: () => { setKapanis(null); setMevcut(''); } },
               { etiket: aT('settings.password.fault.action.mail'), birincil: true, testID: 'ayar-sifre-hata-eposta', basildi: () => { setKapanis(null); sifirlamaGonder(); } },
             ]}
           />
@@ -151,9 +151,9 @@ export const SifreGuncelle: React.FC = () => {
         </>
       }
     >
-      {girdi(aT('settings.password.current'), aT('Current Password'), mevcut, setMevcut, 'ayar-sifre-mevcut')}
-      {girdi(aT('settings.password.new'), aT('New Password'), yeni, setYeni, 'ayar-sifre-yeni', hataVar)}
-      {girdi(aT('settings.password.confirm'), aT('Confirm New Password'), tekrar, setTekrar, 'ayar-sifre-tekrar', hataVar)}
+      {girdi(aT('settings.password.current'), aT('settings.password.current'), mevcut, setMevcut, 'ayar-sifre-mevcut')}
+      {girdi(aT('settings.password.new'), aT('settings.password.new'), yeni, setYeni, 'ayar-sifre-yeni', hataVar)}
+      {girdi(aT('settings.password.confirm'), aT('settings.password.confirm'), tekrar, setTekrar, 'ayar-sifre-tekrar', hataVar)}
       <Yazi testID="ayar-sifre-uyusmazlik" rol="satirMetni" renk="zarar" style={hataVar ? null : stil.gizli}>
         {aT('auth.password.mismatch')}
       </Yazi>

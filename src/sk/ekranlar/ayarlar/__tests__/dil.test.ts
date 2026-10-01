@@ -44,7 +44,7 @@ const sablonAnahtarlari = () => {
     ...ch.map(c => `settings.graphics.ch.${c}`),
     ...Object.keys(dokum).flatMap(q => [`settings.graphics.preset.${q}`, `settings.graphics.preset.sub.${q}`]),
     ...Object.entries(dokum).flatMap(([q, n]) => Array.from({ length: n }, (_, i) => `settings.graphics.preset.d.${q}.${i + 1}`)),
-    ...['System', 'MarketPlace', 'Trade', 'Marketing', 'Social'],
+    ...['system', 'marketplace', 'trade', 'marketing', 'social'].map(k => `settings.notif.topic.${k}`),
   ];
 };
 

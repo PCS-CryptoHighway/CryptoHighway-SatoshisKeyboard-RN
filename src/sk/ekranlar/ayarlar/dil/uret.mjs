@@ -32,9 +32,11 @@ export const ANAHTARLAR = [
   // sayfa başlıkları (`.pageTitle`)
   'page.notifications', 'page.graphics', 'page.updatePassword', 'page.statistics',
   // ortak
-  'common.cancel', 'common.notNow', 'common.ok', 'common.settings', 'OK',
+  'common.cancel', 'common.notNow', 'common.ok', 'common.settings',
   // NotificationsSettingsView
-  'General', 'System', 'MarketPlace', 'Trade', 'Marketing', 'Social',
+  'General',
+  'settings.notif.topic.system', 'settings.notif.topic.marketplace', 'settings.notif.topic.trade',
+  'settings.notif.topic.marketing', 'settings.notif.topic.social',
   'settings.notif.push', 'settings.notif.pushHint', 'settings.notif.gameReminders',
   'settings.notif.streakReminder', 'settings.notif.streakReminderHint',
   'settings.notif.dailyReturn', 'settings.notif.dailyReturn.sub',
@@ -64,7 +66,7 @@ export const ANAHTARLAR = [
   ...PRESETLER.flatMap(p => Array.from({ length: DOKUM[p] }, (_, i) => `settings.graphics.preset.d.${p}.${i + 1}`)),
   // UpdatePasswordView + PasswordPolicy
   'settings.password.current', 'settings.password.new', 'settings.password.confirm',
-  'Current Password', 'New Password', 'Confirm New Password', 'Change Your Password',
+  'settings.password.title',
   'auth.password.mismatch', 'settings.password.tips.title', 'auth.password.tip.mix',
   'auth.password.tip.personalData', 'At least 8 characters.',
   'settings.password.success.title', 'settings.password.updated',

@@ -45,13 +45,13 @@ import {
   type Tercih,
 } from './servis';
 
-/** Ekrandaki beş konu, iOS sırasıyla (başlık = iOS `LocalizedStringKey`i). */
+/** Ekrandaki beş konu, iOS sırasıyla (başlık = iOS `topicRow(title: AppLocale.t(…))` anahtarı). */
 export const EKRAN_KONULARI = [
-  { kod: 'SYSTEM', baslik: 'System' },
-  { kod: 'MARKETPLACE', baslik: 'MarketPlace' },
-  { kod: 'TRADE', baslik: 'Trade' },
-  { kod: 'MARKETING', baslik: 'Marketing' },
-  { kod: 'SOCIAL', baslik: 'Social' },
+  { kod: 'SYSTEM', baslik: 'settings.notif.topic.system' },
+  { kod: 'MARKETPLACE', baslik: 'settings.notif.topic.marketplace' },
+  { kod: 'TRADE', baslik: 'settings.notif.topic.trade' },
+  { kod: 'MARKETING', baslik: 'settings.notif.topic.marketing' },
+  { kod: 'SOCIAL', baslik: 'settings.notif.topic.social' },
 ] as const;
 const EKRAN_KODLARI: readonly string[] = EKRAN_KONULARI.map(k => k.kod);
 

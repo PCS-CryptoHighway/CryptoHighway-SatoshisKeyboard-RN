@@ -167,7 +167,7 @@ describe('A-15 REST yolları', () => {
 
   it('bildirim konuları: ekran sırası ve kayıt kodları iOS’la aynı; gecikme 1.2 sn, teyit 2 sn', () => {
     const v = iOku('Components/Settings/NotificationsSettingsView.swift');
-    expect([...v.matchAll(/topicRow\(\s*title: "([^"]+)"/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.baslik));
+    expect([...v.matchAll(/topicRow\(\s*title: AppLocale\.t\("([^"]+)"\)/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.baslik));
     expect([...v.matchAll(/selectedTopics\.append\("([A-Z]+)"\)/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.kod));
     expect(v).toMatch(/now\(\) \+ 1\.2, execute: work/);
     expect(v).toMatch(/now\(\) \+ 2\.0\)/);
