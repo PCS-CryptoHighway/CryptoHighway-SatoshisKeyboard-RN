@@ -28,12 +28,13 @@ export const rotalar: SkGrupRotalari = {
     stanceChamber: { rota: 'SkSalonDurusOdasi' },
     showcaseManagement: { rota: 'SkSalonVitrin' },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: 'SkSalonOyunlar', component: OyunSalonuEkrani, options: ITIS },
-    { ad: 'SkSalonDojoKapisi', component: DojoKapisiEkrani, options: ITIS },
-    { ad: 'SkSalonDojoEvi', component: DojoEviEkrani, options: ITIS },
-    { ad: 'SkSalonDurusOdasi', component: DurusOdasiEkrani, options: ITIS },
-    { ad: 'SkSalonVitrin', component: VitrinEkrani, options: ITIS },
+    { ad: 'SkSalonOyunlar', get component() { return OyunSalonuEkrani; }, options: ITIS },
+    { ad: 'SkSalonDojoKapisi', get component() { return DojoKapisiEkrani; }, options: ITIS },
+    { ad: 'SkSalonDojoEvi', get component() { return DojoEviEkrani; }, options: ITIS },
+    { ad: 'SkSalonDurusOdasi', get component() { return DurusOdasiEkrani; }, options: ITIS },
+    { ad: 'SkSalonVitrin', get component() { return VitrinEkrani; }, options: ITIS },
   ],
   devralir: ['fightArena'],
 };

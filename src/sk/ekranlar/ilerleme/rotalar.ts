@@ -26,10 +26,11 @@ export const rotalar: SkGrupRotalari = {
     achievements: { rota: ILERLEME_ROTALARI.achievements },
     rewards: { rota: ILERLEME_ROTALARI.rewards },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: ILERLEME_ROTALARI.streakHub, component: StreakHubEkrani, options: { animation: 'slide_from_right' } },
-    { ad: ILERLEME_ROTALARI.dailyChallenge, component: GunlukGorevEkrani, options: { animation: 'slide_from_right' } },
-    { ad: ILERLEME_ROTALARI.achievements, component: BasarimlarEkrani, options: { animation: 'slide_from_right' } },
-    { ad: ILERLEME_ROTALARI.rewards, component: OdullerEkrani, options: { animation: 'slide_from_right' } },
+    { ad: ILERLEME_ROTALARI.streakHub, get component() { return StreakHubEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: ILERLEME_ROTALARI.dailyChallenge, get component() { return GunlukGorevEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: ILERLEME_ROTALARI.achievements, get component() { return BasarimlarEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: ILERLEME_ROTALARI.rewards, get component() { return OdullerEkrani; }, options: { animation: 'slide_from_right' } },
   ],
 };

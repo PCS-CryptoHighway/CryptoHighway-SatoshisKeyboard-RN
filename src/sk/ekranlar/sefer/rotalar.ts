@@ -19,8 +19,9 @@ export const rotalar: SkGrupRotalari = {
     sefer: { rota: SEFER_ROTASI },
     hunt: { rota: HUNT_ROTASI },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: SEFER_ROTASI, component: SeferEkrani, options: itilen },
-    { ad: HUNT_ROTASI, component: HuntEkrani, options: itilen },
+    { ad: SEFER_ROTASI, get component() { return SeferEkrani; }, options: itilen },
+    { ad: HUNT_ROTASI, get component() { return HuntEkrani; }, options: itilen },
   ],
 };

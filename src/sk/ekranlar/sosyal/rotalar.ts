@@ -18,9 +18,10 @@ export const rotalar: SkGrupRotalari = {
     worldChat: { rota: SOSYAL_ROTA.dunyaSohbeti },
     dmInbox: { rota: SOSYAL_ROTA.gelenKutusu },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: SOSYAL_ROTA.dunyaSohbeti, component: DunyaSohbetiEkrani, options: { animation: 'slide_from_right' } },
-    { ad: SOSYAL_ROTA.gelenKutusu, component: DmGelenKutusuEkrani, options: { animation: 'slide_from_right' } },
-    { ad: SOSYAL_ROTA.direktMesaj, component: DirektMesajEkrani, options: { animation: 'slide_from_right' } },
+    { ad: SOSYAL_ROTA.dunyaSohbeti, get component() { return DunyaSohbetiEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: SOSYAL_ROTA.gelenKutusu, get component() { return DmGelenKutusuEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: SOSYAL_ROTA.direktMesaj, get component() { return DirektMesajEkrani; }, options: { animation: 'slide_from_right' } },
   ],
 };

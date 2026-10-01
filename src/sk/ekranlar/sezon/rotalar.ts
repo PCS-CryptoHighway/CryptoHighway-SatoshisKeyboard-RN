@@ -27,10 +27,11 @@ export const rotalar: SkGrupRotalari = {
     liveEvents: { rota: SEZON_ROTALARI.liveEvents },
     vip: { rota: SEZON_ROTALARI.vip },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: SEZON_ROTALARI.highwayPass, component: HighwayPassEkrani },
-    { ad: SEZON_ROTALARI.liveEvents, component: EtkinlikTakvimiEkrani },
-    { ad: SEZON_ROTALARI.liveEventDetail, component: EtkinlikDetayEkrani },
-    { ad: SEZON_ROTALARI.vip, component: VipEkrani },
+    { ad: SEZON_ROTALARI.highwayPass, get component() { return HighwayPassEkrani; } },
+    { ad: SEZON_ROTALARI.liveEvents, get component() { return EtkinlikTakvimiEkrani; } },
+    { ad: SEZON_ROTALARI.liveEventDetail, get component() { return EtkinlikDetayEkrani; } },
+    { ad: SEZON_ROTALARI.vip, get component() { return VipEkrani; } },
   ],
 };

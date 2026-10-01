@@ -31,12 +31,13 @@ export const rotalar: SkGrupRotalari = {
     kazanimSicili: { rota: 'SkDefterlerSicil' },
     kanitKozmetikleri: { rota: 'SkDefterlerKanit' },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: 'SkDefterlerProving', component: ProvingEkrani, options: itilen },
-    { ad: 'SkDefterlerGunDefteri', component: GunDefteriEkrani, options: itilen },
-    { ad: 'SkDefterlerKayitSalonu', component: KayitSalonuEkrani, options: itilen },
-    { ad: 'SkDefterlerDolap', component: DolapEkrani, options: itilen },
-    { ad: 'SkDefterlerSicil', component: SicilEkrani, options: itilen },
-    { ad: 'SkDefterlerKanit', component: KanitEkrani, options: itilen },
+    { ad: 'SkDefterlerProving', get component() { return ProvingEkrani; }, options: itilen },
+    { ad: 'SkDefterlerGunDefteri', get component() { return GunDefteriEkrani; }, options: itilen },
+    { ad: 'SkDefterlerKayitSalonu', get component() { return KayitSalonuEkrani; }, options: itilen },
+    { ad: 'SkDefterlerDolap', get component() { return DolapEkrani; }, options: itilen },
+    { ad: 'SkDefterlerSicil', get component() { return SicilEkrani; }, options: itilen },
+    { ad: 'SkDefterlerKanit', get component() { return KanitEkrani; }, options: itilen },
   ],
 };

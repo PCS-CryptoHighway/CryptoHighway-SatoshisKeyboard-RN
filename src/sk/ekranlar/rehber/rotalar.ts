@@ -29,8 +29,9 @@ export const rotalar: SkGrupRotalari = {
     tutorials: { rota: REHBER_ROTASI },
     onboarding: { rota: ONBOARDING_ROTASI },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: REHBER_ROTASI, component: RehberEkrani, options: { animation: 'slide_from_right' } },
-    { ad: ONBOARDING_ROTASI, component: OnboardingEkrani, options: { animation: 'slide_from_right' } },
+    { ad: REHBER_ROTASI, get component() { return RehberEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: ONBOARDING_ROTASI, get component() { return OnboardingEkrani; }, options: { animation: 'slide_from_right' } },
   ],
 };

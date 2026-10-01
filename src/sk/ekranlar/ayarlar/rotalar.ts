@@ -22,10 +22,11 @@ export const rotalar: SkGrupRotalari = {
     updatePassword: { rota: 'SkAyarlarSifre' },
     userStats: { rota: 'SkAyarlarIstatistik' },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: 'SkAyarlarBildirim', component: BildirimAyarlari, options: itilen },
-    { ad: 'SkAyarlarGrafik', component: GrafikAyarlari, options: itilen },
-    { ad: 'SkAyarlarSifre', component: SifreGuncelle, options: itilen },
-    { ad: 'SkAyarlarIstatistik', component: Istatistik, options: itilen },
+    { ad: 'SkAyarlarBildirim', get component() { return BildirimAyarlari; }, options: itilen },
+    { ad: 'SkAyarlarGrafik', get component() { return GrafikAyarlari; }, options: itilen },
+    { ad: 'SkAyarlarSifre', get component() { return SifreGuncelle; }, options: itilen },
+    { ad: 'SkAyarlarIstatistik', get component() { return Istatistik; }, options: itilen },
   ],
 };

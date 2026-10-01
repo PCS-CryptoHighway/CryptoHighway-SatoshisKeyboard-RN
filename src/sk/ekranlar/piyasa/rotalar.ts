@@ -14,8 +14,9 @@ export const rotalar: SkGrupRotalari = {
     manipulation: { rota: 'SkPiyasaManipulation' },
     tokenLaunch: { rota: 'SkPiyasaTokenLaunch' },
   },
+  // `component` GETTER: ekran modülü kayıttan önce yüklenirse statik değer `undefined` yakalar (A-24 ölçümü; RN-2).
   ekranlar: [
-    { ad: 'SkPiyasaManipulation', component: ManipulationEkrani, options: { animation: 'slide_from_right' } },
-    { ad: 'SkPiyasaTokenLaunch', component: TokenLaunchEkrani, options: { animation: 'slide_from_right' } },
+    { ad: 'SkPiyasaManipulation', get component() { return ManipulationEkrani; }, options: { animation: 'slide_from_right' } },
+    { ad: 'SkPiyasaTokenLaunch', get component() { return TokenLaunchEkrani; }, options: { animation: 'slide_from_right' } },
   ],
 };
