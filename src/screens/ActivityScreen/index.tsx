@@ -1,5 +1,6 @@
-import { View, StyleSheet, Image, Text, ScrollView } from 'react-native';
-import { COLORS } from '../../theme/colors';
+import { View, Image, Text, ScrollView } from 'react-native';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { IMAGES } from '../../constants/images';
 import Spacer from '../../components/Spacer';
 import {
@@ -22,6 +23,8 @@ import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
 
 const ActivityScreen: React.FC = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
@@ -58,7 +61,7 @@ const ActivityScreen: React.FC = () => {
       style={[
         styles.content,
         {
-          backgroundColor: COLORS.surface2Active,
+          backgroundColor: r('zemin', K.surface2Active),
         },
       ]}
     >
@@ -112,7 +115,7 @@ const ActivityScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   content: {
     flex: 1,
   },
@@ -136,12 +139,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
-    color: COLORS.white,
-    backgroundColor: '#00000044',
+    color: r('metin', K.white),
+    backgroundColor: r('girdi', K.h00000044),
     borderRadius: moderateScale(10),
     paddingVertical: verticalScale(10),
     overflow: 'hidden',
   },
-});
+}));
 
 export default ActivityScreen;

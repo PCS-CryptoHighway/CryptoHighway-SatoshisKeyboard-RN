@@ -7,13 +7,16 @@ import Animated, {
   withTiming,
   withSpring,
 } from 'react-native-reanimated';
-import { styles } from './styles';
+import { useStyles } from './styles';
 import LFA from '../../../../components/LFA/LFA';
 import { useTranslation } from 'react-i18next';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
-import { COLORS } from '../../../../theme/colors';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 const LfaCard = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const combo = useLFAStore(state => state.combo);
   const clickCount = useLFAStore(state => state.clickCount);
@@ -82,12 +85,15 @@ const LfaCard = () => {
     };
   });
 
+  // Combo escalation colour: resolved on the JS thread (r is not a worklet)
+  let comboColor = r('metin', K.white);
+  if (combo >= 500) comboColor = r('kimlik', K.hEF4444); // Red for insane combo
+  else if (combo >= 200) comboColor = r('kimlik', K.lfaAmber); // Gold/Amber for huge combo
+  else if (combo >= 50) comboColor = r('kimlik', K.h06B6D4); // Cyan for big combo
+
   // Dynamic style for the combo text (Scale, Shake, Color escalation)
   const comboAnimatedStyle = useAnimatedStyle(() => {
-    let color = COLORS.white;
-    if (combo >= 500) color = '#EF4444'; // Red for insane combo
-    else if (combo >= 200) color = '#F59E0B'; // Gold/Amber for huge combo
-    else if (combo >= 50) color = '#06B6D4'; // Cyan for big combo
+    const color = comboColor;
 
     return {
       transform: [
@@ -112,7 +118,7 @@ const LfaCard = () => {
               <Animated.Text
                 style={[
                   styles.title,
-                  { color: COLORS.primary },
+                  { color: r('vurgu', K.primary) },
                   animatedStyle,
                 ]}
               >

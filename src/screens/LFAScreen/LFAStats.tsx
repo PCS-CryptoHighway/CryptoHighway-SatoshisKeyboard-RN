@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { formatNumberShort } from '../../utils/price';
 
 const GradientText = ({
@@ -39,6 +40,8 @@ const GradientText = ({
 };
 
 const LFAStats = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { data } = useUserLfaStats();
 
   const bestRank = useMemo(() => data?.best?.rank ?? '-', [data]);
@@ -53,14 +56,24 @@ const LFAStats = () => {
       <View style={styles.header}>
         <Text style={styles.sparkleIcon}>✨</Text>
         <GradientText
-          colors={[COLORS.lfaGold, COLORS.lfaEmerald, COLORS.lfaGold]}
+          colors={[
+            r('kimlik', K.lfaGold),
+            r('kimlik', K.lfaEmerald),
+            r('kimlik', K.lfaGold),
+          ]}
           text={t('lfa.stats.title')}
           style={styles.title}
         />
         <Text style={styles.sparkleIcon}>✨</Text>
       </View>
       <LinearGradient
-        colors={['transparent', COLORS.lfaGold, COLORS.lfaEmerald, COLORS.lfaGold, 'transparent']}
+        colors={[
+          'transparent',
+          r('kimlik', K.lfaGold),
+          r('kimlik', K.lfaEmerald),
+          r('kimlik', K.lfaGold),
+          'transparent',
+        ]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         style={styles.gradientDivider}
@@ -72,14 +85,22 @@ const LFAStats = () => {
             rank={bestRank}
             value={bestScore}
             title={t('lfa.stats.best')}
-            colors={[COLORS.neonBlue, COLORS.neonBlue3, COLORS.neonBlue4]}
+            colors={[
+              r('kimlik', K.neonBlue),
+              r('kimlik', K.neonBlue3),
+              r('kimlik', K.neonBlue4),
+            ]}
             isBest={true}
           />
           <StatItem
             rank={lastRank}
             value={lastScore}
             title={t('lfa.stats.last')}
-            colors={[COLORS.purpleStart, COLORS.purpleMid, COLORS.purpleEnd]}
+            colors={[
+              r('kimlik', K.purpleStart),
+              r('kimlik', K.purpleMid),
+              r('kimlik', K.purpleEnd),
+            ]}
             isBest={false}
           />
         </View>
@@ -105,6 +126,7 @@ const StatItem = ({
   colors: string[];
   isBest: boolean;
 }) => {
+  const styles = useStyles();
   return (
     <View style={styles.statItemContainer}>
       <GradientText text={title} colors={colors} style={styles.statItemTitle} />
@@ -127,10 +149,12 @@ const StatItem = ({
 };
 
 const SunCorner = () => {
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <View pointerEvents="none" style={styles.sunClip}>
       <LinearGradient
-        colors={['#FBBF24', '#F59E0B']}
+        colors={[r('kimlik', K.hFBBF24), r('kimlik', K.lfaAmber)]}
         start={{ x: 0.2, y: 0.2 }}
         end={{ x: 1, y: 1 }}
         style={styles.sun}
@@ -141,7 +165,7 @@ const SunCorner = () => {
 
 export default LFAStats;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     padding: moderateScale(8),
     width: '100%',
@@ -182,7 +206,7 @@ const styles = StyleSheet.create({
     width: horizontalScale(50),
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: COLORS.neonBlue2Alpha,
+    borderColor: r('cizgi', K.neonBlue2Alpha),
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -209,7 +233,7 @@ const styles = StyleSheet.create({
   rightContentText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   sunClip: {
@@ -223,7 +247,7 @@ const styles = StyleSheet.create({
     width: moderateScale(20),
     height: moderateScale(20),
     borderRadius: 999,
-    shadowColor: '#FBBF24',
+    shadowColor: r('golge', K.hFBBF24),
     elevation: 20,
   },
-});
+}));

@@ -1,11 +1,12 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
   },
@@ -31,8 +32,8 @@ export const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(11),
   },
-  idleValueDanger: { color: '#FF4500' },
-  statBoxCpsHot: { color: '#FF6B35' },
+  idleValueDanger: { color: r('kimlik', K.hFF4500) },
+  statBoxCpsHot: { color: r('kimlik', K.hFF6B35) },
 
   // ── Stats Card ──────────────────────────────────────────
   statsCard: {
@@ -68,20 +69,29 @@ export const styles = StyleSheet.create({
     fontSize: moderateScale(9),
   },
   // Combo box (purple)
-  statBoxCombo: { backgroundColor: '#7C3AED18', borderColor: '#7C3AED40' },
-  statBoxComboLabel: { color: '#A78BFA' },
-  statBoxComboValue: { color: '#DDD6FE' },
+  statBoxCombo: {
+    backgroundColor: r('kimlik', K.h7C3AED18),
+    borderColor: r('kimlik', K.h7C3AED40),
+  },
+  statBoxComboLabel: { color: r('kimlik', K.hA78BFA) },
+  statBoxComboValue: { color: r('kimlik', K.hDDD6FE) },
   // CPS box (fire orange)
-  statBoxCps: { backgroundColor: '#FF450018', borderColor: '#FF450040' },
-  statBoxCpsLabel: { color: '#FF6B35' },
-  statBoxCpsValue: { color: '#FED7AA' },
+  statBoxCps: {
+    backgroundColor: r('kimlik', K.hFF450018),
+    borderColor: r('kimlik', K.hFF450040),
+  },
+  statBoxCpsLabel: { color: r('kimlik', K.hFF6B35) },
+  statBoxCpsValue: { color: r('kimlik', K.hFED7AA) },
   // CPC box (blue)
-  statBoxCpc: { backgroundColor: '#00BFFF18', borderColor: '#00BFFF40' },
-  statBoxCpcLabel: { color: '#38BDF8' },
-  statBoxCpcValue: { color: '#BAE6FD' },
+  statBoxCpc: {
+    backgroundColor: r('kimlik', K.h00BFFF18),
+    borderColor: r('kimlik', K.h00BFFF40),
+  },
+  statBoxCpcLabel: { color: r('kimlik', K.h38BDF8) },
+  statBoxCpcValue: { color: r('kimlik', K.hBAE6FD) },
   // Section badge (purple)
-  sectionBadgePurple: { backgroundColor: '#7C3AED22' },
-  sectionBadgePurpleText: { color: '#A78BFA' },
+  sectionBadgePurple: { backgroundColor: r('kimlik', K.h7C3AED22) },
+  sectionBadgePurpleText: { color: r('kimlik', K.hA78BFA) },
 
   // ── Section header ──────────────────────────────────────
   sectionHeader: {
@@ -291,17 +301,17 @@ export const styles = StyleSheet.create({
   // ── Info Section ─────────────────────────────────────────
   infoDivider: {
     height: 1,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: r('cizgi', K.aFFFFFF_05),
     marginVertical: verticalScale(20),
   },
   infoTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
     marginBottom: verticalScale(12),
   },
   infoCard: {
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: r('kart', K.aFFFFFF_05),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     marginBottom: verticalScale(12),
@@ -309,13 +319,13 @@ export const styles = StyleSheet.create({
   infoCardTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: '#A78BFA',
+    color: r('menekse', K.hA78BFA),
     marginBottom: verticalScale(6),
   },
   infoCardText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: 'rgba(255,255,255,0.6)',
+    color: r('soluk', K.aFFFFFF_60),
     lineHeight: moderateScale(20),
   },
 
@@ -326,4 +336,4 @@ export const styles = StyleSheet.create({
     right: 0,
     alignItems: 'center',
   },
-});
+}));

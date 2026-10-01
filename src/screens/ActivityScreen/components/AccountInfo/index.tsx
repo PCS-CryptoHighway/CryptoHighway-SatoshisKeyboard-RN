@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Text, View, StyleSheet, Image, Pressable, Alert } from 'react-native';
+import { Text, View, Image, Pressable, Alert } from 'react-native';
 import { useProfile, useWallet } from '../../../../hook/profile/profile.hook';
 import Spacer from '../../../../components/Spacer';
 import {
@@ -7,7 +7,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { formatNumberShort } from '../../../../utils/price';
 import { useShowcaseQuery } from '../../hooks/useShowcase';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 
 const AccountInfo = () => {
+  const styles = useStyles();
   const { data: profile } = useProfile();
   const { data: wallet } = useWallet();
   const { data: showcase } = useShowcaseQuery();
@@ -87,6 +89,7 @@ const BadgeSlot = ({
   multiplier,
   onPress,
 }: BadgeSlotProps) => {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -122,6 +125,7 @@ type ShowcaseSlotProps = {
 };
 
 const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
+  const styles = useStyles();
   const { t } = useTranslation();
 
   const handlePress = () => {
@@ -147,7 +151,7 @@ const ShowcaseSlot = ({ item, emptyText }: ShowcaseSlotProps) => {
   );
 };
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -156,26 +160,26 @@ export const styles = StyleSheet.create({
     height: verticalScale(64),
     width: horizontalScale(72),
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: r('kart', K.aFFFFFF_10),
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)',
+    borderColor: r('cizgi', K.aFFFFFF_05),
     justifyContent: 'center',
     alignItems: 'center',
     padding: moderateScale(4),
   },
   badgeSlotActive: {
-    borderColor: '#FFD70066',
-    backgroundColor: 'rgba(255, 215, 0, 0.08)',
+    borderColor: r('kimlik', K.hFFD70066),
+    backgroundColor: r('kimlik', K.aFFD700_08),
   },
   name: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: COLORS.white + 'CC',
+    color: r('metinYumusak', K.white80),
   },
   balance: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(40),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   itemSection: {
     flexDirection: 'row',
@@ -186,7 +190,7 @@ export const styles = StyleSheet.create({
   itemName: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: COLORS.white + 'CC',
+    color: r('metinYumusak', K.white80),
     marginTop: verticalScale(4),
     textAlign: 'center',
   },
@@ -198,7 +202,7 @@ export const styles = StyleSheet.create({
   emptyText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white + '80',
+    color: r('solukIkincil', K.hFFFFFF80),
     textAlign: 'center',
   },
   // Badge slot
@@ -208,7 +212,7 @@ export const styles = StyleSheet.create({
   badgeMultiplierText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(11),
-    color: '#FFD700',
+    color: r('altinMetin', K.lfaGold),
     marginTop: verticalScale(2),
   },
   badgeLockIcon: {
@@ -217,7 +221,7 @@ export const styles = StyleSheet.create({
   badgeProgressText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(11),
-    color: COLORS.white + '80',
+    color: r('soluk', K.hFFFFFF80),
     marginTop: verticalScale(2),
   },
-});
+}));

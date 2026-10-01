@@ -1,10 +1,11 @@
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, Image, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { IMAGES } from '../../../../constants/images';
 import Spacer from '../../../../components/Spacer';
@@ -16,6 +17,7 @@ type SignalCardProps = {
 };
 
 const SignalCard = ({ onPress }: SignalCardProps) => {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { data } = useSignalPositions();
   const count = data?.count ?? 0;
@@ -42,10 +44,10 @@ const SignalCard = ({ onPress }: SignalCardProps) => {
 
 export default SignalCard;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingLeft: horizontalScale(16),
-    backgroundColor: COLORS.cyanDark,
+    backgroundColor: r('kart', K.cyanDark),
     marginHorizontal: horizontalScale(16),
     borderRadius: moderateScale(14),
   },
@@ -57,21 +59,21 @@ const styles = StyleSheet.create({
   title: {
     fontSize: moderateScale(17),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   description: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   divider: {
     height: horizontalScale(1),
-    backgroundColor: COLORS.white20,
+    backgroundColor: r('cizgi', K.white20),
   },
   openSignalText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginVertical: verticalScale(16),
   },
-});
+}));

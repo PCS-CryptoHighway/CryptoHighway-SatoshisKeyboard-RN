@@ -16,9 +16,10 @@ import {
   LaserTier,
 } from '../../store/LFA/LFA3Store';
 import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const LFALaserScreen = () => {
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const tick = useLFAGameStore(state => state.tick);

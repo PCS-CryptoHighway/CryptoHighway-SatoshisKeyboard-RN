@@ -1,15 +1,15 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: '#050A12',
+    backgroundColor: r('zemin', K.h050A12),
   },
   scrollContent: {
     paddingHorizontal: horizontalScale(16),
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
     marginVertical: verticalScale(20),
     marginHorizontal: horizontalScale(16),
   },
@@ -38,33 +38,33 @@ export const styles = StyleSheet.create({
   infoTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(12),
   },
   infoCard: {
-    backgroundColor: '#0A1628',
+    backgroundColor: r('kart', K.h0A1628),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     marginBottom: verticalScale(12),
     borderWidth: 1,
-    borderColor: 'rgba(0, 255, 255, 0.1)',
+    borderColor: r('cizgi', K.a00FFFF_10),
   },
   infoCardTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: '#00FFFF',
+    color: r('kimlik', K.h00FFFF),
     marginBottom: verticalScale(6),
   },
   infoCardText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: 'rgba(255, 255, 255, 0.6)',
+    color: r('soluk', K.aFFFFFF_60),
     lineHeight: moderateScale(20),
   },
   laserListTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: '#00FFFF',
+    color: r('kimlik', K.h00FFFF),
     marginTop: verticalScale(10),
     marginBottom: verticalScale(6),
   },
@@ -76,11 +76,11 @@ export const styles = StyleSheet.create({
   laserName: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   laserDetail: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
-});
+}));
