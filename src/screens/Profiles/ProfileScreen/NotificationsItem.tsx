@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -24,7 +25,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
   isDetail = false,
   isUnread = false,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const truncatedDescription = React.useMemo(() => {
     const words = description.split(' ');
@@ -40,7 +41,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
         style={[
           styles.notificationName,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >
@@ -52,7 +53,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
           style={[
             styles.title,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -62,7 +63,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
           style={[
             styles.description,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -71,7 +72,7 @@ const NotificationsItem: React.FC<NotificationsItemProps> = ({
       </View>
       {isUnread && (
         <View
-          style={[styles.unreadDot, { backgroundColor: theme.colors.error }]}
+          style={[styles.unreadDot, { backgroundColor: r('zarar', K.error) }]}
         />
       )}
     </View>

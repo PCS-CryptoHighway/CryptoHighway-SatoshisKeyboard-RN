@@ -15,19 +15,20 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
-import { sharedStyles } from '../shared/styles';
+import { useSharedStyles } from '../shared/styles';
 import { useRegPassword } from './hooks/useRegPassword';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegPassword'>;
 
 const RegPasswordScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const sharedStyles = useSharedStyles();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { password, setLocalPassword, passwordConfirm, setLocalPasswordConfirm, secureText, toggleSecure, secureTextConfirm, toggleSecureConfirm, isAllValid, onSubmit } = useRegPassword();
@@ -40,7 +41,7 @@ const RegPasswordScreen: React.FC<Props> = () => {
   const handleBlur = useCallback(() => setFocusedField(null), []);
 
   return (
-    <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
+    <View style={[sharedStyles.container, { backgroundColor: r('zemin', K.black2), paddingTop: insets.top }]}>
       <ScrollView
         contentContainerStyle={[sharedStyles.scrollContent, { paddingBottom: Math.max(insets.bottom, verticalScale(30)) }]}
         keyboardShouldPersistTaps="handled"
@@ -56,7 +57,7 @@ const RegPasswordScreen: React.FC<Props> = () => {
           <TextInput
             style={sharedStyles.textInput}
             placeholder={t('registration.password.placeholder')}
-            placeholderTextColor={COLORS.white40}
+            placeholderTextColor={r('solukIkincil', K.white40)}
             value={password}
             onChangeText={setLocalPassword}
             secureTextEntry={secureText}
@@ -76,7 +77,7 @@ const RegPasswordScreen: React.FC<Props> = () => {
           <TextInput
             style={sharedStyles.textInput}
             placeholder={t('registration.password.placeHolderAgain')}
-            placeholderTextColor={COLORS.white40}
+            placeholderTextColor={r('solukIkincil', K.white40)}
             value={passwordConfirm}
             onChangeText={setLocalPasswordConfirm}
             secureTextEntry={secureTextConfirm}
@@ -101,11 +102,11 @@ const RegPasswordScreen: React.FC<Props> = () => {
         </View>
       </ScrollView>
 
-      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: r('zemin', K.black2), paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
         <Button
           label={t('registration.password.button')}
           onPress={onSubmit}
-          color={isAllValid ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          color={isAllValid ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)] : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

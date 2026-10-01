@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -14,18 +13,24 @@ import {
   verticalScale,
 } from '../../../../../../utils/metrics';
 import { useMemo } from 'react';
+import {
+  ekranStili,
+  useRenk,
+  type RenkFn,
+} from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 
 // ── Color logic ──────────────────────────────────────────
-const getPnlColor = (pnl: number) => {
-  if (pnl === 0) return 'rgba(255, 255, 255, 0.5)';
-  if (pnl > 0) return '#32D77E';
-  return '#FF3B30';
+const getPnlColor = (pnl: number, r: RenkFn) => {
+  if (pnl === 0) return r('soluk', K.aFFFFFF_50);
+  if (pnl > 0) return r('kazanc', K.success);
+  return r('zarar', K.hFF3B30);
 };
 
-const getBgColor = (pnl: number) => {
-  if (pnl === 0) return 'rgba(255, 255, 255, 0.03)';
-  if (pnl > 0) return 'rgba(50, 215, 126, 0.06)';
-  return 'rgba(255, 59, 48, 0.06)';
+const getBgColor = (pnl: number, r: RenkFn) => {
+  if (pnl === 0) return r('kart', K.aFFFFFF_03);
+  if (pnl > 0) return r('kazanc', K.a32D77E_06, 0.06);
+  return r('zarar', K.aFF3B30_06, 0.06);
 };
 
 const formatPnl = (pnl: number): string => {
@@ -41,6 +46,8 @@ interface UPnlBarProps {
 }
 
 const UPnlBar = ({ onPress }: UPnlBarProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const { unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
   const { data: positionsData } = useMarketFeed('positions');
 
@@ -57,8 +64,8 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
   if (!hasPositions || openCount === 0) return null;
 
   const pnl = parseFloat(unrealizedPnlUsd) || 0;
-  const pnlColor = getPnlColor(pnl);
-  const bgColor = getBgColor(pnl);
+  const pnlColor = getPnlColor(pnl, r);
+  const bgColor = getBgColor(pnl, r);
 
   return (
     <Pressable
@@ -79,7 +86,7 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
 export default React.memo(UPnlBar);
 
 // ── Styles ───────────────────────────────────────────────
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -92,7 +99,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
-    color: 'rgba(255, 255, 255, 0.5)',
+    color: r('soluk', K.aFFFFFF_50),
   },
   value: {
     fontFamily: 'Inter-Bold',
@@ -105,12 +112,12 @@ const styles = StyleSheet.create({
   openCount: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: 'rgba(255, 255, 255, 0.4)',
+    color: r('solukIkincil', K.aFFFFFF_40),
   },
   chevron: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(10),
-    color: 'rgba(255, 255, 255, 0.3)',
+    color: r('solukIkincil', K.aFFFFFF_30),
     marginLeft: horizontalScale(4),
   },
-});
+}));

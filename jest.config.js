@@ -13,4 +13,7 @@ module.exports = {
     '\\.svg$': '<rootDir>/tools/jest/svg-stub.js',
   },
   testPathIgnorePatterns: ['/node_modules/', '/Arsiv/'],
+  // Kardeş depo (../Server · ../IOS) yoksa onu okuyan testler ⚪ ÖLÇÜLEMEDİ adıyla
+  // atlanır; raporcu bunları özetin altına ayrı sayar (tools/jest/olculemedi.js).
+  reporters: ['default', '<rootDir>/tools/jest/olculemediRaporcusu.js'],
 };

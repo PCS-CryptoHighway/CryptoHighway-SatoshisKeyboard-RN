@@ -1,22 +1,22 @@
-import { StyleSheet } from 'react-native';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.black2,
+    backgroundColor: r('zemin', K.black2),
   },
   content: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
   },
   sectionTitle: {
-    color: COLORS.white80,
+    color: r('metinYumusak', K.white80),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     marginBottom: verticalScale(10),
@@ -37,10 +37,10 @@ export const styles = StyleSheet.create({
   inventoryItem: {
     width: horizontalScale(92),
     minHeight: verticalScale(118),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: horizontalScale(12),
@@ -48,8 +48,8 @@ export const styles = StyleSheet.create({
     paddingVertical: moderateScale(10),
   },
   inventoryItemActive: {
-    borderColor: COLORS.cyan,
-    backgroundColor: COLORS.cyan10,
+    borderColor: r('vurgu', K.cyan),
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   inventoryImage: {
     width: moderateScale(52),
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
     marginBottom: verticalScale(10),
   },
   inventoryName: {
-    color: COLORS.white80,
+    color: r('metinYumusak', K.white80),
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
     lineHeight: moderateScale(14),
@@ -93,12 +93,12 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   statsContainer: {
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(16),
     padding: moderateScale(16),
     marginTop: verticalScale(8),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
   },
   statsRow: {
     flexDirection: 'row',
@@ -106,21 +106,21 @@ export const styles = StyleSheet.create({
     marginBottom: verticalScale(12),
   },
   statsLabel: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
   },
   statsValue: {
-    color: COLORS.white80,
+    color: r('metinYumusak', K.white80),
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
   statsValueHighlight: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
     fontFamily: 'Inter-Bold',
   },
   button: {
-    backgroundColor: COLORS.cyanDark,
+    backgroundColor: r('vurgu', K.cyanDark),
     borderRadius: moderateScale(12),
     height: verticalScale(48),
     justifyContent: 'center',
@@ -129,17 +129,17 @@ export const styles = StyleSheet.create({
     marginBottom: verticalScale(32),
   },
   buttonDisabled: {
-    backgroundColor: COLORS.white5,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white5),
+    borderColor: r('cizgi', K.white10),
     borderWidth: 1,
   },
   buttonText: {
-    color: COLORS.white,
+    color: r('vurguUstu', K.white),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
   },
   buttonTextDisabled: {
-    color: COLORS.textMutedDark,
+    color: r('solukIkincil', K.textMutedDark),
   },
   emptyContainer: {
     flex: 1,
@@ -148,10 +148,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(32),
   },
   emptyText: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
     textAlign: 'center',
     marginTop: verticalScale(16),
   },
-});
+}));

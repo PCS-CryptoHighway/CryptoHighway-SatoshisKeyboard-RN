@@ -1,7 +1,8 @@
 // src/screens/Profiles/AccountInfoScreen/EditAvatar.tsx
 import React, { useCallback } from 'react';
-import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { View, Image, TouchableOpacity } from 'react-native';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import Edit from '../../../assets/icons/edit.svg';
 import { AvatarSelectBody } from './AvatarSelectBody';
@@ -9,7 +10,8 @@ import { SheetAPI } from '../../../store/sheetStore';
 import { useProfile } from '../../../hook/profile/profile.hook';
 
 const EditAvatar = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const initialAvatarUrl = useProfile().data?.avatarUrl ?? '';
 
   const handleEditAvatar = useCallback(() => {
@@ -37,7 +39,7 @@ const EditAvatar = () => {
         style={[
           styles.editButton,
           {
-            backgroundColor: theme.colors.text.muted2,
+            backgroundColor: r('soluk', K.textMutedDark2),
           },
         ]}
         activeOpacity={0.7}
@@ -45,14 +47,14 @@ const EditAvatar = () => {
         <Edit
           width={horizontalScale(6)}
           height={horizontalScale(6)}
-          fill={theme.colors.surfaceVariant}
+          fill={r('zemin', K.surfaceDark4)}
         />
       </TouchableOpacity>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     width: horizontalScale(60),
     height: horizontalScale(60),
@@ -62,7 +64,7 @@ const styles = StyleSheet.create({
     width: horizontalScale(60),
     height: horizontalScale(60),
     borderRadius: horizontalScale(30),
-    backgroundColor: '#D9D9D9',
+    backgroundColor: r('girdi', K.hD9D9D9),
   },
   editButton: {
     position: 'absolute',
@@ -74,6 +76,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-});
+}));
 
 export default EditAvatar;

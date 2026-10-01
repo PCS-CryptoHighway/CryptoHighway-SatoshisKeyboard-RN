@@ -1,22 +1,22 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: '#031822',
+    backgroundColor: r('zemin', K.black2),
   },
   scrollContent: {
     paddingHorizontal: horizontalScale(16),
     paddingBottom: verticalScale(40),
   },
   heroCard: {
-    backgroundColor: '#00917D',
+    backgroundColor: r('kart', K.h00917D),
     borderRadius: moderateScale(20),
     padding: moderateScale(24),
     alignItems: 'center',
@@ -25,13 +25,13 @@ export const styles = StyleSheet.create({
   heroTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(28),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(8),
   },
   heroSubtitle: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: '#FFFFFF99',
+    color: r('soluk', K.white60),
     textAlign: 'center',
     marginBottom: verticalScale(20),
   },
@@ -42,18 +42,18 @@ export const styles = StyleSheet.create({
   comboLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: '#FFFFFF80',
+    color: r('soluk', K.hFFFFFF80),
     letterSpacing: 2,
   },
   comboValue: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(48),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   comboSuffix: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: '#00FFD1',
+    color: r('kimlik', K.h00FFD1),
   },
   lfaContainer: {
     marginTop: verticalScale(8),
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     marginBottom: verticalScale(24),
   },
   statCard: {
-    backgroundColor: '#00000033',
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     alignItems: 'center',
@@ -74,14 +74,14 @@ export const styles = StyleSheet.create({
   statLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     letterSpacing: 1,
     marginBottom: verticalScale(4),
   },
   statValue: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   infoSection: {
     marginTop: verticalScale(16),
@@ -89,11 +89,11 @@ export const styles = StyleSheet.create({
   infoTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(12),
   },
   infoCard: {
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     marginBottom: verticalScale(12),
@@ -101,18 +101,18 @@ export const styles = StyleSheet.create({
   infoCardTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: '#00FFD1',
+    color: r('kimlik', K.h00FFD1),
     marginBottom: verticalScale(6),
   },
   infoCardText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     lineHeight: moderateScale(20),
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
     marginVertical: verticalScale(20),
   },
-});
+}));

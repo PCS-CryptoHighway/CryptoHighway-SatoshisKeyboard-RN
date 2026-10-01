@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { istemciYollari, eslesir } = require('./istemci-yollari');
 const { rotaTablosu } = require('./rotalar-uret');
+const { kosullu } = require('../../../tools/jest/kardesDepo');
 
 const SRC = path.resolve(__dirname, '../..');
 const snapshot = require('./server-rotalar.json');
@@ -55,7 +56,7 @@ describe('REST sözleşmesi (RN → Server)', () => {
   // bayatlasa bile bugünkü sunucuya karşı ölçülür. Yoksa "ölçülemedi".
   const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
   const canliVar = fs.existsSync(path.join(serverDir, 'src', 'app.ts'));
-  (canliVar ? it : it.skip)(`canlı Server kaynağına karşı da uyar (${serverDir})`, () => {
+  kosullu(canliVar, 'Server')(`canlı Server kaynağına karşı da uyar (${serverDir})`, () => {
     const canli = rotaTablosu(serverDir);
     expect(canli.cozulemeyen).toEqual([]);
     const canliKeys = canli.rotalar.map(r => r.key);

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useMemo, useCallback } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 // ── Character Pool ──────────────────────────────────────────
 const KATAKANA =
@@ -40,6 +42,7 @@ interface MatrixColumnProps {
 }
 
 const MatrixColumn = ({ x, screenHeight }: MatrixColumnProps) => {
+  const r = useRenk();
   const columnRef = useRef<ColumnData>(initColumn(screenHeight));
   const [, forceUpdate] = React.useState(0);
   const frameRef = useRef<number>(0);
@@ -109,7 +112,7 @@ const MatrixColumn = ({ x, screenHeight }: MatrixColumnProps) => {
                 top: charY,
                 fontSize: col.fontSize,
                 lineHeight: lineHeight,
-                color: isHead ? '#FFFFFF' : '#33FFEB',
+                color: isHead ? r('kimlik', K.white) : r('kimlik', K.h33FFEB),
                 opacity: charOpacity,
                 fontWeight: isHead ? 'bold' : '500',
               },

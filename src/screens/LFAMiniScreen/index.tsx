@@ -7,9 +7,10 @@ import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const LFAMiniScreen = () => {
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const combo = useLFAStore(state => state.combo);

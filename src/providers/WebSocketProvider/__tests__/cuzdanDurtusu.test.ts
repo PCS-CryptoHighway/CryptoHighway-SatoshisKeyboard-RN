@@ -2,7 +2,8 @@
 /**
  * `sk:wallet` dürtüsü: bakiye REST'ten yeniden okunur, payload'dan sayı
  * okunmaz. Sebep listesi ve şema Server kaynağından (salt okunur) nöbetlenir;
- * sunucu deposu bulunamazsa KIRMIZI ("ölçülemedi" yeşil sayılmaz).
+ * Server klasörü yoksa ⚪ ölçülemedi (atlanır, yeşil sayılmaz); klasör var
+ * ama dosya yoksa KIRMIZI (tools/jest/kardesDepo.ts).
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -12,13 +13,12 @@ import {
   cuzdanDurtusunuIsle,
   cuzdanSorgulari,
 } from '../cuzdanDurtusu';
+import { kardes, olcumluBlok } from '../../../../tools/jest/kardesDepo';
 
 const kok = path.resolve(__dirname, '../../../..');
-const adaylar = [process.env.SK_SERVER_DIR, path.resolve(kok, '..', 'Server')].filter(
-  (x): x is string => !!x,
-);
+const serverDepo = kardes('Server');
 const SOKET = 'src/features/sk-cuzdan/cuzdan.socket.ts';
-const serverDizini = adaylar.find(d => fs.existsSync(path.join(d, SOKET)));
+const serverDizini = serverDepo.dizin(SOKET);
 const oku = (goreli: string) =>
   serverDizini ? fs.readFileSync(path.join(serverDizini, goreli), 'utf8') : '';
 const sirali = (xs: Iterable<string>) => Array.from(new Set(xs)).sort();
@@ -96,8 +96,8 @@ describe('sk:wallet dürtüsü → cüzdan REST yeniden okuma', () => {
     expect(cuzdanSorgulari('u').map(k => k[0])).toEqual(['wallet', 'user-item-by-code', 'user-items']);
   });
 
-  describe('Server aynası (salt okunur)', () => {
-    it('Server deposu bulundu (yoksa ölçülemedi = kırmızı)', () => {
+  olcumluBlok(serverDepo)('Server aynası (salt okunur)', () => {
+    it('Server deposunda cuzdan.socket.ts bulundu (klasör var, dosya yok = kırmızı)', () => {
       expect(serverDizini).toBeDefined();
     });
 

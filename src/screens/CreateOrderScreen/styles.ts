@@ -1,15 +1,15 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.black2,
+    backgroundColor: r('zemin', K.black2),
   },
   header: {
     flexDirection: 'row',
@@ -21,7 +21,7 @@ export default StyleSheet.create({
   headerTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   scrollContent: {
     paddingHorizontal: horizontalScale(16),
@@ -33,7 +33,7 @@ export default StyleSheet.create({
     paddingBottom: verticalScale(24),
     paddingTop: verticalScale(12),
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
+    borderTopColor: r('cizgi', K.white10),
   },
   submitButton: {
     height: verticalScale(52),
@@ -44,6 +44,8 @@ export default StyleSheet.create({
   submitLabel: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));
+
+export default useStyles;

@@ -1,4 +1,5 @@
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import styles from './styles';
@@ -30,7 +31,7 @@ type FilterItemProps = FilterProps & {
 };
 
 const FilterItem = ({ value, onChange, focused }: FilterItemProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   return (
     <Pressable
@@ -38,7 +39,7 @@ const FilterItem = ({ value, onChange, focused }: FilterItemProps) => {
         styles.filterItem,
         {
           borderBottomWidth: focused ? 2 : 0,
-          borderBottomColor: theme.colors.secondary,
+          borderBottomColor: r('vurgu', K.secondary),
         },
       ]}
       onPress={() => onChange(value)}
@@ -48,7 +49,7 @@ const FilterItem = ({ value, onChange, focused }: FilterItemProps) => {
           styles.filterText,
           {
             fontFamily: focused ? 'Inter-Bold' : 'Inter-Medium',
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >

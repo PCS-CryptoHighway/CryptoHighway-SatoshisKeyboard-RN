@@ -1,0 +1,154 @@
+/**
+ * Terminalin sayı ve ad biçimleri (A-9) — iOS karşılıkları BİREBİR:
+ *   · `dolar` · `isaretli` · `kisa` · `yuzde` · `fiyat`  ← `SKSanalDolar`
+ *   · `kaldiracYazisi` · `klavyeAdi` · `kademe`          ← `SKKlavyeMerdiveni` · `SKAjan.kademe`
+ *   · `once` · `tarihMs`                                 ← `SKZamanYazisi`
+ *
+ * Yerel ayar SABİT (`en_US_POSIX`: virgül binlik, nokta ondalık, yarım
+ * yukarı). Hermes'in `toLocaleString`ine güvenilmez (A-10 ölçülemedi
+ * listesi); biçim elle kurulur, cihaz diline göre kaymaz.
+ *
+ * "P1X" adı hiçbir yerde görünmez (h.34; kaynak izi BK6RHSEH'nin SK yarısı).
+ */
+
+const gruplu = (tam: string): string => tam.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/** `abs(x)`i `basamak` ondalıkla, yarım YUKARI (sıfırdan uzağa), gruplu yazar. */
+export const sabitOndalik = (x: number, basamak: number): string => {
+  // `1.005 × 100 = 100.4999…` tuzağı: ondalık kaydırma üs gösterimiyle yapılır
+  // (ikili çarpım yok), böylece yarım gerçekten YUKARI gider.
+  const kaydir = (v: number, us: number) => {
+    const [govde, ust = '0'] = String(v).split('e');
+    return Number(`${govde}e${Number(ust) + us}`);
+  };
+  const yuvarlanmis = kaydir(Math.round(kaydir(Math.abs(x), basamak)), -basamak);
+  const [tam, ondalik] = yuvarlanmis.toFixed(basamak).split('.');
+  return ondalik ? `${gruplu(tam)}.${ondalik}` : gruplu(tam);
+};
+
+/** `$81,100.00` · eksi işareti yalnız sıfır olmayan negatifte. */
+export const dolar = (usd: number): string => {
+  if (!Number.isFinite(usd)) return '—';
+  const s = sabitOndalik(usd, 2);
+  return (usd < 0 && s !== '0.00' ? '-' : '') + '$' + s;
+};
+
+/** `+$12.40` / `-$3.10` (PnL). */
+export const isaretli = (usd: number): string => {
+  if (!Number.isFinite(usd)) return '—';
+  return (usd >= 0 ? '+' : '-') + '$' + sabitOndalik(usd, 2);
+};
+
+/** `+1.25%` / `-0.40%`. */
+export const yuzde = (pct: number): string => {
+  if (!Number.isFinite(pct)) return '—';
+  return (pct >= 0 ? '+' : '-') + Math.abs(pct).toFixed(2) + '%';
+};
+
+/** iOS `SKSanalDolar.fiyatBasamagi`. */
+export const fiyatBasamagi = (f: number): number => {
+  const p = Math.abs(f);
+  if (p >= 1000) return 2;
+  if (p >= 1) return 3;
+  if (p >= 0.01) return 5;
+  return 8;
+};
+
+/** Piyasa fiyatı: `$81,100.00` · `$1.234` · `$0.33210`. */
+export const fiyat = (f: number): string => {
+  if (!Number.isFinite(f)) return '—';
+  return (f < 0 ? '-' : '') + '$' + sabitOndalik(f, fiyatBasamagi(f));
+};
+
+/** iOS `formatToShortNumber` (kayıp yönü: AŞAĞI; 1000 altı tam ya da ≤ 2 ondalık, aşağı). */
+export const kisaSayi = (num: number): string => {
+  if (Number.isNaN(num)) return '0';
+  const mutlak = Math.abs(num);
+  if (mutlak < 1000) {
+    if (Math.floor(num) === num) return String(Math.trunc(num));
+    const asagi = Math.floor(num * 100) / 100;
+    return String(Number(asagi.toFixed(2)));
+  }
+  const ekler = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N'];
+  let kat = Math.floor(Math.log10(mutlak) / 3);
+  if (kat >= ekler.length) kat = ekler.length - 1;
+  if (kat < 0) kat = 0;
+  let yuvarlanmis = Math.floor((num / 1000 ** kat) * 10) / 10;
+  if (yuvarlanmis >= 1000) yuvarlanmis = 999.9;
+  else if (yuvarlanmis <= -1000) yuvarlanmis = -999.9;
+  const s = yuvarlanmis.toFixed(1);
+  return (s.endsWith('.0') ? s.slice(0, -2) : s) + ekler[kat];
+};
+
+/** `$1.2M` — iOS `SKSanalDolar.kisa` (1000 altında aşağı tam). */
+export const kisa = (usd: number): string => {
+  if (!Number.isFinite(usd)) return '—';
+  const govde = kisaSayi(Math.abs(usd) < 1000 ? Math.floor(usd) : usd);
+  return govde.startsWith('-') ? '-$' + govde.slice(1) : '$' + govde;
+};
+
+// ── Klavye merdiveni (iOS `SKKlavyeMerdiveni`) ─────────────────────────
+export type Kademe = 'standard' | 'paragon' | 'ancient' | 'legendary' | 'ancient-legendary' | 'primal' | 'pal';
+
+export const BANTLAR: ReadonlyArray<{ id: Kademe; ad: string; baslangic: number; bitis: number }> = [
+  { id: 'standard', ad: 'Standard', baslangic: 1, bitis: 2 },
+  { id: 'paragon', ad: 'Paragon', baslangic: 2, bitis: 10 },
+  { id: 'ancient', ad: 'Ancient', baslangic: 10, bitis: 25 },
+  { id: 'legendary', ad: 'Legendary', baslangic: 25, bitis: 50 },
+  { id: 'ancient-legendary', ad: 'Ancient Legendary', baslangic: 50, bitis: 125 },
+  { id: 'primal', ad: 'Primal', baslangic: 125, bitis: 250 },
+  { id: 'pal', ad: 'Primal Ancient Legendary', baslangic: 250, bitis: 250 },
+];
+
+/** `2.0x` */
+export const kaldiracYazisi = (x: number): string => `${x.toFixed(1)}x`;
+
+/** iOS `SKAjan.kademe(kaldirac:)` — sunucunun kaldıracından bant. */
+export const kademe = (x: number | null | undefined): Kademe | null => {
+  if (x == null || !(x > 0)) return null;
+  for (const b of BANTLAR) if (x >= b.baslangic && (x < b.bitis || b.id === 'pal')) return b.id;
+  return null;
+};
+
+/** iOS `SKKlavyeMerdiveni.klavyeAdi` (artı bugün 0: kuşanılan klavye M2'de). */
+export const klavyeAdi = (k: Kademe, arti = 0): string =>
+  k === 'pal'
+    ? "Satoshi's Keyboard Primal Ancient Legendary"
+    : `Satoshi's Keyboard ${BANTLAR.find(b => b.id === k)!.ad} +${arti}`;
+
+// ── Zaman (iOS `SKZamanYazisi`) ────────────────────────────────────────
+/** ISO-8601 → ms; çözülemezse `null` (uydurma tarih yok). */
+export const tarihMs = (iso: string | null | undefined): number | null => {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  return Number.isFinite(t) ? t : null;
+};
+
+/** "3m" · "2h" · "1d" · "now" (`simdiMetni` dil tablosundan gelir). */
+export const once = (iso: string, simdiMetni: string, simdi = Date.now()): string => {
+  const t = tarihMs(iso);
+  if (t === null) return '—';
+  const sn = Math.max(0, Math.floor((simdi - t) / 1000));
+  if (sn < 60) return simdiMetni;
+  if (sn < 3600) return `${Math.floor(sn / 60)}m`;
+  if (sn < 86_400) return `${Math.floor(sn / 3600)}h`;
+  return `${Math.floor(sn / 86_400)}d`;
+};
+
+/** Oyuncu yazımı → sayı: "1,250.50" · "1250,5" · "1250" (iOS `SKTerminalDurumu.sayi`). */
+export const girdiSayisi = (s: string): number | null => {
+  const t = s.replace(/\s/g, '');
+  if (!t) return null;
+  const v = t.lastIndexOf(',');
+  const n = t.lastIndexOf('.');
+  let temiz: string;
+  if (v >= 0 && (n < 0 || v > n)) {
+    // Son ayraç virgül: ondalıktır; noktalar binliktir.
+    temiz = t.slice(0, v).replace(/[.,]/g, '') + '.' + t.slice(v + 1).replace(/[.,]/g, '');
+  } else {
+    temiz = t.replace(/,/g, '');
+  }
+  if (!/^\d*\.?\d*$/.test(temiz) || temiz === '.' || temiz === '') return null;
+  const d = Number(temiz);
+  return Number.isFinite(d) && d >= 0 ? d : null;
+};

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useMemo, useCallback, useState } from 'react'
 import {
   Modal,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -23,12 +22,15 @@ import { useCryptoContentController } from './hooks/useCryptoContentController';
 import { useCryptoContentStore } from './stores/cryptoContent.store';
 import TradesFilter from './components/TradesFilter';
 import Button from '../../../../components/Button';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useTerminalStore } from '../../store/terminalStore';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 
 const CryptoContent = () => {
+  const r = useRenk();
+  const sheetStyles = useSheetStyles();
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const { navigateTo, navigation } = useAppNavigation();
   const { data: wallet } = useWallet();
@@ -111,19 +113,31 @@ const CryptoContent = () => {
             style={[styles.actionButton, styles.actionButtonText]}
             label={'S'}
             onPress={() => handleTrade('SHORT')}
-            color={[COLORS.tradeSellDim, COLORS.tradeSell]}
+            color={[
+              r('zarar', K.tradeSellDim, 0.2),
+              r('zarar', K.tradeSell),
+            ]}
           />
           <Button
             style={[styles.actionButton, styles.actionButtonText]}
             label={'L'}
             onPress={() => handleTrade('LONG')}
-            color={[COLORS.tradeBuyDim, COLORS.tradeBuy]}
+            color={[
+              r('kazanc', K.tradeBuyDim, 0.2),
+              r('kazanc', K.tradeBuy),
+            ]}
           />
         </View>
         <Spacer height={verticalScale(12)} />
       </View>
     ),
-    [handleChartTouchEnd, handleChartTouchStart, handleTrade, handleOpenRealize],
+    [
+      handleChartTouchEnd,
+      handleChartTouchStart,
+      handleTrade,
+      handleOpenRealize,
+      r,
+    ],
   );
 
   const stickyHeader = useMemo(() => <TradesFilter />, []);
@@ -196,14 +210,14 @@ const CryptoContent = () => {
 
 export default React.memo(CryptoContent);
 
-const sheetStyles = StyleSheet.create({
+const useSheetStyles = ekranStili(r => ({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: r('perde', K.a000000_55),
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#0A0E12',
+    backgroundColor: r('derinlik', K.h0A0E12),
     borderTopLeftRadius: moderateScale(24),
     borderTopRightRadius: moderateScale(24),
     paddingHorizontal: horizontalScale(24),
@@ -215,7 +229,7 @@ const sheetStyles = StyleSheet.create({
     width: moderateScale(40),
     height: moderateScale(4),
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: r('cizgi', K.aFFFFFF_20),
     marginBottom: verticalScale(20),
   },
   icon: {
@@ -225,14 +239,14 @@ const sheetStyles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
     textAlign: 'center',
     marginBottom: verticalScale(8),
   },
   desc: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
-    color: 'rgba(255,255,255,0.7)',
+    color: r('metinYumusak', K.aFFFFFF_70),
     textAlign: 'center',
     lineHeight: moderateScale(22),
     marginBottom: verticalScale(24),
@@ -240,7 +254,7 @@ const sheetStyles = StyleSheet.create({
   },
   button: {
     width: '100%',
-    backgroundColor: '#2DD4A8',
+    backgroundColor: r('vurgu', K.h2DD4A8),
     borderRadius: moderateScale(14),
     paddingVertical: verticalScale(14),
     alignItems: 'center',
@@ -248,6 +262,6 @@ const sheetStyles = StyleSheet.create({
   buttonText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(15),
-    color: '#0A0E12',
+    color: r('vurguUstu', K.h0A0E12),
   },
-});
+}));

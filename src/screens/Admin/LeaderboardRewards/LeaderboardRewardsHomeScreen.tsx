@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getRewardConfigs,
   getDistributions,
@@ -26,6 +28,7 @@ import {
 
 const LeaderboardRewardsHomeScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -67,7 +70,7 @@ const LeaderboardRewardsHomeScreen = () => {
   }, [isFocused]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Leaderboard & Rewards"
         onBack={() => navigation.goBack()}
@@ -89,7 +92,7 @@ const LeaderboardRewardsHomeScreen = () => {
           theme={theme}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : (
             <View style={styles.metricsRow}>
               <MetricChip
@@ -105,7 +108,7 @@ const LeaderboardRewardsHomeScreen = () => {
             </View>
           )}
           {errorMessage ? (
-            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
               {errorMessage}
             </Text>
           ) : null}
@@ -115,7 +118,7 @@ const LeaderboardRewardsHomeScreen = () => {
           title="Reward Configs"
           description="Define reward tiers per leaderboard and period type."
           eyebrow="CONFIGS"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('RewardConfigsList')}
         />
@@ -123,7 +126,7 @@ const LeaderboardRewardsHomeScreen = () => {
           title="Distribution History"
           description="View past reward distributions and their results."
           eyebrow="HISTORY"
-          accent={theme.colors.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('DistributionsList')}
         />
@@ -131,7 +134,7 @@ const LeaderboardRewardsHomeScreen = () => {
           title="Manual Distribution"
           description="Trigger reward distribution for a specific leaderboard period."
           eyebrow="DISTRIBUTE"
-          accent={theme.colors.success}
+          accent={r('kazanc', K.success)}
           theme={theme}
           onPress={() => navigation.navigate('ManualDistribution')}
         />

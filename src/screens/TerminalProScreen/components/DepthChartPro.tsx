@@ -6,7 +6,9 @@
 import React, { memo, useMemo } from 'react';
 import { View, Text } from 'react-native';
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
 interface DepthChartProProps {
@@ -17,6 +19,8 @@ interface DepthChartProProps {
 const BAR_COUNT = 20;
 
 const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
+  const r = useRenk();
+  const styles = useStyles();
   const chartData = useMemo(() => {
     // Aggregate quantities for visualization
     const bidBars: number[] = [];
@@ -88,7 +92,7 @@ const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
         ))}
 
         {/* Center Divider */}
-        <View style={{ width: 2, backgroundColor: PRO_COLORS.border, marginHorizontal: 4 }} />
+        <View style={{ width: 2, backgroundColor: r('cizgi', K.h27272A), marginHorizontal: 4 }} />
 
         {/* Ask Bars (right side) */}
         {chartData.askBars.map((height, index) => (
@@ -109,13 +113,13 @@ const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
         <Text style={styles.depthChartLabel}>
           ${chartData.minBidPrice.toFixed(2)}
         </Text>
-        <Text style={[styles.depthChartLabel, { color: PRO_COLORS.buyGreen }]}>
+        <Text style={[styles.depthChartLabel, { color: r('kazanc', K.h00DC82) }]}>
           BID
         </Text>
-        <Text style={[styles.depthChartLabel, { color: PRO_COLORS.textSecondary }]}>
+        <Text style={[styles.depthChartLabel, { color: r('metinYumusak', K.hA1A1AA) }]}>
           |
         </Text>
-        <Text style={[styles.depthChartLabel, { color: PRO_COLORS.sellRed }]}>
+        <Text style={[styles.depthChartLabel, { color: r('zarar', K.hFF4757) }]}>
           ASK
         </Text>
         <Text style={styles.depthChartLabel}>

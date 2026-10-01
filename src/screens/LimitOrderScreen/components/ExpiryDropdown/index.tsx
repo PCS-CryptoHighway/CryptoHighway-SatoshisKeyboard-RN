@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { LimitExpiryPreset } from '../../../TerminalScreen/store/terminalStore';
-import styles from './styles';
+import useStyles from './styles';
 
 interface ExpiryMenuItem {
   key: LimitExpiryPreset;
@@ -37,6 +37,7 @@ const ExpiryDropdown = ({
   onSelect,
   onClose,
 }: ExpiryDropdownProps) => {
+  const styles = useStyles();
   const handleSelect = useCallback(
     (key: LimitExpiryPreset) => {
       onSelect(key);

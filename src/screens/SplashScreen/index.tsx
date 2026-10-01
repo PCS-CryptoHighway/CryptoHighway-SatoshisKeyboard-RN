@@ -3,11 +3,14 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, Dimensions, StyleSheet, View, Platform } from 'react-native';
 import Video from 'react-native-video';
 import { useAppStore } from '../../store/appStore';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { createUILogger } from '../../utils/logger';
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 
 export default function SplashScreen() {
+  const styles = useStyles();
   const setSplashFinished = useAppStore(s => s.setSplashFinished);
   const [ready, setReady] = useState(false);
   const opacity = useRef(new Animated.Value(0)).current;
@@ -81,14 +84,15 @@ export default function SplashScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+// Açılış videosunun siyah zemini markanın parçası: kabuktan bağımsız (kimlik).
+const useStyles = ekranStili(r => ({
   container: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 9999,
-    backgroundColor: 'black', // ölçü oturana kadar güvenli
+    backgroundColor: r('kimlik', K.dark), // ölçü oturana kadar güvenli
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'black',
+    backgroundColor: r('kimlik', K.dark),
   },
-});
+}));

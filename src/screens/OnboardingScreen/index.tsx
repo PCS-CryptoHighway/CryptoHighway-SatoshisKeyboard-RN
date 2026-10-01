@@ -15,10 +15,10 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import GradientText from '../../components/GradientText';
 import Button from '../../components/Button';
 import { AuthParamList } from '../../navigations/types';
-import { COLORS } from '../../theme/colors';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../utils/metrics';
-import styles from './styles';
+import useStyles from './styles';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -46,7 +46,8 @@ type Props = NativeStackScreenProps<AuthParamList, 'Onboarding'>;
 
 const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'onboarding' });
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const [activeIndex, setActiveIndex] = useState(0);
 
   const viewabilityConfig = useRef({
@@ -77,7 +78,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
           <GradientText
             fontSize={moderateScale(34)}
             fontFamily="Inter-Bold"
-            color={['#00F5A0', '#00D9F5']}
+            color={[r('kimlik', K.h00F5A0), r('kimlik', K.h00D9F5)]}
             style={styles.title}>
             {t('title')}
           </GradientText>
@@ -85,7 +86,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       </View>
     ),
-    [t],
+    [t, styles, r],
   );
 
   const keyExtractor = useCallback(
@@ -104,7 +105,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <StatusBar
         translucent
         backgroundColor="transparent"
@@ -138,7 +139,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
         <Button
           label={t('register')}
           onPress={handleRegister}
-          color={['#00FFE6', COLORS.dark2]}
+          color={[r('kimlik', K.h00FFE6), r('kimlik', K.dark2)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },
@@ -150,7 +151,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
         <Button
           label={t('login')}
           onPress={handleLogin}
-          color={['transparent', COLORS.white]}
+          color={['transparent', r('metin', K.white)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

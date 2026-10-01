@@ -20,13 +20,16 @@ import {
   useRefinementBlueprints,
 } from '../../hook/refinement/useRefinement';
 import { RefinementItem } from './types';
-import { styles } from './styles';
+import { useStyles } from './styles';
 import AnvilMechanic from './components/AnvilMechanic';
 import RefinementStats from './components/RefinementStats';
 import { IMAGES } from '../../constants/images';
-import { COLORS } from '../../theme/colors';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 const RefinementScreen = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { top } = useSafeAreaInsets();
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
@@ -171,7 +174,7 @@ const RefinementScreen = () => {
             {t('refinement.yourItems', 'Your Items')}
           </Text>
           {isLoadingInventory || isLoadingBlueprints ? (
-            <ActivityIndicator color={COLORS.cyan} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           ) : userItems.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyText}>
@@ -229,7 +232,7 @@ const RefinementScreen = () => {
           disabled={!isItemOnAnvil || isRefining || !previewData}
         >
           {isRefining ? (
-            <ActivityIndicator color="#000" />
+            <ActivityIndicator color={r('vurguUstu', K.dark)} />
           ) : (
             <Text
               style={[

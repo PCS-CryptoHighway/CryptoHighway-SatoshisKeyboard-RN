@@ -18,7 +18,8 @@ import { useFiyatGrafigi } from '../../../../../../providers/Price/useFiyatGrafi
 import { PazarAraligi } from '../../../../../../providers/Price/araliklar';
 import { mumKovaBoyu, mumlaraCevir } from '../../../../../../providers/Price/grafikVerisi';
 import { OFFLINE_ETIKETI } from '../../../../../../hook/useLiveTicker';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { moderateScale } from '../../../../../../utils/metrics';
 
 export const GRAFIK_KLASORU = 'file:///android_asset/charts/';
@@ -57,6 +58,8 @@ const yerelAdi = (dil: string | undefined) => (dil?.startsWith('tr') ? 'tr-TR' :
 
 const FiyatGrafigi = ({ sembol, aralik, tip = 'cizgi', gorunum, style }: Props) => {
   const { i18n } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const webRef = useRef<WebView>(null);
   const [hazir, setHazir] = useState(false);
   const [sayfaHatasi, setSayfaHatasi] = useState<string | null>(null);
@@ -127,7 +130,7 @@ const FiyatGrafigi = ({ sembol, aralik, tip = 'cizgi', gorunum, style }: Props) 
         source={{ uri: GRAFIK_SAYFASI }}
         originWhitelist={['file://*']}
         allowFileAccess
-        onShouldStartLoadWithRequest={r => r.url.startsWith(GRAFIK_KLASORU)}
+        onShouldStartLoadWithRequest={istek => istek.url.startsWith(GRAFIK_KLASORU)}
         style={[styles.web, !hazir && styles.gizli]}
         scrollEnabled={false}
         bounces={false}
@@ -140,7 +143,7 @@ const FiyatGrafigi = ({ sembol, aralik, tip = 'cizgi', gorunum, style }: Props) 
       />
       {yukleniyorGoster && (
         <View style={styles.ortala} pointerEvents="none">
-          <ActivityIndicator size="large" color={COLORS.cyan} />
+          <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
         </View>
       )}
       {offline && (
@@ -154,7 +157,7 @@ const FiyatGrafigi = ({ sembol, aralik, tip = 'cizgi', gorunum, style }: Props) 
 
 export default React.memo(FiyatGrafigi);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   kap: { flex: 1, overflow: 'hidden', position: 'relative' },
   web: { flex: 1, backgroundColor: 'transparent' },
   gizli: { opacity: 0 },
@@ -165,9 +168,9 @@ const styles = StyleSheet.create({
   },
   rozetYeri: { position: 'absolute', top: 6, left: 6 },
   rozet: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(10),
     letterSpacing: moderateScale(10) * 0.15,
   },
-});
+}));

@@ -4,14 +4,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   createItem,
   getCategories,
@@ -79,6 +79,8 @@ const INITIAL_FORM: ItemFormState = {
 
 const ItemFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isEdit = route.params.mode === 'edit';
   const editingItemId = isEdit ? route.params.itemId : undefined;
   const initialEditItem = isEdit ? route.params.initialItem : undefined;
@@ -258,7 +260,7 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={isEdit ? 'Edit Item' : 'Create Item'}
         onBack={() => navigation.goBack()}
@@ -286,8 +288,8 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
           >
             {isEdit ? (
               <View style={styles.referenceRow}>
-                <Text style={[styles.referenceLabel, { color: theme.colors.text.muted }]}>Item Code</Text>
-                <Text style={[styles.referenceValue, { color: theme.colors.onBackground }]}>{form.itemCode}</Text>
+                <Text style={[styles.referenceLabel, { color: r('soluk', K.textMutedDark) }]}>Item Code</Text>
+                <Text style={[styles.referenceValue, { color: r('metin', K.white2) }]}>{form.itemCode}</Text>
               </View>
             ) : null}
           </HeroCard>
@@ -449,7 +451,7 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -461,9 +463,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
     padding: horizontalScale(14),
     borderRadius: moderateScale(16),
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(6),
   },
   referenceLabel: {
@@ -475,9 +477,9 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
-});
+}));
 
 export default ItemFormScreen;

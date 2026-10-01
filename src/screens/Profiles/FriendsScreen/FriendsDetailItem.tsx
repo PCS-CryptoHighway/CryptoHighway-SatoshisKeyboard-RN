@@ -1,7 +1,8 @@
 // FriendsDetailItem.tsx
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -20,14 +21,14 @@ const FriendsDetailItem: React.FC<FriendsDetailItemProps> = ({
   avatar,
   onDelete,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
+          backgroundColor: r('kart', K.surfaceDark),
         },
       ]}
     >
@@ -44,7 +45,7 @@ const FriendsDetailItem: React.FC<FriendsDetailItemProps> = ({
         style={[
           styles.username,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >
@@ -61,7 +62,7 @@ const FriendsDetailItem: React.FC<FriendsDetailItemProps> = ({
         <Close
           width={horizontalScale(20)}
           height={horizontalScale(20)}
-          fill={theme.colors.text.muted2}
+          fill={r('soluk', K.textMutedDark2)}
         />
       </TouchableOpacity>
     </View>

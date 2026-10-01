@@ -3,13 +3,13 @@ import {
   FlatList,
   ListRenderItemInfo,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getDeliveries } from '../../../services/admin/notificationManagement/notificationManagement.service';
 import { AdminNotificationDelivery } from '../../../services/admin/notificationManagement/notificationManagement.types';
 import {
@@ -26,21 +26,23 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getDeliveryStatusColors = (status: string, theme: any) => {
+const getDeliveryStatusColors = (status: string, r: RenkFn) => {
   if (status === 'SENT' || status === 'DELIVERED') {
-    return { backgroundColor: theme.colors.primaryDark, textColor: theme.colors.primary };
+    return { backgroundColor: r('vurgu', K.primaryDark, 0.2), textColor: r('vurgu', K.cyan) };
   }
   if (status === 'FAILED') {
-    return { backgroundColor: theme.colors.errorOpacity, textColor: theme.colors.error };
+    return { backgroundColor: r('zarar', K.errorOpacity, 0.4), textColor: r('zarar', K.error) };
   }
   if (status === 'SENDING') {
-    return { backgroundColor: theme.colors.primaryDark, textColor: theme.colors.secondary };
+    return { backgroundColor: r('amber', K.primaryDark, 0.2), textColor: r('amber', K.secondary) };
   }
-  return { backgroundColor: COLORS.white10, textColor: theme.colors.text.muted };
+  return { backgroundColor: r('girdi', K.white10), textColor: r('soluk', K.textMutedDark) };
 };
 
 const DeliveryLogScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [deliveries, setDeliveries] = useState<AdminNotificationDelivery[]>([]);
   const [loading, setLoading] = useState(false);
@@ -70,20 +72,20 @@ const DeliveryLogScreen = () => {
   );
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminNotificationDelivery>) => {
-    const statusColors = getDeliveryStatusColors(item.status, theme);
+    const statusColors = getDeliveryStatusColors(item.status, r);
 
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
             <Text
-              style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+              style={[styles.cardTitle, { color: r('metin', K.white2) }]}
               numberOfLines={1}
             >
               {item.title}
             </Text>
             <Text
-              style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}
+              style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}
               numberOfLines={2}
             >
               {item.body}
@@ -135,7 +137,7 @@ const DeliveryLogScreen = () => {
 
         {item.errorMessage ? (
           <Text
-            style={[styles.errorText, { color: theme.colors.error }]}
+            style={[styles.errorText, { color: r('zarar', K.error) }]}
             numberOfLines={2}
           >
             {item.errorCode ? `[${item.errorCode}] ` : ''}{item.errorMessage}
@@ -149,7 +151,7 @@ const DeliveryLogScreen = () => {
   const failedCount = deliveries.filter(d => d.status === 'FAILED').length;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Delivery Log"
         onBack={() => navigation.goBack()}
@@ -167,7 +169,7 @@ const DeliveryLogScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadDeliveries('refresh')}
           />
@@ -220,7 +222,7 @@ const DeliveryLogScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -238,9 +240,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -281,6 +283,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default DeliveryLogScreen;

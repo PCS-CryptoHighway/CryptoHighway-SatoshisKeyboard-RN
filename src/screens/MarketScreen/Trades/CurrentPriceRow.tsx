@@ -1,7 +1,8 @@
 import React, { memo, useRef, useEffect } from 'react';
 import { View, Text } from 'react-native';
-import { baseTradeCardStyles } from './BaseTradeCard';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useBaseTradeCardStyles } from './BaseTradeCard';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useLiveTicker } from '../../../hook/useLiveTicker';
 
 type CurrentPriceRowProps = {
@@ -14,7 +15,8 @@ type PriceDirection = 'up' | 'down' | 'neutral';
 
 export const CurrentPriceRow = memo(
   ({ label, symbol, initialPrice }: CurrentPriceRowProps) => {
-    const { theme } = useTheme();
+    const r = useRenk();
+    const baseTradeCardStyles = useBaseTradeCardStyles();
     const { price, formattedPrice, isFallback, durum } = useLiveTicker(symbol);
 
     // Yön ve fiyat takibi için Ref'ler (Re-render tetiklemeden hafızada tutmak için)
@@ -45,15 +47,15 @@ export const CurrentPriceRow = memo(
     // --- Renk Belirleme ---
     const getColor = () => {
       if (isFallback) {
-        return theme.colors.onBackground;
+        return r('metin', K.white2);
       }
       switch (direction) {
         case 'up':
-          return theme.colors.tradeBuy; // Yeşil
+          return r('kazanc', K.tradeBuy); // Yeşil
         case 'down':
-          return theme.colors.tradeSell; // Kırmızı
+          return r('zarar', K.tradeSell); // Kırmızı
         default:
-          return theme.colors.onBackground;
+          return r('metin', K.white2);
       }
     };
 

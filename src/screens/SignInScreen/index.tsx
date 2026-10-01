@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import BackHeader from '../../components/BackHeader';
 import Spacer from '../../components/Spacer';
 import Button from '../../components/Button';
-import { COLORS } from '../../theme/colors';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { verticalScale, moderateScale } from '../../utils/metrics';
 import LoginForm from './components/LoginForm';
 import { useLoginForm } from './hooks/useLoginForm';
 import { EarlyBirdBanner } from '../../components/Auth/EarlyBirdBanner';
-import styles from './styles';
+import useStyles from './styles';
 import SocialSectionV2 from '../../components/Auth/SocialSectionV2';
 import SocialButtonV2 from '../../components/Auth/SocialButtonV2';
 import { useAuthApple } from '../../hook/useAuthApple';
@@ -24,7 +24,8 @@ type Props = NativeStackScreenProps<AuthParamList, 'SignIn'>;
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
   const apple = useAuthApple();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const {navigateTo} = useAppNavigation();
   const insets = useSafeAreaInsets();
   const {
@@ -59,7 +60,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     <View
       style={[
         styles.container,
-        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+        { backgroundColor: r('zemin', K.black2), paddingTop: insets.top },
       ]}>
       <ScrollView
         contentContainerStyle={[
@@ -114,13 +115,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     >
       <View style={{
         paddingHorizontal: moderateScale(16), // mevcut padding ne ise
-        backgroundColor: theme.colors.background,
+        backgroundColor: r('zemin', K.black2),
       }}>
         <Button
           label={t('signin.signin')}
           onPress={handleSubmit(onSubmit)}
           loading={loading}
-          color={isFormFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          color={isFormFilled ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)] : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

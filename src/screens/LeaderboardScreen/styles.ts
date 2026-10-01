@@ -4,14 +4,15 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
     paddingTop: verticalScale(16),
-    backgroundColor: '#031822',
+    backgroundColor: r('zemin', K.black2),
   },
   pickerContainer: {
     flexDirection: 'row',
@@ -27,12 +28,12 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: horizontalScale(16),
     borderRadius: moderateScale(12),
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
   },
   pickerText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   dropdownOverlay: {
     ...StyleSheet.absoluteFillObject,
@@ -45,7 +46,7 @@ export default StyleSheet.create({
     right: 0,
     marginTop: verticalScale(4),
     zIndex: 11,
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(20),
     paddingVertical: verticalScale(4),
   },
@@ -55,15 +56,15 @@ export default StyleSheet.create({
   },
   optionItemBorder: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.white5,
+    borderTopColor: r('cizgi', K.white5),
   },
   optionText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(15),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   optionTextSelected: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   flowIconContainer: {
     justifyContent: 'center',
@@ -71,4 +72,6 @@ export default StyleSheet.create({
     width: horizontalScale(42),
     borderBottomWidth: verticalScale(1),
   },
-});
+}));
+
+export default useStyles;

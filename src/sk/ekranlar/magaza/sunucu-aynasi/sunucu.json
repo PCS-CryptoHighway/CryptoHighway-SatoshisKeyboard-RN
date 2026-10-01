@@ -1,0 +1,92 @@
+{
+  "kaynak": "Server sk @ 07838f36",
+  "uretici": "src/sk/ekranlar/magaza/sunucu-aynasi/uret.mjs",
+  "paketKatalogu": [
+    "key",
+    "appleProductId",
+    "googleProductId",
+    "name",
+    "description",
+    "gold",
+    "itemsJson",
+    "founderWindowHours"
+  ],
+  "kurucuTeklifi": [
+    "available",
+    "serverNow",
+    "windowEndsAt",
+    "pack"
+  ],
+  "kurucuPaketi": [
+    "key",
+    "appleProductId",
+    "name",
+    "description",
+    "gold",
+    "items",
+    "priceUsd"
+  ],
+  "kurucuAnahtari": "genesis_founder",
+  "topup": [
+    "id",
+    "currency",
+    "amount",
+    "googleProductId",
+    "appleProductId",
+    "defaultPrice",
+    "defaultPriceCurrency"
+  ],
+  "vipDurumu": [
+    "available",
+    "tier",
+    "tierName",
+    "lifetimePoints",
+    "frameMotif",
+    "color",
+    "monthlyStipendGold",
+    "activePerksEnabled",
+    "nextTier",
+    "pointsIntoTier",
+    "pointsForNextTier",
+    "tiers"
+  ],
+  "siraDurumu": [
+    "available",
+    "weekKey",
+    "orders",
+    "me",
+    "feed",
+    "vanguard",
+    "lastWin",
+    "crests"
+  ],
+  "abonelikPlani": [
+    "id",
+    "name",
+    "duration",
+    "tierLevel",
+    "roleToAssignId",
+    "storeProductId",
+    "googleProductId",
+    "appleProductId"
+  ],
+  "h2oKapisi": {
+    "semsiye": "SK_BOOTSTRAP_ENABLED",
+    "modul": "SK_IAP_H2O_ENABLED",
+    "kaynak": "skAcikMi && skModulAcikMi",
+    "kapaliKodu": "PRODUCT_NOT_DELIVERABLE"
+  },
+  "h2oUrunleri": [
+    "com.cryptohighway.h2o_tier_1",
+    "com.cryptohighway.h2o_tier_2",
+    "com.cryptohighway.h2o_tier_3"
+  ],
+  "paketAnahtarlari": [
+    "genesis_founder",
+    "season_2__premium_pass",
+    "season_3__premium_pass",
+    "season_launch_1__premium_pass",
+    "starter_099",
+    "starter_499"
+  ]
+}

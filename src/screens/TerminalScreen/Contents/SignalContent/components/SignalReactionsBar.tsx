@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -7,6 +7,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../../utils/metrics';
 import { useSignalReactions, useReactToSignal } from '../hooks/signal.hook';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 const VALID_EMOJIS = ['⚡️', '🪖', '🔥'] as const;
 
@@ -20,6 +22,7 @@ type EmojiButtonProps = {
 };
 
 const EmojiButton = memo(({ emoji, count, reacted, onPress }: EmojiButtonProps) => {
+  const styles = useStyles();
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -55,6 +58,7 @@ type SignalReactionsBarProps = {
 };
 
 const SignalReactionsBar = ({ signalId }: SignalReactionsBarProps) => {
+  const styles = useStyles();
   const { data: reactions } = useSignalReactions(signalId);
   const { mutate: react } = useReactToSignal(signalId ?? '');
 
@@ -91,27 +95,27 @@ const SignalReactionsBar = ({ signalId }: SignalReactionsBarProps) => {
 
 export default memo(SignalReactionsBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(12),
     paddingVertical: verticalScale(10),
     paddingHorizontal: horizontalScale(16),
-    backgroundColor: '#00000033',
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(12),
   },
   emojiButton: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(6),
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: r('girdi', K.aFFFFFF_08),
     paddingHorizontal: horizontalScale(14),
     paddingVertical: verticalScale(8),
     borderRadius: moderateScale(32),
   },
   emojiButtonReacted: {
-    backgroundColor: 'rgba(45, 212, 168, 0.15)',
+    backgroundColor: r('kazanc', K.a2DD4A8_15, 0.15),
   },
   emojiText: {
     fontSize: moderateScale(18),
@@ -119,9 +123,9 @@ const styles = StyleSheet.create({
   countText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   countTextReacted: {
-    color: '#2DD4A8',
+    color: r('kazanc', K.h2DD4A8),
   },
-});
+}));

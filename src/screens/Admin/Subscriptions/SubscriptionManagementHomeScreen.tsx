@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getSubscriptionPlans,
   getAdminUserSubscriptions,
@@ -26,6 +28,7 @@ import {
 
 const SubscriptionManagementHomeScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -76,7 +79,7 @@ const SubscriptionManagementHomeScreen = () => {
   }, [isFocused]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Subscription Management"
         onBack={() => navigation.goBack()}
@@ -97,7 +100,7 @@ const SubscriptionManagementHomeScreen = () => {
           theme={theme}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : (
             <View style={styles.metricsRow}>
               <MetricChip
@@ -113,7 +116,7 @@ const SubscriptionManagementHomeScreen = () => {
             </View>
           )}
           {errorMessage ? (
-            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
               {errorMessage}
             </Text>
           ) : null}
@@ -123,7 +126,7 @@ const SubscriptionManagementHomeScreen = () => {
           title="Subscription Plans"
           description="Create and review subscription plan definitions linked to store products and roles."
           eyebrow="PLANS"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('SubscriptionPlansList')}
         />
@@ -131,7 +134,7 @@ const SubscriptionManagementHomeScreen = () => {
           title="User Subscriptions"
           description="Assign, update and cancel user subscriptions manually."
           eyebrow="SUBSCRIPTIONS"
-          accent={theme.colors.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('UserSubscriptionsList')}
         />

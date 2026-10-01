@@ -1,0 +1,22 @@
+{
+  "ios": "origin/sk @ 4e6228ded9eb07703438e2937451a257c6db875d",
+  "tablolar": {
+    "en/Proving": 31,
+    "en/DayLedger": 41,
+    "en/RecordHall": 80,
+    "en/Locker": 25,
+    "en/Kanit": 35,
+    "en/Sicil": 28,
+    "en/WhatRemains": 32,
+    "tr/Proving": 31,
+    "tr/DayLedger": 41,
+    "tr/RecordHall": 80,
+    "tr/Locker": 25,
+    "tr/Kanit": 35,
+    "tr/Sicil": 28,
+    "tr/WhatRemains": 32,
+    "en/Localizable(seçili)": 8,
+    "tr/Localizable(seçili)": 8
+  },
+  "trEksik": []
+}

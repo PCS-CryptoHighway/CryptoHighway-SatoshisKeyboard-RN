@@ -8,21 +8,24 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
-import { sharedStyles, fpSharedStyles } from '../shared/styles';
-import styles from './styles';
+import { useSharedStyles, useFpSharedStyles } from '../shared/styles';
+import useStyles from './styles';
 import { useFPEmail } from './hooks/useFPEmail';
 
 type Props = NativeStackScreenProps<ForgotPasswordParamList, 'FPEmail'>;
 
 const FPEmailScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const sharedStyles = useSharedStyles();
+  const fpSharedStyles = useFpSharedStyles();
   const insets = useSafeAreaInsets();
+  const styles = useStyles();
   const { goBack, navigateTo } = useAppNavigation();
   const {
     email,
@@ -40,7 +43,7 @@ const FPEmailScreen: React.FC<Props> = () => {
     <View
       style={[
         sharedStyles.container,
-        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+        { backgroundColor: r('zemin', K.black2), paddingTop: insets.top },
       ]}
     >
       <ScrollView
@@ -73,7 +76,7 @@ const FPEmailScreen: React.FC<Props> = () => {
           <TextInput
             style={sharedStyles.textInput}
             placeholder={t('forgotPasswordFlow.email.placeholder')}
-            placeholderTextColor={COLORS.white40}
+            placeholderTextColor={r('solukIkincil', K.white40)}
             value={email}
             onChangeText={text => {
               setLocalEmail(text);
@@ -99,7 +102,7 @@ const FPEmailScreen: React.FC<Props> = () => {
         style={[
           sharedStyles.bottomContainer,
           {
-            backgroundColor: theme.colors.background,
+            backgroundColor: r('zemin', K.black2),
             paddingBottom:
               (Platform.OS === 'ios' ? keyboardHeight : 0) ||
               Math.max(insets.bottom, verticalScale(16)),
@@ -112,8 +115,8 @@ const FPEmailScreen: React.FC<Props> = () => {
           loading={loading}
           color={
             isFilled
-              ? [COLORS.cyan, COLORS.dark2]
-              : [COLORS.cyan10, COLORS.white40]
+              ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)]
+              : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]
           }
           style={[fpSharedStyles.buttonStyle, fpSharedStyles.buttonTextStyle]}
         />

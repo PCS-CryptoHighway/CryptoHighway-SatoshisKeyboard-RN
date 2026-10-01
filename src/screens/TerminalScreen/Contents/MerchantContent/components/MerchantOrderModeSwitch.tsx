@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../../utils/metrics';
 import { OrderMode } from '../../../store/terminalStore';
 
@@ -12,6 +13,7 @@ type MerchantOrderModeSwitchProps = {
 
 const MerchantOrderModeSwitch = ({ mode, onChange }: MerchantOrderModeSwitchProps) => {
   const { t } = useTranslation();
+  const styles = useStyles();
 
   return (
     <View style={styles.container}>
@@ -37,11 +39,11 @@ const MerchantOrderModeSwitch = ({ mode, onChange }: MerchantOrderModeSwitchProp
 
 export default React.memo(MerchantOrderModeSwitch);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     height: verticalScale(30),
     borderRadius: moderateScale(10),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     padding: moderateScale(3),
     flexDirection: 'row',
     alignSelf: 'flex-start',
@@ -54,15 +56,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   activeButton: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   text: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   activeText: {
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

@@ -4,7 +4,8 @@ import Logo from '../../components/Logo';
 import { horizontalScale } from '../../utils/metrics';
 import styles from './styles';
 import React from 'react';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button';
 import { FooterAgreement } from '../../components/Auth/FooterAgreement';
@@ -16,14 +17,14 @@ import OrSeperator from '../../components/Auth/OrSeperator';
 type NavigationProps = NativeStackScreenProps<AuthParamList, 'Welcome'>;
 
 const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation(undefined, { keyPrefix: 'welcome' });
 
   return (
     <AppContainer>
       <View style={styles.container}>
         <Logo size={horizontalScale(100)} style={styles.logo} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.title, { color: r('metin', K.white2) }]}>
           {t('title')}
         </Text>
         <View style={styles.buttonContainer}>
@@ -32,14 +33,14 @@ const WelcomeScreen: React.FC<NavigationProps> = ({ navigation }) => {
             onPress={() => {
               navigation.navigate('SignIn', { transition: 'slide_from_right' });
             }}
-            color={[theme.colors.surface, theme.colors.onSurface]}
+            color={[r('vurgu', K.surfaceDark), r('vurguUstu', K.white)]}
           />
           <Button
             label={t('button.signup')}
             onPress={() => {
               navigation.navigate('Registration', { screen: 'RegEmail' });
             }}
-            color={[theme.colors.surface, theme.colors.onSurface]}
+            color={[r('vurgu', K.surfaceDark), r('vurguUstu', K.white)]}
           />
         </View>
         <OrSeperator />

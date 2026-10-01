@@ -7,13 +7,19 @@ import Animated, {
   withTiming,
   withSpring,
 } from 'react-native-reanimated';
-import { styles } from './styles';
+import { useStyles } from './styles';
 import LFA from '../../../../components/LFA/LFA';
 import { useTranslation } from 'react-i18next';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
-import { COLORS } from '../../../../theme/colors';
+import { useRenk, useSkIcinde } from '../../../../sk/ekran/tema';
+import { SkBilgiDugmesi } from '../../../../sk/bilgi/SkBilgiDugmesi';
+import { K } from '../../../../sk/ekran/klasik';
 
 const LfaCard = () => {
+  const r = useRenk();
+  // SK: iki katman — açıklama cümlesi yüzeyden kalkar, ⓘ `ch.activity.lfa`ya gider.
+  const sk = useSkIcinde();
+  const styles = useStyles();
   const { t } = useTranslation();
   const combo = useLFAStore(state => state.combo);
   const clickCount = useLFAStore(state => state.clickCount);
@@ -82,12 +88,15 @@ const LfaCard = () => {
     };
   });
 
+  // Combo escalation colour: resolved on the JS thread (r is not a worklet)
+  let comboColor = r('metin', K.white);
+  if (combo >= 500) comboColor = r('kimlik', K.hEF4444); // Red for insane combo
+  else if (combo >= 200) comboColor = r('kimlik', K.lfaAmber); // Gold/Amber for huge combo
+  else if (combo >= 50) comboColor = r('kimlik', K.h06B6D4); // Cyan for big combo
+
   // Dynamic style for the combo text (Scale, Shake, Color escalation)
   const comboAnimatedStyle = useAnimatedStyle(() => {
-    let color = COLORS.white;
-    if (combo >= 500) color = '#EF4444'; // Red for insane combo
-    else if (combo >= 200) color = '#F59E0B'; // Gold/Amber for huge combo
-    else if (combo >= 50) color = '#06B6D4'; // Cyan for big combo
+    const color = comboColor;
 
     return {
       transform: [
@@ -102,7 +111,14 @@ const LfaCard = () => {
     <View style={styles.container}>
       <View style={styles.leftColumn}>
         {combo === 0 ? (
-          <Text style={styles.title}>Instant Click.</Text>
+          sk ? (
+            <View style={styles.baslikSatiri}>
+              <Text style={styles.title}>Instant Click.</Text>
+              <SkBilgiDugmesi kimlik="ch.activity.lfa" />
+            </View>
+          ) : (
+            <Text style={styles.title}>Instant Click.</Text>
+          )
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
             <Animated.Text style={[styles.title, laserFocusAnimatedStyle]}>
@@ -112,7 +128,7 @@ const LfaCard = () => {
               <Animated.Text
                 style={[
                   styles.title,
-                  { color: COLORS.primary },
+                  { color: r('vurgu', K.primary) },
                   animatedStyle,
                 ]}
               >
@@ -123,9 +139,11 @@ const LfaCard = () => {
         )}
         
         {combo === 0 ? (
-          <Text style={styles.description}>
-            {t('activity.instantComboDescription')}
-          </Text>
+          sk ? null : (
+            <Text style={styles.description}>
+              {t('activity.instantComboDescription')}
+            </Text>
+          )
         ) : (
           <Animated.Text
             style={[

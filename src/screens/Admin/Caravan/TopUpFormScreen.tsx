@@ -11,6 +11,8 @@ import {
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { CaravanManagementStackParamList } from '../../../navigations/types';
 import {
   createTopUp,
@@ -55,6 +57,7 @@ const DEFAULT_FORM: FormState = {
 
 const TopUpFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
   const isEditMode = route.params.mode === 'edit';
   const [form, setForm] = useState<FormState>(DEFAULT_FORM);
   const [storeProducts, setStoreProducts] = useState<AdminStoreProduct[]>([]);
@@ -174,7 +177,7 @@ const TopUpFormScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={title}
         onBack={() => navigation.goBack()}
@@ -213,11 +216,21 @@ const TopUpFormScreen = ({ route, navigation }: Props) => {
                 theme={theme}
               >
                 {selectedProduct ? (
-                  <Text style={[styles.helperText, { color: theme.colors.text.muted }]}> 
+                  <Text
+                    style={[
+                      styles.helperText,
+                      { color: r('metinYumusak', K.textMutedDark) },
+                    ]}
+                  >
                     {selectedProductLabel}
                   </Text>
                 ) : currentProductMeta ? (
-                  <Text style={[styles.helperText, { color: theme.colors.text.muted }]}> 
+                  <Text
+                    style={[
+                      styles.helperText,
+                      { color: r('metinYumusak', K.textMutedDark) },
+                    ]}
+                  >
                     Current product\nGoogle: {currentProductMeta.googleProductId || 'Not available'}\nApple: {currentProductMeta.appleProductId || 'Not available'}
                   </Text>
                 ) : null}

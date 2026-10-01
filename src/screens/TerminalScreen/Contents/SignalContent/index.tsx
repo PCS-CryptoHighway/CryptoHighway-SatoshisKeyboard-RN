@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 import TruePositionsCard from './components/TruePositionsCard';
 import StreakBar from './components/StreakBar';
 import SignalReactionsBar from './components/SignalReactionsBar';
@@ -11,9 +11,12 @@ import { verticalScale } from '../../../../utils/metrics';
 import SignalEmptyState from './components/SignalEmptyState';
 import { useSignalContentData } from './hooks/useSignalContentData';
 import { useScrollToTopOrRefresh } from '../../hooks/useScrollToTopOrRefresh';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 const SignalContent = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const {
     flatListRef,
     signal,
@@ -56,8 +59,8 @@ const SignalContent = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor={'#FFFFFF'}
-            colors={['#FFFFFF']}
+            tintColor={r('metin', K.white)}
+            colors={[r('metin', K.white)]}
             progressBackgroundColor={'transparent'}
           />
         }
@@ -74,10 +77,10 @@ const SignalContent = () => {
 
 export default React.memo(SignalContent);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     marginTop: 3,
-    backgroundColor: '#031822',
+    backgroundColor: r('zemin', K.black2),
   },
-});
+}));

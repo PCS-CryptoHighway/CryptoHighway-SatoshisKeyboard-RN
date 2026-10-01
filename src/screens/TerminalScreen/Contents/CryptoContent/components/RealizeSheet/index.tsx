@@ -4,7 +4,6 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -19,23 +18,16 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../../utils/metrics';
+import {
+  ekranStili,
+  useRenk,
+  type RenkFn,
+} from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 
-// ── Color tokens ─────────────────────────────────────────
-const C = {
-  bg: '#031822',
-  green: '#32D77E',
-  red: '#FF3B30',
-  neutral: 'rgba(255, 255, 255, 0.5)',
-  white: '#FFFFFF',
-  cardBg: 'rgba(255, 255, 255, 0.05)',
-  divider: 'rgba(255, 255, 255, 0.1)',
-  label: 'rgba(255, 255, 255, 0.6)',
-  bodyText: 'rgba(255, 255, 255, 0.5)',
-};
-
-const getPnlColor = (pnl: number) => {
-  if (pnl === 0) return C.neutral;
-  return pnl > 0 ? C.green : C.red;
+const getPnlColor = (pnl: number, r: RenkFn) => {
+  if (pnl === 0) return r('soluk', K.aFFFFFF_50);
+  return pnl > 0 ? r('kazanc', K.success) : r('zarar', K.hFF3B30);
 };
 
 const formatPnl = (pnl: number): string => {
@@ -52,6 +44,8 @@ interface RealizeSheetProps {
 }
 
 const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const { unrealizedPnlUsd } = useUnrealizedPnl();
   const { data: positionsData } = useMarketFeed('positions');
   const { closeAll, isClosing } = useCloseAllPositions();
@@ -66,7 +60,7 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
   }, [positionsData]);
 
   const pnl = parseFloat(unrealizedPnlUsd) || 0;
-  const pnlColor = getPnlColor(pnl);
+  const pnlColor = getPnlColor(pnl, r);
   const positionWord = openCount === 1 ? 'position' : 'positions';
 
   const handleRealize = useCallback(() => {
@@ -130,7 +124,7 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
               disabled={isClosing}
             >
               {isClosing ? (
-                <ActivityIndicator color={C.white} />
+                <ActivityIndicator color={r('metin', K.white)} />
               ) : (
                 <Text style={styles.actionButtonText}>
                   Yes, Realize All
@@ -147,14 +141,14 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
 export default React.memo(RealizeSheet);
 
 // ── Styles ───────────────────────────────────────────────
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: r('perde', K.a000000_55),
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: C.bg,
+    backgroundColor: r('zemin', K.black2),
     borderTopLeftRadius: moderateScale(24),
     borderTopRightRadius: moderateScale(24),
     paddingTop: verticalScale(12),
@@ -164,7 +158,7 @@ const styles = StyleSheet.create({
     width: moderateScale(40),
     height: moderateScale(4),
     borderRadius: 2,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: r('cizgi', K.aFFFFFF_20),
     alignSelf: 'center',
     marginBottom: verticalScale(8),
   },
@@ -181,10 +175,10 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: C.white,
+    color: r('metin', K.white),
   },
   infoCard: {
-    backgroundColor: C.cardBg,
+    backgroundColor: r('kart', K.aFFFFFF_05),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     marginHorizontal: horizontalScale(24),
@@ -199,22 +193,22 @@ const styles = StyleSheet.create({
   infoLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: C.label,
+    color: r('soluk', K.aFFFFFF_60),
   },
   infoValue: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: C.white,
+    color: r('metin', K.white),
   },
   divider: {
     height: 1,
-    backgroundColor: C.divider,
+    backgroundColor: r('cizgi', K.aFFFFFF_10),
     marginVertical: verticalScale(12),
   },
   explanation: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: C.bodyText,
+    color: r('soluk', K.aFFFFFF_50),
     textAlign: 'center',
     marginHorizontal: horizontalScale(32),
     lineHeight: moderateScale(20),
@@ -234,6 +228,6 @@ const styles = StyleSheet.create({
   actionButtonText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: C.white,
+    color: r('metin', K.white),
   },
-});
+}));

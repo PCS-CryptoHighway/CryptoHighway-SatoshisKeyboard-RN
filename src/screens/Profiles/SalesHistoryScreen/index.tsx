@@ -9,7 +9,8 @@ import {
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import styles from './styles';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import SubHeader from '../../../components/SubHeader';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import BackHeader from '../../../components/BackHeader';
@@ -37,7 +38,7 @@ import { formatNumberShort } from '../../../utils/price';
 type SalesHistoryItem = IStoreItem | IStoreItemBid | IStoreBid;
 
 const SalesHistoryScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
@@ -222,7 +223,7 @@ const SalesHistoryScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={{ paddingLeft: horizontalScale(16) }}
@@ -270,19 +271,19 @@ const SalesHistoryScreen = () => {
           <RefreshControl
             refreshing={isRefreshing && !isLoading}
             onRefresh={onRefresh}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListEmptyComponent={useCallback(
           () => (
             <View style={styles.centerContainer}>
               {isLoading ? (
-                <ActivityIndicator color={theme.colors.primary} />
+                <ActivityIndicator color={r('vurgu', K.cyan)} />
               ) : (
                 <Text
                   style={[
                     styles.emptyText,
-                    { color: theme.colors.text.muted2 },
+                    { color: r('soluk', K.textMutedDark2) },
                   ]}
                 >
                   {t('profileScreen.sales.empty_state')}
@@ -290,7 +291,7 @@ const SalesHistoryScreen = () => {
               )}
             </View>
           ),
-          [isLoading, theme.colors.primary, theme.colors.text.muted2, t],
+          [isLoading, r, t],
         )}
       />
     </View>

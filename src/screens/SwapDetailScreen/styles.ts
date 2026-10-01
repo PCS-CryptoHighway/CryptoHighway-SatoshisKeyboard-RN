@@ -1,16 +1,16 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
-    backgroundColor: COLORS.surface2Active,
+    backgroundColor: r('zemin', K.surface2Active),
   },
   topSection: {
     flex: 1,
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     zIndex: 1,
     borderRadius: horizontalScale(32),
     borderWidth: horizontalScale(4),
-    borderColor: COLORS.surface2Active,
+    borderColor: r('zemin', K.surface2Active),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -49,12 +49,12 @@ export const styles = StyleSheet.create({
     borderRadius: horizontalScale(32),
   },
   directionText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(24),
     fontFamily: 'Inter-Bold',
   },
   detailsCard: {
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: horizontalScale(16),
     padding: horizontalScale(16),
     gap: verticalScale(24),
@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   detailLabel: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
   },
@@ -77,4 +77,4 @@ export const styles = StyleSheet.create({
   dismissButton: {
     marginBottom: verticalScale(16),
   },
-});
+}));

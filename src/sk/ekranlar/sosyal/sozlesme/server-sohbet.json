@@ -1,0 +1,126 @@
+{
+  "kaynak": "Server origin/sk @ 07838f36",
+  "restOneki": "/chat",
+  "rest": [
+    "DELETE /chat/blocks/{}",
+    "GET /chat/history",
+    "GET /chat/threads",
+    "POST /chat/blocks",
+    "POST /chat/read",
+    "POST /chat/reports"
+  ],
+  "ws": {
+    "kabulEdilen": [
+      "chat:history",
+      "chat:send",
+      "chat:subscribe",
+      "chat:unsubscribe"
+    ],
+    "gonderilen": [
+      "chat:history",
+      "chat:message",
+      "chat:sendResult",
+      "chat:subscribed"
+    ],
+    "aboneAlanlari": [
+      "channels",
+      "dmPeers"
+    ],
+    "mesajAlanlari": [
+      "body",
+      "channel",
+      "createdAt",
+      "id",
+      "senderId",
+      "senderUsername"
+    ],
+    "gecmisAlanlari": [
+      "body",
+      "createdAt",
+      "id",
+      "senderId",
+      "senderUsername"
+    ],
+    "sonucAlanlari": [
+      "aliciSayisi",
+      "bitis",
+      "channel",
+      "kod",
+      "mesaj",
+      "messageId",
+      "ok"
+    ]
+  },
+  "dmAlanlari": [
+    "channel",
+    "okunmamis",
+    "peerId",
+    "peerUsername",
+    "sonMesaj",
+    "sonMesajAt"
+  ],
+  "dmAnahtari": "dm:${[a, b].sort().join('|')}",
+  "azamiUzunluk": 300,
+  "hataKodlari": {
+    "BLOCK_NO_TARGET": [
+      "controller"
+    ],
+    "BLOCK_SELF": [
+      "service"
+    ],
+    "CHAT_BAD_CHANNEL": [
+      "controller",
+      "socket"
+    ],
+    "CHAT_BLOCKED": [
+      "service"
+    ],
+    "CHAT_EMPTY": [
+      "service"
+    ],
+    "CHAT_FORBIDDEN": [
+      "service"
+    ],
+    "CHAT_MSG_NOT_FOUND": [
+      "service"
+    ],
+    "CHAT_MUTED": [
+      "service"
+    ],
+    "CHAT_NO_PEER": [
+      "controller",
+      "socket"
+    ],
+    "CHAT_NO_ROOM": [
+      "controller",
+      "socket"
+    ],
+    "CHAT_NOT_MEMBER": [
+      "socket"
+    ],
+    "CHAT_PROFANE": [
+      "service"
+    ],
+    "CHAT_RATE_LIMIT": [
+      "socket"
+    ],
+    "CHAT_REJECTED": [
+      "socket"
+    ],
+    "CHAT_SELF_DM": [
+      "service"
+    ],
+    "CHAT_TOO_LONG": [
+      "service"
+    ],
+    "REPORT_NO_MESSAGE": [
+      "controller"
+    ],
+    "REPORT_NO_REASON": [
+      "controller"
+    ],
+    "REPORT_SELF": [
+      "service"
+    ]
+  }
+}

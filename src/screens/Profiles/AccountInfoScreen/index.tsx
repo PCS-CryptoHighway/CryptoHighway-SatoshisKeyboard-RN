@@ -3,7 +3,8 @@ import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
@@ -16,7 +17,7 @@ import { formatDate } from '../../../utils/formatter';
 import Spacer from '../../../components/Spacer';
 
 const AccountInfoScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { data: profile } = useProfile();
   const user = useAuthStore(state => state.user);
@@ -25,7 +26,7 @@ const AccountInfoScreen = () => {
   });
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={{ paddingLeft: horizontalScale(16) }}
@@ -37,7 +38,7 @@ const AccountInfoScreen = () => {
           style={[
             styles.profileCard,
             {
-              backgroundColor: theme.colors.surface,
+              backgroundColor: r('kart', K.surfaceDark),
             },
           ]}
         >
@@ -48,7 +49,7 @@ const AccountInfoScreen = () => {
               style={[
                 styles.username,
                 {
-                  color: theme.colors.onBackground,
+                  color: r('metin', K.white2),
                 },
               ]}
             >

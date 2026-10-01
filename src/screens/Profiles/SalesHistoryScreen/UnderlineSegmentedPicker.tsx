@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 
 interface UnderlineSegmentedPickerProps {
@@ -16,8 +17,8 @@ const UnderlineSegmentedPicker: React.FC<UnderlineSegmentedPickerProps> = ({
   onSelectionChange,
   color,
 }) => {
-  const { theme } = useTheme();
-  const underlineColor = color || theme.colors.primary;
+  const r = useRenk();
+  const underlineColor = color || r('vurgu', K.cyan);
 
   return (
     <View style={styles.container}>
@@ -32,7 +33,7 @@ const UnderlineSegmentedPicker: React.FC<UnderlineSegmentedPickerProps> = ({
               style={[
                 styles.itemText,
                 {
-                  color: theme.colors.onBackground,
+                  color: r('metin', K.white2),
                 },
               ]}
             >

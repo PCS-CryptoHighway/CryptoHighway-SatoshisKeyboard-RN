@@ -1,6 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, Pressable } from 'react-native';
-import { COLORS } from '../../../../../../theme/colors';
+import { Text, Pressable } from 'react-native';
+import { ekranStili } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
 
 type IntervalItemProps = {
@@ -10,6 +11,7 @@ type IntervalItemProps = {
 };
 
 const IntervalItem = ({ interval, focused, onPress }: IntervalItemProps) => {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={() => onPress(interval)}
@@ -32,7 +34,7 @@ const IntervalItem = ({ interval, focused, onPress }: IntervalItemProps) => {
 
 export default React.memo(IntervalItem);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingVertical: verticalScale(3),
     paddingHorizontal: moderateScale(6),
@@ -41,16 +43,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   focusedContainer: {
-    backgroundColor: COLORS.cyan10, // Assuming #20FFEA1A is mapped to cyan10, if not, wait to fix colors.
+    backgroundColor: r('vurgu', K.cyan10, 0.1), // Assuming #20FFEA1A is mapped to cyan10, if not, wait to fix colors.
   },
   text: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
   },
   focusedText: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   unfocusedText: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
-});
+}));

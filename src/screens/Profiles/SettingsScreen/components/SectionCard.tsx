@@ -1,14 +1,14 @@
 import React from 'react';
 import {
   Pressable,
-  StyleSheet,
   Text,
   TextStyle,
   View,
   ViewStyle,
 } from 'react-native';
 import { Icon } from '../../../../components/Icon';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -30,6 +30,8 @@ interface SectionCardProps {
 }
 
 const SectionCard: React.FC<SectionCardProps> = ({ rows, style }) => {
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <View style={[styles.card, style]}>
       {rows.map((row, index) => (
@@ -59,7 +61,7 @@ const SectionCard: React.FC<SectionCardProps> = ({ rows, style }) => {
                   name="right"
                   width={12}
                   height={12}
-                  color={COLORS.white40}
+                  color={r('solukIkincil', K.white40)}
                 />
               )}
             </View>
@@ -74,9 +76,9 @@ const SectionCard: React.FC<SectionCardProps> = ({ rows, style }) => {
 
 export default SectionCard;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(24),
     paddingHorizontal: horizontalScale(16),
   },
@@ -99,7 +101,7 @@ const styles = StyleSheet.create({
   rowTitle: {
     flex: 1,
     paddingLeft: horizontalScale(8),
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
   },
@@ -109,13 +111,13 @@ const styles = StyleSheet.create({
     gap: horizontalScale(8),
   },
   rightText: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
   },
   divider: {
     height: 1,
     marginTop: verticalScale(16),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
   },
-});
+}));

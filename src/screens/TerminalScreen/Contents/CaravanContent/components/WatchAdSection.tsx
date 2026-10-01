@@ -2,7 +2,6 @@ import React, { useCallback } from 'react';
 import {
   ActivityIndicator,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -12,7 +11,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { Icon } from '../../../../../components/Icon';
 import { useRewardedAd } from '../../../../../hook/ads/useRewardedAd';
 import { useAuthStore } from '../../../../../store/authStore';
@@ -51,6 +51,8 @@ const PlacementCard = ({
   onRewardEarned?: () => void;
 }) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const uid = useAuthStore(state => state.user?.uid);
 
   const handleRewarded = useCallback(() => {
@@ -90,7 +92,13 @@ const PlacementCard = ({
 
       <View style={styles.body}>
         <View style={[styles.iconWrapper, canWatch && styles.iconWrapperActive]}>
-          <Icon name="play" size={32} color={canWatch ? COLORS.cyan : COLORS.cyan40} />
+          <Icon
+            name="play"
+            size={32}
+            color={
+              canWatch ? r('vurgu', K.cyan) : r('vurgu', K.cyan40, 0.4)
+            }
+          />
         </View>
         <View style={styles.textBlock}>
           <Text style={[styles.title, canWatch && styles.titleActive]}>
@@ -115,13 +123,20 @@ const PlacementCard = ({
         style={[styles.watchBtn, canWatch && styles.watchBtnActive]}
       >
         {isLoading ? (
-          <ActivityIndicator size="small" color={COLORS.cyan40} />
+          <ActivityIndicator
+            size="small"
+            color={r('vurgu', K.cyan40, 0.4)}
+          />
         ) : (
           <>
             <Icon
               name="play"
               size={14}
-              color={canWatch ? COLORS.cyan : COLORS.textMutedDark5}
+              color={
+                canWatch
+                  ? r('vurgu', K.cyan)
+                  : r('solukIkincil', K.textMutedDark5)
+              }
             />
             <Text style={[styles.watchBtnLabel, canWatch && styles.watchBtnLabelActive]}>
               {t('caravan.ad.watchBtn')}
@@ -135,9 +150,9 @@ const PlacementCard = ({
 
 export default React.memo(WatchAdSection);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(16),
     padding: moderateScale(14),
     marginBottom: verticalScale(10),
@@ -149,7 +164,7 @@ const styles = StyleSheet.create({
     gap: horizontalScale(8),
   },
   adBadge: {
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
     paddingHorizontal: horizontalScale(7),
     paddingVertical: verticalScale(2),
     borderRadius: moderateScale(4),
@@ -157,11 +172,11 @@ const styles = StyleSheet.create({
   adBadgeText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     letterSpacing: 1,
   },
   loadingBadge: {
-    backgroundColor: `${COLORS.cyan}15`,
+    backgroundColor: r('vurgu', K.cyan + '15', 0.08),
     paddingHorizontal: horizontalScale(8),
     paddingVertical: verticalScale(3),
     borderRadius: moderateScale(6),
@@ -169,7 +184,7 @@ const styles = StyleSheet.create({
   loadingBadgeText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: COLORS.cyan40,
+    color: r('vurgu', K.cyan40, 0.4),
   },
   body: {
     flexDirection: 'row',
@@ -180,12 +195,12 @@ const styles = StyleSheet.create({
     width: moderateScale(56),
     height: moderateScale(56),
     borderRadius: moderateScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     justifyContent: 'center',
     alignItems: 'center',
   },
   iconWrapperActive: {
-    backgroundColor: `${COLORS.cyan}10`,
+    backgroundColor: r('vurgu', K.cyan + '10', 0.06),
   },
   textBlock: {
     flex: 1,
@@ -194,15 +209,15 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   titleActive: {
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   subtitle: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   watchBtn: {
     flexDirection: 'row',
@@ -210,20 +225,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: horizontalScale(6),
     paddingVertical: verticalScale(10),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     borderRadius: moderateScale(10),
     opacity: 0.5,
   },
   watchBtnActive: {
-    backgroundColor: `${COLORS.cyan}15`,
+    backgroundColor: r('vurgu', K.cyan + '15', 0.08),
     opacity: 1,
   },
   watchBtnLabel: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   watchBtnLabelActive: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

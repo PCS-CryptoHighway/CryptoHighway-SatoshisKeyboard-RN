@@ -6,14 +6,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   deleteCaravanItem,
   getCaravanItems,
@@ -41,38 +41,43 @@ const PAGE_SIZE = 20;
 
 type CaravanListMode = 'current' | 'all';
 
-const getStatusColors = (status: CaravanItemStatus | undefined, theme: any) => {
+const getStatusColors = (
+  status: CaravanItemStatus | undefined,
+  r: RenkFn,
+) => {
   switch (status) {
     case 'ACTIVE':
       return {
-        backgroundColor: theme.colors.primaryDark,
-        textColor: theme.colors.primary,
+        backgroundColor: r('vurgu', K.primaryDark, 0.2),
+        textColor: r('vurgu', K.cyan),
       };
     case 'SCHEDULED':
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.secondary,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('amber', K.secondary),
       };
     case 'ENDED':
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.text.muted,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('soluk', K.textMutedDark),
       };
     case 'CANCELED':
       return {
-        backgroundColor: theme.colors.errorOpacity,
-        textColor: theme.colors.error,
+        backgroundColor: r('zarar', K.errorOpacity, 0.4),
+        textColor: r('zarar', K.error),
       };
     default:
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.text.muted,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('soluk', K.textMutedDark),
       };
   }
 };
 
 const CaravanItemsListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [mode, setMode] = useState<CaravanListMode>('current');
@@ -152,16 +157,21 @@ const CaravanItemsListScreen = () => {
   };
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminCaravanItem>) => {
-    const statusColors = getStatusColors(item.status, theme);
+    const statusColors = getStatusColors(item.status, r);
 
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardHeaderCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.name}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text
+              style={[
+                styles.cardSubtitle,
+                { color: r('metinYumusak', K.textMutedDark) },
+              ]}
+            >
               {mode === 'current'
                 ? 'Visible in the current caravan feed.'
                 : 'Full caravan management timeline.'}
@@ -197,16 +207,16 @@ const CaravanItemsListScreen = () => {
           />
         </View>
 
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
           Starts: {formatAdminDateTime(item.startsAt)}
         </Text>
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
           Ends: {formatAdminDateTime(item.endsAt)}
         </Text>
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
           Google: {item.googleProductId}
         </Text>
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
           Apple: {item.appleProductId}
         </Text>
 
@@ -218,9 +228,9 @@ const CaravanItemsListScreen = () => {
                 caravanItemId: item.id,
               })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
               Edit
             </Text>
           </Pressable>
@@ -228,10 +238,10 @@ const CaravanItemsListScreen = () => {
             onPress={() => handleDelete(item)}
             style={[
               styles.actionButton,
-              { borderColor: theme.colors.errorOpacity },
+              { borderColor: r('zarar', K.errorOpacity, 0.4) },
             ]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.error }]}>
+            <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>
               Delete
             </Text>
           </Pressable>
@@ -241,7 +251,7 @@ const CaravanItemsListScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Caravan Items"
         onBack={() => navigation.goBack()}
@@ -267,7 +277,7 @@ const CaravanItemsListScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => loadItems(mode, 'refresh')}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListHeaderComponent={
@@ -284,7 +294,9 @@ const CaravanItemsListScreen = () => {
                   styles.toggle,
                   {
                     backgroundColor:
-                      mode === 'current' ? theme.colors.primaryDark : COLORS.white10,
+                      mode === 'current'
+                        ? r('vurgu', K.primaryDark, 0.2)
+                        : r('girdi', K.white10),
                   },
                 ]}
               >
@@ -294,8 +306,8 @@ const CaravanItemsListScreen = () => {
                     {
                       color:
                         mode === 'current'
-                          ? theme.colors.primary
-                          : theme.colors.text.muted,
+                          ? r('vurgu', K.cyan)
+                          : r('soluk', K.textMutedDark),
                     },
                   ]}
                 >
@@ -308,7 +320,9 @@ const CaravanItemsListScreen = () => {
                   styles.toggle,
                   {
                     backgroundColor:
-                      mode === 'all' ? theme.colors.primaryDark : COLORS.white10,
+                      mode === 'all'
+                        ? r('vurgu', K.primaryDark, 0.2)
+                        : r('girdi', K.white10),
                   },
                 ]}
               >
@@ -318,8 +332,8 @@ const CaravanItemsListScreen = () => {
                     {
                       color:
                         mode === 'all'
-                          ? theme.colors.primary
-                          : theme.colors.text.muted,
+                          ? r('vurgu', K.cyan)
+                          : r('soluk', K.textMutedDark),
                     },
                   ]}
                 >
@@ -356,7 +370,7 @@ const CaravanItemsListScreen = () => {
         ListFooterComponent={
           loadingMore ? (
             <View style={styles.footerLoader}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
+              <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
             </View>
           ) : null
         }
@@ -365,7 +379,7 @@ const CaravanItemsListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   actionButton: {
     borderRadius: 999,
     borderWidth: 1,
@@ -382,8 +396,8 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   card: {
-    backgroundColor: COLORS.cardBg,
-    borderColor: COLORS.cyan20,
+    backgroundColor: r('kart', K.cardBg),
+    borderColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     marginBottom: verticalScale(14),
@@ -458,6 +472,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
   },
-});
+}));
 
 export default CaravanItemsListScreen;

@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, Image } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { Icon } from '../../../components/Icon';
 import { IMarketOrder } from '../../../services/marketplace/marketplace.types';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +33,8 @@ const TimeCard = ({
   quoteLabel,
 }: TimeCardProps) => {
   const { i18n } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const isTurkish = i18n.language?.toLowerCase().startsWith('tr');
 
   const totalQty = Math.max(order.quantity || 0, 1);
@@ -40,13 +43,14 @@ const TimeCard = ({
     Math.max(0, ((order.filledQuantity || 0) / totalQty) * 100),
   );
 
-  const sideColor = order.side === 'BUY' ? COLORS.success : COLORS.error;
+  const sideColor =
+    order.side === 'BUY' ? r('kazanc', K.success) : r('zarar', K.error);
   const statusColor =
     order.status === 'FILLED'
-      ? COLORS.success
+      ? r('kazanc', K.success)
       : order.status === 'OPEN' || order.status === 'PARTIAL'
-      ? COLORS.cyan
-      : COLORS.white60;
+      ? r('vurgu', K.cyan)
+      : r('soluk', K.white60);
 
   const formatPrice = (raw: string) => {
     const num = Number(raw);
@@ -72,7 +76,7 @@ const TimeCard = ({
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.badge}>
-          <Icon name="notification" size={12} color={COLORS.white} />
+          <Icon name="notification" size={12} color={r('metin', K.white)} />
           <Text style={styles.badgeText}>{isTurkish ? 'Time' : 'Time'}</Text>
         </View>
         <Text style={styles.time}>{time}</Text>
@@ -105,7 +109,7 @@ const TimeCard = ({
           <View style={styles.swapContainer}>
             <View style={styles.assetNameContainer}>
               <Text style={styles.assetName}>{from}</Text>
-              <Icon name="arrow-right" size={12} color={COLORS.white} />
+              <Icon name="arrow-right" size={12} color={r('metin', K.white)} />
               <Text style={styles.assetName}>{to}</Text>
             </View>
             <Text style={styles.mutedText}>{pairLabel}</Text>
@@ -165,10 +169,10 @@ const TimeCard = ({
 
 export default TimeCard;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     padding: horizontalScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: horizontalScale(12),
   },
   header: {
@@ -179,7 +183,7 @@ const styles = StyleSheet.create({
     marginHorizontal: -horizontalScale(8),
     paddingHorizontal: horizontalScale(8),
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.white5,
+    borderBottomColor: r('cizgi', K.white5),
     marginBottom: verticalScale(12),
   },
   badge: {
@@ -189,15 +193,15 @@ const styles = StyleSheet.create({
     padding: horizontalScale(8),
     gap: horizontalScale(4),
     borderRadius: horizontalScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   badgeText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
   },
   time: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
   },
@@ -230,7 +234,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     zIndex: 1,
     borderRadius: 100,
-    backgroundColor: COLORS.surface2Active,
+    backgroundColor: r('zemin', K.surface2Active),
   },
   assetImage: {
     height: horizontalScale(28),
@@ -238,13 +242,13 @@ const styles = StyleSheet.create({
     borderRadius: horizontalScale(16),
   },
   assetImagePlaceholder: {
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
   },
   toImageWrapper: {
     height: horizontalScale(36),
     width: horizontalScale(36),
     borderRadius: 100,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -257,12 +261,12 @@ const styles = StyleSheet.create({
     gap: horizontalScale(4),
   },
   assetName: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
   },
   pairText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(14),
     fontFamily: 'Inter-SemiBold',
   },
@@ -274,7 +278,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
   },
   mutedText: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(10),
     fontFamily: 'Inter-Regular',
   },
@@ -288,17 +292,17 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(2),
   },
   label: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
   },
   value: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-SemiBold',
   },
   description: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(10),
     fontFamily: 'Inter-Regular',
     marginBottom: verticalScale(4),
@@ -306,12 +310,12 @@ const styles = StyleSheet.create({
   progressTrack: {
     height: verticalScale(6),
     borderRadius: verticalScale(999),
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
     overflow: 'hidden',
     marginVertical: verticalScale(8),
   },
   progressFill: {
     height: '100%',
-    backgroundColor: COLORS.cyan,
+    backgroundColor: r('vurgu', K.cyan),
   },
-});
+}));

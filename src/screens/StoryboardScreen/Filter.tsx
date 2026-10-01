@@ -6,7 +6,8 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { TYPOGRAPHY } from '../../theme/typography';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 type FilterProps = {
   value: string;
@@ -15,11 +16,11 @@ type FilterProps = {
 };
 
 const Filter: React.FC<FilterProps> = ({ value, onChange, focused }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const fontFamily = focused ? 'Inter-Bold' : 'Inter-Regular';
   const backgroundColor = focused
-    ? theme.colors.surfaceVariant
-    : theme.colors.surface;
+    ? r('vurgu', K.surfaceDark4)
+    : r('girdi', K.surfaceDark);
   return (
     <Pressable
       style={[
@@ -34,7 +35,7 @@ const Filter: React.FC<FilterProps> = ({ value, onChange, focused }) => {
         style={[
           styles.filterText,
           {
-            color: theme.colors.onBackground,
+            color: focused ? r('vurguUstu', K.white2) : r('metin', K.white2),
             fontFamily,
           },
         ]}

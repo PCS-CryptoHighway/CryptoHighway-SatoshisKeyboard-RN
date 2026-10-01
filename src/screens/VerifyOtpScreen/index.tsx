@@ -9,13 +9,13 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import styles from './styles';
+import useStyles from './styles';
 import Spacer from '../../components/Spacer';
 import Button from '../../components/Button';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import { OtpInput } from 'react-native-otp-entry';
-import { COLORS } from '../../theme/colors';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { FormError } from '../../components/Auth/FormError';
 import { formatMMSS } from '../../utils/time';
 import {
@@ -30,7 +30,8 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
   route,
 }) => {
   const { identifier, type, name } = route.params;
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation(undefined, { keyPrefix: 'verifyOtp' });
 
   const [error, setError] = useState<string>();
@@ -123,18 +124,18 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
     <AppContainer paddingHorizontal={horizontalScale(24)}>
       <BackHeader onPress={navigation.goBack} />
       <View style={styles.container}>
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.title, { color: r('metin', K.white2) }]}>
           {t('title')}
         </Text>
 
         <Spacer height={verticalScale(22)} />
-        <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.subtitle, { color: r('metin', K.white2) }]}>
           {t('subtitle')}{' '}
           <Text
             style={[
               styles.subtitle,
               {
-                color: theme.colors.onBackground,
+                color: r('metin', K.white2),
                 fontFamily: 'Inter-SemiBold',
               },
             ]}
@@ -153,8 +154,8 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
             pinCodeTextStyle: styles.pinCodeText,
             filledPinCodeContainerStyle: {
               borderWidth: moderateScale(1.5),
-              borderColor: error ? COLORS.error : COLORS.primary,
-              borderBottomColor: error ? COLORS.error : COLORS.primary,
+              borderColor: error ? r('zarar', K.error) : r('vurgu', K.primary),
+              borderBottomColor: error ? r('zarar', K.error) : r('vurgu', K.primary),
             },
           }}
           onFilled={(code: string) => verifyOtp(code)}
@@ -182,7 +183,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
         <Button
           label={t('button')}
           onPress={handleContinue}
-          color={[theme.colors.surface, theme.colors.onSurface]}
+          color={[r('vurgu', K.surfaceDark), r('vurguUstu', K.white)]}
           style={[
             {
               opacity: success ? 1 : 0,
@@ -215,7 +216,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
             <Text
               style={[
                 styles.resendTime,
-                { fontFamily: 'Inter-SemiBold', color: COLORS.primary },
+                { fontFamily: 'Inter-SemiBold', color: r('vurgu', K.primary) },
               ]}
             >
               {formatMMSS(remaining)}
@@ -226,7 +227,7 @@ const VerifyOtpScreen: React.FC<VerifyOtpScreenProps> = ({
                 styles.resendTime,
                 {
                   fontFamily: 'Inter-SemiBold',
-                  color: COLORS.primary,
+                  color: r('vurgu', K.primary),
                 },
               ]}
               onPress={handleResend} // gerçekten çağır

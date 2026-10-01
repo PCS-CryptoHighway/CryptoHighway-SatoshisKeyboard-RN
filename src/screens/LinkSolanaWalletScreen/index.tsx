@@ -4,7 +4,8 @@ import AppContainer from '../../components/AppContainer';
 import Button from '../../components/Button';
 import { IMAGES } from '../../constants/images';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import styles from './styles';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
@@ -16,7 +17,7 @@ import { linkSolanaWallet } from '../../services/solana/solana.service';
 
 const LinkSolanaWalletScreen = () => {
   const { t } = useTranslation(undefined, { keyPrefix: 'linkSolanaWallet' });
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const handleConnect = async () => {
     try {
@@ -43,11 +44,11 @@ const LinkSolanaWalletScreen = () => {
         <Spacer height={verticalScale(160)} />
         <Image source={IMAGES.wallet} style={styles.walletImage} />
         <Spacer height={verticalScale(80)} />
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.title, { color: r('metin', K.white2) }]}>
           {t('title')}
         </Text>
         <Spacer height={verticalScale(22)} />
-        <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.subtitle, { color: r('metin', K.white2) }]}>
           {t('subtitle')}
         </Text>
       </View>
@@ -56,7 +57,7 @@ const LinkSolanaWalletScreen = () => {
         onPress={() => {
           handleConnect();
         }}
-        color={[theme.colors.surface, theme.colors.onSurface]}
+        color={[r('vurgu', K.surfaceDark), r('vurguUstu', K.white)]}
       />
     </AppContainer>
   );

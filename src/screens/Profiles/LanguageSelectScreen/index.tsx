@@ -2,7 +2,8 @@ import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { ProfileStackParamList } from '../../../navigations/types';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import BackHeader from '../../../components/BackHeader';
 import { useTranslation } from 'react-i18next';
 import styles from './styles';
@@ -12,7 +13,7 @@ import AbdFlag from '../../../assets/icons/abd-flag.svg';
 import LanguageItem from './components/LanguageItem';
 
 const LanguageSelectScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { t, i18n } = useTranslation(undefined, { keyPrefix: 'settingsScreen' });
 
@@ -28,7 +29,7 @@ const LanguageSelectScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <BackHeader
         onPress={() => navigation.goBack()}

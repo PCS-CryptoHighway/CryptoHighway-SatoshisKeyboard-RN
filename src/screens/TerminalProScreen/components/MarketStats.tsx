@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { TradeQuoteAsset } from '../../../services/marketplace/marketplace.types';
 
@@ -23,13 +24,13 @@ const MarketStats: React.FC<MarketStatsProps> = ({
   quoteAsset,
   quoteItemName,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const priceChangeNum = parseFloat(priceChange24h || '0');
   const isPositive = priceChangeNum >= 0;
   const changeColor = isPositive
-    ? theme.colors.trade.buy
-    : theme.colors.trade.sell;
+    ? r('kazanc', K.tradeBuy)
+    : r('zarar', K.tradeSell);
 
   const formatPrice = (price: string | null) => {
     if (!price) return '-';
@@ -52,12 +53,12 @@ const MarketStats: React.FC<MarketStatsProps> = ({
       {/* Last Price - Main stat */}
       <View style={styles.mainStat}>
         <Text
-          style={[styles.mainStatLabel, { color: theme.colors.text.muted2 }]}
+          style={[styles.mainStatLabel, { color: r('soluk', K.textMutedDark2) }]}
         >
           Last Price
         </Text>
         <Text
-          style={[styles.mainStatValue, { color: theme.colors.onBackground }]}
+          style={[styles.mainStatValue, { color: r('metin', K.white2) }]}
         >
           {formatPrice(lastPrice)}
         </Text>
@@ -66,7 +67,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
       {/* Secondary Stats Row */}
       <View style={styles.statsRow}>
         <View style={styles.stat}>
-          <Text style={[styles.statLabel, { color: theme.colors.text.muted2 }]}>
+          <Text style={[styles.statLabel, { color: r('soluk', K.textMutedDark2) }]}>
             24h Change
           </Text>
           <Text style={[styles.statValue, { color: changeColor }]}>
@@ -76,33 +77,33 @@ const MarketStats: React.FC<MarketStatsProps> = ({
         </View>
 
         <View style={styles.stat}>
-          <Text style={[styles.statLabel, { color: theme.colors.text.muted2 }]}>
+          <Text style={[styles.statLabel, { color: r('soluk', K.textMutedDark2) }]}>
             24h Volume
           </Text>
           <Text
-            style={[styles.statValue, { color: theme.colors.onBackground }]}
+            style={[styles.statValue, { color: r('metin', K.white2) }]}
           >
             {formatVolume(volume24h)}
           </Text>
         </View>
 
         <View style={styles.stat}>
-          <Text style={[styles.statLabel, { color: theme.colors.trade.buy }]}>
+          <Text style={[styles.statLabel, { color: r('kazanc', K.tradeBuy) }]}>
             Best Bid
           </Text>
           <Text
-            style={[styles.statValue, { color: theme.colors.onBackground }]}
+            style={[styles.statValue, { color: r('metin', K.white2) }]}
           >
             {formatPrice(bestBid)}
           </Text>
         </View>
 
         <View style={styles.stat}>
-          <Text style={[styles.statLabel, { color: theme.colors.trade.sell }]}>
+          <Text style={[styles.statLabel, { color: r('zarar', K.tradeSell) }]}>
             Best Ask
           </Text>
           <Text
-            style={[styles.statValue, { color: theme.colors.onBackground }]}
+            style={[styles.statValue, { color: r('metin', K.white2) }]}
           >
             {formatPrice(bestAsk)}
           </Text>

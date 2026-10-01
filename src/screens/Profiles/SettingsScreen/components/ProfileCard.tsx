@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Avatar from '../../../../components/Avatar';
 import { Icon } from '../../../../components/Icon';
 import { useProfile } from '../../../../hook/profile/profile.hook';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -11,6 +12,7 @@ import {
 } from '../../../../utils/metrics';
 
 const ProfileCard = () => {
+  const styles = useStyles();
   const { data: profile } = useProfile();
 
   return (
@@ -42,14 +44,14 @@ const ProfileCard = () => {
 
 export default ProfileCard;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(16),
     borderRadius: moderateScale(24),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
   },
   profileInfo: {
     flex: 1,
@@ -63,7 +65,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(16),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   badge: {
     marginLeft: horizontalScale(4),
@@ -72,9 +74,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(2),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   trailingIcon: {
     marginLeft: horizontalScale(12),
   },
-});
+}));

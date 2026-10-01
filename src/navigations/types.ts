@@ -174,6 +174,9 @@ export type ForgotPasswordParamList = {
 
 export type AuthParamList = {
   Onboarding: undefined;
+  /** A-8 · SK eşiği + misafir kapısı (kapı `YAYINDA` ya da dev probe). */
+  SkEsik: undefined;
+  SkMisafir: undefined;
   Welcome: { transition?: 'slide_from_right' | 'slide_from_left' };
   SignIn: { transition?: 'slide_from_right' | 'slide_from_left' };
   VerifyOtp: {

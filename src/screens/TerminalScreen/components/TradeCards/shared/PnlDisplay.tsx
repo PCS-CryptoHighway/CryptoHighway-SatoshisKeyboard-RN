@@ -5,7 +5,8 @@ import {
   horizontalScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type PnlDisplayProps = {
   pnlUsd: string;
@@ -14,8 +15,13 @@ type PnlDisplayProps = {
 };
 
 const PnlDisplay = ({ pnlUsd, pnlPercent, isProfit }: PnlDisplayProps) => {
-  const color = isProfit ? COLORS.pnlPositive : COLORS.pnlNegative;
-  const bgColor = isProfit ? COLORS.pnlPositiveBg : COLORS.pnlNegativeBg;
+  const r = useRenk();
+  const color = isProfit
+    ? r('kazanc', K.pnlPositive)
+    : r('zarar', K.pnlNegative);
+  const bgColor = isProfit
+    ? r('kazanc', K.pnlPositiveBg, 0.1)
+    : r('zarar', K.pnlNegativeBg, 0.1);
 
   return (
     <View style={styles.container}>

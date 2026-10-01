@@ -10,6 +10,8 @@ import {
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { CaravanManagementStackParamList } from '../../../navigations/types';
 import {
   createStoreProduct,
@@ -71,6 +73,7 @@ const mapProductToForm = (item: AdminStoreProduct): FormState => ({
 
 const StoreProductFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
   const isEditMode = route.params.mode === 'edit';
   const editStoreProductId =
     route.params.mode === 'edit' ? route.params.storeProductId : undefined;
@@ -193,7 +196,7 @@ const StoreProductFormScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={title}
         onBack={() => navigation.goBack()}

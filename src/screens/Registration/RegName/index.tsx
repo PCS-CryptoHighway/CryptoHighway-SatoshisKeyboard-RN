@@ -14,27 +14,29 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
-import { sharedStyles } from '../shared/styles';
-import styles from './styles';
+import { useSharedStyles } from '../shared/styles';
+import useStyles from './styles';
 import { useRegName } from './hooks/useRegName';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegName'>;
 
 const RegNameScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
+  const sharedStyles = useSharedStyles();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { name, setLocalName, error, isFilled, clearError, onSubmit } = useRegName();
   const keyboardHeight = useKeyboardHeight();
 
   return (
-    <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
+    <View style={[sharedStyles.container, { backgroundColor: r('zemin', K.black2), paddingTop: insets.top }]}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -47,7 +49,7 @@ const RegNameScreen: React.FC<Props> = () => {
           <TextInput
             style={styles.bigTextInput}
             placeholder={t('registration.name.placeholder')}
-            placeholderTextColor={COLORS.white20}
+            placeholderTextColor={r('solukIkincil', K.white20)}
             value={name}
             onChangeText={text => { setLocalName(text); clearError(); }}
             autoCapitalize="words"
@@ -63,11 +65,11 @@ const RegNameScreen: React.FC<Props> = () => {
         )}
       </ScrollView>
 
-      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: r('zemin', K.black2), paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
         <Button
           label={t('registration.name.button')}
           onPress={onSubmit}
-          color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          color={isFilled ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)] : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

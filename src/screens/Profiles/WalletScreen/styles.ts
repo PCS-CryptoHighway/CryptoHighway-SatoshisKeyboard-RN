@@ -1,28 +1,15 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-// ── Design Tokens (from spec) ────────────────────────────
-const ACCENT = '#2DD4A8';
-const SCREEN_BG = '#0A0E12';
-const HERO_GRADIENT_START = '#0A2A1F';
-const HERO_GRADIENT_MID = '#0D3B2E';
-const HERO_GRADIENT_END = '#061A12';
-const BARBELL_BG = '#0C1E27';
-const TEXT_PRIMARY = '#FFFFFF';
-const TEXT_70 = 'rgba(255,255,255,0.7)';
-const TEXT_50 = 'rgba(255,255,255,0.5)';
-const TEXT_40 = 'rgba(255,255,255,0.4)';
-const CARD_BG = 'rgba(255,255,255,0.05)';
-const CARD_BORDER = 'rgba(255,255,255,0.08)';
-
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   screen: {
     flex: 1,
-    backgroundColor: SCREEN_BG,
+    backgroundColor: r('zemin', K.h0A0E12),
   },
   backHeader: {
     paddingHorizontal: horizontalScale(16),
@@ -41,7 +28,7 @@ export default StyleSheet.create({
     marginTop: verticalScale(16),
     marginBottom: verticalScale(16),
     borderWidth: 1.5,
-    borderColor: 'rgba(45,212,168,0.3)',
+    borderColor: r('vurgu', K.a2DD4A8_30, 0.3),
   },
   heroGradient: {
     flex: 1,
@@ -55,7 +42,7 @@ export default StyleSheet.create({
     width: 200,
     height: 200,
     borderRadius: 100,
-    backgroundColor: 'rgba(45,212,168,0.08)',
+    backgroundColor: r('vurgu', K.a2DD4A8_08, 0.08),
   },
   heroCatContainer: {
     alignItems: 'center',
@@ -66,7 +53,7 @@ export default StyleSheet.create({
     height: moderateScale(80),
     resizeMode: 'contain',
     opacity: 0.6,
-    tintColor: ACCENT,
+    tintColor: r('vurgu', K.h2DD4A8),
   },
   heroBalanceContainer: {
     alignItems: 'center',
@@ -75,18 +62,18 @@ export default StyleSheet.create({
   heroBalance: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(32),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
   },
   heroChange: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(13),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
     marginTop: verticalScale(4),
   },
 
   // ── Barbell Strategy Card ─────────────
   barbellCard: {
-    backgroundColor: BARBELL_BG,
+    backgroundColor: r('kart', K.h0C1E27),
     borderRadius: moderateScale(16),
     paddingVertical: verticalScale(16),
     paddingHorizontal: horizontalScale(16),
@@ -104,11 +91,11 @@ export default StyleSheet.create({
   barbellTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
   },
   barbellStar: {
     fontSize: moderateScale(12),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
     marginLeft: horizontalScale(4),
   },
   barbellSubtitle: {
@@ -117,10 +104,10 @@ export default StyleSheet.create({
     marginTop: verticalScale(2),
   },
   barbellActive: {
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
   },
   barbellInactive: {
-    color: TEXT_50,
+    color: r('soluk', K.aFFFFFF_50),
   },
 
   // ── Toggle Switch ─────────────────────
@@ -132,27 +119,27 @@ export default StyleSheet.create({
     paddingHorizontal: horizontalScale(3),
   },
   toggleTrackOn: {
-    backgroundColor: ACCENT,
+    backgroundColor: r('vurgu', K.h2DD4A8),
   },
   toggleTrackOff: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: r('girdi', K.aFFFFFF_20),
   },
   toggleThumb: {
     width: moderateScale(22),
     height: moderateScale(22),
     borderRadius: moderateScale(11),
-    backgroundColor: '#FFFFFF',
+    backgroundColor: r('metin', K.white),
   },
 
   // ── Category Cards ────────────────────
   categoryCard: {
-    backgroundColor: CARD_BG,
+    backgroundColor: r('kart', K.aFFFFFF_05),
     borderRadius: moderateScale(16),
     paddingVertical: verticalScale(16),
     paddingHorizontal: horizontalScale(16),
     marginBottom: verticalScale(12),
     borderWidth: 1,
-    borderColor: CARD_BORDER,
+    borderColor: r('cizgi', K.aFFFFFF_08),
   },
   categoryHeader: {
     flexDirection: 'row',
@@ -163,24 +150,24 @@ export default StyleSheet.create({
     width: moderateScale(8),
     height: moderateScale(8),
     borderRadius: moderateScale(4),
-    backgroundColor: ACCENT,
+    backgroundColor: r('vurgu', K.h2DD4A8),
     marginRight: horizontalScale(8),
   },
   categoryName: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: TEXT_70,
+    color: r('metinYumusak', K.aFFFFFF_70),
   },
   categoryBalance: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(28),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
     marginTop: verticalScale(2),
   },
   categoryAuto: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: TEXT_50,
+    color: r('soluk', K.aFFFFFF_50),
     marginTop: verticalScale(2),
   },
 
@@ -192,22 +179,22 @@ export default StyleSheet.create({
     marginTop: verticalScale(12),
     paddingTop: verticalScale(10),
     borderTopWidth: 1,
-    borderTopColor: CARD_BORDER,
+    borderTopColor: r('cizgi', K.aFFFFFF_08),
   },
   expandLabel: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
   },
   expandToggle: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
   },
   emptyText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: TEXT_40,
+    color: r('solukIkincil', K.aFFFFFF_40),
     textAlign: 'center',
     marginTop: verticalScale(12),
   },
@@ -220,7 +207,7 @@ export default StyleSheet.create({
     width: moderateScale(36),
     height: moderateScale(36),
     borderRadius: moderateScale(18),
-    backgroundColor: 'rgba(45,212,168,0.1)',
+    backgroundColor: r('vurgu', K.a2DD4A8_10, 0.1),
     marginRight: horizontalScale(12),
     justifyContent: 'center',
     alignItems: 'center',
@@ -234,7 +221,7 @@ export default StyleSheet.create({
   listItemIconText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
   },
   listItemInfo: {
     flex: 1,
@@ -242,18 +229,18 @@ export default StyleSheet.create({
   listItemName: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
   },
   listItemSub: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: TEXT_50,
+    color: r('soluk', K.aFFFFFF_50),
     marginTop: verticalScale(1),
   },
   listItemValue: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: TEXT_PRIMARY,
+    color: r('metin', K.white),
   },
 
   // ── Loading ───────────────────────────
@@ -266,30 +253,18 @@ export default StyleSheet.create({
   // ── Solana connect ────────────────────
   connectButton: {
     marginTop: verticalScale(10),
-    backgroundColor: 'rgba(45,212,168,0.1)',
+    backgroundColor: r('vurgu', K.a2DD4A8_10, 0.1),
     borderRadius: moderateScale(10),
     paddingVertical: verticalScale(10),
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(45,212,168,0.2)',
+    borderColor: r('vurgu', K.a2DD4A8_20, 0.2),
   },
   connectButtonText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
   },
-});
+}));
 
-// ── Exported tokens for use in index.tsx ─────────────────
-export const WALLET_COLORS = {
-  ACCENT,
-  SCREEN_BG,
-  HERO_GRADIENT_START,
-  HERO_GRADIENT_MID,
-  HERO_GRADIENT_END,
-  TEXT_PRIMARY,
-  TEXT_70,
-  TEXT_50,
-  TEXT_40,
-  BARBELL_BG,
-};
+export default useStyles;

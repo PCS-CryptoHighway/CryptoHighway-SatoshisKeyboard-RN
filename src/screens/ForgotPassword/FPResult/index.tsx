@@ -4,11 +4,12 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { ForgotPasswordParamList } from '../../../navigations/types';
 import Button from '../../../components/Button';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { IMAGES } from '../../../constants/images';
 import { verticalScale } from '../../../utils/metrics';
 import Spacer from '../../../components/Spacer';
-import styles from './styles';
+import useStyles from './styles';
 import { useFPResult } from './hooks/useFPResult';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BackHeader from '../../../components/BackHeader';
@@ -17,6 +18,8 @@ type Props = NativeStackScreenProps<ForgotPasswordParamList, 'FPResult'>;
 
 const FPResultScreen: React.FC<Props> = ({ route }) => {
   const { success } = route.params;
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const { onPress } = useFPResult(success);
   const insets = useSafeAreaInsets();
@@ -59,7 +62,7 @@ const FPResultScreen: React.FC<Props> = ({ route }) => {
         <Button
           label={t(buttonKey)}
           onPress={onPress}
-          color={[COLORS.cyan, COLORS.dark2]}
+          color={[r('vurgu', K.cyan), r('vurguUstu', K.dark2)]}
           style={[styles.buttonStyle, styles.buttonTextStyle]}
         />
       </View>

@@ -1,9 +1,9 @@
-import { StyleSheet } from 'react-native';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
-import { sharedStyles } from '../shared/styles';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { sharedStiller } from '../shared/styles';
 
-export default StyleSheet.create({
-  ...sharedStyles,
+const useStyles = ekranStili(r => ({
+  ...sharedStiller(r),
   strengthContainer: {
     marginTop: verticalScale(16),
     gap: verticalScale(8),
@@ -22,4 +22,6 @@ export default StyleSheet.create({
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
   },
-});
+}));
+
+export default useStyles;

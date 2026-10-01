@@ -1,12 +1,13 @@
 import React, { memo, useCallback } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { SignalProTab } from '../types';
 
 type SignalProTabBarProps = {
@@ -21,6 +22,7 @@ const TABS: { key: SignalProTab; labelKey: string }[] = [
 ];
 
 const SignalProTabBar = ({ activeTab, onTabChange }: SignalProTabBarProps) => {
+  const styles = useStyles();
   const { t } = useTranslation();
 
   return (
@@ -53,6 +55,7 @@ const TabItem = memo(
     active: boolean;
     onPress: (tab: SignalProTab) => void;
   }) => {
+    const styles = useStyles();
     const handlePress = useCallback(() => onPress(tabKey), [onPress, tabKey]);
 
     return (
@@ -70,7 +73,7 @@ const TabItem = memo(
 
 export default memo(SignalProTabBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     gap: horizontalScale(8),
@@ -81,17 +84,17 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(8),
     paddingHorizontal: horizontalScale(16),
     borderRadius: verticalScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   tabActive: {
-    backgroundColor: COLORS.cyan,
+    backgroundColor: r('vurgu', K.cyan),
   },
   tabText: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   tabTextActive: {
-    color: COLORS.dark,
+    color: r('vurguUstu', K.dark),
   },
-});
+}));

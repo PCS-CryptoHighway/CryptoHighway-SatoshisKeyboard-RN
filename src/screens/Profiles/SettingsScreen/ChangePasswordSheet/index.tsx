@@ -18,7 +18,8 @@ import {
   verticalScale,
   horizontalScale,
 } from '../../../../utils/metrics';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { Input } from '../../../../components/Auth/Input';
 import Password from '../../../../assets/icons/password.svg';
 import Eye from '../../../../assets/icons/password-eye-open.svg';
@@ -57,7 +58,7 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
   id,
 }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'changepassword' });
-  const { theme } = useTheme();
+  const r = useRenk();
   const setAuthenticated = useAuthStore(state => state.setAuthenticated);
   const [oldSecure, setOldSecure] = useState(true);
   const [newSecure, setNewSecure] = useState(true);
@@ -139,11 +140,11 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.title, { color: r('metin', K.white2) }]}>
           {t('title')}
         </Text>
         <Spacer height={verticalScale(8)} />
-        <Text style={[styles.subtitle, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.subtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
           {t('subtitle')}
         </Text>
       </View>
@@ -165,7 +166,7 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
             secureTextEntry={oldSecure}
             leftIcon={() => (
               <Password
-                fill={theme.colors.text.muted}
+                fill={r('soluk', K.textMutedDark)}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
@@ -174,13 +175,13 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
               <Pressable onPress={() => setOldSecure(!oldSecure)}>
                 {oldSecure ? (
                   <Eye
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
                 ) : (
                   <EyeClose
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
@@ -212,7 +213,7 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
             secureTextEntry={newSecure}
             leftIcon={() => (
               <Password
-                fill={theme.colors.text.muted}
+                fill={r('soluk', K.textMutedDark)}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
@@ -221,13 +222,13 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
               <Pressable onPress={() => setNewSecure(!newSecure)}>
                 {newSecure ? (
                   <Eye
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
                 ) : (
                   <EyeClose
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
@@ -257,7 +258,7 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
             secureTextEntry={confirmSecure}
             leftIcon={() => (
               <Password
-                fill={theme.colors.text.muted}
+                fill={r('soluk', K.textMutedDark)}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
@@ -266,13 +267,13 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
               <Pressable onPress={() => setConfirmSecure(!confirmSecure)}>
                 {confirmSecure ? (
                   <Eye
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
                 ) : (
                   <EyeClose
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
@@ -299,7 +300,7 @@ const ChangePasswordSheetBody: React.FC<ChangePasswordSheetBodyProps> = ({
       <Button
         label={t('button_update')}
         onPress={handleSubmit(onSubmit)}
-        color={[theme.colors.primary, theme.colors.onPrimary]}
+        color={[r('vurgu', K.cyan), r('vurguUstu', K.surfaceDark)]}
         loading={loading}
       />
 

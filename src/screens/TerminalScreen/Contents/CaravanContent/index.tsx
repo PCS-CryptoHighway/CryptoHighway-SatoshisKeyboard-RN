@@ -14,8 +14,9 @@ import CaravanGridCard from './components/CaravanGridCard';
 import MarketListFilterBar from './components/MarketListFilterBar';
 import MarketItemCard from './components/MarketItemCard';
 import WatchAdSection from './components/WatchAdSection';
-import { COLORS } from '../../../../theme/colors';
-import styles from './styles';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
+import useStyles from './styles';
 import type {
   ICaravanItem,
   ICaravanTopUp,
@@ -31,6 +32,8 @@ const MAX_CARDS = 3;
 
 const CaravanContentInner = () => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const {
     activeTab,
     handleTabChange,
@@ -174,7 +177,7 @@ const CaravanContentInner = () => {
         {/* IAP Banner */}
         {!isReady && (
           <View style={styles.iapNotReadyBanner}>
-            <Icon name="warning" size={14} color={COLORS.secondary} />
+            <Icon name="warning" size={14} color={r('amber', K.secondary)} />
             <Text style={styles.iapNotReadyText}>{t('caravan.iapNotReady')}</Text>
           </View>
         )}
@@ -187,7 +190,7 @@ const CaravanContentInner = () => {
         {/* Top-up Cards — centered */}
         {isCurrentTabLoading ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator color={COLORS.cyan} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           </View>
         ) : cards.length > 0 ? (
           <View style={styles.cardsRow}>
@@ -195,7 +198,7 @@ const CaravanContentInner = () => {
           </View>
         ) : (
           <View style={styles.emptyContainer}>
-            <Icon name="box" size={24} color={COLORS.textMutedDark5} />
+            <Icon name="box" size={24} color={r('solukIkincil', K.textMutedDark5)} />
             <Text style={styles.emptyText}>{t('caravan.empty')}</Text>
           </View>
         )}
@@ -228,23 +231,25 @@ const CaravanContentInner = () => {
     handleSortToggle,
     handleSearchChange,
     t,
+    r,
+    styles,
   ]);
 
   const renderMarketEmpty = useCallback(() => {
     if (isPairsLoading) {
       return (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator color={COLORS.cyan} />
+          <ActivityIndicator color={r('vurgu', K.cyan)} />
         </View>
       );
     }
     return (
       <View style={styles.emptyContainer}>
-        <Icon name="box" size={24} color={COLORS.textMutedDark5} />
+        <Icon name="box" size={24} color={r('solukIkincil', K.textMutedDark5)} />
         <Text style={styles.emptyText}>No items found</Text>
       </View>
     );
-  }, [isPairsLoading]);
+  }, [isPairsLoading, r, styles]);
 
   // Get USD icon from API (same as Item tab)
   const usdIconUrl = useMemo(() => {
@@ -273,8 +278,8 @@ const CaravanContentInner = () => {
           <RefreshControl
             refreshing={isCurrentTabLoading}
             onRefresh={handleRefresh}
-            tintColor={'#FFFFFF'}
-            colors={['#FFFFFF']}
+            tintColor={r('metin', K.white)}
+            colors={[r('metin', K.white)]}
             progressBackgroundColor={'transparent'}
           />
         }

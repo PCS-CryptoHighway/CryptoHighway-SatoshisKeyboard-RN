@@ -6,14 +6,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   deleteStoreProduct,
   getStoreProducts,
@@ -34,6 +34,8 @@ import {
 
 const StoreProductsListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [items, setItems] = useState<AdminStoreProduct[]>([]);
@@ -89,7 +91,7 @@ const StoreProductsListScreen = () => {
   const renderItem = ({ item }: ListRenderItemInfo<AdminStoreProduct>) => (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
           {item.managementName || item.internalId || 'Unnamed Product'}
         </Text>
         <View
@@ -98,8 +100,8 @@ const StoreProductsListScreen = () => {
             {
               backgroundColor:
                 item.status === 'ACTIVE'
-                  ? theme.colors.primaryDark
-                  : COLORS.white10,
+                  ? r('vurgu', K.primaryDark, 0.2)
+                  : r('girdi', K.white10),
             },
           ]}
         >
@@ -109,8 +111,8 @@ const StoreProductsListScreen = () => {
               {
                 color:
                   item.status === 'ACTIVE'
-                    ? theme.colors.primary
-                    : theme.colors.text.muted,
+                    ? r('vurgu', K.cyan)
+                    : r('soluk', K.textMutedDark),
               },
             ]}
           >
@@ -129,13 +131,13 @@ const StoreProductsListScreen = () => {
         />
       </View>
 
-      <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
         Internal ID: {item.internalId || 'Not set'}
       </Text>
-      <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
         Google: {item.googleProductId}
       </Text>
-      <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
         Apple: {item.appleProductId}
       </Text>
 
@@ -147,22 +149,29 @@ const StoreProductsListScreen = () => {
               storeProductId: item.id,
             })
           }
-          style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+          style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+          <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
+            Edit
+          </Text>
         </Pressable>
         <Pressable
           onPress={() => handleDelete(item)}
-          style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+          style={[
+            styles.actionButton,
+            { borderColor: r('zarar', K.errorOpacity, 0.4) },
+          ]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>
+            Delete
+          </Text>
         </Pressable>
       </View>
     </View>
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Store Products"
         onBack={() => navigation.goBack()}
@@ -183,7 +192,7 @@ const StoreProductsListScreen = () => {
           <RefreshControl
             refreshing={loading}
             onRefresh={loadItems}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListHeaderComponent={
@@ -223,7 +232,7 @@ const StoreProductsListScreen = () => {
         }
         ListFooterComponent={
           loading && items.length > 0 ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : null
         }
       />
@@ -231,7 +240,7 @@ const StoreProductsListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   actionButton: {
     borderRadius: 999,
     borderWidth: 1,
@@ -257,8 +266,8 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(10),
   },
   card: {
-    backgroundColor: COLORS.cardBg,
-    borderColor: COLORS.cyan20,
+    backgroundColor: r('kart', K.cardBg),
+    borderColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     marginBottom: verticalScale(14),
@@ -297,6 +306,6 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
     marginBottom: verticalScale(18),
   },
-});
+}));
 
 export default StoreProductsListScreen;

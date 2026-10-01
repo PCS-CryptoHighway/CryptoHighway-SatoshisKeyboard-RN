@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+/**
+ * SEFER + HUNT dil tablosu — iOS `.strings`ten düz JSON'a (A-22, 2026-10-01).
+ *
+ * iOS bu iki yüzeyi `Localizable`dan AYRI tablolarda taşır (`Sefer.strings` ·
+ * `Hunt.strings`; gerekçe iOS `HuntMetin.swift`: kardeş hatların ortak
+ * tabloda kapışması). Burada da ortak JSON'a yazılmaz: dilim kendi
+ * `dil/{en,tr}.json`unu taşır (ANDROID-PARITE §2 "Metin"). Desen A-10'un
+ * `tools/sk-kabuk/dil-cikar.mjs`i; fark: kaynak iOS'un ÇALIŞMA AĞACI değil,
+ * `origin/sk` ref'i (`git show`) — başka bir oturumun yarım dalı okunmaz.
+ *
+ * iOS SALT OKUNUR. Kalıcı ev Server (S-A2); o gün bu betiğin kaynağı değişir,
+ * tablo biçimi değişmez.
+ *
+ * Kullanım: node src/sk/ekranlar/sefer/dil/cikar.mjs [--ios-repo <yol>] [--ref <ref>] [--dogrula]
+ *   çıkış: 0 🟢 · 1 🔴 tablo iOS'tan farklı · 2 ⚪ iOS okunamadı
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const BURASI = dirname(fileURLToPath(import.meta.url));
+const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
+const args = process.argv.slice(2);
+const arg = (ad, varsayilan) => {
+  const i = args.indexOf(ad);
+  return i >= 0 ? args[i + 1] : varsayilan;
+};
+const IOS = resolve(arg('--ios-repo', resolve(KOK, '..', 'IOS')));
+const REF = arg('--ref', 'origin/sk');
+const DOGRULA = args.includes('--dogrula');
+
+/** iOS tabloları — yüzey başına bir tablo, iki dil. */
+const TABLOLAR = ['Sefer', 'Hunt'];
+
+const iosOku = yol => {
+  try {
+    return execFileSync('git', ['-C', IOS, 'show', `${REF}:${yol}`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    console.error(`⚪ ölçülemedi: ${IOS} @ ${REF} → ${yol} okunamadı`);
+    process.exit(2);
+  }
+};
+
+/** `"a" = "b";` satırları; önünde `/* [K] *\/` gibi tek satırlık yorum olabilir. */
+const cozumle = metin => {
+  const tablo = {};
+  const re = /^(?:\/\*.*?\*\/\s*)?"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm;
+  for (const m of metin.matchAll(re)) {
+    tablo[m[1]] = m[2].replace(/\\(["\\n])/g, (_, c) => (c === 'n' ? '\n' : c));
+  }
+  return tablo;
+};
+
+const dilTablosu = dil => {
+  const birlesik = {};
+  for (const t of TABLOLAR) {
+    Object.assign(birlesik, cozumle(iosOku(`CryptoHighway/Localization/${dil}.lproj/${t}.strings`)));
+  }
+  return Object.fromEntries(Object.entries(birlesik).sort(([a], [b]) => a.localeCompare(b)));
+};
+
+const sha = (() => {
+  try {
+    return execFileSync('git', ['-C', IOS, 'rev-parse', '--short=8', REF], { encoding: 'utf8' }).trim();
+  } catch {
+    return '?';
+  }
+})();
+
+let fark = 0;
+for (const dil of ['en', 'tr']) {
+  const hedef = resolve(BURASI, `${dil}.json`);
+  const cikti = JSON.stringify(dilTablosu(dil), null, 2) + '\n';
+  if (DOGRULA) {
+    if ((existsSync(hedef) ? readFileSync(hedef, 'utf8') : '') !== cikti) {
+      console.error(`🔴 sefer/dil/${dil}.json iOS ${REF} (${sha}) ile uyuşmuyor`);
+      fark++;
+    }
+  } else {
+    writeFileSync(hedef, cikti);
+    console.log(`yazıldı: ${hedef} (${Object.keys(JSON.parse(cikti)).length} anahtar · iOS ${REF} @ ${sha})`);
+  }
+}
+if (DOGRULA) {
+  if (fark) process.exit(1);
+  console.log(`🟢 sefer/hunt dil tablosu iOS ${REF} (${sha}) ile birebir`);
+}

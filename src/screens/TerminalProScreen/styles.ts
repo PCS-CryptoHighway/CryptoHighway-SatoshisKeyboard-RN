@@ -3,63 +3,16 @@
  * Jupiter-inspired professional trading terminal theme
  */
 
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// COLOR PALETTE - Jupiter-inspired dark theme
-// ═══════════════════════════════════════════════════════════════════════════
-
-export const PRO_COLORS = {
-  // Backgrounds
-  bgPrimary: '#0A0A0C',
-  bgSecondary: '#101014',
-  bgTertiary: '#16161A',
-  bgCard: '#1C1C22',
-  bgHover: '#222228',
-  bgInput: '#0E0E12',
-
-  // Accents
-  accentPurple: '#8B5CF6',
-  accentPurpleDim: 'rgba(139, 92, 246, 0.15)',
-  accentBlue: '#3B82F6',
-  accentBlueDim: 'rgba(59, 130, 246, 0.15)',
-  accentCyan: '#06B6D4',
-
-  // Trade colors
-  buyGreen: '#00DC82',
-  buyGreenDim: 'rgba(0, 220, 130, 0.12)',
-  buyGreenGlow: 'rgba(0, 220, 130, 0.25)',
-  sellRed: '#FF4757',
-  sellRedDim: 'rgba(255, 71, 87, 0.12)',
-  sellRedGlow: 'rgba(255, 71, 87, 0.25)',
-
-  // Text
-  textPrimary: '#FFFFFF',
-  textSecondary: '#A1A1AA',
-  textMuted: '#71717A',
-  textDimmed: '#52525B',
-
-  // Borders
-  border: '#27272A',
-  borderLight: '#3F3F46',
-  borderAccent: 'rgba(139, 92, 246, 0.3)',
-
-  // Status
-  warning: '#FBBF24',
-  error: '#EF4444',
-  success: '#10B981',
-
-  // Gradients (for LinearGradient components)
-  gradientPurple: ['#8B5CF6', '#6366F1'],
-  gradientGreen: ['#00DC82', '#10B981'],
-  gradientRed: ['#FF4757', '#EF4444'],
-};
+// Renkler (eski PRO_COLORS paleti) artık her kullanım yerinde ROL ile yazılır:
+// r(rol, K.<classic>) — Classic'te bayt bayt aynı, SK'de seçili temanın rolü.
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPOGRAPHY
@@ -82,13 +35,13 @@ export const PRO_FONTS = {
 // MAIN STYLES
 // ═══════════════════════════════════════════════════════════════════════════
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   // ─────────────────────────────────────────────────────────────────────────
   // CONTAINER & LAYOUT
   // ─────────────────────────────────────────────────────────────────────────
   container: {
     flex: 1,
-    backgroundColor: PRO_COLORS.bgPrimary,
+    backgroundColor: r('zemin', K.h0A0A0C),
   },
   scrollContent: {
     paddingBottom: verticalScale(32),
@@ -106,7 +59,7 @@ export const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: PRO_FONTS.semiBold,
     fontSize: moderateScale(14),
-    color: PRO_COLORS.textSecondary,
+    color: r('metinYumusak', K.hA1A1AA),
     letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
@@ -120,9 +73,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(12),
-    backgroundColor: PRO_COLORS.bgSecondary,
+    backgroundColor: r('derinlik', K.h101014),
     borderBottomWidth: 1,
-    borderBottomColor: PRO_COLORS.border,
+    borderBottomColor: r('cizgi', K.h27272A),
   },
   pairInfo: {
     flexDirection: 'row',
@@ -133,13 +86,13 @@ export const styles = StyleSheet.create({
     width: moderateScale(40),
     height: moderateScale(40),
     borderRadius: moderateScale(20),
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
   },
   pairIconPlaceholder: {
     width: moderateScale(40),
     height: moderateScale(40),
     borderRadius: moderateScale(20),
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -150,12 +103,12 @@ export const styles = StyleSheet.create({
   pairName: {
     fontFamily: PRO_FONTS.bold,
     fontSize: moderateScale(18),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
   pairQuote: {
     fontFamily: PRO_FONTS.medium,
     fontSize: moderateScale(13),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     marginTop: verticalScale(2),
   },
   pairSelector: {
@@ -163,15 +116,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(8),
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
     borderRadius: moderateScale(8),
     borderWidth: 1,
-    borderColor: PRO_COLORS.border,
+    borderColor: r('cizgi', K.h27272A),
   },
   pairSelectorText: {
     fontFamily: PRO_FONTS.medium,
     fontSize: moderateScale(12),
-    color: PRO_COLORS.textSecondary,
+    color: r('metinYumusak', K.hA1A1AA),
     marginRight: horizontalScale(4),
   },
 
@@ -181,7 +134,7 @@ export const styles = StyleSheet.create({
   tickerContainer: {
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(16),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
   },
   tickerRow: {
     flexDirection: 'row',
@@ -191,14 +144,14 @@ export const styles = StyleSheet.create({
   tickerPrice: {
     fontFamily: PRO_FONTS.monoBold,
     fontSize: moderateScale(32),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
     letterSpacing: -0.5,
   },
   tickerPriceUp: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
   },
   tickerPriceDown: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
   tickerChange: {
     flexDirection: 'row',
@@ -208,25 +161,25 @@ export const styles = StyleSheet.create({
     borderRadius: moderateScale(6),
   },
   tickerChangeUp: {
-    backgroundColor: PRO_COLORS.buyGreenDim,
+    backgroundColor: r('kazanc', K.a00DC82_12, 0.12),
   },
   tickerChangeDown: {
-    backgroundColor: PRO_COLORS.sellRedDim,
+    backgroundColor: r('zarar', K.aFF4757_12, 0.12),
   },
   tickerChangeText: {
     fontFamily: PRO_FONTS.monoMedium,
     fontSize: moderateScale(14),
   },
   tickerChangeTextUp: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
   },
   tickerChangeTextDown: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
   tickerSubtext: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(12),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     marginTop: verticalScale(4),
   },
 
@@ -238,10 +191,10 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     overflow: 'hidden',
   },
   statItem: {
@@ -249,9 +202,9 @@ export const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     paddingHorizontal: horizontalScale(12),
     borderRightWidth: 1,
-    borderRightColor: COLORS.white10,
+    borderRightColor: r('cizgi', K.white10),
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.white10,
+    borderBottomColor: r('cizgi', K.white10),
   },
   statItemLast: {
     borderRightWidth: 0,
@@ -262,7 +215,7 @@ export const styles = StyleSheet.create({
   statLabel: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(10),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: verticalScale(4),
@@ -270,13 +223,13 @@ export const styles = StyleSheet.create({
   statValue: {
     fontFamily: PRO_FONTS.monoMedium,
     fontSize: moderateScale(13),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
   statValueGreen: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
   },
   statValueRed: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -285,10 +238,10 @@ export const styles = StyleSheet.create({
   orderBookContainer: {
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(16),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     overflow: 'hidden',
   },
   orderBookHeader: {
@@ -296,7 +249,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(10),
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.white10,
+    borderBottomColor: r('cizgi', K.white10),
   },
   orderBookHeaderCell: {
     flex: 1,
@@ -304,7 +257,7 @@ export const styles = StyleSheet.create({
   orderBookHeaderText: {
     fontFamily: PRO_FONTS.medium,
     fontSize: moderateScale(10),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -335,11 +288,11 @@ export const styles = StyleSheet.create({
   },
   orderBookDepthBarBid: {
     right: 0,
-    backgroundColor: PRO_COLORS.buyGreenDim,
+    backgroundColor: r('kazanc', K.a00DC82_12, 0.12),
   },
   orderBookDepthBarAsk: {
     left: 0,
-    backgroundColor: PRO_COLORS.sellRedDim,
+    backgroundColor: r('zarar', K.aFF4757_12, 0.12),
   },
   orderBookPrice: {
     fontFamily: PRO_FONTS.mono,
@@ -348,16 +301,16 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
   orderBookPriceBid: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
     textAlign: 'right',
   },
   orderBookPriceAsk: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
   orderBookQty: {
     fontFamily: PRO_FONTS.mono,
     fontSize: moderateScale(11),
-    color: PRO_COLORS.textSecondary,
+    color: r('metinYumusak', K.hA1A1AA),
     flex: 1,
     zIndex: 1,
   },
@@ -375,18 +328,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(8),
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
-    backgroundColor: COLORS.white5,
+    borderTopColor: r('cizgi', K.white10),
+    backgroundColor: r('girdi', K.white5),
   },
   orderBookSpreadText: {
     fontFamily: PRO_FONTS.mono,
     fontSize: moderateScale(11),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
   },
   orderBookSpreadValue: {
     fontFamily: PRO_FONTS.monoMedium,
     fontSize: moderateScale(11),
-    color: PRO_COLORS.accentPurple,
+    color: r('menekse', K.h8B5CF6),
     marginLeft: horizontalScale(4),
   },
 
@@ -396,16 +349,16 @@ export const styles = StyleSheet.create({
   depthChartContainer: {
     marginHorizontal: horizontalScale(16),
     marginTop: verticalScale(16),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(12),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     padding: horizontalScale(16),
   },
   depthChartTitle: {
     fontFamily: PRO_FONTS.semiBold,
     fontSize: moderateScale(14),
-    color: PRO_COLORS.textSecondary,
+    color: r('metinYumusak', K.hA1A1AA),
     marginBottom: verticalScale(16),
   },
   depthChartBars: {
@@ -420,10 +373,10 @@ export const styles = StyleSheet.create({
     minHeight: 4,
   },
   depthChartBarBid: {
-    backgroundColor: PRO_COLORS.buyGreen,
+    backgroundColor: r('kazanc', K.h00DC82),
   },
   depthChartBarAsk: {
-    backgroundColor: PRO_COLORS.sellRed,
+    backgroundColor: r('zarar', K.hFF4757),
   },
   depthChartLabels: {
     flexDirection: 'row',
@@ -433,7 +386,7 @@ export const styles = StyleSheet.create({
   depthChartLabel: {
     fontFamily: PRO_FONTS.mono,
     fontSize: moderateScale(10),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -447,16 +400,16 @@ export const styles = StyleSheet.create({
   },
   depthCard: {
     flex: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(12),
     padding: horizontalScale(14),
     borderWidth: 1,
   },
   depthCardBuy: {
-    borderColor: PRO_COLORS.buyGreenDim,
+    borderColor: r('kazanc', K.a00DC82_12, 0.12),
   },
   depthCardSell: {
-    borderColor: PRO_COLORS.sellRedDim,
+    borderColor: r('zarar', K.aFF4757_12, 0.12),
   },
   depthCardHeader: {
     flexDirection: 'row',
@@ -470,10 +423,10 @@ export const styles = StyleSheet.create({
     marginRight: horizontalScale(8),
   },
   depthCardDotBuy: {
-    backgroundColor: PRO_COLORS.buyGreen,
+    backgroundColor: r('kazanc', K.h00DC82),
   },
   depthCardDotSell: {
-    backgroundColor: PRO_COLORS.sellRed,
+    backgroundColor: r('zarar', K.hFF4757),
   },
   depthCardTitle: {
     fontFamily: PRO_FONTS.semiBold,
@@ -482,10 +435,10 @@ export const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   depthCardTitleBuy: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
   },
   depthCardTitleSell: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
   depthCardRow: {
     flexDirection: 'row',
@@ -495,12 +448,12 @@ export const styles = StyleSheet.create({
   depthCardLabel: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(12),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
   },
   depthCardValue: {
     fontFamily: PRO_FONTS.monoMedium,
     fontSize: moderateScale(12),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -508,7 +461,7 @@ export const styles = StyleSheet.create({
   // ─────────────────────────────────────────────────────────────────────────
   modalContainer: {
     flex: 1,
-    backgroundColor: PRO_COLORS.bgPrimary,
+    backgroundColor: r('zemin', K.h0A0A0C),
   },
   modalHeader: {
     flexDirection: 'row',
@@ -517,18 +470,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(20),
     paddingVertical: verticalScale(16),
     borderBottomWidth: 1,
-    borderBottomColor: PRO_COLORS.border,
+    borderBottomColor: r('cizgi', K.h27272A),
   },
   modalTitle: {
     fontFamily: PRO_FONTS.bold,
     fontSize: moderateScale(20),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
   modalCloseButton: {
     width: moderateScale(36),
     height: moderateScale(36),
     borderRadius: moderateScale(18),
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -539,16 +492,16 @@ export const styles = StyleSheet.create({
     marginVertical: verticalScale(12),
     paddingHorizontal: horizontalScale(14),
     paddingVertical: verticalScale(10),
-    backgroundColor: PRO_COLORS.bgInput,
+    backgroundColor: r('girdi', K.h0E0E12),
     borderRadius: moderateScale(10),
     borderWidth: 1,
-    borderColor: PRO_COLORS.border,
+    borderColor: r('cizgi', K.h27272A),
   },
   modalSearchInput: {
     flex: 1,
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(14),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
     marginLeft: horizontalScale(10),
     padding: 0,
   },
@@ -558,16 +511,16 @@ export const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     paddingHorizontal: horizontalScale(16),
     borderBottomWidth: 1,
-    borderBottomColor: PRO_COLORS.border,
+    borderBottomColor: r('cizgi', K.h27272A),
   },
   modalPairItemSelected: {
-    backgroundColor: PRO_COLORS.accentPurpleDim,
+    backgroundColor: r('vurgu', K.a8B5CF6_15, 0.15),
   },
   modalPairIcon: {
     width: moderateScale(40),
     height: moderateScale(40),
     borderRadius: moderateScale(20),
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
   },
   modalPairInfo: {
     flex: 1,
@@ -576,12 +529,12 @@ export const styles = StyleSheet.create({
   modalPairName: {
     fontFamily: PRO_FONTS.semiBold,
     fontSize: moderateScale(15),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
   modalPairVolume: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(12),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     marginTop: verticalScale(2),
   },
   modalPairPriceContainer: {
@@ -590,7 +543,7 @@ export const styles = StyleSheet.create({
   modalPairPrice: {
     fontFamily: PRO_FONTS.monoMedium,
     fontSize: moderateScale(14),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
   },
   modalPairChange: {
     fontFamily: PRO_FONTS.mono,
@@ -598,10 +551,10 @@ export const styles = StyleSheet.create({
     marginTop: verticalScale(2),
   },
   modalPairChangeUp: {
-    color: PRO_COLORS.buyGreen,
+    color: r('kazanc', K.h00DC82),
   },
   modalPairChangeDown: {
-    color: PRO_COLORS.sellRed,
+    color: r('zarar', K.hFF4757),
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -622,14 +575,14 @@ export const styles = StyleSheet.create({
   emptyTitle: {
     fontFamily: PRO_FONTS.bold,
     fontSize: moderateScale(20),
-    color: PRO_COLORS.textPrimary,
+    color: r('metin', K.white),
     marginBottom: verticalScale(8),
     textAlign: 'center',
   },
   emptySubtitle: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(14),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     textAlign: 'center',
     marginBottom: verticalScale(24),
     lineHeight: moderateScale(20),
@@ -639,13 +592,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: horizontalScale(24),
     paddingVertical: verticalScale(14),
-    backgroundColor: PRO_COLORS.accentPurple,
+    backgroundColor: r('vurgu', K.h8B5CF6),
     borderRadius: moderateScale(10),
   },
   emptyButtonText: {
     fontFamily: PRO_FONTS.semiBold,
     fontSize: moderateScale(15),
-    color: PRO_COLORS.textPrimary,
+    color: r('vurguUstu', K.white),
     marginLeft: horizontalScale(8),
   },
 
@@ -661,7 +614,7 @@ export const styles = StyleSheet.create({
   loadingText: {
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(13),
-    color: PRO_COLORS.textMuted,
+    color: r('soluk', K.h71717A),
     marginTop: verticalScale(12),
   },
 
@@ -669,13 +622,13 @@ export const styles = StyleSheet.create({
   // SKELETON LOADER
   // ─────────────────────────────────────────────────────────────────────────
   skeleton: {
-    backgroundColor: PRO_COLORS.bgCard,
+    backgroundColor: r('girdi', K.h1C1C22),
     borderRadius: moderateScale(4),
   },
   skeletonShimmer: {
-    backgroundColor: PRO_COLORS.bgHover,
+    backgroundColor: r('kart', K.h222228),
   },
-});
+}));
 
-export default styles;
+export default useStyles;
 
