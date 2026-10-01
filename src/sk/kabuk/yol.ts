@@ -98,7 +98,7 @@ export const YOL_TABLOSU: Tablo = {
   privacyPolicy:        { rota: 'PrivacyPolicy' },
   termsOfUse:           { rota: 'TermsOfUse' },
   updatePassword:       { yok: 'RN 1.3: şifre değiştirme ekranı yok' },
-  onboarding:           { yok: 'RN 1.3: Onboarding yalnız Auth yığınında; girişliyken ulaşılmaz' },
+  onboarding:           { rota: 'SkUyanis' },  // A-8: SK uyanışı (eşik + 13 vuruş); iOS'ta bu satır 1.3 turuna gider
 };
 
 export const rnHedefi = (yol: SkYol): SkRnHedefi => {

@@ -90,6 +90,19 @@ export const servisler = {
 
   ucusBitti: () => ayarla({ ucan: null }),
 
+  /**
+   * Server `sk:wallet` DÜRTÜSÜ (`sk-cuzdan/cuzdan.socket.ts`): olay bakiye
+   * taşımaz; istemci `GET /sk/wallet`i ve gold'u YENİDEN okur. RN WS mesaj
+   * setine (`providers/WebSocketProvider/mesajSeti.ts`, A-2) tip eklendiğinde
+   * tüketici bu tek çağrıdır.
+   */
+  cuzdanTazele: async () => {
+    if (!hazirMi()) return;
+    const r = await api.cuzdanOku();
+    if (r.veri) ayarla({ cuzdanAcik: true, cuzdan: r.veri });
+    servisler.goldYukle();
+  },
+
   cuzdanBagliMi: () => useUyanisServis.getState().cuzdan?.connected === true,
 
   /** "Not now" — en iyi çaba, bilerek sessiz (sayıyı sunucu tutar). */

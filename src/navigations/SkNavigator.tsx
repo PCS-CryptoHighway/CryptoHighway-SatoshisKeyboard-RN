@@ -45,6 +45,7 @@ import CreateOrderScreen from '../screens/CreateOrderScreen';
 import LFAMiniScreen from '../screens/LFAMiniScreen';
 import LFALaserScreen from '../screens/LFALaserScreen';
 import LfaEquipmentScreen from '../screens/LfaEquipmentScreen';
+import { SkUyanisEkrani } from '../sk/uyanis/ekran/SkUyanisEkrani';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
@@ -79,6 +80,7 @@ const skCHEkranlari = () => (
     <Yigin.Screen name="LFAMiniScreen" component={LFAMiniScreen} options={{ animation: 'fade', animationDuration: 150 }} />
     <Yigin.Screen name="LFALaserScreen" component={LFALaserScreen} options={{ animation: 'fade', animationDuration: 150 }} />
     <Yigin.Screen name="LfaEquipment" component={LfaEquipmentScreen} options={{ animation: 'slide_from_right' }} />
+    <Yigin.Screen name="SkUyanis" component={SkUyanisEkrani} options={{ animation: 'fade', gestureEnabled: false }} />
   </>
 );
 

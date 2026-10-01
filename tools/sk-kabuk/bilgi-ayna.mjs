@@ -5,6 +5,7 @@
  *
  *   · `craft.icerik.json` (+ `-tr`)  ← Server `src/content/sk/info[-tr]/`
  *     (ev Server; Fun/Ranked pilinin ⓘ'si `craft.mode` burada)
+ *   · `{landing,strike,wallet,arcade,bar}.icerik.json` (+ `-tr`) ← Server (A-8 uyanış)
  *   · `kabuk.icerik.json` (+ `-tr`)  ← iOS `SK/Bilgi/icerik[-tr]/`
  *     (yerli kabuk sayfaları: `pill.mid` · `pill.kb` · `pill.sig` · `pro.market`;
  *      Server'da yok — iOS'ta da "yerli" işaretli)
@@ -31,6 +32,11 @@ const KAYNAKLAR = [
   { ad: 'craft.icerik.tr.json', kaynak: resolve(SERVER, 'info-tr', 'craft.icerik.tr.json'), hedef: 'icerik-tr', ev: 'Server' },
   { ad: 'kabuk.icerik.json',    kaynak: resolve(IOS, 'icerik', 'kabuk.icerik.json'),        hedef: 'icerik',    ev: 'IOS' },
   { ad: 'kabuk.icerik.tr.json', kaynak: resolve(IOS, 'icerik-tr', 'kabuk.icerik.tr.json'),  hedef: 'icerik-tr', ev: 'IOS' },
+  // A-8 uyanış: eşik + 13 vuruşun ⓘ'leri (landing · strike · wallet · arcade · bar), ev Server.
+  ...['landing', 'strike', 'wallet', 'arcade', 'bar'].flatMap(g => [
+    { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server' },
+    { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server' },
+  ]),
 ];
 
 const sha = m => createHash('sha256').update(m).digest('hex');

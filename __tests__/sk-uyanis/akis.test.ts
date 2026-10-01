@@ -54,7 +54,7 @@ const kur = (o: { baslangic?: SkVurus; besleme?: BeslemeDurumu; servis?: Partial
     arcadeDurum: jest.fn(async () => ({ hata: { status: 404 } })),
     goldYukle: jest.fn(),
     ...(o.servis as object),
-  } as jest.Mocked<AkisServisi>;
+  } as unknown as jest.Mocked<AkisServisi>;
   const tamamla = jest.fn(() => 'skFunTerminal' as const);
   const vurusYaz = jest.fn();
   const b: AkisBagimliliklari = {

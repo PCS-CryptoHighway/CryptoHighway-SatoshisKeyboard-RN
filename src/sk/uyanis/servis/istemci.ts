@@ -110,6 +110,10 @@ export const goldOku = async (): Promise<Sonuc<number>> => {
 // ── Yasal uyarı (Server evi) ──────────────────────────────────────────────────
 export const yasalUyariOku = () => guvenliGet<YasalUyari>('/app-disclaimer');
 
+// ── Kaynak izi (açık uç; iOS `SKKaynakIziDeposu`) ──────────────────────────
+export const kaynakIziOku = () => guvenliGet<{ surum: number; kayitlar: unknown[] }>('/sk/kaynak-izi');
+export const kaynakIziCanli = (kod: string) => guvenliGet<unknown>(`/sk/kaynak-izi/${encodeURIComponent(kod)}/canli`);
+
 // ── Misafir doğumu (iOS `GuestSession.bootstrap` adım 2) ──────────────────────
 export const misafirDogur = (birthDate: string) =>
   guvenliPost<unknown>('/users/guest', { platform: 'ANDROID', birthDate });

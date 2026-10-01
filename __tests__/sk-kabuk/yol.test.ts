@@ -29,7 +29,8 @@ test('`yok` olan her satır gerekçe taşır; hazır sayısı ölçülür', () =
   }
   // Ölçüm (2026-09-28): RN 1.3'te 60 yolun 27'si gidilebilir. Sayı değişirse
   // bir ekran doğmuş ya da silinmiştir — bu satır o günü görünür kılar.
-  expect(hazir).toBe(27);
+  // 2026-10-01 · A-8: `onboarding` → `SkUyanis` (uyanış doğdu) ⇒ 28.
+  expect(hazir).toBe(28);
 });
 
 test('yolYurut: rota + params + modül yan etkisi', () => {

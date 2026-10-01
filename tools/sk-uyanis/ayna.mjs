@@ -6,7 +6,8 @@
  *
  *   · `src/sk/uyanis/dil/{en,tr}.json`
  *       ← iOS `Localization/{en,tr}.lproj/SKUyanis.strings` (uyanış + eşik; TÜM anahtarlar)
- *       + iOS `Localizable.strings` › `sk.iz.*` (kaynak izi balonu) + `common.cancel`
+ *       + iOS `Localizable.strings` › `sk.iz.*` (kaynak izi balonu) + `guest.entry.*` ve
+ *         misafir kapısının birkaç genel anahtarı (`GENEL`)
  *   · `src/sk/uyanis/yasal/disclaimer.ayna.json`
  *       ← Server `src/features/app/disclaimer.config.ts` › `DEFAULT_DISCLAIMERS` +
  *         `DEFAULT_DISCLAIMERS_TR` (TS derlenir ve DEĞERLENDİRİLİR: metin bayt bayt
@@ -52,6 +53,13 @@ const stringsAyristir = (metin, suz = () => true) => {
   return tablo;
 };
 
+/** Eşik + misafir kapısının (Guest 17+) iOS `Localizable.strings` anahtarları. */
+const GENEL = [
+  'common.cancel', 'common.ok', 'common.error', 'errors.unknown', 'auth.dob', 'auth.fault.ageGate',
+  'auth.guest.passage', 'auth.loading.openingGate',
+  "The gate didn't open. Check your connection and tap Set Out again.",
+];
+
 const kaynaklar = {};
 const ciktilar = {};
 
@@ -64,7 +72,7 @@ for (const dil of ['en', 'tr']) {
   kaynaklar[`IOS/Localization/${dil}.lproj/SKUyanis.strings`] = sha(u);
   const tablo = {
     ...stringsAyristir(u),
-    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k === 'common.cancel'),
+    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k)),
   };
   const sirali = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));
   ciktilar[`dil/${dil}.json`] = JSON.stringify(sirali, null, 2) + '\n';
