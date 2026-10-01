@@ -1,5 +1,35 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-14 Sosyal — World Chat · Messages · DM (dal `sk-sosyal` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-sosyal`)
+
+`worldChat` · `dmInbox` (+ argümanlı `directMessage`) Android'de gerçek ekran. Kaynak iOS `origin/sk` @ `4e6228de` `View/Main/Chat/**` + üç VM + iki servis; Server `origin/sk` @ `07838f36` `features/chat` + `wssOnline.ts` — ikisi de `git show` ile salt okundu. Sahiplik yalnız `src/sk/ekranlar/sosyal/**` · `__tests__/sk-sosyal/**` · `karne/sosyal/**`; `yol.ts`, `SkNavigator`, WS sağlayıcısı dokunulmadı.
+
+| Ne | Dosya | Kanıt |
+|---|---|---|
+| Çekirdek (React'siz): zarf çözücüler, mükerrer, engellenenin satırları, DM anahtarı sunucudan + tam parça eşleme, gönderim defteri, cümleler, gelen kutusu kuralları | `cekirdek.ts` | `cekirdek.test` 17/17 |
+| REST: `GET /chat/threads` · `POST /chat/read` · `POST /chat/blocks` · `POST /chat/reports` (literal yol; atış düşerse "olmadı") | `servis.ts` | repo REST nöbeti + `sozlesme.test` (AST taraması → Server rota tablosu) |
+| WS: tek kanca iki hedef (dünya / `dmPeers`), her bağlanışta abonelik + geçmiş, çıkışta unsubscribe | `useSohbet.ts` | `ekranlar.test` 18/18 |
+| Ekranlar + paylaşılan parçalar (A-9 FUN CHAT paneli aynı parçaları kullanır): moderasyon notu, mesaj satırı, yazma şeridi, rapor/engelle sayfası, dört parçalı boş durum | `DunyaSohbetiEkrani` · `DmGelenKutusuEkrani` · `DirektMesajEkrani` · `parcalar.tsx` | `ekranlar.test` |
+| Gelen kutusu deposu (tek kopya; kabuk rozeti ileride `toplamOkunmamis` okur) | `gelenKutusu.ts` | `ekranlar.test` |
+| Kayıt — A-13 kancası (`origin/sk-kayit` @ `989b420` birleştirildi): `rotalar: SkGrupRotalari`, ekranlar `SkSosyalWorldChat` · `SkSosyalDmInbox` · `SkSosyalDirectMessage` | `rotalar.ts` · `rotaAdlari.ts` | `rotalar.test` 5/5 (`kayitDenetimi` boş · iki yol gerçek ekrana gider) · `yol.test` tablodan **29 ekran / 49 boş kök** |
+| Dil + sözleşme üreticisi: iOS Localizable (45 anahtar EN/TR) · iOS asset renkleri (`colorPrimary2` F7A600 · `colorError` FF3B30) · iOS kod tablosu · Server REST/WS/alanlar/19 hata kodu/`MAX_UZUNLUK` | `sozlesme/uret.js` → `dil/*.json` · `sozlesme/{ios-sosyal,server-sohbet}.json` · `sozlesme/nobet.sh` | `sozlesme.test` 15/15 (CANLI iOS + CANLI Server dahil) · nöbet 🟢 0 / dil bozulunca 🔴 1 / kaynaksız ⚪ 2 |
+
+**Play UGC (App Store 1.2 eşi):** filtre sunucuda; RAPORLA + ENGELLE her mesajda dokununca, DM'de de; kural ekranda yazılı. Test: iki uç da çağrılıyor, iki tuş da çiziliyor.
+**Mutasyon 14/14 🔴:** mükerrer koruması · engelde satır düşürme · defter kapısı · DM anahtar denetimi (ilk koşuda yeşil kaldı → `dm:o|baska` testi eklendi) · iOS `contains` eşlemesi · geçmiş isteği · ENGELLE tuşu · OFFLINE yerine boş liste · kendi mesaj onayı · hata kodu eşlemesi · moderasyon notu · rapor yolu · DM ham anahtar aboneliği · nöbette TR değeri. Hepsi geri alındı.
+
+**Ağaç (A-13 birleşimi sonrası):** `tsc` **0** · jest **358/358** (33 dosya; sosyal 55) · eslint yeni dosyalarda **0** (repo 69/239 tavanda, değişmedi) · `tools/nobetler.sh` 🟢 8 · 🔴 0 · 🟠 1 (eslint borç) · ⚪ 2 (ad taraması kaynaksız · `yol_paritesi` openapi yok) · ad taraması elle **0**.
+**Emülatör karesi: ÖLÇÜLEMEDİ** (AVD yok; SK kabuğu girişin arkasında, kimlik girilmez). Kod düzeyi eşlik: `karne/sosyal/TASARIM-TABLOSU.md` (20 satır). Klavye: `KeyboardAvoidingView padding` (edge-to-edge'de `adjustResize` çalışmaz) — cihazda **ölçülemedi**.
+
+**iOS'tan bilerek farklı (karne F1–F8, iOS sahibine bulgu):** kendi mesajın onayda görünür (iOS'ta görünmüyor) · yeniden bağlanınca yeniden abone (iOS kopmadan sonra canlı mesaj almıyor) · DM taslağı onayda silinir · gelen kutusu okunamazsa OFFLINE, "henüz sohbet yok" değil · `chat:sendResult` yalnız gönderen yüzeye · DM kanalı tam parça eşleme · taslak sınırı UTF-16 (sunucu birimi) · tek REST ret dili.
+
+**Açık (sahibiyle):**
+- **A-13 bağlandı** (orkestra mesajı, sözleşme `kayit.ts`): `sk-kayit` bu dala birleşti; `worldChat` · `dmInbox` artık gerçek ekran. `sk-kayit` `sk-birlesim2`ye ayrıca girerse çakışma yalnız `DURUM.md`.
+- **Push derin bağlantısı:** Server DM bildirimi `data.path = 'dm-inbox'` yolluyor; RN `usePushNotification.ts` yalnız `sales`i tanıyor → bildirime dokununca gelen kutusu açılmaz (sahip: push hook, `src/hook/**`).
+- **Arkadaştan DM'e giriş:** iOS `Friends` satırından `pushDirectMessage`; RN `Profiles/Friends`te yok (sahip A-12/A-4; ekran `SOSYAL_ROTA.direktMesaj` + `{peerId, peerUsername}` ile hazır).
+- **Üst çubuk DM rozeti:** `ustBarOzeti` DM sayısını okumuyor; okumak isterse `useGelenKutusu` tek kaynak (sahip A-10). Gelen kutusu canlı dinleyicisi bugün yalnız ekran açıkken bağlı (WS sağlayıcısı sahiplik dışı).
+- **M0 ↔ iOS:** M0 `chat` sheet'i WORLD · PARTY · MESSAGES · CLASH rayı çiziyor; iOS ayrı ekranlar (party sohbetinin iOS ekranı yok) → iOS sahibinin.
+- Nöbet kaydı: `tools/nobetler.sh`e tek satır `"src/sk/ekranlar/sosyal/sozlesme/nobet.sh"` (sahiplik dışı; orkestra).
+
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
 12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
