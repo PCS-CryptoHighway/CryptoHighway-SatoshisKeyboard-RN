@@ -1,5 +1,22 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-19 Sezon + Etkinlik + VIP (dal `sk-sezon` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420`, worktree `RN-sezon`)
+
+**İmleç:** A-19 kod + test + karne + kayıt tamam (A-13 bu dala birleştirildi; `rotalar.ts` dolduruldu). Dört ekran `src/sk/ekranlar/sezon/**`: Highway Pass · Live Events takvimi · Live Event detayı · VIP — iOS `origin/sk` @ `4e6228de` (`HighwayPassView` · `LiveEventCalendarView` · `LiveEventDetailView` · `VIPStatusView` + VM'ler) ve Server `origin/sk` @ `07838f36` (`/season/*` · `/events/*` · `/vip/status` · `/purchases` · WS `liveEvent:leaderboard`) **salt okunarak**. Ayrıntı, iOS'tan bilinçli farklar ve açık işler: `karne/sezon/KARNE.md`.
+
+| Ne | Kanıt |
+|---|---|
+| Katı çözümleyici (`tipler.ts`; zorunlu alan yoksa veri uydurulmaz) · servis 8 çağrı · 30 sn bayatlık depoları · toplama/sessiz-200/ağ hatası dalları · ilk-görüş-sessiz kutlama kararları | `saf.test` 33/33 · `ekranlar.test` 28/28 |
+| Sözleşme: Server alan kümeleri = RN tipleri (iki yön, 18 eş) · iOS 18 DTO ⊆ RN · yollar ⊆ Server rota tablosu · dil iOS ile birebir (145 anahtar) · kullanılan anahtar/ikon var · `rotalar.ts` yalnız 3 yol | `sozlesme.test` 45/45 · mutasyon (`doubleYield` silindi) 🔴2 → geri alındı |
+| Etkinlik paketi: Play kimliği `/caravan/items/current`tan (`caravanItemId`), satın alma A-4 `useIAPController` (salt kullanıldı); çözülemezse ödeme başlamaz | `ekranlar.test` paket rafı |
+| Yazı: serbest ağırlık ailenin kesimiyle (Inter'e `fontWeight` yok — A-7 bulgusu) | `ekranlar.test` SezonYazi 2/2 |
+| Kayıt (A-13): `highwayPass` · `liveEvents` · `vip` → `SkSezonHighwayPass` · `SkSezonLiveEvents` · `SkSezonVip` + iç ekran `SkSezonLiveEventDetail`; birleşik tablo **30/48** | `kayitDenetimi` = [] · `yol.test` + `kayit.test` yeşil · mutasyon (`yollar` boş) 🔴3 → geri alındı |
+
+**Ağaç:** `tsc` **0** · jest **409/409** (taban A-13 303 + dilim 106) · eslint dilimde 0/0 (repo 69/239 = taban tavanı) · nöbet 🟢 8 · 🔴 0 · 🟠 1 (eslint taban borcu) · ⚪ 2 (ad listesi · openapi.json) · dilim nöbeti `src/sk/ekranlar/sezon/nobet.sh` 🟢 · ad taraması (elle) **0** · Gradle koşulmadı (dilim başına yapılmaz).
+**Emülatör karesi + 120 Hz: ÖLÇÜLEMEDİ** (AVD yok).
+
+**Açık:** (1) `sk-kayit` `sk`ye girince bu dal ek iş istemez · (2) `tools/nobetler.sh`e `"src/sk/ekranlar/sezon/nobet.sh"` (orkestra) · (3) Server önerisi: `getEventDetail` paketlerine `googleProductId` · (4) iki `useIAP` dinleyicisi (paket rafı + Kervan) aynı alımı iki kez yollayabilir → tek dinleyici sahibi A-4/A-16 · (5) RN'de hesap bağlama akışı yok → misafir uyarısının LINK ACCOUNT düğmesi çizilmedi · (6) kutlama sahnesi/SFX, kuşanılan doktrin, eşya görselleri, paywall ölçümü RN'de yok → iOS'un "yoksa çizilmez" dalı / ekran içi duyuru.
+
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
 12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
