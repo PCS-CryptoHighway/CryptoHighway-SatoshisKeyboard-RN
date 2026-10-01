@@ -1,8 +1,8 @@
 {
   "ne": "SK terminali aynası (A-9): dil · ⓘ · kural — ev iOS/Server, kopya burada",
   "kaynak": {
-    "ios": "4e6228de",
-    "server": "07838f36"
+    "ios": "92cf0053",
+    "server": "24b2d3c7"
   },
   "dosyalar": {
     "dil/en.json": {
@@ -15,19 +15,19 @@
     },
     "bilgi/icerik/terminal.icerik.json": {
       "ev": "Server",
-      "sha256": "840af68da72354327bad635c7404ddcf67938392c6567eff1cb2a97ddcad7ea4"
+      "sha256": "90a8956dba43c6f745559fe0c770b7826a20c2641bf7d8f1192c2269631fc675"
     },
     "bilgi/icerik-tr/terminal.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "523baa51dccd6ab646eb4ae341faf62fd38d473a3acfddb5cc21a45953a6db7a"
+      "sha256": "fb6817aa4f3bed5d7aa174cdc060f8d15d663902d7e2a2494d64f16cbed9fe35"
     },
     "bilgi/icerik/perps.icerik.json": {
       "ev": "Server",
-      "sha256": "721228e0816d234fd6d93993a0744ed2aca7ffab2fac57056f03b27392c42b4e"
+      "sha256": "c0b60b48b013d37b896b1a99c5df43d1e8933c5f89f32baea1bc05eacf945eec"
     },
     "bilgi/icerik-tr/perps.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "8ed2495227d80bb98704f86c41ba86ec3069459d3c417d0d6cd6dd518bccc57d"
+      "sha256": "e783361dde62dd736d557e978ab93a1ccf2233bd4108d8082000b2ac0b0b2529"
     },
     "bilgi/icerik/token.icerik.json": {
       "ev": "Server",
@@ -39,7 +39,7 @@
     },
     "kural/perps.rules.ts": {
       "ev": "Server",
-      "sha256": "f95d2f0f78afa65e673adf6f9d1481038a92909ed1ef93483ae66857a9eaa897"
+      "sha256": "282ab2b4aeba990fcc4930d07eb49e7f4ddb65d737d5421914f81189d237b0bf"
     },
     "__tests__/vektorler/perps-sk1.json": {
       "ev": "Server",
