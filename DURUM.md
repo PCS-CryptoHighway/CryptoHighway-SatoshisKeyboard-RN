@@ -1,5 +1,30 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-25 Piyasa — Manipulation + Token Launch (dal `sk-piyasa` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-piyasa`)
+
+iOS `SKManipulationEkrani` (Fun › MANIPULATION) + `SKTokenLaunchEkrani` (çekmece › TOKEN LAUNCH) Android'de, yalnız `src/sk/piyasa/**`. Kaynaklar **salt okundu** (iOS `origin/sk` @ `4e6228de`, Server `origin/sk` @ `07838f36`; `git archive` → scratchpad). **KARAR 29:** istemci hiçbir piyasa aktörü üretmez — balina = sunucunun son 30 dk gerçek büyük işlemi, defter = gerçek limit emirleri (boşsa `EMPTY BOOK · NO OPEN LIMIT ORDERS`), holders = sunucunun saydığı gerçek elde tutan, şerit adsız; bağlantı yoksa `OFFLINE · NOT CONNECTED`, bayrak kapalıysa `NOT OPEN ON THIS SERVER`.
+
+| Ne | Kanıt |
+|---|---|
+| `servis.ts` 16 uç (`/sk/launch/*` 5 · `/sk/manip/*` 11) + bağlantı kapısı + 409/404 sözlüğü · `manipModeli`/`launchModeli` (zustand, ekran başına depo; seçim yarışı, tek eylem kapısı, 5 sn yedek okuma ≤ 4 Hz) | `modeller.test` 35 · `servis.test` 9 · `nabiz.test` 4 · `bicim.test` 32 |
+| **Sözleşme:** `sozlesme/uret.mjs` Server rota → handler → servis dönüş tipi + Prisma enum + zod body, iOS uç kümesi ve `sk.m3.piyasa.*` (135 EN/TR) → `server.json` + `dil/*.json`; `sekil.js` iki tarafı aynı kuralla okur | `sozlesme.test` 29: RN tipleri = Server şekli (16/16) · iOS ile aynı 16 uç · paylaşılan tarayıcı aynı 16 yolu görür · istek gövdesi = zod · koddaki her anahtar tabloda ve varsayılan = EN |
+| Ekranlar (`useTema()` rolleri): alarm şeridi · enstrüman şeridi · piyasa kartı · bilet · pozisyonlar · defter + limit emir · şerit · board / akış · detay (bonding curve gerçek şeritten geriye yürünür) · form · senin tokenlerin | `ekran.test` 14 (EMPTY BOOK · QUIET BOOK · OFFLINE · kapalı · holders birebir · balina bandı yalnız gerçek balinada · rug iki adım · EXPIRED kapı sebebi) |
+| Mum grafiği: A-2'nin yerel sayfası (`GRAFIK_SAYFASI`, `window.grafik`) **salt kullanıldı**; `FiyatGrafigi` bileşeni veriyi kendisi çektiği (`/market/chart`, sembol) için lansman mumlarını alamaz | boş mum → `NO CANDLES YET` (test) |
+| Sahte kalabalık nöbeti `sozlesme/kalabalik.js` + `sozlesme/nobet.sh` (rastgelelik · üretici adları · holders aritmetiği · sentetik satır) | `kalabalik.test` 13 · **iz 0** (19 ürün dosyası) · davranış: boş sunucuya 20 tik → üretilmiş satır 0 · `nobet.sh` 🟢 (kalabalık + `--dogrula` Server `07838f36` · IOS `4e6228de`) |
+| Mutasyon (6/6 kırmızı, geri alındı) | `holders` adı · enum küçük harf · istek alanı (`limit`) · holders +1 · üretilmiş balina (`Math.random`) · EMPTY BOOK satırı silindi |
+| `rotalar.ts` — A-13 biçiminde kayıt (`{ yollar, ekranlar }`, rota `SkManipulation` · `SkTokenLaunch`) | `rotalar.test` 2; ortak `yol.ts`/`SkNavigator` **dokunulmadı** → iki yol A-13 birleşene dek dürüst boş kök |
+
+**Ağaç:** `tsc` **0** · jest **432/433** (36 dosya; piyasa 138/138) · eslint `src/sk/piyasa` **0** (repo 69/239 tavanda) · nöbet `--hizli` 🟢 6 · 🔴 0 · ⚪ 2 (ad listesi · openapi yok) · ad taraması elle **0**.
+🔴 **Tek kırmızı `rest-sozlesme.test` (snapshot)** — benden değil ama benim çağrılarım yakıyor: `server-rotalar.json` Server `13a91769`den (M3 öncesi); `/sk/launch`, `/sk/manip` orada yok. Canlı Server'a (`../Server` @ `07838f36`) karşı aynı testin 4. adımı **yeşil**. Ölçüldü: snapshot'ı `07838f36`den yeniden üretmek **+111 rota, −0, çözülemeyen 0** (16'sı piyasa) — ortak dosya, sahipliğim dışında, dokunulmadı. A-14…A-24 dilimleri aynı yere çarpacak.
+**Ölçülemedi:** emülatör karesi (SDK'da `cmdline-tools`/AVD yok; SK kabuğu Google girişinin arkasında) · M0 taslağıyla kare karşılaştırması · `gfxinfo` · Gradle (dilim başına koşulmaz, birleşimde).
+
+**Bulgular → sahiplerine:**
+1. **iOS durum harfi:** `/sk/manip/instruments` `status` Prisma enum'u (**BÜYÜK**: `ACTIVE/GRADUATED/RUGGED/EXPIRED`), lansman kartının `status`ı küçük (`TokenStatus`). iOS `SKManipBileti` `status == "expired"` diye bakıyor → EXPIRED enstrümanda bilet kapısı açık kalıyor; `SKTokenDurumRozeti` her enstrümanda "ON THE CURVE" yazıyor. RN doğru eşler (`durumKucuk`). → iOS sahibi.
+2. **A-2 grafik sayfası:** fiyat çizgisi API'si yok → iOS'un grafikteki GİRİŞ/LİKİDASYON çizgileri RN'de grafikte değil, pozisyon kartında satır (ENTRY · LIQUIDATION). `window.grafik.cizgiler()` eklemek A-2 sahibinin işi.
+3. **Parçacık + ses** (pump köz · dump buhar · balina clang · lansman whoosh/damga): RN'de Skia/ses katmanı yok (A-5) → bugün yalnız his (`his()`) + görsel hâl (alev/çatlak/balina bandı).
+
+**Orkestraya (ortak dosya, tek satırlar):** (a) `tools/nobetler.sh` NOBETLER += `"src/sk/piyasa/sozlesme/nobet.sh"` · (b) `node src/services/__contract__/rotalar-uret.js ../Server` (Server `sk` @ `07838f36`) → `rest-sozlesme` yeşil, bütün A-dilimleri için bir kez · (c) A-13 birleşince grup listesine `piyasa` (`src/sk/piyasa/rotalar.ts`); o gün `rotalar.test`in "bugün boş kök" adımı bilerek kırılır ve tersine çevrilir.
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
