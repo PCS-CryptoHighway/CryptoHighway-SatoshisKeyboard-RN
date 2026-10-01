@@ -1,5 +1,6 @@
 /**
- * Rehber İÇERİĞİ (A-23) — iOS `sk` @ 4e6228de ekranlarının bildirimsel tablosu.
+ * Rehber İÇERİĞİ (A-23) — iOS `sk` @ 61f9f620 ekranlarının bildirimsel tablosu
+ * (4e6228de'den beri tek fark iOS fb2f77e5: cümle-anahtarlar nokta-anahtara taşındı).
  *
  * İçerik YERELDİR: iOS'ta da sunucudan gelmez (Hub, beş rehber, Onboarding).
  * Sıra, ikon, renk ve anahtar iOS dosyasındaki sırayla birebir; her blokun
@@ -35,10 +36,10 @@ export const HUB = {
   baslik: A('tutorials.hub.title'),
   alt: A('tutorials.hub.subtitle'),
   girdiler: [
-    { ikon: 'scope', renk: 'brandCyan', baslik: 'Laser Focus Again', alt: A('tutorialhub.sub.lfa'), hedef: 'lfa' },
+    { ikon: 'scope', renk: 'brandCyan', baslik: A('lfa.name'), alt: A('tutorialhub.sub.lfa'), hedef: 'lfa' },
     { ikon: 'flame.fill', renk: 'tierAncient', baslik: A('tutorials.streakSystem'), alt: A('tutorialhub.sub.streak'), hedef: 'streak' },
     { ikon: 'sparkles', renk: 'brandGold', baslik: A('page.quantumForge'), alt: A('tutorialhub.sub.forge'), hedef: 'forge' },
-    { ikon: 'shield.lefthalf.filled', renk: 'brandBlue', baslik: 'Tier System', alt: A('tutorialhub.sub.tier'), hedef: 'tier' },
+    { ikon: 'shield.lefthalf.filled', renk: 'brandBlue', baslik: A('tier.tut.title'), alt: A('tutorialhub.sub.tier'), hedef: 'tier' },
     { ikon: 'crown.fill', renk: 'brandRed', baslik: A('tutorials.subscriptionTiers'), alt: A('tutorialhub.sub.subscription'), hedef: 'subscription' },
   ] as HubGirdisi[],
 };
@@ -187,13 +188,13 @@ const L = (ikon: string, renk: RenkAdi, baslik: Metin, aciklama: Metin) => S(iko
 const lt = (k: string) => A(`lfa.tut.${k}`);
 
 export const LFA = {
-  baslik: A('How to Play'),
+  baslik: A('tutorials.hub.title'),
   /** Sayfa ızgarası: dokun → rehber kapanır → 0,3 sn sonra yol (Sidebar deseni). */
   evrenBasligi: A('lfa.tutorial.universe'),
   sayfalar: [
-    { baslik: 'LFA Hub', alt: lt('nav.hub.sub'), ikon: 'flame.fill', renk: 'brandAmber', yol: 'streakHub' },
-    { baslik: 'LFA Equipment', alt: lt('nav.equip.sub'), ikon: 'scope', renk: 'brandCyan', yol: 'lfaEquipment' },
-    { baslik: 'LFA Laser', alt: lt('nav.laser.sub'), ikon: 'bolt.fill', renk: 'brandBlue', yol: 'lfaLaser' },
+    { baslik: A('lfa.hub.name'), alt: lt('nav.hub.sub'), ikon: 'flame.fill', renk: 'brandAmber', yol: 'streakHub' },
+    { baslik: A('lfa.equipment.name'), alt: lt('nav.equip.sub'), ikon: 'scope', renk: 'brandCyan', yol: 'lfaEquipment' },
+    { baslik: A('lfa.laser.name'), alt: lt('nav.laser.sub'), ikon: 'bolt.fill', renk: 'brandBlue', yol: 'lfaLaser' },
     { baslik: A('page.quantumForge'), alt: lt('nav.forge.sub'), ikon: 'sparkles', renk: 'brandPurple', yol: 'quantumForge' },
   ] as LfaSayfasi[],
   merdivenBasligi: A('Combo Ladder'),
@@ -206,13 +207,12 @@ export const LFA = {
       L('bolt.fill', 'brandAmber', lt('basics.combo.t'), lt('basics.combo.d')),
     ] },
     { baslik: lt('chain.title'), alt: lt('chain.sub'), satirlar: [
-      // Ultimate/Omegatsu başlıkları [K] — `AppLocale.t(item.title)`dan geçer.
-      L('bolt.trianglebadge.exclamationmark.fill', 'brandAmber', A('Ultimate'), lt('chain.ulti.d')),
-      L('scope', 'brandPurple', A('Omegatsu'), lt('chain.omeg.d')),
+      L('bolt.trianglebadge.exclamationmark.fill', 'brandAmber', lt('chain.ulti.t'), lt('chain.ulti.d')),
+      L('scope', 'brandPurple', lt('chain.omeg.t'), lt('chain.omeg.d')),
       L('timer', 'brandRed', lt('chain.timing.t'), lt('chain.timing.d')),
     ] },
     { baslik: lt('moves.title'), alt: lt('moves.sub'), satirlar: [
-      L('bolt.circle.fill', 'brandPurple', A('Onegetsu'), A('lfa.tutorial.onegetsu.desc')),
+      L('bolt.circle.fill', 'brandPurple', A('lfa.tutorial.onegetsu.title'), A('lfa.tutorial.onegetsu.desc')),
       L('star.fill', 'brandGold', lt('moves.drops.t'), lt('moves.drops.d')),
       L('chart.line.uptrend.xyaxis', 'brandCyan', lt('moves.score.t'), lt('moves.score.d')),
       L('speedometer', 'brandCyan', lt('moves.aps.t'), lt('moves.aps.d')),
@@ -233,7 +233,7 @@ export const LFA = {
     { baslik: A('lfa.tutorial.hurts.title'), alt: A('lfa.tutorial.hurts.sub'), satirlar: [
       L('waveform.path.ecg', 'brandRed', A('lfa.tutorial.hurts.i1.t'), A('lfa.tutorial.hurts.i1.d')),
       L('eye.fill', 'brandCyan', A('lfa.tutorial.hurts.i2.t'), A('lfa.tutorial.hurts.i2.d')),
-      L('seal.fill', 'brandAmber', A('lfa.tutorial.hurts.i3.t'), A('It is going to hurt more. That is the point.')),
+      L('seal.fill', 'brandAmber', A('lfa.tutorial.hurts.i3.t'), A('lfa.tutorial.hurts.i3.d')),
     ] },
     // Oranlar NOKTA-ANAHTARDA (sunucu `lfa-freeze.test.ts` ile çivili; HİÇBİRİ satırı dahil).
     { baslik: lt('rates.title'), alt: lt('rates.sub'), satirlar: [
@@ -330,7 +330,7 @@ export const SERI = {
 export type OnboardingNoktasi = { ikon: string; renk: RenkAdi; metin: Metin };
 export type KimlikSeti = { ad: 'bushido' | 'tempest' | 'tetsu'; unvan: string; doktrin: string; vurgu: RenkAdi; orta: RenkAdi; alt: RenkAdi; motif: string };
 
-/** Cümle-anahtar deseni: anahtar = EN metin; anahtarı olmayan satır birebir basılır. */
+/** Anahtarlı satır `A('…')` (iOS `AppLocale.t`); anahtarı olmayan satır birebir basılır. */
 const nokta = (ikon: string, renk: RenkAdi, metin: Metin): OnboardingNoktasi => ({ ikon, renk, metin });
 
 export const ONBOARDING = {
@@ -352,18 +352,18 @@ export const ONBOARDING = {
       ikon: 'scope', gradyan: ['brandCyan', 'tierParagon'], ustRenk: 'brandCyan',
       ust: A('onboarding.s2.eyebrow'), baslik: A('lfa.name'), alt: A('onboarding.s2.subtitle'), altRenk: 'brandCyan',
       noktalar: [
-        nokta('hand.tap.fill', 'brandCyan', A('Tap & swipe to build your combo')),
-        nokta('bolt.trianglebadge.exclamationmark.fill', 'brandAmber', A('Chain into Ultimate, then Omegatsu')),
-        nokta('star.fill', 'brandGold', A('Complete an Omegatsu — earn rewards')),
+        nokta('hand.tap.fill', 'brandCyan', A('onboarding.point.combo.tapSwipe')),
+        nokta('bolt.trianglebadge.exclamationmark.fill', 'brandAmber', A('onboarding.point.combo.chain')),
+        nokta('star.fill', 'brandGold', A('onboarding.point.combo.complete')),
       ],
     },
     {
       ikon: 'flame.fill', gradyan: ['tierAncient', 'brandRed'], ustRenk: 'tierAncient',
       ust: A('onboarding.s3.eyebrow'), baslik: A('onboarding.s3.title'), alt: A('onboarding.s3.subtitle'), altRenk: 'tierAncient',
       noktalar: [
-        nokta('calendar', 'tierAncient', A('Show up every day to keep the flame')),
-        nokta('chart.line.uptrend.xyaxis', 'brandCyan', A('Streak multiplies your combo — bigger combos, richer Omegatsu drops')),
-        nokta('exclamationmark.triangle.fill', 'brandRed', A('Miss a day — back to day one. Discipline matters.')),
+        nokta('calendar', 'tierAncient', A('onboarding.point.streak.showUp')),
+        nokta('chart.line.uptrend.xyaxis', 'brandCyan', A('onboarding.point.streak.multiplies')),
+        nokta('exclamationmark.triangle.fill', 'brandRed', A('onboarding.point.streak.miss')),
       ],
     },
     {
@@ -373,8 +373,8 @@ export const ONBOARDING = {
       noktalar: [
         // i18n:[K] — tier merdiveni; iOS tablosunda anahtarı YOK → birebir.
         nokta('arrow.up.circle.fill', 'tierAncient', 'Standard → Paragon → Ancient → Primal Ancient'),
-        nokta('checkmark.seal.fill', 'brandCyan', A('Always a 100% guaranteed path with max resources')),
-        nokta('percent', 'brandBlue', A('Probability shown before you commit — no surprises')),
+        nokta('checkmark.seal.fill', 'brandCyan', A('onboarding.point.forge.guaranteed')),
+        nokta('percent', 'brandBlue', A('onboarding.point.forge.probability')),
       ],
     },
   ] as {

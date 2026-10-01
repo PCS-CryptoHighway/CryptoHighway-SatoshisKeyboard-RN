@@ -2,7 +2,7 @@
  * A-23 · Rehber içeriği iOS'la BİREBİR mi — ölçüm, el iddiası değil.
  *
  * `dil/ios-ekranlar.json` iOS ekran dosyalarından ÇIKARILDI (`dil/uret.mjs`,
- * iOS `sk` @ 4e6228de). Her RN ekranının içerik tablosundaki anahtar kümesi o
+ * iOS `sk` @ 61f9f620). Her RN ekranının içerik tablosundaki anahtar kümesi o
  * listeyle birebir: iOS'a satır eklenirse burada eksik kalan anahtar kırmızı.
  */
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
@@ -67,7 +67,8 @@ test('dil tablosu: her anahtar EN ve TR\'de var; tablo fazlası yok', () => {
   const hepsi = [...new Set(Object.values(iosEkranlar as Record<string, string[]>).flat())].sort();
   expect(Object.keys(en).sort()).toEqual(hepsi);
   expect(Object.keys(tr).sort()).toEqual(hepsi);
-  expect(hepsi.length).toBe(314);
+  // 314 → 316 (iOS fb2f77e5): 13 cümle-anahtar kalktı, 15 nokta-anahtar geldi.
+  expect(hepsi.length).toBe(316);
 });
 
 test('her ikon adı çizilir (boş SVG yok) ve her renk adı tanımlı', () => {
