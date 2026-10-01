@@ -200,6 +200,30 @@ Dört iOS ekranı (`origin/sk` @ `4e6228de`, salt okundu) SK kabuğu için `src/
 - `cardStyle` dövülmüş bizote gradyanı ve aksan parıltı gölgesi düz çizgi/gölgesiz (görsel fark, kare gelince bakılır).
 - `tools/nobetler.sh`e `src/sk/ekranlar/lonca/sozlesme/nobet.sh` satırı orkestranın (RN-2 birleşiminde; sahiplik dışı).
 - `node_modules` yük nedeniyle `RN-birlesim2`den symlink (aynı commit, aynı lockfile; git'e girmez).
+## 2026-10-01 · A-21 oyun salonu + kimlik (dal `sk-salon` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420`, worktree `RN-salon`)
+
+iOS `origin/sk` @ `4e6228de` (salt okundu: `GamesHubView` · `FightArena/{DojoGate,FightBout,FightStance,FightCeremonyGate,StanceChamber}` · `DojoHomeView` + `WornStateRail` · `IdentityLadderRail` · `IdentityAppearanceSlot` · `RitualSigil` · `IdentityTitleNameplate` · `ShowcaseManagement` + VM/servisler) ve Server `origin/sk` @ `07838f36` (`fightarena/*` · `showcase/*` · `cosmetic-purchase.service` · `tme` · `feature-flag.service`) → `src/sk/ekranlar/salon/**`. Kayıt A-13 kancasıyla (`rotalar.ts` yer tutucusu dolduruldu); ortak dosyaya dokunulmadı.
+
+| Yol | Önce (RN) | Şimdi | Ekran |
+|---|---|---|---|
+| `games` | boş kök | `SkSalonOyunlar` | GAME MODULES: DŌJŌ (sunucu `available`) · CLASH (`CLASH_ENABLED`) · MERGEFALL dövülüyor / **BTC FALL** (`SK_BTC_FALL_ENABLED`, iOS I5-e'deki gibi aynı yerde) · MINERIFT (`PHOTON_ENABLED`, kapalıysa dövülüyor) · M4: **LSA · LASER** (`SK_LFK_ENABLED`) · **MERGE FALL** (`SK_MERGE_FALL_ENABLED`) · **ARENA** (`SK_ARENA_ENABLED` → `arenaDuel`). Bayrak kapalı kart çizilmez; açık kart `yolYurut` — Android'de ekranı yoksa dürüst boş köke (LIVE çipi yalnız gerçek ekran varken) |
+| `fightArena` | `LockScreen` (1.3 kilitli modül) | `SkSalonDojoKapisi` (`devralir`) | Dōjō kapısı: duruş şeridi · günlük slotlar · kata merdiveni (kilit sunucudan) · ödül tablosu (kuşaklar sunucunun anahtarlarından; `?? 0` yok) · bout tam ekran `Modal`. Classic kabukta LockScreen aynen |
+| — (kapının içi) | yok | `DovusSahnesi` | Bout: kare saati UI iş parçacığında (`useFrameCallback`), şerit/nefes/atılım/eğilme/yargı sönüşü `useAnimatedStyle`; girdi touch-down (gesture-handler, çoklu dokunuş) + erişilebilirlik dokunuşu; yerel hakem sunucu `kata.sim` pencereleri; bant süre sonunda `/run/finish`; tören MERDİVEN YASASI (`torenTusu`) · SIGNAL LOST + yeniden gönder |
+| `dojoHome` | boş kök | `SkSalonDojoEvi` | Dōjō odası: nötr oda (B0 normu) / kuşanmış oda (doktrin · 5 parça yayı · n/5 · envanter köprüsü) · kuşanma rayı (rütbe: kilitli/açık/kanıtlı/usta, ustalık zinciri) · üç hat + merdiven basamakları · TRUE MIND mührü (`/tme/home`; kapalı/0 ise doğmaz, günde bir tören) |
+| `stanceChamber` | boş kök | `SkSalonDurusOdasi` | 4 duruş; kilit sahiplikten (satın alma yolu yok); kuşanma `fightArenaStance` (iOS anahtar adı) |
+| `showcaseManagement` | boş kök | `SkSalonVitrin` | Tavan yalnız `/users/me/cosmetics`ten; seçim tavanda kilitlenir ve sebebini yazar; gövde `{ itemIds }`; slot alımı onay freni (ne değişir · bedel · sonra kalan) + bakiye/eksik + makbuz |
+
+**Sayı:** taban 27/51 → salon bindirilince **31/47** (fightArena zaten ekrandı). `kayitDenetimi(skGruplari(), YOL_TABANI)` = **[]**.
+**Metin:** 97 anahtar × EN/TR iOS `Localizable.strings`ten üretildi (`salon/dil/uret.mjs`, `git show origin/sk:…`, iOS ağacına yazılmaz); kaynakta olup iOS'ta olmayan anahtar 🔴.
+**Sözleşme aynası:** `salon/sozlesme/uret.mjs` → `ayna.json` (Server: yargı pencereleri 150/60, bant kuyruğu 2000, `FIGHTARENA_ENABLED`, 7 bayrağın kayıtta varlığı, 6 yanıt arayüzünün alanları, istek gövdeleri `kataId`/`runId,tape`/`itemIds`, makbuz alanları, vitrin tabanı 3 · iOS: kimlik kodları/unvan/doktrin/renk, duruş metinleri, eşikler 3/25, AsyncStorage anahtar adları, ZERO LAW glifleri, nötr renkler).
+
+**Kanıt (bu ağaç):** `tsc` **0** · eslint salon + testler **0** (repo 🟠 69/239 tavanda, değişmedi) · jest **350/350** (salon **47**: mantık 21 · sözleşme 12 [canlı Server + iOS dahil] · ekranlar 14; iki ardışık koşu yeşil) · REST sözleşme nöbeti: salonun **9/9** çağrısı Server rotasına eşleşti (snapshot + canlı) · nöbet: 🟢 8 (gizli · cdn · simulated · i18n · kabuk · tema · tsc · jest) · 🟠 1 eslint borç · ⚪ 1 `yol_paritesi` (openapi yok) · ad taraması `AD_TARAMASI` ortam değişkeniyle **0** (depoya ad yazılmadı; nöbet listesiz koşuda ⚪).
+**Mutasyon (12/12 kırmızı, geri alındı):** pencere 150→151 · yenilgi kapı açar · kuşak tablosu sıfır uydurur · vitrin gövdesi `items` · ARENA bayraksız · slot onaysız · tavan sabit 3 · unvan kayması · devralmasız fightArena · geri sayımda bant · tükenmiş parça sayılır · okunamadı sessiz.
+
+**Ölçülemedi:** emülatör karesi (SDK'da AVD yok; kabuk Google girişinin arkasında) · bout 120 Hz perf (`gfxinfo`, gerçek cihaz yok) · Gradle bu dilimde koşulmadı (ANDROID-PARITE §3: yalnız birleşimde, tek oturum) · RadialGradient zemin ışığının görünüşü.
+**Bilinçli farklar (iOS → Android):** `DoctrineAtmosphere`/`FocusChamberEnvironment` canlı zeminleri yerine statik aksan ışığı · kimlik parçalarının piksel sanatı (iOS `ItemIcon(itemCode)`) Android'de yok → sunucu `imageUrl`, yoksa silüet · `TierFrameView` çerçevesi yok · SFX ve analytics olayları (`fightarena_*`, `worn_state_pick`) yok · mühür töreni çentik çentik değil tek solma · vitrin "SHOWCASE SET" iOS'taki küresel pop değil satır içi · iOS ev okunamayınca sessiz iskelette kalır, Android OFFLINE yazar (dürüstlük kuralı) · eşyalar tek sayfa (100) değil imleç bitene dek okunur (kimlik sayımı eksik sayfayla yanlış olurdu).
+**Yan bulgu (sahibi Classic `src/screens/ActivityScreen`, dokunulmadı):** `services/showcase.service.ts` `POST /showcase` gövdesini `{ items }` gönderiyor; Server şeması `{ itemIds }` + `.strict()` → **400**. Ayrıca yanıtı dizi sanıyor (Server `{ badge, items }` döner). A-12'ye.
+**Sıradaki:** orkestra `sk-salon`u birleşime alır (A-13 `sk-kayit` önce) · kareler A-11'de toplu · iOS GamesHub'a M4 kartları gelince (I5-a/d/e) kart sırası/adı iOS'la yeniden hizalanır.
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
