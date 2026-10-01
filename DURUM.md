@@ -30,6 +30,24 @@
 - **M0 ↔ iOS:** M0 `chat` sheet'i WORLD · PARTY · MESSAGES · CLASH rayı çiziyor; iOS ayrı ekranlar (party sohbetinin iOS ekranı yok) → iOS sahibinin.
 - Nöbet kaydı: `tools/nobetler.sh`e tek satır `"src/sk/ekranlar/sosyal/sozlesme/nobet.sh"` (sahiplik dışı; orkestra).
 
+## 2026-10-01 · A-15 ayarlar + istatistik (dal `sk-ayarlar` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-ayarlar`)
+
+ANDROID-PARITE §1.3 #40–43 — dört boş kökün ekranı yazıldı: `src/sk/ekranlar/ayarlar/**` (NOTIFICATIONS · GRAPHICS · PASSWORD · STATS). Kaynaklar salt okundu: iOS `origin/sk` @ `4e6228de` (`Components/Settings/*`, `UserStats`, `EffectsSettings`, `PasswordPolicy`, `ZeroLaw`, `ConsentService`…), Server `sk` @ `07838f36`. Tema yalnız `useTema()`/`temaStili`; dil iOS `Localizable.strings`ten üretilir (`dil/uret.mjs`, 159 anahtar × 2). Kayıt: A-13 (`origin/sk-kayit` @ `989b420`) bu dala birleştirildi, `src/sk/ekranlar/ayarlar/rotalar.ts` A-13 sözleşmesiyle dolduruldu (`SkAyarlarBildirim` · `SkAyarlarGrafik` · `SkAyarlarSifre` · `SkAyarlarIstatistik`; `devralir` yok — dördü tabanda boş kökü). `yol.ts` · `SkNavigator.tsx` · `kayit.ts` · `yol.test.ts`e dokunulmadı; `kayitDenetimi` **0** ihlal; tablo 27/51 → **31/47**. Uçtan uca: gerçek `SkNavigator` → çekmece satırı → bu dilimin ekranı (boş kök değil) → geri, dört satırın dördü 🟢.
+
+**Kanıt (A-13 birleşimi sonrası):** tsc **0** · eslint dilim **0** · jest dilim **75/75**, repo **378/378** · sözleşme: 6 REST ucu commit'li rota tablosunda + canlı Server kaynağında, Server enum/şema/regex/sarmal ve iOS ön ayar/konu/başlık/madalya değerleri kaynaktan ölçüldü · mutasyon **15/15** yakalandı · `tools/nobetler.sh` 🟢 8 · 🔴 0 · 🟠 1 (eslint tavanda, taban) · ⚪ 2 · ad taraması elle **0** · emülatör karesi **ölçülemedi** (AVD yok). Ayrıntı `karne/ayarlar/KARNE.md`.
+
+**Bilerek farklı (dürüstlük):**
+1. **Yerel hatırlatmalar** (22 sa streak · Daily Return) iOS'ta `UNUserNotificationCenter` zamanlayıcısı; RN'de yerel zamanlayıcı kütüphanesi yok → iki satır yerinde, **kilitli + NOT AVAILABLE** (iOS'ta var olan `sk.caravan.official.eksik`, yeni metin doğmadı). `/daily-return/*` bu yüzden çağrılmıyor.
+2. **Grafik paneli:** değerlerin Android evi `efekt.ts` (iOS anahtarları `fx.*`); bugün **hiçbir RN katmanı bu ayarları okumuyor** (ölçüldü) → her kontrol kilitli + NOT AVAILABLE; bir katman `efektTuketicisiKaydet(kanal)` derse kendiliğinden açılır. Yenileme tavanı RN'den okunamaz → UNMEASURED.
+3. Bildirim: "Saved" kayıt **başarılı olunca** (iOS isteği atarken) · çıkış yedeği yalnız yüklenmiş + değişmiş tercih (iOS okuma düşmüşken varsayılan kapalıları yazabiliyor) · tercih okunamazsa ana anahtar kilitli · ekranda olmayan **SIGNAL korunur** · primer/ayar cümlesindeki "iOS" → "Android" (3 anahtar, `dil/android.json`, test "iOS" demediğini kilitler).
+4. Şifre: iOS da Server'a gitmez (Firebase yeniden doğrulama + `updatePassword`; sıfırlama `sendPasswordResetEmail`) → PARİTE #42'nin `/auth/*` sütunu klasör gürültüsü. Uyarılar kart (iOS `rdl_alert_guard`).
+
+**Bulgular → sahibine:**
+- **iOS (UserStats):** Server `/statistics/:uid/:title` gövdeyi **çıplak** döndürüyor (`res.json(result)`), iOS `StatisticsResponse { data }` bekliyor → iOS'ta bu ekran her açılışta çözme hatası vermeli (ölçülmedi, kaynak okundu). RN `apiClient` iki biçimi de açar.
+- **iOS (bildirim):** kayıt `allowedTopics`ten SIGNAL'i düşürüyor; Server kampanya süzgeci `hasSome` → o kullanıcılar SIGNAL kampanyalarından düşer. · Hareket satırı `markCustom()` çağırıyor (yorum "preset'e dahil değil" diyor) — RN davranışı iOS'la aynı tuttu.
+- **RN 1.3 (`hook/usePushNotification.ts`, A-4/1.3):** izin değişince `allowedTopics: ALL_TOPICS` (MARKETING dahil) yazıyor — iOS'un kapattığı "41 kullanıcıda seçilmemiş MARKETING" kusurunun Android ikizi; ayrıca oyuncunun konu seçimini ezer. Sahiplik dışı, dokunulmadı.
+- **Orkestra:** `src/sk/ekranlar/ayarlar/nobet.sh` `tools/nobetler.sh`e kayıtlı değil (tek satır).
+- **A-10 (çekmece):** iki satır aynı `testID`yi taşıyor: `sk-cekmece-NOTIFICATIONS` (SK fazlası = bildirim kutusu `notifications`; Ayarlar bölümü = `notificationsSettings`). Görünen ad iOS'la aynı; testID tekil değil (benim testim sonuncusunu seçiyor).
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
 12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.

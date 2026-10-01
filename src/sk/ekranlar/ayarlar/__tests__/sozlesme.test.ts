@@ -1,0 +1,190 @@
+/**
+ * A-15 · yol ↔ Server (ve iOS) SÖZLEŞMESİ.
+ *
+ * 1. Bu dilimin REST çağrıları kaynaktan taranır (A-1'in `istemci-yollari`
+ *    AST tarayıcısı) ve beklenen altı uçla BİREBİR olmalı — servis değişip
+ *    test güncellenmezse kırmızı.
+ * 2. Her uç Express rota tablosunda: commit'li anlık görüntü
+ *    (`server-rotalar.json`) + CANLI Server kaynağı (`../Server`, salt okunur;
+ *    yoksa ⚪ atlanır, yeşil sayılmaz).
+ * 3. Şekil: Server'ın gövde/şema/enum'ları RN tiplerinin söylediğiyle aynı.
+ * 4. iOS: ön ayar sayıları, konu sırası, LFA-only başlık listesi, madalya
+ *    renkleri, şifre eşiği iOS kaynağıyla aynı (`../IOS`, salt okunur).
+ */
+import fs from 'fs';
+import path from 'path';
+import { KONULAR, RIZA_KAYNAGI, ISTATISTIK_BASLIKLARI, BASLIK_ADLARI } from '../servis';
+import { ANAHTAR, KALITELER, ON_AYARLAR } from '../efekt';
+import { EKRAN_KONULARI, saatDilimi } from '../BildirimAyarlari';
+import { MADALYA } from '../Istatistik';
+
+jest.mock('react-native-localize', () => ({ getTimeZone: jest.fn(() => 'Europe/Istanbul') }));
+jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
+
+const KOK = path.resolve(__dirname, '../../../../..');
+const SRC = path.join(KOK, 'src');
+const { istemciYollari, eslesir } = require(path.join(SRC, 'services/__contract__/istemci-yollari'));
+const { rotaTablosu } = require(path.join(SRC, 'services/__contract__/rotalar-uret'));
+const anlik = require(path.join(SRC, 'services/__contract__/server-rotalar.json'));
+
+const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '..', 'Server');
+const IOS = process.env.SK_IOS_DIR || path.resolve(KOK, '..', 'IOS');
+const serverVar = fs.existsSync(path.join(SERVER, 'src', 'app.ts'));
+const iosVar = fs.existsSync(path.join(IOS, 'CryptoHighway', 'Utils', 'EffectsSettings.swift'));
+const sOku = (p: string) => fs.readFileSync(path.join(SERVER, p), 'utf8');
+const iOku = (p: string) => fs.readFileSync(path.join(IOS, 'CryptoHighway', p), 'utf8');
+
+const BEKLENEN = [
+  'GET /notifications/preferences',
+  'POST /notifications/preferences',
+  'GET /notifications/consent/marketing',
+  'POST /notifications/consent/marketing',
+  'DELETE /notifications/consent/marketing',
+  'GET /statistics/{}/{}',
+];
+
+type Cagri = { key: string | null; yer: string };
+const cagrilar: Cagri[] = istemciYollari(SRC).filter((c: Cagri) => c.yer.startsWith('src/sk/ekranlar/ayarlar/'));
+
+describe('A-15 REST yolları', () => {
+  it('kaynaktaki çağrılar beklenen altı uçla birebir (fazlası/eksiği yok)', () => {
+    expect(cagrilar.map(c => c.key).sort()).toEqual([...BEKLENEN].sort());
+  });
+
+  it('her uç commit’li Server rota tablosunda var', () => {
+    const keys: string[] = anlik.rotalar.map((r: { key: string }) => r.key);
+    for (const k of BEKLENEN) expect(keys.some(r => eslesir(k, r))).toBe(true);
+  });
+
+  (serverVar ? it : it.skip)(`her uç CANLI Server kaynağında var (${SERVER})`, () => {
+    const t = rotaTablosu(SERVER);
+    expect(t.cozulemeyen).toEqual([]);
+    const yok = BEKLENEN.filter(k => !t.rotalar.some((r: { key: string }) => eslesir(k, r.key)));
+    expect(yok).toEqual([]);
+  });
+});
+
+(serverVar ? describe : describe.skip)('A-15 Server şekilleri (canlı kaynak, salt okunur)', () => {
+  it('NotificationTopic enum’u RN KONULAR ile aynı (SIGNAL dahil)', () => {
+    const m = sOku('prisma/schema.prisma').match(/enum NotificationTopic \{([^}]*)\}/);
+    expect(m).not.toBeNull();
+    const enumlar = m![1].split(/\s+/).filter(Boolean);
+    expect(enumlar).toEqual([...KONULAR]);
+    expect(EKRAN_KONULARI.map(k => k.kod).every(k => enumlar.includes(k))).toBe(true);
+  });
+
+  it('SIGNAL varsayılan konularda ve kampanya süzgeci allowedTopics hasSome arıyor → ekranda olmayan konu KORUNMALI', () => {
+    const s = sOku('src/features/notification/preference/preference.service.ts');
+    expect(s).toMatch(/DEFAULT_ALLOWED_TOPICS[^;]*NotificationTopic\.SIGNAL/);
+    expect(s).toMatch(/allowedTopics\s*=\s*\{\s*hasSome:/);
+  });
+
+  it('tercih gövdesi: pushEnabled · locale · timezone · allowedTopics', () => {
+    const s = sOku('src/features/notification/preference/preference.schema.ts');
+    const govde = s.match(/RequestSchema = z\.object\(\{\s*body: z\.object\(\{([\s\S]*?)\}\),/);
+    expect(govde).not.toBeNull();
+    const alanlar = [...govde![1].matchAll(/(\w+):/g)].map(x => x[1]);
+    expect(alanlar).toEqual(['pushEnabled', 'locale', 'timezone', 'allowedTopics']);
+  });
+
+  it('locale ve timezone RN değerleri Server regex’inden geçer', () => {
+    const s = sOku('src/utils/time.ts');
+    const rx = (ad: string) => {
+      const m = s.match(new RegExp(`${ad} = z[\\s\\S]*?\\.regex\\(\\s*/(.+?)/,`));
+      expect(m).not.toBeNull();
+      return new RegExp(m![1]);
+    };
+    const yerel = rx('localeSchema');
+    expect(yerel.test('en-US')).toBe(true);
+    expect(yerel.test('tr-TR')).toBe(true);
+    const dilim = rx('timezoneSchema');
+    expect(dilim.test(saatDilimi())).toBe(true);
+    const lokal = require('react-native-localize');
+    lokal.getTimeZone.mockReturnValueOnce('UTC');
+    expect(dilim.test(saatDilimi())).toBe(true); // "UTC" → "Etc/UTC"
+    expect(dilim.test('UTC')).toBe(false); // ham hâli reddedilirdi
+  });
+
+  it('rıza kaynağı Server CONSENT_SOURCES içinde; gövdeler `{ data }` sarmalı', () => {
+    const s = sOku('src/features/notification/consent/marketing-consent.service.ts');
+    const kaynaklar = s.match(/CONSENT_SOURCES = \[([^\]]*)\]/)![1];
+    expect(kaynaklar).toContain(`'${RIZA_KAYNAGI}'`);
+    expect(sOku('src/features/notification/consent/marketing-consent.controller.ts')).toMatch(/json\(\{ data:/);
+    expect(sOku('src/features/notification/preference/preference.controller.ts')).toMatch(/json\(\{ data:/);
+  });
+
+  it('istatistik gövdesi ÇIPLAK (`data` sarmalı yok) — apiClient iki biçimi de açar; başlık listesi Server’ın switch’inde', () => {
+    expect(sOku('src/features/statistics/statistics.controller.ts')).toMatch(/res\.json\(result\)/);
+    const servis = sOku('src/features/statistics/statistics.service.ts');
+    for (const b of Object.keys(BASLIK_ADLARI)) expect(servis).toContain(`case '${b}':`);
+    expect(servis).toMatch(/return \{ daily, weekly, monthly, allTime, sealed \}/);
+  });
+});
+
+(iosVar ? describe : describe.skip)('A-15 iOS kaynağı (salt okunur)', () => {
+  const blok = (metin: string, ad: string) => {
+    const i = metin.indexOf(`var ${ad}:`);
+    expect(i).toBeGreaterThan(-1);
+    return metin.slice(i, metin.indexOf('\n    }\n', i));
+  };
+  const sayilar = (metin: string, ad: string) => {
+    const b = blok(metin, ad);
+    const harita: Record<string, number> = {};
+    for (const m of b.matchAll(/case ((?:\.\w+(?:,\s*)?)+):\s*return\s+([0-9.]+)/g)) {
+      for (const c of m[1].split(',')) harita[c.trim().slice(1)] = Number(m[2]);
+    }
+    const varsayilan = b.match(/default:\s*return\s+([0-9.]+)/);
+    return KALITELER.map(q => harita[q] ?? (varsayilan ? Number(varsayilan[1]) : NaN));
+  };
+
+  it('EffectQuality: intensity · maxFPS · renderScale · energyRank · döküm adedi birebir', () => {
+    const e = iOku('Utils/EffectsSettings.swift');
+    expect(sayilar(e, 'intensity')).toEqual(KALITELER.map(q => ON_AYARLAR[q].intensity));
+    expect(sayilar(e, 'maxFPS')).toEqual(KALITELER.map(q => ON_AYARLAR[q].maxFPS));
+    expect(sayilar(e, 'renderScale')).toEqual(KALITELER.map(q => ON_AYARLAR[q].renderScale));
+    expect(sayilar(e, 'energyRank')).toEqual(KALITELER.map(q => ON_AYARLAR[q].energyRank));
+    const dokum = Object.fromEntries([...e.matchAll(/case \.(\w+):\s*return d\("\w+", (\d+)\)/g)].map(m => [m[1], Number(m[2])]));
+    expect(KALITELER.map(q => dokum[q])).toEqual(KALITELER.map(q => ON_AYARLAR[q].dokum));
+    expect([...e.matchAll(/^\s*case (\w+)$/gm)].map(m => m[1])).toEqual([...KALITELER]);
+  });
+
+  it('EffectQuality.config kanal matrisi birebir', () => {
+    const b = blok(iOku('Utils/EffectsSettings.swift'), 'config');
+    const matris: Record<string, Record<string, boolean>> = {};
+    for (const m of b.matchAll(/case ((?:\.\w+(?:,\s*)?)+):[\s\S]*?EffectsConfig\(([^)]*)\)/g)) {
+      const k = Object.fromEntries([...m[2].matchAll(/(\w+):\s*(true|false)/g)].map(x => [x[1], x[2] === 'true']));
+      for (const c of m[1].split(',')) matris[c.trim().slice(1)] = k;
+    }
+    for (const q of KALITELER) expect(ON_AYARLAR[q].config).toEqual(matris[q]);
+  });
+
+  it('EffectsSettings anahtarları iOS’unkiyle aynı', () => {
+    const e = iOku('Utils/EffectsSettings.swift');
+    const ios = Object.fromEntries([...e.matchAll(/static let k(\w+)\s*=\s*"([^"]+)"/g)].map(m => [m[1], m[2]]));
+    const rn = Object.values(ANAHTAR).sort();
+    expect(Object.values(ios).sort()).toEqual(rn);
+  });
+
+  it('bildirim konuları: ekran sırası ve kayıt kodları iOS’la aynı; gecikme 1.2 sn, teyit 2 sn', () => {
+    const v = iOku('Components/Settings/NotificationsSettingsView.swift');
+    expect([...v.matchAll(/topicRow\(\s*title: "([^"]+)"/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.baslik));
+    expect([...v.matchAll(/selectedTopics\.append\("([A-Z]+)"\)/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.kod));
+    expect(v).toMatch(/now\(\) \+ 1\.2, execute: work/);
+    expect(v).toMatch(/now\(\) \+ 2\.0\)/);
+    expect(iOku('Components/Settings/MarketingConsentSheet.swift')).toMatch(/grant\(source: "SETTINGS"\)/);
+  });
+
+  it('istatistik: LFA-only başlık listesi ve görünen adlar iOS’la aynı', () => {
+    const v = iOku('ViewModel/StatisticsViewModel.swift');
+    expect(v).toMatch(/showLaunchOnlyTitles\s*\?\s*\["lfa"\]/);
+    expect([...ISTATISTIK_BASLIKLARI]).toEqual(['lfa']);
+    for (const [k, ad] of Object.entries(BASLIK_ADLARI)) expect(v).toContain(`case "${k}": return "${ad}"`);
+  });
+
+  it('madalya renkleri iOS Color.swift ile aynı; şifre eşiği min 8', () => {
+    const c = iOku('Extensions&Enums/Color.swift');
+    expect(MADALYA.gumus).toBe(`#${c.match(/madalyaGumusHex = "([0-9A-F]{6})"/)![1]}`);
+    expect(MADALYA.bronz).toBe(`#${c.match(/madalyaBronzHex = "([0-9A-F]{6})"/)![1]}`);
+    expect(iOku('Components/Common/PasswordPolicy.swift')).toMatch(/raw\.count >= 8/);
+  });
+});
