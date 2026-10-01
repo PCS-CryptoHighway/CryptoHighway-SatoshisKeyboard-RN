@@ -14,11 +14,8 @@ import fs from 'fs';
 import path from 'path';
 
 jest.mock('i18next', () => ({ language: 'en' }));
-jest.mock('../../src/sk/ekranlar/magaza/MagazaEkrani', () => ({ MagazaEkrani: () => null, MAGAZA_ROTASI: 'SkMagazaVitrin' }));
-jest.mock('../../src/sk/ekranlar/magaza/AbonelikDurumuEkrani', () => ({
-  AbonelikDurumuEkrani: () => null,
-  ABONELIK_DURUMU_ROTASI: 'SkMagazaUyelik',
-}));
+jest.mock('../../src/sk/ekranlar/magaza/MagazaEkrani', () => ({ MagazaEkrani: () => null }));
+jest.mock('../../src/sk/ekranlar/magaza/AbonelikDurumuEkrani', () => ({ AbonelikDurumuEkrani: () => null }));
 jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   useTerminalStore: Object.assign(() => undefined, { getState: () => ({ setActiveModule: jest.fn() }) }),
 }));

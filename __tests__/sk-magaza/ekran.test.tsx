@@ -120,9 +120,11 @@ const plan = (tierLevel: number, sku: string, fiyat?: string, deneme = false) =>
 });
 
 const cizilenler: K[] = [];
+const istemciler: QueryClient[] = [];
 /** Ağaç + sorgular yerleşene dek (react-query zinciri birkaç mikro görev sürer). */
 const ciz = async (el: React.ReactElement) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
+  istemciler.push(qc);
   let k!: K;
   await act(async () => {
     k = ReactTestRenderer.create(<QueryClientProvider client={qc}>{el}</QueryClientProvider>);
@@ -139,6 +141,7 @@ afterEach(async () => {
   await act(async () => {
     while (cizilenler.length) cizilenler.pop()!.unmount();
   });
+  while (istemciler.length) istemciler.pop()!.clear();
 });
 // Makine yükü (load avg yüzlerce, 2026-10-01 ölçüldü) ilk çizimi 5 sn'yi aştırabiliyor.
 jest.setTimeout(60_000);

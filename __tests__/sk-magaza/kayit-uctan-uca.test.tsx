@@ -76,9 +76,10 @@ import { useSkDurum } from '../../src/sk/kabuk/durum';
 import { useFlagsStore } from '../../src/store/flagsStore';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
+// gcTime Infinity + clear: varsayılan 5 dk'lık gc sayacı jest'i asılı bırakır (A-24 ölçümü).
+const qc = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity, retry: false } } });
 const kur = async () => {
   let r!: ReactTestRenderer.ReactTestRenderer;
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   await act(async () => {
     r = ReactTestRenderer.create(
       <QueryClientProvider client={qc}>
@@ -102,7 +103,11 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
 };
 
 jest.setTimeout(60_000);
-afterEach(async () => { await act(async () => son?.unmount()); son = undefined; });
+afterEach(async () => {
+  await act(async () => son?.unmount());
+  son = undefined;
+  qc.clear();
+});
 beforeEach(async () => {
   await AsyncStorage.clear();
   useSkDurum.setState({
@@ -131,4 +136,17 @@ test('çekmece STORE › MEMBERSHIP → üyelik durumu ekranı', async () => {
   await bas(r, 'sk-cekmece-MEMBERSHIP');
   expect(var_(r, 'abonelik-durumu')).toBe(true);
   expect(var_(r, 'sk-bos-kok-subscriptionStatus')).toBe(false);
+});
+
+test('yükleme sırası: ekran modülü KAYITTAN ÖNCE yüklense de kayıt bileşeni çözer (döngü undefined yakalamaz)', () => {
+  jest.isolateModules(() => {
+    require('../../src/sk/ekranlar/magaza/MagazaEkrani');
+    require('../../src/sk/ekranlar/magaza/AbonelikDurumuEkrani');
+    const { skGruplari: gruplar } = require('../../src/sk/ekranlar/kayit');
+    const ekranlar = gruplar().magaza.ekranlar as Array<{ ad: string; component: unknown }>;
+    expect(ekranlar.map(e => [e.ad, typeof e.component])).toEqual([
+      ['SkMagazaVitrin', 'function'],
+      ['SkMagazaUyelik', 'function'],
+    ]);
+  });
 });

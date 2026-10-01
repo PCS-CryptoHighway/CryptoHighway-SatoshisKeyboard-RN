@@ -11,7 +11,7 @@ iOS `View/Main/Purchase/PurchaseScreen` (3.320 satır) ve `SubscriptionStatus` (
 | `GoldSekmesi` | Gold kademeleri `/caravan/topups` (miktar sırası, Pouch/Chest/Vault, reforge çıpası, BEST RATE yalnız her fiyat varken) · **GET H2O** (h2o_tier_1..3) · iki para kuralı sayfası |
 | `PaketSekmesi` | Genesis (sunucu saatiyle sayaç, Google ürünü katalogdan `key` ile) · Starter (`starter_499`ün Google ürünü) · dinamik raf |
 | `AbonelikDurumuEkrani` | aktif (Renews/Expires durumdan) · erken destekçi ömür boyu · abonelik yok kartı → mağaza |
-| `rotalar.ts` | A-13 kancası: `purchaseSubscriptions` · `purchaseGold` · `packs` → `SkMagazaVitrin` (sekme) · `subscriptionStatus` → `SkMagazaUyelik` |
+| `rotalar.ts` | A-13 kancası: `purchaseSubscriptions` · `purchaseGold` · `packs` → `SkMagazaVitrin` (sekme) · `subscriptionStatus` → `SkMagazaUyelik`. `component` GETTER, adlar importsuz `adlar.ts`te: ekran kayıttan önce yüklenince döngü hem bileşeni hem adı `undefined` yakalıyordu (A-24 notu; yükleme sırası testi önce 🔴, düzeltmeyle 🟢, getter sökülünce yine 🔴) |
 | `dil/` · `sunucu-aynasi/` · `nobet.sh` | dil tablosu iOS'tan **194 anahtar** (anahtar listesi KODDAN okunur) · Server alan aynası · ikisinin `--dogrula` nöbeti |
 
 **Para yolu A-4'ün, salt kullanıldı:** `useIAPController` (TOPUP/PACK) · `useSubscriptionController` · `caravan.service.purchase` · `teslimKarari`. Sekmeler ayrı ağaç → aynı anda **tek** `useIAP` dinleyicisi. Fiyat yalnız Play'den; yoksa düğme kapalı + `offer.fault.storeNotReady`.
@@ -20,10 +20,10 @@ iOS `View/Main/Purchase/PurchaseScreen` (3.320 satır) ve `SubscriptionStatus` (
 | Kanıt | Sonuç |
 |---|---|
 | `tsc` | **0** |
-| jest tam | **383/383** (A-13 tabanı 303 + mağaza **80**: kurallar 20 · dil 5 · servis 7 · sözleşme 25 · ekran 20 · kayıt uçtan uca 3) |
+| jest tam | **384/384** (A-13 tabanı 303 + mağaza **81**: kurallar 20 · dil 5 · servis 7 · sözleşme 25 · ekran 20 · kayıt uçtan uca 4) |
 | Sözleşme | uçlar Server rota tablosunda · okunan alanlar ⊆ Server aynası · H2O bayrak adları/kaynağı/410 kodu · paket anahtarları · `kayitDenetimi` temiz · çekmece GOLD/SUBSCRIPTIONS/MEMBERSHIP gerçek `SkNavigator`da mağazaya gider |
 | Mağaza nöbeti | `nobet.sh` 🟢 (iOS 4e6228de · Server 07838f36, hem sabit kopya hem kardeş klasörler) · mutasyon: TR değeri 🔴 · ayna alanı 🔴 · kaynak yok ⚪ |
-| Mutasyon (ürün) | **11/11 kırmızı**: H2O tek bayrak · fiyatsız abonelik açık · "—" hazır · kapalı H2O Play'e gider · deneme son teklifi anlatır (ilk turda KAÇTI → test güçlendi) · raf kurucuyu çizer · sahte alan sözleşmede · ağ hatası boş liste · dipnot sekmesiz · şablon anahtar · boş kayıt tablosu; hepsi geri alındı |
+| Mutasyon (ürün) | **11/11 kırmızı**: H2O tek bayrak · fiyatsız abonelik açık · "—" hazır · kapalı H2O Play'e gider · deneme son teklifi anlatır (ilk turda KAÇTI → test güçlendi) · raf kurucuyu çizer · sahte alan sözleşmede · ağ hatası boş liste · dipnot sekmesiz · şablon anahtar · boş kayıt tablosu; hepsi geri alındı · +1: statik `component` → yükleme sırası testi 🔴 |
 | `POST /purchases` (mock adapter) | **9/9** — KENDİ DB'm `cryptohighway_sk_magaza_a16_test` (migrate deploy; reset yok) + KENDİ Redis'im 127.0.0.1:6391 (PID'iyle kapatıldı); dev DB / ortak test DB / 6380 dokunulmadı. RN kuralları içe aktarıldı: GOLD liste→gövde→teslim+tekrar · H2O INACTIVE listede yok · bayrak kapalı → istemci kapalı + sunucu 410 → A-4 bırakır · **allowlist-yalnız şemsiye: `/config/flags` "açık" der, sunucu 410 — istemci dünya değerini okuduğu için kapalı** · açık → 250 H2O = 25.000 centi · katalog/PACK · Genesis eşleme · planlar/VIP/sıra alanları. Belge kopyası `src/sk/ekranlar/magaza/kanit/sunucu-kaniti.test.ts.txt` |
 | Nöbetler | 🟢 8 · 🔴 0 · 🟠 1 (eslint 69/239 tavanda; mağaza 0) · ⚪ 2 (ad listesi · openapi yok) · ad taraması elle **0** |
 
