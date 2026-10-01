@@ -11,13 +11,12 @@
  *
  * Renk ve ölçü yalnız `useTema()`dan; ekranlar hex yazmaz.
  */
-import React, { useEffect, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import React, { useEffect, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   useAnimatedStyle,
-  useReducedMotion,
   useSharedValue,
   withDelay,
   withTiming,
@@ -141,10 +140,31 @@ export const YuzeyKarti: React.FC<{ mesaj: string; testID?: string }> = ({ mesaj
   );
 };
 
+/**
+ * iOS `@Environment(\.accessibilityReduceMotion)` — sistem ayarı, canlı.
+ * (Reanimated'ın `useReducedMotion`ı yalnız açılış anını okur ve jest
+ * sahtesinde yoktur; RN'in kendi kapısı ikisini de karşılar.)
+ */
+export const useAzHareket = (): boolean => {
+  const [az, setAz] = useState(false);
+  useEffect(() => {
+    let canli = true;
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then(v => canli && setAz(v))
+      .catch(() => {});
+    const abone = AccessibilityInfo.addEventListener('reduceMotionChanged', setAz);
+    return () => {
+      canli = false;
+      abone?.remove?.();
+    };
+  }, []);
+  return az;
+};
+
 /** iOS `ProvingVaris`: opaklık 0→1, y 6→0, `RDLMotion.reveal` + `staggerDelay(sira)`. */
 export const Varis: React.FC<{ sira: number; children: ReactNode }> = ({ sira, children }) => {
   const t = useTema();
-  const az = useReducedMotion();
+  const az = useAzHareket();
   const ilerleme = useSharedValue(az ? 1 : 0);
   useEffect(() => {
     if (az) {
