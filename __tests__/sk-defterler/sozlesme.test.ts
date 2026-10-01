@@ -12,9 +12,7 @@ import en from '../../src/sk/ekranlar/defterler/dil/en.json';
 import tr from '../../src/sk/ekranlar/defterler/dil/tr.json';
 import aynasi from '../../src/sk/ekranlar/defterler/sozlesme/yanit-aynasi.json';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const { istemciYollari, eslesir } = require('../../src/services/__contract__/istemci-yollari');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const snapshot = require('../../src/services/__contract__/server-rotalar.json');
 
 const KOK = path.resolve(__dirname, '../../src/sk/ekranlar/defterler');
