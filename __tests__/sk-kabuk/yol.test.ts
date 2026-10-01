@@ -13,6 +13,7 @@ jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => {
 import { SK_YOLLAR } from '../../src/sk/kabuk/sozlesme';
 import {
   BOS_KOK_ROTASI, YOL_TABANI, bosKok, rnHedefi, tabloyaBindir, yolEkraniVarMi, yolTablosu, yolYurut,
+  type SkRnHedefi,
 } from '../../src/sk/kabuk/yol';
 import { SK_KABUK_ROTALARI, kayitDenetimi, skGruplari, type SkGrupRotalari } from '../../src/sk/ekranlar/kayit';
 import { SkBilgiKatalog } from '../../src/sk/bilgi/SkBilgiKatalog';
@@ -108,6 +109,12 @@ test('bindirme: grup yolu tabanın cevabının yerini alır, öteki 77 yol yerin
   expect(YOL_TABANI.worldChat).toHaveProperty('bos'); // taban değişmez
 });
 
+// Taban satırının boş kökü (grup kaydı ekranı açsa da tabandaki ⓘ kimliği yerinde kalır).
+const tabanBos = (y: string) => {
+  const t = YOL_TABANI[y];
+  return t && 'bos' in t ? t : undefined;
+};
+
 test('boş kökün ⓘ kimliği iOS kökününki ve katalogda VAR (yoksa ⓘ sessizce kaybolurdu)', () => {
   const beklenen: Record<string, string | undefined> = {
     arcade: 'arcade.page', events: 'events.page', manipulation: 'manip.page', tokenLaunch: 'launch.page',
@@ -116,30 +123,48 @@ test('boş kökün ⓘ kimliği iOS kökününki ve katalogda VAR (yoksa ⓘ ses
     arenaDuel: 'arena.duel', arenaRoyale: 'arena.royale', btcFall: undefined, skPacks: 'packs.odds',
   };
   for (const [y, k] of Object.entries(beklenen)) {
-    expect(bosKok(y)?.bilgi).toBe(k);
+    expect(tabanBos(y)).toBeDefined();
+    expect(tabanBos(y)?.bilgi).toBe(k);
     if (k) expect(SkBilgiKatalog.sayfa(k)).toBeDefined();
   }
   for (const y of SK_YOLLAR) {
-    const k = bosKok(y)?.bilgi;
-    if (k) expect(SkBilgiKatalog.sayfa(k)).toBeDefined();
+    for (const k of [bosKok(y)?.bilgi, tabanBos(y)?.bilgi]) if (k) expect(SkBilgiKatalog.sayfa(k)).toBeDefined();
   }
 });
 
-test('yolYurut: rota + params + modül yan etkisi; ekranı olmayan yol boş köke itilir', () => {
+test('yolYurut: her yol TABLODAKİ cevabına gider — rota + params + `once`; boş kökse SkBosKok', () => {
+  // Sabit ad sınanmaz: bir dilim yolu kendi `rotalar.ts`ine yazınca bu test ona göre sınar,
+  // dilim bu dosyaya dokunmaz.
   const navigate = jest.fn();
   const nav = { navigate } as never;
-  expect(yolYurut('wallet', nav)).toBe(true);
-  expect(navigate).toHaveBeenLastCalledWith('Profile', { screen: 'Wallet' });
-  expect(yolYurut('signal', nav)).toBe(true);
-  expect(terminalStore.__setActiveModule).toHaveBeenLastCalledWith('signal');
-  expect(navigate).toHaveBeenLastCalledWith('ModuleMain', undefined);
-  expect(yolYurut('fightArena', nav)).toBe(true);
-  expect(navigate.mock.calls.at(-1)?.[0]).toBe('LockScreen');
-  expect(yolYurut('achievements', nav)).toBe(true); // RN'de ekran yok: dürüst boş kök, uydurma ekran değil
-  expect(navigate).toHaveBeenLastCalledWith(BOS_KOK_ROTASI, { yol: 'achievements' });
-  expect(yolYurut('lfk', nav)).toBe(true);
-  expect(navigate).toHaveBeenLastCalledWith(BOS_KOK_ROTASI, { yol: 'lfk' });
+  for (const y of SK_YOLLAR) {
+    const h = yolTablosu()[y];
+    const once = h && !('bos' in h) && h.once ? jest.spyOn(h as { once: () => void }, 'once') : undefined;
+    expect(yolYurut(y, nav)).toBe(true);
+    if (h && 'bos' in h) {
+      expect(navigate).toHaveBeenLastCalledWith(BOS_KOK_ROTASI, { yol: y }); // dürüst boş kök, uydurma ekran değil
+      expect(rnHedefi(y)).toBeNull();
+    } else {
+      expect(navigate).toHaveBeenLastCalledWith(h!.rota, h!.params);
+      expect(rnHedefi(y)).toBe(h);
+    }
+    if (once) {
+      expect(once).toHaveBeenCalledTimes(1);
+      once.mockRestore();
+    }
+  }
+  expect(navigate).toHaveBeenCalledTimes(SK_YOLLAR.length);
   expect(yolYurut('uydurma' as never, nav)).toBe(false);
-  expect(rnHedefi('privacyPolicy')).toEqual({ rota: 'PrivacyPolicy' });
-  expect(rnHedefi('council')).toBeNull();
+});
+
+test('taban cevapları (A-10 ölçümü; grup ezse de taban yerinde)', () => {
+  expect(YOL_TABANI.wallet).toEqual({ rota: 'Profile', params: { screen: 'Wallet' } });
+  expect(YOL_TABANI.privacyPolicy).toEqual({ rota: 'PrivacyPolicy' });
+  expect(YOL_TABANI.fightArena).toMatchObject({ rota: 'LockScreen' });
+  expect(YOL_TABANI.achievements).toHaveProperty('bos');
+  expect(YOL_TABANI.council).toHaveProperty('bos');
+  const signal = YOL_TABANI.signal as NonNullable<SkRnHedefi>;
+  expect(signal.rota).toBe('ModuleMain');
+  signal.once?.();
+  expect(terminalStore.__setActiveModule).toHaveBeenLastCalledWith('signal');
 });
