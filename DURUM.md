@@ -256,6 +256,29 @@ Pro › SEFER ve Pro › HUNT Android'de artık **gerçek ekran** (boş kök de�
 
 **KAPANDI (orkestra 2026-10-01):** `origin/sk-sefer` @ `def6ed2` alındı. Birleşim sırası `sk-kayit` → dilimler → **RN-2 birleşim dalı** (RN-1 `sk-birlesim2` @ `b3894e1` Reader onayında, ona eklenmez). `tools/nobetler.sh` satırını (`src/sk/ekranlar/sefer/nobet.sh`) RN-2 birleşiminde orkestra ekler. Ad `SkSefer`/`SkHunt` kabul edildi. iOS `SeferView` `%0` bulgusu orkestra kartına işlendi.
 **Sıradaki (bu dilimin değil):** RN-2 birleşimi (orkestra) · A-11'de emülatör karesi + M0 `sefer` kıyası.
+## 2026-10-01 · A-23 Rehber (dal `sk-rehber` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420` birleşimi, worktree `RN-rehber`)
+
+İki boş kök gerçek ekran oldu: **tutorials** (Train › Lessons · Pro › TUTORIALS) → `SkRehberHub` · **onboarding** (çekmece ONBOARDING) → `SkRehberOnboarding`. Kayıt A-13 kancasıyla (`src/sk/ekranlar/rehber/rotalar.ts`, A-13'ün doğurduğu dosya dolduruldu) → tablo **27/51 → 29/49**. Ortak dosyaya yazılmadı. Kaynak iOS `sk` @ `4e6228de` (salt okundu, `git archive` → scratchpad).
+
+| Parça | iOS kaynağı | RN (`src/sk/ekranlar/rehber/`) |
+|---|---|---|
+| Rehber merkezi + LFA mod kartı | `TutorialHubView` · `LFAPairSelectCard` (`LFAModeStickyHeader`/`SelectSheet`/`Router`) | `RehberHub.tsx` · `LfaModBasligi.tsx` (6 mod → `yolYurut`) |
+| Beş rehber (sayfa = `Modal`) | `LFATutorialView` (Game/) · `StreakTutorialSheet` (Streak/) · `ForgeTutorialView` · `TierSystemTutorialView` · `SubscriptionTutorialView` | `LfaRehberi.tsx` (4 sayfa karosu, 0,3 sn sonra yol · Combo Merdiveni 10 basamak · 9 bölüm) · `SeriRehberi` · `ForgeRehberi` · `KademeRehberi` · `AbonelikRehberi` |
+| Onboarding | `Onboarding` (5 sayfa, Yemin töreni) | `Onboarding.tsx` + `huni.ts` |
+| İçerik + dil | yerel içerik · `Localizable.strings` | `icerik.ts` (bildirimsel tablo) · `dil/uret.mjs` → `dil/{en,tr}.json` **314 anahtar** + `dil/ios-ekranlar.json` (8 ekranın anahtar kümesi iOS dosyalarından ÇIKARILDI) · `dil/nobet.sh` |
+| Ortak | `Color.swift` · SF Symbols | `renk.ts` (temalı 6 + sabit kanon) · `ikon.tsx` (54 ikon: 49 yol + 5 delikli metin; yeni varlık yok) · `bilesenler.tsx` (tema `useTema()`) |
+
+**Kanıt:** tsc **0** · jest **337/337** (taban sk-kayit 303 + 34 yeni: içerik 7 · dil 3 · huni 12 · ekranlar 10 · kabuk 2) · `sk_rehber_dil` 🟢 (iOS `../IOS` = `sk` @ `4e6228de`; kaynak yoksa ⚪ 2 denendi) · nöbet 🟢 8 · 🔴 0 · 🟠 1 (eslint **69/239 değişmedi**; yeni dosyalarda 0 — 113 satır içi stil `StyleSheet`e taşındı) · ⚪ 2 (ad listesi · openapi.json) · ad taraması elle (diff + commit) **0**.
+Ölçülenler: 8 ekranın anahtar kümesi iOS'la birebir · Hub 5 rehberi açar/kapatır, Tier'de ölü "Forge'u aç" yok (iOS `onOpenForge: nil`) · LFA modları: core/laser/equipment/rank gerçek rota, hub → dürüst boş kök (streakHub), information gezinmez · karo 299 ms'de gitmez, 300'de gider · antrenman yalnız kapatır · Onboarding sayfa başına bir `onboarding_page_view`, Atla `skip`, son sayfa `finish` + geri · dokuz temanın hepsinde çizim, zemin = temanın `derinlik`i · TR metin + `.bolum` yerele duyarlı büyük harf (İ) · gerçek `SkNavigator`: Lessons › TUTORIALS ve çekmece ONBOARDING boş kök yerine ekrana.
+**Mutasyon 18/18 kırmızı** (hepsi geri alındı): en.json değeri · iOS Hub'a yeni anahtar (nöbet) · Forge satırı silindi · combo eşiği 100→101 · ikon silindi · Authorization başlığı · 429 düşürüldü · userId alanı · Hub Tier'e forge düğmesi · karo gecikmesi 0 · Information kendine gider · sayfa dedupe tek anahtar · Atla `finish` sayar · atmosfer sabit renk · TR İ büyütmesi · zirvesiz basamak işaretli · kayıt boşaltıldı (×2 test).
+**Gradle:** koşulmadı (PARİTE §3: dilim başına derleme yok, yalnız birleşimde). **Emülatör karesi: ÖLÇÜLEMEDİ** (AVD yok) → M0 taslağıyla kare karşılaştırması da ölçülemedi.
+
+**Bulgular (raporlanan, düzeltilen):**
+1. **Huni ucu `/analytics/events` DEĞİL, `/logs/error`.** PARİTE §1.3 #70 betik ölçümü yanlış: iOS Onboarding `FunnelTelemetry` çağırır, o hat `/logs/error`a gider (public, token yok). RN'de huni hattı yoktu → `huni.ts` yalnız bu iki olayı iOS sözleşmesiyle taşır: Authorization YOK, `X-Install-Id` VAR, zarf `ui-log.schema.ts` `.strict()` alanlarıyla, kuyruk AsyncStorage (tavan 60), 4xx düşer / 5xx·429·ağ·adres-yok kalır, kurulum kimliği `chw.installId` (iOS adı; genel Android huni hattı doğunca devir kimlik bölmez).
+2. **iOS kapsamı PARİTE'nin saydığından büyük:** "Tutorials 1.002" Hub'ın açtığı LFA (500) ve Streak (248) rehberlerini ve LFA mod kartını (338) içermiyordu; eksiltme yasağı gereği hepsi taşındı (iOS ≈ 2.290 satır).
+
+**Bilinen farklar (sahipli):** RN'de kimlik kuşanma hattı yok → atmosfer her zaman iOS'un kuşanmasız hâli (`derinlik`), Hub başlığı kimlik kapsülü çizilmez → kimlik hattı sahibi · RN LFA'sında `lfaPeakCombo` yazarı yok → Combo Merdiveni işaretsiz (iOS peak 0 hâli; `zirveKombo` prop'u hazır) → A-12 · LFA Rank → RN `Leaderboard` LFA bağlamını taşımıyor (`Leaderboard: undefined`) → A-12 · iOS SFX (`step`/`login`/`select`) RN'de yok → yalnız haptik eşi · Hub iOS'ta dünya İÇİNDE açılır, RN'de itilir (A-13 notu) → A-12 · ikonlar SF Symbol değil, elle SVG (aynı anlam) · logo RN'deki 250 px `cryptohighway.png` (iOS 512 px, aynı çizim; yeni varlık eklenmez) · iOS sayfa tutamağı (drag indicator) çizilmez; Streak sayfası iOS gibi kapat tuşsuz, Android geri hareketi kapatır · huni zarfında iOS `mem_free`/`mem_used` yok.
+**Orkestraya (sahiplik dışı, tek satır):** `tools/nobetler.sh` › `NOBETLER`e `"src/sk/ekranlar/rehber/dil/nobet.sh"` · PARİTE §1.3 #70 Server ucu → `/logs/error`.
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
