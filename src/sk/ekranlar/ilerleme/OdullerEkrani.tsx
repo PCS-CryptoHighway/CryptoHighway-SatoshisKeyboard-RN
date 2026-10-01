@@ -133,19 +133,19 @@ const KampanyaKarti: React.FC<{ k: OdulKampanyasi }> = ({ k }) => {
       ) : null}
       <View style={[stiller.satir, { justifyContent: 'space-between', paddingTop: 2 }]}>
         {k.durationDays !== undefined && k.durationDays > 0 ? <Bilgi etiket="DURATION" deger={`${k.durationDays}d`} /> : <View />}
-        <Bilgi etiket="REWARD" deger={odulMetni(k)} testID={`kampanya-${k.id}-odul`} />
-        {katilim ? <Bilgi etiket="PLAYERS" deger={katilim} testID={`kampanya-${k.id}-katilim`} /> : null}
+        <Bilgi etiket="REWARD" deger={odulMetni(k)} degerTestID={`kampanya-${k.id}-odul`} />
+        {katilim ? <Bilgi etiket="PLAYERS" deger={katilim} degerTestID={`kampanya-${k.id}-katilim`} /> : null}
       </View>
     </HoloCerceve>
   );
 };
 
-const Bilgi: React.FC<{ etiket: string; deger: string; testID?: string }> = ({ etiket, deger, testID }) => {
+const Bilgi: React.FC<{ etiket: string; deger: string; degerTestID?: string }> = ({ etiket, deger, degerTestID }) => {
   const tema = useTema();
   return (
     <View style={{ alignItems: 'center', gap: 2 }}>
       <Yazi rol="satir" renk={tema.renk.soluk}>{etiket}</Yazi>
-      <Text testID={testID} style={[mono(13, '900'), { color: hex(tema, 'metin') }]}>{deger}</Text>
+      <Text testID={degerTestID} style={[mono(13, '900'), { color: hex(tema, 'metin') }]}>{deger}</Text>
     </View>
   );
 };

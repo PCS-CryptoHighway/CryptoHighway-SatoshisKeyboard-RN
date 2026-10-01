@@ -94,7 +94,11 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
       }),
     [ilerleme, cuzdan.data?.usdBalance, kalemler],
   );
-  const veriVar = ilerleme !== undefined || kalemler.length > 0;
+  // Tören/taban kararı ÜÇ kaynak da hazırken verilir. iOS `hasData` = ilerleme
+  // VEYA envanter; RN'de ilerleme bu ekranla birlikte okunduğu için kısmi veriyle
+  // kurulan taban, ilerleme gelince ESKİ rozetleri "yeni" diye kutlatırdı.
+  const veriVar =
+    ilerleme !== undefined && kalemSorgu.data !== undefined && !hasNextPage && cuzdan.data !== undefined;
   useIlkGecisToreni(liste, veriVar, uid);
 
   const acikSayi = liste.filter(b => b.acik).length;
