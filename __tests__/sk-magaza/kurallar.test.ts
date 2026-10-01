@@ -88,6 +88,8 @@ describe('Play abonelik fiyatı + deneme (F11.14)', () => {
   it('fiyat YİNELENEN fazdan — deneme "Free" kartın fiyatı olmaz', () => {
     expect(abonelikFiyati(denemeli)).toBe('$4.99');
     expect(abonelikFiyati({ displayPrice: '$1.99', subscriptionOfferDetailsAndroid: [] })).toBe('$1.99');
+    // fiyat da SATIN ALINACAK (ilk) teklifin fazından
+    expect(abonelikFiyati({ displayPrice: 'x', subscriptionOfferDetailsAndroid: [teklif(faz('1', 'P1M', '$2.99')), teklif(faz('1', 'P1M', '$9.99'))] })).toBe('$2.99');
     expect(abonelikFiyati(null)).toBe('');
     expect(abonelikFiyati({ displayPrice: '  ' })).toBe('');
   });
@@ -95,7 +97,11 @@ describe('Play abonelik fiyatı + deneme (F11.14)', () => {
     expect(denemeBilgisi(denemeli)).toEqual({ gun: 7, sonraFiyat: '$4.99' });
     expect(denemeBilgisi({ subscriptionOfferDetailsAndroid: [teklif(faz('0', 'P3D', 'Free', 2, 2), faz('990000', 'P1M', '$0.99'))] })).toEqual({ gun: 6, sonraFiyat: '$0.99' });
     // ikinci teklifte deneme var ama satın alınan İLK teklif → vaat yok
-    expect(denemeBilgisi({ subscriptionOfferDetailsAndroid: [teklif(faz('4990000', 'P1M', '$4.99')), teklif(faz('0', 'P1W', 'Free', 2, 1))] })).toBeNull();
+    expect(
+      denemeBilgisi({
+        subscriptionOfferDetailsAndroid: [teklif(faz('4990000', 'P1M', '$4.99')), teklif(faz('0', 'P1W', 'Free', 2, 1), faz('990000', 'P1M', '$0.99'))],
+      }),
+    ).toBeNull();
     expect(denemeBilgisi({ subscriptionOfferDetailsAndroid: [teklif(faz('0', 'PXYZ', 'Free', 2, 1), faz('1', 'P1M', '$1'))] })).toBeNull();
     expect(denemeBilgisi(null)).toBeNull();
   });
