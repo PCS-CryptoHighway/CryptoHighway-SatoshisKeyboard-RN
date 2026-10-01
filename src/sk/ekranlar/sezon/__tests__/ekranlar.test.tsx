@@ -449,6 +449,40 @@ describe('Live Event detayı', () => {
   });
 });
 
+// ═══ YAZI AİLESİ (A-7 bulgusu) ═══════════════════════════════════════════
+
+describe('SezonYazi — aile + kesim', () => {
+  const { SezonYazi } = require('../parcalar');
+  const { SkTemaKapsami, aileCoz } = require('../../../tema');
+  const { StyleSheet } = require('react-native');
+  const stil = (tema: string, props: object) => {
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => {
+      r = ReactTestRenderer.create(
+        <SkTemaKapsami tema={tema}>
+          <SezonYazi renk="#FFFFFF" testID="y" {...props}>
+            x
+          </SezonYazi>
+        </SkTemaKapsami>,
+      );
+    });
+    const s = StyleSheet.flatten(r.root.findAll((n: ReactTestRenderer.ReactTestInstance) => n.props.testID === 'y' && (n.type as unknown) === 'Text')[0].props.style);
+    act(() => r.unmount());
+    return s;
+  };
+  it('Inter gövdeli temada ağırlık KESİMLE gelir, fontWeight verilmez', () => {
+    const s = stil('pro', { boy: 12, agirlik: '900' });
+    expect(s.fontFamily).toBe('Inter-Black');
+    expect(s.fontWeight).toBeUndefined();
+    expect(stil('pro', { boy: 12, agirlik: '700' }).fontFamily).toBe('Inter-Bold');
+    expect(stil('pro', { boy: 12 }).fontFamily).toBe('Inter-Regular');
+  });
+  it('mono = sfMono ailesi; rol + mono rolün kesimini korur', () => {
+    expect(aileCoz(stil('pro', { boy: 9, agirlik: '700', mono: true }))).toEqual({ aile: 'sfMono', agirlik: 700 });
+    expect(aileCoz(stil('pro', { rol: 'bolum', mono: true }))?.aile).toBe('sfMono');
+  });
+});
+
 // ═══ VIP ════════════════════════════════════════════════════════════════
 
 describe('VIP', () => {

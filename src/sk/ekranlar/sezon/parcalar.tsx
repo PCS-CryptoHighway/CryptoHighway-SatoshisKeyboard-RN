@@ -27,7 +27,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import i18next from 'i18next';
-import { useTema, type Tema } from '../../tema';
+import { aileCoz, aileStili, useTema, type Tema } from '../../tema';
+import type { Agirlik } from '../../tema/platform';
 import type { SkYaziRolu } from '../../tema/tokens';
 import { his } from '../../kabuk/his';
 import { useSezonDuyurusu, type DuyuruTonu } from './kutlama';
@@ -102,9 +103,19 @@ type YaziProps = {
   children: React.ReactNode;
 };
 
+/** Serbest ağırlık → ailenin kesimi (400 · 700 · 900; A-7 `platform.ts` üç kesim taşır). */
+export const agirlikEsle = (a: TextStyle['fontWeight'] | number | undefined): Agirlik => {
+  const n = a === 'bold' ? 700 : a === 'normal' || a === undefined ? 400 : Number(a);
+  return !Number.isFinite(n) ? 400 : n >= 900 ? 900 : n >= 600 ? 700 : 400;
+};
+
 /**
  * Rol varsa iOS `.rdlYazi(rol)` (punto/aralık/kasa temadan); yoksa iOS
  * `.font(.inter(n))` / `.system(n, .monospaced)` karşılığı serbest punto.
+ *
+ * Aile + ağırlık `aileStili`nden: Inter'e `fontWeight` VERİLMEZ (Android
+ * ağırlıklı istekte sistem sans'ına düşer — A-7 bulgusu); kesim dosyanın kendisi.
+ * `mono` = iOS `.monospaced` → `sfMono` ailesi.
  */
 export const SezonYazi: React.FC<YaziProps> = ({
   rol,
@@ -120,9 +131,12 @@ export const SezonYazi: React.FC<YaziProps> = ({
   children,
 }) => {
   const t = useTema();
-  const taban: TextStyle = rol
-    ? t.yazi[rol]
-    : { ...t.yazi.satirMetni, fontSize: boy ?? 12, fontWeight: agirlik ?? '500', letterSpacing: 0 };
+  const rolStili = rol ? t.yazi[rol] : undefined;
+  const kesim = agirlikEsle(agirlik ?? (rolStili ? aileCoz(rolStili)?.agirlik : undefined));
+  const aile = mono ? 'sfMono' : rolStili ? undefined : t.preset.govde;
+  const taban: TextStyle = rolStili
+    ? { ...rolStili, ...(aile || agirlik ? aileStili(aile ?? aileCoz(rolStili)?.aile ?? t.preset.govde, kesim) : null) }
+    : { fontSize: boy ?? 12, letterSpacing: 0, includeFontPadding: false, ...aileStili(aile ?? t.preset.govde, kesim) };
   return (
     <Text
       testID={testID}
@@ -133,7 +147,6 @@ export const SezonYazi: React.FC<YaziProps> = ({
       style={[
         taban,
         boy && rol ? { fontSize: boy } : null,
-        agirlik && rol ? { fontWeight: agirlik } : null,
         mono ? styles.mono : null,
         ortala ? styles.ortala : null,
         { color: renk },
@@ -448,7 +461,7 @@ export const SezonSayfasi: React.FC<{ baslik: string; testID: string; children: 
 };
 
 export const styles = StyleSheet.create({
-  mono: { fontFamily: 'monospace', fontVariant: ['tabular-nums'] },
+  mono: { fontVariant: ['tabular-nums'] },
   ortala: { textAlign: 'center' },
   solKoken: { transformOrigin: 'left' },
   sayfa: { flex: 1 },
