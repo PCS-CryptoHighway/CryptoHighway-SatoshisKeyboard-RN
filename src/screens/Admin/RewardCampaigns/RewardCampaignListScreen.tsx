@@ -4,14 +4,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getRewardCampaigns } from '../../../services/admin/rewardCampaignManagement/rewardCampaignManagement.service';
 import { AdminRewardCampaign } from '../../../services/admin/rewardCampaignManagement/rewardCampaignManagement.types';
 import {
@@ -27,11 +27,11 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getActiveColors = (isActive: boolean, theme: any) => {
+const getActiveColors = (isActive: boolean, r: RenkFn) => {
   if (isActive) {
-    return { backgroundColor: theme.colors.primaryDark, textColor: theme.colors.primary };
+    return { backgroundColor: r('vurgu', K.primaryDark, 0.2), textColor: r('vurgu', K.cyan) };
   }
-  return { backgroundColor: COLORS.white10, textColor: theme.colors.text.muted };
+  return { backgroundColor: r('girdi', K.white10), textColor: r('soluk', K.textMutedDark) };
 };
 
 const formatType = (type: string) => {
@@ -42,6 +42,8 @@ const formatType = (type: string) => {
 
 const RewardCampaignListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [campaigns, setCampaigns] = useState<AdminRewardCampaign[]>([]);
   const [loading, setLoading] = useState(false);
@@ -71,16 +73,16 @@ const RewardCampaignListScreen = () => {
   );
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminRewardCampaign>) => {
-    const activeColors = getActiveColors(item.isActive, theme);
+    const activeColors = getActiveColors(item.isActive, r);
 
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.name}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {formatType(item.type)}
             </Text>
           </View>
@@ -114,7 +116,7 @@ const RewardCampaignListScreen = () => {
 
         {item.description ? (
           <Text
-            style={[styles.descriptionText, { color: theme.colors.text.muted }]}
+            style={[styles.descriptionText, { color: r('metinYumusak', K.textMutedDark) }]}
             numberOfLines={2}
           >
             {item.description}
@@ -129,9 +131,9 @@ const RewardCampaignListScreen = () => {
                 campaignId: item.id,
               })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
               Edit
             </Text>
           </Pressable>
@@ -139,9 +141,9 @@ const RewardCampaignListScreen = () => {
             onPress={() =>
               navigation.navigate('RewardCampaignDetail', { campaignId: item.id })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
               Details
             </Text>
           </Pressable>
@@ -153,7 +155,7 @@ const RewardCampaignListScreen = () => {
   const activeCount = campaigns.filter(c => c.isActive).length;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Campaigns"
         onBack={() => navigation.goBack()}
@@ -171,7 +173,7 @@ const RewardCampaignListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadCampaigns('refresh')}
           />
@@ -229,7 +231,7 @@ const RewardCampaignListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -243,7 +245,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -251,9 +253,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -302,7 +304,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
   },
   actionText: {
     fontSize: moderateScale(14),
@@ -311,6 +313,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default RewardCampaignListScreen;

@@ -4,13 +4,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { triggerManualDistribution } from '../../../services/admin/leaderboardManagement/leaderboardManagement.service';
 import { LeaderboardPeriodType } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
 import {
@@ -44,6 +44,8 @@ const PERIOD_OPTIONS = [
 
 const ManualDistributionScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
 
   const [leaderboardId, setLeaderboardId] = useState('');
@@ -117,7 +119,7 @@ const ManualDistributionScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Manual Distribution"
         onBack={() => navigation.goBack()}
@@ -204,7 +206,7 @@ const ManualDistributionScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -213,9 +215,9 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
-});
+}));
 
 export default ManualDistributionScreen;

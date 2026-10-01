@@ -5,14 +5,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getAdminUserSubscriptions,
   cancelUserSubscription,
@@ -35,35 +35,37 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getStatusColors = (status: SubscriptionStatus, theme: any) => {
+const getStatusColors = (status: SubscriptionStatus, r: RenkFn) => {
   switch (status) {
     case 'ACTIVE':
       return {
-        backgroundColor: theme.colors.primaryDark,
-        textColor: theme.colors.primary,
+        backgroundColor: r('vurgu', K.primaryDark, 0.2),
+        textColor: r('vurgu', K.cyan),
       };
     case 'PAST_DUE':
     case 'GRACE_PERIOD':
       return {
-        backgroundColor: '#3D2E00',
-        textColor: '#FFB800',
+        backgroundColor: r('amber', K.h3D2E00, 0.2),
+        textColor: r('amber', K.hFFB800),
       };
     case 'CANCELED':
       return {
-        backgroundColor: theme.colors.errorOpacity,
-        textColor: theme.colors.error,
+        backgroundColor: r('zarar', K.errorOpacity, 0.4),
+        textColor: r('zarar', K.error),
       };
     case 'EXPIRED':
     default:
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.text.muted,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('soluk', K.textMutedDark),
       };
   }
 };
 
 const UserSubscriptionsListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [subscriptions, setSubscriptions] = useState<AdminUserSubscription[]>([]);
   const [loading, setLoading] = useState(false);
@@ -123,17 +125,17 @@ const UserSubscriptionsListScreen = () => {
   const activeCount = subscriptions.filter(s => s.status === 'ACTIVE').length;
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminUserSubscription>) => {
-    const statusColors = getStatusColors(item.status, theme);
+    const statusColors = getStatusColors(item.status, r);
     const isCancellable = item.status === 'ACTIVE' || item.status === 'PAST_DUE' || item.status === 'GRACE_PERIOD';
 
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.user?.username || item.userId}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {item.subscriptionPlan?.name || item.subscriptionPlanId}
             </Text>
           </View>
@@ -170,7 +172,7 @@ const UserSubscriptionsListScreen = () => {
 
         {item.user?.email ? (
           <Text
-            style={[styles.metaText, { color: theme.colors.text.muted }]}
+            style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}
             numberOfLines={1}
           >
             {item.user.email}
@@ -185,18 +187,18 @@ const UserSubscriptionsListScreen = () => {
                 userSubscriptionId: item.id,
               })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
               Edit
             </Text>
           </Pressable>
           {isCancellable ? (
             <Pressable
               onPress={() => handleCancel(item)}
-              style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+              style={[styles.actionButton, { borderColor: r('zarar', K.errorOpacity, 0.4) }]}
             >
-              <Text style={[styles.actionText, { color: theme.colors.error }]}>
+              <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>
                 Cancel
               </Text>
             </Pressable>
@@ -207,7 +209,7 @@ const UserSubscriptionsListScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="User Subscriptions"
         onBack={() => navigation.goBack()}
@@ -225,7 +227,7 @@ const UserSubscriptionsListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadSubscriptions('refresh')}
           />
@@ -293,7 +295,7 @@ const UserSubscriptionsListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -307,7 +309,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -315,9 +317,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -366,7 +368,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
   },
   actionText: {
     fontSize: moderateScale(14),
@@ -375,6 +377,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default UserSubscriptionsListScreen;

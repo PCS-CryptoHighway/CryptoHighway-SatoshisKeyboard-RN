@@ -4,13 +4,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { createTemplate } from '../../../services/admin/notificationManagement/notificationManagement.service';
 import {
   AdminHeader,
@@ -27,6 +27,8 @@ import {
 
 const NotificationTemplateFormScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
 
   const [key, setKey] = useState('');
@@ -75,7 +77,7 @@ const NotificationTemplateFormScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Create Template"
         onBack={() => navigation.goBack()}
@@ -162,7 +164,7 @@ const NotificationTemplateFormScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -171,9 +173,9 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
-});
+}));
 
 export default NotificationTemplateFormScreen;

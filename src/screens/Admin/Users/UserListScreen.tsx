@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   Platform,
 } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { apiClient } from '../../../services/apiClient';
 import BackHeader from '../../../components/BackHeader';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
@@ -22,7 +23,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { AdminUser } from './types';
 
 const UserListScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -102,19 +103,19 @@ const UserListScreen = () => {
       style={[
         styles.card,
         {
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.text.muted,
+          backgroundColor: r('kart', K.surfaceDark),
+          borderColor: r('cizgi', K.textMutedDark),
         },
       ]}
     >
       <View style={{ flex: 1 }}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
           {item.username}
         </Text>
-        <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
           {item.email}
         </Text>
-        <Text style={{ color: theme.colors.text.muted, fontSize: 12 }}>
+        <Text style={{ color: r('soluk', K.textMutedDark), fontSize: 12 }}>
           ID: {item.id}
         </Text>
         <View style={{ flexDirection: 'row', marginTop: 5 }}>
@@ -122,10 +123,10 @@ const UserListScreen = () => {
             <Text
               key={index}
               style={{
-                color: theme.colors.primary,
+                color: r('vurgu', K.cyan),
                 fontSize: 10,
                 marginRight: 5,
-                backgroundColor: theme.colors.background,
+                backgroundColor: r('zemin', K.black2),
                 padding: 2,
                 borderRadius: 4,
               }}
@@ -135,13 +136,13 @@ const UserListScreen = () => {
           ))}
         </View>
       </View>
-      <Text style={{ color: theme.colors.text.muted }}>View</Text>
+      <Text style={{ color: r('metinYumusak', K.textMutedDark) }}>View</Text>
     </TouchableOpacity>
   );
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <AdminHeader
         title="Users"
@@ -158,13 +159,13 @@ const UserListScreen = () => {
             style={[
               styles.searchInput,
               {
-                color: theme.colors.onBackground,
-                borderColor: theme.colors.primary,
-                backgroundColor: theme.colors.surface,
+                color: r('metin', K.white2),
+                borderColor: r('vurgu', K.cyan),
+                backgroundColor: r('kart', K.surfaceDark),
               },
             ]}
             placeholder="Search by username or email..."
-            placeholderTextColor={theme.colors.text.muted}
+            placeholderTextColor={r('solukIkincil', K.textMutedDark)}
             value={search}
             onChangeText={setSearch}
             onSubmitEditing={handleSearch}
@@ -173,10 +174,10 @@ const UserListScreen = () => {
             onPress={handleSearch}
             style={[
               styles.searchButton,
-              { backgroundColor: theme.colors.primary },
+              { backgroundColor: r('vurgu', K.cyan) },
             ]}
           >
-            <Text style={{ color: '#fff' }}>Search</Text>
+            <Text style={{ color: r('vurguUstu', K.white) }}>Search</Text>
           </TouchableOpacity>
         </View>
 
@@ -191,7 +192,7 @@ const UserListScreen = () => {
           ListEmptyComponent={
             <Text
               style={{
-                color: theme.colors.text.muted,
+                color: r('soluk', K.textMutedDark),
                 textAlign: 'center',
                 marginTop: 20,
               }}
@@ -203,7 +204,7 @@ const UserListScreen = () => {
             loadingMore ? (
               <Text
                 style={{
-                  color: theme.colors.text.muted,
+                  color: r('soluk', K.textMutedDark),
                   textAlign: 'center',
                   padding: 20,
                 }}

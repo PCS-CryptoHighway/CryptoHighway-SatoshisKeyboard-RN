@@ -2,13 +2,13 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   Alert,
   TouchableOpacity,
   Platform,
 } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { apiClient } from '../../../services/apiClient';
 import BackHeader from '../../../components/BackHeader';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
@@ -22,7 +22,8 @@ import {
 import { AdminUserDetail, AdminWallet } from './types';
 
 const UserDetailScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation();
   const route = useRoute<any>();
   const { userId } = route.params;
@@ -66,7 +67,7 @@ const UserDetailScreen = () => {
           userData.roles.length > 0 &&
           typeof userData.roles[0] === 'object'
         ) {
-          currentRoles = userData.roles.map((r: any) => r.role?.name || r.name);
+          currentRoles = userData.roles.map((entry: any) => entry.role?.name || entry.name);
         }
       }
       setSelectedRoles(currentRoles);
@@ -86,7 +87,7 @@ const UserDetailScreen = () => {
 
   const toggleRole = (role: string) => {
     if (selectedRoles.includes(role)) {
-      setSelectedRoles(prev => prev.filter(r => r !== role));
+      setSelectedRoles(prev => prev.filter(item => item !== role));
     } else {
       setSelectedRoles(prev => [...prev, role]);
     }
@@ -117,20 +118,20 @@ const UserDetailScreen = () => {
         style={[
           styles.container,
           {
-            backgroundColor: theme.colors.background,
+            backgroundColor: r('zemin', K.black2),
             justifyContent: 'center',
             alignItems: 'center',
           },
         ]}
       >
-        <Text style={{ color: theme.colors.primary }}>Loading...</Text>
+        <Text style={{ color: r('vurgu', K.cyan) }}>Loading...</Text>
       </View>
     );
   }
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <AdminHeader
         title="User Details"
@@ -143,20 +144,19 @@ const UserDetailScreen = () => {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View
-          style={[styles.section, { backgroundColor: theme.colors.surface }]}
+          style={[styles.section, { backgroundColor: r('kart', K.surfaceDark) }]}
         >
-          <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>
+          <Text style={[styles.sectionTitle, { color: r('vurgu', K.cyan) }]}>
             Profile
           </Text>
-          <DetailRow label="ID" value={user.id} theme={theme} />
-          <DetailRow label="Username" value={user.username} theme={theme} />
-          <DetailRow label="Email" value={user.email} theme={theme} />
+          <DetailRow label="ID" value={user.id} />
+          <DetailRow label="Username" value={user.username} />
+          <DetailRow label="Email" value={user.email} />
           <DetailRow
             label="Verified"
             value={user.isVerified ? 'Yes' : 'No'}
-            theme={theme}
           />
-          <DetailRow label="Platform" value={user.platform} theme={theme} />
+          <DetailRow label="Platform" value={user.platform} />
           <DetailRow
             label="Last Login"
             value={
@@ -164,14 +164,13 @@ const UserDetailScreen = () => {
                 ? new Date(user.lastLoginAt).toLocaleString()
                 : 'Never'
             }
-            theme={theme}
           />
         </View>
 
         <View
-          style={[styles.section, { backgroundColor: theme.colors.surface }]}
+          style={[styles.section, { backgroundColor: r('kart', K.surfaceDark) }]}
         >
-          <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>
+          <Text style={[styles.sectionTitle, { color: r('vurgu', K.cyan) }]}>
             Wallet
           </Text>
           {wallet ? (
@@ -179,29 +178,27 @@ const UserDetailScreen = () => {
               <DetailRow
                 label="Balance"
                 value={`${wallet.usdBalance} USD`}
-                theme={theme}
               />
               <DetailRow
                 label="Reserved"
                 value={`${wallet.usdReserved} USD`}
-                theme={theme}
               />
-              <DetailRow label="Mode" value={wallet.mode} theme={theme} />
+              <DetailRow label="Mode" value={wallet.mode} />
             </>
           ) : (
-            <Text style={{ color: theme.colors.text.muted }}>
+            <Text style={{ color: r('soluk', K.textMutedDark) }}>
               No wallet info
             </Text>
           )}
         </View>
 
         <View
-          style={[styles.section, { backgroundColor: theme.colors.surface }]}
+          style={[styles.section, { backgroundColor: r('kart', K.surfaceDark) }]}
         >
           <Text
             style={[
               styles.sectionTitle,
-              { color: theme.colors.primary, marginBottom: 10 },
+              { color: r('vurgu', K.cyan), marginBottom: 10 },
             ]}
           >
             Manage Roles
@@ -215,17 +212,17 @@ const UserDetailScreen = () => {
                   styles.roleBadge,
                   {
                     backgroundColor: selectedRoles.includes(role)
-                      ? theme.colors.primary
-                      : theme.colors.background,
-                    borderColor: theme.colors.primary,
+                      ? r('vurgu', K.cyan)
+                      : r('zemin', K.black2),
+                    borderColor: r('vurgu', K.cyan),
                   },
                 ]}
               >
                 <Text
                   style={{
                     color: selectedRoles.includes(role)
-                      ? '#fff'
-                      : theme.colors.primary,
+                      ? r('vurguUstu', K.white)
+                      : r('vurgu', K.cyan),
                     fontFamily: 'Inter-Medium',
                   }}
                 >
@@ -246,18 +243,23 @@ const UserDetailScreen = () => {
   );
 };
 
-const DetailRow = ({ label, value, theme }: any) => (
-  <View style={styles.row}>
-    <Text style={[styles.label, { color: theme.colors.text.muted }]}>
-      {label}:
-    </Text>
-    <Text style={[styles.value, { color: theme.colors.onBackground }]}>
-      {value}
-    </Text>
-  </View>
-);
+const DetailRow = ({ label, value }: any) => {
+  const r = useRenk();
+  const styles = useStyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={styles.row}>
+      <Text style={[styles.label, { color: r('soluk', K.textMutedDark) }]}>
+        {label}:
+      </Text>
+      <Text style={[styles.value, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+    </View>
+  );
+};
+
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   header: {
     flexDirection: 'row',
@@ -287,7 +289,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 5,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#eee',
+    borderBottomColor: r('cizgi', K.hEEEEEE),
   },
   label: {
     fontSize: 14,
@@ -307,6 +309,6 @@ const styles = StyleSheet.create({
     marginRight: 10,
     marginBottom: 10,
   },
-});
+}));
 
 export default UserDetailScreen;

@@ -5,14 +5,14 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   createRewardConfig,
   getRewardConfigs,
@@ -90,6 +90,8 @@ const EMPTY_TIER: TierFormState = {
 
 const RewardConfigFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isEdit = route.params.mode === 'edit';
   const editingConfigId = isEdit ? route.params.configId : undefined;
 
@@ -263,7 +265,7 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={isEdit ? 'Edit Reward Config' : 'Create Reward Config'}
         onBack={() => navigation.goBack()}
@@ -343,20 +345,20 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
                 {tiers.map((tier, index) => (
                   <View
                     key={index}
-                    style={[styles.tierCard, { borderColor: COLORS.white10 }]}
+                    style={[styles.tierCard, { borderColor: r('cizgi', K.white10) }]}
                   >
                     <View style={styles.tierHeader}>
                       <Text
                         style={[
                           styles.tierLabel,
-                          { color: theme.colors.onBackground },
+                          { color: r('metin', K.white2) },
                         ]}
                       >
                         Tier {index + 1}
                       </Text>
                       {tiers.length > 1 ? (
                         <Pressable onPress={() => removeTier(index)}>
-                          <Text style={[styles.removeText, { color: theme.colors.error }]}>
+                          <Text style={[styles.removeText, { color: r('zarar', K.error) }]}>
                             Remove
                           </Text>
                         </Pressable>
@@ -426,10 +428,10 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
 
                 <Pressable
                   onPress={addTier}
-                  style={[styles.addTierButton, { borderColor: theme.colors.primary }]}
+                  style={[styles.addTierButton, { borderColor: r('vurgu', K.cyan) }]}
                 >
                   <Text
-                    style={[styles.addTierText, { color: theme.colors.primary }]}
+                    style={[styles.addTierText, { color: r('vurgu', K.cyan) }]}
                   >
                     + Add Tier
                   </Text>
@@ -491,7 +493,7 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -500,7 +502,7 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   tierCard: {
@@ -541,6 +543,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
-});
+}));
 
 export default RewardConfigFormScreen;

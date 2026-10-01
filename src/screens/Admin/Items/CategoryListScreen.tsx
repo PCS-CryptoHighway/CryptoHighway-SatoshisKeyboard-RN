@@ -5,14 +5,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   deleteCategory,
   getCategories,
@@ -38,6 +38,8 @@ type Props = NativeStackScreenProps<ItemManagementStackParamList, 'CategoryList'
 
 const CategoryListScreen = ({ navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const [categories, setCategories] = useState<AdminCategory[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -88,7 +90,7 @@ const CategoryListScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminCategory>) => (
     <View style={styles.card}>
-      <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>{item.name}</Text>
+      <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>{item.name}</Text>
       <View style={styles.metricsRow}>
         <MetricChip
           label="Updated"
@@ -99,22 +101,22 @@ const CategoryListScreen = ({ navigation }: Props) => {
       <View style={styles.actionsRow}>
         <Pressable
           onPress={() => navigation.navigate('CategoryForm', { mode: 'edit', categoryId: item.id })}
-          style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+          style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+          <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>Edit</Text>
         </Pressable>
         <Pressable
           onPress={() => handleDelete(item)}
-          style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+          style={[styles.actionButton, { borderColor: r('zarar', K.errorOpacity, 0.4) }]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>Delete</Text>
         </Pressable>
       </View>
     </View>
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Category Management"
         onBack={() => navigation.goBack()}
@@ -129,7 +131,7 @@ const CategoryListScreen = ({ navigation }: Props) => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadCategories('refresh')}
           />
@@ -182,7 +184,7 @@ const CategoryListScreen = ({ navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -196,7 +198,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -204,9 +206,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardTitle: {
@@ -229,13 +231,13 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
   },
   actionText: {
     fontSize: moderateScale(14),
     fontFamily: 'Inter-Bold',
   },
   footerSpacing: { height: verticalScale(24) },
-});
+}));
 
 export default CategoryListScreen;

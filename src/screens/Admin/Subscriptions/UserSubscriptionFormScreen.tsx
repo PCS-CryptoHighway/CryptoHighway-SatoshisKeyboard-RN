@@ -5,14 +5,14 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getSubscriptionPlans,
   getAdminUserSubscriptions,
@@ -94,6 +94,8 @@ const INITIAL_EDIT_FORM: EditFormState = {
 
 const UserSubscriptionFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isEdit = route.params.mode === 'edit';
   const editingSubId = isEdit ? route.params.userSubscriptionId : undefined;
 
@@ -266,7 +268,7 @@ const UserSubscriptionFormScreen = ({ route, navigation }: Props) => {
   }));
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={isEdit ? 'Edit Subscription' : 'Assign Subscription'}
         onBack={() => navigation.goBack()}
@@ -324,7 +326,7 @@ const UserSubscriptionFormScreen = ({ route, navigation }: Props) => {
                   </View>
                   <Pressable
                     onPress={handleSearchUsers}
-                    style={[styles.searchButton, { backgroundColor: COLORS.primary }]}
+                    style={[styles.searchButton, { backgroundColor: r('vurgu', K.primary) }]}
                   >
                     <Text style={styles.searchButtonText}>
                       {searching ? '...' : 'Search'}
@@ -332,8 +334,8 @@ const UserSubscriptionFormScreen = ({ route, navigation }: Props) => {
                   </Pressable>
                 </View>
                 {createForm.userLabel ? (
-                  <View style={[styles.selectedUser, { backgroundColor: COLORS.surface2 }]}>
-                    <Text style={[styles.selectedUserText, { color: theme.colors.onBackground }]}>
+                  <View style={[styles.selectedUser, { backgroundColor: r('girdi', K.surface2) }]}>
+                    <Text style={[styles.selectedUserText, { color: r('metin', K.white2) }]}>
                       {createForm.userLabel}
                     </Text>
                   </View>
@@ -510,7 +512,7 @@ const UserSubscriptionFormScreen = ({ route, navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -519,7 +521,7 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   searchRow: {
@@ -537,7 +539,7 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(2),
   },
   searchButtonText: {
-    color: '#FFFFFF',
+    color: r('vurguUstu', K.white),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
   },
@@ -546,12 +548,12 @@ const styles = StyleSheet.create({
     padding: horizontalScale(14),
     borderRadius: moderateScale(14),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
   },
   selectedUserText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
   },
-});
+}));
 
 export default UserSubscriptionFormScreen;
