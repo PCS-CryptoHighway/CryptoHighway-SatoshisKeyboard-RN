@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 07838f36",
+  "kaynak": "Server sk @ 24b2d3c7",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -1084,6 +1084,11 @@
       "file": "src/features/sk-ilerleme/ilerleme.route.ts"
     },
     {
+      "key": "GET /sk/sunum/durum",
+      "conditional": false,
+      "file": "src/features/sk-sunum/sunum.route.ts"
+    },
+    {
       "key": "GET /sk/terminal/board",
       "conditional": false,
       "file": "src/features/sk-terminal/terminal.route.ts"
@@ -2052,6 +2057,16 @@
       "key": "POST /sk/streak/claim",
       "conditional": false,
       "file": "src/features/sk-ilerleme/ilerleme.route.ts"
+    },
+    {
+      "key": "POST /sk/sunum/saat",
+      "conditional": false,
+      "file": "src/features/sk-sunum/sunum.route.ts"
+    },
+    {
+      "key": "POST /sk/sunum/zorla/{}",
+      "conditional": false,
+      "file": "src/features/sk-sunum/sunum.route.ts"
     },
     {
       "key": "POST /sk/terminal/positions",
