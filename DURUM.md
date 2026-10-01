@@ -1,5 +1,13 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-24 SK Packs (`sk-paket` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-paket`) · SÜRÜYOR
+
+iOS `origin/sk` @ `4e6228de` `SK/Paket/**` (6 dosya, 1.306 satır) ve Server `sk` @ `07838f36` `/sk/packs*` salt okundu (`git archive` → scratchpad). Sahiplik `src/sk/paket/**`.
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | Çekirdek: `sozlesme.ts` (uçlar · çalışma anı çözücüleri · birim · oran biçimi · hata sınıflaması) · `servis.ts` (zustand, enjekte istemci, idempotent `openingId`) · dil aynası `araclar/ayna.mjs` → `dil/{en,tr}.json` (iOS 50 anahtar) | jest `src/sk/paket` 41/41 · tsc 0 · `ayna.mjs --dogrula` 🟢 |
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
