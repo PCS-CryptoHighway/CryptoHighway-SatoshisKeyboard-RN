@@ -87,6 +87,43 @@ iOS `View/Main/Purchase/PurchaseScreen` (3.320 satır) ve `SubscriptionStatus` (
 7. Orkestra: `tools/nobetler.sh`e tek satır `"src/sk/ekranlar/magaza/nobet.sh"` · test DB `cryptohighway_sk_magaza_a16_test` duruyor (silme kararı orkestra/Reader).
 
 **Sıradaki:** orkestra `sk-magaza`yı (A-13 `sk-kayit`i içerir) birleşime alır → Reader: Play sandbox (upload key) → A-11'de emülatör kareleri.
+## 2026-10-01 · A-17 Defterler (dal `sk-defterler` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420`, worktree `RN-defterler`)
+
+Altı boş kök gerçek ekrana açıldı; hepsi A-13 kancasıyla (`src/sk/ekranlar/defterler/rotalar.ts`, ortak dosyaya dokunulmadı). Kaynak iOS `origin/sk` @ `4e6228de` + Server `origin/sk` @ `07838f36`, ikisi de salt okundu (`git show`/`git archive` → scratchpad).
+
+| SKYol | Ekran (rota) | iOS kaynağı | Server uçları |
+|---|---|---|---|
+| `honestPart` | THE PROVING (`SkDefterlerProving`) | `ProvingLedgerView` + `ProvingDususKopru` + `ReckoningCore` | `GET /refinement/proving` · `GET /active-intel?query=status==CLOSED&limit=50` |
+| `dayLedger` | DAY LEDGER + içinde WHAT REMAINS (`SkDefterlerGunDefteri`) | `DayLedgerView/Reading/Kaynak` + `WhatRemains*` | `GET /season/home` · `GET /daily-challenge/status` · `GET /intel/progress` · `GET /ledger` · `POST /ledger/claim` |
+| `recordHall` | RECORD HALL (`SkDefterlerKayitSalonu`) | `RecordHallView/Reading/Kaynak` | `GET /active-intel?…CLOSED&mode==MARKET&limit=20` · `GET /intel/progress` |
+| `kazanimDolabi` | LOCKER (`SkDefterlerDolap`) | `KazanimDolabiView` + `Cekirdegi` | `GET /intel/progress` · `GET /season/home` · `GET /orders/standings` |
+| `kazanimSicili` | PROOF SHELF (`SkDefterlerSicil`) | `KazanimSiciliView` + `Sicil/*` + `KazanimIzi` | `GET /users/:id/items` (sayfalı, ≤50 sayfa) |
+| `kanitKozmetikleri` | PROOF SKINS (`SkDefterlerKanit`) | `KanitKozmetikleriView` + `Kanit/*` | `GET /users/:id/items` · `GET /statistics/:id/lfa` |
+
+**Ortak katman** `src/sk/ekranlar/defterler/ortak/`: `DefterEkrani` (itilen ekran: geri + çekmece satırının adı) · `DefterKarti` (= `.cardStyle()`) · `YuzeyKarti` · `Varis` (kademe; azaltılmış harekette 0, `AccessibilityInfo` canlı) · `defterDeposu` (iOS VM `.shared` + 60 sn `okuIfStale`) · `oku()` zarfı (veri / HTTP hatası / fırlayan istek / biçimsiz yanıt dördü ayrı) · `kesinPara`/`kesinMiktar` (iOS `TrueScale`: dize üstünde, floor, `number` yok) · `dt/dtf` (iOS `String(format:)` konumlu belirteçler). Renk/ölçü yalnız `useTema()`.
+**Dil:** `dil/{en,tr}.json` iOS'tan ÜRETİLİR (`sozlesme/dil-cikar.mjs`): 7 tablo (`Proving` `DayLedger` `RecordHall` `Locker` `Kanit` `Sicil` `WhatRemains`) + `Localizable`dan adıyla 8 anahtar (`sozlesme/localizable-anahtarlari.json`) = **280/280**, TR eksik 0.
+
+| Kanıt | Sonuç |
+|---|---|
+| tsc | **0** |
+| jest tam | **585/585** (37 dosya); `__tests__/sk-defterler` **282/282** (8 dosya), act uyarısı 0 |
+| Uçtan uca kayıt (`kayit.test`) | gerçek `SkNavigator`: 6 yol `yolYurut` → ekran · 5 çekmece satırı → ekran → geri · `kayitDenetimi` [] |
+| REST sözleşmesi | genel `rest-sozlesme` 5/5 (canlı Server dâhil) · `sozlesme.test` çağrı kümesi donuk (10 uç), kaynaktaki her literal anahtar tabloda, EN/TR belirteç eşliği |
+| Nöbet `src/sk/ekranlar/defterler/sozlesme/nobet.sh` | 🟢 dil iOS ile birebir · 🟢 alan aynası **14 uç · 124 alan · 5 kademe** Server'da |
+| Mutasyon | Proving 5/5 · nöbet 2/2 · kayıt+sözleşme 6/6 kırmızı → hepsi geri alındı |
+| `tools/nobetler.sh` | 🟢 8 · 🟠 eslint 69/239 (tavanda; yeni dosyalar 0) · ⚪ 2 (ad listesi yerelde yok → elle tarama **0** · openapi.json yok) |
+
+**iOS'tan bilinçli sapmalar (hepsi aynı kural: "boş" ile "okuyamadım" aynı şekle sahip olamaz):** iOS okunamayan kaynakta varsayılana düşer (Locker: bütün nöbet karoları KİLİTLİ · Record Hall: "0 OF 7" · Day Ledger: "boş" · Sicil/Kanit: boş raf). RN o kaynağın hata cümlesini basar, sayı uydurmaz. · Seri (`/intel/progress`) iOS'ta kabuğun üst çubuğundan gelir; RN SK kabuğunda okuyan yok → üç ekran kendisi okur (60 sn kapı). · Locker'da satın alınan karo `metin` renginde: tema `kervanAltini`yı taşımıyor (asla `brandGold`). · Sicil eşya görseli sunucunun `imageUrl`i (iOS yerel paket); Primal çerçeve statik (dönen gradyan yok). · Proof Skins tahtası LFA bağlamında açılamıyor (RN `Leaderboard` parametre almıyor).
+**Ölçülemedi:** emülatör karesi ve M0 yan yana (SDK'da AVD yok) · 120 Hz / `gfxinfo` · Hermes'te `Intl.DateTimeFormat` ve uzun kesirli ISO saniyesi · TalkBack gerçek cihazda · canlı sunucu yanıtı (biçimler Server kaynağından).
+
+**Açık notlar → sahipleri:**
+- `GET /intel/progress` SALT OKUMA DEĞİL: kırılma bildirimini tek atışta tüketir (`brokenNoticeSeenAt`, `mission.progress.service.ts`). RN'de bildirimi çizen yüzey yok (Classic Signal ekranı da bugün okuyup göstermiyor). Ev: kabuğun üst çubuğu (`ustBarOzeti`, iOS `SKUstBar`) → A-10/A-12; o gelince üç defter oradan okur.
+- `sk_defterler_sozlesme` nöbeti `tools/nobetler.sh`e kayıtlı DEĞİL (sahiplik dışı) → orkestra tek satır: `"src/sk/ekranlar/defterler/sozlesme/nobet.sh"`.
+- Tema `kervanAltini` (iOS `Color.swift:136`, `FACC15`) → A-7 `KIMLIK_RENKLERI` + üretici listesi.
+- iOS bulgusu (kod okumasıyla, cihazda koşulmadı): Server `statistics.controller.ts` `res.json(result)` zarfsız; iOS `StatisticsResponse { data }` bekler → iOS PROOF SKINS mühür rafı muhtemelen hep "DID NOT ANSWER". RN `apiClient` iki biçimi de açtığı için RN'de okunur.
+- `ANDROID-PARITE.md` §1.3: #52 Sicil `/showcase` OKUMAZ (yalnız `/users/:id/items`) · #53 Proof Skins "yerel" değil (`/users/:id/items` + `/statistics/:id/lfa`).
+
+**Sıradaki:** orkestra `sk-defterler`i birleşime alır (A-13 içeride; `DURUM.md` dışında çakışma beklenmez) · A-11'de 6 kare + M0 yan yana.
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 

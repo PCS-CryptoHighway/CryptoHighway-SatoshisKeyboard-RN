@@ -1,0 +1,271 @@
+{
+  "not": "Defterlerin OKUDUĞU her yanıt alanı Server kaynağında adıyla geçiyor mu (alan adı aynası, A-17). Kaynak Server `origin/sk` git show ile salt okunur. Bir alanı okuyan RN kodu buraya yazılmadan alan eklenmez; Server alanı yeniden adlandırırsa nöbet 🔴.",
+  "uclar": [
+    {
+      "uc": "GET /refinement/proving",
+      "okuyan": "src/sk/ekranlar/defterler/proving/proving.servis.ts",
+      "dosyalar": [
+        "src/features/refinement/refinement.service.ts",
+        "src/features/refinement/dusus-defteri.hesap.ts",
+        "src/content/deneme-ve-dusus-defteri/deneme-ve-dusus-defteri.icerik.ts"
+      ],
+      "alanlar": [
+        "deneme",
+        "karsilik",
+        "gosterilen",
+        "senin",
+        "bantPuan",
+        "yuzdeGoster",
+        "kanitDili",
+        "kademe",
+        "acilisTarihi",
+        "tavan",
+        "kirpildi",
+        "satirlar",
+        "tarih",
+        "itemCode",
+        "seviye",
+        "gosterilenOran",
+        "parsomen",
+        "esitSeviyeKurbani",
+        "tuttu",
+        "kimlik",
+        "enAzDeneme"
+      ]
+    },
+    {
+      "uc": "GET /active-intel (status==CLOSED)",
+      "okuyan": "src/sk/ekranlar/defterler/proving/proving.servis.ts",
+      "dosyalar": [
+        "src/features/leverage/activeMission/activeMission.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "closeReason",
+        "closedAt",
+        "entryPrice",
+        "closePrice",
+        "marginUsd",
+        "stopLossPrice",
+        "liquidationPrice",
+        "leverage",
+        "direction",
+        "symbol",
+        "LIQUIDATION",
+        "STOP_LOSS",
+        "MANUAL"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts",
+        "src/features/mission/mission.controller.ts"
+      ],
+      "alanlar": [
+        "currentStreak",
+        "longestStreak"
+      ]
+    },
+    {
+      "uc": "GET /season/home",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/season/season.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "season",
+        "code",
+        "xpPerTier",
+        "tiers",
+        "tier",
+        "track",
+        "claimed",
+        "claimable"
+      ]
+    },
+    {
+      "uc": "GET /orders/standings",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/orders/orders.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "me",
+        "order",
+        "points",
+        "rank",
+        "crests"
+      ]
+    },
+    {
+      "uc": "GET /active-intel (status==CLOSED, mode==MARKET, 20)",
+      "okuyan": "src/sk/ekranlar/defterler/kayitSalonu/kayitSalonu.servis.ts",
+      "dosyalar": [
+        "src/features/leverage/activeMission/activeMission.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "symbol",
+        "entryPrice",
+        "openedAt",
+        "closedAt",
+        "liquidationPrice",
+        "stopLossPrice",
+        "takeProfitPrice",
+        "closePrice",
+        "closeReason",
+        "leverage",
+        "mode",
+        "MARKET",
+        "LIQUIDATION",
+        "MANUAL"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress (seri)",
+      "okuyan": "src/sk/ekranlar/defterler/kayitSalonu/kayitSalonu.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts"
+      ],
+      "alanlar": [
+        "longestStreak"
+      ]
+    },
+    {
+      "uc": "GET /season/home (kota)",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/season/season.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "progress",
+        "tier",
+        "dailyQuota",
+        "metric",
+        "xp",
+        "dailyCap",
+        "used",
+        "remaining"
+      ]
+    },
+    {
+      "uc": "GET /daily-challenge/status",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/daily-challenge/daily-challenge.service.ts"
+      ],
+      "alanlar": [
+        "currentChain",
+        "targetChain"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress (kalıcı)",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts",
+        "src/features/mission/mission.controller.ts"
+      ],
+      "alanlar": [
+        "longestStreak",
+        "longestChainCount",
+        "bestPeakAps"
+      ]
+    },
+    {
+      "uc": "GET /ledger",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/defter/defter.controller.ts",
+        "src/features/defter/defter.service.ts"
+      ],
+      "alanlar": [
+        "sayaclar",
+        "kod",
+        "deger",
+        "basamaklar",
+        "ilerleme",
+        "ulasildi",
+        "toplandi",
+        "odulUygun",
+        "katalog",
+        "ad",
+        "mantra",
+        "sayac",
+        "esik",
+        "adEn",
+        "adTr",
+        "satirEn",
+        "satirTr",
+        "odulGold",
+        "kanal",
+        "tur"
+      ]
+    },
+    {
+      "uc": "POST /ledger/claim",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/defter/defter.controller.ts",
+        "src/features/defter/defter.service.ts"
+      ],
+      "alanlar": [
+        "rung",
+        "basamakKodu",
+        "toplandi",
+        "tekrar",
+        "odulGold"
+      ]
+    },
+    {
+      "uc": "GET /users/:id/items",
+      "okuyan": "src/sk/ekranlar/defterler/sicil/envanter.servis.ts",
+      "dosyalar": [
+        "src/features/user/item/user.item.service.ts",
+        "src/features/user/item/user.item.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "acquisition",
+        "consumable",
+        "createdAt",
+        "gildedAt",
+        "imageUrl",
+        "itemCode",
+        "level",
+        "masteryCount",
+        "name",
+        "quantity",
+        "sourceLabel",
+        "cursor"
+      ]
+    },
+    {
+      "uc": "GET /statistics/:id/lfa",
+      "okuyan": "src/sk/ekranlar/defterler/kanit/istatistik.servis.ts",
+      "dosyalar": [
+        "src/features/statistics/statistics.service.ts"
+      ],
+      "alanlar": [
+        "daily",
+        "weekly",
+        "monthly",
+        "allTime",
+        "sealed",
+        "rank",
+        "sealedAt"
+      ]
+    }
+  ],
+  "kademeler": {
+    "not": "Sunucu merdiveninin her `sayim.<x>` kimliği için RN tablosunda `proving.foot.<x>` cümlesi olmalı (ekran kademeyi sunucudan seçer).",
+    "dosya": "src/content/deneme-ve-dusus-defteri/deneme-ve-dusus-defteri.icerik.ts",
+    "onek": "sayim.",
+    "anahtarOneki": "proving.foot."
+  }
+}
