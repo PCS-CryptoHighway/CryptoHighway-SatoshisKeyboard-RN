@@ -1,43 +1,50 @@
 /**
- * LONCA KAYDI — A-13 rota kayıt kancası için grup dosyası (A-20).
+ * A-20 · Lonca + Clash — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
  *
- * Şekil ANDROID-PARITE §2'nin önerisi: `{ yollar, ekranlar }`. `yol.ts`
- * grupların `yollar`ını tabloya bindirir (`orders`/`clash`: `bos` → `rota`),
- * `SkNavigator` `ekranlar`ı her dünya yığınına döngüyle kaydeder. Bu dosya
- * ortak dosyalara (yol.ts · SkNavigator.tsx · yol.test.ts) DOKUNMAZ; bağ A-13
- * birleşince tek satırdır (bugün A-13 dalı commit'siz — ölçüldü, 2026-10-01).
+ * `orders` (Pro › ORDERS) ve `clash` (Pro › CLASH) tabanda dürüst boş köktü;
+ * burada yazılınca `yolTablosu()` onları gerçek ekrana açar. `SkClashMaci`
+ * argümanlı Classic rota (`pushClashMatch(id:)`): `SKYol`da yok, ebeveyni
+ * Clash lobisiyle gelir (ANDROID-PARITE §1.5). Başka ortak dosyaya dokunulmaz.
  *
- * `clashMaci` argümanlı Classic rota (`pushClashMatch(id:)`): `SKYol`da yok,
- * ebeveyni Clash lobisiyle gelir (ANDROID-PARITE §1.5).
+ * ⚠ `component` GETTER: ekran modülleri `kabuk/yol`u (→ `kayit` → bu dosya)
+ *   import eder. Ekran kayıttan ÖNCE yüklenirse döngü kapanır ve statik
+ *   `component: Ekran` `undefined` yakalar (A-24 ölçümü). Getter, kayıt okuduğu
+ *   an çözülür.
  */
-import type { ComponentType } from 'react';
-import type { NativeStackNavigationOptions } from '@react-navigation/native-stack';
-import type { SkRnHedefi } from '../../kabuk/yol';
-import type { SkYol } from '../../kabuk/sozlesme';
+import type { SkGrupRotalari } from '../kayit';
 import { ClashLobiEkrani } from './clash/ClashLobiEkrani';
 import { ClashMacEkrani } from './clash/ClashMacEkrani';
 import { OrderHubEkrani } from './orders/OrderHubEkrani';
 import { LONCA_ROTA } from './rotaAdlari';
 
-export type SkEkranKaydi = {
-  ad: string;
-  component: ComponentType<any>;
-  secenekler?: NativeStackNavigationOptions;
-};
+const ITILEN = { animation: 'slide_from_right' } as const;
 
-export type SkRotaGrubu = {
-  yollar: Partial<Record<SkYol, NonNullable<SkRnHedefi>>>;
-  ekranlar: SkEkranKaydi[];
-};
-
-export const loncaRotalari: SkRotaGrubu = {
+export const rotalar: SkGrupRotalari = {
   yollar: {
     orders: { rota: LONCA_ROTA.orderHub },
     clash: { rota: LONCA_ROTA.clashLobi },
   },
   ekranlar: [
-    { ad: LONCA_ROTA.orderHub, component: OrderHubEkrani, secenekler: { animation: 'slide_from_right' } },
-    { ad: LONCA_ROTA.clashLobi, component: ClashLobiEkrani, secenekler: { animation: 'slide_from_right' } },
-    { ad: LONCA_ROTA.clashMaci, component: ClashMacEkrani, secenekler: { animation: 'slide_from_right' } },
+    {
+      ad: LONCA_ROTA.orderHub,
+      get component() {
+        return OrderHubEkrani;
+      },
+      options: ITILEN,
+    },
+    {
+      ad: LONCA_ROTA.clashLobi,
+      get component() {
+        return ClashLobiEkrani;
+      },
+      options: ITILEN,
+    },
+    {
+      ad: LONCA_ROTA.clashMaci,
+      get component() {
+        return ClashMacEkrani;
+      },
+      options: ITILEN,
+    },
   ],
 };

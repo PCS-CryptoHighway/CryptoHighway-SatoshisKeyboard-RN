@@ -9,7 +9,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { loncaRotalari } from '../rotalar';
+import { rotalar } from '../rotalar';
 
 export type Yanit = { data?: unknown; error?: { message: string; status?: number; code?: string } };
 export type Ag = {
@@ -56,8 +56,14 @@ export const kur = async (ilk: string, params?: object) => {
       <QueryClientProvider client={qc}>
         <NavigationContainer>
           <Yigin.Navigator initialRouteName={ilk} screenOptions={{ headerShown: false }}>
-            {loncaRotalari.ekranlar.map(e => (
-              <Yigin.Screen key={e.ad} name={e.ad} component={e.component} initialParams={e.ad === ilk ? params : undefined} />
+            {rotalar.ekranlar.map(e => (
+              <Yigin.Screen
+                key={e.ad}
+                name={e.ad}
+                component={e.component}
+                options={e.options}
+                initialParams={e.ad === ilk ? params : undefined}
+              />
             ))}
             <Yigin.Screen name="LFAMiniScreen" component={LfaMini} />
           </Yigin.Navigator>
