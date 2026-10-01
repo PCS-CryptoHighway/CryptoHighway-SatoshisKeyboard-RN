@@ -10,9 +10,27 @@
         "src/content/deneme-ve-dusus-defteri/deneme-ve-dusus-defteri.icerik.ts"
       ],
       "alanlar": [
-        "deneme", "karsilik", "gosterilen", "senin", "bantPuan", "yuzdeGoster", "kanitDili", "kademe",
-        "acilisTarihi", "tavan", "kirpildi", "satirlar", "tarih", "itemCode", "seviye", "gosterilenOran",
-        "parsomen", "esitSeviyeKurbani", "tuttu", "kimlik", "enAzDeneme"
+        "deneme",
+        "karsilik",
+        "gosterilen",
+        "senin",
+        "bantPuan",
+        "yuzdeGoster",
+        "kanitDili",
+        "kademe",
+        "acilisTarihi",
+        "tavan",
+        "kirpildi",
+        "satirlar",
+        "tarih",
+        "itemCode",
+        "seviye",
+        "gosterilenOran",
+        "parsomen",
+        "esitSeviyeKurbani",
+        "tuttu",
+        "kimlik",
+        "enAzDeneme"
       ]
     },
     {
@@ -23,8 +41,98 @@
         "prisma/schema.prisma"
       ],
       "alanlar": [
-        "closeReason", "closedAt", "entryPrice", "closePrice", "marginUsd", "stopLossPrice",
-        "liquidationPrice", "leverage", "direction", "symbol", "LIQUIDATION", "STOP_LOSS", "MANUAL"
+        "closeReason",
+        "closedAt",
+        "entryPrice",
+        "closePrice",
+        "marginUsd",
+        "stopLossPrice",
+        "liquidationPrice",
+        "leverage",
+        "direction",
+        "symbol",
+        "LIQUIDATION",
+        "STOP_LOSS",
+        "MANUAL"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts",
+        "src/features/mission/mission.controller.ts"
+      ],
+      "alanlar": [
+        "currentStreak",
+        "longestStreak"
+      ]
+    },
+    {
+      "uc": "GET /season/home",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/season/season.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "season",
+        "code",
+        "xpPerTier",
+        "tiers",
+        "tier",
+        "track",
+        "claimed",
+        "claimable"
+      ]
+    },
+    {
+      "uc": "GET /orders/standings",
+      "okuyan": "src/sk/ekranlar/defterler/dolap/dolap.servis.ts",
+      "dosyalar": [
+        "src/features/orders/orders.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "me",
+        "order",
+        "points",
+        "rank",
+        "crests"
+      ]
+    },
+    {
+      "uc": "GET /active-intel (status==CLOSED, mode==MARKET, 20)",
+      "okuyan": "src/sk/ekranlar/defterler/kayitSalonu/kayitSalonu.servis.ts",
+      "dosyalar": [
+        "src/features/leverage/activeMission/activeMission.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "symbol",
+        "entryPrice",
+        "openedAt",
+        "closedAt",
+        "liquidationPrice",
+        "stopLossPrice",
+        "takeProfitPrice",
+        "closePrice",
+        "closeReason",
+        "leverage",
+        "mode",
+        "MARKET",
+        "LIQUIDATION",
+        "MANUAL"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress (seri)",
+      "okuyan": "src/sk/ekranlar/defterler/kayitSalonu/kayitSalonu.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts"
+      ],
+      "alanlar": [
+        "longestStreak"
       ]
     }
   ],

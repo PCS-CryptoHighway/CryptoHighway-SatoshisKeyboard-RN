@@ -2,10 +2,32 @@
  * A-17 · Defterler — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
  * A-13'te boş doğdu; dilim ekranını yazınca bu dosyayı doldurur (başka ortak
  * dosyaya dokunmaz). Tabanda `bos` olan yol buraya yazılınca gerçek ekrana açılır.
+ *
+ * Altı yol, altı ekran (iOS `MainFlowRouter.destinationView`):
+ *   honestPart        → THE PROVING        (`ProvingLedgerView`)
+ *   dayLedger         → DAY LEDGER         (`DayLedgerView`)
+ *   recordHall        → RECORD HALL        (`RecordHallView`)
+ *   kazanimDolabi     → LOCKER             (`KazanimDolabiView`)
+ *   kazanimSicili     → PROOF SHELF        (`KazanimSiciliView`)
+ *   kanitKozmetikleri → PROOF SKINS        (`KanitKozmetikleriView`)
+ * Hepsi İTİLEN okuma yüzeyi (iOS'ta da `push`); kendi geri tuşları var.
  */
 import type { SkGrupRotalari } from '../kayit';
+import { ProvingEkrani } from './proving/ProvingEkrani';
+import { DolapEkrani } from './dolap/DolapEkrani';
+import { KayitSalonuEkrani } from './kayitSalonu/KayitSalonuEkrani';
+
+const itilen = { animation: 'slide_from_right' } as const;
 
 export const rotalar: SkGrupRotalari = {
-  yollar: {},
-  ekranlar: [],
+  yollar: {
+    honestPart: { rota: 'SkDefterlerProving' },
+    recordHall: { rota: 'SkDefterlerKayitSalonu' },
+    kazanimDolabi: { rota: 'SkDefterlerDolap' },
+  },
+  ekranlar: [
+    { ad: 'SkDefterlerProving', component: ProvingEkrani, options: itilen },
+    { ad: 'SkDefterlerKayitSalonu', component: KayitSalonuEkrani, options: itilen },
+    { ad: 'SkDefterlerDolap', component: DolapEkrani, options: itilen },
+  ],
 };

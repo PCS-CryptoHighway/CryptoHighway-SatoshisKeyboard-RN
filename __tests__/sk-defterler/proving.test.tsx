@@ -110,7 +110,7 @@ describe('okuma zarfı', () => {
     expect(h.hata).toBe('boom');
     const f = await oku(Promise.reject(new Error('ağ yok')), nesneMi);
     expect(f.hata).toBe('ağ yok');
-    const b = await oku(Promise.resolve({ data: [1, 2] }), nesneMi);
+    const b = await oku(Promise.resolve({ data: [1, 2] as unknown }), nesneMi);
     expect(b.veri).toBeUndefined();
     expect(typeof b.hata).toBe('string');
   });
