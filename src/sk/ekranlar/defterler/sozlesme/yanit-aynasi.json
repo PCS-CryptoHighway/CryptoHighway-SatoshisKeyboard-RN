@@ -134,6 +134,93 @@
       "alanlar": [
         "longestStreak"
       ]
+    },
+    {
+      "uc": "GET /season/home (kota)",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/season/season.service.ts"
+      ],
+      "alanlar": [
+        "available",
+        "progress",
+        "tier",
+        "dailyQuota",
+        "metric",
+        "xp",
+        "dailyCap",
+        "used",
+        "remaining"
+      ]
+    },
+    {
+      "uc": "GET /daily-challenge/status",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/daily-challenge/daily-challenge.service.ts"
+      ],
+      "alanlar": [
+        "currentChain",
+        "targetChain"
+      ]
+    },
+    {
+      "uc": "GET /intel/progress (kalıcı)",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/mission/mission.progress.service.ts",
+        "src/features/mission/mission.controller.ts"
+      ],
+      "alanlar": [
+        "longestStreak",
+        "longestChainCount",
+        "bestPeakAps"
+      ]
+    },
+    {
+      "uc": "GET /ledger",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/defter/defter.controller.ts",
+        "src/features/defter/defter.service.ts"
+      ],
+      "alanlar": [
+        "sayaclar",
+        "kod",
+        "deger",
+        "basamaklar",
+        "ilerleme",
+        "ulasildi",
+        "toplandi",
+        "odulUygun",
+        "katalog",
+        "ad",
+        "mantra",
+        "sayac",
+        "esik",
+        "adEn",
+        "adTr",
+        "satirEn",
+        "satirTr",
+        "odulGold",
+        "kanal",
+        "tur"
+      ]
+    },
+    {
+      "uc": "POST /ledger/claim",
+      "okuyan": "src/sk/ekranlar/defterler/gunDefteri/gunDefteri.servis.ts",
+      "dosyalar": [
+        "src/features/defter/defter.controller.ts",
+        "src/features/defter/defter.service.ts"
+      ],
+      "alanlar": [
+        "rung",
+        "basamakKodu",
+        "toplandi",
+        "tekrar",
+        "odulGold"
+      ]
     }
   ],
   "kademeler": {

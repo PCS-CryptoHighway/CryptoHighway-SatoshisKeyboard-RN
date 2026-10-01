@@ -19,7 +19,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const DEFTERLER = resolve(BURASI, '..');
@@ -34,8 +34,11 @@ const REF = arg('--ref') ?? 'origin/sk';
 const IOS_DIR = arg('--ios-dir');
 const DOGRULA = args.includes('--dogrula');
 
-/** Altı ekranın tablosu (iOS `*Metin.tablo`). Sıra = çıktı sırası. */
-export const TABLOLAR = ['Proving', 'DayLedger', 'RecordHall', 'Locker', 'Kanit', 'Sicil'];
+/**
+ * Altı ekranın tablosu (iOS `*Metin.tablo`) + Gün Defteri'nin içine gömülü
+ * WHAT REMAINS şeridinin tablosu (`WhatRemainsMetin`). Sıra = çıktı sırası.
+ */
+export const TABLOLAR = ['Proving', 'DayLedger', 'RecordHall', 'Locker', 'Kanit', 'Sicil', 'WhatRemains'];
 const DILLER = ['en', 'tr'];
 const yolu = (dil, tablo) => `CryptoHighway/Localization/${dil}.lproj/${tablo}.strings`;
 
@@ -122,6 +125,12 @@ const uret = () => {
 const siraliJson = o =>
   JSON.stringify(Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]])), null, 2) + '\n';
 
+// Yalnız doğrudan koşulunca çalışır: modül olarak import edilince (ör.
+// `stringsAyristir` için) tabloları YENİDEN YAZMAZ.
+const dogrudan = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+if (dogrudan) ana();
+
+function ana() {
 const { cikti, sayim, eksik } = uret();
 const hedef = dil => resolve(DEFTERLER, 'dil', `${dil}.json`);
 
@@ -150,3 +159,4 @@ writeFileSync(
   JSON.stringify({ ios: IOS_DIR ? 'düz ağaç' : `${REF} @ ${kaynakSha()}`, tablolar: sayim, trEksik: eksik }, null, 2) + '\n',
 );
 console.log(`yazıldı: en ${Object.keys(cikti.en).length} · tr ${Object.keys(cikti.tr).length} · TR'de eksik ${eksik.length}`);
+}

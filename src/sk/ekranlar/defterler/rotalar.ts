@@ -14,6 +14,7 @@
  */
 import type { SkGrupRotalari } from '../kayit';
 import { ProvingEkrani } from './proving/ProvingEkrani';
+import { GunDefteriEkrani } from './gunDefteri/GunDefteriEkrani';
 import { DolapEkrani } from './dolap/DolapEkrani';
 import { KayitSalonuEkrani } from './kayitSalonu/KayitSalonuEkrani';
 
@@ -22,11 +23,13 @@ const itilen = { animation: 'slide_from_right' } as const;
 export const rotalar: SkGrupRotalari = {
   yollar: {
     honestPart: { rota: 'SkDefterlerProving' },
+    dayLedger: { rota: 'SkDefterlerGunDefteri' },
     recordHall: { rota: 'SkDefterlerKayitSalonu' },
     kazanimDolabi: { rota: 'SkDefterlerDolap' },
   },
   ekranlar: [
     { ad: 'SkDefterlerProving', component: ProvingEkrani, options: itilen },
+    { ad: 'SkDefterlerGunDefteri', component: GunDefteriEkrani, options: itilen },
     { ad: 'SkDefterlerKayitSalonu', component: KayitSalonuEkrani, options: itilen },
     { ad: 'SkDefterlerDolap', component: DolapEkrani, options: itilen },
   ],

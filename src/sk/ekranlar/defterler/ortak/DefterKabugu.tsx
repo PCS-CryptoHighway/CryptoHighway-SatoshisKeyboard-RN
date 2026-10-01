@@ -124,7 +124,7 @@ export const DefterKarti: React.FC<{ testID?: string; style?: StyleProp<ViewStyl
 }) => {
   const t = useTema();
   return (
-    <View testID={testID} style={[t.rol.kart, { padding: 12 }, styles.kart, style]}>
+    <View testID={testID} style={[t.rol.kart, styles.kart, style]}>
       {children}
     </View>
   );
@@ -189,5 +189,6 @@ const styles = StyleSheet.create({
   govde: { padding: 12, gap: 12 },
   basligin: { gap: 4, width: '100%' },
   mantra: { marginTop: 4 },
-  kart: { gap: 8, width: '100%' },
+  // iOS `.padding(normalize(12)).cardStyle()` — iç boşluk ekranın 12'si (rolün 16'sı değil).
+  kart: { gap: 8, width: '100%', padding: 12 },
 });

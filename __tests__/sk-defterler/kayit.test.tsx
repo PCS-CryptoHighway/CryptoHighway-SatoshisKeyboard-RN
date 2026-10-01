@@ -66,6 +66,7 @@ import { rotalar } from '../../src/sk/ekranlar/defterler/rotalar';
 /** A-17'nin sahip olduğu yollar (ANDROID-PARITE §1.3 #48–53) → ekranın kök testID'si. */
 const DEFTERLER: Record<string, string> = {
   honestPart: 'sk-defter-proving',
+  dayLedger: 'sk-defter-gun-defteri',
   recordHall: 'sk-defter-recordhall',
   kazanimDolabi: 'sk-defter-dolap',
 };

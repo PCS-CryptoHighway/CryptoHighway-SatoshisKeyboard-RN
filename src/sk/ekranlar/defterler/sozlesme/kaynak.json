@@ -7,12 +7,14 @@
     "en/Locker": 25,
     "en/Kanit": 35,
     "en/Sicil": 28,
+    "en/WhatRemains": 32,
     "tr/Proving": 31,
     "tr/DayLedger": 41,
     "tr/RecordHall": 80,
     "tr/Locker": 25,
     "tr/Kanit": 35,
-    "tr/Sicil": 28
+    "tr/Sicil": 28,
+    "tr/WhatRemains": 32
   },
   "trEksik": []
 }
