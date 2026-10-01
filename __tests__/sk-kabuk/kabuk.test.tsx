@@ -123,11 +123,12 @@ test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yal
 
 test('ray çipi DÜNYA İÇİNDE açılır: ARCADE boş kökü (başlık + ⓘ + OFFLINE), ray yerinde, çip seçili', async () => {
   const r = await kur();
-  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(true);
+  // A-9 birleşimi: Fun kökü artık gerçek terminal (`sk-terminal-fun`, yukarıdaki sahte); SEALED yer tutucusu yok.
+  expect(var_(r, 'sk-terminal-fun')).toBe(true);
   await bas(r, 'sk-cip-ARCADE');
   expect(useSkDurum.getState().rayCipi.terminal).toBe('ARCADE');
   expect(var_(r, 'sk-bos-kok-arcade')).toBe(true);
-  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(false);
+  expect(var_(r, 'sk-terminal-fun')).toBe(false);
   expect(var_(r, 'sk-ray-terminal')).toBe(true);
   expect(var_(r, 'sk-bilgi-arcade.page')).toBe(true);
   expect(bul(r, 'sk-bos-kok-durum')[0].props.children).toBe('OFFLINE · NOT CONNECTED');
@@ -135,7 +136,7 @@ test('ray çipi DÜNYA İÇİNDE açılır: ARCADE boş kökü (başlık + ⓘ +
   // Kök çipi köke döner; pil değişimi de açık çipi düşürür.
   await bas(r, 'sk-cip-TERMINAL');
   expect(var_(r, 'sk-bos-kok-arcade')).toBe(false);
-  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(true);
+  expect(var_(r, 'sk-terminal-fun')).toBe(true);
   await bas(r, 'sk-cip-EVENTS');
   expect(var_(r, 'sk-bos-kok-events')).toBe(true);
   await bas(r, 'sk-pil-terminal-ranked');

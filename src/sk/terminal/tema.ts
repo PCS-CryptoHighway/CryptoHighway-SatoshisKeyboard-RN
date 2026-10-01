@@ -2,9 +2,9 @@
  * Terminalin tema GEÇİDİ (A-9) — terminal dosyalarının hiçbiri temayı başka
  * yerden okumaz.
  *
- * Bugün kaynak kabuğun GEÇİCİ token evi (`kabuk/tema.ts`, iOS `SKTema` ·
- * `RDLYazi` · `RDLOlcu` birebir). A-7 (`sk-tema`, kalıcı ev) doğunca YALNIZ
- * aşağıdaki tek `import` satırı değişir; adlar iOS'unkilerle aynı tutuldu.
+ * Kaynak A-7'nin kalıcı token evi (`src/sk/tema`, iOS `SKTema` · `RDLYazi` ·
+ * `RDLOlcu` birebir); sk-birlesim3'te YALNIZ aşağıdaki tek `import` satırı
+ * değişti (`AKTIF_TEMA` = A-7 `VARSAYILAN_TEMA`, aynı değer `'default'`).
  *
  * Kabukta olmayan iki iOS değeri burada TÜRETİLİR (yeni değer yazılmaz):
  *   · `tusGolgesi` — iOS `Color.rdlTusGolgesi`: koyu temada kart × 0,55,
@@ -12,7 +12,7 @@
  *   · `buyukDeger` — iOS `RDLYaziRolu.buyukDeger`: gövde 700 · 18 px ·
  *     aralık 0 (rol tablosu §0.3 "büyük değer"). Yeni rol değil, iOS'ta var.
  */
-import { AKTIF_TEMA, HAREKET, OLCU, PALETLER, rdl as kabukRdl, yaziRolu as kabukYaziRolu, type SkYaziRolu } from '../kabuk/tema';
+import { VARSAYILAN_TEMA as AKTIF_TEMA, HAREKET, OLCU, PALETLER, rdl as kabukRdl, yaziRolu as kabukYaziRolu, type SkYaziRolu } from '../tema';
 
 export { HAREKET, OLCU };
 
