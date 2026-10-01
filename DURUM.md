@@ -42,6 +42,12 @@
 | Nöbet | 🟢 16 · 🔴 4 · 🟠 1 · ⚪ 2 | **aynı küme** (fark yalnız eslint dosya sayısı 1147→1150 = yeni 3 dosya) |
 | 🔴 4 (dal kaynaklı DEĞİL) | `sk_kabuk_sozlesme` (bilgi-ayna) · `sk_rehber_dil` · `sk_ayarlar` (iOS'ta olmayan 4 parola anahtarı) · `jest_nobet` (yukarıdaki 3) | aynı |
 | ⇒ dal kaynaklı kırmızı | **0** | |
+| Gradle `assembleDebug` (`ccf8b62` ağacı; yük 58 iken) | **BUILD SUCCESSFUL in 4m** · 926 görev · `app-debug.apk` 79,6 MB, sha256 `816ef42fbbad313dd326…` · `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon` · `local.properties` yazılmadı · ardından `gradlew clean` ✓ (`android/app/build` yok). Debug APK JS gömmez: native kanıt; JS kanıtı tsc + jest. | |
+
+**ÖLÇÜLEMEDİ:** Play sandbox (gerçek alım, ikinci alımın Play'de açılmaması, 3 günlük iade) — upload key + internal track Reader'da · emülatör karesi (AVD yok) · gerçek cihazda "Owned"/"zaten sende" metninin görünümü.
+
+**Açık (sahibine, önerimle):** (1) A-16 mağaza `PaketSekmesi`: Server `owned` (sk-play-paket) birleşince "Owned" çizilebilir — `sunucu-aynasi/uret.mjs`i yeniden üret, `owned`ı oku (uydurma yok). (2) A-16 bulgu 3'teki "tek seferlik ürün geri yükleme dışa açık değil": açılış kurtarması onaylanmamış alımı artık kendiliğinden teslim ediyor; Paketler sekmesinde elle "Restore" düğmesi hâlâ yok (Play'de acknowledge edilmiş paket zaten sunucudadır). (3) RN `sk` tabanında 4 iOS-ayna nöbeti kırmızı (ayarlar 4 parola anahtarı · ilerleme dil · rehber dil · kabuk bilgi-ayna; iOS 61f9f620) — dilim sahiplerinin işi, bu dal dokunmadı.
+
 
 
 ## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
