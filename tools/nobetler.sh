@@ -30,6 +30,7 @@ NOBETLER=(
   "tools/nobet/yol_paritesi.py"
   "tools/nobet/i18n_parite.py"
   "tools/nobet/sk_kabuk_sozlesme.py"
+  "src/sk/tema/sozlesme/nobet.sh"
 )
 [ "$HIZLI" -eq 1 ] || NOBETLER+=(
   "tools/nobet/tsc_nobet.sh"
