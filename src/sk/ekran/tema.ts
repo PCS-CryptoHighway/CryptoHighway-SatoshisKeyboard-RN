@@ -24,7 +24,7 @@
  * yok. `renkCozucu` da anahtar başına tek fonksiyon (önbellek).
  */
 import { StyleSheet } from 'react-native';
-import * as TEMA_EVI from '../kabuk/tema';
+import * as TEMA_EVI from '../tema';
 import { useFlagsStore } from '../../store/flagsStore';
 
 export type SkPalet = TEMA_EVI.SkPalet;
@@ -170,11 +170,12 @@ export const renkCozucu = (anahtar: CozumAnahtari): RenkFn => {
 };
 
 /**
- * SK'nin seçili teması. Bugün `AKTIF_TEMA` (seçici kapalı: açık tema kapısı
- * `ACIK_TEMA_KAPISI_YESIL = false`, iOS ile aynı). A-7 `useTema()` getirince
- * bu hook onu okur — çağıranlar değişmez.
+ * SK'nin seçili teması. Bugün `VARSAYILAN_TEMA` (A-10 köprüsünün `AKTIF_TEMA`sı,
+ * aynı değer `'default'`; seçici kapalı: açık tema kapısı
+ * `ACIK_TEMA_KAPISI_YESIL = false`, iOS ile aynı). A-7 `useTema()`ye geçiş
+ * ekran sahibinin işi — çağıranlar değişmez.
  */
-export const useSkTemaAdi = (): SkTemaAdi => TEMA_EVI.AKTIF_TEMA;
+export const useSkTemaAdi = (): SkTemaAdi => TEMA_EVI.VARSAYILAN_TEMA;
 
 /** Ekran SK kabuğunun içinde mi? (iOS `skKabukIcinde`; kapı `sk_kabuk`, A-3.) */
 export const useSkIcinde = (): boolean => useFlagsStore(s => s.kabuk) === 'sk';
