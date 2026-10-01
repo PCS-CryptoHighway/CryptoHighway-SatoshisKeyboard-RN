@@ -1,5 +1,13 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-9 CryptoTerminal yerleşim B (dal `sk-terminal` ← `origin/sk` @ `1891aba`, worktree `RN-terminal`)
+
+Kaynaklar (salt okundu, sabit commit): Server `07838f36` `sk-terminal` modülü · iOS `origin/sk` @ `4e6228de` `SK/Terminal/**`. Yazma alanı `src/sk/terminal/**` + `SkDunyaKoku.tsx`te tek satır.
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | **Çekirdek (ekransız):** ayna aracı `src/sk/terminal/araclar/ayna.mjs` (iOS 127 `sk.terminal.*`/`sk.rozet.*`/`sk.zaman.*` dizesi EN+TR · Server ⓘ `terminal`/`perps`/`token` 19 sayfa · Server `perps.rules.ts` gövdesi bayt bayt + Server vektör dosyası; `AYNA.json` sha256) · sözleşme `sozlesme.ts` (DTO'lar çalışma anında denetlenir; CH_13 satırı null alanlarıyla tipte) · hata tablosu `hata.ts` (iOS'unkiler + `MATCH_OVER` · `MATCH_BUSY` · `MATCH_MARKET` · `MATCH_NOT_FOUND` · `RANKED_*` · `MARGIN_TOO_SMALL`) · emir ve pozisyon durum makineleri `makine.ts` (saf) · servis deposu `servis.ts` (zustand, enjekte istemci) · besleme `besleme.ts` (5 s / 8 s, iOS `SKTerminalTazelik`) · imza zinciri `kural/{sha512,ed25519,kanon}.ts` (saf TS, bağımlılık yok — A-4 emsali) | `ayna.mjs --dogrula` 🟢 11 dosya · tsc **0** · eslint `src/sk/terminal` **0** · jest `src/sk/terminal` **96/96** (imza 26: RFC 8032 vektör 1–3 + Node `crypto.sign` 12 üçlü + kanon + 6 alan bozma; makine 15: E1–E7 · P1–P8; servis 17: S1–S10; kural 38: Server vektörleri 8/8 · hata 24 kod · biçim · besleme · dil EN=TR · manifest) |
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
