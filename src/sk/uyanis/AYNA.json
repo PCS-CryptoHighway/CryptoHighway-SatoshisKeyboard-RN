@@ -1,0 +1,15 @@
+{
+  "ne": "Uyanış aynası (A-8): iOS SKUyanis.strings + sk.iz.* · Server disclaimer.config.ts · iOS kaynak izi tablosu",
+  "kaynaklar": {
+    "IOS/Localization/en.lproj/SKUyanis.strings": "0e1085b42b6fb3fb6bb21275469ae3eaf0c44cb074e5b0cc599d2454e6d380a0",
+    "IOS/Localization/tr.lproj/SKUyanis.strings": "99570001bbfa2fbfb917bf7a68ff5b5dafa97b1ccac4aea30a0572464f66e040",
+    "Server/src/features/app/disclaimer.config.ts": "d93f0c05240a8d18541a695855d0e095c81b4731d1e0a35cbd649d9601a06fb9",
+    "IOS/SK/KaynakIzi/SKKaynakIziSayfalari.swift": "4f958c4da8073cf6327039c4d4f8f90e36d88f90ff28d3ce201dd9e83d765999"
+  },
+  "ciktilar": {
+    "dil/en.json": "fba0e709c07f9becf7d58432a27b6681e7025a954d3c51fc7947225e1854e290",
+    "dil/tr.json": "e209a40b73c3b2459ac6dbcfd11d9cf887e40617167b461c64fffb86e80b9b35",
+    "yasal/disclaimer.ayna.json": "bac144195e70f88c74f4c5196b44876acc762a69eb8e835481882d8f04ff6d15",
+    "iz/sayfalar.json": "50a8e68a753705328b37ee371756ac78b043c8eb85c8d9229c7bf7a7962bf5d5"
+  }
+}

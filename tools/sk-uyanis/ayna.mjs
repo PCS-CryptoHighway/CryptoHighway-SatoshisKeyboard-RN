@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+/**
+ * UYANIŞ AYNASI (A-8, 2026-10-01) — iOS ve Server kaynaklarından RN JSON'una.
+ * Emsal: `tools/sk-kabuk/dil-cikar.mjs` + `bilgi-ayna.mjs` (A-10). Kaynaklar
+ * SALT OKUNUR; RN tarafı ELLE düzenlenmez, bu betik yeniden üretir.
+ *
+ *   · `src/sk/uyanis/dil/{en,tr}.json`
+ *       ← iOS `Localization/{en,tr}.lproj/SKUyanis.strings` (uyanış + eşik; TÜM anahtarlar)
+ *       + iOS `Localizable.strings` › `sk.iz.*` (kaynak izi balonu) + `common.cancel`
+ *   · `src/sk/uyanis/yasal/disclaimer.ayna.json`
+ *       ← Server `src/features/app/disclaimer.config.ts` › `DEFAULT_DISCLAIMERS` +
+ *         `DEFAULT_DISCLAIMERS_TR` (TS derlenir ve DEĞERLENDİRİLİR: metin bayt bayt
+ *         Server'ın kendi `join('\n\n')` çıktısıdır, elle kopya değil)
+ *   · `src/sk/uyanis/iz/sayfalar.json`
+ *       ← iOS `SK/KaynakIzi/SKKaynakIziSayfalari.swift` (Server `kaynak-izi/kayit.json`dan
+ *         üretilmiş ⓘ sayfası → iz kodları tablosu)
+ *   · `src/sk/uyanis/AYNA.json` — her kaynağın sha256'sı (nöbet yeniden ölçer)
+ *
+ * ⚠ HUKUKİ METNE DOKUNULMAZ: yedek metin Server'la birebir; fark = 🔴.
+ *
+ * Kullanım: node tools/sk-uyanis/ayna.mjs [--dogrula]
+ *   0 eş · 1 fark · 2 ölçülemedi (kaynak klasörü yok)
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+
+const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const IOS = resolve(KOK, '..', 'IOS', 'CryptoHighway');
+const SERVER = resolve(KOK, '..', 'Server', 'src');
+const HEDEF = resolve(KOK, 'src', 'sk', 'uyanis');
+const DOGRULA = process.argv.includes('--dogrula');
+
+const sha = m => createHash('sha256').update(m).digest('hex');
+const oku = yol => {
+  if (!existsSync(yol)) {
+    console.error(`⚪ ölçülemedi: ${yol} yok`);
+    process.exit(2);
+  }
+  return readFileSync(yol, 'utf8');
+};
+
+const stringsAyristir = (metin, suz = () => true) => {
+  const tablo = {};
+  for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
+    if (!suz(m[1])) continue;
+    tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
+  }
+  return tablo;
+};
+
+const kaynaklar = {};
+const ciktilar = {};
+
+// ── 1 · Dil ────────────────────────────────────────────────────────────────
+for (const dil of ['en', 'tr']) {
+  const uyanisYol = resolve(IOS, `Localization/${dil}.lproj/SKUyanis.strings`);
+  const genelYol = resolve(IOS, `Localization/${dil}.lproj/Localizable.strings`);
+  const u = oku(uyanisYol);
+  const g = oku(genelYol);
+  kaynaklar[`IOS/Localization/${dil}.lproj/SKUyanis.strings`] = sha(u);
+  const tablo = {
+    ...stringsAyristir(u),
+    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k === 'common.cancel'),
+  };
+  const sirali = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));
+  ciktilar[`dil/${dil}.json`] = JSON.stringify(sirali, null, 2) + '\n';
+}
+
+// ── 2 · Yasal uyarı (Server evi) ─────────────────────────────────────────────
+{
+  const yol = resolve(SERVER, 'features/app/disclaimer.config.ts');
+  const kaynak = oku(yol);
+  kaynaklar['Server/src/features/app/disclaimer.config.ts'] = sha(kaynak);
+  const ts = createRequire(resolve(KOK, 'package.json'))('typescript');
+  const js = ts.transpileModule(kaynak, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
+  const modul = { exports: {} };
+  vm.runInNewContext(js, { module: modul, exports: modul.exports, require: () => ({}) });
+  const { DEFAULT_DISCLAIMERS: en, DEFAULT_DISCLAIMERS_TR: tr } = modul.exports;
+  if (!en?.firstLaunch?.body || !tr?.firstLaunch?.body) {
+    console.error('🔴 disclaimer.config.ts: DEFAULT_DISCLAIMERS(_TR) okunamadı');
+    process.exit(1);
+  }
+  ciktilar['yasal/disclaimer.ayna.json'] = JSON.stringify({ en, tr }, null, 2) + '\n';
+}
+
+// ── 3 · Kaynak izi: ⓘ sayfası → kodlar ────────────────────────────────────────
+{
+  const yol = resolve(IOS, 'SK/KaynakIzi/SKKaynakIziSayfalari.swift');
+  const kaynak = oku(yol);
+  kaynaklar['IOS/SK/KaynakIzi/SKKaynakIziSayfalari.swift'] = sha(kaynak);
+  const tablo = {};
+  for (const m of kaynak.matchAll(/^\s*"([a-z0-9.]+)":\s*\[([^\]]*)\]/gim)) {
+    tablo[m[1]] = [...m[2].matchAll(/"([A-Z0-9]{8})"/g)].map(x => x[1]);
+  }
+  if (Object.keys(tablo).length === 0) {
+    console.error('🔴 SKKaynakIziSayfalari.swift: tablo okunamadı');
+    process.exit(1);
+  }
+  ciktilar['iz/sayfalar.json'] = JSON.stringify(tablo, null, 2) + '\n';
+}
+
+// ── Manifest ───────────────────────────────────────────────────────────────
+const manifest = {
+  ne: 'Uyanış aynası (A-8): iOS SKUyanis.strings + sk.iz.* · Server disclaimer.config.ts · iOS kaynak izi tablosu',
+  kaynaklar,
+  ciktilar: Object.fromEntries(Object.entries(ciktilar).map(([ad, m]) => [ad, sha(m)])),
+};
+ciktilar['AYNA.json'] = JSON.stringify(manifest, null, 2) + '\n';
+
+let fark = 0;
+for (const [ad, metin] of Object.entries(ciktilar)) {
+  const yol = resolve(HEDEF, ad);
+  if (DOGRULA) {
+    if (!existsSync(yol) || readFileSync(yol, 'utf8') !== metin) {
+      console.error(`🔴 src/sk/uyanis/${ad} kaynağıyla uyuşmuyor`);
+      fark++;
+    }
+  } else {
+    mkdirSync(dirname(yol), { recursive: true });
+    writeFileSync(yol, metin);
+  }
+}
+if (DOGRULA) {
+  if (fark) process.exit(1);
+  console.log(`🟢 uyanış aynası kaynakla birebir (${Object.keys(ciktilar).length} dosya)`);
+} else {
+  console.log(`yazıldı: ${Object.keys(ciktilar).length} dosya`);
+}

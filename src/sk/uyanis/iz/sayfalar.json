@@ -1,0 +1,272 @@
+{
+  "agent.reading": [
+    "EPAPREYX",
+    "AT5HM347",
+    "FKX2S42B"
+  ],
+  "agent.realtx": [
+    "FK0ZTZCK",
+    "UCNDBFY2",
+    "EPAPREYX"
+  ],
+  "agent.watch": [
+    "EPAPREYX"
+  ],
+  "arcade.page": [
+    "EK4RZ0KA",
+    "SZ2KPWKQ"
+  ],
+  "arcade.pool": [
+    "EK4RZ0KA",
+    "UCQEA6BF",
+    "UCJEQ7VY"
+  ],
+  "arcade.round": [
+    "SZ2KPWKQ",
+    "UCQEA6BF"
+  ],
+  "arcade.stocks": [
+    "SZY2F9NE",
+    "UCQEA6BF"
+  ],
+  "arena.duel": [
+    "BKMFT8FD"
+  ],
+  "arena.elo": [
+    "EP2273S4"
+  ],
+  "bar.streak": [
+    "EPN6QZ4K"
+  ],
+  "bar.usd": [
+    "BKMFT8FD"
+  ],
+  "boards.periods": [
+    "EO3FX7NX"
+  ],
+  "craft.cutoff": [
+    "SZAYXQBK",
+    "SZX8KNCW"
+  ],
+  "craft.fee": [
+    "UCG1S8PH"
+  ],
+  "craft.lanes": [
+    "EO3FX7NX"
+  ],
+  "craft.trial": [
+    "KLEDXMQ0"
+  ],
+  "events.contract": [
+    "EPN6QZ4K"
+  ],
+  "events.page": [
+    "DGK2T6Q0"
+  ],
+  "forge.nft": [
+    "UC997HYQ",
+    "UC7DCPHD"
+  ],
+  "forge.recipe": [
+    "UC7DCPHD"
+  ],
+  "gift.page": [
+    "DGM6WYDD"
+  ],
+  "landing.price": [
+    "FKKQSXCF"
+  ],
+  "landing.prototype": [
+    "FKEZ4MKK"
+  ],
+  "launch.curve": [
+    "DG48GNP0",
+    "EO5W0JAG"
+  ],
+  "launch.fees": [
+    "UC87PC5M"
+  ],
+  "launch.page": [
+    "DG48GNP0",
+    "UC87PC5M",
+    "EPE875A5",
+    "DGC8SWGR"
+  ],
+  "launch.rug": [
+    "EP9TJWWG",
+    "EPE875A5"
+  ],
+  "launch.sniper": [
+    "UCWK1RMT"
+  ],
+  "launch.status": [
+    "EPE875A5"
+  ],
+  "launch.vesting": [
+    "SZ4W1VK2"
+  ],
+  "legend.page": [
+    "BKCPQPM9"
+  ],
+  "lfa.focus": [
+    "BKMFT8FD",
+    "UCFVRK48",
+    "FKEZ4MKK"
+  ],
+  "manip.book": [
+    "EKT800A0",
+    "LK2ZH79B"
+  ],
+  "manip.copies": [
+    "BKCPQPM9",
+    "EKT800A0"
+  ],
+  "manip.market": [
+    "LK2ZH79B"
+  ],
+  "manip.position": [
+    "LK2ZH79B"
+  ],
+  "mf.page": [
+    "ATQH5X13"
+  ],
+  "mf.speed": [
+    "EPP25TXA"
+  ],
+  "packs.buyback": [
+    "EO7R71Z3"
+  ],
+  "perps.flow": [
+    "KLFRHRG8",
+    "LK259C7F",
+    "EPMAMFDP",
+    "EP9TJWWG"
+  ],
+  "strike.costs": [
+    "UCFVRK48"
+  ],
+  "strike.offer": [
+    "MJK65FKS"
+  ],
+  "strike.pnl": [
+    "FKM9T2E7"
+  ],
+  "terminal.battery": [
+    "UCK6ZFCB"
+  ],
+  "terminal.chart": [
+    "FKHRHFWR",
+    "FKM9T2E7",
+    "FKZ639TW"
+  ],
+  "terminal.close": [
+    "UCFVRK48",
+    "EPAPREYX"
+  ],
+  "terminal.costs": [
+    "UCTTGB56",
+    "UC280WX8",
+    "UC7ST2CV",
+    "UCNYBEXR",
+    "FNJD63KB",
+    "FNZ6PKMD",
+    "UCFVRK48"
+  ],
+  "terminal.feed": [
+    "FKEZ4MKK",
+    "SZHA8KGQ",
+    "FKKQSXCF",
+    "DG4AEMCA",
+    "FK7FSBQG"
+  ],
+  "terminal.leaderboard": [
+    "EP9TJWWG"
+  ],
+  "terminal.leverage": [
+    "KL7M7AC2",
+    "KLTPS9FC",
+    "KLG8YCCX",
+    "KLFRHRG8"
+  ],
+  "terminal.liquidation": [
+    "LKAESA72",
+    "FNZ6PKMD",
+    "LKAPXC38",
+    "UCNYBEXR"
+  ],
+  "terminal.margin": [
+    "MJEZEG9C"
+  ],
+  "terminal.markets": [
+    "FKFSJ7D8"
+  ],
+  "terminal.orders": [
+    "EKPT8WMH",
+    "EKAB0TB5"
+  ],
+  "terminal.position": [
+    "KL7M7AC2",
+    "MJEZEG9C"
+  ],
+  "terminal.side": [
+    "MJBX6HJ8",
+    "EKY78QTP",
+    "FKEZ4MKK"
+  ],
+  "token.card": [
+    "EPN6QZ4K"
+  ],
+  "transparency.emission": [
+    "EO3FX7NX"
+  ],
+  "transparency.referral": [
+    "UCR3HAF1"
+  ],
+  "trial.unlock": [
+    "KLEDXMQ0"
+  ],
+  "vote.company": [
+    "DGJ4RY8Z"
+  ],
+  "vote.lock": [
+    "DGZCM5JM"
+  ],
+  "vote.markets": [
+    "EPVW7RME"
+  ],
+  "vote.page": [
+    "SZAYXQBK"
+  ],
+  "vote.weight": [
+    "DGM1GB7M"
+  ],
+  "wallet.activity": [
+    "SZX8KNCW"
+  ],
+  "wallet.keys": [
+    "BKCPQPM9",
+    "BKYD6KY9",
+    "EO3FX7NX"
+  ],
+  "wallet.nfts": [
+    "UC997HYQ"
+  ],
+  "wallet.rent": [
+    "UC704WC1",
+    "FK6JTC1W"
+  ],
+  "wallet.session": [
+    "EPN6QZ4K"
+  ],
+  "wallet.sol": [
+    "UCZQT3MN",
+    "UC704WC1",
+    "UCG1S8PH"
+  ],
+  "wallet.starter": [
+    "BKESFAYK"
+  ],
+  "wallet.value": [
+    "BK7N6Z7Y"
+  ]
+}
