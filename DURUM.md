@@ -1,5 +1,17 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · PLAY-PARA · Play para yolu onarımı (dal `sk-play-para` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-play-para`; Opus 5.5 · High; Server eşi `sk-play-paket`) · **`sk`ye BİRLEŞMEDİ — orkestra**
+
+**Ölçüm (önce, kod okundu):** (1) `react-native-iap` 14.5 `useIAP` bağlantıda `availablePurchases` DOLDURMAZ (`node_modules/react-native-iap/src/hooks/useIAP.ts:347-425`: yalnız satın alma olayından sonra `getAvailablePurchasesInternal`) ⇒ A-4'ün "bağlantıda kurtarma" effect'i açılışta hiç koşmuyor. (2) Her `useIAP` örneği kendi `purchaseUpdatedListener`ını kurar; bu dalda iki örnek var (Kervan `useIAPController` + `SubscriptionBody` `useSubscriptionController`), A-16/A-19 dallarıyla dört olur ⇒ aynı alım her örnekte ayrı işlenir: `isleniyor`/`bitti` kümeleri ÖRNEK başına, uyarı örnek başına; abonelik alımı `useIAPController`a da düşer ve rota bulunmazsa ürün dizesiyle `ITEM` diye `/purchases`a gider. (3) PACK Play'de CONSUME ediliyor (`tuketilebilirMi` PACK → true) ⇒ ikinci alım mümkün (Server yarısı `sk-play-paket`te ölçüldü: ikinci makbuz `delivered:true`). (4) `caravan.service.purchase` gövdeden yalnız `delivered`ı okuyor; `status` (REFUNDED/CANCELED) atılıyor ⇒ "geri alındı" ile "zaten senindi" aynı uyarı.
+
+**Plan (her adım commit + bu satır):**
+- R1 · `teslimKarari`: 200 cevabı `status` + `outcome` taşır; yeni akıbetler `reversed` (REFUNDED/CANCELED → bitir, tören yok, "iade edildi") ve `alreadyOwned` (`outcome:'ALREADY_OWNED'` → BIRAK: sunucu bu ödemeyi onaylamadı, Play 3 günde iade eder); PACK artık `isConsumable:false` (acknowledge).
+- R2 · `caravan.service.purchase` → `{delivered, status?, outcome?}` (add-only).
+- R3 · **tek dinleyici:** `src/hook/iap/odemeMerkezi.ts` — uygulama genelinde TEK `purchaseUpdatedListener`/`purchaseErrorListener`; alım ürününe göre TEK işleyiciye gider (abonelik planı → abonelik yolu, gerisi → tek seferlik yol); `purchaseToken` kümesi modül düzeyinde; uyarı bir kez. `useIAPController` ve `useSubscriptionController` dış API'si DEĞİŞMEZ (A-16/A-19 salt kullanıyor) — yalnız `useIAP`a `onPurchaseSuccess/onPurchaseError` vermezler, merkeze kayıt olurlar.
+- R4 · **açılış kurtarma:** bağlantı kurulunca merkez `getAvailablePurchases()` çağırır; Play'de **onaylanmamış** (`isAcknowledgedAndroid !== true`) tek seferlik alımlar aynı idempotent yoldan teslim edilir; oturum başına bir kez (başarısızsa sonraki bağlantı yeniden dener). Abonelik sessiz taraması da oturum başına bir kez (örnek başına değil).
+- R5 · EN/TR `iap.reversed.*` · `iap.alreadyOwnedRefund.*` (ekleyici).
+- R6 · kanıt: `tsc` 0 · jest (yeni: teslimKarari dalları · tek dinleyici: 3 kanca bağlı, 1 olay → 1 POST + 1 finish + 1 uyarı; abonelik olayı `/purchases`a gitmez · açılış kurtarma: bağlanınca `getAvailablePurchases` + onaylanmamış teslim, onaylanmış atlanır) · mutasyonlar · nöbet · Gradle `assembleDebug` (yük < 300) + `gradlew clean`.
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
