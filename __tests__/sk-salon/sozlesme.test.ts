@@ -17,7 +17,9 @@ import { execFileSync } from 'child_process';
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 const mockPost = jest.fn();
 const mockGet = jest.fn();
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
 jest.mock('../../src/services/apiClient', () => ({
+  ApiClient: jest.fn(),
   apiClient: { post: (...a: unknown[]) => mockPost(...a), get: (...a: unknown[]) => mockGet(...a) },
 }));
 

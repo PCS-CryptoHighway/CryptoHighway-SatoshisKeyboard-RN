@@ -18,6 +18,8 @@ const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../src/screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../src/screens/ProScreen', () => bos('ch-pro'));
 jest.mock('../../src/screens/TerminalScreen', () => bos('ch-terminal'));
+// A-9 (RN-2 birleşimi): Fun/Ranked kökü gerçek terminal (WS ister) — `kabuk.test` gibi yer tutucu.
+jest.mock('../../src/sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../src/screens/ActivityScreen', () => bos('ch-activity'));
 jest.mock('../../src/navigations/ProfileNavigator', () => bos('ch-profile'));
 jest.mock('../../src/screens/LockScreen', () => () => null);
@@ -45,7 +47,9 @@ jest.mock('../../src/sk/kabuk/ustBarOzeti', () => ({
   useUstBarOzeti: () => ({ avatarUrl: '', para: '-', gold: '-', h2o: '-', seri: 0, okunmamis: 0, bagli: false, cevrimici: 0 }),
   useUstBarTazele: () => jest.fn(),
 }));
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
 jest.mock('../../src/services/apiClient', () => ({
+  ApiClient: jest.fn(),
   apiClient: {
     get: () => Promise.resolve({ data: undefined, error: { status: 503, message: 'offline' } }),
     post: () => Promise.resolve({ data: undefined, error: { status: 503, message: 'offline' } }),

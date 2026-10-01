@@ -11,13 +11,17 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 jest.mock('i18next', () => ({ language: 'en', exists: () => false, t: (k: string) => k }));
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
 jest.mock('../../../../services/apiClient', () => ({
+  ApiClient: jest.fn(),
   apiClient: { get: jest.fn(), post: jest.fn(), delete: jest.fn() },
 }));
 const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../../../screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../../../screens/ProScreen', () => bos('ch-pro'));
 jest.mock('../../../../screens/TerminalScreen', () => bos('ch-terminal'));
+// A-9 (RN-2 birleşimi): Fun/Ranked kökü gerçek terminal (WS ister) — `kabuk.test` gibi yer tutucu.
+jest.mock('../../../../sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../../../screens/ActivityScreen', () => bos('ch-activity'));
 jest.mock('../../../../navigations/ProfileNavigator', () => bos('ch-profile'));
 jest.mock('../../../../screens/LockScreen', () => () => null);

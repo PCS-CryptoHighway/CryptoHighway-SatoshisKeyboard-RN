@@ -6,7 +6,8 @@
  *   · ekran modülü kayıttan ÖNCE yüklense de `component` tanımlı (getter; A-24 ölçümü).
  */
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
-jest.mock('../../../../services/apiClient', () => ({ apiClient: {} }));
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
+jest.mock('../../../../services/apiClient', () => ({ ApiClient: jest.fn(), apiClient: {} }));
 jest.mock('../../../../providers/WebSocketProvider/WebSocketProvider', () => ({
   useWebSocket: () => ({ subscribeMessages: () => () => undefined }),
 }));

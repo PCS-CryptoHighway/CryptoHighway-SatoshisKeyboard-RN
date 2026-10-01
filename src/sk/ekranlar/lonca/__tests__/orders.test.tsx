@@ -12,7 +12,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 
 const mockAg: { yanit: (y: string, p: string, g?: unknown) => Promise<unknown> } = { yanit: () => Promise.resolve({}) };
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
 jest.mock('../../../../services/apiClient', () => ({
+  ApiClient: jest.fn(),
   apiClient: {
     get: (p: string) => mockAg.yanit('GET', p),
     post: (p: string, g?: unknown) => mockAg.yanit('POST', p, g),

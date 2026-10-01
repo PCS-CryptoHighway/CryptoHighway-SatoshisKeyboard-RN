@@ -23,7 +23,9 @@ const mockCevap = (m: string, yol: string, govde?: unknown): Promise<Yanit> => {
   const y = mockYanitlar[`${m} ${yol}`];
   return Promise.resolve(typeof y === 'function' ? y(govde) : y ?? { error: { status: 404, message: 'yok' } });
 };
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
 jest.mock('../../../../services/apiClient', () => ({
+  ApiClient: jest.fn(),
   apiClient: {
     get: (yol: string) => mockCevap('GET', yol),
     post: (yol: string, govde?: unknown) => mockCevap('POST', yol, govde),

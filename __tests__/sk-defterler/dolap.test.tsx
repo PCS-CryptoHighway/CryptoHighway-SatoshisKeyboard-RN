@@ -28,7 +28,8 @@ jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   }),
 }));
 const mockGet = jest.fn();
-jest.mock('../../src/services/apiClient', () => ({ apiClient: { get: (...a: unknown[]) => mockGet(...a) } }));
+// RN-2: `kayit.ts` 12 grubu yükler → mağaza › `caravan.service` açılışta `new ApiClient`; sahte yalnız sınıfı yüklenebilir kılar (davranış yok).
+jest.mock('../../src/services/apiClient', () => ({ ApiClient: jest.fn(), apiClient: { get: (...a: unknown[]) => mockGet(...a) } }));
 
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { dt, dtf, dtVarMi } from '../../src/sk/ekranlar/defterler/ortak/metin';
