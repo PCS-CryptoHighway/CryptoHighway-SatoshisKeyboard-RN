@@ -37,7 +37,7 @@ import { ONBOARDING, type KimlikSeti, type OnboardingNoktasi } from './icerik';
 import { buyuk, metin } from './dil';
 import { metinA, renk } from './renk';
 import { RehberIkon } from './ikon';
-import { aralik, inter, mono } from './bilesenler';
+import { O, aralik, inter, mono } from './bilesenler';
 import { huni } from './huni';
 
 const LOGO = require('../../../assets/images/cryptohighway.png');
@@ -46,49 +46,49 @@ const SON = ONBOARDING.sayfaSayisi - 1;
 const BANT_YAYI = yay({ response: 0.55, dampingFraction: 0.82 });
 
 const Nokta: React.FC<{ t: Tema; n: OnboardingNoktasi }> = ({ t, n }) => (
-  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-    <View style={{ width: 28, alignItems: 'center' }}>
+  <View style={[O.satir, O.bosluk12]}>
+    <View style={stil.noktaIkonu}>
       <RehberIkon ad={n.ikon} boy={16} renk={renk(n.renk, t)} />
     </View>
-    <Text style={[inter(14, 'medium'), { color: metinA(t, 0.85), flex: 1 }]}>{metin(n.metin)}</Text>
+    <Text style={[inter(14, 'medium'), O.esnek, { color: metinA(t, 0.85) }]}>{metin(n.metin)}</Text>
   </View>
 );
 
 /** Üst etiket — `.rdlYazi(.bolum)` (yerele duyarlı büyük harf). */
 const Ust: React.FC<{ t: Tema; yazi: string; renkDizesi: string }> = ({ t, yazi, renkDizesi }) => (
-  <Text style={[t.yazi.bolum, { textTransform: 'none', color: renkDizesi, textAlign: 'center' }]}>{buyuk(yazi)}</Text>
+  <Text style={[t.yazi.bolum, O.donusumYok, O.ortaYazi, { color: renkDizesi }]}>{buyuk(yazi)}</Text>
 );
 
 const HosgeldinSayfasi: React.FC<{ t: Tema }> = ({ t }) => {
   const h = ONBOARDING.hosgeldin;
   return (
     <View style={stil.sayfa}>
-      <Image source={LOGO} style={{ width: 220, height: 220 }} resizeMode="contain" />
-      <View style={{ gap: 8, alignItems: 'center' }}>
+      <Image source={LOGO} style={stil.logo} resizeMode="contain" />
+      <View style={[O.bosluk8, O.ortala]}>
         <Ust t={t} yazi={metin(h.ust)} renkDizesi={renk('brandCyan', t, 0.85)} />
         <Text style={[inter(32, 'bold'), { color: renk('brandCyan', t) }]}>{metin(h.ad)}</Text>
-        <Text style={[inter(16, 'medium'), { color: t.renk.metin, textAlign: 'center' }]}>{metin(h.slogan)}</Text>
+        <Text style={[inter(16, 'medium'), O.ortaYazi, { color: t.renk.metin }]}>{metin(h.slogan)}</Text>
       </View>
       {/* ÜÇ VAAT — %95 bu ekrandan atlıyordu; vaat herkesin gördüğü yerde. */}
-      <View style={{ gap: 4, paddingHorizontal: 24 }}>
+      <View style={stil.vaatler}>
         {h.vaatler.map(v => (
-          <Text key={v.a} style={[inter(14, 'medium'), { color: metinA(t, 0.9), textAlign: 'center' }]}>{metin(v)}</Text>
+          <Text key={v.a} style={[inter(14, 'medium'), O.ortaYazi, { color: metinA(t, 0.9) }]}>{metin(v)}</Text>
         ))}
       </View>
-      <Text style={[inter(13, 'regular'), { color: t.renk.soluk, textAlign: 'center', paddingHorizontal: 24 }]}>{metin(h.konum)}</Text>
+      <Text style={[inter(13, 'regular'), O.ortaYazi, stil.konum, { color: t.renk.soluk }]}>{metin(h.konum)}</Text>
     </View>
   );
 };
 
 const KavramSayfasi: React.FC<{ t: Tema; s: (typeof ONBOARDING.sayfalar)[number] }> = ({ t, s }) => (
-  <View style={[stil.sayfa, { gap: 20 }]}>
+  <View style={[stil.sayfa, stil.bosluk20]}>
     <RehberIkon ad={s.ikon} boy={80} renk={renk(s.gradyan[0], t)} gradyan={[renk(s.gradyan[0], t), renk(s.gradyan[1], t)]} />
-    <View style={{ gap: 8, alignItems: 'center' }}>
+    <View style={[O.bosluk8, O.ortala]}>
       <Ust t={t} yazi={metin(s.ust)} renkDizesi={renk(s.ustRenk, t, 0.85)} />
-      <Text style={[inter(24, 'bold'), { color: t.renk.metin, textAlign: 'center' }]}>{metin(s.baslik)}</Text>
-      <Text style={[inter(14, 'medium'), { color: renk(s.altRenk, t), textAlign: 'center' }]}>{metin(s.alt)}</Text>
+      <Text style={[inter(24, 'bold'), O.ortaYazi, { color: t.renk.metin }]}>{metin(s.baslik)}</Text>
+      <Text style={[inter(14, 'medium'), O.ortaYazi, { color: renk(s.altRenk, t) }]}>{metin(s.alt)}</Text>
     </View>
-    <View style={{ gap: 12, alignSelf: 'stretch', paddingHorizontal: 24 }}>
+    <View style={stil.noktalar}>
       {s.noktalar.map((n, i) => (
         <Nokta key={i} t={t} n={n} />
       ))}
@@ -102,14 +102,10 @@ const DoktrinBandi: React.FC<{ t: Tema; k: KimlikSeti; deger: Animated.Value }> 
   return (
     <Animated.View
       testID={`onboarding-doktrin-${k.ad}`}
-      style={{
-        opacity: deger,
-        transform: [{ translateY: deger.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }],
-        shadowColor: vurgu,
-        shadowOpacity: 0.18,
-        shadowRadius: 10,
-        shadowOffset: { width: 0, height: 0 },
-      }}
+      style={[
+        stil.bantGolgesi,
+        { opacity: deger, shadowColor: vurgu, transform: [{ translateY: deger.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] },
+      ]}
     >
       <LinearGradient
         colors={[renk(k.orta, t, 0.95), renk(k.alt, t, 0.75)]}
@@ -117,7 +113,7 @@ const DoktrinBandi: React.FC<{ t: Tema; k: KimlikSeti; deger: Animated.Value }> 
         end={{ x: 1, y: 0.5 }}
         style={[stil.bant, { borderColor: renk(k.vurgu, t, 0.28) }]}
       >
-        <View style={{ width: 50, height: 50, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={stil.motif}>
           <Svg width={50} height={50} style={StyleSheet.absoluteFill}>
             <Defs>
               <RadialGradient id={`r${k.ad}`} cx="25" cy="25" r="26" gradientUnits="userSpaceOnUse">
@@ -129,7 +125,7 @@ const DoktrinBandi: React.FC<{ t: Tema; k: KimlikSeti; deger: Animated.Value }> 
           </Svg>
           <RehberIkon ad={k.motif} boy={20} renk={vurgu} />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={[O.esnek, O.bosluk2]}>
           <Text style={[mono(14, 900), aralik(2), { color: vurgu }]}>{k.unvan}</Text>
           <Text style={[inter(11, 'medium'), { color: metinA(t, 0.75) }]}>{k.doktrin}</Text>
         </View>
@@ -170,17 +166,17 @@ const YeminSayfasi: React.FC<{ t: Tema; gorunur: boolean; azalt: boolean }> = ({
 
   const a = ONBOARDING.ant;
   return (
-    <View style={[stil.sayfa, { gap: 16 }]}>
-      <Animated.View style={{ gap: 6, alignItems: 'center', opacity: baslik }}>
+    <View style={[stil.sayfa, stil.bosluk16]}>
+      <Animated.View style={[stil.yeminBasligi, { opacity: baslik }]}>
         <Ust t={t} yazi={metin(a.ust)} renkDizesi={t.renk.soluk} />
-        <Text style={[inter(24, 'bold'), { color: t.renk.metin, textAlign: 'center' }]}>{metin(a.baslik)}</Text>
+        <Text style={[inter(24, 'bold'), O.ortaYazi, { color: t.renk.metin }]}>{metin(a.baslik)}</Text>
       </Animated.View>
-      <View style={{ gap: 12, alignSelf: 'stretch', paddingHorizontal: 20, paddingTop: 6 }}>
+      <View style={stil.bantlar}>
         {a.setler.map((k, i) => (
           <DoktrinBandi key={k.ad} t={t} k={k} deger={bantlar[i]} />
         ))}
       </View>
-      <Animated.Text style={[inter(11, 'medium'), { color: t.renk.soluk, textAlign: 'center', paddingHorizontal: 32, paddingTop: 4, opacity: not }]}>
+      <Animated.Text style={[inter(11, 'medium'), O.ortaYazi, stil.yeminNotu, { color: t.renk.soluk, opacity: not }]}>
         {metin(a.not)}
       </Animated.Text>
     </View>
@@ -240,11 +236,11 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
   };
 
   return (
-    <View testID="onboarding" style={{ flex: 1, backgroundColor: t.renk.zemin, paddingTop: insets.top }}>
+    <View testID="onboarding" style={[O.esnek, { backgroundColor: t.renk.zemin, paddingTop: insets.top }]}>
       {/* Atla — her zaman (son sayfa hariç); oyuncu tuzağa düşmez. */}
-      <View style={{ height: 44, flexDirection: 'row', justifyContent: 'flex-end' }}>
+      <View style={stil.ustSerit}>
         {sayfa < SON ? (
-          <Pressable testID="onboarding-atla" accessibilityRole="button" onPress={atla} style={{ paddingRight: 20, paddingTop: 16 }}>
+          <Pressable testID="onboarding-atla" accessibilityRole="button" onPress={atla} style={stil.atla}>
             <Text style={[inter(14, 'medium'), { color: t.renk.soluk }]}>{metin(ONBOARDING.atla)}</Text>
           </Pressable>
         ) : null}
@@ -256,7 +252,7 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={kaydirmaBitti}
-        style={{ flex: 1 }}
+        style={O.esnek}
       >
         <View style={{ width }}>
           <HosgeldinSayfasi t={t} />
@@ -270,18 +266,18 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
           <YeminSayfasi t={t} gorunur={sayfa === SON} azalt={azalt} />
         </View>
       </ScrollView>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, paddingBottom: 20 }}>
+      <View style={stil.noktaSirasi}>
         {noktalar.map((d, i) => (
           <Animated.View
             key={i}
             testID={`onboarding-nokta-${i}`}
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: 4,
-              backgroundColor: d.interpolate({ inputRange: [0, 1], outputRange: [renk('colorTextDark', t, 0.25), renk('brandCyan', t)] }),
-              transform: [{ scale: d.interpolate({ inputRange: [0, 1], outputRange: [1, 1.2] }) }],
-            }}
+            style={[
+              stil.sayfaNoktasi,
+              {
+                backgroundColor: d.interpolate({ inputRange: [0, 1], outputRange: [renk('colorTextDark', t, 0.25), renk('brandCyan', t)] }),
+                transform: [{ scale: d.interpolate({ inputRange: [0, 1], outputRange: [1, 1.2] }) }],
+              },
+            ]}
           />
         ))}
       </View>
@@ -290,7 +286,7 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
         testID="onboarding-cta"
         accessibilityRole="button"
         onPress={cta}
-        style={({ pressed }) => ({ alignSelf: 'center', paddingBottom: 40 + insets.bottom, opacity: pressed ? 0.85 : 1 })}
+        style={({ pressed }) => [stil.ctaKutu, { paddingBottom: 40 + insets.bottom, opacity: pressed ? 0.85 : 1 }]}
       >
         <LinearGradient
           colors={[renk('brandCyan', t), renk('brandBlue', t)]}
@@ -307,6 +303,23 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
 
 const stil = StyleSheet.create({
   sayfa: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 24, paddingHorizontal: 20 },
+  bosluk20: { gap: 20 },
+  bosluk16: { gap: 16 },
+  logo: { width: 220, height: 220 },
+  vaatler: { gap: 4, paddingHorizontal: 24 },
+  konum: { paddingHorizontal: 24 },
+  noktalar: { gap: 12, alignSelf: 'stretch', paddingHorizontal: 24 },
+  noktaIkonu: { width: 28, alignItems: 'center' },
+  bantGolgesi: { shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
+  motif: { width: 50, height: 50, alignItems: 'center', justifyContent: 'center' },
+  yeminBasligi: { gap: 6, alignItems: 'center' },
+  bantlar: { gap: 12, alignSelf: 'stretch', paddingHorizontal: 20, paddingTop: 6 },
+  yeminNotu: { paddingHorizontal: 32, paddingTop: 4 },
+  ustSerit: { height: 44, flexDirection: 'row', justifyContent: 'flex-end' },
+  atla: { paddingRight: 20, paddingTop: 16 },
+  noktaSirasi: { flexDirection: 'row', justifyContent: 'center', gap: 8, paddingBottom: 20 },
+  sayfaNoktasi: { width: 8, height: 8, borderRadius: 4 },
+  ctaKutu: { alignSelf: 'center' },
   bant: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, borderWidth: 1 },
   kilit: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, borderWidth: 1 },
   cta: { height: 60, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },

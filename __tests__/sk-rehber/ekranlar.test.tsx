@@ -91,7 +91,7 @@ const bas = async (r: R, id: string) => {
 };
 const metinler = (r: R) =>
   r.root
-    .findAll(n => n.type === 'Text' || (n.type as { displayName?: string })?.displayName === 'Text')
+    .findAll(n => (n.type as unknown) === 'Text' || (n.type as { displayName?: string })?.displayName === 'Text')
     .flatMap(n => (Array.isArray(n.props.children) ? n.props.children : [n.props.children]))
     .filter((c: unknown) => typeof c === 'string') as string[];
 const aktifRota = () => nav.getCurrentRoute()?.name;

@@ -21,7 +21,7 @@ import { his } from '../../kabuk/his';
 import { HUB, type RehberHedefi } from './icerik';
 import { buyuk, metin } from './dil';
 import { RehberIkon } from './ikon';
-import { Atmosfer, IkonDaire, inter } from './bilesenler';
+import { Atmosfer, IkonDaire, O, inter } from './bilesenler';
 import { LfaModBasligi } from './LfaModBasligi';
 import { LfaRehberi } from './LfaRehberi';
 import { SeriRehberi } from './SeriRehberi';
@@ -52,7 +52,7 @@ export const RehberHub: React.FC = () => {
   const [secili, setSecili] = useState<RehberHedefi | null>(null);
   const kapat = () => setSecili(null);
   return (
-    <View testID="rehber-hub" style={{ flex: 1, paddingTop: insets.top }}>
+    <View testID="rehber-hub" style={[O.esnek, { paddingTop: insets.top }]}>
       <Atmosfer t={t} />
       {/* Kabuğun itilen ekran çubuğu (`SkBosKokEkrani`) ile AYNI rol: geri + bölüm yazısıyla ad. */}
       <View style={[stil.cubuk, { borderBottomColor: t.renk.cizgi }]}>
@@ -69,7 +69,7 @@ export const RehberHub: React.FC = () => {
         >
           <SkYazi rol="bolum" renk={t.renk.metin}>‹</SkYazi>
         </Pressable>
-        <SkYazi rol="bolum" renk={t.renk.metin} tekSatir style={{ flex: 1, textTransform: 'none' }}>
+        <SkYazi rol="bolum" renk={t.renk.metin} tekSatir style={[O.esnek, O.donusumYok]}>
           {buyuk(metin(HUB.navBaslik))}
         </SkYazi>
       </View>
@@ -90,7 +90,7 @@ export const RehberHub: React.FC = () => {
             style={({ pressed }) => [stil.satir, { backgroundColor: t.renk.kart, opacity: pressed ? 0.85 : 1 }]}
           >
             <IkonDaire t={t} ikon={g.ikon} renkAdi={g.renk} cap={46} boy={20} />
-            <View style={{ flex: 1, gap: 2 }}>
+            <View style={[O.esnek, O.bosluk2]}>
               <Text style={[inter(14, 'bold'), { color: t.renk.metin }]}>{metin(g.baslik)}</Text>
               <Text style={[inter(12, 'medium'), { color: t.renk.soluk }]}>{metin(g.alt)}</Text>
             </View>

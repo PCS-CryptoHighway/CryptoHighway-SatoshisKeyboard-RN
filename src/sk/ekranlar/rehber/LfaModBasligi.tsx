@@ -22,7 +22,7 @@ import { LFA_MODLARI, LFA_MOD_GRUPLARI, LFA_MOD_SECIM_BASLIGI, type LfaModu } fr
 import { buyuk, metin } from './dil';
 import { renk } from './renk';
 import { RehberIkon } from './ikon';
-import { Atmosfer, inter } from './bilesenler';
+import { Atmosfer, O, inter } from './bilesenler';
 
 const IkonHalkasi: React.FC<{ t: Tema; ikon: string }> = ({ t, ikon }) => (
   <View style={[stil.halka, { backgroundColor: renk('brandCyan', t, 0.15) }]}>
@@ -52,8 +52,8 @@ export const LfaModBasligi: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
         style={({ pressed }) => [stil.kart, { backgroundColor: t.renk.kart, opacity: pressed ? 0.85 : 1 }]}
       >
         <IkonHalkasi t={t} ikon={mod.ikon} />
-        <View style={{ flex: 1, gap: 2 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={[O.esnek, O.bosluk2]}>
+          <View style={O.satir}>
             <Text style={[inter(13, 'semibold'), { color: t.renk.metin }]}>{mod.baslik}</Text>
             <RehberIkon ad="chevron.right" boy={16} renk={soluk} />
           </View>
@@ -61,13 +61,13 @@ export const LfaModBasligi: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
         </View>
       </Pressable>
       <Modal visible={acik} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setAcik(false)}>
-        <View testID="rehber-lfa-mod-secimi" style={{ flex: 1 }}>
+        <View testID="rehber-lfa-mod-secimi" style={O.esnek}>
           <Atmosfer t={t} />
           <Text style={[inter(16, 'semibold'), stil.secimBasligi, { color: t.renk.metin }]}>{metin(LFA_MOD_SECIM_BASLIGI)}</Text>
-          <View style={{ gap: 8, paddingHorizontal: 16 }}>
+          <View style={stil.gruplar}>
             {LFA_MOD_GRUPLARI.map(([grup, modlar]) => (
-              <View key={grup.a} style={{ gap: 8 }}>
-                <Text style={[t.yazi.satir, { textTransform: 'none', color: soluk, paddingTop: 4 }]}>{buyuk(metin(grup))}</Text>
+              <View key={grup.a} style={O.bosluk8}>
+                <Text style={[t.yazi.satir, O.donusumYok, stil.grup, { color: soluk }]}>{buyuk(metin(grup))}</Text>
                 {modlar.map(m => {
                   const secili = m === simdiki;
                   const d = LFA_MODLARI[m];
@@ -92,7 +92,7 @@ export const LfaModBasligi: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
                       ]}
                     >
                       <IkonHalkasi t={t} ikon={d.ikon} />
-                      <View style={{ flex: 1, gap: 2 }}>
+                      <View style={[O.esnek, O.bosluk2]}>
                         <Text style={[inter(14, 'bold'), { color: secili ? renk('brandCyan', t) : t.renk.metin }]}>{d.baslik}</Text>
                         <Text style={[inter(12, 'medium'), { color: soluk }]}>{metin(d.alt)}</Text>
                       </View>
@@ -113,5 +113,7 @@ const stil = StyleSheet.create({
   halka: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   kart: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, marginHorizontal: 16, marginTop: 12 },
   secimBasligi: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 12 },
+  gruplar: { gap: 8, paddingHorizontal: 16 },
+  grup: { paddingTop: 4 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
 });

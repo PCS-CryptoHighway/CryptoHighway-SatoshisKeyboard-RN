@@ -3,22 +3,22 @@
  * Sıra oyuncunun yaşadığı sıra: KAPI → maliyet → oran → yol → kayıp → şeffaflık → çıkış.
  */
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTema } from '../../tema';
 import { FORGE } from './icerik';
 import { metin } from './dil';
-import { Atmosfer, BolumBasligi, CerceveliDugme, Kahraman, RehberBasligi, SatirKarti, inter } from './bilesenler';
+import { Atmosfer, BolumBasligi, CerceveliDugme, Kahraman, O, RehberBasligi, SatirKarti, inter } from './bilesenler';
 
 export const ForgeRehberi: React.FC<{ kapat: () => void }> = ({ kapat }) => {
   const t = useTema();
   return (
-    <View testID="rehber-forge" style={{ flex: 1 }}>
+    <View testID="rehber-forge" style={O.esnek}>
       <Atmosfer t={t} />
       <RehberBasligi t={t} baslik={FORGE.baslik} kapat={kapat} />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 20, paddingBottom: 40 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={O.govde20}>
         <Kahraman t={t} {...FORGE.kahraman} bosluk={12} yatay={24} />
         {FORGE.bolumler.map(b => (
-          <View key={b.baslik.a} style={{ gap: 12, paddingHorizontal: 16 }}>
+          <View key={b.baslik.a} style={O.bolum}>
             <BolumBasligi t={t} baslik={b.baslik} alt={b.alt} baslikPunto={16} altPunto={12} dikey={2} />
             {b.satirlar.map((s, i) => (
               <SatirKarti key={i} t={t} satir={s} cap={40} ikonBoy={16} aciklamaPunto={12} aciklamaAlfa={0.6} dikey={2} />
@@ -26,11 +26,15 @@ export const ForgeRehberi: React.FC<{ kapat: () => void }> = ({ kapat }) => {
           </View>
         ))}
         {/* K-D — sayfanın arkasında Forge açık; çıkış onu ADIYLA anar. */}
-        <View style={{ gap: 8, paddingTop: 8, paddingHorizontal: 16 }}>
-          <Text style={[inter(12, 'medium'), { color: t.renk.soluk, textAlign: 'center' }]}>{metin(FORGE.kapanis.satir)}</Text>
+        <View style={stil.kapanis}>
+          <Text style={[inter(12, 'medium'), O.ortaYazi, { color: t.renk.soluk }]}>{metin(FORGE.kapanis.satir)}</Text>
           <CerceveliDugme t={t} yazi={FORGE.kapanis.dugme} bas={kapat} testID="rehber-forge-don" />
         </View>
       </ScrollView>
     </View>
   );
 };
+
+const stil = StyleSheet.create({
+  kapanis: { gap: 8, paddingTop: 8, paddingHorizontal: 16 },
+});
