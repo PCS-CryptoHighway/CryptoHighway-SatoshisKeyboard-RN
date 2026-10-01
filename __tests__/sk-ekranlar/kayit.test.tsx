@@ -16,6 +16,8 @@ const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../src/screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../src/screens/ProScreen', () => bos('ch-pro'));
 jest.mock('../../src/screens/TerminalScreen', () => bos('ch-terminal'));
+// A-9 (sk-birlesim3): Fun/Ranked kökü gerçek terminal (WS ister) — `kabuk.test` gibi yer tutucu.
+jest.mock('../../src/sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../src/screens/ActivityScreen', () => bos('ch-activity'));
 jest.mock('../../src/navigations/ProfileNavigator', () => bos('ch-profile'));
 jest.mock('../../src/screens/LockScreen', () => () => null);
