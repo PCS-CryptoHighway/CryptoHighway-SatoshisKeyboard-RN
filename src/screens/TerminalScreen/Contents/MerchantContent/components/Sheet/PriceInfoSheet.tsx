@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  StyleSheet,
   Pressable,
   ActivityIndicator,
 } from 'react-native';
@@ -10,7 +9,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../../utils/metrics';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { SheetAPI } from '../../../../../../store/sheetStore';
 import { Icon } from '../../../../../../components/Icon';
 import Spacer from '../../../../../../components/Spacer';
@@ -28,6 +28,8 @@ type PriceInfoSheet = {
 
 const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
 
   // Store state
   const selectedPair = useTerminalStore(s => s.selectedPair);
@@ -198,14 +200,14 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
             style={styles.closeButton}
             onPress={() => SheetAPI.close(id)}
           >
-            <Icon name="x" height={16} width={16} color={COLORS.white} />
+            <Icon name="x" height={16} width={16} color={r('metin', K.white)} />
           </Pressable>
         </View>
       </View>
       <Spacer height={verticalScale(40)} />
 
       {isPairsLoading ? (
-        <ActivityIndicator color={COLORS.primary} />
+        <ActivityIndicator color={r('vurgu', K.primary)} />
       ) : (
         <>
           <PriceInfoItem label={t('terminal.rate')} value={formattedRate} />
@@ -234,17 +236,19 @@ type PriceInfoRowProps = {
 const PriceInfoItem = ({
   label,
   value,
-  valueColor = COLORS.white,
+  valueColor,
 }: PriceInfoRowProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <View style={styles.priceInfoRow}>
       <Text style={styles.label}>{label}</Text>
-      <Text style={[styles.value, { color: valueColor }]}>{value}</Text>
+      <Text style={[styles.value, { color: valueColor ?? r('metin', K.white) }]}>{value}</Text>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
   },
@@ -255,7 +259,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: moderateScale(20),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   closeButton: {
     height: verticalScale(32),
@@ -264,7 +268,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-end',
     borderRadius: 100,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   priceInfoRow: {
     flexDirection: 'row',
@@ -275,11 +279,11 @@ const styles = StyleSheet.create({
   label: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   value: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-SemiBold',
     // color handled via props
   },
-});
+}));

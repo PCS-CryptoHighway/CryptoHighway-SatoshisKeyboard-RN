@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Spacer from '../../components/Spacer';
 import TerminalFilter from './components/TerminalFilter';
@@ -11,7 +12,7 @@ import CryptoContent from './Contents/CryptoContent';
 import { useTerminalStore } from './store/terminalStore';
 
 const TerminalScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const activeModule = useTerminalStore(state => state.activeModule);
 
   const content = useMemo(() => {
@@ -33,7 +34,7 @@ const TerminalScreen = () => {
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.background2,
+          backgroundColor: r('zemin', K.black2),
         },
       ]}
     >

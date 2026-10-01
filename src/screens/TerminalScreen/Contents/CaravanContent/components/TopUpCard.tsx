@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ActivityIndicator,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -13,7 +12,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import type { ICaravanTopUp } from '../../../../../services/caravan/caravan.type';
 import { Icon } from '../../../../../components/Icon';
 
@@ -41,10 +41,19 @@ const TopUpCard = ({
   onBuy,
 }: TopUpCardProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const isGold = topUp.currency === 'GOLD';
 
-  const accentColor = isGold ? COLORS.secondary : COLORS.cyan;
-  const bgColor = isGold ? `${COLORS.secondary}15` : `${COLORS.cyan}10`;
+  const accentColor = isGold
+    ? r('amber', K.secondary)
+    : r('vurgu', K.cyan);
+  const bgColor = isGold
+    ? r('amber', K.secondary + '15', 0.08)
+    : r('vurgu', K.cyan + '10', 0.06);
+  const buyBg = isGold
+    ? r('amber', K.secondary + '20', 0.12)
+    : r('vurgu', K.cyan + '20', 0.12);
 
   const backendPrice =
     topUp.defaultPrice && parseFloat(topUp.defaultPrice) > 0
@@ -92,7 +101,7 @@ const TopUpCard = ({
             disabled={isProcessing || !storeProduct}
             style={[
               styles.buyBtn,
-              { backgroundColor: `${accentColor}20` },
+              { backgroundColor: buyBg },
               !storeProduct && styles.buyBtnDisabled,
             ]}
           >
@@ -115,7 +124,7 @@ const TopUpCard = ({
 
 export default React.memo(TopUpCard);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     borderRadius: moderateScale(16),
     padding: moderateScale(14),
@@ -150,7 +159,7 @@ const styles = StyleSheet.create({
   price: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   priceLoader: {
     height: moderateScale(14),
@@ -158,7 +167,7 @@ const styles = StyleSheet.create({
   priceFallback: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   buyBtn: {
     paddingVertical: verticalScale(7),
@@ -179,4 +188,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
   },
-});
+}));

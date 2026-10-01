@@ -32,6 +32,7 @@ import { useAuthStore } from '../../../../../store/authStore';
 import { SheetAPI } from '../../../../../store/sheetStore';
 import { useConfettiStore } from '../../../../../store/confettiStore';
 import { getExecuteToastConfig } from '../utils/executeToast';
+import { useRenk } from '../../../../../sk/ekran/tema';
 import i18n from '../../../../../localization/i18n';
 
 export const CURRENT_SIGNAL_QUERY_KEY = ['signal', 'current'];
@@ -49,6 +50,7 @@ export const useCurrentSignal = () => {
 
 export const useExecuteSignal = () => {
   const queryClient = useQueryClient();
+  const r = useRenk();
   const queryKey = SIGNAL_POSITIONS_QUERY_KEY;
 
   return useMutation<ExecuteSignalData, AppError, void>({
@@ -60,7 +62,7 @@ export const useExecuteSignal = () => {
       return { previousPositions };
     },
     onSuccess: data => {
-      const config = getExecuteToastConfig(data.action);
+      const config = getExecuteToastConfig(data.action, r);
       SheetAPI.open(
         'notice',
         {

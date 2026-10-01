@@ -1,9 +1,9 @@
 import React, { useMemo, memo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import Svg, { Path, Circle, Line } from 'react-native-svg';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 interface RingChartProps {
   rightProgress?: number;
@@ -50,7 +50,8 @@ const createArcPath = (
 
 const RingChart: React.FC<RingChartProps> = memo(
   ({ rightProgress = 0.0, leftProgress = 0.0, label, value, valueColor, stateLabel, bottomLeftLabel, bottomRightLabel }) => {
-    const { theme } = useTheme();
+    const r = useRenk();
+    const styles = useStyles();
 
     const size = moderateScale(75);
     const tickPad = moderateScale(6); // padding for outward tick at top
@@ -142,6 +143,10 @@ const RingChart: React.FC<RingChartProps> = memo(
       });
     }, [centerX, centerY, radius]);
 
+    const trackColor = r('girdi', K.white20);
+    const gainColor = r('kazanc', K.pnlPositive);
+    const lossColor = r('zarar', K.error);
+
     const renderPath = (d: string, color: string, cap: 'round' | 'butt' = 'round') => {
       if (!d) return null;
       return (
@@ -160,19 +165,19 @@ const RingChart: React.FC<RingChartProps> = memo(
         <Svg width={svgSize} height={svgSize}>
           {paths.mappedLeft > paths.mappedRight ? (
             <>
-              {renderPath(paths.baseRightPath, '#FFFFFF33', 'butt')}
-              {renderPath(paths.rightPath, '#00B37A', 'butt')}
+              {renderPath(paths.baseRightPath, trackColor, 'butt')}
+              {renderPath(paths.rightPath, gainColor, 'butt')}
 
-              {renderPath(paths.baseLeftPath, '#FFFFFF33', 'butt')}
-              {renderPath(paths.leftPath, '#FB2C36', 'butt')}
+              {renderPath(paths.baseLeftPath, trackColor, 'butt')}
+              {renderPath(paths.leftPath, lossColor, 'butt')}
             </>
           ) : (
             <>
-              {renderPath(paths.baseLeftPath, '#FFFFFF33', 'butt')}
-              {renderPath(paths.leftPath, '#FB2C36', 'butt')}
+              {renderPath(paths.baseLeftPath, trackColor, 'butt')}
+              {renderPath(paths.leftPath, lossColor, 'butt')}
 
-              {renderPath(paths.baseRightPath, '#FFFFFF33', 'butt')}
-              {renderPath(paths.rightPath, '#00B37A', 'butt')}
+              {renderPath(paths.baseRightPath, trackColor, 'butt')}
+              {renderPath(paths.rightPath, gainColor, 'butt')}
             </>
           )}
 
@@ -184,7 +189,7 @@ const RingChart: React.FC<RingChartProps> = memo(
               y1={tick.y1}
               x2={tick.x2}
               y2={tick.y2}
-              stroke="#9AA1A4"
+              stroke={r('soluk', K.h9AA1A4)}
               strokeWidth={moderateScale(1)}
               strokeLinecap="round"
             />
@@ -193,23 +198,23 @@ const RingChart: React.FC<RingChartProps> = memo(
           {/* Needle indicator - tapered diamond */}
           <Path
             d={needlePath}
-            fill="#FFFFFF30"
+            fill={r('soluk', K.hFFFFFF30)}
           />
           <Circle
             cx={centerX}
             cy={centerY}
             r={moderateScale(1.5)}
-            fill="#FFFFFF30"
+            fill={r('soluk', K.hFFFFFF30)}
           />
         </Svg>
 
         {label && (
           <View style={styles.labelContainer}>
-            <Text style={[styles.label, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.label, { color: r('metin', K.white2) }]}>
               {label}
             </Text>
             {stateLabel && (
-              <Text style={[styles.stateLabel, { color: valueColor || theme.colors.onBackground }]}>
+              <Text style={[styles.stateLabel, { color: valueColor || r('metin', K.white2) }]}>
                 {stateLabel}
               </Text>
             )}
@@ -218,7 +223,7 @@ const RingChart: React.FC<RingChartProps> = memo(
 
         {/* Value at bottom gap */}
         {value && (
-          <Text style={[styles.bottomValue, { color: valueColor || theme.colors.onBackground }]}>
+          <Text style={[styles.bottomValue, { color: valueColor || r('metin', K.white2) }]}>
             {value}
           </Text>
         )}
@@ -228,7 +233,7 @@ const RingChart: React.FC<RingChartProps> = memo(
             style={[
               styles.arcLabel,
               styles.arcLabelLeft,
-              { color: '#9AA1A4' },
+              { color: r('soluk', K.h9AA1A4) },
             ]}
           >
             {bottomLeftLabel}
@@ -239,7 +244,7 @@ const RingChart: React.FC<RingChartProps> = memo(
             style={[
               styles.arcLabel,
               styles.arcLabelRight,
-              { color: '#9AA1A4' },
+              { color: r('soluk', K.h9AA1A4) },
             ]}
           >
             {bottomRightLabel}
@@ -264,7 +269,7 @@ const RingChart: React.FC<RingChartProps> = memo(
 
 export default RingChart;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -311,7 +316,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(8),
-    color: '#FFFFFF66',
+    color: r('solukIkincil', K.white40),
     bottom: verticalScale(-2),
   },
   scaleLabelLeft: {
@@ -320,4 +325,4 @@ const styles = StyleSheet.create({
   scaleLabelRight: {
     right: horizontalScale(-2),
   },
-});
+}));

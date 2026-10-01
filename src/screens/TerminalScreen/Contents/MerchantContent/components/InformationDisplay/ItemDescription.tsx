@@ -1,4 +1,4 @@
-import { StyleSheet, View, Pressable, Text } from 'react-native';
+import { View, Pressable, Text } from 'react-native';
 import {
   verticalScale,
   horizontalScale,
@@ -10,7 +10,8 @@ import { SheetAPI } from '../../../../../../store/sheetStore';
 import { useAppNavigation } from '../../../../../../hooks/useAppNavigation';
 
 import { useMarketSnapshot } from '../../../../../../hook/marketplace/marketplace.hook';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { Icon } from '../../../../../../components/Icon';
 import { useTranslation } from 'react-i18next';
 import PriceInfoSheet from '../Sheet/PriceInfoSheet';
@@ -22,6 +23,8 @@ import PriceInfoSheet from '../Sheet/PriceInfoSheet';
  */
 const ItemDescription = () => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const activeFilter = useTerminalStore(s => s.activeFilter);
   const orderMode = useTerminalStore(s => s.orderMode);
@@ -102,12 +105,12 @@ const ItemDescription = () => {
           <View style={styles.limitContainer}>
             <Text style={styles.limitText}>{t('terminal.limitTrigger')}</Text>
             <Text style={styles.limitValue}>
-              1 {itemName} <Text style={{ color: COLORS.white }}>=</Text>{' '}
+              1 {itemName} <Text style={{ color: r('metin', K.white) }}>=</Text>{' '}
               {formattedLimit}
             </Text>
           </View>
         </View>
-        <Icon name={'right'} height={12} width={12} color={COLORS.white40} />
+        <Icon name={'right'} height={12} width={12} color={r('solukIkincil', K.white40)} />
       </Pressable>
     );
   }
@@ -164,7 +167,7 @@ const ItemDescription = () => {
           <Icon name={'fire'} height={12} width={12} />
           <Text style={styles.fireText}>{t('terminal.gasless')}</Text>
         </View>
-        <Icon name={'right'} height={12} width={12} color={COLORS.white40} />
+        <Icon name={'right'} height={12} width={12} color={r('solukIkincil', K.white40)} />
       </View>
     </Pressable>
   );
@@ -172,7 +175,7 @@ const ItemDescription = () => {
 
 export default ItemDescription;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     minHeight: verticalScale(52),
     paddingVertical: verticalScale(6),
@@ -194,7 +197,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: moderateScale(8),
     padding: moderateScale(2),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     flexDirection: 'row',
     gap: horizontalScale(4),
   },
@@ -204,16 +207,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(8),
   },
   modeSwitchButtonActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   modeSwitchText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   modeSwitchTextActive: {
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   limitContainer: {
     flexDirection: 'row',
@@ -229,23 +232,23 @@ const styles = StyleSheet.create({
   limitText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginRight: horizontalScale(4),
   },
   limitValue: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Medium',
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   text: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   fireText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.fire,
+    color: r('kor', K.fire),
   },
   fireContainer: {
     flexDirection: 'row',
@@ -254,6 +257,6 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(5),
     paddingHorizontal: horizontalScale(8),
     borderRadius: moderateScale(8),
-    backgroundColor: COLORS.fire20,
+    backgroundColor: r('kor', K.fire20, 0.2),
   },
-});
+}));

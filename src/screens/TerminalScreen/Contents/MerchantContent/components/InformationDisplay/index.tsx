@@ -1,6 +1,7 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import PayAsset from './PayAsset';
-import { COLORS } from '../../../../../../theme/colors';
+import { useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import Display from './Display';
 import { Icon } from '../../../../../../components/Icon';
 import ReceiveAsset from './ReceiveAsset';
@@ -9,12 +10,13 @@ import { useTerminalStore } from '../../../../store/terminalStore';
 import { verticalScale } from '../../../../../../utils/metrics';
 
 const InformationDisplay = () => {
+  const r = useRenk();
   const toggleTradeMode = useTerminalStore(s => s.toggleTradeMode);
   const tradeMode = useTerminalStore(s => s.tradeMode);
 
   return (
     <>
-      <View style={[styles.topContainer, { backgroundColor: COLORS.black20 }]}>
+      <View style={[styles.topContainer, { backgroundColor: r('kart', K.black20) }]}>
         <PayAsset />
         <Display />
       </View>
@@ -26,7 +28,7 @@ const InformationDisplay = () => {
         />
       </Pressable>
       <View
-        style={[styles.bottomContainer, { backgroundColor: COLORS.black20 }]}
+        style={[styles.bottomContainer, { backgroundColor: r('kart', K.black20) }]}
       >
         <ReceiveAsset />
         <ItemDescription />

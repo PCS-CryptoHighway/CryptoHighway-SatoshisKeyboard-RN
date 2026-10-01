@@ -6,8 +6,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 interface MacroEnvironmentBarProps {
   value: number; // -1 to +1
@@ -22,7 +22,7 @@ const TICK_VALUES = [1.0, 0.5, 0, -0.5, -1.0];
 
 const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
   ({ value, label }) => {
-    const { theme } = useTheme();
+    const r = useRenk();
     const clamped = Math.max(-1, Math.min(1, value));
 
     const barMetrics = useMemo(() => {
@@ -48,7 +48,7 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
       <View style={styles.container}>
         {label && (
           <Text
-            style={[styles.label, { color: theme.colors.onBackground }]}
+            style={[styles.label, { color: r('metin', K.white2) }]}
             numberOfLines={2}
           >
             {label}
@@ -61,7 +61,7 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
             {TICK_VALUES.map(tick => (
               <Text
                 key={tick}
-                style={[styles.tickText, { color: COLORS.white40 }]}
+                style={[styles.tickText, { color: r('solukIkincil', K.white40) }]}
               >
                 {tick.toFixed(1)}
               </Text>
@@ -74,7 +74,7 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
           style={[
             styles.barContainer,
             {
-              backgroundColor: '#0F1F2657',
+              backgroundColor: r('girdi', K.h0F1F2657),
               position: 'absolute',
               bottom: verticalScale(3),
               alignSelf: 'center',
@@ -92,12 +92,12 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
               >
                 <Stop
                   offset="0%"
-                  stopColor={COLORS.primary}
+                  stopColor={r('kazanc', K.primary)}
                   stopOpacity="0.3"
                 />
                 <Stop
                   offset="100%"
-                  stopColor={COLORS.primary}
+                  stopColor={r('kazanc', K.primary)}
                   stopOpacity="1"
                 />
               </LinearGradient>
@@ -110,12 +110,12 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
               >
                 <Stop
                   offset="0%"
-                  stopColor={COLORS.error}
+                  stopColor={r('zarar', K.error)}
                   stopOpacity="0.3"
                 />
                 <Stop
                   offset="100%"
-                  stopColor={COLORS.error}
+                  stopColor={r('zarar', K.error)}
                   stopOpacity="1"
                 />
               </LinearGradient>
@@ -148,7 +148,7 @@ const MacroEnvironmentBar: React.FC<MacroEnvironmentBarProps> = memo(
                 alignSelf: 'center',
                 width: horizontalScale(55),
                 height: 0.5,
-                backgroundColor: '#9AA1A430',
+                backgroundColor: r('cizgi', K.h9AA1A430),
               }}
             />
           );

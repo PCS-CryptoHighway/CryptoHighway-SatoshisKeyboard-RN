@@ -1,11 +1,12 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import type { ITradePair } from '../../../../../services/marketplace/marketplace.types';
 
 type MarketItemCardProps = {
@@ -14,6 +15,7 @@ type MarketItemCardProps = {
 };
 
 const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
+  const styles = useStyles();
   const price = pair.lastPrice
     ? `$${parseFloat(pair.lastPrice).toFixed(2)}`
     : '—';
@@ -54,11 +56,11 @@ const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
 
 export default React.memo(MarketItemCard);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(16),
     paddingVertical: verticalScale(12),
     paddingHorizontal: horizontalScale(12),
@@ -75,7 +77,7 @@ const styles = StyleSheet.create({
     width: moderateScale(36),
     height: moderateScale(36),
     borderRadius: moderateScale(8),
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
   },
   info: {
     flex: 1,
@@ -84,16 +86,16 @@ const styles = StyleSheet.create({
   name: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   description: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   price: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

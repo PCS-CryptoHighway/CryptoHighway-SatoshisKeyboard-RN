@@ -1,7 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -14,22 +15,22 @@ type SignalEmptyStateProps = {
 
 const SignalEmptyState = ({ loading }: SignalEmptyStateProps) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
 
   if (loading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator color={theme.colors.primary} />
+        <ActivityIndicator color={r('vurgu', K.cyan)} />
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {t('signal.empty.title')}
       </Text>
-      <Text style={[styles.description, { color: theme.colors.text.muted2 }]}>
+      <Text style={[styles.description, { color: r('soluk', K.textMutedDark2) }]}>
         {t('signal.empty.description')}
       </Text>
     </View>

@@ -1,8 +1,8 @@
-import { View, Text, StyleSheet, Image } from 'react-native';
-import { COLORS } from '../../../../../../theme/colors';
+import { View, Text, Image } from 'react-native';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { verticalScale } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
-import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
 import { moderateScale, horizontalScale } from '../../../../../../utils/metrics';
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
@@ -20,7 +20,8 @@ import { getActiveDisplayBalance } from '../../../../../../utils/balance';
  * SELL modunda: Quote asset (USD veya Item)
  */
 const ReceiveAsset = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { data: wallet } = useWallet();
   const { data: userItemsData } = useUserItems();
 
@@ -144,10 +145,15 @@ const ReceiveAsset = () => {
           <View style={styles.assetNameContainer}>
             <Text style={styles.assetName}>{assetInfo.name}</Text>
             <Icon name="check-badge" height={12} width={12} />
-            <Icon name="right" height={12} width={12} color={COLORS.white} />
+            <Icon name="right" height={12} width={12} color={r('metin', K.white)} />
           </View>
           <View style={styles.balanceContainer}>
-            <Icon name="wallet" height={12} width={12} color={COLORS.white40} />
+            <Icon
+              name="wallet"
+              height={12}
+              width={12}
+              color={r('solukIkincil', K.white40)}
+            />
             <Text style={styles.balanceText}>
               {typeof assetInfo.ownedBalance === 'number' &&
               assetInfo.name === 'USD'
@@ -168,7 +174,7 @@ const ReceiveAsset = () => {
         <View style={{ alignItems: 'flex-end' }}>
           {quoteLoading ? (
             <Text
-              style={[styles.valueText, { color: theme.colors.text.muted3 }]}
+              style={[styles.valueText, { color: r('solukIkincil', K.textMutedDark3) }]}
             >
               Loading...
             </Text>
@@ -177,7 +183,7 @@ const ReceiveAsset = () => {
               style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
             >
               <Text
-                style={[styles.valueText, { color: theme.colors.text.muted3 }]}
+                style={[styles.valueText, { color: r('solukIkincil', K.textMutedDark3) }]}
               >
                 {formattedActualCost}
               </Text>
@@ -186,7 +192,10 @@ const ReceiveAsset = () => {
                   style={[
                     styles.valueText,
                     {
-                      color: diffPercentage > 0 ? COLORS.success : COLORS.error,
+                      color:
+                        diffPercentage > 0
+                          ? r('kazanc', K.success)
+                          : r('zarar', K.error),
                       fontSize: moderateScale(10),
                     },
                   ]}
@@ -205,11 +214,11 @@ const ReceiveAsset = () => {
 
 export default ReceiveAsset;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
     borderBottomWidth: 1,
-    borderColor: COLORS.white + '1A',
+    borderColor: r('cizgi', K.white10),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -236,7 +245,7 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
     marginLeft: horizontalScale(4),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   assetNameContainer: {
     flexDirection: 'row',
@@ -246,7 +255,7 @@ const styles = StyleSheet.create({
   assetName: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   rightSection: {
     alignItems: 'flex-end',
@@ -255,10 +264,10 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Bold',
     textAlign: 'right',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   valueText: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
   },
-});
+}));

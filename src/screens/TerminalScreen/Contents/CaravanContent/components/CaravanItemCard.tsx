@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Image,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -14,7 +13,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import type { ICaravanItem } from '../../../../../services/caravan/caravan.type';
 import { Icon } from '../../../../../components/Icon';
 
@@ -46,6 +46,8 @@ const CaravanItemCard = ({
   onBuy,
 }: CaravanItemCardProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
 
   const backendPrice =
     item.defaultPrice && parseFloat(item.defaultPrice) > 0
@@ -68,7 +70,7 @@ const CaravanItemCard = ({
           <Image source={{ uri: item.imageUrl }} style={styles.image} />
         ) : (
           <View style={styles.imagePlaceholder}>
-            <Icon name="box" size={28} color={COLORS.white40} />
+            <Icon name="box" size={28} color={r('solukIkincil', K.white40)} />
           </View>
         )}
 
@@ -80,7 +82,7 @@ const CaravanItemCard = ({
             <Icon
               name="clock-clockwise"
               size={12}
-              color={COLORS.textMutedDark5}
+              color={r('solukIkincil', K.textMutedDark5)}
             />
             <Text style={styles.timer}>
               {isExpired
@@ -94,7 +96,11 @@ const CaravanItemCard = ({
           {price ? (
             <Text style={styles.price}>{price}</Text>
           ) : !isIAPReady ? (
-            <ActivityIndicator size="small" color={COLORS.secondary} style={styles.priceLoader} />
+            <ActivityIndicator
+              size="small"
+              color={r('amber', K.secondary)}
+              style={styles.priceLoader}
+            />
           ) : (
             <Text style={styles.priceFallback}>—</Text>
           )}
@@ -107,7 +113,7 @@ const CaravanItemCard = ({
             ]}
           >
             {isProcessing ? (
-              <ActivityIndicator size="small" color={COLORS.secondary} />
+              <ActivityIndicator size="small" color={r('amber', K.secondary)} />
             ) : (
               <Text
                 style={[styles.buyLabel, isExpired && styles.buyLabelDisabled]}
@@ -124,9 +130,9 @@ const CaravanItemCard = ({
 
 export default React.memo(CaravanItemCard);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: moderateScale(16),
     padding: moderateScale(12),
     marginBottom: verticalScale(10),
@@ -145,7 +151,7 @@ const styles = StyleSheet.create({
     width: moderateScale(60),
     height: moderateScale(60),
     borderRadius: moderateScale(12),
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -156,7 +162,7 @@ const styles = StyleSheet.create({
   name: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   timerRow: {
     flexDirection: 'row',
@@ -166,7 +172,7 @@ const styles = StyleSheet.create({
   timer: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   rightSection: {
     alignItems: 'flex-end',
@@ -175,7 +181,7 @@ const styles = StyleSheet.create({
   price: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   priceLoader: {
     height: moderateScale(14),
@@ -183,10 +189,10 @@ const styles = StyleSheet.create({
   priceFallback: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   buyBtn: {
-    backgroundColor: `${COLORS.secondary}1A`,
+    backgroundColor: r('amber', K.secondary + '1A', 0.1),
     paddingVertical: verticalScale(6),
     paddingHorizontal: horizontalScale(14),
     borderRadius: moderateScale(8),
@@ -199,9 +205,9 @@ const styles = StyleSheet.create({
   buyLabel: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
-    color: COLORS.secondary,
+    color: r('amber', K.secondary),
   },
   buyLabelDisabled: {
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
-});
+}));

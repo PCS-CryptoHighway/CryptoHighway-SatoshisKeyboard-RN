@@ -27,8 +27,8 @@ import {
   IPosition,
   ITrades,
 } from '../../../../../../services/market/market.types';
-import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../../../../theme/colors';
+import { useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import {
   PositionCard,
@@ -65,7 +65,7 @@ const TradeListEmptyComponent = ({
   filter: 'positions' | 'orders' | 'trades';
   containerStyle?: ViewStyle;
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation(undefined, { keyPrefix: 'trades' });
 
   const getEmptyContent = () => {
@@ -97,11 +97,11 @@ const TradeListEmptyComponent = ({
 
   return (
     <View style={[emptyStyles.container, containerStyle]}>
-      <Text style={[emptyStyles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[emptyStyles.title, { color: r('metin', K.white2) }]}>
         {content.title}
       </Text>
       <Text
-        style={[emptyStyles.description, { color: theme.colors.text.muted2 }]}
+        style={[emptyStyles.description, { color: r('soluk', K.textMutedDark2) }]}
       >
         {content.desc}
       </Text>
@@ -122,7 +122,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     },
     ref,
   ) => {
-    const { theme } = useTheme();
+    const r = useRenk();
     const internalListRef = useRef<SectionList>(null);
 
     useImperativeHandle(
@@ -215,7 +215,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
       if (isLoading)
         return (
           <ActivityIndicator
-            color={theme.colors.tradeBuy}
+            color={r('kazanc', K.tradeBuy)}
             style={{ marginTop: 20 }}
           />
         );
@@ -224,7 +224,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           <Pressable onPress={() => refetch()}>
             <Text
               style={{
-                color: theme.colors.tradeSell,
+                color: r('zarar', K.tradeSell),
                 textAlign: 'center',
                 marginTop: 20,
               }}
@@ -249,20 +249,20 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     const ListFooter = useCallback(
       () =>
         isFetchingNextPage ? (
-          <ActivityIndicator color={theme.colors.tradeBuy} />
+          <ActivityIndicator color={r('kazanc', K.tradeBuy)} />
         ) : (
           <View style={{ height: 20 }} />
         ),
-      [isFetchingNextPage, theme.colors.tradeBuy],
+      [isFetchingNextPage, r],
     );
 
     const SectionHeader = useCallback(
       () => (
-        <View style={{ backgroundColor: theme.colors.background }}>
+        <View style={{ backgroundColor: r('zemin', K.black2) }}>
           {StickyHeaderComponent}
         </View>
       ),
-      [StickyHeaderComponent, theme.colors.background],
+      [StickyHeaderComponent, r],
     );
 
     return (
@@ -284,8 +284,8 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={'#FFFFFF'}
-            colors={['#FFFFFF']}
+            tintColor={r('metin', K.white)}
+            colors={[r('metin', K.white)]}
             progressBackgroundColor={'transparent'}
           />
         }

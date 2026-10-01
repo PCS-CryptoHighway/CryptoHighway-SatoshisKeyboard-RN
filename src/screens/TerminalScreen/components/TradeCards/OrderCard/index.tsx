@@ -8,7 +8,8 @@ import CardActions from '../shared/CardActions';
 import { useOrderCard } from './useOrderCard';
 import { useCloseOrder } from '../../../../../hook/market/market.hook';
 import { SheetAPI } from '../../../../../store/sheetStore';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type OrderCardProps = {
   id: string;
@@ -16,6 +17,7 @@ type OrderCardProps = {
 
 const OrderCard = ({ id }: OrderCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
+  const r = useRenk();
   const { order, formatted, isLoading } = useOrderCard(id);
   const { mutate: closeOrder } = useCloseOrder();
 
@@ -80,7 +82,7 @@ const OrderCard = ({ id }: OrderCardProps) => {
         rightLabel={t('estLiqPrice')}
         rightValue={formatted.liqPrice}
         rightSmallValue
-        rightValueColor={COLORS.secondary}
+        rightValueColor={r('amber', K.secondary)}
         last
       />
       <CardActions actions={actions} />

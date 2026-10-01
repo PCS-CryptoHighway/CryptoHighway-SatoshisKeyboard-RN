@@ -1,31 +1,34 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { verticalScale, moderateScale } from '../../../../../../utils/metrics';
-import { COLORS } from '../../../../../../theme/colors';
+import { useRenk, type RenkFn } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import { araligiCoz } from '../../../../../../providers/Price/araliklar';
 import Intervals from './Intervals';
 import FiyatGrafigi, { GrafikGorunumu } from './FiyatGrafigi';
 
 /** Terminal grafiğinin 1.3 görünümü (renkler ve ölçüler aynı). */
-const TERMINAL_GORUNUMU: GrafikGorunumu = {
+const terminalGorunumu = (r: RenkFn): GrafikGorunumu => ({
   arkaPlan: 'transparent',
-  yazi: '#FFFFFF99',
+  yazi: r('soluk', K.white60),
   izgara: null,
-  cizgi: '#20FFEA',
-  alanUst: 'rgba(0, 213, 190, 0.6)',
-  alanAlt: 'rgba(3, 24, 34, 0.2)',
-  artis: COLORS.tradeBuy,
-  dusus: COLORS.tradeSell,
-  artiIsaret: '#4B5563',
+  cizgi: r('vurgu', K.cyan),
+  alanUst: r('vurgu', K.a00D5BE_60, 0.6),
+  alanAlt: r('zemin', K.a031822_20, 0.2),
+  artis: r('kazanc', K.tradeBuy),
+  dusus: r('zarar', K.tradeSell),
+  artiIsaret: r('soluk', K.h4B5563),
   egri: true,
   yaziTipi: "'Inter', sans-serif",
   yaziBoyu: 10,
   sagBosluk: 10,
   gorunenCubuk: null,
-};
+});
 
 const Chart = () => {
+  const r = useRenk();
+  const gorunum = useMemo(() => terminalGorunumu(r), [r]);
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const selectedInterval = useCryptoContentStore(state => state.selectedInterval);
   const chartType = useCryptoContentStore(state => state.chartType);
@@ -40,7 +43,7 @@ const Chart = () => {
           sembol={selectedSymbol}
           aralik={araligiCoz(selectedInterval)}
           tip={chartType === 'candle' ? 'mum' : 'cizgi'}
-          gorunum={TERMINAL_GORUNUMU}
+          gorunum={gorunum}
         />
       </View>
     </View>

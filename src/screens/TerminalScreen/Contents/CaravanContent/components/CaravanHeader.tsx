@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useWallet } from '../../../../../hook/profile/profile.hook';
 import { useUserItem } from '../../../../../hook/inventory/inventory.hook';
@@ -9,12 +9,15 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { formatNumberWithSeparators } from '../../../../../utils/price';
 import { Icon } from '../../../../../components/Icon';
 
 const CaravanHeader = () => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const { data: wallet } = useWallet();
   const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
 
@@ -26,7 +29,7 @@ const CaravanHeader = () => {
   return (
     <View style={styles.container}>
       <View style={styles.titleRow}>
-        <Icon name="storefront" size={20} color={COLORS.secondary} />
+        <Icon name="storefront" size={20} color={r('amber', K.secondary)} />
         <Text style={styles.title}>{t('caravan.header.title')}</Text>
       </View>
       <Text style={styles.subtitle}>{t('caravan.header.subtitle')}</Text>
@@ -39,7 +42,7 @@ const CaravanHeader = () => {
           </Text>
         </View>
         <View style={[styles.balanceChip, styles.usdChip]}>
-          <Icon name="dollar" size={12} color={COLORS.cyan} />
+          <Icon name="dollar" size={12} color={r('vurgu', K.cyan)} />
           <Text style={styles.usdBalance}>${usdBalance}</Text>
         </View>
       </View>
@@ -49,7 +52,7 @@ const CaravanHeader = () => {
 
 export default React.memo(CaravanHeader);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: moderateScale(16),
     paddingBottom: verticalScale(16),
@@ -64,12 +67,12 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   subtitle: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
     marginBottom: verticalScale(8),
   },
   balanceRow: {
@@ -85,10 +88,10 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
   },
   goldChip: {
-    backgroundColor: `${COLORS.secondary}15`,
+    backgroundColor: r('amber', K.secondary + '15', 0.08),
   },
   usdChip: {
-    backgroundColor: `${COLORS.cyan}10`,
+    backgroundColor: r('vurgu', K.cyan + '10', 0.06),
   },
   goldEmoji: {
     fontSize: moderateScale(12),
@@ -96,11 +99,11 @@ const styles = StyleSheet.create({
   goldBalance: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
-    color: COLORS.secondary,
+    color: r('amber', K.secondary),
   },
   usdBalance: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

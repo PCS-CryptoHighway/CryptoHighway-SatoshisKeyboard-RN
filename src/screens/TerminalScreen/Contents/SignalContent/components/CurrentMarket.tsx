@@ -1,7 +1,6 @@
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { View, Text } from 'react-native';
 import { ICurrentSignal } from '../services/signal.types';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import TrendChart from './TrendChart';
 import RingChart from './RingChart';
@@ -11,14 +10,16 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type CurrentMarketProps = {
   signal: ICurrentSignal;
 };
 
 const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
 
   const mtpiValues = useMemo(() => {
@@ -58,16 +59,16 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
   const isLtpiPositive = (signal?.ltpiValue ?? 0) >= 0;
 
   return (
-    <View style={[styles.card, { backgroundColor: '#00000033' }]}>
+    <View style={[styles.card, { backgroundColor: r('kart', K.black20) }]}>
       {/* ── Top Section: Current Market = {marketTrend} + Slider ── */}
       <View style={styles.topSection}>
         <View style={styles.titleRow}>
           <Text
-            style={[styles.titleLabel, { color: theme.colors.onBackground }]}
+            style={[styles.titleLabel, { color: r('metin', K.white2) }]}
           >
             Current Market
           </Text>
-          <Text style={[styles.titleEquals, { color: COLORS.white40 }]}>
+          <Text style={[styles.titleEquals, { color: r('solukIkincil', K.white40) }]}>
             {' = '}
           </Text>
           <Text
@@ -76,8 +77,8 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
               {
                 color:
                   (signal?.trendValue ?? 0) >= 0
-                    ? theme.colors.primary
-                    : theme.colors.error,
+                    ? r('kazanc', K.cyan)
+                    : r('zarar', K.error),
               },
             ]}
           >
@@ -93,7 +94,12 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
       {/* ── Bottom Section: 3 Cards Row ── */}
       <View style={styles.cardsRow}>
         {/* Card 1: Macro Environment */}
-        <View style={[styles.indicatorCard, { backgroundColor: '#00000033' }]}>
+        <View
+          style={[
+            styles.indicatorCard,
+            { backgroundColor: r('girdi', K.black20) },
+          ]}
+        >
           <MacroEnvironmentBar
             value={parseFloat(signal.currentMarket) || 0}
             label={'Macro\nEnvironment'}
@@ -101,13 +107,18 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
         </View>
 
         {/* Card 2: Long LTPI */}
-        <View style={[styles.indicatorCard, { backgroundColor: '#00000033' }]}>
+        <View
+          style={[
+            styles.indicatorCard,
+            { backgroundColor: r('girdi', K.black20) },
+          ]}
+        >
           <Text
-            style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+            style={[styles.cardTitle, { color: r('metin', K.white2) }]}
           >
             Long
           </Text>
-          <Text style={[styles.cardSubtitle, { color: COLORS.white40 }]}>
+          <Text style={[styles.cardSubtitle, { color: r('solukIkincil', K.white40) }]}>
             Trend Probability Indicator
           </Text>
 
@@ -118,7 +129,11 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
               leftProgress={ltpiValues.left}
               label={t('signal.ltpi')}
               value={ltpiDisplayValue}
-              valueColor={isLtpiPositive ? '#00B37A' : '#FB2C36'}
+              valueColor={
+                isLtpiPositive
+                  ? r('kazanc', K.pnlPositive)
+                  : r('zarar', K.error)
+              }
               stateLabel={isLtpiPositive ? 'Positive' : 'Negative'}
               bottomLeftLabel="BEAR"
               bottomRightLabel="BULL"
@@ -127,13 +142,18 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
         </View>
 
         {/* Card 3: Medium MTPI */}
-        <View style={[styles.indicatorCard, { backgroundColor: '#00000033' }]}>
+        <View
+          style={[
+            styles.indicatorCard,
+            { backgroundColor: r('girdi', K.black20) },
+          ]}
+        >
           <Text
-            style={[styles.cardTitle, { color: theme.colors.onBackground }]}
+            style={[styles.cardTitle, { color: r('metin', K.white2) }]}
           >
             Medium
           </Text>
-          <Text style={[styles.cardSubtitle, { color: COLORS.white40 }]}>
+          <Text style={[styles.cardSubtitle, { color: r('solukIkincil', K.white40) }]}>
             Trend Probability Indicator
           </Text>
 
@@ -144,7 +164,11 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
               leftProgress={mtpiValues.left}
               label={t('signal.mtpi')}
               value={mtpiDisplayValue}
-              valueColor={isMtpiPositive ? '#00B37A' : '#FB2C36'}
+              valueColor={
+                isMtpiPositive
+                  ? r('kazanc', K.pnlPositive)
+                  : r('zarar', K.error)
+              }
               stateLabel={isMtpiPositive ? 'Positive' : 'Negative'}
               bottomLeftLabel="DOWN"
               bottomRightLabel="UP"
@@ -158,7 +182,7 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
 
 export default CurrentMarket;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     borderRadius: moderateScale(16),
     padding: moderateScale(12),
@@ -188,7 +212,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
     marginVertical: verticalScale(12),
   },
   cardsRow: {
@@ -223,4 +247,4 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(14),
     marginTop: verticalScale(4),
   },
-});
+}));

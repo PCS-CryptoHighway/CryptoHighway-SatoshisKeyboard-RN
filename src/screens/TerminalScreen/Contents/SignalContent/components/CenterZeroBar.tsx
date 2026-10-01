@@ -2,7 +2,8 @@ import React, { memo } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Svg, { Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { moderateScale } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 export type BarDirection = 'left' | 'right';
 
@@ -15,6 +16,7 @@ interface CenterZeroBarProps {
 
 const CenterZeroBar: React.FC<CenterZeroBarProps> = memo(
   ({ width, height, amount, direction }) => {
+    const r = useRenk();
     const clamped = Math.max(0, Math.min(1, amount));
     const fillWidth = (width / 2) * clamped;
 
@@ -38,17 +40,21 @@ const CenterZeroBar: React.FC<CenterZeroBarProps> = memo(
               x2="100%"
               y2="0%"
             >
-              <Stop offset="0%" stopColor={COLORS.black} stopOpacity="1" />
+              <Stop offset="0%" stopColor={r('derinlik', K.black)} stopOpacity="1" />
               <Stop
                 offset="100%"
-                stopColor={COLORS.primary}
+                stopColor={r('kazanc', K.primary)}
                 stopOpacity="0.5"
               />
             </LinearGradient>
 
             <LinearGradient id="leftGradient" x1="100%" y1="0%" x2="0%" y2="0%">
-              <Stop offset="0%" stopColor={COLORS.error} stopOpacity="0.5" />
-              <Stop offset="100%" stopColor={COLORS.black} stopOpacity="1" />
+              <Stop offset="0%" stopColor={r('zarar', K.error)} stopOpacity="0.5" />
+              <Stop
+                offset="100%"
+                stopColor={r('derinlik', K.black)}
+                stopOpacity="1"
+              />
             </LinearGradient>
           </Defs>
 
