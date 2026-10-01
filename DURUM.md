@@ -7,6 +7,7 @@ iOS `origin/sk` @ `4e6228de` `SK/Paket/**` (6 dosya, 1.306 satır) ve Server `sk
 | # | Alt adım | Kanıt |
 |---|---|---|
 | 1 | Çekirdek: `sozlesme.ts` (uçlar · çalışma anı çözücüleri · birim · oran biçimi · hata sınıflaması) · `servis.ts` (zustand, enjekte istemci, idempotent `openingId`) · dil aynası `araclar/ayna.mjs` → `dil/{en,tr}.json` (iOS 50 anahtar) | jest `src/sk/paket` 41/41 · tsc 0 · `ayna.mjs --dogrula` 🟢 |
+| 2 | Ekran: `SkPaketlerKoku` (dünya içine gömülebilir: `{dunya, altPay}`) + `SkPaketlerEkrani` (itilen) · `SkPaketKarti` · `SkOranTablosu` · `SkSandik` (550 ms tek atış) · `SkPaketSonucu` · `ortak.tsx` (`useTema()` rol yazısı, nadirlik rengi, ikon, his, depo bağlamı) · `rotalar.ts` (A-13 grup dosyası, henüz bağlı değil) | jest `src/sk/paket` 62/62 · mutasyon 8/8 🔴 (onay atlama · ağ hatasında kimlik düşmesi · sarsıntısız sonuç · süresiz geri alım · oran toplamı uyarısı · 404 sınıfı · çift dokunuş · bakiye tazeleme) · tsc 0 · eslint 0 |
 
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 

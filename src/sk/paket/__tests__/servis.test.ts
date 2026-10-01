@@ -190,7 +190,8 @@ describe('geri alım', () => {
     });
     await depo.getState().yukle();
     const a = await depo.getState().paketAc(depo.getState().paketler[0], 'gold');
-    const s = await depo.getState().geriSat((a as { deger: never }).deger);
+    if (!a.tamam) throw new Error('açılış düşmedi sanılıyordu');
+    const s = await depo.getState().geriSat(a.deger);
     expect(s).toEqual({ tamam: true, deger: { refund: 1020, currency: 'gold', balances: { gold: 2000 } } });
     expect(cagrilar.at(-2)).toEqual({ yol: '/sk/packs/rn-kimlik-1/sell-back', yontem: 'POST', govde: {} });
     expect(depo.getState().bakiye).toEqual({ gold: 2000 });
