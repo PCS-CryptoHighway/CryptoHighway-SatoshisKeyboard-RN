@@ -1,0 +1,1342 @@
+{
+  "_kaynak": {
+    "not": "ÜRETİLDİ — elle düzenlenmez. node src/sk/tema/sozlesme/uret.mjs",
+    "ios": [
+      "IOS/CryptoHighway/Extensions&Enums/SKTema.swift",
+      "IOS/CryptoHighway/Extensions&Enums/TemaYonetici.swift",
+      "IOS/CryptoHighway/Extensions&Enums/RDLYazi.swift",
+      "IOS/CryptoHighway/Extensions&Enums/RDLOlcu.swift",
+      "IOS/CryptoHighway/Extensions&Enums/RDLMotion.swift",
+      "IOS/CryptoHighway/Extensions&Enums/Color.swift",
+      "IOS/CryptoHighway/Assets.xcassets/Colors"
+    ],
+    "server": "Server/src/features/app/site.shell.ts"
+  },
+  "temalar": [
+    "default",
+    "simple",
+    "focus",
+    "pro",
+    "v",
+    "highway",
+    "phosphor",
+    "dojo",
+    "ledger"
+  ],
+  "gorunenAd": {
+    "default": "Default",
+    "simple": "Simple",
+    "focus": "Focus",
+    "pro": "Pro",
+    "v": "V",
+    "highway": "Highway",
+    "phosphor": "Phosphor",
+    "dojo": "Dōjō",
+    "ledger": "Ledger"
+  },
+  "palet": {
+    "default": {
+      "zemin": "031822",
+      "kart": "0A2230",
+      "kartOpaklik": 1,
+      "girdi": "062330",
+      "cizgi": "2DD4A8",
+      "cizgiOpaklik": 0.25,
+      "metin": "DBE7EE",
+      "soluk": "7D95A3",
+      "vurgu": "2DD4A8",
+      "kazanc": "2DD4A8",
+      "veri": "53EAFD",
+      "zarar": "FF7A6B",
+      "amber": "FFC24B",
+      "kor": "FF8A3D",
+      "menekse": "A78BFA",
+      "vurguUstu": "03231A"
+    },
+    "simple": {
+      "zemin": "FFFFFF",
+      "kart": "F4F4F5",
+      "kartOpaklik": 1,
+      "girdi": "EBEBED",
+      "cizgi": "000000",
+      "cizgiOpaklik": 0.14,
+      "metin": "111111",
+      "soluk": "707070",
+      "vurgu": "111111",
+      "kazanc": "0F9D6E",
+      "veri": "0F9D6E",
+      "zarar": "D6453D",
+      "amber": "4A4A4A",
+      "kor": "1F1F1F",
+      "menekse": "3A3A3A",
+      "vurguUstu": "FFFFFF"
+    },
+    "focus": {
+      "zemin": "FFFFFF",
+      "kart": "F4F4F5",
+      "kartOpaklik": 1,
+      "girdi": "EBEBED",
+      "cizgi": "000000",
+      "cizgiOpaklik": 0.14,
+      "metin": "111111",
+      "soluk": "707070",
+      "vurgu": "111111",
+      "kazanc": "2B2B2B",
+      "veri": "2B2B2B",
+      "zarar": "8D8D8D",
+      "amber": "4A4A4A",
+      "kor": "1F1F1F",
+      "menekse": "3A3A3A",
+      "vurguUstu": "FFFFFF"
+    },
+    "pro": {
+      "zemin": "121212",
+      "kart": "000000",
+      "kartOpaklik": 0.2,
+      "girdi": "2E2E2E",
+      "cizgi": "2DD4A8",
+      "cizgiOpaklik": 0.18,
+      "metin": "FFFFFF",
+      "soluk": "94A3B8",
+      "vurgu": "2DD4A8",
+      "kazanc": "10B981",
+      "veri": "53EAFD",
+      "zarar": "EF4444",
+      "amber": "F59E0B",
+      "kor": "F97316",
+      "menekse": "8B5CF6",
+      "vurguUstu": "020E14"
+    },
+    "v": {
+      "zemin": "0A0806",
+      "kart": "120E09",
+      "kartOpaklik": 1,
+      "girdi": "0F0B07",
+      "cizgi": "FFB000",
+      "cizgiOpaklik": 0.14,
+      "metin": "FFB000",
+      "soluk": "B57A00",
+      "vurgu": "FFB000",
+      "kazanc": "FFB000",
+      "veri": "8CC6D9",
+      "zarar": "FF5A1F",
+      "amber": "FFD166",
+      "kor": "FF5A1F",
+      "menekse": "C9A0FF",
+      "vurguUstu": "1A1200"
+    },
+    "highway": {
+      "zemin": "02121A",
+      "kart": "062230",
+      "kartOpaklik": 1,
+      "girdi": "041A25",
+      "cizgi": "FFC24B",
+      "cizgiOpaklik": 0.22,
+      "metin": "E6F1F5",
+      "soluk": "7FA0AD",
+      "vurgu": "2DD4A8",
+      "kazanc": "2DD4A8",
+      "veri": "53EAFD",
+      "zarar": "FF7A6B",
+      "amber": "FFC24B",
+      "kor": "FF8A3D",
+      "menekse": "A78BFA",
+      "vurguUstu": "03231A"
+    },
+    "phosphor": {
+      "zemin": "020A05",
+      "kart": "06140B",
+      "kartOpaklik": 1,
+      "girdi": "04100A",
+      "cizgi": "33FF66",
+      "cizgiOpaklik": 0.25,
+      "metin": "D9FFE0",
+      "soluk": "5F9E70",
+      "vurgu": "33FF66",
+      "kazanc": "33FF66",
+      "veri": "7DFFD0",
+      "zarar": "FF6B4A",
+      "amber": "B8FF5A",
+      "kor": "FFB347",
+      "menekse": "9DFFB0",
+      "vurguUstu": "02150A"
+    },
+    "dojo": {
+      "zemin": "070B1A",
+      "kart": "0F1530",
+      "kartOpaklik": 1,
+      "girdi": "0B1026",
+      "cizgi": "DAB2FF",
+      "cizgiOpaklik": 0.22,
+      "metin": "E8ECFF",
+      "soluk": "8B93B8",
+      "vurgu": "53EAFD",
+      "kazanc": "53EAFD",
+      "veri": "DAB2FF",
+      "zarar": "FF5D8F",
+      "amber": "DAB2FF",
+      "kor": "FF8A3D",
+      "menekse": "DAB2FF",
+      "vurguUstu": "06131A"
+    },
+    "ledger": {
+      "zemin": "0B0B0D",
+      "kart": "141417",
+      "kartOpaklik": 1,
+      "girdi": "0F0F12",
+      "cizgi": "FFC24B",
+      "cizgiOpaklik": 0.25,
+      "metin": "EFE9DC",
+      "soluk": "8C877A",
+      "vurgu": "FFC24B",
+      "kazanc": "FFC24B",
+      "veri": "9AD1FF",
+      "zarar": "FF6B6B",
+      "amber": "F0E6C8",
+      "kor": "FF9F43",
+      "menekse": "C7B4FF",
+      "vurguUstu": "2A1E00"
+    }
+  },
+  "acikKurali": {
+    "katsayi": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "esik": 0.5
+  },
+  "acik": {
+    "default": false,
+    "simple": true,
+    "focus": true,
+    "pro": false,
+    "v": false,
+    "highway": false,
+    "phosphor": false,
+    "dojo": false,
+    "ledger": false
+  },
+  "renkSemasi": {
+    "simple": "light",
+    "focus": "light",
+    "default": "dark",
+    "pro": "dark",
+    "v": "dark",
+    "highway": "dark",
+    "phosphor": "dark",
+    "dojo": "dark",
+    "ledger": "dark"
+  },
+  "lansmanSecicisi": [
+    "default",
+    "simple",
+    "focus"
+  ],
+  "acikTemaKapisiYesil": false,
+  "varsayilanTemaIOS": "pro",
+  "classicTema": "pro",
+  "aileAdlari": {
+    "sfMono": "SF Mono",
+    "inter": "Inter",
+    "sistem": "SF Pro"
+  },
+  "yaziSecimleri": {
+    "mono": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": null
+    },
+    "sans": {
+      "govde": "inter",
+      "baslik": "inter",
+      "etiket": "sfMono",
+      "eksikAile": null
+    },
+    "sansall": {
+      "govde": "inter",
+      "baslik": "inter",
+      "etiket": "inter",
+      "eksikAile": null
+    }
+  },
+  "yazi": {
+    "default": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": null
+    },
+    "highway": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": null
+    },
+    "simple": {
+      "govde": "sistem",
+      "baslik": "sistem",
+      "etiket": "sistem",
+      "eksikAile": null
+    },
+    "focus": {
+      "govde": "sistem",
+      "baslik": "sistem",
+      "etiket": "sistem",
+      "eksikAile": null
+    },
+    "pro": {
+      "govde": "inter",
+      "baslik": "inter",
+      "etiket": "sfMono",
+      "eksikAile": null
+    },
+    "v": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": "JetBrains Mono · Cinzel"
+    },
+    "phosphor": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": "Share Tech Mono · VT323"
+    },
+    "dojo": {
+      "govde": "inter",
+      "baslik": "inter",
+      "etiket": "sfMono",
+      "eksikAile": "Chakra Petch · Orbitron · Share Tech Mono"
+    },
+    "ledger": {
+      "govde": "sfMono",
+      "baslik": "sfMono",
+      "etiket": "sfMono",
+      "eksikAile": "IBM Plex Mono · Cormorant Garamond"
+    }
+  },
+  "olcu": {
+    "pro": {
+      "kartKosesi": 12,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "default": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "simple": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "focus": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "v": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "highway": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "phosphor": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "dojo": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    },
+    "ledger": {
+      "kartKosesi": 8,
+      "kartIcBosluk": 12,
+      "yogunKartIcBosluk": 10,
+      "dugmeKosesi": 6,
+      "tusKosesi": 8,
+      "rozetYuksekligi": 18,
+      "bilgiCapi": 16
+    }
+  },
+  "olcuSabit": {
+    "altBarPayi": 92,
+    "cipKosesi": 4
+  },
+  "yaziRolleri": {
+    "bolum": {
+      "punto": 10,
+      "aralikEm": null,
+      "aralik": 1,
+      "buyukHarf": true,
+      "agirlik": 900,
+      "aile": "etiket"
+    },
+    "satir": {
+      "punto": 9,
+      "aralikEm": null,
+      "aralik": 1,
+      "buyukHarf": true,
+      "agirlik": 900,
+      "aile": "etiket"
+    },
+    "eylem": {
+      "punto": 10,
+      "aralikEm": null,
+      "aralik": 1.5,
+      "buyukHarf": true,
+      "agirlik": 900,
+      "aile": "etiket"
+    },
+    "ad": {
+      "punto": 10,
+      "aralikEm": null,
+      "aralik": 1,
+      "buyukHarf": false,
+      "agirlik": 900,
+      "aile": "etiket"
+    },
+    "mantra": {
+      "punto": 9,
+      "aralikEm": null,
+      "aralik": 1.5,
+      "buyukHarf": false,
+      "agirlik": 900,
+      "aile": "etiket"
+    },
+    "etiket": {
+      "punto": 10,
+      "aralikEm": 0.22,
+      "aralik": 2.2,
+      "buyukHarf": true,
+      "agirlik": 400,
+      "aile": "etiket"
+    },
+    "rozet": {
+      "punto": 10,
+      "aralikEm": 0.15,
+      "aralik": 1.5,
+      "buyukHarf": true,
+      "agirlik": 700,
+      "aile": "etiket"
+    },
+    "dugme": {
+      "punto": 12,
+      "aralikEm": 0.15,
+      "aralik": 1.8,
+      "buyukHarf": true,
+      "agirlik": 700,
+      "aile": "etiket"
+    },
+    "tus": {
+      "punto": 15,
+      "aralikEm": 0.2,
+      "aralik": 3,
+      "buyukHarf": true,
+      "agirlik": 700,
+      "aile": "etiket"
+    },
+    "kartBasligi": {
+      "punto": 14,
+      "aralikEm": 0.04,
+      "aralik": 0.56,
+      "buyukHarf": false,
+      "agirlik": 700,
+      "aile": "baslik"
+    },
+    "buyukDeger": {
+      "punto": 18,
+      "aralikEm": null,
+      "aralik": 0,
+      "buyukHarf": false,
+      "agirlik": 700,
+      "aile": "govde"
+    },
+    "ekranDegeri": {
+      "punto": 20,
+      "aralikEm": null,
+      "aralik": 0,
+      "buyukHarf": false,
+      "agirlik": 700,
+      "aile": "govde"
+    },
+    "satirMetni": {
+      "punto": 12,
+      "aralikEm": null,
+      "aralik": 0,
+      "buyukHarf": false,
+      "agirlik": 400,
+      "aile": "govde"
+    },
+    "bilgi": {
+      "punto": 10,
+      "aralikEm": null,
+      "aralik": 0,
+      "buyukHarf": false,
+      "agirlik": 400,
+      "aile": "govde"
+    },
+    "istem": {
+      "punto": 12,
+      "aralikEm": 0.3,
+      "aralik": 3.6,
+      "buyukHarf": true,
+      "agirlik": 400,
+      "aile": "etiket"
+    },
+    "sonucDegeri": {
+      "punto": 30,
+      "aralikEm": null,
+      "aralik": 0,
+      "buyukHarf": false,
+      "agirlik": 700,
+      "aile": "govde"
+    }
+  },
+  "hareket": {
+    "sure": {
+      "tapIn": 0.08,
+      "state": 0.14,
+      "reveal": 0.22,
+      "arrive": 0.45,
+      "ceremony": 0.9,
+      "settle": 0.34
+    },
+    "yay": {
+      "tapOut": {
+        "response": 0.22,
+        "dampingFraction": 0.7
+      },
+      "panel": {
+        "response": 0.34,
+        "dampingFraction": 0.86
+      }
+    },
+    "egri": {
+      "tapIn": {
+        "egri": "easeOut",
+        "sure": "tapInSuresi"
+      },
+      "state": {
+        "egri": "easeInOut",
+        "sure": "stateSuresi"
+      },
+      "reveal": {
+        "egri": "easeOut",
+        "sure": "revealSuresi"
+      },
+      "settle": {
+        "egri": "easeOut",
+        "sure": "settleSuresi"
+      },
+      "arrive": {
+        "egri": "easeOut",
+        "sure": "arriveSuresi"
+      },
+      "ceremony": {
+        "egri": "easeOut",
+        "sure": "ceremonySuresi"
+      }
+    },
+    "stagger": 0.035,
+    "staggerCap": 6,
+    "breathPeriod": 4
+  },
+  "renkKurallari": {
+    "rdlZemin": {
+      "pro": {
+        "hex": "121212",
+        "alfa": 1
+      },
+      "alan": "zemin"
+    },
+    "rdlKart": {
+      "pro": {
+        "hex": "000000",
+        "alfa": 0.2
+      },
+      "alan": "kart",
+      "alfaAlani": "kartOpaklik"
+    },
+    "rdlGirdi": {
+      "pro": {
+        "hex": "2E2E2E",
+        "alfa": 1
+      },
+      "alan": "girdi"
+    },
+    "rdlCizgi": {
+      "pro": null,
+      "alan": "cizgi",
+      "alfaAlani": "cizgiOpaklik"
+    },
+    "rdlMetin": {
+      "pro": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "alan": "metin"
+    },
+    "rdlSoluk": {
+      "pro": null,
+      "alan": "soluk"
+    },
+    "rdlVurgu": {
+      "pro": null,
+      "alan": "vurgu"
+    },
+    "rdlKazanc": {
+      "pro": null,
+      "alan": "kazanc"
+    },
+    "rdlVeri": {
+      "pro": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "alan": "veri"
+    },
+    "rdlZarar": {
+      "pro": null,
+      "alan": "zarar"
+    },
+    "rdlAmber": {
+      "pro": null,
+      "alan": "amber"
+    },
+    "rdlKor": {
+      "pro": null,
+      "alan": "kor"
+    },
+    "rdlMenekse": {
+      "pro": null,
+      "alan": "menekse"
+    },
+    "rdlVurguUstu": {
+      "pro": null,
+      "alan": "vurguUstu"
+    },
+    "rdlSolukIkincil": {
+      "pro": {
+        "hex": "8E8E8E",
+        "alfa": 1
+      },
+      "alan": "soluk"
+    },
+    "rdlMetinYumusak": {
+      "pro": {
+        "hex": "E5E7EB",
+        "alfa": 1
+      },
+      "alan": "metin"
+    }
+  },
+  "alfa": {
+    "bilgi": 0.4,
+    "bilgiCerceve": 0.4,
+    "cam": 0.62,
+    "vurguDolgu": 0.1,
+    "vurguCerceve": 0.18
+  },
+  "renk": {
+    "default": {
+      "rdlZemin": {
+        "hex": "031822",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "0A2230",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "062330",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "2DD4A8",
+        "alfa": 0.25
+      },
+      "rdlMetin": {
+        "hex": "DBE7EE",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "7D95A3",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF7A6B",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "FFC24B",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FF8A3D",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "A78BFA",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "03231A",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "7D95A3",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "DBE7EE",
+        "alfa": 1
+      }
+    },
+    "simple": {
+      "rdlZemin": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "F4F4F5",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "EBEBED",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "000000",
+        "alfa": 0.14
+      },
+      "rdlMetin": {
+        "hex": "111111",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "707070",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "111111",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "0F9D6E",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "0F9D6E",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "D6453D",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "4A4A4A",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "1F1F1F",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "3A3A3A",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "707070",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "111111",
+        "alfa": 1
+      }
+    },
+    "focus": {
+      "rdlZemin": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "F4F4F5",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "EBEBED",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "000000",
+        "alfa": 0.14
+      },
+      "rdlMetin": {
+        "hex": "111111",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "707070",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "111111",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "2B2B2B",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "2B2B2B",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "8D8D8D",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "4A4A4A",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "1F1F1F",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "3A3A3A",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "707070",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "111111",
+        "alfa": 1
+      }
+    },
+    "pro": {
+      "rdlZemin": {
+        "hex": "121212",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "000000",
+        "alfa": 0.2
+      },
+      "rdlGirdi": {
+        "hex": "2E2E2E",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "2DD4A8",
+        "alfa": 0.18
+      },
+      "rdlMetin": {
+        "hex": "FFFFFF",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "94A3B8",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "10B981",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "EF4444",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "F59E0B",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "F97316",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "8B5CF6",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "020E14",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "8E8E8E",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "E5E7EB",
+        "alfa": 1
+      }
+    },
+    "v": {
+      "rdlZemin": {
+        "hex": "0A0806",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "120E09",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "0F0B07",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "FFB000",
+        "alfa": 0.14
+      },
+      "rdlMetin": {
+        "hex": "FFB000",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "B57A00",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "FFB000",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "FFB000",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "8CC6D9",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF5A1F",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "FFD166",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FF5A1F",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "C9A0FF",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "1A1200",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "B57A00",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "FFB000",
+        "alfa": 1
+      }
+    },
+    "highway": {
+      "rdlZemin": {
+        "hex": "02121A",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "062230",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "041A25",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "FFC24B",
+        "alfa": 0.22
+      },
+      "rdlMetin": {
+        "hex": "E6F1F5",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "7FA0AD",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF7A6B",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "FFC24B",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FF8A3D",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "A78BFA",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "03231A",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "7FA0AD",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "E6F1F5",
+        "alfa": 1
+      }
+    },
+    "phosphor": {
+      "rdlZemin": {
+        "hex": "020A05",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "06140B",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "04100A",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "33FF66",
+        "alfa": 0.25
+      },
+      "rdlMetin": {
+        "hex": "D9FFE0",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "5F9E70",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "33FF66",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "33FF66",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "7DFFD0",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF6B4A",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "B8FF5A",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FFB347",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "9DFFB0",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "02150A",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "5F9E70",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "D9FFE0",
+        "alfa": 1
+      }
+    },
+    "dojo": {
+      "rdlZemin": {
+        "hex": "070B1A",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "0F1530",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "0B1026",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "DAB2FF",
+        "alfa": 0.22
+      },
+      "rdlMetin": {
+        "hex": "E8ECFF",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "8B93B8",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "53EAFD",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "DAB2FF",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF5D8F",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "DAB2FF",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FF8A3D",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "DAB2FF",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "06131A",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "8B93B8",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "E8ECFF",
+        "alfa": 1
+      }
+    },
+    "ledger": {
+      "rdlZemin": {
+        "hex": "0B0B0D",
+        "alfa": 1
+      },
+      "rdlKart": {
+        "hex": "141417",
+        "alfa": 1
+      },
+      "rdlGirdi": {
+        "hex": "0F0F12",
+        "alfa": 1
+      },
+      "rdlCizgi": {
+        "hex": "FFC24B",
+        "alfa": 0.25
+      },
+      "rdlMetin": {
+        "hex": "EFE9DC",
+        "alfa": 1
+      },
+      "rdlSoluk": {
+        "hex": "8C877A",
+        "alfa": 1
+      },
+      "rdlVurgu": {
+        "hex": "FFC24B",
+        "alfa": 1
+      },
+      "rdlKazanc": {
+        "hex": "FFC24B",
+        "alfa": 1
+      },
+      "rdlVeri": {
+        "hex": "9AD1FF",
+        "alfa": 1
+      },
+      "rdlZarar": {
+        "hex": "FF6B6B",
+        "alfa": 1
+      },
+      "rdlAmber": {
+        "hex": "F0E6C8",
+        "alfa": 1
+      },
+      "rdlKor": {
+        "hex": "FF9F43",
+        "alfa": 1
+      },
+      "rdlMenekse": {
+        "hex": "C7B4FF",
+        "alfa": 1
+      },
+      "rdlVurguUstu": {
+        "hex": "2A1E00",
+        "alfa": 1
+      },
+      "rdlSolukIkincil": {
+        "hex": "8C877A",
+        "alfa": 1
+      },
+      "rdlMetinYumusak": {
+        "hex": "EFE9DC",
+        "alfa": 1
+      }
+    }
+  },
+  "derinlikOrani": 0.06,
+  "derinlik": {
+    "default": "10242E",
+    "simple": "FFFFFF",
+    "focus": "FFFFFF",
+    "pro": "031822",
+    "v": "191206",
+    "highway": "101F27",
+    "phosphor": "0F1912",
+    "dojo": "151928",
+    "ledger": "191819"
+  },
+  "tusGolgesiCarpani": 0.55,
+  "tusGolgesi": {
+    "default": "06131A",
+    "simple": "C9C9CC",
+    "focus": "C9C9CC",
+    "pro": "000000",
+    "v": "2A1F0C",
+    "highway": "03131A",
+    "phosphor": "030B06",
+    "dojo": "080C1A",
+    "ledger": "000000"
+  },
+  "sabit": {
+    "coinBTC": "F7931A",
+    "coinETH": "627EEA",
+    "coinSOL": "9945FF",
+    "brandGold": "FFD700",
+    "inkOnGold": "020E14"
+  },
+  "site": {
+    "tokenler": {
+      "bg": {
+        "hex": "031822",
+        "alfa": 1
+      },
+      "panel": {
+        "hex": "0A2230",
+        "alfa": 1
+      },
+      "line": {
+        "hex": "2DD4A8",
+        "alfa": 0.25
+      },
+      "cyan": {
+        "hex": "2DD4A8",
+        "alfa": 1
+      },
+      "amber": {
+        "hex": "FFC24B",
+        "alfa": 1
+      },
+      "text": {
+        "hex": "DBE7EE",
+        "alfa": 1
+      },
+      "muted": {
+        "hex": "7D95A3",
+        "alfa": 1
+      }
+    },
+    "font": "SF Mono"
+  }
+}
