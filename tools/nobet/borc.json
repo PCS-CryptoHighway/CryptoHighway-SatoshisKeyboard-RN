@@ -15,7 +15,18 @@
     "sahip": "A-2 (Binance sökümü, iki grafik yerel asset, CoinIcon yerel) — kapandı: sk-ws birleşimi, 5 → 0"
   },
   "yol_paritesi": {
-    "bilinen_onekler": ["/positions", "/orders", "/signals", "/click", "/roles"],
+    "bilinen_onekler": [
+      "/positions",
+      "/orders",
+      "/signals",
+      "/click",
+      "/roles"
+    ],
     "sahip": "A-1 (REST senkron B1)"
+  },
+  "hex_yok": {
+    "tavan": 2232,
+    "sahip": "A-12 (src/screens/** token göçü; ölçüm 2026-10-01 taban 2232 = ham_renk 322 · klasik_dogrudan 1910)",
+    "not": "r('<rol>', K.<classic>) dışında renk yok; yalnız düşer"
   }
 }
