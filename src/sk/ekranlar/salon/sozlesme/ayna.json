@@ -1,0 +1,216 @@
+{
+  "kaynak": {
+    "ref": "origin/sk"
+  },
+  "server": {
+    "yargi": {
+      "HIT_WINDOW_MS": 150,
+      "PERFECT_WINDOW_MS": 60,
+      "TAPE_TAIL_GRACE_MS": 2000
+    },
+    "FIGHTARENA_FLAG": "FIGHTARENA_ENABLED",
+    "fiiller": [
+      "STRIKE",
+      "PARRY",
+      "ART"
+    ],
+    "kusaklar": [
+      "S",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "alanlar": {
+      "KataDefinition": [
+        "id",
+        "index",
+        "title",
+        "line",
+        "chartVersion",
+        "bpm",
+        "durationMs",
+        "events"
+      ],
+      "FightArenaHomeKata": [
+        "id",
+        "index",
+        "title",
+        "line",
+        "eventCount",
+        "durationMs",
+        "locked",
+        "bestScore",
+        "bestBand",
+        "clears",
+        "firstClear"
+      ],
+      "FightArenaHomeResult": [
+        "available",
+        "serverNow",
+        "dayKey",
+        "daily",
+        "rewardTable",
+        "katas"
+      ],
+      "FightArenaStartResult": [
+        "runId",
+        "serverNow",
+        "kata",
+        "bestTape",
+        "nextRewardPercent"
+      ],
+      "FightArenaFinishResult": [
+        "scored",
+        "alreadyScored",
+        "score",
+        "scorePercent",
+        "band",
+        "perfects",
+        "hits",
+        "misses",
+        "rewardGold",
+        "rewardSlot",
+        "rewardPercent",
+        "defeated",
+        "firstClear",
+        "newBest",
+        "bestScore",
+        "unlockedKata"
+      ],
+      "FightUnlockedKata": [
+        "id",
+        "index",
+        "title"
+      ]
+    },
+    "kosuGovdeleri": [
+      [
+        "kataId"
+      ],
+      [
+        "runId",
+        "tape"
+      ]
+    ],
+    "vitrinGovdesi": [
+      "itemIds"
+    ],
+    "vitrinYaniti": [
+      "badge",
+      "items"
+    ],
+    "SHOWCASE_BASE_SLOTS": 3,
+    "kozmetikMakbuzu": [
+      "spentGold",
+      "showcaseSlots",
+      "nameColor"
+    ],
+    "tmeEvi": [
+      "available",
+      "streakDays"
+    ],
+    "bayraklar": {
+      "FIGHTARENA_ENABLED": true,
+      "CLASH_ENABLED": true,
+      "PHOTON_ENABLED": true,
+      "SK_LFK_ENABLED": true,
+      "SK_MERGE_FALL_ENABLED": true,
+      "SK_ARENA_ENABLED": true,
+      "SK_BTC_FALL_ENABLED": true
+    }
+  },
+  "ios": {
+    "hatKodlari": {
+      "bushido": [
+        "BUSHIDO_ZANSHIN_BLADE",
+        "BUSHIDO_ENSO_BRUSH",
+        "BUSHIDO_MUSHIN_KEYS",
+        "BUSHIDO_FUDO_EMBER",
+        "BUSHIDO_IKKEN_TAIKO"
+      ],
+      "tempest": [
+        "TEMPEST_RAIKO_FANG",
+        "TEMPEST_ARASHI_KEYS",
+        "TEMPEST_KAMINARI_DRUM",
+        "TEMPEST_DENKO_COIL",
+        "TEMPEST_SUSANOO_BANNER"
+      ],
+      "tetsu": [
+        "TETSU_ANVIL",
+        "TETSU_HAMMER",
+        "TETSU_CHAIN",
+        "TETSU_BRAND",
+        "TETSU_CORE"
+      ]
+    },
+    "hatUnvani": {
+      "bushido": "STILL HAND",
+      "tempest": "STORMBORN",
+      "tetsu": "UNBROKEN"
+    },
+    "hatDoktrini": {
+      "bushido": "Stillness is speed. — The Reader",
+      "tempest": "Don't measure the storm. Be the storm. — The Reader",
+      "tetsu": "It is going to hurt more. — The Reader"
+    },
+    "hatRengi": {
+      "bushido": "D9A441",
+      "tempest": "35E0FF",
+      "tetsu": "E0562B"
+    },
+    "hatDunyasi": {
+      "bushido": "THE STILL DŌJŌ",
+      "tempest": "THE STORM",
+      "tetsu": "THE FORGE"
+    },
+    "hatDunyaCumlesi": {
+      "bushido": "dojo.worn.desc.bushido",
+      "tempest": "dojo.worn.desc.tempest",
+      "tetsu": "dojo.worn.desc.tetsu"
+    },
+    "durusAdi": {
+      "ronin": "RONIN",
+      "bushido": "BUSHIDŌ",
+      "tempest": "TEMPEST",
+      "tetsu": "TETSU"
+    },
+    "durusDoktrini": {
+      "ronin": "No banner yet. Every master began here.",
+      "bushido": "The parry is a decision made before the strike.",
+      "tempest": "Don't count the storm's strikes. Be one of them.",
+      "tetsu": "The anvil doesn't dodge. It answers."
+    },
+    "durusImzasi": {
+      "ronin": "BALANCED FORM",
+      "bushido": "PARRY DISCIPLINE",
+      "tempest": "STRIKE VELOCITY",
+      "tetsu": "ENDURANCE STANCE"
+    },
+    "durusAnahtari": "fightArenaStance",
+    "yargi": {
+      "hitWindowMs": 150,
+      "perfectWindowMs": 60
+    },
+    "acikEsik": 3,
+    "ustaEsik": 25,
+    "kusanmaAnahtarlari": {
+      "secim": "identityWornChoice",
+      "acikHatlar": "identityWornOpenLines",
+      "yururluk": "identityAmbienceLine",
+      "otomatik": "identityWornAuto"
+    },
+    "merdivenMantrasi": "A ladder is not a door. Every rung is a room you already earned. — The Reader",
+    "sifir": {
+      "notYet": "NOT YET",
+      "unmarked": "UNMARKED"
+    },
+    "torenGunuAnahtari": "ritual.envelopeDay",
+    "renkler": {
+      "celikNotr": "8FA3AD",
+      "celikKoyu": "5A6B75",
+      "bandYesili": "6FBF8F",
+      "fiilMenekse": "9D6CFF"
+    }
+  }
+}

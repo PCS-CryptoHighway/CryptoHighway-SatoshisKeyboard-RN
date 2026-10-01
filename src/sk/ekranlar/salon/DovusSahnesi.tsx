@@ -117,6 +117,7 @@ const Ped: React.FC<{ etiket: string; fiil: DovusFiili; vurgu: string; dar?: boo
   const jest = useMemo(
     () =>
       Gesture.Tap()
+        .withTestId(`salon-ped-jest-${fiil}`)
         .maxDuration(600_000)
         .shouldCancelWhenOutside(false)
         .runOnJS(true)
