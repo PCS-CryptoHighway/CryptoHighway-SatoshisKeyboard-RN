@@ -3,7 +3,8 @@
  */
 
 import { AppRegistry } from 'react-native';
-import App from './App';
+// A-5 spike: the app boots straight into the probe screen (branch sk-spike only, never merged).
+import SpikeApp from './spike/SpikeApp';
 import { name as appName } from './app.json';
 import {
   setBackgroundMessageHandler,
@@ -14,4 +15,4 @@ setBackgroundMessageHandler(getMessaging(), async remoteMessage => {
   console.log('FCM Message handled in the background!', remoteMessage);
 });
 
-AppRegistry.registerComponent(appName, () => App);
+AppRegistry.registerComponent(appName, () => SpikeApp);

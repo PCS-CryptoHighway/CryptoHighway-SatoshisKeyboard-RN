@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "packages": {
+    "@ch/sk-core": {
+      "signature": "31a86a932ac10882c864bff366ecb6d6",
+      "file": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@ch/sk-core",
+  "version": "0.0.0-spike.1",
+  "private": true,
+  "description": "A-5 spike: a throwaway stand-in for @ch/sk-core, built the way the web note plans it (TS 6.0 + tsup, ESM + CJS).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "zustand": "^5.0.4"
+  },
+  "yalcSig": "31a86a932ac10882c864bff366ecb6d6"
+}
