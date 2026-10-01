@@ -12,6 +12,27 @@
 - R5 · EN/TR `iap.reversed.*` · `iap.alreadyOwnedRefund.*` (ekleyici).
 - R6 · kanıt: `tsc` 0 · jest (yeni: teslimKarari dalları · tek dinleyici: 3 kanca bağlı, 1 olay → 1 POST + 1 finish + 1 uyarı; abonelik olayı `/purchases`a gitmez · açılış kurtarma: bağlanınca `getAvailablePurchases` + onaylanmamış teslim, onaylanmış atlanır) · mutasyonlar · nöbet · Gradle `assembleDebug` (yük < 300) + `gradlew clean`.
 
+**Uygulandı — `b853e79`** (R1–R5 tek commit; plan `a4fd43c`):
+
+| Parça | Ne |
+|---|---|
+| `src/hook/iap/odemeMerkezi.ts` (yeni) | Uygulama genelinde TEK `purchaseUpdatedListener` + `purchaseErrorListener` (bir kez kurulur, uygulama boyunca kalır) · alım TEK işleyiciye: abonelik planı (kayıtlı planlar ya da rota `SUBS`) → abonelik kancası, gerisi → tek seferlik hat · `purchaseToken` kümeleri modül düzeyinde · uyarı bir kez, akıbet bütün kayıtlara yayılır · sunucu çağrısı: satın almayı başlatan kayıt › ürünü bilen kayıt › ilk kayıt › `caravan.service.purchase` · `baglandi()`: `getAvailablePurchases()` → Play'de **onaylanmamış** tek seferlik alımlar (`isAcknowledgedAndroid !== true`, abonelik değil) teslim; kullanıcı başına bir kez, düşerse sonraki bağlantı yeniden · abonelik sessiz taraması oturum başına bir kez |
+| `useIAPController` · `useSubscriptionController` | Dış API (props + dönüş) AYNEN; `useIAP()`a dinleyici VERMEZLER, merkeze kayıt olurlar (A-16 mağaza sekmeleri, A-19 paket rafı birleşince otomatik tek dinleyici) · abonelik alımı rotasını `SUBS` yazar |
+| `useOdemeKurtarma` + `App.tsx` (+3 satır) | Kök kanca: oturum açılınca (misafir dahil — parası alınmış ürün daima teslim edilir) `initConnection` + `baglandi()` ⇒ yarım alım mağaza açılmadan, açılışta teslim (iOS `IAPManager` ikizi) |
+| `teslimKarari` | 200 gövdesi `status` + `outcome` taşır · `reversed` (REFUNDED/CANCELED → bitir, tören yok, "iade edildi") · `alreadyOwned` (`outcome:'ALREADY_OWNED'` → BIRAK, Play 3 günde iade eder) · PACK `isConsumable:false` (acknowledge) |
+| `caravan.service.purchase` | `{delivered, status?, outcome?}` (add-only) |
+| Dil | EN/TR `iap.reversed.*` (iOS `purchase.reversed.*` ile aynı cümle) · `iap.alreadyOwnedRefund.*` — parite 748/748 |
+
+| Kanıt | Sonuç |
+|---|---|
+| Kırmızı önce (taban `a4fd43c`, ayrı worktree, düzeltilmiş sahteyle) | yeni test **5/5 kırmızı**: aynı alım **2** sunucu çağrısı · abonelik alımı `/purchases` yoluna 1 çağrı · bağlantıda `getAvailablePurchases` **0** çağrı · ALREADY_OWNED'da bitirme |
+| `tsc` | **0** |
+| jest | **307/307** (taban 295 + 12: tek dinleyici/kurtarma 6 · teslimKarari 6 net) |
+| `__tests__/iap/tekDinleyici.test.tsx` | 3 kanca bağlı (2 tek seferlik + 1 abonelik): 1 olay → **1** POST · **1** finish · **1** uyarı · `purchaseUpdatedListener` **1** kez · abonelik olayı tek seferlik yola **0** · aynı olay iki kez → 1 POST · kurtarma: onaylanmamış teslim, onaylanmış atlanır, iki kancada tarama **1** · PACK `isConsumable:false` · ALREADY_OWNED bitirilmez · kök kanca: oturum yokken bağlantı 0, oturum açılınca 1 bağlantı + 1 tarama + teslim + 1 uyarı |
+| Mutasyon | **9/9 kırmızı**: global tekillik · dinleyici tekilliği · abonelik yönlendirmesi · onaylanmış da kurtarılır · kurtarma kullanıcı başına bir kez · PACK consume · ALREADY_OWNED bitirilir · kancalar yine `useIAP`a dinleyici verir · REFUNDED ayrımı; hepsi geri alındı (`git status` temiz) |
+| Nöbet | 🟢 7 · 🔴 1 · 🟠 1 · ⚪ 2 — 🔴 `sk_kabuk_sozlesme` (bilgi-ayna: kardeş `../IOS` 61f9f620'e ilerledi) **tabanda da kırmızı** (dal kaynaklı değil) · 🟠 eslint 69/239 taban tavanı (değişen dosyalarda 0 hata) · ⚪ ad listesi · openapi · ad taraması elle **0** |
+
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
