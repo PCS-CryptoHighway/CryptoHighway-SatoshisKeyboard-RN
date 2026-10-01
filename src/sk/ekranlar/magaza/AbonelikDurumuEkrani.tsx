@@ -161,9 +161,9 @@ const AbonelikYokKarti: React.FC<{ onPlanlar: () => void; onKarsilastir: () => v
   return (
     <View testID="abonelik-durumu-yok" style={[styles.kart, styles.ortala, { backgroundColor: alfa(r.metin, 0.05), borderColor: alfa(r.metin, 0.08) }]}>
       <View style={styles.hero}>
-        <View style={[styles.halka, { width: 120, height: 120, borderColor: alfa(vurgu, 0.18) }]} />
-        <View style={[styles.halka, { width: 86, height: 86, borderColor: alfa(vurgu, 0.3) }]} />
-        <View style={[styles.halka, { width: 80, height: 80, backgroundColor: alfa(vurgu, 0.2), borderWidth: 0 }]} />
+        <View style={[styles.halka, styles.halka120, { borderColor: alfa(vurgu, 0.18) }]} />
+        <View style={[styles.halka, styles.halka86, { borderColor: alfa(vurgu, 0.3) }]} />
+        <View style={[styles.halka, styles.halka80, { backgroundColor: alfa(vurgu, 0.2) }]} />
         <MIkon ad="crown.fill" boy={32} renk={MAGAZA_KIMLIK.brandGold} />
       </View>
       <MYazi renk={vurgu} rol="bolum">{mT('subs.upgrade.eyebrow')}</MYazi>
@@ -207,6 +207,9 @@ const styles = StyleSheet.create({
   omur: { gap: 6, padding: 12, borderRadius: 12, borderWidth: 1 },
   hero: { width: 120, height: 120, alignItems: 'center', justifyContent: 'center' },
   halka: { position: 'absolute', borderRadius: 999, borderWidth: 1 },
+  halka120: { width: 120, height: 120 },
+  halka86: { width: 86, height: 86 },
+  halka80: { width: 80, height: 80, borderWidth: 0 },
   onizleme: { flexDirection: 'row', alignSelf: 'stretch' },
   onizlemeHucre: { flex: 1, alignItems: 'center', gap: 4 },
   onizlemeDaire: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

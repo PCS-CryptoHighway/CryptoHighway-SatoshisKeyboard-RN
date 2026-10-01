@@ -23,7 +23,7 @@ import {
 import { useTema, type SkYaziRolu } from '../../tema';
 import { his } from '../../kabuk/his';
 import { MIkon } from './ikonlar';
-import { alfa } from './renkler';
+import { alfa, MAGAZA_KIMLIK } from './renkler';
 import { mT } from './dil';
 
 // ── Yazı ───────────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ export const MMadde: React.FC<{ metin: string; renk: string }> = ({ metin, renk 
   const r = useTema().renk;
   return (
     <View style={styles.madde}>
-      <View style={[styles.nokta, { backgroundColor: renk, marginTop: 4 }]} />
+      <View style={[styles.nokta, styles.noktaUst, { backgroundColor: renk }]} />
       <MYazi renk={alfa(r.metin, 0.8)} inter={[12, 'medium']} style={styles.esnek}>{metin}</MYazi>
     </View>
   );
@@ -157,7 +157,7 @@ export const MPaketSatiri: React.FC<{ metin: string; renk: string; testID?: stri
   const r = useTema().renk;
   return (
     <View testID={testID} style={styles.madde}>
-      <View style={[styles.nokta, { backgroundColor: renk, alignSelf: 'center' }]} />
+      <View style={[styles.nokta, styles.noktaOrta, { backgroundColor: renk }]} />
       <MYazi renk={alfa(r.metin, 0.8)} inter={[12, 'medium']} style={styles.esnek}>{metin}</MYazi>
     </View>
   );
@@ -200,7 +200,8 @@ export const MHediyeSeridi: React.FC<{
             testID={`${testID}-${k}${sahipMi(k) ? '-sahip' : ''}`}
             style={[
               styles.esyaKutusu,
-              { backgroundColor: r.kart, opacity: sahipMi(k) ? 0.4 : 1, borderColor: sahipMi(k) ? r.cizgi : alfa(vurgu, 0.75) },
+              sahipMi(k) ? styles.sahipSoluk : null,
+              { backgroundColor: r.kart, borderColor: sahipMi(k) ? r.cizgi : alfa(vurgu, 0.75) },
             ]}
           >
             <MYazi renk={r.metin} mono={[6, '900']}>{k.replace(/^ITM_/, '').replace(/^REFINEMENT_/, '').slice(0, 5)}</MYazi>
@@ -229,8 +230,8 @@ export const MHediyeSeridi: React.FC<{
 export const MDurumSatiri: React.FC<{ metin: string; testID?: string; alarm?: boolean }> = ({ metin, testID, alarm }) => {
   const r = useTema().renk;
   return (
-    <View testID={testID} style={[styles.durum, alarm ? { backgroundColor: alfa('#F87171', 0.08), borderColor: alfa('#F87171', 0.3) } : { borderColor: r.cizgi }]}>
-      {alarm ? <MIkon ad="exclamationmark.triangle.fill" boy={12} renk="#F87171" /> : null}
+    <View testID={testID} style={[styles.durum, alarm ? { backgroundColor: alfa(MAGAZA_KIMLIK.statusAlarm, 0.08), borderColor: alfa(MAGAZA_KIMLIK.statusAlarm, 0.3) } : { borderColor: r.cizgi }]}>
+      {alarm ? <MIkon ad="exclamationmark.triangle.fill" boy={12} renk={MAGAZA_KIMLIK.statusAlarm} /> : null}
       <MYazi renk={alarm ? alfa(r.metin, 0.85) : r.solukIkincil} inter={[11, 'semibold']} style={styles.esnek}>
         {metin}
       </MYazi>
@@ -247,6 +248,9 @@ const styles = StyleSheet.create({
   bolum: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 4 },
   madde: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   nokta: { width: 8, height: 8, borderRadius: 4 },
+  noktaUst: { marginTop: 4 },
+  noktaOrta: { alignSelf: 'center' },
+  sahipSoluk: { opacity: 0.4 },
   serit: { gap: 6 },
   seritIkonlar: { flexDirection: 'row', gap: 6, paddingVertical: 2 },
   esyaKutusu: { width: 22, height: 22, borderRadius: 4, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

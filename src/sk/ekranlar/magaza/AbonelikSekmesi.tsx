@@ -171,11 +171,10 @@ const KademeKarti: React.FC<KartProps> = ({ kademe, plan, aktif, erken, siradaki
       style={[
         styles.kademe,
         {
-          backgroundColor: 'rgba(255,255,255,0.04)',
           borderColor: alfa(renk, 0.22 + 0.09 * kademe.rank),
           borderWidth: 1 + 0.16 * kademe.rank,
         },
-        siradaki ? { shadowColor: renk, shadowOpacity: 0.32, shadowRadius: 12, elevation: 6 } : null,
+        siradaki ? [styles.siradakiGolge, { shadowColor: renk }] : null,
       ]}
     >
       <View style={styles.satirArasi}>
@@ -312,7 +311,7 @@ const KarsilastirmaSeridi: React.FC = () => {
   return (
     <View testID="magaza-karsilastirma" style={styles.dikey8}>
       <MYazi renk={r.soluk} rol="bolum">{mT('purchase.subs.compare')}</MYazi>
-      <View style={[styles.tablo, { borderColor: 'rgba(255,255,255,0.08)' }]}>
+      <View style={styles.tablo}>
         <View style={styles.tabloSatiri}>
           <View style={styles.tabloEtiket} />
           {['BASIC', 'PREMIUM', 'PRO', 'ULTIMATE'].map((ad, i) => (
@@ -320,7 +319,7 @@ const KarsilastirmaSeridi: React.FC = () => {
           ))}
         </View>
         {satirlar.map(([etiket, degerler, vurgula], si) => (
-          <View key={etiket} style={[styles.tabloSatiri, si % 2 === 0 ? { backgroundColor: 'rgba(255,255,255,0.03)' } : null]}>
+          <View key={etiket} style={[styles.tabloSatiri, si % 2 === 0 ? styles.cizgili : null]}>
             <MYazi renk={alfa(r.metin, 0.65)} inter={[10, 'semibold']} style={styles.tabloEtiket}>{etiket}</MYazi>
             {degerler.map((d, i) => (
               <MYazi
@@ -363,7 +362,7 @@ const DusmeOranlari: React.FC = () => {
     <View testID="magaza-dusme-oranlari" style={[styles.dikey8, styles.ustBosluk20]}>
       <MYazi renk={alfa(r.metin, 0.6)} inter={[14, 'bold']}>{mT('purchase.drop.title')}</MYazi>
       <MYazi renk={r.solukIkincil} inter={[11, 'regular']}>{mT('purchase.drop.sub')}</MYazi>
-      <View style={[styles.oranKutusu, { backgroundColor: 'rgba(255,255,255,0.03)' }]}>
+      <View style={styles.oranKutusu}>
         {DUSME_ORANLARI.map(([kademe, alt, oran, renk0]) => {
           const renk = renk0 === 'soluk' ? r.soluk : renk0;
           const ad = kademe.startsWith('purchase.') ? mT('purchase.drop.none.tier') : kademe;
@@ -393,13 +392,16 @@ const styles = StyleSheet.create({
   dikey8: { gap: 8 },
   ustBosluk20: { paddingTop: 20 },
   rozet: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4 },
-  kademe: { borderRadius: 16, padding: 16, gap: 12 },
+  // iOS `.fill(.white.opacity(0.04))` — temadan bağımsız beyaz pus (kart zemini üstünde).
+  kademe: { borderRadius: 16, padding: 16, gap: 12, backgroundColor: 'rgba(255,255,255,0.04)' },
+  siradakiGolge: { shadowOpacity: 0.32, shadowRadius: 12, elevation: 6 },
+  cizgili: { backgroundColor: 'rgba(255,255,255,0.03)' },
   toren: { ...StyleSheet.absoluteFillObject, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 16 },
   and: { borderRadius: 12, borderWidth: 1, padding: 16, gap: 6 },
   rehberBag: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, borderWidth: 1 },
-  tablo: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 8, backgroundColor: 'rgba(255,255,255,0.03)' },
+  tablo: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 8, backgroundColor: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' },
   tabloSatiri: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
   tabloEtiket: { width: 86 },
-  oranKutusu: { borderRadius: 12, padding: 12, gap: 4 },
+  oranKutusu: { borderRadius: 12, padding: 12, gap: 4, backgroundColor: 'rgba(255,255,255,0.03)' },
   nokta: { width: 8, height: 8, borderRadius: 4 },
 });

@@ -252,7 +252,7 @@ const KademeSatiri: React.FC<SatirProps> = ({ testID, ad, miktar, altSatir, fiya
   // FİYAT HENÜZ GELMEDİ → düğme çizilir ama BASILAMAZ + nedeni söylenir.
   const hazir = fiyatHazirMi(fiyat);
   return (
-    <View testID={testID} style={[styles.satir, { backgroundColor: 'rgba(255,255,255,0.04)', borderColor: alfa(sikkeRengi, 0.15) }]}>
+    <View testID={testID} style={[styles.satir, { borderColor: alfa(sikkeRengi, 0.15) }]}>
       <View style={styles.sikkeler}>
         {Array.from({ length: sikke + 1 }, (_, i) => (
           <View
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
   satirArasi: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   kasa: { alignItems: 'center', gap: 6, paddingVertical: 16, borderRadius: 12, borderWidth: 1 },
   kural: { alignSelf: 'stretch', alignItems: 'center', paddingTop: 2, minHeight: 24, justifyContent: 'center' },
-  satir: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 12, borderWidth: 1 },
+  satir: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 12, borderWidth: 1, backgroundColor: 'rgba(255,255,255,0.04)' },
   satirDugme: { paddingVertical: 8, minWidth: 84, borderRadius: 8 },
   sikkeler: { width: 46, height: 40, justifyContent: 'center' },
   sikke: { position: 'absolute', width: 40, height: 40, borderRadius: 20, borderWidth: 1 },

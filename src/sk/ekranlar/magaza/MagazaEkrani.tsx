@@ -90,7 +90,7 @@ export const MagazaEkrani: React.FC = () => {
         {mT('purchase.economy.contract')}
       </MYazi>
 
-      <View style={[styles.sekmeler, { backgroundColor: 'rgba(255,255,255,0.06)' }]}>
+      <View style={styles.sekmeler}>
         {(Object.keys(SEKME_ANAHTARI) as MagazaSekmesi[]).map(s => {
           const secili = s === sekme;
           return (
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   serit: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
   geri: { paddingRight: 6 },
   sozlesme: { paddingHorizontal: 16, paddingTop: 8 },
-  sekmeler: { flexDirection: 'row', marginHorizontal: 16, marginTop: 12, padding: 4, borderRadius: 999 },
+  sekmeler: { flexDirection: 'row', marginHorizontal: 16, marginTop: 12, padding: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.06)' },
   sekme: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 999 },
   icerik: { paddingHorizontal: 16 },
   dipnot: { paddingHorizontal: 24, paddingTop: 8, gap: 4, backgroundColor: 'rgba(0,0,0,0.45)' },

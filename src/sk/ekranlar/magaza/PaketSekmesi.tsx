@@ -50,7 +50,10 @@ export const PaketSekmesi: React.FC = () => {
   const kurucuQ = useKurucuTeklifi();
   const sahip = useSahipOlunanEsyalar();
   const tazele = useTeslimSonrasiTazele();
-  const katalog: PaketKatalogSatiri[] = katalogQ.data?.durum === 'tamam' ? katalogQ.data.veri : [];
+  const katalog = useMemo<PaketKatalogSatiri[]>(
+    () => (katalogQ.data?.durum === 'tamam' ? katalogQ.data.veri : []),
+    [katalogQ.data],
+  );
   const teklif: KurucuTeklifi | null = kurucuQ.data?.durum === 'tamam' ? kurucuQ.data.veri : null;
   const okunduguAn = kurucuQ.dataUpdatedAt;
 
