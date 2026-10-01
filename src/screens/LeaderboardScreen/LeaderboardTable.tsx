@@ -2,13 +2,12 @@ import {
   ActivityIndicator,
   FlatList,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import FastImage from '@d11/react-native-fast-image';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
   moderateScale,
@@ -75,7 +74,8 @@ const formatScore = (
 };
 
 const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const {
     data,
@@ -140,7 +140,7 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
         <Text style={styles.score}>{formatScore(item, title)}</Text>
       </View>
     ),
-    [title, entries.length],
+    [title, entries.length, styles],
   );
 
   return (
@@ -169,18 +169,18 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
             <RefreshControl
               refreshing={isRefetching && !isLoading}
               onRefresh={handleRefresh}
-              tintColor={theme.colors.primary}
+              tintColor={r('vurgu', K.cyan)}
             />
           }
           ListEmptyComponent={
             isLoading ? (
               <View style={styles.emptyState}>
-                <ActivityIndicator color={theme.colors.primary} />
+                <ActivityIndicator color={r('vurgu', K.cyan)} />
               </View>
             ) : (
               <View style={styles.emptyState}>
                 <Text
-                  style={[styles.rankText, { color: theme.colors.text.muted }]}
+                  style={[styles.rankText, { color: r('metinYumusak', K.textMutedDark) }]}
                 >
                   {t('leaderboard.table.empty')}
                 </Text>
@@ -192,7 +192,7 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
           ListFooterComponent={
             isFetchingNextPage ? (
               <View style={styles.footer}>
-                <ActivityIndicator color={theme.colors.primary} />
+                <ActivityIndicator color={r('vurgu', K.cyan)} />
               </View>
             ) : (
               <View style={styles.tableDivider} />
@@ -207,7 +207,7 @@ const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
 
 export default LeaderboardTable;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   root: {
     flex: 1,
     paddingBottom: verticalScale(16),
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   tableDivider: {
     height: verticalScale(1),
     width: '100%',
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
     marginTop: verticalScale(12),
   },
   centerCol: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   rankRow: {
     flexDirection: 'row',
@@ -255,11 +255,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(12),
     paddingHorizontal: horizontalScale(16),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
   },
   rankRowBorder: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.white5,
+    borderTopColor: r('cizgi', K.white5),
   },
   rankRowFirst: {
     borderTopLeftRadius: moderateScale(16),
@@ -275,22 +275,22 @@ const styles = StyleSheet.create({
   name: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   usernameText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   score: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   rankText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   rankImage: {
     height: horizontalScale(28),
@@ -323,4 +323,4 @@ const styles = StyleSheet.create({
   flatList: {
     flex: 1,
   },
-});
+}));

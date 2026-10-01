@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import Down from '../../assets/icons/down.svg';
-import styles from './styles';
+import useStyles from './styles';
 import { useTranslation } from 'react-i18next';
 import {
   LeaderboardPeriod,
@@ -46,7 +47,8 @@ const FilterPickers = ({
   onRangeChange,
   onGameChange,
 }: FilterPickersProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const [isRangeDropdownOpen, setIsRangeDropdownOpen] = useState(false);
   const [isGameDropdownOpen, setIsGameDropdownOpen] = useState(false);
@@ -100,12 +102,12 @@ const FilterPickers = ({
           disabled={normalizedRangeOptions.length <= 1}
         >
           <Text
-            style={[styles.pickerText, { color: theme.colors.onBackground }]}
+            style={[styles.pickerText, { color: r('metin', K.white2) }]}
           >
             {t(periodLabelKey(selectedRange))}
           </Text>
           {normalizedRangeOptions.length > 1 && (
-            <Down color={theme.colors.text.muted2} />
+            <Down color={r('soluk', K.textMutedDark2)} />
           )}
         </TouchableOpacity>
 
@@ -143,11 +145,11 @@ const FilterPickers = ({
           onPress={() => setIsGameDropdownOpen(!isGameDropdownOpen)}
         >
           <Text
-            style={[styles.pickerText, { color: theme.colors.onBackground }]}
+            style={[styles.pickerText, { color: r('metin', K.white2) }]}
           >
             {t(gameLabelKey(selectedGame))}
           </Text>
-          <Down color={theme.colors.text.muted2} />
+          <Down color={r('soluk', K.textMutedDark2)} />
         </TouchableOpacity>
 
         {isGameDropdownOpen && (

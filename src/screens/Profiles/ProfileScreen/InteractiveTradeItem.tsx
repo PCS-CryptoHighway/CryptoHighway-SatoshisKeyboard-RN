@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -34,7 +35,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
   onAccept,
   onReject,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const displayName =
     typeof quantity === 'number' && quantity > 0
@@ -48,7 +49,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
+          backgroundColor: r('kart', K.surfaceDark),
         },
       ]}
       {...(onPress ? { onPress } : {})}
@@ -68,7 +69,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
           style={[
             styles.tradeText,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -82,7 +83,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
           style={[
             styles.price,
             {
-              color: theme.colors.text.muted2,
+              color: r('soluk', K.textMutedDark2),
             },
           ]}
         >
@@ -93,7 +94,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
           style={[
             styles.requestPrice,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -108,7 +109,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
               style={[
                 styles.circleButton,
                 {
-                  backgroundColor: theme.colors.primary,
+                  backgroundColor: r('vurgu', K.cyan),
                 },
               ]}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -116,7 +117,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
               <Check
                 width={horizontalScale(14)}
                 height={horizontalScale(14)}
-                fill="#FFF"
+                fill={r('vurguUstu', K.white)}
               />
             </TouchableOpacity>
 
@@ -127,7 +128,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
                 styles.circleButton,
                 styles.rejectButton,
                 {
-                  backgroundColor: theme.colors.error || '#FF4444',
+                  backgroundColor: r('zarar', K.error),
                 },
               ]}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -135,7 +136,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
               <Cancel
                 width={horizontalScale(14)}
                 height={horizontalScale(14)}
-                fill="#FFF"
+                fill={r('metin', K.white)}
               />
             </TouchableOpacity>
           </>

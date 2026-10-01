@@ -1,7 +1,8 @@
 // src/screens/Profiles/AccountInfoScreen/AccountInfoItem.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -23,7 +24,7 @@ const AccountInfoItem: React.FC<AccountInfoItemProps> = ({
   buttonIcon,
   onPress,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <TouchableOpacity
@@ -41,7 +42,7 @@ const AccountInfoItem: React.FC<AccountInfoItemProps> = ({
           style={[
             styles.title,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -57,7 +58,7 @@ const AccountInfoItem: React.FC<AccountInfoItemProps> = ({
             style={[
               styles.subtitle,
               {
-                color: theme.colors.onBackground,
+                color: r('metin', K.white2),
               },
             ]}
           >
@@ -74,7 +75,7 @@ const AccountInfoItem: React.FC<AccountInfoItemProps> = ({
         style={[
           styles.divider,
           {
-            backgroundColor: theme.colors.text.muted2,
+            backgroundColor: r('cizgi', K.textMutedDark2),
           },
         ]}
       />

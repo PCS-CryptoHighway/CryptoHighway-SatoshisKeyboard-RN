@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -18,7 +19,7 @@ const InventoryItem: React.FC<InventoryItemProps> = ({
   title,
   description,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View style={styles.container}>
@@ -39,7 +40,7 @@ const InventoryItem: React.FC<InventoryItemProps> = ({
           style={[
             styles.title,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -49,7 +50,7 @@ const InventoryItem: React.FC<InventoryItemProps> = ({
           style={[
             styles.description,
             {
-              color: theme.colors.text.muted2,
+              color: r('soluk', K.textMutedDark2),
             },
           ]}
         >

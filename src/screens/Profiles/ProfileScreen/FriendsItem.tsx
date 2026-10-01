@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -16,7 +17,7 @@ const FriendsItem: React.FC<FriendsItemProps> = ({
   username,
   avatar = 'human_1',
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View style={styles.container}>
@@ -33,7 +34,7 @@ const FriendsItem: React.FC<FriendsItemProps> = ({
         style={[
           styles.username,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >

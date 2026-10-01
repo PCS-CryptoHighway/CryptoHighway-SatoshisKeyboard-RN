@@ -1,7 +1,8 @@
 // src/screens/Profiles/AccountInfoScreen/EditItem.tsx
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale } from '../../../utils/metrics';
 
 interface EditItemProps {
@@ -10,7 +11,7 @@ interface EditItemProps {
 }
 
 const EditItem: React.FC<EditItemProps> = ({ title, info }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View style={styles.container}>
@@ -18,7 +19,7 @@ const EditItem: React.FC<EditItemProps> = ({ title, info }) => {
         style={[
           styles.title,
           {
-            color: theme.colors.text.muted2,
+            color: r('soluk', K.textMutedDark2),
           },
         ]}
       >
@@ -31,7 +32,7 @@ const EditItem: React.FC<EditItemProps> = ({ title, info }) => {
         style={[
           styles.info,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >
