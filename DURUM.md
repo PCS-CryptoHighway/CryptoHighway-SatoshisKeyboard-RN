@@ -125,6 +125,35 @@ Altı boş kök gerçek ekrana açıldı; hepsi A-13 kancasıyla (`src/sk/ekranl
 
 **Sıradaki:** orkestra `sk-defterler`i birleşime alır (A-13 içeride; `DURUM.md` dışında çakışma beklenmez) · A-11'de 6 kare + M0 yan yana.
 
+## 2026-10-01 · A-18 İlerleme — Streak Hub · Daily Challenge · Achievements · Rewards (dal `sk-ilerleme` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-ilerleme`)
+
+Dört iOS ekranı (`origin/sk` @ `4e6228de`, salt okundu) SK kabuğu için `src/sk/ekranlar/ilerleme/**`e geldi. Kayıt A-13 kancasıyla: `origin/sk-kayit` @ `989b420` birleştirildi, yalnız `ilerleme/rotalar.ts` dolduruldu (`yol.ts` · `SkNavigator.tsx` · `kayit.ts` · `yol.test.ts` dokunulmadı). Dört yol tabanda boş kök → `devralir` yok; `kayitDenetimi` temiz; tablo artık **31 ekran / 47 boş kök**. Tema yalnız `useTema()`.
+
+| Ne | Nerede | Kanıt |
+|---|---|---|
+| **Streak Hub** — LFA mod kartı + seçici · başlık + ⓘ eğitim sayfası (8 bölüm) · kahraman (DurustSeri, ZERO LAW, sıfırda rozet yok, yumuşak nabız) · THE ROAD kırılma kartı (düğmesiz) · gün sınırı (kadanslı geri sayım) · zincir/efor · drop merdiveni (taban oranlar TAM) · 7 rozet merdiveni · istatistik (TO RECORD kırıkta longest+1) · nasıl işler · oyna | `StreakHubEkrani.tsx` · `LfaModSecici.tsx` · `StreakEgitimSayfasi.tsx` | `ekranlar.test` 5 vaka |
+| **Daily Challenge** — kahraman · modifier (çarpan ÇARPAN, ×1 rozet yok, hedef 0 satır yok, ham id yok) · ilerleme + CLAIM (hata düğmenin dibinde) · sayaç (SYNCING, kadans) · haftalık ray (yalnız `upcoming`) · kurallar · teklif varsa Pro'ya git + LFA bağlantısı, yoksa oyna · hata kartı + yeniden dene | `GunlukGorevEkrani.tsx` | 5 vaka |
+| **Achievements** — 22 rozet (longestStreak · longestChainCount · APS AŞAĞI · cüzdan · envanterin TAMAMI) · kategori çipleri · %75+ yakın halkası · ilk-geçiş töreni (hesap kapsamlı işaret, sessiz taban) · **THE TALLY** şeridi (sessiz/döküm/bekleyen/çekim/dolap) | `BasarimlarEkrani.tsx` · `TallySeridi.tsx` · `basarimlar.ts` · `tally.ts` | 3 vaka + `veri.test` |
+| **Rewards** — aktif kampanyalar (tutar kısaltılmaz) · boş durum kapısı SEASON'a göre (Highway Pass / LFA) | `OdullerEkrani.tsx` | 4 vaka |
+| Ortak — dayanıklı çözümleyiciler · servis (9 uç, yollar literal) · paylaşılan durum (iOS VM'leri) · tören kuyruğu (3,5 sn · taş 5 sn; odaktaki ekranda) · glifler (kod, varlık değil) · HoloFrame · Starfield (iOS tohumu) | `tipler.ts` · `servis.ts` · `durum.ts` · `ortak.tsx` · `ikon.tsx` · `kurallar.ts` · `dil.ts` | `kurallar.test` · `veri.test` |
+| Metin + rozet sanatı **iOS'un kendisi** — `Localizable.strings` + `Tally.strings`ten 264 anahtar (EN/TR); 7 `StreakBadgeT{n}` SVG'sinin içine gömülü 160×160 PNG baytları | `kaynak/cikar.mjs` → `dil/` · `varlik/` · `kaynak/kaynak.json` | `cikar.mjs --dogrula` 🟢 · `dil.test` 7/7 |
+| Kayıt — A-13 biçimi `{ yollar, ekranlar }`; dört yol bugün boş kök, A-13 birleşince tek import | `rotalar.ts` | `ekranlar.test` 3 vaka (`kayitDenetimi` dahil) |
+
+**Kanıt (bu ağaç, `add5174`):** `tsc` **0** · jest **378/378** (dilim 5 dosya **75**; dilim + `sk-ekranlar` + `sk-kabuk` 121/121) · eslint dilimde **0** (repo 🟠 69/239 tavanda, artmadı) · nöbet 🟢 8 · 🔴 0 · 🟠 1 · ⚪ 2 (ad listesi yok → elle tarama dal diff + mesajlar + ağaç **0**; openapi.json yok) · `cikar.mjs --dogrula` 🟢 (iOS `origin/sk` @ `4e6228de`).
+**Sözleşme:** dilimin çağırdığı 9 uç kaynaktan (A-1 AST tarayıcısı) okunur, küme kilitli; 9'u da `server-rotalar.json` + **canlı** Server tablosunda; çözümleyicilerin okuduğu 72 alan Server `origin/sk` @ `07838f36` kaynağında (`git show`, çalışma ağacı okunmadı).
+**Mutasyon 12/12 🔴:** APS yukarı yuvarlama · kırık eşiği 3 gün · bilinmeyende vaat · oran 2 basamak · Tally `at` zorunlu · kahraman ham sayaç · tören en düşük basamak · hatada boş durum iddiası · uç yolu bozuk · ×1 rozet · TR anahtarı silindi · kısmi veriyle taban — hepsi geri alındı.
+**Kare: ÖLÇÜLEMEDİ** (emülatör/AVD yok — A-10/A-11 notu; kareler A-11'de toplu). M0 eşi de bu yüzden yan yana konmadı.
+
+**Bulgular (sahibine):**
+1. 🔴 **iOS · THE TALLY hiç dolmuyor olabilir** — iOS `TallyOlayi.at: String` ZORUNLU; Server `tally.service.ts › TallyOlayi` `{ family, subject, strokes }` gönderir, `at` YOK. Olayı olan her oyuncuda iOS `Decodable` düşer → şerit "THE COUNT DID NOT ANSWER". Kaynaktan ölçüldü (`sozlesme.test` bunu kilitler); iOS simülatöründe ölçülmedi. RN alanı isteğe bağlı okur. Sahip: iOS (I-?) ya da Server (alanı ekle).
+2. 🟠 **iOS · Rewards okunamadı ≠ boş** — iOS hata anında da "No Active Rewards" boş durumunu + hata satırını birlikte çizer. RN'de hata varken boş durum iddiası çizilmez (bilinçli fark). Sahip: iOS.
+3. 🟠 **iOS · başarım tabanı kısmi veriyle** — iOS `hasData` = ilerleme VEYA envanter; ilerleme gelmeden envanter varsa taban kısmi mühürlenir, sonra eski rozetler "yeni" kutlanabilir. RN tabanı ilerleme + envanterin TAMAMI + cüzdan hazırken kurar. Sahip: iOS.
+
+**Android farkları (eksik değil, sahibi başka; kodda yazılı):** coachmark turu (TutorialCoordinator) RN'de yok → A-23 · global tören host'u yok → tören bu dilimin ekranlarında (THE ROAD ack'i YALNIZ gösterilince gider) · FIRST MARKS (RecordsLedger) → A-17 · kuşanılan doktrin (Ryu Etkisi, `identityAmbienceLine`) RN'de yok → iOS'un "kuşanma yok" dalı çizilir · "Take Today's Position" Pro dünyasını teklifin coin'iyle açar, ön-kurulu LongShort sayfası `ProScreen`de yok → A-12 · LFA Rank bağlamı (`.lfa`) RN `Leaderboard`a geçmiyor → A-12 · ses (SFX) yok, yalnız haptik → A-5 · `gameActionPerformed` yerine odakta okuma + çek-yenile · iOS'un HESAP kapsamlı cihaz işaretleri (`HesapKapsami`) RN'de uid önekiyle (`hk.<uid>.…`).
+**Varlık:** 7 rozet PNG'si (128 KB) pakete girdi — yeni sanat değil, iOS SVG'lerinin içindeki görüntünün baytları; `--dogrula` her koşuda karşılaştırır.
+
+**Sıradaki:** `sk-ilerleme` → `sk-birlesim2`/`sk` birleşimi (orkestra; DURUM.md çakışması beklenir, iki taraf korunur) · kareler A-11 · bulgu 1 iOS/Server sahibine.
+
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
 12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
