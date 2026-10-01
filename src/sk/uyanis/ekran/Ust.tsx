@@ -17,7 +17,7 @@ import { ZAMANLAR, AI_HARF_MS } from '../cekirdek/vuruslar';
 import { aiHarfi, yazilan } from '../cekirdek/yazim';
 import { ut } from '../metin';
 import { fx } from '../../fx/fx';
-import { Imlec, Nabiz, Rozet, UYazi, alfa, r, useKadans } from './parcalar';
+import { Imlec, Nabiz, Rozet, UYazi, alfa, dinamik, r, useKadans } from './parcalar';
 
 /** Beslemeyi okuyan yaprakların ortak kancası (iOS `SKBeslemeOkuyucu`). */
 export const useBesleme = (): { durum: BeslemeDurumu; fiyat: number | null } => {
@@ -35,7 +35,7 @@ export const Serit: React.FC = () => {
         <View
           style={[
             s.nokta,
-            { backgroundColor: durum === 'cevrimdisi' ? c.soluk : c.veri, opacity: durum === 'baglaniyor' ? 0.3 : durum === 'cevrimdisi' ? 0.6 : 1 },
+            dinamik({ backgroundColor: durum === 'cevrimdisi' ? c.soluk : c.veri, opacity: durum === 'baglaniyor' ? 0.3 : durum === 'cevrimdisi' ? 0.6 : 1 }),
           ]}
         />
         <UYazi rol="etiket" renk={c.soluk} tekSatir>{ut(seritAnahtari(durum))}</UYazi>
@@ -101,7 +101,7 @@ export const GirisSatirlari: React.FC<{ introBaslangic: number; introTamam: bool
   const y2 = introTamam ? s2 : yazilan(s2, ZAMANLAR.satir1BitisMs, ZAMANLAR.satir2BitisMs, gecen);
   const satir = (m: string, imlec: boolean) => (
     <View style={s.yazimSatiri}>
-      <UYazi rol="govde" renk={c.metin} style={{ textShadowColor: alfa(c.vurgu, 0.45), textShadowRadius: 5 }}>{m}</UYazi>
+      <UYazi rol="govde" renk={c.metin} style={dinamik({ textShadowColor: alfa(c.vurgu, 0.45), textShadowRadius: 5 })}>{m}</UYazi>
       {imlec && <Imlec />}
     </View>
   );
@@ -118,7 +118,7 @@ export const Istem: React.FC = () => {
   const c = r();
   return (
     <Nabiz>
-      <UYazi rol="istem" renk={c.metin} tekSatir style={{ textShadowColor: alfa(c.vurgu, 0.55), textShadowRadius: 7 }}>
+      <UYazi rol="istem" renk={c.metin} tekSatir style={dinamik({ textShadowColor: alfa(c.vurgu, 0.55), textShadowRadius: 7 })}>
         {ut('uyanis.istem')}
       </UYazi>
     </Nabiz>
@@ -148,7 +148,7 @@ export const AISatiri: React.FC<{ uyanikBaslangic: number; anahtar: string; simd
   return (
     <View style={s.aiSatir} accessible accessibilityLabel={metin}>
       <SkAiRozeti />
-      <View style={[s.yazimSatiri, { flex: 1 }]}>
+      <View style={[s.yazimSatiri, s.esnek]}>
         <UYazi rol="govde" renk={c.veri}>{Array.from(metin).slice(0, n).join('')}</UYazi>
         {n < toplam && <Imlec />}
       </View>
@@ -167,4 +167,5 @@ const s = StyleSheet.create({
   yazimSatiri: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   ai: { borderWidth: 1, borderRadius: 2, height: 18, paddingHorizontal: 6, justifyContent: 'center' },
   aiSatir: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, alignSelf: 'stretch' },
+  esnek: { flex: 1 },
 });

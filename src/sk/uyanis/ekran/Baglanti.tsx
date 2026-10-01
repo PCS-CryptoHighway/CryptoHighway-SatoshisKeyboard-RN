@@ -32,7 +32,7 @@ import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
 import { useAkis } from '../useAkis';
 import { SkAiRozeti } from './Ust';
-import { Imlec, Kart, SessizDugme, UYazi, alfa, r, useKadans } from './parcalar';
+import { Imlec, Kart, SessizDugme, UYazi, alfa, dinamik, r, useKadans } from './parcalar';
 import { OLCU } from '../../kabuk/tema';
 
 const SAGLAYICI_METNI: Record<CuzdanSaglayici, string> = { APPLE: 'uyanis.cuzdan.apple', GOOGLE: 'uyanis.cuzdan.google' };
@@ -65,7 +65,7 @@ export const BaglantiKarti: React.FC<{ akis: UyanisAkisi; bilgiAcik: (acik: bool
             fx.ses('click');
             setSheet(true);
           }}
-          style={[s.bagla, { backgroundColor: c.vurgu, opacity: acik ? 1 : 0.4 }]}
+          style={[s.bagla, dinamik({ backgroundColor: c.vurgu, opacity: acik ? 1 : 0.4 })]}
         >
           <UYazi rol="dugme" renk={c.vurguUstu} tekSatir>{ut('uyanis.baglanti.bagla')}</UYazi>
         </Pressable>
@@ -115,9 +115,9 @@ const CuzdanSheet: React.FC<{ akis: UyanisAkisi; acik: boolean; kapat: () => voi
         fx.his('medium');
         akis.bagla(sg);
       }}
-      style={[s.kapi, { backgroundColor: sg === 'APPLE' ? '#FFFFFF' : '#F2F2F2' }]}
+      style={[s.kapi, dinamik({ backgroundColor: sg === 'APPLE' ? '#FFFFFF' : '#F2F2F2' })]}
     >
-      <UYazi rol="kartBasligi" renk="#111111" tekSatir style={{ textTransform: 'none', letterSpacing: 0 }}>
+      <UYazi rol="kartBasligi" renk="#111111" tekSatir style={s.kapiYazi}>
         {ut(SAGLAYICI_METNI[sg])}
       </UYazi>
     </Pressable>
@@ -132,7 +132,7 @@ const CuzdanSheet: React.FC<{ akis: UyanisAkisi; acik: boolean; kapat: () => voi
           <IcBilgiDugmesi kimlik="wallet.connect" ac={setSayfa} />
         </View>
         <UYazi rol="satirMetni" renk={c.soluk}>{ut('uyanis.cuzdan.alt')}</UYazi>
-        <View style={{ gap: 12 }}>
+        <View style={s.aralik12}>
           {apple && kapi('APPLE')}
           {kapi('GOOGLE')}
         </View>
@@ -166,7 +166,7 @@ export const KimlikSahnesi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
   useEffect(() => {
     // Handle sunucudan (`/users/:id`); yoksa "henüz ad yok" — uydurulmaz.
     if (!uid) return;
-    getProfile(uid).then(r => setAd((r as { data?: { username?: string } })?.data?.username ?? null)).catch(() => {});
+    getProfile(uid).then(p => setAd((p as { data?: { username?: string } })?.data?.username ?? null)).catch(() => {});
   }, [uid]);
   useEffect(() => {
     // Sekiz yükselen tık (prototip `play('tick', {gain: 0.25, rate: 1 + i*0.06})`).
@@ -186,7 +186,7 @@ export const KimlikSahnesi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
     <View style={s.dikey12}>
       <UYazi rol="etiket" renk={c.soluk} tekSatir>{etiket(durum)}</UYazi>
       <View style={s.satir8}>
-        <UYazi rol="sonucDegeri" renk={c.metin} tekSatir accessibilityLabel={handle} style={{ textShadowColor: alfa(c.vurgu, 0.45), textShadowRadius: 5 }}>
+        <UYazi rol="sonucDegeri" renk={c.metin} tekSatir accessibilityLabel={handle} style={dinamik({ textShadowColor: alfa(c.vurgu, 0.45), textShadowRadius: 5 })}>
           {glitch(handle, gecen, Date.now())}
         </UYazi>
         <SkBilgiDugmesi kimlik="wallet.handle" />
@@ -199,14 +199,14 @@ export const KimlikSahnesi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
       )}
       <View style={[s.kutu, { backgroundColor: c.kart, borderColor: c.cizgi }]} accessible accessibilityLabel={aiMetni}>
         <SkAiRozeti />
-        <View style={[s.satirSar, { flex: 1, minHeight: 20 }]}>
+        <View style={[s.satirSar, s.esnek20]}>
           <UYazi rol="govde" renk={c.veri}>{Array.from(aiMetni).slice(0, n).join('')}</UYazi>
           {n < toplam && <Imlec />}
         </View>
       </View>
-      <View style={[s.kutu, { backgroundColor: c.kart, borderColor: c.cizgi, justifyContent: 'space-between' }]}>
+      <View style={[s.kutu, dinamik({ backgroundColor: c.kart, borderColor: c.cizgi, justifyContent: 'space-between' })]}>
         <View>
-          <UYazi rol="satirMetni" renk={c.metin} tekSatir style={{ fontWeight: '700' }}>{ut('uyanis.kimlik.klavye')}</UYazi>
+          <UYazi rol="satirMetni" renk={c.metin} tekSatir style={s.kalin}>{ut('uyanis.kimlik.klavye')}</UYazi>
           <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.kimlik.klavye.alt')}</UYazi>
         </View>
         <SkBilgiDugmesi kimlik="bar.standard" />
@@ -230,4 +230,8 @@ const s = StyleSheet.create({
   baslik: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   kapi: { borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   kutu: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6, borderWidth: 1, alignSelf: 'stretch' },
+  kapiYazi: { textTransform: 'none', letterSpacing: 0 },
+  aralik12: { gap: 12 },
+  esnek20: { flex: 1, minHeight: 20 },
+  kalin: { fontWeight: '700' },
 });

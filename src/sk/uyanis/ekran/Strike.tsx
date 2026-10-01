@@ -45,8 +45,7 @@ export const StrikeTeklifi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
   const acik = durum === 'canli' && servis;
   // Halka: 15 sn tur, 50 ms kadans; her tur başında hafif tık.
   const [halkaBas, setHalkaBas] = useState(simdi);
-  const an = useKadans(50);
-  void an;
+  useKadans(50); // halka 50 ms kadansla yeniden çizilir (`useClockNow(50)`)
   const gecen = simdi() - halkaBas;
   useEffect(() => {
     const t = setInterval(() => {
@@ -91,13 +90,13 @@ export const StrikeCanliSahne: React.FC<{ akis: UyanisAkisi; simdi: () => number
       {a ? (
         <>
           <StrikeCanliKart akis={akis} acilis={a} simdi={simdi} />
-          <View style={[s.satir8, { marginTop: 24 }]}>
+          <View style={[s.satir8, s.ust24]}>
             <UYazi rol="satirMetni" renk={c.soluk} style={s.orta}>{utf('uyanis.strike.ucret', bps(a.feeBps), dolar(a.openFee))}</UYazi>
             <SkBilgiDugmesi kimlik="strike.costs" canli={maliyetCanli(a)} />
           </View>
         </>
       ) : (
-        <Nabiz style={{ paddingVertical: 24 }}>
+        <Nabiz style={s.dikey24}>
           <UYazi rol="istem" renk={c.vurgu} tekSatir>{ut('uyanis.strike.donusum')}</UYazi>
         </Nabiz>
       )}
@@ -119,7 +118,7 @@ const StrikeCanliKart: React.FC<{ akis: UyanisAkisi; acilis: StrikeAcilisi; simd
   return (
     <Kart cerceve={c.cizgi} kose={6} ic={12}>
       <View style={s.canliKart}>
-        <View style={{ flex: 1 }}>
+        <View style={s.esnek}>
           <UYazi rol="rozet" renk={long ? c.veri : c.zarar} tekSatir>{(long ? '↑ ' : '↓ ') + ut(long ? 'uyanis.strike.long' : 'uyanis.strike.short') + ' BTC'}</UYazi>
           <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.strike.giris') + ' ' + fiyatMetni(acilis.entryPrice)}</UYazi>
           <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.strike.boyut') + ' ' + dolar(acilis.size)}</UYazi>
@@ -187,7 +186,7 @@ export const StrikeSonucKarti: React.FC<{ akis: UyanisAkisi; sonuc: StrikeSonucu
     return ut(duz ? 'uyanis.sonuc.duz' : 'uyanis.sonuc.sanal');
   };
   return (
-    <Giris olcek={1.35} y={-30} style={{ alignSelf: 'stretch' }}>
+    <Giris olcek={1.35} y={-30} style={s.genis}>
       <Kart cerceve={cerceve} kalin>
         <View style={s.dikey8}>
           <UYazi rol="etiket" renk={c.soluk} tekSatir>
@@ -247,7 +246,7 @@ const StrikeDokumu: React.FC<{ sonuc: StrikeSonucu }> = ({ sonuc }) => {
   );
   const maliyet = (m: StrikeMaliyet): SkCanliDeger[] => [{ etiket: ut('uyanis.sonuc.maliyet'), deger: dolar(m.total) }];
   return (
-    <View style={{ alignSelf: 'stretch', gap: 4, paddingTop: 4 }}>
+    <View style={s.dokum}>
       {sonuc.gross != null && satir('uyanis.sonuc.brut', isaretliDolar(sonuc.gross), renkAdi(pnlRengi(sonuc.gross)))}
       {sonuc.costs != null && satir('uyanis.sonuc.maliyet', isaretliDolar(-sonuc.costs.total), c.zarar, { kimlik: 'strike.costs', canli: maliyet(sonuc.costs) })}
       {sonuc.pnlNet != null && satir('uyanis.sonuc.net', isaretliDolar(sonuc.pnlNet), renkAdi(pnlRengi(sonuc.pnlNet)))}
@@ -280,7 +279,7 @@ export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ 
           </View>
         )}
         {alan.top.length === 0 ? (
-          <View style={{ gap: 4 }}>
+          <View style={s.aralik4}>
             <UYazi rol="satirMetni" renk={c.metin}>{ut('uyanis.tablo.bos')}</UYazi>
             <UYazi rol="satirMetni" renk={c.soluk}>{utf('uyanis.tablo.bos.sebep', saatMetni(alan.windowHours))}</UYazi>
             <Pressable
@@ -298,8 +297,8 @@ export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ 
           <>
             {alan.top.map((t, i) => (
               <View key={i} style={s.tabloSatir}>
-                <UYazi rol="satirMetni" renk={c.soluk} mono style={{ width: 32 }}>{`#${i + 1}`}</UYazi>
-                <UYazi rol="satirMetni" renk={c.metin} numberOfLines={1} style={{ flex: 1 }}>{t.handle}</UYazi>
+                <UYazi rol="satirMetni" renk={c.soluk} mono style={s.sira32}>{`#${i + 1}`}</UYazi>
+                <UYazi rol="satirMetni" renk={c.metin} numberOfLines={1} style={s.esnek}>{t.handle}</UYazi>
                 <UYazi rol="satirMetni" renk={renkAdi(pnlRengi(t.pnlPct))} mono>{yuzde(t.pnlPct)}</UYazi>
               </View>
             ))}
@@ -307,9 +306,9 @@ export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ 
           </>
         )}
         <View style={[s.senSatir, { backgroundColor: alfa(c.vurgu, 0.1), borderColor: c.vurgu }]}>
-          <UYazi rol="satirMetni" renk={c.vurgu} mono style={{ fontWeight: '700' }}>{`#${sira}`}{alan.rankAfter < alan.rankAtZero ? ' ' : ''}</UYazi>
+          <UYazi rol="satirMetni" renk={c.vurgu} mono style={s.kalin}>{`#${sira}`}{alan.rankAfter < alan.rankAtZero ? ' ' : ''}</UYazi>
           {alan.rankAfter < alan.rankAtZero && <UYazi rol="satirMetni" renk={c.veri}>▲</UYazi>}
-          <UYazi rol="satirMetni" renk={c.metin} style={{ flex: 1, fontWeight: '700' }}>{ut('uyanis.tablo.sen')}</UYazi>
+          <UYazi rol="satirMetni" renk={c.metin} style={s.esnekKalin}>{ut('uyanis.tablo.sen')}</UYazi>
           {sonuc.pnlPct != null && <UYazi rol="satirMetni" renk={renkAdi(pnlRengi(sonuc.pnlPct))} mono>{yuzde(sonuc.pnlPct)}</UYazi>}
         </View>
       </View>
@@ -337,4 +336,13 @@ const s = StyleSheet.create({
   tabloSatir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   senSatir: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 2, borderWidth: 1 },
   hedef: { minHeight: 44, justifyContent: 'center' },
+  ust24: { marginTop: 24 },
+  dikey24: { paddingVertical: 24 },
+  dokum: { alignSelf: 'stretch', gap: 4, paddingTop: 4 },
+  aralik4: { gap: 4 },
+  sira32: { width: 32 },
+  esnekKalin: { flex: 1, fontWeight: '700' },
+  kalin: { fontWeight: '700' },
+  esnek: { flex: 1 },
+  genis: { alignSelf: 'stretch' },
 });

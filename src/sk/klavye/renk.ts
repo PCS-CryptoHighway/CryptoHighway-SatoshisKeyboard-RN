@@ -9,7 +9,7 @@ export type Rgb = [number, number, number];
 export function rgb(hex: string): Rgb {
   'worklet';
   const n = parseInt(hex, 16) || 0;
-  return [((n >> 16) & 0xff) / 255, ((n >> 8) & 0xff) / 255, (n & 0xff) / 255];
+  return [(Math.floor(n / 65536) % 256) / 255, (Math.floor(n / 256) % 256) / 255, (n % 256) / 255];
 }
 
 export function css(v: Rgb, alfa = 1): string {

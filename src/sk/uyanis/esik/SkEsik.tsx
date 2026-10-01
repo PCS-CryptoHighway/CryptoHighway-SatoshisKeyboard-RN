@@ -21,7 +21,7 @@ import { ut } from '../metin';
 import { fx } from '../../fx/fx';
 import { useYasal, yasal } from '../yasal/yasal';
 import { YasalUyariKatmani } from '../yasal/YasalUyariKatmani';
-import { UYazi, alfa, r } from '../ekran/parcalar';
+import { UYazi, alfa, dinamik, r } from '../ekran/parcalar';
 import { OLCU } from '../../kabuk/tema';
 
 export const TEMA_ANAHTARI = 'sk_tema';
@@ -100,22 +100,22 @@ export const SkEsik: React.FC = () => {
     <View style={[s.kok, { backgroundColor: c.zemin, paddingTop: ust + 64 }]} testID="sk-esik">
       <View style={s.marka}>
         <Logo size={120} style={null} />
-        <UYazi rol="kartBasligi" renk={c.vurgu} tekSatir style={[s.markaYazi, { textShadowColor: alfa(c.vurgu, 0.35), textShadowRadius: 24 }]}>
+        <UYazi rol="kartBasligi" renk={c.vurgu} tekSatir style={[s.markaYazi, dinamik({ textShadowColor: alfa(c.vurgu, 0.35), textShadowRadius: 24 })]}>
           {ut('esik.marka')}
         </UYazi>
         <UYazi rol="satirMetni" renk={c.metin} tekSatir style={s.altBaslik}>{ut('esik.altbaslik')}</UYazi>
-        <UYazi rol="etiket" renk={c.soluk} tekSatir style={{ marginTop: 24 }}>{ut('esik.slogan')}</UYazi>
+        <UYazi rol="etiket" renk={c.soluk} tekSatir style={s.ust24}>{ut('esik.slogan')}</UYazi>
       </View>
-      <View style={{ flex: 1 }} />
+      <View style={s.esnek} />
       <View>
-        <UYazi rol="etiket" renk={c.soluk} tekSatir style={{ marginBottom: 4 }}>{ut('esik.secici')}</UYazi>
+        <UYazi rol="etiket" renk={c.soluk} tekSatir style={s.alt4}>{ut('esik.secici')}</UYazi>
         {satir(ut('esik.renkler'), (
           <>
             <RenkOrnegi />
             <UYazi rol="kartBasligi" renk={c.metin} tekSatir>{TEMALAR[0].ad}</UYazi>
           </>
         ), () => setSayfa('renkler'), 'sk-esik-renkler')}
-        <View style={{ height: 8 }} />
+        <View style={s.bosluk8} />
         {satir(ut('esik.yazi'), (
           <>
             <UYazi rol="kartBasligi" renk={c.metin}>Aa</UYazi>
@@ -125,7 +125,7 @@ export const SkEsik: React.FC = () => {
         <Pressable testID="sk-esik-devam" accessibilityRole="button" onPress={devam} style={[s.devam, { backgroundColor: c.vurgu }]}>
           <UYazi rol="dugme" renk={c.vurguUstu} tekSatir>{ut('esik.devam')}</UYazi>
         </Pressable>
-        <UYazi rol="bilgi" renk={c.soluk} tekSatir style={{ marginTop: 8, textAlign: 'center' }}>{ut('esik.ayarlar')}</UYazi>
+        <UYazi rol="bilgi" renk={c.soluk} tekSatir style={s.notSatiri}>{ut('esik.ayarlar')}</UYazi>
       </View>
 
       <Modal visible={sayfa != null} transparent animationType="slide" onRequestClose={() => setSayfa(null)}>
@@ -150,7 +150,7 @@ export const SkEsik: React.FC = () => {
                     secili={yazi === y}
                     baslik={yaziAdi(y)}
                     aciklama={y === 'auto' ? `${ut('esik.otomatik.aciklama')} · Mono` : ut('esik.yazi.mono').replace('SF Mono', 'Mono')}
-                    ornek={<UYazi rol="kartBasligi" renk={c.metin} style={{ width: 40 }}>Aa</UYazi>}
+                    ornek={<UYazi rol="kartBasligi" renk={c.metin} style={s.aa40}>Aa</UYazi>}
                     sec={() => yaziSec(y)}
                   />
                 ))}
@@ -175,7 +175,7 @@ const SeciciSatiri: React.FC<{ secili: boolean; baslik: string; aciklama: string
       style={[s.secenek, { borderBottomColor: c.cizgi }]}
     >
       {ornek}
-      <View style={{ flex: 1, gap: 2 }}>
+      <View style={s.esnekAralik}>
         <UYazi rol="kartBasligi" renk={c.metin} tekSatir>{baslik}</UYazi>
         <UYazi rol="bilgi" renk={c.soluk}>{aciklama}</UYazi>
       </View>
@@ -199,4 +199,11 @@ const s = StyleSheet.create({
   sheetBaslik: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   hedef: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
   secenek: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, paddingVertical: 8, borderBottomWidth: 1 },
+  ust24: { marginTop: 24 },
+  esnekAralik: { flex: 1, gap: 2 },
+  esnek: { flex: 1 },
+  alt4: { marginBottom: 4 },
+  bosluk8: { height: 8 },
+  notSatiri: { marginTop: 8, textAlign: 'center' },
+  aa40: { width: 40 },
 });

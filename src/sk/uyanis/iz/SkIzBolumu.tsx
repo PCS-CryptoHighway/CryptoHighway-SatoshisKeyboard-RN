@@ -19,7 +19,7 @@ import { useSheetStore } from '../../../store/sheetStore';
 import { SkBilgiKatalog } from '../../bilgi/SkBilgiKatalog';
 import { ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
-import { Rozet, SessizDugme, UYazi, r } from '../ekran/parcalar';
+import { Rozet, SessizDugme, UYazi, dinamik, r } from '../ekran/parcalar';
 import { OLCU } from '../../kabuk/tema';
 import { skT } from '../../kabuk/dil';
 import { iz, kodunSayfalari, sayfaninKodlari, useIz, yerel, type IzKaydi } from './izDeposu';
@@ -101,13 +101,13 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
       <View style={s.deger}>{deger}</View>
     </View>
   );
-  const deger = (m: string, renk = c.metin) => <UYazi rol="satirMetni" renk={renk} style={{ textAlign: 'right' }}>{m}</UYazi>;
+  const deger = (m: string, renk = c.metin) => <UYazi rol="satirMetni" renk={renk} style={s.sag}>{m}</UYazi>;
   const belgeDugmesi = (url: string) => {
     const m = /^https:\/\/([^/]+)(\/[^?#]*)?/.exec(url);
     if (!m) return deger(url, c.soluk);
     return (
       <Pressable accessibilityRole="link" accessibilityHint={ut('sk.iz.a11y.belge')} onPress={() => setBelge(url)} style={s.hedef}>
-        <UYazi rol="satirMetni" renk={c.vurgu} style={{ textAlign: 'right' }}>{m[1] + (m[2] ?? '')}</UYazi>
+        <UYazi rol="satirMetni" renk={c.vurgu} style={s.sag}>{m[1] + (m[2] ?? '')}</UYazi>
       </Pressable>
     );
   };
@@ -148,12 +148,12 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
                   !canli || canli.tur === 'olculuyor' ? (
                     deger(ut('sk.iz.baglaniyor'), c.soluk)
                   ) : canli.tur === 'sonuc' ? (
-                    <View style={{ alignItems: 'flex-end' }}>
+                    <View style={s.sagHiza}>
                       {deger(yerel(canli.y.sonuc), c.veri)}
                       {deger(`${canli.y.saat_utc} UTC · ` + ut(canli.y.kayitla_ayni ? 'sk.iz.kayitlaAyni' : 'sk.iz.kayittanFarkli'), c.soluk)}
                     </View>
                   ) : (
-                    <View style={{ alignItems: 'flex-end' }}>
+                    <View style={s.sagHiza}>
                       {deger(ut('sk.iz.offline'), c.amber)}
                       {kayit.olcum && deger(utf('sk.iz.sonOlcum', kayit.olcum.saat_utc) + ` · ${yerel(kayit.olcum.sonuc)}`, c.soluk)}
                     </View>
@@ -162,7 +162,7 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
               {kayit.gercek_karsilik &&
                 satir(
                   ut('sk.iz.etiket.gercekte'),
-                  <View style={{ alignItems: 'flex-end' }}>
+                  <View style={s.sagHiza}>
                     {deger(yerel(kayit.gercek_karsilik.metin))}
                     {kayit.gercek_karsilik.url ? belgeDugmesi(kayit.gercek_karsilik.url) : null}
                     {kayit.gercek_karsilik.erisim_tarihi ? deger(kayit.gercek_karsilik.erisim_tarihi, c.soluk) : null}
@@ -197,9 +197,9 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
         </>
       )}
       <Modal visible={belge != null} animationType="slide" onRequestClose={() => setBelge(null)}>
-        <View style={{ flex: 1, backgroundColor: c.zemin }}>
+        <View style={dinamik({ flex: 1, backgroundColor: c.zemin })}>
           <SessizDugme etiket={ut('common.cancel')} basildi={() => setBelge(null)} />
-          {belge && <WebView source={{ uri: belge }} style={{ flex: 1 }} originWhitelist={['https://*']} />}
+          {belge && <WebView source={{ uri: belge }} style={s.esnek} originWhitelist={['https://*']} />}
         </View>
       </Modal>
     </View>
@@ -220,4 +220,7 @@ const s = StyleSheet.create({
   satir: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
   deger: { flexShrink: 1, alignItems: 'flex-end' },
   hedef: { minHeight: OLCU.hedef, justifyContent: 'center' },
+  sag: { textAlign: 'right' },
+  sagHiza: { alignItems: 'flex-end' },
+  esnek: { flex: 1 },
 });

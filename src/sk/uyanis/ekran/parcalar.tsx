@@ -9,11 +9,17 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { OLCU, rdl, yaziRolu, type SkYaziRolu } from '../../kabuk/tema';
 import { fx } from '../../fx/fx';
 
 export const r = () => rdl();
+
+/**
+ * Duruma bağlı (render anında hesaplanan) stil. Sabit stil `StyleSheet`te durur;
+ * bu yalnız tema rengi, opaklık ya da ölçü gibi değişen değerler içindir.
+ */
+export const dinamik = (o: ViewStyle & TextStyle): ViewStyle & TextStyle => o;
 
 /** `#RRGGBB` + alfa → `#RRGGBBAA` (iOS `.opacity(a)`); başka biçim olduğu gibi. */
 export const alfa = (renk: string, a: number): string =>
@@ -63,7 +69,7 @@ export const Rozet: React.FC<{ metin: string; renk: string; bicim?: 'cerceve' | 
   <View
     style={[
       s.rozet,
-      bicim === 'cerceve' && { borderWidth: 1, borderColor: alfa(renk, 0.6) },
+      bicim === 'cerceve' && dinamik({ borderWidth: 1, borderColor: alfa(renk, 0.6) }),
       bicim === 'dolgu' && { backgroundColor: renk },
     ]}
   >
@@ -105,14 +111,14 @@ export const AksiyonTusu: React.FC<{
   };
   if (bicim === 'birincil') {
     return (
-      <Pressable testID={testID} accessibilityRole="button" onPressIn={bas} disabled={!acik} style={[s.birincil, { backgroundColor: c.vurgu, opacity: etkin ? 1 : 0.4 }]}>
+      <Pressable testID={testID} accessibilityRole="button" onPressIn={bas} disabled={!acik} style={[s.birincil, dinamik({ backgroundColor: c.vurgu, opacity: etkin ? 1 : 0.4 })]}>
         <UYazi rol="dugme" renk={c.vurguUstu} tekSatir>{etiket}</UYazi>
       </Pressable>
     );
   }
   const boy: ViewStyle = genislik != null && yukseklik != null ? { width: genislik, height: yukseklik } : { flex: 1, minHeight: asgariYukseklik };
   return (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ disabled: !etkin, selected: !!secili }} onPressIn={bas} disabled={!acik} style={[boy, { opacity: etkin ? 1 : 0.4 }]}>
+    <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ disabled: !etkin, selected: !!secili }} onPressIn={bas} disabled={!acik} style={[boy, dinamik({ opacity: etkin ? 1 : 0.4 })]}>
       <View style={[StyleSheet.absoluteFill, s.tusGolge, { backgroundColor: tusGolgesi(), top: golge, bottom: -golge }]} />
       <View style={[StyleSheet.absoluteFill, s.tus, { borderColor: tusRengi, backgroundColor: secili ? c.vurgu10 : c.girdi }]}>
         {ikon && !ikonYanda && <UYazi rol="tus" renk={tusRengi}>{ikon}</UYazi>}
@@ -138,7 +144,7 @@ export const SessizDugme: React.FC<{ etiket: string; renk?: string; basildi: () 
       fx.his('light');
       basildi();
     }}
-    style={[s.sessiz, cerceve ? { borderWidth: 1, borderColor: cerceve, borderRadius: OLCU.dugmeKosesi, marginVertical: 0, paddingHorizontal: 12 } : null]}
+    style={[s.sessiz, cerceve ? dinamik({ borderWidth: 1, borderColor: cerceve, borderRadius: OLCU.dugmeKosesi, marginVertical: 0, paddingHorizontal: 12 }) : null]}
   >
     <UYazi rol="dugme" renk={renk ?? r().soluk} tekSatir>{etiket}</UYazi>
   </Pressable>
@@ -150,7 +156,7 @@ export const Kart: React.FC<{ cerceve?: string; kalin?: boolean; kose?: number; 
 }) => {
   const c = r();
   return (
-    <View style={[{ backgroundColor: c.kart, borderRadius: kose, borderWidth: kalin ? 2 : 1, borderColor: cerceve ?? c.cizgi, padding: ic, alignSelf: 'stretch' }, style]}>
+    <View style={[dinamik({ backgroundColor: c.kart, borderRadius: kose, borderWidth: kalin ? 2 : 1, borderColor: cerceve ?? c.cizgi, padding: ic, alignSelf: 'stretch' }), style]}>
       {children}
     </View>
   );
@@ -164,7 +170,7 @@ export const Halka: React.FC<{ cap: number; kalan: number; renk: string; iz: str
   const yaricap = (cap - cizgi) / 2;
   const cevre = 2 * Math.PI * yaricap;
   return (
-    <View style={{ width: cap, height: cap, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={dinamik({ width: cap, height: cap, alignItems: 'center', justifyContent: 'center' })}>
       <Svg width={cap} height={cap} style={StyleSheet.absoluteFill}>
         <Circle cx={cap / 2} cy={cap / 2} r={yaricap} stroke={iz} strokeWidth={cizgi} fill="none" />
         <Circle
@@ -185,6 +191,16 @@ export const Halka: React.FC<{ cap: number; kalan: number; renk: string; iz: str
   );
 };
 
+// ── Alev (iOS SF Symbol `flame.fill` — rolün rengini taşır) ─────────────────
+export const Alev: React.FC<{ boy?: number; renk?: string }> = ({ boy = 14, renk }) => (
+  <Svg width={boy} height={boy} viewBox="0 0 24 24" accessibilityElementsHidden>
+    <Path
+      d="M12 2c.6 3.2-1.4 5-3 6.8C7.4 10.6 6 12.4 6 15a6 6 0 0 0 12 0c0-2.4-1-4.3-2.4-5.9-.2 1.5-.9 2.6-2.1 3.2.6-3.4-.2-7.2-1.5-10.3Z"
+      fill={renk ?? r().vurgu}
+    />
+  </Svg>
+);
+
 // ── Saat kancası: `ms` kadansında yeniden çizer (iOS `TimelineView(.periodic)`) ──
 export const useKadans = (ms: number, etkin = true): number => {
   const [an, setAn] = useState(() => Date.now());
@@ -199,7 +215,7 @@ export const useKadans = (ms: number, etkin = true): number => {
 // ── İmleç (`Cursor`: 1,05 sn, steps(1)) ─────────────────────────────────────
 export const Imlec: React.FC = () => {
   const an = useKadans(525);
-  return <View accessibilityElementsHidden style={[s.imlec, { backgroundColor: r().vurgu, opacity: Math.floor(an / 525) % 2 === 0 ? 1 : 0 }]} />;
+  return <View accessibilityElementsHidden style={[s.imlec, dinamik({ backgroundColor: r().vurgu, opacity: Math.floor(an / 525) % 2 === 0 ? 1 : 0 })]} />;
 };
 
 // ── Nabız (`pulse-amber` 1,6 sn, 0,55 ↔ 1) — native sürücü, JS kare yok ─────

@@ -19,7 +19,7 @@ import { ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
 import { useAkis } from '../useAkis';
-import { AksiyonTusu, Giris, Kart, SessizDugme, UYazi, alfa, r, useKadans } from './parcalar';
+import { AksiyonTusu, Alev, Giris, Kart, SessizDugme, UYazi, alfa, dinamik, r, useKadans } from './parcalar';
 import { TUS_INDEKSI, GENISLIK } from '../../klavye/duzen';
 import { OLCU } from '../../kabuk/tema';
 
@@ -109,7 +109,7 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
           </View>
           <GeriSayim bitis={kilitAni} anahtar="uyanis.arcade.baslar" simdi={simdi} />
         </View>
-        <View style={{ alignSelf: 'stretch', gap: 4 }}>
+        <View style={s.havuzKap}>
           <View style={s.baslikSatiri}>
             <UYazi rol="satirMetni" renk={c.veri} mono tekSatir>{ut('uyanis.arcade.up') + ' ' + dolar(tur.pools.up)}</UYazi>
             <View style={s.satir6}>
@@ -154,7 +154,7 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
                     fx.his('light');
                     akis.arcadeMiktarSec(m);
                   }}
-                  style={[s.cip, { backgroundColor: secili ? c.vurgu : 'transparent', borderColor: secili ? c.vurgu : c.cizgi, opacity: girdi ? 0.4 : 1 }]}
+                  style={[s.cip, dinamik({ backgroundColor: secili ? c.vurgu : 'transparent', borderColor: secili ? c.vurgu : c.cizgi, opacity: girdi ? 0.4 : 1 })]}
                 >
                   <UYazi rol="rozet" renk={secili ? c.vurguUstu : c.vurgu} tekSatir mono>{dolar(m)}</UYazi>
                 </Pressable>
@@ -163,7 +163,7 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
           </View>
           <UYazi rol="etiket" renk={c.soluk} tekSatir>{utf('uyanis.arcade.giris', String(tur.entryGold))}</UYazi>
         </View>
-        <UYazi rol="satirMetni" renk={not ? c.zarar : girdi ? c.veri : c.soluk} style={[s.orta, { minHeight: 20 }]}>{durumSatiri()}</UYazi>
+        <UYazi rol="satirMetni" renk={not ? c.zarar : girdi ? c.veri : c.soluk} style={[s.orta, s.asgari20]}>{durumSatiri()}</UYazi>
       </View>
     </Kart>
   );
@@ -180,7 +180,7 @@ export const ArcadeKilitli: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
   const simdiFiyat = g.live ? g.price ?? null : null;
   const kazanan = kilit != null && simdiFiyat != null && simdiFiyat !== kilit ? (simdiFiyat > kilit ? 'up' : 'down') : null;
   const sutun = (anahtar: string, deger: string, renk: string, hiza: 'flex-start' | 'center' | 'flex-end') => (
-    <View style={{ flex: 1, alignItems: hiza, gap: 2 }}>
+    <View style={dinamik({ flex: 1, alignItems: hiza, gap: 2 })}>
       <UYazi rol="etiket" renk={c.soluk} tekSatir>{ut(anahtar)}</UYazi>
       <UYazi rol="satirMetni" renk={renk} mono tekSatir>{deger}</UYazi>
     </View>
@@ -201,11 +201,12 @@ export const ArcadeKilitli: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
           {sutun('uyanis.arcade.sen', tarafMetni(g.side) + ' ' + dolar(g.stake) + (g.multiple != null ? ' ×' + kat(g.multiple) : ''), c.metin, 'flex-end')}
         </View>
         <KivilcimCizgisi noktalar={iz} taban={kilit} />
-        <UYazi rol="satirMetni" renk={kazanan == null ? c.soluk : kazanan === g.side ? c.veri : c.zarar} tekSatir style={{ fontWeight: '700' }}>
+        <UYazi rol="satirMetni" renk={kazanan == null ? c.soluk : kazanan === g.side ? c.veri : c.zarar} tekSatir style={s.kalin}>
           {ut(kazanan == null ? 'uyanis.arcade.duz' : kazanan === g.side ? 'uyanis.arcade.kazaniyor' : 'uyanis.arcade.kaybediyor')}
         </UYazi>
         {g.streakDays != null && (
           <View style={s.satir6}>
+            <Alev />
             <UYazi rol="satirMetni" renk={c.vurgu}>{utf('uyanis.arcade.seri', String(g.streakDays))}</UYazi>
             <SkBilgiDugmesi kimlik="bar.streak" />
           </View>
@@ -251,7 +252,7 @@ export const ArcadeSonucu: React.FC<{ akis: UyanisAkisi }> = ({ akis }) => {
   const kaybetti = g.outcome === 'loss';
   const cerceve = g.status === 'VOID' ? c.cizgi : kazandi ? c.veri : kaybetti ? c.zarar : c.vurgu;
   return (
-    <Giris olcek={1.25} style={{ alignSelf: 'stretch' }}>
+    <Giris olcek={1.25} style={s.genis}>
       <Kart cerceve={cerceve} kalin>
         <View style={s.dikey8}>
           <UYazi rol="etiket" renk={c.soluk} tekSatir>{ut('uyanis.arcade.sonuc')}</UYazi>
@@ -291,9 +292,9 @@ export const ArcadeAlev: React.FC<{ gun: number; klavye: { x: number; y: number;
   return (
     <View pointerEvents="none" style={[s.alev, { left: x - 40, top: y - 24 }]} accessibilityElementsHidden>
       <Giris olcek={0.01}>
-        <View style={{ alignItems: 'center' }}>
-          <UYazi rol="tus" renk={c.vurgu}>🔥</UYazi>
-          <UYazi rol="rozet" renk={c.vurgu} tekSatir style={{ textShadowColor: alfa(c.vurgu, 0.6), textShadowRadius: 4 }}>
+        <View style={s.ortaHiza}>
+          <Alev boy={20} />
+          <UYazi rol="rozet" renk={c.vurgu} tekSatir style={dinamik({ textShadowColor: alfa(c.vurgu, 0.6), textShadowRadius: 4 })}>
             {utf('uyanis.arcade.gun', String(gun))}
           </UYazi>
         </View>
@@ -315,4 +316,9 @@ const s = StyleSheet.create({
   miktarSatiri: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'stretch', gap: 8 },
   cip: { minHeight: OLCU.hedef, paddingHorizontal: 8, borderRadius: 2, borderWidth: 1, justifyContent: 'center' },
   alev: { position: 'absolute', width: 80, alignItems: 'center' },
+  havuzKap: { alignSelf: 'stretch', gap: 4 },
+  asgari20: { minHeight: 20 },
+  kalin: { fontWeight: '700' },
+  genis: { alignSelf: 'stretch' },
+  ortaHiza: { alignItems: 'center' },
 });

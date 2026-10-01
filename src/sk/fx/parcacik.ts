@@ -18,15 +18,13 @@ export type Parcacik = {
 
 export type Gurultu = () => number;
 
-/** Mulberry32 — tohumlu, deterministik (testler). */
+/** Doğrusal eşlik üreteci (Numerical Recipes) — tohumlu, deterministik (testler). */
 export const tohumluGurultu = (tohum: number): Gurultu => {
-  let a = tohum >>> 0;
+  const M = 4294967296;
+  let a = Math.abs(Math.floor(tohum)) % M;
   return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    a = (a * 1664525 + 1013904223) % M;
+    return a / M;
   };
 };
 

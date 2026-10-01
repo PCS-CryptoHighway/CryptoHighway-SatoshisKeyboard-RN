@@ -76,7 +76,8 @@ export const iz = {
 
   canliUnut: (kod: string) =>
     useIz.setState(s => {
-      const { [kod]: _, ...kalan } = s.canli;
+      const kalan = { ...s.canli };
+      delete kalan[kod];
       return { canli: kalan };
     }),
 

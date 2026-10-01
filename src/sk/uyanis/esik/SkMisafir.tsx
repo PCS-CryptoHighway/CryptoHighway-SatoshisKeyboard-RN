@@ -24,7 +24,7 @@ import { decideNextStep } from '../../../utils/handlers';
 import { misafirDogur } from '../servis/istemci';
 import { ut } from '../metin';
 import { fx } from '../../fx/fx';
-import { SessizDugme, UYazi, alfa, r } from '../ekran/parcalar';
+import { SessizDugme, UYazi, alfa, dinamik, r } from '../ekran/parcalar';
 import { OLCU } from '../../kabuk/tema';
 
 export const ASGARI_YAS = 17;
@@ -114,12 +114,12 @@ export const SkMisafir: React.FC = () => {
 
   return (
     <View style={[s.kok, { backgroundColor: c.zemin }]} testID="sk-misafir">
-      <View style={{ flex: 1 }} />
+      <View style={s.esnek} />
       <Logo size={96} style={null} />
-      <UYazi rol="bolum" renk={alfa(c.vurgu, 0.85)} style={{ marginTop: 24 }}>{ut('auth.guest.passage')}</UYazi>
+      <UYazi rol="bolum" renk={alfa(c.vurgu, 0.85)} style={s.ust24}>{ut('auth.guest.passage')}</UYazi>
       <UYazi rol="kartBasligi" renk={c.metin} style={s.baslik}>{ut('guest.entry.title')}</UYazi>
       <UYazi rol="satirMetni" renk={alfa(c.metin, 0.6)} style={s.orta}>{ut('guest.entry.doctrine')}</UYazi>
-      <View style={{ marginTop: 24, alignItems: 'center', gap: 6 }}>
+      <View style={s.tarihKap}>
         <UYazi rol="etiket" renk={alfa(c.metin, 0.6)} tekSatir>{ut('auth.dob')}</UYazi>
         <View style={s.tarih}>
           {adimlayici('g', String(d.g).padStart(2, '0'))}
@@ -133,14 +133,14 @@ export const SkMisafir: React.FC = () => {
         accessibilityRole="button"
         disabled={!yeterli || gonderiliyor}
         onPress={yolaCik}
-        style={[s.cta, { backgroundColor: c.vurgu, opacity: yeterli ? 1 : 0.4 }]}
+        style={[s.cta, dinamik({ backgroundColor: c.vurgu, opacity: yeterli ? 1 : 0.4 })]}
       >
         <UYazi rol="dugme" renk={c.vurguUstu} tekSatir>{ut(gonderiliyor ? 'guest.entry.opening' : 'guest.entry.setOut')}</UYazi>
       </Pressable>
-      <UYazi rol="bilgi" renk={c.soluk} style={[s.orta, { marginTop: 12, paddingHorizontal: 16 }]}>{ut('guest.entry.deviceBound')}</UYazi>
+      <UYazi rol="bilgi" renk={c.soluk} style={[s.orta, s.cihazNotu]}>{ut('guest.entry.deviceBound')}</UYazi>
       {/* h.53 — hesabı olanın kapısı: bugünkü giriş ekranı. */}
       <SessizDugme etiket={ut('esik.hesap')} renk={c.vurgu} acik={!gonderiliyor} basildi={() => nav.navigate('Welcome')} />
-      <View style={{ flex: 1 }} />
+      <View style={s.esnek} />
       <SessizDugme etiket={ut('guest.entry.back')} acik={!gonderiliyor} basildi={() => nav.goBack()} />
       {gonderiliyor && (
         <View style={[StyleSheet.absoluteFill, s.perde, { backgroundColor: alfa(c.zemin.slice(0, 7), 0.9) }]}>
@@ -161,4 +161,8 @@ const s = StyleSheet.create({
   ok: { minWidth: OLCU.hedef, minHeight: OLCU.hedef, alignItems: 'center', justifyContent: 'center' },
   cta: { marginTop: 24, alignSelf: 'stretch', marginHorizontal: 16, minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   perde: { alignItems: 'center', justifyContent: 'center', gap: 12, zIndex: 999 },
+  tarihKap: { marginTop: 24, alignItems: 'center', gap: 6 },
+  ust24: { marginTop: 24 },
+  cihazNotu: { marginTop: 12, paddingHorizontal: 16 },
+  esnek: { flex: 1 },
 });
