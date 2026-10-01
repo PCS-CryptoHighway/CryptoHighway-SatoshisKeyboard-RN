@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
+
+Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
+
+| Ne | Kanıt |
+|---|---|
+| `GELEN_TIPLER` += `sk:wallet` | `mesajSeti.test` 🟢 |
+| `cuzdanDurtusu.ts`: dürtüde `['wallet',uid]` (memory-core = P1X) · `['user-item-by-code',uid]` (GOLD/H2O her seviye) · `['user-items',uid]` bayatlatılır → açık sorgular REST'ten yeniden okur; payload'dan sayı okunmaz; uid yoksa no-op. `WebSocketProvider` çağırır, dinleyicilere iletim sürer | `cuzdanDurtusu.test` 8/8: gerçek `QueryClient`le hedef anahtarlar bayat, başka hesap/veri taze, değer yerinde · Server aynası (sebepler birebir, kare yalnız `{reason}`) |
+| Mutasyon: tip silindi · sebep silindi · envanter anahtarı silindi · dürtü yutuldu | 4/4 kırmızı, geri alındı |
+
+**Ağaç:** `tsc` **0** · jest **174/174** (25 dosya) · nöbet 🟢 6 · 🟠 1 (eslint 69/239 tavanda; yeni dosyalar 0) · 🔴 1 `sk_kabuk_sozlesme` (A-10 iOS kayması, `sk-kabuk2`nin; dokunulmadı) · ⚪ 2 (ad listesi · openapi.json yok) · ad taraması elle **0**.
+
+**Açık not:** H2O'yu RN bugün okumuyor (`ustBarOzeti` `-`); anahtar ön eki onu da kapsar, okuyan gelince ek iş yok. iOS'ta `sk:wallet` işleyicisi yok → iOS sahibine.
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.

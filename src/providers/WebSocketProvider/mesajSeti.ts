@@ -62,6 +62,9 @@ export const GELEN_TIPLER = [
   'market:price_update',
   'liveEvent:leaderboard',
   'leaderboard:update',
+  // SK (2.0) · M2 — bakiye TAŞIMAZ, yalnız dürter; istemci REST'ten yeniden
+  // okur (`cuzdanDurtusu.ts`). Şema: `{ type, payload: { reason } }`.
+  'sk:wallet',
 ] as const;
 
 /**

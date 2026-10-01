@@ -1,5 +1,6 @@
 import type { Konu, GelenTip } from './mesajSeti';
 import type { GidenMesaj, IstemciDurumu } from './wsIstemcisi';
+import type { SkCuzdanDurtusuPayload } from './cuzdanDurtusu';
 
 export type Topic = Konu;
 
@@ -36,7 +37,12 @@ export interface MarketPriceUpdatePayload {
 
 export interface WSMessageIn {
   type: GelenTip | (string & {});
-  payload?: OnlineCountPayload | PnlUpdatePayload | EquityUpdatePayload | any;
+  payload?:
+    | OnlineCountPayload
+    | PnlUpdatePayload
+    | EquityUpdatePayload
+    | SkCuzdanDurtusuPayload
+    | any;
 }
 
 export type WSMessageListener = (msg: WSMessageIn) => void;
