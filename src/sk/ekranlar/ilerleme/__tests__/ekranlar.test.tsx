@@ -42,8 +42,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuthStore } from '../../../../store/authStore';
 import { rotalar, ILERLEME_ROTALARI } from '../rotalar';
 import { useGunlukDurumu, useOdulDurumu, useSeriDurumu, useSezonDurumu, useTallyDurumu, useTorenKuyrugu } from '../durum';
-import { YOL_TABLOSU, BOS_KOK_ROTASI } from '../../../kabuk/yol';
+import { YOL_TABANI, BOS_KOK_ROTASI, rnHedefi } from '../../../kabuk/yol';
 import { SK_YOLLAR } from '../../../kabuk/sozlesme';
+import { kayitDenetimi, skGruplari } from '../../kayit';
 
 const Yigin = createNativeStackNavigator();
 const bos = (id: string) => () => <View testID={id} />;
@@ -363,18 +364,23 @@ describe('REWARDS', () => {
   });
 });
 
-describe('rotalar.ts — A-13 biçimi', () => {
-  it('dört yol, hepsi sözleşmede ve BUGÜN boş kök (A-13 birleşince tam bu dördü bos → rota)', () => {
+describe('rotalar.ts — A-13 sözleşmesi', () => {
+  it('dört yol, hepsi sözleşmede ve TABANDA boş kök (devralma yok)', () => {
     expect(Object.keys(rotalar.yollar).sort()).toEqual(['achievements', 'dailyChallenge', 'rewards', 'streakHub']);
+    expect(rotalar.devralir).toBeUndefined();
     for (const y of Object.keys(rotalar.yollar)) {
       expect(SK_YOLLAR).toContain(y);
-      expect('bos' in (YOL_TABLOSU as Record<string, object>)[y]).toBe(true);
+      expect('bos' in (YOL_TABANI as Record<string, object>)[y]).toBe(true);
     }
   });
-  it('her yolun rotası kayıtlı bir ekran; adlar tekil ve Sk önekli', () => {
-    const adlar = rotalar.ekranlar.map(e => e.ad);
-    expect(new Set(adlar).size).toBe(adlar.length);
-    expect(adlar.every(a => a.startsWith('Sk'))).toBe(true);
-    for (const h of Object.values(rotalar.yollar)) expect(adlar).toContain(h!.rota);
+  it('kayıt denetimi temiz (çift yol/ekran yok, kabuk adı alınmadı, kopuk rota yok)', () => {
+    expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+    expect(skGruplari().ilerleme).toBe(rotalar);
+  });
+  it('bindirilmiş tablo dört yolu gerçek ekrana açar', () => {
+    expect(rnHedefi('streakHub')).toEqual({ rota: ILERLEME_ROTALARI.streakHub });
+    expect(rnHedefi('dailyChallenge')).toEqual({ rota: ILERLEME_ROTALARI.dailyChallenge });
+    expect(rnHedefi('achievements')).toEqual({ rota: ILERLEME_ROTALARI.achievements });
+    expect(rnHedefi('rewards')).toEqual({ rota: ILERLEME_ROTALARI.rewards });
   });
 });

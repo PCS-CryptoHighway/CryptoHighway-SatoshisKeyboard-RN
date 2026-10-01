@@ -1,43 +1,25 @@
 /**
- * İLERLEME grubunun rota kaydı (A-18 → A-13 kancası).
+ * A-18 · İlerleme — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
+ * A-13'te boş doğdu; dilim ekranını yazınca bu dosyayı doldurur (başka ortak
+ * dosyaya dokunmaz). Tabanda `bos` olan yol buraya yazılınca gerçek ekrana açılır.
  *
- * ANDROID-PARITE §2: her dilim yalnız KENDİ `rotalar.ts`ini yazar; A-13
- * (`src/sk/kabuk/yol.ts` · `SkNavigator.tsx` · `yol.test.ts`) grupların
- * haritasını yol tablosuna bindirir ve ekranları her dünya yığınına döngüyle
- * kaydeder. Bu dosya o iki ortak dosyaya DOKUNMAZ; A-13 birleşince tek bir
- * import satırıyla bağlanır ve dört yol `bos` → `rota` olur.
- *
- * Biçim A-13 önerisinin birebiri:
- *   `{ yollar: Partial<Record<SkYol, SkRnHedefi>>, ekranlar: {ad, component}[] }`
+ * Dört yol, dördü de tabanda dürüst boş kökü (`YOL_TABANI`) → `devralir` yok.
+ * Ekran adları `Sk<Grup><Ekran>`: bütün SK yığınlarında tek (`kayitDenetimi`).
  */
-import type React from 'react';
-import type { SkYol } from '../../kabuk/sozlesme';
-import type { SkRnHedefi } from '../../kabuk/yol';
+import type { SkGrupRotalari } from '../kayit';
 import { StreakHubEkrani } from './StreakHubEkrani';
 import { GunlukGorevEkrani } from './GunlukGorevEkrani';
 import { BasarimlarEkrani } from './BasarimlarEkrani';
 import { OdullerEkrani } from './OdullerEkrani';
 
-/** Rota adları — `Sk` öneki: Classic'in `navigations/types.ts` adlarıyla çakışmaz. */
 export const ILERLEME_ROTALARI = {
-  streakHub: 'SkStreakHub',
-  dailyChallenge: 'SkDailyChallenge',
-  achievements: 'SkAchievements',
-  rewards: 'SkRewards',
-} as const satisfies Partial<Record<SkYol, string>>;
+  streakHub: 'SkIlerlemeStreakHub',
+  dailyChallenge: 'SkIlerlemeDailyChallenge',
+  achievements: 'SkIlerlemeAchievements',
+  rewards: 'SkIlerlemeRewards',
+} as const;
 
-export type SkEkranKaydi = {
-  ad: string;
-  component: React.ComponentType<object>;
-  options?: { animation?: 'slide_from_right' | 'fade' | 'default' };
-};
-
-export type SkEkranGrubu = {
-  yollar: Partial<Record<SkYol, NonNullable<SkRnHedefi>>>;
-  ekranlar: SkEkranKaydi[];
-};
-
-export const rotalar: SkEkranGrubu = {
+export const rotalar: SkGrupRotalari = {
   yollar: {
     streakHub: { rota: ILERLEME_ROTALARI.streakHub },
     dailyChallenge: { rota: ILERLEME_ROTALARI.dailyChallenge },
@@ -51,5 +33,3 @@ export const rotalar: SkEkranGrubu = {
     { ad: ILERLEME_ROTALARI.rewards, component: OdullerEkrani, options: { animation: 'slide_from_right' } },
   ],
 };
-
-export default rotalar;
