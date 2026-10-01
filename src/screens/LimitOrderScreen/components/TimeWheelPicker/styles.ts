@@ -1,19 +1,19 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 export const ITEM_HEIGHT = 20;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     width: 56,
     height: 88,
     borderRadius: moderateScale(12),
-    backgroundColor: COLORS.dropdownBg,
+    backgroundColor: r('girdi', K.dropdownBg),
     paddingHorizontal: horizontalScale(8),
     paddingVertical: verticalScale(14),
     overflow: 'hidden',
@@ -27,20 +27,20 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   itemTextSelected: {
     fontSize: moderateScale(15),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   labelText: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     textAlign: 'center',
     marginTop: verticalScale(8),
   },
-});
+}));
 
-export default styles;
+export default useStyles;

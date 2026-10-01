@@ -6,7 +6,9 @@
 import React, { memo } from 'react';
 import { Text } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { TradeQuoteAsset } from '../../../services/marketplace/marketplace.types';
 
 interface MarketStatsGridProps {
@@ -29,21 +31,24 @@ interface StatItemProps {
   delay?: number;
 }
 
-const StatItem = memo(({ label, value, color, isLast, isBottom, delay = 0 }: StatItemProps) => (
-  <Animated.View
-    entering={FadeInDown.delay(delay).duration(300)}
-    style={[
-      styles.statItem,
-      isLast && styles.statItemLast,
-      isBottom && styles.statItemBottom,
-    ]}
-  >
-    <Text style={styles.statLabel}>{label}</Text>
-    <Text style={[styles.statValue, color ? { color } : null]}>
-      {value}
-    </Text>
-  </Animated.View>
-));
+const StatItem = memo(({ label, value, color, isLast, isBottom, delay = 0 }: StatItemProps) => {
+  const styles = useStyles();
+  return (
+    <Animated.View
+      entering={FadeInDown.delay(delay).duration(300)}
+      style={[
+        styles.statItem,
+        isLast && styles.statItemLast,
+        isBottom && styles.statItemBottom,
+      ]}
+    >
+      <Text style={styles.statLabel}>{label}</Text>
+      <Text style={[styles.statValue, color ? { color } : null]}>
+        {value}
+      </Text>
+    </Animated.View>
+  );
+});
 
 const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
   volume24h,
@@ -55,6 +60,8 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
   quoteAsset,
   quoteItemName,
 }) => {
+  const r = useRenk();
+  const styles = useStyles();
   const formatPrice = (price: string | null) => {
     if (!price) return '—';
     const p = parseFloat(price);
@@ -85,13 +92,13 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
       <StatItem
         label="24h High"
         value={formatPrice(high24h)}
-        color={PRO_COLORS.buyGreen}
+        color={r('kazanc', K.h00DC82)}
         delay={50}
       />
       <StatItem
         label="24h Low"
         value={formatPrice(low24h)}
-        color={PRO_COLORS.sellRed}
+        color={r('zarar', K.hFF4757)}
         isLast
         delay={100}
       />
@@ -100,14 +107,14 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
       <StatItem
         label="Best Bid"
         value={formatPrice(bestBid)}
-        color={PRO_COLORS.buyGreen}
+        color={r('kazanc', K.h00DC82)}
         isBottom
         delay={150}
       />
       <StatItem
         label="Best Ask"
         value={formatPrice(bestAsk)}
-        color={PRO_COLORS.sellRed}
+        color={r('zarar', K.hFF4757)}
         isBottom
         delay={200}
       />

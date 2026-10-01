@@ -1,10 +1,12 @@
 import React, { memo, useCallback } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../../utils/metrics';
 import { useSignalProgress } from '../hooks/signal.hook';
 import { SheetAPI } from '../../../../../store/sheetStore';
 import SignalLeaderboardSheet from './SignalLeaderboardSheet';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 const LEVEL_LABELS: Record<number, string> = {
   1: 'Bronze',
@@ -14,6 +16,7 @@ const LEVEL_LABELS: Record<number, string> = {
 
 const StreakBar = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const { data: progress } = useSignalProgress();
 
   const openLeaderboard = useCallback(() => {
@@ -54,13 +57,13 @@ const StreakBar = () => {
 
 export default memo(StreakBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(14),
     paddingVertical: verticalScale(10),
-    backgroundColor: '#00000033',
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(12),
     gap: horizontalScale(8),
   },
@@ -70,10 +73,10 @@ const styles = StyleSheet.create({
   streakText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   levelBadge: {
-    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+    backgroundColor: r('kimlik', K.aFFD700_15),
     paddingHorizontal: horizontalScale(8),
     paddingVertical: verticalScale(3),
     borderRadius: moderateScale(32),
@@ -81,11 +84,11 @@ const styles = StyleSheet.create({
   levelText: {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(10),
-    color: '#FFD700',
+    color: r('altinMetin', K.lfaGold),
   },
   xpText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: '#FFFFFF80',
+    color: r('soluk', K.hFFFFFF80),
   },
-});
+}));

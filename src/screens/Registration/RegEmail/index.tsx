@@ -17,13 +17,13 @@ import { Icon } from '../../../components/Icon';
 import SocialSectionV2 from '../../../components/Auth/SocialSectionV2';
 import SocialButtonV2 from '../../../components/Auth/SocialButtonV2';
 import { useAuthApple } from '../../../hook/useAuthApple';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
-import { sharedStyles } from '../shared/styles';
-import styles from './styles';
+import { useSharedStyles } from '../shared/styles';
+import useStyles from './styles';
 import { useRegEmail } from './hooks/useRegEmail';
 
 type Props = NativeStackScreenProps<RegistrationParamList, 'RegEmail'>;
@@ -31,7 +31,9 @@ type Props = NativeStackScreenProps<RegistrationParamList, 'RegEmail'>;
 const RegEmailScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
   const apple = useAuthApple();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
+  const sharedStyles = useSharedStyles();
   const insets = useSafeAreaInsets();
   const { goBack, navigateTo } = useAppNavigation();
   const { email, setLocalEmail, loading, error, isFilled, clearError, onSubmit } = useRegEmail();
@@ -39,7 +41,7 @@ const RegEmailScreen: React.FC<Props> = () => {
   const [focused, setFocused] = React.useState(false);
 
   return (
-    <View style={[sharedStyles.container, { backgroundColor: theme.colors.background, paddingTop: insets.top }]}>
+    <View style={[sharedStyles.container, { backgroundColor: r('zemin', K.black2), paddingTop: insets.top }]}>
       <ScrollView
         contentContainerStyle={[sharedStyles.scrollContent, { paddingBottom: Math.max(insets.bottom, verticalScale(30)) }]}
         keyboardShouldPersistTaps="handled"
@@ -56,7 +58,7 @@ const RegEmailScreen: React.FC<Props> = () => {
           <TextInput
             style={sharedStyles.textInput}
             placeholder={t('registration.email.placeholder')}
-            placeholderTextColor={COLORS.white40}
+            placeholderTextColor={r('solukIkincil', K.white40)}
             value={email}
             onChangeText={text => { setLocalEmail(text); clearError(); }}
             autoCapitalize="none"
@@ -95,12 +97,12 @@ const RegEmailScreen: React.FC<Props> = () => {
         )}
       </ScrollView>
 
-      <View style={[sharedStyles.bottomContainer, { backgroundColor: theme.colors.background, paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
+      <View style={[sharedStyles.bottomContainer, { backgroundColor: r('zemin', K.black2), paddingBottom: (Platform.OS === 'ios' ? keyboardHeight : 0) || Math.max(insets.bottom, verticalScale(16)) }]}>
         <Button
           label={t('registration.email.button')}
           onPress={onSubmit}
           loading={loading}
-          color={isFilled ? [COLORS.cyan, COLORS.dark2] : [COLORS.cyan10, COLORS.white40]}
+          color={isFilled ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)] : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]}
           style={[
             { height: verticalScale(52) },
             { fontFamily: 'Inter-SemiBold', fontSize: moderateScale(16) },

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Avatar from '../../../../components/Avatar';
 import {
   horizontalScale,
@@ -8,13 +8,18 @@ import {
 } from '../../../../utils/metrics';
 import HeaderButton from './HeaderButton';
 import { usePresence } from '../../../../hook/usePresence';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useSidebarStore } from '../../../../store/sidebarStore';
 
-const BadgeDot = () => <View style={styles.badgeDot} />;
+const BadgeDot = () => {
+  const styles = useStyles();
+  return <View style={styles.badgeDot} />;
+};
 
 const OnlineBadge = ({ count }: { count: number | null }) => {
+  const styles = useStyles();
   if (count === null) return null;
 
   const formatted = count >= 1000 ? `${(count / 1000).toFixed(3)}K` : count.toString();
@@ -27,6 +32,7 @@ const OnlineBadge = ({ count }: { count: number | null }) => {
 };
 
 const ProHeader = () => {
+  const styles = useStyles();
   const onlineCount = usePresence();
   const { navigateTo } = useAppNavigation();
   const openSidebar = useSidebarStore(state => state.open);
@@ -55,7 +61,7 @@ const ProHeader = () => {
 
 export default React.memo(ProHeader);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     height: verticalScale(36),
     flexDirection: 'row',
@@ -73,13 +79,13 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: COLORS.cyan,
+    backgroundColor: r('vurgu', K.cyan),
   },
   onlineBadge: {
     position: 'absolute',
     bottom: -verticalScale(10),
     right: 0,
-    backgroundColor: COLORS.cyan,
+    backgroundColor: r('vurgu', K.cyan),
     borderRadius: moderateScale(8),
     minWidth: horizontalScale(36),
     height: verticalScale(14),
@@ -87,8 +93,8 @@ const styles = StyleSheet.create({
     zIndex: 1000,
   },
   onlineBadgeText: {
-    color: COLORS.black,
+    color: r('vurguUstu', K.black),
     fontSize: moderateScale(10),
     fontWeight: '700',
   },
-});
+}));

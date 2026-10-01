@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getCampaigns,
   getTemplates,
@@ -26,6 +28,7 @@ import {
 
 const NotificationManagementHomeScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -67,7 +70,7 @@ const NotificationManagementHomeScreen = () => {
   }, [isFocused]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Notification Management"
         onBack={() => navigation.goBack()}
@@ -89,7 +92,7 @@ const NotificationManagementHomeScreen = () => {
           theme={theme}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : (
             <View style={styles.metricsRow}>
               <MetricChip
@@ -105,7 +108,7 @@ const NotificationManagementHomeScreen = () => {
             </View>
           )}
           {errorMessage ? (
-            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
               {errorMessage}
             </Text>
           ) : null}
@@ -115,7 +118,7 @@ const NotificationManagementHomeScreen = () => {
           title="Campaigns"
           description="Create, schedule and execute push notification campaigns."
           eyebrow="CAMPAIGNS"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('CampaignsList')}
         />
@@ -123,7 +126,7 @@ const NotificationManagementHomeScreen = () => {
           title="Templates"
           description="Manage reusable notification content and language variants."
           eyebrow="TEMPLATES"
-          accent={theme.colors.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('TemplatesList')}
         />
@@ -131,7 +134,7 @@ const NotificationManagementHomeScreen = () => {
           title="Delivery Log"
           description="Monitor notification delivery status and troubleshoot failures."
           eyebrow="DELIVERIES"
-          accent={theme.colors.success}
+          accent={r('kazanc', K.success)}
           theme={theme}
           onPress={() => navigation.navigate('DeliveryLog')}
         />

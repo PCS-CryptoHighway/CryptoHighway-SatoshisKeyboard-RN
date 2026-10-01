@@ -12,9 +12,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { Theme } from '../../../providers/ThemeProvider/theme';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getSignalHistory } from '../../../services/signal/signal.service';
 import { ICurrentSignal } from '../../../services/signal/signal.types';
 import {
@@ -53,7 +52,7 @@ const resolveErrorMessage = (error: unknown, fallback: string) => {
 };
 
 const SignalHistoryScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [items, setItems] = useState<ICurrentSignal[]>([]);
@@ -158,27 +157,27 @@ const SignalHistoryScreen = () => {
         style={[
           styles.historyCard,
           {
-            backgroundColor: COLORS.cardBg,
-            borderColor: COLORS.cyan20,
+            backgroundColor: r('kart', K.cardBg),
+            borderColor: r('vurgu', K.cyan20, 0.2),
           },
         ]}
       >
         <View style={styles.historyHeader}>
           <View style={styles.historyHeaderCopy}>
             <Text
-              style={[styles.historyDate, { color: theme.colors.text.muted }]}
+              style={[styles.historyDate, { color: r('soluk', K.textMutedDark) }]}
             >
               {formatAdminDateTime(item.createdAt)}
             </Text>
             <Text
-              style={[styles.historyTitle, { color: theme.colors.onBackground }]}
+              style={[styles.historyTitle, { color: r('metin', K.white2) }]}
             >
               {item.currentMarket}
             </Text>
             <Text
               style={[
                 styles.historySubtitle,
-                { color: theme.colors.text.muted },
+                { color: r('metinYumusak', K.textMutedDark) },
               ]}
             >
               {item.truePositionLabel || 'No label'} · {item.marketTrend}
@@ -187,11 +186,11 @@ const SignalHistoryScreen = () => {
           <View
             style={[
               styles.historyBadge,
-              { backgroundColor: theme.colors.primaryDark },
+              { backgroundColor: r('vurgu', K.primaryDark, 0.2) },
             ]}
           >
             <Text
-              style={[styles.historyBadgeText, { color: theme.colors.primary }]}
+              style={[styles.historyBadgeText, { color: r('vurgu', K.cyan) }]}
             >
               {expanded ? 'HIDE' : 'OPEN'}
             </Text>
@@ -199,16 +198,14 @@ const SignalHistoryScreen = () => {
         </View>
 
         <View style={styles.metricRow}>
-          <HistoryMetric label="Trend" value={String(item.trendValue)} theme={theme} />
+          <HistoryMetric label="Trend" value={String(item.trendValue)} />
           <HistoryMetric
             label="MTPI"
             value={`${item.mediumTermProbability} (${item.mtpiValue})`}
-            theme={theme}
           />
           <HistoryMetric
             label="LTPI"
             value={`${item.longTermProbability} (${item.ltpiValue})`}
-            theme={theme}
           />
         </View>
 
@@ -218,11 +215,11 @@ const SignalHistoryScreen = () => {
               key={asset.id}
               style={[
                 styles.assetPill,
-                { backgroundColor: COLORS.surface2 },
+                { backgroundColor: r('girdi', K.surface2) },
               ]}
             >
               <Text
-                style={[styles.assetPillText, { color: theme.colors.onBackground }]}
+                style={[styles.assetPillText, { color: r('metin', K.white2) }]}
               >
                 {asset.symbol.toUpperCase()} {asset.percentage}%
               </Text>
@@ -234,24 +231,24 @@ const SignalHistoryScreen = () => {
           <View
             style={[
               styles.expandedPanel,
-              { borderTopColor: theme.colors.surfaceVariant },
+              { borderTopColor: r('cizgi', K.surfaceDark4) },
             ]}
           >
             <Text
-              style={[styles.expandedLabel, { color: theme.colors.text.muted }]}
+              style={[styles.expandedLabel, { color: r('soluk', K.textMutedDark) }]}
             >
               Description
             </Text>
             <Text
               style={[
                 styles.expandedDescription,
-                { color: theme.colors.onBackground },
+                { color: r('metin', K.white2) },
               ]}
             >
               {item.description}
             </Text>
             <Text
-              style={[styles.expandedMeta, { color: theme.colors.text.muted }]}
+              style={[styles.expandedMeta, { color: r('soluk', K.textMutedDark) }]}
             >
               Signal ID {item.id}
             </Text>
@@ -265,11 +262,11 @@ const SignalHistoryScreen = () => {
     if (initialLoading) {
       return (
         <View style={styles.emptyState}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={[styles.emptyTitle, { color: theme.colors.onBackground }]}>
+          <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
+          <Text style={[styles.emptyTitle, { color: r('metin', K.white2) }]}>
             Loading history
           </Text>
-          <Text style={[styles.emptyText, { color: theme.colors.text.muted }]}>
+          <Text style={[styles.emptyText, { color: r('metinYumusak', K.textMutedDark) }]}>
             Pulling historical signals from the backend timeline.
           </Text>
         </View>
@@ -278,10 +275,10 @@ const SignalHistoryScreen = () => {
 
     return (
       <View style={styles.emptyState}>
-        <Text style={[styles.emptyTitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.emptyTitle, { color: r('metin', K.white2) }]}>
           Signal history is empty
         </Text>
-        <Text style={[styles.emptyText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.emptyText, { color: r('metinYumusak', K.textMutedDark) }]}>
           {errorMessage ?? 'Publish signals to start building the admin audit trail.'}
         </Text>
       </View>
@@ -290,7 +287,7 @@ const SignalHistoryScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <AdminHeader
         title="Signal History"
@@ -314,22 +311,27 @@ const SignalHistoryScreen = () => {
             style={[
               styles.heroCard,
               {
-                backgroundColor: COLORS.cardBg,
-                borderColor: COLORS.cyan20,
+                backgroundColor: r('kart', K.cardBg),
+                borderColor: r('vurgu', K.cyan20, 0.2),
               },
             ]}
           >
-            <Text style={[styles.heroTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.heroTitle, { color: r('metin', K.white2) }]}>
               Signal History
             </Text>
-            <Text style={[styles.heroDescription, { color: theme.colors.text.muted }]}>
+            <Text
+              style={[
+                styles.heroDescription,
+                { color: r('metinYumusak', K.textMutedDark) },
+              ]}
+            >
               Review previously created signals. Pull to refresh or scroll to load more.
             </Text>
-            <Text style={[styles.summaryText, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.summaryText, { color: r('soluk', K.textMutedDark) }]}>
               {summaryText}
             </Text>
             {errorMessage ? (
-              <Text style={[styles.errorText, { color: theme.colors.error }]}>
+              <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
                 {errorMessage}
               </Text>
             ) : null}
@@ -339,7 +341,7 @@ const SignalHistoryScreen = () => {
         ListFooterComponent={
           loadingMore ? (
             <View style={styles.footerLoader}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
+              <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
             </View>
           ) : null
         }
@@ -347,7 +349,7 @@ const SignalHistoryScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
       />
@@ -358,27 +360,30 @@ const SignalHistoryScreen = () => {
 type HistoryMetricProps = {
   label: string;
   value: string;
-  theme: Theme;
 };
 
-const HistoryMetric = ({ label, value, theme }: HistoryMetricProps) => (
-  <View
-    style={[
-      styles.metricCard,
-      {
-        backgroundColor: COLORS.surface2,
-        borderColor: COLORS.white10,
-      },
-    ]}
-  >
-    <Text style={[styles.metricLabel, { color: theme.colors.text.muted }]}>
-      {label}
-    </Text>
-    <Text style={[styles.metricValue, { color: theme.colors.onBackground }]}>
-      {value}
-    </Text>
-  </View>
-);
+const HistoryMetric = ({ label, value }: HistoryMetricProps) => {
+  const r = useRenk();
+
+  return (
+    <View
+      style={[
+        styles.metricCard,
+        {
+          backgroundColor: r('girdi', K.surface2),
+          borderColor: r('cizgi', K.white10),
+        },
+      ]}
+    >
+      <Text style={[styles.metricLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <Text style={[styles.metricValue, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   assetPill: {

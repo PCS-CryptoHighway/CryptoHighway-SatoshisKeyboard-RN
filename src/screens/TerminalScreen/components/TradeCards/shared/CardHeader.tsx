@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import CoinIcon from '../../../../../components/CoinIcon';
 import { Icon } from '../../../../../components/Icon';
@@ -8,7 +8,8 @@ import {
   horizontalScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type CardHeaderProps = {
   symbol: string;
@@ -30,18 +31,20 @@ const CardHeader = ({
   onShare,
 }: CardHeaderProps) => {
   const { i18n } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const isSpot = mode === 'spot';
   const isLong = side === 'LONG';
   const sideColor = isSpot
-    ? COLORS.white40
+    ? r('solukIkincil', K.white40)
     : isLong
-      ? COLORS.pnlGreen
-      : COLORS.tradeSell;
+      ? r('kazanc', K.pnlGreen)
+      : r('zarar', K.tradeSell);
   const sideBg = isSpot
-    ? COLORS.white5
+    ? r('girdi', K.white5)
     : isLong
-      ? COLORS.pnlGreenBg
-      : COLORS.error10;
+      ? r('kazanc', K.pnlGreenBg, 0.1)
+      : r('zarar', K.error10, 0.1);
 
   const formattedTime = timestamp
     ? timestampFormat === 'datetime'
@@ -75,7 +78,7 @@ const CardHeader = ({
         {formattedTime && <Text style={styles.time}>{formattedTime}</Text>}
         {onShare && (
           <Pressable onPress={onShare} hitSlop={8}>
-            <Icon name="share" size={16} color={COLORS.white40} />
+            <Icon name="share" size={16} color={r('solukIkincil', K.white40)} />
           </Pressable>
         )}
       </View>
@@ -85,7 +88,7 @@ const CardHeader = ({
 
 export default React.memo(CardHeader);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -105,7 +108,7 @@ const styles = StyleSheet.create({
   symbol: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   badge: {
     paddingHorizontal: horizontalScale(8),
@@ -119,6 +122,6 @@ const styles = StyleSheet.create({
   time: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
-});
+}));

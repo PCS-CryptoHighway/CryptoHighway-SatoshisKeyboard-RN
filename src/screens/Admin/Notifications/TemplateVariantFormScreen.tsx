@@ -4,13 +4,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   View,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { createTemplateVariant } from '../../../services/admin/notificationManagement/notificationManagement.service';
 import {
   AdminHeader,
@@ -42,6 +42,8 @@ const LOCALE_OPTIONS = [
 
 const TemplateVariantFormScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const templateId: string = route.params?.templateId;
@@ -92,7 +94,7 @@ const TemplateVariantFormScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Add Variant"
         onBack={() => navigation.goBack()}
@@ -185,7 +187,7 @@ const TemplateVariantFormScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -194,9 +196,9 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
-});
+}));
 
 export default TemplateVariantFormScreen;

@@ -1,15 +1,15 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export const styles = StyleSheet.create({
+export const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: '#031822',
+    backgroundColor: r('zemin', K.black2),
   },
   scrollContent: {
     paddingHorizontal: horizontalScale(16),
@@ -29,14 +29,14 @@ export const styles = StyleSheet.create({
     marginBottom: verticalScale(16),
   },
   badgeCircleActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+    backgroundColor: r('kimlik', K.aFFD700_15),
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: r('kimlik', K.lfaGold),
   },
   badgeCircleLocked: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: r('girdi', K.aFFFFFF_05),
     borderWidth: 2,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
   },
   badgeEmoji: {
     fontSize: moderateScale(42),
@@ -44,19 +44,19 @@ export const styles = StyleSheet.create({
   badgeTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(4),
   },
   badgeSubtitle: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     textAlign: 'center',
   },
   badgeMultiplier: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: '#FFD700',
+    color: r('altinMetin', K.lfaGold),
     marginTop: verticalScale(8),
   },
   // Progress
@@ -73,15 +73,15 @@ export const styles = StyleSheet.create({
     borderRadius: moderateScale(5),
   },
   progressDotFilled: {
-    backgroundColor: '#FFD700',
+    backgroundColor: r('kimlik', K.lfaGold),
   },
   progressDotEmpty: {
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
   },
   progressText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     marginLeft: horizontalScale(4),
   },
   // Slots
@@ -91,7 +91,7 @@ export const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(15),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(12),
   },
   slotsRow: {
@@ -108,12 +108,12 @@ export const styles = StyleSheet.create({
     padding: moderateScale(8),
   },
   slotCardEquipped: {
-    backgroundColor: 'rgba(255, 215, 0, 0.08)',
-    borderColor: 'rgba(255, 215, 0, 0.3)',
+    backgroundColor: r('kimlik', K.aFFD700_08),
+    borderColor: r('kimlik', K.aFFD700_30),
   },
   slotCardEmpty: {
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.aFFFFFF_04),
+    borderColor: r('cizgi', K.white10),
     borderStyle: 'dashed',
   },
   slotImage: {
@@ -129,18 +129,18 @@ export const styles = StyleSheet.create({
   slotName: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   slotLevel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: '#FFD700',
+    color: r('altinMetin', K.lfaGold),
   },
   slotEmpty: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     textAlign: 'center',
   },
   // Item list
@@ -150,7 +150,7 @@ export const styles = StyleSheet.create({
   itemCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(12),
     padding: moderateScale(14),
     marginBottom: verticalScale(8),
@@ -171,12 +171,12 @@ export const styles = StyleSheet.create({
   itemName: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   itemDesc: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginTop: verticalScale(2),
   },
   actionBtn: {
@@ -186,27 +186,27 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   equipBtn: {
-    backgroundColor: 'rgba(255, 215, 0, 0.12)',
-    borderColor: '#FFD700',
+    backgroundColor: r('kimlik', K.aFFD700_12),
+    borderColor: r('kimlik', K.lfaGold),
   },
   unequipBtn: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.aFFFFFF_05),
+    borderColor: r('cizgi', K.white10),
   },
   actionBtnText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(11),
   },
   equipBtnText: {
-    color: '#FFD700',
+    color: r('altinMetin', K.lfaGold),
   },
   unequipBtnText: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   notOwnedText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white20,
+    color: r('solukIkincil', K.white20),
   },
   loadingContainer: {
     flex: 1,
@@ -217,6 +217,6 @@ export const styles = StyleSheet.create({
   loadingText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
-});
+}));

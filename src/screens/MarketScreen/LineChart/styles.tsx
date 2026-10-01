@@ -1,12 +1,12 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   timeContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -20,10 +20,10 @@ export default StyleSheet.create({
   timeLabel: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
-    color: COLORS.textMutedDark2,
+    color: r('soluk', K.textMutedDark2),
   },
   selected: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-SemiBold',
   },
   coinListContainer: {
@@ -43,7 +43,7 @@ export default StyleSheet.create({
     height: verticalScale(32),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.black,
+    backgroundColor: r('girdi', K.black),
   },
   coinItemHeader: {
     flexDirection: 'row',
@@ -53,17 +53,17 @@ export default StyleSheet.create({
   coinSymbol: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   coinSymbolSelected: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-SemiBold',
   },
   coinPricePlaceholder: {
     marginTop: verticalScale(4),
     fontSize: moderateScale(8),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   favoriteStandaloneButton: {
     padding: moderateScale(8),
@@ -78,7 +78,9 @@ export default StyleSheet.create({
   chartContainer: {
     height: verticalScale(220),
     width: horizontalScale(360),
-    backgroundColor: COLORS.surfaceDark2,
+    backgroundColor: r('derinlik', K.surfaceDark2),
     borderRadius: moderateScale(4),
   },
-});
+}));
+
+export default useStyles;

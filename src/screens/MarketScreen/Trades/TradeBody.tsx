@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { baseTradeCardStyles, InfoRow } from './BaseTradeCard';
+import { useBaseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { formatSmartPrice } from '../../../utils/formatter';
 
 type TradeBodyProps = {
@@ -21,6 +21,7 @@ export const TradeBody: React.FC<TradeBodyProps> = ({
   closedAt,
   closeReason,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View>
       <TradeUpperBody size={size} marginUsd={marginUsd} leverage={leverage} />
@@ -46,6 +47,7 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
   marginUsd,
   leverage,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View style={baseTradeCardStyles.block}>
       <InfoRow
@@ -70,6 +72,7 @@ export const TradeLowerBody: React.FC<TradeLowerBodyProps> = ({
   closedAt,
   closeReason,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View style={baseTradeCardStyles.block}>
       <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />

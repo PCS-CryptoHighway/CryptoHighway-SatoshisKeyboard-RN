@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { Icon } from '../../../../components/Icon';
 import Spacer from '../../../../components/Spacer';
 import Pnl24h from './Pnl24h';
@@ -14,6 +15,8 @@ import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useTranslation } from 'react-i18next';
 
 const PnlStats = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const { data } = usePnL();
 
@@ -44,40 +47,40 @@ const PnlStats = () => {
       <Spacer width={horizontalScale(8)} />
       <Pnl7d percentage={pnl7d} />
       <View style={styles.flex} />
-      <Icon name="right" height={16} width={16} color={COLORS.white20} />
+      <Icon name="right" height={16} width={16} color={r('solukIkincil', K.white20)} />
     </Pressable>
   );
 };
 
 export default PnlStats;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: horizontalScale(16),
     marginHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(12),
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: r('kart', K.aFFFFFF_05),
     borderRadius: 14,
   },
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   pnlText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   dot: {
     width: horizontalScale(4),
     height: horizontalScale(4),
     borderRadius: 8,
-    backgroundColor: COLORS.white20,
+    backgroundColor: r('cizgi', K.white20),
   },
   flex: {
     flex: 1,
   },
-});
+}));

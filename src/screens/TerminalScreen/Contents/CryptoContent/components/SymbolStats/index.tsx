@@ -1,19 +1,26 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import { useSymbolStats } from '../../../../../../hook/useSymbolStats';
 import { formatSmartPrice } from '../../../../../../utils/formatter';
 import { formatNumberShort } from '../../../../../../utils/price';
 import { moderateScale } from '../../../../../../utils/metrics';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 
 const SymbolStats = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const stats = useSymbolStats(selectedSymbol);
 
   const isProfit = stats.pnl24hUsd >= 0;
-  const pnlColor = isProfit ? COLORS.pnlGreen : COLORS.tradeSell;
-  const pnlBgColor = isProfit ? COLORS.pnlGreenBg : COLORS.error10;
+  const pnlColor = isProfit
+    ? r('kazanc', K.pnlGreen)
+    : r('zarar', K.tradeSell);
+  const pnlBgColor = isProfit
+    ? r('kazanc', K.pnlGreenBg, 0.1)
+    : r('zarar', K.error10, 0.1);
 
   const formattedPnlUsd = stats.isFallback
     ? '-'
@@ -82,16 +89,19 @@ type StatRowProps = {
   value: string;
 };
 
-const StatRow = ({ label, value }: StatRowProps) => (
-  <View style={styles.statRow}>
-    <Text style={styles.statLabel}>{label}</Text>
-    <Text style={styles.statValue}>{value}</Text>
-  </View>
-);
+const StatRow = ({ label, value }: StatRowProps) => {
+  const styles = useStyles();
+  return (
+    <View style={styles.statRow}>
+      <Text style={styles.statLabel}>{label}</Text>
+      <Text style={styles.statValue}>{value}</Text>
+    </View>
+  );
+};
 
 export default React.memo(SymbolStats);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -105,7 +115,7 @@ const styles = StyleSheet.create({
   currentPrice: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(30),
-    color: COLORS.white,
+    color: r('metin', K.white),
     flexShrink: 1,
   },
   pnlRow: {
@@ -140,11 +150,11 @@ const styles = StyleSheet.create({
   statLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   statValue: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

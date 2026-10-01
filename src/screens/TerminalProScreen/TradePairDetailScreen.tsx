@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import BackHeader from '../../components/BackHeader';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { verticalScale } from '../../utils/metrics';
 import { MainStackParamList } from '../../navigations/types';
 
@@ -19,7 +20,7 @@ import OrderBookPro from './components/OrderBookPro';
 import DepthChartPro from './components/DepthChartPro';
 import DepthSummaryPro from './components/DepthSummaryPro';
 
-import { styles as proStyles, PRO_COLORS } from './styles';
+import { useStyles as useProStyles } from './styles';
 
 type TradePairDetailRoute = RouteProp<MainStackParamList, 'TradePairDetailScreen'>;
 
@@ -28,7 +29,8 @@ const TradePairDetailScreen: React.FC = () => {
   const { top } = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const proStyles = useProStyles();
 
   const routePair = route.params.pair;
   const selectedPair = useTerminalStore(s => s.selectedPair);
@@ -66,7 +68,7 @@ const TradePairDetailScreen: React.FC = () => {
   }, [refetch]);
 
   return (
-    <View style={[localStyles.container, { backgroundColor: theme.colors.background2, paddingTop: top }]}> 
+    <View style={[localStyles.container, { backgroundColor: r('zemin', K.black2), paddingTop: top }]}> 
       <View style={localStyles.headerWrapper}>
         <BackHeader title={t('terminalPro.detailTitle', 'Trade Pair Detail')} onPress={goBack} />
       </View>
@@ -79,8 +81,8 @@ const TradePairDetailScreen: React.FC = () => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={PRO_COLORS.accentPurple}
-            colors={[PRO_COLORS.accentPurple]}
+            tintColor={r('vurgu', K.h8B5CF6)}
+            colors={[r('vurgu', K.h8B5CF6)]}
           />
         }
       >

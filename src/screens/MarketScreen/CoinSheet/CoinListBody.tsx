@@ -2,7 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
 import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -18,7 +19,7 @@ type FilterType = 'favorites' | 'all';
 
 export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 
@@ -60,7 +61,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       return (
         <ActivityIndicator
           style={{ marginTop: 20 }}
-          color={theme.colors.tradeBuy}
+          color={r('vurgu', K.tradeBuy)}
         />
       );
     }
@@ -69,12 +70,15 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       return (
         <View style={styles.emptyContainer}>
           <Text
-            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+            style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
             {t('coinList.empty.favorites.title', 'No Favorites Yet')}
           </Text>
           <Text
-            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+            style={[
+              styles.emptySubtitle,
+              { color: r('soluk', K.textMutedDark) },
+            ]}
           >
             {t(
               'coinList.empty.favorites.subtitle',
@@ -89,12 +93,15 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       return (
         <View style={styles.emptyContainer}>
           <Text
-            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+            style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
             {t('coinList.empty.search.title', 'No Results Found')}
           </Text>
           <Text
-            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+            style={[
+              styles.emptySubtitle,
+              { color: r('soluk', K.textMutedDark) },
+            ]}
           >
             {t(
               'coinList.empty.search.subtitle',
@@ -137,7 +144,7 @@ export const CoinListBody: React.FC<{ id: string }> = ({ id: _id }) => {
       ListFooterComponent={
         isFetchingNextPage ? (
           <View style={styles.footerLoader}>
-            <ActivityIndicator size="small" color={theme.colors.tradeBuy} />
+            <ActivityIndicator size="small" color={r('vurgu', K.tradeBuy)} />
           </View>
         ) : null
       }

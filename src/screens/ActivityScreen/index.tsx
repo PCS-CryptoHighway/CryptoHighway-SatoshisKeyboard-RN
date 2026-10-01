@@ -1,5 +1,7 @@
-import { View, StyleSheet, Image, Text, ScrollView } from 'react-native';
-import { COLORS } from '../../theme/colors';
+import { View, Image, Text, ScrollView } from 'react-native';
+import { ekranStili, useRenk, useSkIcinde } from '../../sk/ekran/tema';
+import { skDunyayaGec } from '../../sk/ekran/gezinme';
+import { K } from '../../sk/ekran/klasik';
 import { IMAGES } from '../../constants/images';
 import Spacer from '../../components/Spacer';
 import {
@@ -22,9 +24,13 @@ import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
 
 const ActivityScreen: React.FC = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
-  const { navigateTo } = useAppNavigation();
+  const { navigateTo, navigation } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
+  // SK: "Signal'i/Market'i aç" niyeti DÜNYA değişimidir (iOS #42), aynı yığına itme değil.
+  const sk = useSkIcinde();
 
 
   const handleOpenSignal = () => {
@@ -37,6 +43,10 @@ const ActivityScreen: React.FC = () => {
       return;
     }
     setActiveModule('signal');
+    if (sk) {
+      skDunyayaGec(navigation, 'signal');
+      return;
+    }
     navigateTo('ModuleMain');
   };
 
@@ -49,6 +59,10 @@ const ActivityScreen: React.FC = () => {
       });
       return;
     }
+    if (sk) {
+      skDunyayaGec(navigation, 'pro');
+      return;
+    }
     setActiveModule('crypto');
     navigateTo('ModuleMain');
   };
@@ -58,7 +72,7 @@ const ActivityScreen: React.FC = () => {
       style={[
         styles.content,
         {
-          backgroundColor: COLORS.surface2Active,
+          backgroundColor: r('zemin', K.surface2Active),
         },
       ]}
     >
@@ -112,7 +126,7 @@ const ActivityScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   content: {
     flex: 1,
   },
@@ -136,12 +150,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
-    color: COLORS.white,
-    backgroundColor: '#00000044',
+    color: r('metin', K.white),
+    backgroundColor: r('girdi', K.h00000044),
     borderRadius: moderateScale(10),
     paddingVertical: verticalScale(10),
     overflow: 'hidden',
   },
-});
+}));
 
 export default ActivityScreen;

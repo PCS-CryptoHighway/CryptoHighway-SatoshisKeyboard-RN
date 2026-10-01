@@ -5,7 +5,8 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as yup from 'yup';
 import Button from '../../components/Button';
 import { moderateScale, verticalScale } from '../../utils/metrics';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { Input } from '../../components/Auth/Input';
 import { useTranslation } from 'react-i18next';
 import Password from '../../assets/icons/password.svg';
@@ -53,7 +54,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   const [secureText, setSecureText] = useState<boolean>(true);
   const [confirmSecureText, setConfirmSecureText] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
-  const { theme } = useTheme();
+  const r = useRenk();
   const {
     control,
     handleSubmit,
@@ -100,7 +101,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
             }}
             leftIcon={() => (
               <Password
-                fill={theme.colors.text.muted}
+                fill={r('soluk', K.textMutedDark)}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
@@ -109,13 +110,13 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
               <Pressable onPress={() => setSecureText(!secureText)}>
                 {secureText ? (
                   <Eye
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
                 ) : (
                   <EyeClose
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
@@ -143,7 +144,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
             }}
             leftIcon={() => (
               <Password
-                fill={theme.colors.text.muted}
+                fill={r('soluk', K.textMutedDark)}
                 width={moderateScale(24)}
                 height={moderateScale(24)}
               />
@@ -154,13 +155,13 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
               >
                 {confirmSecureText ? (
                   <Eye
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
                 ) : (
                   <EyeClose
-                    fill={theme.colors.text.muted}
+                    fill={r('soluk', K.textMutedDark)}
                     width={moderateScale(24)}
                     height={moderateScale(24)}
                   />
@@ -191,12 +192,12 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
       <Button
         label={t('button')}
         onPress={handleSubmit(onSubmit)}
-        color={[theme.colors.surface, theme.colors.onSurface]}
+        color={[r('vurgu', K.surfaceDark), r('vurguUstu', K.white)]}
         loading={loading}
       />
       <Spacer height={22} />
       <View style={{ flexDirection: 'row' }}>
-        <Text style={[styles.footer, { color: theme.colors.text.muted2 }]}>
+        <Text style={[styles.footer, { color: r('soluk', K.textMutedDark2) }]}>
           {t('info')}
         </Text>
       </View>

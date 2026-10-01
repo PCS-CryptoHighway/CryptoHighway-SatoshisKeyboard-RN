@@ -6,14 +6,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   deleteTopUp,
   getTopUps,
@@ -36,6 +36,8 @@ const PAGE_SIZE = 20;
 
 const TopUpsListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [items, setItems] = useState<AdminTopUp[]>([]);
@@ -111,10 +113,17 @@ const TopUpsListScreen = () => {
   const renderItem = ({ item }: ListRenderItemInfo<AdminTopUp>) => (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
-        <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}> 
+        <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
           {item.currency} {item.amount}
         </Text>
-        <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>Top-Up</Text>
+        <Text
+          style={[
+            styles.cardSubtitle,
+            { color: r('metinYumusak', K.textMutedDark) },
+          ]}
+        >
+          Top-Up
+        </Text>
       </View>
 
       <View style={styles.metricsRow}>
@@ -127,28 +136,39 @@ const TopUpsListScreen = () => {
         />
       </View>
 
-      <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>Google: {item.googleProductId || 'Not linked'}</Text>
-      <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>Apple: {item.appleProductId || 'Not linked'}</Text>
+      <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
+        Google: {item.googleProductId || 'Not linked'}
+      </Text>
+      <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
+        Apple: {item.appleProductId || 'Not linked'}
+      </Text>
 
       <View style={styles.actionsRow}>
         <Pressable
           onPress={() => navigation.navigate('TopUpForm', { mode: 'edit', topUpId: item.id })}
-          style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+          style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+          <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
+            Edit
+          </Text>
         </Pressable>
         <Pressable
           onPress={() => handleDelete(item)}
-          style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+          style={[
+            styles.actionButton,
+            { borderColor: r('zarar', K.errorOpacity, 0.4) },
+          ]}
         >
-          <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>
+            Delete
+          </Text>
         </Pressable>
       </View>
     </View>
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Top-Up Packs"
         onBack={() => navigation.goBack()}
@@ -174,7 +194,7 @@ const TopUpsListScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => loadItems('refresh')}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListHeaderComponent={
@@ -210,7 +230,7 @@ const TopUpsListScreen = () => {
         ListFooterComponent={
           loadingMore ? (
             <View style={styles.footerLoader}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
+              <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
             </View>
           ) : null
         }
@@ -219,7 +239,7 @@ const TopUpsListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   actionButton: {
     borderRadius: 999,
     borderWidth: 1,
@@ -236,8 +256,8 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   card: {
-    backgroundColor: COLORS.cardBg,
-    borderColor: COLORS.cyan20,
+    backgroundColor: r('kart', K.cardBg),
+    borderColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     marginBottom: verticalScale(14),
@@ -282,7 +302,7 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(18),
     marginTop: verticalScale(16),
   },
-});
+}));
 
 export default TopUpsListScreen;
 

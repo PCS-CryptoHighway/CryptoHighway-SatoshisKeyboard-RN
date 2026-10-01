@@ -1,11 +1,12 @@
 import React, { useCallback } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import {
   moderateScale,
   horizontalScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type ActionButton = {
   label: string;
@@ -17,15 +18,19 @@ type CardActionsProps = {
   actions: ActionButton[];
 };
 
-const CardActions = ({ actions }: CardActionsProps) => (
-  <View style={styles.container}>
-    {actions.map((action, i) => (
-      <ActionItem key={i} {...action} />
-    ))}
-  </View>
-);
+const CardActions = ({ actions }: CardActionsProps) => {
+  const styles = useStyles();
+  return (
+    <View style={styles.container}>
+      {actions.map((action, i) => (
+        <ActionItem key={i} {...action} />
+      ))}
+    </View>
+  );
+};
 
 const ActionItem = ({ label, onPress, variant = 'default' }: ActionButton) => {
+  const styles = useStyles();
   const handlePress = useCallback(() => onPress(), [onPress]);
   const isDanger = variant === 'danger';
 
@@ -46,7 +51,7 @@ const ActionItem = ({ label, onPress, variant = 'default' }: ActionButton) => {
 
 export default React.memo(CardActions);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -61,17 +66,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   defaultButton: {
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('girdi', K.white10),
   },
   dangerButton: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   buttonText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   dangerText: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

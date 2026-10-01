@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
 import { horizontalScale, moderateScale, verticalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: horizontalScale(16),
@@ -15,8 +15,10 @@ export default StyleSheet.create({
   bigTextInput: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(28),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
     paddingHorizontal: horizontalScale(16),
   },
-});
+}));
+
+export default useStyles;

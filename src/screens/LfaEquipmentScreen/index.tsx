@@ -15,7 +15,9 @@ import {
 } from '../../hook/LFA/lfa.hook';
 import { ITEM_CODES } from '../../constants/items';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
-import { styles } from './styles';
+import { useStyles } from './styles';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 // Badge set requires these 3 items
 const BADGE_SET_ITEMS = [
@@ -32,6 +34,8 @@ const ITEM_ICONS: Record<string, string> = {
 };
 
 const LfaEquipmentScreen = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const uid = useAuthStore(state => state.user?.uid);
@@ -126,7 +130,7 @@ const LfaEquipmentScreen = () => {
 
         {isLoading ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator color="#FFD700" size="large" />
+            <ActivityIndicator color={r('kimlik', K.lfaGold)} size="large" />
             <Text style={styles.loadingText}>Yükleniyor...</Text>
           </View>
         ) : (

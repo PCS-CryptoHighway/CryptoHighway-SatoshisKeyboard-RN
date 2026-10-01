@@ -10,7 +10,8 @@ import {
 } from 'react-native';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import styles from './styles';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import MainHeader from '../../components/MainHeader';
 import { CreatePasswordForm } from './CreatePasswordForm';
 import Spacer from '../../components/Spacer';
@@ -28,7 +29,7 @@ const CreatePasswordScreen: React.FC<CreatePasswordScreenProps> = ({
 }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'createpassword' });
   const { identifier, name } = route.params;
-  const { theme } = useTheme();
+  const r = useRenk();
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -39,7 +40,7 @@ const CreatePasswordScreen: React.FC<CreatePasswordScreenProps> = ({
           <MainHeader />
           <Spacer height={verticalScale(50)} />
           <View style={styles.container}>
-            <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.title, { color: r('metin', K.white2) }]}>
               {t('title')}
             </Text>
             <Spacer height={verticalScale(90)} />

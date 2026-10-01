@@ -17,7 +17,7 @@
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
-    "description1": "Sanal bakiye ile sıfır riskle kripto trade yap. Gerçek zamanlı simülasyon verileriyle piyasayı öğren.",
+    "description1": "Sanal bakiye ile sıfır riskle kripto trade yap. Canlı piyasa verileriyle piyasayı öğren.",
     "description2": "Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. Trade yeteneklerini kanıtla.",
     "description3": "Mini oyunları keşfet, nadir öğeler topla ve sanal portföyünü tek bir yerde büyüt.",
     "register": "Kayıt Ol",
@@ -1072,7 +1072,7 @@
     },
     "cryptoMarketCard": {
       "title": "Kripto Market",
-      "description": "Gerçek Zamanlı Simülasyon. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
+      "description": "Canlı veri · sanal $ — yalnızca oyun. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
       "openPositions": "Açık Pozisyonlar:"
     }
   },

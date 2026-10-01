@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Share, View, Text, StyleSheet } from 'react-native';
+import { Share, View, Text } from 'react-native';
 import { moderateScale } from '../../../../../utils/metrics';
 import CardContainer from '../shared/CardContainer';
 import CardHeader from '../shared/CardHeader';
@@ -10,7 +10,8 @@ import PnlDisplay from '../shared/PnlDisplay';
 import { usePositionCard } from './usePositionCard';
 import { useClosePosition } from '../../../../../hook/market/market.hook';
 import { SheetAPI } from '../../../../../store/sheetStore';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type PositionCardProps = {
   id: string;
@@ -18,6 +19,8 @@ type PositionCardProps = {
 
 const PositionCard = ({ id }: PositionCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
+  const r = useRenk();
+  const S = useStyles();
   const { position, formatted, isProfit, isLoading } = usePositionCard(id);
   const { mutate: closePosition } = useClosePosition();
 
@@ -91,7 +94,7 @@ const PositionCard = ({ id }: PositionCardProps) => {
         rightLabel={t('liqPrice')}
         rightValue={formatted.liqPrice}
         rightSmallValue
-        rightValueColor={COLORS.secondary}
+        rightValueColor={r('amber', K.secondary)}
       />
       <CardRow label={t('size')} value={formatted.size} smallValue last />
       <CardActions actions={actions} />
@@ -101,7 +104,7 @@ const PositionCard = ({ id }: PositionCardProps) => {
 
 export default React.memo(PositionCard);
 
-const S = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   entryMarkRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -109,16 +112,16 @@ const S = StyleSheet.create({
   entryPrice: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   separator: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   markPrice: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

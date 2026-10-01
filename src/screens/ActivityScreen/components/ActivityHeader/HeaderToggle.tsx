@@ -1,15 +1,18 @@
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable } from 'react-native';
 
 import {
   moderateScale,
 } from '../../../../utils/metrics';
 import HeaderButton from './HeaderButton';
 import { useState } from 'react';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 import { useTerminalStore } from '../../../TerminalScreen/store/terminalStore';
 
 const HeaderToggle = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const appViewMode = useTerminalStore(s => s.appViewMode);
   const setAppViewMode = useTerminalStore(s => s.setAppViewMode);
 
@@ -20,7 +23,7 @@ const HeaderToggle = () => {
           icon="inbox"
           size={28}
           active={appViewMode === 'game'}
-          activeColor={COLORS.white20}
+          activeColor={r('vurgu', K.white20, 0.2)}
           showBlur={false}
           onPress={() => setAppViewMode('game')}
         />
@@ -30,7 +33,7 @@ const HeaderToggle = () => {
           icon="bank-card"
           size={28}
           active={appViewMode === 'web'}
-          activeColor={COLORS.white20}
+          activeColor={r('vurgu', K.white20, 0.2)}
           showBlur={false}
           onPress={() => setAppViewMode('web')}
         />
@@ -41,13 +44,13 @@ const HeaderToggle = () => {
 
 export default HeaderToggle;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     padding: moderateScale(2),
     borderRadius: moderateScale(24),
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: r('girdi', K.aFFFFFF_10),
   },
-});
+}));

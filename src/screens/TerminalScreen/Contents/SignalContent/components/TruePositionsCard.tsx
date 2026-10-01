@@ -1,6 +1,5 @@
 import React, { useMemo, memo, useCallback, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Pressable } from 'react-native';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { View, Text, TouchableOpacity, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -13,7 +12,8 @@ import ArrowRight from '../../../../../assets/icons/arrow-right.svg';
 import { SheetAPI } from '../../../../../store/sheetStore';
 import { useExecuteSignal, useCanExecuteSignal } from '../hooks/signal.hook';
 import { ICurrentSignal, ISignalAsset } from '../services/signal.types';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 
 type TruePositionsCardProps = {
@@ -21,7 +21,8 @@ type TruePositionsCardProps = {
 };
 
 const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const { mutate: executeSignalMutation } = useExecuteSignal();
   const { data: canExecuteData } = useCanExecuteSignal();
@@ -82,11 +83,11 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
   }, [canExecute, canExecuteData, executeSignalMutation, t]);
 
   return (
-    <View style={[styles.card, { backgroundColor: '#00000033' }]}>
+    <View style={[styles.card, { backgroundColor: r('kart', K.black20) }]}>
       {/* Header row: title on left, execute button on right */}
       <View style={styles.headerRow}>
         <View style={styles.titleWithArrow}>
-          <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.title, { color: r('metin', K.white2) }]}>
             True Position
           </Text>
         </View>
@@ -96,12 +97,14 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
           activeOpacity={0.8}
           hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
         >
-          <Text style={[styles.goText, { color: '#F7931A' }]}>{t('signal.execute.button')}</Text>
+          <Text style={[styles.goText, { color: r('kor', K.hF7931A) }]}>
+            {t('signal.execute.button')}
+          </Text>
           <View style={{ marginTop: verticalScale(1) }}>
             <ArrowRight
               width={moderateScale(12)}
               height={moderateScale(12)}
-              color={COLORS.white}
+              color={r('metin', K.white)}
             />
           </View>
         </TouchableOpacity>
@@ -114,24 +117,24 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
           onPressOut={() => setLabelExpanded(false)}
           style={[
             styles.labelBadge,
-            { backgroundColor: '#00000033' },
+            { backgroundColor: r('girdi', K.black20) },
           ]}
         >
           <View
             style={[
               styles.labelIconWrap,
-              { backgroundColor: '#00000033' },
+              { backgroundColor: r('girdi', K.black20) },
             ]}
           >
             <Check
-              color={theme.colors.primary}
+              color={r('vurgu', K.cyan)}
               width={horizontalScale(10)}
               height={verticalScale(10)}
             />
           </View>
           {labelExpanded ? (
             <View style={styles.labelContent}>
-              <Text style={[styles.labelText, { color: theme.colors.primary }]}>
+              <Text style={[styles.labelText, { color: r('vurgu', K.cyan) }]}>
                 {signal.truePositionLabel}
               </Text>
               {/* Asset allocation inside balloon */}
@@ -139,7 +142,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
                 {variableAssets.map((asset: ISignalAsset) => (
                   <View key={asset.id} style={styles.assetRow}>
                     <Text style={styles.assetPercentage}>%{asset.percentage}</Text>
-                    <Text style={[styles.assetSymbol, { color: theme.colors.primary }]}>
+                    <Text style={[styles.assetSymbol, { color: r('vurgu', K.cyan) }]}>
                       Spot ${asset.symbol.toUpperCase()}
                     </Text>
                   </View>
@@ -147,7 +150,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
                 {cashPercentage >= 0 && (
                   <View style={styles.assetRow}>
                     <Text style={styles.assetPercentage}>%{cashPercentage}</Text>
-                    <Text style={[styles.assetSymbol, { color: theme.colors.primary }]}>
+                    <Text style={[styles.assetSymbol, { color: r('vurgu', K.cyan) }]}>
                       Cash $0
                     </Text>
                   </View>
@@ -156,7 +159,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
             </View>
           ) : (
             <Text
-              style={[styles.labelText, { color: theme.colors.primary }]}
+              style={[styles.labelText, { color: r('vurgu', K.cyan) }]}
               numberOfLines={1}
             >
               {signal.truePositionLabel.split('\n')[0]}
@@ -172,19 +175,19 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
           onPressOut={() => setDescExpanded(false)}
           style={[
             styles.descriptionCard,
-            { backgroundColor: '#00000033' },
+            { backgroundColor: r('girdi', K.black20) },
           ]}
         >
           <View
             style={[
               styles.descriptionIconWrap,
-              { backgroundColor: '#00000033' },
+              { backgroundColor: r('girdi', K.black20) },
             ]}
           >
             <Info
               width={moderateScale(12)}
               height={moderateScale(12)}
-              color={theme.colors.primary}
+              color={r('vurgu', K.cyan)}
             />
           </View>
           <Text
@@ -206,7 +209,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
 
 export default memo(TruePositionsCard);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     borderRadius: moderateScale(16),
     padding: moderateScale(14),
@@ -256,7 +259,7 @@ const styles = StyleSheet.create({
   assetPercentage: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(12),
-    color: COLORS.white,
+    color: r('metin', K.white),
     width: horizontalScale(36),
   },
   assetSymbol: {
@@ -313,6 +316,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(11),
     lineHeight: moderateScale(16),
-    color: '#FFFFFF99',
+    color: r('soluk', K.white60),
   },
-});
+}));

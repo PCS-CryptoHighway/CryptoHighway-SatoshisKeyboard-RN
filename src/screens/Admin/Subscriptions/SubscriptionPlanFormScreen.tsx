@@ -4,13 +4,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   createSubscriptionPlan,
   getSubscriptionPlans,
@@ -67,6 +67,8 @@ const INITIAL_FORM: PlanFormState = {
 
 const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isEdit = route.params.mode === 'edit';
   const editingPlanId = isEdit ? route.params.subscriptionPlanId : undefined;
 
@@ -149,7 +151,7 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
     () =>
       rolesError
         ? 'Not connected'
-        : roles.find(r => r.id === form.roleToAssignId)?.name || 'Select role',
+        : roles.find(role => role.id === form.roleToAssignId)?.name || 'Select role',
     [form.roleToAssignId, roles, rolesError],
   );
 
@@ -205,10 +207,10 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
     }
   };
 
-  const roleOptions = roles.map(r => ({
-    id: r.id,
-    title: r.name,
-    subtitle: r.status,
+  const roleOptions = roles.map(role => ({
+    id: role.id,
+    title: role.name,
+    subtitle: role.status,
   }));
 
   const storeProductOptions = storeProducts.map(p => ({
@@ -218,7 +220,7 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   }));
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={isEdit ? 'View Plan' : 'Create Plan'}
         onBack={() => navigation.goBack()}
@@ -363,7 +365,7 @@ const SubscriptionPlanFormScreen = ({ route, navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -372,9 +374,9 @@ const styles = StyleSheet.create({
     gap: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
-});
+}));
 
 export default SubscriptionPlanFormScreen;

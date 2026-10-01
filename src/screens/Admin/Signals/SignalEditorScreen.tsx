@@ -6,7 +6,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -14,9 +13,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import Button from '../../../components/Button';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { Theme } from '../../../providers/ThemeProvider/theme';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   createSignal,
   getCurrentSignal,
@@ -215,7 +213,8 @@ const resolveErrorMessage = (error: unknown, fallback: string) => {
 
 const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
   const isUpdateMode = mode === 'update';
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [form, setForm] = useState<SignalFormState>(DEFAULT_FORM_STATE);
   const [submitting, setSubmitting] = useState(false);
@@ -353,11 +352,11 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
     if (loadingSignal) {
       return (
         <View style={styles.stateCard}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={[styles.stateTitle, { color: theme.colors.onBackground }]}>
+          <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
+          <Text style={[styles.stateTitle, { color: r('metin', K.white2) }]}>
             Loading current signal
           </Text>
-          <Text style={[styles.stateText, { color: theme.colors.text.muted }]}>
+          <Text style={[styles.stateText, { color: r('metinYumusak', K.textMutedDark) }]}>
             The latest backend signal is being fetched to prefill the patch form.
           </Text>
         </View>
@@ -367,10 +366,10 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
     if (isUpdateMode && loadError) {
       return (
         <View style={styles.stateCard}>
-          <Text style={[styles.stateTitle, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.stateTitle, { color: r('metin', K.white2) }]}>
             Current signal unavailable
           </Text>
-          <Text style={[styles.stateText, { color: theme.colors.text.muted }]}>
+          <Text style={[styles.stateText, { color: r('metinYumusak', K.textMutedDark) }]}>
             {loadError}
           </Text>
           <Button
@@ -389,23 +388,26 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
           style={[
             styles.heroCard,
             {
-              backgroundColor: COLORS.cardBg,
-              borderColor: COLORS.cyan20,
+              backgroundColor: r('kart', K.cardBg),
+              borderColor: r('vurgu', K.cyan20, 0.2),
             },
           ]}
         >
           <View style={styles.heroTopRow}>
             {loadedSignal ? (
-              <Text style={[styles.heroMetaText, { color: theme.colors.text.muted }]}>
+              <Text style={[styles.heroMetaText, { color: r('soluk', K.textMutedDark) }]}>
                 Last updated {formatAdminDateTime(loadedSignal.updatedAt)}
               </Text>
             ) : null}
           </View>
-          <Text style={[styles.heroTitle, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.heroTitle, { color: r('metin', K.white2) }]}>
             {title}
           </Text>
           <Text
-            style={[styles.heroDescription, { color: theme.colors.text.muted }]}
+            style={[
+              styles.heroDescription,
+              { color: r('metinYumusak', K.textMutedDark) },
+            ]}
           >
             {heroDescription}
           </Text>
@@ -414,24 +416,20 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
               <MetricChip
                 label="Signal ID"
                 value={loadedSignal.id.slice(0, 8).toUpperCase()}
-                theme={theme}
               />
               <MetricChip
                 label="Assets"
                 value={String(loadedSignal.assets.length)}
-                theme={theme}
               />
               <MetricChip
                 label="Trend"
                 value={loadedSignal.marketTrend}
-                theme={theme}
               />
             </View>
           ) : null}
         </View>
 
         <SectionCard
-          theme={theme}
           title="Market Frame"
           subtitle="Main signal information."
         >
@@ -440,14 +438,12 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
             value={form.truePositionLabel}
             onChangeText={value => setField('truePositionLabel', value)}
             placeholder="Optional label for current position narrative"
-            theme={theme}
           />
           <InputField
             label="Current Market"
             value={form.currentMarket}
             onChangeText={value => setField('currentMarket', value)}
             placeholder="BTC dominance, mean reversion, risk-on..."
-            theme={theme}
           />
           <View style={styles.fieldRow}>
             <View style={styles.fieldColumn}>
@@ -456,7 +452,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 value={form.marketTrend}
                 onChangeText={value => setField('marketTrend', value)}
                 placeholder="BULL_MARKET"
-                theme={theme}
               />
             </View>
             <View style={styles.fieldColumn}>
@@ -468,14 +463,12 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 }
                 keyboardType="decimal-pad"
                 placeholder="57"
-                theme={theme}
               />
             </View>
           </View>
         </SectionCard>
 
         <SectionCard
-          theme={theme}
           title="Probability Signals"
           subtitle="Probability and trend values."
         >
@@ -486,7 +479,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 value={form.mediumTermProbability}
                 onChangeText={value => setField('mediumTermProbability', value)}
                 placeholder="UP"
-                theme={theme}
               />
             </View>
             <View style={styles.fieldColumn}>
@@ -498,7 +490,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 }
                 keyboardType="decimal-pad"
                 placeholder="0.61"
-                theme={theme}
               />
             </View>
           </View>
@@ -509,7 +500,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 value={form.longTermProbability}
                 onChangeText={value => setField('longTermProbability', value)}
                 placeholder="UP"
-                theme={theme}
               />
             </View>
             <View style={styles.fieldColumn}>
@@ -521,14 +511,12 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                 }
                 keyboardType="decimal-pad"
                 placeholder="1.0"
-                theme={theme}
               />
             </View>
           </View>
         </SectionCard>
 
         <SectionCard
-          theme={theme}
           title="Operator Notes"
           subtitle="Description shown with the signal."
         >
@@ -538,22 +526,20 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
             onChangeText={value => setField('description', value)}
             placeholder="Describe the thesis, positioning and watchouts."
             multiline
-            theme={theme}
           />
         </SectionCard>
 
         <SectionCard
-          theme={theme}
           title="Asset Allocation"
           subtitle="Total allocation must be 100%."
         >
           <View style={styles.assetsToolbar}>
             <View>
-              <Text style={[styles.totalLabel, { color: theme.colors.text.muted }]}>
+              <Text style={[styles.totalLabel, { color: r('soluk', K.textMutedDark) }]}>
                 Allocation total
               </Text>
               <Text
-                style={[styles.totalValue, { color: theme.colors.onBackground }]}
+                style={[styles.totalValue, { color: r('metin', K.white2) }]}
               >
                 {totalPercentage.toFixed(2)}%
               </Text>
@@ -562,10 +548,12 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
               onPress={handleAddAsset}
               style={[
                 styles.addAssetButton,
-                { backgroundColor: theme.colors.primaryDark },
+                { backgroundColor: r('vurgu', K.primaryDark, 0.2) },
               ]}
             >
-              <Text style={[styles.addAssetButtonText, { color: theme.colors.primary }]}>
+              <Text
+                style={[styles.addAssetButtonText, { color: r('vurgu', K.cyan) }]}
+              >
                 + Add Asset
               </Text>
             </Pressable>
@@ -577,8 +565,8 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
               style={[
                 styles.assetCard,
                 {
-                  backgroundColor: COLORS.surface2,
-                  borderColor: COLORS.white10,
+                  backgroundColor: r('girdi', K.surface2),
+                  borderColor: r('cizgi', K.white10),
                 },
               ]}
             >
@@ -591,7 +579,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                       handleAssetChange(index, 'symbol', value.toUpperCase())
                     }
                     placeholder="BTC"
-                    theme={theme}
                   />
                 </View>
                 <View style={styles.assetPercentColumn}>
@@ -607,7 +594,6 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                     }
                     keyboardType="decimal-pad"
                     placeholder="40"
-                    theme={theme}
                   />
                 </View>
               </View>
@@ -616,11 +602,14 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
                   onPress={() => handleRemoveAsset(index)}
                   style={[
                     styles.removeAssetButton,
-                    { borderColor: theme.colors.errorOpacity },
+                    { borderColor: r('zarar', K.errorOpacity, 0.4) },
                   ]}
                 >
                   <Text
-                    style={[styles.removeAssetText, { color: theme.colors.error }]}
+                    style={[
+                      styles.removeAssetText,
+                      { color: r('zarar', K.error) },
+                    ]}
                   >
                     Remove Asset
                   </Text>
@@ -642,7 +631,7 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <AdminHeader
         title={title}
@@ -671,61 +660,71 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
 };
 
 type SectionCardProps = {
-  theme: Theme;
   title: string;
   subtitle: string;
   children: React.ReactNode;
 };
 
-const SectionCard = ({
-  theme,
-  title,
-  subtitle,
-  children,
-}: SectionCardProps) => (
-  <View
-    style={[
-      styles.sectionCard,
-      {
-        backgroundColor: COLORS.cardBg,
-        borderColor: COLORS.cyan20,
-      },
-    ]}
-  >
-    <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
-      {title}
-    </Text>
-    <Text style={[styles.sectionSubtitle, { color: theme.colors.text.muted }]}>
-      {subtitle}
-    </Text>
-    <View style={styles.sectionBody}>{children}</View>
-  </View>
-);
+const SectionCard = ({ title, subtitle, children }: SectionCardProps) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View
+      style={[
+        styles.sectionCard,
+        {
+          backgroundColor: r('kart', K.cardBg),
+          borderColor: r('vurgu', K.cyan20, 0.2),
+        },
+      ]}
+    >
+      <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
+        {title}
+      </Text>
+      <Text
+        style={[
+          styles.sectionSubtitle,
+          { color: r('metinYumusak', K.textMutedDark) },
+        ]}
+      >
+        {subtitle}
+      </Text>
+      <View style={styles.sectionBody}>{children}</View>
+    </View>
+  );
+};
 
 type MetricChipProps = {
   label: string;
   value: string;
-  theme: Theme;
 };
 
-const MetricChip = ({ label, value, theme }: MetricChipProps) => (
-  <View
-    style={[
-      styles.metricChip,
-      {
-        backgroundColor: COLORS.surface2,
-        borderColor: COLORS.white10,
-      },
-    ]}
-  >
-    <Text style={[styles.metricChipLabel, { color: theme.colors.text.muted }]}>
-      {label}
-    </Text>
-    <Text style={[styles.metricChipValue, { color: theme.colors.onBackground }]}>
-      {value}
-    </Text>
-  </View>
-);
+const MetricChip = ({ label, value }: MetricChipProps) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View
+      style={[
+        styles.metricChip,
+        {
+          backgroundColor: r('girdi', K.surface2),
+          borderColor: r('cizgi', K.white10),
+        },
+      ]}
+    >
+      <Text
+        style={[styles.metricChipLabel, { color: r('soluk', K.textMutedDark) }]}
+      >
+        {label}
+      </Text>
+      <Text style={[styles.metricChipValue, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+    </View>
+  );
+};
 
 type InputFieldProps = {
   label: string;
@@ -734,7 +733,6 @@ type InputFieldProps = {
   placeholder?: string;
   keyboardType?: React.ComponentProps<typeof TextInput>['keyboardType'];
   multiline?: boolean;
-  theme: Theme;
 };
 
 const InputField = ({
@@ -744,34 +742,38 @@ const InputField = ({
   placeholder,
   keyboardType,
   multiline,
-  theme,
-}: InputFieldProps) => (
-  <View style={styles.inputContainer}>
-    <Text style={[styles.inputLabel, { color: theme.colors.text.muted }]}>
-      {label}
-    </Text>
-    <TextInput
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      placeholderTextColor={theme.colors.text.muted}
-      keyboardType={keyboardType}
-      multiline={multiline}
-      textAlignVertical={multiline ? 'top' : 'center'}
-      style={[
-        styles.input,
-        {
-          backgroundColor: COLORS.surface2,
-          borderColor: COLORS.white10,
-          color: theme.colors.onBackground,
-          height: multiline ? verticalScale(120) : verticalScale(56),
-        },
-      ]}
-    />
-  </View>
-);
+}: InputFieldProps) => {
+  const r = useRenk();
+  const styles = useStyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={styles.inputContainer}>
+      <Text style={[styles.inputLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={r('solukIkincil', K.textMutedDark)}
+        keyboardType={keyboardType}
+        multiline={multiline}
+        textAlignVertical={multiline ? 'top' : 'center'}
+        style={[
+          styles.input,
+          {
+            backgroundColor: r('girdi', K.surface2),
+            borderColor: r('cizgi', K.white10),
+            color: r('metin', K.white2),
+            height: multiline ? verticalScale(120) : verticalScale(56),
+          },
+        ]}
+      />
+    </View>
+  );
+};
+
+const useStyles = ekranStili(r => ({
   addAssetButton: {
     borderRadius: 999,
     paddingHorizontal: horizontalScale(16),
@@ -906,7 +908,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(18),
   },
   secondaryButtonText: {
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   sectionBody: {
     marginTop: verticalScale(18),
@@ -954,6 +956,6 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(22),
     marginTop: verticalScale(2),
   },
-});
+}));
 
 export default SignalEditorScreen;

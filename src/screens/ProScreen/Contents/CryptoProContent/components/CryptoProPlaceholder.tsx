@@ -1,6 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../../../../../theme/colors';
+import { Text, View } from 'react-native';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../../../utils/metrics';
 
 type PlaceholderProps = {
@@ -9,6 +10,7 @@ type PlaceholderProps = {
 };
 
 const CryptoProPlaceholder = ({ title, description }: PlaceholderProps) => {
+  const styles = useStyles();
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{title}</Text>
@@ -19,7 +21,7 @@ const CryptoProPlaceholder = ({ title, description }: PlaceholderProps) => {
 
 export default React.memo(CryptoProPlaceholder);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -29,13 +31,13 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(22),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginBottom: verticalScale(8),
   },
   description: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     textAlign: 'center',
   },
-});
+}));

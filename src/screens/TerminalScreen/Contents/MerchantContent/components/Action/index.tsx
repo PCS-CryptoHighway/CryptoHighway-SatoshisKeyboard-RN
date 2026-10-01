@@ -19,7 +19,8 @@ import { SheetAPI } from '../../../../../../store/sheetStore';
 import { IMAGES } from '../../../../../../constants/images';
 import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../../../../../theme/colors';
+import { useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 
 // Integer quantity için numpad layout
@@ -52,6 +53,7 @@ const NUMPAD_LAYOUT = [
 
 const Action = () => {
   const { t } = useTranslation();
+  const r = useRenk();
   const { data: userItemsData } = useUserItems();
 
   const appendDigit = useTerminalStore(s => s.appendDigit);
@@ -409,8 +411,8 @@ const Action = () => {
   const actionLabel = tradeMode === 'BUY' ? 'Buy' : 'Sell';
   const actionColor: [string, string] =
     tradeMode === 'BUY'
-      ? [COLORS.cyan, COLORS.dark2]
-      : [COLORS.tradeSell, COLORS.white];
+      ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)]
+      : [r('zarar', K.tradeSell), r('metin', K.white)];
 
   return (
     <View style={styles.container}>

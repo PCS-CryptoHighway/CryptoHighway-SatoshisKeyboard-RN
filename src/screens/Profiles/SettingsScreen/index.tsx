@@ -1,7 +1,8 @@
 import { Clipboard, Linking, Text, View } from 'react-native';
 import React, { useState } from 'react';
-import styles from './styles';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import useStyles from './styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { ScrollView } from 'react-native-gesture-handler';
 import SettingsSectionTitle from './SettingsSectionTitle';
 import BackHeader from '../../../components/BackHeader';
@@ -23,7 +24,8 @@ type NavigationType = CompositeNavigationProp<
 >;
 
 const SettingsScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<NavigationType>();
   const { t, i18n } = useTranslation(undefined, {
     keyPrefix: 'settingsScreen',
@@ -83,7 +85,7 @@ const SettingsScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <BackHeader onPress={() => navigation.goBack()} title={t('title')} />
       <ScrollView

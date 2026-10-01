@@ -6,7 +6,6 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -24,13 +23,19 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import S, { WALLET_COLORS as C } from './styles';
+import useStyles from './styles';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 // ═══════════════════════════════════════════════════════════
 // WALLET SCREEN — Barbell Strategy + Real Data
 // ═══════════════════════════════════════════════════════════
 
 const WalletScreen = () => {
+  const r = useRenk();
+  const S = useStyles();
+  const sheetS = useSheetStyles();
+  const badgeS = useBadgeStyles();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { data: wallet, isLoading } = useWallet();
   const strategyMutation = useStrategyMode();
@@ -124,7 +129,7 @@ const WalletScreen = () => {
           title="Wallet"
         />
         <View style={S.loadingContainer}>
-          <ActivityIndicator size="large" color={C.ACCENT} />
+          <ActivityIndicator size="large" color={r('vurgu', K.h2DD4A8)} />
         </View>
       </View>
     );
@@ -142,9 +147,9 @@ const WalletScreen = () => {
         <View style={S.heroCard}>
           <LinearGradient
             colors={[
-              C.HERO_GRADIENT_START,
-              C.HERO_GRADIENT_MID,
-              C.HERO_GRADIENT_END,
+              r('derinlik', K.h0A2A1F),
+              r('derinlik', K.h0D3B2E),
+              r('derinlik', K.h061A12),
             ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
@@ -186,7 +191,7 @@ const WalletScreen = () => {
             <Text style={sheetS.infoBtnIcon}>ℹ</Text>
           </Pressable>
           {isBusy ? (
-            <ActivityIndicator size="small" color={C.ACCENT} />
+            <ActivityIndicator size="small" color={r('vurgu', K.h2DD4A8)} />
           ) : (
             <Pressable onPress={handleToggle}>
               <View
@@ -369,20 +374,24 @@ interface CategoryCardProps {
   badge?: string;
 }
 
-const CategoryCard = ({ name, balance, badge }: CategoryCardProps) => (
-  <View style={S.categoryCard}>
-    <View style={S.categoryHeader}>
-      <View style={S.categoryDot} />
-      <Text style={S.categoryName}>{name}</Text>
-      {badge && (
-        <View style={badgeS.badge}>
-          <Text style={badgeS.badgeText}>{badge}</Text>
-        </View>
-      )}
+const CategoryCard = ({ name, balance, badge }: CategoryCardProps) => {
+  const S = useStyles();
+  const badgeS = useBadgeStyles();
+  return (
+    <View style={S.categoryCard}>
+      <View style={S.categoryHeader}>
+        <View style={S.categoryDot} />
+        <Text style={S.categoryName}>{name}</Text>
+        {badge && (
+          <View style={badgeS.badge}>
+            <Text style={badgeS.badgeText}>{badge}</Text>
+          </View>
+        )}
+      </View>
+      <Text style={S.categoryBalance}>{balance}</Text>
     </View>
-    <Text style={S.categoryBalance}>{balance}</Text>
-  </View>
-);
+  );
+};
 
 interface ItemRowProps {
   imageUrl: string;
@@ -391,18 +400,21 @@ interface ItemRowProps {
   value: string;
 }
 
-const ItemRow = ({ imageUrl, name, sub, value }: ItemRowProps) => (
-  <View style={S.listItem}>
-    <View style={S.listItemIcon}>
-      <Image source={{ uri: imageUrl }} style={S.listItemImage} />
+const ItemRow = ({ imageUrl, name, sub, value }: ItemRowProps) => {
+  const S = useStyles();
+  return (
+    <View style={S.listItem}>
+      <View style={S.listItemIcon}>
+        <Image source={{ uri: imageUrl }} style={S.listItemImage} />
+      </View>
+      <View style={S.listItemInfo}>
+        <Text style={S.listItemName}>{name}</Text>
+        {sub ? <Text style={S.listItemSub}>{sub}</Text> : null}
+      </View>
+      <Text style={S.listItemValue}>{value}</Text>
     </View>
-    <View style={S.listItemInfo}>
-      <Text style={S.listItemName}>{name}</Text>
-      {sub ? <Text style={S.listItemSub}>{sub}</Text> : null}
-    </View>
-    <Text style={S.listItemValue}>{value}</Text>
-  </View>
-);
+  );
+};
 
 // ── Info Card (for sheet) ─────────────────────────────────
 interface InfoCardProps {
@@ -411,24 +423,27 @@ interface InfoCardProps {
   body: string;
 }
 
-const InfoCard = ({ icon, title, body }: InfoCardProps) => (
-  <View style={sheetS.card}>
-    <View style={sheetS.cardHeader}>
-      <Text style={sheetS.cardIcon}>{icon}</Text>
-      <Text style={sheetS.cardTitle}>{title}</Text>
+const InfoCard = ({ icon, title, body }: InfoCardProps) => {
+  const sheetS = useSheetStyles();
+  return (
+    <View style={sheetS.card}>
+      <View style={sheetS.cardHeader}>
+        <Text style={sheetS.cardIcon}>{icon}</Text>
+        <Text style={sheetS.cardTitle}>{title}</Text>
+      </View>
+      <Text style={sheetS.cardBody}>{body}</Text>
     </View>
-    <Text style={sheetS.cardBody}>{body}</Text>
-  </View>
-);
+  );
+};
 
 // ═══════════════════════════════════════════════════════════
 // BADGE STYLES
 // ═══════════════════════════════════════════════════════════
 
-const badgeS = StyleSheet.create({
+const useBadgeStyles = ekranStili(r => ({
   badge: {
     marginLeft: horizontalScale(8),
-    backgroundColor: 'rgba(45,212,168,0.15)',
+    backgroundColor: r('vurgu', K.a2DD4A8_15, 0.15),
     paddingHorizontal: horizontalScale(8),
     paddingVertical: verticalScale(2),
     borderRadius: moderateScale(6),
@@ -436,17 +451,15 @@ const badgeS = StyleSheet.create({
   badgeText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: '#2DD4A8',
+    color: r('vurgu', K.h2DD4A8),
   },
-});
+}));
 
 // ═══════════════════════════════════════════════════════════
 // SHEET STYLES
 // ═══════════════════════════════════════════════════════════
 
-const ACCENT = '#2DD4A8';
-
-const sheetS = StyleSheet.create({
+const useSheetStyles = ekranStili(r => ({
   infoBtn: {
     width: moderateScale(32),
     height: moderateScale(32),
@@ -457,16 +470,16 @@ const sheetS = StyleSheet.create({
   },
   infoBtnIcon: {
     fontSize: moderateScale(20),
-    color: ACCENT,
+    color: r('vurgu', K.h2DD4A8),
     opacity: 0.7,
   },
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: r('perde', K.a000000_55),
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#0A0E12',
+    backgroundColor: r('kart', K.h0A0E12),
     borderTopLeftRadius: moderateScale(24),
     borderTopRightRadius: moderateScale(24),
     paddingTop: verticalScale(12),
@@ -480,7 +493,7 @@ const sheetS = StyleSheet.create({
     width: moderateScale(40),
     height: moderateScale(4),
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: r('cizgi', K.aFFFFFF_20),
     alignSelf: 'center',
     marginBottom: verticalScale(20),
   },
@@ -495,10 +508,10 @@ const sheetS = StyleSheet.create({
   headerTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(22),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: r('girdi', K.aFFFFFF_05),
     borderRadius: moderateScale(12),
     padding: moderateScale(16),
     marginBottom: verticalScale(12),
@@ -515,12 +528,12 @@ const sheetS = StyleSheet.create({
   cardTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   cardBody: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
-    color: 'rgba(255,255,255,0.75)',
+    color: r('metinYumusak', K.aFFFFFF_75),
     lineHeight: moderateScale(22),
   },
-});
+}));

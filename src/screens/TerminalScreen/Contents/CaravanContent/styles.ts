@@ -1,11 +1,11 @@
-import { StyleSheet } from 'react-native';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   screen: {
     flex: 1,
-    backgroundColor: '#031822',
+    backgroundColor: r('zemin', K.black2),
   },
   tabBarContainer: {
     paddingHorizontal: horizontalScale(16),
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   emptyText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
     textAlign: 'center',
   },
   loadingContainer: {
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(10),
     paddingHorizontal: moderateScale(12),
     paddingVertical: verticalScale(8),
-    backgroundColor: `${COLORS.secondary}1A`,
+    backgroundColor: r('amber', K.secondary + '1A', 0.1),
     borderRadius: moderateScale(10),
     flexDirection: 'row',
     alignItems: 'center',
@@ -59,17 +59,17 @@ const styles = StyleSheet.create({
   iapNotReadyText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.secondary,
+    color: r('amber', K.secondary),
     flex: 1,
   },
   sectionLabel: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.textMutedDark5,
+    color: r('soluk', K.textMutedDark5),
     marginBottom: verticalScale(8),
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-});
+}));
 
-export default styles;
+export default useStyles;

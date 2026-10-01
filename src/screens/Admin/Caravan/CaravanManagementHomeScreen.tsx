@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getCaravanItems,
   getStoreProducts,
@@ -27,6 +29,7 @@ import {
 
 const CaravanManagementHomeScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -83,7 +86,7 @@ const CaravanManagementHomeScreen = () => {
   }, [isFocused]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Caravan Management"
         onBack={() => navigation.goBack()}
@@ -105,7 +108,7 @@ const CaravanManagementHomeScreen = () => {
           theme={theme}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : (
             <View style={styles.metricsRow}>
               <MetricChip
@@ -126,7 +129,7 @@ const CaravanManagementHomeScreen = () => {
             </View>
           )}
           {errorMessage ? (
-            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
               {errorMessage}
             </Text>
           ) : null}
@@ -136,7 +139,7 @@ const CaravanManagementHomeScreen = () => {
           title="Store Products"
           description="Create and maintain the store products used by top-ups and caravan items."
           eyebrow="IAP"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('StoreProductsList')}
         />
@@ -144,7 +147,7 @@ const CaravanManagementHomeScreen = () => {
           title="Top-Up Packs"
           description="Manage purchasable currency packs and their linked store products."
           eyebrow="TOP-UPS"
-          accent={theme.colors.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('TopUpsList')}
         />
@@ -152,7 +155,7 @@ const CaravanManagementHomeScreen = () => {
           title="Caravan Items"
           description="Control scheduled and current caravan item sales and their catalog links."
           eyebrow="ITEMS"
-          accent={theme.colors.success}
+          accent={r('kazanc', K.success)}
           theme={theme}
           onPress={() => navigation.navigate('CaravanItemsList')}
         />

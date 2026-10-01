@@ -17,7 +17,7 @@
   },
   "onboarding": {
     "title": "Welcome to CryptoHighway",
-    "description1": "Trade crypto with zero risk using virtual funds. Master the market with real-time simulation data.",
+    "description1": "Trade crypto with zero risk using virtual funds. Master the market with live market data.",
     "description2": "Compete on global leaderboards and challenge players worldwide. Prove your trading skills.",
     "description3": "Explore mini-games, collect rare items, and grow your virtual portfolio in one place.",
     "register": "Register",
@@ -1032,7 +1032,7 @@
     },
     "cryptoMarketCard": {
       "title": "Crypto Market",
-      "description": "Real-time Simulation. Trade with leverage and master the market.",
+      "description": "Live data · virtual $ — gameplay only. Trade with leverage and master the market.",
       "openPositions": "Open Positions:"
     }
   },

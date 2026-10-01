@@ -5,7 +5,8 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import Spacer from '../../../components/Spacer';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import React, { useMemo } from 'react';
@@ -75,7 +76,7 @@ const OrderItem = ({
   onPress: () => void;
   selected: boolean;
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   const text =
     orderType === 'LIMIT' ? t('orderCard.limit') : t('orderCard.market');
@@ -84,7 +85,7 @@ const OrderItem = ({
       style={[
         styles.orderButton,
         {
-          backgroundColor: selected ? theme.colors.surface : 'transparent',
+          backgroundColor: selected ? r('girdi', K.surfaceDark) : 'transparent',
         },
       ]}
       onPress={onPress}
@@ -93,7 +94,7 @@ const OrderItem = ({
         style={[
           styles.orderButtonText,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
             fontFamily: selected ? 'Inter-SemiBold' : 'Inter-Regular',
           },
         ]}

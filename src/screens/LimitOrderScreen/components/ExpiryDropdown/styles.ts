@@ -4,9 +4,10 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 10,
@@ -18,7 +19,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(4),
     zIndex: 11,
     width: 128,
-    backgroundColor: COLORS.dropdownBg,
+    backgroundColor: r('kart', K.dropdownBg),
     borderRadius: moderateScale(20),
     paddingVertical: verticalScale(4),
   },
@@ -29,11 +30,11 @@ const styles = StyleSheet.create({
   menuItemText: {
     fontSize: moderateScale(15),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   menuItemTextSelected: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));
 
-export default styles;
+export default useStyles;

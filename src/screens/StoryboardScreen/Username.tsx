@@ -7,7 +7,8 @@ import {
 } from '../../utils/metrics';
 import Spacer from '../../components/Spacer';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 type UsernameProps = {
   value?: string;
@@ -55,7 +56,7 @@ const Username: React.FC<UsernameProps> = ({
   serverError,
 }) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'storyboard.username' });
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const validation = useMemo(() => validateUsername(value ?? ''), [value]);
 
@@ -72,7 +73,7 @@ const Username: React.FC<UsernameProps> = ({
   return (
     <View style={styles.container}>
       <Spacer height={verticalScale(140)} />
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {t('title')}
       </Text>
       <Spacer height={verticalScale(24)} />
@@ -80,7 +81,7 @@ const Username: React.FC<UsernameProps> = ({
         value={value}
         onChangeText={txt => handleChange(txt)}
         maxLength={MAX_LEN}
-        style={[styles.input, { color: theme.colors.primary }]}
+        style={[styles.input, { color: r('vurgu', K.cyan) }]}
         autoCapitalize="none"
         underlineColorAndroid="transparent"
         autoFocus
@@ -88,7 +89,7 @@ const Username: React.FC<UsernameProps> = ({
       {validation.error && (
         <>
           <Spacer height={verticalScale(8)} />
-          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+          <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
             {validation.error}
           </Text>
         </>
@@ -96,13 +97,13 @@ const Username: React.FC<UsernameProps> = ({
       {!validation.error && serverError && (
         <>
           <Spacer height={verticalScale(8)} />
-          <Text style={[styles.errorText, { color: theme.colors.error }]}>
+          <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
             {serverError}
           </Text>
         </>
       )}
       <Spacer height={verticalScale(4)} />
-      <Text style={[styles.counter, { color: theme.colors.onSurfaceVariant }]}>
+      <Text style={[styles.counter, { color: r('soluk', K.white) }]}>
         {value?.length ?? 0}/{MAX_LEN}
       </Text>
     </View>

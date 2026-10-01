@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
+import { View, Text, Pressable, TouchableOpacity } from 'react-native';
 import Avatar from '../../../../components/Avatar';
 import HeaderToggle from './HeaderToggle';
 import {
@@ -8,7 +8,8 @@ import {
 } from '../../../../utils/metrics';
 import HeaderButton from './HeaderButton';
 import { usePresence } from '../../../../hook/usePresence';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { useCurrentSignal } from '../../../TerminalScreen/Contents/SignalContent/hooks/signal.hook';
 import { MODULE_REGISTRY } from '../../../../store/moduleStore';
@@ -22,10 +23,15 @@ import { formatNumberShort } from '../../../../utils/price';
 import { getActiveDisplayBalance } from '../../../../utils/balance';
 import React, { useMemo } from 'react';
 
-const BadgeDot = () => <View style={styles.badgeDot} />;
+const BadgeDot = () => {
+  const styles = useStyles();
+  return <View style={styles.badgeDot} />;
+};
 
 // LTPI Button component (replaces line-chart)
 const LtpiButton = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { data: signal } = useCurrentSignal();
   const { navigateTo } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
@@ -50,10 +56,10 @@ const LtpiButton = () => {
     ltpiValue > 0 ? `+${ltpiValue.toFixed(2)}` : ltpiValue.toFixed(2);
   const textColor =
     ltpiValue > 0
-      ? '#00B37A'
+      ? r('kazanc', K.pnlPositive)
       : ltpiValue < 0
-      ? '#FB2C36'
-      : COLORS.white40;
+      ? r('zarar', K.error)
+      : r('solukIkincil', K.white40);
 
   return (
     <Pressable style={styles.onlineButton} onPress={handlePress}>
@@ -72,6 +78,7 @@ const OnlineUsersButton = ({
   count: number | null;
   onPress: () => void;
 }) => {
+  const styles = useStyles();
   if (count === null) return null;
 
   let formatted = count.toString();
@@ -94,6 +101,8 @@ const OnlineUsersButton = ({
 // Center currency indicator: GOLD | uPNL | USD
 // Colors matched to Signal page palette
 const CurrencyIndicator = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { navigateTo } = useAppNavigation();
   const { data: wallet, isLoading: isWalletLoading } = useWallet();
   const { data: goldItem, isLoading: isGoldLoading } = useUserItem(ITEM_CODES.GOLD);
@@ -117,10 +126,10 @@ const CurrencyIndicator = () => {
   const upnlColor = useMemo(() => {
     const val = Number(unrealizedPnlUsd);
     if (!hasPositions || isNaN(val) || val === 0) {
-      return COLORS.white40;
+      return r('solukIkincil', K.white40);
     }
-    return val > 0 ? '#00B37A' : '#FB2C36';
-  }, [unrealizedPnlUsd, hasPositions]);
+    return val > 0 ? r('kazanc', K.pnlPositive) : r('zarar', K.error);
+  }, [unrealizedPnlUsd, hasPositions, r]);
 
   return (
     <TouchableOpacity
@@ -129,25 +138,25 @@ const CurrencyIndicator = () => {
       activeOpacity={0.7}
     >
       <CurrencyCard
-        style={[styles.currencyBorder, styles.currencyCardCompact, { borderRightColor: COLORS.white5 }]}
+        style={[styles.currencyBorder, styles.currencyCardCompact, { borderRightColor: r('cizgi', K.white5) }]}
         currency="GOLD"
         number={goldText}
-        currencyColor={COLORS.white40}
-        numberColor={COLORS.secondary}
+        currencyColor={r('solukIkincil', K.white40)}
+        numberColor={r('amber', K.secondary)}
       />
       <CurrencyCard
-        style={[styles.currencyBorder, styles.currencyCardCompact, { borderRightColor: COLORS.white5 }]}
+        style={[styles.currencyBorder, styles.currencyCardCompact, { borderRightColor: r('cizgi', K.white5) }]}
         currency="uPNL"
         number={projectedText}
-        currencyColor={COLORS.white40}
+        currencyColor={r('solukIkincil', K.white40)}
         numberColor={upnlColor}
       />
       <CurrencyCard
         style={styles.currencyCardCompact}
         currency="USD"
         number={usdText}
-        currencyColor={COLORS.white40}
-        numberColor={COLORS.white}
+        currencyColor={r('solukIkincil', K.white40)}
+        numberColor={r('metin', K.white)}
       />
     </TouchableOpacity>
   );
@@ -156,6 +165,7 @@ const CurrencyIndicator = () => {
 import { useSidebarStore } from '../../../../store/sidebarStore';
 
 const ActivityHeader = () => {
+  const styles = useStyles();
   const onlineCount = usePresence();
   const { navigateTo } = useAppNavigation();
   const openSidebar = useSidebarStore(state => state.open);
@@ -206,7 +216,7 @@ const ActivityHeader = () => {
 
 export default ActivityHeader;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     height: verticalScale(32),
     flexDirection: 'row',
@@ -240,13 +250,13 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: COLORS.cyan,
+    backgroundColor: r('vurgu', K.cyan),
   },
   onlineButton: {
     height: verticalScale(28),
     paddingHorizontal: horizontalScale(6),
     borderRadius: 100,
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -256,10 +266,10 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#00B37A',
+    backgroundColor: r('kazanc', K.pnlPositive),
   },
   onlineButtonText: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(10),
     fontFamily: 'Inter-Medium',
   },
@@ -273,7 +283,7 @@ const styles = StyleSheet.create({
   },
   currencyGroup: {
     flexDirection: 'row',
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(8),
     overflow: 'hidden',
     marginHorizontal: horizontalScale(4),
@@ -288,4 +298,4 @@ const styles = StyleSheet.create({
   currencyBorder: {
     borderRightWidth: 1,
   },
-});
+}));

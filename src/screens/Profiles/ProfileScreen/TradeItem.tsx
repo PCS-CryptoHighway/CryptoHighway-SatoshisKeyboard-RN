@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -23,15 +24,15 @@ const TradeItem: React.FC<TradeItemProps> = ({
   price = '5000 USD',
   onClose,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
-          borderBottomColor: theme.colors.surfaceVariant,
+          backgroundColor: r('kart', K.surfaceDark),
+          borderBottomColor: r('cizgi', K.surfaceDark4),
         },
       ]}
     >
@@ -48,7 +49,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
         style={[
           styles.tradeText,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >
@@ -59,7 +60,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
         style={[
           styles.priceText,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >
@@ -68,7 +69,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
 
       <TouchableOpacity onPress={onClose} style={styles.closeButton}>
         <RightCircle
-          color={theme.colors.onBackground}
+          color={r('metin', K.white2)}
           width={horizontalScale(16)}
           height={horizontalScale(16)}
         />

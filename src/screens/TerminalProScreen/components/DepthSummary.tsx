@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
@@ -17,7 +18,7 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
   availableForBuy,
   availableForSale,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   // Calculate totals
   const totalBidOrders = bids.reduce((sum, b) => sum + b.orderCount, 0);
@@ -39,27 +40,27 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         Market Depth
       </Text>
 
       <View style={styles.cardsRow}>
         {/* Buy side card */}
         <View
-          style={[styles.card, { backgroundColor: theme.colors.trade.buyDim }]}
+          style={[styles.card, { backgroundColor: r('kazanc', K.tradeBuyDim, 0.2) }]}
         >
-          <Text style={[styles.cardTitle, { color: theme.colors.trade.buy }]}>
+          <Text style={[styles.cardTitle, { color: r('kazanc', K.tradeBuy) }]}>
             BUY SIDE
           </Text>
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Open Orders
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {totalBidOrders}
             </Text>
@@ -67,12 +68,12 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Available Qty
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {availableForBuy.toLocaleString()}
             </Text>
@@ -80,12 +81,12 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Total Volume
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {formatVolume(totalBidVolume)}
             </Text>
@@ -94,20 +95,20 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
         {/* Sell side card */}
         <View
-          style={[styles.card, { backgroundColor: theme.colors.trade.sellDim }]}
+          style={[styles.card, { backgroundColor: r('zarar', K.tradeSellDim, 0.2) }]}
         >
-          <Text style={[styles.cardTitle, { color: theme.colors.trade.sell }]}>
+          <Text style={[styles.cardTitle, { color: r('zarar', K.tradeSell) }]}>
             SELL SIDE
           </Text>
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Open Orders
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {totalAskOrders}
             </Text>
@@ -115,12 +116,12 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Available Qty
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {availableForSale.toLocaleString()}
             </Text>
@@ -128,12 +129,12 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
 
           <View style={styles.cardRow}>
             <Text
-              style={[styles.cardLabel, { color: theme.colors.text.muted }]}
+              style={[styles.cardLabel, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               Total Volume
             </Text>
             <Text
-              style={[styles.cardValue, { color: theme.colors.onBackground }]}
+              style={[styles.cardValue, { color: r('metin', K.white2) }]}
             >
               {formatVolume(totalAskVolume)}
             </Text>

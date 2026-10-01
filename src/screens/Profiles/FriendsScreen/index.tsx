@@ -7,7 +7,8 @@ import {
 } from 'react-native';
 import React, { useState, useCallback, useMemo } from 'react';
 import styles from './styles';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import SubHeader from '../../../components/SubHeader';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import BackHeader from '../../../components/BackHeader';
@@ -27,7 +28,7 @@ import { useTranslation } from 'react-i18next';
 import Spacer from '../../../components/Spacer';
 
 const FriendsScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation(undefined, { keyPrefix: 'friendsScreen' });
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [selectedTab, setSelectedTab] = useState(0);
@@ -153,7 +154,7 @@ const FriendsScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={{ paddingLeft: horizontalScale(16) }}
@@ -201,7 +202,7 @@ const FriendsScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListEmptyComponent={useCallback(
@@ -215,11 +216,11 @@ const FriendsScreen = () => {
               }}
             >
               {isLoading ? (
-                <ActivityIndicator color={theme.colors.primary} size="large" />
+                <ActivityIndicator color={r('vurgu', K.cyan)} size="large" />
               ) : (
                 <Text
                   style={{
-                    color: theme.colors.text.muted2,
+                    color: r('soluk', K.textMutedDark2),
                     textAlign: 'center',
                     fontSize: 14,
                   }}
@@ -229,18 +230,12 @@ const FriendsScreen = () => {
               )}
             </View>
           ),
-          [
-            isLoading,
-            theme.colors.primary,
-            theme.colors.text.muted2,
-            selectedTab,
-            t,
-          ],
+          [isLoading, r, selectedTab, t],
         )}
         ListFooterComponent={
           isFetchingNextPage ? (
             <View style={{ paddingVertical: verticalScale(16) }}>
-              <ActivityIndicator color={theme.colors.primary} />
+              <ActivityIndicator color={r('vurgu', K.cyan)} />
             </View>
           ) : null
         }

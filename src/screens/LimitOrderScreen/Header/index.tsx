@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -7,16 +7,24 @@ import {
 } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 
 const Header = () => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const { goBack } = useAppNavigation();
   return (
     <View style={styles.container}>
       <Pressable onPress={goBack}>
-        <Icon name="arrow-left" height={20} width={20} color={COLORS.white} />
+        <Icon
+          name="arrow-left"
+          height={20}
+          width={20}
+          color={r('metin', K.white)}
+        />
       </Pressable>
       <Text style={styles.title}>{t('limitOrder.title')}</Text>
     </View>
@@ -25,7 +33,7 @@ const Header = () => {
 
 export default Header;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -36,6 +44,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: moderateScale(20),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

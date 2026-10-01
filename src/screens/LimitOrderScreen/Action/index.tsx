@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Numpad from '../../../components/Numpad';
 import { getNumpadLayout } from './types';
 import Button from '../../../components/Button';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../../components/Icon';
 import {
@@ -33,6 +34,8 @@ const LimitOrderAction = ({
   onSave,
 }: LimitOrderActionProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const style = useStyles();
   const [isNumpadVisible, setIsNumpadVisible] = React.useState(true);
   const rotation = useSharedValue(180);
 
@@ -121,7 +124,7 @@ const LimitOrderAction = ({
       <View style={style.actionContainer}>
         <View style={{ flex: 1 }}>
           <Button
-            color={[COLORS.cyan, COLORS.dark2]}
+            color={[r('vurgu', K.cyan), r('vurguUstu', K.dark2)]}
             label={t('limitOrder.save')}
             onPress={() => {
               if (onSave) {
@@ -134,7 +137,7 @@ const LimitOrderAction = ({
         </View>
         <Pressable style={style.iconContainer} onPress={handleToggleNumpad}>
           <Animated.View style={animatedStyle}>
-            <Icon name="caret-down" size={24} color={COLORS.cyan} />
+            <Icon name="caret-down" size={24} color={r('vurgu', K.cyan)} />
           </Animated.View>
         </Pressable>
       </View>
@@ -154,7 +157,7 @@ const LimitOrderAction = ({
 
 export default LimitOrderAction;
 
-const style = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
   },
@@ -167,6 +170,6 @@ const style = StyleSheet.create({
   iconContainer: {
     padding: moderateScale(12),
     borderRadius: 100,
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
-});
+}));

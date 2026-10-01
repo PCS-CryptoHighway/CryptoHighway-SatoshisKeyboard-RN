@@ -7,7 +7,8 @@ import {
   RefreshControl,
 } from 'react-native';
 import React, { useState, useMemo, useCallback } from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import SubHeader from '../../../components/SubHeader';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import BackHeader from '../../../components/BackHeader';
@@ -49,7 +50,7 @@ const filterConfig: Array<{ id: FilterId; topic?: NotificationTopic }> = [
 ];
 
 const NotificationsScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { t } = useTranslation(undefined, { keyPrefix: 'notificationsScreen' });
   const [selectedFilter, setSelectedFilter] = useState<FilterId>('all');
@@ -98,7 +99,7 @@ const NotificationsScreen = () => {
   const getIconForTopic = useCallback(
     (topic?: NotificationTopic | null) => {
       const iconProps = {
-        color: theme.colors.text.muted2,
+        color: r('soluk', K.textMutedDark2),
         width: horizontalScale(20),
         height: horizontalScale(20),
       };
@@ -111,7 +112,7 @@ const NotificationsScreen = () => {
         case 'SYSTEM':
           return (
             <Signal
-              fill={theme.colors.text.muted2}
+              fill={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -124,7 +125,7 @@ const NotificationsScreen = () => {
           return <Users {...iconProps} />;
       }
     },
-    [theme.colors.text.muted2],
+    [r],
   );
 
   const renderNotificationItem = useCallback(
@@ -153,17 +154,17 @@ const NotificationsScreen = () => {
   const ListEmpty = useCallback(
     () => (
       <View style={styles.emptyContainer}>
-        <Text style={[styles.emptyTitle, { color: theme.colors.text.muted2 }]}>
+        <Text style={[styles.emptyTitle, { color: r('soluk', K.textMutedDark2) }]}>
           {t('emptyTitle')}
         </Text>
         <Text
-          style={[styles.emptySubtitle, { color: theme.colors.text.muted2 }]}
+          style={[styles.emptySubtitle, { color: r('soluk', K.textMutedDark2) }]}
         >
           {t('emptyDescription')}
         </Text>
       </View>
     ),
-    [theme.colors.text.muted2, t],
+    [r, t],
   );
 
   const listHeader = useMemo(
@@ -180,7 +181,7 @@ const NotificationsScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={{ paddingLeft: horizontalScale(16) }}
@@ -209,13 +210,13 @@ const NotificationsScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
           />
         }
         ListEmptyComponent={
           isLoading ? (
             <View style={styles.centerContainer}>
-              <ActivityIndicator size="large" color={theme.colors.primary} />
+              <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
             </View>
           ) : (
             <ListEmpty />
@@ -224,7 +225,7 @@ const NotificationsScreen = () => {
         ListFooterComponent={
           isFetchingNextPage ? (
             <View style={styles.centerContainer}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
+              <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
             </View>
           ) : null
         }
@@ -247,7 +248,7 @@ const NotificationHeaderComponent = ({
   setSelectedFilter: (id: FilterId) => void;
   headerTitle: string;
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   return (
     <>
@@ -261,14 +262,14 @@ const NotificationHeaderComponent = ({
       <View>
         <View style={styles.headerRow}>
           <Text
-            style={[styles.headerTitle, { color: theme.colors.onBackground }]}
+            style={[styles.headerTitle, { color: r('metin', K.white2) }]}
             numberOfLines={1}
           >
             {headerTitle}
           </Text>
           <TouchableOpacity onPress={() => {}}>
             <Text
-              style={[styles.markAllText, { color: theme.colors.onBackground }]}
+              style={[styles.markAllText, { color: r('metin', K.white2) }]}
             >
               {t('markAll')}
             </Text>

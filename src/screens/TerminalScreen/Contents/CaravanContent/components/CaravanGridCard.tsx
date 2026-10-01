@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ActivityIndicator,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -13,7 +12,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import type {
   ICaravanItem,
   ICaravanTopUp,
@@ -37,6 +37,8 @@ const CaravanGridCard = ({
   currency,
 }: CaravanGridCardProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
 
   const amount = 'amount' in item ? (item as ICaravanTopUp).amount : '1';
   const amountNum = parseFloat(amount);
@@ -91,7 +93,7 @@ const CaravanGridCard = ({
           ) : !isIAPReady ? (
             <ActivityIndicator
               size="small"
-              color={COLORS.white40}
+              color={r('solukIkincil', K.white40)}
               style={styles.priceLoader}
             />
           ) : (
@@ -109,7 +111,7 @@ const CaravanGridCard = ({
           ]}
         >
           {isProcessing ? (
-            <ActivityIndicator size="small" color={COLORS.white} />
+            <ActivityIndicator size="small" color={r('metin', K.white)} />
           ) : (
             <Text
               style={[styles.buyLabel, isExpired && styles.buyLabelDisabled]}
@@ -125,12 +127,12 @@ const CaravanGridCard = ({
 
 export default React.memo(CaravanGridCard);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   cardWrapper: {
     width: moderateScale(80),
   },
   card: {
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(12),
     paddingVertical: verticalScale(10),
     paddingHorizontal: horizontalScale(6),
@@ -140,13 +142,13 @@ const styles = StyleSheet.create({
   amountText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   divider: {
     width: '80%',
     height: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
   },
   priceRow: {
     alignItems: 'center',
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
   priceText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   priceLoader: {
     height: moderateScale(14),
@@ -164,10 +166,10 @@ const styles = StyleSheet.create({
   priceFallback: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   buyBtn: {
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     paddingVertical: verticalScale(4),
     paddingHorizontal: horizontalScale(14),
     borderRadius: moderateScale(6),
@@ -180,9 +182,9 @@ const styles = StyleSheet.create({
   buyLabel: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(10),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   buyLabelDisabled: {
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
-});
+}));

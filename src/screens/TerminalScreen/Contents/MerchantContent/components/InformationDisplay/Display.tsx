@@ -1,6 +1,7 @@
 import { View, StyleSheet, Image, Text } from 'react-native';
 import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
-import { useTheme } from '../../../../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import {
   useMarketQuote,
@@ -8,11 +9,9 @@ import {
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
 
-import { COLORS } from '../../../../../../theme/colors';
-
 const Display = () => {
-  const { theme } = useTheme();
-  const color = theme.colors.onBackground;
+  const r = useRenk();
+  const color = r('metin', K.white2);
 
   // Store'dan state al
   const quantity = useTerminalStore(s => s.quantity);
@@ -91,7 +90,7 @@ const Display = () => {
       </Text>
 
       {/* Gold Equivalent - Sub Display */}
-      <Text style={[styles.quoteAmountText, { color: COLORS.secondary }]}>
+      <Text style={[styles.quoteAmountText, { color: r('amber', K.secondary) }]}>
         {isQuoteLoading
           ? 'Calculating...'
           : quantity === 0

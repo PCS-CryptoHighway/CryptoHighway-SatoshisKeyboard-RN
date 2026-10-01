@@ -1,15 +1,14 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import Down from '../../../assets/icons/down.svg';
 import Up from '../../../assets/icons/up.svg';
-import { StyleSheet } from 'react-native';
 
 interface ProfileItemProps {
   icon: React.ReactNode;
@@ -28,7 +27,8 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
   onPress,
   badgeCount,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 
   const toggleExpand = () => {
@@ -40,7 +40,7 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
+          backgroundColor: r('kart', K.surfaceDark),
         },
       ]}
     >
@@ -52,7 +52,7 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
             style={[
               styles.profileItemText,
               {
-                color: theme.colors.onBackground,
+                color: r('metin', K.white2),
               },
             ]}
           >
@@ -76,13 +76,13 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
           >
             {isExpanded ? (
               <Up
-                fill={theme.colors.text.muted2}
+                fill={r('soluk', K.textMutedDark2)}
                 width={horizontalScale(16)}
                 height={horizontalScale(16)}
               />
             ) : (
               <Down
-                color={theme.colors.text.muted2}
+                color={r('soluk', K.textMutedDark2)}
                 width={horizontalScale(16)}
                 height={horizontalScale(16)}
               />
@@ -99,7 +99,7 @@ const ProfileItem: React.FC<ProfileItemProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     borderRadius: moderateScale(6),
     marginTop: verticalScale(16),
@@ -134,17 +134,17 @@ const styles = StyleSheet.create({
     paddingBottom: verticalScale(10),
   },
   badge: {
-    backgroundColor: COLORS.error,
+    backgroundColor: r('zarar', K.error),
     borderRadius: moderateScale(10),
     paddingHorizontal: horizontalScale(6),
     paddingVertical: verticalScale(2),
     marginRight: horizontalScale(4),
   },
   badgeText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(10),
     fontWeight: 'bold',
   },
-});
+}));
 
 export default ProfileItem;

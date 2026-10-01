@@ -1,25 +1,26 @@
 // src/screens/ProPlaceholderScreen.tsx
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../sk/ekran/tema';
+import { K } from '../sk/ekran/klasik';
 import { useSelectedModuleConfig } from '../store/moduleStore';
 import { moderateScale } from '../utils/metrics';
 
 const ProPlaceholderScreen: React.FC = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const moduleConfig = useSelectedModuleConfig();
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {moduleConfig.label}
       </Text>
-      <Text style={[styles.subtitle, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.subtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
         Pro Mode
       </Text>
-      <Text style={[styles.description, { color: theme.colors.text.muted2 }]}>
+      <Text style={[styles.description, { color: r('soluk', K.textMutedDark2) }]}>
         Coming Soon
       </Text>
     </View>

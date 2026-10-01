@@ -5,7 +5,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 const MAX_INTEGER_DIGITS = 9;
 const MAX_DECIMAL_DIGITS = 6;
@@ -62,7 +63,7 @@ const OrderInput = ({
   placeholder,
   currency = '$',
 }: OrderInputProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const [isFocused, setIsFocused] = useState(false);
 
   const displayValue = useMemo(() => {
@@ -83,11 +84,11 @@ const OrderInput = ({
     <View
       style={[
         styles.container,
-        { backgroundColor: theme.colors.surfaceVariant },
+        { backgroundColor: r('girdi', K.surfaceDark4) },
         !enabled && styles.disabledContainer,
       ]}
     >
-      <Text style={[styles.currency, { color: theme.colors.text.muted2 }]}>
+      <Text style={[styles.currency, { color: r('soluk', K.textMutedDark2) }]}>
         {currency}
       </Text>
 
@@ -99,7 +100,7 @@ const OrderInput = ({
             style={[
               styles.input,
               styles.customPlaceholder,
-              { color: theme.colors.text.muted2 },
+              { color: r('solukIkincil', K.textMutedDark2) },
             ]}
             numberOfLines={1}
             adjustsFontSizeToFit // Fiyat çok uzunsa küçülsün
@@ -117,7 +118,7 @@ const OrderInput = ({
           // placeholder={placeholder} <--- BUNU KALDIRDIK
           placeholderTextColor="transparent" // Garanti olsun diye transparent yaptık
           keyboardType="decimal-pad"
-          style={[styles.input, { color: theme.colors.onBackground }]}
+          style={[styles.input, { color: r('metin', K.white2) }]}
         />
       </View>
     </View>

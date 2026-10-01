@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 // ── Constants ───────────────────────────────────────────────
-const BRAND = '#33FFEB';
 const MESSAGES = [
   'PCS Warriors are fighting...',
   'The Reader on The Keyboard',
@@ -16,6 +17,7 @@ const BLINK_INTERVAL = 500; // ms
 
 // ── Component ───────────────────────────────────────────────
 const TypewriterText = () => {
+  const styles = useStyles();
   const [displayText, setDisplayText] = useState('');
   const [cursorVisible, setCursorVisible] = useState(true);
   const messageIndexRef = useRef(0);
@@ -127,7 +129,7 @@ const TypewriterText = () => {
 
 export default React.memo(TypewriterText);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
   },
   dot: {
     borderRadius: 50,
-    backgroundColor: BRAND,
+    backgroundColor: r('kimlik', K.h33FFEB),
   },
   textRow: {
     flexDirection: 'row',
@@ -152,12 +154,12 @@ const styles = StyleSheet.create({
   mainText: {
     fontFamily: 'DMSans-Bold',
     fontSize: 22,
-    color: '#FFFFFF',
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   cursor: {
     fontFamily: 'DMSans-Light',
     fontSize: 22,
-    color: BRAND,
+    color: r('kimlik', K.h33FFEB),
   },
-});
+}));

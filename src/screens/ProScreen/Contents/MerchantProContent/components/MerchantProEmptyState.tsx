@@ -1,7 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -18,24 +19,24 @@ const MerchantProEmptyState = ({
   hasQuery,
 }: MerchantProEmptyStateProps) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
 
   if (loading) {
     return (
       <View style={styles.emptyContainer}>
-        <ActivityIndicator color={theme.colors.primary} />
+        <ActivityIndicator color={r('vurgu', K.cyan)} />
       </View>
     );
   }
 
   return (
     <View style={styles.emptyContainer}>
-      <Text style={[styles.emptyTitle, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.emptyTitle, { color: r('metin', K.white2) }]}>
         {hasQuery
           ? t('marketplace.empty.search.title', 'No Results Found')
           : t('marketplace.empty.title', 'No Trading Pairs')}
       </Text>
-      <Text style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.emptySubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
         {hasQuery
           ? t(
               'marketplace.empty.search.subtitle',

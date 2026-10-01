@@ -1,12 +1,14 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { moderateScale } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { useTerminalStore } from '../../../TerminalScreen/store/terminalStore';
 import { PRO_FILTER_ITEMS } from '../../services/proModule.service';
 import FilterItem from './FilterItem';
 
 const ProFilter = () => {
+  const styles = useStyles();
   const activeModule = useTerminalStore(state => state.activeModule);
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
 
@@ -26,11 +28,11 @@ const ProFilter = () => {
 
 export default React.memo(ProFilter);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(12),
     padding: moderateScale(4),
   },
-});
+}));

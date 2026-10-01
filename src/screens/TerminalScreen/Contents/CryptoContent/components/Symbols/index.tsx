@@ -1,8 +1,9 @@
 import React, { useCallback } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import { horizontalScale, moderateScale } from '../../../../../../utils/metrics';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import CoinIcon from '../../../../../../components/CoinIcon';
 
 const SYMBOLS = ['SOL', 'ETH', 'BTC'];
@@ -14,6 +15,8 @@ type SymbolItemProps = {
 };
 
 const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <Pressable
       onPress={() => onPress(symbol)}
@@ -26,7 +29,11 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
       <Text
         style={[
           styles.symbolText,
-          { color: focused ? COLORS.cyan : COLORS.textMutedDark5 },
+          {
+            color: focused
+              ? r('vurgu', K.cyan)
+              : r('solukIkincil', K.textMutedDark5),
+          },
         ]}
       >
         {symbol}
@@ -36,6 +43,7 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
 };
 
 const Symbols = ({ onSymbolPress }: { onSymbolPress?: (symbol: string) => void }) => {
+  const styles = useStyles();
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
   const setSelectedSymbol = useCryptoContentStore(
     state => state.setSelectedSymbol,
@@ -67,9 +75,9 @@ const Symbols = ({ onSymbolPress }: { onSymbolPress?: (symbol: string) => void }
 
 export default Symbols;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   balloon: {
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(12),
     padding: moderateScale(4),
     marginHorizontal: horizontalScale(16),
@@ -88,10 +96,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   itemContainerActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   symbolText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
   },
-});
+}));

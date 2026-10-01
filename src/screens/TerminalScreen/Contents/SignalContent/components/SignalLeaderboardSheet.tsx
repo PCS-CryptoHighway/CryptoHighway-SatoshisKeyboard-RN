@@ -2,7 +2,6 @@ import React, { memo, useState, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   Pressable,
   FlatList,
   Image,
@@ -16,6 +15,8 @@ import {
   SignalLeaderboardEntry,
 } from '../services/signal.types';
 import { SheetAPI } from '../../../../../store/sheetStore';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 const RANK_IMAGES: Record<number, any> = {
   1: require('../../../../../assets/images/goldRank.png'),
@@ -31,6 +32,7 @@ type Props = {
 
 const SignalLeaderboardSheet = ({ sheetId }: Props) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const [activeTab, setActiveTab] = useState<TabType>('streak');
   const userId = useAuthStore(state => state.user?.uid);
   const { data: leaderboardData, isLoading } = useSignalLeaderboard(activeTab);
@@ -54,7 +56,7 @@ const SignalLeaderboardSheet = ({ sheetId }: Props) => {
       );
     }
     return <Text style={styles.rankNumber}>{rank}</Text>;
-  }, []);
+  }, [styles]);
 
   const renderItem = useCallback(
     ({ item }: { item: SignalLeaderboardEntry }) => {
@@ -81,7 +83,7 @@ const SignalLeaderboardSheet = ({ sheetId }: Props) => {
         </View>
       );
     },
-    [userId, renderRank],
+    [userId, renderRank, styles],
   );
 
   const keyExtractor = useCallback(
@@ -150,7 +152,7 @@ const SignalLeaderboardSheet = ({ sheetId }: Props) => {
 
 export default memo(SignalLeaderboardSheet);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingTop: verticalScale(8),
@@ -165,16 +167,16 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   closeButton: {
     fontSize: moderateScale(20),
-    color: '#FFFFFF80',
+    color: r('soluk', K.hFFFFFF80),
   },
   tabContainer: {
     flexDirection: 'row',
     marginHorizontal: horizontalScale(16),
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(32),
     padding: verticalScale(4),
     marginBottom: verticalScale(12),
@@ -186,16 +188,16 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(32),
   },
   tabActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: r('kart', K.aFFFFFF_10),
   },
   tabText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: '#FFFFFF66',
+    color: r('solukIkincil', K.white40),
   },
   tabTextActive: {
     fontFamily: 'Inter-Bold',
-    color: '#FFFFFF',
+    color: r('metin', K.white),
   },
   listContent: {
     paddingHorizontal: horizontalScale(16),
@@ -207,7 +209,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(16),
   },
   rowHighlight: {
-    backgroundColor: 'rgba(45, 212, 168, 0.15)',
+    backgroundColor: r('kazanc', K.a2DD4A8_15, 0.15),
     borderRadius: moderateScale(8),
   },
   rankContainer: {
@@ -221,7 +223,7 @@ const styles = StyleSheet.create({
   rankNumber: {
     fontFamily: 'DMSans-Bold',
     fontSize: moderateScale(14),
-    color: '#FFFFFFB3',
+    color: r('metinYumusak', K.hFFFFFFB3),
   },
   avatarContainer: {
     marginLeft: horizontalScale(12),
@@ -232,23 +234,23 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(15),
   },
   avatarPlaceholder: {
-    backgroundColor: '#FFFFFF1A',
+    backgroundColor: r('girdi', K.white10),
   },
   username: {
     flex: 1,
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(14),
-    color: '#FFFFFF',
+    color: r('metin', K.white),
     marginLeft: horizontalScale(8),
   },
   value: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
-    color: '#2DD4A8',
+    color: r('kazanc', K.h2DD4A8),
   },
   separator: {
     height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: r('cizgi', K.aFFFFFF_06),
   },
   footer: {
     paddingHorizontal: horizontalScale(16),
@@ -256,7 +258,7 @@ const styles = StyleSheet.create({
   },
   footerDivider: {
     height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: r('cizgi', K.aFFFFFF_10),
     marginBottom: verticalScale(12),
   },
   footerContent: {
@@ -267,11 +269,11 @@ const styles = StyleSheet.create({
   footerLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: '#FFFFFF80',
+    color: r('soluk', K.hFFFFFF80),
   },
   footerRank: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(13),
-    color: '#2DD4A8',
+    color: r('kazanc', K.h2DD4A8),
   },
-});
+}));

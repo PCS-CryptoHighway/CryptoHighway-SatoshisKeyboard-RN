@@ -8,7 +8,8 @@ import {
 } from 'react-native';
 import React, { useCallback, useMemo, useState } from 'react';
 import styles from './styles';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale } from '../../../utils/metrics';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import SubHeader from '../../../components/SubHeader';
@@ -21,7 +22,7 @@ import { useTranslation } from 'react-i18next';
 import { IMAGES } from '../../../constants/images';
 
 const InventoryScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const [refreshing, setRefreshing] = useState(false);
@@ -59,34 +60,34 @@ const InventoryScreen = () => {
           source={IMAGES.box}
           style={[
             styles.emptyIcon,
-            { tintColor: theme.colors.onBackground + '40' },
+            { tintColor: r('solukIkincil', K.white2 + '40', 0.25) },
           ]}
         />
         <Text
           style={[
             styles.emptyTitle,
-            { color: theme.colors.onBackground + '90' },
+            { color: r('soluk', K.white2 + '90', 0.56) },
           ]}
         >
           {t('profileScreen.inventory.empty_state')}
         </Text>
         <Text
-          style={[styles.emptySubtitle, { color: theme.colors.text.muted2 }]}
+          style={[styles.emptySubtitle, { color: r('soluk', K.textMutedDark2) }]}
         >
           {t('profileScreen.inventory.empty_description')}
         </Text>
       </View>
     );
-  }, [isLoading, theme.colors, t]);
+  }, [isLoading, r, t]);
 
   const ListFooterComponent = useCallback(() => {
     if (!isFetchingNextPage) return <Spacer height={verticalScale(20)} />;
     return (
       <View style={styles.footerContainer}>
-        <ActivityIndicator color={theme.colors.primary} />
+        <ActivityIndicator color={r('vurgu', K.cyan)} />
       </View>
     );
-  }, [isFetchingNextPage, theme.colors]);
+  }, [isFetchingNextPage, r]);
 
   const handleLoadMore = () => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -102,7 +103,7 @@ const InventoryScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={styles.subHeader}
@@ -116,7 +117,7 @@ const InventoryScreen = () => {
 
       {isLoading && userItems.length === 0 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
         </View>
       ) : (
         <FlatList
@@ -138,7 +139,7 @@ const InventoryScreen = () => {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={handleRefresh}
-              tintColor={theme.colors.primary}
+              tintColor={r('vurgu', K.cyan)}
             />
           }
           onEndReached={handleLoadMore}

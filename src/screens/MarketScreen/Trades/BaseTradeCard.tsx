@@ -1,11 +1,11 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 
 export const InfoRow = ({
   label,
@@ -16,15 +16,13 @@ export const InfoRow = ({
   value?: string | null;
   valueStyle?: any;
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   if (!value) return null;
   return (
     <View style={baseTradeCardStyles.row}>
       <Text
-        style={[
-          baseTradeCardStyles.label,
-          { color: theme.colors.onBackground },
-        ]}
+        style={[baseTradeCardStyles.label, { color: r('metin', K.white2) }]}
       >
         {label}
       </Text>
@@ -32,7 +30,7 @@ export const InfoRow = ({
         style={[
           baseTradeCardStyles.value,
           valueStyle,
-          { color: theme.colors.onBackground },
+          { color: r('metin', K.white2) },
         ]}
       >
         {value}
@@ -60,12 +58,16 @@ export const BaseTradeCard: React.FC<BaseTradeCardProps> = ({
   footerComponent,
   onPress,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isLong = side === 'LONG';
   const sideText = leverage === 1 && isLong ? 'HOLD' : isLong ? 'BULL' : 'BEAR';
   return (
     <Pressable
-      style={[styles.card, { backgroundColor: theme.colors.surface + 'A6' }]}
+      style={[
+        styles.card,
+        { backgroundColor: r('kart', K.surfaceDark + 'A6', 0.65) },
+      ]}
       onPress={onPress}
     >
       <Header
@@ -90,13 +92,16 @@ const Header = ({
 }) => {
   const isLong = side === 'BULL' || side === 'HOLD';
   const symbolText = symbol.replace('USDT', '');
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
 
   return (
-    <View style={[styles.headerRow, { backgroundColor: theme.colors.surface }]}>
+    <View
+      style={[styles.headerRow, { backgroundColor: r('kart', K.surfaceDark) }]}
+    >
       <View style={styles.headerLeft}>
         <Text
-          style={[styles.symbol, { color: theme.colors.onBackground }]}
+          style={[styles.symbol, { color: r('metin', K.white2) }]}
           numberOfLines={1}
           adjustsFontSizeToFit
         >
@@ -107,7 +112,9 @@ const Header = ({
         <Text
           style={[
             styles.side,
-            { color: isLong ? theme.colors.tradeBuy : theme.colors.tradeSell },
+            {
+              color: isLong ? r('kazanc', K.tradeBuy) : r('zarar', K.tradeSell),
+            },
           ]}
         >
           {side}
@@ -130,23 +137,30 @@ export const Footer = ({
   onPressClose: () => void;
 }) => {
   const isSpot = leverage === 1;
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <View style={styles.footerRow}>
       <View style={styles.leverageContainer}>
-        <Text style={[styles.leverage, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.leverage, { color: r('metin', K.white2) }]}>
           {isSpot ? 'SPOT' : `${leverage}X`}
         </Text>
       </View>
-      <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
-        <Text style={styles.actionText}>TP / SL</Text>
-      </Pressable>
+      {/* Bekleyen emre TP/SL sunucuda yok (A-1: `editOrderHandler` gövdeyi
+          okumuyor) — çalışmayan tuş çizilmez (D7); yer tutulur, hiza oynamaz. */}
+      {isOrder ? (
+        <View style={styles.actionCenter} />
+      ) : (
+        <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
+          <Text style={styles.actionText}>TP / SL</Text>
+        </Pressable>
+      )}
       <Pressable style={styles.actionRight} onPress={onPressClose}>
         <Text
           style={[
             styles.actionText,
             {
-              backgroundColor: theme.colors.surface,
+              backgroundColor: r('girdi', K.surfaceDark),
               paddingVertical: moderateScale(4),
               paddingHorizontal: moderateScale(8),
               borderRadius: moderateScale(4),
@@ -160,7 +174,7 @@ export const Footer = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     borderRadius: moderateScale(2),
   },
@@ -220,14 +234,14 @@ const styles = StyleSheet.create({
   actionText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));
 
-export const baseTradeCardStyles = StyleSheet.create({
+export const useBaseTradeCardStyles = ekranStili(r => ({
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.textMutedDark2,
+    backgroundColor: r('cizgi', K.textMutedDark2),
     marginVertical: verticalScale(10),
   },
   block: {
@@ -245,4 +259,4 @@ export const baseTradeCardStyles = StyleSheet.create({
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Medium',
   },
-});
+}));

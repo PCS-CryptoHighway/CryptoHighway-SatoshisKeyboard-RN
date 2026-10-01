@@ -1,3 +1,7 @@
 # Vendored third-party bundle (A-2): byte-identical to the iOS LightweightChartsIOS copy,
 # version-locked in assets/charts/SURUM.json. Not our code; lint rules are not relaxed.
 android/app/src/main/assets/charts/lightweight-charts.standalone.production.js
+
+# Gradle derleme çıktısı (üretilir, izlenmez): assembleDebug sonrası `eslint .`
+# 4.323 sorunu buradan sayıyordu (A-12 ölçümü 2026-10-01). Kural gevşemez.
+android/**/build/

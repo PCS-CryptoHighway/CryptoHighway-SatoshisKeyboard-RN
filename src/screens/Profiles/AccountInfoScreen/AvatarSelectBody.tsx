@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../../utils/metrics';
 import { TYPOGRAPHY } from '../../../theme/typography';
 import Avatar from '../../../components/Avatar';
@@ -30,7 +31,8 @@ export const AvatarSelectBody: React.FC<AvatarSelectBodyProps> = ({ id }) => {
   const { t } = useTranslation(undefined, {
     keyPrefix: 'avatarSelectBody',
   });
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
 
   const { categories, filteredAvatars, filter, setFilter } = useAvatarSelect({
     defaultFilter: 'ANIMAL',
@@ -59,7 +61,7 @@ export const AvatarSelectBody: React.FC<AvatarSelectBodyProps> = ({ id }) => {
 
   const renderHeader = () => (
     <View style={styles.headerContainer}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {t('title', 'Select Avatar')}
       </Text>
       <Spacer height={verticalScale(16)} />
@@ -114,7 +116,7 @@ export const AvatarSelectBody: React.FC<AvatarSelectBodyProps> = ({ id }) => {
         showsVerticalScrollIndicator={false}
       />
 
-      <View style={[styles.footer, { backgroundColor: theme.colors.surface }]}>
+      <View style={[styles.footer, { backgroundColor: r('kart', K.surfaceDark) }]}>
         <Button
           label={t('save', 'Save')}
           onPress={handleSave}
@@ -126,7 +128,7 @@ export const AvatarSelectBody: React.FC<AvatarSelectBodyProps> = ({ id }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   headerContainer: {
     paddingHorizontal: horizontalScale(4),
   },
@@ -167,6 +169,6 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(16),
     paddingBottom: verticalScale(32),
     borderTopWidth: 1,
-    borderTopColor: 'rgba(0,0,0,0.05)',
+    borderTopColor: r('cizgi', K.a000000_05),
   },
-});
+}));

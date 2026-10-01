@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   StyleSheet,
   View,
@@ -16,7 +17,6 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
 
 type FilterType = 'favorites' | 'all';
 
@@ -34,30 +34,30 @@ export const CoinListHeader: React.FC<{
   onRefresh,
 }) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View
       style={[
         styles.headerContainer,
-        { backgroundColor: COLORS.surface2Active },
+        { backgroundColor: r('zemin', K.surface2Active) },
       ]}
     >
       <View
         style={[
           styles.searchBar,
-          { backgroundColor: theme.colors.surfaceVariant },
+          { backgroundColor: r('girdi', K.surfaceDark4) },
         ]}
       >
         <SearchIcon
           width={moderateScale(20)}
           height={moderateScale(20)}
-          fill={theme.colors.onBackground}
+          fill={r('metin', K.white2)}
         />
         <TextInput
-          style={[styles.searchInput, { color: theme.colors.onBackground }]}
+          style={[styles.searchInput, { color: r('metin', K.white2) }]}
           placeholder={t('common.search')}
-          placeholderTextColor={theme.colors.text.muted}
+          placeholderTextColor={r('solukIkincil', K.textMutedDark)}
           value={searchQuery}
           onChangeText={setSearchQuery}
           autoCapitalize="none"
@@ -72,7 +72,7 @@ export const CoinListHeader: React.FC<{
             style={[
               styles.filterTab,
               activeFilter === filter && {
-                borderBottomColor: theme.colors.secondary,
+                borderBottomColor: r('vurgu', K.secondary),
               },
             ]}
           >
@@ -80,7 +80,7 @@ export const CoinListHeader: React.FC<{
               style={[
                 styles.filterText,
                 {
-                  color: theme.colors.onBackground,
+                  color: r('metin', K.white2),
                   fontFamily:
                     activeFilter === filter ? 'Inter-Bold' : 'Inter-Medium',
                 },
@@ -95,7 +95,7 @@ export const CoinListHeader: React.FC<{
           <RefreshIcon
             width={moderateScale(20)}
             height={moderateScale(20)}
-            fill={theme.colors.onBackground}
+            fill={r('metin', K.white2)}
           />
         </TouchableOpacity>
       </View>

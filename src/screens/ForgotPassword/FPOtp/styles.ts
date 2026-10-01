@@ -1,15 +1,15 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   pinCodeContainer: {
     borderWidth: moderateScale(1),
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     width: horizontalScale(85),
     height: verticalScale(64),
     borderRadius: moderateScale(16),
@@ -18,7 +18,7 @@ export default StyleSheet.create({
   pinCodeText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   resendRow: {
     flexDirection: 'row',
@@ -29,16 +29,18 @@ export default StyleSheet.create({
   resendText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   resendLink: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   resendTimer: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
-});
+}));
+
+export default useStyles;

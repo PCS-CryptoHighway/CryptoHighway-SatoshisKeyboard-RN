@@ -9,12 +9,15 @@ import Spacer from '../../components/Spacer';
 import Button from '../../components/Button';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { MainStackParamList } from '../../navigations/types';
-import { COLORS } from '../../theme/colors';
-import { styles } from './styles';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
+import { useStyles } from './styles';
 
 type SwapDetailRouteProp = RouteProp<MainStackParamList, 'SwapDetailScreen'>;
 
 const SwapDetailScreen = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { top, bottom } = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const { t, i18n } = useTranslation();
@@ -71,35 +74,41 @@ const SwapDetailScreen = () => {
       <View style={styles.detailsCard}>
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('swapDetail.paid')}</Text>
-          <Text style={[styles.detailValue, { color: COLORS.tradeSell }]}>
+          <Text
+            style={[styles.detailValue, { color: r('zarar', K.tradeSell) }]}
+          >
             {paidText}
           </Text>
         </View>
 
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('swapDetail.received')}</Text>
-          <Text style={[styles.detailValue, { color: COLORS.tradeBuy }]}>
+          <Text
+            style={[styles.detailValue, { color: r('kazanc', K.tradeBuy) }]}
+          >
             {receivedText}
           </Text>
         </View>
 
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('swapDetail.rate')}</Text>
-          <Text style={[styles.detailValue, { color: COLORS.white }]}>
+          <Text style={[styles.detailValue, { color: r('metin', K.white) }]}>
             {rateText}
           </Text>
         </View>
 
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('swapDetail.status')}</Text>
-          <Text style={[styles.detailValue, { color: COLORS.tradeBuy }]}>
+          <Text
+            style={[styles.detailValue, { color: r('kazanc', K.tradeBuy) }]}
+          >
             {t('swapDetail.statusSuccess', { defaultValue: 'Success' })}
           </Text>
         </View>
 
         <View style={styles.detailRow}>
           <Text style={styles.detailLabel}>{t('swapDetail.date created')}</Text>
-          <Text style={[styles.detailValue, { color: COLORS.white }]}>
+          <Text style={[styles.detailValue, { color: r('metin', K.white) }]}>
             {dayjs(trade.executedAt)
               .locale(i18n.language)
               .format('D MMMM YYYY, HH:mm:ss')}
@@ -111,7 +120,7 @@ const SwapDetailScreen = () => {
         <Button
           label={t('swapDetail.dismiss')}
           filled
-          color={[COLORS.white5, COLORS.white]}
+          color={[r('girdi', K.white5), r('metin', K.white)]}
           onPress={handleGoBack}
         />
       </View>

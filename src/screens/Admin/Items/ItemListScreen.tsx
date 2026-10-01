@@ -5,14 +5,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   deleteItem,
   getCategories,
@@ -38,22 +38,24 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getStatusColors = (status: AdminItem['status'], theme: any) => {
+const getStatusColors = (status: AdminItem['status'], r: RenkFn) => {
   if (status === 'ACTIVE') {
     return {
-      backgroundColor: theme.colors.primaryDark,
-      textColor: theme.colors.primary,
+      backgroundColor: r('vurgu', K.primaryDark, 0.2),
+      textColor: r('vurgu', K.cyan),
     };
   }
 
   return {
-    backgroundColor: COLORS.white10,
-    textColor: theme.colors.text.muted,
+    backgroundColor: r('girdi', K.white10),
+    textColor: r('soluk', K.textMutedDark),
   };
 };
 
 const ItemListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [items, setItems] = useState<AdminItem[]>([]);
   const [games, setGames] = useState<AdminGame[]>([]);
@@ -125,7 +127,7 @@ const ItemListScreen = () => {
   };
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminItem>) => {
-    const statusColors = getStatusColors(item.status, theme);
+    const statusColors = getStatusColors(item.status, r);
     const gameName = item.gameId ? gameNameMap.get(item.gameId) : undefined;
     const categoryName = item.categoryId ? categoryNameMap.get(item.categoryId) : undefined;
 
@@ -133,10 +135,10 @@ const ItemListScreen = () => {
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.name}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {item.itemCode}
             </Text>
           </View>
@@ -152,7 +154,7 @@ const ItemListScreen = () => {
           </View>
         </View>
 
-        <Text style={[styles.description, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.description, { color: r('metinYumusak', K.textMutedDark) }]}>
           {item.description}
         </Text>
 
@@ -170,10 +172,10 @@ const ItemListScreen = () => {
           />
         </View>
 
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]} numberOfLines={1}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]} numberOfLines={1}>
           Image: {item.imageUrl}
         </Text>
-        <Text style={[styles.metaText, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.metaText, { color: r('soluk', K.textMutedDark) }]}>
           Updated: {item.updatedAt ? formatAdminDateTime(item.updatedAt) : 'Not available'}
         </Text>
 
@@ -186,15 +188,15 @@ const ItemListScreen = () => {
                 initialItem: item,
               })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>Edit</Text>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>Edit</Text>
           </Pressable>
           <Pressable
             onPress={() => handleDelete(item)}
-            style={[styles.actionButton, { borderColor: theme.colors.errorOpacity }]}
+            style={[styles.actionButton, { borderColor: r('zarar', K.errorOpacity, 0.4) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+            <Text style={[styles.actionText, { color: r('zarar', K.error) }]}>Delete</Text>
           </Pressable>
         </View>
       </View>
@@ -205,7 +207,7 @@ const ItemListScreen = () => {
   const consumableCount = items.filter(item => item.consumable).length;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Item Management"
         onBack={() => navigation.goBack()}
@@ -222,7 +224,7 @@ const ItemListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadCatalog('refresh')}
           />
@@ -281,7 +283,7 @@ const ItemListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -295,7 +297,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -303,9 +305,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -359,7 +361,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
   },
   actionText: {
     fontSize: moderateScale(14),
@@ -368,6 +370,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default ItemListScreen;

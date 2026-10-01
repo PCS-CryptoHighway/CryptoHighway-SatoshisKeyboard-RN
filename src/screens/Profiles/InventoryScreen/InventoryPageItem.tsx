@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -20,14 +21,14 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
   title,
   description,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surface,
+          backgroundColor: r('kart', K.surfaceDark),
         },
       ]}
     >
@@ -44,7 +45,7 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
           style={[
             styles.title,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >
@@ -54,7 +55,7 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
           style={[
             styles.description,
             {
-              color: theme.colors.onBackground,
+              color: r('metin', K.white2),
             },
           ]}
         >

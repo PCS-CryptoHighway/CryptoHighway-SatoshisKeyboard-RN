@@ -9,22 +9,25 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { verticalScale, moderateScale } from '../../../utils/metrics';
 import { formatMMSS } from '../../../utils/time';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
 import { useKeyboardHeight } from '../../../hooks/useKeyboardHeight';
-import { sharedStyles, fpSharedStyles } from '../shared/styles';
-import styles from './styles';
+import { useSharedStyles, useFpSharedStyles } from '../shared/styles';
+import useStyles from './styles';
 import { useFPOtp } from './hooks/useFPOtp';
 
 type Props = NativeStackScreenProps<ForgotPasswordParamList, 'FPOtp'>;
 
 const FPOtpScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const sharedStyles = useSharedStyles();
+  const fpSharedStyles = useFpSharedStyles();
   const insets = useSafeAreaInsets();
+  const styles = useStyles();
   const { goBack } = useAppNavigation();
   const {
     email,
@@ -45,7 +48,7 @@ const FPOtpScreen: React.FC<Props> = () => {
     <View
       style={[
         sharedStyles.container,
-        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+        { backgroundColor: r('zemin', K.black2), paddingTop: insets.top },
       ]}
     >
       <ScrollView
@@ -76,11 +79,11 @@ const FPOtpScreen: React.FC<Props> = () => {
             pinCodeTextStyle: styles.pinCodeText,
             filledPinCodeContainerStyle: {
               borderWidth: moderateScale(1),
-              borderColor: error ? COLORS.error : COLORS.cyan20,
-              backgroundColor: error ? COLORS.error10 : COLORS.white5,
+              borderColor: error ? r('zarar', K.error) : r('vurgu', K.cyan20, 0.2),
+              backgroundColor: error ? r('zarar', K.error10, 0.1) : r('girdi', K.white5),
             },
             focusedPinCodeContainerStyle: styles.pinCodeContainer,
-            focusStickStyle: { backgroundColor: COLORS.white },
+            focusStickStyle: { backgroundColor: r('metin', K.white) },
           }}
           onFilled={onFilled}
           onTextChange={text => {
@@ -133,7 +136,7 @@ const FPOtpScreen: React.FC<Props> = () => {
         style={[
           sharedStyles.bottomContainer,
           {
-            backgroundColor: theme.colors.background,
+            backgroundColor: r('zemin', K.black2),
             paddingBottom:
               (Platform.OS === 'ios' ? keyboardHeight : 0) ||
               Math.max(insets.bottom, verticalScale(16)),
@@ -146,8 +149,8 @@ const FPOtpScreen: React.FC<Props> = () => {
           loading={loading}
           color={
             isFilled
-              ? [COLORS.cyan, COLORS.dark2]
-              : [COLORS.cyan10, COLORS.white40]
+              ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)]
+              : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]
           }
           style={[fpSharedStyles.buttonStyle, fpSharedStyles.buttonTextStyle]}
         />

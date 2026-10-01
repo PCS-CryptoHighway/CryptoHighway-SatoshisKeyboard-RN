@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import { styles } from '../styles';
+import { useStyles } from '../styles';
 import { IMAGES } from '../../../constants/images';
 
 interface Props {
@@ -14,6 +14,7 @@ const AnvilMechanic: React.FC<Props> = ({
   isProcessing,
   onSelectedImageError,
 }) => {
+  const styles = useStyles();
 
   const imageSource =
     typeof selectedImage === 'string' ? { uri: selectedImage } : selectedImage;

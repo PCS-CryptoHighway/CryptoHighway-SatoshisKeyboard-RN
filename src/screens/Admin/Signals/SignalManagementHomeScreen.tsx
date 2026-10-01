@@ -10,9 +10,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { Theme } from '../../../providers/ThemeProvider/theme';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getCurrentSignal } from '../../../services/signal/signal.service';
 import { ICurrentSignal } from '../../../services/signal/signal.types';
 import {
@@ -49,7 +48,7 @@ const resolveErrorMessage = (error: unknown, fallback: string) => {
 };
 
 const SignalManagementHomeScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -102,7 +101,7 @@ const SignalManagementHomeScreen = () => {
         title: 'Create Signal',
         eyebrow: 'NEW',
         description: 'Create a new signal.',
-        accent: theme.colors.primary,
+        accent: r('vurgu', K.cyan),
         route: 'CreateSignal',
         disabled: false,
       },
@@ -110,7 +109,7 @@ const SignalManagementHomeScreen = () => {
         title: 'Update Current',
         eyebrow: 'EDIT',
         description: 'Edit the latest signal.',
-        accent: theme.colors.secondary,
+        accent: r('amber', K.secondary),
         route: 'UpdateSignal',
         disabled: !signal,
       },
@@ -118,22 +117,17 @@ const SignalManagementHomeScreen = () => {
         title: 'Signal History',
         eyebrow: 'PAST',
         description: 'Review previous signals.',
-        accent: theme.colors.success,
+        accent: r('kazanc', K.success),
         route: 'SignalHistory',
         disabled: false,
       },
     ],
-    [
-      signal,
-      theme.colors.primary,
-      theme.colors.secondary,
-      theme.colors.success,
-    ],
+    [signal, r],
   );
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <AdminHeader
         title="Signal Management"
@@ -154,16 +148,19 @@ const SignalManagementHomeScreen = () => {
           style={[
             styles.heroCard,
             {
-              backgroundColor: COLORS.cardBg,
-              borderColor: COLORS.cyan20,
+              backgroundColor: r('kart', K.cardBg),
+              borderColor: r('vurgu', K.cyan20, 0.2),
             },
           ]}
         >
-          <Text style={[styles.heroTitle, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.heroTitle, { color: r('metin', K.white2) }]}>
             Signal Management
           </Text>
           <Text
-            style={[styles.heroDescription, { color: theme.colors.text.muted }]}
+            style={[
+              styles.heroDescription,
+              { color: r('metinYumusak', K.textMutedDark) },
+            ]}
           >
             Create, update and review signals from one place.
           </Text>
@@ -173,20 +170,23 @@ const SignalManagementHomeScreen = () => {
           style={[
             styles.snapshotCard,
             {
-              backgroundColor: COLORS.cardBg,
-              borderColor: COLORS.cyan20,
+              backgroundColor: r('kart', K.cardBg),
+              borderColor: r('vurgu', K.cyan20, 0.2),
             },
           ]}
         >
-          <Text style={[styles.sectionLabel, { color: theme.colors.text.muted }]}>
+          <Text style={[styles.sectionLabel, { color: r('soluk', K.textMutedDark) }]}>
             Active signal snapshot
           </Text>
 
           {loading ? (
             <View style={styles.snapshotState}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
+              <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
               <Text
-                style={[styles.snapshotStateText, { color: theme.colors.text.muted }]}
+                style={[
+                  styles.snapshotStateText,
+                  { color: r('soluk', K.textMutedDark) },
+                ]}
               >
                 Fetching the latest signal
               </Text>
@@ -194,12 +194,15 @@ const SignalManagementHomeScreen = () => {
           ) : signal ? (
             <>
               <Text
-                style={[styles.snapshotTitle, { color: theme.colors.onBackground }]}
+                style={[styles.snapshotTitle, { color: r('metin', K.white2) }]}
               >
                 {signal.currentMarket}
               </Text>
               <Text
-                style={[styles.snapshotDescription, { color: theme.colors.text.muted }]}
+                style={[
+                  styles.snapshotDescription,
+                  { color: r('metinYumusak', K.textMutedDark) },
+                ]}
               >
                 {signal.description}
               </Text>
@@ -207,17 +210,14 @@ const SignalManagementHomeScreen = () => {
                 <SnapshotMetric
                   label="Trend"
                   value={signal.marketTrend}
-                  theme={theme}
                 />
                 <SnapshotMetric
                   label="Assets"
                   value={String(signal.assets.length)}
-                  theme={theme}
                 />
                 <SnapshotMetric
                   label="Updated"
                   value={formatAdminDateTime(signal.updatedAt)}
-                  theme={theme}
                   wide
                 />
               </View>
@@ -227,13 +227,13 @@ const SignalManagementHomeScreen = () => {
                     key={asset.id}
                     style={[
                       styles.assetPill,
-                      { backgroundColor: COLORS.surface2 },
+                      { backgroundColor: r('girdi', K.surface2) },
                     ]}
                   >
                     <Text
                       style={[
                         styles.assetPillText,
-                        { color: theme.colors.onBackground },
+                        { color: r('metin', K.white2) },
                       ]}
                     >
                       {asset.symbol.toUpperCase()} {asset.percentage}%
@@ -245,12 +245,15 @@ const SignalManagementHomeScreen = () => {
           ) : (
             <>
               <Text
-                style={[styles.snapshotTitle, { color: theme.colors.onBackground }]}
+                style={[styles.snapshotTitle, { color: r('metin', K.white2) }]}
               >
                 No current signal
               </Text>
               <Text
-                style={[styles.snapshotDescription, { color: theme.colors.text.muted }]}
+                style={[
+                  styles.snapshotDescription,
+                  { color: r('metinYumusak', K.textMutedDark) },
+                ]}
               >
                 {errorMessage ??
                   'Create the first signal to unlock patch and history workflows.'}
@@ -260,10 +263,15 @@ const SignalManagementHomeScreen = () => {
         </View>
 
         <View style={styles.actionsSection}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
             Actions
           </Text>
-          <Text style={[styles.sectionSubtitle, { color: theme.colors.text.muted }]}>
+          <Text
+            style={[
+              styles.sectionSubtitle,
+              { color: r('metinYumusak', K.textMutedDark) },
+            ]}
+          >
             Choose what you want to do.
           </Text>
 
@@ -276,8 +284,8 @@ const SignalManagementHomeScreen = () => {
                 styles.actionCard,
                 card.disabled ? styles.actionCardDisabled : null,
                 {
-                  backgroundColor: COLORS.cardBg,
-                  borderColor: COLORS.cyan20,
+                  backgroundColor: r('kart', K.cardBg),
+                  borderColor: r('vurgu', K.cyan20, 0.2),
                 },
               ]}
             >
@@ -298,7 +306,7 @@ const SignalManagementHomeScreen = () => {
                     <Text
                       style={[
                         styles.actionDisabledLabel,
-                        { color: theme.colors.text.muted },
+                        { color: r('solukIkincil', K.textMutedDark) },
                       ]}
                     >
                       unavailable
@@ -306,14 +314,14 @@ const SignalManagementHomeScreen = () => {
                   ) : null}
                 </View>
                 <Text
-                  style={[styles.actionTitle, { color: theme.colors.onBackground }]}
+                  style={[styles.actionTitle, { color: r('metin', K.white2) }]}
                 >
                   {card.title}
                 </Text>
                 <Text
                   style={[
                     styles.actionDescription,
-                    { color: theme.colors.text.muted },
+                    { color: r('metinYumusak', K.textMutedDark) },
                   ]}
                 >
                   {card.description}
@@ -330,29 +338,32 @@ const SignalManagementHomeScreen = () => {
 type SnapshotMetricProps = {
   label: string;
   value: string;
-  theme: Theme;
   wide?: boolean;
 };
 
-const SnapshotMetric = ({ label, value, theme, wide }: SnapshotMetricProps) => (
-  <View
-    style={[
-      styles.metricCard,
-      wide ? styles.metricCardWide : styles.metricCardDefault,
-      {
-        backgroundColor: COLORS.surface2,
-        borderColor: COLORS.white10,
-      },
-    ]}
-  >
-    <Text style={[styles.metricLabel, { color: theme.colors.text.muted }]}>
-      {label}
-    </Text>
-    <Text style={[styles.metricValue, { color: theme.colors.onBackground }]}>
-      {value}
-    </Text>
-  </View>
-);
+const SnapshotMetric = ({ label, value, wide }: SnapshotMetricProps) => {
+  const r = useRenk();
+
+  return (
+    <View
+      style={[
+        styles.metricCard,
+        wide ? styles.metricCardWide : styles.metricCardDefault,
+        {
+          backgroundColor: r('girdi', K.surface2),
+          borderColor: r('cizgi', K.white10),
+        },
+      ]}
+    >
+      <Text style={[styles.metricLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <Text style={[styles.metricValue, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   actionAccent: {

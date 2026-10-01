@@ -1,10 +1,11 @@
 import React, { useCallback } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   moderateScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import GradientText from '../../../../../components/GradientText';
 import type { CaravanTab } from '../stores/caravanContent.store';
 
@@ -27,6 +28,8 @@ type CaravanTabBarProps = {
 };
 
 const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const renderTab = useCallback(
     (tab: (typeof TABS)[number]) => {
       const focused = activeTab === tab.key;
@@ -63,7 +66,7 @@ const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProp
           )}
           {focused ? (
             <GradientText
-              color={['#20FFEA', '#B5E3A3']}
+              color={[r('vurgu', K.cyan), r('vurgu', K.hB5E3A3)]}
               fontSize={moderateScale(13)}
               fontFamily="Inter-SemiBold"
             >
@@ -75,7 +78,7 @@ const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProp
         </Pressable>
       );
     },
-    [activeTab, onTabChange, usdIconUrl],
+    [activeTab, onTabChange, usdIconUrl, r, styles],
   );
 
   return (
@@ -87,9 +90,9 @@ const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProp
 
 export default React.memo(CaravanTabBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   balloon: {
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(12),
     padding: moderateScale(4),
   },
@@ -107,7 +110,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   itemContainerActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   itemContainerInactive: {
     opacity: 0.4,
@@ -132,6 +135,6 @@ const styles = StyleSheet.create({
   symbolText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
-});
+}));
