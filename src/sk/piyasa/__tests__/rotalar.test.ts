@@ -1,30 +1,42 @@
 /**
- * A-13 kancası için kayıt dosyası (A-25). Ortak dosyaya dokunulmadı: bugün
- * `yol.ts`te iki yol hâlâ dürüst boş kök; A-13 birleşince bu dosya tek
- * satırla bağlanır ve aşağıdaki "bugün boş kök" testi bilerek kırılır —
- * o gün `bos` → `rota` olduğunu doğrulayan teste dönüşür.
+ * A-25 kaydı A-13 kancasında (`src/sk/ekranlar/piyasa/rotalar.ts`): iki
+ * tabanda-boş yol gerçek ekrana açılır, çift/kopuk kayıt yok, ⓘ kimliği
+ * tabanda yerinde kalır.
  */
-import { rotalar, PIYASA_ROTALARI } from '../rotalar';
-import { YOL_TABLOSU, bosKok } from '../../kabuk/yol';
-import { SK_YOLLAR } from '../../kabuk/sozlesme';
+import { rotalar } from '../../ekranlar/piyasa/rotalar';
+import { kayitDenetimi, skGruplari } from '../../ekranlar/kayit';
+import { YOL_TABANI, bosKok, rnHedefi, yolYurut } from '../../kabuk/yol';
+import { ManipulationEkrani } from '../ManipulationEkrani';
+import { TokenLaunchEkrani } from '../TokenLaunchEkrani';
 
 jest.mock('react-native-webview', () => ({ WebView: () => null }));
 
-describe('piyasa kayıt dosyası (A-13 biçimi)', () => {
-  it('iki yol, iki ekran; adlar tekil ve tutarlı', () => {
-    expect(Object.keys(rotalar.yollar).sort()).toEqual(['manipulation', 'tokenLaunch']);
-    expect(rotalar.ekranlar.map(e => e.ad).sort()).toEqual([PIYASA_ROTALARI.manipulation, PIYASA_ROTALARI.tokenLaunch].sort());
-    for (const [yol, hedef] of Object.entries(rotalar.yollar)) {
-      expect(rotalar.ekranlar.some(e => e.ad === hedef?.rota)).toBe(true);
-      expect(SK_YOLLAR).toContain(yol);
-    }
-    for (const e of rotalar.ekranlar) expect(typeof e.component).toBe('function');
+describe('piyasa kaydı (A-13 sözleşmesi)', () => {
+  it('çift / kopuk kayıt yok', () => {
+    expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
   });
 
-  it('bugün (A-13 öncesi) iki yol yol.ts\'te dürüst boş kök, ⓘ iOS kökününki', () => {
-    expect(bosKok('manipulation')?.bilgi).toBe('manip.page');
-    expect(bosKok('tokenLaunch')?.bilgi).toBe('launch.page');
-    const h = YOL_TABLOSU.manipulation;
-    expect(h !== null && 'rota' in h).toBe(false);
+  it('iki yol, iki ekran; bileşenler piyasa ekranları', () => {
+    expect(Object.keys(rotalar.yollar).sort()).toEqual(['manipulation', 'tokenLaunch']);
+    expect(rotalar.ekranlar.map(e => [e.ad, e.component])).toEqual([
+      ['SkPiyasaManipulation', ManipulationEkrani],
+      ['SkPiyasaTokenLaunch', TokenLaunchEkrani],
+    ]);
+    expect(rotalar.devralir).toBeUndefined();
+  });
+
+  it('tabanda boş kök (ⓘ iOS kökününki) → birleşik tabloda gerçek ekran', () => {
+    const taban = YOL_TABANI.manipulation;
+    expect(taban && 'bos' in taban ? taban.bilgi : null).toBe('manip.page');
+    expect(bosKok('manipulation')).toBeUndefined();
+    expect(bosKok('tokenLaunch')).toBeUndefined();
+    expect(rnHedefi('manipulation')?.rota).toBe('SkPiyasaManipulation');
+    expect(rnHedefi('tokenLaunch')?.rota).toBe('SkPiyasaTokenLaunch');
+  });
+
+  it('yolYurut ekrana iter', () => {
+    const navigate = jest.fn();
+    expect(yolYurut('tokenLaunch', { navigate } as never)).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('SkPiyasaTokenLaunch', undefined);
   });
 });

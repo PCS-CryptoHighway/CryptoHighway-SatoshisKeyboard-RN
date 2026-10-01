@@ -92,8 +92,8 @@ describe('Manipulation ekranı', () => {
     expect(metin(r, 'sk-manip-bos-satir')).toBe('EMPTY · NO TOKEN ON THE MARKET YET');
     expect(metin(r, 'sk-manip-board-bos')).toBe('EMPTY · NO REALIZED TRADES TODAY');
     await bas(r, 'sk-manip-lansmana-git');
-    // A-13 kaydı gelene dek TOKEN LAUNCH Android'de boş kök: dürüst itilen kök.
-    expect(mockNavigate).toHaveBeenCalledWith('SkBosKok', { yol: 'tokenLaunch' });
+    // A-13 kaydı: TOKEN LAUNCH gerçek ekran (`src/sk/ekranlar/piyasa/rotalar.ts`).
+    expect(mockNavigate).toHaveBeenCalledWith('SkPiyasaTokenLaunch', undefined);
   });
 
   it('enstrüman var, kimse emir koymamış → EMPTY BOOK, QUIET BOOK, EMPTY TAPE; kademe 0', async () => {

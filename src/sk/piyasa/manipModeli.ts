@@ -21,7 +21,7 @@ import type { Balina, BenimDurumum, Board, Defter, Enstruman, LansmanDetayi, Poz
 export const ALARM_SN = 30;
 /** 5 dk değişimi bu eşiği aşan pump/dump sahneyi tutuşturur (prototip 0,02). */
 export const SAHNE_ESIGI = 0.02;
-/** Sunucu `pozisyonSchema` margin kümesi (Server `DEMO.manipulation.margins`). */
+/** Sunucu `piyasa.controller.ts` › `pozisyonSchema` margin kümesi. */
 export const TEMINATLAR = [100, 500, 1000, 5000] as const;
 
 export type ManipHali = {

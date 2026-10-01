@@ -13,7 +13,7 @@ import { durumHatadan, type PiyasaDurumu } from './durum';
 import { hataSinifla, piyasaServisi, type PiyasaHatasi, type PiyasaServisi } from './servis';
 import type { LansmanDetayi, LansmanKarti } from './tipler';
 
-/** Sunucu şemasının kümeleri (Server `DEMO.manipulation.{devBuys,vestPcts}`; alım çipleri iOS'unki). */
+/** Sunucu şemasının kümeleri (Server `piyasa.controller.ts` › `lansmanSchema` devBuy/vestPct; alım çipleri iOS'unki). */
 export const ALIM_TUTARLARI = [100, 250, 500, 1000] as const;
 export const DEV_BUYLAR = [0, 250, 1000, 5000] as const;
 export const VEST_PCTLER = [0, 10, 20, 50, 80] as const;
