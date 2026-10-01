@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+/**
+ * SK terminali AYNASI (A-9, 2026-10-01) — üç kaynak, üç kopya, tek manifest.
+ *
+ * Terminalin Android'de kendi ürettiği metin, sayfa ya da kural YOKTUR; üçü
+ * de evinden SABİT bir commit'ten okunur (salt okunur `git show`):
+ *
+ *   1. Dil   — iOS `Localizable.strings` › `sk.terminal.*` · `sk.rozet.*` ·
+ *              `sk.zaman.*`  →  `dil/{en,tr}.json` (düz tablo, kabuk gibi).
+ *   2. ⓘ     — Server `src/content/sk/info{,-tr}/{terminal,perps,token}`
+ *              →  `bilgi/icerik{,-tr}/` (bayt bayt; sha256 manifestte).
+ *   3. Kural — Server `sk-piyasa/perps.rules.ts`  →  `kural/perps.rules.ts`
+ *              (+ Server'ın vektör dosyası `tests/sk/vektorler/perps-sk1.json`).
+ *              Gövde AYNEN; değişen yalnız iki `import type` satırı (paket
+ *              yolu yok) — Server'ın prototipten taşırken yaptığının aynısı.
+ *
+ * `@ch/sk-core` (A-6) doğunca 2 ve 3 paketten gelir; o gün bu araç silinir
+ * ve çağıranlar tek `import` satırı değiştirir.
+ *
+ * Kullanım:  node src/sk/terminal/araclar/ayna.mjs [--dogrula]
+ *   --dogrula  kopyalar kaynakla birebir mi (fark varsa çıkış 1; kaynak
+ *              repo yoksa çıkış 2 = ÖLÇÜLEMEDİ, yeşil sayılmaz).
+ */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BURASI = dirname(fileURLToPath(import.meta.url));
+const TERMINAL = resolve(BURASI, '..');
+const MASA = resolve(TERMINAL, '..', '..', '..', '..');
+
+/** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
+export const KAYNAK = {
+  ios: { repo: resolve(MASA, 'IOS'), ref: '4e6228de' },
+  server: { repo: resolve(MASA, 'Server'), ref: '07838f36' },
+};
+
+const DOGRULA = process.argv.includes('--dogrula');
+
+const goster = (k, yol) => {
+  if (!existsSync(k.repo)) {
+    console.error(`⚪ ölçülemedi: ${k.repo} yok`);
+    process.exit(2);
+  }
+  return execFileSync('git', ['-C', k.repo, 'show', `${k.ref}:${yol}`], {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+};
+
+const sha = s => createHash('sha256').update(s).digest('hex');
+
+// ── 1. Dil ─────────────────────────────────────────────────────────────
+const ONEKLER = ['sk.terminal.', 'sk.rozet.', 'sk.zaman.'];
+
+const dilTablosu = dil => {
+  const metin = goster(KAYNAK.ios, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);
+  const tablo = {};
+  for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
+    if (ONEKLER.some(o => m[1].startsWith(o))) {
+      tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
+    }
+  }
+  return JSON.stringify(Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
+};
+
+// ── 2. ⓘ sayfaları ────────────────────────────────────────────────────
+const GRUPLAR = ['terminal', 'perps', 'token'];
+
+// ── 3. Kural ───────────────────────────────────────────────────────────
+const KURAL_YOLU = 'src/features/sk-piyasa/perps.rules.ts';
+const KURAL_IMPORTLARI = [
+  ["import type { Market, MarketId } from '../sk-cekirdek/sk.config'", "import type { Market, MarketId } from './tipler'"],
+  ["import type { Mode } from '../sk-klavye/keyboard.rules'", "import type { Mode } from './tipler'"],
+];
+const KURAL_BASLIGI =
+  `// ⚠ ÜRETİLDİ — elle düzenleme. Kaynak: Server ${KAYNAK.server.ref}:${KURAL_YOLU}\n` +
+  '// (`src/sk/terminal/araclar/ayna.mjs`). Gövde bayt bayt; yalnız iki `import type` yolu.\n';
+
+const kural = () => {
+  let govde = goster(KAYNAK.server, KURAL_YOLU);
+  for (const [eski, yeni] of KURAL_IMPORTLARI) {
+    if (!govde.includes(eski)) {
+      console.error(`🔴 kural kaynağında beklenen satır yok: ${eski}`);
+      process.exit(1);
+    }
+    govde = govde.replace(eski, yeni);
+  }
+  return KURAL_BASLIGI + govde;
+};
+
+// ── Yaz / doğrula ─────────────────────────────────────────────────────
+const dosyalar = {};
+for (const dil of ['en', 'tr']) dosyalar[`dil/${dil}.json`] = { ev: 'IOS', icerik: dilTablosu(dil) };
+for (const g of GRUPLAR) {
+  dosyalar[`bilgi/icerik/${g}.icerik.json`] = { ev: 'Server', icerik: goster(KAYNAK.server, `src/content/sk/info/${g}.icerik.json`) };
+  dosyalar[`bilgi/icerik-tr/${g}.icerik.tr.json`] = { ev: 'Server', icerik: goster(KAYNAK.server, `src/content/sk/info-tr/${g}.icerik.tr.json`) };
+}
+dosyalar['kural/perps.rules.ts'] = { ev: 'Server', icerik: kural() };
+// Kural kopyasının kanıtı: Server'ın KENDİ vektör dosyası (jest aynı sayıları yeniden hesaplar).
+dosyalar['__tests__/vektorler/perps-sk1.json'] = { ev: 'Server', icerik: goster(KAYNAK.server, 'tests/sk/vektorler/perps-sk1.json') };
+
+const manifest = {
+  ne: 'SK terminali aynası (A-9): dil · ⓘ · kural — ev iOS/Server, kopya burada',
+  kaynak: { ios: KAYNAK.ios.ref, server: KAYNAK.server.ref },
+  dosyalar: Object.fromEntries(
+    Object.entries(dosyalar).map(([ad, d]) => [ad, { ev: d.ev, sha256: sha(d.icerik) }]),
+  ),
+};
+dosyalar['AYNA.json'] = { ev: '-', icerik: JSON.stringify(manifest, null, 2) + '\n' };
+
+let fark = 0;
+for (const [ad, d] of Object.entries(dosyalar)) {
+  const hedef = resolve(TERMINAL, ad);
+  if (DOGRULA) {
+    const var_ = existsSync(hedef) ? readFileSync(hedef, 'utf8') : null;
+    if (var_ !== d.icerik) {
+      console.error(`🔴 ${ad} kaynakla uyuşmuyor`);
+      fark++;
+    }
+  } else {
+    mkdirSync(dirname(hedef), { recursive: true });
+    writeFileSync(hedef, d.icerik);
+    console.log(`yazıldı: ${ad}`);
+  }
+}
+if (DOGRULA) {
+  if (fark) process.exit(1);
+  console.log(`🟢 ayna birebir (${Object.keys(dosyalar).length} dosya · iOS ${KAYNAK.ios.ref} · Server ${KAYNAK.server.ref})`);
+}

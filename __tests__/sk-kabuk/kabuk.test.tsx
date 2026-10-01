@@ -16,6 +16,8 @@ jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../src/screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../src/screens/ProScreen', () => bos('ch-pro'));
+// A-9: Fun/Ranked kökü artık gerçek terminal (kendi testleri `src/sk/terminal/__tests__`); burada yer tutucu.
+jest.mock('../../src/sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../src/screens/TerminalScreen', () => bos('ch-terminal'));
 jest.mock('../../src/screens/ActivityScreen', () => bos('ch-activity'));
 jest.mock('../../src/navigations/ProfileNavigator', () => bos('ch-profile'));
@@ -88,7 +90,7 @@ beforeEach(async () => {
   mockTazele.mockClear();
 });
 
-test('kök: beş sekme, üst çubuk, ray, Fun terminali SEALED (sahte ekran yok)', async () => {
+test('kök: beş sekme, üst çubuk, ray, Fun terminali (A-9 kökü; sahte ekran yok)', async () => {
   const r = await kur();
   expect(var_(r, 'sk-kok')).toBe(true);
   expect(var_(r, 'sk-alt-navigator')).toBe(true);
@@ -98,7 +100,8 @@ test('kök: beş sekme, üst çubuk, ray, Fun terminali SEALED (sahte ekran yok)
   expect(var_(r, 'sk-pil-terminal-fun')).toBe(true);
   expect(var_(r, 'sk-pil-terminal-ranked')).toBe(true);
   expect(var_(r, 'sk-bilgi-craft.mode')).toBe(true);
-  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(true);
+  expect(var_(r, 'sk-terminal-fun')).toBe(true);
+  expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(false);
   expect(var_(r, 'ch-terminal')).toBe(false);
 });
 
@@ -175,7 +178,7 @@ test('pil: Ranked seçilince ray değişir, sohbet susar (M0 chat kuralı)', asy
   expect(var_(r, 'sk-sohbet')).toBe(true);
   await bas(r, 'sk-pil-terminal-ranked');
   expect(useSkDurum.getState().mod).toBe('ranked');
-  expect(var_(r, 'sk-bekleyen-terminal-ranked')).toBe(true);
+  expect(var_(r, 'sk-terminal-ranked')).toBe(true);
   expect(var_(r, 'sk-sohbet')).toBe(false);
 });
 
