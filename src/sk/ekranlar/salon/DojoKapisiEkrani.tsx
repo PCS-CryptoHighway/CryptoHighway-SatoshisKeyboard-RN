@@ -267,7 +267,8 @@ export const DojoKapisiEkrani: React.FC = () => {
         statusBarTranslucent
         onRequestClose={() => useArena.getState().boutKapat()}
       >
-        {aktifBout ? <DovusSahnesi bout={aktifBout} /> : null}
+        {/* `key`: her koşu taze sahne — bir önceki bout'un bandı/saati taşınmaz. */}
+        {aktifBout ? <DovusSahnesi key={aktifBout.runId} bout={aktifBout} /> : null}
       </Modal>
     </SalonEkrani>
   );
