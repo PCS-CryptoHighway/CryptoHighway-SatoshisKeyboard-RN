@@ -1,0 +1,32 @@
+{
+ "grup": "events",
+ "dil": "tr",
+ "durum": "onayli",
+ "sayfalar": {
+  "events.page": {
+   "baslik": "Olay piyasaları",
+   "nedir": "Arcade'in içinde kripto çizgi olayları: BTC, ETH ya da SOL bir çizginin üstünde mi kapanacak? Jupiter Predict'in spor ve ekonomi olayları tasarım, henüz oyunda değil.",
+   "nasil": [
+    "Sanal dolarla YES ya da NO'ya koy: $10, $50, $100 ya da $250.",
+    "Fiyat yok: her stake tek bir havuza girer, kazanan taraf bütün havuzu koyduğu oranda bölüşür; Arcade turlarıyla aynı kural.",
+    "Her çizgi bir işlemle değil, kapanıştaki canlı Binance fiyatıyla sonuçlanır.",
+    "Kazanan tarafta stake yoksa, fiyat tam çizgiye denk gelirse ya da fiyat ölçülemezse her stake geri döner."
+   ],
+   "prototip": "BTC, ETH ve SOL çizgileri 00:00 UTC'de canlı Binance fiyatının bir adım üstünden açılır; girişler 12:00 UTC'de kapanır, her çizgi ertesi gün 00:00 UTC'de sonuçlanır. Canlı fiyatı olmayan sembole çizgi açılmaz. Spor ve ekonomi olayları henüz oyunda değil: gerçek bir sonuç kaynağı gerekiyor.",
+   "dengeler": [
+    "Az stake'li taraf kazanırsa koyduğunun katlarını öder: $190'a karşı tek başına $10 koyan $200 alır.",
+    "Prediction API'si ABD ve Güney Kore IP adreslerine kapalı."
+   ]
+  },
+  "events.contract": {
+   "baslik": "YES ve NO sözleşmeleri",
+   "nedir": "Tasarım, henüz oyunda değil: tarafı doğruysa $1 ödeyen, değilse hiçbir şey ödemeyen bir pay.",
+   "nasil": [
+    "YES fiyatı + NO fiyatı = $1.",
+    "Pay = harcadığın ÷ fiyat.",
+    "Haklıysan kârın: pay × $1 − harcadığın."
+   ],
+   "prototip": "Olay sözleşmeleri henüz oyunda değil; bu sayfa tasarımı anlatır."
+  }
+ }
+}

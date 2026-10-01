@@ -26,7 +26,9 @@ const DOGRULA = args.includes('--dogrula');
 
 /** Kabuğun okuduğu önekler — bütün `sk.*` değil, yalnız kabuk + ⓘ + kart. */
 const ONEKLER = ['sk.bar.', 'sk.sekme.', 'sk.pil.', 'sk.cip.', 'sk.cekmece.', 'sk.bolum.',
-  'sk.rail.', 'sk.bilgi.', 'sk.birim.', 'sk.kabuk.', 'sk.pending.', 'sk.iz.baslik'];
+  'sk.rail.', 'sk.bilgi.', 'sk.birim.', 'sk.kabuk.', 'sk.pending.', 'sk.iz.baslik',
+  // Boş kökün tek satır durumu (iOS `SKM3KokDurumu`, M3 · I4-K)
+  'sk.m3.durum.'];
 
 const oku = dil => {
   const yol = resolve(IOS, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);

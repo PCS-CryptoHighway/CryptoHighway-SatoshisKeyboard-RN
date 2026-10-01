@@ -47,18 +47,18 @@
   },
   "pro.market": {
    "baslik": "Market switch",
-   "nedir": "Which market Pro is reading right now: BTC, ETH or SOL.",
+   "nedir": "Which market Pro is trading right now, among the markets of the coin you picked.",
    "nasil": [
-    "Pressing the switch steps Pro to the next market in the order shown.",
-    "The rail beside it does not change with the market: Pro keeps one rail.",
-    "The market you are on is the one drawn bright."
+    "Press Pro again to change the coin (BTC, ETH, SOL); the switch then lists that coin's markets: BTC, ETH · PAXG, or SOL · KEY.",
+    "PAXG follows Binance's live PAXG trades. If no price arrives, its pane shows OFFLINE and Long/Short can't be used; no price is filled in.",
+    "KEY stays OFFLINE until its real market opens: no price, no Long or Short. The market you are on is the one drawn bright."
    ],
-   "prototip": "The switch steps forward one market at a time instead of jumping straight to the one you press, because the Pro screen owns its own market and is not read from the outside yet.",
+   "prototip": "KEY has no real market until its phase opens; it stays OFFLINE with one line. PAXG waits for its feed from the server.",
    "dengeler": [
-    "Stepping means reaching the third market takes two presses rather than one.",
-    "The order is fixed, so the switch cannot be used to jump backwards."
+    "Stepping the coin means reaching SOL takes two presses rather than one.",
+    "Only the coin you are on shows its markets, so the switch stays short."
    ],
-   "kararRef": "Karar defteri · §0.3 piyasa pili · ölçüm IOS/DURUM.md 2026-09-21 (CryptoView dışarıdan coin okumuyor)"
+   "kararRef": "Karar defteri · §0.3 piyasa pili (BTC · ETH/PAXG · SOL/KEY) · h.42 KEY · M1-E notu §2.2"
   }
  }
 }

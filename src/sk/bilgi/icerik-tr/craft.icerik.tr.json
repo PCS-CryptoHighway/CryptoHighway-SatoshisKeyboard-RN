@@ -29,7 +29,7 @@
    "nedir": "SOL'e hiç ihtiyacın olmaz. Şirket Solana ücretini Kora üzerinden öder ve aynı değeri işlemin kendi para biriminden alır.",
    "nasil": [
     "Ranked pili ve hediye H2O: ücret H2O ile çıkar.",
-    "Paragon sonrası forge, pazar yeri, KEYS ilanı ve oy kilidi: key ile. Yalnız gold'lu forge: gold ile. USDC ile alınan pil: USDC ile. Jupiter swap'ları: swap'ın içinde.",
+    "Paragon sonrası reforge, pazar yeri, KEYS ilanı ve oy kilidi: key ile. Yalnız gold'lu reforge: gold ile. USDC ile alınan pil: USDC ile. Jupiter swap'ları: swap'ın içinde.",
     "Tutar canlı fiyat artı küçük bir paydır. Her onay ekranı onu kendi satırında gösterir."
    ],
    "prototip": "Canlı SOL fiyatından 0,000015 SOL (yoksa $150), oyun içi $0,10 artı %5 ile H2O olarak alınır, 0,01 H2O'ya yukarı yuvarlanır.",
@@ -41,8 +41,8 @@
    "baslik": "Deneme klavyeleri Fun'da kalır",
    "nedir": "Deneme klavyeleri Ranked pozisyonu açamaz ve KEYS şeritlerine sayılmaz.",
    "nasil": [
-    "Sybil savunması forge maliyetidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
-    "Binlerce sahte hesap binlerce forge demek olurdu."
+    "Sybil savunması reforge maliyetidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+    "Binlerce sahte hesap binlerce reforge demek olurdu."
    ],
    "prototip": "Emir panelinde engellidir."
   },
@@ -56,7 +56,7 @@
     "Ödül = 625 ÷ (5,187 × sıra); 5,187 = 1 + 1/2 + … + 1/100: 1. ~120,5, 10. ~12,05, 100. ~1,2 KEYS.",
     "En az işlem sayısı yok. Yalnız Ranked kripto piyasası işlemleri sayılır; Arcade, manipülasyon modu ve etkinlikler sayılmaz."
    ],
-   "prototip": "Web Worker'da hesaplanan 1.500 oyun içi oyuncu. Kapanmış işlemler sayılır.",
+   "prototip": "Bugün oyun sunucusu iki bireysel şerit için 00:00 UTC'den beri kapanan kendi Ranked işlemlerini okur: işlem başına ortalama PnL yüzdesi ve kullandığın teminata göre net PnL yüzdesi. Sıralama, takım şeridi ve KEYS ödemeleri henüz oyunda değil.",
    "dengeler": [
     "Şanslı tek bir yüksek kaldıraçlı pozisyon günü ve KEYS'ini alabilir."
    ]
@@ -68,7 +68,7 @@
     "Takımın KEYS'i o beş kişiye katkıya göre bölünür.",
     "Katkısı eksi olan üye hiçbir şey almaz."
    ],
-   "prototip": "180 oyun içi takımdan birine yerleştirilirsin; üyeler oyun içi oyunculardır. Bir üyenin başarımı o günkü Ranked hesap yüzdesidir (prototip varsayımı). Beşten az etkin üye varsa kalanlar sıfır sayılır; beşin hiçbiri artı değilse takımın KEYS'i ödenmez.",
+   "prototip": "Tasarım, henüz oyunda değil: bir üyenin başarımı o günkü Ranked hesap yüzdesidir; beşten az etkin üye varsa kalanlar sıfır sayılır; beşin hiçbiri artı değilse takımın KEYS'i ödenmez. Bugün takım kurulmaz.",
    "dengeler": [
     "Beşli gün bittikten sonra seçildiği için kalabalık takımlar günün en şanslılarını sayabilir ve daha sık kazanır."
    ]
@@ -80,7 +80,7 @@
     "Fark, onu geçmek için ne gerektiğini söyler.",
     "Fark incelince bir nabız atar. Efektler kuralları asla değiştirmez."
    ],
-   "prototip": "Oyun içi oyuncular."
+   "prototip": "Rakip hayaleti henüz oyunda değil; bu sayfa tasarımı anlatır."
   },
   "craft.privacy": {
    "baslik": "Ranked gizliliği",
@@ -90,17 +90,17 @@
     "Ödül kazananların imzalı işlem kayıtları her kesimden hemen sonra herkese açılır.",
     "Profilin yalnız kapanmış işlemleri gösterir."
    ],
-   "prototip": "İki anahtar da kapalı başlar ve bu tarayıcıda saklanır. Çevrede yalnız oyun içi oyuncular var, bu yüzden onları henüz kimse okumuyor."
+   "prototip": "Gizlilik anahtarları henüz oyunda değil; bu sayfa tasarımı anlatır."
   },
   "craft.cutoff": {
    "baslik": "Kesim",
-   "nedir": "Her 24 saatte tablolar donar ve ödüller çıkar; bu prototip 00:00 UTC'de keser (oyun içi değer).",
+   "nedir": "Her 24 saatte, 00:00 UTC'de, tablolar yeniden başlar. Tasarım, henüz oyunda değil: her kesimde ödüllerin çıkması.",
    "nasil": [
     "Ödüller kesimdeki sıralamayı izler. KEYS ve H2O saniyeler içinde kazananın cüzdanına düşer (Solana 400 ms ile birkaç saniyede onaylar); gold oyunun içinde işlenir.",
     "Haftalık ve aylık ödüller kendi kesimlerinde ödenir; sezon KEYS'i itirazlar için 7 gün bekler.",
     "İlk KEYS ödülü bir token hesabı açar; ~0,002 SOL kirası o ödülden çıkar."
    ],
-   "prototip": "Oyun içi aktarımlar; sunum modu kesimi hemen koşturabilir. Haftalık tablolar Pazartesi 00:00 UTC'de, aylık tablolar ayın 1'inde, yalnız takvimli kesimlerde öder; sezon KEYS'i burada ödenmez; kira asla ödülden fazlasını almaz.",
+   "prototip": "Bugün Fun tablosu ve Ranked şeritleri 00:00 UTC'den beri kapanan işlemleri sayar ve sonraki 00:00 UTC'de yeniden başlar; ödül ödenmez. Tasarım, henüz oyunda değil: haftalık tablolar Pazartesi 00:00 UTC'de, aylık tablolar ayın 1'inde öder; kira asla ödülden fazlasını almaz.",
    "dengeler": [
     "Günde yüzlerce aktarım. Alt sıralarda kira, simgesel bir ödülün çoğunu yiyebilir."
    ]

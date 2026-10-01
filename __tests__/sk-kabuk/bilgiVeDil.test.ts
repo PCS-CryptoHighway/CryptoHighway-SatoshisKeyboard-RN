@@ -9,10 +9,10 @@ import { skT, skTf } from '../../src/sk/kabuk/dil';
 import en from '../../src/sk/kabuk/dil/en.json';
 import tr from '../../src/sk/kabuk/dil/tr.json';
 
-test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (13)', () => {
+test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (105: kabuk 13 + boş kök grupları 92)', () => {
   expect(SkBilgiKatalog.yukluDosyalar().sort()).toEqual(SkBilgiKatalog.manifestDosyalari().sort());
   expect(SkBilgiKatalog.sayfaSayisi()).toBe(SkBilgiKatalog.beklenenSayfa());
-  expect(SkBilgiKatalog.sayfaSayisi()).toBe(13);
+  expect(SkBilgiKatalog.sayfaSayisi()).toBe(105);
 });
 
 test('beş pilin ⓘ kimliği katalogda; olmayan kimlik ÇİZİLMEZ', () => {
@@ -35,9 +35,11 @@ test('TR: sayfa TR aynasından, yoksa EN (kayıp yok)', () => {
   (i18next as { language: string }).language = 'en';
 });
 
-test('dil tablosu: EN↔TR 220/220 anahtar, 0 fark; skT varsayılana düşer; %d', () => {
+test('dil tablosu: EN↔TR 226/226 anahtar, 0 fark; skT varsayılana düşer; %d', () => {
   const e = Object.keys(en), t = Object.keys(tr);
-  expect(e).toHaveLength(220);
+  // 220 (A-10) + 3 Pro piyasa/birim (`sk.pil.paxg` · `sk.pil.key` · `sk.birim.p1x`) + 3 boş kök durumu (`sk.m3.durum.*`).
+  expect(e).toHaveLength(226);
+  expect(skT('sk.m3.durum.offline', 'X')).toBe('OFFLINE · NOT CONNECTED');
   expect(e.sort()).toEqual(t.sort());
   expect(skT('sk.bar.guide', 'X')).toBe('GUIDE');
   expect(skT('sk.olmayan.anahtar', 'varsayılan')).toBe('varsayılan');

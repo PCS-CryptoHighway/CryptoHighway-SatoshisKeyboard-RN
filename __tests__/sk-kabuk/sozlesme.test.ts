@@ -1,10 +1,12 @@
 /**
- * A-10 · sözleşme = plan §0.3'ün rayı (iOS `sk_kabuk_sozlesme_guard` Y1/Y2
- * tablosunun RN karşılığı). Tablo iOS nöbetinden BİREBİR kopyalandı; iki
- * kaynak çelişirse plan değişmiştir ve iki nöbet de o gün kırmızı yanar.
+ * A-10 · sözleşme = plan §0.3'ün rayı (iOS `sk_kabuk_sozlesme_guard` Y1/Y2/
+ * Y7/Y7b/Y8 tablolarının RN karşılığı). Tablolar iOS nöbetinden BİREBİR
+ * kopyalandı (iOS `sk` @ abf0592b, sk-kabuk2 2026-09-30); iki kaynak
+ * çelişirse plan değişmiştir ve iki nöbet de o gün kırmızı yanar.
  */
 import {
-  SOZLESME, SK_DUNYALAR, SK_YOLLAR, dilSlug, dunya, kapsananYollar, pilVarsayilani, ray,
+  PRO_COINLER, SOZLESME, SK_DUNYALAR, SK_YOLLAR, dilSlug, dunya, dunyaPili, icindeAcilir, kapsananYollar,
+  pilSecenegiMi, pilVarsayilani, proCoinBul, ray, yolAdi,
 } from '../../src/sk/kabuk/sozlesme';
 
 const RAYLAR: Record<string, string[]> = {
@@ -12,27 +14,88 @@ const RAYLAR: Record<string, string[]> = {
   rayRanked: ['TERMINAL', 'PVP', 'LSA'],
   rayLessons: ['TRAIN', 'LESSONS', 'PATHS', 'MASTERCLASS', 'TRUE MIND', 'TUTORIALS', 'PROGRESS'],
   rayDojo: ['LFA', 'LFA PLAY', 'LFA EQUIPMENT', 'LFA LASER', 'PRACTICE'],
-  rayWorkshop: ['KEYBOARD', 'LASER', 'FORGE', 'QUANTUM REFORGE', 'PACKS', 'INVENTORY'],
+  // M2 D1 (h.29 tek giriş · T18): FORGE çipi QUANTUM REFORGE'a birleşti.
+  rayWorkshop: ['KEYBOARD', 'LASER', 'QUANTUM REFORGE', 'PACKS', 'INVENTORY'],
   rayLegend: ['LEGEND', 'COUNCIL', 'VOTE', 'HALL OF CHAMPIONS'],
   raySignals: ['SIGNAL', 'SIGNAL BOARD', 'ALERTS'],
   raySkAi: ['SK·AI', 'LIVE FLOW', 'TOKEN REPORT'],
   rayPro: ['PRO', 'ACTIVITY', 'ITEM TERMINAL', 'QUANTUM REFORGE', 'INVENTORY', 'LEADERBOARDS', 'WALLET', 'STREAK',
     'DAILY CHALLENGE', 'ACHIEVEMENTS', 'HIGHWAY PASS', 'LIVE EVENTS', 'VIP', 'ORDERS', 'CLASH', 'FIGHT ARENA',
-    'MINERIFT', 'BTC FALL', 'SEFER', 'HUNT', 'TME', 'HONEST PART', 'GAMES', 'TUTORIALS', 'SETTINGS', 'NOTIFICATIONS'],
+    'MINERIFT', 'BTC FALL', 'SEFER', 'HUNT', 'TRUE MIND', 'HONEST PART', 'GAMES', 'TUTORIALS', 'SETTINGS', 'NOTIFICATIONS'],
 };
+/** iOS Y7 · Y7b · Y8 — M2/M3/M4 çiplerinin GİTTİĞİ yer (henuzYok'a geri düşerse KIRMIZI). */
+const VARISLAR: Record<string, Record<string, string>> = {
+  rayFun: { ARCADE: 'arcade', MANIPULATION: 'manipulation', EVENTS: 'events' },
+  rayLegend: { COUNCIL: 'council', VOTE: 'vote', 'HALL OF CHAMPIONS': 'hallOfChampions' },
+  rayRanked: { PVP: 'arenaDuel', LSA: 'lsa' },
+  rayWorkshop: { LASER: 'laser', 'QUANTUM REFORGE': 'quantumForge', PACKS: 'skPacks' },
+  rayPro: { 'BTC FALL': 'btcFall', 'TRUE MIND': 'trueMind' },
+  rayLessons: { 'TRUE MIND': 'trueMind' },
+};
+/** iOS `SKCekmeceIcerigi.skFazlasi` — on satırın onu da artık bir yola gider. */
+const SK_FAZLASI: [string, string][] = [
+  ['LFK', 'lfk'], ['TOKEN LAUNCH', 'tokenLaunch'], ['PVP ROYALE', 'arenaRoyale'], ['MERGE FALL', 'mergeFall'],
+  ['BOARDS', 'leaderboards'], ['STREAK & QUESTS', 'streakHub'], ['INVITE & GIFT', 'inviteGift'],
+  ['TRANSPARENCY', 'transparency'], ['SK WALLET', 'wallet'], ['SK INVENTORY', 'inventory'],
+];
 const PILLER: Record<string, [string, string][]> = {
   terminal: [['fun', 'FUN'], ['ranked', 'RANKED']],
   train: [['lessons', 'LESSONS'], ['dojo', 'DŌJŌ']],
   keyboard: [['workshop', 'WORKSHOP'], ['legend', 'LEGEND']],
   signal: [['signals', 'SIGNALS'], ['ai', 'SK·AI']],
-  pro: [['BTC', 'BTC'], ['ETH', 'ETH'], ['SOL', 'SOL']],
+  // Sabit giriş = açılış coin'inin piyasa pili (iOS `pil` → `proPili(coin: BTC)`).
+  pro: [['BTC', 'BTC']],
 };
+/** iOS PILLER["pro"] — `proPiyasalari` coin sırasıyla düzleştirilmiş (M1-E · E-2). */
+const PRO_PIYASA_DUZ: [string, string][] = [['BTC', 'BTC'], ['ETH', 'ETH'], ['PAXG', 'PAXG'], ['SOL', 'SOL'], ['KEY', 'KEY']];
 
-test('sayım: 5 dünya · 5 pil · 9 ray · 61 çip · 60 yol', () => {
-  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 61, yol: 60 });
+test('sayım: 5 dünya · 5 pil · 9 ray · 60 çip · 78 yol', () => {
+  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 60, yol: 78 });
   expect(SK_DUNYALAR.map(d => d.ad)).toEqual(['terminal', 'train', 'keyboard', 'signal', 'pro']);
-  expect(SK_YOLLAR).toHaveLength(60);
-  expect(new Set(SK_YOLLAR).size).toBe(60);
+  expect(SK_YOLLAR).toHaveLength(78);
+  expect(new Set(SK_YOLLAR).size).toBe(78);
+});
+
+test('Y7 · Y7b · Y8 · M2/M3/M4 çipleri kendi yollarına gider; çekmecenin SK fazlası da', () => {
+  for (const [rayAdi, tablo] of Object.entries(VARISLAR)) {
+    for (const [ad, yol] of Object.entries(tablo)) {
+      expect(SOZLESME.raylar[rayAdi].find(c => c.ad === ad)?.hedef).toEqual({ tur: 'yol', yol });
+    }
+  }
+  expect(SOZLESME.raylar.rayLegend[0].hedef).toEqual({ tur: 'kok' });
+  // I-d: LIVE FLOW ve TOKEN REPORT SK·AI kökünün iki paneli — kökün kendisi.
+  expect(SOZLESME.raylar.raySkAi.map(c => c.hedef.tur)).toEqual(['kok', 'kok', 'kok']);
+  expect(SOZLESME.cekmece.skFazlasi.map(c => [c.ad, c.hedef.tur === 'yol' ? c.hedef.yol : c.hedef.tur])).toEqual(SK_FAZLASI);
+});
+
+test('Pro piyasa pili: coin → piyasalar; piyasa → coin; döngü BTC → ETH → SOL', () => {
+  expect(SOZLESME.proPiyasalari.flatMap(p => p.piyasalar.map(s => [s.anahtar, s.etiket]))).toEqual(PRO_PIYASA_DUZ);
+  expect(PRO_COINLER).toEqual(['BTC', 'ETH', 'SOL']);
+  expect(dunyaPili('pro', 'ETH').secenekler.map(s => s.anahtar)).toEqual(['ETH', 'PAXG']);
+  expect(dunyaPili('pro', 'SOL').secenekler.map(s => s.anahtar)).toEqual(['SOL', 'KEY']);
+  expect(dunyaPili('pro', 'uydurma').secenekler.map(s => s.anahtar)).toEqual(['BTC']);
+  expect(dunyaPili('pro', 'SOL').bilgiKimligi).toBe('pro.market');
+  expect(proCoinBul('PAXG')).toBe('ETH');
+  expect(proCoinBul('KEY')).toBe('SOL');
+  expect(proCoinBul('DOGE')).toBeUndefined();
+  expect(pilSecenegiMi('pro', 'PAXG')).toBe(true);
+  expect(dunyaPili('train', 'ETH')).toBe(dunya('train').pil);
+});
+
+test('SKRayKoku: dünya içinde açılan küme — M3 altı · M4 dört · CH ekranları; çekmece-yalnızlar YOK', () => {
+  expect(SOZLESME.icerideAcilanlar.m3).toEqual(['arcade', 'manipulation', 'events', 'council', 'vote', 'hallOfChampions']);
+  expect(SOZLESME.icerideAcilanlar.m4).toEqual(['arenaDuel', 'lsa', 'laser', 'btcFall']);
+  for (const y of ['activity', 'streakHub', 'trueMind', 'skPacks', 'lfaPlay']) expect(icindeAcilir(y)).toBe(true);
+  // Çekmece satırları itilir (iOS: `SKItilenKabuk`).
+  for (const y of ['lfk', 'arenaRoyale', 'mergeFall', 'tokenLaunch', 'packs', 'profile']) expect(icindeAcilir(y)).toBe(false);
+});
+
+test('yolAdi: boş kök başlığı çipin/satırın KENDİ anahtarından (ikinci ad doğmaz)', () => {
+  expect(yolAdi('council')).toEqual({ ad: 'COUNCIL', dilAnahtari: 'sk.cip.council' });
+  expect(yolAdi('arenaDuel')).toEqual({ ad: 'PVP', dilAnahtari: 'sk.cip.pvp' });
+  expect(yolAdi('lfk')).toEqual({ ad: 'LFK', dilAnahtari: 'sk.cekmece.lfk' });
+  expect(yolAdi('arenaRoyale')).toEqual({ ad: 'PVP ROYALE', dilAnahtari: 'sk.cekmece.pvp.royale' });
+  for (const y of SK_YOLLAR) if (y !== 'lfa' && y !== 'signal') expect(yolAdi(y)).toBeDefined();
 });
 
 test('Y1 · dokuz rayın çip adları ve SIRASI plan §0.3 ile birebir', () => {
@@ -53,7 +116,7 @@ test('ray(dünya, pil): pil rayı değiştirir; rayın ilk çipi KÖKTÜR', () =
   expect(ray('terminal', 'fun').map(c => c.ad)).toEqual(RAYLAR.rayFun);
   expect(ray('terminal', 'ranked').map(c => c.ad)).toEqual(RAYLAR.rayRanked);
   expect(ray('train', 'dojo')[0].ad).toBe('LFA');
-  expect(ray('pro', 'ETH').map(c => c.ad)).toEqual(RAYLAR.rayPro);
+  expect(ray('pro', 'PAXG').map(c => c.ad)).toEqual(RAYLAR.rayPro);
   for (const d of SK_DUNYALAR) {
     for (const s of d.pil.secenekler) expect(ray(d.ad, s.anahtar)[0].hedef).toEqual({ tur: 'kok' });
   }
@@ -79,7 +142,8 @@ test('her `yol` hedefi SKYol listesinde; çekmece + raylar bütün `yol` hedefle
   // İki istisna DÜNYA KÖKÜDÜR (çipi `kok`): Signal · Signals kökü = `signal`,
   // Train · Dōjō kökü = `lfa` (iOS `SKDunyaKoku`). Üçüncü bir istisna KIRMIZI.
   expect([...tum].filter(y => !yolHedefleri.has(y)).sort()).toEqual(['lfa', 'signal']);
-  expect(kapsananYollar().size).toBe(58);
+  // iOS `kapsananYollar` raylar + bölümler (SK fazlası hariç): 78 − 8 = 70.
+  expect(kapsananYollar().size).toBe(70);
 });
 
 test('dilSlug iOS `SKDilAnahtari.slug` ile birebir', () => {

@@ -8,12 +8,17 @@
  *   · `kabuk.icerik.json` (+ `-tr`)  ← iOS `SK/Bilgi/icerik[-tr]/`
  *     (yerli kabuk sayfaları: `pill.mid` · `pill.kb` · `pill.sig` · `pro.market`;
  *      Server'da yok — iOS'ta da "yerli" işaretli)
+ *   · BOŞ KÖK grupları (sk-kabuk2, 2026-09-30) ← Server: M2/M3/M4 yollarının
+ *     boş kökü iOS `SKM3KokIskeleti` gibi başlık + ⓘ + OFFLINE çizer; ⓘ
+ *     kimliği iOS kökünün kimliğidir (`council.page`, `arena.duel`, `lfa.focus`…,
+ *     tablo `src/sk/kabuk/bosKok.ts`). Grup dosyası bütün alınır — sayfa
+ *     ayıklamak ikinci bir liste doğururdu.
  *
  * 195 sayfalık tam katalog `@ch/sk-core`nin işidir (ANDROID-MIMARI-NOTU §3.1,
  * A-6); bu ayna paket doğunca oraya taşınır. Manifest `AYNA.json` sha256 taşır;
  * nöbet kaynakla eşliği yeniden ölçer. Kaynak yoksa çıkış 2 (ölçülemedi).
  *
- * Kullanım: node tools/sk-kabuk/bilgi-ayna.mjs [--dogrula]
+ * Kullanım: node tools/sk-kabuk/bilgi-ayna.mjs [--ios <IOS kök>] [--server <Server kök>] [--dogrula]
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -21,14 +26,26 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SERVER = resolve(KOK, '..', 'Server', 'src', 'content', 'sk');
-const IOS = resolve(KOK, '..', 'IOS', 'CryptoHighway', 'SK', 'Bilgi');
+const args = process.argv.slice(2);
+const arg = (ad, varsayilan) => {
+  const ix = args.indexOf(ad);
+  return resolve(ix >= 0 ? args[ix + 1] : varsayilan);
+};
+const SERVER = resolve(arg('--server', resolve(KOK, '..', 'Server')), 'src', 'content', 'sk');
+const IOS = resolve(arg('--ios', resolve(KOK, '..', 'IOS')), 'CryptoHighway', 'SK', 'Bilgi');
 const HEDEF = resolve(KOK, 'src', 'sk', 'bilgi');
-const DOGRULA = process.argv.includes('--dogrula');
+const DOGRULA = args.includes('--dogrula');
+
+/** Server grupları: kabuğun kendi ⓘ'si (`craft`) + boş köklerin grupları. */
+const SERVER_GRUPLARI = ['craft',
+  'arcade', 'events', 'manip', 'launch', 'council', 'vote', 'hall', 'transparency', 'invite', 'legend',
+  'lfa', 'arena', 'mf', 'packs'];
 
 const KAYNAKLAR = [
-  { ad: 'craft.icerik.json',    kaynak: resolve(SERVER, 'info', 'craft.icerik.json'),      hedef: 'icerik',    ev: 'Server' },
-  { ad: 'craft.icerik.tr.json', kaynak: resolve(SERVER, 'info-tr', 'craft.icerik.tr.json'), hedef: 'icerik-tr', ev: 'Server' },
+  ...SERVER_GRUPLARI.flatMap(g => [
+    { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server' },
+    { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server' },
+  ]),
   { ad: 'kabuk.icerik.json',    kaynak: resolve(IOS, 'icerik', 'kabuk.icerik.json'),        hedef: 'icerik',    ev: 'IOS' },
   { ad: 'kabuk.icerik.tr.json', kaynak: resolve(IOS, 'icerik-tr', 'kabuk.icerik.tr.json'),  hedef: 'icerik-tr', ev: 'IOS' },
 ];

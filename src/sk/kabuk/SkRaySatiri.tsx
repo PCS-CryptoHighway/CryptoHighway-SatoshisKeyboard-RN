@@ -5,10 +5,22 @@
  * Ölçüler M0 `modePill`/`rail pill`: üstten çizgi · yatay 12 · dikey 4 ·
  * öğe arası 2 · pil çerçeveli, seçenek yatay 8 dikey 2 · ⓘ 16 · ayraç 1×16.
  *
- * ═══ D7 (ANDROID-MIMARI-NOTU §2.1 A-10) ═══
- * `henuzYok` çipler ve RN'de ekranı OLMAYAN `yol` çipleri ÇİZİLMEZ — "yakında"
- * yazılmaz. Sayım sözleşmede kalır (ⓘ LIVE VALUES onu okur: "STOPS ON THIS
- * RAIL" bütün ray, "ALREADY BUILT" bugün gidilebilenler).
+ * ═══ D7 (ANDROID-MIMARI-NOTU §2.1 A-10; sk-kabuk2 daralttı) ═══
+ * Yalnız `henuzYok` çipler ÇİZİLMEZ — "yakında" yazılmaz. `yol` çipi HER ZAMAN
+ * çizilir (eksiltme yasak): Android'de ekranı yoksa dürüst boş köke gider
+ * (`yol.ts` › `bos`). Sayım sözleşmede kalır (ⓘ LIVE VALUES: "STOPS ON THIS
+ * RAIL" bütün ray, "ALREADY BUILT" Android'de GERÇEK ekranı olanlar).
+ *
+ * ═══ ÇİPİN ÜÇ VARIŞI (iOS `SKRaySatiri.cipGit`, M3 · I4-A) ═══
+ *   · `kok`  — köke dön, açık çip düşer;
+ *   · `yol` + iOS `SKRayKoku.icindeAcilir` + Android'de boş kök — çip DÜNYA
+ *     İÇİNDE açılır: üst çubuk + pil + ray yerinde, çip seçili;
+ *   · `yol` (öteki) — ekran İTİLİR. RN'de gerçek ekranı olan CH çipleri bugün
+ *     itilir (iOS onları da içeride açar) → A-12 (DURUM'da bilinen fark).
+ *
+ * ═══ PRO PİYASA PİLİ (iOS M1-E · E-2) ═══
+ * Pil seçili COIN'in piyasalarını gösterir: BTC · ETH/PAXG · SOL/KEY. Coin
+ * tekrar basışla döner; pil yalnız piyasayı seçer, kök değişmez.
  */
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -18,16 +30,26 @@ import { OLCU, rdl } from './tema';
 import { skT } from './dil';
 import { his } from './his';
 import { useSkDurum } from './durum';
-import { cipDilAnahtari, dunya, pilDilAnahtari, ray, type SkCip, type SkDunyaAdi } from './sozlesme';
-import { yolHazirMi, yolYurut } from './yol';
+import {
+  PRO_COINLER, cipDilAnahtari, dunyaPili, icindeAcilir, pilDilAnahtari, proCoinBul, ray,
+  type SkCip, type SkDunyaAdi,
+} from './sozlesme';
+import { bosKok, yolEkraniVarMi, yolYurut } from './yol';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import type { SkCanliDeger } from '../bilgi/SkBilgiSayfasi';
 
 export const RAY_YUKSEKLIGI = 4 + 22 + 4;
 
-/** Çip bugün Android'de çizilir mi (D7). */
-export const cipCizilirMi = (cip: SkCip): boolean =>
-  cip.hedef.tur === 'kok' || (cip.hedef.tur === 'yol' && yolHazirMi(cip.hedef.yol));
+/** Çip Android'de çizilir mi (D7: yalnız `henuzYok` düşer). */
+export const cipCizilirMi = (cip: SkCip): boolean => cip.hedef.tur !== 'henuzYok';
+
+/** Çip dünya İÇİNDE mi açılır: iOS kümesinde VE Android varışı boş kök. */
+export const cipIcerideAcilir = (cip: SkCip): boolean =>
+  cip.hedef.tur === 'yol' && icindeAcilir(cip.hedef.yol) && bosKok(cip.hedef.yol) !== undefined;
+
+/** Çipin Android'de bugün GERÇEK bir varışı var mı (kök ya da ekranı olan yol). */
+const cipEkraniVar = (cip: SkCip): boolean =>
+  cip.hedef.tur === 'kok' || (cip.hedef.tur === 'yol' && yolEkraniVarMi(cip.hedef.yol));
 
 /**
  * Pil ⓘ'sinin LIVE VALUES bölümü — iOS `SKRayBilgisi.canli`. Üç sayı da
@@ -35,21 +57,22 @@ export const cipCizilirMi = (cip: SkCip): boolean =>
  */
 export const rayCanliDegerleri = (d: SkDunyaAdi, pilDegeri: string): SkCanliDeger[] => {
   const cipler = ray(d, pilDegeri);
-  const secenekler = dunya(d).pil.secenekler;
+  // Pro'da pil piyasanın coin'ine göre (iOS M1-E · E-2).
+  const proCoin = d === 'pro' ? proCoinBul(pilDegeri) ?? pilDegeri : '';
+  const secenekler = dunyaPili(d, proCoin).secenekler;
   const etiket = secenekler.find(s => s.anahtar === pilDegeri)?.etiket ?? pilDegeri;
   const liste: SkCanliDeger[] = [
     { etiket: skT('sk.bilgi.canli.secili', 'SELECTED'), deger: etiket },
     { etiket: skT('sk.bilgi.canli.durak', 'STOPS ON THIS RAIL'), deger: String(cipler.length) },
-    { etiket: skT('sk.bilgi.canli.acik', 'ALREADY BUILT'), deger: String(cipler.filter(cipCizilirMi).length) },
+    { etiket: skT('sk.bilgi.canli.acik', 'ALREADY BUILT'), deger: String(cipler.filter(cipEkraniVar).length) },
   ];
   if (d === 'pro') {
-    const ix = secenekler.findIndex(s => s.anahtar === pilDegeri);
-    if (ix >= 0) {
-      liste.push({
-        etiket: skT('sk.bilgi.canli.sonraki', 'NEXT ON PRESS'),
-        deger: secenekler[(ix + 1) % secenekler.length].etiket,
-      });
-    }
+    // Tekrar basış COIN'i döndürür (iOS Y4d): sıradaki coin, piyasa değil.
+    const ix = Math.max(0, PRO_COINLER.indexOf(proCoin));
+    liste.push({
+      etiket: skT('sk.bilgi.canli.sonraki', 'NEXT ON PRESS'),
+      deger: PRO_COINLER[(ix + 1) % PRO_COINLER.length],
+    });
   }
   return liste;
 };
@@ -66,19 +89,29 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
   const r = rdl();
   const navigation = useNavigation();
   const pilDegeri = useSkDurum(s => s.pilDegeri(d));
+  const proCoin = useSkDurum(s => s.proCoin);
   const pilSec = useSkDurum(s => s.pilSec);
-  const tanim = dunya(d);
+  const cipSec = useSkDurum(s => s.cipSec);
+  const pil = dunyaPili(d, proCoin);
   const cipler = ray(d, pilDegeri);
 
   const cipGit = (cip: SkCip) => {
-    if (cip.hedef.tur === 'kok') kokeDon();
-    else if (cip.hedef.tur === 'yol') yolYurut(cip.hedef.yol, navigation as never);
+    if (cip.hedef.tur === 'kok') {
+      cipSec(d, undefined);
+      kokeDon();
+    } else if (cipIcerideAcilir(cip)) {
+      cipSec(d, cip.ad);
+      kokeDon();
+    } else if (cip.hedef.tur === 'yol') {
+      yolYurut(cip.hedef.yol, navigation as never);
+    }
   };
-  /** Pil dokunuşu: rayı değiştirir ve o rayın köküne gider. Pro'da coin seçer. */
+  /** Pil dokunuşu: rayı değiştirir ve o rayın köküne gider. Pro'da yalnız piyasayı seçer. */
   const secim = (anahtar: string) => {
     if (anahtar === pilDegeri) return;
     his('light');
     pilSec(d, anahtar);
+    if (d === 'pro') return;
     const ilk = ray(d, anahtar)[0];
     if (ilk) cipGit(ilk);
   };
@@ -87,7 +120,7 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
     <View testID={`sk-ray-${d}`} style={[styles.satir, { borderTopColor: r.cizgi }]}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.icerik}>
         <View accessibilityRole="radiogroup" accessibilityLabel={skT('sk.rail.mode', 'Mode')} style={[styles.pil, { borderColor: r.cizgi }]}>
-          {tanim.pil.secenekler.map(s => {
+          {pil.secenekler.map(s => {
             const secili = s.anahtar === pilDegeri;
             return (
               <Pressable
@@ -106,7 +139,7 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
           })}
         </View>
         <View style={styles.bilgi}>
-          <SkBilgiDugmesi kimlik={tanim.pil.bilgiKimligi} canli={rayCanliDegerleri(d, pilDegeri)} />
+          <SkBilgiDugmesi kimlik={pil.bilgiKimligi} canli={rayCanliDegerleri(d, pilDegeri)} />
         </View>
         <View style={[styles.ayrac, { backgroundColor: r.cizgi }]} />
         {cipler.filter(cipCizilirMi).map(cip => {

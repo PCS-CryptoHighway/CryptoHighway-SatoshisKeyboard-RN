@@ -1,17 +1,22 @@
 /**
- * `SKYol` → RN rotası (A-10). iOS `SKYol.yurut(_:)`in Android karşılığı.
+ * `SKYol` → RN varışı (A-10 · sk-kabuk2). iOS `SKYol.yurut(_:)`in Android karşılığı.
  *
- * 60 vaka sözleşmeden gelir (`SK_YOLLAR`); bu tablo her birine BİR cevap verir:
+ * 78 vaka sözleşmeden gelir (`SK_YOLLAR`; iOS `sk` @ abf0592b: 60 + M1-E 2 +
+ * M3 9 + M4 7); bu tablo her birine BİR cevap verir:
  *   · `{ rota, params? }` — RN'de bugün gerçekten var olan ekran (ölçüldü:
  *     `src/navigations/types.ts` + `Sidebar/index.tsx`in yaptığı şey).
- *   · `null` + gerekçe — RN 1.3'te o ekran YOK. Çip ve çekmece satırı
- *     ÇİZİLMEZ (ANDROID-MIMARI-NOTU §2.1 A-10 · D7 M1-E kuralı: yapılmamış
- *     şey gösterilmez; "yakında" yazılmaz). Eksiltme değil: iOS'ta olan şey
- *     Android'de A-8/A-9/A-12 ile doğdukça bu tabloda `null` → rota olur ve
- *     çip kendiliğinden görünür — kabuk kodu değişmez.
+ *   · `{ bos: gerekçe, bilgi? }` — Android'de o ekran HENÜZ YOK: yol yine bir
+ *     yere çıkar — iOS'un M3/M4 boş kökü gibi DÜRÜST BOŞ KÖK (`SkBosKok`:
+ *     başlık + ⓘ + tek satır OFFLINE). Sahte satır, örnek kart, "yakında" yok.
+ *     `bilgi` = iOS kökünün ⓘ kimliği (yoksa ⓘ çizilmez).
  *
- * ⚠ HER VAKA BURADA OLMAK ZORUNDA: `__tests__/sk-kabuk/yol.test.ts` 60/60 sayar.
- *   Bilinmeyen bir ad sessizce "yok" sayılamaz — o zaman bir ekran eklendiğinde
+ * EKSİLTME YASAK (sk-kabuk2 kararı, 2026-09-30): iOS'ta olan her yol Android'de
+ * de bir yere çıkar. Eski D7 süzgeci ("RN'de ekranı yoksa çip çizilmez") yol
+ * çiplerinden KALKTI; yalnız `henuzYok` çipleri (iOS'ta da kapalı) çizilmez.
+ * Ekran doğdukça burada `bos` → `rota` olur; kabuk kodu değişmez.
+ *
+ * ⚠ HER VAKA BURADA OLMAK ZORUNDA: `__tests__/sk-kabuk/yol.test.ts` 78/78 sayar.
+ *   Bilinmeyen bir ad sessizce boş sayılamaz — o zaman bir ekran eklendiğinde
  *   kimse fark etmezdi.
  */
 import type { NavigationProp } from '@react-navigation/native';
@@ -23,7 +28,11 @@ export type SkRnHedefi =
   | { rota: string; params?: Record<string, unknown>; /** gitmeden önce koşar (modül seçimi) */ once?: () => void }
   | null;
 
-type Tablo = Record<SkYol, SkRnHedefi | { yok: string }>;
+export type SkBosKokHedefi = { bos: string; bilgi?: string };
+type Tablo = Record<SkYol, SkRnHedefi | SkBosKokHedefi>;
+
+/** İtilen boş kökün rota adı (`SkNavigator` her dünya yığınına kaydeder). */
+export const BOS_KOK_ROTASI = 'SkBosKok';
 
 const profil = (screen: string): SkRnHedefi => ({ rota: 'Profile', params: { screen } });
 const modul = (m: 'item' | 'signal' | 'crypto' | 'caravan'): SkRnHedefi => ({
@@ -44,21 +53,21 @@ export const YOL_TABLOSU: Tablo = {
   inventory:      profil('Inventory'),
   leaderboards:   { rota: 'Leaderboard' },
   wallet:         profil('Wallet'),
-  streakHub:      { yok: 'RN 1.3: Streak Hub ekranı yok' },
-  dailyChallenge: { yok: 'RN 1.3: Daily Challenge ekranı yok' },
-  achievements:   { yok: 'RN 1.3: Achievements ekranı yok' },
-  highwayPass:    { yok: 'RN 1.3: Highway Pass ekranı yok' },
-  liveEvents:     { yok: 'RN 1.3: Live Events ekranı yok' },
-  vip:            { yok: 'RN 1.3: VIP ekranı yok' },
-  orders:         { yok: 'RN 1.3: Order Hub ekranı yok (LimitOrderScreen = MY ORDERS)' },
-  clash:          { yok: 'RN 1.3: Clash ekranı yok' },
+  streakHub:      { bos: 'RN 1.3: Streak Hub ekranı yok' },
+  dailyChallenge: { bos: 'RN 1.3: Daily Challenge ekranı yok' },
+  achievements:   { bos: 'RN 1.3: Achievements ekranı yok' },
+  highwayPass:    { bos: 'RN 1.3: Highway Pass ekranı yok' },
+  liveEvents:     { bos: 'RN 1.3: Live Events ekranı yok' },
+  vip:            { bos: 'RN 1.3: VIP ekranı yok' },
+  orders:         { bos: 'RN 1.3: Order Hub ekranı yok (LimitOrderScreen = MY ORDERS)' },
+  clash:          { bos: 'RN 1.3: Clash ekranı yok' },
   fightArena:     kilitli('FightArena'),        // Classic'te kilitli modül: LockScreen (bugünkü davranış)
   rift:           { rota: 'MineRift' },
-  sefer:          { yok: 'RN 1.3: Sefer ekranı yok' },
-  hunt:           { yok: 'RN 1.3: Hunt ekranı yok' },
-  honestPart:     { yok: 'RN 1.3: Proving Ledger ekranı yok' },
-  games:          { yok: 'RN 1.3: Games Hub ekranı yok' },
-  tutorials:      { yok: 'RN 1.3: Tutorials ekranı yok' },
+  sefer:          { bos: 'RN 1.3: Sefer ekranı yok' },
+  hunt:           { bos: 'RN 1.3: Hunt ekranı yok' },
+  honestPart:     { bos: 'RN 1.3: Proving Ledger ekranı yok' },
+  games:          { bos: 'RN 1.3: Games Hub ekranı yok' },
+  tutorials:      { bos: 'RN 1.3: Tutorials ekranı yok' },
   settings:       profil('Settings'),
   notifications:  profil('Notifications'),
   signal:         modul('signal'),
@@ -66,55 +75,94 @@ export const YOL_TABLOSU: Tablo = {
   lfaPlay:        { rota: 'LFAMiniScreen' },
   lfaEquipment:   { rota: 'LfaEquipment' },
   lfaLaser:       { rota: 'LFALaserScreen' },
-  dojoHome:       { yok: 'RN 1.3: Dōjō Home ekranı yok' },
-  packs:          { yok: 'RN 1.3: Packs sekmesi yok (satın alma sheet ile, A-4)' },
+  dojoHome:       { bos: 'RN 1.3: Dōjō Home ekranı yok' },
+  packs:          { bos: 'RN 1.3: Packs sekmesi yok (satın alma sheet ile, A-4)' },
+  // M1-E · E-2: TRUE MIND iOS'ta Activity'nin `TrueMindCard` çıpası; RN Activity'de o kart yok.
+  trueMind:       { bos: 'RN 1.3: Activity ekranında TRUE MIND kartı yok (iOS: Activity çıpası)' },
+  // M2 I3-k: Workshop PACKS = SK açık oranlı paketler (mağaza `packs` çekmecede kalır).
+  skPacks:        { bos: 'RN: SK açık oranlı paketler ekranı yok (iOS SKPaketlerKoku)', bilgi: 'packs.odds' },
   // ── rayda olmayan, çekmecede olanlar ──────────────────────────────────
   profile:              profil('ProfileScreen'),
   accountInfo:          profil('AccountInfo'),
   trade:                { rota: 'ModulePro' },  // RN "Trade" = TerminalPro (ModulePro)
   friends:              profil('Friends'),
-  worldChat:            { yok: 'RN 1.3: World Chat ekranı yok' },
-  dmInbox:              { yok: 'RN 1.3: DM ekranı yok' },
+  worldChat:            { bos: 'RN 1.3: World Chat ekranı yok' },
+  dmInbox:              { bos: 'RN 1.3: DM ekranı yok' },
   market:               modul('crypto'),        // Classic çekmecesi: Market → activeModule 'crypto'
   history:              { rota: 'LastTransactionScreen' },
   pnlAnalysis:          { rota: 'PnlAnalysis' },
-  dayLedger:            { yok: 'RN 1.3: Day Ledger yok' },
-  recordHall:           { yok: 'RN 1.3: Record Hall yok' },
-  kazanimDolabi:        { yok: 'RN 1.3: Locker yok' },
-  kazanimSicili:        { yok: 'RN 1.3: Sicil yok' },
-  kanitKozmetikleri:    { yok: 'RN 1.3: Proof Skins yok' },
-  rewards:              { yok: 'RN 1.3: Rewards ekranı yok' },
-  userStats:            { yok: 'RN 1.3: Stats ekranı yok' },
-  showcaseManagement:   { yok: 'RN 1.3: Showcase yok' },
-  stanceChamber:        { yok: 'RN 1.3: Stance Chamber yok' },
+  dayLedger:            { bos: 'RN 1.3: Day Ledger yok' },
+  recordHall:           { bos: 'RN 1.3: Record Hall yok' },
+  kazanimDolabi:        { bos: 'RN 1.3: Locker yok' },
+  kazanimSicili:        { bos: 'RN 1.3: Sicil yok' },
+  kanitKozmetikleri:    { bos: 'RN 1.3: Proof Skins yok' },
+  rewards:              { bos: 'RN 1.3: Rewards ekranı yok' },
+  userStats:            { bos: 'RN 1.3: Stats ekranı yok' },
+  showcaseManagement:   { bos: 'RN 1.3: Showcase yok' },
+  stanceChamber:        { bos: 'RN 1.3: Stance Chamber yok' },
   myOrders:             { rota: 'LimitOrderScreen' },
   terminalCaravan:      modul('caravan'),
-  subscriptionStatus:   { yok: 'RN 1.3: abonelik durumu sheet ile (A-4), ekran yok' },
-  purchaseSubscriptions:{ yok: 'RN 1.3: abonelik satın alma sheet ile (A-4), ekran yok' },
-  purchaseGold:         { yok: 'RN 1.3: gold satın alma ekranı yok (A-4 TOPUP)' },
-  notificationsSettings:{ yok: 'RN 1.3: bildirim ayarları ekranı yok' },
-  graphicsSettings:     { yok: 'RN 1.3: grafik ayarları ekranı yok' },
+  subscriptionStatus:   { bos: 'RN 1.3: abonelik durumu sheet ile (A-4), ekran yok' },
+  purchaseSubscriptions:{ bos: 'RN 1.3: abonelik satın alma sheet ile (A-4), ekran yok' },
+  purchaseGold:         { bos: 'RN 1.3: gold satın alma ekranı yok (A-4 TOPUP)' },
+  notificationsSettings:{ bos: 'RN 1.3: bildirim ayarları ekranı yok' },
+  graphicsSettings:     { bos: 'RN 1.3: grafik ayarları ekranı yok' },
   chooseLanguage:       profil('LanguageSelect'),
   privacyPolicy:        { rota: 'PrivacyPolicy' },
   termsOfUse:           { rota: 'TermsOfUse' },
-  updatePassword:       { yok: 'RN 1.3: şifre değiştirme ekranı yok' },
-  onboarding:           { yok: 'RN 1.3: Onboarding yalnız Auth yığınında; girişliyken ulaşılmaz' },
+  updatePassword:       { bos: 'RN 1.3: şifre değiştirme ekranı yok' },
+  onboarding:           { bos: 'RN 1.3: Onboarding yalnız Auth yığınında; girişliyken ulaşılmaz' },
+  // ── M3 yüzeyleri (iOS I4-K boş kök; ⓘ kimliği iOS kökününki) ─────────────
+  arcade:               { bos: 'RN: SK Arcade ekranı yok (iOS SKArcadeKoku)', bilgi: 'arcade.page' },
+  events:               { bos: 'RN: SK Events ekranı yok (iOS SKEventsKoku)', bilgi: 'events.page' },
+  manipulation:         { bos: 'RN: SK Manipulation ekranı yok (iOS SKManipulationEkrani)', bilgi: 'manip.page' },
+  tokenLaunch:          { bos: 'RN: SK Token Launch ekranı yok (iOS SKTokenLaunchEkrani)', bilgi: 'launch.page' },
+  council:              { bos: 'RN: SK Council ekranı yok (iOS SKCouncilKoku)', bilgi: 'council.page' },
+  vote:                 { bos: 'RN: SK Vote ekranı yok (iOS SKVoteKoku)', bilgi: 'vote.page' },
+  hallOfChampions:      { bos: 'RN: SK Hall of Champions ekranı yok (iOS SKHallOfChampionsKoku)', bilgi: 'hall.page' },
+  transparency:         { bos: 'RN: SK Transparency ekranı yok (iOS SKTransparencyKoku)', bilgi: 'transparency.page' },
+  inviteGift:           { bos: 'RN: SK Invite & Gift ekranı yok (iOS SKInviteGiftKoku)', bilgi: 'invite.page' },
+  // ── M4 yüzeyleri (iOS I5-0 boş kök) ─────────────────────────────────────
+  lfk:                  { bos: 'RN: SK LFK sayfası yok (iOS SKLfkKoku)', bilgi: 'lfa.page' },
+  laser:                { bos: 'RN: SK Laser ekranı yok (iOS SKLaserKoku; RN LFALaserScreen = Dōjō LFA LASER)', bilgi: 'lfa.reflex' },
+  lsa:                  { bos: 'RN: SK LSA ekranı yok (iOS SKLsaKoku)', bilgi: 'lfa.focus' },
+  // RN `MergeFallScreen` Classic'in Unity oyunudur; SK MERGE FALL ayrı ekran (iOS SKMergeFallEkrani).
+  mergeFall:            { bos: 'RN: SK Merge Fall ekranı yok (iOS SKMergeFallKoku)', bilgi: 'mf.page' },
+  arenaDuel:            { bos: 'RN: SK Arena düellosu yok (iOS SKArenaDuelKoku)', bilgi: 'arena.duel' },
+  arenaRoyale:          { bos: 'RN: SK PVP Royale yok (iOS SKArenaRoyaleKoku)', bilgi: 'arena.royale' },
+  // iOS kökü de ⓘ'siz (`bilgi: nil`): sayfa iOS'a bağlanınca burası da bağlanır.
+  btcFall:              { bos: 'RN: SK BTC Fall ekranı yok (iOS SKBtcFallKoku)' },
 };
 
+/** RN'de bugün ekranı olan varış; boş köklü yolda `null`. */
 export const rnHedefi = (yol: SkYol): SkRnHedefi => {
   const h = YOL_TABLOSU[yol];
-  if (!h || 'yok' in h) return null;
+  if (!h || 'bos' in h) return null;
   return h;
 };
 
-/** Bu yol Android'de bugün gidilebilir mi (çip/satır çizilir mi). */
-export const yolHazirMi = (yol: SkYol): boolean => rnHedefi(yol) !== null;
+/** Yol Android'de henüz ekransızsa boş kökün tanımı. */
+export const bosKok = (yol: SkYol): SkBosKokHedefi | undefined => {
+  const h = YOL_TABLOSU[yol];
+  return h && 'bos' in h ? h : undefined;
+};
 
-/** iOS `SKYol.yurut(_:)` — adı bilinen bir yere gitmek. */
+/** Bu yolun Android'de bugün GERÇEK bir ekranı var mı (ⓘ LIVE VALUES "ALREADY BUILT"). */
+export const yolEkraniVarMi = (yol: SkYol): boolean => rnHedefi(yol) !== null;
+
+/**
+ * iOS `SKYol.yurut(_:)` — adı bilinen bir yere gitmek. Her yol bir yere çıkar:
+ * ekranı varsa o ekran, yoksa itilen boş kök (`SkBosKok`, kendi başlığıyla).
+ */
 export const yolYurut = (yol: SkYol, navigation: NavigationProp<any>): boolean => {
+  const nav = navigation.navigate as (ad: string, p?: object) => void;
   const h = rnHedefi(yol);
-  if (!h) return false;
+  if (!h) {
+    if (!bosKok(yol)) return false; // tabloda yok: test kırmızı, uydurma varış yok
+    nav(BOS_KOK_ROTASI, { yol });
+    return true;
+  }
   h.once?.();
-  (navigation.navigate as (ad: string, p?: object) => void)(h.rota, h.params);
+  nav(h.rota, h.params);
   return true;
 };

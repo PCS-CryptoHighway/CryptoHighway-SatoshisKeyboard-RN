@@ -1,0 +1,78 @@
+{
+ "grup": "hall",
+ "dil": "en",
+ "sayfalar": {
+  "hall.page": {
+   "baslik": "Hall of Champions",
+   "zincir": "on-chain",
+   "nedir": "The season winners of the two individual lanes, written permanently.",
+   "nasil": [
+    "Trade PnL average and account %: each season’s first place is written in the hall. Design, not in the game yet: the on-chain record.",
+    "The team champion doesn’t enter; the hall honors individual skill.",
+    "It gives no power or access, only recognition."
+   ],
+   "prototip": "Seasons of 60 days on the game server; Season 1 starts on the first day the hall runs. Champions come only from the real ranked lanes; until those lanes run, a season closes without a champion and says why.",
+   "urun": "On-chain record.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.season": {
+   "baslik": "Seasons",
+   "zincir": "both",
+   "nedir": "Seasons run on top of the daily, weekly, monthly and all-time lanes.",
+   "nasil": [
+    "A season lasts two or three months.",
+    "Design, not in the game yet: at its end, a large KEYS reward on top of the daily distribution, a special NFT and a permanent badge.",
+    "The season KEYS reward waits seven days for disputes; daily, weekly and monthly rewards are paid at the cutoff.",
+    "The winners of the two individual lanes enter the Hall of Champions."
+   ],
+   "prototip": "Seasons of 60 days on the game server, starting with Season 1; the first places of the two individual lanes enter the hall.",
+   "urun": "Rankings on the game server; the reward from the KEYS treasury program and the hall record on chain.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.record": {
+   "baslik": "Records are never deleted",
+   "zincir": "on-chain",
+   "nedir": "What happens when a champion’s cheating comes out later.",
+   "nasil": [
+    "The record stays in place and a disqualification note is added next to it.",
+    "The company proposes the note with evidence from the open records; the council approves it on chain. Neither can add it alone.",
+    "The runner-up is added as that season’s champion."
+   ],
+   "prototip": "Hall lines on the game server are never deleted; a champion’s line stays even if the account is deleted. Design, not in the game yet: disqualification notes and council approval.",
+   "urun": "On-chain note and approval.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.dispute": {
+   "baslik": "Seven-day dispute window",
+   "zincir": "on-chain",
+   "nedir": "The season KEYS reward waits seven days.",
+   "nasil": [
+    "If cheating is proven and the council approves in time, the reward goes to the player who earned it.",
+    "If no approval comes, it goes to the champion.",
+    "Daily, weekly and monthly rewards are paid at the cutoff, straight away."
+   ],
+   "prototip": "Design, not in the game yet: the season KEYS reward and its dispute window; nothing is paid or held today.",
+   "urun": "Treasury program, written before the treasury is locked.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.design": {
+   "baslik": "The champion’s cosmetic",
+   "zincir": "both",
+   "nedir": "The two individual season champions each design a cosmetic for the next season.",
+   "nasil": [
+    "Concept, color, name and story are theirs; the game’s designers draw it in amber phosphor.",
+    "It enters the binding cosmetic vote as a candidate next to the council’s options.",
+    "If chosen, everyone can earn it that season, with the champion’s name on it.",
+    "The champion gets no share of sales."
+   ],
+   "prototip": "Design, not in the game yet: champions’ designs. A champion’s design can enter a cosmetic vote only through the owner’s written proposal list.",
+   "urun": "Player vote and the season’s cosmetics.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+  }
+ }
+}

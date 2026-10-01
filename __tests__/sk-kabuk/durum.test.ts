@@ -17,7 +17,7 @@ import { kuculmeKarari, ustKaymaKirp } from '../../src/sk/kabuk/kaydirma';
 beforeEach(async () => {
   await AsyncStorage.clear();
   useSkDurum.setState({
-    mod: 'fun', altPil: { train: 'lessons', keyboard: 'workshop', signal: 'signals' }, proCoin: 'BTC',
+    mod: 'fun', altPil: { train: 'lessons', keyboard: 'workshop', signal: 'signals' }, proCoin: 'BTC', proPiyasa: 'BTC', rayCipi: {},
     dunya: 'terminal', tekrarBasis: { terminal: 0, train: 0, keyboard: 0, signal: 0, pro: 0 },
     tepeye: { terminal: 0, train: 0, keyboard: 0, signal: 0, pro: 0 }, cekmeceAcik: false,
     sonDunyaDegisimi: undefined, sonTekrarBasis: {},
@@ -66,6 +66,35 @@ test('Pro: kendi tuşu coin döngüsü BTC→ETH→SOL→BTC (frenlenmez)', () =
   expect(useSkDurum.getState().proCoin).toBe('SOL');
   expect(s.kendiTusu('pro', true, 200)).toBe('coin');
   expect(useSkDurum.getState().proCoin).toBe('BTC');
+});
+
+test('Pro piyasa pili: pil coinin piyasasını seçer (kayıt yok); coin dönünce piyasa coine döner', async () => {
+  const s = useSkDurum.getState();
+  s.pilSec('pro', 'PAXG'); // BTC'deyken PAXG BTC'nin pilinde değil → yok sayılır
+  expect(useSkDurum.getState().pilDegeri('pro')).toBe('BTC');
+  s.coinDondur();
+  expect(useSkDurum.getState().proCoin).toBe('ETH');
+  expect(useSkDurum.getState().pilDegeri('pro')).toBe('ETH');
+  expect(await AsyncStorage.getItem('sk_pil_pro')).toBe('ETH');
+  useSkDurum.getState().pilSec('pro', 'PAXG');
+  expect(useSkDurum.getState().pilDegeri('pro')).toBe('PAXG');
+  expect(useSkDurum.getState().proCoin).toBe('ETH'); // coin değişmez
+  expect(await AsyncStorage.getItem('sk_pil_pro')).toBe('ETH'); // piyasa oturum tercihi
+  useSkDurum.getState().coinDondur();
+  expect([useSkDurum.getState().proCoin, useSkDurum.getState().pilDegeri('pro')]).toEqual(['SOL', 'SOL']);
+  useSkDurum.getState().pilSec('pro', 'KEY');
+  expect(useSkDurum.getState().pilDegeri('pro')).toBe('KEY');
+});
+
+test('rayCipi: çip dünya içinde açılır; pil değişince düşer (rayın köküne dön)', () => {
+  const s = useSkDurum.getState();
+  s.cipSec('terminal', 'ARCADE');
+  expect(useSkDurum.getState().rayCipi.terminal).toBe('ARCADE');
+  s.pilSec('terminal', 'ranked');
+  expect(useSkDurum.getState().rayCipi.terminal).toBeUndefined();
+  s.cipSec('keyboard', 'COUNCIL');
+  s.cipSec('keyboard', undefined);
+  expect(useSkDurum.getState().rayCipi.keyboard).toBeUndefined();
 });
 
 test('çift dokunuş: dünya değişiminden 0,4 sn içinde kendi tuşu = yalnız tepeye', () => {

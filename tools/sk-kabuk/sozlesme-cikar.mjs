@@ -3,11 +3,14 @@
  * SK kabuk SÖZLEŞMESİ — iOS Swift'ten JSON'a (A-10, 2026-09-28).
  *
  * Tek kaynak iOS'tur (ANDROID-MIMARI-NOTU §2.1: "`SKDunya.swift` sözleşmesi =
- * tek kaynak"). Bu betik üç Swift dosyasını SALT OKUR ve
+ * tek kaynak"). Bu betik dört Swift dosyasını SALT OKUR ve
  * `src/sk/kabuk/sozlesme/skDunya.json`u yazar:
- *   · SKYol.swift            → 60 `case` (yol adları, sırasıyla)
- *   · SKDunya.swift          → 5 dünya · 5 pil · 9 ray · 61 çip (ad + hedef)
+ *   · SKYol.swift            → 78 `case` (yol adları, sırasıyla; M2/M3/M4 dahil)
+ *   · SKDunya.swift          → 5 dünya · 5 pil · 9 ray · 60 çip (ad + hedef)
+ *                              + Pro piyasa tablosu (`proPiyasalari`, M1-E · E-2)
  *   · SKCekmeceIcerigi.swift → çekmecenin rayda olmayan satırları
+ *   · SK/Ekranlar/SKRayKoku.swift → DÜNYA İÇİNDE açılan ray çiplerinin yolları
+ *     (M3 · I4-A: çip dokunuşu itmez, dünyanın kökünü değiştirir)
  *
  * Neden JSON, neden elle yazılmış TS değil: liste bir KARARDIR (plan §0.3),
  * elle kopyalanırsa bir gün ayrışır ve kimse fark etmez. JSON üretilir, nöbet
@@ -29,8 +32,8 @@ const DOGRULA = args.includes('--dogrula');
 const HEDEF = resolve(KOK, 'src/sk/kabuk/sozlesme/skDunya.json');
 const KABUK = resolve(IOS, 'CryptoHighway/SK/Kabuk');
 
-const oku = ad => {
-  const yol = resolve(KABUK, ad);
+const oku = (ad, kat = KABUK) => {
+  const yol = resolve(kat, ad);
   if (!existsSync(yol)) {
     console.error(`⚪ ölçülemedi: ${yol} yok`);
     process.exit(2);
@@ -85,13 +88,32 @@ for (const m of ikonGovde.matchAll(/case \.([a-z]+):\s*return\s+(.+)$/gm)) {
 
 // pil — `case .dunya:` → `SKPil(secenekler: [...], bilgiKimligi: "...")`
 const pilGovde = dunyaKaynak.slice(dunyaKaynak.indexOf('var pil: SKPil'), dunyaKaynak.indexOf('struct SKCip'));
+const secenekOku = parca =>
+  [...parca.matchAll(/anahtar:\s*"([^"]+)",\s*etiket:\s*"([^"]+)"/g)].map(m => ({ anahtar: m[1], etiket: m[2] }));
+
+// Pro PİYASA pili (M1-E · E-2): `static let proPiyasalari = [("BTC", [...]), ...]`
+// — coin tekrar basışla döner, pil o coinin piyasalarını gösterir.
+const ppB = dunyaKaynak.indexOf('static let proPiyasalari');
+if (ppB < 0) throw new Error('proPiyasalari yok');
+const ppGovde = dunyaKaynak.slice(dunyaKaynak.indexOf('=', ppB), dunyaKaynak.indexOf('\n    ]', ppB));
+const proPiyasalari = [...ppGovde.matchAll(/\("([A-Z]+)",\s*\[([\s\S]*?)\]\)/g)]
+  .map(m => ({ coin: m[1], piyasalar: secenekOku(m[2]) }));
+const proBilgi = /proPili\(coin: String\)[\s\S]*?bilgiKimligi:\s*"([^"]+)"/.exec(dunyaKaynak);
+
 const piller = {};
 for (const d of dunyalar) {
   const b = pilGovde.indexOf(`case .${d}:`);
+  const sonraki = pilGovde.indexOf('case .', b + 1);
+  const dal = pilGovde.slice(b, sonraki < 0 ? undefined : sonraki);
+  if (/Self\.proPili\(coin:\s*Self\.proPiyasalari\[0\]\.coin\)/.test(dal)) {
+    // Sabit giriş = açılış coin'inin pili (iOS `pil` → `proPili(coin: ilk)`).
+    piller[d] = { secenekler: proPiyasalari[0].piyasalar, bilgiKimligi: proBilgi[1] };
+    continue;
+  }
   const s = pilGovde.indexOf('bilgiKimligi:', b);
   const parca = pilGovde.slice(b, pilGovde.indexOf(')', s));
   piller[d] = {
-    secenekler: [...parca.matchAll(/anahtar:\s*"([^"]+)",\s*etiket:\s*"([^"]+)"/g)].map(m => ({ anahtar: m[1], etiket: m[2] })),
+    secenekler: secenekOku(parca),
     bilgiKimligi: /bilgiKimligi:\s*"([^"]+)"/.exec(parca)[1],
   };
 }
@@ -143,11 +165,31 @@ for (const m of bolumGovde.matchAll(/\.init\(baslik:\s*"([^"]+)",\s*satirlar:\s*
   });
 }
 
+// ── Dünya içinde açılan ray çipleri (SKRayKoku) ──────────────────────────
+const rayKokKaynak = kod(oku('SKRayKoku.swift', resolve(IOS, 'CryptoHighway/SK/Ekranlar')));
+const kumeOku = ad => {
+  const m = new RegExp(`static let ${ad}: Set<SKYol> = \\[([^\\]]*)\\]`).exec(rayKokKaynak);
+  if (!m) throw new Error(`SKRayKoku.${ad} yok`);
+  return [...m[1].matchAll(/\.([a-zA-Z0-9_]+)/g)].map(x => x[1]);
+};
+const ekranB = rayKokKaynak.indexOf('private static let ekranlar');
+const ekranGovde = rayKokKaynak.slice(rayKokKaynak.indexOf('[', ekranB), rayKokKaynak.indexOf('\n    ]', ekranB));
+const chEkranlari = [...ekranGovde.matchAll(/^\s*\.([a-zA-Z0-9_]+):/gm)].map(m => m[1]);
+if (!/icerideAcilanlar: Set<SKYol> = m3Kokleri\.union\(m4Kokleri\)\.union\(ekranlar\.keys\)/.test(rayKokKaynak)) {
+  throw new Error('SKRayKoku.icerideAcilanlar birleşimi değişti — üretici güncellenmeli');
+}
+const icerideAcilanlar = { m3: kumeOku('m3Kokleri'), m4: kumeOku('m4Kokleri'), chEkranlari };
+for (const y of Object.values(icerideAcilanlar).flat()) {
+  if (!yollar.includes(y)) throw new Error(`SKRayKoku bilinmeyen yol: ${y}`);
+}
+
 const sozlesme = {
-  _kaynak: 'IOS/CryptoHighway/SK/Kabuk/{SKYol,SKDunya,SKCekmeceIcerigi}.swift — üretilir, elle düzenlenmez (tools/sk-kabuk/sozlesme-cikar.mjs)',
+  _kaynak: 'IOS/CryptoHighway/SK/{Kabuk/SKYol,Kabuk/SKDunya,Kabuk/SKCekmeceIcerigi,Ekranlar/SKRayKoku}.swift — üretilir, elle düzenlenmez (tools/sk-kabuk/sozlesme-cikar.mjs)',
   dunyalar: dunyalar.map(d => ({ ad: d, m0Konum: m0Konum[d], yigin: yigin[d], etiket: etiket[d] ?? null, ikon: ikon[d], kendiTusu: kendiTusu[d], pil: piller[d], ray: raySecimi[d] })),
+  proPiyasalari,
   raylar,
   yollar,
+  icerideAcilanlar,
   cekmece: { skFazlasi, bolumler },
   sayim: {
     dunya: dunyalar.length,
