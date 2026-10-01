@@ -4,7 +4,8 @@
 Kapsam: `src/screens/**` (.ts/.tsx; A-1/A-2'nin `services/` klasörleri hariç).
 Kural `src/sk/ekran/tema.ts` başlığında: `r('<rol>', K.<classic>[, α])`.
 Üç desen sayılır (yorumlar atlanır):
-  ham_renk        — '#RRGGBB' / rgb() / rgba() / hsl() yazımı
+  ham_renk        — '#RRGGBB' / rgb() / rgba() / hsl() / adlı renk ('black',
+                    "white"… renk özelliğine yazılmışsa) yazımı
   klasik_dogrudan — `COLORS.` · `theme.colors` · `theme/colors` içe aktarımı
   rolsuz_klasik   — `K.<anahtar>` rol çağrısının (`r('<rol>', K.x`) dışında
                     ya da bilinmeyen rol adıyla
@@ -30,7 +31,10 @@ if os.path.exists(TEMA):
     if m:
         ROLLER = set(re.findall(r"'(\w+)'", m.group(1)))
 
-HAM = re.compile(r"""(['"`])#[0-9a-fA-F]{3,8}\1|\b(?:rgba?|hsla?)\s*\(""")
+HAM = re.compile(
+    r"""(['"`])#[0-9a-fA-F]{3,8}\1|\b(?:rgba?|hsla?)\s*\("""
+    r"""|(?:[cC]olor|[cC]olors)\s*[:=]\s*\{?\[?\s*['"](?:black|white|red|green|blue|gray|grey|yellow|orange|purple|gold|cyan|magenta|pink)['"]"""
+)
 KLASIK = re.compile(r"\bCOLORS\.|\btheme\.colors\b|theme/colors['\"]")
 K_HER = re.compile(r"\bK\.(\w+)")
 K_ROLLU = re.compile(r"\br\(\s*'(\w+)'\s*,\s*K\.(\w+)")
@@ -112,6 +116,10 @@ MUTASYONLAR = [
     ("// eski: '#FFFFFF' COLORS.white", set()),
     ("/* '#000' */ x", set()),
     ("const s = 'rank #12';", set()),
+    ("backgroundColor: 'black',", {"ham_renk"}),
+    ('tintColor="white"', {"ham_renk"}),
+    ("const ad = 'white';", set()),
+    ("borderColor: 'transparent'", set()),
 ]
 
 
