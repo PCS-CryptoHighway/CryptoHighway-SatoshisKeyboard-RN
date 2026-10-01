@@ -36,7 +36,7 @@ export const isoMs = (iso: string): number | null => {
 /** Kalan saniye (`Int(end - now)`, sıfıra doğru kırpılır); çözülemezse `null`. */
 export const kalanSaniye = (iso: string, simdi: number = Date.now()): number | null => {
   const son = isoMs(iso);
-  return son === null ? null : Math.trunc((son - simdi) / 1000);
+  return son === null ? null : Math.trunc((son - simdi) / 1000) || 0; // -0 → 0
 };
 
 /** "2d 6h" / "2h 11m" — `TimeWindow.ledger`. */
