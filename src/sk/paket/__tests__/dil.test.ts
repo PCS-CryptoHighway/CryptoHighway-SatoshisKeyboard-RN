@@ -1,0 +1,63 @@
+/**
+ * A-24 · dil: koddaki her `paketT('sk.paket.*', varsayılan)` anahtarı EN ve
+ * TR tablosunda var; varsayılan metin EN tablosuyla aynı (iOS `value:` =
+ * `en.lproj`); EN ve TR aynı anahtar kümesi; tablo iOS'tan kaymadı
+ * (`araclar/ayna.mjs --dogrula`, iOS deposu yoksa ÖLÇÜLEMEDİ).
+ */
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
+import en from '../dil/en.json';
+import tr from '../dil/tr.json';
+
+const PAKET = path.resolve(__dirname, '..');
+const urun = fs
+  .readdirSync(PAKET)
+  .filter(f => /\.(ts|tsx)$/.test(f))
+  .map(f => fs.readFileSync(path.join(PAKET, f), 'utf8'))
+  .join('\n');
+
+/** `paketT('k', 'v')` + tablo biçimli `['k', 'v']` çiftleri (hata tablosu). */
+const cagrilar = [
+  ...urun.matchAll(/paketT\(\s*'(sk\.paket\.[^']+)',\s*'((?:[^'\\]|\\.)*)'\s*\)/g),
+  ...urun.matchAll(/\[\s*'(sk\.paket\.[^']+)',\s*'((?:[^'\\]|\\.)*)'\s*\]/g),
+].map(m => ({ anahtar: m[1], varsayilan: m[2].replace(/\\'/g, "'") }));
+
+describe('SK paket dili', () => {
+  it('kodda en az 40 sabit anahtar okunuyor (tarayıcı boş değil)', () => {
+    expect(new Set(cagrilar.map(c => c.anahtar)).size).toBeGreaterThanOrEqual(40);
+  });
+
+  it('her anahtar EN ve TR tablosunda var', () => {
+    const eksik = cagrilar.filter(c => !(c.anahtar in en) || !(c.anahtar in tr)).map(c => c.anahtar);
+    expect(eksik).toEqual([]);
+  });
+
+  it('varsayılan metin EN tablosuyla aynı (ikinci bir metin doğmaz)', () => {
+    const fark = cagrilar
+      .filter(c => (en as Record<string, string>)[c.anahtar] !== c.varsayilan)
+      .map(c => `${c.anahtar}: kod "${c.varsayilan}" ≠ en "${(en as Record<string, string>)[c.anahtar]}"`);
+    expect(fark).toEqual([]);
+  });
+
+  it('nadirlik anahtarları (dinamik) dört nadirliğin hepsini kapsıyor', () => {
+    for (const n of ['common', 'rare', 'epic', 'relic']) {
+      expect(en).toHaveProperty([`sk.paket.nadirlik.${n}`]);
+      expect(tr).toHaveProperty([`sk.paket.nadirlik.${n}`]);
+    }
+  });
+
+  it('EN ve TR aynı anahtar kümesi', () => {
+    expect(Object.keys(tr).sort()).toEqual(Object.keys(en).sort());
+  });
+
+  const ayna = spawnSync('node', [path.join(PAKET, 'araclar/ayna.mjs'), '--dogrula'], { encoding: 'utf8' });
+  const olculdu = ayna.status !== 2;
+  (olculdu ? it : it.skip)(
+    olculdu ? 'tablo iOS origin/sk Localizable.strings ile birebir (ayna --dogrula)' : 'ayna — ÖLÇÜLEMEDİ: iOS deposu yok',
+    () => {
+      expect(`${ayna.stdout}${ayna.stderr}`).not.toMatch(/🔴/);
+      expect(ayna.status).toBe(0);
+    },
+  );
+});
