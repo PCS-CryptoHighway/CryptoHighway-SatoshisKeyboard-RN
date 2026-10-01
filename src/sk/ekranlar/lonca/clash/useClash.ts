@@ -92,14 +92,17 @@ export const useClashLobisi = (eslesti: (clashId: string) => void) => {
     })),
   });
 
-  // Kuyruk durumu sessiz DEĞİL (iOS `kuyrukDurumu()` hata basar). iOS'ta HER
-  // başarılı okuma (sessiz olanlar dahil) hatayı siler; aynısı.
+  // Kuyruk durumu sessiz DEĞİL (iOS `kuyrukDurumu()` hata basar).
+  // ⚠ iOS'ta HER başarılı okuma (sessiz olanlar dahil) hatayı siler — dört
+  // istek aynı anda gittiği için hangisinin SON bittiğine bağlı bir yarış:
+  // kuyruk düşüp sıralama sonra dönerse hata hiç görünmez. Android hatayı
+  // KENDİ kaynağı (kuyruk) ya da bir eylem başarılı olunca siler.
   useEffect(() => {
     if (kuyruk.error) setHata(hataMetni(kuyruk.error));
   }, [kuyruk.error, kuyruk.errorUpdatedAt]);
   useEffect(() => {
-    if (kuyruk.dataUpdatedAt || liste.dataUpdatedAt || siralama.dataUpdatedAt) setHata(null);
-  }, [kuyruk.dataUpdatedAt, liste.dataUpdatedAt, siralama.dataUpdatedAt]);
+    if (kuyruk.dataUpdatedAt) setHata(null);
+  }, [kuyruk.dataUpdatedAt]);
 
   // iOS `.onAppear`: odaklanınca bir kez oku.
   useFocusEffect(
