@@ -20,6 +20,7 @@ import {
   horizontalScale,
 } from '../../../utils/metrics';
 import { AdminUserDetail, AdminWallet } from './types';
+import { fromMemoryCore } from '../../../services/profile/wallet.wire';
 
 const UserDetailScreen = () => {
   const r = useRenk();
@@ -41,7 +42,8 @@ const UserDetailScreen = () => {
       setLoading(true);
       const [userRes, walletRes] = await Promise.all([
         apiClient.get<AdminUserDetail>(`/users/${userId}`),
-        apiClient.get<AdminWallet>(`/users/${userId}/wallet`),
+        // Sunucuda cüzdanın adı memory core (A-1 sözleşmesi); çeviri tek yerde.
+        apiClient.get<Record<string, unknown>>(`/users/${userId}/memory-core`),
       ]);
 
       if (userRes.error) {
@@ -52,7 +54,7 @@ const UserDetailScreen = () => {
 
       const userData = userRes.data;
       setUser(userData);
-      setWallet(walletRes.data ?? null);
+      setWallet(walletRes.data ? fromMemoryCore(walletRes.data) : null);
 
       // Extract existing roles
       // Backend returns roles as string[] or object[]. Handle both.
