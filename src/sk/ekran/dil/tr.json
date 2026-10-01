@@ -37,5 +37,8 @@
   "activity.sade.more.a11y": "Bütün kartları göster",
   "sk.m3.durum.offline": "ÇEVRİMDIŞI · BAĞLI DEĞİL",
   "sk.m3.durum.bos": "BOŞ · HENÜZ KAYIT YOK",
-  "sk.m3.durum.kapali": "BU SUNUCUDA AÇIK DEĞİL"
+  "sk.m3.durum.kapali": "BU SUNUCUDA AÇIK DEĞİL",
+  "Barbell Strategy Required": "Barbell Stratejisi Gerekli",
+  "Activate Barbell in Wallet to start trading.": "Trading başlatmak için Cüzdan'dan Barbell'i aktif et.",
+  "Wallet": "Cüzdan"
 }

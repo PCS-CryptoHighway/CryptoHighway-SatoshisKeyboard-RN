@@ -17,6 +17,11 @@ export const useStyles = ekranStili(r => ({
     backgroundColor: r('kart', K.h00917D),
     borderRadius: moderateScale(14),
   },
+  baslikSatiri: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontalScale(6),
+  },
   leftColumn: {
     justifyContent: 'center',
   },

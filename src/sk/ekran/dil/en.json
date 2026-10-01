@@ -37,5 +37,8 @@
   "activity.sade.more.a11y": "Show all cards",
   "sk.m3.durum.offline": "OFFLINE · NOT CONNECTED",
   "sk.m3.durum.bos": "EMPTY · NO ENTRIES YET",
-  "sk.m3.durum.kapali": "NOT OPEN ON THIS SERVER"
+  "sk.m3.durum.kapali": "NOT OPEN ON THIS SERVER",
+  "Barbell Strategy Required": "Barbell Strategy Required",
+  "Activate Barbell in Wallet to start trading.": "Activate Barbell in Wallet to start trading.",
+  "Wallet": "Wallet"
 }

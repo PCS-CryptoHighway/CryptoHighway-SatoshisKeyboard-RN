@@ -11,11 +11,14 @@ import { useStyles } from './styles';
 import LFA from '../../../../components/LFA/LFA';
 import { useTranslation } from 'react-i18next';
 import { useLFAStore } from '../../../../store/LFA/LFAStore';
-import { useRenk } from '../../../../sk/ekran/tema';
+import { useRenk, useSkIcinde } from '../../../../sk/ekran/tema';
+import { SkBilgiDugmesi } from '../../../../sk/bilgi/SkBilgiDugmesi';
 import { K } from '../../../../sk/ekran/klasik';
 
 const LfaCard = () => {
   const r = useRenk();
+  // SK: iki katman — açıklama cümlesi yüzeyden kalkar, ⓘ `ch.activity.lfa`ya gider.
+  const sk = useSkIcinde();
   const styles = useStyles();
   const { t } = useTranslation();
   const combo = useLFAStore(state => state.combo);
@@ -108,7 +111,14 @@ const LfaCard = () => {
     <View style={styles.container}>
       <View style={styles.leftColumn}>
         {combo === 0 ? (
-          <Text style={styles.title}>Instant Click.</Text>
+          sk ? (
+            <View style={styles.baslikSatiri}>
+              <Text style={styles.title}>Instant Click.</Text>
+              <SkBilgiDugmesi kimlik="ch.activity.lfa" />
+            </View>
+          ) : (
+            <Text style={styles.title}>Instant Click.</Text>
+          )
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
             <Animated.Text style={[styles.title, laserFocusAnimatedStyle]}>
@@ -129,9 +139,11 @@ const LfaCard = () => {
         )}
         
         {combo === 0 ? (
-          <Text style={styles.description}>
-            {t('activity.instantComboDescription')}
-          </Text>
+          sk ? null : (
+            <Text style={styles.description}>
+              {t('activity.instantComboDescription')}
+            </Text>
+          )
         ) : (
           <Animated.Text
             style={[

@@ -4,7 +4,10 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { ekranStili } from '../../../../sk/ekran/tema';
+import { ekranStili, useSkIcinde } from '../../../../sk/ekran/tema';
+import { ekT } from '../../../../sk/ekran/dil';
+import { SkSanalDolarRozeti } from '../../../../sk/ekran/SkYuzey';
+import { SkModulKarti } from '../../../../sk/ekran/ekranlar/SkActivityKartlari';
 import { K } from '../../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { IMAGES } from '../../../../constants/images';
@@ -22,6 +25,23 @@ const CryptoMarketCard = ({ onPress }: CryptoMarketCardProps) => {
   const { data } = useMarketFeed('positions');
   // data.pages[0] contains the first page with the count.
   const count = data?.pages?.[0]?.count ?? 0;
+  const sk = useSkIcinde();
+
+  if (sk) {
+    return (
+      <SkModulKarti
+        testID="sk-activity-market"
+        baslik={t('activity.cryptoMarketCard.title')}
+        bilgi="ch.activity.market"
+        rozet={<SkSanalDolarRozeti />}
+        satir={ekT('activity.market.subtitle', 'Pro Trading · Blockchain')}
+        etiket={t('activity.cryptoMarketCard.openPositions')}
+        deger={String(count)}
+        gorsel={IMAGES.cryptoMarketBg}
+        basildi={onPress}
+      />
+    );
+  }
 
   return (
     <Pressable style={styles.container} onPress={onPress}>

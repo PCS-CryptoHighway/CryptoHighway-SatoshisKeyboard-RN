@@ -4,7 +4,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { ekranStili } from '../../../../sk/ekran/tema';
+import { ekranStili, useSkIcinde } from '../../../../sk/ekran/tema';
+import { SkModulKarti } from '../../../../sk/ekran/ekranlar/SkActivityKartlari';
 import { K } from '../../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { IMAGES } from '../../../../constants/images';
@@ -21,6 +22,21 @@ const SignalCard = ({ onPress }: SignalCardProps) => {
   const { t } = useTranslation();
   const { data } = useSignalPositions();
   const count = data?.count ?? 0;
+  const sk = useSkIcinde();
+
+  if (sk) {
+    return (
+      <SkModulKarti
+        testID="sk-activity-signal"
+        baslik={t('activity.signalCard.title')}
+        satir={t('activity.signalCard.description')}
+        etiket={t('activity.signalCard.openSignal')}
+        deger={String(count)}
+        gorsel={IMAGES.signalBg}
+        basildi={onPress}
+      />
+    );
+  }
 
   return (
     <Pressable style={styles.container} onPress={onPress}>

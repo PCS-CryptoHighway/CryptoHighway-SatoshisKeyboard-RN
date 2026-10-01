@@ -1,5 +1,6 @@
 import { View, Image, Text, ScrollView } from 'react-native';
-import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { ekranStili, useRenk, useSkIcinde } from '../../sk/ekran/tema';
+import { skDunyayaGec } from '../../sk/ekran/gezinme';
 import { K } from '../../sk/ekran/klasik';
 import { IMAGES } from '../../constants/images';
 import Spacer from '../../components/Spacer';
@@ -26,8 +27,10 @@ const ActivityScreen: React.FC = () => {
   const r = useRenk();
   const styles = useStyles();
   const { t } = useTranslation();
-  const { navigateTo } = useAppNavigation();
+  const { navigateTo, navigation } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
+  // SK: "Signal'i/Market'i aç" niyeti DÜNYA değişimidir (iOS #42), aynı yığına itme değil.
+  const sk = useSkIcinde();
 
 
   const handleOpenSignal = () => {
@@ -40,6 +43,10 @@ const ActivityScreen: React.FC = () => {
       return;
     }
     setActiveModule('signal');
+    if (sk) {
+      skDunyayaGec(navigation, 'signal');
+      return;
+    }
     navigateTo('ModuleMain');
   };
 
@@ -50,6 +57,10 @@ const ActivityScreen: React.FC = () => {
         title: config.label,
         subtitle: config.lockMessage || '',
       });
+      return;
+    }
+    if (sk) {
+      skDunyayaGec(navigation, 'pro');
       return;
     }
     setActiveModule('crypto');

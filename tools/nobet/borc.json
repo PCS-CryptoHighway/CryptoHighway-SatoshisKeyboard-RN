@@ -25,8 +25,8 @@
     "sahip": "A-1 (REST senkron B1)"
   },
   "hex_yok": {
-    "tavan": 2232,
-    "sahip": "A-12 (src/screens/** token göçü; ölçüm 2026-10-01 taban 2232 = ham_renk 322 · klasik_dogrudan 1910)",
+    "tavan": 0,
+    "sahip": "A-12 — KAPANDI 2026-10-01: 2232 → 0 (sekiz dosya grubu, sk-ekranlar). Tavan 0: src/screens'e yeni renk yazımı kırmızı.",
     "not": "r('<rol>', K.<classic>) dışında renk yok; yalnız düşer"
   }
 }
