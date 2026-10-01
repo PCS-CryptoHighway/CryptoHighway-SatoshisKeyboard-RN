@@ -1,5 +1,27 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · RN CI — kardeş repo testleri dürüst ⚪ (dal `sk-ci-kardes` ← `origin/sk-birlesim3` = `origin/sk` @ `104c411`, worktree `RN-ci-kardes`)
+
+Orkestra çipi. Sorun: CI'da yanında `../Server`, `../IOS` yok → A-2'nin 14 kardeş testi (`araliklarAynasi` 4 · `cuzdanDurtusu` 3 · `mesajSeti` 6 · `grafikVarligi` 1) her dalda 🔴, gerçek kırmızıyı gizliyordu. Ek bulgu (aynı tür): 12 dosyada **85** test kardeş yokken sessizce `it.skip` oluyor, jest nöbeti bunları hiç saymıyordu (CI'da sessiz 🟢 payı).
+
+| Ne | Dosya |
+|---|---|
+| Tek kaynak: önek `⚪ ÖLÇÜLEMEDİ`, kardeş arama (`SK_SERVER_DIR`/`SK_IOS_DIR` → `../Server`/`../IOS`), sayım, yanlış-atlama | `tools/jest/olculemedi.js` |
+| Test kapısı: `kardes` · `olcumlu`/`olcumluBlok` (klasör yoksa ⚪; klasör var dosya yok = 🔴) · `kosullu`/`kosulluBlok` (testin kendi koşulu aynen, düşerse ⚪ adıyla) · dosya başına tek konsol satırı `ÖLÇÜLEMEDİ: ../Server yok …` | `tools/jest/kardesDepo.ts` |
+| Jest raporcusu: özetin altına `⚪ ölçülemedi N (../Server yok a · ../IOS yok b)` | `tools/jest/olculemediRaporcusu.js` · `jest.config.js` |
+| Nöbet hükmü: 🔴 kırık / 0 test / çıkış ≠ 0 / **kardeşi VAR iken ⚪** · ⚪ N > 0 · 🟢; jest'in `Tests:` satırı + kırık test adları basılır | `tools/nobet/jest_hukum.js` · `jest_nobet.sh` |
+| 14'lü küme kapıya bağlandı | 4 test dosyası |
+| 85 sessiz atlama sayaca bağlandı (yalnız `(x ? it : it.skip)` ifadesi; koşullar aynen) | sefer · sezon · ayarlar ×2 · ilerleme ×2 · paket ×3 · salon · sosyal · `rest-sozlesme` |
+| Düzeneğin nöbeti (geçici klasörle; CI'da da koşar) + bu makinedeki gerçek kardeşler atlanmaz | `tools/jest/__tests__/kardesDepo.test.ts` 14/14 |
+
+**Ölçüm (yerel, kardeş var):** tsc **0** · eslint **64/226** (tavanda; değişen dosyalarda 0, düzeneğin iki kasıtlı `skip` satırı gerekçeli `eslint-disable-next-line`) · jest `Tests: 3 failed, 9 skipped, 1862 passed, 1874 total` → `🔴 jest: … ⚪ ölçülemedi 0 … atlandı (başka sebep) 9` — **14 kardeş testi + 85 KOŞTU** (atlanan yalnız A-9 `uctanUca.yerel` 9, yerel sunucu URL'si ister). 3 kırık **taban kayması, bu dalın değil**: değişmemiş `104c411`te (RN-birlesim3) aynı 3 kırık + `sk_kabuk_sozlesme` (`bilgi-ayna` AYNA.json) + `sk_rehber_dil` + `sk_ayarlar` 🔴; sebep kardeşlerin `origin/sk`si birleşim ölçümünden sonra ilerledi (IOS 4e6228de → **61f9f620**, Server 07838f36 → **24b2d3c7**). Kırıklar: ayarlar `dil` (iOS'ta artık olmayan 4 şifre anahtarı) · ayarlar `sozlesme` iOS bildirim konuları · ilerleme `cikar.mjs --dogrula`. Kardeş varken kırmızı kırmızıdır — beklenen davranış.
+**Benzetim (CI, `git ls-files` kopyası, yanında `../Server`/`../IOS` yok, `SK_*`/`AD_TARAMASI` boş):** `Tests: 108 skipped, 1766 passed, 1874 total` → `⚪ jest: 1766/1874 geçti · kırık 0 · ⚪ ölçülemedi 99 (../Server yok 61 · ../IOS yok 41) · atlandı (başka sebep) 9` (kardeş sayıları toplamı aşar: salon 2 + aralık 1 test iki kardeşi ister) · tsc 0 · nöbet 🟢 6 · **🔴 0** · 🟠 1 · ⚪ 16 → çıkış 3 (CI uyarı, durmaz). Taban benzetimi aynı yöntemle: 14 failed · 94 skipped.
+**Mutasyon (6/6 🔴, artık yok):** `olcumlu` hep-atla · `kosullu` hep-atla · sayım sıfır · yanlış-atlama denetimi yok · ⚪ yeşil sayılır · klasör varken `var=false`. Kaymasız 4 dosyada son mutasyon: `kırık 0` iken `⚪ yanlış: ../Server VAR ama 12 test … · ../IOS VAR ama 3 test …` → **🔴**; temiz hâl `🟢 jest: 22/22`.
+Ad taraması (eklenen satırlar + commit kimliği/mesajı) **0**. Commit `8c4acf2`.
+**CI** (run `36923310709`, `547d36c`): ✅ **success** — `Tests: 108 skipped, 1766 passed, 1874 total` · `⚪ jest: 1766/1874 geçti · kırık 0 · ⚪ ölçülemedi 99 (../Server yok 61 · ../IOS yok 41) · atlandı (başka sebep) 9` · tsc 0 · `🟢 6 · 🔴 0 · 🟠 1 borç · ⚪ 16` (benzetimle birebir; taban run `36815635578` 🔴 kırık 14).
+
+**Açık:** taban kayması (yukarıdaki 3 jest + 3 dilim nöbeti) dilim sahiplerinin — üreticiler yeniden koşulup sözleşme/dil güncellenir (ürün içeriği; bu çipin işi değil).
+
 ## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
 
 Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazılmadı — yalnız merge, birleşim etkileşimi onarımı (A-8 ↔ A-10 merge commit'i `69ce426` içinde + 3 `fix(merge)` commit'i; her biri dalın kendi DURUM tarifiyle), üç orkestra düzeltmesi. `node_modules` = `RN-birlesim2`den APFS klonu (`yarn.lock` aynı; hiçbir dal `package.json`/`yarn.lock`/`android/`a dokunmadı).

@@ -19,6 +19,7 @@ import en from '../../src/sk/ekranlar/sosyal/dil/en.json';
 import tr from '../../src/sk/ekranlar/sosyal/dil/tr.json';
 import { GELEN_TIPLER, DIS_KAYNAKLI_GELEN_TIPLER, GIDEN_TIPLER } from '../../src/providers/WebSocketProvider/mesajSeti';
 import { AZAMI_UZUNLUK, SOHBET_KODLARI } from '../../src/sk/ekranlar/sosyal/cekirdek';
+import { kosullu } from '../../tools/jest/kardesDepo';
 
 const { istemciYollari, eslesir } = require('../../src/services/__contract__/istemci-yollari');
 const repoRotalari = require('../../src/services/__contract__/server-rotalar.json');
@@ -156,12 +157,12 @@ const govde = (o: Record<string, unknown>) => {
   return geri;
 };
 
-(serverVar ? test : test.skip)(`CANLI Server ${k.serverRef}: sözleşme snapshot'ı birebir`, () => {
+kosullu(serverVar, 'Server')(`CANLI Server ${k.serverRef}: sözleşme snapshot'ı birebir`, () => {
   const canli = uretici.serverCikar(uretici.gitOkuyucu(k.server, k.serverRef));
   expect(canli).toEqual(govde(serverSozlesmesi as Record<string, unknown>));
 });
 
-(iosVar ? test : test.skip)(`CANLI iOS ${k.ref}: dil + renk + kod tablosu birebir`, () => {
+kosullu(iosVar, 'IOS')(`CANLI iOS ${k.ref}: dil + renk + kod tablosu birebir`, () => {
   const canli = uretici.iosCikar(uretici.gitOkuyucu(k.ios, k.ref));
   expect(canli.dil.en).toEqual(en);
   expect(canli.dil.tr).toEqual(tr);

@@ -21,6 +21,7 @@ import { execFileSync } from 'child_process';
 import ts from 'typescript';
 import { ALANLAR, PAKET_BAYRAGI, UCLAR } from '../sozlesme';
 import { acilisKimligiUret } from '../servis';
+import { kosullu } from '../../../../tools/jest/kardesDepo';
 
 const { rotaTablosu } = require('../../../services/__contract__/rotalar-uret');
 
@@ -47,8 +48,8 @@ const iosDosya = (yol: string): string | null => {
 };
 const IOS_SERVIS = iosDosya('CryptoHighway/SK/Paket/SKPaketServisi.swift');
 
-const sunucuda = serverVar ? it : it.skip;
-const iosta = IOS_SERVIS ? it : it.skip;
+const sunucuda = kosullu(serverVar, 'Server');
+const iosta = kosullu(!!IOS_SERVIS, 'IOS');
 const S = serverVar ? `Server ${serverSurum}` : 'ÖLÇÜLEMEDİ: Server kaynağı yok';
 const I = IOS_SERVIS ? 'iOS origin/sk' : 'ÖLÇÜLEMEDİ: iOS deposu yok';
 

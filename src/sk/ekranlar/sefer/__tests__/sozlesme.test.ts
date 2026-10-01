@@ -31,6 +31,7 @@ import {
 import { AV_DEFTERI_AYNASI, YUZ_BOLEN, seferEUygunMu } from '../cekirdek';
 import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
+import { kosulluBlok } from '../../../../../tools/jest/kardesDepo';
 
 const KOK = path.resolve(__dirname, '../../../../..');
 const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '../Server');
@@ -109,7 +110,7 @@ test('altı çağrının altısı da Server rota tablosunda (server-rotalar.json
 // ── Server (canlı kaynak) ──────────────────────────────────────────────────
 
 const appTs = S('src/app.ts');
-(appTs ? describe : describe.skip)(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖLÇÜLEMEDİ'})`, () => {
+kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖLÇÜLEMEDİ'})`, () => {
   const seferRoute = S('src/features/sefer/sefer.route.ts')!;
   const huntRoute = S('src/features/hunt/hunt.route.ts')!;
   const seferCtrl = S('src/features/sefer/sefer.controller.ts')!;
@@ -229,7 +230,7 @@ const appTs = S('src/app.ts');
 // ── iOS (canlı kaynak) ─────────────────────────────────────────────────────
 
 const iosSeferServis = I('CryptoHighway/Service/BackendService/SeferService.swift');
-(iosSeferServis ? describe : describe.skip)(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu' : 'ÖLÇÜLEMEDİ'})`, () => {
+kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu' : 'ÖLÇÜLEMEDİ'})`, () => {
   const huntServis = I('CryptoHighway/Service/BackendService/HuntService.swift')!;
   const cekirdek = I('CryptoHighway/Components/LFAGame/Sefer/SeferCekirdegi.swift')!;
   const avCekirdek = I('CryptoHighway/Components/LFAGame/AvDefteri/AvDefteriCekirdegi.swift')!;

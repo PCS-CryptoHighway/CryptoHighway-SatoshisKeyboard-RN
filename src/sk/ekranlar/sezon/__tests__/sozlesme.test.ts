@@ -22,6 +22,7 @@ import { execFileSync } from 'child_process';
 import ts from 'typescript';
 import { SK_YOLLAR } from '../../../kabuk/sozlesme';
 import { SEZON_IKONLARI } from '../parcalar';
+import { kosullu, kosulluBlok } from '../../../../../tools/jest/kardesDepo';
 
 jest.mock('../HighwayPassEkrani', () => ({ HighwayPassEkrani: () => null }));
 jest.mock('../EtkinlikTakvimiEkrani', () => ({ EtkinlikTakvimiEkrani: () => null, ETKINLIK_DETAY_ROTASI: 'SkSezonLiveEventDetail' }));
@@ -118,7 +119,7 @@ const vipSrc = gitOku(SERVER, 'src/features/vip/vip.service.ts');
 const ekonomiSrc = gitOku(SERVER, 'src/features/memoryCore/economy.service.ts');
 const serverVar = !!(sezonSrc && etkinlikSrc && vipSrc && ekonomiSrc);
 
-(serverVar ? describe : describe.skip)(`Server ${REF} alanları = RN tipleri${serverVar ? '' : ' — ölçülemedi (Server kaynağı yok)'}`, () => {
+kosulluBlok(serverVar, 'Server')(`Server ${REF} alanları = RN tipleri${serverVar ? '' : ' — ölçülemedi (Server kaynağı yok)'}`, () => {
   const sSf = ayristir('season.service.ts', sezonSrc ?? '');
   const eSf = ayristir('events.service.ts', etkinlikSrc ?? '');
   const vSf = ayristir('vip.service.ts', vipSrc ?? '');
@@ -219,7 +220,7 @@ const swiftAlanlari = (ad: string): Set<string> => {
   return new Set([...govde.matchAll(/^\s*let (\w+)\s*:/gm)].map(m => m[1]));
 };
 
-(iosVar ? describe : describe.skip)(`iOS ${REF} DTO alanları ⊆ RN${iosVar ? '' : ' — ölçülemedi (iOS kaynağı yok)'}`, () => {
+kosulluBlok(iosVar, 'IOS')(`iOS ${REF} DTO alanları ⊆ RN${iosVar ? '' : ' — ölçülemedi (iOS kaynağı yok)'}`, () => {
   const ESLER: Array<[string, string, () => Set<string>]> = [
     ['SeasonItemDTO', 'SezonOdulu', () => rn('SezonOdulu')],
     ['SeasonInfoDTO', 'SezonBilgisi', () => rn('SezonBilgisi')],
@@ -305,7 +306,7 @@ describe('dil tablosu', () => {
   });
 
   const iosDil = fs.existsSync(path.join(IOS, '.git'));
-  (iosDil ? it : it.skip)(`iOS ${REF} Localizable.strings ile birebir${iosDil ? '' : ' — ölçülemedi'}`, () => {
+  kosullu(iosDil, 'IOS')(`iOS ${REF} Localizable.strings ile birebir${iosDil ? '' : ' — ölçülemedi'}`, () => {
     const cikti = execFileSync('node', [path.join(DILIM, 'dil/cikar.mjs'), '--dogrula', '--ios', IOS], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
