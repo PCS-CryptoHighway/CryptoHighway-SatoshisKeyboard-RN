@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../../utils/metrics';
 import { ProFilterItem } from '../../services/proModule.service';
 import GradientText from '../../../../components/GradientText';
@@ -14,6 +15,8 @@ type Props = {
 
 const FilterItem = ({ item, active, onPress }: Props) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
 
   return (
     <Pressable
@@ -22,7 +25,7 @@ const FilterItem = ({ item, active, onPress }: Props) => {
     >
       {active ? (
         <GradientText
-          color={['#20FFEA', '#B5E3A3']}
+          color={[r('vurgu', K.cyan), r('vurgu', K.hB5E3A3)]}
           fontSize={moderateScale(11)}
           fontFamily="Inter-SemiBold"
         >
@@ -37,7 +40,7 @@ const FilterItem = ({ item, active, onPress }: Props) => {
 
 export default React.memo(FilterItem);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     borderRadius: moderateScale(8),
@@ -48,11 +51,11 @@ const styles = StyleSheet.create({
     gap: moderateScale(8),
   },
   activeContainer: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   label: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
-});
+}));

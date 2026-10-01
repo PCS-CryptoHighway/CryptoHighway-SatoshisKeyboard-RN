@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { Icon } from '../../../components/Icon';
@@ -11,11 +12,11 @@ interface PairHeaderProps {
 }
 
 const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <Pressable
-      style={[styles.container, { backgroundColor: theme.colors.surface }]}
+      style={[styles.container, { backgroundColor: r('kart', K.surfaceDark) }]}
       onPress={onPress}
     >
       <View style={styles.pairInfo}>
@@ -29,11 +30,11 @@ const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
           <View
             style={[
               styles.pairIconPlaceholder,
-              { backgroundColor: theme.colors.surfaceVariant },
+              { backgroundColor: r('girdi', K.surfaceDark4) },
             ]}
           >
             <Text
-              style={[styles.pairIconText, { color: theme.colors.text.muted }]}
+              style={[styles.pairIconText, { color: r('metinYumusak', K.textMutedDark) }]}
             >
               ?
             </Text>
@@ -41,10 +42,10 @@ const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
         )}
 
         <View style={styles.pairDetails}>
-          <Text style={[styles.pairName, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.pairName, { color: r('metin', K.white2) }]}>
             {pair ? `${pair.baseItemName}` : 'Select Pair'}
           </Text>
-          <Text style={[styles.pairQuote, { color: theme.colors.text.muted }]}>
+          <Text style={[styles.pairQuote, { color: r('metinYumusak', K.textMutedDark) }]}>
             {pair
               ? pair.quoteAsset === 'USD'
                 ? '/ USD'
@@ -54,7 +55,7 @@ const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
         </View>
       </View>
 
-      <Icon name="down" size={20} color={theme.colors.text.muted} />
+      <Icon name="down" size={20} color={r('metinYumusak', K.textMutedDark)} />
     </Pressable>
   );
 };

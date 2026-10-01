@@ -6,7 +6,9 @@
 import React, { memo, useMemo } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
 import Animated, { FadeIn, FadeInRight, FadeInLeft } from 'react-native-reanimated';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
 interface OrderBookProProps {
@@ -26,6 +28,7 @@ interface OrderRowProps {
 }
 
 const OrderRow = memo(({ entry, side, depthPercent, index }: OrderRowProps) => {
+  const styles = useStyles();
   const isBid = side === 'bid';
   const price = parseFloat(entry.price);
   
@@ -72,6 +75,8 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
   asks,
   isLoading,
 }) => {
+  const r = useRenk();
+  const styles = useStyles();
   // Calculate max quantities for depth bars
   const { displayedBids, displayedAsks, maxQty, spread, spreadPercent } = useMemo(() => {
     const limitedBids = bids.slice(0, MAX_ROWS);
@@ -101,7 +106,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
     return (
       <View style={styles.orderBookContainer}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="small" color={PRO_COLORS.accentPurple} />
+          <ActivityIndicator size="small" color={r('vurgu', K.h8B5CF6)} />
           <Text style={styles.loadingText}>Loading order book...</Text>
         </View>
       </View>
@@ -119,12 +124,12 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
           <Text style={styles.orderBookHeaderText}>Qty</Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
-          <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight, { color: PRO_COLORS.buyGreen }]}>
+          <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight, { color: r('kazanc', K.h00DC82) }]}>
             Bid
           </Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
-          <Text style={[styles.orderBookHeaderText, { color: PRO_COLORS.sellRed }]}>
+          <Text style={[styles.orderBookHeaderText, { color: r('zarar', K.hFF4757) }]}>
             Ask
           </Text>
         </View>

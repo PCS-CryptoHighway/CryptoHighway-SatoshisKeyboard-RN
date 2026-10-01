@@ -5,7 +5,8 @@ import SignalCardItem from './SignalCardItem';
 import SignalProEmptyState from './SignalProEmptyState';
 import Spacer from '../../../../../components/Spacer';
 import { verticalScale } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type SignalProCardsListProps = {
   items: ISignalCard[];
@@ -26,6 +27,7 @@ const SignalProCardsList = ({
   refreshing,
   onRefresh,
 }: SignalProCardsListProps) => {
+  const r = useRenk();
   const renderItem = useCallback(
     ({ item }: { item: ISignalCard }) => <SignalCardItem card={item} />,
     [],
@@ -52,7 +54,7 @@ const SignalProCardsList = ({
       ListFooterComponent={
         isFetchingNextPage ? (
           <View style={{ paddingVertical: verticalScale(16), alignItems: 'center' }}>
-            <ActivityIndicator size="small" color={COLORS.white40} />
+            <ActivityIndicator size="small" color={r('solukIkincil', K.white40)} />
           </View>
         ) : null
       }

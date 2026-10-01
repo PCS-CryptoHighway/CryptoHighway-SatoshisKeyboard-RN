@@ -1,9 +1,12 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import ProLockedScreen from './components/ProLockedScreen';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 const ProScreen = () => {
+  const styles = useStyles();
   const isFocused = useIsFocused();
 
   return (
@@ -15,9 +18,9 @@ const ProScreen = () => {
 
 export default React.memo(ProScreen);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: r('zemin', K.dark),
   },
-});
+}));

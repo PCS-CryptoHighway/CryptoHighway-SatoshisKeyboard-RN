@@ -2,7 +2,6 @@ import React, { useState, useMemo, useCallback } from 'react';
 import {
   Text,
   View,
-  StyleSheet,
   ActivityIndicator,
   Pressable,
   Image,
@@ -10,7 +9,8 @@ import {
   FlatList,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -19,7 +19,6 @@ import {
 import { useTradePairs } from '../../hook/marketplace/marketplace.hook';
 import { ITradePair } from '../../services/marketplace/marketplace.types';
 import SearchIcon from '../../assets/icons/search.svg';
-import { COLORS } from '../../theme/colors';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 
@@ -42,6 +41,7 @@ const TradePairItem = React.memo(
     upColor: string;
     downColor: string;
   }) => {
+    const styles = useStyles();
     const priceChange = parseFloat(item.priceChange24h);
     const isPositive = priceChange >= 0;
 
@@ -116,7 +116,8 @@ const TradePairItem = React.memo(
 
 const TerminalProScreen: React.FC = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { data: pairs, isLoading } = useTradePairs();
   const { navigateTo } = useAppNavigation();
   const setSelectedPair = useTerminalStore(s => s.setSelectedPair);
@@ -161,19 +162,13 @@ const TerminalProScreen: React.FC = () => {
       <TradePairItem
         item={item}
         onPress={handlePairPress}
-        textColor={theme.colors.onBackground}
-        mutedColor={theme.colors.text.muted}
-        upColor={theme.colors.primary}
-        downColor={theme.colors.error}
+        textColor={r('metin', K.white2)}
+        mutedColor={r('metinYumusak', K.textMutedDark)}
+        upColor={r('kazanc', K.cyan)}
+        downColor={r('zarar', K.error)}
       />
     ),
-    [
-      handlePairPress,
-      theme.colors.error,
-      theme.colors.onBackground,
-      theme.colors.primary,
-      theme.colors.text.muted,
-    ],
+    [handlePairPress, r],
   );
 
   const renderEmptyComponent = useCallback(() => {
@@ -181,7 +176,7 @@ const TerminalProScreen: React.FC = () => {
       return (
         <ActivityIndicator
           style={{ marginTop: 20 }}
-          color={theme.colors.primary}
+          color={r('vurgu', K.cyan)}
         />
       );
     }
@@ -190,12 +185,12 @@ const TerminalProScreen: React.FC = () => {
       return (
         <View style={styles.emptyContainer}>
           <Text
-            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+            style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
             {t('marketplace.empty.search.title', 'No Results Found')}
           </Text>
           <Text
-            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+            style={[styles.emptySubtitle, { color: r('metinYumusak', K.textMutedDark) }]}
           >
             {t(
               'marketplace.empty.search.subtitle',
@@ -210,12 +205,12 @@ const TerminalProScreen: React.FC = () => {
       return (
         <View style={styles.emptyContainer}>
           <Text
-            style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
+            style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
             {t('marketplace.empty.title', 'No Trading Pairs')}
           </Text>
           <Text
-            style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
+            style={[styles.emptySubtitle, { color: r('metinYumusak', K.textMutedDark) }]}
           >
             {t('marketplace.empty.subtitle', 'No trading pairs available yet.')}
           </Text>
@@ -228,32 +223,31 @@ const TerminalProScreen: React.FC = () => {
     isLoading,
     searchQuery,
     filteredPairs.length,
-    theme.colors.onBackground,
-    theme.colors.primary,
-    theme.colors.text.muted,
+    r,
+    styles,
     t,
   ]);
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background2 }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <View
         style={[
           styles.headerContainer,
-          { backgroundColor: theme.colors.background2 },
+          { backgroundColor: r('zemin', K.black2) },
         ]}
       >
-        <View style={[styles.searchBar, { backgroundColor: COLORS.black20 }]}>
+        <View style={[styles.searchBar, { backgroundColor: r('girdi', K.black20) }]}>
           <SearchIcon
             width={moderateScale(20)}
             height={moderateScale(20)}
-            fill={theme.colors.onBackground}
+            fill={r('metin', K.white2)}
           />
           <TextInput
-            style={[styles.searchInput, { color: theme.colors.onBackground }]}
+            style={[styles.searchInput, { color: r('metin', K.white2) }]}
             placeholder={t('common.search', 'Search')}
-            placeholderTextColor={theme.colors.text.muted}
+            placeholderTextColor={r('solukIkincil', K.textMutedDark)}
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCapitalize="none"
@@ -269,13 +263,13 @@ const TerminalProScreen: React.FC = () => {
                 onPress={() => setActiveQuoteFilter(filter)}
                 style={[
                   styles.filterTab,
-                  isActive && { backgroundColor: COLORS.cyan },
+                  isActive && { backgroundColor: r('vurgu', K.cyan) },
                 ]}
               >
                 <Text
                   style={[
                     styles.filterText,
-                    { color: isActive ? COLORS.dark : COLORS.white },
+                    { color: isActive ? r('vurguUstu', K.dark) : r('metin', K.white) },
                   ]}
                 >
                   {filter === 'All' ? t('marketplace.all', 'All') : filter}
@@ -304,7 +298,7 @@ const TerminalProScreen: React.FC = () => {
 
 export default TerminalProScreen;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
   },
@@ -339,12 +333,12 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(8),
     paddingHorizontal: horizontalScale(16),
     borderRadius: verticalScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   filterText: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   listContent: {
     paddingBottom: verticalScale(40),
@@ -370,7 +364,7 @@ const styles = StyleSheet.create({
     borderRadius: 100,
   },
   pairIconPlaceholder: {
-    backgroundColor: '#2a2a3a',
+    backgroundColor: r('girdi', K.h2A2A3A),
   },
   symbolInfo: {
     flexDirection: 'column',
@@ -412,4 +406,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: verticalScale(20),
   },
-});
+}));

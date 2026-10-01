@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ISignalCard } from '../../../../TerminalScreen/Contents/SignalContent/services/signal.types';
 import {
@@ -7,15 +7,16 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
-import { useTheme } from '../../../../../providers/ThemeProvider/ThemeProvider';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type SignalCardItemProps = {
   card: ISignalCard;
 };
 
 const SignalCardItem = ({ card }: SignalCardItemProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { i18n, t } = useTranslation();
 
   const isOpen = card.status === 'OPEN';
@@ -40,20 +41,26 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
   const playerIsProfit = playerPnl !== null && playerPnl >= 0;
 
   return (
-    <View style={[styles.card, { backgroundColor: COLORS.cardBg }]}>
+    <View style={[styles.card, { backgroundColor: r('kart', K.cardBg) }]}>
       <View style={styles.headerRow}>
         <View
           style={[
             styles.statusBadge,
             {
-              backgroundColor: isOpen ? COLORS.pnlPositiveBg : COLORS.white5,
+              backgroundColor: isOpen
+                ? r('kazanc', K.pnlPositiveBg, 0.1)
+                : r('girdi', K.white5),
             },
           ]}
         >
           <Text
             style={[
               styles.statusText,
-              { color: isOpen ? COLORS.pnlPositive : COLORS.white40 },
+              {
+                color: isOpen
+                  ? r('kazanc', K.pnlPositive)
+                  : r('solukIkincil', K.white40),
+              },
             ]}
           >
             {isOpen ? 'OPEN' : 'CLOSED'}
@@ -71,13 +78,13 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
       <View style={styles.datesRow}>
         <View style={styles.dateCol}>
           <Text style={styles.dateLabel}>{t('signal.cards.entry')}</Text>
-          <Text style={[styles.dateValue, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.dateValue, { color: r('metin', K.white2) }]}>
             {formatDate(card.entryAt)}
           </Text>
         </View>
         <View style={[styles.dateCol, styles.dateColRight]}>
           <Text style={styles.dateLabel}>{t('signal.cards.exit')}</Text>
-          <Text style={[styles.dateValue, { color: theme.colors.onBackground }]}>
+          <Text style={[styles.dateValue, { color: r('metin', K.white2) }]}>
             {formatDate(card.exitAt)}
           </Text>
         </View>
@@ -92,8 +99,8 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
                 styles.pnlValue,
                 {
                   color: officialIsProfit
-                    ? COLORS.pnlPositive
-                    : COLORS.pnlNegative,
+                    ? r('kazanc', K.pnlPositive)
+                    : r('zarar', K.pnlNegative),
                 },
               ]}
             >
@@ -101,7 +108,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
               {officialPnl.toFixed(2)}%
             </Text>
           ) : (
-            <Text style={[styles.pnlValue, { color: COLORS.white40 }]}>-</Text>
+            <Text style={[styles.pnlValue, { color: r('solukIkincil', K.white40) }]}>-</Text>
           )}
         </View>
         <View style={[styles.pnlCol, styles.pnlColRight]}>
@@ -112,8 +119,8 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
                 styles.pnlValue,
                 {
                   color: playerIsProfit
-                    ? COLORS.pnlPositive
-                    : COLORS.pnlNegative,
+                    ? r('kazanc', K.pnlPositive)
+                    : r('zarar', K.pnlNegative),
                 },
               ]}
             >
@@ -121,7 +128,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
               {playerPnl.toFixed(2)}%
             </Text>
           ) : (
-            <Text style={[styles.pnlValue, { color: COLORS.white40 }]}>-</Text>
+            <Text style={[styles.pnlValue, { color: r('solukIkincil', K.white40) }]}>-</Text>
           )}
         </View>
       </View>
@@ -131,7 +138,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
 
 export default memo(SignalCardItem);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   card: {
     borderRadius: moderateScale(16),
     padding: moderateScale(12),
@@ -158,7 +165,7 @@ const styles = StyleSheet.create({
   assetText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   datesRow: {
     flexDirection: 'row',
@@ -173,7 +180,7 @@ const styles = StyleSheet.create({
   dateLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginBottom: verticalScale(4),
   },
   dateValue: {
@@ -184,7 +191,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingTop: verticalScale(12),
     borderTopWidth: 1,
-    borderTopColor: COLORS.white5,
+    borderTopColor: r('cizgi', K.white5),
   },
   pnlCol: {
     flex: 1,
@@ -195,11 +202,11 @@ const styles = StyleSheet.create({
   pnlLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginBottom: verticalScale(4),
   },
   pnlValue: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
   },
-});
+}));

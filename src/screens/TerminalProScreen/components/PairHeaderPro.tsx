@@ -7,7 +7,9 @@ import React, { memo } from 'react';
 import { View, Text, Pressable, Image } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 
 interface PairHeaderProProps {
@@ -15,20 +17,25 @@ interface PairHeaderProProps {
   onPress: () => void;
 }
 
-const ChevronDown = () => (
-  <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M6 9L12 15L18 9"
-      stroke={PRO_COLORS.textSecondary}
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const ChevronDown = () => {
+  const r = useRenk();
+  return (
+    <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M6 9L12 15L18 9"
+        stroke={r('metinYumusak', K.hA1A1AA)}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
 const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
   ({ pair, onPress }) => {
+    const r = useRenk();
+    const styles = useStyles();
     return (
       <Animated.View>
         <Pressable style={styles.pairHeader} onPress={onPress}>
@@ -42,7 +49,7 @@ const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
               />
             ) : (
               <View style={styles.pairIconPlaceholder}>
-                <Text style={{ color: PRO_COLORS.textMuted, fontSize: 18 }}>
+                <Text style={{ color: r('soluk', K.h71717A), fontSize: 18 }}>
                   ?
                 </Text>
               </View>
