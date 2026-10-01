@@ -1,5 +1,37 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-20 Lonca + Clash (dal `sk-lonca` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-lonca`)
+
+`orders` (Pro › ORDERS) ve `clash` (Pro › CLASH) + argümanlı `clashMatch` Android'de gerçek ekran. Kaynaklar **salt okundu**: iOS `origin/sk` @ `4e6228de` (`OrderHubView` 1.649 · `Clash/{ClashLobby,ClashMatch}View` · `ClashViewModel` · `ClashService` · `OrdersService`/`OrdersViewModel` · `SaluteStore`) ve Server `origin/sk` @ `07838f36` (`features/clash/*` · `features/orders/*` · `sockets/wssOnline.ts`) `git archive` → scratchpad. Sahiplik yalnız `src/sk/ekranlar/lonca/**`; ortak dosyaya (yol.ts · SkNavigator · yol.test · mesajSeti) dokunulmadı.
+
+| Ne | Kanıt |
+|---|---|
+| **Servis** `servis/{clash,orders,istek,tipler}.ts`: 13 uç = iOS'un çağırdığı küme (iOS'ta olmayan `POST /clashes` · `/:id/accept` yazılmadı). Hata = sunucunun `message`/`code`u (iOS `APIError` gibi) | `sozlesme.test` REST kümesi birebir + her uç `server-rotalar.json`da · global REST nöbeti dilimi kendiliğinden tarar |
+| **Clash** lobi (kuyruk · açık maçlar · sıralama) + maç tahtası (3 alan · el · teslim · yükselt · çekil · sonuç). Kural istemcide yok; yalnız niyet (`{moves}`) gider. `clash:changed` A-2 sağlayıcısından (`useWebSocket().subscribeMessages`), dürtü yalnız sorgu bayatlatır; `matched` → maça geçer. **Yoklama yok** (react-query'nin 3 dk varsayılanı bu sorgularda kapalı); kuyruktayken 10 sn yedek | `clash.test` 19/19 |
+| **Order Hub**: hero (iOS tohumuyla birebir yıldız alanı) · THE RETURN (yerel anlık görüntü, iOS anahtar adları) · Crest salonu (ember tek atış) · aciliyet (yalnız gerçek kapanış + ≤%15 yarış) · Convergence + yükümlülük satırı · katkın · Vanguard (+komşu) · canlı akış + SALUTE (sayı sunucudan, kota sebebi) · katılma vaadi (→ LFA) · mühürlü hâl · zafer töreni (haftada bir, `orderWinCelebrated`) | `orders.test` 18/18 · `hesap.test` 24/24 (ZeroLaw · kısa sayı · ledger · yıldız tohumu bağımsız Python'la çapraz) |
+| **Sözleşme** `sozlesme/cikar.mjs` (iOS + Server → `dil/{en,tr}.json` 108 anahtar · `renkler.json` kimlik/asset sabitleri · `server-sekil.json` 26 alan listesi) + `nobet.sh` | nöbet 🟢 hem `origin/sk` arşivine hem `../IOS`·`../Server` (`sk`) çalışma kopyasına · tip↔liste bağı derleme anında (`TIP_LISTE_BAGI`) · `sozlesme.test` 34/34 |
+| **Tema** `useTema()`/`temaStili()`; iOS'ta da temasız olan renkler (doktrin aksanı, `colorPrimary2`, `colorError`, `zeminBosluk`/`deepNavy`) iOS'tan üretilen JSON'dan | — |
+| **Kayıt** `rotalar.ts` = ANDROID-PARITE §2 şekli `{ yollar, ekranlar }` (`SkOrderHub` · `SkClashLobi` · `SkClashMaci`) | `rotalar.test` 3/3 · A-13 bugün commit'siz (RN-kayit = b3894e1, ölçüldü) → **bağ yok**; bağlanınca `yol.test` 27/51 → **29/49** |
+| **Mutasyon** 18 kod mutasyonu (yoklama · `?? 0` · "0s·±0" · çekilme=stake · SEALED=OPEN · dürtü · matched · nüfus ≥1 · iyimser +1 · kendi anına düğme · kota yutma · zafer her açılışta · hero sayısı · yarış eşiği · yuvarlama · tohum · tip alanı · iOS dışı uç) + 2 JSON mutasyonu | **20/20 kırmızı**, geri alındı |
+
+**Ağaç:** `tsc` **0** · jest **393/393** (taban 295 + bu dilim 98, 5 dosya) · nöbet 🟢 8 · 🔴 0 · 🟠 1 (eslint 69/239, tavanda — dilimin dosyaları **0**; ilk koşuda 43 inline-stil/bitwise uyarısı tavanı aşmıştı, StyleSheet'e taşındı) · ⚪ 2 (ad listesi · openapi.json yok) · `sk_lonca_sozlesme` 🟢 · ad taraması (elle, ağaç + diff + commit mesajları) **0**. Mutasyon stil düzeltmesinden sonra yeniden koşuldu: 18/18 yine kırmızı.
+
+**Bulgular → iOS sahibine (kod okumasıyla ölçüldü, Android sunucuya uydu):**
+1. **iOS "YOUR MATCHES" hiç görünmez:** `ClashService.list` `GET /clashes`i `[ClashView]` diye çözer; Server `listClashes` yalnız `{id,status,turn,raises,playerAId,playerBId}` döner → çözme düşer, `sessizHata` yutar. Android listeyi sunucu şeklinden çizer, "YOUR MOVE"u maç görünümünden okur.
+2. **Kapanış aciliyeti kartı iOS'ta hep karanlık:** iOS `settlementAt` okur, Server `OrderStandings` göndermez. Android de aynı (alan gelirse açılır); testi ayrışmayı haber verir. Karar: Server alanı ekler mi, iOS kartı mı söker — Server/iOS sahibi.
+3. **iOS ZeroLaw kırığı:** `ClashMatchView.satir` gücü `?? 0` yazar (aynı dosyanın kart rozeti bunu yasaklıyor). Android "—".
+4. **iOS kuyruk yedeği** yalnız "kuyruğa gir"de kurulur; ekran kuyruktayken yeniden açılırsa eşleşme tetiklenmez. Android yedeği sunucunun `inQueue`suna bağlar.
+5. iOS lobi hatası herhangi bir başarılı okumayla silinir (yarış); Android kendi kaynağıyla.
+
+**Açık (ölçülemedi / eksik):**
+- **Kare ölçülemedi** — emülatör yok (A-11'de toplu); iOS karesi `karne/probe/{orderhub,clash}.png` var, Android karşılığı yok.
+- **Ses yok:** RN'de ses katmanı yok → eşleşme `win` sesi ve hero doktrin leitmotif'i Android'de yalnız haptik (A-5 ses kararı).
+- Zafer töreni iOS'ta global başarı katmanında ve hub dışından da tetiklenir; RN'de o katman yok → hub içinde.
+- Giyilen kimlik ambiyansı (`identityAmbienceLine`) RN'de yok → iOS'un `worn == nil` dalı çizilir.
+- `cardStyle` dövülmüş bizote gradyanı ve aksan parıltı gölgesi düz çizgi/gölgesiz (görsel fark, kare gelince bakılır).
+- Kayıt bağı A-13 birleşince tek satır; `tools/nobetler.sh`e `src/sk/ekranlar/lonca/sozlesme/nobet.sh` satırı orkestranın (sahiplik dışı).
+- `node_modules` yük nedeniyle `RN-birlesim2`den symlink (aynı commit, aynı lockfile; git'e girmez).
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
