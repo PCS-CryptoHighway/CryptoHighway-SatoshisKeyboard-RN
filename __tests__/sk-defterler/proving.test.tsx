@@ -281,7 +281,12 @@ const TemaOku = () => {
   return null;
 };
 
+/** Her testin ağacı sökülür: modül düzeyindeki depo sıfırlanınca eski ağaç act dışında güncellenmesin. */
+const acik: ReactTestRenderer.ReactTestRenderer[] = [];
+afterEach(() => act(() => acik.splice(0).forEach(a => a.unmount())));
+
 const kur = async () => {
+  act(() => acik.splice(0).forEach(a => a.unmount()));
   useProvingDeposu.getState().sifirla();
   useDususDeposu.getState().sifirla();
   let r!: ReactTestRenderer.ReactTestRenderer;
@@ -293,6 +298,7 @@ const kur = async () => {
       </>,
     );
   });
+  acik.push(r);
   return r;
 };
 
