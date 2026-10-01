@@ -125,8 +125,9 @@ export const RadyalLeke: React.FC<{ cap: number; renk: string; opaklik: number }
 
 // ── Yıldız alanı ─────────────────────────────────────────────────────────
 
-const M64 = (1n << 64n) - 1n;
-const u64 = (n: bigint) => n & M64;
+/* eslint-disable no-bitwise -- iOS `StarfieldBackdrop` karıştırması: bit işlemleri formülün KENDİSİ
+   (64-bit taşmalı çarpım + XOR + kaydırma); aritmetikle yeniden yazmak ikinci bir formül olurdu. */
+const u64 = (n: bigint) => BigInt.asUintN(64, n);
 
 /** iOS `Star.init(index:).rand01(salt)` — aynı sabitler, aynı kaydırmalar. */
 export const yildizRastgele = (index: number, salt: number): number => {
@@ -135,6 +136,7 @@ export const yildizRastgele = (index: number, salt: number): number => {
   h = u64((h ^ (h >> 31n)) * 0x94d049bb133111ebn);
   return Number((h >> 33n) & 0x7fffffffn) / 0x7fffffff;
 };
+/* eslint-enable no-bitwise */
 
 export type Yildiz = { x: number; y: number; boy: number; opaklik: number };
 export const yildizlar = (adet: number): Yildiz[] =>

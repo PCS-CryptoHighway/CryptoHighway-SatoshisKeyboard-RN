@@ -49,9 +49,11 @@ const useStil = temaStili(t => ({
   satirEtiket: { width: 42 },
   hucre: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
   blok: { gap: 8 },
-  el: { gap: 8, paddingVertical: 2 },
+  el: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
   kart: { width: 96, padding: 8, gap: 2, borderRadius: 8, borderWidth: 1.5, backgroundColor: t.renk.kart },
   kartGuc: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  kartSecisiz: { borderColor: 'transparent' },
+  alanlar: { gap: 8 },
   ikiDugme: { flexDirection: 'row', gap: 8 },
   cerceveDugme: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6, borderWidth: 1 },
   sonuc: { padding: 12, gap: 6, borderRadius: 8, backgroundColor: t.renk.girdi },
@@ -108,7 +110,7 @@ export const ClashMacEkrani: React.FC<Props> = props => {
           his('light');
           setElSecili(secili ? null : key);
         }}
-        style={[s.kart, { borderColor: secili ? vurgu : 'transparent' }]}
+        style={[s.kart, secili ? { borderColor: vurgu } : s.kartSecisiz]}
       >
         <Yazi stil={inter(10, 'semibold')} renk={t.renk.metin}>{lonca(key)}</Yazi>
         {/* SAYILAR SUNUCUDAN; katalog ıskalarsa "—" (bedava/güçsüz iddiası yok). */}
@@ -132,7 +134,7 @@ export const ClashMacEkrani: React.FC<Props> = props => {
   const elBlogu = (g: ClashGorunum) => (
     <View testID="clash-el" style={s.blok}>
       <Yazi stil={inter(10, 'semibold')} aralik={1} renk={soluk}>{lonca('clash.hand.title')}</Yazi>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.el, { flexDirection: 'row' }]}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.el}>
         {g.yourHand.map(key => kartRozeti(key, vm.katalog[key]))}
       </ScrollView>
       {g.youSubmitted ? (
@@ -213,7 +215,7 @@ export const ClashMacEkrani: React.FC<Props> = props => {
               </View>
             </View>
 
-            <View style={{ gap: 8 }}>
+            <View style={s.alanlar}>
               {v.fields.map(f => (
                 <Pressable
                   key={f.slot}

@@ -148,11 +148,11 @@ const Convergence: React.FC<{ orders: OrderStanding[]; benimOrder: string | null
   const yuk = yukumlulukSatiri(orders, benimOrder);
   const benimAksan = benimOrder ? aksanBul(benimOrder, t.renk.brandCyan) : t.renk.brandCyan;
   return (
-    <View testID="orders-convergence" style={{ gap: 8 }}>
+    <View testID="orders-convergence" style={styles.bosluk8}>
       <View style={[styles.satirOrta, styles.yan]}>
         <Yazi stil={[t.yazi.bolum, { flex: 1 }]} renk={alfa(t.renk.altinMetin, 0.85)}>{lonca('orders.convergence.title')}</Yazi>
         {kapanis ? (
-          <View style={[styles.satirOrta, { gap: 2 }]}>
+          <View style={[styles.satirOrta, styles.bosluk2]}>
             <LoncaIkon ad="hourglass" boy={7} renk={t.renk.brandAmber} />
             <Yazi testID="orders-kapanis" stil={t.yazi.satir} renk={t.renk.brandAmber} tekSatir>{kapanis}</Yazi>
           </View>
@@ -160,7 +160,7 @@ const Convergence: React.FC<{ orders: OrderStanding[]; benimOrder: string | null
           <Yazi stil={mono(8, 'bold')} renk={t.renk.solukIkincil}>{lonca('orders.convergence.thisWeek')}</Yazi>
         )}
       </View>
-      <View style={[styles.yan, { gap: 8 }]}>
+      <View style={[styles.yan, styles.bosluk8]}>
         {orders.map((o, i) => (
           <ConvergenceSatiri key={o.order} o={o} sira={i + 1} benim={o.order === benimOrder} enYuksek={enYuksek} />
         ))}
@@ -195,10 +195,10 @@ const ConvergenceSatiri: React.FC<{ o: OrderStanding; sira: number; benim: boole
       testID={`orders-sira-${o.order}`}
       style={[
         styles.convSatir,
+        benim ? styles.cizgiKalin : styles.cizgiInce,
         {
           backgroundColor: benim ? alfa(a, 0.1) : t.renk.kart,
           borderColor: alfa(a, benim ? 0.4 : 0.15),
-          borderWidth: benim ? 1 : 0.5,
         },
       ]}
     >
@@ -212,14 +212,14 @@ const ConvergenceSatiri: React.FC<{ o: OrderStanding; sira: number; benim: boole
             <Yazi stil={mono(7, 'black')} aralik={1} renk={a}>YOU</Yazi>
           </View>
         ) : null}
-        <View style={{ flex: 1 }} />
+        <View style={styles.esne} />
         {/* ZERO LAW — puan üretmemiş Order "0 / member" basmaz. */}
         <Yazi testID={`orders-kisibasi-${o.order}`} stil={mono(9, 'bold')} renk={t.renk.solukIkincil}>{kisiBasiMetni(o.perCapita)}</Yazi>
       </View>
       <View style={[styles.cubuk, { backgroundColor: t.renk.girdi }]}>
         <View
           testID={`orders-cubuk-${o.order}`}
-          style={[styles.cubukDolu, { width: `${oran * 100}%`, minWidth: 6, backgroundColor: alfa(a, benim ? 1 : 0.7) }]}
+          style={[styles.cubukDolu, { width: `${oran * 100}%`, backgroundColor: alfa(a, benim ? 1 : 0.7) }]}
         />
       </View>
     </View>
@@ -232,12 +232,12 @@ const Katkin: React.FC<{ me: OrderMe; aksan: string; uyeler: number | null }> = 
   const t = useTema();
   const sira = SifirYasasi.rank(me.rank);
   return (
-    <View style={{ paddingBottom: 20 }}>
+    <View style={styles.katkinKap}>
       <View
         testID="orders-katkin"
         style={[styles.katkin, styles.yanBosluk, { backgroundColor: alfa(aksan, 0.1), borderColor: alfa(aksan, 0.35) }]}
       >
-        <View style={{ gap: 2, flex: 1 }}>
+        <View style={styles.katkinSol}>
           <Yazi stil={t.yazi.satir} renk={t.renk.solukIkincil}>{lonca('orders.yourContribution')}</Yazi>
           {/* ZERO LAW — haftalık sıfırlamadan sonra katkı "0" basmaz. */}
           <Yazi
@@ -250,7 +250,7 @@ const Katkin: React.FC<{ me: OrderMe; aksan: string; uyeler: number | null }> = 
             {me.points > 0 ? kisaSayi(me.points) : SifirYasasi.notYet}
           </Yazi>
         </View>
-        <View style={{ gap: 2, alignItems: 'flex-end' }}>
+        <View style={styles.katkinSag}>
           <Yazi stil={t.yazi.satir} renk={t.renk.solukIkincil}>{lonca('orders.yourRank')}</Yazi>
           <Yazi testID="orders-sira-degeri" stil={mono(SifirYasasi.kelimeMi(sira) ? 13 : 20, 'black')} renk={t.renk.metin} tekSatir>
             {sira}
@@ -276,34 +276,34 @@ const Vanguard: React.FC<{ v: OrderVanguardItem[]; aksan: string }> = ({ v, aksa
   const solo = vanguardSolo(v);
   const komsular = vanguardKomsulari(v);
   return (
-    <View testID="orders-vanguard" style={{ gap: 6 }}>
+    <View testID="orders-vanguard" style={styles.bosluk6}>
       <Yazi stil={[t.yazi.bolum, styles.yan]} renk={alfa(aksan, 0.85)}>
         {lonca(solo ? 'orderHub.week.solo' : 'orderHub.week.vanguard')}
       </Yazi>
-      <View style={[styles.yan, { gap: 4 }]}>
+      <View style={[styles.yan, styles.bosluk4]}>
         {v.map(x => {
           const tac = x.rank === 1 && !solo;
           return (
-            <View key={x.rank} style={{ gap: 2 }}>
+            <View key={x.rank} style={styles.bosluk2}>
               <View
                 testID={`orders-vanguard-${x.rank}`}
                 style={[styles.vanguardSatir, { backgroundColor: x.isMe ? alfa(aksan, 0.1) : t.renk.kart }]}
               >
-                <View style={{ width: 18, alignItems: 'center' }}>
+                <View style={styles.ikon18}>
                   <LoncaIkon ad={tac ? 'crown.fill' : 'shield.fill'} boy={11} renk={tac ? t.renk.brandGold : alfa(aksan, 0.7)} />
                 </View>
                 <Yazi stil={inter(12, 'semibold')} renk={x.isMe ? aksan : t.renk.metin} numberOfLines={1}>{x.name}</Yazi>
                 {x.isMe ? <Yazi stil={mono(7, 'black')} aralik={1} renk={aksan}>YOU</Yazi> : null}
-                <View style={{ flex: 1 }} />
+                <View style={styles.esne} />
                 <Yazi stil={mono(x.points > 0 ? 11 : 9, 'black')} renk={t.renk.metin} tekSatir>
                   {x.points > 0 ? kisaSayi(x.points) : SifirYasasi.notYet}
                 </Yazi>
               </View>
               {x.isMe && komsular.length > 0 ? (
-                <View testID="orders-vanguard-komsu" style={{ gap: 2, paddingHorizontal: 12 }}>
+                <View testID="orders-vanguard-komsu" style={styles.komsular}>
                   {komsular.map((k, i) => (
                     <View key={i} style={styles.satirOrta}>
-                      <View style={{ width: 14, alignItems: 'center' }}>
+                      <View style={styles.ikon14}>
                         <LoncaIkon ad={k.ikon === 'yukari' ? 'arrow.up.forward' : 'shield.fill'} boy={9} renk={alfa(aksan, 0.85)} />
                       </View>
                       <Yazi stil={[inter(9, 'medium'), { flex: 1 }]} renk={t.renk.solukIkincil} tekSatir>{k.metin}</Yazi>
@@ -332,8 +332,8 @@ const Akis: React.FC<{ feed: OrderFeedItem[]; order: string; aksan: string; salu
   // Canlı uç yüklenene kadar standings akışı AYNEN görünür; jest yalnız sunucu kimlikli satırlarda.
   const canli = salute.yuklendi && salute.ogeler.length > 0;
   return (
-    <View testID="orders-akis" style={{ gap: 6 }}>
-      <View style={[styles.satirOrta, styles.yan, { gap: 4 }]}>
+    <View testID="orders-akis" style={styles.bosluk6}>
+      <View style={[styles.satirOrta, styles.yan, styles.bosluk4]}>
         <View style={[styles.canliNokta, { backgroundColor: t.renk.kazanc }]} />
         <Yazi stil={[t.yazi.bolum, { flex: 1 }]} renk={alfa(aksan, 0.85)}>{lonca('orders.hub.live', halk(order))}</Yazi>
         {salute.yuklendi ? (
@@ -350,7 +350,7 @@ const Akis: React.FC<{ feed: OrderFeedItem[]; order: string; aksan: string; salu
         ) : null}
       </View>
       {tanik ? (
-        <View testID="orders-tanik" style={[styles.satirOrta, styles.yan, { gap: 6 }]}>
+        <View testID="orders-tanik" style={[styles.satirOrta, styles.yan, styles.bosluk6]}>
           <LoncaIkon ad="eye.fill" boy={9} renk={alfa(aksan, 0.9)} />
           <Yazi stil={mono(9, 'bold')} renk={t.renk.solukIkincil} tekSatir>{tanik}</Yazi>
         </View>
@@ -361,7 +361,7 @@ const Akis: React.FC<{ feed: OrderFeedItem[]; order: string; aksan: string; salu
           {salute.ret}
         </Yazi>
       ) : null}
-      <View style={[styles.yan, { gap: 4 }]}>
+      <View style={[styles.yan, styles.bosluk4]}>
         {canli
           ? salute.ogeler.map(o => (
               <AkisSatiri key={o.id} kind={o.kind} username={o.username} label={o.label} at={o.at} aksan={aksan} oge={o} salute={salute} />
@@ -387,12 +387,12 @@ const AkisSatiri: React.FC<{
   const ikon = kind === 'JOIN' ? 'person.badge.plus' : kind === 'DROP' ? 'sparkles' : 'bolt.fill';
   return (
     <View testID={oge ? `orders-an-${oge.id}` : 'orders-an'} style={[styles.akisSatir, { backgroundColor: t.renk.kart }]}>
-      <View style={{ width: 18, alignItems: 'center' }}>
+      <View style={styles.ikon18}>
         <LoncaIkon ad={ikon} boy={11} renk={aksan} />
       </View>
       <Yazi stil={inter(11, 'bold')} renk={t.renk.metin} numberOfLines={1}>{username}</Yazi>
       <Yazi stil={mono(10, 'bold')} renk={alfa(aksan, 0.9)} numberOfLines={1}>{label}</Yazi>
-      <View style={{ flex: 1 }} />
+      <View style={styles.esne} />
       <Yazi stil={mono(8, 'medium')} renk={t.renk.solukIkincil}>{goreliKisa(at)}</Yazi>
       {oge && salute ? <SaluteDenetimi oge={oge} salute={salute} aksan={aksan} /> : null}
     </View>
@@ -431,6 +431,19 @@ const SaluteDenetimi: React.FC<{ oge: SaluteItem; salute: SaluteDurumu; aksan: s
 
 const styles = StyleSheet.create({
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  esne: { flex: 1 },
+  bosluk2: { gap: 2 },
+  bosluk4: { gap: 4 },
+  bosluk6: { gap: 6 },
+  bosluk8: { gap: 8 },
+  cizgiKalin: { borderWidth: 1 },
+  cizgiInce: { borderWidth: 0.5 },
+  katkinKap: { paddingBottom: 20 },
+  katkinSol: { gap: 2, flex: 1 },
+  katkinSag: { gap: 2, alignItems: 'flex-end' },
+  ikon18: { width: 18, alignItems: 'center' },
+  ikon14: { width: 14, alignItems: 'center' },
+  komsular: { gap: 2, paddingHorizontal: 12 },
   govde: { paddingTop: 8, paddingBottom: 48, gap: 16 },
   yan: { paddingHorizontal: 16 },
   yanBosluk: { marginHorizontal: 16 },
@@ -439,7 +452,7 @@ const styles = StyleSheet.create({
   convSatir: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, gap: 4 },
   cip: { paddingHorizontal: 4, borderRadius: 999, borderWidth: 0.5 },
   cubuk: { height: 6, borderRadius: 2, overflow: 'hidden' },
-  cubukDolu: { height: 6, borderRadius: 2 },
+  cubukDolu: { height: 6, borderRadius: 2, minWidth: 6 },
   katkin: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, borderWidth: 1 },
   vanguardSatir: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   canliNokta: { width: 6, height: 6, borderRadius: 3 },

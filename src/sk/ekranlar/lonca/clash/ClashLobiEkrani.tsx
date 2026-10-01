@@ -52,6 +52,7 @@ const useStil = temaStili(t => ({
   siraSatiri: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 },
   siraNo: { width: 22 },
   bosluk: { flex: 1 },
+  baslik: { gap: 4 },
 }));
 
 export const ClashLobiEkrani: React.FC = () => {
@@ -78,7 +79,7 @@ export const ClashLobiEkrani: React.FC = () => {
   return (
     <LoncaEkrani yol="clash" testID="lonca-clash-lobi">
       <ScrollView contentContainerStyle={s.govde} showsVerticalScrollIndicator={false}>
-        <View style={{ gap: 4 }}>
+        <View style={s.baslik}>
           <Yazi stil={inter(11, 'semibold')} aralik={1} renk={soluk}>{lonca('clash.lobby.title')}</Yazi>
           <Yazi stil={inter(14, 'medium')} renk={t.renk.metin}>{lonca('clash.lobby.subtitle')}</Yazi>
         </View>

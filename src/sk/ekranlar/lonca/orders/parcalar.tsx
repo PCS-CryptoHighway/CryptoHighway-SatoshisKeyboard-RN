@@ -96,17 +96,17 @@ export const OrderDonus: React.FC<{ aksan: string; halkAdi: string; satirlar: st
   if (!satirlar.length) return null;
   return (
     <Belir v={v} style={[styles.kart, styles.yanBosluk, { backgroundColor: alfa(aksan, 0.1), borderColor: alfa(aksan, 0.35) }]}>
-      <View testID="orders-donus" style={{ gap: 8 }}>
+      <View testID="orders-donus" style={styles.bosluk8}>
         <View style={styles.satirOrta}>
           <LoncaIkon ad="flame.circle.fill" boy={16} renk={aksan} ic={t.renk.derinlik} />
-          <View style={{ flex: 1 }}>
+          <View style={styles.esne}>
             <Yazi stil={t.yazi.bolum} renk={aksan}>{lonca('orders.hub.return', halkAdi)}</Yazi>
             <Yazi stil={mono(8, 'bold')} renk={t.renk.solukIkincil} tekSatir>
               {gunUzak === 1 ? lonca('orderhub.away.one') : lonca('orderhub.away.many', gunUzak)}
             </Yazi>
           </View>
         </View>
-        <View style={{ gap: 4 }}>
+        <View style={styles.bosluk4}>
           {satirlar.map((s, i) => (
             <View key={i} style={styles.madde}>
               <View style={[styles.nokta, { backgroundColor: alfa(aksan, 0.7) }]} />
@@ -154,10 +154,10 @@ export const CrestSalonu: React.FC<{ crestler: number; aksan: string; sonHafta: 
   }, [crestler, sonHafta]);
   return (
     <Belir v={v} dy={8} style={[styles.kart, styles.yanBosluk, { backgroundColor: alfa(aksan, 0.06), borderColor: alfa(aksan, 0.2) }]}>
-      <View testID="orders-crest" style={{ gap: 8 }}>
+      <View testID="orders-crest" style={styles.bosluk8}>
         <View style={styles.satirOrta}>
           <LoncaIkon ad="shield.lefthalf.filled" boy={13} renk={aksan} />
-          <View style={{ flex: 1 }}>
+          <View style={styles.esne}>
             <Yazi stil={t.yazi.bolum} renk={alfa(aksan, 0.9)}>{lonca('orders.crestHall')}</Yazi>
             <Yazi stil={inter(9, 'medium')} renk={t.renk.solukIkincil} tekSatir>
               {crestler > 0
@@ -188,10 +188,10 @@ const CrestJetonu: React.FC<{ aksan: string; enYeni: boolean; ember: boolean }> 
   <View
     style={[
       styles.jeton,
+      enYeni ? styles.cizgiKalin : styles.cizgiInce,
       {
         backgroundColor: alfa(aksan, enYeni ? 0.14 : 0.07),
         borderColor: alfa(aksan, enYeni ? 0.45 : 0.2),
-        borderWidth: enYeni ? 1 : 0.5,
       },
     ]}
   >
@@ -230,7 +230,7 @@ export const KapanisAciliyeti: React.FC<{
   const v = useBelirme(HAREKET.arrive, 100);
   return (
     <Belir v={v} style={[styles.kart, styles.yanBosluk, { backgroundColor: alfa(aksan, 0.1), borderColor: alfa(aksan, 0.35) }]}>
-      <View testID="orders-aciliyet" style={{ gap: 6 }}>
+      <View testID="orders-aciliyet" style={styles.bosluk6}>
         <View style={styles.satirOrta}>
           <LoncaIkon ad="hourglass" boy={14} renk={aksan} />
           <Yazi stil={[t.yazi.bolum, { flex: 1 }]} renk={aksan} tekSatir>
@@ -276,7 +276,7 @@ export const KatilmaVaadi: React.FC<{ lfayaGit: () => void }> = ({ lfayaGit }) =
           ))}
         </Belir>
       </View>
-      <Belir v={metin} dy={6} style={{ gap: 6, alignItems: 'center' }}>
+      <Belir v={metin} dy={6} style={styles.vaatMetin}>
         <Yazi stil={inter(12, 'semibold')} renk={t.renk.metin}>{lonca('orders.joinRequirement')}</Yazi>
         <Yazi stil={[inter(10, 'medium'), styles.ortala, { paddingHorizontal: 32 }]} renk={t.renk.solukIkincil}>
           {lonca('orders.hub.belongBody')}
@@ -318,7 +318,7 @@ export const KaranlikVaat: React.FC = () => {
         />
         <LoncaIkon ad="person.3" boy={32} renk={alfa(aksan, 0.8)} />
       </View>
-      <Belir v={metin} dy={6} style={{ gap: 8, alignItems: 'center' }}>
+      <Belir v={metin} dy={6} style={styles.karanlikMetin}>
         <Yazi stil={inter(16, 'bold')} renk={t.renk.metin}>{lonca('orders.sealed.title')}</Yazi>
         <Yazi stil={[inter(12, 'medium'), styles.ortala]} renk={t.renk.solukIkincil}>{lonca('orders.belong')}</Yazi>
       </Belir>
@@ -361,6 +361,14 @@ export const ZaferToreni: React.FC<{ order: string; kapat: () => void }> = ({ or
 
 const styles = StyleSheet.create({
   hero: { overflow: 'hidden', justifyContent: 'center', alignItems: 'center' },
+  esne: { flex: 1 },
+  bosluk4: { gap: 4 },
+  bosluk6: { gap: 6 },
+  bosluk8: { gap: 8 },
+  cizgiKalin: { borderWidth: 1 },
+  cizgiInce: { borderWidth: 0.5 },
+  vaatMetin: { gap: 6, alignItems: 'center' },
+  karanlikMetin: { gap: 8, alignItems: 'center' },
   heroMetin: { alignItems: 'center', gap: 6, paddingHorizontal: 16 },
   italik: { fontStyle: 'italic' },
   ortala: { textAlign: 'center' },

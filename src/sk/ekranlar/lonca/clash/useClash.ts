@@ -41,7 +41,10 @@ export const useClashDurtusu = (eslesti?: (clashId: string) => void) => {
   const eslestiRef = useRef(eslesti);
   eslestiRef.current = eslesti;
   useEffect(
-    () => subscribeMessages(m => void clashDurtusunuIsle(m, qc, id => eslestiRef.current?.(id))),
+    () =>
+      subscribeMessages(m => {
+        clashDurtusunuIsle(m, qc, id => eslestiRef.current?.(id));
+      }),
     [subscribeMessages, qc],
   );
 };
