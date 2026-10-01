@@ -4,14 +4,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { CaravanManagementStackParamList } from '../../../navigations/types';
 import {
   createCaravanItem,
@@ -64,38 +64,43 @@ const DEFAULT_FORM: FormState = {
   status: '',
 };
 
-const getStatusColors = (status: CaravanItemStatus | undefined, theme: any) => {
+const getStatusColors = (
+  status: CaravanItemStatus | undefined,
+  r: RenkFn,
+) => {
   switch (status) {
     case 'ACTIVE':
       return {
-        backgroundColor: theme.colors.primaryDark,
-        textColor: theme.colors.primary,
+        backgroundColor: r('vurgu', K.primaryDark, 0.2),
+        textColor: r('vurgu', K.cyan),
       };
     case 'SCHEDULED':
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.secondary,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('amber', K.secondary),
       };
     case 'ENDED':
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.text.muted,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('soluk', K.textMutedDark),
       };
     case 'CANCELED':
       return {
-        backgroundColor: theme.colors.errorOpacity,
-        textColor: theme.colors.error,
+        backgroundColor: r('zarar', K.errorOpacity, 0.4),
+        textColor: r('zarar', K.error),
       };
     default:
       return {
-        backgroundColor: COLORS.white10,
-        textColor: theme.colors.text.muted,
+        backgroundColor: r('girdi', K.white10),
+        textColor: r('soluk', K.textMutedDark),
       };
   }
 };
 
 const CaravanItemFormScreen = ({ route, navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const isEditMode = route.params.mode === 'edit';
   const [form, setForm] = useState<FormState>(DEFAULT_FORM);
   const [storeProducts, setStoreProducts] = useState<AdminStoreProduct[]>([]);
@@ -190,7 +195,7 @@ const CaravanItemFormScreen = ({ route, navigation }: Props) => {
 
   const statusColors = getStatusColors(
     form.status as CaravanItemStatus | undefined,
-    theme,
+    r,
   );
 
   const validate = () => {
@@ -264,7 +269,7 @@ const CaravanItemFormScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title={title}
         onBack={() => navigation.goBack()}
@@ -321,13 +326,13 @@ const CaravanItemFormScreen = ({ route, navigation }: Props) => {
                     </Text>
                   </View>
                   {detailMeta?.startsAt ? (
-                    <Text style={[styles.helperText, { color: theme.colors.text.muted }]}>
+                    <Text style={[styles.helperText, { color: r('metinYumusak', K.textMutedDark) }]}>
                       Window: {formatAdminDateTime(detailMeta.startsAt)} - {formatAdminDateTime(detailMeta.endsAt)}
                     </Text>
                   ) : null}
                 </View>
                 {isEditMode ? (
-                  <Text style={[styles.helperText, { color: theme.colors.text.muted }]}>
+                  <Text style={[styles.helperText, { color: r('metinYumusak', K.textMutedDark) }]}>
                     Edit mode updates the active schedule. Linked product details are shown for reference.
                   </Text>
                 ) : null}
@@ -406,17 +411,17 @@ const CaravanItemFormScreen = ({ route, navigation }: Props) => {
                 {detailMeta ? (
                   <View style={styles.detailPanel}>
                     <Text
-                      style={[styles.detailTitle, { color: theme.colors.onBackground }]}
+                      style={[styles.detailTitle, { color: r('metin', K.white2) }]}
                     >
                       Current linked data
                     </Text>
-                    <Text style={[styles.helperText, { color: theme.colors.text.muted }]}>
+                    <Text style={[styles.helperText, { color: r('metinYumusak', K.textMutedDark) }]}>
                       Item: {detailMeta.itemName || form.itemId}
                     </Text>
-                    <Text style={[styles.helperText, { color: theme.colors.text.muted }]}>
+                    <Text style={[styles.helperText, { color: r('metinYumusak', K.textMutedDark) }]}>
                       Google: {detailMeta.googleProductId || 'Not available'}
                     </Text>
-                    <Text style={[styles.helperText, { color: theme.colors.text.muted }]}>
+                    <Text style={[styles.helperText, { color: r('metinYumusak', K.textMutedDark) }]}>
                       Apple: {detailMeta.appleProductId || 'Not available'}
                     </Text>
                   </View>
@@ -504,7 +509,7 @@ const CaravanItemFormScreen = ({ route, navigation }: Props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
   },
@@ -513,8 +518,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(20),
   },
   detailPanel: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     marginTop: verticalScale(12),
@@ -551,6 +556,6 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(10),
     letterSpacing: 0.3,
   },
-});
+}));
 
 export default CaravanItemFormScreen;

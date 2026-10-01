@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -10,7 +10,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 
 const AdminDashboardScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const modules = [
     {
@@ -18,7 +18,7 @@ const AdminDashboardScreen = () => {
       description:
         'Create new signals, update the latest one and review past records.',
       route: 'SignalManagement',
-      accent: theme.colors.primary,
+      accent: r('vurgu', K.cyan),
       eyebrow: 'SIGNALS',
     },
     {
@@ -26,21 +26,21 @@ const AdminDashboardScreen = () => {
       description:
         'Manage in-app purchase products, top-up packs and caravan sale items.',
       route: 'CaravanManagement',
-      accent: theme.colors.secondary,
+      accent: r('amber', K.secondary),
       eyebrow: 'IAP',
     },
     {
       title: 'Game Management',
       description: 'Review and manage game catalogue records.',
       route: 'GameManagement',
-      accent: theme.colors.secondary,
+      accent: r('amber', K.secondary),
       eyebrow: 'CATALOG',
     },
     {
       title: 'Item Management',
       description: 'Maintain item definitions and game-linked inventory assets.',
       route: 'ItemManagement',
-      accent: theme.colors.success,
+      accent: r('kazanc', K.success),
       eyebrow: 'INVENTORY',
     },
     {
@@ -48,7 +48,7 @@ const AdminDashboardScreen = () => {
       description:
         'Manage subscription plans, assign and control user subscriptions.',
       route: 'SubscriptionManagement',
-      accent: theme.colors.primary,
+      accent: r('vurgu', K.cyan),
       eyebrow: 'SUBSCRIPTIONS',
     },
     {
@@ -56,14 +56,14 @@ const AdminDashboardScreen = () => {
       description:
         'Configure reward tiers, distribute rewards and review distribution history.',
       route: 'LeaderboardRewards',
-      accent: theme.colors.success,
+      accent: r('kazanc', K.success),
       eyebrow: 'REWARDS',
     },
     {
       title: 'User Management',
       description: 'Inspect user profiles and admin-facing user details.',
       route: 'UserList',
-      accent: theme.colors.primary,
+      accent: r('vurgu', K.cyan),
       eyebrow: 'USERS',
     },
     {
@@ -71,7 +71,7 @@ const AdminDashboardScreen = () => {
       description:
         'Create campaigns, manage templates and monitor notification delivery.',
       route: 'NotificationManagement',
-      accent: theme.colors.secondary,
+      accent: r('amber', K.secondary),
       eyebrow: 'MESSAGING',
     },
     {
@@ -79,36 +79,36 @@ const AdminDashboardScreen = () => {
       description:
         'Control minimum and current app versions for force update management.',
       route: 'AppVersionManagement',
-      accent: theme.colors.primary,
+      accent: r('vurgu', K.cyan),
       eyebrow: 'VERSION',
     },
   ];
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <View style={styles.header}>
         <View
           style={[
             styles.headerBadge,
-            { backgroundColor: theme.colors.primaryDark },
+            { backgroundColor: r('vurgu', K.primaryDark, 0.2) },
           ]}
         >
-          <Text style={[styles.headerBadgeText, { color: theme.colors.primary }]}>
+          <Text style={[styles.headerBadgeText, { color: r('vurgu', K.cyan) }]}>
             ADMIN
           </Text>
         </View>
-        <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.title, { color: r('metin', K.white2) }]}>
           Admin Panel
         </Text>
-        <Text style={[styles.subtitle, { color: theme.colors.text.muted }]}>
+        <Text style={[styles.subtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
           Manage application content, signals and users from one panel.
         </Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
           Modules
         </Text>
 
@@ -120,7 +120,6 @@ const AdminDashboardScreen = () => {
             eyebrow={module.eyebrow}
             accent={module.accent}
             onPress={() => navigation.navigate(module.route)}
-            theme={theme}
           />
         ))}
       </ScrollView>
@@ -128,31 +127,38 @@ const AdminDashboardScreen = () => {
   );
 };
 
-const MenuCard = ({ title, description, eyebrow, onPress, theme, accent }: any) => (
-  <Pressable
-    style={[
-      styles.menuCard,
-      {
-        backgroundColor: COLORS.white10,
-        borderColor: COLORS.white20,
-      },
-    ]}
-    onPress={onPress}
-  >
-    <View style={[styles.menuAccent, { backgroundColor: accent }]} />
-    <View style={styles.menuCopy}>
-      <Text style={[styles.menuEyebrow, { color: accent }]}>{eyebrow}</Text>
-      <Text style={[styles.menuText, { color: theme.colors.onBackground }]}>
-        {title}
-      </Text>
-      <Text
-        style={[styles.menuDescription, { color: theme.colors.text.muted }]}
-      >
-        {description}
-      </Text>
-    </View>
-  </Pressable>
-);
+const MenuCard = ({ title, description, eyebrow, onPress, accent }: any) => {
+  const r = useRenk();
+
+  return (
+    <Pressable
+      style={[
+        styles.menuCard,
+        {
+          backgroundColor: r('kart', K.white10),
+          borderColor: r('cizgi', K.white20),
+        },
+      ]}
+      onPress={onPress}
+    >
+      <View style={[styles.menuAccent, { backgroundColor: accent }]} />
+      <View style={styles.menuCopy}>
+        <Text style={[styles.menuEyebrow, { color: accent }]}>{eyebrow}</Text>
+        <Text style={[styles.menuText, { color: r('metin', K.white2) }]}>
+          {title}
+        </Text>
+        <Text
+          style={[
+            styles.menuDescription,
+            { color: r('metinYumusak', K.textMutedDark) },
+          ]}
+        >
+          {description}
+        </Text>
+      </View>
+    </Pressable>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {

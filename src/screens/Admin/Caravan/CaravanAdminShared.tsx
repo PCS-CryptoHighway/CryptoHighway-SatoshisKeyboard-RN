@@ -5,14 +5,14 @@ import {
   Modal,
   Platform,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import BackHeader from '../../../components/BackHeader';
 import { Theme } from '../../../providers/ThemeProvider/theme';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -87,6 +87,7 @@ export const AdminHeader = ({
   onBack: () => void;
   guide?: GuideSection[];
 }) => {
+  const styles = useStyles();
   const [guideVisible, setGuideVisible] = React.useState(false);
 
   return (
@@ -127,88 +128,112 @@ export const InfoGuideModal = ({
   title: string;
   sections: GuideSection[];
   onClose: () => void;
-}) => (
-  <Modal
-    visible={visible}
-    transparent
-    animationType="fade"
-    onRequestClose={onClose}
-  >
-    <View style={styles.modalBackdrop}>
-      <View style={styles.modalCard}>
-        <View style={styles.guideHeader}>
-          <Text style={styles.guideTitle}>{title}</Text>
-          <Text style={styles.guideBadge}>GUIDE</Text>
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
+      <View style={styles.modalBackdrop}>
+        <View style={styles.modalCard}>
+          <View style={styles.guideHeader}>
+            <Text style={styles.guideTitle}>{title}</Text>
+            <Text style={styles.guideBadge}>GUIDE</Text>
+          </View>
+
+          <FlatList
+            data={sections}
+            keyExtractor={(_, i) => String(i)}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }) => (
+              <View style={styles.guideSection}>
+                <Text style={styles.guideSectionTitle}>{item.title}</Text>
+                <Text style={styles.guideSectionBody}>{item.body}</Text>
+              </View>
+            )}
+          />
+
+          <Pressable onPress={onClose} style={styles.modalCloseButton}>
+            <Text
+              style={[styles.modalCloseText, { color: r('vurgu', K.primary) }]}
+            >
+              Got it
+            </Text>
+          </Pressable>
         </View>
-
-        <FlatList
-          data={sections}
-          keyExtractor={(_, i) => String(i)}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <View style={styles.guideSection}>
-              <Text style={styles.guideSectionTitle}>{item.title}</Text>
-              <Text style={styles.guideSectionBody}>{item.body}</Text>
-            </View>
-          )}
-        />
-
-        <Pressable onPress={onClose} style={styles.modalCloseButton}>
-          <Text style={[styles.modalCloseText, { color: COLORS.primary }]}>
-            Got it
-          </Text>
-        </Pressable>
       </View>
-    </View>
-  </Modal>
-);
+    </Modal>
+  );
+};
 
 export const HeroCard = ({
   title,
   description,
-  theme,
   children,
 }: {
   title: string;
   description: string;
   theme: Theme;
   children?: React.ReactNode;
-}) => (
-  <View style={styles.heroCard}>
-    <Text style={[styles.heroTitle, { color: theme.colors.onBackground }]}> 
-      {title}
-    </Text>
-    <Text style={[styles.heroDescription, { color: theme.colors.text.muted }]}> 
-      {description}
-    </Text>
-    {children ? <View style={styles.heroExtra}>{children}</View> : null}
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.heroCard}>
+      <Text style={[styles.heroTitle, { color: r('metin', K.white2) }]}>
+        {title}
+      </Text>
+      <Text
+        style={[
+          styles.heroDescription,
+          { color: r('metinYumusak', K.textMutedDark) },
+        ]}
+      >
+        {description}
+      </Text>
+      {children ? <View style={styles.heroExtra}>{children}</View> : null}
+    </View>
+  );
+};
 
 export const SectionCard = ({
   title,
   subtitle,
-  theme,
   children,
 }: {
   title: string;
   subtitle: string;
   theme: Theme;
   children: React.ReactNode;
-}) => (
-  <View style={styles.sectionCard}>
-    <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}> 
-      {title}
-    </Text>
-    <Text style={[styles.sectionSubtitle, { color: theme.colors.text.muted }]}> 
-      {subtitle}
-    </Text>
-    <View style={styles.sectionBody}>{children}</View>
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.sectionCard}>
+      <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
+        {title}
+      </Text>
+      <Text
+        style={[
+          styles.sectionSubtitle,
+          { color: r('metinYumusak', K.textMutedDark) },
+        ]}
+      >
+        {subtitle}
+      </Text>
+      <View style={styles.sectionBody}>{children}</View>
+    </View>
+  );
+};
 
 export const StateCard = ({
-  theme,
   title,
   description,
   loading,
@@ -219,27 +244,33 @@ export const StateCard = ({
   description: string;
   loading?: boolean;
   children?: React.ReactNode;
-}) => (
-  <View style={styles.stateCard}>
-    {loading ? (
-      <ActivityIndicator size="large" color={theme.colors.primary} />
-    ) : null}
-    <Text style={[styles.stateTitle, { color: theme.colors.onBackground }]}> 
-      {title}
-    </Text>
-    <Text style={[styles.stateText, { color: theme.colors.text.muted }]}> 
-      {description}
-    </Text>
-    {children}
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.stateCard}>
+      {loading ? (
+        <ActivityIndicator size="large" color={r('vurgu', K.cyan)} />
+      ) : null}
+      <Text style={[styles.stateTitle, { color: r('metin', K.white2) }]}>
+        {title}
+      </Text>
+      <Text
+        style={[styles.stateText, { color: r('metinYumusak', K.textMutedDark) }]}
+      >
+        {description}
+      </Text>
+      {children}
+    </View>
+  );
+};
 
 export const InputField = ({
   label,
   value,
   onChangeText,
   placeholder,
-  theme,
   keyboardType,
   multiline,
   editable = true,
@@ -252,37 +283,41 @@ export const InputField = ({
   keyboardType?: React.ComponentProps<typeof TextInput>['keyboardType'];
   multiline?: boolean;
   editable?: boolean;
-}) => (
-  <View style={styles.inputContainer}>
-    <Text style={[styles.inputLabel, { color: theme.colors.text.muted }]}> 
-      {label}
-    </Text>
-    <TextInput
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      placeholderTextColor={theme.colors.text.muted}
-      keyboardType={keyboardType}
-      multiline={multiline}
-      editable={editable}
-      textAlignVertical={multiline ? 'top' : 'center'}
-      style={[
-        styles.input,
-        {
-          color: theme.colors.onBackground,
-          height: multiline ? verticalScale(120) : verticalScale(56),
-        },
-        !editable ? styles.inputReadonly : null,
-      ]}
-    />
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.inputContainer}>
+      <Text style={[styles.inputLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={r('solukIkincil', K.textMutedDark)}
+        keyboardType={keyboardType}
+        multiline={multiline}
+        editable={editable}
+        textAlignVertical={multiline ? 'top' : 'center'}
+        style={[
+          styles.input,
+          {
+            color: r('metin', K.white2),
+            height: multiline ? verticalScale(120) : verticalScale(56),
+          },
+          !editable ? styles.inputReadonly : null,
+        ]}
+      />
+    </View>
+  );
+};
 
 export const SelectField = ({
   label,
   value,
   placeholder,
-  theme,
   onPress,
   disabled,
 }: {
@@ -292,32 +327,39 @@ export const SelectField = ({
   theme: Theme;
   onPress: () => void;
   disabled?: boolean;
-}) => (
-  <View style={styles.inputContainer}>
-    <Text style={[styles.inputLabel, { color: theme.colors.text.muted }]}> 
-      {label}
-    </Text>
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      style={[styles.selectField, disabled ? styles.inputReadonly : null]}
-    >
-      <Text
-        style={[
-          styles.selectValue,
-          {
-            color: value ? theme.colors.onBackground : theme.colors.text.muted,
-          },
-        ]}
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.inputContainer}>
+      <Text style={[styles.inputLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <Pressable
+        onPress={onPress}
+        disabled={disabled}
+        style={[styles.selectField, disabled ? styles.inputReadonly : null]}
       >
-        {value || placeholder}
-      </Text>
-      <Text style={[styles.selectAction, { color: theme.colors.primary }]}> 
-        Select
-      </Text>
-    </Pressable>
-  </View>
-);
+        <Text
+          style={[
+            styles.selectValue,
+            {
+              color: value
+                ? r('metin', K.white2)
+                : r('solukIkincil', K.textMutedDark),
+            },
+          ]}
+        >
+          {value || placeholder}
+        </Text>
+        <Text style={[styles.selectAction, { color: r('vurgu', K.cyan) }]}>
+          Select
+        </Text>
+      </Pressable>
+    </View>
+  );
+};
 
 export const ActionCard = ({
   title,
@@ -325,7 +367,6 @@ export const ActionCard = ({
   eyebrow,
   accent,
   disabled,
-  theme,
   onPress,
 }: {
   title: string;
@@ -335,43 +376,57 @@ export const ActionCard = ({
   disabled?: boolean;
   theme: Theme;
   onPress: () => void;
-}) => (
-  <Pressable
-    onPress={onPress}
-    disabled={disabled}
-    style={[styles.actionCard, disabled ? styles.actionCardDisabled : null]}
-  >
-    <View style={[styles.actionAccent, { backgroundColor: accent }]} />
-    <View style={styles.actionCopy}>
-      <Text style={[styles.actionEyebrow, { color: accent }]}>{eyebrow}</Text>
-      <Text style={[styles.actionTitle, { color: theme.colors.onBackground }]}> 
-        {title}
-      </Text>
-      <Text style={[styles.actionDescription, { color: theme.colors.text.muted }]}> 
-        {description}
-      </Text>
-    </View>
-  </Pressable>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={[styles.actionCard, disabled ? styles.actionCardDisabled : null]}
+    >
+      <View style={[styles.actionAccent, { backgroundColor: accent }]} />
+      <View style={styles.actionCopy}>
+        <Text style={[styles.actionEyebrow, { color: accent }]}>{eyebrow}</Text>
+        <Text style={[styles.actionTitle, { color: r('metin', K.white2) }]}>
+          {title}
+        </Text>
+        <Text
+          style={[
+            styles.actionDescription,
+            { color: r('metinYumusak', K.textMutedDark) },
+          ]}
+        >
+          {description}
+        </Text>
+      </View>
+    </Pressable>
+  );
+};
 
 export const MetricChip = ({
   label,
   value,
-  theme,
 }: {
   label: string;
   value: string;
   theme: Theme;
-}) => (
-  <View style={styles.metricChip}>
-    <Text style={[styles.metricLabel, { color: theme.colors.text.muted }]}> 
-      {label}
-    </Text>
-    <Text style={[styles.metricValue, { color: theme.colors.onBackground }]}> 
-      {value}
-    </Text>
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.metricChip}>
+      <Text style={[styles.metricLabel, { color: r('soluk', K.textMutedDark) }]}>
+        {label}
+      </Text>
+      <Text style={[styles.metricValue, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+    </View>
+  );
+};
 
 type SelectionOption = {
   id: string;
@@ -387,7 +442,6 @@ export const SelectionModal = ({
   onClose,
   onSelect,
   selectedId,
-  theme,
 }: {
   visible: boolean;
   title: string;
@@ -396,83 +450,91 @@ export const SelectionModal = ({
   onSelect: (id: string) => void;
   selectedId?: string;
   theme: Theme;
-}) => (
-  <Modal
-    visible={visible}
-    transparent
-    animationType="fade"
-    onRequestClose={onClose}
-  >
-    <View style={styles.modalBackdrop}>
-      <View style={styles.modalCard}>
-        <Text style={[styles.modalTitle, { color: theme.colors.onBackground }]}> 
-          {title}
-        </Text>
-        <FlatList
-          data={options}
-          keyExtractor={item => item.id}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => {
-            const selected = item.id === selectedId;
-            return (
-              <Pressable
-                onPress={() => {
-                  onSelect(item.id);
-                  onClose();
-                }}
-                style={[
-                  styles.modalOption,
-                  selected ? styles.modalOptionSelected : null,
-                ]}
-              >
-                <Text
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
+      <View style={styles.modalBackdrop}>
+        <View style={styles.modalCard}>
+          <Text style={[styles.modalTitle, { color: r('metin', K.white2) }]}>
+            {title}
+          </Text>
+          <FlatList
+            data={options}
+            keyExtractor={item => item.id}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }) => {
+              const selected = item.id === selectedId;
+              return (
+                <Pressable
+                  onPress={() => {
+                    onSelect(item.id);
+                    onClose();
+                  }}
                   style={[
-                    styles.modalOptionTitle,
-                    { color: theme.colors.onBackground },
+                    styles.modalOption,
+                    selected ? styles.modalOptionSelected : null,
                   ]}
                 >
-                  {item.title}
-                </Text>
-                {item.subtitle ? (
                   <Text
                     style={[
-                      styles.modalOptionSubtitle,
-                      { color: theme.colors.text.muted },
+                      styles.modalOptionTitle,
+                      { color: r('metin', K.white2) },
                     ]}
                   >
-                    {item.subtitle}
+                    {item.title}
                   </Text>
-                ) : null}
-                {item.meta ? (
-                  <Text
-                    style={[
-                      styles.modalOptionMeta,
-                      { color: theme.colors.text.muted },
-                    ]}
-                  >
-                    {item.meta}
-                  </Text>
-                ) : null}
-              </Pressable>
-            );
-          }}
-          ListEmptyComponent={
-            <Text
-              style={[styles.modalEmptyText, { color: theme.colors.text.muted }]}
-            >
-              No options available.
+                  {item.subtitle ? (
+                    <Text
+                      style={[
+                        styles.modalOptionSubtitle,
+                        { color: r('metinYumusak', K.textMutedDark) },
+                      ]}
+                    >
+                      {item.subtitle}
+                    </Text>
+                  ) : null}
+                  {item.meta ? (
+                    <Text
+                      style={[
+                        styles.modalOptionMeta,
+                        { color: r('soluk', K.textMutedDark) },
+                      ]}
+                    >
+                      {item.meta}
+                    </Text>
+                  ) : null}
+                </Pressable>
+              );
+            }}
+            ListEmptyComponent={
+              <Text
+                style={[
+                  styles.modalEmptyText,
+                  { color: r('soluk', K.textMutedDark) },
+                ]}
+              >
+                No options available.
+              </Text>
+            }
+          />
+          <Pressable onPress={onClose} style={styles.modalCloseButton}>
+            <Text style={[styles.modalCloseText, { color: r('vurgu', K.cyan) }]}>
+              Close
             </Text>
-          }
-        />
-        <Pressable onPress={onClose} style={styles.modalCloseButton}>
-          <Text style={[styles.modalCloseText, { color: theme.colors.primary }]}> 
-            Close
-          </Text>
-        </Pressable>
+          </Pressable>
+        </View>
       </View>
-    </View>
-  </Modal>
-);
+    </Modal>
+  );
+};
 
 const adjustDatePart = (
   date: Date,
@@ -494,29 +556,39 @@ const DatePartControl = ({
   value,
   onDecrement,
   onIncrement,
-  theme,
 }: {
   label: string;
   value: string;
   onDecrement: () => void;
   onIncrement: () => void;
   theme: Theme;
-}) => (
-  <View style={styles.datePartCard}>
-    <Text style={[styles.datePartLabel, { color: theme.colors.text.muted }]}> 
-      {label}
-    </Text>
-    <Pressable onPress={onIncrement} style={styles.datePartButton}>
-      <Text style={[styles.datePartAction, { color: theme.colors.primary }]}>+</Text>
-    </Pressable>
-    <Text style={[styles.datePartValue, { color: theme.colors.onBackground }]}> 
-      {value}
-    </Text>
-    <Pressable onPress={onDecrement} style={styles.datePartButton}>
-      <Text style={[styles.datePartAction, { color: theme.colors.primary }]}>-</Text>
-    </Pressable>
-  </View>
-);
+}) => {
+  const r = useRenk();
+  const styles = useStyles();
+
+  return (
+    <View style={styles.datePartCard}>
+      <Text
+        style={[styles.datePartLabel, { color: r('soluk', K.textMutedDark) }]}
+      >
+        {label}
+      </Text>
+      <Pressable onPress={onIncrement} style={styles.datePartButton}>
+        <Text style={[styles.datePartAction, { color: r('vurgu', K.cyan) }]}>
+          +
+        </Text>
+      </Pressable>
+      <Text style={[styles.datePartValue, { color: r('metin', K.white2) }]}>
+        {value}
+      </Text>
+      <Pressable onPress={onDecrement} style={styles.datePartButton}>
+        <Text style={[styles.datePartAction, { color: r('vurgu', K.cyan) }]}>
+          -
+        </Text>
+      </Pressable>
+    </View>
+  );
+};
 
 export const DateTimePickerModal = ({
   visible,
@@ -533,6 +605,8 @@ export const DateTimePickerModal = ({
   onConfirm: (value: string) => void;
   theme: Theme;
 }) => {
+  const r = useRenk();
+  const styles = useStyles();
   const [workingDate, setWorkingDate] = React.useState<Date>(
     parseDateInput(initialValue),
   );
@@ -552,10 +626,15 @@ export const DateTimePickerModal = ({
     >
       <View style={styles.modalBackdrop}>
         <View style={styles.modalCard}>
-          <Text style={[styles.modalTitle, { color: theme.colors.onBackground }]}> 
+          <Text style={[styles.modalTitle, { color: r('metin', K.white2) }]}>
             {title}
           </Text>
-          <Text style={[styles.datePreview, { color: theme.colors.text.muted }]}> 
+          <Text
+            style={[
+              styles.datePreview,
+              { color: r('metinYumusak', K.textMutedDark) },
+            ]}
+          >
             {formatDateTimeValue(workingDate)}
           </Text>
           <View style={styles.dateGrid}>
@@ -617,7 +696,12 @@ export const DateTimePickerModal = ({
           </View>
           <View style={styles.modalActionsRow}>
             <Pressable onPress={onClose} style={styles.modalSecondaryAction}>
-              <Text style={[styles.modalCloseText, { color: theme.colors.text.muted }]}> 
+              <Text
+                style={[
+                  styles.modalCloseText,
+                  { color: r('soluk', K.textMutedDark) },
+                ]}
+              >
                 Cancel
               </Text>
             </Pressable>
@@ -628,7 +712,9 @@ export const DateTimePickerModal = ({
               }}
               style={styles.modalPrimaryAction}
             >
-              <Text style={[styles.modalCloseText, { color: theme.colors.primary }]}> 
+              <Text
+                style={[styles.modalCloseText, { color: r('vurgu', K.cyan) }]}
+              >
                 Apply
               </Text>
             </Pressable>
@@ -639,19 +725,19 @@ export const DateTimePickerModal = ({
   );
 };
 
-const baseSurface = {
-  backgroundColor: COLORS.cardBg,
-  borderColor: COLORS.cyan20,
-};
+const baseSurface = (r: RenkFn) => ({
+  backgroundColor: r('kart', K.cardBg),
+  borderColor: r('vurgu', K.cyan20, 0.2),
+});
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   actionAccent: {
     borderRadius: 999,
     height: '100%',
     width: horizontalScale(4),
   },
   actionCard: {
-    ...baseSurface,
+    ...baseSurface(r),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     flexDirection: 'row',
@@ -696,8 +782,8 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(4),
   },
   datePartCard: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     minWidth: horizontalScale(88),
@@ -724,7 +810,7 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(Platform.OS === 'android' ? 34 : 52),
   },
   heroCard: {
-    ...baseSurface,
+    ...baseSurface(r),
     borderRadius: moderateScale(28),
     borderWidth: 1,
     padding: horizontalScale(20),
@@ -743,8 +829,8 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(24),
   },
   input: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     fontFamily: 'Inter-Regular',
@@ -764,8 +850,8 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   metricChip: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(18),
     borderWidth: 1,
     minWidth: horizontalScale(92),
@@ -789,14 +875,14 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     alignItems: 'center',
-    backgroundColor: '#00000099',
+    backgroundColor: r('perde', K.h00000099),
     flex: 1,
     justifyContent: 'center',
     padding: horizontalScale(20),
   },
   modalCard: {
-    backgroundColor: COLORS.cardBg,
-    borderColor: COLORS.cyan20,
+    backgroundColor: r('kart', K.cardBg),
+    borderColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     maxHeight: '82%',
@@ -819,8 +905,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   modalOption: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     marginBottom: verticalScale(10),
@@ -832,7 +918,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(6),
   },
   modalOptionSelected: {
-    borderColor: COLORS.cyan40,
+    borderColor: r('vurgu', K.cyan40, 0.4),
   },
   modalOptionSubtitle: {
     fontFamily: 'Inter-Regular',
@@ -860,7 +946,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(18),
   },
   sectionCard: {
-    ...baseSurface,
+    ...baseSurface(r),
     borderRadius: moderateScale(24),
     borderWidth: 1,
     marginTop: verticalScale(18),
@@ -882,8 +968,8 @@ const styles = StyleSheet.create({
   },
   selectField: {
     alignItems: 'center',
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     flexDirection: 'row',
@@ -918,8 +1004,8 @@ const styles = StyleSheet.create({
   },
   infoBadge: {
     alignItems: 'center',
-    backgroundColor: COLORS.white10,
-    borderColor: COLORS.cyan20,
+    backgroundColor: r('girdi', K.white10),
+    borderColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: 999,
     borderWidth: 1,
     height: moderateScale(32),
@@ -927,7 +1013,7 @@ const styles = StyleSheet.create({
     width: moderateScale(32),
   },
   infoBadgeText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(15),
   },
@@ -938,15 +1024,15 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(16),
   },
   guideTitle: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     flex: 1,
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
   },
   guideBadge: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: 999,
-    color: COLORS.white,
+    color: r('vurguUstu', K.white),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(10),
     letterSpacing: 0.5,
@@ -955,23 +1041,23 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(4),
   },
   guideSection: {
-    backgroundColor: COLORS.surface2,
-    borderColor: COLORS.white10,
+    backgroundColor: r('girdi', K.surface2),
+    borderColor: r('cizgi', K.white10),
     borderRadius: moderateScale(16),
     borderWidth: 1,
     marginBottom: verticalScale(10),
     padding: horizontalScale(14),
   },
   guideSectionTitle: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     marginBottom: verticalScale(6),
   },
   guideSectionBody: {
-    color: '#A0A0A0',
+    color: r('metinYumusak', K.hA0A0A0),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
     lineHeight: moderateScale(20),
   },
-});
+}));
