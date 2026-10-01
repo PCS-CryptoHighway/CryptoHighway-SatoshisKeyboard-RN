@@ -1,0 +1,276 @@
+/**
+ * ⚠ BELGE KOPYASI — `.txt`, hiçbir süit koşturmaz. Koşmak için: Server `sk`
+ *   kopyasının `tests/a16/` altına `.ts` olarak konur, `<RN-magaza>` bu
+ *   worktree'nin mutlak yoluyla değiştirilir, RN dosyaları ts-jest tip
+ *   denetiminden muaf tutulur (ts-jest `diagnostics.exclude`: RN-magaza altı).
+ *   2026-10-01 koşusu: 9/9 (DURUM › A-16).
+ *
+ * GEÇİCİ KANIT (A-16 Android mağaza, 2026-10-01) — Server ağacına girmez;
+ * `git archive` kopyasında, KENDİ test DB'mde (`cryptohighway_sk_magaza_a16_test`)
+ * ve KENDİ Redis'imde (127.0.0.1:6391) koşar. Mock adapter (test ortamı).
+ *
+ * RN mağazasının gerçek kuralları (RN-magaza `src/sk/ekranlar/magaza/kurallar.ts`,
+ * `sozlesme.ts`) ve A-4'ün hükmü (`src/hook/iap/teslimKarari.ts`) içe aktarılır:
+ * ekranın okuduğu liste → ekranın kurduğu gövde → `POST /purchases` → A-4 hükmü.
+ */
+import request from 'supertest';
+import app from '../../src/app';
+import prisma from '../../src/core/config/db';
+import redisClient from '../../src/core/config/redis';
+import { SK_IAP_H2O_BAYRAGI, SK_KAPI_BAYRAGI } from '../../src/features/sk/sk.service';
+import { __setStorefrontAuditForTest } from '../../src/features/purchase/storefront-guard';
+import { seedCategories, seedGames, seedItems, seedMasterItems, seedSubscriptionPlans } from '../../src/seed/start';
+import { signInTestUser } from '../../src/utils/firebaseRestApi';
+import { seed } from '../seed/seed.start';
+import { resetDatabase } from '../utils/resetDatabase';
+import {
+  BASLANGIC_ANAHTARI,
+  dinamikRaf,
+  h2oAcikMi,
+  kurucuGoogleKimligi,
+  miktaraGore,
+} from '<RN-magaza>/src/sk/ekranlar/magaza/kurallar';
+import { OKUNAN_ALANLAR } from '<RN-magaza>/src/sk/ekranlar/magaza/sozlesme';
+import { hatadanCevap, teslimKarari } from '<RN-magaza>/src/hook/iap/teslimKarari';
+
+let user: { idToken: string; localId: string };
+let n = 0;
+const tx = () => `tx:a16_${Date.now()}_${++n}`;
+const GOLD_G = 'com.test.a16.gold.google';
+const H2O_G = 'com.test.a16.h2o.google';
+let h2oSpId = '';
+
+const al = (yol: string) => request(app).get(yol).set('Authorization', `Bearer ${user.idToken}`);
+const post = (body: Record<string, unknown>) =>
+  request(app).post('/purchases').set('Authorization', `Bearer ${user.idToken}`).send(body);
+const hukum = (res: request.Response) =>
+  res.status === 200
+    ? teslimKarari({ ok: true, delivered: res.body?.data?.delivered === true })
+    : teslimKarari(hatadanCevap({ status: res.status, code: res.body?.code }));
+
+async function bayrak(key: string, enabled: boolean, payload?: unknown) {
+  await prisma.featureFlag.upsert({
+    where: { key },
+    update: { enabled, rolloutPercent: 100, payload: (payload ?? null) as never },
+    create: { key, enabled, rolloutPercent: 100, description: 'a16', payload: (payload ?? null) as never },
+  });
+  try { await redisClient.del('feature-flags:all'); } catch { /* önbellek yumuşak bağımlılık */ }
+}
+
+/** RN `h2oKapisi()` ile AYNI iki okuma: şemsiye `/sk/bootstrap` (dünya), modül `/config/flags` (kullanıcı). */
+async function istemciH2oKapisi() {
+  const b = await al('/sk/bootstrap');
+  const f = await al('/config/flags');
+  // RN `ApiClient` kuralı: gövdede `data` varsa onu, yoksa gövdenin kendisini döner
+  // (`/sk/bootstrap` sarmalamaz, `/config/flags` sarmalar).
+  const ac = (body: Record<string, unknown>) => (body && 'data' in body ? body.data : body) as Record<string, any>;
+  const globalFlags = b.status === 200 ? ac(b.body)?.globalFlags : undefined;
+  const flags = f.status === 200 ? ac(f.body) : undefined;
+  return {
+    kapi: {
+      semsiye: globalFlags ? globalFlags[SK_KAPI_BAYRAGI] === true : null,
+      modul: flags ? flags[SK_IAP_H2O_BAYRAGI]?.enabled === true : null,
+    },
+    bootstrapStatus: b.status,
+    kullaniciSemsiye: flags?.[SK_KAPI_BAYRAGI]?.enabled === true,
+  };
+}
+
+/** A-4 `useIAPController.govdeyiKur` kuralı (`useIAPController.ts:80-91`): currency varsa TOPUP, paket listesindeyse PACK. */
+const govde = (
+  googleId: string,
+  receipt: string,
+  backendItems: Array<{ id: string; googleProductId?: string | null; currency?: string | null }>,
+  packProductIds: string[] = [],
+) => {
+  const m = backendItems.find(i => i.googleProductId === googleId);
+  if (m) return m.currency
+    ? { provider: 'GOOGLE', type: 'TOPUP', topupId: m.id, receipt }
+    : { provider: 'GOOGLE', type: 'ITEM', caravanItemId: m.id, receipt };
+  if (packProductIds.includes(googleId)) return { provider: 'GOOGLE', type: 'PACK', packProductId: googleId, receipt };
+  return { provider: 'GOOGLE', type: 'ITEM', caravanItemId: googleId, receipt };
+};
+
+async function h2oCenti(uid: string) {
+  const r = await prisma.userItem.findMany({ where: { userId: uid, item: { itemCode: 'H2O' } } });
+  return r.reduce((t, x) => t + x.quantity, 0);
+}
+
+beforeAll(async () => {
+  if (!redisClient.isOpen) await redisClient.connect();
+  await redisClient.del('feature-flags:all');
+  await resetDatabase();
+  await seed();
+  await seedGames();
+  await seedCategories();
+  await seedItems();
+  await seedMasterItems();
+  await seedSubscriptionPlans();
+  __setStorefrontAuditForTest({
+    violations: [], ranAt: new Date(), blockedPackKeys: new Set(), blockedProductIds: new Set(),
+    blockedCaravanItemIds: new Set(), blockedTopupIds: new Set(),
+  });
+  const game = await prisma.game.findFirstOrThrow();
+  const category = await prisma.category.findFirstOrThrow();
+  await prisma.item.upsert({
+    where: { itemCode: 'GOLD' }, update: {},
+    create: { itemCode: 'GOLD', name: 'Gold', imageUrl: 'https://placehold.co/1', description: 'gold', status: 'ACTIVE', consumable: true, gameId: game.id, categoryId: category.id },
+  });
+  const gsp = await prisma.storeProduct.create({
+    data: { appleProductId: 'com.test.a16.gold', googleProductId: GOLD_G, productType: 'CONSUMABLE', status: 'ACTIVE', priceTier: 'tier1', defaultPrice: 0.99 },
+  });
+  await prisma.topUp.create({ data: { currency: 'GOLD', amount: 1000, storeProductId: gsp.id } });
+  // H2O ürünü tohumdaki gibi INACTIVE doğar (KARAR 20).
+  const hsp = await prisma.storeProduct.create({
+    data: { appleProductId: 'com.test.a16.h2o', googleProductId: H2O_G, productType: 'CONSUMABLE', status: 'INACTIVE', priceTier: 'tier_1', defaultPrice: 0.99 },
+  });
+  h2oSpId = hsp.id;
+  await prisma.topUp.create({ data: { currency: 'H2O', amount: 250, storeProductId: hsp.id } });
+  for (const p of [
+    { key: BASLANGIC_ANAHTARI, appleProductId: 'com.cryptohighway.pack.starter', googleProductId: 'com.cryptohighway.pack.starter.google', name: 'Starter Pack', gold: 0, itemsJson: [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }] },
+    { key: 'genesis_founder', appleProductId: 'com.cryptohighway.pack.founder', googleProductId: 'com.cryptohighway.pack.founder.g', name: 'Genesis Pack', gold: 1000, itemsJson: [] },
+    { key: 'a16_raf', appleProductId: 'com.test.a16.raf', googleProductId: 'com.test.a16.raf.g', name: 'Raf', gold: 100, itemsJson: [] },
+  ]) {
+    await prisma.packDefinition.upsert({
+      where: { key: p.key },
+      update: { active: true, googleProductId: p.googleProductId, appleProductId: p.appleProductId, itemsJson: p.itemsJson, gold: p.gold },
+      create: { ...p, active: true, priceUsd: 4.99, founderWindowHours: p.key === 'genesis_founder' ? 72 : null },
+    });
+  }
+  user = await signInTestUser('user@cryptohighway.com', 'Test1234!');
+}, 180_000);
+
+afterAll(async () => {
+  __setStorefrontAuditForTest(null);
+  if (redisClient.isOpen) await redisClient.close();
+  await prisma.$disconnect();
+});
+
+describe('A-16 · GOLD — ekranın listesi → ekranın gövdesi → POST /purchases → A-4 hükmü', () => {
+  it('liste okunan alanları taşır; TOPUP teslim: bitir + tören; aynı makbuz: bitir, tören yok', async () => {
+    const r = await al('/caravan/topups?query=currency%3D%3DGOLD&limit=20');
+    expect(r.status).toBe(200);
+    const satirlar = miktaraGore(r.body.data);
+    const benim = satirlar.find((s: { googleProductId?: string }) => s.googleProductId === GOLD_G)!;
+    for (const a of OKUNAN_ALANLAR.topup) expect(benim).toHaveProperty(a);
+    const backendItems = satirlar.map((s: { id: string; googleProductId?: string; currency: string }) => ({ id: s.id, googleProductId: s.googleProductId, currency: s.currency }));
+    const receipt = tx();
+    const b = govde(GOLD_G, receipt, backendItems);
+    expect(b).toEqual({ provider: 'GOOGLE', type: 'TOPUP', topupId: benim.id, receipt });
+    const ilk = await post(b);
+    expect(ilk.status).toBe(200);
+    expect(hukum(ilk)).toEqual({ bitir: true, toren: true, akibet: 'delivered' });
+    const tekrar = await post(b);
+    expect(hukum(tekrar)).toEqual({ bitir: true, toren: false, akibet: 'alreadyProcessed' });
+  }, 60_000);
+});
+
+describe('A-16 · H2O — istemci kapısı sunucunun ödeme kapısıyla AYNI hükmü verir', () => {
+  it('INACTIVE ürün oyuncu listesinde YOK (ekran "boş" der); ACTIVE olunca listelenir', async () => {
+    const once = await al('/caravan/topups?query=currency%3D%3DH2O&limit=20');
+    expect(once.status).toBe(200);
+    expect(once.body.data).toEqual([]);
+    await prisma.storeProduct.update({ where: { id: h2oSpId }, data: { status: 'ACTIVE' } });
+    const sonra = await al('/caravan/topups?query=currency%3D%3DH2O&limit=20');
+    expect(sonra.body.data.map((s: { googleProductId: string }) => s.googleProductId)).toEqual([H2O_G]);
+  }, 60_000);
+
+  it('bayraklar kapalı: istemci kapısı KAPALI (düğme yok) ve sunucu 410 → A-4 bırakır (kuyruk)', async () => {
+    await bayrak(SK_KAPI_BAYRAGI, false);
+    await bayrak(SK_IAP_H2O_BAYRAGI, false);
+    const { kapi } = await istemciH2oKapisi();
+    expect(h2oAcikMi(kapi)).toBe(false);
+    const liste = (await al('/caravan/topups?query=currency%3D%3DH2O&limit=20')).body.data;
+    const r = await post(govde(H2O_G, tx(), liste.map((s: { id: string; googleProductId: string; currency: string }) => ({ ...s }))));
+    expect(r.status).toBe(410);
+    expect(r.body.code).toBe('PRODUCT_NOT_DELIVERABLE');
+    expect(hukum(r)).toMatchObject({ bitir: false, akibet: 'queued' });
+  }, 60_000);
+
+  it('ŞEMSİYE YALNIZ ALLOWLIST İLE AÇIK: /config/flags kullanıcıya "açık" der ama sunucu 410 — istemci kapısı dünya değerini okuduğu için KAPALI', async () => {
+    await bayrak(SK_KAPI_BAYRAGI, false, { allowUserIds: [user.localId] });
+    await bayrak(SK_IAP_H2O_BAYRAGI, false, { allowUserIds: [user.localId] });
+    const { kapi, bootstrapStatus, kullaniciSemsiye } = await istemciH2oKapisi();
+    expect(kullaniciSemsiye).toBe(true); // safça /config/flags okunsaydı kapı açılırdı
+    expect(bootstrapStatus).toBe(404); // şemsiye dünyada kapalı → /sk/* kapalı
+    expect(kapi.semsiye).toBeNull();
+    expect(h2oAcikMi(kapi)).toBe(false);
+    const liste = (await al('/caravan/topups?query=currency%3D%3DH2O&limit=20')).body.data;
+    const r = await post(govde(H2O_G, tx(), liste));
+    expect(r.status).toBe(410);
+  }, 60_000);
+
+  it('şemsiye dünyada açık + modül kullanıcıya açık: istemci kapısı AÇIK ve sunucu teslim eder (250 H2O = 25.000 centi)', async () => {
+    await bayrak(SK_KAPI_BAYRAGI, true);
+    await bayrak(SK_IAP_H2O_BAYRAGI, false, { allowUserIds: [user.localId] });
+    const { kapi } = await istemciH2oKapisi();
+    expect(kapi).toEqual({ semsiye: true, modul: true });
+    expect(h2oAcikMi(kapi)).toBe(true);
+    const once = await h2oCenti(user.localId);
+    const liste = (await al('/caravan/topups?query=currency%3D%3DH2O&limit=20')).body.data;
+    const b = govde(H2O_G, tx(), liste);
+    expect(b.type).toBe('TOPUP');
+    const r = await post(b);
+    expect(r.status).toBe(200);
+    expect(hukum(r)).toEqual({ bitir: true, toren: true, akibet: 'delivered' });
+    expect((await h2oCenti(user.localId)) - once).toBe(25_000);
+  }, 60_000);
+});
+
+describe('A-16 · PAKETLER — katalogdan Google kimliği, PACK gövdesi', () => {
+  it('katalog okunan alanları taşır; dinamik raf kurucu/başlangıcı dışlar; başlangıç PACK teslim', async () => {
+    const r = await al('/purchases/packs/catalog');
+    expect(r.status).toBe(200);
+    const katalog = r.body.data;
+    for (const p of katalog) for (const a of OKUNAN_ALANLAR.paketKatalogu) expect(p).toHaveProperty(a);
+    expect(dinamikRaf(katalog).map((p: { key: string }) => p.key)).toEqual(['a16_raf']);
+    const bas = katalog.find((p: { key: string }) => p.key === BASLANGIC_ANAHTARI);
+    const paketler = katalog.map((p: { googleProductId: string }) => p.googleProductId);
+    const b = govde(bas.googleProductId, tx(), [], paketler);
+    expect(b).toMatchObject({ type: 'PACK', packProductId: 'com.cryptohighway.pack.starter.google' });
+    const ilk = await post(b);
+    expect(hukum(ilk)).toEqual({ bitir: true, toren: true, akibet: 'delivered' });
+  }, 60_000);
+
+  it('ÖLÇÜM (bulgu): Play\'de ikinci bir başlangıç alımı (yeni makbuz) sunucuda ne olur', async () => {
+    const katalog = (await al('/purchases/packs/catalog')).body.data;
+    const bas = katalog.find((p: { key: string }) => p.key === BASLANGIC_ANAHTARI);
+    const r = await post(govde(bas.googleProductId, tx(), [], katalog.map((p: { googleProductId: string }) => p.googleProductId)));
+    // Sonuç olduğu gibi kaydedilir (iddia değil ölçüm): DURUM'a yazılır.
+    console.log('A16_IKINCI_BASLANGIC', JSON.stringify({ status: r.status, code: r.body?.code, delivered: r.body?.data?.delivered, hukum: hukum(r) }));
+    expect([200, 409, 410]).toContain(r.status);
+  }, 60_000);
+
+  it('Genesis: teklif yalnız Apple kimliği taşır; RN katalogdan key ile Google ürününü bulur', async () => {
+    await bayrak('OFFERS_ENABLED', true);
+    const t = await al('/store-offers/founder');
+    expect(t.status).toBe(200);
+    for (const a of OKUNAN_ALANLAR.kurucuTeklifi) if (a !== 'windowEndsAt' && a !== 'pack') expect(t.body.data).toHaveProperty(a);
+    const katalog = (await al('/purchases/packs/catalog')).body.data;
+    if (t.body.data.available) {
+      for (const a of OKUNAN_ALANLAR.kurucuPaketi) expect(t.body.data.pack).toHaveProperty(a);
+      expect(t.body.data.pack).not.toHaveProperty('googleProductId');
+      expect(kurucuGoogleKimligi(t.body.data.pack.key, katalog)).toBe('com.cryptohighway.pack.founder.g');
+    }
+    console.log('A16_KURUCU', JSON.stringify({ available: t.body.data.available, windowEndsAt: t.body.data.windowEndsAt ?? null }));
+  }, 60_000);
+});
+
+describe('A-16 · okunan öbür uçlar canlı cevapta', () => {
+  it('abonelik planları, VIP, sıra: istemcinin okuduğu alanlar var', async () => {
+    const planlar = await al('/subscriptions/plans');
+    expect(planlar.status).toBe(200);
+    expect(planlar.body.data.length).toBeGreaterThan(0);
+    for (const p of planlar.body.data) for (const a of OKUNAN_ALANLAR.abonelikPlani) expect(p).toHaveProperty(a);
+    const aktif = await al('/subscriptions/active');
+    expect(aktif.status).toBe(200);
+    expect(aktif.body).toHaveProperty('data');
+    const vip = await al('/vip/status');
+    expect(vip.status).toBe(200);
+    expect(vip.body.data).toHaveProperty('available');
+    const sira = await al('/orders/standings');
+    expect(sira.status).toBe(200);
+    expect(sira.body.data).toHaveProperty('available');
+    console.log('A16_UCLAR', JSON.stringify({ plan: planlar.body.data.length, aktifState: aktif.body.state, vip: vip.body.data.available, sira: sira.body.data.available }));
+  }, 60_000);
+});

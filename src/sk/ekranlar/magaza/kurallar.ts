@@ -11,7 +11,6 @@
  *    süre Play'in bildirdiği dönemden türetilir, elle "7" yazılmaz.
  *  - Sunucu "bu çağrıda bir şey vermedim" derse tören yok (A-4 `teslimKarari`).
  */
-import type { ProductSubscriptionAndroidOfferDetails } from 'react-native-iap';
 import type { H2oKapisi, PaketKatalogSatiri, TopupSatiri } from './sozlesme';
 
 // ── Sekmeler ───────────────────────────────────────────────────────────
@@ -119,6 +118,23 @@ export const erkenDestekciMi = (abonelik: { originalTransactionId?: string | nul
 export const satinAlinacakTeklif = (
   teklifler: ProductSubscriptionAndroidOfferDetails[] | null | undefined,
 ): ProductSubscriptionAndroidOfferDetails | undefined => teklifler?.[0];
+
+/**
+ * Play teklifinin okunan kısmı — `react-native-iap` `ProductSubscriptionAndroidOfferDetails`
+ * ile YAPISAL olarak aynı (çağrı yerinde tsc denetler). Kütüphane tipi burada
+ * içe aktarılmaz: bu dosya saf kalır (RN'siz ortamda — Server kanıt koşusu — da derlenir).
+ */
+export interface PlayFazi {
+  billingCycleCount: number;
+  billingPeriod: string;
+  formattedPrice: string;
+  priceAmountMicros: string;
+  recurrenceMode: number;
+}
+export interface ProductSubscriptionAndroidOfferDetails {
+  offerToken: string;
+  pricingPhases: { pricingPhaseList: PlayFazi[] };
+}
 
 /** Play abonelik ürününün okunan kısmı (`ProductSubscription`; iOS dalı bu alanları taşımaz). */
 export type PlayAbonelikUrunu = {
