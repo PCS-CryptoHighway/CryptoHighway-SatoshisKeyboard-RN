@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-16 MAĞAZA (dal `sk-magaza` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-magaza`) — DEVAM EDİYOR
+
+**Adım 1 (commit):** `src/sk/ekranlar/magaza/**` — mağaza (Abonelik · Gold + H2O · Paketler) + üyelik durumu + A-13 biçiminde `rotalar.ts`; dil tablosu iOS'tan (194 anahtar), Server aynası. `tsc` 0 · `__tests__/sk-magaza` 76/76. **Sıradaki:** tam jest + nöbetler · yerel mock adapter `POST /purchases` kanıtı (kendi test DB'si) · DURUM son hâli · push.
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
