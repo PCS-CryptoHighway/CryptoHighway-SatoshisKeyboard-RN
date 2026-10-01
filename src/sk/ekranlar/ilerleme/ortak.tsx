@@ -139,7 +139,7 @@ export const HoloCerceve: React.FC<{
           pointerEvents="none"
           style={[stiller.holoEtiket, { backgroundColor: t.renk.zemin, borderColor: alfa(vurgu, 0.5) }]}
         >
-          <Text style={[mono(9, '900'), { color: vurgu, letterSpacing: 2 }]} numberOfLines={1}>
+          <Text style={[mono(9, '900'), stiller.letterSpacing2, { color: vurgu }]} numberOfLines={1}>
             {etiket}
           </Text>
         </View>
@@ -150,13 +150,24 @@ export const HoloCerceve: React.FC<{
 
 // ── Yıldız zemini (StarfieldBackdrop) ────────────────────────────────────
 
-const M64 = (1n << 64n) - 1n;
+/** 64 bit işaretsiz sarma (Swift `&*`): `BigInt.asUintN`, bitwise operatör yok (eslint no-bitwise). */
+const u64 = (x: bigint) => BigInt.asUintN(64, x);
+/** 64 bit XOR — bit bit aritmetikle (yıldız başına bir kez, önbellekli). */
+const xor64 = (a: bigint, b: bigint): bigint => {
+  let r = 0n;
+  let k = 1n;
+  for (let i = 0; i < 64; i++) {
+    if ((a / k) % 2n !== (b / k) % 2n) r += k;
+    k *= 2n;
+  }
+  return r;
+};
 /** iOS `Star.init(index:)` — aynı karıştırıcı, aynı tohumlar; render'da kararlı. */
 export const yildizTohumu = (i: number, tuz: number): number => {
-  let h = (BigInt.asUintN(64, BigInt(i)) * 0x9e3779b97f4a7c15n) & M64;
-  h ^= (BigInt.asUintN(64, BigInt(tuz)) * 0xbf58476d1ce4e5b9n) & M64;
-  h = ((h ^ (h >> 31n)) * 0x94d049bb133111ebn) & M64;
-  return Number((h >> 33n) & 0x7fffffffn) / 0x7fffffff;
+  let h = u64(BigInt(i) * 0x9e3779b97f4a7c15n);
+  h = xor64(h, u64(BigInt(tuz) * 0xbf58476d1ce4e5b9n));
+  h = u64(xor64(h, h / 2n ** 31n) * 0x94d049bb133111ebn);
+  return Number(BigInt.asUintN(31, h / 2n ** 33n)) / 0x7fffffff;
 };
 const yildizOnbellegi = new Map<number, Array<{ x: number; y: number; r: number; a: number }>>();
 const yildizlar = (sayi: number) => {
@@ -251,18 +262,19 @@ export const SeriRozeti: React.FC<{ seri?: number; kademe?: SeriKademesi; boy: n
   const t = useTema();
   const k = kademe ?? seriKademesi(seri);
   const cap = boy * 1.6;
+  const opaklik = soluk ? 0.35 : 1;
   return (
-    <View style={{ width: hale ? cap : boy, height: hale ? cap : boy, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={[stiller.alignItemsCenterJustifyContentCenter, { width: hale ? cap : boy, height: hale ? cap : boy }]}>
       {hale ? <Hale renk={kademeRengi(t, k)} cap={cap} yaricap={(boy * 0.85) / cap} /> : null}
       <Image
         source={ROZET_GORSELI[k]}
-        style={{ width: boy, height: boy, opacity: soluk ? 0.35 : 1 }}
+        style={{ width: boy, height: boy, opacity: opaklik }}
         // Kilitli rozet RENKSİZ (iOS `.saturation(0)`): Android'de doygunluk süzgeci
         // yok; gri ton `tintColor` DEĞİL (rozeti düz siluete çevirirdi) → opaklık + gri örtü.
         accessibilityIgnoresInvertColors
       />
       {soluk ? (
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, stiller.alignItemsCenterJustifyContentCenter]}>
           <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: alfa('#808080', 0.45) }} />
         </View>
       ) : null}
@@ -282,8 +294,8 @@ export const IlerlemeCubugu: React.FC<{ kesir: number; renkler: [string, string]
   const id = useMemo(() => `ic${++cubukSayaci}`, []);
   const k = Math.max(0, Math.min(1, kesir));
   return (
-    <View style={{ height: yukseklik, borderRadius: yukseklik / 2, backgroundColor: zemin, overflow: 'hidden' }}>
-      <View style={{ width: `${k * 100}%`, minWidth: 2, height: yukseklik, borderRadius: yukseklik / 2, overflow: 'hidden' }}>
+    <View style={[stiller.overflowHidden, { height: yukseklik, borderRadius: yukseklik / 2, backgroundColor: zemin }]}>
+      <View style={[stiller.minWidth2OverflowHidden, { width: `${k * 100}%`, height: yukseklik, borderRadius: yukseklik / 2 }]}>
         <Svg width="100%" height={yukseklik}>
           <Defs>
             <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
@@ -302,7 +314,7 @@ export const IlerlemeCubugu: React.FC<{ kesir: number; renkler: [string, string]
 export const Degrade: React.FC<{ renkler: [string, string]; kose: number }> = ({ renkler, kose }) => {
   const id = useMemo(() => `dg${++cubukSayaci}`, []);
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: kose, overflow: 'hidden' }]}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, stiller.overflowHidden, { borderRadius: kose }]}>
       <Svg width="100%" height="100%">
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
@@ -360,8 +372,9 @@ export const EkranKabugu: React.FC<{
   const navigation = useNavigation();
   // Tören TEK yerde çizilir: yığında iki ilerleme ekranı varsa yalnız ÖNDEKİ.
   const odakta = useIsFocused();
+  const ustPay = gomulu ? 0 : insets.top;
   return (
-    <View testID={testID} style={[stiller.ekran, { backgroundColor: t.renk.derinlik, paddingTop: gomulu ? 0 : insets.top }]}>
+    <View testID={testID} style={[stiller.ekran, { backgroundColor: t.renk.derinlik, paddingTop: ustPay }]}>
       {gomulu ? null : (
         <View style={[stiller.baslikCubugu, { borderBottomColor: t.renk.cizgi, height: t.olcu.hedef }]}>
           <Pressable
@@ -426,16 +439,16 @@ export const TorenKatmani: React.FC = () => {
     <Modal transparent animationType="fade" visible onRequestClose={kapat} statusBarTranslucent>
       <Pressable testID="ilerleme-toren" style={[stiller.torenPerde, { backgroundColor: alfa(hex(t, 'derinlik'), 0.82) }]} onPress={kapat}>
         <View style={[stiller.torenKart, { borderColor: alfa(renk, 0.6), backgroundColor: t.renk.kart }]}>
-          <Text style={[mono(10, '900'), { color: renk, letterSpacing: 2 }]} numberOfLines={1}>
+          <Text style={[mono(10, '900'), stiller.letterSpacing2, { color: renk }]} numberOfLines={1}>
             {tepe.ust}
           </Text>
           <View style={stiller.torenGlif}>
             {kademe ? <SeriRozeti kademe={kademe} boy={64} hale /> : <IlerlemeIkon ad={tepe.glif ?? 'sparkles'} boy={44} renk={renk} />}
           </View>
-          <Text testID="ilerleme-toren-baslik" style={[inter(20, 'black'), { color: t.renk.metin, textAlign: 'center' }]}>
+          <Text testID="ilerleme-toren-baslik" style={[inter(20, 'black'), stiller.textAlignCenter, { color: t.renk.metin }]}>
             {tepe.baslik}
           </Text>
-          <Text style={[inter(13, 'medium'), { color: t.renk.soluk, textAlign: 'center' }]}>{tepe.aciklama}</Text>
+          <Text style={[inter(13, 'medium'), stiller.textAlignCenter, { color: t.renk.soluk }]}>{tepe.aciklama}</Text>
         </View>
       </Pressable>
     </Modal>
@@ -466,4 +479,9 @@ const stiller = StyleSheet.create({
   torenPerde: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   torenKart: { width: '100%', maxWidth: 360, alignItems: 'center', gap: 10, padding: 20, borderRadius: 16, borderWidth: 1 },
   torenGlif: { minHeight: 72, alignItems: 'center', justifyContent: 'center' },
+  textAlignCenter: { textAlign: 'center' },
+  letterSpacing2: { letterSpacing: 2 },
+  overflowHidden: { overflow: 'hidden' },
+  minWidth2OverflowHidden: { minWidth: 2, overflow: 'hidden' },
+  alignItemsCenterJustifyContentCenter: { alignItems: 'center', justifyContent: 'center' },
 });

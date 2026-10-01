@@ -104,7 +104,7 @@ export const StreakHubEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
         <IstatistikSatiri p={p} ilerleme={ilerleme} seri={seri} />
         <NasilKarti p={p} />
         <OynaDugmesi seri={seri} />
-        <View style={{ height: 40 }} />
+        <View style={stiller.height40} />
       </View>
       <StreakEgitimSayfasi acik={egitim} kapat={() => setEgitim(false)} />
     </EkranKabugu>
@@ -116,9 +116,9 @@ type P = ReturnType<typeof palet>;
 // ── Başlık ───────────────────────────────────────────────────────────────
 
 const SayfaBasligi: React.FC<{ p: P; acEgitim: () => void }> = ({ p, acEgitim }) => (
-  <View style={[stiller.satir, { paddingTop: 8 }]}>
+  <View style={[stiller.satir, stiller.paddingTop8]}>
     <IlerlemeIkon ad="flame.fill" boy={13} renk={p.isi} />
-    <Yazi rol="bolum" renk={p.isi} style={{ flex: 1 }}>
+    <Yazi rol="bolum" renk={p.isi} style={stiller.flex1}>
       {t('streak.hub.protocol')}
     </Yazi>
     <Bas
@@ -163,11 +163,11 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
         accessibilityLabel={ZeroLaw.daysVoice(seri)}
       >
         {seri > 0 ? (
-          <Text testID="streak-sayi" style={[mono(80, '900'), { color: p.parlak, textShadowColor: alfa(renk, 0.35), textShadowRadius: 14 }]}>
+          <Text testID="streak-sayi" style={[mono(80, '900'), stiller.textShadowRadius14, { color: p.parlak, textShadowColor: alfa(renk, 0.35) }]}>
             {seri}
           </Text>
         ) : (
-          <Text testID="streak-sayi" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(32, '900'), { color: p.parlak, letterSpacing: 7 }]}>
+          <Text testID="streak-sayi" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(32, '900'), stiller.letterSpacing7, { color: p.parlak }]}>
             {ZeroLaw.dayOne}
           </Text>
         )}
@@ -176,16 +176,16 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
       <View style={stiller.kahramanRozet} testID={seri > 0 ? 'streak-rozet' : 'streak-rozet-bos'}>
         {seri > 0 ? <SeriRozeti seri={seri} boy={48} hale /> : null}
       </View>
-      <Text style={[inter(13, 'semibold'), { color: p.soluk, letterSpacing: 2, textTransform: 'uppercase' }]}>
+      <Text style={[inter(13, 'semibold'), stiller.letterSpacing2TextTransformUppercase, { color: p.soluk }]}>
         {t(seri > 0 ? 'streak.hero.sub.days' : 'streak.hero.sub.start')}
       </Text>
-      <View style={[stiller.satir, { paddingTop: 8, gap: 6 }]}>
+      <View style={[stiller.satir, stiller.paddingTop8Gap6]}>
         <View style={[stiller.fazNokta, { backgroundColor: fazRengi }]} />
         <Text testID="streak-faz" style={[inter(12, 'semibold'), { color: fazRengi }]}>
           {t(faz.anahtar)}
         </Text>
       </View>
-      <View style={[stiller.satir, { paddingTop: 6, gap: 4 }]} testID="streak-yarin">
+      <View style={[stiller.satir, stiller.paddingTop6Gap4]} testID="streak-yarin">
         <IlerlemeIkon ad="sparkles" boy={10} renk={alfa(p.lazer, 0.7)} />
         {odul.tur === 'vaat' ? (
           <>
@@ -193,7 +193,7 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
             <Text style={[inter(11, 'bold'), { color: p.lazer }]}>{`+${odul.k}K P1X`}</Text>
           </>
         ) : (
-          <Text style={[inter(11, 'medium'), { color: p.soluk, flexShrink: 1 }]}>{t(odul.anahtar)}</Text>
+          <Text style={[inter(11, 'medium'), stiller.flexShrink1, { color: p.soluk }]}>{t(odul.anahtar)}</Text>
         )}
       </View>
     </Kart>
@@ -208,7 +208,7 @@ const YolKirilmaKarti: React.FC<{ p: P; k: YolKirilmasi }> = ({ p, k }) => {
   const bitti = k.bitti ? yolTarihi(k.bitti, dilKodu()) : null;
   const gunler = t('road.break.days', k.gun) + (bitti ? ' ' + t('road.break.ended', bitti) : '');
   return (
-    <Kart testID="streak-yol-kirilmasi" style={{ gap: 8 }}>
+    <Kart testID="streak-yol-kirilmasi" style={stiller.gap8}>
       <View style={stiller.satir}>
         <IlerlemeIkon ad="figure.walk" boy={12} renk={p.alev} />
         <Yazi rol="bolum" renk={p.alev}>{t('road.break.title')}</Yazi>
@@ -216,7 +216,7 @@ const YolKirilmaKarti: React.FC<{ p: P; k: YolKirilmasi }> = ({ p, k }) => {
       <Text style={[inter(13, 'semibold'), { color: p.parlak }]}>{gunler}</Text>
       <Text style={[inter(12, 'medium'), { color: p.soluk }]}>{t('road.break.longest', k.enUzun)}</Text>
       {k.muhur > 0 ? <Text style={[inter(12, 'medium'), { color: p.soluk }]}>{t('road.break.marks')}</Text> : null}
-      <Yazi rol="mantra" renk={p.lazer} style={{ paddingTop: 2 }}>
+      <Yazi rol="mantra" renk={p.lazer} style={stiller.paddingTop2}>
         {t('road.break.dayOne')}
       </Yazi>
     </Kart>
@@ -243,7 +243,7 @@ export const GunSiniri: React.FC<{ p: P }> = ({ p }) => {
       style={[stiller.gunSiniri, { backgroundColor: alfa('#FFFFFF', 0.04) }]}
     >
       <IlerlemeIkon ad="clock" boy={9} renk={renk} />
-      <Text style={[mono(9, '600'), { color: renk, flex: 1 }]}>{t('streak.dayBoundary', saatMetni)}</Text>
+      <Text style={[mono(9, '600'), stiller.flex1, { color: renk }]}>{t('streak.dayBoundary', saatMetni)}</Text>
       <Text testID="streak-geri-sayim" style={[mono(10, '700'), { color: renk }]}>
         {DayClock.countdownText(simdi)}
       </Text>
@@ -288,16 +288,17 @@ const OlcuKaro: React.FC<{ p: P; etiket: string; deger: string; ipucu: string; s
   testID,
 }) => {
   const kelime = ZeroLaw.isWord(deger);
+  const aralik = kelime ? 1.5 : 0;
   return (
     <Kart testID={testID} style={stiller.karo}>
-      <View accessible accessibilityLabel={ses} style={{ gap: 6 }}>
+      <View accessible accessibilityLabel={ses} style={stiller.gap6}>
         <Yazi rol="satir" renk={p.soluk}>{etiket}</Yazi>
-        <View style={{ height: 34, justifyContent: 'center' }}>
-          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(kelime ? 15 : 28, '900'), { color: p.parlak, letterSpacing: kelime ? 1.5 : 0 }]}>
+        <View style={stiller.height34JustifyContentCenter}>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(kelime ? 15 : 28, '900'), { color: p.parlak, letterSpacing: aralik }]}>
             {deger}
           </Text>
         </View>
-        <Text style={[mono(9, '500'), { color: p.soluk, letterSpacing: 1 }]}>{ipucu}</Text>
+        <Text style={[mono(9, '500'), stiller.letterSpacing1, { color: p.soluk }]}>{ipucu}</Text>
       </View>
     </Kart>
   );
@@ -308,20 +309,20 @@ const OlcuKaro: React.FC<{ p: P; etiket: string; deger: string; ipucu: string; s
 const DropKarti: React.FC<{ p: P }> = ({ p }) => {
   const tema = useTema();
   return (
-    <Kart testID="streak-drop" style={{ gap: 12 }}>
+    <Kart testID="streak-drop" style={stiller.gap12}>
       <View style={stiller.satir}>
-        <Yazi rol="bolum" renk={p.lazer} style={{ flex: 1 }}>{t('streak.drop.title')}</Yazi>
+        <Yazi rol="bolum" renk={p.lazer} style={stiller.flex1}>{t('streak.drop.title')}</Yazi>
         <Yazi rol="satir" renk={p.soluk}>{t('streak.drop.badge.perTap')}</Yazi>
       </View>
-      <View style={{ gap: 8 }}>
+      <View style={stiller.gap8}>
         {DROP_KADEMELERI.map(k => (
           <DropSatiri key={k.sira} p={p} k={k} renk={renkCoz(tema, k.renk)} />
         ))}
       </View>
-      <Yazi rol="mantra" renk={alfa(p.soluk, 0.9)} style={{ paddingTop: 2 }}>
+      <Yazi rol="mantra" renk={alfa(p.soluk, 0.9)} style={stiller.paddingTop2}>
         {t('streak.drop.none')}
       </Yazi>
-      <Text style={[mono(10, '500'), { color: p.soluk, letterSpacing: 0.5, paddingTop: 2 }]}>{t('streak.drop.chain')}</Text>
+      <Text style={[mono(10, '500'), stiller.letterSpacing05PaddingTop2, { color: p.soluk }]}>{t('streak.drop.chain')}</Text>
     </Kart>
   );
 };
@@ -332,11 +333,11 @@ const DropSatiri: React.FC<{ p: P; k: DropKademesi; renk: string }> = ({ p, k, r
   return (
     <View style={stiller.satir} testID={`streak-drop-${k.ad}`}>
       <View style={[stiller.dropNokta, { backgroundColor: alfa(renk, 0.85) }]} />
-      <Yazi rol="bolum" renk={alfa(renk, 0.95)} style={{ width: 60 }}>{k.ad}</Yazi>
+      <Yazi rol="bolum" renk={alfa(renk, 0.95)} style={stiller.width60}>{k.ad}</Yazi>
       <View style={[stiller.dropCubuk, { backgroundColor: alfa(p.derinBas, 0.55) }]}>
-        <View style={{ height: 4, borderRadius: 2, backgroundColor: alfa(renk, 0.85), width: `${ilerleme * 100}%`, minWidth: 2 }} />
+        <View style={[stiller.height4BorderRadius2MinWidth2, { backgroundColor: alfa(renk, 0.85), width: `${ilerleme * 100}%` }]} />
       </View>
-      <Text style={[mono(10, '700'), { color: p.parlak, width: 58, textAlign: 'right' }]}>{oranMetni(k.oran)}</Text>
+      <Text style={[mono(10, '700'), stiller.width58TextAlignRight, { color: p.parlak }]}>{oranMetni(k.oran)}</Text>
     </View>
   );
 };
@@ -348,12 +349,12 @@ const RozetMerdiveni: React.FC<{ p: P; seri: number }> = ({ p, seri }) => {
   // t7 (giriş) solda, t1 (efsane) sağda — merdiven soldan sağa tırmanır.
   const sira = [...SERI_KADEMELERI].reverse();
   return (
-    <Kart testID="streak-rozetler" style={{ gap: 12 }}>
+    <Kart testID="streak-rozetler" style={stiller.gap12}>
       <View style={stiller.satir}>
         <IlerlemeIkon ad="rectangle.3.group.fill" boy={14} renk={p.akis} />
         <Text style={[inter(14, 'bold'), { color: p.parlak }]}>{t('streak.badges.title')}</Text>
       </View>
-      <View style={[stiller.satir, { alignItems: 'flex-start', gap: 4 }]}>
+      <View style={[stiller.satir, stiller.alignItemsFlexstartGap4]}>
         {sira.map(k => (
           <RozetBasamagi key={k} p={p} k={k} seri={seri} simdiki={simdiki} />
         ))}
@@ -402,12 +403,13 @@ const IstatistikSatiri: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number
 
 const KucukKaro: React.FC<{ p: P; etiket: string; deger: string; ses?: string; testID: string }> = ({ p, etiket, deger, ses, testID }) => {
   const kelime = ZeroLaw.isWord(deger);
+  const aralik = kelime ? 1 : 0;
   return (
     <Kart testID={testID} style={stiller.karo}>
-      <View accessible accessibilityLabel={ses ?? `${etiket} ${deger}`} style={{ gap: 4 }}>
+      <View accessible accessibilityLabel={ses ?? `${etiket} ${deger}`} style={stiller.gap4}>
         <Yazi rol="satir" renk={p.soluk}>{etiket}</Yazi>
-        <View style={{ height: 28, justifyContent: 'center' }}>
-          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(kelime ? 11 : 22, '900'), { color: p.parlak, letterSpacing: kelime ? 1 : 0 }]}>
+        <View style={stiller.height28JustifyContentCenter}>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[mono(kelime ? 11 : 22, '900'), { color: p.parlak, letterSpacing: aralik }]}>
             {deger}
           </Text>
         </View>
@@ -419,12 +421,12 @@ const KucukKaro: React.FC<{ p: P; etiket: string; deger: string; ses?: string; t
 // ── Nasıl işler · oyna ───────────────────────────────────────────────────
 
 const NasilKarti: React.FC<{ p: P }> = ({ p }) => (
-  <Kart style={{ gap: 8 }}>
+  <Kart style={stiller.gap8}>
     <View style={stiller.satir}>
       <IlerlemeIkon ad="scope" boy={16} renk={p.lazer} />
       <Yazi rol="bolum" renk={p.lazer}>{t('streak.how.title')}</Yazi>
     </View>
-    <Text style={[inter(13, 'regular'), { color: p.soluk, lineHeight: 19 }]}>{t('streak.how.body')}</Text>
+    <Text style={[inter(13, 'regular'), stiller.lineHeight19, { color: p.soluk }]}>{t('streak.how.body')}</Text>
   </Kart>
 );
 
@@ -438,7 +440,7 @@ const OynaDugmesi: React.FC<{ seri: number }> = ({ seri }) => {
       style={[stiller.oyna, { backgroundColor: hex(tema, 'vurgu') }]}
     >
       <IlerlemeIkon ad="scope" boy={13} renk={tema.renk.vurguUstu} />
-      <Text style={[mono(13, '900'), { color: tema.renk.vurguUstu, letterSpacing: 2 }]}>
+      <Text style={[mono(13, '900'), stiller.letterSpacing2, { color: tema.renk.vurguUstu }]}>
         {t(seri > 0 ? 'streak.cta.continue' : 'streak.cta.begin')}
       </Text>
     </Bas>
@@ -461,4 +463,28 @@ const stiller = StyleSheet.create({
   basamak: { flex: 1, alignItems: 'center', gap: 4 },
   basamakRozet: { height: 56, width: 56, alignItems: 'center', justifyContent: 'center' },
   oyna: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 16, borderRadius: 12, marginTop: 8 },
+  letterSpacing2: { letterSpacing: 2 },
+  lineHeight19: { lineHeight: 19 },
+  gap8: { gap: 8 },
+  height28JustifyContentCenter: { height: 28, justifyContent: 'center' },
+  gap4: { gap: 4 },
+  alignItemsFlexstartGap4: { alignItems: 'flex-start', gap: 4 },
+  gap12: { gap: 12 },
+  width58TextAlignRight: { width: 58, textAlign: 'right' },
+  height4BorderRadius2MinWidth2: { height: 4, borderRadius: 2, minWidth: 2 },
+  width60: { width: 60 },
+  letterSpacing05PaddingTop2: { letterSpacing: 0.5, paddingTop: 2 },
+  paddingTop2: { paddingTop: 2 },
+  flex1: { flex: 1 },
+  letterSpacing1: { letterSpacing: 1 },
+  height34JustifyContentCenter: { height: 34, justifyContent: 'center' },
+  gap6: { gap: 6 },
+  flexShrink1: { flexShrink: 1 },
+  paddingTop6Gap4: { paddingTop: 6, gap: 4 },
+  paddingTop8Gap6: { paddingTop: 8, gap: 6 },
+  letterSpacing2TextTransformUppercase: { letterSpacing: 2, textTransform: 'uppercase' },
+  letterSpacing7: { letterSpacing: 7 },
+  textShadowRadius14: { textShadowRadius: 14 },
+  paddingTop8: { paddingTop: 8 },
+  height40: { height: 40 },
 });

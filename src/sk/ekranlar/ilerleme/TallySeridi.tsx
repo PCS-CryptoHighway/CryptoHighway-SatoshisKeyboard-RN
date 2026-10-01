@@ -54,8 +54,8 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
   );
 
   return (
-    <Kart testID="tally-seridi" style={{ gap: 12 }}>
-      <View style={{ gap: 4 }}>
+    <Kart testID="tally-seridi" style={stiller.gap12}>
+      <View style={stiller.gap4}>
         <Yazi rol="bolum" renk={metin}>{t('tally.title')}</Yazi>
         <Text style={[inter(12, 'regular'), { color: alfa(metin, 0.6) }]}>{t('tally.subtitle')}</Text>
       </View>
@@ -66,14 +66,14 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
         </Yazi>
       ) : (
         <>
-          <View accessible accessibilityLabel={sesli} style={{ gap: 8 }}>
+          <View accessible accessibilityLabel={sesli} style={stiller.gap8}>
             <View style={stiller.satir}>
-              <Text testID="tally-sayi" style={[mono(13, '900'), { color: metin, letterSpacing: 1.5, flex: 1 }]}>
+              <Text testID="tally-sayi" style={[mono(13, '900'), stiller.letterSpacing15Flex1, { color: metin }]}>
                 {t('tally.count', vurus)}
               </Text>
-              <Yazi rol="satir" renk={ikincil} style={{ textAlign: 'right' }}>{sonrakiMetni}</Yazi>
+              <Yazi rol="satir" renk={ikincil} style={stiller.textAlignRight}>{sonrakiMetni}</Yazi>
             </View>
-            <View style={[stiller.satir, { alignItems: 'flex-start', gap: 4 }]}>
+            <View style={[stiller.satir, stiller.alignItemsFlexstartGap4]}>
               {TallyHatti.dugumler.map(d => {
                 const durum = TallyHatti.durum(d, vurus, cekilen);
                 return (
@@ -81,18 +81,18 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
                     {durum === 'cekildi' ? (
                       <>
                         <View style={[stiller.nokta, { backgroundColor: ALTIN }]} />
-                        <Text style={[mono(7, '700'), { color: altinMetin, opacity: 0.85 }]}>
+                        <Text style={[mono(7, '700'), stiller.opacity085, { color: altinMetin }]}>
                           {t('tally.knot.mark.drawn')}
                         </Text>
                       </>
                     ) : durum === 'bekliyor' ? (
                       <>
-                        <View style={[stiller.nokta, { borderWidth: 1.5, borderColor: ALTIN }]} />
-                        <Text style={[mono(7, '700'), { color: altinMetin, opacity: 0.85 }]}>{t('tally.knot.mark.waiting')}</Text>
+                        <View style={[stiller.nokta, stiller.borderWidth15, { borderColor: ALTIN }]} />
+                        <Text style={[mono(7, '700'), stiller.opacity085, { color: altinMetin }]}>{t('tally.knot.mark.waiting')}</Text>
                       </>
                     ) : (
                       <>
-                        <View style={[stiller.nokta, { borderWidth: 1, borderColor: alfa(ikincil, 0.35) }]} />
+                        <View style={[stiller.nokta, stiller.borderWidth1, { borderColor: alfa(ikincil, 0.35) }]} />
                         <Text style={[mono(7, '700'), { color: alfa(ikincil, 0.7) }]}>{t('tally.locked', d.esik)}</Text>
                       </>
                     )}
@@ -108,14 +108,14 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
             </Text>
           ) : null}
           {bekleyen.length > 0 ? (
-            <View style={{ gap: 8 }} testID="tally-bekleyen">
+            <View style={stiller.gap8} testID="tally-bekleyen">
               <Yazi rol="satir" renk={altinMetin}>
                 {bekleyen.length === 1 ? t('tally.pending.one') : t('tally.pending.many', bekleyen.length)}
               </Yazi>
               {bekleyen.map(d => (
                 <View key={d.sira} style={[stiller.bekleyenKart, { backgroundColor: tema.renk.kart, borderColor: alfa(ALTIN, 0.35) }]}>
                   <IlerlemeIkon ad={sigilGlifi(d.sigilId)} boy={14} renk={altinMetin} />
-                  <View style={{ flex: 1, gap: 2 }}>
+                  <View style={stiller.flex1Gap2}>
                     <Yazi rol="ad" renk={altinMetin}>{t(`tally.sigil.${d.sigilId}.name`)}</Yazi>
                     <Text style={[inter(11, 'regular'), { color: alfa(metin, 0.7) }]}>{t(`tally.sigil.${d.sigilId}.lore`)}</Text>
                   </View>
@@ -127,7 +127,7 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
         </>
       )}
 
-      <View style={{ gap: 4 }}>
+      <View style={stiller.gap4}>
         <Yazi rol="bolum" renk={ikincil}>{t('tally.source.header')}</Yazi>
         <KaynakSatiri ad={t('tally.source.chain')} deger={t('tally.source.steps', TallyTablosu.zincirBasamaklari.map(b => b.esik).join(' · '), TallyTablosu.zincirBasamaklari.map(b => `+${b.vurus}`).join(' · '))} />
         <KaynakSatiri ad={t('tally.source.gild', TallyTablosu.ustaEsik)} deger={t('tally.source.each', TallyTablosu.yaldizVurusu)} />
@@ -137,17 +137,17 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
         <Text style={[inter(11, 'regular'), { color: alfa(metin, 0.6) }]}>{t('tally.bought.rule')}</Text>
       </View>
 
-      <View style={{ gap: 6 }}>
+      <View style={stiller.gap6}>
         <Yazi rol="bolum" renk={ikincil}>{t('tally.cabinet.title')}</Yazi>
         {(defter?.drawn.length ?? 0) === 0 ? (
-          <View testID="tally-dolap-bos" style={{ gap: 4 }}>
+          <View testID="tally-dolap-bos" style={stiller.gap4}>
             <IlerlemeIkon ad="square.dashed" boy={16} renk={ikincil} />
             <Yazi rol="bolum" renk={alfa(metin, 0.7)}>{t('tally.cabinet.empty.title')}</Yazi>
             <Text style={[inter(11, 'regular'), { color: alfa(metin, 0.6) }]}>{t('tally.cabinet.empty')}</Text>
-            {bekleyen[0] ? <View style={{ paddingTop: 2, alignSelf: 'flex-start' }}>{cekmeDugmesi(bekleyen[0])}</View> : null}
+            {bekleyen[0] ? <View style={stiller.paddingTop2AlignSelfFlexstart}>{cekmeDugmesi(bekleyen[0])}</View> : null}
           </View>
         ) : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={stiller.gap8}>
             {[...(defter?.drawn ?? [])]
               .sort((a, b) => a.knot - b.knot)
               .map(k => (
@@ -174,10 +174,10 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
 const KaynakSatiri: React.FC<{ ad: string; deger: string }> = ({ ad, deger }) => {
   const tema = useTema();
   return (
-    <View style={[stiller.satir, { alignItems: 'flex-start' }]}>
-      <Yazi rol="satir" renk={alfa(hex(tema, 'vurgu'), 0.85)} style={{ flexShrink: 1 }}>{ad}</Yazi>
-      <View style={{ flex: 1 }} />
-      <Text style={[mono(8, '700'), { color: hex(tema, 'solukIkincil'), textAlign: 'right' }]}>{deger}</Text>
+    <View style={[stiller.satir, stiller.alignItemsFlexstart]}>
+      <Yazi rol="satir" renk={alfa(hex(tema, 'vurgu'), 0.85)} style={stiller.flexShrink1}>{ad}</Yazi>
+      <View style={stiller.flex1} />
+      <Text style={[mono(8, '700'), stiller.textAlignRight, { color: hex(tema, 'solukIkincil') }]}>{deger}</Text>
     </View>
   );
 };
@@ -189,4 +189,19 @@ const stiller = StyleSheet.create({
   bekleyenKart: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 8, borderWidth: 1 },
   cekDugme: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
   dolapKaro: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 8, borderWidth: 1 },
+  textAlignRight: { textAlign: 'right' },
+  flex1: { flex: 1 },
+  flexShrink1: { flexShrink: 1 },
+  alignItemsFlexstart: { alignItems: 'flex-start' },
+  gap8: { gap: 8 },
+  paddingTop2AlignSelfFlexstart: { paddingTop: 2, alignSelf: 'flex-start' },
+  gap4: { gap: 4 },
+  gap6: { gap: 6 },
+  flex1Gap2: { flex: 1, gap: 2 },
+  borderWidth1: { borderWidth: 1 },
+  opacity085: { opacity: 0.85 },
+  borderWidth15: { borderWidth: 1.5 },
+  alignItemsFlexstartGap4: { alignItems: 'flex-start', gap: 4 },
+  letterSpacing15Flex1: { letterSpacing: 1.5, flex: 1 },
+  gap12: { gap: 12 },
 });

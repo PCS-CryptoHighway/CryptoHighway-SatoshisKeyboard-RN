@@ -61,7 +61,7 @@ export const StreakEgitimSayfasi: React.FC<{ acik: boolean; kapat: () => void }>
             <Yazi rol="bolum" renk={vurgu}>{t('streak.tut.eyebrow')}</Yazi>
           </View>
           <Text style={[inter(20, 'black'), { color: tema.renk.metin }]}>{t('streak.tut.title')}</Text>
-          <Text style={[inter(13, 'regular'), { color: tema.renk.soluk, lineHeight: 19 }]}>{t('streak.tut.sub')}</Text>
+          <Text style={[inter(13, 'regular'), stiller.lineHeight19, { color: tema.renk.soluk }]}>{t('streak.tut.sub')}</Text>
         </View>
         {EGITIM_BOLUMLERI.map(b => (
           <View key={b.baslik} style={stiller.bolum}>
@@ -97,4 +97,5 @@ const stiller = StyleSheet.create({
   madde: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   isaret: { width: 14, paddingTop: 2 },
   maddeMetni: { flex: 1, lineHeight: 18 },
+  lineHeight19: { lineHeight: 19 },
 });

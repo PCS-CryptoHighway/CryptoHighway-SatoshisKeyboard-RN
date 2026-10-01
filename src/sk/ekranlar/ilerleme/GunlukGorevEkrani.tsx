@@ -93,11 +93,11 @@ export const GunlukGorevEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) =>
               )}
             </>
           ) : yukleniyor ? (
-            <ActivityIndicator testID="gunluk-yukleniyor" color={vurgu} style={{ marginTop: 40 }} />
+            <ActivityIndicator testID="gunluk-yukleniyor" color={vurgu} style={stiller.marginTop40} />
           ) : hata ? (
             <HataKarti mesaj={hata} yeniden={gorevOku} />
           ) : null}
-          <View style={{ height: 40 }} />
+          <View style={stiller.height40} />
         </View>
       </View>
     </EkranKabugu>
@@ -119,7 +119,7 @@ const Kahraman: React.FC = () => {
       </View>
       <Yazi rol="bolum" renk={hex(tema, 'amber')}>{t('daily.op.title')}</Yazi>
       <Text style={[inter(20, 'bold'), { color: metin }]}>{t('daily.ch.todayModifier')}</Text>
-      <Text style={[inter(12, 'medium'), { color: alfa(metin, 0.6), textAlign: 'center', paddingHorizontal: 24 }]}>
+      <Text style={[inter(12, 'medium'), stiller.textAlignCenterPaddingHorizontal24, { color: alfa(metin, 0.6) }]}>
         {t('daily.ch.subtitle')}
       </Text>
     </View>
@@ -143,7 +143,7 @@ const ModifierKarti: React.FC<{ m: GunlukModifier; amber: string }> = ({ m, ambe
         <View style={[stiller.daire40, { borderColor: alfa(amber, 0.4) }]}>
           <IlerlemeIkon ad={modifierGlifi(m.id)} boy={16} renk={amber} />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={stiller.flex1Gap2}>
           <Yazi rol="satir" renk={alfa(amber, 0.7)}>MODIFIER</Yazi>
           <Text style={[inter(20, 'bold'), { color: metin }]}>{m.title}</Text>
         </View>
@@ -155,7 +155,7 @@ const ModifierKarti: React.FC<{ m: GunlukModifier; amber: string }> = ({ m, ambe
       </View>
       <Text style={[inter(13, 'regular'), { color: alfa(metin, 0.75) }]}>{m.description}</Text>
       {m.targetScore > 0 ? (
-        <View testID="gunluk-hedef" style={[stiller.satir, { gap: 6, paddingTop: 2 }]}>
+        <View testID="gunluk-hedef" style={[stiller.satir, stiller.gap6PaddingTop2]}>
           <IlerlemeIkon ad="scope" boy={11} renk={hex(tema, 'vurgu')} />
           <Yazi rol="satir" renk={tema.renk.soluk}>{t('daily.ch.targetChain')}</Yazi>
           <Text style={[mono(13, '900'), { color: metin }]}>{m.targetScore}</Text>
@@ -175,7 +175,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
     <HoloCerceve testID="gunluk-ilerleme" vurgu={vurgu} etiket="PROGRESS" style={stiller.holoIc}>
       <View style={stiller.satir}>
         <IlerlemeIkon ad="scope" boy={14} renk={vurgu} />
-        <Yazi rol="bolum" renk={vurgu} style={{ flex: 1 }}>{t('daily.op.progress')}</Yazi>
+        <Yazi rol="bolum" renk={vurgu} style={stiller.flex1}>{t('daily.op.progress')}</Yazi>
         {durum ? (
           <Text
             testID="gunluk-ilerleme-sayi"
@@ -196,7 +196,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
             zemin={alfa('#FFFFFF', 0.06)}
           />
           {durum.claimed ? (
-            <View testID="gunluk-alindi" style={[stiller.satir, { gap: 6, paddingTop: 4 }]}>
+            <View testID="gunluk-alindi" style={[stiller.satir, stiller.gap6PaddingTop4]}>
               <IlerlemeIkon ad="checkmark.seal.fill" boy={13} renk={vurgu} />
               <Text style={[inter(12, 'bold'), { color: vurgu }]}>{t('daily.ch.claimed', durum.rewardP1x)}</Text>
             </View>
@@ -223,7 +223,7 @@ const TahsilDugmesi: React.FC<{ odul: number }> = ({ odul }) => {
   const uid = useAuthStore(s => s.user?.uid);
   const qc = useQueryClient();
   return (
-    <View style={{ gap: 4, paddingTop: 4 }}>
+    <View style={stiller.gap4PaddingTop4}>
       <Bas
         testID="gunluk-tahsil"
         hisTuru="medium"
@@ -242,14 +242,14 @@ const TahsilDugmesi: React.FC<{ odul: number }> = ({ odul }) => {
         ) : (
           <>
             <IlerlemeIkon ad="gift.fill" boy={14} renk={ALTIN_MUREKKEP} />
-            <Text style={[mono(14, '900'), { color: ALTIN_MUREKKEP, letterSpacing: 1.5 }]}>{t('daily.ch.claimCta', odul)}</Text>
+            <Text style={[mono(14, '900'), stiller.letterSpacing15, { color: ALTIN_MUREKKEP }]}>{t('daily.ch.claimCta', odul)}</Text>
           </>
         )}
       </Bas>
       {hata ? (
-        <View testID="gunluk-tahsil-hata" style={[stiller.satir, { alignItems: 'flex-start', gap: 6 }]}>
+        <View testID="gunluk-tahsil-hata" style={[stiller.satir, stiller.alignItemsFlexstartGap6]}>
           <IlerlemeIkon ad="exclamationmark.triangle.fill" boy={11} renk={hex(tema, 'zarar')} />
-          <Text style={[inter(11, 'medium'), { color: hex(tema, 'zarar'), flex: 1 }]}>{hata}</Text>
+          <Text style={[inter(11, 'medium'), stiller.flex1, { color: hex(tema, 'zarar') }]}>{hata}</Text>
         </View>
       ) : null}
     </View>
@@ -268,17 +268,17 @@ const SayacKarti: React.FC<{ gorev: GunlukGorev }> = ({ gorev }) => {
   }, [simdi, kalan]);
   const metin = hex(tema, 'metin');
   return (
-    <HoloCerceve testID="gunluk-sayac" vurgu={hex(tema, 'vurgu')} etiket="TIMER" style={[stiller.holoIc, stiller.satir, { gap: 12 }]}>
+    <HoloCerceve testID="gunluk-sayac" vurgu={hex(tema, 'vurgu')} etiket="TIMER" style={[stiller.holoIc, stiller.satir, stiller.gap12]}>
       <View style={[stiller.daire36, { borderColor: alfa(MAVI, 0.4) }]}>
         <IlerlemeIkon ad="timer" boy={16} renk={MAVI} />
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
+      <View style={stiller.flex1Gap2}>
         <Yazi rol="satir" renk={alfa(MAVI, 0.8)}>{t('daily.op.nextRotation')}</Yazi>
         <Text testID="gunluk-geri-sayim" numberOfLines={1} style={[mono(20, '900'), { color: metin }]}>
           {kalan === null ? 'SYNCING' : saat(kalan)}
         </Text>
       </View>
-      <View style={{ alignItems: 'flex-end', gap: 2 }}>
+      <View style={stiller.alignItemsFlexendGap2}>
         <Yazi rol="bolum" renk={MAVI}>UTC</Yazi>
         <Text style={[mono(9, '500'), { color: tema.renk.solukIkincil }]}>00:00</Text>
       </View>
@@ -292,7 +292,7 @@ const HaftaRayi: React.FC<{ gorev: GunlukGorev }> = ({ gorev }) => {
   const tema = useTema();
   return (
     <HoloCerceve testID="gunluk-hafta" vurgu={hex(tema, 'vurgu')} etiket={t('daily.ch.weekRail')} style={stiller.holoIc}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 2 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={stiller.gap8PaddingHorizontal2}>
         <RayHucresi tarih={gorev.date} m={gorev.modifier} bugun />
         {(gorev.upcoming ?? []).map(g => (
           <RayHucresi key={g.date} tarih={g.date} m={g.modifier} />
@@ -307,13 +307,15 @@ const RayHucresi: React.FC<{ tarih: string; m: GunlukModifier; bugun?: boolean }
   const metin = hex(tema, 'metin');
   const aksan = bugun ? hex(tema, 'amber') : hex(tema, 'vurgu');
   const gun = gunAdi(tarih, dilKodu());
+  const zemin = bugun ? alfa(aksan, 0.1) : 'transparent';
+  const adAlfa = bugun ? 0.95 : 0.6;
   return (
-    <View testID={bugun ? 'gunluk-hafta-bugun' : `gunluk-hafta-${tarih}`} style={[stiller.rayHucre, { backgroundColor: bugun ? alfa(aksan, 0.1) : 'transparent' }]}>
+    <View testID={bugun ? 'gunluk-hafta-bugun' : `gunluk-hafta-${tarih}`} style={[stiller.rayHucre, { backgroundColor: zemin }]}>
       {gun ? <Yazi rol="satir" renk={bugun ? aksan : alfa(metin, 0.5)}>{gun}</Yazi> : null}
       <View style={[stiller.daire32, { borderColor: alfa(aksan, bugun ? 0.7 : 0.3) }]}>
         <IlerlemeIkon ad={modifierGlifi(m.id)} boy={14} renk={bugun ? aksan : alfa(metin, 0.7)} />
       </View>
-      <Text numberOfLines={2} style={[inter(9, bugun ? 'bold' : 'medium'), { color: alfa(metin, bugun ? 0.95 : 0.6), textAlign: 'center' }]}>
+      <Text numberOfLines={2} style={[inter(9, bugun ? 'bold' : 'medium'), stiller.ortala, { color: alfa(metin, adAlfa) }]}>
         {m.title}
       </Text>
     </View>
@@ -338,10 +340,10 @@ const KurallarKarti: React.FC = () => {
       <Yazi rol="bolum" renk={vurgu}>{t('daily.ch.protocol')}</Yazi>
       {KURALLAR.map(([glif, anahtar]) => (
         <View key={anahtar} style={stiller.satir}>
-          <View style={{ width: 20, alignItems: 'center' }}>
+          <View style={stiller.width20AlignItemsCenter}>
             <IlerlemeIkon ad={glif} boy={13} renk={vurgu} />
           </View>
-          <Text style={[inter(12, 'medium'), { color: alfa(metin, 0.75), flex: 1 }]}>{t(anahtar)}</Text>
+          <Text style={[inter(12, 'medium'), stiller.flex1, { color: alfa(metin, 0.75) }]}>{t(anahtar)}</Text>
         </View>
       ))}
     </HoloCerceve>
@@ -358,7 +360,7 @@ const OynaDugmesi: React.FC = () => {
     <Bas testID="gunluk-oyna" onPress={() => yolYurut('lfaPlay', navigation)} style={stiller.buyukDugme}>
       <Degrade renkler={[hex(useTema(), 'amber'), ALTIN]} kose={12} />
       <IlerlemeIkon ad="play.fill" boy={14} renk={ALTIN_MUREKKEP} />
-      <Text style={[inter(14, 'black'), { color: ALTIN_MUREKKEP, letterSpacing: 1 }]}>{t('daily.ch.playCta')}</Text>
+      <Text style={[inter(14, 'black'), stiller.letterSpacing1, { color: ALTIN_MUREKKEP }]}>{t('daily.ch.playCta')}</Text>
     </Bas>
   );
 };
@@ -383,7 +385,7 @@ const PozisyonDugmesi: React.FC<{ teklif: PiyasaTeklifi }> = ({ teklif }) => {
     <Bas testID="gunluk-pozisyon" hisTuru="medium" onPress={() => teklifiProdaAc(teklif, navigation)} style={stiller.buyukDugme}>
       <Degrade renkler={[hex(tema, 'vurgu'), MAVI]} kose={12} />
       <IlerlemeIkon ad="chart.line.uptrend.xyaxis" boy={14} renk={tema.renk.vurguUstu} />
-      <Text style={[inter(14, 'black'), { color: tema.renk.vurguUstu, letterSpacing: 1 }]}>{t('daily.op.takePosition')}</Text>
+      <Text style={[inter(14, 'black'), stiller.letterSpacing1, { color: tema.renk.vurguUstu }]}>{t('daily.op.takePosition')}</Text>
     </Bas>
   );
 };
@@ -393,7 +395,7 @@ const OynaBaglantisi: React.FC = () => {
   const navigation = useGezinme();
   const renk = alfa(hex(tema, 'amber'), 0.85);
   return (
-    <Bas testID="gunluk-oyna-baglanti" onPress={() => yolYurut('lfaPlay', navigation)} style={[stiller.satir, { alignSelf: 'center', gap: 6, paddingVertical: 8 }]}>
+    <Bas testID="gunluk-oyna-baglanti" onPress={() => yolYurut('lfaPlay', navigation)} style={[stiller.satir, stiller.alignSelfCenterGap6PaddingVertical8]}>
       <IlerlemeIkon ad="scope" boy={11} renk={renk} />
       <Text style={[inter(12, 'bold'), { color: renk }]}>{t('daily.op.playLfa')}</Text>
       <IlerlemeIkon ad="chevron.right" boy={10} renk={renk} />
@@ -405,10 +407,10 @@ const HataKarti: React.FC<{ mesaj: string; yeniden: () => void }> = ({ mesaj, ye
   const tema = useTema();
   const zarar = hex(tema, 'zarar');
   return (
-    <View testID="gunluk-hata" style={{ alignItems: 'center', gap: 8, paddingTop: 40 }}>
+    <View testID="gunluk-hata" style={stiller.alignItemsCenterGap8PaddingTop40}>
       <IlerlemeIkon ad="exclamationmark.triangle.fill" boy={24} renk={zarar} />
       <Text style={[inter(14, 'bold'), { color: hex(tema, 'metin') }]}>{t('daily.ch.loadError')}</Text>
-      <Text style={[inter(11, 'medium'), { color: tema.renk.soluk, textAlign: 'center' }]}>{mesaj}</Text>
+      <Text style={[inter(11, 'medium'), stiller.textAlignCenter, { color: tema.renk.soluk }]}>{mesaj}</Text>
       <Bas testID="gunluk-yeniden" onPress={yeniden} style={[stiller.yeniden, { borderColor: hex(tema, 'vurgu') }]}>
         <Text style={[inter(13, 'bold'), { color: hex(tema, 'vurgu') }]}>{t('daily.ch.retry')}</Text>
       </Bas>
@@ -417,6 +419,7 @@ const HataKarti: React.FC<{ mesaj: string; yeniden: () => void }> = ({ mesaj, ye
 };
 
 const stiller = StyleSheet.create({
+  ortala: { textAlign: 'center' },
   govde: { paddingHorizontal: 16, paddingTop: 16, gap: 20 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   kahraman: { alignItems: 'center', gap: 8, paddingTop: 16 },
@@ -432,4 +435,22 @@ const stiller = StyleSheet.create({
   rayHucre: { width: 64, alignItems: 'center', gap: 6, paddingVertical: 8, borderRadius: 8 },
   buyukDugme: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12, borderRadius: 12, overflow: 'hidden' },
   yeniden: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
+  textAlignCenter: { textAlign: 'center' },
+  alignItemsCenterGap8PaddingTop40: { alignItems: 'center', gap: 8, paddingTop: 40 },
+  alignSelfCenterGap6PaddingVertical8: { alignSelf: 'center', gap: 6, paddingVertical: 8 },
+  letterSpacing1: { letterSpacing: 1 },
+  flex1: { flex: 1 },
+  width20AlignItemsCenter: { width: 20, alignItems: 'center' },
+  gap8PaddingHorizontal2: { gap: 8, paddingHorizontal: 2 },
+  alignItemsFlexendGap2: { alignItems: 'flex-end', gap: 2 },
+  flex1Gap2: { flex: 1, gap: 2 },
+  gap12: { gap: 12 },
+  alignItemsFlexstartGap6: { alignItems: 'flex-start', gap: 6 },
+  letterSpacing15: { letterSpacing: 1.5 },
+  gap4PaddingTop4: { gap: 4, paddingTop: 4 },
+  gap6PaddingTop4: { gap: 6, paddingTop: 4 },
+  gap6PaddingTop2: { gap: 6, paddingTop: 2 },
+  textAlignCenterPaddingHorizontal24: { textAlign: 'center', paddingHorizontal: 24 },
+  height40: { height: 40 },
+  marginTop40: { marginTop: 40 },
 });

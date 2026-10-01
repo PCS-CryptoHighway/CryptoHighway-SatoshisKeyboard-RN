@@ -55,15 +55,15 @@ export const OdullerEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
       <View>
         <YildizZemin sayi={50} yukseklik={180} vurgu={mor} />
         <View style={stiller.govde}>
-          <View style={[stiller.satir, { justifyContent: 'center', paddingTop: 12, gap: 6 }]}>
+          <View style={[stiller.satir, stiller.justifyContentCenterPaddingTop12Gap6]}>
             <IlerlemeIkon ad="gift.fill" boy={13} renk={mor} />
             <Yazi rol="bolum" renk={mor}>REWARDS</Yazi>
           </View>
-          <Text style={[inter(20, 'bold'), { color: hex(tema, 'metin'), textAlign: 'center' }]}>{t('rewards.active')}</Text>
+          <Text style={[inter(20, 'bold'), stiller.textAlignCenter, { color: hex(tema, 'metin') }]}>{t('rewards.active')}</Text>
           {yukleniyor && kampanyalar.length === 0 ? (
-            <ActivityIndicator testID="oduller-yukleniyor" color={hex(tema, 'vurgu')} style={{ marginTop: 40 }} />
+            <ActivityIndicator testID="oduller-yukleniyor" color={hex(tema, 'vurgu')} style={stiller.marginTop40} />
           ) : kampanyalar.length > 0 ? (
-            <View style={{ gap: 12 }} testID="oduller-liste">
+            <View style={stiller.gap12} testID="oduller-liste">
               {kampanyalar.map(k => (
                 <KampanyaKarti key={k.id} k={k} />
               ))}
@@ -72,11 +72,11 @@ export const OdullerEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
             <BosDurum />
           )}
           {hata ? (
-            <Text testID="oduller-hata" style={[inter(13, 'medium'), { color: hex(tema, 'zarar'), paddingHorizontal: 16 }]}>
+            <Text testID="oduller-hata" style={[inter(13, 'medium'), stiller.paddingHorizontal16, { color: hex(tema, 'zarar') }]}>
               {hata}
             </Text>
           ) : null}
-          <View style={{ height: 32 }} />
+          <View style={stiller.height32} />
         </View>
       </View>
     </EkranKabugu>
@@ -88,10 +88,10 @@ const BosDurum: React.FC = () => {
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
   const sezonCanli = useSezonDurumu(s => s.acik === true);
   return (
-    <View testID="oduller-bos" style={{ alignItems: 'center', gap: 12, paddingTop: 40 }}>
+    <View testID="oduller-bos" style={stiller.alignItemsCenterGap12PaddingTop40}>
       <IlerlemeIkon ad="gift" boy={40} renk={tema.renk.solukIkincil} />
       <Text style={[inter(16, 'bold'), { color: hex(tema, 'metin') }]}>{t('rewards.empty.title')}</Text>
-      <Text style={[inter(13, 'regular'), { color: alfa(hex(tema, 'metin'), 0.6), textAlign: 'center', paddingHorizontal: 32 }]}>
+      <Text style={[inter(13, 'regular'), stiller.textAlignCenterPaddingHorizontal32, { color: alfa(hex(tema, 'metin'), 0.6) }]}>
         {t('rewards.empty.body')}
       </Text>
       <Bas
@@ -119,8 +119,8 @@ const KampanyaKarti: React.FC<{ k: OdulKampanyasi }> = ({ k }) => {
         <View style={[stiller.daire, { borderColor: alfa(k.isActive ? mor : hex(tema, 'soluk'), 0.45) }]}>
           <IlerlemeIkon ad={kampanyaGlifi(k.type)} boy={14} renk={k.isActive ? mor : alfa(metin, 0.3)} />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[mono(8, '900'), { color: k.isActive ? mor : alfa(metin, 0.4), letterSpacing: 2 }]}>
+        <View style={stiller.flex1Gap2}>
+          <Text style={[mono(8, '900'), stiller.letterSpacing2, { color: k.isActive ? mor : alfa(metin, 0.4) }]}>
             {t(k.isActive ? 'rewards.campaign.active' : 'rewards.campaign.ended')}
           </Text>
           <Text style={[inter(14, 'bold'), { color: metin }]}>{k.name}</Text>
@@ -131,7 +131,7 @@ const KampanyaKarti: React.FC<{ k: OdulKampanyasi }> = ({ k }) => {
           {k.description}
         </Text>
       ) : null}
-      <View style={[stiller.satir, { justifyContent: 'space-between', paddingTop: 2 }]}>
+      <View style={[stiller.satir, stiller.justifyContentSpacebetweenPaddingTop2]}>
         {k.durationDays !== undefined && k.durationDays > 0 ? <Bilgi etiket="DURATION" deger={`${k.durationDays}d`} /> : <View />}
         <Bilgi etiket="REWARD" deger={odulMetni(k)} degerTestID={`kampanya-${k.id}-odul`} />
         {katilim ? <Bilgi etiket="PLAYERS" deger={katilim} degerTestID={`kampanya-${k.id}-katilim`} /> : null}
@@ -143,7 +143,7 @@ const KampanyaKarti: React.FC<{ k: OdulKampanyasi }> = ({ k }) => {
 const Bilgi: React.FC<{ etiket: string; deger: string; degerTestID?: string }> = ({ etiket, deger, degerTestID }) => {
   const tema = useTema();
   return (
-    <View style={{ alignItems: 'center', gap: 2 }}>
+    <View style={stiller.alignItemsCenterGap2}>
       <Yazi rol="satir" renk={tema.renk.soluk}>{etiket}</Yazi>
       <Text testID={degerTestID} style={[mono(13, '900'), { color: hex(tema, 'metin') }]}>{deger}</Text>
     </View>
@@ -156,4 +156,16 @@ const stiller = StyleSheet.create({
   kart: { padding: 12, gap: 8 },
   daire: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   kapi: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 999, marginTop: 8 },
+  alignItemsCenterGap2: { alignItems: 'center', gap: 2 },
+  justifyContentSpacebetweenPaddingTop2: { justifyContent: 'space-between', paddingTop: 2 },
+  letterSpacing2: { letterSpacing: 2 },
+  flex1Gap2: { flex: 1, gap: 2 },
+  textAlignCenterPaddingHorizontal32: { textAlign: 'center', paddingHorizontal: 32 },
+  alignItemsCenterGap12PaddingTop40: { alignItems: 'center', gap: 12, paddingTop: 40 },
+  height32: { height: 32 },
+  paddingHorizontal16: { paddingHorizontal: 16 },
+  gap12: { gap: 12 },
+  marginTop40: { marginTop: 40 },
+  textAlignCenter: { textAlign: 'center' },
+  justifyContentCenterPaddingTop12Gap6: { justifyContent: 'center', paddingTop: 12, gap: 6 },
 });

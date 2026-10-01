@@ -50,7 +50,7 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
   };
   return (
     <>
-      <Bas testID="lfa-mod-karti" onPress={() => setAcik(true)} style={[stiller.kart, { backgroundColor: tema.renk.kart, borderRadius: 12 }]}>
+      <Bas testID="lfa-mod-karti" onPress={() => setAcik(true)} style={[stiller.kart, stiller.borderRadius12, { backgroundColor: tema.renk.kart }]}>
         <View style={[stiller.ikonDaire, { backgroundColor: alfa(vurgu, 0.15) }]}>
           <IlerlemeIkon ad={mod.glif} boy={16} renk={vurgu} />
         </View>
@@ -119,4 +119,5 @@ const stiller = StyleSheet.create({
   grup: { gap: 8 },
   grupBaslik: { paddingTop: 4 },
   secenek: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
+  borderRadius12: { borderRadius: 12 },
 });

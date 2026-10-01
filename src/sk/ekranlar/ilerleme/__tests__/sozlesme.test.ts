@@ -14,11 +14,8 @@ import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const { istemciYollari, eslesir } = require('../../../../services/__contract__/istemci-yollari');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const { rotaTablosu } = require('../../../../services/__contract__/rotalar-uret');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const snapshot = require('../../../../services/__contract__/server-rotalar.json');
 
 const SRC = path.resolve(__dirname, '../../../..');

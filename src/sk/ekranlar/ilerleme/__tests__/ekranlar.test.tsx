@@ -384,3 +384,13 @@ describe('rotalar.ts — A-13 sözleşmesi', () => {
     expect(rnHedefi('rewards')).toEqual({ rota: ILERLEME_ROTALARI.rewards });
   });
 });
+
+describe('StarfieldBackdrop tohumu', () => {
+  it('iOS `Star.init(index:)` karıştırıcısıyla aynı (bağımsız UInt64 hesabı)', () => {
+    // Python ile ayrıca hesaplandı: ((h>>33)&0x7FFFFFFF)/0x7FFFFFFF, 64 bit sarma.
+    const { yildizTohumu } = require('../ortak');
+    expect([1, 2, 3, 4].map(s => yildizTohumu(0, s))).toEqual([0.6115191856452818, 0.37297336867683256, 0.02834316903182453, 0.7459467378193264]);
+    expect([1, 2, 3, 4].map(s => yildizTohumu(69, s))).toEqual([0.18420063293734595, 0.5169448594175954, 0.9178291079205596, 0.19675131989491698]);
+    expect(yildizTohumu(7, 3)).toBe(0.14856865915868833);
+  });
+});

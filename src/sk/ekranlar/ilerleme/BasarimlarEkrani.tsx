@@ -140,14 +140,14 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
             >
               {t('ach.ui.unlocked', acikSayi > 0 ? String(acikSayi) : ZeroLaw.notYet, String(toplam))}
             </Text>
-            <View style={{ width: 220, paddingTop: 4 }}>
+            <View style={stiller.width220PaddingTop4}>
               <IlerlemeCubugu kesir={toplam > 0 ? acikSayi / toplam : 0} renkler={[mor, mor]} yukseklik={4} zemin={alfa(mor, 0.18)} />
             </View>
           </Animated.View>
 
           <TallySeridi defter={defter} okunuyor={tallyOkunuyor} cek={d => tallyCek(d.sira)} />
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={stiller.gap8}>
             <Cip
               testID="basarim-cip-hepsi"
               aktif={kategori === undefined}
@@ -184,7 +184,7 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
               </View>
             ))}
           </View>
-          <View style={{ height: 40 }} />
+          <View style={stiller.height40} />
         </View>
       </View>
     </EkranKabugu>
@@ -300,7 +300,7 @@ const RozetKarti: React.FC<{ b: Basarim; giris: Animated.Value }> = ({ b, giris 
           )}
         </View>
       </View>
-      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[inter(11, 'bold'), { color: b.acik ? metin : alfa(metin, 0.4), textAlign: 'center' }]}>
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[inter(11, 'bold'), stiller.textAlignCenter, { color: b.acik ? metin : alfa(metin, 0.4) }]}>
         {b.baslik}
       </Text>
       {b.acik ? (
@@ -331,4 +331,8 @@ const stiller = StyleSheet.create({
   kart: { flex: 1, alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 12, borderWidth: 0.5 },
   rozetAlani: { height: 70, width: 62, alignItems: 'center', justifyContent: 'center' },
   rozetKutu: { width: 54, height: 54, borderRadius: 8, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  textAlignCenter: { textAlign: 'center' },
+  height40: { height: 40 },
+  gap8: { gap: 8 },
+  width220PaddingTop4: { width: 220, paddingTop: 4 },
 });
