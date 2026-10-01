@@ -25,6 +25,51 @@ iOS `SKManipulationEkrani` (Fun › MANIPULATION) + `SKTokenLaunchEkrani` (çekm
 
 **Orkestraya (ortak dosya, tek satırlar):** (a) `tools/nobetler.sh` NOBETLER += `"src/sk/piyasa/sozlesme/nobet.sh"` · (b) `node src/services/__contract__/rotalar-uret.js ../Server` (Server `sk` @ `07838f36`) → `rest-sozlesme` yeşil, bütün A-dilimleri için bir kez · (c) A-13 birleşince grup listesine `piyasa` (`src/sk/piyasa/rotalar.ts`); o gün `rotalar.test`in "bugün boş kök" adımı bilerek kırılır ve tersine çevrilir.
 
+## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
+
+12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
+
+| Parça | Ne yapıyor |
+|---|---|
+| `src/sk/ekranlar/kayit.ts` (yeni) | Sözleşme tipi `SkGrupRotalari` · 12 grubun listesi `skGruplari()` (satırlar A-13'te yazıldı) · kabuk adları `SK_KABUK_ROTALARI` (SkKok · SkBosKok · 18 CH ekranı) · `kayitDenetimi()` |
+| `src/sk/ekranlar/<grup>/rotalar.ts` × 12 (yeni, boş) | sosyal A-14 · ayarlar A-15 · magaza A-16 · defterler A-17 · ilerleme A-18 · sezon A-19 · lonca A-20 · salon A-21 · sefer A-22 · rehber A-23 · paket A-24 · piyasa A-25 |
+| `yol.ts` | 78 satırlık tablo artık **taban** (`YOL_TABANI`, dilimler dokunmaz); `yolTablosu()` grupları üstüne bindirir (ilk okumada, tembel) |
+| `SkNavigator.tsx` | CH ekranları veri tablosu (`Record<SkChRotasi, …>`, ad listesiyle tsc'de eş) + grup ekranları + boş kök → tek döngü |
+| `yol.test.ts` | Sayı TABLODAN: taban 27/51 donuk, birleşik = 27+n / 51−n, toplam 78 · çift kayıt 0 · `yolYurut` ve ⓘ testleri sabit ad yerine tablo üstünden (bir dilim yol açınca bu test kırılmaz) |
+| `__tests__/sk-ekranlar/kayit.test.tsx` (yeni) | Uçtan uca: deneme grubu `worldChat`ı açar → gerçek `SkNavigator` → çekmece WORLD CHAT grup ekranına gider; LFK boş kökte kalır |
+
+### Sözleşme (dilimler için, bağlayıcı)
+
+| Kural | Ayrıntı |
+|---|---|
+| Dosya | `src/sk/ekranlar/<grup>/rotalar.ts` A-13'te **boş doğdu**. Dilim dosyayı YARATMAZ: son adımda `git merge origin/sk-kayit` (A-13 `sk`ye girdiyse `origin/sk`) alır, dosyayı **düzenler** → add/add çakışması yok. |
+| Biçim | `import type { SkGrupRotalari } from '../kayit';` · `export const rotalar: SkGrupRotalari = { yollar, ekranlar, devralir? };` |
+| `yollar` | `Partial<Record<SkYol, { rota; params?; once? }>>` — grubun sahiplendiği yol → gerçek varış. Tabanda `bos` olan yol açılır. |
+| `ekranlar` | `{ ad, component, options? }[]` — her dünya yığınına döngüyle kaydedilir. Ad bütün gruplarda tek, öneri `Sk<Grup><Ekran>` (ör. `SkSalonGames`); kabuk adları alınamaz. Her yolun `rota`sı kayıtlı bir ekran olmalı (kendi ekranın ya da CH adı, ör. `Profile` + params). İç ekranlar (DM, maç detayı) yolsuz da kaydedilebilir. |
+| `devralir` | Tabanda zaten GERÇEK varışı olan yolu ezmek için adıyla izin. Bugün tek örnek: salon `fightArena` (LockScreen). Yoksa çift kayıt. |
+| Import | Ekran bileşeni statik import edilebilir; gruplar ilk çağrıda okunur → ekran `yolYurut` import etse de döngü açılışta kırılmaz. |
+| Dokunulmaz | `yol.ts` · `SkNavigator.tsx` · `kayit.ts` · `yol.test.ts`. Kendi testinde `expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([])` çağrılabilir. |
+| Geri alma | Grup dosyası boşa dönerse yol kendiliğinden dürüst boş köke döner (eksiltme yok). |
+
+### Kanıt
+
+| Ne | Sonuç |
+|---|---|
+| Taban (değişiklikten önce) | tsc **0** · `__tests__/sk-kabuk` **38/38** |
+| Bu ağaç | tsc **0** · `sk-kabuk` + `sk-ekranlar` **46/46** (6 dosya; `yol.test` 9 · `kayit.test` 3) · eslint değişen dosyalarda **0** · ad taraması (elle, diff + yeni dosyalar) **0** |
+| Mutasyon (9 kırmızı beklenen) | iki grup aynı yol 🔴 · iki grup aynı ekran adı 🔴 · grup ekranı `Activity` adını alır 🔴 · `devralir`sız `fightArena` ezilir 🔴 · kayıtsız rota 🔴 · `yol.ts` bindirmesi kapatılır 🔴 · `SkNavigator` grup ekranlarını kaydetmez 🔴 · CH tablosundan bir satır eksik 🔴 (tsc) · taban satırı değişir 🔴 → **9/9 kırmızı**, hepsi geri alındı |
+| Pozitif | tek grup kaydı → yeşil, 28/50 tablodan · salon `fightArena` + `devralir` → yeşil · **12 dilimin 37 yolu birden** (PARITE §3) → tsc 0, **46/46** yeşil, birleşik **63/15**, hiçbir ortak dosya değişmeden |
+| Nöbet (`tools/nobetler.sh`, 121 sn) | 🟢 8 · 🔴 **0** · 🟠 1 (eslint 69/239, tavanda; yeni dosyalar 0) · ⚪ 2 (ad listesi · openapi.json yok) · jest tam **303/303** |
+
+**Açık notlar:**
+- Dünya içinde açılan (`icindeAcilir`) bir yol gruba yazılınca ray çipi onu artık İTER (boş kök yok → `yolYurut`). Bugünkü RN gerçek ekran davranışıyla aynı; ekranı kabuğun içine gömmek A-12'nin işi.
+- `kabuk.test` ARCADE · EVENTS · arenaDuel · COUNCIL · LFK'yı boş kök olarak sınıyor. A-14…A-25'in hiçbiri bunları almıyor (37 yollu simülasyonla ölçüldü). A-26 (arcade/events) · A-30 (council) · A-32 (arena) · A-33 (lfk) gelince o satırlar onların işi → orkestra o dilimlere söyler.
+- 37 yollu simülasyonun paralel koşusunda `kabuk.test` + `kayit.test` bir kez konsol çıktısı verdi; tek başına tekrar koşunca görülmedi, içeriği **yakalanamadı**.
+- A-21 (salon) oturumu sözleşmeyi soru-cevapla aldı: dosyayı yaratmayacak, `devralir: ['fightArena']` yazacak.
+
+**Sıradaki:** orkestra `sk-kayit`i `sk-birlesim2`ye (ya da `sk`ye) birleştirir → dilimler son adımda onu alıp kendi `rotalar.ts`ini doldurur.
+
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
