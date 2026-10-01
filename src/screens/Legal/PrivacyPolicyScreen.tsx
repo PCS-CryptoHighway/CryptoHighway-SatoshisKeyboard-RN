@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, FlatList, StatusBar } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BackHeader from '../../components/BackHeader';
 import {
@@ -21,7 +22,7 @@ type LegalSection = {
 
 const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
   const insets = useSafeAreaInsets();
 
   const sections: LegalSection[] = useMemo(
@@ -34,7 +35,7 @@ const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
 
   const renderHeader = () => (
     <View style={styles.header}>
-      <Text style={[styles.lastUpdated, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.lastUpdated, { color: r('soluk', K.textMutedDark) }]}>
         {t('privacyPolicy.lastUpdated')}
       </Text>
     </View>
@@ -42,10 +43,10 @@ const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
 
   const renderItem = ({ item }: { item: LegalSection }) => (
     <View style={styles.section}>
-      <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
         {item.title}
       </Text>
-      <Text style={[styles.sectionContent, { color: theme.colors.text.muted }]}>
+      <Text style={[styles.sectionContent, { color: r('metinYumusak', K.textMutedDark) }]}>
         {item.content}
       </Text>
     </View>
@@ -56,7 +57,7 @@ const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.background,
+          backgroundColor: r('zemin', K.black2),
           paddingTop: insets.top,
         },
       ]}

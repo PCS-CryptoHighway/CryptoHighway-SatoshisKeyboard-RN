@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
 import { horizontalScale, moderateScale, verticalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   availableContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -13,6 +13,8 @@ export default StyleSheet.create({
   availableText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));
+
+export default useStyles;

@@ -1,12 +1,12 @@
-import { StyleSheet } from 'react-native';
 import {
   moderateScale,
   verticalScale,
   horizontalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
@@ -29,13 +29,13 @@ export default StyleSheet.create({
   titleText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(28),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   descriptionText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     textAlign: 'center',
     marginTop: verticalScale(8),
     lineHeight: moderateScale(20),
@@ -51,4 +51,6 @@ export default StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(16),
   },
-});
+}));
+
+export default useStyles;

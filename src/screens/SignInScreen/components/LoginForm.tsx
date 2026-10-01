@@ -1,8 +1,9 @@
 import React, { useMemo, useState, useCallback } from 'react';
-import { View, TextInput, Text, Pressable, StyleSheet } from 'react-native';
+import { View, TextInput, Text, Pressable } from 'react-native';
 import { Controller, Control, FieldErrors } from 'react-hook-form';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   moderateScale,
   verticalScale,
@@ -30,6 +31,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
   clearFormError,
 }) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const { navigateTo } = useAppNavigation();
 
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(
@@ -73,7 +76,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
             <TextInput
               style={styles.textInput}
               placeholder={t('signin.emailPlaceholder')}
-              placeholderTextColor={COLORS.white40}
+              placeholderTextColor={r('solukIkincil', K.white40)}
               value={value ?? ''}
               onChangeText={text => {
                 onChange(text);
@@ -105,7 +108,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
             <TextInput
               style={styles.textInput}
               placeholder={t('signin.passwordPlaceholder')}
-              placeholderTextColor={COLORS.white40}
+              placeholderTextColor={r('solukIkincil', K.white40)}
               value={value ?? ''}
               onChangeText={text => {
                 onChange(text);
@@ -148,12 +151,12 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
 export default React.memo(LoginForm);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     height: verticalScale(52),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     borderRadius: moderateScale(16),
     paddingHorizontal: horizontalScale(16),
     gap: horizontalScale(10),
@@ -161,13 +164,13 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   inputFocused: {
-    borderColor: COLORS.white,
+    borderColor: r('vurgu', K.white),
   },
   textInput: {
     flex: 1,
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(15),
-    color: COLORS.white,
+    color: r('metin', K.white),
     height: '100%',
   },
   errorContainer: {
@@ -178,8 +181,8 @@ const styles = StyleSheet.create({
   },
   inputError: {
     borderWidth: 2,
-    borderColor: COLORS.error,
-    backgroundColor: COLORS.error10,
+    borderColor: r('zarar', K.error),
+    backgroundColor: r('zarar', K.error10, 0.1),
   },
   inputGap: {
     height: verticalScale(12),
@@ -196,11 +199,11 @@ const styles = StyleSheet.create({
   forgotText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   errorText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.error,
+    color: r('zarar', K.error),
   },
-});
+}));

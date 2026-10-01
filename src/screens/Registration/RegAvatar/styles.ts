@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   // Preview section
   previewSection: {
     alignItems: 'center',
@@ -13,7 +13,7 @@ export default StyleSheet.create({
     height: moderateScale(120),
     borderRadius: moderateScale(60),
     borderWidth: 3,
-    borderColor: COLORS.cyan,
+    borderColor: r('vurgu', K.cyan),
     justifyContent: 'center',
     alignItems: 'center',
     padding: 3,
@@ -26,20 +26,20 @@ export default StyleSheet.create({
   previewName: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginTop: verticalScale(12),
   },
   previewUsername: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginTop: verticalScale(2),
   },
 
   // Filter bar
   filterBar: {
     flexDirection: 'row',
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(12),
     padding: moderateScale(4),
     marginTop: verticalScale(24),
@@ -52,16 +52,16 @@ export default StyleSheet.create({
     height: verticalScale(32),
   },
   filterItemActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   filterText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   filterTextActive: {
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
 
   // Avatar grid
@@ -85,13 +85,13 @@ export default StyleSheet.create({
     padding: 2,
   },
   avatarRingSelected: {
-    borderColor: COLORS.cyan,
+    borderColor: r('vurgu', K.cyan),
   },
   avatarImage: {
     width: moderateScale(80),
     height: moderateScale(80),
     borderRadius: moderateScale(40),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   checkBadge: {
     position: 'absolute',
@@ -103,6 +103,8 @@ export default StyleSheet.create({
   skipText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
-});
+}));
+
+export default useStyles;

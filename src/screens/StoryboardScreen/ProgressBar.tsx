@@ -1,7 +1,8 @@
 // components/ProgressBar.tsx
 import React, { useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Spacer from '../../components/Spacer';
 
@@ -10,7 +11,7 @@ type ProgressBarProps = {
 };
 
 const ProgressBar: React.FC<ProgressBarProps> = ({ percent }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const pct = useMemo(() => {
     const raw = typeof percent === 'string' ? parseFloat(percent) : percent;
@@ -25,7 +26,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ percent }) => {
         <View
           style={[
             styles.segment,
-            { backgroundColor: theme.colors.primary, flex: 1 },
+            { backgroundColor: r('vurgu', K.cyan), flex: 1 },
           ]}
         />
       </View>
@@ -38,7 +39,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ percent }) => {
       <View
         style={[
           styles.segment,
-          { backgroundColor: theme.colors.primary, flex: pct },
+          { backgroundColor: r('vurgu', K.cyan), flex: pct },
         ]}
       />
       <Spacer width={horizontalScale(6)} />
@@ -46,7 +47,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ percent }) => {
         style={[
           styles.segment,
           {
-            backgroundColor: theme.colors.onBackground,
+            backgroundColor: r('girdi', K.white2),
             flex: 100 - pct,
           },
         ]}

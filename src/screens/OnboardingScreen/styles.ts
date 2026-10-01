@@ -1,14 +1,15 @@
-import { Dimensions, StyleSheet } from 'react-native';
+import { Dimensions } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
   },
@@ -32,7 +33,7 @@ export default StyleSheet.create({
   description: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: '#FFFFFFCC',
+    color: r('metinYumusak', K.white80),
     textAlign: 'center',
     marginTop: verticalScale(12),
     lineHeight: moderateScale(18),
@@ -52,13 +53,15 @@ export default StyleSheet.create({
     width: moderateScale(8),
     height: moderateScale(8),
     borderRadius: moderateScale(4),
-    backgroundColor: COLORS.white20,
+    backgroundColor: r('girdi', K.white20),
   },
   dotActive: {
     width: moderateScale(16),
-    backgroundColor: COLORS.white,
+    backgroundColor: r('vurgu', K.white),
   },
   buttonGap: {
     height: verticalScale(12),
   },
-});
+}));
+
+export default useStyles;
