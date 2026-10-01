@@ -33,6 +33,17 @@ NOBETLER=(
   "src/sk/tema/sozlesme/nobet.sh"
   "tools/nobet/sk_uyanis_ayna.py"
   "tools/nobet/hex_yok.py"
+  # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
+  "src/sk/ekranlar/sefer/nobet.sh"
+  "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"
+  "src/sk/piyasa/sozlesme/nobet.sh"
+  "src/sk/ekranlar/sezon/nobet.sh"
+  "src/sk/ekranlar/rehber/dil/nobet.sh"
+  "src/sk/ekranlar/defterler/sozlesme/nobet.sh"
+  "src/sk/ekranlar/ayarlar/nobet.sh"
+  "src/sk/paket/nobet.sh"
+  "src/sk/ekranlar/lonca/sozlesme/nobet.sh"
+  "src/sk/ekranlar/magaza/nobet.sh"
 )
 [ "$HIZLI" -eq 1 ] || NOBETLER+=(
   "tools/nobet/tsc_nobet.sh"
