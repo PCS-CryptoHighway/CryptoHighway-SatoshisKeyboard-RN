@@ -36,6 +36,29 @@ Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `
 
 **Sıradaki:** `sk-kabuk2` → `sk` birleştirme (Reader/orkestra) · `mesajSeti` yeşili `sk-ws-cuzdan`dan · A-12 CH çiplerini dünya içine alır.
 
+## 2026-10-01 · A-7 tema/token (`sk-tema` ← `origin/sk` @ `1891aba`, worktree `RN-tema`)
+
+SK temasının Android evi `src/sk/tema/**`. `@ch/sk-core` paketi henüz yok (W-A1; web reposunda `packages/` yok, ölçüldü) → token'lar burada, paket gelince **tek satırla** taşınacak biçimde ayrıldı.
+
+| Katman | Dosya | Not |
+|---|---|---|
+| Çekirdek (RN'siz, paket adayı) | `tokens.ts` · `roller.ts` · `cekirdek.ts` | 9 palet · site token'ları · Pro(=Classic) kaynak dalları · 16 yazı rolü · ölçüler · hareket · rol fonksiyonları. Taşınma: `cekirdek.ts` → `export * from '@ch/sk-core/theme';` |
+| RN katmanı | `useTema.tsx` · `stil.ts` · `yonetici.ts` · `platform.ts` · `index.ts` | `useTema()` (etkin tema: yerel zorlama → Classic=Pro → seçim → Default) · `temaStili()` (tema başına bir kez `StyleSheet.create`) · `SkTemaKapsami` (h.54 tipi yerel zorlama) · seçim `sk_tema`/`sk_yazi` (iOS anahtar adları) · Android font eşlemesi |
+| Sözleşme | `sozlesme/uret.mjs` → `ios-tema.json` + `classic-palet.json` · `sozlesme/nobet.sh` | iOS `SKTema`/`TemaYonetici`/`RDLYazi`/`RDLOlcu`/`RDLMotion`/`Color.swift` + asset kataloğu + Server `site.shell.ts` salt okunur; `--dogrula` 0/1/2 |
+| Kabuk köprüsü | `src/sk/kabuk/tema.ts` → `export * from '../tema'` | A-10'un geçici dosyası; çağıran 14 dosyaya dokunulmadı |
+
+**Kanıt:** tsc **0** · jest **275/276** (taban 165/166 + 110 yeni; tek kırmızı bilinen `mesajSeti`, A-2) · **81/81 rol × tema çifti** (`roller81.test.tsx`: 9 tema × M0 `roles-audit.js`in 9 rolü; iki RN grameri — hazır `useTema().rol` ve `temaStili` ilkelleri — RENDER edilip iOS JSON'undan hesaplanan imzayla eş) · 144 renk hücresi (16 `rdl*` × 9) · 16 yazı rolü · 9×7 ölçü · hareket · Default = `site.shell.ts :root` · Classic RN paleti (76 renk) donduruldu · eslint yeni dosyalarda 0 (nöbet 🟠 69/239, tavanda) · ad taraması 0 · `sozlesme/nobet.sh` 🟢 · **Gradle `assembleDebug` BUILD SUCCESSFUL** (3 dk 47 sn, 926 görev; `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a`, `--no-daemon`) → `app-debug.apk` 79,6 MB, sha256 `882cf2e77f1891ee…`. ⚠ Debug APK JS'i gömmez (Metro'dan okur): bu kanıt native derlemedir; JS tarafının kanıtı tsc + jest.
+**Mutasyon:** 81'lik test → Default soluk 1 bit 🔴2 · Pro kart köşesi 🔴1 · Dōjō etiket ailesi 🔴4 · ⓘ alfa 🔴9 · rozet aralığı 🔴9 · kart opaklığı 🔴1 · sistem fontu 🔴16. Üretici `--dogrula` → iOS'ta Simple kazanç 1 bit / etiket aralığı / panel yayı üçü de 🔴; iOS yoksa ⚪ 2.
+
+**Bulgular (davranış değişikliği, bilerek):**
+1. **Panel yayı iOS'tan farklıydı.** A-10 geçici dosyası `{damping 20, stiffness 240}` = ζ 0,65; iOS `.spring(0.34, 0.86)` = ζ 0,86. Artık fizikten çevriliyor (`yay()`: k = (2π/0,34)² ≈ 341,5 · c ≈ 31,8). Çekmece/kapsül/ⓘ daha az yaylanır — iOS'la aynı.
+2. **Classic kapsamında SK bileşenleri Pro paletiyle çizilir** (iOS `etkinTema` = `classicTema`). Etkilenen: `Sidebar`daki `SkKabukAnahtari`, `RootNavigator`daki `SkYeniKabukKarti` (önceden Default renkleri). Kare **ölçülemedi** (emülatör karesi A-7 kapsamı dışı; A-10 karnesiyle).
+3. Kabuğun `yaziRolu()`su her temada mono veriyordu; artık temanın preseti (Simple/Focus sistem sans, Pro/Dōjō Inter gövde). Default'ta çıktı birebir aynı (test: eski 24 renk + yazı imzası).
+4. Inter'e `fontWeight` verilmez: Android `ReactFontManager` ağırlıklı istekte `Inter-Bold_bold.ttf` arar, bulamayınca sistem sans'ına düşer (`platform.ts`).
+
+**Açık notlar:** `rdl()`/`yaziRolu()`/`OLCU` TEPKİSİZ (çağrı anını okur); seçici kapalıyken (yalnız Default) doğru. Tepkili yol `useTema()` — kabuğun göçü A-10 sahibinin işi. · iOS varsayılan teması bugün `.pro` (plan §0.6 açık madde); RN Default açar (`VARSAYILAN_TEMA_IOS` yazılı). · `sk_tema_sozlesme` nöbeti `tools/nobetler.sh`e kayıtlı DEĞİL (sahiplik dışı) → orkestra tek satır ekler: `"src/sk/tema/sozlesme/nobet.sh"`.
+**Taban kırmızıları (benden değil, değişmedi):** `sk_kabuk_sozlesme` 🔴 3 fark (iOS kayması, A-10) · `mesajSeti` 🔴 (A-2) · `yol_paritesi` ⚪.
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
