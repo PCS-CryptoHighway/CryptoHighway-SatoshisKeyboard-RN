@@ -1,49 +1,43 @@
 /**
- * A-22 · rota kaydı (A-13 kancasının grup dosyası). Ortak dosyaya
- * (`yol.ts` · `SkNavigator.tsx`) DOKUNULMADAN ölçülür: kaydın biçimi, adların
- * çakışmazlığı ve A-13'ün yapacağı bindirmenin sonucu.
+ * A-22 · rota kaydı (A-13 sözleşmesi). Ortak dosyalara (`yol.ts` ·
+ * `SkNavigator.tsx` · `kayit.ts`) dokunulmadan ölçülür: kaydın biçimi, çift
+ * kayıt denetimi, tabanın donukluğu ve bindirmenin sonucu.
  */
 jest.mock('../../../../screens/TerminalScreen/store/terminalStore', () => ({
   useTerminalStore: { getState: () => ({ setActiveModule: jest.fn() }) },
 }));
 
-import fs from 'fs';
-import path from 'path';
 import { SK_YOLLAR } from '../../../kabuk/sozlesme';
-import { BOS_KOK_ROTASI, YOL_TABLOSU, bosKok } from '../../../kabuk/yol';
-import { seferRotalari } from '../rotalar';
+import { YOL_TABANI, bosKok, rnHedefi, yolTablosu } from '../../../kabuk/yol';
+import { kayitDenetimi, skGruplari } from '../../kayit';
+import { rotalar } from '../rotalar';
 
-test('kayıt iki yolu taşır: sefer · hunt — ikisi de SKYol sözleşmesinde', () => {
-  expect(Object.keys(seferRotalari.yollar).sort()).toEqual(['hunt', 'sefer']);
-  for (const y of Object.keys(seferRotalari.yollar)) expect(SK_YOLLAR).toContain(y);
+test('grup A-13 listesinde `sefer` adıyla; iki yol: sefer · hunt (SKYol sözleşmesinde)', () => {
+  expect(skGruplari().sefer).toBe(rotalar);
+  expect(Object.keys(rotalar.yollar).sort()).toEqual(['hunt', 'sefer']);
+  for (const y of Object.keys(rotalar.yollar)) expect(SK_YOLLAR).toContain(y);
+  expect(rotalar.devralir).toBeUndefined();
 });
 
-test('her yolun rotası kayıtlı bir ekrana gider; ekran adları tekil ve SkNavigator\'ın adlarıyla çakışmaz', () => {
-  const adlar = seferRotalari.ekranlar.map(e => e.ad);
-  expect(new Set(adlar).size).toBe(adlar.length);
-  for (const h of Object.values(seferRotalari.yollar)) expect(adlar).toContain(h!.rota);
-  for (const e of seferRotalari.ekranlar) expect(typeof e.component).toBe('function');
-  const nav = fs.readFileSync(path.resolve(__dirname, '../../../../navigations/SkNavigator.tsx'), 'utf8');
-  const mevcut = [...nav.matchAll(/name="(\w+)"/g)].map(m => m[1]).concat(BOS_KOK_ROTASI, 'SkKok');
-  for (const a of adlar) expect(mevcut).not.toContain(a);
+test('çift kayıt denetimi temiz (kabuk adları · öteki gruplar · taban)', () => {
+  expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+  for (const e of rotalar.ekranlar) expect(typeof e.component).toBe('function');
 });
 
-test('A-13 öncesi: yol.ts bu iki yolu hâlâ DÜRÜST BOŞ KÖK tutar (ortak satıra dokunulmadı)', () => {
-  expect(bosKok('sefer')).toBeDefined();
-  expect(bosKok('hunt')).toBeDefined();
+test('taban DONUK (ortak satıra dokunulmadı); birleşik tabloda iki yol gerçek ekrana açılır', () => {
+  expect('bos' in YOL_TABANI.sefer!).toBe(true);
+  expect('bos' in YOL_TABANI.hunt!).toBe(true);
+  expect(yolTablosu().sefer).toEqual({ rota: 'SkSefer' });
+  expect(yolTablosu().hunt).toEqual({ rota: 'SkHunt' });
+  expect(rnHedefi('sefer')).toEqual({ rota: 'SkSefer' });
+  expect(bosKok('sefer')).toBeUndefined();
+  expect(bosKok('hunt')).toBeUndefined();
 });
 
-test('A-13 bindirmesi benzetimi: tablo + grup → iki yol rota olur, 78 korunur, sayı [29, 49]', () => {
-  const bindirilmis = { ...YOL_TABLOSU, ...seferRotalari.yollar };
-  expect(Object.keys(bindirilmis).sort()).toEqual([...SK_YOLLAR].sort());
-  let ekran = 0;
-  let bos = 0;
-  for (const y of SK_YOLLAR) {
-    const h = bindirilmis[y as keyof typeof bindirilmis];
-    if (h && 'bos' in h) bos++;
-    else ekran++;
-  }
-  expect([ekran, bos]).toEqual([29, 49]);
-  expect(bindirilmis.sefer).toEqual({ rota: 'SkSefer' });
-  expect(bindirilmis.hunt).toEqual({ rota: 'SkHunt' });
+test('geri alma: grup boşalırsa iki yol dürüst boş köke döner (eksiltme yok)', () => {
+  const { tabloyaBindir } = require('../../../kabuk/yol');
+  const bos = tabloyaBindir(YOL_TABANI, { ...skGruplari(), sefer: { yollar: {}, ekranlar: [] } });
+  expect('bos' in bos.sefer).toBe(true);
+  expect('bos' in bos.hunt).toBe(true);
+  expect(Object.keys(bos).sort()).toEqual([...SK_YOLLAR].sort());
 });

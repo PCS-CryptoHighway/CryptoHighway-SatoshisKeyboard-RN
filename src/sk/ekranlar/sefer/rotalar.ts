@@ -1,37 +1,26 @@
 /**
- * SEFER + HUNT grubunun rota kaydı (A-22 → A-13 kancası).
- *
- * Biçim ANDROID-PARITE §2'nin önerdiği grup dosyası:
- *   `{ yollar: Partial<Record<SkYol, SkRnHedefi>>, ekranlar: {ad, component}[] }`
- * A-13 birleşince `yol.ts` bu haritayı tabloya bindirir (`sefer` · `hunt`:
- * `bos` → `rota`) ve `SkNavigator` `ekranlar`ı her dünya yığınına döngüyle
- * kaydeder. O güne dek bu dosya ORTAK satıra dokunmaz: iki yol `yol.ts`te
- * dürüst boş kök olarak kalır (A-13'ten önce birleşirse davranış değişmez).
+ * A-22 · Sefer + Hunt — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
+ * A-13'te boş doğdu; dilim ekranını yazınca bu dosyayı doldurur (başka ortak
+ * dosyaya dokunmaz). Tabanda `bos` olan yol buraya yazılınca gerçek ekrana açılır.
  *
  * Giriş noktaları (iOS `SKRayKoku` · ANDROID-PARITE §1.3 #67–68):
- *   Pro › SEFER (`sefer`) · Pro › HUNT (`hunt`).
+ *   Pro › SEFER (`sefer`) · Pro › HUNT (`hunt`). İkisi de tabanda `bos`;
+ *   `devralir` gerekmez. Ekranlar itilir (dünya içine gömmek A-12'nin işi).
  */
-import type React from 'react';
-import type { SkYol } from '../../kabuk/sozlesme';
-import type { SkRnHedefi } from '../../kabuk/yol';
+import type { SkGrupRotalari } from '../kayit';
 import { SEFER_ROTASI, SeferEkrani } from './SeferEkrani';
 import { HUNT_ROTASI, HuntEkrani } from './HuntEkrani';
 
-export type SkEkranKaydi = { ad: string; component: React.ComponentType<any> };
-export type SkRotaGrubu = {
-  yollar: Partial<Record<SkYol, NonNullable<SkRnHedefi>>>;
-  ekranlar: SkEkranKaydi[];
-};
+/** iOS'ta okuma yüzeyi sağdan itilir; kabuğun boş kökü de böyle (`SkBosKokEkrani`). */
+const itilen = { animation: 'slide_from_right' } as const;
 
-export const seferRotalari: SkRotaGrubu = {
+export const rotalar: SkGrupRotalari = {
   yollar: {
     sefer: { rota: SEFER_ROTASI },
     hunt: { rota: HUNT_ROTASI },
   },
   ekranlar: [
-    { ad: SEFER_ROTASI, component: SeferEkrani },
-    { ad: HUNT_ROTASI, component: HuntEkrani },
+    { ad: SEFER_ROTASI, component: SeferEkrani, options: itilen },
+    { ad: HUNT_ROTASI, component: HuntEkrani, options: itilen },
   ],
 };
-
-export default seferRotalari;

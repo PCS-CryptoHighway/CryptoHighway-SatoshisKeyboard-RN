@@ -21,7 +21,7 @@ import { apiClient } from '../../../../services/apiClient';
 import { useAuthStore } from '../../../../store/authStore';
 import { yolYurut } from '../../../kabuk/yol';
 import { SkTemaKapsami, temaKur, type SkTemaAdi } from '../../../tema';
-import { seferRotalari } from '../rotalar';
+import { rotalar } from '../rotalar';
 import { useHuntDurumu, useSeferDurumu } from '../durum';
 import { huntDurumuHam, seferDurumuHam } from '../__ornek__/ornek';
 
@@ -37,8 +37,8 @@ const kur = async (rota: 'sefer' | 'hunt', tema?: SkTemaAdi) => {
     <NavigationContainer ref={ref}>
       <Yigin.Navigator initialRouteName="Kok" screenOptions={{ headerShown: false }}>
         <Yigin.Screen name="Kok" component={Kok} />
-        {seferRotalari.ekranlar.map(e => (
-          <Yigin.Screen key={e.ad} name={e.ad} component={e.component} />
+        {rotalar.ekranlar.map(e => (
+          <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
         ))}
       </Yigin.Navigator>
     </NavigationContainer>
@@ -49,7 +49,7 @@ const kur = async (rota: 'sefer' | 'hunt', tema?: SkTemaAdi) => {
   });
   // Kaydın KENDİ hedefiyle git (A-13 `yolYurut` bunu yapacak).
   await act(async () => {
-    ref.navigate(seferRotalari.yollar[rota]!.rota as never);
+    ref.navigate(rotalar.yollar[rota]!.rota as never);
   });
   await act(async () => {
     await new Promise(res => setImmediate(res));
