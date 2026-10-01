@@ -1,5 +1,23 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-15 ayarlar + istatistik (dal `sk-ayarlar` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-ayarlar`)
+
+ANDROID-PARITE §1.3 #40–43 — dört boş kökün ekranı yazıldı: `src/sk/ekranlar/ayarlar/**` (NOTIFICATIONS · GRAPHICS · PASSWORD · STATS). Kaynaklar salt okundu: iOS `origin/sk` @ `4e6228de` (`Components/Settings/*`, `UserStats`, `EffectsSettings`, `PasswordPolicy`, `ZeroLaw`, `ConsentService`…), Server `sk` @ `07838f36`. Tema yalnız `useTema()`/`temaStili`; dil iOS `Localizable.strings`ten üretilir (`dil/uret.mjs`, 159 anahtar × 2). Kayıt A-13 biçiminde `rotalar.ts` — **A-13 birleşmeden dört yol kabukta hâlâ boş kök** (ortak dosyaya dokunulmadı; bindirme testi 27/51 → 31/47).
+
+**Kanıt:** tsc **0** · eslint dilim **0** · jest dilim **71/71**, repo **366/366** · sözleşme: 6 REST ucu commit'li rota tablosunda + canlı Server kaynağında, Server enum/şema/regex/sarmal ve iOS ön ayar/konu/başlık/madalya değerleri kaynaktan ölçüldü · mutasyon **15/15** yakalandı · `tools/nobetler.sh` 🟢 8 · 🔴 0 · 🟠 1 (eslint tavanda, taban) · ⚪ 2 · ad taraması elle **0** · emülatör karesi **ölçülemedi** (AVD yok). Ayrıntı `karne/ayarlar/KARNE.md`.
+
+**Bilerek farklı (dürüstlük):**
+1. **Yerel hatırlatmalar** (22 sa streak · Daily Return) iOS'ta `UNUserNotificationCenter` zamanlayıcısı; RN'de yerel zamanlayıcı kütüphanesi yok → iki satır yerinde, **kilitli + NOT AVAILABLE** (iOS'ta var olan `sk.caravan.official.eksik`, yeni metin doğmadı). `/daily-return/*` bu yüzden çağrılmıyor.
+2. **Grafik paneli:** değerlerin Android evi `efekt.ts` (iOS anahtarları `fx.*`); bugün **hiçbir RN katmanı bu ayarları okumuyor** (ölçüldü) → her kontrol kilitli + NOT AVAILABLE; bir katman `efektTuketicisiKaydet(kanal)` derse kendiliğinden açılır. Yenileme tavanı RN'den okunamaz → UNMEASURED.
+3. Bildirim: "Saved" kayıt **başarılı olunca** (iOS isteği atarken) · çıkış yedeği yalnız yüklenmiş + değişmiş tercih (iOS okuma düşmüşken varsayılan kapalıları yazabiliyor) · tercih okunamazsa ana anahtar kilitli · ekranda olmayan **SIGNAL korunur** · primer/ayar cümlesindeki "iOS" → "Android" (3 anahtar, `dil/android.json`, test "iOS" demediğini kilitler).
+4. Şifre: iOS da Server'a gitmez (Firebase yeniden doğrulama + `updatePassword`; sıfırlama `sendPasswordResetEmail`) → PARİTE #42'nin `/auth/*` sütunu klasör gürültüsü. Uyarılar kart (iOS `rdl_alert_guard`).
+
+**Bulgular → sahibine:**
+- **iOS (UserStats):** Server `/statistics/:uid/:title` gövdeyi **çıplak** döndürüyor (`res.json(result)`), iOS `StatisticsResponse { data }` bekliyor → iOS'ta bu ekran her açılışta çözme hatası vermeli (ölçülmedi, kaynak okundu). RN `apiClient` iki biçimi de açar.
+- **iOS (bildirim):** kayıt `allowedTopics`ten SIGNAL'i düşürüyor; Server kampanya süzgeci `hasSome` → o kullanıcılar SIGNAL kampanyalarından düşer. · Hareket satırı `markCustom()` çağırıyor (yorum "preset'e dahil değil" diyor) — RN davranışı iOS'la aynı tuttu.
+- **RN 1.3 (`hook/usePushNotification.ts`, A-4/1.3):** izin değişince `allowedTopics: ALL_TOPICS` (MARKETING dahil) yazıyor — iOS'un kapattığı "41 kullanıcıda seçilmemiş MARKETING" kusurunun Android ikizi; ayrıca oyuncunun konu seçimini ezer. Sahiplik dışı, dokunulmadı.
+- **Orkestra:** `src/sk/ekranlar/ayarlar/nobet.sh` `tools/nobetler.sh`e kayıtlı değil (tek satır).
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
