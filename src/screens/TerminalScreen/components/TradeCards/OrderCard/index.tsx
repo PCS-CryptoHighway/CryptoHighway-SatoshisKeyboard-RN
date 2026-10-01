@@ -50,14 +50,11 @@ const OrderCard = ({ id }: OrderCardProps) => {
     );
   }, [id, closeOrder, t]);
 
-  const handleAddTPSL = useCallback(() => {}, []);
-
   if (isLoading || !order || !formatted) return null;
 
-  const actions = [
-    { label: t('addTpsl'), onPress: handleAddTPSL },
-    { label: t('cancel'), onPress: handleCancel, variant: 'danger' as const },
-  ];
+  // "Add TP/SL" boş bir fonksiyona bağlıydı: bekleyen emre TP/SL sunucuda yok
+  // (A-1). Çalışmayan tuş çizilmez (D7); emir dolunca pozisyon kartında var.
+  const actions = [{ label: t('cancel'), onPress: handleCancel, variant: 'danger' as const }];
 
   return (
     <CardContainer>

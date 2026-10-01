@@ -146,9 +146,15 @@ export const Footer = ({
           {isSpot ? 'SPOT' : `${leverage}X`}
         </Text>
       </View>
-      <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
-        <Text style={styles.actionText}>TP / SL</Text>
-      </Pressable>
+      {/* Bekleyen emre TP/SL sunucuda yok (A-1: `editOrderHandler` gövdeyi
+          okumuyor) — çalışmayan tuş çizilmez (D7); yer tutulur, hiza oynamaz. */}
+      {isOrder ? (
+        <View style={styles.actionCenter} />
+      ) : (
+        <Pressable style={styles.actionCenter} onPress={onPressTpSl}>
+          <Text style={styles.actionText}>TP / SL</Text>
+        </Pressable>
+      )}
       <Pressable style={styles.actionRight} onPress={onPressClose}>
         <Text
           style={[
