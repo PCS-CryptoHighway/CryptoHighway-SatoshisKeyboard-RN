@@ -52,6 +52,7 @@ import { kosuBaslat, kosuBitir, vitrinKaydet } from '../../src/sk/ekranlar/salon
 import { rotalar } from '../../src/sk/ekranlar/salon/rotalar';
 import { kayitDenetimi, skGruplari } from '../../src/sk/ekranlar/kayit';
 import { YOL_TABANI, tabloyaBindir } from '../../src/sk/kabuk/yol';
+import { kosulluBlok } from '../../tools/jest/kardesDepo';
 
 const SALON = path.resolve(__dirname, '../../src/sk/ekranlar/salon');
 const KOK = path.resolve(__dirname, '../..');
@@ -179,7 +180,7 @@ const kos = (betik: string) => {
   }
 };
 
-(canli ? describe : describe.skip)(`canlı Server + iOS @ origin/sk (${SERVER} · ${IOS})`, () => {
+kosulluBlok(canli, 'Server', 'IOS')(`canlı Server + iOS @ origin/sk (${SERVER} · ${IOS})`, () => {
   it('ayna.json bugünkü kaynakla aynı', () => {
     expect(kos(path.join(SALON, 'sozlesme/uret.mjs'))).toEqual({ kod: 0, cikti: expect.stringContaining('🟢') });
   });

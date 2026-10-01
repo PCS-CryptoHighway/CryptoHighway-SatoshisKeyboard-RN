@@ -9,6 +9,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import en from '../dil/en.json';
 import tr from '../dil/tr.json';
+import { kosullu } from '../../../../tools/jest/kardesDepo';
 
 const PAKET = path.resolve(__dirname, '..');
 const urun = fs
@@ -53,7 +54,7 @@ describe('SK paket dili', () => {
 
   const ayna = spawnSync('node', [path.join(PAKET, 'araclar/ayna.mjs'), '--dogrula'], { encoding: 'utf8' });
   const olculdu = ayna.status !== 2;
-  (olculdu ? it : it.skip)(
+  kosullu(olculdu, 'IOS')(
     olculdu ? 'tablo iOS origin/sk Localizable.strings ile birebir (ayna --dogrula)' : 'ayna — ÖLÇÜLEMEDİ: iOS deposu yok',
     () => {
       expect(`${ayna.stdout}${ayna.stderr}`).not.toMatch(/🔴/);

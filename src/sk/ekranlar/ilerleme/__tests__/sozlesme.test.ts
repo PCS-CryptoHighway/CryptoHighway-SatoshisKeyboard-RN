@@ -13,6 +13,7 @@
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { kosullu } from '../../../../../tools/jest/kardesDepo';
 
 const { istemciYollari, eslesir } = require('../../../../services/__contract__/istemci-yollari');
 const { rotaTablosu } = require('../../../../services/__contract__/rotalar-uret');
@@ -88,7 +89,7 @@ describe('A-18 sözleşme · istemci yolları', () => {
 
   const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
   const canliVar = fs.existsSync(path.join(serverDir, 'src', 'app.ts'));
-  (canliVar ? it : it.skip)(`her uç CANLI Server tablosunda (${serverDir})`, () => {
+  kosullu(canliVar, 'Server')(`her uç CANLI Server tablosunda (${serverDir})`, () => {
     const canli = rotaTablosu(serverDir);
     const anahtarlar: string[] = canli.rotalar.map((r: { key: string }) => r.key);
     const kirik = cagrilar.filter(c => !anahtarlar.some(s => eslesir(c.key, s))).map(c => `${c.key} ${c.yer}`);
@@ -109,7 +110,7 @@ describe('A-18 sözleşme · alan adları Server origin/sk kaynağında', () => 
   const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
   const gitVar = fs.existsSync(path.join(serverDir, '.git'));
   for (const s of ALAN_SOZLESMESI) {
-    (gitVar ? it : it.skip)(`${s.uc}: ${s.alanlar.length} alan`, () => {
+    kosullu(gitVar, 'Server')(`${s.uc}: ${s.alanlar.length} alan`, () => {
       const kaynak = s.dosyalar.map(d => serverDosyasi(serverDir, d));
       expect(kaynak.every(k => typeof k === 'string')).toBe(true);
       const metin = kaynak.join('\n');
@@ -117,7 +118,7 @@ describe('A-18 sözleşme · alan adları Server origin/sk kaynağında', () => 
       expect(eksik).toEqual([]);
     });
   }
-  (gitVar ? it : it.skip)('Server TallyOlayi `at` TAŞIMIYOR — RN bu alanı isteğe bağlı okur (iOS zorunlu sanıyor)', () => {
+  kosullu(gitVar, 'Server')('Server TallyOlayi `at` TAŞIMIYOR — RN bu alanı isteğe bağlı okur (iOS zorunlu sanıyor)', () => {
     const k = serverDosyasi(serverDir, 'src/features/tally/tally.service.ts') ?? '';
     const blok = /export interface TallyOlayi \{([^}]*)\}/.exec(k)?.[1] ?? '';
     expect(blok).toMatch(/strokes/);

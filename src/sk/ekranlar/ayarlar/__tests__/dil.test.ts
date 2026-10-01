@@ -19,6 +19,7 @@ import en from '../dil/en.json';
 import tr from '../dil/tr.json';
 import android from '../dil/android.json';
 import { aT, aTf, ayarYereli } from '../dil';
+import { kosullu } from '../../../../../tools/jest/kardesDepo';
 
 const KLASOR = path.resolve(__dirname, '..');
 const KOK = path.resolve(KLASOR, '../../../..');
@@ -84,7 +85,7 @@ it('aT dil seçimini izler; aTf %d ve %@ doldurur', () => {
 });
 
 const iosVar = fs.existsSync(path.join(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'));
-(iosVar ? it : it.skip)('üretici --dogrula: tablo iOS Localizable.strings ile birebir', () => {
+kosullu(iosVar, 'IOS')('üretici --dogrula: tablo iOS Localizable.strings ile birebir', () => {
   const r = spawnSync('node', [path.join(KLASOR, 'dil/uret.mjs'), '--dogrula', '--ios', IOS], { encoding: 'utf8' });
   expect(r.stderr).toBe('');
   expect(r.status).toBe(0);

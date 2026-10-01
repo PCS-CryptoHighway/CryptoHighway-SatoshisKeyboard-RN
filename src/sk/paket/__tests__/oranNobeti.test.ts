@@ -13,6 +13,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { kosullu } from '../../../../tools/jest/kardesDepo';
 
 const PAKET = path.resolve(__dirname, '..');
 const SERVER = process.env.SK_SERVER_DIR || path.resolve(__dirname, '../../../../../Server');
@@ -50,7 +51,7 @@ describe('SK paket oran nöbeti', () => {
   });
 
   const kuralVar = fs.existsSync(KURAL);
-  (kuralVar ? it : it.skip)(
+  kosullu(kuralVar, 'Server')(
     kuralVar ? 'O2: prototip baz puanları ve yüzdeleri ürün kodunda yok (Server packs.rules.ts)' : 'O2 — ÖLÇÜLEMEDİ: Server packs.rules.ts yok',
     () => {
       const bpsler = [...fs.readFileSync(KURAL, 'utf8').matchAll(/weightBps:\s*([0-9_]+)/g)].map(m => Number(m[1].replace(/_/g, '')));

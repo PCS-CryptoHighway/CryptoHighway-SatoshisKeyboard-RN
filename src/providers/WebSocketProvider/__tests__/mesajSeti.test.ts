@@ -2,8 +2,9 @@
 /**
  * NÖBET · WS mesaj seti ↔ Server `src/sockets/wssOnline.ts` (tek kaynak).
  *
- * Sunucu deposu yanda bulunamazsa nöbet KIRMIZI yanar ("ölçülemedi" yeşil
- * sayılmaz). Yol: `SK_SERVER_DIR` ya da bu reponun kardeşi `../Server`.
+ * Server klasörü yoksa ⚪ ölçülemedi (atlanır, yeşil sayılmaz); klasör var ama
+ * dosya yoksa KIRMIZI. Yol: `SK_SERVER_DIR` ya da bu reponun kardeşi `../Server`
+ * (tools/jest/kardesDepo.ts).
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -13,18 +14,16 @@ import {
   GELEN_TIPLER,
   DIS_KAYNAKLI_GELEN_TIPLER,
 } from '../mesajSeti';
+import { kardes, olcumluBlok } from '../../../../tools/jest/kardesDepo';
 
-const kok = path.resolve(__dirname, '../../../..');
-const adaylar = [process.env.SK_SERVER_DIR, path.resolve(kok, '..', 'Server')].filter(
-  (x): x is string => !!x,
-);
-const serverDizini = adaylar.find(d => fs.existsSync(path.join(d, 'src/sockets/wssOnline.ts')));
+const serverDepo = kardes('Server');
+const serverDizini = serverDepo.dizin('src/sockets/wssOnline.ts');
 
 const oku = (goreli: string) => fs.readFileSync(path.join(serverDizini!, goreli), 'utf8');
 const sirali = (xs: Iterable<string>) => Array.from(new Set(xs)).sort();
 
-describe('WS mesaj seti (Server wssOnline.ts aynası)', () => {
-  it('Server deposu bulundu (yoksa ölçülemedi = kırmızı)', () => {
+olcumluBlok(serverDepo)('WS mesaj seti (Server wssOnline.ts aynası)', () => {
+  it('Server deposunda wssOnline.ts bulundu (klasör var, dosya yok = kırmızı)', () => {
     expect(serverDizini).toBeDefined();
   });
 

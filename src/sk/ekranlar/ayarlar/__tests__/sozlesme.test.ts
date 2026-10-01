@@ -17,6 +17,7 @@ import { KONULAR, RIZA_KAYNAGI, ISTATISTIK_BASLIKLARI, BASLIK_ADLARI } from '../
 import { ANAHTAR, KALITELER, ON_AYARLAR } from '../efekt';
 import { EKRAN_KONULARI, saatDilimi } from '../BildirimAyarlari';
 import { MADALYA } from '../Istatistik';
+import { kosullu, kosulluBlok } from '../../../../../tools/jest/kardesDepo';
 
 jest.mock('react-native-localize', () => ({ getTimeZone: jest.fn(() => 'Europe/Istanbul') }));
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
@@ -56,7 +57,7 @@ describe('A-15 REST yolları', () => {
     for (const k of BEKLENEN) expect(keys.some(r => eslesir(k, r))).toBe(true);
   });
 
-  (serverVar ? it : it.skip)(`her uç CANLI Server kaynağında var (${SERVER})`, () => {
+  kosullu(serverVar, 'Server')(`her uç CANLI Server kaynağında var (${SERVER})`, () => {
     const t = rotaTablosu(SERVER);
     expect(t.cozulemeyen).toEqual([]);
     const yok = BEKLENEN.filter(k => !t.rotalar.some((r: { key: string }) => eslesir(k, r.key)));
@@ -64,7 +65,7 @@ describe('A-15 REST yolları', () => {
   });
 });
 
-(serverVar ? describe : describe.skip)('A-15 Server şekilleri (canlı kaynak, salt okunur)', () => {
+kosulluBlok(serverVar, 'Server')('A-15 Server şekilleri (canlı kaynak, salt okunur)', () => {
   it('NotificationTopic enum’u RN KONULAR ile aynı (SIGNAL dahil)', () => {
     const m = sOku('prisma/schema.prisma').match(/enum NotificationTopic \{([^}]*)\}/);
     expect(m).not.toBeNull();
@@ -121,7 +122,7 @@ describe('A-15 REST yolları', () => {
   });
 });
 
-(iosVar ? describe : describe.skip)('A-15 iOS kaynağı (salt okunur)', () => {
+kosulluBlok(iosVar, 'IOS')('A-15 iOS kaynağı (salt okunur)', () => {
   const blok = (metin: string, ad: string) => {
     const i = metin.indexOf(`var ${ad}:`);
     expect(i).toBeGreaterThan(-1);
