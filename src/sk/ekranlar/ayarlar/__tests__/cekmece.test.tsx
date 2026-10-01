@@ -18,6 +18,8 @@ jest.mock('../../../../components/Avatar', () => () => null);
 jest.mock('../../../../screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../../../screens/ProScreen', () => bos('ch-pro'));
 jest.mock('../../../../screens/TerminalScreen', () => bos('ch-terminal'));
+// A-9 (RN-2 birleşimi): Fun/Ranked kökü gerçek terminal (WS ister) — `kabuk.test` gibi yer tutucu.
+jest.mock('../../../../sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../../../screens/ActivityScreen', () => bos('ch-activity'));
 jest.mock('../../../../screens/LockScreen', () => () => null);
 jest.mock('../../../../screens/MineRiftScreen', () => () => null);
