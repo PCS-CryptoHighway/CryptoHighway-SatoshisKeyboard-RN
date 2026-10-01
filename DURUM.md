@@ -1,5 +1,31 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-02 · Bildirim kancası ölçümü — ürün kodu YOK, onay bekliyor (dal `sk-bildirim-kanca` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-bildirim-kanca`)
+
+A-15'in bulgusu (`src/hook/usePushNotification.ts`, A-4/1.3 alanı) ölçüldü; kancaya **dokunulmadı**. Kaynaklar salt okundu: Server `origin/sk` @ `24b2d3c7` (`preference.*` · `device.*` · `utils/time.ts`), iOS `origin/sk` @ `92cf0053` (`StartView` · `NotificationsDevicesViewModel` · `ConsentService`).
+
+| # | Bulgu | Kanıt |
+|---|---|---|
+| 1 | **Kanca hiçbir yerde bağlı değil.** Tek çağıranı (`TerminalScreen`) `fb49ccb`de (2026-03-05) silindi; o commit `eski/main` (1.3 canlı), `origin/sk` ve bu tabanın atası. Android FCM token'ını Server'a kaydeden **başka yol yok** (`registerDevice` çağıranı 0, `sk-ayarlar` dahil) → Android oyuncusu bugün **uzak push almıyor**; aşağıdaki kusurlar **gizli**, kanca bağlandığı an canlanır. Üretimdeki Android cihaz satırı sayısı **ölçülemedi** (üretim DB okunmaz). | `git grep 'usePushNotification('` = yalnız tanım · `git log -S` |
+| 2 | Senkron `allowedTopics: ALL_TOPICS` yazar → **MARKETING oyuncu seçmeden açılır**, **SIGNAL düşer** (RN `NotificationTopic` SIGNAL'i tanımıyor). Server POST tam upsert (`update: parsed`) → oyuncunun konu seçimi ezilir; SIGNAL kampanyası `hasSome` süzgecinden düşer (iOS'un SIGNAL bulgusunun ikizi). | test ✕ `["SYSTEM","MARKETPLACE","TRADE","MARKETING","SOCIAL"]` |
+| 3 | Senkron `pushEnabled = OS izni` yazar → oyuncunun uygulama içi **ana anahtarını ezer** (Ayarlar'da kapatmış + OS izni açık → yeniden açılır). Bu yüzden "tercihi okuyup yalnız `pushEnabled`i değiştir" seçeneği de yanlış: ana anahtar oyuncunundur, OS izninin aynası değil. iOS tercihi yalnız Ayarlar ekranından yazar. | test ✕ `Expected false · Received true` |
+| 4 | Açılışta primer'sız `POST_NOTIFICATIONS` isteği (aşağıda ayrı not). | test ✕ `1: "android.permission.POST_NOTIFICATIONS"` |
+| 5 | Uydurma değerler: saat dilimi `/` taşımıyorsa `Europe/Istanbul` (Server `preference.service` yorumu: uydurulmuş TR/İstanbul bildirim saatini bozar) · `appVersion: '1.0.0'` sabit · locale cihazın `languageTag`i → `zh-Hans-CN`, `es-419` Server `localeSchema`ya takılır → **400, cihaz kaydı düşer** (iOS Y-08: push dili = uygulama dili, tr-TR/en-US). | test ✕ `Europe/Istanbul` · `zh-Hans-CN` regex dışı |
+
+**Test** `__tests__/bildirim-kanca/usePushNotification.test.tsx` (8): 2 bugün-doğru `test` + 6 istenen sözleşme `test.failing` (bugünkü kod çiğniyor; onarımda `.failing` düşer). Her `.failing`in **doğru sebeple** kırmızı olduğu düz `test` koşusuyla okundu (mesajlar tabloda). ⚠ İlk koşuda kurulum sahtesinin `messaging` nesnesi `onMessage` taşımadığından efekt patlıyor, `.failing`ler YANLIŞ sebeple "geçiyordu" — test içinde düzeltildi, `tools/jest/setup.js`e dokunulmadı.
+**Mutasyon 7/7** (hook'a uygulandı, her biri `git checkout` ile geri alındı, `git diff` boş): kayıt silindi → kayıt testi ✕ · oturum bekçisi silindi → oturum testi ✕ · MARKETING süzüldü → o `.failing` döndü · tercih yazımı silindi → 3 `.failing` döndü · istek→okuma → primer `.failing` döndü (+ ana anahtar, tip uyumsuzluğu yan etkisi) · tz uydurması silindi · locale sabitlendi → ilgili `.failing` döndü.
+**Ağaç:** tsc **0** · jest **303/303** (29 dosya; taban 295 + 8) · eslint yeni dosya **0** · nöbet 🟢 7 · 🟠 1 (eslint 69/239 tavanda) · 🔴 1 `sk_kabuk_sozlesme` (tabandan: `bilgi-ayna` AYNA.json ↔ `../IOS` kayması, A-10'un; bu dal yalnız test ekledi) · ⚪ 2 · ad taraması elle **0**.
+
+**Ayrı not — izin primer'ı (iOS PK-surec-12).** Kanca `initNotificationSetup`ta API ≥ 33'te `PermissionsAndroid.request(POST_NOTIFICATIONS)`ı **açılışta, açıklamasız** çağırır. iOS dersi: sistem diyaloğu yalnız primer'ın onay tuşundan açılır; "hiç sorulmadı" ile "reddedildi" ayrı durumdur. Android'de iki ret = `never_ask_again`, tek dönüş sistem Ayarları — açılışta harcanan istek primer'ın hakkını yer. Doğru desen A-15'te hazır: `src/sk/ekranlar/ayarlar/bildirimIzni.ts` (`origin/sk-ayarlar`): `izinDurumu()` asla diyalog açmaz, `izinIste()` yalnız primer'dan. Onarımda kanca yalnız OKUR (`check`/`izinDurumu()`); izin yoksa hiçbir şey yapmaz (iOS `registerDeviceIfNotificationsAlreadyGranted`: "izin yok ya da henüz sorulmadı → sormuyoruz").
+
+**Öneri (sahip onayı bekliyor):** kanca iOS desenine iner — senkron yalnız `/notifications/devices/register` (izin + token varsa), tercih yazmaz, açılışta istemez; tz/appVersion/locale gerçek; kayıt fonksiyonu dışa açılır (A-15 primer'ı izin alınca çağırsın). `ALL_TOPICS`e dokunulmaz (Classic sheet onu listeler; silmek eksiltme). Kancayı **bağlamak** ayrı karar (kök sahibi): bağlanmadıkça onarım çalışma anında hiçbir şeyi değiştirmez; bağlanınca Android ilk kez push alır.
+
+**Bulgular → sahibine:**
+- **A-15 (`sk-ayarlar`):** primer izni aldırınca cihaz kaydı yok (izin var, token Server'da yok) → onarılan kancanın kayıt fonksiyonu primer'ın `izinli` dönüşünden çağrılmalı (iOS `registerCurrentDevice`).
+- **Classic (`src/components/Sheet/NotificationBody.tsx`):** MARKETING anahtarı yalnız `allowedTopics`e yazar, rıza kaydı (`/notifications/consent`) yok → iOS `MarketingConsentViewModel`in kapattığı "anahtar yalan söyler" kusuru (Server kanıtsız gönderimi zaten durduruyor: oyuncu açar, hiç almaz). SIGNAL'i sunucudan okuyup geri yazdığı için korur.
+- **Çıkış:** RN'de çıkışta cihaz iptali yok (iOS `cikistaCihazIptalEtBestEffort`).
+- **Tip:** RN `NotificationTopic` Server enum'undaki `SIGNAL`i taşımıyor.
+
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
