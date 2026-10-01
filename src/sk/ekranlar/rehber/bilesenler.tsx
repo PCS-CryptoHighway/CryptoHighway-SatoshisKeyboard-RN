@@ -41,7 +41,7 @@ export const aralik = (n: number): TextStyle => ({ letterSpacing: n });
  * her zaman iOS'un kuşanmasız hâli. Kimlik hattı Android'e gelince tek yer burası.
  */
 export const Atmosfer: React.FC<{ t: Tema }> = ({ t }) => (
-  <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.renk.derinlik }]} />
+  <View testID="rehber-atmosfer" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.renk.derinlik }]} />
 );
 
 /** Rehber sayfasının başlığı + kapat (iOS `header`: inter 20 bold + `xmark.circle.fill` 24 soluk). */

@@ -63,10 +63,12 @@ let ortam: Ortam = { taban: () => API_URL, getir: (...a) => fetch(...a) };
 export const huniOrtami = (o: Partial<Ortam>) => {
   ortam = { ...ortam, ...o };
 };
-/** Test kapısı: süreç-ömrü dedupe kümesini sıfırlar. */
-export const huniSifirla = () => gorulen.clear();
-
 let kurulumSozu: Promise<string> | null = null;
+/** Test kapısı: süreç-ömrü durumunu (dedupe kümesi, bellekteki kurulum kimliği) sıfırlar. */
+export const huniSifirla = () => {
+  gorulen.clear();
+  kurulumSozu = null;
+};
 /** Kurulum kimliğinin TEK üretim noktası (iOS `installIdLock`: iki kimlik doğmasın). */
 export const kurulumKimligi = (): Promise<string> => {
   kurulumSozu ??= (async () => {

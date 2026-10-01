@@ -40,7 +40,7 @@ import { RehberIkon } from './ikon';
 import { aralik, inter, mono } from './bilesenler';
 import { huni } from './huni';
 
-const LOGO = require('../../../../assets/images/cryptohighway.png');
+const LOGO = require('../../../assets/images/cryptohighway.png');
 const SON = ONBOARDING.sayfaSayisi - 1;
 /** iOS `.spring(response: 0.55, dampingFraction: 0.82)` — doktrin bandı. */
 const BANT_YAYI = yay({ response: 0.55, dampingFraction: 0.82 });
