@@ -279,6 +279,37 @@ Pro › SEFER ve Pro › HUNT Android'de artık **gerçek ekran** (boş kök de�
 
 **Bilinen farklar (sahipli):** RN'de kimlik kuşanma hattı yok → atmosfer her zaman iOS'un kuşanmasız hâli (`derinlik`), Hub başlığı kimlik kapsülü çizilmez → kimlik hattı sahibi · RN LFA'sında `lfaPeakCombo` yazarı yok → Combo Merdiveni işaretsiz (iOS peak 0 hâli; `zirveKombo` prop'u hazır) → A-12 · LFA Rank → RN `Leaderboard` LFA bağlamını taşımıyor (`Leaderboard: undefined`) → A-12 · iOS SFX (`step`/`login`/`select`) RN'de yok → yalnız haptik eşi · Hub iOS'ta dünya İÇİNDE açılır, RN'de itilir (A-13 notu) → A-12 · ikonlar SF Symbol değil, elle SVG (aynı anlam) · logo RN'deki 250 px `cryptohighway.png` (iOS 512 px, aynı çizim; yeni varlık eklenmez) · iOS sayfa tutamağı (drag indicator) çizilmez; Streak sayfası iOS gibi kapat tuşsuz, Android geri hareketi kapatır · huni zarfında iOS `mem_free`/`mem_used` yok.
 **Orkestraya (sahiplik dışı, tek satır):** `tools/nobetler.sh` › `NOBETLER`e `"src/sk/ekranlar/rehber/dil/nobet.sh"` · PARİTE §1.3 #70 Server ucu → `/logs/error`.
+## 2026-10-01 · A-24 SK Packs (`sk-paket` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-paket`)
+
+iOS `origin/sk` @ `4e6228de` `SK/Paket/**` (6 dosya, 1.306 satır) ve Server `sk` @ `07838f36` `/sk/packs*` salt okundu (`git archive` → scratchpad). Sahiplik `src/sk/paket/**`.
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | Çekirdek: `sozlesme.ts` (uçlar · çalışma anı çözücüleri · birim · oran biçimi · hata sınıflaması) · `servis.ts` (zustand, enjekte istemci, idempotent `openingId`) · dil aynası `araclar/ayna.mjs` → `dil/{en,tr}.json` (iOS 50 anahtar) | jest `src/sk/paket` 41/41 · tsc 0 · `ayna.mjs --dogrula` 🟢 |
+| 2 | Ekran: `SkPaketlerKoku` (dünya içine gömülebilir: `{dunya, altPay}`) + `SkPaketlerEkrani` (itilen) · `SkPaketKarti` · `SkOranTablosu` · `SkSandik` (550 ms tek atış) · `SkPaketSonucu` · `ortak.tsx` (`useTema()` rol yazısı, nadirlik rengi, ikon, his, depo bağlamı) · `rotalar.ts` (öneri biçimi; adım 4'te A-13'ün grup dosyasına taşındı, silindi) | jest `src/sk/paket` 62/62 · mutasyon 8/8 🔴 (onay atlama · ağ hatasında kimlik düşmesi · sarsıntısız sonuç · süresiz geri alım · oran toplamı uyarısı · 404 sınıfı · çift dokunuş · bakiye tazeleme) · tsc 0 · eslint 0 |
+| 3 | Sözleşme + nöbet: `serverSozlesmesi.test.ts` (canlı Server rota tablosu — merkezi `rotalar-uret.js` salt kullanılır — 4/4 uç · `SK_PACKS_ENABLED` kapısı + `PHASE_FLAG_SEED` `enabled:false` · Server DTO alanları = okunan ∪ okunmayan · istek gövdesi + kimlik deseni · hata kodları; iOS `origin/sk` uçlar · hata eşlemesi · DTO alanları) · `oranNobeti.test.ts` (iOS `sk_paket_oran_guard` O1–O3, O2 sayıları Server `packs.rules.ts`ten) · `dil.test.ts` · `nobet.sh` (`ayna --dogrula`) | sözleşme 8/8 · oran 5/5 · dil 6/6 · guard mutasyonu 8/8 🔴 · tam ağaç tsc 0 · jest 376/376 · nöbet 🟢 8 · 🟠 1 (eslint 69/239 tavanda; `src/sk/paket` 0) · ⚪ 2 (ad listesi · openapi.json — tabanla aynı) |
+| 4 | **A-13 kaydı:** `origin/sk-kayit` @ `989b420` birleştirildi (`410eef8`; yalnız `DURUM.md` çakıştı, iki bölüm korundu) · `src/sk/ekranlar/paket/rotalar.ts` dolduruldu: `skPacks` → `SkPaketPacks` (`SkPaketlerEkrani`, `slide_from_right`) · `yol.ts`/`SkNavigator`/`kayit.ts`/`yol.test` dokunulmadı | `rotalar.test.tsx` 5/5: `kayitDenetimi` temiz · taban `skPacks` hâlâ boş kök (ⓘ `packs.odds`), birleşik tablo gerçek ekran · **uçtan uca gerçek `SkNavigator`: Keyboard › Workshop › PACKS → paket ekranı (boş kök değil), OFFLINE satırı, geri** · mutasyon 3/3 🔴 (grup boşa döner · statik bileşen · kabuk adı) · tam ağaç tsc 0 · jest **385/385** · nöbet 🟢 8 · 🟠 1 · ⚪ 2 |
+
+**Kanıt (bu ağaç):** tsc **0** · jest **385/385** (36 dosya; A-13 sonrası taban 303 + `src/sk/paket` 82) · mutasyon **19/19 🔴** (8 davranış + 8 nöbet + 3 kayıt; her biri gerçek test başarısızlığıyla) · eslint `src/sk/paket` + `src/sk/ekranlar/paket` **0** (repo 69/239 tavanda) · nöbet 🟢 8 · 🟠 1 · ⚪ 2 · `src/sk/paket/nobet.sh` 🟢 · ad taraması (elle: diff + yeni dosyalar + commit mesajları) **0** · Gradle koşulmadı (ANDROID-PARITE §3: dilim başına yok, birleşimde tek oturum).
+
+**Davranış (iOS ile aynı):** oranlar yalnız `weightBps`ten, toplam ≠ 10 000 ise kırmızı satır · OPEN harcamaz, `Alert` fiyat + zincir ücreti + bakiye söyler, `paketAc` yalnız "Aç" gövdesinde · `openingId` paket+para başına, ağ hatasında KALIR (ikinci ücret yok), kesin cevapta düşer · sandık 550 ms tek atış, sonuç sarsıntı bitince ya da cevap gelince (hangisi sonra), beklerken "Waiting for the server…" · KEEP / SELL BACK 85% (süre sunucunun `buybackUntil`i; çift dokunuş tek istek; 409 → tek satır) · makbuz ve iade makbuzu · defter 6 satır, boş hâl dört parça + ⓘ kapısı · bayrak kapalı (404) → "Packs are not open on this server yet." · açılış/geri alım sonrası `['wallet'|'user-item-by-code'|'user-items', uid]` bayatlatılır.
+
+**Açık notlar → sahibi:**
+- **A-13 sözleşmesine bulgu (bütün dilimler için):** "ekran bileşeni statik import edilebilir" yükleme SIRASINA bağlı. Uygulamada sıra kabuk → `yol.ts` → `kayit.ts` → grup → ekran olduğu için doğru; ama ekran modülü kayıttan ÖNCE yüklenirse (dilim testi, ileride derin bağlantı) döngü `component: undefined` yakalar — `rotalar.test` 'yükleme sırasından bağımsız' testi statik değerle 🔴 (ölçüldü). Çözüm grup dosyasında `get component() { return Ekran; }` (okunduğu an çözülür). Öteki dilimlere aynı not.
+- **Test notu:** gerçek `useUserItem` + `QueryClient` kuran test react-query'nin 5 dk'lık çöp sayacı yüzünden jest'i çıkarmıyor (test 1,3 sn'de geçip süreç asılı kaldı, ölçüldü). `gcTime: Infinity` + `afterEach(qc.clear)` ile 10 sn'de çıkıyor.
+- **Orkestra (tek satır, sahiplik dışı):** `tools/nobetler.sh` `NOBETLER`e `"src/sk/paket/nobet.sh"`.
+- **Merkezi REST nöbeti:** `src/services/__contract__/server-rotalar.json` Server `sk` @ `13a91769`; `/sk/packs*` yok. Bu yüzden servis `apiClient.request` kullanır (A-9 emsali) ve dört uç `serverSozlesmesi.test`te canlı Server'a karşı ölçülür. Snapshot `sk` @ `07838f36`ten yeniden üretilince çağrılar `apiClient.get('/sk/packs')` biçimine dönebilir → merkezi nöbet de görür.
+
+**Bilinen farklar (iOS → Android), bilerek:**
+1. Sandık SESİ (`crate` · `rarity`), PARÇACIK (`SKParcacikKatmani`) ve sonuç kartının `torenVurusu` yok → A-5 (ses + Skia kararı). Dokunuş var (medium; epic/relic heavy).
+2. Uygulama içi efekt ayarı (`EffectsSettings.motionOn/celebrationsOn`) RN'de yok → yalnız sistem "hareketi azalt" (`useReducedMotion`) okunur; grafik ayarları ekranı A-15.
+3. ⓘ `inventory.serial` RN kataloğunda yok → `SkBilgiDugmesi` kuralıyla çizilmez (katalog A-10/bilgi sahibinin).
+4. PACKS çipi artık ekranı İTER (RN'de gerçek ekranlı çiplerin bugünkü davranışı, A-13 açık notu); iOS dünya içinde açar. Gömme A-12; gömülebilir kök hazır (`SkPaketlerKoku { dunya, altPay }`).
+5. "Store bundles ›" kabuğun `packs` yoluna gider → bugün dürüst boş kök; A-16 doldurur.
+6. Sayı biçimi uygulamanın dilinde (`tr` → `1.200 gold`); iOS `.formatted` cihaz yerelini kullanır.
+7. iOS DEBUG probu `-sk_paket onay` (kare kapısı) taşınmadı — emülatör karesi zaten ölçülemiyor.
+
+**Ölçülemedi:** emülatör karesi + M0 taslağıyla yan yana (SDK'da `cmdline-tools`/AVD yok) · `gfxinfo` / 120 Hz kapısı (sarsıntı reanimated `withSequence`, UI thread; döngü yok — ölçüm değil) · yerel Server'da gerçek aç/geri sat (Firebase test jetonu yok; `SK_PACKS_ENABLED` kapalı doğar).
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
