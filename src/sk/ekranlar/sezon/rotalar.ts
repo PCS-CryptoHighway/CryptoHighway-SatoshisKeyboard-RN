@@ -1,36 +1,27 @@
 /**
- * Sezon grubunun rota kaydı (A-19) — A-13 kayıt kancasının biçimi
- * (ANDROID-PARITE §2: `{ yollar: Partial<Record<SkYol, SkRnHedefi>>,
- * ekranlar: {ad, component}[] }`).
+ * A-19 · Sezon + etkinlik + VIP — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
+ * A-13'te boş doğdu; dilim ekranını yazınca bu dosyayı doldurur (başka ortak
+ * dosyaya dokunmaz). Tabanda `bos` olan yol buraya yazılınca gerçek ekrana açılır.
  *
- * ⚠ BUGÜN KİMSE OKUMAZ: A-13 (`yol.ts` grup haritalarını tabloya bindirir,
- *   `SkNavigator` grup ekranlarını döngüyle kaydeder) birleşene dek üç yol
- *   `yol.ts`te dürüst boş kökte kalır. Bu dosya o gün tek satır değişmeden
- *   bağlanır; ortak dosyaya bu dilimden yazılmaz.
- *
- * Yollar (`SKYol`): highwayPass · liveEvents · vip. Detay (`liveEventDetail`)
- * bir `SKYol` vakası DEĞİL (iOS `Screen.liveEventDetail(code:)` argümanlı
- * Classic rota) — yalnız ekran olarak kaydedilir, takvimden itilir.
+ * Yollar (`SKYol`, ANDROID-PARITE §3 A-19): highwayPass · liveEvents · vip —
+ * üçü de tabanda `bos`, `devralir` gerekmez. Detay (`liveEventDetail`) bir
+ * `SKYol` vakası DEĞİL (iOS `Screen.liveEventDetail(code:)` argümanlı rota):
+ * yolsuz iç ekran olarak kaydedilir, takvimden `{ code }` ile itilir.
  */
-import type React from 'react';
-import type { SkYol } from '../../kabuk/sozlesme';
-import type { SkRnHedefi } from '../../kabuk/yol';
+import type { SkGrupRotalari } from '../kayit';
 import { HighwayPassEkrani } from './HighwayPassEkrani';
 import { EtkinlikTakvimiEkrani, ETKINLIK_DETAY_ROTASI } from './EtkinlikTakvimiEkrani';
 import { EtkinlikDetayEkrani } from './EtkinlikDetayEkrani';
 import { VipEkrani } from './VipEkrani';
 
 export const SEZON_ROTALARI = {
-  highwayPass: 'SkHighwayPass',
-  liveEvents: 'SkLiveEvents',
+  highwayPass: 'SkSezonHighwayPass',
+  liveEvents: 'SkSezonLiveEvents',
   liveEventDetail: ETKINLIK_DETAY_ROTASI,
-  vip: 'SkVip',
+  vip: 'SkSezonVip',
 } as const;
 
-export const sezonRotalari: {
-  yollar: Partial<Record<SkYol, SkRnHedefi>>;
-  ekranlar: { ad: string; component: React.ComponentType<any> }[];
-} = {
+export const rotalar: SkGrupRotalari = {
   yollar: {
     highwayPass: { rota: SEZON_ROTALARI.highwayPass },
     liveEvents: { rota: SEZON_ROTALARI.liveEvents },
@@ -43,5 +34,3 @@ export const sezonRotalari: {
     { ad: SEZON_ROTALARI.vip, component: VipEkrani },
   ],
 };
-
-export default sezonRotalari;

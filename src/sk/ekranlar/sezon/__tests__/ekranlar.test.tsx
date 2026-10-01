@@ -31,7 +31,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationContainer, useRoute } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { sezonRotalari } from '../rotalar';
+import { rotalar } from '../rotalar';
 import { sezonDepolariniSifirla } from '../depo';
 import { useSezonDuyurusu } from '../kutlama';
 import { useFlagsStore } from '../../../../store/flagsStore';
@@ -128,7 +128,7 @@ const kur = async (ilk: string, params?: object) => {
     r = ReactTestRenderer.create(
       <NavigationContainer>
         <Yigin.Navigator initialRouteName={ilk} screenOptions={{ headerShown: false }}>
-          {sezonRotalari.ekranlar.map(e => (
+          {rotalar.ekranlar.map(e => (
             <Yigin.Screen key={e.ad} name={e.ad} component={e.component} initialParams={e.ad === ilk ? params : undefined} />
           ))}
           <Yigin.Screen name="SkBosKok" component={Varis} />
@@ -179,21 +179,21 @@ afterEach(() => {
 describe('Highway Pass', () => {
   it('available:false → dürüst vaat; içerik yok', async () => {
     sunucu({ '/season/home': () => ok({ available: false, rewardEligible: true }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-vaat')).toBe(true);
     expect(var_(r, 'pass-icerik')).toBe(false);
   });
 
   it('çözülemeyen cevap (zorunlu alan yok) → veri uydurulmaz, vaat', async () => {
     sunucu({ '/season/home': () => ok({ ...EV, progress: { tier: 3 } }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-icerik')).toBe(false);
     expect(var_(r, 'pass-vaat')).toBe(true);
   });
 
   it('dolu ev: başlık, XP, CTA, toplu toplama, arşiv, otoban, HXP, sıradaki taş', async () => {
     sunucu({ '/season/home': () => ok(EV) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(metin(r, 'pass-sezon-basligi')).toBe('SEASON 1');
     expect(metin(r, 'pass-xp-sol')).toBe('TIER 3');
     expect(metin(r, 'pass-xp-sag')).toBe('390 / 1,000 HXP');
@@ -220,13 +220,13 @@ describe('Highway Pass', () => {
   it('arena bayrağı açıkken arena satırı çizilir', async () => {
     useFlagsStore.setState({ userFlags: { FIGHTARENA_ENABLED: true } });
     sunucu({ '/season/home': () => ok(EV) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-hxp-FIGHTARENA_BOUT')).toBe(true);
   });
 
   it('misafir: ödül uygunluğu açık false → uyarı (bağlama düğmesi yok)', async () => {
     sunucu({ '/season/home': () => ok({ ...EV, rewardEligible: false }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-misafir')).toBe(true);
     expect(tumMetin(r)).not.toContain('LINK ACCOUNT');
   });
@@ -235,7 +235,7 @@ describe('Highway Pass', () => {
     const eski: Record<string, unknown> = { ...EV.season };
     delete eski.premiumPurchasable;
     sunucu({ '/season/home': () => ok({ ...EV, season: eski }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-premium-cta')).toBe(false);
   });
 
@@ -244,7 +244,7 @@ describe('Highway Pass', () => {
       { '/season/home': () => ok(EV) },
       { '/season/claim': () => ok({ claimed: true, tier: 3, track: 'FREE', reward: { deltaGold: 1500, items: [] } }) },
     );
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     const once = mockGet.mock.calls.filter(c => c[0] === '/season/home').length;
     await bas(r, 'pass-dugum-3:FREE');
     expect(mockPost).toHaveBeenCalledWith('/season/claim', { tier: 3, track: 'FREE' });
@@ -254,21 +254,21 @@ describe('Highway Pass', () => {
 
   it('sessiz 200 (alreadyClaimed) → sebep söylenir, kutlama yok', async () => {
     sunucu({ '/season/home': () => ok(EV) }, { '/season/claim': () => ok({ claimed: false, alreadyClaimed: true }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     await bas(r, 'pass-dugum-3:FREE');
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Nothing to collect');
   });
 
   it('toplama ağ hatası → "No answer from the Pass"', async () => {
     sunucu({ '/season/home': () => ok(EV) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     await bas(r, 'pass-dugum-3:FREE');
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('No answer from the Pass');
   });
 
   it('Claim All → POST /season/claim-all; boş liste → sebep uydurulmaz', async () => {
     sunucu({ '/season/home': () => ok(EV) }, { '/season/claim-all': () => ok({ granted: [] }) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     await bas(r, 'pass-hepsini-topla');
     expect(mockPost).toHaveBeenCalledWith('/season/claim-all');
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Nothing to collect');
@@ -276,7 +276,7 @@ describe('Highway Pass', () => {
 
   it('premium kapısı: paket ekranı Android\'de yokken mağazaya itilmez, sebep söylenir', async () => {
     sunucu({ '/season/home': () => ok(EV) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     await bas(r, 'pass-premium-dugme');
     expect(var_(r, 'varis-SkBosKok')).toBe(false);
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Unlock Premium Pass');
@@ -286,7 +286,7 @@ describe('Highway Pass', () => {
     await AsyncStorage.setItem('highwaySeenTier.S1', '2');
     await AsyncStorage.setItem('highwaySeenPremium.S1', 'false');
     sunucu({ '/season/home': () => ok(EV) });
-    const r = await kur('SkHighwayPass');
+    const r = await kur('SkSezonHighwayPass');
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Tier 3 Reached');
     expect(await AsyncStorage.getItem('highwaySeenTier.S1')).toBe('3');
   });
@@ -307,13 +307,13 @@ const TAKVIM = {
 describe('Live Events takvimi', () => {
   it('available:false → mühürlü', async () => {
     sunucu({ '/events/calendar': () => ok({ available: false }), '/season/home': () => ok({ available: false, rewardEligible: true }) });
-    const r = await kur('SkLiveEvents');
+    const r = await kur('SkSezonLiveEvents');
     expect(var_(r, 'takvim-muhurlu')).toBe(true);
   });
 
   it('üç raf daima basılır; boş rafın tek satırı; katılım çipi', async () => {
     sunucu({ '/events/calendar': () => ok(TAKVIM), '/season/home': () => ok(EV) });
-    const r = await kur('SkLiveEvents');
+    const r = await kur('SkSezonLiveEvents');
     ['takvim-raf-now', 'takvim-raf-soon', 'takvim-raf-past'].forEach(id => expect(var_(r, id)).toBe(true));
     expect(var_(r, 'takvim-raf-soon-bos')).toBe(true);
     expect(tumMetin(r)).toContain('ENTERED · 1.2K pts');
@@ -322,20 +322,20 @@ describe('Live Events takvimi', () => {
 
   it('convergence → Order Hub yolu (bugün dürüst boş kök); normal kart → detay', async () => {
     sunucu({ '/events/calendar': () => ok(TAKVIM), '/season/home': () => ok(EV) });
-    const r = await kur('SkLiveEvents');
+    const r = await kur('SkSezonLiveEvents');
     await bas(r, 'takvim-kart-convergence');
     expect(var_(r, 'varis-SkBosKok')).toBe(true);
     expect(metin(r, 'varis-params')).toBe('{"yol":"orders"}');
   });
 
-  it('kart → SkLiveEventDetail { code }', async () => {
+  it('kart → SkSezonLiveEventDetail { code }', async () => {
     sunucu({
       '/events/calendar': () => ok(TAKVIM),
       '/season/home': () => ok(EV),
       '/events/lfa-cup': () => ok({ ...ozet({ code: 'lfa-cup', title: 'LFA CUP' }), goalTarget: null, rewardConfig: [], rank: null, packs: [] }),
       '/events/lfa-cup/leaderboard': () => ok({ entries: [], me: null }),
     });
-    const r = await kur('SkLiveEvents');
+    const r = await kur('SkSezonLiveEvents');
     await bas(r, 'takvim-kart-lfa-cup');
     expect(var_(r, 'sk-live-event-detail')).toBe(true);
     expect(mockGet).toHaveBeenCalledWith('/events/lfa-cup');
@@ -344,13 +344,17 @@ describe('Live Events takvimi', () => {
   it('koşan yok + sezon canlı → Highway Pass kapısı; sezon kapalı → LFA', async () => {
     const bos = { available: true, now: [], soon: [], past: TAKVIM.past };
     sunucu({ '/events/calendar': () => ok(bos), '/season/home': () => ok(EV) });
-    let r = await kur('SkLiveEvents');
+    let r = await kur('SkSezonLiveEvents');
     expect(var_(r, 'takvim-kosan-yok')).toBe(true);
     expect(tumMetin(r)).toContain('Open Highway Pass');
+    // A-13 kaydı: `highwayPass` yolu artık bu dilimin gerçek ekranına açılır (boş kök değil).
+    await bas(r, 'takvim-kosan-yok-kapi');
+    expect(var_(r, 'sk-highway-pass')).toBe(true);
+    expect(var_(r, 'varis-SkBosKok')).toBe(false);
     act(() => r.unmount());
     sezonDepolariniSifirla();
     sunucu({ '/events/calendar': () => ok(bos), '/season/home': () => ok({ available: false, rewardEligible: true }) });
-    r = await kur('SkLiveEvents');
+    r = await kur('SkSezonLiveEvents');
     await bas(r, 'takvim-kosan-yok-kapi');
     expect(var_(r, 'varis-LFA')).toBe(true);
   });
@@ -374,7 +378,7 @@ describe('Live Event detayı', () => {
         },
       },
     );
-    const r = await kur('SkLiveEventDetail', { code: 'lfa-cup' });
+    const r = await kur('SkSezonLiveEventDetail', { code: 'lfa-cup' });
     expect(var_(r, 'detay-katil')).toBe(true);
     expect(var_(r, 'detay-siralama-bos')).toBe(true);
     await bas(r, 'detay-katil');
@@ -398,7 +402,7 @@ describe('Live Event detayı', () => {
       '/events/old/leaderboard': () =>
         ok({ entries: [{ rank: 1, userId: 'u1', name: 'Racer', avatarUrl: null, score: 1200, isMe: false }, { rank: 2, userId: 'me', name: 'Ben', avatarUrl: null, score: 900, isMe: true }], me: { rank: 2, score: 900 } }),
     });
-    const r = await kur('SkLiveEventDetail', { code: 'old' });
+    const r = await kur('SkSezonLiveEventDetail', { code: 'old' });
     expect(tumMetin(r)).toContain('FINAL — RANK #2 · +500 GOLD SETTLED');
     expect(metin(r, 'detay-zaman')).toBe('Ended');
     expect(var_(r, 'detay-sira-1')).toBe(true);
@@ -412,14 +416,14 @@ describe('Live Event detayı', () => {
       '/events/x': () => ok({ ...ozet({ code: 'x', title: 'X', enrolled: true, score: 10 }), goalTarget: null, rewardConfig: [], rank: 1, packs: [] }),
       '/events/x/leaderboard': () => ok({ entries: [{ rank: 1, userId: 'me', name: 'Ben', avatarUrl: null, score: 10, isMe: true }], me: { rank: 1, score: 10 } }),
     });
-    const r = await kur('SkLiveEventDetail', { code: 'x' });
+    const r = await kur('SkSezonLiveEventDetail', { code: 'x' });
     expect(tumMetin(r)).toContain('The board is open — your score stands first');
     expect(r.root.findAll(n => typeof n.props.testID === 'string' && n.props.testID.startsWith('detay-sira-') && typeof n.type === 'string').length).toBe(1);
   });
 
   it('detay alınamazsa → "Event unavailable" (veri yok)', async () => {
     sunucu({});
-    const r = await kur('SkLiveEventDetail', { code: 'yok' });
+    const r = await kur('SkSezonLiveEventDetail', { code: 'yok' });
     expect(var_(r, 'detay-yok')).toBe(true);
   });
 
@@ -440,7 +444,7 @@ describe('Live Event detayı', () => {
         }),
       '/events/x/leaderboard': () => ok({ entries: [], me: null }),
     });
-    const r = await kur('SkLiveEventDetail', { code: 'x' });
+    const r = await kur('SkSezonLiveEventDetail', { code: 'x' });
     expect(var_(r, 'detay-paketler')).toBe(true);
     expect(metin(r, 'detay-paket-cv1-fiyat')).toBe('BUY'); // Play fiyatı yok → sunucu sayısı basılmaz
     await bas(r, 'detay-paket-cv2');
@@ -488,14 +492,14 @@ describe('SezonYazi — aile + kesim', () => {
 describe('VIP', () => {
   it('available:false → "Sealed."', async () => {
     sunucu({ '/vip/status': () => ok({ available: false }) });
-    const r = await kur('SkVip');
+    const r = await kur('SkSezonVip');
     expect(var_(r, 'vip-muhurlu')).toBe(true);
     expect(tumMetin(r)).toContain('Sealed.');
   });
 
   it('taht + ömür (ZERO LAW) + merdiven + sonraki kademe + perk kapısı + guardrail', async () => {
     sunucu({ '/vip/status': () => ok(VIP) });
-    const r = await kur('SkVip');
+    const r = await kur('SkSezonVip');
     expect(metin(r, 'vip-kademe-adi')).toBe('Silver');
     expect(metin(r, 'vip-omur-puan')).toBe('NOT YET');
     expect(var_(r, 'vip-merdiven')).toBe(true);
@@ -513,7 +517,7 @@ describe('VIP', () => {
 
   it('zirve kademede MAX TIER bandı; perkler aktifken üyelik kapısı yok', async () => {
     sunucu({ '/vip/status': () => ok({ ...VIP, nextTier: null, activePerksEnabled: true, monthlyStipendGold: 2500 }) });
-    const r = await kur('SkVip');
+    const r = await kur('SkSezonVip');
     expect(var_(r, 'vip-zirve')).toBe(true);
     expect(var_(r, 'vip-uyelik')).toBe(false);
     expect(tumMetin(r)).toContain('Monthly stipend: +2,500 Gold');
@@ -521,13 +525,13 @@ describe('VIP', () => {
 
   it('kayıtlı kademe aşılınca rank-up duyurusu; ilk okuma sessiz', async () => {
     sunucu({ '/vip/status': () => ok(VIP) });
-    let r = await kur('SkVip');
+    let r = await kur('SkSezonVip');
     expect(var_(r, 'sezon-duyuru')).toBe(false);
     expect(await AsyncStorage.getItem('vip.lastKnownTier')).toBe('2');
     act(() => r.unmount());
     sezonDepolariniSifirla();
     sunucu({ '/vip/status': () => ok({ ...VIP, tier: 3, tierName: 'Gold' }) });
-    r = await kur('SkVip');
+    r = await kur('SkSezonVip');
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Gold Unlocked');
   });
 });

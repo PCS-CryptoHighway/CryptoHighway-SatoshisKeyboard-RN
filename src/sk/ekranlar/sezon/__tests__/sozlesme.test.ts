@@ -12,8 +12,8 @@
  *   3. Yol ↔ Server: `servis.ts`in her çağrısı sunucu rota tablosunda.
  *   4. Dil tablosu iOS `Localizable.strings` ile birebir; ekranların kullandığı
  *      her anahtar EN ve TR'de var. Çizilen her ikonun yolu var.
- *   5. Rota kaydı (A-13 biçimi): yalnız bu dilimin üç `SKYol`u, ekran adları
- *      tekil ve `SkNavigator`daki adlarla çakışmaz.
+ *   5. Rota kaydı (A-13 sözleşmesi): yalnız bu dilimin üç `SKYol`u,
+ *      `kayitDenetimi` temiz, birleşik tablo üç yolu bu dilimin ekranına açar.
  * Kaynak yoksa test atlanır ve adında "ölçülemedi" yazar — yeşil SAYILMAZ.
  */
 import fs from 'fs';
@@ -24,7 +24,7 @@ import { SK_YOLLAR } from '../../../kabuk/sozlesme';
 import { SEZON_IKONLARI } from '../parcalar';
 
 jest.mock('../HighwayPassEkrani', () => ({ HighwayPassEkrani: () => null }));
-jest.mock('../EtkinlikTakvimiEkrani', () => ({ EtkinlikTakvimiEkrani: () => null, ETKINLIK_DETAY_ROTASI: 'SkLiveEventDetail' }));
+jest.mock('../EtkinlikTakvimiEkrani', () => ({ EtkinlikTakvimiEkrani: () => null, ETKINLIK_DETAY_ROTASI: 'SkSezonLiveEventDetail' }));
 jest.mock('../EtkinlikDetayEkrani', () => ({ EtkinlikDetayEkrani: () => null }));
 jest.mock('../VipEkrani', () => ({ VipEkrani: () => null }));
 
@@ -331,21 +331,33 @@ describe('ikonlar', () => {
   });
 });
 
-// ═══ 5. Rota kaydı (A-13 biçimi) ═════════════════════════════════════════
+// ═══ 5. Rota kaydı (A-13 sözleşmesi) ═════════════════════════════════════
 
-describe('rotalar.ts — A-13 kayıt biçimi', () => {
-  const { sezonRotalari } = require('../rotalar');
-  it('yalnız bu dilimin üç SKYol vakası (ANDROID-PARITE §3 A-19)', () => {
-    const yollar = Object.keys(sezonRotalari.yollar).sort();
+describe('rotalar.ts — A-13 kayıt sözleşmesi', () => {
+  const { rotalar } = require('../rotalar');
+  const { kayitDenetimi, skGruplari, SK_KABUK_ROTALARI } = require('../../kayit');
+  const { YOL_TABANI, rnHedefi } = require('../../../kabuk/yol');
+
+  it('yalnız bu dilimin üç SKYol vakası (ANDROID-PARITE §3 A-19); üçü tabanda boş kök, devralma yok', () => {
+    const yollar = Object.keys(rotalar.yollar).sort();
     expect(yollar).toEqual(['highwayPass', 'liveEvents', 'vip']);
-    yollar.forEach(y => expect(SK_YOLLAR).toContain(y));
+    yollar.forEach(y => {
+      expect(SK_YOLLAR).toContain(y);
+      expect('bos' in YOL_TABANI[y]).toBe(true);
+    });
+    expect(rotalar.devralir).toBeUndefined();
   });
-  it('her yolun rotası bir kayıtlı ekrana gider; ekran adları tekil ve SkNavigator ile çakışmaz', () => {
-    const adlar: string[] = sezonRotalari.ekranlar.map((e: { ad: string }) => e.ad);
-    expect(new Set(adlar).size).toBe(adlar.length);
-    for (const h of Object.values(sezonRotalari.yollar) as Array<{ rota: string }>) expect(adlar).toContain(h.rota);
-    const nav = fs.readFileSync(path.join(KOK, 'src/navigations/SkNavigator.tsx'), 'utf8');
-    const mevcut = [...nav.matchAll(/name="([^"]+)"/g)].map(m => m[1]);
-    expect(adlar.filter(a => mevcut.includes(a))).toEqual([]);
+
+  it('kayıt denetimi temiz: çift yol/ekran yok, kabuk adı alınmadı, her rota kayıtlı', () => {
+    expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+    const adlar: string[] = rotalar.ekranlar.map((e: { ad: string }) => e.ad);
+    expect(adlar.every(a => a.startsWith('SkSezon'))).toBe(true);
+    expect(adlar.filter(a => SK_KABUK_ROTALARI.includes(a))).toEqual([]);
+  });
+
+  it('birleşik tablo: üç yol bu dilimin ekranına gider', () => {
+    expect(rnHedefi('highwayPass')).toEqual({ rota: 'SkSezonHighwayPass' });
+    expect(rnHedefi('liveEvents')).toEqual({ rota: 'SkSezonLiveEvents' });
+    expect(rnHedefi('vip')).toEqual({ rota: 'SkSezonVip' });
   });
 });

@@ -19,7 +19,7 @@ import { CONVERGENCE, durumHapi, etkinlikGorunumu, geriSayim, katilimCipi, kosan
 import type { EtkinlikOzeti, EtkinlikTakvimi } from './tipler';
 import { MuhurluDurum, SezonIkon, SezonSayfasi, SezonYazi, YildizAlani, Yukleniyor, saydam, useSezonRenkleri, type SezonRenkleri } from './parcalar';
 
-export const ETKINLIK_DETAY_ROTASI = 'SkLiveEventDetail';
+export const ETKINLIK_DETAY_ROTASI = 'SkSezonLiveEventDetail';
 
 export const rolRengi = (rol: EtkinlikRolu, r: SezonRenkleri): string =>
   ({ vurgu: r.vurgu, altin: r.brandGold, menekse: r.menekse, mavi: r.mavi, kazanc: r.kazanc, amber: r.amber })[rol];
