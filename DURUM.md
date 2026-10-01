@@ -11,24 +11,68 @@
 | WS: tek kanca iki hedef (dünya / `dmPeers`), her bağlanışta abonelik + geçmiş, çıkışta unsubscribe | `useSohbet.ts` | `ekranlar.test` 18/18 |
 | Ekranlar + paylaşılan parçalar (A-9 FUN CHAT paneli aynı parçaları kullanır): moderasyon notu, mesaj satırı, yazma şeridi, rapor/engelle sayfası, dört parçalı boş durum | `DunyaSohbetiEkrani` · `DmGelenKutusuEkrani` · `DirektMesajEkrani` · `parcalar.tsx` | `ekranlar.test` |
 | Gelen kutusu deposu (tek kopya; kabuk rozeti ileride `toplamOkunmamis` okur) | `gelenKutusu.ts` | `ekranlar.test` |
-| Kayıt — A-13 sözleşmesi `{ yollar, ekranlar }` (`ANDROID-PARITE` §2) | `rotalar.ts` · `rotaAdlari.ts` | `rotalar.test` 6/6 |
+| Kayıt — A-13 kancası (`origin/sk-kayit` @ `989b420` birleştirildi): `rotalar: SkGrupRotalari`, ekranlar `SkSosyalWorldChat` · `SkSosyalDmInbox` · `SkSosyalDirectMessage` | `rotalar.ts` · `rotaAdlari.ts` | `rotalar.test` 5/5 (`kayitDenetimi` boş · iki yol gerçek ekrana gider) · `yol.test` tablodan **29 ekran / 49 boş kök** |
 | Dil + sözleşme üreticisi: iOS Localizable (45 anahtar EN/TR) · iOS asset renkleri (`colorPrimary2` F7A600 · `colorError` FF3B30) · iOS kod tablosu · Server REST/WS/alanlar/19 hata kodu/`MAX_UZUNLUK` | `sozlesme/uret.js` → `dil/*.json` · `sozlesme/{ios-sosyal,server-sohbet}.json` · `sozlesme/nobet.sh` | `sozlesme.test` 15/15 (CANLI iOS + CANLI Server dahil) · nöbet 🟢 0 / dil bozulunca 🔴 1 / kaynaksız ⚪ 2 |
 
 **Play UGC (App Store 1.2 eşi):** filtre sunucuda; RAPORLA + ENGELLE her mesajda dokununca, DM'de de; kural ekranda yazılı. Test: iki uç da çağrılıyor, iki tuş da çiziliyor.
 **Mutasyon 14/14 🔴:** mükerrer koruması · engelde satır düşürme · defter kapısı · DM anahtar denetimi (ilk koşuda yeşil kaldı → `dm:o|baska` testi eklendi) · iOS `contains` eşlemesi · geçmiş isteği · ENGELLE tuşu · OFFLINE yerine boş liste · kendi mesaj onayı · hata kodu eşlemesi · moderasyon notu · rapor yolu · DM ham anahtar aboneliği · nöbette TR değeri. Hepsi geri alındı.
 
-**Ağaç:** `tsc` **0** · jest **351/351** (32 dosya; sosyal 56) · eslint yeni dosyalarda **0** (repo 69/239 tavanda, değişmedi) · `tools/nobetler.sh` 🟢 8 · 🔴 0 · 🟠 1 (eslint borç) · ⚪ 2 (ad taraması kaynaksız · `yol_paritesi` openapi yok) · ad taraması elle **0**.
+**Ağaç (A-13 birleşimi sonrası):** `tsc` **0** · jest **358/358** (33 dosya; sosyal 55) · eslint yeni dosyalarda **0** (repo 69/239 tavanda, değişmedi) · `tools/nobetler.sh` 🟢 8 · 🔴 0 · 🟠 1 (eslint borç) · ⚪ 2 (ad taraması kaynaksız · `yol_paritesi` openapi yok) · ad taraması elle **0**.
 **Emülatör karesi: ÖLÇÜLEMEDİ** (AVD yok; SK kabuğu girişin arkasında, kimlik girilmez). Kod düzeyi eşlik: `karne/sosyal/TASARIM-TABLOSU.md` (20 satır). Klavye: `KeyboardAvoidingView padding` (edge-to-edge'de `adjustResize` çalışmaz) — cihazda **ölçülemedi**.
 
 **iOS'tan bilerek farklı (karne F1–F8, iOS sahibine bulgu):** kendi mesajın onayda görünür (iOS'ta görünmüyor) · yeniden bağlanınca yeniden abone (iOS kopmadan sonra canlı mesaj almıyor) · DM taslağı onayda silinir · gelen kutusu okunamazsa OFFLINE, "henüz sohbet yok" değil · `chat:sendResult` yalnız gönderen yüzeye · DM kanalı tam parça eşleme · taslak sınırı UTF-16 (sunucu birimi) · tek REST ret dili.
 
 **Açık (sahibiyle):**
-- **A-13:** `rotalar.ts` bağlanana kadar `worldChat`/`dmInbox` boş köke çıkar (`rotalar.test` iki hâli de kabul eder; bağlanınca sayım 27/51 → 29/49).
+- **A-13 bağlandı** (orkestra mesajı, sözleşme `kayit.ts`): `sk-kayit` bu dala birleşti; `worldChat` · `dmInbox` artık gerçek ekran. `sk-kayit` `sk-birlesim2`ye ayrıca girerse çakışma yalnız `DURUM.md`.
 - **Push derin bağlantısı:** Server DM bildirimi `data.path = 'dm-inbox'` yolluyor; RN `usePushNotification.ts` yalnız `sales`i tanıyor → bildirime dokununca gelen kutusu açılmaz (sahip: push hook, `src/hook/**`).
 - **Arkadaştan DM'e giriş:** iOS `Friends` satırından `pushDirectMessage`; RN `Profiles/Friends`te yok (sahip A-12/A-4; ekran `SOSYAL_ROTA.direktMesaj` + `{peerId, peerUsername}` ile hazır).
 - **Üst çubuk DM rozeti:** `ustBarOzeti` DM sayısını okumuyor; okumak isterse `useGelenKutusu` tek kaynak (sahip A-10). Gelen kutusu canlı dinleyicisi bugün yalnız ekran açıkken bağlı (WS sağlayıcısı sahiplik dışı).
 - **M0 ↔ iOS:** M0 `chat` sheet'i WORLD · PARTY · MESSAGES · CLASH rayı çiziyor; iOS ayrı ekranlar (party sohbetinin iOS ekranı yok) → iOS sahibinin.
 - Nöbet kaydı: `tools/nobetler.sh`e tek satır `"src/sk/ekranlar/sosyal/sozlesme/nobet.sh"` (sahiplik dışı; orkestra).
+
+## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
+
+12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
+
+| Parça | Ne yapıyor |
+|---|---|
+| `src/sk/ekranlar/kayit.ts` (yeni) | Sözleşme tipi `SkGrupRotalari` · 12 grubun listesi `skGruplari()` (satırlar A-13'te yazıldı) · kabuk adları `SK_KABUK_ROTALARI` (SkKok · SkBosKok · 18 CH ekranı) · `kayitDenetimi()` |
+| `src/sk/ekranlar/<grup>/rotalar.ts` × 12 (yeni, boş) | sosyal A-14 · ayarlar A-15 · magaza A-16 · defterler A-17 · ilerleme A-18 · sezon A-19 · lonca A-20 · salon A-21 · sefer A-22 · rehber A-23 · paket A-24 · piyasa A-25 |
+| `yol.ts` | 78 satırlık tablo artık **taban** (`YOL_TABANI`, dilimler dokunmaz); `yolTablosu()` grupları üstüne bindirir (ilk okumada, tembel) |
+| `SkNavigator.tsx` | CH ekranları veri tablosu (`Record<SkChRotasi, …>`, ad listesiyle tsc'de eş) + grup ekranları + boş kök → tek döngü |
+| `yol.test.ts` | Sayı TABLODAN: taban 27/51 donuk, birleşik = 27+n / 51−n, toplam 78 · çift kayıt 0 · `yolYurut` ve ⓘ testleri sabit ad yerine tablo üstünden (bir dilim yol açınca bu test kırılmaz) |
+| `__tests__/sk-ekranlar/kayit.test.tsx` (yeni) | Uçtan uca: deneme grubu `worldChat`ı açar → gerçek `SkNavigator` → çekmece WORLD CHAT grup ekranına gider; LFK boş kökte kalır |
+
+### Sözleşme (dilimler için, bağlayıcı)
+
+| Kural | Ayrıntı |
+|---|---|
+| Dosya | `src/sk/ekranlar/<grup>/rotalar.ts` A-13'te **boş doğdu**. Dilim dosyayı YARATMAZ: son adımda `git merge origin/sk-kayit` (A-13 `sk`ye girdiyse `origin/sk`) alır, dosyayı **düzenler** → add/add çakışması yok. |
+| Biçim | `import type { SkGrupRotalari } from '../kayit';` · `export const rotalar: SkGrupRotalari = { yollar, ekranlar, devralir? };` |
+| `yollar` | `Partial<Record<SkYol, { rota; params?; once? }>>` — grubun sahiplendiği yol → gerçek varış. Tabanda `bos` olan yol açılır. |
+| `ekranlar` | `{ ad, component, options? }[]` — her dünya yığınına döngüyle kaydedilir. Ad bütün gruplarda tek, öneri `Sk<Grup><Ekran>` (ör. `SkSalonGames`); kabuk adları alınamaz. Her yolun `rota`sı kayıtlı bir ekran olmalı (kendi ekranın ya da CH adı, ör. `Profile` + params). İç ekranlar (DM, maç detayı) yolsuz da kaydedilebilir. |
+| `devralir` | Tabanda zaten GERÇEK varışı olan yolu ezmek için adıyla izin. Bugün tek örnek: salon `fightArena` (LockScreen). Yoksa çift kayıt. |
+| Import | Ekran bileşeni statik import edilebilir; gruplar ilk çağrıda okunur → ekran `yolYurut` import etse de döngü açılışta kırılmaz. |
+| Dokunulmaz | `yol.ts` · `SkNavigator.tsx` · `kayit.ts` · `yol.test.ts`. Kendi testinde `expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([])` çağrılabilir. |
+| Geri alma | Grup dosyası boşa dönerse yol kendiliğinden dürüst boş köke döner (eksiltme yok). |
+
+### Kanıt
+
+| Ne | Sonuç |
+|---|---|
+| Taban (değişiklikten önce) | tsc **0** · `__tests__/sk-kabuk` **38/38** |
+| Bu ağaç | tsc **0** · `sk-kabuk` + `sk-ekranlar` **46/46** (6 dosya; `yol.test` 9 · `kayit.test` 3) · eslint değişen dosyalarda **0** · ad taraması (elle, diff + yeni dosyalar) **0** |
+| Mutasyon (9 kırmızı beklenen) | iki grup aynı yol 🔴 · iki grup aynı ekran adı 🔴 · grup ekranı `Activity` adını alır 🔴 · `devralir`sız `fightArena` ezilir 🔴 · kayıtsız rota 🔴 · `yol.ts` bindirmesi kapatılır 🔴 · `SkNavigator` grup ekranlarını kaydetmez 🔴 · CH tablosundan bir satır eksik 🔴 (tsc) · taban satırı değişir 🔴 → **9/9 kırmızı**, hepsi geri alındı |
+| Pozitif | tek grup kaydı → yeşil, 28/50 tablodan · salon `fightArena` + `devralir` → yeşil · **12 dilimin 37 yolu birden** (PARITE §3) → tsc 0, **46/46** yeşil, birleşik **63/15**, hiçbir ortak dosya değişmeden |
+| Nöbet (`tools/nobetler.sh`, 121 sn) | 🟢 8 · 🔴 **0** · 🟠 1 (eslint 69/239, tavanda; yeni dosyalar 0) · ⚪ 2 (ad listesi · openapi.json yok) · jest tam **303/303** |
+
+**Açık notlar:**
+- Dünya içinde açılan (`icindeAcilir`) bir yol gruba yazılınca ray çipi onu artık İTER (boş kök yok → `yolYurut`). Bugünkü RN gerçek ekran davranışıyla aynı; ekranı kabuğun içine gömmek A-12'nin işi.
+- `kabuk.test` ARCADE · EVENTS · arenaDuel · COUNCIL · LFK'yı boş kök olarak sınıyor. A-14…A-25'in hiçbiri bunları almıyor (37 yollu simülasyonla ölçüldü). A-26 (arcade/events) · A-30 (council) · A-32 (arena) · A-33 (lfk) gelince o satırlar onların işi → orkestra o dilimlere söyler.
+- 37 yollu simülasyonun paralel koşusunda `kabuk.test` + `kayit.test` bir kez konsol çıktısı verdi; tek başına tekrar koşunca görülmedi, içeriği **yakalanamadı**.
+- A-21 (salon) oturumu sözleşmeyi soru-cevapla aldı: dosyayı yaratmayacak, `devralir: ['fightArena']` yazacak.
+
+**Sıradaki:** orkestra `sk-kayit`i `sk-birlesim2`ye (ya da `sk`ye) birleştirir → dilimler son adımda onu alıp kendi `rotalar.ts`ini doldurur.
 
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 

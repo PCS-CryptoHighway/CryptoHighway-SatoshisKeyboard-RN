@@ -1,14 +1,14 @@
 /**
  * Sosyal ekranlarının rota adları (A-14). Ayrı dosya: ekranlar birbirine bu
  * adlarla gider, `rotalar.ts` ekranları içe aktarır — döngü doğmaz.
- * `Sk` öneki: SK yığınındaki Classic rota adlarıyla (`Profile`, `Activity`…)
- * çakışmaz; `__tests__/sk-sosyal/rotalar.test.ts` sayar.
+ * A-13 adı `Sk<Grup><Ekran>`: bütün gruplarda tek, kabuk adlarıyla çakışmaz
+ * (`kayitDenetimi`; `__tests__/sk-sosyal/rotalar.test.ts`).
  */
 export const SOSYAL_ROTA = {
-  dunyaSohbeti: 'SkWorldChat',
-  gelenKutusu: 'SkDmInbox',
+  dunyaSohbeti: 'SkSosyalWorldChat',
+  gelenKutusu: 'SkSosyalDmInbox',
   /** iOS `Screen.directMessage(peerId:peerUsername:)` — argümanlı, çekmeceden açılmaz. */
-  direktMesaj: 'SkDirectMessage',
+  direktMesaj: 'SkSosyalDirectMessage',
 } as const;
 
 export type DirektMesajParametreleri = { peerId: string; peerUsername: string };

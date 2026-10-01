@@ -76,7 +76,7 @@ jest.mock('../../src/sk/ekranlar/sosyal/servis', () => ({
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { NavigationContainer, type NavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { ekranlar } from '../../src/sk/ekranlar/sosyal/rotalar';
+import { rotalar } from '../../src/sk/ekranlar/sosyal/rotalar';
 import { SOSYAL_ROTA } from '../../src/sk/ekranlar/sosyal/rotaAdlari';
 import { useAuthStore } from '../../src/store/authStore';
 import { useGelenKutusu } from '../../src/sk/ekranlar/sosyal/gelenKutusu';
@@ -94,7 +94,7 @@ const kur = async (ilk: string, params?: object) => {
     r = ReactTestRenderer.create(
       <NavigationContainer ref={navRef}>
         <Yigin.Navigator initialRouteName={ilk} screenOptions={{ headerShown: false }}>
-          {ekranlar.map(e => (
+          {rotalar.ekranlar.map(e => (
             <Yigin.Screen key={e.ad} name={e.ad} component={e.component} initialParams={e.ad === ilk ? params : undefined} />
           ))}
           <Yigin.Screen name="Profile" component={ProfilYeri} />

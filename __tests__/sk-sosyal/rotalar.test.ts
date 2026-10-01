@@ -1,56 +1,57 @@
 /**
- * A-14 · rota kaydı — A-13 kancasının sözleşmesi (`ANDROID-PARITE.md` §2)
- * bugünden sayılır: grup `{ yollar, ekranlar }`; yollar gerçek `SKYol`,
- * her rota bir ekrana bağlı, adlar SK yığınındaki adlarla çakışmaz.
- * A-13 birleşmeden `yol.ts` bu iki yolu boş köke götürür — bu test o hâli de
- * görür (kayıt bağlanınca beklenen tek değişiklik `bos` → `rota`).
+ * A-14 · rota kaydı — A-13 kancası (`src/sk/ekranlar/kayit.ts`): grup
+ * `rotalar: SkGrupRotalari`; yollar gerçek `SKYol` ve tabanda boş kök, her
+ * rota kayıtlı bir ekrana gider, adlar bütün gruplarda ve kabukta tek.
+ * Bağlandıktan sonra `worldChat`/`dmInbox` gerçek ekrana açılır.
  */
 jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   useTerminalStore: { getState: () => ({ setActiveModule: jest.fn() }) },
 }));
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 
-import fs from 'fs';
-import path from 'path';
-import sosyal, { ekranlar, yollar } from '../../src/sk/ekranlar/sosyal/rotalar';
+import { rotalar } from '../../src/sk/ekranlar/sosyal/rotalar';
 import { SOSYAL_ROTA } from '../../src/sk/ekranlar/sosyal/rotaAdlari';
+import { kayitDenetimi, skGruplari, SK_KABUK_ROTALARI } from '../../src/sk/ekranlar/kayit';
 import { SK_YOLLAR } from '../../src/sk/kabuk/sozlesme';
-import { YOL_TABLOSU, BOS_KOK_ROTASI } from '../../src/sk/kabuk/yol';
+import { YOL_TABANI, BOS_KOK_ROTASI, rnHedefi, yolTablosu, yolYurut } from '../../src/sk/kabuk/yol';
 import serverSozlesmesi from '../../src/sk/ekranlar/sosyal/sozlesme/server-sohbet.json';
 
-test('grup biçimi: varsayılan dışa aktarım = { yollar, ekranlar }', () => {
-  expect(sosyal.yollar).toBe(yollar);
-  expect(sosyal.ekranlar).toBe(ekranlar);
+test('kayıt temiz: kayitDenetimi(skGruplari(), YOL_TABANI) boş; sosyal grubu kancada', () => {
+  expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+  expect(skGruplari().sosyal).toBe(rotalar);
 });
 
-test('yollar: yalnız bu dilimin iki SKYol\'u (worldChat · dmInbox) ve ikisi de gerçek vaka', () => {
-  expect(Object.keys(yollar).sort()).toEqual(['dmInbox', 'worldChat']);
-  for (const y of Object.keys(yollar)) expect(SK_YOLLAR).toContain(y);
-});
-
-test('her rota bir ekrana bağlı; ekran adları tekil; DM ekranı yol değil (argümanlı)', () => {
-  const adlar = ekranlar.map(e => e.ad);
-  expect(new Set(adlar).size).toBe(adlar.length);
-  for (const h of Object.values(yollar)) expect(adlar).toContain(h!.rota);
-  expect(adlar).toContain(SOSYAL_ROTA.direktMesaj);
-  for (const e of ekranlar) expect(typeof e.component).toBe('function');
-});
-
-test('adlar SK yığınındaki kayıtlı adlarla çakışmaz (SkNavigator kaynağından)', () => {
-  const nav = fs.readFileSync(path.resolve(__dirname, '../../src/navigations/SkNavigator.tsx'), 'utf8');
-  const kayitli = [...nav.matchAll(/name="([^"]+)"/g)].map(m => m[1]).concat([BOS_KOK_ROTASI]);
-  expect(kayitli.length).toBeGreaterThan(15);
-  for (const e of ekranlar) expect(kayitli).not.toContain(e.ad);
-});
-
-test('A-13 öncesi hâl: yol tablosunda iki yol hâlâ dürüst boş kök (kayıt bağlanınca rota olur)', () => {
-  for (const y of Object.keys(yollar) as (keyof typeof YOL_TABLOSU)[]) {
-    const h = YOL_TABLOSU[y];
-    // A-13 birleşince bu satır `{ rota: SOSYAL_ROTA.* }` görmeli; ikisinden biri olmalı, üçüncü hâl yok.
-    const bos = !!h && 'bos' in h;
-    const bagli = !!h && 'rota' in h && h.rota === yollar[y]!.rota;
-    expect(bos || bagli).toBe(true);
+test('yollar: yalnız bu dilimin iki SKYol\'u, tabanda boş kök (devralir gerekmez)', () => {
+  expect(Object.keys(rotalar.yollar).sort()).toEqual(['dmInbox', 'worldChat']);
+  for (const y of Object.keys(rotalar.yollar)) {
+    expect(SK_YOLLAR).toContain(y);
+    expect(YOL_TABANI[y as keyof typeof YOL_TABANI]).toHaveProperty('bos');
   }
+  expect(rotalar.devralir).toBeUndefined();
+});
+
+test('her rota bir ekrana bağlı; adlar `SkSosyal*`, tekil, kabuk adı değil; DM ekranı yol değil', () => {
+  const adlar = rotalar.ekranlar.map(e => e.ad);
+  expect(new Set(adlar).size).toBe(adlar.length);
+  for (const h of Object.values(rotalar.yollar)) expect(adlar).toContain(h!.rota);
+  expect(adlar).toContain(SOSYAL_ROTA.direktMesaj);
+  for (const e of rotalar.ekranlar) {
+    expect(e.ad.startsWith('SkSosyal')).toBe(true);
+    expect(SK_KABUK_ROTALARI).not.toContain(e.ad);
+    expect(typeof e.component).toBe('function');
+  }
+});
+
+test('bağlı: birleşik tabloda iki yol gerçek ekran; yolYurut oraya gider (boş köke değil)', () => {
+  const navigate = jest.fn();
+  expect(yolTablosu().worldChat).toEqual({ rota: SOSYAL_ROTA.dunyaSohbeti });
+  expect(yolTablosu().dmInbox).toEqual({ rota: SOSYAL_ROTA.gelenKutusu });
+  expect(yolYurut('worldChat', { navigate } as never)).toBe(true);
+  expect(navigate).toHaveBeenLastCalledWith(SOSYAL_ROTA.dunyaSohbeti, undefined);
+  expect(yolYurut('dmInbox', { navigate } as never)).toBe(true);
+  expect(navigate).toHaveBeenLastCalledWith(SOSYAL_ROTA.gelenKutusu, undefined);
+  expect(navigate).not.toHaveBeenCalledWith(BOS_KOK_ROTASI, expect.anything());
+  expect(rnHedefi('worldChat')).not.toBeNull();
 });
 
 /** Yol ↔ Server: her yolun ekranı Server'daki hangi uçlara dayanıyor (ANDROID-PARITE §1.3 #38–39). */
@@ -60,7 +61,7 @@ const EKRAN_UCLARI: Record<string, { rest: string[]; ws: string[] }> = {
 };
 
 test('yol ↔ Server: her yolun dayandığı REST ve WS uçları Server\'da var', () => {
-  expect(Object.keys(EKRAN_UCLARI).sort()).toEqual(Object.keys(yollar).sort());
+  expect(Object.keys(EKRAN_UCLARI).sort()).toEqual(Object.keys(rotalar.yollar).sort());
   for (const { rest, ws } of Object.values(EKRAN_UCLARI)) {
     for (const r of rest) expect(serverSozlesmesi.rest).toContain(r);
     for (const w of ws) expect(serverSozlesmesi.ws.kabulEdilen).toContain(w);
