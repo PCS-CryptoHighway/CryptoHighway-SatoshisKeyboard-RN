@@ -1,5 +1,30 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-02 · RN ayna tazeleme — üretilmiş aynalar yeni kardeş tabanlarına (dal `sk-ayna-tazele` ← `origin/sk` @ `104c411`, + `sk-ci-kardes` 791d637; worktree `RN-ayna-tazele`)
+
+Orkestra çipi. Kardeşler birleşim ölçümünden sonra ilerledi: **iOS 4e6228de → 61f9f620 → 92cf0053** (oturum içinde ana `IOS/` bir commit daha ileri gitti; o commit yalnız `ContentPacks/kazanim-dolabi`, hiçbir RN üreticisi okumuyor — ilerleme çıktısı iki SHA'da da bayt bayt aynı ölçüldü) · **Server 07838f36 → 24b2d3c7**. Her kırık kök kaynağından ölçüldü, üretici koşuldu, elle metin üretilen dosyaya girmedi.
+
+| # | Kırık | Kök (kardeş commit) | Yapılan | Commit |
+|---|---|---|---|---|
+| 1 | A-15 ayarlar dil — iOS'ta "olmayan" 4 şifre anahtarı | iOS `fb2f77e5` (C4 cümle-anahtar → nokta-anahtar): `Current/New/Confirm New Password` → `settings.password.{current,new,confirm}`, `Change Your Password` → `settings.password.title`, `OK` → `common.ok` (UpdatePasswordView). **Silinmedi, taşındı**, EN/TR değerler aynı | `SifreGuncelle.tsx` yeni adlara bağlandı (görünen metin değişmedi) · `uret.mjs` anahtar listesi · tablo 155 anahtar | `c7c2dea` |
+| 2 | A-15 ayarlar sözleşmesi — iOS bildirim konuları | aynı commit: `topicRow(title: "System")` → `AppLocale.t("settings.notif.topic.system")` (5 konu) | `EKRAN_KONULARI.baslik` nokta-anahtar · sözleşme testi `AppLocale.t("…")` okur · `dil.test` şablon listesi | `c7c2dea` |
+| 3 | A-18 ilerleme `cikar.mjs --dogrula` | aynı commit: `AchievementCelebrationOverlay` "CONTINUE" → `ach.celebration.continue` | üretici koştu: 264 → 265 anahtar, 7 rozet aynı | `45ad5e0` |
+| 4 | A-23 rehber `uret.mjs` | aynı commit: TutorialHubView (`Laser Focus Again` → `lfa.name`, `Tier System` → `tier.tut.title`) · LFATutorialView (`How to Play`, `LFA Hub/Equipment/Laser`, `Ultimate/Omegatsu/Onegetsu`, hurts.i3.d) · Onboarding 8 nokta → `onboarding.point.*` | `icerik.ts` 19 satır yeni anahtarlara · 314 → 316 anahtar. **Görünen fark yalnız TR'de ve iOS'la aynı:** "Tier System" → "Tier Sistemi", "LFA Equipment" → "LFA Teçhizatı" (iOS artık yerelleştiriyor) | `2d55d57` |
+| 5 | kabuk bilgi-ayna AYNA.json | Server `c78f4f6d` (tek marka sözlüğü: ⓘ sayfalarında şirket adı yok) + `e1973eef` (Arcade yalnız ilan edilen coinler) | `bilgi-ayna.mjs` koştu: 17 sayfa dosyası + AYNA.json, 134 EN sayfa (sayım aynı) | `4c4ef15` |
+| + | Terminal aynası (nöbetsiz, SHA'ya **sabitli**: iOS 4e6228de · Server 07838f36) | Server aynı iki commit: terminal/perps ⓘ'sinde "Jupiter Perps" → genel ifade | pin iOS 92cf0053 · Server 24b2d3c7; 4 ⓘ dosyası + AYNA.json; `perps.rules.ts` gövdesi aynı (yalnız köken satırı) | `8bb8d9e` |
+| + | REST anlık görüntüsü (Server 07838f36) | Server `sk-sunum` rotaları | `rotalar-uret.js`: 474 → **477** (+3 `/sk/sunum/*`, −0, çözülemeyen 0) | `ea32d98` |
+| + | `origin/sk-ci-kardes` 791d637 sk'ye indi | — | `git merge` çakışmasız (ayarlar testlerindeki değişiklikler iki taraftan birleşti) | `12dcae1` |
+
+Öteki 16 üretici `--dogrula` 🟢 (değişiklik yok, damgalarına dokunulmadı).
+
+**Ölçüm:** tsc **0** · jest `Tests: 9 skipped, 1865 passed, 1874 total` (`Test Suites: 1 skipped, 111 passed`) → `🟢 jest: kırık 0 · ⚪ ölçülemedi 0` (atlanan 9 = A-9 `uctanUca.yerel`, yerel sunucu URL'si ister; tabanla aynı) · nöbet `tools/nobetler.sh` 🟢 **21** · 🔴 **0** · 🟠 1 eslint **64/226** (tavanda, aşılmadı) · ⚪ 1 `yol_paritesi` (openapi.json yok, taban kalemi) — kardeş varken jest ⚪ 0 · `sk_kabuk_sozlesme` · `sk_rehber_dil` · `sk_ayarlar` 🟢 · 16 öteki üretici `--dogrula` 🟢 · ad taraması nöbeti 🟢 0 + eklenen satırlarda 0 · Gradle koşulmadı (native ağaç değişmedi). Yük ölçümde ~110–140.
+
+**Mutasyon:** 9/9 🔴, her biri geri alındı (ağaç temiz): kabuk ⓘ sayfa satırı → `sk_kabuk_sozlesme` · ayarlar dil değeri → `sk_ayarlar` · ayarlar konu başlığı eski cümle-anahtara → `sk_ayarlar` (sözleşme testi) · `uret.mjs` listesinden `settings.password.title` düştü → `sk_ayarlar` · rehber dil değeri → `sk_rehber_dil` · rehber `icerik.ts` hub Tier düz dizeye → `icerik.test` · ilerleme `ach.celebration.continue` değeri → ilerleme `dil.test` (`cikar.mjs --dogrula`) · terminal ⓘ satırı → `ayna.mjs --dogrula` (nöbeti yok) · REST anlık görüntüden `GET /notifications/preferences` düştü → `rest-sozlesme` + ayarlar sözleşmesi.
+
+**Açık (bu dalın değil, raporlandı):** (a) RN `TorenKatmani`nda iOS `AchievementCelebrationOverlay`ın CONTINUE/CTA düğmesi yok (dokununca kapanıyor) — eski parite açığı, bu tazelemeyle doğmadı · (b) RN `MuhurKarti` iOS `holoFrame(label: "SEALED")` çerçeve etiketini çizmiyor — eski açık · (c) terminal aynası SHA'ya sabitli olduğu için Server içerik kayması hiçbir nöbette görünmüyordu (bu tur elle bulundu); `src/sk/terminal/araclar/ayna.mjs` için nöbet yok (birleşimde "istenmedi").
+
+**İmleç:** `sk-ayna-tazele` itildi (`origin/sk-ayna-tazele`). Sıradaki: orkestra `sk`ye birleştirir (ff mümkün: taban `origin/sk` 791d637 içeride).
+
 ## 2026-10-01 · RN CI — kardeş repo testleri dürüst ⚪ (dal `sk-ci-kardes` ← `origin/sk-birlesim3` = `origin/sk` @ `104c411`, worktree `RN-ci-kardes`)
 
 Orkestra çipi. Sorun: CI'da yanında `../Server`, `../IOS` yok → A-2'nin 14 kardeş testi (`araliklarAynasi` 4 · `cuzdanDurtusu` 3 · `mesajSeti` 6 · `grafikVarligi` 1) her dalda 🔴, gerçek kırmızıyı gizliyordu. Ek bulgu (aynı tür): 12 dosyada **85** test kardeş yokken sessizce `it.skip` oluyor, jest nöbeti bunları hiç saymıyordu (CI'da sessiz 🟢 payı).
