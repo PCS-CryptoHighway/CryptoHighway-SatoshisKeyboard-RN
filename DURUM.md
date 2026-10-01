@@ -1,5 +1,37 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-22 Sefer + Hunt (dal `sk-sefer` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420`, worktree `RN-sefer`)
+
+Pro › SEFER ve Pro › HUNT Android'de artık **gerçek ekran** (boş kök değil). Kaynaklar salt okundu (`git show`): iOS `origin/sk` @ `4e6228de` `Components/{Sefer,Hunt}` + VM + Service + çekirdekler · Server `origin/sk` @ `07838f36` `features/{sefer,hunt}`. Sahiplik yalnız `src/sk/ekranlar/sefer/**`; ortak dosyaya yazılmadı (kayıt A-13 kancasıyla).
+
+| Parça | Ne |
+|---|---|
+| `servis.ts` | 6 uç: `GET /sefer/durum` · `POST /sefer/{gonder,topla}` · `GET /hunt/durum` · `POST /hunt/bildir` · `DELETE /hunt/:slot`; hata üç tür (ağ · sunucu · çözüm) |
+| `tipler.ts` | iOS `Decodable` gibi **kapalı düşen** çözücü (eksik/yanlış alan → hata, sıfırla doldurma yok); tel `saat` → `saatSayisi` |
+| `cekirdek.ts` | iOS `SeferCekirdegi` + `AvDefteriCekirdegi` + görünüm kuralları: kırılım doğrulama, `×1.70` çarpan metni, mutlak dönüş saati, `EARNED_` kapısı, Hunt slot satırları / hak hâli / ilk boş slot, eşik aynası 316 · 25 |
+| `durum.ts` | iOS VM'lerinin zustand karşılığı: 60 sn penceresi · çift dokunuş kapısı · iyimser yazım yok · her yazımdan sonra sunucudan okuma · `tekrar` toplamada tören yok |
+| `SeferEkrani` · `HuntEkrani` · `bilesen` | iOS blok sırası birebir; tema **yalnız `useTema()`**; altın yalnız PROVEN mührü + ulaşılmış basamak |
+| `dil/` | iOS `Sefer.strings` + `Hunt.strings` → EN/TR 98 anahtar (`cikar.mjs`, `--dogrula`) |
+| `rotalar.ts` | A-13 sözleşmesi: `sefer` → `SkSefer`, `hunt` → `SkHunt` (itilen) |
+| `nobet.sh` | `sk_sefer`: dil birebir · Server/iOS okunur · zamanlayıcı 0 · `brandGold` yalnız mühürde · literal renk 0 · satış ucu 0 |
+
+**Kanıt:** tsc **0** · dilim jest **67/67** (7 dosya: çekirdek 16 · tel 6 · depo 10 · ekran 18 · sözleşme 11 · kayıt 4 · uçtan uca 2) · tam jest **370/370** · nöbet 🟢 8 · 🔴 0 · 🟠 1 (eslint 69/239 tavanda; dilim dosyaları 0) · ⚪ 2 (ad listesi · openapi.json) · `sk_sefer` 🟢 · ad taraması (elle) **0**.
+**Sözleşme (canlı kaynak):** controller'ın okuduğu gövde alanları = RN'nin gönderdiği · Server arayüz alanları = örnek girdi, çözücünün istediği her alan Server'da var · katalog değerleri · kırılım formülü · `kazanilmisMi` · `STREAK_LEVEL_2`/`REWARD_TABLE` · iOS `let` adları + `CodingKeys` · EN yedekleri = `en.json` · `rest-sozlesme` 6 çağrıyı tabloda buldu.
+**Uçtan uca:** gerçek `SkNavigator` → Pro → SEFER/HUNT çipi → dilim ekranı → geri.
+**Mutasyon 16/16 kırmızı** (hepsi geri alındı): bölen 10⁶→100 · kapalı slotta rozet · tel adı · gövde adı · `tekrar` töreni · hesap değişimi · iOS `%0` · yönerge her slotta · altın para çipinde (test + nöbet) · dil kayması · zamanlayıcı · literal renk · eşik 316→315 · eksik alanı sıfırla doldurma · grup kaydı boşaltma.
+**Kare: ÖLÇÜLEMEDİ** — SDK'da `cmdline-tools`/AVD yok, SK kabuğu Google girişinin arkasında. M0'da `sefer` sayfası var; Android karesi olmadan yan yana kıyas yapılamadı → A-11. Gradle dilim başına koşulmadı (PARITE §3).
+
+**iOS'tan bilinçli farklar:**
+1. **Kırılım SERİ/SIRALAMA:** iOS `SeferView` `"%\(k.seriYuz / 10_000)"` yazıyor; çarpan yüz tabanlı (≤ 300) → iOS ekranı her zaman **`%0`** basıyor. RN iOS çekirdeğinin `SeferCarpanMetni.carpan` (`×1.70`) ve `SeferKirilimDogrulama.tutarliMi` kuralını uygular (çekirdek yazıyor, görünüm bağlamamış). → **iOS sahibine bulgu.**
+2. **Dönüş saati:** iOS görünümü yalnız saat; çekirdek `SeferDonusSaati.etiket` başka günde tarih ekler (12 sa pencere ertesi güne taşar) → RN çekirdeği uygular.
+3. Hesap değişince 60 sn penceresi beklenmez (iOS tekil VM bekliyor).
+4. Ses (`SFXManager .select`) yok — RN SK'de ses katmanı yok (A-5); haptik var. Kart bizotesi (iOS `cardStyle` gradyan çizgisi) yok — A-7 `t.rol.kart`.
+5. Ret sebebi: iOS 422'yi `errors.http.unknown`a, RN `toAppError` `errors.auth.unknown`a düşürür; iki platformda da sunucunun cümlesi ("Not back yet") tablo konuştuğu için görünmez. `SEFER_*`/`HUNT_*` kodlarının tablo karşılığı yok → Server + iOS + RN ortak bulgu.
+
+**Açık notlar:** iOS'ta `SeferViewModel.gonder`i çağıran yüzey **yok** (grep 0) → RN'de servis + depo hazır, ekran çağırmaz (parite). · Hunt `bildir` iOS'ta Inventory + `BuyItemSheet`ten çağrılır → `useHuntDurumu().bildir()` hazır; çağırmak A-12 (Inventory) / A-16 (mağaza) sahibinin. · `sonDonen` (tören tetiği) iOS'ta da okuyan yok. · `nobet.sh` `tools/nobetler.sh`e kayıtlı DEĞİL (sahiplik dışı) → orkestra tek satır: `"src/sk/ekranlar/sefer/nobet.sh"`. · Rota adları `SkSefer`/`SkHunt` (A-13'ün `Sk<Grup><Ekran>` önerisi zorunlu değil; `kayitDenetimi` temiz). · `node_modules` aynı commit'teki `RN-birlesim2`den APFS klonu (lock aynı).
+
+**Sıradaki:** orkestra `sk-kayit` + `sk-sefer` → `sk-birlesim2` · nöbet kayıt satırı · A-11'de emülatör karesi + M0 kıyası.
+
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
 12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
