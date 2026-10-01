@@ -1,5 +1,33 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-12 · 64 CH ekranı yeni dil (dal `sk-ekranlar` ← `origin/sk` @ `1891aba`, worktree `RN-ekranlar`)
+
+iOS M1-E'nin (E-1 tema kapısı + E-2 Pro / Item Terminal / Activity) Android karşılığı. Yönetici Opus 5.5 · High; mekanik göç 8 Sonnet ajanı, dosya grupları ayrık, her grup ayrı commit ve ayrı doğrulama.
+
+| # | Alt adım | Kanıt |
+|---|---|---|
+| 1 | **Renk rolleri** `src/sk/ekran/tema.ts`: ekran renk yazmaz, `r('<rol>', K.<classic>[, α])` ister. Classic kabukta ikinci argüman bayt bayt döner (§9 D8 "Android Classic = bugünkü RN kabuğu aynen"); SK'de rol seçili paletten okunur (iOS `rdl*`, 23 rol; derinlik h.49 D4: koyu temada zemin→metin %6, açıkta zemin). `ekranStili()` her stil tablosunu çözüm anahtarı başına bir kez kurar (≤ 4). **Tema evi tek import satırı:** `import * as TEMA_EVI from '../kabuk/tema'` → A-7 gelince `../tema` | jest `tema.test` (201 Classic anahtarı × 23 rol bayt bayt; aynı rol = aynı görünüm; α yalnız SK; tablo anahtar başına 1 kez) |
+| 2 | **Classic paleti** `src/sk/ekran/klasik.ts` `K` = `COLORS` (76) + ekranlara elle yazılmış 125 renk (yaklaşık eşleme yok) | göç sonrası küme denetimi: 293 dosyada yeni Classic değeri **0** (12 dosyadaki fark yerel palet / `C = theme.colors` takma adı / `+ 'CC'` birleştirmesi — tek tek doğrulandı) |
+| 3 | **İki katman bileşenleri** `src/sk/ekran/SkYuzey.tsx`: `SkYuzeyKarti` (nesir yuvası YOK) · `SkRozet` (tek geometri 18 px) · `SkCanliRozeti` · `SkSanalDolarRozeti` · `SkParaCipi` (değer yoksa çizilmez) · `SkYuzeyEtiketi/Degeri/Durumu` · `SkAksiyonTusu` (basış = aksiyon). Dil `src/sk/ekran/dil/{en,tr}.json` iOS anahtarlarıyla birebir | jest `yuzey.test` 9/9 |
+| 4 | **Token göçü** `src/screens/**` (servisler hariç), 8 grup: Activity+LFA 171 · giriş akışı 263 · Admin-B 325 · Pro 196 · Admin-A 279 · Terminal 395 · Profiles 263 · Market/emir 285 → hepsi 0 | nöbet `hex_yok` **2232 → 0** 🟢 (tavan 0; adlı renk de sayılır, mutasyon 18/18, kör dedektör 🔴) |
+| 5 | **SK Pro** (`SkProGovde`, ProScreen SK dalı): MARKET OPS · BLOCKCHAIN (20 px) · piyasa pili kabuktan (BTC / ETH·PAXG / SOL·KEY; `proPiyasa` sk-kabuk2 birleşince okunur) · REINFORCE/Long · ATTACK/Short · ACTION/Realize All · KEY OFFLINE + tek satır, Long/Short yok, besleme istenmez · beslemesiz Long/Short sönük · LIVE + VIRTUAL $ · grafik filigranı · Barbell kapısı tek satır + ⓘ. Classic Pro = matris aynen | `ekranlar.test` Pro 5/5 |
+| 6 | **SK Item Terminal** (TerminalScreen SK dalı): modül filtresi çizilmez · COINS (dürüst boş + OFFLINE) · OFFERS = Item modülü · "Official store ›" → CARAVAN · OFFICIAL · `signal` → yalnız Signal içeriği · `crypto` → Pro gövdesi | `ekranlar.test` 4/4 (+ Classic filtre yerinde) |
+| 7 | **SK Activity**: Market/Signal kartları `SkYuzeyKarti`ye (başlık + ⓘ `ch.activity.market` + VIRTUAL $, tek satır "Pro Trading · Blockchain", etiket + değer); LFA kartı açıklaması → ⓘ `ch.activity.lfa`; "Market'i/Signal'i aç" SK'de dünya değiştirir (iOS #42, `skDunyayaGec`) | `ekranlar.test` Activity 3/3 |
+| 8 | **Canlı dil**: "Real-time Simulation" / "simulation data" → "Live data · virtual $ — gameplay only" / "live market data" (EN+TR; hukuki metinlere dokunulmadı) | i18n parite 744/744 |
+| 9 | **A-1 devirleri**: Admin › kullanıcı detayı `/users/:id/wallet` (sunucuda yok) → `/users/:id/memory-core` + `fromMemoryCore`; bilinen-kırık kaydı aynı commit'te silindi (6 → 5). Bekleyen emirde boş fonksiyona bağlı "Add TP/SL" ve pazar kartı TP/SL tuşu çizilmez (sunucu desteklemiyor, D7) | `rest-sozlesme` 5/5 |
+| 10 | **eslint nöbeti kör noktası**: `assembleDebug` sonrası `eslint .` üretilen `android/app/build` altında 4.323 sorun sayıyordu → `.eslintignore` derleme çıktısı (kural gevşemedi) | eslint **64 hata / 226 uyarı** (taban 69/239; tavan düştü) |
+
+**Kanıt (bu ağaç):** `tsc` **0** · jest ****399/400**** (tek kırık `mesajSeti` — `sk:wallet`, birleşimden beri bilinen; sahibi `sk-ws-cuzdan`) · nöbet: `hex_yok` 🟢 · `sk_kabuk_sozlesme` 🔴 (tabanda da kırmızı; sahibi `sk-kabuk2`, birleşince kapanır) · `yol_paritesi` ⚪ (openapi.json yok) · ad taraması **0** · Gradle `assembleDebug` ****BUILD SUCCESSFUL** (16 dk 2 sn, 968 görev, `app-debug.apk` 218 MB)** (SDK kopyası `~/sk-data/android-sdk`, JDK 17 Homebrew, `--no-daemon`, `-PuseUnity=false`; `local.properties` yazılmadı).
+
+**Ölçülemedi:** ekran kareleri (giriş arkası, kimlik girilmez; tek AVD A-5'in; `cmdline-tools` yok) — ekran ↔ iOS kare eşlemesi `karne/m1e/EKRAN-TABLOSU.md` · açık tema (Simple/Focus) kontrast kapısı (seçici kapalı, iOS ile aynı) · `gfxinfo`/perf.
+
+**Yapılmadı (gerekçeli, sahipli):**
+- CH köklerini kabuğun kaydırma kanalına bağlamak + alt pay (`contentInset`) — kabuk gövdesi çubuk boyu kadar üst pay alıyor; CH kökünü kanala bağlamak kare olmadan doğrulanamayan bir yerleşim değişikliği. Kare oturumu ile A-10 (`sk-kabuk2`) birlikte.
+- `src/components/**` (682 isabet, 86 dosya) ve `src/navigations/**` (95 isabet, 23 dosya) aynı desenle — A-12 kapsamı `src/screens/**`; SK'de itilen ekranların `GlobalHeader`ı ve paylaşılan sheet'ler bugün Classic renginde.
+- iOS'taki TRUE MIND kartı RN Activity'de yok (boş kök, sk-kabuk2) · CARAVAN · OFFICIAL için iOS'un `GET /caravan/official` ucu RN servislerinde yok (A-1/A-4); RN resmi vitrini bugünkü Caravan içeriğini gösterir · `ch.*` ⓘ sayfaları RN aynasında yok (A-10 `bilgi-ayna`); kimlikler iOS'la aynı, ayna gelince kendiliğinden çizilir.
+
+**Bulgular (başka oturumlara):** A-10: `SkYazi` tek satır asgari ölçeği 0,70 · iOS `SKMetinSozlesmesi.asgariOlcek` 0,76 · A-2/A-4: `LeverageWarningBody` "Binance API" metni ve `SubscriptionBody` gömülü Türkçe `src/components`te (A-12 kapsamı dışında kaldı).
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
