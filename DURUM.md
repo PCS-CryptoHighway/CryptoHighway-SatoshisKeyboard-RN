@@ -58,6 +58,26 @@ SK temasının Android evi `src/sk/tema/**`. `@ch/sk-core` paketi henüz yok (W-
 
 **Açık notlar:** `rdl()`/`yaziRolu()`/`OLCU` TEPKİSİZ (çağrı anını okur); seçici kapalıyken (yalnız Default) doğru. Tepkili yol `useTema()` — kabuğun göçü A-10 sahibinin işi. · iOS varsayılan teması bugün `.pro` (plan §0.6 açık madde); RN Default açar (`VARSAYILAN_TEMA_IOS` yazılı). · `sk_tema_sozlesme` nöbeti `tools/nobetler.sh`e kayıtlı DEĞİL (sahiplik dışı) → orkestra tek satır ekler: `"src/sk/tema/sozlesme/nobet.sh"`.
 **Taban kırmızıları (benden değil, değişmedi):** `sk_kabuk_sozlesme` 🔴 3 fark (iOS kayması, A-10) · `mesajSeti` 🔴 (A-2) · `yol_paritesi` ⚪.
+## 2026-10-01 · A-8 Uyanış (`sk-uyanis` ← `origin/sk` @ `1891aba`, worktree `RN-uyanis`) — BİTTİ, birleşme bekliyor
+
+iOS `SK/Uyanis/**` · `SK/Esik` · `SK/KaynakIzi` · `SK/Klavye` · `GuestEntryView` · `DisclaimerModal` portu. Kapsam: eşik (logo + renk/yazı seçici · yasal uyarı · Guest 17+ SET OUT) → 13 vuruş → strike → leaderboard → cüzdan sheet'i → kimlik → arcade → "Open the terminal" + kaynak izi.
+
+| # | Alt adım | Commit | Kanıt |
+|---|---|---|---|
+| 1 | Çekirdek: 13 vuruş · kapı · tek-uyku zamanlayıcı · akış durum makinesi · servis istemcisi · efekt soyutlaması · klavye düzeni/malzeme/kare hesabı (worklet) · ayna aracı | `266ed8e` | jest 42/42 |
+| 2 | UI: KeyboardArt (SVG + Reanimated) · eşik · yasal katman · misafir · 13 sahne · cüzdan sheet'i · arcade · gold · kaynak izi · ⓘ kataloğuna 5 Server grubu · `yol.ts` tek satır + ekran kaydı | `33a7753` | tsc 0 · jest 66/66 (uyanış) |
+| 3 | Nöbet `sk_uyanis_ayna` (mutasyon: yasal metinde 1 harf → 🔴) · eslint temiz · SVG alev · `cuzdanTazele` | `305b4eb` | nöbet 🟢 · mutasyon 🔴→🟢 |
+| 4 | Aynalanan ⓘ'de inşaatçı alanları ayıklandı (`kararRef` "demo" → `simulated_yok`) | `028a03d` | simulated_yok 🟢 |
+
+**Kanıt (son ağaç):** tsc **0** · jest **231/232** (tek kırmızı bilinen `mesajSeti` `sk:wallet`, sahibi A-2) · uyanış+kabuk testleri **93/93** · vuruş zamanlaması iOS `onboarding-beats` ile **±1 kare** (intro→prompt 4000 · waking→awake 900 · awake→teklif 1000+n·42+900 · sonuç→tablo 1800 · tablo→bağlantı 5200 · kimlik 8000; ⓘ açık kalınan süre eklenir) · Gradle `assembleDebug` **BUILD SUCCESSFUL** 3 dk 37 sn (SDK `~/sk-data/android-sdk`, JDK 17, arm64; APK sha256 `08a3f2f6…c91379`; çıktı silindi — eslint'e girmesin) · Metro release paketi **0 hata** (5,6 MB) · nöbet 🟢 7 (ad · gizli · cdn · simulated · i18n · **sk_uyanis_ayna** · tsc) · 🟠 eslint **69/239 = tavan** (katkı 0) · 🔴 2 bilinen (`mesajSeti`, `sk_kabuk_sozlesme` iOS kayması — A-10) · ⚪ yol_paritesi (openapi yok) · ad taraması **0**.
+
+**Ölçülemedi:** Android kareleri (worktree'de `.env` yok — kural; SDK'da `cmdline-tools`/AVD yok, tek AVD A-5'in) → `karne/uyanis/KARNE.md` iOS kareleriyle yan yana tablo + ölçme sırası · cihaz p99/120 Hz (cihaz yok) · ses (RN'de çalan kütüphane yok: sessiz adaptör çağrıları SAYAR, oyuncu duymaz — A-5 kararı `src/sk/fx/fx.ts` tek dosyada).
+
+**Yazılı sapmalar (iOS'tan):** çekmece ONBOARDING Android'de uyanışı açar (iOS'ta 1.3 turu; Android'de o tur girişliyken yok) · doğal kapı iOS gibi `YAYINDA=false` (giriş: çekmece + dev probe) · parçacık parıltısı (shadow) çizilmez · Primal/PAL nefesi sürücüsüz (uyanış yalnız Standard/Paragon) · tarih seçici yerine gün/ay/yıl adımlayıcı · Apple bağlama `SK_APPLE_OAUTH_ENABLED` arkasında (A-3 kuralı) · kaynak izi balonu ⓘ sayfasında akış içinde açılır · yazı seçicide yalnız pakette olan aile (Auto · Mono; Inter yok).
+
+**Başka oturumlara dokunuş (birleştiren için):** `src/sk/bilgi/{SkBilgiKatalog.ts,SkBilgiSayfasi.tsx,AYNA.json}` (+10 ⓘ dosyası, SOURCE TRACE bölümü, `kapat`/`kimlik` prop'u) · `tools/sk-kabuk/bilgi-ayna.mjs` (5 grup + ayıklama) · `src/sk/kabuk/yol.ts` (1 satır) · `src/navigations/{SkNavigator,AuthNavigator,types}.ts(x)` · `__tests__/sk-kabuk/{yol,bilgiVeDil}.test.ts` (27→28 yol, 13→52 sayfa) · `tools/nobetler.sh` (+1 nöbet).
+
+**Açık (sahipli):** `mesajSeti` `sk:wallet` → A-2 (tüketici tek çağrı: `servisler.cuzdanTazele()`) · craft/kabuk ⓘ + skDunya + dil kayması → A-10 · yasal metnin abonelik maddesi "App Store / Apple Account" diyor; Android'de mağaza adı yanlış — hukuki metin Server'da, değişiklik Reader'ın · Server `SK_ONBOARDING/WALLET/ARCADE_ENABLED` için Android test hesabı `allowUserIds` (not §4).
 
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 

@@ -111,7 +111,7 @@ export const YOL_TABLOSU: Tablo = {
   privacyPolicy:        { rota: 'PrivacyPolicy' },
   termsOfUse:           { rota: 'TermsOfUse' },
   updatePassword:       { bos: 'RN 1.3: şifre değiştirme ekranı yok' },
-  onboarding:           { bos: 'RN 1.3: Onboarding yalnız Auth yığınında; girişliyken ulaşılmaz' },
+  onboarding:           { rota: 'SkUyanis' },  // A-8: SK uyanışı (eşik + 13 vuruş); iOS'ta bu satır 1.3 turuna gider
   // ── M3 yüzeyleri (iOS I4-K boş kök; ⓘ kimliği iOS kökününki) ─────────────
   arcade:               { bos: 'RN: SK Arcade ekranı yok (iOS SKArcadeKoku)', bilgi: 'arcade.page' },
   events:               { bos: 'RN: SK Events ekranı yok (iOS SKEventsKoku)', bilgi: 'events.page' },

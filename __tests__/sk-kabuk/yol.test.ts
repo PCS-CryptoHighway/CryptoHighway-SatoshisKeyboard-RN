@@ -36,7 +36,8 @@ test('eksiltme yok: her yol ya gerçek ekrana ya gerekçeli boş köke çıkar; 
   }
   // Ölçüm (2026-09-30): RN'de 78 yolun 27'si gerçek ekran, 51'i boş kök.
   // Sayı değişirse bir ekran doğmuş ya da silinmiştir — bu satır o günü görünür kılar.
-  expect([ekran, bos]).toEqual([27, 51]);
+  // 2026-10-01 · A-8: `onboarding` → `SkUyanis` (uyanış doğdu) ⇒ 28 / 50.
+  expect([ekran, bos]).toEqual([28, 50]);
 });
 
 test('boş kökün ⓘ kimliği iOS kökününki ve katalogda VAR (yoksa ⓘ sessizce kaybolurdu)', () => {

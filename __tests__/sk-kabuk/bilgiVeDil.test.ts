@@ -9,10 +9,10 @@ import { skT, skTf } from '../../src/sk/kabuk/dil';
 import en from '../../src/sk/kabuk/dil/en.json';
 import tr from '../../src/sk/kabuk/dil/tr.json';
 
-test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (105: kabuk 13 + boş kök grupları 92)', () => {
+test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (134: kabuk 13 + boş kök grupları 92 + uyanış 29, A-8; arcade iki tarafta ortak)', () => {
   expect(SkBilgiKatalog.yukluDosyalar().sort()).toEqual(SkBilgiKatalog.manifestDosyalari().sort());
   expect(SkBilgiKatalog.sayfaSayisi()).toBe(SkBilgiKatalog.beklenenSayfa());
-  expect(SkBilgiKatalog.sayfaSayisi()).toBe(105);
+  expect(SkBilgiKatalog.sayfaSayisi()).toBe(134);
 });
 
 test('beş pilin ⓘ kimliği katalogda; olmayan kimlik ÇİZİLMEZ', () => {
