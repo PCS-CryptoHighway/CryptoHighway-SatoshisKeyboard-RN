@@ -1,6 +1,6 @@
 # DURUM — RN (2.0 hattı)
 
-## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🔴 KIRMIZI, İTİLMEDİ
+## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
 
 Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazılmadı — yalnız merge, birleşim etkileşimi onarımı (A-8 ↔ A-10 merge commit'i `69ce426` içinde + 3 `fix(merge)` commit'i; her biri dalın kendi DURUM tarifiyle), üç orkestra düzeltmesi. `node_modules` = `RN-birlesim2`den APFS klonu (`yarn.lock` aynı; hiçbir dal `package.json`/`yarn.lock`/`android/`a dokunmadı).
 
@@ -14,9 +14,9 @@ Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazı
 
 **Orkestra düzeltmeleri:** (a) `tools/nobetler.sh` += 10 dilim nöbeti, yolların hepsi var `56296d6` (A-9/A-12/A-18/A-21 DURUM'larında başka satır istenmiyor; `hex_yok` · `sk_uyanis_ayna` merge ile geldi; `src/sk/terminal/araclar/ayna.mjs` · `ilerleme/kaynak/cikar.mjs` · `salon/sozlesme/uret.mjs` `--dogrula` taşıyor ama nöbet dosyası yok, istenmedi) · (b) `component` getter: 9 grupta **32** satır (lonca · magaza · paket zaten getter) `1597b19`; yükleme sırası testleri (magaza · paket) 🟢, rota testleri getter'dan önce/sonra aynı sonuç · (c) REST anlık görüntüsü Server `sk` @ **07838f36** (= `origin/sk`): 363 → 474, **+111 / −0, çözülemeyen 0** `b1ff8f3`; `rest-sozlesme` 5/5.
 
-**Ölçüm (bu ağaç):** tsc **0** · jest `Tests: 24 failed, 9 skipped, 1635 passed, 1668 total` (`Test Suites: 25 failed, 1 skipped, 84 passed`; 10 suite çalışmadan düştü → nöbet "kırık 34") · nöbet 🟢 19 · 🔴 2 (jest · `sk_ayarlar`, ikisi aynı kırmızılar) · 🟠 1 eslint **64/226 = yeni tavan** (A-12 düşürdü; taban 69/239'dan az) · ⚪ 1 `yol_paritesi` (openapi.json yok) · `sk_kabuk_sozlesme` 🟢 · ad taraması (nöbet + eklenen satırlar + commit kimliği/mesajları) **0** · Gradle `assembleDebug` **BUILD SUCCESSFUL in 1m 32s** (926 görev · `app-debug.apk` 79,6 MB, sha256 `76df5e3a47976…`; `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon`, `local.properties` yazılmadı; ardından `gradlew clean` ✓). Debug APK JS gömmez: native kanıt; JS kanıtı tsc + jest.
+**İlk ölçüm (onarımdan önce, `80f900f`):** tsc **0** · jest `Tests: 24 failed, 9 skipped, 1635 passed, 1668 total` (`Test Suites: 25 failed, 1 skipped, 84 passed`; 10 suite çalışmadan düştü → nöbet "kırık 34") · nöbet 🟢 19 · 🔴 2 (jest · `sk_ayarlar`, ikisi aynı kırmızılar) · 🟠 1 eslint **64/226 = yeni tavan** (A-12 düşürdü; taban 69/239'dan az) · ⚪ 1 `yol_paritesi` (openapi.json yok) · `sk_kabuk_sozlesme` 🟢 · ad taraması (nöbet + eklenen satırlar + commit kimliği/mesajları) **0** · Gradle `assembleDebug` **BUILD SUCCESSFUL in 1m 32s** (926 görev · `app-debug.apk` 79,6 MB, sha256 `76df5e3a47976…`; `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon`, `local.properties` yazılmadı; ardından `gradlew clean` ✓). Debug APK JS gömmez: native kanıt; JS kanıtı tsc + jest.
 
-**Kırmızıların hepsi birleşim etkileşimi; tabandan kırmızı yok** (`mesajSeti` A-2'de kapanmıştı; A-2 canlı Server testleri yerelde koştu, yeşil):
+**O anki kırmızıların hepsi birleşim etkileşimiydi; tabandan kırmızı yok** (`mesajSeti` A-2'de kapanmıştı; A-2 canlı Server testleri yerelde koştu, yeşil):
 
 | Kök | Kırık | Nerede | Önerilen onarım (sahibi) |
 |---|---|---|---|
@@ -25,13 +25,36 @@ Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazı
 | **C. `apiClient` sahtesinde `ApiClient` sınıfı yok** — `kayit.ts` 12 grubu yükler → magaza `GoldSekmesi` → `services/caravan/caravan.service.ts` modül açılışında `new ApiClient(...)` | 10 süit çalışmadan düşer | defterler dolap · sicil · kanit · kayit · ilerleme ekranlar · lonca clash · orders · rotalar · salon sozlesme · sefer uctanUca | her sahteye `ApiClient: jest.fn()` (ya da `caravan.service` sahtesi) — mekanik, 10 test dosyası |
 | **D. "bugün dürüst boş kök" iddiaları** — kardeş dilim yolu açtı | 5 test | sezon ekranlar 3 (premium kapısı → `purchaseSubscriptions` artık A-16 · convergence → `orders` artık A-20) · paket ekran 1 ("Store bundles ›" → `packs` artık A-16 `SkMagazaVitrin {sekme: packs}`) · rehber ekranlar 1 (LFA hub → `streakHub` artık A-18) | beklenen davranış dilim sahibinin (A-13 notu: "o satırlar onların işi → orkestra o dilimlere söyler") |
 
-**Karar gereken (A):** iOS'ta çekmece ONBOARDING 1.3 turuna gider; A-8 bu yolu uyanışa yalnız "Android'de o tur yok" diye bağlamıştı (A-8 › Yazılı sapmalar). A-23 o turu (iOS `Onboarding`) getirdi. Seçenekler: (1) tabanda `onboarding` yeniden `bos` → çekmece A-23 Onboarding'e (iOS paritesi; uyanış `SkUyanis` yığında kayıtlı kalır, girişi dev probe; sayaçlar 27/51'e döner, rehber testleri olduğu gibi yeşil) · (2) rehber `devralir: ['onboarding']` (aynı sonuç, taban A-8'de kalır; rehber "tabanda boş kök" testi güncellenir) · (3) A-8 kalır, rehber yolu bırakır (A-23 Onboarding çekmeceden erişilmez → eksiltme). Birleşim ajanı karar vermedi.
+**A için seçenekler (ilk raporda):** iOS'ta çekmece ONBOARDING 1.3 turuna gider; A-8 bu yolu uyanışa yalnız "Android'de o tur yok" diye bağlamıştı (A-8 › Yazılı sapmalar). A-23 o turu (iOS `Onboarding`) getirdi. Seçenekler: (1) tabanda `onboarding` yeniden `bos` → çekmece A-23 Onboarding'e (iOS paritesi; uyanış `SkUyanis` yığında kayıtlı kalır, girişi dev probe; sayaçlar 27/51'e döner, rehber testleri olduğu gibi yeşil) · (2) rehber `devralir: ['onboarding']` (aynı sonuç, taban A-8'de kalır; rehber "tabanda boş kök" testi güncellenir) · (3) A-8 kalır, rehber yolu bırakır (A-23 Onboarding çekmeceden erişilmez → eksiltme). Birleşim ajanı karar vermedi; karar aşağıda.
 
 **Ölçülemedi:** emülatör karesi / M0 yan yana (SDK'da `cmdline-tools`/AVD yok; kabuk Google girişinin arkasında) · `gfxinfo` / 120 Hz.
 
 **Not (A-13 sahibine):** `SkUyanis` yığın adı `SK_KABUK_ROTALARI`da değil → bir grup aynı adı alırsa `kayitDenetimi` görmez (bugün alan yok). `sk-sosyal` merge commit'i çakışmasız geçtiği için `Co-Authored-By` satırı taşımıyor.
 
-**İmleç:** `sk-birlesim3` (son kod commit'i `b1ff8f3` + bu DURUM commit'i) yerel, **push yok** (kırmızı). Sıradaki: A kararı → A+B+C+D onarımı (B ve C mekanik) → tam jest + nöbet → push → Reader: RN-1 (`sk-birlesim2` b3894e1) `sk`ye girince `sk` ← `sk-birlesim3`.
+### Onarım turu (orkestra kararları 10-01)
+
+**KARAR (A) — orkestra 10-01, iOS paritesi:** tabanda `onboarding` yeniden gerekçeli `bos`; çekmece ONBOARDING → A-23 `SkRehberOnboarding` (iOS çekmecesinde ONBOARDING 1.3 turuna gider, uyanış çekmecede değil — iOS'ta da `yayinda=false`, yalnız DEBUG probe). Uyanış `SkUyanis` her dünya yığınında kayıtlı kalır; Android girişi iOS `-skBeat` gibi **dev probe**: dev menüsü "uyanış probe" vuruş seçince kabuk kurulurken süreç başına bir kez iter (`esik/probe.ts` › `uyanisProbuKabukta`, `SkNavigator` › `DunyaKoku`; yalnız `__DEV__`, release değişmedi). Önceden yalnız çekmece açıyordu, karar sonrası girişsiz kalmasın diye bu bağ yazıldı. Taban sayımı yine 27/51 `e216c5f`.
+
+Değişen testler (her biri tek satır):
+- `__tests__/sk-uyanis/probe.test.tsx` (yeni) — çekmece ONBOARDING → `SkRehberOnboarding`, taban `bos` · probe vuruşu seçiliyse `SkUyanis` itilir, seçilen vuruştan başlar, bir kez; mutasyon (itme yok · bir-kez kilidi yok) ikisi de 🔴 (A)
+- `__tests__/sk-kabuk/yol.test.ts` — taban 28/50 → 27/51, birleşik 27+n/51−n, bindirme 28/50 (A)
+- `src/sk/ekranlar/ayarlar/__tests__/cekmece.test.tsx` — A-9 terminal kökü yer tutucusu (B)
+- `__tests__/sk-magaza/kayit-uctan-uca.test.tsx` — aynı (B)
+- `__tests__/sk-rehber/kabuk.test.tsx` — aynı (B)
+- `__tests__/sk-defterler/kayit.test.tsx` — aynı (B; C açılınca görüldü) + `ApiClient: jest.fn()` (C)
+- `src/sk/ekranlar/sefer/__tests__/uctanUca.test.tsx` — aynı (B; C açılınca görüldü) + `ApiClient: jest.fn()` (C)
+- `src/sk/ekranlar/lonca/__tests__/{orders,clash,rotalar}.test` · `src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx` · `__tests__/sk-salon/sozlesme.test.ts` · `__tests__/sk-defterler/{sicil,kanit,dolap}.test.tsx` — `apiClient` sahtesine `ApiClient: jest.fn()`, yalnız sınıf yüklenir, davranış yok (C; C toplam 10 dosya)
+- `src/sk/ekranlar/sezon/__tests__/ekranlar.test.tsx` — premium kapısı → `SkMagazaVitrin {sekme: packs}`, "hazır değil" duyurusu yok · convergence → `SkOrderHub` · VIP üyelik → `SkMagazaVitrin {sekme: subscriptions}` (D)
+- `src/sk/paket/__tests__/ekran.test.tsx` — "Store bundles ›" → `SkMagazaVitrin {sekme: packs}`, tek çağrı (D)
+- `__tests__/sk-rehber/ekranlar.test.tsx` — LFA hub → `SkIlerlemeStreakHub` (D)
+- `src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx` — ödüller sezon kapısı → `SkSezonHighwayPass` (D; bu dosyada C de var)
+- `__tests__/sk-defterler/dolap.test.tsx` — kavşak → `SkSezonHighwayPass`, mühür → `SkOrderHub`, 3 çağrı (D; bu dosyada C de var)
+Commit'ler: A `e216c5f` · B `af4c0a5` · C (+ iki B yer tutucusu) `28a552f` · D `577472f`.
+Not: sezon'un "mağaza hazır değil" duyuru dalı artık yalnız `packs` grubu boşken çalışır; birleşik ağaçta bu dalı süren test yok.
+
+**Son ölçüm (bu ağaç):** tsc **0** · jest `Tests: 9 skipped, 1851 passed, 1860 total` (`Test Suites: 1 skipped, 110 passed, 110 of 111 total`; iki ayrı koşu + nöbetin koşusu aynı) · ⚠ bir koşu (07:29) jest bitmeden **SIGSEGV (çıkış 139)**: V8 çöp toplayıcısında (`MarkCompactCollector` › `StackFrameIterator`, `~/Library/Logs/DiagnosticReports/node-2026-10-01-072933.ips`; node v24.14.0), test kırmızısı değil; aynı imza 09-25 ve 09-29'da da var · nöbet 🟢 **21** · 🔴 **0** · 🟠 1 eslint **64/226** (tavanda, değişmedi) · ⚪ 1 `yol_paritesi` (openapi.json yok) — çıkış 3 "YEŞİL DEĞİL (borç/ölçülemedi)", tabandaki iki kalem · `sk_kabuk_sozlesme` · `sk_ayarlar` 🟢 · ad taraması (nöbet + `b3894e1..HEAD` eklenen satırlar + commit kimliği/mesajları) **0** · Gradle bu turda koşulmadı (yalnız test + yol tablosu + `__DEV__` probe bağı; önceki `BUILD SUCCESSFUL` native ağaç aynı).
+
+**İmleç:** `sk-birlesim3` itildi (`origin/sk-birlesim3`, SHA rapor/orkestra kartında). Sıradaki: Reader RN-1 (`sk-birlesim2` b3894e1) `sk`ye girince `sk` ← `sk-birlesim3` ff. Açık: emülatör karesi (AVD) · A-13 notu (`SkUyanis` adı `SK_KABUK_ROTALARI`da değil).
 
 ## 2026-10-01 · A-14 Sosyal — World Chat · Messages · DM (dal `sk-sosyal` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-sosyal`)
 
