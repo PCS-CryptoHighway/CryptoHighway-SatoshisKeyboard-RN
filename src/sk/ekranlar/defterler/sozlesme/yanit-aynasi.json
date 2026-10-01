@@ -1,0 +1,37 @@
+{
+  "not": "Defterlerin OKUDUĞU her yanıt alanı Server kaynağında adıyla geçiyor mu (alan adı aynası, A-17). Kaynak Server `origin/sk` git show ile salt okunur. Bir alanı okuyan RN kodu buraya yazılmadan alan eklenmez; Server alanı yeniden adlandırırsa nöbet 🔴.",
+  "uclar": [
+    {
+      "uc": "GET /refinement/proving",
+      "okuyan": "src/sk/ekranlar/defterler/proving/proving.servis.ts",
+      "dosyalar": [
+        "src/features/refinement/refinement.service.ts",
+        "src/features/refinement/dusus-defteri.hesap.ts",
+        "src/content/deneme-ve-dusus-defteri/deneme-ve-dusus-defteri.icerik.ts"
+      ],
+      "alanlar": [
+        "deneme", "karsilik", "gosterilen", "senin", "bantPuan", "yuzdeGoster", "kanitDili", "kademe",
+        "acilisTarihi", "tavan", "kirpildi", "satirlar", "tarih", "itemCode", "seviye", "gosterilenOran",
+        "parsomen", "esitSeviyeKurbani", "tuttu", "kimlik", "enAzDeneme"
+      ]
+    },
+    {
+      "uc": "GET /active-intel (status==CLOSED)",
+      "okuyan": "src/sk/ekranlar/defterler/proving/proving.servis.ts",
+      "dosyalar": [
+        "src/features/leverage/activeMission/activeMission.controller.ts",
+        "prisma/schema.prisma"
+      ],
+      "alanlar": [
+        "closeReason", "closedAt", "entryPrice", "closePrice", "marginUsd", "stopLossPrice",
+        "liquidationPrice", "leverage", "direction", "symbol", "LIQUIDATION", "STOP_LOSS", "MANUAL"
+      ]
+    }
+  ],
+  "kademeler": {
+    "not": "Sunucu merdiveninin her `sayim.<x>` kimliği için RN tablosunda `proving.foot.<x>` cümlesi olmalı (ekran kademeyi sunucudan seçer).",
+    "dosya": "src/content/deneme-ve-dusus-defteri/deneme-ve-dusus-defteri.icerik.ts",
+    "onek": "sayim.",
+    "anahtarOneki": "proving.foot."
+  }
+}
