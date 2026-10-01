@@ -1,161 +1,96 @@
-import { useEffect, useCallback } from 'react';
-import { Platform, PermissionsAndroid } from 'react-native';
+/**
+ * Android push cihaz kaydı — iOS deseni (orkestra KARARI 2026-10-02; DERSLER
+ * KARAR 29(d) "iki tarafta farklı şema kırılır, tek kural" + KARAR 10).
+ *
+ * iOS `NotificationsDevicesViewModel.requestPermissionAndRegister` +
+ * `registerCurrentDevice` ile aynı dört kural:
+ *   1. Cihaz YALNIZ izin ZATEN verilmişse `/notifications/devices/register`
+ *      ile kaydedilir. İzin OKUNUR (`izinDurumu()`), asla istenmez.
+ *   2. Bildirim TERCİHİ (`/notifications/preferences`) burada HİÇ yazılmaz:
+ *      ana anahtar ve konular oyuncunundur, yalnız Ayarlar ekranından yazılır
+ *      (A-15); MARKETING yalnız açık rızayla. 1.3 kancası her senkronda
+ *      `pushEnabled = OS izni` + `ALL_TOPICS` yazıyordu (seçim ezilir,
+ *      MARKETING kendiliğinden açılır, SIGNAL düşer).
+ *   3. Açılışta sistem izin diyaloğu AÇILMAZ. İstek yalnız primer'dan, oyuncu
+ *      eylemiyle (`bildirimIzni.izinIste`); izin gelince primer
+ *      `pushCihaziniKaydet()`i çağırır (iOS `askForPermission` → granted →
+ *      `registerCurrentDevice`).
+ *   4. Değerler gerçek: saat dilimi `saatDilimi()` (A-15 ile tek kural;
+ *      yoksa alan gönderilmez) · sürüm `DeviceInfo.getVersion()` (yoksa
+ *      gönderilmez) · dil = UYGULAMA dili (iOS Y-08 `AppLocale.pushLocale`),
+ *      `ayarYereli()` → `tr-TR` | `en-US`, ikisi de Server `localeSchema`da.
+ *
+ * Kayıt oturum başına bir kez (kanca `RootNavigator`da, oturum açıkken
+ * takılı) + FCM token yenilenince. Her açılışta yeniden kaydetmek bilinçli:
+ * Server upsert'i `lastSeenAt`i tazeler ve başka cihazdan girişte devre dışı
+ * kalan token'ı yeniden etkinleştirir (iOS her kök görünüşünde kaydeder).
+ */
+import { useEffect } from 'react';
 import {
   getToken,
   getMessaging,
+  onMessage,
   onTokenRefresh,
 } from '@react-native-firebase/messaging';
 import { useQueryClient } from '@tanstack/react-query';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as RNLocalize from 'react-native-localize';
-import { useNavigation } from '@react-navigation/native';
+import DeviceInfo from 'react-native-device-info';
 
-import {
-  registerDevice,
-  updateNotificationPreferences,
-} from '../services/notification/notification.service';
-import { ALL_TOPICS } from '../services/notification/notification.types';
+import { registerDevice } from '../services/notification/notification.service';
+import type { DeviceRegisterPayload } from '../services/notification/notification.types';
+import { izinDurumu } from '../sk/ekranlar/ayarlar/bildirimIzni';
+import { ayarYereli, saatDilimi } from '../sk/ekranlar/ayarlar/dil';
 import { createUILogger } from '../utils/logger';
 import { useNotificationStore } from '../store/notificationStore';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { TerminalTabParamList } from '../navigations/types';
 
-const STORAGE_KEY_TOKEN = '@fcm_token_android_final_v1';
-const STORAGE_KEY_PERMISSION = '@push_permission_status_final_v1';
-const STORAGE_KEY_USER_ID = '@push_user_id_final_v1';
+const kaydedici = () => createUILogger('usePushNotification');
+
+/** Kayıt gövdesi — yalnız gerçek değerler; okunamayan alan gönderilmez. */
+export const cihazKaydiGovdesi = (token: string): DeviceRegisterPayload => {
+  const timezone = saatDilimi();
+  const appVersion = DeviceInfo.getVersion();
+  return {
+    token,
+    platform: 'ANDROID',
+    locale: ayarYereli(),
+    ...(timezone ? { timezone } : {}),
+    ...(appVersion ? { appVersion } : {}),
+  };
+};
+
+/**
+ * İzin ZATEN verilmişse cihazı kaydeder; değilse hiçbir istek atmaz.
+ * `token` verilmezse FCM'den okunur. Dönüş: kayıt isteği atıldı mı.
+ */
+export const pushCihaziniKaydet = async (token?: string): Promise<boolean> => {
+  try {
+    if ((await izinDurumu()) !== 'izinli') return false;
+    const fcm = token ?? (await getToken(getMessaging()));
+    if (!fcm) return false;
+    await registerDevice(cihazKaydiGovdesi(fcm));
+    kaydedici().info('[REGISTER] Android device registered');
+    return true;
+  } catch (error) {
+    kaydedici().warn('Device register failed', { error });
+    return false;
+  }
+};
 
 export const usePushNotification = (userId?: string) => {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<TerminalTabParamList>>();
   const queryClient = useQueryClient();
 
-  const getDeviceLocales = () => {
-    const rawTimezone = RNLocalize.getTimeZone();
-    let timezone = rawTimezone;
-
-    if (!timezone || !timezone.includes('/')) {
-      timezone = 'Europe/Istanbul';
-    }
-
-    const locales = RNLocalize.getLocales();
-    const locale = locales[0]?.languageTag || 'en-US';
-
-    return { timezone, locale };
-  };
-
-  const syncStateWithBackend = useCallback(
-    async (token: string | null, permissionGranted: boolean) => {
-      if (!userId) return;
-
-      try {
-        const storedToken = await AsyncStorage.getItem(STORAGE_KEY_TOKEN);
-        const storedPermission = await AsyncStorage.getItem(
-          STORAGE_KEY_PERMISSION,
-        );
-        const storedUserId = await AsyncStorage.getItem(STORAGE_KEY_USER_ID);
-
-        const currentPermissionStr = permissionGranted ? 'GRANTED' : 'DENIED';
-
-        const isStateSame =
-          token === storedToken &&
-          currentPermissionStr === storedPermission &&
-          userId === storedUserId;
-
-        if (isStateSame) return;
-
-        const { locale, timezone } = getDeviceLocales();
-
-        createUILogger('usePushNotification').info(
-          `[SYNC] Android -> User: ${userId} | Permission: ${currentPermissionStr}`,
-        );
-
-        if (token) {
-          await registerDevice({
-            token,
-            platform: 'ANDROID',
-            locale,
-            timezone,
-            appVersion: '1.0.0',
-          });
-        }
-
-        await updateNotificationPreferences({
-          pushEnabled: permissionGranted,
-          locale,
-          timezone,
-          allowedTopics: ALL_TOPICS,
-        });
-
-        if (token) await AsyncStorage.setItem(STORAGE_KEY_TOKEN, token);
-        await AsyncStorage.setItem(
-          STORAGE_KEY_PERMISSION,
-          currentPermissionStr,
-        );
-        await AsyncStorage.setItem(STORAGE_KEY_USER_ID, userId);
-
-        createUILogger('usePushNotification').info(
-          'Sync completed successfully.',
-        );
-      } catch (error) {
-        createUILogger('usePushNotification').error('Sync failed', { error });
-      }
-    },
-    [userId],
-  );
-
-  const initNotificationSetup = useCallback(async () => {
-    if (!userId) return;
-
-    try {
-      let isGranted = true;
-
-      if (Number(Platform.Version) >= 33) {
-        const granted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
-        );
-        isGranted = granted === PermissionsAndroid.RESULTS.GRANTED;
-      }
-
-      let token: string | null = null;
-
-      try {
-        token = await getToken(getMessaging());
-        createUILogger('usePushNotification').debug(
-          'Token retrieved successfully',
-        );
-      } catch (error) {
-        createUILogger('usePushNotification').warn('Failed to get FCM token', {
-          error,
-        });
-      }
-
-      await syncStateWithBackend(token, isGranted);
-    } catch (error) {
-      createUILogger('usePushNotification').error('Init failed', { error });
-    }
-  }, [userId, syncStateWithBackend]);
-
   useEffect(() => {
-    initNotificationSetup();
+    if (userId) pushCihaziniKaydet();
 
     const unsubscribeTokenRefresh = onTokenRefresh(
       getMessaging(),
       async newToken => {
         if (!userId) return;
-
-        let isGranted = true;
-        if (Number(Platform.Version) >= 33) {
-          const check = await PermissionsAndroid.check(
-            PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
-          );
-          isGranted = check;
-        }
-
-        await syncStateWithBackend(newToken, isGranted);
+        await pushCihaziniKaydet(newToken);
       },
     );
 
-    const unsubscribeOnMessage = getMessaging().onMessage(
+    const unsubscribeOnMessage = onMessage(
+      getMessaging(),
       async remoteMessage => {
         createUILogger('usePushNotification').info(
           'Foreground Message Received:',
@@ -238,5 +173,5 @@ export const usePushNotification = (userId?: string) => {
       unsubscribeTokenRefresh();
       unsubscribeOnMessage();
     };
-  }, [initNotificationSetup, userId, syncStateWithBackend, navigation, queryClient]);
+  }, [userId, queryClient]);
 };

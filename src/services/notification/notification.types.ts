@@ -56,8 +56,9 @@ export interface DeviceRegisterPayload {
   token: string;
   platform: 'ANDROID' | 'IOS' | 'WEB';
   locale: string;
-  timezone: string;
-  appVersion: string;
+  /** Okunamazsa gönderilmez (uydurma bölge yok); Server bu alanı ister → kayıt 400 düşer, loglanır. */
+  timezone?: string;
+  appVersion?: string;
 }
 
 export interface PreferencesUpdatePayload {
