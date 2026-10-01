@@ -10,11 +10,16 @@
  * `RootNavigator` `navigationKey={kabuk}` ile birini kurar (A-3).
  *
  * ═══ CH EKRANLARI ═══
- * `skCHEkranlari()` = iOS `skRotaHedefleri`nin ikizi: ekran tablosu TEK
+ * `CH_EKRANLARI` = iOS `skRotaHedefleri`nin ikizi: ekran tablosu TEK
  * yerde (Classic'in dosyalarından `import`), her dünya yığınına aynı liste.
  * `Activity` · `ModuleMain` · `ModulePro` · `LFA` itilen ekran olarak da
  * kayıtlı: CH ekranlarının kendi `navigate('ModulePro')` çağrıları SK'de
  * çökmez, Classic'teki gibi `GlobalHeader` ile gelir.
+ *
+ * ═══ GRUP EKRANLARI (A-13) ═══
+ * Dilimlerin ekranları `src/sk/ekranlar/<grup>/rotalar.ts`ten gelir
+ * (`grupEkranlari()`); yığın hepsini DÖNGÜYLE kaydeder. Yeni ekran bu dosyaya
+ * satır eklemez. Ad çakışması `kayitDenetimi` (yol.test) ile kırmızıdır.
  *
  * ⚠ KAPALI DOĞAR: `RootNavigator` bu kökü yalnız `flagsStore.kabuk === 'sk'`
  *   iken kurar; varsayılan `classic`tir (anahtar `sk_kabuk`).
@@ -22,7 +27,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator, type BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import GlobalHeader from '../components/GlobalHeader';
@@ -50,7 +55,7 @@ import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
 import { SkBosKokEkrani } from '../sk/kabuk/SkBosKok';
-import { BOS_KOK_ROTASI } from '../sk/kabuk/yol';
+import { BOS_KOK_ROTASI, SK_KOK_ROTASI, grupEkranlari, type SkChRotasi } from '../sk/ekranlar/kayit';
 import { useSkDurum } from '../sk/kabuk/durum';
 import { rdl } from '../sk/kabuk/tema';
 import { SK_DUNYALAR, type SkDunyaAdi } from '../sk/kabuk/sozlesme';
@@ -61,37 +66,47 @@ const Yigin = createNativeStackNavigator();
 const renderGlobalHeader = () => <GlobalHeader />;
 const renderKapsul = (props: BottomTabBarProps) => <SkAltNavigator {...props} />;
 
-/** Ekran tablosu TEK yerde — her dünya yığını aynı listeyi alır. */
-const skCHEkranlari = () => (
-  <>
-    <Yigin.Screen name="Activity" component={ActivityScreen} options={{ headerShown: true, header: renderGlobalHeader }} />
-    <Yigin.Screen name="ModuleMain" component={TerminalScreen} options={{ headerShown: true, header: renderGlobalHeader }} />
-    <Yigin.Screen name="ModulePro" component={ProScreen} options={{ headerShown: true, header: renderGlobalHeader }} />
-    <Yigin.Screen name="LFA" component={LFAScreen} options={{ headerShown: true, header: renderGlobalHeader }} />
-    <Yigin.Screen name="Profile" component={ProfileNavigator} />
-    <Yigin.Screen name="LockScreen" component={LockScreen} options={{ animation: 'ios_from_right' }} />
-    <Yigin.Screen name="MineRift" component={MineRift} options={{ gestureEnabled: false }} />
-    <Yigin.Screen name="LimitOrderScreen" component={LimitOrderScreen} options={{ animation: 'slide_from_right' }} />
-    <Yigin.Screen name="LastTransactionScreen" component={LastTransactionScreen} options={{ animation: 'fade', animationDuration: 150 }} />
-    <Yigin.Screen name="SwapDetailScreen" component={SwapDetailScreen} options={{ animation: 'slide_from_right' }} />
-    <Yigin.Screen name="PnlAnalysis" component={PnlAnalysis} options={{ animation: 'slide_from_right' }} />
-    <Yigin.Screen name="Leaderboard" component={LeaderboardScreen} options={{ animation: 'fade', animationDuration: 150 }} />
-    <Yigin.Screen name="MergeFall" component={MergeFallScreen} options={{ gestureEnabled: false }} />
-    <Yigin.Screen name="TradePairDetailScreen" component={TradePairDetailScreen} options={{ animation: 'slide_from_right' }} />
-    <Yigin.Screen name="CreateOrderScreen" component={CreateOrderScreen} options={{ animation: 'slide_from_bottom', presentation: 'modal' }} />
-    <Yigin.Screen name="LFAMiniScreen" component={LFAMiniScreen} options={{ animation: 'fade', animationDuration: 150 }} />
-    <Yigin.Screen name="LFALaserScreen" component={LFALaserScreen} options={{ animation: 'fade', animationDuration: 150 }} />
-    <Yigin.Screen name="LfaEquipment" component={LfaEquipmentScreen} options={{ animation: 'slide_from_right' }} />
-    {/* Android'de ekranı olmayan yolların dürüst boş kökü (çekmece satırından itilir). */}
-    <Yigin.Screen name={BOS_KOK_ROTASI} component={SkBosKokEkrani} options={{ animation: 'slide_from_right' }} />
-    <Yigin.Screen name="SkUyanis" component={SkUyanisEkrani} options={{ animation: 'fade', gestureEnabled: false }} />
-  </>
-);
+type YiginEkrani = { component: React.ComponentType<any>; options?: NativeStackNavigationOptions };
+const baslikli: NativeStackNavigationOptions = { headerShown: true, header: renderGlobalHeader };
+
+/** CH ekran tablosu TEK yerde — her dünya yığını aynı listeyi alır. Adlar `SK_CH_ROTALARI`yla tsc'de eş. */
+const CH_EKRANLARI: Record<SkChRotasi, YiginEkrani> = {
+  Activity: { component: ActivityScreen, options: baslikli },
+  ModuleMain: { component: TerminalScreen, options: baslikli },
+  ModulePro: { component: ProScreen, options: baslikli },
+  LFA: { component: LFAScreen, options: baslikli },
+  Profile: { component: ProfileNavigator },
+  LockScreen: { component: LockScreen, options: { animation: 'ios_from_right' } },
+  MineRift: { component: MineRift, options: { gestureEnabled: false } },
+  LimitOrderScreen: { component: LimitOrderScreen, options: { animation: 'slide_from_right' } },
+  LastTransactionScreen: { component: LastTransactionScreen, options: { animation: 'fade', animationDuration: 150 } },
+  SwapDetailScreen: { component: SwapDetailScreen, options: { animation: 'slide_from_right' } },
+  PnlAnalysis: { component: PnlAnalysis, options: { animation: 'slide_from_right' } },
+  Leaderboard: { component: LeaderboardScreen, options: { animation: 'fade', animationDuration: 150 } },
+  MergeFall: { component: MergeFallScreen, options: { gestureEnabled: false } },
+  TradePairDetailScreen: { component: TradePairDetailScreen, options: { animation: 'slide_from_right' } },
+  CreateOrderScreen: { component: CreateOrderScreen, options: { animation: 'slide_from_bottom', presentation: 'modal' } },
+  LFAMiniScreen: { component: LFAMiniScreen, options: { animation: 'fade', animationDuration: 150 } },
+  LFALaserScreen: { component: LFALaserScreen, options: { animation: 'fade', animationDuration: 150 } },
+  LfaEquipment: { component: LfaEquipmentScreen, options: { animation: 'slide_from_right' } },
+};
+
+/**
+ * Bir dünya yığınının itilebilen ekranları, kayıt sırasıyla: CH tablosu →
+ * grup ekranları (A-13) → Android'de ekranı olmayan yolların dürüst boş kökü
+ * (çekmece satırından itilir) → SK uyanışı (A-8, `onboarding` yolu).
+ */
+const yiginEkranlari = (): (YiginEkrani & { ad: string })[] => [
+  ...Object.entries(CH_EKRANLARI).map(([ad, e]) => ({ ad, ...e })),
+  ...grupEkranlari(),
+  { ad: BOS_KOK_ROTASI, component: SkBosKokEkrani, options: { animation: 'slide_from_right' } },
+  { ad: 'SkUyanis', component: SkUyanisEkrani, options: { animation: 'fade', gestureEnabled: false } },
+];
 
 const DunyaKoku: React.FC<{ dunya: SkDunyaAdi }> = ({ dunya }) => {
   const navigation = useNavigation();
   const kokeDon = useCallback(() => {
-    (navigation.navigate as (ad: string, p?: object) => void)(dunyaRotasi(dunya), { screen: 'SkKok' });
+    (navigation.navigate as (ad: string, p?: object) => void)(dunyaRotasi(dunya), { screen: SK_KOK_ROTASI });
   }, [navigation, dunya]);
   return <SkKabuk dunya={dunya} kokeDon={kokeDon} />;
 };
@@ -100,11 +115,13 @@ const dunyaYigini = (dunya: SkDunyaAdi) => {
   const Kok = () => <DunyaKoku dunya={dunya} />;
   const DunyaYigini = () => (
     <Yigin.Navigator
-      initialRouteName="SkKok"
+      initialRouteName={SK_KOK_ROTASI}
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: rdl().zemin } }}
     >
-      <Yigin.Screen name="SkKok" component={Kok} />
-      {skCHEkranlari()}
+      <Yigin.Screen name={SK_KOK_ROTASI} component={Kok} />
+      {yiginEkranlari().map(e => (
+        <Yigin.Screen key={e.ad} name={e.ad} component={e.component} options={e.options} />
+      ))}
     </Yigin.Navigator>
   );
   DunyaYigini.displayName = `SkDunyaYigini(${dunya})`;

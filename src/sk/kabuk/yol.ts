@@ -13,9 +13,15 @@
  * EKSİLTME YASAK (sk-kabuk2 kararı, 2026-09-30): iOS'ta olan her yol Android'de
  * de bir yere çıkar. Eski D7 süzgeci ("RN'de ekranı yoksa çip çizilmez") yol
  * çiplerinden KALKTI; yalnız `henuzYok` çipleri (iOS'ta da kapalı) çizilmez.
- * Ekran doğdukça burada `bos` → `rota` olur; kabuk kodu değişmez.
  *
- * ⚠ HER VAKA BURADA OLMAK ZORUNDA: `__tests__/sk-kabuk/yol.test.ts` 78/78 sayar.
+ * A-13 KAYIT KANCASI (2026-10-01): bu dosya TABANDIR (`YOL_TABANI`) ve dilimler
+ * ona dokunmaz. Ekran doğunca dilim kendi `src/sk/ekranlar/<grup>/rotalar.ts`
+ * dosyasına yolu yazar; `yolTablosu()` grupları tabanın üstüne bindirir
+ * (`bos` → `rota`). Kabuk kodu değişmez; grup dosyası geri alınırsa yol
+ * dürüst boş köke döner.
+ *
+ * ⚠ HER VAKA BURADA OLMAK ZORUNDA: `__tests__/sk-kabuk/yol.test.ts` 78/78 sayar,
+ *   sayıyı tablodan hesaplar ve çift kaydı (`kayitDenetimi`) kırmızı yakar.
  *   Bilinmeyen bir ad sessizce boş sayılamaz — o zaman bir ekran eklendiğinde
  *   kimse fark etmezdi.
  */
@@ -23,6 +29,7 @@ import type { NavigationProp } from '@react-navigation/native';
 import type { SkYol } from './sozlesme';
 import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 import { MODULE_REGISTRY } from '../../store/moduleStore';
+import { BOS_KOK_ROTASI, skGruplari, type SkGrupRotalari } from '../ekranlar/kayit';
 
 export type SkRnHedefi =
   | { rota: string; params?: Record<string, unknown>; /** gitmeden önce koşar (modül seçimi) */ once?: () => void }
@@ -31,8 +38,8 @@ export type SkRnHedefi =
 export type SkBosKokHedefi = { bos: string; bilgi?: string };
 type Tablo = Record<SkYol, SkRnHedefi | SkBosKokHedefi>;
 
-/** İtilen boş kökün rota adı (`SkNavigator` her dünya yığınına kaydeder). */
-export const BOS_KOK_ROTASI = 'SkBosKok';
+/** İtilen boş kökün rota adı (tanım `ekranlar/kayit.ts`te; kabuk buradan okur). */
+export { BOS_KOK_ROTASI };
 
 const profil = (screen: string): SkRnHedefi => ({ rota: 'Profile', params: { screen } });
 const modul = (m: 'item' | 'signal' | 'crypto' | 'caravan'): SkRnHedefi => ({
@@ -45,7 +52,8 @@ const kilitli = (id: keyof typeof MODULE_REGISTRY): SkRnHedefi => ({
   params: { title: MODULE_REGISTRY[id].label, subtitle: MODULE_REGISTRY[id].lockMessage },
 });
 
-export const YOL_TABLOSU: Tablo = {
+/** Taban (A-10, ölçüm 2026-09-30: 27 ekran · 51 boş kök). Dilimler buraya yazmaz. */
+export const YOL_TABANI: Tablo = {
   // ── raydakiler ────────────────────────────────────────────────────────
   activity:       { rota: 'Activity' },
   itemTerminal:   modul('item'),
@@ -134,16 +142,34 @@ export const YOL_TABLOSU: Tablo = {
   btcFall:              { bos: 'RN: SK BTC Fall ekranı yok (iOS SKBtcFallKoku)' },
 };
 
+/** Tabanın üstüne grup kayıtları: grubun yolu tabandaki cevabın yerini alır. */
+export const tabloyaBindir = (taban: Tablo, gruplar: Readonly<Record<string, SkGrupRotalari>>): Tablo => {
+  const t: Tablo = { ...taban };
+  for (const g of Object.values(gruplar)) Object.assign(t, g.yollar);
+  return t;
+};
+
+let birlesik: Tablo | undefined;
+/**
+ * 78 vakanın bugünkü cevabı (taban + gruplar). İlk okumada bir kez kurulur:
+ * grup ekranı `yolYurut`u import ettiğinde döngüsel import açılışta
+ * yarım modül okumasın diye.
+ */
+export const yolTablosu = (): Tablo => {
+  if (!birlesik) birlesik = tabloyaBindir(YOL_TABANI, skGruplari());
+  return birlesik;
+};
+
 /** RN'de bugün ekranı olan varış; boş köklü yolda `null`. */
 export const rnHedefi = (yol: SkYol): SkRnHedefi => {
-  const h = YOL_TABLOSU[yol];
+  const h = yolTablosu()[yol];
   if (!h || 'bos' in h) return null;
   return h;
 };
 
 /** Yol Android'de henüz ekransızsa boş kökün tanımı. */
 export const bosKok = (yol: SkYol): SkBosKokHedefi | undefined => {
-  const h = YOL_TABLOSU[yol];
+  const h = yolTablosu()[yol];
   return h && 'bos' in h ? h : undefined;
 };
 
