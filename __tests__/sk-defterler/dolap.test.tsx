@@ -443,7 +443,7 @@ describe('DolapEkrani', () => {
     expect(karo.props.accessibilityState?.disabled).not.toBe(true);
   });
 
-  it('varış iOS router\'ı gibi: nöbet → signal, kavşak → highwayPass, mühür → orders', async () => {
+  it('varış iOS router\'ı gibi: nöbet → signal, kavşak → highwayPass (A-19 SkSezonHighwayPass), mühür → orders (A-20 SkOrderHub) — RN-2', async () => {
     yanit({ sinyal: { data: SINYAL }, sezon: { data: SEZON }, order: { data: ORDER } });
     const r = await kur();
     const bas = async (id: string) => {
@@ -454,9 +454,10 @@ describe('DolapEkrani', () => {
     expect(mockModul).toHaveBeenCalledWith('signal');
     expect(mockGit).toHaveBeenLastCalledWith('ModuleMain', undefined);
     await bas('kavsak.3.FREE');
-    expect(mockGit).toHaveBeenLastCalledWith('SkBosKok', { yol: 'highwayPass' });
+    expect(mockGit).toHaveBeenLastCalledWith('SkSezonHighwayPass', undefined);
     await bas('muhur.crest');
-    expect(mockGit).toHaveBeenLastCalledWith('SkBosKok', { yol: 'orders' });
+    expect(mockGit).toHaveBeenLastCalledWith('SkOrderHub', undefined);
+    expect(mockGit).toHaveBeenCalledTimes(3);
   });
 
   it('boş dolap: cümle (rakam değil), karolar yine TAM çizilir; sezon kapalıysa kavşak rayı yok', async () => {

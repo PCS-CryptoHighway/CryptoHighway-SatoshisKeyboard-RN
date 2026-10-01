@@ -133,6 +133,9 @@ const kur = async (ilk: string, params?: object) => {
           ))}
           <Yigin.Screen name="SkBosKok" component={Varis} />
           <Yigin.Screen name="LFA" component={Varis} />
+          {/* RN-2 birleşimi: kardeş dilimlerin açtığı yolların kayıtlı ekran adları (A-16 mağaza · A-20 lonca). */}
+          <Yigin.Screen name="SkMagazaVitrin" component={Varis} />
+          <Yigin.Screen name="SkOrderHub" component={Varis} />
         </Yigin.Navigator>
       </NavigationContainer>,
     );
@@ -274,12 +277,14 @@ describe('Highway Pass', () => {
     expect(metin(r, 'sezon-duyuru-baslik')).toBe('Nothing to collect');
   });
 
-  it('premium kapısı: paket ekranı Android\'de yokken mağazaya itilmez, sebep söylenir', async () => {
+  it('premium kapısı: `packs` yolu A-16 mağazasında → SkMagazaVitrin { sekme: packs }; "hazır değil" duyurusu yok (RN-2)', async () => {
     sunucu({ '/season/home': () => ok(EV) });
     const r = await kur('SkSezonHighwayPass');
     await bas(r, 'pass-premium-dugme');
     expect(var_(r, 'varis-SkBosKok')).toBe(false);
-    expect(metin(r, 'sezon-duyuru-baslik')).toBe('Unlock Premium Pass');
+    expect(var_(r, 'varis-SkMagazaVitrin')).toBe(true);
+    expect(metin(r, 'varis-params')).toBe('{"sekme":"packs"}');
+    expect(metin(r, 'sezon-duyuru-baslik')).toBe('');
   });
 
   it('ilk görüş sessiz; kayıtlı kademe aşılınca TIER duyurusu', async () => {
@@ -320,12 +325,13 @@ describe('Live Events takvimi', () => {
     expect(var_(r, 'takvim-kosan-yok')).toBe(false);
   });
 
-  it('convergence → Order Hub yolu (bugün dürüst boş kök); normal kart → detay', async () => {
+  it('convergence → Order Hub yolu: A-20 lonca ekranı SkOrderHub (RN-2; boş kök değil)', async () => {
     sunucu({ '/events/calendar': () => ok(TAKVIM), '/season/home': () => ok(EV) });
     const r = await kur('SkSezonLiveEvents');
     await bas(r, 'takvim-kart-convergence');
-    expect(var_(r, 'varis-SkBosKok')).toBe(true);
-    expect(metin(r, 'varis-params')).toBe('{"yol":"orders"}');
+    expect(var_(r, 'varis-SkBosKok')).toBe(false);
+    expect(var_(r, 'varis-SkOrderHub')).toBe(true);
+    expect(metin(r, 'varis-params')).toBe('{}');
   });
 
   it('kart → SkSezonLiveEventDetail { code }', async () => {
@@ -512,7 +518,10 @@ describe('VIP', () => {
     expect(var_(r, 'vip-perk-odenek')).toBe(false);
     expect(var_(r, 'vip-guardrail')).toBe(true);
     await bas(r, 'vip-uyelik');
-    expect(metin(r, 'varis-params')).toBe('{"yol":"purchaseSubscriptions"}');
+    // RN-2: `purchaseSubscriptions` A-16 mağazasının abonelik sekmesi (boş kök değil).
+    expect(var_(r, 'varis-SkBosKok')).toBe(false);
+    expect(var_(r, 'varis-SkMagazaVitrin')).toBe(true);
+    expect(metin(r, 'varis-params')).toBe('{"sekme":"subscriptions"}');
   });
 
   it('zirve kademede MAX TIER bandı; perkler aktifken üyelik kapısı yok', async () => {

@@ -362,9 +362,10 @@ describe('defter ve mağaza satırı', () => {
     expect(r.root.findAll(n => typeof n.props.testID === 'string' && n.props.testID.startsWith('sk-paket-defter-rn-') && typeof n.type === 'string')).toHaveLength(6);
     expect(metinler(r)).toEqual(expect.arrayContaining(['Neon Keycaps', 'roll 4321 · nonce 7 · sold back']));
   });
-  it('"Store bundles ›" kabuğun packs yoluna gider (bugün dürüst boş kök)', async () => {
+  it('"Store bundles ›" kabuğun packs yoluna gider: A-16 mağazası SkMagazaVitrin { sekme: packs } (RN-2; boş kök değil)', async () => {
     const { r } = await kur(HAZIR);
     await bas(r, 'sk-paket-magaza');
-    expect(mockNavigate).toHaveBeenCalledWith('SkBosKok', { yol: 'packs' });
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+    expect(mockNavigate).toHaveBeenCalledWith('SkMagazaVitrin', { sekme: 'packs' });
   });
 });

@@ -56,6 +56,8 @@ const HEDEFLER: [string, string][] = [
   ['Leaderboard', 'h-leaderboards'],
   ['Profile', 'h-profile'],
   [BOS_KOK_ROTASI, 'h-bos-kok'],
+  // RN-2 birleşimi: `streakHub` A-18 ilerleme grubunun ekranına açıldı.
+  ['SkIlerlemeStreakHub', 'h-streakHub'],
 ];
 const HEDEF_EKRANLARI = Object.fromEntries(HEDEFLER.map(([ad, id]) => [ad, hedef(id)]));
 
@@ -133,13 +135,13 @@ test('Hub: beş rehber sırayla açılır ve kapanır; Tier rehberinde ölü "Fo
   expect(aktifRota()).toBe('Kok');
 });
 
-test('LFA mod kartı: her mod kendi yoluna; Information (bu sayfa) gezinmez; ekransız yol dürüst boş köke', async () => {
+test('LFA mod kartı: her mod kendi yoluna; Information (bu sayfa) gezinmez; hub → A-18 SkIlerlemeStreakHub (RN-2)', async () => {
   const durumlar: [string, string, string | null][] = [
     ['core', 'LFAMiniScreen', null],
     ['laser', 'LFALaserScreen', null],
     ['equipment', 'LfaEquipment', null],
     ['rank', 'Leaderboard', null],
-    ['hub', BOS_KOK_ROTASI, 'streakHub'],
+    ['hub', 'SkIlerlemeStreakHub', null],
     ['information', REHBER_ROTASI, null],
   ];
   for (const [mod, rota, bosYol] of durumlar) {

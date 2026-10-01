@@ -64,6 +64,8 @@ const kur = async (ilk: string) => {
             ))}
             <Yigin.Screen name="LFAMiniScreen" component={bos('hedef-lfa')} />
             <Yigin.Screen name={BOS_KOK_ROTASI} component={bos('hedef-bos-kok')} />
+            {/* RN-2 birleşimi: `highwayPass` A-19 sezon grubunun ekranına açıldı. */}
+            <Yigin.Screen name="SkSezonHighwayPass" component={bos('hedef-sezon-highway-pass')} />
           </Yigin.Navigator>
         </NavigationContainer>
       </QueryClientProvider>,
@@ -340,13 +342,14 @@ describe('REWARDS', () => {
     await bas(r, 'oduller-kapi-lfa');
     expect(var_(r, 'hedef-lfa')).toBe(true);
   });
-  it('boş + sezon AÇIK → kapı Highway Pass (Android\'de bugün dürüst boş kök)', async () => {
+  it('boş + sezon AÇIK → kapı Highway Pass: A-19 SkSezonHighwayPass (RN-2; boş kök değil)', async () => {
     mockYanitlar['GET /rewards/campaigns/active'] = { data: [] };
     mockYanitlar['GET /season/home'] = { data: { available: true } };
     const r = await kur(ILERLEME_ROTALARI.rewards);
     expect(var_(r, 'oduller-kapi-sezon')).toBe(true);
     await bas(r, 'oduller-kapi-sezon');
-    expect(var_(r, 'hedef-bos-kok')).toBe(true);
+    expect(var_(r, 'hedef-bos-kok')).toBe(false);
+    expect(var_(r, 'hedef-sezon-highway-pass')).toBe(true);
   });
   it('kampanya: tutar kısaltılmaz · "TO 500" · bitti etiketi', async () => {
     mockYanitlar['GET /rewards/campaigns/active'] = {
