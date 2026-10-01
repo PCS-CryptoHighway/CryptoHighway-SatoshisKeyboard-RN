@@ -51,7 +51,7 @@
     "The open fee is 0.1% of the $5,000 fill, $5; the close fee is 0.1% again. The live card shows what you paid to open.",
     "The result card breaks it down: what the market gave, the costs, the net, and the move BTC needed to break even."
    ],
-   "prototip": "First Strike’s fee is 0.1% per fill. Price impact, slippage and borrow use in-game parameters shaped like Jupiter Perps.",
+   "prototip": "First Strike’s fee is 0.1% per fill. Price impact, slippage and borrow use in-game parameters shaped like an on-chain perps exchange.",
    "dengeler": [
     "With real costs, a small move in your favor can still end as a loss: BTC has to pass the break-even move first."
    ]
