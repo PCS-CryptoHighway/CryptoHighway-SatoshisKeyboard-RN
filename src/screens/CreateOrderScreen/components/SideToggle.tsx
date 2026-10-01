@@ -1,44 +1,50 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 type SideToggleProps = {
   side: 'LONG' | 'SHORT';
   onSelect: (side: 'LONG' | 'SHORT') => void;
 };
 
-const SideToggle = ({ side, onSelect }: SideToggleProps) => (
-  <View style={styles.container}>
-    <Pressable
-      style={[styles.tab, side === 'SHORT' && styles.tabActiveShort]}
-      onPress={() => onSelect('SHORT')}
-    >
-      <Text style={[styles.label, side === 'SHORT' && styles.labelActiveShort]}>
-        Short
-      </Text>
-    </Pressable>
-    <Pressable
-      style={[styles.tab, side === 'LONG' && styles.tabActiveLong]}
-      onPress={() => onSelect('LONG')}
-    >
-      <Text style={[styles.label, side === 'LONG' && styles.labelActiveLong]}>
-        Long
-      </Text>
-    </Pressable>
-  </View>
-);
+const SideToggle = ({ side, onSelect }: SideToggleProps) => {
+  const styles = useStyles();
+  return (
+    <View style={styles.container}>
+      <Pressable
+        style={[styles.tab, side === 'SHORT' && styles.tabActiveShort]}
+        onPress={() => onSelect('SHORT')}
+      >
+        <Text
+          style={[styles.label, side === 'SHORT' && styles.labelActiveShort]}
+        >
+          Short
+        </Text>
+      </Pressable>
+      <Pressable
+        style={[styles.tab, side === 'LONG' && styles.tabActiveLong]}
+        onPress={() => onSelect('LONG')}
+      >
+        <Text style={[styles.label, side === 'LONG' && styles.labelActiveLong]}>
+          Long
+        </Text>
+      </Pressable>
+    </View>
+  );
+};
 
 export default React.memo(SideToggle);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     borderRadius: moderateScale(12),
     padding: moderateScale(4),
   },
@@ -50,20 +56,20 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(10),
   },
   tabActiveLong: {
-    backgroundColor: COLORS.tradeBuy,
+    backgroundColor: r('kazanc', K.tradeBuy),
   },
   tabActiveShort: {
-    backgroundColor: COLORS.tradeSell,
+    backgroundColor: r('zarar', K.tradeSell),
   },
   label: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(15),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   labelActiveLong: {
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   labelActiveShort: {
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

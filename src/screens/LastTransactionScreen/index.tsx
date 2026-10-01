@@ -2,7 +2,6 @@ import React from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   FlatList,
   ActivityIndicator,
   Pressable,
@@ -18,7 +17,8 @@ import { useTranslation } from 'react-i18next';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import Filter from './components/Filter';
 import { LastTransactionFilterType, TimeOrderFilterType } from './types';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import Swap from './components/Swap';
 import TimeCard from './components/TimeCard';
 import {
@@ -36,6 +36,8 @@ import 'dayjs/locale/tr';
 import 'dayjs/locale/en';
 
 const LastTransactionScreen = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { top } = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
   const { goBack, navigateTo } = useAppNavigation();
@@ -297,7 +299,7 @@ const LastTransactionScreen = () => {
 
       {isLoading && !(filter === 'time' ? filteredOrders.length : allTrades.length) ? (
         <View style={styles.center}>
-          <ActivityIndicator color={COLORS.cyan} />
+          <ActivityIndicator color={r('vurgu', K.cyan)} />
         </View>
       ) : filter === 'time' ? (
         <FlatList
@@ -314,7 +316,10 @@ const LastTransactionScreen = () => {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             isFetchingNextOrders ? (
-              <ActivityIndicator color={COLORS.cyan} style={styles.footerLoader} />
+              <ActivityIndicator
+                color={r('vurgu', K.cyan)}
+                style={styles.footerLoader}
+              />
             ) : null
           }
         />
@@ -333,7 +338,10 @@ const LastTransactionScreen = () => {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             isFetchingNextTrades ? (
-              <ActivityIndicator color={COLORS.cyan} style={styles.footerLoader} />
+              <ActivityIndicator
+                color={r('vurgu', K.cyan)}
+                style={styles.footerLoader}
+              />
             ) : null
           }
         />
@@ -344,20 +352,20 @@ const LastTransactionScreen = () => {
 
 export default LastTransactionScreen;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
-    backgroundColor: COLORS.surface2Active,
+    backgroundColor: r('zemin', K.surface2Active),
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('cizgi', K.white5),
     marginHorizontal: -horizontalScale(16),
     marginBottom: verticalScale(16),
   },
   sectionHeader: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(13),
     fontFamily: 'Inter-SemiBold',
     marginBottom: verticalScale(12),
@@ -388,19 +396,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(9),
     borderRadius: moderateScale(24),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   secondaryFilterItemFocused: {
     borderWidth: 1,
-    borderColor: COLORS.cyan20,
-    backgroundColor: COLORS.cyan5,
+    borderColor: r('vurgu', K.cyan20, 0.2),
+    backgroundColor: r('vurgu', K.cyan5, 0.05),
   },
   secondaryFilterText: {
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-SemiBold',
   },
   secondaryFilterTextFocused: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

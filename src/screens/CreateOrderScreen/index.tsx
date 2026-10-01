@@ -5,7 +5,6 @@ import {
   ScrollView,
   Pressable,
   ActivityIndicator,
-  StyleSheet,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -20,7 +19,8 @@ import OrderSummaryRow from './components/OrderSummaryRow';
 import { useCreateOrder } from './hooks/useCreateOrder';
 import { useOpenOrderStore } from '../../store/openOrderStore';
 import { MainStackParamList } from '../../navigations/types';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -30,6 +30,8 @@ import {
 type CreateOrderRouteProp = RouteProp<MainStackParamList, 'CreateOrderScreen'>;
 
 const CreateOrderScreen = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { top, bottom } = useSafeAreaInsets();
   const { params } = useRoute<CreateOrderRouteProp>();
   const { symbol, initialSide } = params;
@@ -68,7 +70,7 @@ const CreateOrderScreen = () => {
   }, [stats.currentPrice, handleNumpadPress]);
 
   const isLong = side === 'LONG';
-  const submitBg = isLong ? COLORS.tradeBuy : COLORS.tradeSell;
+  const submitBg = isLong ? r('kazanc', K.tradeBuy) : r('zarar', K.tradeSell);
   const baseAsset = /USDT|USDC|BUSD$/i.test(symbol)
     ? symbol.replace(/USDT|USDC|BUSD$/i, '')
     : symbol.toUpperCase();
@@ -78,7 +80,12 @@ const CreateOrderScreen = () => {
       {/* Header */}
       <View style={styles.header}>
         <Pressable onPress={goBack} hitSlop={8}>
-          <Icon name="arrow-left" height={20} width={20} color={COLORS.white} />
+          <Icon
+            name="arrow-left"
+            height={20}
+            width={20}
+            color={r('metin', K.white)}
+          />
         </Pressable>
         <CoinIcon symbol={symbol} size={22} />
         <Text style={styles.headerTitle}>{baseAsset} / USDT</Text>
@@ -141,7 +148,7 @@ const CreateOrderScreen = () => {
           disabled={isSubmitting || isLimitPriceMissing}
         >
           {isSubmitting ? (
-            <ActivityIndicator color={COLORS.white} />
+            <ActivityIndicator color={r('metin', K.white)} />
           ) : (
             <Text style={styles.submitLabel}>
               {isLong ? 'Open Long' : 'Open Short'}
@@ -155,10 +162,10 @@ const CreateOrderScreen = () => {
 
 export default CreateOrderScreen;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.black2,
+    backgroundColor: r('zemin', K.black2),
   },
   header: {
     flexDirection: 'row',
@@ -170,7 +177,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(18),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   scrollContent: {
     paddingHorizontal: horizontalScale(16),
@@ -180,7 +187,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(16),
     paddingTop: verticalScale(12),
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
+    borderTopColor: r('cizgi', K.white10),
   },
   submitButton: {
     height: verticalScale(52),
@@ -191,6 +198,6 @@ const styles = StyleSheet.create({
   submitLabel: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(16),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

@@ -1,20 +1,21 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { View } from 'react-native';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import Action from './Action';
 import Header from './Header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import OrderSummary from './OrderSummary';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import LimitForm from './LimitForm';
 import Spacer from '../../components/Spacer';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { useMarketSnapshot } from '../../hook/marketplace/marketplace.hook';
 const LimitOrderScreen = () => {
-  const { theme } = useTheme();
-  const backgroundColor = theme.colors.background2;
+  const r = useRenk();
+  const styles = useStyles();
+  const backgroundColor = r('zemin', K.black2);
   const { goBack } = useAppNavigation();
   const { top } = useSafeAreaInsets();
 
@@ -68,7 +69,7 @@ const LimitOrderScreen = () => {
 
 export default LimitOrderScreen;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
   },
@@ -79,6 +80,6 @@ const styles = StyleSheet.create({
     marginVertical: verticalScale(28),
     marginHorizontal: horizontalScale(24),
     height: horizontalScale(1),
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('cizgi', K.white10),
   },
-});
+}));

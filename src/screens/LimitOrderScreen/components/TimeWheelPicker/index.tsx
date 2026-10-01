@@ -7,7 +7,7 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import styles from './styles';
+import useStyles from './styles';
 
 interface TimeWheelPickerProps {
   min: number;
@@ -26,6 +26,7 @@ const TimeWheelPicker = ({
   label,
   onChange,
 }: TimeWheelPickerProps) => {
+  const styles = useStyles();
   const translateY = useSharedValue(0);
 
   const clamp = useCallback(

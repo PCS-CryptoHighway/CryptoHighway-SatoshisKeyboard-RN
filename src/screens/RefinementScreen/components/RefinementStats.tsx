@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { styles } from '../styles';
+import { useStyles } from '../styles';
 import {
   ItemStatBlueprint,
   RefinementPreview,
@@ -20,6 +20,7 @@ const RefinementStats: React.FC<Props> = ({
   blueprint,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
 
   if (!preview) {
     if (isLoading) {

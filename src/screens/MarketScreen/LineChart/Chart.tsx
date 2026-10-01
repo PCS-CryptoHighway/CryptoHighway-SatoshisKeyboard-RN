@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { useCoinStore } from '../../../store/coinStore';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -7,7 +7,8 @@ import {
   verticalScale,
   moderateScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { PazarAraligi } from '../../../providers/Price/araliklar';
 import FiyatGrafigi, {
   GrafikGorunumu,
@@ -31,29 +32,30 @@ const GORUNEN_CUBUK: Partial<Record<PazarAraligi, number>> = {
  */
 const Chart: React.FC<ChartProps> = ({ interval, symbol }) => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const globalSelectedCoin = useCoinStore(state => state.selectedCoin);
   const selectedCoin = symbol || globalSelectedCoin;
 
   const isDark = theme.mode === 'dark';
-  const cizgi = theme.colors.primary;
   const gorunum = useMemo<GrafikGorunumu>(
     () => ({
-      arkaPlan: isDark ? '#0D0D0D' : '#FFFFFF',
-      yazi: isDark ? '#9CA3AF' : '#6B7280',
-      izgara: isDark ? '#1F1F1F' : '#E5E7EB',
-      cizgi,
-      alanUst: `${cizgi}33`,
-      alanAlt: `${cizgi}00`,
-      artis: COLORS.tradeBuy,
-      dusus: COLORS.tradeSell,
-      artiIsaret: isDark ? '#4B5563' : '#9CA3AF',
+      arkaPlan: isDark ? r('derinlik', K.h0D0D0D) : r('derinlik', K.white),
+      yazi: isDark ? r('soluk', K.h9CA3AF) : r('soluk', K.h6B7280),
+      izgara: isDark ? r('cizgi', K.h1F1F1F) : r('cizgi', K.hE5E7EB),
+      cizgi: r('vurgu', K.cyan),
+      alanUst: r('vurgu', K.cyan + '33', 0.2),
+      alanAlt: r('vurgu', K.cyan + '00', 0),
+      artis: r('kazanc', K.tradeBuy),
+      dusus: r('zarar', K.tradeSell),
+      artiIsaret: isDark ? r('soluk', K.h4B5563) : r('soluk', K.h9CA3AF),
       egri: false,
       yaziTipi: "'DM Sans', sans-serif",
       yaziBoyu: 12,
       sagBosluk: 5,
       gorunenCubuk: GORUNEN_CUBUK[interval] ?? null,
     }),
-    [isDark, cizgi, interval],
+    [isDark, r, interval],
   );
 
   return (
@@ -65,13 +67,13 @@ const Chart: React.FC<ChartProps> = ({ interval, symbol }) => {
 
 export default Chart;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     height: verticalScale(240),
     width: horizontalScale(360),
-    backgroundColor: COLORS.surfaceDark2,
+    backgroundColor: r('derinlik', K.surfaceDark2),
     borderRadius: moderateScale(8),
     overflow: 'hidden',
     position: 'relative',
   },
-});
+}));

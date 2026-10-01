@@ -5,7 +5,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { formatNumberShort } from '../../../utils/price';
 
 const MAX_MARGIN_DIGITS = 12;
@@ -37,7 +38,7 @@ const MarginInput = ({
   onChange,
   currency = 'USD',
 }: MarginInputProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const [isFocused, setIsFocused] = useState(false);
 
   const displayValue = useMemo(() => {
@@ -62,7 +63,7 @@ const MarginInput = ({
     <View
       style={[
         styles.container,
-        { backgroundColor: theme.colors.surfaceVariant },
+        { backgroundColor: r('girdi', K.surfaceDark4) },
       ]}
     >
       <TextInput
@@ -71,11 +72,11 @@ const MarginInput = ({
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         keyboardType="number-pad"
-        style={[styles.input, { color: theme.colors.onBackground }]}
+        style={[styles.input, { color: r('metin', K.white2) }]}
       />
 
       {/* Right Currency Symbol */}
-      <Text style={[styles.currency, { color: theme.colors.text.muted2 }]}>
+      <Text style={[styles.currency, { color: r('soluk', K.textMutedDark2) }]}>
         {currency}
       </Text>
     </View>

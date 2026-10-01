@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -25,7 +26,7 @@ export const CoinCard: React.FC<CoinCardProps> = ({
   onToggleFavorite,
   onPress,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   // Fiyat canlı (Server WS); 24 sa değişim ve hacim `/market/tickers`ten.
   const canli = useLiveTicker(item.symbol);
   const yuzde = item.priceChangePercentage24h;
@@ -44,26 +45,32 @@ export const CoinCard: React.FC<CoinCardProps> = ({
             <StarIconFill
               width={24}
               height={24}
-              color={theme.colors.secondary}
+              color={r('amber', K.secondary)}
             />
           ) : (
-            <StarIcon width={24} height={24} color={theme.colors.text.muted} />
+            <StarIcon
+              width={24}
+              height={24}
+              color={r('soluk', K.textMutedDark)}
+            />
           )}
         </Pressable>
         <View style={styles.symbolInfo}>
           <Text
-            style={[styles.symbolText, { color: theme.colors.onBackground }]}
+            style={[styles.symbolText, { color: r('metin', K.white2) }]}
           >
             {baseSymbol + '/' + 'USDT'}
           </Text>
-          <Text style={[styles.volumeText, { color: theme.colors.text.muted }]}>
+          <Text
+            style={[styles.volumeText, { color: r('soluk', K.textMutedDark) }]}
+          >
             Vol: {item.totalVolume !== null ? `$${formatNumberShort(item.totalVolume)}` : '-'}
           </Text>
         </View>
       </View>
 
       <View style={styles.rightSection}>
-        <Text style={[styles.priceText, { color: theme.colors.onBackground }]}>
+        <Text style={[styles.priceText, { color: r('metin', K.white2) }]}>
           {canli.formattedPrice}
         </Text>
         <Text
@@ -71,8 +78,8 @@ export const CoinCard: React.FC<CoinCardProps> = ({
             styles.pnlText,
             {
               color: isPositive
-                ? theme.colors.tradeBuy
-                : theme.colors.tradeSell,
+                ? r('kazanc', K.tradeBuy)
+                : r('zarar', K.tradeSell),
             },
           ]}
         >

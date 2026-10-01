@@ -2,7 +2,8 @@ import React, { useMemo, useState, useCallback, useRef } from 'react';
 import { View } from 'react-native';
 import styles from './styles';
 import SubHeader from '../../components/SubHeader';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import ActionPanel from './Action';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
@@ -15,7 +16,7 @@ import Chart from './LineChart/Chart';
 import { useScreenRefresh } from '../../store/refreshStore';
 
 const MarketScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const listRef = useRef<TradeListHandle>(null);
   const [tradeFilter, setTradeFilter] = useState<
     'positions' | 'orders' | 'trades'
@@ -79,9 +80,7 @@ const MarketScreen = () => {
   }, [tradeFilter]);
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <SubHeader style={{ paddingLeft: horizontalScale(16) }} pool="MARKET" />
       <View style={[styles.screen]}>
         <View style={styles.listContainer}>

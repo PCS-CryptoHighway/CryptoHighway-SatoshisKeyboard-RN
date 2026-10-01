@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 type OrderSummaryRowProps = {
   symbol: string;
@@ -26,6 +27,7 @@ const OrderSummaryRow = ({
   currentPrice,
   estLiqPrice,
 }: OrderSummaryRowProps) => {
+  const styles = useStyles();
   const positionSize = useMemo(() => {
     const margin = parseFloat(marginUsd) || 0;
     return (margin * leverage).toFixed(2);
@@ -73,11 +75,11 @@ const OrderSummaryRow = ({
 
 export default React.memo(OrderSummaryRow);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(14),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(16),
   },
   row: {
@@ -88,19 +90,19 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('cizgi', K.white10),
   },
   rowLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   rowValue: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   liqValue: {
-    color: COLORS.tradeSell,
+    color: r('zarar', K.tradeSell),
   },
-});
+}));

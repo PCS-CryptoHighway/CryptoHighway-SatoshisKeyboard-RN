@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { InfoRow, baseTradeCardStyles } from './BaseTradeCard';
+import { InfoRow, useBaseTradeCardStyles } from './BaseTradeCard';
 import { CurrentPriceRow } from './CurrentPriceRow';
 import { formatSmartPrice } from '../../../utils/formatter';
 
@@ -24,6 +24,7 @@ export const PositionBody: React.FC<PositionBodyProps> = ({
   stopLossPrice,
   harvested,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View>
       <PositionUpperBody size={size} marginUsd={marginUsd} />
@@ -49,6 +50,7 @@ export const PositionUpperBody: React.FC<PositionUpperBodyProps> = ({
   size,
   marginUsd,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View style={baseTradeCardStyles.block}>
       <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
@@ -74,6 +76,7 @@ export const PositionLowerBody: React.FC<PositionLowerBodyProps> = ({
   stopLossPrice,
   harvested,
 }) => {
+  const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View style={baseTradeCardStyles.block}>
       <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />
