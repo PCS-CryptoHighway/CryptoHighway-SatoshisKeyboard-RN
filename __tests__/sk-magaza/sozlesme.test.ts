@@ -7,17 +7,17 @@
  *     `uret.mjs --server <kök> --dogrula`, Server `sk` @ 07838f36).
  *  3. Sabit adlar Server'dakiyle aynı: H2O kapısının iki bayrağı ve kaynağı,
  *     kurucu/başlangıç paket anahtarları.
- *  4. Kayıt (A-13 biçimi): dört yol geçerli `SKYol`, bugün `yol.ts`te BOŞ KÖK
- *     (kancaya bağlanınca rota olur), iki ekran adı benzersiz.
+ *  4. Kayıt (A-13 kancası): `kayitDenetimi` temiz; dört yol tabanda BOŞ KÖK,
+ *     birleşik tabloda mağazanın ekranına gider; ekran adları `Sk<Grup>…`.
  */
 import fs from 'fs';
 import path from 'path';
 
 jest.mock('i18next', () => ({ language: 'en' }));
-jest.mock('../../src/sk/ekranlar/magaza/MagazaEkrani', () => ({ MagazaEkrani: () => null, MAGAZA_ROTASI: 'SkMagaza' }));
+jest.mock('../../src/sk/ekranlar/magaza/MagazaEkrani', () => ({ MagazaEkrani: () => null, MAGAZA_ROTASI: 'SkMagazaVitrin' }));
 jest.mock('../../src/sk/ekranlar/magaza/AbonelikDurumuEkrani', () => ({
   AbonelikDurumuEkrani: () => null,
-  ABONELIK_DURUMU_ROTASI: 'SkAbonelikDurumu',
+  ABONELIK_DURUMU_ROTASI: 'SkMagazaUyelik',
 }));
 jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   useTerminalStore: Object.assign(() => undefined, { getState: () => ({ setActiveModule: jest.fn() }) }),
@@ -31,11 +31,12 @@ import {
   OKUNAN_ALANLAR,
 } from '../../src/sk/ekranlar/magaza/sozlesme';
 import { BASLANGIC_ANAHTARI, KURUCU_ANAHTARI } from '../../src/sk/ekranlar/magaza/kurallar';
-import kayit from '../../src/sk/ekranlar/magaza/rotalar';
+import { rotalar as magazaKaydi } from '../../src/sk/ekranlar/magaza/rotalar';
+import { kayitDenetimi, skGruplari } from '../../src/sk/ekranlar/kayit';
 import { SK_YOLLAR } from '../../src/sk/kabuk/sozlesme';
-import { bosKok, rnHedefi } from '../../src/sk/kabuk/yol';
+import { YOL_TABANI, rnHedefi } from '../../src/sk/kabuk/yol';
 
-const rotalar = JSON.parse(
+const sunucuRotalari = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, '../../src/services/__contract__/server-rotalar.json'), 'utf8'),
 ) as { rotalar: Array<{ key: string }> };
 const ayna = JSON.parse(
@@ -48,7 +49,7 @@ const ayna = JSON.parse(
 };
 
 describe('uçlar Server rota tablosunda', () => {
-  const anahtarlar = new Set(rotalar.rotalar.map(r => r.key));
+  const anahtarlar = new Set(sunucuRotalari.rotalar.map(r => r.key));
   it.each([...MAGAZA_UCLARI, ...A4_UCLARI])('%s', uc => {
     expect(anahtarlar.has(uc)).toBe(true);
   });
@@ -80,22 +81,24 @@ describe('sabit adlar Server ile aynı', () => {
   });
 });
 
-describe('kayıt (A-13 kancasının biçimi)', () => {
-  it('dört yol geçerli SKYol ve bugün yol.ts\'te boş kök (kanca bağlanınca rota olur)', () => {
-    const yollar = Object.keys(kayit.yollar).sort();
+describe('kayıt (A-13 kancası)', () => {
+  it('A-13 denetimi temiz (çift yol/ekran, kayıtsız rota, kabuk adı yok)', () => {
+    expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+  });
+  it('dört yol: tabanda boş kök → birleşik tabloda mağaza ekranı (sekme parametresiyle)', () => {
+    const yollar = Object.keys(magazaKaydi.yollar).sort();
     expect(yollar).toEqual(['packs', 'purchaseGold', 'purchaseSubscriptions', 'subscriptionStatus']);
     for (const y of yollar) {
       expect(SK_YOLLAR).toContain(y);
-      expect(bosKok(y as never)).toBeDefined();
-      expect(rnHedefi(y as never)).toBeNull();
+      expect(YOL_TABANI[y as never]).toHaveProperty('bos');
     }
+    expect(rnHedefi('purchaseGold' as never)).toMatchObject({ rota: 'SkMagazaVitrin', params: { sekme: 'gold' } });
+    expect(rnHedefi('packs' as never)).toMatchObject({ rota: 'SkMagazaVitrin', params: { sekme: 'packs' } });
+    expect(rnHedefi('purchaseSubscriptions' as never)).toMatchObject({ rota: 'SkMagazaVitrin', params: { sekme: 'subscriptions' } });
+    expect(rnHedefi('subscriptionStatus' as never)).toMatchObject({ rota: 'SkMagazaUyelik' });
   });
-  it('her yol kaydın kendi ekranına gider; ekran adları benzersiz', () => {
-    const adlar = kayit.ekranlar.map(e => e.ad);
-    expect(new Set(adlar).size).toBe(adlar.length);
-    for (const h of Object.values(kayit.yollar)) expect(adlar).toContain(h.rota);
-    expect(kayit.yollar.purchaseGold.params).toEqual({ sekme: 'gold' });
-    expect(kayit.yollar.packs.params).toEqual({ sekme: 'packs' });
-    expect(kayit.yollar.purchaseSubscriptions.params).toEqual({ sekme: 'subscriptions' });
+  it('ekran adları A-13 önerisiyle (`SkMagaza…`) ve benzersiz', () => {
+    const adlar = magazaKaydi.ekranlar.map(e => e.ad);
+    expect(adlar).toEqual(['SkMagazaVitrin', 'SkMagazaUyelik']);
   });
 });

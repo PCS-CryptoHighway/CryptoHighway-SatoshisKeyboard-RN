@@ -1,8 +1,88 @@
 # DURUM — RN (2.0 hattı)
 
-## 2026-10-01 · A-16 MAĞAZA (dal `sk-magaza` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-magaza`) — DEVAM EDİYOR
+## 2026-10-01 · A-16 MAĞAZA (dal `sk-magaza` ← `origin/sk-birlesim2` @ `b3894e1` + `origin/sk-kayit` @ `989b420`, worktree `RN-magaza`)
 
-**Adım 1 (commit):** `src/sk/ekranlar/magaza/**` — mağaza (Abonelik · Gold + H2O · Paketler) + üyelik durumu + A-13 biçiminde `rotalar.ts`; dil tablosu iOS'tan (194 anahtar), Server aynası. `tsc` 0 · `__tests__/sk-magaza` 76/76. **Sıradaki:** tam jest + nöbetler · yerel mock adapter `POST /purchases` kanıtı (kendi test DB'si) · DURUM son hâli · push.
+iOS `View/Main/Purchase/PurchaseScreen` (3.320 satır) ve `SubscriptionStatus` (571) Android'de; iOS `origin/sk` @ 4e6228de, Server `sk` @ 07838f36 **salt okundu** (`git archive` → scratchpad). Sahiplik yalnız `src/sk/ekranlar/magaza/**` + `__tests__/sk-magaza/**`; ortak dosyaya dokunulmadı (DURUM hariç).
+
+| Parça | Ne |
+|---|---|
+| `MagazaEkrani` | PREMIUM şeridi + ⓘ rehber · VIP kartı (yalnız sunucu açıksa) · ekonomi sözleşmesi · 3 sekme · **sekmeye göre** dipnot + Terms · Privacy |
+| `AbonelikSekmesi` | 4 kademe kartı (sunucu `tierLevel`), fiyat **Play'in yinelenen fazından**, deneme satırı yalnız satın alınacak (ilk) teklifin ücretsiz fazında; aktif/sıradaki basamak; hediye şeridi envanterden; karşılaştırma tablosu; LFA düşme oranları; geri yükle → A-4 `restore()` |
+| `GoldSekmesi` | Gold kademeleri `/caravan/topups` (miktar sırası, Pouch/Chest/Vault, reforge çıpası, BEST RATE yalnız her fiyat varken) · **GET H2O** (h2o_tier_1..3) · iki para kuralı sayfası |
+| `PaketSekmesi` | Genesis (sunucu saatiyle sayaç, Google ürünü katalogdan `key` ile) · Starter (`starter_499`ün Google ürünü) · dinamik raf |
+| `AbonelikDurumuEkrani` | aktif (Renews/Expires durumdan) · erken destekçi ömür boyu · abonelik yok kartı → mağaza |
+| `rotalar.ts` | A-13 kancası: `purchaseSubscriptions` · `purchaseGold` · `packs` → `SkMagazaVitrin` (sekme) · `subscriptionStatus` → `SkMagazaUyelik` |
+| `dil/` · `sunucu-aynasi/` · `nobet.sh` | dil tablosu iOS'tan **194 anahtar** (anahtar listesi KODDAN okunur) · Server alan aynası · ikisinin `--dogrula` nöbeti |
+
+**Para yolu A-4'ün, salt kullanıldı:** `useIAPController` (TOPUP/PACK) · `useSubscriptionController` · `caravan.service.purchase` · `teslimKarari`. Sekmeler ayrı ağaç → aynı anda **tek** `useIAP` dinleyicisi. Fiyat yalnız Play'den; yoksa düğme kapalı + `offer.fault.storeNotReady`.
+**H2O kapısı = sunucunun ödeme kapısı:** şemsiye `SK_BOOTSTRAP_ENABLED` **dünya** değeri (`/sk/bootstrap`; sunucu `skAcikMi` allowlist okumaz) + modül `SK_IAP_H2O_ENABLED` **kullanıcı** değeri (`/config/flags`), TAZE okunur (A-3 önbelleği para kapısında kullanılmaz). Kapalıyken Play ürünü bile istenmez.
+
+| Kanıt | Sonuç |
+|---|---|
+| `tsc` | **0** |
+| jest tam | **383/383** (A-13 tabanı 303 + mağaza **80**: kurallar 20 · dil 5 · servis 7 · sözleşme 25 · ekran 20 · kayıt uçtan uca 3) |
+| Sözleşme | uçlar Server rota tablosunda · okunan alanlar ⊆ Server aynası · H2O bayrak adları/kaynağı/410 kodu · paket anahtarları · `kayitDenetimi` temiz · çekmece GOLD/SUBSCRIPTIONS/MEMBERSHIP gerçek `SkNavigator`da mağazaya gider |
+| Mağaza nöbeti | `nobet.sh` 🟢 (iOS 4e6228de · Server 07838f36, hem sabit kopya hem kardeş klasörler) · mutasyon: TR değeri 🔴 · ayna alanı 🔴 · kaynak yok ⚪ |
+| Mutasyon (ürün) | **11/11 kırmızı**: H2O tek bayrak · fiyatsız abonelik açık · "—" hazır · kapalı H2O Play'e gider · deneme son teklifi anlatır (ilk turda KAÇTI → test güçlendi) · raf kurucuyu çizer · sahte alan sözleşmede · ağ hatası boş liste · dipnot sekmesiz · şablon anahtar · boş kayıt tablosu; hepsi geri alındı |
+| `POST /purchases` (mock adapter) | **9/9** — KENDİ DB'm `cryptohighway_sk_magaza_a16_test` (migrate deploy; reset yok) + KENDİ Redis'im 127.0.0.1:6391 (PID'iyle kapatıldı); dev DB / ortak test DB / 6380 dokunulmadı. RN kuralları içe aktarıldı: GOLD liste→gövde→teslim+tekrar · H2O INACTIVE listede yok · bayrak kapalı → istemci kapalı + sunucu 410 → A-4 bırakır · **allowlist-yalnız şemsiye: `/config/flags` "açık" der, sunucu 410 — istemci dünya değerini okuduğu için kapalı** · açık → 250 H2O = 25.000 centi · katalog/PACK · Genesis eşleme · planlar/VIP/sıra alanları. Belge kopyası `src/sk/ekranlar/magaza/kanit/sunucu-kaniti.test.ts.txt` |
+| Nöbetler | 🟢 8 · 🔴 0 · 🟠 1 (eslint 69/239 tavanda; mağaza 0) · ⚪ 2 (ad listesi · openapi yok) · ad taraması elle **0** |
+
+**ÖLÇÜLEMEDİ:** Play sandbox (upload key, Reader) · emülatör/kare ve M0 yan yana görsel kabul (AVD yok) · Gradle (dilim başına koşulmaz, birleşimde) · RN'de analitik hattı yok → `store_view`/`purchase_*` taşınmadı (uydurulmadı).
+
+**Bulgular → sahibine (önerimle):**
+1. 🔴 **A-4 · kurtarma açılışta koşmuyor (kod okundu):** `react-native-iap` 14.5 `useIAP` bağlantıda `availablePurchases` DOLDURMAZ — yalnız satın alma olayından sonra (`node_modules/react-native-iap/src/hooks/useIAP.ts:347-425`). A-4'ün "bağlantıda kurtarma" etkisi yarım kalmış işlemi uygulama açılışında teslim etmez. Öneri: bağlanınca `getAvailablePurchases()` çağrısı (A-4'ün dosyası).
+2. 🔴 **A-4 + Server · tek seferlik paket Play'de tekrar satılıyor (ÖLÇÜLDÜ):** PACK consume edilir → ikinci alım yeni makbuz → sunucu **200 delivered:true** (yeniden verir; Apple'ın "yeniden indirme" kapısı Google'da tetiklenmez). Öneri: Play'de PACK acknowledge (consume değil) + sunucuda GOOGLE için kullanıcı-başı paket sahipliği; katalog `owned` (add-only) → mağaza "Owned" çizebilir. Bugün "Owned" uydurulmuyor.
+3. 🟠 A-4: tek seferlik ürünler için geri yükleme işlevi dışarı açık değil → Paketler sekmesinde ölü düğme çizilmedi (iOS'ta var). · `useIAPController` abonelik alımını ITEM diye gönderir (iki kanca aynı anda bağlıysa) → mağaza sekme başına tek kanca bağlar. · `delivered:false` + REFUNDED ayrımı yok (iOS O-4 "geri alındı" tostu) → `caravan.service.purchase` gövdedeki `status`u atıyor. · Hükümler sistem `Alert`i (iOS RDL kartı).
+4. **Reader (hukuki metin):** `purchase.legal.autorenew` ve `subs.trial.line` "Cancel in Settings" diyor; Android'de iptal Google Play › Abonelikler. Öneri: Android'e özel EN/TR satır — hukuki metin Reader'ın.
+5. A-7: kademe/düşme kimlik renkleri `magaza/renkler.ts`te (kaynak satırlarıyla) → `KIMLIK_RENKLERI` adayı.
+6. Görsel farklar (kare yok, ölçülemedi): giriş/sekme ışığı, kart açılış yayları, yıldız fonu, taç/paket teslim törenleri (iOS global sahneleri; RN'de karşılığı yok) → görsel dilim (A-12). Kuşanılan doktrin RN'de yok → nötr RONIN; LFA seri/zirve yerel kaydı yok → yol defterinde yalnız Order sırası.
+7. Orkestra: `tools/nobetler.sh`e tek satır `"src/sk/ekranlar/magaza/nobet.sh"` · test DB `cryptohighway_sk_magaza_a16_test` duruyor (silme kararı orkestra/Reader).
+
+**Sıradaki:** orkestra `sk-magaza`yı (A-13 `sk-kayit`i içerir) birleşime alır → Reader: Play sandbox (upload key) → A-11'de emülatör kareleri.
+
+## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
+
+12 ekran dilimi (A-14…A-25) artık ORTAK bir satıra dokunmadan ekran doğurur. Davranış değişmedi: 12 grup dosyası boş doğdu → tablo **27 ekran / 51 boş kök** aynen.
+
+| Parça | Ne yapıyor |
+|---|---|
+| `src/sk/ekranlar/kayit.ts` (yeni) | Sözleşme tipi `SkGrupRotalari` · 12 grubun listesi `skGruplari()` (satırlar A-13'te yazıldı) · kabuk adları `SK_KABUK_ROTALARI` (SkKok · SkBosKok · 18 CH ekranı) · `kayitDenetimi()` |
+| `src/sk/ekranlar/<grup>/rotalar.ts` × 12 (yeni, boş) | sosyal A-14 · ayarlar A-15 · magaza A-16 · defterler A-17 · ilerleme A-18 · sezon A-19 · lonca A-20 · salon A-21 · sefer A-22 · rehber A-23 · paket A-24 · piyasa A-25 |
+| `yol.ts` | 78 satırlık tablo artık **taban** (`YOL_TABANI`, dilimler dokunmaz); `yolTablosu()` grupları üstüne bindirir (ilk okumada, tembel) |
+| `SkNavigator.tsx` | CH ekranları veri tablosu (`Record<SkChRotasi, …>`, ad listesiyle tsc'de eş) + grup ekranları + boş kök → tek döngü |
+| `yol.test.ts` | Sayı TABLODAN: taban 27/51 donuk, birleşik = 27+n / 51−n, toplam 78 · çift kayıt 0 · `yolYurut` ve ⓘ testleri sabit ad yerine tablo üstünden (bir dilim yol açınca bu test kırılmaz) |
+| `__tests__/sk-ekranlar/kayit.test.tsx` (yeni) | Uçtan uca: deneme grubu `worldChat`ı açar → gerçek `SkNavigator` → çekmece WORLD CHAT grup ekranına gider; LFK boş kökte kalır |
+
+### Sözleşme (dilimler için, bağlayıcı)
+
+| Kural | Ayrıntı |
+|---|---|
+| Dosya | `src/sk/ekranlar/<grup>/rotalar.ts` A-13'te **boş doğdu**. Dilim dosyayı YARATMAZ: son adımda `git merge origin/sk-kayit` (A-13 `sk`ye girdiyse `origin/sk`) alır, dosyayı **düzenler** → add/add çakışması yok. |
+| Biçim | `import type { SkGrupRotalari } from '../kayit';` · `export const rotalar: SkGrupRotalari = { yollar, ekranlar, devralir? };` |
+| `yollar` | `Partial<Record<SkYol, { rota; params?; once? }>>` — grubun sahiplendiği yol → gerçek varış. Tabanda `bos` olan yol açılır. |
+| `ekranlar` | `{ ad, component, options? }[]` — her dünya yığınına döngüyle kaydedilir. Ad bütün gruplarda tek, öneri `Sk<Grup><Ekran>` (ör. `SkSalonGames`); kabuk adları alınamaz. Her yolun `rota`sı kayıtlı bir ekran olmalı (kendi ekranın ya da CH adı, ör. `Profile` + params). İç ekranlar (DM, maç detayı) yolsuz da kaydedilebilir. |
+| `devralir` | Tabanda zaten GERÇEK varışı olan yolu ezmek için adıyla izin. Bugün tek örnek: salon `fightArena` (LockScreen). Yoksa çift kayıt. |
+| Import | Ekran bileşeni statik import edilebilir; gruplar ilk çağrıda okunur → ekran `yolYurut` import etse de döngü açılışta kırılmaz. |
+| Dokunulmaz | `yol.ts` · `SkNavigator.tsx` · `kayit.ts` · `yol.test.ts`. Kendi testinde `expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([])` çağrılabilir. |
+| Geri alma | Grup dosyası boşa dönerse yol kendiliğinden dürüst boş köke döner (eksiltme yok). |
+
+### Kanıt
+
+| Ne | Sonuç |
+|---|---|
+| Taban (değişiklikten önce) | tsc **0** · `__tests__/sk-kabuk` **38/38** |
+| Bu ağaç | tsc **0** · `sk-kabuk` + `sk-ekranlar` **46/46** (6 dosya; `yol.test` 9 · `kayit.test` 3) · eslint değişen dosyalarda **0** · ad taraması (elle, diff + yeni dosyalar) **0** |
+| Mutasyon (9 kırmızı beklenen) | iki grup aynı yol 🔴 · iki grup aynı ekran adı 🔴 · grup ekranı `Activity` adını alır 🔴 · `devralir`sız `fightArena` ezilir 🔴 · kayıtsız rota 🔴 · `yol.ts` bindirmesi kapatılır 🔴 · `SkNavigator` grup ekranlarını kaydetmez 🔴 · CH tablosundan bir satır eksik 🔴 (tsc) · taban satırı değişir 🔴 → **9/9 kırmızı**, hepsi geri alındı |
+| Pozitif | tek grup kaydı → yeşil, 28/50 tablodan · salon `fightArena` + `devralir` → yeşil · **12 dilimin 37 yolu birden** (PARITE §3) → tsc 0, **46/46** yeşil, birleşik **63/15**, hiçbir ortak dosya değişmeden |
+| Nöbet (`tools/nobetler.sh`, 121 sn) | 🟢 8 · 🔴 **0** · 🟠 1 (eslint 69/239, tavanda; yeni dosyalar 0) · ⚪ 2 (ad listesi · openapi.json yok) · jest tam **303/303** |
+
+**Açık notlar:**
+- Dünya içinde açılan (`icindeAcilir`) bir yol gruba yazılınca ray çipi onu artık İTER (boş kök yok → `yolYurut`). Bugünkü RN gerçek ekran davranışıyla aynı; ekranı kabuğun içine gömmek A-12'nin işi.
+- `kabuk.test` ARCADE · EVENTS · arenaDuel · COUNCIL · LFK'yı boş kök olarak sınıyor. A-14…A-25'in hiçbiri bunları almıyor (37 yollu simülasyonla ölçüldü). A-26 (arcade/events) · A-30 (council) · A-32 (arena) · A-33 (lfk) gelince o satırlar onların işi → orkestra o dilimlere söyler.
+- 37 yollu simülasyonun paralel koşusunda `kabuk.test` + `kayit.test` bir kez konsol çıktısı verdi; tek başına tekrar koşunca görülmedi, içeriği **yakalanamadı**.
+- A-21 (salon) oturumu sözleşmeyi soru-cevapla aldı: dosyayı yaratmayacak, `devralir: ['fightArena']` yazacak.
+
+**Sıradaki:** orkestra `sk-kayit`i `sk-birlesim2`ye (ya da `sk`ye) birleştirir → dilimler son adımda onu alıp kendi `rotalar.ts`ini doldurur.
 
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 

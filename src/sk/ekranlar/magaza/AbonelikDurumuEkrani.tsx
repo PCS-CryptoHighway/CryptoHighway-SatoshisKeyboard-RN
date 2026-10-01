@@ -30,7 +30,7 @@ import { MDugme, MYazi } from './bilesenler';
 import { erkenDestekciMi, isoTarih, tarihEtiketi } from './kurallar';
 import { alfa, MAGAZA_KIMLIK } from './renkler';
 
-export const ABONELIK_DURUMU_ROTASI = 'SkAbonelikDurumu';
+export const ABONELIK_DURUMU_ROTASI = 'SkMagazaUyelik';
 
 /** Google Play abonelik yönetimi (A-4 `useSubscriptionController.openSubscriptionManagement` ile aynı). */
 export const PLAY_ABONELIKLER = 'https://play.google.com/store/account/subscriptions';

@@ -36,7 +36,7 @@ const SEKME_ANAHTARI: Record<MagazaSekmesi, string> = {
   packs: 'purchase.tab.packs',
 };
 
-export const MAGAZA_ROTASI = 'SkMagaza';
+export const MAGAZA_ROTASI = 'SkMagazaVitrin';
 
 /** iOS `ZeroLaw.notYet` — sıfır sayı basılmaz; iOS'ta da çevrilmeyen sabit. */
 const ZERO_LAW_NOT_YET = 'NOT YET';
