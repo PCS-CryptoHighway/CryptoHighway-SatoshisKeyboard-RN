@@ -1,0 +1,275 @@
+/**
+ * A-22 · ekranlar: gerçek native-stack, ekranlar `rotalar.ts` kaydından
+ * (A-13 biçimi) kurulur; veri `apiClient` sahtesinden Server biçiminde gelir.
+ * Ölçülen: iOS `SeferView` / `HuntLedgerView`in her bloğu ve hâli, iki dil,
+ * üç tema, altın yasası, geri sayım yokluğu, kapıların yolu (`yolYurut`).
+ */
+import React from 'react';
+
+jest.mock('../../../../services/apiClient', () => ({
+  apiClient: { get: jest.fn(), post: jest.fn(), delete: jest.fn() },
+}));
+jest.mock('i18next', () => ({ language: 'en', exists: () => false, t: (k: string) => k }));
+const mockI18n: { language: string } = require('i18next');
+jest.mock('../../../kabuk/yol', () => ({ yolYurut: jest.fn(() => true) }));
+
+import ReactTestRenderer, { act } from 'react-test-renderer';
+import { StyleSheet } from 'react-native';
+import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { apiClient } from '../../../../services/apiClient';
+import { useAuthStore } from '../../../../store/authStore';
+import { yolYurut } from '../../../kabuk/yol';
+import { SkTemaKapsami, temaKur, type SkTemaAdi } from '../../../tema';
+import { seferRotalari } from '../rotalar';
+import { useHuntDurumu, useSeferDurumu } from '../durum';
+import { huntDurumuHam, seferDurumuHam } from '../__ornek__/ornek';
+
+const api = apiClient as unknown as Record<'get' | 'post' | 'delete', jest.Mock>;
+const yurut = yolYurut as unknown as jest.Mock;
+const Yigin = createNativeStackNavigator();
+const Kok = () => null;
+
+let son: ReactTestRenderer.ReactTestRenderer | undefined;
+const kur = async (rota: 'sefer' | 'hunt', tema?: SkTemaAdi) => {
+  const ref = createNavigationContainerRef<Record<string, undefined>>();
+  const agac = (
+    <NavigationContainer ref={ref}>
+      <Yigin.Navigator initialRouteName="Kok" screenOptions={{ headerShown: false }}>
+        <Yigin.Screen name="Kok" component={Kok} />
+        {seferRotalari.ekranlar.map(e => (
+          <Yigin.Screen key={e.ad} name={e.ad} component={e.component} />
+        ))}
+      </Yigin.Navigator>
+    </NavigationContainer>
+  );
+  let r!: ReactTestRenderer.ReactTestRenderer;
+  await act(async () => {
+    r = ReactTestRenderer.create(tema ? <SkTemaKapsami tema={tema}>{agac}</SkTemaKapsami> : agac);
+  });
+  // Kaydın KENDİ hedefiyle git (A-13 `yolYurut` bunu yapacak).
+  await act(async () => {
+    ref.navigate(seferRotalari.yollar[rota]!.rota as never);
+  });
+  await act(async () => {
+    await new Promise(res => setImmediate(res));
+  });
+  son = r;
+  return { r, ref };
+};
+afterEach(() => {
+  act(() => son?.unmount());
+  son = undefined;
+});
+
+const metinler = (r: ReactTestRenderer.ReactTestRenderer): string[] =>
+  r.root
+    .findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join(''));
+const var_ = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(n => n.props.testID === id).length > 0;
+const metin = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
+  [r.root.find(n => n.props.testID === id && (n.type as unknown) === 'Text').props.children].flat(5).join('');
+const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
+  const d = r.root.find(n => n.props.testID === id && typeof n.props.onPress === 'function');
+  await act(async () => {
+    d.props.onPress();
+    await new Promise(res => setImmediate(res));
+  });
+};
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockI18n.language = 'en';
+  useAuthStore.setState({ user: { uid: 'u1' } as never });
+  useSeferDurumu.setState({ durum: null, hataMesaji: null, sonOkuma: null, okunanUid: null, toplanan: null, yollanan: null, sonDonen: null });
+  useHuntDurumu.setState({ durum: null, hataMesaji: null, sonOkuma: null, okunanUid: null, yazilan: null });
+});
+
+describe('SEFER', () => {
+  test('her blok iOS sırasıyla: başlık · doktrin · bedel · kartlar · slotlar · yollar · kalibrasyon', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    expect(api.get).toHaveBeenCalledWith('/sefer/durum');
+    const m = metinler(r);
+    const sira = ['THE OUTBOUND', 'It only pays while it is gone.', 'WHAT YOU GIVE UP', 'RETURNED', 'OUT', 'FIRST SLOT', 'NEAR ROAD', 'CALIBRATION'];
+    const yerler = sira.map(s => m.findIndex(x => x === s));
+    expect(yerler.every(i => i >= 0)).toBe(true);
+    expect([...yerler].sort((a, b) => a - b)).toEqual(yerler);
+    expect(metin(r, 'sefer-taban-oran')).toBe('BASE RATE  320,000 P1X/h');
+  });
+
+  test('kartlar: dönen topla düğmesi taşır, yoldaki taşımaz; kırılım çarpanla (iOS %0 hatası yok); toplam para çipi', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-topla-sf-1')).toBe(true);
+    expect(var_(r, 'sefer-topla-sf-2')).toBe(false);
+    const m = metinler(r);
+    expect(m).toContain('PARAGON');
+    expect(m).toContain('×1.70');
+    expect(m).toContain('×1.50');
+    expect(m.some(x => /^%\d/.test(x))).toBe(false);
+    expect(metin(r, 'sefer-toplam-sf-1')).toBe('5,100,000 P1X');
+    expect(m).toContain('4 hours without it. This is what the absence paid.');
+    expect(metin(r, 'sefer-donus-sf-1')).toMatch(/^BACK AT {2}\S/);
+    expect(r.root.findAll(n => typeof n.type === 'string' && n.props.testID === 'sefer-muhur' && n.props.accessibilityLabel === 'PROVEN')).toHaveLength(2);
+  });
+
+  test('tutarsız kırılım basılmaz: yalnız toplam (iOS çekirdek kuralı)', async () => {
+    const ham = seferDurumuHam();
+    ham.acik[0].kirilim = { ...ham.acik[0].kirilim, toplamP1x: 5_100_001 };
+    api.get.mockResolvedValue({ data: ham });
+    const { r } = await kur('sefer');
+    const kirilim = r.root.find(n => n.props.testID === 'sefer-kirilim-sf-1');
+    const ic = kirilim.findAll(n => (n.type as unknown) === 'Text').map(n => [n.props.children].flat(5).join(''));
+    expect(ic).toEqual(['5,100,001 P1X']);
+  });
+
+  test('slotlar, yollar, kalibrasyon: kapalı olan GİZLENMEZ, şartı yazılı; sayaç satırı BASILMAZ', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    for (const id of ['sefer-slot-1-acik', 'sefer-slot-2-acik', 'sefer-slot-3-kapali', 'sefer-yol-4-acik', 'sefer-yol-8-acik',
+      'sefer-yol-12-kapali', 'sefer-basamak-0-ulasildi', 'sefer-basamak-1-ulasildi', 'sefer-basamak-2-acik', 'sefer-basamak-3-acik']) {
+      expect([id, var_(r, id)]).toEqual([id, true]);
+    }
+    const m = metinler(r);
+    expect(m).toContain('Open at the middle of the loop.');
+    expect(m).toContain('Opens on day 7 of the chain.');
+    expect(m.filter(x => x.startsWith('Opens on day'))).toHaveLength(1);
+    expect(m).toContain('PUT IN 25,000,000 P1X');
+    expect(m).toContain('400');
+    expect(m).toContain('Gold does not move this counter. Chains do.');
+    expect(m.some(x => / chains$/.test(x))).toBe(false); // `sefer.calibration.counter` yok
+  });
+
+  test('altın yasası: altın YALNIZ PROVEN mührü ve ulaşılmış basamak glifinde', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    const altin = temaKur('default').renk.brandGold;
+    const altinli = r.root.findAll(n => {
+      if (typeof n.type !== 'string') return false;
+      const s = StyleSheet.flatten(n.props.style) ?? {};
+      return s.color === altin || s.backgroundColor === altin;
+    });
+    // 2 kart mührü (zemin) + 2 ulaşılmış basamak glifi (yazı).
+    expect(altinli).toHaveLength(4);
+  });
+
+  test('topla: POST /sefer/topla, sonra sunucudan yeniden okunur', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    api.post.mockResolvedValue({ data: { seferId: 'sf-1', toplandi: true, tekrar: false, odenenP1x: 5_100_000 } });
+    const { r } = await kur('sefer');
+    await bas(r, 'sefer-topla-sf-1');
+    expect(api.post).toHaveBeenCalledWith('/sefer/topla', { seferId: 'sf-1' });
+    expect(api.get).toHaveBeenCalledTimes(2);
+  });
+
+  test('boş durum: "elin boş, yol açık" — kapı LFA\'ya (mağazaya değil)', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam({ acik: [] }) });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-bos')).toBe(true);
+    await bas(r, 'sefer-bos-lfa');
+    expect(yurut).toHaveBeenCalledWith('lfaPlay', expect.anything());
+  });
+
+  test('okunamadı ≠ boş: hata kartı yazılır, boş durum ve katalog uydurulmaz', async () => {
+    api.get.mockResolvedValue({ error: { message: 'Network request failed' } });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-hata')).toBe(true);
+    expect(var_(r, 'sefer-bos')).toBe(false);
+    expect(var_(r, 'sefer-slotlar')).toBe(false);
+  });
+
+  test('Türkçe: iOS TR tablosu; [K] doktrin damgası EN kalır', async () => {
+    mockI18n.language = 'tr';
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    const m = metinler(r);
+    expect(m).toContain('SEFER');
+    expect(m).toContain('SEFERDEN DÖNDÜ');
+    expect(m).toContain('ÖDEDİĞİNİ AL');
+    expect(m).toContain('It only pays while it is gone.');
+    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  320,000 P1X/h');
+  });
+});
+
+describe('HUNT', () => {
+  test('başlık + doktrin; hak HAZIR; üç slot: dolu · ilk boş (yönerge) · kapalı (şart, rozetsiz)', async () => {
+    api.get.mockResolvedValue({ data: huntDurumuHam() });
+    const { r } = await kur('hunt');
+    expect(api.get).toHaveBeenCalledWith('/hunt/durum');
+    const m = metinler(r);
+    expect(m).toEqual(expect.arrayContaining(['THE HUNT', 'One mark at a time.', 'A mark is not a wish. A wish waits. A mark trains.']));
+    expect(var_(r, 'hunt-hak-hunt.right.ready')).toBe(true);
+    expect(var_(r, 'hunt-hak-lfa')).toBe(false);
+    expect(var_(r, 'hunt-slot-1-dolu')).toBe(true);
+    expect(var_(r, 'hunt-slot-2-bos')).toBe(true);
+    expect(var_(r, 'hunt-slot-3-kapali')).toBe(true);
+    expect(metin(r, 'hunt-hedef-1')).toBe('OMEGA_AXE');
+    expect(m).toContain('9,007,199,254,740,993 P1X'); // 2^53+1 yuvarlanmadı
+    expect(metin(r, 'hunt-rozet-1')).toBe('OPEN');
+    expect(metin(r, 'hunt-rozet-2')).toBe('EARNED');
+    expect(var_(r, 'hunt-rozet-3')).toBe(false);
+    expect(metin(r, 'hunt-sart-3')).toBe('Opens by finishing a month inside the top 25 of the monthly board.');
+    expect(var_(r, 'hunt-yonerge-2')).toBe(true);
+    expect(m).toEqual(expect.arrayContaining(['BOARD LEAN', 'Nothing here is for sale — not the mark, not the slot, not the lean.']));
+  });
+
+  test('iki boş slot: yönerge ve koleksiyon kapısı YALNIZ ilkinde (iOS kare dersi)', async () => {
+    api.get.mockResolvedValue({ data: huntDurumuHam({ slotlar: [], slotTavani: 3 }) });
+    const { r } = await kur('hunt');
+    expect(r.root.findAll(n => typeof n.props.testID === 'string' && n.props.testID.startsWith('hunt-yonerge-') && (n.type as unknown) === 'Text')).toHaveLength(1);
+    expect(metinler(r).filter(x => x === 'No mark yet.')).toHaveLength(3);
+    await bas(r, 'hunt-koleksiyon-1');
+    expect(yurut).toHaveBeenCalledWith('inventory', expect.anything());
+  });
+
+  test('hak YOK: cümle + LFA kapısı; hak HARCANDI: cümle, kapı yok', async () => {
+    api.get.mockResolvedValue({ data: huntDurumuHam({ bugunZincirVar: false }) });
+    let { r } = await kur('hunt');
+    expect(metinler(r)).toContain('Not opened. The first Omegatsu chain of the day opens it.');
+    await bas(r, 'hunt-hak-lfa');
+    expect(yurut).toHaveBeenCalledWith('lfaPlay', expect.anything());
+    act(() => r.unmount());
+
+    useHuntDurumu.setState({ sonOkuma: null });
+    api.get.mockResolvedValue({ data: huntDurumuHam({ bugunHarcandi: true }) });
+    ({ r } = await kur('hunt'));
+    expect(metinler(r)).toContain('Used today. The next first chain opens it again.');
+    expect(var_(r, 'hunt-hak-lfa')).toBe(false);
+  });
+
+  test('bırak: DELETE /hunt/1 ve yeniden okuma', async () => {
+    api.get.mockResolvedValue({ data: huntDurumuHam() });
+    api.delete.mockResolvedValue({ data: { slot: 1 } });
+    const { r } = await kur('hunt');
+    await bas(r, 'hunt-birak-1');
+    expect(api.delete).toHaveBeenCalledWith('/hunt/1');
+    expect(api.get).toHaveBeenCalledTimes(2);
+  });
+
+  test('mağaza değil: ekranda fiyat/satın alma dili yok', async () => {
+    api.get.mockResolvedValue({ data: huntDurumuHam() });
+    const { r } = await kur('hunt');
+    const hepsi = metinler(r).join(' | ');
+    expect(hepsi).not.toMatch(/\$|BUY|PURCHASE|GOLD/);
+  });
+
+  test('Türkçe tablo', async () => {
+    mockI18n.language = 'tr';
+    api.get.mockResolvedValue({ data: huntDurumuHam() });
+    const { r } = await kur('hunt');
+    expect(metinler(r)).toEqual(expect.arrayContaining(['THE HUNT', 'Hazır — günün ilk zinciri açtı.']));
+  });
+});
+
+describe('tema (yalnız useTema)', () => {
+  test.each(['default', 'simple', 'pro'] as SkTemaAdi[])('%s: başlık temanın metin rengini, zemin temanın zeminini taşır', async ad => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer', ad);
+    const t = temaKur(ad);
+    const ekran = r.root.find(n => n.props.testID === 'sefer-ekrani' && typeof n.type === 'string');
+    expect(StyleSheet.flatten(ekran.props.style).backgroundColor).toBe(t.renk.zemin);
+    const baslik = r.root.find(n => (n.type as unknown) === 'Text' && n.props.children === 'THE OUTBOUND');
+    expect(StyleSheet.flatten(baslik.props.style).color).toBe(t.renk.metin);
+  });
+});
