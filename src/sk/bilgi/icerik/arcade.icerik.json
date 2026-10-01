@@ -13,9 +13,6 @@
     "Chance is part of the fun."
    ],
    "prototip": "On the game server: 16 pools on Binance markets, each on its own clock, shared by every player; a pool whose live price isn’t flowing shows OFFLINE and takes no entries. The Arcade board ranks today’s real profit; its rewards aren’t in the game yet.",
-   "urun": "Game server; the reward rule is written into the H2O program before it is locked.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module",
    "dengeler": [
     "More than twenty pools are open at once, and with the first release’s few players most of them stay shallow.",
     "With no money barrier, many accounts can farm the Arcade’s H2O.",
@@ -34,9 +31,6 @@
     "The countdown and the odds moving as real players enter are the thrill."
    ],
    "prototip": "Rounds run on the game server with the market’s live price read at the lock and at the close. If either price can’t be read, the round is void and your stake and gold come back. An entry keeps your Daily Streak when its round locks.",
-   "urun": "Settled with the live price: Binance for BTC, ETH, SOL, JUP, gold (PAXG), Apple and NVIDIA (bStocks); Jupiter for SpaceX (SPCX) until Binance lists it, and for KEYS and H2O.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module",
    "dengeler": [
     "In a lopsided pool the smaller side can take ~10x in a minute.",
     "Sub-accounts can move virtual dollars to a main account in lopsided rounds."
@@ -52,10 +46,7 @@
     "You can’t enter or leave a running round: stakes went in before the lock.",
     "The lock price shows once the game server has locked the round."
    ],
-   "prototip": "Lock and close prices are read on the game server at the lock and the close; while the round runs, your entry shows the lock price and the live price.",
-   "urun": "The game server locks and settles every round with the live price.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module"
+   "prototip": "Lock and close prices are read on the game server at the lock and the close; while the round runs, your entry shows the lock price and the live price."
   },
   "arcade.pool": {
    "baslik": "Shared pool",
@@ -68,10 +59,7 @@
     "If the close equals the lock price, everyone gets their stake back.",
     "No fee comes out of winnings (Jupiter takes 1%; this game takes none)."
    ],
-   "prototip": "Only real players’ stakes, pooled on the game server: no crowd is added, and a side no one picked shows 0. The pool freezes at the lock and every multiple is written from it.",
-   "urun": "Game server, virtual dollars.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module"
+   "prototip": "Only real players’ stakes, pooled on the game server: no crowd is added, and a side no one picked shows 0. The pool freezes at the lock and every multiple is written from it."
   },
   "arcade.feed": {
    "baslik": "Live entries",
@@ -81,10 +69,7 @@
     "Each line is a player, a side and a stake.",
     "The pool bar above holds the actual totals; the feed only shows the crowd moving."
    ],
-   "prototip": "The live entry feed isn’t in the game yet; the pool bar shows the real totals from the game server.",
-   "urun": "The game server streams entries, like the live trade feed on Jupiter’s Prediction Arcade.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module; Jupiter Prediction Arcade (live trade feed)"
+   "prototip": "The live entry feed isn’t in the game yet; the pool bar shows the real totals from the game server."
   },
   "arcade.history": {
    "baslik": "Your rounds",
@@ -96,10 +81,7 @@
     "“Wins in a row” counts your latest settled rounds back to the first loss or refund.",
     "Tap a line to open its pool."
    ],
-   "prototip": "Your entries from the game server, newest first, 20 a page; “wins in a row” counts back from your latest settled round.",
-   "urun": "The game server’s round history.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module; Presentation prototype (streaks and jackpot)"
+   "prototip": "Your entries from the game server, newest first, 20 a page; “wins in a row” counts back from your latest settled round."
   },
   "arcade.stocks": {
    "baslik": "Stock rounds",
@@ -111,9 +93,6 @@
     "No stock rounds outside those hours or on weekends."
    ],
    "prototip": "The Apple and NVIDIA pools are listed on the game server and take entries only in session hours, and only while a live bStocks price is flowing. Today no such feed reaches the server, so they show OFFLINE. Exchange holidays aren’t modeled.",
-   "urun": "Binance bStocks for Apple and NVIDIA, Jupiter’s SPCX for SpaceX; the game server schedules the rounds.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module",
    "dengeler": [
     "Token prices of gold and stocks can drift from the real asset."
    ]
@@ -127,9 +106,6 @@
     "The company’s for-sale KEYS stock also moves the KEYS price."
    ],
    "prototip": "These pools aren’t in the game yet: the markets have no real price feed, so they aren’t listed. They appear the day a real feed exists.",
-   "urun": "Jupiter prices from thin on-chain pools.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module",
    "dengeler": [
     "A round on a thin market can be bought."
    ]
@@ -142,10 +118,7 @@
     "“UP x3” means the last three rounds all closed higher than they locked.",
     "Past rounds don’t change the next one’s odds; the crowd often thinks they do."
    ],
-   "prototip": "The game server’s own settled rounds: only rounds real players entered count, and a void round counts for nothing.",
-   "urun": "Game server round history.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Arcade module"
+   "prototip": "The game server’s own settled rounds: only rounds real players entered count, and a void round counts for nothing."
   },
   "arcade.board": {
    "baslik": "Arcade leaderboard",
@@ -156,10 +129,7 @@
     "Design, not in the game yet: H2O and gold on the same steep 1/rank curve, plus cosmetics and prestige NFTs, like every Fun module.",
     "Arcade profit never counts toward Ranked’s KEYS lanes."
    ],
-   "prototip": "On the game server: real players ranked by today’s settled profit, top 100. No rewards are paid yet.",
-   "urun": "Game server; H2O from the H2O treasury program.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Leaderboards and rewards"
+   "prototip": "On the game server: real players ranked by today’s settled profit, top 100. No rewards are paid yet."
   }
  }
 }

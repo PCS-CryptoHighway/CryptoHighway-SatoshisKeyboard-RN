@@ -50,7 +50,7 @@ export const STRIKE = {
   canliTikAraligiMs: 220,
   buharEsigiPct: -0.15,
   izTavani: 240,
-  /** Teklif halkasının turu (`DEMO.firstStrike.offerRingMs`). */
+  /** Teklif halkasının turu (prototip `firstStrike.offerRingMs`). */
   halkaMs: 15_000,
 } as const;
 

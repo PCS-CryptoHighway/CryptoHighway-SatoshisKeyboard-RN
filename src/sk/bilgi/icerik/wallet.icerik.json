@@ -12,10 +12,7 @@
     "Not now: you keep playing as a guest. The gold from your First Strike stays on this account either way.",
     "One identity, one account: if it is already attached elsewhere, the game says so and nothing changes."
    ],
-   "prototip": "Apple and Google sign-in through Firebase; the link is written on the game server. The first time you connect, a one-time $10,000 in virtual dollars is added; Not now and guest play add nothing. No crypto wallet, no passkey.",
-   "urun": "Jupiter Wallet Kit connects Phantom, Jupiter Wallet, MetaMask, Jupiter Mobile by QR and Google, X or Apple login; the passkey smart wallet is offered beside it.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Architecture (wallet and login)"
+   "prototip": "Apple and Google sign-in through Firebase; the link is written on the game server. The first time you connect, a one-time $10,000 in virtual dollars is added; Not now and guest play add nothing. No crypto wallet, no passkey."
   },
   "wallet.passkey": {
    "baslik": "Apple or Google",
@@ -27,9 +24,6 @@
     "Either one attaches to the same game account; the game never sees your password."
    ],
    "prototip": "Sign-in runs through Firebase; no crypto wallet is created.",
-   "urun": "A passkey smart wallet, and Google, X or Apple login through Jupiter Wallet Kit on Reown’s infrastructure.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Architecture (wallet and login)",
    "dengeler": [
     "If you lose that Apple or Google account, you lose the way back into this one.",
     "One identity holds one game account."
@@ -44,10 +38,7 @@
     "No pop-ups while you play.",
     "It signs every trade with its price and timestamp, so anyone can recompute the record."
    ],
-   "prototip": "Session keys aren’t in the game yet: nothing is signed with one. This page describes the design.",
-   "urun": "Session key signs off-chain trade records.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Architecture (trade record)"
+   "prototip": "Session keys aren’t in the game yet: nothing is signed with one. This page describes the design."
   },
   "wallet.handle": {
    "baslik": "Handle",
@@ -57,10 +48,7 @@
     "Assigned by the game server when your account is created, guest or not.",
     "Design, not in the game yet: Fun leaderboards showing positions next to each handle, and hiding yours in Ranked while it is open."
    ],
-   "prototip": "Your CryptoHighway username; the leaderboard shows it next to your strike.",
-   "urun": "Profile on the game server.",
-   "urunKarari": true,
-   "kararRef": "Design doc · AI agent and social"
+   "prototip": "Your CryptoHighway username; the leaderboard shows it next to your strike."
   },
   "wallet.starter": {
    "baslik": "Starter pack",
@@ -71,10 +59,7 @@
     "Gold for batteries and some H2O come with it: 300 gold and 40 H2O, so a new player can try a few positions on the first day.",
     "Once per account; Not now and guest play get none. Design, not in the game yet: generous early on, shrinking gradually over time."
    ],
-   "prototip": "$10,000 in virtual dollars on the game server, added to your balance, not replacing it, plus 300 gold, 40 H2O, 3 Copy Scrolls and 1 Boost Scroll, your own Satoshi’s Keyboard Standard +0 (equipped) and a Quantum Reforge Master Standard +0. Once per account; an account connected before the kit existed gets it once on its next wallet visit.",
-   "urun": "Virtual dollars and gold on the game server; the H2O comes from the H2O treasury to your wallet.",
-   "urunKarari": true,
-   "kararRef": "Design doc · First release (starter pack has H2O); Open questions (starter pack)"
+   "prototip": "$10,000 in virtual dollars on the game server, added to your balance, not replacing it, plus 300 gold, 40 H2O, 3 Copy Scrolls and 1 Boost Scroll, your own Satoshi’s Keyboard Standard +0 (equipped) and a Quantum Reforge Master Standard +0. Once per account; an account connected before the kit existed gets it once on its next wallet visit."
   },
   "wallet.page": {
    "baslik": "Your wallet",
@@ -85,10 +70,7 @@
     "H2O, shown with two decimals.",
     "Your coin items and the latest activity on your account."
    ],
-   "prototip": "Balances come from the game server; nothing here is on a blockchain and nothing here is a token.",
-   "urun": "A Solana address: token accounts for KEYS and H2O, NFTs and transactions you can open in any explorer or in Phantom.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Free version (what lives on chain)"
+   "prototip": "Balances come from the game server; nothing here is on a blockchain and nothing here is a token."
   },
   "wallet.value": {
    "baslik": "Balances, not prices",
@@ -98,10 +80,7 @@
     "Virtual dollars, gold and H2O each show their own amount.",
     "None of them turns back into real money, so no total is drawn."
    ],
-   "prototip": "Amounts come straight from the game server.",
-   "urun": "Balances read from Solana; KEYS and H2O prices from Jupiter.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Free version (live price)"
+   "prototip": "Amounts come straight from the game server."
   },
   "wallet.keys": {
    "baslik": "H2O",
@@ -114,9 +93,6 @@
     "A pack opened with H2O sells back in H2O."
    ],
    "prototip": "Your H2O is a balance on the game server, kept in hundredths.",
-   "urun": "On-chain SPL token with mint and freeze authority removed. The KEYS treasury program pays the rewards; it can be updated now and is locked once revenue arrives.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Three currencies; KEYS distribution and buyback",
    "dengeler": [
     "H2O costs real money, and the game never offers a discount to buy more."
    ]
@@ -129,10 +105,7 @@
     "There are no network fees: prices in the game are paid in gold, virtual $ or H2O.",
     "Nothing in your wallet here lives on a blockchain."
    ],
-   "prototip": "Your account is a game account on the game server, signed in through Apple or Google.",
-   "urun": "Kora fee payer on Solana.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Free version (fees)"
+   "prototip": "Your account is a game account on the game server, signed in through Apple or Google."
   },
   "wallet.rent": {
    "baslik": "Live data, virtual $",
@@ -144,9 +117,6 @@
     "Virtual dollars are never sold, not even in the Store."
    ],
    "prototip": "Live prices are read on the game server; balances are kept there too.",
-   "urun": "Token account opened with the first reward transfer.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Free version (first reward pays the rent)",
    "dengeler": [
     "Virtual dollars can’t be bought, so a lost balance is rebuilt only by playing."
    ]
@@ -160,10 +130,7 @@
     "One is marked as the suggested choice; there are no fake discounts or bonus labels.",
     "The purchase goes through the App Store; the H2O lands in your account once the game server confirms it."
    ],
-   "prototip": "Amounts and prices are the ones in the App Store listing; the game server credits them in hundredths of H2O.",
-   "urun": "Solana NFTs; the H2O goes to the company.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Items and NFTs"
+   "prototip": "Amounts and prices are the ones in the App Store listing; the game server credits them in hundredths of H2O."
   },
   "wallet.activity": {
    "baslik": "Activity",
@@ -174,10 +141,7 @@
     "Each line shows what changed and when.",
     "Lines come from the game’s single ledger, so the same change is never counted twice."
    ],
-   "prototip": "The last 30 changes, read from the game server.",
-   "urun": "Solana transaction signatures, visible in any explorer.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Architecture (who decides the winners)"
+   "prototip": "The last 30 changes, read from the game server."
   }
  }
 }

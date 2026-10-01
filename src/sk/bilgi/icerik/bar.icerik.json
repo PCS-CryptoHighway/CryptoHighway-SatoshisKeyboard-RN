@@ -12,9 +12,6 @@
     "Idle virtual dollars earn no interest."
    ],
    "prototip": "Balance on the game server. Connecting your account with Apple or Google adds a one-time $10,000; refilling it with gold isn’t in the game yet.",
-   "urun": "Off-chain on the game server: balances change many times a second.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Leaderboards and rewards",
    "dengeler": [
     "The lesson of opportunity cost is missing from the game."
    ]
@@ -28,10 +25,7 @@
     "Sources today: the one-time starter pack (300 gold), your First Strike, invites once the friend plays, leaderboard rewards and purchases. Design, not in the game yet: quests, the Daily Streak’s gold, Quantum Reforge milestones, LFA combo quality, session time and events.",
     "No daily login gold, because that is what feeds bot farms."
    ],
-   "prototip": "Balance on the game server. Your First Strike pays +50 gold for a win and +25 gold otherwise (in-game values); an Arcade entry costs 1 gold. The starter pack adds 300 gold, once.",
-   "urun": "Off-chain on the game server. Players don’t trade it, so a chain adds nothing.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Three currencies"
+   "prototip": "Balance on the game server. Your First Strike pays +50 gold for a win and +25 gold otherwise (in-game values); an Arcade entry costs 1 gold. The starter pack adds 300 gold, once."
   },
   "bar.h2o": {
    "baslik": "H2O · Water",
@@ -43,9 +37,6 @@
     "Earned today from the starter pack: 40 H2O. Design, not in the game yet: Fun module leaderboards, purchases and the launch Rewards Hub campaign."
    ],
    "prototip": "An in-game balance on the game server: the starter pack adds 40 H2O; no token exists. Spending it and the top-bar chip: not in the game yet — the chip shows a dash.",
-   "urun": "On-chain SPL token with mint and freeze authority removed. The treasury program can be updated now and is locked once revenue arrives.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Three currencies",
    "dengeler": [
     "Until the lock, the treasury rules rest on the company’s word."
    ]
@@ -62,9 +53,6 @@
     "Afterwards the guide lends each one back for five minutes, once a day; this chip counts that down too."
    ],
    "prototip": "Today only First Strike lends a keyboard: Paragon +30, for that strike alone. The 30-minute trial and its clock aren’t in the game yet.",
-   "urun": "Granted and expired by the game server.",
-   "urunKarari": true,
-   "kararRef": "Design doc · First release (trial keyboards)",
    "dengeler": [
     "A new player still enters Ranked with a Standard keyboard, at most 2x."
    ]
@@ -79,10 +67,7 @@
     "Design, not in the game yet: the same streak deciding the 21 council seats among Primal Ancient Legendary owners.",
     "Days roll over at 00:00 UTC (in-game value)."
    ],
-   "prototip": "Kept on the game server by CryptoHighway’s Daily Streak; an Arcade entry keeps it when its round locks. Design, not in the game yet: manipulation positions, LFA focus sessions, duels and royale seats keeping it too.",
-   "urun": "Game server. gold is off-chain, so streak rewards don’t touch KEYS emission or the H2O treasury.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Seasons, invites and the purchase moment"
+   "prototip": "Kept on the game server by CryptoHighway’s Daily Streak; an Arcade entry keeps it when its round locks. Design, not in the game yet: manipulation positions, LFA focus sessions, duels and royale seats keeping it too."
   },
   "bar.wallet": {
    "baslik": "Your wallet",
@@ -92,10 +77,7 @@
     "KEYS, H2O and NFTs are read from the chain and shown here.",
     "Daily rewards go straight to your wallet at the cutoff and appear within seconds, in Phantom too."
    ],
-   "prototip": "In-game wallet. The address belongs to no one and nothing is signed on-chain.",
-   "urun": "Phantom, Jupiter Wallet and MetaMask through Jupiter Wallet Kit; Jupiter Mobile by QR; passkey smart wallet; Google, X or Apple social login.",
-   "urunKarari": true,
-   "kararRef": "Design doc · AI agent and social; Architecture"
+   "prototip": "In-game wallet. The address belongs to no one and nothing is signed on-chain."
   },
   "bar.standard": {
    "baslik": "Your own keyboard",
@@ -107,10 +89,7 @@
     "Design, not in the game yet: reforge = gold + virtual dollars + the same item (or a Copy Scroll) + a Boost Scroll = 100% success; without a Boost Scroll the chance drops (90% for a Standard level, 50% for a transformation, in-game values); on failure the item never burns.",
     "Design, not in the game yet: reforge your Quantum Reforge Master first, no keyboard goes above its Master’s level; Standard’s 10 levels cost no KEYS, every step from the Paragon transformation on does."
    ],
-   "prototip": "Yours on the game server: the starter pack’s Satoshi’s Keyboard Standard +0, equipped; keyboard levels and the keyboard reforge aren’t on the game server yet.",
-   "urun": "Standard items stay in the game and can’t be sold. At the Paragon transformation the keyboard becomes a Metaplex Core NFT, minted with H2O.",
-   "urunKarari": true,
-   "kararRef": "Design doc · Keyboard and forge"
+   "prototip": "Yours on the game server: the starter pack’s Satoshi’s Keyboard Standard +0, equipped; keyboard levels and the keyboard reforge aren’t on the game server yet."
   }
  }
 }

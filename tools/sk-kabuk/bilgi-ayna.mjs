@@ -34,12 +34,25 @@ const KAYNAKLAR = [
   { ad: 'kabuk.icerik.tr.json', kaynak: resolve(IOS, 'icerik-tr', 'kabuk.icerik.tr.json'),  hedef: 'icerik-tr', ev: 'IOS' },
   // A-8 uyanış: eşik + 13 vuruşun ⓘ'leri (landing · strike · wallet · arcade · bar), ev Server.
   ...['landing', 'strike', 'wallet', 'arcade', 'bar'].flatMap(g => [
-    { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server' },
-    { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server' },
+    { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server', ayikla: true },
+    { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server', ayikla: true },
   ]),
 ];
 
 const sha = m => createHash('sha256').update(m).digest('hex');
+
+/**
+ * İNŞAATÇI ALANLARI (A-8): `urun` · `urunKarari` · `kararRef` oyuncuya okunmaz
+ * (katalog tipinde YOK) ve iç notlar taşır ("…demo player field" → `simulated_yok`
+ * 🔴). `ayikla` işaretli kaynakta sayfalardan atılır; okunan alanlar birebir.
+ * Manifestin sha256'sı KAYNAK metnindir (köken); karşılaştırma ayıklanmış hâlle.
+ */
+const INSAATCI = ['urun', 'urunKarari', 'kararRef'];
+const ayiklanmis = metin => {
+  const d = JSON.parse(metin);
+  for (const sayfa of Object.values(d.sayfalar ?? {})) for (const a of INSAATCI) delete sayfa[a];
+  return JSON.stringify(d, null, 1) + '\n';
+};
 const manifest = { ne: 'SK kabuk ⓘ aynası (A-10, dar kapsam; tam katalog sk-core A-6)', dosyalar: {}, sayfa: 0 };
 let fark = 0;
 for (const k of KAYNAKLAR) {
@@ -47,10 +60,11 @@ for (const k of KAYNAKLAR) {
     console.error(`⚪ ölçülemedi: ${k.kaynak} yok`);
     process.exit(2);
   }
-  const metin = readFileSync(k.kaynak, 'utf8');
+  const kaynakMetni = readFileSync(k.kaynak, 'utf8');
+  const metin = k.ayikla ? ayiklanmis(kaynakMetni) : kaynakMetni;
   const hedef = resolve(HEDEF, k.hedef, k.ad);
   const sayfa = Object.keys(JSON.parse(metin).sayfalar ?? {}).length;
-  manifest.dosyalar[`${k.hedef}/${k.ad}`] = { ev: k.ev, sha256: sha(metin), sayfa };
+  manifest.dosyalar[`${k.hedef}/${k.ad}`] = { ev: k.ev, sha256: sha(kaynakMetni), sayfa, ...(k.ayikla ? { ayiklanan: INSAATCI } : {}) };
   if (!k.ad.includes('.tr.')) manifest.sayfa += sayfa;
   if (DOGRULA) {
     if (!existsSync(hedef) || readFileSync(hedef, 'utf8') !== metin) {
