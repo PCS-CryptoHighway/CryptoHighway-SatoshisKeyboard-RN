@@ -119,7 +119,9 @@ export const YOL_TABANI: Tablo = {
   privacyPolicy:        { rota: 'PrivacyPolicy' },
   termsOfUse:           { rota: 'TermsOfUse' },
   updatePassword:       { bos: 'RN 1.3: şifre değiştirme ekranı yok' },
-  onboarding:           { rota: 'SkUyanis' },  // A-8: SK uyanışı (eşik + 13 vuruş); iOS'ta bu satır 1.3 turuna gider
+  // Orkestra 10-01, iOS paritesi: iOS çekmecesinde ONBOARDING 1.3 turuna gider; tur A-23 grubunda
+  // (`SkRehberOnboarding`). Uyanış (`SkUyanis`, A-8) çekmecede değil — yığında kayıtlı, dev probe açar.
+  onboarding:           { bos: 'RN tabanında Onboarding turu yok; tur A-23 rehber grubunda (iOS Onboarding)' },
   // ── M3 yüzeyleri (iOS I4-K boş kök; ⓘ kimliği iOS kökününki) ─────────────
   arcade:               { bos: 'RN: SK Arcade ekranı yok (iOS SKArcadeKoku)', bilgi: 'arcade.page' },
   events:               { bos: 'RN: SK Events ekranı yok (iOS SKEventsKoku)', bilgi: 'events.page' },

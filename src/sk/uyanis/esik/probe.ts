@@ -43,3 +43,18 @@ export const devProbeYukle = (): Promise<void> => {
   })();
   return yuklendi;
 };
+
+/**
+ * SK kabuğunun girişi (orkestra 10-01, iOS paritesi): uyanış çekmece yolu
+ * değil; iOS'taki gibi yalnız probe açar (`-skBeat` ↔ dev menüsü "uyanış
+ * probe"). Kabuk ilk kurulduğunda probe'da vuruş seçiliyse süreç başına BİR
+ * KEZ `true` döner, kabuk `SkUyanis`i iter. Release'te hep `false`.
+ */
+let kabuktaAcildi = false;
+export const uyanisProbuKabukta = async (): Promise<boolean> => {
+  if (!__DEV__ || kabuktaAcildi) return false;
+  await devProbeYukle();
+  if (kabuktaAcildi || uyanisProbu.baslangic() == null) return false;
+  kabuktaAcildi = true;
+  return true;
+};

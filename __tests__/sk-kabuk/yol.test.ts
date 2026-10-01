@@ -52,13 +52,14 @@ test('eksiltme yok: her yol ya gerçek ekrana ya gerekçeli boş köke çıkar',
 test('sayı TABLODAN: 78 = ekran + boş kök; her grup yolu bir boş kökü ekrana çevirir', () => {
   // Taban ölçümü (A-10, 2026-09-30): 27 gerçek ekran · 51 boş kök. Dilimler `yol.ts`e
   // yazmadığı için taban donuktur; değişirse kabuğun kendisi değişmiştir.
-  // 2026-10-01 · A-8 (sk-birlesim3): tabanda `onboarding` → `SkUyanis` ⇒ 28 / 50.
-  expect(say(YOL_TABANI)).toEqual({ ekran: 28, bos: 50 });
+  // 2026-10-01 · orkestra (iOS paritesi): `onboarding` tabanda boş kök, turu A-23 grubu açar;
+  // A-8 uyanışı çekmece yolu değil (dev probe) ⇒ taban yine 27 / 51.
+  expect(say(YOL_TABANI)).toEqual({ ekran: 27, bos: 51 });
   // Dilimlerin açtığı yollar kendi `rotalar.ts`lerinden sayılır (tek satırlık ortak kilit yok).
   const grupYollari = Object.values(skGruplari()).flatMap(g => Object.keys(g.yollar));
   const acilan = grupYollari.filter(y => 'bos' in (YOL_TABANI[y] ?? {})).length;
   const birlesik = say(yolTablosu());
-  expect(birlesik).toEqual({ ekran: 28 + acilan, bos: 50 - acilan });
+  expect(birlesik).toEqual({ ekran: 27 + acilan, bos: 51 - acilan });
   expect(birlesik.ekran + birlesik.bos).toBe(SK_YOLLAR.length);
   expect(SK_YOLLAR.length).toBe(78);
 });
@@ -105,7 +106,7 @@ test('kayitDenetimi her ihlali yakalar (denetçinin kendisi kör olmasın)', () 
 test('bindirme: grup yolu tabanın cevabının yerini alır, öteki 77 yol yerinde', () => {
   const t = tabloyaBindir(YOL_TABANI, { a: { yollar: { worldChat: { rota: 'SkA' } }, ekranlar: [] } });
   expect(t.worldChat).toEqual({ rota: 'SkA' });
-  expect(say(t)).toEqual({ ekran: 29, bos: 49 });
+  expect(say(t)).toEqual({ ekran: 28, bos: 50 });
   for (const y of SK_YOLLAR) if (y !== 'worldChat') expect(t[y]).toBe(YOL_TABANI[y]);
   expect(YOL_TABANI.worldChat).toHaveProperty('bos'); // taban değişmez
 });

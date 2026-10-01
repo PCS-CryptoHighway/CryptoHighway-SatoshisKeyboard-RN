@@ -51,6 +51,7 @@ import LFAMiniScreen from '../screens/LFAMiniScreen';
 import LFALaserScreen from '../screens/LFALaserScreen';
 import LfaEquipmentScreen from '../screens/LfaEquipmentScreen';
 import { SkUyanisEkrani } from '../sk/uyanis/ekran/SkUyanisEkrani';
+import { uyanisProbuKabukta } from '../sk/uyanis/esik/probe';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
@@ -108,6 +109,12 @@ const DunyaKoku: React.FC<{ dunya: SkDunyaAdi }> = ({ dunya }) => {
   const kokeDon = useCallback(() => {
     (navigation.navigate as (ad: string, p?: object) => void)(dunyaRotasi(dunya), { screen: SK_KOK_ROTASI });
   }, [navigation, dunya]);
+  // Uyanışın girişi dev probe'u (`__DEV__`; çekmece ONBOARDING A-23 turuna gider — orkestra 10-01).
+  useEffect(() => {
+    uyanisProbuKabukta().then(ac => {
+      if (ac) (navigation.navigate as (ad: string) => void)('SkUyanis');
+    });
+  }, [navigation]);
   return <SkKabuk dunya={dunya} kokeDon={kokeDon} />;
 };
 

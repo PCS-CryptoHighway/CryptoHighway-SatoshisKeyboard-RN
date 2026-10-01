@@ -8,7 +8,8 @@
  * ⓘ açıkken akışın vuruş saati DURUR (KARAR 10): genel ⓘ paneli
  * (`useSheetStore.present`) ya da cüzdan sheet'inin kendi ⓘ'si.
  *
- * GİRİŞ (Android): SK çekirdeğindeki ONBOARDING satırı (`yol.ts` → `SkUyanis`).
+ * GİRİŞ (Android): iOS gibi yalnız dev probe'u (`esik/probe.ts` ›
+ * `uyanisProbuKabukta`; çekmece ONBOARDING A-23 turuna gider — orkestra 10-01).
  * Doğal kapı iOS gibi `YAYINDA=false` ile kapalı. Çıkış "Open the terminal":
  * SK › Fun › Terminal (`kayit.tamamla`), ekran sökülür.
  */
