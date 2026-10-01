@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +20,7 @@ const Filter = <T,>({
   setActiveFilter,
   filters,
 }: FilterProps<T>) => {
+  const styles = useStyles();
   return (
     <View style={styles.container}>
       {filters.map((filter, index) => (
@@ -43,9 +45,13 @@ type FilterItemProps<T> = {
 
 const FilterItem = <T,>({ title, isActive, onPress }: FilterItemProps<T>) => {
   const { t } = useTranslation();
-  const color = isActive ? COLORS.cyan : COLORS.white60;
-  const backgroundColor = isActive ? COLORS.cyan10 : COLORS.white5;
-  const borderColor = COLORS.cyan40;
+  const r = useRenk();
+  const styles = useStyles();
+  const color = isActive ? r('vurgu', K.cyan) : r('soluk', K.white60);
+  const backgroundColor = isActive
+    ? r('vurgu', K.cyan10, 0.1)
+    : r('girdi', K.white5);
+  const borderColor = r('vurgu', K.cyan40, 0.4);
   const borderWidth = isActive ? 1 : 0;
 
   const filterItemStyle = useMemo(() => {
@@ -71,7 +77,7 @@ const FilterItem = <T,>({ title, isActive, onPress }: FilterItemProps<T>) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     gap: moderateScale(12),
@@ -79,11 +85,11 @@ const styles = StyleSheet.create({
   filterText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   filterItem: {
     paddingVertical: verticalScale(7.5),
     paddingHorizontal: horizontalScale(12),
     borderRadius: moderateScale(38),
   },
-});
+}));

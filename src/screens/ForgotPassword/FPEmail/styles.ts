@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
 import { moderateScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   footerRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -11,11 +11,13 @@ export default StyleSheet.create({
   footerText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   footerLink: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
-});
+}));
+
+export default useStyles;

@@ -7,7 +7,8 @@ import CardRow from '../shared/CardRow';
 import PnlDisplay from '../shared/PnlDisplay';
 import { Icon } from '../../../../../components/Icon';
 import { useHistoryCard } from './useHistoryCard';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -20,6 +21,7 @@ type HistoryCardProps = {
 
 const HistoryCard = ({ id }: HistoryCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
+  const r = useRenk();
   const { trade, formatted, isLoading } = useHistoryCard(id);
 
   const handleShare = useCallback(() => {
@@ -66,13 +68,13 @@ const HistoryCard = ({ id }: HistoryCardProps) => {
         smallValue
         rightLabel={t('closeReason')}
         rightValue={formatted.closeReason}
-        rightValueColor={COLORS.white40}
+        rightValueColor={r('solukIkincil', K.white40)}
         rightSmallValue
         last
       />
       <View style={S.shareRow}>
         <Pressable onPress={handleShare} hitSlop={8} style={S.shareBtn}>
-          <Icon name="share" size={16} color={COLORS.white40} />
+          <Icon name="share" size={16} color={r('solukIkincil', K.white40)} />
         </Pressable>
       </View>
     </CardContainer>

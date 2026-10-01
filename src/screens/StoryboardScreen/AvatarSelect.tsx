@@ -7,7 +7,8 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import Spacer from '../../components/Spacer';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import Avatar from '../../components/Avatar';
@@ -35,7 +36,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
   const { t } = useTranslation(undefined, {
     keyPrefix: 'storyboard.avatarselect',
   });
-  const { theme } = useTheme();
+  const r = useRenk();
 
   const { categories, filteredAvatars, avatars, filter, setFilter } =
     useAvatarSelect({
@@ -76,7 +77,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {t('title')}
       </Text>
       <Spacer height={verticalScale(8)} />
@@ -91,7 +92,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({
       <View style={styles.usernameSection}>
         <TextInput
           ref={inputRef}
-          style={[styles.username, { color: theme.colors.onBackground }]}
+          style={[styles.username, { color: r('metin', K.white2) }]}
           value={value}
           onChangeText={handleChange}
           maxLength={20}

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Icon, IconName } from '../../../../components/Icon';
 import { verticalScale } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 type HeaderButtonProps = {
   icon: IconName;
@@ -23,6 +24,8 @@ const HeaderButton = ({
   activeColor,
   showBlur = true,
 }: HeaderButtonProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const sizeValue = size || 36;
 
   const buttonContent = (
@@ -44,7 +47,7 @@ const HeaderButton = ({
         fill="none"
         height={18}
         width={18}
-        color={COLORS.white}
+        color={r('metin', K.white)}
       />
       {badge}
     </Pressable>
@@ -71,10 +74,10 @@ const HeaderButton = ({
 
 export default HeaderButton;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     borderRadius: 100,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: r('girdi', K.aFFFFFF_10),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -82,4 +85,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-});
+}));

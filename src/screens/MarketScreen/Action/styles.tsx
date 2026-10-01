@@ -1,12 +1,12 @@
-import { StyleSheet } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {},
   headerRow: {
     flexDirection: 'row',
@@ -111,7 +111,7 @@ export default StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
     paddingHorizontal: horizontalScale(1),
-    color: COLORS.black2,
+    color: r('vurguUstu', K.black2),
   },
   actionTextWrapper: {
     paddingHorizontal: horizontalScale(14),
@@ -119,4 +119,6 @@ export default StyleSheet.create({
     alignItems: 'center',
     flexShrink: 0,
   },
-});
+}));
+
+export default useStyles;

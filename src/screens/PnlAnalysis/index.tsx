@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
@@ -11,7 +11,8 @@ import Filter from './components/Filter';
 import { useState } from 'react';
 import { useUnifiedPnl } from './hooks/useUnifiedPnl';
 import { Text, ActivityIndicator } from 'react-native';
-import { COLORS } from '../../theme/colors';
+import { ekranStili, useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import {
   PnlFilterList,
   PnlFilterType,
@@ -22,6 +23,8 @@ import Spacer from '../../components/Spacer';
 import PnlCard from './components/PnlCard';
 
 const PnlAnalysis = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { goBack } = useAppNavigation();
   const { t } = useTranslation();
   const [activePnlFilter, setActivePnlFilter] = useState<PnlFilterType>('all');
@@ -64,7 +67,7 @@ const PnlAnalysis = () => {
         {isLoading ? (
           <ActivityIndicator
             size="large"
-            color="#fff"
+            color={r('metin', K.white)}
             style={styles.centerLoading}
           />
         ) : isError ? (
@@ -122,7 +125,7 @@ const PnlAnalysis = () => {
 
 export default PnlAnalysis;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingHorizontal: horizontalScale(16),
@@ -140,9 +143,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(50),
   },
   errorText: {
-    color: COLORS.error || 'red',
+    color: r('zarar', K.error),
     textAlign: 'center',
     marginTop: verticalScale(50),
     fontFamily: 'Inter-Medium',
   },
-});
+}));

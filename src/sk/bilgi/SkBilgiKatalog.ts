@@ -6,8 +6,10 @@
  * Dosya adları MANİFESTTEN (`AYNA.json`) okunur; klasörde ne bulursa okumaz.
  * Kopya `tools/sk-kabuk/bilgi-ayna.mjs` ile üretilir, nöbet eşliği ölçer.
  *
- * Bugün 105 sayfa: `craft.*` (Server evi) + `kabuk.*` (yerli pil ⓘ'leri) + boş
- * köklerin 14 Server grubu (`arcade` … `packs`; sk-kabuk2, `yol.ts` › `bilgi`).
+ * Bugün 134 sayfa: `craft.*` (Server evi) + `kabuk.*` (yerli pil ⓘ'leri) + boş
+ * köklerin 14 Server grubu (`arcade` … `packs`; sk-kabuk2, `yol.ts` › `bilgi`) +
+ * uyanışın `landing.*` · `strike.*` · `wallet.*` · `bar.*`i (A-8, Server evi;
+ * `arcade.*` iki tarafın ortak grubu, bir kez).
  * 195 sayfalık tam katalog `@ch/sk-core` ile (A-6); o gün bu okuyucu paketten
  * okur, arayüz (`sayfa(kimlik)`) değişmez.
  *
@@ -49,6 +51,15 @@ import mfEn from './icerik/mf.icerik.json';
 import mfTr from './icerik-tr/mf.icerik.tr.json';
 import packsEn from './icerik/packs.icerik.json';
 import packsTr from './icerik-tr/packs.icerik.tr.json';
+// A-8 uyanış ⓘ'leri (ev Server).
+import landingEn from './icerik/landing.icerik.json';
+import landingTr from './icerik-tr/landing.icerik.tr.json';
+import strikeEn from './icerik/strike.icerik.json';
+import strikeTr from './icerik-tr/strike.icerik.tr.json';
+import walletEn from './icerik/wallet.icerik.json';
+import walletTr from './icerik-tr/wallet.icerik.tr.json';
+import barEn from './icerik/bar.icerik.json';
+import barTr from './icerik-tr/bar.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -95,6 +106,14 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik-tr/mf.icerik.tr.json': mfTr as unknown as Dosya,
   'icerik/packs.icerik.json': packsEn as unknown as Dosya,
   'icerik-tr/packs.icerik.tr.json': packsTr as unknown as Dosya,
+  'icerik/landing.icerik.json': landingEn as unknown as Dosya,
+  'icerik-tr/landing.icerik.tr.json': landingTr as unknown as Dosya,
+  'icerik/strike.icerik.json': strikeEn as unknown as Dosya,
+  'icerik-tr/strike.icerik.tr.json': strikeTr as unknown as Dosya,
+  'icerik/wallet.icerik.json': walletEn as unknown as Dosya,
+  'icerik-tr/wallet.icerik.tr.json': walletTr as unknown as Dosya,
+  'icerik/bar.icerik.json': barEn as unknown as Dosya,
+  'icerik-tr/bar.icerik.tr.json': barTr as unknown as Dosya,
 };
 
 const birlestir = (onek: string): Record<string, SkBilgiSayfa> => {

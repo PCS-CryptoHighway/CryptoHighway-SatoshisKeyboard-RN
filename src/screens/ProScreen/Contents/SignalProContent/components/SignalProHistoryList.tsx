@@ -5,7 +5,8 @@ import SignalHistoryItem from './SignalHistoryItem';
 import SignalProEmptyState from './SignalProEmptyState';
 import Spacer from '../../../../../components/Spacer';
 import { verticalScale } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type SignalProHistoryListProps = {
   items: ICurrentSignal[];
@@ -26,6 +27,7 @@ const SignalProHistoryList = ({
   refreshing,
   onRefresh,
 }: SignalProHistoryListProps) => {
+  const r = useRenk();
   const renderItem = useCallback(
     ({ item }: { item: ICurrentSignal }) => <SignalHistoryItem signal={item} />,
     [],
@@ -52,7 +54,7 @@ const SignalProHistoryList = ({
       ListFooterComponent={
         isFetchingNextPage ? (
           <View style={{ paddingVertical: verticalScale(16), alignItems: 'center' }}>
-            <ActivityIndicator size="small" color={COLORS.white40} />
+            <ActivityIndicator size="small" color={r('solukIkincil', K.white40)} />
           </View>
         ) : null
       }

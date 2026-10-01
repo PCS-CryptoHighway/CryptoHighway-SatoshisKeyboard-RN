@@ -8,7 +8,8 @@ import CardActions from '../shared/CardActions';
 import { useOrderCard } from './useOrderCard';
 import { useCloseOrder } from '../../../../../hook/market/market.hook';
 import { SheetAPI } from '../../../../../store/sheetStore';
-import { COLORS } from '../../../../../theme/colors';
+import { useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type OrderCardProps = {
   id: string;
@@ -16,6 +17,7 @@ type OrderCardProps = {
 
 const OrderCard = ({ id }: OrderCardProps) => {
   const { t } = useTranslation(undefined, { keyPrefix: 'tradeCards' });
+  const r = useRenk();
   const { order, formatted, isLoading } = useOrderCard(id);
   const { mutate: closeOrder } = useCloseOrder();
 
@@ -48,14 +50,11 @@ const OrderCard = ({ id }: OrderCardProps) => {
     );
   }, [id, closeOrder, t]);
 
-  const handleAddTPSL = useCallback(() => {}, []);
-
   if (isLoading || !order || !formatted) return null;
 
-  const actions = [
-    { label: t('addTpsl'), onPress: handleAddTPSL },
-    { label: t('cancel'), onPress: handleCancel, variant: 'danger' as const },
-  ];
+  // "Add TP/SL" boş bir fonksiyona bağlıydı: bekleyen emre TP/SL sunucuda yok
+  // (A-1). Çalışmayan tuş çizilmez (D7); emir dolunca pozisyon kartında var.
+  const actions = [{ label: t('cancel'), onPress: handleCancel, variant: 'danger' as const }];
 
   return (
     <CardContainer>
@@ -80,7 +79,7 @@ const OrderCard = ({ id }: OrderCardProps) => {
         rightLabel={t('estLiqPrice')}
         rightValue={formatted.liqPrice}
         rightSmallValue
-        rightValueColor={COLORS.secondary}
+        rightValueColor={r('amber', K.secondary)}
         last
       />
       <CardActions actions={actions} />

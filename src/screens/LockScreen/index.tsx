@@ -2,7 +2,8 @@ import { Image, StyleSheet, Text, View, Linking } from 'react-native';
 import React from 'react';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MainStackParamList } from '../../navigations/types';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { IMAGES } from '../../constants/images';
 import {
@@ -26,7 +27,7 @@ const LockScreen: React.FC<LockScreenProps> = ({
   route: routeProp,
   showUpdateButton = false,
 }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   const route = useRoute<RouteProp<MainStackParamList, 'LockScreen'>>();
   const actualRoute = routeProp || route;
@@ -47,15 +48,15 @@ const LockScreen: React.FC<LockScreenProps> = ({
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <Image source={IMAGES.equipment} style={styles.equipmentImage} />
 
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         {title}
       </Text>
 
-      <Text style={[styles.subtitle, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.subtitle, { color: r('metin', K.white2) }]}>
         {subtitle}
       </Text>
 
@@ -66,7 +67,7 @@ const LockScreen: React.FC<LockScreenProps> = ({
             <Button
               label={t('lockScreen.updateButton', 'Update Now')}
               onPress={handleUpdate}
-              color={[theme.colors.primary, theme.colors.onPrimary]}
+              color={[r('vurgu', K.cyan), r('vurguUstu', K.surfaceDark)]}
             />
           </View>
         </>

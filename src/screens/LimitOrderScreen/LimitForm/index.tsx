@@ -1,12 +1,13 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { Icon } from '../../../components/Icon';
 import ExpiryDropdown, { getExpiryLabel } from '../components/ExpiryDropdown';
@@ -23,6 +24,8 @@ const LimitForm = ({
   onUseMarket,
 }: LimitFormProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const tradeMode = useTerminalStore(s => s.tradeMode);
   const storeLimitPrice = useTerminalStore(s => s.limitPrice);
@@ -85,7 +88,7 @@ const LimitForm = ({
               </Text>
               <Icon
                 name="caret-down"
-                color={COLORS.white}
+                color={r('metin', K.white)}
                 size={16}
                 style={styles.caretIcon}
               />
@@ -110,7 +113,7 @@ const LimitForm = ({
 
 export default LimitForm;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
     gap: verticalScale(8),
@@ -123,7 +126,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(16),
     paddingVertical: verticalScale(12),
     borderRadius: moderateScale(16),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
   },
   expiryTopRow: {
     flexDirection: 'row',
@@ -137,10 +140,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(16),
     paddingVertical: verticalScale(12),
     borderRadius: moderateScale(16),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
   },
   limitInputContainer: {
-    borderColor: COLORS.cyan,
+    borderColor: r('vurgu', K.cyan),
     borderWidth: 1,
   },
   inputLabelContainer: {
@@ -158,16 +161,16 @@ const styles = StyleSheet.create({
   label: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   useMarket: {
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   inputValue: {
     fontSize: moderateScale(15),
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

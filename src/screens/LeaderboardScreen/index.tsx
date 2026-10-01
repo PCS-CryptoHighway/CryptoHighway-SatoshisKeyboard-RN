@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { View } from 'react-native';
-import styles from './styles';
+import useStyles from './styles';
 import FilterPickers from './FilterPickers';
 import LeaderboardTable from './LeaderboardTable';
 import {
@@ -17,6 +17,7 @@ const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
 const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
 
 const LeaderboardScreen = () => {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { goBack } = useAppNavigation();
   const [selectedTitle, setSelectedTitle] =

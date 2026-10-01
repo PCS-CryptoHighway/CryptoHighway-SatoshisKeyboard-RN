@@ -1,14 +1,15 @@
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import styles from './styles';
 import { useCloseAllPositions } from '../../../hook/market/market.hook';
 
 const BullBear = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation();
   const { closeAll, closeLong, closeShort, isClosing } = useCloseAllPositions();
-  const color = theme.colors.text.muted2;
+  const color = r('soluk', K.textMutedDark2);
 
   if (isClosing) {
     return (

@@ -16,7 +16,9 @@ import {
 } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 
 interface PairSelectorModalProProps {
@@ -28,41 +30,50 @@ interface PairSelectorModalProProps {
 }
 
 // Icons
-const SearchIcon = () => (
-  <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z"
-      stroke={PRO_COLORS.textMuted}
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const SearchIcon = () => {
+  const r = useRenk();
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z"
+        stroke={r('soluk', K.h71717A)}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
-const CloseIcon = () => (
-  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M18 6L6 18M6 6L18 18"
-      stroke={PRO_COLORS.textSecondary}
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const CloseIcon = () => {
+  const r = useRenk();
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M18 6L6 18M6 6L18 18"
+        stroke={r('metinYumusak', K.hA1A1AA)}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
-const CheckIcon = () => (
-  <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M20 6L9 17L4 12"
-      stroke={PRO_COLORS.accentPurple}
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const CheckIcon = () => {
+  const r = useRenk();
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M20 6L9 17L4 12"
+        stroke={r('vurgu', K.h8B5CF6)}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
 // Pair Item Component
 interface PairItemProps {
@@ -73,6 +84,8 @@ interface PairItemProps {
 }
 
 const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const priceChange = parseFloat(pair.priceChange24h || '0');
   const isPositive = priceChange >= 0;
 
@@ -101,7 +114,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
           />
         ) : (
           <View style={styles.modalPairIcon}>
-            <Text style={{ color: PRO_COLORS.textMuted }}>?</Text>
+            <Text style={{ color: r('soluk', K.h71717A) }}>?</Text>
           </View>
         )}
 
@@ -109,7 +122,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
         <View style={styles.modalPairInfo}>
           <Text style={styles.modalPairName}>
             {pair.baseItemName}
-            <Text style={{ color: PRO_COLORS.textMuted }}>
+            <Text style={{ color: r('soluk', K.h71717A) }}>
               {' '}
               / {pair.quoteAsset === 'USD' ? 'USD' : pair.quoteItemName}
             </Text>
@@ -158,6 +171,8 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
 
 const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
   ({ visible, onClose, pairs, selectedPairId, onSelectPair }) => {
+    const r = useRenk();
+    const styles = useStyles();
     const [searchQuery, setSearchQuery] = useState('');
 
     // Filter pairs by search query
@@ -224,7 +239,7 @@ const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
             <TextInput
               style={styles.modalSearchInput}
               placeholder="Search pairs..."
-              placeholderTextColor={PRO_COLORS.textMuted}
+              placeholderTextColor={r('solukIkincil', K.h71717A)}
               value={searchQuery}
               onChangeText={setSearchQuery}
               autoCapitalize="none"

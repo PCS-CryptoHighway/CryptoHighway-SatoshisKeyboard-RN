@@ -9,6 +9,8 @@ import Animated, {
   withDelay,
 } from 'react-native-reanimated';
 import TypewriterText from './TypewriterText';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
@@ -35,6 +37,7 @@ interface ColProps {
 }
 
 const Column = React.memo(({ x, delay, duration, content, fontSize, opacity }: ColProps) => {
+  const r = useRenk();
   const translateY = useSharedValue(-SH * 0.6);
 
   React.useEffect(() => {
@@ -62,7 +65,7 @@ const Column = React.memo(({ x, delay, duration, content, fontSize, opacity }: C
           fontFamily: 'Menlo',
           fontSize,
           lineHeight: fontSize * 1.4,
-          color: '#33FFEB',
+          color: r('kimlik', K.h33FFEB),
           opacity,
           textAlign: 'center',
         }}
@@ -75,6 +78,7 @@ const Column = React.memo(({ x, delay, duration, content, fontSize, opacity }: C
 
 // ── Main Screen ─────────────────────────────────────────────
 const ProLockedScreen = () => {
+  const styles = useStyles();
   const columns = useMemo(
     () =>
       Array.from({ length: COLUMN_COUNT }, (_, i) => {
@@ -127,8 +131,8 @@ const ProLockedScreen = () => {
 
 export default React.memo(ProLockedScreen);
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000000' },
+const useStyles = ekranStili(r => ({
+  container: { flex: 1, backgroundColor: r('zemin', K.dark) },
   rain: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
   overlay: {
     ...StyleSheet.absoluteFillObject,
@@ -138,12 +142,12 @@ const styles = StyleSheet.create({
   core: {
     position: 'absolute',
     width: 300, height: 300, borderRadius: 150,
-    backgroundColor: 'rgba(0,0,0,0.85)',
+    backgroundColor: r('perde', K.a000000_85),
   },
   mid: {
     position: 'absolute',
     width: 600, height: 600, borderRadius: 300,
-    backgroundColor: 'rgba(0,0,0,0.40)',
+    backgroundColor: r('perde', K.a000000_40),
   },
   center: {
     ...StyleSheet.absoluteFillObject,
@@ -151,4 +155,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 32,
   },
-});
+}));

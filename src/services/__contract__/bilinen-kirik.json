@@ -2,12 +2,6 @@
   "not": "Sunucuda karşılığı olmayan RN çağrıları. Liste yalnız küçülür; rest-sozlesme.test.js bayat kaydı da kırar. Alanlar: key (METHOD /yol, {} = çalışma anı segmenti) · dosya · sahip (oturum) · neden.",
   "kayitlar": [
     {
-      "key": "GET /users/{}/wallet",
-      "dosya": "src/screens/Admin/Users/UserDetailScreen.tsx",
-      "sahip": "A-12",
-      "neden": "Sunucuda /users/:id/wallet yok (Admin ekranı; dosya A-1 sahipliği dışında)."
-    },
-    {
       "key": "GET /roles",
       "dosya": "src/services/admin/subscriptionManagement/subscriptionManagement.service.ts",
       "sahip": "Server",

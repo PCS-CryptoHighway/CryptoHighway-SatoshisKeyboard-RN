@@ -4,14 +4,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   getTemplates,
   getTemplateVariants,
@@ -36,6 +36,8 @@ import {
 
 const NotificationTemplateListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [templates, setTemplates] = useState<AdminNotificationTemplate[]>([]);
   const [loading, setLoading] = useState(false);
@@ -92,14 +94,14 @@ const NotificationTemplateListScreen = () => {
       <View style={styles.card}>
         <Pressable onPress={() => handleToggle(item.id)} style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.key}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {item.title}
             </Text>
           </View>
-          <Text style={[styles.expandIcon, { color: theme.colors.primary }]}>
+          <Text style={[styles.expandIcon, { color: r('vurgu', K.cyan) }]}>
             {isExpanded ? '▼' : '▶'}
           </Text>
         </Pressable>
@@ -117,30 +119,30 @@ const NotificationTemplateListScreen = () => {
 
         {isExpanded ? (
           <View style={styles.variantsSection}>
-            <Text style={[styles.variantsTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.variantsTitle, { color: r('metin', K.white2) }]}>
               Variants ({templateVariants.length})
             </Text>
             {templateVariants.length > 0 ? (
               templateVariants.map(v => (
                 <View
                   key={v.id}
-                  style={[styles.variantCard, { backgroundColor: theme.colors.background }]}
+                  style={[styles.variantCard, { backgroundColor: r('zemin', K.black2) }]}
                 >
                   <View style={styles.variantHeader}>
-                    <Text style={[styles.variantLocale, { color: theme.colors.primary }]}>
+                    <Text style={[styles.variantLocale, { color: r('vurgu', K.cyan) }]}>
                       {v.locale.toUpperCase()}
                     </Text>
                   </View>
-                  <Text style={[styles.variantTitle, { color: theme.colors.onBackground }]}>
+                  <Text style={[styles.variantTitle, { color: r('metin', K.white2) }]}>
                     {v.title}
                   </Text>
-                  <Text style={[styles.variantBody, { color: theme.colors.text.muted }]}>
+                  <Text style={[styles.variantBody, { color: r('metinYumusak', K.textMutedDark) }]}>
                     {v.body}
                   </Text>
                 </View>
               ))
             ) : (
-              <Text style={[styles.noVariants, { color: theme.colors.text.muted }]}>
+              <Text style={[styles.noVariants, { color: r('soluk', K.textMutedDark) }]}>
                 No variants. Base template content is used for all locales.
               </Text>
             )}
@@ -149,9 +151,9 @@ const NotificationTemplateListScreen = () => {
               onPress={() =>
                 navigation.navigate('TemplateVariantForm', { templateId: item.id })
               }
-              style={[styles.addVariantButton, { borderColor: theme.colors.primary }]}
+              style={[styles.addVariantButton, { borderColor: r('vurgu', K.cyan) }]}
             >
-              <Text style={[styles.addVariantText, { color: theme.colors.primary }]}>
+              <Text style={[styles.addVariantText, { color: r('vurgu', K.cyan) }]}>
                 + Add Variant
               </Text>
             </Pressable>
@@ -162,7 +164,7 @@ const NotificationTemplateListScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Templates"
         onBack={() => navigation.goBack()}
@@ -180,7 +182,7 @@ const NotificationTemplateListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadTemplates('refresh')}
           />
@@ -237,7 +239,7 @@ const NotificationTemplateListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -251,7 +253,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -259,9 +261,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -292,7 +294,7 @@ const styles = StyleSheet.create({
   variantsSection: {
     gap: verticalScale(8),
     borderTopWidth: 1,
-    borderTopColor: COLORS.white10,
+    borderTopColor: r('cizgi', K.white10),
     paddingTop: verticalScale(12),
   },
   variantsTitle: {
@@ -339,6 +341,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default NotificationTemplateListScreen;

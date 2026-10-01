@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import Numpad from '../../../components/Numpad';
 import { NumpadItemData } from '../../../components/Numpad/NumpadItem';
 import {
@@ -7,7 +7,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 const PRICE_NUMPAD_LAYOUT: NumpadItemData[][] = [
   [
@@ -47,6 +48,7 @@ const PriceSection = ({
   onUseMarket,
   onNumpadPress,
 }: PriceSectionProps) => {
+  const styles = useStyles();
   const isLimit = orderType === 'LIMIT';
 
   return (
@@ -78,14 +80,14 @@ const PriceSection = ({
 
 export default React.memo(PriceSection);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(14),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(16),
   },
   priceBox: {
@@ -94,30 +96,30 @@ const styles = StyleSheet.create({
   priceLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   priceValue: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(20),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   priceValueActive: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   useMarketBtn: {
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(6),
     borderRadius: moderateScale(8),
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
     borderWidth: 1,
-    borderColor: COLORS.cyan20,
+    borderColor: r('vurgu', K.cyan20, 0.2),
   },
   useMarketLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   numpadWrapper: {
     marginTop: verticalScale(8),
   },
-});
+}));

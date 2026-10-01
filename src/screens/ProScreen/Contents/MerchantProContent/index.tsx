@@ -2,19 +2,18 @@ import React, { useCallback } from 'react';
 import {
   FlatList,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import SearchIcon from '../../../../assets/icons/search.svg';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { useTheme } from '../../../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import { ITradePair } from '../../../../services/marketplace/marketplace.types';
 import {
@@ -25,7 +24,8 @@ import TradePairItem from './components/TradePairItem';
 import MerchantProEmptyState from './components/MerchantProEmptyState';
 
 const MerchantProContent = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const { t } = useTranslation();
   const {
     searchQuery,
@@ -42,28 +42,28 @@ const MerchantProContent = () => {
       <TradePairItem
         item={item}
         onPress={handlePairPress}
-        textColor={theme.colors.onBackground}
-        mutedColor={theme.colors.text.muted}
-        upColor={theme.colors.primary}
-        downColor={theme.colors.error}
+        textColor={r('metin', K.white2)}
+        mutedColor={r('metinYumusak', K.textMutedDark)}
+        upColor={r('kazanc', K.cyan)}
+        downColor={r('zarar', K.error)}
       />
     ),
-    [handlePairPress, theme.colors.error, theme.colors.onBackground, theme.colors.primary, theme.colors.text.muted],
+    [handlePairPress, r],
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background2 }]}> 
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}> 
       <View style={styles.headerContainer}>
-        <View style={[styles.searchBar, { backgroundColor: COLORS.black20 }]}>
+        <View style={[styles.searchBar, { backgroundColor: r('girdi', K.black20) }]}>
           <SearchIcon
             width={moderateScale(20)}
             height={moderateScale(20)}
-            fill={theme.colors.onBackground}
+            fill={r('metin', K.white2)}
           />
           <TextInput
-            style={[styles.searchInput, { color: theme.colors.onBackground }]}
+            style={[styles.searchInput, { color: r('metin', K.white2) }]}
             placeholder={t('common.search', 'Search')}
-            placeholderTextColor={theme.colors.text.muted}
+            placeholderTextColor={r('solukIkincil', K.textMutedDark)}
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCapitalize="none"
@@ -77,9 +77,9 @@ const MerchantProContent = () => {
               <Pressable
                 key={filter}
                 onPress={() => handleFilterChange(filter)}
-                style={[styles.filterTab, active && { backgroundColor: COLORS.cyan }]}
+                style={[styles.filterTab, active && { backgroundColor: r('vurgu', K.cyan) }]}
               >
-                <Text style={[styles.filterText, { color: active ? COLORS.dark : COLORS.white }]}>
+                <Text style={[styles.filterText, { color: active ? r('vurguUstu', K.dark) : r('metin', K.white) }]}>
                   {filter === 'All' ? t('marketplace.all', 'All') : filter}
                 </Text>
               </Pressable>
@@ -109,7 +109,7 @@ const MerchantProContent = () => {
 
 export default React.memo(MerchantProContent);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     marginTop: verticalScale(8),
@@ -143,16 +143,16 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(8),
     paddingHorizontal: horizontalScale(16),
     borderRadius: verticalScale(12),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   filterText: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   listContent: {
     paddingBottom: verticalScale(40),
     paddingTop: verticalScale(16),
     minHeight: verticalScale(300),
   },
-});
+}));

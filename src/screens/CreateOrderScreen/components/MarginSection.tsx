@@ -1,12 +1,13 @@
 import React, { useCallback } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Pressable } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 const PRESET_PERCENTS = [25, 50, 75, 100];
 
@@ -25,6 +26,8 @@ const MarginSection = ({
   onMarginChange,
   onSliderChange,
 }: MarginSectionProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const handlePreset = useCallback(
     (p: number) => onSliderChange(p),
     [onSliderChange],
@@ -43,7 +46,7 @@ const MarginSection = ({
           onChangeText={onMarginChange}
           keyboardType="number-pad"
           style={styles.input}
-          placeholderTextColor={COLORS.white40}
+          placeholderTextColor={r('solukIkincil', K.white40)}
           placeholder="0"
         />
         <Text style={styles.currency}>USD</Text>
@@ -60,7 +63,7 @@ const MarginSection = ({
           showHint
           hintFormatter={v => `${Math.round(v)}%`}
           onChange={onSliderChange}
-          fillColor={COLORS.cyan}
+          fillColor={r('vurgu', K.cyan)}
         />
       </View>
 
@@ -91,11 +94,11 @@ const MarginSection = ({
 
 export default React.memo(MarginSection);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(14),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
     borderRadius: moderateScale(16),
     gap: verticalScale(12),
   },
@@ -107,12 +110,12 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   balance: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   inputRow: {
     flexDirection: 'row',
@@ -123,13 +126,13 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(22),
-    color: COLORS.white,
+    color: r('metin', K.white),
     padding: 0,
   },
   currency: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(14),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   sliderWrapper: {
     paddingHorizontal: horizontalScale(4),
@@ -144,19 +147,19 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(5),
     alignItems: 'center',
     borderRadius: moderateScale(6),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   percentBtnActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
     borderWidth: 1,
-    borderColor: COLORS.cyan20,
+    borderColor: r('vurgu', K.cyan20, 0.2),
   },
   percentBtnText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   percentBtnTextActive: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import styles from './styles';
+import useStyles from './styles';
 import {
   EKRAN_ARALIKLARI,
   PazarAraligi,
@@ -19,6 +19,7 @@ type Props = {
 };
 
 const Time: React.FC<Props> = ({ selected, onChange }) => {
+  const styles = useStyles();
   return (
     <View style={styles.timeContainer}>
       {TIME_OPTIONS.map(({ label, interval }) => (
@@ -42,6 +43,7 @@ type TimeItemProps = {
 };
 
 const TimeItem: React.FC<TimeItemProps> = ({ label, isSelected, onPress }) => {
+  const styles = useStyles();
   return (
     <TouchableOpacity onPress={onPress} style={styles.timeItem}>
       <Text style={[styles.timeLabel, isSelected && styles.selected]}>

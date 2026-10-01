@@ -2,7 +2,8 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { GameManagementStackParamList } from '../../../navigations/types';
 import {
   ActionCard,
@@ -21,9 +22,10 @@ type Props = NativeStackScreenProps<
 
 const GameManagementHomeScreen = ({ navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Game Management"
         onBack={() => navigation.goBack()}
@@ -43,7 +45,7 @@ const GameManagementHomeScreen = ({ navigation }: Props) => {
           title="Game List"
           description="Review current game records, statuses and edit existing entries."
           eyebrow="CATALOG"
-          accent={theme.colors.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('GameList')}
         />
@@ -51,7 +53,7 @@ const GameManagementHomeScreen = ({ navigation }: Props) => {
           title="Create Game"
           description="Add a new game with the correct game code, icon and status fields."
           eyebrow="CREATE"
-          accent={COLORS.primary}
+          accent={r('vurgu', K.primary)}
           theme={theme}
           onPress={() => navigation.navigate('GameForm', { mode: 'create' })}
         />

@@ -1,0 +1,47 @@
+{
+  "ios": {
+    "ref": "origin/sk",
+    "commit": "4e6228de"
+  },
+  "dil": {
+    "en": 264,
+    "tr": 264
+  },
+  "rozetler": {
+    "T1": {
+      "svg": "LFA Rank1.svg",
+      "sha256": "84f8879de1cfeb10d81e7044f2668b87c8189705320ded6c8436e04fb5127f1a",
+      "bayt": 19086
+    },
+    "T2": {
+      "svg": "LFA Rank2.svg",
+      "sha256": "e3fce7ee00970b673c3a30080d8e3ee92296916747133d2b06603f925382c2d0",
+      "bayt": 19510
+    },
+    "T3": {
+      "svg": "LFA Rank3-5.svg",
+      "sha256": "ca1a89d38edc6c6249a251e87c9efbdf9b170b544aff15b8eb541e445f7b6e37",
+      "bayt": 19173
+    },
+    "T4": {
+      "svg": "LFA Rank6-10.svg",
+      "sha256": "a5d11f72ef8ddf092c6639cd24f40c26c154ed9a123f263240406cd047ceea0b",
+      "bayt": 17829
+    },
+    "T5": {
+      "svg": "LFA Rank11-25.svg",
+      "sha256": "0f9d4a6df01cbf31227025dfe8dcabec92269c4f96f1c8cab2eda56ace1a2d30",
+      "bayt": 19589
+    },
+    "T6": {
+      "svg": "LFA Rank26-75.svg",
+      "sha256": "4403403d4e9303870be6194a8c4509589dbd6f093be15158d455dda5951c4f35",
+      "bayt": 15025
+    },
+    "T7": {
+      "svg": "LFA Rank76-100.svg",
+      "sha256": "419b971d0babd98df714c76e282b2b12fc39cda52205d8d8b2a218e06cd77b9b",
+      "bayt": 17896
+    }
+  }
+}

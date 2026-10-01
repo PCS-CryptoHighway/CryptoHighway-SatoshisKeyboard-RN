@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback, memo } from 'react';
 import { View, Vibration } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
-import styles from './styles';
+import useStyles from './styles';
 import { useCoinStore } from '../../../store/coinStore';
 import ActionBar from './ActionBar';
 import OrderCard from './OrderCard';
@@ -85,6 +85,7 @@ export const triggerCryptoHaptic = (
 };
 
 const ActionPanel = () => {
+  const styles = useStyles();
   const selectedCoin = useCoinStore(state => state.selectedCoin) ?? '';
   const leverage = useOpenOrderStore(state => state.leverage);
   const setLeverage = useOpenOrderStore(state => state.setLeverage);

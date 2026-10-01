@@ -5,14 +5,14 @@ import {
   ListRenderItemInfo,
   Pressable,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   executeCampaign,
   getCampaigns,
@@ -32,25 +32,27 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getStatusColors = (status: string, theme: any) => {
+const getStatusColors = (status: string, r: RenkFn) => {
   if (status === 'COMPLETED') {
-    return { backgroundColor: theme.colors.primaryDark, textColor: theme.colors.primary };
+    return { backgroundColor: r('vurgu', K.primaryDark, 0.2), textColor: r('vurgu', K.cyan) };
   }
   if (status === 'FAILED' || status === 'CANCELLED') {
-    return { backgroundColor: theme.colors.errorOpacity, textColor: theme.colors.error };
+    return { backgroundColor: r('zarar', K.errorOpacity, 0.4), textColor: r('zarar', K.error) };
   }
   if (status === 'RUNNING') {
-    return { backgroundColor: theme.colors.primaryDark, textColor: theme.colors.secondary };
+    return { backgroundColor: r('amber', K.primaryDark, 0.2), textColor: r('amber', K.secondary) };
   }
   if (status === 'SCHEDULED') {
-    return { backgroundColor: COLORS.white10, textColor: theme.colors.primary };
+    return { backgroundColor: r('girdi', K.white10), textColor: r('vurgu', K.cyan) };
   }
 
-  return { backgroundColor: COLORS.white10, textColor: theme.colors.text.muted };
+  return { backgroundColor: r('girdi', K.white10), textColor: r('soluk', K.textMutedDark) };
 };
 
 const CampaignListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [campaigns, setCampaigns] = useState<AdminNotificationCampaign[]>([]);
   const [loading, setLoading] = useState(false);
@@ -106,7 +108,7 @@ const CampaignListScreen = () => {
   };
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminNotificationCampaign>) => {
-    const statusColors = getStatusColors(item.status, theme);
+    const statusColors = getStatusColors(item.status, r);
     const canExecute = item.status === 'SCHEDULED' || item.status === 'DRAFT';
     const canEdit = item.status === 'DRAFT' || item.status === 'SCHEDULED';
 
@@ -114,10 +116,10 @@ const CampaignListScreen = () => {
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.name}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {item.type}{item.cron ? ` • ${item.cron}` : ''}
             </Text>
           </View>
@@ -166,9 +168,9 @@ const CampaignListScreen = () => {
                   campaignId: item.id,
                 })
               }
-              style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+              style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
             >
-              <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+              <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
                 Edit
               </Text>
             </Pressable>
@@ -176,9 +178,9 @@ const CampaignListScreen = () => {
           {canExecute ? (
             <Pressable
               onPress={() => handleExecute(item)}
-              style={[styles.actionButton, { borderColor: theme.colors.primary, backgroundColor: theme.colors.primaryDark }]}
+              style={[styles.actionButton, { borderColor: r('vurgu', K.cyan), backgroundColor: r('vurgu', K.primaryDark, 0.2) }]}
             >
-              <Text style={[styles.actionText, { color: theme.colors.primary }]}>
+              <Text style={[styles.actionText, { color: r('vurgu', K.cyan) }]}>
                 Execute
               </Text>
             </Pressable>
@@ -187,9 +189,9 @@ const CampaignListScreen = () => {
             onPress={() =>
               navigation.navigate('CampaignDetail', { campaignId: item.id })
             }
-            style={[styles.actionButton, { borderColor: COLORS.white10 }]}
+            style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
           >
-            <Text style={[styles.actionText, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.actionText, { color: r('metin', K.white2) }]}>
               Details
             </Text>
           </Pressable>
@@ -201,7 +203,7 @@ const CampaignListScreen = () => {
   const scheduledCount = campaigns.filter(c => c.status === 'SCHEDULED').length;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Campaigns"
         onBack={() => navigation.goBack()}
@@ -220,7 +222,7 @@ const CampaignListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadCampaigns('refresh')}
           />
@@ -278,7 +280,7 @@ const CampaignListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -292,7 +294,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
   },
   card: {
@@ -300,9 +302,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -347,7 +349,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface2,
+    backgroundColor: r('girdi', K.surface2),
   },
   actionText: {
     fontSize: moderateScale(14),
@@ -356,6 +358,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default CampaignListScreen;

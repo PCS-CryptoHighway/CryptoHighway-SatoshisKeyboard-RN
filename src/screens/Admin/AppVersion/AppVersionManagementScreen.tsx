@@ -4,14 +4,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Button from '../../../components/Button';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   createAppInfo,
   getAllAppInfo,
@@ -35,6 +35,8 @@ import {
 
 const AppVersionManagementScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
 
   const [loading, setLoading] = useState(false);
@@ -145,7 +147,7 @@ const AppVersionManagementScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="App Version"
         onBack={() => navigation.goBack()}
@@ -268,7 +270,7 @@ const AppVersionManagementScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   flex: { flex: 1 },
   content: {
@@ -282,10 +284,10 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   saveButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: r('vurgu', K.primary),
     borderRadius: moderateScale(18),
     marginTop: verticalScale(8),
   },
-});
+}));
 
 export default AppVersionManagementScreen;

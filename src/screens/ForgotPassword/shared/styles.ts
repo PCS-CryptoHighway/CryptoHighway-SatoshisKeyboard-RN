@@ -1,12 +1,12 @@
-import { StyleSheet } from 'react-native';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 // Re-export shared styles from Registration flow (identical design)
-export { sharedStyles } from '../../Registration/shared/styles';
+export { useSharedStyles } from '../../Registration/shared/styles';
 
 // Additional styles specific to ForgotPassword flow
-export const fpSharedStyles = StyleSheet.create({
+export const useFpSharedStyles = ekranStili(r => ({
   buttonStyle: {
     height: verticalScale(52),
   },
@@ -19,11 +19,11 @@ export const fpSharedStyles = StyleSheet.create({
     marginTop: verticalScale(16),
   },
   verifyingText: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
   },
   errorContainerCenter: {
     justifyContent: 'center',
   },
-});
+}));

@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, Image } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { useTranslation } from 'react-i18next';
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { Icon } from '../../../components/Icon';
@@ -16,6 +17,8 @@ interface OrderSummaryProps {
 
 const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const storeLimitPrice = useTerminalStore(s => s.limitPrice);
   const tradeMode = useTerminalStore(s => s.tradeMode);
@@ -53,7 +56,7 @@ const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
             style={styles.assetImage}
             source={leftImage ? { uri: leftImage } : undefined}
           />
-          <Icon name="arrow-right" size={12} color={COLORS.white} />
+          <Icon name="arrow-right" size={12} color={r('metin', K.white)} />
           <Image
             style={styles.assetImage}
             source={rightImage ? { uri: rightImage } : undefined}
@@ -64,7 +67,7 @@ const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
       <View style={styles.limitContainer}>
         <Text style={styles.limitText}>{t('limitOrder.triggerWhen')}</Text>
         <Text style={styles.limitValue}>
-          1 {itemName} <Text style={{ color: COLORS.white }}>=</Text>{' '}
+          1 {itemName} <Text style={{ color: r('metin', K.white) }}>=</Text>{' '}
           {formattedLimit}
         </Text>
       </View>
@@ -74,13 +77,13 @@ const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
 
 export default OrderSummary;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     marginHorizontal: horizontalScale(16),
     paddingHorizontal: horizontalScale(16),
     paddingVertical: verticalScale(16),
     borderRadius: moderateScale(16),
-    backgroundColor: COLORS.black20,
+    backgroundColor: r('kart', K.black20),
   },
   summaryContainer: {
     flexDirection: 'row',
@@ -90,11 +93,11 @@ const styles = StyleSheet.create({
   summaryText: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   separator: {
     height: horizontalScale(1),
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('cizgi', K.white10),
     marginVertical: verticalScale(16),
   },
   swapContainer: {
@@ -114,12 +117,12 @@ const styles = StyleSheet.create({
   limitText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Regular',
-    color: COLORS.white,
+    color: r('metin', K.white),
     marginRight: horizontalScale(4),
   },
   limitValue: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Medium',
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
-});
+}));

@@ -15,16 +15,16 @@ import BackHeader from '../../../components/BackHeader';
 import Spacer from '../../../components/Spacer';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
-import { COLORS } from '../../../theme/colors';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   verticalScale,
   moderateScale,
   horizontalScale,
 } from '../../../utils/metrics';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
-import { sharedStyles } from '../shared/styles';
-import styles from './styles';
+import { useSharedStyles } from '../shared/styles';
+import useStyles from './styles';
 import { useRegAvatar } from './hooks/useRegAvatar';
 import { AvatarKind } from '../../../services/avatar/avatar.types';
 import { Avatar } from '../../../hook/useAvatarSelect';
@@ -39,7 +39,9 @@ const FILTER_KEYS: { kind: AvatarKind; labelKey: string }[] = [
 
 const RegAvatarScreen: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
+  const sharedStyles = useSharedStyles();
   const insets = useSafeAreaInsets();
   const { goBack } = useAppNavigation();
   const {
@@ -75,7 +77,7 @@ const RegAvatarScreen: React.FC<Props> = () => {
         </Pressable>
       );
     },
-    [selectedId, selectAvatar],
+    [selectedId, selectAvatar, styles],
   );
 
   const keyExtractor = useCallback((item: Avatar) => item.avatarId, []);
@@ -94,7 +96,7 @@ const RegAvatarScreen: React.FC<Props> = () => {
               <Image source={{ uri: previewUri }} style={styles.previewAvatar} />
             ) : (
               <View
-                style={[styles.previewAvatar, { backgroundColor: COLORS.white5 }]}
+                style={[styles.previewAvatar, { backgroundColor: r('girdi', K.white5) }]}
               />
             )}
           </View>
@@ -127,14 +129,14 @@ const RegAvatarScreen: React.FC<Props> = () => {
         <Spacer height={verticalScale(20)} />
       </View>
     ),
-    [previewUri, name, username, filter, onFilterChange, t],
+    [previewUri, name, username, filter, onFilterChange, t, styles, r],
   );
 
   return (
     <View
       style={[
         sharedStyles.container,
-        { backgroundColor: theme.colors.background, paddingTop: insets.top },
+        { backgroundColor: r('zemin', K.black2), paddingTop: insets.top },
       ]}
     >
       {/* Header with Skip */}
@@ -156,7 +158,7 @@ const RegAvatarScreen: React.FC<Props> = () => {
         <View
           style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
         >
-          <ActivityIndicator color={COLORS.cyan} size="large" />
+          <ActivityIndicator color={r('vurgu', K.cyan)} size="large" />
         </View>
       ) : (
         <FlatList
@@ -181,7 +183,7 @@ const RegAvatarScreen: React.FC<Props> = () => {
         style={[
           sharedStyles.bottomContainer,
           {
-            backgroundColor: theme.colors.background,
+            backgroundColor: r('zemin', K.black2),
             paddingBottom: Math.max(insets.bottom, verticalScale(16)),
           },
         ]}
@@ -191,8 +193,8 @@ const RegAvatarScreen: React.FC<Props> = () => {
           onPress={() => onSubmit(false)}
           color={
             selectedId
-              ? [COLORS.cyan, COLORS.dark2]
-              : [COLORS.cyan10, COLORS.white40]
+              ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)]
+              : [r('vurgu', K.cyan10, 0.1), r('solukIkincil', K.white40)]
           }
           style={[
             { height: verticalScale(52) },

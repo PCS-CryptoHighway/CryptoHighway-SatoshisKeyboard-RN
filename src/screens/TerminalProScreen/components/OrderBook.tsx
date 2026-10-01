@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
@@ -13,7 +14,7 @@ interface OrderBookProps {
 const MAX_ROWS = 8;
 
 const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   // Get max quantity for depth bar calculation
   const maxBidQty = Math.max(...bids.map(b => b.quantity), 1);
@@ -32,9 +33,11 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
     const depthPercent = (entry.quantity / maxQty) * 100;
     const isBid = side === 'bid';
     const bgColor = isBid
-      ? theme.colors.trade.buyDim
-      : theme.colors.trade.sellDim;
-    const textColor = isBid ? theme.colors.trade.buy : theme.colors.trade.sell;
+      ? r('kazanc', K.tradeBuyDim, 0.2)
+      : r('zarar', K.tradeSellDim, 0.2);
+    const textColor = isBid
+      ? r('kazanc', K.tradeBuy)
+      : r('zarar', K.tradeSell);
 
     return (
       <View key={`${side}-${index}`} style={styles.row}>
@@ -55,12 +58,12 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
           {isBid ? (
             <>
               <Text
-                style={[styles.quantity, { color: theme.colors.text.muted }]}
+                style={[styles.quantity, { color: r('metinYumusak', K.textMutedDark) }]}
               >
                 {entry.quantity.toLocaleString()}
               </Text>
               <Text
-                style={[styles.orderCount, { color: theme.colors.text.muted2 }]}
+                style={[styles.orderCount, { color: r('soluk', K.textMutedDark2) }]}
               >
                 ({entry.orderCount})
               </Text>
@@ -74,12 +77,12 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                 ${parseFloat(entry.price).toLocaleString()}
               </Text>
               <Text
-                style={[styles.orderCount, { color: theme.colors.text.muted2 }]}
+                style={[styles.orderCount, { color: r('soluk', K.textMutedDark2) }]}
               >
                 ({entry.orderCount})
               </Text>
               <Text
-                style={[styles.quantity, { color: theme.colors.text.muted }]}
+                style={[styles.quantity, { color: r('metinYumusak', K.textMutedDark) }]}
               >
                 {entry.quantity.toLocaleString()}
               </Text>
@@ -92,13 +95,13 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: theme.colors.onBackground }]}>
+      <Text style={[styles.title, { color: r('metin', K.white2) }]}>
         Order Book
       </Text>
 
       {isLoading && bids.length === 0 && asks.length === 0 ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="small" color={theme.colors.primary} />
+          <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
         </View>
       ) : (
         <View style={styles.bookContainer}>
@@ -106,24 +109,24 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
           <View style={styles.header}>
             <View style={[styles.headerSide, styles.bidHeader]}>
               <Text
-                style={[styles.headerText, { color: theme.colors.text.muted2 }]}
+                style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
                 Qty
               </Text>
               <Text
-                style={[styles.headerText, { color: theme.colors.trade.buy }]}
+                style={[styles.headerText, { color: r('kazanc', K.tradeBuy) }]}
               >
                 Bid Price
               </Text>
             </View>
             <View style={[styles.headerSide, styles.askHeader]}>
               <Text
-                style={[styles.headerText, { color: theme.colors.trade.sell }]}
+                style={[styles.headerText, { color: r('zarar', K.tradeSell) }]}
               >
                 Ask Price
               </Text>
               <Text
-                style={[styles.headerText, { color: theme.colors.text.muted2 }]}
+                style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
                 Qty
               </Text>
@@ -141,7 +144,7 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                   <Text
                     style={[
                       styles.emptyText,
-                      { color: theme.colors.text.muted2 },
+                      { color: r('soluk', K.textMutedDark2) },
                     ]}
                   >
                     No bids
@@ -159,7 +162,7 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                   <Text
                     style={[
                       styles.emptyText,
-                      { color: theme.colors.text.muted2 },
+                      { color: r('soluk', K.textMutedDark2) },
                     ]}
                   >
                     No asks

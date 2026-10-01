@@ -3,13 +3,13 @@ import {
   FlatList,
   ListRenderItemInfo,
   RefreshControl,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili, useRenk, type RenkFn } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getDistributions } from '../../../services/admin/leaderboardManagement/leaderboardManagement.service';
 import { AdminRewardDistribution } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
 import {
@@ -26,28 +26,30 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const getStatusColors = (status: string, theme: any) => {
+const getStatusColors = (status: string, r: RenkFn) => {
   if (status === 'COMPLETED') {
     return {
-      backgroundColor: theme.colors.primaryDark,
-      textColor: theme.colors.primary,
+      backgroundColor: r('vurgu', K.primaryDark, 0.2),
+      textColor: r('vurgu', K.cyan),
     };
   }
   if (status === 'FAILED') {
     return {
-      backgroundColor: theme.colors.errorOpacity,
-      textColor: theme.colors.error,
+      backgroundColor: r('zarar', K.errorOpacity, 0.4),
+      textColor: r('zarar', K.error),
     };
   }
 
   return {
-    backgroundColor: COLORS.white10,
-    textColor: theme.colors.text.muted,
+    backgroundColor: r('girdi', K.white10),
+    textColor: r('soluk', K.textMutedDark),
   };
 };
 
 const DistributionsListScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const navigation = useNavigation<any>();
   const [distributions, setDistributions] = useState<AdminRewardDistribution[]>([]);
   const [loading, setLoading] = useState(false);
@@ -79,17 +81,17 @@ const DistributionsListScreen = () => {
   );
 
   const renderItem = ({ item }: ListRenderItemInfo<AdminRewardDistribution>) => {
-    const statusColors = getStatusColors(item.status, theme);
+    const statusColors = getStatusColors(item.status, r);
     const meta = item.meta as { distributedCount?: number; totalUsers?: number } | null;
 
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={styles.cardCopy}>
-            <Text style={[styles.cardTitle, { color: theme.colors.onBackground }]}>
+            <Text style={[styles.cardTitle, { color: r('metin', K.white2) }]}>
               {item.leaderboardId}
             </Text>
-            <Text style={[styles.cardSubtitle, { color: theme.colors.text.muted }]}>
+            <Text style={[styles.cardSubtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
               {item.periodType}
             </Text>
           </View>
@@ -138,7 +140,7 @@ const DistributionsListScreen = () => {
   const completedCount = distributions.filter(d => d.status === 'COMPLETED').length;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Distribution History"
         onBack={() => navigation.goBack()}
@@ -155,7 +157,7 @@ const DistributionsListScreen = () => {
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
-            tintColor={theme.colors.primary}
+            tintColor={r('vurgu', K.cyan)}
             refreshing={refreshing}
             onRefresh={() => loadDistributions('refresh')}
           />
@@ -215,7 +217,7 @@ const DistributionsListScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: { flex: 1 },
   listContent: { paddingBottom: verticalScale(32) },
   content: {
@@ -233,9 +235,9 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(14),
     padding: horizontalScale(18),
     borderRadius: moderateScale(22),
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderWidth: 1,
-    borderColor: COLORS.white10,
+    borderColor: r('cizgi', K.white10),
     gap: verticalScale(12),
   },
   cardHeader: {
@@ -273,6 +275,6 @@ const styles = StyleSheet.create({
   footerSpacing: {
     height: verticalScale(24),
   },
-});
+}));
 
 export default DistributionsListScreen;

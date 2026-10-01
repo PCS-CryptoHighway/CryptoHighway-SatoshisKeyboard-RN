@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { getRewardCampaigns } from '../../../services/admin/rewardCampaignManagement/rewardCampaignManagement.service';
 import {
   AdminHeader,
@@ -23,6 +25,7 @@ import {
 
 const RewardCampaignHomeScreen = () => {
   const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<any>();
   const isFocused = useIsFocused();
   const [loading, setLoading] = useState(false);
@@ -61,7 +64,7 @@ const RewardCampaignHomeScreen = () => {
   }, [isFocused]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Reward Campaigns"
         onBack={() => navigation.goBack()}
@@ -83,7 +86,7 @@ const RewardCampaignHomeScreen = () => {
           theme={theme}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <ActivityIndicator size="small" color={r('vurgu', K.cyan)} />
           ) : (
             <View style={styles.metricsRow}>
               <MetricChip label="Total" value={String(counts.total)} theme={theme} />
@@ -91,7 +94,7 @@ const RewardCampaignHomeScreen = () => {
             </View>
           )}
           {errorMessage ? (
-            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+            <Text style={[styles.errorText, { color: r('zarar', K.error) }]}>
               {errorMessage}
             </Text>
           ) : null}
@@ -101,7 +104,7 @@ const RewardCampaignHomeScreen = () => {
           title="All Campaigns"
           description="View, create and manage reward campaigns."
           eyebrow="CAMPAIGNS"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('RewardCampaignList')}
         />

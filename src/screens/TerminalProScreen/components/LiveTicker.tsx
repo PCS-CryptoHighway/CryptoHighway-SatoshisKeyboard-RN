@@ -14,7 +14,9 @@ import Animated, {
   interpolateColor,
   FadeIn,
 } from 'react-native-reanimated';
-import { styles, PRO_COLORS } from '../styles';
+import { useStyles } from '../styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import Svg, { Path } from 'react-native-svg';
 
@@ -25,35 +27,43 @@ interface LiveTickerProps {
 }
 
 // Arrow icons
-const ArrowUp = () => (
-  <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M12 19V5M5 12L12 5L19 12"
-      stroke={PRO_COLORS.buyGreen}
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const ArrowUp = () => {
+  const r = useRenk();
+  return (
+    <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M12 19V5M5 12L12 5L19 12"
+        stroke={r('kazanc', K.h00DC82)}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
-const ArrowDown = () => (
-  <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M12 5V19M5 12L12 19L19 12"
-      stroke={PRO_COLORS.sellRed}
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </Svg>
-);
+const ArrowDown = () => {
+  const r = useRenk();
+  return (
+    <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M12 5V19M5 12L12 19L19 12"
+        stroke={r('zarar', K.hFF4757)}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+};
 
 const LiveTicker: React.FC<LiveTickerProps> = memo(({
   price,
   priceChange24h,
   quoteSymbol,
 }) => {
+  const r = useRenk();
+  const styles = useStyles();
   const prevPriceRef = useRef<number | null>(null);
   const flashAnim = useSharedValue(0);
   const scaleAnim = useSharedValue(1);
@@ -80,11 +90,14 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
     prevPriceRef.current = currentPrice;
   }, [currentPrice, flashAnim, scaleAnim]);
 
+  const sellGlow = r('zarar', K.aFF4757_25, 0.25);
+  const buyGlow = r('kazanc', K.a00DC82_25, 0.25);
+
   const priceAnimatedStyle = useAnimatedStyle(() => {
     const backgroundColor = interpolateColor(
       flashAnim.value,
       [-1, 0, 1],
-      [PRO_COLORS.sellRedGlow, 'transparent', PRO_COLORS.buyGreenGlow]
+      [sellGlow, 'transparent', buyGlow]
     );
 
     return {

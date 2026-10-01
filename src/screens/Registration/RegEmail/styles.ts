@@ -1,10 +1,10 @@
-import { StyleSheet } from 'react-native';
 import { horizontalScale, moderateScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
-import { sharedStyles } from '../shared/styles';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
+import { sharedStiller } from '../shared/styles';
 
-export default StyleSheet.create({
-  ...sharedStyles,
+const useStyles = ekranStili(r => ({
+  ...sharedStiller(r),
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -12,12 +12,12 @@ export default StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('cizgi', K.white10),
   },
   dividerText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginHorizontal: horizontalScale(16),
   },
   footerRow: {
@@ -28,12 +28,12 @@ export default StyleSheet.create({
   footerText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(13),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   footerLink: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(13),
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
   // A-3: Apple (Android, bayrak açıkken) + SocialSectionV2 aynı satırda;
   // aralık SocialSectionV2'nin kendi aralığıyla aynı.
@@ -42,4 +42,6 @@ export default StyleSheet.create({
     justifyContent: 'center',
     gap: horizontalScale(27),
   },
-});
+}));
+
+export default useStyles;

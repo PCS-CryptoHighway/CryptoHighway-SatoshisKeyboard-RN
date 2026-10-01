@@ -1,8 +1,9 @@
 import React, { useCallback, memo, useState } from 'react';
 import { View, Text, Pressable, FlatList, ListRenderItem } from 'react-native';
-import styles from './styles';
+import useStyles from './styles';
 import { CoinListEntry, useCoinStore } from '../../../store/coinStore';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import StarIcon from '../../../assets/icons/star.svg';
 import StarIconFill from '../../../assets/icons/star-fill.svg';
 import SearchIcon from '../../../assets/icons/search.svg';
@@ -12,7 +13,8 @@ import { CoinListBody } from '../CoinSheet/CoinListBody';
 import { SheetAPI } from '../../../store/sheetStore';
 
 const CoinList = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const coins = useCoinStore(state => state.coinList);
   const selectedCoin = useCoinStore(state => state.selectedCoin);
   const setSelectedCoin = useCoinStore(state => state.setSelectedCoin);
@@ -66,16 +68,16 @@ const CoinList = () => {
           styles.favoriteStandaloneButton,
           {
             borderColor: isListVisible
-              ? theme.colors.secondary
-              : theme.colors.text.muted2,
+              ? r('amber', K.secondary)
+              : r('soluk', K.textMutedDark2),
           },
         ]}
         onPress={handleToggleVisibility}
       >
         {isListVisible ? (
-          <StarIconFill color={theme.colors.secondary} />
+          <StarIconFill color={r('amber', K.secondary)} />
         ) : (
-          <StarIcon color={theme.colors.text.muted} />
+          <StarIcon color={r('soluk', K.textMutedDark)} />
         )}
       </Pressable>
 
@@ -97,7 +99,7 @@ const CoinList = () => {
         <SearchIcon
           width={moderateScale(24)}
           height={moderateScale(24)}
-          fill={theme.colors.onBackground}
+          fill={r('metin', K.white2)}
         />
       </Pressable>
     </View>
@@ -113,11 +115,12 @@ type CoinItemProps = {
 };
 
 const CoinItem = memo(({ coin, isSelected, onPress }: CoinItemProps) => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
 
   const backgroundColor = isSelected
-    ? theme.colors.surface
-    : theme.colors.background;
+    ? r('girdi', K.surfaceDark)
+    : r('zemin', K.black2);
   const fontFamily = isSelected ? 'Inter-Bold' : 'Inter-Regular';
 
   return (
@@ -128,7 +131,7 @@ const CoinItem = memo(({ coin, isSelected, onPress }: CoinItemProps) => {
       <View
         style={{
           borderBottomWidth: isSelected ? 1 : 0,
-          borderBottomColor: theme.colors.secondary,
+          borderBottomColor: r('vurgu', K.secondary),
           width: '100%',
         }}
       />

@@ -1,11 +1,12 @@
-import { Image, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import { Image, View, Text, TouchableOpacity } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { TradePairListBody } from '../../../../../../components/Sheet/TradePairListBody';
 import { SheetAPI } from '../../../../../../store/sheetStore';
@@ -20,6 +21,8 @@ import { getActiveDisplayBalance } from '../../../../../../utils/balance';
  * SELL modunda: Base asset (Item)
  */
 const PayAsset = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { data: wallet } = useWallet();
   const { data: userItemsData } = useUserItems();
 
@@ -104,12 +107,17 @@ const PayAsset = () => {
         <View style={styles.assetNameContainer}>
           <Text style={styles.assetName}>{assetInfo.name}</Text>
           <Icon name="check-badge" height={12} width={12} />
-          <Icon name="right" height={12} width={12} color={COLORS.white} />
+          <Icon name="right" height={12} width={12} color={r('metin', K.white)} />
         </View>
 
         <View style={styles.balanceContainer}>
-          <Icon name="wallet" height={12} width={12} color={COLORS.white40} />
-          <Text style={[styles.balanceText, { color: COLORS.white40 }]}>
+          <Icon
+            name="wallet"
+            height={12}
+            width={12}
+            color={r('solukIkincil', K.white40)}
+          />
+          <Text style={[styles.balanceText, { color: r('solukIkincil', K.white40) }]}>
             {assetInfo.balance}
           </Text>
         </View>
@@ -120,11 +128,11 @@ const PayAsset = () => {
 
 export default PayAsset;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     paddingLeft: horizontalScale(16),
     borderBottomWidth: 1,
-    borderColor: COLORS.white + '1A',
+    borderColor: r('cizgi', K.white10),
     flexDirection: 'row',
     alignItems: 'center',
     height: verticalScale(55),
@@ -150,11 +158,11 @@ const styles = StyleSheet.create({
   assetName: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Bold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   assetNameContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(4),
   },
-});
+}));

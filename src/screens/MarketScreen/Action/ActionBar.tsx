@@ -1,7 +1,8 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import styles from './styles';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
+import useStyles from './styles';
 import LinearGradient from 'react-native-linear-gradient';
 
 type ActionBarProps = {
@@ -20,13 +21,14 @@ const ActionBar: React.FC<ActionBarProps> = ({
   actionDisabled = false,
 }) => {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const actionIsDisabled = disabled || actionDisabled || !onActionPress;
   return (
     <View style={styles.actionBar}>
       <ActionButton
         label={t('action.long')}
-        color={theme.colors.primary}
+        color={r('kazanc', K.cyan)}
         onPress={longPress}
         disabled={disabled}
         align="left"
@@ -38,7 +40,7 @@ const ActionBar: React.FC<ActionBarProps> = ({
         style={{ flex: 1 }}
       >
         <LinearGradient
-          colors={[theme.colors.primary, theme.colors.secondary]}
+          colors={[r('kazanc', K.cyan), r('zarar', K.secondary)]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
           style={[
@@ -53,7 +55,7 @@ const ActionBar: React.FC<ActionBarProps> = ({
       </TouchableOpacity>
       <ActionButton
         label={t('action.short')}
-        color={theme.colors.secondary}
+        color={r('zarar', K.secondary)}
         onPress={shortPress}
         disabled={disabled}
         align="right"
@@ -78,6 +80,7 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   align,
   disabled = false,
 }) => {
+  const styles = useStyles();
   return (
     <TouchableOpacity
       onPress={onPress}

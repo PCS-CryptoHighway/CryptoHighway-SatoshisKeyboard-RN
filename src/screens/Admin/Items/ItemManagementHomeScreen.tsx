@@ -2,7 +2,8 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../../theme/colors';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import { ItemManagementStackParamList } from '../../../navigations/types';
 import {
   ActionCard,
@@ -21,9 +22,10 @@ type Props = NativeStackScreenProps<
 
 const ItemManagementHomeScreen = ({ navigation }: Props) => {
   const { theme } = useTheme();
+  const r = useRenk();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}>
       <AdminHeader
         title="Item Management"
         onBack={() => navigation.goBack()}
@@ -43,7 +45,7 @@ const ItemManagementHomeScreen = ({ navigation }: Props) => {
           title="Item List"
           description="Review, edit and remove item definitions with game and category links."
           eyebrow="ITEMS"
-          accent={theme.colors.primary}
+          accent={r('vurgu', K.cyan)}
           theme={theme}
           onPress={() => navigation.navigate('ItemList')}
         />
@@ -51,7 +53,7 @@ const ItemManagementHomeScreen = ({ navigation }: Props) => {
           title="Create Item"
           description="Add a new item with the correct item code, metadata and assignment fields."
           eyebrow="CREATE"
-          accent={COLORS.secondary}
+          accent={r('amber', K.secondary)}
           theme={theme}
           onPress={() => navigation.navigate('ItemForm', { mode: 'create' })}
         />
@@ -59,7 +61,7 @@ const ItemManagementHomeScreen = ({ navigation }: Props) => {
           title="Category Management"
           description="Review categories and create or update category names used by inventory items."
           eyebrow="CATEGORIES"
-          accent={COLORS.primary}
+          accent={r('vurgu', K.primary)}
           theme={theme}
           onPress={() => navigation.navigate('CategoryList')}
         />

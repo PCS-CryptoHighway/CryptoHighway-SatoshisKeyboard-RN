@@ -9,8 +9,8 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
-import { COLORS } from '../../theme/colors';
+import { useRenk, type RenkFn } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
@@ -31,7 +31,7 @@ import {
   ITEM_CODES,
 } from '../../constants/items';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
-import { styles } from './styles';
+import { useStyles } from './styles';
 
 const SLOT_COUNT = 3;
 
@@ -63,29 +63,61 @@ const formatStatValue = (itemCode: string, level: number): string => {
 };
 
 // ── CPS-based gradient colors ────────────────────────────────
-const getCpsGradient = (cpsVal: number): string[] => {
-  if (cpsVal >= 8) return ['#FFFFFF', '#F1F5F9', '#E2E8F0']; // White
-  if (cpsVal === 7) return ['#16A34A', '#10B981', '#0D9488']; // Green
-  if (cpsVal === 6) return ['#DC2626', '#EF4444', '#EC4899']; // Red
-  if (cpsVal === 5) return ['#EAB308', '#FACC15', '#F59E0B']; // Yellow
-  if (cpsVal === 4) return ['#F97316', '#FB923C', '#D97706']; // Orange
-  return ['#000000', '#1F2937', '#000000']; // Black (< 4)
+const getCpsGradient = (cpsVal: number, r: RenkFn): string[] => {
+  if (cpsVal >= 8) {
+    return [
+      r('kimlik', K.white),
+      r('kimlik', K.hF1F5F9),
+      r('kimlik', K.hE2E8F0),
+    ]; // White
+  }
+  if (cpsVal === 7) {
+    return [
+      r('kimlik', K.h16A34A),
+      r('kimlik', K.lfaEmerald),
+      r('kimlik', K.h0D9488),
+    ]; // Green
+  }
+  if (cpsVal === 6) {
+    return [
+      r('kimlik', K.hDC2626),
+      r('kimlik', K.hEF4444),
+      r('kimlik', K.hEC4899),
+    ]; // Red
+  }
+  if (cpsVal === 5) {
+    return [
+      r('kimlik', K.hEAB308),
+      r('kimlik', K.hFACC15),
+      r('kimlik', K.lfaAmber),
+    ]; // Yellow
+  }
+  if (cpsVal === 4) {
+    return [
+      r('kimlik', K.hF97316),
+      r('kimlik', K.hFB923C),
+      r('kimlik', K.hD97706),
+    ]; // Orange
+  }
+  return [r('kimlik', K.dark), r('kimlik', K.h1F2937), r('kimlik', K.dark)]; // Black (< 4)
 };
 
 // ── Pixel Corner ─────────────────────────────────────────────
 const PixelCorner = ({ position }: { position: 'tl' | 'tr' | 'bl' | 'br' }) => {
+  const r = useRenk();
   const isTop = position === 'tl' || position === 'tr';
   const isLeft = position === 'tl' || position === 'bl';
   return (
     <View style={{ position: 'absolute', ...(isTop ? { top: 0 } : { bottom: 0 }), ...(isLeft ? { left: 0 } : { right: 0 }) }}>
-      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: 'rgba(255,255,255,0.4)', ...(isTop ? { top: isLeft ? 8 : 8 } : { bottom: isLeft ? 8 : 8 }), ...(isLeft ? { left: 0 } : { right: 0 }) }} />
-      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: 'rgba(255,255,255,0.4)', ...(isTop ? { top: 0 } : { bottom: 0 }), ...(isLeft ? { left: 8 } : { right: 8 }) }} />
+      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: r('kimlik', K.aFFFFFF_40), ...(isTop ? { top: isLeft ? 8 : 8 } : { bottom: isLeft ? 8 : 8 }), ...(isLeft ? { left: 0 } : { right: 0 }) }} />
+      <View style={{ position: 'absolute', width: 8, height: 8, backgroundColor: r('kimlik', K.aFFFFFF_40), ...(isTop ? { top: 0 } : { bottom: 0 }), ...(isLeft ? { left: 8 } : { right: 8 }) }} />
     </View>
   );
 };
 
 const LFAScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const { t } = useTranslation();
@@ -188,10 +220,8 @@ const LFAScreen = () => {
     [unequipMutation],
   );
 
-  const C = theme.colors;
-
   return (
-    <View style={[styles.container, { backgroundColor: COLORS.lfaBg }]}>
+    <View style={[styles.container, { backgroundColor: r('derinlik', K.lfaBg) }]}>
       <Animated.View style={[{ flex: 1 }, ghostStyle]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -208,13 +238,13 @@ const LFAScreen = () => {
 
         {/* ── Stats Card ─────────────────────────────────── */}
         <LinearGradient
-          colors={getCpsGradient(cps)}
+          colors={getCpsGradient(cps, r)}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[
             styles.statsCard,
             {
-              borderColor: C.onBackground + '12',
+              borderColor: r('cizgi', K.white2 + '12', 0.07),
             },
           ]}
         >
@@ -226,7 +256,7 @@ const LFAScreen = () => {
 
           {/* Idle countdown banner */}
           <View style={styles.idleRow}>
-            <Text style={[styles.idleLabel, { color: C.text.muted2 }]}>
+            <Text style={[styles.idleLabel, { color: r('soluk', K.textMutedDark2) }]}>
               ⏱ {t('lfa.screen.idleReset')}
             </Text>
             <Text
@@ -234,7 +264,7 @@ const LFAScreen = () => {
                 styles.idleValue,
                 idleSecondsLeft <= 10
                   ? styles.idleValueDanger
-                  : { color: C.text.muted },
+                  : { color: r('metinYumusak', K.textMutedDark) },
               ]}
             >
               {idleSecondsLeft}s
@@ -265,7 +295,7 @@ const LFAScreen = () => {
                   🔥 {clicksUntilFire} {t('lfa.screen.tap')}
                 </Text>
               ) : (
-                <Text style={[styles.statBoxSub, { color: C.text.muted }]}>
+                <Text style={[styles.statBoxSub, { color: r('metinYumusak', K.textMutedDark) }]}>
                   {t('lfa.screen.autoPerSec')}
                 </Text>
               )}
@@ -279,7 +309,7 @@ const LFAScreen = () => {
               <Text style={[styles.statBoxValue, styles.statBoxCpcValue]}>
                 {cpc.toFixed(1)}
               </Text>
-              <Text style={[styles.statBoxSub, { color: C.text.muted }]}>
+              <Text style={[styles.statBoxSub, { color: r('metinYumusak', K.textMutedDark) }]}>
                 ↻ {cpcRefreshSecondsLeft}s
               </Text>
             </View>
@@ -288,7 +318,7 @@ const LFAScreen = () => {
 
         {/* ── Slots ──────────────────────────────────────── */}
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: C.onBackground }]}>
+          <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
             {t('lfa.screen.itemSlots')}
           </Text>
           <View style={[styles.sectionBadge, styles.sectionBadgePurple]}>
@@ -305,7 +335,7 @@ const LFAScreen = () => {
             const def = slotItem
               ? LFA_ITEMS.find(d => d.itemCode === slotItem.itemCode)
               : null;
-            const color = def?.themeColor ?? '#4B5563';
+            const color = def?.themeColor ?? r('kimlik', K.h4B5563);
 
             return (
               <Pressable
@@ -316,13 +346,15 @@ const LFAScreen = () => {
                   {
                     borderColor: slotItem
                       ? color + '60'
-                      : C.onBackground + '18',
-                    backgroundColor: slotItem ? color + '12' : C.surfaceVariant,
+                      : r('cizgi', K.white2 + '18', 0.09),
+                    backgroundColor: slotItem
+                      ? color + '12'
+                      : r('kart', K.surfaceDark4),
                   },
                 ]}
               >
                 <View style={[styles.slotGlow, { backgroundColor: color }]} />
-                <Text style={[styles.slotLabel, { color: C.text.muted2 }]}>
+                <Text style={[styles.slotLabel, { color: r('soluk', K.textMutedDark2) }]}>
                   {t('lfa.screen.slot')} {index + 1}
                 </Text>
                 {slotItem ? (
@@ -338,7 +370,7 @@ const LFAScreen = () => {
                     </Text>
                   </>
                 ) : (
-                  <Text style={[styles.slotEmpty, { color: C.text.muted }]}>
+                  <Text style={[styles.slotEmpty, { color: r('metinYumusak', K.textMutedDark) }]}>
                     {t('lfa.screen.empty')}
                   </Text>
                 )}
@@ -349,7 +381,7 @@ const LFAScreen = () => {
 
         {/* ── Item List ──────────────────────────────────── */}
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: C.onBackground }]}>
+          <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
             LFA Items
           </Text>
         </View>
@@ -369,7 +401,7 @@ const LFAScreen = () => {
                   styles.notOwnedCard,
                   {
                     borderColor: def.themeColor + '30',
-                    backgroundColor: C.surfaceVariant,
+                    backgroundColor: r('kart', K.surfaceDark4),
                   },
                 ]}
               >
@@ -384,10 +416,10 @@ const LFAScreen = () => {
                   </Text>
                 </View>
                 <View style={styles.notOwnedInfo}>
-                  <Text style={[styles.notOwnedName, { color: C.text.muted }]}>
+                  <Text style={[styles.notOwnedName, { color: r('metinYumusak', K.textMutedDark) }]}>
                     {def.name}
                   </Text>
-                  <Text style={[styles.notOwnedDesc, { color: C.text.muted2 }]}>
+                  <Text style={[styles.notOwnedDesc, { color: r('soluk', K.textMutedDark2) }]}>
                     {def.description}
                   </Text>
                 </View>
@@ -395,8 +427,8 @@ const LFAScreen = () => {
                   style={[
                     styles.notOwnedTag,
                     {
-                      color: C.text.muted2,
-                      borderColor: C.onBackground + '20',
+                      color: r('soluk', K.textMutedDark2),
+                      borderColor: r('cizgi', K.white2 + '20', 0.125),
                     },
                   ]}
                 >
@@ -414,8 +446,8 @@ const LFAScreen = () => {
                 {
                   borderColor: isEquipped
                     ? def.themeColor + '50'
-                    : C.onBackground + '14',
-                  backgroundColor: COLORS.white10,
+                    : r('cizgi', K.white2 + '14', 0.08),
+                  backgroundColor: r('kart', K.white10),
                 },
               ]}
             >
@@ -446,11 +478,11 @@ const LFAScreen = () => {
 
                 {/* Info */}
                 <View style={styles.itemInfo}>
-                  <Text style={[styles.itemName, { color: C.onBackground }]}>
+                  <Text style={[styles.itemName, { color: r('metin', K.white2) }]}>
                     {def.name}
                   </Text>
                   <Text
-                    style={[styles.itemDescription, { color: C.text.muted }]}
+                    style={[styles.itemDescription, { color: r('metinYumusak', K.textMutedDark) }]}
                     numberOfLines={2}
                   >
                     {def.description}
@@ -459,7 +491,7 @@ const LFAScreen = () => {
                   {/* Stat row */}
                   <View style={styles.itemStatRow}>
                     <Text
-                      style={[styles.itemStatLabel, { color: C.text.muted2 }]}
+                      style={[styles.itemStatLabel, { color: r('soluk', K.textMutedDark2) }]}
                     >
                       {def.statLabel}:
                     </Text>
@@ -519,11 +551,11 @@ const LFAScreen = () => {
                         {
                           backgroundColor:
                             nextFreeSlot === -1
-                              ? C.surfaceVariant
+                              ? r('girdi', K.surfaceDark4)
                               : def.themeColor + '22',
                           borderColor:
                             nextFreeSlot === -1
-                              ? C.onBackground + '20'
+                              ? r('cizgi', K.white2 + '20', 0.125)
                               : def.themeColor + '80',
                           opacity: nextFreeSlot === -1 ? 0.5 : 1,
                         },
@@ -535,7 +567,7 @@ const LFAScreen = () => {
                           {
                             color:
                               nextFreeSlot === -1
-                                ? C.text.muted
+                                ? r('metinYumusak', K.textMutedDark)
                                 : def.themeColor,
                           },
                         ]}

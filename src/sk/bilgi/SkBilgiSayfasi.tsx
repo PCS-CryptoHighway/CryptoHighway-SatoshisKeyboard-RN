@@ -19,6 +19,7 @@ import { OLCU, rdl } from '../kabuk/tema';
 import { skT } from '../kabuk/dil';
 import { his } from '../kabuk/his';
 import { SkBilgiKatalog, type SkBilgiSayfa } from './SkBilgiKatalog';
+import { SkIzBolumu, panelSayfasiDegistir } from '../uyanis/iz/SkIzBolumu';
 
 export type SkCanliDeger = { etiket: string; deger: string };
 export type SkBilgiIstegi = { kimlik: string; canli: SkCanliDeger[] };
@@ -30,7 +31,7 @@ export const bilgiSayfasiAc = (istek: SkBilgiIstegi): boolean => {
   const r = rdl();
   useSheetStore.getState().open(
     'custom',
-    { render: id => <SkBilgiGovdesi id={id} sayfa={sayfa} canli={istek.canli} /> },
+    { render: id => <SkBilgiGovdesi id={id} kimlik={istek.kimlik} sayfa={sayfa} canli={istek.canli} /> },
     {
       snapPoints: ['72%'],
       enableDynamicSizing: true,
@@ -42,11 +43,16 @@ export const bilgiSayfasiAc = (istek: SkBilgiIstegi): boolean => {
   return true;
 };
 
-type GovdeProps = { id: string; sayfa: SkBilgiSayfa; canli: SkCanliDeger[] };
+/**
+ * `kimlik` (A-8): sayfanın SOURCE TRACE bölümü (kaynak izi kodları) için.
+ * `kapat` (A-8): sayfa genel panelde değil bir sheet'in kendi katmanında
+ * açıldıysa (cüzdan sheet'i) kapatan o katmandır.
+ */
+type GovdeProps = { id: string; kimlik?: string; sayfa: SkBilgiSayfa; canli: SkCanliDeger[]; kapat?: () => void };
 
-export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, sayfa, canli }) => {
+export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, kimlik, sayfa, canli, kapat: disKapat }) => {
   const r = rdl();
-  const kapat = () => useSheetStore.getState().close(id);
+  const kapat = disKapat ?? (() => useSheetStore.getState().close(id));
   const baslik = (metin: string, anahtar: string, ust = 16) => (
     <SkYazi rol="etiket" renk={r.soluk} tekSatir style={{ marginTop: ust }}>
       {skT(anahtar, metin)}
@@ -91,6 +97,12 @@ export const SkBilgiGovdesi: React.FC<GovdeProps> = ({ id, sayfa, canli }) => {
             </View>
           ))}
         </>
+      )}
+      {kimlik && (
+        <SkIzBolumu
+          sayfa={kimlik}
+          sayfaAc={disKapat ? undefined : p => panelSayfasiDegistir(id, () => bilgiSayfasiAc({ kimlik: p, canli: [] }))}
+        />
       )}
       <Pressable
         testID="sk-bilgi-kapat"

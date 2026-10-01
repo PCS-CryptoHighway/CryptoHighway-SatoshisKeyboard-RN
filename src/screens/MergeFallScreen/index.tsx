@@ -1,9 +1,12 @@
 import { useCallback } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useUnityScene } from '../../hooks/useUnityScene';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 const MergeFallScreen = () => {
+  const styles = useStyles();
   const navigation = useNavigation();
 
   const handleGameUnload = useCallback(() => {
@@ -22,11 +25,11 @@ const MergeFallScreen = () => {
   return <View style={styles.container} />;
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: r('zemin', K.dark),
   },
-});
+}));
 
 export default MergeFallScreen;

@@ -1,9 +1,9 @@
-import { StyleSheet } from 'react-native';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { TYPOGRAPHY } from '../../theme/typography';
-import { COLORS } from '../../theme/colors';
+import { ekranStili } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     width: '100%',
@@ -25,21 +25,23 @@ export default StyleSheet.create({
     borderRadius: moderateScale(4),
     borderWidth: 0,
     borderBottomWidth: moderateScale(1.5),
-    backgroundColor: COLORS.surfaceDark,
-    borderBottomColor: COLORS.primary,
+    backgroundColor: r('girdi', K.surfaceDark),
+    borderBottomColor: r('vurgu', K.primary),
   },
   pinCodeText: {
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(40),
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   resendText: {
     ...TYPOGRAPHY.bodySmall,
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
   resendTime: {
     ...TYPOGRAPHY.bodySmall,
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));
+
+export default useStyles;

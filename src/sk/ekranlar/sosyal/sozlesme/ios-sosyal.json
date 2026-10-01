@@ -1,0 +1,33 @@
+{
+  "kaynak": "iOS origin/sk @ 4e6228de",
+  "renk": {
+    "colorPrimary2": "F7A600",
+    "colorError": "FF3B30"
+  },
+  "azamiUzunluk": 300,
+  "gonderimKodlari": {
+    "CHAT_PROFANE": "chat.error.profane",
+    "CHAT_RATE_LIMIT": "chat.error.rate",
+    "CHAT_TOO_LONG": "chat.error.long",
+    "CHAT_EMPTY": "chat.error.empty",
+    "CHAT_OFFLINE": "chat.error.offline",
+    "CHAT_MUTED": "chat.error.muted",
+    "CHAT_BLOCKED": "chat.error.blocked",
+    "CHAT_SELF_DM": "chat.error.selfDm",
+    "CHAT_FORBIDDEN": "chat.error.forbidden",
+    "CHAT_NOT_MEMBER": "chat.error.notMember",
+    "CHAT_NO_PEER": "chat.error.channel",
+    "CHAT_NO_ROOM": "chat.error.channel",
+    "CHAT_BAD_CHANNEL": "chat.error.channel"
+  },
+  "gonderimVarsayilani": "chat.error.generic",
+  "restKodlari": {
+    "CHAT_MSG_NOT_FOUND": "chat.error.msgGone",
+    "REPORT_SELF": "chat.error.reportSelf",
+    "REPORT_NO_MESSAGE": "chat.error.reportIncomplete",
+    "REPORT_NO_REASON": "chat.error.reportIncomplete",
+    "BLOCK_SELF": "chat.error.blockSelf",
+    "BLOCK_NO_TARGET": "chat.error.reportIncomplete"
+  },
+  "raporSebebi": "chat.report.reason"
+}

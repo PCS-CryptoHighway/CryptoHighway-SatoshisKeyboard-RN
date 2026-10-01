@@ -2,7 +2,6 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
 import { IMAGES } from '../../constants/images';
-import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { useTranslation } from 'react-i18next';
 import {
   horizontalScale,
@@ -13,13 +12,14 @@ import { TYPOGRAPHY } from '../../theme/typography';
 import Spacer from '../../components/Spacer';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import X from '../../assets/icons/cancel.svg';
-import { COLORS } from '../../theme/colors';
+import { useRenk } from '../../sk/ekran/tema';
+import { K } from '../../sk/ekran/klasik';
 
 const ResetPasswordBottomSheet = forwardRef<
   BottomSheetModal,
   { onClose: () => void }
 >(({ onClose }, ref) => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const { t } = useTranslation(undefined, {
     keyPrefix: 'resetpassword.bottomsheet',
   });
@@ -32,21 +32,21 @@ const ResetPasswordBottomSheet = forwardRef<
       backgroundStyle={{
         borderTopLeftRadius: moderateScale(36),
         borderTopRightRadius: moderateScale(36),
-        backgroundColor: theme.colors.surface,
+        backgroundColor: r('kart', K.surfaceDark),
       }}
     >
       <BottomSheetView style={[styles.container]}>
         <Pressable style={styles.cancel} onPress={onClose}>
-          <X color={COLORS.white} />
+          <X color={r('metin', K.white)} />
         </Pressable>
         <Spacer height={verticalScale(60)} />
         <Image source={IMAGES.reset_password} style={styles.image} />
         <Spacer height={verticalScale(30)} />
-        <Text style={[styles.title, { color: theme.colors.onSurface }]}>
+        <Text style={[styles.title, { color: r('metin', K.white) }]}>
           {t('title')}
         </Text>
         <Spacer height={verticalScale(45)} />
-        <Text style={[styles.subtitle, { color: theme.colors.onSurface }]}>
+        <Text style={[styles.subtitle, { color: r('metin', K.white) }]}>
           {t('subtitle')}
         </Text>
         <Spacer height={verticalScale(100 + insets.bottom)} />

@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { moderateScale, verticalScale } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 
 type CardRowProps = {
   label: string;
@@ -29,48 +30,56 @@ const CardRow = ({
   rightSmallValue = false,
   rightSlot,
   last = false,
-}: CardRowProps) => (
-  <View style={[styles.container, last && styles.containerLast]}>
-    <View style={styles.half}>
-      <Text style={styles.label}>{label}</Text>
-      {valueSlot ?? (
-        <Text
-          style={[
-            smallValue ? styles.valueSmall : styles.value,
-            {
-              color: valueColor ?? (smallValue ? COLORS.white60 : COLORS.white),
-            },
-          ]}
-        >
-          {value}
-        </Text>
-      )}
-    </View>
-    {rightLabel && (rightSlot || rightValue) && (
-      <View style={[styles.half, styles.rightHalf]}>
-        <Text style={styles.label}>{rightLabel}</Text>
-        {rightSlot ?? (
+}: CardRowProps) => {
+  const r = useRenk();
+  const styles = useStyles();
+  return (
+    <View style={[styles.container, last && styles.containerLast]}>
+      <View style={styles.half}>
+        <Text style={styles.label}>{label}</Text>
+        {valueSlot ?? (
           <Text
             style={[
-              rightSmallValue ? styles.valueSmall : styles.value,
+              smallValue ? styles.valueSmall : styles.value,
               {
                 color:
-                  rightValueColor ??
-                  (rightSmallValue ? COLORS.white60 : COLORS.white),
+                  valueColor ??
+                  (smallValue ? r('soluk', K.white60) : r('metin', K.white)),
               },
             ]}
           >
-            {rightValue}
+            {value}
           </Text>
         )}
       </View>
-    )}
-  </View>
-);
+      {rightLabel && (rightSlot || rightValue) && (
+        <View style={[styles.half, styles.rightHalf]}>
+          <Text style={styles.label}>{rightLabel}</Text>
+          {rightSlot ?? (
+            <Text
+              style={[
+                rightSmallValue ? styles.valueSmall : styles.value,
+                {
+                  color:
+                    rightValueColor ??
+                    (rightSmallValue
+                      ? r('soluk', K.white60)
+                      : r('metin', K.white)),
+                },
+              ]}
+            >
+              {rightValue}
+            </Text>
+          )}
+        </View>
+      )}
+    </View>
+  );
+};
 
 export default React.memo(CardRow);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     marginBottom: verticalScale(12),
@@ -87,7 +96,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(10),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     marginBottom: verticalScale(4),
   },
   value: {
@@ -98,4 +107,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
   },
-});
+}));

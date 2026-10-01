@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, Image, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { Icon } from '../../../../components/Icon';
 import { useTranslation } from 'react-i18next';
 
@@ -35,11 +36,13 @@ const Swap = ({
   onPress,
 }: SwapProps) => {
   const { t } = useTranslation();
+  const r = useRenk();
+  const styles = useStyles();
   return (
     <Pressable style={styles.container} onPress={onPress}>
       <View style={styles.header}>
         <View style={styles.swap}>
-          <Icon name="flash" size={12} color={COLORS.white} />
+          <Icon name="flash" size={12} color={r('metin', K.white)} />
           <Text style={styles.swapText}>
             {t('lastTransaction.filter.swap')}
           </Text>
@@ -54,7 +57,7 @@ const Swap = ({
           />
           <View
             style={{
-              backgroundColor: COLORS.surface2Active,
+              backgroundColor: r('zemin', K.surface2Active),
               right: 0,
               bottom: 0,
               zIndex: 1,
@@ -70,7 +73,7 @@ const Swap = ({
         <View style={styles.swapContainer}>
           <View style={styles.assetNameContainer}>
             <Text style={styles.assetName}>{from}</Text>
-            <Icon name="arrow-right" size={12} color={COLORS.white} />
+            <Icon name="arrow-right" size={12} color={r('metin', K.white)} />
             <Text style={styles.assetName}>{to}</Text>
           </View>
           <View>
@@ -90,10 +93,10 @@ const Swap = ({
 
 export default Swap;
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     padding: horizontalScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('kart', K.white5),
     borderRadius: horizontalScale(12),
   },
   header: {
@@ -104,7 +107,7 @@ const styles = StyleSheet.create({
     marginHorizontal: -horizontalScale(8),
     paddingHorizontal: horizontalScale(8),
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.white5,
+    borderBottomColor: r('cizgi', K.white5),
     marginBottom: verticalScale(12),
   },
   swap: {
@@ -114,15 +117,15 @@ const styles = StyleSheet.create({
     padding: horizontalScale(8),
     gap: horizontalScale(4),
     borderRadius: horizontalScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   swapText: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Medium',
   },
   time: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(11),
     fontFamily: 'Inter-Regular',
   },
@@ -146,7 +149,7 @@ const styles = StyleSheet.create({
     height: horizontalScale(36),
     width: horizontalScale(36),
     borderRadius: 100,
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -155,12 +158,12 @@ const styles = StyleSheet.create({
     gap: horizontalScale(4),
   },
   assetName: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontSize: moderateScale(13),
     fontFamily: 'Inter-Medium',
   },
   mutedText: {
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     fontSize: moderateScale(10),
     fontFamily: 'Inter-Regular',
   },
@@ -168,7 +171,7 @@ const styles = StyleSheet.create({
     gap: horizontalScale(4),
   },
   amountText: {
-    color: COLORS.success,
+    color: r('kazanc', K.success),
     fontSize: moderateScale(14),
     fontFamily: 'Inter-Medium',
   },
@@ -177,4 +180,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: horizontalScale(4),
   },
-});
+}));

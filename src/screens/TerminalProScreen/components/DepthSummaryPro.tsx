@@ -6,7 +6,7 @@
 import React, { memo, useMemo } from 'react';
 import { View, Text } from 'react-native';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
-import { styles } from '../styles';
+import { useStyles } from '../styles';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 
 interface DepthSummaryProProps {
@@ -22,6 +22,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
   availableForBuy,
   availableForSale,
 }) => {
+  const styles = useStyles();
   const stats = useMemo(() => {
     const totalBidOrders = bids.reduce((sum, b) => sum + b.orderCount, 0);
     const totalAskOrders = asks.reduce((sum, a) => sum + a.orderCount, 0);

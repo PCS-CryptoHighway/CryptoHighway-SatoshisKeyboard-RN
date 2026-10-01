@@ -1,0 +1,1726 @@
+{
+  "kaynak": {
+    "server": "Server 07838f36",
+    "ios": "IOS 4e6228de"
+  },
+  "uretici": "src/sk/piyasa/sozlesme/uret.mjs",
+  "not": "Elle düzenlenmez. Yanıt şekli = Server servis fonksiyonunun bildirilen dönüş tipi; istek = zod body anahtarları.",
+  "iosUclari": [
+    "DELETE /sk/manip/order/{}",
+    "GET /sk/launch/feed",
+    "GET /sk/launch/{}",
+    "GET /sk/manip/board",
+    "GET /sk/manip/instruments",
+    "GET /sk/manip/positions",
+    "GET /sk/manip/{}/book",
+    "GET /sk/manip/{}/me",
+    "GET /sk/manip/{}/tape",
+    "GET /sk/manip/{}/whales",
+    "POST /sk/launch",
+    "POST /sk/launch/{}/claim-fees",
+    "POST /sk/launch/{}/trade",
+    "POST /sk/manip/position/{}/close",
+    "POST /sk/manip/{}/order",
+    "POST /sk/manip/{}/position"
+  ],
+  "uclar": {
+    "DELETE /sk/manip/order/{}": {
+      "fonksiyon": "emirIptal",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "id": {
+            "t": "string"
+          },
+          "instrument": {
+            "t": "string"
+          },
+          "side": {
+            "t": "enum",
+            "v": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "price": {
+            "t": "number"
+          },
+          "size": {
+            "t": "number"
+          },
+          "filled": {
+            "t": "number"
+          },
+          "remaining": {
+            "t": "number"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "CANCELLED",
+              "FILLED",
+              "OPEN"
+            ]
+          },
+          "reservedUsd": {
+            "t": "number"
+          },
+          "createdAt": {
+            "t": "string"
+          }
+        }
+      }
+    },
+    "GET /sk/launch/{}": {
+      "fonksiyon": "lansmanDetayi",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "id": {
+            "t": "string"
+          },
+          "ticker": {
+            "t": "string"
+          },
+          "name": {
+            "t": "string"
+          },
+          "glyph": {
+            "t": "number"
+          },
+          "mine": {
+            "t": "boolean"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "bonding",
+              "dumping",
+              "expired",
+              "graduated",
+              "new",
+              "pumping",
+              "rugged"
+            ]
+          },
+          "launchedAt": {
+            "t": "string"
+          },
+          "lastTradeAt": {
+            "t": "string"
+          },
+          "priceUsd": {
+            "t": "number"
+          },
+          "marketCapUsd": {
+            "t": "number"
+          },
+          "graduation": {
+            "t": "number"
+          },
+          "change5m": {
+            "t": "number"
+          },
+          "holders": {
+            "t": "number"
+          },
+          "volumeUsd": {
+            "t": "number"
+          },
+          "antiSniper": {
+            "t": "boolean"
+          },
+          "vestPct": {
+            "t": "number"
+          },
+          "trades": {
+            "t": "number"
+          },
+          "creatorIsYou": {
+            "t": "boolean"
+          },
+          "curve": {
+            "t": "obj",
+            "f": {
+              "priceUsd": {
+                "t": "number"
+              },
+              "marketCapUsd": {
+                "t": "number"
+              },
+              "raisedUsd": {
+                "t": "number"
+              },
+              "graduationUsd": {
+                "t": "number"
+              },
+              "graduation": {
+                "t": "number"
+              },
+              "graduated": {
+                "t": "boolean"
+              },
+              "feeBpsNow": {
+                "t": "number"
+              },
+              "supply": {
+                "t": "number"
+              }
+            }
+          },
+          "candles": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "time": {
+                  "t": "number"
+                },
+                "open": {
+                  "t": "number"
+                },
+                "high": {
+                  "t": "number"
+                },
+                "low": {
+                  "t": "number"
+                },
+                "close": {
+                  "t": "number"
+                }
+              }
+            }
+          },
+          "tape": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "seq": {
+                  "t": "number"
+                },
+                "at": {
+                  "t": "string"
+                },
+                "side": {
+                  "t": "enum",
+                  "v": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "kind": {
+                  "t": "string"
+                },
+                "quoteUsd": {
+                  "t": "number"
+                },
+                "tokens": {
+                  "t": "number"
+                },
+                "price": {
+                  "t": "number"
+                },
+                "mine": {
+                  "t": "boolean"
+                }
+              }
+            }
+          },
+          "rug": {
+            "t": "obj",
+            "f": {
+              "ruggedAt": {
+                "t": "or",
+                "a": [
+                  {
+                    "t": "null"
+                  },
+                  {
+                    "t": "string"
+                  }
+                ]
+              },
+              "drop": {
+                "t": "number"
+              }
+            }
+          },
+          "graduatedAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "expiredAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "bag": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "amount": {
+                    "t": "number"
+                  },
+                  "devAmount": {
+                    "t": "number"
+                  },
+                  "costUsd": {
+                    "t": "number"
+                  },
+                  "valueIfSoldNowUsd": {
+                    "t": "number"
+                  },
+                  "pnlUsd": {
+                    "t": "number"
+                  }
+                }
+              }
+            ]
+          },
+          "creatorFees": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "unpaidUsd": {
+                    "t": "number"
+                  },
+                  "totalUsd": {
+                    "t": "number"
+                  },
+                  "claimedToday": {
+                    "t": "boolean"
+                  }
+                }
+              }
+            ]
+          },
+          "replay": {
+            "t": "obj",
+            "f": {
+              "dbTrades": {
+                "t": "number"
+              },
+              "streamLength": {
+                "t": "or",
+                "a": [
+                  {
+                    "t": "null"
+                  },
+                  {
+                    "t": "number"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /sk/launch/feed": {
+      "fonksiyon": "feed",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "windowMs": {
+            "t": "number"
+          },
+          "launches": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "id": {
+                  "t": "string"
+                },
+                "ticker": {
+                  "t": "string"
+                },
+                "name": {
+                  "t": "string"
+                },
+                "glyph": {
+                  "t": "number"
+                },
+                "mine": {
+                  "t": "boolean"
+                },
+                "status": {
+                  "t": "enum",
+                  "v": [
+                    "bonding",
+                    "dumping",
+                    "expired",
+                    "graduated",
+                    "new",
+                    "pumping",
+                    "rugged"
+                  ]
+                },
+                "launchedAt": {
+                  "t": "string"
+                },
+                "lastTradeAt": {
+                  "t": "string"
+                },
+                "priceUsd": {
+                  "t": "number"
+                },
+                "marketCapUsd": {
+                  "t": "number"
+                },
+                "graduation": {
+                  "t": "number"
+                },
+                "change5m": {
+                  "t": "number"
+                },
+                "holders": {
+                  "t": "number"
+                },
+                "volumeUsd": {
+                  "t": "number"
+                },
+                "antiSniper": {
+                  "t": "boolean"
+                },
+                "vestPct": {
+                  "t": "number"
+                },
+                "trades": {
+                  "t": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /sk/manip/{}/book": {
+      "fonksiyon": "defter",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "bids": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "price": {
+                  "t": "number"
+                },
+                "size": {
+                  "t": "number"
+                },
+                "orders": {
+                  "t": "number"
+                }
+              }
+            }
+          },
+          "asks": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "price": {
+                  "t": "number"
+                },
+                "size": {
+                  "t": "number"
+                },
+                "orders": {
+                  "t": "number"
+                }
+              }
+            }
+          },
+          "instrument": {
+            "t": "string"
+          },
+          "ticker": {
+            "t": "string"
+          },
+          "curvePriceUsd": {
+            "t": "number"
+          },
+          "bestBid": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "bestAsk": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "spread": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "empty": {
+            "t": "boolean"
+          },
+          "openOrders": {
+            "t": "number"
+          }
+        }
+      }
+    },
+    "GET /sk/manip/{}/me": {
+      "fonksiyon": "benimDurumum",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "instrument": {
+            "t": "string"
+          },
+          "bag": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "amount": {
+                    "t": "number"
+                  },
+                  "devAmount": {
+                    "t": "number"
+                  },
+                  "costUsd": {
+                    "t": "number"
+                  }
+                }
+              }
+            ]
+          },
+          "openOrders": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "id": {
+                  "t": "string"
+                },
+                "instrument": {
+                  "t": "string"
+                },
+                "side": {
+                  "t": "enum",
+                  "v": [
+                    "BUY",
+                    "SELL"
+                  ]
+                },
+                "price": {
+                  "t": "number"
+                },
+                "size": {
+                  "t": "number"
+                },
+                "filled": {
+                  "t": "number"
+                },
+                "remaining": {
+                  "t": "number"
+                },
+                "status": {
+                  "t": "enum",
+                  "v": [
+                    "CANCELLED",
+                    "FILLED",
+                    "OPEN"
+                  ]
+                },
+                "reservedUsd": {
+                  "t": "number"
+                },
+                "createdAt": {
+                  "t": "string"
+                }
+              }
+            }
+          },
+          "position": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "id": {
+                    "t": "string"
+                  },
+                  "instrument": {
+                    "t": "string"
+                  },
+                  "side": {
+                    "t": "enum",
+                    "v": [
+                      "long",
+                      "short"
+                    ]
+                  },
+                  "marginUsd": {
+                    "t": "number"
+                  },
+                  "leverage": {
+                    "t": "number"
+                  },
+                  "qty": {
+                    "t": "number"
+                  },
+                  "entry": {
+                    "t": "number"
+                  },
+                  "liq": {
+                    "t": "number"
+                  },
+                  "gold": {
+                    "t": "number"
+                  },
+                  "status": {
+                    "t": "enum",
+                    "v": [
+                      "CLOSED",
+                      "LIQUIDATED",
+                      "OPEN"
+                    ]
+                  },
+                  "openedAt": {
+                    "t": "string"
+                  },
+                  "closedAt": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "string"
+                      }
+                    ]
+                  },
+                  "closePrice": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  },
+                  "pnlUsd": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  },
+                  "markPrice": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  },
+                  "unrealizedUsd": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "markPrice": {
+            "t": "number"
+          }
+        }
+      }
+    },
+    "GET /sk/manip/{}/tape": {
+      "fonksiyon": "serit",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "instrument": {
+            "t": "string"
+          },
+          "rows": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "at": {
+                  "t": "string"
+                },
+                "side": {
+                  "t": "enum",
+                  "v": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "kind": {
+                  "t": "string"
+                },
+                "price": {
+                  "t": "number"
+                },
+                "tokens": {
+                  "t": "number"
+                },
+                "quoteUsd": {
+                  "t": "number"
+                },
+                "venue": {
+                  "t": "enum",
+                  "v": [
+                    "book",
+                    "curve"
+                  ]
+                },
+                "mine": {
+                  "t": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /sk/manip/{}/whales": {
+      "fonksiyon": "balinaUyarilari",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "instrument": {
+            "t": "string"
+          },
+          "windowMs": {
+            "t": "number"
+          },
+          "whales": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "at": {
+                  "t": "string"
+                },
+                "kind": {
+                  "t": "string"
+                },
+                "sizeUsd": {
+                  "t": "number"
+                },
+                "priceBefore": {
+                  "t": "number"
+                },
+                "priceAfter": {
+                  "t": "number"
+                },
+                "movePct": {
+                  "t": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /sk/manip/board": {
+      "fonksiyon": "board",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "day": {
+            "t": "string"
+          },
+          "rows": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "rank": {
+                  "t": "number"
+                },
+                "username": {
+                  "t": "string"
+                },
+                "pnlUsd": {
+                  "t": "number"
+                },
+                "trades": {
+                  "t": "number"
+                }
+              }
+            }
+          },
+          "me": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "rank": {
+                    "t": "number"
+                  },
+                  "username": {
+                    "t": "string"
+                  },
+                  "pnlUsd": {
+                    "t": "number"
+                  },
+                  "trades": {
+                    "t": "number"
+                  },
+                  "unranked": {
+                    "t": "boolean"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "GET /sk/manip/instruments": {
+      "fonksiyon": "enstrumanlar",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "instruments": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "id": {
+                  "t": "string"
+                },
+                "ticker": {
+                  "t": "string"
+                },
+                "name": {
+                  "t": "string"
+                },
+                "glyph": {
+                  "t": "number"
+                },
+                "status": {
+                  "t": "enum",
+                  "v": [
+                    "ACTIVE",
+                    "EXPIRED",
+                    "GRADUATED",
+                    "RUGGED"
+                  ]
+                },
+                "priceUsd": {
+                  "t": "number"
+                },
+                "marketCapUsd": {
+                  "t": "number"
+                },
+                "change1h": {
+                  "t": "number"
+                },
+                "volumeUsd": {
+                  "t": "number"
+                },
+                "openOrders": {
+                  "t": "number"
+                },
+                "bestBid": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                },
+                "bestAsk": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                },
+                "emptyBook": {
+                  "t": "boolean"
+                },
+                "myOpenOrders": {
+                  "t": "number"
+                },
+                "myPosition": {
+                  "t": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /sk/manip/positions": {
+      "fonksiyon": "pozisyonlarim",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "positions": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "id": {
+                  "t": "string"
+                },
+                "instrument": {
+                  "t": "string"
+                },
+                "side": {
+                  "t": "enum",
+                  "v": [
+                    "long",
+                    "short"
+                  ]
+                },
+                "marginUsd": {
+                  "t": "number"
+                },
+                "leverage": {
+                  "t": "number"
+                },
+                "qty": {
+                  "t": "number"
+                },
+                "entry": {
+                  "t": "number"
+                },
+                "liq": {
+                  "t": "number"
+                },
+                "gold": {
+                  "t": "number"
+                },
+                "status": {
+                  "t": "enum",
+                  "v": [
+                    "CLOSED",
+                    "LIQUIDATED",
+                    "OPEN"
+                  ]
+                },
+                "openedAt": {
+                  "t": "string"
+                },
+                "closedAt": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "string"
+                    }
+                  ]
+                },
+                "closePrice": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                },
+                "pnlUsd": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                },
+                "markPrice": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                },
+                "unrealizedUsd": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "number"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /sk/launch": {
+      "fonksiyon": "lansmanYap",
+      "durum": 201,
+      "istek": [
+        "antiSniper",
+        "devBuy",
+        "name",
+        "ticker",
+        "vestPct"
+      ],
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "id": {
+            "t": "string"
+          },
+          "ticker": {
+            "t": "string"
+          },
+          "name": {
+            "t": "string"
+          },
+          "glyph": {
+            "t": "number"
+          },
+          "mine": {
+            "t": "boolean"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "bonding",
+              "dumping",
+              "expired",
+              "graduated",
+              "new",
+              "pumping",
+              "rugged"
+            ]
+          },
+          "launchedAt": {
+            "t": "string"
+          },
+          "lastTradeAt": {
+            "t": "string"
+          },
+          "priceUsd": {
+            "t": "number"
+          },
+          "marketCapUsd": {
+            "t": "number"
+          },
+          "graduation": {
+            "t": "number"
+          },
+          "change5m": {
+            "t": "number"
+          },
+          "holders": {
+            "t": "number"
+          },
+          "volumeUsd": {
+            "t": "number"
+          },
+          "antiSniper": {
+            "t": "boolean"
+          },
+          "vestPct": {
+            "t": "number"
+          },
+          "trades": {
+            "t": "number"
+          },
+          "creatorIsYou": {
+            "t": "boolean"
+          },
+          "curve": {
+            "t": "obj",
+            "f": {
+              "priceUsd": {
+                "t": "number"
+              },
+              "marketCapUsd": {
+                "t": "number"
+              },
+              "raisedUsd": {
+                "t": "number"
+              },
+              "graduationUsd": {
+                "t": "number"
+              },
+              "graduation": {
+                "t": "number"
+              },
+              "graduated": {
+                "t": "boolean"
+              },
+              "feeBpsNow": {
+                "t": "number"
+              },
+              "supply": {
+                "t": "number"
+              }
+            }
+          },
+          "candles": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "time": {
+                  "t": "number"
+                },
+                "open": {
+                  "t": "number"
+                },
+                "high": {
+                  "t": "number"
+                },
+                "low": {
+                  "t": "number"
+                },
+                "close": {
+                  "t": "number"
+                }
+              }
+            }
+          },
+          "tape": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "seq": {
+                  "t": "number"
+                },
+                "at": {
+                  "t": "string"
+                },
+                "side": {
+                  "t": "enum",
+                  "v": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "kind": {
+                  "t": "string"
+                },
+                "quoteUsd": {
+                  "t": "number"
+                },
+                "tokens": {
+                  "t": "number"
+                },
+                "price": {
+                  "t": "number"
+                },
+                "mine": {
+                  "t": "boolean"
+                }
+              }
+            }
+          },
+          "rug": {
+            "t": "obj",
+            "f": {
+              "ruggedAt": {
+                "t": "or",
+                "a": [
+                  {
+                    "t": "null"
+                  },
+                  {
+                    "t": "string"
+                  }
+                ]
+              },
+              "drop": {
+                "t": "number"
+              }
+            }
+          },
+          "graduatedAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "expiredAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "bag": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "amount": {
+                    "t": "number"
+                  },
+                  "devAmount": {
+                    "t": "number"
+                  },
+                  "costUsd": {
+                    "t": "number"
+                  },
+                  "valueIfSoldNowUsd": {
+                    "t": "number"
+                  },
+                  "pnlUsd": {
+                    "t": "number"
+                  }
+                }
+              }
+            ]
+          },
+          "creatorFees": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "unpaidUsd": {
+                    "t": "number"
+                  },
+                  "totalUsd": {
+                    "t": "number"
+                  },
+                  "claimedToday": {
+                    "t": "boolean"
+                  }
+                }
+              }
+            ]
+          },
+          "replay": {
+            "t": "obj",
+            "f": {
+              "dbTrades": {
+                "t": "number"
+              },
+              "streamLength": {
+                "t": "or",
+                "a": [
+                  {
+                    "t": "null"
+                  },
+                  {
+                    "t": "number"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /sk/launch/{}/claim-fees": {
+      "fonksiyon": "ucretTalepEt",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "claimId": {
+            "t": "string"
+          },
+          "amountUsd": {
+            "t": "number"
+          },
+          "day": {
+            "t": "string"
+          },
+          "claimedAt": {
+            "t": "string"
+          }
+        }
+      }
+    },
+    "POST /sk/launch/{}/trade": {
+      "fonksiyon": "islemYap",
+      "durum": 201,
+      "istek": [
+        "amount",
+        "dev",
+        "side"
+      ],
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "tradeId": {
+            "t": "string"
+          },
+          "seq": {
+            "t": "number"
+          },
+          "side": {
+            "t": "enum",
+            "v": [
+              "buy",
+              "sell"
+            ]
+          },
+          "kind": {
+            "t": "string"
+          },
+          "tokens": {
+            "t": "number"
+          },
+          "quoteUsd": {
+            "t": "number"
+          },
+          "feeUsd": {
+            "t": "number"
+          },
+          "priceBefore": {
+            "t": "number"
+          },
+          "priceAfter": {
+            "t": "number"
+          },
+          "rug": {
+            "t": "boolean"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "ACTIVE",
+              "EXPIRED",
+              "GRADUATED",
+              "RUGGED"
+            ]
+          }
+        }
+      }
+    },
+    "POST /sk/manip/{}/order": {
+      "fonksiyon": "emirVer",
+      "durum": 201,
+      "istek": [
+        "price",
+        "side",
+        "size"
+      ],
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "order": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "string"
+              },
+              "instrument": {
+                "t": "string"
+              },
+              "side": {
+                "t": "enum",
+                "v": [
+                  "BUY",
+                  "SELL"
+                ]
+              },
+              "price": {
+                "t": "number"
+              },
+              "size": {
+                "t": "number"
+              },
+              "filled": {
+                "t": "number"
+              },
+              "remaining": {
+                "t": "number"
+              },
+              "status": {
+                "t": "enum",
+                "v": [
+                  "CANCELLED",
+                  "FILLED",
+                  "OPEN"
+                ]
+              },
+              "reservedUsd": {
+                "t": "number"
+              },
+              "createdAt": {
+                "t": "string"
+              }
+            }
+          },
+          "fills": {
+            "t": "arr",
+            "e": {
+              "t": "obj",
+              "f": {
+                "fillId": {
+                  "t": "string"
+                },
+                "price": {
+                  "t": "number"
+                },
+                "qty": {
+                  "t": "number"
+                },
+                "quoteUsd": {
+                  "t": "number"
+                },
+                "makerOrderId": {
+                  "t": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /sk/manip/{}/position": {
+      "fonksiyon": "pozisyonAc",
+      "durum": 201,
+      "istek": [
+        "margin",
+        "side"
+      ],
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "id": {
+            "t": "string"
+          },
+          "instrument": {
+            "t": "string"
+          },
+          "side": {
+            "t": "enum",
+            "v": [
+              "long",
+              "short"
+            ]
+          },
+          "marginUsd": {
+            "t": "number"
+          },
+          "leverage": {
+            "t": "number"
+          },
+          "qty": {
+            "t": "number"
+          },
+          "entry": {
+            "t": "number"
+          },
+          "liq": {
+            "t": "number"
+          },
+          "gold": {
+            "t": "number"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "CLOSED",
+              "LIQUIDATED",
+              "OPEN"
+            ]
+          },
+          "openedAt": {
+            "t": "string"
+          },
+          "closedAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "closePrice": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "pnlUsd": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "markPrice": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "unrealizedUsd": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "POST /sk/manip/position/{}/close": {
+      "fonksiyon": "pozisyonKapat",
+      "durum": 200,
+      "istek": null,
+      "yanit": {
+        "t": "obj",
+        "f": {
+          "id": {
+            "t": "string"
+          },
+          "instrument": {
+            "t": "string"
+          },
+          "side": {
+            "t": "enum",
+            "v": [
+              "long",
+              "short"
+            ]
+          },
+          "marginUsd": {
+            "t": "number"
+          },
+          "leverage": {
+            "t": "number"
+          },
+          "qty": {
+            "t": "number"
+          },
+          "entry": {
+            "t": "number"
+          },
+          "liq": {
+            "t": "number"
+          },
+          "gold": {
+            "t": "number"
+          },
+          "status": {
+            "t": "enum",
+            "v": [
+              "CLOSED",
+              "LIQUIDATED",
+              "OPEN"
+            ]
+          },
+          "openedAt": {
+            "t": "string"
+          },
+          "closedAt": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "string"
+              }
+            ]
+          },
+          "closePrice": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "pnlUsd": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "markPrice": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          },
+          "unrealizedUsd": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "number"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

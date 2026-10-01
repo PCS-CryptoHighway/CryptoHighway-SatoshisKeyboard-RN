@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -11,7 +10,8 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import GradientText from '../../../../../components/GradientText';
 
 export type MarketCategory = 'all' | 'lfa';
@@ -39,6 +39,8 @@ const MarketListFilterBar = ({
   onSortToggle,
   onSearchChange,
 }: MarketListFilterBarProps) => {
+  const r = useRenk();
+  const styles = useStyles();
   const [searchOpen, setSearchOpen] = useState(false);
 
   const handleSearchToggle = useCallback(() => {
@@ -63,7 +65,7 @@ const MarketListFilterBar = ({
               >
                 {focused ? (
                   <GradientText
-                    color={['#20FFEA', '#B5E3A3']}
+                    color={[r('vurgu', K.cyan), r('vurgu', K.hB5E3A3)]}
                     fontSize={moderateScale(11)}
                     fontFamily="Inter-SemiBold"
                   >
@@ -85,7 +87,7 @@ const MarketListFilterBar = ({
           >
             <Text style={[
               styles.actionIcon,
-              searchOpen && { color: COLORS.cyan },
+              searchOpen && { color: r('vurgu', K.cyan) },
             ]}>🔍</Text>
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={onSortToggle}>
@@ -103,7 +105,7 @@ const MarketListFilterBar = ({
           <TextInput
             style={styles.searchInput}
             placeholder="Search items..."
-            placeholderTextColor={COLORS.textMutedDark5}
+            placeholderTextColor={r('solukIkincil', K.textMutedDark5)}
             value={searchQuery}
             onChangeText={onSearchChange}
             autoFocus
@@ -123,7 +125,7 @@ const MarketListFilterBar = ({
 
 export default React.memo(MarketListFilterBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   wrapper: {
     paddingHorizontal: horizontalScale(16),
     gap: verticalScale(8),
@@ -135,7 +137,7 @@ const styles = StyleSheet.create({
   },
   tabs: {
     flexDirection: 'row',
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     borderRadius: moderateScale(8),
     padding: moderateScale(3),
     gap: moderateScale(2),
@@ -146,12 +148,12 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(6),
   },
   tabActive: {
-    backgroundColor: COLORS.cyan10,
+    backgroundColor: r('vurgu', K.cyan10, 0.1),
   },
   tabLabel: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   actions: {
     flexDirection: 'row',
@@ -162,14 +164,14 @@ const styles = StyleSheet.create({
     width: moderateScale(32),
     height: moderateScale(32),
     borderRadius: moderateScale(8),
-    backgroundColor: '#00000033',
+    backgroundColor: r('girdi', K.black20),
     alignItems: 'center',
     justifyContent: 'center',
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.cardBg,
+    backgroundColor: r('kart', K.cardBg),
     borderRadius: moderateScale(12),
     paddingHorizontal: horizontalScale(12),
     paddingVertical: verticalScale(8),
@@ -177,7 +179,7 @@ const styles = StyleSheet.create({
   },
   actionIcon: {
     fontSize: moderateScale(14),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   searchIcon: {
     fontSize: moderateScale(12),
@@ -186,7 +188,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(12),
-    color: COLORS.white,
+    color: r('metin', K.white),
     padding: 0,
   },
-});
+}));

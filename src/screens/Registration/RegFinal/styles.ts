@@ -1,10 +1,11 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { Dimensions } from 'react-native';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
-import { COLORS } from '../../../theme/colors';
+import { ekranStili } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 
 const { width, height } = Dimensions.get('window');
 
-export default StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flex: 1,
     paddingBottom: verticalScale(16),
@@ -38,20 +39,20 @@ export default StyleSheet.create({
   titleText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(24),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
   },
   welcomeText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(32),
-    color: COLORS.white,
+    color: r('metin', K.white),
     textAlign: 'center',
     marginTop: verticalScale(4),
   },
   subtitleText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(14),
-    color: COLORS.white80,
+    color: r('metinYumusak', K.white80),
     textAlign: 'center',
     marginTop: verticalScale(8),
     lineHeight: moderateScale(20),
@@ -63,7 +64,7 @@ export default StyleSheet.create({
   footerText: {
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
     textAlign: 'center',
     lineHeight: moderateScale(16),
     marginTop: verticalScale(16),
@@ -71,6 +72,8 @@ export default StyleSheet.create({
   },
   footerBold: {
     fontFamily: 'Inter-Bold',
-    color: COLORS.white60,
+    color: r('soluk', K.white60),
   },
-});
+}));
+
+export default useStyles;

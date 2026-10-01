@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { moderateScale, horizontalScale, verticalScale } from '../../../../utils/metrics';
-import { COLORS } from '../../../../theme/colors';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import TickIcon from '../../../../assets/icons/tick.svg';
 import { SvgProps } from 'react-native-svg';
 
@@ -20,6 +21,7 @@ const LanguageItem = ({
   isSelected,
   onPress,
 }: LanguageItemProps) => {
+  const r = useRenk();
   const handlePress = useCallback(() => {
     onPress();
   }, [onPress]);
@@ -42,7 +44,7 @@ const LanguageItem = ({
             style={{
               fontSize: moderateScale(15),
               fontFamily: 'Inter-SemiBold',
-              color: COLORS.white,
+              color: r('metin', K.white),
             }}
           >
             {label}
@@ -51,7 +53,7 @@ const LanguageItem = ({
             style={{
               fontSize: moderateScale(13),
               fontFamily: 'Inter-Regular',
-              color: COLORS.white40,
+              color: r('solukIkincil', K.white40),
             }}
           >
             {sublabel}
@@ -67,7 +69,7 @@ const LanguageItem = ({
             width: moderateScale(24),
             height: moderateScale(24),
             borderRadius: moderateScale(12),
-            backgroundColor: COLORS.white10,
+            backgroundColor: r('girdi', K.white10),
           }}
         />
       )}

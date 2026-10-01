@@ -1,8 +1,9 @@
 import React, { useCallback } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import IntervalItem from './IntervalItem';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import { moderateScale } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
 import {
@@ -14,6 +15,8 @@ import {
 // sunucuda '1D'/'7D'/'ALL'dir; eski kayıtlı seçim araligiCoz ile çevrilir.
 
 const Intervals = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const selectedInterval = araligiCoz(
     useCryptoContentStore(state => state.selectedInterval),
   );
@@ -46,7 +49,7 @@ const Intervals = () => {
         <Icon
           name="chart-line"
           fill="none"
-          color={isCandle ? COLORS.cyan : COLORS.white}
+          color={isCandle ? r('vurgu', K.cyan) : r('metin', K.white)}
           size={moderateScale(11)}
         />
       </Pressable>
@@ -56,14 +59,14 @@ const Intervals = () => {
 
 export default React.memo(Intervals);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
   text: {
-    color: COLORS.white,
+    color: r('metin', K.white),
     fontFamily: 'Inter-Regular',
     fontSize: moderateScale(11),
   },
@@ -71,4 +74,4 @@ const styles = StyleSheet.create({
     marginLeft: 'auto',
     padding: 4,
   },
-});
+}));

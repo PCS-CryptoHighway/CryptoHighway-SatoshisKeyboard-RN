@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
-import { COLORS } from '../../../../theme/colors';
+import { useRenk } from '../../../../sk/ekran/tema';
+import { K } from '../../../../sk/ekran/klasik';
 import { moderateScale } from '../../../../utils/metrics';
 
 interface Pnl24hProps {
@@ -7,6 +8,7 @@ interface Pnl24hProps {
 }
 
 const Pnl24h = ({ percentage }: Pnl24hProps) => {
+  const r = useRenk();
   const isPositive = percentage > 0;
   // Format to 2 decimal places
   const formattedValue = Math.abs(percentage).toFixed(2);
@@ -18,7 +20,7 @@ const Pnl24h = ({ percentage }: Pnl24hProps) => {
       <View>
         <Text
           style={{
-            color: COLORS.white60,
+            color: r('soluk', K.white60),
             fontSize: moderateScale(12),
           }}
         >
@@ -32,7 +34,7 @@ const Pnl24h = ({ percentage }: Pnl24hProps) => {
     <View>
       <Text
         style={{
-          color: isPositive ? COLORS.tradeBuy : COLORS.tradeSell,
+          color: isPositive ? r('kazanc', K.tradeBuy) : r('zarar', K.tradeSell),
           fontSize: moderateScale(12),
         }}
       >

@@ -1,11 +1,12 @@
 import React, { memo, useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import {
   horizontalScale,
   moderateScale,
   verticalScale,
 } from '../../../../../utils/metrics';
-import { COLORS } from '../../../../../theme/colors';
+import { ekranStili } from '../../../../../sk/ekran/tema';
+import { K } from '../../../../../sk/ekran/klasik';
 import { DATE_PRESETS, getDateFromPreset } from '../services/signalProContent.service';
 
 type DateFilterBarProps = {
@@ -14,6 +15,7 @@ type DateFilterBarProps = {
 };
 
 const DateFilterBar = ({ onFromChange, onToChange }: DateFilterBarProps) => {
+  const styles = useStyles();
   const [activePreset, setActivePreset] = useState<string>('All');
 
   const handlePreset = useCallback(
@@ -47,7 +49,7 @@ const DateFilterBar = ({ onFromChange, onToChange }: DateFilterBarProps) => {
 
 export default memo(DateFilterBar);
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     gap: horizontalScale(8),
@@ -57,17 +59,17 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(6),
     paddingHorizontal: horizontalScale(12),
     borderRadius: moderateScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
   },
   presetActive: {
-    backgroundColor: COLORS.white10,
+    backgroundColor: r('vurgu', K.white10, 0.1),
   },
   presetText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    color: COLORS.white40,
+    color: r('solukIkincil', K.white40),
   },
   presetTextActive: {
-    color: COLORS.white,
+    color: r('metin', K.white),
   },
-});
+}));

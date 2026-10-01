@@ -1,6 +1,7 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   moderateScale,
@@ -13,7 +14,7 @@ interface UnderlineButtonProps {
 }
 
 const UnderlineButton: React.FC<UnderlineButtonProps> = ({ text, onPress }) => {
-  const { theme } = useTheme();
+  const r = useRenk();
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.container}>
@@ -21,7 +22,7 @@ const UnderlineButton: React.FC<UnderlineButtonProps> = ({ text, onPress }) => {
         style={[
           styles.text,
           {
-            color: theme.colors.onBackground,
+            color: r('metin', K.white2),
           },
         ]}
       >

@@ -2,7 +2,6 @@ import React, { useCallback } from 'react';
 import {
   ActivityIndicator,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -14,7 +13,8 @@ import {
   verticalScale,
   moderateScale,
 } from '../../../../../../utils/metrics';
-import { COLORS } from '../../../../../../theme/colors';
+import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
+import { K } from '../../../../../../sk/ekran/klasik';
 import {
   useHarvestProfits,
   useHarvestProfitsCost,
@@ -25,6 +25,8 @@ import { useUserItem } from '../../../../../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../../../../../constants/items';
 
 const Filter = () => {
+  const r = useRenk();
+  const styles = useStyles();
   const { tradeFilter, setTradeFilter } = useCryptoContentStore();
   const { t } = useTranslation();
   const showHarvest = tradeFilter === 'positions';
@@ -176,7 +178,7 @@ const Filter = () => {
           ]}
         >
           {isHarvestBusy ? (
-            <ActivityIndicator size="small" color={COLORS.secondary} />
+            <ActivityIndicator size="small" color={r('amber', K.secondary)} />
           ) : (
             <Text style={styles.harvestText}>
               🌾 {t('trades.harvest.button')}
@@ -197,6 +199,7 @@ type FilterItemProps = {
 };
 
 const FilterItem = ({ focused, label, onFocus }: FilterItemProps) => {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onFocus}
@@ -211,7 +214,7 @@ const FilterItem = ({ focused, label, onFocus }: FilterItemProps) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = ekranStili(r => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -228,20 +231,20 @@ const styles = StyleSheet.create({
   filterItemText: {
     fontSize: moderateScale(13),
     fontFamily: 'Inter-SemiBold',
-    color: COLORS.textMutedDark5,
+    color: r('solukIkincil', K.textMutedDark5),
   },
   filterItemFocused: {
-    backgroundColor: COLORS.cyan20,
+    backgroundColor: r('vurgu', K.cyan20, 0.2),
     borderRadius: moderateScale(8),
   },
   filterItemTextFocused: {
-    color: COLORS.cyan,
+    color: r('vurgu', K.cyan),
   },
   harvestBtn: {
     paddingVertical: verticalScale(6),
     paddingHorizontal: horizontalScale(10),
     borderRadius: moderateScale(8),
-    backgroundColor: COLORS.white5,
+    backgroundColor: r('girdi', K.white5),
     minWidth: moderateScale(80),
     alignItems: 'center',
   },
@@ -251,6 +254,6 @@ const styles = StyleSheet.create({
   harvestText: {
     fontSize: moderateScale(12),
     fontFamily: 'Inter-Medium',
-    color: COLORS.secondary,
+    color: r('amber', K.secondary),
   },
-});
+}));

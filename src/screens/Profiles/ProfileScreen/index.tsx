@@ -2,7 +2,8 @@ import { View, Text, ScrollView, ActivityIndicator } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
-import { useTheme } from '../../../providers/ThemeProvider/ThemeProvider';
+import { useRenk } from '../../../sk/ekran/tema';
+import { K } from '../../../sk/ekran/klasik';
 import {
   horizontalScale,
   verticalScale,
@@ -38,7 +39,7 @@ import { formatNumberShort } from '../../../utils/price';
 import { useUnreadCount } from '../../../hook/notification.hook';
 
 const ProfileScreen = () => {
-  const { theme } = useTheme();
+  const r = useRenk();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { t } = useTranslation(undefined, { keyPrefix: 'profileScreen' });
   const { t: tNotificationLabels } = useTranslation(undefined, {
@@ -94,7 +95,7 @@ const ProfileScreen = () => {
         case 'MARKETPLACE':
           return (
             <Storefront
-              color={theme.colors.text.muted2}
+              color={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -102,7 +103,7 @@ const ProfileScreen = () => {
         case 'TRADE':
           return (
             <Wallet
-              color={theme.colors.text.muted2}
+              color={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -110,7 +111,7 @@ const ProfileScreen = () => {
         case 'SYSTEM':
           return (
             <Signal
-              fill={theme.colors.text.muted2}
+              fill={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -118,7 +119,7 @@ const ProfileScreen = () => {
         case 'MARKETING':
           return (
             <Mail
-              color={theme.colors.text.muted2}
+              color={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -126,7 +127,7 @@ const ProfileScreen = () => {
         case 'SOCIAL':
           return (
             <Users
-              color={theme.colors.text.muted2}
+              color={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
@@ -134,14 +135,14 @@ const ProfileScreen = () => {
         default:
           return (
             <Users
-              color={theme.colors.text.muted2}
+              color={r('soluk', K.textMutedDark2)}
               width={horizontalScale(20)}
               height={horizontalScale(20)}
             />
           );
       }
     },
-    [theme.colors.text.muted2],
+    [r],
   );
 
   const { data: latestNotifications, isLoading: isNotificationsLoading } =
@@ -151,7 +152,7 @@ const ProfileScreen = () => {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
         style={{ paddingLeft: horizontalScale(16) }}
@@ -163,7 +164,7 @@ const ProfileScreen = () => {
       >
         {/* Wallet */}
         <ProfileItem
-          icon={<Wallet color={theme.colors.text.muted2} />}
+          icon={<Wallet color={r('soluk', K.textMutedDark2)} />}
           text={walletBalance}
           onPress={() => navigation.navigate('Wallet')}
         >
@@ -184,7 +185,7 @@ const ProfileScreen = () => {
               >
                 <Text
                   style={{
-                    color: theme.colors.text.muted2,
+                    color: r('soluk', K.textMutedDark2),
                     fontSize: moderateScale(12),
                   }}
                 >
@@ -192,7 +193,7 @@ const ProfileScreen = () => {
                 </Text>
                 <Text
                   style={{
-                    color: theme.colors.onBackground,
+                    color: r('metin', K.white2),
                     fontSize: moderateScale(14),
                     fontFamily: 'Inter-Bold',
                   }}
@@ -213,7 +214,7 @@ const ProfileScreen = () => {
               >
                 <Text
                   style={{
-                    color: theme.colors.text.muted2,
+                    color: r('soluk', K.textMutedDark2),
                     fontSize: moderateScale(12),
                   }}
                 >
@@ -221,7 +222,7 @@ const ProfileScreen = () => {
                 </Text>
                 <Text
                   style={{
-                    color: theme.colors.onBackground,
+                    color: r('metin', K.white2),
                     fontSize: moderateScale(14),
                     fontFamily: 'Inter-Bold',
                   }}
@@ -235,16 +236,16 @@ const ProfileScreen = () => {
 
         {/* Sales History / Trade */}
         <ProfileItem
-          icon={<CalendarBlank color={theme.colors.text.muted2} />}
+          icon={<CalendarBlank color={r('soluk', K.textMutedDark2)} />}
           text={t('sales.title')}
           onPress={() => navigation.navigate('SalesHistory')}
         >
           {isUserStoreItemsLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           ) : userStoreItemsPreview.length === 0 ? (
             <Text
               style={{
-                color: theme.colors.text.muted2,
+                color: r('soluk', K.textMutedDark2),
                 textAlign: 'center',
                 paddingVertical: 12,
               }}
@@ -272,16 +273,16 @@ const ProfileScreen = () => {
 
         {/* Inventory */}
         <ProfileItem
-          icon={<Storefront color={theme.colors.text.muted2} />}
+          icon={<Storefront color={r('soluk', K.textMutedDark2)} />}
           text={t('inventory.title')}
           onPress={() => navigation.navigate('Inventory')}
         >
           {isInventoryLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           ) : userItems.length === 0 ? (
             <Text
               style={{
-                color: theme.colors.text.muted2,
+                color: r('soluk', K.textMutedDark2),
                 textAlign: 'center',
                 paddingVertical: 12,
               }}
@@ -308,7 +309,7 @@ const ProfileScreen = () => {
 
         {/* Friends */}
         <ProfileItem
-          icon={<Users color={theme.colors.text.muted2} />}
+          icon={<Users color={r('soluk', K.textMutedDark2)} />}
           text={t('friends.title')}
           onPress={() => {
             navigation.navigate('Friends');
@@ -317,12 +318,12 @@ const ProfileScreen = () => {
           }}
         >
           {isFriendsLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           ) : friends.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
               <Text
                 style={{
-                  color: theme.colors.text.muted2,
+                  color: r('soluk', K.textMutedDark2),
                   textAlign: 'center',
                   fontSize: 12,
                 }}
@@ -331,7 +332,7 @@ const ProfileScreen = () => {
               </Text>
               <Text
                 style={{
-                  color: theme.colors.text.muted2,
+                  color: r('soluk', K.textMutedDark2),
                   textAlign: 'center',
                   fontSize: 12,
                   marginTop: 4,
@@ -362,18 +363,18 @@ const ProfileScreen = () => {
 
         {/* Notifications */}
         <ProfileItem
-          icon={<Mail color={theme.colors.text.muted2} />}
+          icon={<Mail color={r('soluk', K.textMutedDark2)} />}
           text={t('notifications.title')}
           onPress={() => navigation.navigate('Notifications')}
           badgeCount={unreadCount}
         >
           {isNotificationsLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={r('vurgu', K.cyan)} />
           ) : notifications.length === 0 ? (
             <View style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
               <Text
                 style={{
-                  color: theme.colors.text.muted2,
+                  color: r('soluk', K.textMutedDark2),
                   textAlign: 'center',
                   fontSize: 12,
                 }}
@@ -382,7 +383,7 @@ const ProfileScreen = () => {
               </Text>
               <Text
                 style={{
-                  color: theme.colors.text.muted2,
+                  color: r('soluk', K.textMutedDark2),
                   textAlign: 'center',
                   fontSize: 12,
                   marginTop: 4,

@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 13a91769",
+  "kaynak": "Server sk @ 07838f36",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -92,6 +92,16 @@
       "key": "DELETE /photon/fightarena/{}",
       "conditional": false,
       "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "DELETE /sk/arena/queue",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "DELETE /sk/manip/order/{}",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
     },
     {
       "key": "DELETE /store-products/{}",
@@ -202,6 +212,11 @@
       "key": "GET /caravan/items/current",
       "conditional": false,
       "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "GET /caravan/official",
+      "conditional": false,
+      "file": "src/features/caravan/official/caravan-official.route.ts"
     },
     {
       "key": "GET /caravan/topups",
@@ -484,6 +499,11 @@
       "file": "src/features/market/market.route.ts"
     },
     {
+      "key": "GET /market/klines",
+      "conditional": false,
+      "file": "src/features/market/klines.route.ts"
+    },
+    {
       "key": "GET /market/prices",
       "conditional": false,
       "file": "src/features/market/market.route.ts"
@@ -492,6 +512,11 @@
       "key": "GET /market/tickers",
       "conditional": false,
       "file": "src/features/market/market.route.ts"
+    },
+    {
+      "key": "GET /marketplace/coins/vault/history",
+      "conditional": false,
+      "file": "src/features/marketplace/coin-kasa.route.ts"
     },
     {
       "key": "GET /marketplace/deployments",
@@ -764,9 +789,179 @@
       "file": "src/features/app/site.route.ts"
     },
     {
+      "key": "GET /sk/arcade/board",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arcade/entries",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arcade/entry/{}",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arcade/pools",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arcade/results",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arcade/round",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/board",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/duel/{}",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/me",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/queue",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/royale",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/royale/{}",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/boards",
+      "conditional": false,
+      "file": "src/features/sk-kesim/kesim.route.ts"
+    },
+    {
+      "key": "GET /sk/boards/me",
+      "conditional": false,
+      "file": "src/features/sk-kesim/kesim.route.ts"
+    },
+    {
       "key": "GET /sk/bootstrap",
       "conditional": false,
       "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/council",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "GET /sk/council/me",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "GET /sk/cutoff/{}",
+      "conditional": false,
+      "file": "src/features/sk-kesim/kesim.route.ts"
+    },
+    {
+      "key": "GET /sk/cutoff/history",
+      "conditional": false,
+      "file": "src/features/sk-kesim/kesim.route.ts"
+    },
+    {
+      "key": "GET /sk/cutoff/next",
+      "conditional": false,
+      "file": "src/features/sk-kesim/kesim.route.ts"
+    },
+    {
+      "key": "GET /sk/events",
+      "conditional": false,
+      "file": "src/features/sk-etkinlik/etkinlik.route.ts"
+    },
+    {
+      "key": "GET /sk/events/{}",
+      "conditional": false,
+      "file": "src/features/sk-etkinlik/etkinlik.route.ts"
+    },
+    {
+      "key": "GET /sk/events/positions",
+      "conditional": false,
+      "file": "src/features/sk-etkinlik/etkinlik.route.ts"
+    },
+    {
+      "key": "GET /sk/events/results",
+      "conditional": false,
+      "file": "src/features/sk-etkinlik/etkinlik.route.ts"
+    },
+    {
+      "key": "GET /sk/flow",
+      "conditional": false,
+      "file": "src/features/sk-akis/akis.route.ts"
+    },
+    {
+      "key": "GET /sk/flow/liquidations",
+      "conditional": false,
+      "file": "src/features/sk-akis/akis.route.ts"
+    },
+    {
+      "key": "GET /sk/flow/totals",
+      "conditional": false,
+      "file": "src/features/sk-akis/akis.route.ts"
+    },
+    {
+      "key": "GET /sk/forge/items",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/forge/kit",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/forge/log",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/forge/preview/{}",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/forge/seeds",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/gifts",
+      "conditional": false,
+      "file": "src/features/sk-buyume/hediye.route.ts"
+    },
+    {
+      "key": "GET /sk/hall",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "GET /sk/invite",
+      "conditional": false,
+      "file": "src/features/sk-buyume/davet.route.ts"
     },
     {
       "key": "GET /sk/kaynak-izi",
@@ -777,6 +972,76 @@
       "key": "GET /sk/kaynak-izi/{}/canli",
       "conditional": false,
       "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/launch/{}",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/launch/feed",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/legend",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "GET /sk/lfk/focus/{}",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "GET /sk/lfk/me",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/{}/book",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/{}/me",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/{}/tape",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/{}/whales",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/board",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/instruments",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/manip/positions",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "GET /sk/merge-fall/board",
+      "conditional": false,
+      "file": "src/features/sk-merge-fall/merge-fall.route.ts"
+    },
+    {
+      "key": "GET /sk/merge-fall/games",
+      "conditional": false,
+      "file": "src/features/sk-merge-fall/merge-fall.route.ts"
     },
     {
       "key": "GET /sk/onboarding",
@@ -799,9 +1064,89 @@
       "file": "src/features/sk/sk.kimlikli.route.ts"
     },
     {
+      "key": "GET /sk/packs",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/packs/openings",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "GET /sk/path",
+      "conditional": false,
+      "file": "src/features/sk-ilerleme/ilerleme.route.ts"
+    },
+    {
+      "key": "GET /sk/streak",
+      "conditional": false,
+      "file": "src/features/sk-ilerleme/ilerleme.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/board",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/flow",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/lanes",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/markets",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/positions",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/signing-key",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/token-card/{}",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "GET /sk/terminal/trades",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
       "key": "GET /sk/time",
       "conditional": false,
       "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/transparency",
+      "conditional": false,
+      "file": "src/features/sk-seffaflik/seffaflik.route.ts"
+    },
+    {
+      "key": "GET /sk/transparency/day/{}",
+      "conditional": false,
+      "file": "src/features/sk-seffaflik/seffaflik.route.ts"
+    },
+    {
+      "key": "GET /sk/vote",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "GET /sk/vote/results",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
     },
     {
       "key": "GET /sk/wallet",
@@ -1044,6 +1389,11 @@
       "file": "src/features/memoryCore/memoryCore.route.ts"
     },
     {
+      "key": "PATCH /sk/terminal/positions/{}/triggers",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
       "key": "POST /active-intel/{}/close",
       "conditional": false,
       "file": "src/features/leverage/activeMission/activeMission.route.ts"
@@ -1122,6 +1472,11 @@
       "key": "POST /caravan/items",
       "conditional": false,
       "file": "src/features/caravan/item/caravan.item.route.ts"
+    },
+    {
+      "key": "POST /caravan/official/purchase",
+      "conditional": false,
+      "file": "src/features/caravan/official/caravan-official.route.ts"
     },
     {
       "key": "POST /caravan/topups",
@@ -1299,6 +1654,11 @@
       "file": "src/features/ui-log/ui-log.route.ts"
     },
     {
+      "key": "POST /marketplace/coins/vault/trade",
+      "conditional": false,
+      "file": "src/features/marketplace/coin-kasa.route.ts"
+    },
+    {
       "key": "POST /marketplace/deployments",
       "conditional": false,
       "file": "src/features/marketplace/deployment/market.deployment.route.ts"
@@ -1424,6 +1784,16 @@
       "file": "src/features/photon/mergefall/mergefall.route.ts"
     },
     {
+      "key": "POST /photon/mergefall/v2/{}/finish",
+      "conditional": false,
+      "file": "src/features/photon/mergefall/v2.route.ts"
+    },
+    {
+      "key": "POST /photon/mergefall/v2/start",
+      "conditional": false,
+      "file": "src/features/photon/mergefall/v2.route.ts"
+    },
+    {
       "key": "POST /pnl/snapshot",
       "conditional": false,
       "file": "src/features/p1xelScore/p1xelScore.route.ts"
@@ -1499,6 +1869,151 @@
       "file": "src/features/showcase/showcase.route.ts"
     },
     {
+      "key": "POST /sk/arcade/entry",
+      "conditional": false,
+      "file": "src/features/sk-arcade/arcade.route.ts"
+    },
+    {
+      "key": "POST /sk/arena/duel/{}/forfeit",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "POST /sk/arena/queue",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "POST /sk/arena/royale/join",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "POST /sk/arena/royale/leave",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "POST /sk/events/{}/position",
+      "conditional": false,
+      "file": "src/features/sk-etkinlik/etkinlik.route.ts"
+    },
+    {
+      "key": "POST /sk/forge/client-seed",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/forge/strike",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/gift",
+      "conditional": false,
+      "file": "src/features/sk-buyume/hediye.route.ts"
+    },
+    {
+      "key": "POST /sk/gift/claim",
+      "conditional": false,
+      "file": "src/features/sk-buyume/hediye.route.ts"
+    },
+    {
+      "key": "POST /sk/invite/accept",
+      "conditional": false,
+      "file": "src/features/sk-buyume/davet.route.ts"
+    },
+    {
+      "key": "POST /sk/launch",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/launch/{}/claim-fees",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/launch/{}/trade",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/legend/claim",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "POST /sk/legend/shield",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/focus/{}/end",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/focus/{}/power",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/focus/start",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/items/{}/equip",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/items/{}/plus",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/items/{}/reforge",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/laser/finish",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/lfk/laser/start",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "POST /sk/manip/{}/order",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/manip/{}/position",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/manip/position/{}/close",
+      "conditional": false,
+      "file": "src/features/sk-piyasa/piyasa.route.ts"
+    },
+    {
+      "key": "POST /sk/merge-fall/{}/finish",
+      "conditional": false,
+      "file": "src/features/sk-merge-fall/merge-fall.route.ts"
+    },
+    {
+      "key": "POST /sk/merge-fall/start",
+      "conditional": false,
+      "file": "src/features/sk-merge-fall/merge-fall.route.ts"
+    },
+    {
       "key": "POST /sk/onboarding/arcade/entry",
       "conditional": false,
       "file": "src/features/sk/sk.kimlikli.route.ts"
@@ -1522,6 +2037,46 @@
       "key": "POST /sk/onboarding/strike/{}/close",
       "conditional": false,
       "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/packs/{}/sell-back",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/packs/open",
+      "conditional": false,
+      "file": "src/features/sk/sk.kimlikli.route.ts"
+    },
+    {
+      "key": "POST /sk/streak/claim",
+      "conditional": false,
+      "file": "src/features/sk-ilerleme/ilerleme.route.ts"
+    },
+    {
+      "key": "POST /sk/terminal/positions",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "POST /sk/terminal/positions/{}/close",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "POST /sk/terminal/quote",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "POST /sk/trial/replay",
+      "conditional": false,
+      "file": "src/features/sk-ilerleme/ilerleme.route.ts"
+    },
+    {
+      "key": "POST /sk/vote",
+      "conditional": false,
+      "file": "src/features/sk-efsane/efsane.route.ts"
     },
     {
       "key": "POST /sk/wallet/defer",
