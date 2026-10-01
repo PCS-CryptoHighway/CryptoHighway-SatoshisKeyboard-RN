@@ -11,6 +11,7 @@ import { GOOGLE_WEB_CLIENT_ID } from '@env';
 import { sendConsoleErrorLog } from './src/services/log/log.service';
 import { StatusBar } from 'react-native';
 import { preWarmUnity } from './src/services/unity/unityBridge';
+import { useOdemeKurtarma } from './src/hook/iap/useOdemeKurtarma';
 
 const installConsoleErrorForwarder = () => {
   const originalConsoleError = console.error;
@@ -35,6 +36,8 @@ function App() {
   const setReady = useAppStore(state => state.setReady);
   const splashFinished = useAppStore(state => state.splashFinished);
   const { loading } = useAuth();
+  // PLAY-PARA: açılışta yarım kalan Play alımı teslim edilir + tek alım dinleyicisi.
+  useOdemeKurtarma();
 
   React.useEffect(() => {
     initializeI18Next().then(() => setReady(true));

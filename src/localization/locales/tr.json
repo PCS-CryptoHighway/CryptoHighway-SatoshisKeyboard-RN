@@ -1151,6 +1151,14 @@
       "title": "Zaten senin",
       "body": "Bu satın alma hesabında zaten vardı. Yeniden ücret alınmadı."
     },
+    "reversed": {
+      "title": "Bu satın alma iade edildi",
+      "body": "Ücret geri verildi ve içerik geri alındı. Şu an hiçbir şey teslim edilmedi."
+    },
+    "alreadyOwnedRefund": {
+      "title": "Zaten hesabında",
+      "body": "Bu paket zaten senin; bu yüzden bu ödeme kabul edilmedi. Google Play onu 3 gün içinde kendiliğinden iade eder."
+    },
     "ownedElsewhere": {
       "title": "Başka hesaba ait",
       "body": "Bu satın alma başka bir hesaba ait. O hesapla giriş yaptığında oraya teslim edilir."

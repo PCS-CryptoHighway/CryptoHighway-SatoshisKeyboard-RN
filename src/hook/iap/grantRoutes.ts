@@ -9,7 +9,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * etmek yerine, satın alma başlarken ne istendiği yazılır; kurtarma aynı
  * kanonik isteği gönderir. Sır değildir; kimlik taşımaz.
  */
-export type GrantRoute = { type: 'ITEM' | 'TOPUP' | 'PACK'; backendId: string };
+// SUBS (PLAY-PARA 2026-10-01): abonelik alımı da rotasını yazar; tek dinleyici
+// (`odemeMerkezi`) onu tek seferlik yola göndermez.
+export type GrantRoute = { type: 'ITEM' | 'TOPUP' | 'PACK' | 'SUBS'; backendId: string };
 
 const KEY = 'iap.grantRoutes.v1';
 

@@ -88,8 +88,13 @@ export const getTopUps = async ({
 export type { PurchaseBody as PurchasePayload } from '../../hook/iap/useIAPController';
 import type { PurchaseBody } from '../../hook/iap/useIAPController';
 
-/** Sunucunun teslim bayrağı — tören yalnız `delivered:true`da hak edilir. */
-export type PurchaseResult = { delivered: boolean };
+/**
+ * Sunucunun teslim bayrağı — tören yalnız `delivered:true`da hak edilir.
+ * `status` (REFUNDED/CANCELED = geri alınmış, sahiplik değil) ve `outcome`
+ * (`ALREADY_OWNED` = paket zaten oyuncuda, bu ödeme onaylanmadı) add-only;
+ * `teslimKarari` ikisinden hüküm verir (PLAY-PARA 2026-10-01).
+ */
+export type PurchaseResult = { delivered: boolean; status?: string; outcome?: string };
 
 const purhaseClient = new ApiClient({
   baseURL: API_URL,
@@ -128,8 +133,16 @@ export const purchase = async (body: PurchaseBody): Promise<PurchaseResult> => {
       throw error;
     }
     const delivered = data?.delivered === true;
-    logger.info('purchase success', { type: body.type, provider: body.provider, delivered });
-    return { delivered };
+    const status = typeof data?.status === 'string' ? data.status : undefined;
+    const outcome = typeof data?.outcome === 'string' ? data.outcome : undefined;
+    logger.info('purchase success', {
+      type: body.type,
+      provider: body.provider,
+      delivered,
+      status: status ?? null,
+      outcome: outcome ?? null,
+    });
+    return { delivered, status, outcome };
   } catch (error) {
     logger.error('purchase error', error);
     throw toAppError(error);

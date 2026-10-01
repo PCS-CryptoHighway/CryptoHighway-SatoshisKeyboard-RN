@@ -1151,6 +1151,14 @@
       "title": "Already yours",
       "body": "This purchase was already on your account. Nothing was charged again."
     },
+    "reversed": {
+      "title": "This purchase was refunded",
+      "body": "The charge was returned and the contents were taken back. Nothing was delivered now."
+    },
+    "alreadyOwnedRefund": {
+      "title": "Already on your account",
+      "body": "This pack is already yours, so this payment was not accepted. Google Play refunds it automatically within 3 days."
+    },
     "ownedElsewhere": {
       "title": "Owned by another account",
       "body": "This purchase belongs to a different account. Sign in with that account and it will be delivered there."

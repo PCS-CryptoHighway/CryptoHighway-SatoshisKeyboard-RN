@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { Alert, Linking } from 'react-native';
 import { useIAP, getAvailablePurchases } from 'react-native-iap';
-import type { Purchase, PurchaseError, ProductSubscription } from 'react-native-iap';
+import type { Purchase, ProductSubscription } from 'react-native-iap';
 import { getAuth } from '@react-native-firebase/auth';
 import { useTranslation } from 'react-i18next';
 import { createUILogger } from '../../utils/logger';
@@ -18,6 +18,9 @@ import type {
 import { hesapJetonu } from '../iap/hesapJetonu';
 import { teslimKarari, hatadanCevap, finishBitmisSayilir } from '../iap/teslimKarari';
 import type { TeslimKarari } from '../iap/teslimKarari';
+import { abonelikKaydol, abonelikTaramasiniUstlen } from '../iap/odemeMerkezi';
+import type { AbonelikKayit } from '../iap/odemeMerkezi';
+import { rotaHatirla } from '../iap/grantRoutes';
 
 const logger = createUILogger('Hook:Subscription');
 
@@ -52,6 +55,11 @@ export type RestoreOzeti = {
  *  - Sunucu 409 (başka hesap / zaten var) ayrımı yoktu; `finishTransaction`
  *    hükümsüz çağrılıyordu. Artık `teslimKarari`.
  *  - Metinler koda gömülü Türkçeydi; EN'de de Türkçe çıkıyordu. i18n.
+ *
+ * PLAY-PARA (2026-10-01): alım olayını bu kanca DİNLEMEZ — `odemeMerkezi`
+ * (uygulama genelinde tek dinleyici) abonelik planı alımlarını buraya, ötekileri
+ * tek seferlik yola gönderir. Sessiz tarama oturum başına BİR kez (kanca
+ * örneği başına değil). Dış API DEĞİŞMEDİ.
  */
 export const useSubscriptionController = () => {
   const { t } = useTranslation();
@@ -60,7 +68,6 @@ export const useSubscriptionController = () => {
   const [loading, setLoading] = useState(true);
   const [processingSku, setProcessingSku] = useState<string | null>(null);
   const [isRestoring, setIsRestoring] = useState(false);
-  const restoreDenendi = useRef(false);
   const plansRef = useRef(plans);
   plansRef.current = plans;
 
@@ -96,83 +103,94 @@ export const useSubscriptionController = () => {
     [],
   );
 
+  /** Merkezin bu kancaya yönlendirdiği abonelik alımı (eski `onPurchaseSuccess` gövdesi). */
+  const alimiIsle = async (purchase: Purchase) => {
+    try {
+      logger.info('Purchase successful callback:', purchase.productId);
+      if (purchase.purchaseState === 'pending') {
+        Alert.alert(t('iap.pending.title'), t('iap.pending.body'));
+        return;
+      }
+      const receipt = purchase.purchaseToken || '';
+      if (!receipt) {
+        logger.warn('No purchaseToken on subscription purchase');
+        return;
+      }
+      const matchedPlan = plansRef.current.find(p => p.googleProductId === purchase.productId);
+      if (!matchedPlan || !matchedPlan.storeProductId) {
+        // Merkez yalnız plan ürünlerini buraya gönderir; plan listesi bu arada
+        // değiştiyse susulur, sessiz tarama sonra teslim eder.
+        logger.info('Purchase is not a subscription plan; ignoring here', purchase.productId);
+        return;
+      }
+
+      let karar: TeslimKarari;
+      try {
+        await purchaseSubscription({
+          storeProductId: matchedPlan.storeProductId,
+          receipt,
+          provider: 'GOOGLE',
+        });
+        karar = teslimKarari({ ok: true, delivered: true });
+      } catch (error) {
+        karar = teslimKarari(hatadanCevap(error));
+        logger.warn('Subscription purchase not delivered', { akibet: karar.akibet, error });
+      }
+      await bitir(purchase, karar);
+      await refreshActiveSubscription();
+
+      switch (karar.akibet) {
+        case 'delivered':
+          Alert.alert(t('iap.subs.activated.title'), t('iap.subs.activated.body'));
+          break;
+        case 'alreadyProcessed':
+          Alert.alert(t('iap.alreadyYours.title'), t('iap.alreadyYours.body'));
+          break;
+        case 'ownedByAnother':
+          Alert.alert(t('iap.ownedElsewhere.title'), t('iap.ownedElsewhere.body'));
+          break;
+        case 'queued':
+          Alert.alert(t('iap.paidQueued.title'), t('iap.paidQueued.body'));
+          break;
+        case 'rejected':
+          Alert.alert(t('iap.rejected.title'), t('iap.rejected.body'));
+          break;
+      }
+    } catch (error) {
+      logger.error('Subscription pipeline failed', error);
+      Alert.alert(t('iap.error.title'), t('iap.paidQueued.body'));
+    } finally {
+      setProcessingSku(null);
+    }
+  };
+  const alimiIsleRef = useRef(alimiIsle);
+  alimiIsleRef.current = alimiIsle;
+
+  // Merkeze kayıt — nesne kanca ömrü boyunca SABİT; değerler ref'ten okunur.
+  const kayit = useRef<AbonelikKayit | null>(null);
+  if (!kayit.current) {
+    kayit.current = {
+      planUrunleri: () =>
+        new Set(
+          plansRef.current.map(p => p.googleProductId).filter((x): x is string => !!x),
+        ),
+      alimiIsle: purchase => alimiIsleRef.current(purchase),
+      yenile: () => {
+        refreshActiveSubscription().catch(() => undefined);
+      },
+      islemBitti: () => setProcessingSku(null),
+    };
+  }
+  useEffect(() => abonelikKaydol(kayit.current!), []);
+
+  // Dinleyici VERİLMEZ: alım olayını yalnız `odemeMerkezi` dinler.
   const {
     connected,
     subscriptions: iapSubscriptions,
     fetchProducts,
     requestPurchase,
     finishTransaction,
-  } = useIAP({
-    onPurchaseSuccess: async (purchase: Purchase) => {
-      try {
-        logger.info('Purchase successful callback:', purchase.productId);
-        if (purchase.purchaseState === 'pending') {
-          Alert.alert(t('iap.pending.title'), t('iap.pending.body'));
-          return;
-        }
-        const receipt = purchase.purchaseToken || '';
-        if (!receipt) {
-          logger.warn('No purchaseToken on subscription purchase');
-          return;
-        }
-        const matchedPlan = plansRef.current.find(
-          p => p.googleProductId === purchase.productId,
-        );
-        if (!matchedPlan || !matchedPlan.storeProductId) {
-          // Tek seferlik ürün de bu dinleyiciye düşebilir (aynı Play kuyruğu);
-          // onun teslimi `useIAPController`ın işidir — burada susulur.
-          logger.info('Purchase is not a subscription plan; ignoring here', purchase.productId);
-          return;
-        }
-
-        let karar: TeslimKarari;
-        try {
-          await purchaseSubscription({
-            storeProductId: matchedPlan.storeProductId,
-            receipt,
-            provider: 'GOOGLE',
-          });
-          karar = teslimKarari({ ok: true, delivered: true });
-        } catch (error) {
-          karar = teslimKarari(hatadanCevap(error));
-          logger.warn('Subscription purchase not delivered', { akibet: karar.akibet, error });
-        }
-        await bitir(purchase, karar);
-        await refreshActiveSubscription();
-
-        switch (karar.akibet) {
-          case 'delivered':
-            Alert.alert(t('iap.subs.activated.title'), t('iap.subs.activated.body'));
-            break;
-          case 'alreadyProcessed':
-            Alert.alert(t('iap.alreadyYours.title'), t('iap.alreadyYours.body'));
-            break;
-          case 'ownedByAnother':
-            Alert.alert(t('iap.ownedElsewhere.title'), t('iap.ownedElsewhere.body'));
-            break;
-          case 'queued':
-            Alert.alert(t('iap.paidQueued.title'), t('iap.paidQueued.body'));
-            break;
-          case 'rejected':
-            Alert.alert(t('iap.rejected.title'), t('iap.rejected.body'));
-            break;
-        }
-      } catch (error) {
-        logger.error('Subscription pipeline failed', error);
-        Alert.alert(t('iap.error.title'), t('iap.paidQueued.body'));
-      } finally {
-        setProcessingSku(null);
-      }
-    },
-    onPurchaseError: (error: PurchaseError) => {
-      logger.warn('Purchase failed callback:', error);
-      setProcessingSku(null);
-      const code = String(error.code ?? '');
-      if (code !== 'user-cancelled' && code !== 'E_USER_CANCELLED') {
-        Alert.alert(t('iap.error.title'), error.message || t('iap.error.body'));
-      }
-    },
-  });
+  } = useIAP();
 
   const loadPlans = useCallback(async () => {
     try {
@@ -295,8 +313,7 @@ export const useSubscriptionController = () => {
   // Bağlantı + planlar hazır → BİR kez sessiz tarama (bitmemiş abonelik
   // alımı varsa teslim edilir; oyuncunun aboneliği olsa da olmasa da).
   useEffect(() => {
-    if (connected && plans.length > 0 && !restoreDenendi.current) {
-      restoreDenendi.current = true;
+    if (connected && plans.length > 0 && abonelikTaramasiniUstlen()) {
       restoreFromPlayStore(true);
     }
   }, [connected, plans, restoreFromPlayStore]);
@@ -363,6 +380,7 @@ export const useSubscriptionController = () => {
     }
     try {
       setProcessingSku(productId);
+      await rotaHatirla(productId, { type: 'SUBS', backendId: storeProductId });
       await requestPurchase({
         type: 'subs',
         request: {
