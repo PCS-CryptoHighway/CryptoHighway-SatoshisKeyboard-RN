@@ -24,6 +24,7 @@ import { skT } from './dil';
 import { cipDilAnahtari, ray, type SkDunyaAdi } from './sozlesme';
 import { cipCizilirMi } from './SkRaySatiri';
 import { useSkKaydirma } from './kaydirma';
+import { SkTerminalKoku } from '../terminal/SkTerminalKoku';
 
 type Props = { dunya: SkDunyaAdi; pilDegeri: string; altPay: number };
 
@@ -42,6 +43,7 @@ export const SkDunyaKoku: React.FC<Props> = ({ dunya, pilDegeri, altPay }) => {
   if (dunya === 'train' && pilDegeri === 'dojo') return <LFAScreen />;
   if (dunya === 'signal' && pilDegeri === 'signals') return <SignalKoku />;
   if (dunya === 'pro') return <ProScreen />;
+  if (dunya === 'terminal') return <SkTerminalKoku mod={pilDegeri === 'ranked' ? 'ranked' : 'fun'} altPay={altPay} />;
   return <SkBekleyenDunya dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />;
 };
 

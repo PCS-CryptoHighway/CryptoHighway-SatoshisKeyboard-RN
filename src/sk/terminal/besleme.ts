@@ -56,17 +56,16 @@ export const TERMINAL_SEMBOLLERI = ['BTC', 'ETH', 'SOL', 'JUP'] as const;
 const sonTik = new Map<string, Tik>();
 let baglanmaBaslangici: number | null = null;
 let sonSoket: IstemciDurumu = 'kapali';
-let depoBagli = false;
 
-/** Depoya bir kez abone olunur (dört sembol); her commit = bir tik. */
-const depoyaBaglan = () => {
-  if (depoBagli) return;
-  depoBagli = true;
-  for (const s of TERMINAL_SEMBOLLERI) {
-    fiyatDeposu.abone(s, ani => {
-      if (ani.fiyat !== null && ani.zaman !== null) sonTik.set(s, { fiyat: ani.fiyat, zaman: ani.zaman });
-    });
-  }
+/**
+ * Depodan gelen anı terminal saatine yazar. Kalıcı abonelik YOK (deponun
+ * denetim zamanlayıcısı terminal kapalıyken de dönerdi): yapraklar açıkken
+ * her commit yazılır; açılışta deponun elindeki canlı an tohumlanır.
+ */
+const aniYaz = (s: string, ani: { fiyat: number | null; zaman: number | null }) => {
+  if (ani.fiyat === null || ani.zaman === null) return;
+  const onceki = sonTik.get(s);
+  if (!onceki || ani.zaman >= onceki.zaman) sonTik.set(s, { fiyat: ani.fiyat, zaman: ani.zaman });
 };
 
 export const beslemeSaati = {
@@ -114,7 +113,6 @@ export type BeslemeOkumasi = { hal: BeslemeHali; fiyat: number | null; yasMs: nu
  * → OFFLINE geçişi tik gelmeden de görünür.
  */
 export function useBesleme(sembol: string, adresVar: boolean): BeslemeOkumasi {
-  depoyaBaglan();
   const [okuma, setOkuma] = useState<BeslemeOkumasi>(() => beslemeSaati.oku(sembol, adresVar));
   useEffect(() => {
     const yenile = () =>
@@ -124,8 +122,13 @@ export function useBesleme(sembol: string, adresVar: boolean): BeslemeOkumasi {
           ? onceki
           : yeni;
       });
+    const s = tabanSembol(sembol) ?? '';
+    aniYaz(s, fiyatDeposu.oku(s));
     yenile();
-    const birak = fiyatDeposu.abone(sembol, () => yenile());
+    const birak = fiyatDeposu.abone(sembol, ani => {
+      aniYaz(s, ani);
+      yenile();
+    });
     const saat = setInterval(yenile, TAZELIK.denetimMs);
     return () => {
       birak();
