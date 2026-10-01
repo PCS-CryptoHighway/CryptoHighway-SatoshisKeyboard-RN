@@ -15,7 +15,8 @@ import fs from 'fs';
 import path from 'path';
 import { KONULAR, RIZA_KAYNAGI, ISTATISTIK_BASLIKLARI, BASLIK_ADLARI } from '../servis';
 import { ANAHTAR, KALITELER, ON_AYARLAR } from '../efekt';
-import { EKRAN_KONULARI, saatDilimi } from '../BildirimAyarlari';
+import { EKRAN_KONULARI } from '../BildirimAyarlari';
+import { saatDilimi } from '../dil';
 import { MADALYA } from '../Istatistik';
 import { kosullu, kosulluBlok } from '../../../../../tools/jest/kardesDepo';
 

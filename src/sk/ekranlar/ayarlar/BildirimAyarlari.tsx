@@ -27,13 +27,13 @@
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
-import * as RNLocalize from 'react-native-localize';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
-import { aT, ayarYereli } from './dil';
+import { aT, ayarYereli, saatDilimi } from './dil';
 import { AnahtarSatiri, AyarEkrani, AyarKarti, Ayrac, BolumBasligi, DurumSatiri, KayitTeyidi, UyariKarti, Yazi } from './bilesenler';
 import { KonuIkonu } from './ikonlar';
 import { izinDurumu, izinIste, sistemAyarlariniAc, type IzinDurumu } from './bildirimIzni';
+import { pushCihaziniKaydet } from '../../../hook/usePushNotification';
 import {
   hataMetni,
   rizaGeriAl,
@@ -60,12 +60,6 @@ export const kaydedilecekKonular = (secili: ReadonlySet<string>, sunucudan: read
   const ekran = EKRAN_KONULARI.map(k => k.kod).filter(k => secili.has(k));
   const korunan = sunucudan.map(k => k.toUpperCase()).filter(k => !EKRAN_KODLARI.includes(k));
   return [...ekran, ...Array.from(new Set(korunan))];
-};
-
-/** Server `timezoneSchema` IANA `Bölge/Yer` ister; `UTC`/`GMT` aynı bölgenin `Etc/` adıdır. */
-export const saatDilimi = (): string => {
-  const tz = RNLocalize.getTimeZone();
-  return /^(UTC|GMT)$/.test(tz) ? `Etc/${tz}` : tz;
 };
 
 const KAYIT_GECIKMESI_MS = 1200;
@@ -228,6 +222,9 @@ export const BildirimAyarlari: React.FC = () => {
     if (!canli.current) return;
     setIzin(d);
     if (d === 'izinli') {
+      // iOS `askForPermission` → granted → `registerCurrentDevice`: izin geldiği
+      // an cihaz Server'a kaydedilir (yoksa token bir sonraki açılışa kadar yok).
+      pushCihaziniKaydet();
       pushAyarla(true);
       kayitPlanla();
     } else if (d === 'reddedildi') {

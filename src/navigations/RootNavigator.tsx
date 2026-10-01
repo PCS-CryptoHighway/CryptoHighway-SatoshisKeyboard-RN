@@ -17,6 +17,7 @@ import FloatingAdminSwitch from '../components/Admin/FloatingAdminSwitch';
 import { COLORS } from '../theme/colors';
 import TermsOfUseScreen from '../screens/Legal/TermsOfUseScreen';
 import PrivacyPolicyScreen from '../screens/Legal/PrivacyPolicyScreen';
+import { usePushNotification } from '../hook/usePushNotification';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
@@ -44,8 +45,20 @@ const UpdateRequiredScreen = () => {
   );
 };
 
+/**
+ * Push cihaz kaydı — oturum açıkken TAKILI, açılınca bir kez kaydeder (iOS kök
+ * `requestPermissionAndRegister`in izinli dalı). İzin SORMAZ, tercih YAZMAZ;
+ * izin yoksa hiçbir istek atmaz (`usePushNotification` başlığı). İki kabukta da
+ * (Classic + SK) aynı yerde: kayıt kabuğa değil oturuma bağlıdır.
+ */
+const PushKaydi: React.FC<{ uid: string }> = ({ uid }) => {
+  usePushNotification(uid);
+  return null;
+};
+
 export default function RootNavigator() {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  const uid = useAuthStore(state => state.user?.uid);
   const isAdminMode = useAppStore(state => state.isAdminMode);
   const requiresUpdate = useAppStore(state => state.requiresUpdate);
   const appInfo = useAppStore(state => state.appInfo);
@@ -132,6 +145,7 @@ export default function RootNavigator() {
         </RootStack.Group>
       </RootStack.Navigator>
       {isAuthenticated && <FloatingAdminSwitch />}
+      {isAuthenticated && uid ? <PushKaydi key={uid} uid={uid} /> : null}
       {/* A-10 · anahtarın üçüncü yeri: 2.0'ın ilk açılış kartı, iki kökün de
           ÜSTÜNDE (kart hangi kabukta olursa olsun bir kez sorar). */}
       {isAuthenticated && !isAdminMode && <SkYeniKabukKarti />}

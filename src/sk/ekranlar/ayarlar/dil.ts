@@ -15,6 +15,7 @@
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import android from './dil/android.json';
+import * as RNLocalize from 'react-native-localize';
 import { skDil } from '../../kabuk/dil';
 
 type Tablo = Record<string, string>;
@@ -35,3 +36,12 @@ export const aTf = (anahtar: string, varsayilan: string, ...degerler: Array<stri
 
 /** Tarih/sayı biçimi için BCP-47 dil etiketi (iOS `DateFormatter` cihaz yereli; burada uygulama dili). */
 export const ayarYereli = (): string => (skDil() === 'tr' ? 'tr-TR' : 'en-US');
+
+/**
+ * Server `timezoneSchema` IANA `Bölge/Yer` ister; `UTC`/`GMT` aynı bölgenin `Etc/` adıdır.
+ * Tek kural: tercih yazımı (A-15) ve cihaz kaydı (`usePushNotification`) bunu okur.
+ */
+export const saatDilimi = (): string => {
+  const tz = RNLocalize.getTimeZone();
+  return /^(UTC|GMT)$/.test(tz) ? `Etc/${tz}` : tz;
+};

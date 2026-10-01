@@ -37,6 +37,9 @@ jest.mock('../servis', () => ({
   rizaGeriAl: jest.fn(),
   istatistikOku: jest.fn(),
 }));
+jest.mock('../../../../hook/usePushNotification', () => ({
+  pushCihaziniKaydet: jest.fn(async () => true),
+}));
 jest.mock('../bildirimIzni', () => ({
   izinDurumu: jest.fn(async () => 'izinli'),
   izinIste: jest.fn(async () => 'izinli'),
@@ -48,6 +51,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as auth from '@react-native-firebase/auth';
 import * as servis from '../servis';
 import * as izin from '../bildirimIzni';
+import { pushCihaziniKaydet } from '../../../../hook/usePushNotification';
 import { BildirimAyarlari } from '../BildirimAyarlari';
 import { GrafikAyarlari } from '../GrafikAyarlari';
 import { SifreGuncelle } from '../SifreGuncelle';
@@ -151,9 +155,11 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     expect(var_('ayar-bildirim-primer')).toBe(true);
     expect(sw('ayar-bildirim-push').props.value).toBe(false);
     expect(iz.izinIste).not.toHaveBeenCalled(); // okuma ile isteme ayrı
+    expect(pushCihaziniKaydet).not.toHaveBeenCalled();
     jest.useFakeTimers();
     await bas('ayar-bildirim-primer-sor');
     expect(iz.izinIste).toHaveBeenCalledTimes(1);
+    expect(pushCihaziniKaydet).toHaveBeenCalledTimes(1); // izin geldi → cihaz kaydı (iOS registerCurrentDevice)
     expect(sw('ayar-bildirim-push').props.value).toBe(true);
     await act(async () => jest.advanceTimersByTime(1200));
     expect(s.tercihleriYaz.mock.calls[0][0].pushEnabled).toBe(true);
@@ -167,6 +173,7 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     await bas('ayar-bildirim-primer-simdi-degil');
     expect(var_('ayar-bildirim-primer')).toBe(false);
     expect(iz.izinIste).not.toHaveBeenCalled();
+    expect(pushCihaziniKaydet).not.toHaveBeenCalled();
   });
 
   it('izin reddedilmiş: sistem Ayarları kartı (primer değil); anahtar kapalı', async () => {
