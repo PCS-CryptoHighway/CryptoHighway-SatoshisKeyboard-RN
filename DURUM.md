@@ -1,5 +1,13 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-8 Uyanış (`sk-uyanis` ← `origin/sk` @ `1891aba`, worktree `RN-uyanis`) — SÜRÜYOR
+
+| # | Alt adım | Commit | Kanıt |
+|---|---|---|---|
+| 1 | Çekirdek: 13 vuruş · kapı (`YAYINDA=false`, iOS ile aynı) · tek-uyku zamanlayıcı · akış durum makinesi · servis istemcisi · efekt soyutlaması (`src/sk/fx/fx.ts`) · klavye düzeni/malzeme/kare hesabı · ayna (`tools/sk-uyanis/ayna.mjs`) | `266ed8e` | jest 42/42 (vuruş zamanlaması ±1 kare) · tsc 0 |
+
+**Sıradaki:** UI (KeyboardArt SVG · eşik · yasal uyarı · 13 beat sahneleri · cüzdan sheet'i · arcade · kaynak izi) → `yol.ts` tek satır → nöbet → Gradle → push.
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
