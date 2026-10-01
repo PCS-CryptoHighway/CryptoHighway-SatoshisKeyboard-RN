@@ -18,6 +18,7 @@ Orkestra çipi. Sorun: CI'da yanında `../Server`, `../IOS` yok → A-2'nin 14 k
 **Benzetim (CI, `git ls-files` kopyası, yanında `../Server`/`../IOS` yok, `SK_*`/`AD_TARAMASI` boş):** `Tests: 108 skipped, 1766 passed, 1874 total` → `⚪ jest: 1766/1874 geçti · kırık 0 · ⚪ ölçülemedi 99 (../Server yok 61 · ../IOS yok 41) · atlandı (başka sebep) 9` (kardeş sayıları toplamı aşar: salon 2 + aralık 1 test iki kardeşi ister) · tsc 0 · nöbet 🟢 6 · **🔴 0** · 🟠 1 · ⚪ 16 → çıkış 3 (CI uyarı, durmaz). Taban benzetimi aynı yöntemle: 14 failed · 94 skipped.
 **Mutasyon (6/6 🔴, artık yok):** `olcumlu` hep-atla · `kosullu` hep-atla · sayım sıfır · yanlış-atlama denetimi yok · ⚪ yeşil sayılır · klasör varken `var=false`. Kaymasız 4 dosyada son mutasyon: `kırık 0` iken `⚪ yanlış: ../Server VAR ama 12 test … · ../IOS VAR ama 3 test …` → **🔴**; temiz hâl `🟢 jest: 22/22`.
 Ad taraması (eklenen satırlar + commit kimliği/mesajı) **0**. Commit `8c4acf2`.
+**CI** (run `36923310709`, `547d36c`): ✅ **success** — `Tests: 108 skipped, 1766 passed, 1874 total` · `⚪ jest: 1766/1874 geçti · kırık 0 · ⚪ ölçülemedi 99 (../Server yok 61 · ../IOS yok 41) · atlandı (başka sebep) 9` · tsc 0 · `🟢 6 · 🔴 0 · 🟠 1 borç · ⚪ 16` (benzetimle birebir; taban run `36815635578` 🔴 kırık 14).
 
 **Açık:** taban kayması (yukarıdaki 3 jest + 3 dilim nöbeti) dilim sahiplerinin — üreticiler yeniden koşulup sözleşme/dil güncellenir (ürün içeriği; bu çipin işi değil).
 
