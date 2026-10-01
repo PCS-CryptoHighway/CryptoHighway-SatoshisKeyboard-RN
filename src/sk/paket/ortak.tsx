@@ -12,7 +12,7 @@ import Svg, { Path } from 'react-native-svg';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
-import { useTema, type Rdl, type Tema } from '../tema';
+import { useTema, type Rdl } from '../tema';
 import type { SkYaziRolu } from '../tema';
 import type { PaketNadirligi } from './sozlesme';
 import { paketDeposu, type PaketServisi } from './servis';
@@ -107,5 +107,3 @@ export const PaketDeposuKapsami = DepoBaglami.Provider;
 
 export const usePaketDeposu = (): StoreApi<PaketServisi> => useContext(DepoBaglami);
 export const usePaketServisi = <T,>(secici: (s: PaketServisi) => T): T => useStore(usePaketDeposu(), secici);
-
-export type { Tema };
