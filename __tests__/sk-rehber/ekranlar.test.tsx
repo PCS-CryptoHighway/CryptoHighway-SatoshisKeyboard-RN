@@ -33,7 +33,8 @@ import { KomboMerdiveni, SAYFA_GECIKMESI_MS } from '../../src/sk/ekranlar/rehber
 import { RehberHub } from '../../src/sk/ekranlar/rehber/RehberHub';
 import { Onboarding } from '../../src/sk/ekranlar/rehber/Onboarding';
 import { SkTemaKapsami, TEMA_ADLARI, temaKur, type SkTemaAdi } from '../../src/sk/tema';
-import { YOL_TABLOSU, BOS_KOK_ROTASI } from '../../src/sk/kabuk/yol';
+import { YOL_TABANI, BOS_KOK_ROTASI, yolTablosu, yolYurut } from '../../src/sk/kabuk/yol';
+import { kayitDenetimi, skGruplari } from '../../src/sk/ekranlar/kayit';
 import { SK_YOLLAR } from '../../src/sk/kabuk/sozlesme';
 
 // Makine yükü (09-30/10-01 load 600–960): çok ekranlı testler 5 sn varsayılanını aşıyor.
@@ -263,14 +264,19 @@ test('dokuz temanın hepsinde Hub, beş rehber ve Onboarding çizilir; zemin tem
   }
 });
 
-test('A-13 bindirmesi: iki yol bugün boş kök, kayıtla gerçek ekran olur → 29 / 49; 78 sabit', () => {
-  const yollar = Object.keys(rotalar.yollar);
-  expect(yollar.sort()).toEqual(['onboarding', 'tutorials']);
-  for (const y of yollar) expect(SK_YOLLAR).toContain(y);
-  const adlar = rotalar.ekranlar.map(e => e.ad);
-  expect(new Set(adlar).size).toBe(adlar.length);
-  for (const h of Object.values(rotalar.yollar)) expect(adlar).toContain(h!.rota);
-  const bindirilmis = { ...YOL_TABLOSU, ...rotalar.yollar };
-  const ekran = SK_YOLLAR.filter(y => !('bos' in (bindirilmis[y] ?? { bos: '' }))).length;
-  expect([SK_YOLLAR.length, ekran, SK_YOLLAR.length - ekran]).toEqual([78, 29, 49]);
+test('A-13 kaydı: iki yol tabanda boş kök, kayıtla gerçek ekran; çift kayıt 0', () => {
+  expect(Object.keys(rotalar.yollar).sort()).toEqual(['onboarding', 'tutorials']);
+  for (const y of Object.keys(rotalar.yollar)) {
+    expect(SK_YOLLAR).toContain(y);
+    expect('bos' in (YOL_TABANI[y] ?? {})).toBe(true); // tabanda boştu: devralma yok
+  }
+  expect(skGruplari().rehber).toBe(rotalar);
+  expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
+  const tablo = yolTablosu();
+  expect(tablo.tutorials).toEqual({ rota: REHBER_ROTASI });
+  expect(tablo.onboarding).toEqual({ rota: ONBOARDING_ROTASI });
+  const navigate = jest.fn();
+  expect(yolYurut('tutorials', { navigate } as never)).toBe(true);
+  expect(yolYurut('onboarding', { navigate } as never)).toBe(true);
+  expect(navigate.mock.calls).toEqual([[REHBER_ROTASI, undefined], [ONBOARDING_ROTASI, undefined]]);
 });

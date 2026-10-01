@@ -1,11 +1,36 @@
 /**
  * A-23 · Rehber — rota kaydı. Sözleşme: `../kayit.ts` + RN `DURUM.md` › A-13.
- * A-13'te boş doğdu; dilim ekranını yazınca bu dosyayı doldurur (başka ortak
- * dosyaya dokunmaz). Tabanda `bos` olan yol buraya yazılınca gerçek ekrana açılır.
+ *
+ *   tutorials  (Lessons · Pro › TUTORIALS)  → `SkRehberHub`        (iOS TutorialHubView)
+ *   onboarding (çekmece ONBOARDING)         → `SkRehberOnboarding` (iOS Onboarding)
+ *
+ * İki yol tabanda `bos`tu → bu kayıtla gerçek ekrana açılır (27/51 → 29/49).
+ * Dosya boşa dönerse iki yol kendiliğinden dürüst boş köke döner.
+ *
+ * Ekranlar ince sarmalayıcıdır (`createElement`, modül açılışında bileşene
+ * dokunulmaz): giriş noktası `RehberHub` olursa (yol.ts → kayit.ts → burası →
+ * RehberHub döngüsü) kayıt anında `undefined` bileşen yakalanamaz.
  */
+import { createElement } from 'react';
 import type { SkGrupRotalari } from '../kayit';
+import { RehberHub } from './RehberHub';
+import { Onboarding } from './Onboarding';
+
+export const REHBER_ROTASI = 'SkRehberHub';
+export const ONBOARDING_ROTASI = 'SkRehberOnboarding';
+
+const RehberEkrani = () => createElement(RehberHub);
+RehberEkrani.displayName = 'SkRehberHubEkrani';
+const OnboardingEkrani = () => createElement(Onboarding);
+OnboardingEkrani.displayName = 'SkRehberOnboardingEkrani';
 
 export const rotalar: SkGrupRotalari = {
-  yollar: {},
-  ekranlar: [],
+  yollar: {
+    tutorials: { rota: REHBER_ROTASI },
+    onboarding: { rota: ONBOARDING_ROTASI },
+  },
+  ekranlar: [
+    { ad: REHBER_ROTASI, component: RehberEkrani, options: { animation: 'slide_from_right' } },
+    { ad: ONBOARDING_ROTASI, component: OnboardingEkrani, options: { animation: 'slide_from_right' } },
+  ],
 };
