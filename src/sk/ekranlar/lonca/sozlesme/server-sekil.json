@@ -1,0 +1,191 @@
+{
+  "clash": {
+    "gorunum": [
+      "id",
+      "status",
+      "turn",
+      "stake",
+      "youAre",
+      "yourHand",
+      "yourPlays",
+      "opponentPlays",
+      "fields",
+      "youSubmitted",
+      "opponentSubmitted",
+      "canRaise",
+      "yourRankPoints",
+      "yourRetreatCost",
+      "winnerId",
+      "stakeAwarded"
+    ],
+    "alan": [
+      "slot",
+      "pair",
+      "effect"
+    ],
+    "oynanmis": [
+      "turn",
+      "cardKey",
+      "slot"
+    ],
+    "kart": [
+      "key",
+      "cost",
+      "power",
+      "yetenek"
+    ],
+    "yetenek": [
+      "tur",
+      "deger"
+    ],
+    "yetenekTurleri": [
+      "yalniz",
+      "yigin",
+      "sonSoz",
+      "direnc"
+    ],
+    "alanEtkileri": [
+      "bos",
+      "sessizlik",
+      "kalabalik",
+      "sonSaat",
+      "agirlik"
+    ],
+    "kartAnahtarlari": [
+      "clash.card.tap",
+      "clash.card.focus",
+      "clash.card.parry",
+      "clash.card.strike",
+      "clash.card.combo",
+      "clash.card.streak",
+      "clash.card.forge",
+      "clash.card.temper",
+      "clash.card.omegatsu",
+      "clash.card.paragon",
+      "clash.card.mugetsu",
+      "clash.card.unbroken"
+    ],
+    "liste": [
+      "id",
+      "status",
+      "turn",
+      "raises",
+      "playerAId",
+      "playerBId"
+    ],
+    "siralama": [
+      "userId",
+      "points",
+      "wins",
+      "losses",
+      "draws",
+      "retreats"
+    ],
+    "kuyruk": [
+      "inQueue",
+      "waitedSeconds",
+      "points",
+      "windowPoints"
+    ],
+    "kuyrugaGir": [
+      "queued",
+      "points"
+    ],
+    "durtuSebepleri": [
+      "matched",
+      "opponentSubmitted",
+      "turnRevealed",
+      "raised",
+      "completed"
+    ],
+    "durtu": [
+      "userId",
+      "clashId",
+      "reason",
+      "turn",
+      "status"
+    ],
+    "wsTipi": "clash:changed"
+  },
+  "orders": {
+    "standings": [
+      "available",
+      "weekKey",
+      "orders",
+      "me",
+      "feed",
+      "vanguard",
+      "lastWin",
+      "crests"
+    ],
+    "me": [
+      "order",
+      "points",
+      "rank"
+    ],
+    "lastWin": [
+      "weekKey",
+      "order"
+    ],
+    "standing": [
+      "order",
+      "points",
+      "members",
+      "perCapita"
+    ],
+    "feedItem": [
+      "username",
+      "kind",
+      "label",
+      "at"
+    ],
+    "vanguardItem": [
+      "rank",
+      "name",
+      "points",
+      "isMe"
+    ],
+    "orderKeys": [
+      "BUSHIDO",
+      "TEMPEST",
+      "TETSU"
+    ],
+    "saluteAllowance": [
+      "cap",
+      "earned",
+      "spent",
+      "remaining",
+      "lfaRunsToday"
+    ],
+    "saluteItem": [
+      "id",
+      "username",
+      "kind",
+      "label",
+      "at",
+      "salutes",
+      "saluted",
+      "mine"
+    ],
+    "saluteFeed": [
+      "items",
+      "allowance",
+      "witnessed"
+    ],
+    "saluteResult": [
+      "feedEventId",
+      "salutes",
+      "saluted",
+      "fresh",
+      "allowance"
+    ],
+    "saluteKodlari": [
+      "ORDERS_DARK",
+      "SALUTE_NOT_FOUND",
+      "SALUTE_NO_ORDER",
+      "SALUTE_NO_QUOTA",
+      "SALUTE_RACE",
+      "SALUTE_SELF"
+    ]
+  }
+}
