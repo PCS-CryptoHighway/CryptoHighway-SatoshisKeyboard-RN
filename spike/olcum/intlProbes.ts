@@ -98,6 +98,8 @@ export const PROBES: Probe[] = [
   { id: 'DateTimeFormat tr full', grup: 'intl', run: () => new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full', timeZone: 'UTC' }).format(FIXED) },
   { id: 'DateTimeFormat Istanbul h23', grup: 'intl', run: () => new Date(FIXED).toLocaleTimeString('en-US', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) },
   { id: 'DateTimeFormat NY tzName', grup: 'intl', run: () => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'short', hour: 'numeric' }).format(FIXED) },
+  { id: 'DateTimeFormat NY tzName codepoints', grup: 'intl', run: () => [...new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'short', hour: 'numeric' }).format(FIXED)].map((c) => c.codePointAt(0)!.toString(16)).join(' ') },
+  { id: 'fmtNum memo == fmtNum', grup: 'sk-core', run: () => String(memoMatchesFmtNum()) },
   { id: 'PluralRules exists', grup: 'intl', run: () => has('PluralRules') },
   { id: 'PluralRules en 1/2', grup: 'intl', run: () => { const p = new Intl.PluralRules('en'); return p.select(1) + '/' + p.select(2) } },
   { id: 'PluralRules en ordinal 22', grup: 'intl', run: () => new Intl.PluralRules('en', { type: 'ordinal' }).select(22) },
@@ -133,6 +135,23 @@ export function runProbes(): Record<string, string> {
   return out
 }
 
+// The fix this spike proposes for sk-core: one Intl.NumberFormat per option set, reused (same output as fmtNum).
+const nfCache = new Map<number, Intl.NumberFormat>()
+function fmtNumMemo(n: number, digits = 2): string {
+  let nf = nfCache.get(digits)
+  if (!nf) {
+    nf = new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+    nfCache.set(digits, nf)
+  }
+  const s = nf.format(Math.abs(n))
+  return n < 0 ? '\u2212' + s : s
+}
+
+export function memoMatchesFmtNum(): boolean {
+  for (const x of [0, 1.005, -1234567.891, 0.000123, 98765.4321]) for (const d of [0, 2, 3, 5, 8]) if (fmtNumMemo(x, d) !== fmtNum(x, d)) return false
+  return true
+}
+
 // Throughput: what a 60 Hz ticker would pay per call.
 export function perfProbes(now: () => number): Record<string, { calls: number; ms: number; usPerCall: number }> {
   const runs: Array<[string, number, (i: number) => unknown]> = [
@@ -143,6 +162,7 @@ export function perfProbes(now: () => number): Record<string, { calls: number; m
     ['newYorkClock (formatToParts)', 2000, (i) => newYorkClock(OPEN_BELL + i * 60000)],
     ['nextUsMarketChange', 50, (i) => nextUsMarketChange(SATURDAY + i * 3600000)],
     ['new Intl.NumberFormat', 2000, () => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })],
+    ['fmtNum memoized NumberFormat (öneri)', 10000, (i) => fmtNumMemo(i * 1.37, 2)],
   ]
   const out: Record<string, { calls: number; ms: number; usPerCall: number }> = {}
   for (const [id, calls, fn] of runs) {

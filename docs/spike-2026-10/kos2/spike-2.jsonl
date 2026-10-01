@@ -1,0 +1,20 @@
+SPIKE {"id":"phase","phase":"lab","sinceMountMs":23.65}
+SPIKE {"id":"ts-tuketim","ok":true,"ms":16.73,"version":"0.0.0-spike.1"}
+SPIKE {"id":"intl","byGroup":{"sk-core":{"ok":31,"total":31},"web-ekran":{"ok":4,"total":4},"intl":{"ok":12,"total":25},"i18next":{"ok":4,"total":5}},"fails":[{"id":"DateTimeFormat NY tzName","grup":"intl","hermes":"2 PM EDT","v8":"2 PM EDT"},{"id":"DateTimeFormat NY tzName codepoints","grup":"intl","hermes":"32 202f 50 4d 20 45 44 54","v8":"32 20 50 4d 20 45 44 54"},{"id":"PluralRules exists","grup":"intl","hermes":"false","v8":"true"},{"id":"PluralRules en 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"},{"id":"PluralRules en ordinal 22","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"two"},{"id":"PluralRules tr 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"},{"id":"RelativeTimeFormat exists","grup":"intl","hermes":"false","v8":"true"},{"id":"RelativeTimeFormat tr -1 day","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"dün"},{"id":"ListFormat exists","grup":"intl","hermes":"false","v8":"true"},{"id":"DisplayNames exists","grup":"intl","hermes":"false","v8":"true"},{"id":"Locale exists","grup":"intl","hermes":"false","v8":"true"},{"id":"Segmenter exists","grup":"intl","hermes":"false","v8":"true"},{"id":"supportedValuesOf exists","grup":"intl","hermes":"false","v8":"true"},{"id":"i18next en ordinal 22","grup":"i18next","hermes":"22th","v8":"22nd"}],"hermesIntl":{"Bytecode Version":96,"Builtins Frozen":false,"VM Experiments":0,"Build":"Release","GC":"hades (concurrent)","OSS Release Version":"for RN 0.81.0","Debugger Enabled":false,"CommonJS Modules":"None"},"deviceTz":"Europe/Istanbul","deviceLocale":"en-US"}
+SPIKE {"id":"DateTimeFormat NY tzName","grup":"intl","hermes":"2 PM EDT","v8":"2 PM EDT"}
+SPIKE {"id":"DateTimeFormat NY tzName codepoints","grup":"intl","hermes":"32 202f 50 4d 20 45 44 54","v8":"32 20 50 4d 20 45 44 54"}
+SPIKE {"id":"PluralRules exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"PluralRules en 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"}
+SPIKE {"id":"PluralRules en ordinal 22","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"two"}
+SPIKE {"id":"PluralRules tr 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"}
+SPIKE {"id":"RelativeTimeFormat exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"RelativeTimeFormat tr -1 day","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"dün"}
+SPIKE {"id":"ListFormat exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"DisplayNames exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"Locale exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"Segmenter exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"supportedValuesOf exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"i18next en ordinal 22","grup":"i18next","hermes":"22th","v8":"22nd"}
+SPIKE {"id":"intl-perf","fmtUsd (cached NumberFormat)":{"calls":10000,"ms":24.04,"usPerCall":2.4},"fmtNum (toLocaleString per call)":{"calls":10000,"ms":18479.5,"usPerCall":1848},"fmtCompact":{"calls":10000,"ms":15336.2,"usPerCall":1533.6},"fmtPrice":{"calls":10000,"ms":9386.15,"usPerCall":938.6},"newYorkClock (formatToParts)":{"calls":2000,"ms":52.53,"usPerCall":26.3},"nextUsMarketChange":{"calls":50,"ms":65.89,"usPerCall":1317.7},"new Intl.NumberFormat":{"calls":2000,"ms":1358.91,"usPerCall":679.5},"fmtNum memoized NumberFormat (öneri)":{"calls":10000,"ms":11.64,"usPerCall":1.2}}
+SPIKE {"id":"mmkv","ok":true,"launches":2,"createMs":3.09,"set10k":7.57,"get10k":6.88,"json1kRoundTrip":95.93,"jsonBytes":1151}
+SPIKE {"id":"haptic","ok":true,"err":null,"call":{"n":20,"mean":0.02,"p50":0,"p95":0.28,"p99":0.28,"max":0.28}}

@@ -1,0 +1,6 @@
+1188:> Task :react-native-mmkv:compileDebugKotlin FAILED
+1189:e: file://~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/react-native-mmkv/nitrogen/generated/android/kotlin/com/margelo/nitro/mmkv/HybridMMKVPlatformContextSpec.kt:47:87 Unresolved reference 'CxxPart'.
+1190:e: file://~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/react-native-mmkv/nitrogen/generated/android/kotlin/com/margelo/nitro/mmkv/HybridMMKVPlatformContextSpec.kt:49:14 'initHybrid' overrides nothing.
+1191:e: file://~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/react-native-mmkv/nitrogen/generated/android/kotlin/com/margelo/nitro/mmkv/HybridMMKVPlatformContextSpec.kt:51:3 'createCxxPart' overrides nothing.
+1192:e: file://~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/react-native-mmkv/nitrogen/generated/android/kotlin/com/margelo/nitro/mmkv/HybridMMKVPlatformContextSpec.kt:51:16 'public' function exposes its 'protected (in HybridMMKVPlatformContextSpec)' return type 'CxxPart'.
+1353:BUILD FAILED in 4m 34s

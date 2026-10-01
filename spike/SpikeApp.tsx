@@ -2,14 +2,14 @@
 // `SPIKE {json}` line per result to logcat; the host script (spike/kos.sh) reads them, drives the
 // scroll flings and pulls `dumpsys gfxinfo` per phase.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Dimensions, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createMMKV } from 'react-native-mmkv';
 import { AudioContext } from 'react-native-audio-api';
 import { trigger } from 'react-native-haptic-feedback';
-import { Canvas, Picture, Skia, createPicture } from '@shopify/react-native-skia';
+import { Canvas, Picture, PointMode, Skia, StrokeCap, createPicture, type SkPicture } from '@shopify/react-native-skia';
 import { FlashList } from '@shopify/flash-list';
-import { useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { createClockStore, fmtUsd, fmtPct, isPrice, firstOf, pick, BEAT_MS, SK_CORE_SPIKE, type WsMessage } from '@ch/sk-core';
 import { PROBES, runProbes, perfProbes } from './olcum/intlProbes';
@@ -56,8 +56,30 @@ function intlLab(): Line[] {
   log('intl-perf', perf);
   return [
     ...Object.entries(byGroup).map(([g, v]) => ({ id: 'intl:' + g, text: `${v.ok}/${v.total} V8 ile aynı`, ok: v.ok === v.total })),
-    { id: 'intl:perf', text: `fmtUsd ${perf['fmtUsd (cached NumberFormat)'].usPerCall} µs · fmtNum ${perf['fmtNum (toLocaleString per call)'].usPerCall} µs · NY saat ${perf['newYorkClock (formatToParts)'].usPerCall} µs`, ok: null },
+    { id: 'intl:perf', text: `fmtUsd ${perf['fmtUsd (cached NumberFormat)'].usPerCall} µs · fmtNum ${perf['fmtNum (toLocaleString per call)'].usPerCall} µs · NY saat ${perf['newYorkClock (formatToParts)'].usPerCall} µs · memo ${perf['fmtNum memoized NumberFormat (öneri)'].usPerCall} µs`, ok: null },
   ];
+}
+
+// Hermes has no Intl.PluralRules / Intl.Locale: load the formatjs polyfills on demand, then re-run the probes
+// that failed. Measures load cost and select() throughput so A-6 can decide on evidence.
+function polyfillLab(): Line[] {
+  const t0 = now();
+  require('@formatjs/intl-locale/polyfill.js');
+  require('@formatjs/intl-pluralrules/polyfill.js');
+  require('@formatjs/intl-pluralrules/locale-data/en.js');
+  require('@formatjs/intl-pluralrules/locale-data/tr.js');
+  const loadMs = now() - t0;
+  const golden = GOLDEN as Record<string, string>;
+  const got = runProbes();
+  const ids = PROBES.filter(p => /PluralRules|Locale exists|i18next/.test(p.id)).map(p => p.id);
+  const fails = ids.filter(id => got[id] !== golden[id]).map(id => ({ id, hermes: got[id], v8: golden[id] }));
+  const pr = new Intl.PluralRules('en', { type: 'ordinal' });
+  const t1 = now();
+  for (let i = 0; i < 10000; i++) pr.select(i);
+  const selectUs = ((now() - t1) * 1000) / 10000;
+  const res = { ok: fails.length === 0, loadMs: r2(loadMs), checked: ids.length, fails, selectUs: r2(selectUs) };
+  log('intl-polyfill', res);
+  return [{ id: 'intl:polyfill', text: `formatjs Locale+PluralRules: ${ids.length - fails.length}/${ids.length} · yükleme ${res.loadMs} ms · select ${res.selectUs} µs`, ok: res.ok }];
 }
 
 function tsLab(): Line[] {
@@ -226,7 +248,7 @@ function skiaOffscreenLab(): Line[] {
 
 // --- visual phases -----------------------------------------------------------------------------------
 
-function useFrameMeter(id: string, durationMs: number, onDone: (id: string, dts: number[]) => void) {
+function useFrameMeter(id: string, durationMs: number, onDone: (id: string, dts: number[], extra?: Record<string, unknown>) => void) {
   const dts = useSharedValue<number[]>([]);
   const start = useSharedValue(-1);
   const done = useSharedValue(false);
@@ -248,25 +270,83 @@ function useFrameMeter(id: string, durationMs: number, onDone: (id: string, dts:
   });
 }
 
-function Parcaciklar({ n, id, durationMs, onDone }: { n: number; id: string; durationMs: number; onDone: (id: string, dts: number[]) => void }) {
+function Bos({ onDone }: { onDone: (id: string, dts: number[]) => void }) {
+  useFrameMeter('bos-frames', 5000, onDone);
+  return <Text style={st.mono}>  boş faz: çizim yok (emülatör taban çizgisi)</Text>;
+}
+
+function Kutu({ i, clock }: { i: number; clock: { value: number } }) {
+  const style = useAnimatedStyle(() => {
+    const a = i * 0.7 + (clock.value / 1000) * (0.8 + (i % 5) * 0.2);
+    return { transform: [{ translateX: W / 2 - 6 + Math.cos(a) * (30 + i * 2) }, { translateY: 160 + Math.sin(a) * (20 + i * 2) }] };
+  });
+  return <Animated.View style={[st.kutu, style]} />;
+}
+
+function Kutular({ onDone }: { onDone: (id: string, dts: number[]) => void }) {
   const clock = useSharedValue(0);
   useFrameCallback(fi => {
     'worklet';
     clock.value = fi.timestamp;
   });
-  useFrameMeter(id, durationMs, onDone);
-  const picture = useDerivedValue(() =>
-    createPicture(canvas => {
+  useFrameMeter('reanimated60-frames', 8000, onDone);
+  return <View style={{ width: W, height: 340 }}>{Array.from({ length: 60 }, (_, i) => <Kutu key={i} i={i} clock={clock} />)}</View>;
+}
+
+// Skia particles. The picture is rebuilt on the UI runtime every frame; the build time per frame is measured
+// separately from the frame cadence so "JS cost of drawing" and "emulator display" are not mixed up.
+function Parcaciklar({ n, toplu, id, durationMs, onDone }: { n: number; toplu: boolean; id: string; durationMs: number; onDone: (id: string, dts: number[], extra?: Record<string, unknown>) => void }) {
+  const picture = useSharedValue<SkPicture>(createPicture(() => {}));
+  const builds = useSharedValue<number[]>([]);
+  const start = useSharedValue(-1);
+  const dts = useSharedValue<number[]>([]);
+  const done = useSharedValue(false);
+  useFrameCallback(fi => {
+    'worklet';
+    const pnow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const b0 = pnow();
+    const time = fi.timestamp / 1000;
+    picture.value = createPicture(canvas => {
       const paint = Skia.Paint();
       paint.setColor(Skia.Color('#F7931A'));
-      const time = clock.value / 1000;
-      for (let i = 0; i < n; i++) {
-        const a = i * 3.883 + time * (0.6 + (i % 7) * 0.15);
-        const rad = 18 + ((i * 37) % 150);
-        canvas.drawCircle(W / 2 + Math.cos(a) * rad, 170 + Math.sin(a) * rad * 0.9, 1.5 + (i % 4), paint);
+      if (toplu) {
+        paint.setStrokeWidth(5);
+        paint.setStrokeCap(StrokeCap.Round);
+        const pts = new Array(n);
+        for (let i = 0; i < n; i++) {
+          const a = i * 3.883 + time * (0.6 + (i % 7) * 0.15);
+          const rad = 18 + ((i * 37) % 150);
+          pts[i] = { x: W / 2 + Math.cos(a) * rad, y: 170 + Math.sin(a) * rad * 0.9 };
+        }
+        canvas.drawPoints(PointMode.Points, pts, paint);
+      } else {
+        for (let i = 0; i < n; i++) {
+          const a = i * 3.883 + time * (0.6 + (i % 7) * 0.15);
+          const rad = 18 + ((i * 37) % 150);
+          canvas.drawCircle(W / 2 + Math.cos(a) * rad, 170 + Math.sin(a) * rad * 0.9, 1.5 + (i % 4), paint);
+        }
       }
-    }),
-  );
+    });
+    const b = pnow() - b0;
+    if (done.value) return;
+    if (start.value < 0) start.value = fi.timestamp;
+    builds.modify(arr => {
+      'worklet';
+      arr.push(b);
+      return arr;
+    });
+    if (fi.timeSincePreviousFrame !== null) {
+      dts.modify(arr => {
+        'worklet';
+        arr.push(fi.timeSincePreviousFrame as number);
+        return arr;
+      });
+    }
+    if (fi.timestamp - start.value >= durationMs) {
+      done.value = true;
+      scheduleOnRN(onDone, id, dts.value.slice(), { buildMs: builds.value.slice(), clock: typeof performance !== 'undefined' ? 'performance.now' : 'Date.now' });
+    }
+  });
   return (
     <Canvas style={{ width: W, height: 340 }}>
       <Picture picture={picture} />
@@ -299,9 +379,15 @@ function Liste({ onDone }: { onDone: (id: string, dts: number[]) => void }) {
   );
 }
 
+function DuzListe({ onDone }: { onDone: (id: string, dts: number[]) => void }) {
+  useFrameMeter('flatlist-frames', 25000, onDone);
+  return <FlatList data={ROWS} renderItem={({ item }) => <Satir item={item} />} keyExtractor={x => String(x.id)} />;
+}
+
 // --- app ---------------------------------------------------------------------------------------------
 
-type Phase = 'lab' | 'skia500' | 'skia2000' | 'flash';
+type Phase = 'lab' | 'bos' | 'reanimated60' | 'skia500' | 'skia2000' | 'skiaToplu2000' | 'flash' | 'flat' | 'bitti';
+const SIRA: Phase[] = ['lab', 'bos', 'reanimated60', 'skia500', 'skia2000', 'skiaToplu2000', 'flash', 'flat', 'bitti'];
 
 export default function SpikeApp() {
   const [lines, setLines] = useState<Line[]>([]);
@@ -312,7 +398,7 @@ export default function SpikeApp() {
   useEffect(() => {
     (async () => {
       log('phase', { phase: 'lab', sinceMountMs: r2(now() - t0) });
-      for (const lab of [tsLab, intlLab, mmkvLab, hapticLab, skiaOffscreenLab]) {
+      for (const lab of [tsLab, intlLab, polyfillLab, mmkvLab, hapticLab, skiaOffscreenLab]) {
         try {
           add(lab());
         } catch (e) {
@@ -332,25 +418,22 @@ export default function SpikeApp() {
         }
       }
       await sleep(1500);
-      log('phase', { phase: 'skia500' });
-      setPhase('skia500');
+      log('phase', { phase: 'bos' });
+      setPhase('bos');
     })();
   }, [add, t0]);
 
   const onFrames = useCallback(
-    (id: string, dts: number[]) => {
+    (id: string, dts: number[], extra?: Record<string, unknown>) => {
       const s = frameStats(dts);
-      log(id, { ok: true, ...s });
-      add([{ id, text: `${s.fps} fps · p50 ${s.p50} · p99 ${s.p99} · max ${s.max} ms · >25ms ${s.over25ms}`, ok: null }]);
-      if (id === 'skia500-frames') {
-        log('phase', { phase: 'skia2000' });
-        setPhase('skia2000');
-      } else if (id === 'skia2000-frames') {
-        log('phase', { phase: 'flash' });
-        setPhase('flash');
-      } else if (id === 'flashlist-frames') {
-        log('phase', { phase: 'bitti' });
-      }
+      const build = extra?.buildMs ? stats(extra.buildMs as number[]) : undefined;
+      log(id, { ok: true, ...s, build, clock: extra?.clock });
+      add([{ id, text: `${s.fps} fps · p50 ${s.p50} · p99 ${s.p99} · max ${s.max} ms · >25ms ${s.over25ms}${build ? ` · çizim p50 ${build.p50}/p95 ${build.p95} ms` : ''}`, ok: null }]);
+      setPhase(cur => {
+        const next = SIRA[SIRA.indexOf(cur) + 1] ?? 'bitti';
+        log('phase', { phase: next });
+        return next;
+      });
     },
     [add],
   );
@@ -364,9 +447,13 @@ export default function SpikeApp() {
         <Text style={st.mono}>{ozet}</Text>
       </ScrollView>
       <View style={st.stage}>
-        {phase === 'skia500' && <Parcaciklar key="500" n={500} id="skia500-frames" durationMs={8000} onDone={onFrames} />}
-        {phase === 'skia2000' && <Parcaciklar key="2000" n={2000} id="skia2000-frames" durationMs={8000} onDone={onFrames} />}
+        {phase === 'bos' && <Bos onDone={onFrames} />}
+        {phase === 'reanimated60' && <Kutular onDone={onFrames} />}
+        {phase === 'skia500' && <Parcaciklar key="500" n={500} toplu={false} id="skia500-frames" durationMs={8000} onDone={onFrames} />}
+        {phase === 'skia2000' && <Parcaciklar key="2000" n={2000} toplu={false} id="skia2000-frames" durationMs={8000} onDone={onFrames} />}
+        {phase === 'skiaToplu2000' && <Parcaciklar key="t2000" n={2000} toplu id="skiaToplu2000-frames" durationMs={8000} onDone={onFrames} />}
         {phase === 'flash' && <Liste onDone={onFrames} />}
+        {phase === 'flat' && <DuzListe onDone={onFrames} />}
       </View>
     </View>
   );
@@ -382,5 +469,6 @@ const st = StyleSheet.create({
   rank: { color: '#888', width: 56, fontSize: 12, fontFamily: 'monospace' },
   name: { color: '#ddd', flex: 1, fontSize: 13 },
   val: { color: '#fff', width: 120, textAlign: 'right', fontSize: 13, fontFamily: 'monospace' },
+  kutu: { position: 'absolute', width: 12, height: 12, borderRadius: 6, backgroundColor: '#F7931A' },
   pct: { width: 70, textAlign: 'right', fontSize: 12, fontFamily: 'monospace' },
 });

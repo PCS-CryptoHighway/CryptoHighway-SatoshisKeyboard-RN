@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.pcs.cryptohighway/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.pcs.cryptohighway/.MainActivity
+TotalTime: 12420
+WaitTime: 12714
+Complete

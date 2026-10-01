@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-01 · A-5 spike (`sk-spike`, worktree `RN-spike`) — ATILIR, `sk`ye dönmez
+
+Rapor: `docs/spike-2026-10.md` (kanıt `docs/spike-2026-10/`). Beş kütüphane RN 0.81 New Arch'ta derlendi ve emülatörde (API 36.1 arm64, 60 Hz) çalıştı; **MMKV 4.3.2 derlenmedi** (nitrogen 0.35 ↔ nitro 0.31, IAP 14.5 sabitliyor) → **4.1.0**. Hermes `Intl`: sk-core `format.ts` 31/31 V8 ile aynı; `PluralRules`/`Locale`/`RelativeTimeFormat`… yok (formatjs dolgusu 10/10, Babel static-block eklentisi şart); `toLocaleString` 0,4–1,7 ms/çağrı → sk-core formatter önbelleği şart (1–2 µs, aynı çıktı). tsup 8.5.1 + TS 6.0 DTS için `ignoreDeprecations: '6.0'` şart; RN TS 5.8.3 ve 5.9.3 0 hata. 16 KB: 32/32. **Cihazda ms: ölçülemedi** (gerçek cihaz yok).
+
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.

@@ -1,0 +1,3 @@
+1097:> Task :app:createBundleReleaseJsAndAssets FAILED
+1098:error node_modules/@formatjs/intl-pluralrules/polyfill.js: ~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/@formatjs/intl-pluralrules/polyfill.js: Static class blocks are not enabled. Please add `@babel/plugin-transform-class-static-block` to your configuration.
+1101:SyntaxError: ~/Desktop/CryptoHighway-SatoshisKeyboard/RN-spike/node_modules/@formatjs/intl-pluralrules/polyfill.js: Static class blocks are not enabled. Please add `@babel/plugin-transform-class-static-block` to your configuration.

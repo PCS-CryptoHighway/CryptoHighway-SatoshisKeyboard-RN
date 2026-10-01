@@ -1,0 +1,37 @@
+Archive:  android/app/build/outputs/apk/release/app-release.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+  2086696  01-01-1981 01:01   lib/arm64-v8a/libNitroIap.so
+   448400  01-01-1981 01:01   lib/arm64-v8a/libNitroMmkv.so
+   810248  01-01-1981 01:01   lib/arm64-v8a/libNitroModules.so
+   275368  01-01-1981 01:01   lib/arm64-v8a/libanimation-decoder-gif.so
+  2122736  01-01-1981 01:01   lib/arm64-v8a/libappmodules.so
+   615728  01-01-1981 01:01   lib/arm64-v8a/libavcodec.so
+  5370200  01-01-1981 01:01   lib/arm64-v8a/libavformat.so
+   899752  01-01-1981 01:01   lib/arm64-v8a/libavif_android.so
+   573248  01-01-1981 01:01   lib/arm64-v8a/libavutil.so
+  1292904  01-01-1981 01:01   lib/arm64-v8a/libc++_shared.so
+     7112  01-01-1981 01:01   lib/arm64-v8a/libdatastore_shared_counter.so
+   177000  01-01-1981 01:01   lib/arm64-v8a/libfbjni.so
+    38640  01-01-1981 01:01   lib/arm64-v8a/libgesturehandler.so
+   412080  01-01-1981 01:01   lib/arm64-v8a/libglide-webp.so
+  2136264  01-01-1981 01:01   lib/arm64-v8a/libhermes.so
+   137456  01-01-1981 01:01   lib/arm64-v8a/libhermestooling.so
+     8760  01-01-1981 01:01   lib/arm64-v8a/libimagepipeline.so
+   390736  01-01-1981 01:01   lib/arm64-v8a/libjsi.so
+   346072  01-01-1981 01:01   lib/arm64-v8a/libmmkv.so
+    23712  01-01-1981 01:01   lib/arm64-v8a/libnative-filters.so
+   585376  01-01-1981 01:01   lib/arm64-v8a/libnative-imagetranscoder.so
+   296080  01-01-1981 01:01   lib/arm64-v8a/liboboe.so
+  2767640  01-01-1981 01:01   lib/arm64-v8a/libreact-native-audio-api.so
+   787800  01-01-1981 01:01   lib/arm64-v8a/libreact_codegen_rnscreens.so
+   729104  01-01-1981 01:01   lib/arm64-v8a/libreact_codegen_rnsvg.so
+   160264  01-01-1981 01:01   lib/arm64-v8a/libreact_codegen_safeareacontext.so
+  5881440  01-01-1981 01:01   lib/arm64-v8a/libreactnative.so
+  1293584  01-01-1981 01:01   lib/arm64-v8a/libreanimated.so
+   100880  01-01-1981 01:01   lib/arm64-v8a/librnscreens.so
+ 14443464  01-01-1981 01:01   lib/arm64-v8a/librnskia.so
+    75064  01-01-1981 01:01   lib/arm64-v8a/libswresample.so
+   902080  01-01-1981 01:01   lib/arm64-v8a/libworklets.so
+---------                     -------
+ 46195888                     32 files

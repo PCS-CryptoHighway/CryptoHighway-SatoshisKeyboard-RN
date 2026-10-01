@@ -42,6 +42,8 @@
   "DateTimeFormat tr full": "1 Ekim 2026 Perşembe",
   "DateTimeFormat Istanbul h23": "21:05",
   "DateTimeFormat NY tzName": "2 PM EDT",
+  "DateTimeFormat NY tzName codepoints": "32 20 50 4d 20 45 44 54",
+  "fmtNum memo == fmtNum": "true",
   "PluralRules exists": "true",
   "PluralRules en 1/2": "one/other",
   "PluralRules en ordinal 22": "two",

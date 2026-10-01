@@ -1,0 +1,39 @@
+SPIKE {"id":"phase","phase":"lab","sinceMountMs":4.1}
+SPIKE {"id":"ts-tuketim","ok":true,"ms":210.44,"version":"0.0.0-spike.1"}
+SPIKE {"id":"intl","byGroup":{"sk-core":{"ok":31,"total":31},"web-ekran":{"ok":4,"total":4},"intl":{"ok":12,"total":25},"i18next":{"ok":4,"total":5}},"fails":[{"id":"DateTimeFormat NY tzName","grup":"intl","hermes":"2 PM EDT","v8":"2 PM EDT"},{"id":"DateTimeFormat NY tzName codepoints","grup":"intl","hermes":"32 202f 50 4d 20 45 44 54","v8":"32 20 50 4d 20 45 44 54"},{"id":"PluralRules exists","grup":"intl","hermes":"false","v8":"true"},{"id":"PluralRules en 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"},{"id":"PluralRules en ordinal 22","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"two"},{"id":"PluralRules tr 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"},{"id":"RelativeTimeFormat exists","grup":"intl","hermes":"false","v8":"true"},{"id":"RelativeTimeFormat tr -1 day","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"dün"},{"id":"ListFormat exists","grup":"intl","hermes":"false","v8":"true"},{"id":"DisplayNames exists","grup":"intl","hermes":"false","v8":"true"},{"id":"Locale exists","grup":"intl","hermes":"false","v8":"true"},{"id":"Segmenter exists","grup":"intl","hermes":"false","v8":"true"},{"id":"supportedValuesOf exists","grup":"intl","hermes":"false","v8":"true"},{"id":"i18next en ordinal 22","grup":"i18next","hermes":"22th","v8":"22nd"}],"hermesIntl":{"Bytecode Version":96,"Builtins Frozen":false,"VM Experiments":0,"Build":"Release","GC":"hades (concurrent)","OSS Release Version":"for RN 0.81.0","Debugger Enabled":false,"CommonJS Modules":"None"},"deviceTz":"Europe/Istanbul","deviceLocale":"en-US"}
+SPIKE {"id":"DateTimeFormat NY tzName","grup":"intl","hermes":"2 PM EDT","v8":"2 PM EDT"}
+SPIKE {"id":"DateTimeFormat NY tzName codepoints","grup":"intl","hermes":"32 202f 50 4d 20 45 44 54","v8":"32 20 50 4d 20 45 44 54"}
+SPIKE {"id":"PluralRules exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"PluralRules en 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"}
+SPIKE {"id":"PluralRules en ordinal 22","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"two"}
+SPIKE {"id":"PluralRules tr 1/2","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"one/other"}
+SPIKE {"id":"RelativeTimeFormat exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"RelativeTimeFormat tr -1 day","grup":"intl","hermes":"THROW: Cannot read property 'prototype' of undefined","v8":"dün"}
+SPIKE {"id":"ListFormat exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"DisplayNames exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"Locale exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"Segmenter exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"supportedValuesOf exists","grup":"intl","hermes":"false","v8":"true"}
+SPIKE {"id":"i18next en ordinal 22","grup":"i18next","hermes":"22th","v8":"22nd"}
+SPIKE {"id":"intl-perf","fmtUsd (cached NumberFormat)":{"calls":10000,"ms":27.7,"usPerCall":2.8},"fmtNum (toLocaleString per call)":{"calls":10000,"ms":16603.76,"usPerCall":1660.4},"fmtCompact":{"calls":10000,"ms":12853.85,"usPerCall":1285.4},"fmtPrice":{"calls":10000,"ms":13983.8,"usPerCall":1398.4},"newYorkClock (formatToParts)":{"calls":2000,"ms":86.64,"usPerCall":43.3},"nextUsMarketChange":{"calls":50,"ms":264.82,"usPerCall":5296.3},"new Intl.NumberFormat":{"calls":2000,"ms":1954.06,"usPerCall":977},"fmtNum memoized NumberFormat (öneri)":{"calls":10000,"ms":17.82,"usPerCall":1.8}}
+SPIKE {"id":"mmkv","ok":true,"launches":1,"createMs":1.52,"set10k":55.34,"get10k":3.25,"json1kRoundTrip":162.96,"jsonBytes":1151}
+SPIKE {"id":"haptic","ok":true,"err":null,"call":{"n":20,"mean":0.05,"p50":0,"p95":0.94,"p99":0.94,"max":0.94}}
+SPIKE {"id":"skia-offscreen","ok":true,"gpu":true,"frame1000circles":{"n":20,"mean":2.58,"p50":1.55,"p95":20.08,"p99":20.08,"max":20.08}}
+SPIKE {"id":"asyncstorage","ok":true,"set500":8872.96,"get500":785.43}
+SPIKE {"id":"audio","ok":true,"state":"running","sampleRate":48000,"createMs":48.77,"clickBufferMs":0.2,"startCost":{"n":30,"mean":0.44,"p50":0.03,"p95":3.23,"p99":6.86,"max":6.86},"currentTimeAdvancedS":0.96,"wallS":0.8,"decodeWav300msMs":3.73,"decoded":{"duration":0.3,"sampleRate":48000,"length":14400},"decodeErr":null}
+SPIKE {"id":"phase","phase":"bos"}
+SPIKE {"id":"bos-frames","ok":true,"n":299,"mean":16.78,"p50":16.67,"p95":16.67,"p99":16.67,"max":33.33,"fps":59.59,"over25ms":2,"over33ms":0}
+SPIKE {"id":"phase","phase":"reanimated60"}
+SPIKE {"id":"reanimated60-frames","ok":true,"n":462,"mean":17.35,"p50":16.67,"p95":16.67,"p99":50,"max":116.67,"fps":57.64,"over25ms":11,"over33ms":5}
+SPIKE {"id":"phase","phase":"skia500"}
+SPIKE {"id":"skia500-frames","ok":true,"n":425,"mean":18.94,"p50":16.67,"p95":33.33,"p99":66.67,"max":116.67,"fps":52.8,"over25ms":31,"over33ms":14,"build":{"n":426,"mean":1.16,"p50":0.54,"p95":3.05,"p99":9.82,"max":81.8},"clock":"performance.now"}
+SPIKE {"id":"phase","phase":"skia2000"}
+SPIKE {"id":"skia2000-frames","ok":true,"n":159,"mean":50.63,"p50":33.35,"p95":116.67,"p99":166.67,"max":216.66,"fps":19.75,"over25ms":125,"over33ms":75,"build":{"n":160,"mean":4.75,"p50":2.07,"p95":23.1,"p99":37.99,"max":55.06},"clock":"performance.now"}
+SPIKE {"id":"phase","phase":"skiaToplu2000"}
+SPIKE {"id":"skiaToplu2000-frames","ok":true,"n":210,"mean":38.17,"p50":33.33,"p95":83.33,"p99":133.34,"max":166.67,"fps":26.2,"over25ms":163,"over33ms":45,"build":{"n":211,"mean":3.97,"p50":2.24,"p95":13.95,"p99":43.74,"max":45.76},"clock":"performance.now"}
+SPIKE {"id":"phase","phase":"flash"}
+SPIKE {"id":"flashlist-onload","ok":true,"rows":5000,"elapsedTimeInMs":58,"mountToLoadMs":95.72}
+SPIKE {"id":"flashlist-frames","ok":true,"n":1328,"mean":18.84,"p50":16.67,"p95":33.33,"p99":50.01,"max":150,"fps":53.08,"over25ms":120,"over33ms":31}
+SPIKE {"id":"phase","phase":"flat"}
+SPIKE {"id":"flatlist-frames","ok":true,"n":1235,"mean":20.26,"p50":16.67,"p95":33.34,"p99":83.33,"max":183.32,"fps":49.36,"over25ms":156,"over33ms":58}
+SPIKE {"id":"phase","phase":"bitti"}
