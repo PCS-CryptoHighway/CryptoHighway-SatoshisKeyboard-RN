@@ -30,7 +30,8 @@ Pro › SEFER ve Pro › HUNT Android'de artık **gerçek ekran** (boş kök de�
 
 **Açık notlar:** iOS'ta `SeferViewModel.gonder`i çağıran yüzey **yok** (grep 0) → RN'de servis + depo hazır, ekran çağırmaz (parite). · Hunt `bildir` iOS'ta Inventory + `BuyItemSheet`ten çağrılır → `useHuntDurumu().bildir()` hazır; çağırmak A-12 (Inventory) / A-16 (mağaza) sahibinin. · `sonDonen` (tören tetiği) iOS'ta da okuyan yok. · `nobet.sh` `tools/nobetler.sh`e kayıtlı DEĞİL (sahiplik dışı) → orkestra tek satır: `"src/sk/ekranlar/sefer/nobet.sh"`. · Rota adları `SkSefer`/`SkHunt` (A-13'ün `Sk<Grup><Ekran>` önerisi zorunlu değil; `kayitDenetimi` temiz). · `node_modules` aynı commit'teki `RN-birlesim2`den APFS klonu (lock aynı).
 
-**Sıradaki:** orkestra `sk-kayit` + `sk-sefer` → `sk-birlesim2` · nöbet kayıt satırı · A-11'de emülatör karesi + M0 kıyası.
+**KAPANDI (orkestra 2026-10-01):** `origin/sk-sefer` @ `def6ed2` alındı. Birleşim sırası `sk-kayit` → dilimler → **RN-2 birleşim dalı** (RN-1 `sk-birlesim2` @ `b3894e1` Reader onayında, ona eklenmez). `tools/nobetler.sh` satırını (`src/sk/ekranlar/sefer/nobet.sh`) RN-2 birleşiminde orkestra ekler. Ad `SkSefer`/`SkHunt` kabul edildi. iOS `SeferView` `%0` bulgusu orkestra kartına işlendi.
+**Sıradaki (bu dilimin değil):** RN-2 birleşimi (orkestra) · A-11'de emülatör karesi + M0 `sefer` kıyası.
 
 ## 2026-10-01 · A-13 rota kayıt kancası (dal `sk-kayit` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-kayit`)
 
