@@ -71,6 +71,7 @@ describe('K2 · hata tablosu', () => {
     [422, 'TRIGGER_INVALID', 'tetikGecersiz'],
     [422, 'MARGIN_TOO_SMALL', 'teminatYetmez'],
     [409, 'TRIAL_IN_RANKED', 'denemeRanked'],
+    [409, 'KEYBOARD_CHANGED', 'klavyeDegisti'],
     [409, 'RANKED_NOT_OPEN', 'rankedKapali'],
     [409, 'RANKED_LANE_FULL', 'rankedDiger'],
     [409, 'MATCH_OVER', 'macBitti'],

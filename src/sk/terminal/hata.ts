@@ -12,6 +12,7 @@
  *   422 TRIGGER_INVALID {field}  tetikGecersiz
  *   422 MARGIN_TOO_SMALL         teminatYetmez  ← iOS'ta 422 hepsi "tetik"
  *   409 TRIAL_IN_RANKED          denemeRanked
+ *   409 KEYBOARD_CHANGED         klavyeDegisti  ← Server-3 S2-b': kuşanılı klavye kotasyondan sonra değişti
  *   409 RANKED_NOT_OPEN          rankedKapali
  *   409 RANKED_*  (başka)        rankedDiger    ← Ranked ailesi; yeni kod da susmaz
  *   409 MATCH_OVER               macBitti       ← M4 maç köprüsü (`mac.baglam.ts`)
@@ -35,6 +36,7 @@ export type HataTuru =
   | 'tetikGecersiz'
   | 'teminatYetmez'
   | 'denemeRanked'
+  | 'klavyeDegisti'
   | 'rankedKapali'
   | 'rankedDiger'
   | 'macBitti'
@@ -67,6 +69,7 @@ export const HATA_METNI: Record<HataTuru, string> = {
   tetikGecersiz: 'sk.terminal.hata.tetik',
   teminatYetmez: 'sk.terminal.hata.teminat',
   denemeRanked: 'sk.terminal.hata.deneme',
+  klavyeDegisti: 'sk.terminal.hata.klavye',
   rankedKapali: 'sk.terminal.hata.rankedKapali',
   rankedDiger: 'sk.terminal.hata.ranked',
   macBitti: 'sk.terminal.hata.macBitti',
@@ -108,6 +111,7 @@ export function sunucuHatasiniSinifla(e: SunucuHatasi): TerminalHatasi {
       case 'NO_FUNDS': return t('bakiyeYok');
       case 'NO_BATTERY': return t('bataryaYok');
       case 'TRIAL_IN_RANKED': return t('denemeRanked');
+      case 'KEYBOARD_CHANGED': return t('klavyeDegisti');
       case 'RANKED_NOT_OPEN': return t('rankedKapali');
       case 'MATCH_OVER': return t('macBitti');
       case 'MATCH_BUSY': return t('macMesgul');

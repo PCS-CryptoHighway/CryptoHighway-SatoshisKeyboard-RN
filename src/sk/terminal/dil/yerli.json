@@ -1,12 +1,13 @@
 {
-  "_ne": "Android'in iOS terminalinde KARŞILIĞI OLMAYAN dürüst durum satırları (A-9). Server terminali bu kodları döndürüyor (409 MATCH_OVER · MATCH_BUSY · RANKED_*), iOS terminali sınıflamıyor. Metin Server'ın kendi hata cümlesinden. Kalıcı ev Server i18n (S-A2); oraya taşınınca bu dosya silinir.",
+  "_ne": "Android'in iOS terminalinde KARŞILIĞI OLMAYAN dürüst durum satırları (A-9). Server terminali bu kodları döndürüyor (409 MATCH_OVER · MATCH_BUSY · RANKED_* · Server-3 KEYBOARD_CHANGED), iOS terminali sınıflamıyor. Metin Server'ın kendi hata cümlesinden. Kalıcı ev Server i18n (S-A2); oraya taşınınca bu dosya silinir.",
   "en": {
     "sk.terminal.hata.macBitti": "The match is over · nothing opened",
     "sk.terminal.hata.macMesgul": "The match was ending · try again",
     "sk.terminal.hata.macYok": "That match is not yours or is gone.",
     "sk.terminal.hata.macPazari": "This match is played on another market.",
     "sk.terminal.hata.ranked": "Ranked is closed right now · nothing opened",
-    "sk.terminal.hata.teminat": "Margin does not cover the opening costs."
+    "sk.terminal.hata.teminat": "Margin does not cover the opening costs.",
+    "sk.terminal.hata.klavye": "The equipped keyboard changed · quote again"
   },
   "tr": {
     "sk.terminal.hata.macBitti": "Maç bitti · hiçbir şey açılmadı",
@@ -14,6 +15,7 @@
     "sk.terminal.hata.macYok": "Bu maç senin değil ya da yok.",
     "sk.terminal.hata.macPazari": "Bu maç başka bir piyasada oynanıyor.",
     "sk.terminal.hata.ranked": "Ranked şu an kapalı · hiçbir şey açılmadı",
-    "sk.terminal.hata.teminat": "Teminat açılış maliyetlerini karşılamıyor."
+    "sk.terminal.hata.teminat": "Teminat açılış maliyetlerini karşılamıyor.",
+    "sk.terminal.hata.klavye": "Kuşanılı klavye değişti · yeniden fiyat al"
   }
 }
