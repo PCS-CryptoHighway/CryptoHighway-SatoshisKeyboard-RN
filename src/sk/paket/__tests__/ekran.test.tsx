@@ -21,6 +21,10 @@ let mockGold: { availableQuantity: number } | undefined = { availableQuantity: 1
 jest.mock('../../../hook/inventory/inventory.hook', () => ({
   useUserItem: () => ({ data: mockGold }),
 }));
+const mockCuzdanBagla = jest.fn();
+jest.mock('../../uyanis/servis/servisler', () => ({
+  servisler: { cuzdanBagla: (...a: unknown[]) => mockCuzdanBagla(...a) },
+}));
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -282,6 +286,37 @@ describe('önce onay → sandık → sonuç', () => {
     expect(metin(r, 'sk-paket-hata-scroll')).toBe('Not enough gold for this pack.');
     await bas(r, 'sk-paket-para-scroll-h2o');
     expect(varMi(r, 'sk-paket-hata-scroll')).toBe(false);
+  });
+
+  it('KARAR 36: 409 ACCOUNT_REQUIRED → Apple/Google sheet (e-posta yok); bağlanınca bakiye + paketler yeniden okunur, açılış TEKRARLANMAZ', async () => {
+    mockCuzdanBagla.mockReset().mockResolvedValue({});
+    const { r, cagrilar } = await kur({ ...HAZIR, 'POST /sk/packs/open': () => ({ error: { status: 409, code: 'ACCOUNT_REQUIRED' } }) });
+    const sheetAcik = () => r.root.findAll(n => n.props.testID === 'sk-hesap-bagla').length > 0;
+    expect(sheetAcik()).toBe(false);
+    await bas(r, 'sk-paket-ac-scroll');
+    await diyalogBas('Open');
+    expect(varMi(r, 'sk-paket-sandik')).toBe(false);
+    expect(varMi(r, 'sk-paket-hata-scroll')).toBe(true);
+    expect(sheetAcik()).toBe(true);
+    expect(varMi(r, 'sk-hesap-bagla-google')).toBe(true);
+    expect(metinler(r).filter(m => /mail|e-posta/i.test(m))).toEqual([]);
+    const acilisSayisi = () => cagrilar.filter(c => c.yontem === 'POST' && c.yol === '/sk/packs/open').length;
+    const listeSayisi = () => cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs').length;
+    const onceListe = listeSayisi();
+    await bas(r, 'sk-hesap-bagla-google');
+    expect(mockCuzdanBagla).toHaveBeenCalledWith('GOOGLE');
+    expect(sheetAcik()).toBe(false);
+    expect(varMi(r, 'sk-paket-hata-scroll')).toBe(false);
+    expect(qc.invalidateQueries).toHaveBeenCalled();
+    expect(listeSayisi()).toBeGreaterThan(onceListe);
+    expect(acilisSayisi()).toBe(1);
+  });
+
+  it('başka 409 (yetersiz gold) sheet AÇMAZ', async () => {
+    const { r } = await kur({ ...HAZIR, 'POST /sk/packs/open': () => ({ error: { status: 409, code: 'INSUFFICIENT_GOLD' } }) });
+    await bas(r, 'sk-paket-ac-scroll');
+    await diyalogBas('Open');
+    expect(r.root.findAll(n => n.props.testID === 'sk-hesap-bagla')).toHaveLength(0);
   });
 
   it('KEEP sandığı kapatır', async () => {

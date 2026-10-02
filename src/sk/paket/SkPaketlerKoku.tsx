@@ -20,6 +20,13 @@
  * kapalı doğar → "Packs are not open on this server yet.") · hesap bağlanmalı
  * (409) · ulaşılamadı: her biri tek satır; uydurma paket, örnek oran yok.
  *
+ * ═══ HESAP BAĞLA (KARAR 36, RN-5) ═══
+ * Açılış 409 `ACCOUNT_REQUIRED` derse (bağlı = yalnız Apple/Google kanıtı;
+ * e-posta hesabı da buraya düşer) Apple/Google sheet'i açılır — e-posta
+ * seçeneği yok. Bağlanınca `/sk/wallet` yeniden okunur, bakiye ve paket
+ * listesi tazelenir; açılış KENDİLİĞİNDEN tekrarlanmaz (para: oyuncu yeniden
+ * onaylar).
+ *
  * İki yerde çizilir (boş kökle aynı ayrım): DÜNYA İÇİNDE (`dunya` verilir;
  * kaydırma kanalı o dünyanınki, başlığı ray taşır) ve İTİLEN
  * (`SkPaketlerEkrani`: geri + "Packs" başlığı).
@@ -43,6 +50,7 @@ import { cuzdanSorgulari } from '../../providers/WebSocketProvider/cuzdanDurtusu
 import { PaketIkon, PaketYazi, nadirlikRengi, paketHissi, usePaketDeposu, usePaketServisi } from './ortak';
 import { SkPaketKarti } from './SkPaketKarti';
 import { SkSandik } from './SkSandik';
+import { SkHesapBaglaSheet } from '../hesap/SkHesapBaglaSheet';
 import { paketDili, paketT } from './dil';
 import {
   bakiyeDegeri,
@@ -171,6 +179,7 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
   const [hatalar, setHatalar] = useState<Record<string, PaketHatasi | undefined>>({});
   const [sandik, setSandik] = useState<AcikSandik | null>(null);
   const [yenileniyor, setYenileniyor] = useState(false);
+  const [baglaAcik, setBaglaAcik] = useState(false);
 
   useEffect(() => {
     depo.getState().yukle();
@@ -199,7 +208,15 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
     } else {
       setSandik(null);
       setHatalar(h => ({ ...h, [istek.paket.id]: sonuc.hata }));
+      if (sonuc.hata.tur === 'hesapGerekli') setBaglaAcik(true);
     }
+  };
+
+  /** Bağlandı: hesap satırları düşer, bakiye + paket durumu sunucudan yeniden okunur. */
+  const baglandi = () => {
+    setHatalar(h => Object.fromEntries(Object.entries(h).filter(([, v]) => v?.tur !== 'hesapGerekli')));
+    bakiyeyiTazele();
+    depo.getState().yukle();
   };
 
   /** Onay bir ALERT'tir: iki seçenek (Vazgeç · Aç) + mesajda fiyat, ücret, bakiye. */
@@ -332,6 +349,8 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
           <PaketIkon ad="chevron.right" boy={16} renk={renk.soluk} />
         </Pressable>
       </ScrollView>
+
+      <SkHesapBaglaSheet acik={baglaAcik} kapat={() => setBaglaAcik(false)} baglandi={baglandi} />
 
       {sandik ? (
         <SkSandik

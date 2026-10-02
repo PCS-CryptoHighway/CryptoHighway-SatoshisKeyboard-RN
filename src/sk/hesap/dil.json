@@ -1,0 +1,9 @@
+{
+  "_ne": "KARAR 36 (DERSLER; Server `sk-cuzdan-paket`): 409 ACCOUNT_REQUIRED'ın tek cümlesi. Kaynak Server `src/content/sk/i18n/{en,tr}/paket.json › hata.hesap` (fdec6055); `__tests__/hesap.test.ts` ../Server varken birebir ölçer. TR Server'da KARAR 23 onayını bekliyor.",
+  "en": {
+    "sk.hesap.gerekli": "Connect your account with Apple or Google first."
+  },
+  "tr": {
+    "sk.hesap.gerekli": "Önce hesabını Apple ya da Google ile bağla."
+  }
+}

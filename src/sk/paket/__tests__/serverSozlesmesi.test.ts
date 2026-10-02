@@ -130,10 +130,18 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     expect(kume(donenAnahtarlar(cuzdan, 'skBakiyeleri'))).toEqual(birlesim(ALANLAR.bakiye));
   });
 
-  sunucuda('istek gövdesi: openingId · packId · currency; üretilen kimlik Server desenine uyar', () => {
+  sunucuda('istek gövdesi: openingId · packId · currency (+ Server-3 isteğe bağlı gift); üretilen kimlik Server desenine uyar', () => {
     const den = serverDosya('src/features/sk-paket/paket.controller.ts');
-    const govde = den.slice(den.indexOf('export const paketAcSchema'), den.indexOf('});', den.indexOf('export const paketAcSchema')));
-    expect([...govde.matchAll(/^\s{4}(\w+): z\./gm)].map(m => m[1])).toEqual(['openingId', 'packId', 'currency']);
+    const bas = den.indexOf('export const paketAcSchema');
+    const son = den.indexOf('export ', bas + 1);
+    const govde = den.slice(bas, son < 0 ? undefined : son);
+    // Server-3 (S2-k): şema `body: z.object({...}).superRefine` biçiminde; `gift`
+    // (hediye Cosmetic paketi, cüzdan başına bir kez) isteğe bağlı — iOS da RN de
+    // göndermiyor (hediye açılışı ikisinde de yok, parite). Yeni alan karar ister.
+    expect([...govde.matchAll(/^\s+(\w+): z[.(]/gm)].map(m => m[1]).filter(a => a !== 'body')).toEqual([
+      'openingId', 'packId', 'currency', 'gift',
+    ]);
+    expect(govde).toMatch(/gift: z\.boolean\([^)]*\)[^\n]*\.optional\(\)/);
     const desen = den.match(/const ACILIS_KIMLIGI = \/(.+)\/;/)?.[1];
     expect(desen).toBeDefined();
     const re = new RegExp(desen!);
@@ -145,9 +153,14 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
   sunucuda('istemcinin ayırdığı hata kodları Server kaynağında doğuyor', () => {
     const servis = serverDosya('src/features/sk-paket/paket.service.ts');
     const den = serverDosya('src/features/sk-paket/paket.controller.ts');
-    for (const kod of ['INSUFFICIENT_GOLD', 'INSUFFICIENT_H2O', 'BUYBACK_CLOSED', 'ACCOUNT_REQUIRED', 'OPENING_NOT_FOUND']) {
+    for (const kod of ['INSUFFICIENT_GOLD', 'INSUFFICIENT_H2O', 'BUYBACK_CLOSED', 'OPENING_NOT_FOUND']) {
       expect(`${servis}\n${den}`).toContain(`'${kod}'`);
     }
+    // KARAR 36: `ACCOUNT_REQUIRED` artık tek yerden (`sk-ilerleme/hesap.ts › hesapGerekli`);
+    // paket servisi onu çağırır. Kod ve tek metin oradan ölçülür (RN sheet'i bu cevaba açılır).
+    expect(servis).toMatch(/import \{[^}]*\bhesapGerekli\b[^}]*\} from '\.\.\/sk-ilerleme\/hesap'/);
+    expect(servis).toMatch(/throw hesapGerekli\(\)/);
+    expect(serverDosya('src/features/sk-ilerleme/hesap.ts')).toMatch(/new HttpError\(409, HESAP_GEREKLI_METNI, undefined, 'ACCOUNT_REQUIRED'\)/);
     // Hata gövdesi `{status, message, code}` — `apiClient` bunu `error.code`a yayar.
     expect(serverDosya('src/core/middlewares/error.ts')).toMatch(/code: httpError\.code \?\? code/);
   });

@@ -142,6 +142,11 @@ export const servisler = {
     const r = await api.cuzdanBagla(s);
     if (r.hata) return { hata: cuzdanHatasi(r.hata) };
     ayarla({ cuzdan: r.veri });
+    // KARAR 36 (Server `sk-cuzdan-paket`): bağlama paket + kit + trial'ı AYNI
+    // anda yazar; `/sk/wallet` yeniden okunur ki `connected`/`starterPack`
+    // sunucunun son hâli olsun. Okunamazsa bağlama cevabı kalır (uydurma yok).
+    const taze = await api.cuzdanOku();
+    if (taze.veri) ayarla({ cuzdanAcik: true, cuzdan: taze.veri });
     return {};
   },
 

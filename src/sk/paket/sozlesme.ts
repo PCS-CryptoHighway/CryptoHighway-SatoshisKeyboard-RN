@@ -143,16 +143,24 @@ export type PaketGeriSatCevabi = { refund: number; currency: string; balances?: 
  * kırılır ve karar istenir — sessiz kayma yok.
  */
 export const ALANLAR = {
-  paket: { okunan: ['id', 'name', 'blurb', 'price', 'chainFee', 'buyback', 'odds'], okunmayan: [] as string[] },
+  paket: {
+    okunan: ['id', 'name', 'blurb', 'price', 'chainFee', 'buyback', 'odds'],
+    // Server-3 S2-k: hediye Cosmetic paketi (`{available, valueGold, buyback}|null`).
+    // iOS `SKPaketDTO` de okumuyor; hediye açılışı iki istemcide de yok (parite).
+    okunmayan: ['gift'] as string[],
+  },
   oran: { okunan: ['id', 'label', 'weightBps', 'rarity'], okunmayan: [] as string[] },
   acilis: {
     okunan: ['id', 'packId', 'currency', 'reward', 'rarity', 'oddsId', 'price', 'roll',
       'buybackUntil', 'buybackAmount', 'soldBackAt', 'createdAt'],
     // iOS `SKPaketAcilisiDTO` de okumuyor: ücret ekranda paketin `chainFee`inden,
-    // kozmetik zarı defterde gösterilmiyor (ana zar yeterli).
-    okunmayan: ['chainFee', 'cosmeticRoll'],
+    // kozmetik zarı defterde gösterilmiyor (ana zar yeterli). `gift` (Server-3
+    // S2-k): hediye açılışı mı — iki istemci de hediye açmıyor (parite).
+    okunmayan: ['chainFee', 'cosmeticRoll', 'gift'],
   },
-  bakiye: { okunan: ['gold', 'h2oCenti'], okunmayan: ['usdCents'] },
+  // `keyUnits` (Server-3 S2-k: KEYS × 1e8; KEYS ile paket açma) — iOS paket ekranı
+  // da okumuyor, KEYS parası iki istemcide de yok (parite; DURUM açık bulgu).
+  bakiye: { okunan: ['gold', 'h2oCenti'], okunmayan: ['usdCents', 'keyUnits'] },
 } as const;
 
 // ── Çalışma anı çözücüleri ───────────────────────────────────────────────
