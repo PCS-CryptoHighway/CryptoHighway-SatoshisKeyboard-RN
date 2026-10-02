@@ -127,8 +127,8 @@ describe('STREAK HUB', () => {
     expect(metin(r, 'streak-sayi')).toBe('DAY ONE');
     expect(var_(r, 'streak-rozet-bos')).toBe(true);
     expect(metin(r, 'streak-faz')).toBe('Day one — begin today');
-    expect(metin(r, 'streak-yarin')).toContain('P1X waits for a verified account');
-    expect(metin(r, 'streak-yarin')).not.toMatch(/\+\d+K P1X/);
+    expect(metin(r, 'streak-yarin')).toContain('Virtual $ waits for a verified account'); // iOS 8b18c89e: P1X → Virtual $
+    expect(metin(r, 'streak-yarin')).not.toMatch(/\+\d+K (P1X|Virtual \$)/);
     expect(metin(r, 'streak-zincir')).toContain('NOT YET');
     expect(metin(r, 'streak-efor')).toContain('UNMEASURED');
     expect(metin(r, 'streak-en-uzun')).toContain('UNMARKED');

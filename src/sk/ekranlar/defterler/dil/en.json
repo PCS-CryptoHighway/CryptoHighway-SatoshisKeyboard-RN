@@ -15,7 +15,7 @@
   "dayLedger.clock.season": "Turns at the season’s end date. That date was written once and is never moved.",
   "dayLedger.clock.week": "Turns Monday 00:00 UTC.",
   "dayLedger.day.capFull": "FULL FOR TODAY — %1$@, %2$d of %3$d.",
-  "dayLedger.day.capFull.hxp": "Your runs still count: score, P1X and drop are untouched. Only HXP waits for the next day, which opens at 00:00 UTC.",
+  "dayLedger.day.capFull.hxp": "Your runs still count: score, Virtual $ and drop are untouched. Only HXP waits for the next day, which opens at 00:00 UTC.",
   "dayLedger.day.closed": "DAY CLOSED. Today’s work was offered to four permanent counters: longest streak, longest chain, peak effort, sealed ranks. Whatever passed its record kept it.",
   "dayLedger.empty": "NOTHING WRITTEN YET TODAY. The ledger fills from what you do: a chain, a drop, a trade. It has nothing to sell you and nothing to press you with. Come back after one round.",
   "dayLedger.info.source": "This number is read from the server, not counted on your phone.",
