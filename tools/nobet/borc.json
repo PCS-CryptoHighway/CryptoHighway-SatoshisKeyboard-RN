@@ -28,5 +28,10 @@
     "tavan": 0,
     "sahip": "A-12 — KAPANDI 2026-10-01: 2232 → 0 (sekiz dosya grubu, sk-ekranlar). Tavan 0: src/screens'e yeni renk yazımı kırmızı.",
     "not": "r('<rol>', K.<classic>) dışında renk yok; yalnız düşer"
+  },
+  "sanal_dolar_ayna": {
+    "tavan": 26,
+    "sahip": "iOS P1X → sanal $ dilimi (iOS-8 `sk-dalga8`) + RN ayna tazele (`cikar.mjs`; sefer · ilerleme · lonca · kabuk · ekran dil tabloları, 22) · hukuki metin `uyanis/yasal/disclaimer.ayna.json` currencySymbol/currencyName (4) — Reader onayı (ORKESTRA-DURUM #9)",
+    "not": "2026-10-03 RN-6: koddaki P1X dizeleri 0'a indi (Y2 🔴 kapısı); JSON aynaları elle değişmez — iOS değişince ayna tazelenir, tavan aynı commit'te düşer. Ayna şablonu `%@ P1X` / `%d P1X` → `%@` olursa çağıran P1X sayısı yerine `p1xMetni(…, dil)` geçmeli (sefer.a11y.returned · sefer.calibration.invest · sefer.calibration.rungUp · daily.* · orders.mine.locks.p1x · hunt.distance.p1x)."
   }
 }

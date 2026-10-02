@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Sanal $ tek kural (KARAR 52 R1–R2 · h.34) — RN-6, 2026-10-03.
+
+Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Dört yasa:
+
+  Y1 TEK BİÇİMLEYİCİ — `src/sk/**` (test dışı .ts/.tsx) içinde sanal $
+     işlevi (`dolar` · `isaretli` · `isaretliDolar` · `kisa` · `usdMetin`)
+     yalnız `src/sk/para/sanalDolar.ts`te tanımlanır; eski üç kopyada
+     (`sk/terminal` · `sk/piyasa` · `sk/uyanis/cekirdek` `bicim.ts`) gruplama
+     regex'i de kalmaz (`grupla` çağrılır).
+  Y2 KODDA P1X DİZESİ YOK — `src/sk/**` kodunun yorum dışı kısmında `P1X`
+     sözcüğü oyuncuya gidebilecek hiçbir yerde yok (dize, şablon, JSX metni).
+     Kod adları (`toplamP1x`, `P1X_PER`) sayılmaz.
+  Y3 AYNA BORCU — `src/sk/**/*.json` değerlerindeki `P1X` iOS'tan üretilen
+     aynalardır (`cikar.mjs --dogrula`); elle değişmez, iOS P1X → sanal $
+     dilimi (iOS-8) inip ayna tazelenince düşer. 🟠 borç, tavan
+     `borc.json › sanal_dolar_ayna`; yalnız düşer.
+  Y4 VEKTÖR AYNASI — `src/sk/para/__tests__/sanal-dolar-vektorleri.json`
+     Server `tests/icerik/sanal-dolar-vektorleri.json`ın bayt aynası
+     (`origin/sk`, yoksa `origin/sk-sanal-dolar`). `../Server` yoksa ⚪.
+
+Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil
+ile "bakamadım" aynı şekle bürünürdü (RN/CLAUDE.md). Vakum: en az
+`EN_AZ_KOD` dosya ve `EN_AZ_JSON` JSON görülmeden yeşil denmez.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from ortak import KOK, BORC, KIRMIZI, OLCULEMEDI, YESIL, bitir, borc, izlenen_dosyalar  # noqa: E402
+from hex_yok import yorumsuz  # noqa: E402
+
+TEK = "src/sk/para/sanalDolar.ts"
+UC_KOPYA = ["src/sk/terminal/bicim.ts", "src/sk/piyasa/bicim.ts", "src/sk/uyanis/cekirdek/bicim.ts"]
+AYNA = "src/sk/para/__tests__/sanal-dolar-vektorleri.json"
+SERVER_YOL = "tests/icerik/sanal-dolar-vektorleri.json"
+EN_AZ_KOD, EN_AZ_JSON = 300, 90  # 2026-10-03 ölçümü: 310 kod · 101 JSON
+
+PARA_TANIMI = re.compile(r"\bexport\s+(?:const|function)\s+(dolar|isaretli|isaretliDolar|kisa|usdMetin)\b")
+GRUPLAMA = re.compile(r"\\B\(\?=\(\\d\{3\}\)\+\(\?!\\d\)\)")
+P1X = re.compile(r"(?<![A-Za-z0-9_])P1X(?![A-Za-z0-9_])")
+
+
+def y1(yol, metin):
+    isabet = []
+    kod = yorumsuz(metin)
+    if yol != TEK:
+        for no, satir in enumerate(kod.split("\n"), 1):
+            for m in PARA_TANIMI.finditer(satir):
+                isabet.append((yol, no, f"para_kopyasi:{m.group(1)}"))
+    if yol in UC_KOPYA:
+        for no, satir in enumerate(kod.split("\n"), 1):
+            if GRUPLAMA.search(satir):
+                isabet.append((yol, no, "gruplama_kopyasi"))
+    return isabet
+
+
+def y2(yol, metin):
+    return [(yol, no, "p1x_dizesi") for no, satir in enumerate(yorumsuz(metin).split("\n"), 1) if P1X.search(satir)]
+
+
+def y3(yol, metin):
+    try:
+        veri = json.loads(metin)
+    except ValueError:
+        return [(yol, 0, "json_okunamadi")]
+    isabet = []
+
+    def gez(d, iz):
+        if isinstance(d, dict):
+            for k, v in d.items():
+                gez(v, f"{iz}.{k}")
+        elif isinstance(d, list):
+            for i, v in enumerate(d):
+                gez(v, f"{iz}[{i}]")
+        elif isinstance(d, str) and P1X.search(d):
+            isabet.append((yol, iz, "ayna_p1x"))
+
+    gez(veri, "")
+    return isabet
+
+
+MUTASYONLAR = [
+    (y1, "src/sk/x/bicim.ts", "export const dolar = (n: number) => `$${n}`;", {"para_kopyasi:dolar"}),
+    (y1, "src/sk/x/bicim.ts", "export function isaretliDolar(n) {}", {"para_kopyasi:isaretliDolar"}),
+    (y1, "src/sk/x/bicim.ts", "export const kisaSayi = (n: number) => n;", set()),
+    (y1, "src/sk/x/bicim.ts", "// export const dolar = 1", set()),
+    (y1, TEK, "export const kisa = (u: number, d: ParaDili) => '';", set()),
+    (y1, UC_KOPYA[1], "const g = tam.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');", {"gruplama_kopyasi"}),
+    (y2, "src/sk/a.tsx", "<Text>{`+${k}K P1X`}</Text>", {"p1x_dizesi"}),
+    (y2, "src/sk/a.tsx", "const s = '1,500 P1X';", {"p1x_dizesi"}),
+    (y2, "src/sk/a.tsx", "{tamSayi(d)} P1X", {"p1x_dizesi"}),
+    (y2, "src/sk/a.tsx", "const toplamP1x = k.toplamP1x; const P1X_PER_DOLAR = 100;", set()),
+    (y2, "src/sk/a.tsx", "/** 100 P1X = 1 $ */ const x = 1; // P1X adı görünmez", set()),
+    (y3, "src/sk/d/en.json", '{"a": "CLAIM %d P1X", "b": "Virtual $"}', {"ayna_p1x"}),
+    (y3, "src/sk/d/en.json", '{"p1xBalance": "x", "b": "toplamP1x"}', set()),
+]
+
+
+def mutasyon():
+    kor = []
+    for fn, yol, ornek, beklenen in MUTASYONLAR:
+        bulunan = {ad for _y, _no, ad in fn(yol, ornek)}
+        if bulunan != beklenen:
+            kor.append(f"{fn.__name__} {ornek!r}: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
+    return kor
+
+
+def oku(yol):
+    with open(os.path.join(KOK, yol), encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def server_vektorleri():
+    """(metin | None, neden). None + 'yok' → ⚪; None + 'dosya' → 🔴."""
+    adaylar = [os.environ.get("SK_SERVER_DIR"), os.path.join(KOK, "..", "Server")]
+    kok = next((a for a in adaylar if a and os.path.exists(os.path.join(a, ".git"))), None)
+    if not kok:
+        return None, "yok"
+    disk = os.path.join(kok, SERVER_YOL)
+    if os.path.exists(disk):
+        with open(disk, encoding="utf-8") as f:
+            return f.read(), "disk"
+    for ref in ("origin/sk", "origin/sk-sanal-dolar"):
+        r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{SERVER_YOL}"], capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout, ref
+    return None, "dosya"
+
+
+def main():
+    liste = "--liste" in sys.argv[1:]
+    kor = mutasyon()
+    if kor:
+        for k in kor:
+            print(f"   {k}")
+        bitir(KIRMIZI, f"sanal_dolar: dedektör kör — {len(kor)}/{len(MUTASYONLAR)} mutasyon yakalanmadı")
+
+    kod = [y for y in izlenen_dosyalar("src/sk") if y.endswith((".ts", ".tsx")) and "/__tests__/" not in y]
+    jsonlar = [y for y in izlenen_dosyalar("src/sk") if y.endswith(".json") and "/__tests__/" not in y]
+    if len(kod) < EN_AZ_KOD or len(jsonlar) < EN_AZ_JSON:
+        bitir(OLCULEMEDI, f"sanal_dolar: vakum — {len(kod)} kod / {len(jsonlar)} JSON (en az {EN_AZ_KOD}/{EN_AZ_JSON})")
+    if not os.path.exists(os.path.join(KOK, TEK)):
+        bitir(KIRMIZI, f"sanal_dolar: tek biçimleyici yok ({TEK})")
+
+    kirmizi = []
+    for y in kod:
+        m = oku(y)
+        kirmizi.extend(y1(y, m))
+        kirmizi.extend(y2(y, m))
+    ayna = []
+    for y in jsonlar:
+        ayna.extend(y3(y, oku(y)))
+
+    sv, neden = server_vektorleri()
+    vektor = "⚪ Server yok"
+    if sv is not None:
+        if sv == oku(AYNA):
+            vektor = f"🟢 ayna = Server ({neden})"
+        else:
+            kirmizi.append((AYNA, 0, f"vektor_kaymasi:{neden}"))
+            vektor = f"🔴 ayna ≠ Server ({neden})"
+    elif neden == "dosya":
+        kirmizi.append((AYNA, 0, "server_vektoru_yok"))
+        vektor = "🔴 Server'da vektör dosyası yok"
+
+    if liste or kirmizi:
+        for y, no, ad in kirmizi + (ayna if liste else []):
+            print(f"   {y}:{no} {ad}")
+    tavan = borc("sanal_dolar_ayna").get("tavan")
+    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2 {len(kirmizi)} · ayna P1X {len(ayna)}"
+            f" (tavan {tavan}) · vektör {vektor} · mutasyon {len(MUTASYONLAR)}/{len(MUTASYONLAR)}")
+    if kirmizi:
+        bitir(KIRMIZI, f"sanal_dolar: {ozet}")
+    if tavan is None or len(ayna) > tavan:
+        bitir(KIRMIZI, f"sanal_dolar: {ozet} — ayna borcu tavanı aştı/kayıtsız")
+    if sv is None:
+        bitir(OLCULEMEDI, f"sanal_dolar: {ozet}")
+    if ayna:
+        dus = f" · tavanı {len(ayna)}e düşür (borc.json)" if len(ayna) < tavan else ""
+        bitir(BORC, f"sanal_dolar: {ozet}{dus}")
+    bitir(YESIL, f"sanal_dolar: {ozet}")
+
+
+if __name__ == "__main__":
+    main()

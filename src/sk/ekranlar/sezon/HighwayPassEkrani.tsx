@@ -426,7 +426,7 @@ const HxpKarti: React.FC<{ r: SezonRenkleri }> = ({ r }) => {
         <SezonYazi renk={r.solukIkincil} boy={9} testID="pass-hxp-dolu">
           {sT(
             'highway.earn.capReached',
-            "Today's HXP quota is full for the dimmed rows. Your runs still count — score, P1X and drops are unaffected. HXP renews tomorrow.",
+            "Today's HXP quota is full for the dimmed rows. Your runs still count — score, Virtual $ and drops are unaffected. HXP renews tomorrow.",
           )}
         </SezonYazi>
       ) : null}

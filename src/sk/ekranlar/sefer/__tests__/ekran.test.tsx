@@ -95,7 +95,7 @@ describe('SEFER', () => {
     const yerler = sira.map(s => m.findIndex(x => x === s));
     expect(yerler.every(i => i >= 0)).toBe(true);
     expect([...yerler].sort((a, b) => a - b)).toEqual(yerler);
-    expect(metin(r, 'sefer-taban-oran')).toBe('BASE RATE  320,000 P1X/h');
+    expect(metin(r, 'sefer-taban-oran')).toBe('BASE RATE  $3,200.00/h'); // 320.000 P1X ÷100 (h.34)
   });
 
   test('kartlar: dönen topla düğmesi taşır, yoldaki taşımaz; kırılım çarpanla (iOS %0 hatası yok); toplam para çipi', async () => {
@@ -108,7 +108,7 @@ describe('SEFER', () => {
     expect(m).toContain('×1.70');
     expect(m).toContain('×1.50');
     expect(m.some(x => /^%\d/.test(x))).toBe(false);
-    expect(metin(r, 'sefer-toplam-sf-1')).toBe('5,100,000 P1X');
+    expect(metin(r, 'sefer-toplam-sf-1')).toBe('$51,000.00'); // 5.100.000 P1X
     expect(m).toContain('4 hours without it. This is what the absence paid.');
     expect(metin(r, 'sefer-donus-sf-1')).toMatch(/^BACK AT {2}\S/);
     expect(r.root.findAll(n => typeof n.type === 'string' && n.props.testID === 'sefer-muhur' && n.props.accessibilityLabel === 'PROVEN')).toHaveLength(2);
@@ -121,7 +121,7 @@ describe('SEFER', () => {
     const { r } = await kur('sefer');
     const kirilim = r.root.find(n => n.props.testID === 'sefer-kirilim-sf-1');
     const ic = kirilim.findAll(n => (n.type as unknown) === 'Text').map(n => [n.props.children].flat(5).join(''));
-    expect(ic).toEqual(['5,100,001 P1X']);
+    expect(ic).toEqual(['$51,000.01']); // 5.100.001 P1X: kuruşu kaybolmaz
   });
 
   test('slotlar, yollar, kalibrasyon: kapalı olan GİZLENMEZ, şartı yazılı; sayaç satırı BASILMAZ', async () => {
@@ -188,7 +188,7 @@ describe('SEFER', () => {
     expect(m).toContain('SEFERDEN DÖNDÜ');
     expect(m).toContain('ÖDEDİĞİNİ AL');
     expect(m).toContain('It only pays while it is gone.');
-    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  320,000 P1X/h');
+    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  $3.200,00/h'); // TR ayraçları (KARAR 52)
   });
 });
 
@@ -205,7 +205,7 @@ describe('HUNT', () => {
     expect(var_(r, 'hunt-slot-2-bos')).toBe(true);
     expect(var_(r, 'hunt-slot-3-kapali')).toBe(true);
     expect(metin(r, 'hunt-hedef-1')).toBe('OMEGA_AXE');
-    expect(m).toContain('9,007,199,254,740,993 P1X'); // 2^53+1 yuvarlanmadı
+    expect(m).toContain('$90,071,992,547,409.93'); // 2^53+1 P1X yuvarlanmadı (dize ÷100)
     expect(metin(r, 'hunt-rozet-1')).toBe('OPEN');
     expect(metin(r, 'hunt-rozet-2')).toBe('EARNED');
     expect(var_(r, 'hunt-rozet-3')).toBe(false);
@@ -250,8 +250,21 @@ describe('HUNT', () => {
   test('mağaza değil: ekranda fiyat/satın alma dili yok', async () => {
     api.get.mockResolvedValue({ data: huntDurumuHam() });
     const { r } = await kur('hunt');
-    const hepsi = metinler(r).join(' | ');
-    expect(hepsi).not.toMatch(/\$|BUY|PURCHASE|GOLD/);
+    // Mesafe satırı sanal $ yazar (h.34: P1X adı görünmez, KARAR 52) — o bir
+    // fiyat değil, iki oyuncu arasındaki servet farkıdır. Yasak olan mağaza
+    // dili: satır DIŞINDA `$` yok, satırda da alım/fiyat sözcüğü yok.
+    const satir = r.root.findAll(n => typeof n.type === 'string' && /^hunt-mesafe-/.test(String(n.props.testID ?? '')));
+    expect(satir.length).toBeGreaterThan(0);
+    const satirMetni = satir.flatMap(n => n.findAll(x => (x.type as unknown) === 'Text').map(x => [x.props.children].flat(5).join('')));
+    const disari = [...metinler(r)];
+    for (const m of satirMetni) {
+      const i = disari.indexOf(m);
+      expect(i).toBeGreaterThanOrEqual(0); // aynı ağaç: satır metni listede olmalı
+      disari.splice(i, 1);
+    }
+    expect(satirMetni.join(' | ')).toContain('$90,071,992,547,409.93');
+    expect(disari.join(' | ')).not.toMatch(/\$|BUY|PURCHASE|GOLD/);
+    expect(satirMetni.join(' | ')).not.toMatch(/BUY|PURCHASE|GOLD|PRICE/);
   });
 
   test('Türkçe tablo', async () => {

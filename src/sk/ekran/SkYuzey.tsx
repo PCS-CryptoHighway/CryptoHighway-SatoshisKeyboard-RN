@@ -217,12 +217,12 @@ export const SkYuzeyDurumu: React.FC<{ metin: string; dilAnahtari?: string; renk
 
 // ── Para çipi ──────────────────────────────────────────────────────────────
 
-export type ParaBirimi = 'dolar' | 'gold' | 'h2o' | 'p1x' | 'yok';
+// `p1x` birimi yok (h.34: P1X adı oyuncuya görünmez; değer `sanalDolar.p1xMetni` ile `dolar` olur).
+export type ParaBirimi = 'dolar' | 'gold' | 'h2o' | 'yok';
 
 const SONEK: Partial<Record<ParaBirimi, [string, string]>> = {
   gold: ['sk.birim.gold', 'gold'],
   h2o: ['sk.birim.h2o', 'H2O'],
-  p1x: ['sk.birim.p1x', 'P1X'],
 };
 
 /**

@@ -6,7 +6,9 @@
  * Highway Pass, değilse her koşulda canlı olan LFA (boş ekrandan BAŞKA boş
  * ekrana göndermez). CTA yön gösterir, ödülün varlığını iddia etmez.
  *
- * Tutar ASLA kısaltılmaz (`tamTutar`: 1.500 P1X "2K" olmaz, aşağı kırpılır).
+ * Tutar ASLA kısaltılmaz ve sanal $ yazılır (h.34: 100 P1X = 1 $, ad görünmez;
+ * KARAR 52): alan adı `…Usd` olsa da değer sunucunun P1X'idir (Server
+ * `reward.campaign.service` görev `rewardUsd` toplamı = günlük P1X × gün).
  * ZERO LAW: "0d" süre çipi yok; katılımcı "0/500" değil "TO 500".
  *
  * ⚠ Bilerek iOS'tan ayrılan tek yer (DURUM): iOS okuma HATASINDA da "No Active
@@ -24,13 +26,14 @@ import { yolAdi } from '../../kabuk/sozlesme';
 import { skT } from '../../kabuk/dil';
 import { t } from './dil';
 import { IlerlemeIkon } from './ikon';
-import { kampanyaGlifi, katilimMetni, tamTutar } from './kurallar';
+import { kampanyaGlifi, katilimMetni } from './kurallar';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import { useOdulDurumu, useSezonDurumu } from './durum';
 import type { OdulKampanyasi } from './tipler';
 import { Bas, EkranKabugu, HoloCerceve, YildizZemin, Yazi, alfa, hex, inter, mono } from './ortak';
 
 export const odulMetni = (k: OdulKampanyasi): string =>
-  k.totalPotentialRewardUsd === undefined ? '-' : `${tamTutar(k.totalPotentialRewardUsd)} P1X`;
+  k.totalPotentialRewardUsd === undefined ? '-' : p1xMetni(k.totalPotentialRewardUsd, seciliParaDili());
 
 export const OdullerEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
   const tema = useTema();

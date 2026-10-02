@@ -32,6 +32,7 @@ import {
   type HuntSlotSatiri,
 } from './cekirdek';
 import { useHuntDurumu } from './durum';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import type { HuntDurumu, HuntSatiri } from './tipler';
 import { DurumKarti, EkranBasligi, EkranCercevesi, EtiketSatiri, Eylem, Kart, Varis, Yazi, metinAlfa } from './bilesen';
 
@@ -135,7 +136,10 @@ const DoluSlot: React.FC<{ hedef: HuntSatiri }> = ({ hedef }) => {
   const t = useTema();
   const yazilan = useHuntDurumu(s => s.yazilan);
   const birak = useHuntDurumu(s => s.birak);
-  const mesafe = mesafeMetni(hedef.ilkMesafe);
+  // Mesafe P1X'tir (DİZE; 2^53'ü aşabilir): int64 doğrulaması `mesafeMetni`,
+  // yazım sanal $ (h.34 · KARAR 52) — dize sayıya dönmez.
+  const ham = hedef.ilkMesafe;
+  const mesafe = ham !== null && mesafeMetni(ham) !== null ? p1xMetni(ham, seciliParaDili()) : null;
   return (
     <View style={stil.dolu}>
       <Yazi rol="bolum" renk={t.renk.solukIkincil}>
@@ -145,7 +149,7 @@ const DoluSlot: React.FC<{ hedef: HuntSatiri }> = ({ hedef }) => {
         {hedef.hedefKodu ?? ''}
       </Yazi>
       {mesafe !== null ? (
-        <EtiketSatiri testID={`hunt-mesafe-${hedef.slot}`} etiket={m('hunt.distance.header')} deger={`${mesafe} P1X`} />
+        <EtiketSatiri testID={`hunt-mesafe-${hedef.slot}`} etiket={m('hunt.distance.header')} deger={mesafe} />
       ) : null}
       <Eylem
         testID={`hunt-birak-${hedef.slot}`}

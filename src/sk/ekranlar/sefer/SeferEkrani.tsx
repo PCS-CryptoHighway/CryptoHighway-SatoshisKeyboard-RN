@@ -39,6 +39,7 @@ import {
   yolAnahtari,
 } from './cekirdek';
 import { useSeferDurumu } from './durum';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import type { SeferDurumu, SeferKirilimi, SeferSatiri } from './tipler';
 import {
   DurumKarti,
@@ -100,7 +101,7 @@ const BedelBasligi: React.FC<{ durum: SeferDurumu | null }> = ({ durum }) => {
       </Yazi>
       {durum ? (
         <Yazi testID="sefer-taban-oran" mono={[11, 900]} renk={t.renk.brandCyan}>
-          {`${m('sefer.breakdown.base')}  ${tamSayi(durum.temelSaatlikP1x)} P1X/h`}
+          {`${m('sefer.breakdown.base')}  ${p1xMetni(durum.temelSaatlikP1x, seciliParaDili())}/h`}
         </Yazi>
       ) : null}
     </Kart>
@@ -151,7 +152,7 @@ const Kirilim: React.FC<{ k: SeferKirilimi; seferId: string }> = ({ k, seferId }
     <View style={stil.kirilim} testID={`sefer-kirilim-${seferId}`}>
       {sunum.tur === 'kirilimla' ? (
         <>
-          <EtiketSatiri etiket={m('sefer.breakdown.base')} deger={`${tamSayi(k.temelSaatlikP1x)} P1X/h`} />
+          <EtiketSatiri etiket={m('sefer.breakdown.base')} deger={`${p1xMetni(k.temelSaatlikP1x, seciliParaDili())}/h`} />
           <EtiketSatiri etiket={m('sefer.breakdown.tier')} deger={k.kademe} />
           <EtiketSatiri etiket={m('sefer.breakdown.streak')} deger={carpan(k.seriYuz)} />
           <EtiketSatiri etiket={m('sefer.breakdown.rank')} deger={carpan(k.siralamaYuz)} />
@@ -248,7 +249,7 @@ const Kalibrasyon: React.FC<{ d: SeferDurumu }> = ({ d }) => {
                   {m(`${a}.name`)}
                 </Yazi>
               </View>
-              <Yazi mono={[10, 400]} renk={t.renk.soluk}>{`${tamSayi(b.saatlikP1x)} P1X/h`}</Yazi>
+              <Yazi mono={[10, 400]} renk={t.renk.soluk}>{`${p1xMetni(b.saatlikP1x, seciliParaDili())}/h`}</Yazi>
             </View>
             <Yazi inter={[10, 400]} renk={t.renk.soluk}>
               {m(`${a}.lore`)}

@@ -176,7 +176,8 @@ export const aktiflikFazi = (sonAktifISO: string | null | undefined, now: Date =
 /**
  * Yarının ödül satırı. Ödenmeyecek para VAAT EDİLMEZ: karar sunucunun
  * `dailyRewardEligible`ı; alan yoksa (eski sunucu) vaat basılmaz.
- * Formül: ilk zincirin P1X'i = seri × 1000 → K cinsinden = seri.
+ * Formül: ilk zincirin P1X'i = seri × 1000 → K cinsinden = seri. Ekran
+ * `k × 1000` P1X'i sanal $ yazar (h.34: `+$10.00`; P1X adı görünmez).
  */
 export const yarinOdulu = (
   seri: number,

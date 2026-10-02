@@ -129,6 +129,7 @@ describe('STREAK HUB', () => {
     expect(metin(r, 'streak-faz')).toBe('Day one — begin today');
     expect(metin(r, 'streak-yarin')).toContain('Virtual $ waits for a verified account'); // iOS 8b18c89e: P1X → Virtual $
     expect(metin(r, 'streak-yarin')).not.toMatch(/\+\d+K (P1X|Virtual \$)/);
+    expect(metin(r, 'streak-yarin')).not.toMatch(/\+\$\d/); // vaat yok: tutar da yok
     expect(metin(r, 'streak-zincir')).toContain('NOT YET');
     expect(metin(r, 'streak-efor')).toContain('UNMEASURED');
     expect(metin(r, 'streak-en-uzun')).toContain('UNMARKED');
@@ -147,7 +148,8 @@ describe('STREAK HUB', () => {
     const r = await kur(ILERLEME_ROTALARI.streakHub);
     expect(metin(r, 'streak-sayi')).toBe('DAY ONE');
     expect(metin(r, 'streak-faz')).toBe('Streak broken — restart today');
-    expect(metin(r, 'streak-yarin')).toContain('+1K P1X'); // kırıkta (5+1) değil 1
+    expect(metin(r, 'streak-yarin')).toContain('+$10.00'); // kırıkta (5+1) değil 1 · 1K P1X = $10 (h.34)
+    expect(metin(r, 'streak-yarin')).not.toContain('P1X');
     const yol = metin(r, 'streak-yol-kirilmasi');
     expect(yol).toContain('5 days.');
     expect(yol).toContain('Your longest walk is still 12 days');
@@ -166,7 +168,7 @@ describe('STREAK HUB', () => {
     expect(metin(r, 'streak-sayi')).toBe('31');
     expect(var_(r, 'streak-rozet')).toBe(true);
     expect(metin(r, 'streak-faz')).toBe('Active today');
-    expect(metin(r, 'streak-yarin')).toContain('+32K P1X');
+    expect(metin(r, 'streak-yarin')).toContain('+$320.00'); // 32K P1X
     expect(metin(r, 'streak-zincir')).toContain('4');
     expect(metin(r, 'streak-zincir')).toContain('best 9');
     expect(metin(r, 'streak-efor')).toContain('21');
@@ -356,7 +358,7 @@ describe('REWARDS', () => {
       data: [{ id: 'k1', name: 'First Riders', type: 'FIRST_N_USERS', isActive: true, totalPotentialRewardUsd: '1500.00', maxParticipants: 500, currentParticipants: 0, durationDays: 0 }],
     };
     const r = await kur(ILERLEME_ROTALARI.rewards);
-    expect(metin(r, 'kampanya-k1-odul')).toBe('1,500 P1X');
+    expect(metin(r, 'kampanya-k1-odul')).toBe('$15.00'); // 1.500 P1X, kısaltılmaz
     expect(metin(r, 'kampanya-k1-katilim')).toBe('TO 500');
     expect(metin(r, 'kampanya-k1')).not.toContain('DURATION');
     expect(metin(r, 'kampanya-k1')).toContain('ACTIVE');

@@ -307,7 +307,8 @@ const ParaPrimeri: React.FC<{ acik: boolean; onKapat: () => void; onGold: () => 
           </View>
           {(
             [
-              ['P1X', 'currency.p1x.value', 'currency.p1x.desc'],
+              // R2 kısa etiket: `$` (h.34; şerit `currency.rule.strip` ile aynı ad).
+              ['$', 'currency.p1x.value', 'currency.p1x.desc'],
               ['GOLD', 'currency.gold.value', 'currency.gold.desc'],
             ] as const
           ).map(([baslik, deger, aciklama]) => (

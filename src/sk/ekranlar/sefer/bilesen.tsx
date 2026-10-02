@@ -36,8 +36,7 @@ import i18next from 'i18next';
 import { aileStili, renkDizesi, useTema, type Tema } from '../../tema';
 import type { SkYaziRolu } from '../../tema/cekirdek';
 import { his } from '../../kabuk/his';
-import { skT } from '../../kabuk/dil';
-import { tamSayi } from './cekirdek';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 
 type Agirlik = 400 | 700 | 900;
 
@@ -102,7 +101,7 @@ export const DurumKarti: React.FC<{ mesaj: string; testID?: string }> = ({ mesaj
   );
 };
 
-// ── Para çipi (iOS `SKParaCipi`, birim P1X) ───────────────────────────────
+// ── Para çipi (iOS `SKParaCipi`; değer P1X, yazım sanal $ — h.34 · KARAR 52) ──
 
 export const ParaCipi: React.FC<{ deger: number; renk: string; testID?: string }> = ({ deger, renk, testID }) => {
   const t = useTema();
@@ -112,7 +111,7 @@ export const ParaCipi: React.FC<{ deger: number; renk: string; testID?: string }
       numberOfLines={1}
       style={[t.yazi.satirMetni, { color: renk, fontVariant: ['tabular-nums'] }]}
     >
-      {tamSayi(deger)} {skT('sk.birim.p1x', 'P1X')}
+      {p1xMetni(deger, seciliParaDili())}
     </Text>
   );
 };

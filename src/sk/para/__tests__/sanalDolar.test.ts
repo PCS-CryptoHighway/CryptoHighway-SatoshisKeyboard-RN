@@ -145,13 +145,12 @@ describe('ölçü = Node Intl (CLDR), BİREBİR', () => {
   const isaretliIntl = (d: ParaDili) =>
     new Intl.NumberFormat(YEREL[d], { style: 'currency', currency: 'USD', signDisplay: 'exceptZero' });
 
-  // Tohumlu üreteç (mulberry32): her koşu aynı 20.000 girdi.
-  let tohum = 0x5eed52;
+  // Tohumlu üreteç (Park–Miller, 48271): her koşu aynı 20.000 girdi; çarpım
+  // 2^47 altında, kayan nokta kesin.
+  let tohum = 52_052;
   const rastgele = () => {
-    tohum = (tohum + 0x6d2b79f5) | 0;
-    let t = Math.imul(tohum ^ (tohum >>> 15), 1 | tohum);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    tohum = (tohum * 48271) % 2147483647;
+    return tohum / 2147483647;
   };
   const girdiler: number[] = [];
   for (let i = 0; i < 20_000; i++) {

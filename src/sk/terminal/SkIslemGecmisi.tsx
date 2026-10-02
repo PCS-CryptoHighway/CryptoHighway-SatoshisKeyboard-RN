@@ -16,7 +16,7 @@ import { his } from '../kabuk/his';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
 import { fiyat, kaldiracYazisi, yuzde } from './bicim';
-import { isaretli, metin, seciliParaDili } from '../para/sanalDolar';
+import { isaretli, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { kisaKod } from './kural/kanon';
 import { useTerminal } from './servis';
@@ -42,7 +42,7 @@ export const SkIslemGecmisi: React.FC = () => {
       </Satir>
       {ay !== null ? (
         <Satir>
-          <YuzeyDurumu testID="sk-terminal-ay-maliyeti" metin={tTf('sk.terminal.kayit.ayMaliyeti', metin(ay, seciliParaDili()))} renk={r.metin} />
+          <YuzeyDurumu testID="sk-terminal-ay-maliyeti" metin={tTf('sk.terminal.kayit.ayMaliyeti', dolarMetni(ay, seciliParaDili()))} renk={r.metin} />
           <SkTerminalBilgi kimlik="terminal.costs" />
         </Satir>
       ) : null}
@@ -91,7 +91,7 @@ const IslemSatiri: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit }) => {
         </Yazi>
       </Satir>
       <Yazi rol="satirMetni" renk={kayit.reason === 'liquidation' ? r.zarar : r.soluk} tekSatir sayi>
-        {`${fiyat(kayit.entryPrice)} → ${fiyat(kayit.exitPrice)} · ${tTf('sk.terminal.kayit.maliyet', metin(kayit.costs.total, seciliParaDili()))} · ${sebepMetni(kayit.reason)}`}
+        {`${fiyat(kayit.entryPrice)} → ${fiyat(kayit.exitPrice)} · ${tTf('sk.terminal.kayit.maliyet', dolarMetni(kayit.costs.total, seciliParaDili()))} · ${sebepMetni(kayit.reason)}`}
       </Yazi>
       <Satir>
         <Bosluk />

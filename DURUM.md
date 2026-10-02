@@ -11,7 +11,9 @@ Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kural tek kaynak: proje kökü
 
 3. ✅ Ölçülen iki para hatası (iOS ile parite): (A) üst bar bakiyesi ham P1X'i `$`sız basıyordu ($10.000 → `1,000,000`) → `ustBarOzeti.paraMetni` = `p1xMetni(usdBalance, dil)` (iOS `SKSanalDolar.metin(p1xBalance / 100)`); (B) emir paneli %10/%25/%50/MAX teminatı P1X bakiyesinden ÷100'süz dolduruyordu (100 KAT; iOS `SKEmirPaneli.bakiyeUsd` ÷100) → saf `makine.oranTeminati`. Test: `kural.test` oran teminatı 8 · `kok.test` Ç8 gerçek çip basışı (`10000` P1X → `10.00` / MAX `100.00`) + Ç9 TR'de `$250,00`, canlı fiyat en-US · `__tests__/sk-kabuk/ustBarPara.test.ts` 12.
 
-**İmleç:** alt adım 4 — RN'in kodda kurduğu "P1X" dizeleri → sanal $ (÷100, rol kuralı R1–R3).
+4. ✅ RN'in KODDA kurduğu P1X dizeleri sanal $ oldu (÷100, rol kuralı R1–R3; iOS'ta aynı literaller iOS-8'de): Ödüller `1,500 P1X`→`$15.00` (alan `totalPotentialRewardUsd` Server'da P1X: görev `rewardUsd` toplamı) · Streak `+NK P1X`→`p1xIsaretli(k×1000)` (`+$10.00`) · Hunt mesafe (dize, 2^53+1 kesin) · Sefer `P1X/h` ×3 → `$…/h` · Sefer para çipi · Mağaza para kartı başlığı `P1X`→`$` (R2, şerit `$ · EARNED IN PLAY` ile aynı) · HighwayPass varsayılan metni ayna ile aynı (`Virtual $`) · `SkYuzey` ölü `p1x` birimi silindi (0 çağıran). Hunt "mağaza değil" testi amacına daraltıldı: mesafe satırı dışında `$` yok, satırda alım/fiyat sözcüğü yok. **Yeni nöbet** `tools/nobet/sanal_dolar.py` (Y1 tek biçimleyici · Y2 kodda P1X 0 · Y3 ayna borcu 26 tavanlı · Y4 vektör aynası Server ile bayt bayt; mutasyon 13/13) → 🟠 (borç: 22 iOS dil aynası + 4 hukuki metin).
+
+**İmleç:** alt adım 5 — kanıt turu: tam jest · nöbetler · mutasyon · Gradle · ölçüm F-3/F-4 tablosu.
 
 ## 2026-10-02 · RN-5 dalgası — Android Server-3'e uydu (dal `sk-dalga5` ← `origin/sk` @ `92082f3`, worktree `RN-dalga5`; Opus 5.5 · High)
 

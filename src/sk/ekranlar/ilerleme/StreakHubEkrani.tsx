@@ -29,6 +29,7 @@ import { yolYurut } from '../../kabuk/yol';
 import { yolAdi } from '../../kabuk/sozlesme';
 import { skT } from '../../kabuk/dil';
 import { his } from '../../kabuk/his';
+import { p1xIsaretli, seciliParaDili } from '../../para/sanalDolar';
 import { dilKodu, t } from './dil';
 import { IlerlemeIkon } from './ikon';
 import {
@@ -190,7 +191,7 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
         {odul.tur === 'vaat' ? (
           <>
             <Text style={[inter(11, 'medium'), { color: p.soluk }]}>{t(odul.anahtar)}</Text>
-            <Text style={[inter(11, 'bold'), { color: p.lazer }]}>{`+${odul.k}K P1X`}</Text>
+            <Text style={[inter(11, 'bold'), { color: p.lazer }]}>{p1xIsaretli(odul.k * 1000, seciliParaDili())}</Text>
           </>
         ) : (
           <Text style={[inter(11, 'medium'), stiller.flexShrink1, { color: p.soluk }]}>{t(odul.anahtar)}</Text>
