@@ -13,7 +13,9 @@
  * | Sunucu                                   | Karar        | Play'de ne olur                         |
  * |------------------------------------------|--------------|-----------------------------------------|
  * | 200 `delivered:true`                     | BİTİR        | consume/acknowledge, tören hak edilir   |
- * | 200 `delivered:false` (idempotent/iade)  | BİTİR, tören YOK | kuyruktan çıkar, yeniden teslim yok |
+ * | 200 `delivered:false` (idempotent)       | BİTİR, tören YOK | kuyruktan çıkar, yeniden teslim yok |
+ * | 200 `delivered:false` + `status` REFUNDED/CANCELED | BİTİR, tören YOK | "iade edildi" denir (iOS O-4 `.reversed`) |
+ * | 200 `delivered:false` + `outcome:'ALREADY_OWNED'` | BIRAK | paket zaten oyuncuda; sunucu bu ödemeyi onaylamadı → Play 3 günde iade eder |
  * | 409 sahiplik kodu (aşağıdaki küme)       | BIRAK        | doğru hesapla girince Play yine verir   |
  * | 409 başka (abonelik zaten var)           | BİTİR, tören YOK | sonsuz yeniden teslim durur         |
  * | 410 `PRODUCT_NOT_DELIVERABLE`            | BIRAK        | katalog düzelince aynı kuyruk teslim eder |
@@ -44,15 +46,28 @@ export const MAKBUZ_REDDI_KODLARI: ReadonlySet<string> = new Set([
   'SUBSCRIPTION_RESTORE_VALIDATION_ERROR',
 ]);
 
+/**
+ * 200 gövdesinden okunanlar. `status` satırın durumu (PENDING · COMPLETED ·
+ * FAILED · REFUNDED · CANCELED; iOS O-4 bu alana dayanır), `outcome` sunucunun
+ * ek hükmü (bugün yalnız `ALREADY_OWNED`, Server `sk-play-paket`). İkisi de
+ * yoksa eski davranış AYNEN.
+ */
 export type SunucuCevabi =
-  | { ok: true; delivered: boolean }
+  | { ok: true; delivered: boolean; status?: string; outcome?: string }
   | { ok: false; status?: number; code?: string };
 
 export type TeslimKarari =
   /** Sunucu verdi → Play işlemi bitirilir, tören oynar. */
   | { bitir: true; toren: true; akibet: 'delivered' }
-  /** Zaten verilmişti / geri alınmıştı → bitirilir, tören OYNAMAZ. */
+  /** Zaten verilmişti (aynı işlem) → bitirilir, tören OYNAMAZ. */
   | { bitir: true; toren: false; akibet: 'alreadyProcessed' }
+  /** Satır iade/iptal edilmiş → bitirilir, tören yok; "iade edildi" denir (sahiplik DEĞİL). */
+  | { bitir: true; toren: false; akibet: 'reversed' }
+  /**
+   * Paket oyuncuda zaten var; bu YENİ ödeme teslim edilmedi ve sunucu onu
+   * onaylamadı → bitirilmez: Google onaylanmamış alımı 3 gün içinde iade eder.
+   */
+  | { bitir: false; akibet: 'alreadyOwned' }
   /** İşlem başka hesabın → bitirilmez; oyuncuya "başka hesapta" denir. */
   | { bitir: false; akibet: 'ownedByAnother' }
   /** Sunucu şimdi veremedi ama verecek → bitirilmez; "kuyrukta" denir. */
@@ -62,9 +77,13 @@ export type TeslimKarari =
 
 export function teslimKarari(cevap: SunucuCevabi): TeslimKarari {
   if (cevap.ok) {
-    return cevap.delivered
-      ? { bitir: true, toren: true, akibet: 'delivered' }
-      : { bitir: true, toren: false, akibet: 'alreadyProcessed' };
+    if (cevap.delivered) return { bitir: true, toren: true, akibet: 'delivered' };
+    if (cevap.outcome === 'ALREADY_OWNED') return { bitir: false, akibet: 'alreadyOwned' };
+    const durum = (cevap.status ?? '').toUpperCase();
+    if (durum === 'REFUNDED' || durum === 'CANCELED') {
+      return { bitir: true, toren: false, akibet: 'reversed' };
+    }
+    return { bitir: true, toren: false, akibet: 'alreadyProcessed' };
   }
   const { status, code } = cevap;
   if (code && SAHIPLIK_CAKISMASI_KODLARI.has(code)) {
@@ -113,14 +132,16 @@ export function hatadanCevap(error: unknown): SunucuCevabi {
 }
 
 /**
- * Android'de tek seferlik ürün Play tarafında CONSUME edilir — sunucu da
- * teslimden sonra `purchases.products.consume` çağırır (GOOGLE adaptörü,
- * ITEM/TOPUP/PACK ayrımı yapmaz). İstemci aynı hükmü verir: tek seferlik
- * → consumable, abonelik → acknowledge. İki taraf aynı işi yapınca Google
- * "ITEM_NOT_OWNED" döner; o hata `finishBitmisSayilir` ile başarı sayılır.
+ * Tekrar alınabilir ürün (ITEM · TOPUP) Play'de CONSUME edilir; PAKET ve
+ * abonelik ACKNOWLEDGE edilir (PLAY-PARA 2026-10-01). Paket eskiden consume
+ * ediliyordu ⇒ Play onu yeniden satıyordu ve sunucu ikinci makbuzu yeni satış
+ * sayıp paketi iki kez veriyordu (Server `sk-play-paket` ölçtü). Sunucu da
+ * aynı hükmü verir (`purchase.service` › `saglayicidaBitir`: GOOGLE+PACK →
+ * acknowledge). İki taraf aynı işi yapınca Play "zaten bitmiş" döner; o hata
+ * `finishBitmisSayilir` ile başarı sayılır.
  */
 export function tuketilebilirMi(tip: 'ITEM' | 'TOPUP' | 'PACK' | 'SUBS'): boolean {
-  return tip !== 'SUBS';
+  return tip === 'ITEM' || tip === 'TOPUP';
 }
 
 /**

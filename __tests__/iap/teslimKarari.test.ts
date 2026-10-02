@@ -130,12 +130,49 @@ describe('hatadanCevap — ApiError / AppError → SunucuCevabi', () => {
   });
 });
 
-describe('tuketilebilirMi — tek seferlik consume, abonelik acknowledge', () => {
-  it.each(['ITEM', 'TOPUP', 'PACK'] as const)('%s → consumable', tip => {
+describe('tuketilebilirMi — tekrar alınabilir consume; paket ve abonelik acknowledge', () => {
+  it.each(['ITEM', 'TOPUP'] as const)('%s → consumable', tip => {
     expect(tuketilebilirMi(tip)).toBe(true);
   });
-  it('SUBS → acknowledge', () => {
-    expect(tuketilebilirMi('SUBS')).toBe(false);
+  // PLAY-PARA (2026-10-01): paket consume edilince Play onu yeniden satıyordu
+  // ve sunucu ikinci makbuzu yeni satış sayıyordu (Server sk-play-paket ölçtü).
+  it.each(['PACK', 'SUBS'] as const)('%s → acknowledge (consume DEĞİL)', tip => {
+    expect(tuketilebilirMi(tip)).toBe(false);
+  });
+});
+
+describe('PLAY-PARA — 200 gövdesinin status/outcome ayrımı', () => {
+  it.each(['REFUNDED', 'CANCELED', 'refunded'])(
+    '200 delivered:false + status %s → reversed (bitir, tören yok; sahiplik DEĞİL)',
+    status => {
+      expect(teslimKarari({ ok: true, delivered: false, status })).toEqual({
+        bitir: true,
+        toren: false,
+        akibet: 'reversed',
+      });
+    },
+  );
+
+  it('200 delivered:false + status COMPLETED → alreadyProcessed (eski davranış)', () => {
+    expect(teslimKarari({ ok: true, delivered: false, status: 'COMPLETED' })).toEqual({
+      bitir: true,
+      toren: false,
+      akibet: 'alreadyProcessed',
+    });
+  });
+
+  it("200 delivered:false + outcome ALREADY_OWNED → BIRAK (Play 3 günde iade eder)", () => {
+    expect(
+      teslimKarari({ ok: true, delivered: false, status: 'COMPLETED', outcome: 'ALREADY_OWNED' }),
+    ).toEqual({ bitir: false, akibet: 'alreadyOwned' });
+  });
+
+  it('delivered:true her zaman teslimdir (status/outcome hükmü ezmez)', () => {
+    expect(teslimKarari({ ok: true, delivered: true, status: 'COMPLETED' })).toEqual({
+      bitir: true,
+      toren: true,
+      akibet: 'delivered',
+    });
   });
 });
 

@@ -124,6 +124,11 @@ jest.mock('react-native-iap', () => ({
   initConnection: jest.fn(async () => false),
   endConnection: jest.fn(async () => undefined),
   getAvailablePurchases: jest.fn(async () => []),
+  // PLAY-PARA (2026-10-01): tek dinleyici (`odemeMerkezi`) yerel olayı doğrudan
+  // dinler; sahte hiçbir olay yaymaz, hiçbir işlemi bitmiş saymaz.
+  purchaseUpdatedListener: jest.fn(() => ({ remove: jest.fn() })),
+  purchaseErrorListener: jest.fn(() => ({ remove: jest.fn() })),
+  finishTransaction: jest.fn(async () => undefined),
 }));
 jest.mock('react-native-google-mobile-ads', () => ({
   __esModule: true,

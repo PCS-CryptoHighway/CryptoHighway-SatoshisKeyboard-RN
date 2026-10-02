@@ -103,6 +103,56 @@ Ad taraması (eklenen satırlar + commit kimliği/mesajı) **0**. Commit `8c4acf
 
 **Açık:** taban kayması (yukarıdaki 3 jest + 3 dilim nöbeti) dilim sahiplerinin — üreticiler yeniden koşulup sözleşme/dil güncellenir (ürün içeriği; bu çipin işi değil).
 
+## 2026-10-01 · PLAY-PARA · Play para yolu onarımı (dal `sk-play-para` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-play-para`; Opus 5.5 · High; Server eşi `sk-play-paket`) · **`sk`ye BİRLEŞMEDİ — orkestra**
+
+**Ölçüm (önce, kod okundu):** (1) `react-native-iap` 14.5 `useIAP` bağlantıda `availablePurchases` DOLDURMAZ (`node_modules/react-native-iap/src/hooks/useIAP.ts:347-425`: yalnız satın alma olayından sonra `getAvailablePurchasesInternal`) ⇒ A-4'ün "bağlantıda kurtarma" effect'i açılışta hiç koşmuyor. (2) Her `useIAP` örneği kendi `purchaseUpdatedListener`ını kurar; bu dalda iki örnek var (Kervan `useIAPController` + `SubscriptionBody` `useSubscriptionController`), A-16/A-19 dallarıyla dört olur ⇒ aynı alım her örnekte ayrı işlenir: `isleniyor`/`bitti` kümeleri ÖRNEK başına, uyarı örnek başına; abonelik alımı `useIAPController`a da düşer ve rota bulunmazsa ürün dizesiyle `ITEM` diye `/purchases`a gider. (3) PACK Play'de CONSUME ediliyor (`tuketilebilirMi` PACK → true) ⇒ ikinci alım mümkün (Server yarısı `sk-play-paket`te ölçüldü: ikinci makbuz `delivered:true`). (4) `caravan.service.purchase` gövdeden yalnız `delivered`ı okuyor; `status` (REFUNDED/CANCELED) atılıyor ⇒ "geri alındı" ile "zaten senindi" aynı uyarı.
+
+**Plan (her adım commit + bu satır):**
+- R1 · `teslimKarari`: 200 cevabı `status` + `outcome` taşır; yeni akıbetler `reversed` (REFUNDED/CANCELED → bitir, tören yok, "iade edildi") ve `alreadyOwned` (`outcome:'ALREADY_OWNED'` → BIRAK: sunucu bu ödemeyi onaylamadı, Play 3 günde iade eder); PACK artık `isConsumable:false` (acknowledge).
+- R2 · `caravan.service.purchase` → `{delivered, status?, outcome?}` (add-only).
+- R3 · **tek dinleyici:** `src/hook/iap/odemeMerkezi.ts` — uygulama genelinde TEK `purchaseUpdatedListener`/`purchaseErrorListener`; alım ürününe göre TEK işleyiciye gider (abonelik planı → abonelik yolu, gerisi → tek seferlik yol); `purchaseToken` kümesi modül düzeyinde; uyarı bir kez. `useIAPController` ve `useSubscriptionController` dış API'si DEĞİŞMEZ (A-16/A-19 salt kullanıyor) — yalnız `useIAP`a `onPurchaseSuccess/onPurchaseError` vermezler, merkeze kayıt olurlar.
+- R4 · **açılış kurtarma:** bağlantı kurulunca merkez `getAvailablePurchases()` çağırır; Play'de **onaylanmamış** (`isAcknowledgedAndroid !== true`) tek seferlik alımlar aynı idempotent yoldan teslim edilir; oturum başına bir kez (başarısızsa sonraki bağlantı yeniden dener). Abonelik sessiz taraması da oturum başına bir kez (örnek başına değil).
+- R5 · EN/TR `iap.reversed.*` · `iap.alreadyOwnedRefund.*` (ekleyici).
+- R6 · kanıt: `tsc` 0 · jest (yeni: teslimKarari dalları · tek dinleyici: 3 kanca bağlı, 1 olay → 1 POST + 1 finish + 1 uyarı; abonelik olayı `/purchases`a gitmez · açılış kurtarma: bağlanınca `getAvailablePurchases` + onaylanmamış teslim, onaylanmış atlanır) · mutasyonlar · nöbet · Gradle `assembleDebug` (yük < 300) + `gradlew clean`.
+
+**Uygulandı — `b853e79`** (R1–R5 tek commit; plan `a4fd43c`):
+
+| Parça | Ne |
+|---|---|
+| `src/hook/iap/odemeMerkezi.ts` (yeni) | Uygulama genelinde TEK `purchaseUpdatedListener` + `purchaseErrorListener` (bir kez kurulur, uygulama boyunca kalır) · alım TEK işleyiciye: abonelik planı (kayıtlı planlar ya da rota `SUBS`) → abonelik kancası, gerisi → tek seferlik hat · `purchaseToken` kümeleri modül düzeyinde · uyarı bir kez, akıbet bütün kayıtlara yayılır · sunucu çağrısı: satın almayı başlatan kayıt › ürünü bilen kayıt › ilk kayıt › `caravan.service.purchase` · `baglandi()`: `getAvailablePurchases()` → Play'de **onaylanmamış** tek seferlik alımlar (`isAcknowledgedAndroid !== true`, abonelik değil) teslim; kullanıcı başına bir kez, düşerse sonraki bağlantı yeniden · abonelik sessiz taraması oturum başına bir kez |
+| `useIAPController` · `useSubscriptionController` | Dış API (props + dönüş) AYNEN; `useIAP()`a dinleyici VERMEZLER, merkeze kayıt olurlar (A-16 mağaza sekmeleri, A-19 paket rafı birleşince otomatik tek dinleyici) · abonelik alımı rotasını `SUBS` yazar |
+| `useOdemeKurtarma` + `App.tsx` (+3 satır) | Kök kanca: oturum açılınca (misafir dahil — parası alınmış ürün daima teslim edilir) `initConnection` + `baglandi()` ⇒ yarım alım mağaza açılmadan, açılışta teslim (iOS `IAPManager` ikizi) |
+| `teslimKarari` | 200 gövdesi `status` + `outcome` taşır · `reversed` (REFUNDED/CANCELED → bitir, tören yok, "iade edildi") · `alreadyOwned` (`outcome:'ALREADY_OWNED'` → BIRAK, Play 3 günde iade eder) · PACK `isConsumable:false` (acknowledge) |
+| `caravan.service.purchase` | `{delivered, status?, outcome?}` (add-only) |
+| Dil | EN/TR `iap.reversed.*` (iOS `purchase.reversed.*` ile aynı cümle) · `iap.alreadyOwnedRefund.*` — parite 748/748 |
+
+| Kanıt | Sonuç |
+|---|---|
+| Kırmızı önce (taban `a4fd43c`, ayrı worktree, düzeltilmiş sahteyle) | yeni test **5/5 kırmızı**: aynı alım **2** sunucu çağrısı · abonelik alımı `/purchases` yoluna 1 çağrı · bağlantıda `getAvailablePurchases` **0** çağrı · ALREADY_OWNED'da bitirme |
+| `tsc` | **0** |
+| jest | **307/307** (taban 295 + 12: tek dinleyici/kurtarma 6 · teslimKarari 6 net) |
+| `__tests__/iap/tekDinleyici.test.tsx` | 3 kanca bağlı (2 tek seferlik + 1 abonelik): 1 olay → **1** POST · **1** finish · **1** uyarı · `purchaseUpdatedListener` **1** kez · abonelik olayı tek seferlik yola **0** · aynı olay iki kez → 1 POST · kurtarma: onaylanmamış teslim, onaylanmış atlanır, iki kancada tarama **1** · PACK `isConsumable:false` · ALREADY_OWNED bitirilmez · kök kanca: oturum yokken bağlantı 0, oturum açılınca 1 bağlantı + 1 tarama + teslim + 1 uyarı |
+| Mutasyon | **9/9 kırmızı**: global tekillik · dinleyici tekilliği · abonelik yönlendirmesi · onaylanmış da kurtarılır · kurtarma kullanıcı başına bir kez · PACK consume · ALREADY_OWNED bitirilir · kancalar yine `useIAP`a dinleyici verir · REFUNDED ayrımı; hepsi geri alındı (`git status` temiz) |
+| Nöbet | 🟢 7 · 🔴 1 · 🟠 1 · ⚪ 2 — 🔴 `sk_kabuk_sozlesme` (bilgi-ayna: kardeş `../IOS` 61f9f620'e ilerledi) **tabanda da kırmızı** (dal kaynaklı değil) · 🟠 eslint 69/239 taban tavanı (değişen dosyalarda 0 hata) · ⚪ ad listesi · openapi · ad taraması elle **0** |
+
+**Taban ilerledi → `origin/sk` 104c411 birleştirildi (`ccf8b62`; orkestra 10-02 00:0x isteği).** Çakışma yalnız `DURUM.md` (iki taraf kaldı). Birleşik ağaçta merkeze bağlanan kancalar: Kervan · `SubscriptionBody` · mağaza `GoldSekmesi` · `PaketSekmesi` · `AbonelikSekmesi` · sezon `PaketRafi` — hepsinin dış API'si aynı kaldı, hiçbiri değişmedi.
+
+| Kanıt (birleşik ağaç) | Dal `ccf8b62` | Saf `origin/sk` 104c411 (ayrı worktree) |
+|---|---|---|
+| `tsc` | **0** | — |
+| jest | 1860 geçti · 3 kırık · 9 atlandı / 1872 | 1848 geçti · **aynı 3 kırık** · 9 atlandı / 1860 |
+| 3 kırık | ayarlar `sozlesme` + `dil` · ilerleme `dil` — iOS ayna testleri, kardeş `../IOS` 61f9f620'e karşı | aynı |
+| Nöbet | 🟢 16 · 🔴 4 · 🟠 1 · ⚪ 2 | **aynı küme** (fark yalnız eslint dosya sayısı 1147→1150 = yeni 3 dosya) |
+| 🔴 4 (dal kaynaklı DEĞİL) | `sk_kabuk_sozlesme` (bilgi-ayna) · `sk_rehber_dil` · `sk_ayarlar` (iOS'ta olmayan 4 parola anahtarı) · `jest_nobet` (yukarıdaki 3) | aynı |
+| ⇒ dal kaynaklı kırmızı | **0** | |
+| Gradle `assembleDebug` (`ccf8b62` ağacı; yük 58 iken) | **BUILD SUCCESSFUL in 4m** · 926 görev · `app-debug.apk` 79,6 MB, sha256 `816ef42fbbad313dd326…` · `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon` · `local.properties` yazılmadı · ardından `gradlew clean` ✓ (`android/app/build` yok). Debug APK JS gömmez: native kanıt; JS kanıtı tsc + jest. | |
+
+**ÖLÇÜLEMEDİ:** Play sandbox (gerçek alım, ikinci alımın Play'de açılmaması, 3 günlük iade) — upload key + internal track Reader'da · emülatör karesi (AVD yok) · gerçek cihazda "Owned"/"zaten sende" metninin görünümü.
+
+**Açık (sahibine, önerimle):** (1) A-16 mağaza `PaketSekmesi`: Server `owned` (sk-play-paket) birleşince "Owned" çizilebilir — `sunucu-aynasi/uret.mjs`i yeniden üret, `owned`ı oku (uydurma yok). (2) A-16 bulgu 3'teki "tek seferlik ürün geri yükleme dışa açık değil": açılış kurtarması onaylanmamış alımı artık kendiliğinden teslim ediyor; Paketler sekmesinde elle "Restore" düğmesi hâlâ yok (Play'de acknowledge edilmiş paket zaten sunucudadır). (3) RN `sk` tabanında 4 iOS-ayna nöbeti kırmızı (ayarlar 4 parola anahtarı · ilerleme dil · rehber dil · kabuk bilgi-ayna; iOS 61f9f620) — dilim sahiplerinin işi, bu dal dokunmadı.
+
+
+
 ## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
 
 Orkestra ajanı. 16 dal `--no-ff` alındı (sıra aşağıda); ürün kodu yazılmadı — yalnız merge, birleşim etkileşimi onarımı (A-8 ↔ A-10 merge commit'i `69ce426` içinde + 3 `fix(merge)` commit'i; her biri dalın kendi DURUM tarifiyle), üç orkestra düzeltmesi. `node_modules` = `RN-birlesim2`den APFS klonu (`yarn.lock` aynı; hiçbir dal `package.json`/`yarn.lock`/`android/`a dokunmadı).
