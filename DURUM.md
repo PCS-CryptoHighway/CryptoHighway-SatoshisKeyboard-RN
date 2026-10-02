@@ -1,5 +1,34 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-02 · RN-5 dalgası — Android Server-3'e uydu (dal `sk-dalga5` ← `origin/sk` @ `92082f3`, worktree `RN-dalga5`; Opus 5.5 · High)
+
+Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kardeşler: **Server `sk` @ 3eab805d** (Server-3: Play paket + KARAR 36 + S2-b'/S2-k/S5-a'/S5-c'/S6; Rewards sanal $) · **iOS `sk` @ 8b18c89e**. `node_modules` = `RN-dalga4`ten APFS klonu (`yarn.lock`/`package.json` aynı).
+
+| # | İş | Yapılan | Commit |
+|---|---|---|---|
+| 1 | `sk-play-para` (83b6fb8) birleşimi | `--no-ff`; tek çakışma DURUM → iki bölüm de kaldı (PLAY-PARA bölümü aşağıda) | `acada33` |
+| 2a | A-16 `PaketSekmesi` "Owned" | Kataloğun kullanıcıya özel `owned`ı (Server `sk-play-paket`) → Starter + raf paketi iOS `starterOwned`/`packOwned` gibi kalıcı **✓ OWNED** (cyan, basılamaz, fiyat yok); Genesis kartında iOS'ta da yok. `ALREADY_OWNED` gelirse katalog yeniden okunur. Yeni anahtar `purchase.cta.owned` dil tablosuna **iOS'tan** (195 anahtar). Mağaza aynası Server 3eab805d'den yeniden üretildi; üretici yanıt-eki `owned`ı da okur (`select`te yok) | `eb49b4e` |
+| 2b | `settlementAt` | `OrderStandings.settlementAt?: string \| null`; `ALANLAR.orders.standings` += `settlementAt`, `TIP_LISTE_BAGI` artık `Omit`siz; "Server göndermez" testi **tersine** (Server gönderir); `null` → aciliyet kartı yok (yeni test). Lonca `server-sekil.json` + dil Server 3eab805d / iOS 8b18c89e'den | `eb49b4e` |
+| 3 | KARAR 36 bağlama sheet'i | YENİ `src/sk/hesap/SkHesapBaglaSheet`: yalnız **Apple** (bayrak `SK_APPLE_OAUTH_ENABLED` + Android) ve **Google**; **e-posta seçeneği YOK**; tek bağlama yolu uyanışın `servisler.cuzdanBagla`sı (Firebase bağlama → `POST /sk/wallet/link`), hata "bağlandı" demez. `cuzdanBagla` başarıdan sonra **`/sk/wallet`ı yeniden okur** (okunamazsa bağlama cevabı kalır). Neden satırı Server'ın tek cümlesi (`hesap/dil.json`, EN/TR = Server `i18n/{en,tr}/paket.json › hata.hesap`; test ölçer). **RN'de KARAR 36 kapısına düşen tek uç `POST /sk/packs/open`** (görev claim · seri claim · forge · trial replay RN'de çağrılmıyor — ölçüldü): 409 `ACCOUNT_REQUIRED` → sheet; bağlanınca bakiye + paket listesi yeniden okunur, açılış kendiliğinden TEKRARLANMAZ (para). Paket sözleşmesi Server-3'e: gövdede isteğe bağlı `gift`, DTO'larda `gift`, bakiyede `keyUnits` (okunmuyor; iOS da okumuyor), `ACCOUNT_REQUIRED` artık `sk-ilerleme/hesap.ts`ten | `79f32e3` |
+| 4 | Server-3 hata kodları | Ölçüm (RN'in çağırdığı uçlar): **KEYBOARD_CHANGED** (`POST /sk/terminal/positions`, S2-b') RN'de "ulaşılamadı" okunuyordu → yeni `klavyeDegisti` + EN/TR satır (`terminal/dil/yerli.json`, Server cümlesinden). Zaten tanınan: `TRIAL_IN_RANKED` · `MARGIN_TOO_SMALL` (terminal) · `ALREADY_OWNED` (PLAY-PARA `teslimKarari`). **Çağrılmayan uçlar (RN'de yok):** `GIFT_PACK_*` (RN hediye açmaz) · `COPY_BLOCKED`/`NOTHING_TO_COPY` (`/board/:id/copy`) · `DUEL_LIVE` (arena) | `3949d98` |
+| + | Kardeş kayması (dal kaynaklı değil) | iOS 8b18c89e "P1X → Virtual $" + Server ⓘ (packs += "Gift pack", KEYS ücret/iade satırları) altı aynayı kırmıştı → üreticiler koştu, elle metin yok: kabuk ⓘ (135 EN sayfa) · sefer · sezon · rehber · defterler · ilerleme; terminal aynası 8b18c89e/3eab805d'ye sabitlendi (`perps.rules.ts` gövdesi aynı, köken satırı). İki test kaynağa uydu: sayfa 134 → 135, Streak Hub bekleyen satırı "Virtual $" | `f4f3820` |
+| 5 | Saat dilimi (orkestra kapsam eki) | `Europe/Istanbul` uydurması yalnız `RN/` **`main`**deki 1.3 kodunda (`usePushNotification.ts:36`); `sk`de PUSH-ONARIM zaten sökmüştü. Kalan sapma `saatDilimi()`ydı: `UTC`/`GMT`'yi `Etc/`ye çeviriyor, boş değeri ayırmıyordu. Artık **HAM** `RNLocalize.getTimeZone()` (trim) gider; boş/okunamaz → `undefined`, alan **gönderilmez** (cihaz kaydı + tercih yazımı; `TercihYazimi.timezone?`). Server-4 `sk-cihaz` (4811d5b6) `GMT+03:00` · `+03:00` · `UTC` · IANA'yı normalleştirir, okunamayanı 400'ler. Testler: cihaz kaydı 5 ham değer (`UTC` · `GMT+03:00` · `+03:00` · `Europe/Istanbul` · `America/Port-au-Prince`) aynen gider; ayarlar sözleşmesi kardeş Server'da normalleştirici varsa onu, yoksa Server-3 regex'ini ölçer. Mutasyon 2/2 🔴 (Etc/ dönüşümü geri gelir · boşta `Europe/Istanbul` uydurulur). **⚠ Server-4 `sk`ye inene dek** ham `UTC`/ofset Server-3'te 400 alır (önce `UTC` → `Etc/UTC` kurtarılıyordu; ofsetler zaten 400'dü) | `9584091` |
+| + | Server `sk` f7b4404f'ye ilerledi (TR inceleme onayı) | ⓘ aynası yeniden üretildi (8 TR dosyası) | `f573e47` |
+
+**Mutasyon 13/13 🔴** (11 + saat dilimi 2) (her biri geri alındı): mağaza — Starter `sahip={false}` · `if (sahip)` sökülür · `alreadyOwned` tazelemesi sökülür · lonca `settlementAt` listeden düşer (tsc + sözleşme testi) · KARAR 36 — 409→sheet sökülür · bağlanınca paket listesi okunmaz · Apple bayraksız · `/sk/wallet` yeniden okunmaz · TR cümle kayar · `baglandi` çağrılmaz · hata bağlandı sayılır (2 test).
+
+**Ölçüm (son ağaç `f573e47`; kardeşler iOS 8b18c89e · Server f7b4404f):** tsc **0** · jest `Tests: 9 skipped, 1916 passed, 1925 total` → `🟢 jest: kırık 0 · ⚪ ölçülemedi 0` (atlanan 9 = A-9 `uctanUca.yerel`, tabanla aynı) · nöbet `tools/nobetler.sh` **🟢 20 · 🔴 0** · 🟠 1 eslint **64/226** (tavanda, aşılmadı) · ⚪ 2 (`ad_taramasi` — ad listesi bu makinede tanımlı değil; `yol_paritesi` — openapi.json yok, taban kalemi). Ad taraması elle (eklenen satırlar + commit kimliği) **0**. **Gradle** `assembleDebug` **BUILD SUCCESSFUL in 19m 37s** (yük ~220–250) · 926 görev · `app-debug.apk` 79,6 MB, sha256 `6e5f54f3ce825648f832…` (`ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon`; `--stop` YOK; `local.properties` yazılmadı) → `gradlew clean` ✓. Debug APK JS gömmez: native kanıt; JS kanıtı tsc + jest. pre-push kancası ortak kurulu değil (A-0 kararı) → `tools/nobet/pre-push` push'tan önce elle koşuldu.
+
+**ÖLÇÜLEMEDİ:** emülatör kare + M0 yan yana (AVD yok, Reader) · Play sandbox (Owned'ın canlı satın almayla görünmesi) · Apple/Google gerçek bağlama (Firebase canlı; testler sahte istemciyle).
+
+**Açık (bu dalın değil, önerimle):**
+1. **RN'in KENDİ kurduğu "P1X" oyuncu dizeleri (~10 yer: `OdullerEkrani` `… P1X`, `StreakHubEkrani` `+NK P1X`, …)** iOS'la aynı (iOS `RewardService.formattedReward` de "70 P1X"); Server notu iOS K1–K4'ü bekliyor. Öneri: iOS sanal $ çipi `sk`ye inince aynı rol kuralıyla (iOS `SKSanalDolar.metin` biçimi) tek süpürme.
+2. **KEYS ile paket açma + hediye Cosmetic paketi (S2-k)** iki istemcide de yok (iOS da okumuyor) → parite açığı; sözleşmede `okunmayan` olarak işaretli, yeni alan testi haber verir.
+3. Server-4 `sk-cihaz` birleşimi bekleniyor (madde 5).
+4. `RN/` `main`deki 1.3 `usePushNotification` `Europe/Istanbul` uydurması 1.3 hattında duruyor (koruma kuralı: 1.3 yazılmaz) — `sk` etkilenmez.
+
+**İmleç:** `sk-dalga5` itildi (`origin/sk-dalga5`). Sıradaki: orkestra `sk`ye birleştirir (taban `origin/sk` 92082f3 içeride, ff mümkün); Reader: AVD + Play sandbox.
+
 ## 2026-10-02 · RN ayna tazeleme — üretilmiş aynalar yeni kardeş tabanlarına (dal `sk-ayna-tazele` ← `origin/sk` @ `104c411`, + `sk-ci-kardes` 791d637; worktree `RN-ayna-tazele`)
 
 Orkestra çipi. Kardeşler birleşim ölçümünden sonra ilerledi: **iOS 4e6228de → 61f9f620 → 92cf0053** (oturum içinde ana `IOS/` bir commit daha ileri gitti; o commit yalnız `ContentPacks/kazanim-dolabi`, hiçbir RN üreticisi okumuyor — ilerleme çıktısı iki SHA'da da bayt bayt aynı ölçüldü) · **Server 07838f36 → 24b2d3c7**. Her kırık kök kaynağından ölçüldü, üretici koşuldu, elle metin üretilen dosyaya girmedi.
@@ -150,7 +179,6 @@ Ad taraması (eklenen satırlar + commit kimliği/mesajı) **0**. Commit `8c4acf
 **ÖLÇÜLEMEDİ:** Play sandbox (gerçek alım, ikinci alımın Play'de açılmaması, 3 günlük iade) — upload key + internal track Reader'da · emülatör karesi (AVD yok) · gerçek cihazda "Owned"/"zaten sende" metninin görünümü.
 
 **Açık (sahibine, önerimle):** (1) A-16 mağaza `PaketSekmesi`: Server `owned` (sk-play-paket) birleşince "Owned" çizilebilir — `sunucu-aynasi/uret.mjs`i yeniden üret, `owned`ı oku (uydurma yok). (2) A-16 bulgu 3'teki "tek seferlik ürün geri yükleme dışa açık değil": açılış kurtarması onaylanmamış alımı artık kendiliğinden teslim ediyor; Paketler sekmesinde elle "Restore" düğmesi hâlâ yok (Play'de acknowledge edilmiş paket zaten sunucudadır). (3) RN `sk` tabanında 4 iOS-ayna nöbeti kırmızı (ayarlar 4 parola anahtarı · ilerleme dil · rehber dil · kabuk bilgi-ayna; iOS 61f9f620) — dilim sahiplerinin işi, bu dal dokunmadı.
-
 
 
 ## 2026-10-01 · RN-2 birleşim (dal `sk-birlesim3` ← `origin/sk-birlesim2` @ `b3894e1`, worktree `RN-birlesim3`) — 🟢 jest/nöbet kırmızısız, İTİLDİ (onarım turu: orkestra kararları 10-01)
@@ -591,7 +619,6 @@ iOS `SKManipulationEkrani` (Fun › MANIPULATION) + `SKTokenLaunchEkrani` (çekm
 
 **Sıradaki:** orkestra `sk-kayit`i `sk-birlesim2`ye (ya da `sk`ye) birleştirir → dilimler son adımda onu alıp kendi `rotalar.ts`ini doldurur.
 
-
 ## 2026-10-01 · A-2 devamı · `sk:wallet` dürtüsü (dal `sk-ws-cuzdan` ← `origin/sk-birlesim` @ `1891aba`, worktree `RN-ws-cuzdan`)
 
 Birleşimin 🔴1'i kapandı. Server şeması salt okundu (`sk` @ `6df614c7`): `wssOnline.ts` → `{ type: 'sk:wallet', payload: { reason } }`, **bakiye yok**; sebepler `cuzdan.socket.ts` › `SkCuzdanDurtuSebebi` (8). iOS hiçbir dalda `sk:wallet` işlemiyor (grep 0); emsal aynı kalıptaki `clash:changed` (dürtüde oku, yoklama yok).
@@ -716,7 +743,6 @@ Kaynaklar (salt okundu, sabit commit): Server `07838f36` `sk-terminal` modülü 
 
 **İmleç:** A-9 kodu tamam, `origin/sk-terminal`e itildi; `sk`ye birleştirme orkestranın/Reader'ın. Sıradaki: (a) yukarıdaki beş panel (SK·AI · tahta · sohbet · kulvar · token karnesi), (b) A-8 birleşince klavye sanatı, (c) Reader `.env` + giriş + AVD ile kare ↔ iOS `karne/terminal`.
 
-
 ## 2026-09-30 · Dal birleşimi (`sk-birlesim` ← `origin/sk` @ `bdcced8`, worktree `RN-birlesim`)
 
 Altı bitmiş dal `--no-ff` alındı: hijyen `1658802` → rest `486a57c` → ws `ef10a66` → kimlik `52ea5a7` → para `7576a96` → kabuk `0fe04ef`. **Kod çakışması 0**; beşinde yalnız `DURUM.md` çakıştı, iki taraf korundu (her dalın DURUM satırlarından eksik 0; kabuk'un taşıdığı A-0 bölümü HEAD'de birebir vardı, bir kez yazıldı). `sk-kabuk` hijyen + kimlik'i zaten içeriyordu.
@@ -802,7 +828,6 @@ kaynağı: ana `Server/` `sk` @ `13a91769` (salt okundu). `openapi.json`
 **Ölçülemedi:** (1) emülatör/cihaz karesi — Android SDK yok · (2) yerel sunucuda gerçek aç/kapat — Firebase test jetonu yok; kimliksiz her yol 401, bağlı/bağsız ayırt edilemiyor · (3) **gövde sözleşmesi yalnız dokunulan servislerde** (market, signal, wallet, marketplace, roles) doğrulandı; öteki ~140 çağrının gövdesi taranmadı — marketplace örneği gövde kaymasının yol taramasına görünmediğini gösterdi · (4) OpenAPI'den tip üretimi — `openapi.json` (S-A1) yok; tipler elle, kaynak satırlarıyla.
 
 **Taban (değişmedi, A-0'ın):** `tsc` 7 hata, hepsi `@env` tip bildirimi eksik; `__tests__/App.test.tsx` jest dönüşümünde düşüyor. A-1'in eklediği hiçbir dosya yeni `tsc`/eslint hatası üretmiyor; `jest src/services` 18/18.
-
 
 **Ölçülemedi:** emülatör/cihaz karesi (Android SDK yok) · yerel sunucuda
 gerçek pozisyon aç/kapat (Firebase test jetonu yok; kimliksiz her yol 401
