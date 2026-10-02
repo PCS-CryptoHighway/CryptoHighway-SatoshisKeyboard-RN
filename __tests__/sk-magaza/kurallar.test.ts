@@ -152,7 +152,7 @@ describe('H2O kapısı (Server purchase.service.ts:395 ile aynı)', () => {
 
 describe('paketler', () => {
   const p = (key: string, g = `g.${key}`): PaketKatalogSatiri => ({
-    key, appleProductId: `a.${key}`, googleProductId: g, name: key, description: null, gold: 0, itemsJson: [], founderWindowHours: null,
+    key, appleProductId: `a.${key}`, googleProductId: g, name: key, description: null, gold: 0, itemsJson: [], founderWindowHours: null, owned: false,
   });
   it('dinamik raf kurucu + başlangıcı ve Google kimliği olmayanı çizmez', () => {
     expect(dinamikRaf([p('genesis_founder'), p('starter_499'), p('starter_099'), p('pass', '')]).map(x => x.key)).toEqual(['starter_099']);

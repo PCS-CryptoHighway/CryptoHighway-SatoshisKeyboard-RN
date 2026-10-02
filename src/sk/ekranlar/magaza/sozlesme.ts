@@ -1,7 +1,7 @@
 /**
  * Mağazanın Server sözleşmesi (A-16) — okunan uçlar ve OKUNAN ALANLAR.
  *
- * Kaynak Server `sk` @ 07838f36 (salt okundu): `purchase.controller.ts`
+ * Kaynak Server `sk` @ 3eab805d (salt okundu; Server-3 `owned`): `purchase.controller.ts`
  * (paket kataloğu) · `store-offer.service.ts` (Genesis) · `caravan.topup.*`
  * (TOPUP listesi: GOLD + H2O) · `subscription.plan.service.ts` ·
  * `subscription.controller.ts` (`/active`) · `vip.service.ts` ·
@@ -27,6 +27,12 @@ export interface PaketKatalogSatiri {
   /** `[{ itemCode, quantity }]` — sunucu `itemsJson`ı olduğu gibi döner. */
   itemsJson: unknown;
   founderWindowHours: number | null;
+  /**
+   * Server-3 (`sk-play-paket`): oyuncunun bu paketi TAMAMLANMIŞ alımla aldığı
+   * (kullanıcıya özel; tek seferlik paket Play'de artık consume edilmez).
+   * iOS'un Apple yetki listesinden okuduğu "Owned"ın Android kaynağı.
+   */
+  owned: boolean;
 }
 
 /** `GET /store-offers/founder`. `pack` Google kimliği TAŞIMAZ → katalogla `key` üstünden eşlenir. */
@@ -116,7 +122,7 @@ export const A4_UCLARI = [
 
 /** İstemcinin OKUDUĞU alanlar — her biri Server aynasında olmalı. */
 export const OKUNAN_ALANLAR = {
-  paketKatalogu: ['key', 'googleProductId', 'name', 'description', 'gold', 'itemsJson'],
+  paketKatalogu: ['key', 'googleProductId', 'name', 'description', 'gold', 'itemsJson', 'owned'],
   kurucuTeklifi: ['available', 'serverNow', 'windowEndsAt', 'pack'],
   kurucuPaketi: ['key', 'name', 'description', 'gold', 'items'],
   topup: ['id', 'currency', 'amount', 'googleProductId', 'defaultPrice', 'defaultPriceCurrency'],

@@ -2,8 +2,8 @@
  * LONCA TİPLERİ — Server `sk` cevaplarının birebir aynası (A-20).
  *
  * Kaynak SUNUCUDUR, iOS değil: iOS `ClashService.swift` / `OrdersService.swift`
- * ile karşılaştırıldı ve iki yerde iOS'un SUNUCUDAN AYRIŞTIĞI ölçüldü
- * (aşağıda `ClashListeSatiri` ve `OrderStandings.settlementAt`). Her tipin
+ * ile karşılaştırıldı; `ClashListeSatiri`nde iOS'un SUNUCUDAN AYRIŞTIĞI
+ * ölçüldü (`OrderStandings.settlementAt` ayrışması Server-3'te kapandı). Her tipin
  * alan listesi ayrıca bir `const` dizi olarak yazılır; `__tests__/sozlesme.test.ts`
  * onları `sozlesme/server-sekil.json`la (Server kaynağından üretilir)
  * karşılaştırır — bir alan eklenir/silinirse kırmızı yanar.
@@ -106,11 +106,12 @@ export type OrderStandings = {
   lastWin?: OrderLastWin | null;
   crests?: number;
   /**
-   * ⚠ SUNUCU BUGÜN GÖNDERMİYOR (ölçüldü: `OrderStandings` arayüzünde yok).
-   * iOS okur ve yoksa "kapanış aciliyeti" kartını hiç çizmez; Android de aynı.
-   * Alan gelirse kart kendiliğinden açılır — uydurma geri sayım yok.
+   * Server-3 (`sk-orders-settle`, Server `sk` @ 3eab805d): haftanın Convergence
+   * kesim anı (ISO 8601, UTC) — `convergenceSettlementAt(weekKey)`. `null` =
+   * sunucu türetemedi → "kapanış aciliyeti" kartı çizilmez (iOS ile aynı);
+   * uydurma geri sayım yok. `available:false`ta alan yok.
    */
-  settlementAt?: string;
+  settlementAt?: string | null;
 };
 
 export type SaluteAllowance = { cap: number; earned: number; spent: number; remaining: number; lfaRunsToday: number };
@@ -152,8 +153,7 @@ export const ALANLAR = {
     durtu: ['userId', 'clashId', 'reason', 'turn', 'status'],
   },
   orders: {
-    /** `settlementAt` bilerek DIŞARIDA: sunucuda yok (yukarıdaki not). */
-    standings: ['available', 'weekKey', 'orders', 'me', 'feed', 'vanguard', 'lastWin', 'crests'],
+    standings: ['available', 'weekKey', 'settlementAt', 'orders', 'me', 'feed', 'vanguard', 'lastWin', 'crests'],
     me: ['order', 'points', 'rank'],
     lastWin: ['weekKey', 'order'],
     standing: ['order', 'points', 'members', 'perCapita'],
@@ -183,7 +183,7 @@ export const TIP_LISTE_BAGI: [
   Ayni<ClashKuyruk, typeof ALANLAR.clash.kuyruk>,
   Ayni<ClashKuyrugaGir, typeof ALANLAR.clash.kuyrugaGir>,
   Ayni<ClashDurtu, typeof ALANLAR.clash.durtu>,
-  Ayni<Omit<OrderStandings, 'settlementAt'>, typeof ALANLAR.orders.standings>,
+  Ayni<OrderStandings, typeof ALANLAR.orders.standings>,
   Ayni<OrderMe, typeof ALANLAR.orders.me>,
   Ayni<OrderLastWin, typeof ALANLAR.orders.lastWin>,
   Ayni<OrderStanding, typeof ALANLAR.orders.standing>,

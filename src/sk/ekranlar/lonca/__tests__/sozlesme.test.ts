@@ -38,8 +38,9 @@ describe('1 · alan listeleri = Server', () => {
     expect(sirala(rn)).toEqual(sirala(server));
   });
 
-  test('iOS `settlementAt` okur, Server göndermez (ölçülen ayrışma; gelirse bu test haber verir)', () => {
-    expect(sekil.orders.standings).not.toContain('settlementAt');
+  test('Server-3 `settlementAt` gönderir (iOS da okur; ayrışma kapandı — giderse bu test haber verir)', () => {
+    expect(sekil.orders.standings).toContain('settlementAt');
+    expect(ALANLAR.orders.standings).toContain('settlementAt');
   });
 
   test('iOS `GET /clashes`i maç görünümü sanar; Server yalnız özet döner (ölçülen ayrışma)', () => {

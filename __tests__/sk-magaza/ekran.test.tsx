@@ -58,10 +58,14 @@ jest.mock('../../src/hook/subscription/useSubscriptionController', () => ({
 
 // ── okuma servisi + envanter ────────────────────────────────────────────
 type O = { durum: string; veri?: unknown };
+let mockKatalogOkuma = 0;
 const mockServis: Record<string, O | (() => Promise<unknown>)> = {};
 jest.mock('../../src/sk/ekranlar/magaza/servis', () => ({
   topuplar: async (p: string) => mockServis[`topup-${p}`],
-  paketKatalogu: async () => mockServis.katalog,
+  paketKatalogu: async () => {
+    mockKatalogOkuma++;
+    return mockServis.katalog;
+  },
   kurucuTeklifi: async () => mockServis.kurucu,
   vipDurumu: async () => mockServis.vip ?? { durum: 'tamam', veri: { available: false } },
   siraDurumu: async () => mockServis.sira ?? { durum: 'tamam', veri: { available: false } },
@@ -179,10 +183,10 @@ beforeEach(() => {
   mockServis.katalog = {
     durum: 'tamam',
     veri: [
-      { key: 'genesis_founder', googleProductId: 'pack.founder.g', name: 'Genesis Pack', description: null, gold: 10000, itemsJson: [] },
-      { key: 'starter_499', googleProductId: 'pack.starter.google', name: 'Starter Pack', description: null, gold: 0, itemsJson: [] },
-      { key: 'season_2__premium_pass', googleProductId: 'pass.s2.g', name: 'Season 2 Pass', description: 'Access', gold: 0, itemsJson: [] },
-      { key: 'noplay', googleProductId: '', name: 'No Play', description: null, gold: 0, itemsJson: [] },
+      { key: 'genesis_founder', googleProductId: 'pack.founder.g', name: 'Genesis Pack', description: null, gold: 10000, itemsJson: [], owned: false },
+      { key: 'starter_499', googleProductId: 'pack.starter.google', name: 'Starter Pack', description: null, gold: 0, itemsJson: [], owned: false },
+      { key: 'season_2__premium_pass', googleProductId: 'pass.s2.g', name: 'Season 2 Pass', description: 'Access', gold: 0, itemsJson: [], owned: false },
+      { key: 'noplay', googleProductId: '', name: 'No Play', description: null, gold: 0, itemsJson: [], owned: false },
     ],
   };
   mockServis.kurucu = { durum: 'tamam', veri: { available: false, serverNow: '2026-10-01T00:00:00.000Z' } };
@@ -214,7 +218,7 @@ describe('sekmeler ve tek dinleyici', () => {
   });
   it('ekonomi sözleşmesi vitrinde; ⓘ rehberi açar; Terms/Privacy yolları', async () => {
     const k = await ciz(<MagazaEkrani />);
-    expect(metin(bul(k, 'magaza-ekonomi-sozlesmesi'))).toMatch(/P1X/);
+    expect(metin(bul(k, 'magaza-ekonomi-sozlesmesi'))).toMatch(/Virtual \$/);
     await bas(k, 'magaza-rehber-ac');
     expect(bul(k, 'magaza-rehber')).toBeTruthy();
     await bas(k, 'magaza-kosullar');
@@ -338,12 +342,44 @@ describe('paket sekmesi', () => {
     expect(varMi(k, 'magaza-paket-noplay')).toBe(false);
     expect(varMi(k, 'magaza-kurucu')).toBe(false);
   });
-  it('dinamik paketin fiyatı yoksa "Connecting…" + kapalı; "Owned" hiçbir yerde uydurulmaz', async () => {
+  it('dinamik paketin fiyatı yoksa "Connecting…" + kapalı; sunucu owned:false iken "Owned" çizilmez', async () => {
     const k = await paketAc();
     expect(kapaliMi(k, 'magaza-paket-season_2__premium_pass-dugme')).toBe(true);
     expect(metin(tus(k, 'magaza-paket-season_2__premium_pass-dugme'))).toBe('Connecting…');
     expect(varMi(k, 'magaza-paket-season_2__premium_pass-dugme-hazir-degil')).toBe(true);
     expect(k.root.findAll(n => typeof n.props.children === 'string' && /Owned/i.test(n.props.children))).toHaveLength(0);
+  });
+  it('sunucu owned:true (Server-3) → Starter ve raf paketi kalıcı "OWNED", fiyat yok, basılamaz (iOS starterOwned/packOwned)', async () => {
+    const veri = (mockServis.katalog as O).veri as Array<Record<string, unknown>>;
+    mockServis.katalog = {
+      durum: 'tamam',
+      veri: veri.map(p => (p.key === 'starter_499' || p.key === 'season_2__premium_pass' ? { ...p, owned: true } : p)),
+    };
+    mockIap.storeProducts = { 'pack.starter.google': { displayPrice: '$4.99' }, 'pass.s2.g': { displayPrice: '$9.99' } };
+    const k = await paketAc();
+    for (const id of ['magaza-baslangic-dugme', 'magaza-paket-season_2__premium_pass-dugme']) {
+      expect(metin(tus(k, id))).toBe('OWNED');
+      expect(kapaliMi(k, id)).toBe(true);
+      expect(varMi(k, `${id}-hazir-degil`)).toBe(false);
+    }
+    expect(k.root.findAll(n => typeof n.props.children === 'string' && /\$4\.99|\$9\.99/.test(n.props.children))).toHaveLength(0);
+  });
+  it('yalnız owned:true olan paket "OWNED"; öteki fiyatını korur', async () => {
+    const veri = (mockServis.katalog as O).veri as Array<Record<string, unknown>>;
+    mockServis.katalog = { durum: 'tamam', veri: veri.map(p => (p.key === 'starter_499' ? { ...p, owned: true } : p)) };
+    mockIap.storeProducts = { 'pack.starter.google': { displayPrice: '$4.99' }, 'pass.s2.g': { displayPrice: '$9.99' } };
+    const k = await paketAc();
+    expect(metin(tus(k, 'magaza-baslangic-dugme'))).toBe('OWNED');
+    expect(metin(tus(k, 'magaza-paket-season_2__premium_pass-dugme'))).toBe('$9.99');
+    expect(kapaliMi(k, 'magaza-paket-season_2__premium_pass-dugme')).toBe(false);
+  });
+  it('sunucu ALREADY_OWNED (alreadyOwned) → katalog yeniden okunur (Owned taze çizilsin)', async () => {
+    await paketAc();
+    const once = mockKatalogOkuma;
+    const son = mockIapCagrilari[mockIapCagrilari.length - 1];
+    await act(async () => (son.onOutcome as (o: unknown) => void)({ kind: 'alreadyOwned', productId: 'pack.starter.google' }));
+    await act(async () => undefined);
+    expect(mockKatalogOkuma).toBeGreaterThan(once);
   });
   it('Genesis açık: kart + sunucu saatiyle sayaç; Google ürünü katalogdan key ile', async () => {
     mockServis.kurucu = {

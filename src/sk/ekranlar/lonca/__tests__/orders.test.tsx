@@ -156,6 +156,13 @@ describe('dürüstlük yasaları', () => {
     expect(metinVar(b.r, 'CLOSES IN 9H')).toBe(true);
     expect(metinVar(b.r, 'the Still Hand are %10 behind — hold the line, the week closes soon.')).toBe(true);
   });
+
+  test('aciliyet: Server-3 `settlementAt: null` (türetilemedi) → kart YOK, uydurma geri sayım yok', async () => {
+    ag.yanitlar['GET /orders/standings'] = { data: standings({ settlementAt: null }) };
+    const { r } = await ac();
+    expect(var_(r, 'orders-aciliyet')).toBe(false);
+    expect(metinVar(r, 'HOLD THE CREST')).toBe(false);
+  });
 });
 
 describe('Vanguard', () => {

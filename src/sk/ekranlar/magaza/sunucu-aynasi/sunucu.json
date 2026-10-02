@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 07838f36",
+  "kaynak": "Server sk @ 3eab805d",
   "uretici": "src/sk/ekranlar/magaza/sunucu-aynasi/uret.mjs",
   "paketKatalogu": [
     "key",
@@ -9,7 +9,8 @@
     "description",
     "gold",
     "itemsJson",
-    "founderWindowHours"
+    "founderWindowHours",
+    "owned"
   ],
   "kurucuTeklifi": [
     "available",
@@ -53,6 +54,7 @@
   "siraDurumu": [
     "available",
     "weekKey",
+    "settlementAt",
     "orders",
     "me",
     "feed",

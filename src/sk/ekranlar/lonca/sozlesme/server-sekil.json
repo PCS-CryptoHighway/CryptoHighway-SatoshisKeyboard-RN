@@ -111,6 +111,7 @@
     "standings": [
       "available",
       "weekKey",
+      "settlementAt",
       "orders",
       "me",
       "feed",

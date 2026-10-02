@@ -9,11 +9,11 @@
  * (yalnız Apple kimliği taşır) katalogda `key` ile eşlenir; Google kimliği
  * olmayan paket Android'de satılamaz → dinamik rafta çizilmez.
  *
- * ⚠ ANDROID'DE SAHİPLİK BİLİNMEZ (ölçüldü): iOS "Owned"ı Apple yetki
- *   listesinden okur; Play'de paket CONSUME edilir (A-4 `tuketilebilirMi`)
- *   ve sunucu kataloğu kullanıcıya özel sahiplik döndürmez. "Owned" uydurulmaz;
- *   ikinci alımda sunucu `delivered:false` der ve A-4 "zaten senin" söyler.
- *   Server add-only isteği DURUM'da.
+ * SAHİPLİK SUNUCUDAN (Server-3 `sk-play-paket`, RN-5): iOS "Owned"ı Apple
+ *   yetki listesinden okur; Android'de tek kaynak kataloğun kullanıcıya özel
+ *   `owned` alanıdır (paket artık Play'de consume edilmez, PLAY-PARA). Sahip
+ *   olunan Starter ve raf paketi iOS gibi kalıcı "✓ Owned" çizer, düğme kapalı.
+ *   Sunucu `ALREADY_OWNED` derse (eski cihaz/önbellek) katalog yeniden okunur.
  * ⚠ GERİ YÜKLE DÜĞMESİ YOK (ölçüldü): A-4 tek seferlik ürünler için bir
  *   geri yükleme işlevi dışarı açmıyor; ölü düğme çizilmez. A-4 bulgusu DURUM'da.
  */
@@ -71,6 +71,8 @@ export const PaketSekmesi: React.FC = () => {
     if (zaman.current) clearTimeout(zaman.current);
   }, []);
   const onOutcome = (o: IAPOutcome) => {
+    // Sunucu "zaten sende" dediyse katalog bayat: yeniden oku → "Owned" çizilir.
+    if (o.kind === 'alreadyOwned') tazele();
     if (o.kind !== 'delivered') return;
     tazele();
     setTeslim(o.productId);
@@ -133,6 +135,7 @@ export const PaketSekmesi: React.FC = () => {
         <SatinAlDugmesi
           testID="magaza-baslangic-dugme"
           fiyat={fiyat(baslangic?.googleProductId)}
+          sahip={!!baslangic?.owned}
           bekliyor={!!baslangic?.googleProductId && iap.processingSku === baslangic.googleProductId}
           mesgul={iap.isProcessing}
           onAl={() => baslangic?.googleProductId && iap.requestPurchase(baslangic.googleProductId)}
@@ -152,6 +155,7 @@ export const PaketSekmesi: React.FC = () => {
           key={p.key}
           paket={p}
           fiyat={fiyat(p.googleProductId)}
+          sahip={p.owned === true}
           bekliyor={iap.processingSku === p.googleProductId}
           mesgul={iap.isProcessing}
           teslim={teslim === p.googleProductId}
@@ -164,11 +168,31 @@ export const PaketSekmesi: React.FC = () => {
 
 // ── Ortak satın alma düğmesi (amber, fiyat yalnız Play'den) ──────────────
 
-const SatinAlDugmesi: React.FC<{ testID: string; fiyat: string; bekliyor: boolean; mesgul: boolean; onAl: () => void }> = ({
-  testID, fiyat, bekliyor, mesgul, onAl,
-}) => {
+const SatinAlDugmesi: React.FC<{
+  testID: string;
+  fiyat: string;
+  /** Sunucu `owned` — iOS `starterOwned`/`packOwned`: kalıcı "✓ Owned", basılamaz. */
+  sahip: boolean;
+  bekliyor: boolean;
+  mesgul: boolean;
+  onAl: () => void;
+}> = ({ testID, fiyat, sahip, bekliyor, mesgul, onAl }) => {
   const r = useTema().renk;
   const hazir = fiyatHazirMi(fiyat);
+  if (sahip) {
+    return (
+      <MDugme
+        testID={testID}
+        etiket={mT('purchase.cta.owned')}
+        ikon="checkmark.seal.fill"
+        dolgu={alfa(r.brandCyan, 0.12)}
+        cerceve={alfa(r.brandCyan, 0.35)}
+        murekkep={r.brandCyan}
+        kapali
+        onPress={onAl}
+      />
+    );
+  }
   return (
     <>
       <MDugme
@@ -267,11 +291,12 @@ const KurucuKarti: React.FC<{
 const DinamikKart: React.FC<{
   paket: PaketKatalogSatiri;
   fiyat: string;
+  sahip: boolean;
   bekliyor: boolean;
   mesgul: boolean;
   teslim: boolean;
   onAl: () => void;
-}> = ({ paket, fiyat, bekliyor, mesgul, teslim, onAl }) => {
+}> = ({ paket, fiyat, sahip, bekliyor, mesgul, teslim, onAl }) => {
   const r = useTema().renk;
   const icerik = paketIcerikSatiri(paket.gold, paket.itemsJson);
   return (
@@ -289,7 +314,7 @@ const DinamikKart: React.FC<{
           <MPaketSatiri key={i.itemCode} metin={esyaSatiri(i)} renk={r.brandCyan} />
         ))}
       </View>
-      <SatinAlDugmesi testID={`magaza-paket-${paket.key}-dugme`} fiyat={fiyat} bekliyor={bekliyor} mesgul={mesgul} onAl={onAl} />
+      <SatinAlDugmesi testID={`magaza-paket-${paket.key}-dugme`} fiyat={fiyat} sahip={sahip} bekliyor={bekliyor} mesgul={mesgul} onAl={onAl} />
       {teslim ? (
         <TeslimRozeti
           testID={`magaza-paket-${paket.key}-teslim`}

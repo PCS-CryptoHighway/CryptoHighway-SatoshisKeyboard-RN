@@ -62,6 +62,12 @@ const anahtarlar = govde => {
 
 const kontrolcu = oku('src/features/purchase/purchase.controller.ts');
 const katalog = anahtarlar(bul('paket kataloğu select', kontrolcu, /getPackCatalogHandler[\s\S]*?select:\s*\{([\s\S]*?)\}/));
+// Server-3 (sk-play-paket): select'e ek olarak kullanıcıya özel `owned` yanıtta
+// `visible.map(p => ({ ...p, owned: … }))` ile eklenir — onu da say.
+const katalogEki = anahtarlar(
+  bul('paket kataloğu yanıt eki', kontrolcu, /getPackCatalogHandler[\s\S]*?visible\.map\(p => \(\{ \.\.\.p, ([\s\S]*?)\}\)\)/),
+);
+katalog.push(...katalogEki.filter(a => !katalog.includes(a)));
 
 const teklif = oku('src/features/store-offer/store-offer.service.ts');
 const teklifGovde = bul('FounderOfferResult', teklif, /export interface FounderOfferResult \{([\s\S]*?)\n\}/);
