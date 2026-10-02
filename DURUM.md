@@ -1,5 +1,14 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-03 · RN-6 — sanal $ tek kural (KARAR 52 R1–R2) + RN'in kendi P1X dizeleri (dal `sk-dalga6` ← `origin/sk-dalga5` @ `0a4292c`, worktree `RN-dalga6`; Opus 5.5 · High)
+
+Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Vektörler Server `origin/sk-sanal-dolar` 07a913da.
+
+**Alt adımlar (kesinti kuralı):**
+1. ✅ Tek biçimleyici `src/sk/para/sanalDolar.ts` (`metin` · `isaretli` · `kisa` · `p1xMetni` · `p1xIsaretli`, `dil` zorunlu) + test: ortak vektör aynası (Server dosyasıyla bayt bayt; `../Server` yoksa ⚪) + Node Intl'e karşı 20.000 girdi × 2 dil × 3 biçim BİREBİR (jest 54/54).
+
+**İmleç:** alt adım 2 — üç eski kopyanın (`sk/terminal` · `sk/piyasa` · `sk/uyanis/cekirdek` `bicim.ts`) para işlevleri kalkar, çağıranlar `dil` ile tek modüle geçer.
+
 ## 2026-10-02 · RN-5 dalgası — Android Server-3'e uydu (dal `sk-dalga5` ← `origin/sk` @ `92082f3`, worktree `RN-dalga5`; Opus 5.5 · High)
 
 Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kardeşler: **Server `sk` @ 3eab805d** (Server-3: Play paket + KARAR 36 + S2-b'/S2-k/S5-a'/S5-c'/S6; Rewards sanal $) · **iOS `sk` @ 8b18c89e**. `node_modules` = `RN-dalga4`ten APFS klonu (`yarn.lock`/`package.json` aynı).
