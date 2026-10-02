@@ -38,10 +38,19 @@ export const aTf = (anahtar: string, varsayilan: string, ...degerler: Array<stri
 export const ayarYereli = (): string => (skDil() === 'tr' ? 'tr-TR' : 'en-US');
 
 /**
- * Server `timezoneSchema` IANA `Bölge/Yer` ister; `UTC`/`GMT` aynı bölgenin `Etc/` adıdır.
+ * Cihazın saat dilimi — işletim sisteminin HAM değeri (`RNLocalize.getTimeZone()`;
+ * iOS `TimeZone.current.identifier` ile aynı kural). İstemci dönüştürmez,
+ * varsayılan UYDURMAZ: `GMT+03:00` · `+03:00` · `UTC` · IANA hepsini Server
+ * `timezoneSchema` normalleştirir (Server-4 `sk-cihaz` 4811d5b6; okunamayan
+ * değer 400). Okunamazsa `undefined` → çağıran alanı GÖNDERMEZ.
  * Tek kural: tercih yazımı (A-15) ve cihaz kaydı (`usePushNotification`) bunu okur.
  */
-export const saatDilimi = (): string => {
-  const tz = RNLocalize.getTimeZone();
-  return /^(UTC|GMT)$/.test(tz) ? `Etc/${tz}` : tz;
+export const saatDilimi = (): string | undefined => {
+  let tz: unknown;
+  try {
+    tz = RNLocalize.getTimeZone();
+  } catch {
+    return undefined;
+  }
+  return typeof tz === 'string' && tz.trim().length > 0 ? tz.trim() : undefined;
 };

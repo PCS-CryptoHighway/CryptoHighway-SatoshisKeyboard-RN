@@ -44,7 +44,6 @@ const UID = 'oyuncu-1';
 const TOKEN = 'fcm-tok-1';
 /** Server `utils/time.ts` › `localeSchema` · `timezoneSchema` (birebir). */
 const SERVER_LOCALE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
-const SERVER_TIMEZONE = /^[A-Za-z_]+\/[A-Za-z_]+(?:\/[A-Za-z_]+)?$/;
 
 const Olcer = ({ uid }: { uid?: string }) => {
   usePushNotification(uid);
@@ -154,17 +153,18 @@ test('açılışta sistem izin diyaloğu açılmaz (istek yalnız primer\'dan)',
   r.unmount();
 });
 
-test('saat dilimi uydurulmaz (UTC → Europe/Istanbul değil)', async () => {
-  // Ölçüm `timezone: 'UTC'` bekliyordu; ham `UTC` Server `timezoneSchema`ya
-  // takılır (A-15 sözleşme testi ölçtü) → kayıt 400 düşerdi. Tek kural
-  // (KARAR 29(d)): A-15'in `saatDilimi()`si — aynı bölgenin IANA adı `Etc/UTC`.
-  casuslar.push(jest.spyOn(RNLocalize, 'getTimeZone').mockReturnValue('UTC'));
-  const r = await kur();
-  const { timezone } = (registerDevice as jest.Mock).mock.calls[0][0];
-  expect(timezone).toBe('Etc/UTC');
-  expect(timezone).toMatch(SERVER_TIMEZONE);
-  r.unmount();
-});
+test.each(['UTC', 'GMT+03:00', '+03:00', 'Europe/Istanbul', 'America/Port-au-Prince'])(
+  'saat dilimi HAM gider, dönüştürülmez/uydurulmaz: %s',
+  async ham => {
+    // Orkestra 10-02 + Server-4 `sk-cihaz` (4811d5b6): sunucu `GMT+03:00` /
+    // `+03:00` / `UTC` / IANA hepsini normalleştirir; istemci dokunmaz
+    // (iOS `TimeZone.current.identifier` ile aynı kural).
+    casuslar.push(jest.spyOn(RNLocalize, 'getTimeZone').mockReturnValue(ham));
+    const r = await kur();
+    expect((registerDevice as jest.Mock).mock.calls[0][0].timezone).toBe(ham);
+    r.unmount();
+  },
+);
 
 test('saat dilimi okunamazsa alan GÖNDERİLMEZ (uydurulmaz)', async () => {
   casuslar.push(jest.spyOn(RNLocalize, 'getTimeZone').mockReturnValue(''));

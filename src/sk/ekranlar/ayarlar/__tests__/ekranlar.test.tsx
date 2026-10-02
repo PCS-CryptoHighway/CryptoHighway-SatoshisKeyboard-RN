@@ -101,7 +101,7 @@ beforeEach(() => {
   mockAuth.currentUser = null;
   s.rizaOku.mockResolvedValue(RIZA_YOK);
   s.tercihleriOku.mockResolvedValue(TERCIH);
-  s.tercihleriYaz.mockImplementation(async g => ({ userId: 'u1', ...g }));
+  s.tercihleriYaz.mockImplementation(async g => ({ userId: 'u1', timezone: TERCIH.timezone, ...g }));
   iz.izinDurumu.mockResolvedValue('izinli');
 });
 afterEach(async () => {

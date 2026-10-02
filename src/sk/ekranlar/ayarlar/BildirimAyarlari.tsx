@@ -128,11 +128,12 @@ export const BildirimAyarlari: React.FC = () => {
     if (!yuklendi.current) return;
     const { push: p, secili: s, sunucu } = son.current;
     kirli.current = false;
+    const tz = saatDilimi();
     try {
       const v = await tercihleriYaz({
         pushEnabled: p,
         locale: ayarYereli(),
-        timezone: saatDilimi(),
+        ...(tz ? { timezone: tz } : {}),
         allowedTopics: kaydedilecekKonular(s, sunucu),
       });
       if (v?.allowedTopics) son.current.sunucu = v.allowedTopics;

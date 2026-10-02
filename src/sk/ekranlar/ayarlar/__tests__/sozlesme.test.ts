@@ -89,22 +89,34 @@ kosulluBlok(serverVar, 'Server')('A-15 Server şekilleri (canlı kaynak, salt ok
     expect(alanlar).toEqual(['pushEnabled', 'locale', 'timezone', 'allowedTopics']);
   });
 
-  it('locale ve timezone RN değerleri Server regex’inden geçer', () => {
+  it('locale ve timezone: RN HAM değeri gönderir; Server şeması kabul eder (Server-3 regex ya da Server-4 normalleştirici)', () => {
     const s = sOku('src/utils/time.ts');
-    const rx = (ad: string) => {
-      const m = s.match(new RegExp(`${ad} = z[\\s\\S]*?\\.regex\\(\\s*/(.+?)/,`));
-      expect(m).not.toBeNull();
-      return new RegExp(m![1]);
-    };
-    const yerel = rx('localeSchema');
-    expect(yerel.test('en-US')).toBe(true);
-    expect(yerel.test('tr-TR')).toBe(true);
-    const dilim = rx('timezoneSchema');
-    expect(dilim.test(saatDilimi())).toBe(true);
     const lokal = require('react-native-localize');
-    lokal.getTimeZone.mockReturnValueOnce('UTC');
-    expect(dilim.test(saatDilimi())).toBe(true); // "UTC" → "Etc/UTC"
-    expect(dilim.test('UTC')).toBe(false); // ham hâli reddedilirdi
+    // RN dönüştürmez, uydurmaz: ne gelirse o (boşsa alan yok).
+    for (const ham of ['Europe/Istanbul', 'UTC', 'GMT+03:00', '+03:00']) {
+      lokal.getTimeZone.mockReturnValueOnce(ham);
+      expect(saatDilimi()).toBe(ham);
+    }
+    lokal.getTimeZone.mockReturnValueOnce('');
+    expect(saatDilimi()).toBeUndefined();
+    if (s.includes('export const normalizeTimezone')) {
+      // Server-4 (`sk-cihaz` 4811d5b6): ofset + IANA + UTC normalleşir; okunamayan 400.
+      const eski = new RegExp(s.match(/const ESKI_TZ = \/(.+?)\/;/)![1]);
+      const ofset = new RegExp(s.match(/const OFSET_TZ = \/(.+?)\/i;/)![1], 'i');
+      const kabul = (tz: string) => eski.test(tz) || ofset.test(tz) || (() => {
+        try { return Intl.DateTimeFormat('en-US', { timeZone: tz }).resolvedOptions().timeZone.length > 0; } catch { return false; }
+      })();
+      for (const ham of ['Europe/Istanbul', 'UTC', 'GMT+03:00', '+03:00', 'GMT']) expect(kabul(ham)).toBe(true);
+      expect(s).toMatch(/timezoneSchema = z\.string\(\)\.transform/);
+      expect(s).toMatch(/localeSchema = z\.string\(\)\.transform/);
+    } else {
+      // Server-3: eski regex — IANA `Bölge/Yer` geçer; ham `UTC`/ofset 400 alır
+      // (Server-4 birleşene dek bilinen açık; RN yine uydurmaz).
+      const rx = (ad: string) => new RegExp(s.match(new RegExp(`${ad} = z[\\s\\S]*?\\.regex\\(\\s*/(.+?)/,`))![1]);
+      expect(rx('localeSchema').test('en-US')).toBe(true);
+      expect(rx('localeSchema').test('tr-TR')).toBe(true);
+      expect(rx('timezoneSchema').test('Europe/Istanbul')).toBe(true);
+    }
   });
 
   it('rıza kaynağı Server CONSENT_SOURCES içinde; gövdeler `{ data }` sarmalı', () => {

@@ -31,7 +31,8 @@ export type Tercih = {
   allowedTopics: string[];
 };
 
-export type TercihYazimi = Omit<Tercih, 'userId'>;
+/** `timezone` okunamazsa gönderilmez (uydurma yok; Server zorunlu sayar → 400, ekran hatayı söyler). */
+export type TercihYazimi = Omit<Tercih, 'userId' | 'timezone'> & { timezone?: string };
 
 /** Server `marketing-consent.service.ts › ConsentState`. Metin sürümü SUNUCUDAN. */
 export type RizaDurumu = {
