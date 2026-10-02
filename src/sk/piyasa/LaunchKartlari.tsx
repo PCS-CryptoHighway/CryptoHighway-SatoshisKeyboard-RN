@@ -15,6 +15,7 @@ import { useTema } from '../tema';
 import { his } from '../kabuk/his';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import * as B from './bicim';
+import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
 import { piyasaT } from './metin';
 import { hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
@@ -89,7 +90,7 @@ const AkisSatiri: React.FC<{ k: LansmanKarti; secili: boolean; sec: () => void; 
       </View>
       <View style={stiller.satir8}>
         <PYazi rol="satirMetni" renk={t.renk.metin} rakam>
-          {`${piyasaT('sk.m3.piyasa.mcap', 'MCAP')} ${B.dolar(k.marketCapUsd)}`}
+          {`${piyasaT('sk.m3.piyasa.mcap', 'MCAP')} ${dolarMetni(k.marketCapUsd, seciliParaDili())}`}
         </PYazi>
         <PYazi testID={`sk-launch-holders-${k.id}`} rol="etiket" renk={t.renk.soluk} rakam>
           {`${k.holders} ${piyasaT('sk.m3.piyasa.holders', 'HOLDERS')}`}
@@ -199,7 +200,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
       </View>
       <View style={stiller.satirUst}>
         <Sutun anahtar="sk.m3.piyasa.detay.fiyat" varsayilan="PRICE" deger={B.dolarFiyat(d?.curve.priceUsd ?? kart.priceUsd)} bilgi="launch.curve" />
-        <Sutun anahtar="sk.m3.piyasa.mcap" varsayilan="MCAP" deger={B.dolar(kart.marketCapUsd)} />
+        <Sutun anahtar="sk.m3.piyasa.mcap" varsayilan="MCAP" deger={dolarMetni(kart.marketCapUsd, seciliParaDili())} />
         <Sutun testID="sk-launch-detay-holders" anahtar="sk.m3.piyasa.holders" varsayilan="HOLDERS" deger={String(kart.holders)} />
       </View>
 
@@ -209,7 +210,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
             <PYazi rol="satirMetni" renk={t.renk.soluk} rakam>
               {d.curve.graduated
                 ? piyasaT('sk.m3.piyasa.mezun.oldu', 'GRADUATED · TRADING ON THE POOL')
-                : `${B.dolar(d.curve.raisedUsd)} ${piyasaT('sk.m3.piyasa.mezun.toplandi', 'RAISED OF')} ${B.dolar(d.curve.graduationUsd)}`}
+                : `${dolarMetni(d.curve.raisedUsd, seciliParaDili())} ${piyasaT('sk.m3.piyasa.mezun.toplandi', 'RAISED OF')} ${dolarMetni(d.curve.graduationUsd, seciliParaDili())}`}
             </PYazi>
             <SkBilgiDugmesi kimlik="launch.graduation" />
           </View>
@@ -240,13 +241,13 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
       <PEtiket metin="BUY" dilAnahtari="sk.m3.piyasa.al" bilgi="launch.curve" />
       <View style={stiller.satir6}>
         {ALIM_TUTARLARI.map(a => (
-          <PSecimCipi key={a} testID={`sk-launch-alim-${a}`} metin={B.dolar(a)} secili={h.alimTutari === a} sec={() => h.ayarla({ alimTutari: a })} />
+          <PSecimCipi key={a} testID={`sk-launch-alim-${a}`} metin={dolarMetni(a, seciliParaDili())} secili={h.alimTutari === a} sec={() => h.ayarla({ alimTutari: a })} />
         ))}
       </View>
       <PHata metin={h.hata ? hataMetni(h.hata) : null} />
       <PBirincilTus
         testID="sk-launch-al"
-        metin={`${piyasaT('sk.m3.piyasa.al.tus', 'BUY')} ${B.ticker(kart.ticker)} · ${B.dolar(h.alimTutari)}`}
+        metin={`${piyasaT('sk.m3.piyasa.al.tus', 'BUY')} ${B.ticker(kart.ticker)} · ${dolarMetni(h.alimTutari, seciliParaDili())}`}
         acik={kart.status !== 'expired'}
         sebep={hataMetni('lansmanBitti')}
         yukleniyor={h.yukleniyor}
@@ -261,11 +262,11 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
           <PAyrac />
           <PEtiket metin="YOUR BAG" dilAnahtari="sk.m3.piyasa.canta" bilgi="launch.bags" />
           <PSatir etiket={piyasaT('sk.m3.piyasa.canta.adet', 'TOKENS')} deger={B.adet(oyuncuCantasi)} />
-          <PSatir etiket={piyasaT('sk.m3.piyasa.canta.maliyet', 'COST')} deger={B.dolar(c.costUsd)} />
+          <PSatir etiket={piyasaT('sk.m3.piyasa.canta.maliyet', 'COST')} deger={dolarMetni(c.costUsd, seciliParaDili())} />
           <PSatir
             testID="sk-launch-canta-simdi"
             etiket={piyasaT('sk.m3.piyasa.canta.simdiSatilsa', 'IF SOLD NOW')}
-            deger={`${B.dolar(c.valueIfSoldNowUsd)} (${B.isaretliDolar(c.pnlUsd)})`}
+            deger={`${dolarMetni(c.valueIfSoldNowUsd, seciliParaDili())} (${isaretliDolar(c.pnlUsd, seciliParaDili())})`}
             renk={pnlRengi(t.renk, c.pnlUsd)}
           />
           <View style={stiller.satir6}>
@@ -296,7 +297,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
               <View style={stiller.esnek}>
                 <PSatir
                   etiket={piyasaT('sk.m3.piyasa.lansman.ucret', 'CREATOR FEES')}
-                  deger={B.dolar(d.creatorFees.unpaidUsd)}
+                  deger={dolarMetni(d.creatorFees.unpaidUsd, seciliParaDili())}
                   renk={t.renk.vurgu}
                 />
               </View>
@@ -374,7 +375,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
                 <IslemTuruRozeti i={i} />
                 <View style={stiller.bosluk} />
                 <PYazi rol="satirMetni" renk={i.side === 'buy' ? t.renk.veri : t.renk.zarar} rakam>
-                  {`${i.side === 'buy' ? piyasaT('sk.m3.piyasa.emir.al', 'BUY') : piyasaT('sk.m3.piyasa.emir.sat', 'SELL')} ${B.dolar(i.quoteUsd)}`}
+                  {`${i.side === 'buy' ? piyasaT('sk.m3.piyasa.emir.al', 'BUY') : piyasaT('sk.m3.piyasa.emir.sat', 'SELL')} ${dolarMetni(i.quoteUsd, seciliParaDili())}`}
                 </PYazi>
               </View>
             ))}
@@ -424,7 +425,7 @@ export const LaunchFormu: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
           <PSecimCipi
             key={v}
             testID={`sk-launch-form-dev-${v}`}
-            metin={v === 0 ? piyasaT('sk.m3.piyasa.form.yok', 'NONE') : B.dolar(v)}
+            metin={v === 0 ? piyasaT('sk.m3.piyasa.form.yok', 'NONE') : dolarMetni(v, seciliParaDili())}
             secili={h.devBuy === v}
             sec={() => h.ayarla({ devBuy: v })}
           />
@@ -497,7 +498,7 @@ export const BenimkilerKarti: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
           <PDurumRozeti durum={k.status} />
           <View style={stiller.bosluk} />
           <PYazi rol="satirMetni" renk={t.renk.soluk} rakam>
-            {B.dolar(k.marketCapUsd)}
+            {dolarMetni(k.marketCapUsd, seciliParaDili())}
           </PYazi>
         </Pressable>
       ))}

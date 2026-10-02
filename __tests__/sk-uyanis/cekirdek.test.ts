@@ -10,8 +10,10 @@ import {
 } from '../../src/sk/uyanis/cekirdek/vuruslar';
 import { kapiAcik, hesapDurumu, cikis, varis, YAYINDA } from '../../src/sk/uyanis/cekirdek/kapi';
 import {
-  dolar, isaretliDolar, yuzde, kaldirac, bps, arcadeSaat, fiyatMetni, yuvarla, pnlRengi, saatMetni, tamSayi, bicimle,
+  yuzde, kaldirac, bps, arcadeSaat, fiyatMetni, yuvarla, pnlRengi, saatMetni, tamSayi, bicimle,
 } from '../../src/sk/uyanis/cekirdek/bicim';
+import * as UyanisBicim from '../../src/sk/uyanis/cekirdek/bicim';
+import { isaretli, metin } from '../../src/sk/para/sanalDolar';
 import { yazilan, aiHarfi, glitch, kimlikHarfi } from '../../src/sk/uyanis/cekirdek/yazim';
 import {
   katilimla, odemeKati, beslemeDurumu, aiCumleAnahtari, sonrakiBeklemeMs, strikeHatasi, arcadeHatasi, cuzdanHatasi,
@@ -80,13 +82,18 @@ describe('kapı (h.52 · h.46a)', () => {
 });
 
 describe('biçim (iOS SKStrikeBicim — yuvarlama tablosu)', () => {
-  it('işaret YUVARLANMIŞ değerden: −$0.00 doğmaz', () => {
-    expect(dolar(-0.004)).toBe('$0.00');
-    expect(dolar(-0.005)).toBe('−$0.01');
-    expect(isaretliDolar(0.0049)).toBe('$0.00');
-    expect(isaretliDolar(-0)).toBe('$0.00');
-    expect(isaretliDolar(12.345)).toBe('+$12.35');
-    expect(isaretliDolar(-1234.5)).toBe('−$1,234.50');
+  // Sanal $ tutarı tek modülden (KARAR 52 R1): eksi ASCII, işaretli sıfır `+`.
+  it('işaret YUVARLANMIŞ değerden: -$0.00 doğmaz (EN + TR)', () => {
+    expect(metin(-0.004, 'en')).toBe('$0.00');
+    expect(metin(-0.005, 'en')).toBe('-$0.01');
+    expect(metin(-0.005, 'tr')).toBe('-$0,01');
+    expect(isaretli(0.0049, 'en')).toBe('+$0.00');
+    expect(isaretli(-0, 'tr')).toBe('+$0,00');
+    expect(isaretli(12.345, 'en')).toBe('+$12.35');
+    expect(isaretli(-1234.5, 'en')).toBe('-$1,234.50');
+    expect(isaretli(-1234.5, 'tr')).toBe('-$1.234,50');
+    expect('dolar' in UyanisBicim).toBe(false);
+    expect('isaretliDolar' in UyanisBicim).toBe(false);
     expect(yuvarla(-0.004, 2)).toBe(0);
     expect(Object.is(yuvarla(-0.004, 2), -0)).toBe(false);
   });

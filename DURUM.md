@@ -7,7 +7,9 @@ Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kural tek kaynak: proje kökü
 **Alt adımlar (kesinti kuralı):**
 1. ✅ Tek biçimleyici `src/sk/para/sanalDolar.ts` (`metin` · `isaretli` · `kisa` · `p1xMetni` · `p1xIsaretli`, `dil` zorunlu) + test: ortak vektör aynası (Server dosyasıyla bayt bayt; `../Server` yoksa ⚪) + Node Intl'e karşı 20.000 girdi × 2 dil × 3 biçim BİREBİR (jest 54/54).
 
-**İmleç:** alt adım 2 — üç eski kopyanın (`sk/terminal` · `sk/piyasa` · `sk/uyanis/cekirdek` `bicim.ts`) para işlevleri kalkar, çağıranlar `dil` ile tek modüle geçer.
+2. ✅ Üç kopya bire indi: `sk/terminal` (`dolar`·`isaretli`·`kisa`) · `sk/piyasa` (`dolar`·`isaretliDolar`) · `sk/uyanis/cekirdek` (`dolar`·`isaretliDolar`) para işlevleri silindi; 62 tutar çağrısı `metin/isaretli/kisa(…, dil)`e geçti (terminal 22 · piyasa 24 · uyanış 16 — dosya başına sayıldı), 5 fiyat yeri `fiyatIkiHane`ye. Üç dosyanın gruplama regex kopyası da `grupla`ya bağlandı. Fiyat (canlı fiyat, giriş, likidasyon: `fiyatIkiHane` · `fiyat` · `fiyatMetni` · `dolarFiyat`) ve yüzde KARAR 52 (i) ikinci dilim — en-US kaldı. Davranış değişikliği (kural gereği): piyasa/uyanış eksi `−`→`-`, işaretli sıfır `$0.00`→`+$0.00`; TR'de ayraçlar `$10.000,00`. tsc 0 · jest **1972 geçti / 0 kırık** (9 atlanan = `uctanUca.yerel`, taban).
+
+**İmleç:** alt adım 3 — ölçülen iki para hatası: (A) üst bar bakiyesi ham P1X'i `$`sız basıyor (`ustBarOzeti.ts`); (B) emir paneli %10/%25/%50/MAX teminatı P1X bakiyesinden ÷100'süz dolduruyor (iOS `SKEmirPaneli.bakiyeUsd` ÷100 yapar).
 
 ## 2026-10-02 · RN-5 dalgası — Android Server-3'e uydu (dal `sk-dalga5` ← `origin/sk` @ `92082f3`, worktree `RN-dalga5`; Opus 5.5 · High)
 

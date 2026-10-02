@@ -125,17 +125,23 @@ describe('kural uçları', () => {
 
 describe('ölçü = Node Intl (CLDR), BİREBİR', () => {
   const YEREL: Record<ParaDili, string> = { en: 'en-US', tr: 'tr-TR' };
+  // `signDisplay: 'negative'` (−0 → `$0`; kural: eksi sıfır yok) ve
+  // `roundingMode` ES2023'tür; projenin TS `lib`i onları tanımaz.
+  const secenek = (o: Record<string, unknown>) => o as unknown as Intl.NumberFormatOptions;
   const tam = (d: ParaDili) =>
-    new Intl.NumberFormat(YEREL[d], { style: 'currency', currency: 'USD', signDisplay: 'negative' });
+    new Intl.NumberFormat(YEREL[d], secenek({ style: 'currency', currency: 'USD', signDisplay: 'negative' }));
   const kisaIntl = (d: ParaDili) =>
-    new Intl.NumberFormat(YEREL[d], {
-      style: 'currency',
-      currency: 'USD',
-      notation: 'compact',
-      maximumFractionDigits: 1,
-      roundingMode: 'floor',
-      signDisplay: 'negative', // −0 → `$0` (kural: eksi sıfır yok)
-    } as Intl.NumberFormatOptions);
+    new Intl.NumberFormat(
+      YEREL[d],
+      secenek({
+        style: 'currency',
+        currency: 'USD',
+        notation: 'compact',
+        maximumFractionDigits: 1,
+        roundingMode: 'floor',
+        signDisplay: 'negative',
+      }),
+    );
   const isaretliIntl = (d: ParaDili) =>
     new Intl.NumberFormat(YEREL[d], { style: 'currency', currency: 'USD', signDisplay: 'exceptZero' });
 

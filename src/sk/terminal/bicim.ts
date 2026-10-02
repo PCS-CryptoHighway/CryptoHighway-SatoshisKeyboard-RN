@@ -1,17 +1,20 @@
 /**
  * Terminalin sayı ve ad biçimleri (A-9) — iOS karşılıkları BİREBİR:
- *   · `dolar` · `isaretli` · `kisa` · `yuzde` · `fiyat`  ← `SKSanalDolar`
+ *   · `fiyat` · `fiyatIkiHane` · `yuzde`                  ← `SKSanalDolar`
  *   · `kaldiracYazisi` · `klavyeAdi` · `kademe`          ← `SKKlavyeMerdiveni` · `SKAjan.kademe`
  *   · `once` · `tarihMs`                                 ← `SKZamanYazisi`
  *
- * Yerel ayar SABİT (`en_US_POSIX`: virgül binlik, nokta ondalık, yarım
- * yukarı). Hermes'in `toLocaleString`ine güvenilmez (A-10 ölçülemedi
- * listesi); biçim elle kurulur, cihaz diline göre kaymaz.
+ * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `metin` · `isaretli` · `kisa`
+ * tek modülde, `dil` zorunlu — `src/sk/para/sanalDolar.ts`. Burada kalan
+ * fiyat/yüzde/adet KARAR 52 (i) ikinci dilimidir (kendi ölçümüyle) ve bugün
+ * en-US sabit kalır (virgül binlik, nokta ondalık, yarım yukarı); gruplama
+ * aynı modülün `grupla`sından gelir (ayraç kopyası yok).
  *
  * "P1X" adı hiçbir yerde görünmez (h.34; kaynak izi BK6RHSEH'nin SK yarısı).
  */
+import { grupla } from '../para/sanalDolar';
 
-const gruplu = (tam: string): string => tam.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const gruplu = (tam: string): string => grupla(tam, ',');
 
 /** `abs(x)`i `basamak` ondalıkla, yarım YUKARI (sıfırdan uzağa), gruplu yazar. */
 export const sabitOndalik = (x: number, basamak: number): string => {
@@ -26,17 +29,15 @@ export const sabitOndalik = (x: number, basamak: number): string => {
   return ondalik ? `${gruplu(tam)}.${ondalik}` : gruplu(tam);
 };
 
-/** `$81,100.00` · eksi işareti yalnız sıfır olmayan negatifte. */
-export const dolar = (usd: number): string => {
-  if (!Number.isFinite(usd)) return '—';
-  const s = sabitOndalik(usd, 2);
-  return (usd < 0 && s !== '0.00' ? '-' : '') + '$' + s;
-};
-
-/** `+$12.40` / `-$3.10` (PnL). */
-export const isaretli = (usd: number): string => {
-  if (!Number.isFinite(usd)) return '—';
-  return (usd >= 0 ? '+' : '-') + '$' + sabitOndalik(usd, 2);
+/**
+ * Piyasa fiyatı, iki hane: `$81,100.00` (pazar listesinin canlı fiyatı).
+ * Sanal $ tutarı DEĞİL — tutar `sanalDolar.metin`; bu satır KARAR 52 (i)
+ * ikinci dilimine kadar en-US kalır.
+ */
+export const fiyatIkiHane = (f: number): string => {
+  if (!Number.isFinite(f)) return '—';
+  const s = sabitOndalik(f, 2);
+  return (f < 0 && s !== '0.00' ? '-' : '') + '$' + s;
 };
 
 /** `+1.25%` / `-0.40%`. */
@@ -78,13 +79,6 @@ export const kisaSayi = (num: number): string => {
   else if (yuvarlanmis <= -1000) yuvarlanmis = -999.9;
   const s = yuvarlanmis.toFixed(1);
   return (s.endsWith('.0') ? s.slice(0, -2) : s) + ekler[kat];
-};
-
-/** `$1.2M` — iOS `SKSanalDolar.kisa` (1000 altında aşağı tam). */
-export const kisa = (usd: number): string => {
-  if (!Number.isFinite(usd)) return '—';
-  const govde = kisaSayi(Math.abs(usd) < 1000 ? Math.floor(usd) : usd);
-  return govde.startsWith('-') ? '-$' + govde.slice(1) : '$' + govde;
 };
 
 // ── Klavye merdiveni (iOS `SKKlavyeMerdiveni`) ─────────────────────────

@@ -14,7 +14,8 @@ import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { useUyanisServis } from '../servis/servisler';
 import { sonuclandi, type ArcadeDurum, type ArcadeTur } from '../servis/tipler';
 import { katilimla, odemeKati, type ArcadeTaraf } from '../cekirdek/kurallar';
-import { arcadeSaat, dolar, fiyatMetni, isaretliDolar, kat } from '../cekirdek/bicim';
+import { arcadeSaat, fiyatMetni, kat } from '../cekirdek/bicim';
+import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../../para/sanalDolar';
 import { ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
@@ -95,7 +96,7 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
   const durumSatiri = (): string => {
     if (not) return ut(not);
     if (bilgi) return bilgi;
-    if (girdi && giris) return utf('uyanis.arcade.icindesin', tarafMetni(giris.side), dolar(giris.stake));
+    if (girdi && giris) return utf('uyanis.arcade.icindesin', tarafMetni(giris.side), dolarMetni(giris.stake, seciliParaDili()));
     if (!tur.live) return ut('uyanis.strike.bekler');
     return ut('uyanis.arcade.sec');
   };
@@ -111,12 +112,12 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
         </View>
         <View style={s.havuzKap}>
           <View style={s.baslikSatiri}>
-            <UYazi rol="satirMetni" renk={c.veri} mono tekSatir>{ut('uyanis.arcade.up') + ' ' + dolar(tur.pools.up)}</UYazi>
+            <UYazi rol="satirMetni" renk={c.veri} mono tekSatir>{ut('uyanis.arcade.up') + ' ' + dolarMetni(tur.pools.up, seciliParaDili())}</UYazi>
             <View style={s.satir6}>
-              <UYazi rol="satirMetni" renk={c.soluk} mono tekSatir>{utf('uyanis.arcade.havuz', dolar(toplam))}</UYazi>
+              <UYazi rol="satirMetni" renk={c.soluk} mono tekSatir>{utf('uyanis.arcade.havuz', dolarMetni(toplam, seciliParaDili()))}</UYazi>
               <SkBilgiDugmesi kimlik="arcade.pool" />
             </View>
-            <UYazi rol="satirMetni" renk={c.zarar} mono tekSatir>{ut('uyanis.arcade.down') + ' ' + dolar(tur.pools.down)}</UYazi>
+            <UYazi rol="satirMetni" renk={c.zarar} mono tekSatir>{ut('uyanis.arcade.down') + ' ' + dolarMetni(tur.pools.down, seciliParaDili())}</UYazi>
           </View>
           <View style={[s.havuz, { backgroundColor: c.zarar }]}>
             <View style={[s.havuzUp, { backgroundColor: c.veri, width: `${pay * 100}%` }]} />
@@ -156,7 +157,7 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
                   }}
                   style={[s.cip, dinamik({ backgroundColor: secili ? c.vurgu : 'transparent', borderColor: secili ? c.vurgu : c.cizgi, opacity: girdi ? 0.4 : 1 })]}
                 >
-                  <UYazi rol="rozet" renk={secili ? c.vurguUstu : c.vurgu} tekSatir mono>{dolar(m)}</UYazi>
+                  <UYazi rol="rozet" renk={secili ? c.vurguUstu : c.vurgu} tekSatir mono>{dolarMetni(m, seciliParaDili())}</UYazi>
                 </Pressable>
               );
             })}
@@ -198,7 +199,7 @@ export const ArcadeKilitli: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
         <View style={s.baslikSatiri}>
           {sutun('uyanis.arcade.kilit', kilit != null ? fiyatMetni(kilit) : ut('uyanis.arcade.kilitleniyor'), c.metin, 'flex-start')}
           {sutun('uyanis.arcade.simdi', simdiFiyat != null ? fiyatMetni(simdiFiyat) : ut('uyanis.rozet.cevrimdisi'), tarafRengi(kazanan), 'center')}
-          {sutun('uyanis.arcade.sen', tarafMetni(g.side) + ' ' + dolar(g.stake) + (g.multiple != null ? ' ×' + kat(g.multiple) : ''), c.metin, 'flex-end')}
+          {sutun('uyanis.arcade.sen', tarafMetni(g.side) + ' ' + dolarMetni(g.stake, seciliParaDili()) + (g.multiple != null ? ' ×' + kat(g.multiple) : ''), c.metin, 'flex-end')}
         </View>
         <KivilcimCizgisi noktalar={iz} taban={kilit} />
         <UYazi rol="satirMetni" renk={kazanan == null ? c.soluk : kazanan === g.side ? c.veri : c.zarar} tekSatir style={s.kalin}>
@@ -258,7 +259,7 @@ export const ArcadeSonucu: React.FC<{ akis: UyanisAkisi }> = ({ akis }) => {
           <UYazi rol="etiket" renk={c.soluk} tekSatir>{ut('uyanis.arcade.sonuc')}</UYazi>
           {kazandi && g.jackpot === true && <UYazi rol="tus" renk={c.vurgu} tekSatir>{ut('uyanis.arcade.ikramiye')}</UYazi>}
           {g.profit != null && (
-            <UYazi rol="sonucDegeri" renk={kazandi ? c.veri : kaybetti ? c.zarar : c.vurgu} tekSatir mono>{isaretliDolar(g.profit)}</UYazi>
+            <UYazi rol="sonucDegeri" renk={kazandi ? c.veri : kaybetti ? c.zarar : c.vurgu} tekSatir mono>{isaretliDolar(g.profit, seciliParaDili())}</UYazi>
           )}
           <UYazi rol="satirMetni" renk={c.metin} style={s.orta}>{aciklama(g)}</UYazi>
           {g.lockPrice != null && g.closePrice != null && (

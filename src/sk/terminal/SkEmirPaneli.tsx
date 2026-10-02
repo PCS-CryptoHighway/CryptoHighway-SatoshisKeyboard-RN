@@ -23,7 +23,8 @@ import { useWallet } from '../../hook/profile/profile.hook';
 import { useUstBarTazele } from '../kabuk/ustBarOzeti';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
-import { dolar, kaldiracYazisi } from './bicim';
+import { fiyatIkiHane, kaldiracYazisi } from './bicim';
+import { metin, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { TAZELIK } from './besleme';
 import { kotasyonAnahtari, tusAcik } from './makine';
@@ -174,18 +175,20 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
 export const SkKotasyonListesi: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
   const r = rdl();
   const k = useTerminal(s => s.emir.kotasyon);
-  const d = (v: number | undefined | null) => (v === undefined || v === null ? '—' : dolar(v));
+  const dil = seciliParaDili();
+  const d = (v: number | undefined | null) => (v === undefined || v === null ? '—' : metin(v, dil));
+  const f = (v: number | undefined | null) => (v === undefined || v === null ? '—' : fiyatIkiHane(v));
   const b = k?.battery ?? null;
   return (
     <View style={styles.liste} testID="sk-terminal-kotasyon">
       <KotasyonSatiri etiket={tT('sk.terminal.k.size', 'Size')} deger={d(k?.size)} bilgi="terminal.margin" />
-      <KotasyonSatiri etiket={tT('sk.terminal.k.entry', 'Entry (est.)')} deger={d(k?.entryPrice)} />
+      <KotasyonSatiri etiket={tT('sk.terminal.k.entry', 'Entry (est.)')} deger={f(k?.entryPrice)} />
       <KotasyonSatiri etiket={tT('sk.terminal.k.openFee', 'Open fee')} deger={d(k?.openFee)} bilgi="terminal.costs" ek={<IzKodu kod="UCGHJ635" />} />
       <KotasyonSatiri etiket={tT('sk.terminal.k.impact', 'Price impact')} deger={d(k?.impactFee)} />
       <KotasyonSatiri etiket={tT('sk.terminal.k.slippage', 'Slippage (est.)')} deger={d(k?.slippageUsd)} />
       <KotasyonSatiri etiket={tT('sk.terminal.k.closeFee', 'Close fee (est.)')} deger={d(k?.closeFee)} />
-      <KotasyonSatiri etiket={tT('sk.terminal.k.borrow', 'Borrow')} deger={k ? `${dolar(k.borrowPerHour)} / h` : '—'} bilgi="terminal.costs" />
-      <KotasyonSatiri etiket={tT('sk.terminal.k.liq', 'Liquidation')} deger={d(k?.liqPrice)} bilgi="terminal.liquidation" degerRengi={r.zarar} />
+      <KotasyonSatiri etiket={tT('sk.terminal.k.borrow', 'Borrow')} deger={k ? `${metin(k.borrowPerHour, dil)} / h` : '—'} bilgi="terminal.costs" />
+      <KotasyonSatiri etiket={tT('sk.terminal.k.liq', 'Liquidation')} deger={f(k?.liqPrice)} bilgi="terminal.liquidation" degerRengi={r.zarar} />
       {mod === 'ranked' ? (
         <KotasyonSatiri etiket={tT('sk.terminal.k.networkFee', 'Network fee')} deger={b ? `${b.networkFeeH2o} H2O` : '—'} bilgi="craft.fee" />
       ) : null}

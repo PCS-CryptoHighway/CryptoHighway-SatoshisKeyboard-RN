@@ -15,7 +15,8 @@ import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
-import { kisa, once } from './bicim';
+import { once } from './bicim';
+import { kisa, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { useTerminal } from './servis';
 import { useOdak } from './odak';
@@ -51,7 +52,7 @@ export const SkAkisPaneli: React.FC = () => {
       </Satir>
       {akis ? (
         <>
-          <YuzeyDurumu metin={tTf('sk.terminal.akis.likidasyon', kisa(akis.liq10m.longs), kisa(akis.liq10m.shorts))} />
+          <YuzeyDurumu metin={tTf('sk.terminal.akis.likidasyon', kisa(akis.liq10m.longs, seciliParaDili()), kisa(akis.liq10m.shorts, seciliParaDili()))} />
           {akis.items.length === 0 ? (
             <YuzeyDurumu testID="sk-terminal-akis-bos" metin={tT('sk.terminal.akis.bos', 'Waiting for the first big position…')} />
           ) : (
@@ -90,7 +91,7 @@ const AkisSatiri: React.FC<{ satir: AkisSatiriDTO }> = ({ satir }) => {
       </Yazi>
       <Bosluk />
       <Yazi rol="satirMetni" renk={r.metin} tekSatir sayi>
-        {kisa(satir.sizeUsd)}
+        {kisa(satir.sizeUsd, seciliParaDili())}
       </Yazi>
       <Yazi rol="etiket" renk={r.soluk} tekSatir sayi style={styles.zaman}>
         {once(satir.at, tT('sk.zaman.simdi', 'now'))}

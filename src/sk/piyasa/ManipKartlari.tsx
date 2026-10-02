@@ -16,6 +16,7 @@ import { useTema } from '../tema';
 import { his } from '../kabuk/his';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import * as B from './bicim';
+import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
 import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
@@ -166,7 +167,7 @@ const BalinaBandi: React.FC<{ alarm: Balina; ticker: string }> = ({ alarm, ticke
             {`${piyasaT('sk.m3.piyasa.alarm.baslik', 'WHALE ALARM')} · ${ticker}`}
           </PYazi>
           <PYazi rol="satirMetni" renk={t.renk.metin} rakam>
-            {`${yukari ? piyasaT('sk.m3.piyasa.alarm.aldi', 'BOUGHT') : piyasaT('sk.m3.piyasa.alarm.satti', 'SOLD')} ${B.dolar(alarm.sizeUsd)} ${piyasaT('sk.m3.piyasa.alarm.tekSeferde', 'AT ONCE')}`}
+            {`${yukari ? piyasaT('sk.m3.piyasa.alarm.aldi', 'BOUGHT') : piyasaT('sk.m3.piyasa.alarm.satti', 'SOLD')} ${dolarMetni(alarm.sizeUsd, seciliParaDili())} ${piyasaT('sk.m3.piyasa.alarm.tekSeferde', 'AT ONCE')}`}
           </PYazi>
         </View>
         <PYazi rol="buyukDeger" renk={renk} rakam>
@@ -219,8 +220,8 @@ export const PiyasaKarti: React.FC<{
       </View>
       <View style={stiller.satir6}>
         <PDurumRozeti durum={e.status} />
-        <PRozet metin={`${piyasaT('sk.m3.piyasa.mcap', 'MCAP')} ${B.dolar(e.marketCapUsd)}`} renk={t.renk.soluk} bicim="ciplak" />
-        <PRozet metin={`${piyasaT('sk.m3.piyasa.hacim', 'VOL')} ${B.dolar(e.volumeUsd)}`} renk={t.renk.soluk} bicim="ciplak" />
+        <PRozet metin={`${piyasaT('sk.m3.piyasa.mcap', 'MCAP')} ${dolarMetni(e.marketCapUsd, seciliParaDili())}`} renk={t.renk.soluk} bicim="ciplak" />
+        <PRozet metin={`${piyasaT('sk.m3.piyasa.hacim', 'VOL')} ${dolarMetni(e.volumeUsd, seciliParaDili())}`} renk={t.renk.soluk} bicim="ciplak" />
       </View>
       <View style={stiller.grafik}>
         <MumGrafigi testID="sk-manip-mum" mumlar={detay?.candles ?? []} yukseklik={190} />
@@ -275,13 +276,13 @@ export const Bilet: React.FC<{ depo: ManipDeposu; enstruman: Enstruman }> = ({ d
       <PEtiket metin="MARGIN" dilAnahtari="sk.m3.piyasa.teminat" />
       <View style={stiller.satir6}>
         {TEMINATLAR.map(m => (
-          <PSecimCipi key={m} testID={`sk-manip-teminat-${m}`} metin={B.dolar(m)} secili={h.teminat === m} sec={() => h.ayarla({ teminat: m })} />
+          <PSecimCipi key={m} testID={`sk-manip-teminat-${m}`} metin={dolarMetni(m, seciliParaDili())} secili={h.teminat === m} sec={() => h.ayarla({ teminat: m })} />
         ))}
       </View>
       <PHata metin={h.hata ? hataMetni(h.hata) : null} />
       <PBirincilTus
         testID="sk-manip-ac"
-        metin={`${h.long ? piyasaT('sk.m3.piyasa.bilet.longAc', 'OPEN LONG') : piyasaT('sk.m3.piyasa.bilet.shortAc', 'OPEN SHORT')} · ${B.dolar(h.teminat)}`}
+        metin={`${h.long ? piyasaT('sk.m3.piyasa.bilet.longAc', 'OPEN LONG') : piyasaT('sk.m3.piyasa.bilet.shortAc', 'OPEN SHORT')} · ${dolarMetni(h.teminat, seciliParaDili())}`}
         acik={kapali === null}
         sebep={kapali ? hataMetni(kapali) : null}
         yukleniyor={h.yukleniyor}
@@ -305,10 +306,10 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
           {`${yonMetni(p.side === 'long')} ${B.ticker(ticker)}`}
         </PYazi>
         <PYazi rol="etiket" renk={t.renk.soluk} rakam>
-          {`${B.kaldirac(p.leverage)} · ${B.dolar(p.marginUsd)}`}
+          {`${B.kaldirac(p.leverage)} · ${dolarMetni(p.marginUsd, seciliParaDili())}`}
         </PYazi>
         <View style={stiller.bosluk} />
-        <PDeger metin={B.isaretliDolar(pnl)} renk={pnlRengi(t.renk, pnl)} />
+        <PDeger metin={isaretliDolar(pnl, seciliParaDili())} renk={pnlRengi(t.renk, pnl)} />
       </View>
       <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.giris', 'ENTRY')} deger={B.dolarFiyat(p.entry)} />
       <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.mark', 'MARK')} deger={p.markPrice !== null ? B.dolarFiyat(p.markPrice) : '—'} />
@@ -349,7 +350,7 @@ export const PozisyonlarKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
             {`${p.status === 'LIQUIDATED' ? piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED') : piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED')} · ${yonMetni(p.side === 'long')} ${B.ticker(ticker(p.instrument))}`}
           </PYazi>
           <PYazi rol="satirMetni" renk={pnlRengi(t.renk, p.pnlUsd ?? 0)} rakam>
-            {B.isaretliDolar(p.pnlUsd ?? 0)}
+            {isaretliDolar(p.pnlUsd ?? 0, seciliParaDili())}
           </PYazi>
         </View>
       ))}
@@ -510,7 +511,7 @@ export const SeritKarti: React.FC<{ rows: SeritSatiri[] }> = ({ rows }) => {
               </PYazi>
               <View style={stiller.bosluk} />
               <PYazi rol="satirMetni" renk={t.renk.soluk} rakam>
-                {B.dolar(r.quoteUsd)}
+                {dolarMetni(r.quoteUsd, seciliParaDili())}
               </PYazi>
               <PYazi rol="etiket" renk={t.renk.soluk} style={stiller.mekan}>
                 {r.venue === 'book' ? piyasaT('sk.m3.piyasa.serit.defter', 'BOOK') : piyasaT('sk.m3.piyasa.defter.egri', 'CURVE')}
@@ -536,7 +537,7 @@ export const BoardKarti: React.FC<{ board: { rows: BoardSatiri[]; me: BoardSatir
           {board.me ? (
             <PSatir
               etiket={piyasaT('sk.m3.piyasa.board.sen', 'YOU')}
-              deger={`#${board.me.rank} · ${B.isaretliDolar(board.me.pnlUsd)}`}
+              deger={`#${board.me.rank} · ${isaretliDolar(board.me.pnlUsd, seciliParaDili())}`}
               renk={pnlRengi(t.renk, board.me.pnlUsd)}
             />
           ) : (
@@ -553,7 +554,7 @@ export const BoardKarti: React.FC<{ board: { rows: BoardSatiri[]; me: BoardSatir
                 </PYazi>
                 <PYazi rol="etiket" renk={t.renk.soluk} rakam>{`${r.trades}×`}</PYazi>
                 <PYazi rol="satirMetni" renk={pnlRengi(t.renk, r.pnlUsd)} rakam>
-                  {B.isaretliDolar(r.pnlUsd)}
+                  {isaretliDolar(r.pnlUsd, seciliParaDili())}
                 </PYazi>
               </View>
             ))

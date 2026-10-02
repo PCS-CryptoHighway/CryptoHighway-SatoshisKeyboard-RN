@@ -1,12 +1,17 @@
 /**
  * UYANIŞ SAYI BİÇİMİ (A-8) — iOS `SKStrikeBicim.swift` · `SKUyanisFiyat` ·
- * `SKArcadeBicim` · `SKStrikeSaatBicimi` birebir. Bütün sayılar en-US
- * (fiyat bir sayıdır, cümle değil).
+ * `SKArcadeBicim` · `SKStrikeSaatBicimi` birebir.
+ *
+ * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `fmtUsd`/`fmtSignedUsd`
+ * tek modüldedir — `src/sk/para/sanalDolar.ts` (`metin` · `isaretli`, `dil`
+ * zorunlu). Burada kalan fiyat · yüzde · Gold KARAR 52 (i) ikinci dilimidir:
+ * bugün en-US, gruplama `grupla`dan (ayraç kopyası yok).
  *
  * YUVARLAMA KURALI (iOS orkestra denetimi 7): değer önce BASAMAĞA yuvarlanır,
- * işaret ve renk YUVARLANMIŞ değerden okunur — "−$0.00" doğmaz ve "$0.00" yazan
- * bir değer kırmızı giymez.
+ * işaret ve renk YUVARLANMIŞ değerden okunur — "$0.00" yazan bir değer
+ * kırmızı giymez.
  */
+import { grupla } from '../../para/sanalDolar';
 
 const EKSI = '−';
 
@@ -14,7 +19,7 @@ const EKSI = '−';
 export const fiyatMetni = (fiyat: number | null | undefined): string => {
   if (fiyat == null || !Number.isFinite(fiyat)) return '—';
   const [tam, kesir] = Math.abs(fiyat).toFixed(2).split('.');
-  const gruplu = tam.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const gruplu = grupla(tam, ',');
   return `${fiyat < 0 ? '-' : ''}$${gruplu}.${kesir}`;
 };
 
@@ -24,20 +29,6 @@ export const yuvarla = (n: number, basamak: number): number => {
   const x = n * k;
   const y = (x < 0 ? -Math.round(-x) : Math.round(x)) / k;
   return y === 0 ? 0 : y;
-};
-
-const usd = (n: number) => fiyatMetni(Math.abs(n));
-
-/** `fmtUsd`: eksi işaretli, artı işaretsiz. */
-export const dolar = (n: number): string => {
-  const y = yuvarla(n, 2);
-  return y < 0 ? EKSI + usd(y) : usd(y);
-};
-
-/** `fmtSignedUsd`. */
-export const isaretliDolar = (n: number): string => {
-  const y = yuvarla(n, 2);
-  return y > 0 ? '+' + usd(y) : y < 0 ? EKSI + usd(y) : usd(y);
 };
 
 /** `fmtPct(n, basamak)`. */
@@ -72,7 +63,10 @@ export const saatMetni = (saat: number): string =>
   Math.round(saat) === saat ? String(saat) : saat.toFixed(1);
 
 /** Gold gibi tam sayılar: binlik virgül (`TrueScale.exact`). */
-export const tamSayi = (n: number): string => String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+export const tamSayi = (n: number): string => {
+  const t = String(Math.trunc(n));
+  return t.startsWith('-') ? '-' + grupla(t.slice(1), ',') : grupla(t, ',');
+};
 
 /** Kazanç/zarar/düz — YUVARLANMIŞ değerden. `null` = soluk. */
 export type PnlRengi = 'veri' | 'zarar' | 'metin' | 'soluk';

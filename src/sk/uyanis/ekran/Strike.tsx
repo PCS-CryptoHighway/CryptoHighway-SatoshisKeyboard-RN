@@ -17,7 +17,8 @@ import { bilgiSayfasiAc, type SkCanliDeger } from '../../bilgi/SkBilgiSayfasi';
 import { useUyanisServis } from '../servis/servisler';
 import { sonuclandi, type StrikeAcilisi, type StrikeAlan, type StrikeMaliyet, type StrikeSonucu } from '../servis/tipler';
 import { STRIKE, STRIKE_HATA_METNI } from '../cekirdek/kurallar';
-import { bps, dolar, fiyatMetni, isaretliDolar, isoMs, kaldirac, pnlRengi, saatMetni, tamSayi, yuvarla, yuzde, type PnlRengi } from '../cekirdek/bicim';
+import { bps, fiyatMetni, isoMs, kaldirac, pnlRengi, saatMetni, tamSayi, yuvarla, yuzde, type PnlRengi } from '../cekirdek/bicim';
+import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../../para/sanalDolar';
 import { ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
@@ -33,7 +34,7 @@ const renkAdi = (p: PnlRengi) => {
 /** ⓘ `strike.costs` LIVE VALUES — sayı yalnız sunucudan. */
 const maliyetCanli = (a: StrikeAcilisi): SkCanliDeger[] => [
   { etiket: ut('uyanis.strike.ucret.oran'), deger: bps(a.feeBps) },
-  { etiket: ut('uyanis.strike.ucret.acilis'), deger: dolar(a.openFee) },
+  { etiket: ut('uyanis.strike.ucret.acilis'), deger: dolarMetni(a.openFee, seciliParaDili()) },
 ];
 
 // ── STRIKE-OFFER ───────────────────────────────────────────────────────────
@@ -91,7 +92,7 @@ export const StrikeCanliSahne: React.FC<{ akis: UyanisAkisi; simdi: () => number
         <>
           <StrikeCanliKart akis={akis} acilis={a} simdi={simdi} />
           <View style={[s.satir8, s.ust24]}>
-            <UYazi rol="satirMetni" renk={c.soluk} style={s.orta}>{utf('uyanis.strike.ucret', bps(a.feeBps), dolar(a.openFee))}</UYazi>
+            <UYazi rol="satirMetni" renk={c.soluk} style={s.orta}>{utf('uyanis.strike.ucret', bps(a.feeBps), dolarMetni(a.openFee, seciliParaDili()))}</UYazi>
             <SkBilgiDugmesi kimlik="strike.costs" canli={maliyetCanli(a)} />
           </View>
         </>
@@ -121,11 +122,11 @@ const StrikeCanliKart: React.FC<{ akis: UyanisAkisi; acilis: StrikeAcilisi; simd
         <View style={s.esnek}>
           <UYazi rol="rozet" renk={long ? c.veri : c.zarar} tekSatir>{(long ? '↑ ' : '↓ ') + ut(long ? 'uyanis.strike.long' : 'uyanis.strike.short') + ' BTC'}</UYazi>
           <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.strike.giris') + ' ' + fiyatMetni(acilis.entryPrice)}</UYazi>
-          <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.strike.boyut') + ' ' + dolar(acilis.size)}</UYazi>
+          <UYazi rol="satirMetni" renk={c.soluk} tekSatir>{ut('uyanis.strike.boyut') + ' ' + dolarMetni(acilis.size, seciliParaDili())}</UYazi>
         </View>
         <View style={s.ortaSutun}>
           <UYazi rol="sonucDegeri" renk={canli ? renkAdi(pnlRengi(canliIsaret?.pnlNet)) : c.soluk} tekSatir mono>
-            {canli ? isaretliDolar(canliIsaret?.pnlNet ?? 0) : '—'}
+            {canli ? isaretliDolar(canliIsaret?.pnlNet ?? 0, seciliParaDili()) : '—'}
           </UYazi>
           <View style={s.satir6}>
             {canli && canliIsaret?.pnlPct != null ? (
@@ -195,7 +196,7 @@ export const StrikeSonucKarti: React.FC<{ akis: UyanisAkisi; sonuc: StrikeSonucu
           {tamam && sonuc.pnlNet != null && sonuc.pnlPct != null ? (
             <>
               <UYazi rol="sonucDegeri" renk={won ? c.veri : duz ? c.vurgu : c.zarar} tekSatir mono>
-                {isaretliDolar(sonuc.pnlNet) + ' (' + yuzde(sonuc.pnlPct) + ')'}
+                {isaretliDolar(sonuc.pnlNet, seciliParaDili()) + ' (' + yuzde(sonuc.pnlPct) + ')'}
               </UYazi>
               <View style={s.satir6}>
                 <UYazi rol="satirMetni" renk={won ? c.metin : c.vurgu} style={s.orta}>{satir()}</UYazi>
@@ -244,12 +245,12 @@ const StrikeDokumu: React.FC<{ sonuc: StrikeSonucu }> = ({ sonuc }) => {
       <UYazi rol="satirMetni" renk={renk} mono>{deger}</UYazi>
     </View>
   );
-  const maliyet = (m: StrikeMaliyet): SkCanliDeger[] => [{ etiket: ut('uyanis.sonuc.maliyet'), deger: dolar(m.total) }];
+  const maliyet = (m: StrikeMaliyet): SkCanliDeger[] => [{ etiket: ut('uyanis.sonuc.maliyet'), deger: dolarMetni(m.total, seciliParaDili()) }];
   return (
     <View style={s.dokum}>
-      {sonuc.gross != null && satir('uyanis.sonuc.brut', isaretliDolar(sonuc.gross), renkAdi(pnlRengi(sonuc.gross)))}
-      {sonuc.costs != null && satir('uyanis.sonuc.maliyet', isaretliDolar(-sonuc.costs.total), c.zarar, { kimlik: 'strike.costs', canli: maliyet(sonuc.costs) })}
-      {sonuc.pnlNet != null && satir('uyanis.sonuc.net', isaretliDolar(sonuc.pnlNet), renkAdi(pnlRengi(sonuc.pnlNet)))}
+      {sonuc.gross != null && satir('uyanis.sonuc.brut', isaretliDolar(sonuc.gross, seciliParaDili()), renkAdi(pnlRengi(sonuc.gross)))}
+      {sonuc.costs != null && satir('uyanis.sonuc.maliyet', isaretliDolar(-sonuc.costs.total, seciliParaDili()), c.zarar, { kimlik: 'strike.costs', canli: maliyet(sonuc.costs) })}
+      {sonuc.pnlNet != null && satir('uyanis.sonuc.net', isaretliDolar(sonuc.pnlNet, seciliParaDili()), renkAdi(pnlRengi(sonuc.pnlNet)))}
       {sonuc.movePct != null && satir('uyanis.sonuc.hareket', yuzde(sonuc.movePct, 3), c.metin)}
       {sonuc.breakEvenMovePct != null && satir('uyanis.sonuc.basabas', yuzde(sonuc.breakEvenMovePct, 3).replace('+', ''), c.metin)}
     </View>

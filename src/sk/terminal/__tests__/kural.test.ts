@@ -18,7 +18,8 @@ import { closePosition, markPosition, openPosition, quote } from '../kural/perps
 import type { Market, MarketId } from '../kural/tipler';
 import vektorler from './vektorler/perps-sk1.json';
 import { HATA_METNI, sunucuHatasiniSinifla, type HataTuru } from '../hata';
-import { dolar, fiyat, girdiSayisi, isaretli, kademe, kaldiracYazisi, kisa, klavyeAdi, once, yuzde } from '../bicim';
+import { fiyat, fiyatIkiHane, girdiSayisi, kademe, kaldiracYazisi, klavyeAdi, once, yuzde } from '../bicim';
+import { isaretli, kisa, metin } from '../../para/sanalDolar';
 import { beslemeHali, TAZELIK } from '../besleme';
 import { bicimle, dilAnahtarlari } from '../dil';
 import en from '../dil/en.json';
@@ -104,23 +105,32 @@ describe('K2 · hata tablosu', () => {
 });
 
 describe('K3 · biçim (iOS SKSanalDolar)', () => {
-  it('dolar · işaretli · yüzde · fiyat · kısa', () => {
-    expect(dolar(81100)).toBe('$81,100.00');
-    expect(dolar(1.005)).toBe('$1.01');
-    expect(dolar(-0.001)).toBe('$0.00');
-    expect(dolar(-2.5)).toBe('-$2.50');
-    expect(dolar(NaN)).toBe('—');
-    expect(isaretli(0)).toBe('+$0.00');
-    expect(isaretli(-12.345)).toBe('-$12.35');
+  it('sanal $ tek modülden (KARAR 52 R1) · EN aynı, TR kendi kuralıyla', () => {
+    expect(metin(81100, 'en')).toBe('$81,100.00');
+    expect(metin(81100, 'tr')).toBe('$81.100,00');
+    expect(metin(1.005, 'en')).toBe('$1.01');
+    expect(metin(-0.001, 'en')).toBe('$0.00');
+    expect(metin(-2.5, 'en')).toBe('-$2.50');
+    expect(metin(-2.5, 'tr')).toBe('-$2,50');
+    expect(metin(NaN, 'tr')).toBe('—');
+    expect(isaretli(0, 'en')).toBe('+$0.00');
+    expect(isaretli(-12.345, 'en')).toBe('-$12.35');
+    expect(isaretli(-12.345, 'tr')).toBe('-$12,35');
+    expect(kisa(1_234_567, 'en')).toBe('$1.2M');
+    expect(kisa(1_234_567, 'tr')).toBe('$1,2\u00A0Mn');
+    expect(kisa(999.99, 'en')).toBe('$999');
+    expect(kisa(1_999_999, 'en')).toBe('$1.9M');
+  });
+  it('fiyat · yüzde (KARAR 52 (i) ikinci dilim: bugün en-US)', () => {
+    expect(fiyatIkiHane(81100)).toBe('$81,100.00');
+    expect(fiyatIkiHane(-0.001)).toBe('$0.00');
+    expect(fiyatIkiHane(NaN)).toBe('—');
     expect(yuzde(1.234)).toBe('+1.23%');
     expect(yuzde(-0.4)).toBe('-0.40%');
     expect(fiyat(81234.567)).toBe('$81,234.57');
     expect(fiyat(1.23456)).toBe('$1.235');
     expect(fiyat(0.332109)).toBe('$0.33211');
     expect(fiyat(0.000012345)).toBe('$0.00001235');
-    expect(kisa(1_234_567)).toBe('$1.2M');
-    expect(kisa(999.99)).toBe('$999');
-    expect(kisa(1_999_999)).toBe('$1.9M');
   });
   it('kaldıraç · kademe · klavye adı · zaman · girdi', () => {
     expect(kaldiracYazisi(1)).toBe('1.0x');

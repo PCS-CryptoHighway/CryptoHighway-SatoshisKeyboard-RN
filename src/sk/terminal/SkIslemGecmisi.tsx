@@ -15,7 +15,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { his } from '../kabuk/his';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
-import { dolar, fiyat, isaretli, kaldiracYazisi, yuzde } from './bicim';
+import { fiyat, kaldiracYazisi, yuzde } from './bicim';
+import { isaretli, metin, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { kisaKod } from './kural/kanon';
 import { useTerminal } from './servis';
@@ -41,7 +42,7 @@ export const SkIslemGecmisi: React.FC = () => {
       </Satir>
       {ay !== null ? (
         <Satir>
-          <YuzeyDurumu testID="sk-terminal-ay-maliyeti" metin={tTf('sk.terminal.kayit.ayMaliyeti', dolar(ay))} renk={r.metin} />
+          <YuzeyDurumu testID="sk-terminal-ay-maliyeti" metin={tTf('sk.terminal.kayit.ayMaliyeti', metin(ay, seciliParaDili()))} renk={r.metin} />
           <SkTerminalBilgi kimlik="terminal.costs" />
         </Satir>
       ) : null}
@@ -86,11 +87,11 @@ const IslemSatiri: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit }) => {
         <ModRozeti mod={kayit.mode} />
         <Bosluk />
         <Yazi rol="satirMetni" renk={zarar ? r.zarar : r.veri} tekSatir sayi>
-          {`${isaretli(kayit.pnlNetUsd)} ${yuzde(kayit.pnlPct)}`}
+          {`${isaretli(kayit.pnlNetUsd, seciliParaDili())} ${yuzde(kayit.pnlPct)}`}
         </Yazi>
       </Satir>
       <Yazi rol="satirMetni" renk={kayit.reason === 'liquidation' ? r.zarar : r.soluk} tekSatir sayi>
-        {`${fiyat(kayit.entryPrice)} → ${fiyat(kayit.exitPrice)} · ${tTf('sk.terminal.kayit.maliyet', dolar(kayit.costs.total))} · ${sebepMetni(kayit.reason)}`}
+        {`${fiyat(kayit.entryPrice)} → ${fiyat(kayit.exitPrice)} · ${tTf('sk.terminal.kayit.maliyet', metin(kayit.costs.total, seciliParaDili()))} · ${sebepMetni(kayit.reason)}`}
       </Yazi>
       <Satir>
         <Bosluk />

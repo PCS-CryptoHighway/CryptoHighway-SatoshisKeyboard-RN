@@ -1,13 +1,19 @@
 /**
  * Piyasa ekranlarının sayı biçimi (A-25) — iOS `SKPiyasaBicim` + kullandığı
- * `SKStrikeBicim` parçası (prototip `core/format.ts`). Bütün sayılar en-US,
- * dilden bağımsız (fiyat bir sayıdır, cümle değil). YALNIZ biçim: para
+ * `SKStrikeBicim` parçası (prototip `core/format.ts`). YALNIZ biçim: para
  * matematiği yok. `fmtCompact` (57.6K) yok: para yüzeyinde rakam daima tam.
  *
+ * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `fmtUsd`/`fmtSignedUsd`
+ * tek modüldedir — `src/sk/para/sanalDolar.ts` (`metin` · `isaretli`, `dil`
+ * zorunlu). Burada kalan fiyat · adet · yüzde KARAR 52 (i) ikinci dilimidir:
+ * bugün en-US, gruplama `grupla`dan (ayraç kopyası yok).
+ *
  * Yuvarlama kuralı (iOS orkestra denetimi 7): değer önce basamağa yuvarlanır,
- * işaret ve renk YUVARLANMIŞ değerden okunur — "−$0.00" doğmaz, "$0.00"
- * yazan değer kayıp kırmızısı giymez.
+ * işaret ve renk YUVARLANMIŞ değerden okunur — "$0.00" yazan değer kayıp
+ * kırmızısı giymez.
  */
+import { grupla } from '../para/sanalDolar';
+
 const EKSI = '−';
 
 /** Ondalık basamağa yuvarla — yarım SIFIRDAN UZAĞA (Swift `rounded()`); −0 → 0. */
@@ -20,23 +26,8 @@ export const yuvarla = (n: number, basamak: number): number => {
 /** Binlik ayraçlı, sabit basamaklı (en_US_POSIX). */
 const sayi = (n: number, basamak: number): string => {
   const [tam, kesir] = Math.abs(n).toFixed(basamak).split('.');
-  const gruplu = tam.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const gruplu = grupla(tam, ',');
   return kesir ? `${gruplu}.${kesir}` : gruplu;
-};
-
-/** iOS `SKUyanisFiyat.metin`: `$` + binlik + iki ondalık (mutlak). */
-const usdMetin = (n: number) => `$${sayi(Math.abs(n), 2)}`;
-
-/** `fmtUsd`: eksi işaretli, artı işaretsiz. */
-export const dolar = (n: number): string => {
-  const y = yuvarla(n, 2);
-  return y < 0 ? EKSI + usdMetin(y) : usdMetin(y);
-};
-
-/** `fmtSignedUsd`. */
-export const isaretliDolar = (n: number): string => {
-  const y = yuvarla(n, 2);
-  return y > 0 ? `+${usdMetin(y)}` : y < 0 ? EKSI + usdMetin(y) : usdMetin(y);
 };
 
 /** `fmtPct(n, basamak)` — yüzde girdisiyle (5.2 → "+5.2%"). */

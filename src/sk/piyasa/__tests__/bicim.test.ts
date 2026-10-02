@@ -3,25 +3,40 @@
  * Yuvarlama kuralı: işaret ve renk YUVARLANMIŞ değerden; "−$0.00" doğmaz.
  */
 import * as B from '../bicim';
+import { isaretli, metin } from '../../para/sanalDolar';
 
 const E = '−';
 
-describe('dolar · işaretli dolar (iOS SKStrikeBicim)', () => {
+// Sanal $ tutarı bu dosyada DEĞİL (KARAR 52 R1): tek modül, `dil` zorunlu.
+// Eski `−` (U+2212) eksi ve sıfırda işaretsiz `isaretliDolar` kuralla değişti:
+// eksi ASCII `-`, işaretli sıfır `+$0.00` (SANAL-DOLAR-ISTEMCI-KURALI.md).
+describe('sanal $ (piyasa yüzeyleri tek modülden)', () => {
   it.each([
-    [1234.5, '$1,234.50'],
-    [0, '$0.00'],
-    [-0.004, '$0.00'],
-    [-0.005, `${E}$0.01`],
-    [0.0049, '$0.00'],
-    [-1234567.891, `${E}$1,234,567.89`],
-  ])('dolar(%p) = %p', (n, beklenen) => expect(B.dolar(n)).toBe(beklenen));
+    [1234.5, '$1,234.50', '$1.234,50'],
+    [0, '$0.00', '$0,00'],
+    [-0.004, '$0.00', '$0,00'],
+    [-0.005, '-$0.01', '-$0,01'],
+    [0.0049, '$0.00', '$0,00'],
+    [-1234567.891, '-$1,234,567.89', '-$1.234.567,89'],
+  ])('metin(%p) = %p · %p', (n, en, tr) => {
+    expect(metin(n, 'en')).toBe(en);
+    expect(metin(n, 'tr')).toBe(tr);
+  });
 
   it.each([
-    [12.345, '+$12.35'],
-    [-12.344, `${E}$12.34`],
-    [-0.004, '$0.00'],
-    [0, '$0.00'],
-  ])('isaretliDolar(%p) = %p', (n, beklenen) => expect(B.isaretliDolar(n)).toBe(beklenen));
+    [12.345, '+$12.35', '+$12,35'],
+    [-12.344, '-$12.34', '-$12,34'],
+    [-0.004, '+$0.00', '+$0,00'],
+    [0, '+$0.00', '+$0,00'],
+  ])('isaretli(%p) = %p · %p', (n, en, tr) => {
+    expect(isaretli(n, 'en')).toBe(en);
+    expect(isaretli(n, 'tr')).toBe(tr);
+  });
+
+  it('piyasa bicim para işlevi taşımaz (tek kaynak)', () => {
+    expect('dolar' in B).toBe(false);
+    expect('isaretliDolar' in B).toBe(false);
+  });
 });
 
 describe('yüzde (oran girdisi)', () => {
