@@ -47,7 +47,7 @@ const AYRAC: Readonly<Record<ParaDili, { binlik: string; ondalik: string }>> = {
 /** CLDR kısa harfleri; TR'de sayı ile harf arası BÖLÜNMEZ boşluk (U+00A0). */
 const KISA_HARF: Readonly<Record<ParaDili, readonly string[]>> = {
   en: ['', 'K', 'M', 'B', 'T'],
-  tr: ['', ' B', ' Mn', ' Mr', ' Tn'],
+  tr: ['', '\u00A0B', '\u00A0Mn', '\u00A0Mr', '\u00A0Tn'],
 };
 
 /** Rakam dizesini üçerli gruplar (`'1234567'`, `','` → `1,234,567`). */

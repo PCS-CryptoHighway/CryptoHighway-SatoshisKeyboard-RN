@@ -13,7 +13,25 @@ Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kural tek kaynak: proje kökü
 
 4. ✅ RN'in KODDA kurduğu P1X dizeleri sanal $ oldu (÷100, rol kuralı R1–R3; iOS'ta aynı literaller iOS-8'de): Ödüller `1,500 P1X`→`$15.00` (alan `totalPotentialRewardUsd` Server'da P1X: görev `rewardUsd` toplamı) · Streak `+NK P1X`→`p1xIsaretli(k×1000)` (`+$10.00`) · Hunt mesafe (dize, 2^53+1 kesin) · Sefer `P1X/h` ×3 → `$…/h` · Sefer para çipi · Mağaza para kartı başlığı `P1X`→`$` (R2, şerit `$ · EARNED IN PLAY` ile aynı) · HighwayPass varsayılan metni ayna ile aynı (`Virtual $`) · `SkYuzey` ölü `p1x` birimi silindi (0 çağıran). Hunt "mağaza değil" testi amacına daraltıldı: mesafe satırı dışında `$` yok, satırda alım/fiyat sözcüğü yok. **Yeni nöbet** `tools/nobet/sanal_dolar.py` (Y1 tek biçimleyici · Y2 kodda P1X 0 · Y3 ayna borcu 26 tavanlı · Y4 vektör aynası Server ile bayt bayt; mutasyon 13/13) → 🟠 (borç: 22 iOS dil aynası + 4 hukuki metin).
 
-**İmleç:** alt adım 5 — kanıt turu: tam jest · nöbetler · mutasyon · Gradle · ölçüm F-3/F-4 tablosu.
+5. ✅ Kanıt turu (ağaç `208bd81` + U+00A0 kaçış düzeltmesi):
+   - tsc **0** · jest **1987/1996 geçti, kırık 0** (9 atlanan = `uctanUca.yerel`, taban; taban 1916 + 71 yeni) · eslint değişen dizinlerde **0** yeni, toplam **64/226 tavanda** (taban).
+   - Nöbet `tools/nobetler.sh`: **🟢 20 · 🔴 0 · 🟠 2 · ⚪ 2** — 🟠 eslint (taban) + 🟠 YENİ `sanal_dolar` (ayna borcu 26, tavanlı) · ⚪ `ad_taramasi` (ad listesi bu makinede tanımlı değil, taban) · ⚪ `yol_paritesi` (openapi.json yok, taban). Ad taraması elle (eklenen satırlar + commit kimliği) **0**.
+   - **Mutasyon 19/19 öldü** (`tools/nobet/sanal_dolar_mutasyon.py`): TR ayraç · yarım kuruş · −0 · işaretli sıfır · kısa −∞ · kademe atlama · TR U+00A0 · min2 gruplama · P1X ÷100 · 1000 altı floor · seçili dil · teminat ÷100 · üst bar ham P1X · Streak ×1000 · Ödüller ÷100 · Sefer oranı · Hunt dizesi · pozisyon boyutu dili · U+2212. Nöbet dedektörü ayrıca 13/13 kendi mutasyonu.
+   - ⚠ Bulunan ve düzeltilen: `sanalDolar.ts` ve testi kaçış `\u00A0` yerine GÖRÜNMEZ U+00A0 karakteri taşıyordu (yazım aracı çevirdi; işlev aynıydı, M7 çapası bu yüzden ilk koşuda eşleşmedi) → açık kaçışa çevrildi, M7 öldü.
+   - Gradle `assembleDebug` **BUILD SUCCESSFUL in 3m 25s** · 926 görev · `app-debug.apk` 79,6 MB, sha256 `030731f1ca97974b6ff4…` (`ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon`; `--stop` YOK; yük 32–82) → `gradlew clean` ✓. Debug APK JS gömmez → `react-native bundle --platform android --dev false` çıkış **0**, 7,09 MB.
+   - **Emülatör karesi ÖLÇÜLEMEDİ** (AVD yok; Reader adımı). TR'de üst bar `$10.000,00` ve emir paneli %10 basışı yalnız jest çizim testinde görüldü, cihazda görülmedi.
+
+**Ölçüm (kod yok) — F-3 · F-4:**
+
+| Ölçüm | Sonuç |
+|---|---|
+| F-3 · CH yüzeylerinde `toLocaleString` (`src/sk` dışı) | **67** çağrı: **29** argümansız = CİHAZ yereli (27 sayı, 2 tarih) · 37 `'en-US'` sabit · 1 `i18n.language` (tarih). `$` önekli cihaz-yerel 3 yer (`OrderBook.tsx:71,77` · `PairSelectorModal.tsx:93`) — TR cihazda `$81.100` çıkar, EN uygulamada bile. En yoğun: TerminalPro (OrderBook ×4, OrderBookPro ×4, MarketStats ×3) · LastTransaction/SwapDetail tutar + `quoteName` (quote P1X olabilir — ölçülmedi). |
+| F-3 · SK yüzeyleri | `ustBarOzeti` gold `toLocaleString('en-US')` (Gold = KARAR 52 (i) ikinci dilim) · `paket/sozlesme` + `SkPaketSonucu` + `sosyal/cekirdek` uygulama dilinde ✓. |
+| F-3 · CH Classic bakiye | `WalletScreen:217,223` `$` + `formatNumberShort(usdBalance)` — `usdBalance` P1X'tir, ÷100 yok ($10.000 → `$1M`). Classic "koddaki hâliyle" yaşar; karar orkestranın. |
+| F-4 · Android ondalık tuşu | RN `ReactEditText` `QwertyKeyListener` kullanır (rakam süzgeci yok) → klavye ne gönderirse JS alır; TR Gboard'un `decimal-pad`de `,` gönderip göndermediği **ölçülemedi** (AVD yok). |
+| F-4 · ayrıştırıcılar (TR `12,5` girilirse) | SK terminal (`girdiSayisi`) **12.5 ✓** · SK piyasa (`manipModeli:97`) **12.5 ✓** (ama `1.234,5` → NaN, ilk virgül) · CH `MarketScreen/Action/OrderInput.tsx:18` `/[^0-9.]/` → **`125` ✗ (10 kat)** · CH `TpSlBody.tsx:62` `parseFloat` → **12 ✗ (kırpar)** · CH Margin/OpenMerchant `number-pad` (ondalık yok, tasarım) · admin formları kapsam dışı. |
+
+**İmleç:** dal hazır → kancalı push `origin/sk-dalga6`. RN `sk`ye push YOK (orkestra birleştirir).
 
 ## 2026-10-02 · RN-5 dalgası — Android Server-3'e uydu (dal `sk-dalga5` ← `origin/sk` @ `92082f3`, worktree `RN-dalga5`; Opus 5.5 · High)
 

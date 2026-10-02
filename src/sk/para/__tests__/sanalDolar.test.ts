@@ -91,17 +91,17 @@ describe('kural uçları', () => {
     expect(kisa(999.99, 'en')).toBe('$999');
     expect(kisa(-0.75, 'tr')).toBe('-$1');
     expect(kisa(-999.49, 'en')).toBe('-$1K');
-    expect(kisa(-999.49, 'tr')).toBe('-$1 B');
+    expect(kisa(-999.49, 'tr')).toBe('-$1\u00A0B');
     expect(kisa(-999_950, 'en')).toBe('-$1M');
     expect(kisa(1_999_999, 'en')).toBe('$1.9M');
     expect(kisa(-0, 'en')).toBe('$0');
     expect(kisa(Infinity, 'tr')).toBe('—');
   });
   it('TR kısa harf ile sayı arası bölünmez boşluk', () => {
-    expect(kisa(1250, 'tr')).toBe('$1,2 B');
-    expect(kisa(1_250_000, 'tr')).toBe('$1,2 Mn');
-    expect(kisa(3.4e9, 'tr')).toBe('$3,4 Mr');
-    expect(kisa(1e12, 'tr')).toBe('$1 Tn');
+    expect(kisa(1250, 'tr')).toBe('$1,2\u00A0B');
+    expect(kisa(1_250_000, 'tr')).toBe('$1,2\u00A0Mn');
+    expect(kisa(3.4e9, 'tr')).toBe('$3,4\u00A0Mr');
+    expect(kisa(1e12, 'tr')).toBe('$1\u00A0Tn');
   });
   it('P1X dizesi 2^53 üstünde kesin (sayıya dönmez)', () => {
     expect(p1xMetni('9223372036854775807', 'en')).toBe('$92,233,720,368,547,758.07');
