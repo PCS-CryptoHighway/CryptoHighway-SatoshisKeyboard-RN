@@ -77,6 +77,19 @@ export const kotasyonAnahtari = (d: EmirDurumu): string => `${d.sembol}|${d.marj
 
 export const marj = (d: EmirDurumu): number | null => girdiSayisi(d.marjMetni);
 
+/**
+ * %10 · %25 · %50 · MAX teminatı (iOS `SKEmirPaneli.bakiyeUsd`): cüzdanın
+ * `usdBalance`ı sunucunun `p1xBalance`ıdır (`wallet.wire.ts`; h.34: 100 P1X
+ * = 1 $), teminat alanı USD. ÷100 olmadan teminat 100 KAT yazılırdı (RN-6
+ * ölçümü). Kuruşa AŞAĞI; bakiye okunamazsa `null` (uydurma teminat yok).
+ */
+export const oranTeminati = (p1xBakiye: unknown, oran: number): string | null => {
+  if (p1xBakiye === null || p1xBakiye === undefined || p1xBakiye === '') return null;
+  const usd = Number(p1xBakiye) / 100;
+  if (!Number.isFinite(usd) || !Number.isFinite(oran)) return null;
+  return (Math.floor(usd * oran * 100) / 100).toFixed(2);
+};
+
 /** LONG/SHORT basılabilir mi (iOS `acik = canlı && servis açık && !meşgul`). */
 export const tusAcik = (d: EmirDurumu, canli: boolean, servisAcik: boolean): boolean =>
   canli && servisAcik && d.asama === 'bos';

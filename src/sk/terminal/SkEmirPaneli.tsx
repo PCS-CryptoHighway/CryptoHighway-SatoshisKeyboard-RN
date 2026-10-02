@@ -27,7 +27,7 @@ import { fiyatIkiHane, kaldiracYazisi } from './bicim';
 import { metin, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { TAZELIK } from './besleme';
-import { kotasyonAnahtari, tusAcik } from './makine';
+import { kotasyonAnahtari, oranTeminati, tusAcik } from './makine';
 import { useTerminal } from './servis';
 import type { TerminalModu } from './sozlesme';
 import { useTerminalBesleme } from './SkPazarListesi';
@@ -81,7 +81,8 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
 
   const canli = hal === 'canli';
   const acik = tusAcik(emir, canli, servisAcik === true);
-  const bakiye = cuzdan ? Number((cuzdan as { usdBalance?: unknown }).usdBalance) : NaN;
+  // P1X (sunucunun `p1xBalance`ı) — USD'ye `oranTeminati` çevirir.
+  const p1xBakiye = cuzdan ? (cuzdan as { usdBalance?: unknown }).usdBalance : undefined;
 
   const bas = async (yon: 'long' | 'short') => {
     const oldu = await ac(yon, mod, canli);
@@ -137,8 +138,9 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
               testID={`sk-terminal-oran-${oran}`}
               etiket={oran === 1 ? tT('sk.terminal.max', 'MAX') : `${Math.round(oran * 100)}%`}
               sec={() => {
-                if (!Number.isFinite(bakiye)) return; // bakiye bilinmiyor: uydurma teminat yok
-                yaz('marjMetni')((Math.floor(bakiye * oran * 100) / 100).toFixed(2));
+                const teminat = oranTeminati(p1xBakiye, oran);
+                if (teminat === null) return; // bakiye bilinmiyor: uydurma teminat yok
+                yaz('marjMetni')(teminat);
               }}
             />
           ))}

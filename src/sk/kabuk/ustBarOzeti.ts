@@ -18,6 +18,7 @@ import { useUserItem } from '../../hook/inventory/inventory.hook';
 import { useUnreadCount } from '../../hook/notification.hook';
 import { useWebSocket } from '../../providers/WebSocketProvider/WebSocketProvider';
 import { useAuthStore } from '../../store/authStore';
+import { p1xMetni, seciliParaDili, type ParaDili } from '../para/sanalDolar';
 import { ITEM_CODES } from '../../constants/items';
 
 export type SkUstBarOzeti = {
@@ -38,16 +39,29 @@ const sayi = (v: unknown): string => {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 };
 
+/**
+ * Sanal $ bakiyesi (iOS `SKSanalDolar.metin(p1xBalance / 100)`): `usdBalance`
+ * sunucunun `p1xBalance`ıdır (`wallet.wire.ts`; h.34: 100 P1X = 1 $). Önceden
+ * ham P1X sayısı `$`sız basılıyordu ($10.000 → "1,000,000"; RN-6 ölçümü).
+ * Okunamayan bakiye `-` (sahte sayı yok).
+ */
+export const paraMetni = (p1x: unknown, dil: ParaDili): string => {
+  if (typeof p1x !== 'number' && typeof p1x !== 'string') return '-';
+  const m = p1xMetni(p1x, dil);
+  return m === '—' ? '-' : m;
+};
+
 export const useUstBarOzeti = (): SkUstBarOzeti => {
   const { data: profil } = useProfile();
   const { data: cuzdan } = useWallet();
   const { data: gold } = useUserItem(ITEM_CODES.GOLD);
   const { data: okunmamis } = useUnreadCount();
   const { isConnected, onlineCount } = useWebSocket();
+  const dil = seciliParaDili();
   return useMemo(
     () => ({
       avatarUrl: profil?.avatarUrl ?? '',
-      para: cuzdan ? sayi(cuzdan.usdBalance) : '-',
+      para: cuzdan ? paraMetni(cuzdan.usdBalance, dil) : '-',
       gold: gold ? sayi((gold as { availableQuantity?: number }).availableQuantity) : '-',
       h2o: '-',
       seri: 0,
@@ -55,7 +69,7 @@ export const useUstBarOzeti = (): SkUstBarOzeti => {
       bagli: !!isConnected,
       cevrimici: onlineCount ?? 0,
     }),
-    [profil?.avatarUrl, cuzdan, gold, okunmamis?.count, isConnected, onlineCount],
+    [profil?.avatarUrl, cuzdan, gold, okunmamis?.count, isConnected, onlineCount, dil],
   );
 };
 

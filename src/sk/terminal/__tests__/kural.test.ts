@@ -20,6 +20,7 @@ import vektorler from './vektorler/perps-sk1.json';
 import { HATA_METNI, sunucuHatasiniSinifla, type HataTuru } from '../hata';
 import { fiyat, fiyatIkiHane, girdiSayisi, kademe, kaldiracYazisi, klavyeAdi, once, yuzde } from '../bicim';
 import { isaretli, kisa, metin } from '../../para/sanalDolar';
+import { oranTeminati } from '../makine';
 import { beslemeHali, TAZELIK } from '../besleme';
 import { bicimle, dilAnahtarlari } from '../dil';
 import en from '../dil/en.json';
@@ -120,6 +121,16 @@ describe('K3 · biçim (iOS SKSanalDolar)', () => {
     expect(kisa(1_234_567, 'tr')).toBe('$1,2\u00A0Mn');
     expect(kisa(999.99, 'en')).toBe('$999');
     expect(kisa(1_999_999, 'en')).toBe('$1.9M');
+  });
+  it('oran teminatı: P1X bakiye ÷100, kuruşa aşağı, okunamazsa null', () => {
+    expect(oranTeminati('1000000', 0.1)).toBe('1000.00');
+    expect(oranTeminati(1_000_000, 1)).toBe('10000.00');
+    expect(oranTeminati('12345', 0.25)).toBe('30.86');
+    expect(oranTeminati('1', 0.5)).toBe('0.00');
+    expect(oranTeminati(undefined, 0.1)).toBeNull();
+    expect(oranTeminati(null, 0.1)).toBeNull();
+    expect(oranTeminati('', 0.1)).toBeNull();
+    expect(oranTeminati('abc', 0.1)).toBeNull();
   });
   it('fiyat · yüzde (KARAR 52 (i) ikinci dilim: bugün en-US)', () => {
     expect(fiyatIkiHane(81100)).toBe('$81,100.00');

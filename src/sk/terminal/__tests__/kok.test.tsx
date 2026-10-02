@@ -10,6 +10,8 @@
  *  Ç5 karne → "Down to the record ›" → satır kartı
  *  Ç6 Verify: imzalı satır yerelde doğrulanır → "Valid ✓"; imzasız "unsigned"
  *  Ç7 servis kapalı: kayıt nedeni söyler (uydurma $0 yok)
+ *  Ç8 %10 · MAX teminatı P1X bakiyesinden ÷100 (iOS `bakiyeUsd`; RN-6)
+ *  Ç9 TR seçiliyken sanal $ TR kuralıyla, fiyat ikinci dilime dek en-US (KARAR 52)
  */
 import React from 'react';
 import { createHash, generateKeyPairSync, sign } from 'crypto';
@@ -164,4 +166,28 @@ test('Ç7 servis kapalı: neden yazılır', async () => {
   await ciz();
   expect(metinler()).toContain('The terminal is not open on this server yet.');
   expect(metinler().some(m => m.startsWith('This month you paid'))).toBe(false);
+});
+
+test('Ç8 %10 · MAX teminatı P1X bakiyesinden ÷100 (usdBalance 10000 P1X = $100)', async () => {
+  await ciz();
+  const cip = (oran: number) => r.root.findAll(n => n.props.testID === `sk-terminal-oran-${oran}` && n.props.onPress)[0];
+  await act(async () => cip(0.1).props.onPress());
+  expect(useTerminal.getState().emir.marjMetni).toBe('10.00');
+  await act(async () => cip(1).props.onPress());
+  expect(useTerminal.getState().emir.marjMetni).toBe('100.00');
+});
+
+test('Ç9 TR: sanal $ TR kuralıyla ($250,00), canlı fiyat en-US kalır', async () => {
+  const i18n = jest.requireMock('i18next') as { language: string };
+  i18n.language = 'tr';
+  try {
+    beslemeSaati.tik('BTC', 81500);
+    useTerminal.setState({ pozisyonlar: [POZ] });
+    await ciz();
+    expect(metinler()).toContain('$250,00');
+    expect(metinler()).not.toContain('$250.00');
+    expect(bul('sk-terminal-fiyat')[0].props.children).toBe('$81,500.00');
+  } finally {
+    i18n.language = 'en';
+  }
 });
