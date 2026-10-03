@@ -33,6 +33,8 @@ export const ANAHTARLAR = [
   'page.notifications', 'page.graphics', 'page.updatePassword', 'page.statistics',
   // ortak
   'common.cancel', 'common.notNow', 'common.ok', 'common.settings',
+  // IOS-SIGNAL (97acf88a) `loadFailRow` kurtarma tuşu
+  'common.retry',
   // NotificationsSettingsView
   'General',
   'settings.notif.topic.system', 'settings.notif.topic.marketplace', 'settings.notif.topic.trade',

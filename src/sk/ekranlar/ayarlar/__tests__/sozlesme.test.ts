@@ -15,7 +15,8 @@ import fs from 'fs';
 import path from 'path';
 import { KONULAR, RIZA_KAYNAGI, ISTATISTIK_BASLIKLARI, BASLIK_ADLARI } from '../servis';
 import { ANAHTAR, KALITELER, ON_AYARLAR } from '../efekt';
-import { EKRAN_KONULARI } from '../BildirimAyarlari';
+import { EKRAN_KONULARI, KAYIT_GECIKMESI_MS, TEYIT_MS } from '../BildirimAyarlari';
+import { EKRAN_KONU_KODLARI } from '../bildirimKonuKaydi';
 import { saatDilimi } from '../dil';
 import { MADALYA } from '../Istatistik';
 import { kosullu, kosulluBlok } from '../../../../../tools/jest/kardesDepo';
@@ -181,10 +182,33 @@ kosulluBlok(iosVar, 'IOS')('A-15 iOS kaynağı (salt okunur)', () => {
 
   it('bildirim konuları: ekran sırası ve kayıt kodları iOS’la aynı; gecikme 1.2 sn, teyit 2 sn', () => {
     const v = iOku('Components/Settings/NotificationsSettingsView.swift');
-    expect([...v.matchAll(/topicRow\(\s*title: AppLocale\.t\("([^"]+)"\)/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.baslik));
-    expect([...v.matchAll(/selectedTopics\.append\("([A-Z]+)"\)/g)].map(m => m[1])).toEqual(EKRAN_KONULARI.map(k => k.kod));
+    // Ekran sırası: `topicRow(title: AppLocale.t("…"), …, isOn: $topicX)` — MARKETING
+    // rıza kapılı `Binding(get: { topicMarketing && consentVM.granted }`.
+    const satirlar = [...v.matchAll(/topicRow\(\s*title: AppLocale\.t\("([^"]+)"\),[\s\S]*?isOn: (?:\$(\w+)|Binding\(\s*get: \{ (\w+) &&)/g)].map(
+      m => ({ baslik: m[1], durum: m[2] ?? m[3] }),
+    );
+    expect(satirlar.map(x => x.baslik)).toEqual(EKRAN_KONULARI.map(k => k.baslik));
+    // Kayıt kodu (IOS-SIGNAL 97acf88a): `ekranHali` sözlüğü `"SYSTEM": topicSystem` —
+    // kod, satırın bağlı olduğu `@State`ten bulunur (başlık → durum → kod).
+    const i = v.indexOf('private var ekranHali: BildirimEkranHali {');
+    expect(i).toBeGreaterThan(-1);
+    const sozluk = v.slice(i, v.indexOf('])', i));
+    const kodu = Object.fromEntries([...sozluk.matchAll(/"([A-Z]+)": (\w+),/g)].map(m => [m[2], m[1]]));
+    expect(satirlar.map(x => ({ kod: kodu[x.durum], baslik: x.baslik }))).toEqual(EKRAN_KONULARI.map(k => ({ kod: k.kod, baslik: k.baslik })));
+    expect([...sozluk.matchAll(/"([A-Z]+)":/g)].map(m => m[1])).toEqual([...EKRAN_KONU_KODLARI]);
+    // Çizim yolu aynı eşlemeyi geri okur (`topicSystem = hal.konular["SYSTEM"]`).
+    const ciz = Object.fromEntries([...v.matchAll(/(\w+) = hal\.konular\["([A-Z]+)"\]/g)].map(m => [m[1], m[2]]));
+    expect(ciz).toEqual(kodu);
+    // Gövde ekrandan KURULMAZ: tek kapı `kayit.kayitGovdesi`, POST listesi `govde.allowedTopics`.
+    expect(v).not.toMatch(/selectedTopics/);
+    expect(v).toMatch(/guard let govde = kayit\.kayitGovdesi\(ekran: ekranHali\) else \{ return \}/);
+    expect(v).toMatch(/allowedTopics: govde\.allowedTopics/);
     expect(v).toMatch(/now\(\) \+ 1\.2, execute: work/);
     expect(v).toMatch(/now\(\) \+ 2\.0\)/);
+    expect([KAYIT_GECIKMESI_MS, TEYIT_MS]).toEqual([1200, 2000]);
+    // iOS NotificationType += SIGNAL (97acf88a) — RN KONULAR (Server enum'u) ile aynı küme.
+    const tur = iOku('Extensions&Enums/NotificationType.swift');
+    expect([...tur.matchAll(/case \w+ = "([A-Z]+)"/g)].map(m => m[1]).sort()).toEqual([...KONULAR].sort());
     expect(iOku('Components/Settings/MarketingConsentSheet.swift')).toMatch(/grant\(source: "SETTINGS"\)/);
   });
 

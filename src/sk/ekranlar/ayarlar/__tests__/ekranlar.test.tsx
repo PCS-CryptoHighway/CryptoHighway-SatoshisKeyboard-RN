@@ -122,7 +122,8 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     await act(async () => jest.advanceTimersByTime(1));
     expect(s.tercihleriYaz).toHaveBeenCalledTimes(1);
     const g = s.tercihleriYaz.mock.calls[0][0];
-    expect(g.allowedTopics).toEqual(['SYSTEM', 'MARKETPLACE', 'TRADE', 'SIGNAL']);
+    // IOS-SIGNAL (97acf88a): sunucu listesi AYNEN (sıra + yazım) + açılan konu sona.
+    expect(g.allowedTopics).toEqual(['SYSTEM', 'TRADE', 'SIGNAL', 'MARKETPLACE']);
     expect(g.pushEnabled).toBe(true);
     expect(g.locale).toBe('en-US');
     expect(g.timezone).toMatch(/^[A-Za-z_]+\/[A-Za-z_]+/);
