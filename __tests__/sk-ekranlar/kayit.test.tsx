@@ -105,7 +105,7 @@ test('grup kaydı tabloya biner: worldChat boş kökten gerçek ekrana; taban de
   expect(rnHedefi('worldChat')).toEqual({ rota: 'SkSosyalDeneme' });
   expect(bosKok('worldChat')).toBeUndefined();
   expect(bosKok('dmInbox')).toBeDefined();
-  expect(Object.keys(yolTablosu())).toHaveLength(78);
+  expect(Object.keys(yolTablosu())).toHaveLength(84); // iOS 7a022985 I4-K2: +6 kabuk 2 yolu
   expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
 });
 

@@ -218,7 +218,7 @@ export const paketDeposuKur = (ortam: PaketOrtami): StoreApi<PaketServisi> => {
         acilislar: [opening, ...d.acilislar.filter(a => a.id !== opening.id)],
       }));
       // `gift.available` artık false — sandığın açılışını bekletmeden (iOS `Task { katalogYenile }`).
-      if (hediye) void get().katalogYenile();
+      if (hediye) get().katalogYenile().catch(() => undefined);
       return { tamam: true, deger: opening };
     },
 
