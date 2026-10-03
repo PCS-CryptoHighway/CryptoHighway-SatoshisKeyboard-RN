@@ -22,7 +22,8 @@
             "etiket": "RANKED"
           }
         ],
-        "bilgiKimligi": "craft.mode"
+        "bilgiKimligi": "craft.mode",
+        "varsayilan": "fun"
       },
       "ray": {
         "ranked": "rayRanked",
@@ -47,7 +48,8 @@
             "etiket": "DŌJŌ"
           }
         ],
-        "bilgiKimligi": "pill.mid"
+        "bilgiKimligi": "pill.mid",
+        "varsayilan": "dojo"
       },
       "ray": {
         "dojo": "rayDojo",
@@ -72,7 +74,8 @@
             "etiket": "LEGEND"
           }
         ],
-        "bilgiKimligi": "pill.kb"
+        "bilgiKimligi": "pill.kb",
+        "varsayilan": "workshop"
       },
       "ray": {
         "legend": "rayLegend",
@@ -97,7 +100,8 @@
             "etiket": "SK·AI"
           }
         ],
-        "bilgiKimligi": "pill.sig"
+        "bilgiKimligi": "pill.sig",
+        "varsayilan": "signals"
       },
       "ray": {
         "ai": "raySkAi",
@@ -118,7 +122,8 @@
             "etiket": "BTC"
           }
         ],
-        "bilgiKimligi": "pro.market"
+        "bilgiKimligi": "pro.market",
+        "varsayilan": "BTC"
       },
       "ray": {
         "varsayilan": "rayPro"
@@ -375,15 +380,15 @@
       {
         "ad": "SIGNAL BOARD",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "skSinyalTahtasi"
         }
       },
       {
         "ad": "ALERTS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "M3"
+          "tur": "yol",
+          "yol": "skUyarilar"
         }
       }
     ],
@@ -397,13 +402,15 @@
       {
         "ad": "LIVE FLOW",
         "hedef": {
-          "tur": "kok"
+          "tur": "yol",
+          "yol": "skAkis"
         }
       },
       {
         "ad": "TOKEN REPORT",
         "hedef": {
-          "tur": "kok"
+          "tur": "yol",
+          "yol": "skJeton"
         }
       }
     ],
@@ -669,7 +676,13 @@
     "mergeFall",
     "arenaDuel",
     "arenaRoyale",
-    "btcFall"
+    "btcFall",
+    "skEnvanter",
+    "skBoards",
+    "skUyarilar",
+    "skAkis",
+    "skJeton",
+    "skSinyalTahtasi"
   ],
   "icerideAcilanlar": {
     "m3": [
@@ -685,6 +698,12 @@
       "lsa",
       "laser",
       "btcFall"
+    ],
+    "kabuk2": [
+      "skSinyalTahtasi",
+      "skUyarilar",
+      "skAkis",
+      "skJeton"
     ],
     "chEkranlari": [
       "activity",
@@ -752,7 +771,7 @@
         "ad": "BOARDS",
         "hedef": {
           "tur": "yol",
-          "yol": "leaderboards"
+          "yol": "skBoards"
         }
       },
       {
@@ -1053,6 +1072,6 @@
     "pil": 5,
     "ray": 9,
     "cip": 60,
-    "yol": 78
+    "yol": 84
   }
 }

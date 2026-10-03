@@ -54,6 +54,8 @@ import SkNavigator from '../../src/navigations/SkNavigator';
 import { useSkDurum } from '../../src/sk/kabuk/durum';
 import { useFlagsStore } from '../../src/store/flagsStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ray } from '../../src/sk/kabuk/sozlesme';
+import { cipCizilirMi } from '../../src/sk/kabuk/SkRaySatiri';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const kur = async () => {
@@ -118,7 +120,13 @@ test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yal
   expect(var_(r, 'sk-cip-TRUE MIND')).toBe(true);     // TME → TRUE MIND (M1-E · E-2)
   expect(var_(r, 'sk-cip-TME')).toBe(false);
   await bas(r, 'sk-sekme-signal');
-  expect(var_(r, 'sk-cip-SIGNAL BOARD')).toBe(false); // henuzYok: iOS'ta da kapalı, çizilmez
+  // I4-K2 (iOS a8bb2aa0): SIGNAL BOARD · ALERTS artık kendi yollarına gider → Android'de boş kök, çizilir.
+  expect(var_(r, 'sk-cip-SIGNAL BOARD')).toBe(true);
+  expect(var_(r, 'sk-cip-ALERTS')).toBe(true);
+  // `henuzYok` (iOS'ta da kapalı) çizilmez: Train · Lessons rayının PATHS çipi.
+  const paths = ray('train', 'lessons').find(c => c.ad === 'PATHS')!;
+  expect(paths.hedef.tur).toBe('henuzYok');
+  expect(cipCizilirMi(paths)).toBe(false);
 });
 
 test('ray çipi DÜNYA İÇİNDE açılır: ARCADE boş kökü (başlık + ⓘ + OFFLINE), ray yerinde, çip seçili', async () => {
@@ -155,6 +163,15 @@ test('Legend kökü: M3 boş kökü (iOS SKLegendKoku) — sahte ekran yok, ⓘ 
   expect(var_(r, 'sk-cip-COUNCIL')).toBe(true);
   await bas(r, 'sk-cip-COUNCIL');
   expect(var_(r, 'sk-bos-kok-council')).toBe(true);
+});
+
+test('Workshop kökü: SK INVENTORY dürüst iskeleti (iOS SKEnvanterKoku, I4-K2) — ⓘ inventory.nft', async () => {
+  const r = await kur();
+  await bas(r, 'sk-sekme-keyboard');
+  await bas(r, 'sk-pil-keyboard-workshop');
+  expect(var_(r, 'sk-envanter-koku')).toBe(true);
+  expect(var_(r, 'sk-bekleyen-keyboard-workshop')).toBe(false);
+  expect(var_(r, 'sk-bilgi-inventory.nft')).toBe(true);
 });
 
 test('Pro piyasa pili: BTC\'de tek piyasa; coin dönünce ETH · PAXG; pil piyasayı seçer, kök değişmez', async () => {

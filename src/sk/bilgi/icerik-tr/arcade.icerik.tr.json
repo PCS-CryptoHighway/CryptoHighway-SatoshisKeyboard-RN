@@ -14,7 +14,7 @@
    ],
    "prototip": "Oyun sunucusunda: Binance piyasalarında 12 havuz, her biri kendi saatinde, bütün oyuncuların paylaştığı turlar; canlı fiyatı akmayan havuz OFFLINE görünür ve giriş almaz. Arcade tablosu bugünün gerçek kârını sıralar; günlük kesim ilk 100'e H2O ve gold öder.",
    "dengeler": [
-    "Aynı anda yirmiden çok havuz açık; ilk sürümün az oyuncusuyla çoğu sığ kalır.",
+    "Aynı anda 12 havuz açık; ilk sürümün az oyuncusuyla çoğu sığ kalır.",
     "Para engeli yokken çok hesapla Arcade'in H2O'su çiftlenebilir.",
     "Jupiter'ın lisansı kumar tanıtımını yasaklar; kapalı beta öncesi yazılı onay istenir."
    ]
@@ -26,7 +26,7 @@
     "Kilide en az 12 saniye kala çağrılan tura girersin; girişten sonra iptal yok.",
     "Giriş kilitte kapanır. Kilit fiyatı o andaki fiyattır; tur, bir tur uzunluğu sonra kapanır.",
     "Turlar saate hizalı ve bütün oyuncuların ortak: BTC ve SOL'de bir dakikalık turlar, listedeki her piyasada 5 ve 15 dakikalık turlar.",
-    "Giriş: 1 gold. Bahis: ortak bakiyenden $10, $50, $100 ya da $500 sanal dolar; biri yetmezse hiçbiri alınmaz.",
+    "Giriş: 1 gold. Bahis: ortak bakiyenden sanal $10, $50, $100 ya da $500; biri yetmezse hiçbiri alınmaz.",
     "Geri sayım ve gerçek oyuncular girdikçe oynayan oranlar heyecanı verir."
    ],
    "prototip": "Turlar oyun sunucusunda koşar; kilitte ve kapanışta piyasanın canlı fiyatı okunur. İkisinden biri okunamazsa tur geçersiz sayılır, bahsin ve gold'un geri gelir. Giriş, turu kilitlenince Günlük Seri'ni sürdürür.",

@@ -1,8 +1,8 @@
 /**
  * `SKYol` → RN varışı (A-10 · sk-kabuk2). iOS `SKYol.yurut(_:)`in Android karşılığı.
  *
- * 78 vaka sözleşmeden gelir (`SK_YOLLAR`; iOS `sk` @ abf0592b: 60 + M1-E 2 +
- * M3 9 + M4 7); bu tablo her birine BİR cevap verir:
+ * 84 vaka sözleşmeden gelir (`SK_YOLLAR`; iOS `sk` @ abf0592b: 60 + M1-E 2 +
+ * M3 9 + M4 7; iOS a8bb2aa0 I4-K2 +6); bu tablo her birine BİR cevap verir:
  *   · `{ rota, params? }` — RN'de bugün gerçekten var olan ekran (ölçüldü:
  *     `src/navigations/types.ts` + `Sidebar/index.tsx`in yaptığı şey).
  *   · `{ bos: gerekçe, bilgi? }` — Android'de o ekran HENÜZ YOK: yol yine bir
@@ -142,6 +142,13 @@ export const YOL_TABANI: Tablo = {
   arenaRoyale:          { bos: 'RN: SK PVP Royale yok (iOS SKArenaRoyaleKoku)', bilgi: 'arena.royale' },
   // iOS kökü de ⓘ'siz (`bilgi: nil`): sayfa iOS'a bağlanınca burası da bağlanır.
   btcFall:              { bos: 'RN: SK BTC Fall ekranı yok (iOS SKBtcFallKoku)' },
+  // ── kabuk 2 yüzeyleri (iOS I4-K2 a8bb2aa0; ⓘ kimliği iOS sayfasınınki, yoksa ⓘ yok) ──
+  skEnvanter:           { bos: 'RN: SK Inventory kökü yok (iOS SKEnvanterKoku, iskelet)', bilgi: 'inventory.nft' },
+  skBoards:             { bos: 'RN: SK Boards kökü yok (iOS SKBoardsKoku, iskelet)', bilgi: 'boards.periods' },
+  skUyarilar:           { bos: 'RN: SK Alerts kökü yok (iOS SKUyarilarKoku, iskelet)', bilgi: 'notify.page' },
+  skAkis:               { bos: 'RN: LIVE FLOW sayfası yok (iOS SKAkisSayfasi = SKAkisPaneli)' },
+  skJeton:              { bos: 'RN: TOKEN REPORT sayfası yok (iOS SKJetonSayfasi)' },
+  skSinyalTahtasi:      { bos: 'RN: SIGNAL BOARD sayfası yok (iOS SKSinyalTahtasiSayfasi = SKTahtaPaneli)' },
 };
 
 /** Tabanın üstüne grup kayıtları: grubun yolu tabandaki cevabın yerini alır. */

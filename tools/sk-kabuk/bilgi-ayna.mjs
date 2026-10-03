@@ -21,7 +21,7 @@
  *
  * Kullanım: node tools/sk-kabuk/bilgi-ayna.mjs [--ios <IOS kök>] [--server <Server kök>] [--dogrula]
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,7 +44,10 @@ const DOGRULA = args.includes('--dogrula');
  */
 const SERVER_GRUPLARI = ['craft',
   'events', 'manip', 'launch', 'council', 'vote', 'hall', 'transparency', 'invite', 'legend',
-  'lfa', 'arena', 'mf', 'packs'];
+  'lfa', 'arena', 'mf', 'packs',
+  // RN-7 (iOS a8bb2aa0 I4-K2): kabuk 2 boş kökleri — SK INVENTORY `inventory.nft` ·
+  // BOARDS `boards.periods` · ALERTS `notify.page` (iOS iskeletlerinin ⓘ'si).
+  'inventory', 'boards', 'notify'];
 
 const KAYNAKLAR = [
   ...SERVER_GRUPLARI.flatMap(g => [
@@ -74,9 +77,37 @@ const ayiklanmis = metin => {
   for (const sayfa of Object.values(d.sayfalar ?? {})) for (const a of INSAATCI) delete sayfa[a];
   return JSON.stringify(d, null, 1) + '\n';
 };
-const manifest = { ne: 'SK kabuk ⓘ aynası (A-10, dar kapsam; tam katalog sk-core A-6)', dosyalar: {}, sayfa: 0 };
+/**
+ * TR ONAY KAPISI (RN-7; iOS `tools/sk-bilgi/ayna.py` `tr_onayli` birebir): Server
+ * TR dosyası YALNIZ `info/index.json › tr.onayli` grubundaysa aynaya girer.
+ * Bekleyen grubun TR'si yazılmaz (varsa silinir) → `SkBilgiKatalog` TR'de EN
+ * açar. Liste elle yazılmaz; Server'ın kendi indeksinden okunur.
+ */
+const indeksYol = resolve(SERVER, 'info', 'index.json');
+if (!existsSync(indeksYol)) {
+  console.error(`⚪ ölçülemedi: ${indeksYol} yok`);
+  process.exit(2);
+}
+const trIndeks = JSON.parse(readFileSync(indeksYol, 'utf8')).tr;
+const trOnayli = new Set(Array.isArray(trIndeks?.onayli) ? trIndeks.onayli : []);
+const trBekliyor = k => k.ev === 'Server' && k.hedef === 'icerik-tr' && !trOnayli.has(k.ad.split('.')[0]);
+
+const manifest = { ne: 'SK kabuk ⓘ aynası (A-10, dar kapsam; tam katalog sk-core A-6)', dosyalar: {}, sayfa: 0, trBekleyen: [] };
 let fark = 0;
 for (const k of KAYNAKLAR) {
+  if (trBekliyor(k)) {
+    const hedef = resolve(HEDEF, k.hedef, k.ad);
+    manifest.trBekleyen.push(`${k.hedef}/${k.ad}`);
+    if (DOGRULA) {
+      if (existsSync(hedef)) {
+        console.error(`🔴 ${k.hedef}/${k.ad} TR onayı yok (Server index.json bekleyen) ama aynada`);
+        fark++;
+      }
+    } else if (existsSync(hedef)) {
+      unlinkSync(hedef);
+    }
+    continue;
+  }
   if (!existsSync(k.kaynak)) {
     console.error(`⚪ ölçülemedi: ${k.kaynak} yok`);
     process.exit(2);

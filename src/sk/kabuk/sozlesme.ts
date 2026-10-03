@@ -21,7 +21,8 @@ export type SkCipHedefi =
 
 export type SkCip = { ad: string; hedef: SkCipHedefi };
 export type SkPilSecenegi = { anahtar: string; etiket: string };
-export type SkPil = { secenekler: SkPilSecenegi[]; bilgiKimligi: string };
+/** `varsayilan`: iOS `SKPil.varsayilan` (I4-K2: `acikVarsayilan ?? secenekler[0]`; Train = DŌJŌ). */
+export type SkPil = { secenekler: SkPilSecenegi[]; bilgiKimligi: string; varsayilan: string };
 
 export type SkDunya = {
   ad: SkDunyaAdi;
@@ -46,15 +47,15 @@ type Sozlesme = {
   proPiyasalari: SkProPiyasasi[];
   raylar: Record<string, SkCip[]>;
   yollar: string[];
-  /** iOS `SKRayKoku` — ray çipi DÜNYA İÇİNDE açılan yollar (M3 · I4-A). */
-  icerideAcilanlar: { m3: string[]; m4: string[]; chEkranlari: string[] };
+  /** iOS `SKRayKoku` — ray çipi DÜNYA İÇİNDE açılan yollar (M3 · I4-A · I4-K2 kabuk 2). */
+  icerideAcilanlar: { m3: string[]; m4: string[]; kabuk2: string[]; chEkranlari: string[] };
   cekmece: { skFazlasi: SkCip[]; bolumler: SkCekmeceBolumu[] };
   sayim: { dunya: number; pil: number; ray: number; cip: number; yol: number };
 };
 
 export const SOZLESME = sozlesmeJson as unknown as Sozlesme;
 
-/** iOS `SKYol`un 78 vakası, sırasıyla (M2/M3/M4 dahil). */
+/** iOS `SKYol`un 84 vakası, sırasıyla (M2/M3/M4 + I4-K2 dahil). */
 export const SK_YOLLAR = SOZLESME.yollar as readonly string[];
 export type SkYol = (typeof SK_YOLLAR)[number];
 
@@ -73,17 +74,17 @@ export const ray = (ad: SkDunyaAdi, pilDegeri: string): SkCip[] => {
   return SOZLESME.raylar[rayAdi] ?? [];
 };
 
-/** iOS `SKPil.varsayilan` — kayıt yoksa bu doğar (Pro: açılış coin'inin ilk piyasası). */
-export const pilVarsayilani = (ad: SkDunyaAdi): string => dunya(ad).pil.secenekler[0].anahtar;
+/** iOS `SKPil.varsayilan` — kayıt yoksa bu doğar (Pro: açılış coin'inin ilk piyasası; Train: DŌJŌ, I4-K2). */
+export const pilVarsayilani = (ad: SkDunyaAdi): string => dunya(ad).pil.varsayilan;
 
 /** Pro'nun coin sırası — tekrar basış döngüsü (iOS Y4d: BTC → ETH → SOL). */
 export const PRO_COINLER: readonly string[] = SOZLESME.proPiyasalari.map(p => p.coin);
 
 /** iOS `SKDunya.proPili(coin:)` — coin'in piyasa pili; tanınmayan coin ilk coin'e düşer. */
-export const proPili = (coin: string): SkPil => ({
-  secenekler: (SOZLESME.proPiyasalari.find(p => p.coin === coin) ?? SOZLESME.proPiyasalari[0]).piyasalar,
-  bilgiKimligi: dunya('pro').pil.bilgiKimligi,
-});
+export const proPili = (coin: string): SkPil => {
+  const secenekler = (SOZLESME.proPiyasalari.find(p => p.coin === coin) ?? SOZLESME.proPiyasalari[0]).piyasalar;
+  return { secenekler, bilgiKimligi: dunya('pro').pil.bilgiKimligi, varsayilan: secenekler[0].anahtar };
+};
 
 /** iOS `SKDunya.proCoin(piyasa:)` — `PAXG` → `ETH`, `KEY` → `SOL`; bilinmeyen → `undefined`. */
 export const proCoinBul = (piyasa: string): string | undefined =>
@@ -99,7 +100,8 @@ export const pilSecenegiMi = (ad: SkDunyaAdi, deger: string): boolean =>
 
 /** iOS `SKRayKoku.icindeAcilir` — ray çipi dünya içinde mi açılır (saf küme). */
 const ICERIDE = new Set<string>([
-  ...SOZLESME.icerideAcilanlar.m3, ...SOZLESME.icerideAcilanlar.m4, ...SOZLESME.icerideAcilanlar.chEkranlari,
+  ...SOZLESME.icerideAcilanlar.m3, ...SOZLESME.icerideAcilanlar.m4, ...SOZLESME.icerideAcilanlar.kabuk2,
+  ...SOZLESME.icerideAcilanlar.chEkranlari,
 ]);
 export const icindeAcilir = (yol: SkYol): boolean => ICERIDE.has(yol);
 

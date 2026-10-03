@@ -1,0 +1,90 @@
+{
+ "grup": "inventory",
+ "dil": "en",
+ "sayfalar": {
+  "inventory.serial": {
+   "baslik": "Season and serial number",
+   "zincir": "both",
+   "nedir": "“Season 1, No. 7”: given when a keyboard or Master first drops, and kept for good.",
+   "nasil": [
+    "Numbers count up in your account, one for each keyboard or Master it receives.",
+    "The number never changes, whatever you reforge."
+   ],
+   "prototip": "Numbered by the game server when the item is created.",
+   "urun": "Recorded by the game server at the first drop, written into the NFT on conversion.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Collector value on normal keyboards"
+  },
+  "inventory.history": {
+   "baslik": "Item history",
+   "zincir": "off-chain",
+   "nedir": "A keyboard keeps its own record: the positions opened with it and the reforges made on it.",
+   "nasil": [
+    "The StatTrak lesson: the value comes from the counter existing, not from a big number.",
+    "Stats that can be pumped say little; the record shows only what the game server counted.",
+    "The record stays with the keyboard for good."
+   ],
+   "prototip": "Positions count every position opened with this keyboard; reforges count every strike on it. Best rank and seasons won aren’t tracked.",
+   "urun": "Recorded by the game server and carried with the NFT.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Collector value on normal keyboards"
+  },
+  "inventory.weight": {
+   "baslik": "Leverage",
+   "zincir": "both",
+   "nedir": "A keyboard’s tier and level set the leverage it brings: Standard +1 is 1.1x.",
+   "nasil": [
+    "Only one keyboard is equipped at a time; the terminal uses its leverage.",
+    "Your Master is never equipped; it only sets how far your keyboards can go."
+   ],
+   "prototip": "Leverage is computed on the game server from the keyboard’s tier and level; a first keyboard at Standard +0 is 1x.",
+   "urun": "Counted from on-chain forge spending.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Design council and voting"
+  },
+  "inventory.nft": {
+   "baslik": "One inventory",
+   "zincir": "both",
+   "nedir": "Everything you own sits in one inventory: keyboards, the Master, scrolls, cosmetics and the rest.",
+   "nasil": [
+    "Keyboards and the Master sit beside your other items and stay in your account: they can’t be gifted, traded or sold.",
+    "Scrolls are one stack each, used by every reforge.",
+    "A shelf is drawn only for a tier you actually own."
+   ],
+   "prototip": "Read from your account on the game server: the same list in every mode and on every device.",
+   "urun": "Mint and rent (~0.003 SOL) paid through the network-fee payer; the H2O equivalent goes to the company.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Free version (items start in-game)",
+   "dengeler": [
+    "One list means one place to look, so a long collection needs scrolling."
+   ]
+  },
+  "inventory.slots": {
+   "baslik": "Equipment slots",
+   "zincir": "off-chain",
+   "nedir": "The system supports any number of slots; only filled ones are shown.",
+   "nasil": [
+    "A locked, empty slot reads like something missing, so it isn’t drawn.",
+    "Today one slot is filled: your equipped keyboard."
+   ],
+   "prototip": "Keyboards and the Master are shown; nothing empty is drawn.",
+   "urun": "Game server item model.",
+   "urunKarari": true,
+   "kararRef": "Design doc · Forge"
+  },
+  "inventory.cosmetics": {
+   "baslik": "Cosmetics",
+   "zincir": "both",
+   "nedir": "Keyboard looks, animations, badges, frames and profile pictures.",
+   "nasil": [
+    "From Cosmetic Packs, the one free gift pack and Daily Streak milestones at days 7, 30 and 100.",
+    "Each one has a rarity: Common, Rare, Epic or Relic.",
+    "Cosmetics give no competitive power."
+   ],
+   "prototip": "20 pack cosmetics in four rarities, plus Daily Streak cosmetics and badges at days 7, 30 and 100, kept as items on the game server.",
+   "urun": "In-game items; Core NFTs on conversion.",
+   "urunKarari": true,
+   "kararRef": "Design doc · NFTs, items and cosmetics"
+  }
+ }
+}

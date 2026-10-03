@@ -8,14 +8,15 @@
    "nedir": "Which side of Train the rail beside this switch lists: LESSONS or DŌJŌ.",
    "nasil": [
     "Pressing a side swaps the rail next to the switch, then opens the first stop on that rail.",
-    "LESSONS carries the reading side of Train; DŌJŌ carries the practice side.",
+    "LESSONS carries Train's lessons, and a lesson here is not read or watched: it is lived in play, on live data. DŌJŌ carries free practice.",
+    "Until the first lessons open, Train opens on DŌJŌ; LESSONS stays one press away.",
     "A stop drawn dim has no screen yet and cannot be pressed."
    ],
    "prototip": "Both sides are listed in full. Stops that already have a screen open it; the rest stay dim and stay honest about it.",
    "dengeler": [
     "One rail is on screen at a time, so the other side's stops are one press away rather than in view."
    ],
-   "kararRef": "Karar defteri · §0.3 ray satırı (2026-09-19) · h.43"
+   "kararRef": "Karar defteri · §0.3 ray satırı (2026-09-19) · h.43 · DERSLER vizyonu + KARAR 10 · I4-K2 varsayılan DŌJŌ (KARAR 16)"
   },
   "pill.kb": {
    "baslik": "Keyboard modes",

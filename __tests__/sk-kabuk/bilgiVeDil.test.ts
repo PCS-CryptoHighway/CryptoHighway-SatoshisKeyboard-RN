@@ -9,10 +9,23 @@ import { skT, skTf } from '../../src/sk/kabuk/dil';
 import en from '../../src/sk/kabuk/dil/en.json';
 import tr from '../../src/sk/kabuk/dil/tr.json';
 
-test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (135: kabuk 13 + boş kök grupları 93 + uyanış 29, A-8; arcade iki tarafta ortak; Server-3 packs += "Gift pack")', () => {
+test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (146: 135 + RN-7 kabuk 2 kökleri inventory 6 · boards 4 · notify 1)', () => {
   expect(SkBilgiKatalog.yukluDosyalar().sort()).toEqual(SkBilgiKatalog.manifestDosyalari().sort());
   expect(SkBilgiKatalog.sayfaSayisi()).toBe(SkBilgiKatalog.beklenenSayfa());
-  expect(SkBilgiKatalog.sayfaSayisi()).toBe(135);
+  expect(SkBilgiKatalog.sayfaSayisi()).toBe(146);
+});
+
+test("TR onay kapısı (iOS ayna.py `tr_onayli`): Server bekleyen grubun TR'si aynada YOK, TR oyuncu EN okur", () => {
+  // Server f772947a `info/index.json` › tr.bekleyen = packs · train · wallet.
+  expect(SkBilgiKatalog.manifestDosyalari()).not.toContain('icerik-tr/packs.icerik.tr.json');
+  expect(SkBilgiKatalog.manifestDosyalari()).not.toContain('icerik-tr/wallet.icerik.tr.json');
+  const enOdds = SkBilgiKatalog.sayfa('packs.odds')!.baslik;
+  const enMid = SkBilgiKatalog.sayfa('pill.mid')!.nasil;
+  (i18next as { language: string }).language = 'tr-TR';
+  expect(SkBilgiKatalog.sayfa('packs.odds')!.baslik).toBe(enOdds);
+  // pill.mid TR'si `bekleyen` blokta (yazan onaylamaz) → TR'de EN.
+  expect(SkBilgiKatalog.sayfa('pill.mid')!.nasil).toEqual(enMid);
+  (i18next as { language: string }).language = 'en';
 });
 
 test('beş pilin ⓘ kimliği katalogda; olmayan kimlik ÇİZİLMEZ', () => {

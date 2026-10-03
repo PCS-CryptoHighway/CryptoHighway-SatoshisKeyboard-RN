@@ -1,0 +1,67 @@
+{
+ "grup": "inventory",
+ "dil": "tr",
+ "durum": "onayli",
+ "sayfalar": {
+  "inventory.serial": {
+   "baslik": "Sezon ve seri numarası",
+   "nedir": "“Sezon 1, No. 7”: klavye ya da Master ilk düştüğünde verilir ve kalıcıdır.",
+   "nasil": [
+    "Numaralar hesabında, gelen her klavye ya da Master için birer artar.",
+    "Ne reforge edersen et numara hiç değişmez."
+   ],
+   "prototip": "Eşya oluşurken oyun sunucusu numaralar."
+  },
+  "inventory.history": {
+   "baslik": "Eşya geçmişi",
+   "nedir": "Klavye kendi kaydını tutar: onunla açılan pozisyonlar ve onda yapılan reforge'lar.",
+   "nasil": [
+    "StatTrak dersi: değer büyük bir sayıdan değil, sayacın var olmasından gelir.",
+    "Şişirilebilen istatistikler az şey söyler; kayıt yalnız oyun sunucusunun saydığını gösterir.",
+    "Kayıt klavyede kalıcı olarak durur."
+   ],
+   "prototip": "Pozisyonlar bu klavyeyle açılan her pozisyonu sayar; reforge'lar ondaki her vuruşu. En iyi sıra ve kazanılan sezonlar tutulmaz."
+  },
+  "inventory.weight": {
+   "baslik": "Kaldıraç",
+   "nedir": "Klavyenin kademesi ve seviyesi getirdiği kaldıracı belirler: Standard +1, 1.1x.",
+   "nasil": [
+    "Aynı anda tek klavye kuşanılır; terminal onun kaldıracını kullanır.",
+    "Master kuşanılmaz; yalnız klavyelerinin ne kadar ilerleyebileceğini belirler."
+   ],
+   "prototip": "Kaldıraç oyun sunucusunda klavyenin kademesi ve seviyesinden hesaplanır; Standard +0'daki ilk klavye 1x."
+  },
+  "inventory.nft": {
+   "baslik": "Tek envanter",
+   "nedir": "Sahip olduğun her şey tek envanterde durur: klavyeler, Master, scroll'lar, kozmetikler ve gerisi.",
+   "nasil": [
+    "Klavyeler ve Master öteki eşyalarının yanında durur ve hesabında kalır: hediye edilemez, takas edilemez, satılamaz.",
+    "Scroll'lar birer yığındır, her reforge onları kullanır.",
+    "Raf yalnız gerçekten sahip olduğun kademe için çizilir."
+   ],
+   "prototip": "Oyun sunucusundaki hesabından okunur: her modda ve her cihazda aynı liste.",
+   "dengeler": [
+    "Tek liste tek bakılacak yer demek; uzun bir koleksiyon kaydırma ister."
+   ]
+  },
+  "inventory.slots": {
+   "baslik": "Ekipman yuvaları",
+   "nedir": "Sistem istediğin kadar yuvayı destekler; yalnız dolu olanlar gösterilir.",
+   "nasil": [
+    "Kilitli, boş bir yuva eksik bir şey gibi okunur; bu yüzden çizilmez.",
+    "Bugün tek yuva dolu: kuşandığın klavye."
+   ],
+   "prototip": "Klavyeler ve Master gösterilir; boş hiçbir şey çizilmez."
+  },
+  "inventory.cosmetics": {
+   "baslik": "Kozmetikler",
+   "nedir": "Klavye görünümleri, animasyonlar, rozetler, çerçeveler ve profil resimleri.",
+   "nasil": [
+    "Kozmetik paketlerinden, tek ücretsiz hediye paketinden ve 7, 30, 100. gün Günlük Seri kilometre taşlarından.",
+    "Her birinin nadirliği var: sıradan, nadir, destansı ya da kalıntı.",
+    "Kozmetikler rekabet gücü vermez."
+   ],
+   "prototip": "Dört nadirlikte 20 paket kozmetiği, ayrıca 7, 30, 100. günlerde Günlük Seri kozmetikleri ve rozetleri; oyun sunucusunda eşya olarak tutulur."
+  }
+ }
+}

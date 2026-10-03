@@ -1,12 +1,15 @@
 /**
  * Bir dünyanın (ve pil tarafının) KÖK EKRANI (A-10; iOS `SKDunyaKoku`).
  *
- * On pil tarafının ÜÇÜ bugün RN'de gerçek, biri boş kök, altısı henüz yok (ölçüldü):
+ * Pil taraflarının kökleri (ölçüldü):
  *   · Train · Dōjō      → `LFAScreen`     (Classic LFA sekmesi)      ✅
  *   · Signal · Signals  → `TerminalScreen` modül `signal`            ✅
  *   · Pro               → `ProScreen`     (Classic Pro sekmesi)      ✅
+ *   · Fun / Ranked      → `SkTerminalKoku` (A-9)                     ✅
  *   · Keyboard · Legend → boş kök (iOS `SKLegendKoku`, M3 I4-K: başlık + ⓘ + OFFLINE)
- *   · Fun / Ranked · Lessons · Workshop · SK·AI → yok (A-9 · içerik · M2 · A-9)
+ *   · Keyboard · Workshop → boş kök SK INVENTORY (iOS `SKEnvanterKoku`, I4-K2 a8bb2aa0;
+ *                           M0 `ROOT.kb`; içini I3-c doldurur)
+ *   · Lessons · SK·AI   → yok (içerik · A-9)
  *
  * ⚠ OLMAYAN EKRANIN YERİNE YAKIN BİR EKRAN KONMADI: boş olan boş görünür —
  *   dünyanın adı + "SEALED" + bugün gidilebilen çipleri (D7). Kilometre taşı
@@ -46,6 +49,7 @@ export const SkDunyaKoku: React.FC<Props> = ({ dunya, pilDegeri, altPay }) => {
   if (dunya === 'signal' && pilDegeri === 'signals') return <SignalKoku />;
   if (dunya === 'pro') return <ProScreen />;
   if (dunya === 'keyboard' && pilDegeri === 'legend') return <SkLegendKoku dunya={dunya} altPay={altPay} />;
+  if (dunya === 'keyboard' && pilDegeri === 'workshop') return <SkEnvanterKoku dunya={dunya} altPay={altPay} />;
   if (dunya === 'terminal') return <SkTerminalKoku mod={pilDegeri === 'ranked' ? 'ranked' : 'fun'} altPay={altPay} />;
   return <SkBekleyenDunya dunya={dunya} pilDegeri={pilDegeri} altPay={altPay} />;
 };
@@ -65,6 +69,25 @@ const SkLegendKoku: React.FC<{ dunya: SkDunyaAdi; altPay: number }> = ({ dunya, 
       contentContainerStyle={[styles.legend, { paddingBottom: 12 + altPay }]}
     >
       <SkBosKokKarti baslik="LEGEND" dilAnahtari="sk.cip.legend" bilgi="legend.page" />
+    </ScrollView>
+  );
+};
+
+/**
+ * Keyboard · Workshop kökü (iOS `SKEnvanterKoku`, I4-K2): SK Inventory'nin dürüst
+ * iskeleti — çekmecenin SK INVENTORY satırının anahtarı ve iOS'un ⓘ'si `inventory.nft`.
+ */
+const SkEnvanterKoku: React.FC<{ dunya: SkDunyaAdi; altPay: number }> = ({ dunya, altPay }) => {
+  const r = rdl();
+  const kaydirma = useSkKaydirma(dunya);
+  return (
+    <ScrollView
+      testID="sk-envanter-koku"
+      {...kaydirma}
+      style={{ backgroundColor: r.zemin }}
+      contentContainerStyle={[styles.legend, { paddingBottom: 12 + altPay }]}
+    >
+      <SkBosKokKarti baslik="SK INVENTORY" dilAnahtari="sk.cekmece.sk.inventory" bilgi="inventory.nft" />
     </ScrollView>
   );
 };

@@ -107,14 +107,19 @@ for (const d of dunyalar) {
   const dal = pilGovde.slice(b, sonraki < 0 ? undefined : sonraki);
   if (/Self\.proPili\(coin:\s*Self\.proPiyasalari\[0\]\.coin\)/.test(dal)) {
     // Sabit giriş = açılış coin'inin pili (iOS `pil` → `proPili(coin: ilk)`).
-    piller[d] = { secenekler: proPiyasalari[0].piyasalar, bilgiKimligi: proBilgi[1] };
+    piller[d] = { secenekler: proPiyasalari[0].piyasalar, bilgiKimligi: proBilgi[1], varsayilan: proPiyasalari[0].piyasalar[0].anahtar };
     continue;
   }
   const s = pilGovde.indexOf('bilgiKimligi:', b);
   const parca = pilGovde.slice(b, pilGovde.indexOf(')', s));
+  // I4-K2: `acikVarsayilan:` yazılmışsa varsayılan o (Train: DŌJŌ); yoksa ilk seçenek.
+  const acik = /acikVarsayilan:\s*"([^"]+)"/.exec(pilGovde.slice(b, sonraki < 0 ? undefined : sonraki));
+  const secenekler = secenekOku(parca);
+  if (acik && !secenekler.some(x => x.anahtar === acik[1])) throw new Error(`${d} pili: bilinmeyen varsayılan ${acik[1]}`);
   piller[d] = {
-    secenekler: secenekOku(parca),
+    secenekler,
     bilgiKimligi: /bilgiKimligi:\s*"([^"]+)"/.exec(parca)[1],
+    varsayilan: acik ? acik[1] : secenekler[0].anahtar,
   };
 }
 
@@ -175,10 +180,12 @@ const kumeOku = ad => {
 const ekranB = rayKokKaynak.indexOf('private static let ekranlar');
 const ekranGovde = rayKokKaynak.slice(rayKokKaynak.indexOf('[', ekranB), rayKokKaynak.indexOf('\n    ]', ekranB));
 const chEkranlari = [...ekranGovde.matchAll(/^\s*\.([a-zA-Z0-9_]+):/gm)].map(m => m[1]);
-if (!/icerideAcilanlar: Set<SKYol> = m3Kokleri\.union\(m4Kokleri\)\.union\(ekranlar\.keys\)/.test(rayKokKaynak)) {
+// I4-K2 (iOS a8bb2aa0): kabuk 2 sayfaları (Signal › SIGNAL BOARD · ALERTS,
+// SK·AI › LIVE FLOW · TOKEN REPORT) da dünya içinde açılır.
+if (!/icerideAcilanlar: Set<SKYol> = m3Kokleri\.union\(m4Kokleri\)\.union\(kabuk2Sayfalari\)\.union\(ekranlar\.keys\)/.test(rayKokKaynak)) {
   throw new Error('SKRayKoku.icerideAcilanlar birleşimi değişti — üretici güncellenmeli');
 }
-const icerideAcilanlar = { m3: kumeOku('m3Kokleri'), m4: kumeOku('m4Kokleri'), chEkranlari };
+const icerideAcilanlar = { m3: kumeOku('m3Kokleri'), m4: kumeOku('m4Kokleri'), kabuk2: kumeOku('kabuk2Sayfalari'), chEkranlari };
 for (const y of Object.values(icerideAcilanlar).flat()) {
   if (!yollar.includes(y)) throw new Error(`SKRayKoku bilinmeyen yol: ${y}`);
 }
