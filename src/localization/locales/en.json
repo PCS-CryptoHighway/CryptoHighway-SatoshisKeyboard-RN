@@ -243,6 +243,9 @@
       "limitReached": "Limit reached. Please try again later.",
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
       "insufficientFundsUsd": "You don't have enough USD to open this position. Please buy more USD."
+    },
+    "sk": {
+      "notTransferable": "Keyboards, Quantum Reforge Masters and cosmetics stay in your inventory: they can't be gifted, traded or sold."
     }
   },
   "registration": {

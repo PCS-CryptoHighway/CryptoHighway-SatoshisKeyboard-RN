@@ -9,7 +9,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
-import { IUserItem } from '../../services/inventory/inventory.types';
+import { IUserItem, SK_AKTARIM_HATA_KODU } from '../../services/inventory/inventory.types';
 import { ItemCard } from './ItemCard';
 import Button from '../../components/Button';
 import { SheetAPI } from '../../store/sheetStore';
@@ -131,6 +131,11 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
         },
         onError: error => {
           console.error('Add store item error', error);
+          // 409 SK_ITEM_NOT_TRANSFERABLE "miktar fazla" DEĞİLDİR: Server cümlesi (iOS ErrorMapper).
+          if ((error as unknown as AppError | undefined)?.backendCode === SK_AKTARIM_HATA_KODU) {
+            Alert.alert(t('openMerchant.title'), t('errors.sk.notTransferable'));
+            return;
+          }
           if (isQuantityConflictError(error)) {
             setQuantityError(
               t('openMerchant.errors.quantityTooHigh', {

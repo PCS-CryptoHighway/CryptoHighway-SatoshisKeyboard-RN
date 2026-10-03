@@ -243,6 +243,9 @@
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
       "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli USD bakiyeniz yok. Lütfen daha fazla USD alın."
+    },
+    "sk": {
+      "notTransferable": "Klavyeler, Quantum Reforge Master ve kozmetikler envanterinde kalır: hediye edilemez, takas edilemez, satılamaz."
     }
   },
   "registration": {

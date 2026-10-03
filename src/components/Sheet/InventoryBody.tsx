@@ -9,7 +9,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useUserItems } from '../../hook/inventory/inventory.hook';
-import { IUserItem } from '../../services/inventory/inventory.types';
+import { IUserItem, satilabilirMi } from '../../services/inventory/inventory.types';
 import { InventoryEmptyState } from './InventoryEmptyState';
 import { ItemCard } from './ItemCard';
 import { SheetAPI } from '../../store/sheetStore';
@@ -24,9 +24,8 @@ export const InventoryBody: React.FC<Props> = ({ id: _id }) => {
 
   const items = useMemo(() => {
     const list = data?.pages.flatMap(p => p.data) ?? [];
-    return list.filter(
-      item => (item.availableQuantity ?? item.quantity ?? 0) > 0,
-    );
+    // iOS CreateStoreItem/ItemStageView (6088f81c): SK klavye/Master/kozmetik sunulmaz (KARAR 46).
+    return list.filter(satilabilirMi);
   }, [data]);
 
   const handleItemPress = (item: IUserItem) => {
