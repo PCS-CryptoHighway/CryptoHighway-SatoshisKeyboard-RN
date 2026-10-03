@@ -60,7 +60,7 @@ export const OdullerEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
         <View style={stiller.govde}>
           <View style={[stiller.satir, stiller.justifyContentCenterPaddingTop12Gap6]}>
             <IlerlemeIkon ad="gift.fill" boy={13} renk={mor} />
-            <Yazi rol="bolum" renk={mor}>REWARDS</Yazi>
+            <Yazi rol="bolum" renk={mor}>{t('rewards.title')}</Yazi>
           </View>
           <Text style={[inter(20, 'bold'), stiller.textAlignCenter, { color: hex(tema, 'metin') }]}>{t('rewards.active')}</Text>
           {yukleniyor && kampanyalar.length === 0 ? (
@@ -135,9 +135,9 @@ const KampanyaKarti: React.FC<{ k: OdulKampanyasi }> = ({ k }) => {
         </Text>
       ) : null}
       <View style={[stiller.satir, stiller.justifyContentSpacebetweenPaddingTop2]}>
-        {k.durationDays !== undefined && k.durationDays > 0 ? <Bilgi etiket="DURATION" deger={`${k.durationDays}d`} /> : <View />}
-        <Bilgi etiket="REWARD" deger={odulMetni(k)} degerTestID={`kampanya-${k.id}-odul`} />
-        {katilim ? <Bilgi etiket="PLAYERS" deger={katilim} degerTestID={`kampanya-${k.id}-katilim`} /> : null}
+        {k.durationDays !== undefined && k.durationDays > 0 ? <Bilgi etiket={t('rewards.info.duration')} deger={t('rewards.info.days', k.durationDays)} /> : <View />}
+        <Bilgi etiket={t('rewards.info.reward')} deger={odulMetni(k)} degerTestID={`kampanya-${k.id}-odul`} />
+        {katilim ? <Bilgi etiket={t('rewards.info.players')} deger={katilim} degerTestID={`kampanya-${k.id}-katilim`} /> : null}
       </View>
     </HoloCerceve>
   );

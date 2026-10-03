@@ -244,12 +244,13 @@ describe('DAILY CHALLENGE', () => {
       return { data: { success: true, alreadyClaimed: false, rewardP1x: 50, newP1xBalance: '1050' } };
     };
     const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
-    expect(metin(r, 'gunluk-tahsil')).toBe('CLAIM 50 P1X');
+    expect(metin(r, 'gunluk-tahsil')).toBe('CLAIM $0.50'); // iOS dalga-8: 50 P1X ÷100 (h.34), şablon `CLAIM %@`
     await bas(r, 'gunluk-tahsil');
     expect(mockCagrilar.filter(c => c.yol === '/daily-challenge/claim')).toHaveLength(1);
     expect(metin(r, 'ilerleme-toren-baslik')).toBe('Daily Champion');
     expect(await AsyncStorage.getItem('hk.u-test.dailyChallengeFirstClaimEver')).toBe('true');
-    expect(metin(r, 'gunluk-alindi')).toContain('+50 P1X');
+    expect(metin(r, 'gunluk-alindi')).toContain('+$0.50');
+    expect(metin(r, 'gunluk-alindi')).not.toContain('P1X');
   });
 
   it('claim HATASI düğmenin dibinde (ölü kod değil)', async () => {

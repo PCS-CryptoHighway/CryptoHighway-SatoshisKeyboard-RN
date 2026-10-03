@@ -30,8 +30,8 @@
     "not": "r('<rol>', K.<classic>) dışında renk yok; yalnız düşer"
   },
   "sanal_dolar_ayna": {
-    "tavan": 26,
-    "sahip": "iOS P1X → sanal $ dilimi (iOS-8 `sk-dalga8`) + RN ayna tazele (`cikar.mjs`; sefer · ilerleme · lonca · kabuk · ekran dil tabloları, 22) · hukuki metin `uyanis/yasal/disclaimer.ayna.json` currencySymbol/currencyName (4) — Reader onayı (ORKESTRA-DURUM #9)",
-    "not": "2026-10-03 RN-6: koddaki P1X dizeleri 0'a indi (Y2 🔴 kapısı); JSON aynaları elle değişmez — iOS değişince ayna tazelenir, tavan aynı commit'te düşer. Ayna şablonu `%@ P1X` / `%d P1X` → `%@` olursa çağıran P1X sayısı yerine `p1xMetni(…, dil)` geçmeli (sefer.a11y.returned · sefer.calibration.invest · sefer.calibration.rungUp · daily.* · orders.mine.locks.p1x · hunt.distance.p1x)."
+    "tavan": 8,
+    "sahip": "iOS kabuk birimi `sk.birim.p1x` (iOS `SKParaCipi.p1x` hâlâ taşıyor; RN kodunda 0 kullanım — ayna, 4: kabuk + ekran dil × EN/TR) · hukuki metin `uyanis/yasal/disclaimer.ayna.json` currencySymbol/currencyName (4) — Reader onayı (ORKESTRA-DURUM #9)",
+    "not": "2026-10-03 RN-6: koddaki P1X dizeleri 0'a indi (Y2 🔴 kapısı); JSON aynaları elle değişmez — iOS değişince ayna tazelenir, tavan aynı commit'te düşer. Ayna şablonu `%@ P1X` / `%d P1X` → `%@` olursa çağıran P1X sayısı yerine `p1xMetni(…, dil)` geçmeli (sefer.a11y.returned · sefer.calibration.invest · sefer.calibration.rungUp · daily.* · orders.mine.locks.p1x · hunt.distance.p1x). 2026-10-03 RN-7: iOS 7a022985 + aynalar tazelendi → 26 → 8 (22 iOS dil aynası kapandı; şablon `%@` olan 6 çağıran `p1xMetni(…, dil)`e geçti: sefer.a11y.returned · sefer.calibration.invest · sefer.rate.perHour · daily.ch.claimCta · daily.ch.claimed · daily.claim.body[.first])."
   }
 }

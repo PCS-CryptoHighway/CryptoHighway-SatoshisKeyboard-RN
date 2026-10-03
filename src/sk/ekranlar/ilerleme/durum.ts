@@ -37,6 +37,7 @@ import type {
   YolToreni,
 } from './tipler';
 import { TallyHatti, tallyToreni } from './tally';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 
 // ── Tören kuyruğu ────────────────────────────────────────────────────────
 
@@ -231,7 +232,8 @@ export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
         id: `daily-claim-${get().gorev?.date ?? String(Date.now())}`,
         ust: ilk ? '◇  FIRST DAILY CLAIM  ◇' : '◇  DAILY OPERATION COMPLETE  ◇',
         baslik: t(ilk ? 'daily.claim.title.first' : 'daily.claim.title'),
-        aciklama: t(ilk ? 'daily.claim.body.first' : 'daily.claim.body', String(s.veri.rewardP1x)),
+        // iOS dalga-8 (h.34): P1X → sanal $ (÷100), şablon `+%@`.
+        aciklama: t(ilk ? 'daily.claim.body.first' : 'daily.claim.body', p1xMetni(s.veri.rewardP1x, seciliParaDili())),
         glif: ilk ? 'flame.fill' : 'calendar.badge.clock',
         renk: ilk ? { rol: 'menekse' } : { hex: 'FFD700' },
         kilometreTasi: false,

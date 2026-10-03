@@ -95,7 +95,7 @@
   "orders.mine.empty.title": "Nothing is locked",
   "orders.mine.fault.cancel": "Withdrawal didn't settle",
   "orders.mine.locks.item": "HOLDING %d ITEM · does not expire",
-  "orders.mine.locks.p1x": "HOLDING %@ P1X · does not expire",
+  "orders.mine.locks.p1x": "HOLDING %@ · does not expire",
   "orders.mine.title": "MY ORDERS",
   "orders.sealed.title": "Sealed.",
   "orders.threeOrders": "THE THREE ORDERS",

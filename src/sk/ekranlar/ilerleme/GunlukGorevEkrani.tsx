@@ -30,6 +30,7 @@ import { PIL_ANAHTARI, PRO_COINLER, useSkDurum } from '../../kabuk/durum';
 import { dunyaRotasi } from '../../kabuk/SkAltNavigator';
 import { useAuthStore } from '../../../store/authStore';
 import { dilKodu, t } from './dil';
+import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import { IlerlemeIkon } from './ikon';
 import { ZeroLaw, carpanMetni, gunAdi, ilerlemeKesri, kadans, kalanSaniye, modifierGlifi, saat } from './kurallar';
 import { useGunlukDurumu } from './durum';
@@ -198,7 +199,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
           {durum.claimed ? (
             <View testID="gunluk-alindi" style={[stiller.satir, stiller.gap6PaddingTop4]}>
               <IlerlemeIkon ad="checkmark.seal.fill" boy={13} renk={vurgu} />
-              <Text style={[inter(12, 'bold'), { color: vurgu }]}>{t('daily.ch.claimed', durum.rewardP1x)}</Text>
+              <Text style={[inter(12, 'bold'), { color: vurgu }]}>{t('daily.ch.claimed', p1xMetni(durum.rewardP1x, seciliParaDili()))}</Text>
             </View>
           ) : durum.hasMet ? (
             <TahsilDugmesi odul={durum.rewardP1x} />
@@ -242,7 +243,7 @@ const TahsilDugmesi: React.FC<{ odul: number }> = ({ odul }) => {
         ) : (
           <>
             <IlerlemeIkon ad="gift.fill" boy={14} renk={ALTIN_MUREKKEP} />
-            <Text style={[mono(14, '900'), stiller.letterSpacing15, { color: ALTIN_MUREKKEP }]}>{t('daily.ch.claimCta', odul)}</Text>
+            <Text style={[mono(14, '900'), stiller.letterSpacing15, { color: ALTIN_MUREKKEP }]}>{t('daily.ch.claimCta', p1xMetni(odul, seciliParaDili()))}</Text>
           </>
         )}
       </Bas>

@@ -263,7 +263,7 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       return Object.fromEntries([...k.matchAll(/^\s+"([^"]+)": "((?:[^"\\]|\\.)*)",$/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]));
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
-    expect(Object.keys(iosEn)).toHaveLength(98);
+    expect(Object.keys(iosEn)).toHaveLength(99); // iOS 7a022985: + sefer.rate.perHour
     expect(iosEn).toEqual(en);
   });
 

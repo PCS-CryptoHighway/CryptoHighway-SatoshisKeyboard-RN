@@ -1,11 +1,11 @@
 {
   "ios": {
     "ref": "origin/sk",
-    "commit": "8b18c89e"
+    "commit": "7a022985"
   },
   "dil": {
-    "en": 265,
-    "tr": 265
+    "en": 270,
+    "tr": 270
   },
   "rozetler": {
     "T1": {

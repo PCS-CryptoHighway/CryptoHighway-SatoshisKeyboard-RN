@@ -40,6 +40,9 @@ import {
 } from './cekirdek';
 import { useSeferDurumu } from './durum';
 import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
+
+/** iOS `SeferDolar.saatlik`: EN `$0.05/h` · TR `$0,05/sa` (`sefer.rate.perHour`, iOS 7a022985). */
+const saatlik = (p1x: number): string => tf('sefer.rate.perHour', p1xMetni(p1x, seciliParaDili()));
 import type { SeferDurumu, SeferKirilimi, SeferSatiri } from './tipler';
 import {
   DurumKarti,
@@ -101,7 +104,7 @@ const BedelBasligi: React.FC<{ durum: SeferDurumu | null }> = ({ durum }) => {
       </Yazi>
       {durum ? (
         <Yazi testID="sefer-taban-oran" mono={[11, 900]} renk={t.renk.brandCyan}>
-          {`${m('sefer.breakdown.base')}  ${p1xMetni(durum.temelSaatlikP1x, seciliParaDili())}/h`}
+          {`${m('sefer.breakdown.base')}  ${saatlik(durum.temelSaatlikP1x)}`}
         </Yazi>
       ) : null}
     </Kart>
@@ -136,7 +139,7 @@ const SeferKarti: React.FC<{ s: SeferSatiri }> = ({ s }) => {
           renk={t.renk.brandCyan}
           rol="bolum"
           hisTuru="medium"
-          erisimEtiketi={tf('sefer.a11y.returned', tamSayi(s.kirilim.toplamP1x))}
+          erisimEtiketi={tf('sefer.a11y.returned', p1xMetni(s.kirilim.toplamP1x, seciliParaDili()))}
           onPress={() => topla(s.id)}
         />
       ) : null}
@@ -152,7 +155,7 @@ const Kirilim: React.FC<{ k: SeferKirilimi; seferId: string }> = ({ k, seferId }
     <View style={stil.kirilim} testID={`sefer-kirilim-${seferId}`}>
       {sunum.tur === 'kirilimla' ? (
         <>
-          <EtiketSatiri etiket={m('sefer.breakdown.base')} deger={`${p1xMetni(k.temelSaatlikP1x, seciliParaDili())}/h`} />
+          <EtiketSatiri etiket={m('sefer.breakdown.base')} deger={saatlik(k.temelSaatlikP1x)} />
           <EtiketSatiri etiket={m('sefer.breakdown.tier')} deger={k.kademe} />
           <EtiketSatiri etiket={m('sefer.breakdown.streak')} deger={carpan(k.seriYuz)} />
           <EtiketSatiri etiket={m('sefer.breakdown.rank')} deger={carpan(k.siralamaYuz)} />
@@ -249,7 +252,7 @@ const Kalibrasyon: React.FC<{ d: SeferDurumu }> = ({ d }) => {
                   {m(`${a}.name`)}
                 </Yazi>
               </View>
-              <Yazi mono={[10, 400]} renk={t.renk.soluk}>{`${p1xMetni(b.saatlikP1x, seciliParaDili())}/h`}</Yazi>
+              <Yazi mono={[10, 400]} renk={t.renk.soluk}>{saatlik(b.saatlikP1x)}</Yazi>
             </View>
             <Yazi inter={[10, 400]} renk={t.renk.soluk}>
               {m(`${a}.lore`)}
@@ -257,7 +260,7 @@ const Kalibrasyon: React.FC<{ d: SeferDurumu }> = ({ d }) => {
             {b.zincirHedefi > 0 ? (
               <View style={stil.satir}>
                 <Yazi rol="satir" renk={t.renk.soluk}>
-                  {tf('sefer.calibration.invest', tamSayi(b.bedelP1x))}
+                  {tf('sefer.calibration.invest', p1xMetni(b.bedelP1x, seciliParaDili()))}
                 </Yazi>
                 <Yazi mono={[9, 400]} renk={t.renk.soluk}>
                   {tamSayi(b.zincirHedefi)}

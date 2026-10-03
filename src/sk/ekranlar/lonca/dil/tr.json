@@ -95,7 +95,7 @@
   "orders.mine.empty.title": "Kilitli bir şeyin yok",
   "orders.mine.fault.cancel": "Geri çekme tamamlanamadı",
   "orders.mine.locks.item": "%d ITEM TUTULUYOR · süresi dolmaz",
-  "orders.mine.locks.p1x": "%@ P1X TUTULUYOR · süresi dolmaz",
+  "orders.mine.locks.p1x": "%@ TUTULUYOR · süresi dolmaz",
   "orders.mine.title": "EMİRLERİM",
   "orders.sealed.title": "Mühürlü.",
   "orders.threeOrders": "ÜÇ TARİKAT",

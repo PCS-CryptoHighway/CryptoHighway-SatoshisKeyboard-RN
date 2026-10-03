@@ -135,7 +135,7 @@ describe('SEFER', () => {
     expect(m).toContain('Open at the middle of the loop.');
     expect(m).toContain('Opens on day 7 of the chain.');
     expect(m.filter(x => x.startsWith('Opens on day'))).toHaveLength(1);
-    expect(m).toContain('PUT IN 25,000,000 P1X');
+    expect(m).toContain('PUT IN $250,000.00'); // iOS 7a022985: `PUT IN %@`, 25.000.000 P1X ÷100
     expect(m).toContain('400');
     expect(m).toContain('Gold does not move this counter. Chains do.');
     expect(m.some(x => / chains$/.test(x))).toBe(false); // `sefer.calibration.counter` yok
@@ -188,7 +188,7 @@ describe('SEFER', () => {
     expect(m).toContain('SEFERDEN DÖNDÜ');
     expect(m).toContain('ÖDEDİĞİNİ AL');
     expect(m).toContain('It only pays while it is gone.');
-    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  $3.200,00/h'); // TR ayraçları (KARAR 52)
+    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  $3.200,00/sa'); // TR ayraçları (KARAR 52) + `sefer.rate.perHour` TR `%@/sa`
   });
 });
 
