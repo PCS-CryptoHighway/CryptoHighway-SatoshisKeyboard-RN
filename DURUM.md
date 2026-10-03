@@ -1,5 +1,42 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-03 · RN-7 — aynalar iOS 7a022985 + Server f772947a'ya; iOS-9 / Server-4 istemci karşılıkları (dal `sk-dalga7` ← `origin/sk-dalga6` @ `2b0502c`, worktree `RN-dalga7`; Opus 5.5 · High; orkestra dilimi, iki alt ajan: paket · ayarlar)
+
+Taban ölçümü (kardeşler ilerlemişti): nöbet 🔴 7 (bilgi-ayna · `sk_kabuk_sozlesme` · `sk_sefer` · `sk_rehber_dil` · `sk_ayarlar` · paket dil · lonca) + jest 10 kırık. Kardeşler: `../IOS` = `origin/sk` **7a022985** · `../Server` = `origin/sk` **f772947a** (ikisi de temiz, ölçüm boyunca sabit).
+
+| # | İş | Yapılan | Commit |
+|---|---|---|---|
+| 1 | Kabuk sözleşmesi (iOS **I4-K2** a8bb2aa0) | `sozlesme-cikar.mjs` `kabuk2Sayfalari` + `SKPil.acikVarsayilan`ı okur: **84 yol** (+skEnvanter · skBoards · skUyarilar · skAkis · skJeton · skSinyalTahtasi), SIGNAL BOARD/ALERTS/LIVE FLOW/TOKEN REPORT çipleri kendi yollarına, çekmece BOARDS → skBoards, Train varsayılanı **DŌJŌ**. Altı yol RN'de dürüst boş kök (ⓘ iOS iskeletininki); Keyboard › Workshop kökü SK INVENTORY iskeleti (iOS `SKEnvanterKoku`) | `c9ac0ed` `a34dcb9` |
+| 2 | ⓘ aynası | +inventory/boards/notify grupları (146 EN sayfa). **TR onay kapısı** = iOS `ayna.py tr_onayli`: Server `index.json` bekleyen (packs · wallet) TR aynaya girmez → TR oyuncu EN okur; kabuk `pill.mid` TR'si `bekleyen` blokta | `c9ac0ed` |
+| 3 | Ekran aynaları | ilerleme · lonca · rehber · sefer tazelendi (iOS-8/9: P1X sonekleri şablondan çıktı, TR gruplama, `sefer.rate.perHour`, `rewards.*`). Şablonu `%@` olan 6 çağıran `p1xMetni(…, dil)`: sefer dönüş/yatır/saatlik oran (TR `/sa`), günlük görev CTA + alındı + tören. Ödüller etiketleri tablodan | `a57e017` |
+| 4 | **RN ayna borcu 26** | **26 → 8** (22 iOS dil aynası kapandı). Kalan 8: iOS'un hâlâ taşıdığı `sk.birim.p1x` (kabuk + ekran × EN/TR = 4; RN kodunda 0 kullanım) + hukuki metin `disclaimer.ayna.json` currencySymbol/currencyName (4, Reader) | `a57e017` |
+| 5 | Sezon (Server KARAR 53 d) | `premiumRewardEligible` + `tiers[].linkRequired` okunur; `linkRequired` düğümünde "Topla" yok (Claim All · READY TO CLAIM dahil), dokununca KARAR 36 Apple/Google sheet'i; bağlanınca ev yeniden okunur, toplama TEKRARLANMAZ. **iOS'ta bu yok** (parite açığı, iOS'a iş) | `1ef4910` |
+| 6 | Terminal (iOS 8cb4367c) | ayna iOS 7a022985 / Server f772947a'ya sabitlendi: `CloseReason` += `legend-lost`, yeni dil satırları. 409 OWN_KEYBOARD_REQUIRED · 403 ACCOUNT_LINK_REQUIRED · 409 MATCH_MODE kendi satırı; kapanış sebebi tek tablo (`KAPANIS_SEBEBI`), test Server `TerminalKapanisSebebi`ni okur | `8afa3d7` |
+| 7 | Aktarım kilidi + coin E8 (iOS 6088f81c) | `IUserItem` coinSymbol/quantityE8/availableQuantityE8 + `sk.transferable`; oyuncu mağazasına eşya sunan envanter sheet'i SK klavye/Master/kozmetiği sunmaz (`satilabilirMi`); 409 `SK_ITEM_NOT_TRANSFERABLE` artık "miktar fazla" DEĞİL, Server cümlesi (EN/TR = `aktarim.rules.ts`). RN Classic'te `/gifts` · `/barters` çağrısı yok (ölçüldü). **RN'de SK COINS gövdesi yok** (iOS `SKCoinsGovdesi`; RN "No coin markets yet") → iOS'un ELDE satırının RN'de yeri yok | `caf119d` |
+| 8 | REST anlık görüntüsü | 477 → **507** (+30 add-only, düşen 0) | `a7f2915` |
+| 9 | Paket — KARAR 55 R1–R3 (alt ajan, gözden geçirildi) | ayna `SKPaket.strings`i de okur (59 anahtar); para listesi katalogdan (KEYS sütunu yalnız katalog fiyatlarsa); `/sk/wallet` keyUnits + `keysEarnable`; yetmeyen bakiyede OPEN basılmadan kapalı + tek satır; PACK_CURRENCY_CLOSED · INSUFFICIENT_KEYS · GIFT_PACK_USED · GIFT_PACK_COSMETIC_ONLY kendi satırı; hediye Cosmetic paketi. Server hata gövdesi `details` yazmıyor → PACK_CURRENCY_CLOSED TR'si istemci kopyası (iOS ile aynı) | `9a80992` |
+| 10 | Ayarlar — iOS 97acf88a IOS-SIGNAL (alt ajan, gözden geçirildi) | `bildirimKonuKaydi` (iOS `BildirimKonuKaydi` birebir): POST = sunucu listesi ± yalnız değişen konu; kilit = taze GET; GET düşerse hata satırı + Retry, kontroller kapalı; POST düşerse yeniden okuma; "Saved" yalnız kabulde. **Eski RN ölçümü:** girişte SIGNAL silinmiyordu ama liste yeniden diziliyor, aç-kapa POST atıyor, düşen POST kilidi açık bırakıyordu (yeni 22 ekran testinin 9'u eski kodda kırmızı) | `c24673f` |
+| + | Sayı testleri | salon 27/57 → 31/53, kayıt 84; paket `void` → eslint tavanı | `973a44b` |
+
+**Kanıt (ağaç `973a44b`):**
+- `bash tools/nobetler.sh` → **🟢 20 · 🔴 0** · 🟠 2 (eslint 64/226 tavanda · `sanal_dolar` ayna P1X 8, tavan 8) · ⚪ 2 (`ad_taramasi` ad listesi bu makinede yok · `yol_paritesi` openapi.json yok — ikisi taban).
+- tsc **0** · jest **2094/2103 geçti, kırık 0**, ⚪ 0, atlanan 9 (`uctanUca.yerel`, taban).
+- Bütün üreticiler `--dogrula` 🟢 (21 üretici + `rotalar-uret.js`).
+- **Mutasyon:** ana oturum 14/14 öldü (M10 ilk koşuda yaşadı → `icindeAcilir` testi eklendi) · paket ajanı 4/4 · ayarlar ajanı 13/13 (M5b ilk koşuda yaşadı → test eklendi).
+- **Gradle** `assembleDebug` **BUILD SUCCESSFUL in 1m 34s** · 926 görev · `app-debug.apk` 79,6 MB sha256 `c235ee43fc59adfd723b…` (ağaç `a34dcb9`; sonraki commit'ler yalnız JS) · `ANDROID_HOME=~/sk-data/android-sdk`, JDK 17 Homebrew, `-PuseUnity=false -PreactNativeArchitectures=arm64-v8a -Pandroid.builder.sdkDownload=false --no-daemon`; `--stop` YOK; yük 10–15 → `gradlew clean` ✓. JS: `react-native bundle --platform android --dev false` (ağaç `973a44b`) çıkış **0**, 7,11 MB.
+- Ad taraması: dal farkı + commit kimliği/mesajı **0**.
+- **Emülatör karesi ÖLÇÜLEMEDİ** (AVD yok). KEYS sütunu / hediye paketi / linkRequired düğümü / Retry satırı yalnız jest çizim testinde görüldü.
+
+**Açık (bu dalın değil, önerimle):**
+1. **I4-K2'nin RN'de yapılmayan yarısı:** PULSE çekmece rozetleri · `SKCipKapisi` (7 sunucu kapılı çip sönük + CLOSED) · alt gezgin dünya rozeti · Signal pozisyon dokunuşu Terminal köküne · SIGNAL BOARD/LIVE FLOW/TOKEN REPORT'un iOS'taki panelli sayfaları (RN'de boş kök). Ayrı RN kabuk dilimi.
+2. **SK COINS gövdesi RN'de yok** (iOS `SKCoinsGovdesi` + Kasa + ELDE satırı) — eski parite açığı, ayrı dilim.
+3. **Sezon `linkRequired` iOS'ta yok** — iOS'a iş (RN önde; parite).
+4. `NotificationTopic`e SIGNAL eklenemedi: Classic `src/components/Sheet/NotificationBody.tsx:88` `Record<NotificationTopic,string>`; aynı dosyada `timezone || 'UTC'` ve yalnız `languageCode` locale (1.3 Classic, koddaki hâliyle).
+5. Ayna borcu 8: `sk.birim.p1x` iOS'ta kalkınca 4 düşer; hukuki 4 Reader.
+6. Kaldıraç `1.0x`/`1,0x` kararı açık, dokunulmadı.
+
+**İmleç:** `sk-dalga7` itildi (`origin/sk-dalga7`). `sk`ye push YOK. `origin/sk` 92082f3 dalın içinde → ff mümkün (RN-5 + RN-6 + RN-7 birlikte). Sıradaki: orkestra `sk`ye birleştirir; Reader: AVD.
+
 ## 2026-10-03 · RN-6 — sanal $ tek kural (KARAR 52 R1–R2) + RN'in kendi P1X dizeleri (dal `sk-dalga6` ← `origin/sk-dalga5` @ `0a4292c`, worktree `RN-dalga6`; Opus 5.5 · High)
 
 Orkestra dilimi (Reader 10-02 "durmadan ilerle"). Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Vektörler Server `origin/sk-sanal-dolar` 07a913da.
