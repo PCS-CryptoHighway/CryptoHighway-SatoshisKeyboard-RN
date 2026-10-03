@@ -87,6 +87,10 @@ test('Pro piyasa pili: coin → piyasalar; piyasa → coin; döngü BTC → ETH 
 test('SKRayKoku: dünya içinde açılan küme — M3 altı · M4 dört · CH ekranları; çekmece-yalnızlar YOK', () => {
   expect(SOZLESME.icerideAcilanlar.m3).toEqual(['arcade', 'manipulation', 'events', 'council', 'vote', 'hallOfChampions']);
   expect(SOZLESME.icerideAcilanlar.m4).toEqual(['arenaDuel', 'lsa', 'laser', 'btcFall']);
+  // I4-K2 (iOS a8bb2aa0): dört kabuk 2 sayfası dünya içinde; BOARDS çekmeceden itilir, envanter kök.
+  expect(SOZLESME.icerideAcilanlar.kabuk2).toEqual(['skSinyalTahtasi', 'skUyarilar', 'skAkis', 'skJeton']);
+  for (const y of SOZLESME.icerideAcilanlar.kabuk2) expect(icindeAcilir(y)).toBe(true);
+  for (const y of ['skBoards', 'skEnvanter']) expect(icindeAcilir(y)).toBe(false);
   for (const y of ['activity', 'streakHub', 'trueMind', 'skPacks', 'lfaPlay']) expect(icindeAcilir(y)).toBe(true);
   // Çekmece satırları itilir (iOS: `SKItilenKabuk`).
   for (const y of ['lfk', 'arenaRoyale', 'mergeFall', 'tokenLaunch', 'packs', 'profile']) expect(icindeAcilir(y)).toBe(false);
