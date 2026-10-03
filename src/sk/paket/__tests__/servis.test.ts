@@ -53,6 +53,8 @@ const kur = (cevaplar: Record<string, (c: Cagri) => IstemciCevabi>, ortam: { adr
 const LISTE = `GET ${UCLAR.liste.yol}`;
 const DEFTER = `GET ${UCLAR.defter.yol}`;
 const AC = `POST ${UCLAR.ac.yol}`;
+const CUZDAN = `GET ${UCLAR.cuzdan.yol}`;
+const CUZDAN_GOVDESI = { connected: true, balances: { usdCents: 0, gold: 500, h2oCenti: 450, keyUnits: 0 }, keysEarnable: false };
 
 describe('yükleme hâlleri', () => {
   it('adres yok → OFFLINE, hiçbir istek gitmez', async () => {
@@ -79,19 +81,33 @@ describe('yükleme hâlleri', () => {
     expect(depo.getState().durum).toEqual({ tur: 'kapali', hata: { tur: 'ulasilamadi' } });
     expect(depo.getState().paketler).toEqual([]);
   });
-  it('hazır: paketler + defter okunur', async () => {
+  it('hazır: paketler → /sk/wallet (bakiye + keysEarnable, OPEN\'dan önce) → defter', async () => {
     const { depo, cagrilar } = kur({
       [LISTE]: () => ({ data: [PAKET] }),
+      [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }),
       [DEFTER]: () => ({ data: [ACILIS('rn-eski-0001')] }),
     });
     await depo.getState().yukle();
     expect(depo.getState().durum).toEqual({ tur: 'hazir' });
     expect(depo.getState().paketler.map(p => p.id)).toEqual(['scroll']);
     expect(depo.getState().acilislar.map(a => a.id)).toEqual(['rn-eski-0001']);
-    expect(cagrilar.map(c => `${c.yontem} ${c.yol}`)).toEqual([LISTE, DEFTER]);
+    expect(depo.getState().bakiye).toEqual({ gold: 500, h2oCenti: 450, keyUnits: 0 });
+    expect(depo.getState().keysEarnable).toBe(false);
+    expect(cagrilar.map(c => `${c.yontem} ${c.yol}`)).toEqual([LISTE, CUZDAN, DEFTER]);
+  });
+  it('cüzdan okunamazsa (iOS try?) bakiye ve keysEarnable bilinmez, ekran düşmez', async () => {
+    const { depo } = kur({
+      [LISTE]: () => ({ data: [PAKET] }),
+      [CUZDAN]: () => ({ error: { status: 500 } }),
+      [DEFTER]: () => ({ data: [] }),
+    });
+    await depo.getState().yukle();
+    expect(depo.getState().durum).toEqual({ tur: 'hazir' });
+    expect(depo.getState().bakiye).toBeUndefined();
+    expect(depo.getState().keysEarnable).toBeUndefined();
   });
   it('defter düşerse ekran düşmez (iOS try?)', async () => {
-    const { depo } = kur({ [LISTE]: () => ({ data: [PAKET] }), [DEFTER]: () => ({ error: { status: 500 } }) });
+    const { depo } = kur({ [LISTE]: () => ({ data: [PAKET] }), [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }), [DEFTER]: () => ({ error: { status: 500 } }) });
     await depo.getState().yukle();
     expect(depo.getState().durum).toEqual({ tur: 'hazir' });
     expect(depo.getState().acilislar).toEqual([]);
@@ -100,6 +116,7 @@ describe('yükleme hâlleri', () => {
     let bitir!: (c: IstemciCevabi) => void;
     const { depo, cagrilar } = kur({
       [LISTE]: () => new Promise<IstemciCevabi>(r => (bitir = r)) as unknown as IstemciCevabi,
+      [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }),
       [DEFTER]: () => ({ data: [] }),
     });
     const ilk = depo.getState().yukle();
@@ -112,7 +129,7 @@ describe('yükleme hâlleri', () => {
 
 describe('açılış — idempotent kimlik', () => {
   const hazirla = async (ac: (c: Cagri) => IstemciCevabi) => {
-    const k = kur({ [LISTE]: () => ({ data: [PAKET] }), [DEFTER]: () => ({ data: [] }), [AC]: ac });
+    const k = kur({ [LISTE]: () => ({ data: [PAKET] }), [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }), [DEFTER]: () => ({ data: [] }), [AC]: ac });
     await k.depo.getState().yukle();
     return { ...k, paket: k.depo.getState().paketler[0] as Paket };
   };
@@ -170,6 +187,60 @@ describe('açılış — idempotent kimlik', () => {
     expect(depo.getState().acilislar.map(a => a.id)).toEqual(['rn-kimlik-2', 'rn-kimlik-1']);
   });
 
+  it('KARAR 55 d: 409 PACK_CURRENCY_CLOSED kendi hatası; katalog ve cüzdan yeniden okunur', async () => {
+    const { depo, cagrilar, paket } = await hazirla(() => ({
+      error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'KEYS can’t open packs yet. x' },
+    }));
+    const once = cagrilar.length;
+    expect(await depo.getState().paketAc(paket, 'keys')).toEqual({
+      tamam: false,
+      hata: { tur: 'paraKapali', en: 'KEYS can’t open packs yet. x' },
+    });
+    expect(cagrilar.slice(once).map(c => `${c.yontem} ${c.yol}`)).toEqual([AC, LISTE, CUZDAN]);
+  });
+
+  it('INSUFFICIENT_KEYS kendi hatası; katalog yeniden OKUNMAZ', async () => {
+    const { depo, cagrilar, paket } = await hazirla(() => ({ error: { status: 409, code: 'INSUFFICIENT_KEYS' } }));
+    const once = cagrilar.length;
+    expect(await depo.getState().paketAc(paket, 'keys')).toEqual({ tamam: false, hata: { tur: 'yetersiz', para: 'keys' } });
+    expect(cagrilar.slice(once).map(c => `${c.yontem} ${c.yol}`)).toEqual([AC]);
+  });
+
+  it('hediye: gövde gift:true + currency gold; ayrı kimlik; açılınca katalog yeniden okunur', async () => {
+    const { depo, cagrilar, paket } = await hazirla(c => ({
+      data: { opening: { ...ACILIS((c.govde as { openingId: string }).openingId), gift: true }, balances: { gold: 80, keyUnits: 0 } },
+    }));
+    const once = cagrilar.length;
+    const s = await depo.getState().paketAc(paket, 'h2o', true);
+    expect(s.tamam && s.deger.gift).toBe(true);
+    expect(cagrilar[once].govde).toEqual({ openingId: 'rn-kimlik-1', packId: 'scroll', currency: 'gold', gift: true });
+    await new Promise(r => setImmediate(r));
+    expect(cagrilar.slice(once).map(c => `${c.yontem} ${c.yol}`)).toEqual([AC, LISTE, CUZDAN]);
+  });
+
+  it('hediye ağda düşerse yeniden deneme aynı hediye kimliğiyle; para kimliğinden ayrı', async () => {
+    const { depo, cagrilar, paket } = await hazirla(() => ({ error: { status: undefined } }));
+    await depo.getState().paketAc(paket, 'gold', true);
+    await depo.getState().paketAc(paket, 'gold');
+    await depo.getState().paketAc(paket, 'gold', true);
+    const kimlikler = cagrilar.filter(c => c.yol === UCLAR.ac.yol).map(c => (c.govde as { openingId: string }).openingId);
+    expect(kimlikler).toEqual(['rn-kimlik-1', 'rn-kimlik-2', 'rn-kimlik-1']);
+  });
+
+  it('409 GIFT_PACK_USED kataloğu bayat sayar; 400 GIFT_PACK_COSMETIC_ONLY saymaz', async () => {
+    let kod = 'GIFT_PACK_USED';
+    let status = 409;
+    const { depo, cagrilar, paket } = await hazirla(() => ({ error: { status, code: kod } }));
+    let once = cagrilar.length;
+    expect(await depo.getState().paketAc(paket, 'gold', true)).toEqual({ tamam: false, hata: { tur: 'hediyeKullanildi' } });
+    expect(cagrilar.slice(once).map(c => c.yol)).toEqual(['/sk/packs/open', '/sk/packs', '/sk/wallet']);
+    kod = 'GIFT_PACK_COSMETIC_ONLY';
+    status = 400;
+    once = cagrilar.length;
+    expect(await depo.getState().paketAc(paket, 'gold', true)).toEqual({ tamam: false, hata: { tur: 'hediyeYalnizKozmetik' } });
+    expect(cagrilar.slice(once).map(c => c.yol)).toEqual(['/sk/packs/open']);
+  });
+
   it('aynı açılış ikinci kez dönerse (200) defterde tek satır', async () => {
     const { depo, paket } = await hazirla(() => ({ data: { opening: ACILIS('rn-ayni-0001') } }));
     await depo.getState().paketAc(paket, 'gold');
@@ -184,6 +255,7 @@ describe('geri alım', () => {
     let defter = 0;
     const { depo, cagrilar } = kur({
       [LISTE]: () => ({ data: [PAKET] }),
+      [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }),
       [DEFTER]: () => ({ data: ++defter === 1 ? [] : [satildi] }),
       [AC]: () => ({ data: { opening: ACILIS('rn-kimlik-1') } }),
       'POST /sk/packs/rn-kimlik-1/sell-back': () => ({ data: { refund: 1020, currency: 'gold', balances: { gold: 2000 } } }),
@@ -200,6 +272,7 @@ describe('geri alım', () => {
   it('409 BUYBACK_CLOSED → geriAlimKapali', async () => {
     const { depo } = kur({
       [LISTE]: () => ({ data: [PAKET] }),
+      [CUZDAN]: () => ({ data: CUZDAN_GOVDESI }),
       [DEFTER]: () => ({ data: [ACILIS('rn-eski-0001')] }),
       'POST /sk/packs/rn-eski-0001/sell-back': () => ({ error: { status: 409, code: 'BUYBACK_CLOSED' } }),
     });

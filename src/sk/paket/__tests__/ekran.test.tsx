@@ -6,7 +6,9 @@
  * (nadirlik · ödül · makbuz), geri alım (çift dokunuş tek istek · iade
  * makbuzu · süresi dolunca düğme yok), 409 → kartta tek satır, defter (boş
  * hâl kapısı · roll/nonce), "Store bundles ›" → kabuğun `packs` yolu,
- * bakiye sorgularının tazelenmesi.
+ * bakiye sorgularının tazelenmesi. KARAR 55 (iOS d57474b2): KEYS sütunu katalog
+ * güdümlü · yetmeyen bakiyede OPEN basılmadan kapalı + tek satır (keysEarnable
+ * iki hâl) · yeni ret kodları kendi satırı · hediye Cosmetic paketi.
  */
 jest.mock('@env', () => ({ API_URL: undefined }), { virtual: true });
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
@@ -126,10 +128,27 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, testID: string) => {
   });
 };
 
+const CUZDAN = { connected: true, balances: { usdCents: 0, gold: 1500, h2oCenti: 450, keyUnits: 0 }, keysEarnable: false };
 const HAZIR: Cevaplar = {
   'GET /sk/packs': () => ({ data: PAKETLER }),
+  'GET /sk/wallet': () => ({ data: CUZDAN }),
   'GET /sk/packs/openings': () => ({ data: [] }),
 };
+
+// Server `paketKatalogu(hediye, keysAcik=true)` biçimi: üç para kaydında da `keys` (keyUnits).
+const KEYSLI = PAKETLER.map(p =>
+  p.id === 'scroll'
+    ? {
+        ...p,
+        price: { ...p.price, keys: 150_000_000 },
+        chainFee: { ...p.chainFee, keys: 1_000_000 },
+        buyback: { ...p.buyback, keys: 127_000_000 },
+        gift: null,
+      }
+    : p,
+);
+const HEDIYELI = (available: boolean) =>
+  PAKETLER.map(p => (p.id === 'cosmetic' ? { ...p, gift: { available, valueGold: 200, buyback: 170 } } : { ...p, gift: null }));
 
 let alert: jest.SpyInstance;
 beforeEach(() => {
@@ -379,6 +398,174 @@ describe('geri alım', () => {
     });
     expect(varMi(r, 'sk-paket-sonuc')).toBe(true);
     expect(varMi(r, 'sk-paket-geri-sat')).toBe(false);
+  });
+});
+
+describe('KEYS sütunu — katalog güdümlü (KARAR 55 c)', () => {
+  it('katalog `keys` VERMEZ → sütun YOK (2 para), başlıkta KEYS bakiyesi yok', async () => {
+    const { r } = await kur(HAZIR);
+    expect(varMi(r, 'sk-paket-para-scroll-gold')).toBe(true);
+    expect(varMi(r, 'sk-paket-para-scroll-h2o')).toBe(true);
+    expect(varMi(r, 'sk-paket-para-scroll-keys')).toBe(false);
+    expect(metin(r, 'sk-paket-bakiye')).toBe('Balance: 1,500 gold · 4.50 H2O');
+  });
+
+  it('katalog `keys` VERİR → üçüncü sütun; fiyat/ücret/geri alım KEYS biçimiyle; başlıkta KEYS bakiyesi', async () => {
+    const { r } = await kur({ ...HAZIR, 'GET /sk/packs': () => ({ data: KEYSLI }), 'GET /sk/wallet': () => ({ data: { ...CUZDAN, balances: { ...CUZDAN.balances, keyUnits: 300_000_000 }, keysEarnable: true } }) });
+    expect(varMi(r, 'sk-paket-para-scroll-keys')).toBe(true);
+    expect(varMi(r, 'sk-paket-para-cosmetic-keys')).toBe(false);
+    expect(metinler(r)).toContain('1.5000 KEYS');
+    expect(metin(r, 'sk-paket-bakiye')).toBe('Balance: 1,500 gold · 4.50 H2O · 3.0000 KEYS');
+    await bas(r, 'sk-paket-para-scroll-keys');
+    expect(metinler(r)).toContain('OPEN · 1.5000 KEYS');
+    expect(metin(r, 'sk-paket-ucret-scroll')).toBe('+ chain fee 0.0100 KEYS · sell-back at opening 1.2700 KEYS');
+    // Yeterli KEYS: düğme açık, satır yok.
+    expect(id(r, 'sk-paket-ac-scroll').props.disabled).toBe(false);
+    expect(varMi(r, 'sk-paket-yetmiyor-scroll')).toBe(false);
+  });
+
+  it('0 KEYS + keysEarnable true → OPEN basılmadan KAPALI + tek satır (bedel · bakiye · kazanılır cümlesi)', async () => {
+    const { r } = await kur({ ...HAZIR, 'GET /sk/packs': () => ({ data: KEYSLI }), 'GET /sk/wallet': () => ({ data: { ...CUZDAN, keysEarnable: true } }) });
+    await bas(r, 'sk-paket-para-scroll-keys');
+    expect(id(r, 'sk-paket-ac-scroll').props.disabled).toBe(true);
+    expect(id(r, 'sk-paket-ac-scroll').props.accessibilityState).toEqual({ disabled: true });
+    expect(metin(r, 'sk-paket-yetmiyor-scroll')).toBe(
+      'Price: 1.5000 KEYS + 0.0100 KEYS chain fee · Balance: 0.0000 KEYS · ' +
+        'KEYS are earned only from Craft ranking at the daily cutoff; they can’t be bought.',
+    );
+    // Gold'a dönünce (envanter 1 500 ≥ 1 201) düğme açılır, satır düşer.
+    await bas(r, 'sk-paket-para-scroll-gold');
+    expect(id(r, 'sk-paket-ac-scroll').props.disabled).toBe(false);
+    expect(varMi(r, 'sk-paket-yetmiyor-scroll')).toBe(false);
+  });
+
+  it('0 KEYS + keysEarnable false → kaynak satırı "henüz ödemiyor" hâli', async () => {
+    const { r } = await kur({ ...HAZIR, 'GET /sk/packs': () => ({ data: KEYSLI }) });
+    await bas(r, 'sk-paket-para-scroll-keys');
+    expect(metin(r, 'sk-paket-yetmiyor-scroll')).toBe(
+      'Price: 1.5000 KEYS + 0.0100 KEYS chain fee · Balance: 0.0000 KEYS · ' +
+        'Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.',
+    );
+  });
+
+  it('yetmeyen gold da basılmadan kapalı; KEYS dışında kaynak cümlesi yok', async () => {
+    mockGold = { availableQuantity: 100 };
+    const { r } = await kur(HAZIR);
+    expect(id(r, 'sk-paket-ac-scroll').props.disabled).toBe(true);
+    expect(metin(r, 'sk-paket-yetmiyor-scroll')).toBe('Price: 1,200 gold + 1 gold chain fee · Balance: 100 gold');
+  });
+
+  it('bakiye BİLİNMİYORSA düğme açık kalır (sunucu son sözü söyler)', async () => {
+    mockGold = undefined;
+    const { r } = await kur({ ...HAZIR, 'GET /sk/wallet': () => ({ error: { status: 500 } }) });
+    expect(id(r, 'sk-paket-ac-scroll').props.disabled).toBe(false);
+    expect(varMi(r, 'sk-paket-yetmiyor-scroll')).toBe(false);
+  });
+});
+
+describe('yeni ret kodları — "Sunucuya ulaşılamadı"ya DÜŞMEZ, kendi satırı', () => {
+  const ac = async (cevaplar: Cevaplar, kart: string, para?: string) => {
+    const k = await kur(cevaplar);
+    if (para) await bas(k.r, `sk-paket-para-${kart}-${para}`);
+    await bas(k.r, `sk-paket-ac-${kart}`);
+    await diyalogBas('Open');
+    return k;
+  };
+  const AG = 'Server unreachable. Nothing was charged.';
+  // Bakiye bilinmesin ki OPEN basılabilsin (sunucunun 409'u ölçülüyor).
+  const BILINMEZ: Cevaplar = { 'GET /sk/wallet': () => ({ error: { status: 500 } }) };
+
+  it('409 PACK_CURRENCY_CLOSED → sunucunun cümlesi; katalog yeniden okunur, KEYS sütunu kalkar, seçim gold\'a düşer', async () => {
+    let liste = 0;
+    const { r, cagrilar } = await ac({
+      ...HAZIR,
+      ...BILINMEZ,
+      'GET /sk/packs': () => ({ data: ++liste === 1 ? KEYSLI : PAKETLER }),
+      'POST /sk/packs/open': () => ({
+        error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.' },
+      }),
+    }, 'scroll', 'keys');
+    expect(metin(r, 'sk-paket-hata-scroll')).toBe('KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.');
+    expect(metin(r, 'sk-paket-hata-scroll')).not.toBe(AG);
+    expect(cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs')).toHaveLength(2);
+    expect(varMi(r, 'sk-paket-para-scroll-keys')).toBe(false);
+    expect(metinler(r)).toContain('OPEN · 1,200 gold');
+  });
+
+  it('409 PACK_CURRENCY_CLOSED gövdesiz → istemci kopyası (önek + kazanılmaz satırı)', async () => {
+    const { r } = await ac({
+      ...HAZIR,
+      ...BILINMEZ,
+      'GET /sk/packs': () => ({ data: KEYSLI }),
+      'POST /sk/packs/open': () => ({ error: { status: 409, code: 'PACK_CURRENCY_CLOSED' } }),
+    }, 'scroll', 'keys');
+    expect(metin(r, 'sk-paket-hata-scroll')).toBe('KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.');
+  });
+
+  it.each([
+    ['INSUFFICIENT_KEYS', 409, 'Not enough KEYS for this pack.'],
+    ['GIFT_PACK_USED', 409, 'The gift pack is already open.'],
+    ['GIFT_PACK_COSMETIC_ONLY', 400, 'The gift pack is a Cosmetic Pack.'],
+  ])('%s (%i) → "%s"', async (code, status, beklenen) => {
+    const { r } = await ac({
+      ...HAZIR,
+      ...BILINMEZ,
+      'GET /sk/packs': () => ({ data: KEYSLI }),
+      'POST /sk/packs/open': () => ({ error: { status, code } }),
+    }, 'scroll', 'keys');
+    expect(varMi(r, 'sk-paket-sandik')).toBe(false);
+    expect(metin(r, 'sk-paket-hata-scroll')).toBe(beklenen);
+    expect(metin(r, 'sk-paket-hata-scroll')).not.toBe(AG);
+  });
+});
+
+describe('hediye Cosmetic paketi (S2-k · iOS I3)', () => {
+  it('yalnız sunucu gift.available dediğinde çizilir (Scroll gift null; available false → yok)', async () => {
+    const { r } = await kur({ ...HAZIR, 'GET /sk/packs': () => ({ data: HEDIYELI(true) }) });
+    expect(varMi(r, 'sk-paket-hediye-cosmetic')).toBe(true);
+    expect(metinler(r).filter(m => m === 'OPEN GIFT PACK')).toHaveLength(1);
+    expect(varMi(r, 'sk-paket-hediye-scroll')).toBe(false);
+    await act(async () => son?.unmount());
+    const { r: r2 } = await kur({ ...HAZIR, 'GET /sk/packs': () => ({ data: HEDIYELI(false) }) });
+    expect(varMi(r2, 'sk-paket-hediye-cosmetic')).toBe(false);
+  });
+
+  it('aynı onaydan geçer (fiyat/bakiye yok); Aç → gift:true; sandık "· GIFT", makbuz yok; geri alım sunucudan; düğme kalkar', async () => {
+    let liste = 0;
+    const { r, cagrilar } = await kur({
+      ...HAZIR,
+      'GET /sk/packs': () => ({ data: HEDIYELI(++liste === 1) }),
+      'POST /sk/packs/open': c => ({
+        data: {
+          opening: ACILIS((c.govde as { openingId: string }).openingId, {
+            packId: 'cosmetic', gift: true, price: 0, buybackAmount: 170,
+            reward: { type: 'cosmetic', cosmeticId: 'k1', name: 'Neon Keycaps', kind: 'keycaps', rarity: 'epic', serial: 3, season: 1 },
+            rarity: 'epic',
+          }),
+          balances: { usdCents: 0, gold: 1500, h2oCenti: 450, keyUnits: 0 },
+        },
+      }),
+    });
+    await bas(r, 'sk-paket-hediye-cosmetic');
+    expect(alert).toHaveBeenCalledTimes(1);
+    const [baslik, mesaj, dugmeler] = alert.mock.calls[0];
+    expect(baslik).toBe('Open this pack?');
+    expect(mesaj).toBe(['Cosmetic Pack', 'One Cosmetic Pack is free, once per account.',
+      'You can sell the item back for 85% right after opening.'].join('\n'));
+    expect((dugmeler as AlertButton[]).map(b => b.text)).toEqual(['Cancel', 'Open']);
+    expect(cagrilar.filter(c => c.yontem === 'POST')).toHaveLength(0);
+    await diyalogBas('Open');
+    expect(cagrilar.filter(c => c.yontem === 'POST')).toEqual([
+      { yol: '/sk/packs/open', yontem: 'POST', govde: { openingId: 'rn-test-1', packId: 'cosmetic', currency: 'gold', gift: true } },
+    ]);
+    await act(async () => {
+      jest.advanceTimersByTime(SANDIK_SURESI_MS);
+    });
+    expect(metinler(r)).toContain('Cosmetic Pack · GIFT');
+    expect(varMi(r, 'sk-paket-makbuz')).toBe(false);
+    expect(metinler(r)).toContain('SELL BACK 85% · 170 gold');
+    expect(cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs')).toHaveLength(2);
+    expect(varMi(r, 'sk-paket-hediye-cosmetic')).toBe(false);
   });
 });
 

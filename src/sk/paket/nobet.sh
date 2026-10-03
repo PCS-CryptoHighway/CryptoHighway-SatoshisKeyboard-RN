@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# sk_paket_sozlesme — iOS `Localizable.strings` › sk.paket.* ↔ `src/sk/paket/dil/*.json` (A-24).
+# sk_paket_sozlesme — iOS `Localizable.strings` › sk.paket.* + `SKPaket.strings` (KARAR 55) ↔ `src/sk/paket/dil/*.json` (A-24).
 # Uçların, gövde alanlarının, bayrak kapısının ve oran yasalarının (iOS
 # `sk_paket_oran_guard` O1–O3) ölçümü jest'tedir (`src/sk/paket/__tests__`);
 # bu nöbet dil tablosunun KAYNAĞINDAN kaymadığını ölçer.

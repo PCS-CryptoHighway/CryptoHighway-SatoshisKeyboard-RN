@@ -6,14 +6,21 @@ import {
   TAM_TABLO_BPS,
   acCevabiCoz,
   acilisCoz,
+  bakiyeCoz,
+  bakiyeDegeri,
+  cuzdanCoz,
   geriAlimAcik,
   geriSatCevabiCoz,
   geriSatYolu,
   hataAnahtari,
   hataKesin,
   hataSinifla,
+  hediyeAcilabilir,
+  katalogBayat,
+  keysMetni,
   listeCoz,
   oranToplami,
+  paketBedeli,
   paketCoz,
   paketParalari,
   paraMetni,
@@ -66,6 +73,22 @@ describe('birimler (iOS SKPaketParasi.metin)', () => {
     expect(paraMetni('h2o', 2550, 'tr')).toBe('25,50 H2O');
     expect(paraMetni('h2o', 20, 'en')).toBe('0.20 H2O');
   });
+  it('KEYS keyUnits: sabit 4 hane, seçili dilin ayraçları (iOS SKKeysBicim · KARAR 52 i)', () => {
+    expect(paraMetni('keys', 150_000_000, 'en')).toBe('1.5000 KEYS');
+    expect(paraMetni('keys', 150_000_000, 'tr')).toBe('1,5000 KEYS');
+    expect(keysMetni(1_000_000, 'en')).toBe('0.0100 KEYS');
+    expect(keysMetni(67_200_000, 'en')).toBe('0.6720 KEYS');
+    expect(keysMetni(0, 'en')).toBe('0.0000 KEYS');
+    expect(keysMetni(123_456_789_000_000, 'en')).toBe('1,234,567.8900 KEYS');
+    expect(keysMetni(123_456_789_000_000, 'tr')).toBe('1.234.567,8900 KEYS');
+  });
+  it('KEYS yuvarlama: 1e4 keyUnits adımına yarım sıfırdan uzağa; sıfıra inen negatif işaretsiz', () => {
+    expect(keysMetni(5_000, 'en')).toBe('0.0001 KEYS');
+    expect(keysMetni(4_999, 'en')).toBe('0.0000 KEYS');
+    expect(keysMetni(-4_999, 'en')).toBe('0.0000 KEYS');
+    expect(keysMetni(-5_000, 'en')).toBe('-0.0001 KEYS');
+    expect(keysMetni(-127_000_000, 'tr')).toBe('-1,2700 KEYS');
+  });
 });
 
 describe('oran biçimi (iOS SKOranBicimi)', () => {
@@ -94,6 +117,44 @@ describe('çalışma anı çözücüleri', () => {
     expect(paketCoz(paket({ name: 3 }))).toBeUndefined();
     expect(paketCoz(paket({ price: { gold: '1200' } }))).toBeUndefined();
     expect(paketCoz(paket({ odds: [{ id: 'a', label: 'A', weightBps: 55.5, rarity: 'common' }] }))).toBeUndefined();
+  });
+  it('KARAR 55 c: katalog `keys` VERMEZSE KEYS listede yok; VERİRSE üçüncü para', () => {
+    expect(paketParalari(paketCoz(paket())!)).toEqual(['gold', 'h2o']);
+    const k = paketCoz(paket({
+      price: { gold: 1200, h2o: 3000, keys: 150_000_000 },
+      chainFee: { gold: 1, h2o: 20, keys: 1_000_000 },
+      buyback: { gold: 1020, h2o: 2550, keys: 127_000_000 },
+    }))!;
+    expect(paketParalari(k)).toEqual(['gold', 'h2o', 'keys']);
+    expect(k.buyback?.keys).toBe(127_000_000);
+    expect(paketBedeli(k, 'keys')).toBe(151_000_000);
+    expect(paketBedeli(k, 'gold')).toBe(1201);
+    expect(paketCoz(paket({ price: { gold: 1, keys: '1.5' } }))).toBeUndefined();
+  });
+  it('hediye paketi: `{available, valueGold, buyback}` okunur, `null` = yok, sakat kayıt düşer', () => {
+    const h = paketCoz(paket({ id: 'cosmetic', gift: { available: true, valueGold: 200, buyback: 170 } }))!;
+    expect(h.gift).toEqual({ available: true, valueGold: 200, buyback: 170 });
+    expect(hediyeAcilabilir(h)).toBe(true);
+    expect(hediyeAcilabilir(paketCoz(paket({ gift: { available: false, valueGold: 200, buyback: 170 } }))!)).toBe(false);
+    const yok = paketCoz(paket({ gift: null }))!;
+    expect(yok.gift).toBeUndefined();
+    expect(hediyeAcilabilir(yok)).toBe(false);
+    expect(paketCoz(paket({ gift: { valueGold: 200 } }))).toBeUndefined();
+    expect(acilisCoz(acilis({ gift: true }))?.gift).toBe(true);
+    expect(acilisCoz(acilis({ gift: 'evet' }))).toBeUndefined();
+  });
+  it('bakiye keyUnits + /sk/wallet keysEarnable (iOS SKPaketBakiyeDTO · SKPaketCuzdanDTO)', () => {
+    const b = bakiyeCoz({ usdCents: 5, gold: 80, h2oCenti: 450, keyUnits: 0 })!;
+    expect(b).toEqual({ gold: 80, h2oCenti: 450, keyUnits: 0 });
+    expect(bakiyeDegeri(b, 'keys')).toBe(0);
+    expect(bakiyeDegeri(b, 'h2o')).toBe(450);
+    expect(cuzdanCoz({ connected: true, balances: { gold: 1, keyUnits: 7 }, keysEarnable: false })).toEqual({
+      balances: { gold: 1, keyUnits: 7 },
+      keysEarnable: false,
+    });
+    expect(cuzdanCoz({ connected: true })).toEqual({});
+    expect(cuzdanCoz({ balances: { keyUnits: 1.5 } })).toBeUndefined();
+    expect(cuzdanCoz({ keysEarnable: 'yes' })).toBeUndefined();
   });
   it('opsiyonel alan gelmezse parça yok sayılır, uydurulmaz', () => {
     const p = paketCoz(paket({ chainFee: undefined, buyback: null }))!;
@@ -144,9 +205,17 @@ describe('geri alım penceresi yalnız sunucunun anı', () => {
 });
 
 describe('hata sınıflaması (iOS SKPaketHatasi.sinifla)', () => {
-  const tablo: [{ status?: number; code?: string } | undefined, PaketHatasi][] = [
+  const tablo: [{ status?: number; code?: string; message?: string; details?: unknown } | undefined, PaketHatasi][] = [
     [{ status: 409, code: 'INSUFFICIENT_GOLD' }, { tur: 'yetersiz', para: 'gold' }],
     [{ status: 409, code: 'INSUFFICIENT_H2O' }, { tur: 'yetersiz', para: 'h2o' }],
+    [{ status: 409, code: 'INSUFFICIENT_KEYS' }, { tur: 'yetersiz', para: 'keys' }],
+    // Server gövdesi bugün `{status, message, code}`: EN = message, TR yok (istemci kopyası).
+    [{ status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'S-EN' }, { tur: 'paraKapali', en: 'S-EN' }],
+    [{ status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'S-EN', details: { currency: 'keys', en: 'D-EN', tr: 'D-TR' } },
+      { tur: 'paraKapali', en: 'D-EN', tr: 'D-TR' }],
+    [{ status: 409, code: 'PACK_CURRENCY_CLOSED' }, { tur: 'paraKapali' }],
+    [{ status: 409, code: 'GIFT_PACK_USED' }, { tur: 'hediyeKullanildi' }],
+    [{ status: 400, code: 'GIFT_PACK_COSMETIC_ONLY' }, { tur: 'hediyeYalnizKozmetik' }],
     [{ status: 409, code: 'BUYBACK_CLOSED' }, { tur: 'geriAlimKapali' }],
     [{ status: 409, code: 'ACCOUNT_REQUIRED' }, { tur: 'hesapGerekli' }],
     [{ status: 403, code: 'ACCOUNT_LINK_REQUIRED' }, { tur: 'hesapGerekli' }],
@@ -166,6 +235,22 @@ describe('hata sınıflaması (iOS SKPaketHatasi.sinifla)', () => {
     expect(hataKesin({ tur: 'ulasilamadi' })).toBe(false);
     expect(hataKesin({ tur: 'yetersiz', para: 'gold' })).toBe(true);
     expect(hataKesin({ tur: 'modulKapali' })).toBe(true);
+    expect(hataKesin({ tur: 'paraKapali' })).toBe(true);
+    expect(hataKesin({ tur: 'hediyeKullanildi' })).toBe(true);
+  });
+  it('katalog bayat: yalnız PACK_CURRENCY_CLOSED ve GIFT_PACK_USED (iOS katalogBayat)', () => {
+    expect(katalogBayat({ tur: 'paraKapali' })).toBe(true);
+    expect(katalogBayat({ tur: 'hediyeKullanildi' })).toBe(true);
+    expect(katalogBayat({ tur: 'hediyeYalnizKozmetik' })).toBe(false);
+    expect(katalogBayat({ tur: 'yetersiz', para: 'keys' })).toBe(false);
+  });
+  it('yeni ret kodları "Server unreachable"a DÜŞMEZ: her birinin kendi anahtarı', () => {
+    const ag = hataAnahtari({ tur: 'ulasilamadi' });
+    for (const h of [{ tur: 'yetersiz', para: 'keys' }, { tur: 'paraKapali' }, { tur: 'hediyeKullanildi' },
+      { tur: 'hediyeYalnizKozmetik' }] as PaketHatasi[]) {
+      expect(hataAnahtari(h)).toBeDefined();
+      expect(hataAnahtari(h)).not.toEqual(ag);
+    }
   });
   it('kapalı modülün dürüst cümlesi', () => {
     expect(hataAnahtari({ tur: 'modulKapali' })).toEqual([

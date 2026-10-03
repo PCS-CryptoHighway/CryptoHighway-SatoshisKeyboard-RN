@@ -15,6 +15,15 @@
  * oyuncunun BAKİYESİNİ gösterir; harcama çağrısı (`paketAc`) yalnız
  * diyaloğun "Aç" gövdesindedir. Diyalog bir frendir — baskı dili yok.
  *
+ * ═══ BAKİYE ÖNCEDEN (KARAR 55 e; iOS d57474b2) ═══
+ * Bakiye `/sk/wallet`tan (gold · H2O · KEYS) OPEN'dan önce okunur; kart
+ * yetmeyen bakiyede düğmeyi basılmadan kapatır. KEYS sütunu ve bakiyesi
+ * yalnız katalog `keys` verdiğinde görünür (sunucu yüklemi).
+ *
+ * ═══ HEDİYE PAKETİ (S2-k, KARAR 55 h) ═══
+ * Cosmetic Pack'te `gift.available` doğruysa "OPEN GIFT PACK"; aynı onay
+ * diyaloğundan geçer (fiyat satırı yok — ücretsiz; ⓘ `packs.gift` cümlesi).
+ *
  * ═══ DÜRÜST BOŞ HÂL ═══
  * OFFLINE (adres yok) · oturum yok · modül kapalı (404: `SK_PACKS_ENABLED`
  * kapalı doğar → "Packs are not open on this server yet.") · hesap bağlanmalı
@@ -51,10 +60,9 @@ import { PaketIkon, PaketYazi, nadirlikRengi, paketHissi, usePaketDeposu, usePak
 import { SkPaketKarti } from './SkPaketKarti';
 import { SkSandik } from './SkSandik';
 import { SkHesapBaglaSheet } from '../hesap/SkHesapBaglaSheet';
-import { paketDili, paketT } from './dil';
+import { hataMetni, paketDili, paketT } from './dil';
 import {
   bakiyeDegeri,
-  hataAnahtari,
   nadirlikOku,
   paketParalari,
   paraMetni,
@@ -67,7 +75,8 @@ import {
 } from './sozlesme';
 import type { PaketDurumu } from './servis';
 
-type Istek = { paket: Paket; para: PaketParasi };
+/** `hediye`: S2-k hediye paketi — ücretsiz, cüzdan başına bir kez (iOS `SKPaketIstegi.hediye`). */
+type Istek = { paket: Paket; para: PaketParasi; hediye?: boolean };
 type AcikSandik = { istek: Istek; acilis?: PaketAcilisi };
 
 const useStil = temaStili(t => ({
@@ -96,7 +105,7 @@ export const durumMetni = (durum: PaketDurumu, paketVar: boolean): string | unde
     case 'oturumYok':
       return paketT('sk.paket.oturum', 'Sign in to open packs.');
     case 'kapali':
-      return paketT(...hataAnahtari(durum.hata));
+      return hataMetni(durum.hata);
     case 'hazir':
       return paketVar ? undefined : paketT('sk.paket.bos', 'No packs on this server.');
   }
@@ -118,21 +127,34 @@ export const zarMetni = (a: PaketAcilisi): string => {
 
 /**
  * Bakiye: gold oyuncunun envanterindeki yığın (üst çubukla aynı kaynak,
- * `useUserItem(GOLD)`) ya da son sunucu cevabı. H2O yalnız sunucunun
- * söylediği; bilinmiyorsa "—" (uydurma sayı yok).
+ * `useUserItem(GOLD)`) ya da son sunucu cevabı. H2O ve KEYS yalnız sunucunun
+ * söylediği (`/sk/wallet` ya da açılış cevabı); bilinmiyorsa `undefined`
+ * (uydurma sayı yok — iOS `bakiyeSayisi`).
  */
+export const bakiyeSayisi = (
+  para: PaketParasi,
+  envanterGold: number | undefined,
+  sunucu: PaketBakiyesi | undefined,
+): number | undefined => (para === 'gold' && envanterGold !== undefined ? envanterGold : bakiyeDegeri(sunucu, para));
+
 export const bakiyeMetni = (
   para: PaketParasi,
   envanterGold: number | undefined,
   sunucu: PaketBakiyesi | undefined,
   dil: string,
 ): string => {
-  const deger = para === 'gold' && envanterGold !== undefined ? envanterGold : bakiyeDegeri(sunucu, para);
+  const deger = bakiyeSayisi(para, envanterGold, sunucu);
   return deger === undefined ? '—' : paraMetni(para, deger, dil);
 };
 
 export const onayMesaji = (i: Istek, bakiye: string, dil: string): string => {
   const satirlar = [i.paket.name];
+  if (i.hediye) {
+    // Ücretsiz: fiyat ve bakiye satırı yok; ⓘ `packs.gift` cümlesi (iOS `onayMesaji`).
+    satirlar.push(paketT('paket.hediye.onay', 'One Cosmetic Pack is free, once per account.'));
+    satirlar.push(paketT('sk.paket.onay.geriAlim', 'You can sell the item back for 85% right after opening.'));
+    return satirlar.join('\n');
+  }
   const f = i.paket.price[i.para];
   if (f !== undefined) {
     let fiyat = `${paketT('sk.paket.onay.fiyat', 'Price')}: ${paraMetni(i.para, f, dil)}`;
@@ -148,8 +170,12 @@ export const onayMesaji = (i: Istek, bakiye: string, dil: string): string => {
 export const onayDugmesi = (i: Istek, dil: string): string => {
   const ac = paketT('sk.paket.onay.ac', 'Open');
   const f = i.paket.price[i.para];
-  return f === undefined ? ac : `${ac} · ${paraMetni(i.para, f, dil)}`;
+  return i.hediye || f === undefined ? ac : `${ac} · ${paraMetni(i.para, f, dil)}`;
 };
+
+/** Prototip `Crate` başlığı: `COSMETIC PACK · GIFT` (`Packs.tsx:154`; iOS `sandikAdi`). */
+export const sandikAdi = (a: { istek: Istek; acilis?: PaketAcilisi }): string =>
+  (a.acilis?.gift ?? a.istek.hediye) ? `${a.istek.paket.name} · ${paketT('paket.hediye.etiket', 'GIFT')}` : a.istek.paket.name;
 
 // ── Kök ──────────────────────────────────────────────────────────────────
 
@@ -168,6 +194,7 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
   const paketler = usePaketServisi(d => d.paketler);
   const acilislar = usePaketServisi(d => d.acilislar);
   const sunucuBakiyesi = usePaketServisi(d => d.bakiye);
+  const keysEarnable = usePaketServisi(d => d.keysEarnable);
   const kaydirma = useSkKaydirma(dunya ?? 'keyboard');
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
   const qc = useQueryClient();
@@ -196,12 +223,25 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
     if (uid) cuzdanSorgulari(uid).forEach(queryKey => qc.invalidateQueries({ queryKey }));
   }, [qc, uid]);
 
-  const secilenPara = (p: Paket): PaketParasi => paralar[p.id] ?? paketParalari(p)[0] ?? 'gold';
+  /**
+   * Seçilen para katalogda artık yoksa (ör. KEYS sütunu 409 PACK_CURRENCY_CLOSED
+   * sonrası kalktı) ilk sunulan paraya düşer (iOS `secilenPara`).
+   */
+  const secilenPara = (p: Paket): PaketParasi => {
+    const s0 = paralar[p.id];
+    const sunulan = paketParalari(p);
+    return s0 !== undefined && sunulan.includes(s0) ? s0 : (sunulan[0] ?? 'gold');
+  };
   const bakiye = (p: PaketParasi) => bakiyeMetni(p, envanterGold, sunucuBakiyesi, dil);
+  /**
+   * KEYS kaynak satırının hâli: `/sk/wallet keysEarnable`; cüzdan okunamadıysa
+   * kataloğun kendisi (sunucu `keys` fiyatını yalnız AYNI yüklem doğruyken verir; iOS `keysKazanilir`).
+   */
+  const keysKazanilir = (p: Paket): boolean => keysEarnable ?? paketParalari(p).includes('keys');
 
   const ac = async (istek: Istek) => {
     setSandik({ istek });
-    const sonuc = await depo.getState().paketAc(istek.paket, istek.para);
+    const sonuc = await depo.getState().paketAc(istek.paket, istek.para, istek.hediye === true);
     if (sonuc.tamam) {
       setSandik(onceki => (onceki ? { ...onceki, acilis: sonuc.deger } : onceki));
       bakiyeyiTazele();
@@ -233,6 +273,8 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
   };
 
   const odenen = (a: AcikSandik): string | undefined => {
+    // Hediyede ödenen yok (fiyat 0) — makbuz satırı çizilmez (iOS `odenenMetni`).
+    if (a.acilis?.gift ?? a.istek.hediye) return undefined;
     const para = (a.acilis && paraOku(a.acilis.currency)) ?? a.istek.para;
     const f = a.acilis?.price ?? a.istek.paket.price[para];
     return f === undefined ? undefined : paraMetni(para, f, dil);
@@ -240,6 +282,9 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
 
   const durumSatiri = durumMetni(durum, paketler.length > 0);
   const h2oBiliniyor = bakiyeDegeri(sunucuBakiyesi, 'h2o') !== undefined;
+  // KEYS bakiyesi yalnız katalog KEYS sütununu verdiğinde başlıkta (KARAR 55 e).
+  const keysGorunur =
+    paketler.some(p => paketParalari(p).includes('keys')) && bakiyeDegeri(sunucuBakiyesi, 'keys') !== undefined;
 
   return (
     <View testID="sk-paketler" style={styles.kok}>
@@ -259,7 +304,7 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
             <SkBilgiDugmesi kimlik="packs.odds" />
           </View>
           <PaketYazi testID="sk-paket-bakiye" rol="satirMetni" renk={renk.metin} tekSatir mono>
-            {`${paketT('sk.paket.bakiye', 'Balance')}: ${bakiye('gold')}${h2oBiliniyor ? ` · ${bakiye('h2o')}` : ''}`}
+            {`${paketT('sk.paket.bakiye', 'Balance')}: ${bakiye('gold')}${h2oBiliniyor ? ` · ${bakiye('h2o')}` : ''}${keysGorunur ? ` · ${bakiye('keys')}` : ''}`}
           </PaketYazi>
         </View>
 
@@ -274,6 +319,8 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
             key={p.id}
             paket={p}
             para={secilenPara(p)}
+            bakiye={bakiyeSayisi(secilenPara(p), envanterGold, sunucuBakiyesi)}
+            keysKazanilir={keysKazanilir(p)}
             paraSec={para => {
               setParalar(m => ({ ...m, [p.id]: para }));
               setHatalar(h => ({ ...h, [p.id]: undefined }));
@@ -282,6 +329,10 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
             ac={() => {
               setHatalar(h => ({ ...h, [p.id]: undefined }));
               onayIste({ paket: p, para: secilenPara(p) });
+            }}
+            hediyeAc={() => {
+              setHatalar(h => ({ ...h, [p.id]: undefined }));
+              onayIste({ paket: p, para: 'gold', hediye: true });
             }}
           />
         ))}
@@ -354,7 +405,7 @@ export const SkPaketlerKoku: React.FC<Props> = ({ dunya, altPay = 0 }) => {
 
       {sandik ? (
         <SkSandik
-          paketAdi={sandik.istek.paket.name}
+          paketAdi={sandikAdi(sandik)}
           acilis={sandik.acilis}
           odenen={odenen(sandik)}
           kapat={() => setSandik(null)}

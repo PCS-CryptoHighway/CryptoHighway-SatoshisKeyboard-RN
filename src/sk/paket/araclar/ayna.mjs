@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 /**
- * SK PACKS dil aynası — iOS `Localizable.strings` › `sk.paket.*` → düz JSON
- * (A-24, 2026-10-01). `tools/sk-kabuk/dil-cikar.mjs` deseni, kendi klasöründe:
- * ortak `src/sk/kabuk/dil/*.json`a yazılmaz (ANDROID-PARITE §2 "Metin").
+ * SK PACKS dil aynası — iOS iki tablosu → düz JSON (A-24, 2026-10-01; KARAR 55
+ * genişlemesi 2026-10-03). `tools/sk-kabuk/dil-cikar.mjs` deseni, kendi
+ * klasöründe: ortak `src/sk/kabuk/dil/*.json`a yazılmaz (ANDROID-PARITE §2 "Metin").
+ *
+ *   1. `Localizable.strings` › yalnız `sk.paket.*` (Server i18n aynası, iOS `AppLocale.t`)
+ *   2. `SKPaket.strings` › TABLONUN TAMAMI (`paket.*`; iOS `SKPaketMetin.t` — KEYS
+ *      sütunu, hediye paketi, yeni ret kodları; iOS d57474b2). İki tablonun anahtar
+ *      önekleri ayrık (`sk.paket.` ≠ `paket.`); çakışma olursa 🔴.
  *
  * Kaynak iOS'tur ve SALT OKUNUR: varsayılan olarak `../IOS` deposunun
  * `origin/sk` dalından `git show` ile okunur (çalışma ağacı hangi dalda olursa
@@ -11,7 +16,7 @@
  *
  * Kullanım:
  *   node src/sk/paket/araclar/ayna.mjs [--ios <klasör> | --ref <git ref>] [--dogrula]
- * Çıkış: 0 🟢 · 1 🔴 (ayrıştı) · 2 ⚪ (kaynak yok — ölçülemedi)
+ * Çıkış: 0 🟢 · 1 🔴 (ayrıştı / tablo boş) · 2 ⚪ (kaynak yok — ölçülemedi)
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -27,59 +32,83 @@ const IOS_KLASORU = deger('--ios');
 const REF = deger('--ref') ?? 'origin/sk';
 const IOS_DEPO = resolve(KOK, '..', 'IOS');
 
-const ONEK = 'sk.paket.';
-const yol = dil => `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+/** iOS tabloları: dosya adı + hangi anahtarlar alınır (`onek` yoksa tablonun tamamı). */
+const TABLOLAR = [
+  { dosya: 'Localizable.strings', onek: 'sk.paket.' },
+  { dosya: 'SKPaket.strings', onek: undefined },
+];
+const yol = (dil, dosya) => `CryptoHighway/Localization/${dil}.lproj/${dosya}`;
 
-const kaynakOku = dil => {
+const kaynakOku = (dil, dosya) => {
   if (IOS_KLASORU) {
-    const dosya = resolve(IOS_KLASORU, yol(dil));
-    return existsSync(dosya) ? { metin: readFileSync(dosya, 'utf8'), nereden: dosya } : null;
+    const d = resolve(IOS_KLASORU, yol(dil, dosya));
+    return existsSync(d) ? { metin: readFileSync(d, 'utf8'), nereden: d } : null;
   }
   if (!existsSync(resolve(IOS_DEPO, '.git'))) return null;
   try {
-    const metin = execFileSync('git', ['-C', IOS_DEPO, 'show', `${REF}:${yol(dil)}`], {
+    const metin = execFileSync('git', ['-C', IOS_DEPO, 'show', `${REF}:${yol(dil, dosya)}`], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'ignore'],
     });
-    return { metin, nereden: `IOS ${REF}` };
+    return { metin, nereden: `IOS ${REF} ${dosya}` };
   } catch {
     return null;
   }
 };
 
-const tablo = metin => {
+const tablo = (metin, onek) => {
   const t = {};
   for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
-    if (m[1].startsWith(ONEK)) t[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
+    if (onek === undefined || m[1].startsWith(onek)) t[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
   }
-  return Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
+  return t;
 };
 
 let fark = 0;
 for (const dil of ['en', 'tr']) {
-  const kaynak = kaynakOku(dil);
-  if (!kaynak) {
-    console.error(`⚪ ölçülemedi: iOS ${dil} Localizable.strings okunamadı (${IOS_KLASORU ?? `${IOS_DEPO} @ ${REF}`})`);
-    process.exit(2);
+  const birlesik = {};
+  const kaynaklar = [];
+  for (const { dosya, onek } of TABLOLAR) {
+    const kaynak = kaynakOku(dil, dosya);
+    if (!kaynak) {
+      // Localizable yoksa iOS deposu yok demektir (⚪). Localizable var ama
+      // SKPaket yoksa ref eski ya da tablo silinmiş: ürün kodu bu anahtarları
+      // okuyor → yeşil verilemez (🔴).
+      if (dosya === 'Localizable.strings') {
+        console.error(`⚪ ölçülemedi: iOS ${dil} ${dosya} okunamadı (${IOS_KLASORU ?? `${IOS_DEPO} @ ${REF}`})`);
+        process.exit(2);
+      }
+      console.error(`🔴 iOS ${dil} ${dosya} yok (${IOS_KLASORU ?? `${IOS_DEPO} @ ${REF}`}) — PACKS KEYS/hediye dizeleri okunamaz`);
+      process.exit(1);
+    }
+    const t = tablo(kaynak.metin, onek);
+    if (Object.keys(t).length === 0) {
+      console.error(`🔴 VAKUM: ${kaynak.nereden} içinde ${onek ?? ''}* anahtarı yok — boş küme hüküm veremez`);
+      process.exit(1);
+    }
+    const cakisan = Object.keys(t).filter(k => k in birlesik);
+    if (cakisan.length) {
+      console.error(`🔴 ${dil}: iki iOS tablosunda aynı anahtar: ${cakisan.join(', ')}`);
+      process.exit(1);
+    }
+    Object.assign(birlesik, t);
+    kaynaklar.push(`${kaynak.nereden} (${Object.keys(t).length})`);
   }
-  const t = tablo(kaynak.metin);
-  if (Object.keys(t).length === 0) {
-    console.error(`🔴 VAKUM: ${kaynak.nereden} içinde ${ONEK}* anahtarı yok — boş küme hüküm veremez`);
-    process.exit(1);
-  }
+  const sirali = Object.fromEntries(Object.entries(birlesik).sort(([a], [b]) => a.localeCompare(b)));
   const hedef = resolve(PAKET, 'dil', `${dil}.json`);
-  const cikti = JSON.stringify(t, null, 2) + '\n';
+  const cikti = JSON.stringify(sirali, null, 2) + '\n';
+  const n = Object.keys(sirali).length;
   if (DOGRULA) {
     if ((existsSync(hedef) ? readFileSync(hedef, 'utf8') : '') !== cikti) {
-      console.error(`🔴 dil/${dil}.json iOS (${kaynak.nereden}) ile uyuşmuyor`);
+      console.error(`🔴 dil/${dil}.json iOS (${kaynaklar.join(' + ')}) ile uyuşmuyor`);
       fark++;
     } else {
-      console.log(`🟢 dil/${dil}.json = ${kaynak.nereden} (${Object.keys(t).length} anahtar)`);
+      console.log(`🟢 dil/${dil}.json = ${kaynaklar.join(' + ')} (${n} anahtar)`);
     }
   } else {
     writeFileSync(hedef, cikti);
-    console.log(`yazıldı: dil/${dil}.json (${Object.keys(t).length} anahtar, ${kaynak.nereden})`);
+    console.log(`yazıldı: dil/${dil}.json (${n} anahtar: ${kaynaklar.join(' + ')})`);
   }
 }
 process.exit(fark ? 1 : 0);

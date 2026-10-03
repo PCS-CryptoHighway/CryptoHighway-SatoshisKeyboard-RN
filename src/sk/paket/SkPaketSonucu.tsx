@@ -17,10 +17,9 @@ import { Pressable, View } from 'react-native';
 import { OLCU_SABIT, temaStili, useTema } from '../tema';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import { PaketIkon, PaketYazi, nadirlikRengi, paketHissi, usePaketDeposu } from './ortak';
-import { paketDili, paketT } from './dil';
+import { hataMetni, paketDili, paketT } from './dil';
 import {
   geriAlimAcik,
-  hataAnahtari,
   nadirlikAnahtari,
   nadirlikOku,
   paraMetni,
@@ -167,7 +166,7 @@ export const SkPaketSonucu: React.FC<Props> = ({ acilis, odenen, kapat, simdi = 
       ) : null}
       {hata ? (
         <PaketYazi testID="sk-paket-sonuc-hata" rol="satirMetni" renk={renk.zarar} tekSatir>
-          {paketT(...hataAnahtari(hata))}
+          {hataMetni(hata)}
         </PaketYazi>
       ) : null}
 

@@ -19,7 +19,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import ts from 'typescript';
-import { ALANLAR, PAKET_BAYRAGI, UCLAR } from '../sozlesme';
+import { ALANLAR, HATA_METNI, KEYS_KAYNAK_METNI, PAKET_BAYRAGI, PAKET_PARALARI, UCLAR } from '../sozlesme';
 import { acilisKimligiUret } from '../servis';
 import { kosullu } from '../../../../tools/jest/kardesDepo';
 
@@ -92,7 +92,7 @@ const donenAnahtarlar = (metin: string, fonksiyon: string): string[] => {
 const kume = (a: readonly string[]) => [...a].sort();
 
 describe(`A-24 sözleşmesi — ${S}`, () => {
-  sunucuda('dört uç Express rota tablosunda var (method + yol)', () => {
+  sunucuda('beş uç Express rota tablosunda var (dört paket ucu + /sk/wallet, KARAR 55 e)', () => {
     const tablo = rotaTablosu(SERVER);
     expect(tablo.cozulemeyen).toEqual([]);
     const anahtarlar = new Set(tablo.rotalar.map((r: { key: string }) => r.key));
@@ -103,7 +103,8 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
       'GET /sk/packs/openings',
       'POST /sk/packs/open',
       'POST /sk/packs/{}/sell-back',
-    ]);
+      'GET /sk/wallet',
+    ].sort());
   });
 
   sunucuda('bayrak kapısı: /packs SK_PACKS_ENABLED ile kapılı ve bayrak KAPALI DOĞAR', () => {
@@ -128,6 +129,16 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     expect(kume(arayuzAlanlari(kural, 'PaketOranDTO'))).toEqual(birlesim(ALANLAR.oran));
     expect(kume(arayuzAlanlari(servis, 'PaketAcilisiDTO'))).toEqual(birlesim(ALANLAR.acilis));
     expect(kume(donenAnahtarlar(cuzdan, 'skBakiyeleri'))).toEqual(birlesim(ALANLAR.bakiye));
+    // `/sk/wallet` gövdesi: paket ekranının okuduğu iki alan Server tipinde var (KARAR 55 c).
+    expect(arayuzAlanlari(cuzdan, 'CuzdanGovdesi')).toEqual(expect.arrayContaining([...ALANLAR.cuzdan.okunan]));
+  });
+
+  sunucuda('para listesi: Server PAKET_PARALARI = istemci; katalog `keys`i yalnız yüklemle verir (KARAR 55 c)', () => {
+    const kural = serverDosya('src/features/sk-paket/paket.rules.ts');
+    const liste = kural.match(/export const PAKET_PARALARI = \[([^\]]+)\] as const/)?.[1];
+    expect(liste?.split(',').map(x => x.trim().replace(/'/g, ''))).toEqual([...PAKET_PARALARI]);
+    expect(kural).toMatch(/keysAcik \? PAKET_PARALARI : PAKET_PARALARI\.filter\(\(p\) => p !== 'keys'\)/);
+    expect(kural).toMatch(/export type PaketFiyatlari = Record<Exclude<PaketParasi, 'keys'>, number> & \{ keys\?: number \}/);
   });
 
   sunucuda('istek gövdesi: openingId · packId · currency (+ Server-3 isteğe bağlı gift); üretilen kimlik Server desenine uyar', () => {
@@ -136,8 +147,8 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     const son = den.indexOf('export ', bas + 1);
     const govde = den.slice(bas, son < 0 ? undefined : son);
     // Server-3 (S2-k): şema `body: z.object({...}).superRefine` biçiminde; `gift`
-    // (hediye Cosmetic paketi, cüzdan başına bir kez) isteğe bağlı — iOS da RN de
-    // göndermiyor (hediye açılışı ikisinde de yok, parite). Yeni alan karar ister.
+    // (hediye Cosmetic paketi, cüzdan başına bir kez) isteğe bağlı — iOS d57474b2 I3
+    // ve RN hediyede `gift: true` gönderir (KARAR 55 h). Yeni alan karar ister.
     expect([...govde.matchAll(/^\s+(\w+): z[.(]/gm)].map(m => m[1]).filter(a => a !== 'body')).toEqual([
       'openingId', 'packId', 'currency', 'gift',
     ]);
@@ -153,9 +164,12 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
   sunucuda('istemcinin ayırdığı hata kodları Server kaynağında doğuyor', () => {
     const servis = serverDosya('src/features/sk-paket/paket.service.ts');
     const den = serverDosya('src/features/sk-paket/paket.controller.ts');
-    for (const kod of ['INSUFFICIENT_GOLD', 'INSUFFICIENT_H2O', 'BUYBACK_CLOSED', 'OPENING_NOT_FOUND']) {
+    for (const kod of ['INSUFFICIENT_GOLD', 'INSUFFICIENT_H2O', 'INSUFFICIENT_KEYS', 'PACK_CURRENCY_CLOSED',
+      'GIFT_PACK_USED', 'GIFT_PACK_COSMETIC_ONLY', 'BUYBACK_CLOSED', 'OPENING_NOT_FOUND']) {
       expect(`${servis}\n${den}`).toContain(`'${kod}'`);
     }
+    expect(servis).toMatch(/new HttpError\(400, 'The gift pack is a Cosmetic Pack\.', undefined, 'GIFT_PACK_COSMETIC_ONLY'\)/);
+    expect(servis).toMatch(/new HttpError\(409, 'The gift pack is already open\.', undefined, 'GIFT_PACK_USED'\)/);
     // KARAR 36: `ACCOUNT_REQUIRED` artık tek yerden (`sk-ilerleme/hesap.ts › hesapGerekli`);
     // paket servisi onu çağırır. Kod ve tek metin oradan ölçülür (RN sheet'i bu cevaba açılır).
     expect(servis).toMatch(/import \{[^}]*\bhesapGerekli\b[^}]*\} from '\.\.\/sk-ilerleme\/hesap'/);
@@ -164,20 +178,39 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     // Hata gövdesi `{status, message, code}` — `apiClient` bunu `error.code`a yayar.
     expect(serverDosya('src/core/middlewares/error.ts')).toMatch(/code: httpError\.code \?\? code/);
   });
+
+  sunucuda('PACK_CURRENCY_CLOSED ve KEYS kaynak satırı: istemci kopyası Server cümlesiyle birebir', () => {
+    const engel = serverDosya('src/features/sk-forge/engel.rules.ts');
+    const servis = serverDosya('src/features/sk-paket/paket.service.ts');
+    // `keysKaynakSatiri(true|false)` EN cümleleri = istemci tablosu (iOS SKPaket.strings → dil/en.json).
+    const govde = engel.slice(engel.indexOf('export function keysKaynakSatiri'));
+    const enler = [...govde.slice(0, govde.indexOf('\n}\n')).matchAll(/en: '([^']+)'/g)].map(m => m[1]);
+    expect(enler).toEqual([KEYS_KAYNAK_METNI.kazanilir[1], KEYS_KAYNAK_METNI.kazanilmaz[1]]);
+    // `keysKapali()`: önek + `keysKaynakSatiri(false)` — istemci yedeği aynı birleştirme (dil.ts `hataMetni`).
+    expect(servis).toContain(`en: \`${HATA_METNI.paraKapali[1]} \${kaynak.en}\``);
+    expect(servis).toMatch(/const kaynak = keysKaynakSatiri\(false\)/);
+    // Hata ara katmanı `details` YAZMIYOR (iOS DURUM bulgusu): TR cümle bugün istemci kopyasından.
+    // Server `details` yazmaya başlarsa bu satır kırılır ve istemci zaten `details.tr`yi okur.
+    const hataGovdesi = serverDosya('src/core/middlewares/error.ts');
+    const json = hataGovdesi.slice(hataGovdesi.indexOf('res.status(httpError.statusCode).json('));
+    expect(json.slice(0, json.indexOf('});'))).not.toContain('details');
+  });
 });
 
 describe(`A-24 iOS aynası — ${I}`, () => {
-  iosta('iOS SKPaketServisi aynı dört ucu çağırıyor', () => {
+  iosta('iOS SKPaketServisi aynı uçları çağırıyor (dört paket ucu + /sk/wallet)', () => {
     const yollar = [...IOS_SERVIS!.matchAll(/Endpoint\(path: "([^"]+)", method: \.(GET|POST)\)/g)].map(
       m => `${m[2]} ${m[1].replace(/\\\([^)]*\)/g, '{}')}`,
     );
-    expect(kume(yollar)).toEqual(kume(Object.values(UCLAR).map(anahtar)));
+    // iOS `/sk/packs`i iki yerden çağırır (`yukle` + `katalogYenile`): küme karşılaştırılır.
+    expect(kume([...new Set(yollar)])).toEqual(kume(Object.values(UCLAR).map(anahtar)));
   });
 
   iosta('iOS hata eşlemesindeki her kod istemcide de ayrılıyor', () => {
     const kodlar = [...IOS_SERVIS!.matchAll(/\((\d{3}), "([A-Z0-9_]+)"\)/g)].map(m => `${m[1]} ${m[2]}`);
     expect(kume(kodlar)).toEqual(
-      kume(['409 INSUFFICIENT_GOLD', '409 INSUFFICIENT_H2O', '409 BUYBACK_CLOSED', '409 ACCOUNT_REQUIRED',
+      kume(['409 INSUFFICIENT_GOLD', '409 INSUFFICIENT_H2O', '409 INSUFFICIENT_KEYS', '409 PACK_CURRENCY_CLOSED',
+        '409 GIFT_PACK_USED', '400 GIFT_PACK_COSMETIC_ONLY', '409 BUYBACK_CLOSED', '409 ACCOUNT_REQUIRED',
         '403 ACCOUNT_LINK_REQUIRED', '404 OPENING_NOT_FOUND']),
     );
   });
@@ -192,5 +225,12 @@ describe(`A-24 iOS aynası — ${I}`, () => {
     expect(kume(struct('SKPaketOranDTO'))).toEqual(kume(ALANLAR.oran.okunan));
     expect(kume(struct('SKPaketAcilisiDTO'))).toEqual(kume(ALANLAR.acilis.okunan));
     expect(kume(struct('SKPaketBakiyeDTO'))).toEqual(kume(ALANLAR.bakiye.okunan));
+    expect(kume(struct('SKPaketCuzdanDTO'))).toEqual(kume(ALANLAR.cuzdan.okunan));
+    // Para kayıtları ve para enum'u: iOS'un okuduğu paralar = RN `PAKET_PARALARI` (KEYS dahil).
+    expect(struct('SKPaketFiyatDTO')).toEqual([...PAKET_PARALARI]);
+    const i = IOS_SERVIS!.indexOf('enum SKPaketParasi:');
+    const enumGovde = IOS_SERVIS!.slice(i, IOS_SERVIS!.indexOf('func metin', i));
+    expect([...enumGovde.matchAll(/^\s{4}case (\w+)$/gm)].map(m => m[1])).toEqual([...PAKET_PARALARI]);
+    expect(kume(struct('SKPaketHediyeDTO'))).toEqual(kume(['available', 'valueGold', 'buyback']));
   });
 });
