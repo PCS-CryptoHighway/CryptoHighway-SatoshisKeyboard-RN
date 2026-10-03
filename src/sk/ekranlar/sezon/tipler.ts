@@ -86,6 +86,13 @@ export type SezonKademesi = {
   label?: string;
   claimed: boolean;
   claimable: boolean;
+  /**
+   * KARAR 53 (d), Server f772947a: kazanılmış, alınmamış ama bu hesapta kapısı
+   * kapalı (FREE: Apple/Google bağlaması yok · PREMIUM: kalıcı hesap yok).
+   * `claimable` yine `true` gelebilir; toplama 403 alır → "Topla" çizilmez,
+   * bağlama yolu çizilir. `undefined` (eski sunucu) ⇒ kapı açık sayılır.
+   */
+  linkRequired?: boolean;
 };
 
 /** Sunucu `XP_CONFIG` kotası — `xp` FİİLEN ÖDENEN değer (2× dahil). */
@@ -99,6 +106,8 @@ export type SezonEvi = {
   pendingArchives?: SezonArsivi[];
   /** `false` ⇒ ödül toplanamaz (misafir); `undefined` ⇒ uygun sayılır (iOS). */
   rewardEligible?: boolean;
+  /** PREMIUM şerit toplanabilir mi (Server KARAR 53: kalıcı hesap yeter). */
+  premiumRewardEligible?: boolean;
   dailyQuota?: SezonKotasi[];
   doubleYield?: boolean;
 };
@@ -168,6 +177,7 @@ export const sezonEviCoz = (v: unknown): SezonEvi => {
           label: ops(x.label, dize, `${y}[${i}].label`),
           claimed: mantik(x.claimed, `${y}[${i}].claimed`),
           claimable: mantik(x.claimable, `${y}[${i}].claimable`),
+          linkRequired: ops(x.linkRequired, mantik, `${y}[${i}].linkRequired`),
         };
       }),
     'home.tiers',
@@ -209,6 +219,7 @@ export const sezonEviCoz = (v: unknown): SezonEvi => {
     tiers,
     pendingArchives,
     rewardEligible: ops(o.rewardEligible, mantik, 'home.rewardEligible'),
+    premiumRewardEligible: ops(o.premiumRewardEligible, mantik, 'home.premiumRewardEligible'),
     dailyQuota,
     doubleYield: ops(o.doubleYield, mantik, 'home.doubleYield'),
   };

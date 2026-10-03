@@ -234,6 +234,20 @@ describe('Highway Pass', () => {
     expect(tumMetin(r)).not.toContain('LINK ACCOUNT');
   });
 
+  it('KARAR 53 (d): linkRequired düğümü → POST YOK, hesap bağlama sheet açılır; Claim All çizilmez', async () => {
+    const tiers = EV.tiers.map(k => (k.tier === 3 && k.track === 'FREE' ? { ...k, linkRequired: true } : { ...k, linkRequired: false }));
+    sunucu({ '/season/home': () => ok({ ...EV, rewardEligible: false, premiumRewardEligible: true, tiers }) });
+    const r = await kur('SkSezonHighwayPass');
+    expect(var_(r, 'pass-hepsini-topla')).toBe(false);
+    expect(var_(r, 'pass-misafir')).toBe(true);
+    expect(tumMetin(r)).not.toContain('READY TO CLAIM');
+    expect(var_(r, 'sk-hesap-bagla')).toBe(false);
+    await bas(r, 'pass-dugum-3:FREE');
+    expect(mockPost).not.toHaveBeenCalledWith('/season/claim', expect.anything());
+    expect(var_(r, 'sk-hesap-bagla')).toBe(true);
+    expect(var_(r, 'sk-hesap-bagla-google')).toBe(true);
+  });
+
   it('eski sunucu (premiumPurchasable yok) → CTA çizilmez', async () => {
     const eski: Record<string, unknown> = { ...EV.season };
     delete eski.premiumPurchasable;

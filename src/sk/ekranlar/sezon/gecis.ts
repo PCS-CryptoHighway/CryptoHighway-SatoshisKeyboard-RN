@@ -22,13 +22,21 @@ export const sezonIcerigi = (
 export const premiumCtaGorunur = (season: SezonBilgisi, progress: SezonIlerlemesi) =>
   season.premiumPurchasable === true && !progress.premium;
 
-/** Misafir uyarısı yalnız AÇIK `false`ta — `undefined` (eski sunucu) uygun sayılır. */
-export const misafirUyarisi = (ev: SezonEvi | undefined) => ev?.rewardEligible === false;
+/**
+ * Misafir uyarısı yalnız AÇIK `false`ta — `undefined` (eski sunucu) uygun sayılır.
+ * KARAR 53: bir düğüm bağlama bekliyorsa (`linkRequired`, PREMIUM dahil) da görünür.
+ */
+export const misafirUyarisi = (ev: SezonEvi | undefined) =>
+  ev?.rewardEligible === false || (ev?.tiers ?? []).some(k => k.linkRequired === true);
 
-export type DugumDurumu = 'claimable' | 'claimed' | 'premiumLocked' | 'locked';
+/** Gerçekten toplanabilir düğüm — KARAR 53 (d): reddedilecek "Topla" çizilmez. */
+export const toplanabilirMi = (k: SezonKademesi) => k.claimable && k.linkRequired !== true;
+
+export type DugumDurumu = 'claimable' | 'claimed' | 'linkRequired' | 'premiumLocked' | 'locked';
 
 export const dugumDurumu = (k: SezonKademesi, premiumSahip: boolean): DugumDurumu => {
   if (k.claimed) return 'claimed';
+  if (k.claimable && k.linkRequired === true) return 'linkRequired';
   if (k.claimable) return 'claimable';
   if (k.track === 'PREMIUM' && !premiumSahip) return 'premiumLocked';
   return 'locked';
@@ -38,6 +46,7 @@ export const dugumDurumu = (k: SezonKademesi, premiumSahip: boolean): DugumDurum
 export const DUGUM_SAYDAMLIGI: Record<DugumDurumu, number> = {
   claimable: 1,
   claimed: 0.55,
+  linkRequired: 0.5,
   premiumLocked: 0.5,
   locked: 0.35,
 };

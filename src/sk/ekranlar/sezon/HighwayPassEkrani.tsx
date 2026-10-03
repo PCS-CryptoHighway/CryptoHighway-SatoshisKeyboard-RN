@@ -38,8 +38,10 @@ import {
   siradakiTas,
   sutunlar,
   xpCubugu,
+  toplanabilirMi,
   type DugumDurumu,
 } from './gecis';
+import { SkHesapBaglaSheet } from '../../hesap/SkHesapBaglaSheet';
 import { kademeKimligi, type SezonBilgisi, type SezonIlerlemesi, type SezonKademesi } from './tipler';
 import {
   GradyanDugme,
@@ -255,7 +257,8 @@ const Dugum: React.FC<{
   premiumSahip: boolean;
   r: SezonRenkleri;
   navigation: NavigationProp<any>;
-}> = ({ kademe, track, premiumSahip, r, navigation }) => {
+  baglaAc: () => void;
+}> = ({ kademe, track, premiumSahip, r, navigation, baglaAc }) => {
   const toplanan = useSezonDeposu(st => st.toplanan);
   const topla = useSezonDeposu(st => st.topla);
   if (!kademe) return <View style={s.dugumBos} />;
@@ -269,6 +272,7 @@ const Dugum: React.FC<{
       testID={`pass-dugum-${kimlik}`}
       accessibilityRole="button"
       accessibilityState={{ disabled: durum === 'claimed' || durum === 'locked', busy: topluyor }}
+      accessibilityHint={durum === 'linkRequired' ? sT('season.guest.notice.body', '') : undefined}
       onPress={() => {
         if (durum === 'claimable') {
           if (topluyor) return;
@@ -277,13 +281,17 @@ const Dugum: React.FC<{
         } else if (durum === 'premiumLocked') {
           his('light');
           premiumMagazasi(navigation);
+        } else if (durum === 'linkRequired') {
+          // KARAR 53 (d): toplama 403 alırdı → "Topla" yok; bağlama yolu (KARAR 36 sheet'i).
+          his('light');
+          baglaAc();
         }
       }}
       style={({ pressed }) => [
         s.dugum,
         {
           opacity: DUGUM_SAYDAMLIGI[durum],
-          transform: [{ scale: pressed && (toplanabilir || durum === 'premiumLocked') ? 0.96 : 1 }],
+          transform: [{ scale: pressed && (toplanabilir || durum === 'premiumLocked' || durum === 'linkRequired') ? 0.96 : 1 }],
           backgroundColor: toplanabilir ? saydam(vurgu, 0.14) : r.kart,
           borderColor: saydam(vurgu, toplanabilir ? 0.75 : 0.28),
           borderWidth: toplanabilir ? 1.2 : 0.8,
@@ -333,7 +341,8 @@ const Otoban: React.FC<{
   tiers: SezonKademesi[];
   r: SezonRenkleri;
   navigation: NavigationProp<any>;
-}> = ({ season, progress, tiers, r, navigation }) => {
+  baglaAc: () => void;
+}> = ({ season, progress, tiers, r, navigation, baglaAc }) => {
   const liste = useRef<FlatList>(null);
   const [genislik, setGenislik] = useState(0);
   const veri = useMemo(() => sutunlar(tiers, season.maxTier), [tiers, season.maxTier]);
@@ -362,9 +371,9 @@ const Otoban: React.FC<{
         contentContainerStyle={s.otobanIc}
         renderItem={({ item }) => (
           <View style={s.sutun} testID={`pass-sutun-${item.tier}`}>
-            <Dugum kademe={item.premium} track="PREMIUM" premiumSahip={progress.premium} r={r} navigation={navigation} />
+            <Dugum kademe={item.premium} track="PREMIUM" premiumSahip={progress.premium} r={r} navigation={navigation} baglaAc={baglaAc} />
             <Gise tier={item.tier} current={progress.tier} maxTier={season.maxTier} r={r} />
-            <Dugum kademe={item.free} track="FREE" premiumSahip={progress.premium} r={r} navigation={navigation} />
+            <Dugum kademe={item.free} track="FREE" premiumSahip={progress.premium} r={r} navigation={navigation} baglaAc={baglaAc} />
           </View>
         )}
       />
@@ -468,7 +477,7 @@ const SiradakiTas: React.FC<{ season: SezonBilgisi; progress: SezonIlerlemesi; t
       <SezonYazi rol="satir" renk={r.solukIkincil}>
         {sT('highway.milestone.tier', 'TIER %d', tas.tier)}
       </SezonYazi>
-      {tas.claimable ? (
+      {toplanabilirMi(tas) ? (
         <SezonYazi rol="satir" renk={vurgu}>
           {sT('highway.milestone.ready', 'READY TO CLAIM')}
         </SezonYazi>
@@ -526,6 +535,9 @@ export const HighwayPassEkrani: React.FC = () => {
   const toplanan = useSezonDeposu(st => st.toplanan);
   const tazeyseGetir = useSezonDeposu(st => st.tazeyseGetir);
   const hepsiniTopla = useSezonDeposu(st => st.hepsiniTopla);
+  const getir = useSezonDeposu(st => st.getir);
+  const [baglaAcik, setBaglaAcik] = useState(false);
+  const baglaAc = useCallback(() => setBaglaAcik(true), []);
   useFocusEffect(useCallback(() => tazeyseGetir(), [tazeyseGetir]));
 
   const icerik = sezonIcerigi(ev);
@@ -539,7 +551,7 @@ export const HighwayPassEkrani: React.FC = () => {
         <Baslik season={season} progress={progress} sonPencere={sonPencere} r={r} />
         {misafirUyarisi(ev) ? <MisafirUyarisi r={r} /> : null}
         {premiumCtaGorunur(season, progress) ? <PremiumCta sonPencere={sonPencere} r={r} navigation={navigation} /> : null}
-        {tiers.some(k => k.claimable) ? (
+        {tiers.some(toplanabilirMi) ? (
           <GradyanDugme
             testID="pass-hepsini-topla"
             baslik={toplanan === HEPSI ? 'Claiming…' : 'Claim All'}
@@ -552,7 +564,7 @@ export const HighwayPassEkrani: React.FC = () => {
           />
         ) : null}
         <ArsivSeridi r={r} />
-        <Otoban season={season} progress={progress} tiers={tiers} r={r} navigation={navigation} />
+        <Otoban season={season} progress={progress} tiers={tiers} r={r} navigation={navigation} baglaAc={baglaAc} />
         <HxpKarti r={r} />
         <SiradakiTas season={season} progress={progress} tiers={tiers} r={r} />
         {kalan !== null && kalan > 0 ? (
@@ -571,6 +583,15 @@ export const HighwayPassEkrani: React.FC = () => {
   return (
     <SezonSayfasi baslik={sT('page.highwayPass', 'Highway Pass')} testID="sk-highway-pass">
       {govde}
+      {/* KARAR 53 (d) · KARAR 36: bağlanınca ev yeniden okunur; toplama kendiliğinden TEKRARLANMAZ. */}
+      <SkHesapBaglaSheet
+        acik={baglaAcik}
+        kapat={() => setBaglaAcik(false)}
+        baglandi={() => {
+          setBaglaAcik(false);
+          getir(false).catch(() => undefined);
+        }}
+      />
     </SezonSayfasi>
   );
 };

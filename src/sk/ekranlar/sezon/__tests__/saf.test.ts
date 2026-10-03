@@ -10,6 +10,7 @@ import {
   hxpKaynaklari,
   kavsakMi,
   misafirUyarisi,
+  toplanabilirMi,
   otobanKaydirmasi,
   premiumCtaGorunur,
   sezonIcerigi,
@@ -148,6 +149,17 @@ describe('gecis — HighwayPassView kararları', () => {
     expect(misafirUyarisi({ available: true, rewardEligible: false })).toBe(true);
     expect(misafirUyarisi({ available: true })).toBe(false);
     expect(misafirUyarisi({ available: true, rewardEligible: true })).toBe(false);
+  });
+
+  it('KARAR 53 (d): linkRequired düğümü toplanabilir SAYILMAZ, bağlama durumuna düşer; uyarı görünür', () => {
+    const kapali = kademe(3, 'PREMIUM', { claimable: true, linkRequired: true });
+    expect(dugumDurumu(kapali, true)).toBe('linkRequired');
+    expect(toplanabilirMi(kapali)).toBe(false);
+    expect(toplanabilirMi(kademe(3, 'FREE', { claimable: true }))).toBe(true); // eski sunucu: alan yok → açık
+    expect(toplanabilirMi(kademe(3, 'FREE', { claimable: true, linkRequired: false }))).toBe(true);
+    expect(dugumDurumu(kademe(3, 'FREE', { claimed: true, claimable: false, linkRequired: true }), false)).toBe('claimed');
+    expect(misafirUyarisi({ available: true, rewardEligible: true, tiers: [kapali] })).toBe(true);
+    expect(misafirUyarisi({ available: true, rewardEligible: true, tiers: [kademe(3, 'FREE', { claimable: true })] })).toBe(false);
   });
 
   it('düğüm durumu: claimed > claimable > premiumLocked > locked', () => {
