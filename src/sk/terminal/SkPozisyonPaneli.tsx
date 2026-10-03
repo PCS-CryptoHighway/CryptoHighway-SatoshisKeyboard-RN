@@ -244,16 +244,24 @@ const ClassicSatiri: React.FC<{ pozisyon: Ch13PozisyonDTO }> = ({ pozisyon }) =>
   );
 };
 
-/** Kapanış sebebi → oyuncu dili (prototip `TradeHistory.tsx` `REASON`). */
+/**
+ * Kapanış sebebi → dil anahtarı + EN yedek (prototip `TradeHistory.tsx` `REASON`;
+ * iOS 8cb4367c `SKKapanisSebebi` = Server `TerminalKapanisSebebi`, 7 sebep).
+ */
+export const KAPANIS_SEBEBI: Readonly<Record<string, readonly [anahtar: string, yedek: string]>> = {
+  manual: ['sk.terminal.sebep.manual', 'closed'],
+  liquidation: ['sk.terminal.sebep.liquidation', 'liquidated'],
+  'stop-loss': ['sk.terminal.sebep.sl', 'stop-loss'],
+  'take-profit': ['sk.terminal.sebep.tp', 'take-profit'],
+  'trailing-stop': ['sk.terminal.sebep.trail', 'trailing stop'],
+  'trial-ended': ['sk.terminal.sebep.trialEnded', 'trial ended'],
+  'legend-lost': ['sk.terminal.sebep.legendLost', 'keyboard lost'],
+};
+
+/** Kapanış sebebi → oyuncu dili. Bilinmeyen sebep (yeni sunucu değeri) ham kalır: uydurma etiket yazılmaz. */
 export const sebepMetni = (sebep: string): string => {
-  switch (sebep) {
-    case 'manual': return tT('sk.terminal.sebep.manual', 'closed');
-    case 'liquidation': return tT('sk.terminal.sebep.liquidation', 'liquidated');
-    case 'stop-loss': return tT('sk.terminal.sebep.sl', 'stop-loss');
-    case 'take-profit': return tT('sk.terminal.sebep.tp', 'take-profit');
-    case 'trailing-stop': return tT('sk.terminal.sebep.trail', 'trailing stop');
-    default: return sebep;
-  }
+  const k = KAPANIS_SEBEBI[sebep];
+  return k ? tT(k[0], k[1]) : sebep;
 };
 
 /** KARAR 10 karnesi: brüt → maliyet → net · başa baş · hareket · ödeme · referans. */

@@ -18,6 +18,8 @@ import { closePosition, markPosition, openPosition, quote } from '../kural/perps
 import type { Market, MarketId } from '../kural/tipler';
 import vektorler from './vektorler/perps-sk1.json';
 import { HATA_METNI, sunucuHatasiniSinifla, type HataTuru } from '../hata';
+import { KAPANIS_SEBEBI, sebepMetni } from '../SkPozisyonPaneli';
+import { kardes, olcumlu } from '../../../../tools/jest/kardesDepo';
 import { fiyat, fiyatIkiHane, girdiSayisi, kademe, kaldiracYazisi, klavyeAdi, once, yuzde } from '../bicim';
 import { isaretli, kisa, metin } from '../../para/sanalDolar';
 import { oranTeminati } from '../makine';
@@ -75,6 +77,9 @@ describe('K2 · hata tablosu', () => {
     [409, 'TRIAL_IN_RANKED', 'denemeRanked'],
     [409, 'KEYBOARD_CHANGED', 'klavyeDegisti'],
     [409, 'RANKED_NOT_OPEN', 'rankedKapali'],
+    [409, 'OWN_KEYBOARD_REQUIRED', 'kendiKlavye'], // iOS 8cb4367c
+    [403, 'ACCOUNT_LINK_REQUIRED', 'hesapBagla'],   // iOS 8cb4367c (KARAR 53)
+    [409, 'MATCH_MODE', 'macModu'],                 // iOS 8cb4367c
     [409, 'RANKED_LANE_FULL', 'rankedDiger'],
     [409, 'MATCH_OVER', 'macBitti'],
     [409, 'MATCH_BUSY', 'macMesgul'],
@@ -102,6 +107,28 @@ describe('K2 · hata tablosu', () => {
       expect(enT.has(a)).toBe(true);
       expect(trT.has(a)).toBe(true);
     }
+  });
+});
+
+describe('K2b · kapanış sebebi (iOS SKKapanisSebebi = Server TerminalKapanisSebebi)', () => {
+  const server = kardes('Server');
+  olcumlu(server)('Server listesinin her sebebi etiketli (EN + TR anahtarı var); fazlası yok', () => {
+    const adaptor = readFileSync(server.dosya('src/features/sk-terminal/terminal.adapter.ts')!, 'utf8');
+    const satir = /export type TerminalKapanisSebebi =([^\n]*)/.exec(adaptor)![1];
+    const sebepler = [...satir.matchAll(/'([a-z-]+)'/g)].map(x => x[1]);
+    expect(sebepler).toContain('legend-lost');
+    expect(Object.keys(KAPANIS_SEBEBI).sort()).toEqual([...sebepler].sort());
+    const enT = new Set(dilAnahtarlari('en'));
+    const trT = new Set(dilAnahtarlari('tr'));
+    for (const [anahtar] of Object.values(KAPANIS_SEBEBI)) {
+      expect(enT.has(anahtar)).toBe(true);
+      expect(trT.has(anahtar)).toBe(true);
+    }
+  });
+  it('etiket dil tablosundan; bilinmeyen sebep ham kalır', () => {
+    expect(sebepMetni('legend-lost')).toBe('keyboard lost');
+    expect(sebepMetni('trial-ended')).toBe('trial ended');
+    expect(sebepMetni('yeni-sebep')).toBe('yeni-sebep');
   });
 });
 

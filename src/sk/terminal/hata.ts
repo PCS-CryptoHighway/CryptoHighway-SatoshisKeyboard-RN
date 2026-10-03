@@ -14,6 +14,9 @@
  *   409 TRIAL_IN_RANKED          denemeRanked
  *   409 KEYBOARD_CHANGED         klavyeDegisti  ← Server-3 S2-b': kuşanılı klavye kotasyondan sonra değişti
  *   409 RANKED_NOT_OPEN          rankedKapali
+ *   409 OWN_KEYBOARD_REQUIRED    kendiKlavye    ← iOS 8cb4367c: Ranked kuşanılı kendi klavyeyi ister
+ *   403 ACCOUNT_LINK_REQUIRED    hesapBagla     ← iOS 8cb4367c: KARAR 53 ödül duvarı tek metni
+ *   409 MATCH_MODE               macModu        ← iOS 8cb4367c: maç pozisyonu Ranked'de açılmaz
  *   409 RANKED_*  (başka)        rankedDiger    ← Ranked ailesi; yeni kod da susmaz
  *   409 MATCH_OVER               macBitti       ← M4 maç köprüsü (`mac.baglam.ts`)
  *   409 MATCH_BUSY               macMesgul      ← (`mac.service.ts`)
@@ -38,6 +41,9 @@ export type HataTuru =
   | 'denemeRanked'
   | 'klavyeDegisti'
   | 'rankedKapali'
+  | 'kendiKlavye'
+  | 'hesapBagla'
+  | 'macModu'
   | 'rankedDiger'
   | 'macBitti'
   | 'macMesgul'
@@ -71,6 +77,9 @@ export const HATA_METNI: Record<HataTuru, string> = {
   denemeRanked: 'sk.terminal.hata.deneme',
   klavyeDegisti: 'sk.terminal.hata.klavye',
   rankedKapali: 'sk.terminal.hata.rankedKapali',
+  kendiKlavye: 'sk.terminal.hata.kendiKlavye',
+  hesapBagla: 'sk.terminal.hata.hesapBagla',
+  macModu: 'sk.terminal.hata.macModu',
   rankedDiger: 'sk.terminal.hata.ranked',
   macBitti: 'sk.terminal.hata.macBitti',
   macMesgul: 'sk.terminal.hata.macMesgul',
@@ -113,6 +122,8 @@ export function sunucuHatasiniSinifla(e: SunucuHatasi): TerminalHatasi {
       case 'TRIAL_IN_RANKED': return t('denemeRanked');
       case 'KEYBOARD_CHANGED': return t('klavyeDegisti');
       case 'RANKED_NOT_OPEN': return t('rankedKapali');
+      case 'OWN_KEYBOARD_REQUIRED': return t('kendiKlavye');
+      case 'MATCH_MODE': return t('macModu');
       case 'MATCH_OVER': return t('macBitti');
       case 'MATCH_BUSY': return t('macMesgul');
       case 'MATCH_MARKET': return t('macPazari');
@@ -125,6 +136,7 @@ export function sunucuHatasiniSinifla(e: SunucuHatasi): TerminalHatasi {
   if (durum === 402) return t('bakiyeYok');
   if (durum === 422) return kod === 'MARGIN_TOO_SMALL' ? t('teminatYetmez') : t('tetikGecersiz', { alan: alanOku(e.details) });
   if (durum === 401) return t('hesapGerekli');
+  if (durum === 403 && kod === 'ACCOUNT_LINK_REQUIRED') return t('hesapBagla');
   if (durum === 404) {
     if (kod === 'POSITION_NOT_FOUND') return t('bulunamadi');
     if (kod === 'MATCH_NOT_FOUND') return t('macYok');

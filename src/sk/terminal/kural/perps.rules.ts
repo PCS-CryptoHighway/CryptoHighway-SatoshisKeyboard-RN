@@ -1,4 +1,4 @@
-// ⚠ ÜRETİLDİ — elle düzenleme. Kaynak: Server 3eab805d:src/features/sk-piyasa/perps.rules.ts
+// ⚠ ÜRETİLDİ — elle düzenleme. Kaynak: Server f772947a:src/features/sk-piyasa/perps.rules.ts
 // (`src/sk/terminal/araclar/ayna.mjs`). Gövde bayt bayt; yalnız iki `import type` yolu.
 /**
  * perps — prototipten AYNEN taşındı (M1-B, 2026-09-21).
@@ -23,7 +23,7 @@ export type Side = 'long' | 'short'
 export const MAINTENANCE_RATE = 0.002
 
 export type TriggerReason = 'liquidation' | 'stop-loss' | 'take-profit' | 'trailing-stop'
-export type CloseReason = TriggerReason | 'manual' | 'strike-timer' | 'trial-ended'
+export type CloseReason = TriggerReason | 'manual' | 'strike-timer' | 'trial-ended' | 'legend-lost'
 
 export type Position = {
   id: string
