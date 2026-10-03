@@ -8,7 +8,7 @@
     },
     "icerik-tr/craft.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "28947b907d9690b86531936af6a861dd45ab65b80e5edc4352baf6421a7e9f50",
+      "sha256": "ca95a91be44b96ec21a65c2c5611efe4adbc0e97f0fdfcbebd69425f527b6734",
       "sayfa": 9
     },
     "icerik/events.icerik.json": {
@@ -136,6 +136,11 @@
       "sha256": "89c8886728ca1408ce731a98cd8117308d4a216d0cb13f55c5dbac3de5cb55c0",
       "sayfa": 5
     },
+    "icerik-tr/packs.icerik.tr.json": {
+      "ev": "Server",
+      "sha256": "ebe5bdff7cd94a8058e9568d8bd44d1d2152f588e15395c30af56b2d3b5e52fb",
+      "sayfa": 5
+    },
     "icerik/inventory.icerik.json": {
       "ev": "Server",
       "sha256": "48b0376f81d6f867d5b68d828c67d5227913ad6b42ee7f8a0843192d38753009",
@@ -226,6 +231,16 @@
         "kararRef"
       ]
     },
+    "icerik-tr/wallet.icerik.tr.json": {
+      "ev": "Server",
+      "sha256": "7c8b3c5ca5a34c170d031168b3d98f0dc17373f969e8d6a24ef90dcec1d966a7",
+      "sayfa": 12,
+      "ayiklanan": [
+        "urun",
+        "urunKarari",
+        "kararRef"
+      ]
+    },
     "icerik/arcade.icerik.json": {
       "ev": "Server",
       "sha256": "73d5b820f4caadc2229df7dbe4a5b1b20bb4f76d8b0810c6499c4bb110bbb73c",
@@ -268,8 +283,5 @@
     }
   },
   "sayfa": 146,
-  "trBekleyen": [
-    "icerik-tr/packs.icerik.tr.json",
-    "icerik-tr/wallet.icerik.tr.json"
-  ]
+  "trBekleyen": []
 }

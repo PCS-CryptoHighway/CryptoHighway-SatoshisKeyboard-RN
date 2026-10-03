@@ -33,8 +33,8 @@ const MASA = resolve(TERMINAL, '..', '..', '..', '..');
 
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
-  ios: { repo: resolve(MASA, 'IOS'), ref: '7a022985' },
-  server: { repo: resolve(MASA, 'Server'), ref: 'f772947a' },
+  ios: { repo: resolve(MASA, 'IOS'), ref: 'd1ebb994' },
+  server: { repo: resolve(MASA, 'Server'), ref: '935f55a2' },
 };
 
 const DOGRULA = process.argv.includes('--dogrula');

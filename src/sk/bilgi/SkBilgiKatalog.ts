@@ -50,6 +50,7 @@ import arenaTr from './icerik-tr/arena.icerik.tr.json';
 import mfEn from './icerik/mf.icerik.json';
 import mfTr from './icerik-tr/mf.icerik.tr.json';
 import packsEn from './icerik/packs.icerik.json';
+import packsTr from './icerik-tr/packs.icerik.tr.json';
 // RN-7 (iOS I4-K2 iskeletleri): SK INVENTORY · BOARDS · ALERTS kökleri.
 import inventoryEn from './icerik/inventory.icerik.json';
 import inventoryTr from './icerik-tr/inventory.icerik.tr.json';
@@ -57,13 +58,14 @@ import boardsEn from './icerik/boards.icerik.json';
 import boardsTr from './icerik-tr/boards.icerik.tr.json';
 import notifyEn from './icerik/notify.icerik.json';
 import notifyTr from './icerik-tr/notify.icerik.tr.json';
-// packs · wallet TR: Server `index.json` bekleyen → aynada yok, TR'de EN açılır (RN-7).
+// packs · wallet TR: RN-7'de Server `index.json` bekleyendi (TR'de EN açılıyordu); Server 935f55a2 TR onayı 4 ile aynaya girdi (RN-8).
 // A-8 uyanış ⓘ'leri (ev Server).
 import landingEn from './icerik/landing.icerik.json';
 import landingTr from './icerik-tr/landing.icerik.tr.json';
 import strikeEn from './icerik/strike.icerik.json';
 import strikeTr from './icerik-tr/strike.icerik.tr.json';
 import walletEn from './icerik/wallet.icerik.json';
+import walletTr from './icerik-tr/wallet.icerik.tr.json';
 import barEn from './icerik/bar.icerik.json';
 import barTr from './icerik-tr/bar.icerik.tr.json';
 
@@ -111,6 +113,7 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik/mf.icerik.json': mfEn as unknown as Dosya,
   'icerik-tr/mf.icerik.tr.json': mfTr as unknown as Dosya,
   'icerik/packs.icerik.json': packsEn as unknown as Dosya,
+  'icerik-tr/packs.icerik.tr.json': packsTr as unknown as Dosya,
   'icerik/inventory.icerik.json': inventoryEn as unknown as Dosya,
   'icerik-tr/inventory.icerik.tr.json': inventoryTr as unknown as Dosya,
   'icerik/boards.icerik.json': boardsEn as unknown as Dosya,
@@ -122,6 +125,7 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik/strike.icerik.json': strikeEn as unknown as Dosya,
   'icerik-tr/strike.icerik.tr.json': strikeTr as unknown as Dosya,
   'icerik/wallet.icerik.json': walletEn as unknown as Dosya,
+  'icerik-tr/wallet.icerik.tr.json': walletTr as unknown as Dosya,
   'icerik/bar.icerik.json': barEn as unknown as Dosya,
   'icerik-tr/bar.icerik.tr.json': barTr as unknown as Dosya,
 };

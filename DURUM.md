@@ -1,5 +1,26 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-03 · RN-8 — aynalar iOS d1ebb994 (TF 2009 birleşimi) + Server 935f55a2 (Train-2 + TR onayı 4)'ya (dal `sk-dalga8` ← `origin/sk-dalga7` @ `7ff3ba9`, worktree `RN-dalga8`; Opus 5.5 · High; orkestra dilimi, yalnız ayna — elle metin yok) · **`sk`ye BİRLEŞMEDİ** (orkestra)
+
+Taban ölçümü (`--hizli`): 🔴 1 `sk_kabuk_sozlesme` → `dil-cikar.mjs` "tr.json iOS ile uyuşmuyor"; üretici taraması: `dil-cikar` + `bilgi-ayna` 🔴, öteki 18 🟢. Kardeşler: `../IOS` = `origin/sk` **d1ebb994** · `../Server` = `origin/sk` **935f55a2** (ölçüm boyunca sabit). `node_modules` = `RN-dalga7`den APFS klonu (`package.json`/`yarn.lock` aynı).
+
+| İş | Yapılan |
+|---|---|
+| Kabuk dili | `dil-cikar.mjs` → +2 anahtar EN+TR (iOS K1 `sk.m3.durum.soruluyor` · `sk.m3.durum.acik`), 226 → **228**. RN boş kökü bu iki hâli henüz ÇİZMİYOR (iOS `SKM3KokYoklamasi` RN'de yok) — parite açığı, aşağıda |
+| ⓘ aynası | `bilgi-ayna.mjs` → Server TR onayı 4: `trBekleyen` packs · wallet → **boş**; `icerik-tr/{packs,wallet}` aynaya girdi, `craft` TR tazelendi. Sayfa 146 (EN) değişmedi. `SkBilgiKatalog.ts`e iki TR `import`u geri bağlandı (manifestin her dosyası yüklü olmak zorunda) |
+| Terminal aynası | kaynak sabiti 7a022985/f772947a → **d1ebb994/935f55a2**; içerik farkı 0 (yalnız başlık satırı + `AYNA.json` ref/sha) |
+| REST anlık görüntüsü | `rotalar-uret.js ../Server` → 507 rota (değişmedi), taban satırı 935f55a2 |
+| Testler | `bilgiVeDil.test.ts`: onay kapısı artık manifestin `trBekleyen`ini okur (sabit liste değil) + packs/wallet TR açılır; dil sayısı 228. Mutasyon 2/2 öldü (packs TR `import`u silinince 4 test 🔴 · `trBekleyen`e packs eklenince 1 test 🔴) |
+| Ölçüldü, ayna yok | Server'ın değişen Train içeriği (`content/sk/train`, `i18n/{en,tr}/train.json`, `train.icerik`) — RN bunların hiçbirini aynalamıyor (`git grep` 0) |
+
+**Kanıt:**
+- `bash tools/nobetler.sh < /dev/null` → **🟢 20 · 🔴 0** · 🟠 2 (eslint 64/226 tavanda · `sanal_dolar` ayna P1X 8, tavan 8) · ⚪ 2 (`ad_taramasi` · `yol_paritesi`) — tabanla aynı.
+- tsc **0** · jest **2094/2103 geçti, kırık 0**, ⚪ 0, atlanan 9 (taban).
+- Bütün üreticiler `--dogrula` **20/20 🟢**.
+- Ad taraması: dal farkı + commit kimliği/mesajı **0**.
+
+**Açık (önerimle):** RN `src/sk/kabuk/SkBosKok.tsx` › `SkBosKokKarti` hâlâ `durum = 'offline'` varsayılanını taşıyor ve uca sormuyor — iOS K1'in söktüğü hatanın aynısı (ölçüldü: tip `'offline' | 'bos' | 'kapali'`, `.soruluyor`/`.acik` yok). Android hattı uyandığında iOS `SKM3KokYoklamasi` + `sk_kok_durum_guard` birebir taşınmalı (ürün kodu, "ilerle" kapısı).
+
 ## 2026-10-03 · RN-7 — aynalar iOS 7a022985 + Server f772947a'ya; iOS-9 / Server-4 istemci karşılıkları (dal `sk-dalga7` ← `origin/sk-dalga6` @ `2b0502c`, worktree `RN-dalga7`; Opus 5.5 · High; orkestra dilimi, iki alt ajan: paket · ayarlar)
 
 Taban ölçümü (kardeşler ilerlemişti): nöbet 🔴 7 (bilgi-ayna · `sk_kabuk_sozlesme` · `sk_sefer` · `sk_rehber_dil` · `sk_ayarlar` · paket dil · lonca) + jest 10 kırık. Kardeşler: `../IOS` = `origin/sk` **7a022985** · `../Server` = `origin/sk` **f772947a** (ikisi de temiz, ölçüm boyunca sabit).
