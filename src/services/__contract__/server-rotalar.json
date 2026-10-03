@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 24b2d3c7",
+  "kaynak": "Server sk @ f772947a",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -92,6 +92,11 @@
       "key": "DELETE /photon/fightarena/{}",
       "conditional": false,
       "file": "src/features/photon/fightarena/fight-arena.route.ts"
+    },
+    {
+      "key": "DELETE /sk/agent/conditions/{}",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
     },
     {
       "key": "DELETE /sk/arena/queue",
@@ -789,6 +794,26 @@
       "file": "src/features/app/site.route.ts"
     },
     {
+      "key": "GET /sk/agent",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "GET /sk/agent/feed",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "GET /sk/agent/notices",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "GET /sk/agent/notify",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
       "key": "GET /sk/arcade/board",
       "conditional": false,
       "file": "src/features/sk-arcade/arcade.route.ts"
@@ -825,6 +850,11 @@
     },
     {
       "key": "GET /sk/arena/duel/{}",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "GET /sk/arena/league",
       "conditional": false,
       "file": "src/features/sk-arena/arena.route.ts"
     },
@@ -974,6 +1004,11 @@
       "file": "src/features/sk/sk.route.ts"
     },
     {
+      "key": "GET /sk/keyboard/equipped",
+      "conditional": false,
+      "file": "src/features/sk-klavye/kusanma.route.ts"
+    },
+    {
       "key": "GET /sk/launch/{}",
       "conditional": false,
       "file": "src/features/sk-piyasa/piyasa.route.ts"
@@ -990,6 +1025,11 @@
     },
     {
       "key": "GET /sk/lfk/focus/{}",
+      "conditional": false,
+      "file": "src/features/sk-lfk/lfk.route.ts"
+    },
+    {
+      "key": "GET /sk/lfk/items/{}/forge-log",
       "conditional": false,
       "file": "src/features/sk-lfk/lfk.route.ts"
     },
@@ -1114,6 +1154,11 @@
       "file": "src/features/sk-terminal/terminal.route.ts"
     },
     {
+      "key": "GET /sk/terminal/privacy",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
       "key": "GET /sk/terminal/signing-key",
       "conditional": false,
       "file": "src/features/sk-terminal/terminal.route.ts"
@@ -1132,6 +1177,41 @@
       "key": "GET /sk/time",
       "conditional": false,
       "file": "src/features/sk/sk.route.ts"
+    },
+    {
+      "key": "GET /sk/train/dersler",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/dersler/{}",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/home",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/ilerleme",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/sefer/{}",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/sinyaller",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/yollar",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
     },
     {
       "key": "GET /sk/transparency",
@@ -1874,12 +1954,47 @@
       "file": "src/features/showcase/showcase.route.ts"
     },
     {
+      "key": "POST /sk/agent/conditions",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "POST /sk/agent/conditions/clear",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "POST /sk/agent/feed/read",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "POST /sk/agent/notices/read",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "POST /sk/agent/unwatch",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "POST /sk/agent/watch",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
       "key": "POST /sk/arcade/entry",
       "conditional": false,
       "file": "src/features/sk-arcade/arcade.route.ts"
     },
     {
       "key": "POST /sk/arena/duel/{}/forfeit",
+      "conditional": false,
+      "file": "src/features/sk-arena/arena.route.ts"
+    },
+    {
+      "key": "POST /sk/arena/duel/{}/rematch",
       "conditional": false,
       "file": "src/features/sk-arena/arena.route.ts"
     },
@@ -1927,6 +2042,11 @@
       "key": "POST /sk/invite/accept",
       "conditional": false,
       "file": "src/features/sk-buyume/davet.route.ts"
+    },
+    {
+      "key": "POST /sk/keyboard/equip",
+      "conditional": false,
+      "file": "src/features/sk-klavye/kusanma.route.ts"
     },
     {
       "key": "POST /sk/launch",
@@ -2069,6 +2189,11 @@
       "file": "src/features/sk-sunum/sunum.route.ts"
     },
     {
+      "key": "POST /sk/terminal/board/{}/copy",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
       "key": "POST /sk/terminal/positions",
       "conditional": false,
       "file": "src/features/sk-terminal/terminal.route.ts"
@@ -2082,6 +2207,21 @@
       "key": "POST /sk/terminal/quote",
       "conditional": false,
       "file": "src/features/sk-terminal/terminal.route.ts"
+    },
+    {
+      "key": "POST /sk/train/dersler/{}/sefer",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "POST /sk/train/sefer/{}/tur",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "POST /sk/train/tur/{}/karar",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
     },
     {
       "key": "POST /sk/trial/replay",
@@ -2372,6 +2512,16 @@
       "key": "PUT /rewards/campaigns/{}",
       "conditional": false,
       "file": "src/features/reward/campaign/reward.campaign.route.ts"
+    },
+    {
+      "key": "PUT /sk/agent/notify",
+      "conditional": false,
+      "file": "src/features/sk-ajan/ajan.route.ts"
+    },
+    {
+      "key": "PUT /sk/terminal/privacy",
+      "conditional": false,
+      "file": "src/features/sk-terminal/terminal.route.ts"
     },
     {
       "key": "PUT /store-products/{}",
