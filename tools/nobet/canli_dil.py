@@ -58,7 +58,9 @@ SATIS_IDDIASI = re.compile(
     rf"|{PARA} (?:Packages?|Paketleri|Paketi)\b"
     rf"|{PARA}[^.;]{{0,80}}(?:satın alınabilir|satın alma yoluyla edin|edinilebilir)"
     rf"|daha fazla {PARA} (?:alın|al\b|satın)"
-    r"|acquire them via in-app purchases"
+    # Zamirli biçim ("it/they can be acquired via in-app purchase", "acquire them via …"):
+    # Gold'un "acquired as virtual content via in-app purchase" cümlesi bu kalıba girmez.
+    r"|\b(?:it|they|them|these currencies|users)\b[^.;]{0,30}\bacquir\w*(?: it| them)? via in-app purchase"
     r"|earned only (?:in|through) (?:play|gameplay)|yalnızca oynayarak kazanılır",
     re.I,
 )
