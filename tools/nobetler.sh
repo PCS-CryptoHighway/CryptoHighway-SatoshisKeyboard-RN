@@ -27,6 +27,7 @@ NOBETLER=(
   "tools/nobet/gizli_deger.py"
   "tools/nobet/cdn_yok.py"
   "tools/nobet/simulated_yok.py"
+  "tools/nobet/canli_dil.py"
   "tools/nobet/yol_paritesi.py"
   "tools/nobet/i18n_parite.py"
   "tools/nobet/sk_kabuk_sozlesme.py"

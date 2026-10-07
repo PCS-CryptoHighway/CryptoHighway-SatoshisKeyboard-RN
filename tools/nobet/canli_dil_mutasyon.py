@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Canlı dil mutasyon koşusu (2026-10-07; elle koşulur, nöbet değil): her mutasyon tek
+oyuncu dizesine eski sözü geri koyar, `canli_dil.py` koşar, KIRMIZI beklenir. Dosya her
+durumda geri yazılır; sonda git status temiz olmalı. Kapsam: JSON dize (EN/TR, TR büyük
+İ), feragat yedeği, TS dize sabiti, JSX metni, ⓘ oyuncu alanı, çip biçimi, slogan, · sim eki."""
+import os
+import subprocess
+import sys
+
+KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+EN = "src/localization/locales/en.json"
+TR = "src/localization/locales/tr.json"
+M = [
+    ("M1 EN Şartlar başlığı SIMULATION", EN, "4. IN-GAME EXCHANGE AND FINANCIAL DISCLAIMERS", "4. EXCHANGE SIMULATION AND FINANCIAL DISCLAIMERS"),
+    ("M2 TR Şartlar simülasyon", TR, "oyun verilerini değiştirmeye", "simülasyon verilerini değiştirmeye"),
+    ("M3 TR büyük İ SİMÜLASYONU", TR, "4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR", "4. BORSA SİMÜLASYONU VE FİNANSAL UYARILAR"),
+    ("M4 feragat yedeği priceTag Simulated", "src/sk/uyanis/yasal/disclaimer.ayna.json", '"priceTag": "Live Data · Virtual $"', '"priceTag": "Simulated"'),
+    ("M5 TR feragat bayat fiyat", "src/sk/uyanis/yasal/disclaimer.ayna.json", "Canlı fiyatlar, sanal para — yalnızca oynanış için.", "Bayat fiyatlar, sanal para — yalnızca oynanış için."),
+    ("M6 TSX dize sabiti SIM rozeti", "src/sk/ekran/ekranlar/SkProGovde.tsx", "ekT('pro.sim.watermark', 'LIVE DATA · VIRTUAL $')", "ekT('pro.sim.watermark', 'SIM')"),
+    ("M7 JSX metni STALE", "src/components/LFAGame/HUD.tsx", ">OVERLOAD VALUE</Text>", ">STALE VALUE</Text>"),
+    ("M8 ⓘ oyuncu alanı replayed price", "src/sk/bilgi/icerik/landing.icerik.json", "nothing is invented.", "it shows a replayed price."),
+    ("M9 çip biçimi karışık harf", EN, "Live Data · Virtual $ — gameplay only.", "Live data · virtual $ — gameplay only."),
+    ("M10 slogan eski biçim", "src/sk/ekranlar/rehber/dil/en.json", '"Live Data · Virtual Money · Real Discipline"', '"Real prices. Virtual money. Real discipline."'),
+    ("M11 · sim eki", "src/sk/ekran/dil/en.json", '"pro.sim.watermark": "LIVE DATA · VIRTUAL $"', '"pro.sim.watermark": "LIVE DATA · sim"'),
+    ("M12 demo", TR, "Canlı veri · Sanal $ — yalnızca oyun.", "Canlı veri · Sanal $ — demo."),
+]
+
+
+def main():
+    sonuc = []
+    for ad, yol, eski, yeni in M:
+        p = os.path.join(KOK, yol)
+        with open(p, encoding="utf-8") as f:
+            asil = f.read()
+        if asil.count(eski) != 1:
+            sonuc.append((ad, "ÇAPA YOK"))
+            print(f"{ad}: ÇAPA YOK ({asil.count(eski)} eşleşme)", flush=True)
+            continue
+        try:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil.replace(eski, yeni, 1))
+            r = subprocess.run([sys.executable, "tools/nobet/canli_dil.py"], cwd=KOK, capture_output=True, text=True)
+        finally:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil)
+        sonuc.append((ad, "ÖLDÜ ✓" if r.returncode == 1 else "YAŞADI ✗"))
+        ilk = (r.stdout.strip().splitlines() or ["(çıktı yok)"])[0].strip()
+        print(f"{ad}: {sonuc[-1][1]} · {ilk}", flush=True)
+    durum = subprocess.run(["git", "status", "--short"], cwd=KOK, capture_output=True, text=True).stdout
+    olen = sum(1 for _a, s in sonuc if s.startswith("ÖLDÜ"))
+    print(f"\nMUTASYON {olen}/{len(M)} öldü · git status: {'temiz' if not durum.strip() else durum}")
+    sys.exit(0 if olen == len(M) and not durum.strip() else 1)
+
+
+if __name__ == "__main__":
+    main()
