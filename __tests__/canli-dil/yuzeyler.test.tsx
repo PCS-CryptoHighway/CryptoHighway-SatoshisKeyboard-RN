@@ -59,7 +59,8 @@ const ciz = async (el: React.ReactElement) => {
   return r;
 };
 
-const navProps = { navigation: { goBack: jest.fn() }, route: {} } as never;
+const nav = { goBack: jest.fn() } as never;
+const rota = {} as never;
 
 describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
   beforeEach(() => {
@@ -67,7 +68,7 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
   });
 
   it('Kullanım Şartları: bütün bölümler çizilir, eski söz yok, canlı veri · sanal para söylenir', async () => {
-    const r = await ciz(<TermsOfUseScreen {...navProps} />);
+    const r = await ciz(<TermsOfUseScreen navigation={nav} route={rota} />);
     const m = metinler(r);
     const yerel = dil === 'tr' ? trYerel : enYerel;
     for (const b of yerel.termsOfUse.sections) expect(m).toContain(b.title);
@@ -86,7 +87,7 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
   });
 
   it('Gizlilik Politikası: bütün bölümler çizilir, "simülasyon" yerine oyun', async () => {
-    const r = await ciz(<PrivacyPolicyScreen {...navProps} />);
+    const r = await ciz(<PrivacyPolicyScreen navigation={nav} route={rota} />);
     const m = metinler(r);
     const yerel = dil === 'tr' ? trYerel : enYerel;
     for (const b of yerel.privacyPolicy.sections) expect(m).toContain(b.title);
