@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · Kur adı süpürmesi (h.34) — oyun parası ekranda virtual $ (aynı dal, commit `2fac4b7`; orkestra `local_cc9393fc` önerimi kabul etti)
+
+**Rol ayrımı (ölçüldü):** CH 1.3'te "USD" oyun cüzdanının parası (`usdBalance`) ve eşya pazarının kotasyonu (`quoteAsset 'USD'`) — ikisi de sanal $ rolü; gerçek kripto fiyatı bu yüzeylerde yok. **Kalan (kod/sözleşme):** her `=== 'USD'` karşılaştırması, `useTopUps('USD')`, filtre değerleri, `Intl` `currency: 'USD'` biçimi (ekrana `$` basar). **Değişen (ekran):** tek yardımcı `src/sk/para/kurAdi.ts` (`kurEtiketi` · `sanalKurEtiketi` · `sanalKurCumle`, dil `i18next`) — Kervan sekmesi · CurrencyCard (SubHeader, Activity, Margin) · marj/emir girişi · Create Order marj · Pro terminal + çift listesi filtre çipleri ve kotasyon adı · çift başlığı/seçici · LiveTicker · eşya pazar kartı · fiyat sayfası · son işlemler (TimeCard biçimi için kod `quoteName` ayrı tutuldu) · al/sat varlık adı · profil bakiyesi + işlem satırı · satış geçmişi · LFA / Mini / Laser TR metinleri + çarpan · Overload uyarısı · Refinement maliyeti · yetersiz bakiye + hasat diyalogları · SK terminal marj eki · JSON (Kervan sekmesi, ödüllü reklam alt yazısı, fiyat hatası, çarpan etiketi; TR "USD Carpani" → **Sanal $ Çarpanı**). Hiç kullanılmayan iki `'5000 USD'` varsayılan prop → boş (uydurma veri kalmasın). 32 ts/tsx dosyası.
+**Nöbet:** `canli_dil.py` + "kur adı USD 0" (tam `'USD'` sabiti kod, serbest — görüntü prop'una verilmedikçe; admin + `console.*` dışarıda). Mutasyon **32/32** (6 yeni: JSX metni, şablon, JSON, TR metin, `ek="USD"`, sekme). Yardımcı EN/TR testli.
+**Kanıt:** tam filo **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 tavanda — artmadı) · ⚪ 1 · jest **2110/2119, kırık 0** · tsc 0 · ad taraması 0. **Kare ölçülemedi** (AVD yok, RN iOS projesi yok). Dört başlık: animasyon/efekt · ses/haptik değişmedi (yalnız metin değeri), cihazda ölçülemedi · anatomi: "USD" (3) → "VIRTUAL $" (9) / "SANAL $" (7) — dar hücrelerde (Kervan sekmesi, kur hücresi, marj eki) taşma **cihazda ölçülemedi**, risk orada; M0 rol terimi aynı (VIRTUAL $) · oynanış değişmedi.
+**Admin ekranları** (`src/screens/Admin/*`) "USD" taşır — oyuncuya değil, dokunulmadı.
+
 ## 2026-10-07 · Server tur 8 aynası — sanal $ asla satılmaz (aynı dal; orkestra `local_cc9393fc`; Server `sk-canli-dil` @ d8554633; Reader 10-07 "Şartlar §2'yi düzelt")
 
 | Yer | Önce | Sonra |
