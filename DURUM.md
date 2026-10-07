@@ -1,5 +1,24 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · RN rol dilimi 3 — KARAR 60 · 64 · 65 (aynı dal `sk-canli-dil`, commit `0cf55d5`; orkestra; kaynak `KARAR-NOTU-ROL-3-2026-10-07.md` §5 RN kısmı)
+
+| KARAR | RN'de değişen (TR, aksi yazmadıkça) |
+|---|---|
+| 64 · CH 1.3 "seri" = Streak | Gün Defteri: "Serin birden…" → **Streak'in birden…**, "en uzun seri" ×2 → **en uzun Streak** · What Remains a11y "seri kırılsa da" → **Streak** · THE ROAD töreni "Seri kırılsa bile" → **Streak** · Hunt slotu SERİ HEDEFİ → **STREAK HEDEFİ**, "%d günlük seride" → **Streak'te** · Sefer kırılım SERİ → **STREAK**, a11y "Kademe, seri…" → **Streak** · Signal tablosu `signal.leaderboard.streak` Seri → **Streak** |
+| 64 (c) · F-1 Sefer | **Ölçüldü:** pencere `currentStreak` okur (Server `features/sefer/sefer.service.ts` `seriGun: ilerleme?.currentStreak`, `sefer.icerik.ts` `kanalKaniti … → currentStreak`) → TR **Streak'in ilk / %d. gününde açılır**. ⚠ EN hâlâ "…of the chain" diyor (EN kararın dışında; iOS/Server dilimine not) |
+| 65 · Daily Operation | EN `page.dailyChallenge` + `chrome.dailyChallenge` Daily Challenge → **Daily Operation**; `daily.claim.body.first` + `streak.tut.streak.1` (ilerleme + rehber) "daily challenge" → **Daily Operation** · TR aynı anahtarlar Günlük Görev / Günlük Meydan Okuma / günlük meydan / günlük görev → **Günlük Operasyon**; toast `daily.claim.title` → **Günlük Operasyon Tamam** · kabuk çipi DAILY CHALLENGE / GÜNLÜK MEYDAN → **DAILY OP / GÜNLÜK OP**, çekmece → **DAILY OPERATION / GÜNLÜK OPERASYON** (sözleşme `ad` "DAILY CHALLENGE" iOS kimliği, kod adı — kalır; ekran dil tablosundan çizer) |
+| 65 · QuestStrip | RN'de quest şeridi (`activity.quest.dailyOps`, `pulse.source.questBoard`, `quest.dailyOpsCleared`) **yok** (ölçüldü) — değişiklik yok |
+| 60 · D3 | ⓘ "Günlük Seri" satırları zaten `3ab216e` ile (Server aynası) kalktı · uyanış Arcade satırı "Günlük Seri başladı" → **Daily Streak başladı** |
+
+**Yöntem — iOS'tan önce, kendiliğinden kapanan:** satırların hepsi (Signal tablosu hariç) iOS'tan ÜRETİLEN tablolarda; iOS kararları henüz uygulamadı. `tools/dil-ustune.mjs` altı üreticinin (rehber · ilerleme · defterler · sefer · uyanış · kabuk) iOS tablosuna dar `[eski, yeni]` parçaları uygular. iOS yeni metni taşıyınca `--dogrula` 🔴 **KAPANDI — sil**; iOS metni başka yöne değişirse 🔴 **çapa kayboldu** (ikisi iOS kopyasında kanıtlandı). Önceki rehber `AYNA_USTUNE` buraya taşındı (tek istisna tablosu).
+
+**Nöbet:** `canli_dil.py` + EN/TR eş kuralları (4.435 eş): TR "Günlük Seri" 0 · EN "streak" diyen TR eş "seri" demez (Arcade "Round streaks" ayrı rol, Server gibi) · EN "Daily Challenge / Daily Ops" 0 · EN "Daily Op(eration)" ↔ TR "Günlük Op…" · TR "Günlük Operasyonlar / … Tamamlandı" 0. Mutasyon **20/20** (yeni 8 rol maddesi dahil). Render testi +1 madde (çip/çekmece etiketi, sayfa başlığı, toast, defter, Sefer — EN+TR).
+
+**Kanıt:** üreticiler `--dogrula` 6/6 🟢 · tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · tsc 0 · jest **2104/2113, kırık 0** · `src` kod (.ts/.tsx) değişikliği 0 · ad taraması 0.
+**Deneyim:** yalnız metin; animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda **ölçülemedi** (RN hedefi yok) · anatomi: çip "DAILY OP" 15 → 8 harf (kısaldı), çekmece "DAILY OPERATION" +0; M0 taslakta aynı ad DAILY OP / DAILY OPERATION geçiyor (2× "DAILY CHALLENGE" M0'nun eski çipi) · oynanış etkisi yok.
+
+**Açık istisnalar (+):** `tools/dil-ustune.mjs` 23 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır.
+
 ## 2026-10-07 · RN canlı dil süpürmesi (dal `sk-canli-dil` ← `origin/sk` @ `d4d849d`, worktree `RN-canli-dil`; Opus 5.5 · High; orkestra dilimi) · **`sk`ye BİRLEŞMEDİ** · **birleşme sırası: önce Server `sk-canli-dil`**
 
 Dayanak: Reader 2026-10-06 aynen *"Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime"* + plan §0.3 satır 31 "Canlı dil" + Reader 10-07 "ilerle … paralel". Server referansı `origin/sk-canli-dil` **c0b28586** (kanonik biçimler oradan). Kardeşler: `../IOS` = `origin/sk` · `../Server` = `origin/sk` **935f55a2**. `node_modules` = `RN-dalga8`den APFS klonu (`package.json`/`yarn.lock` aynı).
