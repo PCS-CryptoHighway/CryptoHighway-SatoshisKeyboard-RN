@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · Server tur 8 aynası — sanal $ asla satılmaz (aynı dal; orkestra `local_cc9393fc`; Server `sk-canli-dil` @ d8554633; Reader 10-07 "Şartlar §2'yi düzelt")
+
+| Yer | Önce | Sonra |
+|---|---|---|
+| Şartlar §2 (EN/TR) | "USD … acquire them via in-app purchases" / "satın alma yoluyla edinebilirler" (yanlış: hiçbir ücretli ürün sanal $ vermez — Server ölçtü) | Server §3 maddesi **birebir**: sanal $ asla satılmaz; yalnız ücretsiz: hesap bağlamada bir kerelik başlangıç tutarı, oynama ödülleri, sunulduğu yerde ödüllü reklam; Gold satın alınabilir. Kur adı "USD" → **virtual $ / sanal $** (h.34) |
+| Şartlar §3 A · §5 B (RWT) | "USD", (Gold/USD) | Virtual $ (virtual dollars) / sanal $ (sanal dolar) · (Gold/virtual $) / (Gold/sanal $) |
+| Yetersiz bakiye uyarısı `errors.backend.insufficientFundsUsd` (Merchant işlem hatası, `error.ts` INSUFFICIENT_USD) | "Please buy more USD." / "Lütfen daha fazla USD alın." | ücretsiz kaynaklara yönlendirir: hesap bağla · Daily Streak · Daily Operation · LFA · ödüllü reklam (sunulduğu yerde) |
+| `caravan.topup.usdLabel` | "USD Packages" / "USD Paketleri" | "Virtual $ · free sources" / "Sanal $ · ücretsiz kaynaklar" — ⚠ **ölçüldü: hiçbir kod okumuyor** (ölü dize; yanlış iddia yine de kalmasın) |
+| Feragat yedeği + ⓘ wallet | Server tur 4 metni ("earned only in play") | Server tur 8'den yeniden aynalandı (bayt bayt) |
+
+**Ölçülen, dokunulmadı:** Classic Kervan "USD" sekmesi (`CaravanTabBar.tsx:20` sabit etiket) `useTopUps('USD')` ister; Server tohumunda USD paketi yok (GOLD + H2O) → sekme boş liste + "Watch Ad" gösterir. Yanlış iddia değil, kur adı "USD" (h.34'e göre virtual $ olmalı) — Classic kabuk kodu, ayrı dilim. `caravan.ad.subtitle` "Earn USD by watching…" doğru iddia, ad aynı not.
+**Nöbet:** `canli_dil.py` + "sanal $ satılmaz" (Server madde 5 ikizi): satın alınabilir/edinilebilir (zamirli biçim dahil) · "buy more / daha fazla … alın" · "USD Packages / Paketleri" · "earned only in play / yalnızca oynayarak kazanılır" 0; "cannot be bought / SATIN ALINAMAZ" serbest. Mutasyon **26/26** (6 yeni; zamirli M21 ilk koşuda yaşadı → desen genişledi). Render testi: Şartlar §2 EN/TR yeni madde + yetersiz bakiye metni.
+**Kanıt:** tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · jest **2108/2117, kırık 0** · tsc 0 · ad taraması 0. **Kare:** Şartlar + yetersiz bakiye ekranı EN/TR **ölçülemedi** (Android AVD yok, RN iOS projesi yok); render testi metni çizilmiş ağaçtan okur. Dört başlık: animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda ölçülemedi · anatomi: Şartlar §2 paragrafı ~2 satır uzadı (liste kaydırılır), uyarı metni ~2 satır uzadı (sheet çok satırlı; taşma cihazda ölçülemedi); M0'da bu iki ekranın içeriği yok · oynanış: yetersiz bakiyede oyuncu artık satın almaya değil ücretsiz kaynaklara yönlenir.
+
 ## 2026-10-07 · Server tur 5 listesi (456b698c) ile karşılaştırma — commit `ea0d140` (aynı dal)
 
 Orkestra Server tur 5'in RN listesini iletti; satır satır ölçüldü:
