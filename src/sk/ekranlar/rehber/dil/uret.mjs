@@ -60,6 +60,20 @@ const BIREBIR = new Set([
 /** Ekran başına BIREBIR istisnası: LFA rehberinde "Ultimate" `AppLocale.t(item.title)`dan geçer. */
 const EKRAN_ISTISNASI = { lfa: new Set(['Ultimate']), onboarding: new Set(['CryptoHighway']) };
 
+/**
+ * CANLI DİL ÜSTÜNE YAZMA (2026-10-07; dar, kendiliğinden kapanır — DURUM açık istisnalar).
+ * Plan §0.3 logo sloganı kanonik; Server `landing.route.ts` `position` aynı rolde onu
+ * taşıyor (`sk-canli-dil` e573637e). iOS `onboarding.s1.position` henüz eski
+ * "Real prices. Virtual money. Real discipline." diyor. iOS kanoniğe geçince
+ * `--dogrula` 🔴 "üstüne yazma kapandı" der ve bu satır silinir.
+ */
+export const AYNA_USTUNE = {
+  'onboarding.s1.position': {
+    en: 'Live Data · Virtual Money · Real Discipline',
+    tr: 'Canlı Veri · Sanal Para · Gerçek Disiplin',
+  },
+};
+
 const yolu = p => resolve(IOS, 'CryptoHighway', p);
 
 const stringsOku = dil => {
@@ -105,7 +119,14 @@ export const cikar = () => {
   }
   const hepsi = [...new Set(Object.values(ekranlar).flat())].sort();
   const sec = tablo => Object.fromEntries(hepsi.filter(k => k in tablo).map(k => [k, tablo[k]]));
-  return { en: sec(en), tr: sec(tr), ekranlar };
+  const sonuc = { en: sec(en), tr: sec(tr), ekranlar, kapanan: [] };
+  for (const [k, deger] of Object.entries(AYNA_USTUNE)) {
+    if (!(k in sonuc.en)) continue;
+    if (sonuc.en[k] === deger.en && sonuc.tr[k] === deger.tr) sonuc.kapanan.push(k);
+    sonuc.en[k] = deger.en;
+    sonuc.tr[k] = deger.tr;
+  }
+  return sonuc;
 };
 
 const json = o => JSON.stringify(o, null, 2) + '\n';
@@ -129,6 +150,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       writeFileSync(yol, json(icerik));
       console.log(`yazıldı: ${ad} (${Object.keys(icerik).length})`);
     }
+  }
+  for (const k of sonuc.kapanan) {
+    console.error(`🔴 AYNA_USTUNE['${k}'] kapandı: iOS artık kanonik değeri taşıyor — üstüne yazmayı sil`);
+    fark++;
   }
   if (DOGRULA) {
     if (fark) process.exit(1);
