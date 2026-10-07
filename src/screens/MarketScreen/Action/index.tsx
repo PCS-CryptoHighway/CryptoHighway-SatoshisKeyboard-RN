@@ -26,6 +26,7 @@ import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBo
 import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { getActiveDisplayBalance } from '../../../utils/balance';
+import { kaldiracTamMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -326,7 +327,7 @@ const ActionPanel = () => {
         startLabel="1x"
         endLabel="1000x"
         showHint={true}
-        hintFormatter={v => `${Math.round(v)}x`}
+        hintFormatter={v => kaldiracTamMetni(Math.round(v), seciliParaDili())}
         onChange={setLeverage}
       />
       <Spacer height={verticalScale(8)} />

@@ -104,6 +104,13 @@ export const kaldiracMetni = (x: number, dil: SayiDili, hane = 1): string => {
   return sayiMetni(x, dil, { min: hane, max: hane }) + 'x';
 };
 
+/**
+ * CH 1.3 kaldıracı (KARAR 62 f): tam sayı `10x` AYNEN kalır (ondalık eklenmez);
+ * kesirli gelirse dilin ayracıyla tek hane (`2,5x`). Eski ekranlar ve kaydırıcı ipucu.
+ */
+export const kaldiracTamMetni = (x: number, dil: SayiDili): string =>
+  kaldiracMetni(x, dil, Number.isInteger(x) ? 0 : 1);
+
 /** Kaldıraç DIŞI ÇARPAN (KARAR 62 c): sonda `x`, `×` yok — EN `1.47x` · `3x` · TR `1,47x`. */
 export const carpanMetni = (x: number, dil: SayiDili, hane: Hane = { min: 0, max: 2 }): string => {
   if (!Number.isFinite(x)) return '—';

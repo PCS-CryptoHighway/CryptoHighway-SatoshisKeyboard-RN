@@ -22,6 +22,7 @@ import {
   fiyatDolar,
   fiyatSayisi,
   kaldiracMetni,
+  kaldiracTamMetni,
   oranMetni,
   sayiMetni,
   yuzdeMetni,
@@ -111,10 +112,11 @@ describe('S3 · CLDR ölçümü', () => {
     }
   });
   it('20.000 girdi × 2 dil: fiyatSayisi = Intl (yarım komşuları hariç)', () => {
-    let x = 0x51d3_a2b7;
+    // Park–Miller (bit işlemsiz, 2^53 altında tam): tohum sabit, koşu tekrarlanır.
+    let x = 1_234_567;
     const rnd = () => {
-      x = (Math.imul(x, 1_103_515_245) + 12_345) >>> 0;
-      return x / 0x1_0000_0000;
+      x = (x * 48_271) % 2_147_483_647;
+      return x / 2_147_483_647;
     };
     const fark: string[] = [];
     for (let i = 0; i < 20_000; i++) {
@@ -135,6 +137,12 @@ describe('S3 · CLDR ölçümü', () => {
     expect(oranMetni(1.5, 'tr')).toBe('%1,5');
     expect(oranMetni(1.5, 'en')).toBe('1.5%');
     expect(oranMetni(0.1, 'en')).toBe('0.1%');
+  });
+  it('CH 1.3 kaldıracı: tam sayı aynen (KARAR 62 f), kesirli dilin ayracıyla', () => {
+    expect(kaldiracTamMetni(10, 'tr')).toBe('10x');
+    expect(kaldiracTamMetni(10, 'en')).toBe('10x');
+    expect(kaldiracTamMetni(2.5, 'tr')).toBe('2,5x');
+    expect(kaldiracTamMetni(2.5, 'en')).toBe('2.5x');
   });
   it('eksi ASCII, U+2212 yok', () => {
     for (const d of DILLER) for (const v of [-1, -0.5, -1234.5, -81108.11]) {
@@ -163,6 +171,79 @@ describe('S4 · eksen JS (WebView içinde koşan metin)', () => {
       expect(sayfa).toContain(`var EKSEN = ${EKSEN_JS};`);
       expect(sayfa).toContain(`var BASAMAK = ${BASAMAK_JS};`);
       expect(sayfa).not.toMatch(/fiyatBicim\s*=\s*function\s*\(p\)\s*\{\s*if\s*\(p\s*>=/);
+    }
+  });
+});
+
+/**
+ * S5 · SAYFA DAVRANIŞI: iki grafik sayfasının betiği sahte LightweightCharts ile
+ * koşar; `kur(ayar)` + `veri(...)` sonrası kütüphaneye verilen eksen biçimleyicisi
+ * TR'de `83.280,00`, EN'de `83,280.00` basar; hane son kapanıştan gelir ve seri
+ * `minMove`u haneyle eşleşir. (Metin eşitliği S4'te; burada metnin DAVRANIŞI.)
+ */
+type Yakalanan = { grafik: Record<string, any>; seri: Record<string, any>[] };
+const sayfaKos = (html: string, api: 'skGrafik' | 'grafik') => {
+  const betik = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+  const y: Yakalanan = { grafik: {}, seri: [] };
+  const seriYap = (o: Record<string, any>) => {
+    const s: Record<string, any> = { ...o };
+    y.seri.push(s);
+    return {
+      applyOptions: (x: Record<string, any>) => Object.assign(s, x),
+      setData: () => undefined,
+      update: () => undefined,
+      createPriceLine: () => ({}),
+      removePriceLine: () => undefined,
+    };
+  };
+  const LC = {
+    CrosshairMode: { Normal: 0 },
+    LineStyle: { Dashed: 2 },
+    LineType: { Curved: 2, Simple: 0 },
+    version: () => '4.0.0',
+    createChart: (_k: unknown, o: Record<string, any>) => {
+      Object.assign(y.grafik, o);
+      return {
+        addCandlestickSeries: seriYap,
+        addAreaSeries: seriYap,
+        applyOptions: (x: Record<string, any>) => Object.assign(y.grafik, x),
+        remove: () => undefined,
+        removeSeries: () => undefined,
+        priceScale: () => ({ applyOptions: () => undefined }),
+        timeScale: () => ({ fitContent: () => undefined, setVisibleLogicalRange: () => undefined }),
+      };
+    },
+  };
+  const pencere: Record<string, any> = { LightweightCharts: LC };
+  const belge = { getElementById: () => ({ clientWidth: 300, clientHeight: 200 }) };
+  class GozlemciSahte {
+    observe() {}
+  }
+  // eslint-disable-next-line no-new-func
+  new Function('window', 'document', 'ResizeObserver', betik)(pencere, belge, GozlemciSahte);
+  return { api: pencere[api] as { kur: (a: object) => void; veri: (d: object[]) => void }, y };
+};
+
+describe('S5 · grafik sayfaları eksen biçimini dilden ve son kapanıştan kurar', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../../../android/app/src/main/assets/charts/grafik.html'), 'utf8');
+  const sayfalar: Array<[string, string, 'skGrafik' | 'grafik']> = [
+    ['terminal (grafikSayfasi.ts)', GRAFIK_SAYFASI, 'skGrafik'],
+    ['A-2 (grafik.html)', html, 'grafik'],
+  ];
+  it.each(sayfalar)('%s', (_ad, sayfa, ad) => {
+    for (const [yerel, dil] of [['tr-TR', 'tr'], ['en-US', 'en']] as const) {
+      const { api, y } = sayfaKos(sayfa, ad);
+      api.kur({ yerel, aralik: '1m', sagBosluk: 4 });
+      api.veri([{ time: 1, open: 83000, high: 83300, low: 82900, close: 83280.004, value: 83280.004 }]);
+      const bicim = y.grafik.localization.priceFormatter as (p: number) => string;
+      expect(bicim(83280)).toBe(eksenSayisi(83280, dil, 2));
+      expect(bicim(-0.000001)).toBe(dil === 'tr' ? '0,00' : '0.00');
+      // ucuz piyasa: hane 5'e geçer, seri minMove'u da
+      api.veri([{ time: 2, open: 0.23, high: 0.24, low: 0.22, close: 0.2325749, value: 0.2325749 }]);
+      expect(bicim(0.2325749)).toBe(dil === 'tr' ? '0,23257' : '0.23257');
+      const son = y.seri[y.seri.length - 1];
+      expect(son.priceFormat.minMove).toBeCloseTo(1e-5, 12);
+      expect(son.priceFormat.formatter(1234.5)).toBe(eksenSayisi(1234.5, dil, 5));
     }
   });
 });
