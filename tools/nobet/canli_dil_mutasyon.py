@@ -18,7 +18,7 @@ M = [
     ("M5 TR feragat bayat fiyat", "src/sk/uyanis/yasal/disclaimer.ayna.json", "Canlı fiyatlar, sanal para — yalnızca oynanış için.", "Bayat fiyatlar, sanal para — yalnızca oynanış için."),
     ("M6 TSX dize sabiti SIM rozeti", "src/sk/ekran/ekranlar/SkProGovde.tsx", "ekT('pro.sim.watermark', 'LIVE DATA · VIRTUAL $')", "ekT('pro.sim.watermark', 'SIM')"),
     ("M7 JSX metni STALE", "src/components/LFAGame/HUD.tsx", ">OVERLOAD VALUE</Text>", ">STALE VALUE</Text>"),
-    ("M8 ⓘ oyuncu alanı replayed price", "src/sk/bilgi/icerik/landing.icerik.json", "nothing is invented.", "it shows a replayed price."),
+    ("M8 ⓘ oyuncu alanı replayed price", "src/sk/bilgi/icerik/landing.icerik.json", "the strip says OFFLINE and the keys wait; nothing is invented.", "the strip shows a replayed price."),
     ("M9 çip biçimi karışık harf", EN, "Live Data · Virtual $ — gameplay only.", "Live data · virtual $ — gameplay only."),
     ("M10 slogan eski biçim", "src/sk/ekranlar/rehber/dil/en.json", '"Live Data · Virtual Money · Real Discipline"', '"Real prices. Virtual money. Real discipline."'),
     ("M11 · sim eki", "src/sk/ekran/dil/en.json", '"pro.sim.watermark": "LIVE DATA · VIRTUAL $"', '"pro.sim.watermark": "LIVE DATA · sim"'),
