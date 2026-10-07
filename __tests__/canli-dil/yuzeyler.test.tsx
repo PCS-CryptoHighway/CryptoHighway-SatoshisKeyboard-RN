@@ -1,0 +1,122 @@
+/**
+ * CANLI DİL — değişen yüzeylerin RENDER kanıtı (2026-10-07; emülatör yok: kare "ölçülemedi").
+ * `tools/nobet/canli_dil.py` dizeyi tarar; burada dizenin gerçekten ekrana düştüğü,
+ * eski sözün ekranda kalmadığı ölçülür: Kullanım Şartları · Gizlilik Politikası
+ * (EN + TR, tüm bölümler) · ilk açılış yasal uyarısı (sunucu yokken yedek) ·
+ * Onboarding 1. sayfa konum satırı (kanonik slogan).
+ */
+import React from 'react';
+import ReactTestRenderer, { act } from 'react-test-renderer';
+import enYerel from '../../src/localization/locales/en.json';
+import trYerel from '../../src/localization/locales/tr.json';
+
+const mockDil = { language: 'en' };
+jest.mock('i18next', () => ({
+  get language() {
+    return mockDil.language;
+  },
+  t: (k: string) => k,
+}));
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (k: string) => {
+      const kok = (mockDil.language === 'tr' ? require('../../src/localization/locales/tr.json') : require('../../src/localization/locales/en.json')) as Record<string, unknown>;
+      return k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], kok) ?? k;
+    },
+  }),
+}));
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true }),
+}));
+jest.mock('../../src/sk/ekranlar/rehber/huni', () => ({ huni: () => {} }));
+
+import TermsOfUseScreen from '../../src/screens/Legal/TermsOfUseScreen';
+import PrivacyPolicyScreen from '../../src/screens/Legal/PrivacyPolicyScreen';
+import { YasalUyariKatmani } from '../../src/sk/uyanis/yasal/YasalUyariKatmani';
+import { useYasal, yasal, YEDEK } from '../../src/sk/uyanis/yasal/yasal';
+import { Onboarding } from '../../src/sk/ekranlar/rehber/Onboarding';
+import { NavigationContainer } from '@react-navigation/native';
+
+jest.setTimeout(60_000);
+
+/** Server `tests/sk/canli-dil.test.ts` ile aynı desen (+ RN: SIM rozeti, · sim eki). */
+const YASAK =
+  /simulat|simülasyon|simulasyon|simüle|\bsimule|SİMÜL|SIMÜL|\bdemo\b|\bstale\b|bayat|BAYAT|replayed price|tekrar oynatılmış|· ?sim\b/i;
+const SLOGAN = { en: 'Live Data · Virtual Money · Real Discipline', tr: 'Canlı Veri · Sanal Para · Gerçek Disiplin' };
+
+type R = ReactTestRenderer.ReactTestRenderer;
+const metinler = (r: R) =>
+  r.root
+    .findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(9).filter(c => typeof c === 'string' || typeof c === 'number').join(''));
+
+const ciz = async (el: React.ReactElement) => {
+  let r!: R;
+  await act(async () => {
+    r = ReactTestRenderer.create(el);
+  });
+  return r;
+};
+
+const navProps = { navigation: { goBack: jest.fn() }, route: {} } as never;
+
+describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
+  beforeEach(() => {
+    mockDil.language = dil;
+  });
+
+  it('Kullanım Şartları: bütün bölümler çizilir, eski söz yok, canlı veri · sanal para söylenir', async () => {
+    const r = await ciz(<TermsOfUseScreen {...navProps} />);
+    const m = metinler(r);
+    const yerel = dil === 'tr' ? trYerel : enYerel;
+    for (const b of yerel.termsOfUse.sections) expect(m).toContain(b.title);
+    expect(m.filter(s => YASAK.test(s))).toEqual([]);
+    const hepsi = m.join('\n');
+    if (dil === 'en') {
+      expect(m).toContain('4. IN-GAME EXCHANGE AND FINANCIAL DISCLAIMERS');
+      expect(hepsi).toContain('on live market data with virtual money (Live Data · Virtual $)');
+      expect(m).toContain('Last Updated: 07.10.2026');
+    } else {
+      expect(m).toContain('4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR');
+      expect(hepsi).toContain('canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $)');
+      expect(m).toContain('Son Güncelleme: 07.10.2026');
+    }
+    act(() => r.unmount());
+  });
+
+  it('Gizlilik Politikası: bütün bölümler çizilir, "simülasyon" yerine oyun', async () => {
+    const r = await ciz(<PrivacyPolicyScreen {...navProps} />);
+    const m = metinler(r);
+    const yerel = dil === 'tr' ? trYerel : enYerel;
+    for (const b of yerel.privacyPolicy.sections) expect(m).toContain(b.title);
+    expect(m.filter(s => YASAK.test(s))).toEqual([]);
+    expect(m.join('\n')).toContain(dil === 'tr' ? 'ilerlemenizi kaydetmek ve oyunu çalıştırmak.' : 'save progress, and run the game.');
+    act(() => r.unmount());
+  });
+
+  it('ilk açılış yasal uyarısı (sunucu yokken yedek): başlık Live Data · Virtual $, inkâr yok', async () => {
+    yasal.sifirla();
+    useYasal.setState({ acik: true, denetlendi: true });
+    const r = await ciz(<YasalUyariKatmani kabulEdildi={() => {}} />);
+    const m = metinler(r);
+    expect(m).toContain(dil === 'tr' ? 'Canlı veri · Sanal $' : 'Live Data · Virtual $');
+    expect(m.filter(s => YASAK.test(s))).toEqual([]);
+    // Yedeğin çizilmeyen alanları da canlı dilde (sunucu cevabıyla aynı biçim).
+    expect(YEDEK[dil].priceTag).toBe(dil === 'tr' ? 'Canlı veri · Sanal $' : 'Live Data · Virtual $');
+    expect(YEDEK[dil].tradingFooter.text).not.toMatch(YASAK);
+    act(() => r.unmount());
+  });
+
+  it('Onboarding 1. sayfa: konum satırı kanonik slogan', async () => {
+    const r = await ciz(
+      <NavigationContainer>
+        <Onboarding bitti={() => {}} />
+      </NavigationContainer>,
+    );
+    const m = metinler(r);
+    expect(m).toContain(SLOGAN[dil]);
+    expect(m.filter(s => YASAK.test(s))).toEqual([]);
+    act(() => r.unmount());
+  });
+});
