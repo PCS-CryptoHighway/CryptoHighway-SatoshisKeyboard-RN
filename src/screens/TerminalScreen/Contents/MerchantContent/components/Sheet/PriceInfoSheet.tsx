@@ -21,6 +21,7 @@ import {
   useTradePairs,
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
+import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
 
 type PriceInfoSheet = {
   id: string;
@@ -182,7 +183,7 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
           : selectedPair?.quoteItemName || '';
       return `${total.toLocaleString('en-US', {
         maximumFractionDigits: 2,
-      })} ${currency}`;
+      })} ${kurEtiketi(currency)}`;
     }
 
     return '...';

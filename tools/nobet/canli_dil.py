@@ -110,7 +110,7 @@ def kod_dizeleri(metin, jsx):
                         break
                     satir += 1
                 j += 1
-            out.append((bas, metin[i + 1:j]))
+            out.append((bas, metin[i + 1:j], "dize"))
             kod.append(" \"\" ")
             i = j + 1
             continue
@@ -122,7 +122,7 @@ def kod_dizeleri(metin, jsx):
     for m in re.finditer(r">([^<>{}]*[A-Za-zÇĞİÖŞÜçğıöşü][^<>{}]*)<", yalin):
         # `Depo<T> = …; type X<` gibi generic arası kod JSX metni değildir.
         if not re.search(r"=>|;|\s=\s|\)\s*$", m.group(1)):
-            out.append((yalin.count("\n", 0, m.start()) + 1, m.group(1)))
+            out.append((yalin.count("\n", 0, m.start()) + 1, m.group(1), "jsx"))
     return out
 
 
@@ -138,7 +138,7 @@ def oyuncu_dizeleri():
             for anahtar, s in out:
                 yield f"{yol}:{anahtar}", s
         else:
-            for no, s in kod_dizeleri(metin, yol.endswith((".tsx", ".jsx"))):
+            for no, s, _tur in kod_dizeleri(metin, yol.endswith((".tsx", ".jsx"))):
                 yield f"{yol}:{no}", s
 
 
@@ -210,6 +210,39 @@ def rol_bulgulari():
     return bulgu, len(ciftler)
 
 
+# ── KUR ADI (h.34; orkestra 2026-10-07): oyun parası ekranda VIRTUAL $ / SANAL $ ────────
+# CH 1.3 sözleşmesi 'USD' kodunu taşır (`quoteAsset === 'USD'`, `useTopUps('USD')`) — tam
+# 'USD' dize sabiti KOD'dur, serbest. Oyuncuya basılan her başka biçim ("USD Market", "/ USD",
+# "Virtual USD", JSX metni "USD", JSON çevirisi) 0; ad `src/sk/para/kurAdi.ts` üzerinden.
+# Dışarıda: admin ekranları/servisleri (oyuncuya değil), `console.*` satırları, USDC/USDT.
+KUR_USD = re.compile(r"\bUSD\b")
+GORUNTU_PROP = re.compile(r"\b(?:ek|label|title|baslik|metin|etiket|placeholder|yerTutucu)=[\"'{]+USD[\"'}]")
+
+
+def kur_adi_bulgulari():
+    bulgu = []
+    for yol in izlenen_dosyalar("src", "App.tsx"):
+        if disarida(yol) or "/Admin/" in yol or yol.startswith("src/services/admin/"):
+            continue
+        if not yol.endswith((".ts", ".tsx", ".json")):
+            continue
+        with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+            metin = f.read()
+        if yol.endswith(".json"):
+            out = []
+            json_dizeleri(json.loads(metin), "", out)
+            bulgu += [f"{yol}:{a}" for a, s in out if KUR_USD.search(s)]
+            continue
+        satirlar = metin.split("\n")
+        for no, s, tur in kod_dizeleri(metin, yol.endswith(".tsx")):
+            if not KUR_USD.search(s) or "console." in satirlar[no - 1]:
+                continue
+            if tur == "dize" and s.strip() == "USD" and not GORUNTU_PROP.search(satirlar[no - 1]):
+                continue  # sözleşme kodu (görüntü prop'una verilmedikçe)
+            bulgu.append(f"{yol}:{no}")
+    return bulgu
+
+
 def main():
     yasak, cip, slogan, satis, sayi = [], [], [], [], 0
     for yer, s in oyuncu_dizeleri():
@@ -226,14 +259,15 @@ def main():
     if sayi < 5000:
         bitir(KIRMIZI, f"canli_dil: yalnız {sayi} oyuncu dizesi okundu — tarayıcı kör (beklenen ≥ 5000)")
     rol, cift = rol_bulgulari()
+    kur = kur_adi_bulgulari()
     if cift < 1000:
         bitir(KIRMIZI, f"canli_dil: yalnız {cift} EN/TR eş dize okundu — rol taraması kör (beklenen ≥ 1000)")
-    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + [("sanal $ satılmaz", y) for y in satis] + rol
+    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + [("sanal $ satılmaz", y) for y in satis] + [("kur adı USD", y) for y in kur] + rol
     if bulgu:
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · kur adı USD 0 · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
 
 
 if __name__ == "__main__":

@@ -57,11 +57,11 @@ export const LFA_ITEMS: LFAItemDefinition[] = [
   {
     itemCode: ITEM_CODES.ULTIMATE_MASTER,
     name: 'Ultimate Master',
-    description: 'Claim ettiğindeki USD çarpanını katlar.',
+    description: 'Claim ettiğindeki sanal $ çarpanını katlar.',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fultimate_master.png?alt=media',
     themeColor: '#FFD700',
-    statLabel: 'USD Multiplier',
+    statLabel: 'Virtual $ Multiplier',
   },
   {
     itemCode: ITEM_CODES.CPS_MASTER,

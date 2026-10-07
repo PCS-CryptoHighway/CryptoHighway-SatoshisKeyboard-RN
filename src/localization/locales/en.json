@@ -425,7 +425,7 @@
     "listForSale": "List for Sale",
     "available": "Available: {{count}}",
     "errors": {
-      "priceRequired": "Enter a valid USD amount.",
+      "priceRequired": "Enter a valid virtual $ amount.",
       "quantityTooLow": "Quantity must be at least 1.",
       "quantityTooHigh": "You can't list more than {{max}}.",
       "unknown": "Unable to list the item right now. Please try again."
@@ -449,7 +449,7 @@
     "tab": {
       "premium": "Premium",
       "gold": "GOLD",
-      "usd": "USD",
+      "usd": "VIRTUAL $",
       "items": "Items"
     },
     "item": {
@@ -463,7 +463,7 @@
     },
     "ad": {
       "title": "Watch Ad",
-      "subtitle": "Earn USD by watching a short video.",
+      "subtitle": "Earn virtual $ by watching a short video.",
       "comingSoon": "Coming Soon",
       "loading": "Loading ad...",
       "watchBtn": "Watch Now",
@@ -1110,10 +1110,10 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Multiplier",
     "cps_limit": "CPS Limit",
-    "usd_multiplier": "USD Multiplier"
+    "usd_multiplier": "Virtual $ Multiplier"
   },
   "item_status": {
-    "usd_multiplier": "USD Multiplier"
+    "usd_multiplier": "Virtual $ Multiplier"
   },
   "swapDetail": {
     "title": "Transaction Detail",

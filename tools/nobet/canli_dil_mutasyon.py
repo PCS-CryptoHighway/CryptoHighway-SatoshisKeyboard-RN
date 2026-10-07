@@ -38,6 +38,13 @@ M = [
     ("M24 TR daha fazla USD alın", TR, "Sanal $ satılmaz, ücretsiz edinilir:", "Lütfen daha fazla USD alın:"),
     ("M25 USD Packages", EN, '"usdLabel": "Virtual $ · free sources"', '"usdLabel": "USD Packages"'),
     ("M26 yalnız oynayarak", "src/sk/ekranlar/magaza/dil/en.json", '"Virtual $ is earned in play and cannot be bought.', '"Virtual $ is earned only in play.'),
+    # Kur adı (h.34): oyun parası ekranda VIRTUAL $ / SANAL $
+    ("M27 JSX metni USD", "src/screens/Profiles/ProfileScreen/index.tsx", "                  {sanalKurEtiketi()}\n                </Text>", "                  USD\n                </Text>"),
+    ("M28 şablon USD Market", "src/screens/TerminalScreen/Contents/CaravanContent/components/MarketItemCard.tsx", "• ${sanalKurEtiketi()} Market`", "• USD Market`"),
+    ("M29 JSON reklam USD", EN, '"subtitle": "Earn virtual $ by watching a short video."', '"subtitle": "Earn USD by watching a short video."'),
+    ("M30 TR LFA sanal USD", "src/screens/LFAMiniScreen/index.tsx", "ile claim et ve sanal $ kazan.", "ile claim et ve USD kazan."),
+    ("M31 görüntü prop ek=USD", "src/sk/terminal/SkEmirPaneli.tsx", 'ek={sanalKurEtiketi()} />', 'ek="USD" />'),
+    ("M32 sekme etiketi", TR, '"usd": "SANAL $"', '"usd": "USD"'),
     ("M20 K65 EN DAILY OPS", "src/sk/kabuk/dil/en.json", '"sk.cip.daily.challenge": "DAILY OP"', '"sk.cip.daily.challenge": "DAILY OPS"'),
 ]
 

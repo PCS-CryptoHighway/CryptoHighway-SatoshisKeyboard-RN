@@ -13,6 +13,7 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { Icon } from '../../../components/Icon';
+import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
 
 interface PairSelectorModalProps {
   visible: boolean;
@@ -80,7 +81,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
             <Text
               style={[styles.pairQuote, { color: r('metinYumusak', K.textMutedDark) }]}
             >
-              {item.quoteAsset === 'USD' ? 'USD' : item.quoteItemName}
+              {item.quoteAsset === 'USD' ? sanalKurEtiketi() : item.quoteItemName}
             </Text>
           </View>
         </View>

@@ -34,6 +34,7 @@ import {
 import dayjs from 'dayjs';
 import 'dayjs/locale/tr';
 import 'dayjs/locale/en';
+import { kurEtiketi } from '../../sk/para/kurAdi';
 
 const LastTransactionScreen = () => {
   const r = useRenk();
@@ -207,11 +208,13 @@ const LastTransactionScreen = () => {
     const quoteImage = pair?.quoteItemImageUrl ?? null;
 
     const isBuy = item.side === 'BUY';
-    const fromName = isBuy ? quoteName : baseName;
-    const toName = isBuy ? baseName : quoteName;
+    // 'USD' sözleşme kodu (TimeCard biçimi okur); ekranda VIRTUAL $ / SANAL $ (h.34).
+    const quoteAdi = kurEtiketi(quoteName);
+    const fromName = isBuy ? quoteAdi : baseName;
+    const toName = isBuy ? baseName : quoteAdi;
     const fromImage = isBuy ? quoteImage : baseImage;
     const toImage = isBuy ? baseImage : quoteImage;
-    const pairLabel = `${baseName}/${quoteName}`;
+    const pairLabel = `${baseName}/${quoteAdi}`;
 
     return (
       <View>

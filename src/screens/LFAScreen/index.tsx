@@ -32,6 +32,7 @@ import {
 } from '../../constants/items';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 import { useStyles } from './styles';
+import { sanalKurEtiketi } from '../../sk/para/kurAdi';
 
 const SLOT_COUNT = 3;
 
@@ -52,7 +53,7 @@ const formatStatValue = (itemCode: string, level: number): string => {
     case ITEM_CODES.FIRE:
       return `+${stats.cpsPerTrigger} CPS / ${stats.triggerEveryNClicks} tap`;
     case ITEM_CODES.ULTIMATE_MASTER:
-      return `${stats.usdMultiplier}× USD`;
+      return `${stats.usdMultiplier}× ${sanalKurEtiketi()}`;
     case ITEM_CODES.CPS_MASTER:
       return `Max ${stats.cpsMaxLimit} CPC`;
     case ITEM_CODES.MUGETSU_MASTER:
@@ -591,7 +592,7 @@ const LFAScreen = () => {
         <View style={styles.infoCard}>
           <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
           <Text style={styles.infoCardText}>
-            LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Combo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile USD kazan.
+            LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Combo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile sanal $ kazan.
           </Text>
         </View>
 
@@ -621,7 +622,7 @@ const LFAScreen = () => {
         <View style={styles.infoCard}>
           <Text style={styles.infoCardTitle}>👑 Ultimate Master (ITM_105)</Text>
           <Text style={styles.infoCardText}>
-            Claim (⚡) sırasında USD çarpanı uygular. Örneğin 2× = biriken combo normalde 100 USD edecekse 200 USD olur. Claim anında büyük fark yaratır.
+            Claim (⚡) sırasında sanal $ çarpanı uygular. Örneğin 2× = biriken combo normalde sanal $100 edecekse sanal $200 olur. Claim anında büyük fark yaratır.
           </Text>
         </View>
 

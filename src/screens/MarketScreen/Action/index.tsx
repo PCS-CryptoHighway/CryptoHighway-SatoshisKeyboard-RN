@@ -123,7 +123,7 @@ const ActionPanel = () => {
         ? `You need ${
             amountNeeded ?? '-'
           } GOLD to execute this action. You have ${currentBalance} GOLD.`
-        : `Insufficient USD balance to open this position. You have ${currentBalance} USD.`;
+        : `Insufficient virtual $ balance to open this position. You have ${currentBalance} virtual $. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.`;
 
       const primaryLabel = 'Top Up';
 
@@ -197,7 +197,7 @@ const ActionPanel = () => {
           title: 'Harvest Profits',
           message: hasHarvest
             ? goldCost !== undefined
-              ? `Harvest ${harvested} positions for ${totalProfit} USD profit. Fee: ${goldCost} GOLD. Proceed?`
+              ? `Harvest ${harvested} positions for ${totalProfit} virtual $ profit. Fee: ${goldCost} GOLD. Proceed?`
               : 'Harvest open positions now?'
             : 'No profits available.',
           primary: {

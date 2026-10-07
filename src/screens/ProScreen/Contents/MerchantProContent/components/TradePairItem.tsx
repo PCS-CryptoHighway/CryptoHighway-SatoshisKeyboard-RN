@@ -8,6 +8,7 @@ import {
 } from '../../../../../utils/metrics';
 import { ekranStili } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
+import { sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
 
 type TradePairItemProps = {
   item: ITradePair;
@@ -54,7 +55,7 @@ const TradePairItem = ({
   const priceChange = parseFloat(item.priceChange24h);
   const positive = priceChange >= 0;
   const quoteLabel =
-    item.quoteAsset === 'USD' ? 'USD' : item.quoteItemName || 'ITEM';
+    item.quoteAsset === 'USD' ? sanalKurEtiketi() : item.quoteItemName || 'ITEM';
 
   return (
     <Pressable style={styles.pairContainer} onPress={() => onPress(item)}>

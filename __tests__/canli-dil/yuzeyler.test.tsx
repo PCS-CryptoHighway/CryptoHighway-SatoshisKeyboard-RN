@@ -38,6 +38,7 @@ import { useYasal, yasal, YEDEK } from '../../src/sk/uyanis/yasal/yasal';
 import { Onboarding } from '../../src/sk/ekranlar/rehber/Onboarding';
 import { NavigationContainer } from '@react-navigation/native';
 import { skT } from '../../src/sk/kabuk/dil';
+import { kurEtiketi, sanalKurCumle } from '../../src/sk/para/kurAdi';
 import { gunlukTorenUstu } from '../../src/sk/ekranlar/ilerleme/durum';
 import ilerlemeEn from '../../src/sk/ekranlar/ilerleme/dil/en.json';
 import ilerlemeTr from '../../src/sk/ekranlar/ilerleme/dil/tr.json';
@@ -156,5 +157,13 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
     const m = yerel.errors.backend.insufficientFundsUsd;
     expect(m).toMatch(dil === 'tr' ? /Sanal \$ satılmaz, ücretsiz edinilir/ : /Virtual \$ is never sold; it comes free/);
     expect(m).not.toMatch(/buy more|alın\./i);
+  });
+
+  it('kur adı (h.34): sözleşme kodu USD ekranda VIRTUAL $ / SANAL $; öteki kodlar aynen', () => {
+    expect(kurEtiketi('USD')).toBe(dil === 'tr' ? 'SANAL $' : 'VIRTUAL $');
+    expect(sanalKurCumle()).toBe(dil === 'tr' ? 'sanal $' : 'virtual $');
+    expect(kurEtiketi('GOLD')).toBe('GOLD');
+    expect(kurEtiketi('Laser Core')).toBe('Laser Core');
+    expect(kurEtiketi(undefined)).toBe('');
   });
 });

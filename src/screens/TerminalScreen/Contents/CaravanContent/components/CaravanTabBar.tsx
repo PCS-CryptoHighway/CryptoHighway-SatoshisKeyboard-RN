@@ -8,6 +8,7 @@ import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import GradientText from '../../../../../components/GradientText';
 import type { CaravanTab } from '../stores/caravanContent.store';
+import { kurEtiketi } from '../../../../../sk/para/kurAdi';
 
 const ICON_MAP: Record<CaravanTab, any> = {
   gold: require('../../../../../assets/images/gold-icon.png'),
@@ -17,7 +18,7 @@ const ICON_MAP: Record<CaravanTab, any> = {
 
 const TABS: { key: CaravanTab; label: string }[] = [
   { key: 'gold', label: 'GOLD' },
-  { key: 'usd', label: 'USD' },
+  { key: 'usd', label: 'USD' }, // kod; ekranda kurEtiketi → VIRTUAL $ / SANAL $
   { key: 'items', label: 'ITEM' },
 ];
 
@@ -70,10 +71,10 @@ const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProp
               fontSize={moderateScale(13)}
               fontFamily="Inter-SemiBold"
             >
-              {tab.label}
+              {kurEtiketi(tab.label)}
             </GradientText>
           ) : (
-            <Text style={styles.symbolText}>{tab.label}</Text>
+            <Text style={styles.symbolText}>{kurEtiketi(tab.label)}</Text>
           )}
         </Pressable>
       );

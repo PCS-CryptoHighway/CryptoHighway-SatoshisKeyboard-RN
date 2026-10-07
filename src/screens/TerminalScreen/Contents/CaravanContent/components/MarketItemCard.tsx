@@ -8,6 +8,7 @@ import {
 import { ekranStili } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import type { ITradePair } from '../../../../../services/marketplace/marketplace.types';
+import { sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
 
 type MarketItemCardProps = {
   pair: ITradePair;
@@ -43,7 +44,7 @@ const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
         </Text>
         <Text style={styles.description} numberOfLines={1}>
           {pair.quoteAsset === 'USD'
-            ? `${pair.baseItemName} • USD Market`
+            ? `${pair.baseItemName} • ${sanalKurEtiketi()} Market`
             : `${pair.baseItemName} • ${pair.quoteItemName ?? ''}`}
         </Text>
       </View>

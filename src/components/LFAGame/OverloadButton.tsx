@@ -88,7 +88,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
           '⚡ OVERLOAD COMPLETE',
           `You earned $${earned.toFixed(
             2,
-          )} Virtual USD!\n\nYour game has been reset.`,
+          )} virtual $!\n\nYour game has been reset.`,
           [{ text: 'OK', style: 'default' }],
         );
         onOverloadComplete?.(earned);

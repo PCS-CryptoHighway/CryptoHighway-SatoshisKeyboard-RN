@@ -425,7 +425,7 @@
     "listForSale": "Satışa Çıkar",
     "available": "Mevcut: {{count}}",
     "errors": {
-      "priceRequired": "Geçerli bir USD miktarı girin.",
+      "priceRequired": "Geçerli bir sanal $ miktarı girin.",
       "quantityTooLow": "Miktar en az 1 olmalıdır.",
       "quantityTooHigh": "Sahip olduğunuzdan ({{max}}) fazlasını listeleyemezsiniz.",
       "unknown": "Öge şu an listelenemiyor. Lütfen tekrar deneyin."
@@ -449,7 +449,7 @@
     "tab": {
       "premium": "Premium",
       "gold": "GOLD",
-      "usd": "USD",
+      "usd": "SANAL $",
       "items": "Ürünler"
     },
     "item": {
@@ -463,7 +463,7 @@
     },
     "ad": {
       "title": "Reklam İzle",
-      "subtitle": "Kısa video izleyerek USD kazan.",
+      "subtitle": "Kısa video izleyerek sanal $ kazan.",
       "comingSoon": "Yakında",
       "loading": "Reklam yükleniyor...",
       "watchBtn": "İzle",
@@ -1110,10 +1110,10 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Carpani",
     "cps_limit": "CPS Limiti",
-    "usd_multiplier": "USD Carpani"
+    "usd_multiplier": "Sanal $ Çarpanı"
   },
   "item_status": {
-    "usd_multiplier": "USD Carpani"
+    "usd_multiplier": "Sanal $ Çarpanı"
   },
   "swapDetail": {
     "title": "İşlem Detayı",

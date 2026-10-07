@@ -21,6 +21,8 @@ import { ITradePair } from '../../services/marketplace/marketplace.types';
 import SearchIcon from '../../assets/icons/search.svg';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
+import { sanalKurEtiketi } from '../../sk/para/kurAdi';
+import { kurEtiketi } from '../../sk/para/kurAdi';
 
 type QuoteFilter = 'All' | 'USD' | 'Gold';
 const QUOTE_FILTERS: QuoteFilter[] = ['All', 'USD', 'Gold'];
@@ -46,7 +48,7 @@ const TradePairItem = React.memo(
     const isPositive = priceChange >= 0;
 
     const getQuoteLabel = (pair: ITradePair): string => {
-      if (pair.quoteAsset === 'USD') return 'USD';
+      if (pair.quoteAsset === 'USD') return sanalKurEtiketi();
       return pair.quoteItemName || 'ITEM';
     };
 
@@ -272,7 +274,7 @@ const TerminalProScreen: React.FC = () => {
                     { color: isActive ? r('vurguUstu', K.dark) : r('metin', K.white) },
                   ]}
                 >
-                  {filter === 'All' ? t('marketplace.all', 'All') : filter}
+                  {filter === 'All' ? t('marketplace.all', 'All') : kurEtiketi(filter)}
                 </Text>
               </Pressable>
             );

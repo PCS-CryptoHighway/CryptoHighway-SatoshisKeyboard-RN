@@ -104,7 +104,7 @@ const LFALaserScreen = () => {
             <View style={styles.infoCard}>
               <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
               <Text style={styles.infoCardText}>
-                LFA Laser Game, lazer satın alarak otomatik combo biriktirme ve tıklama gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Combo biriktir, lazer satın al, güçlen ve OVERLOAD yaparak USD kazan.
+                LFA Laser Game, lazer satın alarak otomatik combo biriktirme ve tıklama gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Combo biriktir, lazer satın al, güçlen ve OVERLOAD yaparak sanal $ kazan.
               </Text>
             </View>
 
@@ -162,8 +162,8 @@ const LFALaserScreen = () => {
             <View style={styles.infoCard}>
               <Text style={styles.infoCardTitle}>⚡ OVERLOAD — Cash Out</Text>
               <Text style={styles.infoCardText}>
-                Alt paneldeki kırmızı "OVERLOAD" butonuna 1.5 saniye basılı tut. Biriken combo + yatırım amortizasyonu hesaplanarak sanal USD'ye çevrilir ve cüzdanına eklenir.{'\n\n'}
-                Formül: USD = (Combo + LazerYatırımı × 0.5) ÷ 1000{'\n\n'}
+                Alt paneldeki kırmızı "OVERLOAD" butonuna 1.5 saniye basılı tut. Biriken combo + yatırım amortizasyonu hesaplanarak sanal $'a çevrilir ve cüzdanına eklenir.{'\n\n'}
+                Formül: Sanal $ = (Combo + LazerYatırımı × 0.5) ÷ 1000{'\n\n'}
                 OVERLOAD sonrası tüm oyun sıfırlanır — lazerler, combo, her şey. Yeni bir döngü başlar.
               </Text>
             </View>

@@ -21,7 +21,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
   imageName = 'bodies_circle',
   tradeText,
   quantity,
-  price = '5000 USD',
+  price = '',
   onClose,
 }) => {
   const r = useRenk();

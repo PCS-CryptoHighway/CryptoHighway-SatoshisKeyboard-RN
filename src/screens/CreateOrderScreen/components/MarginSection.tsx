@@ -8,6 +8,7 @@ import {
 } from '../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
 
 const PRESET_PERCENTS = [25, 50, 75, 100];
 
@@ -49,7 +50,7 @@ const MarginSection = ({
           placeholderTextColor={r('solukIkincil', K.white40)}
           placeholder="0"
         />
-        <Text style={styles.currency}>USD</Text>
+        <Text style={styles.currency}>{sanalKurEtiketi()}</Text>
       </View>
 
       <View style={styles.sliderWrapper}>

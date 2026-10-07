@@ -13,6 +13,7 @@ import {
   useTradePairs,
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
+import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir
@@ -143,7 +144,7 @@ const ReceiveAsset = () => {
         />
         <View style={styles.infoContainer}>
           <View style={styles.assetNameContainer}>
-            <Text style={styles.assetName}>{assetInfo.name}</Text>
+            <Text style={styles.assetName}>{kurEtiketi(assetInfo.name)}</Text>
             <Icon name="check-badge" height={12} width={12} />
             <Icon name="right" height={12} width={12} color={r('metin', K.white)} />
           </View>
