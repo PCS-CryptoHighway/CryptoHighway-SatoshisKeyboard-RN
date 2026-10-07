@@ -177,7 +177,7 @@ test('Ç8 %10 · MAX teminatı P1X bakiyesinden ÷100 (usdBalance 10000 P1X = $1
   expect(useTerminal.getState().emir.marjMetni).toBe('100.00');
 });
 
-test('Ç9 TR: sanal $ TR kuralıyla ($250,00), canlı fiyat en-US kalır', async () => {
+test('Ç9 TR: sanal $ ve canlı fiyat TR kuralıyla ($250,00 · $81.500,00 — KARAR 52 i, R-K6)', async () => {
   const i18n = jest.requireMock('i18next') as { language: string };
   i18n.language = 'tr';
   try {
@@ -186,7 +186,8 @@ test('Ç9 TR: sanal $ TR kuralıyla ($250,00), canlı fiyat en-US kalır', async
     await ciz();
     expect(metinler()).toContain('$250,00');
     expect(metinler()).not.toContain('$250.00');
-    expect(bul('sk-terminal-fiyat')[0].props.children).toBe('$81,500.00');
+    expect(bul('sk-terminal-fiyat')[0].props.children).toBe('$81.500,00');
+    expect(metinler()).not.toContain('$81,500.00');
   } finally {
     i18n.language = 'en';
   }

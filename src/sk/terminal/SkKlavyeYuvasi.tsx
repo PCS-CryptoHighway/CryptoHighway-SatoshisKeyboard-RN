@@ -21,6 +21,7 @@ import { ITEM_CODES } from '../../constants/items';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
 import { kademe as kademeOf, kaldiracYazisi, klavyeAdi } from './bicim';
+import { seciliParaDili } from '../para/sanalDolar';
 import { useTerminal } from './servis';
 import { markPosition } from './kural/perps.rules';
 import { dtodanKuralPozisyonu } from './grafik/cizgiler';
@@ -56,7 +57,7 @@ export const SkKlavyeYuvasi: React.FC = () => {
       <Satir aralik={12}>
         <Satir aralik={4}>
           <Yazi rol="satirMetni" renk={r.vurgu} tekSatir sayi testID="sk-terminal-klavye-kaldirac">
-            {kaldirac !== null ? kaldiracYazisi(kaldirac) : '—'}
+            {kaldirac !== null ? kaldiracYazisi(kaldirac, seciliParaDili()) : '—'}
           </Yazi>
           <SkTerminalBilgi kimlik="terminal.leverage" />
         </Satir>

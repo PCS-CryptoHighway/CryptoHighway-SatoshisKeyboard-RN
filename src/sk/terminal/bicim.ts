@@ -5,14 +5,18 @@
  *   · `once` · `tarihMs`                                 ← `SKZamanYazisi`
  *
  * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `metin` · `isaretli` · `kisa`
- * tek modülde, `dil` zorunlu — `src/sk/para/sanalDolar.ts`. Burada kalan
- * fiyat/yüzde/adet KARAR 52 (i) ikinci dilimidir (kendi ölçümüyle) ve bugün
- * en-US sabit kalır (virgül binlik, nokta ondalık, yarım yukarı); gruplama
- * aynı modülün `grupla`sından gelir (ayraç kopyası yok).
+ * tek modülde, `dil` zorunlu — `src/sk/para/sanalDolar.ts`. Fiyat, yüzde ve
+ * kaldıraç (KARAR 52 i · KARAR 62 · R-K6) TEK sayı biçimleyicisine devreder:
+ * `src/sk/sayi/sayi.ts`, `dil` zorunlu (TR `$81.108,11` · `+%1,25` · `1,0x`).
+ * `sabitOndalik` ve `kisaSayi` en-US kalır: ikisi de para/ölçek yardımcısıdır,
+ * oyuncu metni çağıranı yok (R-K6 ölçümü).
  *
  * "P1X" adı hiçbir yerde görünmez (h.34; kaynak izi BK6RHSEH'nin SK yarısı).
  */
 import { grupla } from '../para/sanalDolar';
+import { fiyatBasamagi, fiyatDolar, kaldiracMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../sayi/sayi';
+
+export { fiyatBasamagi };
 
 const gruplu = (tam: string): string => grupla(tam, ',');
 
@@ -30,36 +34,20 @@ export const sabitOndalik = (x: number, basamak: number): string => {
 };
 
 /**
- * Piyasa fiyatı, iki hane: `$81,100.00` (pazar listesinin canlı fiyatı).
- * Sanal $ tutarı DEĞİL — tutar `sanalDolar.metin`; bu satır KARAR 52 (i)
- * ikinci dilimine kadar en-US kalır.
+ * Piyasa fiyatı, iki hane: EN `$81,100.00` · TR `$81.100,00` (pazar
+ * listesinin canlı fiyatı). Sanal $ tutarı DEĞİL — tutar `sanalDolar.metin`.
  */
-export const fiyatIkiHane = (f: number): string => {
-  if (!Number.isFinite(f)) return '—';
-  const s = sabitOndalik(f, 2);
-  return (f < 0 && s !== '0.00' ? '-' : '') + '$' + s;
+export const fiyatIkiHane = (f: number, dil: SayiDili): string => {
+  const g = sayiMetni(f, dil, { min: 2, max: 2 });
+  if (g === '—') return g;
+  return g.startsWith('-') ? `-$${g.slice(1)}` : `$${g}`;
 };
 
-/** `+1.25%` / `-0.40%`. */
-export const yuzde = (pct: number): string => {
-  if (!Number.isFinite(pct)) return '—';
-  return (pct >= 0 ? '+' : '-') + Math.abs(pct).toFixed(2) + '%';
-};
+/** EN `+1.25%` · `-0.40%` · `0.00%` — TR `+%1,25` · `-%0,40` · `%0,00` (sıfır işaretsiz). */
+export const yuzde = (pct: number, dil: SayiDili): string => yuzdeMetni(pct, dil);
 
-/** iOS `SKSanalDolar.fiyatBasamagi`. */
-export const fiyatBasamagi = (f: number): number => {
-  const p = Math.abs(f);
-  if (p >= 1000) return 2;
-  if (p >= 1) return 3;
-  if (p >= 0.01) return 5;
-  return 8;
-};
-
-/** Piyasa fiyatı: `$81,100.00` · `$1.234` · `$0.33210`. */
-export const fiyat = (f: number): string => {
-  if (!Number.isFinite(f)) return '—';
-  return (f < 0 ? '-' : '') + '$' + sabitOndalik(f, fiyatBasamagi(f));
-};
+/** Piyasa fiyatı: EN `$81,100.00` · `$1.234` · `$0.33210` — TR `$81.100,00` · `$1,234`. */
+export const fiyat = (f: number, dil: SayiDili): string => fiyatDolar(f, dil);
 
 /** iOS `formatToShortNumber` (kayıp yönü: AŞAĞI; 1000 altı tam ya da ≤ 2 ondalık, aşağı). */
 export const kisaSayi = (num: number): string => {
@@ -94,8 +82,8 @@ export const BANTLAR: ReadonlyArray<{ id: Kademe; ad: string; baslangic: number;
   { id: 'pal', ad: 'Primal Ancient Legendary', baslangic: 250, bitis: 250 },
 ];
 
-/** `2.0x` */
-export const kaldiracYazisi = (x: number): string => `${x.toFixed(1)}x`;
+/** KARAR 62: EN `2.0x` · TR `2,0x`. */
+export const kaldiracYazisi = (x: number, dil: SayiDili): string => kaldiracMetni(x, dil, 1);
 
 /** iOS `SKAjan.kademe(kaldirac:)` — sunucunun kaldıracından bant. */
 export const kademe = (x: number | null | undefined): Kademe | null => {

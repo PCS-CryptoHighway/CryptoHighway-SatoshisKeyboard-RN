@@ -22,6 +22,7 @@ import { useWebSocket } from '../../providers/WebSocketProvider/WebSocketProvide
 import { OLCU, rdl, YERLESIM } from './tema';
 import { tT, tTf } from './dil';
 import { fiyatIkiHane } from './bicim';
+import { seciliParaDili } from '../para/sanalDolar';
 import { TERMINAL_SEMBOLLERI, useBesleme, type BeslemeOkumasi } from './besleme';
 import { useTerminal } from './servis';
 import { CanliRozeti, IzKodu, Kart, Satir, SanalDolarRozeti, Bosluk, Yazi, YuzeyDegeri, YuzeyDurumu, YuzeyEtiketi, withAlpha } from './bilesen/temel';
@@ -89,7 +90,7 @@ const PazarKarti: React.FC<{ sembol: string; secili: boolean; sec: () => void }>
       </View>
       <Bosluk />
       <Yazi rol="satirMetni" renk={hal === 'canli' ? r.veri : r.soluk} tekSatir sayi>
-        {(hal === 'canli' || sonGorulen) && fiyat !== null ? fiyatIkiHane(fiyat) : '—'}
+        {(hal === 'canli' || sonGorulen) && fiyat !== null ? fiyatIkiHane(fiyat, seciliParaDili()) : '—'}
       </Yazi>
     </Pressable>
   );
@@ -110,11 +111,11 @@ export const SkGrafikBasligi: React.FC = () => {
         <SkTerminalBilgi kimlik="terminal.chart" />
       </Satir>
       <Satir aralik={8}>
-        <YuzeyDegeri testID="sk-terminal-fiyat" metin={hal === 'canli' && fiyat !== null ? fiyatIkiHane(fiyat) : '—'} renk={r.veri} />
+        <YuzeyDegeri testID="sk-terminal-fiyat" metin={hal === 'canli' && fiyat !== null ? fiyatIkiHane(fiyat, seciliParaDili()) : '—'} renk={r.veri} />
         {hal === 'cevrimdisi' ? (
           <>
             {fiyat !== null && yasMs !== null ? (
-              <YuzeyDurumu metin={tTf('sk.terminal.sonGorulen', fiyatIkiHane(fiyat), Math.floor(yasMs / 1000))} />
+              <YuzeyDurumu metin={tTf('sk.terminal.sonGorulen', fiyatIkiHane(fiyat, seciliParaDili()), Math.floor(yasMs / 1000))} />
             ) : null}
             <IzKodu kod="FK6JTC1W" />
           </>

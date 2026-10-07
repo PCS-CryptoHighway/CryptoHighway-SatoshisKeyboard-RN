@@ -136,7 +136,7 @@ const SkPozisyonKarti: React.FC<{ pozisyon: Sk1PozisyonDTO }> = ({ pozisyon }) =
       <Satir aralik={8} style={styles.ust}>
         <View style={styles.daral}>
           <Yazi rol="satirMetni" renk={yonRengi} tekSatir sayi style={styles.kalin}>
-            {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage)} · ${pozisyon.mode === 'ranked' ? 'RANKED' : 'FUN'}`}
+            {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage, seciliParaDili())} · ${pozisyon.mode === 'ranked' ? 'RANKED' : 'FUN'}`}
           </Yazi>
           <Yazi rol="satirMetni" renk={r.soluk} tekSatir>
             {klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}
@@ -145,20 +145,20 @@ const SkPozisyonKarti: React.FC<{ pozisyon: Sk1PozisyonDTO }> = ({ pozisyon }) =
         <View style={styles.sag}>
           <YuzeyDegeri testID="sk-terminal-poz-pnl" metin={isaret ? isaretli(isaret.pnlNet, seciliParaDili()) : '—'} renk={pnlRengi} />
           <Yazi rol="satirMetni" renk={pnlRengi} tekSatir sayi>
-            {isaret ? yuzde(isaret.pnlPct) : ''}
+            {isaret ? yuzde(isaret.pnlPct, seciliParaDili()) : ''}
           </Yazi>
         </View>
       </Satir>
 
       <View style={styles.liste}>
         <Satir aralik={16}>
-          <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.entry', 'entry')} deger={fiyat(pozisyon.entryPrice)} /></View>
-          <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.mark', 'mark')} deger={isaret ? fiyat(isaret.price) : '—'} /></View>
+          <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.entry', 'entry')} deger={fiyat(pozisyon.entryPrice, seciliParaDili())} /></View>
+          <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.mark', 'mark')} deger={isaret ? fiyat(isaret.price, seciliParaDili()) : '—'} /></View>
         </Satir>
         <Satir aralik={16}>
           <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.size', 'size')} deger={dolarMetni(pozisyon.sizeUsd, seciliParaDili())} /></View>
           <View style={styles.yarim}>
-            <KotasyonSatiri etiket={tT('sk.terminal.poz.liq', 'liq')} deger={fiyat(isaret?.liqPrice ?? pozisyon.liqPrice)} bilgi="terminal.liquidation" degerRengi={r.zarar} />
+            <KotasyonSatiri etiket={tT('sk.terminal.poz.liq', 'liq')} deger={fiyat(isaret?.liqPrice ?? pozisyon.liqPrice, seciliParaDili())} bilgi="terminal.liquidation" degerRengi={r.zarar} />
           </View>
         </Satir>
         <Satir aralik={16}>
@@ -166,12 +166,12 @@ const SkPozisyonKarti: React.FC<{ pozisyon: Sk1PozisyonDTO }> = ({ pozisyon }) =
           <View style={styles.yarim}><KotasyonSatiri etiket={tT('sk.terminal.poz.odunc', 'borrow so far')} deger={isaret ? dolarMetni(isaret.borrow, seciliParaDili()) : '—'} bilgi="terminal.costs" /></View>
         </Satir>
         {trail !== null ? (
-          <KotasyonSatiri etiket={tT('sk.terminal.poz.trail', 'trailing stop at')} deger={fiyat(trail)} bilgi="terminal.orders" />
+          <KotasyonSatiri etiket={tT('sk.terminal.poz.trail', 'trailing stop at')} deger={fiyat(trail, seciliParaDili())} bilgi="terminal.orders" />
         ) : null}
       </View>
 
       {likYakin && isaret ? (
-        <YuzeyDurumu metin={tTf('sk.terminal.poz.likYakin', fiyat(Math.abs(isaret.price - isaret.liqPrice)))} renk={r.amber} />
+        <YuzeyDurumu metin={tTf('sk.terminal.poz.likYakin', fiyat(Math.abs(isaret.price - isaret.liqPrice), seciliParaDili()))} renk={r.amber} />
       ) : null}
 
       <Satir aralik={6} style={styles.ust}>
@@ -231,14 +231,14 @@ const ClassicSatiri: React.FC<{ pozisyon: Ch13PozisyonDTO }> = ({ pozisyon }) =>
     <Kart zemin="girdi" testID={`sk-terminal-classic-${pozisyon.id}`} style={styles.siki}>
       <Satir>
         <Yazi rol="satirMetni" renk={long ? r.veri : r.zarar} tekSatir sayi style={styles.kalin}>
-          {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage)}`}
+          {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage, seciliParaDili())}`}
         </Yazi>
         <Bosluk />
         <Yazi rol="rozet" renk={r.soluk} tekSatir>
           CH_13
         </Yazi>
       </Satir>
-      <KotasyonSatiri etiket={tT('sk.terminal.poz.entry', 'entry')} deger={pozisyon.entryPrice === null ? '—' : fiyat(pozisyon.entryPrice)} />
+      <KotasyonSatiri etiket={tT('sk.terminal.poz.entry', 'entry')} deger={pozisyon.entryPrice === null ? '—' : fiyat(pozisyon.entryPrice, seciliParaDili())} />
       <YuzeyDurumu metin={tT('sk.terminal.poz.classic', 'Classic position · managed in the Classic view')} />
     </Kart>
   );
@@ -276,7 +276,7 @@ export const SkKapanisKarnesi: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit })
       <Satir aralik={8} style={styles.ust}>
         <View style={styles.daral}>
           <Yazi rol="satirMetni" renk={long ? r.veri : r.zarar} tekSatir sayi style={styles.kalin}>
-            {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${kayit.marketId} · ${kaldiracYazisi(kayit.leverage)}`}
+            {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${kayit.marketId} · ${kaldiracYazisi(kayit.leverage, seciliParaDili())}`}
           </Yazi>
           <Yazi rol="satirMetni" renk={likidasyon ? r.zarar : r.soluk} tekSatir>
             {sebepMetni(kayit.reason)}
@@ -285,7 +285,7 @@ export const SkKapanisKarnesi: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit })
         <View style={styles.sag}>
           <YuzeyDegeri metin={isaretli(kayit.pnlNetUsd, seciliParaDili())} renk={pnlRengi} />
           <Yazi rol="satirMetni" renk={pnlRengi} tekSatir sayi>
-            {yuzde(kayit.pnlPct)}
+            {yuzde(kayit.pnlPct, seciliParaDili())}
           </Yazi>
         </View>
       </Satir>
@@ -297,8 +297,8 @@ export const SkKapanisKarnesi: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit })
           <KotasyonSatiri etiket={tT('sk.terminal.karne.kapanisUcreti', 'Close fee · from lost collateral')} deger={dolarMetni(kayit.costs.close, seciliParaDili())} />
         ) : null}
         <KotasyonSatiri etiket={tT('sk.terminal.karne.net', 'Net')} deger={isaretli(kayit.pnlNetUsd, seciliParaDili())} degerRengi={pnlRengi} />
-        <KotasyonSatiri etiket={tT('sk.terminal.karne.basaBas', 'Break-even move')} deger={yuzde(kayit.breakEvenMovePct)} />
-        <KotasyonSatiri etiket={tT('sk.terminal.karne.hareket', 'Price move')} deger={yuzde(kayit.movePct)} />
+        <KotasyonSatiri etiket={tT('sk.terminal.karne.basaBas', 'Break-even move')} deger={yuzde(kayit.breakEvenMovePct, seciliParaDili())} />
+        <KotasyonSatiri etiket={tT('sk.terminal.karne.hareket', 'Price move')} deger={yuzde(kayit.movePct, seciliParaDili())} />
         <KotasyonSatiri etiket={tT('sk.terminal.karne.odeme', 'Paid out')} deger={dolarMetni(kayit.payoutUsd, seciliParaDili())} />
         <KotasyonSatiri
           etiket={tT('sk.terminal.karne.referans', 'Reference')}

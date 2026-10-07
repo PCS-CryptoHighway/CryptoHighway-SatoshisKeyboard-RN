@@ -99,7 +99,7 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
         <YuzeyEtiketi metin={tTf('sk.terminal.yeniPozisyon', mod === 'ranked' ? 'RANKED' : 'FUN', emir.sembol)} />
         <Bosluk />
         <Yazi rol="rozet" renk={r.metin} tekSatir sayi testID="sk-terminal-kaldirac">
-          {emir.kaldirac !== null ? kaldiracYazisi(emir.kaldirac) : '—'}
+          {emir.kaldirac !== null ? kaldiracYazisi(emir.kaldirac, seciliParaDili()) : '—'}
         </Yazi>
         <SkTerminalBilgi kimlik="terminal.leverage" />
       </Satir>
@@ -179,7 +179,7 @@ export const SkKotasyonListesi: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
   const k = useTerminal(s => s.emir.kotasyon);
   const dil = seciliParaDili();
   const d = (v: number | undefined | null) => (v === undefined || v === null ? '—' : dolarMetni(v, dil));
-  const f = (v: number | undefined | null) => (v === undefined || v === null ? '—' : fiyatIkiHane(v));
+  const f = (v: number | undefined | null) => (v === undefined || v === null ? '—' : fiyatIkiHane(v, seciliParaDili()));
   const b = k?.battery ?? null;
   return (
     <View style={styles.liste} testID="sk-terminal-kotasyon">
