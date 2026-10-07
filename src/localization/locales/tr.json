@@ -933,7 +933,7 @@
   },
   "termsOfUse": {
     "screenTitle": "Kullanım Şartları ve Koşulları",
-    "lastUpdated": "Son Güncelleme: 24.12.2025",
+    "lastUpdated": "Son Güncelleme: 07.10.2026",
     "sections": [
       {
         "title": "1. GİRİŞ VE TARAFLAR",
@@ -941,19 +941,19 @@
       },
       {
         "title": "2. HİZMETİN TANIMI VE OYUN YAPISI",
-        "content": "CryptoHighway, kullanıcıların simüle edilmiş bir ortamda borsa ve kripto para ticari deneyimi yaşamalarını sağlayan, çeşitli mini oyunlar ve aktiviteler içeren bir mobil simülasyon oyunudur.\n\nUygulama içerisinde iki temel sanal birim bulunmaktadır: \"Gold\" ve \"USD\" (Sanal Dolar). Kullanıcılar bu birimleri oyun içi aktivitelerle kazanabilir veya uygulama içi satın alma yoluyla edinebilirler. Bu birimler, oyun içindeki kaldıraçlı borsa simülasyonunda işlem yapmak ve oyun içi öğeler (Itemler) satın almak için kullanılır."
+        "content": "CryptoHighway, kullanıcıların canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $) borsa ve kripto para ticari deneyimi yaşamalarını sağlayan, çeşitli mini oyunlar ve aktiviteler içeren bir mobil oyundur.\n\nUygulama içerisinde iki temel sanal birim bulunmaktadır: \"Gold\" ve \"USD\" (Sanal Dolar). Kullanıcılar bu birimleri oyun içi aktivitelerle kazanabilir veya uygulama içi satın alma yoluyla edinebilirler. Bu birimler, oyun içindeki kaldıraçlı borsada işlem yapmak ve oyun içi öğeler (Itemler) satın almak için kullanılır."
       },
       {
         "title": "3. SANAL VARLIKLAR, SANAL PARA VE MÜLKİYET",
-        "content": "A. Gerçek Parasal Değeri Yoktur\nUygulama içindeki \"USD\", \"Gold\" ve cüzdan bakiyesinde gösterilen herhangi bir kripto para birimi (Bitcoin/BTC, Ethereum/ETH vb. karşılıkları); tamamen kurgusal, oyun içi sanal değerlerdir. Bu birimlerin gerçek dünyada bir nakdi karşılığı, yatırım değeri veya kripto para borsalarında bir geçerliliği YOKTUR.\n\nB. BTC/Kripto Gösterimi Hakkında Önemli Bildirim\nUygulama içerisindeki cüzdanınızda, toplam varlığınızın Bitcoin (BTC) veya diğer kripto para birimleri cinsinden karşılığını görebilirsiniz. Bu gösterim sadece simülasyon ve görsel amaçlıdır. Kullanıcı, bu gösterimin kendisine gerçek bir Bitcoin veya kripto para mülkiyeti kazandırmadığını, Şirket'in kullanıcı adına herhangi bir gerçek kripto para saklamadığını kabul eder.\n\nC. Nakde Çevrilemez (No Cash-Out)\nUygulama içerisinde kazanılan veya satın alınan hiçbir Sanal Para veya Sanal Eşya; gerçek paraya, gerçek kripto paraya veya herhangi bir menkul kıymete dönüştürülemez. Uygulama dışına transfer edilemez, iade edilemez ve satılamaz.\n\nD. Lisans Hakkı\nKullanıcının gerçek parayla yaptığı uygulama içi satın alımlar, kullanıcıya yalnızca ilgili sanal içerikleri Uygulama dahilinde kullanması için sınırlı, geri alınabilir ve devredilemez bir lisans hakkı sağlar. Mülkiyet hakları daima Şirket'e aittir."
+        "content": "A. Gerçek Parasal Değeri Yoktur\nUygulama içindeki \"USD\", \"Gold\" ve cüzdan bakiyesinde gösterilen herhangi bir kripto para birimi (Bitcoin/BTC, Ethereum/ETH vb. karşılıkları); tamamen kurgusal, oyun içi sanal değerlerdir. Bu birimlerin gerçek dünyada bir nakdi karşılığı, yatırım değeri veya kripto para borsalarında bir geçerliliği YOKTUR.\n\nB. BTC/Kripto Gösterimi Hakkında Önemli Bildirim\nUygulama içerisindeki cüzdanınızda, toplam varlığınızın Bitcoin (BTC) veya diğer kripto para birimleri cinsinden karşılığını görebilirsiniz. Bu gösterim sadece oyun içi ve görsel amaçlıdır. Kullanıcı, bu gösterimin kendisine gerçek bir Bitcoin veya kripto para mülkiyeti kazandırmadığını, Şirket'in kullanıcı adına herhangi bir gerçek kripto para saklamadığını kabul eder.\n\nC. Nakde Çevrilemez (No Cash-Out)\nUygulama içerisinde kazanılan veya satın alınan hiçbir Sanal Para veya Sanal Eşya; gerçek paraya, gerçek kripto paraya veya herhangi bir menkul kıymete dönüştürülemez. Uygulama dışına transfer edilemez, iade edilemez ve satılamaz.\n\nD. Lisans Hakkı\nKullanıcının gerçek parayla yaptığı uygulama içi satın alımlar, kullanıcıya yalnızca ilgili sanal içerikleri Uygulama dahilinde kullanması için sınırlı, geri alınabilir ve devredilemez bir lisans hakkı sağlar. Mülkiyet hakları daima Şirket'e aittir."
       },
       {
-        "title": "4. BORSA SİMÜLASYONU VE FİNANSAL UYARILAR",
-        "content": "A. Yatırım Tavsiyesi Değildir\nUygulama içerisindeki grafikler, piyasa hareketleri, kaldıraçlı işlemler ve borsa simülasyonu sadece EĞLENCE amaçlıdır. Uygulama, herhangi bir yatırım danışmanlığı, finansal tavsiye veya aracılık hizmeti sunmamaktadır.\n\nB. Gerçek Risk Yoktur\nSimülasyon ortamında yapılan işlemler (kâr veya zarar), kullanıcının gerçek dünyadaki mali durumunu etkilemez. Buradaki başarı, gerçek borsalarda başarılı olunacağının garantisi değildir."
+        "title": "4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR",
+        "content": "A. Yatırım Tavsiyesi Değildir\nUygulama içerisindeki grafikler, piyasa hareketleri, kaldıraçlı işlemler ve oyun içi borsa sadece EĞLENCE amaçlıdır. Uygulama, herhangi bir yatırım danışmanlığı, finansal tavsiye veya aracılık hizmeti sunmamaktadır.\n\nB. Gerçek Risk Yoktur\nOyunda sanal parayla yapılan işlemler (kâr veya zarar), kullanıcının gerçek dünyadaki mali durumunu etkilemez. Buradaki başarı, gerçek borsalarda başarılı olunacağının garantisi değildir."
       },
       {
         "title": "5. KULLANICI HESABI VE YASAKLI FAALİYETLER",
-        "content": "A. Hesap Güvenliği\nKullanıcı, hesap bilgilerinin güvenliğinden ve hesabı üzerinden gerçekleşen tüm işlemlerden bizzat sorumludur.\n\nB. Yasaklı Eylemler\nAşağıdaki eylemlerin tespiti halinde hesap kalıcı olarak kapatılabilir:\n• Uygulama açıkları, hile (cheat), bot veya otomasyon yazılımları kullanarak haksız kazanç sağlamak.\n• Uygulama içi sanal birimleri (Gold/USD) gerçek para karşılığında üçüncü şahıslara satmaya çalışmak (Real World Trading).\n• Sistemi manipüle ederek simülasyon verilerini değiştirmeye çalışmak."
+        "content": "A. Hesap Güvenliği\nKullanıcı, hesap bilgilerinin güvenliğinden ve hesabı üzerinden gerçekleşen tüm işlemlerden bizzat sorumludur.\n\nB. Yasaklı Eylemler\nAşağıdaki eylemlerin tespiti halinde hesap kalıcı olarak kapatılabilir:\n• Uygulama açıkları, hile (cheat), bot veya otomasyon yazılımları kullanarak haksız kazanç sağlamak.\n• Uygulama içi sanal birimleri (Gold/USD) gerçek para karşılığında üçüncü şahıslara satmaya çalışmak (Real World Trading).\n• Sistemi manipüle ederek oyun verilerini değiştirmeye çalışmak."
       },
       {
         "title": "6. GARANTİDEN FERAGAT VE SORUMLULUK SINIRI",
@@ -979,7 +979,7 @@
   },
   "privacyPolicy": {
     "screenTitle": "Gizlilik Politikası",
-    "lastUpdated": "Son Güncelleme: 24.12.2025",
+    "lastUpdated": "Son Güncelleme: 07.10.2026",
     "sections": [
       {
         "title": "1. GİRİŞ",
@@ -991,7 +991,7 @@
       },
       {
         "title": "3. VERİLERİN KULLANIM AMACI",
-        "content": "Toplanan veriler şu temel amaçlarla işlenmektedir:\n• Uygulama İşlevselliği: Oyunun temel özelliklerini sunmak, ilerlemenizi kaydetmek ve simülasyonu çalıştırmak.\n• Hesap Yönetimi: Kimliğinizi doğrulamak, hesabınızı oluşturmak ve tercihlerinizi yönetmek.\n• Güvenlik: Hile ve dolandırıcılığı önlemek."
+        "content": "Toplanan veriler şu temel amaçlarla işlenmektedir:\n• Uygulama İşlevselliği: Oyunun temel özelliklerini sunmak, ilerlemenizi kaydetmek ve oyunu çalıştırmak.\n• Hesap Yönetimi: Kimliğinizi doğrulamak, hesabınızı oluşturmak ve tercihlerinizi yönetmek.\n• Güvenlik: Hile ve dolandırıcılığı önlemek."
       },
       {
         "title": "4. VERİLERİN PAYLAŞIMI",
@@ -1075,7 +1075,7 @@
     },
     "cryptoMarketCard": {
       "title": "Kripto Market",
-      "description": "Canlı veri · sanal $ — yalnızca oyun. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
+      "description": "Canlı veri · Sanal $ — yalnızca oyun. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
       "openPositions": "Açık Pozisyonlar:"
     }
   },
