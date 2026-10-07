@@ -38,6 +38,7 @@ import { useYasal, yasal, YEDEK } from '../../src/sk/uyanis/yasal/yasal';
 import { Onboarding } from '../../src/sk/ekranlar/rehber/Onboarding';
 import { NavigationContainer } from '@react-navigation/native';
 import { skT } from '../../src/sk/kabuk/dil';
+import { gunlukTorenUstu } from '../../src/sk/ekranlar/ilerleme/durum';
 import ilerlemeEn from '../../src/sk/ekranlar/ilerleme/dil/en.json';
 import ilerlemeTr from '../../src/sk/ekranlar/ilerleme/dil/tr.json';
 import seferTr from '../../src/sk/ekranlar/sefer/dil/tr.json';
@@ -138,5 +139,10 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
       expect((defterTr as Record<string, string>)['dayLedger.row.kalici.enUzunSeri']).toBe('En uzun Streak');
       expect((seferTr as Record<string, string>)['sefer.road.opens']).toBe("Streak'in %d. gününde açılır.");
     }
+  });
+
+  it('KARAR 65: günlük tahsil töreninin üst satırı oyuncunun dilinde (EN iOS ile aynı)', () => {
+    expect(gunlukTorenUstu(false)).toBe(dil === 'tr' ? '◇  GÜNLÜK OPERASYON TAMAM  ◇' : '◇  DAILY OPERATION COMPLETE  ◇');
+    expect(gunlukTorenUstu(true)).toBe('◇  FIRST DAILY CLAIM  ◇');
   });
 });
