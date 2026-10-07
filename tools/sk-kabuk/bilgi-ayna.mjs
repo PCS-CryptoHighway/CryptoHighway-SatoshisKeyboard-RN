@@ -32,7 +32,8 @@ const arg = (ad, varsayilan) => {
   const ix = args.indexOf(ad);
   return resolve(ix >= 0 ? args[ix + 1] : varsayilan);
 };
-const SERVER = resolve(arg('--server', resolve(KOK, '..', 'Server')), 'src', 'content', 'sk');
+// `SK_AYNA_SERVER` (uyanış aynasıyla aynı değişken): Server dalı `sk`ye birleşmeden önce o worktree'ye eşitle.
+const SERVER = resolve(arg('--server', process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server')), 'src', 'content', 'sk');
 const IOS = resolve(arg('--ios', resolve(KOK, '..', 'IOS')), 'CryptoHighway', 'SK', 'Bilgi');
 const HEDEF = resolve(KOK, 'src', 'sk', 'bilgi');
 const DOGRULA = args.includes('--dogrula');
