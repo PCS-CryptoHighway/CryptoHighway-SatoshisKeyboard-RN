@@ -19,7 +19,7 @@
  *
  * ⚠ HUKUKİ METNE DOKUNULMAZ: yedek metin Server'la birebir; fark = 🔴.
  *
- * Kullanım: node tools/sk-uyanis/ayna.mjs [--dogrula]
+ * Kullanım: [SK_AYNA_SERVER=<Server kökü>] node tools/sk-uyanis/ayna.mjs [--dogrula]
  *   0 eş · 1 fark · 2 ölçülemedi (kaynak klasörü yok)
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -31,7 +31,9 @@ import vm from 'node:vm';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const IOS = resolve(KOK, '..', 'IOS', 'CryptoHighway');
-const SERVER = resolve(KOK, '..', 'Server', 'src');
+// `SK_AYNA_SERVER`: Server kökü başka bir worktree'deyse (ör. Server dalı henüz
+// `sk`ye birleşmemişken RN aynası o dala eşitlenir). Yoksa kardeş `../Server`.
+const SERVER = resolve(process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server'), 'src');
 const HEDEF = resolve(KOK, 'src', 'sk', 'uyanis');
 const DOGRULA = process.argv.includes('--dogrula');
 
