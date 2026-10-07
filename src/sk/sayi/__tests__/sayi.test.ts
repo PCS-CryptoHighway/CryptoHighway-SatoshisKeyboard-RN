@@ -6,7 +6,10 @@
  * S2 AYNA KAYMASI: Server `origin/sk`teki dosya aynayla aynı sürümdeyse onunla,
  *    daha eskiyse (S-K6 henüz `sk`ye inmediyse) `origin/sk-k6-sayi` ile bayt
  *    bayt eşit. `../Server` yoksa ⚪ ölçülemedi (yeşil sayılmaz).
- * S3 ÖLÇÜ = Node `Intl` (CLDR): tablolar yeniden basılır; 20.000 girdi × 2 dil.
+ * S3 ÖLÇÜ = KESİN DEĞER: yarım sıfırdan uzağa, sayının kesin ikili değeri
+ *    üzerinde (Server `sayi-bicimi.test.ts` ile aynı ölçü); 20.000 girdi × 2
+ *    dil, yarım komşuları ATLANMADAN. Intl ayraçta aynı, rakamda yalnız
+ *    ikili-yarım kenarında ayrılır (1.005 → Intl 1.01, kural 1.00).
  * S4 EKSEN JS: `EKSEN_JS`/`BASAMAK_JS` eval edilir, eksen ve fiyat vektörlerini
  *    tutar; iki grafik sayfası bu metni AYNEN taşır (kopya kayması yok).
  */
@@ -40,6 +43,31 @@ const DILLER: readonly SayiDili[] = ['en', 'tr'];
 const YEREL: Record<SayiDili, string> = { en: 'en-US', tr: 'tr-TR' };
 const AYR: Record<SayiDili, [string, string]> = { en: [',', '.'], tr: ['.', ','] };
 const eksiSifirsiz = (s: string) => s.replace(/^-(?=0(?:[.,]0+)?$)/, '');
+/** Kesin açılım (`toFixed(100)`, ECMA-262 kesin) + h haneye ELLE yarım sıfırdan uzağa. */
+const kesinGovde = (n: number, h: number): string => {
+  const [t, k = ''] = Math.abs(n).toFixed(100).split('.');
+  const rakam = (t + k.slice(0, h)).split('').map(Number);
+  if ((k[h] ?? '0') >= '5') {
+    let i = rakam.length - 1;
+    while (i >= 0 && rakam[i] === 9) rakam[i--] = 0;
+    if (i < 0) rakam.unshift(1);
+    else rakam[i] += 1;
+  }
+  const s = rakam.join('');
+  return h ? `${s.slice(0, s.length - h)}.${s.slice(s.length - h)}` : s;
+};
+const kesinSayi = (n: number, d: SayiDili, min: number, max: number): string => {
+  const [tam, kesirHam = ''] = kesinGovde(n, max).split('.');
+  let kesir = kesirHam;
+  while (kesir.length > min && kesir.endsWith('0')) kesir = kesir.slice(0, -1);
+  const sifir = /^0*$/.test(tam + kesir);
+  const [b, o] = AYR[d];
+  return (sifir ? '' : n < 0 ? '-' : '') + tam.replace(/\B(?=(\d{3})+(?!\d))/g, b) + (kesir ? o + kesir : '');
+};
+const ikiliYarimKenari = (n: number, h: number): boolean => {
+  const [, k = ''] = String(Math.abs(n)).split('.');
+  return !String(n).includes('e') && k.length === h + 1 && k.endsWith('5');
+};
 const intlSayi = (n: number, d: SayiDili, min: number, max: number) =>
   eksiSifirsiz(new Intl.NumberFormat(YEREL[d], { minimumFractionDigits: min, maximumFractionDigits: max }).format(n));
 
@@ -102,16 +130,36 @@ describe('S2 · ayna kayması (Server)', () => {
   });
 });
 
-describe('S3 · CLDR ölçümü', () => {
-  it('Intl her satırı yeniden basar', () => {
+describe('S3 · kesin değer ölçümü', () => {
+  it('kesin değer sayi/fiyat satırlarını yeniden basar; Intl yalnız ikili-yarım kenarında ayrılır', () => {
+    let kenar = 0;
     for (const d of DILLER) {
-      for (const s of T.sayi) expect(`${s.n}:${intlSayi(s.n, d, s.min ?? 0, s.max ?? 2)}`).toBe(`${s.n}:${s[d]}`);
+      for (const s of T.sayi) {
+        expect(`${s.n}:${kesinSayi(s.n, d, s.min ?? 0, s.max ?? 2)}`).toBe(`${s.n}:${s[d]}`);
+        if (intlSayi(s.n, d, s.min ?? 0, s.max ?? 2) !== s[d]) {
+          expect(`${s.n}:${ikiliYarimKenari(s.n, s.max ?? 2)}`).toBe(`${s.n}:true`);
+          kenar++;
+        }
+      }
+      for (const s of T.fiyat) {
+        const b = fiyatBasamagi(s.n);
+        expect(`${s.n}:${kesinSayi(s.n, d, b, b)}`).toBe(`${s.n}:${s[d]}`);
+        if (intlSayi(s.n, d, b, b) !== s[d]) {
+          expect(`${s.n}:${ikiliYarimKenari(s.n, b)}`).toBe(`${s.n}:true`);
+          kenar++;
+        }
+      }
+    }
+    expect(kenar).toBeGreaterThanOrEqual(4);
+  });
+  it('kaldıraç · çarpan · eksen Intl ile de aynı', () => {
+    for (const d of DILLER) {
       for (const s of T.kaldirac) expect(`${s.n}:${intlSayi(s.n, d, s.hane, s.hane)}x`).toBe(`${s.n}:${s[d]}`);
       for (const s of T.carpan) expect(`${s.n}:${intlSayi(s.n, d, s.min ?? 0, s.max ?? 2)}x`).toBe(`${s.n}:${s[d]}`);
       for (const s of T.eksen) expect(`${s.n}:${intlSayi(s.n, d, s.hane, s.hane)}`).toBe(`${s.n}:${s[d]}`);
     }
   });
-  it('20.000 girdi × 2 dil: fiyatSayisi = Intl (yarım komşuları hariç)', () => {
+  it('20.000 girdi × 2 dil + kenarlar: sayiMetni ve fiyatSayisi = kesin değer (hiçbiri atlanmaz)', () => {
     // Park–Miller (bit işlemsiz, 2^53 altında tam): tohum sabit, koşu tekrarlanır.
     let x = 1_234_567;
     const rnd = () => {
@@ -119,15 +167,17 @@ describe('S3 · CLDR ölçümü', () => {
       return x / 2_147_483_647;
     };
     const fark: string[] = [];
-    for (let i = 0; i < 20_000; i++) {
-      const v = rnd() * 10 ** Math.floor(rnd() * 13 - 6) * (rnd() < 0.3 ? -1 : 1);
+    const G: number[] = [1.005, -1.005, 2.675, 0.285, 1.045, 0.000012345, 8.345];
+    for (let i = 0; i < 20_000; i++) G.push(rnd() * 10 ** Math.floor(rnd() * 13 - 6) * (rnd() < 0.3 ? -1 : 1));
+    for (const v of G) {
       const b = fiyatBasamagi(v);
-      const k = Math.abs(v) * 10 ** b;
-      if (Math.abs(k - Math.floor(k) - 0.5) < 1e-6) continue;
       for (const d of DILLER) {
         const a = fiyatSayisi(v, d);
-        const c = intlSayi(v, d, b, b);
+        const c = kesinSayi(v, d, b, b);
         if (a !== c && fark.length < 5) fark.push(`${v}/${d}: ${a} ≠ ${c}`);
+        const sm = sayiMetni(v, d, { min: 0, max: 2 });
+        const y = kesinSayi(v, d, 0, 2);
+        if (sm !== y && fark.length < 5) fark.push(`${v}/${d}/0-2: ${sm} ≠ ${y}`);
       }
     }
     expect(fark).toEqual([]);
