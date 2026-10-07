@@ -23,6 +23,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const DILIM = resolve(BURASI, '..');
@@ -143,8 +144,14 @@ const main = () => {
   };
 
   const sayim = {};
+  const tablolar = { en: dilUret('en'), tr: dilUret('tr') };
+  // iOS'tan önce uygulanan KARAR 64/65 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+  for (const ileti of ustuneUygula('ilerleme', tablolar)) {
+    console.error(ileti);
+    fark++;
+  }
   for (const dil of ['en', 'tr']) {
-    const tablo = dilUret(dil);
+    const tablo = tablolar[dil];
     sayim[dil] = Object.keys(tablo).length;
     yaz(resolve(DILIM, `dil/${dil}.json`), JSON.stringify(tablo, null, 2) + '\n');
   }

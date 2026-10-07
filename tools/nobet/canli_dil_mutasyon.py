@@ -23,6 +23,15 @@ M = [
     ("M10 slogan eski biçim", "src/sk/ekranlar/rehber/dil/en.json", '"Live Data · Virtual Money · Real Discipline"', '"Real prices. Virtual money. Real discipline."'),
     ("M11 · sim eki", "src/sk/ekran/dil/en.json", '"pro.sim.watermark": "LIVE DATA · VIRTUAL $"', '"pro.sim.watermark": "LIVE DATA · sim"'),
     ("M12 demo", TR, "Canlı veri · Sanal $ — yalnızca oyun.", "Canlı veri · Sanal $ — demo."),
+    # Rol kuralları (KARAR 60 · 64 · 65)
+    ("M13 K60 TR Günlük Seri", "src/sk/uyanis/dil/tr.json", "Daily Streak başladı", "Günlük Seri başladı"),
+    ("M14 K64 TR En uzun seri", "src/sk/ekranlar/defterler/dil/tr.json", '"En uzun Streak"', '"En uzun seri"'),
+    ("M15 K64 TR SERİ çipi", "src/sk/ekranlar/sefer/dil/tr.json", '"sefer.breakdown.streak": "STREAK"', '"sefer.breakdown.streak": "SERİ"'),
+    ("M16 K64 Signal tablosu Seri", TR, '"streak": "Streak",\n      "executions"', '"streak": "Seri",\n      "executions"'),
+    ("M17 K65 EN Daily Challenge", "src/sk/ekranlar/ilerleme/dil/en.json", '"page.dailyChallenge": "Daily Operation"', '"page.dailyChallenge": "Daily Challenge"'),
+    ("M18 K65 TR Günlük Görev (operasyon)", "src/sk/ekranlar/ilerleme/dil/tr.json", '"daily.claim.title": "Günlük Operasyon Tamam"', '"daily.claim.title": "Günlük Görev Tamam"'),
+    ("M19 K65 TR quest = operasyon", "src/sk/kabuk/dil/tr.json", '"sk.cekmece.daily.challenge": "GÜNLÜK OPERASYON"', '"sk.cekmece.daily.challenge": "GÜNLÜK OPERASYONLAR"'),
+    ("M20 K65 EN DAILY OPS", "src/sk/kabuk/dil/en.json", '"sk.cip.daily.challenge": "DAILY OP"', '"sk.cip.daily.challenge": "DAILY OPS"'),
 ]
 
 

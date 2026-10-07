@@ -28,6 +28,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
+import { ustuneUygula } from '../dil-ustune.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const IOS = resolve(KOK, '..', 'IOS', 'CryptoHighway');
@@ -66,6 +67,7 @@ const kaynaklar = {};
 const ciktilar = {};
 
 // ── 1 · Dil ────────────────────────────────────────────────────────────────
+const dilTablolari = {};
 for (const dil of ['en', 'tr']) {
   const uyanisYol = resolve(IOS, `Localization/${dil}.lproj/SKUyanis.strings`);
   const genelYol = resolve(IOS, `Localization/${dil}.lproj/Localizable.strings`);
@@ -76,9 +78,12 @@ for (const dil of ['en', 'tr']) {
     ...stringsAyristir(u),
     ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k)),
   };
-  const sirali = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));
-  ciktilar[`dil/${dil}.json`] = JSON.stringify(sirali, null, 2) + '\n';
+  dilTablolari[dil] = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));
 }
+// iOS'tan önce uygulanan KARAR 60 satırı (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+const ustune = ustuneUygula('uyanis', dilTablolari);
+for (const ileti of ustune) console.error(ileti);
+for (const dil of ['en', 'tr']) ciktilar[`dil/${dil}.json`] = JSON.stringify(dilTablolari[dil], null, 2) + '\n';
 
 // ── 2 · Yasal uyarı (Server evi) ─────────────────────────────────────────────
 {
@@ -121,7 +126,7 @@ const manifest = {
 };
 ciktilar['AYNA.json'] = JSON.stringify(manifest, null, 2) + '\n';
 
-let fark = 0;
+let fark = ustune.length;
 for (const [ad, metin] of Object.entries(ciktilar)) {
   const yol = resolve(HEDEF, ad);
   if (DOGRULA) {

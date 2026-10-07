@@ -123,6 +123,74 @@ def oyuncu_dizeleri():
                 yield f"{yol}:{no}", s
 
 
+# ── ROL KURALLARI (KARAR 60 · 64 · 65) — EN/TR eş dizeler üzerinde ─────────────
+# 60/64: Daily Streak rolünün TR adı Streak; EN "streak" diyen TR eş "seri" demez,
+#        "Günlük Seri" 0. Kalan anlamlar EN'de "streak" demez: CHAINS "series",
+#        seri numarası, "serin" (sakin) → kural onları görmez.
+# 65:    Günün tek LFA hedefi EN Daily Operation / DAILY OP, TR Günlük Operasyon /
+#        GÜNLÜK OP; EN "Daily Challenge / daily challenge" 0, quest şeridi EN DAILY
+#        QUESTS ("DAILY OPS" 0), TR "Günlük Operasyonlar" / "Günlük Operasyon
+#        Tamamlandı" 0 (o quest'tir). "görev" yalnız quest.
+TR_SERI = re.compile(r"\bseri(?!\s*numara)|\bSERİ", re.I)
+GUNLUK_SERI = re.compile(r"günlük seri|GÜNLÜK SERİ", re.I)
+EN_STREAK = re.compile(r"streak", re.I)
+ROUND_STREAK = re.compile(r"round streak", re.I)  # Arcade "Tur serileri" — ayrı rol (Server ile aynı)
+EN_DAILY_CHALLENGE = re.compile(r"daily challenge|\bDaily Ops\b|\bDAILY OPS\b", re.I)
+EN_DAILY_OP = re.compile(r"\bdaily op(eration)?\b", re.I)
+TR_GUNLUK_OP = re.compile(r"günlük op|GÜNLÜK OP", re.I)
+TR_OP_QUEST = re.compile(r"Günlük Operasyonlar|Günlük Operasyon Tamamland|GÜNLÜK OPERASYONLAR", re.I)
+
+
+def eslesik(en, tr, yol, out):
+    if isinstance(en, str) and isinstance(tr, str):
+        out.append((yol, en, tr))
+    elif isinstance(en, list) and isinstance(tr, list):
+        for i, (a, b) in enumerate(zip(en, tr)):
+            eslesik(a, b, f"{yol}[{i}]", out)
+    elif isinstance(en, dict) and isinstance(tr, dict):
+        for k, v in en.items():
+            if k not in ATLA_ANAHTAR and k in tr:
+                eslesik(v, tr[k], f"{yol}.{k}", out)
+
+
+def en_tr_ciftleri():
+    """Her TR tablosu EN eşiyle: `…/tr.json`↔`…/en.json`, ⓘ `icerik-tr/X.icerik.tr.json`↔`icerik/X.icerik.json`."""
+    out = []
+    for yol in izlenen_dosyalar("src"):
+        if disarida(yol):
+            continue
+        if yol.endswith("/tr.json"):
+            en = yol[: -len("tr.json")] + "en.json"
+        elif yol.endswith(".icerik.tr.json") and "/icerik-tr/" in yol:
+            en = yol.replace("/icerik-tr/", "/icerik/").replace(".icerik.tr.json", ".icerik.json")
+        else:
+            continue
+        if not os.path.exists(os.path.join(KOK, en)):
+            continue
+        with open(os.path.join(KOK, en), encoding="utf-8") as f:
+            e = json.load(f)
+        with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+            t = json.load(f)
+        eslesik(e, t, yol, out)
+    return out
+
+
+def rol_bulgulari():
+    bulgu, ciftler = [], en_tr_ciftleri()
+    for yol, en, tr in ciftler:
+        if GUNLUK_SERI.search(tr):
+            bulgu.append(("KARAR 60 Günlük Seri", yol))
+        if EN_STREAK.search(en) and not ROUND_STREAK.search(en) and TR_SERI.search(tr):
+            bulgu.append(("KARAR 64 seri→Streak", yol))
+        if EN_DAILY_CHALLENGE.search(en):
+            bulgu.append(("KARAR 65 EN Daily Challenge/Ops", yol))
+        if EN_DAILY_OP.search(en) and not TR_GUNLUK_OP.search(tr):
+            bulgu.append(("KARAR 65 TR Günlük Operasyon", yol))
+        if TR_OP_QUEST.search(tr):
+            bulgu.append(("KARAR 65 quest = görev", yol))
+    return bulgu, len(ciftler)
+
+
 def main():
     yasak, cip, slogan, sayi = [], [], [], 0
     for yer, s in oyuncu_dizeleri():
@@ -136,12 +204,15 @@ def main():
             slogan.append(yer)
     if sayi < 5000:
         bitir(KIRMIZI, f"canli_dil: yalnız {sayi} oyuncu dizesi okundu — tarayıcı kör (beklenen ≥ 5000)")
-    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan]
+    rol, cift = rol_bulgulari()
+    if cift < 1000:
+        bitir(KIRMIZI, f"canli_dil: yalnız {cift} EN/TR eş dize okundu — rol taraması kör (beklenen ≥ 1000)")
+    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + rol
     if bulgu:
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
 
 
 if __name__ == "__main__":

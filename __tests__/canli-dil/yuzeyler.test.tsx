@@ -37,6 +37,11 @@ import { YasalUyariKatmani } from '../../src/sk/uyanis/yasal/YasalUyariKatmani';
 import { useYasal, yasal, YEDEK } from '../../src/sk/uyanis/yasal/yasal';
 import { Onboarding } from '../../src/sk/ekranlar/rehber/Onboarding';
 import { NavigationContainer } from '@react-navigation/native';
+import { skT } from '../../src/sk/kabuk/dil';
+import ilerlemeEn from '../../src/sk/ekranlar/ilerleme/dil/en.json';
+import ilerlemeTr from '../../src/sk/ekranlar/ilerleme/dil/tr.json';
+import seferTr from '../../src/sk/ekranlar/sefer/dil/tr.json';
+import defterTr from '../../src/sk/ekranlar/defterler/dil/tr.json';
 
 jest.setTimeout(60_000);
 
@@ -119,5 +124,19 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
     expect(m).toContain(SLOGAN[dil]);
     expect(m.filter(s => YASAK.test(s))).toEqual([]);
     act(() => r.unmount());
+  });
+
+  it('KARAR 64/65: çip + çekmece Daily Operation; Streak adı TR\'de de Streak', () => {
+    const op = dil === 'tr' ? { cip: 'GÜNLÜK OP', cekmece: 'GÜNLÜK OPERASYON' } : { cip: 'DAILY OP', cekmece: 'DAILY OPERATION' };
+    // Kabuk çipi ekranda `skT(cipDilAnahtari(cip), cip.ad)` ile çizilir (sözleşme `ad`ı iOS kimliği, kalır).
+    expect(skT('sk.cip.daily.challenge', 'DAILY CHALLENGE')).toBe(op.cip);
+    expect(skT('sk.cekmece.daily.challenge', 'DAILY CHALLENGE')).toBe(op.cekmece);
+    const ilerleme = (dil === 'tr' ? ilerlemeTr : ilerlemeEn) as Record<string, string>;
+    expect(ilerleme['page.dailyChallenge']).toBe(dil === 'tr' ? 'Günlük Operasyon' : 'Daily Operation');
+    if (dil === 'tr') {
+      expect(ilerlemeTr['daily.claim.title']).toBe('Günlük Operasyon Tamam');
+      expect((defterTr as Record<string, string>)['dayLedger.row.kalici.enUzunSeri']).toBe('En uzun Streak');
+      expect((seferTr as Record<string, string>)['sefer.road.opens']).toBe("Streak'in %d. gününde açılır.");
+    }
   });
 });

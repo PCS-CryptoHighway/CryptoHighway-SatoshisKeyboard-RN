@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../dil-ustune.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -46,9 +47,15 @@ const oku = dil => {
 };
 
 let fark = 0;
+const tablolar = { en: oku('en'), tr: oku('tr') };
+// iOS'tan önce uygulanan KARAR 65 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+for (const ileti of ustuneUygula('kabuk', tablolar)) {
+  console.error(ileti);
+  fark++;
+}
 for (const dil of ['en', 'tr']) {
   const hedef = resolve(KOK, `src/sk/kabuk/dil/${dil}.json`);
-  const cikti = JSON.stringify(oku(dil), null, 2) + '\n';
+  const cikti = JSON.stringify(tablolar[dil], null, 2) + '\n';
   if (DOGRULA) {
     if ((existsSync(hedef) ? readFileSync(hedef, 'utf8') : '') !== cikti) {
       console.error(`🔴 ${dil}.json iOS ile uyuşmuyor`);

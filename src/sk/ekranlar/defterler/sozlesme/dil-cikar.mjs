@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const DEFTERLER = resolve(BURASI, '..');
@@ -136,7 +137,9 @@ const uret = () => {
   const enK = Object.keys(cikti.en);
   const trK = new Set(Object.keys(cikti.tr));
   const eksik = enK.filter(k => !trK.has(k));
-  return { cikti, sayim, eksik };
+  // iOS'tan önce uygulanan KARAR 64 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+  const ustune = ustuneUygula('defterler', cikti);
+  return { cikti, sayim, eksik, ustune };
 };
 
 const siraliJson = o =>
@@ -148,11 +151,12 @@ const dogrudan = process.argv[1] && import.meta.url === pathToFileURL(resolve(pr
 if (dogrudan) ana();
 
 function ana() {
-const { cikti, sayim, eksik } = uret();
+const { cikti, sayim, eksik, ustune } = uret();
+for (const ileti of ustune) console.error(ileti);
 const hedef = dil => resolve(DEFTERLER, 'dil', `${dil}.json`);
 
 if (DOGRULA) {
-  let fark = 0;
+  let fark = ustune.length;
   for (const dil of DILLER) {
     const yeni = siraliJson(cikti[dil]);
     const eski = existsSync(hedef(dil)) ? readFileSync(hedef(dil), 'utf8') : '';
