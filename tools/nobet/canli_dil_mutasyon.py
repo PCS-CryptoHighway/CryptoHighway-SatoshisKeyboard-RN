@@ -31,6 +31,13 @@ M = [
     ("M17 K65 EN Daily Challenge", "src/sk/ekranlar/ilerleme/dil/en.json", '"page.dailyChallenge": "Daily Operation"', '"page.dailyChallenge": "Daily Challenge"'),
     ("M18 K65 TR Günlük Görev (operasyon)", "src/sk/ekranlar/ilerleme/dil/tr.json", '"daily.claim.title": "Günlük Operasyon Tamam"', '"daily.claim.title": "Günlük Görev Tamam"'),
     ("M19 K65 TR quest = operasyon", "src/sk/kabuk/dil/tr.json", '"sk.cekmece.daily.challenge": "GÜNLÜK OPERASYON"', '"sk.cekmece.daily.challenge": "GÜNLÜK OPERASYONLAR"'),
+    # Sanal $ satılmaz (Server tur 8 madde 5 ikizi)
+    ("M21 Şartlar §2 IAP ile edinilir", EN, "you receive it only free of charge:", "it can be acquired via in-app purchase or:"),
+    ("M22 TR Şartlar satın alınabilir", TR, "Asla satılmaz ve hiçbir satın alma", "Sanal $ satın alınabilir ve hiçbir satın alma"),
+    ("M23 EN buy more USD", EN, "Virtual $ is never sold; it comes free:", "Please buy more USD; it comes free:"),
+    ("M24 TR daha fazla USD alın", TR, "Sanal $ satılmaz, ücretsiz edinilir:", "Lütfen daha fazla USD alın:"),
+    ("M25 USD Packages", EN, '"usdLabel": "Virtual $ · free sources"', '"usdLabel": "USD Packages"'),
+    ("M26 yalnız oynayarak", "src/sk/ekranlar/magaza/dil/en.json", '"Virtual $ is earned in play and cannot be bought.', '"Virtual $ is earned only in play.'),
     ("M20 K65 EN DAILY OPS", "src/sk/kabuk/dil/en.json", '"sk.cip.daily.challenge": "DAILY OP"', '"sk.cip.daily.challenge": "DAILY OPS"'),
 ]
 

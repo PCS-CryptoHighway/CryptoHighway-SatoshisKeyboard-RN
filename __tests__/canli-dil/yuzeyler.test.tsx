@@ -84,10 +84,15 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
       expect(m).toContain('4. IN-GAME EXCHANGE AND FINANCIAL DISCLAIMERS');
       expect(hepsi).toContain('on live market data with virtual money (Live Data · Virtual $)');
       expect(m).toContain('Last Updated: 07.10.2026');
+      // Server tur 8: sanal $ asla satılmaz; ücretsiz kaynaklar tek tek (Şartlar §2).
+      expect(hepsi).toContain('virtual dollars (virtual $) and Gold. Virtual $ is the primary in-game currency. It is never sold');
+      expect(hepsi).not.toMatch(/acquire them via in-app purchases|\\"USD\\"/);
     } else {
       expect(m).toContain('4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR');
       expect(hepsi).toContain('canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $)');
       expect(m).toContain('Son Güncelleme: 07.10.2026');
+      expect(hepsi).toContain('sanal dolar (sanal $) ve Gold. Sanal $ birincil oyun-içi para birimidir. Asla satılmaz');
+      expect(hepsi).not.toMatch(/satın alma yoluyla edinebilirler/);
     }
     act(() => r.unmount());
   });
@@ -144,5 +149,12 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
   it('KARAR 65: günlük tahsil töreninin üst satırı oyuncunun dilinde (EN iOS ile aynı)', () => {
     expect(gunlukTorenUstu(false)).toBe(dil === 'tr' ? '◇  GÜNLÜK OPERASYON TAMAM  ◇' : '◇  DAILY OPERATION COMPLETE  ◇');
     expect(gunlukTorenUstu(true)).toBe('◇  FIRST DAILY CLAIM  ◇');
+  });
+
+  it('yetersiz sanal $ uyarısı: satın alma yok, ücretsiz kaynaklara yönlendirir', () => {
+    const yerel = (dil === 'tr' ? trYerel : enYerel) as { errors: { backend: Record<string, string> } };
+    const m = yerel.errors.backend.insufficientFundsUsd;
+    expect(m).toMatch(dil === 'tr' ? /Sanal \$ satılmaz, ücretsiz edinilir/ : /Virtual \$ is never sold; it comes free/);
+    expect(m).not.toMatch(/buy more|alın\./i);
   });
 });

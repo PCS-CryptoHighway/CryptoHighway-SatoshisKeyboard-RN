@@ -46,6 +46,23 @@ SLOGAN = ("Live Data · Virtual Money · Real Discipline", "Canlı Veri · Sanal
 SLOGAN_PARCASI = re.compile(r"real discipline|gerçek disiplin|virtual money ·|sanal para ·", re.I)
 ATLA_ANAHTAR = {"urun", "kararRef"}
 
+# SANAL $ SATILMAZ (Server tur 8 madde 5 ikizi; Reader 2026-10-07 "Şartlar §2'yi düzelt").
+# Ölçüldü: hiçbir ücretli ürün sanal $ vermez (Server `economy.service.ts` P1X_FORBIDDEN_SOURCES).
+# Sanal $'ı (eski adları USD / P1X dahil) satın alınabilir / edinilebilir gösteren, "daha fazla
+# USD al" diyen, "USD paketi" sunan ya da "yalnız oynayarak kazanılır" diye kaynakları
+# daraltan oyuncu dizesi 0. "cannot be bought / SATIN ALINAMAZ" serbest.
+PARA = r"(?:USD|P1X|virtual \$|virtual dollars?|sanal \$|sanal dolar)"
+SATIS_IDDIASI = re.compile(
+    rf"{PARA}[^.;]{{0,80}}\b(?:can|may) be (?:acquired|bought|purchased)"
+    rf"|\b(?:buy|purchase|get) more {PARA}"
+    rf"|{PARA} (?:Packages?|Paketleri|Paketi)\b"
+    rf"|{PARA}[^.;]{{0,80}}(?:satın alınabilir|satın alma yoluyla edin|edinilebilir)"
+    rf"|daha fazla {PARA} (?:alın|al\b|satın)"
+    r"|acquire them via in-app purchases"
+    r"|earned only (?:in|through) (?:play|gameplay)|yalnızca oynayarak kazanılır",
+    re.I,
+)
+
 
 def disarida(yol):
     return "__tests__/" in yol or ".test." in yol or yol.startswith("src/services/__contract__/")
@@ -192,7 +209,7 @@ def rol_bulgulari():
 
 
 def main():
-    yasak, cip, slogan, sayi = [], [], [], 0
+    yasak, cip, slogan, satis, sayi = [], [], [], [], 0
     for yer, s in oyuncu_dizeleri():
         sayi += 1
         if YASAK.search(s) or SIM_ROZET.search(s):
@@ -200,6 +217,8 @@ def main():
         for m in CIP.finditer(s):
             if m.group(0) not in CIP_IZINLI:
                 cip.append(yer)
+        if SATIS_IDDIASI.search(s):
+            satis.append(yer)
         if SLOGAN_PARCASI.search(s) and not any(k in s for k in SLOGAN):
             slogan.append(yer)
     if sayi < 5000:
@@ -207,12 +226,12 @@ def main():
     rol, cift = rol_bulgulari()
     if cift < 1000:
         bitir(KIRMIZI, f"canli_dil: yalnız {cift} EN/TR eş dize okundu — rol taraması kör (beklenen ≥ 1000)")
-    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + rol
+    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + [("sanal $ satılmaz", y) for y in satis] + rol
     if bulgu:
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
 
 
 if __name__ == "__main__":

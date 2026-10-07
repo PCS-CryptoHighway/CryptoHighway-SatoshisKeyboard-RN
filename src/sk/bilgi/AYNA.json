@@ -223,7 +223,7 @@
     },
     "icerik/wallet.icerik.json": {
       "ev": "Server",
-      "sha256": "1f8cdba65031163b77cc1a053b2461ab509d23f016ceb80184e7f12b44d93d0a",
+      "sha256": "7f04971bed8a14ef05bc41938f89563bb7e564dfdc27a4f002bde8e5f9e9443a",
       "sayfa": 12,
       "ayiklanan": [
         "urun",
@@ -233,7 +233,7 @@
     },
     "icerik-tr/wallet.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "3646c49f872fdf3583da2d4b9a0f7d5a079ba22f2e28a3f087fdfa77e1d0ad47",
+      "sha256": "ac96c6cc3af7eb7d7e7b20f509851a10b7939fff1acea8eb03571bad243a26bf",
       "sayfa": 12,
       "ayiklanan": [
         "urun",
