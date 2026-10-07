@@ -1,5 +1,53 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · RN canlı dil süpürmesi (dal `sk-canli-dil` ← `origin/sk` @ `d4d849d`, worktree `RN-canli-dil`; Opus 5.5 · High; orkestra dilimi) · **`sk`ye BİRLEŞMEDİ** · **birleşme sırası: önce Server `sk-canli-dil`**
+
+Dayanak: Reader 2026-10-06 aynen *"Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime"* + plan §0.3 satır 31 "Canlı dil" + Reader 10-07 "ilerle … paralel". Server referansı `origin/sk-canli-dil` **c0b28586** (kanonik biçimler oradan). Kardeşler: `../IOS` = `origin/sk` · `../Server` = `origin/sk` **935f55a2**. `node_modules` = `RN-dalga8`den APFS klonu (`package.json`/`yarn.lock` aynı).
+
+**Tarama (önce):** `src/` + `App.tsx` + `android/` + `app.json`, oyuncu dizesi. Orkestranın `src/hook/*` başlangıç listesindeki isabetlerin **hepsi `staleTime`** (react-query kod adı, oyuncuya gitmez) — değişiklik yok. Gerçek isabetler:
+
+| Yüzey | Önce | Sonra | Commit |
+|---|---|---|---|
+| Kullanım Şartları + Gizlilik (EN/TR, `locales/*.json`) | 7+7 yer "simulation / simulated / SİMÜLASYONU / simüle / simülasyon" | Server'ın aynı turdaki sözü: "on live market data with virtual money (Live Data · Virtual $)" / "canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $)", "IN-GAME EXCHANGE" / "OYUN İÇİ BORSA", "game data" / "oyun verileri", "run the game" / "oyunu çalıştırmak". **Madde, hak, yükümlülük, veri kategorisi eklenmedi/çıkmadı.** Son Güncelleme 07.10.2026 | `db21ca8` |
+| Activity kartı (`activity.cryptoMarketCard.description`) | "Live data · virtual $" / "Canlı veri · sanal $" | çip rolü kanonik: **Live Data · Virtual $** / **Canlı veri · Sanal $** | `db21ca8` |
+| İlk açılış uyarısı YEDEĞİ (`disclaimer.ayna.json`) | priceTag **Simulated / Simüle**, footer "Simulated prices…" / "…simüledir", OFFLINE maddesinde inkâr cümlesi, TR başlık "Canlı Veri" | `ayna.mjs` Server `sk-canli-dil`den **bayt bayt**: priceTag Live Data · Virtual $ / Canlı veri · Sanal $, footer "Live prices, virtual money…" / "Canlı fiyatlar, sanal para…" | `29dc220` |
+| ⓘ aynası (`src/sk/bilgi`) | landing başlığı "Live data · Virtual $"; TR arcade/bar/council/inventory/wallet "Günlük Seri / seri" | `bilgi-ayna.mjs` Server `sk-canli-dil`den: **Live Data · Virtual $**; TR **Daily Streak** (KARAR 60) | `3ab216e` |
+| Onboarding 1. sayfa konum satırı (`rehber/dil`) | "Real prices. Virtual money. Real discipline." / "Gerçek fiyatlar. Sanal para. Gerçek disiplin." | kanonik slogan **Live Data · Virtual Money · Real Discipline** / **Canlı Veri · Sanal Para · Gerçek Disiplin** (Server landing `position` ile aynı rol) | `ad28a2b` |
+| SIM rozeti · "· sim" eki | RN'de **0** (ölçüldü) | — | — |
+
+**Karar (KARAR 16 — Strategic Marketing, tam yol; Server tur 4 ile aynı üç pasaj, bu oturumda diskten açıldı):**
+1. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/Live Call Recordings /Student Q&A/COPY DOMINATION CALLS/Replay COPY DOMINATION CALL # 11 - Home Page Design/02-ALTYAZI.md` [2850–2880 sn] — ad ne olduğunu söylemezse okuru şaşırtır → başlık ve cümle ne olduğunu söyler ("IN-GAME EXCHANGE", "live market data with virtual money").
+2. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/5 - Advanced Persuasion/Writing for Influence/Create "Effects" In the Mind Of Your Reader/LIVE BEGINNER CALLS #7 - HOW THEY THINK ABOUT THEIR PROBLEMS/02-ALTYAZI-ASR-SES.vtt` [00:44:09–00:44:20] — okurun dili → oyuncunun ekranda gördüğü söz (Live Data · Virtual $ / Canlı veri · Sanal $) Şartlar'da da aynı; slogan tek biçim.
+3. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/5 - Advanced Persuasion/Writing for Influence/The Winner's Writing Process/Get clarity FIRST/02-ALTYAZI.md` satır 16 — açıklık; amaç (gerçek para yok, hak yok) kelimesi kelimesine korunur, yalnız ad değişir.
+
+**Nöbet (yeni):** `tools/nobet/canli_dil.py` (Server `tests/sk/canli-dil.test.ts` ikizi; `nobetler.sh`e girdi) — her JSON dizesi + her TS/TSX dize sabiti ve JSX metni (yorum ve kod adı hariç: `staleTime`, `BAYATLIK_MS` oyuncu dizesi değil); yasak: simulated/simulation/simülasyon/simüle/SİMÜL/demo/stale/bayat/replayed price/SIM rozeti/· sim eki; çip yalnız dört kanonik biçim; slogan parçası → kanonik slogan birebir. **İstisnalar (dar):** testler · `src/services/__contract__/` (sunucu sözleşme defteri) · ⓘ `urun`/`kararRef` (inşaatçı notu; tipte yok, ekrana düşmez — Server'la aynı). Eski `simulated_yok.py` kalır (eksiltme yok; yenisi onu kapsar). Kör tarama korkuluğu: < 5.000 dize okunursa 🔴.
+
+**Kanıt:**
+- `canli_dil` 🟢 **47.485 oyuncu dizesi**, isabet 0 · mutasyon `tools/nobet/canli_dil_mutasyon.py` **12/12 öldü** (EN/TR Şartlar, TR büyük İ, yedek priceTag + TR "bayat", TSX SIM, JSX STALE, ⓘ "replayed price", çip harfi, eski slogan, "· sim", demo), git status temiz.
+- Render kanıtı `__tests__/canli-dil/yuzeyler.test.tsx` **8/8** (Şartlar + Gizlilik tüm bölümler, ilk açılış uyarısı yedekten, Onboarding konum satırı; EN + TR); TR Şartlar başlığı eski söze dönünce **1 kırık** (mutasyon).
+- Tam filo `SK_AYNA_SERVER=../Server-canli-dil AD_TARAMASI=… bash tools/nobetler.sh` → **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 · `sanal_dolar` P1X 8 — taban) · ⚪ 1 (`yol_paritesi` openapi.json yok — taban). tsc **0** · jest **2094/2103 geçti, kırık 0** (+ yeni 8).
+- `rehber/dil/uret.mjs` üstüne yazmasının kapanışı: iOS kopyasında konum satırı kanonik yapılınca `--dogrula` 🔴 "kapandı — sil" (kanıtlandı, kopya scratchpad'de).
+- Ad taraması: dal farkı + commit kimliği/mesajı **0**.
+
+**Deneyim kabulü (değişen yüzey × dört başlık):** RN'i çalıştıracak hedef yok — `ios/` 09-21'de silindi, Android AVD yok → **RN karesi ölçülemedi**; yerine render testi metni çizilmiş ağaçtan okur. M0 aynı ekran kareleri: `karne/canli-dil/m0-uyari.png` (M0 başlık "Live Data · Virtual $" = RN) · `karne/canli-dil/m0-logo-slogan.png` (M0 slogan "LIVE DATA · VIRTUAL MONEY · REAL DISCIPLINE" = RN konum satırı).
+
+| Yüzey | Animasyon/efekt | Ses/haptik | Anatomi + M0 | Oynanış |
+|---|---|---|---|---|
+| Şartlar / Gizlilik | değişmedi (statik liste) | yok, değişmedi | bölüm sayısı 10/7 aynı, başlık uzunluğu ±3 harf; M0'da bu ekranın içeriği yok (yalnız bağlantı) | yok — yasal okuma |
+| İlk açılış uyarısı (yedek) | değişmedi (kod dokunulmadı) | değişmedi | başlık M0 ile birebir; gövde Server'ın 2.0 metni | kabul akışı aynı (render testi `sk-yasal-kabul`) |
+| ⓘ sayfaları (6 grup) | değişmedi | değişmedi | yalnız metin; sayfa sayısı 146 aynı | yok |
+| Onboarding 1. sayfa | değişmedi | değişmedi | satır uzunluğu 44 → 43 harf (taşma riski yok); M0 slogan satırıyla aynı söz | yok |
+| Activity kart açıklaması | değişmedi | değişmedi | yalnız harf büyüklüğü | yok |
+Ses/haptik/animasyon cihazda **ölçülemedi** (hedef yok); kod tarafında bu dalda hiçbir bileşen, stil, ses ya da zamanlama satırı değişmedi (`git diff origin/sk --stat`: yalnız JSON, araç, test).
+
+**Açık istisnalar (kendiliğinden kapanır):**
+| İstisna | Neden | Kapanış |
+|---|---|---|
+| `SK_AYNA_SERVER` ile eşitlenmiş iki ayna (`uyanis/yasal`, `bilgi`) | Server `sk-canli-dil` henüz `sk`de değil; varsayılan `../Server` (sk) ile `sk_uyanis_ayna` + `sk_kabuk_sozlesme` 🔴 | Server `sk-canli-dil` → `sk` birleşince varsayılanla 🟢; **RN bu daldan önce birleşmez** |
+| `rehber/dil/uret.mjs` › `AYNA_USTUNE['onboarding.s1.position']` | iOS `Localizable.strings` hâlâ eski satır | iOS kanonik slogana geçince `--dogrula` 🔴 → satır silinir |
+
+**Ölçülen, dokunulmadı (madde içeriği — Reader / ayrı karar):** RN Şartlar §2 "USD … can be acquired via in-app purchases" ↔ feragat "Virtual $ is never sold" çelişiyor; bu bir **madde içeriği** farkı (söz değil) → madde değişikliği hukuki metin, Reader'da. iOS `onboarding.s1.position` eski slogan → iOS dilimi.
+
 ## 2026-10-03 · RN-8 — aynalar iOS d1ebb994 (TF 2009 birleşimi) + Server 935f55a2 (Train-2 + TR onayı 4)'ya (dal `sk-dalga8` ← `origin/sk-dalga7` @ `7ff3ba9`, worktree `RN-dalga8`; Opus 5.5 · High; orkestra dilimi, yalnız ayna — elle metin yok) · **`sk`ye BİRLEŞMEDİ** (orkestra)
 
 Taban ölçümü (`--hizli`): 🔴 1 `sk_kabuk_sozlesme` → `dil-cikar.mjs` "tr.json iOS ile uyuşmuyor"; üretici taraması: `dil-cikar` + `bilgi-ayna` 🔴, öteki 18 🟢. Kardeşler: `../IOS` = `origin/sk` **d1ebb994** · `../Server` = `origin/sk` **935f55a2** (ölçüm boyunca sabit). `node_modules` = `RN-dalga7`den APFS klonu (`package.json`/`yarn.lock` aynı).
