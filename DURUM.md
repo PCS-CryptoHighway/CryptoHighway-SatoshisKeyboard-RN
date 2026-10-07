@@ -17,7 +17,7 @@
 **Kanıt:** üreticiler `--dogrula` 6/6 🟢 · tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · tsc 0 · jest **2104/2113, kırık 0** · `src` kod (.ts/.tsx) değişikliği 0 · ad taraması 0.
 **Deneyim:** yalnız metin; animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda **ölçülemedi** (RN hedefi yok) · anatomi: çip "DAILY OP" 15 → 8 harf (kısaldı), çekmece "DAILY OPERATION" +0; M0 taslakta aynı ad DAILY OP / DAILY OPERATION geçiyor (2× "DAILY CHALLENGE" M0'nun eski çipi) · oynanış etkisi yok.
 
-**Açık istisnalar (+):** `tools/dil-ustune.mjs` 23 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır.
+**Açık istisnalar (+):** `tools/dil-ustune.mjs` 20 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır.
 
 ## 2026-10-07 · RN canlı dil süpürmesi (dal `sk-canli-dil` ← `origin/sk` @ `d4d849d`, worktree `RN-canli-dil`; Opus 5.5 · High; orkestra dilimi) · **`sk`ye BİRLEŞMEDİ** · **birleşme sırası: önce Server `sk-canli-dil`**
 
