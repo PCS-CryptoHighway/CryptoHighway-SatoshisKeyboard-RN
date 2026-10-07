@@ -62,7 +62,7 @@ export const AlarmSeridi: React.FC<{ alarm: Balina | null; ticker: string; simdi
         <>
           <PRozet
             testID="sk-manip-alarm"
-            metin={`${alarm.movePct >= 0 ? piyasaT('sk.m3.piyasa.alarm.alim', 'WHALE BUY') : piyasaT('sk.m3.piyasa.alarm.satim', 'WHALE SELL')} ${ticker} ${B.oranYuzde(alarm.movePct)}`}
+            metin={`${alarm.movePct >= 0 ? piyasaT('sk.m3.piyasa.alarm.alim', 'WHALE BUY') : piyasaT('sk.m3.piyasa.alarm.satim', 'WHALE SELL')} ${ticker} ${B.oranYuzde(alarm.movePct, seciliParaDili())}`}
             renk={alarm.movePct >= 0 ? t.renk.amber : t.renk.zarar}
             nokta
           />
@@ -121,10 +121,10 @@ export const EnstrumanSeridi: React.FC<{ enstrumanlar: Enstruman[]; seciliId: st
               </View>
               <View style={stiller.satir6}>
                 <PYazi rol="etiket" renk={t.renk.soluk} rakam>
-                  {B.dolarFiyat(e.priceUsd)}
+                  {B.dolarFiyat(e.priceUsd, seciliParaDili())}
                 </PYazi>
                 <PYazi rol="satirMetni" renk={oranRengi(t.renk, e.change1h)} rakam>
-                  {B.oranYuzde(e.change1h)}
+                  {B.oranYuzde(e.change1h, seciliParaDili())}
                 </PYazi>
               </View>
             </Pressable>
@@ -171,7 +171,7 @@ const BalinaBandi: React.FC<{ alarm: Balina; ticker: string }> = ({ alarm, ticke
           </PYazi>
         </View>
         <PYazi rol="buyukDeger" renk={renk} rakam>
-          {B.oranYuzde(alarm.movePct)}
+          {B.oranYuzde(alarm.movePct, seciliParaDili())}
         </PYazi>
       </View>
     </View>
@@ -197,7 +197,7 @@ export const PiyasaKarti: React.FC<{
       <View style={stiller.satir8}>
         {pumping ? <PIkon ad="flame.fill" boy={18} renk={t.renk.kor} /> : null}
         {dumping ? <PIkon ad="bolt.slash.fill" boy={18} renk={t.renk.zarar} /> : null}
-        <PDeger testID="sk-manip-fiyat" metin={B.dolarFiyat(detay?.curve.priceUsd ?? e.priceUsd)} />
+        <PDeger testID="sk-manip-fiyat" metin={B.dolarFiyat(detay?.curve.priceUsd ?? e.priceUsd, seciliParaDili())} />
         <View style={stiller.bosluk} />
         <View style={stiller.sagaYasli}>
           <View style={stiller.satir4}>
@@ -205,7 +205,7 @@ export const PiyasaKarti: React.FC<{
               {piyasaT('sk.m3.piyasa.grafik.1sa', '1H')}
             </PYazi>
             <PYazi rol="satirMetni" renk={oranRengi(t.renk, e.change1h)} rakam>
-              {B.oranYuzde(e.change1h)}
+              {B.oranYuzde(e.change1h, seciliParaDili())}
             </PYazi>
           </View>
           <View style={stiller.satir4}>
@@ -213,7 +213,7 @@ export const PiyasaKarti: React.FC<{
               {piyasaT('sk.m3.piyasa.grafik.5dk', '5M')}
             </PYazi>
             <PYazi rol="satirMetni" renk={oranRengi(t.renk, change5m)} rakam>
-              {B.oranYuzde(change5m)}
+              {B.oranYuzde(change5m, seciliParaDili())}
             </PYazi>
           </View>
         </View>
@@ -306,17 +306,17 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
           {`${yonMetni(p.side === 'long')} ${B.ticker(ticker)}`}
         </PYazi>
         <PYazi rol="etiket" renk={t.renk.soluk} rakam>
-          {`${B.kaldirac(p.leverage)} · ${dolarMetni(p.marginUsd, seciliParaDili())}`}
+          {`${B.kaldirac(p.leverage, seciliParaDili())} · ${dolarMetni(p.marginUsd, seciliParaDili())}`}
         </PYazi>
         <View style={stiller.bosluk} />
         <PDeger metin={isaretliDolar(pnl, seciliParaDili())} renk={pnlRengi(t.renk, pnl)} />
       </View>
-      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.giris', 'ENTRY')} deger={B.dolarFiyat(p.entry)} />
-      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.mark', 'MARK')} deger={p.markPrice !== null ? B.dolarFiyat(p.markPrice) : '—'} />
-      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.liq', 'LIQUIDATION')} deger={B.dolarFiyat(p.liq)} renk={t.renk.zarar} />
+      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.giris', 'ENTRY')} deger={B.dolarFiyat(p.entry, seciliParaDili())} />
+      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.mark', 'MARK')} deger={p.markPrice !== null ? B.dolarFiyat(p.markPrice, seciliParaDili()) : '—'} />
+      <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.liq', 'LIQUIDATION')} deger={B.dolarFiyat(p.liq, seciliParaDili())} renk={t.renk.zarar} />
       <PSatir
         etiket={piyasaT('sk.m3.piyasa.pozisyon.bedel', 'COST')}
-        deger={`${B.adet(p.gold)} ${piyasaT('sk.birim.gold', 'gold')}`}
+        deger={`${B.adet(p.gold, seciliParaDili())} ${piyasaT('sk.birim.gold', 'gold')}`}
       />
       <PIkincilTus testID={`sk-manip-kapat-${p.id}`} metin={piyasaT('sk.m3.piyasa.pozisyon.kapat', 'CLOSE')} yukleniyor={yukleniyor} bas={kapat} />
     </View>
@@ -369,11 +369,11 @@ const Kademe: React.FC<{ k: DefterKademesi; oran: number; alis: boolean }> = ({ 
         <View style={[stiller.kademeCubuk, { width: `${Math.max(0.5, oran * 100)}%`, backgroundColor: renk }]} />
       </View>
       <PYazi rol="satirMetni" renk={renk} rakam>
-        {B.fiyat(k.price)}
+        {B.fiyat(k.price, seciliParaDili())}
       </PYazi>
       <View style={stiller.bosluk} />
       <PYazi rol="satirMetni" renk={t.renk.soluk} rakam>
-        {B.adet(k.size)}
+        {B.adet(k.size, seciliParaDili())}
       </PYazi>
     </View>
   );
@@ -405,7 +405,7 @@ export const DefterKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
           )}
           <View style={[stiller.orta, { borderColor: t.renk.cizgi }]}>
             <PYazi testID="sk-manip-egri-fiyati" rol="satirMetni" renk={t.renk.vurgu} rakam kalin>
-              {B.dolarFiyat(d.curvePriceUsd)}
+              {B.dolarFiyat(d.curvePriceUsd, seciliParaDili())}
             </PYazi>
             <PYazi rol="etiket" renk={t.renk.soluk}>
               {piyasaT('sk.m3.piyasa.defter.egri', 'CURVE')}
@@ -413,7 +413,7 @@ export const DefterKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
             <View style={stiller.bosluk} />
             {d.spread !== null ? (
               <PYazi rol="etiket" renk={t.renk.soluk} rakam>
-                {`${piyasaT('sk.m3.piyasa.defter.makas', 'SPREAD')} ${B.oranYuzde(d.spread, 2)}`}
+                {`${piyasaT('sk.m3.piyasa.defter.makas', 'SPREAD')} ${B.oranYuzde(d.spread, seciliParaDili(), 2)}`}
               </PYazi>
             ) : null}
           </View>
@@ -462,7 +462,7 @@ export const DefterKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
             <View key={e.id} style={stiller.satir6}>
               <PRozet metin={tarafMetni(e.side === 'BUY')} renk={e.side === 'BUY' ? t.renk.veri : t.renk.zarar} bicim="ciplak" />
               <PYazi rol="satirMetni" renk={t.renk.metin} rakam style={stiller.esnek}>
-                {`${B.adet(e.remaining)} @ ${B.dolarFiyat(e.price)}`}
+                {`${B.adet(e.remaining, seciliParaDili())} @ ${B.dolarFiyat(e.price, seciliParaDili())}`}
               </PYazi>
               <Pressable
                 testID={`sk-manip-emir-iptal-${e.id}`}
@@ -507,7 +507,7 @@ export const SeritKarti: React.FC<{ rows: SeritSatiri[] }> = ({ rows }) => {
                 {an ? B.saat(an) : '—'}
               </PYazi>
               <PYazi rol="satirMetni" renk={r.side === 'buy' ? t.renk.veri : t.renk.zarar} rakam>
-                {B.fiyat(r.price)}
+                {B.fiyat(r.price, seciliParaDili())}
               </PYazi>
               <View style={stiller.bosluk} />
               <PYazi rol="satirMetni" renk={t.renk.soluk} rakam>

@@ -5,7 +5,6 @@
 import * as B from '../bicim';
 import { isaretli, metin } from '../../para/sanalDolar';
 
-const E = '−';
 
 // Sanal $ tutarı bu dosyada DEĞİL (KARAR 52 R1): tek modül, `dil` zorunlu.
 // Eski `−` (U+2212) eksi ve sıfırda işaretsiz `isaretliDolar` kuralla değişti:
@@ -39,41 +38,57 @@ describe('sanal $ (piyasa yüzeyleri tek modülden)', () => {
   });
 });
 
+// KARAR 52 (i) · R-K6: yüzde, fiyat, adet, kaldıraç tek biçimleyiciden (`sayi.ts`), dil zorunlu,
+// eksi ASCII `-` (U+2212 kalktı), TR `%` önde.
 describe('yüzde (oran girdisi)', () => {
   it.each([
-    [0.052, '+5.2%'],
-    [-0.0004, '0.0%'],
-    [-0.12, `${E}12.0%`],
-    [0, '0.0%'],
-  ])('oranYuzde(%p) = %p', (o, beklenen) => expect(B.oranYuzde(o)).toBe(beklenen));
-  it('iki basamak (makas)', () => expect(B.oranYuzde(0.01234, 2)).toBe('+1.23%'));
+    [0.052, '+5.2%', '+%5,2'],
+    [-0.0004, '0.0%', '%0,0'],
+    [-0.12, '-12.0%', '-%12,0'],
+    [0, '0.0%', '%0,0'],
+  ])('oranYuzde(%p) = %p · %p', (o, en, tr) => {
+    expect(B.oranYuzde(o, 'en')).toBe(en);
+    expect(B.oranYuzde(o, 'tr')).toBe(tr);
+  });
+  it('iki basamak (makas)', () => expect(B.oranYuzde(0.01234, 'tr', 2)).toBe('+%1,23'));
+  it('U+2212 yok', () => expect(B.yuzde(-3, 'en')).not.toContain('−'));
 });
 
-describe('fiyat (fmtPrice: küçüldükçe basamak artar)', () => {
+describe('fiyat (hane fiyatBasamagi — KARAR 52 i)', () => {
   it.each([
-    [1234.5678, '1,234.57'],
-    [12.34567, '12.346'],
-    [0.123456, '0.1235'],
-    [0.00345678, '0.003457'],
-    [0.0000345678, '0.00003457'],
-  ])('fiyat(%p) = %p', (p, beklenen) => expect(B.fiyat(p)).toBe(beklenen));
+    [1234.5678, '1,234.57', '1.234,57'],
+    [12.34567, '12.346', '12,346'],
+    [0.123456, '0.12346', '0,12346'],
+    [0.00345678, '0.00345678', '0,00345678'],
+    [0.0000345678, '0.00003457', '0,00003457'],
+  ])('fiyat(%p) = %p · %p', (p, en, tr) => {
+    expect(B.fiyat(p, 'en')).toBe(en);
+    expect(B.fiyat(p, 'tr')).toBe(tr);
+  });
   it('dolarFiyat ve ticker', () => {
-    expect(B.dolarFiyat(0.0000345678)).toBe('$0.00003457');
+    expect(B.dolarFiyat(0.0000345678, 'en')).toBe('$0.00003457');
+    expect(B.dolarFiyat(-0.5, 'tr')).toBe('-$0,50000');
     expect(B.ticker('HASH')).toBe('$HASH');
   });
 });
 
 describe('adet · bps · kaldıraç · önce · saat', () => {
   it('adet: ≥100 bir basamak, küçükse iki', () => {
-    expect(B.adet(1234.56)).toBe('1,234.6');
-    expect(B.adet(12.345)).toBe('12.35');
+    expect(B.adet(1234.56, 'en')).toBe('1,234.6');
+    expect(B.adet(1234.56, 'tr')).toBe('1.234,6');
+    expect(B.adet(12.345, 'en')).toBe('12.35');
+    expect(B.adet(-12.345, 'tr')).toBe('-12,35');
   });
   it('bps', () => {
-    expect(B.bps(100)).toBe('1%');
-    expect(B.bps(150)).toBe('1.5%');
-    expect(B.bps(1000)).toBe('10%');
+    expect(B.bps(100, 'en')).toBe('1%');
+    expect(B.bps(150, 'en')).toBe('1.5%');
+    expect(B.bps(150, 'tr')).toBe('%1,5');
+    expect(B.bps(1000, 'tr')).toBe('%10');
   });
-  it('kaldıraç', () => expect(B.kaldirac(1)).toBe('1.0×'));
+  it('kaldıraç (KARAR 62: sonda ASCII x, × yok)', () => {
+    expect(B.kaldirac(1, 'en')).toBe('1.0x');
+    expect(B.kaldirac(1, 'tr')).toBe('1,0x');
+  });
   it.each([
     [4, '4s'],
     [240, '4m'],
