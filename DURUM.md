@@ -1,5 +1,20 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · Server tur 5 listesi (456b698c) ile karşılaştırma — commit `ea0d140` (aynı dal)
+
+Orkestra Server tur 5'in RN listesini iletti; satır satır ölçüldü:
+| Liste maddesi | Durum |
+|---|---|
+| defterler tr :8/19/37/253 · ilerleme :135 · sefer :48 + slot/road · Hunt | `0cf55d5`'te yapılmıştı ✓ |
+| ⓘ council :24 + KARAR 60 ⓘ (bar · council · inventory) | `3ab216e` (Server aynası) ✓ · tur 5'e yeniden aynalandı: **fark 0** |
+| uyanış `uyanis.arcade.seri` | `0cf55d5` ✓ (aynası tur 5'e karşı 🟢) |
+| `page.dailyChallenge` · `daily.claim.title` · `streak.tut.streak.1` | `0cf55d5` ✓ · `daily.op.*` zaten DAILY OPERATION / GÜNLÜK OPERASYON / DAILY OP / GÜNLÜK OP (ölçüldü, değişiklik yok) |
+| görev şeridi anahtarları (EN DAILY QUESTS) | RN'de bu anahtarlar **yok** (ölçüldü: `activity.quest.dailyOps` · `pulse.source.questBoard` · `quest.dailyOpsCleared` 0) |
+| `durum.ts:233` tören satırı | **YENİ:** sabit EN "◇  DAILY OPERATION COMPLETE  ◇" TR oyuncuya da EN gidiyordu → `gunlukTorenUstu` = `daily.claim.title` dile duyarlı büyük harf; EN bayt bayt aynı (iOS `DailyChallengeViewModel.swift:137-138` ile), TR **◇  GÜNLÜK OPERASYON TAMAM  ◇**. "FIRST DAILY CLAIM" kararın dışında, EN kalır. Test EN+TR; sabite dönünce 1 kırık. ⚠ iOS hâlâ sabit EN (iOS dilimine) |
+| ⓘ `ch` + ajan aynası | RN'de **yok**: `bilgi-ayna.mjs` grupları `ch` ve ajanı içermez, RN ajan istemcisi yok (ölçüldü) — aynalanacak şey yok |
+
+Kanıt: tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · jest **2106/2115, kırık 0** · tsc 0 · eslint (değişen dosyalar) 0 · ad taraması 0. Deneyim: tören satırı metni değişti; animasyon/ses/haptik kodu aynı, cihazda ölçülemedi (RN hedefi yok); TR satır 3 harf kısa.
+
 ## 2026-10-07 · RN rol dilimi 3 — KARAR 60 · 64 · 65 (aynı dal `sk-canli-dil`, commit `0cf55d5`; orkestra; kaynak `KARAR-NOTU-ROL-3-2026-10-07.md` §5 RN kısmı)
 
 | KARAR | RN'de değişen (TR, aksi yazmadıkça) |
