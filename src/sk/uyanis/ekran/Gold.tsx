@@ -11,6 +11,7 @@ import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { skT } from '../../kabuk/dil';
 import { servisler, useUyanisServis } from '../servis/servisler';
 import { tamSayi } from '../cekirdek/bicim';
+import { seciliParaDili } from '../../para/sanalDolar';
 import { fx } from '../../fx/fx';
 import { UYazi, r } from './parcalar';
 
@@ -27,9 +28,9 @@ export const GoldSayaci: React.FC<{ cerceve: (k: Kutu) => void }> = ({ cerceve }
       onLayout={() => ref.current?.measureInWindow((x, y, w, h) => cerceve({ x, y, w, h }))}
       style={[s.cip, { backgroundColor: c.kart, borderColor: c.soluk }]}
       accessible
-      accessibilityLabel={`${tamSayi(gold)} ${skT('sk.birim.gold', 'gold')}`}
+      accessibilityLabel={`${tamSayi(gold, seciliParaDili())} ${skT('sk.birim.gold', 'gold')}`}
     >
-      <UYazi rol="satirMetni" renk={c.metin} mono tekSatir>{`${tamSayi(gold)} ${skT('sk.birim.gold', 'gold')}`}</UYazi>
+      <UYazi rol="satirMetni" renk={c.metin} mono tekSatir>{`${tamSayi(gold, seciliParaDili())} ${skT('sk.birim.gold', 'gold')}`}</UYazi>
       <SkBilgiDugmesi kimlik="bar.gold" />
     </View>
   );

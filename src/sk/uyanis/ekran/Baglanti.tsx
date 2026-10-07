@@ -26,6 +26,7 @@ import { useUyanisServis } from '../servis/servisler';
 import type { CuzdanDurumu, CuzdanSaglayici } from '../servis/tipler';
 import { CUZDAN_HATA_METNI } from '../cekirdek/kurallar';
 import { tamSayi } from '../cekirdek/bicim';
+import { seciliParaDili } from '../../para/sanalDolar';
 import { KIMLIK, glitch, kimlikHarfi } from '../cekirdek/yazim';
 import { ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
@@ -49,7 +50,7 @@ export const BaglantiKarti: React.FC<{ akis: UyanisAkisi; bilgiAcik: (acik: bool
   useEffect(() => {
     if (vurus !== 'connect') setSheet(false); // bağlanınca sheet kapanır
   }, [vurus]);
-  const alt = ut('uyanis.baglanti.alt') + (gold != null ? ' · ' + utf('uyanis.baglanti.gold', tamSayi(gold)) : '');
+  const alt = ut('uyanis.baglanti.alt') + (gold != null ? ' · ' + utf('uyanis.baglanti.gold', tamSayi(gold, seciliParaDili())) : '');
   return (
     <Kart cerceve={c.vurgu}>
       <View style={s.dikey8}>
@@ -193,7 +194,7 @@ export const KimlikSahnesi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
       </View>
       {gold != null && (
         <View style={s.satir6}>
-          <UYazi rol="satirMetni" renk={c.soluk}>{utf('uyanis.kimlik.gold', tamSayi(gold))}</UYazi>
+          <UYazi rol="satirMetni" renk={c.soluk}>{utf('uyanis.kimlik.gold', tamSayi(gold, seciliParaDili()))}</UYazi>
           <SkBilgiDugmesi kimlik="bar.gold" />
         </View>
       )}
