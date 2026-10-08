@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sayı biçimi mutasyon koşusu (R-K6, 2026-10-07; elle koşulur, nöbet değil).
+"""Sayı biçimi mutasyon koşusu (R-K6 2026-10-07 · R-K6b 2026-10-08; elle koşulur, nöbet değil).
 
 Nöbet: `src/sk/sayi/__tests__/sayi.test.ts` (Server vektör aynası, Intl ölçümü,
 eksen JS, iki grafik sayfasının davranışı) + bicim kopyalarının testleri.
@@ -31,10 +31,38 @@ M = [
     ("M12 canlı fiyat TR'de en-US", "src/sk/terminal/SkPazarListesi.tsx", "metin={hal === 'canli' && fiyat !== null ? fiyatIkiHane(fiyat, seciliParaDili()) : '—'}", "metin={hal === 'canli' && fiyat !== null ? fiyatIkiHane(fiyat, 'en') : '—'}", ["src/sk/terminal/__tests__/kok.test.tsx"]),
     ("M13 uyanış yüzdesi U+2212", "src/sk/uyanis/cekirdek/bicim.ts", "export const yuzde = (n: number, dil: SayiDili, basamak = 2): string => yuzdeMetni(n, dil, basamak);", "export const yuzde = (n: number, dil: SayiDili, basamak = 2): string => yuzdeMetni(n, dil, basamak).replace('-', '\\u2212');", ["__tests__/sk-uyanis/cekirdek.test.ts"]),
     ("M14 CH 1.3 tam kaldıraca ondalık", SY, "kaldiracMetni(x, dil, Number.isInteger(x) ? 0 : 1);", "kaldiracMetni(x, dil, 1);", T_SAYI),
+    # ── R-K6b (2026-10-08): kalan en-US modüller ──
+    ("M15 kısa sayı TR harfi EN", SY, "return { en, tr: ['', '\\u00A0B', '\\u00A0Mn', '\\u00A0Mr', '\\u00A0Tn', ...en.slice(5)] };", "return { en, tr: en };", T_SAYI),
+    ("M16 dize sayı TR binliği virgül", SY, "+ grupla(tam.replace(/^0+(?=\\d)/, ''), binlik) + (kesir ? ondalik + kesir : '');\n};\n\n// ── RN", "+ grupla(tam.replace(/^0+(?=\\d)/, ''), ',') + (kesir ? ondalik + kesir : '');\n};\n\n// ── RN", T_SAYI),
+    ("M17 lonca kısa sayı dilsiz", "src/sk/ekranlar/lonca/bicim.ts", "kisaSayiMetni(sayi, dil);", "kisaSayiMetni(sayi, 'en');", ["src/sk/ekranlar/lonca/__tests__/hesap.test.ts"]),
+    ("M18 Order Hub puanı TR'de en-US", "src/sk/ekranlar/lonca/orders/OrderHubEkrani.tsx", "kisaSayi(me.points, seciliParaDili())", "kisaSayi(me.points, 'en')", ["src/sk/ekranlar/lonca/__tests__/orders.test.tsx"]),
+    ("M19 sezon tam sayı en-US", "src/sk/ekranlar/sezon/bicim.ts", "tamSayiMetni(n, dil);", "tamSayiMetni(n, 'en');", ["src/sk/ekranlar/sezon/__tests__/saf.test.ts"]),
+    ("M20 HXP çubuğu dilsiz", "src/sk/ekranlar/sezon/gecis.ts", "kesin(p.xpForNextTier, sezonDili())", "kesin(p.xpForNextTier, 'en')", ["src/sk/ekranlar/sezon/__tests__/ekranlar.test.tsx"]),
+    ("M21 mağaza Gold adedi en-US", "src/sk/ekranlar/magaza/kurallar.ts", "sayiMetni(Math.trunc(Number(miktar) || 0), dil, { max: 0 });", "sayiMetni(Math.trunc(Number(miktar) || 0), 'en', { max: 0 });", ["__tests__/sk-magaza/kurallar.test.ts"]),
+    ("M22 Gold sekmesi dilsiz", "src/sk/ekranlar/magaza/GoldSekmesi.tsx", "miktar={`${miktarBicimi(s.amount, magazaDili())} GOLD`}", "miktar={`${miktarBicimi(s.amount, 'en')} GOLD`}", ["__tests__/sk-magaza/ekran.test.tsx"]),
+    ("M23 kariyer skoru TR'de en-US", "src/sk/ekranlar/ayarlar/Istatistik.tsx", "tumZamanSkoru(skor, seciliParaDili())", "tumZamanSkoru(skor, 'en')", ["src/sk/ekranlar/ayarlar/__tests__/ekranlar.test.tsx"]),
+    ("M24 drop oranı TR'de % sonda", "src/sk/ekranlar/ilerleme/kurallar.ts", "const yuzde = (govde: string) => (dil === 'tr' ? `%${govde}` : `${govde}%`);", "const yuzde = (govde: string) => `${govde}%`;", ["src/sk/ekranlar/ilerleme/__tests__/kurallar.test.ts"]),
+    ("M25 Daily çarpanı önde ×", "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx", "{carpanMetni(m.bonusMultiplier, dilKodu())}", "{`×${carpanMetni(m.bonusMultiplier, dilKodu()).slice(0, -1)}`}", ["src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx"]),
+    ("M26 Proving fiyatı TR ayraç kaybı", "src/sk/ekranlar/defterler/ortak/bicim.ts", "${grupla(tam || '0', dil)}${ondalik}${kesir2}", "${grupla(tam || '0', 'en')}.${kesir2}", ["__tests__/sk-defterler/proving.test.tsx"]),
+    ("M27 Proving oranı EN'de % önde", "src/sk/ekranlar/defterler/proving/ProvingEkrani.tsx", "  const g = sayiDizesiMetni(s, dil);\n  return dil === 'tr' ? `%${g}` : `${g}%`;", "  const g = sayiDizesiMetni(s, dil);\n  return `%${g}`;", ["__tests__/sk-defterler/proving.test.tsx"]),
+    ("M28 Kayıt Salonu gücü ×", "src/sk/ekranlar/defterler/kayitSalonu/KayitSalonuEkrani.tsx", "${kaldiracTamMetni(d.power, seciliParaDili())}", "×${d.power}", ["__tests__/sk-defterler/kayitSalonu.test.tsx"]),
+    ("M29 salon Gold en-US", "src/sk/ekranlar/salon/dil.ts", "tamSayiMetni(n, dil);", "tamSayiMetni(n, 'en');", ["__tests__/sk-salon/mantik.test.ts"]),
+    ("M30 Sefer çarpanı önde ×", "src/sk/ekranlar/sefer/cekirdek.ts", "return `${tamKisim}${AYRAC[dil].ondalik}${kalan < 10 ? '0' + kalan : kalan}x`;", "return `×${tamKisim}.${kalan < 10 ? '0' + kalan : kalan}`;", ["src/sk/ekranlar/sefer/__tests__/cekirdek.test.ts"]),
+    ("M31 teminat girdisi TR'de nokta", "src/sk/terminal/makine.ts", ".toFixed(2).replace('.', AYRAC[dil].ondalik);", ".toFixed(2);", ["src/sk/terminal/__tests__/kural.test.ts"]),
+    ("M32 teminat çipi TR'de 10%", "src/sk/terminal/SkEmirPaneli.tsx", "oranMetni(Math.round(oran * 100), seciliParaDili())", "`${Math.round(oran * 100)}%`", ["src/sk/terminal/__tests__/kok.test.tsx"]),
+    ("M33 üst bar Gold en-US", "src/sk/kabuk/ustBarOzeti.ts", "sayiMetni(n, dil, { min: 0, max: 2 });", "sayiMetni(n, 'en', { min: 0, max: 2 });", ["__tests__/sk-kabuk/ustBarPara.test.ts"]),
+    ("M34 dövüş kombosu önde ×", "src/sk/ekranlar/salon/dovus.ts", "return `ZANSHIN ${kombo}x`;", "return `ZANSHIN ×${kombo}`;", ["__tests__/sk-salon/mantik.test.ts"]),
+    # Testsiz kod satırı: statik nöbet öldürür (hedef NOBET).
+    ("M35 Strike kombosu önde ×", "src/sk/uyanis/ekran/Strike.tsx", "${ut('uyanis.strike.kombo')} ${kombo}x", "${ut('uyanis.strike.kombo')} ×${kombo}", "NOBET"),
+    ("M36 üst bar en-US toLocaleString", "src/sk/kabuk/ustBarOzeti.ts", "return sayiMetni(n, dil, { min: 0, max: 2 });", "return n.toLocaleString('en-US', { maximumFractionDigits: 2 });", "NOBET"),
+    ("M37 paket KEYS elle gruplama", "src/sk/paket/sozlesme.ts", "${grupla(String(tam), binlik)}", "${String(tam).replace(/\\B(?=(\\d{3})+(?!\\d))/g, binlik)}", "NOBET"),
 ]
 
 
 def jest(hedef):
+    if hedef == "NOBET":
+        r = subprocess.run(["python3", "tools/nobet/sayi_bicim.py"], cwd=KOK, capture_output=True, text=True)
+        return r.returncode, (r.stdout.strip().splitlines() or ["(çıktı yok)"])[-1][:90]
     komut = ["perl", "-e", "alarm 600; exec @ARGV", "npx", "jest", "--silent", *hedef]
     r = subprocess.run(komut, cwd=KOK, capture_output=True, text=True)
     son = [s for s in (r.stdout + r.stderr).splitlines() if s.startswith("Tests:")]

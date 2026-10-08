@@ -142,7 +142,7 @@ export const tamSayiMetni = (n: number, dil: SayiDili): string =>
 /** iOS `formatToShortNumber` ekleri; TR ilk dört kademe sanal $ `kisa` ile aynı (CLDR tr: B · Mn · Mr · Tn). */
 const KISA_EK: Readonly<Record<SayiDili, readonly string[]>> = (() => {
   const en = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
-  return { en, tr: ['', ' B', ' Mn', ' Mr', ' Tn', ...en.slice(5)] };
+  return { en, tr: ['', '\u00A0B', '\u00A0Mn', '\u00A0Mr', '\u00A0Tn', ...en.slice(5)] };
 })();
 
 /**
