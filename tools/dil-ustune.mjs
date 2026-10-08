@@ -30,17 +30,6 @@ export const USTUNE = {
     },
     'streak.tut.streak.1': STREAK_TUT, // KARAR 65
   },
-  ilerleme: {
-    'streak.tut.streak.1': STREAK_TUT, // KARAR 65
-    'page.dailyChallenge': { en: ['Daily Challenge', 'Daily Operation'], tr: ['Günlük Görev', 'Günlük Operasyon'] }, // 65
-    'chrome.dailyChallenge': { en: ['Daily Challenge', 'Daily Operation'], tr: ['Günlük Meydan Okuma', 'Günlük Operasyon'] }, // 65
-    'daily.claim.title': { tr: ['Günlük Görev Tamam', 'Günlük Operasyon Tamam'] }, // 65
-    'daily.claim.body.first': {
-      en: ['First daily challenge claimed', 'First Daily Operation claimed'],
-      tr: ['İlk günlük meydan alındı', 'İlk Günlük Operasyon alındı'],
-    }, // 65
-    'road.ceremony.sealed': { tr: ['Seri kırılsa bile', 'Streak kırılsa bile'] }, // 64
-  },
   defterler: {
   },
   sefer: {
