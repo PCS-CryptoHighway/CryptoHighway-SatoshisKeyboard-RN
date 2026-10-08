@@ -58,8 +58,8 @@ export const FormBody: React.FC<Props> = ({ id, props }) => {
                   placeholder={f.placeholder}
                   keyboardType={kbType as any}
                   value={values[f.key]?.toString?.() ?? ''}
-                  onChangeText={t =>
-                    onChange(f.key, f.type === 'number' ? Number(t) : t)
+                  onChangeText={metin =>
+                    onChange(f.key, f.type === 'number' ? Number(metin) : metin)
                   }
                 />
               </View>
