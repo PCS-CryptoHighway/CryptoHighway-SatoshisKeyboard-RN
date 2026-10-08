@@ -106,6 +106,19 @@ describe('otomatik açılış', () => {
     expect(acik()).toBe(true);
   });
 
+  it('kalıcı kayıt okunamadan karar verilmez (aynı gün ikinci kez açılmasın)', async () => {
+    const asil = useGunlukDonus.getState().kayitlariOku;
+    useGunlukDonus.setState({ kayitlariOku: () => new Promise(() => undefined) });
+    try {
+      await kur();
+      await ilerle(800 + 2000 * 5);
+      expect(acik()).toBe(false);
+      expect(useGunlukDonus.getState().kayitlarOkundu).toBe(false);
+    } finally {
+      useGunlukDonus.setState({ kayitlariOku: asil });
+    }
+  });
+
   it('kalıcı koşul tutmazsa (toplayamayan hesap · alınmış · kapalı) açılmaz', async () => {
     for (const h of [ev({ rewardEligible: false }), ev({ claimable: false, claimed: true }), ev({}, { available: false })]) {
       await kur(h);

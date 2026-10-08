@@ -179,7 +179,7 @@ kural("export const PATLAMA_MS = 1400;" in kr and re.search(r"24 \+ siddet \* 14
 kural("export const TAC_SERILERI = [30, 60, 100, 200, 365] as const;" in kr, "G3-tac-seri", KURAL)
 kural(re.search(r"rank: s >= 365 \? 3 : s >= 100 \? 2 : 1", kr) and re.search(r"gun === 28 && milestone", kr), "G3-tac-rank", KURAL)
 kural("48 * 3600" in kr and re.search(r"premiumPurchasable === true", kr), "G3-durtme", KURAL)
-kural(re.search(r"cur === 0 && best > 0", kr), "G3-parkur", KURAL)
+kural(re.search(r"cur === 0 && best > 0 && gun !== undefined && toplam !== undefined && toplam > 0", kr), "G3-parkur", KURAL)
 kural(re.search(r"n < 2", kr), "G3-defter-esik", KURAL)
 
 # G4 — takvim
