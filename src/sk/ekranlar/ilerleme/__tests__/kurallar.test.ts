@@ -127,20 +127,26 @@ describe('Streak Hub kararları', () => {
     expect(rekoraKalan(10, 4)).toBe('7');
   });
   it('drop oranı TAM basılır — aynı oran iki ekranda iki sayı olamaz', () => {
-    expect(DROP_KADEMELERI.map(k => oranMetni(k.oran))).toEqual(['0.00009%', '0.0009%', '0.0099%', '0.0999%', '1.0%']);
-    expect(oranMetni(150)).toBe('150%');
-    expect(oranMetni(2950)).toBe('2.9K%'); // floor geçidi, half-up "3.0K" değil
-    expect(oranMetni(2_000_000)).toBe('1M%');
-    expect(oranMetni(0.000001)).toBe('<0.00001%');
+    expect(DROP_KADEMELERI.map(k => oranMetni(k.oran, 'en'))).toEqual(['0.00009%', '0.0009%', '0.0099%', '0.0999%', '1.0%']);
+    expect(oranMetni(150, 'en')).toBe('150%');
+    expect(oranMetni(2950, 'en')).toBe('2.9K%'); // floor geçidi, half-up "3.0K" değil
+    expect(oranMetni(2_000_000, 'en')).toBe('1M%');
+    expect(oranMetni(0.000001, 'en')).toBe('<0.00001%');
+    // TR (KARAR 52 i): aynı rakam, virgül ve önde %.
+    expect(DROP_KADEMELERI.map(k => oranMetni(k.oran, 'tr'))).toEqual(['%0,00009', '%0,0009', '%0,0099', '%0,0999', '%1,0']);
+    expect(oranMetni(2950, 'tr')).toBe('%2,9\u00A0B');
+    expect(oranMetni(0.000001, 'tr')).toBe('<%0,00001');
   });
 });
 
 describe('Daily Challenge biçimleri', () => {
-  it('çarpan çarpandır ("×0.5"), gereksiz ".0" yok', () => {
-    expect(carpanMetni(0.5)).toBe('0.5');
-    expect(carpanMetni(0.75)).toBe('0.75');
-    expect(carpanMetni(1.5)).toBe('1.5');
-    expect(carpanMetni(2)).toBe('2');
+  it('çarpan çarpandır ("0.5x", KARAR 62 c: sonda x, × yok), gereksiz ".0" yok', () => {
+    expect(carpanMetni(0.5, 'en')).toBe('0.5x');
+    expect(carpanMetni(0.75, 'en')).toBe('0.75x');
+    expect(carpanMetni(1.5, 'en')).toBe('1.5x');
+    expect(carpanMetni(2, 'en')).toBe('2x');
+    expect(carpanMetni(0.5, 'tr')).toBe('0,5x');
+    expect(carpanMetni(1.5, 'tr')).toBe('1,5x');
   });
   it('gün adı UTC takviminden; bozuk tarih → null (satır basılmaz)', () => {
     expect(gunAdi('2026-10-01', 'en')).toBe('Thu');

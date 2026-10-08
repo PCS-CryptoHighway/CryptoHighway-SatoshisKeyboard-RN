@@ -205,11 +205,23 @@ const GOREV = { date: '2026-10-01', modifier: MOD, resetsAt: new Date(Date.now()
 const DURUM = { date: '2026-10-01', modifier: MOD, currentChain: 0, targetChain: 12, hasMet: false, claimed: false, rewardP1x: 50 };
 
 describe('DAILY CHALLENGE', () => {
-  it('çarpan ÇARPANDIR (×0.5, altın değil) · NOT YET / 12 · ray yok · teklif yok → oyna', async () => {
+  it('TR: çarpan virgülle ve sonda x (KARAR 52 i, 62 c; R-K6b)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+      mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
+      const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+      expect(metin(r, 'gunluk-carpan')).toBe('0,5x');
+    } finally {
+      i18n.language = 'en';
+    }
+  });
+  it('çarpan ÇARPANDIR (0.5x, altın değil) · NOT YET / 12 · ray yok · teklif yok → oyna', async () => {
     mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
     mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
     const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
-    expect(metin(r, 'gunluk-carpan')).toBe('×0.5');
+    expect(metin(r, 'gunluk-carpan')).toBe('0.5x'); // KARAR 62 c: sonda x
     expect(metin(r, 'gunluk-modifier')).not.toContain('FIRE_ONLY');
     expect(metin(r, 'gunluk-modifier')).toContain('DAILY OP');
     expect(metin(r, 'gunluk-ilerleme-sayi')).toBe('NOT YET / 12');
