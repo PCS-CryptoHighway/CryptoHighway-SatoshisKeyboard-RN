@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TR SAYI EKİ mutasyon koşusu (RN-sayi-eki, Blok 109; RN-paket-113 Blok 120 E12–E15 + K4; elle koşulur, nöbet değil).
+"""TR SAYI EKİ mutasyon koşusu (RN-sayi-eki, Blok 109; RN-paket-113 Blok 120 E12–E15 + K5; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant GEÇERSİZ sayılır (öldü
 sayılmaz). Derlenen mutantta `tools/nobet/tr_sayi_eki.py` (S1 tablo + kapı testi jest'le · S2 kapılar · S5
@@ -43,7 +43,7 @@ M = [
     ("K1 Daily Return kapısı yardımcıyı atlar", GD, "return sayiEkiDuzelt(dT(anahtar), degerler, skDil()).replace(", "return dT(anahtar).replace("),
     ("K2 sezon bicimle yardımcıyı atlar", SZ, "return sayiEkiDuzelt(kalip, degerler, skDil()).replace(", "return kalip.replace("),
     ("K3 salon kapısı dili hep EN sanır", SL, "sayiEkiDuzelt(kalip, argumanlar, skDil())", "sayiEkiDuzelt(kalip, argumanlar, 'en')"),
-    ("K4 dövüş satırı TR sırasız (2 vuruşun 5'ine)", "src/sk/ekranlar/salon/dil/tr.json", "\"fight.bout.answered\": \"%2$d vuruşun %1$d'ine", "\"fight.bout.answered\": \"%d vuruşun %d'ine"),
+    ("K5 dövüş satırı TR sırasız (2 vuruşun 5'ine)", "src/sk/ekranlar/salon/dil/tr.json", "\"fight.bout.answered\": \"%2$d vuruşun %1$d'ine", "\"fight.bout.answered\": \"%d vuruşun %d'ine"),
     ("K4 QuestStrip yardımcıyı atlar", QS, "{sayiEkiDuzelt(t('quest.claimGold'), [q.rewardGold], seciliParaDili()).replace(", "{t('quest.claimGold').replace("),
     # ── nöbet ──
     ("N1 dedektör: dize biçimli kapıyı görmez", NB, """|['"]%[d@]['"])""", ")"),
