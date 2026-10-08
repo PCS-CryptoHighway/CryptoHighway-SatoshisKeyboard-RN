@@ -248,7 +248,7 @@ kural(re.search(r"const hatirlaticiKur = async[\s\S]{0,160}?\(await hatirlaticiA
 kural(re.search(r"hatirlaticiIptal\(\);\s*await signOut\(getAuth\(\)\);\s*setAuthenticated\(false\);", ck), "H8-cikista-iptal", CIKIS)
 kural(re.search(r"await deleteAccount\(\);[\s\S]*?hatirlaticiIptal\(\);\s*setAuthenticated\(false\);", ck), "H8-hesap-silmede-iptal", CIKIS)
 kural(re.search(r"hatirlaticiDokunusu\(\(\) => useGunlukDonus\.getState\(\)\.sunumIste\('notif'\)\)", ko), "H8-dokunus-sahne", KOKU)
-kural(re.search(r"type === EventType\.PRESS && bizim\(detail\.notification\)", hat), "H8-dokunus-press", HAT)
+kural(len(re.findall(r"if \(type === EventType\.PRESS && bizim\(detail\.notification\)\)", hat)) == 2, "H8-dokunus-press-on-plan-ve-arka-plan", HAT)
 kural(re.search(r"^hatirlaticiArkaPlan\(\);", gr, re.M), "H8-arka-plan-kaydi", GIRIS)
 
 # H9 — manifest
