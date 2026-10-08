@@ -24,6 +24,7 @@ import {
 import { FeatureItem } from './FeatureItem';
 import { GlowBackground } from './GlowBackground';
 import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
 import { buyukHarfDilde } from '../../../sk/harf/harf';
 
 type Props = { id: string };
@@ -38,6 +39,9 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
     purchase,
     openSubscriptionManagement,
   } = useSubscriptionController();
+  // Oyuncu metni uygulamanın dilinden (KARAR 52 b; RN-abonelik-dil — 1.3'te yalnız TR yazılıydı).
+  const { t, i18n } = useTranslation();
+  const dil: 'en' | 'tr' = (i18n.language ?? 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 
   // Animations
   const headerScale = useSharedValue(0.8);
@@ -88,7 +92,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
       : null;
 
     const formatDate = (date: Date) => {
-      return date.toLocaleDateString('tr-TR', {
+      return date.toLocaleDateString(dil === 'tr' ? 'tr-TR' : 'en-US', {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
@@ -101,7 +105,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
       isAutoRenewing: activeSubscription.isAutoRenewing,
       planName: activeSubscription.subscriptionPlan?.name || 'Premium',
     };
-  }, [activeSubscription]);
+  }, [activeSubscription, dil]);
 
   // Kullanıcının aktif aboneliği var mı?
   const isActive = !!activeSubscription;
@@ -112,8 +116,8 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
         <ActivityIndicator size="large" color={COLORS.primaryActive} />
         <Text style={styles.loadingText}>
           {isRestoring
-            ? 'Abonelik kontrol ediliyor...'
-            : 'Planlar yükleniyor...'}
+            ? t('iap.subs.sheet.checking')
+            : t('iap.subs.sheet.loadingPlans')}
         </Text>
       </View>
     );
@@ -123,7 +127,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
   if (!primaryPlan) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Plan bulunamadı</Text>
+        <Text style={styles.loadingText}>{t('iap.subs.sheet.noPlan')}</Text>
       </View>
     );
   }
@@ -137,11 +141,9 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
   const getDurationText = (duration: string) => {
     switch (duration) {
       case 'MONTHLY':
-        return 'aylık';
       case 'YEARLY':
-        return 'yıllık';
       case 'LIFETIME':
-        return 'ömür boyu';
+        return t(`iap.subs.sheet.duration.${duration}`);
       default:
         return '';
     }
@@ -170,8 +172,8 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
 
         <Text style={styles.heroSubtitle}>
           {isActive
-            ? 'Premium üyesin, tüm özelliklere erişimin var!'
-            : 'Tüm premium özelliklerin kilidini aç'}
+            ? t('iap.subs.sheet.heroActive')
+            : t('iap.subs.sheet.heroLocked')}
         </Text>
 
         <View style={styles.sparkleRow}>
@@ -185,14 +187,14 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
       <View style={styles.featuresSection}>
         <FeatureItem
           icon={<SignalIcon size={24} />}
-          title="Pro Sinyaller"
-          description="Tüm premium sinyallere erişim"
+          title={t('iap.subs.sheet.featureSignalTitle')}
+          description={t('iap.subs.sheet.featureSignalBody')}
           delay={100}
         />
         <FeatureItem
           icon={<TerminalIcon size={24} />}
-          title="Terminal Al-Sat"
-          description="Gerçek zamanlı trading ve bid işlemleri"
+          title={t('iap.subs.sheet.featureTerminalTitle')}
+          description={t('iap.subs.sheet.featureTerminalBody')}
           delay={200}
         />
       </View>
@@ -212,7 +214,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
           <View style={styles.priceCardInner}>
             {isActive && (
               <View style={styles.activeBadge}>
-                <Text style={styles.activeBadgeText}>AKTİF</Text>
+                <Text style={styles.activeBadgeText}>{t('iap.subs.sheet.active')}</Text>
               </View>
             )}
 
@@ -223,7 +225,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
 
               <View style={styles.durationBadge}>
                 <Text style={styles.durationText}>
-                  {buyukHarfDilde(getDurationText(primaryPlan.duration), 'tr') /* süre adları CH 1.3'te yalnız Türkçe yazılı */}
+                  {buyukHarfDilde(getDurationText(primaryPlan.duration), dil)}
                 </Text>
               </View>
             </View>
@@ -239,13 +241,13 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
                         { color: '#A0A0A0', marginBottom: 4 },
                       ]}
                     >
-                      📅 {subscriptionInfo.expiresAtFormatted}'e kadar geçerli
+                      {t('iap.subs.sheet.validUntil', { date: subscriptionInfo.expiresAtFormatted })}
                     </Text>
                   )}
                   <Text style={[styles.trustText, { color: '#A0A0A0' }]}>
                     {subscriptionInfo?.isAutoRenewing
-                      ? '🔄 Otomatik yenileme açık'
-                      : '⏸️ Otomatik yenileme kapalı'}
+                      ? t('iap.subs.sheet.autoRenewOn')
+                      : t('iap.subs.sheet.autoRenewOff')}
                   </Text>
                 </View>
               </View>
@@ -257,10 +259,10 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
                     {planWithPrice.price || 'N/A'}
                   </Text>
                   {primaryPlan.duration === 'MONTHLY' && (
-                    <Text style={styles.pricePeriod}>/ay</Text>
+                    <Text style={styles.pricePeriod}>{t('iap.subs.sheet.perMonth')}</Text>
                   )}
                   {primaryPlan.duration === 'YEARLY' && (
-                    <Text style={styles.pricePeriod}>/yıl</Text>
+                    <Text style={styles.pricePeriod}>{t('iap.subs.sheet.perYear')}</Text>
                   )}
                 </View>
 
@@ -268,7 +270,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
                   <Text
                     style={[styles.trustText, { marginTop: 4, opacity: 0.7 }]}
                   >
-                    İstediğin zaman iptal et
+                    {t('iap.subs.sheet.cancelAnytime')}
                   </Text>
                 </View>
               </>
@@ -307,15 +309,15 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
             ) : isActive ? (
               <>
                 <Text style={[styles.ctaText, { color: '#FFF' }]}>
-                  Aboneliği Yönet
+                  {t('iap.subs.sheet.manage')}
                 </Text>
               </>
             ) : !canPurchase ? (
-              <Text style={styles.ctaTextDisabled}>Plan Seçilemiyor</Text>
+              <Text style={styles.ctaTextDisabled}>{t('iap.subs.sheet.unavailable')}</Text>
             ) : (
               <>
                 <CrownIcon size={22} />
-                <Text style={styles.ctaText}>Premium'a Geç</Text>
+                <Text style={styles.ctaText}>{t('iap.subs.sheet.goPremium')}</Text>
               </>
             )}
           </LinearGradient>
@@ -326,8 +328,8 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
       <View style={styles.trustSection}>
         <Text style={styles.trustText}>
           {isActive
-            ? '📱 Aboneliğini Google Play üzerinden yönetebilirsin'
-            : '🔒 Güvenli ödeme • Google Play güvencesiyle'}
+            ? t('iap.subs.sheet.manageOnPlay')
+            : t('iap.subs.sheet.securePayment')}
         </Text>
       </View>
     </BottomSheetView>

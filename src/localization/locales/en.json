@@ -1238,10 +1238,46 @@
         "body": "{{feature}} needs Premium. Upgrade now?",
         "cancel": "Not now",
         "confirm": "Go Premium"
+      },
+      "sheet": {
+        "checking": "Checking your subscription...",
+        "loadingPlans": "Loading plans...",
+        "noPlan": "No plan found",
+        "heroActive": "You're Premium — every feature is yours!",
+        "heroLocked": "Unlock every premium feature",
+        "featureSignalTitle": "Pro Signals",
+        "featureSignalBody": "Access to every premium signal",
+        "featureTerminalTitle": "Terminal Trading",
+        "featureTerminalBody": "Real-time trading and bid orders",
+        "active": "ACTIVE",
+        "duration": {
+          "MONTHLY": "monthly",
+          "YEARLY": "yearly",
+          "LIFETIME": "lifetime"
+        },
+        "perMonth": "/mo",
+        "perYear": "/yr",
+        "validUntil": "📅 Valid until {{date}}",
+        "autoRenewOn": "🔄 Auto-renew on",
+        "autoRenewOff": "⏸️ Auto-renew off",
+        "cancelAnytime": "Cancel anytime",
+        "manage": "Manage Subscription",
+        "unavailable": "Plan unavailable",
+        "goPremium": "Go Premium",
+        "manageOnPlay": "📱 Manage your subscription on Google Play",
+        "securePayment": "🔒 Secure payment • Protected by Google Play"
       }
     }
   },
   "stat": {
     "ULTIMATE_MASTER": "Gold Bonus"
+  },
+  "leverageWarning": {
+    "title": "Leveraged Trading Warning",
+    "line1": "• You are acting outside the Signal page's analysis",
+    "line2": "• This is a game experience, not a real exchange",
+    "line3": "• Statistics come from the Binance API",
+    "dontShow": "Don't show for 30 days",
+    "continue": "Continue"
   }
 }

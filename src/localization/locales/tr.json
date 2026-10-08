@@ -1238,10 +1238,46 @@
         "body": "{{feature}} için Premium gerekiyor. Şimdi geçmek ister misin?",
         "cancel": "Şimdi değil",
         "confirm": "Premium'a geç"
+      },
+      "sheet": {
+        "checking": "Abonelik kontrol ediliyor...",
+        "loadingPlans": "Planlar yükleniyor...",
+        "noPlan": "Plan bulunamadı",
+        "heroActive": "Premium üyesin, tüm özelliklere erişimin var!",
+        "heroLocked": "Tüm premium özelliklerin kilidini aç",
+        "featureSignalTitle": "Pro Sinyaller",
+        "featureSignalBody": "Tüm premium sinyallere erişim",
+        "featureTerminalTitle": "Terminal Al-Sat",
+        "featureTerminalBody": "Gerçek zamanlı trading ve bid işlemleri",
+        "active": "AKTİF",
+        "duration": {
+          "MONTHLY": "aylık",
+          "YEARLY": "yıllık",
+          "LIFETIME": "ömür boyu"
+        },
+        "perMonth": "/ay",
+        "perYear": "/yıl",
+        "validUntil": "📅 {{date}} tarihine kadar geçerli",
+        "autoRenewOn": "🔄 Otomatik yenileme açık",
+        "autoRenewOff": "⏸️ Otomatik yenileme kapalı",
+        "cancelAnytime": "İstediğin zaman iptal et",
+        "manage": "Aboneliği Yönet",
+        "unavailable": "Plan Seçilemiyor",
+        "goPremium": "Premium'a Geç",
+        "manageOnPlay": "📱 Aboneliğini Google Play üzerinden yönetebilirsin",
+        "securePayment": "🔒 Güvenli ödeme • Google Play güvencesiyle"
       }
     }
   },
   "stat": {
     "ULTIMATE_MASTER": "Gold Bonusu"
+  },
+  "leverageWarning": {
+    "title": "Kaldıraçlı İşlem Uyarısı",
+    "line1": "• Signal sayfasındaki analizler dışında hareket ediyorsunuz",
+    "line2": "• Bu bir oyun deneyimidir, gerçek borsa değildir",
+    "line3": "• İstatistikler Binance API'den çekilmektedir",
+    "dontShow": "30 gün boyunca gösterme",
+    "continue": "Devam Et"
   }
 }

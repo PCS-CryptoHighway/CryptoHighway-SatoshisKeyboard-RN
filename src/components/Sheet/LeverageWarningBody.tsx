@@ -10,6 +10,7 @@ import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { COLORS } from '../../theme/colors';
 import { dismissLeverageWarningFor30Days } from '../../utils/leverageWarningStorage';
 import WarningIcon from '../../assets/icons/warning.svg';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   id: string;
@@ -18,6 +19,8 @@ type Props = {
 
 export const LeverageWarningBody: React.FC<Props> = ({ id, onConfirm }) => {
   const { theme } = useTheme();
+  // Oyuncu metni uygulamanın dilinden (RN-abonelik-dil; 1.3'te yalnız TR yazılıydı).
+  const { t } = useTranslation();
   const [dontShowFor30Days, setDontShowFor30Days] = useState(false);
 
   const handleConfirm = useCallback(async () => {
@@ -39,18 +42,18 @@ export const LeverageWarningBody: React.FC<Props> = ({ id, onConfirm }) => {
       </View>
 
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-        Kaldıraçlı İşlem Uyarısı
+        {t('leverageWarning.title')}
       </Text>
 
       <View style={styles.messageContainer}>
         <Text style={[styles.message, { color: theme.colors.text.muted2 }]}>
-          • Signal sayfasındaki analizler dışında hareket ediyorsunuz
+          {t('leverageWarning.line1')}
         </Text>
         <Text style={[styles.message, { color: theme.colors.text.muted2 }]}>
-          • Bu bir oyun deneyimidir, gerçek borsa değildir
+          {t('leverageWarning.line2')}
         </Text>
         <Text style={[styles.message, { color: theme.colors.text.muted2 }]}>
-          • İstatistikler Binance API'den çekilmektedir
+          {t('leverageWarning.line3')}
         </Text>
       </View>
 
@@ -74,7 +77,7 @@ export const LeverageWarningBody: React.FC<Props> = ({ id, onConfirm }) => {
         <Text
           style={[styles.checkboxLabel, { color: theme.colors.text.muted }]}
         >
-          30 gün boyunca gösterme
+          {t('leverageWarning.dontShow')}
         </Text>
       </Pressable>
 
@@ -82,7 +85,7 @@ export const LeverageWarningBody: React.FC<Props> = ({ id, onConfirm }) => {
         style={[styles.button, { backgroundColor: theme.colors.primary }]}
         onPress={handleConfirm}
       >
-        <Text style={styles.buttonText}>Devam Et</Text>
+        <Text style={styles.buttonText}>{t('leverageWarning.continue')}</Text>
       </Pressable>
     </View>
   );
