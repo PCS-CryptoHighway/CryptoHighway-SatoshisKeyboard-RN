@@ -1,17 +1,17 @@
 {
   "ne": "SK terminali aynası (A-9): dil · ⓘ · kural — ev iOS/Server, kopya burada",
   "kaynak": {
-    "ios": "d1ebb994",
+    "ios": "aebde296",
     "server": "935f55a2"
   },
   "dosyalar": {
     "dil/en.json": {
       "ev": "IOS",
-      "sha256": "5551a3b8ea76a49dcccb6a51aa429965c18d0af4fafdeffbd8f3491af9d4add8"
+      "sha256": "5a04314760ff3813c0e44c8ae6815ffd493c53fb4fd9e443b82b989f31132e51"
     },
     "dil/tr.json": {
       "ev": "IOS",
-      "sha256": "117159442d3520f54d778d0bf0b01ab1de9fd7b7b7decb7839261dc44da7ab8b"
+      "sha256": "cd36126a80fccf6f49e22a385bf7eba17ba9fa280c588d4fee4c2370493569e5"
     },
     "bilgi/icerik/terminal.icerik.json": {
       "ev": "Server",

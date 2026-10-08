@@ -335,7 +335,7 @@ describe('TR', () => {
     await i18next.changeLanguage('tr');
     mockYanitlar['GET /quests/home'] = { data: EV({ quests: [] }) };
     const m = metinler(await kur());
-    expect(m).toContain("Bugün görev yok — tahta 00:00 UTC'de yeniden açılır.");
+    expect(m).toContain("Bugün görev yok — pano 00:00 UTC'de yeniden açılır.");
     expect(m).toContain('SONRAKİ');
     act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
     mockYanitlar['GET /quests/home'] = { data: EV({ quests: [GOREV({ claimed: true, completed: true })] }) };

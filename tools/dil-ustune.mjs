@@ -13,7 +13,7 @@
  * Dayanaklar: plan §0.3 satır 31 (slogan) · DERSLER KARAR 60 (Daily Streak) ·
  * KARAR 64 (CH 1.3 "seri" = Streak; Sefer penceresi `currentStreak` okur —
  * Server `features/sefer/sefer.service.ts` `seriGun: currentStreak`) · KARAR 65
- * (Daily Operation · Günlük Operasyon).
+ * (Daily Operation · Günlük Operasyon) · KARAR 59 n (board rolü: tablo · pano · skor tablosu).
  */
 
 export const USTUNE = {
@@ -26,6 +26,19 @@ export const USTUNE = {
     'sefer.road.opens': { en: ['of the chain', 'of your streak'] },
     'sefer.slot.1.opens': { en: ['Open on your first day of the chain', 'Open on the first day of your streak'] },
     'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
+    // KARAR 59 n (RN-tr-pano 10-08; Server Blok 71): leaderboard → tablo, görev panosu → pano.
+    // Yeni metin iOS b6 aebde296 Hunt.strings ile BAYT EŞİT; iOS `sk`ye inince KAPANDI → sil.
+    'hunt.compass.board': { tr: ['Günlük tahta ilk', 'Günlük tablo ilk'] },
+    'hunt.compass.unranked': {
+      tr: ['Günlük tahtada değilsin. Tek temiz zincir seni tahtaya yazar.', 'Günlük tabloda değilsin. Tek temiz zincir seni tabloya yazar.'],
+    },
+    'hunt.distance.inRange.board': { tr: ['Günlük tahta 00:00', 'Günlük tablo 00:00'] },
+    'hunt.drill.empty': { tr: ['Görev tahtası', 'Görev panosu'] }, // EN "board of quests" = görev panosu
+    'hunt.lean.body': { tr: ['Tahta sana', 'Tablo sana'] },
+    'hunt.lean.header': { tr: ['TAHTA EĞİMİ', 'TABLO EĞİMİ'] },
+    'hunt.notify.inRange.board': { tr: ['günlük tahtanın', 'günlük tablonun'] },
+    'hunt.slot.board': { tr: ['TAHTA HEDEFİ', 'TABLO HEDEFİ'] },
+    'hunt.slot.board.opens': { tr: ['Aylık tahtayı', 'Aylık tabloyu'] },
   },
   // KARAR 62 b·c (RN-abonelik-dil 10-08): çarpan = sayı + ASCII x, sonda; × ve önde x yok;
   // TR ondalık virgül. Yeni metin iOS `sk-k6-birlesim-4` dizeleriyle BAYT EŞİT (I-K6-7);
@@ -47,9 +60,23 @@ export const USTUNE = {
   },
   ilerleme: {
     'daily.ch.rewardScale': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni
+    // KARAR 59 n (RN-tr-pano 10-08; Server Blok 71 rol ölçümü): Daily Challenge "board" =
+    // görev panosu (sıralama yok) → pano. Metin Server DURUM'daki iOS devriyle aynı.
+    'daily.ch.subtitle': { tr: ['Tahta herkes için aynı.', 'Pano herkes için aynı.'] },
   },
   defterler: {
     'dayLedger.cap.counts': { en: ['×2', '2x'], tr: ['×2', '2x'] },
+    // KARAR 59 n (RN-tr-pano 10-08): scoreboard → skor tablosu, leaderboard → tablo.
+    // Yeni metin iOS b6 aebde296 DayLedger/Kanit/Sicil.strings ile BAYT EŞİT.
+    'dayLedger.lore': {
+      tr: ['Defter bir skor tahtası değildir. Skor tahtası herkese', 'Defter bir skor tablosu değildir. Skor tablosu herkese'],
+    },
+    'kanit.channel.forge': { tr: ['TAHTA ÖDÜLÜ', 'TABLO ÖDÜLÜ'] },
+    'kanit.cond.seal': { tr: ['Kapanışta tahtada ol', 'Kapanışta tabloda ol'] },
+    'kanit.gate.board': { tr: ['TAHTAYA BAK', 'TABLOYA BAK'] },
+    'kanit.rule.seal': { tr: ['Dönem kapanırken tahtada ol.', 'Dönem kapanırken tabloda ol.'] },
+    'sicil.gate.board': { tr: ['TAHTAYA BAK', 'TABLOYA BAK'] },
+    'sicil.rule.rank': { tr: ['Tahtanın dilimine gir', 'Tablonun dilimine gir'] },
   },
   rehber: {
     'lfa.tut.mech.multi.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },

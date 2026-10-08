@@ -33,7 +33,7 @@ const MASA = resolve(TERMINAL, '..', '..', '..', '..');
 
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
-  ios: { repo: resolve(MASA, 'IOS'), ref: 'd1ebb994' },
+  ios: { repo: resolve(MASA, 'IOS'), ref: 'aebde296' },
   server: { repo: resolve(MASA, 'Server'), ref: '935f55a2' },
 };
 
