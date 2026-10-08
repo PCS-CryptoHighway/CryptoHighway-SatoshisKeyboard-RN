@@ -42,6 +42,15 @@ jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
     getState: () => ({ setActiveModule: jest.fn() }),
   }),
 }));
+// sk-rn-sk-streak: SK Streak sayfası ve StreakHub açılışta okur; ağ yok → bayrak kapalı (404) hâli.
+jest.mock('../../src/services/apiClient', () => ({
+  ApiClient: jest.fn(),
+  apiClient: {
+    get: () => Promise.resolve({ error: { status: 404, message: 'yok' } }),
+    post: () => Promise.resolve({ error: { status: 404, message: 'yok' } }),
+  },
+}));
+jest.mock('../../src/sk/ekranlar/ayarlar/bildirimIzni', () => ({ izinDurumu: () => Promise.resolve('izinli'), sistemAyarlariniAc: jest.fn() }));
 const mockTazele = jest.fn();
 let mockSeri: number | null = 0;
 jest.mock('../../src/sk/kabuk/ustBarOzeti', () => ({
@@ -384,4 +393,34 @@ test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KA
   // DAILY QUESTS artık kayıtlı (gorev grubu); taban boş kökü yerinde: grup geri alınırsa yol oraya döner.
   expect(bosKok('dailyQuests')).toBeUndefined();
   expect((YOL_TABANI.dailyQuests as { bos: string }).bos).toContain('DAILY QUESTS');
+});
+
+// ── sk-rn-sk-streak (iOS 9a1a34fe, plan K1): iki streak ekranı, iki kapı ─────
+test('SK 🔥 ve çekmece MORE · SK STREAK → SK Streak sayfası; Pro rayı STREAK → CH Streak Hub KALIR', async () => {
+  useQuestDurumu.setState({ home: undefined, sonOkuma: Date.now() });
+  let r = await kur();
+  await bas(r, 'sk-ust-bar-seri');
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'sk-streak')).toBe(true);
+  expect(var_(r, 'streak-hub')).toBe(false);
+  await bas(r, 'sk-streak-geri');
+  expect(var_(r, 'sk-streak')).toBe(false);
+  act(() => r.unmount());
+
+  r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  // "STREAK" çekmecede iki kez: Pro rayı çipi (PRO · CRYPTOHIGHWAY) önce, MORE · SK satırı sonra.
+  const satirlar = () => bul(r, 'sk-cekmece-STREAK').filter(n => n.props.accessibilityRole === 'button');
+  expect(satirlar()).toHaveLength(2);
+  await act(async () => { satirlar()[1].props.onClick ? satirlar()[1].props.onClick() : satirlar()[1].props.onPress?.(); });
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'sk-streak')).toBe(true);
+  act(() => r.unmount());
+
+  r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  await act(async () => { satirlar()[0].props.onClick ? satirlar()[0].props.onClick() : satirlar()[0].props.onPress?.(); });
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'streak-hub')).toBe(true);
+  expect(var_(r, 'sk-streak')).toBe(false);
 });
