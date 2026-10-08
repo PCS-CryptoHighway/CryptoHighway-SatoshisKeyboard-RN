@@ -18,6 +18,7 @@ import type {
   ICaravanItem,
   ICaravanTopUp,
 } from '../../../../../services/caravan/caravan.type';
+import { kurEtiketi } from '../../../../../sk/para/kurAdi';
 
 type CaravanGridCardProps = {
   item: ICaravanItem | ICaravanTopUp;
@@ -80,7 +81,7 @@ const CaravanGridCard = ({
       <View style={styles.card}>
         {/* Top: Amount + Currency */}
         <Text style={styles.amountText}>
-          {formattedAmount} {currency}
+          {formattedAmount} {kurEtiketi(currency)}
         </Text>
 
         {/* Divider */}

@@ -34,6 +34,7 @@ import { useTerminalBesleme } from './SkPazarListesi';
 import { Bosluk, GirdiAlani, IzKodu, Kart, KotasyonSatiri, Satir, Yazi, YuzdeCipi, YuzeyDurumu, YuzeyEtiketi } from './bilesen/temel';
 import { SkAksiyonTusu } from './bilesen/SkAksiyonTusu';
 import { SkTerminalBilgi } from './bilesen/SkTerminalBilgi';
+import { sanalKurEtiketi } from '../para/kurAdi';
 
 /** Yazarken her tuşta istek atılmaz (iOS `kotasyonGecikmesiMs`). */
 export const KOTASYON_GECIKMESI_MS = 400;
@@ -130,7 +131,7 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
 
       <View style={styles.grup}>
         <YuzeyEtiketi metin={tT('sk.terminal.marjin', 'MARGIN')} bilgi="terminal.margin" />
-        <GirdiAlani testID="sk-terminal-marj" deger={emir.marjMetni} degisti={yaz('marjMetni')} yerTutucu="0" ek="USD" />
+        <GirdiAlani testID="sk-terminal-marj" deger={emir.marjMetni} degisti={yaz('marjMetni')} yerTutucu="0" ek={sanalKurEtiketi()} />
         <Satir>
           {[0.1, 0.25, 0.5, 1].map(oran => (
             <YuzdeCipi

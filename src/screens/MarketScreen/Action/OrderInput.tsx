@@ -7,6 +7,7 @@ import {
 } from '../../../utils/metrics';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 const MAX_INTEGER_DIGITS = 9;
 const MAX_DECIMAL_DIGITS = 6;
@@ -89,7 +90,7 @@ const OrderInput = ({
       ]}
     >
       <Text style={[styles.currency, { color: r('soluk', K.textMutedDark2) }]}>
-        {currency}
+        {kurEtiketi(currency)}
       </Text>
 
       {/* Input ve Custom Placeholder için Wrapper */}

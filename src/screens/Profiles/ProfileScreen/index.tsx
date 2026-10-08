@@ -37,6 +37,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStoreItems } from '../../../hook/profile/sale.hook';
 import { formatNumberShort } from '../../../utils/price';
 import { useUnreadCount } from '../../../hook/notification.hook';
+import { kurEtiketi, sanalKurEtiketi } from '../../../sk/para/kurAdi';
 
 const ProfileScreen = () => {
   const r = useRenk();
@@ -58,8 +59,8 @@ const ProfileScreen = () => {
 
   const walletBalance = React.useMemo(() => {
     if (isWalletLoading) return '...';
-    if (!wallet || isWalletError) return '0 USD';
-    return `${wallet.usdBalance ?? '0'} USD`;
+    if (!wallet || isWalletError) return `0 ${sanalKurEtiketi()}`;
+    return `${wallet.usdBalance ?? '0'} ${sanalKurEtiketi()}`;
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
@@ -189,7 +190,7 @@ const ProfileScreen = () => {
                     fontSize: moderateScale(12),
                   }}
                 >
-                  USD
+                  {sanalKurEtiketi()}
                 </Text>
                 <Text
                   style={{
@@ -260,7 +261,7 @@ const ProfileScreen = () => {
                   imageName={item.imageUrl}
                   tradeText={item.name}
                   quantity={item.quantity ?? 1}
-                  price={`${item.price} ${item.currency}`}
+                  price={`${item.price} ${kurEtiketi(item.currency)}`}
                 />
               ))}
               <UnderlineButton

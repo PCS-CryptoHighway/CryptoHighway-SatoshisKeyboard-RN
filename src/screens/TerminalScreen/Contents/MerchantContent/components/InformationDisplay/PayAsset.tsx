@@ -14,6 +14,7 @@ import { useTerminalStore, formatQuantity } from '../../../../store/terminalStor
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useMemo } from 'react';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
+import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir
@@ -105,7 +106,7 @@ const PayAsset = () => {
       />
       <View style={styles.infoContainer}>
         <View style={styles.assetNameContainer}>
-          <Text style={styles.assetName}>{assetInfo.name}</Text>
+          <Text style={styles.assetName}>{kurEtiketi(assetInfo.name)}</Text>
           <Icon name="check-badge" height={12} width={12} />
           <Icon name="right" height={12} width={12} color={r('metin', K.white)} />
         </View>

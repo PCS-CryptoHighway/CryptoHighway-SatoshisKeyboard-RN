@@ -6,6 +6,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { kurEtiketi } from '../../sk/para/kurAdi';
 
 type CurrencyCardProps = {
   currency: string;
@@ -37,7 +38,7 @@ const CurrencyCard: React.FC<CurrencyCardProps> = ({
           { color: currencyColor ?? theme.colors.text.muted2 },
         ]}
       >
-        {currency}
+        {kurEtiketi(currency)}
       </Text>
       <Text
         style={[

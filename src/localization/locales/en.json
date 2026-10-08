@@ -242,7 +242,7 @@
       "expiredToken": "Token is invalid or expired.",
       "limitReached": "Limit reached. Please try again later.",
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
-      "insufficientFundsUsd": "You don't have enough USD to open this position. Please buy more USD."
+      "insufficientFundsUsd": "You don't have enough virtual $ to open this position. Virtual $ is never sold; it comes free: connect your account, keep your Daily Streak, complete the Daily Operation, play LFA, or watch a rewarded ad where offered."
     },
     "sk": {
       "notTransferable": "Keyboards, Quantum Reforge Masters and cosmetics stay in your inventory: they can't be gifted, traded or sold."
@@ -425,7 +425,7 @@
     "listForSale": "List for Sale",
     "available": "Available: {{count}}",
     "errors": {
-      "priceRequired": "Enter a valid USD amount.",
+      "priceRequired": "Enter a valid virtual $ amount.",
       "quantityTooLow": "Quantity must be at least 1.",
       "quantityTooHigh": "You can't list more than {{max}}.",
       "unknown": "Unable to list the item right now. Please try again."
@@ -449,7 +449,7 @@
     "tab": {
       "premium": "Premium",
       "gold": "GOLD",
-      "usd": "USD",
+      "usd": "VIRTUAL $",
       "items": "Items"
     },
     "item": {
@@ -459,11 +459,11 @@
     },
     "topup": {
       "buy": "Buy",
-      "usdLabel": "USD Packages"
+      "usdLabel": "Virtual $ · free sources"
     },
     "ad": {
       "title": "Watch Ad",
-      "subtitle": "Earn USD by watching a short video.",
+      "subtitle": "Earn virtual $ by watching a short video.",
       "comingSoon": "Coming Soon",
       "loading": "Loading ad...",
       "watchBtn": "Watch Now",
@@ -897,7 +897,7 @@
   },
   "termsOfUse": {
     "screenTitle": "Terms & Conditions",
-    "lastUpdated": "Last Updated: 24.12.2025",
+    "lastUpdated": "Last Updated: 07.10.2026",
     "sections": [
       {
         "title": "1. INTRODUCTION AND PARTIES",
@@ -905,19 +905,19 @@
       },
       {
         "title": "2. DESCRIPTION OF SERVICE AND GAMEPLAY",
-        "content": "CryptoHighway is a mobile simulation game that allows users to experience stock market and cryptocurrency trading in a simulated environment, featuring various mini-games and activities.\n\nThe App features two main virtual currencies: \"Gold\" and \"USD\" (Virtual Dollar). Users can earn these currencies through in-game activities or acquire them via in-app purchases. These currencies are used to trade in the in-game leveraged exchange simulation and to purchase in-game items."
+        "content": "CryptoHighway is a mobile game that allows users to experience stock market and cryptocurrency trading on live market data with virtual money (Live Data · Virtual $), featuring various mini-games and activities.\n\nThe App features two main virtual currencies: virtual dollars (virtual $) and Gold. Virtual $ is the primary in-game currency. It is never sold and is not included in any purchase or subscription; you receive it only free of charge: a one-time starter amount when you connect your account with Apple or Google, rewards for playing, and rewarded ads where offered. Gold is a secondary currency that can be earned through gameplay or acquired as virtual content via in-app purchase. These currencies are used to trade on the in-game leveraged exchange and to purchase in-game items."
       },
       {
         "title": "3. VIRTUAL ASSETS, VIRTUAL CURRENCY, AND OWNERSHIP",
-        "content": "A. No Real Monetary Value\n\"USD\", \"Gold\", and any cryptocurrency representations (Bitcoin/BTC, Ethereum/ETH equivalents, etc.) shown in the wallet balance within the App are entirely fictional, in-game virtual values. These units have NO cash equivalent, investment value, or validity in real-world cryptocurrency exchanges.\n\nB. Important Notice Regarding BTC/Crypto Display\nYou may see a total asset value represented in Bitcoin (BTC) or other cryptocurrencies in your in-app wallet. This display is for simulation and visual purposes only. The user acknowledges that this display does not grant any real Bitcoin or cryptocurrency ownership and that the Company does not hold any real cryptocurrency on behalf of the user.\n\nC. No Cash-Out\nNo Virtual Currency or Virtual Item earned or purchased within the App can be converted into real money, real cryptocurrency, or any financial instrument. They cannot be transferred outside the App, refunded, or sold.\n\nD. License Rights\nIn-app purchases made with real money grant the user a limited, revocable, and non-transferable license to use the relevant virtual content only within the App. Ownership rights always remain with the Company."
+        "content": "A. No Real Monetary Value\nVirtual $ (virtual dollars), \"Gold\", and any cryptocurrency representations (Bitcoin/BTC, Ethereum/ETH equivalents, etc.) shown in the wallet balance within the App are entirely fictional, in-game virtual values. These units have NO cash equivalent, investment value, or validity in real-world cryptocurrency exchanges.\n\nB. Important Notice Regarding BTC/Crypto Display\nYou may see a total asset value represented in Bitcoin (BTC) or other cryptocurrencies in your in-app wallet. This display is for in-game and visual purposes only. The user acknowledges that this display does not grant any real Bitcoin or cryptocurrency ownership and that the Company does not hold any real cryptocurrency on behalf of the user.\n\nC. No Cash-Out\nNo Virtual Currency or Virtual Item earned or purchased within the App can be converted into real money, real cryptocurrency, or any financial instrument. They cannot be transferred outside the App, refunded, or sold.\n\nD. License Rights\nIn-app purchases made with real money grant the user a limited, revocable, and non-transferable license to use the relevant virtual content only within the App. Ownership rights always remain with the Company."
       },
       {
-        "title": "4. EXCHANGE SIMULATION AND FINANCIAL DISCLAIMERS",
-        "content": "A. Not Investment Advice\nThe charts, market movements, leveraged trades, and exchange simulation within the App are for ENTERTAINMENT purposes only. The App does not provide any investment consultancy, financial advice, or brokerage services.\n\nB. No Real Risk\nTransactions (profits or losses) made in the simulation environment do not affect the user's real-world financial situation. Success here is not a guarantee of success in real stock markets."
+        "title": "4. IN-GAME EXCHANGE AND FINANCIAL DISCLAIMERS",
+        "content": "A. Not Investment Advice\nThe charts, market movements, leveraged trades, and the in-game exchange within the App are for ENTERTAINMENT purposes only. The App does not provide any investment consultancy, financial advice, or brokerage services.\n\nB. No Real Risk\nTransactions (profits or losses) made in the game with virtual money do not affect the user's real-world financial situation. Success here is not a guarantee of success in real stock markets."
       },
       {
         "title": "5. USER ACCOUNT AND PROHIBITED ACTIVITIES",
-        "content": "A. Account Security\nThe user is personally responsible for the security of their account information and all transactions occurring through their account.\n\nB. Prohibited Actions\nThe account may be permanently banned if the following actions are detected:\n• Gaining unfair advantage using App exploits, cheats, bots, or automation software.\n• Attempting to sell in-game virtual units (Gold/USD) to third parties for real money (Real World Trading).\n• Attempting to manipulate the system to alter simulation data."
+        "content": "A. Account Security\nThe user is personally responsible for the security of their account information and all transactions occurring through their account.\n\nB. Prohibited Actions\nThe account may be permanently banned if the following actions are detected:\n• Gaining unfair advantage using App exploits, cheats, bots, or automation software.\n• Attempting to sell in-game virtual units (Gold/virtual $) to third parties for real money (Real World Trading).\n• Attempting to manipulate the system to alter game data."
       },
       {
         "title": "6. DISCLAIMER OF WARRANTIES AND LIMITATION OF LIABILITY",
@@ -943,7 +943,7 @@
   },
   "privacyPolicy": {
     "screenTitle": "Privacy Policy",
-    "lastUpdated": "Last Updated: 24.12.2025",
+    "lastUpdated": "Last Updated: 07.10.2026",
     "sections": [
       {
         "title": "1. INTRODUCTION",
@@ -955,7 +955,7 @@
       },
       {
         "title": "3. PURPOSE OF DATA USE",
-        "content": "The collected data is processed for the following specific purposes:\n• App Functionality: To enable the core features of the game, save progress, and execute simulations.\n• Account Management: To create your account, verify your identity (authentication), and manage your preferences.\n• Security: To prevent fraud and ensure a fair gaming environment."
+        "content": "The collected data is processed for the following specific purposes:\n• App Functionality: To enable the core features of the game, save progress, and run the game.\n• Account Management: To create your account, verify your identity (authentication), and manage your preferences.\n• Security: To prevent fraud and ensure a fair gaming environment."
       },
       {
         "title": "4. DATA SHARING",
@@ -1035,7 +1035,7 @@
     },
     "cryptoMarketCard": {
       "title": "Crypto Market",
-      "description": "Live data · virtual $ — gameplay only. Trade with leverage and master the market.",
+      "description": "Live Data · Virtual $ — gameplay only. Trade with leverage and master the market.",
       "openPositions": "Open Positions:"
     }
   },
@@ -1110,10 +1110,10 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Multiplier",
     "cps_limit": "CPS Limit",
-    "usd_multiplier": "USD Multiplier"
+    "usd_multiplier": "Virtual $ Multiplier"
   },
   "item_status": {
-    "usd_multiplier": "USD Multiplier"
+    "usd_multiplier": "Virtual $ Multiplier"
   },
   "swapDetail": {
     "title": "Transaction Detail",

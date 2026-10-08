@@ -19,6 +19,7 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import Svg, { Path } from 'react-native-svg';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 interface LiveTickerProps {
   price: string | null;
@@ -110,7 +111,7 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
     if (quoteSymbol === 'USD') {
       return `$${p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
-    return `${p.toLocaleString('en-US')} ${quoteSymbol}`;
+    return `${p.toLocaleString('en-US')} ${kurEtiketi(quoteSymbol)}`;
   };
 
   return (
@@ -147,7 +148,7 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
 
       {/* Subtext */}
       <Text style={styles.tickerSubtext}>
-        24h Change • {quoteSymbol === 'USD' ? 'USD' : quoteSymbol} Market
+        24h Change • {kurEtiketi(quoteSymbol)} Market
       </Text>
     </Animated.View>
   );

@@ -72,6 +72,16 @@ export const useTorenKuyrugu = create<TorenKuyrugu>((set, get) => ({
   kapat: () => set({ kuyruk: get().kuyruk.slice(1) }),
 }));
 
+/**
+ * Günlük tahsil töreninin üst satırı. KARAR 65: Daily Operation'ın adı oyuncunun dilinde
+ * (EN iOS'la bayt bayt aynı "◇  DAILY OPERATION COMPLETE  ◇"; TR "◇  GÜNLÜK OPERASYON TAMAM  ◇").
+ * "FIRST DAILY CLAIM" bu kararın dışında, iOS'taki gibi EN kalır.
+ */
+export const gunlukTorenUstu = (ilk: boolean): string =>
+  ilk
+    ? '◇  FIRST DAILY CLAIM  ◇'
+    : `◇  ${t('daily.claim.title').toLocaleUpperCase(dilKodu() === 'tr' ? 'tr-TR' : 'en-US')}  ◇`;
+
 // ── Seri (Streak Hub · Achievements) ─────────────────────────────────────
 
 type SeriDurumu = {
@@ -230,7 +240,7 @@ export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
       }
       useTorenKuyrugu.getState().ekle({
         id: `daily-claim-${get().gorev?.date ?? String(Date.now())}`,
-        ust: ilk ? '◇  FIRST DAILY CLAIM  ◇' : '◇  DAILY OPERATION COMPLETE  ◇',
+        ust: gunlukTorenUstu(ilk),
         baslik: t(ilk ? 'daily.claim.title.first' : 'daily.claim.title'),
         // iOS dalga-8 (h.34): P1X → sanal $ (÷100), şablon `+%@`.
         aciklama: t(ilk ? 'daily.claim.body.first' : 'daily.claim.body', p1xMetni(s.veri.rewardP1x, seciliParaDili())),

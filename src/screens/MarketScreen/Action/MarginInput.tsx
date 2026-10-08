@@ -8,6 +8,7 @@ import {
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { formatNumberShort } from '../../../utils/price';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 const MAX_MARGIN_DIGITS = 12;
 
@@ -77,7 +78,7 @@ const MarginInput = ({
 
       {/* Right Currency Symbol */}
       <Text style={[styles.currency, { color: r('soluk', K.textMutedDark2) }]}>
-        {currency}
+        {kurEtiketi(currency)}
       </Text>
     </View>
   );

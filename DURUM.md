@@ -1,5 +1,108 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-07 · Kur adı süpürmesi (h.34) — oyun parası ekranda virtual $ (aynı dal, commit `2fac4b7`; orkestra `local_cc9393fc` önerimi kabul etti)
+
+**Rol ayrımı (ölçüldü):** CH 1.3'te "USD" oyun cüzdanının parası (`usdBalance`) ve eşya pazarının kotasyonu (`quoteAsset 'USD'`) — ikisi de sanal $ rolü; gerçek kripto fiyatı bu yüzeylerde yok. **Kalan (kod/sözleşme):** her `=== 'USD'` karşılaştırması, `useTopUps('USD')`, filtre değerleri, `Intl` `currency: 'USD'` biçimi (ekrana `$` basar). **Değişen (ekran):** tek yardımcı `src/sk/para/kurAdi.ts` (`kurEtiketi` · `sanalKurEtiketi` · `sanalKurCumle`, dil `i18next`) — Kervan sekmesi · CurrencyCard (SubHeader, Activity, Margin) · marj/emir girişi · Create Order marj · Pro terminal + çift listesi filtre çipleri ve kotasyon adı · çift başlığı/seçici · LiveTicker · eşya pazar kartı · fiyat sayfası · son işlemler (TimeCard biçimi için kod `quoteName` ayrı tutuldu) · al/sat varlık adı · profil bakiyesi + işlem satırı · satış geçmişi · LFA / Mini / Laser TR metinleri + çarpan · Overload uyarısı · Refinement maliyeti · yetersiz bakiye + hasat diyalogları · SK terminal marj eki · JSON (Kervan sekmesi, ödüllü reklam alt yazısı, fiyat hatası, çarpan etiketi; TR "USD Carpani" → **Sanal $ Çarpanı**). Hiç kullanılmayan iki `'5000 USD'` varsayılan prop → boş (uydurma veri kalmasın). 32 ts/tsx dosyası.
+**Nöbet:** `canli_dil.py` + "kur adı USD 0" (tam `'USD'` sabiti kod, serbest — görüntü prop'una verilmedikçe; admin + `console.*` dışarıda). Mutasyon **32/32** (6 yeni: JSX metni, şablon, JSON, TR metin, `ek="USD"`, sekme). Yardımcı EN/TR testli.
+**Kanıt:** tam filo **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 tavanda — artmadı) · ⚪ 1 · jest **2110/2119, kırık 0** · tsc 0 · ad taraması 0. **Kare ölçülemedi** (AVD yok, RN iOS projesi yok). Dört başlık: animasyon/efekt · ses/haptik değişmedi (yalnız metin değeri), cihazda ölçülemedi · anatomi: "USD" (3) → "VIRTUAL $" (9) / "SANAL $" (7) — dar hücrelerde (Kervan sekmesi, kur hücresi, marj eki) taşma **cihazda ölçülemedi**, risk orada; M0 rol terimi aynı (VIRTUAL $) · oynanış değişmedi.
+**Admin ekranları** (`src/screens/Admin/*`) "USD" taşır — oyuncuya değil, dokunulmadı.
+
+## 2026-10-07 · Server tur 8 aynası — sanal $ asla satılmaz (aynı dal; orkestra `local_cc9393fc`; Server `sk-canli-dil` @ d8554633; Reader 10-07 "Şartlar §2'yi düzelt")
+
+| Yer | Önce | Sonra |
+|---|---|---|
+| Şartlar §2 (EN/TR) | "USD … acquire them via in-app purchases" / "satın alma yoluyla edinebilirler" (yanlış: hiçbir ücretli ürün sanal $ vermez — Server ölçtü) | Server §3 maddesi **birebir**: sanal $ asla satılmaz; yalnız ücretsiz: hesap bağlamada bir kerelik başlangıç tutarı, oynama ödülleri, sunulduğu yerde ödüllü reklam; Gold satın alınabilir. Kur adı "USD" → **virtual $ / sanal $** (h.34) |
+| Şartlar §3 A · §5 B (RWT) | "USD", (Gold/USD) | Virtual $ (virtual dollars) / sanal $ (sanal dolar) · (Gold/virtual $) / (Gold/sanal $) |
+| Yetersiz bakiye uyarısı `errors.backend.insufficientFundsUsd` (Merchant işlem hatası, `error.ts` INSUFFICIENT_USD) | "Please buy more USD." / "Lütfen daha fazla USD alın." | ücretsiz kaynaklara yönlendirir: hesap bağla · Daily Streak · Daily Operation · LFA · ödüllü reklam (sunulduğu yerde) |
+| `caravan.topup.usdLabel` | "USD Packages" / "USD Paketleri" | "Virtual $ · free sources" / "Sanal $ · ücretsiz kaynaklar" — ⚠ **ölçüldü: hiçbir kod okumuyor** (ölü dize; yanlış iddia yine de kalmasın) |
+| Feragat yedeği + ⓘ wallet | Server tur 4 metni ("earned only in play") | Server tur 8'den yeniden aynalandı (bayt bayt) |
+
+**Ölçülen, dokunulmadı:** Classic Kervan "USD" sekmesi (`CaravanTabBar.tsx:20` sabit etiket) `useTopUps('USD')` ister; Server tohumunda USD paketi yok (GOLD + H2O) → sekme boş liste + "Watch Ad" gösterir. Yanlış iddia değil, kur adı "USD" (h.34'e göre virtual $ olmalı) — Classic kabuk kodu, ayrı dilim. `caravan.ad.subtitle` "Earn USD by watching…" doğru iddia, ad aynı not.
+**Nöbet:** `canli_dil.py` + "sanal $ satılmaz" (Server madde 5 ikizi): satın alınabilir/edinilebilir (zamirli biçim dahil) · "buy more / daha fazla … alın" · "USD Packages / Paketleri" · "earned only in play / yalnızca oynayarak kazanılır" 0; "cannot be bought / SATIN ALINAMAZ" serbest. Mutasyon **26/26** (6 yeni; zamirli M21 ilk koşuda yaşadı → desen genişledi). Render testi: Şartlar §2 EN/TR yeni madde + yetersiz bakiye metni.
+**Kanıt:** tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · jest **2108/2117, kırık 0** · tsc 0 · ad taraması 0. **Kare:** Şartlar + yetersiz bakiye ekranı EN/TR **ölçülemedi** (Android AVD yok, RN iOS projesi yok); render testi metni çizilmiş ağaçtan okur. Dört başlık: animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda ölçülemedi · anatomi: Şartlar §2 paragrafı ~2 satır uzadı (liste kaydırılır), uyarı metni ~2 satır uzadı (sheet çok satırlı; taşma cihazda ölçülemedi); M0'da bu iki ekranın içeriği yok · oynanış: yetersiz bakiyede oyuncu artık satın almaya değil ücretsiz kaynaklara yönlenir.
+
+## 2026-10-07 · Server tur 5 listesi (456b698c) ile karşılaştırma — commit `ea0d140` (aynı dal)
+
+Orkestra Server tur 5'in RN listesini iletti; satır satır ölçüldü:
+| Liste maddesi | Durum |
+|---|---|
+| defterler tr :8/19/37/253 · ilerleme :135 · sefer :48 + slot/road · Hunt | `0cf55d5`'te yapılmıştı ✓ |
+| ⓘ council :24 + KARAR 60 ⓘ (bar · council · inventory) | `3ab216e` (Server aynası) ✓ · tur 5'e yeniden aynalandı: **fark 0** |
+| uyanış `uyanis.arcade.seri` | `0cf55d5` ✓ (aynası tur 5'e karşı 🟢) |
+| `page.dailyChallenge` · `daily.claim.title` · `streak.tut.streak.1` | `0cf55d5` ✓ · `daily.op.*` zaten DAILY OPERATION / GÜNLÜK OPERASYON / DAILY OP / GÜNLÜK OP (ölçüldü, değişiklik yok) |
+| görev şeridi anahtarları (EN DAILY QUESTS) | RN'de bu anahtarlar **yok** (ölçüldü: `activity.quest.dailyOps` · `pulse.source.questBoard` · `quest.dailyOpsCleared` 0) |
+| `durum.ts:233` tören satırı | **YENİ:** sabit EN "◇  DAILY OPERATION COMPLETE  ◇" TR oyuncuya da EN gidiyordu → `gunlukTorenUstu` = `daily.claim.title` dile duyarlı büyük harf; EN bayt bayt aynı (iOS `DailyChallengeViewModel.swift:137-138` ile), TR **◇  GÜNLÜK OPERASYON TAMAM  ◇**. "FIRST DAILY CLAIM" kararın dışında, EN kalır. Test EN+TR; sabite dönünce 1 kırık. ⚠ iOS hâlâ sabit EN (iOS dilimine) |
+| ⓘ `ch` + ajan aynası | RN'de **yok**: `bilgi-ayna.mjs` grupları `ch` ve ajanı içermez, RN ajan istemcisi yok (ölçüldü) — aynalanacak şey yok |
+
+Kanıt: tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · jest **2106/2115, kırık 0** · tsc 0 · eslint (değişen dosyalar) 0 · ad taraması 0. Deneyim: tören satırı metni değişti; animasyon/ses/haptik kodu aynı, cihazda ölçülemedi (RN hedefi yok); TR satır 3 harf kısa.
+
+## 2026-10-07 · RN rol dilimi 3 — KARAR 60 · 64 · 65 (aynı dal `sk-canli-dil`, commit `0cf55d5`; orkestra; kaynak `KARAR-NOTU-ROL-3-2026-10-07.md` §5 RN kısmı)
+
+| KARAR | RN'de değişen (TR, aksi yazmadıkça) |
+|---|---|
+| 64 · CH 1.3 "seri" = Streak | Gün Defteri: "Serin birden…" → **Streak'in birden…**, "en uzun seri" ×2 → **en uzun Streak** · What Remains a11y "seri kırılsa da" → **Streak** · THE ROAD töreni "Seri kırılsa bile" → **Streak** · Hunt slotu SERİ HEDEFİ → **STREAK HEDEFİ**, "%d günlük seride" → **Streak'te** · Sefer kırılım SERİ → **STREAK**, a11y "Kademe, seri…" → **Streak** · Signal tablosu `signal.leaderboard.streak` Seri → **Streak** |
+| 64 (c) · F-1 Sefer | **Ölçüldü:** pencere `currentStreak` okur (Server `features/sefer/sefer.service.ts` `seriGun: ilerleme?.currentStreak`, `sefer.icerik.ts` `kanalKaniti … → currentStreak`) → TR **Streak'in ilk / %d. gününde açılır**. ⚠ EN hâlâ "…of the chain" diyor (EN kararın dışında; iOS/Server dilimine not) |
+| 65 · Daily Operation | EN `page.dailyChallenge` + `chrome.dailyChallenge` Daily Challenge → **Daily Operation**; `daily.claim.body.first` + `streak.tut.streak.1` (ilerleme + rehber) "daily challenge" → **Daily Operation** · TR aynı anahtarlar Günlük Görev / Günlük Meydan Okuma / günlük meydan / günlük görev → **Günlük Operasyon**; toast `daily.claim.title` → **Günlük Operasyon Tamam** · kabuk çipi DAILY CHALLENGE / GÜNLÜK MEYDAN → **DAILY OP / GÜNLÜK OP**, çekmece → **DAILY OPERATION / GÜNLÜK OPERASYON** (sözleşme `ad` "DAILY CHALLENGE" iOS kimliği, kod adı — kalır; ekran dil tablosundan çizer) |
+| 65 · QuestStrip | RN'de quest şeridi (`activity.quest.dailyOps`, `pulse.source.questBoard`, `quest.dailyOpsCleared`) **yok** (ölçüldü) — değişiklik yok |
+| 60 · D3 | ⓘ "Günlük Seri" satırları zaten `3ab216e` ile (Server aynası) kalktı · uyanış Arcade satırı "Günlük Seri başladı" → **Daily Streak başladı** |
+
+**Yöntem — iOS'tan önce, kendiliğinden kapanan:** satırların hepsi (Signal tablosu hariç) iOS'tan ÜRETİLEN tablolarda; iOS kararları henüz uygulamadı. `tools/dil-ustune.mjs` altı üreticinin (rehber · ilerleme · defterler · sefer · uyanış · kabuk) iOS tablosuna dar `[eski, yeni]` parçaları uygular. iOS yeni metni taşıyınca `--dogrula` 🔴 **KAPANDI — sil**; iOS metni başka yöne değişirse 🔴 **çapa kayboldu** (ikisi iOS kopyasında kanıtlandı). Önceki rehber `AYNA_USTUNE` buraya taşındı (tek istisna tablosu).
+
+**Nöbet:** `canli_dil.py` + EN/TR eş kuralları (4.435 eş): TR "Günlük Seri" 0 · EN "streak" diyen TR eş "seri" demez (Arcade "Round streaks" ayrı rol, Server gibi) · EN "Daily Challenge / Daily Ops" 0 · EN "Daily Op(eration)" ↔ TR "Günlük Op…" · TR "Günlük Operasyonlar / … Tamamlandı" 0. Mutasyon **20/20** (yeni 8 rol maddesi dahil). Render testi +1 madde (çip/çekmece etiketi, sayfa başlığı, toast, defter, Sefer — EN+TR).
+
+**Kanıt:** üreticiler `--dogrula` 6/6 🟢 · tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · tsc 0 · jest **2104/2113, kırık 0** · `src` kod (.ts/.tsx) değişikliği 0 · ad taraması 0.
+**Deneyim:** yalnız metin; animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda **ölçülemedi** (RN hedefi yok) · anatomi: çip "DAILY OP" 15 → 8 harf (kısaldı), çekmece "DAILY OPERATION" +0; M0 taslakta aynı ad DAILY OP / DAILY OPERATION geçiyor (2× "DAILY CHALLENGE" M0'nun eski çipi) · oynanış etkisi yok.
+
+**Açık istisnalar (+):** `tools/dil-ustune.mjs` 20 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır.
+
+## 2026-10-07 · RN canlı dil süpürmesi (dal `sk-canli-dil` ← `origin/sk` @ `d4d849d`, worktree `RN-canli-dil`; Opus 5.5 · High; orkestra dilimi) · **`sk`ye BİRLEŞMEDİ** · **birleşme sırası: önce Server `sk-canli-dil`**
+
+Dayanak: Reader 2026-10-06 aynen *"Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime"* + plan §0.3 satır 31 "Canlı dil" + Reader 10-07 "ilerle … paralel". Server referansı `origin/sk-canli-dil` **c0b28586** (kanonik biçimler oradan). Kardeşler: `../IOS` = `origin/sk` · `../Server` = `origin/sk` **935f55a2**. `node_modules` = `RN-dalga8`den APFS klonu (`package.json`/`yarn.lock` aynı).
+
+**Tarama (önce):** `src/` + `App.tsx` + `android/` + `app.json`, oyuncu dizesi. Orkestranın `src/hook/*` başlangıç listesindeki isabetlerin **hepsi `staleTime`** (react-query kod adı, oyuncuya gitmez) — değişiklik yok. Gerçek isabetler:
+
+| Yüzey | Önce | Sonra | Commit |
+|---|---|---|---|
+| Kullanım Şartları + Gizlilik (EN/TR, `locales/*.json`) | 7+7 yer "simulation / simulated / SİMÜLASYONU / simüle / simülasyon" | Server'ın aynı turdaki sözü: "on live market data with virtual money (Live Data · Virtual $)" / "canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $)", "IN-GAME EXCHANGE" / "OYUN İÇİ BORSA", "game data" / "oyun verileri", "run the game" / "oyunu çalıştırmak". **Madde, hak, yükümlülük, veri kategorisi eklenmedi/çıkmadı.** Son Güncelleme 07.10.2026 | `db21ca8` |
+| Activity kartı (`activity.cryptoMarketCard.description`) | "Live data · virtual $" / "Canlı veri · sanal $" | çip rolü kanonik: **Live Data · Virtual $** / **Canlı veri · Sanal $** | `db21ca8` |
+| İlk açılış uyarısı YEDEĞİ (`disclaimer.ayna.json`) | priceTag **Simulated / Simüle**, footer "Simulated prices…" / "…simüledir", OFFLINE maddesinde inkâr cümlesi, TR başlık "Canlı Veri" | `ayna.mjs` Server `sk-canli-dil`den **bayt bayt**: priceTag Live Data · Virtual $ / Canlı veri · Sanal $, footer "Live prices, virtual money…" / "Canlı fiyatlar, sanal para…" | `29dc220` |
+| ⓘ aynası (`src/sk/bilgi`) | landing başlığı "Live data · Virtual $"; TR arcade/bar/council/inventory/wallet "Günlük Seri / seri" | `bilgi-ayna.mjs` Server `sk-canli-dil`den: **Live Data · Virtual $**; TR **Daily Streak** (KARAR 60) | `3ab216e` |
+| Onboarding 1. sayfa konum satırı (`rehber/dil`) | "Real prices. Virtual money. Real discipline." / "Gerçek fiyatlar. Sanal para. Gerçek disiplin." | kanonik slogan **Live Data · Virtual Money · Real Discipline** / **Canlı Veri · Sanal Para · Gerçek Disiplin** (Server landing `position` ile aynı rol) | `ad28a2b` |
+| SIM rozeti · "· sim" eki | RN'de **0** (ölçüldü) | — | — |
+
+**Karar (KARAR 16 — Strategic Marketing, tam yol; Server tur 4 ile aynı üç pasaj, bu oturumda diskten açıldı):**
+1. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/Live Call Recordings /Student Q&A/COPY DOMINATION CALLS/Replay COPY DOMINATION CALL # 11 - Home Page Design/02-ALTYAZI.md` [2850–2880 sn] — ad ne olduğunu söylemezse okuru şaşırtır → başlık ve cümle ne olduğunu söyler ("IN-GAME EXCHANGE", "live market data with virtual money").
+2. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/5 - Advanced Persuasion/Writing for Influence/Create "Effects" In the Mind Of Your Reader/LIVE BEGINNER CALLS #7 - HOW THEY THINK ABOUT THEIR PROBLEMS/02-ALTYAZI-ASR-SES.vtt` [00:44:09–00:44:20] — okurun dili → oyuncunun ekranda gördüğü söz (Live Data · Virtual $ / Canlı veri · Sanal $) Şartlar'da da aynı; slogan tek biçim.
+3. `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/5 - Advanced Persuasion/Writing for Influence/The Winner's Writing Process/Get clarity FIRST/02-ALTYAZI.md` satır 16 — açıklık; amaç (gerçek para yok, hak yok) kelimesi kelimesine korunur, yalnız ad değişir.
+
+**Nöbet (yeni):** `tools/nobet/canli_dil.py` (Server `tests/sk/canli-dil.test.ts` ikizi; `nobetler.sh`e girdi) — her JSON dizesi + her TS/TSX dize sabiti ve JSX metni (yorum ve kod adı hariç: `staleTime`, `BAYATLIK_MS` oyuncu dizesi değil); yasak: simulated/simulation/simülasyon/simüle/SİMÜL/demo/stale/bayat/replayed price/SIM rozeti/· sim eki; çip yalnız dört kanonik biçim; slogan parçası → kanonik slogan birebir. **İstisnalar (dar):** testler · `src/services/__contract__/` (sunucu sözleşme defteri) · ⓘ `urun`/`kararRef` (inşaatçı notu; tipte yok, ekrana düşmez — Server'la aynı). Eski `simulated_yok.py` kalır (eksiltme yok; yenisi onu kapsar). Kör tarama korkuluğu: < 5.000 dize okunursa 🔴.
+
+**Kanıt:**
+- `canli_dil` 🟢 **47.485 oyuncu dizesi**, isabet 0 · mutasyon `tools/nobet/canli_dil_mutasyon.py` **12/12 öldü** (EN/TR Şartlar, TR büyük İ, yedek priceTag + TR "bayat", TSX SIM, JSX STALE, ⓘ "replayed price", çip harfi, eski slogan, "· sim", demo), git status temiz.
+- Render kanıtı `__tests__/canli-dil/yuzeyler.test.tsx` **8/8** (Şartlar + Gizlilik tüm bölümler, ilk açılış uyarısı yedekten, Onboarding konum satırı; EN + TR); TR Şartlar başlığı eski söze dönünce **1 kırık** (mutasyon).
+- Tam filo `SK_AYNA_SERVER=../Server-canli-dil AD_TARAMASI=… bash tools/nobetler.sh` → **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 · `sanal_dolar` P1X 8 — taban) · ⚪ 1 (`yol_paritesi` openapi.json yok — taban). tsc **0** · jest **2094/2103 geçti, kırık 0** (+ yeni 8).
+- `rehber/dil/uret.mjs` üstüne yazmasının kapanışı: iOS kopyasında konum satırı kanonik yapılınca `--dogrula` 🔴 "kapandı — sil" (kanıtlandı, kopya scratchpad'de).
+- Ad taraması: dal farkı + commit kimliği/mesajı **0**.
+
+**Deneyim kabulü (değişen yüzey × dört başlık):** RN'i çalıştıracak hedef yok — `ios/` 09-21'de silindi, Android AVD yok → **RN karesi ölçülemedi**; yerine render testi metni çizilmiş ağaçtan okur. M0 aynı ekran kareleri: `karne/canli-dil/m0-uyari.png` (M0 başlık "Live Data · Virtual $" = RN) · `karne/canli-dil/m0-logo-slogan.png` (M0 slogan "LIVE DATA · VIRTUAL MONEY · REAL DISCIPLINE" = RN konum satırı).
+
+| Yüzey | Animasyon/efekt | Ses/haptik | Anatomi + M0 | Oynanış |
+|---|---|---|---|---|
+| Şartlar / Gizlilik | değişmedi (statik liste) | yok, değişmedi | bölüm sayısı 10/7 aynı, başlık uzunluğu ±3 harf; M0'da bu ekranın içeriği yok (yalnız bağlantı) | yok — yasal okuma |
+| İlk açılış uyarısı (yedek) | değişmedi (kod dokunulmadı) | değişmedi | başlık M0 ile birebir; gövde Server'ın 2.0 metni | kabul akışı aynı (render testi `sk-yasal-kabul`) |
+| ⓘ sayfaları (6 grup) | değişmedi | değişmedi | yalnız metin; sayfa sayısı 146 aynı | yok |
+| Onboarding 1. sayfa | değişmedi | değişmedi | satır uzunluğu 44 → 43 harf (taşma riski yok); M0 slogan satırıyla aynı söz | yok |
+| Activity kart açıklaması | değişmedi | değişmedi | yalnız harf büyüklüğü | yok |
+Ses/haptik/animasyon cihazda **ölçülemedi** (hedef yok); kod tarafında bu dalda hiçbir bileşen, stil, ses ya da zamanlama satırı değişmedi (`git diff origin/sk --stat`: yalnız JSON, araç, test).
+
+**Açık istisnalar (kendiliğinden kapanır):**
+| İstisna | Neden | Kapanış |
+|---|---|---|
+| `SK_AYNA_SERVER` ile eşitlenmiş iki ayna (`uyanis/yasal`, `bilgi`) | Server `sk-canli-dil` henüz `sk`de değil; varsayılan `../Server` (sk) ile `sk_uyanis_ayna` + `sk_kabuk_sozlesme` 🔴 | Server `sk-canli-dil` → `sk` birleşince varsayılanla 🟢; **RN bu daldan önce birleşmez** |
+| `rehber/dil/uret.mjs` › `AYNA_USTUNE['onboarding.s1.position']` | iOS `Localizable.strings` hâlâ eski satır | iOS kanonik slogana geçince `--dogrula` 🔴 → satır silinir |
+
+**Ölçülen, dokunulmadı (madde içeriği — Reader / ayrı karar):** RN Şartlar §2 "USD … can be acquired via in-app purchases" ↔ feragat "Virtual $ is never sold" çelişiyor; bu bir **madde içeriği** farkı (söz değil) → madde değişikliği hukuki metin, Reader'da. iOS `onboarding.s1.position` eski slogan → iOS dilimi.
+
 ## 2026-10-03 · RN-8 — aynalar iOS d1ebb994 (TF 2009 birleşimi) + Server 935f55a2 (Train-2 + TR onayı 4)'ya (dal `sk-dalga8` ← `origin/sk-dalga7` @ `7ff3ba9`, worktree `RN-dalga8`; Opus 5.5 · High; orkestra dilimi, yalnız ayna — elle metin yok) · **`sk`ye BİRLEŞMEDİ** (orkestra)
 
 Taban ölçümü (`--hizli`): 🔴 1 `sk_kabuk_sozlesme` → `dil-cikar.mjs` "tr.json iOS ile uyuşmuyor"; üretici taraması: `dil-cikar` + `bilgi-ayna` 🔴, öteki 18 🟢. Kardeşler: `../IOS` = `origin/sk` **d1ebb994** · `../Server` = `origin/sk` **935f55a2** (ölçüm boyunca sabit). `node_modules` = `RN-dalga7`den APFS klonu (`package.json`/`yarn.lock` aynı).

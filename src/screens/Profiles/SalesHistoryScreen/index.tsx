@@ -34,6 +34,7 @@ import {
   IStoreBid,
 } from '../../../services/profile/profile.types';
 import { formatNumberShort } from '../../../utils/price';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 type SalesHistoryItem = IStoreItem | IStoreItemBid | IStoreBid;
 
@@ -117,7 +118,7 @@ const SalesHistoryScreen = () => {
   const formatPrice = (price: string | number, currency: string): string => {
     const formattedPrice =
       currency === 'USD' ? formatNumberShort(price) : String(price);
-    return `${formattedPrice} ${currency}`;
+    return `${formattedPrice} ${kurEtiketi(currency)}`;
   };
 
   const renderMainItem = ({ item }: { item: SalesHistoryItem }) => {

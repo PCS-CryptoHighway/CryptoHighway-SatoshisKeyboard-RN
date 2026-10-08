@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -73,9 +74,15 @@ const sha = (() => {
 })();
 
 let fark = 0;
+const tablolar = { en: dilTablosu('en'), tr: dilTablosu('tr') };
+// iOS'tan önce uygulanan KARAR 64 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+for (const ileti of ustuneUygula('sefer', tablolar)) {
+  console.error(ileti);
+  fark++;
+}
 for (const dil of ['en', 'tr']) {
   const hedef = resolve(BURASI, `${dil}.json`);
-  const cikti = JSON.stringify(dilTablosu(dil), null, 2) + '\n';
+  const cikti = JSON.stringify(tablolar[dil], null, 2) + '\n';
   if (DOGRULA) {
     if ((existsSync(hedef) ? readFileSync(hedef, 'utf8') : '') !== cikti) {
       console.error(`🔴 sefer/dil/${dil}.json iOS ${REF} (${sha}) ile uyuşmuyor`);

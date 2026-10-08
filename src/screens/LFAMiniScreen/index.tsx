@@ -43,7 +43,7 @@ const LFAMiniScreen = () => {
         <View style={styles.heroCard}>
           <Text style={styles.heroTitle}>Laser Focus!</Text>
           <Text style={styles.heroSubtitle}>
-            Tıkla, combo biriktir, ⚡ ile claim et ve USD kazan.
+            Tıkla, combo biriktir, ⚡ ile claim et ve sanal $ kazan.
           </Text>
 
           {/* Combo Display */}
@@ -87,7 +87,7 @@ const LFAMiniScreen = () => {
           <View style={styles.infoCard}>
             <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
             <Text style={styles.infoCardText}>
-              LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın tıklayarak combo biriktirmek ve biriken combo'yu ⚡ claim butonu ile sanal USD'ye çevirmektir.
+              LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın tıklayarak combo biriktirmek ve biriken combo'yu ⚡ claim butonu ile sanal $'a çevirmektir.
             </Text>
           </View>
 
@@ -101,7 +101,7 @@ const LFAMiniScreen = () => {
           <View style={styles.infoCard}>
             <Text style={styles.infoCardTitle}>⚡ Claim</Text>
             <Text style={styles.infoCardText}>
-              Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal USD'ye çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse claim sırasında USD çarpanı uygulanır. Claim sonrası combo sıfırlanır.
+              Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse claim sırasında sanal $ çarpanı uygulanır. Claim sonrası combo sıfırlanır.
             </Text>
           </View>
 

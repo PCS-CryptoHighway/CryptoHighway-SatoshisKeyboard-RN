@@ -20,6 +20,7 @@ import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
+import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
 
 interface PairSelectorModalProProps {
   visible: boolean;
@@ -124,7 +125,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
             {pair.baseItemName}
             <Text style={{ color: r('soluk', K.h71717A) }}>
               {' '}
-              / {pair.quoteAsset === 'USD' ? 'USD' : pair.quoteItemName}
+              / {pair.quoteAsset === 'USD' ? sanalKurEtiketi() : pair.quoteItemName}
             </Text>
           </Text>
           <Text style={styles.modalPairVolume}>

@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -105,7 +106,10 @@ export const cikar = () => {
   }
   const hepsi = [...new Set(Object.values(ekranlar).flat())].sort();
   const sec = tablo => Object.fromEntries(hepsi.filter(k => k in tablo).map(k => [k, tablo[k]]));
-  return { en: sec(en), tr: sec(tr), ekranlar };
+  const sonuc = { en: sec(en), tr: sec(tr), ekranlar };
+  // iOS'tan önce uygulanan ad/rol KARAR'ları (kanonik slogan · KARAR 65) — kendiliğinden kapanır.
+  sonuc.ustune = ustuneUygula('rehber', sonuc);
+  return sonuc;
 };
 
 const json = o => JSON.stringify(o, null, 2) + '\n';
@@ -129,6 +133,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       writeFileSync(yol, json(icerik));
       console.log(`yazıldı: ${ad} (${Object.keys(icerik).length})`);
     }
+  }
+  for (const ileti of sonuc.ustune) {
+    console.error(ileti);
+    fark++;
   }
   if (DOGRULA) {
     if (fark) process.exit(1);

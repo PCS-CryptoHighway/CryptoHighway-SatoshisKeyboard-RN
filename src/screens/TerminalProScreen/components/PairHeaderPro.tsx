@@ -11,6 +11,7 @@ import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
+import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
 
 interface PairHeaderProProps {
   pair: ITradePair | null;
@@ -63,7 +64,7 @@ const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
               <Text style={styles.pairQuote}>
                 {pair
                   ? pair.quoteAsset === 'USD'
-                    ? '/ USD'
+                    ? `/ ${sanalKurEtiketi()}`
                     : `/ ${pair.quoteItemName}`
                   : 'Tap to choose a trading pair'}
               </Text>
