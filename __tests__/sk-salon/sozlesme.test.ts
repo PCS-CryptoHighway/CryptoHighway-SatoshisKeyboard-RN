@@ -163,14 +163,14 @@ describe('rota kaydı (A-13 kancası)', () => {
     for (const e of rotalar.ekranlar) expect(e.ad.startsWith('SkSalon')).toBe(true);
   });
 
-  it('salon bindirilince taban 27/57 → 31/53 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü)', () => {
+  it('salon bindirilince taban 27/62 → 31/58 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü; birlesim-6: +dailyQuests +4 Train)', () => {
     const sayi = (t: Record<string, unknown>) => {
       const v = Object.values(t);
       const bos = v.filter(h => h && typeof h === 'object' && 'bos' in (h as object)).length;
       return [v.length - bos, bos];
     };
-    expect(sayi(YOL_TABANI)).toEqual([27, 57]);
-    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([31, 53]);
+    expect(sayi(YOL_TABANI)).toEqual([27, 62]);
+    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([31, 58]);
   });
 });
 
