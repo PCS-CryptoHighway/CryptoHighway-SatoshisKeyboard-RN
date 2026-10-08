@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-merchant-p1x — eşya pazarında P1X çifti sanal $ (h.34 · KARAR 52 g·h) (dal `sk-rn-merchant-p1x` ← `origin/sk-rn-kombo` 88b5409, worktree `RN-merchant-p1x`, `node_modules` APFS klonlu; Opus 5.5 · High; orkestra `local_d5fcccbd`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 39, Blok 38'den sonra ff)
+
+- **Ölçüm:** Server `trade.pair.service.ts:175-188,386-399` `quoteAsset:'P1X'` + `quoteItemName:'P1X'`; işlem geçmişi `market.trade.service.ts:131` `?? 'P1X'`; mağaza `GameCurrency` P1X. Fiyat/toplam/hacim P1X defteri (`matching.engine.ts:236` toplamı P1X bakiyesinden düşer; 100 P1X = $1). RN `=== 'USD'` bekliyordu → sanal $ dalı hiç çalışmadı, oyuncu "P1X" adı + ham sayı gördü.
+- **Adım 1 ✓ geçit + kırmızı nöbet:** `src/sk/para/yumusakPara.ts` `YUMUSAK_PARA_KODLARI` {P1X, USD} · `yumusakParaMi` (büyük harf) · `birimAdi` · `kotaTutari` · `gonderim` (iOS `P1XSymbol` ikizi); `kurAdi.ts` `kurEtiketi(kod, itemAdi?)` geçitten geçer, yorum düzeldi. `sanal_dolar.py` Y7 (a geçit · b ham mandal · c ham kota adı · d P1X adı; 22+6 öz-örnek, 72/72) → tabanda **🔴 61** (ham mandal 44 · ham kota adı 16 · geçit vakumu 1).
+
 ## 2026-10-08 · RN-kombo — RC2 TR mekanik söz "kombo" (KARAR 69 b·c; 59 d) (dal `sk-rn-kombo` ← `origin/sk-rn-p1x-ch` 8c61db4, worktree `RN-kombo`; Opus 5.5 · High; orkestra `local_11e21831`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 38, Blok 32'den sonra)
 
 - **Ölçüm:** TR tablolarında "combo" taşıyan **63 dize / 8 tablo** — CH `locales/tr.json` 26 (LFA Mini/Classic/Laser ⓘ gövdeleri, item tanımı) · üretilen 7 tablo 37: rehber 21 · ilerleme 9 · defterler 2 · magaza 2 · ayarlar 1 · lonca 1 (`clash.card.combo` COMBO) · salon 1. ⓘ `icerik-tr` 0. Kodda TR "combo" yalnız yorumda (oyuncuya çıkmaz).
