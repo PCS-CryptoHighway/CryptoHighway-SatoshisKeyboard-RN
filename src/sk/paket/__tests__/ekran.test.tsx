@@ -244,7 +244,7 @@ describe('kart açıklaması — sk.paket.blurb.<id>', () => {
     const m = metinler(r);
     expect(m).toEqual(expect.arrayContaining([
       'Quantum Reforge malzemeleri: Copy Scroll ve Boost Scroll.',
-      'Klavye görünümleri, animasyonlar, rozetler, çerçeveler ve profil resimleri.',
+      'Tuş kapakları, animasyonlar, rozetler, çerçeveler ve profil resimleri.',
       'Server-only blurb.',
     ]));
     expect(m).not.toContain('Copy and Boost scrolls.');

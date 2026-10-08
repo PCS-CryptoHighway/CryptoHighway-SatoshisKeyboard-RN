@@ -33,6 +33,14 @@ describe('TR sayı eki — canlı şablonlar kapıdan geçer', () => {
     expect(iT('tally.ceiling', 40)).toBe("HAT 40'TA BİTER. SAYIM BİTMEZ.");
     expect(iT('tally.a11y.ceiling', 50)).toBe("hat 50'de biter, sayım bitmez");
   });
+  // RN Blok 120 ← iOS Blok 117 3fef903d: TR "M X'in N'i" kesir yapısı toplamı ÖNCE okur; şablon konumlu
+  // (`%2$d vuruşun %1$d'ine`), çağrı sırası aynen (cevaplanan, toplam — `DovusSahnesi.tsx`).
+  it('Dövüş yenilgisi (fight.bout.answered): toplam önce, ek cevaplanana uyar', () => {
+    expect(salonT('fight.bout.answered', 2, 5)).toBe("5 vuruşun 2'sine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.");
+    expect(salonT('fight.bout.answered', 6, 9)).toBe("9 vuruşun 6'sına karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.");
+    mockDil.language = 'en';
+    expect(salonT('fight.bout.answered', 2, 5)).toBe('You answered 2 of 5 strikes. The gate stays open — no slot was burned.');
+  });
   it('Streak gün sınırı (streak.dayBoundary): saat okunur', () => {
     expect(iT('streak.dayBoundary', '21:00')).toBe("Gün 21:00'de kapanır");
     expect(iT('streak.dayBoundary', '03:00')).toBe("Gün 03:00'te kapanır");
