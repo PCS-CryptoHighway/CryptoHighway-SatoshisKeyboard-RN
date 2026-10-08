@@ -57,6 +57,7 @@ NOBETLER=(
   "tools/nobet/tr_pano.py"
   "tools/nobet/odul_duvari.py"
   "tools/nobet/gunluk_donus.py"
+  "tools/nobet/gunluk_sahne.py"
   "tools/nobet/tahta_serit.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"

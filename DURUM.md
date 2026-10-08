@@ -1,5 +1,31 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-gunluk-sahne — Daily Return (b): sahne + takvim + sayaç + otomatik açılış (iOS ref **ebcd7751** = `IOS-ayna-104` · Server `/daily-return/*` **67f42daf** = `Server-keys-hane`; dal `sk-rn-gunluk-sahne` ← `sk-rn-boards` 3f0f314 (Blok 110, Daily Return (a) dahil), worktree `RN-gunluk-sahne`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_8d536373; **Blok 115**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Ölçüm (adım 1) — iOS ebcd7751 ile RN (a) arasındaki fark:**
+
+| Yüzey | iOS ebcd7751 (dosya:satır) | RN (a) 3f0f314 | (b) bu dilim |
+|---|---|---|---|
+| Sahnenin yeri | kökte: `MainTabView:725` + `SKKokKatmani:143` (iki kabuk) | `ActivityScreen` içinde (tek giriş kart) | `GunlukDonusKoku` → `RootNavigator` (iki kabuk, `SkYeniKabukKarti` yanında); Activity'den kalkar (tek mount) |
+| Zemin | `rdlDerinlik` + `StarfieldBackdrop(70, 200, brandGold)` `SceneHost:156–163` | düz zemin | `YildizZemin sayi=70 yukseklik=200` altın vurgu |
+| Başlık | xmark · "◇ DAILY RETURN ◇" (`daily.header.plain`, worn → `.order`) · selam (`header.plain/titled/vigil`) `:317–345` | yalnız xmark | xmark + `daily.header.plain` + `daily.return.header.plain` (RN'de kuşanılan doktrin yok → iOS `wornSet == nil` dalı; emsal `sezon/depo.ts:82`) |
+| Seri bölümü | rozet (0'da yer tutucu) · "RETURN STREAK — DAY N" / ZeroLaw DAY ONE · "BEST n/UNMARKED" · Z-11 parkur satırı `:349–404` | yok | aynı: `SeriRozeti boy 40 hale` · `SifirYasasi.dayOne/unmarked` · `daily.return.trackKept` |
+| 28 günlük takvim | `DailyReturnCalendarGrid` 7×4; milestone `TierFrameView` paragon ≤14 / ancient; claimed %40 + mühür; next altın 1.5 + parıltı; eşya ikonu ya da "Ng"; tek geçiş spring | yok | `GunlukDonusTakvimi` (`TierCercevesi`, `EsyaIkonu`, tek geçiş 0.94→1) |
+| Bugün odak kartı | `holoFrame(orange, "DAY N")` · eşya 44 + "+N GOLD" ya da büyük "+N GOLD" `:409–437` | yok | `HoloCerceve` turuncu, etiket `dailyReturn.chip.day` |
+| Altbilgi | dönüş defteri (`lifetimeReturns`, kırılma cümlesi) · Order yükümlülüğü (standings) · doktrin satırı · şeffaflık `:595–633` | yok | defter (AsyncStorage, iOS anahtar adlarıyla) · Order satırı (`useOrderStandings`, yoksa gizli) · doktrin satırı yok (kuşanma yok) · şeffaflık |
+| Altın patlaması | `DailyReturnGoldBurst` 1.4 sn, 24+14·şiddet parçacık; şiddet 28→4 · 21→3 · 7/14→2 · diğer 1 | yok | `AltinPatlamasi` (aynı tohum, Reanimated tek ilerleme değeri) |
+| Sayaç kapsülü | alındı hâlinde `TimelineView(.countdown)` HH:MM:SS, `serverOffset` ile; kadans `CountdownCadence` `:504–521` | yok (yalnız alındı satırı) | `saat()` + `kadans()` (ilerleme `kurallar.ts`), `serverOffset` durumda |
+| Gün devrilmesi | 60 sn zamanlayıcı `refetchIfDayRolled` `:61–63` | yok | kökte 60 sn |
+| Highway Pass dürtüsü + dönüş tuşu | `HighwayPassProximityNudge` (kapanış ≤48 sa · premium yakınlık · tier momentum) + CONTINUE / BACK TO THE MAT `:523–570` | yok | aynı üç dal (`useSezonDeposu.ev`); dürtme yalnız SK kabuğunda (Classic RN'de Highway Pass ekranı yok → gidilemeyen kapının dürtmesi olmaz, iOS 2026-08-12 kuralı) → Classic'te tuş "BACK TO THE MAT" → `LFA` |
+| Taç | sahne kapanışında tek taç: seri 30/60/100/200/365 (rank 1–3) ya da gün 28 döngü (rank 0) VM `:310–329` | yok | küresel `SkTorenHost` kuyruğu (`useTorenKuyrugu.ekle`), `dailyReturnCrownedStreak` |
+| Otomatik açılış | available ∧ claimable ∧ rewardEligible≠false ∧ dateKey≠`dailyReturnAutoShownDay` ∧ kapalı; LFA'da / tören varken / disclaimer açıkken 15×2 sn bekle; 0.8 / 1.0 / 0.6 sn `:68–137` | yok | birebir; kapılar RN'de var olanlar: LFA rotası (`LFA`·`LFAMiniScreen`·`LFALaserScreen`) · tören kuyruğu · çekmece · `useYasal.acik` |
+| Elle açılış kapısı | manuel (kart/bildirim) yalnız Omegatsu/coachmark'a takılır, takılırsa uyarı haptiği; auto `quietForAutoPresent` VM `:153–185` | kapısız | kaynak ayrımı birebir; RN'de Omegatsu modalı/coachmark köprüsü yok (ölçüldü) → manuel kapı boş geçer |
+| Hatırlatıcı bildirim | `DailyReturnReminderScheduler` yerel tek atış (UNUserNotificationCenter), insani saat penceresi | ayarda satır kilitli "NOT AVAILABLE" (`BildirimAyarlari.tsx:30–33`) | **atlandı (iş 4)**: RN'de yerel bildirim zamanlayıcısı yok (`package.json`: yalnız `@react-native-firebase/messaging`, uzak push); yeni native bağımlılık eklenmez → karar raporda |
+| M0 aynı ekran | — | — | `M0/m0/ch-sk-m0.html:1858/2014/2108` yalnız Activity KARTI çizer (dokunuş `dailychallenge`ı açar); **tam sahnenin M0 taslağı yok** → anatomi tek kaynağı iOS |
+| Dil | `daily.*` 35 + `dailyReturn.chip.day` + a11y 2 | 9 anahtar | üretici aynı `uret.mjs`, anahtar listesi büyür; TR sayı eki Blok 109 kapısından (`dTf` → `sayiEkiDuzelt`, "GÜN 3'Ü AL") |
+
+- **Adım 1 ✓ ölçüm + kırmızı:** yeni nöbet `tools/nobet/gunluk_sahne.py` (G1 kök iki kabuk · G2 sahne anatomisi sırası · G3 saf kurallar iOS sayılarıyla · G4 takvim · G5 sayaç · G6 otomatik açılış · G7 defter + taç · G8 dil iOS ebcd7751 sahne anahtarları · G9 hatırlatıcı kilitli / yeni native bağımlılık 0 · G10 elle metin; filoya eklendi) → **🔴 71**.
+
 ## 2026-10-08 · RN-boards — BOARDS kökü: şerit tablosu `GET /sk/boards` + kesim kayıtları `GET /sk/cutoff/history` (iOS tur 18 d51ecb3c + tur 19 f86af6d6, ref **93907ef7** = `IOS-ayna-104` · Server Blok 104 **4636f503** = `Server-i18n-boards`; dal `sk-rn-boards` ← `sk-rn-sayi-eki` 28a49a8, worktree `RN-boards`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_8d536373; **Blok 110**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm:** RN'de `/sk/boards` · `/sk/boards/me` · `/sk/cutoff/*` tüketicisi **0** (`skBoards` tabanda dürüst boş kök, RN 99 ölçtü). iOS 93907ef7: 6 DTO (`SKKulvarOdulDTO` · `SKKulvarSatiriDTO` · `SKKulvarTahtasiDTO` · `SKKesimSatiriDTO` · `SKKesimKaydiDTO` · `SKKesimGecmisiDTO`), 11 kulvar / 3 grup / 4 dönem, 7 tablo hâli + 5 kesim hâli, kök kapısı `GET /sk/boards/me`. Server 4636f503 `boards` 31 + `kesimKayit` 25 anahtar; `{{pN}}` → iOS biçimi 56/56 iOS `Localizable.strings` ile eşit.
