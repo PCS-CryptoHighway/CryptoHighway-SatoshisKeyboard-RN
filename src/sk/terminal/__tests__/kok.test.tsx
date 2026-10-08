@@ -188,6 +188,12 @@ test('Ç9 TR: sanal $ ve canlı fiyat TR kuralıyla ($250,00 · $81.500,00 — K
     expect(metinler()).not.toContain('$250.00');
     expect(bul('sk-terminal-fiyat')[0].props.children).toBe('$81.500,00');
     expect(metinler()).not.toContain('$81,500.00');
+    // Teminat çipleri (R-K6b): etiket TR yüzde, alan TR ondalık (binlik yok, K7).
+    expect(metinler()).toContain('%10');
+    expect(metinler()).not.toContain('10%');
+    const cip = (oran: number) => r.root.findAll(n => n.props.testID === `sk-terminal-oran-${oran}` && n.props.onPress)[0];
+    await act(async () => cip(0.1).props.onPress());
+    expect(useTerminal.getState().emir.marjMetni).toBe('10,00');
   } finally {
     i18n.language = 'en';
   }

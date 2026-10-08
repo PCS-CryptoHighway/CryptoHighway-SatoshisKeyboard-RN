@@ -138,7 +138,7 @@ const StrikeCanliKart: React.FC<{ akis: UyanisAkisi; acilis: StrikeAcilisi; simd
             <SkBilgiDugmesi kimlik="strike.pnl" />
           </View>
           {/* Kombo satırı yer tutar (prototip `h-5`): kart zıplamaz. */}
-          <UYazi rol="rozet" renk={c.vurgu} tekSatir>{kombo >= 3 ? `${ut('uyanis.strike.kombo')} ×${kombo}` : ' '}</UYazi>
+          <UYazi rol="rozet" renk={c.vurgu} tekSatir>{kombo >= 3 ? `${ut('uyanis.strike.kombo')} ${kombo}x` : ' '}</UYazi>
         </View>
         <View style={s.sagSutun}>
           <StrikeSaati bitis={bitis} sureMs={sureMs} simdi={simdi} />

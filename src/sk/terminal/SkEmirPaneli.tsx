@@ -35,6 +35,7 @@ import { Bosluk, GirdiAlani, IzKodu, Kart, KotasyonSatiri, Satir, Yazi, YuzdeCip
 import { SkAksiyonTusu } from './bilesen/SkAksiyonTusu';
 import { SkTerminalBilgi } from './bilesen/SkTerminalBilgi';
 import { sanalKurEtiketi } from '../para/kurAdi';
+import { oranMetni } from '../sayi/sayi';
 
 /** Yazarken her tuşta istek atılmaz (iOS `kotasyonGecikmesiMs`). */
 export const KOTASYON_GECIKMESI_MS = 400;
@@ -137,9 +138,9 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
             <YuzdeCipi
               key={oran}
               testID={`sk-terminal-oran-${oran}`}
-              etiket={oran === 1 ? tT('sk.terminal.max', 'MAX') : `${Math.round(oran * 100)}%`}
+              etiket={oran === 1 ? tT('sk.terminal.max', 'MAX') : oranMetni(Math.round(oran * 100), seciliParaDili())}
               sec={() => {
-                const teminat = oranTeminati(p1xBakiye, oran);
+                const teminat = oranTeminati(p1xBakiye, oran, seciliParaDili());
                 if (teminat === null) return; // bakiye bilinmiyor: uydurma teminat yok
                 yaz('marjMetni')(teminat);
               }}

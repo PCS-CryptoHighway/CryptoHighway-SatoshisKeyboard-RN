@@ -150,14 +150,18 @@ describe('K3 · biçim (iOS SKSanalDolar)', () => {
     expect(kisa(1_999_999, 'en')).toBe('$1.9M');
   });
   it('oran teminatı: P1X bakiye ÷100, kuruşa aşağı, okunamazsa null', () => {
-    expect(oranTeminati('1000000', 0.1)).toBe('1000.00');
-    expect(oranTeminati(1_000_000, 1)).toBe('10000.00');
-    expect(oranTeminati('12345', 0.25)).toBe('30.86');
-    expect(oranTeminati('1', 0.5)).toBe('0.00');
-    expect(oranTeminati(undefined, 0.1)).toBeNull();
-    expect(oranTeminati(null, 0.1)).toBeNull();
-    expect(oranTeminati('', 0.1)).toBeNull();
-    expect(oranTeminati('abc', 0.1)).toBeNull();
+    expect(oranTeminati('1000000', 0.1, 'en')).toBe('1000.00');
+    expect(oranTeminati(1_000_000, 1, 'en')).toBe('10000.00');
+    expect(oranTeminati('12345', 0.25, 'en')).toBe('30.86');
+    expect(oranTeminati('1', 0.5, 'en')).toBe('0.00');
+    expect(oranTeminati(undefined, 0.1, 'en')).toBeNull();
+    expect(oranTeminati(null, 0.1, 'en')).toBeNull();
+    expect(oranTeminati('', 0.1, 'en')).toBeNull();
+    expect(oranTeminati('abc', 0.1, 'en')).toBeNull();
+    // TR (KARAR 52 i): girdi alanı, binlik yok, ondalık virgül; girdiSayisi geri okur.
+    expect(oranTeminati('1000000', 0.1, 'tr')).toBe('1000,00');
+    expect(oranTeminati('12345', 0.25, 'tr')).toBe('30,86');
+    expect(girdiSayisi(oranTeminati('12345', 0.25, 'tr')!)).toBe(30.86);
   });
   it('fiyat · yüzde (KARAR 52 (i): dilin kuralıyla, tek biçimleyici sayi.ts)', () => {
     expect(fiyatIkiHane(81100, 'en')).toBe('$81,100.00');

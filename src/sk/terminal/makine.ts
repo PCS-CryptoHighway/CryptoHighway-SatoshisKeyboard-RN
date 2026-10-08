@@ -29,6 +29,7 @@
 import type { TerminalHatasi } from './hata';
 import type { KapaliIslemDTO, KotasyonDTO, PozisyonDTO, Taraf } from './sozlesme';
 import { girdiSayisi } from './bicim';
+import { AYRAC, type SayiDili } from '../sayi/sayi';
 
 // ══ EMİR ══════════════════════════════════════════════════════════════
 export type EmirDurumu = {
@@ -82,12 +83,14 @@ export const marj = (d: EmirDurumu): number | null => girdiSayisi(d.marjMetni);
  * `usdBalance`ı sunucunun `p1xBalance`ıdır (`wallet.wire.ts`; h.34: 100 P1X
  * = 1 $), teminat alanı USD. ÷100 olmadan teminat 100 KAT yazılırdı (RN-6
  * ölçümü). Kuruşa AŞAĞI; bakiye okunamazsa `null` (uydurma teminat yok).
+ * Alan GİRDİDİR: binlik yok (K7), ondalık ayracı oyuncunun dili (KARAR 52 i;
+ * iOS `girdiMetni`): EN `1000.00` · TR `1000,00` — `girdiSayisi` ikisini de okur.
  */
-export const oranTeminati = (p1xBakiye: unknown, oran: number): string | null => {
+export const oranTeminati = (p1xBakiye: unknown, oran: number, dil: SayiDili): string | null => {
   if (p1xBakiye === null || p1xBakiye === undefined || p1xBakiye === '') return null;
   const usd = Number(p1xBakiye) / 100;
   if (!Number.isFinite(usd) || !Number.isFinite(oran)) return null;
-  return (Math.floor(usd * oran * 100) / 100).toFixed(2);
+  return (Math.floor(usd * oran * 100) / 100).toFixed(2).replace('.', AYRAC[dil].ondalik);
 };
 
 /** LONG/SHORT basılabilir mi (iOS `acik = canlı && servis açık && !meşgul`). */
