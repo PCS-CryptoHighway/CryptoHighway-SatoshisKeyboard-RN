@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-birlesim-4 — Blok 72 + 77 + 79 tek dalda (dal `sk-rn-birlesim-4` ← `origin/sk-rn-his-ayar` 3d39dfd ⊃ toren-ses d7bae2d; worktree `RN-birlesim-4`, `node_modules` RN-his-ayar'dan APFS klon; Opus 5.5 · High; orkestra local_f482ec38 → local_0c43c830 "ilerle"; **Blok 82**) · **`sk`ye BİRLEŞMEDİ**
+- **Adım 1 ✅ birleşim** `94468aa`: `git merge --no-ff origin/sk-rn-tr-pano` (b63cbbc). Çakışma yalnız `DURUM.md` (iki bölüm kaldı, tr-pano üstte) + `tools/nobetler.sh` (üç satır kaldı: `toren_ses.py` · `his_ayar.py` · `tr_pano.py`); `locales/tr.json` kendiliğinden birleşti. Bağımlılık aynı (`package.json` + `yarn.lock` iki dalda eşit).
+- **Kanıt:** `tsc` **0** · tam jest **2557/2566, kırık 0** (9 atlanan taban) · tam filo (üç env: `SK_KABUK_IOS_KOK`/`SK_AYNA_IOS=../IOS-k6-birlesim-6` · `SK_AYNA_SERVER=../Server-birlesim-4`) **🟢 34 · 🔴 0** · 🟠 2 tavanda (`sanal_dolar` · eslint) · ⚪ 2 (ad listesi env'siz · yol paritesi).
+- **Sıradaki:** (b) Server Blok 73 `sk-manip-klavye` 79694fd9 indi → manip pozisyon satırında klavye adı + `trial-ended` kapanış satırı + ⓘ `manip.position` aynası; (c) Server Blok 75 `sk-carpan-x` bekleniyor.
+
 ## 2026-10-08 · RN-tr-pano — TR "tahta" rolüne göre: görev panosu → pano, leaderboard → tablo (KARAR 59 n + o; Server Blok 71 c5edca1b aynası) (dal `sk-rn-tr-pano` ← RN SIRA ucu b967b4f (Blok 69), worktree `RN-tr-pano`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_f482ec38 "ilerle") · Blok 77 · **`sk`ye BİRLEŞMEDİ**
 
 - **Rol kuralı (Server ölçtü, RN'de EN ile yeniden okundu):** görev panosu / Daily Challenge "board" (sıralama yok) → **pano** · leaderboard → **tablo** · scoreboard → **skor tablosu** · order book → **emir defteri** (web SOZLUK: çıplak "defter" yalnız ledger) · oyun alanı → **tahta KALIR**. EN ve anahtar/kod adı dokunulmadı (59 o).
