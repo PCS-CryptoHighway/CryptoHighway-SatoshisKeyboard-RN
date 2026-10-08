@@ -374,6 +374,8 @@ def s8(bulgu):
         with open(os.path.join(KOK, d), encoding="utf-8") as f:
             metin = f.read()
         for m in EVENTS_SORU.finditer(metin):
+            if metin[metin.rfind("\n", 0, m.start()) + 1:m.start()].lstrip().startswith(("//", "*", "/*")):
+                continue  # yorum
             if not re.match(r"\s*:", metin[m.end():]):
                 tuketici.append(f"{d}:{metin.count(chr(10), 0, m.start()) + 1}")
     if not tuketici:
