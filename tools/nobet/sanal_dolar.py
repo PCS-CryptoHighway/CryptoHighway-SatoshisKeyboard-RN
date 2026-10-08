@@ -27,6 +27,18 @@ Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Dört yasa:
      (c) Gold bonusu satırı tavanı yazar (EN "up to 1,000 Gold a day" ·
          TR "günde en çok 1.000 Gold"; `lfa.gold.bonusLine`).
 
+  Y6 CH P1X DEFTERİ HAM $ DEĞİL (h.34 · RN-p1x-ch, 2026-10-08) — `src/screens/**`,
+     `src/components/**`, `src/hook/**` (test dışı .ts/.tsx). Cüzdan `usdBalance`,
+     pozisyon `marginUsd`/`sizeUsd`/`pnlUsd`, equity akışı P1X defteridir
+     (Server `activeMission.controller.ts:46-48`, `wallet.wire.ts`; 100 P1X = $1):
+     (a) P1X alanı okuyan satır `$`/USD yazısı, sayı biçimleyicisi ya da `bilinenMetin`
+         taşıyorsa aynı satırda `p1x…` yardımcısı olmalı (`p1x_ham_dolar`);
+     (b) `P1X_DOSYALARI` ara değişkenle basar: orada `'$' +` / `` `$${ `` / `} USD`
+         yalnız fiyat satırında (price/Price/liq) kalır (`p1x_dosyasi_dolar`);
+         dosya `sanalDolar`dan p1x yardımcısı almalı (`p1x_yardimcisi_yok`);
+     (c) KAPILAR (kaydırıcı üst sınırı, bakiye karşılaştırması) gösterim değildir:
+         `P1X_KAPI` dosya+desen ile gerekçeli istisna.
+
 Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil
 ile "bakamadım" aynı şekle bürünürdü (RN/CLAUDE.md). Vakum: en az
 `EN_AZ_KOD` dosya ve `EN_AZ_JSON` JSON görülmeden yeşil denmez.
@@ -100,6 +112,64 @@ def y5(yol, metin):
     return isabet
 
 
+# Y6 — CH P1X defteri (RN-p1x-ch). Fiyat alanları (entryPrice, markPrice, …) gerçek $'dır, P1X değil.
+P1X_ALAN = re.compile(r"\b(?:usdBalance|usdReserved|marginUsd|sizeUsd|pnlUsd|projectedUsd|unrealizedPnlUsd|balanceUsd|marketAvailableUsd)\b|\bcuzdanBakiyesi\(")
+P1X_YARDIMCI = re.compile(r"\bp1x[A-Z]\w*\(")
+DOLAR_YAZI = re.compile(r"""['"]\$['"]|\$\$\{|`\$\{|(?<![=\w'"])USD\b(?!['"])""")
+SAYI_BICIM = re.compile(r"\b(?:formatNumberShort|formatSmartPrice|formatBalance|formatNumberWithSeparators|formatPrice|toFixed)\b|\bbilinenMetin\(")
+DOSYA_DOLAR = re.compile(r"""['"]\$['"]\s*\+|\$\$\{|>\s*\$\{|\}\s*USD\b|\bUSD\s*<""")
+FIYAT = re.compile(r"[Pp]rice|\bliq|Liq")
+FIYAT_BICIMCI = re.compile(r"\bformat(?:Smart)?Price\b")  # biçimleyici adı fiyat alanı sayılmaz
+P1X_KOKLER = ("src/screens/", "src/components/", "src/hook/")
+P1X_DOSYALARI = [
+    "src/components/SubHeader/index.tsx",
+    "src/components/LivePnLBadge.tsx",
+    "src/screens/ActivityScreen/components/ActivityHeader/index.tsx",
+    "src/screens/ActivityScreen/components/AccountInfo/index.tsx",
+    "src/screens/Profiles/WalletScreen/index.tsx",
+    "src/screens/Profiles/ProfileScreen/index.tsx",
+    "src/screens/CreateOrderScreen/components/MarginSection.tsx",
+    "src/screens/CreateOrderScreen/components/OrderSummaryRow.tsx",
+    "src/screens/MarketScreen/Action/index.tsx",
+    "src/screens/MarketScreen/Action/MarginInput.tsx",
+    "src/screens/MarketScreen/Trades/TradeList.tsx",
+    "src/screens/TerminalScreen/components/TradeCards/PositionCard/usePositionCard.ts",
+    "src/screens/TerminalScreen/components/TradeCards/HistoryCard/useHistoryCard.ts",
+    "src/screens/TerminalScreen/components/TradeCards/OrderCard/useOrderCard.ts",
+    "src/screens/TerminalScreen/Contents/CryptoContent/components/UPnlBar/index.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/PayAsset.tsx",
+    "src/screens/TerminalScreen/Contents/CaravanContent/components/CaravanHeader.tsx",
+]
+# Kapı: bakiye/teminat KARŞILAŞTIRMASI ya da üst sınır — oyuncuya basılmaz (gerekçe satırda).
+P1X_KAPI = [
+    ("src/screens/MarketScreen/Action/MarginCard.tsx", re.compile(r"getActiveDisplayBalance\(")),
+    ("src/screens/CreateOrderScreen/hooks/useCreateOrder.ts", re.compile(r"getActiveDisplayBalance\(")),
+    ("src/screens/TerminalScreen/Contents/MerchantContent/components/Action/index.tsx", re.compile(r"getActiveDisplayBalance\(|wallet\?\.usdBalance,")),
+]
+
+
+def kapi_mi(yol, satir):
+    return any(yol == d and k.search(satir) for d, k in P1X_KAPI)
+
+
+def y6(yol, metin):
+    if not yol.startswith(P1X_KOKLER) or not yol.endswith((".ts", ".tsx")):
+        return []
+    isabet = []
+    satirlar = yorumsuz(metin).split("\n")
+    for no, satir in enumerate(satirlar, 1):
+        if (P1X_ALAN.search(satir) and (DOLAR_YAZI.search(satir) or SAYI_BICIM.search(satir))
+                and not P1X_YARDIMCI.search(satir) and not kapi_mi(yol, satir)):
+            isabet.append((yol, no, "p1x_ham_dolar"))
+    if yol in P1X_DOSYALARI:
+        for no, satir in enumerate(satirlar, 1):
+            if DOSYA_DOLAR.search(satir) and not FIYAT.search(FIYAT_BICIMCI.sub("", satir)) and not P1X_YARDIMCI.search(satir):
+                isabet.append((yol, no, "p1x_dosyasi_dolar"))
+        if not re.search(r"\bp1x[A-Z]\w*\b[^;]*from\s+'[./]*(?:sk/)?para/sanalDolar'|from\s+'[^']*sk/para/sanalDolar'", metin, re.S):
+            isabet.append((yol, 0, "p1x_yardimcisi_yok"))
+    return isabet
+
+
 def y3(yol, metin):
     try:
         veri = json.loads(metin)
@@ -147,6 +217,24 @@ MUTASYONLAR = [
     (y5, "src/x/en.json", '{"usd_multiplier": "Sanal $ Çarpanı"}', {"ultimate_carpan_metni"}),
     (y5, "src/localization/locales/en.json", '{"lfa": {"gold": {"bonusLine": "Gold bonus +{{p}}%"}}}', {"gold_tavani_yazilmamis"}),
     (y5, "src/localization/locales/tr.json", '{"lfa": {"gold": {"bonusLine": "Gold bonusu +%{{p}} · günde en çok 1.000 Gold"}}}', set()),
+    # Y6 — CH P1X defteri (RN-p1x-ch)
+    (y6, "src/screens/W/index.tsx", "<Text>{bilinenMetin(balance, b => '$' + formatNumberShort(b))}</Text>", set()),
+    (y6, "src/screens/W/index.tsx", "const t = bilinenMetin(cuzdanBakiyesi(wallet), formatBalance);", {"p1x_ham_dolar"}),
+    (y6, "src/screens/W/index.tsx", "value: '$' + formatNumberShort(position.marginUsd),", {"p1x_ham_dolar"}),
+    (y6, "src/screens/W/index.tsx", "{bilinenMetin(wallet?.usdBalance, formatNumberShort)} USD", {"p1x_ham_dolar"}),
+    (y6, "src/screens/W/index.tsx", "value: p1xKisa(position.marginUsd, dil),", set()),
+    (y6, "src/screens/W/index.tsx", "entryPrice: '$' + formatSmartPrice(position.entryPrice),", set()),
+    (y6, "src/screens/W/index.tsx", "export type P = { marginUsd: string; sizeUsd: string };", set()),
+    (y6, "src/screens/W/index.tsx", "const pnl = Number(trade.pnlUsd) || 0;", set()),
+    (y6, "src/sk/W/index.tsx", "value: '$' + formatNumberShort(position.marginUsd),", set()),
+    (y6, "src/screens/MarketScreen/Action/MarginCard.tsx", "const s = getActiveDisplayBalance(data, 'MARKET');", set()),
+    (y6, "src/screens/MarketScreen/Action/MarginCard.tsx", "<Text>{getActiveDisplayBalance(data, 'MARKET')} USD</Text>", set()),
+    (y6, "src/screens/W/index.tsx", "<Text>{formatNumberShort(getActiveDisplayBalance(data))} USD</Text>", set()),
+    (y6, P1X_DOSYALARI[0], "import { p1xKisa } from '../../sk/para/sanalDolar';\nconst a = `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`;", {"p1x_dosyasi_dolar"}),
+    (y6, P1X_DOSYALARI[0], "import { p1xKisa } from '../../sk/para/sanalDolar';\n<Text>Balance: {walletBalance} USD</Text>", {"p1x_dosyasi_dolar"}),
+    (y6, P1X_DOSYALARI[0], "import { p1xKisa } from '../../sk/para/sanalDolar';\nlimitPrice: '$' + formatSmartPrice(order.price),", set()),
+    (y6, P1X_DOSYALARI[0], "const x = 1;", {"p1x_yardimcisi_yok"}),
+    (y6, P1X_DOSYALARI[0], "import {\n  p1xMetni,\n  seciliParaDili,\n} from '../../sk/para/sanalDolar';", set()),
 ]
 
 
@@ -201,6 +289,12 @@ def main():
         m = oku(y)
         kirmizi.extend(y1(y, m))
         kirmizi.extend(y2(y, m))
+    y6_dosya = [y for y in izlenen_dosyalar("src") if y.startswith(P1X_KOKLER) and "/__tests__/" not in y]
+    for y in y6_dosya:
+        kirmizi.extend(y6(y, oku(y)))
+    for y in P1X_DOSYALARI:
+        if y not in y6_dosya:
+            kirmizi.append((y, 0, "p1x_dosyasi_yok"))
     y5_dosya = [y for y in izlenen_dosyalar("src")
                 if y.endswith((".ts", ".tsx", ".json")) and "/__tests__/" not in y and "/__contract__/" not in y]
     for y in y5_dosya:
@@ -228,7 +322,7 @@ def main():
         for y, no, ad in kirmizi + (ayna if liste else []):
             print(f"   {y}:{no} {ad}")
     tavan = borc("sanal_dolar_ayna").get("tavan")
-    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2+Y5 {len(kirmizi)} ({len(y5_dosya)} dosya) · ayna P1X {len(ayna)}"
+    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2+Y5+Y6 {len(kirmizi)} ({len(y5_dosya)} dosya · Y6 {len(y6_dosya)}) · ayna P1X {len(ayna)}"
             f" (tavan {tavan}) · vektör {vektor} · mutasyon {len(MUTASYONLAR)}/{len(MUTASYONLAR)}")
     if kirmizi:
         bitir(KIRMIZI, f"sanal_dolar: {ozet}")

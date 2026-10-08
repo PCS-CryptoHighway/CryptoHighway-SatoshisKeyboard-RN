@@ -195,3 +195,52 @@ const p1xOndalik = (p1x: number | string): Ondalik | null => {
   if (typeof p1x === 'string') return dizeden(p1x);
   return Number.isFinite(p1x) ? sayidan(p1x) : null;
 };
+
+/** Ondalık → sayı (kesin dize üzerinden; yalnız kısa biçim için). */
+const ondaliktanSayi = (o: Ondalik): number =>
+  Number((o.eksi ? '-' : '') + o.tam + (o.kesir ? '.' + o.kesir : ''));
+
+/**
+ * P1X → kısa sanal $ (`kisa`): 123456 P1X → EN `$1.2K` · TR `$1,2 B`. CH 1.3
+ * kartları ve üst şerit (`formatNumberShort` yerine; RN-p1x-ch 2026-10-08).
+ */
+export const p1xKisa = (p1x: number | string, dil: ParaDili): string => {
+  const o = p1xOndalik(p1x);
+  return o ? kisa(ondaliktanSayi(bol(o, 2)), dil) : '—';
+};
+
+/**
+ * Teminat GİRDİSİ (CH emir ekranları): defter P1X, oyuncu sanal $ yazar.
+ * P1X → girdi metni: binliksiz, 2 hane, seçili dilin ondalığı (KARAR 52 i ·
+ * K7): 1000 → EN `10.00` · TR `10,00`. Boş ya da okunamayan → `''`.
+ */
+export const p1xGirdiMetni = (p1x: string | null | undefined, dil: ParaDili): string => {
+  const o = p1x ? p1xOndalik(p1x) : null;
+  if (!o) return '';
+  const { tam, kurus, sifir } = ikiHane(bol(o, 2));
+  return (o.eksi && !sifir ? '-' : '') + tam + AYRAC[dil].ondalik + kurus;
+};
+
+/**
+ * Oyuncunun yazdığı sanal $ → P1X tam sayı dizesi (×100, kuruşun altı
+ * AŞAĞI atılır — teminat bakiyeyi aşamaz). `.` ve `,` ikisi de ondalık okunur
+ * (iOS `girdiSayisi`); rakam yoksa `''`. `'10'` → `'1000'` · `'0,5'` → `'50'`.
+ */
+export const girdidenP1x = (girdi: string): string => {
+  const temiz = girdi.replace(/[^0-9.,]/g, '');
+  const m = /^(\d*)(?:[.,](\d*))?/.exec(temiz);
+  const tam = m?.[1] ?? '';
+  const kesir = (m?.[2] ?? '').slice(0, 2).padEnd(2, '0');
+  if (!/\d/.test(temiz)) return '';
+  return (tam + kesir).replace(/^0+(?=\d)/, '');
+};
+
+/** Girdi metnini oyuncu yazarken süzer: rakam + tek ondalık ayracı, en çok 2 kesir hanesi. */
+export const girdiSuz = (girdi: string, dil: ParaDili): string => {
+  const temiz = girdi.replace(/[^0-9.,]/g, '');
+  const i = temiz.search(/[.,]/);
+  if (i < 0) return temiz.replace(/^0+(?=\d)/, '');
+  const tam = temiz.slice(0, i).replace(/^0+(?=\d)/, '');
+  const kesir = temiz.slice(i + 1).replace(/[.,]/g, '').slice(0, 2);
+  return (tam || '0') + AYRAC[dil].ondalik + kesir;
+};

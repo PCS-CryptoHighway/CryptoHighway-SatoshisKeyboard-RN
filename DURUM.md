@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-p1x-ch — CH 1.3 P1X defteri ham sayı `$` diye basılmaz (dal `sk-rn-p1x-ch` ← `origin/sk-rn-okunamaz` 03d31fe, worktree `RN-p1x-ch`, `node_modules` APFS klonlu; Opus 5.5 · High; orkestra `local_595b1194`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 32, Blok 21'den SONRA)
+
+**Ölçüm (sunucu birimi):** cüzdan `usdBalance` = `p1xBalance` (`wallet.wire.ts`) · `/active-intel` pozisyon `marginUsd`=`baseEnergy`, `sizeUsd`=`energyP1x`, `pnlUsd`=`craftedP1x` (Server `activeMission.controller.ts:46-48`) · `/intel/positions` aynı (`mission.controller.ts:179-181`) · emir gövdesi `baseEnergy` P1X (Server `kesim.kaynak.ts:101` ÷100) · `equityUpdate` yükü `balanceP1x/pendingCraftP1x/projectedP1x` (`activeMission.worker.ts`) — RN eski `*Usd` adlarını okuyordu → alan yok, "undefined".
+- **Adım 1 ✓ kırmızı nöbet + yardımcı:** `sanal_dolar.py` Y6 (CH P1X defteri; `src/screens|components|hook`; 17 yeni öz-örnek, 42/42) → tabanda **🔴 60**. `sanalDolar.ts` `p1xKisa` · `p1xGirdiMetni` · `girdidenP1x` · `girdiSuz`; `services/market/equity.wire.ts` `equityFromWire`. Test `__tests__/p1x-ch/yardimci.test.ts` 8.
+
 ## 2026-10-08 · RN-okunamaz — "okunamazsa 0" rolü: okunamayan değer `—`, gerçek 0 ayrı (dal `sk-rn-okunamaz` ← `origin/sk-rn-ustbar-seri` c4a3a5c, push sonrası `origin/sk-rn-abonelik-dil` cc22641 üstüne rebase, worktree `RN-okunamaz`, `node_modules` APFS klonlu; orkestra `local_b4153ff6`)
 
 **10-08 09:0x (Opus 5.5 · High, orkestra `local_b4153ff6`):** kod başladı. Adım 1 — kırmızı testler: `__tests__/okunamaz/ch.test.tsx` 11 (7 🔴 · 4 kontrol 🟢) · `ilerleme/__tests__` +5 / 1 kurala çekildi (6 🔴). Aynı rol taraması tablodan geniş: `SubHeader:64,67` · `ActivityHeader:118,121` · `ProfileScreen:63,202,231` · `WalletScreen:50` · `AccountInfo:31` · `MarketScreen/Action:117-118` · `useCreateOrder:145` · StreakHub zincir/efor `:262-264` (iOS 546-548) — sonraki adımda.
