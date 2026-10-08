@@ -266,6 +266,20 @@ describe('gold sekmesi + H2O', () => {
     mockRoute = { params: { sekme: 'gold' } };
     return ciz(<MagazaEkrani />);
   };
+  it('TR: Gold adedi TR ayraçla (KARAR 52 i, R-K6b)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockIap.storeProducts = { g1: { displayPrice: '$0.99', price: 0.99 }, g2: { displayPrice: '$4.99', price: 4.99 }, g3: { displayPrice: '$9.99', price: 9.99 } };
+      const k = await goldAc();
+      const metinler = [0, 1, 2].map(j => metin(bul(k, `magaza-gold-${j}`)));
+      expect(metinler[0]).toContain('1.000 GOLD');
+      expect(metinler[2]).toContain('25.000 GOLD');
+      expect(metinler.join(' ')).not.toMatch(/\d,\d{3} GOLD/);
+    } finally {
+      i18n.language = 'en';
+    }
+  });
   it('kademeler miktar sırasıyla Pouch/Chest/Vault; fiyat Play\'den; dokunuş A-4 requestPurchase(googleId)', async () => {
     mockIap.storeProducts = { g1: { displayPrice: '$0.99', price: 0.99 }, g2: { displayPrice: '$4.99', price: 4.99 }, g3: { displayPrice: '$9.99', price: 9.99 } };
     const k = await goldAc();

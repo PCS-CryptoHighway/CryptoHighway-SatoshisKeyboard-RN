@@ -8,6 +8,7 @@ import {
 } from '../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { kaldiracTamMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 
 type LeverageSectionProps = {
   leverage: number;
@@ -34,7 +35,7 @@ const LeverageSection = ({ leverage, onChange }: LeverageSectionProps) => {
           startLabel="1x"
           endLabel="1000x"
           showHint
-          hintFormatter={v => `${Math.round(v)}x`}
+          hintFormatter={v => kaldiracTamMetni(Math.round(v), seciliParaDili())}
           onChange={onChange}
           fillColor={r('vurgu', K.cyan)}
         />

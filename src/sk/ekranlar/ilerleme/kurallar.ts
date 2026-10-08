@@ -11,6 +11,7 @@
  *   · `TrueScale.exactAmount` — ilan edilen tutar asla kısaltılmaz, AŞAĞI yuvarlanır
  */
 import { t } from './dil';
+import { carpanMetni as sayiCarpanMetni, kisaSayiMetni, sayiMetni, type SayiDili } from '../../sayi/sayi';
 
 // ── Tarih ────────────────────────────────────────────────────────────────
 
@@ -208,41 +209,31 @@ export const DROP_KADEMELERI: readonly DropKademesi[] = [
   { ad: 'Basic', oran: 1.0, renk: { hex: '808080' }, sira: 4 },
 ];
 
-/** %1 altındaki oranın TAM yazımı — sondaki gereksiz sıfırlar atılır. */
-const tamOran = (v: number): string => {
-  let s = v.toFixed(5);
-  s = s.replace(/0+$/, '');
-  if (s.endsWith('.')) s = s.slice(0, -1);
-  return s + '%';
-};
+/** iOS `formatToShortNumber` (floor geçidi, ≥1000 dalı) — K · M · B · T; TR `1,2 B` (tek kaynak `src/sk/sayi`). */
+export const kisaSayi = (v: number, dil: SayiDili): string => (Number.isFinite(v) ? kisaSayiMetni(v, dil) : '0');
 
-/** iOS `formatToShortNumber` (floor geçidi, ≥1000 dalı) — K · M · B · T. */
-export const kisaSayi = (v: number): string => {
-  if (!Number.isFinite(v)) return '0';
-  const mutlak = Math.abs(v);
-  if (mutlak < 1000) return Number.isInteger(v) ? String(v) : String(Math.floor(v * 100) / 100);
-  const ekler = ['', 'K', 'M', 'B', 'T'];
-  const kademe = Math.min(ekler.length - 1, Math.floor(Math.log10(mutlak) / 3));
-  const olcek = v / Math.pow(1000, kademe);
-  const kirp = Math.floor(olcek * 10) / 10;
-  return (Number.isInteger(kirp) ? String(kirp) : kirp.toFixed(1)) + ekler[kademe];
-};
-
-/** iOS `formatTierRate` — aynı oran iki ekranda iki sayı olamaz (0.0999 → "0.0999%"). */
-export const oranMetni = (v: number): string => {
-  if (v >= 1_000_000) return '1M%';
-  if (v >= 1_000) return kisaSayi(v) + '%';
-  if (v >= 100) return `${v.toFixed(0)}%`;
-  if (v >= 1) return `${v.toFixed(1)}%`;
-  if (v >= 0.00001) return tamOran(v);
-  return '<0.00001%';
+/**
+ * iOS `formatTierRate` — aynı oran iki ekranda iki sayı olamaz (0.0999 → "0.0999%").
+ * Rakamlar iOS'la aynı; ayraç ve `%` yeri oyuncunun dili (KARAR 52 i): TR `%0,0999` · `%1,0`.
+ */
+export const oranMetni = (v: number, dil: SayiDili): string => {
+  const yuzde = (govde: string) => (dil === 'tr' ? `%${govde}` : `${govde}%`);
+  if (v >= 1_000_000) return yuzde(kisaSayiMetni(1_000_000, dil));
+  if (v >= 1_000) return yuzde(kisaSayi(v, dil));
+  if (v >= 100) return yuzde(sayiMetni(v, dil, { min: 0, max: 0 }));
+  if (v >= 1) return yuzde(sayiMetni(v, dil, { min: 1, max: 1 }));
+  // %1 altı TAM yazım: 5 haneye kadar, sondaki gereksiz sıfırlar atılır.
+  if (v >= 0.00001) return yuzde(sayiMetni(v, dil, { min: 0, max: 5 }));
+  return '<' + yuzde(sayiMetni(0.00001, dil, { min: 0, max: 5 }));
 };
 
 // ── Daily Challenge ──────────────────────────────────────────────────────
 
-/** iOS `carpanMetni` — 1.5 → "1.5", 2.0 → "2", 0.75 → "0.75" (`%g`). */
-export const carpanMetni = (v: number): string =>
-  Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(6)));
+/**
+ * iOS `carpanMetni` (`%g`: 1.5 → "1.5", 2.0 → "2", 0.75 → "0.75") — ÇARPAN,
+ * KARAR 62 (c): sonda ASCII `x`, önde `×` yok; ayraç oyuncunun dili: EN `0.5x` · TR `0,5x`.
+ */
+export const carpanMetni = (v: number, dil: SayiDili): string => sayiCarpanMetni(v, dil, { min: 0, max: 4 });
 
 /** Modifier → glif (iOS `iconForModifier`; id literali yalnız burada). */
 export const modifierGlifi = (id: string): string => {

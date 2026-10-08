@@ -37,7 +37,7 @@ export const durumHapi = (durum: string): { metin: 'LIVE' | 'SOON' | 'ENDED'; ro
 
 /** ZERO LAW: "ENTERED · 0 pts" basılmaz; puan yoksa çip sade. */
 export const katilimCipi = (e: Pick<EtkinlikOzeti, 'hasScore' | 'score'>) =>
-  `ENTERED${e.hasScore && e.score > 0 ? ` · ${kisaSayi(e.score)} pts` : ''}`;
+  `ENTERED${e.hasScore && e.score > 0 ? ` · ${kisaSayi(e.score, 'en')} pts` : ''}`;
 
 /** `countdownText` — cümle TEK anahtarda (parça birleştirme yok). */
 export const geriSayim = (

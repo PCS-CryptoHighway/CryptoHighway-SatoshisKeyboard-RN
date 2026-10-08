@@ -8,7 +8,7 @@ jest.mock('../../src/hook/inventory/inventory.hook', () => ({ useUserItem: () =>
 jest.mock('../../src/hook/notification.hook', () => ({ useUnreadCount: () => ({}) }));
 jest.mock('../../src/providers/WebSocketProvider/WebSocketProvider', () => ({ useWebSocket: () => ({}) }));
 
-import { paraMetni } from '../../src/sk/kabuk/ustBarOzeti';
+import { adetMetni, paraMetni } from '../../src/sk/kabuk/ustBarOzeti';
 
 describe('üst bar sanal $ bakiyesi', () => {
   it.each([
@@ -23,5 +23,19 @@ describe('üst bar sanal $ bakiyesi', () => {
 
   it.each([undefined, null, '', 'abc', {}])('okunamayan %p → "-" (sahte sayı yok)', ham => {
     expect(paraMetni(ham, 'en')).toBe('-');
+  });
+});
+
+describe('üst bar Gold adedi (KARAR 52 i, R-K6b)', () => {
+  it.each([
+    [12500, 'en', '12,500'],
+    [12500, 'tr', '12.500'],
+    ['1234.5', 'tr', '1.234,5'],
+    [0, 'tr', '0'],
+  ] as const)('%p %s → %s', (v, dil, beklenen) => {
+    expect(adetMetni(v, dil)).toBe(beklenen);
+  });
+  it.each([undefined, null, '', 'abc'])('okunamayan %p → "-"', ham => {
+    expect(adetMetni(ham, 'tr')).toBe('-');
   });
 });

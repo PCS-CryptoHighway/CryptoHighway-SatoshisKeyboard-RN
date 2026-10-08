@@ -4,23 +4,22 @@
  *
  * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `fmtUsd`/`fmtSignedUsd`
  * tek modüldedir — `src/sk/para/sanalDolar.ts` (`metin` · `isaretli`, `dil`
- * zorunlu). Burada kalan fiyat · yüzde · Gold KARAR 52 (i) ikinci dilimidir:
- * bugün en-US, gruplama `grupla`dan (ayraç kopyası yok).
+ * zorunlu). Fiyat · yüzde · Gold · kaldıraç · kat (KARAR 52 i · KARAR 62 ·
+ * R-K6) TEK sayı biçimleyicisine devreder — `src/sk/sayi/sayi.ts`, `dil`
+ * zorunlu; eksi ASCII `-` (U+2212 kalktı). Arcade katının `×` glifi iOS
+ * aynası dizededir (`uyanis.arcade.kat`); iOS dize dilimi (I-K6-7) gelince
+ * aynayla birlikte sonda `x` olur — burada yalnız sayı biçimlenir.
  *
  * YUVARLAMA KURALI (iOS orkestra denetimi 7): değer önce BASAMAĞA yuvarlanır,
  * işaret ve renk YUVARLANMIŞ değerden okunur — "$0.00" yazan bir değer
  * kırmızı giymez.
  */
-import { grupla } from '../../para/sanalDolar';
+import { fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../../sayi/sayi';
 
-const EKSI = '−';
-
-/** `fmtPrice`: `$` + binlik virgül + iki ondalık; `null` → "—". */
-export const fiyatMetni = (fiyat: number | null | undefined): string => {
+/** `fmtPrice`: EN `$84,409.83` · TR `$84.409,83` (hane `fiyatBasamagi`); `null` → "—". */
+export const fiyatMetni = (fiyat: number | null | undefined, dil: SayiDili): string => {
   if (fiyat == null || !Number.isFinite(fiyat)) return '—';
-  const [tam, kesir] = Math.abs(fiyat).toFixed(2).split('.');
-  const gruplu = grupla(tam, ',');
-  return `${fiyat < 0 ? '-' : ''}$${gruplu}.${kesir}`;
+  return fiyatDolar(fiyat, dil);
 };
 
 /** Basamağa yuvarlanmış değer: −0 doğmaz. Swift `.rounded()` = yarıyı sıfırdan uzağa. */
@@ -31,23 +30,14 @@ export const yuvarla = (n: number, basamak: number): number => {
   return y === 0 ? 0 : y;
 };
 
-/** `fmtPct(n, basamak)`. */
-export const yuzde = (n: number, basamak = 2): string => {
-  const y = yuvarla(n, basamak);
-  const s = `${Math.abs(y).toFixed(basamak)}%`;
-  return y > 0 ? '+' + s : y < 0 ? EKSI + s : s;
-};
+/** `fmtPct(n, basamak)`: EN `+1.10%` · TR `+%1,10` (sıfır işaretsiz). */
+export const yuzde = (n: number, dil: SayiDili, basamak = 2): string => yuzdeMetni(n, dil, basamak);
 
-/** `fmtLeverage`: "5.0x". */
-export const kaldirac = (x: number): string => `${x.toFixed(1)}x`;
+/** `fmtLeverage` (KARAR 62): EN "5.0x" · TR "5,0x". */
+export const kaldirac = (x: number, dil: SayiDili): string => kaldiracMetni(x, dil, 1);
 
-/** Taban puan → "0.1%". */
-export const bps = (b: number): string => {
-  let s = (b / 100).toFixed(2);
-  while (s.endsWith('0')) s = s.slice(0, -1);
-  if (s.endsWith('.')) s = s.slice(0, -1);
-  return s + '%';
-};
+/** Taban puan → EN "0.1%" · TR "%0,1". */
+export const bps = (b: number, dil: SayiDili): string => oranMetni(b / 100, dil, 2);
 
 /** Prototip `fmtClock`: "0:12" (yukarı yuvarlanmış saniye). */
 export const arcadeSaat = (ms: number): string => {
@@ -55,18 +45,14 @@ export const arcadeSaat = (ms: number): string => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** Ödeme katı "1.85". */
-export const kat = (x: number): string => x.toFixed(2);
+/** Ödeme katının SAYISI: EN "1.85" · TR "1,85" (glif dizede). */
+export const kat = (x: number, dil: SayiDili): string => sayiMetni(x, dil, { min: 2, max: 2 });
 
-/** Pencere saatleri: tamsa "24", değilse "1.5". */
-export const saatMetni = (saat: number): string =>
-  Math.round(saat) === saat ? String(saat) : saat.toFixed(1);
+/** Pencere saatleri: tamsa "24", değilse EN "1.5" · TR "1,5". */
+export const saatMetni = (saat: number, dil: SayiDili): string => sayiMetni(saat, dil, { min: 0, max: 1 });
 
-/** Gold gibi tam sayılar: binlik virgül (`TrueScale.exact`). */
-export const tamSayi = (n: number): string => {
-  const t = String(Math.trunc(n));
-  return t.startsWith('-') ? '-' + grupla(t.slice(1), ',') : grupla(t, ',');
-};
+/** Gold gibi tam sayılar (`TrueScale.exact`): EN "12,500" · TR "12.500". */
+export const tamSayi = (n: number, dil: SayiDili): string => sayiMetni(Math.trunc(n), dil, { min: 0, max: 0 });
 
 /** Kazanç/zarar/düz — YUVARLANMIŞ değerden. `null` = soluk. */
 export type PnlRengi = 'veri' | 'zarar' | 'metin' | 'soluk';

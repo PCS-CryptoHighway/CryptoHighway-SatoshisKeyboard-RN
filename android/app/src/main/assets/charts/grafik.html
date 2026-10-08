@@ -7,6 +7,10 @@
   FİYAT GRAFİĞİ — Android'in iki grafiği (Terminal · Market) bu TEK sayfayı
   açar (A-2). Kütüphane yerel dosyadır (SURUM.json); ağ isteği yoktur.
   RN tarafı: FiyatGrafigi.tsx. Sayfanın API'si `window.grafik`.
+  EKSEN (K6 · R-K6): fiyat ekseni ve artı imleci TEK biçimleyiciden —
+  `src/sk/sayi/sayi.ts › EKSEN_JS` / `BASAMAK_JS` buraya AYNEN kopyalanır
+  (`sayi.test.ts` S4 bayt eşitliğini denetler). Ayraç `ayar.yerel`den, hane
+  grafik başına sabit (`fiyatBasamagi(son değer)`), `$` yok.
 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,15 +43,11 @@
   var tip = 'cizgi';
   var a = null;
 
-  var fiyatBicim = function (p) {
-    if (p >= 10000) return p.toFixed(0);
-    if (p >= 1000) return p.toFixed(1);
-    if (p >= 100) return p.toFixed(2);
-    if (p >= 1) return p.toFixed(4);
-    if (p >= 0.01) return p.toFixed(5);
-    if (p >= 0.0001) return p.toFixed(6);
-    return p.toFixed(8);
-  };
+  var EKSEN = function(n,h,b,o){if(!isFinite(n))return '—';var s=Math.abs(n).toFixed(h).split('.');var k=s[1]||'';var z=/^0*$/.test(s[0]+k);return (n<0&&!z?'-':'')+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,b)+(k?o+k:'');};
+  var BASAMAK = function(f){var p=Math.abs(f);return p>=1000?2:p>=1?3:p>=0.01?5:8;};
+  var hane = 2;
+  var ayr = [',', '.'];
+  var fiyatBicim = function (p) { return EKSEN(p, hane, ayr[0], ayr[1]); };
 
   var zamanBicim = function (t) {
     var d = new Date(t * 1000);
@@ -61,7 +61,7 @@
     return d.toLocaleTimeString(yer, s);
   };
 
-  var fiyatBicimi = { type: 'custom', formatter: fiyatBicim, minMove: 0.00000001 };
+  var fiyatBicimi = function () { return { type: 'custom', formatter: fiyatBicim, minMove: Math.pow(10, -hane) }; };
 
   var yeniSeri = function (t) {
     if (t === 'mum') {
@@ -69,7 +69,7 @@
         upColor: a.artis, downColor: a.dusus,
         borderUpColor: a.artis, borderDownColor: a.dusus,
         wickUpColor: a.artis, wickDownColor: a.dusus,
-        priceFormat: fiyatBicimi
+        priceFormat: fiyatBicimi()
       });
     }
     return chart.addAreaSeries({
@@ -78,7 +78,7 @@
       lineType: a.egri ? LC.LineType.Curved : LC.LineType.Simple,
       topColor: a.alanUst,
       bottomColor: a.alanAlt,
-      priceFormat: fiyatBicimi
+      priceFormat: fiyatBicimi()
     });
   };
 
@@ -90,6 +90,7 @@
 
   var kur = function (ayar) {
     a = ayar;
+    ayr = a.yerel === 'tr-TR' ? ['.', ','] : [',', '.'];
     if (chart) chart.remove();
     var izgara = a.izgara ? { color: a.izgara, style: 1, visible: true } : { visible: false };
     var kenar = a.izgara ? { borderVisible: true, borderColor: a.izgara } : { borderVisible: false };
@@ -144,6 +145,15 @@
     },
     veri: function (dizi) {
       if (!seri) return;
+      var n0 = dizi.length;
+      if (n0) {
+        var son = dizi[n0 - 1];
+        var f = son.close != null ? son.close : son.value;
+        if (typeof f === 'number' && isFinite(f) && BASAMAK(f) !== hane) {
+          hane = BASAMAK(f);
+          seri.applyOptions({ priceFormat: fiyatBicimi() });
+        }
+      }
       seri.setData(dizi);
       olcekSifirla();
       var n = dizi.length;

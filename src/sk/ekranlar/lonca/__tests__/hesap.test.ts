@@ -43,16 +43,21 @@ describe('ZeroLaw · kısa sayı · süre', () => {
     expect(SifirYasasi.kelimeMi('12K')).toBe(false);
   });
   test('formatToShortNumber (aşağı yuvarlar, oyuncunun lehine değil)', () => {
-    expect(kisaSayi(0)).toBe('0');
-    expect(kisaSayi(999)).toBe('999');
-    expect(kisaSayi(12.340000000000002)).toBe('12.34');
-    expect(kisaSayi(1000)).toBe('1K');
-    expect(kisaSayi(1299)).toBe('1.2K');
-    expect(kisaSayi(1999)).toBe('1.9K'); // floor, 2K değil
-    expect(kisaSayi(999_999)).toBe('999.9K'); // kademe atlamaz (kayıp yolu)
-    expect(kisaSayi(1_500_000)).toBe('1.5M');
-    expect(kisaSayi(-1299)).toBe('-1.3K'); // −∞'a doğru
-    expect(kisaSayi(NaN)).toBe('0');
+    expect(kisaSayi(0, 'en')).toBe('0');
+    expect(kisaSayi(999, 'en')).toBe('999');
+    expect(kisaSayi(12.340000000000002, 'en')).toBe('12.34');
+    expect(kisaSayi(1000, 'en')).toBe('1K');
+    expect(kisaSayi(1299, 'en')).toBe('1.2K');
+    expect(kisaSayi(1999, 'en')).toBe('1.9K'); // floor, 2K değil
+    expect(kisaSayi(999_999, 'en')).toBe('999.9K'); // kademe atlamaz (kayıp yolu)
+    expect(kisaSayi(1_500_000, 'en')).toBe('1.5M');
+    expect(kisaSayi(-1299, 'en')).toBe('-1.3K'); // −∞'a doğru
+    // TR (KARAR 52 i): aynı rakam, TR ayraç ve kademe harfi (sanal $ `kisa` ile aynı).
+    expect(kisaSayi(1299, 'tr')).toBe('1,2\u00A0B');
+    expect(kisaSayi(999_999, 'tr')).toBe('999,9\u00A0B');
+    expect(kisaSayi(1_500_000, 'tr')).toBe('1,5\u00A0Mn');
+    expect(kisaSayi(12.340000000000002, 'tr')).toBe('12,34');
+    expect(kisaSayi(NaN, 'en')).toBe('0');
   });
   test('TimeWindow.ledger', () => {
     expect(defterSuresi(2 * 86400 + 6 * 3600 + 59)).toBe('2d 6h');

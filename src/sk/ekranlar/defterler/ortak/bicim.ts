@@ -7,8 +7,11 @@
  *   iOS `roundingMode = .floor`. Hiçbir yuvarlama oyuncunun lehine olamaz.
  */
 import { skDil } from '../../../kabuk/dil';
+import { AYRAC, type SayiDili } from '../../../sayi/sayi';
+import { grupla as gruplaAyracla } from '../../../para/sanalDolar';
 
-const grupla = (tam: string): string => tam.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/** Ayraç oyuncunun dili (KARAR 52 i): EN `1,234.56` · TR `1.234,56` — rakamlar dizeden, float yok. */
+const grupla = (tam: string, dil: SayiDili): string => gruplaAyracla(tam, AYRAC[dil].binlik);
 
 /** "12.345" → { negatif, tam: "12", kesir: "345" }; okunamazsa `null`. */
 const ondalikAyir = (ham: string): { negatif: boolean; tam: string; kesir: string } | null => {
@@ -44,22 +47,23 @@ const birKurusEkle = (tam: string, kesir2: string): [string, string] => {
   return [toplam.slice(0, -2), toplam.slice(-2)];
 };
 
-/** iOS `TrueScale.exactMoney(_ s: String?)` — "12.340000000000002" → "12.34". */
-export const kesinPara = (ham: string | number | null | undefined): string => {
-  if (ham === null || ham === undefined) return '0.00';
+/** iOS `TrueScale.exactMoney(_ s: String?)` — "12.340000000000002" → "12.34" (TR "12,34"). */
+export const kesinPara = (ham: string | number | null | undefined, dil: SayiDili): string => {
+  const { ondalik } = AYRAC[dil];
+  if (ham === null || ham === undefined) return `0${ondalik}00`;
   const p = ondalikAyir(String(ham));
-  if (!p) return '0.00';
+  if (!p) return `0${ondalik}00`;
   let tam = p.tam;
   let kesir2 = p.kesir.slice(0, 2).padEnd(2, '0');
   const artik = /[1-9]/.test(p.kesir.slice(2));
   // floor: negatifte kesilen artık sayıyı daha da küçültür.
   if (p.negatif && artik) [tam, kesir2] = birKurusEkle(tam, kesir2);
   const sifirMi = /^0*$/.test(tam) && kesir2 === '00';
-  return `${p.negatif && !sifirMi ? '-' : ''}${grupla(tam || '0')}.${kesir2}`;
+  return `${p.negatif && !sifirMi ? '-' : ''}${grupla(tam || '0', dil)}${ondalik}${kesir2}`;
 };
 
 /** iOS `TrueScale.exactAmount(_ s: String?)` — tam sayıysa kesir yok, değilse ≤ 2 hane (floor). */
-export const kesinMiktar = (ham: string | number | null | undefined): string => {
+export const kesinMiktar = (ham: string | number | null | undefined, dil: SayiDili): string => {
   if (ham === null || ham === undefined) return '0';
   const s = String(ham).trim();
   if (!s) return '0';
@@ -70,7 +74,7 @@ export const kesinMiktar = (ham: string | number | null | undefined): string => 
   if (p.negatif && /[1-9]/.test(p.kesir.slice(2))) [tam, kesir2] = birKurusEkle(tam, kesir2);
   const kesir = kesir2.replace(/0+$/, '');
   const sifirMi = /^0*$/.test(tam) && kesir === '';
-  return `${p.negatif && !sifirMi ? '-' : ''}${grupla(tam || '0')}${kesir ? '.' + kesir : ''}`;
+  return `${p.negatif && !sifirMi ? '-' : ''}${grupla(tam || '0', dil)}${kesir ? AYRAC[dil].ondalik + kesir : ''}`;
 };
 
 /** ISO-8601 — sunucunun kesirli saniyeli ve saniyesiz iki biçimi de (iOS köprüleri gibi). */

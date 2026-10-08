@@ -35,6 +35,7 @@ import { Bosluk, GirdiAlani, IzKodu, Kart, KotasyonSatiri, Satir, Yazi, YuzdeCip
 import { SkAksiyonTusu } from './bilesen/SkAksiyonTusu';
 import { SkTerminalBilgi } from './bilesen/SkTerminalBilgi';
 import { sanalKurEtiketi } from '../para/kurAdi';
+import { oranMetni } from '../sayi/sayi';
 
 /** Yazarken her tuşta istek atılmaz (iOS `kotasyonGecikmesiMs`). */
 export const KOTASYON_GECIKMESI_MS = 400;
@@ -100,7 +101,7 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
         <YuzeyEtiketi metin={tTf('sk.terminal.yeniPozisyon', mod === 'ranked' ? 'RANKED' : 'FUN', emir.sembol)} />
         <Bosluk />
         <Yazi rol="rozet" renk={r.metin} tekSatir sayi testID="sk-terminal-kaldirac">
-          {emir.kaldirac !== null ? kaldiracYazisi(emir.kaldirac) : '—'}
+          {emir.kaldirac !== null ? kaldiracYazisi(emir.kaldirac, seciliParaDili()) : '—'}
         </Yazi>
         <SkTerminalBilgi kimlik="terminal.leverage" />
       </Satir>
@@ -137,9 +138,9 @@ export const SkEmirPaneli: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
             <YuzdeCipi
               key={oran}
               testID={`sk-terminal-oran-${oran}`}
-              etiket={oran === 1 ? tT('sk.terminal.max', 'MAX') : `${Math.round(oran * 100)}%`}
+              etiket={oran === 1 ? tT('sk.terminal.max', 'MAX') : oranMetni(Math.round(oran * 100), seciliParaDili())}
               sec={() => {
-                const teminat = oranTeminati(p1xBakiye, oran);
+                const teminat = oranTeminati(p1xBakiye, oran, seciliParaDili());
                 if (teminat === null) return; // bakiye bilinmiyor: uydurma teminat yok
                 yaz('marjMetni')(teminat);
               }}
@@ -180,7 +181,7 @@ export const SkKotasyonListesi: React.FC<{ mod: TerminalModu }> = ({ mod }) => {
   const k = useTerminal(s => s.emir.kotasyon);
   const dil = seciliParaDili();
   const d = (v: number | undefined | null) => (v === undefined || v === null ? '—' : dolarMetni(v, dil));
-  const f = (v: number | undefined | null) => (v === undefined || v === null ? '—' : fiyatIkiHane(v));
+  const f = (v: number | undefined | null) => (v === undefined || v === null ? '—' : fiyatIkiHane(v, seciliParaDili()));
   const b = k?.battery ?? null;
   return (
     <View style={styles.liste} testID="sk-terminal-kotasyon">

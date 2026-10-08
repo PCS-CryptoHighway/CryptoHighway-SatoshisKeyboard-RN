@@ -82,16 +82,16 @@ const IslemSatiri: React.FC<{ kayit: KapaliIslemDTO }> = ({ kayit }) => {
           {tT(long ? 'sk.terminal.long' : 'sk.terminal.short')}
         </Yazi>
         <Yazi rol="satirMetni" renk={r.metin} tekSatir sayi style={styles.kalin}>
-          {`${kayit.marketId} ${kaldiracYazisi(kayit.leverage)}`}
+          {`${kayit.marketId} ${kaldiracYazisi(kayit.leverage, seciliParaDili())}`}
         </Yazi>
         <ModRozeti mod={kayit.mode} />
         <Bosluk />
         <Yazi rol="satirMetni" renk={zarar ? r.zarar : r.veri} tekSatir sayi>
-          {`${isaretli(kayit.pnlNetUsd, seciliParaDili())} ${yuzde(kayit.pnlPct)}`}
+          {`${isaretli(kayit.pnlNetUsd, seciliParaDili())} ${yuzde(kayit.pnlPct, seciliParaDili())}`}
         </Yazi>
       </Satir>
       <Yazi rol="satirMetni" renk={kayit.reason === 'liquidation' ? r.zarar : r.soluk} tekSatir sayi>
-        {`${fiyat(kayit.entryPrice)} → ${fiyat(kayit.exitPrice)} · ${tTf('sk.terminal.kayit.maliyet', dolarMetni(kayit.costs.total, seciliParaDili()))} · ${sebepMetni(kayit.reason)}`}
+        {`${fiyat(kayit.entryPrice, seciliParaDili())} → ${fiyat(kayit.exitPrice, seciliParaDili())} · ${tTf('sk.terminal.kayit.maliyet', dolarMetni(kayit.costs.total, seciliParaDili()))} · ${sebepMetni(kayit.reason)}`}
       </Yazi>
       <Satir>
         <Bosluk />

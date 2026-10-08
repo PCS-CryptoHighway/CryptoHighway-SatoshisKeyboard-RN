@@ -9,6 +9,7 @@
  * Argümansız çağrıda metin AYNEN döner (iOS'ta da `t(key)` biçimlemez:
  * "NEXT BOUT · 50% REWARD" `%` taşır).
  */
+import { tamSayiMetni, type SayiDili } from '../../sayi/sayi';
 import { skDil } from '../../kabuk/dil';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
@@ -31,12 +32,8 @@ export const bicimle = (kalip: string, argumanlar: readonly (string | number)[])
 export const salonT = (anahtar: string, ...argumanlar: (string | number)[]): string =>
   bicimle(TABLO[skDil()]?.[anahtar] ?? TABLO.en[anahtar] ?? anahtar, argumanlar);
 
-/** iOS `TrueScale.exact` — `en_US_POSIX`, gruplu, kesirsiz, aşağı yuvarlar: her dilde "1,234". */
-export const tamSayi = (n: number): string => {
-  const t = Math.floor(n);
-  const s = Math.abs(t).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return t < 0 ? `-${s}` : s;
-};
+/** iOS `TrueScale.exact` — gruplu, kesirsiz, aşağı yuvarlar; ayraç oyuncunun dili (KARAR 52 i): EN "1,234" · TR "1.234". */
+export const tamSayi = (n: number, dil: SayiDili): string => tamSayiMetni(n, dil);
 
 // ── ZERO LAW (iOS `ZeroLaw.swift`) — durum sözü, ekranın dilinde ─────────
 // iOS dil-rol (2026-10-07, KARAR 58 b · 61 a): sözlük bir DURUM SÖZÜDÜR, kazanılmış

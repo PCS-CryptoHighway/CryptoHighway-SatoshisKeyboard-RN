@@ -26,13 +26,13 @@ export const yukumlulukSatiri = (
     if (orders.length <= 1) return null;
     const fark = benim.perCapita - orders[1].perCapita;
     if (fark <= 0) return null;
-    return { metin: `Leading by ${kisaSayi(fark)} / member. Hold the line.`, onde: true };
+    return { metin: `Leading by ${kisaSayi(fark, 'en')} / member. Hold the line.`, onde: true };
   }
   const ondeki = orders[i - 1];
   const fark = ondeki.perCapita - benim.perCapita;
   if (fark <= 0) return null;
   return {
-    metin: `${halkBasligi(benimOrder)} sit #${i + 1} · ${kisaSayi(fark)} / member behind ${halk(ondeki.order)}. Close it.`,
+    metin: `${halkBasligi(benimOrder)} sit #${i + 1} · ${kisaSayi(fark, 'en')} / member behind ${halk(ondeki.order)}. Close it.`,
     onde: false,
   };
 };
@@ -110,17 +110,17 @@ export const vanguardKomsulari = (v: OrderVanguardItem[]): { ikon: 'yukari' | 'k
   const alt = v.find(x => x.rank === ben.rank + 1);
   const out: { ikon: 'yukari' | 'kalkan'; metin: string }[] = [];
   if (ust && ust.points - ben.points > 0) {
-    out.push({ ikon: 'yukari', metin: `${ust.name} is ${kisaSayi(ust.points - ben.points)} ahead — close the gap.` });
+    out.push({ ikon: 'yukari', metin: `${ust.name} is ${kisaSayi(ust.points - ben.points, 'en')} ahead — close the gap.` });
   }
   if (alt && ben.points - alt.points > 0) {
-    out.push({ ikon: 'kalkan', metin: `${alt.name} is ${kisaSayi(ben.points - alt.points)} behind you — hold your rank.` });
+    out.push({ ikon: 'kalkan', metin: `${alt.name} is ${kisaSayi(ben.points - alt.points, 'en')} behind you — hold your rank.` });
   }
   return out;
 };
 
 /** "N / member" — sıfır basılmaz (ZERO LAW). */
 export const kisiBasiMetni = (perCapita: number): string =>
-  `${perCapita > 0 ? kisaSayi(perCapita) : 'NOT YET'} / member`;
+  `${perCapita > 0 ? kisaSayi(perCapita, 'en') : 'NOT YET'} / member`;
 
 /** Per-capita çubuğunun oranı (iOS: `min(1, pc / max(1, maxPc))`). */
 export const cubukOrani = (perCapita: number, enYuksek: number): number =>
@@ -181,7 +181,7 @@ export const donusFarki = (
     out.push('A new Convergence began while you were away.');
   }
   const dp = simdi.kolektifPuan - onceki.puan;
-  if (dp > 0) out.push(`The collective pressed on — +${kisaSayi(dp)} discipline earned without you.`);
+  if (dp > 0) out.push(`The collective pressed on — +${kisaSayi(dp, 'en')} discipline earned without you.`);
   const dm = simdi.uyeler - onceki.uye;
   if (dm > 0) out.push(lonca('orderhub.away.joined', String(dm)));
   const dc = simdi.crestler - onceki.crest;

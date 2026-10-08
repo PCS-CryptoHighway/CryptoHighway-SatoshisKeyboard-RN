@@ -7,6 +7,7 @@ import { InfoRow } from './InfoRow';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
 import { formattedDate } from '../../utils/time';
+import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
 const TradeHistoryCard: React.FC<ITradeCardProps> = ({
   symbol,
@@ -67,7 +68,7 @@ const TradeCardHeader = React.memo(
     const { theme } = useTheme();
 
     const isSpot = leverage === 1 && side === 'LONG';
-    const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
+    const displayLeverage = isSpot ? 'SPOT' : kaldiracTamMetni(leverage, seciliParaDili());
     const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
     const displaySymbol = symbol.replace('USDT', '');
     const sideColor = useMemo(() => {

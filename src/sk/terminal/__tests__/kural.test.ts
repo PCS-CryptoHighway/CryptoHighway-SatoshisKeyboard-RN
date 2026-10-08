@@ -150,28 +150,40 @@ describe('K3 · biçim (iOS SKSanalDolar)', () => {
     expect(kisa(1_999_999, 'en')).toBe('$1.9M');
   });
   it('oran teminatı: P1X bakiye ÷100, kuruşa aşağı, okunamazsa null', () => {
-    expect(oranTeminati('1000000', 0.1)).toBe('1000.00');
-    expect(oranTeminati(1_000_000, 1)).toBe('10000.00');
-    expect(oranTeminati('12345', 0.25)).toBe('30.86');
-    expect(oranTeminati('1', 0.5)).toBe('0.00');
-    expect(oranTeminati(undefined, 0.1)).toBeNull();
-    expect(oranTeminati(null, 0.1)).toBeNull();
-    expect(oranTeminati('', 0.1)).toBeNull();
-    expect(oranTeminati('abc', 0.1)).toBeNull();
+    expect(oranTeminati('1000000', 0.1, 'en')).toBe('1000.00');
+    expect(oranTeminati(1_000_000, 1, 'en')).toBe('10000.00');
+    expect(oranTeminati('12345', 0.25, 'en')).toBe('30.86');
+    expect(oranTeminati('1', 0.5, 'en')).toBe('0.00');
+    expect(oranTeminati(undefined, 0.1, 'en')).toBeNull();
+    expect(oranTeminati(null, 0.1, 'en')).toBeNull();
+    expect(oranTeminati('', 0.1, 'en')).toBeNull();
+    expect(oranTeminati('abc', 0.1, 'en')).toBeNull();
+    // TR (KARAR 52 i): girdi alanı, binlik yok, ondalık virgül; girdiSayisi geri okur.
+    expect(oranTeminati('1000000', 0.1, 'tr')).toBe('1000,00');
+    expect(oranTeminati('12345', 0.25, 'tr')).toBe('30,86');
+    expect(girdiSayisi(oranTeminati('12345', 0.25, 'tr')!)).toBe(30.86);
   });
-  it('fiyat · yüzde (KARAR 52 (i) ikinci dilim: bugün en-US)', () => {
-    expect(fiyatIkiHane(81100)).toBe('$81,100.00');
-    expect(fiyatIkiHane(-0.001)).toBe('$0.00');
-    expect(fiyatIkiHane(NaN)).toBe('—');
-    expect(yuzde(1.234)).toBe('+1.23%');
-    expect(yuzde(-0.4)).toBe('-0.40%');
-    expect(fiyat(81234.567)).toBe('$81,234.57');
-    expect(fiyat(1.23456)).toBe('$1.235');
-    expect(fiyat(0.332109)).toBe('$0.33211');
-    expect(fiyat(0.000012345)).toBe('$0.00001235');
+  it('fiyat · yüzde (KARAR 52 (i): dilin kuralıyla, tek biçimleyici sayi.ts)', () => {
+    expect(fiyatIkiHane(81100, 'en')).toBe('$81,100.00');
+    expect(fiyatIkiHane(81100, 'tr')).toBe('$81.100,00');
+    expect(fiyatIkiHane(-0.001, 'en')).toBe('$0.00');
+    expect(fiyatIkiHane(-5, 'tr')).toBe('-$5,00');
+    expect(fiyatIkiHane(NaN, 'tr')).toBe('—');
+    expect(yuzde(1.234, 'en')).toBe('+1.23%');
+    expect(yuzde(1.234, 'tr')).toBe('+%1,23');
+    expect(yuzde(-0.4, 'en')).toBe('-0.40%');
+    expect(yuzde(-0.4, 'tr')).toBe('-%0,40');
+    expect(yuzde(0, 'en')).toBe('0.00%'); // sıfır işaretsiz (eski kopya `+0.00%` basıyordu)
+    expect(fiyat(81234.567, 'en')).toBe('$81,234.57');
+    expect(fiyat(81234.567, 'tr')).toBe('$81.234,57');
+    expect(fiyat(1.23456, 'tr')).toBe('$1,235');
+    expect(fiyat(0.332109, 'en')).toBe('$0.33211');
+    expect(fiyat(-150, 'tr')).toBe('-$150,000');
   });
   it('kaldıraç · kademe · klavye adı · zaman · girdi', () => {
-    expect(kaldiracYazisi(1)).toBe('1.0x');
+    expect(kaldiracYazisi(1, 'en')).toBe('1.0x');
+    expect(kaldiracYazisi(1, 'tr')).toBe('1,0x'); // KARAR 62
+    expect(kaldiracYazisi(12.5, 'tr')).toBe('12,5x');
     expect(kademe(1)).toBe('standard');
     expect(kademe(2)).toBe('paragon');
     expect(kademe(250)).toBe('pal');

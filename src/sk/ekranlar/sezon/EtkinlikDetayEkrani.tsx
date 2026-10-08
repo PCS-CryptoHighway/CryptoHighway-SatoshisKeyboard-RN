@@ -11,7 +11,7 @@ import React from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { his } from '../../kabuk/his';
-import { sT } from './dil';
+import { sT, sezonDili } from './dil';
 import { kalanSaniye, kesin, kelimeMi, kisaSayi, ledger, ZERO_LAW, zeroSira } from './bicim';
 import { useEtkinlikDetayi } from './detay';
 import { cuzdaniTazele } from './depo';
@@ -37,7 +37,7 @@ export const baslikZamani = (d: Pick<EtkinlikDetayi, 'status' | 'startsAt' | 'en
 export const sonucSatiri = (d: Pick<EtkinlikDetayi, 'rewardConfig'>, sira: number): string => {
   const altin = d.rewardConfig.find(k => sira >= k.rankStart && sira <= k.rankEnd)?.gold ?? 0;
   return altin > 0
-    ? sT('event.final.settled', 'FINAL — RANK #%1$d · +%2$@ GOLD SETTLED', sira, kesin(altin))
+    ? sT('event.final.settled', 'FINAL — RANK #%1$d · +%2$@ GOLD SETTLED', sira, kesin(altin, sezonDili()))
     : sT('event.final', 'FINAL — RANK #%d', sira);
 };
 
@@ -71,7 +71,7 @@ const Durus: React.FC<{ d: EtkinlikDetayi; vurgu: string; r: SezonRenkleri }> = 
               : sT('a11y.count.zero', 'No %@ yet, not started', sT('event.score', 'score'))
           }
         >
-          {d.score > 0 ? kisaSayi(d.score) : ZERO_LAW.henuz}
+          {d.score > 0 ? kisaSayi(d.score, sezonDili()) : ZERO_LAW.henuz}
         </SezonYazi>
       </View>
     </View>
@@ -93,7 +93,7 @@ const OdulTablosu: React.FC<{ d: EtkinlikDetayi; vurgu: string; r: SezonRenkleri
           </SezonYazi>
           {k.gold !== undefined && k.gold > 0 ? (
             <SezonYazi renk={r.altinMetin} boy={11} agirlik="900" mono>
-              {`+${kesin(k.gold)} Gold`}
+              {`+${kesin(k.gold, sezonDili())} Gold`}
             </SezonYazi>
           ) : null}
         </View>
@@ -125,7 +125,7 @@ const SiraSatiri: React.FC<{ e: EtkinlikSiraSatiri; vurgu: string; r: SezonRenkl
       {e.name}
     </SezonYazi>
     <SezonYazi renk={r.metin} boy={e.score > 0 ? 12 : 9} agirlik="900" mono tekSatir>
-      {e.score > 0 ? kisaSayi(e.score) : ZERO_LAW.henuz}
+      {e.score > 0 ? kisaSayi(e.score, sezonDili()) : ZERO_LAW.henuz}
     </SezonYazi>
   </View>
   );

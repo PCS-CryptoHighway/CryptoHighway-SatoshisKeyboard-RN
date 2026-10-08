@@ -5,16 +5,16 @@
  *
  * SANAL $ TUTARI BURADA YAZILMAZ (KARAR 52 R1): `fmtUsd`/`fmtSignedUsd`
  * tek modüldedir — `src/sk/para/sanalDolar.ts` (`metin` · `isaretli`, `dil`
- * zorunlu). Burada kalan fiyat · adet · yüzde KARAR 52 (i) ikinci dilimidir:
- * bugün en-US, gruplama `grupla`dan (ayraç kopyası yok).
+ * zorunlu). Fiyat · adet · yüzde · kaldıraç (KARAR 52 i · KARAR 62 · R-K6)
+ * TEK sayı biçimleyicisine devreder — `src/sk/sayi/sayi.ts`, `dil` zorunlu.
+ * Fiyat hanesi `fiyatBasamagi` (eski 4/6 bantları kalktı), eksi ASCII `-`
+ * (U+2212 kalktı, KARAR 52 d), kaldıraç sonda ASCII `x` (× kalktı, KARAR 62 b).
  *
  * Yuvarlama kuralı (iOS orkestra denetimi 7): değer önce basamağa yuvarlanır,
  * işaret ve renk YUVARLANMIŞ değerden okunur — "$0.00" yazan değer kayıp
  * kırmızısı giymez.
  */
-import { grupla } from '../para/sanalDolar';
-
-const EKSI = '−';
+import { fiyatDolar, fiyatSayisi, kaldiracMetni, oranMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../sayi/sayi';
 
 /** Ondalık basamağa yuvarla — yarım SIFIRDAN UZAĞA (Swift `rounded()`); −0 → 0. */
 export const yuvarla = (n: number, basamak: number): number => {
@@ -23,49 +23,32 @@ export const yuvarla = (n: number, basamak: number): number => {
   return y === 0 ? 0 : y;
 };
 
-/** Binlik ayraçlı, sabit basamaklı (en_US_POSIX). */
-const sayi = (n: number, basamak: number): string => {
-  const [tam, kesir] = Math.abs(n).toFixed(basamak).split('.');
-  const gruplu = grupla(tam, ',');
-  return kesir ? `${gruplu}.${kesir}` : gruplu;
-};
+/** `fmtPct(n, basamak)` — yüzde girdisiyle: EN "+5.2%" · TR "+%5,2" (sıfır işaretsiz). */
+export const yuzde = (n: number, dil: SayiDili, basamak = 2): string => yuzdeMetni(n, dil, basamak);
 
-/** `fmtPct(n, basamak)` — yüzde girdisiyle (5.2 → "+5.2%"). */
-export const yuzde = (n: number, basamak = 2): string => {
-  const y = yuvarla(n, basamak);
-  const s = `${Math.abs(y).toFixed(basamak)}%`;
-  return y > 0 ? `+${s}` : y < 0 ? EKSI + s : s;
-};
+/** Oran girdisiyle (0.052 → EN "+5.2%" · TR "+%5,2"). */
+export const oranYuzde = (oran: number, dil: SayiDili, basamak = 1): string => yuzdeMetni(oran * 100, dil, basamak);
 
-/** Oran girdisiyle (0.052 → "+5.2%"). */
-export const oranYuzde = (oran: number, basamak = 1): string => yuzde(oran * 100, basamak);
+/** `fmtPrice`: hane `fiyatBasamagi` (≥1000→2 · ≥1→3 · ≥0,01→5 · altı 8), `$` yok. */
+export const fiyat = (p: number, dil: SayiDili): string => fiyatSayisi(p, dil);
 
-/** `fmtPrice`: fiyat küçüldükçe basamak artar (token fiyatı 0.00003 olabilir). */
-export const fiyat = (p: number): string => {
-  const m = Math.abs(p);
-  const basamak = m >= 1000 ? 2 : m >= 1 ? 3 : m >= 0.01 ? 4 : m >= 0.0001 ? 6 : 8;
-  return (p < 0 ? EKSI : '') + sayi(m, basamak);
-};
-
-export const dolarFiyat = (p: number): string => `$${fiyat(p)}`;
+/** Token fiyatı sanal $: `$0.23257` · TR `$0,23257`; eksi `$`dan önce. */
+export const dolarFiyat = (p: number, dil: SayiDili): string => fiyatDolar(p, dil);
 
 /** Ticker öneki (`$AMOWL`): para değil, ad. */
 export const ticker = (t: string): string => `$${t}`;
 
-/** Token adedi: ≥ 100 bir basamak, küçükse iki. */
-export const adet = (n: number): string => {
-  const m = Math.abs(n);
-  return (n < 0 ? EKSI : '') + (m >= 100 ? sayi(m, 1) : sayi(m, 2));
+/** Token adedi: ≥ 100 bir basamak, küçükse iki — EN "1,234.5" · TR "1.234,5". */
+export const adet = (n: number, dil: SayiDili): string => {
+  const h = Math.abs(n) >= 100 ? 1 : 2;
+  return sayiMetni(n, dil, { min: h, max: h });
 };
 
-/** Baz puan → "1%" · "1.5%". */
-export const bps = (b: number): string => {
-  const y = b / 100;
-  return y === Math.round(y) ? `${y.toFixed(0)}%` : `${y.toFixed(1)}%`;
-};
+/** Baz puan → EN "1%" · "1.5%" · TR "%1" · "%1,5". */
+export const bps = (b: number, dil: SayiDili): string => oranMetni(b / 100, dil, 1);
 
-/** Kaldıraç "1.0×" (iOS `String(format: "%.1f×")`). */
-export const kaldirac = (x: number): string => `${x.toFixed(1)}×`;
+/** Kaldıraç (KARAR 62): EN "1.0x" · TR "1,0x" (× kalktı). */
+export const kaldirac = (x: number, dil: SayiDili): string => kaldiracMetni(x, dil, 1);
 
 /** `fmtAgo`: "4s" · "4m" · "1h 08m" · "3d". */
 export const once = (sn: number): string => {

@@ -13,6 +13,7 @@ import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { adresVar } from '../servis/istemci';
 import { beslemeDurumu, seritAnahtari, type BeslemeDurumu } from '../cekirdek/kurallar';
 import { fiyatMetni } from '../cekirdek/bicim';
+import { seciliParaDili } from '../../para/sanalDolar';
 import { ZAMANLAR, AI_HARF_MS } from '../cekirdek/vuruslar';
 import { aiHarfi, yazilan } from '../cekirdek/yazim';
 import { ut } from '../metin';
@@ -73,7 +74,7 @@ export const FiyatSatiri: React.FC<{ sesli: boolean }> = ({ sesli }) => {
     <View style={[s.fiyat, { backgroundColor: c.kart, borderColor: c.cizgi }]}>
       <UYazi rol="etiket" renk={c.soluk} tekSatir>{ut('uyanis.fiyat.parite')}</UYazi>
       <UYazi rol="buyukDeger" renk={canli && yon.current === 'down' ? c.zarar : c.veri} tekSatir mono style={s.fiyatDeger}>
-        {canli ? fiyatMetni(fiyat) : '—'}
+        {canli ? fiyatMetni(fiyat, seciliParaDili()) : '—'}
       </UYazi>
       <View style={s.satir}>
         {durum === 'canli' ? (

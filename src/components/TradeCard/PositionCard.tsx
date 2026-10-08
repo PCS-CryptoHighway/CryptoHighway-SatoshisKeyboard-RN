@@ -20,6 +20,7 @@ import styles from './styles';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
 import { useCalculatedPnL } from '../../hook/useCalculatedPnl';
+import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
 const PositionCard: React.FC<IPositionTradeCardProps> = ({
   positionId,
@@ -113,7 +114,7 @@ const PositionCardHeader = React.memo(
 
     const isSpot = source === 'SIGNAL';
 
-    const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
+    const displayLeverage = isSpot ? 'SPOT' : kaldiracTamMetni(leverage, seciliParaDili());
     const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
     const displaySymbol = symbol.replace('USDT', '');
 

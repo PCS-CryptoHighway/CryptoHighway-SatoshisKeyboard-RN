@@ -338,7 +338,7 @@ const DropSatiri: React.FC<{ p: P; k: DropKademesi; renk: string }> = ({ p, k, r
       <View style={[stiller.dropCubuk, { backgroundColor: alfa(p.derinBas, 0.55) }]}>
         <View style={[stiller.height4BorderRadius2MinWidth2, { backgroundColor: alfa(renk, 0.85), width: `${ilerleme * 100}%` }]} />
       </View>
-      <Text style={[mono(10, '700'), stiller.width58TextAlignRight, { color: p.parlak }]}>{oranMetni(k.oran)}</Text>
+      <Text style={[mono(10, '700'), stiller.width58TextAlignRight, { color: p.parlak }]}>{oranMetni(k.oran, dilKodu())}</Text>
     </View>
   );
 };

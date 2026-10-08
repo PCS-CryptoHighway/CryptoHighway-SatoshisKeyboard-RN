@@ -31,6 +31,8 @@
  * "tamam" görünmez). Opsiyonel alanlar iOS'ta opsiyonel olanlardır; gelmezse
  * ekran o parçayı çizmez, uydurmaz.
  */
+import { sayiMetni } from '../sayi/sayi';
+import { grupla } from '../para/sanalDolar';
 
 // ── Uçlar (tek kaynak: servis bu tablodan çağırır, sözleşme testi bunu ölçer) ──
 
@@ -63,13 +65,9 @@ export const paraOku = (v: unknown): PaketParasi | undefined => {
   return (PAKET_PARALARI as readonly string[]).includes(s) ? (s as PaketParasi) : undefined;
 };
 
-/** Sayı biçimi uygulamanın dilinde (iOS `.formatted` gruplaması). */
+/** Sayı biçimi uygulamanın dilinde (iOS `.formatted` gruplaması) — tek biçimleyici `src/sk/sayi` (KARAR 52 i). */
 const sayi = (n: number, dil: string, kesir: number) =>
-  n.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US', {
-    minimumFractionDigits: kesir,
-    maximumFractionDigits: kesir,
-    useGrouping: true,
-  });
+  sayiMetni(n, dil === 'tr' ? 'tr' : 'en', { min: kesir, max: kesir });
 
 /** 1 KEYS = 1e8 keyUnits (Server `KEY_PER_KEYS`; iOS `SKKeysBicim.birim`). */
 export const KEY_PER_KEYS = 100_000_000;
@@ -90,7 +88,7 @@ export const keysMetni = (keyUnits: number, dil: string): string => {
   const kesir = String(onBinde % KEYS_HANE).padStart(4, '0');
   const isaret = keyUnits < 0 && onBinde !== 0 ? '-' : '';
   const [binlik, ondalik] = dil === 'tr' ? ['.', ','] : [',', '.'];
-  return `${isaret}${String(tam).replace(/\B(?=(\d{3})+(?!\d))/g, binlik)}${ondalik}${kesir} KEYS`;
+  return `${isaret}${grupla(String(tam), binlik)}${ondalik}${kesir} KEYS`;
 };
 
 /** Sunucu birimi → oyuncu metni (iOS `SKPaketParasi.metin`). Gold tam sayı, H2O centi, KEYS keyUnits. */

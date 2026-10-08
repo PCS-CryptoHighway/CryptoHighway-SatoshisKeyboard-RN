@@ -10,7 +10,7 @@ import {
 } from '../../src/sk/uyanis/cekirdek/vuruslar';
 import { kapiAcik, hesapDurumu, cikis, varis, YAYINDA } from '../../src/sk/uyanis/cekirdek/kapi';
 import {
-  yuzde, kaldirac, bps, arcadeSaat, fiyatMetni, yuvarla, pnlRengi, saatMetni, tamSayi, bicimle,
+  kat, yuzde, kaldirac, bps, arcadeSaat, fiyatMetni, yuvarla, pnlRengi, saatMetni, tamSayi, bicimle,
 } from '../../src/sk/uyanis/cekirdek/bicim';
 import * as UyanisBicim from '../../src/sk/uyanis/cekirdek/bicim';
 import { isaretli, metin } from '../../src/sk/para/sanalDolar';
@@ -103,23 +103,31 @@ describe('biçim (iOS SKStrikeBicim — yuvarlama tablosu)', () => {
     expect(pnlRengi(0.01)).toBe('veri');
     expect(pnlRengi(null)).toBe('soluk');
   });
-  it('yüzde · kaldıraç · bps · saat · fiyat', () => {
-    expect(yuzde(0.1234)).toBe('+0.12%');
-    expect(yuzde(-0.0049)).toBe('0.00%');
-    expect(yuzde(-0.0123, 3)).toBe('−0.012%');
-    expect(kaldirac(5)).toBe('5.0x');
-    expect(bps(10)).toBe('0.1%');
-    expect(bps(25)).toBe('0.25%');
-    expect(bps(100)).toBe('1%');
+  it('yüzde · kaldıraç · bps · saat · fiyat (KARAR 52 i · 62 · R-K6: dilin kuralıyla)', () => {
+    expect(yuzde(0.1234, 'en')).toBe('+0.12%');
+    expect(yuzde(0.1234, 'tr')).toBe('+%0,12');
+    expect(yuzde(-0.0049, 'en')).toBe('0.00%');
+    expect(yuzde(-0.0123, 'en', 3)).toBe('-0.012%'); // eksi ASCII (U+2212 kalktı)
+    expect(yuzde(-0.0123, 'tr', 3)).toBe('-%0,012');
+    expect(kaldirac(5, 'en')).toBe('5.0x');
+    expect(kaldirac(5, 'tr')).toBe('5,0x');
+    expect(bps(10, 'en')).toBe('0.1%');
+    expect(bps(25, 'en')).toBe('0.25%');
+    expect(bps(25, 'tr')).toBe('%0,25');
+    expect(bps(100, 'en')).toBe('1%');
     expect(arcadeSaat(12_000)).toBe('0:12');
     expect(arcadeSaat(1)).toBe('0:01');
     expect(arcadeSaat(0)).toBe('0:00');
     expect(arcadeSaat(61_000)).toBe('1:01');
-    expect(fiyatMetni(64250.5)).toBe('$64,250.50');
-    expect(fiyatMetni(null)).toBe('—');
-    expect(saatMetni(24)).toBe('24');
-    expect(saatMetni(1.5)).toBe('1.5');
-    expect(tamSayi(12345)).toBe('12,345');
+    expect(fiyatMetni(64250.5, 'en')).toBe('$64,250.50');
+    expect(fiyatMetni(64250.5, 'tr')).toBe('$64.250,50');
+    expect(fiyatMetni(null, 'tr')).toBe('—');
+    expect(saatMetni(24, 'tr')).toBe('24');
+    expect(saatMetni(1.5, 'en')).toBe('1.5');
+    expect(saatMetni(1.5, 'tr')).toBe('1,5');
+    expect(tamSayi(12345, 'en')).toBe('12,345');
+    expect(tamSayi(12345, 'tr')).toBe('12.345');
+    expect(kat(1.85, 'tr')).toBe('1,85');
     expect(bicimle('First strike · %@ BTC · %@', 'Long', '5.0x')).toBe('First strike · Long BTC · 5.0x');
   });
 });

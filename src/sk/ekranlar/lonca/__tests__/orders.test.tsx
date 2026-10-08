@@ -108,6 +108,34 @@ describe('üç hâl', () => {
   });
 });
 
+describe('sayı biçimi (KARAR 52 i, R-K6b)', () => {
+  const buyuk = () =>
+    standings({
+      me: { order: 'TEMPEST', points: 1500, rank: 2 },
+      vanguard: [
+        { rank: 1, name: 'kestrel', points: 4800, isMe: false },
+        { rank: 2, name: 'me-player', points: 1500, isMe: true },
+      ],
+    });
+  afterEach(() => {
+    (jest.requireMock('i18next') as { language: string }).language = 'en';
+  });
+  test('TR: katkı puanı TR ayraç ve harfle; kodda sabit EN cümle EN sayıyla', async () => {
+    (jest.requireMock('i18next') as { language: string }).language = 'tr';
+    ag.yanitlar['GET /orders/standings'] = { data: buyuk() };
+    const { r } = await ac();
+    expect(metinVar(r, '1,5\u00A0B')).toBe(true);
+    expect(metinVar(r, '1.5K')).toBe(false);
+    expect(metinVar(r, 'kestrel is 3.3K ahead — close the gap.')).toBe(true);
+  });
+  test('EN: aynı ekran en-US', async () => {
+    ag.yanitlar['GET /orders/standings'] = { data: buyuk() };
+    const { r } = await ac();
+    expect(metinVar(r, '1.5K')).toBe(true);
+    expect(metinVar(r, '1,5\u00A0B')).toBe(false);
+  });
+});
+
 describe('dürüstlük yasaları', () => {
   test('tek kişilik Order sayıyı ifşa etmez; nüfus iddiası susar', async () => {
     const s = standings();

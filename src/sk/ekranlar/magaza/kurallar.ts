@@ -12,6 +12,7 @@
  *  - Sunucu "bu çağrıda bir şey vermedim" derse tören yok (A-4 `teslimKarari`).
  */
 import type { H2oKapisi, PaketKatalogSatiri, TopupSatiri } from './sozlesme';
+import { kisaSayiMetni, sayiMetni, type SayiDili } from '../../sayi/sayi';
 
 // ── Sekmeler ───────────────────────────────────────────────────────────
 
@@ -206,9 +207,9 @@ export const goldPaketAdi = (i: number): string =>
 export const reforgeSeviyesi = (miktar: string | number): number =>
   Math.floor(Math.sqrt(2 * (Number(miktar) || 0)));
 
-/** iOS `formattedGoldAmount` — en_US_POSIX ondalık, tam sayı. */
-export const miktarBicimi = (miktar: string | number): string =>
-  Math.trunc(Number(miktar) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/** iOS `formattedGoldAmount` — tam sayı, gruplu; ayraç oyuncunun dili (KARAR 52 i): EN `25,000` · TR `25.000`. */
+export const miktarBicimi = (miktar: string | number, dil: SayiDili): string =>
+  sayiMetni(Math.trunc(Number(miktar) || 0), dil, { max: 0 });
 
 /**
  * iOS `bestRateID` — oran Play fiyatından (oyuncunun gerçek storefront'u).
@@ -271,9 +272,9 @@ export const esyaAdi = (kod: string): string =>
 export const esyaSatiri = (i: PaketIcerigi) => (i.quantity > 1 ? `${i.quantity}x ${esyaAdi(i.itemCode)}` : esyaAdi(i.itemCode));
 
 /** iOS `dynamicPackContentsLine`: "5,000 Gold + 3x Boost Scroll" — erişim paketinde ''. */
-export const paketIcerikSatiri = (gold: number, ham: unknown): string => {
+export const paketIcerikSatiri = (gold: number, ham: unknown, dil: SayiDili): string => {
   const parcalar: string[] = [];
-  if (gold > 0) parcalar.push(`${miktarBicimi(gold)} Gold`);
+  if (gold > 0) parcalar.push(`${miktarBicimi(gold, dil)} Gold`);
   for (const i of paketIcerigi(ham)) parcalar.push(esyaSatiri(i));
   return parcalar.join(' + ');
 };
@@ -328,15 +329,8 @@ export const kalanSaniye = (
 export const vipIlerleme = (into?: number, gerekli?: number): number =>
   Math.min(1, Math.max(0, (into ?? 0) / Math.max(1, gerekli ?? 1)));
 
-/** iOS `formatToShortNumber`: 1.5K · 22.5K · 3.4M · 747.3B (bir ondalık, sondaki .0 düşer). */
-export const kisaSayi = (n: number): string => {
-  const a = Math.abs(n);
-  const birimler: Array<[number, string]> = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
-  for (const [b, h] of birimler) {
-    if (a >= b) return `${(Math.floor((n / b) * 10) / 10).toString()}${h}`;
-  }
-  return String(Math.floor(n));
-};
+/** iOS `formatToShortNumber`: 1.5K · 22.5K · 3.4M · 747.3B (bir ondalık, AŞAĞI, sondaki .0 düşer); TR `1,5 B`. */
+export const kisaSayi = (n: number, dil: SayiDili): string => kisaSayiMetni(n, dil);
 
 // ── Abonelik durumu ─────────────────────────────────────────────────────
 

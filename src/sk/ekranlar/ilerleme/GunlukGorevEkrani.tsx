@@ -6,7 +6,7 @@
  * claim) · `POST /claim` (eşiği sunucu doğrular, idempotent).
  *
  * Kurallar iOS'taki gibi:
- *   · çarpan rozeti ÇARPANDIR ("×0.5"), "+%50" değil; ×1 rozet basmaz; altın
+ *   · çarpan rozeti ÇARPANDIR ("0.5x", KARAR 62 c), "+%50" değil; ×1 rozet basmaz; altın
  *     yalnız gerçek bonusa (>1)
  *   · hedefsiz (0) TARGET CHAIN satırı basılmaz; günün başında "NOT YET / 12"
  *   · ham modifier kimliği ekrana çıkmaz (köşe etiketi `daily.op.short`)
@@ -150,7 +150,7 @@ const ModifierKarti: React.FC<{ m: GunlukModifier; amber: string }> = ({ m, ambe
         </View>
         {carpanVar ? (
           <View testID="gunluk-carpan" style={[stiller.cip, { backgroundColor: alfa(aksanHex, 0.12 * aksanAlfa), borderColor: alfa(aksanHex, 0.4 * aksanAlfa) }]}>
-            <Text style={[mono(13, '900'), { color: cipRengi }]}>{`×${carpanMetni(m.bonusMultiplier)}`}</Text>
+            <Text style={[mono(13, '900'), { color: cipRengi }]}>{carpanMetni(m.bonusMultiplier, dilKodu())}</Text>
           </View>
         ) : null}
       </View>

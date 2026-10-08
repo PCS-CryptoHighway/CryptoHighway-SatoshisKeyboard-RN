@@ -19,6 +19,7 @@ import { useUnreadCount } from '../../hook/notification.hook';
 import { useWebSocket } from '../../providers/WebSocketProvider/WebSocketProvider';
 import { useAuthStore } from '../../store/authStore';
 import { p1xMetni, seciliParaDili, type ParaDili } from '../para/sanalDolar';
+import { sayiMetni } from '../sayi/sayi';
 import { ITEM_CODES } from '../../constants/items';
 
 export type SkUstBarOzeti = {
@@ -32,11 +33,12 @@ export type SkUstBarOzeti = {
   cevrimici: number;
 };
 
-const sayi = (v: unknown): string => {
+/** Gold adedi (en çok 2 hane, gruplu); ayraç oyuncunun dili (KARAR 52 i): EN `12,500` · TR `12.500`. Okunamazsa `-`. */
+export const adetMetni = (v: unknown, dil: ParaDili): string => {
   if (v === undefined || v === null || v === '') return '-';
   const n = typeof v === 'number' ? v : Number(v);
   if (!Number.isFinite(n)) return '-';
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return sayiMetni(n, dil, { min: 0, max: 2 });
 };
 
 /**
@@ -62,7 +64,7 @@ export const useUstBarOzeti = (): SkUstBarOzeti => {
     () => ({
       avatarUrl: profil?.avatarUrl ?? '',
       para: cuzdan ? paraMetni(cuzdan.usdBalance, dil) : '-',
-      gold: gold ? sayi((gold as { availableQuantity?: number }).availableQuantity) : '-',
+      gold: gold ? adetMetni((gold as { availableQuantity?: number }).availableQuantity, dil) : '-',
       h2o: '-',
       seri: 0,
       okunmamis: okunmamis?.count ?? 0,

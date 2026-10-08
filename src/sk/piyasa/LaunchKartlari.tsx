@@ -97,7 +97,7 @@ const AkisSatiri: React.FC<{ k: LansmanKarti; secili: boolean; sec: () => void; 
         </PYazi>
         <View style={stiller.bosluk} />
         <PYazi rol="satirMetni" renk={oranRengi(t.renk, k.change5m)} rakam>
-          {`${B.oranYuzde(k.change5m)} ${piyasaT('sk.m3.piyasa.grafik.5dk', '5M')}`}
+          {`${B.oranYuzde(k.change5m, seciliParaDili())} ${piyasaT('sk.m3.piyasa.grafik.5dk', '5M')}`}
         </PYazi>
       </View>
       <PMezuniyetCubugu oran={k.graduation} durum={k.status} />
@@ -199,7 +199,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
         </View>
       </View>
       <View style={stiller.satirUst}>
-        <Sutun anahtar="sk.m3.piyasa.detay.fiyat" varsayilan="PRICE" deger={B.dolarFiyat(d?.curve.priceUsd ?? kart.priceUsd)} bilgi="launch.curve" />
+        <Sutun anahtar="sk.m3.piyasa.detay.fiyat" varsayilan="PRICE" deger={B.dolarFiyat(d?.curve.priceUsd ?? kart.priceUsd, seciliParaDili())} bilgi="launch.curve" />
         <Sutun anahtar="sk.m3.piyasa.mcap" varsayilan="MCAP" deger={dolarMetni(kart.marketCapUsd, seciliParaDili())} />
         <Sutun testID="sk-launch-detay-holders" anahtar="sk.m3.piyasa.holders" varsayilan="HOLDERS" deger={String(kart.holders)} />
       </View>
@@ -226,7 +226,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
           <BaglanmaEgrisi egri={d.curve} serit={d.tape} durum={kart.status} yukseklik={72} />
           <View style={stiller.satir6}>
             <PYazi rol="satirMetni" renk={d.curve.feeBpsNow > 100 ? t.renk.kor : t.renk.metin} rakam>
-              {`${piyasaT('sk.m3.piyasa.ucret.simdi', 'FEE NOW')} ${B.bps(d.curve.feeBpsNow)}`}
+              {`${piyasaT('sk.m3.piyasa.ucret.simdi', 'FEE NOW')} ${B.bps(d.curve.feeBpsNow, seciliParaDili())}`}
             </PYazi>
             <SkBilgiDugmesi kimlik="launch.sniper" />
             <PYazi rol="etiket" renk={t.renk.soluk} style={stiller.esnekKucul}>
@@ -261,7 +261,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
         <>
           <PAyrac />
           <PEtiket metin="YOUR BAG" dilAnahtari="sk.m3.piyasa.canta" bilgi="launch.bags" />
-          <PSatir etiket={piyasaT('sk.m3.piyasa.canta.adet', 'TOKENS')} deger={B.adet(oyuncuCantasi)} />
+          <PSatir etiket={piyasaT('sk.m3.piyasa.canta.adet', 'TOKENS')} deger={B.adet(oyuncuCantasi, seciliParaDili())} />
           <PSatir etiket={piyasaT('sk.m3.piyasa.canta.maliyet', 'COST')} deger={dolarMetni(c.costUsd, seciliParaDili())} />
           <PSatir
             testID="sk-launch-canta-simdi"
@@ -320,7 +320,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
           ) : null}
           {c && c.devAmount > 0 ? (
             <>
-              <PSatir etiket={piyasaT('sk.m3.piyasa.lansman.canta', 'LAUNCH BAG')} deger={B.adet(c.devAmount)} />
+              <PSatir etiket={piyasaT('sk.m3.piyasa.lansman.canta', 'LAUNCH BAG')} deger={B.adet(c.devAmount, seciliParaDili())} />
               <PIkincilTus
                 testID="sk-launch-rug"
                 metin={

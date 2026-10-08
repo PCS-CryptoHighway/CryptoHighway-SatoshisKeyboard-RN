@@ -18,7 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { yolYurut } from '../../kabuk/yol';
-import { mT } from './dil';
+import { magazaDili, mT } from './dil';
 import { MIkon } from './ikonlar';
 import { MYazi } from './bilesenler';
 import { kisaSayi, sekmeCoz, vipIlerleme, type MagazaSekmesi } from './kurallar';
@@ -170,13 +170,13 @@ const VipKarti: React.FC<{ durum: VipDurumu; onPress: () => void }> = ({ durum, 
             {/* ZERO LAW — "0 pts to X" basılmaz. */}
             <MYazi renk={r.solukIkincil} mono={[8, '700']}>
               {sonraki.pointsNeeded > 0
-                ? mT('purchase.vip.ptsTo', kisaSayi(sonraki.pointsNeeded), sonraki.name)
+                ? mT('purchase.vip.ptsTo', kisaSayi(sonraki.pointsNeeded, magazaDili()), sonraki.name)
                 : mT('purchase.vip.ready', sonraki.name.toUpperCase())}
             </MYazi>
           </>
         ) : (
           <MYazi renk={r.solukIkincil} mono={[8, '700']}>
-            {omur > 0 ? mT('purchase.vip.lifetimeMax', kisaSayi(omur)) : mT('purchase.vip.lifetimeNone', ZERO_LAW_NOT_YET)}
+            {omur > 0 ? mT('purchase.vip.lifetimeMax', kisaSayi(omur, magazaDili())) : mT('purchase.vip.lifetimeNone', ZERO_LAW_NOT_YET)}
           </MYazi>
         )}
       </View>

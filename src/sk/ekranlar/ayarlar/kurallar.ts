@@ -2,6 +2,7 @@
  * A-15 · Saf kurallar — iOS `PasswordPolicy` · `ZeroLaw` (kullanılan alt küme)
  * · `formatToShortNumber` (floor). RN'siz; test `kurallar.test.ts`.
  */
+import { kisaSayiMetni, type SayiDili } from '../../sayi/sayi';
 
 // ── Şifre (iOS `Components/Common/PasswordPolicy.swift`) ─────────────────
 // ASCII bilerek: sunucunun regex'leri `[a-z]` `[A-Z]` `\d` (gerekçe iOS'ta).
@@ -56,41 +57,22 @@ export const bildirilen = (v: number | null | undefined, eksik: string = SIFIR.u
 export const kelimeMi = (metin: string): boolean => !/^[0-9]/.test(metin);
 
 // ── Kısa sayı (iOS `SymbolFormatting.swift › formatToShortNumber`, floor) ─
+// Tek kaynak `src/sk/sayi` (KARAR 52 i): `dil` zorunlu — EN `1.9M` · TR `1,9 Mn`.
 
-const EKLER = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
-
-/** EFFORT sayısı: asla yukarı yuvarlanmaz (§7b.5). 1.999.999 → "1.9M". */
-export const kisaSayi = (sayi: number): string => {
-  if (Number.isNaN(sayi)) return '0';
-  const mutlak = Math.abs(sayi);
-  if (mutlak < 1000) {
-    if (Math.floor(sayi) === sayi) return String(Math.trunc(sayi));
-    // en_US_POSIX · en çok 2 ondalık · floor · gruplama yok. NumberFormatter
-    // ondalık tabanda keser (0.29 → "0.29"); ikilik `0.29*100 = 28.99…` payı:
-    const f = Math.floor(sayi * 100 + 1e-9) / 100;
-    return String(f);
-  }
-  let kat = Math.floor(Math.log10(mutlak) / 3);
-  if (kat >= EKLER.length) kat = EKLER.length - 1;
-  if (kat < 0) kat = 0;
-  const kisa = sayi / Math.pow(1000, kat);
-  let yuvarlak = Math.floor(kisa * 10) / 10;
-  if (yuvarlak >= 1000) yuvarlak = 999.9;
-  else if (yuvarlak <= -1000) yuvarlak = -999.9;
-  const metin = yuvarlak.toFixed(1);
-  return (metin.endsWith('.0') ? metin.slice(0, -2) : metin) + EKLER[kat];
-};
+/** EFFORT sayısı: asla yukarı yuvarlanmaz (§7b.5). 1.999.999 → "1.9M" (TR "1,9 Mn"). */
+export const kisaSayi = (sayi: number, dil: SayiDili): string => kisaSayiMetni(sayi, dil);
 
 /** `formatToShortNumber(String)` — sayı değilse ham metin, boşsa "0". */
-export const kisaSayiMetin = (ham: string | null | undefined): string => {
+export const kisaSayiMetin = (ham: string | null | undefined, dil: SayiDili): string => {
   const s = (ham ?? '').trim();
   if (!s) return '0';
   const n = Number(s);
-  return Number.isFinite(n) ? kisaSayi(n) : s;
+  return Number.isFinite(n) ? kisaSayi(n, dil) : s;
 };
 
 /** iOS `AllTimeRankInfo.formattedScore`: skor yoksa "-". */
-export const tumZamanSkoru = (skor: string | null | undefined): string => (skor == null ? '-' : kisaSayiMetin(skor));
+export const tumZamanSkoru = (skor: string | null | undefined, dil: SayiDili): string =>
+  skor == null ? '-' : kisaSayiMetin(skor, dil);
 
 /**
  * iOS `DateFormatter(dateStyle: .medium)` — ISO8601 → kısa tarih; çözülemezse

@@ -29,6 +29,7 @@ jest.mock('../../../../hook/profile/profile.hook', () => ({ useProfile: () => ({
 
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import i18next from 'i18next';
 import { NavigationContainer, useRoute } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { rotalar } from '../rotalar';
@@ -192,6 +193,19 @@ describe('Highway Pass', () => {
     const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-icerik')).toBe(false);
     expect(var_(r, 'pass-vaat')).toBe(true);
+  });
+
+  it('TR: XP çubuğu sayısı TR ayraçla (KARAR 52 i, R-K6b)', async () => {
+    const i18n = i18next as unknown as { language: string };
+    const onceki = i18n.language;
+    i18n.language = 'tr';
+    try {
+      sunucu({ '/season/home': () => ok(EV) });
+      const r = await kur('SkSezonHighwayPass');
+      expect(metin(r, 'pass-xp-sag')).toBe('390 / 1.000 HXP');
+    } finally {
+      i18n.language = onceki;
+    }
   });
 
   it('dolu ev: başlık, XP, CTA, toplu toplama, arşiv, otoban, HXP, sıradaki taş', async () => {
@@ -544,6 +558,20 @@ describe('VIP', () => {
     expect(var_(r, 'vip-zirve')).toBe(true);
     expect(var_(r, 'vip-uyelik')).toBe(false);
     expect(tumMetin(r)).toContain('Monthly stipend: +2,500 Gold');
+  });
+
+  it('TR: aylık ödenek Gold adedi TR ayraçla (KARAR 52 i, R-K6b)', async () => {
+    const i18n = i18next as unknown as { language: string };
+    const onceki = i18n.language;
+    i18n.language = 'tr';
+    try {
+      sunucu({ '/vip/status': () => ok({ ...VIP, nextTier: null, activePerksEnabled: true, monthlyStipendGold: 2500 }) });
+      const r = await kur('SkSezonVip');
+      expect(tumMetin(r)).toContain('+2.500');
+      expect(tumMetin(r)).not.toContain('2,500');
+    } finally {
+      i18n.language = onceki;
+    }
   });
 
   it('kayıtlı kademe aşılınca rank-up duyurusu; ilk okuma sessiz', async () => {

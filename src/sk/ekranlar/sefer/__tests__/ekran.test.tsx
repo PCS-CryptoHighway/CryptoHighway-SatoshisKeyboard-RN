@@ -105,8 +105,8 @@ describe('SEFER', () => {
     expect(var_(r, 'sefer-topla-sf-2')).toBe(false);
     const m = metinler(r);
     expect(m).toContain('PARAGON');
-    expect(m).toContain('×1.70');
-    expect(m).toContain('×1.50');
+    expect(m).toContain('1.70x'); // KARAR 62 c: sonda x
+    expect(m).toContain('1.50x');
     expect(m.some(x => /^%\d/.test(x))).toBe(false);
     expect(metin(r, 'sefer-toplam-sf-1')).toBe('$51,000.00'); // 5.100.000 P1X
     expect(m).toContain('4 hours without it. This is what the absence paid.');
@@ -189,6 +189,8 @@ describe('SEFER', () => {
     expect(m).toContain('ÖDEDİĞİNİ AL');
     expect(m).toContain('It only pays while it is gone.');
     expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  $3.200,00/sa'); // TR ayraçları (KARAR 52) + `sefer.rate.perHour` TR `%@/sa`
+    expect(m).toContain('1,70x'); // KARAR 52 i + 62 c: çarpan TR virgülle, sonda x
+    expect(m).not.toContain('×1.70');
   });
 });
 

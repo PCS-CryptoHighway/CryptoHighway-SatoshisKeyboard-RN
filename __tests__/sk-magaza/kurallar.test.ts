@@ -127,8 +127,9 @@ describe('Gold kademeleri', () => {
   it('reforge çıpası √(2G) ve en_US binlik ayracı', () => {
     expect(reforgeSeviyesi('1000')).toBe(44);
     expect(reforgeSeviyesi(25000)).toBe(223);
-    expect(miktarBicimi('25000')).toBe('25,000');
-    expect(miktarBicimi(1875)).toBe('1,875');
+    expect(miktarBicimi('25000', 'en')).toBe('25,000');
+    expect(miktarBicimi('25000', 'tr')).toBe('25.000');
+    expect(miktarBicimi(1875, 'en')).toBe('1,875');
   });
   it('BEST RATE yalnız HER kademenin fiyatı varken ve en az iki kademede', () => {
     const s = [satir('a', '1000', 'g1'), satir('b', '7500', 'g2'), satir('c', '25000', 'g3')];
@@ -168,8 +169,9 @@ describe('paketler', () => {
       { itemCode: 'B', quantity: 1 },
     ]);
     expect(paketIcerigi(null)).toEqual([]);
-    expect(paketIcerikSatiri(5000, [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }])).toBe('5,000 Gold + 3x Refinement Boost Scroll');
-    expect(paketIcerikSatiri(0, [])).toBe('');
+    expect(paketIcerikSatiri(5000, [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }], 'en')).toBe('5,000 Gold + 3x Refinement Boost Scroll');
+    expect(paketIcerikSatiri(5000, [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }], 'tr')).toBe('5.000 Gold + 3x Refinement Boost Scroll');
+    expect(paketIcerikSatiri(0, [], 'en')).toBe('');
     expect(esyaAdi('ITM_001')).toBe('Itm 001');
   });
 });
@@ -196,7 +198,8 @@ describe('VIP + sayı + tarih', () => {
     expect(vipIlerleme(undefined, 0)).toBe(0);
   });
   it('kısa sayı aşağı yuvarlar (iOS floor — kayıp/bakiye küçük görünmez ama şişmez de)', () => {
-    expect([kisaSayi(999), kisaSayi(1500), kisaSayi(22_590), kisaSayi(747_394_027_310)]).toEqual(['999', '1.5K', '22.5K', '747.3B']);
+    expect([kisaSayi(999, 'en'), kisaSayi(1500, 'en'), kisaSayi(22_590, 'en'), kisaSayi(747_394_027_310, 'en')]).toEqual(['999', '1.5K', '22.5K', '747.3B']);
+    expect([kisaSayi(1500, 'tr'), kisaSayi(747_394_027_310, 'tr')]).toEqual(['1,5\u00A0B', '747,3\u00A0Mr']);
   });
   it('yenileme açıkken etiket "Renews", kapalıyken "Expires"', () => {
     expect(tarihEtiketi(true)).toBe('subs.renewsOn');

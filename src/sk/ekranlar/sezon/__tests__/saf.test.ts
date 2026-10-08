@@ -58,21 +58,26 @@ describe('bicim — String(format:) · TimeWindow · TrueScale · formatToShortN
   });
 
   it('kesin: en-US gruplama, floor', () => {
-    expect(kesin(1500)).toBe('1,500');
-    expect(kesin(1234567)).toBe('1,234,567');
-    expect(kesin(999)).toBe('999');
-    expect(kesin(12.9)).toBe('12');
+    expect(kesin(1500, 'en')).toBe('1,500');
+    expect(kesin(1234567, 'en')).toBe('1,234,567');
+    expect(kesin(999, 'en')).toBe('999');
+    expect(kesin(12.9, 'en')).toBe('12');
   });
 
   it('kisaSayi: floor, .0 temizliği, 999.9 kıskacı', () => {
-    expect(kisaSayi(15)).toBe('15');
-    expect(kisaSayi(1000)).toBe('1K');
-    expect(kisaSayi(1250)).toBe('1.2K');
-    expect(kisaSayi(1299)).toBe('1.2K'); // floor — lehine yuvarlama yok
-    expect(kisaSayi(150000)).toBe('150K');
-    expect(kisaSayi(999_999)).toBe('999.9K');
-    expect(kisaSayi(2_500_000)).toBe('2.5M');
-    expect(kisaSayi(12.345)).toBe('12.34');
+    expect(kisaSayi(15, 'en')).toBe('15');
+    expect(kisaSayi(1000, 'en')).toBe('1K');
+    expect(kisaSayi(1250, 'en')).toBe('1.2K');
+    expect(kisaSayi(1299, 'en')).toBe('1.2K'); // floor — lehine yuvarlama yok
+    expect(kisaSayi(150000, 'en')).toBe('150K');
+    expect(kisaSayi(999_999, 'en')).toBe('999.9K');
+    expect(kisaSayi(2_500_000, 'en')).toBe('2.5M');
+    expect(kisaSayi(12.345, 'en')).toBe('12.34');
+    // TR (KARAR 52 i): aynı rakam, TR ayraç; kademe harfi sanal $ `kisa` ile aynı.
+    expect(kisaSayi(1250, 'tr')).toBe('1,2\u00A0B');
+    expect(kisaSayi(2_500_000, 'tr')).toBe('2,5\u00A0Mn');
+    expect(kisaSayi(12.345, 'tr')).toBe('12,34');
+    expect(kesin(1234567, 'tr')).toBe('1.234.567');
   });
 
   it('ZeroLaw: sıra yoksa UNSEALED, kelime punto düşer', () => {

@@ -11,6 +11,7 @@ import { SheetAPI } from '../../store/sheetStore';
 import { TpSlBody } from '../Sheet/TpSlBody';
 import { moderateScale } from '../../utils/metrics';
 import { formatNumberShort } from '../../utils/price';
+import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
 const OrderCard: React.FC<IOrderTradeCardProps> = ({
   orderId,
@@ -60,7 +61,7 @@ const OrderCardHeader = React.memo(
 
     // --- GÖSTERİM MANTIĞI ---
     const isSpot = leverage === 1 && side === 'LONG';
-    const displayLeverage = isSpot ? 'SPOT' : `${leverage}x`;
+    const displayLeverage = isSpot ? 'SPOT' : kaldiracTamMetni(leverage, seciliParaDili());
     const displaySide = isSpot ? 'HOLD' : side === 'LONG' ? 'BULL' : 'BEAR';
     const displaySymbol = symbol.replace('USDT', '');
 
