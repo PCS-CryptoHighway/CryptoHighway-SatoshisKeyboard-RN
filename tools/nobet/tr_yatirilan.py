@@ -22,8 +22,10 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
   Y6 — (RN Blok 99, iOS tur 17 f5f65797 · KARAR 57 e + 59 k) EN değeri stake diyen her satırın TR'si
        "yatır" sözünü taşır; "miktar" · "bahis" · "ayrılan" demez. Çapa: en az STAKE_CIFT_EN_AZ çift.
   Y7 — (KARAR 78) Pazar tek ad: TR değerlerinde "Marketplace / MarketPlace / pazar yeri" 0 (TR "Pazar/pazar");
-       EN değerlerinde "MarketPlace" yazımı 0 (EN "Marketplace"). Android geçersiz kılması dahil.
-       İstisna adıyla: Server aynası ⓘ (RN üreticisi Server metnini taşır; düzeltme Server'da).
+       EN değerlerinde "MarketPlace" yazımı 0 (EN "Marketplace"). Android geçersiz kılması ve ⓘ dahil.
+       (RN Blok 108: Server Blok 101 75524aee ⓘ'yi düzeltti → craft.fee · transparency.stock istisnası kapandı.)
+  Y8 — (RN Blok 108, Server Blok 101 · KARAR 58 c) TR ⓘ (kabuk + terminal) emir adlarını Türkçe söyler:
+       "take-profit / stop-loss / trailing" 0; çapa: terminal ⓘ TR "kâr al" · "zarar durdur" · "izleyen stop".
 
 Dedektör her koşuda kendini sınar (Türkçe büyük/küçük harf). Değer basılmaz: yalnız dosya · anahtar · kural.
 """
@@ -47,6 +49,8 @@ DEFTER_TR = "src/sk/ekranlar/defterler/dil/tr.json"
 YOL = "src/sk/kabuk/yol.ts"
 BILGI_EN = "src/sk/bilgi/icerik"
 BILGI_TR = "src/sk/bilgi/icerik-tr"
+# Terminalin kendi ⓘ aynası (A-9, `src/sk/terminal/araclar/ayna.mjs`; grupları terminal · perps · token).
+TERMINAL_BILGI = {"en": "src/sk/terminal/bilgi/icerik", "tr": "src/sk/terminal/bilgi/icerik-tr"}
 
 # ── Y1 ───────────────────────────────────────────────────────────────────────
 SERMAYE_ISTISNA = {
@@ -58,6 +62,10 @@ STAKE_CAPA = [
     ("lfa", "lfa.focus", "yatır"),
     ("arcade", "arcade.round", "yatırılan"),
     ("events", "events.page", "yatırılan"),
+    # RN Blok 108 (Server Blok 101 df29de2b · KARAR 57 e): Arena + bakiye ⓘ'si $1.000'a yatırılan der.
+    ("arena", "arena.page", "yatırılan"),
+    ("arena", "arena.duel", "yatırılan"),
+    ("bar", "bar.usd", "yatır"),
 ]
 BANKROLL_EN = re.compile(r"bank\s*roll", re.I)
 BANKROL_TR = re.compile(r"bankrol")
@@ -111,10 +119,12 @@ STAKE_CIFT_EN_AZ = 4  # 2026-10-08: lonca clash.match.stake + uyanış arcade gi
 PAZAR_TR = re.compile(r"market\s*place|pazar\s*yer")
 PAZAR_EN_YAZIM = re.compile(r"MarketPlace")
 ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
-PAZAR_ISTISNA = {
-    (f"{BILGI_TR}/craft", "craft.fee"): "Server ⓘ aynası (content/sk/craft); TR 'pazar yeri' Server'da düzelir",
-    (f"{BILGI_TR}/transparency", "transparency.stock"): "Server ⓘ aynası (content/sk/transparency); TR 'pazar yeri' Server'da düzelir",
-}
+# RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
+# Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
+PAZAR_ISTISNA = {}
+# ── Y8 ───────────────────────────────────────────────────────────────────────
+EMIR_EN_ADI = re.compile(r"take[\s-]*profit|stop[\s-]*loss|trailing")
+EMIR_CAPA = ("kâr al", "zarar durdur", "izleyen stop")
 KAPAK_ISTISNA = {
     (DEFTER_TR, "locker.lore"): "Dolap kapağı (cam), tuş değil",
     (DEFTER_TR, "locker.subtitle"): "Dolap kapağı (cam), tuş değil",
@@ -185,7 +195,8 @@ def bilgi_sayfalari(dil):
     """ⓘ sayfa → birleşik metin (EN `icerik/X.icerik.json`, TR `icerik-tr/X.icerik.tr.json`)."""
     kok, ek = (BILGI_EN, ".icerik.json") if dil == "en" else (BILGI_TR, ".icerik.tr.json")
     sonuc = {}
-    for p in sorted(glob.glob(os.path.join(KOK, kok, f"*{ek}"))):
+    yollar = glob.glob(os.path.join(KOK, kok, f"*{ek}")) + glob.glob(os.path.join(KOK, TERMINAL_BILGI[dil], f"*{ek}"))
+    for p in sorted(yollar):
         grup = os.path.basename(p)[: -len(ek)]
         with open(p, encoding="utf-8") as f:
             veri = json.load(f)
@@ -348,7 +359,8 @@ def y6(tr, en):
     return isabet
 
 
-def y7(tr, en):
+def y7(tr, en, trb=None):
+    """`trb` = ⓘ TR sayfaları (main gerçek dosyayı verir; öz sınav vermez)."""
     isabet = []
     for (d, y), v in tr.items():
         if "/icerik-tr/" not in d and PAZAR_TR.search(kucuk(v)):  # ⓘ aşağıda sayfa olarak (istisna sayfa adıyla)
@@ -356,7 +368,7 @@ def y7(tr, en):
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
-    trb = bilgi_sayfalari("tr")
+    trb = trb or {}
     for (grup, sid), v in trb.items():
         yer = (f"{BILGI_TR}/{grup}", sid)
         if PAZAR_TR.search(kucuk(v)) and yer not in PAZAR_ISTISNA:
@@ -364,6 +376,19 @@ def y7(tr, en):
     for yer, karar in PAZAR_ISTISNA.items():
         if not PAZAR_TR.search(kucuk(trb.get((yer[0].split("/")[-1], yer[1]), ""))):
             isabet.append((*yer, f"Y7 ölü istisna — Server düzeltti, satırı sil ({karar})"))
+    return isabet
+
+
+def y8(trb):
+    """TR ⓘ'de emir adları Türkçe (58 c); çapa terminal ⓘ'sinde (silerek yeşil olunmaz)."""
+    isabet = []
+    for (grup, sid), v in trb.items():
+        if EMIR_EN_ADI.search(kucuk(v)):
+            isabet.append((f"ⓘ/{grup}", sid, "Y8 TR ⓘ take-profit/stop-loss/trailing → kâr al/zarar durdur/izleyen stop (58 c)"))
+    terminal = kucuk(" ".join(v for (g, _), v in trb.items() if g == "terminal"))
+    for kok in EMIR_CAPA:
+        if kok not in terminal:
+            isabet.append((TERMINAL_BILGI["tr"], "terminal", f"Y8 çapa: terminal ⓘ TR '{kok}' demiyor"))
     return isabet
 
 
@@ -389,6 +414,12 @@ def oz_sinama():
         (len(y7({("x", "a"): "Pazarı Aç"}, {("x", "a"): "Open Marketplace"})), 0),
         (len(y7({}, {("x", "a"): "System, MarketPlace, Trade"})), 1),
         (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
+        (len(y8({("terminal", "a"): "Stop-Loss ve TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
+        (len(y8({("terminal", "a"): "Take profit", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
+        (len(y8({("terminal", "a"): "Kâr al, ZARAR DURDUR, İzleyen stop"})), 0),
+        (len(y8({("terminal", "a"): "kâr al ve zarar durdur"})), 1),
+        (len(y7({}, {}, {("craft", "a"): "pazar YERİ"})), 1),
+        (len(y7({}, {}, {("craft", "a"): "Pazar komisyonu"})), 0),
     ]
     return [i for i, (r, n) in enumerate(beklenen) if (len(r) if isinstance(r, list) else r) != n]
 
@@ -410,15 +441,16 @@ def main():
         bitir(OLCULEMEDI, f"tr_yatirilan: vakum — {len(tr)} TR değeri (en az {EN_AZ_DEGER}) · "
                           f"{len(kaynak)} kaynak dosyası (en az {EN_AZ_LITERAL})")
     atr, aen = android_degerleri()
+    trb = bilgi_sayfalari("tr")
     isabet = (y1(tr, en) + y1_capa() + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
-              + y6(tr, en) + y7({**tr, **atr}, {**en, **aen}))
+              + y6(tr, en) + y7({**tr, **atr}, {**en, **aen}, trb) + y8(trb))
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr)} TR · {len(en)} EN değeri · {len(kaynak)} kaynak · {len(KONULAR)} bildirim konusu × 4 yüzey · "
             f"istisna {len(SERMAYE_ISTISNA) + len(TAPE_ISTISNA) + len(KAPAK_ISTISNA) + len(PAZAR_ISTISNA)}")
     if isabet:
-        bitir(KIRMIZI, f"tr_yatirilan: {len(isabet)} ihlal (KARAR 59 k · 77 · 78) · {ozet}")
-    bitir(YESIL, f"tr_yatirilan: stake = yatırılan · Pazar tek ad · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · {ozet}")
+        bitir(KIRMIZI, f"tr_yatirilan: {len(isabet)} ihlal (KARAR 59 k · 77 · 78 · 58 c) · {ozet}")
+    bitir(YESIL, f"tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · {ozet}")
 
 
 if __name__ == "__main__":

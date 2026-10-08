@@ -218,6 +218,40 @@ describe('kart', () => {
   });
 });
 
+// RN Blok 108 (iOS 6ac74826 `SKPaketDTO.aciklama` · Server Blok 101 de2e0ec7): kartın açıklaması
+// seçili dilde `sk.paket.blurb.<id>`; DTO `blurb`u yalnız EN'dir — yalnız kataloğun tanımadığı kimlikte yedek.
+describe('kart açıklaması — sk.paket.blurb.<id>', () => {
+  const i18n = jest.requireMock('i18next') as { language: string };
+  const GELECEK = { id: 'gelecek', name: 'Future Pack', blurb: 'Server-only blurb.', price: { gold: 100 }, odds: [{ id: 'g1', label: 'One', weightBps: 10000, rarity: 'common' }] };
+  const UCLU: Cevaplar = { ...HAZIR, 'GET /sk/packs': () => ({ data: [...PAKETLER, GELECEK] }) };
+  afterEach(() => {
+    i18n.language = 'en';
+  });
+  it('EN: katalog metni, DTO blurb\'u değil; tanınmayan kimlik DTO blurb\'u', async () => {
+    const { r } = await kur(UCLU);
+    const m = metinler(r);
+    expect(m).toEqual(expect.arrayContaining([
+      'Quantum Reforge materials: Copy Scrolls and Boost Scrolls.',
+      'Keycaps, animations, badges, frames and profile pictures.',
+      'Server-only blurb.',
+    ]));
+    expect(m).not.toContain('Copy and Boost scrolls.');
+    expect(m).not.toContain('One cosmetic.');
+  });
+  it('TR: seçili dilde katalog metni; İngilizce blurb basılmaz', async () => {
+    i18n.language = 'tr';
+    const { r } = await kur(UCLU);
+    const m = metinler(r);
+    expect(m).toEqual(expect.arrayContaining([
+      'Quantum Reforge malzemeleri: Copy Scroll ve Boost Scroll.',
+      'Klavye görünümleri, animasyonlar, rozetler, çerçeveler ve profil resimleri.',
+      'Server-only blurb.',
+    ]));
+    expect(m).not.toContain('Copy and Boost scrolls.');
+    expect(m).not.toContain('One cosmetic.');
+  });
+});
+
 describe('önce onay → sandık → sonuç', () => {
   const ACILAN: Cevaplar = {
     ...HAZIR,
