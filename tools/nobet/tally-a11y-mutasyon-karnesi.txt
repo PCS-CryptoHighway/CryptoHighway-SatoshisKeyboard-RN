@@ -1,0 +1,15 @@
+K1 düğüm etiketi düşer: öldü (nobet=1, jest=1)
+K2 düğüm erişilebilir değil: öldü (nobet=1, jest=1)
+K3 düğüm rolü düşer: öldü (nobet=1, jest=1)
+K4 bekleyen çekilmiş okunur: öldü (nobet=1, jest=1)
+K5 kilitli eşiksiz: öldü (nobet=1, jest=1)
+K6 düğüm adı sigil kimliği: öldü (nobet=1, jest=1)
+K7 kilitli argümansız (kapı değersiz): öldü (nobet=1, jest=1, ek=1)
+H1 çekim ipucu düşer: öldü (nobet=1, jest=1)
+H2 Bas ipucunu geçirmez: öldü (nobet=1, jest=1)
+D1 TR kilitli satırı iOS'tan kayar: öldü (nobet=1, jest=1)
+D1b TR eki yazımı iOS'tan kayar: öldü (nobet=1)
+D2 EN bekleyen satırı iOS'tan kayar: öldü (nobet=1, jest=1)
+
+TUTTU 12/12 · geçersiz 0
+ağaç: temiz
