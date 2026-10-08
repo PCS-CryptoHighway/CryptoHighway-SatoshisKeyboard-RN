@@ -23,6 +23,7 @@ import {
   LeaderboardPeriodType,
   RewardItem,
 } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
+import { ODUL_TAHTA_SECENEKLERI } from '../../../services/leaderboard/tahtalar';
 import { LeaderboardRewardsStackParamList } from '../../../navigations/types';
 import {
   AdminHeader,
@@ -53,13 +54,8 @@ type TierFormState = {
   itemCode: string;
 };
 
-const LEADERBOARD_OPTIONS = [
-  { id: 'minerift', title: 'MineRift', subtitle: 'Mining game leaderboard.' },
-  { id: 'fightarena', title: 'Fight Arena', subtitle: 'PvP combat leaderboard.' },
-  { id: 'mergefall', title: 'MergeFall', subtitle: 'Merge puzzle leaderboard.' },
-  { id: 'market', title: 'Market', subtitle: 'Trading PnL leaderboard.' },
-  { id: 'lfa', title: 'LFA', subtitle: 'LFA game leaderboard.' },
-];
+// Tek kaynak: oyuncu tahtaları ∩ sunucunun ödül dağıtabildiği tahtalar (Blok 42).
+const LEADERBOARD_OPTIONS = ODUL_TAHTA_SECENEKLERI;
 
 const PERIOD_OPTIONS = [
   { id: 'DAILY', title: 'Daily', subtitle: 'Resets every day.' },
@@ -163,6 +159,8 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
   const leaderboardLabel = useMemo(
     () =>
       LEADERBOARD_OPTIONS.find(o => o.id === leaderboardId)?.title ||
+      // Edit: listede olmayan eski tahtanın tanımı (ör. CH 1.3 minerift) kendi adıyla görünür.
+      leaderboardId ||
       'Select leaderboard',
     [leaderboardId],
   );
