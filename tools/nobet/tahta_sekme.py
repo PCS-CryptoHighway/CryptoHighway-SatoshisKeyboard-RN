@@ -11,8 +11,12 @@ sunucuda kalır (eski 1.3 istemcileri için); RN ona istek atmaz.
   K2 `LeaderboardTitle` birliği = iOS slug kümesi
   K3 `DEFAULT_TITLE` = iOS ilk slug
   K4 sunucu ölü slug'ı RN leaderboard kodunda literal 0
-  K5 EN+TR `leaderboard.game.<slug>` her slug için var; streak · mindleague iOS
-     `LBModule.rawValue` ile aynı ([K] iki dilde çevrilmez, KARAR 60)
+  K5 EN+TR `leaderboard.game.<slug>` her slug için var ve DÖRDÜ de iOS
+     `LBModule.rawValue` ile birebir ([K] iki dilde çevrilmez; KARAR 60, KARAR 73 b′ —
+     Blok 50: "LFA" / "Market" CH 1.3 kalıntısıydı, kısa ad yalnız çip/çekmece rolünde)
+  K5′ seçili tahta adı tek satır + `adjustsFontSizeToFit` + `minimumFontScale={0.7}`
+     (iOS `ExpandablePicker` `lineLimit(1)` · `minimumScaleFactor(0.7)` aynası; kırpma yok)
+  K11 admin `tahtaSecenekleri.ts` başlıkları = iOS `LBModule.rawValue` (aynı ad her yerde)
   K6 `leaderboard.game` altında iOS'ta olmayan sekme adı 0
   K7 `MOUNTHLY` yazım hatası src'de 0
   K8 tahta kümesi tek kaynak `src/services/leaderboard/tahtalar.ts`: `OYUNCU_TAHTALARI`
@@ -50,6 +54,7 @@ ADMIN = [
     "src/screens/Admin/LeaderboardRewards/ManualDistributionScreen.tsx",
     "src/screens/Admin/LeaderboardRewards/RewardConfigFormScreen.tsx",
 ]
+ADMIN_ETIKET = "src/screens/Admin/LeaderboardRewards/tahtaSecenekleri.ts"
 GIRIS = f"{EKRAN}/index.tsx"
 # Oyuncu + admin yüzeyi: ekran + servis + hook + tek kaynak + admin ödül ekranları.
 TARANAN = [
@@ -166,10 +171,27 @@ for dil in ("en", "tr"):
     for slug in IOS_SIRA:
         if not isinstance(oyun.get(slug), str) or not oyun[slug].strip():
             ihlal.append(f"{yol}: K5 leaderboard.game.{slug} yok")
-        elif slug in ("streak", "mindleague") and oyun[slug] != IOS_AD[slug]:
-            ihlal.append(f"{yol}: K5 leaderboard.game.{slug} iOS LBModule.rawValue ile aynı değil ([K])")
+        elif oyun[slug] != IOS_AD[slug]:
+            ihlal.append(f"{yol}: K5 leaderboard.game.{slug} iOS LBModule.rawValue ile aynı değil ([K], KARAR 73 b′)")
     for fazla in sorted(set(oyun) - set(IOS_SIRA)):
         ihlal.append(f"{yol}: K6 leaderboard.game.{fazla} iOS'ta olmayan sekme adı")
+
+# K5′ seçili tahta adı tek satır + iOS `ExpandablePicker` küçülme tabanı (0.7); kırpma yok
+ms5 = re.search(r"<Text\b([^>]*)>\s*\{t\(gameLabelKey\(selectedGame\)\)\}", secici, re.S)
+if not ms5:
+    ihlal.append(f"{SECICI}: K5′ seçili tahta adı Text'i bulunamadı")
+else:
+    ozellik = ms5.group(1)
+    for gerek in ("numberOfLines={1}", "adjustsFontSizeToFit", "minimumFontScale={0.7}"):
+        if gerek not in ozellik:
+            ihlal.append(f"{SECICI}:{satir(secici, ms5.start())}: K5′ seçili tahta adında {gerek} yok (iOS lineLimit(1) · minimumScaleFactor(0.7))")
+
+# K11 admin tahta başlığı = iOS kanonik ad (aynı ad her yerde)
+etiket = oku(ADMIN_ETIKET)
+for slug in IOS_SIRA:
+    me = re.search(r"\b" + re.escape(slug) + r":\s*\{\s*title:\s*'([^']*)'", etiket)
+    if me and me.group(1) != IOS_AD[slug]:
+        ihlal.append(f"{ADMIN_ETIKET}:{satir(etiket, me.start())}: K11 admin başlığı iOS LBModule.rawValue ile aynı değil")
 
 # K8 admin
 SLUGLAR = set(IOS_SIRA) | set(OLU) | set(SUNUCU_ODUL)

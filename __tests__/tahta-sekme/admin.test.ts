@@ -17,8 +17,10 @@ describe('tahta tek kaynağı', () => {
   it('admin seçenekleri = ödül tahtaları, sırayla; her biri oyuncu tahtası', () => {
     expect(ODUL_TAHTA_SECENEKLERI.map(o => o.id)).toEqual([...ODUL_TAHTALARI]);
     for (const id of ODUL_TAHTALARI) expect(OYUNCU_TAHTALARI).toContain(id);
+    // Başlık = iOS `LBModule.rawValue`; aynı ad her yerde (KARAR 73 b′, nöbet K11).
+    const IOS_ADLAR: Record<string, string> = { lfa: 'Laser Focus Again', market: 'Crypto Market', streak: 'Streak', mindleague: 'Mind League' };
     for (const o of ODUL_TAHTA_SECENEKLERI) {
-      expect(o.title.trim()).not.toBe('');
+      expect(o.title).toBe(IOS_ADLAR[o.id]);
       expect(o.subtitle.trim()).not.toBe('');
     }
   });

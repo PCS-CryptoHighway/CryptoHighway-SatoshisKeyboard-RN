@@ -139,8 +139,13 @@ const FilterPickers = ({
           style={[styles.pickerButton]}
           onPress={() => setIsGameDropdownOpen(!isGameDropdownOpen)}
         >
+          {/* iOS `ExpandablePicker` aynası (KARAR 73 b′): kanonik ad tek satır, dar
+              kutuda 0.7'ye kadar küçülür, kırpılmaz; kısaltma yok. */}
           <Text
             style={[styles.pickerText, { color: r('metin', K.white2) }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
           >
             {t(gameLabelKey(selectedGame))}
           </Text>

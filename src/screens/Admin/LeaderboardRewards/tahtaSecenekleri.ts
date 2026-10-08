@@ -1,11 +1,11 @@
 import { LeaderboardTitle } from '../../../services/leaderboard/leaderboard.types';
 import { ODUL_TAHTALARI } from '../../../services/leaderboard/tahtalar';
 
-// Admin yüzeyi (yalnız EN): tahta etiketleri. Küme `services/leaderboard/tahtalar.ts`ten gelir;
+// Admin yüzeyi (yalnız EN): tahta etiketleri — başlık iOS `LBModule.rawValue` ile birebir (KARAR 73 b′, nöbet K11). Küme `services/leaderboard/tahtalar.ts`ten gelir;
 // `Record` her oyuncu tahtasına etiket zorunlu kılar.
 const ADMIN_ETIKET: Record<LeaderboardTitle, { title: string; subtitle: string }> = {
-  lfa: { title: 'LFA', subtitle: 'LFA game leaderboard.' },
-  market: { title: 'Market', subtitle: 'Trading PnL leaderboard.' },
+  lfa: { title: 'Laser Focus Again', subtitle: 'Laser Focus Again leaderboard.' },
+  market: { title: 'Crypto Market', subtitle: 'Trading PnL leaderboard.' },
   streak: { title: 'Streak', subtitle: 'Daily Streak leaderboard.' },
   mindleague: { title: 'Mind League', subtitle: 'Mind League leaderboard.' },
 };

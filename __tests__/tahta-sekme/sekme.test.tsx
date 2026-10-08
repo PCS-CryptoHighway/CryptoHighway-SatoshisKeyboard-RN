@@ -65,6 +65,8 @@ const bas = async (r: R, etiket: string) => {
 };
 
 const IOS_SEKMELER = ['lfa', 'market', 'streak', 'mindleague'];
+// iOS `LBModule.rawValue` (LeaderBoardFilterModel.swift) — kanonik tam ad, iki dilde [K].
+const IOS_ADLAR = { lfa: 'Laser Focus Again', market: 'Crypto Market', streak: 'Streak', mindleague: 'Mind League' };
 
 beforeEach(() => {
   mockDil.dil = 'en';
@@ -96,13 +98,21 @@ describe('sekmeler', () => {
     await bas(r, 'leaderboard.range.allTime');
     for (const d of ['daily', 'weekly', 'monthly', 'allTime']) expect(metinler(r)).toContain(`leaderboard.range.${d}`);
   });
-  it('i18n EN+TR her sekmenin adı var; Streak · Mind League çevrilmez', () => {
+  it('i18n EN+TR her sekmenin adı iOS LBModule.rawValue ile birebir; kısaltma yok (KARAR 73 b′)', () => {
     for (const dil of [en, tr]) {
       const oyun = dil.leaderboard.game as Record<string, string>;
       expect(Object.keys(oyun).sort()).toEqual([...IOS_SEKMELER].sort());
-      expect(oyun.streak).toBe('Streak');
-      expect(oyun.mindleague).toBe('Mind League');
+      expect(oyun).toEqual(IOS_ADLAR);
     }
+  });
+  it('seçili tahta adı tek satır, 0.7 tabanına kadar küçülür (iOS ExpandablePicker)', async () => {
+    const r = await ciz();
+    const secili = r.root.findAll(
+      n => (n.type as unknown) === 'Text' && n.props.children === 'leaderboard.game.lfa',
+    )[0];
+    expect(secili.props.numberOfLines).toBe(1);
+    expect(secili.props.adjustsFontSizeToFit).toBe(true);
+    expect(secili.props.minimumFontScale).toBe(0.7);
   });
 });
 
