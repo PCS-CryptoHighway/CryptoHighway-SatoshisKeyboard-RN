@@ -31,6 +31,7 @@ import { SkBosKok } from './SkBosKok';
 import { cipIcerideAcilir } from './SkRaySatiri';
 import { KAPSUL } from './SkAltNavigator';
 import { ray, type SkDunyaAdi } from './sozlesme';
+import { kapilariTazele } from './kapi';
 
 /** iOS `SKSaatSeridi.tepe` — gradyanın tepe alfası (Instagram kaydı, ölçüldü). */
 export const SAAT_SERIDI_TEPE = 0.55;
@@ -42,6 +43,9 @@ const AnimatedView = Animated.View;
 export const SkKabuk: React.FC<Props> = ({ dunya, kokeDon }) => {
   const r = rdl();
   const insets = useSafeAreaInsets();
+  // Ray kökte görünür: sunucu kapıları kök belirişinde bir kez okunur (iOS
+  // `SKKokKatmani.kokGorundu` → `SKKapiDurumu.ortak.tazele()`; her kaynak kendi freniyle).
+  React.useEffect(() => { kapilariTazele(); }, []);
   const pilDegeri = useSkDurum(s => s.pilDegeri(dunya));
   const rayCipi = useSkDurum(s => s.rayCipi[dunya]);
   const ofset = SkKaydirma.ustOfset(dunya);

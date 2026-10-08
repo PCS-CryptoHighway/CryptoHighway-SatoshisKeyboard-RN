@@ -98,8 +98,8 @@ afterEach(() => {
   useSkDurum.setState({ cekmeceAcik: false });
 });
 
-test('kapı tablosu = iOS SKCipKapisi.kapi (kapsam dört yol); kapısız hedef hiç kapalı değil', () => {
-  expect(CIP_KAPISI).toEqual({ orders: 'orders', liveEvents: 'liveEvents', vip: 'vip', dailyQuests: 'gunlukGorevler' });
+test('kapı tablosu = iOS SKCipKapisi.kapi (bu dilimin dört yolu; dokuzun tamamı kalan-kapilar.test); kapısız hedef hiç kapalı değil', () => {
+  expect(CIP_KAPISI).toMatchObject({ orders: 'orders', liveEvents: 'liveEvents', vip: 'vip', dailyQuests: 'gunlukGorevler' });
   const hepsi = olc({});
   expect(kapiKapali({ tur: 'yol', yol: 'streakHub' } as never, hepsi)).toBe(false);
   expect(kapiKapali({ tur: 'kok' } as never, hepsi)).toBe(false);
@@ -107,11 +107,13 @@ test('kapı tablosu = iOS SKCipKapisi.kapi (kapsam dört yol); kapısız hedef h
 });
 
 test('olc: okunmamış (undefined) ve available:false KAPALI; yalnız available:true açık', () => {
-  expect([...olc({})].sort()).toEqual(['gunlukGorevler', 'liveEvents', 'orders', 'vip']);
-  expect(olc({ orders: { available: false }, takvim: { available: false } as never, vip: { available: false } as never,
-    quest: { available: false } as never }).size).toBe(4);
-  expect(olc({ orders: { available: true } as never, takvim: { available: true } as never, vip: { available: true } as never,
-    quest: { available: true, serverNow: 'x' } as never }).size).toBe(0);
+  const DORT = ['gunlukGorevler', 'liveEvents', 'orders', 'vip'] as const;
+  const bu = (k: Set<string>) => DORT.filter(g => k.has(g));
+  expect(bu(olc({}))).toEqual([...DORT]);
+  expect(bu(olc({ orders: { available: false }, takvim: { available: false } as never, vip: { available: false } as never,
+    quest: { available: false } as never }))).toEqual([...DORT]);
+  expect(bu(olc({ orders: { available: true } as never, takvim: { available: true } as never, vip: { available: true } as never,
+    quest: { available: true, serverNow: 'x' } as never }))).toEqual([]);
 });
 
 test('okunmamış (sunucu cevap vermedi): dört satır KAPALI — soluk, CLOSED rozeti, › yok, basılmaz', async () => {
@@ -130,8 +132,9 @@ test('okunmamış (sunucu cevap vermedi): dört satır KAPALI — soluk, CLOSED 
       expect(etiket.renk).toBe(t.soluk);
     }
   }
-  // Kapısız satırlar etkilenmez: açık, rozetsiz, ›.
-  for (const ad of ['STREAK', 'BOARDS', 'HIGHWAY PASS']) {
+  // Kapısız satırlar etkilenmez: açık, rozetsiz, ›. (HIGHWAY PASS RN-kapi-2'de kapılandı → DAILY CHALLENGE.)
+  for (const ad of ['STREAK', 'BOARDS', 'DAILY CHALLENGE']) {
+    expect([ad, satirlar(r, ad).length > 0]).toEqual([ad, true]);
     for (const s of satirlar(r, ad)) {
       expect(s.props.disabled).toBeFalsy();
       expect(rozetVar(s)).toBe(false);

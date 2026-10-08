@@ -18,6 +18,12 @@
  *   · `yol` (öteki) — ekran İTİLİR. RN'de gerçek ekranı olan CH çipleri bugün
  *     itilir (iOS onları da içeride açar) → A-12 (DURUM'da bilinen fark).
  *
+ * ═══ SUNUCU KAPISI KAPALI ÇİP (iOS `SKRaySatiri.cipDugmesi` · I4-K2) ═══
+ * Çip YERİNDE durur (eksiltme yasak), `solukIkincil` çizilir ve basılabilir
+ * kalır — SESSİZ DEĞİL: basınca gitmez, nedenini söyler (`kapaliSoyle`:
+ * uyarı haptiği + tost "Closed on the server right now"; iOS `.showInAppToast`
+ * → RN `SheetAPI` notice). Kapılar `kapi.ts`.
+ *
  * ═══ PRO PİYASA PİLİ (iOS M1-E · E-2) ═══
  * Pil seçili COIN'in piyasalarını gösterir: BTC · ETH/PAXG · SOL/KEY. Coin
  * tekrar basışla döner; pil yalnız piyasayı seçer, kök değişmez.
@@ -30,6 +36,9 @@ import { OLCU, rdl } from './tema';
 import { skT } from './dil';
 import { his } from './his';
 import { useSkDurum } from './durum';
+import { kabukMetin } from './kabukMetin';
+import { kapiKapali, useKapaliKapilar } from './kapi';
+import { SheetAPI } from '../../store/sheetStore';
 import {
   PRO_COINLER, cipDilAnahtari, dunyaPili, icindeAcilir, pilDilAnahtari, proCoinBul, ray,
   type SkCip, type SkDunyaAdi,
@@ -94,6 +103,7 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
   const cipSec = useSkDurum(s => s.cipSec);
   const pil = dunyaPili(d, proCoin);
   const cipler = ray(d, pilDegeri);
+  const kapalilar = useKapaliKapilar();
 
   const cipGit = (cip: SkCip) => {
     if (cip.hedef.tur === 'kok') {
@@ -105,6 +115,15 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
     } else if (cip.hedef.tur === 'yol') {
       yolYurut(cip.hedef.yol, navigation as never);
     }
+  };
+  /** Kapısı kapalı çipin cevabı — çipin adı + "şu an sunucuda kapalı" (iOS `kapaliSoyle`). */
+  const kapaliSoyle = (cip: SkCip) => {
+    his('uyari');
+    SheetAPI.open(
+      'notice',
+      { title: skT(cipDilAnahtari(cip), cip.ad), message: kabukMetin('kabuk.kapi.ipucu'), autoDismissMs: 4000 },
+      { allowBackdropClose: true },
+    );
   };
   /** Pil dokunuşu: rayı değiştirir ve o rayın köküne gider. Pro'da yalnız piyasayı seçer. */
   const secim = (anahtar: string) => {
@@ -144,16 +163,18 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
         <View style={[styles.ayrac, { backgroundColor: r.cizgi }]} />
         {cipler.filter(cipCizilirMi).map(cip => {
           const etkin = cip.ad === etkinCip;
+          const kapali = kapiKapali(cip.hedef, kapalilar);
           return (
             <Pressable
               key={cip.ad}
               testID={`sk-cip-${cip.ad}`}
               accessibilityRole="button"
               accessibilityState={{ selected: etkin }}
-              onPress={() => { his('light'); cipGit(cip); }}
+              accessibilityValue={{ text: kapali ? kabukMetin('kabuk.kapi.ipucu') : undefined }}
+              onPress={() => { if (kapali) kapaliSoyle(cip); else { his('light'); cipGit(cip); } }}
               style={[styles.cip, etkin && { backgroundColor: r.vurgu10 }]}
             >
-              <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : r.soluk} tekSatir>
+              <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk} tekSatir>
                 {skT(cipDilAnahtari(cip), cip.ad)}
               </SkYazi>
             </Pressable>
