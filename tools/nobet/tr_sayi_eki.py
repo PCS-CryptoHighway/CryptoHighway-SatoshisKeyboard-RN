@@ -5,8 +5,8 @@ TR şablonları eki sabit yazıyordu: "GÜN %d'İ AL" 3 için "3'İ" basıyordu 
 Kural tek yardımcıda: `src/sk/sayi/turkceSayiEki.ts` (iOS `TurkceSayiEki.swift` birebir). Şablonlar değişmez
 (i18n anahtar ekleme yok); yazılı ek yalnız EK TÜRÜNÜ söyler, biçim argümana göre yeniden kurulur.
 
-  S1 TABLO — `src/sk/sayi/__tests__/turkceSayiEki.test.ts` (iOS probe 63 satır + çoğul yolu = 64 iddia) ve
-     `kapilar.test.ts` (canlı şablonlar gerçek kapılardan) jest ile KOŞAR, 0 düşen; tablo ≥ 63 satır.
+  S1 TABLO — `src/sk/sayi/__tests__/turkceSayiEki.test.ts` (iOS probe 85 satır + çoğul yolu = 86 iddia; RN Blok 120 ← iOS Blok 117 1c68141c) ve
+     `kapilar.test.ts` (canlı şablonlar gerçek kapılardan) jest ile KOŞAR, 0 düşen; tablo ≥ 85 satır.
   S2 ÇAĞRI YOLU — `src/` (testler hariç) içinde `%d` / `%@` / `%n$d` yer tutucusunu `.replace(` ile dolduran
      her biçim kapısı, şablonu önce `sayiEkiDuzelt(` ile geçirir (aynı satır ya da önceki 6 satır).
   S3 TANINAN EK — RN TR tablolarındaki (`src/**/tr.json` · `*.tr.json`) her sayı+ek yardımcının ailelerinden:
@@ -27,7 +27,7 @@ from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar  # no
 YARDIMCI = "src/sk/sayi/turkceSayiEki.ts"
 TABLO_TESTI = "src/sk/sayi/__tests__/turkceSayiEki.test.ts"
 KAPI_TESTI = "src/sk/sayi/__tests__/kapilar.test.ts"
-EN_AZ_SABLON, EN_AZ_TABLO, EN_AZ_KAPI, EN_AZ_IDDIA = 10, 4, 15, 63
+EN_AZ_SABLON, EN_AZ_TABLO, EN_AZ_KAPI, EN_AZ_IDDIA = 10, 4, 15, 85
 
 HARF = "A-Za-zÇĞİÖŞÜçğıöşü"
 SPEC = re.compile(r"%%|%(?:\d+\$)?[-+ 0#']*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j)?[@dDiuUxXoOfFeEgGcCsSpaA]")

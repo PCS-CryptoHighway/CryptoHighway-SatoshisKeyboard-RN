@@ -1,7 +1,7 @@
 /**
- * TR SAYI EKİ TABLOSU — iOS `tools/i18n/tr_sayi_eki_probe.swift` (a97b2142, Blok 106) BİREBİR:
+ * TR SAYI EKİ TABLOSU — iOS `tools/i18n/tr_sayi_eki_probe.swift` (1c68141c, Blok 117; ilk hâli a97b2142, Blok 106) BİREBİR:
  * her satır canlı TR şablonu (ya da yapısı) + gerçek argüman → oyuncunun okuyacağı metin.
- * 63 + 1 (çoğul yolu) = 64 iddia. Nöbet `tools/nobet/tr_sayi_eki.py` S1 bu dosyayı koşar ve sayar.
+ * 85 + 1 (çoğul yolu) = 86 iddia (RN Blok 120: ondalık + -ki 22 satır, `fight.bout.answered` konumlu sıra 4 satır). Nöbet `tools/nobet/tr_sayi_eki.py` S1 bu dosyayı koşar ve sayar.
  */
 import { sayiEkiBicimle, ciktiyiDuzelt } from '../turkceSayiEki';
 
@@ -58,10 +58,10 @@ const TABLO: Iddia[] = [
   ["%2$d parçanın %1$d'i kuruldu.", [6, 9], "9 parçanın 6'sı kuruldu."],
   ["%1$@: bugün %3$d hakkın %2$d'i", ["Arena", 2, 5], "Arena: bugün 5 hakkın 2'si"],
   // İyelik + yönelme (-(s)InA) — fight.bout.answered
-  ["%d vuruşun %d'ine karşılık verdin.", [5, 2], "5 vuruşun 2'sine karşılık verdin."],
-  ["%d vuruşun %d'ine karşılık verdin.", [5, 3], "5 vuruşun 3'üne karşılık verdin."],
-  ["%d vuruşun %d'ine karşılık verdin.", [9, 6], "9 vuruşun 6'sına karşılık verdin."],
-  ["%d vuruşun %d'ine karşılık verdin.", [9, 9], "9 vuruşun 9'una karşılık verdin."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin.", [2, 5], "5 vuruşun 2'sine karşılık verdin."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin.", [3, 5], "5 vuruşun 3'üne karşılık verdin."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin.", [6, 9], "9 vuruşun 6'sına karşılık verdin."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin.", [9, 9], "9 vuruşun 9'una karşılık verdin."],
   // Metin argümanı — saat (streak.dayBoundary), ay + yıl (subs.tenure.dayOne), yüzde (sk.ajan.likMesafesi)
   ["Gün %@'te kapanır", ["03:00"], "Gün 03:00'te kapanır"],
   ["Gün %@'te kapanır", ["21:00"], "Gün 21:00'de kapanır"],
@@ -73,6 +73,30 @@ const TABLO: Iddia[] = [
   ["%%1'lik hareket marjın %%%@'si.", ["10"], "%1'lik hareket marjın %10'u."],
   ["%%1'lik hareket marjın %%%@'si.", ["2,5"], "%1'lik hareket marjın %2,5'i."],
   ["%%1'lik hareket marjın %%%@'si.", ["1.000"], "%1'lik hareket marjın %1.000'i."],
+  // Ondalık (iOS Blok 117): virgülden sonrası KENDİ sayısı — "1,00" sıfır, "2,50" elli; nokta binlik.
+  ["%@'den sonra", ["1,00"], "1,00'dan sonra"],
+  ["%@'den sonra", ["2,00"], "2,00'dan sonra"],
+  ["%@'den sonra", ["0,00"], "0,00'dan sonra"],
+  ["%@'den sonra", ["2,50"], "2,50'den sonra"],
+  ["%@'den sonra", ["1,05"], "1,05'ten sonra"],
+  ["%@'den sonra", ["3,10"], "3,10'dan sonra"],
+  ["%@'den sonra", ["12,5"], "12,5'ten sonra"],
+  ["%@'den sonra", ["1.000,00"], "1.000,00'dan sonra"],
+  ["%@'den sonra", ["1.000,40"], "1.000,40'tan sonra"],
+  ["%%%@'si", ["2,00"], "%2,00'ı"],
+  ["%%%@'si", ["0,25"], "%0,25'i"],
+  // -ki ünlü uyumuna girmez (iOS Blok 117): bulunma + ki, ilgi + ki; arkasındaki ek ki'nin i'sine uyar.
+  ["%d'deki", [0], "0'daki"],
+  ["%d'deki", [6], "6'daki"],
+  ["%d'deki", [10], "10'daki"],
+  ["%d'deki", [3], "3'teki"],
+  ["%d'deki", [1000], "1000'deki"],
+  ["%d'DEKİ", [6], "6'DAKİ"],
+  ["%d'dekiler", [6], "6'dakiler"],
+  ["%d'inki", [5], "5'inki"],
+  ["%d'inki", [2], "2'ninki"],
+  ["%d'inki", [6], "6'nınki"],
+  ["%d'inki", [3], "3'ünki"],
   // İşaret ve sözcük
   ["GÜN %d'İ AL", [-3], "GÜN -3'Ü AL"],
   ["%@'den beri", ["Ekim"], "Ekim'den beri"],
@@ -102,7 +126,7 @@ describe('TR sayı eki — iOS tablosu', () => {
       ciktiyiDuzelt("Pro yerini 12 gün tutuyor — Mayıs 2026'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ['Pro', 12, 'Mayıs 2026'], 'tr'),
     ).toBe("Pro yerini 12 gün tutuyor — Mayıs 2026'dan beri.");
   });
-  it('tablo boyu iOS ile aynı (63 + çoğul = 64)', () => {
-    expect(TABLO.length).toBe(63);
+  it('tablo boyu iOS ile aynı (85 + çoğul = 86; iOS 1c68141c probe)', () => {
+    expect(TABLO.length).toBe(85);
   });
 });
