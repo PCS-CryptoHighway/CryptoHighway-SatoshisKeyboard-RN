@@ -42,8 +42,10 @@ Blok 97 (RN-gunluk-duvar) — Daily Challenge + Daily Return:
       bağlama sheet'ini açar, bağlanınca durum yeniden okunur. Ortak bileşen
       `src/sk/hesap/SkOdulDuvari.tsx` R2/R3 ölçüsünde (rol · light → bağlama · ikon ·
       tek metin · › · basış I2 · çerçeve amber %60)
-  R6  Daily Return: RN `src`de `/daily-return/home` okuyan yoksa duvar beklenmez
-      (sahne RN'de yok — ayrı dilim); okuyan çıkarsa `kaynak="daily_return"` duvarı şart
+  R6  Daily Return (Blok 100 bağladı): iOS I7 duvarı var → RN `/daily-return/home`
+      OKUR (servis) ve sahne CTA'sı I7 sırasıyla: toplanabilir → CLAIM ·
+      `donusBaglamaGerekli` → `<SkOdulDuvari kaynak="daily_return">` · değilse alındı;
+      bağlama sheet'i sahnede, bağlanınca ev yeniden okunur
 """
 import os
 import re
@@ -174,11 +176,16 @@ kural(re.search(r"<SkHesapBaglaSheet[\s\S]{0,300}?baglandi=\{[\s\S]{0,160}?durum
 okuyan = subprocess.run(["grep", "-rl", "--include=*.ts", "--include=*.tsx", "/daily-return/home", os.path.join(KOK, "src")],
                         capture_output=True, text=True).stdout.split()
 okuyan = [y for y in okuyan if "__contract__" not in y and "__tests__" not in y]
-if okuyan:
-    donus = subprocess.run(["grep", "-rl", 'kaynak="daily_return"', os.path.join(KOK, "src")], capture_output=True, text=True).stdout.strip()
-    kural(donus != "", "R6-donus-duvari", ",".join(os.path.relpath(y, KOK) for y in okuyan))
+kural(okuyan, "R6-okuyan", "src (/daily-return/home)")
+SAHNE = "src/sk/ekranlar/gunlukDonus/GunlukDonusSahnesi.tsx"
+sahne = rn(SAHNE) if os.path.isfile(os.path.join(KOK, SAHNE)) else ""
+DUVAR_GD = '<SkOdulDuvari kaynak="daily_return" ac={hesapBaglaAc} />'
+kural(sahne.count(DUVAR_GD) == 1, "R6-tek-duvar", SAHNE)
+kural(re.search(r"donusToplanabilir\(bugun\) \? \([\s\S]{0,1500}?\) : donusBaglamaGerekli\(bugun\) \? \(\s*" + re.escape(DUVAR_GD) + r"\s*\) : \(\s*<AlindiSatiri", sahne),
+      "R6-sira", SAHNE)
+kural(re.search(r"<SkHesapBaglaSheet[\s\S]{0,300}?baglandi=\{[\s\S]{0,160}?fetch\(\)", sahne), "R6-sheet-sonra-ev", SAHNE)
 
 if kirmizi:
     print("\n".join(f"   {k}" for k in kirmizi))
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} kural kırmızı (iOS {IOS_REF})")
-bitir(YESIL, f"{AD}: ödül duvarı rolü iOS {IOS_REF} birebir (HighwayPass misafir kartı · görev · seri · günlük meydan okuma ×2; Daily Return sahnesi RN'de yok — ayrı dilim; light his → bağlama · ikon · tek metin · › · basış {OLCEK})")
+bitir(YESIL, f"{AD}: ödül duvarı rolü iOS {IOS_REF} birebir (HighwayPass misafir kartı · görev · seri · günlük meydan okuma ×2 · Daily Return sahne CTA'sı; light his → bağlama · ikon · tek metin · › · basış {OLCEK})")
