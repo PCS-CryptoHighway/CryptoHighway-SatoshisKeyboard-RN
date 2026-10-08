@@ -12,6 +12,10 @@
 # Kullanım: tools/nobetler.sh [--siki] [--hizli]   (--hizli: tsc/eslint/jest atlanır)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
+# Kanca (worktree'de) GIT_DIR'i alt süreçlere verir; `git -C ../Server|../IOS`
+# okumaları o zaman RN deposuna gider ve kardeş kaynağı "yok" görünür (sahte
+# 🔴/⚪, 2026-10-08 ölçüldü). Kök bulundu, cwd yeter: değişkenler temizlenir.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR
 
 SIKI=0; HIZLI=0
 for a in "$@"; do
