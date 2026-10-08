@@ -113,7 +113,7 @@ def y5(yol, metin):
 
 
 # Y6 — CH P1X defteri (RN-p1x-ch). Fiyat alanları (entryPrice, markPrice, …) gerçek $'dır, P1X değil.
-P1X_ALAN = re.compile(r"\b(?:usdBalance|usdReserved|marginUsd|sizeUsd|pnlUsd|projectedUsd|unrealizedPnlUsd|balanceUsd|marketAvailableUsd)\b|\bcuzdanBakiyesi\(")
+P1X_ALAN = re.compile(r"(?<!formatted\.)\b(?:usdBalance|usdReserved|marginUsd|sizeUsd|pnlUsd|projectedUsd|unrealizedPnlUsd|balanceUsd|marketAvailableUsd)\b|\bcuzdanBakiyesi\(")
 P1X_YARDIMCI = re.compile(r"\bp1x[A-Z]\w*\(")
 DOLAR_YAZI = re.compile(r"""['"]\$['"]|\$\$\{|`\$\{|(?<![=\w'"])USD\b(?!['"])""")
 SAYI_BICIM = re.compile(r"\b(?:formatNumberShort|formatSmartPrice|formatBalance|formatNumberWithSeparators|formatPrice|toFixed)\b|\bbilinenMetin\(")
@@ -124,6 +124,10 @@ P1X_KOKLER = ("src/screens/", "src/components/", "src/hook/")
 P1X_DOSYALARI = [
     "src/components/SubHeader/index.tsx",
     "src/components/LivePnLBadge.tsx",
+    "src/components/StaticPnLBadge.tsx",
+    "src/components/TradeCard/TradeCard.tsx",
+    "src/components/TradeCard/PositionCard.tsx",
+    "src/components/TradeCard/OrderCard.tsx",
     "src/screens/ActivityScreen/components/ActivityHeader/index.tsx",
     "src/screens/ActivityScreen/components/AccountInfo/index.tsx",
     "src/screens/Profiles/WalletScreen/index.tsx",
@@ -132,13 +136,20 @@ P1X_DOSYALARI = [
     "src/screens/CreateOrderScreen/components/OrderSummaryRow.tsx",
     "src/screens/MarketScreen/Action/index.tsx",
     "src/screens/MarketScreen/Action/MarginInput.tsx",
-    "src/screens/MarketScreen/Trades/TradeList.tsx",
+    "src/screens/MarketScreen/Trades/OrderBody.tsx",
+    "src/screens/MarketScreen/Trades/PositionBody.tsx",
+    "src/screens/MarketScreen/Trades/TradeBody.tsx",
     "src/screens/TerminalScreen/components/TradeCards/PositionCard/usePositionCard.ts",
     "src/screens/TerminalScreen/components/TradeCards/HistoryCard/useHistoryCard.ts",
     "src/screens/TerminalScreen/components/TradeCards/OrderCard/useOrderCard.ts",
+    "src/screens/TerminalScreen/components/TradeCards/SignalCard/useSignalCard.ts",
     "src/screens/TerminalScreen/Contents/CryptoContent/components/UPnlBar/index.tsx",
+    "src/screens/TerminalScreen/Contents/CryptoContent/components/RealizeSheet/index.tsx",
     "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/PayAsset.tsx",
     "src/screens/TerminalScreen/Contents/CaravanContent/components/CaravanHeader.tsx",
+    "src/screens/Admin/Users/UserDetailScreen.tsx",
+    "src/screens/PnlAnalysis/index.tsx",
+    "src/screens/RefinementScreen/components/RefinementStats.tsx",
 ]
 # Kapı: bakiye/teminat KARŞILAŞTIRMASI ya da üst sınır — oyuncuya basılmaz (gerekçe satırda).
 P1X_KAPI = [
@@ -165,7 +176,7 @@ def y6(yol, metin):
         for no, satir in enumerate(satirlar, 1):
             if DOSYA_DOLAR.search(satir) and not FIYAT.search(FIYAT_BICIMCI.sub("", satir)) and not P1X_YARDIMCI.search(satir):
                 isabet.append((yol, no, "p1x_dosyasi_dolar"))
-        if not re.search(r"\bp1x[A-Z]\w*\b[^;]*from\s+'[./]*(?:sk/)?para/sanalDolar'|from\s+'[^']*sk/para/sanalDolar'", metin, re.S):
+        if not re.search(r"from\s+'[^']*sk/para/(?:sanalDolar|p1xGirdi)'", metin):
             isabet.append((yol, 0, "p1x_yardimcisi_yok"))
     return isabet
 
@@ -226,6 +237,8 @@ MUTASYONLAR = [
     (y6, "src/screens/W/index.tsx", "entryPrice: '$' + formatSmartPrice(position.entryPrice),", set()),
     (y6, "src/screens/W/index.tsx", "export type P = { marginUsd: string; sizeUsd: string };", set()),
     (y6, "src/screens/W/index.tsx", "const pnl = Number(trade.pnlUsd) || 0;", set()),
+    (y6, "src/screens/W/index.tsx", "message: `PnL: ${formatted.pnlUsd} (${formatted.pnlPercent})`,", set()),
+    (y6, P1X_DOSYALARI[0], "import { useP1xGirdi } from '../../../sk/para/p1xGirdi';", set()),
     (y6, "src/sk/W/index.tsx", "value: '$' + formatNumberShort(position.marginUsd),", set()),
     (y6, "src/screens/MarketScreen/Action/MarginCard.tsx", "const s = getActiveDisplayBalance(data, 'MARKET');", set()),
     (y6, "src/screens/MarketScreen/Action/MarginCard.tsx", "<Text>{getActiveDisplayBalance(data, 'MARKET')} USD</Text>", set()),

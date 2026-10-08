@@ -18,7 +18,9 @@ import { SheetAPI } from '../../store/sheetStore';
 import { useClosePosition } from '../../hook/market/market.hook';
 import styles from './styles';
 import { formatSmartPrice } from '../../utils/formatter';
-import { formatNumberShort } from '../../utils/price';
+// Size, Net Value ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
+// → `p1xKisa`; fiyatlar gerçek $ (aynen).
+import { p1xKisa } from '../../sk/para/sanalDolar';
 import { useCalculatedPnL } from '../../hook/useCalculatedPnl';
 import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
@@ -204,8 +206,7 @@ const PositionCardSummaryBody = React.memo(
     );
     const pnlColor = isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell;
     const sign = isProfit ? '+' : '-';
-    const shortValue = formatNumberShort(Math.abs(pnl));
-    const displayPnl = `${sign}$${shortValue}`;
+    const displayPnl = sign + p1xKisa(Math.abs(pnl), seciliParaDili());
     return (
       <View style={[styles.headerRow]}>
         <Pressable
@@ -289,12 +290,12 @@ const PositionCardBody = React.memo(
       <View style={styles.bodyContainer}>
         <InfoRow
           label="Size"
-          value={'$' + formatNumberShort(size)}
+          value={p1xKisa(size, seciliParaDili())}
           color={theme.colors.onBackground}
         />
         <InfoRow
           label="Net Value"
-          value={'$' + formatNumberShort(netValue)}
+          value={p1xKisa(netValue, seciliParaDili())}
           color={'yellow'}
         />
         <InfoRow

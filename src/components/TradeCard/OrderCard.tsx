@@ -10,7 +10,9 @@ import { useTranslation } from 'react-i18next';
 import { SheetAPI } from '../../store/sheetStore';
 import { TpSlBody } from '../Sheet/TpSlBody';
 import { moderateScale } from '../../utils/metrics';
-import { formatNumberShort } from '../../utils/price';
+// Size, Net Value ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
+// → `p1xKisa`; fiyatlar gerçek $ (aynen).
+import { p1xKisa } from '../../sk/para/sanalDolar';
 import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
 
 const OrderCard: React.FC<IOrderTradeCardProps> = ({
@@ -116,12 +118,12 @@ const OrderCardBody = React.memo(
       <View style={styles.bodyContainer}>
         <InfoRow
           label="Size"
-          value={'$' + formatNumberShort(size)}
+          value={p1xKisa(size, seciliParaDili())}
           color={theme.colors.onBackground}
         />
         <InfoRow
           label="Net Value"
-          value={'$' + formatNumberShort(netValue)}
+          value={p1xKisa(netValue, seciliParaDili())}
           color={'yellow'}
         />
         <InfoRow

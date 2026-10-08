@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { moderateScale } from '../utils/metrics';
-import { formatNumberShort } from '../utils/price';
+// PnL P1X defteridir (100 P1X = $1) → `p1xKisa`.
+import { p1xKisa } from '../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../sk/sayi/sayi';
 
 type StaticPnLBadgeProps = {
@@ -34,7 +35,7 @@ export const StaticPnLBadge = ({ pnl, margin }: StaticPnLBadgeProps) => {
   return (
     <View style={styles.container}>
       <Text style={[styles.pnlText, { color }]}>
-        {'$' + formatNumberShort(formattedPnl)}
+        {p1xKisa(formattedPnl, dil)}
       </Text>
       <View
         style={[

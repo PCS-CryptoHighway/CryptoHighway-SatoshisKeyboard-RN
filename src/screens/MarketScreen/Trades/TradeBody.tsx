@@ -1,6 +1,8 @@
 import { View } from 'react-native';
 import { useBaseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { formatSmartPrice } from '../../../utils/formatter';
+// Size ve Net Value P1X defteridir (100 P1X = $1) → `p1xMetni`; fiyatlar gerçek $.
+import { p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 type TradeBodyProps = {
   size: string;
@@ -52,9 +54,9 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
     <View style={baseTradeCardStyles.block}>
       <InfoRow
         label={'Size ' + leverage + 'X'}
-        value={'$' + formatSmartPrice(size)}
+        value={p1xMetni(size, seciliParaDili())}
       />
-      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
+      <InfoRow label="Net Value" value={p1xMetni(marginUsd, seciliParaDili())} />
     </View>
   );
 };

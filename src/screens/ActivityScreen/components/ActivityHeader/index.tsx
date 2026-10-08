@@ -21,6 +21,7 @@ import { ITEM_CODES } from '../../../../constants/items';
 import { useUnrealizedPnl } from '../../../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../../../utils/price';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../../sk/sifir/yokluk';
+import { p1xKisa, seciliParaDili } from '../../../../sk/para/sanalDolar';
 import React, { useMemo } from 'react';
 
 const BadgeDot = () => {
@@ -115,13 +116,14 @@ const CurrencyIndicator = () => {
 
   const usdText = isWalletLoading
     ? '...'
-    : bilinenMetin(cuzdanBakiyesi(wallet), formatBalance);
+    : bilinenMetin(cuzdanBakiyesi(wallet), b => p1xKisa(b, seciliParaDili()));
+  // Bakiye ve projected P1X defteridir (100 P1X = $1) → `p1xKisa`, ham sayı $ diye basılmaz.
   // Okunamazsa 0 değil (RN-okunamaz): okunmadı "—", Gold satırı yok (null) gerçek 0.
   const goldText = isGoldLoading
     ? '...'
     : bilinenMetin(kalemMiktari(goldItem), q => formatBalance(String(q)));
   const projectedText =
-    hasPositions && projectedUsd ? formatBalance(projectedUsd) : '-';
+    hasPositions && projectedUsd ? p1xKisa(projectedUsd, seciliParaDili()) : '-';
 
   // Signal-matching uPNL color: #00B37A positive, #FB2C36 negative
   const upnlColor = useMemo(() => {

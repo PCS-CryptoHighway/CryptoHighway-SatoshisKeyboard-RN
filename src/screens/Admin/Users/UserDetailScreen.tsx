@@ -21,6 +21,8 @@ import {
 } from '../../../utils/metrics';
 import { AdminUserDetail, AdminWallet } from './types';
 import { fromMemoryCore } from '../../../services/profile/wallet.wire';
+// Cüzdan P1X defteridir (100 P1X = $1); araç ekranı EN (KARAR 23 b) → sanal $ metni.
+import { p1xMetni } from '../../../sk/para/sanalDolar';
 
 const UserDetailScreen = () => {
   const r = useRenk();
@@ -179,11 +181,11 @@ const UserDetailScreen = () => {
             <>
               <DetailRow
                 label="Balance"
-                value={`${wallet.usdBalance} USD`}
+                value={p1xMetni(wallet.usdBalance, 'en')}
               />
               <DetailRow
                 label="Reserved"
-                value={`${wallet.usdReserved} USD`}
+                value={p1xMetni(wallet.usdReserved, 'en')}
               />
               <DetailRow label="Mode" value={wallet.mode} />
             </>

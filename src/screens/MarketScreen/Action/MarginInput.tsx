@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import { View, TextInput, Text, StyleSheet } from 'react-native';
 import {
   horizontalScale,
@@ -7,24 +7,8 @@ import {
 } from '../../../utils/metrics';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
-import { formatNumberShort } from '../../../utils/price';
+import { useP1xGirdi } from '../../../sk/para/p1xGirdi';
 import { kurEtiketi } from '../../../sk/para/kurAdi';
-
-const MAX_MARGIN_DIGITS = 12;
-
-// --- Helper Functions ---
-
-const sanitizeMarginInput = (text: string) => {
-  if (!text) return '';
-  // Remove everything except numbers (Integer only usually for margin)
-  // If you need decimals for margin, change regex to /[^0-9.]/g
-  const normalized = text.replace(/[^0-9]/g, '');
-
-  // Remove leading zeros
-  const noLeadingZero = normalized.replace(/^0+(?=\d)/, '');
-
-  return noLeadingZero.slice(0, MAX_MARGIN_DIGITS);
-};
 
 // --- Component ---
 
@@ -40,25 +24,8 @@ const MarginInput = ({
   currency = 'USD',
 }: MarginInputProps) => {
   const r = useRenk();
-  const [isFocused, setIsFocused] = useState(false);
-
-  const displayValue = useMemo(() => {
-    if (!value) return '';
-
-    // While typing, show raw number
-    if (isFocused) return value;
-
-    // When blurred, try to show "Short Format" (e.g. 1.2k, 5M)
-    const numValue = Number(value);
-    if (!Number.isFinite(numValue)) return value;
-
-    return formatNumberShort(numValue);
-  }, [value, isFocused]);
-
-  const handleChange = (text: string) => {
-    const sanitized = sanitizeMarginInput(text);
-    onChange(sanitized);
-  };
+  // `value` P1X defteridir (100 P1X = $1); oyuncu sanal $ yazar ve okur (`useP1xGirdi`).
+  const girdi = useP1xGirdi(value, onChange);
 
   return (
     <View
@@ -68,11 +35,7 @@ const MarginInput = ({
       ]}
     >
       <TextInput
-        value={displayValue}
-        onChangeText={handleChange}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        keyboardType="number-pad"
+        {...girdi}
         style={[styles.input, { color: r('metin', K.white2) }]}
       />
 

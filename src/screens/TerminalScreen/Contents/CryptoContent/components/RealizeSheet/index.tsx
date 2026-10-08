@@ -24,18 +24,16 @@ import {
   type RenkFn,
 } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
+import { p1xIsaretli, p1xMetni, seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 
 const getPnlColor = (pnl: number, r: RenkFn) => {
   if (pnl === 0) return r('soluk', K.aFFFFFF_50);
   return pnl > 0 ? r('kazanc', K.success) : r('zarar', K.hFF3B30);
 };
 
-const formatPnl = (pnl: number): string => {
-  if (pnl === 0) return '$0.00';
-  const abs = Math.abs(pnl);
-  const sign = pnl > 0 ? '+' : '-';
-  return `${sign}$${abs.toFixed(2)}`;
-};
+// uPNL equity akışından gelir ve P1X defteridir (`equity.wire.ts`; 100 P1X = $1).
+const formatPnl = (pnl: number): string =>
+  pnl === 0 ? p1xMetni(0, seciliParaDili()) : p1xIsaretli(pnl, seciliParaDili());
 
 // ── Props ────────────────────────────────────────────────
 interface RealizeSheetProps {

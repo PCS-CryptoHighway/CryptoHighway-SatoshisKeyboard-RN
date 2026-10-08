@@ -14,6 +14,7 @@ import { useTerminalStore, formatQuantity } from '../../../../store/terminalStor
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useEffect, useMemo } from 'react';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { p1xMetni, seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 
 /**
@@ -54,12 +55,8 @@ const PayAsset = () => {
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,
-          balance: bilinenMetin(usdBalance, b =>
-            parseFloat(b).toLocaleString('en-US', {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            }),
-          ),
+          // Bakiye P1X defteridir (100 P1X = $1) → `p1xMetni`, ham sayı $ diye basılmaz.
+          balance: bilinenMetin(usdBalance, b => p1xMetni(b, seciliParaDili())),
         };
       } else {
         // ITEM quote - quoteItem bilgisi

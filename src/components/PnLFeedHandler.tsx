@@ -4,6 +4,7 @@ import {
   emitPnlUpdate,
   emitEquityUpdate,
 } from '../services/market/pnl.registry';
+import { equityFromWire } from '../services/market/equity.wire';
 import {
   PnlUpdatePayload,
   WSMessageOut,
@@ -58,13 +59,10 @@ export const PnLFeedHandler = () => {
       }
 
       if (msg.type === 'equityUpdate') {
-        const payload = msg.payload as EquityUpdatePayload;
-        if (payload) {
-          emitEquityUpdate({
-            balanceUsd: String(payload.balanceUsd),
-            projectedUsd: String(payload.projectedUsd),
-            unrealizedPnlUsd: String(payload.unrealizedPnlUsd),
-          });
+        // Sunucu adları P1X (`equity.wire.ts`); okunamayan yük yayılmaz.
+        const equity = equityFromWire(msg.payload as EquityUpdatePayload);
+        if (equity) {
+          emitEquityUpdate(equity);
         }
       }
     });

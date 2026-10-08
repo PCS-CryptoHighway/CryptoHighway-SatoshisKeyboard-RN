@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ITrades } from '../../../../../services/market/market.types';
 import { formatSmartPrice } from '../../../../../utils/formatter';
-import { formatNumberShort } from '../../../../../utils/price';
+import { p1xKisa, p1xIsaretli } from '../../../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 const CLOSE_REASON_LABELS: Record<string, string> = {
@@ -26,6 +26,8 @@ export function useHistoryCard(id: string) {
   }, [id, queryClient]);
 
   const dil = seciliParaDili();
+  // Teminat, boyut ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
+  // → `p1xKisa`/`p1xIsaretli`; fiyatlar gerçek $ (aynen).
   const formatted = useMemo(() => {
     if (!trade) return null;
 
@@ -36,11 +38,11 @@ export function useHistoryCard(id: string) {
     const isProfit = pnl >= 0;
 
     return {
-      value: '$' + formatNumberShort(trade.marginUsd),
+      value: p1xKisa(trade.marginUsd, dil),
       entryPrice: '$' + formatSmartPrice(trade.entryPrice),
       closePrice: '$' + formatSmartPrice(trade.closePrice),
-      size: '$' + formatNumberShort(trade.sizeUsd),
-      pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
+      size: p1xKisa(trade.sizeUsd, dil),
+      pnlUsd: p1xIsaretli(pnl, dil),
       pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
       closeReason: CLOSE_REASON_LABELS[trade.closeReason] ?? trade.closeReason,
       isProfit,

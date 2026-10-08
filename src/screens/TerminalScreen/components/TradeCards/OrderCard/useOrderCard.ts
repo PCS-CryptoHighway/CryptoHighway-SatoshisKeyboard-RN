@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { IOrder } from '../../../../../services/market/market.types';
 import { formatSmartPrice } from '../../../../../utils/formatter';
-import { formatNumberShort } from '../../../../../utils/price';
+import { p1xKisa, seciliParaDili } from '../../../../../sk/para/sanalDolar';
 
 export function useOrderCard(id: string) {
   const queryClient = useQueryClient();
@@ -17,6 +17,9 @@ export function useOrderCard(id: string) {
     return null;
   }, [id, queryClient]);
 
+  const dil = seciliParaDili();
+  // Teminat ve boyut P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
+  // → `p1xKisa`/`p1xIsaretli`; fiyatlar gerçek $ (aynen).
   const formatted = useMemo(() => {
     if (!order) return null;
 
@@ -28,21 +31,21 @@ export function useOrderCard(id: string) {
             const limitPriceNum = parseFloat(order.price ?? order.entryPrice);
             const leverage = Number(order.leverage) || 0;
             if (limitPriceNum > 0 && leverage > 0) {
-              const raw =
+              const liqRaw =
                 order.side === 'LONG'
                   ? limitPriceNum * (1 - 1 / leverage)
                   : limitPriceNum * (1 + 1 / leverage);
-              return raw > 0 ? '$' + formatSmartPrice(raw) : '-';
+              return liqRaw > 0 ? '$' + formatSmartPrice(liqRaw) : '-';
             }
             return '-';
           })();
     return {
-      value: '$' + formatNumberShort(order.marginUsd),
+      value: p1xKisa(order.marginUsd, dil),
       limitPrice: '$' + formatSmartPrice(order.price ?? order.entryPrice),
-      size: '$' + formatNumberShort(order.sizeUsd),
+      size: p1xKisa(order.sizeUsd, dil),
       liqPrice: liqPrice,
     };
-  }, [order]);
+  }, [order, dil]);
 
   return {
     order,

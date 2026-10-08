@@ -22,7 +22,9 @@ export const getRefinementPreview = async (userItemId: string) => {
       logger.error('getRefinementPreview error', error);
       throw toAppError(error);
     }
-    return data;
+    // Sunucu adı `p1xCost` (`refinement.service.ts`); 1.3 adı `usdCost` okunuyordu → boş "$".
+    const ham = data as RefinementPreview & { p1xCost?: number };
+    return { ...ham, usdCost: ham.p1xCost ?? ham.usdCost };
   } catch (error) {
     logger.error('getRefinementPreview error', error);
     throw toAppError(error);
@@ -42,7 +44,11 @@ export const refineItem = async (payload: RefineItemPayload) => {
       logger.error('refineItem error', error);
       throw toAppError(error);
     }
-    return data;
+    // Sunucu adı `costPaid.p1xAmount`; 1.3 adı `usdAmount` (aynı defter, P1X).
+    const ham = data as RefinementResult & { costPaid?: { p1xAmount?: number } };
+    return ham.costPaid
+      ? { ...ham, costPaid: { ...ham.costPaid, usdAmount: ham.costPaid.p1xAmount ?? ham.costPaid.usdAmount } }
+      : ham;
   } catch (error) {
     logger.error('refineItem error', error);
     throw toAppError(error);

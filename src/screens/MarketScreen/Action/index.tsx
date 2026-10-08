@@ -27,6 +27,8 @@ import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { kaldiracTamMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../sk/sifir/yokluk';
+import { p1xMetni } from '../../../sk/para/sanalDolar';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -114,9 +116,10 @@ const ActionPanel = () => {
 
       const isGold = type === 'GOLD';
       // Okunamazsa 0 değil (RN-okunamaz): diyalog bilinmeyen bakiyeye "You have 0" demez.
+      // Cüzdan P1X defteridir (100 P1X = $1) → `p1xMetni`; metin "virtual $X" (SANAL-DOLAR kuralı).
       const currentBalance = isGold
         ? bilinenMetin(kalemMiktari(goldItem), String)
-        : bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => b);
+        : bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => p1xMetni(b, seciliParaDili()));
 
       const currencyName = isGold ? 'GOLD' : 'USD';
 
@@ -125,7 +128,7 @@ const ActionPanel = () => {
         ? `You need ${
             amountNeeded ?? '-'
           } GOLD to execute this action. You have ${currentBalance} GOLD.`
-        : `Insufficient virtual $ balance to open this position. You have ${currentBalance} virtual $. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.`;
+        : `Insufficient virtual $ balance to open this position. You have virtual ${currentBalance}. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.`;
 
       const primaryLabel = 'Top Up';
 
@@ -145,7 +148,7 @@ const ActionPanel = () => {
         SheetAPI.open(
           'dialog',
           {
-            title: `Insufficient ${currencyName}`,
+            title: `Insufficient ${kurEtiketi(currencyName)}`,
             message,
             primary: {
               label: primaryLabel,

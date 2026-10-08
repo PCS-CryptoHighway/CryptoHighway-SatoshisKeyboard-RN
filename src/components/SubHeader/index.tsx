@@ -23,6 +23,7 @@ import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { WalletPool } from '../../services/profile/profile.types';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../sk/sifir/yokluk';
+import { p1xKisa, seciliParaDili } from '../../sk/para/sanalDolar';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 
@@ -61,7 +62,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({
   // 1. Wallet Data
   const usdText = isWalletLoading
     ? '...'
-    : bilinenMetin(cuzdanBakiyesi(wallet, pool), formatBalance);
+    : bilinenMetin(cuzdanBakiyesi(wallet, pool), b => p1xKisa(b, seciliParaDili()));
+  // Bakiye ve projected P1X defteridir (100 P1X = $1) → `p1xKisa`, ham sayı $ diye basılmaz.
   // Okunamazsa 0 değil (RN-okunamaz): okunmadı "—", Gold satırı yok (null) gerçek 0.
   const goldText = isGoldLoading
     ? '...'
@@ -69,7 +71,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
 
   // 2. uPNL & Projected Data
   const projectedText =
-    hasPositions && projectedUsd ? formatBalance(projectedUsd) : '-';
+    hasPositions && projectedUsd ? p1xKisa(projectedUsd, seciliParaDili()) : '-';
 
   // 3. uPNL Color Logic
   const upnlColor = useMemo(() => {

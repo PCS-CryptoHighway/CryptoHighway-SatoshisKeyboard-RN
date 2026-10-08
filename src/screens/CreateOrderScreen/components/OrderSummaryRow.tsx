@@ -7,6 +7,7 @@ import {
 } from '../../../utils/metrics';
 import { ekranStili } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 type OrderSummaryRowProps = {
   symbol: string;
@@ -28,9 +29,11 @@ const OrderSummaryRow = ({
   estLiqPrice,
 }: OrderSummaryRowProps) => {
   const styles = useStyles();
+  // `marginUsd` P1X defteridir (Server `baseEnergy`; 100 P1X = $1): boyut sanal $ metni,
+  // coin adedi gerçek $ teminat (÷100) üzerinden; fiyatlar gerçek $.
   const positionSize = useMemo(() => {
     const margin = parseFloat(marginUsd) || 0;
-    return (margin * leverage).toFixed(2);
+    return p1xMetni(margin * leverage, seciliParaDili());
   }, [marginUsd, leverage]);
 
   const baseAsset = /USDT|USDC|BUSD$/i.test(symbol)
@@ -46,8 +49,8 @@ const OrderSummaryRow = ({
 
   const contractSize = useMemo(() => {
     if (!entryPrice || entryPrice === 0) return '-';
-    const margin = parseFloat(marginUsd) || 0;
-    const size = (margin * leverage) / entryPrice;
+    const marginDolar = (parseFloat(marginUsd) || 0) / 100;
+    const size = (marginDolar * leverage) / entryPrice;
     return size.toFixed(4);
   }, [marginUsd, leverage, entryPrice]);
 
@@ -55,7 +58,7 @@ const OrderSummaryRow = ({
     <View style={styles.container}>
       <View style={styles.row}>
         <Text style={styles.rowLabel}>Position Size</Text>
-        <Text style={styles.rowValue}>${positionSize}</Text>
+        <Text style={styles.rowValue}>{positionSize}</Text>
       </View>
       <View style={styles.divider} />
       <View style={styles.row}>

@@ -22,6 +22,8 @@ import {
 import Spacer from '../../components/Spacer';
 import PnlCard from './components/PnlCard';
 import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
+import { p1xMetni } from '../../sk/para/sanalDolar';
+import { bilinenMetin } from '../../sk/sifir/yokluk';
 
 const PnlAnalysis = () => {
   const r = useRenk();
@@ -39,13 +41,10 @@ const PnlAnalysis = () => {
   } = useUnifiedPnl(activePnlFilter);
 
   // Formatting helpers
-  const formatCurrency = (val: number | undefined) => {
-    if (val === undefined) return '$0.00';
-    return `$${val.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
-  };
+  // Bakiye ve PnL P1X defteridir (Server `p1xelScore.service.ts`: `p1xBalance`, `craftedP1x`;
+  // 100 P1X = $1) → `p1xMetni`. Okunamazsa 0 değil (RN-okunamaz): "—", "$0.00" değil.
+  const formatCurrency = (val: number | undefined) =>
+    bilinenMetin(val, v => p1xMetni(v, seciliParaDili()));
 
   const formatPercentage = (
     val: number | undefined,

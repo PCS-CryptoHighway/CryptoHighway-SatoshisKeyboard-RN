@@ -9,11 +9,11 @@ import {
 } from '../../../../utils/metrics';
 import { ekranStili } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
-import { formatNumberShort } from '../../../../utils/price';
 import { useShowcaseQuery } from '../../hooks/useShowcase';
 import { useTranslation } from 'react-i18next';
 import { ShowcaseItem } from '../../services/showcase.service';
 import { bilinenMetin, cuzdanBakiyesi } from '../../../../sk/sifir/yokluk';
+import { p1xKisa, seciliParaDili } from '../../../../sk/para/sanalDolar';
 import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { rozetYuvasiEtiketi } from '../../../../sk/lfa/rozetPasif';
@@ -29,6 +29,7 @@ const AccountInfo = () => {
   const { navigateTo } = useAppNavigation();
 
   // Okunamazsa 0 değil (RN-okunamaz): cüzdan okunmadıysa "—", "$0" değil.
+  // Bakiye P1X defteridir (100 P1X = $1) → `p1xKisa`.
   const balance = cuzdanBakiyesi(wallet, 'ACTIVITY');
   const items = showcase || [];
   const slots = [0, 1, 2];
@@ -45,7 +46,7 @@ const AccountInfo = () => {
     <View style={styles.container}>
       <Text style={styles.name}>{profile?.name}</Text>
       <Spacer height={verticalScale(8)} />
-      <Text style={styles.balance}>{bilinenMetin(balance, b => '$' + formatNumberShort(b))}</Text>
+      <Text style={styles.balance}>{bilinenMetin(balance, b => p1xKisa(b, seciliParaDili()))}</Text>
       <Spacer height={verticalScale(24)} />
       <View style={styles.itemSection}>
         {slots.map(index => {

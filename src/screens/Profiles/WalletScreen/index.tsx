@@ -16,7 +16,6 @@ import { ProfileStackParamList } from '../../../navigations/types';
 import { useWallet } from '../../../hook/profile/profile.hook';
 import { useUserItems } from '../../../hook/inventory/inventory.hook';
 import { useStrategyMode } from './hooks/useWalletSettings';
-import { formatNumberShort } from '../../../utils/price';
 import { REMOTE_IMAGES } from '../../../constants/images';
 import {
   horizontalScale,
@@ -28,6 +27,7 @@ import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 import { bilinenMetin } from '../../../sk/sifir/yokluk';
+import { p1xKisa } from '../../../sk/para/sanalDolar';
 
 // ═══════════════════════════════════════════════════════════
 // WALLET SCREEN — Barbell Strategy + Real Data
@@ -62,7 +62,8 @@ const WalletScreen = () => {
     () => (generalBalance === undefined ? undefined : isBarbell ? Math.floor(generalBalance * 0.1) : 0),
     [isBarbell, generalBalance],
   );
-  const dolar = (v: number | undefined) => bilinenMetin(v, b => `$${formatNumberShort(b)}`);
+  // Üç bakiye P1X defteridir (100 P1X = $1) → `p1xKisa`, ham sayı $ diye basılmaz.
+  const dolar = (v: number | undefined) => bilinenMetin(v, b => p1xKisa(b, seciliParaDili()));
 
   // ── Items: flatten, aggregate by name, sort by quantity desc ──
   const sortedItems = useMemo(() => {

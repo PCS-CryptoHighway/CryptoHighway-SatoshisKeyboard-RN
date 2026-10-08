@@ -10,6 +10,7 @@ import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
 import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
+import { useP1xGirdi } from '../../../sk/para/p1xGirdi';
 
 const PRESET_PERCENTS = [25, 50, 75, 100];
 
@@ -30,6 +31,9 @@ const MarginSection = ({
 }: MarginSectionProps) => {
   const r = useRenk();
   const styles = useStyles();
+  // `marginUsd` P1X defteridir (Server `baseEnergy`; 100 P1X = $1): oyuncu sanal $
+  // yazar ve okur, mağaza P1X kalır (`useP1xGirdi`). `walletBalance` hazır sanal $ metni.
+  const girdi = useP1xGirdi(marginUsd, onMarginChange);
   const handlePreset = useCallback(
     (p: number) => onSliderChange(p),
     [onSliderChange],
@@ -39,14 +43,12 @@ const MarginSection = ({
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.label}>Margin</Text>
-        <Text style={styles.balance}>Balance: {walletBalance} USD</Text>
+        <Text style={styles.balance}>Balance: {walletBalance}</Text>
       </View>
 
       <View style={styles.inputRow}>
         <TextInput
-          value={marginUsd}
-          onChangeText={onMarginChange}
-          keyboardType="number-pad"
+          {...girdi}
           style={styles.input}
           placeholderTextColor={r('solukIkincil', K.white40)}
           placeholder="0"

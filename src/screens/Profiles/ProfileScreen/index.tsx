@@ -40,6 +40,7 @@ import { useUnreadCount } from '../../../hook/notification.hook';
 import { kurEtiketi, sanalKurEtiketi } from '../../../sk/para/kurAdi';
 import { SifirYasasi } from '../../../sk/sifir/sifir';
 import { bilinenMetin, kalemMiktari } from '../../../sk/sifir/yokluk';
+import { p1xKisa, p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 const ProfileScreen = () => {
   const r = useRenk();
@@ -63,7 +64,8 @@ const ProfileScreen = () => {
     if (isWalletLoading) return '...';
     // Okunamazsa 0 değil (RN-okunamaz): okunmadı/hata "—", "0" değil.
     if (!wallet || isWalletError) return `${SifirYasasi.unknownTight} ${sanalKurEtiketi()}`;
-    return `${bilinenMetin(wallet.usdBalance, b => b)} ${sanalKurEtiketi()}`;
+    // `usdBalance` P1X defteridir (100 P1X = $1) → `p1xMetni`.
+    return `${bilinenMetin(wallet.usdBalance, b => p1xMetni(b, seciliParaDili()))} ${sanalKurEtiketi()}`;
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
@@ -202,7 +204,7 @@ const ProfileScreen = () => {
                     fontFamily: 'Inter-Bold',
                   }}
                 >
-                  {bilinenMetin(wallet?.usdBalance, formatNumberShort)} USD
+                  {bilinenMetin(wallet?.usdBalance, b => p1xKisa(b, seciliParaDili()))}
                 </Text>
               </View>
             </View>

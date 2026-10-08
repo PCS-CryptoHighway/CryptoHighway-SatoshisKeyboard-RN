@@ -7,13 +7,12 @@
  */
 import type { EquityData } from './pnl.registry';
 
-type Ham = Record<string, unknown> | null | undefined;
-
 const dize = (v: unknown): string | undefined =>
   typeof v === 'string' || typeof v === 'number' ? String(v) : undefined;
 
-export const equityFromWire = (ham: Ham): EquityData | null => {
-  if (!ham || typeof ham !== 'object') return null;
+export const equityFromWire = (yuk: unknown): EquityData | null => {
+  if (!yuk || typeof yuk !== 'object') return null;
+  const ham = yuk as Record<string, unknown>;
   const balanceUsd = dize(ham.balanceP1x ?? ham.balanceUsd);
   const projectedUsd = dize(ham.projectedP1x ?? ham.projectedUsd);
   const unrealizedPnlUsd = dize(ham.pendingCraftP1x ?? ham.unrealizedPnlUsd);

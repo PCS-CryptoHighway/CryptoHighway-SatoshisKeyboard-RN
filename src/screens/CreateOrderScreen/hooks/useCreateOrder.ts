@@ -14,6 +14,7 @@ import { AppError } from '../../../utils/error';
 import { formatSmartPrice } from '../../../utils/formatter';
 import { ITEM_CODES } from '../../../constants/items';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../sk/sifir/yokluk';
+import { p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 const MIN_MARGIN = 1;
 const ALLOWED_PERCENTS = [1, 25, 50, 75, 100];
@@ -84,7 +85,8 @@ export const useCreateOrder = (
   // Kapı (kaydırıcı üst sınırı): bilinmeyen cüzdanda '0' güvenli taraftır.
   const walletBalanceStr = getActiveDisplayBalance(wallet, 'MARKET');
   // Gösterim: okunamazsa 0 değil (RN-okunamaz) → "—".
-  const walletBalanceMetni = bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => b);
+  // Cüzdan P1X defteridir (100 P1X = $1) → `p1xMetni`.
+  const walletBalanceMetni = bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => p1xMetni(b, seciliParaDili()));
   const walletBalanceBig = useMemo(
     () => parseAmountToBigInt(walletBalanceStr),
     [walletBalanceStr],

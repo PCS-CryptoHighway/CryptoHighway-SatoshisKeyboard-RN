@@ -9,6 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { calculateItemStats } from '../../../utils/refinementUtils';
 import { sanalKurCumle } from '../../../sk/para/kurAdi';
 import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
+// Maliyet P1X defteridir (100 P1X = $1) → `p1xMetni`; okunamazsa "—".
+import { p1xMetni } from '../../../sk/para/sanalDolar';
+import { bilinenMetin } from '../../../sk/sifir/yokluk';
 
 interface Props {
   preview: RefinementPreview | null;
@@ -66,7 +69,7 @@ const RefinementStats: React.FC<Props> = ({
         <Text style={styles.statsLabel}>
           {t('refinement.costUsd', `Cost (${sanalKurCumle()})`)}
         </Text>
-        <Text style={styles.statsValue}>${preview.usdCost}</Text>
+        <Text style={styles.statsValue}>{bilinenMetin(preview.usdCost, c => p1xMetni(c, seciliParaDili()))}</Text>
       </View>
       <View style={styles.statsRow}>
         <Text style={styles.statsLabel}>

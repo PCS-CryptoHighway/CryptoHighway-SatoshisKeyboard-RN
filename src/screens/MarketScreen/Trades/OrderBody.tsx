@@ -2,6 +2,8 @@ import { View } from 'react-native';
 import { useBaseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { CurrentPriceRow } from './CurrentPriceRow';
 import { formatSmartPrice } from '../../../utils/formatter';
+// Size ve Net Value P1X defteridir (100 P1X = $1) → `p1xMetni`; fiyatlar gerçek $.
+import { p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 type OrderBodyProps = {
   size: string;
@@ -47,8 +49,8 @@ export const OrderUpperBody: React.FC<OrderUpperBodyProps> = ({
   const baseTradeCardStyles = useBaseTradeCardStyles();
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
-      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
+      <InfoRow label="Size" value={p1xMetni(size, seciliParaDili())} />
+      <InfoRow label="Net Value" value={p1xMetni(marginUsd, seciliParaDili())} />
     </View>
   );
 };

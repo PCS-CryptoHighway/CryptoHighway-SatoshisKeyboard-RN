@@ -21,13 +21,14 @@ export interface PnlUpdatePayload {
   pnl: string | number;
 }
 
+/** Server `activeMission.worker.ts` equity yükü — değerler P1X defteri (100 P1X = $1). */
 export interface EquityUpdatePayload {
   userId: string;
-  balanceUsd: string;
-  reservedUsd: string;
-  marginUsd: string;
-  unrealizedPnlUsd: string;
-  projectedUsd: string;
+  balanceP1x: string;
+  reservedP1x: string;
+  baseEnergy: string;
+  pendingCraftP1x: string;
+  projectedP1x: string;
 }
 
 export interface MarketPriceUpdatePayload {

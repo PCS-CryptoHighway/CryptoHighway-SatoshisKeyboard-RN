@@ -4,7 +4,7 @@ import { IPosition } from '../../../../../services/market/market.types';
 import { useCalculatedPnL } from '../../../../../hook/useCalculatedPnl';
 import { useLiveTicker } from '../../../../../hook/useLiveTicker';
 import { formatSmartPrice } from '../../../../../utils/formatter';
-import { formatNumberShort } from '../../../../../utils/price';
+import { p1xKisa, p1xIsaretli } from '../../../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 export function usePositionCard(id: string) {
@@ -33,15 +33,17 @@ export function usePositionCard(id: string) {
   );
 
   const dil = seciliParaDili();
+  // Teminat, boyut ve PnL P1X defteridir (Server `activeMission.controller.ts:46-48`; 100 P1X = $1)
+  // → `p1xKisa`/`p1xIsaretli`; fiyatlar gerçek $ (aynen).
   const formatted = useMemo(() => {
     if (!position) return null;
     return {
-      value: '$' + formatNumberShort(position.marginUsd),
+      value: p1xKisa(position.marginUsd, dil),
       entryPrice: '$' + formatSmartPrice(position.entryPrice),
       markPrice: markPrice > 0 ? '$' + formattedMarkPrice : '-',
       liqPrice: '$' + formatSmartPrice(position.liquidationPrice),
-      size: '$' + formatNumberShort(position.sizeUsd),
-      pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
+      size: p1xKisa(position.sizeUsd, dil),
+      pnlUsd: p1xIsaretli(pnl, dil),
       pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
     };
   }, [position, markPrice, formattedMarkPrice, pnl, pnlPercent, isProfit, dil]);

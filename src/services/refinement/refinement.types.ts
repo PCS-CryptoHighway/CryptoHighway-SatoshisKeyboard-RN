@@ -3,7 +3,8 @@ export interface RefinementResult {
   newLevel: number;
   consumedMaterials: string[];
   costPaid: {
-    usdAmount: number;
+    /** P1X defteri (sunucu `costPaid.p1xAmount`; 100 P1X = $1). */
+    usdAmount?: number;
     goldAmount: number;
   };
   message: string;
@@ -16,7 +17,8 @@ export interface RefinementPreview {
   currentLevel: number;
   nextLevel: number;
   baseChance: number;
-  usdCost: number;
+  /** P1X defteri (sunucu `p1xCost`; 100 P1X = $1); okunamazsa yok. */
+  usdCost?: number;
   goldCost: number;
   requiresMaterial: boolean;
   isParagon: boolean;
