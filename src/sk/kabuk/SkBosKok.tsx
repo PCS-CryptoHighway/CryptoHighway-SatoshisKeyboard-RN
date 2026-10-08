@@ -24,7 +24,6 @@ import i18next from 'i18next';
 import { SkYazi } from './SkYazi';
 import { OLCU, rdl } from './tema';
 import { skT } from './dil';
-import { his } from './his';
 import { useSkKaydirma } from './kaydirma';
 import { yolAdi, type SkDunyaAdi, type SkYol } from './sozlesme';
 import { bosKok } from './yol';
