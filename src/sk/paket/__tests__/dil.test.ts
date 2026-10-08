@@ -6,6 +6,7 @@
  * iOS `SKPaket.strings`ten (KARAR 55, iOS d57474b2); `sk.paket.*` iOS `Localizable`dan.
  */
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import en from '../dil/en.json';
@@ -69,4 +70,30 @@ describe('SK paket dili', () => {
       expect(ayna.status).toBe(0);
     },
   );
+
+  // RN Blok 120: ad/oran anahtarlarının üçüncü kaynağı Server b59befa4 (KARAR 82). iOS'ta aynı anahtar
+  // VARSA Server'la bayt bayt eş olmalı; Server okunamazsa hüküm yok (⚪), tablo sessizce küçülmez.
+  const iosKlasoru = process.env.SK_AYNA_IOS;
+  kosullu(olculdu && !!iosKlasoru, 'IOS')('ad/oran: iOS Server\'dan ayrışırsa 🔴 · Server okunamazsa ⚪', () => {
+    const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'paket-ayna-'));
+    try {
+      for (const dil of ['en', 'tr']) {
+        const hedef = path.join(gecici, 'CryptoHighway/Localization', `${dil}.lproj`);
+        fs.mkdirSync(hedef, { recursive: true });
+        for (const d of ['Localizable.strings', 'SKPaket.strings']) {
+          fs.copyFileSync(path.resolve(iosKlasoru!, 'CryptoHighway/Localization', `${dil}.lproj`, d), path.join(hedef, d));
+        }
+      }
+      fs.appendFileSync(path.join(gecici, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), '\n"sk.paket.ad.scroll" = "Scroll Crate";\n');
+      const kos = (ortam: Record<string, string>) =>
+        spawnSync('node', [path.join(PAKET, 'araclar/ayna.mjs'), '--dogrula'], { encoding: 'utf8', env: { ...process.env, ...ortam } });
+      const ayrisan = kos({ SK_AYNA_IOS: gecici });
+      expect(ayrisan.status).toBe(1);
+      expect(ayrisan.stderr).toMatch(/en: iOS ile Server \w+ ayrışıyor: sk\.paket\.ad\.scroll/);
+      const serversiz = kos({ SK_PAKET_SERVER_KOK: path.join(gecici, 'yok') });
+      expect(serversiz.status).toBe(2);
+    } finally {
+      fs.rmSync(gecici, { recursive: true, force: true });
+    }
+  });
 });
