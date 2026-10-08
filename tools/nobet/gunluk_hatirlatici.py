@@ -391,6 +391,7 @@ zn = govde(st, "export const streakZinciri", 600)
 kural(re.search(r"if \(!seri \|\| seri <= 0\) return;", zn), "S4-yalniz-seri-pozitif", STREAK)
 kural(re.search(r"if \(await streakAyariOku\(\)\) await streakPlanla\(STREAK_SURE_MS, convergence\(STREAK_SURE_MS, simdi\), simdi\);", zn), "S4-ayar-kapili-22sa", STREAK)
 kural(re.search(r"\[SON_ZINCIR_ANAHTARI, String\(simdi / 1000\)\],\s*\[SON_SERI_ANAHTARI, String\(seri\)\],", zn), "S4-son-zincir-yazilir", STREAK)
+kural(re.search(r"convergence\(STREAK_SURE_MS, simdi\), simdi\);\n  await AsyncStorage\.multiSet\(\[", zn), "S4-son-zincir-ayardan-bagimsiz", STREAK)
 kural(re.search(r"const streakAyariOku = async[\s\S]{0,200}?return v === null \? varsayilanAyar\(STREAK_AYAR_VARSAYILAN\) : v === 'true';", hat), "S4-ayar-okuma-KARAR86", HAT)
 # S5 ayar satırı gerçek anahtar; S6 tek izin yolu
 ss = re.search(r'testID="ayar-bildirim-streak"[\s\S]{0,400}?/>', ay)
