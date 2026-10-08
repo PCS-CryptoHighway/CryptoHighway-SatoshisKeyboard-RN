@@ -134,9 +134,14 @@ describe('DTO çözümü (iOS Decodable: zorunlu alan eksikse cevap düşer)', (
   });
 
   it('zorunlu alan eksik → düşer (lanes · cutoffAt · frozen · handle)', () => {
-    const { lanes: _a, ...lanesiz } = tahta();
-    const { cutoffAt: _b, ...kesimsiz } = tahta();
-    const { frozen: _c, ...donmasiz } = tahta();
+    const eksik = (alan: string) => {
+      const t: Record<string, unknown> = tahta();
+      delete t[alan];
+      return t;
+    };
+    const lanesiz = eksik('lanes');
+    const kesimsiz = eksik('cutoffAt');
+    const donmasiz = eksik('frozen');
     expect(kulvarTahtasiCoz(lanesiz)).toBeUndefined();
     expect(kulvarTahtasiCoz(kesimsiz)).toBeUndefined();
     expect(kulvarTahtasiCoz(donmasiz)).toBeUndefined();

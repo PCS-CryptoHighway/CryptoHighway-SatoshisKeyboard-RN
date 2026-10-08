@@ -32,7 +32,7 @@ export const SkBoardsKoku: React.FC<Props> = ({ dunya, altPay }) => {
 
   React.useEffect(() => {
     let iptal = false;
-    void kokKapisiOku().then(d => {
+    kokKapisiOku().then(d => {
       if (!iptal) setKapi(d);
     });
     return () => {
@@ -52,7 +52,7 @@ export const SkBoardsKoku: React.FC<Props> = ({ dunya, altPay }) => {
       if (yeni.tur !== 'kayitlar') return;
       zaman = setTimeout(tur, YENILEME_MS);
     };
-    void tur();
+    tur();
     return () => {
       iptal = true;
       if (zaman) clearTimeout(zaman);

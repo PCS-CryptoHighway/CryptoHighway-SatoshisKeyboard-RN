@@ -78,7 +78,7 @@ export const SkKulvarTahtasi: React.FC<Props> = ({ sonKayitVar }) => {
       if (yeni.tur !== 'tahta') return;
       zaman = setTimeout(tur, YENILEME_MS);
     };
-    void tur();
+    tur();
     return () => {
       iptal = true;
       if (zaman) clearTimeout(zaman);
