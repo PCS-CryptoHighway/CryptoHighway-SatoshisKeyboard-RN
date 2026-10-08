@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""TR YATIRILAN mutasyon koşusu (KARAR 59 k + 77 · sk-rn-tr-yatirilan, 2026-10-08; elle koşulur, nöbet değil):
+her mutasyon tek çapayı değiştirir, `tr_yatirilan.py` koşar. M* KIRMIZI (vakum ⚪), K* (kontrol) YEŞİL beklenir.
+Dosya her durumda geri yazılır; sonda git status temiz olmalı."""
+import os
+import subprocess
+import sys
+
+KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+LO = "src/localization/locales/tr.json"
+LO_EN = "src/localization/locales/en.json"
+AY = "src/sk/ekranlar/ayarlar/dil/tr.json"
+UY = "src/sk/uyanis/dil/tr.json"
+UY_EN = "src/sk/uyanis/dil/en.json"
+AR = "src/sk/bilgi/icerik-tr/arena.icerik.tr.json"
+LF = "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json"
+MA = "src/sk/bilgi/icerik-tr/manip.icerik.tr.json"
+PI = "src/sk/piyasa/dil/tr.json"
+DE = "src/sk/ekranlar/defterler/dil/tr.json"
+SA_EN = "src/sk/ekranlar/salon/dil/en.json"
+PS = "src/sk/paket/SkPaketSonucu.tsx"
+OY = "src/sk/ekranlar/salon/oyunlar.ts"
+YO = "src/sk/kabuk/yol.ts"
+NB = "tools/nobet/tr_yatirilan.py"
+M = [
+    # Y3 bildirim konusu
+    ("M1 ayar sayfası MARKETPLACE geri Pazar Yeri", "KIRMIZI", LO, '"MARKETPLACE": "Pazar",\n        "TRADE"', '"MARKETPLACE": "Pazar Yeri",\n        "TRADE"'),
+    ("M2 SK ayarları TRADE → Ticaret", "KIRMIZI", AY, '"settings.notif.topic.trade": "Trade"', '"settings.notif.topic.trade": "Ticaret"'),
+    ("M3 konu açıklaması geri siz dili", "KIRMIZI", LO, "Almak istediğin bildirim türlerini seç", "Almak istediğiniz bildirim türlerini seçin"),
+    ("M4 çapasız bildirim metni siz dili", "KIRMIZI", LO, "bildirimler burada görünecek.", "bildirimler burada görünecek, kontrol edin."),
+    # Y1 stake sözü
+    ("M5 TR bankrol (uyanış iade)", "KIRMIZI", UY, "tur geçersiz, miktar geri döndü.", "tur geçersiz, BANKROL geri döndü."),
+    ("M6 TR sermaye (ⓘ Arena)", "KIRMIZI", AR, "ortak bakiyenden alınan $1.000", "ortak sermayenden alınan $1.000"),
+    ("M7 EN bankroll (uyanış iade)", "KIRMIZI", UY_EN, "Level with the lock: stake returned.", "Level with the lock: bankroll returned."),
+    ("M8 kaynak dizesinde bankroll", "KIRMIZI", PS, "'Copy Scroll')", "'Copy bankroll')"),
+    ("M9 silerek yeşil: ⓘ stake cümlesi yatır demiyor", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 alır."),
+    # Y2 stake satırları
+    ("M10 ölçüm kilidi: LSA ekranı geldi", "KIRMIZI", YO, "  lsa:                  { bos: 'RN: SK LSA", "  lsa:                  { ekran: 'RN: SK LSA"),
+    ("M11 ölçüm kilidi: hareket kodu geldi", "KIRMIZI", OY, "export type M4Oyunu", "// SK_FOCUS_STAKE\nexport type M4Oyunu"),
+    # Y4 sözlük
+    ("M12 ⓘ şerit → bant", "KIRMIZI", MA, "emirlerini taşır, şerit", "emirlerini taşır, bant"),
+    ("M13 piyasa ŞERİT başlığı → AKIŞ", "KIRMIZI", PI, '"sk.m3.piyasa.serit": "ŞERİT"', '"sk.m3.piyasa.serit": "AKIŞ"'),
+    ("M14 ⓘ taş rolünde kapak", "KIRMIZI", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan kapaklara bas."),
+    ("M15 ölü kapak istisnası: Dolap kapak sözü düştü", "KIRMIZI", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapı camdır."'),
+    ("M16 ölü tape istisnası: EN tape demiyor", "KIRMIZI", SA_EN, '"RESEND THE TAPE"', '"RESEND THE RECORD"'),
+    # dedektör
+    ("M17 dedektör: siz eki deseni düştü", "KIRMIZI", NB,
+     'SIZ = re.compile(r"(?:iniz|ınız|unuz|ünüz)\\b|\\b(?:seçin',
+     'SIZ = re.compile(r"\\b(?:seçin'),
+    ("M18 dedektör: vakum tabanı aşılır", "OLCULEMEDI", NB,
+     "EN_AZ_DEGER, EN_AZ_LITERAL = 4800, 1000", "EN_AZ_DEGER, EN_AZ_LITERAL = 6000, 1000"),
+    # kontroller
+    ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MarketPlace"'),
+    ("K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır", "YESIL", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapak cam."'),
+    ("K3 KONTROL: tuş kapağı biçimi serbest", "YESIL", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan tuşlara bas; tuş kapağı kozmetiktir."),
+]
+
+
+def nobet():
+    r = subprocess.run([sys.executable, NB], cwd=KOK, capture_output=True, text=True)
+    son = (r.stdout.strip().splitlines() or ["(çıktı yok)"])[-1]
+    return r.returncode, son
+
+
+def main():
+    tutan = 0
+    for ad, bekle, yol, eski, yeni in M:
+        p = os.path.join(KOK, yol)
+        with open(p, encoding="utf-8") as f:
+            asil = f.read()
+        if asil.count(eski) != 1:
+            print(f"{ad}: ÇAPA YOK ({asil.count(eski)} eşleşme)", flush=True)
+            continue
+        try:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil.replace(eski, yeni, 1))
+            kod, ozet = nobet()
+        finally:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil)
+        sonuc = {0: "YESIL", 2: "OLCULEMEDI"}.get(kod, "KIRMIZI")
+        tuttu = sonuc == bekle
+        tutan += tuttu
+        print(f"{ad}: bekle={bekle} sonuc={sonuc} {'TUTTU' if tuttu else 'KAÇIRDI'} · {ozet[:140]}", flush=True)
+    kod0, ozet0 = nobet()
+    durum = subprocess.run(["git", "status", "--short", "--", "src", "tools"], cwd=KOK, capture_output=True, text=True).stdout
+    durum = "".join(s for s in durum.splitlines(True) if not s.rstrip().endswith("tr-yatirilan-mutasyon-karnesi.txt"))
+    print(f"M0' geri alındı, taban: {'YESIL' if kod0 == 0 else 'KIRMIZI'} · {ozet0[:140]}")
+    print(f"\nTUTTU {tutan}/{len(M)} · git status: {'temiz' if not durum.strip() else durum}")
+    sys.exit(0 if tutan == len(M) and kod0 == 0 and not durum.strip() else 1)
+
+
+if __name__ == "__main__":
+    main()
