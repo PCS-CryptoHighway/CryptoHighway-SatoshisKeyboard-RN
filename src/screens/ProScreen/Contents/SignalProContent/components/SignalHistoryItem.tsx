@@ -117,7 +117,7 @@ const SignalHistoryItem = ({ signal }: SignalHistoryItemProps) => {
                 <Text style={styles.assetPercent}>%{asset.percentage}</Text>
                 <Text style={styles.assetSymbol}>
                   {asset.symbol.toUpperCase() === 'USDT'
-                    ? 'CASH'
+                    ? t('pro.signal.cash')
                     : asset.symbol.toUpperCase()}
                 </Text>
               </View>

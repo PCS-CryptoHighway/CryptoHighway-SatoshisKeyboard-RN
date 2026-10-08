@@ -150,6 +150,7 @@ P1X_DOSYALARI = [
     "src/screens/Admin/Users/UserDetailScreen.tsx",
     "src/screens/PnlAnalysis/index.tsx",
     "src/screens/RefinementScreen/components/RefinementStats.tsx",
+    "src/screens/TerminalScreen/Contents/CryptoContent/components/TradesFilter/index.tsx",
 ]
 # Kapı: bakiye/teminat KARŞILAŞTIRMASI ya da üst sınır — oyuncuya basılmaz (gerekçe satırda).
 P1X_KAPI = [

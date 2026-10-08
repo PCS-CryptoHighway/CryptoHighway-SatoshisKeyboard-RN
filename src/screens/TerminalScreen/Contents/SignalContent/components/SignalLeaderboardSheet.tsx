@@ -77,13 +77,13 @@ const SignalLeaderboardSheet = ({ sheetId }: Props) => {
             )}
           </View>
           <Text style={styles.username} numberOfLines={1}>
-            {item.username ?? 'Anonymous'}
+            {item.username ?? t('signal.leaderboard.anonymous')}
           </Text>
           <Text style={styles.value}>{item.value}</Text>
         </View>
       );
     },
-    [userId, renderRank, styles],
+    [userId, renderRank, styles, t],
   );
 
   const keyExtractor = useCallback(

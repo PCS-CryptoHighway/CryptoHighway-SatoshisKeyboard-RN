@@ -13,7 +13,19 @@
       "reconnecting": "Reconnecting..."
     },
     "error": "Error",
-    "locked": "Coming soon"
+    "locked": "Coming soon",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "continue": "Continue",
+    "ok": "OK",
+    "success": "Success",
+    "loading": "Loading...",
+    "tapToRetry": "Tap to retry",
+    "all": "All",
+    "submit": "Submit",
+    "comingSoon": "Coming Soon"
   },
   "onboarding": {
     "title": "Welcome to CryptoHighway",
@@ -399,10 +411,61 @@
         "title": "Caravan Pro",
         "description": "Caravan Pro content will be implemented in the next iteration."
       }
+    },
+    "placeholder": {
+      "mode": "Pro Mode"
+    },
+    "signal": {
+      "statusOpen": "OPEN",
+      "statusClosed": "CLOSED",
+      "cash": "CASH",
+      "preset7d": "7d",
+      "preset30d": "30d",
+      "preset90d": "90d"
     }
   },
   "terminalPro": {
-    "detailTitle": "Trade Pair Detail"
+    "detailTitle": "Trade Pair Detail",
+    "volumeLabel": "Vol: {{value}}",
+    "noResults": "No Results Found",
+    "noResultsHint": "Try searching for a different pair.",
+    "noPairsTitle": "No Trading Pairs",
+    "noPairsHint": "No trading pairs available yet.",
+    "depthChart": "Depth Chart",
+    "marketDepth": "Market Depth",
+    "buySideCaps": "BUY SIDE",
+    "sellSideCaps": "SELL SIDE",
+    "buySide": "Buy Side",
+    "sellSide": "Sell Side",
+    "openOrders": "Open Orders",
+    "availableQty": "Available Qty",
+    "totalVolume": "Total Volume",
+    "change24h": "24h Change",
+    "volume24h": "24h Volume",
+    "high24h": "24h High",
+    "low24h": "24h Low",
+    "change24hMarket": "24h Change • {{quote}} Market",
+    "lastPrice": "Last Price",
+    "bestBid": "Best Bid",
+    "bestAsk": "Best Ask",
+    "orderBook": "Order Book",
+    "qty": "Qty",
+    "bidPrice": "Bid Price",
+    "askPrice": "Ask Price",
+    "bidShort": "Bid",
+    "askShort": "Ask",
+    "noBids": "No bids",
+    "noAsks": "No asks",
+    "loadingOrderBook": "Loading order book...",
+    "spread": "Spread:",
+    "selectPair": "Select Pair",
+    "tapToChoose": "Tap to choose",
+    "tapToChoosePair": "Tap to choose a trading pair",
+    "change": "Change",
+    "selectTradingPair": "Select Trading Pair",
+    "searchPairs": "Search pairs...",
+    "noPairsFound": "No pairs found",
+    "noTradingPairs": "No trading pairs available"
   },
   "linkSolanaWallet": {
     "title": "Connect your Solana wallet",
@@ -435,7 +498,21 @@
   "action": {
     "short": "S",
     "long": "L",
-    "text": "Action"
+    "text": "Action",
+    "errors": {
+      "selectPair": "Please select a trading pair first",
+      "enterQuantity": "Please enter a quantity",
+      "validLimitPrice": "Please set a valid limit price",
+      "setExpiry": "Please set order expiry",
+      "limitOrderFailed": "Failed to create limit order"
+    },
+    "limitOrderCreated": "Limit order created: {{side}} {{quantity}} {{name}} @ {{price}} until {{expiry}}",
+    "boughtSuccess": "Successfully bought {{quantity}} {{name}}",
+    "soldSuccess": "Successfully sold {{quantity}} {{name}}",
+    "sideBuy": "BUY",
+    "sideSell": "SELL",
+    "sell": "Sell",
+    "calculating": "Calculating..."
   },
   "orderCard": {
     "limit": "Limit",
@@ -456,7 +533,8 @@
     "item": {
       "buy": "Buy",
       "expired": "Expired",
-      "endsIn": "Ends in"
+      "endsIn": "Ends in",
+      "buyCaps": "BUY"
     },
     "topup": {
       "buy": "Buy",
@@ -474,7 +552,8 @@
       "capReached": "Come back tomorrow"
     },
     "empty": "No items available right now.",
-    "iapNotReady": "Store connection is initializing. Purchases will be available shortly."
+    "iapNotReady": "Store connection is initializing. Purchases will be available shortly.",
+    "searchItems": "Search items..."
   },
   "trades": {
     "filter": {
@@ -486,9 +565,9 @@
       "button": "Harvest",
       "dialog": {
         "title": "Harvest Profits",
-        "message": "Harvest {{count}} positions for ${{profit}} profit.\nFee: {{gold}} GOLD. Proceed?",
+        "message": "Harvest {{count}} positions for virtual {{profit}} profit.\nFee: {{gold}} GOLD. Proceed?",
         "noProfit": "Your open positions have no profit to harvest at current prices.",
-        "freeHarvest": "Harvest {{count}} positions for ${{profit}} profit.\nNo fee required. Proceed?",
+        "freeHarvest": "Harvest {{count}} positions for virtual {{profit}} profit.\nNo fee required. Proceed?",
         "confirm": "Confirm",
         "close": "Close",
         "cancel": "Cancel"
@@ -511,7 +590,20 @@
         "title": "No Trade History",
         "description": "Your completed trades will appear here."
       },
-      "error": "Failed to load. Tap to retry."
+      "error": "Failed to load. Tap to retry.",
+      "noData": {
+        "title": "No Data",
+        "description": "Nothing to display."
+      }
+    },
+    "action": {
+      "topUp": "Top Up",
+      "insufficientUsdTitle": "Insufficient VIRTUAL $",
+      "insufficientGoldMessage": "You need {{needed}} GOLD to execute this action. You have {{balance}} GOLD.",
+      "insufficientUsdMessage": "Insufficient virtual $ balance to open this position. You have virtual {{balance}}. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.",
+      "harvestMessage": "Harvest {{harvested}} positions for virtual {{profit}} profit. Fee: {{gold}} GOLD. Proceed?",
+      "harvestPrompt": "Harvest open positions now?",
+      "noProfits": "No profits available."
     }
   },
   "bullBear": {
@@ -634,6 +726,10 @@
       "SOCIAL": "Social",
       "SYSTEM": "System",
       "MARKETING": "Marketing"
+    },
+    "push": {
+      "fallbackTitle": "Notification",
+      "fallbackBody": "There's something new."
     }
   },
   "settingsScreen": {
@@ -700,7 +796,13 @@
   "lockScreen": {
     "updateRequired": "Update Required",
     "updateSubtitle": "Your app version ({{currentVersion}}) is outdated. Please update to version {{minVersion}} or higher to continue.\n\nCurrent version: {{currentVersion}}\nMinimum required: {{minVersion}}",
-    "updateButton": "Update Now"
+    "updateButton": "Update Now",
+    "modules": {
+      "cryptoHighway": "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future.",
+      "fightArena": "The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction.",
+      "nfts": "The gallery is being curated. Collect unique digital assets and trade them in the upcoming marketplace."
+    },
+    "defaultSubtitle": "We're preparing the CryptoHighway experience for you. This feature will be available very soon.\n Thank you for your patience!"
   },
   "logoutSheet": {
     "logout": "Logout",
@@ -761,8 +863,20 @@
       "title": "Leaderboard",
       "streak": "Streak",
       "executions": "Executions",
-      "yourRank": "Your Rank"
-    }
+      "yourRank": "Your Rank",
+      "anonymous": "Anonymous"
+    },
+    "macroEnvironment": "Macro\nEnvironment",
+    "trendProbabilityIndicator": "Trend Probability Indicator",
+    "mediumLabel": "Medium",
+    "positive": "Positive",
+    "negative": "Negative",
+    "down": "DOWN",
+    "up": "UP",
+    "truePosition": "True Position",
+    "spotAsset": "Spot ${{symbol}}",
+    "cashZero": "Cash $0",
+    "levelFallback": "Lvl {{level}}"
   },
   "lfa": {
     "screen": {
@@ -847,6 +961,159 @@
       },
       "failed": "Passive Failed",
       "badgeRule": "Equip any 3 LFA items to unlock this badge. Choose one item you own as a passive; it works at that item's own level."
+    },
+    "mini": {
+      "info": {
+        "title": "📖 LFA Mini — How to Play",
+        "goalTitle": "🎯 Goal",
+        "goalBody": "LFA Mini is the simplified LFA experience found on the Activity screen. Your only goal is to build combo by clicking and turn the combo you have built into virtual $ with the ⚡ claim button.",
+        "clickTitle": "👆 Click",
+        "clickBody": "Each time you click the round button in the middle, your combo counter goes up by CPC (Combo Per Click). Default CPC = 1, so every click means +1 combo. If you equip the CPS Master item, CPC can increase dynamically.",
+        "claimTitle": "⚡ Claim",
+        "claimBody": "When you press the ⚡ lightning button on the left, all the combo you have built is converted to virtual $ and added to your wallet. If the Ultimate Master item is equipped, virtual $ is not multiplied; a Gold bonus at the same percentage is paid on top (up to 1,000 Gold a day). Combo resets after a claim.",
+        "cpsTitle": "🔥 CPS (Combo Per Second)",
+        "cpsBody": "If the Fire item is equipped, your CPS goes up every N clicks (for example, once every 10 clicks). CPS is added to your combo automatically every second — your combo keeps growing even when you don't click.",
+        "idleTitle": "⏱ Idle Reset",
+        "idleBody": "If you make no clicks for 100 seconds, all your combo, CPS and CPC reset. That's why clicking regularly matters. Don't forget to ⚡ claim before you lose your combo!",
+        "onegetsuTitle": "🌙 Onegetsu Animation",
+        "onegetsuBody": "When you claim, a short \"ghost fade\" animation plays — this is the Onegetsu indicator. It visually confirms that the claim succeeded.",
+        "storeTitle": "📊 Store: LFAStore",
+        "storeBody": "This experience uses LFAStore (Zustand). State is not persisted — combo resets when you close the app. It shares the same store as LFA Classic, so the combo you build here also shows on the LFA Classic page."
+      },
+      "title": "LFA Mini",
+      "heroSubtitle": "Click, build combo, claim with ⚡ and earn virtual $.",
+      "clicks": "CLICKS"
+    },
+    "classic": {
+      "info": {
+        "title": "📖 LFA Classic — How to Play",
+        "goalTitle": "🎯 Goal",
+        "goalBody": "LFA Classic is an idle clicker that grows stronger with item slots and CPS/CPC mechanics. Build combo, equip your items, track your stats and earn virtual $ with ⚡ claim.",
+        "statsTitle": "📊 Stats Card — COMBO / CPS / CPC",
+        "statsBody": "COMBO: Your total accumulated score. It goes up by CPC with every click, and also automatically if you have CPS.\n\nCPS (Combo Per Second): Becomes active when the Fire item is equipped. Every N clicks (e.g. 10) your CPS goes up and combo is added automatically every second.\n\nCPC (Combo Per Click): Default is 1. When CPS Master is equipped, it is calculated dynamically from your click rate in a 10-second window (with a max limit).",
+        "slotsTitle": "🎒 Item Slots (3 Slots)",
+        "slotsBody": "There are 3 slots at the top. You can equip the items you own from the backend. Click an item in a slot to unequip it.",
+        "fireTitle": "🔥 Fire (ITM_104)",
+        "fireBody": "Increases your CPS every N clicks (depending on level). The higher the level, the more often it triggers and the more CPS it adds. The foundation of automatic combo building.",
+        "ultimateTitle": "👑 Ultimate Master (ITM_105)",
+        "ultimateBody": "On claim (⚡) your virtual $ is credited as is; no item multiplies it. Ultimate Master pays a Gold bonus at the same percentage on top: +70% at lvl 10, up to 1,000 Gold a day.",
+        "cpsMasterTitle": "⚡ CPS Master (ITM_106)",
+        "cpsMasterBody": "Raises the Combo Per Click upper limit. You get as much CPC as your click rate measured in a 10-second window, but it is capped by this limit. The limit rises as the level goes up.",
+        "mugetsuTitle": "🌙 Mugetsu Master (ITM_107)",
+        "mugetsuBody": "Applies a multiplier when MR (Market Rank) is submitted. It affects your leaderboard ranking — with a higher MR you climb to a better rank.",
+        "idleTitle": "⏱ Idle Reset",
+        "idleBody": "If you make no clicks for 100 seconds, all your combo, CPS and CPC reset. The counter on the left shows the countdown. It turns red with 10 seconds left — be careful!",
+        "mrBoxTitle": "🏆 MR Box (Market Rank)",
+        "mrBoxBody": "The MR box at the top of the page shows your leaderboard rank. Your rank updates as you claim combo and submit MR.",
+        "storeTitle": "📊 Store: LFAStore",
+        "storeBody": "This experience uses LFAStore (Zustand). State is not persisted — combo resets when you close the app. It shares the same store as LFA Mini, so the combo you build here also shows on the Activity card."
+      },
+      "secondsShort": "{{n}}s",
+      "itemsTitle": "LFA Items"
+    },
+    "laser": {
+      "info": {
+        "title": "📖 LFA Laser Game — How to Play",
+        "goalTitle": "🎯 Goal",
+        "goalBody": "LFA Laser Game is an advanced idle clicker built around buying lasers to build combo automatically and increase your click power. Build combo, buy lasers, grow stronger and earn virtual $ by doing an OVERLOAD.",
+        "tapTitle": "👆 TAP — Manual Click",
+        "tapBody": "Each time you tap the \"THE CORE\" component in the middle, your combo counter goes up by baseCPT (Combo Per Tap). Default CPT = 1. This value increases as you buy CPT-type lasers. Floating text numbers appear at the tap position.",
+        "cpsTitle": "🔄 CPS — Automatic Combo",
+        "cpsBody": "When you buy CPS (Combo Per Second) lasers, you start building combo automatically every second. Your combo keeps growing even if you never tap. The higher your CPS, the faster you earn.",
+        "upgradeTitle": "🔧 UPGRADE — Buy Lasers",
+        "upgradeBody": "Press the \"UPGRADE LASERS\" button on the bottom panel → the laser shop opens. There are 10 different laser tiers. Each laser you buy raises its cost by 15%. You buy lasers by spending combo — invest so you can earn faster.",
+        "cpsLasersTitle": "CPS Lasers (Auto):",
+        "cptLasersTitle": "CPT Lasers (Tap):",
+        "overloadTitle": "⚡ OVERLOAD — Cash Out",
+        "overloadBody": "Hold the red \"OVERLOAD\" button on the bottom panel for 1.5 seconds. Your stored combo plus investment amortization is calculated and converted to virtual $, which is added to your wallet.\n\nFormula: Virtual $ = (Combo + LaserInvestment × 0.5) ÷ 1000\n\nAfter OVERLOAD the whole game resets — lasers, combo, everything. A new cycle begins.",
+        "loadoutTitle": "🎒 LOADOUT — Item Slots",
+        "loadoutBody": "There are 3 item slots. You can equip items coming from the backend:\n\n🔵 Momentum Lens: +1 CPS bonus for every 10 manual combo. The bonus resets if there is no interaction for 60 seconds.\n\n🟣 Prism Refractor: Increases all laser efficiency by 1.5x (CPS and CPT).\n\n🔴 Critical Overdrive: Your tap has a 5% chance to land a 10x critical hit.",
+        "offlineTitle": "💾 Offline Earnings",
+        "offlineBody": "When you leave the game, the automatic earnings of your CPS lasers continue. Up to 8 hours of offline earnings accumulate. When you open the app, offline combo is added automatically. The Momentum bonus does not work while offline.",
+        "storeTitle": "📊 Store: LFA3Store (LFAGameStore)",
+        "storeBody": "This experience uses LFA3Store (Zustand + persist). It is saved to AsyncStorage — your combo, lasers and items are kept even if the app is closed. It uses a DIFFERENT store than LFA Mini and LFA Classic; their states are independent."
+      },
+      "title": "LFA Laser Game"
+    },
+    "mr": {
+      "peak": "🌙 PEAK",
+      "leaderboardTitle": "🏆 MR LEADERBOARD"
+    },
+    "hud": {
+      "momentum": "⏱ MOMENTUM: {{seconds}}s",
+      "overloadValue": "OVERLOAD VALUE"
+    },
+    "overload": {
+      "completeTitle": "⚡ OVERLOAD COMPLETE",
+      "completeBody": "You earned ${{amount}} virtual $!\n\nYour game has been reset.",
+      "claimFailed": "Failed to claim overload. Please try again."
+    },
+    "upgrade": {
+      "each": "+{{value}} {{type}} each",
+      "owned": "OWNED",
+      "title": "LASER UPGRADES",
+      "close": "CLOSE",
+      "autoPerSecond": "Auto/Second",
+      "perTap": "Per Tap"
+    },
+    "loadout": {
+      "noDescription": "No description",
+      "slotN": "SLOT {{n}}",
+      "off": "OFF",
+      "equippedCount": "Equipped: {{count}}/3 slots",
+      "loadingItems": "Loading items...",
+      "noItems": "No LFA items found",
+      "noItemsHint": "Purchase items from the store to equip them here",
+      "equipped": "EQUIPPED",
+      "available": "AVAILABLE",
+      "close": "CLOSE"
+    },
+    "items": {
+      "ITM_104": {
+        "name": "Fire",
+        "description": "Grants automatic CPS every 10 clicks.",
+        "statLabel": "CPS per trigger"
+      },
+      "ULTIMATE_MASTER": {
+        "name": "Ultimate Master",
+        "description": "On claim, virtual $ is credited as is; on top, a Gold bonus at the same percentage (up to 1,000 Gold a day).",
+        "statLabel": "Gold Bonus"
+      },
+      "CPS_MASTER": {
+        "name": "CPS Master",
+        "description": "Measures your click rate and raises CPC (combo per click).",
+        "statLabel": "Max CPC Limit"
+      },
+      "MUGETSU_MASTER": {
+        "name": "Mugetsu Master",
+        "description": "Multiplies all your clicks in a 3.7-second window.",
+        "statLabel": "Tap Multiplier"
+      },
+      "statFire": "+{{cps}} CPS / {{n}} tap",
+      "statCpsMaster": "Max {{limit}} CPC",
+      "statMugetsu": "{{multiplier}} Tap",
+      "level": "Lv.{{level}}"
+    },
+    "card": {
+      "instantClick": "Instant Click.",
+      "laserFocus": "Laser Focus!",
+      "again": "AGAIN.",
+      "miniButton": "🎯 LFA Mini",
+      "classicButton": "👑 LFA Classic",
+      "laserButton": "🔥 LFA Laser"
+    },
+    "equipment": {
+      "badgeTitle": "LFA Badge",
+      "defaultBadgeName": "Ultimate Master Paragon",
+      "setCompleteDescription": "Set complete! Passive effect active.",
+      "equippedItems": "Equipped Items",
+      "tapToEquip": "Tap to equip",
+      "setItems": "Set Items",
+      "notOwnedDescription": "You don't own this item.",
+      "none": "None"
+    },
+    "floating": {
+      "crit": "CRIT! +{{value}}"
     }
   },
   "positionCard": {
@@ -858,7 +1125,31 @@
       "description": "Est. Total Value",
       "todayPnl": "Today PNL"
     },
-    "playMoney": "Play Money"
+    "playMoney": "Play Money",
+    "totalBalance": "Total Balance",
+    "active": "Active",
+    "inactive": "Inactive",
+    "openPositions": "Open Positions",
+    "noOpenPositions": "No open positions yet",
+    "hide": "Hide",
+    "show": "Show",
+    "itemCount": "{{count}} pcs",
+    "ownedItems": "Your Items",
+    "noItems": "No items yet",
+    "barbell": {
+      "notActive": "Barbell Strategy is not active",
+      "disableConfirm": "Turning off Barbell Strategy will automatically close your open market positions. Do you want to continue?",
+      "whatTitle": "What is Barbell Strategy?",
+      "whyTitle": "Why Does CryptoHighway Use It?",
+      "howTitle": "How Does It Work?",
+      "learnTitle": "What Will You Learn?",
+      "realTitle": "Real-World Application",
+      "whatBody": "Inspired by Nassim Nicholas Taleb's well-known investment philosophy, Barbell Strategy keeps the vast majority of your portfolio in ultra-safe assets while putting a small slice into aggressive, high-return opportunities.\n\nIn CryptoHighway, 90% of your balance stays in the Terminal (signal following), and only 10% is used to open your own positions in CryptoMarket.",
+      "whyBody": "The most common mistake new traders make is putting all their capital into a single trade. Barbell Strategy structurally prevents this risk.\n\nEven with manual trading on, your risk limit can never exceed 10% of your total balance — so you are protected from big losses while you learn.",
+      "howBody": "Toggle ON → You can open Long/Short positions in CryptoMarket, but only up to 10% of your total balance.\n\nToggle OFF → Only Terminal (Signal Follow) mode is active, with automatic signal following. Your open market positions are closed safely.",
+      "learnBody": "• Risk Management: You learn to calculate how much you can risk on each trade.\n\n• Position Sizing: You experience catching big moves with small positions.\n\n• Emotional Control: Trading with limited capital breaks the habit of panic selling and buying.\n\n• Asymmetric Returns: You put the principle of small losses, big gains into practice.",
+      "realBody": "Barbell Strategy is not limited to crypto. Ray Dalio's All-Weather portfolio and Warren Buffett's cash-plus-concentrated-bets strategy are all built on the same logic.\n\nCryptoHighway gives you the chance to experience this strategy in live market conditions, with your Virtual $ balance and under controlled risk."
+    }
   },
   "coinList": {
     "filters": {
@@ -871,7 +1162,8 @@
     "verifications": "Verifications",
     "security": "Security",
     "registrationDate": "Registration Date",
-    "verified": "Verified"
+    "verified": "Verified",
+    "unknownUser": "Unknown"
   },
   "routeTitle": {
     "accountInfo": "Account Info",
@@ -1029,7 +1321,8 @@
       },
       "purchase": "Subscribe",
       "settings": "Settings"
-    }
+    },
+    "userFallback": "User"
   },
   "activity": {
     "title": "Welcome to Crypto",
@@ -1077,7 +1370,16 @@
     "orderSummary": "Order Summary",
     "triggerWhen": "Trigger When",
     "save": "Save",
-    "clear": "Clear"
+    "clear": "Clear",
+    "expiry10m": "10 Minutes",
+    "expiry1h": "1 Hour",
+    "expiry1d": "1 Day",
+    "expiry3d": "3 Days",
+    "expiry7d": "7 Days",
+    "expiryCustom": "Custom",
+    "unitDays": "days",
+    "unitHours": "hours",
+    "unitMin": "min"
   },
   "lastTransaction": {
     "title": "History",
@@ -1168,7 +1470,27 @@
     "closePosition": "Close Position",
     "closePositionConfirm": "Are you sure you want to close this position?",
     "cancelOrder": "Cancel Order",
-    "cancelOrderConfirm": "Are you sure you want to cancel this order?"
+    "cancelOrderConfirm": "Are you sure you want to cancel this order?",
+    "netValue": "Net Value",
+    "estimatedLiqPrice": "Estimated Liq. Price",
+    "closedAt": "Closed At",
+    "sizeWithLeverage": "Size {{leverage}}x",
+    "tpPrice": "TP Price",
+    "slPrice": "SL Price",
+    "harvested": "Harvested",
+    "spotHold": "SPOT Hold",
+    "closeReasons": {
+      "manual": "Manual",
+      "liquidation": "Liquidation",
+      "stopLoss": "Stop Loss",
+      "takeProfit": "Take Profit"
+    },
+    "share": {
+      "history": "{{symbol}} {{side}} {{leverage}}x\nEntry: {{entry}} → Close: {{close}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}",
+      "order": "{{symbol}} {{side}} {{leverage}}x\nLimit: {{limit}}\nSize: {{size}}",
+      "position": "{{symbol}} {{side}} {{leverage}}x\nEntry: {{entry}} | Mark: {{mark}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}",
+      "signal": "{{symbol}} SPOT Hold\nEntry: {{entry}} | Current: {{current}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}"
+    }
   },
   "iap": {
     "success": {
@@ -1279,5 +1601,66 @@
     "line3": "• Statistics come from the Binance API",
     "dontShow": "Don't show for 30 days",
     "continue": "Continue"
+  },
+  "formSheet": {
+    "errorFallback": "An error occurred."
+  },
+  "salesHistory": {
+    "bidDialog": {
+      "title": "Bid Details",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "pending": "Pending",
+      "youBid": "You bid {{price}} for {{item}} {{quantity}}x.",
+      "status": "Status: {{status}}.",
+      "note": "Note: {{note}}"
+    }
+  },
+  "tpSl": {
+    "title": "TP/SL (Entry: {{price}})",
+    "takeProfit": "Take Profit",
+    "stopLoss": "Stop Loss",
+    "tpAboveEntryLong": "TP must be higher than entry price for LONG.",
+    "tpBelowEntryShort": "TP must be lower than entry price for SHORT.",
+    "slBelowEntryLong": "SL must be lower than entry price for LONG.",
+    "slAboveEntryShort": "SL must be higher than entry price for SHORT.",
+    "updateFailed": "Failed to update TP/SL"
+  },
+  "createOrder": {
+    "leverage": "Leverage",
+    "margin": "Margin",
+    "balance": "Balance: virtual {{balance}}",
+    "positionSize": "Position Size",
+    "assetAmount": "{{asset}} Amount",
+    "marketPrice": "Market Price",
+    "openLong": "Open Long",
+    "openShort": "Open Short",
+    "insufficientGoldMessage": "You need {{required}} GOLD to open this position at {{leverage}}x leverage.\n\nYou have: {{current}} GOLD\nMissing: {{missing}} GOLD"
+  },
+  "coinCard": {
+    "volume": "Vol: {{value}}"
+  },
+  "symbolStats": {
+    "vol24h": "24h Vol",
+    "high24h": "24h High",
+    "low24h": "24h Low"
+  },
+  "upnlBar": {
+    "openCount": "{{count}} open"
+  },
+  "cryptoContent": {
+    "barbellRequired": {
+      "title": "Barbell Strategy Required",
+      "description": "Activate Barbell Strategy from your Wallet to open positions in CryptoMarket.",
+      "goToWallet": "Go to Wallet"
+    }
+  },
+  "realizeSheet": {
+    "title": "Realize All Positions",
+    "openPositions": "Open Positions",
+    "unrealizedPnl": "Unrealized PNL",
+    "explanationOne": "This will close all {{count}} open position at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
+    "explanationOther": "This will close all {{count}} open positions at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
+    "confirm": "Yes, Realize All"
   }
 }

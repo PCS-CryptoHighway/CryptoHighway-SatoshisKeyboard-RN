@@ -31,10 +31,9 @@ const LockScreen: React.FC<LockScreenProps> = ({
   const { t } = useTranslation();
   const route = useRoute<RouteProp<MainStackParamList, 'LockScreen'>>();
   const actualRoute = routeProp || route;
-  const title = actualRoute.params?.title ?? 'Coming Soon';
+  const title = actualRoute.params?.title ?? t('common.comingSoon');
   const subtitle =
-    actualRoute.params?.subtitle ??
-    "We're preparing the CryptoHighway experience for you. This feature will be available very soon.\n Thank you for your patience!";
+    actualRoute.params?.subtitle ?? t('lockScreen.defaultSubtitle');
 
   const handleUpdate = async () => {
     const packageName = 'com.pcs.cryptohighway';

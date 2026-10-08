@@ -113,16 +113,16 @@ const LfaCard = () => {
         {combo === 0 ? (
           sk ? (
             <View style={styles.baslikSatiri}>
-              <Text style={styles.title}>Instant Click.</Text>
+              <Text style={styles.title}>{t('lfa.card.instantClick')}</Text>
               <SkBilgiDugmesi kimlik="ch.activity.lfa" />
             </View>
           ) : (
-            <Text style={styles.title}>Instant Click.</Text>
+            <Text style={styles.title}>{t('lfa.card.instantClick')}</Text>
           )
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
             <Animated.Text style={[styles.title, laserFocusAnimatedStyle]}>
-              Laser Focus!{' '}
+              {t('lfa.card.laserFocus')}{' '}
             </Animated.Text>
             {clickCount > 1 && (
               <Animated.Text
@@ -132,7 +132,7 @@ const LfaCard = () => {
                   animatedStyle,
                 ]}
               >
-                AGAIN.
+                {t('lfa.card.again')}
               </Animated.Text>
             )}
           </View>

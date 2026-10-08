@@ -33,7 +33,7 @@ const TimeCard = ({
   toImage,
   quoteLabel,
 }: TimeCardProps) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const isTurkish = i18n.language?.toLowerCase().startsWith('tr');
@@ -78,7 +78,7 @@ const TimeCard = ({
       <View style={styles.header}>
         <View style={styles.badge}>
           <Icon name="notification" size={12} color={r('metin', K.white)} />
-          <Text style={styles.badgeText}>{isTurkish ? 'Time' : 'Time'}</Text>
+          <Text style={styles.badgeText}>{t('lastTransaction.filter.time')}</Text>
         </View>
         <Text style={styles.time}>{time}</Text>
       </View>
@@ -122,31 +122,27 @@ const TimeCard = ({
           </Text>
           <Text style={styles.mutedText}>
             {order.side === 'BUY'
-              ? isTurkish
-                ? 'Alis'
-                : 'Buy'
-              : isTurkish
-              ? 'Satis'
-              : 'Sell'}
+              ? t('lastTransaction.meaning.buy')
+              : t('lastTransaction.meaning.sell')}
           </Text>
         </View>
       </View>
 
       <View style={styles.details}>
         <View style={styles.detailRow}>
-          <Text style={styles.label}>{isTurkish ? 'Durum' : 'Status'}</Text>
+          <Text style={styles.label}>{t('lastTransaction.timeCard.status')}</Text>
           <Text style={[styles.value, { color: statusColor }]}>
             {order.status}
           </Text>
         </View>
         <View style={styles.detailRow}>
-          <Text style={styles.label}>{isTurkish ? 'Fiyat' : 'Price'}</Text>
+          <Text style={styles.label}>{t('lastTransaction.timeCard.price')}</Text>
           <Text style={styles.value}>{priceText}</Text>
         </View>
 
         <View style={styles.detailRow}>
           <Text style={styles.label}>
-            {isTurkish ? 'Dolum Orani' : 'Fill Progress'}
+            {t('lastTransaction.timeCard.progress')}
           </Text>
           <Text style={styles.value}>
             {order.filledQuantity}/{order.quantity} ({yuzdeSabit(progress, isTurkish ? 'tr' : 'en', 0)})
@@ -159,7 +155,7 @@ const TimeCard = ({
 
         <View style={styles.detailRow}>
           <Text style={styles.label}>
-            {isTurkish ? 'Kalan Miktar' : 'Remaining Qty'}
+            {t('lastTransaction.timeCard.remaining')}
           </Text>
           <Text style={styles.value}>{order.remainingQty}</Text>
         </View>

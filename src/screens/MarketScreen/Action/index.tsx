@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useCallback, memo } from 'react';
 import { View, Vibration } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
@@ -28,7 +29,6 @@ import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { kaldiracTamMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../sk/sifir/yokluk';
 import { p1xMetni } from '../../../sk/para/sanalDolar';
-import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -89,6 +89,7 @@ export const triggerCryptoHaptic = (
 
 const ActionPanel = () => {
   const styles = useStyles();
+  const { t } = useTranslation();
   const selectedCoin = useCoinStore(state => state.selectedCoin) ?? '';
   const leverage = useOpenOrderStore(state => state.leverage);
   const setLeverage = useOpenOrderStore(state => state.setLeverage);
@@ -121,16 +122,17 @@ const ActionPanel = () => {
         ? bilinenMetin(kalemMiktari(goldItem), String)
         : bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => p1xMetni(b, seciliParaDili()));
 
-      const currencyName = isGold ? 'GOLD' : 'USD';
-
       // Mesajı duruma göre ayarla
       const message = isGold
-        ? `You need ${
-            amountNeeded ?? '-'
-          } GOLD to execute this action. You have ${currentBalance} GOLD.`
-        : `Insufficient virtual $ balance to open this position. You have virtual ${currentBalance}. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.`;
+        ? t('trades.action.insufficientGoldMessage', {
+            needed: amountNeeded ?? '-',
+            balance: currentBalance,
+          })
+        : t('trades.action.insufficientUsdMessage', {
+            balance: currentBalance,
+          });
 
-      const primaryLabel = 'Top Up';
+      const primaryLabel = t('trades.action.topUp');
 
       // Gidilecek sayfa
       const handlePress = () => {
@@ -148,14 +150,16 @@ const ActionPanel = () => {
         SheetAPI.open(
           'dialog',
           {
-            title: `Insufficient ${kurEtiketi(currencyName)}`,
+            title: isGold
+              ? t('trades.harvest.error.title')
+              : t('trades.action.insufficientUsdTitle'),
             message,
             primary: {
               label: primaryLabel,
               onPress: handlePress,
             },
             secondary: {
-              label: 'Cancel',
+              label: t('common.cancel'),
               onPress: async () => {},
             },
           },
@@ -168,7 +172,7 @@ const ActionPanel = () => {
         );
       }, 100);
     },
-    [navigation, wallet, goldItem],
+    [navigation, wallet, goldItem, t],
   );
 
   const handleOrderError = useCallback(
@@ -199,14 +203,21 @@ const ActionPanel = () => {
       SheetAPI.open(
         'dialog',
         {
-          title: 'Harvest Profits',
+          title: t('trades.harvest.dialog.title'),
           message: hasHarvest
             ? goldCost !== undefined
-              ? `Harvest ${harvested} positions for ${totalProfit} virtual $ profit. Fee: ${goldCost} GOLD. Proceed?`
-              : 'Harvest open positions now?'
-            : 'No profits available.',
+              ? t('trades.action.harvestMessage', {
+                  harvested,
+                  // Kâr P1X defteridir (`totalCraftedP1x`; 100 P1X = $1) → `p1xMetni`.
+                  profit: p1xMetni(totalProfit ?? '0', seciliParaDili()),
+                  gold: goldCost,
+                })
+              : t('trades.action.harvestPrompt')
+            : t('trades.action.noProfits'),
           primary: {
-            label: hasHarvest ? 'Confirm' : 'Close',
+            label: hasHarvest
+              ? t('trades.harvest.dialog.confirm')
+              : t('trades.harvest.dialog.close'),
             onPress: async () => {
               if (!hasHarvest) return;
               await harvestMutation.mutateAsync(undefined, {
@@ -225,7 +236,7 @@ const ActionPanel = () => {
           },
           secondary: hasHarvest
             ? {
-                label: 'Cancel',
+                label: t('trades.harvest.dialog.cancel'),
                 onPress: async () => {},
               }
             : undefined,
@@ -238,7 +249,7 @@ const ActionPanel = () => {
         },
       );
     },
-    [harvestMutation, openInsufficientDialog],
+    [harvestMutation, openInsufficientDialog, t],
   );
 
   useEffect(() => {

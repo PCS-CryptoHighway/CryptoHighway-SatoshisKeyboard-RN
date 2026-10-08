@@ -72,24 +72,24 @@ const TradeListEmptyComponent = ({
     switch (filter) {
       case 'positions':
         return {
-          title: t('empty.positions.title') || 'No Open Positions',
-          desc:
-            t('empty.positions.description') || 'You have no active positions.',
+          title: t('empty.positions.title'),
+          desc: t('empty.positions.description'),
         };
       case 'orders':
         return {
-          title: t('empty.orders.title') || 'No Open Orders',
-          desc:
-            t('empty.orders.description') ||
-            'Any open orders will appear here.',
+          title: t('empty.orders.title'),
+          desc: t('empty.orders.description'),
         };
       case 'trades':
         return {
-          title: t('empty.trades.title') || 'No Trade History',
-          desc: t('empty.trades.description') || 'Your closed trades history.',
+          title: t('empty.trades.title'),
+          desc: t('empty.trades.description'),
         };
       default:
-        return { title: 'No Data', desc: 'Nothing to display.' };
+        return {
+          title: t('empty.noData.title'),
+          desc: t('empty.noData.description'),
+        };
     }
   };
 
@@ -123,6 +123,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
     ref,
   ) => {
     const r = useRenk();
+    const { t: tCommon } = useTranslation();
     const internalListRef = useRef<SectionList>(null);
 
     useImperativeHandle(
@@ -229,7 +230,7 @@ const TradeList = forwardRef<TradeListHandle, TradeListProps>(
                 marginTop: 20,
               }}
             >
-              Tap to retry
+              {tCommon('common.tapToRetry')}
             </Text>
           </Pressable>
         );

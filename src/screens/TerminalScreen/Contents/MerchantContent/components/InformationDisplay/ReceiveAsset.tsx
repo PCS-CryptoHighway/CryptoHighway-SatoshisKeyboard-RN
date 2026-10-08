@@ -1,4 +1,5 @@
 import { View, Text, Image } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
 import { verticalScale } from '../../../../../../utils/metrics';
@@ -22,6 +23,7 @@ import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
  * SELL modunda: Quote asset (USD veya Item)
  */
 const ReceiveAsset = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const { data: wallet } = useWallet();
@@ -182,7 +184,7 @@ const ReceiveAsset = () => {
             <Text
               style={[styles.valueText, { color: r('solukIkincil', K.textMutedDark3) }]}
             >
-              Loading...
+              {t('common.loading')}
             </Text>
           ) : (
             <View

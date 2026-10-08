@@ -27,9 +27,18 @@ const PositionCard = ({ id }: PositionCardProps) => {
   const handleShare = useCallback(() => {
     if (!position || !formatted) return;
     Share.share({
-      message: `${position.symbol} ${position.side} ${position.leverage}x\nEntry: ${formatted.entryPrice} | Mark: ${formatted.markPrice}\nPnL: ${formatted.pnlUsd} (${formatted.pnlPercent})\nSize: ${formatted.size}`,
+      message: t('share.position', {
+        symbol: position.symbol,
+        side: position.side,
+        leverage: position.leverage,
+        entry: formatted.entryPrice,
+        mark: formatted.markPrice,
+        pnl: formatted.pnlUsd,
+        percent: formatted.pnlPercent,
+        size: formatted.size,
+      }),
     });
-  }, [position, formatted]);
+  }, [position, formatted, t]);
 
   const handleClose = useCallback(() => {
     SheetAPI.open(

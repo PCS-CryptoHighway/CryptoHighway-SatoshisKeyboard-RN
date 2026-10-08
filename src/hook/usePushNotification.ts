@@ -40,6 +40,7 @@ import type { DeviceRegisterPayload } from '../services/notification/notificatio
 import { izinDurumu } from '../sk/ekranlar/ayarlar/bildirimIzni';
 import { ayarYereli, saatDilimi } from '../sk/ekranlar/ayarlar/dil';
 import { createUILogger } from '../utils/logger';
+import i18n from '../localization/i18n';
 import { useNotificationStore } from '../store/notificationStore';
 
 const kaydedici = () => createUILogger('usePushNotification');
@@ -100,11 +101,11 @@ export const usePushNotification = (userId?: string) => {
         const title =
           remoteMessage.notification?.title ||
           remoteMessage.data?.title ||
-          'Bildirim';
+          i18n.t('notificationsScreen.push.fallbackTitle');
         const body =
           remoteMessage.notification?.body ||
           remoteMessage.data?.body ||
-          'Yeni bir gelişme var.';
+          i18n.t('notificationsScreen.push.fallbackBody');
         const data = remoteMessage.data || {};
         const topic = data.topic as string | undefined;
 

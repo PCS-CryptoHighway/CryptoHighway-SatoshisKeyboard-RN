@@ -17,6 +17,7 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {
   horizontalScale,
@@ -67,6 +68,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
   ({ item, onEquip, onUnequip, isLoading }) => {
+    const { t } = useTranslation();
     const scale = useSharedValue(1);
     const isEquipped = item.equippedSlot !== null;
     const itemColor = getItemColor(item);
@@ -115,7 +117,7 @@ const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
             {item.name}
           </Text>
           <Text style={styles.itemDescription} numberOfLines={1}>
-            {item.description || 'No description'}
+            {item.description || t('lfa.loadout.noDescription')}
           </Text>
         </View>
         <View
@@ -133,7 +135,9 @@ const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
                 isEquipped && { color: itemColor },
               ]}
             >
-              {isEquipped ? `SLOT ${item.equippedSlot! + 1}` : 'OFF'}
+              {isEquipped
+                ? t('lfa.loadout.slotN', { n: item.equippedSlot! + 1 })
+                : t('lfa.loadout.off')}
             </Text>
           )}
         </View>
@@ -145,6 +149,7 @@ const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
 type Props = { id: string };
 
 export const LoadoutBody: React.FC<Props> = ({ id }) => {
+  const { t } = useTranslation();
   const {
     data: itemsData,
     isLoading: isFetching,
@@ -223,7 +228,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
         <View>
           <Text style={styles.title}>LOADOUT</Text>
           <Text style={styles.subtitle}>
-            Equipped: {equippedItems.length}/3 slots
+            {t('lfa.loadout.equippedCount', { count: equippedItems.length })}
           </Text>
         </View>
       </View>
@@ -232,13 +237,13 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
       {isFetching && items.length === 0 ? (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={COLORS.cyan} />
-          <Text style={styles.loadingText}>Loading items...</Text>
+          <Text style={styles.loadingText}>{t('lfa.loadout.loadingItems')}</Text>
         </View>
       ) : items.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No LFA items found</Text>
+          <Text style={styles.emptyText}>{t('lfa.loadout.noItems')}</Text>
           <Text style={styles.emptySubtext}>
-            Purchase items from the store to equip them here
+            {t('lfa.loadout.noItemsHint')}
           </Text>
         </View>
       ) : (
@@ -246,7 +251,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
           {/* Equipped Items */}
           {equippedItems.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>EQUIPPED</Text>
+              <Text style={styles.sectionTitle}>{t('lfa.loadout.equipped')}</Text>
               <View style={styles.itemsList}>
                 {equippedItems.map(item => (
                   <LoadoutItem
@@ -264,7 +269,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
           {/* Available Items */}
           {unequippedItems.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>AVAILABLE</Text>
+              <Text style={styles.sectionTitle}>{t('lfa.loadout.available')}</Text>
               <View style={styles.itemsList}>
                 {unequippedItems.map(item => (
                   <LoadoutItem
@@ -283,7 +288,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
 
       {/* Close button */}
       <Pressable style={styles.closeButton} onPress={handleClose}>
-        <Text style={styles.closeButtonText}>CLOSE</Text>
+        <Text style={styles.closeButtonText}>{t('lfa.loadout.close')}</Text>
       </Pressable>
     </BottomSheetScrollView>
   );

@@ -53,7 +53,7 @@ const AccountInfoScreen = () => {
                 },
               ]}
             >
-              {profile?.username || 'Unknown'}
+              {profile?.username || t('accountInfoScreen.unknownUser')}
             </Text>
           </View>
 

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback } from 'react';
 import { View, Text, TextInput, Pressable } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
@@ -31,6 +32,7 @@ const MarginSection = ({
 }: MarginSectionProps) => {
   const r = useRenk();
   const styles = useStyles();
+  const { t } = useTranslation();
   // `marginUsd` P1X defteridir (Server `baseEnergy`; 100 P1X = $1): oyuncu sanal $
   // yazar ve okur, mağaza P1X kalır (`useP1xGirdi`). `walletBalance` hazır sanal $ metni.
   const girdi = useP1xGirdi(marginUsd, onMarginChange);
@@ -42,8 +44,10 @@ const MarginSection = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.label}>Margin</Text>
-        <Text style={styles.balance}>Balance: {walletBalance}</Text>
+        <Text style={styles.label}>{t('createOrder.margin')}</Text>
+        <Text style={styles.balance}>
+          {t('createOrder.balance', { balance: walletBalance })}
+        </Text>
       </View>
 
       <View style={styles.inputRow}>

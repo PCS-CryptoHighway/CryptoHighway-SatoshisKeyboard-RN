@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import {
@@ -29,6 +30,7 @@ const OrderSummaryRow = ({
   estLiqPrice,
 }: OrderSummaryRowProps) => {
   const styles = useStyles();
+  const { t } = useTranslation();
   // `marginUsd` P1X defteridir (Server `baseEnergy`; 100 P1X = $1): boyut sanal $ metni,
   // coin adedi gerçek $ teminat (÷100) üzerinden; fiyatlar gerçek $.
   const positionSize = useMemo(() => {
@@ -57,19 +59,21 @@ const OrderSummaryRow = ({
   return (
     <View style={styles.container}>
       <View style={styles.row}>
-        <Text style={styles.rowLabel}>Position Size</Text>
+        <Text style={styles.rowLabel}>{t('createOrder.positionSize')}</Text>
         <Text style={styles.rowValue}>{positionSize}</Text>
       </View>
       <View style={styles.divider} />
       <View style={styles.row}>
-        <Text style={styles.rowLabel}>{baseAsset} Amount</Text>
+        <Text style={styles.rowLabel}>
+          {t('createOrder.assetAmount', { asset: baseAsset })}
+        </Text>
         <Text style={styles.rowValue}>
           {contractSize} {baseAsset}
         </Text>
       </View>
       <View style={styles.divider} />
       <View style={styles.row}>
-        <Text style={styles.rowLabel}>Est. Liq. Price</Text>
+        <Text style={styles.rowLabel}>{t('tradeCards.estLiqPrice')}</Text>
         <Text style={[styles.rowValue, styles.liqValue]}>{estLiqPrice}</Text>
       </View>
     </View>

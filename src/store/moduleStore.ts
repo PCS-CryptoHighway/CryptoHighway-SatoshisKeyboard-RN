@@ -2,6 +2,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import i18n from '../localization/i18n';
 
 export type ModuleId =
   | 'Terminal'
@@ -40,22 +41,28 @@ export const MODULE_REGISTRY: Record<ModuleId, ModuleConfig> = {
     id: 'CryptoHighway',
     label: 'CryptoHighway',
     state: 'locked',
-    lockMessage:
-      "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future.",
+    // Okunduğu an uygulamanın dilinde (dil değişince yeniden okunur).
+    get lockMessage() {
+      return i18n.t('lockScreen.modules.cryptoHighway');
+    },
   },
   FightArena: {
     id: 'FightArena',
     label: 'FightArena',
     state: 'locked',
-    lockMessage:
-      'The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction.',
+    // Okunduğu an uygulamanın dilinde (dil değişince yeniden okunur).
+    get lockMessage() {
+      return i18n.t('lockScreen.modules.fightArena');
+    },
   },
   NFTs: {
     id: 'NFTs',
     label: 'NFTs',
     state: 'locked',
-    lockMessage:
-      'The gallery is being curated. Collect unique digital assets and trade them in the upcoming marketplace.',
+    // Okunduğu an uygulamanın dilinde (dil değişince yeniden okunur).
+    get lockMessage() {
+      return i18n.t('lockScreen.modules.nfts');
+    },
   },
 };
 

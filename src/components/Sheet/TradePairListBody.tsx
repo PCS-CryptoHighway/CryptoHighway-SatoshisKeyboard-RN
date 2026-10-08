@@ -94,7 +94,7 @@ const FilterHeader = React.memo(
                     },
                   ]}
                 >
-                  {filter === 'All' ? t('marketplace.all', 'All') : kurEtiketi(filter)}
+                  {filter === 'All' ? t('common.all') : kurEtiketi(filter)}
                 </Text>
               </Pressable>
             );
@@ -115,6 +115,7 @@ const TradePairItem = React.memo(
     onPress: (pair: ITradePair) => void;
     theme: any;
   }) => {
+    const { t } = useTranslation();
     const priceChange = parseFloat(item.priceChange24h);
     const isPositive = priceChange >= 0;
 
@@ -169,7 +170,7 @@ const TradePairItem = React.memo(
             <Text
               style={[styles.volumeText, { color: theme.colors.text.muted }]}
             >
-              Vol: {formatVolume(item.volume24h)}
+              {t('terminalPro.volumeLabel', { value: formatVolume(item.volume24h) })}
             </Text>
           </View>
         </View>
@@ -263,15 +264,12 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
           <Text
             style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
           >
-            {t('marketplace.empty.search.title', 'No Results Found')}
+            {t('terminalPro.noResults')}
           </Text>
           <Text
             style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
           >
-            {t(
-              'marketplace.empty.search.subtitle',
-              'Try searching for a different pair.',
-            )}
+            {t('terminalPro.noResultsHint')}
           </Text>
         </View>
       );
@@ -283,12 +281,12 @@ export const TradePairListBody: React.FC<Props> = ({ id, onSelect }) => {
           <Text
             style={[styles.emptyTitle, { color: theme.colors.onBackground }]}
           >
-            {t('marketplace.empty.title', 'No Trading Pairs')}
+            {t('terminalPro.noPairsTitle')}
           </Text>
           <Text
             style={[styles.emptySubtitle, { color: theme.colors.text.muted }]}
           >
-            {t('marketplace.empty.subtitle', 'No trading pairs available yet.')}
+            {t('terminalPro.noPairsHint')}
           </Text>
         </View>
       );

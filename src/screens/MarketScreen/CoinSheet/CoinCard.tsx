@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -28,6 +29,7 @@ export const CoinCard: React.FC<CoinCardProps> = ({
   onPress,
 }) => {
   const r = useRenk();
+  const { t } = useTranslation();
   // Fiyat canlı (Server WS); 24 sa değişim ve hacim `/market/tickers`ten.
   const canli = useLiveTicker(item.symbol);
   const yuzde = item.priceChangePercentage24h;
@@ -65,7 +67,12 @@ export const CoinCard: React.FC<CoinCardProps> = ({
           <Text
             style={[styles.volumeText, { color: r('soluk', K.textMutedDark) }]}
           >
-            Vol: {item.totalVolume !== null ? `$${formatNumberShort(item.totalVolume)}` : '-'}
+            {t('coinCard.volume', {
+              value:
+                item.totalVolume !== null
+                  ? `$${formatNumberShort(item.totalVolume)}`
+                  : '-',
+            })}
           </Text>
         </View>
       </View>

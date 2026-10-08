@@ -30,7 +30,7 @@ const CardHeader = ({
   timestampFormat = 'time',
   onShare,
 }: CardHeaderProps) => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const isSpot = mode === 'spot';
@@ -70,7 +70,9 @@ const CardHeader = ({
         <Text style={styles.symbol}>{symbol.replace('USDT', '')}</Text>
         <View style={[styles.badge, { backgroundColor: sideBg }]}>
           <Text style={[styles.badgeText, { color: sideColor }]}>
-            {isSpot ? 'SPOT Hold' : `${leverage}x ${side === 'LONG' ? 'Long' : 'Short'}`}
+            {isSpot
+              ? t('tradeCards.spotHold')
+              : `${leverage}x ${side === 'LONG' ? 'Long' : 'Short'}`}
           </Text>
         </View>
       </View>

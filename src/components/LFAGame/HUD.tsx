@@ -7,6 +7,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import {
   useLFAGameStore,
@@ -18,6 +19,7 @@ import AnimatedComboText from './AnimatedComboText';
 import AnimatedOverloadText from './AnimatedOverloadText';
 
 const HUD: React.FC = () => {
+  const { t } = useTranslation();
   // SharedValues - NO re-renders when these change
   const { comboValue, overloadValue } = useLFAAnimatedValues();
 
@@ -95,14 +97,14 @@ const HUD: React.FC = () => {
           <Text
             style={[styles.timerText, { color: ITEM_COLORS.momentum_lens }]}
           >
-            ⏱ MOMENTUM: {countdown}s
+            {t('lfa.hud.momentum', { seconds: countdown })}
           </Text>
         </View>
       )}
 
       {/* USD Value - ZERO RE-RENDER */}
       <View style={styles.usdContainer}>
-        <Text style={styles.usdLabel}>OVERLOAD VALUE</Text>
+        <Text style={styles.usdLabel}>{t('lfa.hud.overloadValue')}</Text>
         <AnimatedOverloadText
           overloadValue={overloadValue}
           style={styles.usdValue}

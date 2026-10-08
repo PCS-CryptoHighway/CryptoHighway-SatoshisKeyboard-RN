@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
@@ -13,6 +14,7 @@ interface PairHeaderProps {
 }
 
 const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
+  const { t } = useTranslation();
   const r = useRenk();
 
   return (
@@ -44,14 +46,14 @@ const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
 
         <View style={styles.pairDetails}>
           <Text style={[styles.pairName, { color: r('metin', K.white2) }]}>
-            {pair ? `${pair.baseItemName}` : 'Select Pair'}
+            {pair ? `${pair.baseItemName}` : t('terminalPro.selectPair')}
           </Text>
           <Text style={[styles.pairQuote, { color: r('metinYumusak', K.textMutedDark) }]}>
             {pair
               ? pair.quoteAsset === 'USD'
                 ? `/ ${sanalKurEtiketi()}`
                 : `/ ${pair.quoteItemName}`
-              : 'Tap to choose'}
+              : t('terminalPro.tapToChoose')}
           </Text>
         </View>
       </View>

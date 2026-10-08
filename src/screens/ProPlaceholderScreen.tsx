@@ -5,8 +5,10 @@ import { useRenk } from '../sk/ekran/tema';
 import { K } from '../sk/ekran/klasik';
 import { useSelectedModuleConfig } from '../store/moduleStore';
 import { moderateScale } from '../utils/metrics';
+import { useTranslation } from 'react-i18next';
 
 const ProPlaceholderScreen: React.FC = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const moduleConfig = useSelectedModuleConfig();
 
@@ -18,10 +20,10 @@ const ProPlaceholderScreen: React.FC = () => {
         {moduleConfig.label}
       </Text>
       <Text style={[styles.subtitle, { color: r('metinYumusak', K.textMutedDark) }]}>
-        Pro Mode
+        {t('pro.placeholder.mode')}
       </Text>
       <Text style={[styles.description, { color: r('soluk', K.textMutedDark2) }]}>
-        Coming Soon
+        {t('common.comingSoon')}
       </Text>
     </View>
   );

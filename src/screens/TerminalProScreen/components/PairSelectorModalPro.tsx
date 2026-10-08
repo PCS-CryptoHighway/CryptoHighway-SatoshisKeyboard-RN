@@ -4,6 +4,7 @@
  */
 
 import React, { memo, useState, useMemo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View,
   Modal,
@@ -86,6 +87,7 @@ interface PairItemProps {
 }
 
 const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemProps) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const priceChange = parseFloat(pair.priceChange24h || '0');
@@ -130,7 +132,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
             </Text>
           </Text>
           <Text style={styles.modalPairVolume}>
-            Vol: {formatVolume(pair.volume24h)}
+            {t('terminalPro.volumeLabel', { value: formatVolume(pair.volume24h) })}
           </Text>
         </View>
 
@@ -173,6 +175,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
 
 const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
   ({ visible, onClose, pairs, selectedPairId, onSelectPair }) => {
+    const { t } = useTranslation();
     const r = useRenk();
     const styles = useStyles();
     const [searchQuery, setSearchQuery] = useState('');
@@ -226,7 +229,7 @@ const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
         <SafeAreaView style={styles.modalContainer}>
           {/* Header */}
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Select Trading Pair</Text>
+            <Text style={styles.modalTitle}>{t('terminalPro.selectTradingPair')}</Text>
             <Pressable style={styles.modalCloseButton} onPress={handleClose}>
               <CloseIcon />
             </Pressable>
@@ -240,7 +243,7 @@ const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
             <SearchIcon />
             <TextInput
               style={styles.modalSearchInput}
-              placeholder="Search pairs..."
+              placeholder={t('terminalPro.searchPairs')}
               placeholderTextColor={r('solukIkincil', K.h71717A)}
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -262,8 +265,8 @@ const PairSelectorModalPro: React.FC<PairSelectorModalProProps> = memo(
               <View style={styles.loadingContainer}>
                 <Text style={styles.loadingText}>
                   {searchQuery
-                    ? 'No pairs found'
-                    : 'No trading pairs available'}
+                    ? t('terminalPro.noPairsFound')
+                    : t('terminalPro.noTradingPairs')}
                 </Text>
               </View>
             }

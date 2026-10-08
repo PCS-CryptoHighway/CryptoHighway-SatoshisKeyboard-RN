@@ -1,8 +1,31 @@
+import i18n from '../../../../../localization/i18n';
+
+// `label` bir getter: gösterildiği anda (render) aktif dile göre çevrilir.
 export const DATE_PRESETS = [
-  { label: '7d', days: 7 },
-  { label: '30d', days: 30 },
-  { label: '90d', days: 90 },
-  { label: 'All', days: 0 },
+  {
+    get label(): string {
+      return i18n.t('pro.signal.preset7d');
+    },
+    days: 7,
+  },
+  {
+    get label(): string {
+      return i18n.t('pro.signal.preset30d');
+    },
+    days: 30,
+  },
+  {
+    get label(): string {
+      return i18n.t('pro.signal.preset90d');
+    },
+    days: 90,
+  },
+  {
+    get label(): string {
+      return i18n.t('common.all');
+    },
+    days: 0,
+  },
 ] as const;
 
 export const getDateFromPreset = (

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import Numpad from '../../../components/Numpad';
@@ -49,6 +50,7 @@ const PriceSection = ({
   onNumpadPress,
 }: PriceSectionProps) => {
   const styles = useStyles();
+  const { t } = useTranslation();
   const isLimit = orderType === 'LIMIT';
 
   return (
@@ -56,7 +58,7 @@ const PriceSection = ({
       <View style={styles.row}>
         <View style={styles.priceBox}>
           <Text style={styles.priceLabel}>
-            {isLimit ? 'Limit Price' : 'Market Price'}
+            {isLimit ? t('tradeCards.limitPrice') : t('createOrder.marketPrice')}
           </Text>
           <Text style={[styles.priceValue, isLimit && styles.priceValueActive]}>
             {isLimit ? limitPrice || currentPrice || '—' : currentPrice}
@@ -64,7 +66,7 @@ const PriceSection = ({
         </View>
         {isLimit && (
           <Pressable onPress={onUseMarket} style={styles.useMarketBtn}>
-            <Text style={styles.useMarketLabel}>Use Market</Text>
+            <Text style={styles.useMarketLabel}>{t('limitOrder.useMarket')}</Text>
           </Pressable>
         )}
       </View>

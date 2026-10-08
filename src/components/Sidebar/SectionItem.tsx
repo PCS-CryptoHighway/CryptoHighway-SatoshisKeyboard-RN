@@ -40,7 +40,7 @@ const SectionItem = ({
         <Spacer width={horizontalScale(12)} />
         {locked && (
           <View style={styles.lockContainer}>
-            <Text style={styles.lockText}>Coming Soon</Text>
+            <Text style={styles.lockText}>{t('common.comingSoon')}</Text>
           </View>
         )}
       </View>

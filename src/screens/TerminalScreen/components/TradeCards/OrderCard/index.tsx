@@ -24,9 +24,15 @@ const OrderCard = ({ id }: OrderCardProps) => {
   const handleShare = useCallback(() => {
     if (!order || !formatted) return;
     Share.share({
-      message: `${order.symbol} ${order.side} ${order.leverage}x\nLimit: ${formatted.limitPrice}\nSize: ${formatted.size}`,
+      message: t('share.order', {
+        symbol: order.symbol,
+        side: order.side,
+        leverage: order.leverage,
+        limit: formatted.limitPrice,
+        size: formatted.size,
+      }),
     });
-  }, [order, formatted]);
+  }, [order, formatted, t]);
 
   const handleCancel = useCallback(() => {
     SheetAPI.open(

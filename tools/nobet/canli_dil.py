@@ -66,6 +66,17 @@ SATIS_IDDIASI = re.compile(
 )
 
 
+# OYUNCU PARASI SANAL $ (plan §0.3 canlı dil · KARAR 52 g; orkestra 2026-10-08 sk-rn-tr-rol):
+# oyuncunun bakiyesi/sermayesi "gerçek" diye anılmaz. Piyasa gerçek/canlıdır, para sanaldır
+# ("Gerçek piyasa verisi, sanal para" serbest); "gerçek para hareket etmez" gibi para
+# cümleleri bu desene girmez — yalnız bakiye/sermaye/fon/dolar iddiası.
+GERCEK_BAKIYE = re.compile(
+    r"gerçek (?:bakiye|sermaye|fon|dolar)|GERÇEK (?:BAKİYE|SERMAYE|FON|DOLAR)"
+    r"|\breal (?:balance|capital|funds|dollars?)\b",
+    re.I,
+)
+
+
 def disarida(yol):
     return "__tests__/" in yol or ".test." in yol or yol.startswith("src/services/__contract__/")
 
@@ -160,6 +171,14 @@ TR_GUNLUK_OP = re.compile(r"günlük op|GÜNLÜK OP", re.I)
 TR_OP_QUEST = re.compile(r"Günlük Operasyonlar|Günlük Operasyon Tamamland|GÜNLÜK OPERASYONLAR", re.I)
 
 
+# 59:    Oyun terimi kısaltması iki dilde aynı (rol sözlüğü): EN CPS / CPC diyen TR eş
+#        CPS / CPC der; TR uydurma kısaltma "SBT / TBT" 0. (Mekanik söz "kombo" 59 d'de
+#        TR'dir — o rol bu kuralın dışında, RC2 nöbetinin.) SBT/TBT her oyuncu dizesinde
+#        (JSON + kod) aranır; CPS/CPC eşliği EN/TR tablolarında.
+OYUN_KISALTMA = (re.compile(r"\bCPS\b"), re.compile(r"\bCPC\b"))
+TR_UYDURMA_KISALTMA = re.compile(r"\b(?:SBT|TBT)\b")
+
+
 def eslesik(en, tr, yol, out):
     if isinstance(en, str) and isinstance(tr, str):
         out.append((yol, en, tr))
@@ -207,6 +226,9 @@ def rol_bulgulari():
             bulgu.append(("KARAR 65 TR Günlük Operasyon", yol))
         if TR_OP_QUEST.search(tr):
             bulgu.append(("KARAR 65 quest = görev", yol))
+        for k in OYUN_KISALTMA:
+            if k.search(en) and not k.search(tr):
+                bulgu.append((f"KARAR 59 {k.pattern[2:5]} iki dilde aynı", yol))
     return bulgu, len(ciftler)
 
 
@@ -244,7 +266,7 @@ def kur_adi_bulgulari():
 
 
 def main():
-    yasak, cip, slogan, satis, sayi = [], [], [], [], 0
+    yasak, cip, slogan, satis, gercek, kisaltma, sayi = [], [], [], [], [], [], 0
     for yer, s in oyuncu_dizeleri():
         sayi += 1
         if YASAK.search(s) or SIM_ROZET.search(s):
@@ -254,6 +276,10 @@ def main():
                 cip.append(yer)
         if SATIS_IDDIASI.search(s):
             satis.append(yer)
+        if GERCEK_BAKIYE.search(s):
+            gercek.append(yer)
+        if TR_UYDURMA_KISALTMA.search(s):
+            kisaltma.append(yer)
         if SLOGAN_PARCASI.search(s) and not any(k in s for k in SLOGAN):
             slogan.append(yer)
     if sayi < 5000:
@@ -262,12 +288,12 @@ def main():
     kur = kur_adi_bulgulari()
     if cift < 1000:
         bitir(KIRMIZI, f"canli_dil: yalnız {cift} EN/TR eş dize okundu — rol taraması kör (beklenen ≥ 1000)")
-    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + [("sanal $ satılmaz", y) for y in satis] + [("kur adı USD", y) for y in kur] + rol
+    bulgu = [("yasak söz", y) for y in yasak] + [("çip biçimi", y) for y in cip] + [("slogan", y) for y in slogan] + [("sanal $ satılmaz", y) for y in satis] + [("bakiye sanal $ (gerçek bakiye)", y) for y in gercek] + [("KARAR 59 TR SBT/TBT", y) for y in kisaltma] + [("kur adı USD", y) for y in kur] + rol
     if bulgu:
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · kur adı USD 0 · rol (KARAR 60/64/65) {cift} EN/TR eş 0 isabet")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC · 60/64/65) {cift} EN/TR eş 0 isabet")
 
 
 if __name__ == "__main__":

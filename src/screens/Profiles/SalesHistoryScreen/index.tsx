@@ -173,34 +173,33 @@ const SalesHistoryScreen = () => {
         onPress={() => {
           const statusLabel =
             outgoingBid.status === 'ACCEPTED'
-              ? 'Accepted'
+              ? t('salesHistory.bidDialog.accepted')
               : outgoingBid.status === 'REJECTED'
-              ? 'Rejected'
-              : 'Pending';
+              ? t('salesHistory.bidDialog.rejected')
+              : t('salesHistory.bidDialog.pending');
 
           const messageLines = [
-            `You bid ${formatPrice(
-              outgoingBid.bid,
-              outgoingBid.currency,
-            )} for ${outgoingBid.storeItemName} ${
-              outgoingBid.storeItemQuantity
-            }x.`,
-            `Status: ${statusLabel}.`,
+            t('salesHistory.bidDialog.youBid', {
+              price: formatPrice(outgoingBid.bid, outgoingBid.currency),
+              item: outgoingBid.storeItemName,
+              quantity: outgoingBid.storeItemQuantity,
+            }),
+            t('salesHistory.bidDialog.status', { status: statusLabel }),
           ];
           if (outgoingBid.note) {
-            messageLines.push(`Note: ${outgoingBid.note}`);
+            messageLines.push(t('salesHistory.bidDialog.note', { note: outgoingBid.note }));
           }
 
           SheetAPI.open(
             'dialog',
             {
-              title: 'Bid Details',
+              title: t('salesHistory.bidDialog.title'),
               message: messageLines.join('\n'),
               primary: {
-                label: 'Delete',
+                label: t('common.delete'),
                 onPress: () => cancelStoreBid(outgoingBid.id),
               },
-              secondary: { label: 'Cancel', onPress: () => {} },
+              secondary: { label: t('common.cancel'), onPress: () => {} },
             },
             { snapPoints: ['35%'] },
           );

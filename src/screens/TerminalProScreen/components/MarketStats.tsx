@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet } from 'react-native';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
@@ -25,6 +26,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
   quoteAsset,
   quoteItemName,
 }) => {
+  const { t } = useTranslation();
   const r = useRenk();
 
   const priceChangeNum = parseFloat(priceChange24h || '0');
@@ -56,7 +58,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
         <Text
           style={[styles.mainStatLabel, { color: r('soluk', K.textMutedDark2) }]}
         >
-          Last Price
+          {t('terminalPro.lastPrice')}
         </Text>
         <Text
           style={[styles.mainStatValue, { color: r('metin', K.white2) }]}
@@ -69,7 +71,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
       <View style={styles.statsRow}>
         <View style={styles.stat}>
           <Text style={[styles.statLabel, { color: r('soluk', K.textMutedDark2) }]}>
-            24h Change
+            {t('terminalPro.change24h')}
           </Text>
           <Text style={[styles.statValue, { color: changeColor }]}>
             {isPositive ? '+' : ''}
@@ -79,7 +81,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
 
         <View style={styles.stat}>
           <Text style={[styles.statLabel, { color: r('soluk', K.textMutedDark2) }]}>
-            24h Volume
+            {t('terminalPro.volume24h')}
           </Text>
           <Text
             style={[styles.statValue, { color: r('metin', K.white2) }]}
@@ -90,7 +92,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
 
         <View style={styles.stat}>
           <Text style={[styles.statLabel, { color: r('kazanc', K.tradeBuy) }]}>
-            Best Bid
+            {t('terminalPro.bestBid')}
           </Text>
           <Text
             style={[styles.statValue, { color: r('metin', K.white2) }]}
@@ -101,7 +103,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
 
         <View style={styles.stat}>
           <Text style={[styles.statLabel, { color: r('zarar', K.tradeSell) }]}>
-            Best Ask
+            {t('terminalPro.bestAsk')}
           </Text>
           <Text
             style={[styles.statValue, { color: r('metin', K.white2) }]}

@@ -11,6 +11,7 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {
   horizontalScale,
@@ -44,6 +45,7 @@ interface LaserItemProps {
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
+  const { t } = useTranslation();
   const config = LASER_CONFIGS[tier];
   const ownedCount = useLFAGameStore(state => state.ownedLasers[tier]);
   const cost = useLFAGameStore(selectLaserCost(tier));
@@ -106,13 +108,16 @@ const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
       <View style={styles.laserInfo}>
         <Text style={styles.laserName}>{config.name}</Text>
         <Text style={styles.laserCps}>
-          +{config.value} {config.type.toUpperCase()} each
+          {t('lfa.upgrade.each', {
+            value: config.value,
+            type: config.type.toUpperCase(),
+          })}
         </Text>
       </View>
 
       {/* Owned count */}
       <View style={styles.ownedContainer}>
-        <Text style={styles.ownedLabel}>OWNED</Text>
+        <Text style={styles.ownedLabel}>{t('lfa.upgrade.owned')}</Text>
         <Text style={styles.ownedCount}>{ownedCount}</Text>
       </View>
 
@@ -166,6 +171,7 @@ const StatsDisplay: React.FC = React.memo(() => {
 type FilterType = 'cps' | 'cpt';
 
 export const UpgradeBody: React.FC<Props> = ({ id }) => {
+  const { t } = useTranslation();
   const [activeFilter, setActiveFilter] = useState<FilterType>('cps');
 
   const handleClose = useCallback(() => {
@@ -188,7 +194,7 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
       {/* Header */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>LASER UPGRADES</Text>
+          <Text style={styles.title}>{t('lfa.upgrade.title')}</Text>
           <StatsDisplay />
         </View>
         <View style={styles.balanceContainer}>
@@ -214,7 +220,9 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
           >
             ⚡ CPS
           </Text>
-          <Text style={styles.filterTabSubtext}>Auto/Second</Text>
+          <Text style={styles.filterTabSubtext}>
+            {t('lfa.upgrade.autoPerSecond')}
+          </Text>
         </Pressable>
         <Pressable
           style={[
@@ -231,7 +239,9 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
           >
             👆 CPT
           </Text>
-          <Text style={styles.filterTabSubtext}>Per Tap</Text>
+          <Text style={styles.filterTabSubtext}>
+            {t('lfa.upgrade.perTap')}
+          </Text>
         </Pressable>
       </View>
 
@@ -244,7 +254,7 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
 
       {/* Close button */}
       <Pressable style={styles.closeButton} onPress={handleClose}>
-        <Text style={styles.closeButtonText}>CLOSE</Text>
+        <Text style={styles.closeButtonText}>{t('lfa.upgrade.close')}</Text>
       </Pressable>
     </BottomSheetScrollView>
   );

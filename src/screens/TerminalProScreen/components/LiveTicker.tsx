@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useRef, memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import Animated, {
@@ -65,6 +66,7 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
   priceChange24h,
   quoteSymbol,
 }) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const prevPriceRef = useRef<number | null>(null);
@@ -150,7 +152,7 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
 
       {/* Subtext */}
       <Text style={styles.tickerSubtext}>
-        24h Change • {kurEtiketi(quoteSymbol)} Market
+        {t('terminalPro.change24hMarket', { quote: kurEtiketi(quoteSymbol) })}
       </Text>
     </Animated.View>
   );

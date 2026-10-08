@@ -218,7 +218,10 @@ describe('STREAK HUB', () => {
   });
 
   it('sunucu zincir/efor alanını SÖYLEMEDİ → o karo "—" (NOT YET / UNMEASURED uydurulmaz)', async () => {
-    const { currentChainCount: _a, longestChainCount: _b, bestPeakAps: _c, ...eksik } = ILERLEME;
+    const eksik: Record<string, unknown> = { ...ILERLEME };
+    delete eksik.currentChainCount;
+    delete eksik.longestChainCount;
+    delete eksik.bestPeakAps;
     mockYanitlar['GET /intel/progress'] = { data: eksik };
     const r = await kur(ILERLEME_ROTALARI.streakHub);
     expect(metin(r, 'streak-sayi')).toBe('DAY ONE');

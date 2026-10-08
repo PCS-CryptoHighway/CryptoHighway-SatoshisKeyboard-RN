@@ -49,7 +49,10 @@ const modul = (m: 'item' | 'signal' | 'crypto' | 'caravan'): SkRnHedefi => ({
 /** Classic çekmecesinin kilitli modül davranışı birebir (`Sidebar.handleSelectModule`). */
 const kilitli = (id: keyof typeof MODULE_REGISTRY): SkRnHedefi => ({
   rota: 'LockScreen',
-  params: { title: MODULE_REGISTRY[id].label, subtitle: MODULE_REGISTRY[id].lockMessage },
+  // Gezinme anında okunur: kilit metni uygulamanın o anki dilinde (RN-ch-dil).
+  get params() {
+    return { title: MODULE_REGISTRY[id].label, subtitle: MODULE_REGISTRY[id].lockMessage };
+  },
 });
 
 /** Taban (A-10, ölçüm 2026-09-30: 27 ekran · 51 boş kök). Dilimler buraya yazmaz. */

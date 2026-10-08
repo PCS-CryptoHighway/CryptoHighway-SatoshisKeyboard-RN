@@ -25,6 +25,7 @@ import { useUserItem } from '../../../../../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../../../../../constants/items';
 import { kalemMiktari } from '../../../../../../sk/sifir/yokluk';
 import { SifirYasasi } from '../../../../../../sk/sifir/sifir';
+import { p1xMetni, seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 
 const Filter = () => {
   const r = useRenk();
@@ -50,7 +51,8 @@ const Filter = () => {
     }) => {
       const { goldCost, harvested, totalProfit, availableGold } = opts;
       const hasHarvest = (harvested ?? 0) > 0;
-      const formattedProfit = parseFloat(totalProfit ?? '0').toFixed(2);
+      // Kâr P1X defteridir (sunucu `totalProfitUsd` = `totalCraftedP1x`; 100 P1X = $1) → `p1xMetni`.
+      const formattedProfit = p1xMetni(totalProfit ?? '0', seciliParaDili());
       const isFree = (goldCost ?? 0) === 0;
 
       const message = hasHarvest

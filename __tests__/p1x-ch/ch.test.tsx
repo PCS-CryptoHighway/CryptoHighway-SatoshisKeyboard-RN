@@ -14,7 +14,9 @@ jest.mock('i18next', () => ({
   },
   t: (k: string) => k,
 }));
-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k} ${JSON.stringify(o)}` : k) }),
+}));
 jest.mock('../../src/components/SliderControl', () => () => null);
 jest.mock('../../src/hook/useLiveTicker', () => ({ useLiveTicker: () => ({ price: 0, formattedPrice: '0' }) }));
 
@@ -58,7 +60,7 @@ describe('CreateOrder · MarginSection', () => {
     expect(girdi(r).props.keyboardType).toBe('decimal-pad');
     act(() => girdi(r).props.onChangeText('25.5'));
     expect(degisti).toHaveBeenLastCalledWith('2550');
-    expect(metin(r)).toContain('Balance: $10,000.00');
+    expect(metin(r)).toContain('createOrder.balance {"balance":"$10,000.00"}');
     expect(metin(r)).not.toMatch(/\bUSD\b/);
   });
   it('TR: girdi ondalığı virgül', async () => {

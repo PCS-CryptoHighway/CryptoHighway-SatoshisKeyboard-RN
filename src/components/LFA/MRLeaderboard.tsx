@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
+import { useTranslation } from 'react-i18next';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import {
@@ -131,9 +132,10 @@ type MRLeaderboardProps = {
 };
 
 const MRLeaderboard: React.FC<MRLeaderboardProps> = ({ entries }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>🏆 MR LEADERBOARD</Text>
+      <Text style={styles.title}>{t('lfa.mr.leaderboardTitle')}</Text>
       {entries.map(entry => (
         <ScoreCard
           key={entry.rank}

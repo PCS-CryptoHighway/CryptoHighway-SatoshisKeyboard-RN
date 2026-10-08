@@ -44,6 +44,7 @@ const TradePairItem = React.memo(
     upColor: string;
     downColor: string;
   }) => {
+    const { t } = useTranslation();
     const styles = useStyles();
     const priceChange = parseFloat(item.priceChange24h);
     const isPositive = priceChange >= 0;
@@ -93,7 +94,7 @@ const TradePairItem = React.memo(
               {item.baseItemName}/{getQuoteLabel(item)}
             </Text>
             <Text style={[styles.volumeText, { color: mutedColor }]}>
-              Vol: {formatVolume(item.volume24h)}
+              {t('terminalPro.volumeLabel', { value: formatVolume(item.volume24h) })}
             </Text>
           </View>
         </View>
@@ -190,15 +191,12 @@ const TerminalProScreen: React.FC = () => {
           <Text
             style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
-            {t('marketplace.empty.search.title', 'No Results Found')}
+            {t('terminalPro.noResults')}
           </Text>
           <Text
             style={[styles.emptySubtitle, { color: r('metinYumusak', K.textMutedDark) }]}
           >
-            {t(
-              'marketplace.empty.search.subtitle',
-              'Try searching for a different pair.',
-            )}
+            {t('terminalPro.noResultsHint')}
           </Text>
         </View>
       );
@@ -210,12 +208,12 @@ const TerminalProScreen: React.FC = () => {
           <Text
             style={[styles.emptyTitle, { color: r('metin', K.white2) }]}
           >
-            {t('marketplace.empty.title', 'No Trading Pairs')}
+            {t('terminalPro.noPairsTitle')}
           </Text>
           <Text
             style={[styles.emptySubtitle, { color: r('metinYumusak', K.textMutedDark) }]}
           >
-            {t('marketplace.empty.subtitle', 'No trading pairs available yet.')}
+            {t('terminalPro.noPairsHint')}
           </Text>
         </View>
       );
@@ -275,7 +273,7 @@ const TerminalProScreen: React.FC = () => {
                     { color: isActive ? r('vurguUstu', K.dark) : r('metin', K.white) },
                   ]}
                 >
-                  {filter === 'All' ? t('marketplace.all', 'All') : kurEtiketi(filter)}
+                  {filter === 'All' ? t('common.all') : kurEtiketi(filter)}
                 </Text>
               </Pressable>
             );

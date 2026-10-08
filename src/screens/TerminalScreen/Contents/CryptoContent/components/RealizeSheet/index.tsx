@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
@@ -42,6 +43,7 @@ interface RealizeSheetProps {
 }
 
 const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const { unrealizedPnlUsd } = useUnrealizedPnl();
@@ -59,8 +61,6 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
 
   const pnl = parseFloat(unrealizedPnlUsd) || 0;
   const pnlColor = getPnlColor(pnl, r);
-  const positionWord = openCount === 1 ? 'position' : 'positions';
-
   const handleRealize = useCallback(() => {
     closeAll();
     // Give optimistic UI time to clear, then dismiss sheet
@@ -89,17 +89,17 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
             <Text style={[styles.icon, { color: pnlColor }]}>♻️</Text>
 
             {/* Title */}
-            <Text style={styles.title}>Realize All Positions</Text>
+            <Text style={styles.title}>{t('realizeSheet.title')}</Text>
 
             {/* Info Card */}
             <View style={styles.infoCard}>
               <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Open Positions</Text>
+                <Text style={styles.infoLabel}>{t('realizeSheet.openPositions')}</Text>
                 <Text style={styles.infoValue}>{openCount}</Text>
               </View>
               <View style={styles.divider} />
               <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Unrealized PNL</Text>
+                <Text style={styles.infoLabel}>{t('realizeSheet.unrealizedPnl')}</Text>
                 <Text style={[styles.infoValue, { color: pnlColor }]}>
                   {formatPnl(pnl)}
                 </Text>
@@ -108,7 +108,9 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
 
             {/* Explanation */}
             <Text style={styles.explanation}>
-              {`This will close all ${openCount} open ${positionWord} at current market prices. Your realized profit or loss will be reflected in your wallet balance.`}
+              {openCount === 1
+                ? t('realizeSheet.explanationOne', { count: openCount })
+                : t('realizeSheet.explanationOther', { count: openCount })}
             </Text>
 
             {/* Action Button */}
@@ -125,7 +127,7 @@ const RealizeSheet = ({ visible, onClose }: RealizeSheetProps) => {
                 <ActivityIndicator color={r('metin', K.white)} />
               ) : (
                 <Text style={styles.actionButtonText}>
-                  Yes, Realize All
+                  {t('realizeSheet.confirm')}
                 </Text>
               )}
             </Pressable>

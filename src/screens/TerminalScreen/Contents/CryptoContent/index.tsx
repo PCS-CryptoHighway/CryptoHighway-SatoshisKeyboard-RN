@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useMemo, useCallback, useState } from 'react';
 import {
   Modal,
@@ -29,6 +30,7 @@ import { useTerminalStore } from '../../store/terminalStore';
 import { useWallet } from '../../../../hook/profile/profile.hook';
 
 const CryptoContent = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const sheetStyles = useSheetStyles();
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
@@ -187,13 +189,14 @@ const CryptoContent = () => {
           <Pressable style={sheetStyles.sheet} onPress={() => {}}>
             <View style={sheetStyles.handle} />
             <Text style={sheetStyles.icon}>⚡</Text>
-            <Text style={sheetStyles.title}>Barbell Strategy Required</Text>
+            <Text style={sheetStyles.title}>{t('cryptoContent.barbellRequired.title')}</Text>
             <Text style={sheetStyles.desc}>
-              Activate Barbell Strategy from your Wallet to open positions in
-              CryptoMarket.
+              {t('cryptoContent.barbellRequired.description')}
             </Text>
             <Pressable style={sheetStyles.button} onPress={handleGoToWallet}>
-              <Text style={sheetStyles.buttonText}>Go to Wallet</Text>
+              <Text style={sheetStyles.buttonText}>
+                {t('cryptoContent.barbellRequired.goToWallet')}
+              </Text>
             </Pressable>
           </Pressable>
         </Pressable>

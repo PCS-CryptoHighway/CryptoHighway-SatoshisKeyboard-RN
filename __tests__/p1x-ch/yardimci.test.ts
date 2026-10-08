@@ -76,3 +76,26 @@ describe('equity akışı: sunucu *P1x adları', () => {
     expect(equityFromWire(null)).toBeNull();
   });
 });
+
+describe('dil tabloları: sanal $ metni alan yer tutucu ikinci kez $ ile sarılmaz', () => {
+  // Bu anahtarlara giden değer `p1xMetni` çıktısıdır ("$10.00"); "${{x}}" ya da
+  // "{{x}} virtual $" → "$$10.00" / "$10.00 virtual $". Doğrusu "virtual {{x}}" / "sanal {{x}}" (KARAR 52 g).
+  const ANAHTARLAR = [
+    'createOrder.balance',
+    'trades.action.insufficientUsdMessage',
+    'trades.action.harvestMessage',
+    'trades.harvest.dialog.message',
+    'trades.harvest.dialog.freeHarvest',
+  ];
+  const oku = (dil: string) => require(`../../src/localization/locales/${dil}.json`);
+  const al = (j: any, yol: string): string => yol.split('.').reduce((d, k) => d?.[k], j);
+  it.each(['en', 'tr'])('%s', dil => {
+    const j = oku(dil);
+    for (const a of ANAHTARLAR) {
+      const v = al(j, a);
+      expect(typeof v).toBe('string');
+      expect(v).not.toMatch(/\$\{\{|\}\}\s*(virtual |sanal )?\$/i);
+      expect(v).toMatch(/(virtual|sanal) \{\{/i);
+    }
+  });
+});

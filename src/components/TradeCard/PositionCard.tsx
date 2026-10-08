@@ -277,6 +277,7 @@ const PositionCardBody = React.memo(
     leverage: number;
   }) => {
     const { theme } = useTheme();
+    const { t } = useTranslation();
     const { isProfit } = useCalculatedPnL(
       symbol,
       parseFloat(entryPrice),
@@ -289,27 +290,27 @@ const PositionCardBody = React.memo(
     return (
       <View style={styles.bodyContainer}>
         <InfoRow
-          label="Size"
+          label={t('tradeCards.size')}
           value={p1xKisa(size, seciliParaDili())}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Net Value"
+          label={t('tradeCards.netValue')}
           value={p1xKisa(netValue, seciliParaDili())}
           color={'yellow'}
         />
         <InfoRow
-          label="Entry Price"
+          label={t('tradeCards.entryPrice')}
           value={'$' + formatSmartPrice(entryPrice)}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Current Price"
+          label={t('tradeCards.currentPrice')}
           value={'$' + currentPrice}
           color={isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell}
         />
         <InfoRow
-          label="Liq. Price"
+          label={t('tradeCards.liqPrice')}
           value={'$' + formatSmartPrice(liqudationPrice)}
           color={theme.colors.secondary}
         />

@@ -14,6 +14,7 @@ import Animated, {
   cancelAnimation,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { useTranslation } from 'react-i18next';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {
   horizontalScale,
@@ -40,6 +41,7 @@ interface OverloadButtonProps {
 const OverloadButton: React.FC<OverloadButtonProps> = ({
   onOverloadComplete,
 }) => {
+  const { t } = useTranslation();
   const overload = useLFAGameStore(state => state.overload);
   const combo = useLFAGameStore(state => state.combo);
   const calculateOverloadValue = useLFAGameStore(
@@ -85,17 +87,15 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
 
       if (earned > 0) {
         Alert.alert(
-          '⚡ OVERLOAD COMPLETE',
-          `You earned $${earned.toFixed(
-            2,
-          )} virtual $!\n\nYour game has been reset.`,
-          [{ text: 'OK', style: 'default' }],
+          t('lfa.overload.completeTitle'),
+          t('lfa.overload.completeBody', { amount: earned.toFixed(2) }),
+          [{ text: t('common.ok'), style: 'default' }],
         );
         onOverloadComplete?.(earned);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to claim overload. Please try again.', [
-        { text: 'OK', style: 'default' },
+      Alert.alert(t('common.error'), t('lfa.overload.claimFailed'), [
+        { text: t('common.ok'), style: 'default' },
       ]);
     }
   }, [
@@ -106,6 +106,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
     overload,
     resetValues,
     onOverloadComplete,
+    t,
   ]);
 
   const handlePressIn = useCallback(() => {

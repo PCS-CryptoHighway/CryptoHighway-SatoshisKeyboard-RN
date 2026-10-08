@@ -64,7 +64,7 @@ const PrivacyPolicyScreen: React.FC<Props> = ({ navigation }) => {
     >
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <BackHeader
-        title="Privacy Policy"
+        title={t('privacyPolicy.screenTitle')}
         onPress={() => navigation.goBack()}
         paddingHorizontal={horizontalScale(16)}
       />

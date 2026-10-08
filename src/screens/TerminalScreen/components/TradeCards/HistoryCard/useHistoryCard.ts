@@ -1,25 +1,36 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { ITrades } from '../../../../../services/market/market.types';
 import { formatSmartPrice } from '../../../../../utils/formatter';
 import { p1xKisa, p1xIsaretli } from '../../../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
-const CLOSE_REASON_LABELS: Record<string, string> = {
-  MANUAL: 'Manual',
-  LIQUIDATION: 'Liquidation',
-  STOP_LOSS: 'Stop Loss',
-  TAKE_PROFIT: 'Take Profit',
+const closeReasonLabel = (reason: string, t: TFunction): string => {
+  switch (reason) {
+    case 'MANUAL':
+      return t('tradeCards.closeReasons.manual');
+    case 'LIQUIDATION':
+      return t('tradeCards.closeReasons.liquidation');
+    case 'STOP_LOSS':
+      return t('tradeCards.closeReasons.stopLoss');
+    case 'TAKE_PROFIT':
+      return t('tradeCards.closeReasons.takeProfit');
+    default:
+      return reason;
+  }
 };
 
 export function useHistoryCard(id: string) {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
 
   const trade = useMemo(() => {
     const data = queryClient.getQueryData<any>(['market-feed', 'trades']);
     if (!data?.pages) return null;
     for (const page of data.pages) {
-      const found = page.data?.find((t: ITrades) => t.id === id);
+      const found = page.data?.find((islem: ITrades) => islem.id === id);
       if (found) return found as ITrades;
     }
     return null;
@@ -44,10 +55,10 @@ export function useHistoryCard(id: string) {
       size: p1xKisa(trade.sizeUsd, dil),
       pnlUsd: p1xIsaretli(pnl, dil),
       pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
-      closeReason: CLOSE_REASON_LABELS[trade.closeReason] ?? trade.closeReason,
+      closeReason: closeReasonLabel(trade.closeReason, t),
       isProfit,
     };
-  }, [trade, dil]);
+  }, [trade, dil, t]);
 
   return {
     trade,

@@ -13,7 +13,19 @@
       "reconnecting": "Yeniden Bağlanılıyor..."
     },
     "error": "Hata",
-    "locked": "Yakında geliyor"
+    "locked": "Yakında geliyor",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "confirm": "Onayla",
+    "continue": "Devam Et",
+    "ok": "Tamam",
+    "success": "Tamamlandı",
+    "loading": "Yükleniyor...",
+    "tapToRetry": "Yeniden denemek için dokun",
+    "all": "Tümü",
+    "submit": "Gönder",
+    "comingSoon": "Yakında"
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
@@ -399,10 +411,61 @@
         "title": "Caravan Pro",
         "description": "Caravan Pro içeriği bir sonraki iterasyonda uygulanacak."
       }
+    },
+    "placeholder": {
+      "mode": "Pro Mod"
+    },
+    "signal": {
+      "statusOpen": "AÇIK",
+      "statusClosed": "KAPANDI",
+      "cash": "NAKİT",
+      "preset7d": "7 gün",
+      "preset30d": "30 gün",
+      "preset90d": "90 gün"
     }
   },
   "terminalPro": {
-    "detailTitle": "Parite Detayı"
+    "detailTitle": "Parite Detayı",
+    "volumeLabel": "Hacim: {{value}}",
+    "noResults": "Sonuç Bulunamadı",
+    "noResultsHint": "Farklı bir çift aramayı dene.",
+    "noPairsTitle": "İşlem Çifti Yok",
+    "noPairsHint": "Henüz işlem çifti yok.",
+    "depthChart": "Derinlik Grafiği",
+    "marketDepth": "Market Derinliği",
+    "buySideCaps": "ALIŞ TARAFI",
+    "sellSideCaps": "SATIŞ TARAFI",
+    "buySide": "Alış Tarafı",
+    "sellSide": "Satış Tarafı",
+    "openOrders": "Açık Emirler",
+    "availableQty": "Kullanılabilir Miktar",
+    "totalVolume": "Toplam Hacim",
+    "change24h": "24 sa Değişim",
+    "volume24h": "24 sa Hacim",
+    "high24h": "24 sa Yüksek",
+    "low24h": "24 sa Düşük",
+    "change24hMarket": "24 sa Değişim • {{quote}} Market",
+    "lastPrice": "Son Fiyat",
+    "bestBid": "En İyi Alış",
+    "bestAsk": "En İyi Satış",
+    "orderBook": "Emir Defteri",
+    "qty": "Miktar",
+    "bidPrice": "Alış Fiyatı",
+    "askPrice": "Satış Fiyatı",
+    "bidShort": "Bid",
+    "askShort": "Ask",
+    "noBids": "Alış emri yok",
+    "noAsks": "Satış emri yok",
+    "loadingOrderBook": "Emir defteri yükleniyor...",
+    "spread": "Makas:",
+    "selectPair": "Pair Seç",
+    "tapToChoose": "Seçmek için dokun",
+    "tapToChoosePair": "İşlem çifti seçmek için dokun",
+    "change": "Değiştir",
+    "selectTradingPair": "İşlem Çifti Seç",
+    "searchPairs": "Çift ara...",
+    "noPairsFound": "Çift bulunamadı",
+    "noTradingPairs": "Mevcut işlem çifti yok"
   },
   "linkSolanaWallet": {
     "title": "Solana cüzdanınızı bağlayın",
@@ -435,7 +498,21 @@
   "action": {
     "short": "S",
     "long": "L",
-    "text": "Aksiyon"
+    "text": "Aksiyon",
+    "errors": {
+      "selectPair": "Lütfen önce bir işlem çifti seçin",
+      "enterQuantity": "Lütfen bir miktar girin",
+      "validLimitPrice": "Lütfen geçerli bir limit fiyatı belirleyin",
+      "setExpiry": "Lütfen emir bitiş süresini belirleyin",
+      "limitOrderFailed": "Limit emri oluşturulamadı"
+    },
+    "limitOrderCreated": "Limit emri oluşturuldu: {{side}} {{quantity}} {{name}} @ {{price}} · son: {{expiry}}",
+    "boughtSuccess": "{{quantity}} {{name}} başarıyla satın alındı",
+    "soldSuccess": "{{quantity}} {{name}} başarıyla satıldı",
+    "sideBuy": "AL",
+    "sideSell": "SAT",
+    "sell": "Sat",
+    "calculating": "Hesaplanıyor..."
   },
   "orderCard": {
     "limit": "Limit",
@@ -456,7 +533,8 @@
     "item": {
       "buy": "Satın Al",
       "expired": "Süresi Doldu",
-      "endsIn": "Kalan"
+      "endsIn": "Kalan",
+      "buyCaps": "SATIN AL"
     },
     "topup": {
       "buy": "Satın Al",
@@ -474,7 +552,8 @@
       "capReached": "Yarın yeniden gel"
     },
     "empty": "Şu anda mevcut ürün bulunmuyor.",
-    "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak."
+    "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak.",
+    "searchItems": "Öge ara..."
   },
   "lastTransaction": {
     "title": "Geçmiş",
@@ -522,9 +601,9 @@
       "button": "Hasat",
       "dialog": {
         "title": "Kar Hasatı",
-        "message": "{{count}} pozisyon için ${{profit}} kar hasatı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
+        "message": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
         "noProfit": "Açık pozisyonlarınızın mevcut fiyatlarda hasat edilecek karı yok.",
-        "freeHarvest": "{{count}} pozisyon için ${{profit}} kar hasatı.\nÜcretsiz. Devam edilsin mi?",
+        "freeHarvest": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcretsiz. Devam edilsin mi?",
         "confirm": "Onayla",
         "close": "Kapat",
         "cancel": "İptal"
@@ -547,7 +626,20 @@
         "title": "Trade Geçmişi Yok",
         "description": "Tamamlanan trade işlemleriniz burada görünecek."
       },
-      "error": "Yüklenemedi. Tekrar denemek için dokunun."
+      "error": "Yüklenemedi. Tekrar denemek için dokunun.",
+      "noData": {
+        "title": "Veri Yok",
+        "description": "Gösterilecek bir şey yok."
+      }
+    },
+    "action": {
+      "topUp": "Yükle",
+      "insufficientUsdTitle": "Yetersiz SANAL $",
+      "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinizde {{balance}} GOLD var.",
+      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyeniz yetersiz. Elinizde sanal {{balance}} var. Sanal $ satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
+      "harvestMessage": "{{harvested}} pozisyon için sanal {{profit}} kâr hasatı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
+      "harvestPrompt": "Açık pozisyonlar şimdi hasat edilsin mi?",
+      "noProfits": "Hasat edilecek kâr yok."
     }
   },
   "bullBear": {
@@ -670,6 +762,10 @@
       "SOCIAL": "Sosyal",
       "SYSTEM": "Sistem",
       "MARKETING": "Pazarlama"
+    },
+    "push": {
+      "fallbackTitle": "Bildirim",
+      "fallbackBody": "Yeni bir gelişme var."
     }
   },
   "settingsScreen": {
@@ -736,7 +832,13 @@
   "lockScreen": {
     "updateRequired": "Güncelleme Gerekli",
     "updateSubtitle": "Uygulama sürümünüz ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelleyin.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
-    "updateButton": "Şimdi Güncelle"
+    "updateButton": "Şimdi Güncelle",
+    "modules": {
+      "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
+      "fightArena": "Arena zafere hazırlanıyor! Kılıçlarını bile, kalkanlarını hazırla. Şampiyonların nihai savaş alanı inşa ediliyor.",
+      "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazar yerinde takas et."
+    },
+    "defaultSubtitle": "CryptoHighway deneyimini senin için hazırlıyoruz. Bu özellik çok yakında kullanıma açılacak.\n Sabrın için teşekkürler!"
   },
   "logoutSheet": {
     "logout": "Çıkış Yap",
@@ -797,16 +899,28 @@
       "title": "Sıralama",
       "streak": "Streak",
       "executions": "Uygulamalar",
-      "yourRank": "Sıralaman"
-    }
+      "yourRank": "Sıralaman",
+      "anonymous": "Anonim"
+    },
+    "macroEnvironment": "Makro\nOrtam",
+    "trendProbabilityIndicator": "Trend Olasılık Göstergesi",
+    "mediumLabel": "Orta",
+    "positive": "Olumlu",
+    "negative": "Olumsuz",
+    "down": "AŞAĞI",
+    "up": "YUKARI",
+    "truePosition": "Gerçek Pozisyon",
+    "spotAsset": "Spot ${{symbol}}",
+    "cashZero": "Nakit $0",
+    "levelFallback": "Sv {{level}}"
   },
   "lfa": {
     "screen": {
       "title": "LFA - Laser Focus Again",
       "idleReset": "Oto Sıfırlama",
       "combo": "Kombo",
-      "cps": "SBT",
-      "cpc": "TBT",
+      "cps": "CPS",
+      "cpc": "CPC",
       "autoPerSec": "oto / sn",
       "perClick": "tık başına",
       "tap": "tık",
@@ -883,6 +997,159 @@
       },
       "failed": "Pasif seçilemedi",
       "badgeRule": "Rozeti açmak için herhangi 3 LFA eşyasını kuşan. Pasif olarak sahip olduğun bir eşyayı seç; o eşyanın kendi seviyesinde çalışır."
+    },
+    "mini": {
+      "info": {
+        "title": "📖 LFA Mini — Nasıl Oynanır?",
+        "goalTitle": "🎯 Amaç",
+        "goalBody": "LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın tıklayarak combo biriktirmek ve biriken combo'yu ⚡ claim butonu ile sanal $'a çevirmektir.",
+        "clickTitle": "👆 Tıklama (Click)",
+        "clickBody": "Ortadaki dairesel butona her tıkladığında combo sayacın CPC (Combo Per Click) kadar artar. Varsayılan CPC = 1'dir yani her tıklama +1 combo demektir. CPS Master item'ı equip edersen CPC dinamik olarak artabilir.",
+        "claimTitle": "⚡ Claim",
+        "claimBody": "Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Claim sonrası combo sıfırlanır.",
+        "cpsTitle": "🔥 CPS (Combo Per Second)",
+        "cpsBody": "Fire item'ı equip edilmişse her N tıklamada (örnek: 10 tıklamada bir) CPS değerin artar. CPS, otomatik olarak her saniye combo'na eklenir — tıklamasan bile combo büyümeye devam eder.",
+        "idleTitle": "⏱ Oto Sıfırlama",
+        "idleBody": "100 saniye boyunca hiç tıklama yapmazsan tüm combo, CPS ve CPC sıfırlanır. Bu yüzden düzenli tıklamak önemlidir. Combo'nu kaybetmeden önce ⚡ claim yapmayı unutma!",
+        "onegetsuTitle": "🌙 Onegetsu Animasyonu",
+        "onegetsuBody": "Claim yaptığında kısa bir \"ghost fade\" animasyonu oynar — bu Onegetsu göstergesidir. Claim'in başarılı olduğunu görsel olarak onaylar.",
+        "storeTitle": "📊 Store: LFAStore",
+        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca combo sıfırlanır. LFA Classic ile aynı store'u paylaşır, yani burada biriktirdiğin combo LFA Classic sayfasında da görünür."
+      },
+      "title": "LFA Mini",
+      "heroSubtitle": "Tıkla, combo biriktir, ⚡ ile claim et ve sanal $ kazan.",
+      "clicks": "TIKLAMA"
+    },
+    "classic": {
+      "info": {
+        "title": "📖 LFA Classic — Nasıl Oynanır?",
+        "goalTitle": "🎯 Amaç",
+        "goalBody": "LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Combo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile sanal $ kazan.",
+        "statsTitle": "📊 Stats Card — COMBO / CPS / CPC",
+        "statsBody": "COMBO: Toplam biriken puanın. Her tıklamada CPC kadar artar, CPS varsa otomatik olarak da artar.\n\nCPS (Combo Per Second): Fire item equip edilince aktif olur. Her N tıklamada (örn. 10) CPS değerin artar ve her saniye otomatik combo eklenir.\n\nCPC (Combo Per Click): Varsayılan 1'dir. CPS Master equip edilince 10 saniyelik pencerede tıklama hızına göre dinamik hesaplanır (max limitle).",
+        "slotsTitle": "🎒 Item Slotları (3 Slot)",
+        "slotsBody": "Üst kısımda 3 slot mevcut. Backend'den sahip olduğun itemleri equip edebilirsin. Bir slottaki iteme tıklayarak unequip yapabilirsin.",
+        "fireTitle": "🔥 Fire (ITM_104)",
+        "fireBody": "Her N tıklamada (level'a bağlı) CPS'ini artırır. Level arttıkça daha sık tetiklenir ve daha fazla CPS ekler. Otomatik combo biriktirmenin temeli.",
+        "ultimateTitle": "👑 Ultimate Master (ITM_105)",
+        "ultimateBody": "Claim (⚡) sırasında sanal $'ın aynen yazılır; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.",
+        "cpsMasterTitle": "⚡ CPS Master (ITM_106)",
+        "cpsMasterBody": "Combo Per Click üst limitini artırır. 10 saniyelik pencerede ölçülen tıklama hızın kadar CPC alırsın ama bu limit tarafından sınırlanır. Level arttıkça limit yükselir.",
+        "mugetsuTitle": "🌙 Mugetsu Master (ITM_107)",
+        "mugetsuBody": "MR (Market Rank) submit edilirken çarpan uygular. Leaderboard sıralamasını etkiler — daha yüksek MR ile daha iyi sıraya çıkarsın.",
+        "idleTitle": "⏱ Oto Sıfırlama",
+        "idleBody": "100 saniye boyunca hiç tıklama yapmazsan tüm combo, CPS ve CPC sıfırlanır. Soldaki sayaç geri sayımı gösterir. 10 saniye kala kırmızıya döner — dikkatli ol!",
+        "mrBoxTitle": "🏆 MR Box (Market Rank)",
+        "mrBoxBody": "Sayfanın en üstündeki MR kutusu leaderboard sıramanı gösterir. Combo claim ettikçe ve MR submit ettikçe sıralaman güncellenir.",
+        "storeTitle": "📊 Store: LFAStore",
+        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca combo sıfırlanır. LFA Mini ile aynı store'u paylaşır, yani burda biriktirdiğin combo Activity kartında da görünür."
+      },
+      "secondsShort": "{{n}}sn",
+      "itemsTitle": "LFA Item'ları"
+    },
+    "laser": {
+      "info": {
+        "title": "📖 LFA Laser Game — Nasıl Oynanır?",
+        "goalTitle": "🎯 Amaç",
+        "goalBody": "LFA Laser Game, lazer satın alarak otomatik combo biriktirme ve tıklama gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Combo biriktir, lazer satın al, güçlen ve OVERLOAD yaparak sanal $ kazan.",
+        "tapTitle": "👆 TAP — Manuel Tıklama",
+        "tapBody": "Ortadaki \"THE CORE\" bileşenine her tıkladığında combo sayacın baseCPT (Combo Per Tap) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Tıklama pozisyonunda uçan rakamlar (floating text) görünür.",
+        "cpsTitle": "🔄 CPS — Otomatik Combo",
+        "cpsBody": "CPS (Combo Per Second) lazerleri satın aldığında otomatik olarak her saniye combo biriktirmeye başlarsın. Hiç tıklamasan bile combo artmaya devam eder. CPS ne kadar yüksekse o kadar hızlı kazanırsın.",
+        "upgradeTitle": "🔧 UPGRADE — Lazer Satın Al",
+        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" butonuna bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Combo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+        "cpsLasersTitle": "CPS Lazerleri (Otomatik):",
+        "cptLasersTitle": "CPT Lazerleri (Tıklama):",
+        "overloadTitle": "⚡ OVERLOAD — Nakde Çevir",
+        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" butonuna 1.5 saniye basılı tut. Biriken combo + yatırım amortizasyonu hesaplanarak sanal $'a çevrilir ve cüzdanına eklenir.\n\nFormül: Sanal $ = (Combo + LazerYatırımı × 0.5) ÷ 1000\n\nOVERLOAD sonrası tüm oyun sıfırlanır — lazerler, combo, her şey. Yeni bir döngü başlar.",
+        "loadoutTitle": "🎒 LOADOUT — Item Slotları",
+        "loadoutBody": "3 adet item slotu mevcut. Backend'den gelen itemleri equip edebilirsin:\n\n🔵 Momentum Lens: Her 10 manuel combo'da +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.",
+        "offlineTitle": "💾 Offline Kazanç",
+        "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline combo otomatik olarak eklenir. Momentum bonus offline sırasında çalışmaz.",
+        "storeTitle": "📊 Store: LFA3Store (LFAGameStore)",
+        "storeBody": "Bu deneyim LFA3Store (Zustand + persist) kullanır. AsyncStorage'a kaydedilir — uygulama kapatılsa bile combo, lazerler ve itemler korunur. LFA Mini ve LFA Classic ile FARKLI store kullanır, state'ler bağımsızdır."
+      },
+      "title": "LFA Laser Game"
+    },
+    "mr": {
+      "peak": "🌙 ZİRVE",
+      "leaderboardTitle": "🏆 MR LEADERBOARD"
+    },
+    "hud": {
+      "momentum": "⏱ MOMENTUM: {{seconds}}sn",
+      "overloadValue": "OVERLOAD DEĞERİ"
+    },
+    "overload": {
+      "completeTitle": "⚡ OVERLOAD TAMAMLANDI",
+      "completeBody": "Sanal ${{amount}} kazandın!\n\nOyunun sıfırlandı.",
+      "claimFailed": "Overload claim edilemedi. Lütfen tekrar dene."
+    },
+    "upgrade": {
+      "each": "+{{value}} {{type}} her biri",
+      "owned": "SENDE",
+      "title": "LAZER YÜKSELTMELERİ",
+      "close": "KAPAT",
+      "autoPerSecond": "Oto/Saniye",
+      "perTap": "Tıklama Başına"
+    },
+    "loadout": {
+      "noDescription": "Açıklama yok",
+      "slotN": "SLOT {{n}}",
+      "off": "KAPALI",
+      "equippedCount": "Kuşanılan: {{count}}/3 slot",
+      "loadingItems": "Item'lar yükleniyor...",
+      "noItems": "LFA item'ı bulunamadı",
+      "noItemsHint": "Burada kuşanmak için mağazadan item satın al",
+      "equipped": "KUŞANILAN",
+      "available": "MEVCUT",
+      "close": "KAPAT"
+    },
+    "items": {
+      "ITM_104": {
+        "name": "Fire",
+        "description": "Her 10 tıklamada otomatik CPS kazandırır.",
+        "statLabel": "Tetik Başına CPS"
+      },
+      "ULTIMATE_MASTER": {
+        "name": "Ultimate Master",
+        "description": "Claim'de sanal $ aynen; üstüne aynı yüzdeyle Gold bonusu (günde en çok 1.000 Gold).",
+        "statLabel": "Gold Bonusu"
+      },
+      "CPS_MASTER": {
+        "name": "CPS Master",
+        "description": "Tıklama hızını ölçüp CPC'yi (tıklama başına combo) artırır.",
+        "statLabel": "Maks. CPC Limiti"
+      },
+      "MUGETSU_MASTER": {
+        "name": "Karanlık Usta",
+        "description": "3.7 saniyelik pencerede tüm tıklamalarını çarpar.",
+        "statLabel": "Tıklama Çarpanı"
+      },
+      "statFire": "+{{cps}} CPS / {{n}} tık",
+      "statCpsMaster": "Maks. {{limit}} CPC",
+      "statMugetsu": "{{multiplier}} Tık",
+      "level": "Sv.{{level}}"
+    },
+    "card": {
+      "instantClick": "Anlık Tıklama.",
+      "laserFocus": "Laser Focus!",
+      "again": "AGAIN.",
+      "miniButton": "🎯 LFA Mini",
+      "classicButton": "👑 LFA Classic",
+      "laserButton": "🔥 LFA Laser"
+    },
+    "equipment": {
+      "badgeTitle": "LFA Rozeti",
+      "defaultBadgeName": "Ultimate Master Paragon",
+      "setCompleteDescription": "Set tamamlandı! Pasif etki aktif.",
+      "equippedItems": "Kuşanılan Item'lar",
+      "tapToEquip": "Kuşanmak için dokun",
+      "setItems": "Set Item'ları",
+      "notOwnedDescription": "Bu iteme sahip değilsin.",
+      "none": "Yok"
+    },
+    "floating": {
+      "crit": "KRİTİK! +{{value}}"
     }
   },
   "positionCard": {
@@ -894,7 +1161,31 @@
       "description": "Tahmini Toplam Değer",
       "todayPnl": "Günlük PNL"
     },
-    "playMoney": "Oyun Parası"
+    "playMoney": "Oyun Parası",
+    "totalBalance": "Toplam Bakiye",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "openPositions": "Açık Pozisyonlar",
+    "noOpenPositions": "Henüz açık pozisyon yok",
+    "hide": "Gizle",
+    "show": "Göster",
+    "itemCount": "{{count}} adet",
+    "ownedItems": "Sahip Olduğunuz Item'ler",
+    "noItems": "Henüz item yok",
+    "barbell": {
+      "notActive": "Barbell Strategy aktif değil",
+      "disableConfirm": "Barbell Strategy'yi kapatmak açık market pozisyonlarınızı otomatik kapatacaktır. Devam etmek istiyor musunuz?",
+      "whatTitle": "Barbell Strategy nedir?",
+      "whyTitle": "CryptoHighway bunu neden kullanıyor?",
+      "howTitle": "Nasıl çalışır?",
+      "learnTitle": "Ne öğreneceksin?",
+      "realTitle": "Gerçek dünya uygulaması",
+      "whatBody": "Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır.",
+      "whyBody": "Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
+      "howBody": "Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır.",
+      "learnBody": "• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
+      "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi canlı piyasa koşullarında, sanal $ bakiyenle ve kontrollü risk altında deneyimleme fırsatı sunar."
+    }
   },
   "coinList": {
     "filters": {
@@ -907,7 +1198,8 @@
     "verifications": "Doğrulamalar",
     "security": "Güvenlik",
     "registrationDate": "Kayıt Tarihi",
-    "verified": "Doğrulandı"
+    "verified": "Doğrulandı",
+    "unknownUser": "Bilinmiyor"
   },
   "avatarSelectBody": {
     "title": "Avatar Seç",
@@ -1065,7 +1357,8 @@
       },
       "purchase": "Abone Ol",
       "settings": "Ayarlar"
-    }
+    },
+    "userFallback": "Kullanıcı"
   },
   "earlyBird": {
     "title": "Early Bird Bonus!",
@@ -1113,7 +1406,16 @@
     "orderSummary": "Emir Özeti",
     "triggerWhen": "Tetikleme Zamanı",
     "save": "Kaydet",
-    "clear": "Temizle"
+    "clear": "Temizle",
+    "expiry10m": "10 Dakika",
+    "expiry1h": "1 Saat",
+    "expiry1d": "1 Gün",
+    "expiry3d": "3 Gün",
+    "expiry7d": "7 Gün",
+    "expiryCustom": "Özel",
+    "unitDays": "gün",
+    "unitHours": "sa",
+    "unitMin": "dk"
   },
   "pnlAnalysis": {
     "title": "PNL Analizi",
@@ -1168,7 +1470,27 @@
     "closePosition": "Pozisyonu Kapat",
     "closePositionConfirm": "Bu pozisyonu kapatmak istediğinizden emin misiniz?",
     "cancelOrder": "Emri İptal Et",
-    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?"
+    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?",
+    "netValue": "Net Değer",
+    "estimatedLiqPrice": "Tahmini Lik. Fiyatı",
+    "closedAt": "Kapanış Zamanı",
+    "sizeWithLeverage": "Boyut {{leverage}}x",
+    "tpPrice": "TP Fiyatı",
+    "slPrice": "SL Fiyatı",
+    "harvested": "Hasat Edildi",
+    "spotHold": "SPOT Hold",
+    "closeReasons": {
+      "manual": "Manuel",
+      "liquidation": "Likidasyon",
+      "stopLoss": "Zarar Durdur",
+      "takeProfit": "Kâr Al"
+    },
+    "share": {
+      "history": "{{symbol}} {{side}} {{leverage}}x\nGiriş: {{entry}} → Kapanış: {{close}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}",
+      "order": "{{symbol}} {{side}} {{leverage}}x\nLimit: {{limit}}\nBoyut: {{size}}",
+      "position": "{{symbol}} {{side}} {{leverage}}x\nGiriş: {{entry}} | İşaret: {{mark}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}",
+      "signal": "{{symbol}} SPOT Tutma\nGiriş: {{entry}} | Güncel: {{current}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}"
+    }
   },
   "iap": {
     "success": {
@@ -1279,5 +1601,66 @@
     "line3": "• İstatistikler Binance API'den çekilmektedir",
     "dontShow": "30 gün boyunca gösterme",
     "continue": "Devam Et"
+  },
+  "formSheet": {
+    "errorFallback": "Bir hata oluştu."
+  },
+  "salesHistory": {
+    "bidDialog": {
+      "title": "Teklif Ayrıntıları",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "pending": "Beklemede",
+      "youBid": "{{item}} {{quantity}}x için {{price}} teklif verdin.",
+      "status": "Durum: {{status}}.",
+      "note": "Not: {{note}}"
+    }
+  },
+  "tpSl": {
+    "title": "TP/SL (Giriş: {{price}})",
+    "takeProfit": "Kâr Al",
+    "stopLoss": "Zarar Durdur",
+    "tpAboveEntryLong": "LONG için TP, giriş fiyatından yüksek olmalı.",
+    "tpBelowEntryShort": "SHORT için TP, giriş fiyatından düşük olmalı.",
+    "slBelowEntryLong": "LONG için SL, giriş fiyatından düşük olmalı.",
+    "slAboveEntryShort": "SHORT için SL, giriş fiyatından yüksek olmalı.",
+    "updateFailed": "TP/SL güncellenemedi"
+  },
+  "createOrder": {
+    "leverage": "Kaldıraç",
+    "margin": "Marjin",
+    "balance": "Bakiye: sanal {{balance}}",
+    "positionSize": "Pozisyon Boyutu",
+    "assetAmount": "{{asset}} Miktarı",
+    "marketPrice": "Piyasa Fiyatı",
+    "openLong": "Long Aç",
+    "openShort": "Short Aç",
+    "insufficientGoldMessage": "Bu pozisyonu {{leverage}}x kaldıraçla açmak için {{required}} GOLD gerekiyor.\n\nElinizde: {{current}} GOLD\nEksik: {{missing}} GOLD"
+  },
+  "coinCard": {
+    "volume": "Hacim: {{value}}"
+  },
+  "symbolStats": {
+    "vol24h": "24sa Hacim",
+    "high24h": "24sa Yüksek",
+    "low24h": "24sa Düşük"
+  },
+  "upnlBar": {
+    "openCount": "{{count}} açık"
+  },
+  "cryptoContent": {
+    "barbellRequired": {
+      "title": "Barbell Strategy Gerekli",
+      "description": "CryptoMarket'te pozisyon açmak için Wallet'ından Barbell Strategy'yi etkinleştir.",
+      "goToWallet": "Wallet'a Git"
+    }
+  },
+  "realizeSheet": {
+    "title": "Tüm Pozisyonları Kapat",
+    "openPositions": "Açık Pozisyonlar",
+    "unrealizedPnl": "Unrealized PNL",
+    "explanationOne": "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
+    "explanationOther": "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
+    "confirm": "Evet, Tümünü Kapat"
   }
 }

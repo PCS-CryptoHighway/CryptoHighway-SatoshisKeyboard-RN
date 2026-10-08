@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { View, Text } from 'react-native';
 import SliderControl from '../../../components/SliderControl';
@@ -18,10 +19,11 @@ type LeverageSectionProps = {
 const LeverageSection = ({ leverage, onChange }: LeverageSectionProps) => {
   const r = useRenk();
   const styles = useStyles();
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.label}>Leverage</Text>
+        <Text style={styles.label}>{t('createOrder.leverage')}</Text>
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{leverage}x</Text>
         </View>

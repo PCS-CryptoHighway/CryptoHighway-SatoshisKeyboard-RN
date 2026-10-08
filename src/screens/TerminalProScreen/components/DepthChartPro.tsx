@@ -4,6 +4,7 @@
  */
 
 import React, { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
@@ -20,6 +21,7 @@ interface DepthChartProProps {
 const BAR_COUNT = 20;
 
 const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const chartData = useMemo(() => {
@@ -76,7 +78,7 @@ const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
       entering={FadeIn.duration(400)}
       style={styles.depthChartContainer}
     >
-      <Text style={styles.depthChartTitle}>Depth Chart</Text>
+      <Text style={styles.depthChartTitle}>{t('terminalPro.depthChart')}</Text>
 
       <View style={styles.depthChartBars}>
         {/* Bid Bars (left side) */}

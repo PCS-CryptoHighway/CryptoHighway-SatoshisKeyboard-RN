@@ -4,6 +4,7 @@
  */
 
 import React, { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, ActivityIndicator } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeIn, FadeInRight, FadeInLeft } from 'react-native-reanimated';
@@ -77,6 +78,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
   asks,
   isLoading,
 }) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   // Calculate max quantities for depth bars
@@ -109,7 +111,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
       <View style={styles.orderBookContainer}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color={r('vurgu', K.h8B5CF6)} />
-          <Text style={styles.loadingText}>Loading order book...</Text>
+          <Text style={styles.loadingText}>{t('terminalPro.loadingOrderBook')}</Text>
         </View>
       </View>
     );
@@ -123,21 +125,21 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
       {/* Header */}
       <View style={styles.orderBookHeader}>
         <View style={styles.orderBookHeaderCell}>
-          <Text style={styles.orderBookHeaderText}>Qty</Text>
+          <Text style={styles.orderBookHeaderText}>{t('terminalPro.qty')}</Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight, { color: r('kazanc', K.h00DC82) }]}>
-            Bid
+            {t('terminalPro.bidShort')}
           </Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, { color: r('zarar', K.hFF4757) }]}>
-            Ask
+            {t('terminalPro.askShort')}
           </Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight]}>
-            Qty
+            {t('terminalPro.qty')}
           </Text>
         </View>
       </View>
@@ -158,7 +160,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
             ))
           ) : (
             <View style={styles.loadingContainer}>
-              <Text style={styles.loadingText}>No bids</Text>
+              <Text style={styles.loadingText}>{t('terminalPro.noBids')}</Text>
             </View>
           )}
         </View>
@@ -177,7 +179,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
             ))
           ) : (
             <View style={styles.loadingContainer}>
-              <Text style={styles.loadingText}>No asks</Text>
+              <Text style={styles.loadingText}>{t('terminalPro.noAsks')}</Text>
             </View>
           )}
         </View>
@@ -185,7 +187,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
 
       {/* Spread */}
       <View style={styles.orderBookSpread}>
-        <Text style={styles.orderBookSpreadText}>Spread:</Text>
+        <Text style={styles.orderBookSpreadText}>{t('terminalPro.spread')}</Text>
         <Text style={styles.orderBookSpreadValue}>
           ${spread.toFixed(2)} ({yuzdeSabit(spreadPercent, seciliParaDili())})
         </Text>

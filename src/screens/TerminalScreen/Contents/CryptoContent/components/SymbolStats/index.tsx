@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { View, Text } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
@@ -10,6 +11,7 @@ import { K } from '../../../../../../sk/ekran/klasik';
 import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 const SymbolStats = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const selectedSymbol = useCryptoContentStore(state => state.selectedSymbol);
@@ -67,17 +69,17 @@ const SymbolStats = () => {
 
       <View style={styles.rightSection}>
         <StatRow
-          label="24h Vol"
+          label={t('symbolStats.vol24h')}
           value={
             stats.isFallback ? '-' : `$${formatNumberShort(stats.volume24h)}`
           }
         />
         <StatRow
-          label="24h High"
+          label={t('symbolStats.high24h')}
           value={stats.isFallback ? '-' : `$${formatSmartPrice(stats.high24h)}`}
         />
         <StatRow
-          label="24h Low"
+          label={t('symbolStats.low24h')}
           value={stats.isFallback ? '-' : `$${formatSmartPrice(stats.low24h)}`}
         />
       </View>

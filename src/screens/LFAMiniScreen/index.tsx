@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { verticalScale } from '../../utils/metrics';
 import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
@@ -10,6 +11,7 @@ import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import { useStyles } from './styles';
 
 const LFAMiniScreen = () => {
+  const { t } = useTranslation();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
@@ -35,15 +37,15 @@ const LFAMiniScreen = () => {
         ]}
       >
         <BackHeader
-          title="LFA Mini"
+          title={t('lfa.mini.title')}
           onPress={() => navigation.goBack()}
         />
 
         {/* Hero Card */}
         <View style={styles.heroCard}>
-          <Text style={styles.heroTitle}>Laser Focus!</Text>
+          <Text style={styles.heroTitle}>{t('lfa.card.laserFocus')}</Text>
           <Text style={styles.heroSubtitle}>
-            Tıkla, combo biriktir, ⚡ ile claim et ve sanal $ kazan.
+            {t('lfa.mini.heroSubtitle')}
           </Text>
 
           {/* Combo Display */}
@@ -72,7 +74,7 @@ const LFAMiniScreen = () => {
             <Text style={styles.statValue}>{cpc.toFixed(1)}</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>CLICKS</Text>
+            <Text style={styles.statLabel}>{t('lfa.mini.clicks')}</Text>
             <Text style={styles.statValue}>{clickCount}</Text>
           </View>
         </View>
@@ -82,55 +84,41 @@ const LFAMiniScreen = () => {
 
         {/* Info Section */}
         <View style={styles.infoSection}>
-          <Text style={styles.infoTitle}>📖 LFA Mini — Nasıl Oynanır?</Text>
+          <Text style={styles.infoTitle}>{t('lfa.mini.info.title')}</Text>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
-            <Text style={styles.infoCardText}>
-              LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın tıklayarak combo biriktirmek ve biriken combo'yu ⚡ claim butonu ile sanal $'a çevirmektir.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.goalTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.goalBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>👆 Tıklama (Click)</Text>
-            <Text style={styles.infoCardText}>
-              Ortadaki dairesel butona her tıkladığında combo sayacın CPC (Combo Per Click) kadar artar. Varsayılan CPC = 1'dir yani her tıklama +1 combo demektir. CPS Master item'ı equip edersen CPC dinamik olarak artabilir.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.clickTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.clickBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>⚡ Claim</Text>
-            <Text style={styles.infoCardText}>
-              Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Claim sonrası combo sıfırlanır.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.claimTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.claimBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>🔥 CPS (Combo Per Second)</Text>
-            <Text style={styles.infoCardText}>
-              Fire item'ı equip edilmişse her N tıklamada (örnek: 10 tıklamada bir) CPS değerin artar. CPS, otomatik olarak her saniye combo'na eklenir — tıklamasan bile combo büyümeye devam eder.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.cpsTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.cpsBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>⏱ Idle Reset</Text>
-            <Text style={styles.infoCardText}>
-              100 saniye boyunca hiç tıklama yapmazsan tüm combo, CPS ve CPC sıfırlanır. Bu yüzden düzenli tıklamak önemlidir. Combo'nu kaybetmeden önce ⚡ claim yapmayı unutma!
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.idleTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.idleBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>🌙 Onegetsu Animasyonu</Text>
-            <Text style={styles.infoCardText}>
-              Claim yaptığında kısa bir "ghost fade" animasyonu oynar — bu Onegetsu göstergesidir. Claim'in başarılı olduğunu görsel olarak onaylar.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.onegetsuTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.onegetsuBody')}</Text>
           </View>
 
           <View style={styles.infoCard}>
-            <Text style={styles.infoCardTitle}>📊 Store: LFAStore</Text>
-            <Text style={styles.infoCardText}>
-              Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca combo sıfırlanır. LFA Classic ile aynı store'u paylaşır, yani burada biriktirdiğin combo LFA Classic sayfasında da görünür.
-            </Text>
+            <Text style={styles.infoCardTitle}>{t('lfa.mini.info.storeTitle')}</Text>
+            <Text style={styles.infoCardText}>{t('lfa.mini.info.storeBody')}</Text>
           </View>
         </View>
       </ScrollView>

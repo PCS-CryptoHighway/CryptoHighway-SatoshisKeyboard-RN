@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -34,6 +35,7 @@ import { p1xKisa } from '../../../sk/para/sanalDolar';
 // ═══════════════════════════════════════════════════════════
 
 const WalletScreen = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const S = useStyles();
   const sheetS = useSheetStyles();
@@ -104,11 +106,11 @@ const WalletScreen = () => {
     if (nextMode === 'SIGNAL_FOLLOW') {
       Alert.alert(
         'Barbell Strategy',
-        "Barbell Strategy'yi kapatmak açık market pozisyonlarınızı otomatik kapatacaktır. Devam etmek istiyor musunuz?",
+        t('walletScreen.barbell.disableConfirm'),
         [
-          { text: 'Cancel', style: 'cancel' },
+          { text: t('common.cancel'), style: 'cancel' },
           {
-            text: 'Continue',
+            text: t('common.continue'),
             style: 'destructive',
             onPress: () => strategyMutation.mutate({ mode: 'SIGNAL_FOLLOW' }),
           },
@@ -117,7 +119,7 @@ const WalletScreen = () => {
     } else {
       strategyMutation.mutate({ mode: 'BARBELL' });
     }
-  }, [isBarbell, isBusy, strategyMutation]);
+  }, [isBarbell, isBusy, strategyMutation, t]);
 
   // ── State ───────────────────────────────────────────────
   const [itemsExpanded, setItemsExpanded] = useState(false);
@@ -131,7 +133,7 @@ const WalletScreen = () => {
         <BackHeader
           onPress={() => navigation.goBack()}
           style={S.backHeader}
-          title="Wallet"
+          title={t('walletScreen.title')}
         />
         <View style={S.loadingContainer}>
           <ActivityIndicator size="large" color={r('vurgu', K.h2DD4A8)} />
@@ -145,7 +147,7 @@ const WalletScreen = () => {
       <BackHeader
         onPress={() => navigation.goBack()}
         style={S.backHeader}
-        title="Wallet"
+        title={t('walletScreen.title')}
       />
       <ScrollView contentContainerStyle={S.scroll}>
         {/* ── 1. Hero Balance Card ───────────────────── */}
@@ -171,7 +173,7 @@ const WalletScreen = () => {
               <Text style={S.heroBalance}>
                 {dolar(generalBalance)}
               </Text>
-              <Text style={S.heroChange}>Total Balance</Text>
+              <Text style={S.heroChange}>{t('walletScreen.totalBalance')}</Text>
             </View>
           </LinearGradient>
         </View>
@@ -189,7 +191,7 @@ const WalletScreen = () => {
                 isBarbell ? S.barbellActive : S.barbellInactive,
               ]}
             >
-              {isBarbell ? 'Aktif' : 'Pasif'}
+              {isBarbell ? t('walletScreen.active') : t('walletScreen.inactive')}
             </Text>
           </View>
           <Pressable onPress={() => setShowInfo(true)} style={sheetS.infoBtn}>
@@ -244,9 +246,7 @@ const WalletScreen = () => {
             {dolar(cryptoBalance)}
           </Text>
           {!isBarbell && (
-            <Text style={S.emptyText}>
-              Barbell Strategy aktif değil
-            </Text>
+            <Text style={S.emptyText}>{t('walletScreen.barbell.notActive')}</Text>
           )}
           {isBarbell && (
             <>
@@ -254,14 +254,14 @@ const WalletScreen = () => {
                 style={S.expandRow}
                 onPress={() => setCryptoExpanded(p => !p)}
               >
-                <Text style={S.expandLabel}>Açık Pozisyonlar</Text>
+                <Text style={S.expandLabel}>{t('walletScreen.openPositions')}</Text>
                 <Text style={S.expandToggle}>
-                  {cryptoExpanded ? 'Gizle' : 'Göster'}
+                  {cryptoExpanded ? t('walletScreen.hide') : t('walletScreen.show')}
                 </Text>
               </Pressable>
               {cryptoExpanded && (
                 <Text style={S.emptyText}>
-                  Henüz açık pozisyon yok
+                  {t('walletScreen.noOpenPositions')}
                 </Text>
               )}
             </>
@@ -275,21 +275,21 @@ const WalletScreen = () => {
             <Text style={S.categoryName}>Item</Text>
           </View>
           <Text style={S.categoryBalance}>
-            {totalItemCount} adet
+            {t('walletScreen.itemCount', { count: totalItemCount })}
           </Text>
           <Pressable
             style={S.expandRow}
             onPress={() => setItemsExpanded(p => !p)}
           >
-            <Text style={S.expandLabel}>Sahip Olduğunuz Item'ler</Text>
+            <Text style={S.expandLabel}>{t('walletScreen.ownedItems')}</Text>
             <Text style={S.expandToggle}>
-              {itemsExpanded ? 'Gizle' : 'Göster'}
+              {itemsExpanded ? t('walletScreen.hide') : t('walletScreen.show')}
             </Text>
           </Pressable>
           {itemsExpanded && (
             <View>
               {sortedItems.length === 0 ? (
-                <Text style={S.emptyText}>Henüz item yok</Text>
+                <Text style={S.emptyText}>{t('walletScreen.noItems')}</Text>
               ) : (
                 sortedItems.map(item => (
                   <ItemRow
@@ -297,7 +297,7 @@ const WalletScreen = () => {
                     imageUrl={item.imageUrl}
                     name={item.name}
                     sub=""
-                    value={`${item.quantity} adet`}
+                    value={t('walletScreen.itemCount', { count: item.quantity })}
                   />
                 ))
               )}
@@ -332,32 +332,32 @@ const WalletScreen = () => {
 
               <InfoCard
                 icon="📖"
-                title="What is Barbell Strategy?"
-                body={"Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır."}
+                title={t('walletScreen.barbell.whatTitle')}
+                body={t('walletScreen.barbell.whatBody')}
               />
 
               <InfoCard
                 icon="🎯"
-                title="Why Does CryptoHighway Use It?"
-                body={"Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun."}
+                title={t('walletScreen.barbell.whyTitle')}
+                body={t('walletScreen.barbell.whyBody')}
               />
 
               <InfoCard
                 icon="⚙️"
-                title="How Does It Work?"
-                body={"Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır."}
+                title={t('walletScreen.barbell.howTitle')}
+                body={t('walletScreen.barbell.howBody')}
               />
 
               <InfoCard
                 icon="🧠"
-                title="What Will You Learn?"
-                body={"• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin."}
+                title={t('walletScreen.barbell.learnTitle')}
+                body={t('walletScreen.barbell.learnBody')}
               />
 
               <InfoCard
                 icon="🌍"
-                title="Real-World Application"
-                body={"Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi gerçek piyasa koşullarında, gerçek bakiyeyle ama kontrollü risk altında deneyimleme fırsatı sunar."}
+                title={t('walletScreen.barbell.realTitle')}
+                body={t('walletScreen.barbell.realBody')}
               />
             </ScrollView>
           </Pressable>

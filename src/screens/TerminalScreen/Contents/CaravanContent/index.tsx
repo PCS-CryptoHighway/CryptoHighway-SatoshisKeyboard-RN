@@ -246,10 +246,10 @@ const CaravanContentInner = () => {
     return (
       <View style={styles.emptyContainer}>
         <Icon name="box" size={24} color={r('solukIkincil', K.textMutedDark5)} />
-        <Text style={styles.emptyText}>No items found</Text>
+        <Text style={styles.emptyText}>{t('item.empty.title')}</Text>
       </View>
     );
-  }, [isPairsLoading, r, styles]);
+  }, [isPairsLoading, r, styles, t]);
 
   // Get USD icon from API (same as Item tab)
   const usdIconUrl = useMemo(() => {
