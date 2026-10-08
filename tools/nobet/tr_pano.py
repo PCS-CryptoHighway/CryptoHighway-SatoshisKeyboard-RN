@@ -37,6 +37,7 @@ DEFTER = "src/sk/ekranlar/defterler/dil/tr.json"
 ILERLEME = "src/sk/ekranlar/ilerleme/dil/tr.json"
 TERMINAL = "src/sk/terminal/dil/tr.json"
 LOCALES = "src/localization/locales/tr.json"
+KABUK = "src/sk/kabuk/dil/tr.json"
 
 # Oyun alanı "tahta" — 59 n: Clash maç tahtası. EN "board" = oyun alanı.
 ISTISNA = {
@@ -51,6 +52,7 @@ ROL = {
     (LOCALES, "quest.strip.empty.body"): PANO,
     (SEFER, "hunt.drill.empty"): PANO,
     # leaderboard → tablo
+    (KABUK, "sk.cekmece.boards"): TABLO,  # 59 n: çekmece BOARDS → TABLOLAR (PANOLAR değil)
     (TERMINAL, "sk.terminal.tahta.bekliyor"): TABLO,
     (TERMINAL, "sk.terminal.tahta.sen"): TABLO,
     (SEFER, "hunt.compass.board"): TABLO,
