@@ -91,7 +91,7 @@
   "daily.ch.rule3": "Hedef zinciri tuttur — kese Sanal $ öder.",
   "daily.ch.rule4": "UTC gece yarısı sıfırlanır. Hafta sabit bir rotasyonla döner.",
   "daily.ch.rules": "KURALLAR",
-  "daily.ch.subtitle": "Her UTC günü tek hedef, tek kese belirler.\nTahta herkes için aynı.",
+  "daily.ch.subtitle": "Her UTC günü tek hedef, tek kese belirler.\nPano herkes için aynı.",
   "daily.ch.targetChain": "HEDEF ZİNCİR",
   "daily.ch.todayModifier": "Bugünün Değiştiricisi",
   "daily.ch.weekRail": "BU HAFTA",

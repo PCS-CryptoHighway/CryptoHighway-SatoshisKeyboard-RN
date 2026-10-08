@@ -15,7 +15,7 @@ dosya:satır + kural adı; değer basılmaz):
       döner — tek kapı `gorevlerAcik(home)` (`home?.available === true`)
   Q4  ZERO LAW: `SifirYasasi.notYet` (sayaç) + `SifirYasasi.toTarget(` (halka)
       kullanılır; ham `0/` sayaç literali 0
-  Q5  i18n: iOS anahtarlarının her biri EN+TR'de var ve iOS 9c31896f
+  Q5  i18n: iOS anahtarlarının her biri EN+TR'de var ve iOS aebde296 (b6; 10-08 KARAR 59 n "pano" için 9c31896f → aebde296)
       `Localizable.strings` değeriyle BİREBİR; şerit/durum dosyasının okuduğu
       her anahtar EN+TR'de var
   Q6  DAILY QUESTS yolu artık boş kök değil: `src/sk/ekranlar/gorev/rotalar.ts`
@@ -24,7 +24,7 @@ dosya:satır + kural adı; değer basılmaz):
   Q7  GO varışı yalnız sunucunun üç metric'i: OMEGATSU_COMPLETE · LFA_DROP →
       `lfaPlay`, TRADE_COMPLETE → `trade`; bilinmeyen metric tuş çizmez
 
-iOS kaynağı `git -C <SK_QUEST_IOS_KOK|../IOS> show <SK_QUEST_IOS_REF|9c31896f>:…`;
+iOS kaynağı `git -C <SK_QUEST_IOS_KOK|../IOS> show <SK_QUEST_IOS_REF|aebde296>:…`;
 okunamazsa ⚪ ölçülemedi (kopya liste ile yeşil verilmez).
 """
 import json
@@ -38,7 +38,7 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
 
 AD = "quest_serit"
 IOS_KOK = os.environ.get("SK_QUEST_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-IOS_REF = os.environ.get("SK_QUEST_IOS_REF") or "9c31896f"
+IOS_REF = os.environ.get("SK_QUEST_IOS_REF") or "aebde296"
 IOS_DIL = {
     "en": "CryptoHighway/Localization/en.lproj/Localizable.strings",
     "tr": "CryptoHighway/Localization/tr.lproj/Localizable.strings",
