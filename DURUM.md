@@ -1,5 +1,33 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN birleşim-3 — Blok 43 · 49 · 50 · 46 · 54 tek dalda (dal `sk-rn-birlesim-3` ← `origin/sk-rn-tahta-sekme` 0be4571 (Blok 42 ucu), worktree `RN-birlesim-3`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra `local_9c7e1221`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 56, Blok 42'den sonra ff)
+
+- **Neden:** 43 · 49 · 50 · 46 aynı tabanın (0be4571) kardeşiydi; betikte her biri "ff" yazıyordu, biri inince ötekiler ff olmazdı. 54 (`sk-rn-yaratici` 8570cd3) push'suzdu. Beşi bu dalda `--no-ff` toplandı; ürün kodu yazılmadı, çakışmada iki taraf kaldı.
+- **Sıra ve çakışma (her adımda `tsc` 0):** `c120d06` ← 43 `sk-rn-lfa-ws` 13c7448 (temiz) · `db40afa` ← 49 `sk-rn-cekmece` 5978b03 (yalnız `DURUM.md`, iki bölüm kaldı) · `f06ae41` ← 50 `sk-rn-tahta-ad` f3c1542 (yalnız `DURUM.md`; `locales/{en,tr}.json` kendiliğinden birleşti, yinelenen anahtar 0) · `dee4d3d` ← 46 `sk-rn-ayar-timer` c2e69aa (yalnız `DURUM.md`) · `6d007bc` ← 54 `sk-rn-yaratici` 8570cd3 (`DURUM.md` + `tools/nobetler.sh`: liste ikisini de taşır — `lfa_ws` + `tr_yaratici`). Tüm `src/**/*.json` geçerli, yinelenen anahtar 0.
+- **Aynalar (elle birleştirme yok, üreticiyle doğrulandı):** `sozlesme-cikar` · `dil-cikar` · `bilgi-ayna` · `sk-uyanis/ayna` `--dogrula` iOS `origin/sk-k6-birlesim-6` **136c2ff5** ile 🟢 birebir (yol 89 · ⓘ 146 EN sayfa) → yeniden üretim fark çıkarmadı. Not: `IOS-k6-birlesim-6` çalışma ağacı şu an başka oturumun dalında (`sk-cekmece-gorev` 2f52eaf6 ⊃ 136c2ff5); ölçüm sabit uçtan (`git archive 136c2ff5`) yapıldı. Server aynası `Server-birlesim-4` **3609339f** (= `origin/sk-birlesim-4`).
+- **Filo (`--hizli`), üç env ile** (`SK_KABUK_IOS_KOK` = `SK_AYNA_IOS` = iOS 136c2ff5 · `SK_AYNA_SERVER=../Server-birlesim-4`): **🟢 26 · 🔴 0** · 🟠 1 (`sanal_dolar` ayna P1X 8/8 tavan) · ⚪ 2 (ad listesi env'siz · `openapi.json` yok) — tabanla aynı.
+- **Sürüklenme nöbetleri, env'e göre (ölçüldü):**
+
+  | nöbet | env'siz (`../IOS` sk 59799879 · `../Server` 2676bc5e) | yalnız `SK_KABUK_IOS_KOK` | üç env | taban 0be4571 env'siz |
+  |---|---|---|---|---|
+  | `sk_kabuk_sozlesme` | 🔴 3 fark (sözleşme · dil · bilgi) | 🔴 1 (bilgi-ayna `AYNA.json`) | 🟢 | 🟢 |
+  | `sk_piyasa` | 🔴 1 (`piyasa/dil/tr.json`) | 🔴 1 | 🟢 | 🟢 |
+  | `sk_uyanis_ayna` · `sk_sefer` · `sk_rehber_dil` · `sk_defterler_sozlesme` · `sk_ayarlar` · `sk_lonca_sozlesme` | 🟢 | 🟢 | 🟢 | 🟢 |
+
+  Kırmızıların kaynağı: kabuk sözleşmesi/dili 49'dan (iOS birlesim-6 ile üretildi), bilgi aynası + piyasa TR 54'ten (iOS birlesim-6 + Server birlesim-4 ile üretildi). iOS Blok 29 ve Server Blok 28 `sk`ye inip `../IOS` · `../Server` ileri alınınca env gerekmez.
+- **Tam filo** (üç env + `AD_TARAMASI`): **🟢 29 · 🔴 0** · 🟠 2 (`sanal_dolar` tavan · eslint 60 hata / 226 uyarı = tavan 60/226) · ⚪ 1 (`yol_paritesi`, `openapi.json` yok). tsc **0** · jest **2457/2466, kırık 0** (9 atlanan taban; dallar: 42 2428/2437 · 43 2453/2462 · 49 2431/2440 · 50 2429/2438 · 46 2415/2424 · 54 2106/2119 kırık 4 = kendi tabanı) → hiçbir daldan kötü değil. Ad taraması (iki sözcük, ağaç + index + commit kimlik/mesajları) **0**.
+- **Gradle:** bu birleşimde koşulmadı — birleşim yeni kaynak eklemedi; 43 (7m 19s) · 49 (7m 21s) · 50 · 42 dallarında ayrı ayrı ✓. Birleşik APK **ölçülemedi**.
+- **Dört başlık (deneyim kabulü):** bu ağaçta Android emülatör/girişli hesap yok (`emulator`/`adb` PATH'te yok, girişli test hesabı Reader'da) → aşağıdakilerin hepsi cihazda **ölçülemedi**; ölçülenler test/nöbet düzeyinde.
+
+  | yüzey | (1) animasyon/efekt | (2) ses/haptik | (3) anatomi | (4) oynanış |
+  |---|---|---|---|---|
+  | Leaderboard sekmeleri + adlar (42/50) | ölçülemedi | ölçülemedi | nöbet `tahta_sekme` 🟢 (sekmeler = iOS `LBModule`, ad tek satır `minimumFontScale 0.7`); kare ölçülemedi | jest `tahta-sekme` 🟢; cihazda ölçülemedi |
+  | LFA WS (43) | ölçülemedi (⚡ pencere testi mutasyon 20/20, dalında) | ölçülemedi | nöbet `lfa_ws` 🟢 | sunucu ödülü WS'ten; cihazda ölçülemedi |
+  | Çekmece STREAK / DAILY QUESTS (49) | ölçülemedi | ölçülemedi | kabuk sözleşmesi iOS 136c2ff5 ile birebir; M0 `MORE_SK` hâlâ tek satır (49'un notu) | DAILY QUESTS dürüst boş kök; cihazda ölçülemedi |
+  | Ayarlar NOTIFICATIONS (46) | değişmedi (yalnız test altyapısı) | değişmedi | değişmedi | değişmedi |
+  | TR yaratıcı (54) | değişmedi (yalnız metin) | değişmedi | `tr_yaratici` 🟢; "YARATICI ÜCRETİ" dar hücre taşması ölçülemedi | değişmedi |
+- **Açık istisna (+, kendiliğinden kapanır):** push ve kanca üç env'le koşar: `SK_KABUK_IOS_KOK` (49'un istisnası) + `SK_AYNA_SERVER` · `SK_AYNA_IOS` (54'ün istisnası). iOS Blok 29 + Server Blok 28 `sk`ye inince env verilmez, satır silinir.
+
 ## 2026-10-08 · RN-lfa-ws — LFA ödülü yalnız sunucuda; RN `lfa:action` WS yolu (KARAR 73 · DENETİM-LFA §5 mimari not) (dal `sk-rn-lfa-ws` ← `origin/sk-rn-merchant-p1x` 446449f, worktree `RN-lfa-ws`, `node_modules` APFS klonlu; **Fable 5.1 · High** (para yolu, KARAR 17a); orkestra `local_d5fcccbd` "ilerle" → aktif `local_848b77bc`; **Blok 43**, RN SIRA … 39 → 42 → 43) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm (salt okundu):** Server `wssOnline.ts:712` `case 'lfa:action'` → `lfa.socket.ts` `handleLFAAction` (zod `LFActionPayloadSchema {action: Normal|Dash|Onegetsu|Ultimate|Omegatsu|Passive, timestamp ms}`, ±30 sn pencere) → `LFAService.handleAction` → `lfa:state_update {rawCombo, displayCombo, rawScore, displayScore, isOmegatsuActive, isOmegatsuTriggered, p1xEarned, fireStacks}` · red `lfa:action_rejected {reason}` · 3,7 sn sonra `lfa:omegatsu_result {score, displayScore, peakAPS, dropTier, drop, currentStreak, currentChainCount, dailyP1xReward, isFirstChainOfDay, ranked, rankedReason?}`; Ultimate ödülü `depositFunds` P1X, ULTIMATE_MASTER yüzde bonusu **sunucuda** (`lfa.service.ts:487`). iOS `LFAStore.swift` + `RealTimeService.swift:213` tam bu yol. RN: `lfa:action` gönderen 0; `lfa.service.ts:27` `POST lfa/claim` + `:39` `lfa/score` + `GET /lfa/stats` ölü (bilinen-kirik 3 kayıt, sahip A-2); ödül istemcide üç yerde (`LFAStore.claim`, `LFA3Store.calculateOverloadValue` + `LFAAnimatedContext` kopyası, `OverloadButton` Alert). Classic idle sayacı (100 sn), CPS/CPC penceresi istemci uydurması: sunucuda `DECAY_WINDOW_MS` 1.900, fire stack süresi 100 sn.
