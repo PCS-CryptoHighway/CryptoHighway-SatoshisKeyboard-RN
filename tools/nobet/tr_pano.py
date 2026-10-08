@@ -75,7 +75,7 @@ ROL_DESENI = {
     PANO: re.compile(r"\bpano"),
     TABLO: re.compile(r"\btablo"),
     SKOR: re.compile(r"skor tablosu"),
-    DEFTER_ROL: re.compile(r"emir defter"),  # çıplak "defter" yalnız ledger (web SOZLUK)
+    DEFTER_ROL: re.compile(r"emir defteri"),  # çıplak "defter" yalnız ledger (web SOZLUK)
 }
 KARSIT = {PANO: re.compile(r"\btablo"), TABLO: re.compile(r"\bpano")}
 
