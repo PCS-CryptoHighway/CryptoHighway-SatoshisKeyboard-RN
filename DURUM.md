@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-tr-bicim — TR yüzde + büyük harf + seri sesi paritesi (dal `sk-rn-tr-bicim` ← `origin/sk-r-durum` 91a9465, worktree `RN-tr-bicim`; Opus 5.5 · High; orkestra `local_c0a2c8fd`) · **sürüyor**
+
+- **Adım 1 ✓ nöbet önce:** `tools/nobet/tr_bicim.py` (nobetler.sh'e kayıtlı; 35 öz-örnek) — tabanda **🔴 116 yer** (yapışık yüzde · Android `textTransform` cihaz yereli · ham seri sesi). Kod sonraki adımlarda.
+
 ## 2026-10-08 · R-durum — ZERO LAW durum sözleri TR'de Türkçe (dal `sk-r-durum` ← `origin/sk-rn-birlesim-2` f0419e9, worktree `RN-r-durum`; Opus 5.5 · High; orkestra `local_c0a2c8fd`) · **`sk`ye BİRLEŞMEDİ** (RN 3. dalgaya)
 
 **Sorun:** TR modunda NOT YET · UNMARKED · UNSEALED · UNMEASURED · DAY ONE ve "TO n" İngilizce kalıyordu. iOS `ZeroLaw.swift` dil-rol'den (10-07, KARAR 58 b · 61 a) beri iki dilli (`dil("NOT YET", "HENÜZ DEĞİL")`); RN'de **9 tek dilli kopya** vardı (nöbet taraması tabanda 21 satır).
