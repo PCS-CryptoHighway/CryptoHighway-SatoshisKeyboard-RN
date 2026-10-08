@@ -179,3 +179,22 @@ jest.mock('@d11/react-native-fast-image', () => {
   FastImage.preload = jest.fn();
   return { __esModule: true, default: FastImage };
 });
+
+// RN çekirdek bileşenleri tembel getter'la yüklenir: ilk ERİŞİM, o dosyanın ilk
+// testinin içinde ~190 modülü Babel'den geçirir. Yük altında (load ~500, soğuk
+// önbellek) bu ilk testin 5 sn sınırını aştı, ardından o dosyanın kalan testleri
+// zincirleme düştü (ölçüldü: ayarlar/ekranlar ilk çizim 4652 ms → 204 ms ·
+// bildirimKoruma S01 9535 ms · sefer/ekran ilk test 10346 ms; zamanlayıcı
+// adımları < 50 ms). Getter'lar burada — test sınırı dışında — açılır.
+// Liste: ürün kodunun react-native'den aldığı bileşenler (kullanım sırasıyla).
+{
+  const RN = require('react-native');
+  const bilesenler = [
+    'View', 'Text', 'Pressable', 'ScrollView', 'ActivityIndicator', 'Image',
+    'TouchableOpacity', 'FlatList', 'TextInput', 'RefreshControl', 'Modal',
+    'KeyboardAvoidingView', 'Animated', 'Switch', 'StatusBar', 'SectionList',
+    'TouchableWithoutFeedback',
+  ];
+  const eksik = bilesenler.filter(ad => !RN[ad]);
+  if (eksik.length) throw new Error(`react-native bileşeni yüklenemedi: ${eksik.join(', ')}`);
+}
