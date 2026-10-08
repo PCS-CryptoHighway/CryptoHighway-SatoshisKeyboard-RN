@@ -69,6 +69,7 @@ def main():
         print(f"{ad}: bekle={bekle} sonuc={sonuc} {'TUTTU' if tuttu else 'KAÇIRDI'} · {ozet[:140]}", flush=True)
     kod0, ozet0 = nobet()
     durum = subprocess.run(["git", "status", "--short", "--", "src", "tools"], cwd=KOK, capture_output=True, text=True).stdout
+    durum = "".join(s for s in durum.splitlines(True) if not s.rstrip().endswith("tr-pano-mutasyon-karnesi.txt"))
     print(f"M0' geri alındı, taban: {'YESIL' if kod0 == 0 else 'KIRMIZI'} · {ozet0[:140]}")
     print(f"\nTUTTU {tutan}/{len(M)} · git status: {'temiz' if not durum.strip() else durum}")
     sys.exit(0 if tutan == len(M) and kod0 == 0 and not durum.strip() else 1)
