@@ -298,7 +298,7 @@ if servis is not None and not re.search(r"'ACCOUNT_REQUIRED'\s*\)?\s*[:?]?[^\n]*
 # K7 · kapalı hâl
 if servis is not None:
     sk7 = kod(servis)
-    if not re.search(r"status\s*===\s*404[^\n]*'kapali'", sk7):
+    if not re.search(r"status\s*===\s*404\s*\?\s*\{\s*tur:\s*'kapali'\s*\}", sk7):
         ihlal.append(f"{SERVIS}: K7 404 → 'kapali' yok")
     if "'offline'" not in sk7:
         ihlal.append(f"{SERVIS}: K7 offline hâli yok")

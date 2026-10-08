@@ -46,7 +46,7 @@ M = [
     ("J1 claim sonrası yeniden okuma yok", DU, "    yuzeyleriTazele();\n    await get().yenile();\n", "    yuzeyleriTazele();\n", ["jest"]),
     ("J2 claim sonrası cüzdan bayatlamaz", DU, "    yuzeyleriTazele();\n    await get().yenile();\n", "    await get().yenile();\n", ["jest"]),
     ("J3 409 hesap → ödül duvarı yerine düz satır", EK, "{talepHatasi === 'hesapGerekli' ? (", "{false ? (", ["jest"]),
-    ("J4 replay gövdesi tier taşımaz", SV, "{ tier }", "{ kademe: tier }", ["jest"]),
+    ("J4 replay gövdesi tier taşımaz", SV, "'/sk/trial/replay', { tier })", "'/sk/trial/replay', { kademe: tier })", ["jest"]),
     ("J5 adım rotası eşleşmez", EK, "['/lfa', 'lfa'],", "['/lfa-x', 'lfa'],", ["jest"]),
     ("J6 çözümleyici currentStreak'i sormaz", SV, "if (!sayi(currentStreak) || !mantik(todayCounted)", "if (!mantik(todayCounted)", ["jest"]),
     ("J7 reddedilmiş izin 'Açık' der", EK, "izin === 'reddedildi'\n        ? iT('ilerleme.bildirim.kapali')", "izin === 'reddedildi'\n        ? iT('ilerleme.bildirim.acik')", ["jest"]),
