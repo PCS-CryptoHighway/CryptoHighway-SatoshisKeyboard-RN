@@ -11,18 +11,13 @@ import Animated, {
   interpolate,
   cancelAnimation,
 } from 'react-native-reanimated';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../../sk/fx/fx';
 import { Icon } from '../Icon';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { LFA_SABITLERI } from '../../store/LFA/lfaSabitleri';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 
 const { height: SCREEN_HEIGHT, width: SCREEN_WIDTH } = Dimensions.get('window');
-
-const hapticOptions = {
-  enableVibrateFallback: true,
-  ignoreAndroidSystemSettings: false,
-};
 
 // ── Mugetsu Explosion Circle ─────────────────────────────────
 const MugetsuExplosionCircle = ({ delay }: { delay: number }) => {
@@ -94,10 +89,10 @@ const OnegetsuIndicator = () => {
 
   useEffect(() => {
     if (isOnegetsuActive) {
-      ReactNativeHapticFeedback.trigger('notificationSuccess', hapticOptions);
+      fx.his('success');
 
       hapticIntervalRef.current = setInterval(() => {
-        ReactNativeHapticFeedback.trigger('impactLight', hapticOptions);
+        fx.his('light');
       }, 800);
 
       shakeX.value = withRepeat(
@@ -220,7 +215,7 @@ const OnegetsuIndicator = () => {
     // drop) `lfa:omegatsu_result` ile gelince ya da 4 sn yedekle kapanır.
     sendOmegatsu();
 
-    ReactNativeHapticFeedback.trigger('impactHeavy', hapticOptions);
+    fx.his('heavy');
 
     triggerSlash();
 
@@ -235,7 +230,7 @@ const OnegetsuIndicator = () => {
     // Faz içi dokunuş sunucuya gider (Normal, fazda ×10); skor ve MR orada sayılır.
     recordOmegatsuTap();
 
-    ReactNativeHapticFeedback.trigger('impactLight', hapticOptions);
+    fx.his('light');
     triggerSlash();
   }, [recordOmegatsuTap, triggerSlash]);
 

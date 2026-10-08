@@ -7,7 +7,10 @@
  * A-5: tek adaptöre (`fx.his`) devreder → iOS'taki gibi Ayarlar › "Haptic
  * Feedback" (`hapticEnabled`) kapalıyken kabuğun HİÇBİR haptiği tetiklenmez
  * (iOS `hapticFeedback` · `HapticManager.fire` · `SFXManager.haptic` aynı guard).
+ *
+ * Blok 79: argümansız çağrı iOS `hapticFeedback()` gibi `.light` (eskiden
+ * `medium` basıyordu; üst çubuk 7 · alt navigatör · rehber 4 çağrı).
  */
 import { fx } from '../fx/fx';
 
-export const his = (tur: 'light' | 'medium' | 'uyari' = 'medium') => fx.his(tur);
+export const his = (tur: 'light' | 'medium' | 'uyari' = 'light') => fx.his(tur);

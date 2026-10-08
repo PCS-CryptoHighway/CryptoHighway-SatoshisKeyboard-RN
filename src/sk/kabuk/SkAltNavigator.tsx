@@ -8,9 +8,12 @@
  * metni rolü (dünya adları büyütülmez, çevrilmez); ikon 20.
  *
  * ═══ TUŞ DAVRANIŞI (iOS nöbet Y3/Y4) ═══
- * Başka dünya → geçiş (his medium). Kendi tuşu: itilmiş ekran varsa köke;
+ * Başka dünya → geçiş; haptik iOS `SKKokKabuk.secim` gibi YÖN-ÖLÇEKLİ: sırada
+ * ileri (içeri) `medium`, geri (dışarı) `light`. Kendi tuşu: itilmiş ekran varsa köke;
  * yoksa `durum.kendiTusu` (çift dokunuş → tepeye · kaydırılmışsa tepeye ·
- * Pro'da coin döngüsü · ötekilerde fren + tepeye çık + yenile).
+ * Pro'da coin döngüsü · ötekilerde fren + tepeye çık + yenile). Yenileme
+ * haptiği iOS `tepeYenile` `hapticFeedback()` = `light`; coin döngüsü iOS
+ * `CryptoView` `playEnhanced(ActionSound.tab)` + `.selectionChanged`.
  * ⚠ HİÇBİR TUŞ ÇEKMECEYİ AÇMAZ (Reader 2026-09-23): bu dosyada `cekmeceAc` YOK.
  *
  * RN'de kapsül tab navigatörünün `tabBar` prop'udur: itilen ekranlarda da
@@ -27,6 +30,7 @@ import { SkIkon } from './SkIkon';
 import { OLCU, rdl, type Rdl } from './tema';
 import { skT } from './dil';
 import { his } from './his';
+import { fx } from '../fx/fx';
 import { useSkDurum } from './durum';
 import { SkKaydirma, KUCUK_ORAN } from './kaydirma';
 import { useUstBarTazele } from './ustBarOzeti';
@@ -73,7 +77,8 @@ export const SkAltNavigator: React.FC<BottomTabBarProps> = ({ state, navigation 
     const rota = state.routes.find(x => x.name === dunyaRotasi(d));
     if (!rota) return;
     if (d !== dunya) {
-      his();
+      const sira = (x: SkDunyaAdi) => SK_DUNYALAR.findIndex(y => y.ad === x);
+      his(sira(d) > sira(dunya) ? 'medium' : 'light');
       dunyaSec(d);
       SkKaydirma.sifirla();
       SkKaydirma.tepeye(d);
@@ -90,8 +95,11 @@ export const SkAltNavigator: React.FC<BottomTabBarProps> = ({ state, navigation 
     const tepede = SkKaydirma.ofset(d) <= 24;
     const kademe = kendiTusu(d, tepede);
     if (kademe === 'tepeye' || kademe === 'yenile') SkKaydirma.tepeye(d);
-    if (kademe === 'yenile') tazele();
-    if (kademe === 'coin') his('light');
+    if (kademe === 'yenile') {
+      his();
+      tazele();
+    }
+    if (kademe === 'coin') fx.eylem('tab', 'secim');
   };
 
   const alt = Math.max(insets.bottom + KAPSUL.insetAlt, KAPSUL.insetUst);

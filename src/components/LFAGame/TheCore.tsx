@@ -20,7 +20,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../../sk/fx/fx';
 import { moderateScale } from '../../utils/metrics';
 import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
@@ -74,10 +74,7 @@ const TheCore: React.FC<TheCoreProps> = ({ onPress }) => {
       );
       glowOpacity.value = withTiming(0.3, { duration: 200 });
 
-      ReactNativeHapticFeedback.trigger('impactLight', {
-        enableVibrateFallback: true,
-        ignoreAndroidSystemSettings: false,
-      });
+      fx.his('light');
 
       const { pageX, pageY } = event.nativeEvent;
       const position = { x: pageX, y: pageY };

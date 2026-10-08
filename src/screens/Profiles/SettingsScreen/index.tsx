@@ -8,6 +8,7 @@ import SettingsSectionTitle from './SettingsSectionTitle';
 import BackHeader from '../../../components/BackHeader';
 import ProfileCard from './components/ProfileCard';
 import SectionCard from './components/SectionCard';
+import FeedbackSection from './components/FeedbackSection';
 import Spacer from '../../../components/Spacer';
 import { NavigationProp, useNavigation, CompositeNavigationProp } from '@react-navigation/native';
 import { ProfileStackParamList, RootStackParamList } from '../../../navigations/types';
@@ -110,6 +111,10 @@ const SettingsScreen = () => {
             },
           ]}
         />
+        <Spacer height={verticalScale(20)} />
+
+        {/* iOS sırası: General → Feedback (Sound Effects · Haptic Feedback). */}
+        <FeedbackSection />
         <Spacer height={verticalScale(20)} />
 
         <SettingsSectionTitle title={t('premium.title')} />

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { Vibration } from 'react-native';
+import { fx } from '../../../sk/fx/fx';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
 import { useOpenOrder } from '../../../hook/market/market.hook';
 import { useWallet } from '../../../hook/profile/profile.hook';
@@ -211,7 +211,7 @@ export const useCreateOrder = (
     (targetSide: 'LONG' | 'SHORT') => {
       setSide(targetSide);
       const pattern = targetSide === 'LONG' ? [0, 10, 8, 18] : [0, 25, 12, 35];
-      Vibration.vibrate(pattern);
+      fx.titresim(pattern);
       didSubmitRef.current = true;
       if (targetSide === 'LONG') {
         submitLong({ onError: handleOrderError });

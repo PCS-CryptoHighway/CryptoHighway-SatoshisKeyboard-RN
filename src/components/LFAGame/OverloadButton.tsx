@@ -18,7 +18,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useTranslation } from 'react-i18next';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../../sk/fx/fx';
 import {
   horizontalScale,
   moderateScale,
@@ -57,10 +57,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
   const triggerOverload = useCallback(() => {
     if (!canOverload) return;
 
-    ReactNativeHapticFeedback.trigger('notificationSuccess', {
-      enableVibrateFallback: true,
-      ignoreAndroidSystemSettings: false,
-    });
+    fx.his('success');
 
     // Yerel döngü sıfırlanır; sunucuya hiçbir şey gitmez, cüzdana hiçbir şey yazılmaz.
     if (!overload()) return;
@@ -88,10 +85,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
 
     holdTimerRef.current = setInterval(() => {
       if (isHoldingRef.current) {
-        ReactNativeHapticFeedback.trigger('impactLight', {
-          enableVibrateFallback: true,
-          ignoreAndroidSystemSettings: false,
-        });
+        fx.his('light');
       }
     }, 300);
   }, [canOverload, progress, scale, triggerOverload]);

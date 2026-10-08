@@ -781,6 +781,11 @@
       "languageSheetTitle": "Dil Seçimi",
       "languageSheetMessage": "Uygulama dilini seçin."
     },
+    "feedback": {
+      "title": "Geri Bildirim",
+      "soundEffects": "Ses Efektleri",
+      "haptics": "Titreşim"
+    },
     "premium": {
       "title": "CryptoHighway Premium",
       "upgrade": "Premium'a yükselt",

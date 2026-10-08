@@ -745,6 +745,11 @@
       "languageSheetTitle": "Select language",
       "languageSheetMessage": "Choose the app language."
     },
+    "feedback": {
+      "title": "Feedback",
+      "soundEffects": "Sound Effects",
+      "haptics": "Haptic Feedback"
+    },
     "premium": {
       "title": "CryptoHighway Premium",
       "upgrade": "Upgrade to Premium",

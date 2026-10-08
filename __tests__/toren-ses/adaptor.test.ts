@@ -81,7 +81,8 @@ test('kabuk his() adaptöre devreder: ray çipinin uyarısı notificationWarning
   his('uyari');
   his('light');
   his();
-  expect(turler()).toEqual(['notificationWarning', 'impactLight', 'impactMedium']);
+  // Blok 79: argümansız his() iOS `hapticFeedback()` gibi .light (eskiden medium).
+  expect(turler()).toEqual(['notificationWarning', 'impactLight', 'impactLight']);
   tetik.mockClear();
   useGeriBildirimAyari.setState({ his: false });
   his('uyari');

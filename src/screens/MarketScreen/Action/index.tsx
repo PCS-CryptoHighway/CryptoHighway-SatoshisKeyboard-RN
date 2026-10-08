@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useCallback, memo } from 'react';
-import { View, Vibration } from 'react-native';
+import { View } from 'react-native';
+import { fx } from '../../../sk/fx/fx';
 import SliderControl from '../../../components/SliderControl';
 import useStyles from './styles';
 import { useCoinStore } from '../../../store/coinStore';
@@ -83,8 +84,8 @@ export const triggerCryptoHaptic = (
     else selectedPattern = BEAR_PATTERNS.LEVEL_1;
   }
 
-  Vibration.cancel();
-  Vibration.vibrate(selectedPattern);
+  fx.titresimIptal();
+  fx.titresim(selectedPattern);
 };
 
 const ActionPanel = () => {

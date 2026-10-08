@@ -24,7 +24,12 @@
  *    (`ayar.ts`); kapı ADAPTÖRÜN ÖNÜNDE durur, adaptör değişse de kalır.
  *    Kabuk `his()` ve paket `paketHissi()` buraya devreder — `src/sk` altında
  *    haptik kütüphanesini yalnız bu dosya içe aktarır (`toren_ses` nöbeti T4).
+ *  · Blok 79: kapı BÜTÜN `src` içindir — Classic'in doğrudan haptikleri
+ *    `fx.his`e, `Vibration` desenleri `fx.titresim`e geçti (`his_ayar` H4).
+ *    Desen Android'e özgü (iOS'ta karşılığı yok); aynı desen çalar, yalnız
+ *    `hapticEnabled` kapalıyken çalmaz.
  */
+import { Vibration } from 'react-native';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { havuz, type ParcacikTuru } from './parcacik';
 import { geriBildirimAyari } from './ayar';
@@ -119,6 +124,11 @@ export const fx = {
     if (geriBildirimAyari().ses) ses.cal(tur, s);
   },
   his: (tur: HisTuru = 'light') => hisCal(tur),
+  /** Classic titreşim deseni (ms dizisi) — `hapticEnabled` kapalıysa çalmaz. */
+  titresim: (desen: number[]) => {
+    if (geriBildirimAyari().his) Vibration.vibrate(desen);
+  },
+  titresimIptal: () => Vibration.cancel(),
   eylem: (s: EylemSesi, h?: HisTuru) => sesCal('eylem', s, h),
   sistem: (s: SistemSesi, h?: HisTuru) => sesCal('sistem', s, h),
   /** Prototipin `emit(kind, x, y, count, power)`i — `nokta` pencere koordinatı. */

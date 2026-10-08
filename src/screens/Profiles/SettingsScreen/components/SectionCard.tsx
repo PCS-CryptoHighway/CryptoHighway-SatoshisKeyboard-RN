@@ -22,6 +22,8 @@ export type SectionCardRow = {
   rightTextStyle?: TextStyle;
   hideArrow?: boolean;
   rightElement?: React.ReactNode;
+  /** Başlığın solunda (iOS Feedback satırlarının durum ikonu). */
+  leftElement?: React.ReactNode;
 };
 
 interface SectionCardProps {
@@ -45,6 +47,7 @@ const SectionCard: React.FC<SectionCardProps> = ({ rows, style }) => {
             onPress={row.onPress}
             disabled={!row.onPress}
           >
+            {row.leftElement}
             <Text style={styles.rowTitle}>{row.title}</Text>
 
             <View style={styles.rightArea}>

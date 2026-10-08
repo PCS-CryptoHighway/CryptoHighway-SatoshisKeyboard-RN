@@ -177,8 +177,9 @@ def main():
 
     # ── H6 alt navigatör ──────────────────────────────────────────────────
     alt = kod(oku(ALT))
-    kural(re.search(r"his\([^)]*>[^)]*\?\s*'medium'\s*:\s*'light'\)", alt) is not None, "H6-gecis-yon-olcekli", ALT)
-    kural(re.search(r"kademe === 'yenile'\)[^;\n]*\bhis\(", alt) is not None, "H6-yenile-light", ALT)
+    kural(re.search(r"\bhis\(sira\(d\) > sira\(dunya\) \? 'medium' : 'light'\)", alt) is not None
+          and re.search(r"sira = \(x: SkDunyaAdi\) => SK_DUNYALAR\.findIndex\(", alt) is not None, "H6-gecis-yon-olcekli", ALT)
+    kural(re.search(r"kademe === 'yenile'\)\s*\{\s*his\(\);", alt) is not None, "H6-yenile-light", ALT)
     kural("fx.eylem('tab', 'secim')" in alt and "his('light')" not in alt, "H6-coin-tab-secim", ALT)
 
     if hatalar:

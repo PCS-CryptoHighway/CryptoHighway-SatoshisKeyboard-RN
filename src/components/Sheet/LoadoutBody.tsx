@@ -18,7 +18,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../../sk/fx/fx';
 import {
   horizontalScale,
   moderateScale,
@@ -86,10 +86,7 @@ const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
 
       if (isLoading) return;
 
-      ReactNativeHapticFeedback.trigger('impactLight', {
-        enableVibrateFallback: true,
-        ignoreAndroidSystemSettings: false,
-      });
+      fx.his('light');
 
       if (isEquipped) {
         onUnequip(item.equippedSlot!);
@@ -177,10 +174,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
         { userItemId: item.id, slot },
         {
           onSuccess: () => {
-            ReactNativeHapticFeedback.trigger('notificationSuccess', {
-              enableVibrateFallback: true,
-              ignoreAndroidSystemSettings: false,
-            });
+            fx.his('success');
           },
         },
       );
@@ -192,10 +186,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
     (slot: number) => {
       unequipMutation.mutate(slot, {
         onSuccess: () => {
-          ReactNativeHapticFeedback.trigger('impactMedium', {
-            enableVibrateFallback: true,
-            ignoreAndroidSystemSettings: false,
-          });
+          fx.his('medium');
         },
       });
     },

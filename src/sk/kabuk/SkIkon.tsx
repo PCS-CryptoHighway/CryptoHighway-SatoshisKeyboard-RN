@@ -20,6 +20,11 @@ const YOLLAR: Record<string, string> = {
   'bubble.left': 'M4 5h16v11H9l-5 4V5zm2 2v8.2L8.3 14H18V7H6z',
   'flame.fill': 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2.5 1.5 3.5 2 3.5-1-3 0-8 1-10z',
   'info.circle': '',
+  // Ayarlar › Feedback (iOS `Settings.swift`, Blok 79)
+  'speaker.wave.2.fill': 'M3 9h4l5-4v14l-5-4H3V9zm12.5-.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2l1.4-1.4zm2.9-2.9a9 9 0 0 1 0 12.8L17 17a7 7 0 0 0 0-10l1.4-1.4z',
+  'speaker.slash.fill': 'M3 9h4l5-4v14l-5-4H3V9zm-.7-5.3 1.4-1.4 18 18-1.4 1.4-18-18z',
+  'iphone.radiowaves.left.and.right': 'M9 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v13h4V5h-4zm8.5 3.5 1.4-1.4a7 7 0 0 1 0 9.8l-1.4-1.4a5 5 0 0 0 0-7zm-13 0a5 5 0 0 0 0 7l-1.4 1.4a7 7 0 0 1 0-9.8l1.4 1.4z',
+  'iphone.slash': 'M9 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v13h4V5h-4zM3.3 4.7l1.4-1.4 16 16-1.4 1.4-16-16z',
 };
 
 type Props = { ad: string; boy: number; renk: string };

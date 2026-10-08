@@ -12,7 +12,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../../sk/fx/fx';
 import {
   horizontalScale,
   moderateScale,
@@ -68,16 +68,10 @@ const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
     if (canAfford) {
       const success = purchaseLaser(tier);
       if (success) {
-        ReactNativeHapticFeedback.trigger('notificationSuccess', {
-          enableVibrateFallback: true,
-          ignoreAndroidSystemSettings: false,
-        });
+        fx.his('success');
       }
     } else {
-      ReactNativeHapticFeedback.trigger('notificationWarning', {
-        enableVibrateFallback: true,
-        ignoreAndroidSystemSettings: false,
-      });
+      fx.his('uyari');
     }
   };
 
