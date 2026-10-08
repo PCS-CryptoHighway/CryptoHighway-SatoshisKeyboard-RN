@@ -114,11 +114,110 @@ const TABLO: Iddia[] = [
 
 // Canlı şablonlar (Blok 122): TR tablolarındaki sayı+ekli HER şablon BİREBİR (iOS probe aynası; nöbet S6).
 const CANLI: Iddia[] = [
+  // daily.claimDay
+  ["GÜN %d'İ AL", [11], "GÜN 11'İ AL"],
+  ["GÜN %d'İ AL", [12], "GÜN 12'Yİ AL"],
+  ["GÜN %d'İ AL", [13], "GÜN 13'Ü AL"],
+  ["GÜN %d'İ AL", [14], "GÜN 14'Ü AL"],
+  ["GÜN %d'İ AL", [15], "GÜN 15'İ AL"],
+  ["GÜN %d'İ AL", [16], "GÜN 16'YI AL"],
+  ["GÜN %d'İ AL", [17], "GÜN 17'Yİ AL"],
+  ["GÜN %d'İ AL", [18], "GÜN 18'İ AL"],
+  ["GÜN %d'İ AL", [19], "GÜN 19'U AL"],
+  ["GÜN %d'İ AL", [21], "GÜN 21'İ AL"],
+  ["GÜN %d'İ AL", [22], "GÜN 22'Yİ AL"],
+  ["GÜN %d'İ AL", [23], "GÜN 23'Ü AL"],
+  ["GÜN %d'İ AL", [24], "GÜN 24'Ü AL"],
+  ["GÜN %d'İ AL", [25], "GÜN 25'İ AL"],
+  ["GÜN %d'İ AL", [26], "GÜN 26'YI AL"],
+  ["GÜN %d'İ AL", [27], "GÜN 27'Yİ AL"],
+  ["GÜN %d'İ AL", [28], "GÜN 28'İ AL"],
+  // footing.a11y.locked
+  ["Kilitli. %1$@. %3$d parçanın %2$d'i.", ["Kale", 2, 9], "Kilitli. Kale. 9 parçanın 2'si."],
+  ["Kilitli. %1$@. %3$d parçanın %2$d'i.", ["Kale", 3, 9], "Kilitli. Kale. 9 parçanın 3'ü."],
+  ["Kilitli. %1$@. %3$d parçanın %2$d'i.", ["Kale", 6, 9], "Kilitli. Kale. 9 parçanın 6'sı."],
+  // footing.locked.II
+  ["II. dizilim haftalık tabloda ilk %d'e girince açılır.", [2], "II. dizilim haftalık tabloda ilk 2'ye girince açılır."],
+  ["II. dizilim haftalık tabloda ilk %d'e girince açılır.", [3], "II. dizilim haftalık tabloda ilk 3'e girince açılır."],
+  ["II. dizilim haftalık tabloda ilk %d'e girince açılır.", [6], "II. dizilim haftalık tabloda ilk 6'ya girince açılır."],
+  ["II. dizilim haftalık tabloda ilk %d'e girince açılır.", [10], "II. dizilim haftalık tabloda ilk 10'a girince açılır."],
+  // footing.result.partial
+  ["%2$d parçanın %1$d'i kuruldu. %3$d yuva boş kaldı.", [2, 9, 1], "9 parçanın 2'si kuruldu. 1 yuva boş kaldı."],
+  ["%2$d parçanın %1$d'i kuruldu. %3$d yuva boş kaldı.", [3, 9, 1], "9 parçanın 3'ü kuruldu. 1 yuva boş kaldı."],
+  ["%2$d parçanın %1$d'i kuruldu. %3$d yuva boş kaldı.", [6, 9, 1], "9 parçanın 6'sı kuruldu. 1 yuva boş kaldı."],
+  ["%2$d parçanın %1$d'i kuruldu. %3$d yuva boş kaldı.", [0, 9, 1], "9 parçanın 0'ı kuruldu. 1 yuva boş kaldı."],
+  // hunt.compass.board
+  ["Günlük tablo ilk %d'ye eşya öder. Sıran: %d.", [3, 4], "Günlük tablo ilk 3'e eşya öder. Sıran: 4."],
+  ["Günlük tablo ilk %d'ye eşya öder. Sıran: %d.", [6, 4], "Günlük tablo ilk 6'ya eşya öder. Sıran: 4."],
+  ["Günlük tablo ilk %d'ye eşya öder. Sıran: %d.", [10, 4], "Günlük tablo ilk 10'a eşya öder. Sıran: 4."],
+  // daily.nudge.momentum
+  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [1, 50, 2], "Highway Pass'te Tier 1'desin · Tier 2'ye 50 HXP."],
+  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [3, 50, 4], "Highway Pass'te Tier 3'tesin · Tier 4'e 50 HXP."],
+  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [6, 50, 7], "Highway Pass'te Tier 6'dasın · Tier 7'ye 50 HXP."],
+  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [5, 50, 6], "Highway Pass'te Tier 5'tesin · Tier 6'ya 50 HXP."],
+  // daily.nudge.top
+  ["Tier %d'desin — Highway Pass'in zirvesi.", [1], "Tier 1'desin — Highway Pass'in zirvesi."],
+  ["Tier %d'desin — Highway Pass'in zirvesi.", [3], "Tier 3'tesin — Highway Pass'in zirvesi."],
+  ["Tier %d'desin — Highway Pass'in zirvesi.", [6], "Tier 6'dasın — Highway Pass'in zirvesi."],
+  ["Tier %d'desin — Highway Pass'in zirvesi.", [40], "Tier 40'tasın — Highway Pass'in zirvesi."],
+  // daily.return.trackKept
+  ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 7], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/7'den devam ediyorsun."],
+  ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 4], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/4'ten devam ediyorsun."],
+  ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 6], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/6'dan devam ediyorsun."],
+  ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 30], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/30'dan devam ediyorsun."],
+  // dojo.worn.locked
+  ["%1$d/%2$d RELIC · %3$d'TE AÇILIR", [1, 5, 6], "1/5 RELIC · 6'DA AÇILIR"],
+  ["%1$d/%2$d RELIC · %3$d'TE AÇILIR", [1, 5, 10], "1/5 RELIC · 10'DA AÇILIR"],
+  // equip.toSlot
+  ["Slot %d'e Kuşan", [3], "Slot 3'e Kuşan"],
+  ["Slot %d'e Kuşan", [6], "Slot 6'ya Kuşan"],
+  // fight.bout.answered
+  ["%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.", [2, 9], "9 vuruşun 2'sine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.", [3, 9], "9 vuruşun 3'üne karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.", [6, 9], "9 vuruşun 6'sına karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.", [9, 9], "9 vuruşun 9'una karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı."],
+  ["%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.", [0, 9], "9 vuruşun 0'ına karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı."],
+  // highway.earn.usedA11y
+  ["%1$@: bugün %3$d hakkın %2$d'i", ["Quest", 3, 9], "Quest: bugün 9 hakkın 3'ü"],
+  ["%1$@: bugün %3$d hakkın %2$d'i", ["Quest", 6, 9], "Quest: bugün 9 hakkın 6'sı"],
+  // rift.nextKey
+  ["SONRAKİ ANAHTAR %d'DE", [1], "SONRAKİ ANAHTAR 1'DE"],
+  ["SONRAKİ ANAHTAR %d'DE", [3], "SONRAKİ ANAHTAR 3'TE"],
+  ["SONRAKİ ANAHTAR %d'DE", [6], "SONRAKİ ANAHTAR 6'DA"],
+  ["SONRAKİ ANAHTAR %d'DE", [40], "SONRAKİ ANAHTAR 40'TA"],
+  // sk.ajan.likMesafesi
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "10"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %10'u."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "20"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %20'si."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "2,50"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %2,50'si."],
+  ["%@ kaldıraçla likidasyon girişten yaklaşık %%%@ uzakta; %%1'lik hareket marjın %%%@'si.", ["10x", "9,5", "6"], "10x kaldıraçla likidasyon girişten yaklaşık %9,5 uzakta; %1'lik hareket marjın %6'sı."],
+  // streak.dayBoundary.voice
+  ["Streak günü senin saatinle %@'te kapanır", ["03:00"], "Streak günü senin saatinle 03:00'te kapanır"],
+  ["Streak günü senin saatinle %@'te kapanır", ["06:00"], "Streak günü senin saatinle 06:00'da kapanır"],
+  ["Streak günü senin saatinle %@'te kapanır", ["21:00"], "Streak günü senin saatinle 21:00'de kapanır"],
+  // subs.tenure.dayOne
+  ["%@ yerini %@'den beri tutuyor — ilk gün.", ["Pro", "Ocak 2025"], "Pro yerini Ocak 2025'ten beri tutuyor — ilk gün."],
+  ["%@ yerini %@'den beri tutuyor — ilk gün.", ["Pro", "Mayıs 2026"], "Pro yerini Mayıs 2026'dan beri tutuyor — ilk gün."],
+  ["%@ yerini %@'den beri tutuyor — ilk gün.", ["Pro", "Ekim"], "Pro yerini Ekim'den beri tutuyor — ilk gün."],
+  ["%@ yerini %@'den beri tutuyor — ilk gün.", ["Pro", "Mart"], "Pro yerini Mart'tan beri tutuyor — ilk gün."],
+  // tally.a11y.ceiling
+  ["hat %1$d'de biter, sayım bitmez", [1], "hat 1'de biter, sayım bitmez"],
+  ["hat %1$d'de biter, sayım bitmez", [3], "hat 3'te biter, sayım bitmez"],
+  ["hat %1$d'de biter, sayım bitmez", [6], "hat 6'da biter, sayım bitmez"],
+  // tally.a11y.knot.locked
+  ["%1$@, kilitli, %2$d'de", ["Düğüm", 1], "Düğüm, kilitli, 1'de"],
+  ["%1$@, kilitli, %2$d'de", ["Düğüm", 3], "Düğüm, kilitli, 3'te"],
+  ["%1$@, kilitli, %2$d'de", ["Düğüm", 6], "Düğüm, kilitli, 6'da"],
+  // tally.ceiling
+  ["HAT %1$d'DE BİTER. SAYIM BİTMEZ.", [1], "HAT 1'DE BİTER. SAYIM BİTMEZ."],
+  ["HAT %1$d'DE BİTER. SAYIM BİTMEZ.", [3], "HAT 3'TE BİTER. SAYIM BİTMEZ."],
+  ["HAT %1$d'DE BİTER. SAYIM BİTMEZ.", [6], "HAT 6'DA BİTER. SAYIM BİTMEZ."],
 ];
 
 /** Çoğul (stringsdict) yolu: [biçimlenmiş metin, canlı şablon, argüman, beklenen] — iOS `bakCogul`. */
 const COGUL: Array<[string, string, Array<string | number>, string]> = [
     ["Pro yerini 12 gün tutuyor — Mayıs 2026'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ["Pro", 12, "Mayıs 2026"], "Pro yerini 12 gün tutuyor — Mayıs 2026'dan beri."],
+    ["Pro yerini 1 gün tutuyor — Ocak 2025'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ["Pro", 1, "Ocak 2025"], "Pro yerini 1 gün tutuyor — Ocak 2025'ten beri."],
+    ["Pro yerini 40 gün tutuyor — Ekim'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ["Pro", 40, "Ekim"], "Pro yerini 40 gün tutuyor — Ekim'den beri."],
 ];
 
 /** RN ekleri (iOS tablosunun dışında; mutasyon E7 "yüzler bin okunur" iOS tablosunda yaşıyordu — yüzlük sayı yoktu). */

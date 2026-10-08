@@ -27,6 +27,14 @@ describe('TR sayı eki — canlı şablonlar kapıdan geçer', () => {
       "GÜN 1'İ AL", "GÜN 2'Yİ AL", "GÜN 3'Ü AL", "GÜN 6'YI AL", "GÜN 9'U AL", "GÜN 10'U AL", "GÜN 20'Yİ AL", "GÜN 40'I AL",
     ]);
   });
+  // RN Blok 126 ← iOS Blok 122: kalan Daily Return şablonları gerçek kapıdan (konumlu `%1$d … %3$d … %2$d` dahil).
+  it('Daily Return dürtü + parkur (daily.nudge.momentum · daily.nudge.top · daily.return.trackKept)', () => {
+    expect(dTf('daily.nudge.momentum', 3, 50, 4)).toBe("Highway Pass'te Tier 3'tesin · Tier 4'e 50 HXP.");
+    expect(dTf('daily.nudge.momentum', 6, 50, 7)).toBe("Highway Pass'te Tier 6'dasın · Tier 7'ye 50 HXP.");
+    expect(dTf('daily.nudge.top', 40)).toBe("Tier 40'tasın — Highway Pass'in zirvesi.");
+    expect(dTf('daily.return.trackKept', 5, 4)).toBe("Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/4'ten devam ediyorsun.");
+    expect(dTf('daily.return.trackKept', 5, 30)).toBe("Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/30'dan devam ediyorsun.");
+  });
   it('Tally (tally.locked · tally.ceiling · tally.a11y.ceiling): bulunma sertleşir', () => {
     expect(iT('tally.locked', 3)).toBe("3'TE");
     expect(iT('tally.locked', 6)).toBe("6'DA");
