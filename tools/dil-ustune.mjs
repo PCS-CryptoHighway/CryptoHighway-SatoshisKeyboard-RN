@@ -22,6 +22,9 @@ export const USTUNE = {
   sefer: {
     'sefer.a11y.returned': { tr: ['Kademe, seri ve sıralamadan', 'Kademe, Streak ve sıralamadan'] }, // 64
     'hunt.slot.streak': { tr: ['SERİ HEDEFİ', 'STREAK HEDEFİ'] }, // 64 (EN STREAK MARK)
+    // Denetim 10-08 (b): kaynak currentStreak; EN "chain" CH'de zincir sayacı. iOS sk-streak-chain 55e5338e.
+    'sefer.road.opens': { en: ['of the chain', 'of your streak'] },
+    'sefer.slot.1.opens': { en: ['Open on your first day of the chain', 'Open on the first day of your streak'] },
     'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
   },
 };
