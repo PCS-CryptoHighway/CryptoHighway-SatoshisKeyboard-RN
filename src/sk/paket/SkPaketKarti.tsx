@@ -28,7 +28,7 @@ import { OLCU_SABIT, temaStili, useTema } from '../tema';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import { PaketYazi, paketHissi } from './ortak';
 import { SkOranTablosu } from './SkOranTablosu';
-import { hataMetni, keysKaynakMetni, paketAciklamasi, paketDili, paketT } from './dil';
+import { hataMetni, keysKaynakMetni, paketAciklamasi, paketAdi, paketDili, paketT } from './dil';
 import {
   hediyeAcilabilir,
   paketBedeli,
@@ -148,7 +148,7 @@ export const SkPaketKarti: React.FC<Props> = ({ paket, para, paraSec, bakiye, ke
     <View testID={`sk-paket-${paket.id}`} style={s.kart}>
       <View style={s.ust}>
         <View style={s.adlar}>
-          <PaketYazi rol="kartBasligi" renk={renk.metin} tekSatir>{paket.name}</PaketYazi>
+          <PaketYazi rol="kartBasligi" renk={renk.metin} tekSatir>{paketAdi(paket)}</PaketYazi>
           <PaketYazi rol="satirMetni" renk={renk.soluk} tekSatir>{paketAciklamasi(paket)}</PaketYazi>
         </View>
         <SkBilgiDugmesi kimlik="packs.currency" />

@@ -36,6 +36,29 @@ export const paketAciklamasi = (paket: { id: string; blurb: string }): string =>
   }
 };
 
+/**
+ * Paketin adı seçili dilde (iOS Blok 117 `SKPaketDTO.ad`): Server i18n `paket.json` `ad.<id>` (Blok 113,
+ * DERSLER KARAR 82 a — ad bir tanımdır, TR'de çevrilir; EN = `PACKS` `name`i bayt bayt). DTO'nun `name`i
+ * EN kod adıdır — yalnız kataloğun tanımadığı kimlikte yedek.
+ */
+export const paketAdi = (paket: { id: string; name: string }): string => {
+  switch (paket.id) {
+    case 'scroll':
+      return paketT('sk.paket.ad.scroll', paket.name);
+    case 'cosmetic':
+      return paketT('sk.paket.ad.cosmetic', paket.name);
+    default:
+      return paket.name;
+  }
+};
+
+/**
+ * Oran satırının etiketi seçili dilde (iOS Blok 117 `SKPaketOranDTO.etiket(paket:)`): Server i18n `paket.json`
+ * `oran.<paket>.<oran>` (KARAR 82 b; EN = `PACKS` `label`ı bayt bayt). Katalogda olmayan satırda DTO `label`ı.
+ */
+export const oranEtiketi = (paketId: string, oran: { id: string; label: string }): string =>
+  paketT(`sk.paket.oran.${paketId}.${oran.id}`, oran.label);
+
 /** KEYS kaynak satırı — iki hâl (`/sk/wallet keysEarnable`; iOS `SKPaketMetin.keysKaynak`). */
 export const keysKaynakMetni = (kazanilir: boolean): string =>
   paketT(...KEYS_KAYNAK_METNI[kazanilir ? 'kazanilir' : 'kazanilmaz']);

@@ -9,6 +9,13 @@
  *      sütunu, hediye paketi, yeni ret kodları; iOS d57474b2). İki tablonun anahtar
  *      önekleri ayrık (`sk.paket.` ≠ `paket.`); çakışma olursa 🔴.
  *
+ *   3. Server i18n `paket.json` › yalnız `ad.*` + `oran.*` (RN Blok 120, DERSLER KARAR 82; Server Blok 113
+ *      b59befa4): paket adı ve oran etiketi → `sk.paket.ad.<id>` · `sk.paket.oran.<paket>.<oran>`. iOS'un
+ *      `sk.paket.*` satırları zaten Server i18n aynasıdır; iOS ref'inde bu anahtar VARSA değeri Server'la
+ *      bayt bayt aynı olmalı (değilse 🔴), YOKSA (iOS aynası geride — Blok 117 öncesi) Server'dan alınır.
+ *      Server SABİT commit'ten okunur (`git show`, tahta `dil/uret.mjs` deseni); `SK_PAKET_SERVER_KOK`
+ *      yalnız depo yerini değiştirir (bütün Server worktree'leri aynı nesne deposunu paylaşır).
+ *
  * Kaynak iOS'tur ve SALT OKUNUR: varsayılan olarak `../IOS` deposunun
  * `origin/sk` dalından `git show` ile okunur (çalışma ağacı hangi dalda olursa
  * olsun aynı sonuç). `--ios <klasör>` verilirse o klasörün DOSYALARI okunur
@@ -33,6 +40,12 @@ const DOGRULA = args.includes('--dogrula');
 const IOS_KLASORU = deger('--ios') ?? process.env.SK_AYNA_IOS;
 const REF = deger('--ref') ?? 'origin/sk';
 const IOS_DEPO = resolve(KOK, '..', 'IOS');
+/** Server kaynağı (3) — değişirse bilerek değişir (DURUM satırıyla). */
+export const SERVER = {
+  repo: process.env.SK_PAKET_SERVER_KOK ? resolve(KOK, process.env.SK_PAKET_SERVER_KOK) : resolve(KOK, '..', 'Server'),
+  ref: 'b59befa4',
+};
+const SERVER_ONEKLERI = ['ad.', 'oran.'];
 
 /** iOS tabloları: dosya adı + hangi anahtarlar alınır (`onek` yoksa tablonun tamamı). */
 const TABLOLAR = [
@@ -67,6 +80,26 @@ const tablo = (metin, onek) => {
   return t;
 };
 
+/** Server `paket.json` › `ad.*` + `oran.*` → `sk.paket.<anahtar>`; okunamazsa ⚪. */
+const serverTablosu = dil => {
+  let metin;
+  try {
+    metin = execFileSync('git', ['-C', SERVER.repo, 'show', `${SERVER.ref}:src/content/sk/i18n/${dil}/paket.json`], {
+      encoding: 'utf8',
+      maxBuffer: 16 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    console.error(`⚪ ölçülemedi: Server ${SERVER.repo} @ ${SERVER.ref} paket.json (${dil}) okunamadı`);
+    process.exit(2);
+  }
+  const t = {};
+  for (const [k, v] of Object.entries(JSON.parse(metin))) {
+    if (SERVER_ONEKLERI.some(o => k.startsWith(o))) t[`sk.paket.${k}`] = v;
+  }
+  return t;
+};
+
 let fark = 0;
 for (const dil of ['en', 'tr']) {
   const birlesik = {};
@@ -97,6 +130,19 @@ for (const dil of ['en', 'tr']) {
     Object.assign(birlesik, t);
     kaynaklar.push(`${kaynak.nereden} (${Object.keys(t).length})`);
   }
+  const server = serverTablosu(dil);
+  if (Object.keys(server).length === 0) {
+    console.error(`🔴 VAKUM: Server ${SERVER.ref} paket.json (${dil}) içinde ad/oran anahtarı yok`);
+    process.exit(1);
+  }
+  const ayrisan = Object.keys(server).filter(k => k in birlesik && birlesik[k] !== server[k]);
+  if (ayrisan.length) {
+    console.error(`🔴 ${dil}: iOS ile Server ${SERVER.ref} ayrışıyor: ${ayrisan.join(', ')}`);
+    process.exit(1);
+  }
+  const iosta = Object.keys(server).filter(k => k in birlesik).length;
+  Object.assign(birlesik, server);
+  kaynaklar.push(`Server ${SERVER.ref} ad/oran (${Object.keys(server).length}; iOS'ta eş ${iosta})`);
   const sirali = Object.fromEntries(Object.entries(birlesik).sort(([a], [b]) => a.localeCompare(b)));
   const hedef = resolve(PAKET, 'dil', `${dil}.json`);
   const cikti = JSON.stringify(sirali, null, 2) + '\n';

@@ -60,7 +60,7 @@ import { PaketIkon, PaketYazi, nadirlikRengi, paketHissi, usePaketDeposu, usePak
 import { SkPaketKarti } from './SkPaketKarti';
 import { SkSandik } from './SkSandik';
 import { SkHesapBaglaSheet } from '../hesap/SkHesapBaglaSheet';
-import { hataMetni, paketDili, paketT } from './dil';
+import { hataMetni, paketAdi, paketDili, paketT } from './dil';
 import {
   bakiyeDegeri,
   nadirlikOku,
@@ -148,7 +148,7 @@ export const bakiyeMetni = (
 };
 
 export const onayMesaji = (i: Istek, bakiye: string, dil: string): string => {
-  const satirlar = [i.paket.name];
+  const satirlar = [paketAdi(i.paket)];
   if (i.hediye) {
     // Ücretsiz: fiyat ve bakiye satırı yok; ⓘ `packs.gift` cümlesi (iOS `onayMesaji`).
     satirlar.push(paketT('paket.hediye.onay', 'One Cosmetic Pack is free, once per account.'));
@@ -175,7 +175,7 @@ export const onayDugmesi = (i: Istek, dil: string): string => {
 
 /** Prototip `Crate` başlığı: `COSMETIC PACK · GIFT` (`Packs.tsx:154`; iOS `sandikAdi`). */
 export const sandikAdi = (a: { istek: Istek; acilis?: PaketAcilisi }): string =>
-  (a.acilis?.gift ?? a.istek.hediye) ? `${a.istek.paket.name} · ${paketT('paket.hediye.etiket', 'GIFT')}` : a.istek.paket.name;
+  (a.acilis?.gift ?? a.istek.hediye) ? `${paketAdi(a.istek.paket)} · ${paketT('paket.hediye.etiket', 'GIFT')}` : paketAdi(a.istek.paket);
 
 // ── Kök ──────────────────────────────────────────────────────────────────
 
