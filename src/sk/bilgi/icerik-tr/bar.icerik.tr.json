@@ -45,7 +45,7 @@
    "nasil": [
     "0. dakikada Paragon, 10. dakikada Ancient, 20. dakikada Legendary.",
     "Yalnız Fun modüllerinde geçerli. NFT değiller; satılamaz, reforge edilemez.",
-    "Ranked'in KEYS şeritlerine sayılmazlar, çünkü sybil savunması reforge maliyetidir.",
+    "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge maliyetidir.",
     "30. dakikada kor olup Quantum Reforge'a geri akarlar: “Geri mi istiyorsun? Reforge et.”",
     "Sonrasında rehber her birini günde bir kez beş dakikalığına geri ödünç verir; bu çip onu da sayar."
    ],
@@ -78,7 +78,7 @@
    "baslik": "Kendi klavyen",
    "nedir": "Satoshi's Keyboard Standard +0: solmuş plastik, ışık yok. Senin kalır.",
    "nasil": [
-    "Tasarım, henüz oyunda değil: Standard, 10 + seviyede 1.0x'ten 2.0x'e çıkar.",
+    "Tasarım, henüz oyunda değil: Standard, 10 + seviyede 1,0x'ten 2,0x'e çıkar.",
     "Tasarım, henüz oyunda değil: +10'dan sonra klavye Paragon'a dönüşür; dönüşüm kaldıraç eklemez ve sayaç sıfırlanır.",
     "Tasarım, henüz oyunda değil: reforge = gold + sanal dolar + aynı eşya (ya da bir Copy Scroll) + bir Boost Scroll = %100 başarı; Boost Scroll yoksa şans düşer (Standard seviyesi için %90, dönüşüm için %50, oyun içi değerler); başarısızlıkta eşya asla yanmaz.",
     "Tasarım, henüz oyunda değil: önce Quantum Reforge Master'ını reforge et, hiçbir klavye Master'ının seviyesini aşamaz; Standard'ın 10 seviyesi KEYS istemez, Paragon dönüşümünden sonraki her adım ister."
