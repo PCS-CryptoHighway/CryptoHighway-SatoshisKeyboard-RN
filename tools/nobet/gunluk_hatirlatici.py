@@ -29,6 +29,11 @@ kopya değil): iOS değişirse burası kırmızıya düşer.
   H10 dil: bildirim/köprü/ipucu metinleri iOS ebcd7751 ile bayt bayt; kanal
       adı/açıklaması ayar satırının iOS anahtarları; elle metin 0
   H11 uzak push ikamesi 0: zamanlayıcı ve durum FCM'e / sunucuya gitmez
+  H12 KARAR 86 (Blok 123): Android API < 33'te (izin kurulumla gelir, oyuncu
+      onaylamadı) hatırlatıcı anahtarlarının "hiç yazılmamış" varsayılanı
+      KAPALI; API ≥ 33 ve iOS'ta iOS varsayılanı. Eşik `bildirimIzni.ts`in
+      izin penceresi eşiğinden okunur; okuma varsayılanı YAZMAZ (kayıtlı değer
+      korunur); ayar ekranının ilk çizimi aynı varsayılandan
 
 iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_SAHNE_IOS_REF|ebcd7751>:…`;
 okunamazsa ⚪ ölçülemedi.
@@ -59,6 +64,7 @@ AYAR = "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx"
 CIKIS = "src/components/Sheet/LogoutSheet.tsx"
 GIRIS = "index.js"
 MANIFEST = "android/app/src/main/AndroidManifest.xml"
+IZIN = "src/sk/ekranlar/ayarlar/bildirimIzni.ts"
 URET = "src/sk/ekranlar/gunlukDonus/dil/uret.mjs"
 ACILIS = ["App.tsx", GIRIS, "src/navigations/RootNavigator.tsx", KOKU, DURUM, HAT]
 
@@ -229,7 +235,22 @@ kural(re.search(r"hatirlaticiAyariYaz\(v\)", ad_), "H7-kalici-yaz", AYAR)
 kural(re.search(r"if \(d === 'reddedildi'\) \{\s*setAyarUyarisi\(true\);\s*return;\s*\}", ad_), "H7-red-ayarlar-yolu", AYAR)
 kural(re.search(r"if \(d === 'izinli'\) useGunlukDonus\.getState\(\)\.hatirlaticiYenidenPlanla\(\);", ad_), "H7-acinca-yeniden-planla", AYAR)
 kural(re.search(r"hatirlaticiAyariOku\(\)\.then\(", ay), "H7-ilk-deger-kayittan", AYAR)
-kural(re.search(r"const hatirlaticiAyariOku = async[\s\S]{0,200}?return v === null \? AYAR_VARSAYILAN : v === 'true';", hat), "H7-varsayilan-okuma", HAT)
+kural(re.search(r"const hatirlaticiAyariOku = async[\s\S]{0,200}?return v === null \? varsayilanAyar\(AYAR_VARSAYILAN\) : v === 'true';", hat), "H7-varsayilan-okuma", HAT)
+
+# H12 — KARAR 86: Android ≤ 12'de varsayılan KAPALI
+izn = kod(oku(IZIN) or "")
+_e = re.search(r"const yeniAndroid = \(\) => Platform\.OS === 'android' && Number\(Platform\.Version\) >= (\d+);", izn)
+kural(_e, "H12-izin-esigi-okunamadi", IZIN)
+E_API = _e.group(1) if _e else "?"
+kural(re.search(rf"export const IZIN_PENCERESI_API = {E_API};", hat), "H12-esik-izin-penceresiyle-ayni", HAT)
+kural(re.search(r"import \{[^}]*\bPlatform\b[^}]*\} from 'react-native';", hat), "H12-platform", HAT)
+kural(re.search(r"export const izinKurulumla = \(\): boolean => Platform\.OS === 'android' && Number\(Platform\.Version\) < IZIN_PENCERESI_API;", hat), "H12-kurulum-izni-tanimi", HAT)
+kural(re.search(r"export const varsayilanAyar = \(ios: boolean\): boolean => \(izinKurulumla\(\) \? false : ios\);", hat), "H12-varsayilan-kapali", HAT)
+ok_ = govde(hat, "export const hatirlaticiAyariOku", 300).split("\n\n")[0]
+kural(ok_ and "setItem" not in ok_, "H12-okuma-yazmaz", HAT)
+kural(len(re.findall(r"v === null \? varsayilanAyar\(", hat)) == len(re.findall(r"AsyncStorage\.getItem\((AYAR_ANAHTARI|STREAK_AYAR_ANAHTARI)\)", hat)) >= 1, "H12-her-ayar-okumasi-varsayilandan", HAT)
+kural(not re.search(r"v === null \? (AYAR_VARSAYILAN|STREAK_AYAR_VARSAYILAN|true)\b", hat), "H12-ham-varsayilan-0", HAT)
+kural(re.search(r"const \[gunlukHatirlatma, setGunlukHatirlatma\] = useState\(\(\) => varsayilanAyar\(AYAR_VARSAYILAN\)\);", ay), "H12-ekran-ilk-cizim", AYAR)
 
 # H8 — akış
 cl = govde(dr, "claim: async", 2600)

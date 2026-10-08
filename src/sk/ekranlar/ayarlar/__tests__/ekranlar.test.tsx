@@ -6,7 +6,7 @@
  * istatistik sıfır yasası.
  */
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 jest.mock('i18next', () => ({ language: 'en', t: (k: string, o?: { defaultValue?: string }) => o?.defaultValue ?? k }));
 const mockGeri = jest.fn();
@@ -182,6 +182,36 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
       await anahtar('ayar-bildirim-gunluk', true);
       expect(iz.izinIste).not.toHaveBeenCalled();
       expect(yeniden).toHaveBeenCalledTimes(1);
+    });
+    // KARAR 86 (Blok 123): Android ≤ 12'de izin kurulumla gelir → varsayılan KAPALI.
+    describe('KARAR 86', () => {
+      const ilkOS = Platform.OS;
+      const ilkSurum = Platform.Version;
+      const surum = (os: string, v: number) => {
+        Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+        Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
+      };
+      afterEach(() => surum(ilkOS, ilkSurum as number));
+      it('API 32, kayıt yok → anahtar KAPALI (ilk çizimden), izin sorulmaz, kayıt yazılmaz', async () => {
+        surum('android', 32);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-gunluk').props.value).toBe(false);
+        expect(iz.izinIste).not.toHaveBeenCalled();
+        expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBeNull();
+      });
+      it('API 32, oyuncu açar → kayıt "true" + yeniden planlar', async () => {
+        surum('android', 32);
+        const yeniden = jest.spyOn(useGunlukDonus.getState(), 'hatirlaticiYenidenPlanla');
+        await kur(<BildirimAyarlari />);
+        await anahtar('ayar-bildirim-gunluk', true);
+        expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBe('true');
+        expect(yeniden).toHaveBeenCalledTimes(1);
+      });
+      it('API 33, kayıt yok → iOS varsayılanı AÇIK', async () => {
+        surum('android', 33);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-gunluk').props.value).toBe(true);
+      });
     });
     it('açınca: reddedildiyse sistem Ayarları kartı; planlama yok', async () => {
       await AsyncStorage.setItem('dailyReturnRemindersEnabled', 'false');

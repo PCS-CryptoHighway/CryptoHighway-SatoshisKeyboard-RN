@@ -21,7 +21,7 @@ jest.mock('../../src/sk/ekranlar/ayarlar/bildirimIzni', () => ({
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import notifee, { AlarmType, EventType, TriggerType } from 'react-native-notify-kit';
-import { PermissionsAndroid } from 'react-native';
+import { PermissionsAndroid, Platform } from 'react-native';
 import i18next from 'i18next';
 import * as izin from '../../src/sk/ekranlar/ayarlar/bildirimIzni';
 import { SheetAPI } from '../../src/store/sheetStore';
@@ -34,8 +34,10 @@ import {
   PENCERE_SON,
   RED_KOPRUSU_ANAHTARI,
   TAVAN_MS,
+  IZIN_PENCERESI_API,
   hatirlaticiAyariOku,
   hatirlaticiDokunusu,
+  izinKurulumla,
   hatirlaticiGirdisi,
   hatirlaticiIptal,
   hatirlaticiKur,
@@ -177,6 +179,57 @@ describe('ayar anahtarı (iOS `@AppStorage("dailyReturnRemindersEnabled") = true
     await AsyncStorage.setItem(AYAR_ANAHTARI, 'false');
     expect(await hatirlaticiKur(hatirlaticiGirdisi(EV)!)).toBe(false);
     expect(n.createTriggerNotification).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * KARAR 86 (Blok 123) — Android 12 ve altında izin kurulumla gelir; oyuncu hiçbir
+ * şey onaylamadı → "hiç yazılmamış" varsayılan KAPALI. API ≥ 33: iOS varsayılanı.
+ */
+describe('KARAR 86 — Android ≤ 12 varsayılan kapalı', () => {
+  const surum = (os: string, v: number) => {
+    Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+    Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
+  };
+  const ilkOS = Platform.OS;
+  const ilkSurum = Platform.Version;
+  afterEach(() => surum(ilkOS, ilkSurum as number));
+
+  it('eşik izin penceresinin eşiği: API 33', () => {
+    expect(IZIN_PENCERESI_API).toBe(33);
+    surum('android', 32);
+    expect(izinKurulumla()).toBe(true);
+    surum('android', 33);
+    expect(izinKurulumla()).toBe(false);
+    surum('ios', 17);
+    expect(izinKurulumla()).toBe(false);
+  });
+  it('API 32 (Android 12L), kayıt yok → KAPALI; claim kurmaz', async () => {
+    surum('android', 32);
+    expect(await hatirlaticiAyariOku()).toBe(false);
+    expect(await hatirlaticiKur(hatirlaticiGirdisi(EV)!)).toBe(false);
+    expect(n.createTriggerNotification).not.toHaveBeenCalled();
+  });
+  it('API 26, kayıt yok → KAPALI', async () => {
+    surum('android', 26);
+    expect(await hatirlaticiAyariOku()).toBe(false);
+  });
+  it('API 32 ama oyuncu açmış ("true") → açık, kurar', async () => {
+    surum('android', 32);
+    await AsyncStorage.setItem(AYAR_ANAHTARI, 'true');
+    expect(await hatirlaticiAyariOku()).toBe(true);
+    expect(await hatirlaticiKur({ ...hatirlaticiGirdisi(EV)!, nextClaimAt: '2099-01-01T12:00:00.000Z' })).toBe(true);
+  });
+  it('API 33, kayıt yok → iOS varsayılanı AÇIK; "false" kapalı', async () => {
+    surum('android', 33);
+    expect(await hatirlaticiAyariOku()).toBe(true);
+    await AsyncStorage.setItem(AYAR_ANAHTARI, 'false');
+    expect(await hatirlaticiAyariOku()).toBe(false);
+  });
+  it('okuma varsayılanı YAZMAZ (kayıtlı değer korunur, hiç yazılmamış kalır)', async () => {
+    surum('android', 32);
+    await hatirlaticiAyariOku();
+    expect(await AsyncStorage.getItem(AYAR_ANAHTARI)).toBeNull();
   });
 });
 
