@@ -1,0 +1,18 @@
+M1 kart düğme rolünü kaybeder: öldü (nobet=1)
+M2 light his düşer: öldü (nobet=1, jest=1)
+M3 sheet açılmaz: öldü (nobet=1, jest=1)
+M4 eski gövde metni döner: öldü (nobet=1, jest=1)
+M5 LINK ACCOUNT düşer: öldü (nobet=1, jest=1)
+M6 ok düşer: öldü (nobet=1)
+M7 basış sönümü düşer: öldü (nobet=1)
+M8 çağrı yeri sheet'i bağlamaz: öldü (nobet=1, jest=1)
+M9 görev basış ölçeği eski 0.97: öldü (nobet=1)
+M10 görev ikonu eski uyarı: öldü (nobet=1)
+M11 görev duvarı medium: öldü (nobet=1)
+M12 seri basış ölçeği yok: öldü (nobet=1)
+M13 seri ikonu düşer: öldü (nobet=1)
+M14 seri his düşer: öldü (nobet=1)
+M15 seri ok düşer: öldü (nobet=1)
+
+TUTTU 15/15 · geçersiz 0
+ağaç: temiz
