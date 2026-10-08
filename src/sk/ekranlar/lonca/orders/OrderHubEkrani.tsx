@@ -16,6 +16,7 @@ import { useTema } from '../../../tema';
 import { yolYurut } from '../../../kabuk/yol';
 import { lonca } from '../dil';
 import { SifirYasasi, goreliKisa, kisaSayi } from '../bicim';
+import { seciliParaDili } from '../../../sayi/sayi';
 import { DOKTRIN_SATIRI, SABIT_RENK, aksan as aksanBul, alfa, doktrin, halk } from '../kimlik';
 import { LoncaIkon } from '../ikon';
 import { LoncaEkrani, Yazi, inter, mono } from '../ortak';
@@ -247,7 +248,7 @@ const Katkin: React.FC<{ me: OrderMe; aksan: string; uyeler: number | null }> = 
             tekSatir
             accessibilityLabel={me.points > 0 ? `${me.points} ${lonca('a11y.noun.contributionPoints')}` : SifirYasasi.notYet}
           >
-            {me.points > 0 ? kisaSayi(me.points) : SifirYasasi.notYet}
+            {me.points > 0 ? kisaSayi(me.points, seciliParaDili()) : SifirYasasi.notYet}
           </Yazi>
         </View>
         <View style={styles.katkinSag}>
@@ -296,7 +297,7 @@ const Vanguard: React.FC<{ v: OrderVanguardItem[]; aksan: string }> = ({ v, aksa
                 {x.isMe ? <Yazi stil={mono(7, 'black')} aralik={1} renk={aksan}>YOU</Yazi> : null}
                 <View style={styles.esne} />
                 <Yazi stil={mono(x.points > 0 ? 11 : 9, 'black')} renk={t.renk.metin} tekSatir>
-                  {x.points > 0 ? kisaSayi(x.points) : SifirYasasi.notYet}
+                  {x.points > 0 ? kisaSayi(x.points, seciliParaDili()) : SifirYasasi.notYet}
                 </Yazi>
               </View>
               {x.isMe && komsular.length > 0 ? (

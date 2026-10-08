@@ -70,7 +70,7 @@ export const OrderHero: React.FC<{
             ) : null}
             {/* Az nüfus ifşa edilmez: < 3 iken sayı yerine onurlu tekil cümle; sayı uydurulmaz. */}
             {uyeler !== null && uyeler >= 3 ? (
-              <Yazi testID="orders-hero-sayi" stil={t.yazi.satir} renk={alfa(aksan, 0.9)}>{`${kisaSayi(uyeler)} STAND THIS WEEK`}</Yazi>
+              <Yazi testID="orders-hero-sayi" stil={t.yazi.satir} renk={alfa(aksan, 0.9)}>{`${kisaSayi(uyeler, 'en')} STAND THIS WEEK`}</Yazi>
             ) : uyeler !== null && uyeler > 0 ? (
               <Yazi testID="orders-hero-ilk" stil={t.yazi.mantra} renk={alfa(aksan, 0.9)}>{lonca('orders.firstToStand')}</Yazi>
             ) : null}

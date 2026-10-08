@@ -8,6 +8,7 @@
  *
  * Saf fonksiyonlar; `__tests__/hesap.test.ts` iOS'un sınır değerleriyle ölçer.
  */
+import { kisaSayiMetni, type SayiDili } from '../../sayi/sayi';
 
 export const SifirYasasi = {
   notYet: 'NOT YET',
@@ -26,31 +27,14 @@ export const SifirYasasi = {
   kelimeMi: (metin: string): boolean => !/^\d/.test(metin),
 };
 
-const EKLER = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
-
 /**
  * `formatToShortNumber` — kayıp/bakiye yolu (aşağı yuvarlar; "hiçbir
  * yuvarlama oyuncunun lehine olamaz", §7b.5). <1000 olduğu gibi (en çok 2
  * hane, aşağı), üstü kademe + bir ondalık (aşağı), 1000'e taşarsa 999.9.
+ * Tek kaynak `src/sk/sayi` (KARAR 52 i): `dil` zorunlu — EN `1.2K` · TR `1,2 B`.
+ * Kodda sabit İngilizce cümlenin içindeki sayı `'en'` alır (cümle dili).
  */
-export const kisaSayi = (sayi: number): string => {
-  if (Number.isNaN(sayi)) return '0';
-  const mutlak = Math.abs(sayi);
-  if (mutlak < 1000) {
-    if (Math.floor(sayi) === sayi) return String(sayi);
-    const asagi = Math.floor(sayi * 100) / 100;
-    return String(asagi);
-  }
-  let kademe = Math.floor(Math.log10(mutlak) / 3);
-  if (kademe >= EKLER.length) kademe = EKLER.length - 1;
-  if (kademe < 0) kademe = 0;
-  const kisa = sayi / Math.pow(1000, kademe);
-  let yuvarlak = Math.floor(kisa * 10) / 10;
-  if (yuvarlak >= 1000) yuvarlak = 999.9;
-  else if (yuvarlak <= -1000) yuvarlak = -999.9;
-  const metin = yuvarlak.toFixed(1);
-  return (metin.endsWith('.0') ? metin.slice(0, -2) : metin) + EKLER[kademe];
-};
+export const kisaSayi = (sayi: number, dil: SayiDili): string => kisaSayiMetni(sayi, dil);
 
 /** `TimeWindow.ledger` — "2d 6h" / "2h 11m". */
 export const defterSuresi = (sn: number): string => {
