@@ -2,9 +2,457 @@
 
 ## 2026-10-08 · RN-his-light — `'light'` / argümansız haptiklerin iOS rolüne tam taraması (iOS ref **7ffed752** = `sk-k6-birlesim-6` ucu; Blok 84 ref'i 56dc3e21'i içerir, aradaki farkta haptik satırı yok) (dal `sk-rn-his-light` ← `sk-rn-his-medium` 0f3b05e, worktree `RN-his-light`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_fc0343a3; **Blok 86**) · **`sk`ye BİRLEŞMEDİ**
 
-- **Adım 1 ✓ kırmızı:** `tools/nobet/his_rol.py` genişledi — K-L (iOS kaynağı, 7ffed752) · R-L (RN rolü) · T (tür envanteri: `src` altındaki HER haptik çağrısı, dosya başı tür adedi onaylı) → tabanda iOS kuralları 🟢, RN **🔴 79** (R-L 32 · T 44 · medium envanteri 3); jest `__tests__/his-rol/light.test.tsx` (17) → **10 kırık**.
-- **Adım 2 ✓ kod:** `fx.ts` + `agirBasari` (iOS `HapticManager.fire(.success)`: heavy + 80 ms success) + `fx.kusanma(tier, itemCode)` (iOS `playEquip(tier:itemCode:)` merdiveni + kimlik sting hissi) · LFA kuşanma/çıkarma hissi `useEquipItem`/`useUnequipItem` kancasına (üç yol) · StreakHub `useGununNabzi` (iOS onChange) · tarama düzeltmeleri (tablo aşağıda) → `his_rol` 🟢 · jest his-rol 17/17 · `tsc` 0.
-- **Adım 3 ✓ mutasyon (runner `tools/nobet/his_rol_mutasyon.py`):** her mutant ÖNCE `tsc` → **35/35 öldü · geçersiz 0** (Blok 84'ün 18'i — F1 · C1 çapası yeni yapıya taşındı — + 17 yeni L1–L17: kuşanma başarısı · Standard merdiveni · agirBasari 80 ms · kimlik sting'i · StreakHub ilk okuma · geri tuşu · secim · push anahtarı · izinli success · sessiz düğme · abonelik medium · IAP teslimi · Onegetsu döngüsü · Order töreni · tahsil reddi · emir deseni · kuşanma gövdesi).
+- **Adım 1 ✓ kırmızı (`5237bb2`):** `tools/nobet/his_rol.py` genişledi — K-L (iOS kaynağı, 7ffed752, 56 kural) · R-L (RN rolü, 29 + 3 yokluk) · T (tür envanteri: `src` altındaki HER haptik çağrısı, dosya başı tür adedi onaylı) → tabanda iOS kuralları 🟢, RN **🔴 79** (R-L 32 · T 44 · medium envanteri 3); jest `__tests__/his-rol/light.test.tsx` (17) → **10 kırık**.
+- **Adım 2 ✓ kod (`23ae862` + `4075c6f` kullanılmayan import):** `fx.ts` + `agirBasari` (iOS `HapticManager.fire(.success)`: heavy + 80 ms success) + `fx.kusanma(tier, itemCode)` (iOS `playEquip(tier:itemCode:)` merdiveni + kimlik sting hissi) · LFA kuşanma/çıkarma hissi `useEquipItem`/`useUnequipItem` kancasına (üç yol) · StreakHub `useGununNabzi` (iOS onChange) · tarama düzeltmeleri (tablo aşağıda) → `his_rol` 🟢 · jest his-rol 17/17 · `tsc` 0.
+- **Adım 3 ✓ mutasyon (`63fe4e0`, runner `tools/nobet/his_rol_mutasyon.py`):** her mutant ÖNCE `tsc` → **35/35 öldü · geçersiz 0** (Blok 84'ün 18'i — F1 · C1 çapası yeni yapıya taşındı — + 17 yeni L1–L17: kuşanma başarısı · Standard merdiveni · agirBasari 80 ms · kimlik sting'i · StreakHub ilk okuma · geri tuşu · secim · push anahtarı · izinli success · sessiz düğme · abonelik medium · IAP teslimi · Onegetsu döngüsü · Order töreni · tahsil reddi · emir deseni · kuşanma gövdesi).
+- **Kanıt:** `tsc` **0** · tam jest **2581/2590, kırık 0** (taban 2570/2579 + 11) · tam filo (env `SK_KABUK_IOS_KOK`=iOS **56dc3e21** arşivi · `SK_AYNA_IOS=../IOS-k6-birlesim-6` · `SK_AYNA_SERVER=../Server-manip-klavye`) **🟢 35 · 🔴 0** · 🟠 2 tavanda (`sanal_dolar` · eslint **60/226** = tavan, yeni 0) · ⚪ 2 (ad listesi env'siz · yol paritesi) · Gradle `assembleDebug --no-daemon -PuseUnity=false -PreactNativeArchitectures=arm64-v8a` (JDK 17, load ≈ 40) **BUILD SUCCESSFUL in 2m 29s** (17:43:50 → 17:46:20), 926 görev, apk 79 557 899 B (sha256 `2eb4568d9d0b7a23…`) → `android/app/build` · `android/build` · `.cxx` silindi · ad taraması (eklenen satırlar, iki sözcük + ev yolu) **0**.
+  - ⚠ **Kabuk sözleşmesi ortam kayması (bu dilimden değil):** `IOS-k6-birlesim-6` ucu ilerledi (17:3x 7ffed752 → 979b13d8; `sk.cekmece.boards` → TABLOLAR kapandı) ve ana `../Server` başka dalda → `sk_kabuk_sozlesme` kardeş klasörlerle **🔴, taban 0f3b05e'de de aynı 🔴** (ölçüldü). Kabuk aynası Blok 84'teki iOS 56dc3e21 + `Server-manip-klavye` 79694fd9'dan üretilmiş; o iki sabit kökle 🟢. Bekleyen ayna işi (orkestra kartı "iOS `sk.cekmece.boards` → TABLOLAR") ayrı dilim.
+- **Dört başlık (deneyim kabulü):**
+  1. **Animasyon/efekt:** animasyon koduna dokunulmadı. StreakHub nabız animasyonu haptikle aynı tetikte: artık iOS gibi **ilk okumada da** oynar (spring değerleri aynı). Onegetsu'da yalnız 800 ms haptik döngüsü kalktı; parıltı/sarsıntı aynı. Order zafer töreni/hero görünüşleri aynı, yalnız haptik eklendi.
+  2. **Ses/haptik:** tablo aşağıda; her satır iOS 7ffed752'de dosya:satırla, nöbet K-L kuralları (56) kaynakta yeniden okur. Cihazda his **ölçülemedi**.
+  3. **Anatomi:** yok (HighwayPass misafir kartının dokunulabilir olması anatomi işi → açık iş).
+  4. **Oynanış hissi:** girişli Android test hesabı yok (Reader 7) → kare ve cihaz hissi **ölçülemedi**.
+- **Kapsam:** taban 0f3b05e'de `src` altında haptik çağrısı **204 / 97 dosya** (tür envanteri). Bunların `'light'` / argümansız olanları **145 satır**; ortak bileşenlerin (sessiz düğme · MDugme · Eylem · Bas · AnahtarSatiri · GradyanDugme · CerceveliDugme · SkTerminalBilgi · PSecimCipi · PIkincilTus · YuzdeCipi · geri tuşu kabukları) çağıranları ayrı satır açılınca **~320 eşleme satırı**. Her satır iOS 7ffed752'de aynı olayın dosya:satırına bağlandı (4 salt-okur tarama ajanı, A · B · C · D; kararları ben doğruladım, örnekleri iOS'ta yeniden okudum). Tam tablo aşağıda "Ek".
+- **Sayım (eşleme satırı):** **AYNI 239** · **DEĞİŞTİ 24** (21 uygulandı, 3 ölü yüzeyde) · **KALKTI 53** (41'i geri/kapatma tuşu) · **EKLENDİ 20** (iOS'ta var, RN'de yoktu; 3 aday uygulanmadı) · **iOS'ta yüzey yok 4** (dokunulmadı). Tür envanteri sonrası **217 haptik / 98 dosya** (`his_rol` T, dosya başı tür adedi).
+- **Adı verilen üç fark:**
+  1. **LFA kuşanma:** iOS `LFAViewModel.swift:186` `playEquip(tier:itemCode:)` (Standard medium · Paragon heavy · Ancient heavy + 150 ms success · Primal heavy + 120 ms success + 260 ms heavy; kimlik eşyasında Ancient 400 ms light · Primal 750 ms success) **ve** `:215` `HapticManager.fire(.success)` (heavy + 80 ms success). RN yalnız `success`ti ve yalnız `LoadoutBody`de; **LFAScreen** ve **LfaEquipmentScreen** kuşanması haptiksizdi. → `fx.kusanma` + `agirBasari`, hiss `useEquipItem` kancasında (iOS'ta da ViewModel'de) — üç yol aynı. Çıkarma `fx.eylem('unequip','rigid')` kancada (`:255–256`).
+  2. **LoadoutBody basış:** iOS kuşanma seçicisinde dokunuşta `hapticFeedback()` (`LFAItemEquipSection.swift:380`) → RN kuşanma dalında `light` kaldı; çıkarma basışı iOS'ta haptiksiz (sistem diyaloğu `:112–114`) → RN çıkarma dalında **kalktı**.
+  3. **StreakHub nabzı:** iOS `StreakHubView.swift:173` `.onChange(old, new)` — açılıştaki hazır değerde çalmaz, boş → değer (ilk okuma) çalar. RN ilk okumayı atlıyordu → `useGununNabzi` (önceki = ilk değer).
+- **Değişen / kalkan / eklenen satırlar** (RN satırları 0f3b05e'deki hâliyle; iOS yolları `CryptoHighway/` altı, ref 7ffed752):
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS | karar |
+  |---|---|---|---|---|
+  | `components/Sheet/LoadoutBody.tsx:177` · `screens/LFAScreen:209` · `screens/LfaEquipmentScreen:108` | LFA kuşanma başarısı | `ViewModel/LFAViewModel.swift:186` · `:215` | playEquip(tier) + fire(.success) | **→ `fx.kusanma` + `agirBasari` (kancada)**; LFAScreen · LfaEquipment **eklendi** |
+  | `LoadoutBody.tsx:189` | LFA çıkarma başarısı | `LFAViewModel.swift:255–256` | unequip sesi + rigid | AYNI tür, **kancaya taşındı** (+ ses kaydı) |
+  | `LoadoutBody.tsx:89` (çıkarma dalı) | çıkarma basışı | `Components/LFAGame/LFAItemEquipSection.swift:112–114` | yok | **KALKTI** (kuşanma dalı AYNI `:380`) |
+  | `sk/ekranlar/ilerleme/StreakHubEkrani.tsx:155` | seri nabzı | `View/Main/Streak/StreakHubView.swift:173–180` | medium (onChange) | **ilk okuma eklendi** |
+  | `components/LFA/OnegetsuIndicator.tsx:92` · `:95` | Onegetsu fazı başı · 800 ms döngü | `Components/Signal/OnegetsuOverlay.swift:128–129` | tek heavy | **success → heavy · döngü KALKTI** |
+  | `sk/uyanis/ekran/Strike.tsx:222` | rövanş / tekrar | `SK/Uyanis/SKUyanisStrikeSahnesi.swift:309` | medium | **light → medium** |
+  | `sk/uyanis/esik/SkMisafir.tsx:142` | "hesabım var" | `View/Auth/GuestEntryView.swift:90` | selectionChange | **light → secim** |
+  | `SkMisafir.tsx:144` · `SkIzBolumu.tsx:201` · `ekran/Baglanti.tsx:141` | misafir geri · belge Cancel · cüzdan Cancel | `GuestEntryView.swift:104` "his:[YOK] — GERİ / KAPATMA" · `SK/KaynakIzi/SKIzKodu.swift:658` · `SKUyanisBaglantiSahnesi.swift:175` | yok | **KALKTI** |
+  | `SkMisafir.tsx:54` | doğum tarihi adımlayıcısı | `View/Auth/AgeGateField.swift:29` sistem `DatePicker` | yok (uygulama kodu) | **KALKTI** |
+  | `SkMisafir.tsx:135` · `SkIzBolumu.tsx:109` · `esik/SkEsik.tsx:135` | SET OUT · belge bağı · seçici Done | `GuestEntryView.swift:62` CustomButton · `SKIzKodu.swift:624` · `SK/Esik/SKEsik.swift:353` | light | **EKLENDİ** |
+  | geri tuşu ×15 (`SkBosKok:114` · `sezon/parcalar:442` · `salon/bilesenler/temel:127` · `sefer/bilesen:239` · `magaza/MagazaEkrani:59` · `AbonelikDurumuEkrani:59` · `rehber/RehberHub:66` · `ayarlar/bilesenler:102` · `ilerleme/ortak:389` · `sosyal/parcalar:98` · `lonca/ortak:95` · `defterler/ortak/DefterKabugu:61` · `paket/SkPaketlerKoku:433` · `piyasa/EkranCercevesi:47`) — 41 çağıran ekran | itilen ekrandan geri | `SK/Kabuk/SKKabuk.swift:168` gezinti çubuğu gizli · `Routing/MainFlowRouter.swift:1175` geri tuşu gizli · kanon `GuestEntryView.swift:104` | yok (geri = kenar kaydırması, haptiksiz) | **KALKTI** |
+  | `magaza/RehberModali.tsx:36` | rehber Done | `View/Main/Purchase/PurchaseScreen.swift:3244` | yok (`dismiss()`) | **KALKTI** |
+  | `magaza/AbonelikDurumuEkrani.tsx:133` · `:184` (MDugme) | aboneliği yönet · planları gör | `View/Main/Profile/ProfileSubViews/SubscriptionStatus.swift:174` · `:471` | medium | **light → medium** (MDugme `hisTuru`) |
+  | `AbonelikDurumuEkrani.tsx:185` | planları karşılaştır | `SubscriptionStatus.swift:494` | selectionChange | **EKLENDİ secim** |
+  | `MagazaEkrani.tsx:122` · `:126` | Terms · Privacy | `PurchaseScreen.swift:323` · `:334` | light | **EKLENDİ** |
+  | `sezon/PaketRafi.tsx:103` | ürün yok uyarısı | `View/Main/LiveEventDetailView.swift:449` | warning | **EKLENDİ uyari** |
+  | `hook/iap/useIAPController.ts:130 · :134 · :138 · :162` · `odemeMerkezi.ts` rejected | satın alma hatası (misafir · mağaza yok · ürün yok · başlatılamadı · reddedildi) | `PurchaseScreen.swift:682 · :821 · :2395 · :2461 · :2886 · :3031` · `LiveEventDetailView.swift:548` | error sesi + warning | **EKLENDİ `fx.eylem('error','uyari')`** |
+  | `odemeMerkezi.ts:161` delivered | teslim | `PurchaseScreen.swift:2438` | win sesi + successPop | **EKLENDİ** |
+  | `odemeMerkezi.ts:167` · `:170` | iade · zaten sahip | `PurchaseScreen.swift:2969` · `:2986` | `fire(.warning)` | **EKLENDİ uyari** |
+  | `salon/DojoEviEkrani.tsx:209` · `:302` (envantere ×2) | hat kartı · envanter köprüsü | `NewComponents/Common/WornStateRail.swift:220` · `View/Main/Identity/DojoHomeView.swift:221` · `:270` | selectionChange | **light → secim** |
+  | `salon/DovusSahnesi.tsx:538` | tören → kapı köprüsü | `View/Main/Games/FightArena/FightBoutView.swift:620` | selectionChange | **light → secim** |
+  | `rehber/LfaRehberi.tsx:128` · `rehber/LfaModBasligi.tsx:82` · `ilerleme/LfaModSecici.tsx:80` | antrenman köprüsü · mod seçimi ×2 | `View/Main/Game/LFATutorialView.swift:232` · `Components/LFAGame/LFAPairSelectCard.swift:274` | selectionChange | **light → secim** |
+  | `ayarlar/Istatistik.tsx:84` · `GrafikAyarlari.tsx:223` · `:278` · `BildirimAyarlari.tsx:210` · `ilerleme/OdullerEkrani.tsx:101` | oyun başlığı · segment · ön-ayar · Retry · ödül kapısı | `UserStats.swift:79` · `Components/Settings/GraphicsSettingsView.swift:480` · `:270` · `NotificationsSettingsView.swift:359` · `RewardsView.swift:147` | selectionChange | **light → secim** |
+  | `GrafikAyarlari.tsx:244` | efekt şiddeti ±0,05 | `GraphicsSettingsView.swift:412` Slider | yok | **KALKTI** |
+  | `BildirimAyarlari.tsx:396` (push ana anahtar) | anahtar açıldı | `NotificationsSettingsView.swift:760` | yalnız izinli dalda successPop | **light → izinli dalda success, öteki dallarda yok** |
+  | `BildirimAyarlari.tsx:276` (primer onayı) | sistem izni verildi | `NotificationsSettingsView.swift:634` | successPop | **EKLENDİ success** |
+  | `BildirimAyarlari.tsx:410 · :420 · :438` | streak · günlük · konu anahtarları | `NotificationsSettingsView.swift:243 · :301 · :572` | yok | **KALKTI** (AnahtarSatiri `hisAcik={null}`) |
+  | `ilerleme/TallySeridi.tsx:47` | Tally çek | `Components/Tally/TallySeridi.swift:286` "his:[YOK]" | yok | **KALKTI** |
+  | `ilerleme/durum.ts:241` (else) | tahsil reddi (zaten alındı / eşik yok) | `ViewModel/DailyChallengeViewModel.swift:148` | dismiss sesi + light | **EKLENDİ** |
+  | `lonca/orders/parcalar.tsx:351` | zafer töreni "salona gir" | `Components/Animations/AchievementCelebrationOverlay.swift:493` | yok | **KALKTI** |
+  | `lonca/orders/parcalar.tsx:335` (ZaferToreni görünüş) | zafer töreni açıldı | `AchievementCelebrationOverlay.swift:202/204` (milestone) | heavy | **EKLENDİ** |
+  | `lonca/orders/parcalar.tsx:31` (OrderHero) | Order selamı, oturumda bir kez | `View/Main/OrderHubView.swift:1323–1326` | sting + light | **EKLENDİ** (sting sesi RN kataloğunda yok) |
+  | `piyasa/ManipKartlari.tsx:108` · `LaunchKartlari.tsx:68` · `:491` | enstrüman · akış · benimkiler seçimi | `SK/Ekranlar/Manipulation/SKManipulationEkrani.swift:379` · `SK/Ekranlar/Launch/SKTokenLaunchEkrani.swift:277` · `:357` | selectionChange | **light → secim** |
+  | `screens/CreateOrderScreen/hooks/useCreateOrder.ts:214` | LONG/SHORT gönder | `NewComponents/Terminal/LongShortSheet/LongShortSheet.swift:217` CustomButton | light | **desen → light** |
+  | `CreateOrderScreen/components/SideToggle.tsx:22 · :32` · `OrderTypeToggle.tsx:31` | yön · emir türü | `LongShortSheet.swift:143` · `:580` | medium · light | **EKLENDİ** |
+  | `useCreateOrder.ts:197–206` · `:149` | emir doldu · emir hatası | `LongShortSheet.swift:274` · `:369` | successPop · warning | **EKLENDİ** |
+
+- **Dokunulmayanlar (ölçüldü, gerekçeli):** `screens/MarketScreen` (Action deseni · SHORT/LONG · harvest) — **ölü yüzey**: `MarketScreen` hiçbir rotada içe aktarılmıyor; envanterde `desen` olarak onaylı kaldı. `components/LFAGame/OverloadButton.tsx:88` · `TheCore.tsx:77` · `ItemSlots` yuva dokunuşu — iOS `LFALaserView`da dokunulan çekirdek / overload tuşu yok (iOS'ta yüzey yok). `salon/OyunSalonuEkrani` ⓘ ve M4 oyun kartları — iOS GamesHub'da yok. HighwayPass misafir uyarı kartı (iOS `HighwayPassView.swift:310` light) — RN'de kart dokunulamaz bir `View`; haptik için önce dokunuş (anatomi) gerekir → ayrı dilim. iOS'un çift çaldığı iki yer (Clash `CustomButton` + çağrı yeri light · grafik segmentinde iki `selectionChange`) RN'de tek; tür aynı.
+- **Ses:** yeni `fx.eylem`/`fx.sistem` çağrıları (IAP error/win · unequip · kuşanma · tahsil dismiss) iOS sesini de kaydeder; `light → secim` satırlarında iOS'un `.select`/`.tab` sesi eklenmedi (bu dilim haptik; ses adaptörü bugün sessiz, A-5). Kimlik sting sesleri RN `EylemSesi` kataloğunda yok.
+- **Ek — tam eşleme (AYNI dahil; 4 tarama grubunun tabloları, RN satırları 0f3b05e'de, iOS 7ffed752):** ajanların "iOS'ta yüzey yok" dediği **geri tuşu** satırları bu dilimde **KALKTI** sayıldı (iOS geri = kenar kaydırması, haptiksiz; kanon `GuestEntryView.swift:104`). `MarketScreen` satırları ölü yüzey → dokunulmadı.
+
+  **Grup A · uyanış · kabuk · bilgi · Classic/LFA**
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/uyanis/iz/SkIzBolumu.tsx:57 | kaynak izi koduna dokunuş | SK/KaynakIzi/SKIzKodu.swift:198 (ikinci dokunuş katmandan: :312) | light | **AYNI** |
+  | src/sk/uyanis/iz/SkIzBolumu.tsx:184 | balondaki ⓘ sayfa bağı | SK/KaynakIzi/SKIzKodu.swift:602 (`bilgiDugmesi`) | light | **AYNI** |
+  | src/sk/uyanis/ekran/Arcade.tsx:155 | arcade miktar çipi seçimi | SK/Uyanis/SKUyanisArcadeSahnesi.swift:128 | light (`SFXManager.haptic(.light)`) | **AYNI** |
+  | src/sk/uyanis/ekran/Strike.tsx:290 | boş sıralamada "nasıl çalışır" | SK/Uyanis/SKUyanisStrikeSahnesi.swift:497 | light | **AYNI** |
+  | src/sk/uyanis/ekran/parcalar.tsx:145 | **bileşen** `SessizDugme` (onPress içinde light; his override prop'u YOK) | iOS'ta ortak bileşen yok; her çağıran ayrı Button | — | bileşen: çağıranlara göre ayrışıyor (aşağıdaki 8 satır) |
+  | ↳ src/sk/uyanis/iz/SkIzBolumu.tsx:201 (SessizDugme) | belge tarayıcısını kapat (Cancel) | SK/KaynakIzi/SKIzKodu.swift:658 — belge `SFSafariViewController` ile açılır; kapanış sistemin Done tuşu | yok (uygulama kodu haptik çalmaz) | **KALKTI** |
+  | ↳ src/sk/uyanis/ekran/Arcade.tsx:270 (SessizDugme) | arcade "sonraki tur" | SK/Uyanis/SKUyanisArcadeSahnesi.swift:408 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:73 (SessizDugme) | bağlantı "Not now" | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:73 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:141 (SessizDugme) | cüzdan sheet'i Cancel | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:175 (`Button(action: kapat)`, `.plain`) | yok | **KALKTI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:145 (SessizDugme) | strike "CLOSE NOW" | SK/Uyanis/SKUyanisStrikeSahnesi.swift:179 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:222 (SessizDugme) | kaybedince rövanş / tekrar | SK/Uyanis/SKUyanisStrikeSahnesi.swift:309 | medium (`SFXManager.haptic(.medium)`) | **DEĞİŞTİ → medium** (SessizDugme'ye his prop'u gerekir) |
+  | ↳ src/sk/uyanis/esik/SkMisafir.tsx:142 (SessizDugme) | misafirde "hesabım var" kapısı | View/Auth/GuestEntryView.swift:90 | selectionChange (`playEnhanced(.select, haptic: .selectionChange)`) | **DEĞİŞTİ → secim** (+ iOS `.select` sesi) |
+  | ↳ src/sk/uyanis/esik/SkMisafir.tsx:144 (SessizDugme) | misafirden geri | View/Auth/GuestEntryView.swift:107 (yorum :104 "his:[YOK] — GERİ / KAPATMA") | yok | **KALKTI** |
+  | src/sk/uyanis/ekran/Baglanti.tsx:92 | cüzdan sheet'i içindeki ⓘ | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:145 → SK/Bilgi/SKBilgiDugmesi.swift:107 | light | **AYNI** |
+  | src/sk/uyanis/esik/SkMisafir.tsx:54 | doğum tarihi adımlayıcısı (+/−) | View/Auth/AgeGateField.swift:29 — sistem `DatePicker(.compact)`; uygulama kodunda haptik yok | yok | **KALKTI** (RN adımlayıcısı yazılı sapma; iOS'ta olay sistem seçicisinde) |
+  | src/sk/uyanis/esik/SkEsik.tsx:76 | eşik CONTINUE | SK/Esik/SKEsik.swift:187 (`devam()`) | light | **AYNI** |
+  | src/sk/uyanis/esik/SkEsik.tsx:86 | eşik seçici satırı (renk/yazı) | SK/Esik/SKEsik.swift:283 (`SKEsikSeciciSatiri`) | light | **AYNI** |
+  | src/sk/uyanis/esik/SkEsik.tsx:172 | seçici sheet'te seçenek seçimi | SK/Esik/SKEsik.swift:407 (`satir(...)`) | light | **AYNI** |
+  | src/sk/bilgi/SkBilgiDugmesi.tsx:29 | **bileşen** ⓘ tetiği (override prop'u yok) | SK/Bilgi/SKBilgiDugmesi.swift:107 (tek ortak bileşen) | light | **AYNI** — 47 çağıranın hepsi aynı bileşene iner (aşağıda) |
+  | ↳ src/sk/uyanis/ekran/SkUyanisEkrani.tsx:205 | ⓘ landing.keyboard | SK/Uyanis/SKUyanisRoot.swift:105 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Arcade.tsx:109 | ⓘ arcade.round | SK/Uyanis/SKUyanisArcadeSahnesi.swift:163 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Arcade.tsx:118 | ⓘ arcade.pool | SK/Uyanis/SKUyanisArcadeSahnesi.swift:176 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Arcade.tsx:195 | ⓘ arcade.round | SK/Uyanis/SKUyanisArcadeSahnesi.swift:305 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Arcade.tsx:212 | ⓘ bar.streak | SK/Uyanis/SKUyanisArcadeSahnesi.swift:325 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:74 | ⓘ strike.offer | SK/Uyanis/SKUyanisStrike.swift:84 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:90 | ⓘ strike.trial | SK/Uyanis/SKUyanisStrikeSahnesi.swift:81 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:97 | ⓘ strike.costs | SK/Uyanis/SKUyanisStrikeSahnesi.swift:92 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:138 | ⓘ strike.pnl | SK/Uyanis/SKUyanisStrikeSahnesi.swift:162 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:204 | ⓘ strike.result | SK/Uyanis/SKUyanisStrikeSahnesi.swift:285 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:244 | ⓘ dinamik (satır bilgisi) | SK/Uyanis/SKUyanisStrikeSahnesi.swift:380 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Strike.tsx:275 | ⓘ strike.leaderboard | SK/Uyanis/SKUyanisStrikeSahnesi.swift:412 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:74 | ⓘ wallet.connect | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:87 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:193 | ⓘ wallet.handle | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:237 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:198 | ⓘ bar.gold | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:244 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Baglanti.tsx:213 | ⓘ bar.standard | SK/Uyanis/SKUyanisBaglantiSahnesi.swift:259 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Ust.tsx:46 | ⓘ landing.prototype | SK/Uyanis/SKUyanisRoot.swift:297 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Ust.tsx:85 | ⓘ landing.price | SK/Uyanis/SKUyanisRoot.swift:354 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Ust.tsx:156 | ⓘ landing.ai | SK/Uyanis/SKUyanisSatirlari.swift:165 | light | **AYNI** |
+  | ↳ src/sk/uyanis/ekran/Gold.tsx:34 | ⓘ bar.gold | SK/Uyanis/SKUyanisGold.swift:101 | light | **AYNI** |
+  | ↳ src/sk/ekranlar/salon/OyunSalonuEkrani.tsx:94 | oyun kartı ⓘ (boş kök kimliği) | View/Main/Games/GamesHubView.swift — dosyada `SKBilgiDugmesi` YOK | — | **iOS'ta yüzey yok** (GamesHub kartlarında ⓘ aranıp bulunamadı) |
+  | ↳ src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx:153 | ⓘ streak.page | SK/Ekranlar/SKStreakKoku.swift:130 | light | **AYNI** |
+  | ↳ src/sk/terminal/bilesen/SkTerminalBilgi.tsx:21 | terminal ⓘ (kabuk kataloğundaki kimlik) | SK/Bilgi/SKBilgiDugmesi.swift:107 (çağıran terminal ekranına göre değişir) | light | **AYNI** |
+  | ↳ src/sk/paket/SkOranTablosu.tsx:42 | ⓘ packs.odds | SK/Paket/SKOranTablosu.swift:58 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketKarti.tsx:154 | ⓘ packs.currency | SK/Paket/SKPaketKarti.swift:63 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketKarti.tsx:186 | ⓘ packs.buyback | SK/Paket/SKPaketKarti.swift:75 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketKarti.tsx:226 | ⓘ packs.gift | SK/Paket/SKPaketKarti.swift:185 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketSonucu.tsx:153 | ⓘ inventory.serial | SK/Paket/SKPaketSonucu.swift:60 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketSonucu.tsx:202 | ⓘ packs.buyback | SK/Paket/SKPaketSonucu.swift:96 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketlerKoku.tsx:304 | ⓘ packs.odds | SK/Paket/SKPaketlerKoku.swift:150 | light | **AYNI** |
+  | ↳ src/sk/paket/SkPaketlerKoku.tsx:346 | ⓘ packs.odds | SK/Paket/SKPaketlerKoku.swift:197 | light | **AYNI** |
+  | ↳ src/sk/kabuk/SkRaySatiri.tsx:161 | ray pili ⓘ | SK/Kabuk/SKRaySatiri.swift:214 | light | **AYNI** |
+  | ↳ src/sk/kabuk/SkBosKok.tsx:57 | boş kök ⓘ | SK/Ekranlar/SKM3KokIskeleti.swift:83 → SK/Bilesen/SKYuzeyKarti.swift:60 | light | **AYNI** |
+  | ↳ src/sk/ekran/SkYuzey.tsx:155 | yüzey kartı ⓘ | SK/Bilesen/SKYuzeyKarti.swift:60 | light | **AYNI** |
+  | ↳ src/sk/ekran/SkYuzey.tsx:178 | yüzey etiketi ⓘ | SK/Bilgi/SKIkiKatman.swift:106 (`SKYuzeyEtiketi`) | light | **AYNI** |
+  | ↳ src/sk/ekran/ekranlar/SkItemTerminal.tsx:118 | ⓘ ch.terminal.caravan | SK/Ekranlar/SKCaravanOfficial.swift:301 (ayrıca NewComponents/Terminal/CaravanSection.swift:567, :591) | light | **AYNI** |
+  | ↳ src/sk/piyasa/parcalar.tsx:125 | PKart ⓘ | SK/Bilesen/SKYuzeyKarti.swift:60 | light | **AYNI** |
+  | ↳ src/sk/piyasa/parcalar.tsx:143 | PEtiket ⓘ | SK/Bilgi/SKIkiKatman.swift:106 | light | **AYNI** |
+  | ↳ src/sk/piyasa/parcalar.tsx:182 | PSatir ⓘ | SK/Bilesen/SKPiyasaParcalari.swift:229 (`SKPiyasaSatiri`) | light | **AYNI** |
+  | ↳ src/sk/piyasa/ManipKartlari.tsx:81 | ⓘ manip.whale | SK/Ekranlar/Manipulation/SKManipulationEkrani.swift:344 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:216 | ⓘ launch.graduation | SK/Ekranlar/Launch/SKLaunchDetayi.swift:48 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:232 | ⓘ launch.sniper | SK/Ekranlar/Launch/SKLaunchDetayi.swift:65 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:236 | ⓘ launch.fees | SK/Ekranlar/Launch/SKLaunchDetayi.swift:68 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:345 | ⓘ launch.rug | SK/Ekranlar/Launch/SKLaunchDetayi.swift:176 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:356 | ⓘ launch.vesting | SK/Ekranlar/Launch/SKLaunchDetayi.swift:185 | light | **AYNI** |
+  | ↳ src/sk/piyasa/LaunchKartlari.tsx:457 | ⓘ launch.curve | SK/Ekranlar/Launch/SKLaunchFormu.swift:52 | light | **AYNI** |
+  | ↳ src/screens/ActivityScreen/components/LfaCard/index.tsx:117 | ⓘ ch.activity.lfa | NewComponents/Activity/LFAActivityCard.swift:144 | light | **AYNI** |
+  | src/sk/bilgi/SkBilgiSayfasi.tsx:110 | ⓘ sayfası DONE | SK/Bilgi/SKBilgiSayfasi.swift:274 (`kapatDugmesi`) | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:51 | üst çubuk menü (çekmece aç) | SK/Kabuk/SKUstBar.swift:189 | light (`hapticFeedback()`) | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:59 | avatar → profil | SK/Kabuk/SKUstBar.swift:210 | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:70 | GUIDE çipi | SK/Kabuk/SKUstBar.swift:326 (`rehberCipi`) | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:83 | 🔥 seri → SK Streak | SK/Kabuk/SKUstBar.swift:358 (`seriDugmesi`) | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:108 | sohbet simgesi | SK/Kabuk/SKUstBar.swift:267 → :429 (`simgeDugmesi`) | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:117 | zil → bildirimler | SK/Kabuk/SKUstBar.swift:397 (`zilDugmesi`) | light | **AYNI** |
+  | src/sk/kabuk/SkUstBar.tsx:133 | **bileşen** `Deger` (bakiye çipi, override yok) | SK/Kabuk/SKUstBar.swift:349 (`cuzdanCipi`) | light | **AYNI** |
+  | ↳ src/sk/kabuk/SkUstBar.tsx:73 (Deger) | para çipi → cüzdan | SK/Kabuk/SKUstBar.swift:289 → :349 | light | **AYNI** |
+  | ↳ src/sk/kabuk/SkUstBar.tsx:74 (Deger) | gold çipi → cüzdan | SK/Kabuk/SKUstBar.swift:290 → :349 | light | **AYNI** |
+  | ↳ src/sk/kabuk/SkUstBar.tsx:75 (Deger) | H2O çipi → cüzdan | SK/Kabuk/SKUstBar.swift:291 → :349 | light | **AYNI** |
+  | src/sk/kabuk/SkAltNavigator.tsx:99 | aynı dünya tuşu: tepede yenile | SK/Kabuk/SKKokKabuk.swift:491 (`kendiTusu` · `.tepeYenile`, fren geçince) | light | **AYNI** |
+  | src/sk/kabuk/SkYeniKabukKarti.tsx:63 | "2.0" kartı Classic / Dene | SK/Kabuk/SKYeniKabukKarti.swift:112 (`dugme`) | light | **AYNI** |
+  | src/sk/kabuk/SkKabukAnahtari.tsx:28 | **bileşen** Classic/SK anahtarı (override yok) | SK/Kabuk/SKKabukAnahtari.swift:75 (`yaka`) | light | **AYNI** (nüans: iOS seçili yakaya basışta da titrer — haptik `degistir` guard'ından ÖNCE :75→:103; RN `mod === kabuk` ise erken döner, titremez) |
+  | ↳ src/sk/kabuk/SkCekmece.tsx:147 (SkKabukAnahtari) | çekmece tepesinde anahtar | SK/Kabuk/SKCekmece.swift:237 → SKKabukAnahtari.swift:75 | light | **AYNI** |
+  | ↳ src/components/Sidebar/index.tsx:225 (SkKabukAnahtari) | Classic yan menüde anahtar | Components/MainTab/SideMenuView.swift:135 → SKKabukAnahtari.swift:75 | light | **AYNI** |
+  | src/sk/kabuk/SkRaySatiri.tsx:131 | ray pili seçimi | SK/Kabuk/SKRaySatiri.swift:146 | light | **AYNI** |
+  | src/sk/kabuk/SkRaySatiri.tsx:174 | açık ray çipine dokunuş | SK/Kabuk/SKRaySatiri.swift:244 | light | **AYNI** |
+  | src/sk/kabuk/SkBosKok.tsx:114 | boş kök ekranında geri (‹) | iOS itilen ekranda geri tuşu YOK: SK/Kabuk/SKKabuk.swift:168 `.toolbar(.hidden, for: .navigationBar)`; geri = sistem kenar kaydırması | yok | **KALKTI** (iOS geri/kapatma kanonu: GuestEntryView.swift:104 "his:[YOK]") |
+  | src/sk/kabuk/SkCekmece.tsx:117 | çekmece satırına dokunuş | SK/Kabuk/SKCekmece.swift:343 | light | **AYNI** |
+  | src/sk/ekran/ekranlar/SkItemTerminal.tsx:48 | COINS/OFFERS pili | View/Main/Terminal/NewTerminalView.swift:974 (`SKTerminalPili`) | light | **AYNI** |
+  | src/sk/ekran/ekranlar/SkItemTerminal.tsx:91 | "Official store ›" | View/Main/Terminal/NewTerminalView.swift:355 | light (`hapticFeedback()`) | **AYNI** |
+  | src/screens/ActivityScreen/components/QuestStrip/index.tsx:80 | ödül duvarı (hesap bağla) | SK/Bilesen/SKOdulDuvari.swift:27 | light | **AYNI** |
+  | src/screens/ActivityScreen/components/QuestStrip/index.tsx:173 | görev CLAIM | NewComponents/Activity/QuestStripView.swift:200 | light | **AYNI** |
+  | src/screens/MarketScreen/Action/index.tsx:88 | **fonksiyon** `triggerCryptoHaptic` (kaldıraca göre `Vibration` deseni) | Components/CryptoMarket/ActionButton.swift:29 (Short) · :47 (Long), View/Main/Market/Market.swift:75 → Components/Market/MarketBottomControls.swift:41 | light (`hapticFeedback()`; kaldıraç desen YOK) | **DEĞİŞTİ → light** (desen → tek light). ⚠ RN `MarketScreen` hiçbir navigatörde bağlı değil (src'de import eden yok) |
+  | ↳ src/screens/MarketScreen/Action/index.tsx:267 | Classic piyasa SHORT | Components/CryptoMarket/ActionButton.swift:29 | light | **DEĞİŞTİ → light** |
+  | ↳ src/screens/MarketScreen/Action/index.tsx:273 | Classic piyasa LONG | Components/CryptoMarket/ActionButton.swift:47 | light | **DEĞİŞTİ → light** |
+  | src/screens/CreateOrderScreen/hooks/useCreateOrder.ts:214 | emir gönder LONG/SHORT (desen) | NewComponents/Terminal/LongShortSheet/LongShortSheet.swift:217 `CustomButton` → Components/Common/CustomButton.swift:76 | light (basışta) | **DEĞİŞTİ → light** (desen → tek light; doluluk anı ayrı, EKLENDİ'de) |
+  | src/components/LFAGame/OverloadButton.tsx:88 | lazer OVERLOAD basılı tutma (300 ms'de bir) | View/Main/Game/LFALaserView.swift (RN `LFALaserScreen` karşılığı) — overload tuşu yok; `TycoonService.overload` uç noktasının iOS'ta çağıranı yok | — | **iOS'ta yüzey yok** |
+  | src/components/LFAGame/TheCore.tsx:77 | lazer çekirdeğine dokunuş | View/Main/Game/LFALaserView.swift — pasif hasat yüzeyi, dokunulan çekirdek yok | — | **iOS'ta yüzey yok** |
+  | src/components/LFA/OnegetsuIndicator.tsx:95 | Onegetsu fazı boyunca 800 ms'de bir titreşim | Components/Signal/OnegetsuOverlay.swift:128-129 — fazın başında TEK heavy; periyodik haptik yok | yok | **KALKTI** |
+  | src/components/LFA/OnegetsuIndicator.tsx:233 | Onegetsu fazında perdeye dokunuş | Components/Signal/OnegetsuOverlay.swift:160 (`handleTap`, `lightFeedback` = .light :37) | light | **AYNI** |
+  | src/components/Sheet/LoadoutBody.tsx:89 — KUŞANMA dalı | yük sheet'inde eşyayı kuşan (basış) | Components/LFAGame/LFAItemEquipSection.swift:380 (seçicide eşyaya dokunuş) | light (`hapticFeedback()`) | **AYNI** |
+  | src/components/Sheet/LoadoutBody.tsx:89 — ÇIKARMA dalı | yük sheet'inde eşyayı çıkar (basış) | Components/LFAGame/LFAItemEquipSection.swift:112-114 (confirmationDialog "Unequip", haptik yok) · View/Main/Profile/ProfileSubViews/ItemStageView.swift:511 (`bandButton`, :549 haptik yok) | yok (basışta) | **KALKTI** (çıkarmanın hissi yalnız başarıda: LFAViewModel.swift:256 `.rigid` — RN :190 zaten `rigid`) |
+
+
+  **Grup B · sezon · mağaza · salon · sefer · rehber**
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | sezon/EtkinlikDetayEkrani.tsx:150 | Etkinlik detay: sıralama yenile | View/Main/LiveEventDetailView.swift:562 | light | AYNI |
+  | sezon/parcalar.tsx:273 | **bileşen** `GradyanDugme` (sabit 'light', override prop yok) | — | — | çağıranlar aşağıda |
+  | ↳ sezon/EtkinlikDetayEkrani.tsx:201 | Etkinliğe katıl (Enter Event) | View/Main/LiveEventDetailView.swift:197 | light | AYNI |
+  | ↳ sezon/HighwayPassEkrani.tsx:170 | Premium Pass kilidini aç | View/Main/HighwayPassView.swift:220 | light (+satılamazsa :229 warning; RN `premiumMagazasi` duyur his:'uyari' ile var) | AYNI |
+  | ↳ sezon/HighwayPassEkrani.tsx:556 | Hepsini topla (Claim All) | View/Main/HighwayPassView.swift:278 | light | AYNI |
+  | ↳ sezon/VipEkrani.tsx:278 | VIP: üyelikle etkinleştir | View/Main/VIP/VIPStatusView.swift:474 | light | AYNI |
+  | sezon/parcalar.tsx:442 | **bileşen** `SezonSayfasi` geri tuşu | — | — | çağıranlar aşağıda |
+  | ↳ sezon/EtkinlikDetayEkrani.tsx:245 | Etkinlik detay: geri | yok (itilen ekran `SKItilenKabuk`, SK/Kabuk/SKKabuk.swift:154 — üstte yalnız SKUstBar+ray; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | ↳ sezon/EtkinlikTakvimiEkrani.tsx:200 | Etkinlik takvimi: geri | yok (aynı sebep) | — | iOS'ta yüzey yok |
+  | ↳ sezon/VipEkrani.tsx:348 | VIP: geri | yok (aynı sebep) | — | iOS'ta yüzey yok |
+  | ↳ sezon/HighwayPassEkrani.tsx:585 | Highway Pass: geri | yok (aynı sebep) | — | iOS'ta yüzey yok |
+  | sezon/EtkinlikTakvimiEkrani.tsx:113 | Takvim boş: Pass/LFA kapısı | View/Main/LiveEventCalendarView.swift:294 | light | AYNI |
+  | sezon/EtkinlikTakvimiEkrani.tsx:133 | Takvim: etkinlik kartı aç | View/Main/LiveEventCalendarView.swift:166 | light (+select sesi) | AYNI |
+  | sezon/HighwayPassEkrani.tsx:280 | Pass düğümü: ödül topla | View/Main/HighwayPassView.swift:575 | light | AYNI |
+  | sezon/HighwayPassEkrani.tsx:283 | Pass düğümü: premium kilitli | View/Main/HighwayPassView.swift:578 | light | AYNI |
+  | sezon/HighwayPassEkrani.tsx:287 | Pass düğümü: hesap bağla | View/Main/HighwayPassView.swift:599 | light | AYNI |
+  | sezon/PaketRafi.tsx:100 | Etkinlik paketi satın al | View/Main/LiveEventDetailView.swift:383 | light | AYNI |
+  | magaza/MagazaEkrani.tsx:59 | Mağaza: geri | yok (PurchaseScreen.swift:155 `HeaderView` SK'de çizilmez; itilen ekranda geri tuşu yok) | — | iOS'ta yüzey yok |
+  | magaza/MagazaEkrani.tsx:74 | Mağaza ⓘ rehberi aç | View/Main/Purchase/PurchaseScreen.swift:196 | light | AYNI |
+  | magaza/MagazaEkrani.tsx:99 | Mağaza sekme seçimi | View/Main/Purchase/PurchaseScreen.swift:516 | light | AYNI |
+  | magaza/MagazaEkrani.tsx:148 | VIP durum kartı → VIP | View/Main/Purchase/PurchaseScreen.swift:436 | light (+select sesi) | AYNI |
+  | magaza/AbonelikSekmesi.tsx:108 | Kademeleri karşılaştır → Rehber | View/Main/Purchase/PurchaseScreen.swift:1156 | light | AYNI |
+  | magaza/RehberModali.tsx:36 | Mağaza rehberi: Done/kapat | View/Main/Purchase/PurchaseScreen.swift:3244 (`StoreGuideModal` Done → yalnız `dismiss()`) | yok | KALKTI |
+  | magaza/bilesenler.tsx:102 | **bileşen** `MDugme` (sabit 'light', override prop yok) | — | — | çağıranlar aşağıda |
+  | ↳ magaza/AbonelikSekmesi.tsx:121 | Abonelik: satın alımları geri yükle | View/Main/Purchase/PurchaseScreen.swift:1094 | light | AYNI |
+  | ↳ magaza/AbonelikSekmesi.tsx:204 | Abonelik kademesine abone ol | View/Main/Purchase/PurchaseScreen.swift:1375 | light | AYNI |
+  | ↳ magaza/AbonelikDurumuEkrani.tsx:133 | Abonelik durumu: aboneliği yönet | View/Main/Profile/ProfileSubViews/SubscriptionStatus.swift:174 | medium (`playEnhanced(.action, haptic: .medium)`) | DEĞİŞTİ → medium |
+  | ↳ magaza/AbonelikDurumuEkrani.tsx:184 | Abonelik yok: planları gör | View/Main/Profile/ProfileSubViews/SubscriptionStatus.swift:471 | medium (`playEnhanced(.action, haptic: .medium)`) | DEĞİŞTİ → medium |
+  | ↳ magaza/PaketSekmesi.tsx:184 (SatinAlDugmesi sahip dalı; çağıran :135 Starter, :317 dinamik) | Sahip olunan paket "Owned" (kapalı) | View/Main/Purchase/PurchaseScreen.swift:2496 / :2825 (`.disabled(...owned)`) | ikisinde de basılamaz → çalmaz | AYNI |
+  | ↳ magaza/PaketSekmesi.tsx:198 via :135 | Starter Pack satın al | View/Main/Purchase/PurchaseScreen.swift:2382 | light | AYNI |
+  | ↳ magaza/PaketSekmesi.tsx:198 via :317 | Dinamik paket satın al | View/Main/Purchase/PurchaseScreen.swift:2873 (`buyDynamicPack`, buton :2793) | light | AYNI |
+  | ↳ magaza/PaketSekmesi.tsx:274 | Genesis Founder paketi al | View/Main/Purchase/PurchaseScreen.swift:2666 | light | AYNI |
+  | ↳ magaza/GoldSekmesi.tsx:134 | Boş Gold kataloğu: yeniden oku | View/Main/Purchase/PurchaseScreen.swift:2022 | light | AYNI |
+  | ↳ magaza/GoldSekmesi.tsx:272 | Gold kademesi satın al | View/Main/Purchase/PurchaseScreen.swift:2189 | light | AYNI |
+  | ↳ magaza/GoldSekmesi.tsx:322 | Para kuralı: P1X → LFA | NewComponents/Common/CurrencyPrimerSheet.swift:71 | light | AYNI |
+  | ↳ magaza/GoldSekmesi.tsx:333 | Para kuralı: Gold al | NewComponents/Common/CurrencyPrimerSheet.swift:88 | light | AYNI |
+  | magaza/AbonelikDurumuEkrani.tsx:59 | Abonelik durumu: geri | yok (SubscriptionStatus.swift:19 `HeaderView` SK'de çizilmez; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | magaza/GoldSekmesi.tsx:104 | İki para kuralı şeridini aç | View/Main/Purchase/PurchaseScreen.swift:1866 | light | AYNI |
+  | salon/DurusOdasiEkrani.tsx:107 | Duruş rayında kart odakla | View/Main/Games/FightArena/StanceChamberView.swift:152 | light | AYNI |
+  | salon/DojoEviEkrani.tsx:209 | Kuşanma hattı kartı seç | NewComponents/Common/WornStateRail.swift:220 | selectionChange | DEĞİŞTİ → secim |
+  | salon/DojoEviEkrani.tsx:261 | Kuşanmayı bırak | NewComponents/Common/WornStateRail.swift:389 | light (`playEnhanced(.dismiss, haptic: .light)`) | AYNI |
+  | salon/DojoEviEkrani.tsx:302 | **ortak fonksiyon** `envantere` (iki çağıran) | — | — | çağıranlar aşağıda |
+  | ↳ salon/DojoEviEkrani.tsx:345 | Dojo: envanter köprüsü | View/Main/Identity/DojoHomeView.swift:221 | selectionChange | DEĞİŞTİ → secim |
+  | ↳ salon/DojoEviEkrani.tsx:355 | Dojo nötr oda: envanter CTA | View/Main/Identity/DojoHomeView.swift:270 | selectionChange | DEĞİŞTİ → secim |
+  | salon/DovusSahnesi.tsx:499 | Tören: kazanılan kapıyı aç | View/Main/Games/FightArena/FightBoutView.swift:561 | light | AYNI |
+  | salon/DovusSahnesi.tsx:510 | Tören: bir dövüş daha (ikincil) | View/Main/Games/FightArena/FightBoutView.swift:577 | light | AYNI |
+  | salon/DovusSahnesi.tsx:523 | Tören: bir daha / yeniden saldır | View/Main/Games/FightArena/FightBoutView.swift:599 | light | AYNI |
+  | salon/DovusSahnesi.tsx:538 | Tören: kapıya dönüş köprüsü | View/Main/Games/FightArena/FightBoutView.swift:620 | selectionChange | DEĞİŞTİ → secim |
+  | salon/OyunSalonuEkrani.tsx:39 | Oyun salonu: DŌJŌ kartı | View/Main/Games/GamesHubView.swift:187 | light | AYNI |
+  | salon/OyunSalonuEkrani.tsx:81 | **yerel bileşen** `CanliKart` (kart türüne göre) | — | — | çağıranlar aşağıda |
+  | ↳ CanliKart · clash | Oyun salonu: CLASH kartı | View/Main/Games/GamesHubView.swift:142 | light | AYNI |
+  | ↳ CanliKart · btcFall | Oyun salonu: BTC FALL kartı | SK/BtcFall/SKBtcFallHubKarti.swift:28 | light | AYNI |
+  | ↳ CanliKart · rift | Oyun salonu: MINERIFT kartı | View/Main/Games/GamesHubView.swift:97 | light | AYNI |
+  | ↳ CanliKart · lsa / mergeFall / laser / arenaDuel (M4) | Oyun salonu: M4 oyun kartları | yok (GamesHubView.swift:47-80 yalnız dojo·clash·MERGEFALL/BtcFall·rift çizer) | — | iOS'ta yüzey yok |
+  | salon/VitrinEkrani.tsx:118 | Vitrin: slot satın alma onayı | View/Main/Profile/ProfileSubViews/ShowcaseManagement.swift:207 | light | AYNI |
+  | salon/VitrinEkrani.tsx:254 | Vitrin: makbuzu kapat | View/Main/Profile/ProfileSubViews/ShowcaseManagement.swift:348 | light | AYNI |
+  | salon/DojoKapisiEkrani.tsx:73 | Dojo kapısı: duruş şeridi | View/Main/Games/FightArena/DojoGateView.swift:77 | light | AYNI |
+  | salon/DojoKapisiEkrani.tsx:138 | Dojo kapısı: kata başlat | View/Main/Games/FightArena/DojoGateView.swift:201 | light | AYNI |
+  | salon/bilesenler/temel.tsx:127 | **bileşen** `SalonEkrani` geri tuşu | — | — | çağıranlar aşağıda |
+  | ↳ salon/DojoEviEkrani.tsx:308 | Dojo evi: geri | yok (DojoHomeView itilen ekran; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | ↳ salon/DurusOdasiEkrani.tsx:58 | Duruş odası: geri | yok (StanceChamberView.swift:36 HeaderView SK'de çizilmez) | — | iOS'ta yüzey yok |
+  | ↳ salon/VitrinEkrani.tsx:127 | Vitrin: geri | yok (ShowcaseManagement.swift:64 HeaderView SK'de çizilmez) | — | iOS'ta yüzey yok |
+  | ↳ salon/OyunSalonuEkrani.tsx:138 | Oyun salonu: geri | yok (GamesHubView.swift:34 HeaderView SK'de çizilmez) | — | iOS'ta yüzey yok |
+  | ↳ salon/DojoKapisiEkrani.tsx:259 | Dojo kapısı: geri | yok (DojoGateView.swift:49 HeaderView SK'de çizilmez) | — | iOS'ta yüzey yok |
+  | sefer/bilesen.tsx:155 + :165 | **bileşen** `Eylem` (hisTuru varsayılan 'light'; hiçbir çağıran `hisTuru` vermiyor) | — | — | çağıranlar aşağıda |
+  | ↳ sefer/HuntEkrani.tsx:94 | Av: bugünkü hak → LFA oyna | Components/Hunt/HuntLedgerView.swift:140 | light (`playEnhanced(.select, haptic: .light)`) | AYNI |
+  | ↳ sefer/HuntEkrani.tsx:154 | Av: işareti bırak | Components/Hunt/HuntLedgerView.swift:251 | light | AYNI |
+  | ↳ sefer/HuntEkrani.tsx:180 | Av boş slot: koleksiyona git | Components/Hunt/HuntLedgerView.swift:297 | light | AYNI |
+  | ↳ sefer/SeferEkrani.tsx:136 | Sefer döndü: topla | Components/Sefer/SeferView.swift:188 | light | AYNI |
+  | ↳ sefer/SeferEkrani.tsx:291 | Sefer boş: LFA oyna | Components/Sefer/SeferView.swift:425 | light | AYNI |
+  | sefer/bilesen.tsx:239 | **bileşen** `EkranCercevesi` geri tuşu | — | — | çağıranlar aşağıda |
+  | ↳ sefer/SeferEkrani.tsx:73 | Sefer: geri | yok (Routing/MainFlowRouter.swift:1114 itilen ekran; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | ↳ sefer/HuntEkrani.tsx:53 | Av defteri: geri | yok (MainFlowRouter.swift:1115 itilen ekran; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | rehber/LfaRehberi.tsx:96 | LFA rehberi: sayfa kutusuna git | View/Main/Game/LFATutorialView.swift:295 | light | AYNI |
+  | rehber/LfaRehberi.tsx:128 | LFA rehberi: antrenmana köprü | View/Main/Game/LFATutorialView.swift:232 | selectionChange | DEĞİŞTİ → secim |
+  | rehber/Onboarding.tsx:229 | Onboarding: sonraki sayfa | View/Onboarding/Onboarding.swift:80 | light (`playEnhanced(.step, haptic: .light)`) | AYNI |
+  | rehber/RehberHub.tsx:66 | Rehber hub: geri | yok (TutorialHubView itilen ekran, MainFlowRouter.swift:1125; geri tuşu yok) | — | iOS'ta yüzey yok |
+  | rehber/RehberHub.tsx:88 | Rehber hub: başlık satırı aç | View/Main/Tutorials/TutorialHubView.swift:110 | light | AYNI |
+  | rehber/bilesenler.tsx:164 | **bileşen** `CerceveliDugme` (sabit his(), override yok) | — | — | çağıranlar aşağıda |
+  | ↳ rehber/KademeRehberi.tsx:73 | Kademe rehberi: Forge'u aç | View/Main/Tutorials/TierSystemTutorialView.swift:264 | light | AYNI (not: RN'de bugün çizilmez — RehberHub.tsx:43 `forgeuAc` vermiyor; iOS'ta da Hub'dan `onOpenForge` nil) |
+  | ↳ rehber/ForgeRehberi.tsx:32 | Forge rehberi: Forge'a dön | View/Main/Tutorials/ForgeTutorialView.swift:89 | light | AYNI |
+  | rehber/LfaModBasligi.tsx:50 | LFA mod kartı: sheet aç (tek çağıran RehberHub.tsx:78) | Components/LFAGame/LFAPairSelectCard.swift:224 (`LFAModeStickyHeader`) | light | AYNI |
+  | rehber/LfaModBasligi.tsx:82 | LFA mod sheet: mod seç | Components/LFAGame/LFAPairSelectCard.swift:274 (`LFAModeSelectSheet`) | selectionChange | DEĞİŞTİ → secim |
+
+  **Grup C · ayarlar · ilerleme · sosyal · lonca · defterler**
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | ayarlar/SifreGuncelle.tsx:101 | Şifre ekranı "değiştir" tuşu | Components/Settings/UpdatePasswordView.swift:194 → Components/Common/CustomButton.swift:76 | light | AYNI |
+  | ayarlar/Istatistik.tsx:84 | İstatistik oyun başlığı seçici | View/Main/Profile/ProfileSubViews/UserStats.swift:79 | selectionChange (playEnhanced .tab) | DEĞİŞTİ → secim |
+  | ayarlar/GrafikAyarlari.tsx:223 | Grafik kapsül segment seçimi (FPS · render scale) | Components/Settings/GraphicsSettingsView.swift:480 (+ onPick içinde :143 / :161 ikinci kez) | selectionChange (iOS'ta iki kez) | DEĞİŞTİ → secim |
+  | ayarlar/GrafikAyarlari.tsx:244 | Efekt şiddeti ±0,05 adımı | Components/Settings/GraphicsSettingsView.swift:412 (Slider, onChange yalnız markCustom) | yok | KALKTI |
+  | ayarlar/GrafikAyarlari.tsx:278 | Kalite ön-ayar kartı seçimi | Components/Settings/GraphicsSettingsView.swift:270 | selectionChange (playEnhanced .select) | DEĞİŞTİ → secim |
+  | **ayarlar/bilesenler.tsx:102 (bileşen `AyarEkrani` geri)** | Ayar ekranı başlık geri tuşu | — (navigationBarBackButtonHidden + pageTitle) | — | iOS'ta yüzey yok |
+  | └ ayarlar/Istatistik.tsx:68 | İstatistik ekranı geri | UserStats.swift:68 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ayarlar/GrafikAyarlari.tsx:99 | Grafik ayarları geri | GraphicsSettingsView (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ayarlar/SifreGuncelle.tsx:87 | Şifre ekranı geri | UpdatePasswordView (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ayarlar/BildirimAyarlari.tsx:326 | Bildirim ayarları geri | NotificationsSettingsView (tuş yok) | — | iOS'ta yüzey yok |
+  | **ayarlar/bilesenler.tsx:166 (bileşen `AnahtarSatiri`, yalnız AÇ'ta light)** | Ayar anahtarı açılınca | (çağırana göre) | — | çağıranlara bak |
+  | └ ayarlar/GrafikAyarlari.tsx:129 | FPS sayacı anahtarı açıldı | Components/Settings/GraphicsSettingsView.swift:188 | light (yalnız on) | AYNI |
+  | └ ayarlar/GrafikAyarlari.tsx:170 | Efekt kanalı anahtarı açıldı | Components/Settings/GraphicsSettingsView.swift:520 | light (yalnız on) | AYNI |
+  | └ ayarlar/BildirimAyarlari.tsx:396 | Push ana anahtarı açıldı | Components/Settings/NotificationsSettingsView.swift:470 → :731 handleBackendToggleChange; :760 | successPop yalnız izin VAR dalında; sorulmadı/reddedildi dallarında yok | DEĞİŞTİ → success (izinli dalı); sorulmadı/reddedildi dallarında KALKTI |
+  | └ ayarlar/BildirimAyarlari.tsx:410 | Streak hatırlatıcı anahtarı (RN'de kilitli) | Components/Settings/NotificationsSettingsView.swift:243 | yok | KALKTI |
+  | └ ayarlar/BildirimAyarlari.tsx:420 | Günlük dönüş anahtarı (RN'de kilitli) | Components/Settings/NotificationsSettingsView.swift:301 | yok | KALKTI |
+  | └ ayarlar/BildirimAyarlari.tsx:438 | Bildirim konusu anahtarı (MARKETING dahil) | Components/Settings/NotificationsSettingsView.swift:572 topicRow (MARKETING set'i :530-538, yalnız sheet açar) | yok | KALKTI |
+  | ayarlar/BildirimAyarlari.tsx:210 | Bildirim okuma hatası "Retry" | Components/Settings/NotificationsSettingsView.swift:359 | selectionChange (playEnhanced .select) | DEĞİŞTİ → secim |
+  | ayarlar/BildirimAyarlari.tsx:489 | Pazarlama rızası onay tuşu | Components/Settings/MarketingConsentSheet.swift:64 | light | AYNI |
+  | **ilerleme/ortak.tsx:342 + :350 (bileşen `Bas`, hisTuru varsayılan light)** | İlerleme ortak basış tuşu | (çağırana göre) | — | çağıranlara bak |
+  | └ ilerleme/BasarimlarEkrani.tsx:259 (`Cip`, :158 ALL + :171 kategori) | Başarım kategori çipi | View/Main/Achievements/AchievementsView.swift:219 (ALL) · :240 (kategori) | light | AYNI |
+  | └ ilerleme/GunlukGorevEkrani.tsx:229 | Günlük görev ödül tahsil | View/Main/DailyChallenge/DailyChallengeView.swift:379 | light | AYNI |
+  | └ ilerleme/GunlukGorevEkrani.tsx:361 | Günlük görev "oyna" büyük tuş | View/Main/DailyChallenge/DailyChallengeView.swift:578 | light (playEnhanced .login, haptic .light) | AYNI |
+  | └ ilerleme/GunlukGorevEkrani.tsx:399 | Günlük görev ikincil LFA bağlantısı | View/Main/DailyChallenge/DailyChallengeView.swift:706 | light | AYNI |
+  | └ ilerleme/GunlukGorevEkrani.tsx:415 | Günlük görev yeniden dene | View/Main/DailyChallenge/DailyChallengeView.swift:622 | light | AYNI |
+  | └ (bilgi) ilerleme/GunlukGorevEkrani.tsx:386 | Pozisyon al (hisTuru="medium" override) | View/Main/DailyChallenge/DailyChallengeView.swift:673 | medium | kapsam dışı (override; zaten uyumlu) |
+  | └ ilerleme/OdullerEkrani.tsx:101 | Ödüller boş durum kapısı (Pass/LFA) | View/Main/Profile/ProfileSubViews/RewardsView.swift:147 | selectionChange (playEnhanced .select) | DEĞİŞTİ → secim |
+  | └ ilerleme/LfaModSecici.tsx:54 | LFA mod kartına dokun (sheet aç) | Components/LFAGame/LFAPairSelectCard.swift:224 (LFAModeStickyHeader) | light | AYNI |
+  | └ ilerleme/LfaModSecici.tsx:80 | Sheet'te mod seçimi | Components/LFAGame/LFAPairSelectCard.swift:274 (LFAModeSelectSheet) | selectionChange (playEnhanced .select) | DEĞİŞTİ → secim |
+  | └ ilerleme/TallySeridi.tsx:47 | Tally "draw" çekme tuşu | Components/Tally/TallySeridi.swift:286-297 (`his:[YOK]` yorumu; his başarım host'unda) | yok | KALKTI |
+  | └ ilerleme/StreakHubEkrani.tsx:132 | Streak hub ⓘ eğitim tuşu | View/Main/Streak/StreakHubView.swift:207 | light | AYNI |
+  | └ ilerleme/StreakHubEkrani.tsx:470 | Streak hub "oyna/sürdür" tuşu | View/Main/Streak/StreakHubView.swift:1082 | light | AYNI |
+  | **ilerleme/ortak.tsx:389 (bileşen `EkranKabugu` geri)** | İlerleme ekranı başlık geri | — | — | iOS'ta yüzey yok |
+  | └ ilerleme/BasarimlarEkrani.tsx:122 | Başarımlar geri | AchievementsView (pageTitle, tuş yok) | — | iOS'ta yüzey yok |
+  | └ ilerleme/SkStreakEkrani.tsx:678 | SK Streak geri | SK/Ekranlar/SKStreakKoku.swift:63 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ilerleme/StreakHubEkrani.tsx:94 | Streak hub geri | StreakHubView (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ilerleme/OdullerEkrani.tsx:58 | Ödüller geri (gömülü değilse) | RewardsView.swift:80 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ ilerleme/GunlukGorevEkrani.tsx:70 | Günlük görev geri | DailyChallengeView (tuş yok) | — | iOS'ta yüzey yok |
+  | ilerleme/SkStreakEkrani.tsx:209 | SK Streak council satırı | SK/Ekranlar/SKStreakKoku.swift:182 | light | AYNI |
+  | ilerleme/SkStreakEkrani.tsx:252 | İlk adım "dene" (replay) | SK/Ekranlar/SKStreakKoku.swift:305 | light (style: .light) | AYNI |
+  | ilerleme/SkStreakEkrani.tsx:267 | İlk adım rota oku | SK/Ekranlar/SKStreakKoku.swift:318 | light (style: .light) | AYNI |
+  | ilerleme/SkStreakEkrani.tsx:295 | Adımlar bitti → günlük görev kapısı | SK/Ekranlar/SKStreakKoku.swift:255 | light | AYNI |
+  | ilerleme/SkStreakEkrani.tsx:376 | Ödül duvarı: hesap bağla | SK/Bilesen/SKOdulDuvari.swift:27 | light | AYNI |
+  | ilerleme/SkStreakEkrani.tsx:636 | Bildirim satırı → bildirim ayarları | SK/Ekranlar/SKStreakKoku.swift:652 | light | AYNI |
+  | sosyal/DmGelenKutusuEkrani.tsx:48 | DM gelen kutusu sohbet satırı | View/Main/Chat/DmInboxView.swift:72 | light | AYNI |
+  | **sosyal/parcalar.tsx:98 (bileşen `SosyalBaslik` geri)** | Sohbet ekranı başlık geri | — | — | iOS'ta yüzey yok |
+  | └ sosyal/DirektMesajEkrani.tsx:65 | DM geri | View/Main/Chat/DirectMessageView.swift:137 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:39 | Dünya sohbeti geri | View/Main/Chat/WorldChatView.swift:120 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ sosyal/DmGelenKutusuEkrani.tsx:91 | DM gelen kutusu geri | View/Main/Chat/DmInboxView.swift:67 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | **sosyal/parcalar.tsx:140 (bileşen `MesajSatiri`)** | Başkasının mesajına dokun (moderasyon) | — | — | çağıranlara bak |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:29 | Dünya sohbeti mesaj satırı | View/Main/Chat/WorldChatParcalari.swift:43 | light | AYNI |
+  | └ sosyal/DirektMesajEkrani.tsx:58 | DM mesaj satırı | View/Main/Chat/DirectMessageView.swift:156 | light | AYNI |
+  | **sosyal/parcalar.tsx:190 (bileşen `YazmaSeridi` gönder)** | Mesaj gönder tuşu | — | — | çağıranlara bak |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:63 | Dünya sohbeti gönder | View/Main/Chat/WorldChatParcalari.swift:89 | light | AYNI |
+  | └ sosyal/DirektMesajEkrani.tsx:94 | DM gönder | View/Main/Chat/DirectMessageView.swift:188 | light | AYNI |
+  | **sosyal/parcalar.tsx:230 (bileşen `ModerasyonSayfasi` raporla)** | Moderasyon: raporla | — | — | çağıranlara bak |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:64 | Dünya sohbeti raporla | View/Main/Chat/WorldChatParcalari.swift:125 → Components/Common/CustomButton.swift:76 | light | AYNI |
+  | └ sosyal/DirektMesajEkrani.tsx:95 | DM raporla | View/Main/Chat/DirectMessageView.swift:230 → CustomButton.swift:76 | light | AYNI |
+  | **sosyal/parcalar.tsx:242 (bileşen `ModerasyonSayfasi` engelle)** | Moderasyon: engelle | — | — | çağıranlara bak |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:64 | Dünya sohbeti engelle | View/Main/Chat/WorldChatParcalari.swift:135 → CustomButton.swift:76 | light | AYNI |
+  | └ sosyal/DirektMesajEkrani.tsx:95 | DM engelle | View/Main/Chat/DirectMessageView.swift:240 → CustomButton.swift:76 | light | AYNI |
+  | **sosyal/parcalar.tsx:280 (bileşen `BosDurum` eylem)** | Sohbet boş durum eylem tuşu | Components/CryptoMarket/Positions/EmptyListView.swift:85 | light | çağıranlara bak |
+  | └ sosyal/DirektMesajEkrani.tsx:74 | DM boş: yazmaya odaklan | View/Main/Chat/DirectMessageView.swift:44 → EmptyListView.swift:85 | light | AYNI |
+  | └ sosyal/DunyaSohbetiEkrani.tsx:43 | Dünya sohbeti boş: yazmaya odaklan | View/Main/Chat/WorldChatView.swift:34 → EmptyListView.swift:85 | light | AYNI |
+  | └ sosyal/DmGelenKutusuEkrani.tsx:107 | Gelen kutusu boş → arkadaşlar | View/Main/Chat/DmInboxView.swift:27 → EmptyListView.swift:85 | light | AYNI |
+  | **lonca/ortakDugme.tsx:31 (bileşen `IosDugme` = CustomButton aynası)** | Lonca tam genişlik tuş | Components/Common/CustomButton.swift:76 | light | çağıranlara bak |
+  | └ lonca/clash/ClashLobiEkrani.tsx:95 | Clash kuyruktan çık | View/Main/Clash/ClashLobbyView.swift:100 (+ action içinde :104) | light (iOS'ta iki kez) | AYNI |
+  | └ lonca/clash/ClashLobiEkrani.tsx:106 | Clash kuyruğa gir | View/Main/Clash/ClashLobbyView.swift:111 (+ action içinde :117) | light (iOS'ta iki kez) | AYNI |
+  | └ lonca/clash/ClashMacEkrani.tsx:148 | Clash hamle teslim | View/Main/Clash/ClashMatchView.swift:205 (+ action içinde :214) | light (iOS'ta iki kez) | AYNI |
+  | **lonca/ortak.tsx:95 (bileşen `LoncaEkrani` geri)** | Lonca ekranı başlık geri | — | — | iOS'ta yüzey yok |
+  | └ lonca/clash/ClashLobiEkrani.tsx:80 | Clash lobi geri | View/Main/Clash/ClashLobbyView (tuş yok, pop yok) | — | iOS'ta yüzey yok |
+  | └ lonca/clash/ClashMacEkrani.tsx:200 | Clash maç geri | View/Main/Clash/ClashMatchView (tuş yok, pop yok) | — | iOS'ta yüzey yok |
+  | └ lonca/orders/OrderHubEkrani.tsx:62 | Order Hub geri | View/Main/OrderHubView.swift:71 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | lonca/clash/ClashMacEkrani.tsx:78 | Clash alana kart koy | View/Main/Clash/ClashMatchView.swift:155 | light | AYNI |
+  | lonca/clash/ClashMacEkrani.tsx:110 | Clash elde kart seç | View/Main/Clash/ClashMatchView.swift:183 | light | AYNI |
+  | lonca/clash/ClashMacEkrani.tsx:169 | Clash yükselt (raise) | View/Main/Clash/ClashMatchView.swift:227 | light | AYNI |
+  | lonca/clash/ClashMacEkrani.tsx:181 | Clash çekil (retreat) | View/Main/Clash/ClashMatchView.swift:244 | light | AYNI |
+  | lonca/clash/ClashLobiEkrani.tsx:129 | Clash aktif maç satırı | View/Main/Clash/ClashLobbyView.swift:141 | light | AYNI |
+  | lonca/orders/useOrders.ts:139 | Order akışında selamla (salute) | View/Main/OrderHubView.swift:1603 (salute(), ses .select haptiksiz) | light | AYNI |
+  | lonca/orders/parcalar.tsx:289 | Katılma vaadi → LFA'ya git | View/Main/OrderHubView.swift:1404 | light | AYNI |
+  | lonca/orders/parcalar.tsx:351 | Order zafer töreni "salona gir" | Components/Animations/AchievementCelebrationOverlay.swift:493 (CTA Button; payload ViewModel/OrdersViewModel.swift:86-103) | yok | KALKTI |
+  | defterler/kayitSalonu/KayitSalonuEkrani.tsx:153 | Kayıt salonu dosya satırı aç/kapa | Components/RecordHall/RecordHallView.swift:163 | light | AYNI |
+  | **defterler/ortak/DefterKabugu.tsx:61 (bileşen `DefterEkrani` geri)** | Defter ekranı başlık geri | — | — | iOS'ta yüzey yok |
+  | └ defterler/kayitSalonu/KayitSalonuEkrani.tsx:322 | Kayıt salonu geri | Components/RecordHall/RecordHallView.swift:82 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ defterler/sicil/SicilEkrani.tsx:103 | Kazanım sicili geri | View/Main/Profile/ProfileSubViews/KazanimSiciliView.swift (tuş/pop yok) | — | iOS'ta yüzey yok |
+  | └ defterler/proving/ProvingEkrani.tsx:195 | Proving defteri geri | Components/Proving/ProvingLedgerView.swift:85 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ defterler/gunDefteri/GunDefteriEkrani.tsx:247 | Gün defteri geri | Components/DayLedger/DayLedgerView.swift:115 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ defterler/kanit/KanitEkrani.tsx:106 | Kanıt kozmetikleri geri | View/Main/Profile/ProfileSubViews/KanitKozmetikleriView.swift:39 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | └ defterler/dolap/DolapEkrani.tsx:180 | Kazanım dolabı geri | Components/Locker/KazanimDolabiView.swift:114 `.pageTitle` (tuş yok) | — | iOS'ta yüzey yok |
+  | defterler/sicil/SicilKaidesi.tsx:129 | Boş kaide kanal kapısı | Components/Sicil/SicilKaidesi.swift:149 | light | AYNI |
+  | defterler/sicil/SicilKaidesi.tsx:152 | Dolu kaide sicil satırı | Components/Sicil/SicilKaidesi.swift:178 | light | AYNI |
+  | defterler/sicil/SicilDetayPerdesi.tsx:128 | Sicil perdesi kanal kapısı | Components/Sicil/SicilDetaySheet.swift:157 | light | AYNI |
+  | defterler/sicil/SicilDetayPerdesi.tsx:151 | Sicil perdesi kapat | Components/Sicil/SicilDetaySheet.swift:102 | light | AYNI |
+  | defterler/gunDefteri/GunDefteriEkrani.tsx:118 | Gün defteri satır ⓘ aç/kapa | Components/DayLedger/DayLedgerView.swift:232 | light | AYNI |
+  | defterler/gunDefteri/WhatRemainsSerit.tsx:83 | What Remains ödül topla | Components/WhatRemains/WhatRemainsSerit.swift:187 | light | AYNI |
+  | defterler/dolap/DolapEkrani.tsx:116 | Dolap karosu → kazandıran ekran | Components/Locker/KazanimDolabiView.swift:177 | light | AYNI |
+  | defterler/kanit/KanitEkrani.tsx:101 | Kanıt kilitli karo kapısı | Components/Kanit/KanitRafiView.swift:267 | light | AYNI |
+
+  **Grup D · terminal · paket · piyasa**
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/terminal/SkIslemGecmisi.tsx:129 | İşlem kaydı "Verify" tuşu | SK/Terminal/SKIslemGecmisi.swift:143 | light | **AYNI** |
+  | src/sk/terminal/SkPazarListesi.tsx:75 | Piyasa kartı seçimi (sembol) | SK/Terminal/SKPazarListesi.swift:67 (`SKPazarKarti`) | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:317 | Karne "Down to the record ›" | SK/Terminal/SKPozisyonPaneli.swift:425 (`karneDugmesi`) | light | **AYNI** |
+  | src/sk/terminal/bilesen/temel.tsx:207 | **bileşen** `YuzdeCipi` (%10/25/50/MAX) | SK/Terminal/SKEmirPaneli.swift:298 (`SKYuzdeCipi`) | light | **AYNI** (bileşen; çağıranlar aşağıda) |
+  | src/sk/terminal/bilesen/SkTerminalBilgi.tsx:33 | **bileşen** terminal ⓘ (terminal.* · perps.flow · token.card) | SK/Bilgi/SKBilgiDugmesi.swift:107 (`SKBilgiDugmesi`; iOS'ta tek katalog, tüm ⓘ bu düğme) | light | **AYNI** (bileşen; çağıranlar aşağıda) |
+  | src/sk/paket/SkPaketKarti.tsx:168 | Paket kartı para seçici | SK/Paket/SKPaketKarti.swift:109 (`paraSecici`) | light | **AYNI** |
+  | src/sk/paket/SkPaketSonucu.tsx:128 | Geri satış BAŞARILI (iade) | SK/Paket/SKPaketSonucu.swift:120 (`geriSat` .success) | light | **AYNI** |
+  | src/sk/paket/SkPaketSonucu.tsx:178 | Sonuç "KEEP/CLOSE" tuşu | SK/Paket/SKPaketSonucu.swift:166 (`dugme(…)`, çağrı :86-88) | light | **AYNI** |
+  | src/sk/paket/SkPaketSonucu.tsx:193 | "SELL BACK 85%" tuşu | SK/Paket/SKPaketSonucu.swift:166 (`dugme(…)`, çağrı :92-95) | light | **AYNI** |
+  | src/sk/paket/SkPaketlerKoku.tsx:361 | Boş defter "How rolls are checked ›" | SK/Paket/SKPaketlerKoku.swift:244 (`emptyState`) | light | **AYNI** |
+  | src/sk/paket/SkPaketlerKoku.tsx:394 | "Store bundles" satırı | SK/Paket/SKPaketlerKoku.swift:261 (`magazaSatiri`) | light | **AYNI** |
+  | src/sk/paket/SkPaketlerKoku.tsx:433 | Packs sayfası geri tuşu (‹) | — (aranan: SKPaketlerKoku.swift `.pageTitle`:89; Routing/MainFlowRouter.swift:1110 rota, :1175 `.navigationBarBackButtonHidden()`; geri = Components/Common/FullSwipeBack.swift kaydırması, haptik yok) | yok | **iOS'ta yüzey yok** (iOS'ta görünür geri tuşu yok; geri yalnız kaydırma jesti, haptiksiz) |
+  | src/sk/piyasa/ManipKartlari.tsx:108 | Manip enstrüman çipi seçimi | SK/Ekranlar/Manipulation/SKManipulationEkrani.swift:379 (`SKManipEnstrumanCipi`) | selectionChange | **DEĞİŞTİ → secim** |
+  | src/sk/piyasa/ManipKartlari.tsx:488 | Açık emir iptal (✕) | SK/Ekranlar/Manipulation/SKManipDefterKarti.swift:87 | light | **AYNI** |
+  | src/sk/piyasa/EkranCercevesi.tsx:47 | **bileşen** itilen piyasa ekranı geri tuşu (‹) | — (aranan: SK/Ekranlar/Manipulation/SKManipulationEkrani.swift:305 `SKPiyasaBaslik` yalnız `.pageTitle`; MainFlowRouter.swift:1175 geri tuşu gizli; FullSwipeBack haptiksiz) | yok | **iOS'ta yüzey yok** (bileşen; çağıranlar aşağıda) |
+  | src/sk/piyasa/LaunchKartlari.tsx:68 | Canlı lansman akış satırı seçimi | SK/Ekranlar/Launch/SKTokenLaunchEkrani.swift:277 (`SKLaunchAkisSatiri`) | selectionChange | **DEĞİŞTİ → secim** |
+  | src/sk/piyasa/LaunchKartlari.tsx:491 | "YOUR TOKENS" satırı seçimi | SK/Ekranlar/Launch/SKTokenLaunchEkrani.swift:357 (`SKLaunchBenimkilerKarti`) | selectionChange | **DEĞİŞTİ → secim** |
+  | src/sk/piyasa/parcalar.tsx:223 | **bileşen** `PSecimCipi` | SK/Bilesen/SKPiyasaParcalari.swift:62 (`SKSecimCipi`) | light | **AYNI** (bileşen; çağıranlar aşağıda) |
+  | src/sk/piyasa/parcalar.tsx:308 | **bileşen** `PIkincilTus` | SK/Bilesen/SKPiyasaParcalari.swift:136 (`SKPiyasaIkincilTus`) | light | **AYNI** (bileşen; çağıranlar aşağıda) |
+
+  *`YuzdeCipi` (temel.tsx:207)*
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/terminal/SkEmirPaneli.tsx:138 | Marjin %10/25/50/MAX çipi | SK/Terminal/SKEmirPaneli.swift:133 (`SKYuzdeCipi` → :298) | light | **AYNI** |
+
+  *`SkTerminalBilgi` (SkTerminalBilgi.tsx:33)*
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/terminal/SkIslemGecmisi.tsx:41 | ⓘ terminal.history | SK/Terminal/SKIslemGecmisi.swift:32 | light | **AYNI** |
+  | src/sk/terminal/SkIslemGecmisi.tsx:46 | ⓘ terminal.costs | SK/Terminal/SKIslemGecmisi.swift:38 | light | **AYNI** |
+  | src/sk/terminal/SkPazarListesi.tsx:48 | ⓘ terminal.feed | SK/Terminal/SKPazarListesi.swift:39 | light | **AYNI** |
+  | src/sk/terminal/SkPazarListesi.tsx:111 | ⓘ terminal.chart | SK/Terminal/SKTerminalKoku.swift:155 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:106 | ⓘ terminal.leverage | SK/Terminal/SKEmirPaneli.swift:77 | light | **AYNI** |
+  | src/sk/terminal/SkAkisPaneli.tsx:51 | ⓘ perps.flow | SK/Terminal/SKAkisPaneli.swift:30 | light | **AYNI** |
+  | src/sk/terminal/SkKlavyeYuvasi.tsx:52 | ⓘ terminal.heat | SK/Terminal/SKKlavyeYuvasi.swift:51 | light | **AYNI** |
+  | src/sk/terminal/SkKlavyeYuvasi.tsx:64 | ⓘ terminal.leverage | SK/Terminal/SKKlavyeYuvasi.swift:85 | light | **AYNI** |
+  | src/sk/terminal/SkKlavyeYuvasi.tsx:70 | ⓘ terminal.battery | SK/Terminal/SKKlavyeYuvasi.swift:94 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:69 | ⓘ terminal.position | SK/Terminal/SKPozisyonPaneli.swift:52 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:201 | ⓘ terminal.orders | SK/Terminal/SKPozisyonPaneli.swift:299 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:213 | ⓘ terminal.close | SK/Terminal/SKPozisyonPaneli.swift:313 | light | **AYNI** |
+  | *(ara bileşen)* src/sk/terminal/bilesen/temel.tsx:69 `YuzeyEtiketi` | etiket + ⓘ | SK/Bilgi/SKIkiKatman.swift:93 `SKYuzeyEtiketi` → SKBilgiDugmesi | light | **AYNI** |
+  | src/sk/terminal/SkPazarListesi.tsx:45 | ⓘ terminal.markets (YuzeyEtiketi) | SK/Terminal/SKPazarListesi.swift:34 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:110 | ⓘ terminal.side (YuzeyEtiketi) | SK/Terminal/SKEmirPaneli.swift:85 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:134 | ⓘ terminal.margin (YuzeyEtiketi) | SK/Terminal/SKEmirPaneli.swift:127 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:163 | ⓘ terminal.orders (YuzeyEtiketi) | SK/Terminal/SKEmirPaneli.swift:161 | light | **AYNI** |
+  | *(ara bileşen)* src/sk/terminal/bilesen/temel.tsx:109 `KotasyonSatiri` | satır + ⓘ | SK/Bilesen/SKKotasyonSatiri.swift:38 → SKBilgiDugmesi | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:161 | ⓘ terminal.liquidation (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:241 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:165 | ⓘ terminal.costs (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:245 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:166 | ⓘ terminal.costs borrow (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:247 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:169 | ⓘ terminal.orders trail (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:251 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:294 | ⓘ terminal.costs karne (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:468 | light | **AYNI** |
+  | src/sk/terminal/SkPozisyonPaneli.tsx:306 | ⓘ terminal.history karne (Kotasyon) | SK/Terminal/SKPozisyonPaneli.swift:482 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:188 | ⓘ terminal.margin Size (Kotasyon) | SK/Terminal/SKEmirPaneli.swift:234 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:190 | ⓘ terminal.costs Open fee (Kotasyon) | SK/Terminal/SKEmirPaneli.swift:237 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:194 | ⓘ terminal.costs Borrow (Kotasyon) | SK/Terminal/SKEmirPaneli.swift:242 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:195 | ⓘ terminal.liquidation (Kotasyon) | SK/Terminal/SKEmirPaneli.swift:244 | light | **AYNI** |
+  | src/sk/terminal/SkEmirPaneli.tsx:202 | ⓘ terminal.battery (practice; ranked'da craft.battery → kabuk düğmesi) | SK/Terminal/SKEmirPaneli.swift:253 | light | **AYNI** |
+
+  *`EkranCercevesi` geri tuşu (EkranCercevesi.tsx:47) — yalnız `dunya` verilmediğinde (itilen)*
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/piyasa/ManipulationEkrani.tsx:64 | Manipulation itilen ekranı geri ‹ | — SKManipulationEkrani.swift:233 `SKPiyasaBaslik` (yalnız başlık) | yok | **iOS'ta yüzey yok** |
+  | src/sk/piyasa/TokenLaunchEkrani.tsx:40 | Token Launch itilen ekranı geri ‹ | — SKTokenLaunchEkrani.swift:213 `SKPiyasaBaslik` (yalnız başlık) | yok | **iOS'ta yüzey yok** |
+
+  *`PSecimCipi` (parcalar.tsx:223)*
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/piyasa/ManipKartlari.tsx:281 | Bilet teminat çipi | SK/Ekranlar/Manipulation/SKManipBileti.swift:39 (→ SKPiyasaParcalari:62) | light | **AYNI** |
+  | src/sk/piyasa/ManipKartlari.tsx:445 | Emir BUY çipi | SK/Ekranlar/Manipulation/SKManipDefterKarti.swift:60 | light | **AYNI** |
+  | src/sk/piyasa/ManipKartlari.tsx:446 | Emir SELL çipi | SK/Ekranlar/Manipulation/SKManipDefterKarti.swift:61 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:245 | Alım tutarı çipi | SK/Ekranlar/Launch/SKLaunchDetayi.swift:77 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:426 | Form DEV BUY çipi | SK/Ekranlar/Launch/SKLaunchFormu.swift:32 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:439 | Form ANTI-SNIPER ON/OFF | SK/Ekranlar/Launch/SKLaunchFormu.swift:39 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:450 | Form vesting çipi | SK/Ekranlar/Launch/SKLaunchFormu.swift:46 | light | **AYNI** |
+
+  *`PIkincilTus` (parcalar.tsx:308)*
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | src/sk/piyasa/ManipKartlari.tsx:329 | Pozisyon CLOSE | SK/Ekranlar/Manipulation/SKManipBileti.swift:168 (→ SKPiyasaParcalari:136) | light | **AYNI** |
+  | src/sk/piyasa/ManipKartlari.tsx:464 | PLACE LIMIT ORDER | SK/Ekranlar/Manipulation/SKManipDefterKarti.swift:69 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:275 | SELL 25/50/100% | SK/Ekranlar/Launch/SKLaunchDetayi.swift:113 | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:305 | CLAIM (kurucu ücreti) | SK/Ekranlar/Launch/SKLaunchDetayi.swift:137 (başarıda ayrıca :144 successPop; RN :317 `his('success')` zaten var) | light | **AYNI** |
+  | src/sk/piyasa/LaunchKartlari.tsx:325 | SELL THE LAUNCH BAG (rug) | SK/Ekranlar/Launch/SKLaunchDetayi.swift:154 | light | **AYNI** |
+  | src/sk/piyasa/ManipulationEkrani.tsx:91 | Boş piyasa "LAUNCH A TOKEN" | SK/Ekranlar/Manipulation/SKManipulationEkrani.swift:258 | light | **AYNI** |
+
 
 ## 2026-10-08 · RN-his-medium — açık `'medium'` haptiklerin iOS rolüne birebir eşlemesi (iOS ref **56dc3e21** = `sk-k6-birlesim-6` ucu; 59799879 + streak 67889f23'ü içerir) (dal `sk-rn-his-medium` ← `origin/sk-rn-birlesim-4` ae921ce, worktree `RN-his-medium`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_0c43c830; **Blok 84**) · **`sk`ye BİRLEŞMEDİ**
 
