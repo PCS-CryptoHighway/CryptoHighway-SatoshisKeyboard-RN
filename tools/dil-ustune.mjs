@@ -15,35 +15,12 @@
  * Server `features/sefer/sefer.service.ts` `seriGun: currentStreak`) · KARAR 65
  * (Daily Operation · Günlük Operasyon).
  */
-const SLOGAN_EN = 'Live Data · Virtual Money · Real Discipline';
-const SLOGAN_TR = 'Canlı Veri · Sanal Para · Gerçek Disiplin';
-const STREAK_TUT = {
-  en: ['one daily challenge → streak +1', 'one Daily Operation → streak +1'],
-  tr: ['bir günlük görev → Streak +1', 'bir Günlük Operasyon → Streak +1'],
-};
 
 export const USTUNE = {
-  rehber: {
-    'onboarding.s1.position': {
-      en: ['Real prices. Virtual money. Real discipline.', SLOGAN_EN],
-      tr: ['Gerçek fiyatlar. Sanal para. Gerçek disiplin.', SLOGAN_TR],
-    },
-    'streak.tut.streak.1': STREAK_TUT, // KARAR 65
-  },
-  defterler: {
-  },
   sefer: {
     'sefer.a11y.returned': { tr: ['Kademe, seri ve sıralamadan', 'Kademe, Streak ve sıralamadan'] }, // 64
     'hunt.slot.streak': { tr: ['SERİ HEDEFİ', 'STREAK HEDEFİ'] }, // 64 (EN STREAK MARK)
     'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
-  },
-  kabuk: {
-    // 65: çip kısa ad, çekmece tam ad (rota `dailyChallenge` kod adı kalır).
-    'sk.cip.daily.challenge': { en: ['DAILY CHALLENGE', 'DAILY OP'], tr: ['GÜNLÜK MEYDAN', 'GÜNLÜK OP'] },
-    'sk.cekmece.daily.challenge': { en: ['DAILY CHALLENGE', 'DAILY OPERATION'], tr: ['GÜNLÜK MEYDAN', 'GÜNLÜK OPERASYON'] },
-  },
-  uyanis: {
-    'uyanis.arcade.seri': { tr: ['Günlük Seri başladı', 'Daily Streak başladı'] }, // 60
   },
 };
 
