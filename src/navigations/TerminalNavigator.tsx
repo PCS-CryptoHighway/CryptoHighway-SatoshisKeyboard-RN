@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -44,6 +45,7 @@ const TabLabel: React.FC<TabLabelProps> = ({ children, focused }) => {
 
 const TerminalNavigator = () => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const activeModule = useTerminalStore(state => state.activeModule);
   const appViewMode = useTerminalStore(state => state.appViewMode);
@@ -56,9 +58,9 @@ const TerminalNavigator = () => {
 
   const ActivityLabel = useCallback(
     ({ focused }: { focused: boolean }) => (
-      <TabLabel focused={focused}>Activity</TabLabel>
+      <TabLabel focused={focused}>{t('sidebar.sections.account.activity')}</TabLabel>
     ),
-    [],
+    [t],
   );
   const ActivityIcon = useCallback(
     ({ focused }: { focused: boolean }) => (

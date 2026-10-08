@@ -53,7 +53,7 @@ export const KANONIK = new Set([
   'Merchant', 'CryptoMarket', 'CryptoHighway', 'Barbell Strategy', 'Item', 'Pro', 'Swap',
   'Streak', 'Trade', 'MTPI', 'LTPI', 'Bull', 'Bear', 'ADMIN',
   // iOS CH TR'de de aynı (Localizable.strings "Long" = "Long", pro.zone.long = LONG); birimler
-  'Long', 'Short', 'LONG', 'SHORT', 'SPOT', 'USD', 'USDT',
+  'Long', 'Short', 'LONG', 'SHORT', 'SPOT', 'USD', 'USDT', 'FightArena', 'NFTs',
 ]);
 
 const GORUNEN_OZELLIK = new Set([
@@ -65,7 +65,7 @@ const GORUNEN_OZELLIK = new Set([
 const GORUNEN_ALAN = new Set([
   'title', 'label', 'message', 'subtitle', 'description', 'text', 'text1', 'text2',
   'body', 'headerTitle', 'tabBarLabel', 'statLabel', 'emptyTitle', 'emptyDescription',
-  'buttonText', 'confirmText', 'cancelText', 'caption',
+  'buttonText', 'confirmText', 'cancelText', 'caption', 'lockMessage',
 ]);
 
 const harfli = (s: string) => /[A-Za-zğüşıöçĞÜŞİÖÇ]{2,}/.test(s);
@@ -122,7 +122,10 @@ const gorunenOzellik = (n: ts.Node): boolean => {
   if (p && ts.isJsxExpression(p)) p = p.parent;
   if (p && ts.isJsxAttribute(p)) return GORUNEN_OZELLIK.has(p.name.getText());
   if (p && ts.isPropertyAssignment(p) && p.initializer !== undefined) {
-    return GORUNEN_ALAN.has(p.name.getText().replace(/['"]/g, ''));
+    const ad = p.name.getText().replace(/['"]/g, '');
+    // API katmanının hata nesnesi: UI `t(appError.key)` gösterir (`utils/error.ts`), `message` geliştirici metni.
+    if (ad === 'message' && /^src\/services\//.test(n.getSourceFile().fileName)) return false;
+    return GORUNEN_ALAN.has(ad);
   }
   return false;
 };
@@ -141,7 +144,9 @@ export const dosyaTara = (dosya: string, kaynak?: string): Sizinti[] => {
     if (dizeMi || jsxMetin) {
       const s = jsxMetin ? n.getText(sf) : (n as ts.LiteralLikeNode).text;
       const importMu = !!n.parent && (ts.isImportDeclaration(n.parent) || ts.isExportDeclaration(n.parent) || ts.isExternalModuleReference(n.parent) || ts.isLiteralTypeNode(n.parent));
-      if (!importMu && harfli(s) && !atadaCagri(n, LOG_CAGRI)) {
+      // Görünmeyen dize: karşılaştırma işleneni (`code === 'INVALID_CREDENTİAL'` — sunucunun TR yerel büyük harfi) ve nesne anahtarı (`{ 'Kullanım Koşulları': aç }` — çeviri metnini eşleyen arama tablosu).
+      const gorunmez = !!n.parent && ((ts.isBinaryExpression(n.parent) && ESITLIK.has(n.parent.operatorToken.kind)) || ((ts.isPropertyAssignment(n.parent) || ts.isPropertyDeclaration(n.parent)) && n.parent.name === n));
+      if (!importMu && !gorunmez && harfli(s) && !atadaCagri(n, LOG_CAGRI)) {
         if (TR_HARF.test(s) || TR_ASCII.test(s)) ekle(n, 'tr', s);
         else if (!atadaCagri(n, T_CAGRI) && !kanonikMi(s) && !kodMu(s)) {
           if (jsxMetin && s.trim()) ekle(n, 'en', s);

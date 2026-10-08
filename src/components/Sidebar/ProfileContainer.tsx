@@ -11,8 +11,10 @@ import { useAuthStore } from '../../store/authStore';
 import { useProfile } from '../../hook/profile/profile.hook';
 import { useSidebarStore } from '../../store/sidebarStore';
 import Avatar from '../Avatar';
+import { useTranslation } from 'react-i18next';
 
 const ProfileContainer = () => {
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const closeSidebar = useSidebarStore(s => s.close);
 
@@ -29,7 +31,7 @@ const ProfileContainer = () => {
       <Avatar />
       <View style={styles.nameContainer}>
         <Text style={[styles.username, { color: COLORS.sectionTitle }]}>
-          {profile?.username || 'User'}
+          {profile?.username || t('sidebar.userFallback')}
         </Text>
         <Text
           style={[styles.email, { color: COLORS.textMutedDark3 }]}
@@ -39,7 +41,7 @@ const ProfileContainer = () => {
         </Text>
       </View>
       <Pressable style={styles.switchContainer} onPress={handleProfilePress}>
-        <Text style={styles.switchText}>Profile</Text>
+        <Text style={styles.switchText}>{t('sidebar.profile')}</Text>
       </Pressable>
     </Pressable>
   );

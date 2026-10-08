@@ -24,7 +24,8 @@
     "loading": "Yükleniyor...",
     "tapToRetry": "Yeniden denemek için dokun",
     "all": "Tümü",
-    "submit": "Gönder"
+    "submit": "Gönder",
+    "comingSoon": "Yakında"
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
@@ -410,6 +411,9 @@
         "title": "Caravan Pro",
         "description": "Caravan Pro içeriği bir sonraki iterasyonda uygulanacak."
       }
+    },
+    "placeholder": {
+      "mode": "Pro Mod"
     }
   },
   "terminalPro": {
@@ -681,6 +685,10 @@
       "SOCIAL": "Sosyal",
       "SYSTEM": "Sistem",
       "MARKETING": "Pazarlama"
+    },
+    "push": {
+      "fallbackTitle": "Bildirim",
+      "fallbackBody": "Yeni bir gelişme var."
     }
   },
   "settingsScreen": {
@@ -747,7 +755,12 @@
   "lockScreen": {
     "updateRequired": "Güncelleme Gerekli",
     "updateSubtitle": "Uygulama sürümünüz ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelleyin.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
-    "updateButton": "Şimdi Güncelle"
+    "updateButton": "Şimdi Güncelle",
+    "modules": {
+      "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
+      "fightArena": "Arena zafere hazırlanıyor! Kılıçlarını bile, kalkanlarını hazırla. Şampiyonların nihai savaş alanı inşa ediliyor.",
+      "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazar yerinde takas et."
+    }
   },
   "logoutSheet": {
     "logout": "Çıkış Yap",
@@ -918,7 +931,8 @@
     "verifications": "Doğrulamalar",
     "security": "Güvenlik",
     "registrationDate": "Kayıt Tarihi",
-    "verified": "Doğrulandı"
+    "verified": "Doğrulandı",
+    "unknownUser": "Bilinmiyor"
   },
   "avatarSelectBody": {
     "title": "Avatar Seç",
@@ -1076,7 +1090,8 @@
       },
       "purchase": "Abone Ol",
       "settings": "Ayarlar"
-    }
+    },
+    "userFallback": "Kullanıcı"
   },
   "earlyBird": {
     "title": "Early Bird Bonus!",
@@ -1290,5 +1305,19 @@
     "line3": "• İstatistikler Binance API'den çekilmektedir",
     "dontShow": "30 gün boyunca gösterme",
     "continue": "Devam Et"
+  },
+  "formSheet": {
+    "errorFallback": "Bir hata oluştu."
+  },
+  "salesHistory": {
+    "bidDialog": {
+      "title": "Teklif Ayrıntıları",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "pending": "Beklemede",
+      "youBid": "{{item}} {{quantity}}x için {{price}} teklif verdin.",
+      "status": "Durum: {{status}}.",
+      "note": "Not: {{note}}"
+    }
   }
 }

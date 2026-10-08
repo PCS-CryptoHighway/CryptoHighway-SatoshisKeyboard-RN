@@ -68,7 +68,7 @@ const TermsOfUseScreen: React.FC<Props> = ({ navigation }) => {
         backgroundColor="transparent"
       />
       <BackHeader
-        title="Terms of Use"
+        title={t('settingsScreen.legal.terms')}
         onPress={() => navigation.goBack()}
         paddingHorizontal={horizontalScale(16)}
       />

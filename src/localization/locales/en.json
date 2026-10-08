@@ -24,7 +24,8 @@
     "loading": "Loading...",
     "tapToRetry": "Tap to retry",
     "all": "All",
-    "submit": "Submit"
+    "submit": "Submit",
+    "comingSoon": "Coming Soon"
   },
   "onboarding": {
     "title": "Welcome to CryptoHighway",
@@ -410,6 +411,9 @@
         "title": "Caravan Pro",
         "description": "Caravan Pro content will be implemented in the next iteration."
       }
+    },
+    "placeholder": {
+      "mode": "Pro Mode"
     }
   },
   "terminalPro": {
@@ -645,6 +649,10 @@
       "SOCIAL": "Social",
       "SYSTEM": "System",
       "MARKETING": "Marketing"
+    },
+    "push": {
+      "fallbackTitle": "Notification",
+      "fallbackBody": "There's something new."
     }
   },
   "settingsScreen": {
@@ -711,7 +719,12 @@
   "lockScreen": {
     "updateRequired": "Update Required",
     "updateSubtitle": "Your app version ({{currentVersion}}) is outdated. Please update to version {{minVersion}} or higher to continue.\n\nCurrent version: {{currentVersion}}\nMinimum required: {{minVersion}}",
-    "updateButton": "Update Now"
+    "updateButton": "Update Now",
+    "modules": {
+      "cryptoHighway": "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future.",
+      "fightArena": "The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction.",
+      "nfts": "The gallery is being curated. Collect unique digital assets and trade them in the upcoming marketplace."
+    }
   },
   "logoutSheet": {
     "logout": "Logout",
@@ -882,7 +895,8 @@
     "verifications": "Verifications",
     "security": "Security",
     "registrationDate": "Registration Date",
-    "verified": "Verified"
+    "verified": "Verified",
+    "unknownUser": "Unknown"
   },
   "routeTitle": {
     "accountInfo": "Account Info",
@@ -1040,7 +1054,8 @@
       },
       "purchase": "Subscribe",
       "settings": "Settings"
-    }
+    },
+    "userFallback": "User"
   },
   "activity": {
     "title": "Welcome to Crypto",
@@ -1290,5 +1305,19 @@
     "line3": "• Statistics come from the Binance API",
     "dontShow": "Don't show for 30 days",
     "continue": "Continue"
+  },
+  "formSheet": {
+    "errorFallback": "An error occurred."
+  },
+  "salesHistory": {
+    "bidDialog": {
+      "title": "Bid Details",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "pending": "Pending",
+      "youBid": "You bid {{price}} for {{item}} {{quantity}}x.",
+      "status": "Status: {{status}}.",
+      "note": "Note: {{note}}"
+    }
   }
 }

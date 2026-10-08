@@ -9,10 +9,12 @@ import {
 } from 'react-native';
 import { FormProps, FormFieldSpec } from './types';
 import { SheetAPI } from '../../store/sheetStore';
+import { useTranslation } from 'react-i18next';
 
 type Props = { id: string; props: FormProps };
 
 export const FormBody: React.FC<Props> = ({ id, props }) => {
+  const { t } = useTranslation();
   const [values, setValues] = useState<Record<string, any>>(
     props.defaultValues ?? {},
   );
@@ -33,7 +35,7 @@ export const FormBody: React.FC<Props> = ({ id, props }) => {
       if (res.ok) {
         if (props.onSuccess !== 'stay') SheetAPI.close(id);
       } else {
-        setError(res.error ?? 'Bir hata oluştu.');
+        setError(res.error ?? t('formSheet.errorFallback'));
       }
     } finally {
       setBusy(false);
@@ -85,7 +87,7 @@ export const FormBody: React.FC<Props> = ({ id, props }) => {
         onPress={submit}
         disabled={busy}
       >
-        <Text style={styles.submitText}>{props.submitLabel ?? 'Submit'}</Text>
+        <Text style={styles.submitText}>{props.submitLabel ?? t('common.submit')}</Text>
       </Pressable>
     </View>
   );
