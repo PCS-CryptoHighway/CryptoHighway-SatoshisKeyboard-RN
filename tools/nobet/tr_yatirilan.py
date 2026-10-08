@@ -194,6 +194,12 @@ def y1(tr, en):
     for anahtar, karar in SERMAYE_ISTISNA.items():
         if anahtar not in tr or not SERMAYE.search(kucuk(tr[anahtar])):
             isabet.append((*anahtar, f"Y1 ölü istisna ({karar})"))
+    return isabet
+
+
+def y1_capa():
+    """ⓘ stake cümleleri yatırılan sözünü taşır (silerek yeşil olunmaz); öz sınavdan ayrı, gerçek dosyayı okur."""
+    isabet = []
     trb = bilgi_sayfalari("tr")
     for grup, sid, kok in STAKE_CAPA:
         metin = trb.get((grup, sid))
@@ -338,7 +344,7 @@ def main():
     if len(tr) < EN_AZ_DEGER or len(kaynak) < EN_AZ_LITERAL:
         bitir(OLCULEMEDI, f"tr_yatirilan: vakum — {len(tr)} TR değeri (en az {EN_AZ_DEGER}) · "
                           f"{len(kaynak)} kaynak dosyası (en az {EN_AZ_LITERAL})")
-    isabet = y1(tr, en) + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
+    isabet = y1(tr, en) + y1_capa() + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr)} TR · {len(en)} EN değeri · {len(kaynak)} kaynak · {len(KONULAR)} bildirim konusu × 4 yüzey · "
