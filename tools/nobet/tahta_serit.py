@@ -217,8 +217,8 @@ kural(re.search(r"odulMetni\(satir\.reward, dil\)", te), "B3-hucre-reward", TAHT
 
 # B4 — dürüst hâller
 sinif = re.search(r"export const tahtaSinifla = \(([\s\S]*?)\n\};", sv)
-kural(sinif and re.search(r"durum === 404 && h\.code === 'LANE_NOT_INSTALLED'\) return 'kurulmamis';\s*if \(durum === 404\) return 'kapali';", sinif.group(1)), "B4-404-sira", SERVIS)
-kural(re.search(r"'okunamadi'", sv) and re.search(r"TahtaHatasi\('okunamadi'\)", sv), "B4-okunamadi", SERVIS)
+kural(sinif and re.search(r"durum === 404 && h\?\.code === 'LANE_NOT_INSTALLED'\) return 'kurulmamis';\s*if \(durum === 404\) return 'kapali';", sinif.group(1)), "B4-404-sira", SERVIS)
+kural(len(re.findall(r"veri === undefined \? \{ tur: 'okunamadi' \}", sv)) == 2, "B4-okunamadi", SERVIS)
 kural(re.search(r"export const kesimSinifla = \(([\s\S]*?)if \(durum === 404\) return 'kapali';", sv), "B4-kesim-404", SERVIS)
 sunucu = re.search(r"export const sunucuKulvari = \(([\s\S]*?)\n\};", kv)
 kural(sunucu and re.search(r"case 'volume':\s*case 'winRate':\s*return null;", sunucu.group(1)) and re.search(r"case 'tumZamanlar':\s*return null;", sunucu.group(1)),

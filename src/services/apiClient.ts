@@ -28,6 +28,8 @@ export type UrlParams = {
   page?: number;
   size?: number;
   side?: string;
+  /** `GET /sk/boards` kulvar kimliği (SK BOARDS, Blok 110). */
+  lane?: string;
 };
 
 export type ListParams = {
