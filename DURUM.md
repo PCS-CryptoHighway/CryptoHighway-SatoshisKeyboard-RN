@@ -1,5 +1,20 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-hatirlatici — Daily Return hatırlatıcı yerel bildirim (iOS ref **ebcd7751** `DailyReturnReminderScheduler` + `NotificationsSettingsView` · dal `sk-rn-hatirlatici` ← `sk-rn-gunluk-sahne` b39a24f (Blok 115), worktree `RN-hatirlatici`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_b0792b2c; **Blok 121**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Adım 0 ✓ kütüphane seçimi (ölçüm 10-09 00:4x, `npm view` + GitHub API):**
+
+| Aday | Son yayın | Depo | Android zamanlama | Sonuç |
+|---|---|---|---|---|
+| `@notifee/react-native` 9.1.8 | 2024-12-20 | `invertase/notifee` **archived: true** | var | ✕ bakım bitti |
+| `react-native-notifications` (wix) 5.2.2 | 2025-11-16 | açık | `fireDate` yalnız iOS (Android kaynağında AlarmManager 0) | ✕ Android'de zamanlamaz |
+| `@callstack/react-native-local-notifications` 0.1.1 | 2026-08-27 | açık | yok (yalnız soğuk açılış eylemini okur) | ✕ zamanlayıcı değil |
+| `expo-notifications` 57.0.22 | 2026-10-06 | `expo/expo` | var | ✕ zorunlu peer `expo` (tüm Expo modül altyapısı) → "tek paket" kuralını aşar |
+| **`react-native-notify-kit` 10.8.0** | 2026-09-29 | `marcocrupi/react-native-notify-kit` archived: false, son push 2026-10-02, açık issue 0 | `TimestampTrigger` + AlarmManager, açılışta yeniden kurma (`RebootBroadcastReceiver`) | ✓ **seçildi** |
+
+  Gerekçe: Notifee API'siyle birebir çatal, New Architecture (TurboModule) — bu repo `newArchEnabled=true`; RN ≥ 0.73 (0.81.0 uyar); `expo` peer'i **optional**; native çekirdek kaynaktan derlenir. Kurulum `yarn add react-native-notify-kit@10.8.0 --exact` (repo kilidi `yarn.lock` v1; tek maintainer çatalı → sürüm sabit). Geçişli bağımlılık yalnız `@expo/image-utils` ağacı (saf JS, config plugin; native modül değil). Yeni native bağımlılık = **1**.
+  Dar izin (KARAR 16): kütüphane manifesti `SCHEDULE_EXACT_ALARM` da ekler; hatırlatıcı saat-kritik değil (iOS da insani pencereye kaydırır) → uygulama manifestinde `tools:node="remove"` + `AlarmType.SET_AND_ALLOW_WHILE_IDLE` (adım 2).
+
 ## 2026-10-09 · RN-gunluk-sahne — Daily Return (b): sahne + takvim + sayaç + otomatik açılış (iOS ref **ebcd7751** = `IOS-ayna-104` · Server `/daily-return/*` **67f42daf** = `Server-keys-hane`; dal `sk-rn-gunluk-sahne` ← `sk-rn-boards` 3f0f314 (Blok 110, Daily Return (a) dahil), worktree `RN-gunluk-sahne`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_8d536373; **Blok 115**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm (adım 1) — iOS ebcd7751 ile RN (a) arasındaki fark:**
