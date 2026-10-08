@@ -919,8 +919,8 @@
       "title": "LFA - Laser Focus Again",
       "idleReset": "Oto Sıfırlama",
       "combo": "Kombo",
-      "cps": "SBT",
-      "cpc": "TBT",
+      "cps": "CPS",
+      "cpc": "CPC",
       "autoPerSec": "oto / sn",
       "perClick": "tık başına",
       "tap": "tık",
@@ -1184,7 +1184,7 @@
       "whyBody": "Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
       "howBody": "Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır.",
       "learnBody": "• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
-      "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi gerçek piyasa koşullarında, gerçek bakiyeyle ama kontrollü risk altında deneyimleme fırsatı sunar."
+      "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi canlı piyasa koşullarında, sanal $ bakiyenle ve kontrollü risk altında deneyimleme fırsatı sunar."
     }
   },
   "coinList": {

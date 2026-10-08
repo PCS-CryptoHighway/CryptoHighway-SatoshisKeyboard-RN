@@ -2,7 +2,8 @@
 """Canlı dil mutasyon koşusu (2026-10-07; elle koşulur, nöbet değil): her mutasyon tek
 oyuncu dizesine eski sözü geri koyar, `canli_dil.py` koşar, KIRMIZI beklenir. Dosya her
 durumda geri yazılır; sonda git status temiz olmalı. Kapsam: JSON dize (EN/TR, TR büyük
-İ), feragat yedeği, TS dize sabiti, JSX metni, ⓘ oyuncu alanı, çip biçimi, slogan, · sim eki."""
+İ), feragat yedeği, TS dize sabiti, JSX metni, ⓘ oyuncu alanı, çip biçimi, slogan, · sim eki,
+rol sözlüğü (KARAR 59 CPS/CPC · 60/64/65), sanal $ satılmaz, kur adı, gerçek bakiye."""
 import os
 import subprocess
 import sys
@@ -17,7 +18,7 @@ M = [
     ("M4 feragat yedeği priceTag Simulated", "src/sk/uyanis/yasal/disclaimer.ayna.json", '"priceTag": "Live Data · Virtual $"', '"priceTag": "Simulated"'),
     ("M5 TR feragat bayat fiyat", "src/sk/uyanis/yasal/disclaimer.ayna.json", "Canlı fiyatlar, sanal para — yalnızca oynanış için.", "Bayat fiyatlar, sanal para — yalnızca oynanış için."),
     ("M6 TSX dize sabiti SIM rozeti", "src/sk/ekran/ekranlar/SkProGovde.tsx", "ekT('pro.sim.watermark', 'LIVE DATA · VIRTUAL $')", "ekT('pro.sim.watermark', 'SIM')"),
-    ("M7 JSX metni STALE", "src/components/LFAGame/HUD.tsx", ">OVERLOAD VALUE</Text>", ">STALE VALUE</Text>"),
+    ("M7 JSX metni STALE", "src/components/LFAGame/HUD.tsx", ">COMBO</Text>", ">STALE</Text>"),
     ("M8 ⓘ oyuncu alanı replayed price", "src/sk/bilgi/icerik/landing.icerik.json", "the strip says OFFLINE and the keys wait; nothing is invented.", "the strip shows a replayed price."),
     ("M9 çip biçimi karışık harf", EN, "Live Data · Virtual $ — gameplay only.", "Live data · virtual $ — gameplay only."),
     ("M10 slogan eski biçim", "src/sk/ekranlar/rehber/dil/en.json", '"Live Data · Virtual Money · Real Discipline"', '"Real prices. Virtual money. Real discipline."'),
@@ -35,16 +36,24 @@ M = [
     ("M21 Şartlar §2 IAP ile edinilir", EN, "you receive it only free of charge:", "it can be acquired via in-app purchase or:"),
     ("M22 TR Şartlar satın alınabilir", TR, "Asla satılmaz ve hiçbir satın alma", "Sanal $ satın alınabilir ve hiçbir satın alma"),
     ("M23 EN buy more USD", EN, "Virtual $ is never sold; it comes free:", "Please buy more USD; it comes free:"),
-    ("M24 TR daha fazla USD alın", TR, "Sanal $ satılmaz, ücretsiz edinilir:", "Lütfen daha fazla USD alın:"),
+    ("M24 TR daha fazla USD alın", TR, "yeterli sanal $ bakiyeniz yok. Sanal $ satılmaz, ücretsiz edinilir:", "yeterli sanal $ bakiyeniz yok. Lütfen daha fazla USD alın:"),
     ("M25 USD Packages", EN, '"usdLabel": "Virtual $ · free sources"', '"usdLabel": "USD Packages"'),
     ("M26 yalnız oynayarak", "src/sk/ekranlar/magaza/dil/en.json", '"Virtual $ is earned in play and cannot be bought.', '"Virtual $ is earned only in play.'),
     # Kur adı (h.34): oyun parası ekranda VIRTUAL $ / SANAL $
     ("M27 JSX metni USD", "src/screens/Profiles/ProfileScreen/index.tsx", "                  {sanalKurEtiketi()}\n                </Text>", "                  USD\n                </Text>"),
     ("M28 şablon USD Market", "src/screens/TerminalScreen/Contents/CaravanContent/components/MarketItemCard.tsx", "• ${sanalKurEtiketi()} Market`", "• USD Market`"),
     ("M29 JSON reklam USD", EN, '"subtitle": "Earn virtual $ by watching a short video."', '"subtitle": "Earn USD by watching a short video."'),
-    ("M30 TR LFA sanal USD", "src/screens/LFAMiniScreen/index.tsx", "ile claim et ve sanal $ kazan.", "ile claim et ve USD kazan."),
+    ("M30 TR LFA sanal USD", TR, "ile claim et ve sanal $ kazan.\",", "ile claim et ve USD kazan.\","),
     ("M31 görüntü prop ek=USD", "src/sk/terminal/SkEmirPaneli.tsx", 'ek={sanalKurEtiketi()} />', 'ek="USD" />'),
     ("M32 sekme etiketi", TR, '"usd": "SANAL $"', '"usd": "USD"'),
+    # Rol sözlüğü KARAR 59 (CPS/CPC iki dilde aynı) + oyuncu parası sanal $ (2026-10-08 sk-rn-tr-rol)
+    ("M33 K59 TR istatistik SBT", TR, '"cps": "CPS",', '"cps": "SBT",'),
+    ("M34 K59 TR CPC çevrildi (kısaltmasız)", TR, '"cpc": "CPC",', '"cpc": "Tık başı",'),
+    ("M35 K59 TR ⓘ başlığı SBT/TBT", TR, "Stats Card — COMBO / CPS / CPC", "Stats Card — COMBO / SBT / TBT"),
+    ("M36 K59 JSX metni SBT", "src/components/LFAGame/HUD.tsx", ">CPS</Text>", ">SBT</Text>"),
+    ("M37 TR gerçek bakiyeyle", TR, "canlı piyasa koşullarında, sanal $ bakiyenle", "gerçek piyasa koşullarında, gerçek bakiyeyle"),
+    ("M38 EN real balance", EN, "with your Virtual $ balance and under controlled risk", "with your real balance and under controlled risk"),
+    ("M39 TR büyük İ GERÇEK BAKİYE", TR, "sanal $ bakiyeniz yetersiz.", "GERÇEK BAKİYENİZ yetersiz."),
     ("M20 K65 EN DAILY OPS", "src/sk/kabuk/dil/en.json", '"sk.cip.daily.challenge": "DAILY OP"', '"sk.cip.daily.challenge": "DAILY OPS"'),
 ]
 
