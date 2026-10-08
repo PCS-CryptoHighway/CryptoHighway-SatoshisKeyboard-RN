@@ -31,6 +31,7 @@ import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
 import { EkranKabugu } from './ortak';
 import { IlerlemeIkon } from './ikon';
+import { SezonIkon, saydam } from '../sezon/parcalar';
 import { DayClock } from './kurallar';
 import { alevOlcegi, goldPenceresi, seriHali } from './seriCumlesi';
 import { SkAksiyonTusu, SkRozet, SkYuzeyDurumu, SkYuzeyKarti } from '../../ekran/SkYuzey';
@@ -376,8 +377,10 @@ const ClaimSatiri: React.FC<P & { s: SeriDurumu }> = ({ r, s }) => {
             his(); // iOS SKOdulDuvari: hapticFeedback()
             hesapBaglaAc();
           }}
-          style={[stiller.duvar, { borderColor: r('amber', '') }]}
+          // iOS `SKOdulDuvari`: `ScaleButtonStyle` (0.95) · çerçeve amber %60 · ikon · tek metin · ›.
+          style={({ pressed }) => [stiller.duvar, { borderColor: saydam(r('amber', ''), 0.6), transform: [{ scale: pressed ? 0.95 : 1 }] }]}
         >
+          <SezonIkon ad="person.crop.circle.badge.exclamationmark" boy={14} renk={r('amber', '')} />
           <SkYazi rol="satirMetni" renk={r('amber', '')} style={stiller.esnek}>
             {hataMetni('hesapGerekli')}
           </SkYazi>
@@ -732,7 +735,8 @@ const stiller = StyleSheet.create({
   kapi: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
   kutular: { flexDirection: 'row', gap: 4 },
   kutu: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: 6, borderRadius: 6, borderWidth: 1 },
-  duvar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 6, padding: 8, minHeight: 44 },
+  // iOS `SKOdulDuvari`: HStack 8 · yatay/dikey iç boşluk 12 · köşe 12.
+  duvar: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 12, minHeight: 44 },
   tas: { gap: 4 },
   cubuk: { height: 4, borderRadius: 2 },
   takvim: { gap: 6 },

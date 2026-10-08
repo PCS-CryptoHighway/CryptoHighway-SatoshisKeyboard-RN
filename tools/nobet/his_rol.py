@@ -409,7 +409,7 @@ TUM = {
     "src/sk/ekranlar/sefer/bilesen.tsx": {"dinamik": 1},
     "src/sk/ekranlar/sezon/EtkinlikDetayEkrani.tsx": {"light": 1},
     "src/sk/ekranlar/sezon/EtkinlikTakvimiEkrani.tsx": {"light": 2},
-    "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx": {"light": 3, "uyari": 1},
+    "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx": {"light": 4, "uyari": 1},  # + misafir kartı (iOS guestRewardNotice hapticFeedback(), Blok 94)
     "src/sk/ekranlar/sezon/PaketRafi.tsx": {"light": 1, "uyari": 1},
     "src/sk/ekranlar/sezon/depo.ts": {"heavy": 4, "uyari": 1},
     "src/sk/ekranlar/sezon/detay.ts": {"uyari": 1},

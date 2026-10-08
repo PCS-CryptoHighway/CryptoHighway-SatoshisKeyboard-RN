@@ -29,6 +29,7 @@ import { tT } from '../../../../sk/terminal/dil';
 import { fx } from '../../../../sk/fx/fx';
 import { yolYurut } from '../../../../sk/kabuk/yol';
 import { SkHesapBaglaSheet } from '../../../../sk/hesap/SkHesapBaglaSheet';
+import { SezonIkon, saydam } from '../../../../sk/ekranlar/sezon/parcalar';
 import { Icon } from '../../../../components/Icon';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
 import { baglamaGerekli, gorevlerAcik, useQuestDurumu } from '../../../../store/questStore';
@@ -80,11 +81,12 @@ const OdulDuvari: React.FC<{ r: RenkFn }> = ({ r }) => {
         fx.his('light');
         ac();
       }}
-      style={({ pressed }) => [s.duvar, { borderColor: amber, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+      // iOS `SKOdulDuvari`: `ScaleButtonStyle` (0.95) · çerçeve amber %60 · ikon · tek metin · ›.
+      style={({ pressed }) => [s.duvar, { borderColor: saydam(amber, 0.6), transform: [{ scale: pressed ? 0.95 : 1 }] }]}
     >
-      <Icon name="warning" size={14} color={amber} />
+      <SezonIkon ad="person.crop.circle.badge.exclamationmark" boy={14} renk={amber} />
       <Text style={[s.duvarYazi, { color: amber }]}>{tT('sk.terminal.hata.hesapBagla')}</Text>
-      <Icon name="right" size={10} color={amber} />
+      <SezonIkon ad="chevron.right" boy={10} renk={amber} />
     </Pressable>
   );
 };

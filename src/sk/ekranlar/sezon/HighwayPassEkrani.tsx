@@ -10,8 +10,8 @@
  * iOS'tan bilinçli farklar (ölçüldü, DURUM'da):
  *   · Kuşanılan doktrin RN'de yok → `RoadLedgerLine`, `DoctrineAtmosphere`
  *     iOS'un "doktrin yoksa çizilmez" dalında.
- *   · Hesap bağlama akışı RN'de yok → misafir uyarısı çizilir, "LINK ACCOUNT"
- *     düğmesi çizilmez (gidecek yeri olmayan düğme = ölü düğme).
+ *   · (Blok 94'te kapandı) Misafir uyarısı iOS `guestRewardNotice` gibi dokunulur:
+ *     light his → KARAR 36 hesap bağlama sheet'i (`SkHesapBaglaSheet`), "LINK ACCOUNT".
  *   · Premium fiyatı Play ürününden okunamıyor (A-16'nın paket kataloğu) →
  *     iOS'un fiyatsız başlığı (`pass.unlockPremium`).
  */
@@ -22,6 +22,7 @@ import { useFlag } from '../../../store/flagsStore';
 import { his } from '../../kabuk/his';
 import { yolEkraniVarMi, yolYurut } from '../../kabuk/yol';
 import { sT, sezonDili } from './dil';
+import { tT } from '../../terminal/dil';
 import { hms, kalanSaniye, kesin, ledger, sezonBasligi, sonPencereMi, ZERO_LAW } from './bicim';
 import { duyur } from './kutlama';
 import { HEPSI, useSezonDeposu } from './depo';
@@ -144,10 +145,25 @@ const Baslik: React.FC<{ season: SezonBilgisi; progress: SezonIlerlemesi; sonPen
 
 // ── Misafir · CTA · Arşiv ───────────────────────────────────────────────
 
-const MisafirUyarisi: React.FC<{ r: SezonRenkleri }> = ({ r }) => (
-  <View
+/**
+ * iOS `HighwayPassView.guestRewardNotice` (GEREK-1076 · KARAR 53 e): misafire ÖNCEDEN
+ * söylenir ve kart DOKUNULUR — `hapticFeedback()` (.light) → `.presentAccountLink`
+ * "season" (KARAR 36 sheet'i; burada sayfanın `SkHesapBaglaSheet`i). Gövde ödül
+ * duvarının tek metni (Server aynası `sk.terminal.hata.hesapBagla`) + LINK ACCOUNT + ›.
+ * iOS `.buttonStyle(.plain)`: ölçek yok, basışta sistem sönümü (saydamlık).
+ */
+const MisafirUyarisi: React.FC<{ r: SezonRenkleri; baglaAc: () => void }> = ({ r, baglaAc }) => (
+  <Pressable
     testID="pass-misafir"
-    style={[s.kartYatay, { backgroundColor: saydam(r.amber, 0.07), borderColor: saydam(r.amber, 0.28) }]}
+    accessibilityRole="button"
+    onPress={() => {
+      his('light');
+      baglaAc();
+    }}
+    style={({ pressed }) => [
+      s.kartYatay,
+      { backgroundColor: saydam(r.amber, 0.07), borderColor: saydam(r.amber, 0.28), opacity: pressed ? MISAFIR_BASIS_SAYDAMLIGI : 1 },
+    ]}
   >
     <SezonIkon ad="person.crop.circle.badge.exclamationmark" boy={14} renk={r.amber} />
     <View style={s.esnek}>
@@ -155,11 +171,18 @@ const MisafirUyarisi: React.FC<{ r: SezonRenkleri }> = ({ r }) => (
         {sT('season.guest.notice.title', 'THE CLIMB COUNTS')}
       </SezonYazi>
       <SezonYazi renk={saydam(r.metin, 0.85)} boy={11}>
-        {sT('season.guest.notice.body', '')}
+        {tT('sk.terminal.hata.hesapBagla')}
       </SezonYazi>
     </View>
-  </View>
+    <SezonYazi rol="eylem" renk={r.amber}>
+      {sT('season.guest.notice.cta', 'LINK ACCOUNT')}
+    </SezonYazi>
+    <SezonIkon ad="chevron.right" boy={10} renk={saydam(r.amber, 0.7)} />
+  </Pressable>
 );
+
+/** iOS `.plain` basış sönümü — sistem değeri; iOS kaynağında sayı yok (ölçülemedi), RN yaklaşık değer. */
+const MISAFIR_BASIS_SAYDAMLIGI = 0.7;
 
 const PremiumCta: React.FC<{ sonPencere: boolean; r: SezonRenkleri; navigation: NavigationProp<any> }> = ({
   sonPencere,
@@ -550,7 +573,7 @@ export const HighwayPassEkrani: React.FC = () => {
     govde = (
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.govde} testID="pass-icerik">
         <Baslik season={season} progress={progress} sonPencere={sonPencere} r={r} />
-        {misafirUyarisi(ev) ? <MisafirUyarisi r={r} /> : null}
+        {misafirUyarisi(ev) ? <MisafirUyarisi r={r} baglaAc={baglaAc} /> : null}
         {premiumCtaGorunur(season, progress) ? <PremiumCta sonPencere={sonPencere} r={r} navigation={navigation} /> : null}
         {tiers.some(toplanabilirMi) ? (
           <GradyanDugme
