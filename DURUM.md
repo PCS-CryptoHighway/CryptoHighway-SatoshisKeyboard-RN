@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-paket-113 — ⓘ ← Server 105/113 + paket adı/oran (KARAR 82) + forge reddi (KARAR 83) + Legend gerekçesi (KARAR 84) + TR sayı eki ← iOS 117 (dal `sk-rn-paket-113` ← `sk-rn-gunluk-sahne` b39a24f (Blok 115), worktree `RN-paket-113`, `node_modules` APFS klonu; Server `Server-tr-paket-forge` b59befa4; Opus 5.5 · High; orkestra local_8d536373; **Blok 120**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ✓ ⓘ aynası ← Server 113 (⊇ 105):** kırmızı önce: Server `Server-tr-paket-forge` ortamında `sk_kabuk_sozlesme` **🔴 1** (`bilgi-ayna.mjs` AYNA.json + legend · packs · vote · wallet EN+TR 8 dosya; Blok 115'in ölçtüğü kırmızı) → `SK_AYNA_SERVER=../Server-tr-paket-forge node tools/sk-kabuk/bilgi-ayna.mjs` → 🟢 (ⓘ kesirli KEYS 4 hane, KARAR 79: `0.21` → `0.2100`, `0.01` → `0.0100`, `1.5` → `1.5000` …; tam tutar ve "~" değişmedi). Terminal ⓘ aynası Server ref `75524aee` → `b59befa4`: terminal · perps · token ⓘ ve `perps.rules.ts` 101'den beri aynı (diff 0), değişen yalnız köken satırı + manifest; `--dogrula` 🟢 11 dosya.
+
 ## 2026-10-09 · RN-gunluk-sahne — Daily Return (b): sahne + takvim + sayaç + otomatik açılış (iOS ref **ebcd7751** = `IOS-ayna-104` · Server `/daily-return/*` **67f42daf** = `Server-keys-hane`; dal `sk-rn-gunluk-sahne` ← `sk-rn-boards` 3f0f314 (Blok 110, Daily Return (a) dahil), worktree `RN-gunluk-sahne`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_8d536373; **Blok 115**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm (adım 1) — iOS ebcd7751 ile RN (a) arasındaki fark:**

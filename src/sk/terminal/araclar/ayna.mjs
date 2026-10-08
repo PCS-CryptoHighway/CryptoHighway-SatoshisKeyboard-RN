@@ -34,7 +34,7 @@ const MASA = resolve(TERMINAL, '..', '..', '..', '..');
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
   ios: { repo: resolve(MASA, 'IOS'), ref: 'b6ae46b1' }, // RN Blok 108: iOS Blok 102 (dil farkı 0)
-  server: { repo: resolve(MASA, 'Server'), ref: '75524aee' }, // RN Blok 108: Server Blok 101 ⓘ (TR TP/SL 58 c)
+  server: { repo: resolve(MASA, 'Server'), ref: 'b59befa4' }, // RN Blok 120: Server Blok 113 (⊇ 105 ⊇ 104 ⊇ 101; terminal · perps · token ⓘ ve perps.rules 101'den beri aynı)
 };
 
 const DOGRULA = process.argv.includes('--dogrula');
