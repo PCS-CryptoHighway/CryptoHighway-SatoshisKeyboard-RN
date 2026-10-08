@@ -1,3 +1,5 @@
+import i18n from '../../../../localization/i18n';
+import { useTranslation } from 'react-i18next';
 import React, { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { LimitExpiryPreset } from '../../../TerminalScreen/store/terminalStore';
@@ -5,23 +7,30 @@ import useStyles from './styles';
 
 interface ExpiryMenuItem {
   key: LimitExpiryPreset;
-  label: string;
+  labelKey:
+    | 'limitOrder.never'
+    | 'limitOrder.expiry10m'
+    | 'limitOrder.expiry1h'
+    | 'limitOrder.expiry1d'
+    | 'limitOrder.expiry3d'
+    | 'limitOrder.expiry7d'
+    | 'limitOrder.expiryCustom';
 }
 
 const MENU_ITEMS: ExpiryMenuItem[] = [
-  { key: 'never', label: 'Never' },
-  { key: '10m', label: '10 Minutes' },
-  { key: '1h', label: '1 Hour' },
-  { key: '1d', label: '1 Day' },
-  { key: '3d', label: '3 Days' },
-  { key: '7d', label: '7 Days' },
-  { key: 'custom', label: 'Custom' },
+  { key: 'never', labelKey: 'limitOrder.never' },
+  { key: '10m', labelKey: 'limitOrder.expiry10m' },
+  { key: '1h', labelKey: 'limitOrder.expiry1h' },
+  { key: '1d', labelKey: 'limitOrder.expiry1d' },
+  { key: '3d', labelKey: 'limitOrder.expiry3d' },
+  { key: '7d', labelKey: 'limitOrder.expiry7d' },
+  { key: 'custom', labelKey: 'limitOrder.expiryCustom' },
 ];
 
 /** Human-readable label for a given preset key */
 export const getExpiryLabel = (preset: LimitExpiryPreset): string => {
   const item = MENU_ITEMS.find(m => m.key === preset);
-  return item?.label ?? 'Never';
+  return i18n.t(item?.labelKey ?? 'limitOrder.never');
 };
 
 interface ExpiryDropdownProps {
@@ -38,6 +47,7 @@ const ExpiryDropdown = ({
   onClose,
 }: ExpiryDropdownProps) => {
   const styles = useStyles();
+  const { t } = useTranslation();
   const handleSelect = useCallback(
     (key: LimitExpiryPreset) => {
       onSelect(key);
@@ -67,7 +77,7 @@ const ExpiryDropdown = ({
                   isSelected && styles.menuItemTextSelected,
                 ]}
               >
-                {item.label}
+                {t(item.labelKey)}
               </Text>
             </Pressable>
           );

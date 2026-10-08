@@ -562,7 +562,20 @@
         "title": "Trade Geçmişi Yok",
         "description": "Tamamlanan trade işlemleriniz burada görünecek."
       },
-      "error": "Yüklenemedi. Tekrar denemek için dokunun."
+      "error": "Yüklenemedi. Tekrar denemek için dokunun.",
+      "noData": {
+        "title": "Veri Yok",
+        "description": "Gösterilecek bir şey yok."
+      }
+    },
+    "action": {
+      "topUp": "Yükle",
+      "insufficientUsdTitle": "Yetersiz USD",
+      "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinizde {{balance}} GOLD var.",
+      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyeniz yetersiz. Elinizde sanal ${{balance}} var. Sanal $ satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
+      "harvestMessage": "{{harvested}} pozisyon için sanal ${{profit}} kâr hasatı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
+      "harvestPrompt": "Açık pozisyonlar şimdi hasat edilsin mi?",
+      "noProfits": "Hasat edilecek kâr yok."
     }
   },
   "bullBear": {
@@ -1068,7 +1081,31 @@
       "description": "Tahmini Toplam Değer",
       "todayPnl": "Günlük PNL"
     },
-    "playMoney": "Oyun Parası"
+    "playMoney": "Oyun Parası",
+    "totalBalance": "Toplam Bakiye",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "openPositions": "Açık Pozisyonlar",
+    "noOpenPositions": "Henüz açık pozisyon yok",
+    "hide": "Gizle",
+    "show": "Göster",
+    "itemCount": "{{count}} adet",
+    "ownedItems": "Sahip Olduğunuz Item'ler",
+    "noItems": "Henüz item yok",
+    "barbell": {
+      "notActive": "Barbell Strategy aktif değil",
+      "disableConfirm": "Barbell Strategy'yi kapatmak açık market pozisyonlarınızı otomatik kapatacaktır. Devam etmek istiyor musunuz?",
+      "whatTitle": "Barbell Strategy nedir?",
+      "whyTitle": "CryptoHighway bunu neden kullanıyor?",
+      "howTitle": "Nasıl çalışır?",
+      "learnTitle": "Ne öğreneceksin?",
+      "realTitle": "Gerçek dünya uygulaması",
+      "whatBody": "Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır.",
+      "whyBody": "Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
+      "howBody": "Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır.",
+      "learnBody": "• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
+      "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi gerçek piyasa koşullarında, gerçek bakiyeyle ama kontrollü risk altında deneyimleme fırsatı sunar."
+    }
   },
   "coinList": {
     "filters": {
@@ -1289,7 +1326,16 @@
     "orderSummary": "Emir Özeti",
     "triggerWhen": "Tetikleme Zamanı",
     "save": "Kaydet",
-    "clear": "Temizle"
+    "clear": "Temizle",
+    "expiry10m": "10 Dakika",
+    "expiry1h": "1 Saat",
+    "expiry1d": "1 Gün",
+    "expiry3d": "3 Gün",
+    "expiry7d": "7 Gün",
+    "expiryCustom": "Özel",
+    "unitDays": "gün",
+    "unitHours": "sa",
+    "unitMin": "dk"
   },
   "pnlAnalysis": {
     "title": "PNL Analizi",
@@ -1344,7 +1390,27 @@
     "closePosition": "Pozisyonu Kapat",
     "closePositionConfirm": "Bu pozisyonu kapatmak istediğinizden emin misiniz?",
     "cancelOrder": "Emri İptal Et",
-    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?"
+    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?",
+    "netValue": "Net Değer",
+    "estimatedLiqPrice": "Tahmini Lik. Fiyatı",
+    "closedAt": "Kapanış Zamanı",
+    "sizeWithLeverage": "Boyut {{leverage}}x",
+    "tpPrice": "TP Fiyatı",
+    "slPrice": "SL Fiyatı",
+    "harvested": "Hasat Edildi",
+    "spotHold": "SPOT Tutma",
+    "closeReasons": {
+      "manual": "Manuel",
+      "liquidation": "Likidasyon",
+      "stopLoss": "Zarar Durdur",
+      "takeProfit": "Kâr Al"
+    },
+    "share": {
+      "history": "{{symbol}} {{side}} {{leverage}}x\nGiriş: {{entry}} → Kapanış: {{close}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}",
+      "order": "{{symbol}} {{side}} {{leverage}}x\nLimit: {{limit}}\nBoyut: {{size}}",
+      "position": "{{symbol}} {{side}} {{leverage}}x\nGiriş: {{entry}} | İşaret: {{mark}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}",
+      "signal": "{{symbol}} SPOT Tutma\nGiriş: {{entry}} | Güncel: {{current}}\nPnL: {{pnl}} ({{percent}})\nBoyut: {{size}}"
+    }
   },
   "iap": {
     "success": {
@@ -1469,5 +1535,52 @@
       "status": "Durum: {{status}}.",
       "note": "Not: {{note}}"
     }
+  },
+  "tpSl": {
+    "title": "TP/SL (Giriş: {{price}})",
+    "takeProfit": "Kâr Al",
+    "stopLoss": "Zarar Durdur",
+    "tpAboveEntryLong": "LONG için TP, giriş fiyatından yüksek olmalı.",
+    "tpBelowEntryShort": "SHORT için TP, giriş fiyatından düşük olmalı.",
+    "slBelowEntryLong": "LONG için SL, giriş fiyatından düşük olmalı.",
+    "slAboveEntryShort": "SHORT için SL, giriş fiyatından yüksek olmalı.",
+    "updateFailed": "TP/SL güncellenemedi"
+  },
+  "createOrder": {
+    "leverage": "Kaldıraç",
+    "margin": "Marjin",
+    "balance": "Bakiye: {{balance}} USD",
+    "positionSize": "Pozisyon Boyutu",
+    "assetAmount": "{{asset}} Miktarı",
+    "marketPrice": "Piyasa Fiyatı",
+    "openLong": "Long Aç",
+    "openShort": "Short Aç",
+    "insufficientGoldMessage": "Bu pozisyonu {{leverage}}x kaldıraçla açmak için {{required}} GOLD gerekiyor.\n\nElinizde: {{current}} GOLD\nEksik: {{missing}} GOLD"
+  },
+  "coinCard": {
+    "volume": "Hacim: {{value}}"
+  },
+  "symbolStats": {
+    "vol24h": "24sa Hacim",
+    "high24h": "24sa Yüksek",
+    "low24h": "24sa Düşük"
+  },
+  "upnlBar": {
+    "openCount": "{{count}} açık"
+  },
+  "cryptoContent": {
+    "barbellRequired": {
+      "title": "Barbell Strategy Gerekli",
+      "description": "CryptoMarket'te pozisyon açmak için Wallet'ından Barbell Strategy'yi etkinleştir.",
+      "goToWallet": "Wallet'a Git"
+    }
+  },
+  "realizeSheet": {
+    "title": "Tüm Pozisyonları Kapat",
+    "openPositions": "Açık Pozisyonlar",
+    "unrealizedPnl": "Unrealized PNL",
+    "explanationOne": "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
+    "explanationOther": "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
+    "confirm": "Evet, Tümünü Kapat"
   }
 }

@@ -68,22 +68,22 @@ export const TpSlBody: React.FC<Props> = ({
 
     if (!isNaN(tp)) {
       if (side === 'LONG' && tp <= entryPrice) {
-        setError('TP must be higher than entry price for LONG.');
+        setError(t('tpSl.tpAboveEntryLong'));
         return false;
       }
       if (side === 'SHORT' && tp >= entryPrice) {
-        setError('TP must be lower than entry price for SHORT.');
+        setError(t('tpSl.tpBelowEntryShort'));
         return false;
       }
     }
 
     if (!isNaN(sl)) {
       if (side === 'LONG' && sl >= entryPrice) {
-        setError('SL must be lower than entry price for LONG.');
+        setError(t('tpSl.slBelowEntryLong'));
         return false;
       }
       if (side === 'SHORT' && sl <= entryPrice) {
-        setError('SL must be higher than entry price for SHORT.');
+        setError(t('tpSl.slAboveEntryShort'));
         return false;
       }
     }
@@ -112,7 +112,7 @@ export const TpSlBody: React.FC<Props> = ({
       SheetAPI.close(id);
     } catch (err) {
       console.error('TP/SL Update Failed', err);
-      setError('Failed to update TP/SL');
+      setError(t('tpSl.updateFailed'));
     }
   };
 
@@ -128,7 +128,7 @@ export const TpSlBody: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <Text style={[styles.title, { color: theme.colors.onBackground }]}>
-        TP/SL (Entry: {entryPrice})
+        {t('tpSl.title', { price: entryPrice })}
       </Text>
 
       {error && (
@@ -140,7 +140,7 @@ export const TpSlBody: React.FC<Props> = ({
       <View style={styles.row}>
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: theme.colors.text.muted }]}>
-            Take Profit
+            {t('tpSl.takeProfit')}
           </Text>
           <View
             style={[
@@ -167,7 +167,7 @@ export const TpSlBody: React.FC<Props> = ({
 
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: theme.colors.text.muted }]}>
-            Stop Loss
+            {t('tpSl.stopLoss')}
           </Text>
           <View
             style={[
@@ -200,7 +200,7 @@ export const TpSlBody: React.FC<Props> = ({
           <Text
             style={[styles.buttonText, { color: theme.colors.onBackground }]}
           >
-            Cancel
+            {t('common.cancel')}
           </Text>
         </TouchableOpacity>
 
@@ -223,7 +223,7 @@ export const TpSlBody: React.FC<Props> = ({
             <Text
               style={[styles.buttonText, { color: theme.colors.background }]}
             >
-              Save
+              {t('common.save')}
             </Text>
           )}
         </TouchableOpacity>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useBaseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { CurrentPriceRow } from './CurrentPriceRow';
@@ -45,10 +46,17 @@ export const OrderUpperBody: React.FC<OrderUpperBodyProps> = ({
   marginUsd,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
-      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
+      <InfoRow
+        label={t('tradeCards.size')}
+        value={'$' + formatSmartPrice(size)}
+      />
+      <InfoRow
+        label={t('tradeCards.netValue')}
+        value={'$' + formatSmartPrice(marginUsd)}
+      />
     </View>
   );
 };
@@ -67,23 +75,24 @@ export const OrderLowerBody: React.FC<OrderLowerBodyProps> = ({
   symbol,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Limit Price" value={'$' + formatSmartPrice(entryPrice)} />
+      <InfoRow label={t('tradeCards.limitPrice')} value={'$' + formatSmartPrice(entryPrice)} />
       <CurrentPriceRow
-        label="Current Price"
+        label={t('tradeCards.currentPrice')}
         symbol={symbol}
         initialPrice={formatSmartPrice(entryPrice)}
       />
       {takeProfitPrice && (
         <InfoRow
-          label="TP Price"
+          label={t('tradeCards.tpPrice')}
           value={'$' + formatSmartPrice(takeProfitPrice)}
         />
       )}
       {stopLossPrice && (
         <InfoRow
-          label="SL Price"
+          label={t('tradeCards.slPrice')}
           value={'$' + formatSmartPrice(stopLossPrice)}
         />
       )}

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
@@ -137,13 +138,14 @@ export const Footer = ({
   onPressClose: () => void;
 }) => {
   const isSpot = leverage === 1;
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   return (
     <View style={styles.footerRow}>
       <View style={styles.leverageContainer}>
         <Text style={[styles.leverage, { color: r('metin', K.white2) }]}>
-          {isSpot ? 'SPOT' : `${leverage}X`}
+          {isSpot ? 'SPOT' : `${leverage}x`}
         </Text>
       </View>
       {/* Bekleyen emre TP/SL sunucuda yok (A-1: `editOrderHandler` gövdeyi
@@ -167,7 +169,9 @@ export const Footer = ({
             },
           ]}
         >
-          {isOrder ? 'Cancel Order' : 'Close Position'}
+          {isOrder
+            ? t('tradeCards.cancelOrder')
+            : t('tradeCards.closePosition')}
         </Text>
       </Pressable>
     </View>

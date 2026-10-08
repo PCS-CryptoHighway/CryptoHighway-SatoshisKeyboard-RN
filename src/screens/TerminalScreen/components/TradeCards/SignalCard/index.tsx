@@ -19,9 +19,16 @@ const SignalCard = ({ position }: SignalCardProps) => {
   const handleShare = useCallback(() => {
     if (!formatted) return;
     Share.share({
-      message: `${position.symbol.replace('USDT', '')} SPOT Hold\nEntry: ${formatted.entryPrice} | Current: ${formatted.currentPrice}\nPnL: ${formatted.pnlUsd} (${formatted.pnlPercent})\nSize: ${formatted.size}`,
+      message: t('share.signal', {
+        symbol: position.symbol.replace('USDT', ''),
+        entry: formatted.entryPrice,
+        current: formatted.currentPrice,
+        pnl: formatted.pnlUsd,
+        percent: formatted.pnlPercent,
+        size: formatted.size,
+      }),
     });
-  }, [position.symbol, formatted]);
+  }, [position.symbol, formatted, t]);
 
   return (
     <CardContainer>

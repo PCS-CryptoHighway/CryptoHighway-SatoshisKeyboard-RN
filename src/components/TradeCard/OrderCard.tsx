@@ -112,15 +112,16 @@ const OrderCardBody = React.memo(
     side: 'LONG' | 'SHORT';
   }) => {
     const { theme } = useTheme();
+    const { t } = useTranslation();
     return (
       <View style={styles.bodyContainer}>
         <InfoRow
-          label="Size"
+          label={t('tradeCards.size')}
           value={'$' + formatNumberShort(size)}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Net Value"
+          label={t('tradeCards.netValue')}
           value={'$' + formatNumberShort(netValue)}
           color={'yellow'}
         />
@@ -130,12 +131,12 @@ const OrderCardBody = React.memo(
           color={theme.colors.onBackground}
         />
         <CurrentPriceRow
-          label="Current Price"
+          label={t('tradeCards.currentPrice')}
           symbol={symbol}
           initialPrice={limit}
         />
         <InfoRow
-          label="Estimated Liq. Price"
+          label={t('tradeCards.estimatedLiqPrice')}
           value={estimatedLiqPrice}
           color={theme.colors.secondary}
         />

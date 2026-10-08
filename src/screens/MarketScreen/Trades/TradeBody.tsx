@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useBaseTradeCardStyles, InfoRow } from './BaseTradeCard';
 import { formatSmartPrice } from '../../../utils/formatter';
@@ -48,13 +49,17 @@ export const TradeUpperBody: React.FC<TradeUpperBodyProps> = ({
   leverage,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
   return (
     <View style={baseTradeCardStyles.block}>
       <InfoRow
-        label={'Size ' + leverage + 'X'}
+        label={t('tradeCards.sizeWithLeverage', { leverage })}
         value={'$' + formatSmartPrice(size)}
       />
-      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
+      <InfoRow
+        label={t('tradeCards.netValue')}
+        value={'$' + formatSmartPrice(marginUsd)}
+      />
     </View>
   );
 };
@@ -73,12 +78,28 @@ export const TradeLowerBody: React.FC<TradeLowerBodyProps> = ({
   closeReason,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
+  const closeReasonLabels: Record<string, string> = {
+    MANUAL: t('tradeCards.closeReasons.manual'),
+    LIQUIDATION: t('tradeCards.closeReasons.liquidation'),
+    STOP_LOSS: t('tradeCards.closeReasons.stopLoss'),
+    TAKE_PROFIT: t('tradeCards.closeReasons.takeProfit'),
+  };
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />
-      <InfoRow label="Close Price" value={'$' + formatSmartPrice(closePrice)} />
-      <InfoRow label="Close Reason" value={closeReason} />
-      <InfoRow label="Closed At" value={closedAt} />
+      <InfoRow
+        label={t('tradeCards.entryPrice')}
+        value={'$' + formatSmartPrice(entryPrice)}
+      />
+      <InfoRow
+        label={t('tradeCards.closePrice')}
+        value={'$' + formatSmartPrice(closePrice)}
+      />
+      <InfoRow
+        label={t('tradeCards.closeReason')}
+        value={closeReasonLabels[closeReason] ?? closeReason}
+      />
+      <InfoRow label={t('tradeCards.closedAt')} value={closedAt} />
     </View>
   );
 };

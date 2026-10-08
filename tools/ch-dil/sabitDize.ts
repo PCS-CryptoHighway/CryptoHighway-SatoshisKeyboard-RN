@@ -75,7 +75,7 @@ const kanonikMi = (s: string) => {
   const t = s.trim();
   if (KANONIK.has(t)) return true;
   // emoji/simge/sayı + kanonik terim ("🏆 MR LEADERBOARD" değil; "⚡ CPS" evet)
-  const kelime = t.replace(/[^\p{L}\s/]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const kelime = t.replace(/[^\p{L}\s/]/gu, ' ').trim().split(/\s+/).filter(k => /\p{L}/u.test(k));
   return kelime.length > 0 && kelime.every(k => KANONIK.has(k));
 };
 

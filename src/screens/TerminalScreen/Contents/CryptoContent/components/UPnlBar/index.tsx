@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import {
   Pressable,
@@ -46,6 +47,7 @@ interface UPnlBarProps {
 }
 
 const UPnlBar = ({ onPress }: UPnlBarProps) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const { unrealizedPnlUsd, hasPositions } = useUnrealizedPnl();
@@ -77,7 +79,9 @@ const UPnlBar = ({ onPress }: UPnlBarProps) => {
         {formatPnl(pnl)}
       </Text>
       <View style={styles.spacer} />
-      <Text style={styles.openCount}>{openCount} open</Text>
+      <Text style={styles.openCount}>
+        {t('upnlBar.openCount', { count: openCount })}
+      </Text>
       <Text style={styles.chevron}>›</Text>
     </Pressable>
   );

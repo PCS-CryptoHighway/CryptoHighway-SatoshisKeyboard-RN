@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { InfoRow, useBaseTradeCardStyles } from './BaseTradeCard';
 import { CurrentPriceRow } from './CurrentPriceRow';
@@ -51,10 +52,17 @@ export const PositionUpperBody: React.FC<PositionUpperBodyProps> = ({
   marginUsd,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Size" value={'$' + formatSmartPrice(size)} />
-      <InfoRow label="Net Value" value={'$' + formatSmartPrice(marginUsd)} />
+      <InfoRow
+        label={t('tradeCards.size')}
+        value={'$' + formatSmartPrice(size)}
+      />
+      <InfoRow
+        label={t('tradeCards.netValue')}
+        value={'$' + formatSmartPrice(marginUsd)}
+      />
     </View>
   );
 };
@@ -77,31 +85,35 @@ export const PositionLowerBody: React.FC<PositionLowerBodyProps> = ({
   harvested,
 }) => {
   const baseTradeCardStyles = useBaseTradeCardStyles();
+  const { t } = useTranslation();
   return (
     <View style={baseTradeCardStyles.block}>
-      <InfoRow label="Entry Price" value={'$' + formatSmartPrice(entryPrice)} />
+      <InfoRow
+        label={t('tradeCards.entryPrice')}
+        value={'$' + formatSmartPrice(entryPrice)}
+      />
       <CurrentPriceRow
-        label="Current Price"
+        label={t('tradeCards.currentPrice')}
         symbol={symbol}
         initialPrice={formatSmartPrice(entryPrice)}
       />
       <InfoRow
-        label="Liq. Price"
+        label={t('tradeCards.liqPrice')}
         value={'$' + formatSmartPrice(liqudationPrice)}
       />
       {takeProfitPrice && (
         <InfoRow
-          label="TP Price"
+          label={t('tradeCards.tpPrice')}
           value={'$' + formatSmartPrice(takeProfitPrice)}
         />
       )}
       {stopLossPrice && (
         <InfoRow
-          label="SL Price"
+          label={t('tradeCards.slPrice')}
           value={'$' + formatSmartPrice(stopLossPrice)}
         />
       )}
-      {harvested && <InfoRow label="Harvested" value={''} />}
+      {harvested && <InfoRow label={t('tradeCards.harvested')} value={''} />}
     </View>
   );
 };

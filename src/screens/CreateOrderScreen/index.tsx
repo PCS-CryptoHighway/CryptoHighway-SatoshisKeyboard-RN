@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -32,6 +33,7 @@ type CreateOrderRouteProp = RouteProp<MainStackParamList, 'CreateOrderScreen'>;
 const CreateOrderScreen = () => {
   const r = useRenk();
   const styles = useStyles();
+  const { t } = useTranslation();
   const { top, bottom } = useSafeAreaInsets();
   const { params } = useRoute<CreateOrderRouteProp>();
   const { symbol, initialSide } = params;
@@ -151,7 +153,7 @@ const CreateOrderScreen = () => {
             <ActivityIndicator color={r('metin', K.white)} />
           ) : (
             <Text style={styles.submitLabel}>
-              {isLong ? 'Open Long' : 'Open Short'}
+              {isLong ? t('createOrder.openLong') : t('createOrder.openShort')}
             </Text>
           )}
         </Pressable>

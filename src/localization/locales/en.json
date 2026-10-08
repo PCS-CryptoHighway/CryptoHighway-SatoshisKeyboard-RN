@@ -526,7 +526,20 @@
         "title": "No Trade History",
         "description": "Your completed trades will appear here."
       },
-      "error": "Failed to load. Tap to retry."
+      "error": "Failed to load. Tap to retry.",
+      "noData": {
+        "title": "No Data",
+        "description": "Nothing to display."
+      }
+    },
+    "action": {
+      "topUp": "Top Up",
+      "insufficientUsdTitle": "Insufficient USD",
+      "insufficientGoldMessage": "You need {{needed}} GOLD to execute this action. You have {{balance}} GOLD.",
+      "insufficientUsdMessage": "Insufficient virtual $ balance to open this position. You have {{balance}} virtual $. Virtual $ is never sold; it comes free from play rewards, the Daily Streak, the Daily Operation and rewarded ads where offered.",
+      "harvestMessage": "Harvest {{harvested}} positions for {{profit}} virtual $ profit. Fee: {{gold}} GOLD. Proceed?",
+      "harvestPrompt": "Harvest open positions now?",
+      "noProfits": "No profits available."
     }
   },
   "bullBear": {
@@ -1032,7 +1045,31 @@
       "description": "Est. Total Value",
       "todayPnl": "Today PNL"
     },
-    "playMoney": "Play Money"
+    "playMoney": "Play Money",
+    "totalBalance": "Total Balance",
+    "active": "Active",
+    "inactive": "Inactive",
+    "openPositions": "Open Positions",
+    "noOpenPositions": "No open positions yet",
+    "hide": "Hide",
+    "show": "Show",
+    "itemCount": "{{count}} pcs",
+    "ownedItems": "Your Items",
+    "noItems": "No items yet",
+    "barbell": {
+      "notActive": "Barbell Strategy is not active",
+      "disableConfirm": "Turning off Barbell Strategy will automatically close your open market positions. Do you want to continue?",
+      "whatTitle": "What is Barbell Strategy?",
+      "whyTitle": "Why Does CryptoHighway Use It?",
+      "howTitle": "How Does It Work?",
+      "learnTitle": "What Will You Learn?",
+      "realTitle": "Real-World Application",
+      "whatBody": "Inspired by Nassim Nicholas Taleb's well-known investment philosophy, Barbell Strategy keeps the vast majority of your portfolio in ultra-safe assets while putting a small slice into aggressive, high-return opportunities.\n\nIn CryptoHighway, 90% of your balance stays in the Terminal (signal following), and only 10% is used to open your own positions in CryptoMarket.",
+      "whyBody": "The most common mistake new traders make is putting all their capital into a single trade. Barbell Strategy structurally prevents this risk.\n\nEven with manual trading on, your risk limit can never exceed 10% of your total balance — so you are protected from big losses while you learn.",
+      "howBody": "Toggle ON → You can open Long/Short positions in CryptoMarket, but only up to 10% of your total balance.\n\nToggle OFF → Only Terminal (Signal Follow) mode is active, with automatic signal following. Your open market positions are closed safely.",
+      "learnBody": "• Risk Management: You learn to calculate how much you can risk on each trade.\n\n• Position Sizing: You experience catching big moves with small positions.\n\n• Emotional Control: Trading with limited capital breaks the habit of panic selling and buying.\n\n• Asymmetric Returns: You put the principle of small losses, big gains into practice.",
+      "realBody": "Barbell Strategy is not limited to crypto. Ray Dalio's All-Weather portfolio and Warren Buffett's cash-plus-concentrated-bets strategy are all built on the same logic.\n\nCryptoHighway gives you the chance to experience this strategy in live market conditions, with your Virtual $ balance and under controlled risk."
+    }
   },
   "coinList": {
     "filters": {
@@ -1253,7 +1290,16 @@
     "orderSummary": "Order Summary",
     "triggerWhen": "Trigger When",
     "save": "Save",
-    "clear": "Clear"
+    "clear": "Clear",
+    "expiry10m": "10 Minutes",
+    "expiry1h": "1 Hour",
+    "expiry1d": "1 Day",
+    "expiry3d": "3 Days",
+    "expiry7d": "7 Days",
+    "expiryCustom": "Custom",
+    "unitDays": "days",
+    "unitHours": "hours",
+    "unitMin": "min"
   },
   "lastTransaction": {
     "title": "History",
@@ -1344,7 +1390,27 @@
     "closePosition": "Close Position",
     "closePositionConfirm": "Are you sure you want to close this position?",
     "cancelOrder": "Cancel Order",
-    "cancelOrderConfirm": "Are you sure you want to cancel this order?"
+    "cancelOrderConfirm": "Are you sure you want to cancel this order?",
+    "netValue": "Net Value",
+    "estimatedLiqPrice": "Estimated Liq. Price",
+    "closedAt": "Closed At",
+    "sizeWithLeverage": "Size {{leverage}}x",
+    "tpPrice": "TP Price",
+    "slPrice": "SL Price",
+    "harvested": "Harvested",
+    "spotHold": "SPOT Hold",
+    "closeReasons": {
+      "manual": "Manual",
+      "liquidation": "Liquidation",
+      "stopLoss": "Stop Loss",
+      "takeProfit": "Take Profit"
+    },
+    "share": {
+      "history": "{{symbol}} {{side}} {{leverage}}x\nEntry: {{entry}} → Close: {{close}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}",
+      "order": "{{symbol}} {{side}} {{leverage}}x\nLimit: {{limit}}\nSize: {{size}}",
+      "position": "{{symbol}} {{side}} {{leverage}}x\nEntry: {{entry}} | Mark: {{mark}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}",
+      "signal": "{{symbol}} SPOT Hold\nEntry: {{entry}} | Current: {{current}}\nPnL: {{pnl}} ({{percent}})\nSize: {{size}}"
+    }
   },
   "iap": {
     "success": {
@@ -1469,5 +1535,52 @@
       "status": "Status: {{status}}.",
       "note": "Note: {{note}}"
     }
+  },
+  "tpSl": {
+    "title": "TP/SL (Entry: {{price}})",
+    "takeProfit": "Take Profit",
+    "stopLoss": "Stop Loss",
+    "tpAboveEntryLong": "TP must be higher than entry price for LONG.",
+    "tpBelowEntryShort": "TP must be lower than entry price for SHORT.",
+    "slBelowEntryLong": "SL must be lower than entry price for LONG.",
+    "slAboveEntryShort": "SL must be higher than entry price for SHORT.",
+    "updateFailed": "Failed to update TP/SL"
+  },
+  "createOrder": {
+    "leverage": "Leverage",
+    "margin": "Margin",
+    "balance": "Balance: {{balance}} USD",
+    "positionSize": "Position Size",
+    "assetAmount": "{{asset}} Amount",
+    "marketPrice": "Market Price",
+    "openLong": "Open Long",
+    "openShort": "Open Short",
+    "insufficientGoldMessage": "You need {{required}} GOLD to open this position at {{leverage}}x leverage.\n\nYou have: {{current}} GOLD\nMissing: {{missing}} GOLD"
+  },
+  "coinCard": {
+    "volume": "Vol: {{value}}"
+  },
+  "symbolStats": {
+    "vol24h": "24h Vol",
+    "high24h": "24h High",
+    "low24h": "24h Low"
+  },
+  "upnlBar": {
+    "openCount": "{{count}} open"
+  },
+  "cryptoContent": {
+    "barbellRequired": {
+      "title": "Barbell Strategy Required",
+      "description": "Activate Barbell Strategy from your Wallet to open positions in CryptoMarket.",
+      "goToWallet": "Go to Wallet"
+    }
+  },
+  "realizeSheet": {
+    "title": "Realize All Positions",
+    "openPositions": "Open Positions",
+    "unrealizedPnl": "Unrealized PNL",
+    "explanationOne": "This will close all {{count}} open position at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
+    "explanationOther": "This will close all {{count}} open positions at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
+    "confirm": "Yes, Realize All"
   }
 }

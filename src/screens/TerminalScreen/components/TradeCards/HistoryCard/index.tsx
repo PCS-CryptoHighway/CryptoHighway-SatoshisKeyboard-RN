@@ -27,9 +27,18 @@ const HistoryCard = ({ id }: HistoryCardProps) => {
   const handleShare = useCallback(() => {
     if (!trade || !formatted) return;
     Share.share({
-      message: `${trade.symbol} ${trade.side} ${trade.leverage}x\nEntry: ${formatted.entryPrice} → Close: ${formatted.closePrice}\nPnL: ${formatted.pnlUsd} (${formatted.pnlPercent})\nSize: ${formatted.size}`,
+      message: t('share.history', {
+        symbol: trade.symbol,
+        side: trade.side,
+        leverage: trade.leverage,
+        entry: formatted.entryPrice,
+        close: formatted.closePrice,
+        pnl: formatted.pnlUsd,
+        percent: formatted.pnlPercent,
+        size: formatted.size,
+      }),
     });
-  }, [trade, formatted]);
+  }, [trade, formatted, t]);
 
   if (isLoading || !trade || !formatted) return null;
 

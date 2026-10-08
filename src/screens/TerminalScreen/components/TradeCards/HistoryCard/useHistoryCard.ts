@@ -1,3 +1,4 @@
+import i18n from '../../../../../localization/i18n';
 import { useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ITrades } from '../../../../../services/market/market.types';
@@ -5,11 +6,19 @@ import { formatSmartPrice } from '../../../../../utils/formatter';
 import { formatNumberShort } from '../../../../../utils/price';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
-const CLOSE_REASON_LABELS: Record<string, string> = {
-  MANUAL: 'Manual',
-  LIQUIDATION: 'Liquidation',
-  STOP_LOSS: 'Stop Loss',
-  TAKE_PROFIT: 'Take Profit',
+const closeReasonLabel = (reason: string): string => {
+  switch (reason) {
+    case 'MANUAL':
+      return i18n.t('tradeCards.closeReasons.manual');
+    case 'LIQUIDATION':
+      return i18n.t('tradeCards.closeReasons.liquidation');
+    case 'STOP_LOSS':
+      return i18n.t('tradeCards.closeReasons.stopLoss');
+    case 'TAKE_PROFIT':
+      return i18n.t('tradeCards.closeReasons.takeProfit');
+    default:
+      return reason;
+  }
 };
 
 export function useHistoryCard(id: string) {
@@ -42,10 +51,10 @@ export function useHistoryCard(id: string) {
       size: '$' + formatNumberShort(trade.sizeUsd),
       pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
       pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
-      closeReason: CLOSE_REASON_LABELS[trade.closeReason] ?? trade.closeReason,
+      closeReason: closeReasonLabel(trade.closeReason),
       isProfit,
     };
-  }, [trade, dil]);
+  }, [trade, dil, i18n.language]);
 
   return {
     trade,

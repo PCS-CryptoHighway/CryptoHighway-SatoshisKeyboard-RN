@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Vibration } from 'react-native';
 import { useOpenOrderStore } from '../../../store/openOrderStore';
@@ -42,6 +43,7 @@ export const useCreateOrder = (
   initialSide: 'LONG' | 'SHORT',
 ) => {
   const { goBack } = useAppNavigation();
+  const { t } = useTranslation();
 
   const side = useOpenOrderStore(s => s.side);
   const setSide = useOpenOrderStore(s => s.setSide);
@@ -148,16 +150,21 @@ export const useCreateOrder = (
         SheetAPI.open(
           'dialog',
           {
-            title: 'Insufficient GOLD',
-            message: `You need ${requiredGold} GOLD to open this position at ${leverage}x leverage.\n\nYou have: ${currentGold} GOLD\nMissing: ${missing} GOLD`,
+            title: t('trades.harvest.error.title'),
+            message: t('createOrder.insufficientGoldMessage', {
+              required: requiredGold,
+              leverage,
+              current: currentGold,
+              missing,
+            }),
             primary: {
-              label: 'Top Up',
+              label: t('trades.action.topUp'),
               onPress: async () => {
                 SheetAPI.close('dialog');
               },
             },
             secondary: {
-              label: 'Cancel',
+              label: t('common.cancel'),
               onPress: async () => {},
             },
           },
@@ -173,7 +180,7 @@ export const useCreateOrder = (
 
       console.error('CreateOrderScreen error:', error.code, error.message);
     },
-    [leverage, goldItem],
+    [leverage, goldItem, t],
   );
 
   // Navigate back when submission completes without error

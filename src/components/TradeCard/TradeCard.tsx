@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { View, Text } from 'react-native';
 import { ITradeCardProps } from './types';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -180,6 +181,14 @@ const TradeCardBody = React.memo(
     realizedPnl: string;
   }) => {
     const { theme } = useTheme();
+    const { t } = useTranslation();
+    const closeReasonKeys: Record<string, string> = {
+      MANUAL: t('tradeCards.closeReasons.manual'),
+      LIQUIDATION: t('tradeCards.closeReasons.liquidation'),
+      STOP_LOSS: t('tradeCards.closeReasons.stopLoss'),
+      TAKE_PROFIT: t('tradeCards.closeReasons.takeProfit'),
+    };
+    const closeReasonLabel = closeReasonKeys[closeReason] ?? closeReason;
 
     const closePriceColor = useMemo(() => {
       const pnl = parseFloat(realizedPnl) || 0;
@@ -189,32 +198,32 @@ const TradeCardBody = React.memo(
     return (
       <View style={styles.bodyContainer}>
         <InfoRow
-          label="Size"
+          label={t('tradeCards.size')}
           value={'$' + formatNumberShort(size)}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Net Value"
+          label={t('tradeCards.netValue')}
           value={'$' + formatNumberShort(netValue)}
           color={'yellow'}
         />
         <InfoRow
-          label="Entry Price"
+          label={t('tradeCards.entryPrice')}
           value={'$' + formatSmartPrice(entryPrice)}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Close Price"
+          label={t('tradeCards.closePrice')}
           value={'$' + formatSmartPrice(closePrice)}
           color={closePriceColor}
         />
         <InfoRow
-          label="Close Reason"
-          value={closeReason}
+          label={t('tradeCards.closeReason')}
+          value={closeReasonLabel}
           color={theme.colors.onBackground}
         />
         <InfoRow
-          label="Closed At"
+          label={t('tradeCards.closedAt')}
           value={formattedDate(closedAt)}
           color={theme.colors.secondary}
         />
