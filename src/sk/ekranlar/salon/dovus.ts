@@ -107,11 +107,11 @@ export class YerelHakem {
   }
 }
 
-/** Kombo eskalasyonu — 5'ten başlar (iOS `comboBanner`). [K] */
+/** Kombo eskalasyonu — 5'ten başlar (iOS `comboBanner`). [K] Kombo sayısı çarpan yazımıyla: sonda `x` (KARAR 62 c). */
 export const komboAfisi = (kombo: number): string | null => {
-  if (kombo >= 20) return `ŌMEGATSU ×${kombo}`;
-  if (kombo >= 12) return `STORMBREAK ×${kombo}`;
-  if (kombo >= 5) return `ZANSHIN ×${kombo}`;
+  if (kombo >= 20) return `ŌMEGATSU ${kombo}x`;
+  if (kombo >= 12) return `STORMBREAK ${kombo}x`;
+  if (kombo >= 5) return `ZANSHIN ${kombo}x`;
   return null;
 };
 

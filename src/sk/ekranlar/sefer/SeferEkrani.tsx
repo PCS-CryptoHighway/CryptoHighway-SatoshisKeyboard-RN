@@ -19,7 +19,7 @@
  *
  * iOS'tan iki bilinçli fark (DURUM 2026-10-01 A-22): kırılımın SERİ/SIRALAMA
  * satırı iOS görünümünde `%\(yüz / 10_000)` ile her zaman `%0` basıyor —
- * burada iOS ÇEKİRDEĞİNİN `carpan()` biçimi (`×1.70`) ve `tutarliMi` kapısı
+ * burada iOS ÇEKİRDEĞİNİN `carpan()` rakamları (`1.70x`, KARAR 62 c) ve `tutarliMi` kapısı
  * kullanılır; dönüş saati çekirdeğin `etiket()` kuralıyla (başka gün → tarih).
  */
 import React, { useEffect } from 'react';
@@ -157,8 +157,8 @@ const Kirilim: React.FC<{ k: SeferKirilimi; seferId: string }> = ({ k, seferId }
         <>
           <EtiketSatiri etiket={m('sefer.breakdown.base')} deger={saatlik(k.temelSaatlikP1x)} />
           <EtiketSatiri etiket={m('sefer.breakdown.tier')} deger={k.kademe} />
-          <EtiketSatiri etiket={m('sefer.breakdown.streak')} deger={carpan(k.seriYuz)} />
-          <EtiketSatiri etiket={m('sefer.breakdown.rank')} deger={carpan(k.siralamaYuz)} />
+          <EtiketSatiri etiket={m('sefer.breakdown.streak')} deger={carpan(k.seriYuz, seciliParaDili())} />
+          <EtiketSatiri etiket={m('sefer.breakdown.rank')} deger={carpan(k.siralamaYuz, seciliParaDili())} />
         </>
       ) : null}
       <View style={stil.sagaYasli}>
@@ -263,7 +263,7 @@ const Kalibrasyon: React.FC<{ d: SeferDurumu }> = ({ d }) => {
                   {tf('sefer.calibration.invest', p1xMetni(b.bedelP1x, seciliParaDili()))}
                 </Yazi>
                 <Yazi mono={[9, 400]} renk={t.renk.soluk}>
-                  {tamSayi(b.zincirHedefi)}
+                  {tamSayi(b.zincirHedefi, seciliParaDili())}
                 </Yazi>
               </View>
             ) : null}

@@ -16,16 +16,14 @@
  * zamanlayıcı yok.
  */
 import type { HuntDurumu, HuntSatiri, SeferDurumu, SeferKirilimi } from './tipler';
+import { AYRAC, tamSayiMetni, type SayiDili } from '../../sayi/sayi';
 
-// ── Sayı (iOS `TrueScale.exact`: en_US_POSIX, gruplu, kesirsiz, aşağı) ──
+// ── Sayı (iOS `TrueScale.exact`: gruplu, kesirsiz, aşağı; ayraç oyuncunun dili — KARAR 52 i) ──
 
 const grupla = (rakamlar: string): string => rakamlar.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-/** Gruplu tam sayı: `250000` → `250,000`. */
-export const tamSayi = (n: number): string => {
-  const v = Math.floor(n);
-  return v < 0 ? '-' + grupla(String(-v)) : grupla(String(v));
-};
+/** Gruplu tam sayı: `250000` → EN `250,000` · TR `250.000`. */
+export const tamSayi = (n: number, dil: SayiDili): string => tamSayiMetni(n, dil);
 
 const INT64_UST = BigInt('9223372036854775807');
 const INT64_ALT = BigInt('-9223372036854775808');
@@ -72,11 +70,14 @@ export type KirilimSunumu = { tur: 'kirilimla'; kirilim: SeferKirilimi } | { tur
 export const kirilimSunumu = (k: SeferKirilimi): KirilimSunumu =>
   kirilimTutarliMi(k) ? { tur: 'kirilimla', kirilim: k } : { tur: 'yalnizToplam', toplamP1x: k.toplamP1x };
 
-/** iOS `SeferCarpanMetni.carpan`: `200` → `×2.00` · `5` → `×0.05`. Kayan nokta yok. */
-export const carpan = (yuz: number): string => {
+/**
+ * iOS `SeferCarpanMetni.carpan` rakamları (`200` → 2.00 · `5` → 0.05; kayan nokta yok),
+ * KARAR 62 (c) çarpan yazımı: sonda ASCII `x`, önde `×` yok; ayraç dilden — EN `2.00x` · TR `2,00x`.
+ */
+export const carpan = (yuz: number, dil: SayiDili): string => {
   const tamKisim = Math.trunc(yuz / 100);
   const kalan = yuz % 100;
-  return `×${tamKisim}.${kalan < 10 ? '0' + kalan : kalan}`;
+  return `${tamKisim}${AYRAC[dil].ondalik}${kalan < 10 ? '0' + kalan : kalan}x`;
 };
 
 // ── Dönüş saati (mutlak — geri sayım DEĞİL) ───────────────────────────────

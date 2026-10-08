@@ -36,11 +36,12 @@ const kirilim = (p: Partial<SeferKirilimi> = {}): SeferKirilimi => {
 
 describe('sayı (iOS TrueScale.exact)', () => {
   test('gruplu, kesirsiz, aşağı yuvarlar', () => {
-    expect(tamSayi(0)).toBe('0');
-    expect(tamSayi(999)).toBe('999');
-    expect(tamSayi(250_000)).toBe('250,000');
-    expect(tamSayi(500_000_000)).toBe('500,000,000');
-    expect(tamSayi(1234.99)).toBe('1,234');
+    expect(tamSayi(0, 'en')).toBe('0');
+    expect(tamSayi(999, 'en')).toBe('999');
+    expect(tamSayi(250_000, 'en')).toBe('250,000');
+    expect(tamSayi(500_000_000, 'en')).toBe('500,000,000');
+    expect(tamSayi(1234.99, 'en')).toBe('1,234');
+    expect(tamSayi(250_000, 'tr')).toBe('250.000');
   });
 
   test('mesafe DİZE: 2^53 üstü yuvarlanmaz; tam sayı değilse ya da Int64 dışıysa basılmaz', () => {
@@ -78,12 +79,15 @@ describe('kırılım (iOS SeferKirilimDogrulama)', () => {
     expect(kirilimTutarliMi({ ...dev, toplamP1x: 0 })).toBe(false);
   });
 
-  test('çarpan metni kayan noktasız: 200→×2.00 · 170→×1.70 · 5→×0.05 · 100→×1.00', () => {
-    expect(carpan(200)).toBe('×2.00');
-    expect(carpan(170)).toBe('×1.70');
-    expect(carpan(5)).toBe('×0.05');
-    expect(carpan(100)).toBe('×1.00');
-    expect(carpan(105)).toBe('×1.05');
+  test('çarpan metni kayan noktasız: 200→2.00x · 170→1.70x · 5→0.05x · 100→1.00x (KARAR 62 c)', () => {
+    expect(carpan(200, 'en')).toBe('2.00x');
+    expect(carpan(170, 'en')).toBe('1.70x');
+    expect(carpan(5, 'en')).toBe('0.05x');
+    expect(carpan(100, 'en')).toBe('1.00x');
+    expect(carpan(105, 'en')).toBe('1.05x');
+    // KARAR 62 c: sonda x, × yok; TR virgül.
+    expect(carpan(170, 'tr')).toBe('1,70x');
+    expect(carpan(5, 'tr')).toBe('0,05x');
   });
 });
 

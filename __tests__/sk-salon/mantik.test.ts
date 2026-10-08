@@ -73,9 +73,9 @@ describe('yerel hakem (sunucu kata.sim aynası)', () => {
 
   it('kombo afişi 5 / 12 / 20 eşiklerinde', () => {
     expect(komboAfisi(4)).toBeNull();
-    expect(komboAfisi(5)).toBe('ZANSHIN ×5');
-    expect(komboAfisi(12)).toBe('STORMBREAK ×12');
-    expect(komboAfisi(20)).toBe('ŌMEGATSU ×20');
+    expect(komboAfisi(5)).toBe('ZANSHIN 5x'); // KARAR 62 c
+    expect(komboAfisi(12)).toBe('STORMBREAK 12x');
+    expect(komboAfisi(20)).toBe('ŌMEGATSU 20x');
   });
 });
 
@@ -219,9 +219,10 @@ describe('dil biçimi (iOS String(format:) alt kümesi)', () => {
     expect(bicimle('NEXT BOUT · 50% REWARD', [])).toBe('NEXT BOUT · 50% REWARD');
   });
   it('TrueScale.exact: her dilde en_US gruplama, aşağı yuvarlama', () => {
-    expect(tamSayi(1234567)).toBe('1,234,567');
-    expect(tamSayi(999.9)).toBe('999');
-    expect(tamSayi(0)).toBe('0');
+    expect(tamSayi(1234567, 'en')).toBe('1,234,567');
+    expect(tamSayi(999.9, 'en')).toBe('999');
+    expect(tamSayi(0, 'en')).toBe('0');
+    expect(tamSayi(1234567, 'tr')).toBe('1.234.567');
   });
   it('tablo iOS metnini taşır (EN)', () => {
     expect(salonT('fight.dojo.kataLine', 24, 20)).toBe('24 STRIKES · 20s');

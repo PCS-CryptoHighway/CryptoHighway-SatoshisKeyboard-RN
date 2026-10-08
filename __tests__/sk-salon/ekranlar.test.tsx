@@ -422,6 +422,27 @@ describe('Showcase', () => {
     expect(tus.props.disabled).toBe(true);
   });
 
+  it('TR: onay penceresinde Gold adedi TR ayraçla (KARAR 52 i, R-K6b)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockAltin.v = { availableQuantity: 2500 };
+      S.vitrinGetir.mockResolvedValue({ veri: { items: [] } });
+      S.kozmetikKatalogGetir.mockResolvedValue({ veri: KATALOG });
+      const uyari = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      const r = await kur(<VitrinEkrani />);
+      await bas(r, 'salon-vitrin-slot');
+      const [, govde, tuslar] = uyari.mock.calls[0] as [string, string, { text: string }[]];
+      expect(govde).toContain('1.000');
+      expect(govde).toContain('2.500');
+      expect(govde).not.toMatch(/\d,\d{3}/);
+      expect(tuslar[1].text).toContain('1.000');
+      uyari.mockRestore();
+    } finally {
+      i18n.language = 'en';
+    }
+  });
+
   it('FREN: tek dokunuş ağa gitmez; onayda ödenir, makbuz sunucunun cevabı', async () => {
     mockAltin.v = { availableQuantity: 2500 };
     S.vitrinGetir.mockResolvedValue({ veri: { items: [] } });

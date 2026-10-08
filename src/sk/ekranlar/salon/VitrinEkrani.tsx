@@ -25,6 +25,7 @@ import type { SalonEsyasi, VitrinKalemi } from './tipler';
 import { SalonEkrani, SalonYazi, alfa, yazi } from './bilesenler/temel';
 import { SalonIkon } from './bilesenler/ikon';
 import { EsyaIkonu } from './bilesenler/EsyaIkonu';
+import { seciliParaDili } from '../../sayi/sayi';
 
 const ALTIN_IKONU = require('../../../assets/images/gold-icon.png');
 
@@ -36,8 +37,8 @@ export const secimiDegistir = (secili: readonly string[], id: string, tavan: num
 
 /** Onay gövdesi — üç ölçülebilir cümle (iOS `onayMetni`). */
 export const onayMetni = (tavan: number, fiyat: number, altin: number | undefined): string => {
-  const satirlar = [salonT('cosmetic.confirm.slot.effect', tavan, tavan + 1), salonT('cosmetic.confirm.cost', tamSayi(fiyat))];
-  if (altin !== undefined) satirlar.push(salonT('cosmetic.confirm.after', tamSayi(altin), tamSayi(Math.max(0, altin - fiyat))));
+  const satirlar = [salonT('cosmetic.confirm.slot.effect', tavan, tavan + 1), salonT('cosmetic.confirm.cost', tamSayi(fiyat, seciliParaDili()))];
+  if (altin !== undefined) satirlar.push(salonT('cosmetic.confirm.after', tamSayi(altin, seciliParaDili()), tamSayi(Math.max(0, altin - fiyat), seciliParaDili())));
   return satirlar.join('\n');
 };
 
@@ -117,7 +118,7 @@ export const VitrinEkrani: React.FC = () => {
     // FREN — ödeme kararı ikinci dokunuşla; iptal eşit ağırlıkta.
     Alert.alert(salonT('cosmetic.confirm.title'), onayMetni(tavan, fiyat, altin), [
       { text: salonT('common.cancel'), style: 'cancel' },
-      { text: salonT('cosmetic.confirm.pay', tamSayi(fiyat)), onPress: () => useKozmetik.getState().slotAl() },
+      { text: salonT('cosmetic.confirm.pay', tamSayi(fiyat, seciliParaDili())), onPress: () => useKozmetik.getState().slotAl() },
     ]);
   };
 
@@ -238,7 +239,7 @@ export const VitrinEkrani: React.FC = () => {
           <SalonIkon ad="muhur" boy={14} renk={r.altinMetin} />
           <View style={styles.esnek}>
             <SalonYazi rol="bolum" renk={r.altinMetin}>{salonT('cosmetic.receipt.title')}</SalonYazi>
-            <Text style={[yazi('inter', 11, 400), { color: alfa(r.metin, 0.75) }]}>{salonT('cosmetic.receipt.spent', tamSayi(makbuz.spentGold))}</Text>
+            <Text style={[yazi('inter', 11, 400), { color: alfa(r.metin, 0.75) }]}>{salonT('cosmetic.receipt.spent', tamSayi(makbuz.spentGold, seciliParaDili()))}</Text>
             {makbuz.showcaseSlots ? (
               <SalonYazi rol="mantra" renk={r.soluk}>{salonT('cosmetic.receipt.slots', makbuz.showcaseSlots)}</SalonYazi>
             ) : null}
@@ -263,7 +264,7 @@ export const VitrinEkrani: React.FC = () => {
           testID="salon-vitrin-slot"
           accessibilityRole="button"
           accessibilityState={{ disabled: satinAliniyor || yetersiz }}
-          accessibilityHint={yetersiz && altin !== undefined ? salonT('cosmetic.short', tamSayi(fiyat - altin)) : ''}
+          accessibilityHint={yetersiz && altin !== undefined ? salonT('cosmetic.short', tamSayi(fiyat - altin, seciliParaDili())) : ''}
           disabled={satinAliniyor || yetersiz}
           onPress={slotAlOnayi}
           style={[styles.serit, yetersiz && styles.yetersiz, { backgroundColor: alfa(r.brandAmber, 0.06), borderColor: alfa(r.brandAmber, 0.25) }]}
@@ -273,10 +274,10 @@ export const VitrinEkrani: React.FC = () => {
             <SalonYazi rol="bolum" renk={alfa(r.brandAmber, 0.9)}>{salonT('showcase.slot.buy.title')}</SalonYazi>
             <Text style={[yazi('inter', 11, 400), { color: alfa(r.metin, 0.75) }]}>{salonT('showcase.slot.buy.body')}</Text>
             {altin !== undefined ? (
-              <SalonYazi testID="salon-vitrin-bakiye" rol="satir" renk={r.soluk}>{salonT('cosmetic.balance', tamSayi(altin))}</SalonYazi>
+              <SalonYazi testID="salon-vitrin-bakiye" rol="satir" renk={r.soluk}>{salonT('cosmetic.balance', tamSayi(altin, seciliParaDili()))}</SalonYazi>
             ) : null}
             {yetersiz && altin !== undefined ? (
-              <SalonYazi testID="salon-vitrin-eksik" rol="satir" renk={r.solukIkincil}>{salonT('cosmetic.short', tamSayi(fiyat - altin))}</SalonYazi>
+              <SalonYazi testID="salon-vitrin-eksik" rol="satir" renk={r.solukIkincil}>{salonT('cosmetic.short', tamSayi(fiyat - altin, seciliParaDili()))}</SalonYazi>
             ) : null}
           </View>
           {satinAliniyor ? (
