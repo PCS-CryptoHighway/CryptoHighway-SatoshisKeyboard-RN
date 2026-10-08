@@ -55,7 +55,11 @@ Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Dört yasa:
          basar (`ham_kota_adi`). Muaf: tip/özellik bildirimi, prop aktarımı,
          `.toLowerCase()` arama/eşya eşleşmesi;
      (d) `src/screens|components|hook` kodunda ve `src/localization/locales`
-         değerlerinde `P1X` sözcüğü yok (`p1x_adi`).
+         değerlerinde `P1X` sözcüğü yok (`p1x_adi`);
+     (e) eşya pazarı yüzeyleri (`KOTA_DOSYALARI`) ham `$` KURMAZ (`` `$${ `` ·
+         `'$' +` · `style: 'currency'` · JSX `${…}`): pazarda gerçek $ fiyatı yok,
+         her tutar kota birimindedir → `p1xMetni`/`p1xKisa`/`kotaTutari`/
+         `kotaFiyati` (`kota_ham_dolar`). Dosya kaybolursa `kota_dosyasi_yok`.
      Vakum: geçit çağrısı en az `EN_AZ_GECIT`.
 
 Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil
@@ -217,6 +221,46 @@ KOTA_ADI_MUAF = re.compile(
     r"^\s*quoteItemName\??\s*:|^\s*quoteItemName,?\s*$|\bquoteItemName=\{|quoteItemName\)?\??\.toLowerCase\(\)")
 
 
+KOTA_DOSYALARI = [
+    "src/components/Sheet/TradePairListBody.tsx",
+    "src/screens/LastTransactionScreen/components/TimeCard.tsx",
+    "src/screens/LastTransactionScreen/index.tsx",
+    "src/screens/LimitOrderScreen/Action/index.tsx",
+    "src/screens/LimitOrderScreen/LimitForm/index.tsx",
+    "src/screens/LimitOrderScreen/OrderSummary/index.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/components/TradePairItem.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/index.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/services/merchantProContent.service.ts",
+    "src/screens/Profiles/SalesHistoryScreen/index.tsx",
+    "src/screens/SwapDetailScreen/index.tsx",
+    "src/screens/TerminalProScreen/TradePairDetailScreen.tsx",
+    "src/screens/TerminalProScreen/components/DepthChartPro.tsx",
+    "src/screens/TerminalProScreen/components/DepthSummary.tsx",
+    "src/screens/TerminalProScreen/components/DepthSummaryPro.tsx",
+    "src/screens/TerminalProScreen/components/LiveTicker.tsx",
+    "src/screens/TerminalProScreen/components/MarketStats.tsx",
+    "src/screens/TerminalProScreen/components/MarketStatsGrid.tsx",
+    "src/screens/TerminalProScreen/components/OrderBook.tsx",
+    "src/screens/TerminalProScreen/components/OrderBookPro.tsx",
+    "src/screens/TerminalProScreen/components/PairHeader.tsx",
+    "src/screens/TerminalProScreen/components/PairHeaderPro.tsx",
+    "src/screens/TerminalProScreen/components/PairSelectorModal.tsx",
+    "src/screens/TerminalProScreen/components/PairSelectorModalPro.tsx",
+    "src/screens/TerminalProScreen/index.tsx",
+    "src/screens/TerminalProScreen/kotaBicim.ts",
+    "src/screens/TerminalScreen/Contents/CaravanContent/components/MarketItemCard.tsx",
+    "src/screens/TerminalScreen/Contents/CaravanContent/index.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/Action/index.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/Display.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ItemDescription.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/PayAsset.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ReceiveAsset.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/Sheet/PriceInfoSheet.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/services/merchantContent.service.ts",
+]
+KOTA_HAM_DOLAR = re.compile(r"`\$\$\{|'\$'\s*\+|style:\s*'currency'|^\s*\$\{|>\s*\$\{")
+
+
 def y7_kapsam(yol):
     return (yol.startswith("src/") and yol.endswith((".ts", ".tsx")) and "/__tests__/" not in yol
             and not yol.startswith(Y7_DISI) and yol != GECIT_DOSYA)
@@ -242,6 +286,8 @@ def y7(yol, metin):
             isabet.append((yol, no, "ham_kota_adi"))
         if yol.startswith(P1X_KOKLER) and P1X.search(HAM_MANDAL.sub("", satir)):  # mandal (b)'de sayılır
             isabet.append((yol, no, "p1x_adi"))
+        if yol in KOTA_DOSYALARI and KOTA_HAM_DOLAR.search(satir):
+            isabet.append((yol, no, "kota_ham_dolar"))
     return isabet
 
 
@@ -353,6 +399,14 @@ MUTASYONLAR = [
     (y7, "src/localization/locales/en.json", '  "a": "Pay with P1X",', {"p1x_adi"}),
     (y7, "src/localization/locales/en.json", '  "P1X_KEY": "Virtual $",', set()),
     (y7, GECIT_DOSYA, "if (pair.quoteAsset === 'USD') return x;", set()),
+    (y7, KOTA_DOSYALARI[0], "return `$${num.toLocaleString('en-US')}`;", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "value: '$' + formatPrice(p),", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "const s = n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "            ${price.toLocaleString('en-US')}", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "<Text>${spread.toFixed(2)}</Text>", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "if (yumusakParaMi(q)) return p1xMetni(price, seciliParaDili());", set()),
+    (y7, KOTA_DOSYALARI[0], "{t('terminalPro.volumeLabel', { value: `${v}` })}", set()),
+    (y7, "src/screens/Baska/a.tsx", "return `$${num.toLocaleString('en-US')}`;", set()),
 ]
 
 
@@ -440,6 +494,9 @@ def main():
     for y in TAVAN:
         if os.path.exists(os.path.join(KOK, y)):
             kirmizi.extend(y7(y, oku(y)))
+    for y in KOTA_DOSYALARI:
+        if y not in y7_dosya:
+            kirmizi.append((y, 0, "kota_dosyasi_yok"))
     gecit_var = os.path.exists(os.path.join(KOK, GECIT_DOSYA))
     kirmizi.extend(y7_gecit(oku(GECIT_DOSYA) if gecit_var else "", oku(KUR_DOSYA)))
     if gecit_var and gecit_cagri < EN_AZ_GECIT:

@@ -29,6 +29,7 @@ jest.mock('../../src/hook/inventory/inventory.hook', () => ({
 jest.mock('../../src/hook/marketplace/marketplace.hook', () => ({
   useTradePairs: () => ({ data: undefined }),
   useMarketQuote: () => ({ data: undefined, isLoading: false }),
+  useMarketSnapshot: () => ({ data: undefined }),
 }));
 jest.mock('../../src/store/sheetStore', () => ({ SheetAPI: { open: jest.fn() } }));
 jest.mock('../../src/components/Sheet/TradePairListBody', () => ({ TradePairListBody: () => null }));
@@ -38,6 +39,7 @@ jest.mock('../../src/hooks/useAppNavigation', () => ({ useAppNavigation: () => (
 jest.mock('../../src/components/Button', () => () => null);
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 
+import ItemDescription from '../../src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ItemDescription';
 import PayAsset from '../../src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/PayAsset';
 import ReceiveAsset from '../../src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ReceiveAsset';
 import TradePairItem from '../../src/screens/ProScreen/Contents/MerchantProContent/components/TradePairItem';
@@ -87,7 +89,7 @@ const p1xYok = (r: R) => expect(metin(r)).not.toMatch(/P1X/);
 
 beforeEach(() => {
   mockDil.dil = 'en';
-  mockCuzdan.data = { terminalBalance: '250000', usdBalance: '250000', p1xBalance: '250000' };
+  mockCuzdan.data = { mode: 'CROSS', usdBalance: '300000', poolBalances: [{ pool: 'MAIN', usdBalance: '300000' }] };
   useTerminalStore.setState({ selectedPair: P1X_CIFT as never, tradeMode: 'BUY', quantity: 0, limitPrice: 0, activeFilter: 'merchant' } as never);
 });
 afterEach(() => {
@@ -107,6 +109,14 @@ describe('Merchant PayAsset · ReceiveAsset (P1X çifti)', () => {
     expect(metin(r)).toContain('VIRTUAL $');
     expect(metin(r)).toContain('$25.00');
     expect(metin(r)).not.toContain('$2,500.00');
+    // Cüzdan bakiyesi P1X defteri: 300000 → $3,000.00 (ham 300,000.00 değil).
+    expect(metin(r)).toContain('$3,000.00');
+    p1xYok(r);
+  });
+  it('ItemDescription: piyasa modunda son fiyat sanal $ (1250 P1X → $12.50)', async () => {
+    const r = await ciz(<ItemDescription />);
+    expect(metin(r)).toContain('$12.50');
+    expect(metin(r)).not.toContain('$1,250');
     p1xYok(r);
   });
   it('TR: SANAL $ ve TR ayraç', async () => {
