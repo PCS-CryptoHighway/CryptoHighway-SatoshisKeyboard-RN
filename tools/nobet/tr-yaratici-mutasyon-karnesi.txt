@@ -1,0 +1,15 @@
+M1 Launch ücret satırı KURUCU ÜCRETİ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M2 ücret yarısı KURUCUYA: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M3 hata YALNIZ KURUCU: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M4 rug kuralı KURUCUNUN: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M5 manip ⓘ boşaltan kurucu: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M6 launch ⓘ başlık Kurucu ücreti: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 2 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M7 C1 yalnız: yaratıcı düştü (sahibine): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 1 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M8 C2 yalnız: founder olmayan satırda kurucu: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: 1 ihlal (KARAR 57 b) · 40 dosya çifti · 4296 çift · 18 creator çifti
+M9 dedektör: Türkçe küçük harf yok: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yaratici: dedektör kendi sınavından kaldı (vaka [1, 2])
+M10 dedektör: vakum tabanı aşılır: bekle=OLCULEMEDI sonuc=OLCULEMEDI TUTTU · ⚪ tr_yaratici: vakum — 40 dosya çifti · 4296 çift (en az 4000) · 18 creator çifti (en az 19)
+K1 KONTROL: founder rolünde KURUCU kalır: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yaratici: creator → yaratıcı, kurucu yalnız founder · 40 dosya çifti · 4296 çift · 18 creator çifti
+K2 KONTROL: creator cümlesi yaratıcıyla değişir: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yaratici: creator → yaratıcı, kurucu yalnız founder · 40 dosya çifti · 4296 çift · 18 creator çifti
+M0' geri alındı, taban: YESIL · 🟢 tr_yaratici: creator → yaratıcı, kurucu yalnız founder · 40 dosya çifti · 4296 çift · 18 creator çifti
+
+TUTTU 12/12 · git status: temiz
