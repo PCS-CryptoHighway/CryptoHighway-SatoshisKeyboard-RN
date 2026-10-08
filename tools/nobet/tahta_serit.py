@@ -86,7 +86,7 @@ YAPILAR = {
 }
 # Ekranın tablo dışından okuduğu ortak anahtarlar (kabuk `skT` · terminal `tT`).
 ORTAK_ANAHTAR = {
-    "sk.m3.durum.soruluyor", "sk.m3.durum.offline", "sk.m3.durum.kapali", "sk.m3.durum.bos",
+    "sk.m3.durum.soruluyor", "sk.m3.durum.offline", "sk.m3.durum.kapali", "sk.m3.durum.bos", "sk.m3.durum.acik",
     "sk.cekmece.boards", "sk.terminal.kulvar.kesim",
 }
 # KARAR 59 (n)/(o): board = tablo; iOS T5/K5 TR yasakları.
