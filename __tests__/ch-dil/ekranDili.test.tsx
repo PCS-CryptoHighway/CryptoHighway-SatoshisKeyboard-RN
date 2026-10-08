@@ -42,7 +42,10 @@ const metinler = (el: React.ReactElement): string[] => {
   const out: string[] = [];
   const gez = (n: ReactTestRenderer.ReactTestRendererJSON | string | null) => {
     if (n === null) return;
-    if (typeof n === 'string') return void out.push(n);
+    if (typeof n === 'string') {
+      out.push(n);
+      return;
+    }
     if (typeof n.props.title === 'string') out.push(n.props.title);
     (n.children ?? []).forEach(gez);
   };
