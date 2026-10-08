@@ -23,12 +23,12 @@
     },
     "icerik/manip.icerik.json": {
       "ev": "Server",
-      "sha256": "068e678ca3da3263ae847e1196683b0e93267fd177a084728e0b70aa7ed209f7",
+      "sha256": "cd95830ecdcec63858d6017cbc8cb11160d573b16e628632232d65d8003e6748",
       "sayfa": 8
     },
     "icerik-tr/manip.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "b893f10c474c045b318dd8c095cf1722b29391f5d4c5b1832f0b5c78fb340fbb",
+      "sha256": "a19d46fae8c892df101e3eff8b0704bf965a7cc9baef33b1258be0330df240a4",
       "sayfa": 8
     },
     "icerik/launch.icerik.json": {
