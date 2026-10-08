@@ -96,6 +96,15 @@ test('Ç1 yerleşim B sırası', async () => {
   expect(metinler()).toContain('batteries 7 gold');
 });
 
+// KARAR 75 (b) aynı rol: pozisyon satırının klavye adı sunucunun `keyboard` özetinden (artı dahil), kaldıraçtan türetilmez.
+test('Ç1b açık pozisyonda kuşanılan klavyenin adı (Paragon +30, +0 değil)', async () => {
+  const kb = { id: 'k1', name: "Satoshi's Keyboard Paragon +30", tier: 'paragon' as const, plus: 30, leverage: 5, serial: 12, legend: false, trialEndsAt: null };
+  useTerminal.setState({ pozisyonlar: [{ ...POZ, leverage: 5, keyboard: kb }] });
+  await ciz();
+  expect(metinler()).toContain("Satoshi's Keyboard Paragon +30");
+  expect(metinler()).not.toContain("Satoshi's Keyboard Paragon +0");
+});
+
 test('Ç2 Ranked farkları', async () => {
   await ciz('ranked');
   expect(var_('sk-terminal-ranked')).toBe(true);
