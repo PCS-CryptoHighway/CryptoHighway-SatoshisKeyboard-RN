@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-tahta-sekme — Leaderboard sekmeleri iOS aynası (KARAR 73; DENETİM-LFA-CLAIM-LEADERBOARD §1 B3, §4 D-2) (dal `sk-rn-tahta-sekme` ← `origin/sk-rn-kombo` 88b5409, worktree `RN-tahta-sekme`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra `local_d5fcccbd`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 42, Blok 39'dan sonra)
+
+- **Adım 1 ✓ kırmızı nöbet + test:** `tools/nobet/tahta_sekme.py` (K1 sekme sırası = iOS `LBModule.slug` · K2 `LeaderboardTitle` = iOS kümesi · K3 varsayılan = iOS ilk sekme · K4 Server `OLU_TAHTA_SLUGLARI` RN leaderboard kodunda literal 0 · K5 EN+TR `leaderboard.game.<slug>`, Streak/Mind League iOS rawValue [K] · K6 iOS'ta olmayan sekme adı 0 · K7 `MOUNTHLY` 0; iOS/Server `origin/sk`den okunur, okunamazsa ⚪) `tools/nobetler.sh`e eklendi → tabanda **🔴 23**. Jest `__tests__/tahta-sekme/sekme.test.tsx` **8/8 kırmızı** (ilk istek `wallet`, satır `$0`).
+
 ## 2026-10-08 · RN-kombo — RC2 TR mekanik söz "kombo" (KARAR 69 b·c; 59 d) (dal `sk-rn-kombo` ← `origin/sk-rn-p1x-ch` 8c61db4, worktree `RN-kombo`; Opus 5.5 · High; orkestra `local_11e21831`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 38, Blok 32'den sonra)
 
 - **Ölçüm:** TR tablolarında "combo" taşıyan **63 dize / 8 tablo** — CH `locales/tr.json` 26 (LFA Mini/Classic/Laser ⓘ gövdeleri, item tanımı) · üretilen 7 tablo 37: rehber 21 · ilerleme 9 · defterler 2 · magaza 2 · ayarlar 1 · lonca 1 (`clash.card.combo` COMBO) · salon 1. ⓘ `icerik-tr` 0. Kodda TR "combo" yalnız yorumda (oyuncuya çıkmaz).
