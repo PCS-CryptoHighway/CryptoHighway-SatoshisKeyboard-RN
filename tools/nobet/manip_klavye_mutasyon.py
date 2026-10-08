@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Manip pozisyonu klavye paritesi mutasyon koşusu (RN-birlesim-4 (b), Blok 82, 2026-10-08; elle koşulur, nöbet değil).
+RN-manip-parite (Blok 90): Server Blok 83 `legend-lost` + iOS tur 15 (kapanış etiketi, klavye adı yalnız özetten).
 
 Server Blok 73 `sk-manip-klavye` (KARAR 75 b): PozisyonDto `keyboard` + `closeReason`.
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
@@ -8,7 +9,7 @@ vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `jest`   = `src/sk/piyasa/__tests__` (ekran + sözleşme)
   `piyasa` = `src/sk/piyasa/sozlesme/nobet.sh` (üretici `--dogrula`)
   `ayna`   = `tools/sk-kabuk/bilgi-ayna.mjs --dogrula` (ⓘ)
-Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-manip-klavye) ·
+Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-birlesim-7) ·
 `SK_AYNA_IOS` (vars. ../IOS-k6-birlesim-6). Dosya her durumda geri yazılır.
 """
 import os
@@ -17,7 +18,7 @@ import sys
 
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 ENV = dict(os.environ)
-ENV.setdefault("SK_AYNA_SERVER", "../Server-manip-klavye")
+ENV.setdefault("SK_AYNA_SERVER", "../Server-birlesim-7")
 ENV.setdefault("SK_AYNA_IOS", "../IOS-k6-birlesim-6")
 
 MK = "src/sk/piyasa/ManipKartlari.tsx"
@@ -44,21 +45,29 @@ M = [
     ("K2 ad yerelde uydurulur", MK, "          {p.keyboard.name}\n", "          {\"Satoshi's Keyboard Standard +0\"}\n", ["jest"]),
     ("K3 null satıra varsayılan ad", MK, "          {p.keyboard.name}\n        </PYazi>\n      ) : null}",
      "          {p.keyboard.name}\n        </PYazi>\n      ) : <PYazi rol=\"satirMetni\" renk={t.renk.soluk}>Satoshi's Keyboard Standard +0</PYazi>}", ["jest"]),
-    # ── kapanan satır: trial-ended ──
-    ("C1 her sebep yazılır (CLOSED tekrarlanır)", MK, "{p.closeReason === 'trial-ended' ? (", "{p.closeReason ? (", ["jest"]),
-    ("C2 sebep satırı çizilmez", MK, "{p.closeReason === 'trial-ended' ? (", "{p.closeReason === 'manual' ? (", ["jest"]),
-    ("C3 sebep yerel metin", MK, "{sebepMetni(p.closeReason)}", "{'trial over'}", ["jest"]),
+    # ── kapanan satır: sunucunun kapattığı (trial-ended · legend-lost) — iOS `kapanisEtiketi` ──
+    ("C1 legend-lost düz CLOSED kalır", MK, "if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost')",
+     "if (p.closeReason === 'trial-ended')", ["jest"]),
+    ("C2 sebep etiketi hiç yazılmaz", MK, "if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost')",
+     "if (p.closeReason === 'manual')", ["jest"]),
+    ("C3 sebep yerel metin", MK, "return sebepMetni(p.closeReason);", "return 'trial over';", ["jest"]),
+    ("C3b etiket rolü düşer (büyütülmez)", MK, "<PYazi testID={`sk-manip-kapanis-${p.id}`} rol=\"etiket\"", "<PYazi testID={`sk-manip-kapanis-${p.id}`} rol=\"satirMetni\"", ["jest"]),
     ("C4 terminal sebep anahtarı sapar", PP, "'trial-ended': ['sk.terminal.sebep.trialEnded', 'trial ended'],",
      "'trial-ended': ['sk.terminal.sebep.legendLost', 'trial ended'],", ["jest"]),
     ("C5 terminal EN sebep metni sapar", TE, '"sk.terminal.sebep.trialEnded": "trial ended"', '"sk.terminal.sebep.trialEnded": "trial expired"', ["jest"]),
-    # ── aynı rol: terminal (pozisyon satırı + EQUIPPED KEYBOARD kartı) ──
-    ("R1 terminal satırı adı kaldıraçtan türetir (+0)", PP, "{pozisyon.keyboard?.name ?? klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}",
-     "{klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}", ["jest"]),
-    ("R2 klavye kartı sunucu adını yok sayar", KY, "{(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : pozisyon?.keyboard?.name) ?? klavyeAdi(kademe)}",
-     "{(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : null) ?? klavyeAdi(kademe)}", ["jest"]),
+    ("C6 legend-lost anahtarı sapar", PP, "'legend-lost': ['sk.terminal.sebep.legendLost', 'keyboard lost'],",
+     "'legend-lost': ['sk.terminal.sebep.trialEnded', 'keyboard lost'],", ["jest"]),
+    ("C7 likidasyon sebebe ezilir", MK, "  if (p.status === 'LIQUIDATED') return piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED');\n", "", ["jest"]),
+    # ── aynı rol: terminal (pozisyon satırı + EQUIPPED KEYBOARD kartı) — iOS tur 15 M7 ──
+    ("R1 terminal satırı adı kaldıraçtan türetir (+0)", PP,
+     "{pozisyon.keyboard ? (\n            <Yazi rol=\"satirMetni\" renk={r.soluk} tekSatir>\n              {pozisyon.keyboard.name}",
+     "{true ? (\n            <Yazi rol=\"satirMetni\" renk={r.soluk} tekSatir>\n              {pozisyon.keyboard?.name ?? \"Satoshi's Keyboard Standard +0\"}", ["jest"]),
+    ("R2 klavye kartı pozisyon özetini yok sayar", KY, ": pozisyon?.keyboard?.name) ?? '—'}", ": null) ?? '—'}", ["jest"]),
+    ("R3 kart yedeği Standard +0 uydurur", KY, ": pozisyon?.keyboard?.name) ?? '—'}", ": pozisyon?.keyboard?.name) ?? \"Satoshi's Keyboard Standard +0\"}", ["jest"]),
+    ("R4 kart kotasyon özetini yok sayar", KY, "kaldiracKotasyon !== null ? kotasyonKlavyesi?.name :", "kaldiracKotasyon !== null ? null :", ["jest"]),
     # ── tip = Server sözleşmesi ──
-    ("T1 sebep kümesi genişler", TP, "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended';",
-     "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost';", ["jest"]),
+    ("T1 sebep kümesi genişler", TP, "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost';",
+     "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost' | 'expired';", ["jest"]),
     ("T2 klavye özeti alan tipi sapar", TP, "  trialEndsAt: string | null;\n}", "  trialEndsAt: number | null;\n}", ["jest"]),
     ("T3 keyboard undefined da olur", TP, "  keyboard: KlavyeOzeti | null;", "  keyboard: KlavyeOzeti | null | undefined;", ["jest"]),
     # ── üretici ──
@@ -71,6 +80,10 @@ M = [
     ("A2 TR ⓘ eski söz", IT,
      "Kaldıraç kuşandığın klavyeden gelir, terminaldeki kuralın aynısı; kuşanılı klavye yoksa 1,0x (Standard), yani 1 gold.",
      "Klavyeler gelene dek bugün her pozisyon 1,0x (Standard), yani 1 gold.", ["ayna"]),
+    ("A3 EN ⓘ legend-lost cümlesi düşer", IE,
+     " Satoshi’s Keyboard follows the same rule: when the next keeper takes it, a position opened with it closes, selling on the curve.", "", ["ayna"]),
+    ("A4 TR ⓘ legend-lost cümlesi düşer", IT,
+     " Satoshi’s Keyboard'da da kural aynı: sonraki koruyucu onu alınca, onunla açılan pozisyon kapanır, eğriye satar.", "", ["ayna"]),
 ]
 
 

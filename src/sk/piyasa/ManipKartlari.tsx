@@ -22,7 +22,6 @@ import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
 import { sebepMetni } from '../terminal/SkPozisyonPaneli';
-import { buyukHarf } from '../harf/harf';
 import { PIkon } from './ikonlar';
 import {
   PAyrac,
@@ -337,10 +336,11 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
  * kapattığı pozisyon — deneme bitti (`trial-ended`) ya da Satoshi's Keyboard tahtı el
  * değiştirdi (`legend-lost`, Server Blok 83, KARAR 75 b) — CLOSED yerine terminalin sebep
  * adını taşır (aynı anahtar: TRIAL ENDED · KEYBOARD LOST / DENEME BİTTİ · KLAVYE KAYBEDİLDİ).
+ * Büyütmeyi `etiket` rolü yapar (`harf/Metin`, metnin kendi diliyle — iOS `buyukHarf(.dil)`).
  */
 const kapanisEtiketi = (p: Pick<Pozisyon, 'status' | 'closeReason'>): string => {
   if (p.status === 'LIQUIDATED') return piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED');
-  if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost') return buyukHarf(sebepMetni(p.closeReason), 'dil');
+  if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost') return sebepMetni(p.closeReason);
   return piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED');
 };
 

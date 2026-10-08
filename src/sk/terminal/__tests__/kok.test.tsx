@@ -104,6 +104,8 @@ test('Ç1b açık pozisyonda kuşanılan klavyenin adı (Paragon +30, +0 değil)
   await ciz();
   expect(metinler()).toContain("Satoshi's Keyboard Paragon +30");
   expect(metinler()).not.toContain("Satoshi's Keyboard Paragon +0");
+  // Kotasyon yokken EQUIPPED KEYBOARD kartı da açık pozisyonun özetini okur (satırla aynı ad).
+  expect(metin('sk-terminal-klavye-ad')).toBe("Satoshi's Keyboard Paragon +30");
 });
 
 // iOS tur 15 (42245e8f, M7): ad YALNIZ sunucunun klavye özetinden; özet yoksa kart "—", pozisyon satırı adsız.
