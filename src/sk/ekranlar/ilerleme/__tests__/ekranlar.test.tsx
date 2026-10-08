@@ -99,7 +99,8 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
 };
 
 const BUGUN = new Date().toISOString();
-const ILERLEME = { currentStreak: 0, longestStreak: 0, totalExecutions: 0, signalLevel: 1, signalXp: 0, paidTier: 0, lastActiveDate: null };
+// Server `getProgress` zincir/efor alanlarını HER ZAMAN yollar (mission.progress.service.ts); yokluk = söylenmedi (—).
+const ILERLEME = { currentStreak: 0, longestStreak: 0, totalExecutions: 0, signalLevel: 1, signalXp: 0, paidTier: 0, currentChainCount: 0, longestChainCount: 0, bestPeakAps: 0, lastActiveDate: null };
 
 beforeEach(async () => {
   for (const k of Object.keys(mockYanitlar)) delete mockYanitlar[k];
@@ -201,11 +202,31 @@ describe('STREAK HUB', () => {
     ]);
   });
 
-  it('okunamadı: sıfır uydurulmaz — kahraman DAY ONE ama faz/vaat bilgisi uydurulmaz', async () => {
+  it('okunamadı: sıfır uydurulmaz — kahraman ve karolar "—", DAY ONE/NOT YET/UNMARKED yok, faz/vaat yok, ses CONNECTING', async () => {
     mockYanitlar['GET /intel/progress'] = { error: { status: 500, message: 'x' } };
     const r = await kur(ILERLEME_ROTALARI.streakHub);
     expect(useSeriDurumu.getState().ilerleme).toBeUndefined();
-    expect(metin(r, 'streak-yarin')).not.toMatch(/\+\d+K/);
+    expect(metin(r, 'streak-sayi')).toBe('—');
+    expect(var_(r, 'streak-rozet-bos')).toBe(true);
+    expect(bul(r, 'streak-kahraman')[0].findAll(n => n.props.accessibilityLabel === 'CONNECTING…').length).toBeGreaterThan(0);
+    expect(var_(r, 'streak-faz')).toBe(false);
+    expect(var_(r, 'streak-yarin')).toBe(false);
+    expect(metin(r, 'streak-kahraman')).not.toContain('the chain starts here');
+    for (const id of ['streak-zincir', 'streak-efor', 'streak-en-uzun', 'streak-oyun', 'streak-rekora']) expect(metin(r, id)).toContain('—');
+    expect(metin(r)).not.toMatch(/DAY ONE|NOT YET|UNMEASURED|UNMARKED/);
+    for (let k = 1; k <= 7; k++) expect(var_(r, `streak-basamak-${k}-kilitli`)).toBe(true);
+  });
+
+  it('sunucu zincir/efor alanını SÖYLEMEDİ → o karo "—" (NOT YET / UNMEASURED uydurulmaz)', async () => {
+    const { currentChainCount: _a, longestChainCount: _b, bestPeakAps: _c, ...eksik } = ILERLEME;
+    mockYanitlar['GET /intel/progress'] = { data: eksik };
+    const r = await kur(ILERLEME_ROTALARI.streakHub);
+    expect(metin(r, 'streak-sayi')).toBe('DAY ONE');
+    expect(metin(r, 'streak-zincir')).toContain('—');
+    expect(metin(r, 'streak-zincir')).not.toMatch(/NOT YET|UNMARKED/);
+    expect(metin(r, 'streak-efor')).toContain('—');
+    expect(metin(r, 'streak-efor')).not.toMatch(/UNMEASURED|UNMARKED/);
+    expect(metin(r, 'streak-en-uzun')).toContain('UNMARKED');
   });
 
   it('OYNA → LFA Core (yol tablosundan)', async () => {
@@ -328,11 +349,15 @@ const TALLY = {
 };
 
 describe('ACHIEVEMENTS + THE TALLY', () => {
-  it('veri yok: NOT YET / 22 · kasa cevap vermezse "DID NOT ANSWER" (sıfır yok) · taban KURULMAZ', async () => {
+  it('veri yok: — / 22 (açık sayısı bilinmiyor) · kasa cevap vermezse "DID NOT ANSWER" (sıfır yok) · taban KURULMAZ', async () => {
     mockYanitlar['GET /intel/progress'] = { error: { status: 500, message: 'x' } };
     const r = await kur(ILERLEME_ROTALARI.achievements);
-    expect(metin(r, 'basarim-sayac')).toBe('NOT YET / 22 unlocked');
-    expect(metin(r, 'basarim-cip-hepsi')).toContain('TO 22');
+    // Hiçbir kaynak okunmadı: açık sayısı BİLİNMİYOR → "—" (NOT YET bir sıfır iddiasıdır).
+    expect(metin(r, 'basarim-sayac')).toBe('— / 22 unlocked');
+    expect(metin(r, 'basarim-cip-hepsi')).toContain('—');
+    expect(metin(r, 'basarim-cip-hepsi')).not.toContain('TO 22');
+    expect(metin(r, 'basarim-izgara')).not.toMatch(/TO \d/);
+    expect(metin(r, 'basarim-izgara')).toContain('—');
     expect(metin(r, 'tally-kayit')).toBe('THE COUNT DID NOT ANSWER');
     expect(var_(r, 'tally-sayi')).toBe(false);
     expect(var_(r, 'basarim-streak-3-kilitli')).toBe(true);

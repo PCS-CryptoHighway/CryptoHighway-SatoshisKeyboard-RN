@@ -2,6 +2,8 @@
 
 ## 2026-10-08 · RN-okunamaz — "okunamazsa 0" rolü: AYRIM yapıldı, KOD YAZILMADI (dal `sk-rn-okunamaz` ← `origin/sk-rn-ustbar-seri` c4a3a5c, worktree `RN-okunamaz`, `node_modules` APFS klonlu; orkestra `local_b4153ff6`)
 
+**10-08 09:0x (Opus 5.5 · High, orkestra `local_b4153ff6`):** kod başladı. Adım 1 — kırmızı testler: `__tests__/okunamaz/ch.test.tsx` 11 (7 🔴 · 4 kontrol 🟢) · `ilerleme/__tests__` +5 / 1 kurala çekildi (6 🔴). Aynı rol taraması tablodan geniş: `SubHeader:64,67` · `ActivityHeader:118,121` · `ProfileScreen:63,202,231` · `WalletScreen:50` · `AccountInfo:31` · `MarketScreen/Action:117-118` · `useCreateOrder:145` · StreakHub zincir/efor `:262-264` (iOS 546-548) — sonraki adımda.
+
 **Neden kod yok:** orkestra koşulu "bağlam %25'in altındaysa yap"; oturum (RN-ustbar-seri + IOS-ustbar-h2o) %25'te ölçüldü (`get_usage`) → ayrım yazıldı, dur. Sıradaki oturum buradan başlar: kırmızı test → kod → mutasyon → filo + jest + Gradle `--no-daemon` → push → Blok 21 (ff; Blok 17'den SONRA).
 **Kural (iOS `gold_bakiye_bicimi_guard` · ZeroLaw para yüzeyi sınırı):** "sunucu cevap verdi, satır yok" = 0 (Server `/users/:id/items` `quantity > 0` süzer) · "cevap gelmedi" / "satır yüklenmemiş sayfada olabilir" = bilinmiyor → `SifirYasasi.unknownTight` "—" (`src/sk/sifir`). `useUserItem` ayrımı zaten taşır: `data === null` = cevap, satır yok · `data === undefined` = okunmadı.
 
