@@ -30,3 +30,13 @@ buildscript {
 
 apply plugin: "com.facebook.react.rootproject"
 
+
+// Blok 121: `react-native-notify-kit` compileSdk'yı 35'e sabitler; bu repo 36 ile derler ve
+// SDK'da yalnız 36 kurulu (indirme kapalı). Yalnız o kütüphane uygulamanın compileSdk'sıyla derlenir.
+subprojects { p ->
+    if (p.name == "react-native-notify-kit") {
+        p.afterEvaluate {
+            p.android.compileSdk = rootProject.ext.compileSdkVersion
+        }
+    }
+}

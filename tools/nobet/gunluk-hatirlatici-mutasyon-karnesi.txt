@@ -38,10 +38,11 @@ F10 dokunuş sahne açmaz: öldü (nobet=1)
 F11 başkasının bildirimi açar: öldü (nobet=1, jest=1)  [koşu 2]
 F12 arka plan kaydı yok: öldü (nobet=1)
 M1 POST_NOTIFICATIONS yok: öldü (nobet=1)
-M2 kesin alarm kaldırılmaz: öldü (nobet=1)
+M2 kesin alarm kaldırılmaz: öldü (nobet=1)  [koşu 3, çapa SCHEDULE_EXACT_ALARM satırına daraldı]
+M3 Rahatsız Etmeyin izni kalır: öldü (nobet=1)  [koşu 3]
 L1 başlık elle: öldü (nobet=1, jest=1)
 L2 ipucu noktasız: öldü (nobet=1, jest=1)
 L3 kanal adı yanlış söz: öldü (nobet=1, jest=1)
 
-TUTTU 40/40 · geçersiz 0
+TUTTU 41/41 · geçersiz 0
 ağaç: temiz

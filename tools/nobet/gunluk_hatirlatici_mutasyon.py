@@ -75,7 +75,8 @@ M = [
     ("F12 arka plan kaydı yok", GR, "\nhatirlaticiArkaPlan();\n", "\n", N),
     # ── M: manifest ──
     ("M1 POST_NOTIFICATIONS yok", MF, '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n', "", N),
-    ("M2 kesin alarm kaldırılmaz", MF, ' tools:node="remove"', "", N),
+    ("M2 kesin alarm kaldırılmaz", MF, 'SCHEDULE_EXACT_ALARM" tools:node="remove"', 'SCHEDULE_EXACT_ALARM"', N),
+    ("M3 Rahatsız Etmeyin izni kalır", MF, 'ACCESS_NOTIFICATION_POLICY" tools:node="remove"', 'ACCESS_NOTIFICATION_POLICY"', N),
     # ── L: dil ──
     ("L1 başlık elle", HT, "title: dT('push.daily.title'),", "title: 'Your Daily Return is ready',", NJ),
     ("L2 ipucu noktasız", HT, "` ${g.rewardHint}.`", "` ${g.rewardHint}`", NJ),

@@ -24,7 +24,8 @@ kopya değil): iOS değişirse burası kırmızıya düşer.
       `rescheduleReturnReminderFromCurrentState` koşulu · uygulama açılışında
       ilk taze okumadan sonra yeniden planla · çıkış/hesap silmede iptal ·
       dokunuş → sahne (`notif`) · arka plan olay kaydı
-  H9  manifest: POST_NOTIFICATIONS var; SCHEDULE_EXACT_ALARM kaldırılmış (dar izin)
+  H9  manifest: POST_NOTIFICATIONS var; SCHEDULE_EXACT_ALARM ve ACCESS_NOTIFICATION_POLICY
+      kaldırılmış (dar izin)
   H10 dil: bildirim/köprü/ipucu metinleri iOS ebcd7751 ile bayt bayt; kanal
       adı/açıklaması ayar satırının iOS anahtarları; elle metin 0
   H11 uzak push ikamesi 0: zamanlayıcı ve durum FCM'e / sunucuya gitmez
@@ -255,6 +256,7 @@ kural(re.search(r"^hatirlaticiArkaPlan\(\);", gr, re.M), "H8-arka-plan-kaydi", G
 kural('xmlns:tools="http://schemas.android.com/tools"' in mf, "H9-tools-ad-alani", MANIFEST)
 kural(re.search(r'<uses-permission android:name="android\.permission\.POST_NOTIFICATIONS"\s*/>', mf), "H9-post-notifications", MANIFEST)
 kural(re.search(r'<uses-permission android:name="android\.permission\.SCHEDULE_EXACT_ALARM" tools:node="remove"\s*/>', mf), "H9-kesin-alarm-kaldirildi", MANIFEST)
+kural(re.search(r'<uses-permission android:name="android\.permission\.ACCESS_NOTIFICATION_POLICY" tools:node="remove"\s*/>', mf), "H9-rahatsiz-etmeyin-kaldirildi", MANIFEST)
 
 # H10 — dil
 uret = dosyalar[URET] or ""
