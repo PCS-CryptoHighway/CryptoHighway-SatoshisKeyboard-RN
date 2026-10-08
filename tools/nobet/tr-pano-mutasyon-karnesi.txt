@@ -1,10 +1,10 @@
-# tr_pano mutasyon karnesi — sk-rn-tr-pano, 6fcc49c üstünde, 2026-10-08 15:59
+# tr_pano mutasyon karnesi — sk-rn-tr-pano, 06c8107 üstünde, 2026-10-08 15:59
 M1 Hunt tablo başlığı TAHTA EĞİMİ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M2 Daily Pano → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M3 Daily pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M4 görev şeridi pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M5 emir defteri → tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M5b emir defteri yerine çıplak defter: bekle=KIRMIZI sonuc=YESIL KAÇIRDI · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
+M5b emir defteri yerine çıplak defter: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M6 skor tablosu → skor tahtası (ilk geçiş): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M7 terminal Fun tablosu → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M8 çapasız TR değer: LİDERLİK TAHTALARI (İ/ı): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
@@ -18,4 +18,4 @@ K2 KONTROL: yorumdaki 'tahta kümesi': bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_
 K3 KONTROL: EN değişir, TR rol aynı: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 M0' geri alındı, taban: YESIL · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 
-TUTTU 16/17 · git status: temiz
+TUTTU 17/17 · git status: temiz
