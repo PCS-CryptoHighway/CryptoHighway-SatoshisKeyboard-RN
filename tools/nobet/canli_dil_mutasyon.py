@@ -3,7 +3,8 @@
 oyuncu dizesine eski sözü geri koyar, `canli_dil.py` koşar, KIRMIZI beklenir. Dosya her
 durumda geri yazılır; sonda git status temiz olmalı. Kapsam: JSON dize (EN/TR, TR büyük
 İ), feragat yedeği, TS dize sabiti, JSX metni, ⓘ oyuncu alanı, çip biçimi, slogan, · sim eki,
-rol sözlüğü (KARAR 59 CPS/CPC · 60/64/65), sanal $ satılmaz, kur adı, gerçek bakiye."""
+rol sözlüğü (KARAR 59 CPS/CPC · 60/64/65 · 69 kombo + merdiven unvanı istisnası), sanal $ satılmaz,
+kur adı, gerçek bakiye."""
 import os
 import subprocess
 import sys
@@ -49,11 +50,20 @@ M = [
     # Rol sözlüğü KARAR 59 (CPS/CPC iki dilde aynı) + oyuncu parası sanal $ (2026-10-08 sk-rn-tr-rol)
     ("M33 K59 TR istatistik SBT", TR, '"cps": "CPS",', '"cps": "SBT",'),
     ("M34 K59 TR CPC çevrildi (kısaltmasız)", TR, '"cpc": "CPC",', '"cpc": "Tık başı",'),
-    ("M35 K59 TR ⓘ başlığı SBT/TBT", TR, "Stats Card — COMBO / CPS / CPC", "Stats Card — COMBO / SBT / TBT"),
+    ("M35 K59 TR ⓘ başlığı SBT/TBT", TR, "Stats Card — KOMBO / CPS / CPC", "Stats Card — KOMBO / SBT / TBT"),
     ("M36 K59 JSX metni SBT", "src/components/LFAGame/HUD.tsx", ">CPS</Text>", ">SBT</Text>"),
     ("M37 TR gerçek bakiyeyle", TR, "canlı piyasa koşullarında, sanal $ bakiyenle", "gerçek piyasa koşullarında, gerçek bakiyeyle"),
     ("M38 EN real balance", EN, "with your Virtual $ balance and under controlled risk", "with your real balance and under controlled risk"),
     ("M39 TR büyük İ GERÇEK BAKİYE", TR, "sanal $ bakiyeniz yetersiz.", "GERÇEK BAKİYENİZ yetersiz."),
+    # KARAR 69 c (RN-kombo 2026-10-08): TR mekanik söz kombo; merdiven unvanı istisnası adıyla
+    ("M40 K69 CH tr.json combo", TR, '"Tıkla, kombo biriktir,', '"Tıkla, combo biriktir,'),
+    ("M41 K69 üretilen rehber Combo Merdiveni", "src/sk/ekranlar/rehber/dil/tr.json", '"Combo Ladder": "Kombo Merdiveni"', '"Combo Ladder": "Combo Merdiveni"'),
+    ("M42 K69 lonca etiketi COMBO", "src/sk/ekranlar/lonca/dil/tr.json", '"clash.card.combo": "KOMBO"', '"clash.card.combo": "COMBO"'),
+    ("M43 K69 kesmeli Combo'yu", "src/sk/ekranlar/rehber/dil/tr.json", '"Komboyu olabildiğince', '"Combo\'yu olabildiğince'),
+    ("M44 K69 ⓘ icerik-tr combo", "src/sk/bilgi/icerik-tr/landing.icerik.tr.json", "Bu oyunda gerçek para hareket etmez.", "Bu oyunda combo hareket etmez."),
+    ("M45 K69 a istisna ◇ silindi", "src/sk/ekranlar/rehber/icerik.ts", "etiket: '◇  COMBO  ◇'", "etiket: 'COMBO'"),
+    ("M46 K69 a istisna unvanı çevrildi", "src/sk/ekranlar/rehber/icerik.ts", "etiket: '◇  HIGH COMBO  ◇'", "etiket: '◇  HIGH KOMBO  ◇'"),
+    ("M47 K69 TR tabloda ◇'siz unvan", "src/sk/ekranlar/salon/dil/tr.json", "Kombo ne kadar derinse", "HIGH COMBO ne kadar derinse"),
     ("M20 K65 EN DAILY OPS", "src/sk/kabuk/dil/en.json", '"sk.cip.daily.challenge": "DAILY OP"', '"sk.cip.daily.challenge": "DAILY OPS"'),
 ]
 

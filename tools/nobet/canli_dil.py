@@ -179,6 +179,40 @@ OYUN_KISALTMA = (re.compile(r"\bCPS\b"), re.compile(r"\bCPC\b"))
 TR_UYDURMA_KISALTMA = re.compile(r"\b(?:SBT|TBT)\b")
 
 
+# 69 c:  TR mekanik söz "kombo" (59 d · 69 b). Her TR tablo dizesinde (`tr.json`, `*.tr.json`,
+#        ⓘ `icerik-tr`) "combo" 0 — anahtar adı değil, değer. Tek istisna 69 a: merdiven basamak
+#        unvanı `◇  COMBO  ◇` / `◇  HIGH COMBO  ◇` (iki dilde EN). İstisnanın kaynağı RN
+#        `rehber/icerik.ts` merdiven tablosu: iki değer orada birebir durmazsa da 🔴.
+TR_COMBO = re.compile(r"combo", re.I)
+KOMBO_UNVAN = re.compile(r"[◇✦]\s+(?:HIGH )?COMBO\s+[◇✦]")
+KOMBO_ISTISNA = ("src/sk/ekranlar/rehber/icerik.ts", ("'◇  COMBO  ◇'", "'◇  HIGH COMBO  ◇'"))
+
+
+def tr_tablosu_mu(yol):
+    return yol.endswith("/tr.json") or yol.endswith(".tr.json")
+
+
+def kombo_bulgulari():
+    bulgu, sayi = [], 0
+    for yol in izlenen_dosyalar("src"):
+        if disarida(yol) or not tr_tablosu_mu(yol):
+            continue
+        with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+            out = []
+            json_dizeleri(json.load(f), "", out)
+        for anahtar, s in out:
+            sayi += 1
+            if TR_COMBO.search(KOMBO_UNVAN.sub("", s)):
+                bulgu.append(("KARAR 69 TR combo → kombo", f"{yol}:{anahtar}"))
+    dosya, degerler = KOMBO_ISTISNA
+    with open(os.path.join(KOK, dosya), encoding="utf-8") as f:
+        metin = f.read()
+    for d in degerler:
+        if d not in metin:
+            bulgu.append(("KARAR 69 a merdiven unvanı bozuldu", f"{dosya}: {d}"))
+    return bulgu, sayi
+
+
 def eslesik(en, tr, yol, out):
     if isinstance(en, str) and isinstance(tr, str):
         out.append((yol, en, tr))
@@ -285,6 +319,8 @@ def main():
     if sayi < 5000:
         bitir(KIRMIZI, f"canli_dil: yalnız {sayi} oyuncu dizesi okundu — tarayıcı kör (beklenen ≥ 5000)")
     rol, cift = rol_bulgulari()
+    kombo, tr_dize = kombo_bulgulari()
+    rol += kombo
     kur = kur_adi_bulgulari()
     if cift < 1000:
         bitir(KIRMIZI, f"canli_dil: yalnız {cift} EN/TR eş dize okundu — rol taraması kör (beklenen ≥ 1000)")
@@ -293,7 +329,7 @@ def main():
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC · 60/64/65) {cift} EN/TR eş 0 isabet")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC · 60/64/65) {cift} EN/TR eş 0 isabet · KARAR 69 TR combo 0 ({tr_dize} TR dize, merdiven unvanı 2/2)")
 
 
 if __name__ == "__main__":

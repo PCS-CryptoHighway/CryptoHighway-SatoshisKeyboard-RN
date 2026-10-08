@@ -64,6 +64,27 @@ export const USTUNE = {
 };
 
 /**
+ * KARAR 69 b·c (RN-kombo 10-08; 59 d): TR mekanik söz **kombo** — sayaç, cümle, ⓘ,
+ * KOMBO KADEMESİ, Kombo Merdiveni, "+1 kombo". Tablo geneli: TR değerdeki her
+ * combo / Combo / COMBO → kombo / Kombo / KOMBO; "kombo" artık Türkçe söz, ek önündeki
+ * kesme kalkar (combo'yu → komboyu). İstisna 69 a: merdiven basamak unvanı
+ * (`◇  COMBO  ◇`, `◇  HIGH COMBO  ◇`) iki dilde EN, dokunulmaz. EN değişmez, kod adı değişmez.
+ * iOS TR'si bir tabloda artık combo taşımıyorsa → 🔴 KAPANDI: tabloyu listeden sil.
+ */
+export const KOMBO_TABLOLARI = ['ayarlar', 'defterler', 'ilerleme', 'lonca', 'magaza', 'rehber', 'salon'];
+const KOMBO_UNVAN = /[◇✦]\s+(?:HIGH )?COMBO\s+[◇✦]/g;
+export const trKombo = metin => {
+  const korunan = [];
+  const ara = metin.replace(KOMBO_UNVAN, m => `\u0000${korunan.push(m) - 1}\u0000`);
+  return ara
+    .replace(/COMBO/g, 'KOMBO')
+    .replace(/Combo/g, 'Kombo')
+    .replace(/combo/g, 'kombo')
+    .replace(/(kombo|KOMBO)'(?=[a-zçğıöşüA-ZÇĞİÖŞÜ])/gi, '$1')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => korunan[Number(i)]);
+};
+
+/**
  * `tablolar` = { en: {...}, tr: {...} } (yerinde değişir). Döner: 🔴 iletileri
  * (boşsa temiz). Üretici iletileri basar ve `--dogrula`da kırmızıya düşer.
  */
@@ -89,6 +110,19 @@ export const ustuneUygula = (ad, tablolar) => {
     }
     if (durum.length && durum.every(d => d === 'kapali')) {
       sorun.push(`🔴 dil-ustune ${ad}: "${anahtar}" KAPANDI — iOS kararı uyguladı, tools/dil-ustune.mjs'den sil`);
+    }
+  }
+  if (KOMBO_TABLOLARI.includes(ad) && tablolar.tr) {
+    let degisen = 0;
+    for (const [anahtar, deger] of Object.entries(tablolar.tr)) {
+      const yeni = trKombo(deger);
+      if (yeni !== deger) {
+        tablolar.tr[anahtar] = yeni;
+        degisen += 1;
+      }
+    }
+    if (degisen === 0) {
+      sorun.push(`🔴 dil-ustune ${ad}/tr: KARAR 69 kombo KAPANDI — iOS TR'de combo kalmadı, KOMBO_TABLOLARI'ndan sil`);
     }
   }
   return sorun;

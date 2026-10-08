@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -226,9 +227,13 @@ const serverSekli = () => {
 // ── YAZ / DOĞRULA ────────────────────────────────────────────────────────
 
 const kaynakNotu = arg('--kaynak');
+// KARAR 69 kombo (tools/dil-ustune.mjs): iOS TR'si uygulayana dek üretici uygular.
+const dilTablolari = { en: dilOku('en'), tr: dilOku('tr') };
+const ustuneSorun = ustuneUygula('lonca', dilTablolari);
+for (const ileti of ustuneSorun) console.error(ileti);
 const ciktilar = [
-  [resolve(BURASI, '..', 'dil', 'en.json'), dilOku('en')],
-  [resolve(BURASI, '..', 'dil', 'tr.json'), dilOku('tr')],
+  [resolve(BURASI, '..', 'dil', 'en.json'), dilTablolari.en],
+  [resolve(BURASI, '..', 'dil', 'tr.json'), dilTablolari.tr],
   [
     resolve(BURASI, 'renkler.json'),
     {
@@ -246,7 +251,7 @@ const ciktilar = [
   [resolve(BURASI, 'server-sekil.json'), serverSekli()],
 ];
 
-let fark = 0;
+let fark = ustuneSorun.length;
 for (const [hedef, veri] of ciktilar) {
   const cikti = JSON.stringify(veri, null, 2) + '\n';
   if (DOGRULA) {

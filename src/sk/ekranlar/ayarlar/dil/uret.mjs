@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -110,6 +111,11 @@ for (const dil of ['en', 'tr']) {
   }
   if (sonuc.eksik.length) {
     console.error(`🔴 ${dil}: iOS'ta olmayan ${sonuc.eksik.length} anahtar: ${sonuc.eksik.join(', ')}`);
+    kod = 1;
+  }
+  // KARAR 69 kombo (tools/dil-ustune.mjs): iOS TR'si uygulayana dek üretici uygular.
+  for (const ileti of ustuneUygula('ayarlar', { [dil]: sonuc.tablo })) {
+    console.error(ileti);
     kod = 1;
   }
   const hedef = resolve(BURASI, `${dil}.json`);

@@ -70,7 +70,7 @@ describe('CH ekranları seçili dilde çizilir', () => {
     mockDil.language = 'tr';
     const tr = metinler(<LFAMiniScreen />).join('\n');
     expect(tr).toContain('📖 LFA Mini — Nasıl Oynanır?');
-    expect(tr).toContain('Tıkla, combo biriktir, ⚡ ile claim et ve sanal $ kazan.');
+    expect(tr).toContain('Tıkla, kombo biriktir, ⚡ ile claim et ve sanal $ kazan.');
   });
 
   it('Pro yer tutucu: EN "Pro Mode · Coming Soon", TR "Pro Mod · Yakında"', () => {
