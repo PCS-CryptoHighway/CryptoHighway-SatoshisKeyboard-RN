@@ -14,6 +14,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { moderateScale } from '../../utils/metrics';
+import i18n from '../../localization/i18n';
 import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 
 // Colors for different values
@@ -44,7 +45,7 @@ const FloatingTextItem: React.FC<FloatingTextItemProps> = ({
   const isCritical = type === 'crit';
   const scale = useSharedValue(isCritical ? 1.5 : 1);
 
-  const displayText = isCritical ? `CRIT! +${value}` : `+${value}`;
+  const displayText = isCritical ? i18n.t('lfa.floating.crit', { value }) : `+${value}`;
   const color = isCritical ? VALUE_COLORS.critical : VALUE_COLORS.normal;
 
   useEffect(() => {

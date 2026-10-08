@@ -37,7 +37,7 @@ const StreakBar = () => {
     return null;
   }
 
-  const levelLabel = LEVEL_LABELS[progress.signalLevel] ?? `Lvl ${progress.signalLevel}`;
+  const levelLabel = LEVEL_LABELS[progress.signalLevel] ?? t('signal.levelFallback', { level: progress.signalLevel });
 
   return (
     <Pressable onPress={openLeaderboard} style={styles.container}>

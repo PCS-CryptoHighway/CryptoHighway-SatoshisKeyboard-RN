@@ -801,7 +801,8 @@
       "cryptoHighway": "The roads are being paved! We're building a high-speed decentralized trading experience just for you. Get ready to ride the highway of the future.",
       "fightArena": "The arena is being prepared for glory! Sharpen your swords and ready your shields. The ultimate battleground for champions is under construction.",
       "nfts": "The gallery is being curated. Collect unique digital assets and trade them in the upcoming marketplace."
-    }
+    },
+    "defaultSubtitle": "We're preparing the CryptoHighway experience for you. This feature will be available very soon.\n Thank you for your patience!"
   },
   "logoutSheet": {
     "logout": "Logout",
@@ -874,7 +875,8 @@
     "up": "UP",
     "truePosition": "True Position",
     "spotAsset": "Spot ${{symbol}}",
-    "cashZero": "Cash $0"
+    "cashZero": "Cash $0",
+    "levelFallback": "Lvl {{level}}"
   },
   "lfa": {
     "screen": {
@@ -1109,6 +1111,9 @@
       "setItems": "Set Items",
       "notOwnedDescription": "You don't own this item.",
       "none": "None"
+    },
+    "floating": {
+      "crit": "CRIT! +{{value}}"
     }
   },
   "positionCard": {

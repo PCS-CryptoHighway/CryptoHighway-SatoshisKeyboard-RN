@@ -54,6 +54,8 @@ export const KANONIK = new Set([
   'Streak', 'Trade', 'MTPI', 'LTPI', 'Bull', 'Bear', 'ADMIN',
   // iOS CH TR'de de aynı (Localizable.strings "Long" = "Long", pro.zone.long = LONG); birimler
   'Long', 'Short', 'LONG', 'SHORT', 'SPOT', 'USD', 'USDT', 'FightArena', 'NFTs', 'ITEM',
+  // pozisyon rozeti üçlüsü HOLD · BULL · BEAR (tr.json Bull/Bear iki dilde aynı; aynı rol aynı söz)
+  'HOLD', 'BULL', 'BEAR',
 ]);
 
 const GORUNEN_OZELLIK = new Set([
@@ -68,6 +70,7 @@ const GORUNEN_ALAN = new Set([
   'buttonText', 'confirmText', 'cancelText', 'caption', 'lockMessage',
 ]);
 
+const GORUNEN_DEGISKEN = /(label|title|text|message|caption|subtitle|description|placeholder)$/i;
 const harfli = (s: string) => /[A-Za-zğüşıöçĞÜŞİÖÇ]{2,}/.test(s);
 /** Renk, anahtar yolu (`auth.user_not_found`), tanımlayıcı (`snake_case`) — metin değil. */
 const kodMu = (s: string) => /^#[0-9a-f]{3,8}$/i.test(s.trim()) || /^[a-z][\w-]*(\.[\w-]+)+$/.test(s.trim()) || /^[a-z]+_[a-z_]+$/.test(s.trim());
@@ -121,6 +124,17 @@ const gorunenOzellik = (n: ts.Node): boolean => {
   let p = ifadeUstu(n);
   if (p && ts.isJsxExpression(p)) p = p.parent;
   if (p && ts.isJsxAttribute(p)) return GORUNEN_OZELLIK.has(p.name.getText());
+  // `const statusLabel = koşul ? 'Accepted' : …` — adı görünen metin söyleyen değişken
+  // tip etiketli sabit (`const DEFAULT_TITLE: LeaderboardTitle = 'wallet'`) kimliktir, metin değil
+  if (p && ts.isVariableDeclaration(p)) return GORUNEN_DEGISKEN.test(p.name.getText()) && (!p.type || p.type.kind === ts.SyntaxKind.StringKeyword);
+  // `get lockMessage() { return '…' }` · `title: () => '…'` — görünen adlı erişimci/fonksiyonun dönüşü
+  if (p && (ts.isReturnStatement(p) || ts.isArrowFunction(p))) {
+    for (let f: ts.Node | undefined = p; f; f = f.parent) {
+      if (ts.isGetAccessorDeclaration(f) || ts.isMethodDeclaration(f)) return GORUNEN_ALAN.has(f.name.getText());
+      if ((ts.isArrowFunction(f) || ts.isFunctionExpression(f)) && f.parent && ts.isPropertyAssignment(f.parent)) return GORUNEN_ALAN.has(f.parent.name.getText());
+      if (ts.isFunctionDeclaration(f) || ts.isSourceFile(f)) return false;
+    }
+  }
   if (p && ts.isPropertyAssignment(p) && p.initializer !== undefined) {
     const ad = p.name.getText().replace(/['"]/g, '');
     // API katmanının hata nesnesi: UI `t(appError.key)` gösterir (`utils/error.ts`), `message` geliştirici metni.

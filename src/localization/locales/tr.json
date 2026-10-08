@@ -837,7 +837,8 @@
       "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
       "fightArena": "Arena zafere hazırlanıyor! Kılıçlarını bile, kalkanlarını hazırla. Şampiyonların nihai savaş alanı inşa ediliyor.",
       "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazar yerinde takas et."
-    }
+    },
+    "defaultSubtitle": "CryptoHighway deneyimini senin için hazırlıyoruz. Bu özellik çok yakında kullanıma açılacak.\n Sabrın için teşekkürler!"
   },
   "logoutSheet": {
     "logout": "Çıkış Yap",
@@ -910,7 +911,8 @@
     "up": "YUKARI",
     "truePosition": "Gerçek Pozisyon",
     "spotAsset": "Spot ${{symbol}}",
-    "cashZero": "Nakit $0"
+    "cashZero": "Nakit $0",
+    "levelFallback": "Sv {{level}}"
   },
   "lfa": {
     "screen": {
@@ -1145,6 +1147,9 @@
       "setItems": "Set Item'ları",
       "notOwnedDescription": "Bu iteme sahip değilsin.",
       "none": "Yok"
+    },
+    "floating": {
+      "crit": "KRİTİK! +{{value}}"
     }
   },
   "positionCard": {
@@ -1473,7 +1478,7 @@
     "tpPrice": "TP Fiyatı",
     "slPrice": "SL Fiyatı",
     "harvested": "Hasat Edildi",
-    "spotHold": "SPOT Tutma",
+    "spotHold": "SPOT Hold",
     "closeReasons": {
       "manual": "Manuel",
       "liquidation": "Likidasyon",

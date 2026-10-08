@@ -30,6 +30,9 @@ export const A = ({ t, x }: any) => (
 const s = { label: 'Cancel', key: 'auth.user_not_found', name: 'Fire' };
 Alert.alert('Error', 'Failed');
 console.log('Kullanıcı giriş yapıyor');
+const statusLabel = x === 'A' ? 'Accepted' : 'Rejected';
+const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
+const m = { get lockMessage() { return 'Soon here'; } };
 `;
 
 describe('CH sabit dize (TR ↔ EN sızıntısı)', () => {
@@ -37,7 +40,7 @@ describe('CH sabit dize (TR ↔ EN sızıntısı)', () => {
     expect(kapsamDosyalari().length).toBeGreaterThan(400);
     const l = dosyaTara('ornek.tsx', OZ_ORNEK);
     expect(l.filter(s => s.tur === 'tr').map(s => s.metin)).toEqual(['Nasıl Oynanır?', 'Gizle']);
-    expect(l.filter(s => s.tur === 'en').map(s => s.metin)).toEqual(['Total Balance', 'Show', 'Save', 'Cancel', 'Error', 'Failed']);
+    expect(l.filter(s => s.tur === 'en').map(s => s.metin)).toEqual(['Total Balance', 'Show', 'Save', 'Cancel', 'Error', 'Failed', 'Accepted', 'Rejected', 'Soon here']);
   });
 
   const hepsi = hepsiniTara();
