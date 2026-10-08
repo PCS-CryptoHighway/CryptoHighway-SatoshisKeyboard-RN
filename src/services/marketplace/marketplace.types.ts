@@ -3,7 +3,8 @@
  */
 
 // Enums
-export type TradeQuoteAsset = 'USD' | 'ITEM';
+/** Server 2026-04 göçünden beri 'P1X' gönderir; 'USD' eski uçlar için. Karşılaştırma yalnız `yumusakParaMi`. */
+export type TradeQuoteAsset = 'P1X' | 'USD' | 'ITEM';
 export type MarketOrderSide = 'BUY' | 'SELL';
 export type MarketOrderType = 'LIMIT' | 'MARKET';
 export type MarketOrderStatus =

@@ -12,6 +12,8 @@ import { useAppNavigation } from '../../../../../../hooks/useAppNavigation';
 import { useMarketSnapshot } from '../../../../../../hook/marketplace/marketplace.hook';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
+import { kotaTutari } from '../../../../../../sk/para/yumusakPara';
+import { seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 import { Icon } from '../../../../../../components/Icon';
 import { useTranslation } from 'react-i18next';
 import PriceInfoSheet from '../Sheet/PriceInfoSheet';
@@ -91,12 +93,13 @@ const ItemDescription = () => {
 
   // Limit Mode Text
   if (isLimitMode) {
-    const formattedLimit = limitPrice.toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2,
-    });
+    // Limit fiyatı kota birimindedir (store P1X): yumuşak parada sanal $, eşyada G.
+    const formattedLimit = kotaTutari(
+      limitPrice,
+      selectedPair.quoteAsset,
+      seciliParaDili(),
+      n => `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}G`,
+    );
 
     return (
       <Pressable onPress={handlePressLimit} style={styles.container}>
@@ -120,19 +123,13 @@ const ItemDescription = () => {
   const lastPriceStr = snapshot?.lastPrice ?? selectedPair.lastPrice;
   const lastPrice = lastPriceStr ? parseFloat(lastPriceStr) : 0;
 
-  const isUSD = selectedPair.quoteAsset === 'USD';
-
-  const formattedPrice = isUSD
-    ? lastPrice.toLocaleString('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-      })
-    : `${lastPrice.toLocaleString('en-US', {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-      })}G`;
+  // Yumuşak para çifti: son fiyat P1X defteri → sanal $ (÷100, seçili dil).
+  const formattedPrice = kotaTutari(lastPrice, selectedPair.quoteAsset, seciliParaDili(), n =>
+    `${n.toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    })}G`,
+  );
 
   // USD ise label boş, G ise zaten suffix ekledik o yüzden label'a gerek yok
   // const quoteLabel = '';

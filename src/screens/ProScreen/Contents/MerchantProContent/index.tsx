@@ -9,6 +9,7 @@ import {
 import SearchIcon from '../../../../assets/icons/search.svg';
 import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
+import { kurEtiketi } from '../../../../sk/para/kurAdi';
 import {
   horizontalScale,
   moderateScale,
@@ -80,7 +81,7 @@ const MerchantProContent = () => {
                 style={[styles.filterTab, active && { backgroundColor: r('vurgu', K.cyan) }]}
               >
                 <Text style={[styles.filterText, { color: active ? r('vurguUstu', K.dark) : r('metin', K.white) }]}>
-                  {filter === 'All' ? t('common.all') : filter}
+                  {filter === 'All' ? t('common.all') : kurEtiketi(filter)}
                 </Text>
               </Pressable>
             );

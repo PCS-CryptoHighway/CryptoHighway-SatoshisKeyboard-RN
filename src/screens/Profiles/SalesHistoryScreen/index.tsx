@@ -33,8 +33,9 @@ import {
   IStoreItemBid,
   IStoreBid,
 } from '../../../services/profile/profile.types';
-import { formatNumberShort } from '../../../utils/price';
 import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xKisa, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 type SalesHistoryItem = IStoreItem | IStoreItemBid | IStoreBid;
 
@@ -115,11 +116,10 @@ const SalesHistoryScreen = () => {
     return [];
   }, [selectedTab, listingsData, incomingData, outgoingData]);
 
-  const formatPrice = (price: string | number, currency: string): string => {
-    const formattedPrice =
-      currency === 'USD' ? formatNumberShort(price) : String(price);
-    return `${formattedPrice} ${kurEtiketi(currency)}`;
-  };
+  // Mağaza ilanı/teklifi kendi parasıyla (Server `GameCurrency`): yumuşak parada P1X
+  // defteri → kısa sanal $ (`$1.2K`, `$` bir kez — KARAR 52 g); GOLD/eşya adıyla.
+  const formatPrice = (price: string | number, currency: string): string =>
+    yumusakParaMi(currency) ? p1xKisa(price, seciliParaDili()) : `${price} ${kurEtiketi(currency)}`;
 
   const renderMainItem = ({ item }: { item: SalesHistoryItem }) => {
     if (selectedTab === 0) {

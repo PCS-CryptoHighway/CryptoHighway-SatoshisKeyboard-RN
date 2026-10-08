@@ -8,6 +8,8 @@ import BackHeader from '../../components/BackHeader';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useRenk } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
+import { kurEtiketi } from '../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../sk/para/yumusakPara';
 import { verticalScale } from '../../utils/metrics';
 import { MainStackParamList } from '../../navigations/types';
 
@@ -58,7 +60,10 @@ const TradePairDetailScreen: React.FC = () => {
 
   const quoteSymbol = useMemo(() => {
     if (!activePair) return 'USD';
-    return activePair.quoteAsset === 'USD' ? 'USD' : activePair.quoteItemName ?? '';
+    // Yumuşak para kodu aynen gider (LiveTicker geçitten okur); eşya kotası adıyla.
+    return yumusakParaMi(activePair.quoteAsset)
+      ? activePair.quoteAsset
+      : kurEtiketi(activePair.quoteAsset, activePair.quoteItemName);
   }, [activePair]);
 
   const handleRefresh = useCallback(async () => {
@@ -103,15 +108,25 @@ const TradePairDetailScreen: React.FC = () => {
           quoteItemName={activePair?.quoteItemName ?? null}
         />
 
-        <OrderBookPro bids={snapshot?.bids ?? []} asks={snapshot?.asks ?? []} isLoading={isLoading} />
+        <OrderBookPro
+          bids={snapshot?.bids ?? []}
+          asks={snapshot?.asks ?? []}
+          isLoading={isLoading}
+          quoteAsset={activePair?.quoteAsset ?? 'USD'}
+        />
 
-        <DepthChartPro bids={snapshot?.bids ?? []} asks={snapshot?.asks ?? []} />
+        <DepthChartPro
+          bids={snapshot?.bids ?? []}
+          asks={snapshot?.asks ?? []}
+          quoteAsset={activePair?.quoteAsset ?? 'USD'}
+        />
 
         <DepthSummaryPro
           bids={snapshot?.bids ?? []}
           asks={snapshot?.asks ?? []}
           availableForBuy={snapshot?.availableForBuy ?? 0}
           availableForSale={snapshot?.availableForSale ?? 0}
+          quoteAsset={activePair?.quoteAsset ?? 'USD'}
         />
 
         <View style={{ height: verticalScale(8) }} />

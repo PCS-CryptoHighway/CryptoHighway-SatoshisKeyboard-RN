@@ -35,6 +35,8 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/tr';
 import 'dayjs/locale/en';
 import { kurEtiketi } from '../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../sk/para/yumusakPara';
+import { p1xMetni, seciliParaDili } from '../../sk/para/sanalDolar';
 
 const LastTransactionScreen = () => {
   const r = useRenk();
@@ -136,7 +138,12 @@ const LastTransactionScreen = () => {
 
     const isBuyer = item.role === 'buyer';
 
-    const quoteName = item.quoteItemName ?? '';
+    // İşlem geçmişi kotayı adla taşır (Server `market.trade.service.ts` `?? 'P1X'`):
+    // yumuşak parada ad VIRTUAL $ / SANAL $, tutar P1X defteri → sanal $ (÷100).
+    const yumusak = yumusakParaMi(item.quoteItemName);
+    const quoteName = kurEtiketi(item.quoteItemName);
+    const kotaMetni = (ham: string) =>
+      yumusak ? p1xMetni(ham, seciliParaDili()) : `${Number(ham).toLocaleString()} ${quoteName}`;
     const quoteImage = item.quoteItemImageUrl ?? '';
     const baseName = item.baseItemName;
     const baseImage = item.baseItemImageUrl ?? '';
@@ -152,9 +159,9 @@ const LastTransactionScreen = () => {
 
     if (isBuyer) {
       receivedText = `+${item.quantity} ${baseName}`;
-      spentText = `-${Number(item.totalAmount).toLocaleString()} ${quoteName}`;
+      spentText = `-${kotaMetni(item.totalAmount)}`;
     } else {
-      receivedText = `+${Number(item.totalAmount).toLocaleString()} ${quoteName}`;
+      receivedText = `+${kotaMetni(item.totalAmount)}`;
       spentText = `-${item.quantity} ${baseName}`;
     }
 
@@ -173,7 +180,7 @@ const LastTransactionScreen = () => {
               .locale(i18n.language)
               .format('D MMMM YYYY, HH:mm:ss')}
             tradePair={`${baseName}/${quoteName}`}
-            lastPrice={`${Number(item.price).toLocaleString()} ${quoteName}`}
+            lastPrice={kotaMetni(item.price)}
             onPress={() => navigateTo('SwapDetailScreen', { trade: item })}
           />
         </View>
@@ -201,14 +208,16 @@ const LastTransactionScreen = () => {
     const showDateHeader = index === 0 || currentDate !== prevDate;
     const pair = pairMap.get(item.tradePairId);
 
-    const quoteName =
-      pair?.quoteAsset === 'USD' ? 'USD' : (pair?.quoteItemName ?? 'ITEM');
+    // Yumuşak para kodu aynen gider (TimeCard geçitten okur); eşya kotası adıyla.
+    const quoteName = yumusakParaMi(pair?.quoteAsset)
+      ? (pair?.quoteAsset ?? '')
+      : kurEtiketi(pair?.quoteAsset, pair?.quoteItemName ?? 'ITEM');
     const baseName = pair?.baseItemName ?? item.tradePairId;
     const baseImage = pair?.baseItemImageUrl ?? null;
     const quoteImage = pair?.quoteItemImageUrl ?? null;
 
     const isBuy = item.side === 'BUY';
-    // 'USD' sözleşme kodu (TimeCard biçimi okur); ekranda VIRTUAL $ / SANAL $ (h.34).
+    // Yumuşak para kodu (TimeCard biçimi okur); ekranda VIRTUAL $ / SANAL $ (h.34).
     const quoteAdi = kurEtiketi(quoteName);
     const fromName = isBuy ? quoteAdi : baseName;
     const toName = isBuy ? baseName : quoteAdi;

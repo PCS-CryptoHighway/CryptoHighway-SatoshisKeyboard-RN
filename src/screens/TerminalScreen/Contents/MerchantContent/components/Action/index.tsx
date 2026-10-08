@@ -21,6 +21,7 @@ import { useWallet } from '../../../../../../hook/profile/profile.hook';
 import { useTranslation } from 'react-i18next';
 import { useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
+import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 
 // Integer quantity için numpad layout
@@ -112,7 +113,7 @@ const Action = () => {
         }
 
         let balance = 0;
-        if (selectedPair.quoteAsset === 'USD') {
+        if (yumusakParaMi(selectedPair.quoteAsset)) {
           balance = parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'));
         } else {
           // Quote Item Balance (e.g. Gold)
@@ -138,7 +139,7 @@ const Action = () => {
 
       if (price > 0) {
         let balance = 0;
-        if (selectedPair.quoteAsset === 'USD') {
+        if (yumusakParaMi(selectedPair.quoteAsset)) {
           balance = parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'));
         } else {
           // Quote Item Balance (e.g. Gold)

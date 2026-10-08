@@ -14,7 +14,9 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { Icon } from '../../../components/Icon';
-import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xMetni } from '../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface PairSelectorModalProps {
@@ -84,7 +86,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
             <Text
               style={[styles.pairQuote, { color: r('metinYumusak', K.textMutedDark) }]}
             >
-              {item.quoteAsset === 'USD' ? sanalKurEtiketi() : item.quoteItemName}
+              {kurEtiketi(item.quoteAsset, item.quoteItemName)}
             </Text>
           </View>
         </View>
@@ -94,7 +96,9 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
             style={[styles.pairPrice, { color: r('metin', K.white2) }]}
           >
             {item.lastPrice
-              ? `$${parseFloat(item.lastPrice).toLocaleString()}`
+              ? yumusakParaMi(item.quoteAsset)
+                ? p1xMetni(item.lastPrice, seciliParaDili())
+                : `${parseFloat(item.lastPrice).toLocaleString()} ${kurEtiketi(item.quoteAsset, item.quoteItemName)}`
               : '-'}
           </Text>
           <Text

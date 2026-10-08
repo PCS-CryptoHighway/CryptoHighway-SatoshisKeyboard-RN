@@ -105,6 +105,8 @@ def y1(yol, metin):
 
 
 def y2(yol, metin):
+    if yol == "src/sk/para/yumusakPara.ts":  # Y7 (a): sunucu KOD kümesi {P1X, USD}, oyuncu dizesi değil
+        return []
     return [(yol, no, "p1x_dizesi") for no, satir in enumerate(yorumsuz(metin).split("\n"), 1) if P1X.search(satir)]
 
 
@@ -292,6 +294,8 @@ MUTASYONLAR = [
     (y2, "src/sk/a.tsx", "{tamSayi(d)} P1X", {"p1x_dizesi"}),
     (y2, "src/sk/a.tsx", "const toplamP1x = k.toplamP1x; const P1X_PER_DOLAR = 100;", set()),
     (y2, "src/sk/a.tsx", "/** 100 P1X = 1 $ */ const x = 1; // P1X adı görünmez", set()),
+    (y2, "src/sk/para/yumusakPara.ts", "export const YUMUSAK_PARA_KODLARI = ['P1X', 'USD'];", set()),
+    (y2, "src/sk/para/kurAdi.ts", "export const KOD = 'P1X';", {"p1x_dizesi"}),
     (y3, "src/sk/d/en.json", '{"a": "CLAIM %d P1X", "b": "Virtual $"}', {"ayna_p1x"}),
     (y3, "src/sk/d/en.json", '{"p1xBalance": "x", "b": "toplamP1x"}', set()),
     (y5, "src/store/a.ts", "finalCombo = state.combo * stats.usdMultiplier;", {"sanal_dolar_carpimi"}),

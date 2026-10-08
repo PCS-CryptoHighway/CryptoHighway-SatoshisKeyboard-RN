@@ -11,6 +11,8 @@ import { Icon } from '../../../components/Icon';
 import { IMarketOrder } from '../../../services/marketplace/marketplace.types';
 import { useTranslation } from 'react-i18next';
 import { yuzdeSabit } from '../../../sk/sayi/sayi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xMetni, seciliParaDili } from '../../../sk/para/sanalDolar';
 
 type TimeCardProps = {
   order: IMarketOrder;
@@ -62,9 +64,8 @@ const TimeCard = ({
     });
     const normalizedQuote = (quoteLabel ?? '').toUpperCase();
 
-    if (normalizedQuote === 'USD') {
-      return `$${formatted}`;
-    }
+    // Yumuşak para çifti: emir fiyatı P1X defteri → sanal $ (÷100, seçili dil).
+    if (yumusakParaMi(quoteLabel)) return p1xMetni(raw, seciliParaDili());
     if (normalizedQuote) {
       return `${formatted} ${normalizedQuote}`;
     }

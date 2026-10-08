@@ -13,6 +13,9 @@ import { Icon } from '../../../components/Icon';
 import ExpiryDropdown, { getExpiryLabel } from '../components/ExpiryDropdown';
 import { LimitExpiryPreset } from '../../TerminalScreen/store/terminalStore';
 import CustomExpiryPicker from '../components/CustomExpiryPicker';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { kotaTutari } from '../../../sk/para/yumusakPara';
+import { seciliParaDili } from '../../../sk/para/sanalDolar';
 
 interface LimitFormProps {
   limitPrice?: number;
@@ -27,7 +30,6 @@ const LimitForm = ({
   const r = useRenk();
   const styles = useStyles();
   const selectedPair = useTerminalStore(s => s.selectedPair);
-  const tradeMode = useTerminalStore(s => s.tradeMode);
   const storeLimitPrice = useTerminalStore(s => s.limitPrice);
   const limitExpiryPreset = useTerminalStore(s => s.limitExpiryPreset);
   const setLimitExpiryPreset = useTerminalStore(s => s.setLimitExpiryPreset);
@@ -55,10 +57,15 @@ const LimitForm = ({
 
   if (!selectedPair) return null;
 
-  const assetName =
-    tradeMode === 'BUY'
-      ? selectedPair.quoteItemName
-      : selectedPair.baseItemName;
+  // Tetik fiyatı her iki yönde KOTA birimindedir (store P1X): yumuşak parada sanal $
+  // (÷100, `$` bir kez); eşya kotasında sayı + eşya adı. Eskiden SELL'de base adı
+  // basılıyordu (fiyat birimi değil) ve P1X çiftinde "1250 P1X" görünüyordu.
+  const tetikMetni = kotaTutari(
+    triggerPrice,
+    selectedPair.quoteAsset,
+    seciliParaDili(),
+    n => `${n} ${kurEtiketi(selectedPair.quoteAsset, selectedPair.quoteItemName)}`,
+  );
 
   const isCustom = limitExpiryPreset === 'custom';
 
@@ -72,7 +79,7 @@ const LimitForm = ({
           </Pressable>
         </View>
         <Text style={styles.inputValue}>
-          {triggerPrice} {assetName}
+          {tetikMetni}
         </Text>
       </View>
 

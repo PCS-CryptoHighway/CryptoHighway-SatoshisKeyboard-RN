@@ -1,5 +1,6 @@
 import { ITradePair } from '../../../../../services/marketplace/marketplace.types';
 import { QuoteFilter } from '../types';
+import { yumusakParaMi } from '../../../../../sk/para/yumusakPara';
 
 export const QUOTE_FILTERS: QuoteFilter[] = ['All', 'USD', 'Gold'];
 
@@ -13,11 +14,11 @@ export const filterTradePairs = (
   let filtered = pairs;
 
   if (filter === 'USD') {
-    filtered = filtered.filter(pair => pair.quoteAsset === 'USD');
+    filtered = filtered.filter(pair => yumusakParaMi(pair.quoteAsset));
   }
 
   if (filter === 'Gold') {
-    filtered = filtered.filter(pair => pair.quoteAsset !== 'USD');
+    filtered = filtered.filter(pair => !yumusakParaMi(pair.quoteAsset));
   }
 
   const normalizedQuery = searchQuery.toLowerCase().trim();

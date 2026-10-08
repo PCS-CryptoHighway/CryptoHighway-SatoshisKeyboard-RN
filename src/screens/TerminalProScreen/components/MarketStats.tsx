@@ -6,6 +6,9 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { TradeQuoteAsset } from '../../../services/marketplace/marketplace.types';
 import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xKisa, p1xMetni } from '../../../sk/para/sanalDolar';
 
 interface MarketStatsProps {
   lastPrice: string | null;
@@ -37,18 +40,20 @@ const MarketStats: React.FC<MarketStatsProps> = ({
 
   const formatPrice = (price: string | null) => {
     if (!price) return '-';
+    // Yumuşak para çifti: P1X defteri → sanal $ (÷100); eşya kotası kendi adıyla.
+    if (yumusakParaMi(quoteAsset)) return p1xMetni(price, seciliParaDili());
     const p = parseFloat(price);
-    if (quoteAsset === 'USD') {
-      return `$${p.toLocaleString('en-US')}`;
-    }
-    return `${p.toLocaleString('en-US')} ${quoteItemName ?? ''}`;
+    return `${p.toLocaleString('en-US')} ${kurEtiketi(quoteAsset, quoteItemName)}`;
   };
 
+  // Hacim kota cinsinden toplamdır (Server `update24hStats`): `$` yalnız yumuşak parada.
   const formatVolume = (vol: string) => {
+    if (yumusakParaMi(quoteAsset)) return p1xKisa(vol || '0', seciliParaDili());
     const v = parseFloat(vol || '0');
-    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(1)}M`;
-    if (v >= 1_000) return `$${(v / 1_000).toFixed(1)}K`;
-    return `$${v.toLocaleString('en-US')}`;
+    const ad = kurEtiketi(quoteAsset, quoteItemName);
+    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M ${ad}`;
+    if (v >= 1_000) return `${(v / 1_000).toFixed(1)}K ${ad}`;
+    return `${v.toLocaleString('en-US')} ${ad}`;
   };
 
   return (

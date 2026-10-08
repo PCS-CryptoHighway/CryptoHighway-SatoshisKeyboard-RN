@@ -22,6 +22,8 @@ import {
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
+import { p1xMetni } from '../../../../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 type PriceInfoSheet = {
@@ -65,7 +67,7 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
   // 2. Find GOLD/USD Pair (Global Benchmark)
   const goldUsdPair = useMemo(() => {
     return allPairs?.find(
-      p => p.baseItemName?.toLowerCase() === 'gold' && p.quoteAsset === 'USD',
+      p => p.baseItemName?.toLowerCase() === 'gold' && yumusakParaMi(p.quoteAsset),
     );
   }, [allPairs]);
 
@@ -104,7 +106,7 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
 
       // Fallback: QuoteItem/USD -> Convert to Gold
       const quoteToUsdPair = allPairs.find(
-        p => p.baseItemId === currentPair.quoteItemId && p.quoteAsset === 'USD',
+        p => p.baseItemId === currentPair.quoteItemId && yumusakParaMi(p.quoteAsset),
       );
       if (quoteToUsdPair?.lastPrice) {
         const quoteItemUsdPrice = parseFloat(quoteToUsdPair.lastPrice);
@@ -115,7 +117,7 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
     }
 
     // C. If Quote is USD
-    if (currentPair.quoteAsset === 'USD') {
+    if (yumusakParaMi(currentPair.quoteAsset)) {
       console.log('Calculating Rate (USD Pair):', {
         baseLastPrice,
         goldUsdPrice,
@@ -178,14 +180,12 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
 
     // SELL
     if (quoteData?.estimatedTotal) {
+      // Yumuşak parada toplam P1X defteri → sanal $ ($ bir kez, KARAR 52 g).
+      if (yumusakParaMi(selectedPair?.quoteAsset)) return p1xMetni(quoteData.estimatedTotal, seciliParaDili());
       const total = parseFloat(quoteData.estimatedTotal);
-      const currency =
-        selectedPair?.quoteAsset === 'USD'
-          ? 'USD'
-          : selectedPair?.quoteItemName || '';
       return `${total.toLocaleString('en-US', {
         maximumFractionDigits: 2,
-      })} ${kurEtiketi(currency)}`;
+      })} ${kurEtiketi(selectedPair?.quoteAsset, selectedPair?.quoteItemName || '')}`;
     }
 
     return '...';

@@ -10,12 +10,15 @@ import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { useStyles } from '../styles';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+import { kotaKisa } from '../kotaBicim';
 
 interface DepthSummaryProProps {
   bids: IOrderBookEntry[];
   asks: IOrderBookEntry[];
   availableForBuy: number;
   availableForSale: number;
+  /** Çiftin kota kodu: fiyat×adet toplamı kota birimindedir (`kotaKisa`). */
+  quoteAsset: string;
 }
 
 const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
@@ -23,6 +26,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
   asks,
   availableForBuy,
   availableForSale,
+  quoteAsset,
 }) => {
   const { t } = useTranslation();
   const styles = useStyles();
@@ -46,11 +50,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
     };
   }, [bids, asks]);
 
-  const formatVolume = (vol: number) => {
-    if (vol >= 1_000_000) return `$${(vol / 1_000_000).toFixed(2)}M`;
-    if (vol >= 1_000) return `$${(vol / 1_000).toFixed(2)}K`;
-    return `$${vol.toFixed(0)}`;
-  };
+  const formatVolume = (vol: number) => kotaKisa(vol, quoteAsset);
 
   return (
     <View style={styles.depthCardsContainer}>

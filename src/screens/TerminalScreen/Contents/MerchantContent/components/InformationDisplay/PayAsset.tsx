@@ -14,6 +14,7 @@ import { useTerminalStore, formatQuantity } from '../../../../store/terminalStor
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useEffect, useMemo } from 'react';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { p1xMetni, seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 
@@ -49,11 +50,11 @@ const PayAsset = () => {
     }
 
     if (tradeMode === 'BUY') {
-      // BUY modunda Quote asset veriyoruz (USD veya Item)
-      if (selectedPair.quoteAsset === 'USD') {
+      // BUY modunda kota veriyoruz: yumuşak para (sanal $) ya da eşya
+      if (yumusakParaMi(selectedPair.quoteAsset)) {
         const usdBalance = cuzdanBakiyesi(wallet, 'TERMINAL');
         return {
-          name: selectedPair.quoteItemName || 'USD',
+          name: kurEtiketi(selectedPair.quoteAsset),
           imageUrl: selectedPair.quoteItemImageUrl,
           // Bakiye P1X defteridir (100 P1X = $1) → `p1xMetni`, ham sayı $ diye basılmaz.
           balance: bilinenMetin(usdBalance, b => p1xMetni(b, seciliParaDili())),
@@ -66,7 +67,7 @@ const PayAsset = () => {
           item => item.itemId === selectedPair.quoteItemId,
         );
         return {
-          name: selectedPair.quoteItemName ?? 'Quote Item',
+          name: kurEtiketi(selectedPair.quoteAsset, selectedPair.quoteItemName ?? 'Quote Item'),
           imageUrl: selectedPair.quoteItemImageUrl,
           balance: bilinenMetin(miktar, formatQuantity),
         };

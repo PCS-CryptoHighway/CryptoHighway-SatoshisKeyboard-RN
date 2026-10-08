@@ -6,16 +6,19 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+import { kotaFiyati } from '../kotaBicim';
 
 interface OrderBookProps {
   bids: IOrderBookEntry[];
   asks: IOrderBookEntry[];
   isLoading: boolean;
+  /** Çiftin kota kodu: yumuşak parada fiyat P1X defteridir (`kotaFiyati`). */
+  quoteAsset: string;
 }
 
 const MAX_ROWS = 8;
 
-const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
+const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading, quoteAsset }) => {
   const { t } = useTranslation();
   const r = useRenk();
 
@@ -71,13 +74,13 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                 ({entry.orderCount})
               </Text>
               <Text style={[styles.price, { color: textColor }]}>
-                ${parseFloat(entry.price).toLocaleString()}
+                {kotaFiyati(entry.price, quoteAsset)}
               </Text>
             </>
           ) : (
             <>
               <Text style={[styles.price, { color: textColor }]}>
-                ${parseFloat(entry.price).toLocaleString()}
+                {kotaFiyati(entry.price, quoteAsset)}
               </Text>
               <Text
                 style={[styles.orderCount, { color: r('soluk', K.textMutedDark2) }]}
