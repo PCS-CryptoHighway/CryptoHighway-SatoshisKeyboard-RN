@@ -317,10 +317,15 @@ describe('dokunuş → sahne (iOS `deeplink: daily_return`)', () => {
     expect(ac).toHaveBeenCalledTimes(1);
   });
   it('soğuk açılış bildirimden olduysa açar', async () => {
-    n.getInitialNotification.mockResolvedValueOnce({ notification: { data: { deeplink: 'daily_return' } }, pressAction: { id: 'default' } });
-    const ac = jest.fn();
-    hatirlaticiDokunusu(ac);
-    await bosalt();
-    expect(ac).toHaveBeenCalledTimes(1);
+    // Blok 123: soğuk açılış sözü modül başına TEK (Android ilk çağrıda tüketir) → taze modül.
+    await jest.isolateModulesAsync(async () => {
+      const nk = require('react-native-notify-kit').default as Record<string, jest.Mock>;
+      nk.getInitialNotification.mockResolvedValueOnce({ notification: { data: { deeplink: 'daily_return' } }, pressAction: { id: 'default' } });
+      const h = require('../../src/sk/ekranlar/gunlukDonus/hatirlatici');
+      const ac = jest.fn();
+      h.hatirlaticiDokunusu(ac);
+      await bosalt();
+      expect(ac).toHaveBeenCalledTimes(1);
+    });
   });
 });

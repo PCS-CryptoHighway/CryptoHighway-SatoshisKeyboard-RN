@@ -34,6 +34,10 @@ kopya değil): iOS değişirse burası kırmızıya düşer.
       KAPALI; API ≥ 33 ve iOS'ta iOS varsayılanı. Eşik `bildirimIzni.ts`in
       izin penceresi eşiğinden okunur; okuma varsayılanı YAZMAZ (kayıtlı değer
       korunur); ayar ekranının ilk çizimi aynı varsayılandan
+  S1–S12 22 sa STREAK hatırlatıcısı (Blok 123) — iOS `LFAStreakReminderScheduler`
+      + `LFAOmegatsuResultHost` + `NotificationsSettingsView` + `OrdersViewModel`
+      `convergenceReminderOverride` + `AppDelegate` birebir; aynı tek kapıdan,
+      aynı izin yolundan; kimlikler Daily Return'den ayrı (biri ötekini silmez)
 
 iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_SAHNE_IOS_REF|ebcd7751>:…`;
 okunamazsa ⚪ ölçülemedi.
@@ -55,6 +59,9 @@ IOS_AYAR = "CryptoHighway/Components/Settings/NotificationsSettingsView.swift"
 IOS_KOPRU = "CryptoHighway/Service/LFAStreakReminderScheduler.swift"
 IOS_VM = "CryptoHighway/ViewModel/DailyReturnViewModel.swift"
 IOS_OTURUM = "CryptoHighway/Service/SessionManager.swift"
+IOS_SONUC = "CryptoHighway/Components/LFAGame/LFAOmegatsuResultHost.swift"
+IOS_ORDERS = "CryptoHighway/ViewModel/OrdersViewModel.swift"
+IOS_DELEGE = "CryptoHighway/AppDelegate.swift"
 
 PAKET = "package.json"
 HAT = "src/sk/ekranlar/gunlukDonus/hatirlatici.ts"
@@ -65,14 +72,21 @@ CIKIS = "src/components/Sheet/LogoutSheet.tsx"
 GIRIS = "index.js"
 MANIFEST = "android/app/src/main/AndroidManifest.xml"
 IZIN = "src/sk/ekranlar/ayarlar/bildirimIzni.ts"
+STREAK = "src/components/LFA/streakHatirlatici.tsx"
+LFA_KOPRU = "src/components/LFA/LfaSoketKoprusu.tsx"
+HESAP = "src/sk/ekranlar/lonca/orders/hesap.ts"
+KOK_NAV = "src/navigations/RootNavigator.tsx"
+LONCA_DIL = "src/sk/ekranlar/lonca/dil/{}.json"
 URET = "src/sk/ekranlar/gunlukDonus/dil/uret.mjs"
-ACILIS = ["App.tsx", GIRIS, "src/navigations/RootNavigator.tsx", KOKU, DURUM, HAT]
+ACILIS = ["App.tsx", GIRIS, "src/navigations/RootNavigator.tsx", KOKU, DURUM, HAT,
+          "src/components/LFA/streakHatirlatici.tsx", "src/components/LFA/LfaSoketKoprusu.tsx"]
 
 KUTUPHANE = "react-native-notify-kit"
 OTEKI = ["@notifee/react-native", "expo-notifications", "react-native-push-notification",
          "@react-native-community/push-notification-ios", "react-native-notifications",
          "@callstack/react-native-local-notifications"]
-DIL_ANAHTARLARI = ["push.daily.title", "push.daily.body", "notif.denied.title", "notif.denied.body", "daily.waiting"]
+DIL_ANAHTARLARI = ["push.daily.title", "push.daily.body", "notif.denied.title", "notif.denied.body", "daily.waiting",
+                   "push.streakRisk.title", "push.streakRisk.body", "push.d3.title", "push.d3.body"]
 
 YORUM = re.compile(r"^\s*(//|\*|/\*)")
 
@@ -153,6 +167,37 @@ ios_say(r"guard let today = home\?\.today, today\.claimed,\s*let nextClaimAt = t
 ios_say(r"home\?\.track\?\.count \?\? (\d+)", i_vm, "dongu")
 ios_say(r"DailyReturnReminderScheduler\.cancel\(\)", i_o, "cikis-iptal")
 
+# Blok 123 — streak (iOS `LFAStreakReminderScheduler` + çağıranları)
+i_s, i_or, i_de = ios(IOS_SONUC), ios(IOS_ORDERS), ios(IOS_DELEGE)
+S_KIMLIK = ios_say(r'private static let identifier = "([\w.]+)"', i_k, "s-kimlik").group(1)
+S_D3 = ios_say(r'private static let identifierD3 = "([\w.]+)"', i_k, "s-d3-kimlik").group(1)
+S_KANAL = ios_say(r'content\.threadIdentifier = "([\w.]+)"', i_k, "s-kanal").group(1)
+ios_say(rf'd3\.threadIdentifier = "{re.escape(S_KANAL)}"', i_k, "s-d3-ayni-kanal")
+S_BAG = ios_say(r'content\.userInfo = \["deeplink": "(\w+)"\]', i_k, "s-derin-bag").group(1)
+S_SURE = ios_say(r"afterSeconds seconds: TimeInterval = (\d+) \* 60 \* 60", i_k, "s-sure").group(1)
+S_D3_SURE = ios_say(r"timeInterval: (\d+) \* 60 \* 60,\s*repeats: false", i_k, "s-d3-sure").group(1)
+S_MIN = ios_say(r"timeInterval: max\(seconds, (\d+)\)", i_k, "s-alt-sinir").group(1)
+ios_say(r"removePendingNotificationRequests\(withIdentifiers: \[identifier, identifierD3\]\)[\s\S]*center\.add\(request\)", i_k, "s-iki-slot-sil-sonra-kur")
+ios_say(r"if orderOverride == nil \{\s*let d3 = ", i_k, "s-d3-yalniz-kanonik")
+ios_say(r'content\.title = orderOverride\?\.title \?\? AppLocale\.t\("push\.streakRisk\.title"\)', i_k, "s-baslik")
+ios_say(r'd3\.title = AppLocale\.t\("push\.d3\.title"\)', i_k, "s-d3-baslik")
+ios_say(r"guard settings\.authorizationStatus == \.authorized[\s\S]{0,200}?NotificationDeniedBridge\.fireOnceIfDenied", i_k, "s-izin-kopru")
+_sa = ios_say(r'@AppStorage\("(\w+)"\) private var streakRemindersEnabled: Bool = (true|false)', i_a, "s-ayar")
+S_AYAR, S_VARSAYILAN = _sa.group(1), _sa.group(2)
+ios_say(rf'forKey: "{S_AYAR}"\) as\? Bool\) \?\? {S_VARSAYILAN}', i_s, "s-ayar-sonuc-varsayilan")
+ios_say(r"if let streak = result\.currentStreak, streak > 0 \{", i_s, "s-tetik")
+S_TS = ios_say(r'UserDefaults\.standard\.set\(Date\(\)\.timeIntervalSince1970, forKey: "(\w+)"\)', i_s, "s-son-zincir").group(1)
+S_SERI = ios_say(r'UserDefaults\.standard\.set\(streak, forKey: "(\w+)"\)', i_s, "s-son-seri").group(1)
+ios_say(rf'let lastTs = UserDefaults\.standard\.double\(forKey: "{S_TS}"\)', i_a, "s-ayar-son-zincir")
+ios_say(rf"let remaining = {S_SURE}\.0 \* 60 \* 60 - elapsed\s*if remaining > {S_MIN} \{{", i_a, "s-kalan-sure")
+ios_say(r"\} else \{\s*LFAStreakReminderScheduler\.cancel\(\)", i_a, "s-kapatinca-iptal")
+ios_say(r"LFAStreakReminderScheduler\.cancel\(\)\s*DailyReturnReminderScheduler\.cancel\(\)", i_o, "s-cikis-iptal")
+ios_say(r"guard leadBeforeDeadline > 0, leadBeforeDeadline <= 24 \* 60 \* 60 else \{ return nil \}", i_or, "s-conv-24sa")
+ios_say(r"let strikingFraction = 0\.15", i_or, "s-conv-esik")
+ios_say(r'case \.none: return "your Order"', i_or, "s-conv-halk-yok")
+ios_say(r'title: AppLocale\.t\("orders\.closingSoon\.title"\),\s*body: String\(format: AppLocale\.t\("orders\.closingSoon\.body"\), people\)', i_or, "s-conv-metin")
+ios_say(rf'userInfo\["deeplink"\] as\? String == "{S_BAG}" \{{[\s\S]{{0,200}}?PushDeepLinkRouter\.shared\.handle\("/lfa"\)', i_de, "s-dokunus-lfa")
+
 # ── RN ───────────────────────────────────────────────────────────────────
 dosyalar = {y: oku(y) for y in (PAKET, HAT, DURUM, KOKU, AYAR, CIKIS, GIRIS, MANIFEST, URET)}
 for y, m in dosyalar.items():
@@ -223,7 +268,8 @@ istekler = [y for y in izlenen_dosyalar("src") if re.search(r"\.tsx?$", y) and "
 kural(istekler == [AYAR], f"H6-istek-yalniz-ayarlar ({', '.join(istekler) or 'yok'})", AYAR)
 kural(len(re.findall(r"\bizinIste\(\)", ay)) == 2, "H6-ayarlarda-iki-istek (primer + anahtar)", AYAR)
 ad_ = govde(ay, "const gunlukHatirlatmaDegisti", 1100)
-kural(re.search(r"if \(!v\) \{\s*hatirlaticiIptal\(\);\s*return;\s*\}[\s\S]*?if \(d === 'sorulmadi'\) d = await izinIste\(\)", ad_), "H6-istek-yalniz-acinca", AYAR)
+kural(re.search(r"if \(!v\) \{\s*hatirlaticiIptal\(\);\s*return;\s*\}\s*if \(\(await hatirlaticiIzni\(\)\) ===", ad_)
+      and re.search(r"if \(d === 'sorulmadi'\) d = await izinIste\(\)", govde(ay, "const hatirlaticiIzni", 700)), "H6-istek-yalniz-acinca", AYAR)
 
 # H7 — ayar satırı
 sat = re.search(r'testID="ayar-bildirim-gunluk"[\s\S]{0,400}?/>', ay)
@@ -232,8 +278,8 @@ kural(sat and "kilitli" not in sat and "durum=" not in sat, "H7-kilit-yok", AYAR
 kural(re.search(r"acik=\{gunlukHatirlatma\}", sat), "H7-acik-durumdan", AYAR)
 kural(re.search(r"degisti=\{gunlukHatirlatmaDegisti\}", sat), "H7-degisti", AYAR)
 kural(re.search(r"hatirlaticiAyariYaz\(v\)", ad_), "H7-kalici-yaz", AYAR)
-kural(re.search(r"if \(d === 'reddedildi'\) \{\s*setAyarUyarisi\(true\);\s*return;\s*\}", ad_), "H7-red-ayarlar-yolu", AYAR)
-kural(re.search(r"if \(d === 'izinli'\) useGunlukDonus\.getState\(\)\.hatirlaticiYenidenPlanla\(\);", ad_), "H7-acinca-yeniden-planla", AYAR)
+kural(re.search(r"if \(d === 'reddedildi'\) setAyarUyarisi\(true\);", govde(ay, "const hatirlaticiIzni", 700)), "H7-red-ayarlar-yolu", AYAR)
+kural(re.search(r"if \(\(await hatirlaticiIzni\(\)\) === 'izinli'\) useGunlukDonus\.getState\(\)\.hatirlaticiYenidenPlanla\(\);", ad_), "H7-acinca-yeniden-planla", AYAR)
 kural(re.search(r"hatirlaticiAyariOku\(\)\.then\(", ay), "H7-ilk-deger-kayittan", AYAR)
 kural(re.search(r"const hatirlaticiAyariOku = async[\s\S]{0,200}?return v === null \? varsayilanAyar\(AYAR_VARSAYILAN\) : v === 'true';", hat), "H7-varsayilan-okuma", HAT)
 
@@ -270,7 +316,8 @@ kural(re.search(r"const hatirlaticiKur = async[\s\S]{0,160}?\(await hatirlaticiA
 kural(re.search(r"hatirlaticiIptal\(\);\s*await signOut\(getAuth\(\)\);\s*setAuthenticated\(false\);", ck), "H8-cikista-iptal", CIKIS)
 kural(re.search(r"await deleteAccount\(\);[\s\S]*?hatirlaticiIptal\(\);\s*setAuthenticated\(false\);", ck), "H8-hesap-silmede-iptal", CIKIS)
 kural(re.search(r"hatirlaticiDokunusu\(\(\) => useGunlukDonus\.getState\(\)\.sunumIste\('notif'\)\)", ko), "H8-dokunus-sahne", KOKU)
-kural(len(re.findall(r"if \(type === EventType\.PRESS && bizim\(detail\.notification\)\)", hat)) == 2, "H8-dokunus-press-on-plan-ve-arka-plan", HAT)
+kural(re.search(r"if \(type === EventType\.PRESS && derinBag\(detail\.notification\) === bag\) ac\(\);", hat)
+      and re.search(r"if \(type === EventType\.PRESS && b\) dinleyiciler\.get\(b\)\?\.\(\);", hat), "H8-dokunus-press-on-plan-ve-arka-plan", HAT)
 kural(re.search(r"^hatirlaticiArkaPlan\(\);", gr, re.M), "H8-arka-plan-kaydi", GIRIS)
 
 # H9 — manifest
@@ -300,8 +347,108 @@ kural(not re.search(r"(title|body|name|description|message):\s*['\"`]", hat), "H
 for y, m in ((HAT, hat), (DURUM, dr)):
     kural(not re.search(r"@react-native-firebase/messaging|daily-return/remind|sendMessage|subscribeToTopic", m), "H11-uzak-push-0", y)
 
+# ── S — 22 sa STREAK hatırlatıcısı (Blok 123) ──────────────────────────────
+st = kod(oku(STREAK) or "")
+lk = kod(oku(LFA_KOPRU) or "")
+hs = kod(oku(HESAP) or "")
+kn = kod(oku(KOK_NAV) or "")
+for y, m in ((STREAK, st), (LFA_KOPRU, lk), (HESAP, hs), (KOK_NAV, kn)):
+    kural(m, "dosya-yok", y)
+# S1 sabitler iOS'tan; Daily Return'den ayrı kimlik
+for desen, ad in (
+    (rf"export const STREAK_KIMLIK = '{re.escape(S_KIMLIK)}';", "kimlik"),
+    (rf"export const STREAK_D3_KIMLIK = '{re.escape(S_D3)}';", "d3-kimlik"),
+    (rf"export const STREAK_KANAL_KIMLIK = '{re.escape(S_KANAL)}';", "kanal"),
+    (rf"export const STREAK_AYAR_ANAHTARI = '{S_AYAR}';", "ayar-anahtari"),
+    (rf"export const STREAK_AYAR_VARSAYILAN = {S_VARSAYILAN};", "ayar-varsayilan"),
+    (rf"export const STREAK_SURE_MS = {S_SURE} \* 3600 \* 1000;", "sure"),
+    (rf"export const STREAK_D3_MS = {S_D3_SURE} \* 3600 \* 1000;", "d3-sure"),
+    (rf"export const STREAK_DERIN_BAG = '{S_BAG}';", "derin-bag"),
+    (rf"export const SON_ZINCIR_ANAHTARI = '{S_TS}';", "son-zincir"),
+    (rf"export const SON_SERI_ANAHTARI = '{S_SERI}';", "son-seri"),
+):
+    kural(re.search(desen, hat), f"S1-{ad}", HAT)
+kural(len({I_KIMLIK, S_KIMLIK, S_D3}) == 3 and I_KANAL != S_KANAL and I_BAG != S_BAG, "S1-kimlikler-ayri", HAT)
+kural(int(S_MIN) * 1000 == int(I_ESIK) * 1000, "S1-alt-sinir-esikle-ayni", HAT)
+# S2 iki slot: birlikte sil → kur; 22 sa en az 60 sn; D3 yalnız kanonik sözde, derin bağsız
+sp = govde(hat, "export const streakPlanla", 2400)
+kural(re.search(r"cancelTriggerNotifications\(\[STREAK_KIMLIK, STREAK_D3_KIMLIK\]\)[\s\S]*createTriggerNotification\(", sp), "S2-iki-slot-sil-sonra-kur", HAT)
+kural(re.search(r"id: STREAK_KIMLIK,", sp) and re.search(r"id: STREAK_D3_KIMLIK,", sp), "S2-sabit-kimlikler", HAT)
+kural(re.search(r"type: TriggerType\.TIMESTAMP, timestamp: simdi \+ Math\.max\(sureMs, ESIK_MS\), alarmManager: alarm", sp), "S2-tetik-en-az-60sn", HAT)
+kural(re.search(r"type: TriggerType\.TIMESTAMP, timestamp: simdi \+ STREAK_D3_MS, alarmManager: alarm", sp), "S2-d3-72sa", HAT)
+kural(re.search(r"const alarm = \{ type: AlarmType\.SET_AND_ALLOW_WHILE_IDLE \};", sp), "S2-kesin-olmayan-alarm", HAT)
+d3 = re.search(r"if \(!ozel\) \{([\s\S]*?)\n    \}", sp)
+kural(d3 and "STREAK_D3_KIMLIK" in d3.group(1) and "deeplink" not in d3.group(1), "S2-d3-yalniz-kanonik-derin-bagsiz", HAT)
+kural(re.search(r"data: \{ deeplink: STREAK_DERIN_BAG \},", sp), "S2-derin-bag", HAT)
+kural(re.search(r"export const streakIptal = \(\) => notifee\.cancelTriggerNotifications\(\[STREAK_KIMLIK, STREAK_D3_KIMLIK\]\)", hat), "S2-iptal-iki-slot", HAT)
+kural(not re.search(r"cancelTriggerNotifications\(\s*\)|cancelAllNotifications|cancelNotification\(", hat), "S2-toptan-iptal-0", HAT)
+# S3 izin: zamanlayıcı yalnız okur, izinsiz sessiz, reddedildiyse aynı ömürde-bir köprü
+kural(re.search(r"const izin = await izinDurumu\(\)[^\n]*\n\s*if \(izin !== 'izinli'\) \{\s*if \(izin === 'reddedildi'\) await redKoprusu\(\);\s*return false;", sp), "S3-izin-okunur-sessiz-kopru", HAT)
+kural(len(re.findall(r"const redKoprusu = ", hat)) == 1, "S3-tek-kopru", HAT)
+# S4 tetik: zinciri ilerleten Omegatsu sonucu; ayar kapılı; son zincir ayardan bağımsız yazılır
+kural(re.search(r"omegatsuBitti: sonuc => \{\s*omegatsuBildirimi\(sonuc\);\s*streakZinciri\(sonuc\.currentStreak\);", lk), "S4-omegatsu-sonucu-tetikler", LFA_KOPRU)
+zn = govde(st, "export const streakZinciri", 600)
+kural(re.search(r"if \(!seri \|\| seri <= 0\) return;", zn), "S4-yalniz-seri-pozitif", STREAK)
+kural(re.search(r"if \(await streakAyariOku\(\)\) await streakPlanla\(STREAK_SURE_MS, convergence\(STREAK_SURE_MS, simdi\), simdi\);", zn), "S4-ayar-kapili-22sa", STREAK)
+kural(re.search(r"\[SON_ZINCIR_ANAHTARI, String\(simdi / 1000\)\],\s*\[SON_SERI_ANAHTARI, String\(seri\)\],", zn), "S4-son-zincir-yazilir", STREAK)
+kural(re.search(r"const streakAyariOku = async[\s\S]{0,200}?return v === null \? varsayilanAyar\(STREAK_AYAR_VARSAYILAN\) : v === 'true';", hat), "S4-ayar-okuma-KARAR86", HAT)
+# S5 ayar satırı gerçek anahtar; S6 tek izin yolu
+ss = re.search(r'testID="ayar-bildirim-streak"[\s\S]{0,400}?/>', ay)
+ss = ss.group(0) if ss else ""
+kural(ss and "kilitli" not in ss and "durum=" not in ss, "S5-kilit-yok", AYAR)
+kural(re.search(r"acik=\{streakHatirlatma\}", ss) and re.search(r"degisti=\{streakHatirlatmaDegisti\}", ss), "S5-gercek-anahtar", AYAR)
+kural(re.search(r"const \[streakHatirlatma, setStreakHatirlatma\] = useState\(\(\) => varsayilanAyar\(STREAK_AYAR_VARSAYILAN\)\);", ay), "S5-ilk-cizim-KARAR86", AYAR)
+kural(re.search(r"streakAyariOku\(\)\.then\(v => canli\.current && setStreakHatirlatma\(v\)\)", ay), "S5-ilk-deger-kayittan", AYAR)
+sd = govde(ay, "const streakHatirlatmaDegisti", 500)
+kural(re.search(r"await streakAyariYaz\(v\);\s*if \(!v\) \{\s*streakIptal\(\);\s*return;\s*\}\s*if \(\(await hatirlaticiIzni\(\)\) === 'izinli'\) streakKalanSureyleKur\(\);", sd), "S5-kapat-iptal-ac-izin-kalan", AYAR)
+gd = govde(ay, "const gunlukHatirlatmaDegisti", 500)
+kural(re.search(r"if \(\(await hatirlaticiIzni\(\)\) === 'izinli'\) useGunlukDonus\.getState\(\)\.hatirlaticiYenidenPlanla\(\);", gd), "S6-gunluk-ayni-izin-yolu", AYAR)
+hz = govde(ay, "const hatirlaticiIzni", 700)
+kural(re.search(r"if \(d === 'sorulmadi'\) d = await izinIste\(\)", hz) and re.search(r"if \(d === 'reddedildi'\) setAyarUyarisi\(true\);", hz), "S6-tek-izin-yolu", AYAR)
+kural(len(re.findall(r"\bizinDurumu\(\)", ay)) == 2, "S6-izin-okuma-iki-yer (tazele + tek yol)", AYAR)
+kural("sk.caravan.official.eksik" not in ay, "S5-NOT-AVAILABLE-0", AYAR)
+# S7 kalan süre (anahtar açılışı + Android açılış geri kurma)
+kk = govde(st, "export const streakKalanSureyleKur", 700)
+kural(re.search(r"if \(!\(ts > 0 && seri > 0\)\) return false;", kk), "S7-son-zincir-sart", STREAK)
+kural(re.search(r"const kalan = STREAK_SURE_MS - \(simdi - ts \* 1000\);\s*if \(kalan <= ESIK_MS\) return false;", kk), "S7-kalan-60sn", STREAK)
+kural(re.search(r"return streakPlanla\(kalan, convergence\(kalan, simdi\), simdi\);", kk), "S7-kalanla-kur", STREAK)
+ag = govde(st, "export const streakAcilistaGeriKur", 400)
+kural(re.search(r"if \(!\(await streakAyariOku\(\)\) \|\| \(await streakBekliyor\(\)\)\) return false;\s*return streakKalanSureyleKur\(simdi\);", ag), "S7-acilis-yalniz-bekleyen-yoksa", STREAK)
+kural(re.search(r"\(await notifee\.getTriggerNotificationIds\(\)[^\n]*\)\.includes\(STREAK_KIMLIK\)", hat), "S7-bekleyen-okuma", HAT)
+# S8 Convergence sözü yalnız sunucu gerçeğinden
+kh = govde(hs, "export const kapanisHatirlatmasi", 900)
+kural(re.search(r"if \(!s\?\.available \|\| !s\.me \|\| !s\.orders \|\| !s\.settlementAt\) return null;", kh), "S8-veri-sart", HESAP)
+kural(re.search(r"const onde = kesim - \(simdi \+ sureMs\);\s*if \(onde <= 0 \|\| onde > 24 \* 3600 \* 1000\) return null;", kh), "S8-kesimden-once-24sa", HESAP)
+kural(re.search(r"if \(!yakinYaris\(s\.orders, s\.me\.order\)\) return null;", kh), "S8-yakin-yaris", HESAP)
+kural(re.search(r"const esik = 0\.15;", govde(hs, "export const yakinYaris", 900)), "S8-esik-15", HESAP)
+kural(re.search(r"const halkAdi = doktrin\(s\.me\.order\) \? halk\(s\.me\.order\) : 'your Order';", kh), "S8-halk-adi", HESAP)
+kural(re.search(r"title: lonca\('orders\.closingSoon\.title'\), body: lonca\('orders\.closingSoon\.body', halkAdi\)", kh), "S8-metin", HESAP)
+kural(re.search(r"kapanisHatirlatmasi\(queryClient\.getQueryData<OrderStandings>\(ORDERS_ANAHTAR\.standings\), sureMs, simdi\)", st), "S8-onbellekten-gozlemsiz", STREAK)
+kural(re.search(r"title: ozel\?\.title \?\? dT\('push\.streakRisk\.title'\),\s*body: ozel\?\.body \?\? dT\('push\.streakRisk\.body'\),", sp), "S8-ozel-yoksa-kanonik", HAT)
+# S9 çıkış / hesap silme: iki hatırlatıcı da söner (iOS sırası: streak, sonra Daily Return)
+kural(re.search(r"streakIptal\(\);\s*hatirlaticiIptal\(\);\s*await signOut\(getAuth\(\)\);", ck), "S9-cikista-iptal", CIKIS)
+kural(re.search(r"await deleteAccount\(\);[\s\S]*?streakIptal\(\);\s*hatirlaticiIptal\(\);\s*setAuthenticated\(false\);", ck), "S9-silmede-iptal", CIKIS)
+# S10 dokunuş: derin bağ haritası; soğuk açılış tek söz (Android ilk çağrıda tüketir); LFA'ya iner
+kural(re.search(r"streakDokunusu\(\(\) => \(navigation\.navigate as \(ad: string\) => void\)\('LFA'\)\)", st), "S10-dokunus-LFA", STREAK)
+kural(re.search(r"\{isAuthenticated && !isAdminMode && <StreakHatirlaticiKoku />\}", kn), "S10-kok-iki-kabukta", KOK_NAV)
+kural(len(re.findall(r"notifee\s*\.getInitialNotification\(\)", hat)) == 1 and re.search(r"if \(!ilkBildirim\) ilkBildirim = notifee", hat), "S10-ilk-bildirim-tek-soz", HAT)
+kural(re.search(r"if \(b === bag && !teslimEdilen\.has\(bag\)\) \{\s*teslimEdilen\.add\(bag\);\s*ac\(\);", hat), "S10-ilk-bildirim-bir-kez", HAT)
+kural(re.search(r"export const streakDokunusu = \(ac: \(\) => void\): \(\(\) => void\) => dokunusAbone\(STREAK_DERIN_BAG, ac\);", hat), "S10-streak-abone", HAT)
+kural(re.search(r"export const hatirlaticiDokunusu = \(ac: \(\) => void\): \(\(\) => void\) => dokunusAbone\(DERIN_BAG, ac\);", hat), "S10-gunluk-abone", HAT)
+# S11 dil: kanal adı ayar satırının sözü; Convergence metni iOS ile bayt bayt
+kural(re.search(r"name: aT\('settings\.notif\.streakReminder'\),\s*description: aT\('settings\.notif\.streakReminderHint'\),", sp), "S11-kanal", HAT)
+kural(re.search(r"\{ id: STREAK_D3_KIMLIK, title: dT\('push\.d3\.title'\), body: dT\('push\.d3\.body'\), android \}", sp), "S11-d3-metni", HAT)
+for dil in ("en", "tr"):
+    j = json.loads(oku(LONCA_DIL.format(dil)) or "{}")
+    ist = ios_strings(dil)
+    for k in ("orders.closingSoon.title", "orders.closingSoon.body"):
+        kural(k in ist and j.get(k) == ist[k], f"S11-{dil}-{k}-iOS", LONCA_DIL.format(dil))
+# S12 uzak push ikamesi 0 · açılışta izin isteği 0 (ACILIS listesinde)
+kural(not re.search(r"@react-native-firebase/messaging|sendMessage|subscribeToTopic|apiClient", st), "S12-uzak-push-0", STREAK)
+
 if kirmizi:
     print("\n".join(f"   {k}" for k in kirmizi))
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} kural kırmızı (iOS {IOS_REF})")
 bitir(YESIL, f"{AD}: Daily Return hatırlatıcı iOS {IOS_REF} birebir (tek atış · pencere {I_BAS}–{I_SON} · tavan +{I_TAVAN} sa · "
-             f"ayar varsayılanı {I_VARSAYILAN}, Android API < {E_API} kapalı (KARAR 86) · izin yalnız anahtar açılınca · {KUTUPHANE} tek kapı)")
+             f"ayar varsayılanı {I_VARSAYILAN}, Android API < {E_API} kapalı (KARAR 86) · izin yalnız anahtar açılınca · {KUTUPHANE} tek kapı) · "
+             f"streak {S_SURE} sa + D3 {S_D3_SURE} sa ({S_KIMLIK}, ayrı kimlik; Convergence sözü yalnız sunucudan)")

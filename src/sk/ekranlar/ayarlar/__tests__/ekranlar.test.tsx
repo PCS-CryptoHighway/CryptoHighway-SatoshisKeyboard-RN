@@ -134,11 +134,83 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     expect(var_('ayar-kayit-teyidi')).toBe(false);
   });
 
-  it('22 sa streak hatırlatıcısı Android’de yok: satır yerinde, kilitli, NOT AVAILABLE', async () => {
-    await kur(<BildirimAyarlari />);
-    expect(sw('ayar-bildirim-streak').props.disabled).toBe(true);
-    expect(sw('ayar-bildirim-streak').props.value).toBe(false);
-    expect(metin(bul('ayar-bildirim-streak-durum'))).toBe('NOT AVAILABLE');
+  // Blok 123 — 22 sa streak hatırlatıcısı gerçek anahtar (iOS `lfaStreakRemindersEnabled`).
+  describe('Streak hatırlatıcı anahtarı', () => {
+    const n = notifee as unknown as Record<string, jest.Mock>;
+    const SA = 3600 * 1000;
+    beforeEach(async () => {
+      await AsyncStorage.clear();
+    });
+    it('kilitsiz, NOT AVAILABLE yok; kayıt yoksa iOS varsayılanı AÇIK; ekran açılışı izin İSTEMEZ', async () => {
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-streak').props.disabled).toBeFalsy();
+      expect(sw('ayar-bildirim-streak').props.value).toBe(true);
+      expect(hepsi('ayar-bildirim-streak-durum')).toHaveLength(0);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+    });
+    it('kapatınca kayıt "false" + iki slot iptal; Daily Return’e dokunmaz; izin sorulmaz', async () => {
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', false);
+      expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBe('false');
+      expect(n.cancelTriggerNotifications).toHaveBeenCalledWith(['lfa.streak.reminder', 'lfa.streak.reminder.d3']);
+      expect(n.cancelTriggerNotification).not.toHaveBeenCalledWith('dailyreturn.reset.reminder');
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+    });
+    it('açınca: izin sorulmadıysa ŞİMDİ istenir (Daily Return ile AYNI yol) → izinliyse son zincirden KALAN süreyle kurar', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await AsyncStorage.multiSet([['lfaLastChainTs', String((Date.now() - 2 * SA) / 1000)], ['lfaLastChainStreak', '3']]);
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      iz.izinIste.mockResolvedValue('izinli');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+      iz.izinDurumu.mockResolvedValue('izinli');
+      await anahtar('ayar-bildirim-streak', true);
+      expect(iz.izinIste).toHaveBeenCalledTimes(1);
+      expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBe('true');
+      const kurulan = n.createTriggerNotification.mock.calls.find(c => c[0].id === 'lfa.streak.reminder');
+      expect(kurulan).toBeDefined();
+      const kalan = kurulan![1].timestamp - Date.now();
+      expect(kalan).toBeGreaterThan(20 * SA - 60_000);
+      expect(kalan).toBeLessThanOrEqual(20 * SA);
+    });
+    it('açınca: son zincir yoksa izin akışı yine aynı, kurulum yok', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', true);
+      expect(n.createTriggerNotification).not.toHaveBeenCalled();
+    });
+    it('açınca: reddedildiyse sistem Ayarları kartı (ana anahtar ve Daily Return ile aynı kart); kurulum yok', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await AsyncStorage.multiSet([['lfaLastChainTs', String((Date.now() - 2 * SA) / 1000)], ['lfaLastChainStreak', '3']]);
+      iz.izinDurumu.mockResolvedValue('reddedildi');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', true);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(var_('ayar-bildirim-kapali')).toBe(true);
+      expect(n.createTriggerNotification).not.toHaveBeenCalled();
+    });
+    it('KARAR 86: Android API 32, kayıt yok → KAPALI; API 33 → AÇIK', async () => {
+      const ilkOS = Platform.OS;
+      const ilkSurum = Platform.Version;
+      const surum = (os: string, v: number) => {
+        Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+        Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
+      };
+      try {
+        surum('android', 32);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+        expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBeNull();
+        await act(async () => r?.unmount());
+        surum('android', 33);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-streak').props.value).toBe(true);
+      } finally {
+        surum(ilkOS, ilkSurum as number);
+      }
+    });
   });
 
   // Blok 121 — Daily Return hatırlatıcı gerçek anahtar (iOS `dailyReturnRemindersEnabled`).
