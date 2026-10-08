@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""SK Streak sayfası mutasyon koşusu (sk-rn-sk-streak, 2026-10-08; elle koşulur, nöbet değil).
+"""SK Streak sayfası mutasyon koşusu (sk-rn-sk-streak + sk-rn-streak-2, 2026-10-08; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir; denetçisi (`nobet` = `sk_streak.py`, `jest` =
 `__tests__/sk-streak`, `kabuk` = kabuk testi) KIRMIZI vermeli. Dosya her durumda geri
 yazılır; sonda `git status` temiz olmalı. Çıktı: n/n öldü.
+2. dilim mutasyonları (`N*`) önce `tsc --noEmit` ile DERLENİR: derlenmeyen mutasyon
+"DERLENMEDİ" yazılır ve ölmüş sayılmaz (tip hatasıyla ölen mutasyon kanıt değildir).
 """
 import os
 import subprocess
@@ -18,6 +20,7 @@ UB = "src/sk/kabuk/SkUstBar.tsx"
 RO = "src/sk/ekranlar/ilerleme/rotalar.ts"
 SZ = "src/sk/kabuk/sozlesme/skDunya.json"
 TR = "src/localization/locales/tr.json"
+TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 
 NOBET = [sys.executable, "tools/nobet/sk_streak.py"]
 JEST = ["node_modules/.bin/jest", "--ci", "--silent", "__tests__/sk-streak"]
@@ -51,6 +54,30 @@ M = [
     ("J6 çözümleyici currentStreak'i sormaz", SV, "if (!sayi(currentStreak) || !mantik(todayCounted)", "if (!mantik(todayCounted)", ["jest"]),
     ("J7 reddedilmiş izin 'Açık' der", EK, "izin === 'reddedildi'\n        ? iT('ilerleme.bildirim.kapali')", "izin === 'reddedildi'\n        ? iT('ilerleme.bildirim.acik')", ["jest"]),
     ("J8 bugün alındıysa da CLAIM çizilir", EK, "  if (s.claimedToday) {", "  if (false) {", ["jest"]),
+    # ── 2. dilim (sk-rn-streak-2): 28 gün · ilk hafta · tam liste ──
+    ("N1 servis days'i yanıta koymaz", SV, "  if (days) s.days = days;\n", "", ["jest"]),
+    ("N2 çözümleyici null günü false'a çevirir", SV, "mantikYaDaNull(v.kept) ? { day: v.day, kept: v.kept }",
+     "mantikYaDaNull(v.kept) ? { day: v.day, kept: v.kept ?? false }", ["nobet", "jest"]),
+    ("N3 ölçülmeyen gün 'tutulmadı' çizilir", EK, "    case null:\n      return 'olculmedi';\n  }\n};\n\n/** Kutu",
+     "    case null:\n      return 'tutulmadi';\n  }\n};\n\n/** Kutu", ["jest"]),
+    ("N4 28 gün kapısı düşer (bozuk cevap çizilir)", EK, "s?.days && s.days.length === GUN_SAYISI ? s.days", "s?.days ? s.days", ["nobet", "jest"]),
+    ("N5 tam liste yerine pencere", EK, "y.all ?? y.steps", "y.steps", ["nobet", "jest"]),
+    ("N6 sayacı olmayan hafta satırı 'açık' çizilir", EK, "      return 'acik';\n    case null:\n      return 'olculmedi';",
+     "      return 'acik';\n    case null:\n      return 'acik';", ["jest"]),
+    ("N7 ilk hafta görevlerden önce (M0 sırası)", EK, "        <QuestStrip />\n        <IlkHafta r={r} />\n",
+     "        <IlkHafta r={r} />\n        <QuestStrip />\n", ["nobet", "jest"]),
+    ("N8 ⓘ week.page düşer", EK, ' bilgi="week.page"', "", ["nobet", "jest"]),
+    ("N9 TR 'sayılmıyor' iOS'tan sapar", TR, '"ilerleme.hafta.sayilmiyor": "oyun sunucusunda henüz sayılmıyor"',
+     '"ilerleme.hafta.sayilmiyor": "henüz sayılmıyor"', ["nobet", "jest"]),
+    ("N10 bozuk gün kabul edilir (kept tipi sorulmaz)", SV, "nesne(v) && metin(v.day) && mantikYaDaNull(v.kept) ? { day: v.day, kept: v.kept }",
+     "nesne(v) && metin(v.day) ? { day: v.day, kept: v.kept as boolean | null }", ["jest"]),
+    ("N11 istemci 28 günü seriden türetir", EK, "const gunler = s?.days && s.days.length === GUN_SAYISI ? s.days : undefined;",
+     "const gunler = s ? Array.from({ length: GUN_SAYISI }, (_, i) => ({ day: String(i), kept: i >= GUN_SAYISI - s.currentStreak })) : undefined;",
+     ["nobet", "jest"]),
+    ("N12 bugün çerçevesi düşer", EK, "bugun={g.day === son}", "bugun={g.day === son && false}", ["jest"]),
+    ("N13 kapsam satırı ölçülmeyen gün yokken de", EK, "sayim.olculmedi > 0 && daysSince ?", "daysSince ?", ["jest"]),
+    ("N14 hepsi bitince kapı çizilmez", EK, "{hepsiBitti ? <AdimlarBitti", "{hepsiBitti && false ? <AdimlarBitti", ["jest"]),
+    ("N15 adım numarası düşer", EK, "{`${sira}.`}", "{`${sira}`}", ["jest"]),
 ]
 
 DENETCI = {"nobet": NOBET, "jest": JEST, "kabuk": KABUK}
@@ -74,6 +101,9 @@ def main():
         try:
             with open(p, "w", encoding="utf-8") as f:
                 f.write(asil.replace(eski, yeni, 1))
+            if ad.startswith("N") and subprocess.run(TSC, cwd=KOK, capture_output=True).returncode != 0:
+                print(f"{ad}: DERLENMEDİ — sayılmadı", flush=True)
+                continue
             for d in denetciler:
                 sonuc[d] = kos(d)
         finally:
