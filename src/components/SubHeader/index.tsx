@@ -22,7 +22,7 @@ import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../utils/price';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 import { WalletPool } from '../../services/profile/profile.types';
-import { getActiveDisplayBalance } from '../../utils/balance';
+import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../sk/sifir/yokluk';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../../screens/TerminalScreen/store/terminalStore';
 
@@ -61,10 +61,11 @@ const SubHeader: React.FC<SubHeaderProps> = ({
   // 1. Wallet Data
   const usdText = isWalletLoading
     ? '...'
-    : formatBalance(getActiveDisplayBalance(wallet, pool));
+    : bilinenMetin(cuzdanBakiyesi(wallet, pool), formatBalance);
+  // Okunamazsa 0 değil (RN-okunamaz): okunmadı "—", Gold satırı yok (null) gerçek 0.
   const goldText = isGoldLoading
     ? '...'
-    : formatBalance(String(goldItem?.quantity ?? '0'));
+    : bilinenMetin(kalemMiktari(goldItem), q => formatBalance(String(q)));
 
   // 2. uPNL & Projected Data
   const projectedText =

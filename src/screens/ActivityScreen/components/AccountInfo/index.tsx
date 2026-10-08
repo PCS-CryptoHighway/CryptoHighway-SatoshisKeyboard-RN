@@ -13,7 +13,7 @@ import { formatNumberShort } from '../../../../utils/price';
 import { useShowcaseQuery } from '../../hooks/useShowcase';
 import { useTranslation } from 'react-i18next';
 import { ShowcaseItem } from '../../services/showcase.service';
-import { getActiveDisplayBalance } from '../../../../utils/balance';
+import { bilinenMetin, cuzdanBakiyesi } from '../../../../sk/sifir/yokluk';
 import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
 import { rozetYuvasiEtiketi } from '../../../../sk/lfa/rozetPasif';
@@ -28,7 +28,8 @@ const AccountInfo = () => {
   const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
 
-  const balance = getActiveDisplayBalance(wallet, 'ACTIVITY');
+  // Okunamazsa 0 değil (RN-okunamaz): cüzdan okunmadıysa "—", "$0" değil.
+  const balance = cuzdanBakiyesi(wallet, 'ACTIVITY');
   const items = showcase || [];
   const slots = [0, 1, 2];
 
@@ -44,7 +45,7 @@ const AccountInfo = () => {
     <View style={styles.container}>
       <Text style={styles.name}>{profile?.name}</Text>
       <Spacer height={verticalScale(8)} />
-      <Text style={styles.balance}>{'$' + formatNumberShort(balance)}</Text>
+      <Text style={styles.balance}>{bilinenMetin(balance, b => '$' + formatNumberShort(b))}</Text>
       <Spacer height={verticalScale(24)} />
       <View style={styles.itemSection}>
         {slots.map(index => {

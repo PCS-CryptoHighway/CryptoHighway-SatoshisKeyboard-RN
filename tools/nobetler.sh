@@ -41,6 +41,7 @@ NOBETLER=(
   "tools/nobet/sanal_dolar.py"
   "tools/nobet/sayi_bicim.py"
   "tools/nobet/sifir_yasasi.py"
+  "tools/nobet/okunamaz_sifir.py"
   "tools/nobet/tr_bicim.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"

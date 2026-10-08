@@ -53,7 +53,7 @@ const CreateOrderScreen = () => {
     stats,
     formattedCurrentPrice,
     formattedLiqPrice,
-    walletBalanceStr,
+    walletBalanceMetni,
     isSubmitting,
     isLimitPriceMissing,
     handleSubmit,
@@ -123,7 +123,7 @@ const CreateOrderScreen = () => {
         <MarginSection
           marginUsd={marginUsd}
           sliderValue={marginSliderValue}
-          walletBalance={walletBalanceStr}
+          walletBalance={walletBalanceMetni}
           onMarginChange={useOpenOrderStore.getState().setMarginUsd}
           onSliderChange={handleMarginSlider}
         />

@@ -20,7 +20,7 @@ import { useUserItem } from '../../../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../../../constants/items';
 import { useUnrealizedPnl } from '../../../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../../../utils/price';
-import { getActiveDisplayBalance } from '../../../../utils/balance';
+import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../../sk/sifir/yokluk';
 import React, { useMemo } from 'react';
 
 const BadgeDot = () => {
@@ -115,10 +115,11 @@ const CurrencyIndicator = () => {
 
   const usdText = isWalletLoading
     ? '...'
-    : formatBalance(getActiveDisplayBalance(wallet));
+    : bilinenMetin(cuzdanBakiyesi(wallet), formatBalance);
+  // Okunamazsa 0 değil (RN-okunamaz): okunmadı "—", Gold satırı yok (null) gerçek 0.
   const goldText = isGoldLoading
     ? '...'
-    : formatBalance(String(goldItem?.quantity ?? '0'));
+    : bilinenMetin(kalemMiktari(goldItem), q => formatBalance(String(q)));
   const projectedText =
     hasPositions && projectedUsd ? formatBalance(projectedUsd) : '-';
 

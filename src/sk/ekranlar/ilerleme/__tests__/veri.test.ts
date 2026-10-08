@@ -189,6 +189,24 @@ describe('başarımlar — 22 rozet, kaynak alanlar sunucunun', () => {
     expect(acik('forge-primal')).toBe(false);
     expect(l.find(b => b.id === 'collector-100')!.ilerleme).toBe(1001);
   });
+  it('okunamadı ≠ 0: kaynak yoksa ilerleme `undefined`, rozet açılmaz, "yakın" sayılmaz', () => {
+    const l = basarimlariHesapla({});
+    expect(l.every(b => b.ilerleme === undefined && !b.acik && !esigeYakin(b))).toBe(true);
+  });
+  it('envanter TAM okundu, GOLD satırı yok → gold 0 (gerçek); cüzdan okunmadı → servet `undefined`', () => {
+    const l = basarimlariHesapla({ kalemler: [] });
+    expect(l.find(b => b.id === 'wealth-gold-1k')!.ilerleme).toBe(0);
+    expect(l.find(b => b.id === 'collector-100')!.ilerleme).toBe(0);
+    expect(l.find(b => b.id === 'wealth-p1x-1m')!.ilerleme).toBeUndefined();
+    expect(l.find(b => b.id === 'streak-3')!.ilerleme).toBeUndefined();
+  });
+  it('sunucu `bestPeakAps`/`longestChainCount` söylemediyse o rozetler `undefined`', () => {
+    const l = basarimlariHesapla({ ...bos, ilerleme: { longestStreak: 4 } });
+    expect(l.find(b => b.id === 'streak-3')!.ilerleme).toBe(4);
+    expect(l.find(b => b.id === 'combat-aps-30')!.ilerleme).toBeUndefined();
+    expect(l.find(b => b.id === 'combat-chains-10')!.ilerleme).toBeUndefined();
+    expect(l.find(b => b.id === 'combat-first-omegatsu')!.ilerleme).toBeUndefined();
+  });
   it('ilk-geçiş: veri yokken ne mühür ne tören; ilk hesap SESSİZ taban; sonra yalnız yeni', () => {
     const l = basarimlariHesapla({ ...bos, ilerleme: { longestStreak: 8 } });
     expect(yeniAcilanlar(l, false, false, new Set())).toEqual({ muhurle: [], toren: [], tabanKur: false });
