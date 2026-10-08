@@ -140,6 +140,12 @@ const anahtarli = (metin, ozellik) => {
 };
 const statikSayi = (metin, ad) => zorunlu(Number(new RegExp(`static let ${ad}\\s*=\\s*(\\d+)`).exec(metin)?.[1] ?? NaN) || undefined, ad);
 const statikDize = (metin, ad) => zorunlu(new RegExp(`static let ${ad}\\s*=\\s*"([^"]+)"`).exec(metin)?.[1], ad);
+const zeroLawEn = (metin, ad) =>
+  zorunlu(
+    new RegExp(`static let ${ad}\\s*=\\s*"([^"]+)"`).exec(metin)?.[1] ??
+      new RegExp(`static var ${ad}\\s*:\\s*String\\s*\\{\\s*dil\\(\\s*"([^"]+)"`).exec(metin)?.[1],
+    ad,
+  );
 const renkHex = ad => zorunlu(new RegExp(`static let ${ad}\\s*=\\s*Color\\(hex:\\s*"([0-9A-Fa-f]{6})"\\)`).exec(ios.renkler)?.[1], ad);
 
 const iosAyna = {
@@ -167,7 +173,9 @@ const iosAyna = {
     otomatik: statikDize(ios.yuva, 'otomatikAnahtari'),
   },
   merdivenMantrasi: statikDize(ios.merdiven, 'mantra'),
-  sifir: { notYet: statikDize(ios.sifir, 'notYet'), unmarked: statikDize(ios.sifir, 'unmarked') },
+  // iOS 68eeeffd ZeroLaw sözcüklerini dile bağladı (`static var x: String { dil("EN", "TR") }`);
+  // ayna EN değeri taşır (salon `[K]` glifleri EN). Eski `static let` şekli de okunur.
+  sifir: { notYet: zeroLawEn(ios.sifir, 'notYet'), unmarked: zeroLawEn(ios.sifir, 'unmarked') },
   torenGunuAnahtari: zorunlu(/@AppStorage\("(ritual\.[a-zA-Z]+)"\)/.exec(ios.oda)?.[1], 'ritual.envelopeDay'),
   renkler: { celikNotr: renkHex('celikNotr'), celikKoyu: renkHex('celikKoyu'), bandYesili: renkHex('bandYesili'), fiilMenekse: renkHex('fiilMenekse') },
 };
