@@ -16,7 +16,7 @@
 
   Kırmızıların kaynağı: kabuk sözleşmesi/dili 49'dan (iOS birlesim-6 ile üretildi), bilgi aynası + piyasa TR 54'ten (iOS birlesim-6 + Server birlesim-4 ile üretildi). iOS Blok 29 ve Server Blok 28 `sk`ye inip `../IOS` · `../Server` ileri alınınca env gerekmez.
 - **Tam filo** (üç env + `AD_TARAMASI`): **🟢 29 · 🔴 0** · 🟠 2 (`sanal_dolar` tavan · eslint 60 hata / 226 uyarı = tavan 60/226) · ⚪ 1 (`yol_paritesi`, `openapi.json` yok). tsc **0** · jest **2457/2466, kırık 0** (9 atlanan taban; dallar: 42 2428/2437 · 43 2453/2462 · 49 2431/2440 · 50 2429/2438 · 46 2415/2424 · 54 2106/2119 kırık 4 = kendi tabanı) → hiçbir daldan kötü değil. Ad taraması (iki sözcük, ağaç + index + commit kimlik/mesajları) **0**.
-- **Gradle:** bu birleşimde koşulmadı — birleşim yeni kaynak eklemedi; 43 (7m 19s) · 49 (7m 21s) · 50 · 42 dallarında ayrı ayrı ✓. Birleşik APK **ölçülemedi**.
+- **Gradle (orkestra 9c7e1221 "evet"):** `assembleDebug --no-daemon -PuseUnity=false -PreactNativeArchitectures=arm64-v8a` (JDK 17, `ANDROID_HOME=~/sk-data/android-sdk`) **BUILD SUCCESSFUL 2m 48s**, 926 görev, `app-debug.apk` 79,6 MB (sha256 `c1b6254b258189c9…`) → `android/app/build` · `.cxx` · `android/build` silindi; eslint nöbeti sonra 🟠 60/226 (tavan, kirlenme yok).
 - **Dört başlık (deneyim kabulü):** bu ağaçta Android emülatör/girişli hesap yok (`emulator`/`adb` PATH'te yok, girişli test hesabı Reader'da) → aşağıdakilerin hepsi cihazda **ölçülemedi**; ölçülenler test/nöbet düzeyinde.
 
   | yüzey | (1) animasyon/efekt | (2) ses/haptik | (3) anatomi | (4) oynanış |
