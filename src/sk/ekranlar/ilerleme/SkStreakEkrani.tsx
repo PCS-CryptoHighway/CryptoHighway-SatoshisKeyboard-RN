@@ -306,7 +306,7 @@ const IlkAdimlar: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) => {
       {y && y.steps.length > 0 ? (
         <View style={stiller.liste}>
           {y.steps.map(adim => (
-            <AdimSatiri key={adim.id} r={r} adim={adim} git={git} dene={k => void tekrarla(k)} />
+            <AdimSatiri key={adim.id} r={r} adim={adim} git={git} dene={k => tekrarla(k).catch(() => undefined)} />
           ))}
           {tekrarHatasi ? <SkYuzeyDurumu metin={hataMetni(tekrarHatasi)} renk={r('amber', '')} /> : null}
         </View>
@@ -337,7 +337,7 @@ const ClaimSatiri: React.FC<P & { s: SeriDurumu }> = ({ r, s }) => {
         acik={!talepSuruyor}
         basildi={() => {
           his('medium');
-          void talepEt();
+          talepEt().catch(() => undefined);
         }}
       />
     );
@@ -382,10 +382,7 @@ const GunlukGold: React.FC<P & { seriHal: IlerlemeHali<SeriDurumu> }> = ({ r, se
               <View
                 key={k.gun}
                 testID="sk-streak-gold-kutu"
-                style={[
-                  stiller.kutu,
-                  { borderColor: k.dolu ? r('amber', '') : r('cizgi', ''), backgroundColor: k.dolu ? r('girdi', '') : 'transparent' },
-                ]}
+                style={[stiller.kutu, k.dolu ? { borderColor: r('amber', ''), backgroundColor: r('girdi', '') } : { borderColor: r('cizgi', '') }]}
               >
                 <SkYazi rol="satir" renk={r('soluk', '')} tekSatir>
                   {iT('ilerleme.gold.gun', k.gun)}
@@ -493,11 +490,13 @@ export const SkStreakEkrani: React.FC = () => {
   const [yenileniyor, setYenileniyor] = useState(false);
   const ad = yolAdi('skStreak');
   const seri = seriHal.tur === 'hazir' ? seriHal.veri : undefined;
-  const git = useCallback((y: SkYol) => void yolYurut(y, navigation), [navigation]);
+  const git = useCallback((y: SkYol) => {
+    yolYurut(y, navigation);
+  }, [navigation]);
 
   useFocusEffect(
     useCallback(() => {
-      void yenile();
+      yenile().catch(() => undefined);
       izinDurumu()
         .then(setIzin)
         .catch(() => setIzin(undefined));
@@ -511,7 +510,9 @@ export const SkStreakEkrani: React.FC = () => {
       yenileniyor={yenileniyor}
       yenile={() => {
         setYenileniyor(true);
-        void yenile().finally(() => setYenileniyor(false));
+        yenile()
+          .catch(() => undefined)
+          .finally(() => setYenileniyor(false));
       }}
     >
       <View style={stiller.govde}>
@@ -533,7 +534,7 @@ export const SkStreakEkrani: React.FC = () => {
         kapat={hesapBaglaKapat}
         baglandi={() => {
           hesapBaglaKapat();
-          void yenile();
+          yenile().catch(() => undefined);
         }}
       />
     </EkranKabugu>
