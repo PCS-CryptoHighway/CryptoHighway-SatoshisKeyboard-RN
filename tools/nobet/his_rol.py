@@ -416,6 +416,7 @@ TUM = {
     "src/sk/ekranlar/sezon/parcalar.tsx": {"dinamik": 1, "light": 1},
     "src/sk/ekranlar/sosyal/DmGelenKutusuEkrani.tsx": {"light": 1},
     "src/sk/ekranlar/sosyal/parcalar.tsx": {"light": 5},
+    "src/sk/hesap/SkOdulDuvari.tsx": {"light": 1},  # iOS SKOdulDuvari hapticFeedback() — daily_challenge ×2 (Blok 97)
     "src/sk/kabuk/SkAltNavigator.tsx": {"dinamik": 1, "light": 1, "secim": 1},
     "src/sk/kabuk/SkCekmece.tsx": {"light": 1},
     "src/sk/kabuk/SkKabukAnahtari.tsx": {"light": 1},

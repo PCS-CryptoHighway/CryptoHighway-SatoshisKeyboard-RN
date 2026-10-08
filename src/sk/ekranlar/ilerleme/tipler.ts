@@ -153,7 +153,15 @@ export type GunlukDurum = {
   hasMet: boolean;
   claimed: boolean;
   rewardP1x: number;
+  /** KARAR 53 (d) — claim kapısıyla aynı Classic ödül yüklemi (sunucu). `false` → "Topla" yerine
+   *  bağlama yolu; yok (eski sunucu) → açık. iOS `DailyChallengeStatus.rewardEligible: Bool?`. */
+  rewardEligible?: boolean;
 };
+
+/** Hedef tuttu, alınmadı ve sunucu KABUL EDECEK (iOS `toplanabilir`). */
+export const gunlukToplanabilir = (d: GunlukDurum): boolean => d.hasMet && !d.claimed && d.rewardEligible !== false;
+/** Hedef tuttu, alınmadı ama bu hesap toplayamaz → bağlama yolu (iOS `baglamaGerekli`). */
+export const gunlukBaglamaGerekli = (d: GunlukDurum): boolean => d.hasMet && !d.claimed && d.rewardEligible === false;
 
 export type GunlukTahsil = {
   success: boolean;
@@ -198,6 +206,9 @@ export const gunlukDurumCoz = (v: unknown): GunlukDurum | undefined => {
   if (!modifier || !tamsayi(v.currentChain) || !tamsayi(v.targetChain) || !mantik(v.hasMet) || !mantik(v.claimed) || !tamsayi(v.rewardP1x)) {
     return undefined;
   }
+  // iOS `Bool?`: yok/null → açık; tipi yanlışsa decode DÜŞER.
+  const uygun = istege(v.rewardEligible, mantik);
+  if (uygun === null) return undefined;
   return {
     date: v.date,
     modifier,
@@ -206,6 +217,7 @@ export const gunlukDurumCoz = (v: unknown): GunlukDurum | undefined => {
     hasMet: v.hasMet,
     claimed: v.claimed,
     rewardP1x: v.rewardP1x,
+    ...(uygun !== undefined ? { rewardEligible: uygun } : {}),
   };
 };
 

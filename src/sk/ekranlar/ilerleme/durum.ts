@@ -188,6 +188,10 @@ type GunlukDurumu = {
   /** 60 sn pencere — fırtına yok. */
   bayatsaOku: (simdi?: number) => void;
   tahsilEt: (uid?: string) => Promise<GunlukTahsil | undefined>;
+  /** KARAR 36 bağlama sheet'i (iOS `SKOdulDuvari(kaynak: "daily_challenge")` → `.presentAccountLink`). */
+  hesapBaglaAcik: boolean;
+  hesapBaglaAc: () => void;
+  hesapBaglaKapat: () => void;
   sifirla: () => void;
 };
 
@@ -206,6 +210,9 @@ export const hesapAnahtari = (uid: string | undefined, anahtar: string): string 
 export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
   yukleniyor: false,
   tahsilEdiliyor: false,
+  hesapBaglaAcik: false,
+  hesapBaglaAc: () => set({ hesapBaglaAcik: true }),
+  hesapBaglaKapat: () => set({ hesapBaglaAcik: false }),
   gorevOku: async () => {
     const surum = ++gorevSurum;
     set({ yukleniyor: true, hata: undefined });
@@ -267,7 +274,7 @@ export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
     return s.veri;
   },
   sifirla: () =>
-    set({ gorev: undefined, durum: undefined, yukleniyor: false, tahsilEdiliyor: false, hata: undefined, sonuc: undefined, sonOkuma: undefined }),
+    set({ gorev: undefined, durum: undefined, yukleniyor: false, tahsilEdiliyor: false, hata: undefined, sonuc: undefined, sonOkuma: undefined, hesapBaglaAcik: false }),
 }));
 
 // ── Rewards ──────────────────────────────────────────────────────────────

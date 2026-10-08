@@ -13,6 +13,10 @@
  *   · haftalık ray YALNIZ sunucu `upcoming` verirse; hedef/kese rayda yok
  *   · sayaç "SYNCING" der, "—" değil; kadans kalan süreden
  *   · claim hatası düğmenin dibinde (ölü kod değil)
+ *   · KARAR 53 (d/e): sunucu `rewardEligible == false` derse CLAIM çizilmez, ödül duvarı
+ *     (`SkOdulDuvari kaynak="daily_challenge"`) çizilir — hedef tuttuysa CLAIM yerine,
+ *     tutmadıysa hedef satırının altında (şart emekten önce); dokunuş KARAR 36 bağlama
+ *     sheet'ini açar, bağlanınca durum yeniden okunur
  *
  * Android farkı (DURUM): "Take Today's Position" Pro dünyasını teklifin
  * coin'iyle açar; iOS'taki ÖN-KURULU LongShort sayfası RN `ProScreen`de yok.
@@ -35,7 +39,10 @@ import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import { IlerlemeIkon } from './ikon';
 import { ZeroLaw, carpanMetni, gunAdi, ilerlemeKesri, kadans, kalanSaniye, modifierGlifi, saat } from './kurallar';
 import { useGunlukDurumu } from './durum';
+import { gunlukBaglamaGerekli } from './tipler';
 import type { GunlukDurum, GunlukGorev, GunlukModifier, PiyasaTeklifi } from './tipler';
+import { SkOdulDuvari } from '../../hesap/SkOdulDuvari';
+import { SkHesapBaglaSheet } from '../../hesap/SkHesapBaglaSheet';
 import { Bas, Degrade, EkranKabugu, HoloCerceve, IlerlemeCubugu, YildizZemin, Yazi, alfa, hex, inter, mono } from './ortak';
 
 const ALTIN = '#FFD700';
@@ -51,6 +58,8 @@ export const GunlukGorevEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) =>
   const hata = useGunlukDurumu(s => s.hata);
   const gorevOku = useGunlukDurumu(s => s.gorevOku);
   const durumOku = useGunlukDurumu(s => s.durumOku);
+  const hesapBaglaAcik = useGunlukDurumu(s => s.hesapBaglaAcik);
+  const hesapBaglaKapat = useGunlukDurumu(s => s.hesapBaglaKapat);
   const ad = yolAdi('dailyChallenge');
   const amber = hex(tema, 'amber');
   const vurgu = hex(tema, 'vurgu');
@@ -102,6 +111,14 @@ export const GunlukGorevEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) =>
           <View style={stiller.height40} />
         </View>
       </View>
+      <SkHesapBaglaSheet
+        acik={hesapBaglaAcik}
+        kapat={hesapBaglaKapat}
+        baglandi={() => {
+          hesapBaglaKapat();
+          durumOku();
+        }}
+      />
     </EkranKabugu>
   );
 };
@@ -173,6 +190,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
   const tema = useTema();
   const vurgu = hex(tema, 'vurgu');
   const metin = hex(tema, 'metin');
+  const hesapBaglaAc = useGunlukDurumu(s => s.hesapBaglaAc);
   return (
     <HoloCerceve testID="gunluk-ilerleme" vurgu={vurgu} etiket="PROGRESS" style={stiller.holoIc}>
       <View style={stiller.satir}>
@@ -202,12 +220,18 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
               <IlerlemeIkon ad="checkmark.seal.fill" boy={13} renk={vurgu} />
               <Text style={[inter(12, 'bold'), { color: vurgu }]}>{t('daily.ch.claimed', p1xMetni(durum.rewardP1x, seciliParaDili()))}</Text>
             </View>
+          ) : gunlukBaglamaGerekli(durum) ? (
+            <SkOdulDuvari kaynak="daily_challenge" ac={hesapBaglaAc} />
           ) : durum.hasMet ? (
             <TahsilDugmesi odul={durum.rewardP1x} />
           ) : (
-            <Text testID="gunluk-hedefe-ulas" style={[inter(11, 'medium'), { color: tema.renk.soluk }]}>
-              {t('daily.ch.reachTarget', durum.targetChain)}
-            </Text>
+            <>
+              <Text testID="gunluk-hedefe-ulas" style={[inter(11, 'medium'), { color: tema.renk.soluk }]}>
+                {t('daily.ch.reachTarget', durum.targetChain)}
+              </Text>
+              {/* KARAR 53 (d): şart emekten ÖNCE görünür. */}
+              {durum.rewardEligible === false ? <SkOdulDuvari kaynak="daily_challenge" ac={hesapBaglaAc} /> : null}
+            </>
           )}
         </>
       ) : (
