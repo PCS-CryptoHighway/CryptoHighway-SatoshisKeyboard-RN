@@ -92,8 +92,8 @@ describe('SK Text', () => {
     dil.language = 'tr';
     expect(yazilar(ciz(<Text style={BUYUK}>{'kombo 1,0x · 250x'}</Text>))).toEqual(['KOMBO 1,0x · 250x']);
   });
-  it('çarpan olmayan x büyür (MAX · 0X1F · 4X4 · x2)', () => {
-    expect(yazilar(ciz(<Text style={BUYUK}>{'max 0x1f 4x4 x2 box'}</Text>))).toEqual(['MAX 0X1F 4X4 X2 BOX']);
+  it('çarpan olmayan x büyür (MAX · 0X1F · 4X4 · X2 · B2X)', () => {
+    expect(yazilar(ciz(<Text style={BUYUK}>{'max 0x1f 4x4 x2 box b2x'}</Text>))).toEqual(['MAX 0X1F 4X4 X2 BOX B2X']);
   });
   it('tek yardımcı: buyukHarf da aynı kuralla (kod kipi dahil)', () => {
     expect(buyukHarf('3x boost scroll', 'dil')).toBe('3x BOOST SCROLL');

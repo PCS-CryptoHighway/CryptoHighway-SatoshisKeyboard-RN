@@ -106,9 +106,19 @@ export const metinDili = (metin: string, dil: HarfDili = uygulamaDili()): HarfDi
   return k.ayni.has(metin) || (k.en.has(metin) && !k.tr.has(metin)) ? 'en' : 'tr';
 };
 
-/** `metin`i verilen dilde büyütür: TR i → İ, ı → I; EN yerelsiz. */
+/**
+ * Büyütülmüş metinde çarpan parçası (iOS `RDLKasa.carpanParcasi`, KARAR 62 b):
+ * rakamla başlayıp rakamla biten sayı (ayraçlı) + `X`, öncesinde ve ardında harf
+ * ya da rakam YOK (`0X1F` değil, `4X4` değil, `MAX` değil). Yakalanan `X` küçülür.
+ */
+const CARPAN_PARCASI = /(?<![\p{L}\p{N}])(\d(?:[\d.,]*\d)?)X(?![\p{L}\p{N}])/gu;
+
+/**
+ * `metin`i verilen dilde büyütür: TR i → İ, ı → I; EN yerelsiz. Kaldıraç ve
+ * çarpan sonda KÜÇÜK ASCII x kalır (`1,0x` · `12.5x` · `250x`; iOS `RDLKasa.buyut`).
+ */
 export const buyukHarfDilde = (metin: string, dil: HarfDili): string =>
-  (dil === 'tr' ? metin.replace(/i/g, 'İ').replace(/ı/g, 'I') : metin).toUpperCase();
+  (dil === 'tr' ? metin.replace(/i/g, 'İ').replace(/ı/g, 'I') : metin).toUpperCase().replace(CARPAN_PARCASI, '$1x');
 
 /** TEK büyük harf yardımcısı (iOS `buyukHarf(_ kip:)`). `'dil'` → metnin kendi dili · `'kod'` → yerelsiz. */
 export const buyukHarf = (metin: string, kip: HarfKipi): string =>
