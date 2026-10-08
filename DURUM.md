@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-toren-ses — pano-temizlendi töreni (`quest.dailyOpsCleared`) + ses/haptik adaptörü A-5 (iOS `QuestHomeViewModel.maybeCelebrateBoardCleared` · `AchievementCelebrationHost` · `SFXManager.playEnhanced` aynası; iOS ref e1f33f22) (dal `sk-rn-toren-ses` ← `origin/sk-rn-kapi-2` b967b4f, worktree `RN-toren-ses`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_e98061bc "ilerle"; **Blok 72**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Mimari not (kod öncesi):**
+  1. **Tek host:** `src/sk/toren/SkTorenHost.tsx`, `AppNavigator`da `SheetHost`tan sonra BİR kez. Yeni kuyruk/çizici yok: A-18 `useTorenKuyrugu` + `TorenKatmani` yeniden kullanılır (iOS: "mevcut achievement host'unu reuse, ekstra host YOK").
+  2. **Çift çizim yok:** host takılıyken (`kureselHost > 0`) İlerleme ekranlarının iç `TorenKatmani`si çizmez; host yokken (yalnız ekran testleri) eskisi gibi çizer.
+  3. **Kim tetikler:** kuyruğa yalnız sunucu cevabı yazar (günlük tahsil · tally çekimi · THE ROAD · başarımlar — mevcut) + YENİ: quest claim `claimed:true` VE son okunan `home.quests`in hepsi claimed (bu kod dahil) → 1,7 sn sonra `daily-ops-cleared-<UTC gün>`. Yerel tahmin yok.
+  4. **Günde bir:** işaret `hk.<uid>.questDailyClearedDay` (iOS anahtarı; iOS `HesapKapsami` HESAP kapsamı) — uid yoksa tören yok (iOS: oturumsuz claim yok).
+  5. **Metin:** `quest.dailyOpsCleared` + `quest.cer.header` + `quest.cer.voice.none` (iOS birebir EN+TR). Kimlik kuşanma RN'de yok → iOS `.none` dalı, renk `KimlikRenkleri.tempest`, taş değil (3,5 sn).
+  6. **Sıra:** kuyruk FIFO, aynı anda tek tören, aynı id ikinci kez girmez; satır-içi kutlama (1,6 sn) söndükten sonra (1,7 sn) host'a. iOS erteleme eksenleri (Omegatsu · Purchase Ascension · Pack reveal · Daily Return sahnesi) RN'de global sahne olarak YOK (ölçüldü) → erteleme yok; tören Modal'ı sheet'lerin üstünde.
+  7. **Ses/haptik (A-5):** `src/sk/fx/fx.ts` tek kapı. iOS `SFXManager`: `fx.eylem(ActionSound, his?)` = `playEnhanced(_:haptic:)`, `fx.sistem(SFX, his?)` = `play(_:haptic:)`, `fx.his(HapticEvent)` = `haptic(_:)`. His türleri iOS'un altısı (light · medium · heavy · success · uyari · secim).
+  8. **Ayar:** iOS anahtarları `sfxEnabled` / `hapticEnabled` (AsyncStorage, CİHAZ kapsamı, yoksa AÇIK); ses kapalıysa ses düşer, haptik kapalıysa haptik düşer — ikisi bağımsız (iOS).
+  9. **Bağlama:** `kabuk/his.ts` ve `paket/ortak.tsx` `paketHissi` adaptöre devreder → ray çipinin uyarı haptiği (b967b4f) ve bütün SK kabuk haptikleri ayar anahtarına uyar. Classic (`src/components`, `src/screens`) doğrudan çağrıları bu dilimde dokunulmaz (sayısı rapora).
+  10. **Tören sesi:** host sunumunda iOS birebir — normal: `fx.sistem('rare','success')`; taş: `fx.sistem('rare','heavy')` + 350 ms `fx.eylem('win')`. Ses adaptörü bugün SESSİZ (kütüphane yok, çağrı sayılır) → oyuncu ses DUYMAZ; haptik gerçek.
+
 ## 2026-10-08 · RN-kapi-2 — çekmece kapısı (Blok 66) Streak 2 ucuna katlandı + kalan 5 iOS kapısı + ray çipi kapalı rolü (dal `sk-rn-kapi-2` ← `origin/sk-rn-streak-2` 009fded, worktree `RN-kapi-2`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_5ba8bb68 "ilerle") · **`sk`ye BİRLEŞMEDİ**
 
 - **Adım 1 ✓ katlama (`e34f251`):** `git merge --no-ff origin/sk-rn-cekmece-kapi` (b654627) → çakışma yalnız `DURUM.md` (iki bölüm de kaldı: Streak 2 + Streak 1 üstte, çekmece kapısı altta). Kanıt: `tsc` 0 · jest **2509/2518 kırık 0** (9 atlanan taban; 2500 + 9 çekmece) · `cekmece_kapi.py` 🟢 · `sk_streak.py` 🟢.
