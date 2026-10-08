@@ -361,22 +361,20 @@ test('D-a çekmece metni: EN STREAK · DAILY QUESTS — TR STREAK · GÜNLÜK G�
   }
 });
 
-test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; STREAK → gerçek Streak Hub', async () => {
+test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → satır KAPALI, basılmaz · açık → Activity "quests" çıpası; STREAK → gerçek Streak Hub', async () => {
   // Kuyruk a8: RN Activity'de görev şeridi doğdu (`ekranlar/gorev/rotalar.ts`); eski "dürüst boş kök"
   // (görev şeridi yok) hükmü bilerek değişti. Taban kaydı yerinde (eksiltme yok).
+  // RN-cekmece-kapi (iOS `SKCekmece.satirDugmesi` `.disabled(!acik)`): kapalı satır artık basılınca
+  // KAPALI köke İNMEZ — iOS gibi hiç tetiklenmez, çekmece açık kalır. Rota kapısı (KAPALI kök) başka
+  // girişler için yerinde (`__tests__/quest-serit` ölçer); kapalı satır rolü `__tests__/cekmece-kapi`de.
   // `sonOkuma` taze: çekmece açılışındaki `fetchIfStale` bu testte ağa gitmez.
   useQuestDurumu.setState({ home: undefined, sonOkuma: Date.now() });
   let r = await kur();
   await bas(r, 'sk-cekmece-ac');
-  await bas(r, 'sk-cekmece-DAILY QUESTS');
+  const kapaliSatir = bul(r, 'sk-cekmece-DAILY QUESTS').find(n => n.props.accessibilityState !== undefined);
+  expect(kapaliSatir?.props.accessibilityState).toEqual({ disabled: true });
   await act(async () => { await new Promise(res => setTimeout(res, 250)); });
-  expect(var_(r, 'sk-cekmece')).toBe(false);
-  expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(true);
-  const durum = bul(r, 'sk-bos-kok-durum')[0].findAll(n => (n.type as unknown) === 'Text')
-    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join('')).join('');
-  expect(durum).toBe('NOT OPEN ON THIS SERVER');
-  expect(var_(r, 'sk-bos-kok-geri')).toBe(true);
-  await bas(r, 'sk-bos-kok-geri');
+  expect(var_(r, 'sk-cekmece')).toBe(true);
   expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(false);
 
   act(() => useQuestDurumu.setState({ home: { available: true, serverNow: '2026-10-08T10:00:00.000Z', quests: [] }, sonOkuma: Date.now() }));
