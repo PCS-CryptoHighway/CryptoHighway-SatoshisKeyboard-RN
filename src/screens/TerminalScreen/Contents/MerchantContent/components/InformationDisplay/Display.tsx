@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
 import { useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
+import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import {
   useMarketQuote,
@@ -51,10 +52,10 @@ const Display = () => {
       : 0;
 
   // 2. Gold Equivalent
-  // Base Item 'Gold' ve Quote 'USD' olan pair
+  // Base Item 'Gold' ve kotası yumuşak para (sanal $) olan pair
   const goldPair = useMemo(() => {
     return allPairs?.find(
-      p => p.baseItemName?.toLowerCase() === 'gold' && p.quoteAsset === 'USD',
+      p => p.baseItemName?.toLowerCase() === 'gold' && yumusakParaMi(p.quoteAsset),
     );
   }, [allPairs]);
 
@@ -64,7 +65,8 @@ const Display = () => {
 
   // If quoteAsset is already Gold (i.e. NOT USD), then actualCost IS the gold value.
   // If quoteAsset is USD, we divide by Gold Price to get Gold amount.
-  const isQuoteUSD = selectedPair?.quoteAsset === 'USD';
+  // İkisi de P1X defteri: oran birimsizdir (÷100 gerekmez).
+  const isQuoteUSD = yumusakParaMi(selectedPair?.quoteAsset);
 
   const goldEquivalent = useMemo(() => {
     if (actualCost <= 0) return 0;

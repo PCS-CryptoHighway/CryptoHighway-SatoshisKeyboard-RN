@@ -12,15 +12,18 @@ import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+import { kotaFiyati } from '../kotaBicim';
 
 interface DepthChartProProps {
   bids: IOrderBookEntry[];
   asks: IOrderBookEntry[];
+  /** Çiftin kota kodu: yumuşak parada fiyat P1X defteridir (`kotaFiyati`). */
+  quoteAsset: string;
 }
 
 const BAR_COUNT = 20;
 
-const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
+const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks, quoteAsset }) => {
   const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
@@ -114,7 +117,7 @@ const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
       {/* Price Labels */}
       <View style={styles.depthChartLabels}>
         <Text style={styles.depthChartLabel}>
-          ${chartData.minBidPrice.toFixed(2)}
+          {kotaFiyati(chartData.minBidPrice, quoteAsset)}
         </Text>
         <Text style={[styles.depthChartLabel, { color: r('kazanc', K.h00DC82) }]}>
           BID
@@ -126,7 +129,7 @@ const DepthChartPro: React.FC<DepthChartProProps> = memo(({ bids, asks }) => {
           ASK
         </Text>
         <Text style={styles.depthChartLabel}>
-          ${chartData.maxAskPrice.toFixed(2)}
+          {kotaFiyati(chartData.maxAskPrice, quoteAsset)}
         </Text>
       </View>
     </Animated.View>

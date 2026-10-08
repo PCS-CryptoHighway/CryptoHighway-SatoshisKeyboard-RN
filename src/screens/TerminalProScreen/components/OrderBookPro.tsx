@@ -13,11 +13,14 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
 import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
+import { kotaFiyati } from '../kotaBicim';
 
 interface OrderBookProProps {
   bids: IOrderBookEntry[];
   asks: IOrderBookEntry[];
   isLoading: boolean;
+  /** Çiftin kota kodu: yumuşak parada fiyat P1X defteridir (`kotaFiyati`). */
+  quoteAsset: string;
 }
 
 const MAX_ROWS = 10;
@@ -28,12 +31,13 @@ interface OrderRowProps {
   side: 'bid' | 'ask';
   depthPercent: number;
   index: number;
+  quoteAsset: string;
 }
 
-const OrderRow = memo(({ entry, side, depthPercent, index }: OrderRowProps) => {
+const OrderRow = memo(({ entry, side, depthPercent, index, quoteAsset }: OrderRowProps) => {
   const styles = useStyles();
   const isBid = side === 'bid';
-  const price = parseFloat(entry.price);
+  const fiyat = kotaFiyati(entry.price, quoteAsset);
   
   return (
     <Animated.View
@@ -56,13 +60,13 @@ const OrderRow = memo(({ entry, side, depthPercent, index }: OrderRowProps) => {
             {entry.quantity.toLocaleString()}
           </Text>
           <Text style={[styles.orderBookPrice, styles.orderBookPriceBid]}>
-            ${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {fiyat}
           </Text>
         </>
       ) : (
         <>
           <Text style={[styles.orderBookPrice, styles.orderBookPriceAsk]}>
-            ${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {fiyat}
           </Text>
           <Text style={[styles.orderBookQty, styles.orderBookQtyAsk]}>
             {entry.quantity.toLocaleString()}
@@ -77,6 +81,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
   bids,
   asks,
   isLoading,
+  quoteAsset,
 }) => {
   const { t } = useTranslation();
   const r = useRenk();
@@ -151,6 +156,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
           {displayedBids.length > 0 ? (
             displayedBids.map((bid, index) => (
               <OrderRow
+                quoteAsset={quoteAsset}
                 key={`bid-${index}`}
                 entry={bid}
                 side="bid"
@@ -170,6 +176,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
           {displayedAsks.length > 0 ? (
             displayedAsks.map((ask, index) => (
               <OrderRow
+                quoteAsset={quoteAsset}
                 key={`ask-${index}`}
                 entry={ask}
                 side="ask"
@@ -189,7 +196,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
       <View style={styles.orderBookSpread}>
         <Text style={styles.orderBookSpreadText}>{t('terminalPro.spread')}</Text>
         <Text style={styles.orderBookSpreadValue}>
-          ${spread.toFixed(2)} ({yuzdeSabit(spreadPercent, seciliParaDili())})
+          {kotaFiyati(spread, quoteAsset)} ({yuzdeSabit(spreadPercent, seciliParaDili())})
         </Text>
       </View>
     </Animated.View>

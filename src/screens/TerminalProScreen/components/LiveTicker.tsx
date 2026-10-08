@@ -22,6 +22,8 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import Svg, { Path } from 'react-native-svg';
 import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xMetni } from '../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface LiveTickerProps {
@@ -112,9 +114,8 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
   });
 
   const formatPrice = (p: number) => {
-    if (quoteSymbol === 'USD') {
-      return `$${p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
+    // Yumuşak para çifti: P1X defteri → sanal $ (÷100, seçili dil).
+    if (yumusakParaMi(quoteSymbol)) return p1xMetni(p, seciliParaDili());
     return `${p.toLocaleString('en-US')} ${kurEtiketi(quoteSymbol)}`;
   };
 

@@ -21,8 +21,9 @@ import { ITradePair } from '../../services/marketplace/marketplace.types';
 import SearchIcon from '../../assets/icons/search.svg';
 import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
-import { sanalKurEtiketi } from '../../sk/para/kurAdi';
 import { kurEtiketi } from '../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../sk/para/yumusakPara';
+import { p1xKisa, p1xMetni } from '../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 type QuoteFilter = 'All' | 'USD' | 'Gold';
@@ -49,21 +50,14 @@ const TradePairItem = React.memo(
     const priceChange = parseFloat(item.priceChange24h);
     const isPositive = priceChange >= 0;
 
-    const getQuoteLabel = (pair: ITradePair): string => {
-      if (pair.quoteAsset === 'USD') return sanalKurEtiketi();
-      return pair.quoteItemName || 'ITEM';
-    };
+    const getQuoteLabel = (pair: ITradePair): string =>
+      kurEtiketi(pair.quoteAsset, pair.quoteItemName || 'ITEM');
 
     const formatPrice = (price: string | null, quoteAsset: string): string => {
       if (!price) return '-';
+      // Yumuşak para çifti: fiyat P1X defteridir → sanal $ (÷100, seçili dil).
+      if (yumusakParaMi(quoteAsset)) return p1xMetni(price, seciliParaDili());
       const num = parseFloat(price);
-
-      if (quoteAsset === 'USD') {
-        return `$${num.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })}`;
-      }
 
       return `${num.toLocaleString('en-US', {
         minimumFractionDigits: 2,
@@ -72,6 +66,8 @@ const TradePairItem = React.memo(
     };
 
     const formatVolume = (volume: string): string => {
+      // Hacim kota cinsinden toplamdır: yumuşak parada P1X → sanal $.
+      if (yumusakParaMi(item.quoteAsset)) return p1xKisa(volume || '0', seciliParaDili());
       const num = parseFloat(volume);
       if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
       if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
@@ -136,9 +132,9 @@ const TerminalProScreen: React.FC = () => {
     let filtered = pairs;
 
     if (activeQuoteFilter === 'USD') {
-      filtered = filtered.filter(p => p.quoteAsset === 'USD');
+      filtered = filtered.filter(p => yumusakParaMi(p.quoteAsset));
     } else if (activeQuoteFilter === 'Gold') {
-      filtered = filtered.filter(p => p.quoteAsset !== 'USD');
+      filtered = filtered.filter(p => !yumusakParaMi(p.quoteAsset));
     }
 
     if (searchQuery.trim()) {

@@ -16,6 +16,7 @@ import MarketItemCard from './components/MarketItemCard';
 import WatchAdSection from './components/WatchAdSection';
 import { useRenk } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
+import { yumusakParaMi } from '../../../../sk/para/yumusakPara';
 import useStyles from './styles';
 import type {
   ICaravanItem,
@@ -253,7 +254,7 @@ const CaravanContentInner = () => {
 
   // Get USD icon from API (same as Item tab)
   const usdIconUrl = useMemo(() => {
-    const usdPair = tradePairs?.find(p => p.quoteAsset === 'USD');
+    const usdPair = tradePairs?.find(p => yumusakParaMi(p.quoteAsset));
     return usdPair?.quoteItemImageUrl ?? null;
   }, [tradePairs]);
 

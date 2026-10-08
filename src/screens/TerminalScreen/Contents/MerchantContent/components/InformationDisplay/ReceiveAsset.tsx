@@ -14,6 +14,8 @@ import {
   useTradePairs,
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { kotaTutari, yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
+import { p1xMetni } from '../../../../../../sk/para/sanalDolar';
 import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
@@ -62,6 +64,7 @@ const ReceiveAsset = () => {
         name: 'ITEM',
         imageUrl: null,
         ownedBalance: undefined as number | undefined,
+        yumusak: false,
       };
     }
 
@@ -75,26 +78,30 @@ const ReceiveAsset = () => {
           hasNextPage,
           item => item.itemId === selectedPair.baseItemId,
         ),
+        yumusak: false,
       };
     } else {
-      // SELL modunda Quote asset alıyoruz (USD veya Item)
-      if (selectedPair.quoteAsset === 'USD') {
+      // SELL modunda kota alıyoruz: yumuşak para (sanal $) ya da eşya
+      if (yumusakParaMi(selectedPair.quoteAsset)) {
         const usdBalance = cuzdanBakiyesi(wallet, 'TERMINAL');
         return {
-          name: selectedPair.quoteItemName || 'USD',
+          name: kurEtiketi(selectedPair.quoteAsset),
           imageUrl: selectedPair.quoteItemImageUrl,
+          // Bakiye P1X defteridir → gösterimde `p1xMetni` (÷100).
           ownedBalance: usdBalance === undefined ? undefined : parseFloat(usdBalance),
+          yumusak: true,
         };
       } else {
         // ITEM quote
         return {
-          name: selectedPair.quoteItemName ?? 'Quote Item',
+          name: kurEtiketi(selectedPair.quoteAsset, selectedPair.quoteItemName ?? 'Quote Item'),
           imageUrl: selectedPair.quoteItemImageUrl,
           ownedBalance: listeMiktari(
             userItemsData?.pages,
             hasNextPage,
             item => item.itemId === selectedPair.quoteItemId,
           ),
+          yumusak: false,
         };
       }
     }
@@ -128,18 +135,17 @@ const ReceiveAsset = () => {
       ? ((actualCost - projectedCost) / projectedCost) * 100
       : 0;
 
-  const formattedActualCost =
-    selectedPair?.quoteAsset === 'USD'
-      ? actualCost.toLocaleString('en-US', {
-          style: 'currency',
-          currency: 'USD',
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-      : `${actualCost.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })}G`;
+  // Maliyet kota birimindedir: yumuşak parada P1X → sanal $ (÷100).
+  const formattedActualCost = kotaTutari(
+    actualCost,
+    selectedPair?.quoteAsset,
+    seciliParaDili(),
+    n =>
+      `${n.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}G`,
+  );
 
   return (
     <View style={styles.container}>
@@ -163,12 +169,7 @@ const ReceiveAsset = () => {
             />
             <Text style={styles.balanceText}>
               {bilinenMetin(assetInfo.ownedBalance, b =>
-                assetInfo.name === 'USD'
-                  ? b.toLocaleString('en-US', {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })
-                  : formatQuantity(b),
+                assetInfo.yumusak ? p1xMetni(b, seciliParaDili()) : formatQuantity(b),
               )}
             </Text>
           </View>

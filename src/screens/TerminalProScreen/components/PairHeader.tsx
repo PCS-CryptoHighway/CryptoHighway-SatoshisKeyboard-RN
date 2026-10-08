@@ -6,7 +6,7 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { Icon } from '../../../components/Icon';
-import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
 
 interface PairHeaderProps {
   pair: ITradePair | null;
@@ -50,9 +50,7 @@ const PairHeader: React.FC<PairHeaderProps> = ({ pair, onPress }) => {
           </Text>
           <Text style={[styles.pairQuote, { color: r('metinYumusak', K.textMutedDark) }]}>
             {pair
-              ? pair.quoteAsset === 'USD'
-                ? `/ ${sanalKurEtiketi()}`
-                : `/ ${pair.quoteItemName}`
+              ? `/ ${kurEtiketi(pair.quoteAsset, pair.quoteItemName)}`
               : t('terminalPro.tapToChoose')}
           </Text>
         </View>

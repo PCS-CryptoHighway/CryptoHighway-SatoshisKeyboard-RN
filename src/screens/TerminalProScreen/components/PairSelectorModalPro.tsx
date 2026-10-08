@@ -21,7 +21,9 @@ import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
-import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { p1xKisa, p1xMetni } from '../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface PairSelectorModalProProps {
@@ -93,11 +95,13 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
   const priceChange = parseFloat(pair.priceChange24h || '0');
   const isPositive = priceChange >= 0;
 
+  // Hacim kota cinsinden toplamdır: `$` yalnız yumuşak parada (P1X → sanal $).
   const formatVolume = (vol: string) => {
+    if (yumusakParaMi(pair.quoteAsset)) return p1xKisa(vol || '0', seciliParaDili());
     const v = parseFloat(vol || '0');
-    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(1)}M`;
-    if (v >= 1_000) return `$${(v / 1_000).toFixed(1)}K`;
-    return `$${v.toFixed(0)}`;
+    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
+    if (v >= 1_000) return `${(v / 1_000).toFixed(1)}K`;
+    return v.toFixed(0);
   };
 
   return (
@@ -128,7 +132,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
             {pair.baseItemName}
             <Text style={{ color: r('soluk', K.h71717A) }}>
               {' '}
-              / {pair.quoteAsset === 'USD' ? sanalKurEtiketi() : pair.quoteItemName}
+              / {kurEtiketi(pair.quoteAsset, pair.quoteItemName)}
             </Text>
           </Text>
           <Text style={styles.modalPairVolume}>
@@ -140,10 +144,8 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
         <View style={styles.modalPairPriceContainer}>
           <Text style={styles.modalPairPrice}>
             {pair.lastPrice
-              ? pair.quoteAsset === 'USD'
-                ? `$${parseFloat(pair.lastPrice).toLocaleString('en-US', {
-                    minimumFractionDigits: 2,
-                  })}`
+              ? yumusakParaMi(pair.quoteAsset)
+                ? p1xMetni(pair.lastPrice, seciliParaDili())
                 : `${parseFloat(pair.lastPrice).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                   })}G`

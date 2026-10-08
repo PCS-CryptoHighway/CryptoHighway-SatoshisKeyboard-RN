@@ -5,12 +5,15 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+import { kotaKisa } from '../kotaBicim';
 
 interface DepthSummaryProps {
   bids: IOrderBookEntry[];
   asks: IOrderBookEntry[];
   availableForBuy: number;
   availableForSale: number;
+  /** Çiftin kota kodu: fiyat×adet toplamı kota birimindedir (`kotaKisa`). */
+  quoteAsset: string;
 }
 
 const DepthSummary: React.FC<DepthSummaryProps> = ({
@@ -18,6 +21,7 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
   asks,
   availableForBuy,
   availableForSale,
+  quoteAsset,
 }) => {
   const { t } = useTranslation();
   const r = useRenk();
@@ -34,11 +38,7 @@ const DepthSummary: React.FC<DepthSummaryProps> = ({
     0,
   );
 
-  const formatVolume = (vol: number) => {
-    if (vol >= 1_000_000) return `$${(vol / 1_000_000).toFixed(1)}M`;
-    if (vol >= 1_000) return `$${(vol / 1_000).toFixed(1)}K`;
-    return `$${vol.toFixed(0)}`;
-  };
+  const formatVolume = (vol: number) => kotaKisa(vol, quoteAsset);
 
   return (
     <View style={styles.container}>

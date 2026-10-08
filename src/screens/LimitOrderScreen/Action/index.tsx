@@ -22,6 +22,8 @@ import Animated, {
 
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { seciliParaDili } from '../../../sk/sayi/sayi';
+import { gonderim, yumusakParaMi } from '../../../sk/para/yumusakPara';
+import { girdiSuz, p1xGirdiMetni } from '../../../sk/para/sanalDolar';
 
 interface LimitOrderActionProps {
   limitPrice?: number;
@@ -38,6 +40,8 @@ const LimitOrderAction = ({
   const r = useRenk();
   const style = useStyles();
   const [isNumpadVisible, setIsNumpadVisible] = React.useState(true);
+  // Yumuşak para çiftinde oyuncunun YAZDIĞI sanal $ metni (ondalık dâhil); store P1X tutar.
+  const [yazilan, setYazilan] = React.useState<string | null>(null);
   const rotation = useSharedValue(180);
 
   const selectedPair = useTerminalStore(s => s.selectedPair);
@@ -49,14 +53,59 @@ const LimitOrderAction = ({
     propLimitPrice !== undefined ? propLimitPrice : storeLimitPrice;
   const setLimitPrice = propSetLimitPrice || storeSetLimitPrice;
 
+  // Fiyat dışarıdan değişirse ("Use Market") yazılan metin bırakılır, değer P1X'ten türer.
+  React.useEffect(() => {
+    if (yazilan !== null && Number(gonderim(yazilan, selectedPair?.quoteAsset) || 0) !== limitPrice) {
+      setYazilan(null);
+    }
+  }, [limitPrice, yazilan, selectedPair?.quoteAsset]);
+
   // Helper to format/parse price
   const updatePrice = (newPrice: number) => {
     // Basic validation or formatting if needed
     setLimitPrice(newPrice);
   };
 
+  /**
+   * Yumuşak para çifti (h.34 · KARAR 52 g): oyuncu sanal $ yazar ve okur, store ve
+   * emir gövdesi P1X kalır (×100, `gonderim`). Ondalık tuşu seçili dilin ayracı.
+   */
+  const yumusakTus = (value: string) => {
+    if (!selectedPair) return;
+    const dil = seciliParaDili();
+    const once = yazilan ?? (limitPrice === 0 ? '' : p1xGirdiMetni(String(limitPrice), dil));
+    const yaz = (metin: string) => {
+      setYazilan(metin);
+      updatePrice(Number(gonderim(metin, selectedPair.quoteAsset) || 0));
+    };
+    if (value === 'CLEAR') {
+      setYazilan(null);
+      updatePrice(0);
+      return;
+    }
+    if (value === 'BACKSPACE') {
+      yaz(once.slice(0, -1));
+      return;
+    }
+    if (value.includes('%')) {
+      const percentage = parseInt(value.replace('+', '').replace('%', ''), 10);
+      const lastPrice = parseFloat(selectedPair.lastPrice || '0');
+      if (!isNaN(percentage)) {
+        setYazilan(null);
+        // Son fiyat P1X; sonuç tam P1X (kuruş) — defter kuruşun altını taşımaz.
+        updatePrice(Math.round(lastPrice * (1 + percentage / 100)));
+      }
+      return;
+    }
+    yaz(girdiSuz(once + value, dil));
+  };
+
   const handleNumpadPress = (value: string) => {
     if (!selectedPair) return;
+    if (yumusakParaMi(selectedPair.quoteAsset)) {
+      yumusakTus(value);
+      return;
+    }
 
     const currentPriceStr = limitPrice.toString();
     const lastPrice = parseFloat(selectedPair.lastPrice || '0');

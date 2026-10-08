@@ -9,7 +9,9 @@ import {
 } from '../../../../../utils/metrics';
 import { ekranStili } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
-import { sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
+import { kurEtiketi } from '../../../../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../../../../sk/para/yumusakPara';
+import { p1xKisa, p1xMetni } from '../../../../../sk/para/sanalDolar';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 type TradePairItemProps = {
@@ -24,13 +26,9 @@ type TradePairItemProps = {
 const formatPrice = (price: string | null, quoteAsset: string): string => {
   if (!price) return '-';
 
+  // Yumuşak para çifti: fiyat P1X defteri → sanal $ (÷100, seçili dil).
+  if (yumusakParaMi(quoteAsset)) return p1xMetni(price, seciliParaDili());
   const numeric = parseFloat(price);
-  if (quoteAsset === 'USD') {
-    return `$${numeric.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
-  }
 
   return `${numeric.toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -38,7 +36,9 @@ const formatPrice = (price: string | null, quoteAsset: string): string => {
   })}G`;
 };
 
-const formatVolume = (volume: string): string => {
+// Hacim kota cinsinden toplamdır: yumuşak parada P1X → sanal $.
+const formatVolume = (volume: string, quoteAsset: string): string => {
+  if (yumusakParaMi(quoteAsset)) return p1xKisa(volume || '0', seciliParaDili());
   const numeric = parseFloat(volume);
   if (numeric >= 1_000_000) return `${(numeric / 1_000_000).toFixed(1)}M`;
   if (numeric >= 1_000) return `${(numeric / 1_000).toFixed(1)}K`;
@@ -58,7 +58,7 @@ const TradePairItem = ({
   const priceChange = parseFloat(item.priceChange24h);
   const positive = priceChange >= 0;
   const quoteLabel =
-    item.quoteAsset === 'USD' ? sanalKurEtiketi() : item.quoteItemName || 'ITEM';
+    kurEtiketi(item.quoteAsset, item.quoteItemName || 'ITEM');
 
   return (
     <Pressable style={styles.pairContainer} onPress={() => onPress(item)}>
@@ -76,7 +76,7 @@ const TradePairItem = ({
             {item.baseItemName}/{quoteLabel}
           </Text>
           <Text style={[styles.volumeText, { color: mutedColor }]}>
-            {t('terminalPro.volumeLabel', { value: formatVolume(item.volume24h) })}
+            {t('terminalPro.volumeLabel', { value: formatVolume(item.volume24h, item.quoteAsset) })}
           </Text>
         </View>
       </View>

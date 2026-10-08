@@ -8,7 +8,9 @@ import {
 import { ekranStili } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import type { ITradePair } from '../../../../../services/marketplace/marketplace.types';
-import { sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
+import { kurEtiketi, sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
+import { kotaTutari, yumusakParaMi } from '../../../../../sk/para/yumusakPara';
+import { seciliParaDili } from '../../../../../sk/para/sanalDolar';
 
 type MarketItemCardProps = {
   pair: ITradePair;
@@ -17,8 +19,11 @@ type MarketItemCardProps = {
 
 const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
   const styles = useStyles();
+  // Yumuşak para çifti: son fiyat P1X defteri → sanal $ (÷100); eşya kotası kendi adıyla.
   const price = pair.lastPrice
-    ? `$${parseFloat(pair.lastPrice).toFixed(2)}`
+    ? kotaTutari(pair.lastPrice, pair.quoteAsset, seciliParaDili(), n =>
+        `${n.toFixed(2)} ${kurEtiketi(pair.quoteAsset, pair.quoteItemName)}`,
+      )
     : '—';
 
   return (
@@ -43,9 +48,9 @@ const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
           {pair.baseItemName} 1x
         </Text>
         <Text style={styles.description} numberOfLines={1}>
-          {pair.quoteAsset === 'USD'
+          {yumusakParaMi(pair.quoteAsset)
             ? `${pair.baseItemName} • ${sanalKurEtiketi()} Market`
-            : `${pair.baseItemName} • ${pair.quoteItemName ?? ''}`}
+            : `${pair.baseItemName} • ${kurEtiketi(pair.quoteAsset, pair.quoteItemName ?? '')}`}
         </Text>
       </View>
 

@@ -7,6 +7,9 @@ import {
 } from '../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { kotaTutari } from '../../../sk/para/yumusakPara';
+import { seciliParaDili } from '../../../sk/para/sanalDolar';
 import { useTranslation } from 'react-i18next';
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
 import { Icon } from '../../../components/Icon';
@@ -40,12 +43,14 @@ const OrderSummary = ({ limitPrice: propLimitPrice }: OrderSummaryProps) => {
       ? selectedPair.baseItemImageUrl
       : selectedPair.quoteItemImageUrl;
 
-  const formattedLimit = limitPrice.toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
+  // Limit fiyatı kota birimindedir (store P1X): yumuşak parada sanal $ (÷100), eşyada adıyla.
+  const kotaAdi = kurEtiketi(selectedPair.quoteAsset, selectedPair.quoteItemName);
+  const formattedLimit = kotaTutari(
+    limitPrice,
+    selectedPair.quoteAsset,
+    seciliParaDili(),
+    n => `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${kotaAdi}`,
+  );
 
   return (
     <View style={styles.container}>

@@ -39,6 +39,29 @@ Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Dört yasa:
      (c) KAPILAR (kaydırıcı üst sınırı, bakiye karşılaştırması) gösterim değildir:
          `P1X_KAPI` dosya+desen ile gerekçeli istisna.
 
+  Y7 YUMUŞAK PARA TEK GEÇİT (h.34 · RN-merchant-p1x, 2026-10-08; iOS
+     `p1x_kote_asset_guard.py` ikizi) — Server eşya pazarı `quoteAsset`/
+     `quoteItemName` `'P1X'` gönderir (2026-04 göçü), RN `=== 'USD'` bekliyordu:
+     sanal $ dalı hiç çalışmadı, oyuncu "P1X" ve ham defter sayısı gördü.
+     (a) `src/sk/para/yumusakPara.ts` kümesi {P1X, USD} ikisini de taşır,
+         `yumusakParaMi` kümeyi büyük harfle okur; `kurEtiketi` geçitten geçer
+         (`gecit_bozuk`);
+     (b) `src/` (test ve Admin dışı .ts/.tsx) hiçbir ifade ham `'USD'`/`'P1X'`
+         ile KARŞILAŞTIRILMAZ (`===` `!==` `==` `!=` `case`) — `yumusakParaMi`
+         (`ham_mandal`). Muaf: arayüz süzgeç anahtarı (`*filter*`, çip adı
+         `kurEtiketi`yle basılır) — gerekçe değişken adında;
+     (c) `quoteItemName` okuyan satır geçit yardımcısı taşır (`kurEtiketi` ·
+         `birimAdi` · `yumusakParaMi` · `kotaTutari`): ham ad oyuncuya "P1X"
+         basar (`ham_kota_adi`). Muaf: tip/özellik bildirimi, prop aktarımı,
+         `.toLowerCase()` arama/eşya eşleşmesi;
+     (d) `src/screens|components|hook` kodunda ve `src/localization/locales`
+         değerlerinde `P1X` sözcüğü yok (`p1x_adi`);
+     (e) eşya pazarı yüzeyleri (`KOTA_DOSYALARI`) ham `$` KURMAZ (`` `$${ `` ·
+         `'$' +` · `style: 'currency'` · JSX `${…}`): pazarda gerçek $ fiyatı yok,
+         her tutar kota birimindedir → `p1xMetni`/`p1xKisa`/`kotaTutari`/
+         `kotaFiyati` (`kota_ham_dolar`). Dosya kaybolursa `kota_dosyasi_yok`.
+     Vakum: geçit çağrısı en az `EN_AZ_GECIT`.
+
 Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil
 ile "bakamadım" aynı şekle bürünürdü (RN/CLAUDE.md). Vakum: en az
 `EN_AZ_KOD` dosya ve `EN_AZ_JSON` JSON görülmeden yeşil denmez.
@@ -86,6 +109,8 @@ def y1(yol, metin):
 
 
 def y2(yol, metin):
+    if yol == "src/sk/para/yumusakPara.ts":  # Y7 (a): sunucu KOD kümesi {P1X, USD}, oyuncu dizesi değil
+        return []
     return [(yol, no, "p1x_dizesi") for no, satir in enumerate(yorumsuz(metin).split("\n"), 1) if P1X.search(satir)]
 
 
@@ -182,6 +207,106 @@ def y6(yol, metin):
     return isabet
 
 
+# Y7 — yumuşak para tek geçit (RN-merchant-p1x). iOS `P1XSymbol.isSoftCurrency` ikizi.
+GECIT_DOSYA = "src/sk/para/yumusakPara.ts"
+KUR_DOSYA = "src/sk/para/kurAdi.ts"
+EN_AZ_GECIT = 40  # 2026-10-08 ölçümü düzeltme sonrası; dip alarmı, hedef değil
+Y7_DISI = ("src/screens/Admin/", "src/services/admin/")
+HAM_LIT = r"""['"](?:USD|P1X)['"]"""
+HAM_MANDAL = re.compile(
+    r"([\w.?!\]\)]+)\s*(?:===?|!==?)\s*" + HAM_LIT + r"|" + HAM_LIT + r"\s*(?:===?|!==?)\s*([\w.?!]+)|\bcase\s+" + HAM_LIT)
+GECIT_CAGRI = re.compile(r"\b(?:yumusakParaMi|kurEtiketi|birimAdi|kotaTutari|gonderim)\(")
+KOTA_ADI = re.compile(r"\bquoteItemName\b")
+KOTA_ADI_MUAF = re.compile(
+    r"^\s*quoteItemName\??\s*:|^\s*quoteItemName,?\s*$|\bquoteItemName=\{|quoteItemName\)?\??\.toLowerCase\(\)")
+
+
+KOTA_DOSYALARI = [
+    "src/components/Sheet/TradePairListBody.tsx",
+    "src/screens/LastTransactionScreen/components/TimeCard.tsx",
+    "src/screens/LastTransactionScreen/index.tsx",
+    "src/screens/LimitOrderScreen/Action/index.tsx",
+    "src/screens/LimitOrderScreen/LimitForm/index.tsx",
+    "src/screens/LimitOrderScreen/OrderSummary/index.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/components/TradePairItem.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/index.tsx",
+    "src/screens/ProScreen/Contents/MerchantProContent/services/merchantProContent.service.ts",
+    "src/screens/Profiles/SalesHistoryScreen/index.tsx",
+    "src/screens/SwapDetailScreen/index.tsx",
+    "src/screens/TerminalProScreen/TradePairDetailScreen.tsx",
+    "src/screens/TerminalProScreen/components/DepthChartPro.tsx",
+    "src/screens/TerminalProScreen/components/DepthSummary.tsx",
+    "src/screens/TerminalProScreen/components/DepthSummaryPro.tsx",
+    "src/screens/TerminalProScreen/components/LiveTicker.tsx",
+    "src/screens/TerminalProScreen/components/MarketStats.tsx",
+    "src/screens/TerminalProScreen/components/MarketStatsGrid.tsx",
+    "src/screens/TerminalProScreen/components/OrderBook.tsx",
+    "src/screens/TerminalProScreen/components/OrderBookPro.tsx",
+    "src/screens/TerminalProScreen/components/PairHeader.tsx",
+    "src/screens/TerminalProScreen/components/PairHeaderPro.tsx",
+    "src/screens/TerminalProScreen/components/PairSelectorModal.tsx",
+    "src/screens/TerminalProScreen/components/PairSelectorModalPro.tsx",
+    "src/screens/TerminalProScreen/index.tsx",
+    "src/screens/TerminalProScreen/kotaBicim.ts",
+    "src/screens/TerminalScreen/Contents/CaravanContent/components/MarketItemCard.tsx",
+    "src/screens/TerminalScreen/Contents/CaravanContent/index.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/Action/index.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/Display.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ItemDescription.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/PayAsset.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/InformationDisplay/ReceiveAsset.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/components/Sheet/PriceInfoSheet.tsx",
+    "src/screens/TerminalScreen/Contents/MerchantContent/services/merchantContent.service.ts",
+]
+KOTA_HAM_DOLAR = re.compile(r"`\$\$\{|'\$'\s*\+|style:\s*'currency'|^\s*\$\{|>\s*\$\{")
+
+
+def y7_kapsam(yol):
+    return (yol.startswith("src/") and yol.endswith((".ts", ".tsx")) and "/__tests__/" not in yol
+            and not yol.startswith(Y7_DISI) and yol != GECIT_DOSYA)
+
+
+def y7(yol, metin):
+    """(b) ham mandal · (c) ham kota adı · (d) P1X adı — tek dosya."""
+    isabet = []
+    if yol.endswith(".json"):
+        for no, satir in enumerate(metin.split("\n"), 1):
+            if ":" in satir and P1X.search(satir.split(":", 1)[1]):
+                isabet.append((yol, no, "p1x_adi"))
+        return isabet
+    if not y7_kapsam(yol):
+        return []
+    for no, satir in enumerate(yorumsuz(metin).split("\n"), 1):
+        for m in HAM_MANDAL.finditer(satir):
+            ad = m.group(1) or m.group(2) or ""
+            if not re.search(r"filter", ad, re.IGNORECASE):
+                isabet.append((yol, no, "ham_mandal"))
+                break
+        if KOTA_ADI.search(satir) and not KOTA_ADI_MUAF.search(satir) and not GECIT_CAGRI.search(satir):
+            isabet.append((yol, no, "ham_kota_adi"))
+        if yol.startswith(P1X_KOKLER) and P1X.search(HAM_MANDAL.sub("", satir)):  # mandal (b)'de sayılır
+            isabet.append((yol, no, "p1x_adi"))
+        if yol in KOTA_DOSYALARI and KOTA_HAM_DOLAR.search(satir):
+            isabet.append((yol, no, "kota_ham_dolar"))
+    return isabet
+
+
+def y7_gecit(gecit, kur):
+    """(a) küme iki kodu da taşır, gövde kümeyi büyük harfle okur, kurEtiketi geçitten geçer."""
+    isabet = []
+    kod = yorumsuz(gecit or "")
+    kume = re.search(r"YUMUSAK_PARA_KODLARI[^=]*=\s*\[([^\]]*)\]", kod)
+    if not kume or not all(re.search(rf"['\"]{k}['\"]", kume.group(1)) for k in ("P1X", "USD")):
+        isabet.append((GECIT_DOSYA, 0, "gecit_bozuk:kume"))
+    govde = re.search(r"export const yumusakParaMi\b[^;]*;", kod, re.S)
+    if not govde or "YUMUSAK_PARA_KODLARI.includes(" not in govde.group(0) or "toUpperCase()" not in govde.group(0):
+        isabet.append((GECIT_DOSYA, 0, "gecit_bozuk:govde"))
+    kur_govde = re.search(r"export const kurEtiketi\b[^;]*;", yorumsuz(kur or ""), re.S)
+    if not kur_govde or "yumusakParaMi(" not in kur_govde.group(0):
+        isabet.append((KUR_DOSYA, 0, "gecit_bozuk:kurEtiketi"))
+    return isabet
+
+
 def y3(yol, metin):
     try:
         veri = json.loads(metin)
@@ -215,6 +340,8 @@ MUTASYONLAR = [
     (y2, "src/sk/a.tsx", "{tamSayi(d)} P1X", {"p1x_dizesi"}),
     (y2, "src/sk/a.tsx", "const toplamP1x = k.toplamP1x; const P1X_PER_DOLAR = 100;", set()),
     (y2, "src/sk/a.tsx", "/** 100 P1X = 1 $ */ const x = 1; // P1X adı görünmez", set()),
+    (y2, "src/sk/para/yumusakPara.ts", "export const YUMUSAK_PARA_KODLARI = ['P1X', 'USD'];", set()),
+    (y2, "src/sk/para/kurAdi.ts", "export const KOD = 'P1X';", {"p1x_dizesi"}),
     (y3, "src/sk/d/en.json", '{"a": "CLAIM %d P1X", "b": "Virtual $"}', {"ayna_p1x"}),
     (y3, "src/sk/d/en.json", '{"p1xBalance": "x", "b": "toplamP1x"}', set()),
     (y5, "src/store/a.ts", "finalCombo = state.combo * stats.usdMultiplier;", {"sanal_dolar_carpimi"}),
@@ -249,6 +376,51 @@ MUTASYONLAR = [
     (y6, P1X_DOSYALARI[0], "import { p1xKisa } from '../../sk/para/sanalDolar';\nlimitPrice: '$' + formatSmartPrice(order.price),", set()),
     (y6, P1X_DOSYALARI[0], "const x = 1;", {"p1x_yardimcisi_yok"}),
     (y6, P1X_DOSYALARI[0], "import {\n  p1xMetni,\n  seciliParaDili,\n} from '../../sk/para/sanalDolar';", set()),
+    # Y7 — yumuşak para tek geçit (RN-merchant-p1x)
+    (y7, "src/screens/T/a.tsx", "if (pair.quoteAsset === 'USD') return x;", {"ham_mandal"}),
+    (y7, "src/screens/T/a.tsx", "filtered.filter(p => p.quoteAsset !== 'P1X');", {"ham_mandal"}),
+    (y7, "src/components/a.tsx", "if ('USD' === normalizedQuote) {", {"ham_mandal"}),
+    (y7, "src/screens/T/a.tsx", "switch (q) { case 'P1X': return 1; }", {"ham_mandal"}),
+    (y7, "src/screens/T/a.tsx", "if (yumusakParaMi(pair.quoteAsset)) return x;", set()),
+    (y7, "src/screens/T/a.tsx", "if (activeQuoteFilter === 'USD') {", set()),
+    (y7, "src/screens/T/a.tsx", "const tab = activeTab === 'usd' ? 'USD' : 'ITEM';", set()),
+    (y7, "src/screens/T/a.tsx", "// if (pair.quoteAsset === 'USD') eskiydi", set()),
+    (y7, "src/screens/Admin/a.tsx", "if (pair.quoteAsset === 'USD') return x;", set()),
+    (y7, "src/screens/T/a.tsx", "<Text>/ {pair.quoteItemName}</Text>", {"ham_kota_adi"}),
+    (y7, "src/screens/T/a.tsx", "const quoteName = item.quoteItemName ?? '';", {"ham_kota_adi"}),
+    (y7, "src/screens/T/a.tsx", "const quoteName = kurEtiketi(item.quoteItemName);", set()),
+    (y7, "src/screens/T/a.tsx", "  quoteItemName: string | null;", set()),
+    (y7, "src/screens/T/a.tsx", "  quoteItemName,", set()),
+    (y7, "src/screens/T/a.tsx", "quoteItemName={activePair?.quoteItemName ?? null}", set()),
+    (y7, "src/screens/T/a.tsx", "(p.quoteItemName && p.quoteItemName.toLowerCase().includes(query)),", set()),
+    (y7, "src/screens/T/a.tsx", "if (currentPair.quoteItemName?.toLowerCase() === 'gold') {", set()),
+    (y7, "src/screens/T/a.tsx", "const s = `${n} P1X`;", {"p1x_adi"}),
+    (y7, "src/sk/a.tsx", "const s = '1,500 P1X';", set()),
+    (y7, "src/localization/locales/en.json", '  "a": "Pay with P1X",', {"p1x_adi"}),
+    (y7, "src/localization/locales/en.json", '  "P1X_KEY": "Virtual $",', set()),
+    (y7, GECIT_DOSYA, "if (pair.quoteAsset === 'USD') return x;", set()),
+    (y7, KOTA_DOSYALARI[0], "return `$${num.toLocaleString('en-US')}`;", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "value: '$' + formatPrice(p),", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "const s = n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "            ${price.toLocaleString('en-US')}", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "<Text>${spread.toFixed(2)}</Text>", {"kota_ham_dolar"}),
+    (y7, KOTA_DOSYALARI[0], "if (yumusakParaMi(q)) return p1xMetni(price, seciliParaDili());", set()),
+    (y7, KOTA_DOSYALARI[0], "{t('terminalPro.volumeLabel', { value: `${v}` })}", set()),
+    (y7, "src/screens/Baska/a.tsx", "return `$${num.toLocaleString('en-US')}`;", set()),
+]
+
+
+GECIT_IYI = ("export const YUMUSAK_PARA_KODLARI: readonly string[] = ['P1X', 'USD'];\n"
+             "export const yumusakParaMi = (kod: string | null | undefined): boolean =>\n"
+             "  kod != null && YUMUSAK_PARA_KODLARI.includes(kod.trim().toUpperCase());")
+KUR_IYI = "export const kurEtiketi = (kod, itemAdi) =>\n  yumusakParaMi(kod) ? sanalKurEtiketi() : itemAdi ?? kod ?? '';"
+GECIT_MUTASYONLARI = [
+    (GECIT_IYI, KUR_IYI, set()),
+    (GECIT_IYI.replace("['P1X', 'USD']", "['P1X']"), KUR_IYI, {"gecit_bozuk:kume"}),
+    (GECIT_IYI.replace("['P1X', 'USD']", "['USD']"), KUR_IYI, {"gecit_bozuk:kume"}),
+    (GECIT_IYI.replace("kod != null && YUMUSAK_PARA_KODLARI.includes(kod.trim().toUpperCase())", "false"), KUR_IYI, {"gecit_bozuk:govde"}),
+    (GECIT_IYI.replace(".toUpperCase()", ""), KUR_IYI, {"gecit_bozuk:govde"}),
+    (GECIT_IYI, KUR_IYI.replace("yumusakParaMi(kod)", "kod === 'USD'"), {"gecit_bozuk:kurEtiketi"}),
 ]
 
 
@@ -258,6 +430,10 @@ def mutasyon():
         bulunan = {ad for _y, _no, ad in fn(yol, ornek)}
         if bulunan != beklenen:
             kor.append(f"{fn.__name__} {ornek!r}: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
+    for gecit, kur, beklenen in GECIT_MUTASYONLARI:
+        bulunan = {ad for _y, _no, ad in y7_gecit(gecit, kur)}
+        if bulunan != beklenen:
+            kor.append(f"y7_gecit: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
     return kor
 
 
@@ -309,6 +485,22 @@ def main():
     for y in P1X_DOSYALARI:
         if y not in y6_dosya:
             kirmizi.append((y, 0, "p1x_dosyasi_yok"))
+    y7_dosya = [y for y in izlenen_dosyalar("src") if y7_kapsam(y)]
+    gecit_cagri = 0
+    for y in y7_dosya:
+        m = oku(y)
+        kirmizi.extend(y7(y, m))
+        gecit_cagri += len(GECIT_CAGRI.findall(yorumsuz(m)))
+    for y in TAVAN:
+        if os.path.exists(os.path.join(KOK, y)):
+            kirmizi.extend(y7(y, oku(y)))
+    for y in KOTA_DOSYALARI:
+        if y not in y7_dosya:
+            kirmizi.append((y, 0, "kota_dosyasi_yok"))
+    gecit_var = os.path.exists(os.path.join(KOK, GECIT_DOSYA))
+    kirmizi.extend(y7_gecit(oku(GECIT_DOSYA) if gecit_var else "", oku(KUR_DOSYA)))
+    if gecit_var and gecit_cagri < EN_AZ_GECIT:
+        kirmizi.append((GECIT_DOSYA, 0, f"gecit_vakumu:{gecit_cagri}<{EN_AZ_GECIT}"))
     y5_dosya = [y for y in izlenen_dosyalar("src")
                 if y.endswith((".ts", ".tsx", ".json")) and "/__tests__/" not in y and "/__contract__/" not in y]
     for y in y5_dosya:
@@ -336,8 +528,8 @@ def main():
         for y, no, ad in kirmizi + (ayna if liste else []):
             print(f"   {y}:{no} {ad}")
     tavan = borc("sanal_dolar_ayna").get("tavan")
-    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2+Y5+Y6 {len(kirmizi)} ({len(y5_dosya)} dosya · Y6 {len(y6_dosya)}) · ayna P1X {len(ayna)}"
-            f" (tavan {tavan}) · vektör {vektor} · mutasyon {len(MUTASYONLAR)}/{len(MUTASYONLAR)}")
+    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2+Y5+Y6+Y7 {len(kirmizi)} ({len(y5_dosya)} dosya · Y6 {len(y6_dosya)} · Y7 {len(y7_dosya)}, geçit {gecit_cagri}) · ayna P1X {len(ayna)}"
+            f" (tavan {tavan}) · vektör {vektor} · mutasyon {len(MUTASYONLAR) + len(GECIT_MUTASYONLARI)}/{len(MUTASYONLAR) + len(GECIT_MUTASYONLARI)}")
     if kirmizi:
         bitir(KIRMIZI, f"sanal_dolar: {ozet}")
     if tavan is None or len(ayna) > tavan:

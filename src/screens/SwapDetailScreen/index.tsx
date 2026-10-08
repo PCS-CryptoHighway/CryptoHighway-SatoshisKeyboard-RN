@@ -11,6 +11,9 @@ import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { MainStackParamList } from '../../navigations/types';
 import { useRenk } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
+import { kurEtiketi } from '../../sk/para/kurAdi';
+import { yumusakParaMi } from '../../sk/para/yumusakPara';
+import { p1xMetni, seciliParaDili } from '../../sk/para/sanalDolar';
 import { useStyles } from './styles';
 
 type SwapDetailRouteProp = RouteProp<MainStackParamList, 'SwapDetailScreen'>;
@@ -28,7 +31,12 @@ const SwapDetailScreen = () => {
 
   const baseName = trade.baseItemName;
   const baseImage = trade.baseItemImageUrl ?? '';
-  const quoteName = trade.quoteItemName ?? '';
+  // İşlem kotayı adla taşır (Server `?? 'P1X'`): yumuşak parada ad VIRTUAL $ / SANAL $,
+  // tutar P1X defteri → sanal $ (÷100, `$` bir kez — KARAR 52 g).
+  const yumusak = yumusakParaMi(trade.quoteItemName);
+  const quoteName = kurEtiketi(trade.quoteItemName);
+  const kotaMetni = (ham: string) =>
+    yumusak ? p1xMetni(ham, seciliParaDili()) : `${Number(ham).toLocaleString()} ${quoteName}`;
   const quoteImage = trade.quoteItemImageUrl ?? '';
 
   const fromName = isBuyer ? quoteName : baseName;
@@ -37,14 +45,14 @@ const SwapDetailScreen = () => {
   const toImage = isBuyer ? baseImage : quoteImage;
 
   const paidText = isBuyer
-    ? `-${Number(trade.totalAmount).toLocaleString()} ${quoteName}`
+    ? `-${kotaMetni(trade.totalAmount)}`
     : `-${trade.quantity} ${baseName}`;
 
   const receivedText = isBuyer
     ? `+${trade.quantity} ${baseName}`
-    : `+${Number(trade.totalAmount).toLocaleString()} ${quoteName}`;
+    : `+${kotaMetni(trade.totalAmount)}`;
 
-  const rateText = `1 ${baseName} = ${Number(trade.price).toLocaleString()} ${quoteName}`;
+  const rateText = `1 ${baseName} = ${kotaMetni(trade.price)}`;
 
   const handleGoBack = useCallback(() => goBack(), [goBack]);
 
