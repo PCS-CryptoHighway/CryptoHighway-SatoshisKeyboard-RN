@@ -13,9 +13,8 @@ import { SheetAPI } from '../../../../../../store/sheetStore';
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useEffect, useMemo } from 'react';
-import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
-import { bilinenMetin, listeMiktari } from '../../../../../../sk/sifir/yokluk';
+import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir
@@ -51,14 +50,12 @@ const PayAsset = () => {
     if (tradeMode === 'BUY') {
       // BUY modunda Quote asset veriyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = wallet
-          ? parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'))
-          : undefined;
+        const usdBalance = cuzdanBakiyesi(wallet, 'TERMINAL');
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,
           balance: bilinenMetin(usdBalance, b =>
-            b.toLocaleString('en-US', {
+            parseFloat(b).toLocaleString('en-US', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
             }),

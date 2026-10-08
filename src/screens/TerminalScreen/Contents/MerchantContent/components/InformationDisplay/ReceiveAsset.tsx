@@ -12,9 +12,8 @@ import {
   useMarketQuote,
   useTradePairs,
 } from '../../../../../../hook/marketplace/marketplace.hook';
-import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
-import { bilinenMetin, listeMiktari } from '../../../../../../sk/sifir/yokluk';
+import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 /**
@@ -78,13 +77,11 @@ const ReceiveAsset = () => {
     } else {
       // SELL modunda Quote asset alıyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = wallet
-          ? parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'))
-          : undefined;
+        const usdBalance = cuzdanBakiyesi(wallet, 'TERMINAL');
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,
-          ownedBalance: usdBalance,
+          ownedBalance: usdBalance === undefined ? undefined : parseFloat(usdBalance),
         };
       } else {
         // ITEM quote

@@ -12,6 +12,8 @@
  * Kapılar (satış üst sınırı gibi) bu yardımcıyı kullanmaz — bilinmeyende 0 orada güvenli taraftır.
  */
 import { SifirYasasi } from './sifir';
+import { getActiveDisplayBalance } from '../../utils/balance';
+import type { IWallet, WalletPool } from '../../services/profile/profile.types';
 
 type Kalem = { quantity?: number; availableQuantity?: number };
 
@@ -30,6 +32,13 @@ export const listeMiktari = <T extends { availableQuantity?: number }>(
   if (satir) return satir.availableQuantity;
   return sonrakiVar ? undefined : 0;
 };
+
+/**
+ * Gösterilecek cüzdan bakiyesi (ham dize). Cüzdan okunmadıysa `undefined` —
+ * `getActiveDisplayBalance(undefined)` `'0'` döner; o yalnız KAPILAR içindir.
+ */
+export const cuzdanBakiyesi = (wallet: IWallet | null | undefined, havuz?: WalletPool): string | undefined =>
+  wallet ? getActiveDisplayBalance(wallet, havuz) : undefined;
 
 /** Bilinmiyorsa "—", biliniyorsa biçimlenmiş değer. */
 export const bilinenMetin = <T>(deger: T | undefined, bicim: (d: T) => string): string =>

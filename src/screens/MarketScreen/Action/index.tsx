@@ -25,8 +25,8 @@ import { ActionPanelHeader } from './ActionHeader';
 import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBody';
 import { shouldShowLeverageWarning } from '../../../utils/leverageWarningStorage';
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
-import { getActiveDisplayBalance } from '../../../utils/balance';
 import { kaldiracTamMetni, seciliParaDili } from '../../../sk/sayi/sayi';
+import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../sk/sifir/yokluk';
 
 const BULL_PATTERNS = {
   LEVEL_1: [0, 10],
@@ -113,9 +113,10 @@ const ActionPanel = () => {
       SheetAPI.closeAll();
 
       const isGold = type === 'GOLD';
+      // Okunamazsa 0 değil (RN-okunamaz): diyalog bilinmeyen bakiyeye "You have 0" demez.
       const currentBalance = isGold
-        ? String(goldItem?.quantity ?? '0')
-        : getActiveDisplayBalance(wallet, 'MARKET');
+        ? bilinenMetin(kalemMiktari(goldItem), String)
+        : bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => b);
 
       const currencyName = isGold ? 'GOLD' : 'USD';
 

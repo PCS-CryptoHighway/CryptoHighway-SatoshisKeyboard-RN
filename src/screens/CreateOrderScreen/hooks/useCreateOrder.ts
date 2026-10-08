@@ -13,6 +13,7 @@ import { LeverageWarningBody } from '../../../components/Sheet/LeverageWarningBo
 import { AppError } from '../../../utils/error';
 import { formatSmartPrice } from '../../../utils/formatter';
 import { ITEM_CODES } from '../../../constants/items';
+import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../../sk/sifir/yokluk';
 
 const MIN_MARGIN = 1;
 const ALLOWED_PERCENTS = [1, 25, 50, 75, 100];
@@ -80,7 +81,10 @@ export const useCreateOrder = (
     }
   }, [orderType, setPrice]);
 
+  // Kapı (kaydırıcı üst sınırı): bilinmeyen cüzdanda '0' güvenli taraftır.
   const walletBalanceStr = getActiveDisplayBalance(wallet, 'MARKET');
+  // Gösterim: okunamazsa 0 değil (RN-okunamaz) → "—".
+  const walletBalanceMetni = bilinenMetin(cuzdanBakiyesi(wallet, 'MARKET'), b => b);
   const walletBalanceBig = useMemo(
     () => parseAmountToBigInt(walletBalanceStr),
     [walletBalanceStr],
@@ -142,14 +146,16 @@ export const useCreateOrder = (
     (error: AppError) => {
       if (error.code === 'INSUFFICIENT_GOLD') {
         const requiredGold = Math.floor(leverage / 100) || 1;
-        const currentGold = goldItem?.quantity ?? 0;
-        const missing = Math.max(0, requiredGold - currentGold);
+        // Okunamazsa 0 değil (RN-okunamaz): bilinmeyen Gold'a "You have 0 · Missing N" denmez.
+        const currentGold = kalemMiktari(goldItem);
+        const have = bilinenMetin(currentGold, String);
+        const missing = bilinenMetin(currentGold, g => String(Math.max(0, requiredGold - g)));
 
         SheetAPI.open(
           'dialog',
           {
             title: 'Insufficient GOLD',
-            message: `You need ${requiredGold} GOLD to open this position at ${leverage}x leverage.\n\nYou have: ${currentGold} GOLD\nMissing: ${missing} GOLD`,
+            message: `You need ${requiredGold} GOLD to open this position at ${leverage}x leverage.\n\nYou have: ${have} GOLD\nMissing: ${missing} GOLD`,
             primary: {
               label: 'Top Up',
               onPress: async () => {
@@ -267,6 +273,7 @@ export const useCreateOrder = (
     formattedCurrentPrice,
     formattedLiqPrice,
     walletBalanceStr,
+    walletBalanceMetni,
     isSubmitting,
     isLimitPriceMissing,
     handleSubmit,

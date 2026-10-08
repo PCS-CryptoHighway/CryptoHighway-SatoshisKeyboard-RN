@@ -38,6 +38,8 @@ import { useUserStoreItems } from '../../../hook/profile/sale.hook';
 import { formatNumberShort } from '../../../utils/price';
 import { useUnreadCount } from '../../../hook/notification.hook';
 import { kurEtiketi, sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { SifirYasasi } from '../../../sk/sifir/sifir';
+import { bilinenMetin, kalemMiktari } from '../../../sk/sifir/yokluk';
 
 const ProfileScreen = () => {
   const r = useRenk();
@@ -59,8 +61,9 @@ const ProfileScreen = () => {
 
   const walletBalance = React.useMemo(() => {
     if (isWalletLoading) return '...';
-    if (!wallet || isWalletError) return `0 ${sanalKurEtiketi()}`;
-    return `${wallet.usdBalance ?? '0'} ${sanalKurEtiketi()}`;
+    // Okunamazsa 0 değil (RN-okunamaz): okunmadı/hata "—", "0" değil.
+    if (!wallet || isWalletError) return `${SifirYasasi.unknownTight} ${sanalKurEtiketi()}`;
+    return `${bilinenMetin(wallet.usdBalance, b => b)} ${sanalKurEtiketi()}`;
   }, [isWalletLoading, isWalletError, wallet]);
 
   // Trades (Sales History preview) - use first 3 trades
@@ -199,7 +202,7 @@ const ProfileScreen = () => {
                     fontFamily: 'Inter-Bold',
                   }}
                 >
-                  {formatNumberShort(wallet?.usdBalance ?? '0')} USD
+                  {bilinenMetin(wallet?.usdBalance, formatNumberShort)} USD
                 </Text>
               </View>
             </View>
@@ -228,7 +231,7 @@ const ProfileScreen = () => {
                     fontFamily: 'Inter-Bold',
                   }}
                 >
-                  {formatNumberShort(String(goldItem?.quantity ?? '0'))} GOLD
+                  {bilinenMetin(kalemMiktari(goldItem), q => formatNumberShort(String(q)))} GOLD
                 </Text>
               </View>
             </View>

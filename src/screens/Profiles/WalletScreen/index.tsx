@@ -27,6 +27,7 @@ import useStyles from './styles';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
+import { bilinenMetin } from '../../../sk/sifir/yokluk';
 
 // ═══════════════════════════════════════════════════════════
 // WALLET SCREEN — Barbell Strategy + Real Data
@@ -46,20 +47,22 @@ const WalletScreen = () => {
   const isBusy = strategyMutation.isPending;
 
   // ── Balances ────────────────────────────────────────────
+  // Okunamazsa 0 değil (RN-okunamaz): cüzdan okunmadıysa üç bakiye de "—", "$0" değil.
   const generalBalance = useMemo(
-    () => Number(wallet?.usdBalance ?? 0),
+    () => (wallet?.usdBalance === undefined ? undefined : Number(wallet.usdBalance)),
     [wallet?.usdBalance],
   );
 
   const terminalBalance = useMemo(
-    () => (isBarbell ? Math.floor(generalBalance * 0.9) : generalBalance),
+    () => (generalBalance === undefined ? undefined : isBarbell ? Math.floor(generalBalance * 0.9) : generalBalance),
     [isBarbell, generalBalance],
   );
 
   const cryptoBalance = useMemo(
-    () => (isBarbell ? Math.floor(generalBalance * 0.1) : 0),
+    () => (generalBalance === undefined ? undefined : isBarbell ? Math.floor(generalBalance * 0.1) : 0),
     [isBarbell, generalBalance],
   );
+  const dolar = (v: number | undefined) => bilinenMetin(v, b => `$${formatNumberShort(b)}`);
 
   // ── Items: flatten, aggregate by name, sort by quantity desc ──
   const sortedItems = useMemo(() => {
@@ -165,7 +168,7 @@ const WalletScreen = () => {
             </View>
             <View style={S.heroBalanceContainer}>
               <Text style={S.heroBalance}>
-                ${formatNumberShort(generalBalance)}
+                {dolar(generalBalance)}
               </Text>
               <Text style={S.heroChange}>Total Balance</Text>
             </View>
@@ -215,13 +218,13 @@ const WalletScreen = () => {
         {/* ── 3a. ActivityTerminal ─────────────────── */}
         <CategoryCard
           name="ActivityTerminal"
-          balance={`$${formatNumberShort(generalBalance)}`}
+          balance={dolar(generalBalance)}
         />
 
         {/* ── 3b. ReaderSignals ─────────────────────── */}
         <CategoryCard
           name="ReaderSignals"
-          balance={`$${formatNumberShort(terminalBalance)}`}
+          balance={dolar(terminalBalance)}
           badge={isBarbell ? oranMetni(90, seciliParaDili()) : undefined}
         />
 
@@ -237,7 +240,7 @@ const WalletScreen = () => {
             )}
           </View>
           <Text style={S.categoryBalance}>
-            ${formatNumberShort(cryptoBalance)}
+            {dolar(cryptoBalance)}
           </Text>
           {!isBarbell && (
             <Text style={S.emptyText}>
