@@ -1,7 +1,7 @@
 {
   "kaynak": {
-    "server": "Server 79694fd9",
-    "ios": "IOS 7378a4fb"
+    "server": "Server a0034aa2",
+    "ios": "IOS eee94bd6"
   },
   "uretici": "src/sk/piyasa/sozlesme/uret.mjs",
   "not": "Elle düzenlenmez. Yanıt şekli = Server servis fonksiyonunun bildirilen dönüş tipi; istek = zod body anahtarları.",
@@ -778,6 +778,7 @@
                       {
                         "t": "enum",
                         "v": [
+                          "legend-lost",
                           "liquidation",
                           "manual",
                           "trial-ended"
@@ -1224,6 +1225,7 @@
                     {
                       "t": "enum",
                       "v": [
+                        "legend-lost",
                         "liquidation",
                         "manual",
                         "trial-ended"
@@ -1860,6 +1862,7 @@
               {
                 "t": "enum",
                 "v": [
+                  "legend-lost",
                   "liquidation",
                   "manual",
                   "trial-ended"
@@ -2053,6 +2056,7 @@
               {
                 "t": "enum",
                 "v": [
+                  "legend-lost",
                   "liquidation",
                   "manual",
                   "trial-ended"

@@ -157,19 +157,29 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).not.toContain("Satoshi's Keyboard");
   });
 
-  it('deneme bitti → kapanan satırda terminalin kapanış sebebi (trial ended)', async () => {
+  // iOS `SKManipBileti.kapanisEtiketi` (tur 15 74dbdccb): sunucunun kapattığı pozisyon (trial-ended ·
+  // legend-lost, Server Blok 83 KARAR 75 b) CLOSED yerine terminalin sebep adını büyük harfle taşır.
+  it('sunucu kapattı → kapanan satırın etiketi terminalin sebebi (TRIAL ENDED · KEYBOARD LOST)', async () => {
     const s = sunucuKur();
     s.enstrumanlar.mockResolvedValue({ instruments: [enstruman()] });
+    const kapali = { status: 'CLOSED' as const, closedAt: '2026-10-01T08:00:00.000Z', markPrice: null, unrealizedUsd: null };
     s.pozisyonlar.mockResolvedValue({
       positions: [
-        pozisyon({ id: 'P2', status: 'CLOSED', closeReason: 'trial-ended', closedAt: '2026-10-01T08:00:00.000Z', pnlUsd: -3, markPrice: null, unrealizedUsd: null }),
-        pozisyon({ id: 'P3', status: 'CLOSED', closeReason: 'manual', closedAt: '2026-10-01T08:00:00.000Z', pnlUsd: 2, markPrice: null, unrealizedUsd: null }),
+        pozisyon({ ...kapali, id: 'P2', closeReason: 'trial-ended', pnlUsd: -3 }),
+        pozisyon({ ...kapali, id: 'P3', closeReason: 'manual', pnlUsd: 2 }),
+        pozisyon({ ...kapali, id: 'P4', closeReason: 'legend-lost', pnlUsd: -1 }),
+        pozisyon({ ...kapali, id: 'P5', status: 'LIQUIDATED', closeReason: 'liquidation', pnlUsd: -10 }),
       ],
     });
     const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
-    expect(metin(r, 'sk-manip-kapanis-sebebi-P2')).toBe('trial ended');
-    // Elle kapanış zaten CLOSED der: ikinci bir "closed" yazılmaz.
-    expect(var_(r, 'sk-manip-kapanis-sebebi-P3')).toBe(false);
+    expect(metin(r, 'sk-manip-kapanis-P2')).toMatch(/^TRIAL ENDED · /);
+    expect(metin(r, 'sk-manip-kapanis-P4')).toMatch(/^KEYBOARD LOST · /);
+    expect(metin(r, 'sk-manip-kapanis-P3')).toMatch(/^CLOSED · /);
+    expect(metin(r, 'sk-manip-kapanis-P5')).toMatch(/^LIQUIDATED · /);
+    // Sebep etiketin yerine geçer: ikinci bir sebep satırı ya da düz CLOSED tekrarı yok.
+    expect(tumMetin(r)).not.toContain('trial ended');
+    expect(tumMetin(r)).not.toContain('keyboard lost');
+    expect(tumMetin(r).match(/CLOSED · /g)).toHaveLength(1);
   });
 
   it('enstrüman durumu Prisma BÜYÜK harfi → doğru rozet (GRADUATED)', async () => {

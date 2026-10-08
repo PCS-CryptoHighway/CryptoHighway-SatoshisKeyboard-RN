@@ -72,6 +72,7 @@ const ciz = async (mod: 'fun' | 'ranked' = 'fun') => {
 const bul = (id: string) => r.root.findAll(n => n.props.testID === id && typeof n.type === 'string');
 const var_ = (id: string) => bul(id).length > 0;
 const metinler = () => r.root.findAll(n => (n.type as unknown) === 'Text').map(n => [].concat(n.props.children).join(''));
+const metin = (id: string) => bul(id).map(n => [].concat(n.props.children).join('')).join('');
 const kapali = (id: string) => r.root.findAll(n => n.props.testID === id && n.props.accessibilityState)[0]?.props.accessibilityState?.disabled;
 
 beforeEach(() => {
@@ -103,6 +104,22 @@ test('Ç1b açık pozisyonda kuşanılan klavyenin adı (Paragon +30, +0 değil)
   await ciz();
   expect(metinler()).toContain("Satoshi's Keyboard Paragon +30");
   expect(metinler()).not.toContain("Satoshi's Keyboard Paragon +0");
+});
+
+// iOS tur 15 (42245e8f, M7): ad YALNIZ sunucunun klavye özetinden; özet yoksa kart "—", pozisyon satırı adsız.
+// Kaldıraç bandından "Standard +0" türetmek uydurmadır (kotasyon teminat yazılınca gelir).
+test('Ç1c sunucu özeti yokken klavye adı türetilmez (Standard +0 değil)', async () => {
+  useTerminal.setState({ pozisyonlar: [{ ...POZ, keyboard: null }] });
+  await ciz();
+  expect(metinler().filter(m => m.startsWith("Satoshi's Keyboard"))).toEqual([]);
+  expect(metin('sk-terminal-klavye-ad')).toBe('—');
+});
+
+test('Ç1d kotasyon özetini getirince kart onu yazar', async () => {
+  const kb = { id: null, name: "Satoshi's Keyboard Standard +0", tier: 'standard' as const, plus: 0, leverage: 1, serial: null, legend: false, trialEndsAt: null };
+  useTerminal.setState({ emir: { ...EMIR_BASLANGIC, kaldirac: 1, kotasyon: { keyboard: kb } as never } });
+  await ciz();
+  expect(metin('sk-terminal-klavye-ad')).toBe("Satoshi's Keyboard Standard +0");
 });
 
 test('Ç2 Ranked farkları', async () => {
