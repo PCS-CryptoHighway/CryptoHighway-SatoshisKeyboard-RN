@@ -234,8 +234,8 @@ export interface Pozisyon {
   closeReason: ManipKapanisSebebi | null;
 }
 
-/** Server `manip-market.rules.ts` › `MANIP_KAPANIS_SEBEPLERI`. */
-export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended';
+/** Server `manip-market.rules.ts` › `MANIP_KAPANIS_SEBEPLERI` (Blok 83: taht kaybı `legend-lost`, KARAR 75 b). */
+export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost';
 
 /** Server `sk-terminal/terminal.rules.ts` › `KlavyeOzeti` (`id: null` = varsayılan yuva). */
 export interface KlavyeOzeti {

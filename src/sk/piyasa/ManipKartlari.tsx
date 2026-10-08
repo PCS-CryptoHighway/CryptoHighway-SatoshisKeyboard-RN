@@ -22,6 +22,7 @@ import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
 import { sebepMetni } from '../terminal/SkPozisyonPaneli';
+import { buyukHarf } from '../harf/harf';
 import { PIkon } from './ikonlar';
 import {
   PAyrac,
@@ -331,6 +332,18 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
   );
 };
 
+/**
+ * Kapanan satırın etiketi (iOS `SKManipBileti.kapanisEtiketi`, tur 15 74dbdccb). Sunucunun
+ * kapattığı pozisyon — deneme bitti (`trial-ended`) ya da Satoshi's Keyboard tahtı el
+ * değiştirdi (`legend-lost`, Server Blok 83, KARAR 75 b) — CLOSED yerine terminalin sebep
+ * adını taşır (aynı anahtar: TRIAL ENDED · KEYBOARD LOST / DENEME BİTTİ · KLAVYE KAYBEDİLDİ).
+ */
+const kapanisEtiketi = (p: Pick<Pozisyon, 'status' | 'closeReason'>): string => {
+  if (p.status === 'LIQUIDATED') return piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED');
+  if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost') return buyukHarf(sebepMetni(p.closeReason), 'dil');
+  return piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED');
+};
+
 export const PozisyonlarKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
   const t = useTema();
   const h = useStore(depo);
@@ -355,15 +368,9 @@ export const PozisyonlarKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
       {kapanan.map(p => (
         <View key={p.id} style={stiller.satir6}>
           <View style={stiller.esnek}>
-            <PYazi rol="etiket" renk={t.renk.soluk}>
-              {`${p.status === 'LIQUIDATED' ? piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED') : piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED')} · ${yonMetni(p.side === 'long')} ${B.ticker(ticker(p.instrument))}`}
+            <PYazi testID={`sk-manip-kapanis-${p.id}`} rol="etiket" renk={t.renk.soluk}>
+              {`${kapanisEtiketi(p)} · ${yonMetni(p.side === 'long')} ${B.ticker(ticker(p.instrument))}`}
             </PYazi>
-            {/* Deneme bitince sunucu kapattı: terminal kapanış karnesinin sebep satırı (aynı anahtar). CLOSED/LIQUIDATED'ı tekrar etmez. */}
-            {p.closeReason === 'trial-ended' ? (
-              <PYazi testID={`sk-manip-kapanis-sebebi-${p.id}`} rol="satirMetni" renk={t.renk.soluk}>
-                {sebepMetni(p.closeReason)}
-              </PYazi>
-            ) : null}
           </View>
           <PYazi rol="satirMetni" renk={pnlRengi(t.renk, p.pnlUsd ?? 0)} rakam>
             {isaretliDolar(p.pnlUsd ?? 0, seciliParaDili())}

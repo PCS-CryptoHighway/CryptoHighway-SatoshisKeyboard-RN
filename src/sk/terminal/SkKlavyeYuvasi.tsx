@@ -6,8 +6,9 @@
  * pnl % / 5) · klavye adı · "1.0x" ⓘ terminal.leverage · "batteries N gold"
  * ⓘ terminal.battery.
  *
- * KLAVYEYİ SUNUCU BİLİR (K3 · h.29): kademe sunucunun kaldıracından bantla
- * okunur; Fun bugün Standard 1,0×. Batarya sayısı oyuncunun GOLD eşyasından
+ * KLAVYEYİ SUNUCU BİLİR (K3 · h.29): sanatın kademesi sunucunun kaldıracından
+ * bantla okunur; Fun bugün Standard 1,0×. Ad YALNIZ sunucunun klavye özetinden
+ * (iOS tur 15 42245e8f); özet yoksa "—" — bant adı + "+0" uydurmadır. Batarya sayısı oyuncunun GOLD eşyasından
  * (`useUserItem`); okunamazsa "—" (uydurma yok). Ranked K2 ile kapalı: H2O
  * satırı yazılmaz.
  *
@@ -20,7 +21,7 @@ import { useUserItem } from '../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../constants/items';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
-import { kademe as kademeOf, kaldiracYazisi, klavyeAdi } from './bicim';
+import { kademe as kademeOf, kaldiracYazisi } from './bicim';
 import { seciliParaDili } from '../para/sanalDolar';
 import { useTerminal } from './servis';
 import { markPosition } from './kural/perps.rules';
@@ -52,9 +53,9 @@ export const SkKlavyeYuvasi: React.FC = () => {
         <SkTerminalBilgi kimlik="terminal.heat" />
       </Satir>
       {pozisyon ? <IsiliSanat pozisyon={pozisyon} /> : <KlavyeSanati kademe={kademe} uyanik={kademe !== 'standard'} isi={0} />}
-      <Yazi rol="satirMetni" renk={r.metin} tekSatir style={styles.kalin}>
-        {/* KARAR 75 (b) aynı rol: sunucunun klavye özeti (artı dahil); yoksa kaldıraçtan türetilir. */}
-        {(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : pozisyon?.keyboard?.name) ?? klavyeAdi(kademe)}
+      <Yazi rol="satirMetni" renk={r.metin} tekSatir style={styles.kalin} testID="sk-terminal-klavye-ad">
+        {/* KARAR 75 (b) aynı rol: sunucunun klavye özeti (artı dahil). Kotasyon teminat yazılınca gelir; o ana dek "—" (kaldıraç hücresiyle aynı dürüst boşluk). */}
+        {(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : pozisyon?.keyboard?.name) ?? '—'}
       </Yazi>
       <Satir aralik={12}>
         <Satir aralik={4}>

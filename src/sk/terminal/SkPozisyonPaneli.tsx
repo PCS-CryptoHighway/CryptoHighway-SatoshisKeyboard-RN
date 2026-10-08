@@ -30,7 +30,7 @@ import { his } from '../kabuk/his';
 import { useUstBarTazele } from '../kabuk/ustBarOzeti';
 import { rdl } from './tema';
 import { tT, tTf } from './dil';
-import { fiyat, kademe, kaldiracYazisi, klavyeAdi, yuzde } from './bicim';
+import { fiyat, kaldiracYazisi, yuzde } from './bicim';
 import { isaretli, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
 import { HATA_METNI } from './hata';
 import { kapatAcik } from './makine';
@@ -138,9 +138,12 @@ const SkPozisyonKarti: React.FC<{ pozisyon: Sk1PozisyonDTO }> = ({ pozisyon }) =
           <Yazi rol="satirMetni" renk={yonRengi} tekSatir sayi style={styles.kalin}>
             {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage, seciliParaDili())} · ${pozisyon.mode === 'ranked' ? 'RANKED' : 'FUN'}`}
           </Yazi>
-          <Yazi rol="satirMetni" renk={r.soluk} tekSatir>
-            {pozisyon.keyboard?.name ?? klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}
-          </Yazi>
+          {/* iOS `SKPozisyonPaneli` (tur 14): ad sunucunun özetinden; özet yoksa satır yok (kaldıraçtan "+0" türetilmez). */}
+          {pozisyon.keyboard ? (
+            <Yazi rol="satirMetni" renk={r.soluk} tekSatir>
+              {pozisyon.keyboard.name}
+            </Yazi>
+          ) : null}
         </View>
         <View style={styles.sag}>
           <YuzeyDegeri testID="sk-terminal-poz-pnl" metin={isaret ? isaretli(isaret.pnlNet, seciliParaDili()) : '—'} renk={pnlRengi} />
