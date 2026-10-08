@@ -1,5 +1,23 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-okunamaz — "okunamazsa 0" rolü: AYRIM yapıldı, KOD YAZILMADI (dal `sk-rn-okunamaz` ← `origin/sk-rn-ustbar-seri` c4a3a5c, worktree `RN-okunamaz`, `node_modules` APFS klonlu; orkestra `local_b4153ff6`)
+
+**Neden kod yok:** orkestra koşulu "bağlam %25'in altındaysa yap"; oturum (RN-ustbar-seri + IOS-ustbar-h2o) %25'te ölçüldü (`get_usage`) → ayrım yazıldı, dur. Sıradaki oturum buradan başlar: kırmızı test → kod → mutasyon → filo + jest + Gradle `--no-daemon` → push → Blok 21 (ff; Blok 17'den SONRA).
+**Kural (iOS `gold_bakiye_bicimi_guard` · ZeroLaw para yüzeyi sınırı):** "sunucu cevap verdi, satır yok" = 0 (Server `/users/:id/items` `quantity > 0` süzer) · "cevap gelmedi" / "satır yüklenmemiş sayfada olabilir" = bilinmiyor → `SifirYasasi.unknownTight` "—" (`src/sk/sifir`). `useUserItem` ayrımı zaten taşır: `data === null` = cevap, satır yok · `data === undefined` = okunmadı.
+
+| Yer | Ne zaman `?? 0` düşer | Hüküm | Önerilen düzeltme |
+|---|---|---|---|
+| `sk/ekranlar/ilerleme/StreakHubEkrani.tsx:87` kahraman `seri` | `ilerleme` undefined (ilk okuma öncesi / hata; mağaza "sessiz hata" eldekini korur, ilk okumada yok) | **okunamadı** → bugün "DAY ONE" + "Start" basıyor; okununca "12"ye sıçrıyor (iOS K10 üst çubuk hatasının aynısı) | `ilerleme` yokken kahraman `—` + ses `sk.m3.durum.soruluyor`; rozet yuvası boş; mevcut test "okunamadı: kahraman DAY ONE" bu kurala çekilir |
+| `StreakHubEkrani.tsx:395-396` en uzun · oyun · rekora | aynı | **okunamadı** → "UNMARKED / NOT YET" (sıfır sözleri) | `ilerleme` yokken üç karo `—`, ses yok |
+| `ilerleme/basarimlar.ts:87` (`longestStreak ?? 0`, ayrıca 88-89 zincir/aps) | `ilerleme` undefined | **okunamadı** → seri/combat rozetleri 0/3 ve ses "Not started" | rozet `ilerleme?: number`; undefined'da halka çizilmez, ses "—"; kilit hâli kalır (taban zaten kurulmuyor) |
+| `ilerleme/basarimlar.ts:81` GOLD | liste okundu, GOLD satırı yok | **yok = 0** (Server `quantity>0` süzer) — doğru; ama `BasarimlarEkrani:88` liste OKUNMADIYSA da `[]` verir → okunamadı'da 0 | `kalemSorgu.data === undefined` iken gold/kalem rozetleri ilerlemesiz (yukarıdaki gibi) |
+| CH `CaravanHeader.tsx:27` `goldItem?.quantity ?? 0` | `goldItem` undefined (okunmadı) | **okunamadı** → "0 GOLD"; `null` → gerçek 0 | `goldItem === undefined ? '—' : (goldItem?.quantity ?? 0)`; aynı satırda `usdBalance` okunamazsa `'0.00'` (aynı rol, düzelt) + birim hatası: P1X ham `toFixed(2)` → `$` değil (RN-6 kuralı `p1xMetni`; ayrı not) |
+| CH `TradesFilter/index.tsx:133` `availableGold` | `goldItem` undefined | **okunamadı** → INSUFFICIENT_GOLD diyaloğu "available 0" der | undefined'da `available: '—'` |
+| CH Merchant `PayAsset.tsx:68,80` · `ReceiveAsset.tsx:70,92` | liste okunmadı (`userItemsData` undefined) ya da kalem sonraki sayfada (`hasNextPage`) | **okunamadı** (liste tam okunmuş + satır yok = 0) | `useUserItems()`ten `hasNextPage` al; okunmadı/eksik sayfa → `—` |
+| CH Merchant `Action/index.tsx:95` `inventoryQty` | aynı | **kapı, gösterim değil** — `setMaxQuantity` üst sınırı; bilinmeyen envanterle satış sınırı 0 güvenli (sunucu yine doğrular) | değiştirme (gerekçeli istisna) |
+
+**iOS karşılıkları (kodlanmadı, liste):** `View/Main/Streak/StreakHubView.swift:265-266, 679-680, 925-926, 1037-1038` (`currentStreak ?? 0` → okunmadıyken DAY ONE) · `:546-548` (`currentChainCount/longestChainCount/bestPeakAps ?? 0`) · `:671-672` (`longestStreak/totalExecutions ?? 0`). Emsal nöbet: `tools/numbers/yokluk_sifir_degil_mutasyon.py` (iOS'ta bu rolün nöbeti var; StreakHub'ı kapsıyor mu ölçülmedi).
+
 ## 2026-10-08 · RN-abonelik-dil — abonelik süre adları uygulamanın dilinde + çarpan `×` kalktı (KARAR 62 b·c) (dal `sk-rn-abonelik-dil` ← `origin/sk-rn-tr-bicim` 8af5934, push sonrası `origin/sk-rn-ustbar-seri` c4a3a5c üstüne rebase, worktree `RN-abonelik-dil`; Opus 5.5 · High; orkestra `local_b4153ff6`) · **`sk`ye BİRLEŞMEDİ** (Reader betiği Blok 18)
 
 - **Adım 1 ✓ kırmızı test** `cdc6c8e`: `__tests__/abonelik-dil/abonelik.test.tsx` (12; EN/TR render) + `carpanGlifi.test.ts` (5; bütün dil tabloları + `src` ts/tsx yorumsuz; öz-örnek 17). Tabanda: tablolarda **33** çarpan ihlali, kodda **15** (+ abonelik EN'de "AYLIK").
