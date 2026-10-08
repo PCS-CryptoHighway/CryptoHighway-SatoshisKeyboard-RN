@@ -1,0 +1,25 @@
+# tr_yatirilan mutasyon karnesi — sk-rn-tr-yatirilan, a53baa6 üstünde, 2026-10-08 18:29
+M1 ayar sayfası MARKETPLACE geri Pazar Yeri: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M2 SK ayarları TRADE → Ticaret: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M3 konu açıklaması geri siz dili: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M4 çapasız bildirim metni siz dili: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M5 TR bankrol (uyanış iade): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M6 TR sermaye (ⓘ Arena): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M7 EN bankroll (uyanış iade): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M8 kaynak dizesinde bankroll: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M9 silerek yeşil: ⓘ stake cümlesi yatır demiyor: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M10 ölçüm kilidi: LSA ekranı geldi: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M11 ölçüm kilidi: hareket kodu geldi: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M12 ⓘ şerit → bant: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M13 piyasa ŞERİT başlığı → AKIŞ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M14 ⓘ taş rolünde kapak: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M15 ölü kapak istisnası: Dolap kapak sözü düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M16 ölü tape istisnası: EN tape demiyor: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77) · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M17 dedektör: siz eki deseni düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: dedektör kendi sınavından kaldı (vaka [6])
+M18 dedektör: vakum tabanı aşılır: bekle=OLCULEMEDI sonuc=OLCULEMEDI TUTTU · ⚪ tr_yatirilan: vakum — 4950 TR değeri (en az 6000) · 1050 kaynak dosyası (en az 1000)
+K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildir
+K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildir
+K3 KONTROL: tuş kapağı biçimi serbest: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildir
+M0' geri alındı, taban: YESIL · 🟢 tr_yatirilan: stake = yatırılan · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4950 TR · 5345 EN değeri · 1050 kaynak · 5 bildir
+
+TUTTU 21/21 · git status: temiz
