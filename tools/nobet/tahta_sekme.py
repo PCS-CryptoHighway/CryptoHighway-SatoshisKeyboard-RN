@@ -16,6 +16,7 @@ sunucuda kalır (eski 1.3 istemcileri için); RN ona istek atmaz.
   K6 `leaderboard.game` altında iOS'ta olmayan sekme adı 0
   K7 `MOUNTHLY` yazım hatası src'de 0
   K8 tahta kümesi tek kaynak `src/services/leaderboard/tahtalar.ts`: `OYUNCU_TAHTALARI`
+     (admin etiketleri `Admin/LeaderboardRewards/tahtaSecenekleri.ts`, `ODUL_TAHTALARI`'ndan)
      (K1–K3 bunu ölçer), oyuncu seçicisi ve admin ekranları onu içe aktarır; admin
      ekranlarında tahta slug'ı literal `id: '<slug>'` 0 (CH 1.3 kopya listeleri)
   K9 admin ödül tahtaları `ODUL_TAHTALARI` = oyuncu tahtaları ∩ Server

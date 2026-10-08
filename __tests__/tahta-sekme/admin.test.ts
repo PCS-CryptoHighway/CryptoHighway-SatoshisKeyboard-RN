@@ -4,7 +4,8 @@
  * tahtalarını sunar (Server `fetchLeaderboardRankings` streak/mindleague için
  * `default: return []` — orada tanımlanan ödül kimseye ödenmez).
  */
-import { OYUNCU_TAHTALARI, ODUL_TAHTALARI, ODUL_TAHTA_SECENEKLERI } from '../../src/services/leaderboard/tahtalar';
+import { OYUNCU_TAHTALARI, ODUL_TAHTALARI } from '../../src/services/leaderboard/tahtalar';
+import { ODUL_TAHTA_SECENEKLERI } from '../../src/screens/Admin/LeaderboardRewards/tahtaSecenekleri';
 import { GAME_OPTIONS } from '../../src/screens/LeaderboardScreen/FilterPickers';
 
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k }) }));

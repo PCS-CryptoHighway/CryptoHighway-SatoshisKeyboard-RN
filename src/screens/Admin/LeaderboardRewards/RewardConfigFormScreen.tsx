@@ -23,7 +23,7 @@ import {
   LeaderboardPeriodType,
   RewardItem,
 } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
-import { ODUL_TAHTA_SECENEKLERI } from '../../../services/leaderboard/tahtalar';
+import { ODUL_TAHTA_SECENEKLERI } from './tahtaSecenekleri';
 import { LeaderboardRewardsStackParamList } from '../../../navigations/types';
 import {
   AdminHeader,

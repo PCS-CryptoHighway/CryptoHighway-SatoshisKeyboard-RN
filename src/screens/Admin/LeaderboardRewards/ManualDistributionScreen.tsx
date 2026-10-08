@@ -13,7 +13,7 @@ import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { triggerManualDistribution } from '../../../services/admin/leaderboardManagement/leaderboardManagement.service';
 import { LeaderboardPeriodType } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
-import { ODUL_TAHTA_SECENEKLERI } from '../../../services/leaderboard/tahtalar';
+import { ODUL_TAHTA_SECENEKLERI } from './tahtaSecenekleri';
 import {
   AdminHeader,
   HeroCard,

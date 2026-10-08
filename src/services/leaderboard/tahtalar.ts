@@ -13,12 +13,3 @@ export const OYUNCU_TAHTALARI: LeaderboardTitle[] = ['lfa', 'market', 'streak', 
  * ödül kimseye ödenmez; Server ekleyince nöbet kırmızı verir ve buraya eklenir.
  */
 export const ODUL_TAHTALARI: LeaderboardTitle[] = ['lfa', 'market'];
-
-const ADMIN_ETIKET: Record<LeaderboardTitle, { title: string; subtitle: string }> = {
-  lfa: { title: 'LFA', subtitle: 'LFA game leaderboard.' },
-  market: { title: 'Market', subtitle: 'Trading PnL leaderboard.' },
-  streak: { title: 'Streak', subtitle: 'Daily Streak leaderboard.' },
-  mindleague: { title: 'Mind League', subtitle: 'Mind League leaderboard.' },
-};
-
-export const ODUL_TAHTA_SECENEKLERI = ODUL_TAHTALARI.map(id => ({ id, ...ADMIN_ETIKET[id] }));
