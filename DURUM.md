@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-his-light — `'light'` / argümansız haptiklerin iOS rolüne tam taraması (iOS ref **7ffed752** = `sk-k6-birlesim-6` ucu; Blok 84 ref'i 56dc3e21'i içerir, aradaki farkta haptik satırı yok) (dal `sk-rn-his-light` ← `sk-rn-his-medium` 0f3b05e, worktree `RN-his-light`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_fc0343a3; **Blok 86**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Adım 1 ✓ kırmızı:** `tools/nobet/his_rol.py` genişledi — K-L (iOS kaynağı, 7ffed752) · R-L (RN rolü) · T (tür envanteri: `src` altındaki HER haptik çağrısı, dosya başı tür adedi onaylı) → tabanda iOS kuralları 🟢, RN **🔴 79** (R-L 32 · T 44 · medium envanteri 3); jest `__tests__/his-rol/light.test.tsx` (17) → **10 kırık**.
+
 ## 2026-10-08 · RN-his-medium — açık `'medium'` haptiklerin iOS rolüne birebir eşlemesi (iOS ref **56dc3e21** = `sk-k6-birlesim-6` ucu; 59799879 + streak 67889f23'ü içerir) (dal `sk-rn-his-medium` ← `origin/sk-rn-birlesim-4` ae921ce, worktree `RN-his-medium`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_0c43c830; **Blok 84**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Kapsam:** Blok 79 "31 çağrı / 20 dosya" saydı (taban d7bae2d). Bu tabanda (ae921ce, tr-pano + toren-ses + his-ayar katlı) haptik `'medium'` yazan **40 kod satırı / 25 dosya** (açık `his/fx.his/paketHissi` + `hisTuru="medium"`; `SkAltNavigator` dahil, Blok 79'da doğrulandı). Hepsi tek tek iOS'ta aynı olaya bağlandı (dosya:satır okundu); komşu üç satır (whiff · vitrin seçimi · şifre tuşu) aynı dosyalarda bulunduğu için eklendi.

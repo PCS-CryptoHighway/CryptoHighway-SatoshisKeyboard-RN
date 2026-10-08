@@ -5,7 +5,8 @@ Blok 79 argümansız `his()`i iOS `hapticFeedback()` (`.light`) yaptı; açık
 `'medium'` yazan çağrılar iOS'a tek tek doğrulanmamıştı. Bu nöbet:
 
   K   iOS KAYNAĞI: her satırın iOS karşılığı `SK_HIS_IOS_REF`te (varsayılan
-      56dc3e21 = `sk-k6-birlesim-6` ucu; 59799879 ve streak 67889f23'ü içerir)
+      7ffed752 = `sk-k6-birlesim-6` ucu 10-08 17:0x; Blok 84 ref'i 56dc3e21'i içerir,
+      aradaki farkta haptik satırı yok)
       okunur ve iddia edilen stil orada bulunur — kaynak değişirse kırmızı.
   R   RN ROLÜ: her olayın RN çağrısı iOS stiliyle aynı (dosya + desen).
   E   ENVANTER: `src` altında haptik `'medium'` geçen her kod satırı aşağıdaki
@@ -25,7 +26,7 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
 
 AD = "his_rol"
 IOS_KOK = os.environ.get("SK_HIS_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-IOS_REF = os.environ.get("SK_HIS_IOS_REF") or "56dc3e21"
+IOS_REF = os.environ.get("SK_HIS_IOS_REF") or "7ffed752"
 YORUM = re.compile(r"^\s*(//|\*|/\*)")
 
 # ── iOS kaynağı: (kural, dosya, desen) — desen iOS'ta BULUNMALI ──────────────
@@ -161,10 +162,288 @@ ONAYLI = {
     "src/sk/piyasa/ManipKartlari.tsx": 1,             # taraf tuşu (haptic(.medium))
     "src/sk/piyasa/parcalar.tsx": 1,                  # birincil tuş (haptic(.medium))
     "src/sk/kabuk/SkAltNavigator.tsx": 1,             # dünya geçişi yön-ölçekli (Blok 79)
+    # Blok 86
+    "src/sk/uyanis/ekran/Strike.tsx": 1,              # rövanş (SKUyanisStrikeSahnesi haptic(.medium))
+    "src/sk/ekranlar/magaza/AbonelikDurumuEkrani.tsx": 2,  # yönet · planlar (.action, .medium)
+    "src/screens/CreateOrderScreen/components/SideToggle.tsx": 2,  # yön seçimi (LongShortSheet .medium)
 }
 # Tür tanımları (çağrı değil) envantere girmez.
 TANIM = re.compile(r"(\|\s*'medium'|'medium'\s*\||medium: 'impactMedium')")
 HAPTIK_SATIRI = re.compile(r"(\bhis\b|Hissi|fx\.|hisTuru|his:)")
+
+# ═══ Blok 86 · `'light'` / argümansız haptikler + tür envanteri (iOS 7ffed752) ═══
+# 145 satır (+ ortak bileşen çağıranları) iOS'a tek tek eşlendi (RN-his-light/DURUM.md).
+# K-L: iOS'ta iddia edilen stil (ya da yokluk) kaynağında; R-L: RN rolü; T: envanter.
+IOS_L = [
+    # LFA kuşanma: basış light (seçici), başarı playEquip(tier) + fire(.success); çıkarma basışı haptiksiz
+    ("lfa-kusan-basis-light", I + "Components/LFAGame/LFAItemEquipSection.swift",
+     r"hapticFeedback\(\)\s*guard let slot = selectedSlot else \{ return \}\s*lfaVM\.equipItem\(userItemId: item\.id, slot: slot, tier: item\.tierInfo\.tier"),
+    ("lfa-cikar-basis-yok", I + "Components/LFAGame/LFAItemEquipSection.swift",
+     r"Button\(AppLocale\.t\(\"item\.unequip\"\), role: \.destructive\) \{\s*guard let slot = selectedSlot else \{ return \}\s*lfaVM\.unequipItem"),
+    ("lfa-kusan-basari", I + "ViewModel/LFAViewModel.swift",
+     r"SFXManager\.shared\.playEquip\(tier: tier \?\? \.standard, itemCode: itemCode\)[\s\S]{0,2400}?HapticManager\.fire\(\.success\)"),
+    ("haptic-success-heavy-80", I + "Utils/HapticManager.swift",
+     r"case \.success:\s*heavyGenerator\.impactOccurred\(\)\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ 0\.08\) \{\s*notificationGenerator\.notificationOccurred\(\.success\)"),
+    ("playequip-merdiven", I + "Service/SFXManager.swift",
+     r"case \.standard:\s*playEnhanced\(ActionSound\.equip, haptic: \.medium\)\s*case \.paragon:\s*playEnhanced\(ActionSound\.equipParagon, haptic: \.heavy\)"
+     r"\s*case \.ancient:\s*playEnhanced\(ActionSound\.equipAncient, haptic: \.heavy\)\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ 0\.15\)[^}]*haptic\(\.successPop\)"
+     r"\s*\}\s*case \.primalAncient:\s*playEnhanced\(ActionSound\.equipPrimal, haptic: \.heavy\)\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ 0\.12\)[^}]*haptic\(\.successPop\)"
+     r"\s*\}\s*DispatchQueue\.main\.asyncAfter\(deadline: \.now\(\) \+ 0\.26\)[^}]*haptic\(\.heavy\)"),
+    ("playequip-kimlik", I + "Service/SFXManager.swift",
+     r"let delay: TimeInterval = \(tier == \.ancient \|\| tier == \.primalAncient\) \? 0\.40 : 0\.30[\s\S]{0,200}?if tier == \.ancient \{ self\.haptic\(\.light\) \}"
+     r"[\s\S]{0,200}?if tier == \.primalAncient \{[\s\S]{0,120}?\.now\(\) \+ 0\.75\)[^}]*haptic\(\.successPop\)"),
+    ("kimlik-kodlari", I + "Service/SFXManager.swift",
+     r"case \"BUSHIDO_ZANSHIN_BLADE\"[\s\S]*case \"TETSU_CORE\""),
+    ("lfa-cikar-ses-rigid", I + "ViewModel/LFAViewModel.swift", r"playEnhanced\(ActionSound\.unequip\)\s*HapticManager\.fire\(\.rigid\)"),
+    # StreakHub nabzı: onChange(old, new) — nil → değer de çalar; açılışta (onChange ilk değeri görmez) çalmaz
+    ("streakhub-onchange", I + "View/Main/Streak/StreakHubView.swift",
+     r"\.onChange\(of: signalVM\.signalProgress\?\.currentStreak\) \{ old, new in\s*guard let new, new > 0, old != new else \{ return \}"),
+    # geri / kapatma haptiksiz (kanon) · SK itilen ekranda görünür geri tuşu yok
+    ("geri-kapatma-kanonu", I + "View/Auth/GuestEntryView.swift", r"his:\[YOK\] — GERİ / KAPATMA"),
+    ("sk-itilen-gezinti-gizli", I + "SK/Kabuk/SKKabuk.swift", r"\.toolbar\(\.hidden, for: \.navigationBar\)"),
+    ("router-geri-gizli", I + "Routing/MainFlowRouter.swift", r"\.navigationBarBackButtonHidden\(\)"),
+    # Uyanış / Eşik / Misafir
+    ("strike-rovans-medium", I + "SK/Uyanis/SKUyanisStrikeSahnesi.swift", r"SFXManager\.shared\.haptic\(\.medium\)\s*akis\.rovans\(\)"),
+    ("misafir-hesap-secim", I + "View/Auth/GuestEntryView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*router\.pushAuthOptions\(\)"),
+    ("misafir-yola-cik-custombutton", I + "View/Auth/GuestEntryView.swift", r"CustomButton\(\s*title: isSubmitting"),
+    ("iz-belge-light", I + "SK/KaynakIzi/SKIzKodu.swift", r"hapticFeedback\(style: \.light\)\s*SKIzBelgeAcici\.ac\(url\)"),
+    ("iz-belge-safari", I + "SK/KaynakIzi/SKIzKodu.swift", r"SFSafariViewController\(url: url\)"),
+    ("esik-tamam-light", I + "SK/Esik/SKEsik.swift", r"hapticFeedback\(style: \.light\)\s*kapat\(\)"),
+    ("baglanti-iptal-haptiksiz", I + "SK/Uyanis/SKUyanisBaglantiSahnesi.swift", r"Button\(action: kapat\) \{\s*Text\(AppLocale\.t\(\"common\.cancel\"\)\)"),
+    ("dogum-tarihi-sistem", I + "View/Auth/AgeGateField.swift", r"DatePicker\("),
+    ("onegetsu-tek-heavy", I + "Components/Signal/OnegetsuOverlay.swift",
+     r"heavyFeedback\.prepare\(\)\s*if SFXManager\.shared\.hapticEnabled \{ heavyFeedback\.impactOccurred\(\) \}"),
+    ("onegetsu-dokunus-light", I + "Components/Signal/OnegetsuOverlay.swift",
+     r"func handleTap\(onegetsu: Bool\) \{[^}]*lightFeedback\.impactOccurred\(\)"),
+    # Classic emir / piyasa
+    ("emir-yon-medium", I + "NewComponents/Terminal/LongShortSheet/LongShortSheet.swift", r"hapticFeedback\(style: \.medium\)\s*isShort = entry\.sideIsShort"),
+    ("emir-turu-light", I + "NewComponents/Terminal/LongShortSheet/LongShortSheet.swift", r"hapticFeedback\(\)\s*selectedOrderType = option"),
+    ("emir-doldu-success", I + "NewComponents/Terminal/LongShortSheet/LongShortSheet.swift", r"playEnhanced\(ActionSound\.tradeOpen, haptic: \.successPop\)"),
+    ("emir-hata-warning", I + "NewComponents/Terminal/LongShortSheet/LongShortSheet.swift",
+     r"if hasError \{ SFXManager\.shared\.playEnhanced\(ActionSound\.error, haptic: \.warning\) \}"),
+    ("emir-gonder-custombutton", I + "Components/Common/CustomButton.swift", r"Button \{\s*hapticFeedback\(\)\s*action\(\)"),
+    # Mağaza / abonelik / ödeme
+    ("magaza-terms-privacy-light", I + "View/Main/Purchase/PurchaseScreen.swift",
+     r"hapticFeedback\(\)\s*activeSheet = \.terms[\s\S]{0,600}?hapticFeedback\(\)\s*activeSheet = \.privacy"),
+    ("magaza-rehber-done-haptiksiz", I + "View/Main/Purchase/PurchaseScreen.swift", r"Button\(AppLocale\.t\(\"common\.done\"\)\) \{\s*dismiss\(\)\s*\}"),
+    ("magaza-hata-warning", I + "View/Main/Purchase/PurchaseScreen.swift",
+     r"(playEnhanced\(ActionSound\.error, haptic: \.warning\)[\s\S]*?){5}"),
+    ("magaza-starter-success", I + "View/Main/Purchase/PurchaseScreen.swift", r"playEnhanced\(ActionSound\.win, haptic: \.successPop\)"),
+    ("magaza-iade-sahip-warning", I + "View/Main/Purchase/PurchaseScreen.swift",
+     r"if outcome == \.reversed \{\s*purchasingPackKey = nil\s*HapticManager\.fire\(\.warning\)[\s\S]{0,1600}?if outcome == \.alreadyOwned \{[\s\S]{0,300}?HapticManager\.fire\(\.warning\)"),
+    ("etkinlik-paket-warning", I + "View/Main/LiveEventDetailView.swift", r"playEnhanced\(ActionSound\.error, haptic: \.warning\)"),
+    ("abonelik-yonet-planlar-medium", I + "View/Main/Profile/ProfileSubViews/SubscriptionStatus.swift",
+     r"playEnhanced\(\.action, haptic: \.medium\)\s*openSubscriptionManagement\(\)[\s\S]*playEnhanced\(\.action, haptic: \.medium\)\s*router\.pushPurchase\(tab: \.subscriptions\)"),
+    ("abonelik-karsilastir-secim", I + "View/Main/Profile/ProfileSubViews/SubscriptionStatus.swift",
+     r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*router\.pushTutorials\(\)"),
+    # Salon / rehber / dövüş
+    ("dojo-hat-secim", I + "NewComponents/Common/WornStateRail.swift", r"guard d\.acikMi else \{ return \}\s*SFXManager\.shared\.playEnhanced\(\.select, haptic: \.selectionChange\)"),
+    ("dojo-envanter-secim", I + "View/Main/Identity/DojoHomeView.swift",
+     r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*router\.pushInventory\(\)[\s\S]*playEnhanced\(\.select, haptic: \.selectionChange\)\s*router\.pushInventory\(\)"),
+    ("dovus-kapi-kopru-secim", I + "View/Main/Games/FightArena/FightBoutView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*vm\.clearBout\(\)"),
+    ("lfa-rehber-kopru-secim", I + "View/Main/Game/LFATutorialView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*dismiss\(\)"),
+    ("lfa-mod-secim", I + "Components/LFAGame/LFAPairSelectCard.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*currentMode = mode"),
+    # Ayarlar / ilerleme
+    ("istatistik-secim", I + "View/Main/Profile/ProfileSubViews/UserStats.swift", r"playEnhanced\(\.tab, haptic: \.selectionChange\)\s*statsVM\.fetchStatistics"),
+    ("grafik-segment-secim", I + "Components/Settings/GraphicsSettingsView.swift", r"guard !on else \{ return \}\s*SFXManager\.shared\.playEnhanced\(\.select, haptic: \.selectionChange\)\s*onPick\(value\)"),
+    ("grafik-onayar-secim", I + "Components/Settings/GraphicsSettingsView.swift", r"EffectsSettings\.apply\(q\)\s*SFXManager\.shared\.playEnhanced\(\.select, haptic: \.selectionChange\)"),
+    ("grafik-siddet-haptiksiz", I + "Components/Settings/GraphicsSettingsView.swift",
+     r"Slider\(value: \$fxIntensity, in: 0\.5\.\.\.1\.3, step: 0\.05\)\s*\.tint\(\.brand\)\s*\.onChange\(of: fxIntensity\) \{ _, _ in\s*markCustom\(\)\s*\}"),
+    ("bildirim-yeniden-dene-secim", I + "Components/Settings/NotificationsSettingsView.swift",
+     r"Button\(AppLocale\.t\(\"common\.retry\"\)\) \{\s*SFXManager\.shared\.playEnhanced\(\.select, haptic: \.selectionChange\)"),
+    ("bildirim-anahtar-izinli-success", I + "Components/Settings/NotificationsSettingsView.swift",
+     r"if isSystemPermissionAuthorized \{\s*self\.isBackendPushEnabled = true[^\n]*\n(\s*//[^\n]*\n)*\s*SFXManager\.shared\.playEnhanced\(\.success, haptic: \.successPop\)\s*\} else \{"),
+    ("bildirim-primer-izinli-success", I + "Components/Settings/NotificationsSettingsView.swift",
+     r"if granted \{[\s\S]{0,400}?self\.isBackendPushEnabled = true\s*(//[^\n]*\s*)*SFXManager\.shared\.playEnhanced\(\.success, haptic: \.successPop\)"),
+    ("bildirim-konu-anahtar-haptiksiz", I + "Components/Settings/NotificationsSettingsView.swift", r"Toggle\(\"\", isOn: isOn\)\s*\.labelsHidden\(\)\s*\.tint\(\.brand\)"),
+    ("oduller-kapi-secim", I + "View/Main/Profile/ProfileSubViews/RewardsView.swift", r"playEnhanced\(\.select, haptic: \.selectionChange\)\s*if sezonCanli"),
+    ("tally-cek-haptiksiz", I + "Components/Tally/TallySeridi.swift", r"his:\[YOK\][^\n]*\n\s*Button \{\s*cekmeIstegi\(dugum\)"),
+    ("gunluk-tahsil-red-light", I + "ViewModel/DailyChallengeViewModel.swift", r"play\(\.dismiss, haptic: \.light\)"),
+    # Lonca
+    ("order-hero-selam", I + "View/Main/OrderHubView.swift",
+     r"!Self\.greetedThisSession \{\s*Self\.greetedThisSession = true\s*SFXManager\.shared\.playEnhanced\(sting, haptic: \.light\)"),
+    ("order-zafer-milestone", I + "ViewModel/OrdersViewModel.swift", r"isMilestone: true"),
+    ("toren-milestone-heavy-L", I + "Components/Animations/AchievementCelebrationOverlay.swift", r"playEnhanced\(worn\.sting, haptic: \.heavy\)"),
+    # Piyasa
+    ("manip-enstruman-secim", I + "SK/Ekranlar/Manipulation/SKManipulationEkrani.swift", r"SFXManager\.shared\.haptic\(\.selectionChange\)\s*sec\(\)"),
+    ("launch-akis-benim-secim", I + "SK/Ekranlar/Launch/SKTokenLaunchEkrani.swift",
+     r"SFXManager\.shared\.haptic\(\.selectionChange\)\s*sec\(\)[\s\S]*SFXManager\.shared\.haptic\(\.selectionChange\)\s*model\.sec\(k\.id\)"),
+]
+
+IL = "src/components/LFA/OnegetsuIndicator.tsx"
+R_L = [
+    # LFA kuşanma — iOS LFAViewModel: başarı hissi kancada (üç yol: LoadoutBody · LFAScreen · LfaEquipmentScreen)
+    ("fx-agir-basari", "src/sk/fx/fx.ts",
+     r"tur === 'agirBasari'[\s\S]{0,200}?trigger\('impactHeavy'[\s\S]{0,200}?trigger\('notificationSuccess'[\s\S]{0,80}?80\)"),
+    ("fx-kusanma-merdiven", "src/sk/fx/fx.ts",
+     r"kusanma: \(tier: EsyaKademesi, itemCode\?: string \| null\) =>[\s\S]*?STANDARD: \['equip', 'medium'\][\s\S]*?PARAGON: \['equipParagon', 'heavy'\]"
+     r"[\s\S]*?ANCIENT: \['equipAncient', 'heavy'\][\s\S]*?PRIMAL_ANCIENT: \['equipPrimal', 'heavy'\]"),
+    ("fx-kusanma-gecikmeler", "src/sk/fx/fx.ts",
+     r"tier === 'ANCIENT'\) sonra\(150, 'success'\)[\s\S]{0,200}?tier === 'PRIMAL_ANCIENT'\) \{\s*sonra\(120, 'success'\);\s*sonra\(260, 'heavy'\);"),
+    ("fx-kusanma-kimlik", "src/sk/fx/fx.ts",
+     r"KIMLIK_KODLARI\.has\(itemCode\)[\s\S]{0,300}?tier === 'ANCIENT'\) sonra\(400, 'light'\)[\s\S]{0,200}?tier === 'PRIMAL_ANCIENT'\) sonra\(750, 'success'\)"),
+    ("lfa-hook-kusan", "src/hook/LFA/lfa.hook.ts",
+     r"fx\.kusanma\(kademeBilgisi\(girdi\.level \?\? 0\)\.tier, girdi\.itemCode\);\s*fx\.his\('agirBasari'\);"),
+    ("lfa-hook-govde-temiz", "src/hook/LFA/lfa.hook.ts", r"mutationFn: \(\{ userItemId, slot \}: EsyaKusanma\) =>\s*equipItem\(uid!, \{ userItemId, slot, gameSlug: 'lfa' \}\)"),
+    ("lfa-hook-cikar", "src/hook/LFA/lfa.hook.ts", r"fx\.eylem\('unequip', 'rigid'\);"),
+    ("lfa-yuk-kusan-veri", "src/components/Sheet/LoadoutBody.tsx", r"level: item\.level, itemCode: item\.itemCode"),
+    ("lfa-ekran-kusan-veri", "src/screens/LFAScreen/index.tsx", r"level: \w+\.level, itemCode: \w+\.itemCode"),
+    ("lfa-donanim-kusan-veri", "src/screens/LfaEquipmentScreen/index.tsx", r"level: item\.level, itemCode: item\.itemCode"),
+    ("lfa-yuk-basis-yalniz-kusan", "src/components/Sheet/LoadoutBody.tsx",
+     r"if \(isEquipped\) \{(\s*//[^\n]*)*\s*onUnequip\(item\.equippedSlot!\);\s*\} else \{\s*fx\.his\('light'\);"),
+    # StreakHub nabzı: iOS onChange — boş → değer çalar, açılıştaki hazır değer çalmaz
+    ("streakhub-nabiz-ilk-okuma", "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx",
+     r"const onceki = useRef\(ham\);[\s\S]{0,200}?if \(ham !== undefined && ham > 0 && onceki\.current !== ham\) \{\s*his\('medium'\);"),
+    # geri bildirimin dalları
+    ("bildirim-anahtar-izinli-success", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx",
+     r"if \(izin === 'izinli'\) \{\s*pushAyarla\(true\);\s*his\('success'\);"),
+    ("bildirim-primer-izinli-success", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx",
+     r"if \(d === 'izinli'\) \{[\s\S]{0,300}?pushAyarla\(true\);\s*his\('success'\);"),
+    ("bildirim-anahtarlar-haptiksiz", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx", r"(hisAcik=\{null\}[\s\S]*){4}"),
+    ("anahtar-satiri-his-prop", "src/sk/ekranlar/ayarlar/bilesenler.tsx", r"if \(v && hisAcik\) his\(hisAcik\);"),
+    ("sessiz-dugme-his-prop", "src/sk/uyanis/ekran/parcalar.tsx", r"if \(hisTuru\) fx\.his\(hisTuru\);"),
+    ("strike-rovans-medium", "src/sk/uyanis/ekran/Strike.tsx", r"hisTuru=\"medium\""),
+    ("misafir-hesap-secim", "src/sk/uyanis/esik/SkMisafir.tsx", r"hisTuru=\"secim\""),
+    ("sessiz-geri-iptal-haptiksiz", "src/sk/uyanis/esik/SkMisafir.tsx", r"hisTuru=\{null\}"),
+    ("iz-belge-iptal-haptiksiz", "src/sk/uyanis/iz/SkIzBolumu.tsx", r"hisTuru=\{null\}"),
+    ("baglanti-iptal-haptiksiz", "src/sk/uyanis/ekran/Baglanti.tsx", r"hisTuru=\{null\}"),
+    ("tally-cek-haptiksiz", "src/sk/ekranlar/ilerleme/TallySeridi.tsx", r"testID=\{`tally-cek-\$\{d\.sira\}`\}\s*hisTuru=\{null\}"),
+    ("mdugme-his-prop", "src/sk/ekranlar/magaza/bilesenler.tsx", r"his\(hisTuru\);\s*onPress\(\);"),
+    ("gunluk-tahsil-red", "src/sk/ekranlar/ilerleme/durum.ts", r"\} else \{\s*fx\.sistem\('dismiss', 'light'\);"),
+    ("order-hero-oturumda-bir", "src/sk/ekranlar/lonca/orders/parcalar.tsx",
+     r"if \(!benimOrder \|\| !doktrin\(benimOrder\) \|\| heroSelamlandi\) return;\s*heroSelamlandi = true;\s*his\('light'\);"),
+    ("order-zafer-heavy", "src/sk/ekranlar/lonca/orders/parcalar.tsx", r"useEffect\(\(\) => \{\s*his\('heavy'\);[^}]*\}, \[\]\);"),
+    ("emir-doldu-success", "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts",
+     r"didSubmitRef\.current = false;\s*fx\.his\('success'\);\s*goBack\(\);"),
+    ("emir-hata-uyari", "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts", r"\(error: AppError\) => \{\s*fx\.his\('uyari'\);"),
+]
+YOK_L = [
+    ("streakhub-ilk-okumayi-atlama", "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx", r"onceki\.current !== undefined &&"),
+    ("onegetsu-800ms", IL, r"setInterval\(\(\) => \{\s*fx\.his"),
+    ("titresim-deseni", "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts", r"fx\.titresim\("),
+]
+
+# T — tür envanteri: `src` altında HER haptik çağrısı (tür başına, dosya başına) onaylı.
+# Tür: argümansız `his()` = light · açık tür · `fx.eylem/sistem(ses, tür)` · `hisTuru="x"` · `his: 'x'`
+# · `fx.titresim` = desen · `fx.kusanma` = kuşanma merdiveni · değişkenle çağrı = dinamik.
+TUR_ADI = r"'(light|medium|heavy|success|uyari|secim|rigid|soft|hata|agirBasari)'"
+TUR_DESENI = [
+    (re.compile(r"(?<![\w.])his\(\s*\)"), lambda m: "light"),
+    (re.compile(r"(?<![\w.])his\(" + TUR_ADI + r"\)"), lambda m: m.group(1)),
+    (re.compile(r"(?<![\w.])his\((?!['\s)])[^)]*\)"), lambda m: "dinamik"),
+    (re.compile(r"fx\.his\(\s*\)"), lambda m: "light"),
+    (re.compile(r"fx\.his\(" + TUR_ADI + r"\)"), lambda m: m.group(1)),
+    (re.compile(r"fx\.his\((?!['\s)])[^)]*\)"), lambda m: "dinamik"),
+    (re.compile(r"paketHissi\(" + TUR_ADI + r"\)"), lambda m: m.group(1)),
+    (re.compile(r"paketHissi\((?!['\s)])[^)]*\)"), lambda m: "dinamik"),
+    (re.compile(r"fx\.(?:eylem|sistem)\([^,()]+,\s*" + TUR_ADI + r"\)"), lambda m: m.group(1)),
+    (re.compile(r"fx\.titresim\("), lambda m: "desen"),
+    (re.compile(r"fx\.kusanma\("), lambda m: "kusanma"),
+    (re.compile(r"hisTuru=\"(\w+)\""), lambda m: m.group(1)),
+    (re.compile(r"\bhis: " + TUR_ADI), lambda m: m.group(1)),
+]
+TUM_DISI = ("src/sk/fx/fx.ts", "src/sk/kabuk/his.ts")  # tanım yerleri
+
+TUM = {
+    "src/components/LFA/OnegetsuIndicator.tsx": {"heavy": 2, "light": 1},
+    "src/components/LFAGame/OverloadButton.tsx": {"light": 1, "success": 1},
+    "src/components/LFAGame/TheCore.tsx": {"light": 1},
+    "src/components/LFAGame/UpgradeModal.tsx": {"success": 1, "uyari": 1},
+    "src/components/Sheet/LoadoutBody.tsx": {"light": 1},
+    "src/components/Sheet/UpgradeBody.tsx": {"success": 1, "uyari": 1},
+    "src/hook/LFA/lfa.hook.ts": {"agirBasari": 1, "kusanma": 1, "rigid": 1},
+    "src/hook/iap/odemeMerkezi.ts": {"success": 1, "uyari": 3},
+    "src/hook/iap/useIAPController.ts": {"uyari": 4},
+    "src/screens/ActivityScreen/components/QuestStrip/index.tsx": {"light": 2, "secim": 1},
+    "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
+    "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},
+    "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts": {"light": 1, "success": 1, "uyari": 1},
+    "src/screens/MarketScreen/Action/index.tsx": {"light": 1},
+    "src/screens/Profiles/SettingsScreen/components/FeedbackSection.tsx": {"light": 1, "success": 1},
+    "src/sk/bilgi/SkBilgiDugmesi.tsx": {"light": 1},
+    "src/sk/bilgi/SkBilgiSayfasi.tsx": {"light": 1},
+    "src/sk/ekran/ekranlar/SkItemTerminal.tsx": {"light": 2},
+    "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx": {"hata": 2, "light": 1, "medium": 1, "secim": 1, "success": 2},
+    "src/sk/ekranlar/ayarlar/GrafikAyarlari.tsx": {"secim": 2},
+    "src/sk/ekranlar/ayarlar/Istatistik.tsx": {"secim": 1},
+    "src/sk/ekranlar/ayarlar/SifreGuncelle.tsx": {"light": 1, "success": 1},
+    "src/sk/ekranlar/ayarlar/bilesenler.tsx": {"dinamik": 2},
+    "src/sk/ekranlar/defterler/dolap/DolapEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/defterler/gunDefteri/GunDefteriEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/defterler/gunDefteri/WhatRemainsSerit.tsx": {"light": 1},
+    "src/sk/ekranlar/defterler/kanit/KanitEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/defterler/kayitSalonu/KayitSalonuEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/defterler/sicil/SicilDetayPerdesi.tsx": {"light": 2},
+    "src/sk/ekranlar/defterler/sicil/SicilKaidesi.tsx": {"light": 2},
+    "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": {"medium": 1},
+    "src/sk/ekranlar/ilerleme/LfaModSecici.tsx": {"secim": 1},
+    "src/sk/ekranlar/ilerleme/OdullerEkrani.tsx": {"secim": 1},
+    "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": {"light": 6, "medium": 1},
+    "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx": {"medium": 1},
+    "src/sk/ekranlar/ilerleme/durum.ts": {"light": 1, "uyari": 1},
+    "src/sk/ekranlar/ilerleme/ortak.tsx": {"dinamik": 1, "heavy": 1, "success": 1},
+    "src/sk/ekranlar/lonca/clash/ClashLobiEkrani.tsx": {"light": 1, "success": 1},
+    "src/sk/ekranlar/lonca/clash/ClashMacEkrani.tsx": {"light": 4},
+    "src/sk/ekranlar/lonca/orders/parcalar.tsx": {"heavy": 1, "light": 2},
+    "src/sk/ekranlar/lonca/orders/useOrders.ts": {"light": 1},
+    "src/sk/ekranlar/lonca/ortakDugme.tsx": {"light": 1},
+    "src/sk/ekranlar/magaza/AbonelikDurumuEkrani.tsx": {"medium": 2, "secim": 1},
+    "src/sk/ekranlar/magaza/AbonelikSekmesi.tsx": {"light": 1},
+    "src/sk/ekranlar/magaza/GoldSekmesi.tsx": {"light": 1},
+    "src/sk/ekranlar/magaza/MagazaEkrani.tsx": {"light": 5},
+    "src/sk/ekranlar/magaza/bilesenler.tsx": {"dinamik": 1},
+    "src/sk/ekranlar/rehber/LfaModBasligi.tsx": {"light": 1, "secim": 1},
+    "src/sk/ekranlar/rehber/LfaRehberi.tsx": {"light": 1, "secim": 1},
+    "src/sk/ekranlar/rehber/Onboarding.tsx": {"light": 1, "success": 1},
+    "src/sk/ekranlar/rehber/RehberHub.tsx": {"light": 1},
+    "src/sk/ekranlar/rehber/bilesenler.tsx": {"light": 1},
+    "src/sk/ekranlar/salon/DojoEviEkrani.tsx": {"light": 1, "secim": 2},
+    "src/sk/ekranlar/salon/DojoKapisiEkrani.tsx": {"light": 2},
+    "src/sk/ekranlar/salon/DovusSahnesi.tsx": {"dinamik": 2, "light": 3, "medium": 1, "secim": 1, "soft": 1},
+    "src/sk/ekranlar/salon/DurusOdasiEkrani.tsx": {"light": 1, "success": 1},
+    "src/sk/ekranlar/salon/OyunSalonuEkrani.tsx": {"light": 2},
+    "src/sk/ekranlar/salon/VitrinEkrani.tsx": {"light": 2, "secim": 1, "success": 1},
+    "src/sk/ekranlar/sefer/bilesen.tsx": {"dinamik": 1},
+    "src/sk/ekranlar/sezon/EtkinlikDetayEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/sezon/EtkinlikTakvimiEkrani.tsx": {"light": 2},
+    "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx": {"light": 3, "uyari": 1},
+    "src/sk/ekranlar/sezon/PaketRafi.tsx": {"light": 1, "uyari": 1},
+    "src/sk/ekranlar/sezon/depo.ts": {"heavy": 4, "uyari": 1},
+    "src/sk/ekranlar/sezon/detay.ts": {"uyari": 1},
+    "src/sk/ekranlar/sezon/parcalar.tsx": {"dinamik": 1, "light": 1},
+    "src/sk/ekranlar/sosyal/DmGelenKutusuEkrani.tsx": {"light": 1},
+    "src/sk/ekranlar/sosyal/parcalar.tsx": {"light": 5},
+    "src/sk/kabuk/SkAltNavigator.tsx": {"dinamik": 1, "light": 1, "secim": 1},
+    "src/sk/kabuk/SkCekmece.tsx": {"light": 1},
+    "src/sk/kabuk/SkKabukAnahtari.tsx": {"light": 1},
+    "src/sk/kabuk/SkRaySatiri.tsx": {"light": 2, "uyari": 1},
+    "src/sk/kabuk/SkUstBar.tsx": {"light": 7},
+    "src/sk/kabuk/SkYeniKabukKarti.tsx": {"light": 1},
+    "src/sk/paket/SkPaketKarti.tsx": {"light": 1, "medium": 2},
+    "src/sk/paket/SkPaketSonucu.tsx": {"light": 3},
+    "src/sk/paket/SkPaketlerKoku.tsx": {"light": 2},
+    "src/sk/paket/SkSandik.tsx": {"dinamik": 1, "medium": 1},
+    "src/sk/paket/ortak.tsx": {"dinamik": 1},
+    "src/sk/piyasa/LaunchKartlari.tsx": {"secim": 2, "success": 3},
+    "src/sk/piyasa/ManipKartlari.tsx": {"light": 1, "medium": 1, "secim": 1},
+    "src/sk/piyasa/parcalar.tsx": {"light": 2, "medium": 1},
+    "src/sk/terminal/SkIslemGecmisi.tsx": {"light": 1},
+    "src/sk/terminal/SkPazarListesi.tsx": {"light": 1},
+    "src/sk/terminal/SkPozisyonPaneli.tsx": {"light": 1},
+    "src/sk/terminal/bilesen/SkAksiyonTusu.tsx": {"medium": 1},
+    "src/sk/terminal/bilesen/SkTerminalBilgi.tsx": {"light": 1},
+    "src/sk/terminal/bilesen/temel.tsx": {"light": 1},
+    "src/sk/uyanis/ekran/Arcade.tsx": {"light": 1},
+    "src/sk/uyanis/ekran/Baglanti.tsx": {"light": 1, "medium": 2},
+    "src/sk/uyanis/ekran/Strike.tsx": {"light": 1, "medium": 1},
+    "src/sk/uyanis/ekran/parcalar.tsx": {"dinamik": 1, "medium": 1},
+    "src/sk/uyanis/esik/SkEsik.tsx": {"light": 4},
+    "src/sk/uyanis/esik/SkMisafir.tsx": {"light": 1, "secim": 1},
+    "src/sk/uyanis/iz/SkIzBolumu.tsx": {"light": 3},
+    "src/sk/uyanis/yasal/YasalUyariKatmani.tsx": {"success": 1},
+    "src/store/questStore.ts": {"success": 1, "uyari": 1},
+    "src/store/skIlerlemeStore.ts": {"medium": 1},
+}
 
 
 def oku(yol):
@@ -210,7 +489,7 @@ def main():
 
     # K — iOS kaynağı
     onbellek = {}
-    for _, yol, _ in IOS + [(a, y, d) for a, y, d in IOS_YOK]:
+    for _, yol, _ in IOS + IOS_L + [(a, y, d) for a, y, d in IOS_YOK]:
         if yol not in onbellek:
             onbellek[yol] = ios(yol)
     if not all(onbellek.values()):
@@ -218,6 +497,8 @@ def main():
         bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} okunamadı ({IOS_KOK}: {', '.join(eksik)}) — ölçülemedi")
     for ad, yol, desen in IOS:
         kural(re.search(desen, onbellek[yol]) is not None, f"K-iOS-{ad}", yol.split("/")[-1])
+    for ad, yol, desen in IOS_L:
+        kural(re.search(desen, onbellek[yol]) is not None, f"K-iOS-L-{ad}", yol.split("/")[-1])
     for ad, yol, bas in IOS_YOK:
         g = govde(onbellek[yol], bas)
         kural(g is not None and "haptic" not in g.lower(), f"K-iOS-{ad}", yol.split("/")[-1])
@@ -227,6 +508,10 @@ def main():
         kural(re.search(desen, kod(oku(yol))) is not None, f"R-{ad}", yol)
     for ad, yol, desen in YOK:
         kural(re.search(desen, kod(oku(yol))) is None, f"R-{ad}", yol)
+    for ad, yol, desen in R_L:
+        kural(re.search(desen, kod(oku(yol))) is not None, f"R-L-{ad}", yol)
+    for ad, yol, desen in YOK_L:
+        kural(re.search(desen, kod(oku(yol))) is None, f"R-L-{ad}", yol)
 
     # E — envanter
     bulunan = {}
@@ -244,12 +529,34 @@ def main():
         kural(bulunan.get(yol, 0) == ONAYLI.get(yol, 0),
               f"E-dogrulanmamis-medium ({bulunan.get(yol, 0)} ≠ onaylı {ONAYLI.get(yol, 0)})", yol)
 
+    # T — tür envanteri
+    turler = {}
+    for kok, _, dosyalar in os.walk(os.path.join(KOK, "src")):
+        for ad in dosyalar:
+            if not ad.endswith((".ts", ".tsx")):
+                continue
+            yol = os.path.relpath(os.path.join(kok, ad), KOK)
+            if "__tests__" in yol or yol in TUM_DISI:
+                continue
+            for s in kod(oku(yol)).splitlines():
+                for rx, tur in TUR_DESENI:
+                    for m in rx.finditer(s):
+                        sayac = turler.setdefault(yol, {})
+                        sayac[tur(m)] = sayac.get(tur(m), 0) + 1
+    for yol in sorted(set(turler) | set(TUM)):
+        bulunan_t, onayli_t = turler.get(yol, {}), TUM.get(yol, {})
+        if bulunan_t != onayli_t:
+            fark = ", ".join(f"{t} {bulunan_t.get(t, 0)}≠{onayli_t.get(t, 0)}"
+                             for t in sorted(set(bulunan_t) | set(onayli_t)) if bulunan_t.get(t, 0) != onayli_t.get(t, 0))
+            hatalar.append(f"T-dogrulanmamis-tur ({fark}) · {yol}")
+
     if hatalar:
         for h in hatalar:
             print(f"  🔴 {h}")
         bitir(KIRMIZI, f"{AD}: {len(hatalar)} kural kırmızı")
     bitir(YESIL, f"{AD}: açık 'medium' haptikleri iOS {IOS_REF} birebir ({sum(ONAYLI.values())} onaylı · "
-                 f"{len(IOS) + len(IOS_YOK)} iOS kaynak kuralı · {len(R) + len(YOK)} RN rol kuralı)")
+                 f"{len(IOS) + len(IOS_L) + len(IOS_YOK)} iOS kaynak kuralı · {len(R) + len(YOK) + len(R_L) + len(YOK_L)} RN rol kuralı · "
+                 f"{sum(sum(v.values()) for v in TUM.values())} haptik / {len(TUM)} dosya tür envanteri)")
 
 
 if __name__ == "__main__":
