@@ -187,6 +187,9 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).not.toContain('keyboard lost');
     expect(tumMetin(r).match(/CLOSED · /g)).toHaveLength(1);
     expect(tumMetin(r)).not.toContain('§');
+    // iOS `.rdlYazi(.etiket)`: satır etiket rolüyle çizilir (metin zaten büyük; rol tipografiyi de taşır).
+    const rol = (id: string) => r.root.findAll(n => n.props.testID === id && typeof n.props.rol === 'string')[0]?.props.rol;
+    expect(['P2', 'P3', 'P4', 'P5'].map(id => rol(`sk-manip-kapanis-${id}`))).toEqual(['etiket', 'etiket', 'etiket', 'etiket']);
   });
 
   it('TR: kapanış etiketi DENEME BİTTİ · KLAVYE KAYBEDİLDİ (m3 tablosu, büyük harf saklı)', async () => {
