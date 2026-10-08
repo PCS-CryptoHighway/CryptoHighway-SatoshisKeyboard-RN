@@ -1,8 +1,9 @@
 /**
  * LFA Animated Values Context
  *
- * Provides SharedValues for combo and overloadValue that update on the UI thread
- * WITHOUT causing React re-renders. Components use AnimatedText to display these.
+ * Provides a SharedValue for combo that updates on the UI thread WITHOUT
+ * causing React re-renders. Components use AnimatedText to display it.
+ * `overloadValue` ($ türevi) SİLİNDİ — istemci para hesaplamaz (KARAR 73).
  */
 
 import React, {
@@ -10,20 +11,14 @@ import React, {
   useContext,
   useCallback,
   useEffect,
-  useRef,
 } from 'react';
-import {
-  useSharedValue,
-  useDerivedValue,
-  SharedValue,
-} from 'react-native-reanimated';
+import { useSharedValue, SharedValue } from 'react-native-reanimated';
 import { useLFAGameStore } from '../store/LFA/LFA3Store';
 
 // Types
 interface LFAAnimatedContextType {
   // SharedValues - update on UI thread, no re-renders
   comboValue: SharedValue<number>;
-  overloadValue: SharedValue<number>;
 
   // Methods to update from JS thread
   addCombo: (amount: number) => void;
@@ -33,44 +28,24 @@ interface LFAAnimatedContextType {
 
 const LFAAnimatedContext = createContext<LFAAnimatedContextType | null>(null);
 
-// Difficulty multiplier for USD conversion
-const DIFFICULTY_MULTIPLIER = 1000;
-
 interface LFAAnimatedProviderProps {
   children: React.ReactNode;
-  getLaserInvestment: () => number;
 }
 
 export const LFAAnimatedProvider: React.FC<LFAAnimatedProviderProps> = ({
   children,
-  getLaserInvestment,
 }) => {
   // Core SharedValues
   const comboValue = useSharedValue(0);
-  const laserInvestmentRef = useRef(0);
-
-  // Derived overload value
-  const overloadValue = useDerivedValue(() => {
-    'worklet';
-    const amortization = laserInvestmentRef.current * 0.5;
-    const usdValue = (comboValue.value + amortization) / DIFFICULTY_MULTIPLIER;
-    return Math.floor(usdValue * 100) / 100;
-  }, []);
 
   // Sync combo from store on mount and subscribe to all combo changes
   useEffect(() => {
     // Initial sync
     const initialCombo = useLFAGameStore.getState().combo;
     comboValue.value = initialCombo;
-    laserInvestmentRef.current = getLaserInvestment();
 
     // Subscribe to store combo changes - ALWAYS sync to prevent drift
-    const unsubscribe = useLFAGameStore.subscribe((state, prevState) => {
-      // Update laser investment when lasers change
-      if (state.ownedLasers !== prevState.ownedLasers) {
-        laserInvestmentRef.current = getLaserInvestment();
-      }
-
+    const unsubscribe = useLFAGameStore.subscribe(state => {
       // Always sync comboValue from store to prevent drift
       // This ensures HUD and UpgradeBody show the same value
       if (state.combo !== comboValue.value) {
@@ -79,7 +54,7 @@ export const LFAAnimatedProvider: React.FC<LFAAnimatedProviderProps> = ({
     });
 
     return () => unsubscribe();
-  }, [comboValue, getLaserInvestment]);
+  }, [comboValue]);
 
   // Methods to update values
   const addCombo = useCallback(
@@ -102,7 +77,6 @@ export const LFAAnimatedProvider: React.FC<LFAAnimatedProviderProps> = ({
 
   const contextValue: LFAAnimatedContextType = {
     comboValue,
-    overloadValue,
     addCombo,
     setCombo,
     resetValues,

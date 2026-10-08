@@ -1,0 +1,147 @@
+/**
+ * LFA yüzeyleri EN + TR çizilmiş ağaçtan okunur (cihaz karesi ölçülemediğinde
+ * metin kanıtı): combo sunucudan, "P1X" sözcüğü yok, Ultimate kutlaması
+ * sunucunun sayısıyla sanal $; ⚡ pencere dışında kapalı.
+ */
+import React from 'react';
+import { act, create, ReactTestRenderer } from 'react-test-renderer';
+import { Text } from 'react-native';
+import i18next from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import en from '../../../localization/locales/en.json';
+import tr from '../../../localization/locales/tr.json';
+import { useLFAStore } from '../LFAStore';
+
+const mockAc = jest.fn();
+jest.mock('../../../store/sheetStore', () => ({ SheetAPI: { open: (...a: unknown[]) => mockAc(...a) } }));
+jest.mock('../../../store/authStore', () => ({
+  useAuthStore: Object.assign((sec: (s: unknown) => unknown) => sec({ user: { uid: 'u1' } }), {
+    getState: () => ({ user: { uid: 'u1' } }),
+  }),
+}));
+jest.mock('../../../providers/QueryProvider', () => ({ queryClient: { invalidateQueries: jest.fn() } }));
+jest.mock('../../../hook/LFA/lfa.hook', () => ({
+  useLFAGameItems: () => ({ data: { data: [] }, isLoading: false }),
+  useEquippedLFAItems: () => ({ data: { data: [] } }),
+  useEquipItem: () => ({ mutate: jest.fn() }),
+  useUnequipItem: () => ({ mutate: jest.fn() }),
+}));
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ goBack: jest.fn() }) }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('../../../components/BackHeader', () => () => null);
+jest.mock('../../../components/LFA/SlashFX', () => ({ SlashFXContainer: () => null }));
+jest.mock('../../../providers/ThemeProvider/ThemeProvider', () => ({
+  useTheme: () => ({ theme: { colors: { primaryActive: '#00E5FF' } } }),
+}));
+jest.mock('../../../sk/kabuk/dil', () => ({ skDil: () => (require('i18next') as typeof i18next).language }));
+
+import LFAMiniScreen from '../../../screens/LFAMiniScreen';
+import LFAScreen from '../../../screens/LFAScreen';
+import { ultimateKutlamasi, omegatsuBildirimi } from '../../../components/LFA/LfaSoketKoprusu';
+
+beforeAll(async () => {
+  await i18next.use(initReactI18next).init({
+    lng: 'en',
+    fallbackLng: false,
+    resources: { en: { translation: en }, tr: { translation: tr } },
+    interpolation: { escapeValue: false },
+  });
+});
+
+const agaclar: ReactTestRenderer[] = [];
+afterEach(() => {
+  act(() => agaclar.splice(0).forEach(a => a.unmount()));
+  mockAc.mockClear();
+  useLFAStore.getState().resetGame();
+});
+
+const dil = async (l: 'en' | 'tr') => {
+  act(() => agaclar.splice(0).forEach(a => a.unmount()));
+  await i18next.changeLanguage(l);
+};
+
+const metinler = (ag: ReactTestRenderer): string[] =>
+  ag.root.findAllByType(Text).map(t => {
+    const c = t.props.children;
+    return (Array.isArray(c) ? c : [c]).filter(x => typeof x === 'string' || typeof x === 'number').join('');
+  });
+
+const ciz = async (el: React.ReactElement): Promise<ReactTestRenderer> => {
+  let ag!: ReactTestRenderer;
+  await act(async () => {
+    ag = create(el);
+  });
+  agaclar.push(ag);
+  return ag;
+};
+
+describe('LFA Mini — combo sunucudan, P1X sözcüğü yok', () => {
+  it('EN', async () => {
+    await dil('en');
+    useLFAStore.getState().applyStateUpdate({
+      rawCombo: '1234', displayCombo: '1234', rawScore: '0', displayScore: '0',
+      isOmegatsuActive: false, isOmegatsuTriggered: false, p1xEarned: '0', fireStacks: 0,
+    });
+    const m = metinler(await ciz(<LFAMiniScreen />));
+    expect(m).toContain('1,234');
+    expect(m).toContain('⚡ Ultimate');
+    expect(m).toContain('🌙 Omegatsu Phase');
+    expect(m.join('\n')).not.toMatch(/P1X|claim button|Formula/);
+  });
+  it('TR', async () => {
+    await dil('tr');
+    const m = metinler(await ciz(<LFAMiniScreen />));
+    expect(m).toContain('📖 LFA Mini — Nasıl Oynanır?');
+    expect(m).toContain('🌙 Omegatsu Fazı');
+    expect(m.join('\n')).not.toMatch(/P1X|combo/);
+  });
+});
+
+describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () => {
+  it('EN: 🔥 Fire stacks + CPS/CPC ölçüm; ⚡ pencere dışında kapalı', async () => {
+    await dil('en');
+    useLFAStore.getState().applyStateUpdate({
+      rawCombo: '50', displayCombo: '50', rawScore: '0', displayScore: '0',
+      isOmegatsuActive: false, isOmegatsuTriggered: false, p1xEarned: '0', fireStacks: 4,
+    });
+    const ag = await ciz(<LFAScreen />);
+    const m = metinler(ag);
+    expect(m).toContain('🔥 FIRE STACKS'); // `Metin` rol büyük harfi
+    expect(m).toContain('4');
+    expect(m).toContain('50');
+    expect(m.join('\n')).not.toMatch(/Idle reset|P1X/);
+    const kapali = ag.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityState?.disabled === true);
+    expect(kapali.length).toBeGreaterThan(0);
+  });
+  it('TR', async () => {
+    await dil('tr');
+    const m = metinler(await ciz(<LFAScreen />));
+    expect(m).toContain('🔥 FİRE YIĞINI');
+    expect(m.join('\n')).toMatch(/Zincir pencereleri/i);
+    expect(m.join('\n')).not.toMatch(/P1X|Oto Sıfırlama/);
+  });
+});
+
+describe('kutlama ve sonuç yalnız sunucunun sayısıyla, sanal $ (KARAR 52 g)', () => {
+  it('EN: 1234 P1X → "virtual $12.34"', async () => {
+    await dil('en');
+    ultimateKutlamasi('1234');
+    expect(mockAc).toHaveBeenCalledTimes(1);
+    expect(mockAc.mock.calls[0][1]).toMatchObject({ title: '⚡ ULTIMATE', message: 'You earned virtual $12.34. Added to your wallet.' });
+  });
+  it('TR: 1234 P1X → "sanal $12,34"; Omegatsu sonucu sıralamaya sayılmadı', async () => {
+    await dil('tr');
+    ultimateKutlamasi('1234');
+    expect(mockAc.mock.calls[0][1]).toMatchObject({ message: 'Sanal $12,34 kazandın. Cüzdanına eklendi.' });
+    omegatsuBildirimi({
+      score: '99', displayScore: '99', peakAPS: '7', dropTier: 'Basic',
+      drop: { itemName: 'Fire', itemCode: 'ITM_104', imageUrl: null, level: 1, tierDisplay: 'Basic' },
+      dailyP1xReward: '0', isFirstChainOfDay: false, ranked: false, rankedReason: 'APS_VARIANCE',
+    });
+    expect(mockAc.mock.calls[1][1]).toMatchObject({
+      title: '🌙 OMEGATSU',
+      message: 'Skor 99 · Zirve APS 7\nDrop: Fire (Basic)\nSıralamaya sayılmadı.',
+    });
+    expect(JSON.stringify(mockAc.mock.calls)).not.toMatch(/P1X/);
+  });
+});

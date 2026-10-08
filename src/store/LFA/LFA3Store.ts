@@ -68,9 +68,6 @@ export interface LFAGameState {
   // Lasers
   ownedLasers: Record<LaserTier, number>;
 
-  // Economy
-  totalUsdEarned: number;
-
   // Idle System
   lastTickTime: number; // Last time CPS was calculated (for offline earnings)
   lastInteractionTime: number;
@@ -89,11 +86,11 @@ export interface LFAGameState {
   tap: (position?: { x: number; y: number }) => number; // Returns combo gained
   tick: (deltaTime: number) => void;
   purchaseLaser: (tier: LaserTier) => boolean;
-  overload: () => number;
+  /** OVERLOAD: döngüyü sıfırlar (lazerler, combo). Para yazmaz — KARAR 73: ödül yalnız sunucuda. */
+  overload: () => boolean;
   resetGame: () => void;
   setUpgradeModalOpen: (open: boolean) => void;
   removeFloatingText: (id: string) => void;
-  calculateOverloadValue: () => number;
 
   // Idle System Actions
   calculateOfflineEarnings: () => { elapsed: number; earned: number }; // Calculate offline combo
@@ -201,7 +198,6 @@ export const ITEM_COLORS: Record<string, string> = {
 
 const MOMENTUM_THRESHOLD = 10; // Every 10 manual combo = +1 CPS
 export const MOMENTUM_IDLE_TIMEOUT_MS = 60000; // 60 seconds - momentum resets if idle
-const DIFFICULTY_MULTIPLIER = 1000;
 
 // ============== HELPER FUNCTIONS ==============
 
@@ -258,7 +254,6 @@ const initialState = {
     9: 0,
     10: 0,
   } as Record<LaserTier, number>,
-  totalUsdEarned: 0,
   lastTickTime: Date.now(), // For offline earnings calculation
   lastInteractionTime: Date.now(),
   isUpgradeModalOpen: false,
@@ -421,31 +416,19 @@ export const useLFAGameStore = create<LFAGameState>()(
         return true;
       },
 
-      calculateOverloadValue: () => {
-        const state = get();
-        let laserInvestment = 0;
-        ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as LaserTier[]).forEach(tier => {
-          const count = state.ownedLasers[tier];
-          for (let i = 0; i < count; i++) {
-            laserInvestment += calculateLaserCost(tier, i);
-          }
-        });
-        const amortization = laserInvestment * 0.5;
-        const usdValue = (state.combo + amortization) / DIFFICULTY_MULTIPLIER;
-        return Math.floor(usdValue * 100) / 100;
-      },
-
+      // CH 1.3'ün `calculateOverloadValue` formülü ((combo + yatırım × 0,5) ÷ 1000 $)
+      // SİLİNDİ: sunucu bu comboyu hiç görmez, sanal $ yalnız sunucunun LFA
+      // Ultimate ödemesidir (KARAR 73, DENETİM-LFA §5 m.4). Lazer oyunu yerel
+      // bir idle döngüsüdür; OVERLOAD onu baştan başlatır.
       overload: () => {
         const state = get();
-        const usdEarned = state.calculateOverloadValue();
-        if (usdEarned <= 0) return 0;
+        if (state.combo <= 0) return false;
         set({
           ...initialState,
-          totalUsdEarned: state.totalUsdEarned + usdEarned,
           lastInteractionTime: Date.now(),
           lastTickTime: Date.now(),
         } as any);
-        return usdEarned;
+        return true;
       },
 
       // Idle System - Calculate offline earnings without claiming
@@ -541,7 +524,6 @@ export const useLFAGameStore = create<LFAGameState>()(
         momentumCpsBonus: state.momentumCpsBonus,
         manualComboAccumulator: state.manualComboAccumulator,
         ownedLasers: state.ownedLasers,
-        totalUsdEarned: state.totalUsdEarned,
         equippedItems: state.equippedItems,
         lastTickTime: state.lastTickTime,
       }),

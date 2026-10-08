@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -16,7 +16,6 @@ import {
   LASER_CONFIGS,
   LaserTier,
 } from '../../store/LFA/LFA3Store';
-import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import { useStyles } from './styles';
 
 const LFALaserScreen = () => {
@@ -25,24 +24,6 @@ const LFALaserScreen = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const tick = useLFAGameStore(state => state.tick);
-
-  useAutoClaimOnLeave({
-    getCombo: () => useLFAGameStore.getState().combo,
-  });
-
-  // getLaserInvestment for AnimatedProvider
-  const ownedLasers = useLFAGameStore(state => state.ownedLasers);
-  const getLaserInvestment = useCallback(() => {
-    let total = 0;
-    ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as LaserTier[]).forEach(tier => {
-      const count = ownedLasers[tier];
-      const base = LASER_CONFIGS[tier].baseCost;
-      for (let i = 0; i < count; i++) {
-        total += Math.floor(base * Math.pow(1.15, i));
-      }
-    });
-    return total;
-  }, [ownedLasers]);
 
   // CPS tick loop
   const requestRef = useRef<number | undefined>(undefined);
@@ -66,7 +47,7 @@ const LFALaserScreen = () => {
   }, [tick]);
 
   return (
-    <LFAAnimatedProvider getLaserInvestment={getLaserInvestment}>
+    <LFAAnimatedProvider>
       <View style={styles.container}>
         <ScrollView
           showsVerticalScrollIndicator={false}

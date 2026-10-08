@@ -1,53 +1,13 @@
 import { toAppError } from '../../utils/error';
 import { apiClient } from '../apiClient';
-import {
-  LFAClaimPayload,
-  LFASubmitPayload,
-  IUserLfaStats,
-  BadgeStatusResponse,
-  BadgeSlotResponse,
-} from './lfa.types';
+import { BadgeStatusResponse, BadgeSlotResponse } from './lfa.types';
 import { createUILogger } from '../../utils/logger';
 
 const logger = createUILogger('Service:Statistics');
 
-export const getUserLfaStats = async () => {
-  try {
-    const { data, error } = await apiClient.get<IUserLfaStats>(`/lfa/stats`);
-    if (error) {
-      throw error;
-    }
-    return data;
-  } catch (error) {
-    logger.error('getUserLfaStats error', error);
-    throw toAppError(error);
-  }
-};
-
-export const lfaClaim = async (payload: LFAClaimPayload) => {
-  const { error } = await apiClient.post(`lfa/claim`, {
-    combo: payload.combo,
-  });
-  if (error) {
-    logger.error('lfaClaim error', error);
-    throw toAppError(error);
-  }
-  logger.info('lfaClaim success', { payload });
-  return;
-};
-
-export const lfaSubmit = async (payload: LFASubmitPayload) => {
-  const { error } = await apiClient.post(`lfa/score`, {
-    score: payload.score,
-    mr: payload.mr,
-  });
-  if (error) {
-    logger.error('lfaSubmit error', error);
-    throw toAppError(error);
-  }
-  logger.info('lfaSubmit success', { payload });
-  return;
-};
+// LFA vuruş/ödül/skor REST değil WebSocket'tir (KARAR 73): `store/LFA/lfaSoket.ts`.
+// CH 1.3 kalıntısı `POST lfa/claim` · `POST lfa/score` · `GET /lfa/stats`
+// sunucuda yoktu (2026-04-13'ten beri); istemci ödül formülüyle birlikte silindi.
 
 export const getLfaBadgeStatus = async (): Promise<BadgeStatusResponse | null> => {
   try {

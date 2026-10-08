@@ -1,6 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { StyleSheet, StyleProp, ViewStyle, Pressable } from 'react-native';
-import { useLFAStore } from '../../store/LFA/LFAStore';
 import ClaimButton from './ClaimButton';
 import ClickerButton from './ClickerButton';
 import OnegetsuIndicator from './OnegetsuIndicator';
@@ -14,56 +13,27 @@ type LFAProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-const LFA: React.FC<LFAProps> = () => {
-  const tick = useLFAStore(state => state.tick);
-  const cps = useLFAStore(state => state.cps);
-
-  const requestRef = useRef<number | undefined>(undefined);
-  const previousTimeRef = useRef<number | undefined>(undefined);
-  const cpsRef = useRef<number>(cps);
-
-  useEffect(() => {
-    cpsRef.current = cps;
-  }, [cps]);
-
-  useEffect(() => {
-    const animate = (time: number) => {
-      if (previousTimeRef.current !== undefined) {
-        const deltaTime = (time - previousTimeRef.current) / 1000;
-        const currentCps = cpsRef.current;
-        const amountToAdd = currentCps * deltaTime;
-        tick(amountToAdd);
-      }
-      previousTimeRef.current = time;
-      requestRef.current = requestAnimationFrame(animate);
-    };
-    requestRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (requestRef.current !== undefined) {
-        cancelAnimationFrame(requestRef.current);
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return (
-    <Pressable
-      style={[
-        styles.container,
-        {
-          backgroundColor: '#FFFFFF1A',
-          borderColor: '#FFFFFF1A',
-          borderWidth: 0.65,
-        },
-      ]}
-    >
-      <ClaimButton />
-      <ClickerButton />
-      <OnegetsuIndicator />
-    </Pressable>
-  );
-};
+/**
+ * LFA dock: dokunuş → `lfa:action` Normal · ⚡ → Ultimate · 🌙 → Omegatsu.
+ * Combo ve otokombo (fire stack'leri) SUNUCUDA işler; burada istemci tick
+ * döngüsü yoktur (KARAR 73).
+ */
+const LFA: React.FC<LFAProps> = () => (
+  <Pressable
+    style={[
+      styles.container,
+      {
+        backgroundColor: '#FFFFFF1A',
+        borderColor: '#FFFFFF1A',
+        borderWidth: 0.65,
+      },
+    ]}
+  >
+    <ClaimButton />
+    <ClickerButton />
+    <OnegetsuIndicator />
+  </Pressable>
+);
 
 export default LFA;
 

@@ -12,24 +12,6 @@
       "dosya": "src/services/caravan/caravan.service.ts",
       "sahip": "A-4",
       "neden": "Sunucuda POST /caravan/ad-reward yok; ödül SSV geri çağrısıyla (GET /caravan/ad-reward/callback) ve durum GET /caravan/ad-reward/status ile. Reklam durumu A-4 işi."
-    },
-    {
-      "key": "GET /lfa/stats",
-      "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-2",
-      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
-    },
-    {
-      "key": "POST /lfa/claim",
-      "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-2",
-      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
-    },
-    {
-      "key": "POST /lfa/score",
-      "dosya": "src/services/lfa/lfa.service.ts",
-      "sahip": "A-2",
-      "neden": "LFA sunucuda REST değil WebSocket: Server lfa.route.ts yalnız GET /lfa/badge + /lfa/debug; vuruş/claim/skor lfa.socket.ts (lfa:action → lfa:state_update · lfa:omegatsu_result). WS protokolü A-2'nin sahipliğinde; RN çağrısı bugün hata döner (sahte başarı yok)."
     }
   ]
 }

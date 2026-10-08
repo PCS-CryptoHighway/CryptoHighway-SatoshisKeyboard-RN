@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { verticalScale } from '../../utils/metrics';
 import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
-import { useLFAStore } from '../../store/LFA/LFAStore';
-import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
+import { selectCombo, useLFAStore } from '../../store/LFA/LFAStore';
 import { useStyles } from './styles';
 
 const LFAMiniScreen = () => {
@@ -15,11 +14,8 @@ const LFAMiniScreen = () => {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  const combo = useLFAStore(state => state.combo);
-
-  useAutoClaimOnLeave({
-    getCombo: () => useLFAStore.getState().combo,
-  });
+  // Combo SUNUCUDAN; ekrandan çıkınca combo sunucuda kalır, otomatik claim yok (KARAR 73).
+  const combo = useLFAStore(selectCombo);
   const cps = useLFAStore(state => state.cps);
   const cpc = useLFAStore(state => state.cpc);
   const clickCount = useLFAStore(state => state.clickCount);

@@ -930,7 +930,8 @@
       "notOwned": "Sahip Değilsin",
       "slot": "SLOT",
       "empty": "Boş",
-      "full": "Dolu"
+      "full": "Dolu",
+      "fireStacks": "Fire yığını"
     },
     "stats": {
       "title": "🌙 İSTATİSTİKLERİM",
@@ -1002,47 +1003,47 @@
       "info": {
         "title": "📖 LFA Mini — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
-        "goalBody": "LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın tıklayarak kombo biriktirmek ve biriken komboyu ⚡ claim butonu ile sanal $'a çevirmektir.",
+        "goalBody": "LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın dokunarak kombo biriktirmek ve ⚡ Ultimate ile tüketmektir — ödülü sunucu sanal $ olarak cüzdanına yazar.",
         "clickTitle": "👆 Tıklama (Click)",
-        "clickBody": "Ortadaki dairesel butona her tıkladığında kombo sayacın CPC (tık başına kombo) kadar artar. Varsayılan CPC = 1'dir yani her tıklama +1 kombo demektir. CPS Master item'ı equip edersen CPC dinamik olarak artabilir.",
-        "claimTitle": "⚡ Claim",
-        "claimBody": "Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm kombo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Claim sonrası kombo sıfırlanır.",
+        "clickBody": "Ortadaki dairesel butona her dokunduğunda sunucuya bir Normal eylemi gider ve kombon 1 artar. Kombo sunucuda yaşar; bu ekran onu aynalar.",
+        "claimTitle": "⚡ Ultimate",
+        "claimBody": "Bir dokunuştan sonraki 1,9 saniye içinde soldaki ⚡ butonuna bas: sunucu biriken kombonu tüketir ve sanal $ olarak cüzdanına yazar — hesabı sunucu yapar, bu cihaz asla yapmaz. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Ultimate sonrası kombo sıfırlanır.",
         "cpsTitle": "🔥 CPS (saniye başına kombo)",
-        "cpsBody": "Fire item'ı equip edilmişse her N tıklamada (örnek: 10 tıklamada bir) CPS değerin artar. CPS, otomatik olarak her saniye kombona eklenir — tıklamasan bile kombo büyümeye devam eder.",
-        "idleTitle": "⏱ Oto Sıfırlama",
-        "idleBody": "100 saniye boyunca hiç tıklama yapmazsan tüm kombo, CPS ve CPC sıfırlanır. Bu yüzden düzenli tıklamak önemlidir. Kombonu kaybetmeden önce ⚡ claim yapmayı unutma!",
-        "onegetsuTitle": "🌙 Onegetsu Animasyonu",
-        "onegetsuBody": "Claim yaptığında kısa bir \"ghost fade\" animasyonu oynar — bu Onegetsu göstergesidir. Claim'in başarılı olduğunu görsel olarak onaylar.",
+        "cpsBody": "Fire item'ı equip edilmişse sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığın 100 saniye dokunuş olmazsa söner. Buradaki CPS o büyümenin ölçümüdür, ödül değil.",
+        "idleTitle": "⏱ Zincir pencereleri",
+        "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Sunucu aynı saati tutar; geç basış yalnızca yok sayılır.",
+        "onegetsuTitle": "🌙 Omegatsu Fazı",
+        "onegetsuBody": "⚡ Ultimate'ten hemen sonra 🌙 göstergesi yanar. Ona basınca 3,7 saniyelik Omegatsu fazı başlar: olabildiğince hızlı dokun — her dokunuş sunucuya gider; koşuyu puanlayan, zirve APS'ini ölçen ve drop'unu çeken sunucudur. Sonuç faz bitince görünür.",
         "storeTitle": "📊 Store: LFAStore",
-        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca kombo sıfırlanır. LFA Classic ile aynı store'u paylaşır, yani burada biriktirdiğin kombo LFA Classic sayfasında da görünür."
+        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve LFA Classic sayfasında da aynı görünür."
       },
       "title": "LFA Mini",
-      "heroSubtitle": "Tıkla, kombo biriktir, ⚡ ile claim et ve sanal $ kazan.",
+      "heroSubtitle": "Dokun, kombo biriktir, ⚡ Ultimate yap; sanal $'ı sunucu öder.",
       "clicks": "TIKLAMA"
     },
     "classic": {
       "info": {
         "title": "📖 LFA Classic — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
-        "goalBody": "LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Kombo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile sanal $ kazan.",
+        "goalBody": "LFA Classic, item slotları ve istatistikleriyle aynı sunucu-güdümlü LFA oyunudur. Kombo biriktir, itemlerini equip et, istatistiklerini izle ve komboyu ⚡ Ultimate ile tüket — ödülü sunucu sanal $ olarak öder.",
         "statsTitle": "📊 Stats Card — KOMBO / CPS / CPC",
-        "statsBody": "KOMBO: Toplam biriken puanın. Her tıklamada CPC kadar artar, CPS varsa otomatik olarak da artar.\n\nCPS (saniye başına kombo): Fire item equip edilince aktif olur. Her N tıklamada (örn. 10) CPS değerin artar ve her saniye otomatik kombo eklenir.\n\nCPC (tık başına kombo): Varsayılan 1'dir. CPS Master equip edilince 10 saniyelik pencerede tıklama hızına göre dinamik hesaplanır (max limitle).",
+        "statsBody": "KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPC: Aynı pencerede ölçülen dokunuş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil.",
         "slotsTitle": "🎒 Item Slotları (3 Slot)",
         "slotsBody": "Üst kısımda 3 slot mevcut. Backend'den sahip olduğun itemleri equip edebilirsin. Bir slottaki iteme tıklayarak unequip yapabilirsin.",
         "fireTitle": "🔥 Fire (ITM_104)",
-        "fireBody": "Her N tıklamada (level'a bağlı) CPS'ini artırır. Level arttıkça daha sık tetiklenir ve daha fazla CPS ekler. Otomatik kombo biriktirmenin temeli.",
+        "fireBody": "Sunucu dokundukça fire yığını biriktirir (saniyede 10 eylem = 1 yığın) ve komboyu otomatik ekler. Level arttıkça daha fazla ekler. Yığın 100 saniye dokunuş olmazsa söner.",
         "ultimateTitle": "👑 Ultimate Master (ITM_105)",
-        "ultimateBody": "Claim (⚡) sırasında sanal $'ın aynen yazılır; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.",
+        "ultimateBody": "⚡ Ultimate'te sunucu kombonu tüketir ve sanal $ olarak aynen cüzdanına yazar; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.",
         "cpsMasterTitle": "⚡ CPS Master (ITM_106)",
-        "cpsMasterBody": "Tık başına kombo (CPC) üst limitini artırır. 10 saniyelik pencerede ölçülen tıklama hızın kadar CPC alırsın ama bu limit tarafından sınırlanır. Level arttıkça limit yükselir.",
+        "cpsMasterBody": "Sunucudaki eylem başına kombo limitini artırır. Ne kadar hızlı dokunursan her eylem o kadar değer kazanır, bu limitle sınırlı. Level arttıkça limit yükselir.",
         "mugetsuTitle": "🌙 Mugetsu Master (ITM_107)",
-        "mugetsuBody": "MR (Market Rank) submit edilirken çarpan uygular. Leaderboard sıralamasını etkiler — daha yüksek MR ile daha iyi sıraya çıkarsın.",
-        "idleTitle": "⏱ Oto Sıfırlama",
-        "idleBody": "100 saniye boyunca hiç tıklama yapmazsan tüm kombo, CPS ve CPC sıfırlanır. Soldaki sayaç geri sayımı gösterir. 10 saniye kala kırmızıya döner — dikkatli ol!",
+        "mugetsuBody": "Sunucudaki 3,7 saniyelik Omegatsu fazında eylemlerini çarpar. Daha yüksek skor seni daha iyi bir leaderboard sırasına çıkarır.",
+        "idleTitle": "⏱ Zincir pencereleri",
+        "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Üstteki 🔥 satırı sunucudaki fire yığınını gösterir.",
         "mrBoxTitle": "🏆 MR Box (Market Rank)",
-        "mrBoxBody": "Sayfanın en üstündeki MR kutusu leaderboard sıramanı gösterir. Kombo claim ettikçe ve MR submit ettikçe sıralaman güncellenir.",
+        "mrBoxBody": "Sayfanın en üstündeki MR kutusu güncel kombonu gösterir. Leaderboard skorunu Omegatsu fazı bitince sunucu belirler.",
         "storeTitle": "📊 Store: LFAStore",
-        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca kombo sıfırlanır. LFA Mini ile aynı store'u paylaşır, yani burda biriktirdiğin kombo Activity kartında da görünür."
+        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve Activity kartında da aynı görünür."
       },
       "secondsShort": "{{n}}sn",
       "itemsTitle": "LFA Item'ları"
@@ -1051,7 +1052,7 @@
       "info": {
         "title": "📖 LFA Laser Game — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
-        "goalBody": "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve tıklama gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Kombo biriktir, lazer satın al, güçlen ve OVERLOAD yaparak sanal $ kazan.",
+        "goalBody": "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucunun ödediği LFA Ultimate'ten gelir.",
         "tapTitle": "👆 TAP — Manuel Tıklama",
         "tapBody": "Ortadaki \"THE CORE\" bileşenine her tıkladığında kombo sayacın baseCPT (dokunuş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Tıklama pozisyonunda uçan rakamlar (floating text) görünür.",
         "cpsTitle": "🔄 CPS — Otomatik Kombo",
@@ -1060,8 +1061,8 @@
         "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" butonuna bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
         "cpsLasersTitle": "CPS Lazerleri (Otomatik):",
         "cptLasersTitle": "CPT Lazerleri (Tıklama):",
-        "overloadTitle": "⚡ OVERLOAD — Nakde Çevir",
-        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" butonuna 1.5 saniye basılı tut. Biriken kombo + yatırım amortizasyonu hesaplanarak sanal $'a çevrilir ve cüzdanına eklenir.\n\nFormül: Sanal $ = (Kombo + LazerYatırımı × 0.5) ÷ 1000\n\nOVERLOAD sonrası tüm oyun sıfırlanır — lazerler, kombo, her şey. Yeni bir döngü başlar.",
+        "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
+        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" butonuna 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucunun LFA Ultimate ödülünden gelir.",
         "loadoutTitle": "🎒 LOADOUT — Item Slotları",
         "loadoutBody": "3 adet item slotu mevcut. Backend'den gelen itemleri equip edebilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.",
         "offlineTitle": "💾 Offline Kazanç",
@@ -1076,13 +1077,12 @@
       "leaderboardTitle": "🏆 MR LEADERBOARD"
     },
     "hud": {
-      "momentum": "⏱ MOMENTUM: {{seconds}}sn",
-      "overloadValue": "OVERLOAD DEĞERİ"
+      "momentum": "⏱ MOMENTUM: {{seconds}}sn"
     },
     "overload": {
       "completeTitle": "⚡ OVERLOAD TAMAMLANDI",
-      "completeBody": "Sanal ${{amount}} kazandın!\n\nOyunun sıfırlandı.",
-      "claimFailed": "Overload claim edilemedi. Lütfen tekrar dene."
+      "completeBody": "Döngün sıfırlandı — lazerler ve kombo baştan başlar.",
+      "resetHint": "DÖNGÜYÜ SIFIRLAMAK İÇİN BASILI TUT"
     },
     "upgrade": {
       "each": "+{{value}} {{type}} her biri",
@@ -1150,6 +1150,20 @@
     },
     "floating": {
       "crit": "KRİTİK! +{{value}}"
+    },
+    "ultimate": {
+      "earnedTitle": "⚡ ULTIMATE",
+      "earnedBody": "Sanal {{amount}} kazandın. Cüzdanına eklendi."
+    },
+    "rejected": {
+      "title": "Eylem reddedildi",
+      "insufficientOnegetsu": "Onegetsu için sanal {{cost}} gerekir."
+    },
+    "omegatsu": {
+      "resultTitle": "🌙 OMEGATSU",
+      "score": "Skor {{score}} · Zirve APS {{aps}}",
+      "drop": "Drop: {{item}} ({{tier}})",
+      "notRanked": "Sıralamaya sayılmadı."
     }
   },
   "positionCard": {
