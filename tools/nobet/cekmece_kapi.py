@@ -75,6 +75,7 @@ CEKMECE = "src/sk/kabuk/SkCekmece.tsx"
 RAY = "src/sk/kabuk/SkRaySatiri.tsx"
 KABUK = "src/sk/kabuk/SkKabuk.tsx"
 HIS = "src/sk/kabuk/his.ts"
+FX = "src/sk/fx/fx.ts"
 METIN = "src/sk/kabuk/kabukMetin.ts"
 SOZLESME = "src/sk/kabuk/sozlesme/skDunya.json"
 ROTALAR = "src/services/__contract__/server-rotalar.json"
@@ -474,7 +475,12 @@ if rayk is not None:
                           ("tost iletisi kabuk.kapi.ipucu", r"message:\s*kabukMetin\('kabuk\.kapi\.ipucu'\)")):
             if not re.search(desen, ms.group(1)):
                 ihlal.append(f"{RAY}: K7 kapaliSoyle {ad} yok")
-if not re.search(r"tur === 'uyari'[^\n]*'notificationWarning'|'notificationWarning'[^\n]*tur === 'uyari'", kod(oku(HIS) or "")):
+# A-5 (RN-toren-ses): `his.ts` tek adaptöre (`fx.his`) devreder; eşleme `fx.ts`
+# `HAPTIK_TURU`nda yaşar. İki biçim de kabul: doğrudan eşleme ya da devir + adaptör eşlemesi.
+_his = kod(oku(HIS) or "")
+_dogrudan = re.search(r"tur === 'uyari'[^\n]*'notificationWarning'|'notificationWarning'[^\n]*tur === 'uyari'", _his)
+_devir = re.search(r"=>\s*fx\.his\(tur\)", _his) and re.search(r"\buyari:\s*'notificationWarning'", kod(oku(FX) or ""))
+if not (_dogrudan or _devir):
     ihlal.append(f"{HIS}: K7 his('uyari') uyarı haptiği (notificationWarning) değil")
 
 if ihlal:

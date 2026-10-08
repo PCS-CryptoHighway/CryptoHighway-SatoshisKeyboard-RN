@@ -18,6 +18,7 @@ SV = "src/sk/ekranlar/sezon/servis.ts"
 RA = "src/sk/kabuk/SkRaySatiri.tsx"
 KB = "src/sk/kabuk/SkKabuk.tsx"
 HI = "src/sk/kabuk/his.ts"
+FXA = "src/sk/fx/fx.ts"
 SD = "src/sk/ekranlar/salon/durum.ts"
 SS = "src/sk/ekranlar/salon/servis.ts"
 
@@ -72,7 +73,8 @@ M = [
     ("K16 kapalı çip basılmaz (iOS söyler)", RA, "testID={`sk-cip-${cip.ad}`}\n",
      "testID={`sk-cip-${cip.ad}`}\n              disabled={kapali}\n", ["nobet", "jest"]),
     ("N2 kök belirişinde kapılar okunmaz", KB, "React.useEffect(() => { kapilariTazele(); }, []);", "React.useEffect(() => {}, []);", ["nobet"]),
-    ("N3 uyarı haptiği darbe olur", HI, "tur === 'uyari' ? 'notificationWarning'", "tur === 'uyari' ? 'impactMedium'", ["nobet"]),
+    # A-5 (RN-toren-ses): eşleme adaptöre taşındı (`his.ts` → `fx.his`); çapa adaptörde.
+    ("N3 uyarı haptiği darbe olur", FXA, "uyari: 'notificationWarning',", "uyari: 'impactMedium',", ["nobet"]),
 ]
 
 DENETCI = {"nobet": NOBET, "jest": JEST}
