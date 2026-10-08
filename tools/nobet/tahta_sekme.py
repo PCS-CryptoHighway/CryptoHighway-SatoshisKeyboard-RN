@@ -15,6 +15,14 @@ sunucuda kalır (eski 1.3 istemcileri için); RN ona istek atmaz.
      `LBModule.rawValue` ile aynı ([K] iki dilde çevrilmez, KARAR 60)
   K6 `leaderboard.game` altında iOS'ta olmayan sekme adı 0
   K7 `MOUNTHLY` yazım hatası src'de 0
+  K8 tahta kümesi tek kaynak `src/services/leaderboard/tahtalar.ts`: `OYUNCU_TAHTALARI`
+     (K1–K3 bunu ölçer), oyuncu seçicisi ve admin ekranları onu içe aktarır; admin
+     ekranlarında tahta slug'ı literal `id: '<slug>'` 0 (CH 1.3 kopya listeleri)
+  K9 admin ödül tahtaları `ODUL_TAHTALARI` = oyuncu tahtaları ∩ Server
+     `fetchLeaderboardRankings` switch'i (orada olmayan tahtaya ödül tanımı kimseye
+     ödemez: `default: return []`). Server streak/mindleague'i ekleyince bu kural
+     kırmızı verir → listeye eklenir (kendiliğinden kapanan istisna)
+  K10 ekranın ölü CH 1.3 `types.ts` enum'u (LBModule · WALLET) yok
 iOS ya da Server kaynağı okunamazsa ⚪ ölçülemedi (kopya liste ile yeşil verilmez).
 """
 import json
@@ -31,15 +39,22 @@ IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IO
 SERVER_KOK = os.environ.get("SK_SERVER_KOK") or os.path.join(os.path.dirname(KOK), "Server")
 IOS_DOSYA = "CryptoHighway/Components/LeaderBoard/LeaderBoardFilterModel.swift"
 SERVER_DOSYA = "src/features/leaderboard/olu-slug.ts"
+SERVER_ODUL = "src/features/leaderboard/reward/leaderboard.reward.service.ts"
 
 EKRAN = "src/screens/LeaderboardScreen"
 TIPLER = "src/services/leaderboard/leaderboard.types.ts"
+KAYNAK = "src/services/leaderboard/tahtalar.ts"
 SECICI = f"{EKRAN}/FilterPickers.tsx"
+ADMIN = [
+    "src/screens/Admin/LeaderboardRewards/ManualDistributionScreen.tsx",
+    "src/screens/Admin/LeaderboardRewards/RewardConfigFormScreen.tsx",
+]
 GIRIS = f"{EKRAN}/index.tsx"
-# Oyuncu yüzeyi: ekran (ölü CH 1.3 `types.ts` enum'u hariç — hiçbir yerden içe aktarılmaz) + servis + hook.
+# Oyuncu + admin yüzeyi: ekran + servis + hook + tek kaynak + admin ödül ekranları.
 TARANAN = [
     f"{EKRAN}/index.tsx", f"{EKRAN}/FilterPickers.tsx", f"{EKRAN}/LeaderboardTable.tsx",
-    TIPLER, "src/services/leaderboard/leaderboard.service.ts", "src/hook/leaderboard/leaderboard.hook.ts",
+    TIPLER, KAYNAK, "src/services/leaderboard/leaderboard.service.ts", "src/hook/leaderboard/leaderboard.hook.ts",
+    *ADMIN,
 ]
 
 
@@ -70,6 +85,15 @@ if ios is None:
     bitir(OLCULEMEDI, f"{AD}: iOS {IOS_DOSYA} okunamadı — sekme aynası ölçülemedi")
 if srv is None:
     bitir(OLCULEMEDI, f"{AD}: Server {SERVER_DOSYA} okunamadı — ölü slug kümesi ölçülemedi")
+odul = kardes_oku(SERVER_KOK, SERVER_ODUL)
+if odul is None:
+    bitir(OLCULEMEDI, f"{AD}: Server {SERVER_ODUL} okunamadı — ödül tahtaları ölçülemedi")
+mf = re.search(r"async function fetchLeaderboardRankings\b.*?switch \(leaderboardId\) \{(.*?)\n  \}", odul, re.S)
+if not mf:
+    bitir(OLCULEMEDI, f"{AD}: Server fetchLeaderboardRankings switch'i ayrıştırılamadı")
+SUNUCU_ODUL = re.findall(r"case '([^']+)':", mf.group(1))
+if not SUNUCU_ODUL:
+    bitir(OLCULEMEDI, f"{AD}: Server ödül switch'i boş okundu")
 
 # iOS: `enum LBModule` → case sırası + rawValue; `var slug` → case → slug.
 m = re.search(r"enum LBModule\b[^{]*\{(.*?)\n\}", ios, re.S)
@@ -92,16 +116,22 @@ if not OLU:
 
 ihlal = []
 
+def dizi(metin, ad):
+    m = re.search(ad + r"\s*:\s*(?:readonly\s+)?LeaderboardTitle\[\]\s*=\s*\[([^\]]*)\]", metin)
+    return (re.findall(r"'([^']+)'", m.group(1)), satir(metin, m.start())) if m else (None, 0)
+
+
 # K1
+kaynak = oku(KAYNAK) if os.path.isfile(os.path.join(KOK, KAYNAK)) else ""
+rn_sira, ks = dizi(kaynak, "OYUNCU_TAHTALARI")
+if rn_sira is None:
+    ihlal.append(f"{KAYNAK}: K1 OYUNCU_TAHTALARI bulunamadı")
+elif rn_sira != IOS_SIRA:
+    ihlal.append(f"{KAYNAK}:{ks}: K1 OYUNCU_TAHTALARI iOS slug sırasıyla aynı değil "
+                 f"(RN {len(rn_sira)} · iOS {len(IOS_SIRA)} sekme)")
 secici = oku(SECICI)
-mg = re.search(r"GAME_OPTIONS\s*:\s*LeaderboardTitle\[\]\s*=\s*\[([^\]]*)\]", secici)
-if not mg:
-    ihlal.append(f"{SECICI}: K1 GAME_OPTIONS bulunamadı")
-else:
-    rn_sira = re.findall(r"'([^']+)'", mg.group(1))
-    if rn_sira != IOS_SIRA:
-        ihlal.append(f"{SECICI}:{satir(secici, mg.start())}: K1 GAME_OPTIONS iOS slug sırasıyla aynı değil "
-                     f"(RN {len(rn_sira)} · iOS {len(IOS_SIRA)} sekme)")
+if not re.search(r"export const GAME_OPTIONS\b[^=]*=\s*OYUNCU_TAHTALARI\b", secici):
+    ihlal.append(f"{SECICI}: K8 GAME_OPTIONS tek kaynaktan (OYUNCU_TAHTALARI) gelmiyor")
 
 # K2
 tipler = oku(TIPLER)
@@ -121,6 +151,8 @@ elif md.group(1) != IOS_SIRA[0]:
 
 # K4
 for yol in TARANAN:
+    if not os.path.isfile(os.path.join(KOK, yol)):
+        continue  # yokluğu K1/K8/K9 ölçer
     metin = oku(yol)
     for olu in OLU:
         for mo in re.finditer(r"""['"`]""" + re.escape(olu) + r"""['"`]""", metin):
@@ -138,6 +170,29 @@ for dil in ("en", "tr"):
     for fazla in sorted(set(oyun) - set(IOS_SIRA)):
         ihlal.append(f"{yol}: K6 leaderboard.game.{fazla} iOS'ta olmayan sekme adı")
 
+# K8 admin
+SLUGLAR = set(IOS_SIRA) | set(OLU) | set(SUNUCU_ODUL)
+for yol in ADMIN:
+    metin = oku(yol)
+    if "ODUL_TAHTA_SECENEKLERI" not in metin:
+        ihlal.append(f"{yol}: K8 admin tahta listesi tek kaynaktan (ODUL_TAHTA_SECENEKLERI) gelmiyor")
+    for mo in re.finditer(r"id:\s*'([^']+)'", metin):
+        if mo.group(1) in SLUGLAR:
+            ihlal.append(f"{yol}:{satir(metin, mo.start())}: K8 admin ekranında kopya tahta slug'ı")
+
+# K9
+odul_rn, os_ = dizi(kaynak, "ODUL_TAHTALARI")
+beklenen = [s_ for s_ in IOS_SIRA if s_ in SUNUCU_ODUL]
+if odul_rn is None:
+    ihlal.append(f"{KAYNAK}: K9 ODUL_TAHTALARI bulunamadı")
+elif odul_rn != beklenen:
+    ihlal.append(f"{KAYNAK}:{os_}: K9 ODUL_TAHTALARI ≠ oyuncu tahtaları ∩ Server ödül switch'i "
+                 f"(RN {len(odul_rn)} · beklenen {len(beklenen)})")
+
+# K10 ölü CH 1.3 enum dosyası (LBModule · WALLET; içe aktaran 0) geri gelmez
+if os.path.isfile(os.path.join(KOK, EKRAN, "types.ts")):
+    ihlal.append(f"{EKRAN}/types.ts: K10 ölü CH 1.3 LBModule enum'u (WALLET dahil) duruyor")
+
 # K7
 for yol in subprocess.run(["git", "ls-files", "src"], cwd=KOK, capture_output=True, text=True).stdout.split():
     if not yol.endswith((".ts", ".tsx", ".js", ".json")):
@@ -150,4 +205,7 @@ for s in ihlal:
     print("  " + s)
 if ihlal:
     bitir(KIRMIZI, f"{AD}: {len(ihlal)} ihlal (iOS {len(IOS_SIRA)} sekme · Server ölü {len(OLU)} slug)")
-bitir(YESIL, f"{AD}: RN sekmeleri iOS ile aynı ({len(IOS_SIRA)}), ölü slug 0, i18n EN+TR tam")
+eksik = [s_ for s_ in IOS_SIRA if s_ not in SUNUCU_ODUL]
+not_ = f" · ödülsüz tahta (Server dilimi): {', '.join(eksik)}" if eksik else ""
+bitir(YESIL, f"{AD}: RN sekmeleri iOS ile aynı ({len(IOS_SIRA)}), ölü slug 0, i18n EN+TR tam, "
+             f"admin = oyuncu ∩ Server ödül ({len(beklenen)}){not_}")
