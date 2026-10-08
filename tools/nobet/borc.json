@@ -1,7 +1,7 @@
 {
   "_aciklama": "Bilinen kırmızılar (borç). Tavan AŞILIRSA nöbet 🔴 olur; tavanda ya da altındaysa 🟠 (yeşil DEĞİL). Sahibi borcu kapattıkça tavan aynı commit'te düşürülür; tavan yükseltilmez. Ölçüm tarihi: 2026-09-28, A-0 tabanı.",
   "eslint_hata": {
-    "tavan": 62,
+    "tavan": 60,
     "sahip": "src/** dosya sahipleri (A-1 servisler · A-2 Terminal/Market grafik · A-3 Registration/navigasyon · A-12 ekranlar); UnityGameLayer R8",
     "not": "43 no-unused-vars · 18 rules-of-hooks · 10 exhaustive-deps · 2026-10-01 A-12: 69 → 64 (ekran göçü + ölü import) · 2026-10-08 RN-ch-dil: 64 → 62 (CH sabit dize taşıması)"
   },
