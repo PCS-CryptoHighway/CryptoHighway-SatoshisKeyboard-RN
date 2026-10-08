@@ -1703,5 +1703,11 @@
     "claim": {
       "gateTitle": "The record must carry a name"
     }
+  },
+  "kabuk": {
+    "kapi": {
+      "kapali": "CLOSED",
+      "ipucu": "Closed on the server right now"
+    }
   }
 }

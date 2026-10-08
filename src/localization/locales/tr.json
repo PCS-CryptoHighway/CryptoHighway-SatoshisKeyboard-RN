@@ -1703,5 +1703,11 @@
     "claim": {
       "gateTitle": "Kayıt bir isim taşımalı"
     }
+  },
+  "kabuk": {
+    "kapi": {
+      "kapali": "KAPALI",
+      "ipucu": "Şu an sunucuda kapalı"
+    }
   }
 }

@@ -13,6 +13,11 @@
  *   kalmazsa bölüm de çizilmez — boş başlık, bilgi yokluğunu bilgi varmış
  *   gibi gösterir.
  * ⚠ REPLAY TOUR satırı yok: RN 1.3'te coachmark turu yok (eksiltme değil, yok).
+ * ⚠ SUNUCU KAPISI (iOS 9c31896f `SKCekmece.satirDugmesi` · `SKKapiDurumu`): ORDERS ·
+ *   LIVE EVENTS · VIP · DAILY QUESTS satırı sunucu `available` değilse (okunmamış
+ *   dahil) yerinde DURUR ama dürüst KAPALI çizilir — soluk etiket, `›` yerine
+ *   `rozet` rolünde CLOSED, `disabled` (iOS `.disabled(!acik)`: basış haptik,
+ *   kapanış, varış doğurmaz). Kapı tablosu ve ölçüm `kapi.ts`te.
  */
 import React, { useCallback, useEffect } from 'react';
 import { Dimensions, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -35,7 +40,8 @@ import {
 } from './sozlesme';
 import { yolYurut } from './yol';
 import { dunyaRotasi } from './SkAltNavigator';
-import { useQuestDurumu } from '../../store/questStore';
+import { kapiKapali, kapilariTazele, useKapaliKapilar } from './kapi';
+import { kabukMetin } from './kabukMetin';
 
 export const CEKMECE_GENISLIGI = 300;
 const KAPANMA_ESIGI = 100;
@@ -86,11 +92,12 @@ export const SkCekmece: React.FC = () => {
     perde.value = withTiming(acik ? 1 : 0, { duration: HAREKET.reveal });
   }, [acik, x, perde]);
 
-  // iOS `SKKapiDurumu` çekmece açılınca kapıları tazeler (`fetchIfStale`): DAILY QUESTS
-  // satırının varışı (`ekranlar/gorev/rotalar.ts`) sunucunun `available`ını okur (KARAR 61).
+  // iOS `SKCekmece` `.onAppear { kapilar.tazele() }`: çekmece açılınca sunucu kapıları
+  // (ORDERS · LIVE EVENTS · VIP · DAILY QUESTS) kendi frenleriyle yeniden okunur.
   useEffect(() => {
-    if (acik) useQuestDurumu.getState().fetchIfStale();
+    if (acik) kapilariTazele();
   }, [acik]);
+  const kapalilar = useKapaliKapilar();
 
   const kapat = useCallback(() => kapatDurum(), [kapatDurum]);
 
@@ -145,20 +152,33 @@ export const SkCekmece: React.FC = () => {
                 <SkYazi rol="etiket" renk={r.soluk} tekSatir style={styles.bolumBasligi}>
                   {skT(b.anahtar, b.baslik)}
                 </SkYazi>
-                {b.satirlar.map(s => (
-                  <Pressable
-                    key={s.cip.ad}
-                    testID={`sk-cekmece-${s.cip.ad}`}
-                    accessibilityRole="button"
-                    onPress={() => git(s)}
-                    style={[styles.satir, { borderBottomColor: r.cizgi }]}
-                  >
-                    <SkYazi rol="satirMetni" renk={r.metin} tekSatir style={styles.satirMetni}>
-                      {skT(cekmeceDilAnahtari(s.cip), s.cip.ad)}
-                    </SkYazi>
-                    <SkYazi rol="satirMetni" renk={r.soluk}>›</SkYazi>
-                  </Pressable>
-                ))}
+                {b.satirlar.map(s => {
+                  // iOS `satirDugmesi`: `let kapali = kapilar.kapali(satir.hedef)` · `acik = hazirMi && !kapali`
+                  // (`henuzYok` satır D7 ile hiç çizilmez → çizilen her satır hazır).
+                  const kapali = kapiKapali(s.cip.hedef, kapalilar);
+                  const satirAcik = !kapali;
+                  return (
+                    <Pressable
+                      key={s.cip.ad}
+                      testID={`sk-cekmece-${s.cip.ad}`}
+                      accessibilityRole="button"
+                      disabled={!satirAcik}
+                      accessibilityState={{ disabled: !satirAcik }}
+                      accessibilityHint={kapali ? kabukMetin('kabuk.kapi.ipucu') : undefined}
+                      onPress={() => git(s)}
+                      style={[styles.satir, { borderBottomColor: r.cizgi }]}
+                    >
+                      <SkYazi rol="satirMetni" renk={satirAcik ? r.metin : r.soluk} tekSatir style={styles.satirMetni}>
+                        {skT(cekmeceDilAnahtari(s.cip), s.cip.ad)}
+                      </SkYazi>
+                      {satirAcik ? (
+                        <SkYazi rol="satirMetni" renk={r.soluk}>›</SkYazi>
+                      ) : (
+                        <SkYazi rol="rozet" renk={r.soluk} tekSatir>{kabukMetin('kabuk.kapi.kapali')}</SkYazi>
+                      )}
+                    </Pressable>
+                  );
+                })}
               </View>
             ))}
           </ScrollView>
