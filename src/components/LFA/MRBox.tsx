@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
 import MaskedView from '@react-native-masked-view/masked-view';
+import { useTranslation } from 'react-i18next';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { COLORS } from '../../theme/colors';
 import {
@@ -69,6 +70,7 @@ const CornerBracket = ({
 
 // ── Main Component ───────────────────────────────────────────
 const MRBox = () => {
+  const { t } = useTranslation();
   const combo = useLFAStore(state => state.combo);
   const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
 
@@ -150,7 +152,7 @@ const MRBox = () => {
       <View style={styles.labelRow}>
         <Text style={styles.labelIcon}>📈</Text>
         <Text style={styles.labelText}>
-          {isOnegetsuActive ? '🌙 PEAK' : 'MR'}
+          {isOnegetsuActive ? t('lfa.mr.peak') : 'MR'}
         </Text>
       </View>
 

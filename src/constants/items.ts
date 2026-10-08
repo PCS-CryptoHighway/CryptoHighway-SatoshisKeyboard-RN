@@ -36,51 +36,52 @@ export type ItemCode = (typeof ITEM_CODES)[keyof typeof ITEM_CODES];
 
 export interface LFAItemDefinition {
   itemCode: string;
-  name: string;
-  description: string;
+  /** i18n anahtarları — gösterildiği yerde t(nameKey) ile okunur (modül yüklenirken çevrilmez) */
+  nameKey: string;
+  descriptionKey: string;
   imageUrl: string;
   themeColor: string;
-  /** Her iteme özel stat etiketi (UI'da gösterilir) */
-  statLabel: string;
+  /** Her iteme özel stat etiketi (UI'da gösterilir) — i18n anahtarı */
+  statLabelKey: string;
 }
 
 export const LFA_ITEMS: LFAItemDefinition[] = [
   {
     itemCode: ITEM_CODES.FIRE,
-    name: 'Fire',
-    description: 'Her 10 tıklamada otomatik CPS kazandırır.',
+    nameKey: 'lfa.items.ITM_104.name',
+    descriptionKey: 'lfa.items.ITM_104.description',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fonegetsu.png?alt=media',
     themeColor: '#FF4500',
-    statLabel: 'CPS per trigger',
+    statLabelKey: 'lfa.items.ITM_104.statLabel',
   },
   {
     itemCode: ITEM_CODES.ULTIMATE_MASTER,
-    name: 'Ultimate Master',
+    nameKey: 'lfa.items.ULTIMATE_MASTER.name',
     // KARAR 66/68: sanal $ çarpılmaz; aynı yüzdeyle Gold bonusu, günde en çok 1.000.
-    description: "Claim'de sanal $ aynen; üstüne aynı yüzdeyle Gold bonusu (günde en çok 1.000 Gold).",
+    descriptionKey: 'lfa.items.ULTIMATE_MASTER.description',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fultimate_master.png?alt=media',
     themeColor: '#FFD700',
-    statLabel: 'Gold Bonus',
+    statLabelKey: 'lfa.items.ULTIMATE_MASTER.statLabel',
   },
   {
     itemCode: ITEM_CODES.CPS_MASTER,
-    name: 'CPS Master',
-    description: "Tıklama hızını ölçüp CPC'yi (tıklama başına combo) artırır.",
+    nameKey: 'lfa.items.CPS_MASTER.name',
+    descriptionKey: 'lfa.items.CPS_MASTER.description',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fcps_master.png?alt=media',
     themeColor: '#00BFFF',
-    statLabel: 'Max CPC Limit',
+    statLabelKey: 'lfa.items.CPS_MASTER.statLabel',
   },
   {
     itemCode: ITEM_CODES.MUGETSU_MASTER,
-    name: 'Karanlık Usta',
-    description: '3.7 saniyelik pencerede tüm tıklamalarını çarpar.',
+    nameKey: 'lfa.items.MUGETSU_MASTER.name',
+    descriptionKey: 'lfa.items.MUGETSU_MASTER.description',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fmugetsu_master.png?alt=media',
     themeColor: '#000000',
-    statLabel: 'Tap Multiplier',
+    statLabelKey: 'lfa.items.MUGETSU_MASTER.statLabel',
   },
 ];
 

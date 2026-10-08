@@ -98,19 +98,19 @@ const ActivityScreen: React.FC = () => {
             style={styles.lfaBtn}
             onPress={() => navigateTo('LFAMiniScreen')}
           >
-            🎯 LFA Mini
+            {t('lfa.card.miniButton')}
           </Text>
           <Text
             style={styles.lfaBtn}
             onPress={() => navigateTo('LFA')}
           >
-            👑 LFA Classic
+            {t('lfa.card.classicButton')}
           </Text>
           <Text
             style={styles.lfaBtn}
             onPress={() => navigateTo('LFALaserScreen')}
           >
-            🔥 LFA Laser
+            {t('lfa.card.laserButton')}
           </Text>
         </View>
         <Spacer height={verticalScale(20)} />

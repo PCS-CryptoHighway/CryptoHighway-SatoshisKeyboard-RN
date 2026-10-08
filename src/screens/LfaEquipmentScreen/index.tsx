@@ -146,14 +146,14 @@ const LfaEquipmentScreen = () => {
         ]}
       >
         <BackHeader
-          title="LFA Badge"
+          title={t('lfa.equipment.badgeTitle')}
           onPress={() => navigation.goBack()}
         />
 
         {isLoading ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator color={r('kimlik', K.lfaGold)} size="large" />
-            <Text style={styles.loadingText}>Yükleniyor...</Text>
+            <Text style={styles.loadingText}>{t('common.loading')}</Text>
           </View>
         ) : (
           <>
@@ -171,12 +171,12 @@ const LfaEquipmentScreen = () => {
               </View>
               <Text style={styles.badgeTitle}>
                 {isComplete
-                  ? badgeStatus?.activeBadge?.displayName ?? 'Ultimate Master Paragon'
-                  : 'LFA Badge'}
+                  ? badgeStatus?.activeBadge?.displayName ?? t('lfa.equipment.defaultBadgeName')
+                  : t('lfa.equipment.badgeTitle')}
               </Text>
               <Text style={styles.badgeSubtitle}>
                 {isComplete
-                  ? badgeStatus?.activeBadge?.description ?? 'Set tamamlandı! Pasif etki aktif.'
+                  ? badgeStatus?.activeBadge?.description ?? t('lfa.equipment.setCompleteDescription')
                   : t('lfa.passive.badgeRule')}
               </Text>
               {/* D6 — pasif · seviye · durum; D2 — Ultimate ise Gold bonusu + tavan */}
@@ -210,7 +210,7 @@ const LfaEquipmentScreen = () => {
 
             {/* Equipped Slots */}
             <View style={styles.slotsSection}>
-              <Text style={styles.sectionTitle}>Equipped Items</Text>
+              <Text style={styles.sectionTitle}>{t('lfa.equipment.equippedItems')}</Text>
               <View style={styles.slotsRow}>
                 {BADGE_SET_ITEMS.map((itemCode, index) => {
                   const equipped = equippedByCode[itemCode];
@@ -242,14 +242,16 @@ const LfaEquipmentScreen = () => {
                           <Text style={styles.slotName} numberOfLines={1}>
                             {equipped.name}
                           </Text>
-                          <Text style={styles.slotLevel}>Lv.{equipped.level}</Text>
+                          <Text style={styles.slotLevel}>
+                            {t('lfa.items.level', { level: equipped.level })}
+                          </Text>
                         </>
                       ) : (
                         <>
                           <Text style={styles.slotEmoji}>
                             {ITEM_ICONS[itemCode] ?? '📦'}
                           </Text>
-                          <Text style={styles.slotEmpty}>Tap to equip</Text>
+                          <Text style={styles.slotEmpty}>{t('lfa.equipment.tapToEquip')}</Text>
                         </>
                       )}
                     </Pressable>
@@ -304,7 +306,7 @@ const LfaEquipmentScreen = () => {
 
             {/* Item List */}
             <View style={styles.itemsSection}>
-              <Text style={styles.sectionTitle}>Set Items</Text>
+              <Text style={styles.sectionTitle}>{t('lfa.equipment.setItems')}</Text>
               {BADGE_SET_ITEMS.map(itemCode => {
                 const owned = ownedByCode[itemCode];
                 const equipped = equippedByCode[itemCode];
@@ -327,11 +329,11 @@ const LfaEquipmentScreen = () => {
                         {owned?.name ?? itemCode}
                       </Text>
                       <Text style={styles.itemDesc}>
-                        {owned?.description ?? 'Bu iteme sahip değilsin.'}
+                        {owned?.description ?? t('lfa.equipment.notOwnedDescription')}
                       </Text>
                     </View>
                     {!owned ? (
-                      <Text style={styles.notOwnedText}>Yok</Text>
+                      <Text style={styles.notOwnedText}>{t('lfa.equipment.none')}</Text>
                     ) : isEquipped ? (
                       <Pressable
                         onPress={() =>
@@ -341,7 +343,7 @@ const LfaEquipmentScreen = () => {
                         style={[styles.actionBtn, styles.unequipBtn]}
                       >
                         <Text style={[styles.actionBtnText, styles.unequipBtnText]}>
-                          Çıkar
+                          {t('lfa.screen.unequip')}
                         </Text>
                       </Pressable>
                     ) : (
@@ -355,7 +357,7 @@ const LfaEquipmentScreen = () => {
                         ]}
                       >
                         <Text style={[styles.actionBtnText, styles.equipBtnText]}>
-                          Equip
+                          {t('lfa.screen.equip')}
                         </Text>
                       </Pressable>
                     )}

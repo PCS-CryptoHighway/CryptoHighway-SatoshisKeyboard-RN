@@ -21,6 +21,7 @@ import Animated, {
   SlideInDown,
   SlideOutDown,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {
   horizontalScale,
@@ -53,6 +54,7 @@ interface LaserItemProps {
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
+  const { t } = useTranslation();
   const config = LASER_CONFIGS[tier];
   const ownedCount = useLFAGameStore(state => state.ownedLasers[tier]);
   const cost = useLFAGameStore(selectLaserCost(tier));
@@ -115,13 +117,16 @@ const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
       <View style={styles.laserInfo}>
         <Text style={styles.laserName}>{config.name}</Text>
         <Text style={styles.laserCps}>
-          +{config.value} {config.type.toUpperCase()} each
+          {t('lfa.upgrade.each', {
+            value: config.value,
+            type: config.type.toUpperCase(),
+          })}
         </Text>
       </View>
 
       {/* Owned count */}
       <View style={styles.ownedContainer}>
-        <Text style={styles.ownedLabel}>OWNED</Text>
+        <Text style={styles.ownedLabel}>{t('lfa.upgrade.owned')}</Text>
         <Text style={styles.ownedCount}>{ownedCount}</Text>
       </View>
 
@@ -141,6 +146,7 @@ const LaserItem: React.FC<LaserItemProps> = ({ tier }) => {
 };
 
 const UpgradeModal: React.FC = () => {
+  const { t } = useTranslation();
   const isOpen = useLFAGameStore(state => state.isUpgradeModalOpen);
   const setOpen = useLFAGameStore(state => state.setUpgradeModalOpen);
   const combo = useLFAGameStore(state => state.combo);
@@ -183,7 +189,7 @@ const UpgradeModal: React.FC = () => {
           {/* Header */}
           <View style={styles.header}>
             <View>
-              <Text style={styles.title}>LASER UPGRADES</Text>
+              <Text style={styles.title}>{t('lfa.upgrade.title')}</Text>
               <Text style={styles.subtitle}>
                 CPS: <Text style={styles.cpsValue}>{baseCps}</Text> | CPT:{' '}
                 <Text style={styles.cptValue}>{baseCpt}</Text>
@@ -208,7 +214,7 @@ const UpgradeModal: React.FC = () => {
 
           {/* Close button */}
           <Pressable style={styles.closeButton} onPress={handleClose}>
-            <Text style={styles.closeButtonText}>CLOSE</Text>
+            <Text style={styles.closeButtonText}>{t('lfa.upgrade.close')}</Text>
           </Pressable>
         </Animated.View>
       </Animated.View>

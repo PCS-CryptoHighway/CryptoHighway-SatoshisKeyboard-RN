@@ -10,6 +10,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import i18n from '../../localization/i18n';
 import { useRenk, type RenkFn } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
@@ -54,14 +55,19 @@ const formatStatValue = (itemCode: string, level: number): string => {
 
   switch (itemCode) {
     case ITEM_CODES.FIRE:
-      return `+${stats.cpsPerTrigger} CPS / ${stats.triggerEveryNClicks} tap`;
+      return i18n.t('lfa.items.statFire', {
+        cps: stats.cpsPerTrigger,
+        n: stats.triggerEveryNClicks,
+      });
     case ITEM_CODES.ULTIMATE_MASTER:
       // KARAR 66/68: yüzde Gold bonusu (sanal $ çarpanı değil), tavan yazılı.
       return goldBonusDegeri(stats.usdMultiplier);
     case ITEM_CODES.CPS_MASTER:
-      return `Max ${stats.cpsMaxLimit} CPC`;
+      return i18n.t('lfa.items.statCpsMaster', { limit: stats.cpsMaxLimit });
     case ITEM_CODES.MUGETSU_MASTER:
-      return `${carpanMetni(stats.mugetsuMultiplier, seciliParaDili())} Tap`; // KARAR 62 c
+      return i18n.t('lfa.items.statMugetsu', {
+        multiplier: carpanMetni(stats.mugetsuMultiplier, seciliParaDili()),
+      }); // KARAR 62 c
     default:
       return '—';
   }
@@ -272,7 +278,7 @@ const LFAScreen = () => {
                   : { color: r('metinYumusak', K.textMutedDark) },
               ]}
             >
-              {idleSecondsLeft}s
+              {t('lfa.classic.secondsShort', { n: idleSecondsLeft })}
             </Text>
           </View>
 
@@ -315,7 +321,7 @@ const LFAScreen = () => {
                 {cpc.toFixed(1)}
               </Text>
               <Text style={[styles.statBoxSub, { color: r('metinYumusak', K.textMutedDark) }]}>
-                ↻ {cpcRefreshSecondsLeft}s
+                ↻ {t('lfa.classic.secondsShort', { n: cpcRefreshSecondsLeft })}
               </Text>
             </View>
           </View>
@@ -371,7 +377,7 @@ const LFAScreen = () => {
                       style={[styles.slotItemName, { color }]}
                       numberOfLines={1}
                     >
-                      {def?.name ?? slotItem.name}
+                      {def ? t(def.nameKey) : slotItem.name}
                     </Text>
                   </>
                 ) : (
@@ -387,7 +393,7 @@ const LFAScreen = () => {
         {/* ── Item List ──────────────────────────────────── */}
         <View style={styles.sectionHeader}>
           <Text style={[styles.sectionTitle, { color: r('metin', K.white2) }]}>
-            LFA Items
+            {t('lfa.classic.itemsTitle')}
           </Text>
         </View>
 
@@ -422,10 +428,10 @@ const LFAScreen = () => {
                 </View>
                 <View style={styles.notOwnedInfo}>
                   <Text style={[styles.notOwnedName, { color: r('metinYumusak', K.textMutedDark) }]}>
-                    {def.name}
+                    {t(def.nameKey)}
                   </Text>
                   <Text style={[styles.notOwnedDesc, { color: r('soluk', K.textMutedDark2) }]}>
-                    {def.description}
+                    {t(def.descriptionKey)}
                   </Text>
                 </View>
                 <Text
@@ -484,13 +490,13 @@ const LFAScreen = () => {
                 {/* Info */}
                 <View style={styles.itemInfo}>
                   <Text style={[styles.itemName, { color: r('metin', K.white2) }]}>
-                    {def.name}
+                    {t(def.nameKey)}
                   </Text>
                   <Text
                     style={[styles.itemDescription, { color: r('metinYumusak', K.textMutedDark) }]}
                     numberOfLines={2}
                   >
-                    {def.description}
+                    {t(def.descriptionKey)}
                   </Text>
 
                   {/* Stat row */}
@@ -498,7 +504,7 @@ const LFAScreen = () => {
                     <Text
                       style={[styles.itemStatLabel, { color: r('soluk', K.textMutedDark2) }]}
                     >
-                      {def.statLabel}:
+                      {t(def.statLabelKey)}:
                     </Text>
                     <Text
                       style={[styles.itemStatValue, { color: def.themeColor }]}
@@ -520,7 +526,7 @@ const LFAScreen = () => {
                     <Text
                       style={[styles.levelBadgeText, { color: def.themeColor }]}
                     >
-                      Lv.{level}
+                      {t('lfa.items.level', { level })}
                     </Text>
                   </View>
 
@@ -591,78 +597,56 @@ const LFAScreen = () => {
 
         {/* ── Info Section ─────────────────────────────── */}
         <View style={styles.infoDivider} />
-        <Text style={styles.infoTitle}>📖 LFA Classic — Nasıl Oynanır?</Text>
+        <Text style={styles.infoTitle}>{t('lfa.classic.info.title')}</Text>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>🎯 Amaç</Text>
-          <Text style={styles.infoCardText}>
-            LFA Classic, item slotları ve CPS/CPC mekaniğiyle güçlenen bir idle clicker oyunudur. Combo biriktir, itemlerini equip et, istatistiklerini izle ve ⚡ claim ile sanal $ kazan.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.goalTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.goalBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>📊 Stats Card — COMBO / CPS / CPC</Text>
-          <Text style={styles.infoCardText}>
-            COMBO: Toplam biriken puanın. Her tıklamada CPC kadar artar, CPS varsa otomatik olarak da artar.{'\n\n'}
-            CPS (Combo Per Second): Fire item equip edilince aktif olur. Her N tıklamada (örn. 10) CPS değerin artar ve her saniye otomatik combo eklenir.{'\n\n'}
-            CPC (Combo Per Click): Varsayılan 1'dir. CPS Master equip edilince 10 saniyelik pencerede tıklama hızına göre dinamik hesaplanır (max limitle).
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.statsTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.statsBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>🎒 Item Slotları (3 Slot)</Text>
-          <Text style={styles.infoCardText}>
-            Üst kısımda 3 slot mevcut. Backend'den sahip olduğun itemleri equip edebilirsin. Bir slottaki iteme tıklayarak unequip yapabilirsin.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.slotsTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.slotsBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>🔥 Fire (ITM_104)</Text>
-          <Text style={styles.infoCardText}>
-            Her N tıklamada (level'a bağlı) CPS'ini artırır. Level arttıkça daha sık tetiklenir ve daha fazla CPS ekler. Otomatik combo biriktirmenin temeli.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.fireTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.fireBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>👑 Ultimate Master (ITM_105)</Text>
-          <Text style={styles.infoCardText}>
-            Claim (⚡) sırasında sanal $'ın aynen yazılır; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.ultimateTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.ultimateBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>⚡ CPS Master (ITM_106)</Text>
-          <Text style={styles.infoCardText}>
-            Combo Per Click üst limitini artırır. 10 saniyelik pencerede ölçülen tıklama hızın kadar CPC alırsın ama bu limit tarafından sınırlanır. Level arttıkça limit yükselir.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.cpsMasterTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.cpsMasterBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>🌙 Mugetsu Master (ITM_107)</Text>
-          <Text style={styles.infoCardText}>
-            MR (Market Rank) submit edilirken çarpan uygular. Leaderboard sıralamasını etkiler — daha yüksek MR ile daha iyi sıraya çıkarsın.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.mugetsuTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.mugetsuBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>⏱ Idle Reset</Text>
-          <Text style={styles.infoCardText}>
-            100 saniye boyunca hiç tıklama yapmazsan tüm combo, CPS ve CPC sıfırlanır. Soldaki sayaç geri sayımı gösterir. 10 saniye kala kırmızıya döner — dikkatli ol!
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.idleTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.idleBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>🏆 MR Box (Market Rank)</Text>
-          <Text style={styles.infoCardText}>
-            Sayfanın en üstündeki MR kutusu leaderboard sıramanı gösterir. Combo claim ettikçe ve MR submit ettikçe sıralaman güncellenir.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.mrBoxTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.mrBoxBody')}</Text>
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoCardTitle}>📊 Store: LFAStore</Text>
-          <Text style={styles.infoCardText}>
-            Bu deneyim LFAStore (Zustand) kullanır. State persist edilmez — uygulama kapatılınca combo sıfırlanır. LFA Mini ile aynı store'u paylaşır, yani burda biriktirdiğin combo Activity kartında da görünür.
-          </Text>
+          <Text style={styles.infoCardTitle}>{t('lfa.classic.info.storeTitle')}</Text>
+          <Text style={styles.infoCardText}>{t('lfa.classic.info.storeBody')}</Text>
         </View>
       </ScrollView>
       </Animated.View>
