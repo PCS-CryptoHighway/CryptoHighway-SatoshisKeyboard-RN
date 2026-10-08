@@ -12,6 +12,7 @@ import type {
   Board,
   Defter,
   Enstruman,
+  KlavyeOzeti,
   LansmanDetayi,
   LansmanKarti,
   Pozisyon,
@@ -117,7 +118,22 @@ export const pozisyon = (p: Partial<Pozisyon> = {}): Pozisyon => ({
   pnlUsd: null,
   markPrice: 0.0000345,
   unrealizedUsd: 0,
+  keyboard: klavye(),
+  closeReason: null,
   ...p,
+});
+
+/** Terminalin `KlavyeOzeti` şekli; varsayılan = varsayılan yuva (Standard, 1,0x, `id: null`). */
+export const klavye = (k: Partial<KlavyeOzeti> = {}): KlavyeOzeti => ({
+  id: null,
+  name: "Satoshi's Keyboard Standard +0",
+  tier: 'standard',
+  plus: 0,
+  leverage: 1,
+  serial: null,
+  legend: false,
+  trialEndsAt: null,
+  ...k,
 });
 
 export const balina = (p: Partial<Balina> = {}): Balina => ({

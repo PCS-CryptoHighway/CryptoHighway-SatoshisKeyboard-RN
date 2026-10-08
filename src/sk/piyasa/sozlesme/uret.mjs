@@ -40,6 +40,8 @@ const DOGRULA = args.includes('--dogrula');
 
 const PIYASA = 'src/features/sk-piyasa';
 const SERVER_DOSYALARI = ['piyasa.service.ts', 'manip.service.ts', 'launchpad.rules.ts', 'manip-defter.rules.ts', 'manip-market.rules.ts'];
+// Piyasa DTO'sunun başka modülden aldığı tipler (KARAR 75 b: manip pozisyonu terminalin `KlavyeOzeti`ni taşır).
+const SERVER_EK_DOSYALAR = ['src/features/sk-terminal/terminal.rules.ts', 'src/features/sk-klavye/keyboard.rules.ts'];
 const IOS_SERVIS = 'CryptoHighway/SK/Servis/SKPiyasaServisi.swift';
 const IOS_DIL = dil => `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
 const DIL_ONEKI = 'sk.m3.piyasa.';
@@ -49,6 +51,7 @@ const gerekli = [
   resolve(SERVER, PIYASA, 'piyasa.controller.ts'),
   resolve(SERVER, 'prisma/schema.prisma'),
   ...SERVER_DOSYALARI.map(d => resolve(SERVER, PIYASA, d)),
+  ...SERVER_EK_DOSYALAR.map(d => resolve(SERVER, d)),
   resolve(IOS, IOS_SERVIS),
   resolve(IOS, IOS_DIL('en')),
   resolve(IOS, IOS_DIL('tr')),
@@ -75,8 +78,12 @@ const surum = dir => {
 const rota = oku(resolve(SERVER, PIYASA, 'piyasa.route.ts'));
 const denetleyici = oku(resolve(SERVER, PIYASA, 'piyasa.controller.ts'));
 const enumlar = prismaEnumlari(oku(resolve(SERVER, 'prisma/schema.prisma')));
+// Ek dosyalar önce: aynı adlı bildirimde piyasa dosyası kazanır.
 const sunucu = okuyucu(
-  SERVER_DOSYALARI.map(d => ({ ad: d, metin: oku(resolve(SERVER, PIYASA, d)) })),
+  [
+    ...SERVER_EK_DOSYALAR.map(d => ({ ad: d, metin: oku(resolve(SERVER, d)) })),
+    ...SERVER_DOSYALARI.map(d => ({ ad: d, metin: oku(resolve(SERVER, PIYASA, d)) })),
+  ],
   enumlar,
 );
 

@@ -1,7 +1,7 @@
 {
   "kaynak": {
-    "server": "Server 3609339f",
-    "ios": "IOS 2e879fe7"
+    "server": "Server 79694fd9",
+    "ios": "IOS 7378a4fb"
   },
   "uretici": "src/sk/piyasa/sozlesme/uret.mjs",
   "not": "Elle düzenlenmez. Yanıt şekli = Server servis fonksiyonunun bildirilen dönüş tipi; istek = zod body anahtarları.",
@@ -701,6 +701,92 @@
                         "t": "number"
                       }
                     ]
+                  },
+                  "keyboard": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "obj",
+                        "f": {
+                          "id": {
+                            "t": "or",
+                            "a": [
+                              {
+                                "t": "null"
+                              },
+                              {
+                                "t": "string"
+                              }
+                            ]
+                          },
+                          "name": {
+                            "t": "string"
+                          },
+                          "tier": {
+                            "t": "enum",
+                            "v": [
+                              "ancient",
+                              "ancient-legendary",
+                              "legendary",
+                              "pal",
+                              "paragon",
+                              "primal",
+                              "standard"
+                            ]
+                          },
+                          "plus": {
+                            "t": "number"
+                          },
+                          "leverage": {
+                            "t": "number"
+                          },
+                          "serial": {
+                            "t": "or",
+                            "a": [
+                              {
+                                "t": "null"
+                              },
+                              {
+                                "t": "number"
+                              }
+                            ]
+                          },
+                          "legend": {
+                            "t": "boolean"
+                          },
+                          "trialEndsAt": {
+                            "t": "or",
+                            "a": [
+                              {
+                                "t": "null"
+                              },
+                              {
+                                "t": "string"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "closeReason": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "enum",
+                        "v": [
+                          "liquidation",
+                          "manual",
+                          "trial-ended"
+                        ]
+                      },
+                      {
+                        "t": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -1059,6 +1145,92 @@
                     },
                     {
                       "t": "number"
+                    }
+                  ]
+                },
+                "keyboard": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "null"
+                    },
+                    {
+                      "t": "obj",
+                      "f": {
+                        "id": {
+                          "t": "or",
+                          "a": [
+                            {
+                              "t": "null"
+                            },
+                            {
+                              "t": "string"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "t": "string"
+                        },
+                        "tier": {
+                          "t": "enum",
+                          "v": [
+                            "ancient",
+                            "ancient-legendary",
+                            "legendary",
+                            "pal",
+                            "paragon",
+                            "primal",
+                            "standard"
+                          ]
+                        },
+                        "plus": {
+                          "t": "number"
+                        },
+                        "leverage": {
+                          "t": "number"
+                        },
+                        "serial": {
+                          "t": "or",
+                          "a": [
+                            {
+                              "t": "null"
+                            },
+                            {
+                              "t": "number"
+                            }
+                          ]
+                        },
+                        "legend": {
+                          "t": "boolean"
+                        },
+                        "trialEndsAt": {
+                          "t": "or",
+                          "a": [
+                            {
+                              "t": "null"
+                            },
+                            {
+                              "t": "string"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "closeReason": {
+                  "t": "or",
+                  "a": [
+                    {
+                      "t": "enum",
+                      "v": [
+                        "liquidation",
+                        "manual",
+                        "trial-ended"
+                      ]
+                    },
+                    {
+                      "t": "null"
                     }
                   ]
                 }
@@ -1611,6 +1783,92 @@
                 "t": "number"
               }
             ]
+          },
+          "keyboard": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "id": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "string"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "t": "string"
+                  },
+                  "tier": {
+                    "t": "enum",
+                    "v": [
+                      "ancient",
+                      "ancient-legendary",
+                      "legendary",
+                      "pal",
+                      "paragon",
+                      "primal",
+                      "standard"
+                    ]
+                  },
+                  "plus": {
+                    "t": "number"
+                  },
+                  "leverage": {
+                    "t": "number"
+                  },
+                  "serial": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "t": "boolean"
+                  },
+                  "trialEndsAt": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "closeReason": {
+            "t": "or",
+            "a": [
+              {
+                "t": "enum",
+                "v": [
+                  "liquidation",
+                  "manual",
+                  "trial-ended"
+                ]
+              },
+              {
+                "t": "null"
+              }
+            ]
           }
         }
       }
@@ -1716,6 +1974,92 @@
               },
               {
                 "t": "number"
+              }
+            ]
+          },
+          "keyboard": {
+            "t": "or",
+            "a": [
+              {
+                "t": "null"
+              },
+              {
+                "t": "obj",
+                "f": {
+                  "id": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "string"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "t": "string"
+                  },
+                  "tier": {
+                    "t": "enum",
+                    "v": [
+                      "ancient",
+                      "ancient-legendary",
+                      "legendary",
+                      "pal",
+                      "paragon",
+                      "primal",
+                      "standard"
+                    ]
+                  },
+                  "plus": {
+                    "t": "number"
+                  },
+                  "leverage": {
+                    "t": "number"
+                  },
+                  "serial": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "number"
+                      }
+                    ]
+                  },
+                  "legend": {
+                    "t": "boolean"
+                  },
+                  "trialEndsAt": {
+                    "t": "or",
+                    "a": [
+                      {
+                        "t": "null"
+                      },
+                      {
+                        "t": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "closeReason": {
+            "t": "or",
+            "a": [
+              {
+                "t": "enum",
+                "v": [
+                  "liquidation",
+                  "manual",
+                  "trial-ended"
+                ]
+              },
+              {
+                "t": "null"
               }
             ]
           }

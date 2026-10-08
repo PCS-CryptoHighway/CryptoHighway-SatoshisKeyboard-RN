@@ -12,7 +12,7 @@ import { manipDeposuKur } from '../manipModeli';
 import { launchDeposuKur } from '../launchModeli';
 import { PiyasaIstekHatasi } from '../servis';
 import { PiyasaNabzi } from '../nabiz';
-import { balina, detay, enstruman, kart, pozisyon, sunucuKur } from '../__yardim__/sunucu';
+import { balina, detay, enstruman, kart, klavye, pozisyon, sunucuKur } from '../__yardim__/sunucu';
 
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 const mockNavigate = jest.fn();
@@ -133,6 +133,42 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).toContain('ONE OPEN POSITION PER TOKEN');
     expect(bul(r, 'sk-manip-ac')[0].props.accessibilityState.disabled).toBe(true);
     expect(var_(r, 'sk-manip-pozisyon-P1')).toBe(true);
+  });
+
+  // KARAR 75 (b) · Server Blok 73: manip pozisyonu terminalle aynı klavyeden; satır terminal gibi klavye adını taşır.
+  it('açık pozisyon → kuşanılan klavyenin adı (sunucunun) kaldıraçla birlikte', async () => {
+    const s = sunucuKur();
+    const p = pozisyon({ leverage: 50, gold: 50, keyboard: klavye({ name: "Satoshi's Keyboard Paragon +30", tier: 'paragon', plus: 30, leverage: 50 }) });
+    s.enstrumanlar.mockResolvedValue({ instruments: [enstruman({ myPosition: true })] });
+    s.pozisyonlar.mockResolvedValue({ positions: [p] });
+    const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
+    expect(metin(r, 'sk-manip-pozisyon-klavye-P1')).toBe("Satoshi's Keyboard Paragon +30");
+    expect(tumMetin(r)).toContain('50.0x');
+  });
+
+  it('KARAR 75 öncesi satır (keyboard null) → klavye adı uydurulmaz', async () => {
+    const s = sunucuKur();
+    s.enstrumanlar.mockResolvedValue({ instruments: [enstruman({ myPosition: true })] });
+    s.pozisyonlar.mockResolvedValue({ positions: [pozisyon({ keyboard: null })] });
+    const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
+    expect(var_(r, 'sk-manip-pozisyon-P1')).toBe(true);
+    expect(var_(r, 'sk-manip-pozisyon-klavye-P1')).toBe(false);
+    expect(tumMetin(r)).not.toContain("Satoshi's Keyboard");
+  });
+
+  it('deneme bitti → kapanan satırda terminalin kapanış sebebi (trial ended)', async () => {
+    const s = sunucuKur();
+    s.enstrumanlar.mockResolvedValue({ instruments: [enstruman()] });
+    s.pozisyonlar.mockResolvedValue({
+      positions: [
+        pozisyon({ id: 'P2', status: 'CLOSED', closeReason: 'trial-ended', closedAt: '2026-10-01T08:00:00.000Z', pnlUsd: -3, markPrice: null, unrealizedUsd: null }),
+        pozisyon({ id: 'P3', status: 'CLOSED', closeReason: 'manual', closedAt: '2026-10-01T08:00:00.000Z', pnlUsd: 2, markPrice: null, unrealizedUsd: null }),
+      ],
+    });
+    const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
+    expect(metin(r, 'sk-manip-kapanis-sebebi-P2')).toBe('trial ended');
+    // Elle kapanış zaten CLOSED der: ikinci bir "closed" yazılmaz.
+    expect(var_(r, 'sk-manip-kapanis-sebebi-P3')).toBe(false);
   });
 
   it('enstrüman durumu Prisma BÜYÜK harfi → doğru rozet (GRADUATED)', async () => {

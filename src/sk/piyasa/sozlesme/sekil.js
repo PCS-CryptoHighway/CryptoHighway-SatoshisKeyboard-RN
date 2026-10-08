@@ -5,8 +5,8 @@
  * Şekil: `{t:'string'|'number'|'boolean'|'null'|'unknown'}` ·
  *        `{t:'enum', v:[…]}` (dize birlikleri ve Prisma enum'ları, sıralı) ·
  *        `{t:'obj', f:{alan: şekil}}` · `{t:'arr', e: şekil}` · `{t:'or', a:[…]}`.
- * `interface … extends`, `A & B`, `Promise<X>` ve dosyalar arası tip adları
- * çözülür; çözülemeyen ad `{t:'ref', ad}` kalır (test onu kırmızı görür).
+ * `interface … extends`, `A & B`, `Promise<X>`, `(typeof X)[number]` (X = dize
+ * değişmezlerinden `as const` dizi) ve dosyalar arası tip adları çözülür; çözülemeyen ad `{t:'ref', ad}` kalır (test onu kırmızı görür).
  *
  * Bu dosya hem jest'ten (`require`) hem üreticiden (`createRequire`) okunur;
  * ürün paketine girmez.
@@ -42,11 +42,22 @@ const birlestir = (a, b) => {
 const okuyucu = (dosyalar, disEnumlar = {}) => {
   const bildirimler = new Map();
   const fonksiyonlar = new Map();
+  /** `export const X = ['a', 'b'] as const` → X → ['a', 'b'] (`(typeof X)[number]` için). */
+  const sabitDiziler = new Map();
   const kaynaklar = dosyalar.map(d => ts.createSourceFile(d.ad, d.metin, ts.ScriptTarget.Latest, true));
   for (const sf of kaynaklar) {
     sf.forEachChild(n => {
       if ((ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n)) && n.name) bildirimler.set(n.name.text, n);
       if (ts.isFunctionDeclaration(n) && n.name) fonksiyonlar.set(n.name.text, n);
+      if (ts.isVariableStatement(n)) {
+        for (const d of n.declarationList.declarations) {
+          let i = d.initializer;
+          if (i && ts.isAsExpression(i) && i.type.getText() === 'const') i = i.expression;
+          if (ts.isIdentifier(d.name) && i && ts.isArrayLiteralExpression(i) && i.elements.length > 0 && i.elements.every(ts.isStringLiteral)) {
+            sabitDiziler.set(d.name.text, i.elements.map(e => e.text));
+          }
+        }
+      }
     });
   }
 
@@ -74,6 +85,12 @@ const okuyucu = (dosyalar, disEnumlar = {}) => {
       return node.types.map(x => tip(x, yigin)).reduce((a, b) => birlestir(a, b));
     }
     if (ts.isArrayTypeNode(node)) return { t: 'arr', e: tip(node.elementType, yigin) };
+    if (ts.isIndexedAccessTypeNode(node) && node.indexType.getText() === 'number') {
+      let nesneTipi = node.objectType;
+      while (ts.isParenthesizedTypeNode(nesneTipi)) nesneTipi = nesneTipi.type;
+      const dizi = ts.isTypeQueryNode(nesneTipi) ? sabitDiziler.get(nesneTipi.exprName.getText()) : undefined;
+      if (dizi) return { t: 'enum', v: [...new Set(dizi)].sort() };
+    }
     if (ts.isTypeLiteralNode(node)) return nesne(node.members, yigin);
     if (ts.isTypeReferenceNode(node)) {
       const ad = node.typeName.getText();
