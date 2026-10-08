@@ -5,7 +5,7 @@
  *
  * Kaynak SALT OKUNUR: iOS çalışma kopyası (`SK_AYNA_IOS` ya da `../IOS`; nöbet ref'i 4189979e).
  * Anahtarlar AŞAĞIDA ADIYLA: `DailyReturnActivityCard` ile `DailyReturnSceneHost`
- * CTA bölümünün okuduğu sözler; önek süpürmesi yok. Ödül duvarının tek metni
+ * CTA bölümünün okuduğu sözler (Blok 115: sahnenin tamamı + taç); önek süpürmesi yok. Ödül duvarının tek metni
  * (`sk.terminal.hata.hesapBagla`) Server aynasından (`tT`), hata metinleri ortak
  * `errors.*` tablosundan — burada yok.
  *
@@ -31,6 +31,21 @@ export const ANAHTARLAR = [
   'activity.dailyReturn.dayYours', 'etiket.ready', 'etiket.tomorrow',
   // DailyReturnSceneHost › ctaSection · claimedState · errorCard
   'daily.claimDay', 'daily.return.claimed', 'daily.tryAgain',
+  // Blok 115 (b) — DailyReturnSceneHost › header · streakSection · todayFocusCard · footer
+  'daily.header.plain', 'daily.header.order',
+  'daily.return.header.plain', 'daily.return.header.titled', 'daily.return.header.vigil',
+  'daily.returnStreak.day', 'daily.returnStreak.zero', 'daily.returnStreak.best', 'daily.return.trackKept',
+  'a11y.noun.dayReturnStreak', 'a11y.noun.bestReturnStreak',
+  'dailyReturn.chip.day',
+  'daily.return.memory.plain', 'daily.return.memory.titled', 'daily.return.memory.chain',
+  'daily.return.memory.seatOrder', 'daily.return.memory.breakKept',
+  'daily.order.lead', 'daily.order.rank', 'daily.transparency',
+  // claimedState › CONTINUE / BACK TO THE MAT · HighwayPassProximityNudge
+  'daily.return.cta.continue', 'daily.return.cta.backToMat',
+  'daily.nudge.closing', 'daily.nudge.closing.sub', 'daily.nudge.proximity', 'daily.nudge.top', 'daily.nudge.momentum',
+  'daily.closing.hour', 'daily.closing.hours', 'daily.closing.days',
+  // DailyReturnViewModel › pendingCrown (sahne kapanışında taç)
+  'daily.ms.vigil.title', 'daily.ms.vigil.sub', 'daily.ms.circle.title', 'daily.ms.circle.sub',
 ];
 
 const oku = dil => {

@@ -50,6 +50,16 @@ export const DOKTRIN_SATIRI: Record<Doktrin, string> = {
   tetsu: 'It is going to hurt more. — The Reader',
 };
 
+/**
+ * `IdentitySet.title` — doktrinin büyük harf adı (iOS `SetCompletionHost.swift:56`,
+ * DİL [K]: bilerek çevrilmez). Daily Return altbilgisinin Order satırı okur (Blok 115).
+ */
+export const DOKTRIN_ADI: Record<Doktrin, string> = {
+  bushido: 'STILL HAND',
+  tempest: 'STORMBORN',
+  tetsu: 'UNBROKEN',
+};
+
 /** `people(_:)` — "the Stormborn" gibi halk adı; tanınmayan "the Nameless". */
 export const halk = (order: string): string => {
   switch (doktrin(order)) {

@@ -169,7 +169,7 @@ kural(re.search(r"AppState\.addEventListener\('change'", ko), "G1-on-plan", KOKU
 sira(sh, ["<YildizZemin sayi={70} yukseklik={200}", 'testID="gunluk-donus-kapat"', "dT('daily.header.plain')",
           "dT('daily.return.header.plain')", "<SeriBolumu", "<GunlukDonusTakvimi", "<OdakKarti", "<Altbilgi",
           'testID="gunluk-donus-claim"', "<AltinPatlamasi"], "G2-sira", SAHNE)
-sira(sh, ["<AlindiSatiri", "dT('daily.return.claimed')", "saat(", "<PassDurtmesi", "daily.return.cta.continue",
+sira(sh, ["const AlindiSatiri", "dT('daily.return.claimed')", "<GeriSayim", "<PassDurtmesi", "daily.return.cta.continue",
           "daily.return.cta.backToMat"], "G2-alindi-sira", SAHNE)
 kural(re.search(r"<YildizZemin[^>]*vurgu=\{r\('kimlik', K\.lfaGold\)\}", sh), "G2-yildiz-altin", SAHNE)
 
@@ -185,8 +185,8 @@ kural(re.search(r"n < 2", kr), "G3-defter-esik", KURAL)
 # G4 — takvim
 kural("const SUTUN = 7;" in tk, "G4-7-sutun", TAKVIM)
 kural(re.search(r"<TierCercevesi tier=\{girdi\.day <= 14 \? 'PARAGON' : 'ANCIENT'\}", tk), "G4-kademe", TAKVIM)
-kural(re.search(r"opacity: alindi \? 0\.4 : 1", tk), "G4-alindi-40", TAKVIM)
-kural(re.search(r"borderWidth: siradaki \? 1\.5 : 0\.5", tk), "G4-siradaki", TAKVIM)
+kural(re.search(r"const opaklik = alindi \? 0\.4 : 1;", tk) and "{ opacity: opaklik }" in tk, "G4-alindi-40", TAKVIM)
+kural(re.search(r"const kenar = siradaki \? 1\.5 : 0\.5;", tk) and "borderWidth: kenar," in tk, "G4-siradaki", TAKVIM)
 kural("<EsyaIkonu" in tk and re.search(r"`\$\{girdi\.gold\}g`", tk), "G4-esya-ya-da-gold", TAKVIM)
 kural("0.94" in tk and "withRepeat" not in tk, "G4-tek-gecis", TAKVIM)
 

@@ -20,7 +20,12 @@ jest.mock('../../src/services/apiClient', () => ({
     },
   },
 }));
-jest.mock('../../src/providers/QueryProvider', () => ({ queryClient: { invalidateQueries: jest.fn() } }));
+jest.mock('../../src/providers/QueryProvider', () => ({
+  // Blok 115: sahnenin altbilgisi Order standings'i imperatif okur + tazeler.
+  queryClient: { invalidateQueries: jest.fn(), getQueryData: jest.fn(), prefetchQuery: jest.fn(() => Promise.resolve()) },
+}));
+// Blok 115: sahne kökte (konteyner dışı ekranda değil) → gezinme konteynerin ref'inden.
+jest.mock('@react-navigation/native', () => ({ ...jest.requireActual('@react-navigation/native'), useNavigation: () => ({ navigate: jest.fn() }) }));
 const mockSheet = jest.fn();
 jest.mock('../../src/sk/hesap/SkHesapBaglaSheet', () => ({
   SkHesapBaglaSheet: (p: { acik: boolean; baglandi?: () => void }) => {

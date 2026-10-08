@@ -418,7 +418,7 @@ TUM = {
     "src/sk/ekranlar/sezon/parcalar.tsx": {"dinamik": 1, "light": 1},
     "src/sk/ekranlar/sosyal/DmGelenKutusuEkrani.tsx": {"light": 1},
     "src/sk/ekranlar/sosyal/parcalar.tsx": {"light": 5},
-    "src/sk/ekranlar/gunlukDonus/GunlukDonusSahnesi.tsx": {"light": 1},  # iOS DailyReturnSceneHost errorCard Tekrar Dene hapticFeedback() (CLAIM ortak Bas, Blok 100)
+    "src/sk/ekranlar/gunlukDonus/GunlukDonusSahnesi.tsx": {"light": 3},  # iOS DailyReturnSceneHost errorCard Tekrar Dene hapticFeedback() (CLAIM ortak Bas, Blok 100) · Blok 115: HighwayPassProximityNudge tap + CONTINUE/BACK TO THE MAT `playEnhanced(.step, haptic: .light)` (SceneHost:527/533; dönüş Bas hisTuru null — çift his yok)
     "src/sk/hesap/SkOdulDuvari.tsx": {"light": 1},  # iOS SKOdulDuvari hapticFeedback() — daily_challenge ×2 (Blok 97)
     "src/sk/kabuk/SkAltNavigator.tsx": {"dinamik": 1, "light": 1, "secim": 1},
     "src/sk/kabuk/SkCekmece.tsx": {"light": 1},

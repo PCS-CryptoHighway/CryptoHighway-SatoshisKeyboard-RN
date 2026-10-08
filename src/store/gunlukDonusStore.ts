@@ -8,9 +8,13 @@
  * Okuma hatası mevcut `home`u EZMEZ (iOS `sink` hatayı sessiz düşürür).
  *
  * (a) dilimi: okuma · sunum isteği · toplama (+ iOS tören merdiveni) · KARAR 53 bağlama
- * yolu. (b) dilimi: otomatik açılış kapıları (disclaimer > coachmark > dönüş, Omegatsu),
- * sayaç (`serverOffset`), dönüş defteri, taç, hatırlatıcı bildirim, altın patlaması.
+ * yolu. (b) dilimi (Blok 115, iOS ebcd7751): sayaç (`sunucuFarki` = iOS `serverOffset`),
+ * dönüş defteri (Return Tenure Ledger, iOS anahtar adlarıyla AsyncStorage), taç
+ * (kapanışta küresel tören kuyruğuna), altın patlamasının zaman referansı, bekleyen sunum
+ * (ev yokken), otomatik/elle sunum kapısı ve gösterim kaydı. Hatırlatıcı bildirim YOK:
+ * RN'de yerel bildirim zamanlayıcısı yok (Blok 115 kararı, DURUM).
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18next from 'i18next';
 import { create } from 'zustand';
 import {
@@ -24,6 +28,32 @@ import {
 import { queryClient } from '../providers/QueryProvider';
 import { toAppError } from '../utils/error';
 import { fx } from '../sk/fx/fx';
+import { useTorenKuyrugu } from '../sk/ekranlar/ilerleme/durum';
+import { otomatikSessiz } from '../sk/ekranlar/gunlukDonus/kapilar';
+import { dT } from '../sk/ekranlar/gunlukDonus/dil';
+import {
+  OTOMATIK_GOSTERIM_ANAHTARI,
+  PATLAMA_MS,
+  TACLANAN_SERI_ANAHTARI,
+  tacKarari,
+  type GunlukTac,
+} from '../sk/ekranlar/gunlukDonus/kurallar';
+
+/** iOS Return Tenure Ledger anahtarları (`DailyReturnViewModel.ledgerKey/ledgerSeededKey`). */
+export const DEFTER_ANAHTARI = 'dailyReturnLifetimeCount';
+export const DEFTER_TOHUM_ANAHTARI = 'dailyReturnLifetimeSeeded';
+/** iOS: patlama referansı 1.4 sn + pay sonra temizlenir (boş tik yok). */
+export const PATLAMA_TEMIZLIK_MS = PATLAMA_MS + 400;
+/** iOS denetim fix'i: bekleyen sunum 60 sn'den bayatsa düşer. */
+export const BEKLEYEN_SUNUM_MS = 60_000;
+
+const yaz = (anahtar: string, deger: string) => {
+  AsyncStorage.setItem(anahtar, deger).catch(() => undefined);
+};
+const isoMs = (iso: string | undefined): number | undefined => {
+  const t = iso ? Date.parse(iso) : NaN;
+  return Number.isNaN(t) ? undefined : t;
+};
 
 /** iOS `fetchIfStale` eşiği (sn). */
 export const DONUS_BAYATLIK_MS = 60_000;
@@ -90,8 +120,27 @@ type GunlukDonusDurumu = {
   sahneAcik: boolean;
   tahsilEdiliyor: boolean;
   hataMesaji: string | undefined;
-  /** Sahne-içi tek atış kutlama hedefi (b dilimi okur). */
+  /** Sahne-içi tek atış kutlama hedefi (hücre + patlama şiddeti). */
   justClaimedDay: number | undefined;
+  /** Altın patlamasının zaman referansı (ms); 1.8 sn sonra temizlenir. */
+  claimedAt: number | undefined;
+  /** iOS `serverOffset` — sunucu saati − cihaz saati (ms). Sayaç yalnız KOZMETİK. */
+  sunucuFarki: number;
+  /** Return Tenure Ledger — sunucu onaylı toplam dönüş (alt sınır, yalnız artar). */
+  omurBoyuDonus: number;
+  defterTohumlu: boolean;
+  /** En yüksek taçlanmış seri (`dailyReturnCrownedStreak`). */
+  taclananSeri: number;
+  /** Son otomatik gösterilen SUNUCU günü (`dailyReturnAutoShownDay`). */
+  otomatikGosterilen: string;
+  bekleyenTac: GunlukTac | undefined;
+  bekleyenSunum: { kaynak: string; an: number } | undefined;
+  /** Kalıcı kayıtlar okundu mu (otomatik açılış okunmadan karar vermez). */
+  kayitlarOkundu: boolean;
+  kayitlariOku: () => Promise<void>;
+  gosterimiYaz: (dateKey: string) => void;
+  kalanSaniye: (simdi?: number) => number | undefined;
+  refetchIfDayRolled: (simdi?: number) => void;
   /** KARAR 36 bağlama sheet'i (iOS `.presentAccountLink`, kaynak "daily_return"). */
   hesapBaglaAcik: boolean;
   sonOkuma: number | undefined;
@@ -106,6 +155,21 @@ type GunlukDonusDurumu = {
 
 let okumaSirasi = 0;
 
+/**
+ * iOS `recordConfirmedReturn` — tohum yoksa (okumadan önce toplanmış nadir yol) güvenli
+ * taban `current - 1` (toplama sonrası seri bugünü içerir), sonra +1.
+ */
+const donusuKaydet = (yeniSeri: number) => {
+  const d = useGunlukDonus.getState();
+  let n = d.omurBoyuDonus;
+  if (!d.defterTohumlu) {
+    n = Math.max(0, yeniSeri - 1);
+    yaz(DEFTER_TOHUM_ANAHTARI, 'true');
+  }
+  useGunlukDonus.setState({ omurBoyuDonus: n + 1, defterTohumlu: true });
+  yaz(DEFTER_ANAHTARI, String(n + 1));
+};
+
 export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
   home: undefined,
   sahneAcik: false,
@@ -114,6 +178,50 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
   justClaimedDay: undefined,
   hesapBaglaAcik: false,
   sonOkuma: undefined,
+  claimedAt: undefined,
+  sunucuFarki: 0,
+  omurBoyuDonus: 0,
+  defterTohumlu: false,
+  taclananSeri: 0,
+  otomatikGosterilen: '',
+  bekleyenTac: undefined,
+  bekleyenSunum: undefined,
+  kayitlarOkundu: false,
+
+  kayitlariOku: async () => {
+    try {
+      const [n, tohum, tac, gun] = await Promise.all(
+        [DEFTER_ANAHTARI, DEFTER_TOHUM_ANAHTARI, TACLANAN_SERI_ANAHTARI, OTOMATIK_GOSTERIM_ANAHTARI].map(k => AsyncStorage.getItem(k)),
+      );
+      set({
+        omurBoyuDonus: Number(n) || 0,
+        defterTohumlu: tohum === 'true',
+        taclananSeri: Number(tac) || 0,
+        otomatikGosterilen: gun ?? '',
+      });
+    } catch {
+      // Okunamayan kayıt sıfır sayılır (iOS `UserDefaults` varsayılanı) — uydurma yok.
+    }
+    set({ kayitlarOkundu: true });
+  },
+
+  gosterimiYaz: dateKey => {
+    set({ otomatikGosterilen: dateKey });
+    yaz(OTOMATIK_GOSTERIM_ANAHTARI, dateKey);
+  },
+
+  // iOS `secondsUntilNextClaim` — sunucu saatine göre; claimability bundan OKUNMAZ.
+  kalanSaniye: (simdi = Date.now()) => {
+    const hedef = isoMs(get().home?.today?.nextClaimAt);
+    return hedef === undefined ? undefined : Math.max(0, (hedef - (simdi + get().sunucuFarki)) / 1000);
+  },
+
+  // iOS `refetchIfDayRolled` — gün UTC'de devrildiyse taze oku; devrilme yoksa no-op.
+  refetchIfDayRolled: (simdi = Date.now()) => {
+    const kalan = get().kalanSaniye(simdi);
+    if (kalan === undefined || kalan > 0) return;
+    get().fetch().catch(() => undefined);
+  },
 
   fetchIfStale: () => {
     const son = get().sonOkuma;
@@ -129,22 +237,69 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
     if (sira !== okumaSirasi) return;
     // Sessiz düş — Daily Return kritik yol değil; son okunan (ya da hiç) kalır.
     if (r.tur === 'tamam') set({ home: r.veri });
+    if (r.tur !== 'tamam') return;
+    const sunucu = isoMs(r.veri.serverNow);
+    if (sunucu !== undefined) set({ sunucuFarki: sunucu - Date.now() });
+    // BİRİKİM — ilk gözlemde defter gerçek seri TABANIYLA tohumlanır (veteran oyuncuya
+    // "1. dönüş" gösterilmez); veri yoksa tohum yok.
+    const seri = r.veri.streak;
+    if (!get().defterTohumlu && seri && get().kayitlarOkundu) {
+      const taban = Math.max(seri.current, seri.longest);
+      set({ omurBoyuDonus: taban, defterTohumlu: true });
+      yaz(DEFTER_ANAHTARI, String(taban));
+      yaz(DEFTER_TOHUM_ANAHTARI, 'true');
+    }
+    // Bekleyen sunum (ev yokken istenen) — 60 sn'den bayatsa düşer.
+    const b = get().bekleyenSunum;
+    if (b) {
+      set({ bekleyenSunum: undefined });
+      if (Date.now() - b.an <= BEKLEYEN_SUNUM_MS) get().sunumIste(b.kaynak);
+    }
   },
 
-  // iOS `requestPresentation(source:)` — available kapılı; (a)'da tek kaynak kart
-  // (iOS kaynağı analitiğe yazar; RN'de analitik yok).
-  sunumIste: _kaynak => {
+  // iOS `requestPresentation(source:)` — ev yoksa kaynak saklanır + okunur; available
+  // kapılı. ELLE yol (kart/bildirim) yalnız GERÇEK engelleyicilere tabi (iOS: Omegatsu +
+  // coachmark; RN'de ikisi de yok → kapı boş); OTOMATİK yol sessizlik ister.
+  sunumIste: kaynak => {
     const home = get().home;
-    if (!home?.available || get().sahneAcik) return;
+    if (!home) {
+      set({ bekleyenSunum: { kaynak, an: Date.now() } });
+      get().fetch().catch(() => undefined);
+      return;
+    }
+    if (!home.available || get().sahneAcik) return;
+    const elle = kaynak === 'activity_card' || kaynak === 'notif';
+    if (!elle && !otomatikSessiz()) return;
     set({ sahneAcik: true, hataMesaji: undefined });
     fx.eylem('login', 'light');
   },
 
   sahneyiKapat: () => {
     if (!get().sahneAcik) return;
-    set({ sahneAcik: false, justClaimedDay: undefined });
+    set({ sahneAcik: false, justClaimedDay: undefined, claimedAt: undefined });
     fx.his('light');
     cuzdaniBayatlat();
+    // MONEY IN — bekleyen TEK taç sahne KAPANINCA (sahne-içi patlamayla çakışmaz);
+    // seri tacıysa en yüksek taçlanan yazılır. RN'nin küresel tören katmanı `SkTorenHost`.
+    const tac = get().bekleyenTac;
+    if (!tac) return;
+    set({ bekleyenTac: undefined });
+    if (tac.seriKoruma !== undefined) {
+      set({ taclananSeri: tac.seriKoruma });
+      yaz(TACLANAN_SERI_ANAHTARI, String(tac.seriKoruma));
+    }
+    setTimeout(() => {
+      useTorenKuyrugu.getState().ekle({
+        id: `daily-return-crown-${tac.seriKoruma ?? 'circle'}-${get().home?.today?.dateKey ?? ''}`,
+        ust: dT('daily.header.plain'),
+        baslik: tac.baslik,
+        aciklama: tac.alt,
+        glif: 'crown.fill',
+        // Kuşanılan doktrin RN'de yok → iOS `wornHex ?? brandAmberHex` dalı.
+        renk: { rol: 'amber' },
+        kilometreTasi: tac.rank >= 2,
+      });
+    }, 400);
   },
 
   claim: async () => {
@@ -160,12 +315,22 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
       return;
     }
     if (r.veri.claimed) {
-      set({ justClaimedDay: r.veri.day });
+      const an = Date.now();
+      set({ justClaimedDay: r.veri.day, claimedAt: an });
+      // Return Tenure Ledger — SUNUCU ONAYLI dönüş +1 (yalnız bu dal; zaten alındı girmez).
+      donusuKaydet(r.veri.streak.current);
+      setTimeout(() => {
+        if (get().claimedAt === an) set({ claimedAt: undefined });
+      }, PATLAMA_TEMIZLIK_MS);
       toren(r.veri.day, r.veri.milestone);
+      const tac = tacKarari(r.veri.streak.current, get().taclananSeri, r.veri.day, r.veri.milestone);
+      if (tac) set({ bekleyenTac: tac });
     } else {
       // alreadyClaimed — yarış/yeniden deneme; hata değil, sessiz nötr onay.
       fx.eylem('step', 'light');
     }
+    const sunucu = isoMs(r.veri.serverNow);
+    if (sunucu !== undefined) set({ sunucuFarki: sunucu - Date.now() });
     set({ home: uygula(get().home, r.veri) });
   },
 
