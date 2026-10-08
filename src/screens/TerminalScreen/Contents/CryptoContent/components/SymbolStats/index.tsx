@@ -7,6 +7,7 @@ import { formatNumberShort } from '../../../../../../utils/price';
 import { moderateScale } from '../../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
+import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 const SymbolStats = () => {
   const r = useRenk();
@@ -27,7 +28,7 @@ const SymbolStats = () => {
     : `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(stats.pnl24hUsd))}`;
   const formattedPnlPercent = stats.isFallback
     ? '-'
-    : `${isProfit ? '+' : ''}%${stats.pnl24hPercent.toFixed(2)}`;
+    : `${isProfit ? '+' : ''}${yuzdeSabit(stats.pnl24hPercent, seciliParaDili())}`;
 
   return (
     <View style={styles.container}>

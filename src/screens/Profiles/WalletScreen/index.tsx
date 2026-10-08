@@ -26,6 +26,7 @@ import {
 import useStyles from './styles';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
+import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 
 // ═══════════════════════════════════════════════════════════
 // WALLET SCREEN — Barbell Strategy + Real Data
@@ -221,7 +222,7 @@ const WalletScreen = () => {
         <CategoryCard
           name="ReaderSignals"
           balance={`$${formatNumberShort(terminalBalance)}`}
-          badge={isBarbell ? '90%' : undefined}
+          badge={isBarbell ? oranMetni(90, seciliParaDili()) : undefined}
         />
 
         {/* ── 3c. Crypto ─────────────────────────────── */}

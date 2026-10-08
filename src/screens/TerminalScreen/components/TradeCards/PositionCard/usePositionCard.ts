@@ -5,6 +5,7 @@ import { useCalculatedPnL } from '../../../../../hook/useCalculatedPnl';
 import { useLiveTicker } from '../../../../../hook/useLiveTicker';
 import { formatSmartPrice } from '../../../../../utils/formatter';
 import { formatNumberShort } from '../../../../../utils/price';
+import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 export function usePositionCard(id: string) {
   const queryClient = useQueryClient();
@@ -31,6 +32,7 @@ export function usePositionCard(id: string) {
     position?.pnlUsd ?? '0',
   );
 
+  const dil = seciliParaDili();
   const formatted = useMemo(() => {
     if (!position) return null;
     return {
@@ -40,9 +42,9 @@ export function usePositionCard(id: string) {
       liqPrice: '$' + formatSmartPrice(position.liquidationPrice),
       size: '$' + formatNumberShort(position.sizeUsd),
       pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
-      pnlPercent: `${isProfit ? '+' : ''}%${Math.abs(pnlPercent).toFixed(2)}`,
+      pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
     };
-  }, [position, markPrice, formattedMarkPrice, pnl, pnlPercent, isProfit]);
+  }, [position, markPrice, formattedMarkPrice, pnl, pnlPercent, isProfit, dil]);
 
   return {
     position,

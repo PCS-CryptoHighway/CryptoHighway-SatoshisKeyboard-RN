@@ -9,6 +9,7 @@ import {
 import { ekranStili } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import { sanalKurEtiketi } from '../../../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 type TradePairItemProps = {
   item: ITradePair;
@@ -86,7 +87,7 @@ const TradePairItem = ({
           style={[styles.pnlText, { color: positive ? upColor : downColor }]}
         >
           {positive ? '+' : ''}
-          {priceChange.toFixed(2)}%
+          {yuzdeSabit(priceChange, seciliParaDili())}
         </Text>
       </View>
     </Pressable>

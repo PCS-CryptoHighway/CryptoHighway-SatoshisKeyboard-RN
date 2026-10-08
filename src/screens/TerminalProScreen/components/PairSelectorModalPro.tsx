@@ -21,6 +21,7 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface PairSelectorModalProProps {
   visible: boolean;
@@ -155,7 +156,7 @@ const PairItem = memo(({ pair, isSelected, onPress, index: _index }: PairItemPro
             ]}
           >
             {isPositive ? '+' : ''}
-            {priceChange.toFixed(2)}%
+            {yuzdeSabit(priceChange, seciliParaDili())}
           </Text>
         </View>
 

@@ -10,6 +10,7 @@ import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface OrderBookProProps {
   bids: IOrderBookEntry[];
@@ -185,7 +186,7 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
       <View style={styles.orderBookSpread}>
         <Text style={styles.orderBookSpreadText}>Spread:</Text>
         <Text style={styles.orderBookSpreadValue}>
-          ${spread.toFixed(2)} ({spreadPercent.toFixed(2)}%)
+          ${spread.toFixed(2)} ({yuzdeSabit(spreadPercent, seciliParaDili())})
         </Text>
       </View>
     </Animated.View>

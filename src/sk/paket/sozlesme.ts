@@ -31,7 +31,7 @@
  * "tamam" görünmez). Opsiyonel alanlar iOS'ta opsiyonel olanlardır; gelmezse
  * ekran o parçayı çizmez, uydurmaz.
  */
-import { sayiMetni } from '../sayi/sayi';
+import { sayiMetni, yuzdeEki } from '../sayi/sayi';
 import { grupla } from '../para/sanalDolar';
 
 // ── Uçlar (tek kaynak: servis bu tablodan çağırır, sözleşme testi bunu ölçer) ──
@@ -115,9 +115,9 @@ export const nadirlikAnahtari = (n: PaketNadirligi) => `sk.paket.nadirlik.${n}`;
 /** Tam tablo = 10 000 bps — oran değeri değil, baz puanın tanımı. */
 export const TAM_TABLO_BPS = 10_000;
 
-/** 5 500 → "55%" · 450 → "4.5%" · 50 → "0.5%" (prototip `toFixed` kuralı). */
+/** 5 500 → EN "55%" · TR "%55" · 450 → "4.5%" · "%4,5" (prototip `toFixed` kuralı; % yeri dilden, KARAR 52 i). */
 export const yuzde = (bps: number, dil: string): string =>
-  `${sayi(bps / 100, dil, bps % 100 === 0 ? 0 : 1)}%`;
+  yuzdeEki(sayi(bps / 100, dil, bps % 100 === 0 ? 0 : 1), dil === 'tr' ? 'tr' : 'en');
 
 export const oranToplami = (oranlar: readonly PaketOrani[]): number =>
   oranlar.reduce((t, o) => t + o.weightBps, 0);

@@ -14,6 +14,7 @@ import {
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 /**
  * ReceiveAsset - Kullanıcının ALDIĞI asset'i gösterir
@@ -202,7 +203,7 @@ const ReceiveAsset = () => {
                   ]}
                 >
                   ({diffPercentage > 0 ? '+' : ''}
-                  {diffPercentage.toFixed(2)}%)
+                  {yuzdeSabit(diffPercentage, seciliParaDili())})
                 </Text>
               )}
             </View>

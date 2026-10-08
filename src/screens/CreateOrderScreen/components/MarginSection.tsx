@@ -9,6 +9,7 @@ import {
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 
 const PRESET_PERCENTS = [25, 50, 75, 100];
 
@@ -59,10 +60,10 @@ const MarginSection = ({
           max={100}
           value={sliderValue}
           step={1}
-          startLabel="1%"
-          endLabel="100%"
+          startLabel={oranMetni(1, seciliParaDili())}
+          endLabel={oranMetni(100, seciliParaDili())}
           showHint
-          hintFormatter={v => `${Math.round(v)}%`}
+          hintFormatter={v => oranMetni(Math.round(v), seciliParaDili(), 0)}
           onChange={onSliderChange}
           fillColor={r('vurgu', K.cyan)}
         />
@@ -83,7 +84,7 @@ const MarginSection = ({
                   isActive && styles.percentBtnTextActive,
                 ]}
               >
-                {p}%
+                {oranMetni(p, seciliParaDili())}
               </Text>
             </Pressable>
           );

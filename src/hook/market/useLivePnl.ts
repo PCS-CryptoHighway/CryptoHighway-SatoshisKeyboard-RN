@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { subscribePnl } from '../../services/market/pnl.registry';
+import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 export const useLivePnL = (
   positionId: string,
@@ -29,6 +30,6 @@ export const useLivePnL = (
     pnlPercent,
     isProfit,
     formattedPnl: `${isProfit ? '+' : ''}${currentPnl.toFixed(2)}`,
-    formattedPercent: `${isProfit ? '+' : ''}${pnlPercent.toFixed(2)}%`,
+    formattedPercent: `${isProfit ? '+' : ''}${yuzdeSabit(pnlPercent, seciliParaDili())}`,
   };
 };

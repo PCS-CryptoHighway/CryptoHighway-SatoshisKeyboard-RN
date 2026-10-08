@@ -14,6 +14,7 @@ import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { ITradePair } from '../../../services/marketplace/marketplace.types';
 import { Icon } from '../../../components/Icon';
 import { sanalKurEtiketi } from '../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface PairSelectorModalProps {
   visible: boolean;
@@ -105,7 +106,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
             ]}
           >
             {isPositive ? '+' : ''}
-            {priceChange.toFixed(2)}%
+            {yuzdeSabit(priceChange, seciliParaDili())}
           </Text>
         </View>
 

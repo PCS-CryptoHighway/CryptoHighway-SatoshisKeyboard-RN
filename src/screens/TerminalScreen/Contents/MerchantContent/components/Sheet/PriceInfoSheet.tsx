@@ -22,6 +22,7 @@ import {
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { useMemo } from 'react';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 type PriceInfoSheet = {
   id: string;
@@ -153,18 +154,19 @@ const PriceInfoSheet = ({ id }: PriceInfoSheet) => {
           maximumFractionDigits: 4,
         })} Gold`;
 
+  const dil = seciliParaDili();
   const formattedImpact = useMemo(() => {
     if (isQuoteLoading) return '...';
-    if (quantity === 0) return '0.00%';
+    if (quantity === 0) return yuzdeSabit(0, dil);
 
     const absImpact = Math.abs(priceImpact);
     const sign = priceImpact > 0 ? '>' : '<';
 
     // Equal
-    if (absImpact < 0.01) return '~ 0.00%';
+    if (absImpact < 0.01) return `~ ${yuzdeSabit(0, dil)}`;
 
-    return `${sign} ${absImpact.toFixed(2)}%`;
-  }, [isQuoteLoading, quantity, priceImpact]);
+    return `${sign} ${yuzdeSabit(absImpact, dil)}`;
+  }, [isQuoteLoading, quantity, priceImpact, dil]);
 
   // Minimum Received Logic
   // BUY -> We receive Base Asset (Quantity)

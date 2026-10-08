@@ -8,6 +8,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { calculateItemStats } from '../../../utils/refinementUtils';
 import { sanalKurCumle } from '../../../sk/para/kurAdi';
+import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 
 interface Props {
   preview: RefinementPreview | null;
@@ -59,7 +60,7 @@ const RefinementStats: React.FC<Props> = ({
         <Text style={styles.statsLabel}>
           {t('refinement.chance', 'Success Chance')}
         </Text>
-        <Text style={styles.statsValue}>{preview.baseChance}%</Text>
+        <Text style={styles.statsValue}>{oranMetni(preview.baseChance, seciliParaDili())}</Text>
       </View>
       <View style={styles.statsRow}>
         <Text style={styles.statsLabel}>

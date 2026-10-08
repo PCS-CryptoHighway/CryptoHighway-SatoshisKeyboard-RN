@@ -182,7 +182,7 @@ describe('dürüstlük yasaları', () => {
     expect(var_(b.r, 'orders-aciliyet')).toBe(true);
     expect(metinVar(b.r, 'HOLD THE CREST')).toBe(true);
     expect(metinVar(b.r, 'CLOSES IN 9H')).toBe(true);
-    expect(metinVar(b.r, 'the Still Hand are %10 behind — hold the line, the week closes soon.')).toBe(true);
+    expect(metinVar(b.r, 'the Still Hand are 10% behind — hold the line, the week closes soon.')).toBe(true);
   });
 
   test('aciliyet: Server-3 `settlementAt: null` (türetilemedi) → kart YOK, uydurma geri sayım yok', async () => {

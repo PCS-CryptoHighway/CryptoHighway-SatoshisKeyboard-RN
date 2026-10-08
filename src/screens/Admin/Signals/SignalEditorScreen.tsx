@@ -29,6 +29,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { yuzdeSabit } from '../../../sk/sayi/sayi';
 
 type SignalEditorMode = 'create' | 'update';
 
@@ -173,7 +174,7 @@ const validateForm = (form: SignalFormState) => {
 
   const total = calculateTotalPercentage(form.assets);
   if (Math.abs(total - 100) > 0.1) {
-    return `Asset total must be 100%. Current total: ${total.toFixed(2)}%`;
+    return `Asset total must be 100%. Current total: ${yuzdeSabit(total, 'en')}`;
   }
 
   return null;
@@ -541,7 +542,7 @@ const SignalEditorScreen = ({ mode }: SignalEditorScreenProps) => {
               <Text
                 style={[styles.totalValue, { color: r('metin', K.white2) }]}
               >
-                {totalPercentage.toFixed(2)}%
+                {yuzdeSabit(totalPercentage, 'en')}
               </Text>
             </View>
             <Pressable

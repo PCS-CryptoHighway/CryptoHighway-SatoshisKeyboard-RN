@@ -96,7 +96,7 @@ describe('oran biçimi (iOS SKOranBicimi)', () => {
     expect(yuzde(5500, 'en')).toBe('55%');
     expect(yuzde(450, 'en')).toBe('4.5%');
     expect(yuzde(50, 'en')).toBe('0.5%');
-    expect(yuzde(450, 'tr')).toBe('4,5%');
+    expect(yuzde(450, 'tr')).toBe('%4,5'); // KARAR 52 i: TR % önde (RN-tr-bicim)
   });
   it('toplam 10 000 bps tanımı', () => {
     const p = paketCoz(paket())!;

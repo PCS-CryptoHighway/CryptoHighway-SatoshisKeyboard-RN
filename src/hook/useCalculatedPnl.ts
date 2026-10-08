@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useLiveTicker } from './useLiveTicker';
+import { seciliParaDili, yuzdeSabit } from '../sk/sayi/sayi';
 
 export const useCalculatedPnL = (
   symbol: string,
@@ -11,6 +12,7 @@ export const useCalculatedPnL = (
 ) => {
   const { price: currentPrice } = useLiveTicker(symbol);
 
+  const dil = seciliParaDili();
   return useMemo(() => {
     if (!currentPrice || currentPrice === 0 || !entryPrice) {
       const initialPnl = Number(pnlSnapshot) || 0;
@@ -22,9 +24,7 @@ export const useCalculatedPnL = (
       return {
         pnl: initialPnl,
         pnlPercent: initialPnlPercent,
-        formattedPercent: `${isProfit ? '+' : ''}${initialPnlPercent.toFixed(
-          2,
-        )}%`,
+        formattedPercent: `${isProfit ? '+' : ''}${yuzdeSabit(initialPnlPercent, dil)}`,
         isProfit,
       };
     }
@@ -44,7 +44,7 @@ export const useCalculatedPnL = (
       pnl: Number(pnlAmount.toFixed(2)),
       pnlPercent: Number(pnlPercent.toFixed(2)),
       isProfit,
-      formattedPercent: `${isProfit ? '+' : ''}${pnlPercent.toFixed(2)}%`,
+      formattedPercent: `${isProfit ? '+' : ''}${yuzdeSabit(pnlPercent, dil)}`,
     };
-  }, [currentPrice, entryPrice, leverage, side, sizeUsd, pnlSnapshot]);
+  }, [currentPrice, entryPrice, leverage, side, sizeUsd, pnlSnapshot, dil]);
 };

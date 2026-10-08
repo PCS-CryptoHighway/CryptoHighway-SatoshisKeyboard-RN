@@ -4,6 +4,7 @@ import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
 import { TradeQuoteAsset } from '../../../services/marketplace/marketplace.types';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface MarketStatsProps {
   lastPrice: string | null;
@@ -72,7 +73,7 @@ const MarketStats: React.FC<MarketStatsProps> = ({
           </Text>
           <Text style={[styles.statValue, { color: changeColor }]}>
             {isPositive ? '+' : ''}
-            {priceChangeNum.toFixed(2)}%
+            {yuzdeSabit(priceChangeNum, seciliParaDili())}
           </Text>
         </View>
 

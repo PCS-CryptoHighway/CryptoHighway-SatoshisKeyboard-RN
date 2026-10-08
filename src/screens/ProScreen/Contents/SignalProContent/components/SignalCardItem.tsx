@@ -9,6 +9,7 @@ import {
 } from '../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
+import { oranMetni, seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 type SignalCardItemProps = {
   card: ISignalCard;
@@ -69,7 +70,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
         <View style={styles.assetsRow}>
           {card.assets.map((asset, idx) => (
             <Text key={idx} style={styles.assetText}>
-              {asset.symbol.toUpperCase()} {asset.percentage}%
+              {asset.symbol.toUpperCase()} {oranMetni(asset.percentage, seciliParaDili())}
             </Text>
           ))}
         </View>
@@ -105,7 +106,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
               ]}
             >
               {officialIsProfit ? '+' : ''}
-              {officialPnl.toFixed(2)}%
+              {yuzdeSabit(officialPnl, seciliParaDili())}
             </Text>
           ) : (
             <Text style={[styles.pnlValue, { color: r('solukIkincil', K.white40) }]}>-</Text>
@@ -125,7 +126,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
               ]}
             >
               {playerIsProfit ? '+' : ''}
-              {playerPnl.toFixed(2)}%
+              {yuzdeSabit(playerPnl, seciliParaDili())}
             </Text>
           ) : (
             <Text style={[styles.pnlValue, { color: r('solukIkincil', K.white40) }]}>-</Text>

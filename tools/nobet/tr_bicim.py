@@ -48,8 +48,8 @@ TEK_KAYNAK = {"src/sk/sayi/sayi.ts", "src/sk/harf/harf.ts", "src/sk/harf/Metin.t
 
 # Ölçü bağlamı: `width: `${p}%``, `offset={`${…}%`}`, `cx="50%"`, `snapPoints: ['30%']`.
 OLCU = re.compile(
-    r"""(?:\b(?:width|height|left|right|top|bottom|offset|cx|cy|r|x|y|x1|x2|y1|y2|minWidth|maxWidth|"""
-    r"""minHeight|maxHeight|flexBasis)\s*[:=]\s*\{?\s*[`'"]|snapPoints|SNAP_POINTS|\w+\s*=\s*"\d|"""
+    r"""(?:\b(?:width|height|left|right|top|bottom|offset|cx|cy|r|rx|ry|fx|fy|x|y|x1|x2|y1|y2|minWidth|maxWidth|"""
+    r"""minHeight|maxHeight|flexBasis)\s*[:=]\s*\{?\s*[`'"]|snapPoints|SNAP_POINTS|"""
     r"""\[\s*'\d+%'\s*(?:,\s*'\d+%'\s*)*\])"""
 )
 DESENLER = {
@@ -146,6 +146,9 @@ MUTASYONLAR = [
     ("return dil === 'tr' ? `%${g}` : `${g}%`;", {"y_dil_kolu", "y_onde", "y_sonda"}),
     ("const PnLTag = ({ value, suffix = '%', style }) => null;", {"y_ek_param"}),
     ("<Girdi yerTutucu=\"%\" />", set()),
+    ("<Kaydirici startLabel=\"1%\" endLabel=\"100%\" />", {"y_literal"}),
+    ("<Rect x=\"0\" width=\"100%\" height=\"100%\" />", set()),
+    ("<LinearGradient x1=\"0%\" y1=\"100%\" x2=\"0%\" y2=\"0%\">", set()),
     ("t('daily.claim.title').toLocaleUpperCase('tr-TR')", {"b_yerel", "b_ceviri"}),
     ("baslik.toLocaleUpperCase()", {"b_yerel"}),
     ("kod.toLocaleUpperCase('en-US')", set()),

@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ITrades } from '../../../../../services/market/market.types';
 import { formatSmartPrice } from '../../../../../utils/formatter';
 import { formatNumberShort } from '../../../../../utils/price';
+import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
 const CLOSE_REASON_LABELS: Record<string, string> = {
   MANUAL: 'Manual',
@@ -24,6 +25,7 @@ export function useHistoryCard(id: string) {
     return null;
   }, [id, queryClient]);
 
+  const dil = seciliParaDili();
   const formatted = useMemo(() => {
     if (!trade) return null;
 
@@ -39,11 +41,11 @@ export function useHistoryCard(id: string) {
       closePrice: '$' + formatSmartPrice(trade.closePrice),
       size: '$' + formatNumberShort(trade.sizeUsd),
       pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
-      pnlPercent: `${isProfit ? '+' : ''}%${Math.abs(pnlPercent).toFixed(2)}`,
+      pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
       closeReason: CLOSE_REASON_LABELS[trade.closeReason] ?? trade.closeReason,
       isProfit,
     };
-  }, [trade]);
+  }, [trade, dil]);
 
   return {
     trade,

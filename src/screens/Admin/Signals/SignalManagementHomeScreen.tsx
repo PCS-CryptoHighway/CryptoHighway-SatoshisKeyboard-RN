@@ -19,6 +19,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { oranMetni } from '../../../sk/sayi/sayi';
 
 const formatAdminDateTime = (value?: string) => {
   if (!value) return 'Not available';
@@ -236,7 +237,7 @@ const SignalManagementHomeScreen = () => {
                         { color: r('metin', K.white2) },
                       ]}
                     >
-                      {asset.symbol.toUpperCase()} {asset.percentage}%
+                      {asset.symbol.toUpperCase()} {oranMetni(asset.percentage, 'en')}
                     </Text>
                   </View>
                 ))}

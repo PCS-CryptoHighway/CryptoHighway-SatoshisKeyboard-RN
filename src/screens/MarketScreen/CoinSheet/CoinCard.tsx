@@ -12,6 +12,7 @@ import { useLiveTicker } from '../../../hook/useLiveTicker';
 import { formatNumberShort } from '../../../utils/price';
 import StarIcon from '../../../assets/icons/star.svg';
 import StarIconFill from '../../../assets/icons/star-fill.svg';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface CoinCardProps {
   item: PazarTicker;
@@ -83,7 +84,7 @@ export const CoinCard: React.FC<CoinCardProps> = ({
             },
           ]}
         >
-          {yuzde === null ? '-' : `${isPositive ? '+' : ''}${yuzde.toFixed(2)}%`}
+          {yuzde === null ? '-' : `${isPositive ? '+' : ''}${yuzdeSabit(yuzde, seciliParaDili())}`}
         </Text>
       </View>
     </Pressable>

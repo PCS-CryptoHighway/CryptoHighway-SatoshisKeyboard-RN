@@ -17,6 +17,7 @@ import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import * as B from './bicim';
 import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
 import { piyasaT } from './metin';
+import { oranMetni } from '../sayi/sayi';
 import { hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
 import { BaglanmaEgrisi } from './BaglanmaEgrisi';
@@ -105,11 +106,11 @@ const AkisSatiri: React.FC<{ k: LansmanKarti; secili: boolean; sec: () => void; 
         <PYazi rol="etiket" renk={t.renk.soluk} rakam>
           {k.status === 'graduated'
             ? piyasaT('sk.m3.piyasa.mezun.havuz', 'ON THE POOL')
-            : `${Math.round(k.graduation * 100)}% ${piyasaT('sk.m3.piyasa.mezun.egri', 'OF THE CURVE')}`}
+            : `${oranMetni(Math.round(k.graduation * 100), seciliParaDili(), 0)} ${piyasaT('sk.m3.piyasa.mezun.egri', 'OF THE CURVE')}`}
         </PYazi>
         {k.antiSniper ? <PRozet metin={piyasaT('sk.m3.piyasa.antiSniper', 'ANTI-SNIPER')} renk={t.renk.soluk} bicim="ciplak" /> : null}
         {k.vestPct > 0 ? (
-          <PRozet metin={`${piyasaT('sk.m3.piyasa.vested', 'VESTED')} ${k.vestPct}%`} renk={t.renk.soluk} bicim="ciplak" />
+          <PRozet metin={`${piyasaT('sk.m3.piyasa.vested', 'VESTED')} ${oranMetni(k.vestPct, seciliParaDili())}`} renk={t.renk.soluk} bicim="ciplak" />
         ) : null}
       </View>
     </Pressable>
@@ -275,7 +276,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
                 key={o}
                 testID={`sk-launch-sat-${o * 100}`}
                 style={stiller.esnek}
-                metin={`${piyasaT('sk.m3.piyasa.canta.sat', 'SELL')} ${o * 100}%`}
+                metin={`${piyasaT('sk.m3.piyasa.canta.sat', 'SELL')} ${oranMetni(o * 100, seciliParaDili(), 0)}`}
                 renk={t.renk.zarar}
                 yukleniyor={h.yukleniyor}
                 bas={() => {
@@ -350,7 +351,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
           {d.vestPct > 0 ? (
             <View style={stiller.satir6}>
               <PYazi rol="etiket" renk={t.renk.soluk} rakam style={stiller.esnekKucul}>
-                {`${d.vestPct}% ${piyasaT('sk.m3.piyasa.lansman.kilitli', 'OF THE SUPPLY VESTS FOR YOU · NOT SELLABLE YET')}`}
+                {`${oranMetni(d.vestPct, seciliParaDili())} ${piyasaT('sk.m3.piyasa.lansman.kilitli', 'OF THE SUPPLY VESTS FOR YOU · NOT SELLABLE YET')}`}
               </PYazi>
               <SkBilgiDugmesi kimlik="launch.vesting" />
             </View>
@@ -446,7 +447,7 @@ export const LaunchFormu: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
       <PEtiket metin="VESTING FOR YOU" dilAnahtari="sk.m3.piyasa.form.vesting" bilgi="launch.vesting" />
       <View style={stiller.satir6}>
         {VEST_PCTLER.map(v => (
-          <PSecimCipi key={v} testID={`sk-launch-form-vest-${v}`} metin={`${v}%`} secili={h.vestPct === v} sec={() => h.ayarla({ vestPct: v })} />
+          <PSecimCipi key={v} testID={`sk-launch-form-vest-${v}`} metin={oranMetni(v, seciliParaDili())} secili={h.vestPct === v} sec={() => h.ayarla({ vestPct: v })} />
         ))}
       </View>
       <View style={stiller.satir6}>

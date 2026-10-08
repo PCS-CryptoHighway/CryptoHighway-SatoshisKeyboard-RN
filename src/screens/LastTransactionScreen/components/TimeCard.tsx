@@ -10,6 +10,7 @@ import { K } from '../../../sk/ekran/klasik';
 import { Icon } from '../../../components/Icon';
 import { IMarketOrder } from '../../../services/marketplace/marketplace.types';
 import { useTranslation } from 'react-i18next';
+import { yuzdeSabit } from '../../../sk/sayi/sayi';
 
 type TimeCardProps = {
   order: IMarketOrder;
@@ -148,7 +149,7 @@ const TimeCard = ({
             {isTurkish ? 'Dolum Orani' : 'Fill Progress'}
           </Text>
           <Text style={styles.value}>
-            {order.filledQuantity}/{order.quantity} ({progress.toFixed(0)}%)
+            {order.filledQuantity}/{order.quantity} ({yuzdeSabit(progress, isTurkish ? 'tr' : 'en', 0)})
           </Text>
         </View>
 

@@ -23,6 +23,7 @@ import { useAppNavigation } from '../../hooks/useAppNavigation';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { sanalKurEtiketi } from '../../sk/para/kurAdi';
 import { kurEtiketi } from '../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 type QuoteFilter = 'All' | 'USD' | 'Gold';
 const QUOTE_FILTERS: QuoteFilter[] = ['All', 'USD', 'Gold'];
@@ -108,7 +109,7 @@ const TradePairItem = React.memo(
             ]}
           >
             {isPositive ? '+' : ''}
-            {priceChange.toFixed(2)}%
+            {yuzdeSabit(priceChange, seciliParaDili())}
           </Text>
         </View>
       </Pressable>

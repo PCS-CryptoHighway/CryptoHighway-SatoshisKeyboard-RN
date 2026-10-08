@@ -7,7 +7,7 @@ import { InfoRow } from './InfoRow';
 import { formatSmartPrice } from '../../utils/formatter';
 import { formatNumberShort } from '../../utils/price';
 import { formattedDate } from '../../utils/time';
-import { kaldiracTamMetni, seciliParaDili } from '../../sk/sayi/sayi';
+import { kaldiracTamMetni, seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 const TradeHistoryCard: React.FC<ITradeCardProps> = ({
   symbol,
@@ -115,6 +115,7 @@ const TradeCardPnlRow = React.memo(
   }) => {
     const { theme } = useTheme();
 
+    const dil = seciliParaDili();
     const { isProfit, pnl, formattedPercent } = useMemo(() => {
       const pnlVal = parseFloat(realizedPnl) || 0;
       const entry = parseFloat(entryPrice) || 0;
@@ -138,9 +139,9 @@ const TradeCardPnlRow = React.memo(
       return {
         isProfit: isTradeProfit,
         pnl: displayPnl,
-        formattedPercent: `${sign}%${Math.abs(percentVal).toFixed(2)}`,
+        formattedPercent: `${sign}${yuzdeSabit(Math.abs(percentVal), dil)}`,
       };
-    }, [realizedPnl, entryPrice, closePrice, leverage, side]);
+    }, [realizedPnl, entryPrice, closePrice, leverage, side, dil]);
 
     const textColor = isProfit ? theme.colors.tradeBuy : theme.colors.tradeSell;
 

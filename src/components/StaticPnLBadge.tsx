@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../providers/ThemeProvider/ThemeProvider';
 import { moderateScale } from '../utils/metrics';
 import { formatNumberShort } from '../utils/price';
+import { seciliParaDili, yuzdeSabit } from '../sk/sayi/sayi';
 
 type StaticPnLBadgeProps = {
   pnl: string | number;
@@ -12,6 +13,7 @@ type StaticPnLBadgeProps = {
 export const StaticPnLBadge = ({ pnl, margin }: StaticPnLBadgeProps) => {
   const { theme } = useTheme();
 
+  const dil = seciliParaDili();
   const { formattedPnl, formattedPercent, isProfit } = useMemo(() => {
     const pnlVal = Number(pnl) || 0;
     const marginVal = Number(margin) || 0;
@@ -22,10 +24,10 @@ export const StaticPnLBadge = ({ pnl, margin }: StaticPnLBadgeProps) => {
 
     return {
       formattedPnl: `${profit ? '+' : ''}${pnlVal.toFixed(2)}`,
-      formattedPercent: `${profit ? '+' : ''}${percent.toFixed(2)}%`,
+      formattedPercent: `${profit ? '+' : ''}${yuzdeSabit(percent, dil)}`,
       isProfit: profit,
     };
-  }, [pnl, margin]);
+  }, [pnl, margin, dil]);
 
   const color = isProfit ? theme.colors.primary : theme.colors.error;
 

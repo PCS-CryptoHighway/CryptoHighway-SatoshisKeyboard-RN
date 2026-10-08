@@ -21,6 +21,7 @@ import { DOKTRINLER, KIMLIK_AKSANI, alfa, doktrin } from '../kimlik';
 import { LoncaIkon } from '../ikon';
 import { Yazi, inter, mono } from '../ortak';
 import { kisaSayi } from '../bicim';
+import { oranMetni, seciliParaDili } from '../../../sayi/sayi';
 import { Belir, Bloom, RadyalLeke, YildizAlani, useBelirme } from './hareket';
 
 // ── Hero ──────────────────────────────────────────────────────────────────
@@ -239,7 +240,7 @@ export const KapanisAciliyeti: React.FC<{
           <Yazi stil={t.yazi.satir} renk={t.renk.solukIkincil}>{lonca('orders.hub.closesIn', kalan)}</Yazi>
         </View>
         <Yazi stil={inter(10, 'medium')} renk={t.renk.metin}>
-          {geride ? lonca('orderhub.gap.behind', `%${farkYuzde}`) : lonca('orderhub.gap.ahead', rakipHalk, `%${farkYuzde}`)}
+          {geride ? lonca('orderhub.gap.behind', oranMetni(farkYuzde, seciliParaDili())) : lonca('orderhub.gap.ahead', rakipHalk, oranMetni(farkYuzde, seciliParaDili()))}
         </Yazi>
       </View>
     </Belir>

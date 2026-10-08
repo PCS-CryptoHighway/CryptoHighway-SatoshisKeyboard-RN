@@ -6,9 +6,11 @@ import {
   horizontalScale,
   verticalScale,
 } from '../utils/metrics';
+import { sayiMetni, seciliParaDili, yuzdeEki } from '../sk/sayi/sayi';
 
 type PnLTagProps = {
   value: number;
+  /** Yüzde DIŞI bir ek (verilmezse yüzde, % yeri dilden: EN `1.20%` · TR `%1,20`). */
   suffix?: string;
   style?: ViewStyle;
 };
@@ -25,19 +27,22 @@ const hexToRgba = (hex: string, alpha: number) => {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
-const PnLTag = ({ value, suffix = '%', style }: PnLTagProps) => {
+const PnLTag = ({ value, suffix, style }: PnLTagProps) => {
   const { theme } = useTheme();
+  const dil = seciliParaDili();
   const isPositive = value >= 0;
 
   const { backgroundColor, textColor, label } = useMemo(() => {
     const color = isPositive ? theme.colors.tradeBuy : theme.colors.tradeSell;
-    const formatted = `${isPositive ? '+ ' : ''}${value.toFixed(2)}${suffix}`;
+    const govde = sayiMetni(value, dil, { min: 2, max: 2 });
+    const formatted = `${isPositive ? '+ ' : ''}${suffix === undefined ? yuzdeEki(govde, dil) : govde + suffix}`;
     return {
       backgroundColor: hexToRgba(color, 0.16),
       textColor: color,
       label: formatted,
     };
   }, [
+    dil,
     isPositive,
     suffix,
     theme.colors.tradeSell,

@@ -9,6 +9,7 @@ import {
 } from '../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
+import { oranMetni, seciliParaDili } from '../../../../../sk/sayi/sayi';
 
 type SignalHistoryItemProps = {
   signal: ICurrentSignal;
@@ -68,7 +69,7 @@ const SignalHistoryItem = ({ signal }: SignalHistoryItemProps) => {
               style={[styles.pill, { backgroundColor: r('girdi', K.white5) }]}
             >
               <Text style={styles.pillText}>
-                {asset.symbol.toUpperCase()} {asset.percentage}%
+                {asset.symbol.toUpperCase()} {oranMetni(asset.percentage, seciliParaDili())}
               </Text>
             </View>
           ))}

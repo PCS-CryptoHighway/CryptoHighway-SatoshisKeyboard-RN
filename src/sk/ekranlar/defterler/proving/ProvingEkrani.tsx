@@ -31,7 +31,7 @@ import {
   type DususSatiri,
   type ProvingOkumasi,
 } from './proving.servis';
-import { sayiDizesiMetni, sayiMetni, seciliParaDili, type SayiDili } from '../../../sayi/sayi';
+import { sayiDizesiMetni, sayiMetni, seciliParaDili, yuzdeEki, type SayiDili } from '../../../sayi/sayi';
 
 /** Ekranda çizilen EN FAZLA satır (iOS `SATIR_TAVANI`). Kırpma sessiz değildir. */
 export const SATIR_TAVANI = 50;
@@ -58,14 +58,14 @@ export const oranYazisi = (ham: string, dil: SayiDili): string => {
     if (s.endsWith('.')) s = s.slice(0, -1);
   }
   const g = sayiDizesiMetni(s, dil);
-  return dil === 'tr' ? `%${g}` : `${g}%`;
+  return yuzdeEki(g, dil);
 };
 
 const mesafeYazisi = (s: DususSatiri): string => {
   const m = ilandanMesafe(s);
   if (m === null) return '—';
   const g = sayiMetni(m * 100, seciliParaDili(), { min: 2, max: 2 });
-  return dtf('proving.file.drift', seciliParaDili() === 'tr' ? `%${g}` : `${g}%`);
+  return dtf('proving.file.drift', yuzdeEki(g, seciliParaDili()));
 };
 
 const AcilisBlogu: React.FC<{ o: ProvingOkumasi }> = ({ o }) => {

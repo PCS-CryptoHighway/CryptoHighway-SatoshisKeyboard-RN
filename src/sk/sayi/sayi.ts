@@ -11,6 +11,8 @@
  *   fiyatSayisi     EN `81,108.11`    TR `81.108,11`   (hane fiyatBasamagi)
  *   fiyatDolar      EN `$81,108.11`   TR `$81.108,11`  (eksi `$`dan önce)
  *   yuzdeMetni      EN `+9.38%`       TR `+%9,38`      (sıfır işaretsiz)
+ *   yuzdeSabit      EN `1.20%`        TR `%1,20`       (işaret isteğe bağlı; eski toFixed + '%')
+ *   oranMetni       EN `1.5%`         TR `%1,5`        (sondaki sıfır düşer)
  *   kaldiracMetni   EN `1.0x`         TR `1,0x`        (sonda ASCII x)
  *   carpanMetni     EN `1.47x`        TR `1,47x`
  *   eksenSayisi     EN `83,280.00`    TR `83.280,00`   (hane grafik başına sabit, $ yok)
@@ -79,20 +81,31 @@ export const fiyatDolar = (fiyat: number, dil: SayiDili): string => {
 };
 
 /** Yüzde (girdi yüzde birimi: 9.38 = %9,38), işaretli: EN `+9.38%` · `-1.20%` · TR `+%9,38` · `-%1,20`. */
-export const yuzdeMetni = (yuzde: number, dil: SayiDili, hane = 2): string => {
-  if (!Number.isFinite(yuzde)) return '—';
-  const govde = sayiMetni(Math.abs(yuzde), dil, { min: hane, max: hane });
-  const sifir = !/[1-9]/.test(govde);
-  const isaret = sifir ? '' : yuzde < 0 ? '-' : '+';
-  return dil === 'tr' ? `${isaret}%${govde}` : `${isaret}${govde}%`;
+export const yuzdeMetni = (yuzde: number, dil: SayiDili, hane = 2): string =>
+  yuzdeSabit(yuzde, dil, hane, true);
+
+/**
+ * `%`yi dilin yerine koyar; gövde ZATEN biçimli (`sayiMetni`, `sayiDizesiMetni`, `kisaSayiMetni`).
+ * İşaret `%`den önce: EN `45%` · `-1.20%` · TR `%45` · `-%1,20` (KARAR 52 i). `—` aynen.
+ * Uygulamada `%` sayıya yalnız burada yapışır (`tools/nobet/tr_bicim.py`).
+ */
+export const yuzdeEki = (govde: string, dil: SayiDili): string => {
+  if (govde === '—') return govde;
+  const isaret = govde.startsWith('-') || govde.startsWith('+') ? govde[0] : '';
+  const g = govde.slice(isaret.length);
+  return dil === 'tr' ? `${isaret}%${g}` : `${isaret}${g}%`;
 };
 
+/**
+ * Sabit haneli yüzde (eski `x.toFixed(n) + '%'`'in dilli hâli): EN `1.20%` · `-0.50%`
+ * · TR `%1,20` · `-%0,50`; `isaretli` iken pozitif `+` (sıfır işaretsiz). Sonlu değilse `—`.
+ */
+export const yuzdeSabit = (yuzde: number, dil: SayiDili, hane = 2, isaretli = false): string =>
+  yuzdeEki(sayiMetni(yuzde, dil, { min: hane, max: hane }, isaretli), dil);
+
 /** İşaretsiz oran yüzdesi (`%5`, `%1,5` · `5%`, `1.5%`): baz puan, dilim payı. Hane 0–`max`, sondaki sıfır düşer. */
-export const oranMetni = (yuzde: number, dil: SayiDili, max = 2): string => {
-  const g = sayiMetni(yuzde, dil, { min: 0, max });
-  if (g === '—') return g;
-  return dil === 'tr' ? `%${g}` : `${g}%`;
-};
+export const oranMetni = (yuzde: number, dil: SayiDili, max = 2): string =>
+  yuzdeEki(sayiMetni(yuzde, dil, { min: 0, max }), dil);
 
 /** Grafik EKSENİ sayısı: hane grafik başına SABİT (`fiyatBasamagi(son kapanış)`), `$` yok (K6-a, b). */
 export const eksenSayisi = (n: number, dil: SayiDili, hane: number): string =>

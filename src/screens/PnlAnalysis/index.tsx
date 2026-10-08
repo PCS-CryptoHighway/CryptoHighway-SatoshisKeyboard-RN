@@ -21,6 +21,7 @@ import {
 } from './types';
 import Spacer from '../../components/Spacer';
 import PnlCard from './components/PnlCard';
+import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 const PnlAnalysis = () => {
   const r = useRenk();
@@ -50,9 +51,9 @@ const PnlAnalysis = () => {
     val: number | undefined,
     trend: string | undefined,
   ) => {
-    if (!val) return '0.00%';
+    if (!val) return yuzdeSabit(0, seciliParaDili());
     const sign = trend === 'negative' ? '-' : trend === 'positive' ? '+' : '';
-    return `${sign}${Math.abs(val).toFixed(2)}%`;
+    return `${sign}${yuzdeSabit(Math.abs(val), seciliParaDili())}`;
   };
   return (
     <View style={styles.container}>

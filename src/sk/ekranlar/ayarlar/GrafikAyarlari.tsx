@@ -33,6 +33,7 @@ import {
   type Kanallar,
 } from './efekt';
 import { bildirilen, SIFIR } from './kurallar';
+import { oranMetni, seciliParaDili } from '../../sayi/sayi';
 
 /** RN'den okunamayan yenileme tavanı (bir yerel modül doğarsa burası değişir). */
 export const ekranTavaniHz = (): number | null => null;
@@ -67,7 +68,7 @@ const MATRIS: { kanal: keyof Kanallar; ad: string }[] = [
 ];
 
 const ON_AYAR_KANALLARI: EfektKanali[] = [...MATRIS.map(m => m.kanal), 'intensity', 'maxFPS', 'renderScale'];
-const yuzde = (x: number) => `${Math.round(x * 100)}%`;
+const yuzde = (x: number) => oranMetni(Math.round(x * 100), seciliParaDili(), 0);
 
 export const GrafikAyarlari: React.FC = () => {
   const t = useTema();
@@ -118,7 +119,7 @@ export const GrafikAyarlari: React.FC = () => {
         <Segment
           testID="ayar-grafik-olcek"
           kanal="renderScale"
-          secenekler={[[100, '100%'], [75, '75%'], [50, '50%']]}
+          secenekler={[100, 75, 50].map(v => [v, oranMetni(v, seciliParaDili(), 0)] as [number, string])}
           secili={olcek}
           sec={v => d.ayarla('renderScale', v / 100)}
           eksik={eksik}

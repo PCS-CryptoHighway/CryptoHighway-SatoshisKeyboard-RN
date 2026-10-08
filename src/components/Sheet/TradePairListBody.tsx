@@ -23,6 +23,7 @@ import SearchIcon from '../../assets/icons/search.svg';
 import { COLORS } from '../../theme/colors';
 import { sanalKurEtiketi } from '../../sk/para/kurAdi';
 import { kurEtiketi } from '../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 type Props = {
   id: string;
@@ -186,7 +187,7 @@ const TradePairItem = React.memo(
             ]}
           >
             {isPositive ? '+' : ''}
-            {priceChange.toFixed(2)}%
+            {yuzdeSabit(priceChange, seciliParaDili())}
           </Text>
         </View>
       </Pressable>

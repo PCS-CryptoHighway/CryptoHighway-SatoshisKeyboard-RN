@@ -20,6 +20,7 @@ import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale, horizontalScale } from '../../../utils/metrics';
 import Svg, { Path } from 'react-native-svg';
 import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { seciliParaDili, yuzdeSabit } from '../../../sk/sayi/sayi';
 
 interface LiveTickerProps {
   price: string | null;
@@ -141,7 +142,7 @@ const LiveTicker: React.FC<LiveTickerProps> = memo(({
             isPositive ? styles.tickerChangeTextUp : styles.tickerChangeTextDown,
             { marginLeft: 4 }
           ]}>
-            {isPositive ? '+' : ''}{priceChangeNum.toFixed(2)}%
+            {isPositive ? '+' : ''}{yuzdeSabit(priceChangeNum, seciliParaDili())}
           </Text>
         </View>
       </View>

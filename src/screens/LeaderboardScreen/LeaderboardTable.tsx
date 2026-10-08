@@ -24,6 +24,7 @@ import { useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumberShort } from '../../utils/price';
 import { IMAGES } from '../../constants/images';
+import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
 
 type LeaderboardTableProps = {
   title: LeaderboardTitle;
@@ -57,7 +58,7 @@ const formatScore = (
   if (isNaN(numValue)) return score;
 
   if (title === 'market') {
-    return `%${numValue.toFixed(2)}`;
+    return yuzdeSabit(numValue, seciliParaDili());
   }
 
   if (title === 'wallet') {

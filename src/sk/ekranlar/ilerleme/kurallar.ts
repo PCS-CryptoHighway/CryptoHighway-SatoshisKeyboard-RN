@@ -12,7 +12,7 @@
  */
 import { t } from './dil';
 import { SifirYasasi } from '../../sifir/sifir';
-import { carpanMetni as sayiCarpanMetni, kisaSayiMetni, sayiMetni, type SayiDili } from '../../sayi/sayi';
+import { carpanMetni as sayiCarpanMetni, kisaSayiMetni, sayiMetni, yuzdeEki, type SayiDili } from '../../sayi/sayi';
 
 // ── Tarih ────────────────────────────────────────────────────────────────
 
@@ -208,7 +208,7 @@ export const kisaSayi = (v: number, dil: SayiDili): string => (Number.isFinite(v
  * Rakamlar iOS'la aynı; ayraç ve `%` yeri oyuncunun dili (KARAR 52 i): TR `%0,0999` · `%1,0`.
  */
 export const oranMetni = (v: number, dil: SayiDili): string => {
-  const yuzde = (govde: string) => (dil === 'tr' ? `%${govde}` : `${govde}%`);
+  const yuzde = (govde: string) => yuzdeEki(govde, dil);
   if (v >= 1_000_000) return yuzde(kisaSayiMetni(1_000_000, dil));
   if (v >= 1_000) return yuzde(kisaSayi(v, dil));
   if (v >= 100) return yuzde(sayiMetni(v, dil, { min: 0, max: 0 }));

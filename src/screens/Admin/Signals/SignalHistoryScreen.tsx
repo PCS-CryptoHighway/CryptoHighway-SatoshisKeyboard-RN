@@ -21,6 +21,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../../utils/metrics';
+import { oranMetni } from '../../../sk/sayi/sayi';
 
 const PAGE_SIZE = 20;
 
@@ -221,7 +222,7 @@ const SignalHistoryScreen = () => {
               <Text
                 style={[styles.assetPillText, { color: r('metin', K.white2) }]}
               >
-                {asset.symbol.toUpperCase()} {asset.percentage}%
+                {asset.symbol.toUpperCase()} {oranMetni(asset.percentage, 'en')}
               </Text>
             </View>
           ))}

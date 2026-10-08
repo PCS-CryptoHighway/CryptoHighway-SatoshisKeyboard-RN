@@ -3,6 +3,7 @@
 ## 2026-10-08 · RN-tr-bicim — TR yüzde + büyük harf + seri sesi paritesi (dal `sk-rn-tr-bicim` ← `origin/sk-r-durum` 91a9465, worktree `RN-tr-bicim`; Opus 5.5 · High; orkestra `local_c0a2c8fd`) · **sürüyor**
 
 - **Adım 1 ✓ nöbet önce:** `tools/nobet/tr_bicim.py` (nobetler.sh'e kayıtlı; 35 öz-örnek) — tabanda **🔴 116 yer** (yapışık yüzde · Android `textTransform` cihaz yereli · ham seri sesi). Kod sonraki adımlarda.
+- **Adım 2 ✓ (a) yüzde:** `sayi.ts` + `yuzdeEki` (tek `%` yapıştırıcı) + `yuzdeSabit` (eski `toFixed + '%'`); `oranMetni` eksiyi `%`den önce yazar (`-%5`). **SK 12 yer** (Launch 5 · mağaza düşme tablosu 6 · grafik ayarı 4 · lonca fark · paket bps · ilerleme/proving yerel kopyası) + **CH 45 yer** (PnL rozeti/kartları, Pnl24h/7d, CoinCard, TerminalPro 6, Pro sinyal, marj kaydırıcı, limit emir tuşu, Wallet Barbell rozeti, Refinement, Leaderboard market, Merchant fiyat etkisi). Admin sinyal ekranları metni baştan sona İngilizce → sayı `'en'`. Eski yanlışı sabitleyen 2 test kurala çekildi (paket TR `4,5%`→`%4,5`; lonca EN `%10 behind`→`10% behind`). EN çıktısı aynı, bir fark: CH `+%1.23` (EN'de de TR biçimi basıyordu) → EN `+1.23%`. tsc 0 · yeni test `__tests__/tr-bicim/yuzde.test.tsx` 4 · sayi 113.
 
 ## 2026-10-08 · R-durum — ZERO LAW durum sözleri TR'de Türkçe (dal `sk-r-durum` ← `origin/sk-rn-birlesim-2` f0419e9, worktree `RN-r-durum`; Opus 5.5 · High; orkestra `local_c0a2c8fd`) · **`sk`ye BİRLEŞMEDİ** (RN 3. dalgaya)
 

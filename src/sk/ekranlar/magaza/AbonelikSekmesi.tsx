@@ -38,6 +38,7 @@ import {
   type KademeTanimi,
 } from './kurallar';
 import { alfa, kademeRengi, MAGAZA_KIMLIK } from './renkler';
+import { sayiDizesiMetni, seciliParaDili, yuzdeEki } from '../../sayi/sayi';
 import { useSahipOlunanEsyalar, useSiraDurumu } from './veri';
 
 type Plan = ReturnType<typeof useSubscriptionController>['plans'][number];
@@ -345,15 +346,16 @@ const KarsilastirmaSeridi: React.FC = () => {
 /**
  * Oranlar Server `lfa.config.ts BASE_DROP_RATES`in birebiri (iOS'ta da sabit;
  * nöbeti `drop_merdiveni_aynasi_guard.py`). "Hiçbiri" satırı en üstte: en
- * olası sonuç odur ve ödeme ekranında gizlenmez.
+ * olası sonuç odur ve ödeme ekranında gizlenmez. Oran ondalık DİZE (hane bayt
+ * bayt korunur); ayraç ve `%` yeri ekranda dilden (KARAR 52 i: TR `%98,9`).
  */
 export const DUSME_ORANLARI: ReadonlyArray<[string, string, string, 'soluk' | string]> = [
-  ['purchase.drop.none.tier', 'purchase.drop.none.sub', '98.9%', 'soluk'],
-  ['Basic', 'purchase.drop.basic.sub', '1.0%', MAGAZA_KIMLIK.dropBasicGri],
-  ['Normal', 'purchase.drop.normal.sub', '0.0999%', MAGAZA_KIMLIK.dropNormal],
-  ['Paragon', 'purchase.drop.paragon.sub', '0.0099%', MAGAZA_KIMLIK.brandGold],
-  ['Ancient', 'purchase.drop.ancient.sub', '0.0009%', MAGAZA_KIMLIK.tierAncient],
-  ['Primal', 'purchase.drop.primal.sub', '0.00009%', MAGAZA_KIMLIK.tierPrimal],
+  ['purchase.drop.none.tier', 'purchase.drop.none.sub', '98.9', 'soluk'],
+  ['Basic', 'purchase.drop.basic.sub', '1.0', MAGAZA_KIMLIK.dropBasicGri],
+  ['Normal', 'purchase.drop.normal.sub', '0.0999', MAGAZA_KIMLIK.dropNormal],
+  ['Paragon', 'purchase.drop.paragon.sub', '0.0099', MAGAZA_KIMLIK.brandGold],
+  ['Ancient', 'purchase.drop.ancient.sub', '0.0009', MAGAZA_KIMLIK.tierAncient],
+  ['Primal', 'purchase.drop.primal.sub', '0.00009', MAGAZA_KIMLIK.tierPrimal],
 ];
 
 const DusmeOranlari: React.FC = () => {
@@ -373,7 +375,7 @@ const DusmeOranlari: React.FC = () => {
                 <MYazi renk={alfa(r.metin, 0.7)} inter={[11, 'semibold']}>{ad}</MYazi>
                 <MYazi renk={r.solukIkincil} inter={[10, 'regular']} style={styles.esnek}>{`— ${mT(alt)}`}</MYazi>
               </View>
-              <MYazi renk={renk} inter={[11, 'bold']}>{oran}</MYazi>
+              <MYazi renk={renk} inter={[11, 'bold']}>{yuzdeEki(sayiDizesiMetni(oran, seciliParaDili()), seciliParaDili())}</MYazi>
             </View>
           );
         })}

@@ -21,6 +21,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useTerminalStore } from '../../TerminalScreen/store/terminalStore';
+import { seciliParaDili } from '../../../sk/sayi/sayi';
 
 interface LimitOrderActionProps {
   limitPrice?: number;
@@ -146,7 +147,7 @@ const LimitOrderAction = ({
           <Spacer height={verticalScale(32)} />
           <Spacer height={verticalScale(32)} />
           <Numpad
-            layout={getNumpadLayout(tradeMode === 'BUY')}
+            layout={getNumpadLayout(tradeMode === 'BUY', seciliParaDili())}
             onPress={handleNumpadPress}
           />
         </>

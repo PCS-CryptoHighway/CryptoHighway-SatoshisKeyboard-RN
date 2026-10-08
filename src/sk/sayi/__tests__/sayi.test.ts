@@ -31,7 +31,9 @@ import {
   sayiDizesiMetni,
   sayiMetni,
   tamSayiMetni,
+  yuzdeEki,
   yuzdeMetni,
+  yuzdeSabit,
   type SayiDili,
 } from '../sayi';
 import { GRAFIK_SAYFASI } from '../../terminal/grafik/grafikSayfasi';
@@ -195,6 +197,29 @@ describe('S3 · kesin değer ölçümü', () => {
     expect(oranMetni(1.5, 'tr')).toBe('%1,5');
     expect(oranMetni(1.5, 'en')).toBe('1.5%');
     expect(oranMetni(0.1, 'en')).toBe('0.1%');
+  });
+  it('oranMetni: eksi % den önce (TR `-%5`, eski `%-5` değil)', () => {
+    expect(oranMetni(-5, 'tr')).toBe('-%5');
+    expect(oranMetni(-5, 'en')).toBe('-5%');
+  });
+  it('yuzdeSabit: toFixed yerine sabit hane, % dilin yerinde (RN-tr-bicim)', () => {
+    expect(yuzdeSabit(45, 'en', 0)).toBe('45%');
+    expect(yuzdeSabit(45, 'tr', 0)).toBe('%45');
+    expect(yuzdeSabit(1.2, 'en')).toBe('1.20%');
+    expect(yuzdeSabit(1.2, 'tr')).toBe('%1,20');
+    expect(yuzdeSabit(-0.5, 'en')).toBe('-0.50%');
+    expect(yuzdeSabit(-0.5, 'tr')).toBe('-%0,50');
+    expect(yuzdeSabit(9.375, 'tr', 2, true)).toBe(yuzdeMetni(9.375, 'tr'));
+    expect(yuzdeSabit(-0.001, 'tr')).toBe('%0,00');
+    expect(yuzdeSabit(1234.5, 'tr', 1)).toBe('%1.234,5');
+    expect(yuzdeSabit(NaN, 'tr')).toBe('—');
+  });
+  it('yuzdeEki: biçimli gövdeye dilin %si, işaret önde', () => {
+    expect(yuzdeEki('85', 'en')).toBe('85%');
+    expect(yuzdeEki('85', 'tr')).toBe('%85');
+    expect(yuzdeEki('+0,1', 'tr')).toBe('+%0,1');
+    expect(yuzdeEki('-1.5', 'en')).toBe('-1.5%');
+    expect(yuzdeEki('—', 'tr')).toBe('—');
   });
   it('CH 1.3 kaldıracı: tam sayı aynen (KARAR 62 f), kesirli dilin ayracıyla', () => {
     expect(kaldiracTamMetni(10, 'tr')).toBe('10x');
