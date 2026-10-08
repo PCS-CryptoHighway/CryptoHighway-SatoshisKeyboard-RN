@@ -16,4 +16,8 @@ K3 null satıra varsayılan ad: öldü (jest=1)
 C4 terminal sebep anahtarı sapar: öldü (jest=1)
 C5 terminal EN sebep metni sapar: öldü (jest=1)
 
-TUTTU 15/15 · geçersiz 0 · ağaç temiz
+# koşu 2 (aynı rol, terminal): jest denetçisine kok.test eklendi
+R1 terminal satırı adı kaldıraçtan türetir (+0): öldü (jest=1)
+R2 klavye kartı sunucu adını yok sayar: öldü (jest=1)
+
+TUTTU 17/17 · geçersiz 0 · ağaç temiz (commit sonrası)

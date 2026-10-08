@@ -22,6 +22,8 @@
  * gelseydi bütün liste çözülemezdi).
  */
 
+import type { KlavyeOzeti } from '../piyasa/tipler';
+
 export class SozlesmeHatasi extends Error {
   constructor(public readonly alan: string) {
     super(`sk-terminal sözleşmesi: ${alan}`);
@@ -97,6 +99,8 @@ export type KotasyonDTO = {
   battery: BataryaDTO | null;
   markPrice: number | null;
   priceAt: string | null;
+  /** Kotasyonun klavyesi (Server `klavyeOzeti(kb)`; artı dahil). Yoksa ad kaldıraçtan türetilir. */
+  keyboard?: KlavyeOzeti | null;
 };
 
 export type UcretAnlikDTO = {
@@ -130,6 +134,8 @@ export type Sk1PozisyonDTO = {
   costsSoFar: { open: number; impact: number; slipEntry: number };
   liqPrice: number;
   status: string;
+  /** Açılıştaki klavye (Server S2-b' `satirKlavyesi`; artı dahil). Yoksa ad kaldıraçtan türetilir. */
+  keyboard?: KlavyeOzeti | null;
 };
 
 /** 1.3 döneminden açık satır — SK_1 alanları sunucuda `null` (uydurma yok). */

@@ -139,7 +139,7 @@ const SkPozisyonKarti: React.FC<{ pozisyon: Sk1PozisyonDTO }> = ({ pozisyon }) =
             {`${long ? '↑' : '↓'} ${tT(long ? 'sk.terminal.long' : 'sk.terminal.short')} ${pozisyon.marketId} · ${kaldiracYazisi(pozisyon.leverage, seciliParaDili())} · ${pozisyon.mode === 'ranked' ? 'RANKED' : 'FUN'}`}
           </Yazi>
           <Yazi rol="satirMetni" renk={r.soluk} tekSatir>
-            {klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}
+            {pozisyon.keyboard?.name ?? klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}
           </Yazi>
         </View>
         <View style={styles.sag}>

@@ -28,10 +28,11 @@ UR = "src/sk/piyasa/sozlesme/uret.mjs"
 IE = "src/sk/bilgi/icerik/manip.icerik.json"
 IT = "src/sk/bilgi/icerik-tr/manip.icerik.tr.json"
 TE = "src/sk/terminal/dil/en.json"
+KY = "src/sk/terminal/SkKlavyeYuvasi.tsx"
 
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
-    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/piyasa/__tests__"],
+    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/piyasa/__tests__", "src/sk/terminal/__tests__/kok.test.tsx"],
     "piyasa": ["bash", "src/sk/piyasa/sozlesme/nobet.sh"],
     "ayna": ["node", "tools/sk-kabuk/bilgi-ayna.mjs", "--dogrula", "--server", ENV["SK_AYNA_SERVER"], "--ios", ENV["SK_AYNA_IOS"]],
 }
@@ -50,6 +51,11 @@ M = [
     ("C4 terminal sebep anahtarı sapar", PP, "'trial-ended': ['sk.terminal.sebep.trialEnded', 'trial ended'],",
      "'trial-ended': ['sk.terminal.sebep.legendLost', 'trial ended'],", ["jest"]),
     ("C5 terminal EN sebep metni sapar", TE, '"sk.terminal.sebep.trialEnded": "trial ended"', '"sk.terminal.sebep.trialEnded": "trial expired"', ["jest"]),
+    # ── aynı rol: terminal (pozisyon satırı + EQUIPPED KEYBOARD kartı) ──
+    ("R1 terminal satırı adı kaldıraçtan türetir (+0)", PP, "{pozisyon.keyboard?.name ?? klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}",
+     "{klavyeAdi(kademe(pozisyon.leverage) ?? 'standard')}", ["jest"]),
+    ("R2 klavye kartı sunucu adını yok sayar", KY, "{(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : pozisyon?.keyboard?.name) ?? klavyeAdi(kademe)}",
+     "{(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : null) ?? klavyeAdi(kademe)}", ["jest"]),
     # ── tip = Server sözleşmesi ──
     ("T1 sebep kümesi genişler", TP, "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended';",
      "export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost';", ["jest"]),

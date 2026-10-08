@@ -37,6 +37,7 @@ export const ISI_BOLENI = 5;
 export const SkKlavyeYuvasi: React.FC = () => {
   const r = rdl();
   const kaldiracKotasyon = useTerminal(s => s.emir.kaldirac);
+  const kotasyonKlavyesi = useTerminal(s => s.emir.kotasyon?.keyboard ?? null);
   const pozisyon = useTerminal(s => s.pozisyonlar.find((p): p is Sk1PozisyonDTO => p.rulesVersion === 'SK_1') ?? null);
   const { data: gold } = useUserItem(ITEM_CODES.GOLD);
   const kaldirac = kaldiracKotasyon ?? pozisyon?.leverage ?? null;
@@ -52,7 +53,8 @@ export const SkKlavyeYuvasi: React.FC = () => {
       </Satir>
       {pozisyon ? <IsiliSanat pozisyon={pozisyon} /> : <KlavyeSanati kademe={kademe} uyanik={kademe !== 'standard'} isi={0} />}
       <Yazi rol="satirMetni" renk={r.metin} tekSatir style={styles.kalin}>
-        {klavyeAdi(kademe)}
+        {/* KARAR 75 (b) aynı rol: sunucunun klavye özeti (artı dahil); yoksa kaldıraçtan türetilir. */}
+        {(kaldiracKotasyon !== null ? kotasyonKlavyesi?.name : pozisyon?.keyboard?.name) ?? klavyeAdi(kademe)}
       </Yazi>
       <Satir aralik={12}>
         <Satir aralik={4}>
