@@ -49,6 +49,7 @@ NOBETLER=(
   "tools/nobet/tr_yaratici.py"
   "tools/nobet/quest_serit.py"
   "tools/nobet/cekmece_kapi.py"
+  "tools/nobet/tr_pano.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"
