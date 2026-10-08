@@ -10,6 +10,7 @@
  *   `ZERO_LAW`     ← `ZeroLaw` sözlüğü (Extensions&Enums/ZeroLaw.swift)
  */
 import { kisaSayiMetni, tamSayiMetni, type SayiDili } from '../../sayi/sayi';
+import { SifirYasasi } from '../../sifir/sifir';
 
 // ── String(format:) ─────────────────────────────────────────────────────
 
@@ -75,12 +76,21 @@ export const kisaSayi = (n: number, dil: SayiDili): string => kisaSayiMetni(n, d
 
 // ── ZERO LAW (Doktrin 2. Kural) ─────────────────────────────────────────
 
-/** iOS `ZeroLaw` sözlüğü — iOS'ta da EN sabitlerdir (çevrilmez). */
-export const ZERO_LAW = { henuz: 'NOT YET', muhursuz: 'UNSEALED' } as const;
+/**
+ * iOS `ZeroLaw` sözlüğü — durum sözü, ekranın dilinde (KARAR 58 b · 61 a; tek kaynak
+ * `src/sk/sifir`, iOS'tan üretilir). Getter: dil değişince yeni söz.
+ */
+export const ZERO_LAW = {
+  get henuz(): string {
+    return SifirYasasi.notYet;
+  },
+  get muhursuz(): string {
+    return SifirYasasi.unsealed;
+  },
+};
 
 /** `ZeroLaw.rank` — sıra yoksa/0 ise kelime, varsa `#n`. */
-export const zeroSira = (sira: number | undefined): string =>
-  sira !== undefined && sira > 0 ? `#${sira}` : ZERO_LAW.muhursuz;
+export const zeroSira = (sira: number | undefined): string => SifirYasasi.rank(sira);
 
 /** `ZeroLaw.isWord` — ilk karakter rakam değilse kelimedir (punto düşer). */
 export const kelimeMi = (metin: string): boolean => !/^\d/.test(metin);

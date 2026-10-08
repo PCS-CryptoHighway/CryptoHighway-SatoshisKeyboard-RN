@@ -11,6 +11,7 @@
  *   · `TrueScale.exactAmount` — ilan edilen tutar asla kısaltılmaz, AŞAĞI yuvarlanır
  */
 import { t } from './dil';
+import { SifirYasasi } from '../../sifir/sifir';
 import { carpanMetni as sayiCarpanMetni, kisaSayiMetni, sayiMetni, type SayiDili } from '../../sayi/sayi';
 
 // ── Tarih ────────────────────────────────────────────────────────────────
@@ -93,25 +94,10 @@ export const DurustSeri = {
 };
 
 // ── ZeroLaw ──────────────────────────────────────────────────────────────
+// Sözler ve sayaç → metin TEK kaynaktan (`src/sk/sifir`, iOS'tan üretilir; EN/TR).
+// Getter'lar kopyalanırken korunur: dil değişince bir sonraki çizim yeni sözü basar.
 
-const SIFIR = {
-  dayOne: 'DAY ONE',
-  notYet: 'NOT YET',
-  unsealed: 'UNSEALED',
-  unmarked: 'UNMARKED',
-  unmeasured: 'UNMEASURED',
-  unknown: 'UNKNOWN',
-} as const;
-
-export const ZeroLaw = {
-  ...SIFIR,
-  toTarget: (hedef: number): string => `TO ${hedef}`,
-  days: (v: number): string => (v > 0 ? String(v) : SIFIR.dayOne),
-  count: (v: number, bos: string = SIFIR.notYet): string => (v > 0 ? String(v) : bos),
-  record: (v: number): string => (v > 0 ? String(v) : SIFIR.unmarked),
-  /** Swift `.rounded()` = en yakın, yarım sıfırdan uzağa; pozitifte `Math.round`. */
-  measure: (v: number): string => (v > 0 ? String(Math.round(v)) : SIFIR.unmeasured),
-  isWord: (metin: string): boolean => !/^[0-9]/.test(metin),
+const SESLER = {
   daysVoice: (v: number, isim: string = t('a11y.noun.dayStreak')): string =>
     v > 0 ? t('a11y.days.has', v, isim) : t('a11y.days.zero', isim),
   countVoice: (v: number, isim: string): string =>
@@ -121,6 +107,11 @@ export const ZeroLaw = {
   measureVoice: (v: number, isim: string): string =>
     v > 0 ? t('a11y.measure.has', isim, Math.round(v)) : t('a11y.measure.zero', isim),
 };
+
+export const ZeroLaw = Object.defineProperties(
+  { ...SESLER },
+  Object.getOwnPropertyDescriptors(SifirYasasi),
+) as typeof SESLER & typeof SifirYasasi;
 
 // ── StreakTier ───────────────────────────────────────────────────────────
 

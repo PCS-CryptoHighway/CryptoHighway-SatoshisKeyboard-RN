@@ -11,6 +11,7 @@
  */
 import { tamSayiMetni, type SayiDili } from '../../sayi/sayi';
 import { skDil } from '../../kabuk/dil';
+import { SifirYasasi } from '../../sifir/sifir';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 
@@ -38,14 +39,15 @@ export const tamSayi = (n: number, dil: SayiDili): string => tamSayiMetni(n, dil
 // ── ZERO LAW (iOS `ZeroLaw.swift`) — durum sözü, ekranın dilinde ─────────
 // iOS dil-rol (2026-10-07, KARAR 58 b · 61 a): sözlük bir DURUM SÖZÜDÜR, kazanılmış
 // ad değil → TR'de "HENÜZ DEĞİL" / "İŞARETSİZ". Eski "[K] çevrilmez" notu bu iki
-// KARAR'dan önceydi. Değerler `sozlesme/ayna.json` › `ios.sifir` ile test edilir.
-const durumSozu = (ingilizce: string, turkce: string): string => (skDil() === 'tr' ? turkce : ingilizce);
+// KARAR'dan önceydi. Sözler tek kaynaktan (`src/sk/sifir`, iOS'tan üretilir);
+// salon sözleşmesi ayrıca `sozlesme/ayna.json` › `ios.sifir` ile test eder.
+// `hedefe` = iOS `ZeroLaw.toTarget` (TR "HEDEF N"; eski tek dilli "TO N" düzeldi).
 export const SIFIR = {
   get isaretlenmedi(): string {
-    return durumSozu('UNMARKED', 'İŞARETSİZ');
+    return SifirYasasi.unmarked;
   },
   get henuzDegil(): string {
-    return durumSozu('NOT YET', 'HENÜZ DEĞİL');
+    return SifirYasasi.notYet;
   },
-  hedefe: (n: number) => `TO ${n}`,
+  hedefe: (n: number): string => SifirYasasi.toTarget(n),
 };

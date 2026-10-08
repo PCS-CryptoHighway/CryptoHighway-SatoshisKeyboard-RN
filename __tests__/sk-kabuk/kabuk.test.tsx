@@ -107,6 +107,23 @@ test('kök: beş sekme, üst çubuk, ray, Fun terminali (A-9 kökü; sahte ekran
   expect(var_(r, 'ch-terminal')).toBe(false);
 });
 
+test('üst çubuk seri 0: EN "DAY ONE" · TR "İLK GÜN" — durum sözü ekranın dilinde (R-durum, iOS ZeroLaw.dayOne)', async () => {
+  const yazilar = (r: ReactTestRenderer.ReactTestRenderer) =>
+    bul(r, 'sk-ust-bar')[0]
+      .findAll(n => (n.type as unknown) === 'Text')
+      .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join(''));
+  expect(yazilar(await kur())).toContain('DAY ONE');
+  const i18n = jest.requireMock('i18next') as { language: string };
+  i18n.language = 'tr';
+  try {
+    const r = await kur();
+    expect(yazilar(r)).toContain('İLK GÜN');
+    expect(yazilar(r)).not.toContain('DAY ONE');
+  } finally {
+    i18n.language = 'en';
+  }
+});
+
 test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yalnız `henuzYok` düşer', async () => {
   const r = await kur();
   expect(var_(r, 'sk-cip-TERMINAL')).toBe(true);

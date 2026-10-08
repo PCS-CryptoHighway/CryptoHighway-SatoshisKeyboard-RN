@@ -29,15 +29,13 @@ import { PaketSekmesi } from './PaketSekmesi';
 import { RehberModali } from './RehberModali';
 import { useVipDurumu } from './veri';
 import type { VipDurumu } from './sozlesme';
+import { SifirYasasi } from '../../sifir/sifir';
 
 const SEKME_ANAHTARI: Record<MagazaSekmesi, string> = {
   subscriptions: 'purchase.tab.subscriptions',
   gold: 'purchase.tab.gold',
   packs: 'purchase.tab.packs',
 };
-
-/** iOS `ZeroLaw.notYet` — sıfır sayı basılmaz; iOS'ta da çevrilmeyen sabit. */
-const ZERO_LAW_NOT_YET = 'NOT YET';
 
 export const MagazaEkrani: React.FC = () => {
   const t = useTema();
@@ -176,7 +174,7 @@ const VipKarti: React.FC<{ durum: VipDurumu; onPress: () => void }> = ({ durum, 
           </>
         ) : (
           <MYazi renk={r.solukIkincil} mono={[8, '700']}>
-            {omur > 0 ? mT('purchase.vip.lifetimeMax', kisaSayi(omur, magazaDili())) : mT('purchase.vip.lifetimeNone', ZERO_LAW_NOT_YET)}
+            {omur > 0 ? mT('purchase.vip.lifetimeMax', kisaSayi(omur, magazaDili())) : mT('purchase.vip.lifetimeNone', SifirYasasi.notYet)}
           </MYazi>
         )}
       </View>

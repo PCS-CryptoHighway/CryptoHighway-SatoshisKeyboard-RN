@@ -140,6 +140,22 @@ describe('STREAK HUB', () => {
     expect(metin(r, 'streak-drop')).toContain('0.00009%');
   });
 
+  it('TR: ZERO LAW durum sözleri Türkçe — İLK GÜN · HENÜZ DEĞİL · ÖLÇÜLMEDİ · İŞARETSİZ (R-durum, KARAR 58 b · 61 a)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
+      const r = await kur(ILERLEME_ROTALARI.streakHub);
+      expect(metin(r, 'streak-sayi')).toBe('İLK GÜN');
+      expect(metin(r, 'streak-zincir')).toContain('HENÜZ DEĞİL');
+      expect(metin(r, 'streak-efor')).toContain('ÖLÇÜLMEDİ');
+      expect(metin(r, 'streak-en-uzun')).toContain('İŞARETSİZ');
+      expect(metin(r, 'streak-rekora')).toContain('HENÜZ DEĞİL');
+      expect(metin(r)).not.toMatch(/DAY ONE|NOT YET|UNMEASURED|UNMARKED/);
+    } finally {
+      i18n.language = 'en';
+    }
+  });
   it('kırık seri: bayat sayaç BASILMAZ · THE ROAD kartı (düğmesiz) · rekora longest+1', async () => {
     const ucGunOnce = new Date(Date.now() - 3 * 86_400_000).toISOString();
     mockYanitlar['GET /intel/progress'] = {
@@ -213,6 +229,18 @@ describe('DAILY CHALLENGE', () => {
       mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
       const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
       expect(metin(r, 'gunluk-carpan')).toBe('0,5x');
+    } finally {
+      i18n.language = 'en';
+    }
+  });
+  it('TR: hedefsiz ilerleme "HENÜZ DEĞİL / 12" (R-durum)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+      mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
+      const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+      expect(metin(r, 'gunluk-ilerleme-sayi')).toBe('HENÜZ DEĞİL / 12');
     } finally {
       i18n.language = 'en';
     }

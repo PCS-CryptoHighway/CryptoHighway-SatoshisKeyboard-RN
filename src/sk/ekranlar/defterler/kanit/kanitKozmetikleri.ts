@@ -17,6 +17,7 @@
  * ⚠ React İÇE AKTARMAZ.
  */
 import type { SkYol } from '../../../kabuk/sozlesme';
+import { SifirYasasi } from '../../../sifir/sifir';
 import { gunYazisi, isoTarih } from '../ortak/bicim';
 import { dt, dtf } from '../ortak/metin';
 import { lt, ltf } from '../sicil/localizableAynasi';
@@ -312,12 +313,17 @@ export const kanitRaflari = (
 
 // ── Metin (iOS `KanitRafiView` yardımcıları) ─────────────────────────────
 
-/** iOS `ZeroLaw` sözlüğü — depo-geneli EN kanon damgası, ÇEVRİLMEZ (`verbatim:`). */
+/**
+ * iOS `ZeroLaw` sözlüğü — `verbatim:` damga ama söz ekranın dilinde (iOS dil-rol
+ * 10-07, KARAR 58 b · 61 a: `ZeroLaw.notYet` iki dilli). Tek kaynak `src/sk/sifir`.
+ */
 export const SIFIR_YASASI = {
-  notYet: 'NOT YET',
-  /** iOS `ZeroLaw.toTarget(_:)` — "0 / 3" yerine hedef. */
-  toTarget: (hedef: number) => `TO ${hedef}`,
-} as const;
+  get notYet(): string {
+    return SifirYasasi.notYet;
+  },
+  /** iOS `ZeroLaw.toTarget(_:)` — "0 / 3" yerine hedef (TR "HEDEF 3"). */
+  toTarget: (hedef: number): string => SifirYasasi.toTarget(hedef),
+};
 
 /**
  * Bir rafı besleyen okumanın hâli. `var` dışındaki iki hâlde sayaç SAYI

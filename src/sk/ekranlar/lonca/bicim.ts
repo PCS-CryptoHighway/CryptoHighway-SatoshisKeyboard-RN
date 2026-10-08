@@ -9,23 +9,23 @@
  * Saf fonksiyonlar; `__tests__/hesap.test.ts` iOS'un sınır değerleriyle ölçer.
  */
 import { kisaSayiMetni, type SayiDili } from '../../sayi/sayi';
+import { SifirYasasi as OrtakSifir } from '../../sifir/sifir';
 
-export const SifirYasasi = {
-  notYet: 'NOT YET',
-  unsealed: 'UNSEALED',
-  unknownTight: '—',
-  /** Değer yoksa "—"; `?? 0` YASAK (bir kart oyununda "bedava/güçsüz" iddiası olur). */
-  reported: (deger: number | null | undefined, eksik = '—'): string =>
-    deger === null || deger === undefined ? eksik : String(deger),
-  /** Sıra yoksa ya da 0 ise "UNSEALED"; varsa "#n". */
-  rank: (deger: number | null | undefined): string => (deger && deger > 0 ? `#${deger}` : 'UNSEALED'),
-  /**
-   * Kelime mi (punto küçülür) — iOS `ZeroLaw.isWord` BİREBİR: ilk karakter
-   * rakam değilse kelime. ⚠ "#3" de bu tanımla kelimedir (ilk karakter `#`);
-   * iOS sırayı küçük puntoyla çiziyor, Android aynısını yapar.
-   */
-  kelimeMi: (metin: string): boolean => !/^\d/.test(metin),
-};
+/**
+ * Sözler (NOT YET · UNSEALED …), `reported` ve `rank` TEK kaynaktan (`src/sk/sifir`,
+ * iOS'tan üretilir; EN/TR getter — kopyalanırken korunur). Loncanın eki: `kelimeMi`.
+ */
+export const SifirYasasi = Object.defineProperties(
+  {
+    /**
+     * Kelime mi (punto küçülür) — iOS `ZeroLaw.isWord` BİREBİR: ilk karakter
+     * rakam değilse kelime. ⚠ "#3" de bu tanımla kelimedir (ilk karakter `#`);
+     * iOS sırayı küçük puntoyla çiziyor, Android aynısını yapar.
+     */
+    kelimeMi: (metin: string): boolean => !/^\d/.test(metin),
+  },
+  Object.getOwnPropertyDescriptors(OrtakSifir),
+) as { kelimeMi: (metin: string) => boolean } & typeof OrtakSifir;
 
 /**
  * `formatToShortNumber` — kayıp/bakiye yolu (aşağı yuvarlar; "hiçbir

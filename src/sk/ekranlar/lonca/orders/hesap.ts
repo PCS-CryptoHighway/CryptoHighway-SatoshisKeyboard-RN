@@ -8,7 +8,7 @@
  * İngilizce cümleler iOS'ta da `Localizable`da DEĞİL, kodda sabit; aynen
  * taşındı (TR oyuncu iOS'ta da İngilizce görür — çeviri iOS'la birlikte gelir).
  */
-import { CANLI_ESIK_SN, defterSuresi, isoMs, kisaSayi } from '../bicim';
+import { CANLI_ESIK_SN, defterSuresi, isoMs, kisaSayi, SifirYasasi } from '../bicim';
 import { halk, halkBasligi } from '../kimlik';
 import { lonca } from '../dil';
 import type { OrderStanding, OrderVanguardItem } from '../servis/tipler';
@@ -118,9 +118,9 @@ export const vanguardKomsulari = (v: OrderVanguardItem[]): { ikon: 'yukari' | 'k
   return out;
 };
 
-/** "N / member" — sıfır basılmaz (ZERO LAW). */
+/** "N / member" — sıfır basılmaz (ZERO LAW; söz ekranın dilinde, "/ member" iOS'ta da sabit EN). */
 export const kisiBasiMetni = (perCapita: number): string =>
-  `${perCapita > 0 ? kisaSayi(perCapita, 'en') : 'NOT YET'} / member`;
+  `${perCapita > 0 ? kisaSayi(perCapita, 'en') : SifirYasasi.notYet} / member`;
 
 /** Per-capita çubuğunun oranı (iOS: `min(1, pc / max(1, maxPc))`). */
 export const cubukOrani = (perCapita: number, enYuksek: number): number =>

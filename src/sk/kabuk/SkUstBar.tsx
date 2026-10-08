@@ -19,10 +19,9 @@ import { his } from './his';
 import { useSkDurum } from './durum';
 import { useUstBarOzeti, type SkUstBarOzeti } from './ustBarOzeti';
 import { yolYurut } from './yol';
+import { SifirYasasi } from '../sifir/sifir';
 import type { SkDunyaAdi } from './sozlesme';
 
-/** iOS `ZeroLaw.dayOne` — BİLEREK ÇEVRİLMEZ: oyunun kendi mührü. */
-const DAY_ONE = 'DAY ONE';
 export const UST_BAR_YUKSEKLIGI = 48;
 
 type Props = { dunya: SkDunyaAdi };
@@ -74,7 +73,7 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
           <Deger metin={ozet.gold} etiket={skT('sk.birim.gold', 'gold')} renk={r.metin} onPress={() => git('wallet')} />
           <Deger metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />
           <Pressable
-            accessibilityLabel={ozet.seri > 0 ? `${ozet.seri}` : DAY_ONE}
+            accessibilityLabel={ozet.seri > 0 ? `${ozet.seri}` : SifirYasasi.dayOne}
             onPress={() => { his(); git('streakHub'); }}
             style={styles.seri}
           >
@@ -85,7 +84,7 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
                 <SkYazi rol="satirMetni" renk={r.metin} mono>{String(ozet.seri)}</SkYazi>
               </>
             ) : (
-              <SkYazi rol="satirMetni" renk={r.metin}>{DAY_ONE}</SkYazi>
+              <SkYazi rol="satirMetni" renk={r.metin}>{SifirYasasi.dayOne}</SkYazi>
             )}
           </Pressable>
         </ScrollView>

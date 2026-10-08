@@ -1,0 +1,38 @@
+{
+  "kaynak": {
+    "ref": "origin/sk",
+    "dosya": "CryptoHighway/Extensions&Enums/ZeroLaw.swift"
+  },
+  "sozluk": {
+    "dayOne": {
+      "en": "DAY ONE",
+      "tr": "İLK GÜN"
+    },
+    "notYet": {
+      "en": "NOT YET",
+      "tr": "HENÜZ DEĞİL"
+    },
+    "unsealed": {
+      "en": "UNSEALED",
+      "tr": "MÜHÜRSÜZ"
+    },
+    "unmarked": {
+      "en": "UNMARKED",
+      "tr": "İŞARETSİZ"
+    },
+    "unmeasured": {
+      "en": "UNMEASURED",
+      "tr": "ÖLÇÜLMEDİ"
+    },
+    "unknown": {
+      "en": "UNKNOWN",
+      "tr": "BİLİNMİYOR"
+    }
+  },
+  "toTarget": {
+    "en": "TO %d",
+    "tr": "HEDEF %d"
+  },
+  "dayOneTight": "D1",
+  "unknownTight": "—"
+}

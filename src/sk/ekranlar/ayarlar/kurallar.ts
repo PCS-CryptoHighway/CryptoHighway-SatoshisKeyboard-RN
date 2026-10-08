@@ -3,6 +3,7 @@
  * · `formatToShortNumber` (floor). RN'siz; test `kurallar.test.ts`.
  */
 import { kisaSayiMetni, type SayiDili } from '../../sayi/sayi';
+import { SifirYasasi } from '../../sifir/sifir';
 
 // ── Şifre (iOS `Components/Common/PasswordPolicy.swift`) ─────────────────
 // ASCII bilerek: sunucunun regex'leri `[a-z]` `[A-Z]` `\d` (gerekçe iOS'ta).
@@ -33,15 +34,11 @@ export const uyusmazlik = (yeni: string, tekrar: string): boolean => tekrar.leng
 
 // ── Sıfır yasası (iOS `Extensions&Enums/ZeroLaw.swift`) ──────────────────
 
-export const SIFIR = {
-  unsealed: 'UNSEALED',
-  unmarked: 'UNMARKED',
-  unmeasured: 'UNMEASURED',
-  unknownTight: '—',
-} as const;
+// Sözler tek kaynaktan (`src/sk/sifir`, iOS'tan üretilir; EN/TR getter).
+export const SIFIR = SifirYasasi;
 
 /** `ZeroLaw.rank(_:)` */
-export const sira = (v: number | null | undefined): string => (v != null && v > 0 ? `#${v}` : SIFIR.unsealed);
+export const sira = (v: number | null | undefined): string => SifirYasasi.rank(v);
 
 /** `ZeroLaw.count(formatted:empty:)` — sıfırdan farklı rakam yoksa kelime. */
 export const sayiYaDa = (metin: string, bos: string): string => (/[1-9]/.test(metin) ? metin : bos);
