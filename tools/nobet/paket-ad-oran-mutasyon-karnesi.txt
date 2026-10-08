@@ -1,0 +1,23 @@
+# paket_ad_oran mutasyon karnesi (RN Blok 120) — 2026-10-09 00:56 · SK_AYNA_IOS=../IOS-ayna-104 · Server b59befa4
+A1 kart başlığı DTO name: öldü (nobet=1, jest=1)
+A2 onay ilk satırı DTO name: öldü (nobet=1, jest=1)
+A3 sandık başlığı (hediye) DTO name: öldü (nobet=1, jest=1)
+A4 sandık başlığı (hediyesiz) DTO name: öldü (nobet=1, jest=1)
+A5 scroll yanlış anahtar: öldü (nobet=1, jest=1)
+A6 tanınmayan kimlik ham id: öldü (nobet=1, jest=1)
+O1 satır metni DTO label: öldü (nobet=1, jest=1)
+O2 a11y DTO label: öldü (nobet=1, jest=1)
+O3 oran anahtarı paket kimliksiz: öldü (nobet=1, jest=1)
+D1 TR ad Server'dan kaydı (EN ad): öldü (nobet=1, jest=1)
+D2 EN oran Server'dan kaydı: öldü (nobet=1, jest=1)
+D3 ayna iOS ≠ Server ayrışmasını yutuyor: öldü (jest=1)
+D4 ayna Server okunamazsa boş tablo: öldü (jest=1)
+D5 ayna oran önekini almıyor: öldü (jest=1)
+F1 forge ret cümlesi kopyası: öldü (nobet=1)
+F2 forge kodu blockerText'siz: öldü (nobet=1)
+F3 eski katalog cümlesi: öldü (nobet=1)
+L1 Legend gerekçesi kopyası: öldü (nobet=1)
+L2 /sk/legend reasonText'siz: öldü (nobet=1)
+
+TUTTU 19/19 · geçersiz 0
+ağaç: temiz
