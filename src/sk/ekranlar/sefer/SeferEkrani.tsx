@@ -138,7 +138,6 @@ const SeferKarti: React.FC<{ s: SeferSatiri }> = ({ s }) => {
           metin={toplanan === s.id ? m('sefer.slot.away') : m('sefer.claim')}
           renk={t.renk.brandCyan}
           rol="bolum"
-          hisTuru="medium"
           erisimEtiketi={tf('sefer.a11y.returned', p1xMetni(s.kirilim.toplamP1x, seciliParaDili()))}
           onPress={() => topla(s.id)}
         />
@@ -293,7 +292,6 @@ const BosDurum: React.FC = () => {
         testID="sefer-bos-lfa"
         metin={m('sefer.empty.cta')}
         renk={t.renk.brandCyan}
-        hisTuru="medium"
         onPress={() => yolYurut('lfaPlay', navigation)}
       />
     </Kart>

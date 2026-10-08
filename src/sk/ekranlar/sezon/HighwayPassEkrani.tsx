@@ -70,6 +70,7 @@ const premiumMagazasi = (navigation: NavigationProp<any>) => {
     baslik: sT('pass.unlockPremium', 'Unlock Premium Pass'),
     govde: sT('offer.fault.storeNotReady', "The store isn't ready yet. Try again in a moment."),
     ton: 'uyari',
+    his: 'uyari',
   });
 };
 

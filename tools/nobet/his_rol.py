@@ -110,13 +110,13 @@ R = [
     ("dovus-perfect-hit", "src/sk/ekranlar/salon/DovusSahnesi.tsx", r"his\(yargi === 'perfect' \? 'medium' : 'light'\)"),
     ("dovus-toren", "src/sk/ekranlar/salon/DovusSahnesi.tsx", r"his\(sonuc\.defeated \? 'rigid' : 'success'\);"),
     ("vitrin-kayit-success", "src/sk/ekranlar/salon/VitrinEkrani.tsx", r"his\('success'\)"),
-    ("vitrin-secim", "src/sk/ekranlar/salon/VitrinEkrani.tsx", r"his\('secim'\);\s*setSecili\("),
+    ("vitrin-secim", "src/sk/ekranlar/salon/VitrinEkrani.tsx", r"his\('secim'\);(\s*//[^\n]*)?\s*setSecili\("),
     ("onboarding-success", "src/sk/ekranlar/rehber/Onboarding.tsx", r"his\('success'\)"),
     # ayarlar
     ("sifre-success", "src/sk/ekranlar/ayarlar/SifreGuncelle.tsx", r"his\('success'\)"),
-    ("sifre-tusu-light", "src/sk/ekranlar/ayarlar/SifreGuncelle.tsx", r"onPress=\{\(\) => \{\s*his\(\);\s*degistir\(\);"),
+    ("sifre-tusu-light", "src/sk/ekranlar/ayarlar/SifreGuncelle.tsx", r"onPress=\{\(\) => \{\s*his\(\);(\s*//[^\n]*)?\s*degistir\(\);"),
     ("bildirim-hata-iki", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx", r"his\('hata'\)[\s\S]*his\('hata'\)"),
-    ("riza-light", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx", r"his\(\);\s*onayla\(\);"),
+    ("riza-light", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx", r"his\(\);(\s*//[^\n]*)?\s*onayla\(\);"),
     ("primer-sor-medium", "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx", r"birincil: true, his: 'medium', testID: 'ayar-bildirim-primer-sor'"),
     ("uyari-karti-yalniz-verilen", "src/sk/ekranlar/ayarlar/bilesenler.tsx", r"if \(d\.his\) his\(d\.his\);"),
     # ilerleme / lonca / sefer
@@ -141,7 +141,7 @@ R = [
 YOK = [
     ("manip-alarm-haptiksiz", "src/sk/piyasa/ManipulationEkrani.tsx", r"\bhis\("),
     ("sefer-medium-yok", "src/sk/ekranlar/sefer/SeferEkrani.tsx", r"hisTuru="),
-    ("gunluk-tahsil-medium-yok", "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx", r"hisTuru=\"medium\"\s*\n?\s*onPress=\{tahsil"),
+    ("gunluk-tahsil-medium-yok", "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx", r"testID=\"gunluk-tahsil\"\s*hisTuru="),
     ("uyari-karti-sabit-yok", "src/sk/ekranlar/ayarlar/bilesenler.tsx", r"his\(d\.birincil"),
 ]
 

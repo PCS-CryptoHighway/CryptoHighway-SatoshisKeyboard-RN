@@ -228,7 +228,6 @@ const TahsilDugmesi: React.FC<{ odul: number }> = ({ odul }) => {
     <View style={stiller.gap4PaddingTop4}>
       <Bas
         testID="gunluk-tahsil"
-        hisTuru="medium"
         disabled={ediliyor}
         onPress={() => {
           tahsilEt(uid).then(s => {

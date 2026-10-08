@@ -58,7 +58,7 @@ type SezonDeposu = {
   hepsiniTopla: () => Promise<void>;
 };
 
-const uyari = (kimlik: string, baslik: string, govde: string) => duyur({ kimlik, baslik, govde, ton: 'uyari' });
+const uyari = (kimlik: string, baslik: string, govde: string) => duyur({ kimlik, baslik, govde, ton: 'uyari', his: 'uyari' });
 
 /** Kademe atlaması + premium açılışı (iOS: önce premium, sonra kademe). */
 const sezonAnlariniDenetle = async (ev: SezonEvi) => {
@@ -72,6 +72,7 @@ const sezonAnlariniDenetle = async (ev: SezonEvi) => {
       baslik: sT('pass.unlocked.title', 'Premium Lane Unlocked'),
       govde: sT('pass.unlocked.sub', ''),
       ton: 'premium',
+      his: 'heavy', // iOS purchaseAscension rank 2 → isSupernova → .heavy
     });
   }
   const tier = ev.progress.tier;
@@ -85,6 +86,7 @@ const sezonAnlariniDenetle = async (ev: SezonEvi) => {
       baslik: sT('pass.notif.tierUp', 'Tier %d Reached', tier),
       govde: sT('pass.cer.plain', ''),
       ton: 'kutlama',
+      his: 'heavy', // iOS isMilestone: true → .heavy
     });
   }
 };
@@ -130,6 +132,7 @@ export const useSezonDeposu = create<SezonDeposu>((set, get) => ({
         baslik: sT('pass.claim.one', 'Tier %d Claimed', tier),
         govde: altin > 0 ? sT('pass.claim.gold', '+%@ Gold secured.', `${altin}`) : sT('pass.claim.plain', ''),
         ton: track === 'PREMIUM' || zirve ? 'premium' : 'kutlama',
+        his: zirve ? 'heavy' : 'success', // iOS milestone: isMax → .heavy, değilse .successPop
       });
       set({ yeniToplanan: kimlik });
       setTimeout(() => {
@@ -161,6 +164,7 @@ export const useSezonDeposu = create<SezonDeposu>((set, get) => ({
         baslik: sT('pass.claim.many', '%d Rewards Claimed', alinan.length),
         govde: toplam > 0 ? sT('pass.claim.manyGold', '+%@ Gold', `${toplam}`) : sT('pass.claim.manyPlain', ''),
         ton: 'premium',
+        his: 'heavy', // iOS milestone: true → .heavy
       });
       cuzdaniTazele();
     } else {
@@ -230,6 +234,7 @@ export const useVipDeposu = create<VipDeposu>((set, get) => ({
         baslik: sT('vip.rankUp.title', '%@ Unlocked', s.veri.tierName ?? 'VIP'),
         govde: sT('vip.rankUp.desc', ''),
         ton: 'premium',
+        his: 'heavy', // iOS VIPViewModel isMilestone: true → .heavy
       });
     }
   },

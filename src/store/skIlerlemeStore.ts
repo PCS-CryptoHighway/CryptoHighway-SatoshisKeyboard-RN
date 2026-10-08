@@ -75,11 +75,11 @@ export const useSkIlerleme = create<SkIlerlemeDurumu>((set, get) => ({
     set({ talepSuruyor: true, talepHatasi: undefined });
     const sonuc = await seriTalepEt(s.veri.claimDay);
     if (sonuc.tur === 'hata') {
-      fx.his('medium');
       set({ talepSuruyor: false, talepHatasi: sonuc.hata });
       return false;
     }
-    fx.his('success');
+    // iOS SKStreakKoku.talepEt: hata haptiksiz (`guard … else { return }`), başarı play(.success, haptic: .medium).
+    fx.sistem('success', 'medium');
     set({ sonTalep: sonuc.veri });
     yuzeyleriTazele();
     await get().yenile();

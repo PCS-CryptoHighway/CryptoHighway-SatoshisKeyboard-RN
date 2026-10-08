@@ -206,7 +206,7 @@ const CouncilSatiri: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) =>
     testID="sk-streak-council"
     accessibilityRole="button"
     onPress={() => {
-      his('medium');
+      his(); // iOS SKStreakKoku: hapticFeedback()
       git('council');
     }}
     style={stiller.council}
@@ -292,7 +292,7 @@ const AdimlarBitti: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) => 
       testID="sk-streak-adimlar-bitti-kapi"
       accessibilityRole="button"
       onPress={() => {
-        his('medium');
+        his(); // iOS SKStreakKoku: hapticFeedback()
         git('dailyQuests');
       }}
       style={stiller.kapi}
@@ -373,7 +373,7 @@ const ClaimSatiri: React.FC<P & { s: SeriDurumu }> = ({ r, s }) => {
           testID="sk-odul-duvari-streak"
           accessibilityRole="button"
           onPress={() => {
-            his('medium');
+            his(); // iOS SKOdulDuvari: hapticFeedback()
             hesapBaglaAc();
           }}
           style={[stiller.duvar, { borderColor: r('amber', '') }]}
@@ -633,7 +633,7 @@ const BildirimSatiri: React.FC<P & { izin: IzinDurumu | undefined; git: (y: SkYo
       <Pressable
         accessibilityRole="button"
         onPress={() => {
-          his('medium');
+          his(); // iOS SKStreakKoku: hapticFeedback()
           git('notificationsSettings');
         }}
         style={stiller.satir}

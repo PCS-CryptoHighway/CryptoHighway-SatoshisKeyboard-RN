@@ -105,6 +105,7 @@ export const useEtkinlikDetayi = (kod: string) => {
         baslik: sT('event.err.title', "The arena gate didn't open"),
         govde: sT('event.err.body', ''),
         ton: 'uyari',
+        his: 'uyari',
       });
       return;
     }

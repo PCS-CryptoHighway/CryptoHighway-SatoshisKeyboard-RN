@@ -376,7 +376,7 @@ export const DuyuruSeridi: React.FC = () => {
   const giris = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!duyuru) return;
-    his(duyuru.ton === 'uyari' ? 'light' : 'medium');
+    his(duyuru.his);
     giris.setValue(0);
     Animated.timing(giris, { toValue: 1, duration: 260, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
     const kimlik = duyuru.kimlik;

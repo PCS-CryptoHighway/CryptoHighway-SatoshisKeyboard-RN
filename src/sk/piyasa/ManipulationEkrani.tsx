@@ -8,12 +8,12 @@
  * bağlantı yoksa OFFLINE, bayrak kapalıysa "NOT OPEN ON THIS SERVER".
  *
  * Tazeleme: WS aboneliği yok (iOS ile aynı) → 5 sn yedek okuma, okumalar
- * ≤ 4 Hz. Yeni gerçek büyük işlem (alarm) → his; parçacık/ses A-5'in.
+ * ≤ 4 Hz. Yeni gerçek büyük işlem (alarm): iOS `alarmSahnesi` yalnız ses +
+ * parçacık çalar, haptik YOK (Blok 84) → RN'de his yok; ses/parçacık A-5'in.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useStore } from 'zustand';
-import { his } from '../kabuk/his';
 import { yolYurut } from '../kabuk/yol';
 import type { SkDunyaAdi } from '../kabuk/sozlesme';
 import { piyasaT } from './metin';
@@ -23,7 +23,6 @@ import { EkranCercevesi } from './EkranCercevesi';
 import { PDurum, PIkincilTus, PKart } from './parcalar';
 import { AlarmSeridi, BoardKarti, Bilet, DefterKarti, EnstrumanSeridi, PiyasaKarti, PozisyonlarKarti, SeritKarti } from './ManipKartlari';
 import {
-  alarmAnahtari,
   alarmBul,
   bosaltiyor,
   manipDeposuKur,
@@ -46,7 +45,6 @@ export const ManipulationEkrani: React.FC<Props> = ({ dunya, altPay, depo: veril
   const navigation = useNavigation<NavigationProp<any>>();
   const simdi = Date.now();
   const alarm = alarmBul(h.balinalar, simdi);
-  const anahtar = alarmAnahtari(alarm);
   const secili = seciliEnstruman(h);
 
   useEffect(() => {
@@ -61,13 +59,6 @@ export const ManipulationEkrani: React.FC<Props> = ({ dunya, altPay, depo: veril
       depo.getState().durdur();
     };
   }, [depo]);
-
-  // Yeni gerçek büyük işlem: his. İlk okumada sahne kurulmaz.
-  const sonAnahtar = useRef<string | null>(null);
-  useEffect(() => {
-    if (sonAnahtar.current !== null && anahtar && anahtar !== sonAnahtar.current) his('medium');
-    if (h.durum === 'hazir') sonAnahtar.current = anahtar;
-  }, [anahtar, h.durum]);
 
   return (
     <EkranCercevesi testID="sk-manip" baslik="MANIPULATION" dilAnahtari="sk.cip.manipulation" dunya={dunya} altPay={altPay}>

@@ -253,7 +253,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
         sebep={hataMetni('lansmanBitti')}
         yukleniyor={h.yukleniyor}
         bas={() => {
-          h.al().then(ok => ok && his('medium'));
+          h.al().then(ok => ok && his('success')); // iOS SKLaunchDetayi: haptic(.successPop)
         }}
       />
 
@@ -314,7 +314,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
                 sebep={hataMetni(d.creatorFees.claimedToday ? 'bugunTalepEdildi' : 'talepYok')}
                 yukleniyor={h.yukleniyor}
                 bas={() => {
-                  h.ucretTalepEt().then(n => n !== null && n > 0 && his('medium'));
+                  h.ucretTalepEt().then(n => n !== null && n > 0 && his('success')); // iOS: haptic(.successPop)
                 }}
               />
             </View>
@@ -464,7 +464,7 @@ export const LaunchFormu: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
         sebep={piyasaT('sk.m3.piyasa.form.eksik', 'NAME 2–24 · TICKER 2–8 FIRST')}
         yukleniyor={h.yukleniyor}
         bas={() => {
-          h.lansmanAc().then(ok => ok && his('medium'));
+          h.lansmanAc().then(ok => ok && his('success')); // iOS SKLaunchFormu: haptic(.successPop)
         }}
       />
     </PKart>

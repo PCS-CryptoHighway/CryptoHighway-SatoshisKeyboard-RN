@@ -66,7 +66,7 @@ export const ClashLobiEkrani: React.FC = () => {
   // Eşleşme dürtüsü gelince maça GEÇ — kuyruğa girmek zaten "beni maça sok" demektir.
   const eslesti = useCallback(
     (clashId: string) => {
-      his('medium');
+      his('success'); // iOS ClashLobbyView: playEnhanced(.win, haptic: .successPop)
       maca(clashId);
     },
     [maca],

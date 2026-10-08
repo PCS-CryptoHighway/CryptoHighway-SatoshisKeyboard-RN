@@ -17,6 +17,7 @@ import i18next from 'i18next';
 import { useTema, temaStili, type SkYaziRolu } from '../../tema';
 import type { Rdl } from '../../tema';
 import { his } from '../../kabuk/his';
+import type { HisTuru } from '../../fx/fx';
 
 type YaziProps = TextProps & {
   rol: SkYaziRolu;
@@ -172,7 +173,11 @@ export const AnahtarSatiri: React.FC<AnahtarProps> = ({ testID, baslik, alt, aci
   );
 };
 
-export type UyariDugmesi = { etiket: string; birincil?: boolean; testID: string; basildi: () => void };
+/**
+ * `his` yalnız verilirse çalar (Blok 84): iOS karşılıkları sistem `.alert`i —
+ * haptiksiz; tek istisna bildirim izni primer'ının CTA'sı (`.medium`).
+ */
+export type UyariDugmesi = { etiket: string; birincil?: boolean; his?: HisTuru; testID: string; basildi: () => void };
 
 /** Kart biçiminde uyarı (perde + kart + iki kapsül kapı). Perdeye dokunmak = ilk (ikincil) kapı. */
 export const UyariKarti: React.FC<{
@@ -197,7 +202,7 @@ export const UyariKarti: React.FC<{
                 testID={d.testID}
                 accessibilityRole="button"
                 onPress={() => {
-                  his(d.birincil ? 'medium' : 'light');
+                  if (d.his) his(d.his);
                   d.basildi();
                 }}
                 style={[s.dugme, d.birincil ? s.birincil : s.ikincil]}

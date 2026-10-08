@@ -14,6 +14,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { t, dilKodu } from './dil';
+import { fx } from '../../fx/fx';
 import { buyukHarf } from '../../harf/harf';
 import { isoCoz } from './kurallar';
 import {
@@ -233,6 +234,7 @@ export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
     const s = await gunlukTahsilEt();
     if (s.tur !== 'tamam') {
       set({ tahsilEdiliyor: false, hata: s.mesaj });
+      fx.sistem('error', 'uyari'); // iOS DailyChallengeViewModel: play(.error, haptic: .warning)
       return undefined;
     }
     set({ tahsilEdiliyor: false, sonuc: s.veri });

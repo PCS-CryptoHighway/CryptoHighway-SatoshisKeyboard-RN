@@ -141,7 +141,7 @@ export const BildirimAyarlari: React.FC = () => {
       kayit.current.kilitle();
       bekleyeniIptal();
       setKilitAcik(false);
-      his('medium');
+      his('hata'); // iOS: playEnhanced(ActionSound.error) + HapticManager.fire(.error)
       setHata({ tur: 'yukleme', baslik: aT('notif.prefs.loadFailTitle'), metin: hataMetni(e) });
     } finally {
       if (canli.current) setYukleniyor(false);
@@ -186,7 +186,7 @@ export const BildirimAyarlari: React.FC = () => {
       kayit.current.kilitle();
       bekleyeniIptal();
       setKilitAcik(false);
-      his('medium');
+      his('hata'); // iOS: playEnhanced(ActionSound.error) + HapticManager.fire(.error)
       setHata({ tur: 'kayit', baslik: aT('notif.prefs.saveFailTitle'), metin: hataMetni(e) });
       sunucudanYukle(false);
     }
@@ -337,7 +337,8 @@ export const BildirimAyarlari: React.FC = () => {
             kapat={() => setPrimer(false)}
             dugmeler={[
               { etiket: aT('common.notNow'), testID: 'ayar-bildirim-primer-simdi-degil', basildi: () => setPrimer(false) },
-              { etiket: aT('notifications.primer.cta'), birincil: true, testID: 'ayar-bildirim-primer-sor', basildi: primerOnay },
+              // iOS: "şimdi değil" his:[YOK] · CTA playEnhanced(.action, haptic: .medium)
+              { etiket: aT('notifications.primer.cta'), birincil: true, his: 'medium', testID: 'ayar-bildirim-primer-sor', basildi: primerOnay },
             ]}
           />
           <UyariKarti
@@ -485,7 +486,7 @@ const RizaKarti: React.FC<{
             accessibilityRole="button"
             disabled={yaziliyor}
             onPress={() => {
-              his('medium');
+              his(); // iOS MarketingConsentSheet: hapticFeedback()
               onayla();
             }}
             style={[stil.rizaDugme, { backgroundColor: t.renk.vurgu, borderRadius: t.olcu.dugmeKosesi }]}

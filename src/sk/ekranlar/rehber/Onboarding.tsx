@@ -229,7 +229,7 @@ export const Onboarding: React.FC<{ bitti?: () => void }> = ({ bitti }) => {
       his('light'); // iOS: SFX step + hafif haptik
       git(sayfa + 1);
     } else {
-      his('medium'); // iOS: SFX login + başarı haptiği
+      his('success'); // iOS: playEnhanced(.login, haptic: .successPop)
       huni('onboarding_done', { how: 'finish', ix: `${sayfa}` }, 'onboarding_done');
       bitir();
     }

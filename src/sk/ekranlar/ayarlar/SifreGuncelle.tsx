@@ -53,7 +53,7 @@ export const SifreGuncelle: React.FC = () => {
     setYukleniyor(true);
     try {
       await sifreyiDegistir(mevcut, yeni);
-      his('medium');
+      his('success'); // iOS UpdatePasswordView: playEnhanced(.win, haptic: .successPop)
       setKapanis({ tur: 'basari' });
     } catch (e) {
       setKapanis({ tur: 'hata', metin: hataMetni(toAppError(e)) });
@@ -97,7 +97,10 @@ export const SifreGuncelle: React.FC = () => {
               accessibilityRole="button"
               accessibilityState={{ disabled: kapali }}
               disabled={kapali}
-              onPress={degistir}
+              onPress={() => {
+                his(); // iOS CustomButton: hapticFeedback() → action()
+                degistir();
+              }}
               style={[stil.dugme, { borderRadius: t.olcu.dugmeKosesi, backgroundColor: kapali ? t.renk.vurgu10 : t.renk.vurgu }]}
             >
               <Yazi rol="dugme" renk={kapali ? 'soluk' : 'vurguUstu'} tekSatir>{aT('settings.password.title')}</Yazi>

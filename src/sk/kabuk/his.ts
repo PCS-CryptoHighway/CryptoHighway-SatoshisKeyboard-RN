@@ -11,6 +11,7 @@
  * Blok 79: argümansız çağrı iOS `hapticFeedback()` gibi `.light` (eskiden
  * `medium` basıyordu; üst çubuk 7 · alt navigatör · rehber 4 çağrı).
  */
-import { fx } from '../fx/fx';
+import { fx, type HisTuru } from '../fx/fx';
 
-export const his = (tur: 'light' | 'medium' | 'uyari' = 'light') => fx.his(tur);
+/** Blok 84: iOS'un bütün türleri (açık `'medium'` çağrıları iOS'a tek tek eşlendi — `tools/nobet/his_rol.py`). */
+export const his = (tur: HisTuru = 'light') => fx.his(tur);

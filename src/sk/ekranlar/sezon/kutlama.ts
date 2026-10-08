@@ -13,9 +13,15 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
+import type { HisTuru } from '../../fx/fx';
 
 export type DuyuruTonu = 'kutlama' | 'premium' | 'uyari';
-export type Duyuru = { kimlik: string; ust?: string; baslik: string; govde: string; ton: DuyuruTonu };
+/**
+ * `his` olaydan gelir, tondan türetilmez (Blok 84): iOS haptiği tören
+ * katmanında çalar — milestone/supernova `.heavy`, öteki kutlama
+ * `.successPop`, uyarı `HapticManager.fire(.warning)`; ton yalnız renktir.
+ */
+export type Duyuru = { kimlik: string; ust?: string; baslik: string; govde: string; ton: DuyuruTonu; his: HisTuru };
 
 type DuyuruDeposu = {
   duyuru?: Duyuru;

@@ -75,7 +75,7 @@ export const DurusOdasiEkrani: React.FC = () => {
               testID="salon-durus-kusan"
               accessibilityRole="button"
               onPress={() => {
-                if (useSecimler.getState().durusSec(odak, esyalar)) his('medium');
+                if (useSecimler.getState().durusSec(odak, esyalar)) his('success'); // iOS: playEnhanced(…, haptic: .successPop)
               }}
               style={({ pressed }) => [styles.kusan, { backgroundColor: vurgu }, pressed && styles.basili]}
             >

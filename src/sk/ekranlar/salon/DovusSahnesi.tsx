@@ -262,7 +262,7 @@ export const DovusSahnesi: React.FC<{ bout: KosuBasladi }> = ({ bout }) => {
       setSonYargi(yargi);
       if (yargi === 'whiff') {
         setKombo(0);
-        his('light');
+        his('soft'); // iOS: hapticFeedback(style: .soft)
       } else {
         setKombo(k => {
           const y = k + 1;
@@ -442,7 +442,8 @@ const Toren: React.FC<{ sonuc: KosuBitti; olaySayisi: number; enIyiKombo: number
   const tus = torenTusu(sonuc.defeated, sonuc.unlockedKata);
   const a = useArena.getState;
   useEffect(() => {
-    his('medium');
+    // iOS onAppear: yenilgi hapticFeedback(style: .rigid) · zafer haptic: .successPop
+    his(sonuc.defeated ? 'rigid' : 'success');
   }, [sonuc.defeated]);
   return (
     <View style={styles.toren}>

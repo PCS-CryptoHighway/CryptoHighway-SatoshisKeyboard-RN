@@ -57,8 +57,12 @@ export type SesAdaptoru = {
   /** iOS `playEnhanced(ActionSound)` · `play(SFX)`. */
   calEylem: (aile: SesAilesi, ses: EylemSesi | SistemSesi) => void;
 };
-/** iOS `HapticEvent` birebir: light · medium · heavy · successPop · warning · selectionChange. */
-export type HisTuru = 'light' | 'medium' | 'heavy' | 'success' | 'uyari' | 'secim';
+/**
+ * iOS `HapticEvent` birebir: light · medium · heavy · successPop · warning · selectionChange.
+ * Blok 84: + iOS `hapticFeedback(style: .rigid/.soft)` (yenilgi töreni · LFA çıkarma ·
+ * Dōjō whiff) ve `hata` = iOS `HapticManager.fire(.error)` (rigid + 80 ms sonra rigid).
+ */
+export type HisTuru = 'light' | 'medium' | 'heavy' | 'success' | 'uyari' | 'secim' | 'rigid' | 'soft' | 'hata';
 export type HisAdaptoru = { ad: string; tetikle: (tur: HisTuru) => void };
 
 /** Son çağrılar (en çok 64) — sessiz adaptörün dürüst kaydı ve testlerin ölçüsü. */
@@ -86,6 +90,8 @@ const HAPTIK_TURU = {
   success: 'notificationSuccess',
   uyari: 'notificationWarning',
   secim: 'selection',
+  rigid: 'rigid',
+  soft: 'soft',
 } as const;
 
 const HAPTIK_AYAR = { enableVibrateFallback: true, ignoreAndroidSystemSettings: false };
@@ -93,6 +99,16 @@ export const HAPTIK: HisAdaptoru = {
   ad: 'react-native-haptic-feedback',
   tetikle: tur => {
     try {
+      if (tur === 'hata') {
+        // iOS `HapticManager.fire(.error)`: rigid, 80 ms sonra ikinci rigid.
+        ReactNativeHapticFeedback.trigger('rigid', HAPTIK_AYAR);
+        setTimeout(() => {
+          try {
+            ReactNativeHapticFeedback.trigger('rigid', HAPTIK_AYAR);
+          } catch {}
+        }, 80);
+        return;
+      }
       ReactNativeHapticFeedback.trigger(HAPTIK_TURU[tur], HAPTIK_AYAR);
     } catch {}
   },

@@ -105,7 +105,7 @@ export const VitrinEkrani: React.FC = () => {
     }
     setVitrin(s.veri.items ?? []);
     setSecili((s.veri.items ?? []).map(i => i.id));
-    his('medium');
+    his('success'); // iOS ShowcaseManagement: playEnhanced(.win, haptic: .successPop)
     setKaydedildi(true);
   };
 
@@ -191,7 +191,7 @@ export const VitrinEkrani: React.FC = () => {
                 accessibilityHint={kapali ? salonT('showcase.limit.full') : ''}
                 disabled={kapali}
                 onPress={() => {
-                  his('light');
+                  his('secim'); // iOS: haptic: .selectionChange
                   setSecili(s => secimiDegistir(s, e.id, tavan));
                 }}
                 style={[styles.esyaSatiri, kapali && styles.kapali, { backgroundColor: sec ? alfa(r.brandCyan, 0.08) : alfa(r.metin, 0.03) }]}

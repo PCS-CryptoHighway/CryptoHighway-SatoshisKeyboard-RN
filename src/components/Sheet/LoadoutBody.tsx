@@ -186,7 +186,8 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
     (slot: number) => {
       unequipMutation.mutate(slot, {
         onSuccess: () => {
-          fx.his('medium');
+          // iOS LFAViewModel.unequipItem: HapticManager.fire(.rigid) — çıkarmak kazanım değil.
+          fx.his('rigid');
         },
       });
     },
