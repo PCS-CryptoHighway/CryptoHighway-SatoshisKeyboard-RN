@@ -89,7 +89,8 @@ describe('çözümleyici (iOS Decodable)', () => {
     expect(gunlukDonusTahsilCoz(TAHSIL)?.reward.items[0].level).toBe(1);
   });
   it('rewardEligible yok (eski sunucu) → kapı açık', () => {
-    const { rewardEligible: _yok, ...eski } = BUGUN;
+    const eski: Partial<typeof BUGUN> = { ...BUGUN };
+    delete eski.rewardEligible;
     expect(gunlukDonusEvCoz({ ...EV, today: eski })?.today?.rewardEligible).toBeUndefined();
   });
 });
