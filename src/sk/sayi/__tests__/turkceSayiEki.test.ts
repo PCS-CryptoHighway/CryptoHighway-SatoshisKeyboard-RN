@@ -2,7 +2,12 @@
  * TR SAYI EKİ TABLOSU — iOS `tools/i18n/tr_sayi_eki_probe.swift` (1c68141c, Blok 117; ilk hâli a97b2142, Blok 106) BİREBİR:
  * her satır canlı TR şablonu (ya da yapısı) + gerçek argüman → oyuncunun okuyacağı metin.
  * 85 + 1 (çoğul yolu) = 86 iddia (RN Blok 120: ondalık + -ki 22 satır, `fight.bout.answered` konumlu sıra 4 satır). Nöbet `tools/nobet/tr_sayi_eki.py` S1 bu dosyayı koşar ve sayar.
+ * RN Blok 126 ← iOS Blok 122 (ac30b063): `CANLI` = probe'un "Canlı şablonlar (Blok 122)" bölümü BİREBİR (78 satır) + çoğul
+ * yolu 3 satır → 163 + 3 = 166 iddia (iOS ile aynı). S6: RN TR tablolarındaki sayı+ekli HER şablon burada canlı dizesiyle
+ * ≥ 3 iddia / ≥ 2 ek biçimiyle koşar; `daily.claimDay` 1–28. Nöbet iOS probe'unu makineyle karşılaştırır (RN ⊇ iOS).
  */
+import * as fs from 'fs';
+import * as path from 'path';
 import { sayiEkiBicimle, ciktiyiDuzelt } from '../turkceSayiEki';
 
 type Iddia = [string, Array<string | number>, string, ('tr' | 'en')?];
@@ -107,6 +112,15 @@ const TABLO: Iddia[] = [
   ["%d'xyz", [3], "3'xyz"],
 ];
 
+// Canlı şablonlar (Blok 122): TR tablolarındaki sayı+ekli HER şablon BİREBİR (iOS probe aynası; nöbet S6).
+const CANLI: Iddia[] = [
+];
+
+/** Çoğul (stringsdict) yolu: [biçimlenmiş metin, canlı şablon, argüman, beklenen] — iOS `bakCogul`. */
+const COGUL: Array<[string, string, Array<string | number>, string]> = [
+    ["Pro yerini 12 gün tutuyor — Mayıs 2026'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ["Pro", 12, "Mayıs 2026"], "Pro yerini 12 gün tutuyor — Mayıs 2026'dan beri."],
+];
+
 /** RN ekleri (iOS tablosunun dışında; mutasyon E7 "yüzler bin okunur" iOS tablosunda yaşıyordu — yüzlük sayı yoktu). */
 const RN_EK: Iddia[] = [
     ["GÜN %d'İ AL", [100], "GÜN 100'Ü AL"],
@@ -114,19 +128,63 @@ const RN_EK: Iddia[] = [
     ["Tier %d'ye Ulaşıldı", [2000], "Tier 2000'e Ulaşıldı"],
 ];
 
+/** RN'nin canlı TR tabloları (`src/` altında `tr.json` · `*.tr.json`): sayı+ekli şablonlar [dosya, anahtar, değer] — nöbet S6 ile aynı süzgeç. */
+const SRC = path.resolve(__dirname, '../../..');
+const SAYI_EKI = /%(?:\d+\$)?[-+ 0#']*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j)?[@dDiuUxXoOfFeEgGcCsSpaA]['’][A-Za-zÇĞİÖŞÜçğıöşü]/;
+const EK_ISARETI = /['’]([A-Za-zÇĞİÖŞÜçğıöşü]+)/g;
+const trTablolari = (dizin: string): string[] =>
+  fs.readdirSync(dizin, { withFileTypes: true }).flatMap(g => {
+    const yol = path.join(dizin, g.name);
+    if (g.isDirectory()) return g.name === '__tests__' || g.name === 'node_modules' ? [] : trTablolari(yol);
+    return g.name === 'tr.json' || g.name.endsWith('.tr.json') ? [yol] : [];
+  });
+const duzlestir = (o: unknown, on: string, cikti: Array<[string, string]>): void => {
+  if (typeof o === 'string') cikti.push([on, o]);
+  else if (Array.isArray(o)) o.forEach((v, i) => duzlestir(v, `${on}[${i}]`, cikti));
+  else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => duzlestir(v, on ? `${on}.${k}` : k, cikti));
+};
+const CANLI_SABLONLAR: Array<[string, string, string]> = trTablolari(SRC).flatMap(dosya => {
+  const satirlar: Array<[string, string]> = [];
+  duzlestir(JSON.parse(fs.readFileSync(dosya, 'utf8')), '', satirlar);
+  return satirlar.filter(([, v]) => SAYI_EKI.test(v)).map(([k, v]): [string, string, string] => [path.relative(SRC, dosya), k, v]);
+});
+const satirlari = (sablon: string): Array<[Array<string | number>, string]> => [
+  ...[...TABLO, ...CANLI].filter(([s, , , dil = 'tr']) => s === sablon && dil === 'tr').map(([, a, b]): [Array<string | number>, string] => [a, b]),
+  ...COGUL.filter(([, s]) => s === sablon).map(([, , a, b]): [Array<string | number>, string] => [a, b]),
+];
+
 describe('TR sayı eki — iOS tablosu', () => {
   it.each(TABLO)('%s %j → %s', (sablon, args, beklenen, dil = 'tr') => {
+    expect(sayiEkiBicimle(sablon, args, dil)).toBe(beklenen);
+  });
+  it.each(CANLI)('canlı: %s %j → %s', (sablon, args, beklenen, dil = 'tr') => {
     expect(sayiEkiBicimle(sablon, args, dil)).toBe(beklenen);
   });
   it.each(RN_EK)('RN: %s %j → %s', (sablon, args, beklenen, dil = 'tr') => {
     expect(sayiEkiBicimle(sablon, args, dil)).toBe(beklenen);
   });
-  it('çoğul yolu: biçim nesnesi bozulmasın diye ek biçimlenmiş metinde düzeltilir', () => {
-    expect(
-      ciktiyiDuzelt("Pro yerini 12 gün tutuyor — Mayıs 2026'den beri.", "%1$@ yerini %2$#@days@ tutuyor — %3$@'den beri.", ['Pro', 12, 'Mayıs 2026'], 'tr'),
-    ).toBe("Pro yerini 12 gün tutuyor — Mayıs 2026'dan beri.");
+  it.each(COGUL)('çoğul yolu: biçim nesnesi bozulmasın diye ek biçimlenmiş metinde düzeltilir — %s', (metin, sablon, args, beklenen) => {
+    expect(ciktiyiDuzelt(metin, sablon, args, 'tr')).toBe(beklenen);
   });
-  it('tablo boyu iOS ile aynı (85 + çoğul = 86; iOS 1c68141c probe)', () => {
-    expect(TABLO.length).toBe(85);
+  it('tablo boyu iOS ile aynı (163 + çoğul 3 = 166; iOS ac30b063 probe)', () => {
+    expect(TABLO.length + CANLI.length).toBe(163);
+    expect(COGUL.length).toBe(3);
+  });
+});
+
+describe('TR sayı eki — S6 canlı şablon (RN Blok 126 ← iOS Blok 122)', () => {
+  it('vakum: RN TR tablolarında ≥ 10 sayı+ekli şablon', () => {
+    expect(CANLI_SABLONLAR.length).toBeGreaterThanOrEqual(10);
+  });
+  it.each(CANLI_SABLONLAR)('%s · %s: canlı dize tabloda birebir, ≥ 3 iddia, ≥ 2 ek biçimi', (_dosya, anahtar, canli) => {
+    const satir = satirlari(canli);
+    expect(satir.length).toBeGreaterThanOrEqual(anahtar === 'daily.claimDay' ? 28 : 3);
+    expect(new Set(satir.map(([, b]) => [...b.matchAll(EK_ISARETI)].map(m => m[1]).join('|'))).size).toBeGreaterThanOrEqual(2);
+    for (const [args, beklenen] of satir) expect(sayiEkiBicimle(canli, args, 'tr')).toBe(beklenen);
+  });
+  it('daily.claimDay: Daily Return döngüsünün 28 gününün hepsi canlı dizeyle', () => {
+    const canli = CANLI_SABLONLAR.find(([, k]) => k === 'daily.claimDay')?.[2] ?? '';
+    const gunler = new Set(satirlari(canli).map(([a]) => a[0]));
+    expect(Array.from({ length: 28 }, (_, i) => i + 1).filter(g => !gunler.has(g))).toEqual([]);
   });
 });
