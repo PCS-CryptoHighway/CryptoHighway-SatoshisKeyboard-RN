@@ -1,21 +1,22 @@
-import i18n from '../../../../../localization/i18n';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { ITrades } from '../../../../../services/market/market.types';
 import { formatSmartPrice } from '../../../../../utils/formatter';
 import { formatNumberShort } from '../../../../../utils/price';
 import { seciliParaDili, yuzdeSabit } from '../../../../../sk/sayi/sayi';
 
-const closeReasonLabel = (reason: string): string => {
+const closeReasonLabel = (reason: string, t: TFunction): string => {
   switch (reason) {
     case 'MANUAL':
-      return i18n.t('tradeCards.closeReasons.manual');
+      return t('tradeCards.closeReasons.manual');
     case 'LIQUIDATION':
-      return i18n.t('tradeCards.closeReasons.liquidation');
+      return t('tradeCards.closeReasons.liquidation');
     case 'STOP_LOSS':
-      return i18n.t('tradeCards.closeReasons.stopLoss');
+      return t('tradeCards.closeReasons.stopLoss');
     case 'TAKE_PROFIT':
-      return i18n.t('tradeCards.closeReasons.takeProfit');
+      return t('tradeCards.closeReasons.takeProfit');
     default:
       return reason;
   }
@@ -23,12 +24,13 @@ const closeReasonLabel = (reason: string): string => {
 
 export function useHistoryCard(id: string) {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
 
   const trade = useMemo(() => {
     const data = queryClient.getQueryData<any>(['market-feed', 'trades']);
     if (!data?.pages) return null;
     for (const page of data.pages) {
-      const found = page.data?.find((t: ITrades) => t.id === id);
+      const found = page.data?.find((islem: ITrades) => islem.id === id);
       if (found) return found as ITrades;
     }
     return null;
@@ -51,10 +53,10 @@ export function useHistoryCard(id: string) {
       size: '$' + formatNumberShort(trade.sizeUsd),
       pnlUsd: `${isProfit ? '+' : ''}$${formatSmartPrice(Math.abs(pnl))}`,
       pnlPercent: `${isProfit ? '+' : ''}${yuzdeSabit(Math.abs(pnlPercent), dil)}`,
-      closeReason: closeReasonLabel(trade.closeReason),
+      closeReason: closeReasonLabel(trade.closeReason, t),
       isProfit,
     };
-  }, [trade, dil, i18n.language]);
+  }, [trade, dil, t]);
 
   return {
     trade,
