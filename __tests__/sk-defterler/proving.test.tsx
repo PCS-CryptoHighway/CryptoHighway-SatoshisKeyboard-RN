@@ -216,9 +216,9 @@ describe('oran olduğu gibi; % yeri ve ayraç dilden (KARAR 52 i)', () => {
     ['100.0000', '100%', '%100'],
     ['25', '25%', '%25'],
     ['0.5000', '0.5%', '%0,5'],
-  ])('%s → %s · %s', (ham, en, tr) => {
-    expect(oranYazisi(ham, 'en')).toBe(en);
-    expect(oranYazisi(ham, 'tr')).toBe(tr);
+  ])('%s → %s · %s', (ham, beklenenEn, beklenenTr) => {
+    expect(oranYazisi(ham, 'en')).toBe(beklenenEn);
+    expect(oranYazisi(ham, 'tr')).toBe(beklenenTr);
   });
 });
 
