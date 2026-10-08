@@ -13,6 +13,22 @@ M12 seri basış ölçeği yok: öldü (nobet=1)
 M13 seri ikonu düşer: öldü (nobet=1)
 M14 seri his düşer: öldü (nobet=1)
 M15 seri ok düşer: öldü (nobet=1)
+M16 DTO alanı taşınmaz: öldü (jest=1)
+M17 tip yanlışında yanıt düşmez: öldü (jest=1)
+M18 toplanabilir kapıyı yok sayar: öldü (nobet=1, jest=1)
+M19 bağlama gerekli eski sunucuda da: öldü (nobet=1, jest=1)
+M20 CLAIM yerine duvar dalı düşer: öldü (nobet=1, jest=1)
+M21 erken duvar düşer: öldü (nobet=1, jest=1)
+M22 bağlanınca durum okunmaz: öldü (nobet=1)
+M23 ortak duvar his düşer: öldü (nobet=1, jest=1)
+M24 ortak duvar sheet açmaz: öldü (nobet=1, jest=1)
+M25 ortak duvar medium: öldü (nobet=1, jest=1)
+M26 ortak duvar elle metin: öldü (nobet=1, jest=1)
+M27 ortak duvar basış 0.97: öldü (nobet=1)
+M28 ortak duvar ikonu düşer: öldü (nobet=1)
+M29 ortak duvar ok düşer: öldü (nobet=1)
+M30 ortak duvar çerçeve %30: öldü (nobet=1)
+M31 ortak duvar rolsüz: öldü (nobet=1)
 
-TUTTU 15/15 · geçersiz 0
+TUTTU 31/31 · geçersiz 0
 ağaç: temiz

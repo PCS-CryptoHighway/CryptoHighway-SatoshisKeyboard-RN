@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Ödül duvarı + HighwayPass misafir kartı mutasyon koşusu (RN-hp-misafir, Blok 94; elle koşulur, nöbet değil).
+"""Ödül duvarı + HighwayPass misafir kartı mutasyon koşusu (RN-hp-misafir, Blok 94; + Daily Challenge Blok 97; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `nobet` = `tools/nobet/odul_duvari.py` (iOS eee94bd6 kaynağı + RN rolü)
-  `jest`  = sezon ekranları + görev şeridi + seri ekranı testleri
+  `jest`  = sezon ekranları + görev şeridi + seri ekranı + ilerleme (Daily Challenge) testleri
 Dosya her durumda geri yazılır.
 """
 import os
@@ -17,12 +17,16 @@ KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=Tru
 HP = "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx"
 QS = "src/screens/ActivityScreen/components/QuestStrip/index.tsx"
 SS = "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx"
+TP = "src/sk/ekranlar/ilerleme/tipler.ts"
+GG = "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx"
+OD = "src/sk/hesap/SkOdulDuvari.tsx"
+DUVAR = '<SkOdulDuvari kaynak="daily_challenge" ac={hesapBaglaAc} />'
 
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
     "nobet": ["python3", "tools/nobet/odul_duvari.py"],
     "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/ekranlar/sezon/__tests__/ekranlar.test.tsx",
-             "__tests__/quest-serit", "__tests__/sk-streak"],
+             "__tests__/quest-serit", "__tests__/sk-streak", "src/sk/ekranlar/ilerleme/__tests__"],
 }
 
 M = [
@@ -46,6 +50,23 @@ M = [
     ("M13 seri ikonu düşer", SS, "          <SezonIkon ad=\"person.crop.circle.badge.exclamationmark\" boy={14} renk={r('amber', '')} />\n", "", ["nobet"]),
     ("M14 seri his düşer", SS, "            his(); // iOS SKOdulDuvari: hapticFeedback()\n            hesapBaglaAc();", "            hesapBaglaAc();", ["nobet"]),
     ("M15 seri ok düşer", SS, "          <IlerlemeIkon ad=\"chevron.right\" boy={10} renk={r('amber', '')} />\n        </Pressable>", "        </Pressable>", ["nobet"]),
+    # ── Daily Challenge (iOS DailyChallengeView SKOdulDuvari "daily_challenge", Blok 97) ──
+    ("M16 DTO alanı taşınmaz", TP, "    ...(uygun !== undefined ? { rewardEligible: uygun } : {}),\n", "", ["jest"]),
+    ("M17 tip yanlışında yanıt düşmez", TP, "const uygun = istege(v.rewardEligible, mantik);", "const uygun = istege(v.rewardEligible, mantik) ?? undefined;", ["jest"]),
+    ("M18 toplanabilir kapıyı yok sayar", TP, "d.hasMet && !d.claimed && d.rewardEligible !== false;", "d.hasMet && !d.claimed;", ["nobet", "jest"]),
+    ("M19 bağlama gerekli eski sunucuda da", TP, "d.hasMet && !d.claimed && d.rewardEligible === false;", "d.hasMet && !d.claimed && d.rewardEligible !== true;", ["nobet", "jest"]),
+    ("M20 CLAIM yerine duvar dalı düşer", GG, "          ) : gunlukBaglamaGerekli(durum) ? (\n            " + DUVAR + "\n", "", ["nobet", "jest"]),
+    ("M21 erken duvar düşer", GG, "              {durum.rewardEligible === false ? " + DUVAR + " : null}\n", "", ["nobet", "jest"]),
+    ("M22 bağlanınca durum okunmaz", GG, "          hesapBaglaKapat();\n          durumOku();\n", "          hesapBaglaKapat();\n", ["nobet"]),
+    ("M23 ortak duvar his düşer", OD, "        his('light'); // iOS SKOdulDuvari: hapticFeedback()\n", "", ["nobet", "jest"]),
+    ("M24 ortak duvar sheet açmaz", OD, "        ac();\n", "", ["nobet", "jest"]),
+    ("M25 ortak duvar medium", OD, "        his('light'); //", "        his('medium'); //", ["nobet", "jest"]),
+    ("M26 ortak duvar elle metin", OD, "{tT('sk.terminal.hata.hesapBagla')}", "{'Link your account to collect.'}", ["nobet", "jest"]),
+    ("M27 ortak duvar basış 0.97", OD, "pressed ? 0.95 : 1", "pressed ? 0.97 : 1", ["nobet"]),
+    ("M28 ortak duvar ikonu düşer", OD, '      <SezonIkon ad="person.crop.circle.badge.exclamationmark" boy={14} renk={amber} />\n', "", ["nobet"]),
+    ("M29 ortak duvar ok düşer", OD, '      <SezonIkon ad="chevron.right" boy={10} renk={amber} />\n', "", ["nobet"]),
+    ("M30 ortak duvar çerçeve %30", OD, "saydam(amber, 0.6)", "saydam(amber, 0.3)", ["nobet"]),
+    ("M31 ortak duvar rolsüz", OD, '      accessibilityRole="button"\n', "", ["nobet"]),
 ]
 
 
