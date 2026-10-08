@@ -12,7 +12,8 @@ import { Icon } from '../Icon';
 import { COLORS } from '../../theme/colors';
 const ClickerButton = () => {
   const { theme } = useTheme();
-  const click = useLFAStore(state => state.click);
+  // Dokunuş → `lfa:action` Normal (+1 iyimser; sunucu durumu ezer).
+  const sendNormal = useLFAStore(state => state.sendNormal);
 
   // Glow calculation
   const buttonRadius = horizontalScale(21); // 42 / 2
@@ -53,7 +54,7 @@ const ClickerButton = () => {
       <TouchableOpacity
         style={[styles.centerButton]}
         activeOpacity={0.8}
-        onPress={() => click()}
+        onPress={sendNormal}
       >
         <Icon name="lfa-button" />
       </TouchableOpacity>

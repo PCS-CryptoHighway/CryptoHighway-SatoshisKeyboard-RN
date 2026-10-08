@@ -6,6 +6,4 @@ export { default as LaserOrbit } from './LaserOrbit';
 export { default as FloatingText } from './FloatingText';
 export { default as OverloadButton } from './OverloadButton';
 export { default as UpgradeModal } from './UpgradeModal';
-export { default as OverloadValueText } from './OverloadValueText';
 export { default as AnimatedComboText } from './AnimatedComboText';
-export { default as AnimatedOverloadText } from './AnimatedOverloadText';

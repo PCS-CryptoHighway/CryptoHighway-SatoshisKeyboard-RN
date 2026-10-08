@@ -13,7 +13,7 @@ import Animated, {
 import LinearGradient from 'react-native-linear-gradient';
 import MaskedView from '@react-native-masked-view/masked-view';
 import { useTranslation } from 'react-i18next';
-import { useLFAStore } from '../../store/LFA/LFAStore';
+import { selectCombo, useLFAStore } from '../../store/LFA/LFAStore';
 import { COLORS } from '../../theme/colors';
 import {
   horizontalScale,
@@ -71,8 +71,9 @@ const CornerBracket = ({
 // ── Main Component ───────────────────────────────────────────
 const MRBox = () => {
   const { t } = useTranslation();
-  const combo = useLFAStore(state => state.combo);
-  const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
+  // Combo SUNUCUDAN (`rawCombo`); faz vurgusu sunucunun Omegatsu bayrağı.
+  const combo = useLFAStore(selectCombo);
+  const isOnegetsuActive = useLFAStore(state => state.isOmegatsuActive);
 
   // Track direction
   const prevComboRef = useRef(combo);

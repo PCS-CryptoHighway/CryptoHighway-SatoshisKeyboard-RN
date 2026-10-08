@@ -27,7 +27,6 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ goBack: jest.fn(), navigate: jest.fn() }) }));
 jest.mock('../../src/components/BackHeader', () => 'BackHeader');
 jest.mock('../../src/components/LFA/LFA', () => 'LFA');
-jest.mock('../../src/hook/LFA/useAutoClaimOnLeave', () => ({ useAutoClaimOnLeave: () => undefined }));
 
 import LFAMiniScreen from '../../src/screens/LFAMiniScreen';
 import ProPlaceholderScreen from '../../src/screens/ProPlaceholderScreen';
@@ -70,7 +69,7 @@ describe('CH ekranları seçili dilde çizilir', () => {
     mockDil.language = 'tr';
     const tr = metinler(<LFAMiniScreen />).join('\n');
     expect(tr).toContain('📖 LFA Mini — Nasıl Oynanır?');
-    expect(tr).toContain('Tıkla, kombo biriktir, ⚡ ile claim et ve sanal $ kazan.');
+    expect(tr).toContain('Dokun, kombo biriktir, ⚡ Ultimate yap; sanal $\'ı sunucu öder.');
   });
 
   it('Pro yer tutucu: EN "Pro Mode · Coming Soon", TR "Pro Mod · Yakında"', () => {

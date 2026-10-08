@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import { View, StyleSheet, Modal, Pressable, Dimensions } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -14,9 +14,8 @@ import Animated, {
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { Icon } from '../Icon';
 import { useLFAStore } from '../../store/LFA/LFAStore';
-import { useLFASubmit } from '../../hook/LFA/lfa.hook';
+import { LFA_SABITLERI } from '../../store/LFA/lfaSabitleri';
 import { moderateScale, verticalScale } from '../../utils/metrics';
-import { calculateMR } from './calculateMR'; // <-- YENİ IMPORT
 
 const { height: SCREEN_HEIGHT, width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -70,22 +69,17 @@ const MugetsuExplosionCircle = ({ delay }: { delay: number }) => {
 const AnimatedView = Animated.createAnimatedComponent(View);
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const OVERLAY_DURATION = 3700;
+// Server `OMEGATSU_PHASE_MS` — faz süresi sunucunun; sonuç `lfa:omegatsu_result` ile gelir.
+const OVERLAY_DURATION = LFA_SABITLERI.OMEGATSU_PHASE_MS;
 const GLOW_COLOR = '#FFFFFF';
 
 const OnegetsuIndicator = () => {
-  const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
+  // 🌙 yanar = Ultimate'ten sonraki 1,9 sn Omegatsu penceresi (iOS `canOmegatsu`).
+  const isOnegetsuActive = useLFAStore(state => state.canOmegatsu);
+  const showOverlay = useLFAStore(state => state.isOverlayVisible);
+  const sendOmegatsu = useLFAStore(state => state.sendOmegatsu);
+  const recordOmegatsuTap = useLFAStore(state => state.recordOmegatsuTap);
   const hapticIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  // Submit Hook'u
-  const { mutate: submitScore } = useLFASubmit();
-
-  const [showOverlay, setShowOverlay] = useState(false);
-
-  // Tıklama Sayacı
-  const clickCountRef = useRef(0);
-  // Zaman Damgaları (MR hesabı için)
-  const timestampsRef = useRef<number[]>([]);
 
   const lineHeight = useSharedValue(0);
   const lineOpacity = useSharedValue(0);
@@ -222,11 +216,9 @@ const OnegetsuIndicator = () => {
   const handleIndicatorPress = useCallback(() => {
     if (!isOnegetsuActive) return;
 
-    // Resetleme işlemleri
-    clickCountRef.current = 0;
-    timestampsRef.current = []; // Array'i temizle
-
-    setShowOverlay(true);
+    // Omegatsu SUNUCUDA başlar; overlay store'dan açılır, sonuç (skor · peak APS ·
+    // drop) `lfa:omegatsu_result` ile gelince ya da 4 sn yedekle kapanır.
+    sendOmegatsu();
 
     ReactNativeHapticFeedback.trigger('impactHeavy', hapticOptions);
 
@@ -237,35 +229,15 @@ const OnegetsuIndicator = () => {
       duration: OVERLAY_DURATION,
       easing: Easing.linear,
     });
-
-    // Oyun bittiğinde çalışacak kısım
-    setTimeout(() => {
-      setShowOverlay(false);
-
-      // Eğer kullanıcı hiç tıklamazsa boş yere istek atma
-      if (clickCountRef.current > 0) {
-        // 1. MR Hesapla
-        const calculatedMR = calculateMR(timestampsRef.current);
-
-        // 2. Score ve MR ile birlikte sunucuya gönder
-        submitScore({
-          score: clickCountRef.current,
-          mr: calculatedMR,
-        });
-      }
-    }, OVERLAY_DURATION);
-  }, [isOnegetsuActive, triggerSlash, submitScore]);
+  }, [isOnegetsuActive, sendOmegatsu, triggerSlash, overlayOpacity]);
 
   const handleOverlayPress = useCallback(() => {
-    // 1. Tıklamayı say
-    clickCountRef.current += 1;
-
-    // 2. Zaman damgasını kaydet
-    timestampsRef.current.push(Date.now());
+    // Faz içi dokunuş sunucuya gider (Normal, fazda ×10); skor ve MR orada sayılır.
+    recordOmegatsuTap();
 
     ReactNativeHapticFeedback.trigger('impactLight', hapticOptions);
     triggerSlash();
-  }, [triggerSlash]);
+  }, [recordOmegatsuTap, triggerSlash]);
 
   const containerAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: shakeX.value }],

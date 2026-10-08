@@ -10,7 +10,7 @@ import Animated, {
 import { useStyles } from './styles';
 import LFA from '../../../../components/LFA/LFA';
 import { useTranslation } from 'react-i18next';
-import { useLFAStore } from '../../../../store/LFA/LFAStore';
+import { selectCombo, useLFAStore } from '../../../../store/LFA/LFAStore';
 import { useRenk, useSkIcinde } from '../../../../sk/ekran/tema';
 import { SkBilgiDugmesi } from '../../../../sk/bilgi/SkBilgiDugmesi';
 import { K } from '../../../../sk/ekran/klasik';
@@ -21,7 +21,7 @@ const LfaCard = () => {
   const sk = useSkIcinde();
   const styles = useStyles();
   const { t } = useTranslation();
-  const combo = useLFAStore(state => state.combo);
+  const combo = useLFAStore(selectCombo); // sunucu combo'su (KARAR 73)
   const clickCount = useLFAStore(state => state.clickCount);
 
   const scale = useSharedValue(1);

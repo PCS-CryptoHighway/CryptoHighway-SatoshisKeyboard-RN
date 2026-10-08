@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { createUILogger } from '../utils/logger';
 import { PnLFeedHandler } from '../components/PnLFeedHandler';
 import { PositionsFeedHandler } from '../components/PositionsFeedHandler';
+import LfaSoketKoprusu from '../components/LFA/LfaSoketKoprusu';
 import DynamicIslandNotification from '../components/DynamicIslandNotification';
 import { useAppInfo } from '../hook/app.hook';
 import { useAppStore } from '../store/appStore';
@@ -107,6 +108,7 @@ export default function AppNavigator() {
         <DynamicIslandNotification />
         <PnLFeedHandler />
         <PositionsFeedHandler />
+        <LfaSoketKoprusu />
         <NavigationContainer
           ref={navigationRef}
           theme={appNavigationTheme}

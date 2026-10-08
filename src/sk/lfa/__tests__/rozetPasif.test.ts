@@ -144,10 +144,15 @@ describe('D8 — passive_not_owned', () => {
   });
 });
 
-describe('KARAR 66 — istemci sanal $ ödemesini çarpmaz', () => {
-  it('Ultimate Master lvl 10 kuşanılıyken claim ham combo döner', () => {
-    useLFAStore.setState({ combo: 10_000, equippedItems: { [ITEM_CODES.ULTIMATE_MASTER]: 10 } } as never);
-    expect(useLFAStore.getState().claim()).toBe(10_000);
-    expect(useLFAStore.getState().combo).toBe(0);
+describe('KARAR 66 → 73 — istemci sanal $ hesaplamaz, Ultimate sunucuya gider', () => {
+  it('Ultimate Master lvl 10 kuşanılıyken ⚡ yalnız `Ultimate` eylemini yollar; tutar yok', () => {
+    const giden: string[] = [];
+    useLFAStore.getState().bagla(a => giden.push(a));
+    useLFAStore.setState({ rawCombo: '10000', canUltimate: true, equippedItems: { [ITEM_CODES.ULTIMATE_MASTER]: 10 } });
+    useLFAStore.getState().sendUltimate();
+    expect(giden).toEqual(['Ultimate']);
+    expect('claim' in useLFAStore.getState()).toBe(false);
+    expect(useLFAStore.getState().lastP1xEarned).toBe('0'); // ödeme yalnız sunucudan
+    useLFAStore.getState().bagla(null);
   });
 });

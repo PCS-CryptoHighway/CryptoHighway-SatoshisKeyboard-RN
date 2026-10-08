@@ -1,10 +1,10 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { useUserLfaStats } from '../../hook/LFA/lfa.hook';
+import { useLFAStore } from '../../store/LFA/LFAStore';
 import {
   horizontalScale,
   moderateScale,
@@ -40,17 +40,20 @@ const GradientText = ({
   );
 };
 
+/**
+ * Skorlar SUNUCUDAN (`lfa:omegatsu_result`): son koşu ve bu oturumun en iyisi.
+ * CH 1.3'ün `GET /lfa/stats` ucu sunucuda yok; sıra numarası bu yükte gelmez →
+ * "—" (uydurulmaz).
+ */
 const LFAStats = () => {
   const r = useRenk();
   const styles = useStyles();
-  const { data } = useUserLfaStats();
-
-  const bestRank = useMemo(() => data?.best?.rank ?? '-', [data]);
-  const bestScore = useMemo(() => data?.best?.score ?? '-', [data]);
-  const lastRank = useMemo(() => data?.last?.rank ?? '-', [data]);
-  const lastScore = useMemo(() => data?.last?.score ?? '-', [data]);
-
+  const sonuc = useLFAStore(state => state.omegatsuResult);
+  const bestScore = useLFAStore(state => state.bestScore);
   const { t } = useTranslation();
+
+  const lastScore = sonuc?.score ?? '-';
+  const best = bestScore === '0' ? '-' : bestScore;
 
   return (
     <View style={styles.container}>
@@ -83,8 +86,7 @@ const LFAStats = () => {
       <View style={styles.content}>
         <View style={styles.leftContent}>
           <StatItem
-            rank={bestRank}
-            value={bestScore}
+            value={best}
             title={t('lfa.stats.best')}
             colors={[
               r('kimlik', K.neonBlue),
@@ -94,7 +96,6 @@ const LFAStats = () => {
             isBest={true}
           />
           <StatItem
-            rank={lastRank}
             value={lastScore}
             title={t('lfa.stats.last')}
             colors={[
@@ -115,13 +116,11 @@ const LFAStats = () => {
 };
 
 const StatItem = ({
-  rank,
   value,
   title,
   colors,
   isBest,
 }: {
-  rank: string;
   value: string;
   title: string;
   colors: string[];
@@ -135,12 +134,7 @@ const StatItem = ({
       <View style={styles.statItem}>
         {isBest ? <SunCorner /> : null}
         <GradientText
-          text={'#' + rank}
-          colors={colors}
-          style={styles.statItemText}
-        />
-        <GradientText
-          text={formatNumberShort(value)}
+          text={value === '-' ? '—' : formatNumberShort(value)}
           colors={colors}
           style={styles.statItemText}
         />

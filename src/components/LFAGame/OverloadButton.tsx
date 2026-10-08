@@ -1,7 +1,10 @@
 /**
- * OverloadButton - Long-press "Cash Out" button
+ * OverloadButton - Long-press "end the cycle" button
  *
- * OPTIMIZED: Uses SharedValue for overload value display
+ * KARAR 73 (RN-lfa-ws, 2026-10-08): lazer idle oyunu yerel bir döngüdür; sunucu
+ * bu comboyu görmez ve sanal $ YALNIZ sunucunun LFA Ultimate ödemesidir. CH 1.3'ün
+ * "cash out" formülü ((combo + yatırım × 0,5) ÷ 1000 $) ve ölü `POST lfa/claim`
+ * çağrısı silindi. OVERLOAD döngüyü sıfırlar; para yazmaz, tutar göstermez.
  */
 
 import React, { useCallback, useRef } from 'react';
@@ -23,8 +26,6 @@ import {
 } from '../../utils/metrics';
 import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
-import AnimatedOverloadText from './AnimatedOverloadText';
-import { useLFAClaim } from '../../hook/LFA/lfa.hook';
 
 const HOLD_DURATION = 1500;
 
@@ -35,7 +36,7 @@ const COLORS = {
 };
 
 interface OverloadButtonProps {
-  onOverloadComplete?: (usdEarned: number) => void;
+  onOverloadComplete?: () => void;
 }
 
 const OverloadButton: React.FC<OverloadButtonProps> = ({
@@ -44,15 +45,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
   const { t } = useTranslation();
   const overload = useLFAGameStore(state => state.overload);
   const combo = useLFAGameStore(state => state.combo);
-  const calculateOverloadValue = useLFAGameStore(
-    state => state.calculateOverloadValue,
-  );
-
-  // Backend claim mutation - invalidates wallet on success
-  const { mutateAsync: claimLfa } = useLFAClaim();
-
-  // Get SharedValue for display
-  const { overloadValue, resetValues } = useLFAAnimatedValues();
+  const { resetValues } = useLFAAnimatedValues();
 
   const progress = useSharedValue(0);
   const scale = useSharedValue(1);
@@ -61,7 +54,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
 
   const canOverload = combo > 0;
 
-  const triggerOverload = useCallback(async () => {
+  const triggerOverload = useCallback(() => {
     if (!canOverload) return;
 
     ReactNativeHapticFeedback.trigger('notificationSuccess', {
@@ -69,45 +62,17 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
       ignoreAndroidSystemSettings: false,
     });
 
-    // Hesapla overload değerini
-    const earned = calculateOverloadValue();
-    const currentCombo = Math.floor(combo); // Integer olarak gönder
+    // Yerel döngü sıfırlanır; sunucuya hiçbir şey gitmez, cüzdana hiçbir şey yazılmaz.
+    if (!overload()) return;
+    resetValues();
 
-    if (currentCombo <= 0) return;
-
-    try {
-      // Backend'e combo gönder - cüzdana USD eklenecek ve wallet invalidate edilecek
-      await claimLfa({ combo: currentCombo });
-
-      // Local state'i resetle
-      overload();
-
-      // Reset SharedValues
-      resetValues();
-
-      if (earned > 0) {
-        Alert.alert(
-          t('lfa.overload.completeTitle'),
-          t('lfa.overload.completeBody', { amount: earned.toFixed(2) }),
-          [{ text: t('common.ok'), style: 'default' }],
-        );
-        onOverloadComplete?.(earned);
-      }
-    } catch (error) {
-      Alert.alert(t('common.error'), t('lfa.overload.claimFailed'), [
-        { text: t('common.ok'), style: 'default' },
-      ]);
-    }
-  }, [
-    canOverload,
-    combo,
-    calculateOverloadValue,
-    claimLfa,
-    overload,
-    resetValues,
-    onOverloadComplete,
-    t,
-  ]);
+    Alert.alert(
+      t('lfa.overload.completeTitle'),
+      t('lfa.overload.completeBody'),
+      [{ text: t('common.ok'), style: 'default' }],
+    );
+    onOverloadComplete?.();
+  }, [canOverload, overload, resetValues, onOverloadComplete, t]);
 
   const handlePressIn = useCallback(() => {
     if (!canOverload) return;
@@ -165,10 +130,7 @@ const OverloadButton: React.FC<OverloadButtonProps> = ({
           <Text style={styles.buttonIcon}>⚡</Text>
           <View style={styles.textContainer}>
             <Text style={styles.buttonLabel}>OVERLOAD</Text>
-            <AnimatedOverloadText
-              overloadValue={overloadValue}
-              style={styles.buttonValue}
-            />
+            <Text style={styles.buttonValue}>{t('lfa.overload.resetHint')}</Text>
           </View>
         </View>
       </Pressable>
@@ -209,12 +171,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  textContainer: {
+    alignItems: 'flex-start',
+  },
   buttonIcon: {
     fontSize: moderateScale(18),
     marginRight: horizontalScale(8),
-  },
-  textContainer: {
-    alignItems: 'flex-start',
   },
   buttonLabel: {
     fontFamily: 'Inter-Bold',

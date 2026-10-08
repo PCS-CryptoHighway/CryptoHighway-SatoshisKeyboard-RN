@@ -31,7 +31,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface ControlDeckProps {
   onUpgradePress?: () => void;
-  onOverloadComplete?: (usdEarned: number) => void;
+  onOverloadComplete?: () => void;
 }
 
 const ControlDeck: React.FC<ControlDeckProps> = ({

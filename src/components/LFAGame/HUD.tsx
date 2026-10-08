@@ -16,12 +16,11 @@ import {
 } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedComboText from './AnimatedComboText';
-import AnimatedOverloadText from './AnimatedOverloadText';
 
 const HUD: React.FC = () => {
   const { t } = useTranslation();
   // SharedValues - NO re-renders when these change
-  const { comboValue, overloadValue } = useLFAAnimatedValues();
+  const { comboValue } = useLFAAnimatedValues();
 
   // These CAN cause re-renders but change infrequently
   const baseCps = useLFAGameStore(state => state.baseCps);
@@ -102,14 +101,6 @@ const HUD: React.FC = () => {
         </View>
       )}
 
-      {/* USD Value - ZERO RE-RENDER */}
-      <View style={styles.usdContainer}>
-        <Text style={styles.usdLabel}>{t('lfa.hud.overloadValue')}</Text>
-        <AnimatedOverloadText
-          overloadValue={overloadValue}
-          style={styles.usdValue}
-        />
-      </View>
     </View>
   );
 };
@@ -170,20 +161,5 @@ const styles = StyleSheet.create({
   timerText: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
-  },
-  usdContainer: {
-    alignItems: 'center',
-  },
-  usdLabel: {
-    fontFamily: 'Inter-Medium',
-    fontSize: moderateScale(9),
-    color: 'rgba(255, 255, 255, 0.4)',
-    letterSpacing: 1.5,
-  },
-  usdValue: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(16),
-    color: '#00FF41',
-    textAlign: 'center',
   },
 });

@@ -1,246 +1,306 @@
+/**
+ * LFA STORE — iOS `LFAStore.swift` aynası (KARAR 73 · DENETİM-LFA §5; RN-lfa-ws, 2026-10-08).
+ *
+ * Combo, skor, Omegatsu bayrakları, fire stack'leri ve Ultimate ödülü SUNUCUDAN
+ * gelir (`lfa:state_update`); bu depo onları aynalar. Yerel dokunuş iyimser
+ * +1/+3/+10 yazar, sunucu durumu geldiğinde ezilir ("optimistic + stale-guard").
+ * Para formülü yoktur: "earned" yalnız `lastP1xEarned` (sunucunun sayısı).
+ *
+ * CH 1.3 RN'nin istemci idle sayacı (100 sn), CPS/CPC hesabı ve `claim()`
+ * ödül formülü burada yaşamaz — sunucunun hiç görmediği sayılardı. CPS/CPC
+ * artık ÖLÇÜMDÜR: 10 sn pencerede sunucu combo'sunun değişimi / saniye ve /
+ * dokunuş; hiçbir ödemeyi beslemez.
+ */
 import { create } from 'zustand';
-import { calcLFAItemStats, ITEM_CODES } from '../../constants/items';
+import type { LFAActionRejection, LFAEylem, LFAOmegatsuResult, LFAStateUpdate } from './lfaSoket';
+import { LFA_SABITLERI } from './lfaSabitleri';
 
-// ============================================================
-// TYPES
-// ============================================================
-
-/** Equipped item bilgisi (itemCode → level) */
 export type EquippedItemMap = Record<string, number>;
+export type LFAComboPhase = 'idle' | 'firstTap' | 'again';
+export type LFAGonderici = (action: LFAEylem) => void;
+
+/** Sunucudan daha DÜŞÜK (ama > 0) combo son dokunuştan bu kadar kısa sürede geldiyse gecikmiş karedir → atlanır (iOS 2,0 sn). */
+export const BAYAT_KORUMA_MS = 2000;
+/** Zincir pencereleri (Server `DECAY_WINDOW_MS`). */
+export const PENCERE_MS = LFA_SABITLERI.DECAY_WINDOW_MS;
+/** Omegatsu overlay'i sunucu yanıtı gelmezse bile kapanır (iOS 4 sn). */
+export const OVERLAY_YEDEK_MS = 4000;
+/** CPS/CPC ölçüm penceresi (CH 1.3 ekran sözleşmesi: "↻ 10s"). */
+export const OLCUM_PENCERESI_MS = 10_000;
 
 interface LFAState {
-  // Core stats
-  combo: number;
-  cps: number; // Fire'dan biriken auto-CPS (her tick combo'ya eklenir)
-  cpc: number; // Combo Per Click (default 1, CPS_MASTER varsa sliding window)
+  // --- SUNUCU DURUMU (lfa:state_update) ---
+  rawCombo: string;
+  rawScore: string;
+  displayScore: string;
+  isOmegatsuActive: boolean;
+  isOmegatsuTriggered: boolean;
+  /** Son Ultimate ödülü, P1X dizesi; "0" = henüz ödeme yok. */
+  lastP1xEarned: string;
+  /** Ultimate ödemelerinin sayısı — kutlama/ghost tetiği (değer değil, kenar). */
+  ultimateSayisi: number;
+  fireStacks: number;
+  omegatsuResult: LFAOmegatsuResult | null;
+  /** Bu oturumda görülen en yüksek Omegatsu skoru (sunucu sayısı). */
+  bestScore: string;
+  lastRejection: LFAActionRejection | null;
 
-  // Tracking
-  clickCount: number; // Fire için mod-N kontrolü
-  lastWindowCombo: number; // CPS_MASTER sliding window: önceki snapshot combo
-  lastWindowTime: number; // CPS_MASTER sliding window: önceki snapshot zaman
+  // --- ZİNCİR PENCERELERİ (1,9 sn) ---
+  canUltimate: boolean;
+  canOmegatsu: boolean;
+  isOverlayVisible: boolean;
 
-  // Idle
-  lastInteractionTime: number;
-  maxIdleTime: number; // 100 saniye hard reset
-
-  // Equipped items (itemCode → level)
+  // --- GÖRSEL (yalnız istemci) ---
+  slashTrigger: number;
+  /** Bu oturumda sunucuya giden dokunuş sayısı (ölçüm). */
+  clickCount: number;
+  /** Ölçüm: son pencerede sunucu combo artışı / sn ve / dokunuş. Para değil. */
+  cps: number;
+  cpc: number;
+  lastWindowTime: number;
   equippedItems: EquippedItemMap;
 
-  // Misc
-  accumulator: number; // CPS tick için kesir biriktirir
-  isOnegetsuActive: boolean;
-
-  // Actions
+  // --- EYLEMLER ---
+  bagla: (gonder: LFAGonderici | null) => void;
+  sendNormal: () => void;
+  sendDash: () => void;
+  sendUltimate: () => void;
+  sendOnegetsu: () => void;
+  sendOmegatsu: () => void;
+  recordOmegatsuTap: (onegetsu?: boolean) => void;
+  recordOmegatsuSwipe: () => void;
+  applyStateUpdate: (state: LFAStateUpdate) => void;
+  applyOmegatsuResult: (sonuc: LFAOmegatsuResult) => void;
+  applyRejection: (red: LFAActionRejection) => void;
+  clearOmegatsuResult: () => void;
   setEquippedItems: (items: EquippedItemMap) => void;
-  click: () => void;
-  tick: (amountToAdd: number) => void;
   resetGame: () => void;
-  claim: () => number; // combonun son değerini döner (final hesaplı)
 }
 
-// ============================================================
-// CONSTANTS
-// ============================================================
+/** `rawCombo` (BigNumber dizesi) → yerel tam sayı; taşarsa güvenli üst sınır. */
+export const yerelCombo = (raw: string): number => {
+  const n = Number.parseInt(raw, 10);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.min(n, Number.MAX_SAFE_INTEGER);
+};
 
-const IDLE_TIMEOUT_MS = 100_000; // 100 saniye hard reset
-const CPC_WINDOW_MS = 10_000; // CPC her 10 saniyede bir yeniden hesaplanır
+export const comboFazi = (combo: number): LFAComboPhase =>
+  combo === 0 ? 'idle' : combo === 1 ? 'firstTap' : 'again';
 
-/**
- * Fire (ITM_104): her N click'te artacak CPS miktarı.
- */
-const fireStats = (
-  level: number,
-): { cpsPerTrigger: number; triggerEveryNClicks: number } => {
-  const stats = calcLFAItemStats(ITEM_CODES.FIRE, level);
-  return {
-    cpsPerTrigger: stats?.cpsPerTrigger ?? 1.0,
-    triggerEveryNClicks: stats?.triggerEveryNClicks ?? 10,
+/** iOS `formatCombo`: gösterim AŞAĞI yuvarlanır — oyuncuya sahip olmadığı sayı gösterilmez. */
+export const comboMetni = (value: number): string => {
+  const kes = (unit: number, ek: string) =>
+    `${Math.floor(value / unit)}.${Math.floor(((value % unit) * 10) / unit)}${ek}`;
+  if (value >= 1_000_000_000) return kes(1_000_000_000, 'B');
+  if (value >= 1_000_000) return kes(1_000_000, 'M');
+  if (value >= 1_000) return kes(1_000, 'K');
+  return `${value}`;
+};
+
+// Zamanlayıcı tutamakları ve iyimserlik sayaçları depo dışında: her dokunuşta
+// yeniden çizim tetiklemezler (iOS "private, non-published").
+let gonderici: LFAGonderici | null = null;
+let lastLocalComboTime = 0;
+let forceAcceptNextServer = false;
+let ultimateTimer: ReturnType<typeof setTimeout> | null = null;
+let omegatsuTimer: ReturnType<typeof setTimeout> | null = null;
+let overlayTimer: ReturnType<typeof setTimeout> | null = null;
+let pencereCombo = 0;
+let pencereDokunus = 0;
+
+const iptal = (t: ReturnType<typeof setTimeout> | null) => {
+  if (t) clearTimeout(t);
+};
+
+export const useLFAStore = create<LFAState>()((set, get) => {
+  const sendRaw = (action: LFAEylem) => {
+    // Her kullanıcı eylemi koruma penceresini tazeler — stale-guard buradan ölçer.
+    lastLocalComboTime = Date.now();
+    pencereDokunus += 1;
+    gonderici?.(action);
+    set(s => ({ slashTrigger: s.slashTrigger + 1, clickCount: s.clickCount + 1 }));
   };
-};
 
-/**
- * CPS_MASTER: sliding window ile ölçülen CPC üst sınırı.
- */
-const cpsMasterMaxLimit = (level: number): number => {
-  const stats = calcLFAItemStats(ITEM_CODES.CPS_MASTER, level);
-  return stats?.cpsMaxLimit ?? 5;
-};
+  const openUltimateWindow = () => {
+    if (!get().canUltimate) set({ canUltimate: true });
+    iptal(ultimateTimer);
+    ultimateTimer = setTimeout(() => set({ canUltimate: false }), PENCERE_MS);
+    // Normal/Dash canOmegatsu'yu ÖLDÜRMEZ (iOS 2026-05-05 düzeltmesi).
+  };
 
-// ============================================================
-// STORE
-// ============================================================
+  const openOmegatsuWindow = () => {
+    if (!get().canOmegatsu) set({ canOmegatsu: true });
+    iptal(omegatsuTimer);
+    omegatsuTimer = setTimeout(() => set({ canOmegatsu: false }), PENCERE_MS);
+  };
 
-export const useLFAStore = create<LFAState>()((set, get) => ({
-  combo: 0,
-  cps: 0,
-  cpc: 1,
-  clickCount: 0,
-  lastWindowCombo: 0,
-  lastWindowTime: Date.now(),
-  lastInteractionTime: Date.now(),
-  maxIdleTime: IDLE_TIMEOUT_MS,
-  equippedItems: {},
-  accumulator: 0,
-  isOnegetsuActive: false,
+  const iyimser = (ek: number) => set(s => ({ rawCombo: `${yerelCombo(s.rawCombo) + ek}` }));
 
-  setEquippedItems: (items: EquippedItemMap) =>
-    set({
-      equippedItems: items,
-      cps: 0,
-      cpc: 1,
-      clickCount: 0,
-      combo: 0,
-      accumulator: 0,
-    }),
+  return {
+    rawCombo: '0',
+    rawScore: '0',
+    displayScore: '0',
+    isOmegatsuActive: false,
+    isOmegatsuTriggered: false,
+    lastP1xEarned: '0',
+    ultimateSayisi: 0,
+    fireStacks: 0,
+    omegatsuResult: null,
+    bestScore: '0',
+    lastRejection: null,
+    canUltimate: false,
+    canOmegatsu: false,
+    isOverlayVisible: false,
+    slashTrigger: 0,
+    clickCount: 0,
+    cps: 0,
+    cpc: 0,
+    lastWindowTime: Date.now(),
+    equippedItems: {},
 
-  resetGame: () =>
-    set({
-      combo: 0,
-      cps: 0,
-      cpc: 1,
-      clickCount: 0,
-      accumulator: 0,
-      lastWindowCombo: 0,
-      lastWindowTime: Date.now(),
-      lastInteractionTime: Date.now(),
-    }),
+    bagla: gonder => {
+      gonderici = gonder;
+    },
 
-  click: () => {
-    const state = get();
-    const now = Date.now();
+    /** Dokunuş → Normal (+1). 1,9 sn Ultimate penceresi açılır. */
+    sendNormal: () => {
+      iyimser(1);
+      sendRaw('Normal');
+      openUltimateWindow();
+    },
 
-    // Hard idle reset
-    if (now - state.lastInteractionTime > IDLE_TIMEOUT_MS) {
-      get().resetGame();
-      return;
-    }
+    /** Kaydırma → Dash (+3). */
+    sendDash: () => {
+      iyimser(3);
+      sendRaw('Dash');
+      openUltimateWindow();
+    },
 
-    const { equippedItems } = state;
-    const newClickCount = state.clickCount + 1;
+    /** ⚡ → Ultimate: combo SUNUCUDA tüketilir ve ödenir; düşüş hemen kabul edilir. */
+    sendUltimate: () => {
+      if (!get().canUltimate) return;
+      forceAcceptNextServer = true;
+      sendRaw('Ultimate');
+      set({ canUltimate: false });
+      iptal(ultimateTimer);
+      openOmegatsuWindow();
+    },
 
-    // === 1. CPC Hesapla (CPS_MASTER varsa, 10s pencere dolunca) ===
-    let newCpc = state.cpc; // Varsayılan: mevcut değeri koru
-    let newLastWindowCombo = state.lastWindowCombo;
-    let newLastWindowTime = state.lastWindowTime;
+    /** Onegetsu (+10; bedeli sunucuda). Faz içinde gönderilmez. */
+    sendOnegetsu: () => {
+      if (get().isOmegatsuActive) return;
+      iyimser(10);
+      sendRaw('Onegetsu');
+    },
 
-    const cpsMasterLevel = equippedItems[ITEM_CODES.CPS_MASTER];
-    if (cpsMasterLevel !== undefined) {
-      const timeDeltaSec = (now - state.lastWindowTime) / 1000;
-      const windowElapsed = now - state.lastWindowTime;
+    /** 🌙 → Omegatsu (3,7 sn boss fazı). */
+    sendOmegatsu: () => {
+      if (!get().canOmegatsu) return;
+      sendRaw('Omegatsu');
+      set({ canOmegatsu: false, isOverlayVisible: true });
+      iptal(omegatsuTimer);
+      iptal(overlayTimer);
+      overlayTimer = setTimeout(() => set({ isOverlayVisible: false }), OVERLAY_YEDEK_MS);
+    },
 
-      if (windowElapsed >= CPC_WINDOW_MS) {
-        // 10 saniye doldu — yeni CPC hesapla ve pencereyi sıfırla
-        if (timeDeltaSec > 0) {
-          const comboDelta = state.combo - state.lastWindowCombo;
-          const measuredRate = comboDelta / timeDeltaSec;
-          const maxLimit = cpsMasterMaxLimit(cpsMasterLevel);
-          newCpc = Math.max(1, Math.min(measuredRate, maxLimit));
-        }
-        newLastWindowCombo = state.combo;
-        newLastWindowTime = now;
+    /** Faz içi dokunuş: Normal fazda +10 (1 × 10), Onegetsu +100 (K-LFA-2). */
+    recordOmegatsuTap: (onegetsu = false) => {
+      iyimser(onegetsu ? 100 : 10);
+      sendRaw(onegetsu ? 'Onegetsu' : 'Normal');
+    },
+
+    /** Faz içi kaydırma: Dash +30. */
+    recordOmegatsuSwipe: () => {
+      iyimser(30);
+      sendRaw('Dash');
+    },
+
+    applyStateUpdate: state => {
+      const s = get();
+      const now = Date.now();
+      const sunucuCombo = yerelCombo(state.rawCombo);
+      const yerel = yerelCombo(s.rawCombo);
+      // Stale-guard: aktif oyunda combo monotoniktir. Sunucudan gelen daha
+      // DÜŞÜK (ama > 0) combo son DOKUNUŞTAN kısa süre sonra geldiyse
+      // gecikmiş karedir → atlanır. Sıfır = gerçek reset; eşit/yüksek = kabul.
+      const bayat = sunucuCombo < yerel && sunucuCombo > 0 && now - lastLocalComboTime < BAYAT_KORUMA_MS;
+      const zorla = forceAcceptNextServer;
+      const yama: Partial<LFAState> = {};
+      if ((zorla || !bayat) && state.rawCombo !== s.rawCombo) {
+        yama.rawCombo = state.rawCombo;
+        if (zorla) forceAcceptNextServer = false;
       }
-      // Pencere dolmadıysa mevcut CPC korunur, snapshot güncellenmez
-    } else {
-      // CPS_MASTER yoksa CPC her zaman 1
-      newCpc = 1;
-    }
-
-    // === 2. Combo artışı (CPC ile) ===
-    const newCombo = state.combo + newCpc;
-
-    // === 3. Fire trigger kontrolü ===
-    let newCps = state.cps;
-    const fireLevel = equippedItems[ITEM_CODES.FIRE];
-    if (fireLevel !== undefined) {
-      const { cpsPerTrigger, triggerEveryNClicks } = fireStats(fireLevel);
-      if (newClickCount % triggerEveryNClicks === 0) {
-        newCps += cpsPerTrigger;
+      if (state.rawScore !== s.rawScore) yama.rawScore = state.rawScore;
+      if (state.displayScore !== s.displayScore) yama.displayScore = state.displayScore;
+      if (state.isOmegatsuActive !== s.isOmegatsuActive) yama.isOmegatsuActive = state.isOmegatsuActive;
+      if (state.isOmegatsuTriggered !== s.isOmegatsuTriggered) yama.isOmegatsuTriggered = state.isOmegatsuTriggered;
+      if (typeof state.p1xEarned === 'string' && state.p1xEarned !== '0') {
+        yama.lastP1xEarned = state.p1xEarned;
+        yama.ultimateSayisi = s.ultimateSayisi + 1;
       }
-    }
-
-    set({
-      combo: newCombo,
-      cpc: newCpc,
-      cps: newCps,
-      clickCount: newClickCount,
-      lastWindowCombo: newLastWindowCombo,
-      lastWindowTime: newLastWindowTime,
-      lastInteractionTime: now,
-    });
-  },
-
-  tick: (amountToAdd = 0) => {
-    const state = get();
-    const now = Date.now();
-
-    // Hard idle reset
-    if (now - state.lastInteractionTime > IDLE_TIMEOUT_MS) {
-      if (state.combo > 0 || state.cps > 0) {
-        get().resetGame();
+      const stacks = typeof state.fireStacks === 'number' ? state.fireStacks : 0;
+      if (stacks !== s.fireStacks) yama.fireStacks = stacks;
+      // Ölçüm penceresi (para değil): 10 sn dolunca combo artışı / sn ve / dokunuş.
+      const gecen = now - s.lastWindowTime;
+      if (gecen >= OLCUM_PENCERESI_MS) {
+        const artis = Math.max(0, sunucuCombo - pencereCombo);
+        yama.cps = Math.round((artis / (gecen / 1000)) * 10) / 10;
+        yama.cpc = pencereDokunus > 0 ? Math.round((artis / pencereDokunus) * 10) / 10 : 0;
+        yama.lastWindowTime = now;
+        pencereCombo = sunucuCombo;
+        pencereDokunus = 0;
       }
-      return;
-    }
+      if (Object.keys(yama).length > 0) set(yama);
+    },
 
-    // === CPC Pencere Kontrolü (tıklama olmasa bile 10s bitince hesapla) ===
-    const cpsMasterLevel = state.equippedItems[ITEM_CODES.CPS_MASTER];
-    if (
-      cpsMasterLevel !== undefined &&
-      now - state.lastWindowTime >= CPC_WINDOW_MS
-    ) {
-      const timeDeltaSec = (now - state.lastWindowTime) / 1000;
-      if (timeDeltaSec > 0) {
-        const comboDelta = state.combo - state.lastWindowCombo;
-        const measuredRate = comboDelta / timeDeltaSec;
-        const maxLimit = cpsMasterMaxLimit(cpsMasterLevel);
-        const newCpc = Math.max(1, Math.min(measuredRate, maxLimit));
-        set({
-          cpc: newCpc,
-          lastWindowCombo: state.combo,
-          lastWindowTime: now,
-        });
-      }
-    }
+    applyOmegatsuResult: sonuc => {
+      iptal(overlayTimer);
+      const s = get();
+      const best = yerelCombo(sonuc.score) > yerelCombo(s.bestScore) ? sonuc.score : s.bestScore;
+      set({ omegatsuResult: sonuc, isOverlayVisible: false, bestScore: best });
+    },
 
-    // CPS auto-tick: Fire'dan gelen CPS birikiyor
-    if (amountToAdd > 0) {
-      const total = state.accumulator + amountToAdd;
-      const integerPart = Math.floor(total);
-      if (integerPart > 0) {
-        set({
-          combo: state.combo + integerPart,
-          accumulator: total - integerPart,
-        });
-      } else {
-        set({ accumulator: total });
-      }
-    }
-  },
+    /** Sunucu reddetti: iyimser +N ekrana yazılmış olabilir; sıradaki durum bayat korumasız geçer. */
+    applyRejection: red => {
+      forceAcceptNextServer = true;
+      set({ lastRejection: red });
+    },
 
-  claim: () => {
-    const state = get();
-    if (state.combo === 0) return 0;
+    clearOmegatsuResult: () => set({ omegatsuResult: null }),
 
-    // KARAR 66 (2026-10-07): sanal $ ödemesi HAM — tüketilen combo kadar.
-    // ULTIMATE_MASTER statı (`usdMultiplier`) sanal $'ı çarpmaz; aynı yüzdeyle
-    // GOLD bonusunu SUNUCU öder (günde en çok 1.000, KARAR 68). Eskiden burada
-    // combo × usdMultiplier (lvl 10 = ×70) yollanıyordu; istemci hiçbir yolda
-    // ödemeyi çarpmaz (nöbet: `tools/nobet/sanal_dolar.py` Y5).
-    const finalCombo = state.combo;
+    setEquippedItems: items => set({ equippedItems: items }),
 
-    set({
-      combo: 0,
-      cps: 0,
-      cpc: 1,
-      clickCount: 0,
-      accumulator: 0,
-      lastWindowCombo: 0,
-      lastWindowTime: Date.now(),
-      lastInteractionTime: Date.now(),
-      isOnegetsuActive: true,
-    });
+    resetGame: () => {
+      iptal(ultimateTimer);
+      iptal(omegatsuTimer);
+      iptal(overlayTimer);
+      forceAcceptNextServer = false;
+      pencereCombo = 0;
+      pencereDokunus = 0;
+      set({
+        rawCombo: '0',
+        rawScore: '0',
+        displayScore: '0',
+        isOmegatsuActive: false,
+        isOmegatsuTriggered: false,
+        omegatsuResult: null,
+        lastRejection: null,
+        lastP1xEarned: '0',
+        ultimateSayisi: 0,
+        bestScore: '0',
+        canUltimate: false,
+        canOmegatsu: false,
+        isOverlayVisible: false,
+        fireStacks: 0,
+        clickCount: 0,
+        cps: 0,
+        cpc: 0,
+        lastWindowTime: Date.now(),
+      });
+    },
+  };
+});
 
-    setTimeout(() => set({ isOnegetsuActive: false }), 1000);
-
-    return finalCombo;
-  },
-}));
+/** Türevler — tek `rawCombo` yazımından çıkar (iOS computed). */
+export const selectCombo = (s: Pick<LFAState, 'rawCombo'>): number => yerelCombo(s.rawCombo);
+export const selectComboPhase = (s: Pick<LFAState, 'rawCombo'>): LFAComboPhase => comboFazi(yerelCombo(s.rawCombo));

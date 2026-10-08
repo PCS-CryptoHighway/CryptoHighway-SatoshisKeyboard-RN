@@ -18,14 +18,13 @@ import BackHeader from '../../components/BackHeader';
 import LFA from '../../components/LFA/LFA';
 import MRBox from '../../components/LFA/MRBox';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
-import { useLFAStore } from '../../store/LFA/LFAStore';
+import { selectCombo, useLFAStore } from '../../store/LFA/LFAStore';
 import {
   useEquippedLFAItems,
   useLFAGameItems,
   useEquipItem,
   useUnequipItem,
 } from '../../hook/LFA/lfa.hook';
-import { useAutoClaimOnLeave } from '../../hook/LFA/useAutoClaimOnLeave';
 import {
   LFA_ITEMS,
   LFAItemDefinition,
@@ -133,18 +132,14 @@ const LFAScreen = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
 
-  const combo = useLFAStore(state => state.combo);
+  // Combo, fire stack'leri ve faz SUNUCUDAN (KARAR 73); CPS/CPC yalnız ölçüm.
+  const combo = useLFAStore(selectCombo);
   const cps = useLFAStore(state => state.cps);
   const cpc = useLFAStore(state => state.cpc);
-  const clickCount = useLFAStore(state => state.clickCount);
-  const lastInteractionTime = useLFAStore(state => state.lastInteractionTime);
+  const fireStacks = useLFAStore(state => state.fireStacks);
   const lastWindowTime = useLFAStore(state => state.lastWindowTime);
   const equippedItems = useLFAStore(state => state.equippedItems);
-  const isOnegetsuActive = useLFAStore(state => state.isOnegetsuActive);
-
-  useAutoClaimOnLeave({
-    getCombo: () => useLFAStore.getState().combo,
-  });
+  const isOnegetsuActive = useLFAStore(state => state.isOmegatsuActive);
 
   // ── Ghost UI ───────────────────────────────────────────
   const ghostOpacity = useSharedValue(1);
@@ -162,19 +157,11 @@ const LFAScreen = () => {
     return () => clearInterval(id);
   }, []);
 
-  const idleSecondsLeft = Math.max(
-    0,
-    Math.ceil((100_000 - (now - lastInteractionTime)) / 1000),
-  );
   const cpcRefreshSecondsLeft = Math.max(
     0,
     Math.ceil((10_000 - (now - lastWindowTime)) / 1000),
   );
   const hasFireEquipped = equippedItems[ITEM_CODES.FIRE] !== undefined;
-  const fireNClicks = 10; // triggerEveryNClicks sabit
-  const clicksUntilFire = hasFireEquipped
-    ? fireNClicks - (clickCount % fireNClicks)
-    : null;
 
   const { data: equippedData } = useEquippedLFAItems(true);
   const { data: inventoryData } = useLFAGameItems();
@@ -265,20 +252,20 @@ const LFAScreen = () => {
           <PixelCorner position="bl" />
           <PixelCorner position="br" />
 
-          {/* Idle countdown banner */}
+          {/* Fire stacks — sunucunun otokombo sayacı (100 sn'de söner) */}
           <View style={styles.idleRow}>
             <Text style={[styles.idleLabel, { color: r('soluk', K.textMutedDark2) }]}>
-              ⏱ {t('lfa.screen.idleReset')}
+              🔥 {t('lfa.screen.fireStacks')}
             </Text>
             <Text
               style={[
                 styles.idleValue,
-                idleSecondsLeft <= 10
+                fireStacks > 0
                   ? styles.idleValueDanger
                   : { color: r('metinYumusak', K.textMutedDark) },
               ]}
             >
-              {t('lfa.classic.secondsShort', { n: idleSecondsLeft })}
+              {fireStacks}
             </Text>
           </View>
 
@@ -301,9 +288,9 @@ const LFAScreen = () => {
               <Text style={[styles.statBoxValue, styles.statBoxCpsValue]}>
                 {cps.toFixed(1)}
               </Text>
-              {clicksUntilFire !== null ? (
+              {hasFireEquipped && fireStacks > 0 ? (
                 <Text style={[styles.statBoxSub, styles.statBoxCpsHot]}>
-                  🔥 {clicksUntilFire} {t('lfa.screen.tap')}
+                  🔥 {fireStacks} {t('lfa.screen.fireStacks')}
                 </Text>
               ) : (
                 <Text style={[styles.statBoxSub, { color: r('metinYumusak', K.textMutedDark) }]}>
