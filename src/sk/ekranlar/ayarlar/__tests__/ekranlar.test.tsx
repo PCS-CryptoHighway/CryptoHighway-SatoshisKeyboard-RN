@@ -390,6 +390,26 @@ describe('STATS (iOS UserStats)', () => {
     expect(muhur).toContain(en['stats.sealed.pending']); // mühür anı yok → tarih uydurulmaz
   });
 
+  it('TR: haftalık en iyi skor TR ayraç ve harfle (KARAR 52 i, R-K6b)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      mockAuth.currentUser = { uid: 'u9', email: null };
+      s.istatistikOku.mockResolvedValue({
+        daily: { periodType: 'DAILY', bestRanks: [] },
+        weekly: { periodType: 'WEEKLY', bestRanks: [{ periodStart: '2026-09-21T00:00:00.000Z', rank: 2, score: '1999999' }] },
+        monthly: { periodType: 'MONTHLY', bestRanks: [] },
+        allTime: { periodType: 'ALL_TIME', rank: 4, score: '2500' },
+        sealed: [],
+      });
+      await kur(<Istatistik />);
+      expect(metin(bul('ayar-istatistik-haftalik'))).toContain('1,9\u00A0Mn');
+      expect(metin(bul('ayar-istatistik-skor'))).toBe('2,5\u00A0B');
+    } finally {
+      i18n.language = 'en';
+    }
+  });
+
   it('servis hatası satırda (sessiz boşluk yok)', async () => {
     mockAuth.currentUser = { uid: 'u9', email: null };
     s.istatistikOku.mockRejectedValue({ message: 'Invalid leaderboard title' });

@@ -47,9 +47,9 @@ describe('sıfır yasası (iOS ZeroLaw)', () => {
     expect(sira(7)).toBe('#7');
   });
   it('skor: sıfırdan farklı rakam yoksa kelime ("-", "0", "0.0K")', () => {
-    expect(sayiYaDa(tumZamanSkoru(null), SIFIR.unmarked)).toBe(SIFIR.unmarked);
-    expect(sayiYaDa(kisaSayiMetin('0'), SIFIR.unmarked)).toBe(SIFIR.unmarked);
-    expect(sayiYaDa(kisaSayiMetin('1500'), SIFIR.unmarked)).toBe('1.5K');
+    expect(sayiYaDa(tumZamanSkoru(null, 'en'), SIFIR.unmarked)).toBe(SIFIR.unmarked);
+    expect(sayiYaDa(kisaSayiMetin('0', 'en'), SIFIR.unmarked)).toBe(SIFIR.unmarked);
+    expect(sayiYaDa(kisaSayiMetin('1500', 'en'), SIFIR.unmarked)).toBe('1.5K');
   });
   it('isWord iOS gibi: ilk karakter rakam değilse kelime (#7 dahil)', () => {
     expect(kelimeMi('UNSEALED')).toBe(true);
@@ -74,12 +74,16 @@ describe('kısa sayı (iOS formatToShortNumber, floor)', () => {
     [12.345, '12.34'],
     [NaN, '0'],
   ])('%p → %p', (n, beklenen) => {
-    expect(kisaSayi(n)).toBe(beklenen);
+    expect(kisaSayi(n, 'en')).toBe(beklenen);
   });
   it('metin girişi: boş "0", sayı değilse ham', () => {
-    expect(kisaSayiMetin('')).toBe('0');
-    expect(kisaSayiMetin('abc')).toBe('abc');
-    expect(kisaSayiMetin(' 2500 ')).toBe('2.5K');
+    expect(kisaSayiMetin('', 'en')).toBe('0');
+    expect(kisaSayiMetin('abc', 'en')).toBe('abc');
+    expect(kisaSayiMetin(' 2500 ', 'en')).toBe('2.5K');
+    // TR (KARAR 52 i): aynı rakam, TR ayraç ve kademe harfi.
+    expect(kisaSayiMetin(' 2500 ', 'tr')).toBe('2,5\u00A0B');
+    expect(kisaSayi(1_999_999, 'tr')).toBe('1,9\u00A0Mn');
+    expect(tumZamanSkoru('0.29', 'tr')).toBe('0,29');
   });
 });
 

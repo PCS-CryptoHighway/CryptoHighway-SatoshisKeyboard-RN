@@ -16,6 +16,7 @@ import { his } from '../../kabuk/his';
 import { aT, aTf, ayarYereli } from './dil';
 import { AyarEkrani, DurumSatiri, Yazi } from './bilesenler';
 import { kelimeMi, kisaSayiMetin, kisaTarih, sayiYaDa, sira, SIFIR, tumZamanSkoru } from './kurallar';
+import { seciliParaDili } from '../../sayi/sayi';
 import { BASLIK_ADLARI, hataMetni, ISTATISTIK_BASLIKLARI, istatistikOku, type DonemEnIyi, type Istatistik as Veri, type Muhur } from './servis';
 
 /**
@@ -125,7 +126,7 @@ const BuyukDeger: React.FC<{ metin: string; testID: string; renk?: string; sag?:
 const TumZamanKarti: React.FC<{ rank: number | null; skor: string | null }> = ({ rank, skor }) => {
   const t = useTema();
   const siraMetni = sira(rank);
-  const skorMetni = sayiYaDa(tumZamanSkoru(skor), SIFIR.unmarked);
+  const skorMetni = sayiYaDa(tumZamanSkoru(skor, seciliParaDili()), SIFIR.unmarked);
   return (
     <View testID="ayar-istatistik-kariyer" style={[t.rol.kart, stil.kart, { borderColor: t.renk.amber }]}>
       <View style={stil.satir}>
@@ -164,7 +165,7 @@ const MuhurKarti: React.FC<{ muhurler: Muhur[]; yerel: string; siraRengi: (n: nu
               {m.sealedAt ? aTf('stats.sealed.at', '', kisaTarih(m.sealedAt, yerel)) : aT('stats.sealed.pending')}
             </Yazi>
           </View>
-          <Yazi rol="satirMetni" style={stil.mono}>{sayiYaDa(kisaSayiMetin(m.score), SIFIR.unmarked)}</Yazi>
+          <Yazi rol="satirMetni" style={stil.mono}>{sayiYaDa(kisaSayiMetin(m.score, seciliParaDili()), SIFIR.unmarked)}</Yazi>
         </View>
       ))}
     </View>
@@ -188,7 +189,7 @@ const DonemKarti: React.FC<{ testID: string; baslik: string; donem: DonemEnIyi; 
             </View>
             <View style={stil.esnek}>
               <Yazi rol="satir" renk="soluk">{kisaTarih(e.periodStart, yerel)}</Yazi>
-              <Yazi rol="buyukDeger" tekSatir style={stil.mono}>{sayiYaDa(kisaSayiMetin(e.score), SIFIR.unmarked)}</Yazi>
+              <Yazi rol="buyukDeger" tekSatir style={stil.mono}>{sayiYaDa(kisaSayiMetin(e.score, seciliParaDili()), SIFIR.unmarked)}</Yazi>
             </View>
           </View>
         ))
