@@ -17,6 +17,7 @@ import { SheetAPI } from '../../store/sheetStore';
 import { lfaSoketKopru, type LFAOmegatsuResult } from '../../store/LFA/lfaSoket';
 import { p1xMetni, seciliParaDili } from '../../sk/para/sanalDolar';
 import { createUILogger } from '../../utils/logger';
+import { streakZinciri } from './streakHatirlatici';
 
 const logger = createUILogger('LFA:WS');
 
@@ -69,7 +70,11 @@ const LfaSoketKoprusu = () => {
             logger.warn('lfa.action_rejected', { reason });
             redBildirimi(reason);
           },
-          omegatsuBitti: omegatsuBildirimi,
+          omegatsuBitti: sonuc => {
+            omegatsuBildirimi(sonuc);
+            // iOS §29.4 — zinciri ilerleten sonuç 22 sa streak hatırlatıcısını yeniden kurar (Blok 123).
+            streakZinciri(sonuc.currentStreak);
+          },
         },
       ),
     [sendMessage, subscribeMessages],

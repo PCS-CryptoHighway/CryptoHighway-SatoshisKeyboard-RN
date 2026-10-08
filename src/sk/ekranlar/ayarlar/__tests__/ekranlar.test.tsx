@@ -165,7 +165,8 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
       iz.izinIste.mockResolvedValue('izinli');
       await kur(<BildirimAyarlari />);
       expect(sw('ayar-bildirim-streak').props.value).toBe(false);
-      iz.izinDurumu.mockResolvedValue('izinli');
+      // Anahtar anında "sorulmadı" → istek → izin geldi; zamanlayıcının okuması artık "izinli".
+      iz.izinDurumu.mockResolvedValueOnce('sorulmadi').mockResolvedValue('izinli');
       await anahtar('ayar-bildirim-streak', true);
       expect(iz.izinIste).toHaveBeenCalledTimes(1);
       expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBe('true');

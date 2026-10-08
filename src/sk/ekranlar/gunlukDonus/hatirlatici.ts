@@ -23,6 +23,9 @@
  *     `SCHEDULE_EXACT_ALARM` kaldırıldı): söz saat-kritik değil, iOS da pencereye kaydırır.
  *
  * Kütüphane (`react-native-notify-kit`) YALNIZ bu dosyadan içe alınır (nöbet H2).
+ * Blok 123: 22 sa streak hatırlatıcısı (iOS `LFAStreakReminderScheduler`) da bu
+ * kapıdan geçer — aynı izin okuması, aynı ömürde-bir köprü, ayrı kimlikler; akışı
+ * `components/LFA/streakHatirlatici.tsx`.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
@@ -165,33 +168,138 @@ export const hatirlaticiKur = async (g: HatirlaticiGirdisi): Promise<boolean> =>
 /** iOS `cancel()` — anahtar kapanınca, çıkışta ve hesap silmede. */
 export const hatirlaticiIptal = () => notifee.cancelTriggerNotification(HATIRLATICI_KIMLIK).catch(() => undefined);
 
-const bizim = (b?: Notification) => b?.data?.deeplink === DERIN_BAG;
-let dokunusDinleyici: (() => void) | undefined;
+// ── 22 sa STREAK hatırlatıcısı (Blok 123) — iOS `LFAStreakReminderScheduler` (ebcd7751) ──
+
+/** iOS `identifier` · `identifierD3` — Daily Return'ünkünden ayrı: biri ötekini silmez. */
+export const STREAK_KIMLIK = 'lfa.streak.reminder';
+export const STREAK_D3_KIMLIK = 'lfa.streak.reminder.d3';
+/** iOS `threadIdentifier` (iki slot da) — Android kanalı. */
+export const STREAK_KANAL_KIMLIK = 'lfa.streak';
+/** iOS `@AppStorage("lfaStreakRemindersEnabled") … = true` (KARAR 86: Android ≤ 12'de kapalı). */
+export const STREAK_AYAR_ANAHTARI = 'lfaStreakRemindersEnabled';
+export const STREAK_AYAR_VARSAYILAN = true;
+/** iOS `schedule(afterSeconds: 22 * 60 * 60)` — gün dönmeden 2 sa önce. */
+export const STREAK_SURE_MS = 22 * 3600 * 1000;
+/** iOS ADIM-6 D3 slotu: 22 sa'yi kaçırana 72 sa'te TEK dönüş çağrısı. */
+export const STREAK_D3_MS = 72 * 3600 * 1000;
+/** iOS `userInfo["deeplink"]` — yalnız 22 sa slotunda (D3'te yok: uygulamayı açar). */
+export const STREAK_DERIN_BAG = 'lfa_play';
+/** iOS `UserDefaults` `lfaLastChainTs` (sn) · `lfaLastChainStreak`. */
+export const SON_ZINCIR_ANAHTARI = 'lfaLastChainTs';
+export const SON_SERI_ANAHTARI = 'lfaLastChainStreak';
+
+/** iOS `ConvergenceReminderOverride` — yalnız sunucu gerçeğinden; yoksa kanonik söz. */
+export type StreakMetni = { title: string; body: string };
+
+export const streakAyariOku = async (): Promise<boolean> => {
+  const v = await AsyncStorage.getItem(STREAK_AYAR_ANAHTARI).catch(() => null);
+  return v === null ? varsayilanAyar(STREAK_AYAR_VARSAYILAN) : v === 'true';
+};
+
+export const streakAyariYaz = (acik: boolean) => AsyncStorage.setItem(STREAK_AYAR_ANAHTARI, String(acik)).catch(() => undefined);
 
 /**
- * iOS `AppDelegate.didReceive` → `requestPresentation(source: .notif)`. Soğuk açılış
- * (`getInitialNotification`) + ön plan basışı; arka plandaki basış `hatirlaticiArkaPlan`
- * üstünden aynı dinleyiciye düşer. Dönüş: aboneliği bırak.
+ * iOS `schedule(afterSeconds:orderOverride:)`: izin yalnız OKUNUR (Daily Return ile aynı
+ * kural, aynı ömürde-bir köprü); iki slot BİRLİKTE silinir, sonra kurulur. `ozel`
+ * (Convergence) varsa D3 eklenmez — tek slot, çift bildirim yok.
  */
-export const hatirlaticiDokunusu = (ac: () => void): (() => void) => {
-  dokunusDinleyici = ac;
-  notifee
+export const streakPlanla = async (sureMs: number = STREAK_SURE_MS, ozel?: StreakMetni, simdi: number = Date.now()): Promise<boolean> => {
+  const izin = await izinDurumu().catch(() => 'sorulmadi' as const);
+  if (izin !== 'izinli') {
+    if (izin === 'reddedildi') await redKoprusu();
+    return false;
+  }
+  try {
+    await notifee.cancelTriggerNotifications([STREAK_KIMLIK, STREAK_D3_KIMLIK]);
+    const kanal = await notifee.createChannel({
+      id: STREAK_KANAL_KIMLIK,
+      name: aT('settings.notif.streakReminder'),
+      description: aT('settings.notif.streakReminderHint'),
+      importance: AndroidImportance.DEFAULT,
+      sound: 'default',
+    });
+    const android = { channelId: kanal, pressAction: { id: 'default' }, sound: 'default' };
+    const alarm = { type: AlarmType.SET_AND_ALLOW_WHILE_IDLE };
+    await notifee.createTriggerNotification(
+      {
+        id: STREAK_KIMLIK,
+        title: ozel?.title ?? dT('push.streakRisk.title'),
+        body: ozel?.body ?? dT('push.streakRisk.body'),
+        data: { deeplink: STREAK_DERIN_BAG },
+        android,
+      },
+      { type: TriggerType.TIMESTAMP, timestamp: simdi + Math.max(sureMs, ESIK_MS), alarmManager: alarm },
+    );
+    if (!ozel) {
+      await notifee.createTriggerNotification(
+        { id: STREAK_D3_KIMLIK, title: dT('push.d3.title'), body: dT('push.d3.body'), android },
+        { type: TriggerType.TIMESTAMP, timestamp: simdi + STREAK_D3_MS, alarmManager: alarm },
+      );
+    }
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** iOS `cancel()` — iki slot; anahtar kapanınca, çıkışta ve hesap silmede. Daily Return'e dokunmaz. */
+export const streakIptal = () => notifee.cancelTriggerNotifications([STREAK_KIMLIK, STREAK_D3_KIMLIK]).catch(() => undefined);
+
+/** Android "zorla durdur" alarmı siler: 22 sa slotu hâlâ bekliyor mu (açılışta geri kurma için). */
+export const streakBekliyor = async (): Promise<boolean> =>
+  (await notifee.getTriggerNotificationIds().catch(() => [] as string[])).includes(STREAK_KIMLIK);
+
+const derinBag = (b?: Notification): string | undefined =>
+  typeof b?.data?.deeplink === 'string' ? b.data.deeplink : undefined;
+
+/**
+ * Soğuk açılış bildirimi. notify-kit Android'de `getInitialNotification`ı İLK çağrıda
+ * tüketir (`removeStickEvent`) → iki hatırlatıcının aboneleri TEK sözü paylaşır ve her
+ * derin bağ bir kez teslim edilir (yeniden bağlanan abone eski dokunuşu yeniden açmaz).
+ */
+let ilkBildirim: Promise<string | undefined> | undefined;
+const teslimEdilen = new Set<string>();
+const ilkDerinBag = (): Promise<string | undefined> => {
+  if (!ilkBildirim) ilkBildirim = notifee
     .getInitialNotification()
-    .then(r => {
-      if (bizim(r?.notification)) ac();
-    })
+    .then(r => derinBag(r?.notification))
     .catch(() => undefined);
+  return ilkBildirim;
+};
+
+/** Derin bağ → yaşayan dinleyici (arka plan basışı buraya düşer). */
+const dinleyiciler = new Map<string, () => void>();
+
+const dokunusAbone = (bag: string, ac: () => void): (() => void) => {
+  dinleyiciler.set(bag, ac);
+  ilkDerinBag().then(b => {
+    if (b === bag && !teslimEdilen.has(bag)) {
+      teslimEdilen.add(bag);
+      ac();
+    }
+  });
   const birak = notifee.onForegroundEvent(({ type, detail }) => {
-    if (type === EventType.PRESS && bizim(detail.notification)) ac();
+    if (type === EventType.PRESS && derinBag(detail.notification) === bag) ac();
   });
   return () => {
-    if (dokunusDinleyici === ac) dokunusDinleyici = undefined;
+    if (dinleyiciler.get(bag) === ac) dinleyiciler.delete(bag);
     birak();
   };
 };
 
-/** `index.js` — kütüphane arka plan olay işleyicisi ister; basış yaşayan dinleyiciye gider. */
+/**
+ * iOS `AppDelegate.didReceive` → `requestPresentation(source: .notif)`. Soğuk açılış
+ * + ön plan basışı; arka plandaki basış `hatirlaticiArkaPlan` üstünden aynı dinleyiciye
+ * düşer. Dönüş: aboneliği bırak.
+ */
+export const hatirlaticiDokunusu = (ac: () => void): (() => void) => dokunusAbone(DERIN_BAG, ac);
+
+/** iOS `deeplink: lfa_play` → `PushDeepLinkRouter.handle("/lfa")` (Blok 123). */
+export const streakDokunusu = (ac: () => void): (() => void) => dokunusAbone(STREAK_DERIN_BAG, ac);
+
+/** `index.js` — kütüphane arka plan olay işleyicisi ister; basış derin bağın yaşayan dinleyicisine gider. */
 export const hatirlaticiArkaPlan = () =>
   notifee.onBackgroundEvent(async ({ type, detail }) => {
-    if (type === EventType.PRESS && bizim(detail.notification)) dokunusDinleyici?.();
+    const b = derinBag(detail.notification);
+    if (type === EventType.PRESS && b) dinleyiciler.get(b)?.();
   });

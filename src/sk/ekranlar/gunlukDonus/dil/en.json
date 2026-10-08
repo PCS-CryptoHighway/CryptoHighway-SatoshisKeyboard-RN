@@ -45,6 +45,10 @@
   "etiket.tomorrow": "TOMORROW",
   "notif.denied.body": "Notifications are off for CryptoHighway — your streak reminder can't be delivered. Settings → Notifications turns them on.",
   "notif.denied.title": "Reminders can't reach you",
+  "push.d3.body": "One Omegatsu reopens the chain.",
+  "push.d3.title": "The dōjō holds your place",
   "push.daily.body": "Day %@ reward is ready.%@",
-  "push.daily.title": "Your Daily Return is ready"
+  "push.daily.title": "Your Daily Return is ready",
+  "push.streakRisk.body": "Complete one Omegatsu today to keep the streak alive.",
+  "push.streakRisk.title": "Your streak is at risk"
 }

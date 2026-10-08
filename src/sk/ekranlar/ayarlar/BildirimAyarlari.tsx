@@ -31,8 +31,10 @@
  *     (Blok 121) gerçek anahtar: `gunlukDonus/hatirlatici.ts` (iOS
  *     `DailyReturnReminderScheduler` eşi, `react-native-notify-kit`). Android
  *     13+ izni YALNIZ oyuncu bu anahtarı AÇINCA istenir (ekran açılışı yalnız
- *     okur; KARAR 16). Android ≤ 12'de varsayılan KAPALI (KARAR 86). 22 sa streak hatırlatıcısının (iOS
- *     `LFAStreakReminderScheduler`) RN eşi yok → satır yerinde, kilitli, NOT AVAILABLE.
+ *     okur; KARAR 16). Android ≤ 12'de varsayılan KAPALI (KARAR 86). 22 sa streak
+ *     hatırlatıcısı (Blok 123, iOS `LFAStreakReminderScheduler` eşi) da gerçek anahtar:
+ *     aynı kapı, aynı izin yolu (`hatirlaticiIzni`), ayrı kayıt `lfaStreakRemindersEnabled`;
+ *     açınca son zincirden KALAN süreyle kurar, kapatınca iki slotu söker.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -55,11 +57,16 @@ import {
 import { BildirimKonuKaydi, EKRAN_KONU_KODLARI, type BildirimEkranHali } from './bildirimKonuKaydi';
 import {
   AYAR_VARSAYILAN,
+  STREAK_AYAR_VARSAYILAN,
   hatirlaticiAyariOku,
   hatirlaticiAyariYaz,
   hatirlaticiIptal,
+  streakAyariOku,
+  streakAyariYaz,
+  streakIptal,
   varsayilanAyar,
 } from '../gunlukDonus/hatirlatici';
+import { streakKalanSureyleKur } from '../../../components/LFA/streakHatirlatici';
 import { useGunlukDonus } from '../../../store/gunlukDonusStore';
 
 /**
@@ -101,6 +108,8 @@ export const BildirimAyarlari: React.FC = () => {
   const [kilitAcik, setKilitAcik] = useState(false);
   /** iOS `@AppStorage("dailyReturnRemindersEnabled")` — yerel kayıt, sunucu tercihi değil; ilk çizim KARAR 86 varsayılanı. */
   const [gunlukHatirlatma, setGunlukHatirlatma] = useState(() => varsayilanAyar(AYAR_VARSAYILAN));
+  /** iOS `@AppStorage("lfaStreakRemindersEnabled")` — aynı kural (Blok 123). */
+  const [streakHatirlatma, setStreakHatirlatma] = useState(() => varsayilanAyar(STREAK_AYAR_VARSAYILAN));
 
   /** IOS-SIGNAL — yazmanın TEK kapısı (taban yoksa ya da fark yoksa yazma yok). */
   const kayit = useRef(new BildirimKonuKaydi());
@@ -242,6 +251,7 @@ export const BildirimAyarlari: React.FC = () => {
     izniTazele();
     sunucudanYukle();
     hatirlaticiAyariOku().then(v => canli.current && setGunlukHatirlatma(v));
+    streakAyariOku().then(v => canli.current && setStreakHatirlatma(v));
     // Uygulamaya dönüş: YALNIZ okuma (Ayarlar'dan izin verip dönen oyuncu gerçek durumu bulur).
     const abone = AppState.addEventListener('change', d => {
       if (d === 'active') {
@@ -302,10 +312,20 @@ export const BildirimAyarlari: React.FC = () => {
   };
 
   /**
-   * Daily Return hatırlatıcı (iOS toggle: açınca `rescheduleReturnReminderFromCurrentState`,
-   * kapatınca `cancel`). Android 13+ izni yalnız BURADA, oyuncunun açma dokunuşuyla istenir;
-   * reddedildiyse tek yol sistem Ayarları (ana anahtarla aynı kart). Açılışta istek yok.
+   * İki hatırlatıcı anahtarının TEK izin yolu. Android 13+ izni yalnız BURADA, oyuncunun
+   * açma dokunuşuyla istenir; reddedildiyse tek yol sistem Ayarları (ana anahtarla aynı
+   * kart). Açılışta istek yok. Ekran kapandıysa sonuç yok sayılır.
    */
+  const hatirlaticiIzni = async (): Promise<IzinDurumu | undefined> => {
+    let d = await izinDurumu().catch(() => 'sorulmadi' as IzinDurumu);
+    if (d === 'sorulmadi') d = await izinIste().catch(() => 'sorulmadi' as IzinDurumu);
+    if (!canli.current) return undefined;
+    setIzin(d);
+    if (d === 'reddedildi') setAyarUyarisi(true);
+    return d;
+  };
+
+  /** Daily Return hatırlatıcı (iOS toggle: açınca `rescheduleReturnReminderFromCurrentState`, kapatınca `cancel`). */
   const gunlukHatirlatmaDegisti = async (v: boolean) => {
     setGunlukHatirlatma(v);
     await hatirlaticiAyariYaz(v);
@@ -313,15 +333,21 @@ export const BildirimAyarlari: React.FC = () => {
       hatirlaticiIptal();
       return;
     }
-    let d = await izinDurumu().catch(() => 'sorulmadi' as IzinDurumu);
-    if (d === 'sorulmadi') d = await izinIste().catch(() => 'sorulmadi' as IzinDurumu);
-    if (!canli.current) return;
-    setIzin(d);
-    if (d === 'reddedildi') {
-      setAyarUyarisi(true);
+    if ((await hatirlaticiIzni()) === 'izinli') useGunlukDonus.getState().hatirlaticiYenidenPlanla();
+  };
+
+  /**
+   * 22 sa streak hatırlatıcı (iOS toggle: açınca son zincirden KALAN süreyle `schedule`,
+   * kapatınca `cancel`) — Blok 123; izin yolu Daily Return'le aynı.
+   */
+  const streakHatirlatmaDegisti = async (v: boolean) => {
+    setStreakHatirlatma(v);
+    await streakAyariYaz(v);
+    if (!v) {
+      streakIptal();
       return;
     }
-    if (d === 'izinli') useGunlukDonus.getState().hatirlaticiYenidenPlanla();
+    if ((await hatirlaticiIzni()) === 'izinli') streakKalanSureyleKur();
   };
 
   const pazarlamaAcik = secili.has('MARKETING') && riza?.granted === true;
@@ -357,8 +383,6 @@ export const BildirimAyarlari: React.FC = () => {
       if (canli.current) setRizaYaziliyor(false);
     }
   };
-
-  const eksik = aT('sk.caravan.official.eksik');
 
   return (
     <AyarEkrani
@@ -451,10 +475,8 @@ export const BildirimAyarlari: React.FC = () => {
             hisAcik={null}
             baslik={aT('settings.notif.streakReminder')}
             alt={aT('settings.notif.streakReminderHint')}
-            acik={false}
-            degisti={() => undefined}
-            kilitli
-            durum={eksik}
+            acik={streakHatirlatma}
+            degisti={streakHatirlatmaDegisti}
           />
           <Ayrac />
           <AnahtarSatiri

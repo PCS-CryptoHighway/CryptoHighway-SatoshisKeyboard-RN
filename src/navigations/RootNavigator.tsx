@@ -6,6 +6,7 @@ import MainNavigator from './MainNavigator';
 import SkNavigator from './SkNavigator';
 import { SkYeniKabukKarti } from '../sk/kabuk/SkYeniKabukKarti';
 import { GunlukDonusKoku } from '../sk/ekranlar/gunlukDonus/GunlukDonusKoku';
+import { StreakHatirlaticiKoku } from '../components/LFA/streakHatirlatici';
 import { useFlagsStore } from '../store/flagsStore';
 import { useAuthStore } from '../store/authStore';
 import { useAppStore } from '../store/appStore';
@@ -152,6 +153,8 @@ export default function RootNavigator() {
       {isAuthenticated && !isAdminMode && <SkYeniKabukKarti />}
       {/* Daily Return sahnesi kökte, iki kabukta (iOS MainTabView + SKKokKatmani) — Blok 115. */}
       {isAuthenticated && !isAdminMode && <GunlukDonusKoku />}
+      {/* 22 sa streak hatırlatıcısı: dokunuş → LFA, Android açılışta geri kurma — Blok 123. */}
+      {isAuthenticated && !isAdminMode && <StreakHatirlaticiKoku />}
     </React.Fragment>
   );
 }

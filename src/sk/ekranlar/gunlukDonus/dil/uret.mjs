@@ -48,6 +48,8 @@ export const ANAHTARLAR = [
   'daily.ms.vigil.title', 'daily.ms.vigil.sub', 'daily.ms.circle.title', 'daily.ms.circle.sub',
   // Blok 121 — DailyReturnReminderScheduler (başlık · gövde) · rewardHint · NotificationDeniedBridge
   'push.daily.title', 'push.daily.body', 'daily.waiting', 'notif.denied.title', 'notif.denied.body',
+  // Blok 123 — LFAStreakReminderScheduler (22 sa söz · D3 72 sa söz); kapı aynı (`hatirlatici.ts`)
+  'push.streakRisk.title', 'push.streakRisk.body', 'push.d3.title', 'push.d3.body',
 ];
 
 const oku = dil => {
