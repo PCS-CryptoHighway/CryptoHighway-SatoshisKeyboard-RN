@@ -17,7 +17,8 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
   Y3 — beş bildirim konusu: TR adı dört yüzeyde bayt bayt aynı (iOS `settings.notif.topic.*`); EN adı
        büyük/küçük harf dışında aynı; bildirim metinlerinde TR "siz" eki/emri 0 (oyun "sen" der).
   Y4 — KARAR 77: TR "bant" yalnız EN band satırında; EN tape satırının TR'si "şerit" der (girdi kaydı istisnası
-       adıyla); EN keycap satırının TR'si "tuş" der, çıplak "kapak" yalnız Dolap rolünde (adıyla).
+       adıyla); EN keycap satırının TR'si "tuş" der (ya da 77 b tür etiketi "Klavye görünümü"),
+       çıplak "kapak" yalnız Dolap rolünde (adıyla).
   Y5 — vakum: en az EN_AZ_DEGER TR değeri + EN_AZ_LITERAL kaynak dosyası.
   Y6 — (RN Blok 99, iOS tur 17 f5f65797 · KARAR 57 e + 59 k) EN değeri stake diyen her satırın TR'si
        "yatır" sözünü taşır; "miktar" · "bahis" · "ayrılan" demez. Çapa: en az STAKE_CIFT_EN_AZ çift.
@@ -107,6 +108,9 @@ KEYCAP_OZEL = re.compile(r"keycap sigil", re.I)
 BANT = re.compile(r"\bbant")
 SERIT = re.compile(r"şerit")
 TUS = re.compile(r"\btuş")
+# 77 b: kozmetik TÜR etiketi "Klavye görünümü" kalır (Server info-tr; RN Blok 108 paket `blurb.cosmetic`
+# "Keycaps, animations…" → "Klavye görünümleri, animasyonlar…") — EN keycap satırının TR'si bunu da diyebilir.
+TUR_ETIKETI = re.compile(r"klavye görünüm")
 KAPAK = re.compile(r"kapa[kğ]")
 TUS_KAPAGI = re.compile(r"tuş kapa[kğ]")
 TAPE_ISTISNA = {
@@ -300,7 +304,7 @@ def y4(tr, en):
             isabet.append((d, y, "Y4 bant yalnız EN band rolünde (77 c)"))
         if TAPE.search(e) and (d, y) not in TAPE_ISTISNA and not SERIT.search(k):
             isabet.append((d, y, "Y4 EN tape → TR şerit (77 c)"))
-        if KEYCAP.search(KEYCAP_OZEL.sub("", e)) and not TUS.search(k):
+        if KEYCAP.search(KEYCAP_OZEL.sub("", e)) and not TUS.search(k) and not TUR_ETIKETI.search(k):
             isabet.append((d, y, "Y4 EN keycap → TR tuş (77 a)"))
         if KAPAK.search(k) and not TUS_KAPAGI.search(k) and (d, y) not in KAPAK_ISTISNA:
             isabet.append((d, y, "Y4 çıplak kapak → tuş / tuş kapağı (77 a/b)"))
@@ -316,7 +320,7 @@ def y4(tr, en):
             isabet.append((*yer, "Y4 ⓘ bant yalnız EN band rolünde (77 c)"))
         if TAPE.search(e) and not SERIT.search(k):
             isabet.append((*yer, "Y4 ⓘ EN tape → TR şerit (77 c)"))
-        if KEYCAP.search(KEYCAP_OZEL.sub("", e)) and not TUS.search(k):
+        if KEYCAP.search(KEYCAP_OZEL.sub("", e)) and not TUS.search(k) and not TUR_ETIKETI.search(k):
             isabet.append((*yer, "Y4 ⓘ EN keycap → TR tuş (77 a)"))
         if KAPAK.search(k) and not TUS_KAPAGI.search(k):
             isabet.append((*yer, "Y4 ⓘ çıplak kapak → tuş / tuş kapağı (77 a/b)"))
@@ -383,7 +387,7 @@ def y8(trb):
     """TR ⓘ'de emir adları Türkçe (58 c); çapa terminal ⓘ'sinde (silerek yeşil olunmaz)."""
     isabet = []
     for (grup, sid), v in trb.items():
-        if EMIR_EN_ADI.search(kucuk(v)):
+        if EMIR_EN_ADI.search(v.lower()):  # İngilizce ad: Python lower (Türkçe I → ı "TRAILING"i kaçırır)
             isabet.append((f"ⓘ/{grup}", sid, "Y8 TR ⓘ take-profit/stop-loss/trailing → kâr al/zarar durdur/izleyen stop (58 c)"))
     terminal = kucuk(" ".join(v for (g, _), v in trb.items() if g == "terminal"))
     for kok in EMIR_CAPA:
@@ -416,10 +420,13 @@ def oz_sinama():
         (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
         (len(y8({("terminal", "a"): "Stop-Loss ve TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
         (len(y8({("terminal", "a"): "Take profit", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
+        (len(y8({("terminal", "a"): "TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
         (len(y8({("terminal", "a"): "Kâr al, ZARAR DURDUR, İzleyen stop"})), 0),
         (len(y8({("terminal", "a"): "kâr al ve zarar durdur"})), 1),
         (len(y7({}, {}, {("craft", "a"): "pazar YERİ"})), 1),
         (len(y7({}, {}, {("craft", "a"): "Pazar komisyonu"})), 0),
+        (bool(TUR_ETIKETI.search(kucuk("KLAVYE GÖRÜNÜMLERİ"))), True),
+        (bool(TUR_ETIKETI.search(kucuk("Klavye görevleri"))), False),
     ]
     return [i for i, (r, n) in enumerate(beklenen) if (len(r) if isinstance(r, list) else r) != n]
 

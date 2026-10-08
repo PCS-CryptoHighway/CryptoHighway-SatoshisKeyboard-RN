@@ -28,7 +28,9 @@ const KOK = resolve(PAKET, '..', '..', '..');
 const args = process.argv.slice(2);
 const deger = ad => (args.indexOf(ad) >= 0 ? args[args.indexOf(ad) + 1] : undefined);
 const DOGRULA = args.includes('--dogrula');
-const IOS_KLASORU = deger('--ios');
+// `SK_AYNA_IOS` (sk_piyasa / bilgi aynasıyla aynı ad, RN Blok 108): iOS dalı `sk`ye inmeden önce o worktree'nin
+// DOSYALARI okunur (`--ios` önce gelir). Açık istisna: iOS Blok 102 `sk`de olunca değişken verilmez.
+const IOS_KLASORU = deger('--ios') ?? process.env.SK_AYNA_IOS;
 const REF = deger('--ref') ?? 'origin/sk';
 const IOS_DEPO = resolve(KOK, '..', 'IOS');
 

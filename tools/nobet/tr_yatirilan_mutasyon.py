@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """TR YATIRILAN mutasyon koşusu (KARAR 59 k + 77 · sk-rn-tr-yatirilan, 2026-10-08; elle koşulur, nöbet değil).
 RN Blok 99 (sk-rn-87-ayna): Y6 stake satırı + Y7 KARAR 78 Pazar tek ad; K1 (EN MarketPlace serbest) Y7 ile M19 oldu.
+RN Blok 108 (sk-rn-info-101): Server 101 ⓘ aynası — Pazar istisnası kapandı (M28 · M30), Arena/bakiye çapası (M31–M33),
+Y8 TP/SL TR adları (M34–M37), 77 b tür etiketi (M38 · K5). Bir mutasyon birden çok (eski, yeni) çifti taşıyabilir.
 her mutasyon tek çapayı değiştirir, `tr_yatirilan.py` koşar. M* KIRMIZI (vakum ⚪), K* (kontrol) YEŞİL beklenir.
 Dosya her durumda geri yazılır; sonda git status temiz olmalı."""
 import os
@@ -27,6 +29,10 @@ LC = "src/sk/ekranlar/lonca/dil/tr.json"
 LC_EN = "src/sk/ekranlar/lonca/dil/en.json"
 AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 CR = "src/sk/bilgi/icerik-tr/craft.icerik.tr.json"
+TP = "src/sk/bilgi/icerik-tr/transparency.icerik.tr.json"
+BA = "src/sk/bilgi/icerik-tr/bar.icerik.tr.json"
+TE = "src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json"
+PK = "src/sk/paket/dil/tr.json"
 M = [
     # Y3 bildirim konusu
     ("M1 ayar sayfası MARKETPLACE geri Pazar Yeri", "KIRMIZI", LO, '"MARKETPLACE": "Pazar",\n        "TRADE"', '"MARKETPLACE": "Pazar Yeri",\n        "TRADE"'),
@@ -35,7 +41,7 @@ M = [
     ("M4 çapasız bildirim metni siz dili", "KIRMIZI", LO, "bildirimler burada görünecek.", "bildirimler burada görünecek, kontrol edin."),
     # Y1 stake sözü
     ("M5 TR bankrol (uyanış iade)", "KIRMIZI", UY, "tur geçersiz, yatırılan tutar geri döndü.", "tur geçersiz, BANKROL geri döndü."),
-    ("M6 TR sermaye (ⓘ Arena)", "KIRMIZI", AR, "ortak bakiyenden alınan $1.000", "ortak sermayenden alınan $1.000"),
+    ("M6 TR sermaye (ⓘ Arena)", "KIRMIZI", AR, "ortak bakiyenden yatırılan $1.000", "ortak sermayenden yatırılan $1.000"),
     ("M7 EN bankroll (uyanış iade)", "KIRMIZI", UY_EN, "Level with the lock: stake returned.", "Level with the lock: bankroll returned."),
     ("M8 kaynak dizesinde bankroll", "KIRMIZI", PS, "'Copy Scroll')", "'Copy bankroll')"),
     ("M9 silerek yeşil: ⓘ stake cümlesi yatır demiyor", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 alır."),
@@ -65,10 +71,20 @@ M = [
     ("M25 Android EN primer geri MarketPlace", "KIRMIZI", AN, "System, Marketplace, Trade", "System, MarketPlace, Trade"),
     ("M26 1.3 kilit ekranı pazar yeri", "KIRMIZI", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazar yerinde takas et."),
     ("M27 ⓘ istisnasız sayfada pazar yeri", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 yatırır; ödül pazar yerinde."),
-    ("M28 ölü pazar istisnası: Server craft ⓘ düzeltti", "KIRMIZI", CR, "Paragon sonrası reforge, pazar yeri, KEYS", "Paragon sonrası reforge, pazar, KEYS"),
+    ("M28 ⓘ craft geri pazar yeri (Blok 108: istisna kapandı)", "KIRMIZI", CR, "Paragon sonrası reforge, pazar, KEYS", "Paragon sonrası reforge, pazar yeri, KEYS"),
+    ("M30 ⓘ transparency geri pazar yeri", "KIRMIZI", TP, "ayrıca pazar komisyonları", "ayrıca pazar yeri komisyonları"),
+    ("M31 ⓘ arena.page geri bakiye/alınan", "KIRMIZI", AR, "aynı yatırılanla oynar: maç başında ortak bakiyenden yatırılan $1.000", "aynı sanal bakiyeyle oynar: maç başında ortak bakiyenden alınan $1.000"),
+    ("M32 ⓘ arena.duel geri bakiye", "KIRMIZI", AR, [("Aynı piyasa, aynı yatırılan $1.000:", "Aynı piyasa, aynı $1.000 bakiye:"), ("Yatırılan $1.000 düello başında", "$1.000 düello başında")]),
+    ("M33 ⓘ bar.usd geri alır", "KIRMIZI", BA, "$1.000'ı buradan yatırır", "$1.000'ını buradan alır"),
+    ("M34 terminal ⓘ geri stop-loss", "KIRMIZI", TE, "zarar durdur tersi.", "stop-loss tersi."),
+    ("M35 terminal ⓘ geri trailing stop", "KIRMIZI", TE, "Oynak piyasada izleyen stop erken satabilir.", "Oynak piyasada trailing stop erken satabilir."),
+    ("M36 çapa: terminal ⓘ 'kâr al' yok (İngilizce adsız da)", "KIRMIZI", TE, [("likidasyon ve kâr al kesik", "likidasyon ve hedef kesik"), ("Kâr al long'da", "Hedef long'da"), ("Zarar durdur, kâr al, izleyen stop", "Zarar durdur, hedef, izleyen stop")]),
+    ("M37 dedektör: trailing deseni düştü", "KIRMIZI", NB, 'r"take[\\s-]*profit|stop[\\s-]*loss|trailing"', 'r"take[\\s-]*profit|stop[\\s-]*loss"'),
+    ("M38 paket blurb.cosmetic: tür etiketi de tuş da yok", "KIRMIZI", PK, "Klavye görünümleri, animasyonlar", "Klavye kaplamaları, animasyonlar"),
     ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer")', 'PAZAR_TR = re.compile(r"market\\s*place")'),
     # kontroller
     ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE)", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MARKETPLACE"'),
+    ("K5 KONTROL: blurb.cosmetic tuş kapağı der (77 b)", "YESIL", PK, "Klavye görünümleri, animasyonlar", "Tuş kapakları, animasyonlar"),
     ("K4 KONTROL: TR pazar sözü serbest (pazar → pazarlar)", "YESIL", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazarlarda takas et."),
     ("K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır", "YESIL", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapak cam."'),
     ("K3 KONTROL: tuş kapağı biçimi serbest", "YESIL", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan tuşlara bas; tuş kapağı kozmetiktir."),
@@ -83,16 +99,21 @@ def nobet():
 
 def main():
     tutan = 0
-    for ad, bekle, yol, eski, yeni in M:
+    for ad, bekle, yol, *degisim in M:
+        ciftler = degisim[0] if len(degisim) == 1 else [tuple(degisim)]
         p = os.path.join(KOK, yol)
         with open(p, encoding="utf-8") as f:
             asil = f.read()
-        if asil.count(eski) != 1:
-            print(f"{ad}: ÇAPA YOK ({asil.count(eski)} eşleşme)", flush=True)
+        eksik = [e for e, _ in ciftler if asil.count(e) != 1]
+        if eksik:
+            print(f"{ad}: ÇAPA YOK ({eksik[0][:60]})", flush=True)
             continue
+        yeni_metin = asil
+        for eski, yeni in ciftler:
+            yeni_metin = yeni_metin.replace(eski, yeni, 1)
         try:
             with open(p, "w", encoding="utf-8") as f:
-                f.write(asil.replace(eski, yeni, 1))
+                f.write(yeni_metin)
             kod, ozet = nobet()
         finally:
             with open(p, "w", encoding="utf-8") as f:
