@@ -19,6 +19,8 @@ import {
   lfaClaim,
   lfaSubmit,
   getLfaBadgeStatus,
+  getLfaBadgeSlot,
+  selectLfaBadgePassive,
 } from '../../services/lfa/lfa.service';
 import { useEffect } from 'react';
 import { useLFAStore, EquippedItemMap } from '../../store/LFA/LFAStore';
@@ -183,5 +185,29 @@ export const useBadgeStatus = () => {
     queryFn: () => getLfaBadgeStatus(),
     enabled: !!uid,
     staleTime: 1000 * 60 * 2,
+  });
+};
+
+// ============================================================
+// BADGE PASSIVE (KARAR 67) — seçici yalnız sahip olunanları listeler
+// ============================================================
+
+export const useLfaBadgeSlot = (enabled: boolean) => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['lfa-badge-slot', uid],
+    queryFn: () => getLfaBadgeSlot(),
+    enabled: !!uid && enabled,
+  });
+};
+
+export const useSelectLfaBadgePassive = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (itemCode: string) => selectLfaBadgePassive(itemCode),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
+      queryClient.invalidateQueries({ queryKey: ['lfa-badge-slot'] });
+    },
   });
 };

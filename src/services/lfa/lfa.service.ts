@@ -5,6 +5,7 @@ import {
   LFASubmitPayload,
   IUserLfaStats,
   BadgeStatusResponse,
+  BadgeSlotResponse,
 } from './lfa.types';
 import { createUILogger } from '../../utils/logger';
 
@@ -61,4 +62,34 @@ export const getLfaBadgeStatus = async (): Promise<BadgeStatusResponse | null> =
     console.warn('[BADGE] exception:', error);
     return null;
   }
+};
+
+/** apiClient `{ data }` zarfını açar. LFA rozetinin v3 yuvası (Server `SLOT_GAME_MAP` 1 = lfa). */
+export const LFA_ROZET_YUVASI = 1;
+
+/**
+ * KARAR 67 — pasif seçici: `availablePassives` sunucuda yalnız SAHİP OLUNAN
+ * (quantity > 0), kuşanılı olmayan havuz eşyalarıdır. İstemci listeyi
+ * genişletmez; sahiplik iki kez sunucuda sınanır.
+ */
+export const getLfaBadgeSlot = async (): Promise<BadgeSlotResponse> => {
+  const { data, error } = await apiClient.get<BadgeSlotResponse>(`/v3/badges/${LFA_ROZET_YUVASI}`);
+  if (error || !data) {
+    logger.error('getLfaBadgeSlot error', error);
+    throw toAppError(error);
+  }
+  return data;
+};
+
+/** Hata `PASSIVE_NOT_OWNED` → `errors.backend.passiveNotOwned` (D8). */
+export const selectLfaBadgePassive = async (itemCode: string): Promise<BadgeSlotResponse> => {
+  const { data, error } = await apiClient.post<BadgeSlotResponse>(
+    `/v3/badges/${LFA_ROZET_YUVASI}/passive`,
+    { itemCode },
+  );
+  if (error || !data) {
+    logger.error('selectLfaBadgePassive error', error);
+    throw toAppError(error);
+  }
+  return data;
 };

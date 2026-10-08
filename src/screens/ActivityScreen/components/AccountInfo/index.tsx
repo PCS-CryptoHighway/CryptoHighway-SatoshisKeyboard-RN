@@ -16,6 +16,8 @@ import { ShowcaseItem } from '../../services/showcase.service';
 import { getActiveDisplayBalance } from '../../../../utils/balance';
 import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
+import { rozetYuvasiEtiketi } from '../../../../sk/lfa/rozetPasif';
+import { usePasifUykuBildirimi } from '../../../../sk/lfa/usePasifUykuBildirimi';
 
 const AccountInfo = () => {
   const styles = useStyles();
@@ -35,6 +37,8 @@ const AccountInfo = () => {
   }, [badgeStatus]);
 
   const isComplete = badgeStatus?.setComplete ?? false;
+  // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
+  usePasifUykuBildirimi(badgeStatus?.activeBadge);
 
   return (
     <View style={styles.container}>
@@ -51,7 +55,8 @@ const AccountInfo = () => {
                 isComplete={isComplete}
                 equippedCount={equippedCount}
                 displayName={badgeStatus?.activeBadge?.displayName}
-                multiplier={badgeStatus?.activeBadge?.passives?.usdMultiplier}
+                // KARAR 66/67: "70×" yanlıştı (yüzde Gold bonusu, sanal $ çarpanı değil).
+                passiveLabel={rozetYuvasiEtiketi(badgeStatus?.activeBadge)}
                 onPress={() => navigateTo('LfaEquipment')}
               />
             );
@@ -78,7 +83,7 @@ type BadgeSlotProps = {
   isComplete: boolean;
   equippedCount: number;
   displayName?: string;
-  multiplier?: number;
+  passiveLabel: string;
   onPress: () => void;
 };
 
@@ -86,7 +91,7 @@ const BadgeSlot = ({
   isComplete,
   equippedCount,
   displayName,
-  multiplier,
+  passiveLabel,
   onPress,
 }: BadgeSlotProps) => {
   const styles = useStyles();
@@ -101,8 +106,8 @@ const BadgeSlot = ({
       {isComplete ? (
         <>
           <Text style={styles.badgeIcon}>👑</Text>
-          <Text style={styles.badgeMultiplierText}>
-            {multiplier ? `${multiplier}×` : ''}
+          <Text style={styles.badgeMultiplierText} numberOfLines={1} adjustsFontSizeToFit>
+            {passiveLabel}
           </Text>
         </>
       ) : (

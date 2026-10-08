@@ -101,7 +101,7 @@ const LFAMiniScreen = () => {
           <View style={styles.infoCard}>
             <Text style={styles.infoCardTitle}>⚡ Claim</Text>
             <Text style={styles.infoCardText}>
-              Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse claim sırasında sanal $ çarpanı uygulanır. Claim sonrası combo sıfırlanır.
+              Sol taraftaki ⚡ yıldırım butonuna bastığında biriken tüm combo sanal $'a çevrilir ve cüzdanına eklenir. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Claim sonrası combo sıfırlanır.
             </Text>
           </View>
 

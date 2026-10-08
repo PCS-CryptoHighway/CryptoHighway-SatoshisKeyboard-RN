@@ -12,11 +12,23 @@ import {
   useEquipItem,
   useUnequipItem,
   useEquippedLFAItems,
+  useLfaBadgeSlot,
+  useSelectLfaBadgePassive,
 } from '../../hook/LFA/lfa.hook';
 import { ITEM_CODES } from '../../constants/items';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 import { useStyles } from './styles';
 import { useRenk } from '../../sk/ekran/tema';
+import { useTranslation } from 'react-i18next';
+import {
+  esyaAdi,
+  goldBonusSatiri,
+  goldBonusYuzdesi,
+  pasifDurumu,
+  pasifSatiri,
+} from '../../sk/lfa/rozetPasif';
+import { usePasifUykuBildirimi } from '../../sk/lfa/usePasifUykuBildirimi';
+import { toAppError } from '../../utils/error';
 import { K } from '../../sk/ekran/klasik';
 
 // Badge set requires these 3 items
@@ -46,6 +58,15 @@ const LfaEquipmentScreen = () => {
   const { data: equippedData } = useEquippedLFAItems(true);
   const equipMutation = useEquipItem();
   const unequipMutation = useUnequipItem();
+  const { t } = useTranslation();
+  const isComplete = badgeStatus?.setComplete ?? false;
+  // KARAR 67 — seçici: sunucunun `availablePassives`ı yalnız sahip olunanlar.
+  const { data: badgeSlot } = useLfaBadgeSlot(isComplete);
+  const passiveMutation = useSelectLfaBadgePassive();
+  const activeBadge = badgeStatus?.activeBadge ?? null;
+  const goldYuzde = goldBonusYuzdesi(activeBadge);
+  // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
+  usePasifUykuBildirimi(activeBadge);
 
   // Owned items by code
   const ownedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
@@ -89,6 +110,7 @@ const LfaEquipmentScreen = () => {
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
+            queryClient.invalidateQueries({ queryKey: ['lfa-badge-slot'] });
           },
         },
       );
@@ -101,6 +123,7 @@ const LfaEquipmentScreen = () => {
       unequipMutation.mutate(slot, {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
+          queryClient.invalidateQueries({ queryKey: ['lfa-badge-slot'] });
         },
       });
     },
@@ -108,7 +131,6 @@ const LfaEquipmentScreen = () => {
   );
 
   const equippedCount = badgeStatus?.setItems?.filter(i => i.equipped).length ?? 0;
-  const isComplete = badgeStatus?.setComplete ?? false;
   const isLoading = badgeLoading || itemsLoading;
 
   return (
@@ -155,12 +177,17 @@ const LfaEquipmentScreen = () => {
               <Text style={styles.badgeSubtitle}>
                 {isComplete
                   ? badgeStatus?.activeBadge?.description ?? 'Set tamamlandı! Pasif etki aktif.'
-                  : '3 setten oluşan itemleri equip ederek badge aç.'}
+                  : t('lfa.passive.badgeRule')}
               </Text>
-              {isComplete && badgeStatus?.activeBadge?.passives && (
-                <Text style={styles.badgeMultiplier}>
-                  ×{badgeStatus.activeBadge.passives.usdMultiplier} USD Multiplier
-                </Text>
+              {/* D6 — pasif · seviye · durum; D2 — Ultimate ise Gold bonusu + tavan */}
+              {isComplete && activeBadge && (
+                <Text style={styles.passiveLine}>{pasifSatiri(activeBadge)}</Text>
+              )}
+              {isComplete && pasifDurumu(activeBadge) === 'DORMANT' && (
+                <Text style={styles.passiveAsleepLine}>{t('lfa.passive.asleep.line')}</Text>
+              )}
+              {isComplete && goldYuzde !== null && (
+                <Text style={styles.badgeMultiplier}>{goldBonusSatiri(goldYuzde)}</Text>
               )}
               {/* Progress dots */}
               <View style={styles.progressRow}>
@@ -230,6 +257,50 @@ const LfaEquipmentScreen = () => {
                 })}
               </View>
             </View>
+
+            {/* KARAR 67 — pasif seçici (D5 · D8 · D9) */}
+            {isComplete && badgeSlot && (
+              <View style={styles.itemsSection}>
+                <Text style={styles.sectionTitle}>{t('lfa.passive.picker.title')}</Text>
+                <Text style={styles.pickerRule}>{t('lfa.passive.picker.rule')}</Text>
+                {passiveMutation.isError && (
+                  <Text style={styles.pickerError}>
+                    {t('lfa.passive.failed')}: {t(toAppError(passiveMutation.error).key)}
+                  </Text>
+                )}
+                {badgeSlot.availablePassives.length === 0 && !badgeSlot.selectedPassive ? (
+                  <Text style={styles.itemDesc}>{t('lfa.passive.picker.empty')}</Text>
+                ) : (
+                  [
+                    ...(badgeSlot.selectedPassive &&
+                    !badgeSlot.availablePassives.includes(badgeSlot.selectedPassive)
+                      ? [badgeSlot.selectedPassive]
+                      : []),
+                    ...badgeSlot.availablePassives,
+                  ].map(code => {
+                    const secili = code === badgeSlot.selectedPassive;
+                    return (
+                      <Pressable
+                        key={code}
+                        disabled={secili || passiveMutation.isPending}
+                        onPress={() => passiveMutation.mutate(code)}
+                        style={[styles.itemCard, secili && styles.pickerRowSelected]}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: secili }}
+                      >
+                        <Text style={styles.itemEmoji}>{ITEM_ICONS[code] ?? '📦'}</Text>
+                        <View style={styles.itemInfo}>
+                          <Text style={styles.itemName}>{esyaAdi(code)}</Text>
+                          {secili && activeBadge && (
+                            <Text style={styles.itemDesc}>{pasifSatiri(activeBadge)}</Text>
+                          )}
+                        </View>
+                      </Pressable>
+                    );
+                  })
+                )}
+              </View>
+            )}
 
             {/* Item List */}
             <View style={styles.itemsSection}>

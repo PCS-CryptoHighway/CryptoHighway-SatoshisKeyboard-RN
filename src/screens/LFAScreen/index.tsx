@@ -32,7 +32,7 @@ import {
 } from '../../constants/items';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 import { useStyles } from './styles';
-import { sanalKurEtiketi } from '../../sk/para/kurAdi';
+import { goldBonusDegeri } from '../../sk/lfa/rozetPasif';
 
 const SLOT_COUNT = 3;
 
@@ -53,7 +53,8 @@ const formatStatValue = (itemCode: string, level: number): string => {
     case ITEM_CODES.FIRE:
       return `+${stats.cpsPerTrigger} CPS / ${stats.triggerEveryNClicks} tap`;
     case ITEM_CODES.ULTIMATE_MASTER:
-      return `${stats.usdMultiplier}× ${sanalKurEtiketi()}`;
+      // KARAR 66/68: yüzde Gold bonusu (sanal $ çarpanı değil), tavan yazılı.
+      return goldBonusDegeri(stats.usdMultiplier);
     case ITEM_CODES.CPS_MASTER:
       return `Max ${stats.cpsMaxLimit} CPC`;
     case ITEM_CODES.MUGETSU_MASTER:
@@ -622,7 +623,7 @@ const LFAScreen = () => {
         <View style={styles.infoCard}>
           <Text style={styles.infoCardTitle}>👑 Ultimate Master (ITM_105)</Text>
           <Text style={styles.infoCardText}>
-            Claim (⚡) sırasında sanal $ çarpanı uygular. Örneğin 2× = biriken combo normalde sanal $100 edecekse sanal $200 olur. Claim anında büyük fark yaratır.
+            Claim (⚡) sırasında sanal $'ın aynen yazılır; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.
           </Text>
         </View>
 

@@ -59,6 +59,21 @@ export const useStyles = ekranStili(r => ({
     color: r('altinMetin', K.lfaGold),
     marginTop: verticalScale(8),
   },
+  // KARAR 67 — pasif satırı (D6) + uyku açıklaması
+  passiveLine: {
+    fontFamily: 'Inter-SemiBold',
+    fontSize: moderateScale(13),
+    color: r('metin', K.white),
+    marginTop: verticalScale(8),
+    textAlign: 'center',
+  },
+  passiveAsleepLine: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(12),
+    color: r('soluk', K.white60),
+    marginTop: verticalScale(4),
+    textAlign: 'center',
+  },
   // Progress
   progressRow: {
     flexDirection: 'row',
@@ -202,6 +217,24 @@ export const useStyles = ekranStili(r => ({
   },
   unequipBtnText: {
     color: r('soluk', K.white60),
+  },
+  // KARAR 67 — pasif seçici (yalnız sahip olunan eşyalar)
+  pickerRule: {
+    fontFamily: 'Inter-Regular',
+    fontSize: moderateScale(11),
+    color: r('solukIkincil', K.white40),
+    marginTop: -verticalScale(6),
+    marginBottom: verticalScale(10),
+  },
+  pickerRowSelected: {
+    borderWidth: 1,
+    borderColor: r('kimlik', K.lfaGold),
+  },
+  pickerError: {
+    fontFamily: 'Inter-Medium',
+    fontSize: moderateScale(12),
+    color: r('zarar', K.error),
+    marginBottom: verticalScale(8),
   },
   notOwnedText: {
     fontFamily: 'Inter-Medium',

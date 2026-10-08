@@ -57,11 +57,12 @@ export const LFA_ITEMS: LFAItemDefinition[] = [
   {
     itemCode: ITEM_CODES.ULTIMATE_MASTER,
     name: 'Ultimate Master',
-    description: 'Claim ettiğindeki sanal $ çarpanını katlar.',
+    // KARAR 66/68: sanal $ çarpılmaz; aynı yüzdeyle Gold bonusu, günde en çok 1.000.
+    description: "Claim'de sanal $ aynen; üstüne aynı yüzdeyle Gold bonusu (günde en çok 1.000 Gold).",
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fultimate_master.png?alt=media',
     themeColor: '#FFD700',
-    statLabel: 'Virtual $ Multiplier',
+    statLabel: 'Gold Bonus',
   },
   {
     itemCode: ITEM_CODES.CPS_MASTER,
@@ -101,6 +102,7 @@ const BLUEPRINTS: Record<
     paragonScaling: 0.2,
   },
   ULTIMATE_MASTER: {
+    // Kod adı `usdMultiplier` KALIR (göç yok); değeri Gold bonusu YÜZDESİdir (KARAR 66).
     baseStats: { usdMultiplier: 20.0 },
     standardScaling: 5.0,
     paragonScaling: 1.0,
