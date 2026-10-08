@@ -1,0 +1,25 @@
+# R-K6b · gerçek fonksiyon çıktısı (KARAR 52 i · 62). U+00A0 görünmez boşluktur (TR kısa sayı harfinden önce).
+YÜZEY                                 GİRDİ                     EN                                TR
+Lonca · Order Hub katkı puanı         1500                      1.5K                              1,5 B
+Lonca · Vanguard puanı                1999999                   1.9M                              1,9 Mn
+Sezon · HXP çubuğu                    390 / 1000                390 / 1,000 HXP                   390 / 1.000 HXP
+Sezon · VIP ödenek                    2500                      +2,500 Gold                       +2.500 Gold
+Sezon · etkinlik skoru                22590                     22.5K                             22,5 B
+Mağaza · Gold kademesi                25000                     25,000 GOLD                       25.000 GOLD
+Mağaza · paket içeriği                5000 + 3 scroll           5,000 Gold + 3x Refinement Boost Scroll 5.000 Gold + 3x Refinement Boost Scroll
+Mağaza · VIP puanı                    747394027310              747.3B                            747,3 Mr
+Ayarlar · tüm zaman skoru             2500                      2.5K                              2,5 B
+İlerleme · drop oranı (Normal)        0.0999                    0.0999%                           %0,0999
+İlerleme · drop oranı (Basic)         1.0                       1.0%                              %1,0
+İlerleme · Daily çarpanı              0.5                       0.5x                              0,5x
+Defterler · Proving eşik fiyatı       "2400"                    2,400.00                          2.400,00
+Defterler · Proving gösterilen oran   "26.1250"                 26.125%                           %26,125
+Defterler · Kayıt Salonu gücü         20                        20x                               20x
+Salon · vitrin bakiyesi               2500                      2,500 Gold                        2.500 Gold
+Salon · dövüş kombosu                 12                        STORMBREAK 12x                    STORMBREAK 12x
+Sefer · Streak çarpanı                170 (yüz tabanlı)         1.70x                             1,70x
+Hunt · zincir hedefi                  250000                    250,000                           250.000
+Terminal · teminat çipi etiketi       10                        10%                               %10
+Terminal · teminat alanı (MARGIN)     bakiye 1000000 P1X · %10  1000.00                           1000,00
+Üst bar · Gold                        12500                     12,500                            12.500
+Coin miktarı (dize)                   "1234.56789012"           1,234.56789012                    1.234,56789012
