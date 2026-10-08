@@ -12,6 +12,7 @@
  *  S8 WS `positionClosedDetail` (SK_1 `trade`) karneyi koyar; 1.3 kapanışı yok sayılır
  *  S9 `positionsDirty` liste + kayıt + ay maliyetini yeniler
  *  S10 tetik isteği: boş alan + eski değer = kaldır, aynı değer = dokunma
+ *  S11 Server'ın 7 kapanış sebebi (legend-lost dahil) + bilinmeyen yeni sebep: tek satır listeyi düşürmez
  */
 import { TerminalIstekHatasi, sunucuHatasiniSinifla } from '../hata';
 import { terminalDeposuKur, tetikIstegiKur, type TerminalIstemcisi } from '../servis';
@@ -219,5 +220,22 @@ describe('servis deposu', () => {
     expect(tetikIstegiKur({ tp: '', sl: '', trailPct: '' }, { tp: null, sl: null, trailPct: null })).toEqual({});
     expect(tetikIstegiKur({ tp: '', sl: '80000', trailPct: '1' }, { tp: 90000, sl: 80000, trailPct: null })).toEqual({ tp: null, trailPct: 1 });
     expect(tetikIstegiKur({ tp: 'abc', sl: '', trailPct: '' }, { tp: 1, sl: null, trailPct: null })).toEqual({ });
+  });
+
+  // Web istemcisi `legend-lost`u tanımıyordu; tek satır bütün geçmişi düşürüyordu (Blok 87 aynası).
+  // Server `terminal.adapter.ts` › `TerminalKapanisSebebi` 7 sebep; RN `reason`ı metin olarak alır.
+  it('S11 legend-lost ve bilinmeyen sebep geçmişi düşürmez', async () => {
+    const sebepler = ['manual', 'take-profit', 'stop-loss', 'trailing-stop', 'liquidation', 'trial-ended', 'legend-lost', 'gelecek-sebep'];
+    const { depo } = kur({
+      'GET /sk/terminal/trades?limit=12': { items: sebepler.map((r, i) => KAYIT(`t${i}`, { reason: r })), next: null, monthCostsUsd: 0 },
+    });
+    await depo.getState().yukle();
+    expect(depo.getState().acik).toBe(true);
+    expect(depo.getState().islemler.map(t => t.reason)).toEqual(sebepler);
+    depo.getState().wsMesaji({
+      type: 'positionClosedDetail',
+      payload: { positionId: 'p1', rulesVersion: 'SK_1', reason: 'legend-lost', trade: KAYIT('p1', { reason: 'legend-lost' }) },
+    });
+    expect(depo.getState().karne?.reason).toBe('legend-lost');
   });
 });

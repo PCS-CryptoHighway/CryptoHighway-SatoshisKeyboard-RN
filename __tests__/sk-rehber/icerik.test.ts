@@ -68,7 +68,8 @@ test('dil tablosu: her anahtar EN ve TR\'de var; tablo fazlası yok', () => {
   expect(Object.keys(en).sort()).toEqual(hepsi);
   expect(Object.keys(tr).sort()).toEqual(hepsi);
   // 314 → 316 (iOS fb2f77e5): 13 cümle-anahtar kalktı, 15 nokta-anahtar geldi.
-  expect(hepsi.length).toBe(316);
+  // 316 → 317 (iOS 4189979e, Blok 99): Onboarding ileri düğmesi `etiket.next` (d4cba18f).
+  expect(hepsi.length).toBe(317);
 });
 
 test('her ikon adı çizilir (boş SVG yok) ve her renk adı tanımlı', () => {

@@ -19,49 +19,21 @@
 export const USTUNE = {
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.
-  sefer: {
-    'sefer.a11y.returned': { tr: ['Kademe, seri ve sıralamadan', 'Kademe, Streak ve sıralamadan'] }, // 64
-    'hunt.slot.streak': { tr: ['SERİ HEDEFİ', 'STREAK HEDEFİ'] }, // 64 (EN STREAK MARK)
-    // Denetim 10-08 (b): kaynak currentStreak; EN "chain" CH'de zincir sayacı. iOS sk-streak-chain 55e5338e.
-    'sefer.road.opens': { en: ['of the chain', 'of your streak'] },
-    'sefer.slot.1.opens': { en: ['Open on your first day of the chain', 'Open on the first day of your streak'] },
-    'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
-    // KARAR 59 n (RN-tr-pano 10-08; Server Blok 71): leaderboard → tablo, görev panosu → pano.
-    // Yeni metin iOS b6 aebde296 Hunt.strings ile BAYT EŞİT; iOS `sk`ye inince KAPANDI → sil.
-    'hunt.compass.board': { tr: ['Günlük tahta ilk', 'Günlük tablo ilk'] },
-    'hunt.compass.unranked': {
-      tr: ['Günlük tahtada değilsin. Tek temiz zincir seni tahtaya yazar.', 'Günlük tabloda değilsin. Tek temiz zincir seni tabloya yazar.'],
-    },
-    'hunt.distance.inRange.board': { tr: ['Günlük tahta 00:00', 'Günlük tablo 00:00'] },
-    'hunt.drill.empty': { tr: ['Görev tahtası', 'Görev panosu'] }, // EN "board of quests" = görev panosu
-    'hunt.lean.body': { tr: ['Tahta sana', 'Tablo sana'] },
-    'hunt.lean.header': { tr: ['TAHTA EĞİMİ', 'TABLO EĞİMİ'] },
-    'hunt.notify.inRange.board': { tr: ['günlük tahtanın', 'günlük tablonun'] },
-    'hunt.slot.board': { tr: ['TAHTA HEDEFİ', 'TABLO HEDEFİ'] },
-    'hunt.slot.board.opens': { tr: ['Aylık tahtayı', 'Aylık tabloyu'] },
-  },
   // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR — KAPANDI: iOS b6 7ffed752 (tur 15) +
   // Server birlesim-7 `cekmece.json` d142a421 TABLOLAR yazıyor; kabuk tr.json artık iOS'tan düz gelir.
   // KARAR 62 b·c (RN-abonelik-dil 10-08): çarpan = sayı + ASCII x, sonda; × ve önde x yok;
   // TR ondalık virgül. Yeni metin iOS `sk-k6-birlesim-4` dizeleriyle BAYT EŞİT (I-K6-7);
   // iOS `sk`ye birleşince her satır KAPANDI diye kırmızıya düşer → sil.
-  uyanis: {
-    'uyanis.arcade.kat': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni ("1.50x")
-    'uyanis.kimlik.klavye.alt': { tr: ['1.0x', '1,0x'] },
-  },
-  magaza: {
-    'purchase.starter.item2': { tr: ['3×', '3x'] },
-    'purchase.starter.item3': { tr: ['3×', '3x'] },
-  },
+  // KAPANDI 10-08 (RN Blok 99), iOS birlesim-6 4189979e — iOS kararı uyguladı, satırlar silindi:
+  // uyanis (`uyanis.arcade.kat` ×%@ → %@ · `uyanis.kimlik.klavye.alt` 1.0x → 1,0x) · magaza
+  // (`purchase.starter.item2/3` 3× → 3x) · salon (`fight.bout.bestChain` ×%d → %dx) · sefer (14: Streak 64,
+  // chain → streak, tahta → tablo/pano 59 n) · rehber (9: Liderlik Tablosu 59 n, ×60 → 60x, 1× → 1x).
   sezon: {
     // KARAR 59 n (RN-tr-pano 10-08): TR'de leaderboard anlamında "Leaderboard" 0 → liderlik tablosu (iOS b6 aebde296 bayt eşit).
     'vip.guardrail': { tr: ['Leaderboard skorları', 'Liderlik tablosu skorları'] },
     'vip.perk.frame': { tr: ['Leaderboard çerçevesi', 'Liderlik tablosu çerçevesi'] },
     'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
     'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
-  },
-  salon: {
-    'fight.bout.bestChain': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
   },
   ilerleme: {
     'daily.ch.rewardScale': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni
@@ -83,17 +55,6 @@ export const USTUNE = {
     'sicil.gate.board': { tr: ['TAHTAYA BAK', 'TABLOYA BAK'] },
     'sicil.rule.rank': { tr: ['Tahtanın dilimine gir', 'Tablonun dilimine gir'] },
   },
-  rehber: {
-    'lfa.tut.mech.rank.t': { tr: ["Leaderboard'da Tırmandırır", 'Liderlik Tablosunda Tırmandırır'] }, // 59 n (iOS b6 aebde296)
-    'lfa.tut.mech.multi.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
-    'lfa.tut.mech.odds.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
-    'subsTut.basic.f4': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-    'subsTut.premium.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-    'subsTut.pro.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-    'subsTut.pro.m5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-    'subsTut.ultimate.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-    'subsTut.ultimate.m5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
-  },
 };
 
 /**
@@ -104,7 +65,8 @@ export const USTUNE = {
  * (`◇  COMBO  ◇`, `◇  HIGH COMBO  ◇`) iki dilde EN, dokunulmaz. EN değişmez, kod adı değişmez.
  * iOS TR'si bir tabloda artık combo taşımıyorsa → 🔴 KAPANDI: tabloyu listeden sil.
  */
-export const KOMBO_TABLOLARI = ['ayarlar', 'defterler', 'ilerleme', 'lonca', 'magaza', 'rehber', 'salon'];
+// KAPANDI 10-08 (RN Blok 99), iOS birlesim-6 4189979e: ayarlar · lonca · magaza · rehber · salon TR'si combo taşımıyor.
+export const KOMBO_TABLOLARI = ['defterler', 'ilerleme'];
 const KOMBO_UNVAN = /[◇✦]\s+(?:HIGH )?COMBO\s+[◇✦]/g;
 export const trKombo = metin => {
   const korunan = [];

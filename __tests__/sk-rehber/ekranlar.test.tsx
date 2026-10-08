@@ -217,6 +217,14 @@ test('Onboarding: Atla ilk sayfadan çıkar ve "skip" olarak sayılır', async (
   expect(aktifRota()).toBe('Kok');
 });
 
+test('TR Onboarding: ileri düğmesi etiket.next → İleri (iOS d4cba18f; anahtarsız "Next" basılmaz)', async () => {
+  mockDil.language = 'tr';
+  const r = await kur(ONBOARDING_ROTASI);
+  expect(metinler(r)).toContain('İleri');
+  expect(metinler(r)).not.toContain('Next');
+  act(() => r.unmount());
+});
+
 test('TR: metin oyun dilinde; bölüm başlığı yerele duyarlı büyür', async () => {
   mockDil.language = 'tr';
   const r = await kur(REHBER_ROTASI);

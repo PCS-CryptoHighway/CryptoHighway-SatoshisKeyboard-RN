@@ -15,6 +15,12 @@ import { PiyasaNabzi } from '../nabiz';
 import { balina, detay, enstruman, kart, klavye, pozisyon, sunucuKur } from '../__yardim__/sunucu';
 
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
+// Blok 87 aynası (iOS tur 16 `SKManipBileti.kapanisEtiketi`): manip kapanış etiketi m3 tablosundan
+// okunur, terminalin sebep adından değil. Terminal sebebi burada tanınır bir izle döner: sızarsa test görür.
+jest.mock('../../terminal/SkPozisyonPaneli', () => ({
+  ...jest.requireActual('../../terminal/SkPozisyonPaneli'),
+  sebepMetni: (s: string) => `§${s}`,
+}));
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -157,9 +163,9 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).not.toContain("Satoshi's Keyboard");
   });
 
-  // iOS `SKManipBileti.kapanisEtiketi` (tur 15 74dbdccb): sunucunun kapattığı pozisyon (trial-ended ·
-  // legend-lost, Server Blok 83 KARAR 75 b) CLOSED yerine terminalin sebep adını büyük harfle taşır.
-  it('sunucu kapattı → kapanan satırın etiketi terminalin sebebi (TRIAL ENDED · KEYBOARD LOST)', async () => {
+  // iOS `SKManipBileti.kapanisEtiketi` (tur 16, Blok 87): sunucunun kapattığı pozisyon (trial-ended ·
+  // legend-lost, Server Blok 83 KARAR 75 b) CLOSED yerine m3 `piyasa.pozisyon.denemeBitti` / `.klavyeKaybedildi`.
+  it('sunucu kapattı → kapanan satırın etiketi m3 anahtarı (TRIAL ENDED · KEYBOARD LOST)', async () => {
     const s = sunucuKur();
     s.enstrumanlar.mockResolvedValue({ instruments: [enstruman()] });
     const kapali = { status: 'CLOSED' as const, closedAt: '2026-10-01T08:00:00.000Z', markPrice: null, unrealizedUsd: null };
@@ -180,6 +186,32 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).not.toContain('trial ended');
     expect(tumMetin(r)).not.toContain('keyboard lost');
     expect(tumMetin(r).match(/CLOSED · /g)).toHaveLength(1);
+    expect(tumMetin(r)).not.toContain('§');
+    // iOS `.rdlYazi(.etiket)`: satır etiket rolüyle çizilir (metin zaten büyük; rol tipografiyi de taşır).
+    const rol = (id: string) => r.root.findAll(n => n.props.testID === id && typeof n.props.rol === 'string')[0]?.props.rol;
+    expect(['P2', 'P3', 'P4', 'P5'].map(id => rol(`sk-manip-kapanis-${id}`))).toEqual(['etiket', 'etiket', 'etiket', 'etiket']);
+  });
+
+  it('TR: kapanış etiketi DENEME BİTTİ · KLAVYE KAYBEDİLDİ (m3 tablosu, büyük harf saklı)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      const s = sunucuKur();
+      s.enstrumanlar.mockResolvedValue({ instruments: [enstruman()] });
+      const kapali = { status: 'CLOSED' as const, closedAt: '2026-10-01T08:00:00.000Z', markPrice: null, unrealizedUsd: null };
+      s.pozisyonlar.mockResolvedValue({
+        positions: [
+          pozisyon({ ...kapali, id: 'P2', closeReason: 'trial-ended', pnlUsd: -3 }),
+          pozisyon({ ...kapali, id: 'P4', closeReason: 'legend-lost', pnlUsd: -1 }),
+        ],
+      });
+      const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
+      expect(metin(r, 'sk-manip-kapanis-P2')).toMatch(/^DENEME BİTTİ · /);
+      expect(metin(r, 'sk-manip-kapanis-P4')).toMatch(/^KLAVYE KAYBEDİLDİ · /);
+      expect(tumMetin(r)).not.toContain('§');
+    } finally {
+      i18n.language = 'en';
+    }
   });
 
   it('enstrüman durumu Prisma BÜYÜK harfi → doğru rozet (GRADUATED)', async () => {

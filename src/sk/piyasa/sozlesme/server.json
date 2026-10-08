@@ -1,7 +1,7 @@
 {
   "kaynak": {
-    "server": "Server a0034aa2",
-    "ios": "IOS eee94bd6"
+    "server": "Server 881e7bd9",
+    "ios": "IOS 4189979e"
   },
   "uretici": "src/sk/piyasa/sozlesme/uret.mjs",
   "not": "Elle düzenlenmez. Yanıt şekli = Server servis fonksiyonunun bildirilen dönüş tipi; istek = zod body anahtarları.",

@@ -19,6 +19,11 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
   Y4 — KARAR 77: TR "bant" yalnız EN band satırında; EN tape satırının TR'si "şerit" der (girdi kaydı istisnası
        adıyla); EN keycap satırının TR'si "tuş" der, çıplak "kapak" yalnız Dolap rolünde (adıyla).
   Y5 — vakum: en az EN_AZ_DEGER TR değeri + EN_AZ_LITERAL kaynak dosyası.
+  Y6 — (RN Blok 99, iOS tur 17 f5f65797 · KARAR 57 e + 59 k) EN değeri stake diyen her satırın TR'si
+       "yatır" sözünü taşır; "miktar" · "bahis" · "ayrılan" demez. Çapa: en az STAKE_CIFT_EN_AZ çift.
+  Y7 — (KARAR 78) Pazar tek ad: TR değerlerinde "Marketplace / MarketPlace / pazar yeri" 0 (TR "Pazar/pazar");
+       EN değerlerinde "MarketPlace" yazımı 0 (EN "Marketplace"). Android geçersiz kılması dahil.
+       İstisna adıyla: Server aynası ⓘ (RN üreticisi Server metnini taşır; düzeltme Server'da).
 
 Dedektör her koşuda kendini sınar (Türkçe büyük/küçük harf). Değer basılmaz: yalnız dosya · anahtar · kural.
 """
@@ -98,6 +103,17 @@ KAPAK = re.compile(r"kapa[kğ]")
 TUS_KAPAGI = re.compile(r"tuş kapa[kğ]")
 TAPE_ISTISNA = {
     (SALON_TR, "fight.bout.resendTape"): "77 d: dövüş girdi kaydı (bantGonder rolü), emir akışı değil",
+}
+# ── Y6 · Y7 ─────────────────────────────────────────────────────────────────
+STAKE_EN = re.compile(r"\bstak(?:e|es|ed)\b", re.I)
+STAKE_YANLIS = re.compile(r"miktar|bahis|ayrılan")
+STAKE_CIFT_EN_AZ = 4  # 2026-10-08: lonca clash.match.stake + uyanış arcade giriş/iade/void
+PAZAR_TR = re.compile(r"market\s*place|pazar\s*yer")
+PAZAR_EN_YAZIM = re.compile(r"MarketPlace")
+ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
+PAZAR_ISTISNA = {
+    (f"{BILGI_TR}/craft", "craft.fee"): "Server ⓘ aynası (content/sk/craft); TR 'pazar yeri' Server'da düzelir",
+    (f"{BILGI_TR}/transparency", "transparency.stock"): "Server ⓘ aynası (content/sk/transparency); TR 'pazar yeri' Server'da düzelir",
 }
 KAPAK_ISTISNA = {
     (DEFTER_TR, "locker.lore"): "Dolap kapağı (cam), tuş değil",
@@ -307,6 +323,50 @@ def y4(tr, en):
     return isabet
 
 
+def android_degerleri():
+    veri = oku(ANDROID_AYAR)
+    return ({(ANDROID_AYAR, f"tr.{k}"): v for k, v in veri["tr"].items()},
+            {(ANDROID_AYAR, f"en.{k}"): v for k, v in veri["en"].items()})
+
+
+def y6(tr, en):
+    isabet, cift = [], 0
+    for (d, y), e in en.items():
+        if "/icerik/" in d or not STAKE_EN.search(e):
+            continue
+        t = tr.get((d.replace("en.json", "tr.json") if d.endswith("/en.json") else d, y))
+        if t is None:
+            continue
+        cift += 1
+        k = kucuk(t)
+        if "yatır" not in k:
+            isabet.append((d, y, "Y6 EN stake → TR yatırılan (57 e · 59 k)"))
+        if STAKE_YANLIS.search(k):
+            isabet.append((d, y, "Y6 stake satırı miktar/bahis/ayrılan diyor → yatırılan"))
+    if cift < STAKE_CIFT_EN_AZ:
+        isabet.append(("src", "stake", f"Y6 vakum: {cift} EN stake ↔ TR çifti (en az {STAKE_CIFT_EN_AZ})"))
+    return isabet
+
+
+def y7(tr, en):
+    isabet = []
+    for (d, y), v in tr.items():
+        if "/icerik-tr/" not in d and PAZAR_TR.search(kucuk(v)):  # ⓘ aşağıda sayfa olarak (istisna sayfa adıyla)
+            isabet.append((d, y, "Y7 TR Marketplace / pazar yeri → Pazar (78)"))
+    for (d, y), v in en.items():
+        if PAZAR_EN_YAZIM.search(v):
+            isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
+    trb = bilgi_sayfalari("tr")
+    for (grup, sid), v in trb.items():
+        yer = (f"{BILGI_TR}/{grup}", sid)
+        if PAZAR_TR.search(kucuk(v)) and yer not in PAZAR_ISTISNA:
+            isabet.append((*yer, "Y7 ⓘ TR pazar yeri → pazar (78)"))
+    for yer, karar in PAZAR_ISTISNA.items():
+        if not PAZAR_TR.search(kucuk(trb.get((yer[0].split("/")[-1], yer[1]), ""))):
+            isabet.append((*yer, f"Y7 ölü istisna — Server düzeltti, satırı sil ({karar})"))
+    return isabet
+
+
 def oz_sinama():
     tr0 = {(LOCALES_TR, "walletScreen.barbell.whyBody"): "tüm sermayelerini",
            (LOCALES_TR, "walletScreen.barbell.learnBody"): "Sınırlı sermaye ile"}
@@ -324,6 +384,11 @@ def oz_sinama():
         (bool(KEYCAP.search(KEYCAP_OZEL.sub("", "Keycap Sigil"))), False),
         (len(literal_satir("t('a', 'the bankroll went back')")), 1),
         (len(literal_satir("// yorum 'bankrol geri'")), 0),
+        (len(y7({("x", "a"): "PAZAR YERİ GEÇMİŞİ"}, {})), 1),
+        (len(y7({("x", "a"): "Marketplace Geçmişi"}, {})), 1),
+        (len(y7({("x", "a"): "Pazarı Aç"}, {("x", "a"): "Open Marketplace"})), 0),
+        (len(y7({}, {("x", "a"): "System, MarketPlace, Trade"})), 1),
+        (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
     ]
     return [i for i, (r, n) in enumerate(beklenen) if (len(r) if isinstance(r, list) else r) != n]
 
@@ -344,14 +409,16 @@ def main():
     if len(tr) < EN_AZ_DEGER or len(kaynak) < EN_AZ_LITERAL:
         bitir(OLCULEMEDI, f"tr_yatirilan: vakum — {len(tr)} TR değeri (en az {EN_AZ_DEGER}) · "
                           f"{len(kaynak)} kaynak dosyası (en az {EN_AZ_LITERAL})")
-    isabet = y1(tr, en) + y1_capa() + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
+    atr, aen = android_degerleri()
+    isabet = (y1(tr, en) + y1_capa() + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
+              + y6(tr, en) + y7({**tr, **atr}, {**en, **aen}))
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr)} TR · {len(en)} EN değeri · {len(kaynak)} kaynak · {len(KONULAR)} bildirim konusu × 4 yüzey · "
-            f"istisna {len(SERMAYE_ISTISNA) + len(TAPE_ISTISNA) + len(KAPAK_ISTISNA)}")
+            f"istisna {len(SERMAYE_ISTISNA) + len(TAPE_ISTISNA) + len(KAPAK_ISTISNA) + len(PAZAR_ISTISNA)}")
     if isabet:
-        bitir(KIRMIZI, f"tr_yatirilan: {len(isabet)} ihlal (KARAR 59 k · 77) · {ozet}")
-    bitir(YESIL, f"tr_yatirilan: stake = yatırılan · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · {ozet}")
+        bitir(KIRMIZI, f"tr_yatirilan: {len(isabet)} ihlal (KARAR 59 k · 77 · 78) · {ozet}")
+    bitir(YESIL, f"tr_yatirilan: stake = yatırılan · Pazar tek ad · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · {ozet}")
 
 
 if __name__ == "__main__":

@@ -21,7 +21,6 @@ import { carpanMetni } from '../sayi/sayi';
 import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
-import { sebepMetni } from '../terminal/SkPozisyonPaneli';
 import { PIkon } from './ikonlar';
 import {
   PAyrac,
@@ -332,15 +331,17 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
 };
 
 /**
- * Kapanan satırın etiketi (iOS `SKManipBileti.kapanisEtiketi`, tur 15 74dbdccb). Sunucunun
+ * Kapanan satırın etiketi (iOS `SKManipBileti.kapanisEtiketi`, tur 16 · Blok 87). Sunucunun
  * kapattığı pozisyon — deneme bitti (`trial-ended`) ya da Satoshi's Keyboard tahtı el
- * değiştirdi (`legend-lost`, Server Blok 83, KARAR 75 b) — CLOSED yerine terminalin sebep
- * adını taşır (aynı anahtar: TRIAL ENDED · KEYBOARD LOST / DENEME BİTTİ · KLAVYE KAYBEDİLDİ).
+ * değiştirdi (`legend-lost`, Server Blok 83, KARAR 75 b) — CLOSED yerine piyasanın kendi
+ * m3 anahtarını taşır (`piyasa.pozisyon.denemeBitti` · `.klavyeKaybedildi`: TRIAL ENDED ·
+ * KEYBOARD LOST / DENEME BİTTİ · KLAVYE KAYBEDİLDİ), terminalin sebep adını değil.
  * Büyütmeyi `etiket` rolü yapar (`harf/Metin`, metnin kendi diliyle — iOS `buyukHarf(.dil)`).
  */
 const kapanisEtiketi = (p: Pick<Pozisyon, 'status' | 'closeReason'>): string => {
   if (p.status === 'LIQUIDATED') return piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED');
-  if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost') return sebepMetni(p.closeReason);
+  if (p.closeReason === 'trial-ended') return piyasaT('sk.m3.piyasa.pozisyon.denemeBitti', 'TRIAL ENDED');
+  if (p.closeReason === 'legend-lost') return piyasaT('sk.m3.piyasa.pozisyon.klavyeKaybedildi', 'KEYBOARD LOST');
   return piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED');
 };
 

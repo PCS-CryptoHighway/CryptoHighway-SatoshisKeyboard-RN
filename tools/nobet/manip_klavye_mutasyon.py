@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Manip pozisyonu klavye paritesi mutasyon koşusu (RN-birlesim-4 (b), Blok 82, 2026-10-08; elle koşulur, nöbet değil).
 RN-manip-parite (Blok 90): Server Blok 83 `legend-lost` + iOS tur 15 (kapanış etiketi, klavye adı yalnız özetten).
+RN-87-ayna (Blok 99): iOS tur 16 (Blok 87) kapanış etiketi m3 `piyasa.pozisyon.denemeBitti` · `.klavyeKaybedildi`.
 
 Server Blok 73 `sk-manip-klavye` (KARAR 75 b): PozisyonDto `keyboard` + `closeReason`.
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
-  `jest`   = `src/sk/piyasa/__tests__` (ekran + sözleşme)
+  `jest`   = `src/sk/piyasa/__tests__` (ekran + sözleşme) + terminal `kok` · `kural` (sebep tablosu)
   `piyasa` = `src/sk/piyasa/sozlesme/nobet.sh` (üretici `--dogrula`)
   `ayna`   = `tools/sk-kabuk/bilgi-ayna.mjs --dogrula` (ⓘ)
-Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-birlesim-7) ·
+Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-birlesim-8) ·
 `SK_AYNA_IOS` (vars. ../IOS-k6-birlesim-6). Dosya her durumda geri yazılır.
 """
 import os
@@ -18,12 +19,14 @@ import sys
 
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 ENV = dict(os.environ)
-ENV.setdefault("SK_AYNA_SERVER", "../Server-birlesim-7")
+ENV.setdefault("SK_AYNA_SERVER", "../Server-birlesim-8")
 ENV.setdefault("SK_AYNA_IOS", "../IOS-k6-birlesim-6")
 
 MK = "src/sk/piyasa/ManipKartlari.tsx"
 TP = "src/sk/piyasa/tipler.ts"
 PP = "src/sk/terminal/SkPozisyonPaneli.tsx"
+DE = "src/sk/piyasa/dil/en.json"
+DT = "src/sk/piyasa/dil/tr.json"
 SE = "src/sk/piyasa/sozlesme/sekil.js"
 UR = "src/sk/piyasa/sozlesme/uret.mjs"
 IE = "src/sk/bilgi/icerik/manip.icerik.json"
@@ -33,7 +36,7 @@ KY = "src/sk/terminal/SkKlavyeYuvasi.tsx"
 
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
-    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/piyasa/__tests__", "src/sk/terminal/__tests__/kok.test.tsx"],
+    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/piyasa/__tests__", "src/sk/terminal/__tests__/kok.test.tsx", "src/sk/terminal/__tests__/kural.test.ts"],
     "piyasa": ["bash", "src/sk/piyasa/sozlesme/nobet.sh"],
     "ayna": ["node", "tools/sk-kabuk/bilgi-ayna.mjs", "--dogrula", "--server", ENV["SK_AYNA_SERVER"], "--ios", ENV["SK_AYNA_IOS"]],
 }
@@ -45,12 +48,20 @@ M = [
     ("K2 ad yerelde uydurulur", MK, "          {p.keyboard.name}\n", "          {\"Satoshi's Keyboard Standard +0\"}\n", ["jest"]),
     ("K3 null satıra varsayılan ad", MK, "          {p.keyboard.name}\n        </PYazi>\n      ) : null}",
      "          {p.keyboard.name}\n        </PYazi>\n      ) : <PYazi rol=\"satirMetni\" renk={t.renk.soluk}>Satoshi's Keyboard Standard +0</PYazi>}", ["jest"]),
-    # ── kapanan satır: sunucunun kapattığı (trial-ended · legend-lost) — iOS `kapanisEtiketi` ──
-    ("C1 legend-lost düz CLOSED kalır", MK, "if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost')",
-     "if (p.closeReason === 'trial-ended')", ["jest"]),
-    ("C2 sebep etiketi hiç yazılmaz", MK, "if (p.closeReason === 'trial-ended' || p.closeReason === 'legend-lost')",
-     "if (p.closeReason === 'manual')", ["jest"]),
-    ("C3 sebep yerel metin", MK, "return sebepMetni(p.closeReason);", "return 'trial over';", ["jest"]),
+    # ── kapanan satır: sunucunun kapattığı (trial-ended · legend-lost) — iOS tur 16 `kapanisEtiketi` (m3 anahtarı) ──
+    ("C1 legend-lost düz CLOSED kalır", MK, "  if (p.closeReason === 'legend-lost') return piyasaT('sk.m3.piyasa.pozisyon.klavyeKaybedildi', 'KEYBOARD LOST');\n",
+     "", ["jest"]),
+    ("C2 trial-ended düz CLOSED kalır", MK, "  if (p.closeReason === 'trial-ended') return piyasaT('sk.m3.piyasa.pozisyon.denemeBitti', 'TRIAL ENDED');\n",
+     "", ["jest"]),
+    ("C3 sebep yerel metin (dil tablosu atlanır)", MK, "return piyasaT('sk.m3.piyasa.pozisyon.klavyeKaybedildi', 'KEYBOARD LOST');",
+     "return 'KEYBOARD LOST';", ["jest"]),
+    ("C3a m3 anahtarı sapar", MK, "piyasaT('sk.m3.piyasa.pozisyon.denemeBitti', 'TRIAL ENDED')",
+     "piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'TRIAL ENDED')", ["jest"]),
+    ("C3c iki sebep yer değiştirir", MK, "if (p.closeReason === 'legend-lost') return",
+     "if (p.closeReason === 'manual') return", ["jest"]),
+    ("C3d TR m3 metni elle değişir", DT, '"sk.m3.piyasa.pozisyon.klavyeKaybedildi": "KLAVYE KAYBEDİLDİ"',
+     '"sk.m3.piyasa.pozisyon.klavyeKaybedildi": "KLAVYE KAYBEDILDI"', ["jest", "piyasa"]),
+    ("C3e EN m3 anahtarı düşer", DE, '  "sk.m3.piyasa.pozisyon.denemeBitti": "TRIAL ENDED",\n', "", ["piyasa"]),
     ("C3b etiket rolü düşer (büyütülmez)", MK, "<PYazi testID={`sk-manip-kapanis-${p.id}`} rol=\"etiket\"", "<PYazi testID={`sk-manip-kapanis-${p.id}`} rol=\"satirMetni\"", ["jest"]),
     ("C4 terminal sebep anahtarı sapar", PP, "'trial-ended': ['sk.terminal.sebep.trialEnded', 'trial ended'],",
      "'trial-ended': ['sk.terminal.sebep.legendLost', 'trial ended'],", ["jest"]),
