@@ -1,16 +1,17 @@
-# tr_pano mutasyon karnesi — sk-rn-tr-pano, 06c8107 üstünde, 2026-10-08 15:59
-M1 Hunt tablo başlığı TAHTA EĞİMİ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M2 Daily Pano → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M3 Daily pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M4 görev şeridi pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M5 emir defteri → tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M5b emir defteri yerine çıplak defter: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M6 skor tablosu → skor tahtası (ilk geçiş): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M7 terminal Fun tablosu → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M8 çapasız TR değer: LİDERLİK TAHTALARI (İ/ı): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M9 kaynak literali: Tahtada …: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M10 silerek yeşil: görev panosu sözü düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
-M11 ölü istisna: Clash tahta sözü düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
+# tr_pano mutasyon karnesi — sk-rn-tr-pano, fa17987 üstünde, 2026-10-08 16:10
+M1 Hunt tablo başlığı TAHTA EĞİMİ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M2 Daily Pano → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M3 Daily pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M4 görev şeridi pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M5 emir defteri → tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M5b emir defteri yerine çıplak defter: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M6 skor tablosu → skor tahtası (ilk geçiş): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M7 terminal Fun tablosu → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M8b çekmece BOARDS geri PANOLAR (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M8 çapasız TR değer: LİDERLİK TAHTALARI (İ/ı): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M9 kaynak literali: Tahtada …: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M10 silerek yeşil: görev panosu sözü düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
+M11 ölü istisna: Clash tahta sözü düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 1 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 22 · oyun alanı istisnası 2
 M12 dedektör: Türkçe küçük harf yok: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: dedektör kendi sınavından kaldı (vaka [0, 1, 2])
 M13 dedektör: vakum tabanı aşılır: bekle=OLCULEMEDI sonuc=OLCULEMEDI TUTTU · ⚪ tr_pano: vakum — 4944 TR değeri (en az 6000) · 1047 kaynak dosyası (en az 1000)
 K1 KONTROL: Clash oyun alanı tahta kalır: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
@@ -18,4 +19,4 @@ K2 KONTROL: yorumdaki 'tahta kümesi': bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_
 K3 KONTROL: EN değişir, TR rol aynı: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 M0' geri alındı, taban: YESIL · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 
-TUTTU 17/17 · git status: temiz
+TUTTU 18/18 · git status: temiz
