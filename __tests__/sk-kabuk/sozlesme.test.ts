@@ -32,10 +32,11 @@ const VARISLAR: Record<string, Record<string, string>> = {
   rayPro: { 'BTC FALL': 'btcFall', 'TRUE MIND': 'trueMind' },
   rayLessons: { 'TRUE MIND': 'trueMind' },
 };
-/** iOS `SKCekmeceIcerigi.skFazlasi` — on satırın onu da artık bir yola gider. */
+/** iOS `SKCekmeceIcerigi.skFazlasi` — on bir satırın on biri de bir yola gider.
+ *  D-a (iOS 58be9bb5, KARAR 65 c): "STREAK & QUESTS" ikiye — STREAK → streakHub · DAILY QUESTS → dailyQuests. */
 const SK_FAZLASI: [string, string][] = [
   ['LFK', 'lfk'], ['TOKEN LAUNCH', 'tokenLaunch'], ['PVP ROYALE', 'arenaRoyale'], ['MERGE FALL', 'mergeFall'],
-  ['BOARDS', 'skBoards'], ['STREAK & QUESTS', 'streakHub'], ['INVITE & GIFT', 'inviteGift'],
+  ['BOARDS', 'skBoards'], ['STREAK', 'streakHub'], ['DAILY QUESTS', 'dailyQuests'], ['INVITE & GIFT', 'inviteGift'],
   ['TRANSPARENCY', 'transparency'], ['SK WALLET', 'wallet'], ['SK INVENTORY', 'inventory'],
 ];
 const PILLER: Record<string, [string, string][]> = {
@@ -49,12 +50,14 @@ const PILLER: Record<string, [string, string][]> = {
 /** iOS PILLER["pro"] — `proPiyasalari` coin sırasıyla düzleştirilmiş (M1-E · E-2). */
 const PRO_PIYASA_DUZ: [string, string][] = [['BTC', 'BTC'], ['ETH', 'ETH'], ['PAXG', 'PAXG'], ['SOL', 'SOL'], ['KEY', 'KEY']];
 
-test('sayım: 5 dünya · 5 pil · 9 ray · 60 çip · 84 yol', () => {
+test('sayım: 5 dünya · 5 pil · 9 ray · 60 çip · 89 yol', () => {
   // iOS a8bb2aa0 (I4-K2): +6 kabuk 2 yolu (skEnvanter · skBoards · skUyarilar · skAkis · skJeton · skSinyalTahtasi).
-  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 60, yol: 84 });
+  // iOS sk-k6-birlesim-6 56e37b73: 84 + D-a `dailyQuests` + 4 K6 Train kökü = 89.
+  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 60, yol: 89 });
   expect(SK_DUNYALAR.map(d => d.ad)).toEqual(['terminal', 'train', 'keyboard', 'signal', 'pro']);
-  expect(SK_YOLLAR).toHaveLength(84);
-  expect(new Set(SK_YOLLAR).size).toBe(84);
+  expect(SK_YOLLAR).toHaveLength(89);
+  expect(new Set(SK_YOLLAR).size).toBe(89);
+  expect(SK_YOLLAR).toContain('dailyQuests');
 });
 
 test('Y7 · Y7b · Y8 · M2/M3/M4 çipleri kendi yollarına gider; çekmecenin SK fazlası da', () => {
@@ -90,6 +93,11 @@ test('SKRayKoku: dünya içinde açılan küme — M3 altı · M4 dört · CH ek
   // I4-K2 (iOS a8bb2aa0): dört kabuk 2 sayfası dünya içinde; BOARDS çekmeceden itilir, envanter kök.
   expect(SOZLESME.icerideAcilanlar.kabuk2).toEqual(['skSinyalTahtasi', 'skUyarilar', 'skAkis', 'skJeton']);
   for (const y of SOZLESME.icerideAcilanlar.kabuk2) expect(icindeAcilir(y)).toBe(true);
+  // K6 Train (iOS birlesim-6): Train · Lessons rayının dört çipi dünya içinde açılır (RN'de boş kök).
+  expect(SOZLESME.icerideAcilanlar.train).toEqual(['trainDersler', 'trainYollar', 'trainUstalik', 'trainIlerleme']);
+  for (const y of SOZLESME.icerideAcilanlar.train) expect(icindeAcilir(y)).toBe(true);
+  // D-a: DAILY QUESTS iOS'ta Activity (CH ekranı) içinde açılır; STREAK çekmeceden itilir.
+  expect(icindeAcilir('dailyQuests')).toBe(true);
   for (const y of ['skBoards', 'skEnvanter']) expect(icindeAcilir(y)).toBe(false);
   for (const y of ['activity', 'streakHub', 'trueMind', 'skPacks', 'lfaPlay']) expect(icindeAcilir(y)).toBe(true);
   // Çekmece satırları itilir (iOS: `SKItilenKabuk`).
@@ -151,13 +159,15 @@ test('her `yol` hedefi SKYol listesinde; çekmece + raylar bütün `yol` hedefle
   // Train · Dōjō kökü = `lfa`, Keyboard · Workshop kökü = `skEnvanter` (iOS
   // `SKDunyaKoku`, I4-K2). Dördüncü bir istisna KIRMIZI.
   expect([...tum].filter(y => !yolHedefleri.has(y)).sort()).toEqual(['lfa', 'signal', 'skEnvanter']);
-  // iOS `kapsananYollar` raylar + bölümler (SK fazlası hariç): 84 − 10 = 74
-  // (3 dünya kökü + yalnız SK fazlasında duran 7 yol; I4-K2: +4 ray sayfası, BOARDS → skBoards).
-  expect(kapsananYollar().size).toBe(74);
+  // iOS `kapsananYollar` raylar + bölümler (SK fazlası hariç): 89 − 11 = 78
+  // (3 dünya kökü + yalnız SK fazlasında duran 8 yol — D-a: dailyQuests de yalnız SK fazlasında;
+  // I4-K2: +4 ray sayfası, BOARDS → skBoards; K6: +4 Train kökü rayda).
+  expect(kapsananYollar().size).toBe(78);
 });
 
 test('dilSlug iOS `SKDilAnahtari.slug` ile birebir', () => {
   expect(dilSlug('STREAK & QUESTS')).toBe('streak.quests');
+  expect(dilSlug('DAILY QUESTS')).toBe('daily.quests');
   expect(dilSlug('SK·AI')).toBe('sk.ai');
   expect(dilSlug('DŌJŌ')).toBe('dj');
   expect(dilSlug('HALL OF CHAMPIONS')).toBe('hall.of.champions');
@@ -168,6 +178,8 @@ test('inşaatçı notu: `tas` yalnız JSON yükünde, hiçbir dil anahtarında/e
   const en = require('../../src/sk/kabuk/dil/en.json') as Record<string, string>;
   const taslar = new Set<string>();
   Object.values(SOZLESME.raylar).flat().forEach(c => { if (c.hedef.tur === 'henuzYok') taslar.add(c.hedef.tas); });
-  expect(taslar.size).toBeGreaterThan(0);
+  // K6 Train (iOS birlesim-6): son dört `henuzYok` çipi (Train · Lessons) yola geçti → bugün 0 taş.
+  // Kural kalır: bir çip `henuzYok`a dönerse taşı hiçbir dil anahtarında geçmez.
+  expect(taslar.size).toBe(0);
   for (const v of Object.values(en)) for (const t of taslar) expect(v.includes(t)).toBe(false);
 });

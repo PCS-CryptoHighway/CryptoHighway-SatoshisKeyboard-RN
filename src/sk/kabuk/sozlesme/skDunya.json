@@ -229,22 +229,22 @@
       {
         "ad": "LESSONS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "content line"
+          "tur": "yol",
+          "yol": "trainDersler"
         }
       },
       {
         "ad": "PATHS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "content line"
+          "tur": "yol",
+          "yol": "trainYollar"
         }
       },
       {
         "ad": "MASTERCLASS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "content line"
+          "tur": "yol",
+          "yol": "trainUstalik"
         }
       },
       {
@@ -264,8 +264,8 @@
       {
         "ad": "PROGRESS",
         "hedef": {
-          "tur": "henuzYok",
-          "tas": "content line"
+          "tur": "yol",
+          "yol": "trainIlerleme"
         }
       }
     ],
@@ -623,6 +623,7 @@
     "settings",
     "notifications",
     "trueMind",
+    "dailyQuests",
     "signal",
     "lfa",
     "lfaPlay",
@@ -682,7 +683,11 @@
     "skUyarilar",
     "skAkis",
     "skJeton",
-    "skSinyalTahtasi"
+    "skSinyalTahtasi",
+    "trainDersler",
+    "trainYollar",
+    "trainUstalik",
+    "trainIlerleme"
   ],
   "icerideAcilanlar": {
     "m3": [
@@ -704,6 +709,12 @@
       "skUyarilar",
       "skAkis",
       "skJeton"
+    ],
+    "train": [
+      "trainDersler",
+      "trainYollar",
+      "trainUstalik",
+      "trainIlerleme"
     ],
     "chEkranlari": [
       "activity",
@@ -730,6 +741,7 @@
       "settings",
       "notifications",
       "trueMind",
+      "dailyQuests",
       "lfaPlay",
       "lfaEquipment",
       "lfaLaser",
@@ -775,10 +787,17 @@
         }
       },
       {
-        "ad": "STREAK & QUESTS",
+        "ad": "STREAK",
         "hedef": {
           "tur": "yol",
           "yol": "streakHub"
+        }
+      },
+      {
+        "ad": "DAILY QUESTS",
+        "hedef": {
+          "tur": "yol",
+          "yol": "dailyQuests"
         }
       },
       {
@@ -1072,6 +1091,6 @@
     "pil": 5,
     "ray": 9,
     "cip": 60,
-    "yol": 84
+    "yol": 89
   }
 }

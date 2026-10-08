@@ -57,6 +57,7 @@ import { useFlagsStore } from '../../src/store/flagsStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ray } from '../../src/sk/kabuk/sozlesme';
 import { cipCizilirMi } from '../../src/sk/kabuk/SkRaySatiri';
+import { bosKok } from '../../src/sk/kabuk/yol';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const SES_12 = '12 day streak';
@@ -181,10 +182,12 @@ test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yal
   // I4-K2 (iOS a8bb2aa0): SIGNAL BOARD · ALERTS artık kendi yollarına gider → Android'de boş kök, çizilir.
   expect(var_(r, 'sk-cip-SIGNAL BOARD')).toBe(true);
   expect(var_(r, 'sk-cip-ALERTS')).toBe(true);
-  // `henuzYok` (iOS'ta da kapalı) çizilmez: Train · Lessons rayının PATHS çipi.
+  // K6 Train (iOS birlesim-6): PATHS artık yol (`trainYollar`) → RN'de boş kök, çizilir.
+  // `henuzYok` kuralı saf çiple sınanır (bugün rayda `henuzYok` çip 0).
   const paths = ray('train', 'lessons').find(c => c.ad === 'PATHS')!;
-  expect(paths.hedef.tur).toBe('henuzYok');
-  expect(cipCizilirMi(paths)).toBe(false);
+  expect(paths.hedef).toEqual({ tur: 'yol', yol: 'trainYollar' });
+  expect(cipCizilirMi(paths)).toBe(true);
+  expect(cipCizilirMi({ ad: 'X', hedef: { tur: 'henuzYok', tas: 'content line' } })).toBe(false);
 });
 
 test('ray çipi DÜNYA İÇİNDE açılır: ARCADE boş kökü (başlık + ⓘ + OFFLINE), ray yerinde, çip seçili', async () => {
@@ -299,4 +302,67 @@ test('çekmece satırı İTİLİR: LFK → boş kök ekranı (geri tuşu + başl
   expect(var_(r, 'sk-bilgi-lfa.page')).toBe(true);
   await bas(r, 'sk-bos-kok-geri');
   expect(var_(r, 'sk-bos-kok-lfk')).toBe(false);
+});
+
+// ── D-a (iOS 58be9bb5, KARAR 60 a · 65 c): çekmece "STREAK & QUESTS" ikiye ──────
+test('D-a çekmece: STREAK + DAILY QUESTS iki ayrı satır; eski tek satır yok; sıra iOS skFazlasi', async () => {
+  const r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  expect(var_(r, 'sk-cekmece-STREAK')).toBe(true);
+  expect(var_(r, 'sk-cekmece-DAILY QUESTS')).toBe(true);
+  expect(var_(r, 'sk-cekmece-STREAK & QUESTS')).toBe(false);
+  // MORE · SK bölümünde STREAK'ten hemen sonra DAILY QUESTS (iOS `SKCekmeceIcerigi.skFazlasi:59-60`).
+  const satirlar = bul(r, 'sk-cekmece')[0]
+    .findAll(n => typeof n.props.testID === 'string' && n.props.testID.startsWith('sk-cekmece-') && n.props.accessibilityRole === 'button')
+    .map(n => (n.props.testID as string).slice('sk-cekmece-'.length))
+    // Aynı testID iki ARDIŞIK düğümde (Pressable + host görünüm) → ardışık tekrarı at;
+    // Pro rayı + MORE · SK'nin ikişer "STREAK"i ayrı yerlerde, ikisi de kalır.
+    .filter((ad, k, dizi) => k === 0 || dizi[k - 1] !== ad);
+  // "STREAK" çekmecede iki kez: Pro rayının çipi (PRO · CRYPTOHIGHWAY) ve MORE · SK satırı;
+  // BOARDS yalnız MORE · SK'de → çıpa o. Sıra: BOARDS · STREAK · DAILY QUESTS · INVITE & GIFT.
+  const b = satirlar.indexOf('BOARDS');
+  expect(b).toBeGreaterThan(-1);
+  expect(satirlar.slice(b, b + 4)).toEqual(['BOARDS', 'STREAK', 'DAILY QUESTS', 'INVITE & GIFT']);
+  expect(satirlar.filter(ad => ad === 'DAILY QUESTS')).toHaveLength(1);
+});
+
+test('D-a çekmece metni: EN STREAK · DAILY QUESTS — TR STREAK · GÜNLÜK GÖREVLER (KARAR 60 a, 65 c; "operasyon" bu rolde 0)', async () => {
+  const metin = (r: ReactTestRenderer.ReactTestRenderer, ad: string) =>
+    bul(r, `sk-cekmece-${ad}`)[0]
+      .findAll(n => (n.type as unknown) === 'Text')
+      .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join(''))
+      .join('');
+  let r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  expect(metin(r, 'STREAK')).toContain('STREAK');
+  expect(metin(r, 'DAILY QUESTS')).toContain('DAILY QUESTS');
+  const i18n = jest.requireMock('i18next') as { language: string };
+  i18n.language = 'tr';
+  try {
+    r = await kur();
+    await bas(r, 'sk-cekmece-ac');
+    expect(metin(r, 'STREAK')).toContain('STREAK');
+    const gorevler = metin(r, 'DAILY QUESTS');
+    expect(gorevler).toContain('GÜNLÜK GÖREVLER');
+    expect(gorevler.toLocaleLowerCase('tr')).not.toContain('operasyon');
+    expect(gorevler).not.toContain('DAILY QUESTS');
+  } finally {
+    i18n.language = 'en';
+  }
+});
+
+test('D-a çekmece varışı: DAILY QUESTS → dürüst boş kök (RN Activity\'de görev şeridi yok, DENETİM a8); STREAK → gerçek Streak Hub', async () => {
+  const r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  await bas(r, 'sk-cekmece-DAILY QUESTS');
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'sk-cekmece')).toBe(false);
+  expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(true);
+  expect(var_(r, 'sk-bos-kok-geri')).toBe(true);
+  await bas(r, 'sk-bos-kok-geri');
+  expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(false);
+  // STREAK: A-18 ilerleme grubu `streakHub`u gerçek ekrana çevirdi → boş kök DEĞİL.
+  expect(bosKok('streakHub')).toBeUndefined();
+  expect(bosKok('dailyQuests')?.bos).toContain('DAILY QUESTS');
+  expect(bosKok('dailyQuests')?.bos).toContain('Activity');
 });

@@ -90,6 +90,16 @@ export const YOL_TABANI: Tablo = {
   packs:          { bos: 'RN 1.3: Packs sekmesi yok (satın alma sheet ile, A-4)' },
   // M1-E · E-2: TRUE MIND iOS'ta Activity'nin `TrueMindCard` çıpası; RN Activity'de o kart yok.
   trueMind:       { bos: 'RN 1.3: Activity ekranında TRUE MIND kartı yok (iOS: Activity çıpası)' },
+  // D-a (iOS 58be9bb5, KARAR 65 c): çekmece "STREAK & QUESTS" ikiye — STREAK → streakHub ·
+  // DAILY QUESTS → iOS'ta Activity'nin `QuestStripView` çıpası ("quests"); RN Activity'de görev şeridi yok
+  // (DENETİM-KUYRUK-UCLU a8, ayrı dilim). TRUE MIND deseni: dürüst boş kök, Activity'ye sapma yok.
+  dailyQuests:    { bos: 'RN 1.3: Activity ekranında DAILY QUESTS şeridi yok (iOS: Activity çıpası)' },
+  // K6 Train (iOS sk-k6-birlesim-6): Train · Lessons rayının dört çipi `henuzYok`tan yola geçti
+  // (LESSONS · PATHS · MASTERCLASS · PROGRESS); RN'de Train ekranları yok → dürüst boş kök.
+  trainDersler:   { bos: 'RN: SK Train ders listesi yok (iOS SKDersListesi)' },
+  trainYollar:    { bos: 'RN: SK Train yollar ekranı yok (iOS SKYollar)' },
+  trainUstalik:   { bos: 'RN: SK Train ustalık çıpası yok (iOS SKYollar › ustalikCipasi)' },
+  trainIlerleme:  { bos: 'RN: SK Train ilerleme ekranı yok (iOS SKTrainIlerleme)' },
   // M2 I3-k: Workshop PACKS = SK açık oranlı paketler (mağaza `packs` çekmecede kalır).
   skPacks:        { bos: 'RN: SK açık oranlı paketler ekranı yok (iOS SKPaketlerKoku)', bilgi: 'packs.odds' },
   // ── rayda olmayan, çekmecede olanlar ──────────────────────────────────

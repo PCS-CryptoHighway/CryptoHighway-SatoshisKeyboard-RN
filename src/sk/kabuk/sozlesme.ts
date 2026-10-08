@@ -47,15 +47,15 @@ type Sozlesme = {
   proPiyasalari: SkProPiyasasi[];
   raylar: Record<string, SkCip[]>;
   yollar: string[];
-  /** iOS `SKRayKoku` — ray çipi DÜNYA İÇİNDE açılan yollar (M3 · I4-A · I4-K2 kabuk 2). */
-  icerideAcilanlar: { m3: string[]; m4: string[]; kabuk2: string[]; chEkranlari: string[] };
+  /** iOS `SKRayKoku` — ray çipi DÜNYA İÇİNDE açılan yollar (M3 · I4-A · I4-K2 kabuk 2 · K6 Train kökleri). */
+  icerideAcilanlar: { m3: string[]; m4: string[]; kabuk2: string[]; train: string[]; chEkranlari: string[] };
   cekmece: { skFazlasi: SkCip[]; bolumler: SkCekmeceBolumu[] };
   sayim: { dunya: number; pil: number; ray: number; cip: number; yol: number };
 };
 
 export const SOZLESME = sozlesmeJson as unknown as Sozlesme;
 
-/** iOS `SKYol`un 84 vakası, sırasıyla (M2/M3/M4 + I4-K2 dahil). */
+/** iOS `SKYol`un 89 vakası, sırasıyla (M2/M3/M4 + I4-K2 + D-a `dailyQuests` + K6 Train dahil). */
 export const SK_YOLLAR = SOZLESME.yollar as readonly string[];
 export type SkYol = (typeof SK_YOLLAR)[number];
 
@@ -101,7 +101,7 @@ export const pilSecenegiMi = (ad: SkDunyaAdi, deger: string): boolean =>
 /** iOS `SKRayKoku.icindeAcilir` — ray çipi dünya içinde mi açılır (saf küme). */
 const ICERIDE = new Set<string>([
   ...SOZLESME.icerideAcilanlar.m3, ...SOZLESME.icerideAcilanlar.m4, ...SOZLESME.icerideAcilanlar.kabuk2,
-  ...SOZLESME.icerideAcilanlar.chEkranlari,
+  ...SOZLESME.icerideAcilanlar.train, ...SOZLESME.icerideAcilanlar.chEkranlari,
 ]);
 export const icindeAcilir = (yol: SkYol): boolean => ICERIDE.has(yol);
 

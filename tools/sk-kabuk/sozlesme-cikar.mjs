@@ -182,10 +182,12 @@ const ekranGovde = rayKokKaynak.slice(rayKokKaynak.indexOf('[', ekranB), rayKokK
 const chEkranlari = [...ekranGovde.matchAll(/^\s*\.([a-zA-Z0-9_]+):/gm)].map(m => m[1]);
 // I4-K2 (iOS a8bb2aa0): kabuk 2 sayfaları (Signal › SIGNAL BOARD · ALERTS,
 // SK·AI › LIVE FLOW · TOKEN REPORT) da dünya içinde açılır.
-if (!/icerideAcilanlar: Set<SKYol> = m3Kokleri\.union\(m4Kokleri\)\.union\(kabuk2Sayfalari\)\.union\(ekranlar\.keys\)/.test(rayKokKaynak)) {
+// K6 Train (iOS sk-k6-birlesim-6 56e37b73): dört Train kökü (LESSONS · PATHS ·
+// MASTERCLASS · PROGRESS) `henuzYok`tan yola geçti, dünya içinde açılır.
+if (!/icerideAcilanlar: Set<SKYol> = m3Kokleri\.union\(m4Kokleri\)\.union\(kabuk2Sayfalari\)\.union\(trainKokleri\)\.union\(ekranlar\.keys\)/.test(rayKokKaynak)) {
   throw new Error('SKRayKoku.icerideAcilanlar birleşimi değişti — üretici güncellenmeli');
 }
-const icerideAcilanlar = { m3: kumeOku('m3Kokleri'), m4: kumeOku('m4Kokleri'), kabuk2: kumeOku('kabuk2Sayfalari'), chEkranlari };
+const icerideAcilanlar = { m3: kumeOku('m3Kokleri'), m4: kumeOku('m4Kokleri'), kabuk2: kumeOku('kabuk2Sayfalari'), train: kumeOku('trainKokleri'), chEkranlari };
 for (const y of Object.values(icerideAcilanlar).flat()) {
   if (!yollar.includes(y)) throw new Error(`SKRayKoku bilinmeyen yol: ${y}`);
 }
