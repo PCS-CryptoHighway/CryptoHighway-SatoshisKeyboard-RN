@@ -204,6 +204,7 @@ kural(re.search(r"data: \{ deeplink: DERIN_BAG \}", pl), "H5-derin-bag", HAT)
 
 # H6 — izin
 kural(re.search(r"const izin = await izinDurumu\(\)", pl), "H6-izin-okunur", HAT)
+kural(not re.search(r"\bizinIste\b|requestPermission|PermissionsAndroid", hat), "H6-zamanlayici-istemez", HAT)
 kural(re.search(r"if \(izin !== 'izinli'\) \{\s*if \(izin === 'reddedildi'\) await redKoprusu\(\);\s*return false;", pl), "H6-izinsiz-sessiz-kopru", HAT)
 kp = govde(hat, "const redKoprusu", 600)
 kural(re.search(r"if \(\(await AsyncStorage\.getItem\(RED_KOPRUSU_ANAHTARI\)[^\n]{0,30}?\) === 'true'\) return;\s*await AsyncStorage\.setItem\(RED_KOPRUSU_ANAHTARI, 'true'\)", kp), "H6-kopru-omurde-bir", HAT)
