@@ -243,7 +243,7 @@ describe('WINNER RECORDS satırı + kesim kartı (`GET /sk/cutoff/history`)', ()
 
 describe('yenileme 60 sn, hata-durur', () => {
   it('tablo geldikçe 60 sn\'de bir; gelmezse döngü biter', async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ['setImmediate'] });
     mockTahtaOku.mockResolvedValueOnce(tahta()).mockResolvedValueOnce({ tur: 'offline' }).mockResolvedValue(tahta());
     mockKesimOku.mockResolvedValueOnce({ tur: 'kayitlar', kayitlar: [] }).mockResolvedValue({ tur: 'offline' });
     await ciz();

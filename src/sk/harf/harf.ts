@@ -53,6 +53,8 @@ import paketEn from '../paket/dil/en.json';
 import paketTr from '../paket/dil/tr.json';
 import piyasaEn from '../piyasa/dil/en.json';
 import piyasaTr from '../piyasa/dil/tr.json';
+import tahtaEn from '../tahta/dil/en.json';
+import tahtaTr from '../tahta/dil/tr.json';
 import terminalEn from '../terminal/dil/en.json';
 import terminalTr from '../terminal/dil/tr.json';
 import uyanisEn from '../uyanis/dil/en.json';
@@ -68,7 +70,7 @@ const CIFTLER: ReadonlyArray<readonly [Katalog, Katalog]> = [
   [ilerlemeEn, ilerlemeTr], [loncaEn, loncaTr], [magazaEn, magazaTr], [rehberEn, rehberTr],
   [salonEn, salonTr], [seferEn, seferTr], [sezonEn, sezonTr], [sosyalEn, sosyalTr],
   [kabukEn, kabukTr], [paketEn, paketTr], [piyasaEn, piyasaTr], [terminalEn, terminalTr],
-  [uyanisEn, uyanisTr], [gunlukDonusEn, gunlukDonusTr],
+  [uyanisEn, uyanisTr], [gunlukDonusEn, gunlukDonusTr], [tahtaEn, tahtaTr],
 ];
 
 /** İç içe katalogu `a.b.c` → metin düz haritasına indirir. */

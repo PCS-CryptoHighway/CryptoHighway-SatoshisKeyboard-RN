@@ -52,7 +52,7 @@ export const EkranCercevesi: React.FC<Props> = ({ testID, baslik, dilAnahtari, d
               ‹
             </PYazi>
           </Pressable>
-          <PYazi rol="bolum" renk={t.renk.metin} style={stiller.baslik}>
+          <PYazi testID={`${testID}-baslik`} rol="bolum" renk={t.renk.metin} style={stiller.baslik}>
             {piyasaT(dilAnahtari, baslik)}
           </PYazi>
         </View>

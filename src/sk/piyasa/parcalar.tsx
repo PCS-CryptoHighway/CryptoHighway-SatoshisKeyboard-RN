@@ -118,7 +118,7 @@ export const PKart: React.FC<KartProps> = ({ baslik, dilAnahtari, bilgi, rozet, 
       {baslik !== undefined || rozet ? (
         <View style={stiller.baslikSatiri}>
           {baslik !== undefined ? (
-            <PYazi rol="kartBasligi" renk={t.renk.metin} style={stiller.esnek0}>
+            <PYazi testID={testID ? `${testID}-baslik` : undefined} rol="kartBasligi" renk={t.renk.metin} style={stiller.esnek0}>
               {dilAnahtari ? piyasaT(dilAnahtari, baslik) : baslik}
             </PYazi>
           ) : null}
