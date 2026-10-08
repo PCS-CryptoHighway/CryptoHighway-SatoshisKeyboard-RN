@@ -12,9 +12,10 @@ import { TradePairListBody } from '../../../../../../components/Sheet/TradePairL
 import { SheetAPI } from '../../../../../../store/sheetStore';
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { bilinenMetin, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir
@@ -25,7 +26,12 @@ const PayAsset = () => {
   const r = useRenk();
   const styles = useStyles();
   const { data: wallet } = useWallet();
-  const { data: userItemsData } = useUserItems();
+  const { data: userItemsData, hasNextPage, isFetchingNextPage, fetchNextPage } = useUserItems();
+  // Okunamazsa 0 değil (RN-okunamaz): kalem ilk sayfada yoksa envanterin kalanı çekilir;
+  // o gelene dek bakiye "—" (satır yüklenmemiş sayfada olabilir), tam liste + satır yok = 0.
+  useEffect(() => {
+    if (hasNextPage && !isFetchingNextPage) fetchNextPage();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   // Store'dan state al
   const selectedPair = useTerminalStore(s => s.selectedPair);
@@ -45,42 +51,46 @@ const PayAsset = () => {
     if (tradeMode === 'BUY') {
       // BUY modunda Quote asset veriyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = parseFloat(
-          getActiveDisplayBalance(wallet, 'TERMINAL'),
-        );
+        const usdBalance = wallet
+          ? parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'))
+          : undefined;
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,
-          balance: usdBalance.toLocaleString('en-US', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          }),
+          balance: bilinenMetin(usdBalance, b =>
+            b.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            }),
+          ),
         };
       } else {
         // ITEM quote - quoteItem bilgisi
-        const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-        const userItem = userItems.find(
+        const miktar = listeMiktari(
+          userItemsData?.pages,
+          hasNextPage,
           item => item.itemId === selectedPair.quoteItemId,
         );
         return {
           name: selectedPair.quoteItemName ?? 'Quote Item',
           imageUrl: selectedPair.quoteItemImageUrl,
-          balance: formatQuantity(userItem?.availableQuantity ?? 0),
+          balance: bilinenMetin(miktar, formatQuantity),
         };
       }
     } else {
       // SELL modunda Base asset veriyoruz
-      const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-      const userItem = userItems.find(
+      const miktar = listeMiktari(
+        userItemsData?.pages,
+        hasNextPage,
         item => item.itemId === selectedPair.baseItemId,
       );
       return {
         name: selectedPair.baseItemName,
         imageUrl: selectedPair.baseItemImageUrl,
-        balance: formatQuantity(userItem?.availableQuantity ?? 0),
+        balance: bilinenMetin(miktar, formatQuantity),
       };
     }
-  }, [selectedPair, tradeMode, wallet, userItemsData]);
+  }, [selectedPair, tradeMode, wallet, userItemsData, hasNextPage]);
 
   const openTradePairList = () => {
     SheetAPI.open(

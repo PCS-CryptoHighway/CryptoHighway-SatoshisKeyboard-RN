@@ -13,6 +13,8 @@
  *   · KIRIK SERİ SAYI GÖSTERMEZ (`DurustSeri`) — kahraman, rozet, rekor ve düğme
  *     aynı kuraldan okur
  *   · ZERO LAW — 0 yerine DAY ONE / NOT YET / UNMARKED / UNMEASURED
+ *   · OKUNAMAZSA 0 DEĞİL — `/intel/progress` okunmadıysa (ya da sunucu bir alanı
+ *     söylemediyse) DAY ONE/NOT YET da basılmaz: `—`, ses "CONNECTING…" (RN-okunamaz)
  *   · SIFIRDA ROZET ÇİZİLMEZ — yer korunur, işaret yok
  *   · ÖDENMEYECEK PARA VAAT EDİLMEZ — `dailyRewardEligible`
  *   · THE ROAD kartında düğme/para/geri sayım YOK (kalıcı yasak)
@@ -29,6 +31,7 @@ import { useTema, type Tema } from '../../tema';
 import { yolYurut } from '../../kabuk/yol';
 import { yolAdi } from '../../kabuk/sozlesme';
 import { skT } from '../../kabuk/dil';
+import { SifirYasasi } from '../../sifir/sifir';
 import { his } from '../../kabuk/his';
 import { p1xIsaretli, seciliParaDili } from '../../para/sanalDolar';
 import { dilKodu, t } from './dil';
@@ -84,7 +87,8 @@ export const StreakHubEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
     }, [oku]),
   );
 
-  const seri = DurustSeri.gosterilecek(ilerleme?.currentStreak ?? 0, ilerleme?.lastActiveDate);
+  // Okunmadıysa `undefined` (bilinmiyor) — 0 değil; DAY ONE bir sıfır iddiasıdır.
+  const seri = ilerleme ? DurustSeri.gosterilecek(ilerleme.currentStreak, ilerleme.lastActiveDate) : undefined;
 
   return (
     <EkranKabugu
@@ -102,10 +106,12 @@ export const StreakHubEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => {
         <GunSiniri p={p} />
         <ZincirEforSatiri p={p} ilerleme={ilerleme} />
         <DropKarti p={p} />
-        <RozetMerdiveni p={p} seri={seri} />
+        {/* Bilinmeyen seride merdiven kilitli çizilir: kazanılmış basamak İDDİA edilmez. */}
+        <RozetMerdiveni p={p} seri={seri ?? 0} />
         <IstatistikSatiri p={p} ilerleme={ilerleme} seri={seri} />
         <NasilKarti p={p} />
-        <OynaDugmesi seri={seri} />
+        {/* Düğme bir eylem etiketidir, değer değil: bilinmeyen seride "zinciri başlat" der. */}
+        <OynaDugmesi seri={seri ?? 0} />
         <View style={stiller.height40} />
       </View>
       <StreakEgitimSayfasi acik={egitim} kapat={() => setEgitim(false)} />
@@ -136,8 +142,11 @@ const SayfaBasligi: React.FC<{ p: P; acEgitim: () => void }> = ({ p, acEgitim })
 
 // ── Kahraman ─────────────────────────────────────────────────────────────
 
-const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({ p, ilerleme, seri }) => {
-  const renk = seri > 0 ? p.isi : p.soluk;
+/** Okunamayan değerin sesi (üst çubukla aynı: iOS `seri: nil`). */
+const soruluyor = () => skT('sk.m3.durum.soruluyor', 'CONNECTING…');
+
+const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri?: number }> = ({ p, ilerleme, seri }) => {
+  const renk = seri !== undefined && seri > 0 ? p.isi : p.soluk;
   // Günün YUMUŞAK NABZI: seri değişince tek sefer (seremoni sunucuda, burada çiftlenmez).
   const nabiz = useRef(new Animated.Value(1)).current;
   const onceki = useRef<number | undefined>(undefined);
@@ -154,7 +163,7 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
   }, [ham, nabiz]);
 
   const faz = aktiflikFazi(ilerleme?.lastActiveDate);
-  const odul = yarinOdulu(seri, faz.kirik, ilerleme?.dailyRewardEligible);
+  const odul = yarinOdulu(seri ?? 0, faz.kirik, ilerleme?.dailyRewardEligible);
   const fazRengi = { soluk: p.soluk, vurgu: p.lazer, amber: p.isi, zarar: p.alev }[faz.renk];
 
   return (
@@ -162,9 +171,13 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
       <Animated.View
         style={[stiller.kahramanSayi, { transform: [{ scale: nabiz }] }]}
         accessible
-        accessibilityLabel={ZeroLaw.daysVoice(seri)}
+        accessibilityLabel={seri === undefined ? soruluyor() : ZeroLaw.daysVoice(seri)}
       >
-        {seri > 0 ? (
+        {seri === undefined ? (
+          <Text testID="streak-sayi" style={[mono(32, '900'), { color: p.soluk }]}>
+            {SifirYasasi.unknownTight}
+          </Text>
+        ) : seri > 0 ? (
           <Text testID="streak-sayi" style={[mono(80, '900'), stiller.textShadowRadius14, { color: p.parlak, textShadowColor: alfa(renk, 0.35) }]}>
             {seri}
           </Text>
@@ -175,29 +188,34 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({
         )}
       </Animated.View>
       {/* SIFIRDA ROZET ÇİZİLMEZ: yer korunur (0→1 geçişinde sıçrama yok), işaret yok. */}
-      <View style={stiller.kahramanRozet} testID={seri > 0 ? 'streak-rozet' : 'streak-rozet-bos'}>
-        {seri > 0 ? <SeriRozeti seri={seri} boy={48} hale /> : null}
+      <View style={stiller.kahramanRozet} testID={seri !== undefined && seri > 0 ? 'streak-rozet' : 'streak-rozet-bos'}>
+        {seri !== undefined && seri > 0 ? <SeriRozeti seri={seri} boy={48} hale /> : null}
       </View>
-      <Text style={[inter(13, 'semibold'), stiller.letterSpacing2TextTransformUppercase, { color: p.soluk }]}>
-        {t(seri > 0 ? 'streak.hero.sub.days' : 'streak.hero.sub.start')}
-      </Text>
-      <View style={[stiller.satir, stiller.paddingTop8Gap6]}>
-        <View style={[stiller.fazNokta, { backgroundColor: fazRengi }]} />
-        <Text testID="streak-faz" style={[inter(12, 'semibold'), { color: fazRengi }]}>
-          {t(faz.anahtar)}
-        </Text>
-      </View>
-      <View style={[stiller.satir, stiller.paddingTop6Gap4]} testID="streak-yarin">
-        <IlerlemeIkon ad="sparkles" boy={10} renk={alfa(p.lazer, 0.7)} />
-        {odul.tur === 'vaat' ? (
-          <>
-            <Text style={[inter(11, 'medium'), { color: p.soluk }]}>{t(odul.anahtar)}</Text>
-            <Text style={[inter(11, 'bold'), { color: p.lazer }]}>{p1xIsaretli(odul.k * 1000, seciliParaDili())}</Text>
-          </>
-        ) : (
-          <Text style={[inter(11, 'medium'), stiller.flexShrink1, { color: p.soluk }]}>{t(odul.anahtar)}</Text>
-        )}
-      </View>
+      {/* Okunmadıysa alt satır, faz ve yarının ödülü YOK: üçü de seriden/tarihten türer (uydurulmaz). */}
+      {seri === undefined ? null : (
+        <>
+          <Text style={[inter(13, 'semibold'), stiller.letterSpacing2TextTransformUppercase, { color: p.soluk }]}>
+            {t(seri > 0 ? 'streak.hero.sub.days' : 'streak.hero.sub.start')}
+          </Text>
+          <View style={[stiller.satir, stiller.paddingTop8Gap6]}>
+            <View style={[stiller.fazNokta, { backgroundColor: fazRengi }]} />
+            <Text testID="streak-faz" style={[inter(12, 'semibold'), { color: fazRengi }]}>
+              {t(faz.anahtar)}
+            </Text>
+          </View>
+          <View style={[stiller.satir, stiller.paddingTop6Gap4]} testID="streak-yarin">
+            <IlerlemeIkon ad="sparkles" boy={10} renk={alfa(p.lazer, 0.7)} />
+            {odul.tur === 'vaat' ? (
+              <>
+                <Text style={[inter(11, 'medium'), { color: p.soluk }]}>{t(odul.anahtar)}</Text>
+                <Text style={[inter(11, 'bold'), { color: p.lazer }]}>{p1xIsaretli(odul.k * 1000, seciliParaDili())}</Text>
+              </>
+            ) : (
+              <Text style={[inter(11, 'medium'), stiller.flexShrink1, { color: p.soluk }]}>{t(odul.anahtar)}</Text>
+            )}
+          </View>
+        </>
+      )}
     </Kart>
   );
 };
@@ -256,26 +274,28 @@ export const GunSiniri: React.FC<{ p: P }> = ({ p }) => {
 // ── Zincir + efor ────────────────────────────────────────────────────────
 
 const ZincirEforSatiri: React.FC<{ p: P; ilerleme?: SeriIlerlemesi }> = ({ p, ilerleme }) => {
-  const zincir = ilerleme?.currentChainCount ?? 0;
-  const enUzunZincir = ilerleme?.longestChainCount ?? 0;
-  const aps = ilerleme?.bestPeakAps ?? 0;
+  // Sunucu bu alanları HER ZAMAN yollar; yoksa söylenmedi → "—" (NOT YET/UNMEASURED değil).
+  const zincir = ilerleme?.currentChainCount;
+  const enUzunZincir = ilerleme?.longestChainCount;
+  const aps = ilerleme?.bestPeakAps;
+  const bilinmiyor = SifirYasasi.unknownTight;
   return (
     <View style={stiller.ikili}>
       <OlcuKaro
         p={p}
         testID="streak-zincir"
         etiket={t('streak.metric.chains')}
-        deger={ZeroLaw.count(zincir)}
-        ipucu={enUzunZincir > 0 ? t('streak.metric.best', enUzunZincir) : ZeroLaw.unmarked}
-        ses={ZeroLaw.countVoice(zincir, t('a11y.noun.chains'))}
+        deger={zincir === undefined ? bilinmiyor : ZeroLaw.count(zincir)}
+        ipucu={enUzunZincir === undefined ? bilinmiyor : enUzunZincir > 0 ? t('streak.metric.best', enUzunZincir) : ZeroLaw.unmarked}
+        ses={zincir === undefined ? soruluyor() : ZeroLaw.countVoice(zincir, t('a11y.noun.chains'))}
       />
       <OlcuKaro
         p={p}
         testID="streak-efor"
         etiket={t('streak.metric.effort')}
-        deger={ZeroLaw.measure(aps)}
-        ipucu={aps > 0 ? 'APS MR' : ZeroLaw.unmarked}
-        ses={ZeroLaw.measureVoice(aps, t('a11y.noun.peakEffort'))}
+        deger={aps === undefined ? bilinmiyor : ZeroLaw.measure(aps)}
+        ipucu={aps === undefined ? bilinmiyor : aps > 0 ? 'APS MR' : ZeroLaw.unmarked}
+        ses={aps === undefined ? soruluyor() : ZeroLaw.measureVoice(aps, t('a11y.noun.peakEffort'))}
       />
     </View>
   );
@@ -391,9 +411,20 @@ const RozetBasamagi: React.FC<{ p: P; k: SeriKademesi; seri: number; simdiki: Se
 
 // ── İstatistik ───────────────────────────────────────────────────────────
 
-const IstatistikSatiri: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri: number }> = ({ p, ilerleme, seri }) => {
-  const enUzun = ilerleme?.longestStreak ?? 0;
-  const oyun = ilerleme?.totalExecutions ?? 0;
+const IstatistikSatiri: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri?: number }> = ({ p, ilerleme, seri }) => {
+  // `longestStreak`/`totalExecutions` çözücüde zorunlu: yalnız okunmadıysa bilinmiyor.
+  if (!ilerleme || seri === undefined) {
+    const b = SifirYasasi.unknownTight;
+    return (
+      <View style={stiller.ikili}>
+        <KucukKaro p={p} testID="streak-en-uzun" etiket={t('streak.stat.longest')} deger={b} ses={soruluyor()} />
+        <KucukKaro p={p} testID="streak-oyun" etiket={t('streak.stat.totalPlays')} deger={b} ses={soruluyor()} />
+        <KucukKaro p={p} testID="streak-rekora" etiket={t('streak.stat.toRecord')} deger={b} ses={soruluyor()} />
+      </View>
+    );
+  }
+  const enUzun = ilerleme.longestStreak;
+  const oyun = ilerleme.totalExecutions;
   return (
     <View style={stiller.ikili}>
       <KucukKaro p={p} testID="streak-en-uzun" etiket={t('streak.stat.longest')} deger={ZeroLaw.record(enUzun)} ses={ZeroLaw.recordVoice(enUzun, t('a11y.noun.longestStreak'))} />

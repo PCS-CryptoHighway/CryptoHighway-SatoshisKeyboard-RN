@@ -7,13 +7,14 @@ import { moderateScale, horizontalScale } from '../../../../../../utils/metrics'
 import { useTerminalStore, formatQuantity } from '../../../../store/terminalStore';
 import { useUserItems } from '../../../../../../hook/inventory/inventory.hook';
 import { useWallet } from '../../../../../../hook/profile/profile.hook';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   useMarketQuote,
   useTradePairs,
 } from '../../../../../../hook/marketplace/marketplace.hook';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
+import { bilinenMetin, listeMiktari } from '../../../../../../sk/sifir/yokluk';
 import { seciliParaDili, yuzdeSabit } from '../../../../../../sk/sayi/sayi';
 
 /**
@@ -25,7 +26,12 @@ const ReceiveAsset = () => {
   const r = useRenk();
   const styles = useStyles();
   const { data: wallet } = useWallet();
-  const { data: userItemsData } = useUserItems();
+  const { data: userItemsData, hasNextPage, isFetchingNextPage, fetchNextPage } = useUserItems();
+  // Okunamazsa 0 değil (RN-okunamaz): kalem ilk sayfada yoksa envanterin kalanı çekilir;
+  // o gelene dek bakiye "—" (satır yüklenmemiş sayfada olabilir), tam liste + satır yok = 0.
+  useEffect(() => {
+    if (hasNextPage && !isFetchingNextPage) fetchNextPage();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   // Store'dan state al
   const quantity = useTerminalStore(s => s.quantity);
@@ -54,27 +60,27 @@ const ReceiveAsset = () => {
       return {
         name: 'ITEM',
         imageUrl: null,
-        ownedBalance: 0,
+        ownedBalance: undefined as number | undefined,
       };
     }
 
     if (tradeMode === 'BUY') {
       // BUY modunda Base asset alıyoruz
-      const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-      const userItem = userItems.find(
-        item => item.itemId === selectedPair.baseItemId,
-      );
       return {
         name: selectedPair.baseItemName,
         imageUrl: selectedPair.baseItemImageUrl,
-        ownedBalance: userItem?.availableQuantity ?? 0,
+        ownedBalance: listeMiktari(
+          userItemsData?.pages,
+          hasNextPage,
+          item => item.itemId === selectedPair.baseItemId,
+        ),
       };
     } else {
       // SELL modunda Quote asset alıyoruz (USD veya Item)
       if (selectedPair.quoteAsset === 'USD') {
-        const usdBalance = parseFloat(
-          getActiveDisplayBalance(wallet, 'TERMINAL'),
-        );
+        const usdBalance = wallet
+          ? parseFloat(getActiveDisplayBalance(wallet, 'TERMINAL'))
+          : undefined;
         return {
           name: selectedPair.quoteItemName || 'USD',
           imageUrl: selectedPair.quoteItemImageUrl,
@@ -82,18 +88,18 @@ const ReceiveAsset = () => {
         };
       } else {
         // ITEM quote
-        const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-        const userItem = userItems.find(
-          item => item.itemId === selectedPair.quoteItemId,
-        );
         return {
           name: selectedPair.quoteItemName ?? 'Quote Item',
           imageUrl: selectedPair.quoteItemImageUrl,
-          ownedBalance: userItem?.availableQuantity ?? 0,
+          ownedBalance: listeMiktari(
+            userItemsData?.pages,
+            hasNextPage,
+            item => item.itemId === selectedPair.quoteItemId,
+          ),
         };
       }
     }
-  }, [selectedPair, tradeMode, wallet, userItemsData]);
+  }, [selectedPair, tradeMode, wallet, userItemsData, hasNextPage]);
 
   // Calculations
   const lastPrice = currentPair?.lastPrice
@@ -157,13 +163,14 @@ const ReceiveAsset = () => {
               color={r('solukIkincil', K.white40)}
             />
             <Text style={styles.balanceText}>
-              {typeof assetInfo.ownedBalance === 'number' &&
-              assetInfo.name === 'USD'
-                ? assetInfo.ownedBalance.toLocaleString('en-US', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })
-                : formatQuantity(assetInfo.ownedBalance as number)}
+              {bilinenMetin(assetInfo.ownedBalance, b =>
+                assetInfo.name === 'USD'
+                  ? b.toLocaleString('en-US', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })
+                  : formatQuantity(b),
+              )}
             </Text>
           </View>
         </View>

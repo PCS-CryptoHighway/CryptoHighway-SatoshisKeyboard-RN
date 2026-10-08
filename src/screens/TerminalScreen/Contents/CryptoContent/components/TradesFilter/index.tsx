@@ -23,6 +23,8 @@ import {
 import { SheetAPI } from '../../../../../../store/sheetStore';
 import { useUserItem } from '../../../../../../hook/inventory/inventory.hook';
 import { ITEM_CODES } from '../../../../../../constants/items';
+import { kalemMiktari } from '../../../../../../sk/sifir/yokluk';
+import { SifirYasasi } from '../../../../../../sk/sifir/sifir';
 
 const Filter = () => {
   const r = useRenk();
@@ -87,8 +89,9 @@ const Filter = () => {
                       {
                         title: t('trades.harvest.error.title'),
                         message: t('trades.harvest.error.message', {
-                          required: goldCost ?? 0,
-                          available: availableGold ?? 0,
+                          // Okunamazsa 0 değil (RN-okunamaz): bilinmeyen maliyet/bakiye "—".
+                          required: goldCost ?? SifirYasasi.unknownTight,
+                          available: availableGold ?? SifirYasasi.unknownTight,
                         }),
                         primary: {
                           label: t('trades.harvest.dialog.close'),
@@ -130,7 +133,7 @@ const Filter = () => {
     const harvested = costResult.data?.harvested ?? harvestCost?.harvested;
     const totalProfit =
       costResult.data?.totalProfitUsd ?? harvestCost?.totalProfitUsd;
-    const availableGold = goldItem?.quantity ?? 0;
+    const availableGold = kalemMiktari(goldItem);
     openHarvestDialog({ goldCost, harvested, totalProfit, availableGold });
   }, [refetchHarvestCost, harvestCost, goldItem, openHarvestDialog]);
 

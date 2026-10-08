@@ -26,6 +26,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { useTema } from '../../tema';
 import { yolAdi } from '../../kabuk/sozlesme';
 import { skT } from '../../kabuk/dil';
+import { SifirYasasi } from '../../sifir/sifir';
 import { useAuthStore } from '../../../store/authStore';
 import { useUserItems } from '../../../hook/inventory/inventory.hook';
 import { useWallet } from '../../../hook/profile/profile.hook';
@@ -91,9 +92,10 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
       basarimlariHesapla({
         ilerleme: ilerleme ? { longestStreak: ilerleme.longestStreak, longestChainCount: ilerleme.longestChainCount, bestPeakAps: ilerleme.bestPeakAps } : undefined,
         p1xBakiye: cuzdan.data?.usdBalance,
-        kalemler,
+        // Liste okunmadıysa ya da sayfa kaldıysa `undefined`: eksik envanter boş envanter değildir.
+        kalemler: kalemSorgu.data === undefined || hasNextPage ? undefined : kalemler,
       }),
-    [ilerleme, cuzdan.data?.usdBalance, kalemler],
+    [ilerleme, cuzdan.data?.usdBalance, kalemler, kalemSorgu.data, hasNextPage],
   );
   // Tören/taban kararı ÜÇ kaynak da hazırken verilir. iOS `hasData` = ilerleme
   // VEYA envanter; RN'de ilerleme bu ekranla birlikte okunduğu için kısmi veriyle
@@ -104,6 +106,10 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
 
   const acikSayi = liste.filter(b => b.acik).length;
   const toplam = liste.length;
+  // Okunamazsa 0 değil: bir rozetin kaynağı bilinmiyorsa açık SAYISI da bilinmiyor ("—").
+  const sayiMetni = (l: Basarim[]): string | undefined =>
+    l.some(b => b.ilerleme === undefined) ? SifirYasasi.unknownTight : undefined;
+  const hepsiBilinmiyor = sayiMetni(liste);
   const suzulmus = kategori ? liste.filter(b => b.kategori === kategori) : liste;
 
   // Tek-atış giriş (repeatForever YOK).
@@ -136,10 +142,10 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
             <Yazi rol="bolum" renk={mor}>{t('ach.ui.eyebrow')}</Yazi>
             <Text
               testID="basarim-sayac"
-              accessibilityLabel={ZeroLaw.countVoice(acikSayi, t('a11y.noun.achievementsUnlocked'))}
+              accessibilityLabel={hepsiBilinmiyor ? skT('sk.m3.durum.soruluyor', 'CONNECTING…') : ZeroLaw.countVoice(acikSayi, t('a11y.noun.achievementsUnlocked'))}
               style={[inter(16, 'bold'), { color: hex(tema, 'metin') }]}
             >
-              {t('ach.ui.unlocked', acikSayi > 0 ? String(acikSayi) : ZeroLaw.notYet, String(toplam))}
+              {t('ach.ui.unlocked', hepsiBilinmiyor ?? (acikSayi > 0 ? String(acikSayi) : ZeroLaw.notYet), String(toplam))}
             </Text>
             <View style={stiller.width220PaddingTop4}>
               <IlerlemeCubugu kesir={toplam > 0 ? acikSayi / toplam : 0} renkler={[mor, mor]} yukseklik={4} zemin={alfa(mor, 0.18)} />
@@ -153,12 +159,14 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
               testID="basarim-cip-hepsi"
               aktif={kategori === undefined}
               renk={mor}
-              metin={`${t('ach.ui.all')}  ·  ${acikSayi > 0 ? `${acikSayi}/${toplam}` : ZeroLaw.toTarget(toplam)}`}
+              metin={`${t('ach.ui.all')}  ·  ${hepsiBilinmiyor ?? (acikSayi > 0 ? `${acikSayi}/${toplam}` : ZeroLaw.toTarget(toplam))}`}
               sec={() => setKategori(undefined)}
             />
             {KATEGORILER.map(k => {
-              const kAcik = liste.filter(b => b.kategori === k && b.acik).length;
-              const kToplam = liste.filter(b => b.kategori === k).length;
+              const kListe = liste.filter(b => b.kategori === k);
+              const kAcik = kListe.filter(b => b.acik).length;
+              const kToplam = kListe.length;
+              const kBilinmiyor = sayiMetni(kListe);
               return (
                 <Cip
                   key={k}
@@ -166,7 +174,7 @@ export const BasarimlarEkrani: React.FC<{ gomulu?: boolean }> = ({ gomulu }) => 
                   aktif={kategori === k}
                   renk={renkCoz(tema, KATEGORI_RENGI[k])}
                   glif={KATEGORI_GLIFI[k]}
-                  metin={`${kategoriAdi(k)}  ·  ${kAcik > 0 ? `${kAcik}/${kToplam}` : ZeroLaw.toTarget(kToplam)}`}
+                  metin={`${kategoriAdi(k)}  ·  ${kBilinmiyor ?? (kAcik > 0 ? `${kAcik}/${kToplam}` : ZeroLaw.toTarget(kToplam))}`}
                   sec={() => setKategori(k)}
                 />
               );
@@ -260,7 +268,7 @@ const RozetKarti: React.FC<{ b: Basarim; giris: Animated.Value }> = ({ b, giris 
   const metin = hex(tema, 'metin');
   const kat = renkCoz(tema, KATEGORI_RENGI[b.kategori]);
   const yakin = esigeYakin(b);
-  const oran = b.esik > 0 ? b.ilerleme / b.esik : 0;
+  const oran = b.esik > 0 && b.ilerleme !== undefined ? b.ilerleme / b.esik : 0;
   const renk = b.acik ? kat : yakin ? alfa(kat, 0.9) : SISTEM_GRISI;
   const renkHex = b.acik || yakin ? kat : SISTEM_GRISI;
   const zeminAlfa = b.acik ? 0.12 : yakin ? 0.08 : 0.04;
@@ -309,10 +317,20 @@ const RozetKarti: React.FC<{ b: Basarim; giris: Animated.Value }> = ({ b, giris 
       ) : (
         <Text
           numberOfLines={1}
-          accessibilityLabel={b.ilerleme > 0 ? `${b.ilerleme} of ${b.esik}` : `Not started, target ${b.esik}`}
+          accessibilityLabel={
+            b.ilerleme === undefined
+              ? skT('sk.m3.durum.soruluyor', 'CONNECTING…')
+              : b.ilerleme > 0
+                ? `${b.ilerleme} of ${b.esik}`
+                : `Not started, target ${b.esik}`
+          }
           style={[mono(9, '600'), { color: yakin ? alfa(renkHex, 0.85) : alfa(metin, 0.45) }]}
         >
-          {b.ilerleme > 0 ? `${b.ilerleme}/${b.esik}` : ZeroLaw.toTarget(b.esik)}
+          {b.ilerleme === undefined
+            ? SifirYasasi.unknownTight
+            : b.ilerleme > 0
+              ? `${b.ilerleme}/${b.esik}`
+              : ZeroLaw.toTarget(b.esik)}
         </Text>
       )}
     </Animated.View>

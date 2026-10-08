@@ -13,6 +13,8 @@ import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import { formatNumberWithSeparators } from '../../../../../utils/price';
 import { Icon } from '../../../../../components/Icon';
+import { bilinenMetin, kalemMiktari } from '../../../../../sk/sifir/yokluk';
+import { p1xMetni, seciliParaDili } from '../../../../../sk/para/sanalDolar';
 
 const CaravanHeader = () => {
   const { t } = useTranslation();
@@ -21,10 +23,10 @@ const CaravanHeader = () => {
   const { data: wallet } = useWallet();
   const { data: goldItem } = useUserItem(ITEM_CODES.GOLD);
 
-  const usdBalance = wallet?.usdBalance
-    ? parseFloat(wallet.usdBalance).toFixed(2)
-    : '0.00';
-  const goldBalance = goldItem?.quantity ?? 0;
+  // Okunamazsa 0 değil (RN-okunamaz): cüzdan/Gold okunmadıysa "—"; Gold satırı yoksa (null) gerçek 0.
+  // `usdBalance` P1X defteridir (h.34: 100 P1X = $1) → `p1xMetni`, ham sayı `$` diye basılmaz.
+  const usdBalance = bilinenMetin(wallet?.usdBalance || undefined, b => p1xMetni(b, seciliParaDili()));
+  const goldBalance = bilinenMetin(kalemMiktari(goldItem), formatNumberWithSeparators);
 
   return (
     <View style={styles.container}>
@@ -38,12 +40,12 @@ const CaravanHeader = () => {
         <View style={[styles.balanceChip, styles.goldChip]}>
           <Text style={styles.goldEmoji}>🏅</Text>
           <Text style={styles.goldBalance}>
-            {formatNumberWithSeparators(goldBalance)} GOLD
+            {goldBalance} GOLD
           </Text>
         </View>
         <View style={[styles.balanceChip, styles.usdChip]}>
           <Icon name="dollar" size={12} color={r('vurgu', K.cyan)} />
-          <Text style={styles.usdBalance}>${usdBalance}</Text>
+          <Text style={styles.usdBalance}>{usdBalance}</Text>
         </View>
       </View>
     </View>
