@@ -94,7 +94,7 @@ const metinler = (a: ReactTestRenderer.ReactTestRenderer) =>
 const kartBasi = (a: ReactTestRenderer.ReactTestRenderer) => a.root.findByProps({ testID: 'gunluk-donus-karti' });
 /** Basılan HOST tuş (ortak `Bas` sarmalayıcısı değil: his onun `onPress`inde). */
 const tus = (a: ReactTestRenderer.ReactTestRenderer, id: string) =>
-  a.root.find(n => n.props.testID === id && n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.type !== 'View');
+  a.root.find(n => n.props.testID === id && n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && (n.type as unknown) !== 'View');
 
 describe('Activity kartı', () => {
   it('okunmadı / available:false → sıfır iz; görünüşte ev okunur', async () => {
@@ -103,6 +103,9 @@ describe('Activity kartı', () => {
     expect(a.toJSON()).toBeNull();
     expect(mockIstekler).toContain('GET /daily-return/home');
     act(() => useGunlukDonus.setState({ home: gunlukDonusEvCoz({ available: false, serverNow: EV.serverNow }) }));
+    expect(a.toJSON()).toBeNull();
+    // Tek otorite `available`: kapalı yanıt `today` taşısa da kart çizilmez.
+    act(() => useGunlukDonus.setState({ home: gunlukDonusEvCoz({ ...EV, available: false }) }));
     expect(a.toJSON()).toBeNull();
   });
 
@@ -191,6 +194,7 @@ describe('sahne CTA (a: yalnız kapatma + CTA)', () => {
     const a = sahne(ev({}));
     const m = metinler(a);
     expect(m.indexOf('Network error')).toBeGreaterThanOrEqual(0);
+    expect(m).toContain('Try Again');
     expect(m.indexOf('Try Again')).toBeLessThan(m.indexOf('CLAIM DAY 3'));
     await act(async () => a.root.findByProps({ testID: 'gunluk-donus-tekrar' }).props.onPress());
     expect(mockIstekler).toEqual(['POST /daily-return/claim']);

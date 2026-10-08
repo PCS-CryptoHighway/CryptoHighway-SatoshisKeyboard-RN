@@ -173,7 +173,7 @@ kural(re.search(r"durum\.claimed \?[\s\S]{0,600}?\) : gunlukBaglamaGerekli\(duru
 kural(re.search(r"daily\.ch\.reachTarget[\s\S]{0,200}?\{durum\.rewardEligible === false \? " + re.escape(DUVAR_GG), gg), "R5b-erken-duvar", GG)
 kural(re.search(r"<SkHesapBaglaSheet[\s\S]{0,300}?baglandi=\{[\s\S]{0,160}?durumOku\(\)", gg), "R5-sheet-sonra-durum", GG)
 
-okuyan = subprocess.run(["grep", "-rl", "--include=*.ts", "--include=*.tsx", "/daily-return/home", os.path.join(KOK, "src")],
+okuyan = subprocess.run(["grep", "-rl", "--include=*.ts", "--include=*.tsx", "'/daily-return/home'", os.path.join(KOK, "src")],
                         capture_output=True, text=True).stdout.split()
 okuyan = [y for y in okuyan if "__contract__" not in y and "__tests__" not in y]
 kural(okuyan, "R6-okuyan", "src (/daily-return/home)")
