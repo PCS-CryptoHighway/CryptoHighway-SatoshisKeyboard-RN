@@ -6,7 +6,7 @@
 Gösterim yerleri `src/sk/sifir/yokluk.ts`e bağlıdır (`kalemMiktari` · `listeMiktari` ·
 `cuzdanBakiyesi` · `bilinenMetin` → "—"). Ürün kodunda (testler hariç, yorum satırları sayılmaz):
   1. `x?.quantity ?? 0` / `x?.availableQuantity ?? 0` (ya da `'0'`) — okunmadıyı 0'a çevirir 🔴
-  2. `x?.usdBalance ?? 0` (ya da `'0'`) 🔴
+  2. `x?.usdBalance ?? 0` / `x.usdBalance ?? '0'` 🔴
   3. `getActiveDisplayBalance(` — cüzdan yokken `'0'` döner; yalnız KAPILARDA 🔴
   4. `ilerleme?.<alan> ?? 0` (ilerleme ekranları) 🔴
 İstisna = KAPI (satış/kaydırıcı üst sınırı: bilinmeyende 0 güvenli taraftır, sunucu yine doğrular),
@@ -26,11 +26,12 @@ TUKETICI_TABAN = 11
 
 DESENLER = {
     "kalem": re.compile(r"\?\.(?:quantity|availableQuantity)\s*\?\?\s*['\"]?0\b"),
-    "bakiye": re.compile(r"\?\.usdBalance\s*\?\?\s*['\"]?0\b"),
+    "bakiye": re.compile(r"(?:\?\.|\.)usdBalance\s*\?\?\s*['\"]?0\b"),
     "cuzdan": re.compile(r"\bgetActiveDisplayBalance\("),
     "ilerleme": re.compile(r"\bilerleme\?\.\w+\s*\?\?\s*0\b"),
 }
-# (dosya, desen) → gerekçe. Yalnız KAPI ve yardımcının kendisi.
+# (dosya, desen) → gerekçe [, satırın taşıması gereken desen]. Yalnız KAPI ve yardımcının kendisi;
+# satır deseni verilmişse istisna yalnız o satırı örter (aynı dosyadaki gösterim satırı 🔴 kalır).
 ISTISNA = {
     ("src/utils/balance.ts", "bakiye"): "yardımcının kendisi: cüzdan OKUNMUŞ, havuz satırı yok = 0 (kapılar okur)",
     ("src/utils/balance.ts", "cuzdan"): "tanım",
@@ -41,7 +42,7 @@ ISTISNA = {
         "KAPI: alış üst sınırı — bilinmeyende 0 güvenli",
     ("src/screens/MarketScreen/Action/MarginCard.tsx", "cuzdan"): "KAPI: marjin kaydırıcısı kırpması",
     ("src/screens/CreateOrderScreen/hooks/useCreateOrder.ts", "cuzdan"):
-        "KAPI: `walletBalanceStr` kaydırıcı; gösterim `walletBalanceMetni` (yokluk)",
+        ("KAPI: `walletBalanceStr` kaydırıcı; gösterim `walletBalanceMetni` (yokluk)", r"const walletBalanceStr = "),
 }
 YORUM = re.compile(r"^\s*(//|\*|/\*)")
 
@@ -65,7 +66,9 @@ for p in dosyalar:
             if ad == "ilerleme" and not p.startswith("src/sk/ekranlar/ilerleme/"):
                 continue
             if d.search(s):
-                if (p, ad) in ISTISNA:
+                ist = ISTISNA.get((p, ad))
+                satir_deseni = ist[1] if isinstance(ist, tuple) else None
+                if ist is not None and (satir_deseni is None or re.search(satir_deseni, s)):
                     istisna_sayisi += 1
                 else:
                     kirmizi.append(f"{p}:{i} okunamayan değer 0'a düşüyor ({ad}) — sk/sifir/yokluk kullan")
