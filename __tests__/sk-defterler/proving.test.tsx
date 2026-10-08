@@ -82,11 +82,17 @@ describe('kesinPara / kesinMiktar (iOS TrueScale, floor, Double yok)', () => {
     ['abc', '0.00'],
     ['', '0.00'],
   ])('kesinPara(%s) = %s', (ham, beklenen) => {
-    expect(kesinPara(ham)).toBe(beklenen);
+    expect(kesinPara(ham, 'en')).toBe(beklenen);
+  });
+  it('TR: aynı rakam, TR ayraç (KARAR 52 i)', () => {
+    expect(kesinPara('1234567.899', 'tr')).toBe('1.234.567,89');
+    expect(kesinPara('-0.001', 'tr')).toBe('-0,01');
+    expect(kesinPara(null, 'tr')).toBe('0,00');
+    expect(kesinMiktar('1240.509', 'tr')).toBe('1.240,5');
   });
   it('null/undefined → 0.00', () => {
-    expect(kesinPara(null)).toBe('0.00');
-    expect(kesinPara(undefined)).toBe('0.00');
+    expect(kesinPara(null, 'en')).toBe('0.00');
+    expect(kesinPara(undefined, 'en')).toBe('0.00');
   });
   it.each([
     ['5200', '5,200'],
@@ -94,7 +100,7 @@ describe('kesinPara / kesinMiktar (iOS TrueScale, floor, Double yok)', () => {
     ['1240.509', '1,240.5'],
     ['x12', 'x12'],
   ])('kesinMiktar(%s) = %s', (ham, beklenen) => {
-    expect(kesinMiktar(ham)).toBe(beklenen);
+    expect(kesinMiktar(ham, 'en')).toBe(beklenen);
   });
   it('gunYazisi EN orta stil', () => {
     expect(gunYazisi(new Date('2026-10-01T12:00:00Z'))).toBe('Oct 1, 2026');
@@ -204,13 +210,16 @@ describe('merdiven cümlesi SUNUCUNUN kademesinden', () => {
   });
 });
 
-describe('oran olduğu gibi', () => {
+describe('oran olduğu gibi; % yeri ve ayraç dilden (KARAR 52 i)', () => {
   it.each([
-    ['98.9250', '%98.925'],
-    ['100.0000', '%100'],
-    ['25', '%25'],
-    ['0.5000', '%0.5'],
-  ])('%s → %s', (ham, b) => expect(oranYazisi(ham)).toBe(b));
+    ['98.9250', '98.925%', '%98,925'],
+    ['100.0000', '100%', '%100'],
+    ['25', '25%', '%25'],
+    ['0.5000', '0.5%', '%0,5'],
+  ])('%s → %s · %s', (ham, en, tr) => {
+    expect(oranYazisi(ham, 'en')).toBe(en);
+    expect(oranYazisi(ham, 'tr')).toBe(tr);
+  });
 });
 
 describe('düşüş köprüsü (iOS ReckoningCore + ProvingDususKopru)', () => {
@@ -321,8 +330,9 @@ describe('ProvingEkrani', () => {
     expect(m).toContain(dtf('proving.foot.ham', 2, 1));
     expect(m).toContain(dt('proving.foot.scope'));
     expect(m).toContain(dtf('proving.why.small', 25));
-    expect(m).toContain('%25');
-    expect(m).toContain('%26.125');
+    // KARAR 52 i: EN `%` sonda (aynı ekranın cümlesi de "25%" der), TR önde.
+    expect(m).toContain('25%');
+    expect(m).toContain('26.125%');
     expect(m).toContain(dt('proving.result.answered'));
     expect(m).toContain(dt('proving.result.unanswered'));
     expect(bul(r, 'proving-satir').length).toBe(2);
@@ -381,6 +391,31 @@ describe('ProvingEkrani', () => {
       dtf('proving.row.fall', 'Sep 20, 2026', '2,400.00', '2,399.50', dt('reckoning.line.outcome.liquidation')),
     );
     expect(m).toContain(dtf('proving.file.drift', '0.02%'));
+  });
+
+  it('TR (KARAR 52 i, R-K6b): deneme okuması düşer: hata kartı + kapsam; düşüş bandı YAŞAR', async () => {
+    yanit({ data: undefined, error: { status: 503, message: 'down' } }, {
+      data: [
+        {
+          id: 'p1', symbol: 'ETHUSDT', leverage: 5, direction: 'LONG', closeReason: 'LIQUIDATION',
+          closedAt: '2026-09-20T08:00:00.000Z', entryPrice: '3000', closePrice: '2399.5',
+          marginUsd: '50', liquidationPrice: '2400', stopLossPrice: null,
+        },
+        { id: 'p2', closeReason: 'MANUAL' },
+      ],
+    });
+    (jest.requireMock('i18next') as { language: string }).language = 'tr';
+    const r = await kur();
+    (jest.requireMock('i18next') as { language: string }).language = 'en';
+    expect(metinler(r)).toContain('down');
+    expect(idVar(r, 'proving-kapsam')).toBe(true);
+    expect(idVar(r, 'proving-alt-toplam')).toBe(false);
+    expect(bul(r, 'proving-dusus-satir').length).toBe(1);
+    const m = metinler(r).join(' ');
+    expect(m).toContain('2.400,00');
+    expect(m).toContain('2.399,50');
+    expect(m).toContain('%0,02');
+    expect(m).not.toContain('2,400.00');
   });
 
   it('düşüş okuması düşer: "hiç düşüş yok" DENMEZ, hata söylenir; deneme yarısı yaşar', async () => {

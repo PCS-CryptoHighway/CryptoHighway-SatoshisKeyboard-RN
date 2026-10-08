@@ -31,6 +31,7 @@ import {
   type DususSatiri,
   type ProvingOkumasi,
 } from './proving.servis';
+import { sayiDizesiMetni, sayiMetni, seciliParaDili, type SayiDili } from '../../../sayi/sayi';
 
 /** Ekranda çizilen EN FAZLA satır (iOS `SATIR_TAVANI`). Kırpma sessiz değildir. */
 export const SATIR_TAVANI = 50;
@@ -46,20 +47,25 @@ export const kademeCumlesi = (o: ProvingOkumasi): string => {
   return dtf(`proving.foot.${son}`, Math.round(o.gosterilen), Math.round(o.senin), o.deneme, Math.round(o.bantPuan));
 };
 
-/** Oran OLDUĞU GİBİ; yalnız kuyruk sıfırları kırpılır (98.9250 → 98.925 · 100.0000 → 100). Yuvarlama yok. */
-export const oranYazisi = (ham: string): string => {
+/**
+ * Oran OLDUĞU GİBİ; yalnız kuyruk sıfırları kırpılır (98.9250 → 98.925 · 100.0000 → 100). Yuvarlama yok.
+ * `%` yeri ve ayraç oyuncunun dili (KARAR 52 i): EN `98.925%` · TR `%98,925`.
+ */
+export const oranYazisi = (ham: string, dil: SayiDili): string => {
   let s = ham;
   if (s.includes('.')) {
     s = s.replace(/0+$/, '');
     if (s.endsWith('.')) s = s.slice(0, -1);
   }
-  return '%' + s;
+  const g = sayiDizesiMetni(s, dil);
+  return dil === 'tr' ? `%${g}` : `${g}%`;
 };
 
 const mesafeYazisi = (s: DususSatiri): string => {
   const m = ilandanMesafe(s);
   if (m === null) return '—';
-  return dtf('proving.file.drift', `${(m * 100).toFixed(2)}%`);
+  const g = sayiMetni(m * 100, seciliParaDili(), { min: 2, max: 2 });
+  return dtf('proving.file.drift', seciliParaDili() === 'tr' ? `%${g}` : `${g}%`);
 };
 
 const AcilisBlogu: React.FC<{ o: ProvingOkumasi }> = ({ o }) => {
@@ -119,7 +125,7 @@ const SatirListesi: React.FC<{ o: ProvingOkumasi }> = ({ o }) => {
       {o.satirlar.slice(0, SATIR_TAVANI).map(s => (
         <View key={s.id} testID="proving-satir" style={styles.satir}>
           <SkMetin stil={DEFTER_YAZI.kucuk} renk={r.soluk}>{gunYazisi(s.tarih)}</SkMetin>
-          <SkMetin stil={DEFTER_YAZI.satirDegeri} renk={r.metin} saydamlik={0.85}>{oranYazisi(s.gosterilenOran)}</SkMetin>
+          <SkMetin stil={DEFTER_YAZI.satirDegeri} renk={r.metin} saydamlik={0.85}>{oranYazisi(s.gosterilenOran, seciliParaDili())}</SkMetin>
           <View style={styles.bosluk} />
           {/* SONUÇ CÜMLEDİR; ALTIN YOK — tutan deneme bir sonuçtur, kazanım değil. */}
           <SkMetin stil={DEFTER_YAZI.kucukKalin} renk={s.tuttu ? r.brandCyan : r.soluk}>
@@ -157,8 +163,8 @@ const DususBandi: React.FC = () => {
               {dtf(
                 'proving.row.fall',
                 gunYazisi(s.closedAt),
-                kesinPara(s.declaredLevel),
-                kesinPara(s.closePrice),
+                kesinPara(s.declaredLevel, seciliParaDili()),
+                kesinPara(s.closePrice, seciliParaDili()),
                 dt(sonucAnahtari(s.outcome)),
               )}
             </SkMetin>

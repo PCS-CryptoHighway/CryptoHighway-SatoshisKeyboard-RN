@@ -39,6 +39,7 @@ import {
   type KayitPozisyonu,
 } from './kayitSalonu.cekirdek';
 import { kayitSalonuAcilis, useKayitDeposu, useSeriDeposu } from './kayitSalonu.servis';
+import { kaldiracTamMetni, seciliParaDili } from '../../../sayi/sayi';
 
 /** Ekranda çizilen EN FAZLA düşüş dosyası (iOS `dususler.prefix(12)`). */
 export const DOSYA_TAVANI = 12;
@@ -157,7 +158,7 @@ const DosyaSatiri: React.FC<{ d: KayitPozisyonu; acik: boolean; degistir: () => 
         <View style={styles.dosyaYazilari}>
           {/* ÖZEL AD — çift kodu çevrilmez. */}
           <SkMetin stil={SEMBOL_YAZISI} renk={r.metin}>{d.symbol}</SkMetin>
-          <SkMetin stil={DEFTER_YAZI.dipnot} renk={r.soluk}>{`${dt('recordhall.file.power')} ×${d.power}`}</SkMetin>
+          <SkMetin stil={DEFTER_YAZI.dipnot} renk={r.soluk}>{`${dt('recordhall.file.power')} ${kaldiracTamMetni(d.power, seciliParaDili())}`}</SkMetin>
           {/* HANGİ GÜN — tarihi olmayan yedi özdeş satır bir defter değil bir tekrardır. */}
           {d.closedAt ? <SkMetin stil={DEFTER_YAZI.dipnot} renk={r.soluk}>{gunYazisi(d.closedAt)}</SkMetin> : null}
           <View style={styles.bosluk} />

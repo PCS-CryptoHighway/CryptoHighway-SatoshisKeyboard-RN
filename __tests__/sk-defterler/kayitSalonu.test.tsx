@@ -526,7 +526,7 @@ describe('KayitSalonuEkrani', () => {
     expect(m).toContain(dt('recordhall.lore'));
     // Yalnız düşüşler dosyadır (MANUAL ve TAKE_PROFIT değil).
     expect(satirlar(r).length).toBe(7);
-    expect(m).toContain(`${dt('recordhall.file.power')} ×20`);
+    expect(m).toContain(`${dt('recordhall.file.power')} 20x`); // KARAR 62 (c, f): sonda x, CH 1.3 tam kaldıraç aynen
     expect(m).toContain('Sep 16, 2026');
     expect(m.filter(x => x === dt('recordhall.file.none')).length).toBe(7);
     // Beş desen kartı + başlıkları.
