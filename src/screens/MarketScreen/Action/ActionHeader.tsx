@@ -3,7 +3,7 @@ import React from 'react';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { View } from 'react-native';
-import { Text } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import PnLTag from '../../../components/PnLTag';
 import { ThemedCoinPrice } from '../../../components/ThemedCoinPrice';
 import useStyles from './styles';

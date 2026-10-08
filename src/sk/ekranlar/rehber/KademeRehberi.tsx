@@ -5,7 +5,8 @@
  * Hub vermez, iOS'taki gibi.
  */
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema, type Tema } from '../../tema';
 import { KADEME, type KademeOrnegi } from './icerik';
 import { metin } from './dil';

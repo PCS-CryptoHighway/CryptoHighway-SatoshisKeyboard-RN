@@ -6,7 +6,8 @@
  * `tema.ts` geçidinden, ham renk yok.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { his } from '../../kabuk/his';
 import { OLCU, rdl, YERLESIM, yaziRolu, type TerminalYaziRolu } from '../tema';
 import { tT } from '../dil';

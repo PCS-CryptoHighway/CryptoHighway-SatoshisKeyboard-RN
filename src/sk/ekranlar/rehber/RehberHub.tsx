@@ -11,7 +11,8 @@
  * itiliyor, dünya içine alma A-12'nin işi (kabuk2 DURUM notu).
  */
 import React, { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';

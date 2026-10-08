@@ -14,12 +14,12 @@ import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema, type SkYaziRolu } from '../../tema';
 import { his } from '../../kabuk/his';
 import { MIkon } from './ikonlar';

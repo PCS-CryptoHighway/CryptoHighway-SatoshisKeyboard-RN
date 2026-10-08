@@ -5,7 +5,8 @@
  * Metin her çizimde dil tablosundan okunur (iOS DİL 2026-08-16: sabit dizi bayatlamaz).
  */
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema, type Tema } from '../../tema';
 import { ABONELIK, type AbonelikKademesi } from './icerik';
 import { metin, type Anahtar } from './dil';

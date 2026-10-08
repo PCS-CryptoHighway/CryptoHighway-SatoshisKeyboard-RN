@@ -7,7 +7,8 @@
  * iOS bu sayfayı kapatma tuşsuz açar (aşağı sürükle); Android'de geri hareketi kapatır.
  */
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema, type Tema } from '../../tema';
 import { SERI, type Isaret } from './icerik';
 import { buyuk, metin } from './dil';

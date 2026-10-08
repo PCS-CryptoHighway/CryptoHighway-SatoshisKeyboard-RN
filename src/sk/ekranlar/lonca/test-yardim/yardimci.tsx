@@ -4,7 +4,8 @@
  * `__tests__` DIŞINDA durur: jest o klasördeki her dosyayı test sayar.
  */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../../harf/Metin';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';

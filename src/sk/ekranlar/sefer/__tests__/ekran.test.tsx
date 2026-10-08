@@ -137,7 +137,7 @@ describe('SEFER', () => {
     expect(m.filter(x => x.startsWith('Opens on day'))).toHaveLength(1);
     expect(m).toContain('PUT IN $250,000.00'); // iOS 7a022985: `PUT IN %@`, 25.000.000 P1X ÷100
     expect(m).toContain('400');
-    expect(m).toContain('Gold does not move this counter. Chains do.');
+    expect(m).toContain('GOLD DOES NOT MOVE THIS COUNTER. CHAINS DO.');
     expect(m.some(x => / chains$/.test(x))).toBe(false); // `sefer.calibration.counter` yok
   });
 
@@ -213,14 +213,14 @@ describe('HUNT', () => {
     expect(var_(r, 'hunt-rozet-3')).toBe(false);
     expect(metin(r, 'hunt-sart-3')).toBe('Opens by finishing a month inside the top 25 of the monthly board.');
     expect(var_(r, 'hunt-yonerge-2')).toBe(true);
-    expect(m).toEqual(expect.arrayContaining(['BOARD LEAN', 'Nothing here is for sale — not the mark, not the slot, not the lean.']));
+    expect(m).toEqual(expect.arrayContaining(['BOARD LEAN', 'NOTHING HERE IS FOR SALE — NOT THE MARK, NOT THE SLOT, NOT THE LEAN.']));
   });
 
   test('iki boş slot: yönerge ve koleksiyon kapısı YALNIZ ilkinde (iOS kare dersi)', async () => {
     api.get.mockResolvedValue({ data: huntDurumuHam({ slotlar: [], slotTavani: 3 }) });
     const { r } = await kur('hunt');
     expect(r.root.findAll(n => typeof n.props.testID === 'string' && n.props.testID.startsWith('hunt-yonerge-') && (n.type as unknown) === 'Text')).toHaveLength(1);
-    expect(metinler(r).filter(x => x === 'No mark yet.')).toHaveLength(3);
+    expect(metinler(r).filter(x => x === 'NO MARK YET.')).toHaveLength(3);
     await bas(r, 'hunt-koleksiyon-1');
     expect(yurut).toHaveBeenCalledWith('inventory', expect.anything());
   });

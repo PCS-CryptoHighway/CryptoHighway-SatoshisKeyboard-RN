@@ -270,7 +270,7 @@ describe('DAILY CHALLENGE', () => {
     expect(var_(r, 'gunluk-carpan')).toBe(false);
     expect(var_(r, 'gunluk-hedef')).toBe(false);
     expect(metin(r, 'gunluk-hafta')).toContain('No Dash');
-    expect(metin(r, 'gunluk-hafta')).toContain('Thu');
+    expect(metin(r, 'gunluk-hafta')).toContain('THU');
     expect(var_(r, 'gunluk-pozisyon')).toBe(true);
     expect(var_(r, 'gunluk-oyna-baglanti')).toBe(true);
   });

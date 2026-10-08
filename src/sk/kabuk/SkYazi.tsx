@@ -3,7 +3,8 @@
  * Aynı rol = aynı görünüm (§0.3 rol kuralları); punto/aralık/kasa `tema.ts`ten.
  */
 import React from 'react';
-import { Text, type TextProps, type StyleProp, type TextStyle } from 'react-native';
+import { type TextProps, type StyleProp, type TextStyle } from 'react-native';
+import { Text } from '../harf/Metin';
 import { yaziRolu, type SkYaziRolu } from './tema';
 
 type Props = TextProps & {

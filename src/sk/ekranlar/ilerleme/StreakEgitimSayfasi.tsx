@@ -4,7 +4,8 @@
  * bölümü kanonik merdivenden (`SERI_ESIKLERI`) türer — eşik burada YAZILMAZ.
  */
 import React from 'react';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTema } from '../../tema';
 import { t } from './dil';

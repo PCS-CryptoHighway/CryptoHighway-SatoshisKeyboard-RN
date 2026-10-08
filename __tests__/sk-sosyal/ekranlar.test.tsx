@@ -157,7 +157,7 @@ describe('Dünya sohbeti', () => {
       { type: 'chat:subscribe', payload: { channels: ['world'] } },
       { type: 'chat:history', payload: { channel: 'world', limit: 50 } },
     ]);
-    expect(metin(r, 'sosyal-baslik')).toBe(en['page.chat']);
+    expect(metin(r, 'sosyal-baslik')).toBe(en['page.chat'].toUpperCase());
     expect(metin(r, 'sosyal-moderasyon-notu')).toBe(en['chat.moderation.note']);
     expect(var_(r, 'sosyal-bos')).toBe(true);
     expect(tumMetin(r)).toContain(en['chat.empty.reason']);

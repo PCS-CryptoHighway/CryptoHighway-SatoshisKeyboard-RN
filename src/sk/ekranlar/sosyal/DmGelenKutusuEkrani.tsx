@@ -10,7 +10,8 @@
  * kalır ve OFFLINE söylenir — "henüz sohbet yok" denmez (`gelenKutusu.ts`).
  */
 import React, { useCallback } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { temaStili } from '../../tema';

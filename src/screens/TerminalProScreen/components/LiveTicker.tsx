@@ -4,7 +4,8 @@
  */
 
 import React, { useEffect, useRef, memo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,

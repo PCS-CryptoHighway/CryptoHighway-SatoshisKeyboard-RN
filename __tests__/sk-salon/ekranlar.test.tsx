@@ -347,7 +347,7 @@ describe('Stance Chamber', () => {
     expect(var_(r, 'salon-durus-kusanili')).toBe(true); // RONIN
     await bas(r, 'salon-durus-kart-tempest');
     expect(var_(r, 'salon-durus-kilit')).toBe(true);
-    expect(tumMetin(r)).toContain('OPENS WITH tempest OWNERSHIP'); // büyük harf rol stilinde
+    expect(tumMetin(r)).toContain('OPENS WITH TEMPEST OWNERSHIP'); // büyük harf rol stilinde
     expect(tumMetin(r)).toContain('0/5 pieces held');
     await bas(r, 'salon-durus-kart-bushido');
     await bas(r, 'salon-durus-kusan');

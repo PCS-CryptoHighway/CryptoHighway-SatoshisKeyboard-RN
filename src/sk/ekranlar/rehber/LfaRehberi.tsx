@@ -11,7 +11,8 @@
  * zirve basılmaz. Yazar Android'e gelince değer buraya prop olarak akar.
  */
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema, type Tema } from '../../tema';

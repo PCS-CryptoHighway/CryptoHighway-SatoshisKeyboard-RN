@@ -158,7 +158,7 @@ test('Ç6 Verify yerelde; imzasız "unsigned"', async () => {
   expect(metinler()).toContain('unsigned');
   const dugme = r.root.findAll(n => n.props.testID === 'sk-terminal-dogrula-t2' && n.props.onPress)[0];
   await act(async () => dugme.props.onPress());
-  expect(metinler()).toContain('Valid ✓');
+  expect(metinler()).toContain('VALID ✓');
 });
 
 test('Ç7 servis kapalı: neden yazılır', async () => {

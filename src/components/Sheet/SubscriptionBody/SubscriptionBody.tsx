@@ -24,6 +24,7 @@ import {
 import { FeatureItem } from './FeatureItem';
 import { GlowBackground } from './GlowBackground';
 import { styles } from './styles';
+import { buyukHarfDilde } from '../../../sk/harf/harf';
 
 type Props = { id: string };
 
@@ -222,7 +223,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
 
               <View style={styles.durationBadge}>
                 <Text style={styles.durationText}>
-                  {getDurationText(primaryPlan.duration).toUpperCase()}
+                  {buyukHarfDilde(getDurationText(primaryPlan.duration), 'tr') /* süre adları CH 1.3'te yalnız Türkçe yazılı */}
                 </Text>
               </View>
             </View>

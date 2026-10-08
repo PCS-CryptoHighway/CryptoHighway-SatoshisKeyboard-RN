@@ -8,7 +8,8 @@
  * Duruş SALT KOZMETİK (skor etkisi sıfır).
  */
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { salonT } from './dil';

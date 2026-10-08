@@ -14,7 +14,8 @@
  * Gönderim gövdesi `{ itemIds }` (Server şeması `.strict()`).
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { useUserItem } from '../../../hook/inventory/inventory.hook';

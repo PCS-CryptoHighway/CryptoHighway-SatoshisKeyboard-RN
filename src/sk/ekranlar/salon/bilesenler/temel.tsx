@@ -9,7 +9,8 @@
  *   SalonEkrani   — itilen ekranın kabuğu: geri + başlık (iOS `pageTitle`) + kaydırma
  */
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '../../../harf/Metin';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';

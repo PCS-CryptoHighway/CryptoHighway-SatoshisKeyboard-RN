@@ -7,7 +7,8 @@
  * ekran yeniden çizilir.
  */
 import React, { createContext, useContext } from 'react';
-import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import { type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import { Text } from '../harf/Metin';
 import Svg, { Path } from 'react-native-svg';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { useStore } from 'zustand';

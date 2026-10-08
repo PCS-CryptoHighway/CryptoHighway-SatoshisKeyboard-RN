@@ -18,7 +18,8 @@
  *   iOS'un hata satırı aynen durur.
  */
 import React, { useCallback } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema } from '../../tema';
 import { yolYurut } from '../../kabuk/yol';

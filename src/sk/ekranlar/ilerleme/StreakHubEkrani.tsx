@@ -22,7 +22,8 @@
  * çizilir; `gameActionPerformed` yerine odakta + çek-yenile.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema, type Tema } from '../../tema';
 import { yolYurut } from '../../kabuk/yol';

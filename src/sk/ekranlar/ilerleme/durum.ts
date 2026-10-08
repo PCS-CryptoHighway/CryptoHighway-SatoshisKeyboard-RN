@@ -14,6 +14,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { t, dilKodu } from './dil';
+import { buyukHarf } from '../../harf/harf';
 import { isoCoz } from './kurallar';
 import {
   gunlukDurumOku,
@@ -80,7 +81,7 @@ export const useTorenKuyrugu = create<TorenKuyrugu>((set, get) => ({
 export const gunlukTorenUstu = (ilk: boolean): string =>
   ilk
     ? '◇  FIRST DAILY CLAIM  ◇'
-    : `◇  ${t('daily.claim.title').toLocaleUpperCase(dilKodu() === 'tr' ? 'tr-TR' : 'en-US')}  ◇`;
+    : `◇  ${buyukHarf(t('daily.claim.title'), 'dil')}  ◇`;
 
 // ── Seri (Streak Hub · Achievements) ─────────────────────────────────────
 

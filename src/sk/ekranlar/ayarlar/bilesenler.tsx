@@ -9,7 +9,8 @@
  * tabandan artmaz; izin primer'ı da kart).
  */
 import React, { type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, Switch, Text, View, type TextProps, type StyleProp, type TextStyle } from 'react-native';
+import { Modal, Pressable, ScrollView, Switch, View, type TextProps, type StyleProp, type TextStyle } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';

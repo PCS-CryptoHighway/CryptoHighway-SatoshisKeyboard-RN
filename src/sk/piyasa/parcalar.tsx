@@ -8,7 +8,8 @@
  * yeni malzeme doğmaz. Tek satır sözleşmesi: kırılmaz, en çok %76'ya küçülür.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '../harf/Metin';
 import { useTema, type Rdl } from '../tema';
 import type { SkYaziRolu } from '../tema/tokens';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';

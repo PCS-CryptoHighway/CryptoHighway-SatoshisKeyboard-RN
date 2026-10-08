@@ -5,8 +5,8 @@ import {
   Dimensions,
   Pressable,
   ScrollView,
-  Text,
 } from 'react-native';
+import { Text } from '../../sk/harf/Metin';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,

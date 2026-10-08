@@ -5,9 +5,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import { useRenk } from '../../../sk/ekran/tema';

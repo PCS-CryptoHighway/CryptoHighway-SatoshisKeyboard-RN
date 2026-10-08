@@ -9,7 +9,8 @@
  *   almıyor (`leaderboards` yolu) — bağlam farkı DURUM'da A-12'ye yazılı.
  */
 import React, { useState } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTema } from '../../tema';

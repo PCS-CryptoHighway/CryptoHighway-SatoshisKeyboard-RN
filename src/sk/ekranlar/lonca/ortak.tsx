@@ -12,7 +12,8 @@
  * medium/regular 400 · semibold/bold 700 · black 900.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';

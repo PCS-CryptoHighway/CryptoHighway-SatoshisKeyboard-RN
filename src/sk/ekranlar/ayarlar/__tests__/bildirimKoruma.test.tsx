@@ -331,7 +331,7 @@ describe('kilit, teyit ve çıkış — iOS NotificationsSettingsView (97acf88a)
     s.tercihleriOku.mockRejectedValueOnce({ message: 'down' }).mockResolvedValueOnce(tercih(true, ['SYSTEM', 'SIGNAL']));
     await kur();
     const tekrar = hepsi('ayar-bildirim-tekrar').find(n => 'onPress' in n.props)!;
-    expect(metin(hepsi('ayar-bildirim-tekrar').find(n => typeof n.type === 'string')!)).toContain(en['common.retry']);
+    expect(metin(hepsi('ayar-bildirim-tekrar').find(n => typeof n.type === 'string')!)).toContain(en['common.retry'].toUpperCase());
     await act(async () => tekrar.props.onPress());
     await act(async () => undefined);
     expect(s.tercihleriOku).toHaveBeenCalledTimes(2);

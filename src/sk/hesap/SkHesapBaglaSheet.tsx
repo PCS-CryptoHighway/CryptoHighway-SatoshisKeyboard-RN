@@ -16,7 +16,8 @@
  * satırı Server'ın tek cümlesinden (`hesap/dil.json`).
  */
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../harf/Metin';
 import { APPLE_OAUTH_BAYRAGI, useFlag } from '../../store/flagsStore';
 import { OLCU, useTema } from '../tema';
 import { servisler } from '../uyanis/servis/servisler';

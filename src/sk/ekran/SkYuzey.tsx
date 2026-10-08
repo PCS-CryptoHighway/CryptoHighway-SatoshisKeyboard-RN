@@ -20,7 +20,8 @@
  *   · SkAksiyonTusu  — aksiyon tuşu / birincil düğme rolü; basış = aksiyon.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle, type StyleProp } from 'react-native';
+import { Pressable, StyleSheet, View, type ViewStyle, type StyleProp } from 'react-native';
+import { Text } from '../harf/Metin';
 import { SkYazi } from '../kabuk/SkYazi';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import { OLCU, PALETLER, renkCozucu, useSkTemaAdi, yaziRolu, type RenkFn, type SkRol } from './tema';

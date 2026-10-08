@@ -13,7 +13,8 @@
  *   okunuyor → tek satır iskelet · okunamadı → OFFLINE · `available:false` → NOT OPEN.
  */
 import React, { useEffect } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { useTema } from '../../tema';

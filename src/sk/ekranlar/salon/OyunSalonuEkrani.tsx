@@ -9,7 +9,8 @@
  *   · IN FORGING — sessiz, dokunulmaz, tarih vaadi yok.
  */
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';

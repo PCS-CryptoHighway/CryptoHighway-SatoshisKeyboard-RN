@@ -6,7 +6,6 @@
 import React, { memo, useState, useMemo, useCallback } from 'react';
 import {
   View,
-  Text,
   Modal,
   Pressable,
   FlatList,
@@ -14,6 +13,7 @@ import {
   Image,
   TextInput,
 } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { useStyles } from '../styles';

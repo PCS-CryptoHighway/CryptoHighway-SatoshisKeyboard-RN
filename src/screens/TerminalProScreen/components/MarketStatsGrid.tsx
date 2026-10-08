@@ -4,7 +4,7 @@
  */
 
 import React, { memo } from 'react';
-import { Text } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';

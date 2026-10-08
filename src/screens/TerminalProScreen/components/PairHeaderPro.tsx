@@ -4,7 +4,8 @@
  */
 
 import React, { memo } from 'react';
-import { View, Text, Pressable, Image } from 'react-native';
+import { View, Pressable, Image } from 'react-native';
+import { Text } from '../../../sk/harf/Metin';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { useStyles } from '../styles';

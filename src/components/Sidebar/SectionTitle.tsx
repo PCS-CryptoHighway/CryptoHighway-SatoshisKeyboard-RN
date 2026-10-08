@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../../sk/harf/Metin';
 import { COLORS } from '../../theme/colors';
 import { moderateScale } from '../../utils/metrics';
 

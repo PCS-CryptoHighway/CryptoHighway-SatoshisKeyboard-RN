@@ -93,7 +93,7 @@ describe('SkAksiyonTusu', () => {
   it('basış = aksiyon (onPressIn); kapalıyken basılmaz', () => {
     const basildi = jest.fn();
     const t = ciz(<SkAksiyonTusu testID="tus" etiket="REINFORCE" altYazi="Long" basildi={basildi} />);
-    expect(metinler(t)).toEqual(['REINFORCE', 'Long']);
+    expect(metinler(t)).toEqual(['REINFORCE', 'LONG']); // alt yazı rol stilinde büyük harf (SK Text, RN-tr-bicim)
     act(() => t.root.findAll(n => n.props.testID === 'tus' && typeof n.props.onPressIn === 'function')[0].props.onPressIn());
     expect(basildi).toHaveBeenCalledTimes(1);
     const k = ciz(<SkAksiyonTusu testID="tus" etiket="ATTACK" acik={false} basildi={basildi} />);

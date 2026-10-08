@@ -20,7 +20,8 @@
  * `kanit.record.reading` / `kanit.record.silent`.
  */
 import React, { useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../../harf/Metin';
 import { useNavigation, type NavigationProp, type ParamListBase } from '@react-navigation/native';
 import { renkDizesi, useTema } from '../../../tema';
 import { his } from '../../../kabuk/his';

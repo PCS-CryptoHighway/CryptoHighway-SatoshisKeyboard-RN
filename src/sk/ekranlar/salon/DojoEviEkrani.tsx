@@ -10,7 +10,8 @@
  * zincir mührü — yoksa ya da kapıysa mühür DOĞMAZ) · cihazdaki kuşanma seçimi.
  */
 import React, { useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Line, Polygon } from 'react-native-svg';

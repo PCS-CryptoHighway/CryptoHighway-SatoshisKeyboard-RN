@@ -66,7 +66,8 @@ DESENLER = {
 OLCULU = {"y_sonda", "y_literal"}  # ölçü bağlamında sayılmaz
 
 RN_TEXT = re.compile(r"""import\s*(?:type\s*)?\{[^}]*\bText\b(?!\s*as\s)[^}]*\}\s*from\s*['"]react-native['"]""", re.S)
-ANIMATED_TEXT = re.compile(r"\bAnimated\.Text\b|createAnimatedComponent\(\s*Text\s*\)")
+# Büyük harf taşıyan `Animated.Text` (rol yazısı, textTransform) ya da `Text`ten türetilen animasyonlu bileşen.
+ANIMATED_TEXT = re.compile(r"<Animated\.Text\b[^>]*?(?:textTransform|yazi\.|yaziRolu|\brol=)|createAnimatedComponent\(\s*Text\s*\)", re.S)
 BUYUK_STIL = re.compile(r"""textTransform\s*:\s*['"]uppercase['"]""")
 GORELI = re.compile(r"""from\s+['"](\.{1,2}/[^'"]+)['"]""")
 
@@ -170,7 +171,9 @@ HARF_MUTASYONLARI = [
     ("src/sk/x/A.tsx", "import { Text, View } from 'react-native';", {"b_rn_text"}),
     ("src/sk/x/A.tsx", "import { Text as RNText } from 'react-native';", set()),
     ("src/sk/x/A.tsx", "import { TextInput, type TextStyle } from 'react-native';", set()),
-    ("src/sk/x/A.tsx", "import { Text } from '../harf/Metin';\nconst A = Animated.Text;", {"b_animated"}),
+    ("src/sk/x/A.tsx", "import { Text } from '../harf/Metin';\nconst A = Animated.createAnimatedComponent(Text);", {"b_animated"}),
+    ("src/sk/x/A.tsx", "import { Text } from '../harf/Metin';\n<Animated.Text style={[t.yazi.bolum, { opacity }]}>x</Animated.Text>", {"b_animated"}),
+    ("src/sk/x/A.tsx", "import { Text } from '../harf/Metin';\n<Animated.Text style={[inter(11, 'medium'), { opacity }]}>x</Animated.Text>", set()),
     ("src/screens/X/A.tsx", "import { Text } from 'react-native';\nconst s = { t: { textTransform: 'uppercase' } };", {"b_rn_text"}),
     ("src/screens/X/A.tsx", "import { Text } from 'react-native';\nconst s = { t: { fontSize: 12 } };", set()),
 ]
@@ -189,6 +192,30 @@ def mutasyon():
     return kor
 
 
+KATALOG_TABAN = 17  # CH i18next + 16 SK `dil/` tablosu (RN-tr-bicim)
+
+
+def katalog_eksigi():
+    """`src/sk/harf/harf.ts` uygulamanın bütün EN/TR kataloglarını okur mu (yeni tablo unutulursa
+    TR'de İngilizce kalan satırı Türkçe sanır — sessiz İ)."""
+    harf = oku("src/sk/harf/harf.ts")
+    if not harf:
+        return ["src/sk/harf/harf.ts yok"]
+    eksik = []
+    kataloglar = [y for y in izlenen_dosyalar("src/*/en.json", "src/**/en.json")
+                  if "/__tests__/" not in y and ("/dil/" in y or "/locales/" in y)]
+    if len(kataloglar) < KATALOG_TABAN:
+        bitir(2, f"tr_bicim: yalnız {len(kataloglar)} EN katalog bulundu (< {KATALOG_TABAN}) — kör tarama, ölçülemedi")
+    for yol in kataloglar:
+        for ek in ("en.json", "tr.json"):
+            hedef = os.path.relpath(os.path.join(KOK, yol[: -len("en.json")] + ek), os.path.join(KOK, "src/sk/harf"))
+            if not hedef.startswith("."):
+                hedef = "./" + hedef
+            if f"from '{hedef}'" not in harf:
+                eksik.append(f"{yol[: -len('en.json')]}{ek}")
+    return eksik
+
+
 def kapsam():
     for yol in izlenen_dosyalar("src"):
         if not yol.endswith((".ts", ".tsx")) or "/__tests__/" in yol or ".test." in yol:
@@ -203,6 +230,11 @@ def main():
         for k in kor:
             print(f"   {k}")
         bitir(1, f"tr_bicim: dedektör kör — {len(kor)}/{toplam_m} örnek yanlış")
+    eksik = katalog_eksigi()
+    if eksik:
+        for e in eksik:
+            print(f"   🔴 harf.ts katalog okumuyor: {e}")
+        bitir(1, f"tr_bicim: {len(eksik)} katalog büyük harf dil tespitinin dışında")
     dosyalar = list(kapsam())
     if len(dosyalar) < 800:
         bitir(2, f"tr_bicim: yalnız {len(dosyalar)} dosya okundu (< 800) — kör tarama, ölçülemedi")

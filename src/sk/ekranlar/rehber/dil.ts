@@ -11,6 +11,7 @@
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import { skDil } from '../../kabuk/dil';
+import { buyukHarf } from '../../harf/harf';
 
 const TABLO: Record<string, Record<string, string>> = { en, tr };
 
@@ -35,7 +36,7 @@ export const metin = (k: Anahtar | string): string => (anahtarMi(k) ? rT(k) : k)
 /**
  * iOS `.rdlYazi(.bolum)` YERELE DUYARLI büyütür ("i" → "İ"; StreakTutorialSheet
  * notu). RN `textTransform` cihaz yereline bakar, oyun diline değil — bu yüzden
- * büyütme burada, oyun diliyle yapılır.
+ * büyütme JS'te, metnin kendi diliyle (tek yardımcı `src/sk/harf`; TR'de İngilizce
+ * kalan "Laser Focus Again" İ almaz).
  */
-export const buyuk = (s: string): string =>
-  (skDil() === 'tr' ? s.replace(/i/g, 'İ').replace(/ı/g, 'I') : s).toUpperCase();
+export const buyuk = (s: string): string => buyukHarf(s, 'dil');

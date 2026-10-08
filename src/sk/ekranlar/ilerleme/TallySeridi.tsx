@@ -7,7 +7,8 @@
  * doğrular, defter yeniden okunur.
  */
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
 import { t } from './dil';
 import { IlerlemeIkon } from './ikon';

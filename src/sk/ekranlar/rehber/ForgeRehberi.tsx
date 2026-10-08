@@ -3,7 +3,8 @@
  * Sıra oyuncunun yaşadığı sıra: KAPI → maliyet → oran → yol → kayıp → şeffaflık → çıkış.
  */
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
 import { FORGE } from './icerik';
 import { metin } from './dil';

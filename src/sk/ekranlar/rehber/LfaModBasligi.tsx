@@ -13,7 +13,8 @@
  * bağlamı Android'de taşınmaz (A-12).
  */
 import React, { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema, type Tema } from '../../tema';
 import { his } from '../../kabuk/his';

@@ -208,7 +208,7 @@ describe('kart', () => {
     const { r } = await kur(HAZIR);
     expect(varMi(r, 'sk-paket-para-cosmetic-h2o')).toBe(false);
     expect(metin(r, 'sk-paket-ucret-scroll')).toBe('+ chain fee 1 gold · sell-back at opening 1,020 gold');
-    expect(metinler(r)).toContain('OPEN · 1,200 gold');
+    expect(metinler(r)).toContain('OPEN · 1,200 GOLD');
     await bas(r, 'sk-paket-para-scroll-h2o');
     expect(metin(r, 'sk-paket-ucret-scroll')).toBe('+ chain fee 0.20 H2O · sell-back at opening 25.50 H2O');
     expect(metinler(r)).toContain('OPEN · 30 H2O');
@@ -368,7 +368,7 @@ describe('geri alım', () => {
       'POST /sk/packs/open': () => ({ data: { opening: ACILIS('rn-test-1') } }),
       'POST /sk/packs/rn-test-1/sell-back': () => new Promise(res => (bitir = res)),
     });
-    expect(metinler(r)).toContain('SELL BACK 85% · 1,020 gold');
+    expect(metinler(r)).toContain('SELL BACK 85% · 1,020 GOLD');
     await bas(r, 'sk-paket-geri-sat');
     await bas(r, 'sk-paket-geri-sat');
     expect(cagrilar.filter(c => c.yol.endsWith('/sell-back'))).toHaveLength(1);
@@ -489,7 +489,7 @@ describe('yeni ret kodları — "Sunucuya ulaşılamadı"ya DÜŞMEZ, kendi sat�
     expect(metin(r, 'sk-paket-hata-scroll')).not.toBe(AG);
     expect(cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs')).toHaveLength(2);
     expect(varMi(r, 'sk-paket-para-scroll-keys')).toBe(false);
-    expect(metinler(r)).toContain('OPEN · 1,200 gold');
+    expect(metinler(r)).toContain('OPEN · 1,200 GOLD');
   });
 
   it('409 PACK_CURRENCY_CLOSED gövdesiz → istemci kopyası (önek + kazanılmaz satırı)', async () => {
@@ -561,9 +561,9 @@ describe('hediye Cosmetic paketi (S2-k · iOS I3)', () => {
     await act(async () => {
       jest.advanceTimersByTime(SANDIK_SURESI_MS);
     });
-    expect(metinler(r)).toContain('Cosmetic Pack · GIFT');
+    expect(metinler(r)).toContain('COSMETIC PACK · GIFT');
     expect(varMi(r, 'sk-paket-makbuz')).toBe(false);
-    expect(metinler(r)).toContain('SELL BACK 85% · 170 gold');
+    expect(metinler(r)).toContain('SELL BACK 85% · 170 GOLD');
     expect(cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs')).toHaveLength(2);
     expect(varMi(r, 'sk-paket-hediye-cosmetic')).toBe(false);
   });
@@ -574,7 +574,7 @@ describe('defter ve mağaza satırı', () => {
     const { r } = await kur(HAZIR);
     expect(varMi(r, 'sk-paket-defter-bos')).toBe(true);
     expect(metinler(r)).toEqual(
-      expect.arrayContaining(['RECENT OPENINGS', 'No openings yet', 'Your openings appear here with their roll and nonce.', 'How rolls are checked ›']),
+      expect.arrayContaining(['RECENT OPENINGS', 'NO OPENINGS YET', 'Your openings appear here with their roll and nonce.', 'How rolls are checked ›']),
     );
   });
   it('dolu defter: en çok 6 satır, kozmetik adı, geri satılan işaretli', async () => {

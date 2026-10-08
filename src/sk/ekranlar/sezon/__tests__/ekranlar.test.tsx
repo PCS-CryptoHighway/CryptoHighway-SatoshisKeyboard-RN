@@ -349,7 +349,7 @@ describe('Live Events takvimi', () => {
     const r = await kur('SkSezonLiveEvents');
     ['takvim-raf-now', 'takvim-raf-soon', 'takvim-raf-past'].forEach(id => expect(var_(r, id)).toBe(true));
     expect(var_(r, 'takvim-raf-soon-bos')).toBe(true);
-    expect(tumMetin(r)).toContain('ENTERED · 1.2K pts');
+    expect(tumMetin(r)).toContain('ENTERED · 1.2K PTS');
     expect(var_(r, 'takvim-kosan-yok')).toBe(false);
   });
 
@@ -438,7 +438,7 @@ describe('Live Event detayı', () => {
     });
     const r = await kur('SkSezonLiveEventDetail', { code: 'old' });
     expect(tumMetin(r)).toContain('FINAL — RANK #2 · +500 GOLD SETTLED');
-    expect(metin(r, 'detay-zaman')).toBe('Ended');
+    expect(metin(r, 'detay-zaman')).toBe('ENDED');
     expect(var_(r, 'detay-sira-1')).toBe(true);
     expect(var_(r, 'detay-sira-2')).toBe(true);
     expect(var_(r, 'detay-skor-kaynagi')).toBe(false);

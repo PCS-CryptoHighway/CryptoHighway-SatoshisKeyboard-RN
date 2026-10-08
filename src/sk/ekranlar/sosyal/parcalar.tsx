@@ -15,7 +15,8 @@
  *   sayaç → `rozet` · sayfa başlığı → `bolum` (itilen SK ekranlarının başlığı).
  */
 import React from 'react';
-import { Modal, Pressable, Text, TextInput, View, type TextInput as TextInputTipi } from 'react-native';
+import { Modal, Pressable, TextInput, View, type TextInput as TextInputTipi } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';

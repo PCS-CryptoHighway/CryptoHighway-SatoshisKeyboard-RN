@@ -15,7 +15,8 @@
  * SATILMAZ: basamak atlatan ürün yok, rastgelelik yok.
  */
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../../harf/Metin';
 import { aileStili, useTema } from '../../../tema';
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { skDil } from '../../../kabuk/dil';

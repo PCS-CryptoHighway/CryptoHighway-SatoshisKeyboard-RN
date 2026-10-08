@@ -4,9 +4,9 @@ import {
   FlatList,
   ListRenderItem,
   RefreshControl,
-  Text,
   View,
 } from 'react-native';
+import { Text } from '../../../../sk/harf/Metin';
 import { useTranslation } from 'react-i18next';
 import { useCaravanController } from './hooks/useCaravanController';
 import CaravanTabBar from './components/CaravanTabBar';

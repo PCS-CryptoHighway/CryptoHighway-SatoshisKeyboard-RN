@@ -26,7 +26,8 @@
  *     yoksa kod yok"; RN kabuğunda kaynak izi sahnesi henüz kurulmadı.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../../harf/Metin';
 import { aileStili, useTema } from '../../../tema';
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { SkIkon } from '../../../kabuk/SkIkon';

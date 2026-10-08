@@ -9,7 +9,8 @@
  * değeri (kabuk gibi ölçeklenmez).
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { aileStili, type Tema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { RehberIkon } from './ikon';

@@ -11,7 +11,8 @@
  * ⚠ KİMİNLE konuşulduğu her zaman görünür — yanlış sohbete yazmak sessiz hatadır.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, StyleSheet, Text, View, type TextInput } from 'react-native';
+import { FlatList, KeyboardAvoidingView, StyleSheet, View, type TextInput } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { temaStili } from '../../tema';

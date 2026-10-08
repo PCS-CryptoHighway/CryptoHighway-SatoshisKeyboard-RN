@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback, useState, useEffect } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, ScrollView, Pressable } from 'react-native';
+import { Text } from '../../sk/harf/Metin';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, {
   useSharedValue,

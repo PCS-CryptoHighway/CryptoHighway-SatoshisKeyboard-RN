@@ -18,7 +18,8 @@
  * (A-17 Record Hall); kuşanılmış doktrin unvanı RN'de yok.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View, ScrollView } from 'react-native';
+import { Animated, StyleSheet, View, ScrollView } from 'react-native';
+import { Text } from '../../harf/Metin';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Svg, { Circle } from 'react-native-svg';

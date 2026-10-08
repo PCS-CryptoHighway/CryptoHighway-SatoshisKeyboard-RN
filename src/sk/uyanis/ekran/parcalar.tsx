@@ -8,7 +8,8 @@
  * "Aynı rol = aynı görünüm" (§0.3): LONG/SHORT ve UP/DOWN aynı tuş rolü.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Text } from '../../harf/Metin';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { OLCU, rdl, yaziRolu, type SkYaziRolu } from '../../kabuk/tema';
 import { fx } from '../../fx/fx';
