@@ -51,7 +51,9 @@ const SERVER_GRUPLARI = ['craft',
   'inventory', 'boards', 'notify',
   // sk-rn-sk-streak (iOS 9a1a34fe `SKStreakKoku`): SK Streak sayfasının dört ⓘ'si —
   // `streak.page` · `streak.gold` · `streak.milestones` · `trial.path` (ilk adımlar).
-  'streak', 'trial'];
+  'streak', 'trial',
+  // sk-rn-streak-2 (iOS 67889f23 `SKStreakKoku.ilkHafta`): THE FIRST WEEK ⓘ `week.page`.
+  'week'];
 
 const KAYNAKLAR = [
   ...SERVER_GRUPLARI.flatMap(g => [

@@ -1,5 +1,6 @@
 /**
- * SK › STREAK sayfası (sk-rn-sk-streak; iOS 9a1a34fe `SK/Ekranlar/SKStreakKoku.swift`).
+ * SK › STREAK sayfası (sk-rn-sk-streak; iOS 9a1a34fe `SK/Ekranlar/SKStreakKoku.swift`;
+ * 2. dilim sk-rn-streak-2 ← iOS `sk-streak-2` 67889f23).
  *
  * M0 `streak` rotası (SK › Streak & Quests; prototip `Streak.tsx`): SK dünyasında üst
  * çubuk 🔥 ve çekmece MORE · SK STREAK buraya gelir. CH'nin Streak Protocol ekranı
@@ -7,10 +8,12 @@
  * iki kapı (plan K1; nöbet `tools/nobet/sk_streak.py`).
  *
  * SIRA (M0, telefona dizilmiş): alev → DAILY STREAK ⓘ → Day N → tutma cümlesi →
- * council satırı → YOUR FIRST STEPS (GET /sk/path) → DAILY GOLD (GET /sk/streak +
- * claim) → MILESTONES → görev şeridi (`QuestStrip`, Activity ile aynı bileşen) →
- * NOTIFICATIONS. LAST 28 DAYS ve THE FIRST WEEK ÇİZİLMEZ: türetilmiş kutu "her şey
- * gerçek"i bozar (plan K5; Server dilimi).
+ * council satırı → YOUR FIRST STEPS (GET /sk/path `all`) → DAILY GOLD (GET /sk/streak +
+ * claim) → LAST 28 DAYS (GET /sk/streak `days`) → MILESTONES → görev şeridi (`QuestStrip`,
+ * Activity ile aynı bileşen) → THE FIRST WEEK (GET /sk/path `week`) → NOTIFICATIONS.
+ * 28 gün ve ilk hafta YALNIZ sunucu alanından; istemci gün türetmez (nöbet K8). `kept`/`done`
+ * null = ölçülemedi → "—" kutusu / "not counted" satırı; "kaçırıldı" diye çizilmez. Alan
+ * gelmezse (eski sunucu) ya da 28 gün değilse blok yok.
  *
  * SAYI: her sayı sunucunun (`currentStreak` · `todayCounted` · `goldToday` ·
  * `claimedToday` · `milestones` · `progress`). Okunmadıysa "—", bayrak kapalıysa
@@ -47,7 +50,8 @@ import { HAREKET_IOS } from '../../tema/tokens';
 import { izinDurumu, type IzinDurumu } from '../ayarlar/bildirimIzni';
 import QuestStrip from '../../../screens/ActivityScreen/components/QuestStrip';
 import { useSkIlerleme } from '../../../store/skIlerlemeStore';
-import type { IlerlemeHali, SeriDurumu, SeriTasi, TalepHatasi, YolAdimi } from '../../../services/skIlerleme/skIlerleme.service';
+import { GUN_SAYISI } from '../../../services/skIlerleme/skIlerleme.service';
+import type { GunKaydi, HaftaSatiri, IlerlemeHali, SeriDurumu, SeriTasi, TalepHatasi, YolAdimi } from '../../../services/skIlerleme/skIlerleme.service';
 
 /** iOS biçimli değer (`%d` · `%@`) → sırayla doldurulmuş metin. */
 const iT = (anahtar: string, ...a: Array<string | number>): string => {
@@ -216,17 +220,26 @@ const CouncilSatiri: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) =>
 
 // ── İlk adımlar (GET /sk/path) ─────────────────────────────────────────────
 
-const AdimSatiri: React.FC<P & { adim: YolAdimi; git: (y: SkYol) => void; dene: (k: string) => void }> = ({ r, adim, git, dene }) => {
+/** M0 satırı: "N." · (✓) başlık · gövde · TRY 5 MIN / rota. Biten satır %70 (M0 `opacity-70`). */
+const AdimSatiri: React.FC<P & { adim: YolAdimi; sira: number; git: (y: SkYol) => void; dene: (k: string) => void }> = ({ r, adim, sira, git, dene }) => {
   const hedef = rotaYolu(adim.route);
+  const baslikRengi = adim.done ? r('veri', '') : adim.current ? r('metin', '') : r('soluk', '');
   return (
-    <View testID="sk-streak-adim" style={stiller.adim}>
-      <SkYazi rol="satirMetni" renk={adim.current ? r('vurgu', '') : r('solukIkincil', '')} style={stiller.adimGlif}>
-        {adim.current ? '→' : adim.done ? '✓' : '○'}
+    <View testID="sk-streak-adim" style={[stiller.adim, adim.done ? stiller.adimBitti : null]}>
+      <SkYazi rol="satir" renk={adim.current ? r('vurgu', '') : r('solukIkincil', '')} style={stiller.adimSira} tekSatir mono>
+        {`${sira}.`}
       </SkYazi>
       <View style={stiller.esnek}>
-        <SkYazi rol="dugme" renk={adim.current ? r('metin', '') : r('soluk', '')} tekSatir>
-          {adim.title}
-        </SkYazi>
+        <View style={stiller.adimBaslik}>
+          {adim.done ? (
+            <SkYazi rol="dugme" renk={baslikRengi}>
+              ✓
+            </SkYazi>
+          ) : null}
+          <SkYazi rol="dugme" renk={baslikRengi} tekSatir style={stiller.esnek}>
+            {adim.title}
+          </SkYazi>
+        </View>
         <SkYazi rol="satirMetni" renk={r('solukIkincil', '')} numberOfLines={2}>
           {adim.body}
         </SkYazi>
@@ -263,51 +276,60 @@ const AdimSatiri: React.FC<P & { adim: YolAdimi; git: (y: SkYol) => void; dene: 
   );
 };
 
+/** Rehber bitti — tek boş-durum reçetesi: glif · başlık + sebep · kapı (DAILY QUESTS). */
+const AdimlarBitti: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) => (
+  <View style={stiller.bitti}>
+    <View style={stiller.satir}>
+      <SkYazi rol="satirMetni" renk={r('veri', '')}>✓</SkYazi>
+      <SkYazi rol="satirMetni" renk={r('metin', '')} style={stiller.esnek}>
+        {iT('ilerleme.adimlar.bitti')}
+      </SkYazi>
+    </View>
+    <SkYazi rol="satirMetni" renk={r('soluk', '')}>
+      {iT('ilerleme.adimlar.bitti.sebep')}
+    </SkYazi>
+    <Pressable
+      testID="sk-streak-adimlar-bitti-kapi"
+      accessibilityRole="button"
+      onPress={() => {
+        his('medium');
+        git('dailyQuests');
+      }}
+      style={stiller.kapi}
+    >
+      <SkYazi rol="rozet" renk={r('vurgu', '')} tekSatir>
+        {iT('ilerleme.adimlar.bitti.kapi')}
+      </SkYazi>
+      <IlerlemeIkon ad="chevron.right" boy={10} renk={r('vurgu', '')} />
+    </Pressable>
+  </View>
+);
+
+/** M0 YOUR FIRST STEPS: tam liste (`all`, numaralı, biten ✓). Eski sunucu `all` göndermez →
+ *  pencere (`steps`, en çok 3). Sayı hep `progress`; "15" yazılmaz. */
 const IlkAdimlar: React.FC<P & { git: (y: SkYol) => void }> = ({ r, git }) => {
   const yolHal = useSkIlerleme(d => d.yol);
   const tekrarla = useSkIlerleme(d => d.tekrarla);
   const tekrarHatasi = useSkIlerleme(d => d.tekrarHatasi);
   const y = yolHal.tur === 'hazir' ? yolHal.veri : undefined;
   const d = durumMetni(yolHal);
+  const liste = y ? y.all ?? y.steps : [];
+  const hepsiBitti = y !== undefined && y.progress.total > 0 && y.progress.done >= y.progress.total;
   const rozet = y ? (
     <SkRozet metin={iT('ilerleme.adimlar.ilerleme', y.progress.done, y.progress.total)} rol="veri" bicim="ciplak" />
   ) : undefined;
   return (
     <SkYuzeyKarti testID="sk-streak-adimlar" baslik={iT('ilerleme.adimlar.baslik')} bilgi="trial.path" rozet={rozet}>
       {d ? <SkYuzeyDurumu metin={d} /> : null}
-      {y && y.steps.length === 0 ? (
-        // Rehber bitti — tek boş-durum reçetesi: glif · başlık + sebep · kapı (DAILY QUESTS).
-        <View style={stiller.bitti}>
-          <View style={stiller.satir}>
-            <SkYazi rol="satirMetni" renk={r('veri', '')}>✓</SkYazi>
-            <SkYazi rol="satirMetni" renk={r('metin', '')} style={stiller.esnek}>
-              {iT('ilerleme.adimlar.bitti')}
-            </SkYazi>
-          </View>
-          <SkYazi rol="satirMetni" renk={r('soluk', '')}>
-            {iT('ilerleme.adimlar.bitti.sebep')}
-          </SkYazi>
-          <Pressable
-            testID="sk-streak-adimlar-bitti-kapi"
-            accessibilityRole="button"
-            onPress={() => {
-              his('medium');
-              git('dailyQuests');
-            }}
-            style={stiller.kapi}
-          >
-            <SkYazi rol="rozet" renk={r('vurgu', '')} tekSatir>
-              {iT('ilerleme.adimlar.bitti.kapi')}
-            </SkYazi>
-            <IlerlemeIkon ad="chevron.right" boy={10} renk={r('vurgu', '')} />
-          </Pressable>
-        </View>
+      {y && liste.length === 0 ? (
+        y.progress.total > 0 ? <AdimlarBitti r={r} git={git} /> : <SkYuzeyDurumu metin={iT('ilerleme.adimlar.yok')} />
       ) : null}
-      {y && y.steps.length > 0 ? (
+      {y && liste.length > 0 ? (
         <View style={stiller.liste}>
-          {y.steps.map(adim => (
-            <AdimSatiri key={adim.id} r={r} adim={adim} git={git} dene={k => tekrarla(k).catch(() => undefined)} />
+          {liste.map((adim, i) => (
+            <AdimSatiri key={adim.id} r={r} adim={adim} sira={i + 1} git={git} dene={k => tekrarla(k).catch(() => undefined)} />
           ))}
+          {hepsiBitti ? <AdimlarBitti r={r} git={git} /> : null}
           {tekrarHatasi ? <SkYuzeyDurumu metin={hataMetni(tekrarHatasi)} renk={r('amber', '')} /> : null}
         </View>
       ) : null}
@@ -403,6 +425,89 @@ const GunlukGold: React.FC<P & { seriHal: IlerlemeHali<SeriDurumu> }> = ({ r, se
   );
 };
 
+// ── Son 28 gün (GET /sk/streak `days`) ─────────────────────────────────────
+
+type GunHali = 'tutuldu' | 'tutulmadi' | 'olculmedi';
+/** Sunucunun `kept`i olduğu gibi: null "tutulmadı"ya katılmaz. */
+const gunHali = (kept: boolean | null): GunHali => {
+  switch (kept) {
+    case true:
+      return 'tutuldu';
+    case false:
+      return 'tutulmadi';
+    case null:
+      return 'olculmedi';
+  }
+};
+
+/** Kutu: true yanık (M0 `border-amber bg-amber/60`) · false sönük · null "—"; son kutu bugün çerçevesi. */
+const GunKutusu: React.FC<P & { gun: GunKaydi; bugun: boolean }> = ({ r, gun, bugun }) => {
+  const hal = gunHali(gun.kept);
+  const cerceve = bugun ? r('amber', '', 0.5) : r('cizgi', '');
+  return (
+    <View
+      testID={`sk-streak-gun-${hal}${bugun ? '-bugun' : ''}`}
+      style={[
+        stiller.gunKutusu,
+        hal === 'tutuldu' ? { borderColor: r('amber', ''), backgroundColor: r('amber', '', 0.6) } : { borderColor: cerceve },
+      ]}
+    >
+      {hal === 'olculmedi' ? (
+        <SkYazi rol="satir" renk={r('solukIkincil', '')} tekSatir>
+          {SifirYasasi.unknownTight}
+        </SkYazi>
+      ) : null}
+    </View>
+  );
+};
+
+/** 7 sütun × 4 satır, eskiden yeniye. Erişilebilirlik: tek öğe, üç hâl ayrı sayılır. */
+const Takvim: React.FC<P & { gunler: GunKaydi[]; daysSince: string | null | undefined }> = ({ r, gunler, daysSince }) => {
+  const sayim = { tutuldu: 0, tutulmadi: 0, olculmedi: 0 };
+  for (const g of gunler) sayim[gunHali(g.kept)] += 1;
+  const satirlar: GunKaydi[][] = [];
+  for (let i = 0; i < gunler.length; i += 7) satirlar.push(gunler.slice(i, i + 7));
+  const son = gunler[gunler.length - 1]?.day;
+  return (
+    <View style={stiller.takvim}>
+      <View
+        testID="sk-streak-takvim-izgara"
+        accessible
+        accessibilityLabel={iT('ilerleme.takvim.baslik')}
+        accessibilityValue={{ text: iT('ilerleme.takvim.ozet', sayim.tutuldu, sayim.tutulmadi, sayim.olculmedi) }}
+        style={stiller.izgara}
+      >
+        {satirlar.map(satir => (
+          <View key={satir[0].day} style={stiller.kutular}>
+            {satir.map(g => (
+              <GunKutusu key={g.day} r={r} gun={g} bugun={g.day === son} />
+            ))}
+          </View>
+        ))}
+      </View>
+      {sayim.olculmedi > 0 && daysSince ? (
+        <SkYazi rol="satirMetni" renk={r('solukIkincil', '')}>
+          {iT('ilerleme.takvim.kapsam', daysSince)}
+        </SkYazi>
+      ) : null}
+    </View>
+  );
+};
+
+const SonYirmiSekizGun: React.FC<P & { seriHal: IlerlemeHali<SeriDurumu> }> = ({ r, seriHal }) => {
+  const d = durumMetni(seriHal);
+  const s = seriHal.tur === 'hazir' ? seriHal.veri : undefined;
+  // Bozuk cevap (≠ 28 gün) çizilmez; alan yoksa (eski sunucu) blok yok.
+  const gunler = s?.days && s.days.length === GUN_SAYISI ? s.days : undefined;
+  if (!d && !gunler) return null;
+  return (
+    <SkYuzeyKarti testID="sk-streak-takvim" baslik={iT('ilerleme.takvim.baslik')} bilgi="streak.page">
+      {d ? <SkYuzeyDurumu metin={d} /> : null}
+      {gunler ? <Takvim r={r} gunler={gunler} daysSince={s?.daysSince} /> : null}
+    </SkYuzeyKarti>
+  );
+};
+
 // ── Kilometre taşları (sunucunun `milestones`) ─────────────────────────────
 
 const TasSatiri: React.FC<P & { tas: SeriTasi; seri: number }> = ({ r, tas, seri }) => {
@@ -439,6 +544,72 @@ const KilometreTaslari: React.FC<P & { seriHal: IlerlemeHali<SeriDurumu> }> = ({
         <View style={stiller.liste}>
           {s.milestones.map(tas => (
             <TasSatiri key={tas.day} r={r} tas={tas} seri={s.currentStreak} />
+          ))}
+        </View>
+      ) : null}
+    </SkYuzeyKarti>
+  );
+};
+
+// ── İlk hafta (GET /sk/path `week`) ────────────────────────────────────────
+
+type HaftaHali = 'bitti' | 'acik' | 'olculmedi';
+const haftaHali = (done: boolean | null): HaftaHali => {
+  switch (done) {
+    case true:
+      return 'bitti';
+    case false:
+      return 'acik';
+    case null:
+      return 'olculmedi';
+  }
+};
+
+/** M0 satırı: "DAY N" rozeti + başlık (SUNUCUNUN, Accept-Language). `done` null = bu sunucuda
+ *  sayacı yok (Ranked) → başlık soluk + "not counted"; ✓ uydurulmaz. */
+const HaftaSatiriGorunumu: React.FC<P & { satir: HaftaSatiri }> = ({ r, satir }) => {
+  const hal = haftaHali(satir.done);
+  const baslikRengi = hal === 'bitti' ? r('veri', '') : hal === 'olculmedi' ? r('soluk', '') : r('amber', '');
+  return (
+    <View testID={`sk-streak-hafta-${hal}`} style={stiller.satir} accessible>
+      <View style={[stiller.haftaRozeti, { borderColor: hal === 'bitti' ? r('veri', '') : r('cizgi', '') }]}>
+        <SkYazi rol="rozet" renk={hal === 'bitti' ? r('veri', '') : r('soluk', '')} tekSatir>
+          {iT('ilerleme.hafta.gun', satir.day)}
+        </SkYazi>
+      </View>
+      <View style={stiller.esnek}>
+        <View style={stiller.adimBaslik}>
+          {hal === 'bitti' ? (
+            <SkYazi rol="satirMetni" renk={baslikRengi}>
+              ✓
+            </SkYazi>
+          ) : null}
+          <SkYazi rol="satirMetni" renk={baslikRengi} tekSatir style={stiller.esnek}>
+            {satir.title}
+          </SkYazi>
+        </View>
+        {hal === 'olculmedi' ? (
+          <SkYazi rol="satir" renk={r('solukIkincil', '')}>
+            {iT('ilerleme.hafta.sayilmiyor')}
+          </SkYazi>
+        ) : null}
+      </View>
+    </View>
+  );
+};
+
+const IlkHafta: React.FC<P> = ({ r }) => {
+  const yolHal = useSkIlerleme(d => d.yol);
+  const d = durumMetni(yolHal);
+  const hafta = yolHal.tur === 'hazir' && yolHal.veri.week && yolHal.veri.week.length > 0 ? yolHal.veri.week : undefined;
+  if (!d && !hafta) return null;
+  return (
+    <SkYuzeyKarti testID="sk-streak-hafta" baslik={iT('ilerleme.hafta.baslik')} bilgi="week.page">
+      {d ? <SkYuzeyDurumu metin={d} /> : null}
+      {hafta ? (
+        <View style={stiller.liste}>
+          {hafta.map(satir => (
+            <HaftaSatiriGorunumu key={satir.id} r={r} satir={satir} />
           ))}
         </View>
       ) : null}
@@ -525,8 +696,10 @@ export const SkStreakEkrani: React.FC = () => {
         </SkYuzeyKarti>
         <IlkAdimlar r={r} git={git} />
         <GunlukGold r={r} seriHal={seriHal} />
+        <SonYirmiSekizGun r={r} seriHal={seriHal} />
         <KilometreTaslari r={r} seriHal={seriHal} />
         <QuestStrip />
+        <IlkHafta r={r} />
         <BildirimSatiri r={r} izin={izin} git={git} />
       </View>
       <SkHesapBaglaSheet
@@ -550,7 +723,9 @@ const stiller = StyleSheet.create({
   satir: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 24 },
   liste: { gap: 8 },
   adim: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  adimGlif: { width: 12, paddingTop: 2 },
+  adimSira: { minWidth: 22, paddingTop: 2 },
+  adimBaslik: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  adimBitti: { opacity: 0.7 },
   dene: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 8, minHeight: 32, justifyContent: 'center' },
   hedef: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   bitti: { gap: 6 },
@@ -560,4 +735,8 @@ const stiller = StyleSheet.create({
   duvar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 6, padding: 8, minHeight: 44 },
   tas: { gap: 4 },
   cubuk: { height: 4, borderRadius: 2 },
+  takvim: { gap: 6 },
+  izgara: { gap: 4 },
+  gunKutusu: { flex: 1, height: 24, borderRadius: 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  haftaRozeti: { minWidth: 52, minHeight: 24, paddingHorizontal: 8, borderRadius: 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

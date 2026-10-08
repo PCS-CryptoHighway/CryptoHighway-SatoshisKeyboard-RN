@@ -191,6 +191,16 @@
       "sha256": "a7b1ae346d9c244a8bc3f835863012792b8003bae21a79188083e21393890ca3",
       "sayfa": 3
     },
+    "icerik/week.icerik.json": {
+      "ev": "Server",
+      "sha256": "be06215084189c6d570c757095e37c3f371dcc5459bd7390fcfae93bed231921",
+      "sayfa": 1
+    },
+    "icerik-tr/week.icerik.tr.json": {
+      "ev": "Server",
+      "sha256": "faa36be3fbe06cb6d9f9de39e94bab23d17c3e57352cba9c856b93efd4bf979c",
+      "sayfa": 1
+    },
     "icerik/kabuk.icerik.json": {
       "ev": "IOS",
       "sha256": "b4663eefdb70a31971c3a1893f544135485e3bd1dc8801c05a4753a5a209929c",
@@ -302,6 +312,6 @@
       ]
     }
   },
-  "sayfa": 152,
+  "sayfa": 153,
   "trBekleyen": []
 }

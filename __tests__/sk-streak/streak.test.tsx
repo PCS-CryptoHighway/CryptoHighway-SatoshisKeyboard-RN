@@ -494,9 +494,10 @@ test('THE FIRST WEEK: DAY N rozeti + sunucu başlığı; true ✓ · false sön�
   expect(metin_(satirlar[0])).toContain('✓');
   expect(metin_(satirlar[0])).toContain('Open your first position');
   expect(metin_(satirlar[1])).not.toContain('✓');
-  expect(metin_(satirlar[1])).not.toContain('not counted');
+  expect(metin_(satirlar[1])).not.toContain('NOT COUNTED');
   expect(metin_(satirlar[2])).toContain('Play one Ranked match');
-  expect(metin_(satirlar[2])).toContain('not counted on the game server yet');
+  // `.satir` rolü iOS'ta da büyük harf (`RDLYazi.kasa`); değer iOS anahtarıyla birebir.
+  expect(metin_(satirlar[2])).toContain('NOT COUNTED ON THE GAME SERVER YET');
   expect(metin_(satirlar[2])).not.toContain('✓');
   expect(satirlar.map(s => s.props.testID)).toEqual(['sk-streak-hafta-bitti', 'sk-streak-hafta-acik', 'sk-streak-hafta-olculmedi', 'sk-streak-hafta-acik']);
   act(() => r.unmount());
@@ -548,6 +549,6 @@ test('TR: SON 28 GÜN · İLK HAFTA · GÜN 1 · sayılmıyor · kapsam cümlesi
   expect(bul(r, 'sk-streak-takvim-izgara')[0].props.accessibilityValue).toEqual({ text: '12 tutuldu, 6 tutulmadı, 10 ölçülmedi' });
   expect(metin(r, 'sk-streak-hafta')).toContain('İLK HAFTA');
   expect(metin(r, 'sk-streak-hafta')).toContain('GÜN 1');
-  expect(metin(r, 'sk-streak-hafta')).toContain('oyun sunucusunda henüz sayılmıyor');
+  expect(metin(r, 'sk-streak-hafta')).toContain('OYUN SUNUCUSUNDA HENÜZ SAYILMIYOR');
   expect(metin(r, 'sk-streak-adimlar')).toContain('4 / 15 BİTTİ');
 });

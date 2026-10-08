@@ -10,10 +10,10 @@ import en from '../../src/sk/kabuk/dil/en.json';
 import tr from '../../src/sk/kabuk/dil/tr.json';
 import ayna from '../../src/sk/bilgi/AYNA.json';
 
-test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (152: 135 + RN-7 kabuk 2 kökleri inventory 6 · boards 4 · notify 1 + sk-rn-sk-streak streak 3 · trial 3)', () => {
+test('katalog: manifestin her dosyası yüklü; sayfa sayısı manifestle aynı (153: 135 + RN-7 kabuk 2 kökleri inventory 6 · boards 4 · notify 1 + sk-rn-sk-streak streak 3 · trial 3 + sk-rn-streak-2 week 1)', () => {
   expect(SkBilgiKatalog.yukluDosyalar().sort()).toEqual(SkBilgiKatalog.manifestDosyalari().sort());
   expect(SkBilgiKatalog.sayfaSayisi()).toBe(SkBilgiKatalog.beklenenSayfa());
-  expect(SkBilgiKatalog.sayfaSayisi()).toBe(152);
+  expect(SkBilgiKatalog.sayfaSayisi()).toBe(153);
 });
 
 test("TR onay kapısı (iOS ayna.py `tr_onayli`): Server bekleyen grubun TR'si aynada YOK, TR oyuncu EN okur", () => {

@@ -73,6 +73,9 @@ import streakEn from './icerik/streak.icerik.json';
 import streakTr from './icerik-tr/streak.icerik.tr.json';
 import trialEn from './icerik/trial.icerik.json';
 import trialTr from './icerik-tr/trial.icerik.tr.json';
+// sk-rn-streak-2 (iOS 67889f23): THE FIRST WEEK ⓘ (week.page).
+import weekEn from './icerik/week.icerik.json';
+import weekTr from './icerik-tr/week.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -137,6 +140,8 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik-tr/streak.icerik.tr.json': streakTr as unknown as Dosya,
   'icerik/trial.icerik.json': trialEn as unknown as Dosya,
   'icerik-tr/trial.icerik.tr.json': trialTr as unknown as Dosya,
+  'icerik/week.icerik.json': weekEn as unknown as Dosya,
+  'icerik-tr/week.icerik.tr.json': weekTr as unknown as Dosya,
 };
 
 const birlestir = (onek: string): Record<string, SkBilgiSayfa> => {

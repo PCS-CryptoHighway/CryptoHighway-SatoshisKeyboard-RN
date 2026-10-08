@@ -8,19 +8,31 @@
  *   GET  /sk/path          → rehber penceresi (en çok 3 görünür adım + ilerleme)
  *   POST /sk/trial/replay  → rehberden deneme klavyesi (günde bir, 5 dk)   body { tier }
  *
+ * 2. dilim (sk-rn-streak-2; iOS 67889f23; Server `sk-streak-gunler`, birlesim-6 791c3827), add-only:
+ *   /sk/streak `days[28] {day, kept: true|false|null}` + `daysSince` → LAST 28 DAYS
+ *   /sk/path   `all[]` (tam adım listesi) + `week[4] {done: true|false|null}` → THE FIRST WEEK
+ * Alanlar OPSİYONEL: eski sunucu göndermez → yanıt yine okunur, blok çizilmez. Gönderilmiş
+ * ama bozuk alan (yanlış tip) → yanıtın TAMAMI okunamadı (iOS Decodable gibi). `null` =
+ * ölçülemedi (gün defteri o gün yoktu / sayacı bu sunucuda yok); `false`a çevrilmez.
+ *
  * DÖRT HÂL (iOS `SKIlerlemeHali`): `soruluyor` (yolda) · `offline` (ağ/401/5xx/çözülemeyen
  * gövde) · `kapali` (404 — bayrak `SK_STREAK_ENABLED` / `SK_GUIDE_ENABLED` kapalı) ·
  * `hazir`. Veri yokken sayı yok. Yollar `apiClient.<m>('/sabit')` biçiminde: REST sözleşme
  * nöbeti (`src/services/__contract__`) onları kaynaktan okur.
  *
  * ⚠ OKUNAMADI ≠ BOŞ: zorunlu alan eksikse yanıtın TAMAMI okunamadı (`offline`); boş liste
- *   ya da sıfır seri UYDURULMAZ. Sunucunun `days`/`daysSince` alanları OKUNMAZ: 28 gün
- *   ızgarası bu dilimde çizilmez (plan K5, iOS gibi).
+ *   ya da sıfır seri UYDURULMAZ.
  */
 import { apiClient } from '../apiClient';
 
 export type SeriTasi = { day: number; cosmeticId: string; badgeId: string; reachedAt: string | null };
 export type SeriSonraki = { day: number; cosmeticId: string; badgeId: string; daysLeft: number };
+/** Server `gunler.rules.ts` `SON_GUN_SAYISI` — ızgara yalnız tam bu sayıda gün gelirse çizilir. */
+export const GUN_SAYISI = 28;
+/** Server `GunKaydi`: true = o UTC günü sayıldı · false = defter kapsıyordu, kayıt yok · null = ölçülemedi. */
+export type GunKaydi = { day: string; kept: boolean | null };
+/** Server `HaftaSatiri`: `done` null = bu sunucuda sayacı yok (Ranked). Başlık Accept-Language. */
+export type HaftaSatiri = { day: number; id: string; title: string; done: boolean | null };
 export type SeriDurumu = {
   currentStreak: number;
   todayCounted: boolean;
@@ -29,6 +41,10 @@ export type SeriDurumu = {
   claimDay: string;
   milestones: SeriTasi[];
   next: SeriSonraki | null;
+  /** LAST 28 DAYS — eskiden yeniye, sonuncusu `claimDay`. Eski sunucuda yok. */
+  days?: GunKaydi[];
+  /** Gün defterinin kapsamaya başladığı UTC gün; sunucu ölçemediyse null, eski sunucuda yok. */
+  daysSince?: string | null;
   serverNow: string;
 };
 export type SeriTalebi = { gold: number; claimDay: string; currentStreak: number; milestones: SeriTasi[] };
@@ -41,7 +57,16 @@ export type YolAdimi = {
   current: boolean;
   replay: string | null;
 };
-export type YolDurumu = { steps: YolAdimi[]; progress: { done: number; total: number }; serverNow: string };
+export type YolDurumu = {
+  /** Pencere (D7): bitmemişlerden en çok üçü — üst çubuk çipi bunu okur. */
+  steps: YolAdimi[];
+  /** Tam liste (`all.length == progress.total`), `TRIAL_PATH` sırası. Eski sunucuda yok. */
+  all?: YolAdimi[];
+  progress: { done: number; total: number };
+  /** THE FIRST WEEK — dört satır. Eski sunucuda yok. */
+  week?: HaftaSatiri[];
+  serverNow: string;
+};
 
 export type IlerlemeHali<T> = { tur: 'soruluyor' } | { tur: 'offline' } | { tur: 'kapali' } | { tur: 'hazir'; veri: T };
 
@@ -54,6 +79,15 @@ const sayi = (v: unknown): v is number => typeof v === 'number' && Number.isFini
 const metin = (v: unknown): v is string => typeof v === 'string';
 const mantik = (v: unknown): v is boolean => typeof v === 'boolean';
 const metinYaDaNull = (v: unknown): v is string | null => v === null || metin(v);
+const mantikYaDaNull = (v: unknown): v is boolean | null => v === null || mantik(v);
+
+/** Opsiyonel alan: yoksa `yok` (eski sunucu), varsa çözülür; çözülemezse `bozuk` (yanıtın tamamı okunamadı). */
+const BOZUK = Symbol('bozuk');
+const opsiyonel = <T>(v: unknown, coz: (x: unknown) => T | undefined): T | undefined | typeof BOZUK => {
+  if (v === undefined) return undefined;
+  const c = coz(v);
+  return c === undefined ? BOZUK : c;
+};
 
 const dizi = <T>(v: unknown, coz: (x: unknown) => T | undefined): T[] | undefined => {
   if (!Array.isArray(v)) return undefined;
@@ -79,6 +113,14 @@ const sonrakiCoz = (v: unknown): SeriSonraki | null | undefined => {
   return { day: v.day, cosmeticId: v.cosmeticId, badgeId: v.badgeId, daysLeft: v.daysLeft };
 };
 
+const gunCoz = (v: unknown): GunKaydi | undefined =>
+  nesne(v) && metin(v.day) && mantikYaDaNull(v.kept) ? { day: v.day, kept: v.kept } : undefined;
+
+const haftaCoz = (v: unknown): HaftaSatiri | undefined =>
+  nesne(v) && sayi(v.day) && metin(v.id) && metin(v.title) && mantikYaDaNull(v.done)
+    ? { day: v.day, id: v.id, title: v.title, done: v.done }
+    : undefined;
+
 export const seriDurumuCoz = (v: unknown): SeriDurumu | undefined => {
   if (!nesne(v)) return undefined;
   const { currentStreak, todayCounted, goldToday, claimedToday, claimDay, serverNow } = v;
@@ -87,7 +129,13 @@ export const seriDurumuCoz = (v: unknown): SeriDurumu | undefined => {
   const milestones = dizi(v.milestones, tasCoz);
   const next = sonrakiCoz(v.next);
   if (!milestones || next === undefined) return undefined;
-  return { currentStreak, todayCounted, goldToday, claimedToday, claimDay, milestones, next, serverNow };
+  const days = opsiyonel(v.days, x => dizi(x, gunCoz));
+  const daysSince = opsiyonel(v.daysSince, x => (metinYaDaNull(x) ? { d: x } : undefined));
+  if (days === BOZUK || daysSince === BOZUK) return undefined;
+  const s: SeriDurumu = { currentStreak, todayCounted, goldToday, claimedToday, claimDay, milestones, next, serverNow };
+  if (days) s.days = days;
+  if (daysSince) s.daysSince = daysSince.d;
+  return s;
 };
 
 export const seriTalebiCoz = (v: unknown): SeriTalebi | undefined => {
@@ -110,7 +158,13 @@ export const yolDurumuCoz = (v: unknown): YolDurumu | undefined => {
   const { done, total } = v.progress;
   if (!sayi(done) || !sayi(total)) return undefined;
   const steps = dizi(v.steps, adimCoz);
-  return steps ? { steps, progress: { done, total }, serverNow: v.serverNow } : undefined;
+  const all = opsiyonel(v.all, x => dizi(x, adimCoz));
+  const week = opsiyonel(v.week, x => dizi(x, haftaCoz));
+  if (!steps || all === BOZUK || week === BOZUK) return undefined;
+  const y: YolDurumu = { steps, progress: { done, total }, serverNow: v.serverNow };
+  if (all) y.all = all;
+  if (week) y.week = week;
+  return y;
 };
 
 /** Server 409 kodu → oyuncunun düşüşü; 404/401 → kapalı; gerisi ulaşılamadı. */
