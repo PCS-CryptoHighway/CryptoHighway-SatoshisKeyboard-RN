@@ -1,0 +1,19 @@
+# manip_klavye_mutasyon.py karnesi (RN-birlesim-4 (b), 2026-10-08; SK_AYNA_SERVER=../Server-manip-klavye 79694fd9 · SK_AYNA_IOS=../IOS-k6-birlesim-6)
+# koşu 1 (14 mutant): 11 öldü · K1/K3 tsc derlemedi · C4 yaşadı (metin yedekten değil dil/en.json'dan) → çapalar düzeltildi, C5 eklendi
+K2 ad yerelde uydurulur: öldü (jest=1)
+C1 her sebep yazılır (CLOSED tekrarlanır): öldü (jest=1)
+C2 sebep satırı çizilmez: öldü (jest=1)
+C3 sebep yerel metin: öldü (jest=1)
+T1 sebep kümesi genişler: öldü (jest=1)
+T2 klavye özeti alan tipi sapar: öldü (jest=1)
+T3 keyboard undefined da olur: öldü (jest=1)
+U1 typeof dizisi çözülmez: öldü (piyasa=1)
+U2 terminal tipleri okunmaz: öldü (piyasa=1)
+A1 EN ⓘ eski söz: öldü (ayna=1)
+A2 TR ⓘ eski söz: öldü (ayna=1)
+K1 klavye satırı çizilmez: öldü (jest=1)
+K3 null satıra varsayılan ad: öldü (jest=1)
+C4 terminal sebep anahtarı sapar: öldü (jest=1)
+C5 terminal EN sebep metni sapar: öldü (jest=1)
+
+TUTTU 15/15 · geçersiz 0 · ağaç temiz
