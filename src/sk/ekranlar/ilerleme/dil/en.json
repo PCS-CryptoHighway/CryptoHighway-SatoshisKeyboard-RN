@@ -85,7 +85,7 @@
   "daily.ch.protocol": "PROTOCOL",
   "daily.ch.reachTarget": "Reach %d chains today — the purse pays in Virtual $.",
   "daily.ch.retry": "Try Again",
-  "daily.ch.rewardScale": "×%@ REWARD",
+  "daily.ch.rewardScale": "%@ REWARD",
   "daily.ch.rule1": "Same modifier worldwide each UTC day.",
   "daily.ch.rule2": "Play LFA — your normal session counts.",
   "daily.ch.rule3": "Hit the target chain — the purse pays in Virtual $.",

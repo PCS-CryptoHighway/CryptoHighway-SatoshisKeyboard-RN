@@ -199,7 +199,7 @@ export const VitrinEkrani: React.FC = () => {
                 <EsyaIkonu imageUrl={e.imageUrl} boy={40} />
                 <View style={styles.esnek}>
                   <Text style={[yazi('inter', 14, 400), { color: r.metin }]}>{e.name}</Text>
-                  <Text style={[yazi('inter', 11, 400), { color: r.soluk }]}>{e.quantity > 0 ? `x${e.quantity}` : SIFIR.henuzDegil}</Text>
+                  <Text style={[yazi('inter', 11, 400), { color: r.soluk }]}>{e.quantity > 0 ? `${e.quantity}x` : SIFIR.henuzDegil}</Text>
                 </View>
                 <SalonIkon ad={sec ? 'daireTik' : 'daire'} boy={20} renk={sec ? r.brandCyan : alfa(r.metin, 0.3)} />
               </Pressable>

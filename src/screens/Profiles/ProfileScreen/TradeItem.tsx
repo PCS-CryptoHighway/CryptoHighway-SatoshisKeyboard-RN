@@ -53,7 +53,7 @@ const TradeItem: React.FC<TradeItemProps> = ({
           },
         ]}
       >
-        {`${tradeText} x${quantity}`}
+        {`${tradeText} ${quantity}x`}
       </Text>
 
       <Text

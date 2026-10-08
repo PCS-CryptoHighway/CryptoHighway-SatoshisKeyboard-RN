@@ -85,7 +85,7 @@
   "daily.ch.protocol": "PROTOKOL",
   "daily.ch.reachTarget": "Bugün %d zincire ulaş — kese Sanal $ öder.",
   "daily.ch.retry": "Tekrar Dene",
-  "daily.ch.rewardScale": "×%@ ÖDÜL",
+  "daily.ch.rewardScale": "%@ ÖDÜL",
   "daily.ch.rule1": "Her UTC gününde dünya genelinde aynı değiştirici.",
   "daily.ch.rule2": "LFA oyna — normal seansın sayılır.",
   "daily.ch.rule3": "Hedef zinciri tuttur — kese Sanal $ öder.",

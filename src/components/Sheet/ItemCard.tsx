@@ -26,7 +26,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onPress }) => {
       />
       <View style={styles.itemContent}>
         <Text style={[styles.itemName, { color: theme.colors.onBackground }]}>
-          {`${item.name} x${item.availableQuantity}`}
+          {`${item.name} ${item.availableQuantity}x`}
         </Text>
         <Text
           style={[styles.itemDescription, { color: theme.colors.text.muted2 }]}

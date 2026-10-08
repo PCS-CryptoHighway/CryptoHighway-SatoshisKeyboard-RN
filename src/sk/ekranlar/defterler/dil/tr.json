@@ -9,7 +9,7 @@
   "dayLedger.calendar.missedTag": "KAÇIRILDI",
   "dayLedger.calendar.today": "BUGÜN",
   "dayLedger.calendar.written": "YAZILDI",
-  "dayLedger.cap.counts": "Tavan olayları sayar, puanları değil. ×2 penceresinde her olayın değeri iki katına çıkar, tavan olduğu yerde kalır.",
+  "dayLedger.cap.counts": "Tavan olayları sayar, puanları değil. 2x penceresinde her olayın değeri iki katına çıkar, tavan olduğu yerde kalır.",
   "dayLedger.clock.day": "00:00 UTC’de döner.",
   "dayLedger.clock.permanent": "Bu katmanın saati yok. Hiç sıfırlanmadı.",
   "dayLedger.clock.season": "Sezonun bitiş tarihinde döner. O tarih bir kez yazıldı ve asla oynatılmaz.",

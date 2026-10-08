@@ -182,9 +182,9 @@ const SalesHistoryScreen = () => {
             `You bid ${formatPrice(
               outgoingBid.bid,
               outgoingBid.currency,
-            )} for ${outgoingBid.storeItemName} x${
+            )} for ${outgoingBid.storeItemName} ${
               outgoingBid.storeItemQuantity
-            }.`,
+            }x.`,
             `Status: ${statusLabel}.`,
           ];
           if (outgoingBid.note) {

@@ -27,6 +27,40 @@ export const USTUNE = {
     'sefer.slot.1.opens': { en: ['Open on your first day of the chain', 'Open on the first day of your streak'] },
     'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
   },
+  // KARAR 62 b·c (RN-abonelik-dil 10-08): çarpan = sayı + ASCII x, sonda; × ve önde x yok;
+  // TR ondalık virgül. Yeni metin iOS `sk-k6-birlesim-4` dizeleriyle BAYT EŞİT (I-K6-7);
+  // iOS `sk`ye birleşince her satır KAPANDI diye kırmızıya düşer → sil.
+  uyanis: {
+    'uyanis.arcade.kat': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni ("1.50x")
+    'uyanis.kimlik.klavye.alt': { tr: ['1.0x', '1,0x'] },
+  },
+  magaza: {
+    'purchase.starter.item2': { tr: ['3×', '3x'] },
+    'purchase.starter.item3': { tr: ['3×', '3x'] },
+  },
+  sezon: {
+    'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
+    'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
+  },
+  salon: {
+    'fight.bout.bestChain': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
+  },
+  ilerleme: {
+    'daily.ch.rewardScale': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni
+  },
+  defterler: {
+    'dayLedger.cap.counts': { en: ['×2', '2x'], tr: ['×2', '2x'] },
+  },
+  rehber: {
+    'lfa.tut.mech.multi.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
+    'lfa.tut.mech.odds.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
+    'subsTut.basic.f4': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+    'subsTut.premium.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+    'subsTut.pro.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+    'subsTut.pro.m5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+    'subsTut.ultimate.f5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+    'subsTut.ultimate.m5': { en: ['1×', '1x'], tr: ['1×', '1x'] },
+  },
 };
 
 /**

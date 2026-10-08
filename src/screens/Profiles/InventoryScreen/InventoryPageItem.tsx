@@ -49,7 +49,7 @@ const InventoryPageItem: React.FC<InventoryPageItemProps> = ({
             },
           ]}
         >
-          {`${title} x${quantity}`}
+          {`${title} ${quantity}x`}
         </Text>
         <Text
           style={[

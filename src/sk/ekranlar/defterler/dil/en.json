@@ -9,7 +9,7 @@
   "dayLedger.calendar.missedTag": "MISSED",
   "dayLedger.calendar.today": "TODAY",
   "dayLedger.calendar.written": "WRITTEN",
-  "dayLedger.cap.counts": "A cap counts events, not points. During a ×2 window each event is worth double, and the cap stays exactly where it was.",
+  "dayLedger.cap.counts": "A cap counts events, not points. During a 2x window each event is worth double, and the cap stays exactly where it was.",
   "dayLedger.clock.day": "Turns at 00:00 UTC.",
   "dayLedger.clock.permanent": "This layer has no clock. It has never reset.",
   "dayLedger.clock.season": "Turns at the season’s end date. That date was written once and is never moved.",

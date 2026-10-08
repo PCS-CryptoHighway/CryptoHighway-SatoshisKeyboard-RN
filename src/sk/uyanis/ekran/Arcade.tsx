@@ -199,7 +199,7 @@ export const ArcadeKilitli: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
         <View style={s.baslikSatiri}>
           {sutun('uyanis.arcade.kilit', kilit != null ? fiyatMetni(kilit, seciliParaDili()) : ut('uyanis.arcade.kilitleniyor'), c.metin, 'flex-start')}
           {sutun('uyanis.arcade.simdi', simdiFiyat != null ? fiyatMetni(simdiFiyat, seciliParaDili()) : ut('uyanis.rozet.cevrimdisi'), tarafRengi(kazanan), 'center')}
-          {sutun('uyanis.arcade.sen', tarafMetni(g.side) + ' ' + dolarMetni(g.stake, seciliParaDili()) + (g.multiple != null ? ' ×' + kat(g.multiple, seciliParaDili()) : ''), c.metin, 'flex-end')}
+          {sutun('uyanis.arcade.sen', tarafMetni(g.side) + ' ' + dolarMetni(g.stake, seciliParaDili()) + (g.multiple != null ? ' ' + kat(g.multiple, seciliParaDili()) : ''), c.metin, 'flex-end')}
         </View>
         <KivilcimCizgisi noktalar={iz} taban={kilit} />
         <UYazi rol="satirMetni" renk={kazanan == null ? c.soluk : kazanan === g.side ? c.veri : c.zarar} tekSatir style={s.kalin}>

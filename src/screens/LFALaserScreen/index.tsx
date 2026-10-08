@@ -173,8 +173,8 @@ const LFALaserScreen = () => {
               <Text style={styles.infoCardText}>
                 3 adet item slotu mevcut. Backend'den gelen itemleri equip edebilirsin:{'\n\n'}
                 🔵 Momentum Lens: Her 10 manuel combo'da +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.{'\n\n'}
-                🟣 Prism Refractor: Tüm lazer verimliliğini ×1.5 artırır (CPS ve CPT).{'\n\n'}
-                🔴 Critical Overdrive: %5 şansla tıklama ×10 critical hit yapar.
+                🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).{'\n\n'}
+                🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.
               </Text>
             </View>
 

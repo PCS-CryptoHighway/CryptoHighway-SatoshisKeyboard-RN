@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -71,9 +72,15 @@ const oku = dil => {
 };
 
 let fark = 0;
+const tablolar = { en: oku('en'), tr: oku('tr') };
+// iOS'tan önce uygulanan KARAR 62 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+for (const ileti of ustuneUygula('sezon', tablolar)) {
+  console.error(ileti);
+  fark++;
+}
 for (const dil of ['en', 'tr']) {
   const hedef = resolve(BURASI, `${dil}.json`);
-  const cikti = JSON.stringify(oku(dil), null, 2) + '\n';
+  const cikti = JSON.stringify(tablolar[dil], null, 2) + '\n';
   if (DOGRULA) {
     if ((existsSync(hedef) ? readFileSync(hedef, 'utf8') : '') !== cikti) {
       console.error(`🔴 sezon ${dil}.json iOS ${REF} ile uyuşmuyor`);
@@ -84,7 +91,7 @@ for (const dil of ['en', 'tr']) {
     console.log(`yazıldı: ${hedef} (${Object.keys(JSON.parse(cikti)).length} anahtar)`);
   }
 }
+if (fark) process.exit(1);
 if (DOGRULA) {
-  if (fark) process.exit(1);
   console.log(`🟢 sezon dil tablosu iOS ${REF} ile birebir`);
 }

@@ -40,7 +40,7 @@ const MarketItemCard = ({ pair, onPress }: MarketItemCardProps) => {
       {/* Center: Name + Description */}
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>
-          {pair.baseItemName} x1
+          {pair.baseItemName} 1x
         </Text>
         <Text style={styles.description} numberOfLines={1}>
           {pair.quoteAsset === 'USD'

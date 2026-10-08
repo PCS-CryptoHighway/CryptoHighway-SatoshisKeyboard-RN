@@ -34,6 +34,8 @@ import {
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 import { useStyles } from './styles';
 import { goldBonusDegeri } from '../../sk/lfa/rozetPasif';
+import { carpanMetni } from '../../sk/sayi/sayi';
+import { seciliParaDili } from '../../sk/para/sanalDolar';
 
 const SLOT_COUNT = 3;
 
@@ -59,7 +61,7 @@ const formatStatValue = (itemCode: string, level: number): string => {
     case ITEM_CODES.CPS_MASTER:
       return `Max ${stats.cpsMaxLimit} CPC`;
     case ITEM_CODES.MUGETSU_MASTER:
-      return `${stats.mugetsuMultiplier}× Tap`;
+      return `${carpanMetni(stats.mugetsuMultiplier, seciliParaDili())} Tap`; // KARAR 62 c
     default:
       return '—';
   }

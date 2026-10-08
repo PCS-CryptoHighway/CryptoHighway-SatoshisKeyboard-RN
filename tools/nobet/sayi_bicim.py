@@ -38,7 +38,7 @@ DESENLER = {
 IZIN = {
     ("src/sk/ekranlar/sefer/cekirdek.ts", "el_gruplama"): (1, "mesafeMetni yalnız doğrulayıcı (Int64 kapısı); ekranda p1xMetni basar"),
     ("src/sk/ekranlar/ilerleme/kurallar.ts", "el_gruplama"): (1, "tamTutar: çağıranı 0 (ölü, silinmez — eksiltme yasak)"),
-    ("src/sk/uyanis/ekran/Arcade.tsx", "onde_carpi"): (1, "Arcade katı: iOS aynası dize `uyanis.arcade.kat` ×%@ ile birlikte döner (I-K6-7 + ayna; R-K6 kararı)"),
+    # Arcade katı izni KAPANDI (RN-abonelik-dil 10-08): `kat` = carpanMetni, dize `%@` (dil-ustune).
     ("src/sk/terminal/bicim.ts", "toFixed"): (3, "sabitOndalik + kisaSayi: oyuncu metni çağıranı 0 (R-K6 ölçümü)"),
     ("src/sk/terminal/makine.ts", "toFixed"): (1, "oranTeminati: girdi alanı, ayraç dilden (replace)"),
     ("src/sk/terminal/kural/kanon.ts", "toFixed"): (2, "imza kanonu toFixed(8) — Server ile bayt eşit, ekranda değil"),

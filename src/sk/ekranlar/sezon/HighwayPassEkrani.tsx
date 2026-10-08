@@ -402,7 +402,7 @@ const HxpKarti: React.FC<{ r: SezonRenkleri }> = ({ r }) => {
         {ikiKat ? (
           <View style={[s.kapsul, { backgroundColor: r.brandGold }]} testID="pass-hxp-2x">
             <SezonYazi renk={r.inkOnGold} boy={8} agirlik="900" mono>
-              {sT('highway.earn.double', '2× ACTIVE')}
+              {sT('highway.earn.double', '2x ACTIVE')}
             </SezonYazi>
           </View>
         ) : null}

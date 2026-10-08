@@ -17,6 +17,7 @@ import { his } from '../kabuk/his';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import * as B from './bicim';
 import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../para/sanalDolar';
+import { carpanMetni } from '../sayi/sayi';
 import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
@@ -552,7 +553,7 @@ export const BoardKarti: React.FC<{ board: { rows: BoardSatiri[]; me: BoardSatir
                 <PYazi rol="satirMetni" renk={t.renk.metin} style={stiller.esnek}>
                   {r.username}
                 </PYazi>
-                <PYazi rol="etiket" renk={t.renk.soluk} rakam>{`${r.trades}×`}</PYazi>
+                <PYazi rol="etiket" renk={t.renk.soluk} rakam>{carpanMetni(r.trades, seciliParaDili(), { min: 0, max: 0 })}</PYazi>
                 <PYazi rol="satirMetni" renk={pnlRengi(t.renk, r.pnlUsd)} rakam>
                   {isaretliDolar(r.pnlUsd, seciliParaDili())}
                 </PYazi>

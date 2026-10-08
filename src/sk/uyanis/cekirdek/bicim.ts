@@ -6,15 +6,16 @@
  * tek modüldedir — `src/sk/para/sanalDolar.ts` (`metin` · `isaretli`, `dil`
  * zorunlu). Fiyat · yüzde · Gold · kaldıraç · kat (KARAR 52 i · KARAR 62 ·
  * R-K6) TEK sayı biçimleyicisine devreder — `src/sk/sayi/sayi.ts`, `dil`
- * zorunlu; eksi ASCII `-` (U+2212 kalktı). Arcade katının `×` glifi iOS
- * aynası dizededir (`uyanis.arcade.kat`); iOS dize dilimi (I-K6-7) gelince
- * aynayla birlikte sonda `x` olur — burada yalnız sayı biçimlenir.
+ * zorunlu; eksi ASCII `-` (U+2212 kalktı). Arcade katı ÇARPANDIR (KARAR 62 c):
+ * sonda ASCII `x`, `×` yok — iOS `sk-k6-birlesim-4` `SKArcadeBicim.kat` =
+ * `SKSayi.carpan`; dize `uyanis.arcade.kat` artık yalnız `%@` taşır
+ * (`tools/dil-ustune.mjs`, iOS birleşince kapanır).
  *
  * YUVARLAMA KURALI (iOS orkestra denetimi 7): değer önce BASAMAĞA yuvarlanır,
  * işaret ve renk YUVARLANMIŞ değerden okunur — "$0.00" yazan bir değer
  * kırmızı giymez.
  */
-import { fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../../sayi/sayi';
+import { carpanMetni, fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../../sayi/sayi';
 
 /** `fmtPrice`: EN `$84,409.83` · TR `$84.409,83` (hane `fiyatBasamagi`); `null` → "—". */
 export const fiyatMetni = (fiyat: number | null | undefined, dil: SayiDili): string => {
@@ -45,8 +46,8 @@ export const arcadeSaat = (ms: number): string => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** Ödeme katının SAYISI: EN "1.85" · TR "1,85" (glif dizede). */
-export const kat = (x: number, dil: SayiDili): string => sayiMetni(x, dil, { min: 2, max: 2 });
+/** Ödeme katı (KARAR 62 c): EN "1.85x" · TR "1,85x" — iOS `SKArcadeBicim.kat` (k6). */
+export const kat = (x: number, dil: SayiDili): string => carpanMetni(x, dil, { min: 2, max: 2 });
 
 /** Pencere saatleri: tamsa "24", değilse EN "1.5" · TR "1,5". */
 export const saatMetni = (saat: number, dil: SayiDili): string => sayiMetni(saat, dil, { min: 0, max: 1 });

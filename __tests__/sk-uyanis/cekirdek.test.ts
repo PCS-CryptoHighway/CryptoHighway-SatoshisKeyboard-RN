@@ -127,7 +127,8 @@ describe('biçim (iOS SKStrikeBicim — yuvarlama tablosu)', () => {
     expect(saatMetni(1.5, 'tr')).toBe('1,5');
     expect(tamSayi(12345, 'en')).toBe('12,345');
     expect(tamSayi(12345, 'tr')).toBe('12.345');
-    expect(kat(1.85, 'tr')).toBe('1,85');
+    expect(kat(1.85, 'tr')).toBe('1,85x');
+    expect(kat(1.85, 'en')).toBe('1.85x');
     expect(bicimle('First strike · %@ BTC · %@', 'Long', '5.0x')).toBe('First strike · Long BTC · 5.0x');
   });
 });

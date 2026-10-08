@@ -37,7 +37,7 @@
   "dojo.worn.release": "HÂLİ BIRAK",
   "dojo.worn.release.note": "Dünya yine ekipmanını izler.",
   "fight.bout.answered": "%d vuruşun %d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.",
-  "fight.bout.bestChain": "BU MAÇIN EN İYİ ZİNCİRİ — ×%d",
+  "fight.bout.bestChain": "BU MAÇIN EN İYİ ZİNCİRİ — %dx",
   "fight.bout.firstRule": "IT HURTS MORE.",
   "fight.bout.judging": "DŌJŌ DEĞERLENDİRİYOR",
   "fight.bout.resendTape": "KAYDI YENİDEN GÖNDER",

@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const MAGAZA = resolve(BURASI, '..');
@@ -67,6 +68,7 @@ const stringsOku = dil => {
 
 const anahtarlar = koddakiAnahtarlar();
 let fark = 0;
+const tablolar = {};
 for (const dil of ['en', 'tr']) {
   const ios = stringsOku(dil);
   const yok = anahtarlar.filter(k => !(k in ios));
@@ -74,7 +76,15 @@ for (const dil of ['en', 'tr']) {
     console.error(`🔴 ${dil}: iOS'ta olmayan ${yok.length} anahtar: ${yok.join(', ')}`);
     fark++;
   }
-  const tablo = Object.fromEntries(anahtarlar.filter(k => k in ios).map(k => [k, ios[k]]));
+  tablolar[dil] = Object.fromEntries(anahtarlar.filter(k => k in ios).map(k => [k, ios[k]]));
+}
+// iOS'tan önce uygulanan KARAR 62 satırları (tools/dil-ustune.mjs) — kendiliğinden kapanır.
+for (const ileti of ustuneUygula('magaza', tablolar)) {
+  console.error(ileti);
+  fark++;
+}
+for (const dil of ['en', 'tr']) {
+  const tablo = tablolar[dil];
   const hedef = resolve(BURASI, `${dil}.json`);
   const cikti = JSON.stringify(tablo, null, 2) + '\n';
   if (DOGRULA) {

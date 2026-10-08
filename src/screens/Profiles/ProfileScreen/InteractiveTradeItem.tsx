@@ -39,7 +39,7 @@ const InteractiveTradeItem: React.FC<InteractiveTradeItemProps> = ({
 
   const displayName =
     typeof quantity === 'number' && quantity > 0
-      ? `${tradeText} x${quantity}`
+      ? `${tradeText} ${quantity}x`
       : tradeText;
 
   const Container: React.ElementType = onPress ? TouchableOpacity : View;
