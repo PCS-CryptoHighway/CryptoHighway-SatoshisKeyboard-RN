@@ -9,6 +9,7 @@ Gösterim yerleri `src/sk/sifir/yokluk.ts`e bağlıdır (`kalemMiktari` · `list
   2. `x?.usdBalance ?? 0` / `x.usdBalance ?? '0'` 🔴
   3. `getActiveDisplayBalance(` — cüzdan yokken `'0'` döner; yalnız KAPILARDA 🔴
   4. `ilerleme?.<alan> ?? 0` (ilerleme ekranları) 🔴
+  5. `` `0 ${birim}` `` — okunmadı dalında birimli sıfır 🔴
 İstisna = KAPI (satış/kaydırıcı üst sınırı: bilinmeyende 0 güvenli taraftır, sunucu yine doğrular),
 dosya + desen + gerekçe ile aşağıda. Vakum: 0 dosya → ⚪; `yokluk` tüketicisi TABAN'ın altına
 düşerse 🔴 (yer sessizce yardımcıdan çıkmış olur).
@@ -29,6 +30,8 @@ DESENLER = {
     "bakiye": re.compile(r"(?:\?\.|\.)usdBalance\s*\?\?\s*['\"]?0\b"),
     "cuzdan": re.compile(r"\bgetActiveDisplayBalance\("),
     "ilerleme": re.compile(r"\bilerleme\?\.\w+\s*\?\?\s*0\b"),
+    # Okunmadı dalında birimli sıfır uydurmak: `0 ${sanalKurEtiketi()}` gibi.
+    "birimli_sifir": re.compile(r"`0 \$\{"),
 }
 # (dosya, desen) → gerekçe [, satırın taşıması gereken desen]. Yalnız KAPI ve yardımcının kendisi;
 # satır deseni verilmişse istisna yalnız o satırı örter (aynı dosyadaki gösterim satırı 🔴 kalır).

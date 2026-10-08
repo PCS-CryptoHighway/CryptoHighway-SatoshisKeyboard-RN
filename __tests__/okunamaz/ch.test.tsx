@@ -191,6 +191,19 @@ describe('Merchant PayAsset · ReceiveAsset', () => {
     // Sağdaki "$0.00" miktar 0'ın maliyetidir (gerçek); bakiye satırı "—".
     expect(metin(r)).toContain('—');
   });
+  it('SELL kalem karşılığı: alınan kalem okunmadı → "—"; tam liste + satır yok → 0; satır → miktar', async () => {
+    useTerminalStore.setState({ selectedPair: CIFT as never, tradeMode: 'SELL' } as never);
+    let r = await ciz(<ReceiveAsset />);
+    expect(metin(r)).toContain('—');
+    act(() => r.unmount());
+    mockKalemler.data = sayfa([{ itemId: 'baska', availableQuantity: 4 }]);
+    r = await ciz(<ReceiveAsset />);
+    expect(metin(r)).not.toContain('—');
+    act(() => r.unmount());
+    mockKalemler.data = sayfa([{ itemId: 'it-quote', availableQuantity: 9 }]);
+    r = await ciz(<ReceiveAsset />);
+    expect(metin(r)).toContain('9');
+  });
   it('BUY USD: ödenen cüzdan okunmadı → "—" (0.00 değil)', async () => {
     useTerminalStore.setState({ selectedPair: USD_CIFT as never, tradeMode: 'BUY' } as never);
     const p = await ciz(<PayAsset />);
