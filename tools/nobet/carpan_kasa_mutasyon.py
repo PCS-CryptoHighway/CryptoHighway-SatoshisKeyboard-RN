@@ -26,7 +26,8 @@ M = [
     ("X2 değiştirme X yazar", HA, ".replace(CARPAN_PARCASI, '$1x');", ".replace(CARPAN_PARCASI, '$1X');", ["jest"]),
     ("X3 yalnız TR'de küçülür", HA, ".replace(CARPAN_PARCASI, '$1x');", ".replace(dil === 'tr' ? CARPAN_PARCASI : /$^/, '$1x');", ["jest"]),
     ("X4 g bayrağı yok (yalnız ilk çarpan)", HA, DESEN, DESEN[:-2] + "u", ["jest"]),
-    ("X5 u bayrağı yok (\\p sınıfı bozulur)", HA, DESEN, DESEN[:-2] + "g", ["jest"]),
+    # (u bayrağını düşürmek tsc'de derlenmez — `\\p` sınıfı u ister; mutant değil, derleyici koruması.)
+    ("X5 her X küçülür (MAx)", HA, ".replace(CARPAN_PARCASI, '$1x');", ".replace(/X/g, 'x');", ["jest"]),
     ("X6 arkada harf denetimi yok (B2X → B2x)", HA, r"/(?<![\p{L}\p{N}])(\d", r"/(\d", ["jest"]),
     ("X7 önde harf/rakam denetimi yok (0X1F → 0x1F)", HA, r")X(?![\p{L}\p{N}])/gu", r")X/gu", ["jest"]),
     ("X8 kod kipi kuralın dışında", HA, "  buyukHarfDilde(metin, kip === 'kod' ? 'en' : metinDili(metin));",

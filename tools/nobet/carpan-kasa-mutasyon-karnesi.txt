@@ -1,0 +1,16 @@
+# carpan_kasa_mutasyon.py karnesi (RN-birlesim-4 (c), KARAR 62 b, 2026-10-08)
+# koşu 1: X5 'u bayrağı yok' tsc'de derlenmedi (\p sınıfı u ister — derleyici koruması) → X5 'her X küçülür' ile değişti
+X1 x küçültme yok: öldü (jest=1)
+X2 değiştirme X yazar: öldü (jest=1)
+X3 yalnız TR'de küçülür: öldü (jest=1)
+X4 g bayrağı yok (yalnız ilk çarpan): öldü (jest=1)
+X6 arkada harf denetimi yok (B2X → B2x): öldü (jest=1)
+X7 önde harf/rakam denetimi yok (0X1F → 0x1F): öldü (jest=1)
+X8 kod kipi kuralın dışında: öldü (jest=1)
+X9 SK Text tek yardımcıyı atlar: öldü (jest=1)
+X10 kaldıraç sonda büyük X: öldü (jest=1)
+X11 kaldıraç sonda ×: öldü (jest=1)
+X12 çarpan önde ×: öldü (jest=1)
+X5 her X küçülür (MAx): öldü (jest=1)
+
+TUTTU 12/12 · geçersiz 0 · ağaç temiz
