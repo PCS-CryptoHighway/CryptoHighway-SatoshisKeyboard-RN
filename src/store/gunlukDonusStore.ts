@@ -11,8 +11,9 @@
  * yolu. (b) dilimi (Blok 115, iOS ebcd7751): sayaç (`sunucuFarki` = iOS `serverOffset`),
  * dönüş defteri (Return Tenure Ledger, iOS anahtar adlarıyla AsyncStorage), taç
  * (kapanışta küresel tören kuyruğuna), altın patlamasının zaman referansı, bekleyen sunum
- * (ev yokken), otomatik/elle sunum kapısı ve gösterim kaydı. Hatırlatıcı bildirim YOK:
- * RN'de yerel bildirim zamanlayıcısı yok (Blok 115 kararı, DURUM).
+ * (ev yokken), otomatik/elle sunum kapısı ve gösterim kaydı. Hatırlatıcı bildirim Blok 121'de
+ * geldi: claim ve açılış `gunlukDonus/hatirlatici.ts` (tek kapı) üstünden kurar (Blok 115'in
+ * "yerel bildirim yok" hükmü kapandı).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18next from 'i18next';
