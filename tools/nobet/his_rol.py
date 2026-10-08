@@ -157,6 +157,7 @@ ONAYLI = {
     "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx": 1,  # seri nabzı (StreakHubView .medium)
     "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": 1,   # gold al (SKAksiyonTusu .medium)
     "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": 1,  # pozisyon al (.tradeOpen, .medium)
+    "src/store/gunlukDonusStore.ts": 1,               # iOS playClaimCeremony 7/14 equipParagon haptic: .medium (Blok 100)
     "src/store/skIlerlemeStore.ts": 1,                # talep başarı (play(.success, haptic: .medium))
     "src/sk/terminal/bilesen/SkAksiyonTusu.tsx": 1,   # aksiyon tuşu (SKBasisMandali .medium)
     "src/sk/paket/SkPaketKarti.tsx": 2,               # OPEN · OPEN GIFT (hapticFeedback(style: .medium))
@@ -357,6 +358,7 @@ TUM = {
     "src/hook/LFA/lfa.hook.ts": {"agirBasari": 1, "kusanma": 1, "rigid": 1},
     "src/hook/iap/odemeMerkezi.ts": {"success": 1, "uyari": 3},
     "src/hook/iap/useIAPController.ts": {"uyari": 4},
+    "src/screens/ActivityScreen/components/GunlukDonusKarti/index.tsx": {"light": 1},  # iOS DailyReturnActivityCard hapticFeedback() (Blok 100)
     "src/screens/ActivityScreen/components/QuestStrip/index.tsx": {"light": 2, "secim": 1},
     "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},
@@ -416,6 +418,7 @@ TUM = {
     "src/sk/ekranlar/sezon/parcalar.tsx": {"dinamik": 1, "light": 1},
     "src/sk/ekranlar/sosyal/DmGelenKutusuEkrani.tsx": {"light": 1},
     "src/sk/ekranlar/sosyal/parcalar.tsx": {"light": 5},
+    "src/sk/ekranlar/gunlukDonus/GunlukDonusSahnesi.tsx": {"light": 1},  # iOS DailyReturnSceneHost errorCard Tekrar Dene hapticFeedback() (CLAIM ortak Bas, Blok 100)
     "src/sk/hesap/SkOdulDuvari.tsx": {"light": 1},  # iOS SKOdulDuvari hapticFeedback() — daily_challenge ×2 (Blok 97)
     "src/sk/kabuk/SkAltNavigator.tsx": {"dinamik": 1, "light": 1, "secim": 1},
     "src/sk/kabuk/SkCekmece.tsx": {"light": 1},
@@ -445,6 +448,7 @@ TUM = {
     "src/sk/uyanis/esik/SkMisafir.tsx": {"light": 1, "secim": 1},
     "src/sk/uyanis/iz/SkIzBolumu.tsx": {"light": 3},
     "src/sk/uyanis/yasal/YasalUyariKatmani.tsx": {"success": 1},
+    "src/store/gunlukDonusStore.ts": {"heavy": 3, "light": 3, "medium": 1, "success": 2, "uyari": 1},  # iOS DailyReturnViewModel: sunum login+light · kapanış light · alreadyClaimed step+light · hata error+warning · playClaimCeremony successPop + 28 (primal heavy · successPop · heavy) · 21 ancient heavy · 7/14 paragon medium (Blok 100)
     "src/store/questStore.ts": {"success": 1, "uyari": 1},
     "src/store/skIlerlemeStore.ts": {"medium": 1},
 }

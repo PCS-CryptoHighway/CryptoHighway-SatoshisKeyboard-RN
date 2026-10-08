@@ -26,6 +26,8 @@ import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
 import QuestStrip from './components/QuestStrip';
 import { QUEST_CIPASI } from '../../store/questStore';
+import GunlukDonusKarti from './components/GunlukDonusKarti';
+import { GunlukDonusSahnesi } from '../../sk/ekranlar/gunlukDonus/GunlukDonusSahnesi';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
@@ -104,7 +106,10 @@ const ActivityScreen: React.FC = () => {
         <Spacer height={verticalScale(36)} />
         <PnlStats />
         <Spacer height={verticalScale(12)} />
-        {/* DAILY QUESTS (iOS `QuestStripView`, Daily Return'ün hemen ardı; RN'de Daily Return kartı yok).
+        {/* DAILY RETURN (iOS `DailyReturnActivityCard`, Blok 100): kendi kapısı — kapalıyken
+            sıfır iz; üst boşluk kartın içinde (karanlıkta hayalet boşluk kalmaz). */}
+        <GunlukDonusKarti />
+        {/* DAILY QUESTS (iOS `QuestStripView`, Daily Return'ün hemen ardı).
             Kapalıyken sıfır iz: alt boşluk şeridin içinde. Çıpa "quests" = bu sarmalayıcı. */}
         <View testID="activity-quest-cipasi" onLayout={e => setSeritY(e.nativeEvent.layout.y)}>
           <QuestStrip />
@@ -141,6 +146,8 @@ const ActivityScreen: React.FC = () => {
 
       {/* ── Slash FX ─────────────────────────────────────── */}
       <SlashFXContainer />
+      {/* Daily Return sahnesi (dilim a: kapatma + CTA; tek giriş kart — b köke taşır). */}
+      <GunlukDonusSahnesi />
     </View>
   );
 };

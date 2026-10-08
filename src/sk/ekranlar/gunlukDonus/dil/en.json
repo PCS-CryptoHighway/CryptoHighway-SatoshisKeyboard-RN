@@ -1,0 +1,11 @@
+{
+  "activity.dailyReturn.dayYours": "Day %d is still yours.",
+  "activity.dailyReturn.ready": "Day %d is ready for you.",
+  "activity.dailyReturn.sealed": "Sealed for today — the gate reopens at %@",
+  "activity.dailyReturn.title": "DAILY RETURN",
+  "daily.claimDay": "CLAIM DAY %d",
+  "daily.return.claimed": "Claimed — return tomorrow",
+  "daily.tryAgain": "Try Again",
+  "etiket.ready": "READY",
+  "etiket.tomorrow": "TOMORROW"
+}

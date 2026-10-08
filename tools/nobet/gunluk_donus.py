@@ -204,7 +204,10 @@ kural(re.search(r"<HoloCerceve vurgu=\{amber\}", kr), "D4-holo-turuncu", KART)
 # D5 — sahne CTA
 kural(re.search(r"\{hataMesaji \? \([\s\S]{0,700}?dT\('daily\.tryAgain'\)[\s\S]{0,400}?\) : null\}\s*\{bugun \? \(", sh), "D5-hata-ustte", SAHNE)
 kural(re.search(r"donusToplanabilir\(bugun\) \? \([\s\S]{0,900}?dTf\('daily\.claimDay', bugun\.cycleDay\)[\s\S]{0,600}?\) : donusBaglamaGerekli\(bugun\) \? \(\s*<SkOdulDuvari kaynak=\"daily_return\" ac=\{hesapBaglaAc\} />\s*\) : \(\s*<AlindiSatiri", sh), "D5-sira", SAHNE)
-kural(re.search(r"onPress=\{\(\) => \{\s*his\('light'\);\s*claim\(\);", sh), "D5-claim-light", SAHNE)
+# CLAIM = iOS `LFAPressStyle` + `hapticFeedback()` → ortak `Bas` (varsayılan light; `hisTuru` verilmez).
+claim_bas = re.search(r"<Bas\b[^>]*?testID=\"gunluk-donus-claim\"[^>]*>", sh)
+kural(claim_bas and "onPress={claim}" in claim_bas.group(0) and "hisTuru" not in claim_bas.group(0)
+      and "disabled={tahsilEdiliyor}" in claim_bas.group(0), "D5-claim-light", SAHNE)
 kural(re.search(r"<SkHesapBaglaSheet[\s\S]{0,300}?baglandi=\{[\s\S]{0,160}?fetch\(\)", sh), "D5-sheet-sonra-ev", SAHNE)
 kural(re.search(r"dT\('daily\.return\.claimed'\)", sh), "D5-alindi", SAHNE)
 kural(re.search(r"onPress=\{sahneyiKapat\}", sh), "D5-kapat", SAHNE)
@@ -241,7 +244,7 @@ for k, v in tablolar["tr"].items():
 
 # D8 — elle metin
 for yol, m in ((KART, kr), (SAHNE, sh)):
-    kural(not re.search(r">\s*[A-Za-zÇĞİÖŞÜçğıöşü][^<{]*<", m), "D8-jsx-metin", yol)
+    kural(not re.search(r"(?<![=\-])>\s*[A-Za-zÇĞİÖŞÜçğıöşü][^<{};=]*</", m), "D8-jsx-metin", yol)
 
 if kirmizi:
     print("\n".join(f"   {k}" for k in kirmizi))

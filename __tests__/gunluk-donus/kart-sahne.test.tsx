@@ -39,6 +39,7 @@ import { GunlukDonusSahnesi } from '../../src/sk/ekranlar/gunlukDonus/GunlukDonu
 import { useGunlukDonus } from '../../src/store/gunlukDonusStore';
 import { gunlukDonusEvCoz } from '../../src/services/gunlukDonus/gunlukDonus.service';
 import { fx } from '../../src/sk/fx/fx';
+import { tT } from '../../src/sk/terminal/dil';
 
 beforeAll(async () => {
   await i18next.use(initReactI18next).init({
@@ -89,8 +90,11 @@ const ciz = (el: React.ReactElement) => {
   return agac!;
 };
 const metinler = (a: ReactTestRenderer.ReactTestRenderer) =>
-  a.root.findAll(n => typeof n.type === 'string' && n.type === 'Text').map(n => [].concat(n.props.children).join(''));
+  a.root.findAll(n => (n.type as unknown) === 'Text').map(n => [].concat(n.props.children).join(''));
 const kartBasi = (a: ReactTestRenderer.ReactTestRenderer) => a.root.findByProps({ testID: 'gunluk-donus-karti' });
+/** Basılan HOST tuş (ortak `Bas` sarmalayıcısı değil: his onun `onPress`inde). */
+const tus = (a: ReactTestRenderer.ReactTestRenderer, id: string) =>
+  a.root.find(n => n.props.testID === id && n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.type !== 'View');
 
 describe('Activity kartı', () => {
   it('okunmadı / available:false → sıfır iz; görünüşte ev okunur', async () => {
@@ -118,7 +122,7 @@ describe('Activity kartı', () => {
     useGunlukDonus.setState({ home: ev({ rewardEligible: false }) });
     const a = ciz(<GunlukDonusKarti />);
     const m = metinler(a).join('|');
-    expect(m).toContain(i18next.t('sk.terminal.hata.hesapBagla'));
+    expect(m).toContain(tT('sk.terminal.hata.hesapBagla'));
     expect(m).not.toMatch(/READY|is ready/);
     expect(a.root.findAll(n => n.props.ad === 'person.crop.circle.badge.exclamationmark')).toHaveLength(1);
   });
@@ -156,7 +160,7 @@ describe('sahne CTA (a: yalnız kapatma + CTA)', () => {
     const a = sahne(ev({}));
     expect(metinler(a)).toContain('CLAIM DAY 3');
     expect(a.root.findAll(n => n.props.testID === 'sk-odul-duvari-daily_return')).toHaveLength(0);
-    await act(async () => a.root.findByProps({ testID: 'gunluk-donus-claim' }).props.onPress());
+    await act(async () => tus(a, 'gunluk-donus-claim').props.onPress());
     expect(his).toHaveBeenCalledWith('light');
     expect(mockIstekler).toEqual(['POST /daily-return/claim']);
   });

@@ -1,0 +1,11 @@
+{
+  "activity.dailyReturn.dayYours": "Gün %d hâlâ senin.",
+  "activity.dailyReturn.ready": "Gün %d seni bekliyor.",
+  "activity.dailyReturn.sealed": "Bugünlük mühürlü — kapı %@ saatinde yeniden açılır",
+  "activity.dailyReturn.title": "GÜNLÜK DÖNÜŞ",
+  "daily.claimDay": "GÜN %d'İ AL",
+  "daily.return.claimed": "Toplandı — yarın yine gel",
+  "daily.tryAgain": "Tekrar Dene",
+  "etiket.ready": "HAZIR",
+  "etiket.tomorrow": "YARIN"
+}
