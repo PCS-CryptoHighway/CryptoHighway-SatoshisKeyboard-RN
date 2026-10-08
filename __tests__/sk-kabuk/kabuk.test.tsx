@@ -43,8 +43,9 @@ jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   }),
 }));
 const mockTazele = jest.fn();
+let mockSeri: number | null = 0;
 jest.mock('../../src/sk/kabuk/ustBarOzeti', () => ({
-  useUstBarOzeti: () => ({ avatarUrl: '', para: '-', gold: '-', h2o: '-', seri: 0, okunmamis: 3, bagli: false, cevrimici: 0 }),
+  useUstBarOzeti: () => ({ avatarUrl: '', para: '-', gold: '-', h2o: '-', seri: mockSeri, okunmamis: 3, bagli: false, cevrimici: 0 }),
   useUstBarTazele: () => mockTazele,
 }));
 
@@ -58,6 +59,7 @@ import { ray } from '../../src/sk/kabuk/sozlesme';
 import { cipCizilirMi } from '../../src/sk/kabuk/SkRaySatiri';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
+const SES_12 = '12 day streak';
 const kur = async () => {
   let r!: ReactTestRenderer.ReactTestRenderer;
   await act(async () => {
@@ -90,6 +92,7 @@ beforeEach(async () => {
   });
   useFlagsStore.setState({ kabuk: 'sk' });
   mockTazele.mockClear();
+  mockSeri = 0;
 });
 
 test('kök: beş sekme, üst çubuk, ray, Fun terminali (A-9 kökü; sahte ekran yok)', async () => {
@@ -135,6 +138,31 @@ test('üst çubuk seri sesi: iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346) — ha
   } finally {
     i18n.language = 'en';
   }
+});
+
+test('üst çubuk seri > 0: iOS §9 D7 "🔥 12" — "Day" sözcüğü düşer, sesi `daysVoice` söyler (sk-rn-ustbar-seri)', async () => {
+  mockSeri = 12;
+  const r = await kur();
+  const dugme = r.root.findAll(n => n.props.testID === 'sk-ust-bar-seri' && n.props.accessibilityLabel !== undefined)[0];
+  const yazilar = dugme
+    .findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join(''));
+  expect(yazilar).toContain('12');
+  expect(yazilar).not.toContain('Day');
+  expect(yazilar).not.toContain('DAY ONE');
+  expect(dugme.props.accessibilityLabel).toBe(SES_12);
+});
+
+test('üst çubuk seri okunamadı (null): sayı da DAY ONE da yok, ses "CONNECTING…" (iOS `seri: nil`)', async () => {
+  mockSeri = null;
+  const r = await kur();
+  const dugme = r.root.findAll(n => n.props.testID === 'sk-ust-bar-seri' && n.props.accessibilityLabel !== undefined)[0];
+  const yazilar = dugme
+    .findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join(''))
+    .filter(Boolean);
+  expect(yazilar.some(y => /\d|DAY ONE/.test(y))).toBe(false);
+  expect(dugme.props.accessibilityLabel).toBe('CONNECTING…');
 });
 
 test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yalnız `henuzYok` düşer', async () => {

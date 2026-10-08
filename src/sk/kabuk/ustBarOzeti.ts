@@ -7,12 +7,17 @@
  * anahtarla paylaşılır — beş abonelik BİR istek demektir.
  *
  * ═══ SAHTE SAYI YOK ═══
- * Bakiye okunamıyorsa `-` (iOS `HeaderView` kuralı). H2O'nun BUGÜN KAYNAĞI
- * YOK (M2 IAP) → `-`. Seri: RN 1.3'te `/intel/progress` istemcisi YOK →
- * `0` = `DAY ONE` (iOS `?? 0` kuralının aynısı; A-8 uyanış istemciyi getirir).
+ * Bakiye okunamıyorsa `-` (iOS `HeaderView` kuralı).
+ *   · Seri  ← `GET /intel/progress` (iOS `SKUstBarKoprusu`: `DurustSeri.gosterilecek`
+ *            — kırık seri 0 = `DAY ONE`). Okunamayan seri `null` (iOS `seri: nil`):
+ *            sayı yok, ses "CONNECTING…"; sıfır UYDURULMAZ.
+ *   · H2O   ← `GET /sk/wallet` `balances.h2oCenti` (Server `sk-cuzdan`; G4 başlangıç
+ *            kiti H2O verir). Okunamazsa `-` (modül kapalı · ağ · sakat gövde).
+ * Önceden ikisi sabitti (`seri: 0`, `h2o: '-'`) → oyuncunun gerçek serisi ve
+ * H2O'su hiç çizilmiyordu (sk-rn-ustbar-seri).
  */
 import { useMemo } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useProfile, useWallet } from '../../hook/profile/profile.hook';
 import { useUserItem } from '../../hook/inventory/inventory.hook';
 import { useUnreadCount } from '../../hook/notification.hook';
@@ -21,13 +26,18 @@ import { useAuthStore } from '../../store/authStore';
 import { p1xMetni, seciliParaDili, type ParaDili } from '../para/sanalDolar';
 import { sayiMetni } from '../sayi/sayi';
 import { ITEM_CODES } from '../../constants/items';
+import { apiClient } from '../../services/apiClient';
+import { seriIlerlemesiCoz } from '../ekranlar/ilerleme/tipler';
+import { DurustSeri } from '../ekranlar/ilerleme/kurallar';
+import { cuzdanCoz } from '../paket/sozlesme';
 
 export type SkUstBarOzeti = {
   avatarUrl: string;
   para: string;
   gold: string;
   h2o: string;
-  seri: number;
+  /** Gösterilecek seri; 0 = `DAY ONE`; `null` = okunamadı (iOS `seri: Int?`). */
+  seri: number | null;
   okunmamis: number;
   bagli: boolean;
   cevrimici: number;
@@ -53,29 +63,75 @@ export const paraMetni = (p1x: unknown, dil: ParaDili): string => {
   return m === '—' ? '-' : m;
 };
 
+/**
+ * `GET /intel/progress` gövdesi → gösterilecek seri (iOS `DurustSeri.gosterilecek`).
+ * Sözleşmeye uymayan gövde `null` (okunamadı ≠ sıfır).
+ */
+export const seriDegeri = (govde: unknown, simdi: Date = new Date()): number | null => {
+  const p = seriIlerlemesiCoz(govde);
+  return p ? DurustSeri.gosterilecek(p.currentStreak, p.lastActiveDate, simdi) : null;
+};
+
+/**
+ * `GET /sk/wallet` gövdesi → H2O metni (iOS `SKPaketParasi.metin` H2O kuralı:
+ * centi; tam ise kesirsiz, değilse iki hane; ayraç oyuncunun dili). Okunamazsa `-`.
+ */
+export const h2oMetni = (govde: unknown, dil: ParaDili): string => {
+  const c = cuzdanCoz(govde)?.balances?.h2oCenti;
+  if (c === undefined) return '-';
+  const hane = c % 100 === 0 ? 0 : 2;
+  return sayiMetni(c / 100, dil, { min: hane, max: hane });
+};
+
+type HamYanit = { data?: unknown; error?: unknown };
+
+/** Hata yanıtı fırlatılır: react-query `data` undefined kalır → okunamadı. */
+const govdeOku = async (istek: Promise<HamYanit>): Promise<unknown> => {
+  const y = await istek;
+  if (y.error) throw y.error;
+  return y.data ?? null;
+};
+
+/** Beş dünyanın beş çubuğu bu anahtarları paylaşır — beş abonelik BİR istek. */
+const SERI_ANAHTARI = 'sk-ust-bar-seri';
+const SK_CUZDAN_ANAHTARI = 'sk-ust-bar-sk-cuzdan';
+
 export const useUstBarOzeti = (): SkUstBarOzeti => {
   const { data: profil } = useProfile();
   const { data: cuzdan } = useWallet();
   const { data: gold } = useUserItem(ITEM_CODES.GOLD);
   const { data: okunmamis } = useUnreadCount();
   const { isConnected, onlineCount } = useWebSocket();
+  const uid = useAuthStore(s => s.user?.uid);
+  const { data: ilerleme } = useQuery({
+    queryKey: [SERI_ANAHTARI, uid],
+    queryFn: () => govdeOku(apiClient.get('/intel/progress')),
+    enabled: !!uid,
+    staleTime: 30_000,
+  });
+  const { data: skCuzdan } = useQuery({
+    queryKey: [SK_CUZDAN_ANAHTARI, uid],
+    queryFn: () => govdeOku(apiClient.get('/sk/wallet')),
+    enabled: !!uid,
+    staleTime: 30_000,
+  });
   const dil = seciliParaDili();
   return useMemo(
     () => ({
       avatarUrl: profil?.avatarUrl ?? '',
       para: cuzdan ? paraMetni(cuzdan.usdBalance, dil) : '-',
       gold: gold ? adetMetni((gold as { availableQuantity?: number }).availableQuantity, dil) : '-',
-      h2o: '-',
-      seri: 0,
+      h2o: h2oMetni(skCuzdan, dil),
+      seri: ilerleme === undefined ? null : seriDegeri(ilerleme),
       okunmamis: okunmamis?.count ?? 0,
       bagli: !!isConnected,
       cevrimici: onlineCount ?? 0,
     }),
-    [profil?.avatarUrl, cuzdan, gold, okunmamis?.count, isConnected, onlineCount, dil],
+    [profil?.avatarUrl, cuzdan, gold, skCuzdan, ilerleme, okunmamis?.count, isConnected, onlineCount, dil],
   );
 };
 
-/** Tekrar basış = YENİLE: cüzdan · zil zorla tazelenir (iOS `SKUstBarKoprusu`). */
+/** Tekrar basış = YENİLE: cüzdan · zil · seri zorla tazelenir (iOS `SKUstBarKoprusu`). */
 export const useUstBarTazele = () => {
   const qc = useQueryClient();
   const uid = useAuthStore(s => s.user?.uid);
@@ -83,5 +139,7 @@ export const useUstBarTazele = () => {
     qc.invalidateQueries({ queryKey: ['wallet', uid] });
     qc.invalidateQueries({ queryKey: ['notifications', 'unread-count', uid] });
     qc.invalidateQueries({ queryKey: ['user-item-by-code', uid, ITEM_CODES.GOLD] });
+    qc.invalidateQueries({ queryKey: [SERI_ANAHTARI, uid] });
+    qc.invalidateQueries({ queryKey: [SK_CUZDAN_ANAHTARI, uid] });
   };
 };

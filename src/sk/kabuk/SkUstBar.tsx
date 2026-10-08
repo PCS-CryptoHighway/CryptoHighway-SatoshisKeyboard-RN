@@ -76,19 +76,18 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
           <Pressable
             testID="sk-ust-bar-seri"
             // iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346): "12 day streak" · "Henüz günlük Streak yok, ilk gün".
-            accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}
+            // Okunamayan seri (`null`) sayı da söz de basmaz; ses iOS gibi "CONNECTING…".
+            accessibilityLabel={ozet.seri === null ? skT('sk.m3.durum.soruluyor', 'CONNECTING…') : ZeroLaw.daysVoice(ozet.seri)}
             onPress={() => { his(); git('streakHub'); }}
             style={styles.seri}
           >
             <SkIkon ad="flame.fill" boy={12} renk={r.brandRed} />
-            {ozet.seri > 0 ? (
-              <>
-                <SkYazi rol="satirMetni" renk={r.metin}>{skT('sk.bar.day', 'Day')}</SkYazi>
-                <SkYazi rol="satirMetni" renk={r.metin} mono>{String(ozet.seri)}</SkYazi>
-              </>
-            ) : (
+            {/* iOS §9 D7 (M1-E · E-2): seri > 0'da "Day" sözcüğü DÜŞER (🔥 12); sesi `daysVoice` söyler. */}
+            {ozet.seri !== null && ozet.seri > 0 ? (
+              <SkYazi rol="satirMetni" renk={r.metin} mono>{String(ozet.seri)}</SkYazi>
+            ) : ozet.seri === 0 ? (
               <SkYazi rol="satirMetni" renk={r.metin}>{SifirYasasi.dayOne}</SkYazi>
-            )}
+            ) : null}
           </Pressable>
         </ScrollView>
         <LinearGradient
