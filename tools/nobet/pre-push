@@ -7,6 +7,10 @@ set -uo pipefail
 KOK="$(git rev-parse --show-toplevel 2>/dev/null)"
 [ -n "$KOK" ] && cd "$KOK" || { echo "🔴 PRE-PUSH VAKUM: depo kökü yok"; exit 1; }
 [ -t 0 ] || cat > /dev/null 2>&1 || true
+# git kancayı GIT_DIR (ve worktree'de GIT_INDEX_FILE vb.) dışa aktarılmış koşar; nöbetlerin
+# `git -C ../IOS|../Server show origin/sk:…` okuması o zaman RN deposuna düşer ve sahte 🔴
+# verir (2026-10-08 ölçüldü: refinement/proving + sosyal sözleşme). Kök yukarıda bulundu.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 if [ ! -f tools/nobetler.sh ]; then
   echo "🔴 PRE-PUSH VAKUM: tools/nobetler.sh bu dalda yok — nöbet koşmadan push edilmez."
   echo "   (Dal A-0'dan önce açıldıysa: 'git merge sk' ya da --no-verify ile bilerek geç.)"

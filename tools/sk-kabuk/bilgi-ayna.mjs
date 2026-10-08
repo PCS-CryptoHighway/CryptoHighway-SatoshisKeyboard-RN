@@ -34,7 +34,7 @@ const arg = (ad, varsayilan) => {
 };
 // `SK_AYNA_SERVER` (uyanış aynasıyla aynı değişken): Server dalı `sk`ye birleşmeden önce o worktree'ye eşitle.
 const SERVER = resolve(arg('--server', process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server')), 'src', 'content', 'sk');
-const IOS = resolve(arg('--ios', resolve(KOK, '..', 'IOS')), 'CryptoHighway', 'SK', 'Bilgi');
+const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')), 'CryptoHighway', 'SK', 'Bilgi');
 const HEDEF = resolve(KOK, 'src', 'sk', 'bilgi');
 const DOGRULA = args.includes('--dogrula');
 

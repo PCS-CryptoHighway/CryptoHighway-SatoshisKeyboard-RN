@@ -134,7 +134,13 @@ describe('kod ↔ iOS (ayna.json)', () => {
   });
 
   it('ZERO LAW glifleri ve nötr renkler', () => {
-    expect([SIFIR.henuzDegil, SIFIR.isaretlenmedi]).toEqual([ios.sifir.notYet, ios.sifir.unmarked]);
+    // ZeroLaw durum sözü ekranın dilinde (iOS KARAR 58 b · 61 a); `jest.mock('i18next')` dili taşır.
+    const i18n = jest.requireMock('i18next') as { language: string };
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      expect([SIFIR.henuzDegil, SIFIR.isaretlenmedi]).toEqual([ios.sifir.notYet[dil], ios.sifir.unmarked[dil]]);
+    }
+    i18n.language = 'en';
     expect([CELIK_NOTR, CELIK_KOYU, BANT_YESILI, FIIL_MENEKSE].map(hex)).toEqual([
       ios.renkler.celikNotr,
       ios.renkler.celikKoyu,
@@ -170,7 +176,7 @@ describe('rota kaydı (A-13 kancası)', () => {
 
 // ── Canlı kaynak (depolar yanındaysa) ────────────────────────────────────
 const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '..', 'Server');
-const IOS = path.resolve(KOK, '..', 'IOS');
+const IOS = process.env.SK_IOS_KOK ? path.resolve(process.env.SK_IOS_KOK) : path.resolve(KOK, '..', 'IOS');
 const canli = fs.existsSync(path.join(SERVER, '.git')) && fs.existsSync(path.join(IOS, '.git'));
 const kos = (betik: string) => {
   try {

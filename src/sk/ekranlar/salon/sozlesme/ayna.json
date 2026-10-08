@@ -202,8 +202,14 @@
     },
     "merdivenMantrasi": "A ladder is not a door. Every rung is a room you already earned. — The Reader",
     "sifir": {
-      "notYet": "NOT YET",
-      "unmarked": "UNMARKED"
+      "notYet": {
+        "en": "NOT YET",
+        "tr": "HENÜZ DEĞİL"
+      },
+      "unmarked": {
+        "en": "UNMARKED",
+        "tr": "İŞARETSİZ"
+      }
     },
     "torenGunuAnahtari": "ritual.envelopeDay",
     "renkler": {

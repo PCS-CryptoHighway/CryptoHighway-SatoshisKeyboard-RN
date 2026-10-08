@@ -15,7 +15,9 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
 
-IOS = os.path.join(os.path.dirname(KOK), "IOS", "CryptoHighway", "SK", "Kabuk")
+# `SK_IOS_KOK`: kardeş `../IOS` çalışma ağacı `origin/sk`nin gerisindeyken iOS kökü (mağaza nöbetiyle aynı ad).
+IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
+IOS = os.path.join(IOS_KOK, "CryptoHighway", "SK", "Kabuk")
 if not os.path.isdir(IOS):
     bitir(OLCULEMEDI, "sk_kabuk_sozlesme: IOS reposu yok, iOS ↔ JSON ölçülemedi")
 

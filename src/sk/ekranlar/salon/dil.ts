@@ -38,9 +38,17 @@ export const tamSayi = (n: number): string => {
   return t < 0 ? `-${s}` : s;
 };
 
-// ── ZERO LAW (iOS `ZeroLaw.swift`) — [K] glifleri, çevrilmez ─────────────
+// ── ZERO LAW (iOS `ZeroLaw.swift`) — durum sözü, ekranın dilinde ─────────
+// iOS dil-rol (2026-10-07, KARAR 58 b · 61 a): sözlük bir DURUM SÖZÜDÜR, kazanılmış
+// ad değil → TR'de "HENÜZ DEĞİL" / "İŞARETSİZ". Eski "[K] çevrilmez" notu bu iki
+// KARAR'dan önceydi. Değerler `sozlesme/ayna.json` › `ios.sifir` ile test edilir.
+const durumSozu = (ingilizce: string, turkce: string): string => (skDil() === 'tr' ? turkce : ingilizce);
 export const SIFIR = {
-  isaretlenmedi: 'UNMARKED',
-  henuzDegil: 'NOT YET',
+  get isaretlenmedi(): string {
+    return durumSozu('UNMARKED', 'İŞARETSİZ');
+  },
+  get henuzDegil(): string {
+    return durumSozu('NOT YET', 'HENÜZ DEĞİL');
+  },
   hedefe: (n: number) => `TO ${n}`,
-} as const;
+};

@@ -27,7 +27,7 @@ const arg = (ad, varsayilan) => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : varsayilan;
 };
-const IOS = resolve(arg('--ios', resolve(KOK, '..', 'IOS')));
+const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
 const REF = arg('--ref', 'origin/sk');
 const DOGRULA = args.includes('--dogrula');
 
