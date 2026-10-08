@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Haptik rolü mutasyon koşusu (RN-his-medium, Blok 84, 2026-10-08; elle koşulur, nöbet değil).
+"""Haptik rolü mutasyon koşusu (RN-his-medium Blok 84 + RN-his-light Blok 86, 2026-10-08; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi
@@ -26,6 +26,15 @@ FX = "src/sk/fx/fx.ts"
 LK = "src/sk/piyasa/LaunchKartlari.tsx"
 MA = "src/sk/piyasa/ManipulationEkrani.tsx"
 LO = "src/components/Sheet/LoadoutBody.tsx"
+LH = "src/hook/LFA/lfa.hook.ts"
+SH = "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx"
+MK = "src/sk/piyasa/ManipKartlari.tsx"
+UP = "src/sk/uyanis/ekran/parcalar.tsx"
+AD = "src/sk/ekranlar/magaza/AbonelikDurumuEkrani.tsx"
+OM = "src/hook/iap/odemeMerkezi.ts"
+ON = "src/components/LFA/OnegetsuIndicator.tsx"
+OP = "src/sk/ekranlar/lonca/orders/parcalar.tsx"
+CO = "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts"
 
 NOBET = [sys.executable, "tools/nobet/his_rol.py"]
 JEST = ["node_modules/.bin/jest", "--ci", "--silent", "__tests__/his-rol"]
@@ -48,12 +57,36 @@ M = [
      "      fx.his('medium');\n      set({ talepSuruyor: false, talepHatasi: sonuc.hata });\n      return false;", ["nobet", "jest"]),
     ("I4 seri talep başarısı success", ST, "fx.sistem('success', 'medium');", "fx.his('success');", ["nobet", "jest"]),
     ("I5 günlük tahsil hatası haptiksiz", DU, "      fx.sistem('error', 'uyari'); // iOS DailyChallengeViewModel: play(.error, haptic: .warning)\n", "", ["nobet"]),
-    ("F1 hata tek rigid (80 ms ikincisi yok)", FX, "        }, 80);", "        }, 0);", ["nobet", "jest"]),
+    ("F1 hata tek rigid (80 ms ikincisi yok)", FX, "trigger('rigid', HAPTIK_AYAR);\n          } catch {}\n        }, 80);",
+     "trigger('rigid', HAPTIK_AYAR);\n          } catch {}\n        }, 0);", ["nobet", "jest"]),
     ("F2 rigid kütüphanede heavy", FX, "  rigid: 'rigid',", "  rigid: 'impactHeavy',", ["jest"]),
     ("P1 launch BUY medium", LK, "ok && his('success')); // iOS SKLaunchDetayi", "ok && his('medium')); // iOS SKLaunchDetayi", ["nobet"]),
     ("P2 balina alarmı haptiği geri", MA, "  }, [depo]);\n\n  return (",
      "  }, [depo]);\n  useEffect(() => {\n    require('../kabuk/his').his('medium');\n  }, [secili]);\n\n  return (", ["nobet"]),
-    ("C1 LFA çıkarma medium", LO, "fx.his('rigid');", "fx.his('medium');", ["nobet"]),
+    ("C1 LFA çıkarma medium", LH, "fx.eylem('unequip', 'rigid');", "fx.eylem('unequip', 'medium');", ["nobet", "jest"]),
+    # ── Blok 86 · light / argümansız (iOS 7ffed752) ──
+    ("L1 kuşanma başarısı tek success", LH, "fx.his('agirBasari');", "fx.his('success');", ["nobet", "jest"]),
+    ("L2 Standard kuşanma light", FX, "STANDARD: ['equip', 'medium'],", "STANDARD: ['equip', 'light'],", ["nobet", "jest"]),
+    ("L3 agirBasari ikinci vuruş hemen", FX, "trigger('notificationSuccess', HAPTIK_AYAR);\n          } catch {}\n        }, 80);",
+     "trigger('notificationSuccess', HAPTIK_AYAR);\n          } catch {}\n        }, 0);", ["nobet", "jest"]),
+    ("L4 kimlik sting'i ters", FX, "if (itemCode && KIMLIK_KODLARI.has(itemCode)) {", "if (itemCode && !KIMLIK_KODLARI.has(itemCode)) {", ["jest"]),
+    ("L5 StreakHub ilk okumayı atlar", SH, "const onceki = useRef(ham);", "const onceki = useRef<number | undefined>(undefined);", ["nobet", "jest"]),
+    ("L6 sezon geri tuşu haptiği geri", SP, "// iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView \"his:[YOK] — GERİ\").",
+     "his('light');", ["nobet"]),
+    ("L7 manip enstrüman seçimi light", MK, "his('secim');\n                sec(e.id);", "his('light');\n                sec(e.id);", ["nobet"]),
+    ("L8 push anahtarı light'a döner", BA, 'testID="ayar-bildirim-push"\n              hisAcik={null}', 'testID="ayar-bildirim-push"', ["nobet"]),
+    ("L9 izinli push açılışı haptiksiz", BA, "      his('success'); // iOS: yalnız izin VAR + ON geçişinde", "      // iOS: yalnız izin VAR + ON geçişinde", ["nobet"]),
+    ("L10 sessiz düğme sabit light", UP, "if (hisTuru) fx.his(hisTuru);", "fx.his('light');", ["nobet", "jest"]),
+    ("L11 abonelik planlar light", AD, 'testID="abonelik-durumu-planlar" hisTuru="medium" ', 'testID="abonelik-durumu-planlar" ', ["nobet"]),
+    ("L12 IAP teslimi haptiksiz", OM, "fx.eylem('win', 'success');", "fx.eylem('win');", ["nobet"]),
+    ("L13 Onegetsu 800 ms titreşimi geri", ON, "      fx.his('heavy');\n",
+     "      fx.his('heavy');\n      setInterval(() => {\n        fx.his('light');\n      }, 800);\n", ["nobet"]),
+    ("L14 Order zafer töreni haptiksiz", OP, "useEffect(() => {\n    his('heavy');\n  }, []);", "useEffect(() => {}, []);", ["nobet"]),
+    ("L15 günlük tahsil reddi haptiksiz", DU, "fx.sistem('dismiss', 'light');", "fx.sistem('dismiss');", ["nobet", "jest"]),
+    ("L16 emir kaldıraç deseni geri", CO, "fx.his('light'); // iOS CustomButton: hapticFeedback() (kaldıraç deseni iOS'ta yok)",
+     "fx.titresim([0, 10, 8, 18]);", ["nobet"]),
+    ("L17 kuşanma gövdesine his girdisi sızar", LH, "mutationFn: ({ userItemId, slot }: EsyaKusanma) =>\n      equipItem(uid!, { userItemId, slot, gameSlug: 'lfa' }),",
+     "mutationFn: (g: EsyaKusanma) =>\n      equipItem(uid!, { ...g, gameSlug: 'lfa' }),", ["nobet", "jest"]),
 ]
 
 DENETCI = {"nobet": NOBET, "jest": JEST}
