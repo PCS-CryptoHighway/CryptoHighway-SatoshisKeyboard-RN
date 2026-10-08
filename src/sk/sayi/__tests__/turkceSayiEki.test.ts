@@ -83,8 +83,18 @@ const TABLO: Iddia[] = [
   ["%d'xyz", [3], "3'xyz"],
 ];
 
+/** RN ekleri (iOS tablosunun dışında; mutasyon E7 "yüzler bin okunur" iOS tablosunda yaşıyordu — yüzlük sayı yoktu). */
+const RN_EK: Iddia[] = [
+    ["GÜN %d'İ AL", [100], "GÜN 100'Ü AL"],
+    ["GÜN %d'İ AL", [300], "GÜN 300'Ü AL"],
+    ["Tier %d'ye Ulaşıldı", [2000], "Tier 2000'e Ulaşıldı"],
+];
+
 describe('TR sayı eki — iOS tablosu', () => {
   it.each(TABLO)('%s %j → %s', (sablon, args, beklenen, dil = 'tr') => {
+    expect(sayiEkiBicimle(sablon, args, dil)).toBe(beklenen);
+  });
+  it.each(RN_EK)('RN: %s %j → %s', (sablon, args, beklenen, dil = 'tr') => {
     expect(sayiEkiBicimle(sablon, args, dil)).toBe(beklenen);
   });
   it('çoğul yolu: biçim nesnesi bozulmasın diye ek biçimlenmiş metinde düzeltilir', () => {
