@@ -1696,14 +1696,6 @@
       "failBody": "Ödülün olduğu yerde duruyor — hak kaybolmadı. Az sonra yeniden dene."
     }
   },
-  "etiket": {
-    "done": "BİTTİ"
-  },
-  "guest": {
-    "claim": {
-      "gateTitle": "Kayıt bir isim taşımalı"
-    }
-  },
   "ilerleme.streak.etiket": "DAILY STREAK",
   "ilerleme.streak.gun": "Gün %d",
   "ilerleme.cumle.tutuldu": "Bugün tutuldu. Yarının ilk pozisyonu %d gold öder.",
@@ -1734,5 +1726,13 @@
   "ilerleme.hata.gunKapandi": "O gün bitti. Yarının hakkı sıfırlanınca açılır.",
   "ilerleme.hata.oynanmadi": "Önce bugün bir kez oyna.",
   "ilerleme.hata.zatenAlindi": "Bugün zaten alındı.",
-  "ilerleme.hata.ulasilamadi": "Sunucuya ulaşılamadı."
+  "ilerleme.hata.ulasilamadi": "Sunucuya ulaşılamadı.",
+  "etiket": {
+    "done": "BİTTİ"
+  },
+  "guest": {
+    "claim": {
+      "gateTitle": "Kayıt bir isim taşımalı"
+    }
+  }
 }

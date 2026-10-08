@@ -361,7 +361,7 @@ test('D-a çekmece metni: EN STREAK · DAILY QUESTS — TR STREAK · GÜNLÜK G�
   }
 });
 
-test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; Streak Hub boş kök değil', async () => {
+test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; STREAK → gerçek Streak Hub', async () => {
   // Kuyruk a8: RN Activity'de görev şeridi doğdu (`ekranlar/gorev/rotalar.ts`); eski "dürüst boş kök"
   // (görev şeridi yok) hükmü bilerek değişti. Taban kaydı yerinde (eksiltme yok).
   // `sonOkuma` taze: çekmece açılışındaki `fetchIfStale` bu testte ağa gitmez.

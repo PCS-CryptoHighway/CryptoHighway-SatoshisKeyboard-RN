@@ -1696,14 +1696,6 @@
       "failBody": "Your reward stands untouched — the claim holds. Try again in a moment."
     }
   },
-  "etiket": {
-    "done": "DONE"
-  },
-  "guest": {
-    "claim": {
-      "gateTitle": "The record must carry a name"
-    }
-  },
   "ilerleme.streak.etiket": "DAILY STREAK",
   "ilerleme.streak.gun": "Day %d",
   "ilerleme.cumle.tutuldu": "Kept today. Tomorrow's first position pays %d gold.",
@@ -1734,5 +1726,13 @@
   "ilerleme.hata.gunKapandi": "That day is over. Tomorrow's claim opens at the reset.",
   "ilerleme.hata.oynanmadi": "Play once today first.",
   "ilerleme.hata.zatenAlindi": "Already claimed today.",
-  "ilerleme.hata.ulasilamadi": "Could not reach the server."
+  "ilerleme.hata.ulasilamadi": "Could not reach the server.",
+  "etiket": {
+    "done": "DONE"
+  },
+  "guest": {
+    "claim": {
+      "gateTitle": "The record must carry a name"
+    }
+  }
 }
