@@ -27,7 +27,6 @@ import { SlashFXContainer } from '../../components/LFA/SlashFX';
 import QuestStrip from './components/QuestStrip';
 import { QUEST_CIPASI } from '../../store/questStore';
 import GunlukDonusKarti from './components/GunlukDonusKarti';
-import { GunlukDonusSahnesi } from '../../sk/ekranlar/gunlukDonus/GunlukDonusSahnesi';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
@@ -146,8 +145,7 @@ const ActivityScreen: React.FC = () => {
 
       {/* ── Slash FX ─────────────────────────────────────── */}
       <SlashFXContainer />
-      {/* Daily Return sahnesi (dilim a: kapatma + CTA; tek giriş kart — b köke taşır). */}
-      <GunlukDonusSahnesi />
+      {/* Daily Return sahnesi kökte (`GunlukDonusKoku`, Blok 115); kart yalnız sunum ister. */}
     </View>
   );
 };

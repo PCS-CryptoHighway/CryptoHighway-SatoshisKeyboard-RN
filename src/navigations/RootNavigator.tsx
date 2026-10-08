@@ -5,6 +5,7 @@ import AuthNavigator from './AuthNavigator';
 import MainNavigator from './MainNavigator';
 import SkNavigator from './SkNavigator';
 import { SkYeniKabukKarti } from '../sk/kabuk/SkYeniKabukKarti';
+import { GunlukDonusKoku } from '../sk/ekranlar/gunlukDonus/GunlukDonusKoku';
 import { useFlagsStore } from '../store/flagsStore';
 import { useAuthStore } from '../store/authStore';
 import { useAppStore } from '../store/appStore';
@@ -149,6 +150,8 @@ export default function RootNavigator() {
       {/* A-10 · anahtarın üçüncü yeri: 2.0'ın ilk açılış kartı, iki kökün de
           ÜSTÜNDE (kart hangi kabukta olursa olsun bir kez sorar). */}
       {isAuthenticated && !isAdminMode && <SkYeniKabukKarti />}
+      {/* Daily Return sahnesi kökte, iki kabukta (iOS MainTabView + SKKokKatmani) — Blok 115. */}
+      {isAuthenticated && !isAdminMode && <GunlukDonusKoku />}
     </React.Fragment>
   );
 }
