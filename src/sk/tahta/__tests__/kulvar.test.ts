@@ -111,6 +111,7 @@ describe('ödül hücresi YALNIZ sunucunun `reward`ı (iOS `SKTahtaOdulu.metin`)
 
   it('Fun kulvarı H2O · gold iki hane; ikisi 0 ya da ödül yoksa hücre YOK', () => {
     expect(odulMetni({ key: 0, h2o: 2.5, gold: 1.25 }, 'en')).toBe('2.50 H2O · 1.25 gold');
+    expect(odulMetni({ key: 0, h2o: 2.5, gold: 0 }, 'en')).toBe('2.50 H2O · 0.00 gold');
     mockDil.language = 'tr';
     expect(odulMetni({ key: 0, h2o: 2.5, gold: 1.25 }, 'tr')).toBe('2,50 H2O · 1,25 gold');
     expect(odulMetni({ key: 0, h2o: 0, gold: 0 }, 'tr')).toBeNull();
