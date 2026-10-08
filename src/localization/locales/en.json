@@ -621,12 +621,10 @@
       "allTime": "All Time"
     },
     "game": {
+      "lfa": "LFA",
       "market": "Market",
-      "mergefall": "MergeFall",
-      "wallet": "Wallet",
-      "fightarena": "FightArena",
-      "minerift": "MineRift",
-      "lfa": "LFA"
+      "streak": "Streak",
+      "mindleague": "Mind League"
     },
     "table": {
       "rank": "Rank",

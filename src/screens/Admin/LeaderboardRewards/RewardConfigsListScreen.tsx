@@ -161,7 +161,7 @@ const RewardConfigsListScreen = () => {
           { title: 'Reward Configs', body: 'Each config maps a leaderboard + period combination to reward tiers.' },
           { title: 'Tiers', body: 'Tiers define rank ranges (e.g. 1-3, 4-10) and what rewards each range receives.' },
           { title: 'Active vs Inactive', body: 'Only active configs are used for automatic reward distribution. Inactive configs are preserved but skipped.' },
-          { title: 'One Per Combo', body: 'Only one config can exist per leaderboard + period combination (e.g. minerift + DAILY).' },
+          { title: 'One Per Combo', body: 'Only one config can exist per leaderboard + period combination (e.g. lfa + DAILY).' },
         ]}
       />
 

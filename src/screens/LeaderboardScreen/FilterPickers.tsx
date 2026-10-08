@@ -9,6 +9,7 @@ import {
   LeaderboardPeriod,
   LeaderboardTitle,
 } from '../../services/leaderboard/leaderboard.types';
+import { OYUNCU_TAHTALARI } from '../../services/leaderboard/tahtalar';
 
 interface FilterPickersProps {
   selectedRange: LeaderboardPeriod;
@@ -18,11 +19,8 @@ interface FilterPickersProps {
   onGameChange: (game: LeaderboardTitle) => void;
 }
 
-const GAME_OPTIONS: LeaderboardTitle[] = [
-  'lfa',
-  'market',
-  'wallet',
-];
+// iOS `LBModule` sırası (KARAR 73) — tek kaynak `services/leaderboard/tahtalar.ts`.
+export const GAME_OPTIONS = OYUNCU_TAHTALARI;
 
 const periodLabelKey = (period: LeaderboardPeriod) => {
   switch (period) {
@@ -55,13 +53,10 @@ const FilterPickers = ({
 
   const normalizedRangeOptions = useMemo<LeaderboardPeriod[]>(() => {
     const unique = Array.from(new Set(rangeOptions)) as LeaderboardPeriod[];
-    if (selectedGame === 'wallet') {
-      return ['ALL_TIME'];
-    }
     return unique.length
       ? unique
-      : (['DAILY', 'WEEKLY', 'MOUNTHLY'] as LeaderboardPeriod[]);
-  }, [rangeOptions, selectedGame]);
+      : (['DAILY', 'WEEKLY', 'MONTHLY'] as LeaderboardPeriod[]);
+  }, [rangeOptions]);
 
   const handleSelectRange = useCallback(
     (option: LeaderboardPeriod) => {

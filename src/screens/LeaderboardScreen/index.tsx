@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 import useStyles from './styles';
 import FilterPickers from './FilterPickers';
@@ -13,8 +13,9 @@ import { useAppNavigation } from '../../hooks/useAppNavigation';
 import Spacer from '../../components/Spacer';
 import { verticalScale } from '../../utils/metrics';
 
-const DEFAULT_TITLE: LeaderboardTitle = 'wallet';
+const DEFAULT_TITLE: LeaderboardTitle = 'lfa';
 const DEFAULT_PERIOD: LeaderboardPeriod = 'ALL_TIME';
+const PERIOD_OPTIONS: LeaderboardPeriod[] = ['DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME'];
 
 const LeaderboardScreen = () => {
   const styles = useStyles();
@@ -25,18 +26,8 @@ const LeaderboardScreen = () => {
   const [selectedPeriod, setSelectedPeriod] =
     useState<LeaderboardPeriod>(DEFAULT_PERIOD);
 
-  const allowedPeriods = useMemo<LeaderboardPeriod[]>(() => {
-    if (selectedTitle === 'wallet') {
-      return ['ALL_TIME'];
-    }
-    return ['DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME'];
-  }, [selectedTitle]);
-
   const handleGameChange = (nextTitle: LeaderboardTitle) => {
     setSelectedTitle(nextTitle);
-    if (nextTitle === 'wallet') {
-      setSelectedPeriod('ALL_TIME');
-    }
   };
 
   const handleRangeChange = (nextPeriod: LeaderboardPeriod) => {
@@ -52,7 +43,7 @@ const LeaderboardScreen = () => {
       <FilterPickers
         selectedRange={selectedPeriod}
         selectedGame={selectedTitle}
-        rangeOptions={allowedPeriods}
+        rangeOptions={PERIOD_OPTIONS}
         onRangeChange={handleRangeChange}
         onGameChange={handleGameChange}
       />

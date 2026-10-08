@@ -13,6 +13,7 @@ import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { triggerManualDistribution } from '../../../services/admin/leaderboardManagement/leaderboardManagement.service';
 import { LeaderboardPeriodType } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
+import { ODUL_TAHTA_SECENEKLERI } from './tahtaSecenekleri';
 import {
   AdminHeader,
   HeroCard,
@@ -28,13 +29,8 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 
-const LEADERBOARD_OPTIONS = [
-  { id: 'minerift', title: 'MineRift', subtitle: 'Mining game leaderboard.' },
-  { id: 'fightarena', title: 'Fight Arena', subtitle: 'PvP combat leaderboard.' },
-  { id: 'mergefall', title: 'MergeFall', subtitle: 'Merge puzzle leaderboard.' },
-  { id: 'market', title: 'Market', subtitle: 'Trading PnL leaderboard.' },
-  { id: 'lfa', title: 'LFA', subtitle: 'LFA game leaderboard.' },
-];
+// Tek kaynak: oyuncu tahtaları ∩ sunucunun ödül dağıtabildiği tahtalar (Blok 42).
+const LEADERBOARD_OPTIONS = ODUL_TAHTA_SECENEKLERI;
 
 const PERIOD_OPTIONS = [
   { id: 'DAILY', title: 'Daily', subtitle: 'Distribute for a daily period.' },

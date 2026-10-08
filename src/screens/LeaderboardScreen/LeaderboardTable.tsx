@@ -22,9 +22,9 @@ import {
 import { useLeaderboard } from '../../hook/leaderboard/leaderboard.hook';
 import { useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatNumberShort } from '../../utils/price';
 import { IMAGES } from '../../constants/images';
-import { seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
+import { kisaSayiMetni, seciliParaDili, yuzdeSabit } from '../../sk/sayi/sayi';
+import { SifirYasasi } from '../../sk/sifir/sifir';
 
 type LeaderboardTableProps = {
   title: LeaderboardTitle;
@@ -48,31 +48,32 @@ const getRankImage = (rank: number) => {
   }
 };
 
+/**
+ * iOS `LeaderBoardListView.skorMetni` aynası — tahta başına tek biçim.
+ * market: PnL yüzdesi, 0 gerçek değerdir ve kalır · mindleague: duruş sayısı,
+ * taban 1 (`TrueMind.floor1`; ZeroLaw değil) · lfa (combo) · streak (gün):
+ * kısa sayı, sıfırda ZeroLaw sözü (`count(formatted:)`).
+ */
+export const skorMetni = (score: string, title: LeaderboardTitle): string => {
+  const dil = seciliParaDili();
+  const numValue = parseFloat(score);
+  switch (title) {
+    case 'market':
+      return isNaN(numValue) ? score : yuzdeSabit(numValue, dil);
+    case 'mindleague': {
+      const rakam = parseInt(score.replace(/[^0-9]/g, ''), 10);
+      return String(Math.max(1, isNaN(rakam) ? 1 : rakam));
+    }
+    case 'lfa':
+    case 'streak':
+      return SifirYasasi.countFormatted(isNaN(numValue) ? score : kisaSayiMetni(numValue, dil));
+  }
+};
+
 const formatScore = (
   item: LeaderboardEntry | LFALeaderboardEntry,
   title: LeaderboardTitle,
-): string => {
-  const score = item.score;
-  const numValue = parseFloat(score);
-
-  if (isNaN(numValue)) return score;
-
-  if (title === 'market') {
-    return yuzdeSabit(numValue, seciliParaDili());
-  }
-
-  if (title === 'wallet') {
-    const formatted = formatNumberShort(numValue);
-    return `$${formatted}`;
-  }
-
-  if (title === 'lfa') {
-    // LFA için score = combo, sadece formatla
-    return formatNumberShort(numValue);
-  }
-
-  return score;
-};
+): string => skorMetni(item.score, title);
 
 const LeaderboardTable = ({ title, period }: LeaderboardTableProps) => {
   const r = useRenk();
