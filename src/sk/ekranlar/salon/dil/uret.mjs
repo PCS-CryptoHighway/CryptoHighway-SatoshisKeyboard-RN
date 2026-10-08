@@ -29,7 +29,8 @@ const arg = (ad, varsayilan) => {
   return i >= 0 ? args[i + 1] : varsayilan;
 };
 const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
-const REF = arg('--ref', 'origin/sk');
+// `SK_IOS_REF` (sefer nöbetiyle aynı ad): iOS dalı `sk`ye inmeden o commit'e eşitlenir.
+const REF = arg('--ref', process.env.SK_IOS_REF || 'origin/sk');
 const DOGRULA = args.includes('--dogrula');
 
 /** Salonun iOS'tan aldığı anahtar aileleri (kabuğun `sk.*`i `skT` ile kabuktan okunur). */

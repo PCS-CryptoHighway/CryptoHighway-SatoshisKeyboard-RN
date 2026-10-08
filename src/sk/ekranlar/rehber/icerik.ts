@@ -336,8 +336,8 @@ const nokta = (ikon: string, renk: RenkAdi, metin: Metin): OnboardingNoktasi => 
 export const ONBOARDING = {
   sayfaSayisi: 5,
   atla: A('common.skip'),
-  /** `GradientButton(title:)` → `LocalizedStringKey`: "Next" anahtarsız → birebir. */
-  ileri: 'Next',
+  /** `GradientButton(title: AppLocale.t("etiket.next"))` (iOS d4cba18f; EN Next · TR İleri). */
+  ileri: A('etiket.next'),
   basla: A('Get Started'),
   hosgeldin: {
     ust: A('onboarding.s1.eyebrow'),
