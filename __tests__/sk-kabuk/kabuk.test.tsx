@@ -124,6 +124,19 @@ test('üst çubuk seri 0: EN "DAY ONE" · TR "İLK GÜN" — durum sözü ekran�
   }
 });
 
+test('üst çubuk seri sesi: iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346) — ham sayı/söz değil, ekranın dilinde (RN-tr-bicim)', async () => {
+  const ses = (r: ReactTestRenderer.ReactTestRenderer) =>
+    r.root.findAll(n => n.props.testID === 'sk-ust-bar-seri' && n.props.accessibilityLabel !== undefined)[0]?.props.accessibilityLabel;
+  expect(ses(await kur())).toBe('No day streak yet, day one');
+  const i18n = jest.requireMock('i18next') as { language: string };
+  i18n.language = 'tr';
+  try {
+    expect(ses(await kur())).toBe('Henüz günlük Streak yok, ilk gün');
+  } finally {
+    i18n.language = 'en';
+  }
+});
+
 test('D7 (sk-kabuk2): her `yol` çipi çizilir — ekranı yoksa boş köke; yalnız `henuzYok` düşer', async () => {
   const r = await kur();
   expect(var_(r, 'sk-cip-TERMINAL')).toBe(true);

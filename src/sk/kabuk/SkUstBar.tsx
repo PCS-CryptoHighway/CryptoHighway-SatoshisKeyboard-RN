@@ -20,6 +20,7 @@ import { useSkDurum } from './durum';
 import { useUstBarOzeti, type SkUstBarOzeti } from './ustBarOzeti';
 import { yolYurut } from './yol';
 import { SifirYasasi } from '../sifir/sifir';
+import { ZeroLaw } from '../ekranlar/ilerleme/kurallar';
 import type { SkDunyaAdi } from './sozlesme';
 
 export const UST_BAR_YUKSEKLIGI = 48;
@@ -73,7 +74,9 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
           <Deger metin={ozet.gold} etiket={skT('sk.birim.gold', 'gold')} renk={r.metin} onPress={() => git('wallet')} />
           <Deger metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />
           <Pressable
-            accessibilityLabel={ozet.seri > 0 ? `${ozet.seri}` : SifirYasasi.dayOne}
+            testID="sk-ust-bar-seri"
+            // iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346): "12 day streak" · "Henüz günlük Streak yok, ilk gün".
+            accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}
             onPress={() => { his(); git('streakHub'); }}
             style={styles.seri}
           >
