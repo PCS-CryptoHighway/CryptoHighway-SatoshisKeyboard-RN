@@ -66,7 +66,7 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
           <Text
             style={[styles.titleLabel, { color: r('metin', K.white2) }]}
           >
-            Current Market
+            {t('signal.currentMarket')}
           </Text>
           <Text style={[styles.titleEquals, { color: r('solukIkincil', K.white40) }]}>
             {' = '}
@@ -102,7 +102,7 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
         >
           <MacroEnvironmentBar
             value={parseFloat(signal.currentMarket) || 0}
-            label={'Macro\nEnvironment'}
+            label={t('signal.macroEnvironment')}
           />
         </View>
 
@@ -119,7 +119,7 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
             Long
           </Text>
           <Text style={[styles.cardSubtitle, { color: r('solukIkincil', K.white40) }]}>
-            Trend Probability Indicator
+            {t('signal.trendProbabilityIndicator')}
           </Text>
 
 
@@ -134,7 +134,9 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
                   ? r('kazanc', K.pnlPositive)
                   : r('zarar', K.error)
               }
-              stateLabel={isLtpiPositive ? 'Positive' : 'Negative'}
+              stateLabel={
+                isLtpiPositive ? t('signal.positive') : t('signal.negative')
+              }
               bottomLeftLabel="BEAR"
               bottomRightLabel="BULL"
             />
@@ -151,10 +153,10 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
           <Text
             style={[styles.cardTitle, { color: r('metin', K.white2) }]}
           >
-            Medium
+            {t('signal.mediumLabel')}
           </Text>
           <Text style={[styles.cardSubtitle, { color: r('solukIkincil', K.white40) }]}>
-            Trend Probability Indicator
+            {t('signal.trendProbabilityIndicator')}
           </Text>
 
 
@@ -169,9 +171,11 @@ const CurrentMarket = memo(({ signal }: CurrentMarketProps) => {
                   ? r('kazanc', K.pnlPositive)
                   : r('zarar', K.error)
               }
-              stateLabel={isMtpiPositive ? 'Positive' : 'Negative'}
-              bottomLeftLabel="DOWN"
-              bottomRightLabel="UP"
+              stateLabel={
+                isMtpiPositive ? t('signal.positive') : t('signal.negative')
+              }
+              bottomLeftLabel={t('signal.down')}
+              bottomRightLabel={t('signal.up')}
             />
           </View>
         </View>

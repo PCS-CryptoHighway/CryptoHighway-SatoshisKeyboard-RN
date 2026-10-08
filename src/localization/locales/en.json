@@ -414,10 +414,58 @@
     },
     "placeholder": {
       "mode": "Pro Mode"
+    },
+    "signal": {
+      "statusOpen": "OPEN",
+      "statusClosed": "CLOSED",
+      "cash": "CASH",
+      "preset7d": "7d",
+      "preset30d": "30d",
+      "preset90d": "90d"
     }
   },
   "terminalPro": {
-    "detailTitle": "Trade Pair Detail"
+    "detailTitle": "Trade Pair Detail",
+    "volumeLabel": "Vol: {{value}}",
+    "noResults": "No Results Found",
+    "noResultsHint": "Try searching for a different pair.",
+    "noPairsTitle": "No Trading Pairs",
+    "noPairsHint": "No trading pairs available yet.",
+    "depthChart": "Depth Chart",
+    "marketDepth": "Market Depth",
+    "buySideCaps": "BUY SIDE",
+    "sellSideCaps": "SELL SIDE",
+    "buySide": "Buy Side",
+    "sellSide": "Sell Side",
+    "openOrders": "Open Orders",
+    "availableQty": "Available Qty",
+    "totalVolume": "Total Volume",
+    "change24h": "24h Change",
+    "volume24h": "24h Volume",
+    "high24h": "24h High",
+    "low24h": "24h Low",
+    "change24hMarket": "24h Change • {{quote}} Market",
+    "lastPrice": "Last Price",
+    "bestBid": "Best Bid",
+    "bestAsk": "Best Ask",
+    "orderBook": "Order Book",
+    "qty": "Qty",
+    "bidPrice": "Bid Price",
+    "askPrice": "Ask Price",
+    "bidShort": "Bid",
+    "askShort": "Ask",
+    "noBids": "No bids",
+    "noAsks": "No asks",
+    "loadingOrderBook": "Loading order book...",
+    "spread": "Spread:",
+    "selectPair": "Select Pair",
+    "tapToChoose": "Tap to choose",
+    "tapToChoosePair": "Tap to choose a trading pair",
+    "change": "Change",
+    "selectTradingPair": "Select Trading Pair",
+    "searchPairs": "Search pairs...",
+    "noPairsFound": "No pairs found",
+    "noTradingPairs": "No trading pairs available"
   },
   "linkSolanaWallet": {
     "title": "Connect your Solana wallet",
@@ -450,7 +498,21 @@
   "action": {
     "short": "S",
     "long": "L",
-    "text": "Action"
+    "text": "Action",
+    "errors": {
+      "selectPair": "Please select a trading pair first",
+      "enterQuantity": "Please enter a quantity",
+      "validLimitPrice": "Please set a valid limit price",
+      "setExpiry": "Please set order expiry",
+      "limitOrderFailed": "Failed to create limit order"
+    },
+    "limitOrderCreated": "Limit order created: {{side}} {{quantity}} {{name}} @ {{price}} until {{expiry}}",
+    "boughtSuccess": "Successfully bought {{quantity}} {{name}}",
+    "soldSuccess": "Successfully sold {{quantity}} {{name}}",
+    "sideBuy": "BUY",
+    "sideSell": "SELL",
+    "sell": "Sell",
+    "calculating": "Calculating..."
   },
   "orderCard": {
     "limit": "Limit",
@@ -471,7 +533,8 @@
     "item": {
       "buy": "Buy",
       "expired": "Expired",
-      "endsIn": "Ends in"
+      "endsIn": "Ends in",
+      "buyCaps": "BUY"
     },
     "topup": {
       "buy": "Buy",
@@ -489,7 +552,8 @@
       "capReached": "Come back tomorrow"
     },
     "empty": "No items available right now.",
-    "iapNotReady": "Store connection is initializing. Purchases will be available shortly."
+    "iapNotReady": "Store connection is initializing. Purchases will be available shortly.",
+    "searchItems": "Search items..."
   },
   "trades": {
     "filter": {
@@ -798,8 +862,19 @@
       "title": "Leaderboard",
       "streak": "Streak",
       "executions": "Executions",
-      "yourRank": "Your Rank"
-    }
+      "yourRank": "Your Rank",
+      "anonymous": "Anonymous"
+    },
+    "macroEnvironment": "Macro\nEnvironment",
+    "trendProbabilityIndicator": "Trend Probability Indicator",
+    "mediumLabel": "Medium",
+    "positive": "Positive",
+    "negative": "Negative",
+    "down": "DOWN",
+    "up": "UP",
+    "truePosition": "True Position",
+    "spotAsset": "Spot ${{symbol}}",
+    "cashZero": "Cash $0"
   },
   "lfa": {
     "screen": {

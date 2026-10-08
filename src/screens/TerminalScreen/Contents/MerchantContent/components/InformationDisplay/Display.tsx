@@ -1,4 +1,5 @@
 import { View, StyleSheet, Image, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
 import { useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
@@ -10,6 +11,7 @@ import {
 import { useMemo } from 'react';
 
 const Display = () => {
+  const { t } = useTranslation();
   const r = useRenk();
   const color = r('metin', K.white2);
 
@@ -92,7 +94,7 @@ const Display = () => {
       {/* Gold Equivalent - Sub Display */}
       <Text style={[styles.quoteAmountText, { color: r('amber', K.secondary) }]}>
         {isQuoteLoading
-          ? 'Calculating...'
+          ? t('action.calculating')
           : quantity === 0
           ? '≈ 0.00 Gold'
           : `≈ ${goldEquivalent.toLocaleString('en-US', {

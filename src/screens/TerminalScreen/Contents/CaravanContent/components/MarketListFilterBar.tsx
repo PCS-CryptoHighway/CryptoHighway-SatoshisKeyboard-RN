@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Pressable,
   Text,
@@ -26,8 +27,8 @@ type MarketListFilterBarProps = {
   onSearchChange: (query: string) => void;
 };
 
-const CATEGORIES: { key: MarketCategory; label: string }[] = [
-  { key: 'all', label: 'All' },
+const CATEGORIES: { key: MarketCategory; label?: string }[] = [
+  { key: 'all' },
   { key: 'lfa', label: 'LFA' },
 ];
 
@@ -39,6 +40,7 @@ const MarketListFilterBar = ({
   onSortToggle,
   onSearchChange,
 }: MarketListFilterBarProps) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -69,10 +71,10 @@ const MarketListFilterBar = ({
                     fontSize={moderateScale(11)}
                     fontFamily="Inter-SemiBold"
                   >
-                    {cat.label}
+                    {cat.label ?? t('common.all')}
                   </GradientText>
                 ) : (
-                  <Text style={styles.tabLabel}>{cat.label}</Text>
+                  <Text style={styles.tabLabel}>{cat.label ?? t('common.all')}</Text>
                 )}
               </Pressable>
             );
@@ -104,7 +106,7 @@ const MarketListFilterBar = ({
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
             style={styles.searchInput}
-            placeholder="Search items..."
+            placeholder={t('caravan.searchItems')}
             placeholderTextColor={r('solukIkincil', K.textMutedDark5)}
             value={searchQuery}
             onChangeText={onSearchChange}

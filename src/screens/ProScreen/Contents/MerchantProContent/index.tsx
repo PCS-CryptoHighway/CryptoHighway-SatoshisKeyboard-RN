@@ -80,7 +80,7 @@ const MerchantProContent = () => {
                 style={[styles.filterTab, active && { backgroundColor: r('vurgu', K.cyan) }]}
               >
                 <Text style={[styles.filterText, { color: active ? r('vurguUstu', K.dark) : r('metin', K.white) }]}>
-                  {filter === 'All' ? t('marketplace.all', 'All') : filter}
+                  {filter === 'All' ? t('common.all') : filter}
                 </Text>
               </Pressable>
             );

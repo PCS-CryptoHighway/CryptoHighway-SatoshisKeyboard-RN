@@ -64,7 +64,7 @@ const SignalCardItem = ({ card }: SignalCardItemProps) => {
               },
             ]}
           >
-            {isOpen ? 'OPEN' : 'CLOSED'}
+            {isOpen ? t('pro.signal.statusOpen') : t('pro.signal.statusClosed')}
           </Text>
         </View>
         <View style={styles.assetsRow}>

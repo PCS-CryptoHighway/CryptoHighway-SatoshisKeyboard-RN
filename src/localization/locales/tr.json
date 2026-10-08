@@ -414,10 +414,58 @@
     },
     "placeholder": {
       "mode": "Pro Mod"
+    },
+    "signal": {
+      "statusOpen": "AÇIK",
+      "statusClosed": "KAPANDI",
+      "cash": "NAKİT",
+      "preset7d": "7 gün",
+      "preset30d": "30 gün",
+      "preset90d": "90 gün"
     }
   },
   "terminalPro": {
-    "detailTitle": "Parite Detayı"
+    "detailTitle": "Parite Detayı",
+    "volumeLabel": "Hacim: {{value}}",
+    "noResults": "Sonuç Bulunamadı",
+    "noResultsHint": "Farklı bir çift aramayı dene.",
+    "noPairsTitle": "İşlem Çifti Yok",
+    "noPairsHint": "Henüz işlem çifti yok.",
+    "depthChart": "Derinlik Grafiği",
+    "marketDepth": "Market Derinliği",
+    "buySideCaps": "ALIŞ TARAFI",
+    "sellSideCaps": "SATIŞ TARAFI",
+    "buySide": "Alış Tarafı",
+    "sellSide": "Satış Tarafı",
+    "openOrders": "Açık Emirler",
+    "availableQty": "Kullanılabilir Miktar",
+    "totalVolume": "Toplam Hacim",
+    "change24h": "24 sa Değişim",
+    "volume24h": "24 sa Hacim",
+    "high24h": "24 sa Yüksek",
+    "low24h": "24 sa Düşük",
+    "change24hMarket": "24 sa Değişim • {{quote}} Market",
+    "lastPrice": "Son Fiyat",
+    "bestBid": "En İyi Alış",
+    "bestAsk": "En İyi Satış",
+    "orderBook": "Emir Defteri",
+    "qty": "Miktar",
+    "bidPrice": "Alış Fiyatı",
+    "askPrice": "Satış Fiyatı",
+    "bidShort": "Bid",
+    "askShort": "Ask",
+    "noBids": "Alış emri yok",
+    "noAsks": "Satış emri yok",
+    "loadingOrderBook": "Emir defteri yükleniyor...",
+    "spread": "Makas:",
+    "selectPair": "Pair Seç",
+    "tapToChoose": "Seçmek için dokun",
+    "tapToChoosePair": "İşlem çifti seçmek için dokun",
+    "change": "Değiştir",
+    "selectTradingPair": "İşlem Çifti Seç",
+    "searchPairs": "Çift ara...",
+    "noPairsFound": "Çift bulunamadı",
+    "noTradingPairs": "Mevcut işlem çifti yok"
   },
   "linkSolanaWallet": {
     "title": "Solana cüzdanınızı bağlayın",
@@ -450,7 +498,21 @@
   "action": {
     "short": "S",
     "long": "L",
-    "text": "Aksiyon"
+    "text": "Aksiyon",
+    "errors": {
+      "selectPair": "Lütfen önce bir işlem çifti seçin",
+      "enterQuantity": "Lütfen bir miktar girin",
+      "validLimitPrice": "Lütfen geçerli bir limit fiyatı belirleyin",
+      "setExpiry": "Lütfen emir bitiş süresini belirleyin",
+      "limitOrderFailed": "Limit emri oluşturulamadı"
+    },
+    "limitOrderCreated": "Limit emri oluşturuldu: {{side}} {{quantity}} {{name}} @ {{price}} · son: {{expiry}}",
+    "boughtSuccess": "{{quantity}} {{name}} başarıyla satın alındı",
+    "soldSuccess": "{{quantity}} {{name}} başarıyla satıldı",
+    "sideBuy": "AL",
+    "sideSell": "SAT",
+    "sell": "Sat",
+    "calculating": "Hesaplanıyor..."
   },
   "orderCard": {
     "limit": "Limit",
@@ -471,7 +533,8 @@
     "item": {
       "buy": "Satın Al",
       "expired": "Süresi Doldu",
-      "endsIn": "Kalan"
+      "endsIn": "Kalan",
+      "buyCaps": "SATIN AL"
     },
     "topup": {
       "buy": "Satın Al",
@@ -489,7 +552,8 @@
       "capReached": "Yarın yeniden gel"
     },
     "empty": "Şu anda mevcut ürün bulunmuyor.",
-    "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak."
+    "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak.",
+    "searchItems": "Öge ara..."
   },
   "lastTransaction": {
     "title": "Geçmiş",
@@ -834,8 +898,19 @@
       "title": "Sıralama",
       "streak": "Streak",
       "executions": "Uygulamalar",
-      "yourRank": "Sıralaman"
-    }
+      "yourRank": "Sıralaman",
+      "anonymous": "Anonim"
+    },
+    "macroEnvironment": "Makro\nOrtam",
+    "trendProbabilityIndicator": "Trend Olasılık Göstergesi",
+    "mediumLabel": "Orta",
+    "positive": "Olumlu",
+    "negative": "Olumsuz",
+    "down": "AŞAĞI",
+    "up": "YUKARI",
+    "truePosition": "Gerçek Pozisyon",
+    "spotAsset": "Spot ${{symbol}}",
+    "cashZero": "Nakit $0"
   },
   "lfa": {
     "screen": {

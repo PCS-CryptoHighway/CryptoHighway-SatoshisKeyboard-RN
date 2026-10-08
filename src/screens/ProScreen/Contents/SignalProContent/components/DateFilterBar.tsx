@@ -16,11 +16,12 @@ type DateFilterBarProps = {
 
 const DateFilterBar = ({ onFromChange, onToChange }: DateFilterBarProps) => {
   const styles = useStyles();
-  const [activePreset, setActivePreset] = useState<string>('All');
+  // Seçim gün sayısıyla tutulur: etiket dile göre değişir (RN-ch-dil), 0 = tümü.
+  const [activeDays, setActiveDays] = useState<number>(0);
 
   const handlePreset = useCallback(
-    (label: string, days: number) => {
-      setActivePreset(label);
+    (days: number) => {
+      setActiveDays(days);
       onFromChange(getDateFromPreset(days));
       onToChange(undefined);
     },
@@ -30,11 +31,11 @@ const DateFilterBar = ({ onFromChange, onToChange }: DateFilterBarProps) => {
   return (
     <View style={styles.container}>
       {DATE_PRESETS.map(preset => {
-        const active = activePreset === preset.label;
+        const active = activeDays === preset.days;
         return (
           <Pressable
-            key={preset.label}
-            onPress={() => handlePreset(preset.label, preset.days)}
+            key={preset.days}
+            onPress={() => handlePreset(preset.days)}
             style={[styles.preset, active && styles.presetActive]}
           >
             <Text style={[styles.presetText, active && styles.presetTextActive]}>

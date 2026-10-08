@@ -4,6 +4,7 @@
  */
 
 import React, { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
@@ -23,6 +24,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
   availableForBuy,
   availableForSale,
 }) => {
+  const { t } = useTranslation();
   const styles = useStyles();
   const stats = useMemo(() => {
     const totalBidOrders = bids.reduce((sum, b) => sum + b.orderCount, 0);
@@ -60,24 +62,24 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
         <View style={styles.depthCardHeader}>
           <View style={[styles.depthCardDot, styles.depthCardDotBuy]} />
           <Text style={[styles.depthCardTitle, styles.depthCardTitleBuy]}>
-            Buy Side
+            {t('terminalPro.buySide')}
           </Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Open Orders</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.openOrders')}</Text>
           <Text style={styles.depthCardValue}>{stats.totalBidOrders}</Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Available Qty</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.availableQty')}</Text>
           <Text style={styles.depthCardValue}>
             {availableForBuy.toLocaleString()}
           </Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Total Volume</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.totalVolume')}</Text>
           <Text style={styles.depthCardValue}>
             {formatVolume(stats.totalBidVolume)}
           </Text>
@@ -92,24 +94,24 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
         <View style={styles.depthCardHeader}>
           <View style={[styles.depthCardDot, styles.depthCardDotSell]} />
           <Text style={[styles.depthCardTitle, styles.depthCardTitleSell]}>
-            Sell Side
+            {t('terminalPro.sellSide')}
           </Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Open Orders</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.openOrders')}</Text>
           <Text style={styles.depthCardValue}>{stats.totalAskOrders}</Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Available Qty</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.availableQty')}</Text>
           <Text style={styles.depthCardValue}>
             {availableForSale.toLocaleString()}
           </Text>
         </View>
 
         <View style={styles.depthCardRow}>
-          <Text style={styles.depthCardLabel}>Total Volume</Text>
+          <Text style={styles.depthCardLabel}>{t('terminalPro.totalVolume')}</Text>
           <Text style={styles.depthCardValue}>
             {formatVolume(stats.totalAskVolume)}
           </Text>

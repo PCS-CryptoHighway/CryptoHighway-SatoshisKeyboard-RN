@@ -4,6 +4,7 @@
  */
 
 import React, { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Text } from '../../../sk/harf/Metin';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useStyles } from '../styles';
@@ -60,6 +61,7 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
   quoteAsset,
   quoteItemName,
 }) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const formatPrice = (price: string | null) => {
@@ -85,18 +87,18 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
     >
       {/* Row 1 */}
       <StatItem
-        label="24h Volume"
+        label={t('terminalPro.volume24h')}
         value={formatVolume(volume24h)}
         delay={0}
       />
       <StatItem
-        label="24h High"
+        label={t('terminalPro.high24h')}
         value={formatPrice(high24h)}
         color={r('kazanc', K.h00DC82)}
         delay={50}
       />
       <StatItem
-        label="24h Low"
+        label={t('terminalPro.low24h')}
         value={formatPrice(low24h)}
         color={r('zarar', K.hFF4757)}
         isLast
@@ -105,21 +107,21 @@ const MarketStatsGrid: React.FC<MarketStatsGridProps> = memo(({
 
       {/* Row 2 */}
       <StatItem
-        label="Best Bid"
+        label={t('terminalPro.bestBid')}
         value={formatPrice(bestBid)}
         color={r('kazanc', K.h00DC82)}
         isBottom
         delay={150}
       />
       <StatItem
-        label="Best Ask"
+        label={t('terminalPro.bestAsk')}
         value={formatPrice(bestAsk)}
         color={r('zarar', K.hFF4757)}
         isBottom
         delay={200}
       />
       <StatItem
-        label="Open Orders"
+        label={t('terminalPro.openOrders')}
         value={openOrders.toLocaleString()}
         isLast
         isBottom

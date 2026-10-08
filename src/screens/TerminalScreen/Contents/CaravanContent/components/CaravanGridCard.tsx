@@ -117,7 +117,7 @@ const CaravanGridCard = ({
             <Text
               style={[styles.buyLabel, isExpired && styles.buyLabelDisabled]}
             >
-              {isExpired ? t('caravan.item.expired') : 'BUY'}
+              {isExpired ? t('caravan.item.expired') : t('caravan.item.buyCaps')}
             </Text>
           )}
         </Pressable>

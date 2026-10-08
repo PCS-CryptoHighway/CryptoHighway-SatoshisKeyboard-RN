@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { ITradePair } from '../../../../../services/marketplace/marketplace.types';
 import {
   horizontalScale,
@@ -52,6 +53,7 @@ const TradePairItem = ({
   upColor,
   downColor,
 }: TradePairItemProps) => {
+  const { t } = useTranslation();
   const styles = useStyles();
   const priceChange = parseFloat(item.priceChange24h);
   const positive = priceChange >= 0;
@@ -74,7 +76,7 @@ const TradePairItem = ({
             {item.baseItemName}/{quoteLabel}
           </Text>
           <Text style={[styles.volumeText, { color: mutedColor }]}>
-            Vol: {formatVolume(item.volume24h)}
+            {t('terminalPro.volumeLabel', { value: formatVolume(item.volume24h) })}
           </Text>
         </View>
       </View>

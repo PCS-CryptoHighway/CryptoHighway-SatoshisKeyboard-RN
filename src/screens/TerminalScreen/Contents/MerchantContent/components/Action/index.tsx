@@ -225,8 +225,8 @@ const Action = () => {
             resizeMode="contain"
           />
         ),
-        title: 'Error',
-        message: 'Please select a trading pair first',
+        title: t('common.error'),
+        message: t('action.errors.selectPair'),
       });
       return;
     }
@@ -240,8 +240,8 @@ const Action = () => {
             resizeMode="contain"
           />
         ),
-        title: 'Error',
-        message: 'Please enter a quantity',
+        title: t('common.error'),
+        message: t('action.errors.enterQuantity'),
       });
       return;
     }
@@ -257,8 +257,8 @@ const Action = () => {
               resizeMode="contain"
             />
           ),
-          title: 'Error',
-          message: 'Please set a valid limit price',
+          title: t('common.error'),
+          message: t('action.errors.validLimitPrice'),
         });
         return;
       }
@@ -273,8 +273,8 @@ const Action = () => {
               resizeMode="contain"
             />
           ),
-          title: 'Error',
-          message: 'Please set order expiry',
+          title: t('common.error'),
+          message: t('action.errors.setExpiry'),
         });
         return;
       }
@@ -291,7 +291,7 @@ const Action = () => {
 
         const expiryLabel =
           expiresAt === 'never'
-            ? 'Never'
+            ? t('limitOrder.never')
             : new Date(expiresAt).toLocaleString();
         SheetAPI.open('notice', {
           icon: (
@@ -301,8 +301,14 @@ const Action = () => {
               resizeMode="contain"
             />
           ),
-          title: 'Success',
-          message: `Limit order created: ${tradeMode} ${quantity} ${selectedPair.baseItemName} @ ${limitPrice} until ${expiryLabel}`,
+          title: t('common.success'),
+          message: t('action.limitOrderCreated', {
+            side: tradeMode === 'BUY' ? t('action.sideBuy') : t('action.sideSell'),
+            quantity,
+            name: selectedPair.baseItemName,
+            price: limitPrice,
+            expiry: expiryLabel,
+          }),
         });
         clear();
       } catch (error: any) {
@@ -316,7 +322,7 @@ const Action = () => {
             />
           ),
           title: t('common.error'),
-          message: appError?.message || 'Failed to create limit order',
+          message: appError?.message || t('action.errors.limitOrderFailed'),
         });
       }
       return;
@@ -337,8 +343,11 @@ const Action = () => {
               resizeMode="contain"
             />
           ),
-          title: 'Success',
-          message: `Successfully bought ${quantity} ${selectedPair.baseItemName}`,
+          title: t('common.success'),
+          message: t('action.boughtSuccess', {
+            quantity,
+            name: selectedPair.baseItemName,
+          }),
         });
       } else {
         await marketSellMutation.mutateAsync({
@@ -353,8 +362,11 @@ const Action = () => {
               resizeMode="contain"
             />
           ),
-          title: 'Success',
-          message: `Successfully sold ${quantity} ${selectedPair.baseItemName}`,
+          title: t('common.success'),
+          message: t('action.soldSuccess', {
+            quantity,
+            name: selectedPair.baseItemName,
+          }),
         });
       }
       // İşlem başarılı, quantity'yi sıfırla
@@ -408,7 +420,7 @@ const Action = () => {
     createOrderMutation.isPending;
 
   // Button label - BUY/SELL moduna göre değişir
-  const actionLabel = tradeMode === 'BUY' ? 'Buy' : 'Sell';
+  const actionLabel = tradeMode === 'BUY' ? t('caravan.item.buy') : t('action.sell');
   const actionColor: [string, string] =
     tradeMode === 'BUY'
       ? [r('vurgu', K.cyan), r('vurguUstu', K.dark2)]

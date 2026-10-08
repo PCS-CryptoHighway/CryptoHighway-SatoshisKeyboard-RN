@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   View,
   Text,
@@ -31,6 +32,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
   selectedPairId,
   onSelectPair,
 }) => {
+  const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
 
@@ -141,7 +143,7 @@ const PairSelectorModal: React.FC<PairSelectorModalProps> = ({
           <Text
             style={[styles.headerTitle, { color: r('metin', K.white2) }]}
           >
-            Select Pair
+            {t('terminalPro.selectPair')}
           </Text>
           <Pressable style={styles.closeButton} onPress={onClose}>
             <Icon name="close" size={24} color={r('metinYumusak', K.textMutedDark)} />

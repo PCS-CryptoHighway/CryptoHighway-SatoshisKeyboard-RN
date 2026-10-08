@@ -4,6 +4,7 @@
  */
 
 import React, { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, Pressable, Image } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import Animated from 'react-native-reanimated';
@@ -36,6 +37,7 @@ const ChevronDown = () => {
 
 const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
   ({ pair, onPress }) => {
+    const { t } = useTranslation();
     const r = useRenk();
     const styles = useStyles();
     return (
@@ -60,21 +62,21 @@ const PairHeaderPro: React.FC<PairHeaderProProps> = memo(
             {/* Pair Name */}
             <View style={styles.pairTextContainer}>
               <Text style={styles.pairName}>
-                {pair ? pair.baseItemName : 'Select Pair'}
+                {pair ? pair.baseItemName : t('terminalPro.selectPair')}
               </Text>
               <Text style={styles.pairQuote}>
                 {pair
                   ? pair.quoteAsset === 'USD'
                     ? `/ ${sanalKurEtiketi()}`
                     : `/ ${pair.quoteItemName}`
-                  : 'Tap to choose a trading pair'}
+                  : t('terminalPro.tapToChoosePair')}
               </Text>
             </View>
           </View>
 
           {/* Selector Button */}
           <View style={styles.pairSelector}>
-            <Text style={styles.pairSelectorText}>Change</Text>
+            <Text style={styles.pairSelectorText}>{t('terminalPro.change')}</Text>
             <ChevronDown />
           </View>
         </Pressable>

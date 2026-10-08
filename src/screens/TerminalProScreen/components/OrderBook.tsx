@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -15,6 +16,7 @@ interface OrderBookProps {
 const MAX_ROWS = 8;
 
 const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
+  const { t } = useTranslation();
   const r = useRenk();
 
   // Get max quantity for depth bar calculation
@@ -97,7 +99,7 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
   return (
     <View style={styles.container}>
       <Text style={[styles.title, { color: r('metin', K.white2) }]}>
-        Order Book
+        {t('terminalPro.orderBook')}
       </Text>
 
       {isLoading && bids.length === 0 && asks.length === 0 ? (
@@ -112,24 +114,24 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
               <Text
                 style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
-                Qty
+                {t('terminalPro.qty')}
               </Text>
               <Text
                 style={[styles.headerText, { color: r('kazanc', K.tradeBuy) }]}
               >
-                Bid Price
+                {t('terminalPro.bidPrice')}
               </Text>
             </View>
             <View style={[styles.headerSide, styles.askHeader]}>
               <Text
                 style={[styles.headerText, { color: r('zarar', K.tradeSell) }]}
               >
-                Ask Price
+                {t('terminalPro.askPrice')}
               </Text>
               <Text
                 style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
-                Qty
+                {t('terminalPro.qty')}
               </Text>
             </View>
           </View>
@@ -148,7 +150,7 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                       { color: r('soluk', K.textMutedDark2) },
                     ]}
                   >
-                    No bids
+                    {t('terminalPro.noBids')}
                   </Text>
                 </View>
               )}
@@ -166,7 +168,7 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading }) => {
                       { color: r('soluk', K.textMutedDark2) },
                     ]}
                   >
-                    No asks
+                    {t('terminalPro.noAsks')}
                   </Text>
                 </View>
               )}

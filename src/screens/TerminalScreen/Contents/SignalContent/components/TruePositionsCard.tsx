@@ -88,7 +88,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
       <View style={styles.headerRow}>
         <View style={styles.titleWithArrow}>
           <Text style={[styles.title, { color: r('metin', K.white2) }]}>
-            True Position
+            {t('signal.truePosition')}
           </Text>
         </View>
         <TouchableOpacity
@@ -143,7 +143,9 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
                   <View key={asset.id} style={styles.assetRow}>
                     <Text style={styles.assetPercentage}>%{asset.percentage}</Text>
                     <Text style={[styles.assetSymbol, { color: r('vurgu', K.cyan) }]}>
-                      Spot ${asset.symbol.toUpperCase()}
+                      {t('signal.spotAsset', {
+                        symbol: asset.symbol.toUpperCase(),
+                      })}
                     </Text>
                   </View>
                 ))}
@@ -151,7 +153,7 @@ const TruePositionsCard = ({ signal }: TruePositionsCardProps) => {
                   <View style={styles.assetRow}>
                     <Text style={styles.assetPercentage}>%{cashPercentage}</Text>
                     <Text style={[styles.assetSymbol, { color: r('vurgu', K.cyan) }]}>
-                      Cash $0
+                      {t('signal.cashZero')}
                     </Text>
                   </View>
                 )}
