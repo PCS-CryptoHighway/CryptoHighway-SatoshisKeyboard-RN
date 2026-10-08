@@ -32,8 +32,9 @@ const arg = ad => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const IOS = resolve(arg('--ios') ?? resolve(KOK, '..', 'IOS'));
-const SERVER = resolve(arg('--server') ?? resolve(KOK, '..', 'Server'));
+// `SK_IOS_KOK` · `SK_AYNA_SERVER` (öteki üreticilerle aynı ad): kaynak dal `sk`ye inmeden o worktree'ye eşitlenir.
+const IOS = resolve(arg('--ios') ?? (process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
+const SERVER = resolve(arg('--server') ?? (process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server')));
 const DOGRULA = args.includes('--dogrula');
 
 const oku = yol => {

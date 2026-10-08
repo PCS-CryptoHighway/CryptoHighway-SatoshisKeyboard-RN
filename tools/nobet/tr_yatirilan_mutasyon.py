@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""TR YATIRILAN mutasyon koşusu (KARAR 59 k + 77 · sk-rn-tr-yatirilan, 2026-10-08; elle koşulur, nöbet değil):
+"""TR YATIRILAN mutasyon koşusu (KARAR 59 k + 77 · sk-rn-tr-yatirilan, 2026-10-08; elle koşulur, nöbet değil).
+RN Blok 99 (sk-rn-87-ayna): Y6 stake satırı + Y7 KARAR 78 Pazar tek ad; K1 (EN MarketPlace serbest) Y7 ile M19 oldu.
 her mutasyon tek çapayı değiştirir, `tr_yatirilan.py` koşar. M* KIRMIZI (vakum ⚪), K* (kontrol) YEŞİL beklenir.
 Dosya her durumda geri yazılır; sonda git status temiz olmalı."""
 import os
@@ -22,6 +23,10 @@ PS = "src/sk/paket/SkPaketSonucu.tsx"
 OY = "src/sk/ekranlar/salon/oyunlar.ts"
 YO = "src/sk/kabuk/yol.ts"
 NB = "tools/nobet/tr_yatirilan.py"
+LC = "src/sk/ekranlar/lonca/dil/tr.json"
+LC_EN = "src/sk/ekranlar/lonca/dil/en.json"
+AN = "src/sk/ekranlar/ayarlar/dil/android.json"
+CR = "src/sk/bilgi/icerik-tr/craft.icerik.tr.json"
 M = [
     # Y3 bildirim konusu
     ("M1 ayar sayfası MARKETPLACE geri Pazar Yeri", "KIRMIZI", LO, '"MARKETPLACE": "Pazar",\n        "TRADE"', '"MARKETPLACE": "Pazar Yeri",\n        "TRADE"'),
@@ -29,7 +34,7 @@ M = [
     ("M3 konu açıklaması geri siz dili", "KIRMIZI", LO, "Almak istediğin bildirim türlerini seç", "Almak istediğiniz bildirim türlerini seçin"),
     ("M4 çapasız bildirim metni siz dili", "KIRMIZI", LO, "bildirimler burada görünecek.", "bildirimler burada görünecek, kontrol edin."),
     # Y1 stake sözü
-    ("M5 TR bankrol (uyanış iade)", "KIRMIZI", UY, "tur geçersiz, miktar geri döndü.", "tur geçersiz, BANKROL geri döndü."),
+    ("M5 TR bankrol (uyanış iade)", "KIRMIZI", UY, "tur geçersiz, yatırılan tutar geri döndü.", "tur geçersiz, BANKROL geri döndü."),
     ("M6 TR sermaye (ⓘ Arena)", "KIRMIZI", AR, "ortak bakiyenden alınan $1.000", "ortak sermayenden alınan $1.000"),
     ("M7 EN bankroll (uyanış iade)", "KIRMIZI", UY_EN, "Level with the lock: stake returned.", "Level with the lock: bankroll returned."),
     ("M8 kaynak dizesinde bankroll", "KIRMIZI", PS, "'Copy Scroll')", "'Copy bankroll')"),
@@ -49,8 +54,22 @@ M = [
      'SIZ = re.compile(r"\\b(?:seçin'),
     ("M18 dedektör: vakum tabanı aşılır", "OLCULEMEDI", NB,
      "EN_AZ_DEGER, EN_AZ_LITERAL = 4800, 1000", "EN_AZ_DEGER, EN_AZ_LITERAL = 6000, 1000"),
+    # Y6 stake satırı (iOS tur 17 f5f65797)
+    ("M20 Clash stake geri BAHİS", "KIRMIZI", LC, '"clash.match.stake": "YATIRILAN"', '"clash.match.stake": "BAHİS"'),
+    ("M21 uyanış giriş geri miktar", "KIRMIZI", UY, "giriş %@ gold · yatırılan sanal $", "giriş %@ gold · miktar sanal $"),
+    ("M22 uyanış void ayrılan", "KIRMIZI", UY, "tur geçersiz, yatırılan tutar geri döndü.", "tur geçersiz, ayrılan tutar geri döndü."),
+    ("M23 Y6 vakum: EN stake satırı wager olur", "KIRMIZI", LC_EN, '"clash.match.stake": "STAKE"', '"clash.match.stake": "WAGER"'),
+    # Y7 KARAR 78
+    ("M19 EN konu adı MarketPlace yazımı", "KIRMIZI", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MarketPlace"'),
+    ("M24 Android TR primer geri MarketPlace", "KIRMIZI", AN, "Sistem, Pazar, Trade", "Sistem, MarketPlace, Trade"),
+    ("M25 Android EN primer geri MarketPlace", "KIRMIZI", AN, "System, Marketplace, Trade", "System, MarketPlace, Trade"),
+    ("M26 1.3 kilit ekranı pazar yeri", "KIRMIZI", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazar yerinde takas et."),
+    ("M27 ⓘ istisnasız sayfada pazar yeri", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 yatırır; ödül pazar yerinde."),
+    ("M28 ölü pazar istisnası: Server craft ⓘ düzeltti", "KIRMIZI", CR, "Paragon sonrası reforge, pazar yeri, KEYS", "Paragon sonrası reforge, pazar, KEYS"),
+    ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer")', 'PAZAR_TR = re.compile(r"market\\s*place")'),
     # kontroller
-    ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MarketPlace"'),
+    ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE)", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MARKETPLACE"'),
+    ("K4 KONTROL: TR pazar sözü serbest (pazar → pazarlar)", "YESIL", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazarlarda takas et."),
     ("K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır", "YESIL", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapak cam."'),
     ("K3 KONTROL: tuş kapağı biçimi serbest", "YESIL", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan tuşlara bas; tuş kapağı kozmetiktir."),
 ]

@@ -20,7 +20,7 @@
   "notif.prefs.saveFailTitle": "Ayar kaydedilemedi",
   "notifications.disabled.body": "Bunu kullanmak için iOS Ayarlar'dan bildirimleri aç.",
   "notifications.disabled.title": "Bildirimler kapalı",
-  "notifications.primer.body": "Beş konu, her birinin kendi anahtarı var: Sistem, MarketPlace, Trade, Pazarlama, Sosyal — ayrıca yerel Streak ve Günlük Dönüş hatırlatmaları. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada iOS soracak ve iOS bir kez sorar.",
+  "notifications.primer.body": "Beş konu, her birinin kendi anahtarı var: Sistem, Pazar, Trade, Pazarlama, Sosyal — ayrıca yerel Streak ve Günlük Dönüş hatırlatmaları. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada iOS soracak ve iOS bir kez sorar.",
   "notifications.primer.cta": "iOS'a şimdi sor",
   "notifications.primer.title": "Ne göndereceğiz",
   "page.graphics": "Görüntü",
