@@ -128,7 +128,8 @@ ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 PAZAR_ISTISNA = {}
 # ── Y8 ───────────────────────────────────────────────────────────────────────
 EMIR_EN_ADI = re.compile(r"take[\s-]*profit|stop[\s-]*loss|trailing")
-EMIR_CAPA = ("kâr al", "zarar durdur", "izleyen stop")
+# Sözcük sınırlı: "kâr alır" / "zarar durdurur" çapayı tutmaz (RN Blok 108 mutasyonu M36 yaşadı).
+EMIR_CAPA = {k: re.compile(rf"\b{k}\b") for k in ("kâr al", "zarar durdur", "izleyen stop")}
 KAPAK_ISTISNA = {
     (DEFTER_TR, "locker.lore"): "Dolap kapağı (cam), tuş değil",
     (DEFTER_TR, "locker.subtitle"): "Dolap kapağı (cam), tuş değil",
@@ -228,14 +229,32 @@ def y1(tr, en):
     return isabet
 
 
+def stake_cumleleri(grup, sid):
+    """ⓘ sayfasında $1.000'ın ortak bakiyeden çıktığını söyleyen cümleler (RN Blok 108: sayfanın başka bir
+    cümlesi 'yatırılan' dediğinde stake cümlesi geri dönse de çapa tutuyordu — mutasyon M31 yaşadı)."""
+    p = os.path.join(KOK, BILGI_TR, f"{grup}.icerik.tr.json")
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as f:
+        sayfa = (json.load(f).get("sayfalar") or {}).get(sid) or {}
+    c = []
+    yuru(sayfa, "", c)
+    return [v for _, v in c if "$1.000" in v and "bakiye" in kucuk(v)]
+
+
 def y1_capa():
-    """ⓘ stake cümleleri yatırılan sözünü taşır (silerek yeşil olunmaz); öz sınavdan ayrı, gerçek dosyayı okur."""
+    """ⓘ stake cümleleri yatırılan sözünü taşır (silerek yeşil olunmaz); öz sınavdan ayrı, gerçek dosyayı okur.
+    Sayfada "$1.000 … bakiye" cümlesi varsa HER biri kökü taşır; yoksa sayfanın tamamı."""
     isabet = []
     trb = bilgi_sayfalari("tr")
     for grup, sid, kok in STAKE_CAPA:
         metin = trb.get((grup, sid))
+        cumleler = stake_cumleleri(grup, sid)
         if metin is None:
             isabet.append((f"{BILGI_TR}/{grup}", sid, "Y1 stake çapası yok (ⓘ sayfası)"))
+        elif cumleler:
+            if any(kok not in kucuk(c) for c in cumleler):
+                isabet.append((f"{BILGI_TR}/{grup}", sid, f"Y1 $1.000 bakiye cümlesi '{kok}' demiyor"))
         elif kok not in kucuk(metin):
             isabet.append((f"{BILGI_TR}/{grup}", sid, f"Y1 stake cümlesi '{kok}' demiyor"))
     return isabet
@@ -390,8 +409,8 @@ def y8(trb):
         if EMIR_EN_ADI.search(v.lower()):  # İngilizce ad: Python lower (Türkçe I → ı "TRAILING"i kaçırır)
             isabet.append((f"ⓘ/{grup}", sid, "Y8 TR ⓘ take-profit/stop-loss/trailing → kâr al/zarar durdur/izleyen stop (58 c)"))
     terminal = kucuk(" ".join(v for (g, _), v in trb.items() if g == "terminal"))
-    for kok in EMIR_CAPA:
-        if kok not in terminal:
+    for kok, desen in EMIR_CAPA.items():
+        if not desen.search(terminal):
             isabet.append((TERMINAL_BILGI["tr"], "terminal", f"Y8 çapa: terminal ⓘ TR '{kok}' demiyor"))
     return isabet
 
@@ -423,6 +442,7 @@ def oz_sinama():
         (len(y8({("terminal", "a"): "TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
         (len(y8({("terminal", "a"): "Kâr al, ZARAR DURDUR, İzleyen stop"})), 0),
         (len(y8({("terminal", "a"): "kâr al ve zarar durdur"})), 1),
+        (len(y8({("terminal", "a"): "kâr alır, zarar durdurur, izleyen stop"})), 2),
         (len(y7({}, {}, {("craft", "a"): "pazar YERİ"})), 1),
         (len(y7({}, {}, {("craft", "a"): "Pazar komisyonu"})), 0),
         (bool(TUR_ETIKETI.search(kucuk("KLAVYE GÖRÜNÜMLERİ"))), True),
