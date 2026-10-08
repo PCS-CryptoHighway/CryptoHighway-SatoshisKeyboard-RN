@@ -40,7 +40,8 @@ M = [
     ("E14 -ki ünlü uyumuna girer (6'dakı)", Y, "if (kiYeri && (h === 'i' || h === 'ı')) {", "if (kiYeri && h === 'x') {"),
     ("E15 'inki ilgi tanınmaz (2'sinki)", Y, " || (kalan[0] === 'n' && kalan[1] === 'k')", ""),
     # ── kapılar ──
-    ("K1 Daily Return kapısı yardımcıyı atlar", GD, "return sayiEkiDuzelt(dT(anahtar), degerler, skDil()).replace(", "return dT(anahtar).replace("),
+    # Blok 115 `dTf` konumlu argüman için `sayiEkiBicimle`ye geçti (eski çapa bayattı; RN Blok 120 taşıdı).
+    ("K1 Daily Return kapısı yardımcıyı atlar", GD, "sayiEkiBicimle(dT(anahtar), degerler, skDil())", "sayiEkiBicimle(dT(anahtar), degerler, 'en')"),
     ("K2 sezon bicimle yardımcıyı atlar", SZ, "return sayiEkiDuzelt(kalip, degerler, skDil()).replace(", "return kalip.replace("),
     ("K3 salon kapısı dili hep EN sanır", SL, "sayiEkiDuzelt(kalip, argumanlar, skDil())", "sayiEkiDuzelt(kalip, argumanlar, 'en')"),
     ("K5 dövüş satırı TR sırasız (2 vuruşun 5'ine)", "src/sk/ekranlar/salon/dil/tr.json", "\"fight.bout.answered\": \"%2$d vuruşun %1$d'ine", "\"fight.bout.answered\": \"%d vuruşun %d'ine"),
