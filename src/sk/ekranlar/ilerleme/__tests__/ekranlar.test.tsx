@@ -435,6 +435,47 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
     expect(await AsyncStorage.getItem('hk.u-test.achievement.baseline.v1')).toBe('true');
   });
 
+  it('tally a11y: her düğüm iOS `dugumSesi` etiketi + çekim ipucu, EN + TR (Blok 130)', async () => {
+    const etiket = (r: ReactTestRenderer.ReactTestRenderer, id: string) => bul(r, id)[0]?.props.accessibilityLabel;
+    const ipucu = (r: ReactTestRenderer.ReactTestRenderer, id: string) => bul(r, id)[0]?.props.accessibilityHint;
+    const i18n = jest.requireMock('i18next') as { language: string };
+    const beklenen = {
+      en: {
+        'tally-dugum-1-cekildi': 'ONE STROKE, in the cabinet',
+        'tally-dugum-2-bekliyor': 'THE GATE, waiting to be drawn',
+        'tally-dugum-3-kilitli': 'GILT STROKE, locked, at 60',
+        'tally-dugum-4-kilitli': 'THE SHELF, locked, at 100',
+        'tally-dugum-8-kilitli': 'THE FULL TALLY, locked, at 1000',
+        ipucu: 'Draws THE GATE into the cabinet',
+      },
+      tr: {
+        'tally-dugum-1-cekildi': 'ONE STROKE, dolapta',
+        'tally-dugum-2-bekliyor': 'THE GATE, çekilmeyi bekliyor',
+        'tally-dugum-3-kilitli': "GILT STROKE, kilitli, 60'ta",
+        'tally-dugum-4-kilitli': "THE SHELF, kilitli, 100'de",
+        'tally-dugum-8-kilitli': "THE FULL TALLY, kilitli, 1000'de",
+        ipucu: 'THE GATE nişanını dolaba çeker',
+      },
+    } as const;
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      try {
+        mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
+        mockYanitlar['GET /tally'] = { data: TALLY };
+        const r = await kur(ILERLEME_ROTALARI.achievements);
+        const { ipucu: beklenenIpucu, ...dugumler } = beklenen[dil];
+        for (const [id, metinBeklenen] of Object.entries(dugumler)) {
+          expect([dil, id, etiket(r, id)]).toEqual([dil, id, metinBeklenen]);
+          expect(bul(r, id)[0]?.props.accessible).toBe(true);
+          expect(bul(r, id)[0]?.props.accessibilityRole).toBe('text');
+        }
+        expect(ipucu(r, 'tally-cek-2')).toBe(beklenenIpucu);
+      } finally {
+        i18n.language = 'en';
+      }
+    }
+  });
+
   it('kategori çipi süzer', async () => {
     mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
     const r = await kur(ILERLEME_ROTALARI.achievements);

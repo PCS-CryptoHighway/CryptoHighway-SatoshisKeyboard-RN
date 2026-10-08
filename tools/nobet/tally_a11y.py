@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""THE TALLY erişilebilirlik etiketleri ↔ iOS (RN-tally-a11y, Blok 130).
+
+Ölçüm (Blok 126 raporu): iOS `Components/Tally/TallySeridi.swift` her düğüme
+durumuna göre ayrı bir erişilebilirlik etiketi verir (`dugumSesi`), çekim
+düğmesine ipucu (`tally.a11y.draw`) ekler; RN `TallySeridi.tsx` düğümleri
+etiketsiz bırakıyordu, ipucu yoktu → `tally.a11y.knot.pending/locked` ve
+`tally.a11y.draw` RN'de çağıransızdı. Dil satırları zaten vardı.
+
+iOS (kaynak `SK_IOS_KOK` (yoksa ../IOS) çalışma ağacı, `SK_IOS_REF` verilirse
+`git show <ref>:…`; okunamazsa ⚪ ölçülemedi):
+  I1  `Tally.strings` EN + TR'deki her `tally.a11y.*` satırı (≥ 7, yoksa 🔴 vakum)
+  I2  `TallySeridi.swift` içinde çağrılan her `tally.a11y.*` anahtarı
+  I3  `dugumSesi` durum → anahtar eşlemesi (`.cekildi` · `.bekliyor` · `.kilitli`)
+      ve kilitlide eşik argümanı
+RN (`src/sk/ekranlar/ilerleme/`):
+  R1  I1'in her satırı `dil/en.json` + `dil/tr.json`de BAYT BAYT
+  R2  I2'nin her anahtarı `TallySeridi.tsx`te `t('…'` ile çağrılır (iOS'ta
+      okunan her etiket RN'de de okunur)
+  R3  `dugumSesi` aynı eşleme: 'cekildi' → drawn · 'bekliyor' → pending ·
+      'kilitli' → locked + `d.esik`; ad `tally.sigil.<id>.name`
+  R4  her düğüm (`tally-dugum-…`) `accessible` + `accessibilityRole` +
+      `accessibilityLabel={dugumSesi(d, durum)}` taşır
+  R5  çekim düğmesi `accessibilityHint={t('tally.a11y.draw', …)}`; `Bas` ipucunu
+      `Pressable`a geçirir
+Sayılı TR satırları (`'de` ekli) ilerleme `t` kapısından geçer: `tr_sayi_eki` S7.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+
+AD = "tally_a11y"
+IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
+IOS_REF = os.environ.get("SK_IOS_REF")
+RN = os.path.join(KOK, "src/sk/ekranlar/ilerleme")
+SERIT = os.path.join(RN, "TallySeridi.tsx")
+ORTAK_TSX = os.path.join(RN, "ortak.tsx")
+SATIR = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
+
+
+def ios_oku(yol):
+    if IOS_REF:
+        r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{yol}"], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    p = os.path.join(IOS_KOK, yol)
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
+
+
+def coz(ham):
+    return ham.replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+
+
+def govde(t, imza):
+    i = t.find(imza)
+    if i < 0:
+        return ""
+    j = t.find("{", i)
+    d = 0
+    for k in range(j, len(t)):
+        d += t[k] == "{"
+        d -= t[k] == "}"
+        if d == 0:
+            return t[j:k + 1]
+    return ""
+
+
+def main():
+    ios_dil = {d: ios_oku(f"CryptoHighway/Localization/{d}.lproj/Tally.strings") for d in ("en", "tr")}
+    ios_serit = ios_oku("CryptoHighway/Components/Tally/TallySeridi.swift")
+    if None in ios_dil.values() or ios_serit is None:
+        bitir(OLCULEMEDI, f"{AD}: iOS Tally kaynağı okunamadı ({IOS_KOK}{' @' + IOS_REF if IOS_REF else ''}) — ölçülemedi")
+    k = []
+    # ── I1 / R1 dil ─────────────────────────────────────────────────────────
+    ios_satir = {d: {a: coz(v) for a, v in SATIR.findall(m) if a.startswith("tally.a11y.")} for d, m in ios_dil.items()}
+    if min(len(v) for v in ios_satir.values()) < 7:
+        k.append(f"VAKUM iOS tally.a11y satırı {[len(v) for v in ios_satir.values()]} (≥ 7)")
+    for d in ("en", "tr"):
+        rn = json.load(open(os.path.join(RN, f"dil/{d}.json"), encoding="utf-8"))
+        for a, v in sorted(ios_satir[d].items()):
+            if a not in rn:
+                k.append(f"R1 {d}.json `{a}` yok")
+            elif rn[a] != v:
+                k.append(f"R1 {d}.json `{a}` iOS'tan farklı")
+    # ── I2 / R2 çağrılar ────────────────────────────────────────────────────
+    ios_cagri = set(re.findall(r'"(tally\.a11y\.[a-zA-Z.]+)"', ios_serit))
+    serit = open(SERIT, encoding="utf-8").read()
+    rn_cagri = set(re.findall(r"t\(\s*'(tally\.a11y\.[a-zA-Z.]+)'", serit))
+    if len(ios_cagri) < 7:
+        k.append(f"VAKUM iOS TallySeridi tally.a11y çağrısı {len(ios_cagri)} (≥ 7)")
+    for a in sorted(ios_cagri - rn_cagri):
+        k.append(f"R2 iOS `{a}` okuyor, RN TallySeridi okumuyor")
+    # ── I3 / R3 durum → etiket ─────────────────────────────────────────────
+    ios_ses = govde(ios_serit, "private func dugumSesi(")
+    ios_es = dict(re.findall(r'case \.(cekildi|bekliyor|kilitli):\s*return TallyMetin\.tf\("tally\.a11y\.knot\.(\w+)"', ios_ses))
+    if len(ios_es) != 3 or not re.search(r'"tally\.a11y\.knot\.locked", ad, dugum\.esik\)', ios_ses):
+        k.append(f"VAKUM iOS `dugumSesi` eşlemesi okunamadı ({ios_es})")
+    rn_ses = govde(serit, "const dugumSesi = (")
+    if not rn_ses:
+        k.append("R3 RN `dugumSesi` yok")
+    rn_es = dict(re.findall(r"case '(cekildi|bekliyor|kilitli)':\s*return t\('tally\.a11y\.knot\.(\w+)'", rn_ses))
+    if rn_es != ios_es:
+        k.append(f"R3 RN durum → etiket {rn_es} ≠ iOS {ios_es}")
+    if rn_ses and not re.search(r"t\('tally\.a11y\.knot\.locked', ad, d\.esik\)", rn_ses):
+        k.append("R3 kilitli düğüm eşiği okumuyor (`ad, d.esik`)")
+    if rn_ses and not re.search(r"const ad = t\(`tally\.sigil\.\$\{d\.sigilId\}\.name`\)", rn_ses):
+        k.append("R3 düğüm adı `tally.sigil.<id>.name`den değil")
+    # ── R4 düğüm öğesi ─────────────────────────────────────────────────────
+    m = re.search(r"<View\s+key=\{d\.sira\}\s+testID=\{`tally-dugum-[^>]*>", serit, re.S)
+    dugum = m.group(0) if m else ""
+    for parca, ad in ((r"\baccessible\b", "accessible"), (r'accessibilityRole="text"', 'accessibilityRole="text"'),
+                      (r"accessibilityLabel=\{dugumSesi\(d, durum\)\}", "accessibilityLabel={dugumSesi(d, durum)}")):
+        if not re.search(parca, dugum):
+            k.append(f"R4 düğüm öğesi `{ad}` taşımıyor")
+    # ── R5 çekim ipucu ─────────────────────────────────────────────────────
+    if not re.search(r"accessibilityHint=\{t\('tally\.a11y\.draw', t\(`tally\.sigil\.\$\{d\.sigilId\}\.name`\)\)\}", serit):
+        k.append("R5 çekim düğmesi `tally.a11y.draw` ipucunu taşımıyor")
+    ortak = open(ORTAK_TSX, encoding="utf-8").read()
+    bas = govde(ortak, "export const Bas: React.FC<")
+    bas_tam = ortak[ortak.find("export const Bas: React.FC<"):ortak.find("// ── İtilen ekran kabuğu")]
+    if "accessibilityHint?: string" not in bas or "accessibilityHint={accessibilityHint}" not in bas_tam:
+        k.append("R5 `Bas` ipucunu `Pressable`a geçirmiyor")
+    if k:
+        for x in k:
+            print(f"  · {x}")
+        bitir(KIRMIZI, f"{AD}: {len(k)} ihlal")
+    bitir(YESIL, f"{AD}: iOS {len(ios_satir['en'])} satır EN+TR bayt bayt · {len(ios_cagri)} çağrı RN'de · "
+                 f"durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ ({os.path.basename(IOS_KOK)}"
+                 f"{' @' + IOS_REF if IOS_REF else ''})")
+
+
+if __name__ == "__main__":
+    main()

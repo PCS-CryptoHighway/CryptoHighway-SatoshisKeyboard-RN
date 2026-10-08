@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-tally-a11y — THE TALLY düğüm a11y etiketi ← iOS (iOS ref **ac30b063** = `IOS-tr-ek-soru`; dal `sk-rn-tally-a11y` ← `sk-rn-sayi-eki-yasa` f1cfce6 (Blok 126), worktree `RN-tally-a11y`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 130**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm:** iOS `Tally.strings` `tally.a11y.*` **7** satır (EN+TR) — RN `ilerleme/dil/{en,tr}.json`de 7/7 bayt bayt VAR (eksik dil satırı 0). iOS `TallySeridi.swift` okuma yerleri: `tally.a11y.line` (+ `next`/`ceiling`) hat bloğu `sesliCumle` · `knot.drawn/pending/locked` her düğüm `dugumSesi` (`:229–231`; kilitli eşikle) · `knot.drawn` dolap karosu (`:425`) · `draw` çekim düğmesi `accessibilityHint` (`:299`). RN karşılığı: line/next/ceiling ✓ (hat `View accessible`) · dolap karosu ✓ · **düğüm etiketi 0** (pending/locked çağıransız) · **çekim ipucu 0** (`Bas` ipucu almıyor). ⚠ iOS hat bloğu `.accessibilityElement(children: .ignore)` → VoiceOver ebeveyn cümlesini okur, düğüm etiketleri iOS'ta kodda var ama hat odağında ayrı okunmaz (yalnız ölçüm; iOS'a dokunulmadı).
+
+| durum | iOS anahtar | EN | TR |
+|---|---|---|---|
+| hat | `tally.a11y.line` + `next`/`ceiling` | Tally 70, knot 2 of 8, next knot at 100, … | Çetele 70, düğüm 2 / 8, sonraki düğüm 100, … |
+| `cekildi` | `knot.drawn` | ONE STROKE, in the cabinet | ONE STROKE, dolapta |
+| `bekliyor` | `knot.pending` | THE GATE, waiting to be drawn | THE GATE, çekilmeyi bekliyor |
+| `kilitli` | `knot.locked` (+ eşik) | THE SHELF, locked, at 100 | THE SHELF, kilitli, 100'de |
+| çekim düğmesi ipucu | `draw` | Draws THE GATE into the cabinet | THE GATE nişanını dolaba çeker |
+
+- **(1) 🔴** yeni nöbet `tools/nobet/tally_a11y.py` (R1 dil bayt bayt · R2 iOS'un okuduğu her `tally.a11y.*` RN'de okunur · R3 `dugumSesi` durum → anahtar = iOS (iOS switch'inden okunur) · R4 düğüm `accessible` + `accessibilityRole="text"` + etiket · R5 çekim ipucu + `Bas` geçirir; filoya eklendi) → **🔴 10** · jest `ekranlar.test.tsx` "tally a11y" EN+TR (8 düğüm etiketi, rol, ipucu) **✕**.
+
 ## 2026-10-09 · RN-sayi-eki-yasa — TR sayı eki yasası S6/S7 aynası ← iOS Blok 122 (iOS ref **ac30b063** = `IOS-tr-ek-soru`; Server `Server-tr-tek-cumle` a527bcc7; dal `sk-rn-sayi-eki-yasa` ← `sk-rn-paket-113` 96e5c73 (Blok 120), worktree `RN-sayi-eki-yasa`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_b0792b2c; **Blok 126**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm:** RN TR tablolarında (`src/**/tr.json` · `*.tr.json`) sayı+ekli şablon **15** (5 tablo: gunlukDonus 4 · ilerleme 6 · salon 2 · sefer 1 · sezon 2); `tr.json` dışında (ⓘ içerik, tahta/Server dili, `.ts`) sayı+ek şablonu 0 (`%d'ek` / `{{p}}'ek` taraması). 15'in hepsi iOS probe ac30b063'te BİREBİR var (iOS'un 23'ünden RN'de olmayan 8: footing ×3 · equip.toSlot · rift.nextKey · sk.ajan.likMesafesi · subs.tenure.dayOne · …). Çağrı yeri 13: hepsi kapıdan (`dTf` · ilerleme `t` · `salonT` · sefer `tf` · `sT`) + değer; `tally.a11y.knot.locked` ve `hunt.compass.board` çağıranı 0 (ekrana çıkmıyor; iOS'ta `hunt.compass.board` istisnaydı, RN'de geçiş yok → istisna gerekmez).
