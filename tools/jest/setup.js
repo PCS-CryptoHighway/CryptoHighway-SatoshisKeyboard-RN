@@ -186,15 +186,22 @@ jest.mock('@d11/react-native-fast-image', () => {
 // zincirleme düştü (ölçüldü: ayarlar/ekranlar ilk çizim 4652 ms → 204 ms ·
 // bildirimKoruma S01 9535 ms · sefer/ekran ilk test 10346 ms; zamanlayıcı
 // adımları < 50 ms). Getter'lar burada — test sınırı dışında — açılır.
-// Liste: ürün kodunun react-native'den aldığı bileşenler (kullanım sırasıyla).
+// Liste: ürün kodunun react-native'den aldığı bileşenler (kullanım sırasıyla) +
+// navigasyon yığınının ilk çizimde eriştikleri (sefer/ekran ölçümü: BackHandler ·
+// useAnimatedValue · Animated.View · Easing.bezier; renderer RendererProxy içinde
+// tembel, getter açmaz → `findNodeHandle(null)` çağrısı ReactNativeRenderer-dev'i,
+// RN'in en büyük dosyasını açar).
 {
   const RN = require('react-native');
-  const bilesenler = [
+  const getterlar = [
     'View', 'Text', 'Pressable', 'ScrollView', 'ActivityIndicator', 'Image',
     'TouchableOpacity', 'FlatList', 'TextInput', 'RefreshControl', 'Modal',
     'KeyboardAvoidingView', 'Animated', 'Switch', 'StatusBar', 'SectionList',
-    'TouchableWithoutFeedback',
+    'TouchableWithoutFeedback', 'BackHandler', 'useAnimatedValue', 'Easing',
   ];
-  const eksik = bilesenler.filter(ad => !RN[ad]);
-  if (eksik.length) throw new Error(`react-native bileşeni yüklenemedi: ${eksik.join(', ')}`);
+  const eksik = getterlar.filter(ad => !RN[ad]);
+  if (!RN.Animated.View) eksik.push('Animated.View');
+  if (eksik.length) throw new Error(`react-native getter'ı yüklenemedi: ${eksik.join(', ')}`);
+  RN.Easing.bezier(0, 0, 1, 1);
+  RN.findNodeHandle(null);
 }
