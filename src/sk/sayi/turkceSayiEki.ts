@@ -16,8 +16,14 @@
  * ek DOKUNULMADAN kalır (nöbet `tr_sayi_eki` S3 onu yakar).
  *
  * METİN ARGÜMANI: saat "21:00" → saat okunur (yirmi bir → 'de), "22:30" →
- * dakika (otuz → 'da); "Mayıs 2026" → yıl (altı → 'dan); "2,5" / "1.000" →
- * ayırıcısız basamak (beş, bin); harfle biten metin kendi son ünlüsüne uyar.
+ * dakika (otuz → 'da); "Mayıs 2026" → yıl (altı → 'dan); "1.000" → nokta binlik
+ * ayırıcı (bin); ondalıkta virgülden sonrası KENDİ sayısı olarak okunur: "1,00"
+ * bir virgül sıfır sıfır (sıfır → 'dan), "2,50" elli, "1,05" beş (RN Blok 120 ←
+ * iOS Blok 117; eskiden virgül atılıp "1,00" yüz okunuyordu). Harfle biten metin
+ * kendi son ünlüsüne uyar.
+ *
+ * -ki: ünlü uyumuna girmez — "6'daki", "3'ünki", "2'ninki" (Blok 120 ← iOS 117;
+ * eskiden "6'dakı"). Arkasındaki ek ki'nin i'sine uyar ("6'dakiler").
  *
  * Arayüzsüz ve dil bağımsız: dil argümanla gelir (kapılar kabuğun `skDil()`ini verir).
  */
@@ -130,8 +136,13 @@ export const metinOkunusu = (metin: string): Okunus | undefined => {
     // Saat: "21:00" saat okunur, "22:30" dakika.
     if (basamak.every(c => c === '0')) basamak = sondanAl(h.slice(0, bas - 1), rakamMi);
   } else {
-    // Ayırıcılı / ondalık: "1.000" → 1000 (bin) · "2,5" → 25 (beş).
-    basamak = sondanAl(h, c => rakamMi(c) || c === '.' || c === ',').filter(c => c !== '.' && c !== ',');
+    // Ayırıcılı / ondalık: nokta binlik ("1.000" → bin); virgülden sonrası
+    // kendi sayısı ("1,00" → sıfır · "2,50" → elli · "1.000,40" → kırk).
+    const govde = sondanAl(h, c => rakamMi(c) || c === '.' || c === ',');
+    const v = govde.lastIndexOf(',');
+    basamak = v >= 0 && v + 1 < govde.length
+      ? govde.slice(v + 1).filter(c => c !== '.')
+      : govde.filter(c => c !== '.' && c !== ',');
   }
   if (basamak.length === 0) return undefined;
   const n = BigInt(basamak.slice(-18).join(''));
@@ -170,7 +181,7 @@ const coz = (e: string[], kesir: boolean): [Tur, string[]] | undefined => {
   if (DUSUK.has(ilk)) return ['yonelme', e.slice(1)];
   if (YUKSEK.has(ilk)) {
     const kalan = e.slice(1);
-    if (kalan.length === 1 && kalan[0] === 'n') return ['ilgi', kalan];
+    if ((kalan.length === 1 && kalan[0] === 'n') || (kalan[0] === 'n' && kalan[1] === 'k')) return ['ilgi', kalan];
     if (kalan[0] === 'n') return ['iyelik', kalan];
     return [kesir ? 'iyelik' : 'belirtme', kalan];
   }
@@ -234,8 +245,16 @@ export const ekYaz = (yazili: string, o: Okunus | undefined, kesir: boolean): st
       cikti = [d, genis(v), 'n'];
       break;
   }
+  let kiYeri = false;
   for (const h of kalan) {
     const onceki = [...cikti].reverse().find(x => UNLULER.has(x)) ?? v;
+    // -ki uyuma girmez: "k"dan sonraki dar ünlü hep "i".
+    if (kiYeri && (h === 'i' || h === 'ı')) {
+      cikti.push('i');
+      kiYeri = false;
+      continue;
+    }
+    kiYeri = h === 'k';
     if (YUKSEK.has(h)) cikti.push(dar(onceki));
     else if (DUSUK.has(h)) cikti.push(genis(onceki));
     else if (h === 'd' || h === 't') cikti.push(SERTLER.has(cikti[cikti.length - 1] ?? o.sonHarf) ? 't' : 'd');
