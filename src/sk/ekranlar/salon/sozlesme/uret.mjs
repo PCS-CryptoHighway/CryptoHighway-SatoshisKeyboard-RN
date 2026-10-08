@@ -24,7 +24,7 @@ const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
 const arg = (ad, v) => (args.indexOf(ad) >= 0 ? args[args.indexOf(ad) + 1] : v);
 const SERVER = resolve(arg('--server', process.env.SK_SERVER_DIR || resolve(KOK, '..', 'Server')));
-const IOS = resolve(arg('--ios', resolve(KOK, '..', 'IOS')));
+const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
 const REF = arg('--ref', 'origin/sk');
 const DOGRULA = args.includes('--dogrula');
 const HEDEF = resolve(BURASI, 'ayna.json');
@@ -139,6 +139,16 @@ const anahtarli = (metin, ozellik) => {
   return zorunlu(Object.keys(sonuc).length ? sonuc : undefined, ozellik);
 };
 const statikSayi = (metin, ad) => zorunlu(Number(new RegExp(`static let ${ad}\\s*=\\s*(\\d+)`).exec(metin)?.[1] ?? NaN) || undefined, ad);
+/**
+ * ZeroLaw durum sözü (iOS dil-rol 2026-10-07, KARAR 58 b · 61 a): eski biçim
+ * `static let X = "EN"` (tek dil, TR = EN) ya da yeni `static var X: String { dil("EN", "TR") }`.
+ */
+const durumSozu = (metin, ad) => {
+  const iki = new RegExp(`static var ${ad}: String \\{ dil\\("([^"]+)", "([^"]+)"\\) \\}`).exec(metin ?? '');
+  if (iki) return { en: iki[1], tr: iki[2] };
+  const tek = new RegExp(`static let ${ad}\\s*=\\s*"([^"]+)"`).exec(metin ?? '')?.[1];
+  return zorunlu(tek ? { en: tek, tr: tek } : undefined, ad);
+};
 const statikDize = (metin, ad) => zorunlu(new RegExp(`static let ${ad}\\s*=\\s*"([^"]+)"`).exec(metin)?.[1], ad);
 const renkHex = ad => zorunlu(new RegExp(`static let ${ad}\\s*=\\s*Color\\(hex:\\s*"([0-9A-Fa-f]{6})"\\)`).exec(ios.renkler)?.[1], ad);
 
@@ -167,7 +177,7 @@ const iosAyna = {
     otomatik: statikDize(ios.yuva, 'otomatikAnahtari'),
   },
   merdivenMantrasi: statikDize(ios.merdiven, 'mantra'),
-  sifir: { notYet: statikDize(ios.sifir, 'notYet'), unmarked: statikDize(ios.sifir, 'unmarked') },
+  sifir: { notYet: durumSozu(ios.sifir, 'notYet'), unmarked: durumSozu(ios.sifir, 'unmarked') },
   torenGunuAnahtari: zorunlu(/@AppStorage\("(ritual\.[a-zA-Z]+)"\)/.exec(ios.oda)?.[1], 'ritual.envelopeDay'),
   renkler: { celikNotr: renkHex('celikNotr'), celikKoyu: renkHex('celikKoyu'), bandYesili: renkHex('bandYesili'), fiilMenekse: renkHex('fiilMenekse') },
 };
