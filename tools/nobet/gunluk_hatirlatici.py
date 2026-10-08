@@ -304,4 +304,4 @@ if kirmizi:
     print("\n".join(f"   {k}" for k in kirmizi))
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} kural kırmızı (iOS {IOS_REF})")
 bitir(YESIL, f"{AD}: Daily Return hatırlatıcı iOS {IOS_REF} birebir (tek atış · pencere {I_BAS}–{I_SON} · tavan +{I_TAVAN} sa · "
-             f"ayar varsayılanı {I_VARSAYILAN} · izin yalnız anahtar açılınca · {KUTUPHANE} tek kapı)")
+             f"ayar varsayılanı {I_VARSAYILAN}, Android API < {E_API} kapalı (KARAR 86) · izin yalnız anahtar açılınca · {KUTUPHANE} tek kapı)")

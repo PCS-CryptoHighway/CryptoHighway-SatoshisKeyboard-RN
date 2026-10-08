@@ -31,7 +31,7 @@
  *     (Blok 121) gerçek anahtar: `gunlukDonus/hatirlatici.ts` (iOS
  *     `DailyReturnReminderScheduler` eşi, `react-native-notify-kit`). Android
  *     13+ izni YALNIZ oyuncu bu anahtarı AÇINCA istenir (ekran açılışı yalnız
- *     okur; KARAR 16). 22 sa streak hatırlatıcısının (iOS
+ *     okur; KARAR 16). Android ≤ 12'de varsayılan KAPALI (KARAR 86). 22 sa streak hatırlatıcısının (iOS
  *     `LFAStreakReminderScheduler`) RN eşi yok → satır yerinde, kilitli, NOT AVAILABLE.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -53,7 +53,13 @@ import {
   type RizaDurumu,
 } from './servis';
 import { BildirimKonuKaydi, EKRAN_KONU_KODLARI, type BildirimEkranHali } from './bildirimKonuKaydi';
-import { hatirlaticiAyariOku, hatirlaticiAyariYaz, hatirlaticiIptal } from '../gunlukDonus/hatirlatici';
+import {
+  AYAR_VARSAYILAN,
+  hatirlaticiAyariOku,
+  hatirlaticiAyariYaz,
+  hatirlaticiIptal,
+  varsayilanAyar,
+} from '../gunlukDonus/hatirlatici';
 import { useGunlukDonus } from '../../../store/gunlukDonusStore';
 
 /**
@@ -93,8 +99,8 @@ export const BildirimAyarlari: React.FC = () => {
   const [teyit, setTeyit] = useState(false);
   /** iOS `kayit.hidrasyonTamam` — çizim için ayna; GERÇEK kilit `kayit.current`. */
   const [kilitAcik, setKilitAcik] = useState(false);
-  /** iOS `@AppStorage("dailyReturnRemindersEnabled")` — yerel kayıt, sunucu tercihi değil. */
-  const [gunlukHatirlatma, setGunlukHatirlatma] = useState(true);
+  /** iOS `@AppStorage("dailyReturnRemindersEnabled")` — yerel kayıt, sunucu tercihi değil; ilk çizim KARAR 86 varsayılanı. */
+  const [gunlukHatirlatma, setGunlukHatirlatma] = useState(() => varsayilanAyar(AYAR_VARSAYILAN));
 
   /** IOS-SIGNAL — yazmanın TEK kapısı (taban yoksa ya da fark yoksa yazma yok). */
   const kayit = useRef(new BildirimKonuKaydi());

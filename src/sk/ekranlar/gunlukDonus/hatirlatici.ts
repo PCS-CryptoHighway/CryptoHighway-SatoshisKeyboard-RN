@@ -9,7 +9,8 @@
  *   · tek slot: her kurulum öncekini siler (aynı kimlik);
  *   · gövde sunucu gerçeğinden: sonraki döngü günü + yarının altın ipucu;
  *   · izin yoksa SESSİZ; reddedildiyse ömürde bir köprü (`NotificationDeniedBridge`);
- *   · ayar anahtarı `dailyReturnRemindersEnabled`, varsayılan AÇIK;
+ *   · ayar anahtarı `dailyReturnRemindersEnabled`, varsayılan AÇIK (Android ≤ 12
+ *     hariç — KARAR 86, aşağıda `varsayilanAyar`);
  *   · dokunuş `deeplink: daily_return` → sahne (`notif` kaynağı).
  *
  * Bilerek farklı:
@@ -24,6 +25,7 @@
  * Kütüphane (`react-native-notify-kit`) YALNIZ bu dosyadan içe alınır (nöbet H2).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import notifee, { AlarmType, AndroidImportance, EventType, TriggerType, type Notification } from 'react-native-notify-kit';
 import type { GunlukDonusEv } from '../../../services/gunlukDonus/gunlukDonus.service';
 import { SheetAPI } from '../../../store/sheetStore';
@@ -49,6 +51,17 @@ export const TAVAN_MS = 20 * 3600 * 1000;
 export const ESIK_MS = 60 * 1000;
 /** iOS `userInfo["deeplink"]`. */
 export const DERIN_BAG = 'daily_return';
+
+/**
+ * KARAR 86 (Blok 123) — hatırlatıcı yalnız oyuncunun AÇIK onayından sonra gider.
+ * API ≥ 33 ve iOS'ta bu onay sistem izni penceresidir (`bildirimIzni.ts` aynı eşik).
+ * API < 33'te izin kurulumla gelir, oyuncu hiçbir şey onaylamamıştır → orada
+ * anahtarların "hiç yazılmamış" varsayılanı KAPALI; oyuncu kendisi açınca başlar.
+ * Kayıtlı değer (oyuncunun seçimi) her zaman korunur; okuma varsayılanı yazmaz.
+ */
+export const IZIN_PENCERESI_API = 33;
+export const izinKurulumla = (): boolean => Platform.OS === 'android' && Number(Platform.Version) < IZIN_PENCERESI_API;
+export const varsayilanAyar = (ios: boolean): boolean => (izinKurulumla() ? false : ios);
 
 /** iOS `parseServerDate` — kesirli ya da kesirsiz ISO-8601; başka biçim = bildirim yok. */
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
@@ -89,10 +102,10 @@ export const hatirlaticiGirdisi = (home: GunlukDonusEv | undefined): Hatirlatici
   return { nextClaimAt: home.today.nextClaimAt, streakCurrent: home.streak.current, nextCycleDay: sonraki, rewardHint: odulIpucu(home, sonraki) };
 };
 
-/** Kayıt yoksa iOS varsayılanı (açık). */
+/** Kayıt yoksa iOS varsayılanı (açık) — Android ≤ 12'de kapalı (KARAR 86). */
 export const hatirlaticiAyariOku = async (): Promise<boolean> => {
   const v = await AsyncStorage.getItem(AYAR_ANAHTARI).catch(() => null);
-  return v === null ? AYAR_VARSAYILAN : v === 'true';
+  return v === null ? varsayilanAyar(AYAR_VARSAYILAN) : v === 'true';
 };
 
 export const hatirlaticiAyariYaz = (acik: boolean) => AsyncStorage.setItem(AYAR_ANAHTARI, String(acik)).catch(() => undefined);

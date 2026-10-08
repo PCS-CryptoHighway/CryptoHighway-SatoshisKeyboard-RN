@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-hatirlatici-2 — KARAR 86 (Android ≤ 12 hatırlatıcı varsayılan KAPALI) + 22 sa streak hatırlatıcısı (iOS ref **ebcd7751** `LFAStreakReminderScheduler` + `NotificationsSettingsView` + `LFAOmegatsuResultHost` + `OrdersViewModel.convergenceReminderOverride`; dal `sk-rn-hatirlatici-2` ← `sk-rn-hatirlatici` 3b2dd2a (Blok 121), worktree `RN-hatirlatici-2`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_b0792b2c; **Blok 123**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Adım 1 ✓ KARAR 86:** kırmızı (9dbf92d: nöbet `gunluk_hatirlatici` H12 → 🔴 9 · jest 4 ✕) → kod: `hatirlatici.ts` `IZIN_PENCERESI_API = 33` (nöbet `bildirimIzni.ts` izin penceresi eşiğinden okur) · `izinKurulumla()` (Android API < 33) · `varsayilanAyar(ios)` → API < 33'te `false`, değilse iOS varsayılanı; `hatirlaticiAyariOku` kayıt yoksa `varsayilanAyar(AYAR_VARSAYILAN)` (okuma yazmaz → oyuncunun kayıtlı seçimi korunur) · Ayarlar ilk çizimi aynı varsayılandan (API 32'de AÇIK→KAPALI sıçraması yok). İzin yolu değişmedi: API < 33'te oyuncu anahtarı açınca `izinDurumu` (kurulum izni) okunur → izinliyse yeniden planlar. → `gunluk_hatirlatici` 🟢 · tsc 0 · jest `gunluk-donus` + `ayarlar` **228/228**.
+
 ## 2026-10-09 · RN-hatirlatici — Daily Return hatırlatıcı yerel bildirim (iOS ref **ebcd7751** `DailyReturnReminderScheduler` + `NotificationsSettingsView` · dal `sk-rn-hatirlatici` ← `sk-rn-gunluk-sahne` b39a24f (Blok 115), worktree `RN-hatirlatici`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_b0792b2c; **Blok 121**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Adım 0 ✓ kütüphane seçimi (ölçüm 10-09 00:4x, `npm view` + GitHub API):**
