@@ -1,5 +1,45 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · R-K6b — kalan en-US sayı modülleri TR biçime (dal `sk-k6b` ← `origin/sk-k6-sayi` a6f97a9 + `origin/sk` e67cead, worktree `RN-k6b`; Opus 5.5 · High; orkestra `local_77ae6c7e`) · **`sk`ye BİRLEŞMEDİ** (birleşme Reader/orkestra)
+
+Dayanak: Reader 10-07 "ilerle bütün bekleyen çipleri paralel" + 10-08 "durma artık ilerle". Kural: `SANAL-DOLAR-ISTEMCI-KURALI.md` SAYI BİÇİMİ · KARAR 52 (a, d, i) · KARAR 62 (c, f). Rakam kesin ikili değerden (`toFixed`), Intl yalnız ayraç.
+
+**Tam liste (önce `grep`: `toLocaleString('en-US'` · `NumberFormat('en-US'` · `toFixed(` · elle `\B(?=(\d{3})+…)` · önde `×`; `src/sk`, testler hariç):**
+
+| Modül · yer | Önce (TR oyuncuda) | Sonra TR (EN aynı kaldı) |
+|---|---|---|
+| `sayi.ts` (çekirdek) | `sayiDizesiMetni` yoktu (v3 `dize` satırları RN'de sınanmıyordu) | + `sayiDizesiMetni` (Server aynası) · `tamSayiMetni` (iOS `TrueScale.exact`) · `kisaSayiMetni` (iOS `formatToShortNumber`; TR harf sanal $ `kisa` ile aynı: ` B · Mn · Mr · Tn`) |
+| lonca `bicim.kisaSayi` | Order Hub puanı `1.5K` | `1,5 B`; kodda sabit EN cümleler (iOS'ta da EN) EN sayıyla — bir cümlede iki biçim yok |
+| sezon `kesin` · `kisaSayi` | `390 / 1,000 HXP` · `+2,500 Gold` · `1.2K` | `390 / 1.000 HXP` · `+2.500 Gold` · `1,2 B`; "ENTERED · N pts" EN sabit → EN |
+| mağaza `miktarBicimi` · `paketIcerikSatiri` · `kisaSayi` | `25,000 GOLD` · `5,000 Gold + 3x …` | `25.000 GOLD` · `5.000 Gold + 3x …` · VIP `747,3 Mr` |
+| ayarlar `kisaSayi` · `kisaSayiMetin` · `tumZamanSkoru` | `1.9M` · `2.5K` | `1,9 Mn` · `2,5 B` |
+| ilerleme `oranMetni` (drop) · `carpanMetni` (Daily) | `0.0999%` · `×0.5` | `%0,0999` · `0,5x` (EN `0.5x`; KARAR 62 c) |
+| defterler `kesinPara` · Proving `oranYazisi` · drift · Kayıt Salonu gücü | `2,400.00` · `%26.125` (EN'de de önde %!) · `0.02%` · `×20` | `2.400,00` · `%26,125` (EN artık `26.125%`, aynı ekranın cümlesi "25%" diyordu) · `%0,02` · `20x` |
+| salon `tamSayi` · `komboAfisi` | `1,000 Gold` · `ZANSHIN ×5` | `1.000 Gold` · `ZANSHIN 5x` |
+| sefer `tamSayi` · `carpan` | `250,000` · `×1.70` | `250.000` · `1,70x` |
+| terminal `marjMetni` (`oranTeminati`) + çip etiketi | alan `10.00`, çip `10%` | alan `10,00` (girdi: binlik yok, K7; `girdiSayisi` geri okur), çip `%10` |
+| kabuk üst bar Gold | `toLocaleString('en-US')` → `12,500` | `12.500` |
+| uyanış Strike kombosu | `Combo ×3` | `Combo 3x` |
+| paket `keysMetni`/Gold/H2O | dilli ama kendi regex + Intl | tek `grupla` + `sayiMetni` (çıktı aynı) |
+
+**Bilerek dokunulmayan (ölçüldü):** Arcade katı `×` (kod + iOS aynası `uyanis.arcade.kat` birlikte; R-K6 kararı, I-K6-7) · cihaz ölçeği `@2.625x` (teknik etiket) · paket seri `No. 1.234` (iOS da grupluyor, zaten dilli) · `terminal/bicim` `sabitOndalik`/`kisaSayi` (çağıranı 0) · `ilerleme.tamTutar` (çağıranı 0) · kanon `toFixed(8)` (imza) · SVG/rgba `toFixed`.
+
+**Nöbet (yeni):** `tools/nobet/sayi_bicim.py` (`nobetler.sh`e girdi) — `src/sk` 311 dosya: dilsiz en-US biçimleyici · elle gruplama regex'i · önde `×` · U+2212 · ekranda `toFixed`; izin dosya×desen başına sayı + gerekçe, yalnız azalır; dedektör her koşuda 15/15 kendi mutasyonu. **Mutasyon** `sayi_mutasyon.py` **37/37 öldü** (R-K6 14 + R-K6b 23; ilk koşuda M20 HXP çubuğu YAŞADI → TR render testi eklenmemişti, eklendi, öldü; M35–M37 testsiz kod satırları statik nöbetle öldü). Render testleri EN+TR: lonca Order Hub, sezon HXP + VIP, mağaza Gold, ayarlar kariyer, ilerleme Daily, defterler Proving, salon vitrin onayı, sefer kırılım, terminal çip + alan.
+
+**Yol üstünde bulunan ve kapatılan (dal dışı kırıklar):**
+1. **Pre-push kancası worktree'de `GIT_DIR` sızdırıyordu** → `git -C ../Server|../IOS` okumaları RN deposuna gidiyor, sahte 🔴 (sosyal, defterler) ve sahte ⚪ (sefer, sezon, paket). `nobetler.sh` kökü bulduktan sonra git değişkenlerini temizler (`f88e3cc`; aynı ağaç GIT_DIR'li: önce 🔴 3, sonra 0).
+2. **`../IOS` çalışma kopyası 10-08 sabahı 34 commit ileri alındı (origin/sk 59799879)** → diski okuyan üreticiler her RN dalında kırmızı. Ayna tazelendi; `dil-ustune` 21 satırın 18'i KAPANDI → silindi (açık kalan: 3 Sefer satırı). Metin farkları iOS'tan: TR LESSONS → DERSLER, YOLLAR → PATİKALAR, ayarlar 2 satır, ilerleme +7 başarım anahtarı, lonca +1 anahtar, What Remains boş satırı HENÜZ DEĞİL.
+3. **iOS `ZeroLaw` iki dilli oldu** (68eeeffd) → salon sözleşme üreticisi ayrıştıramıyordu (canlı sözleşme testi her dalda 🔴). Üretici EN değeri iki şekilden de okur; ayna bayt aynı. ⚠ RN ZeroLaw sözcükleri (NOT YET, UNMARKED …) TR'de hâlâ EN — **parite açığı**, ayrı dilim.
+4. `sayi.ts`e editör 4 görünmez U+00A0 yazmıştı (RN-6'daki tuzak) → açık `\u00A0` kaçışı.
+
+**Kanıt (ağaç `d8940c2`):** tam filo `bash tools/nobetler.sh` → **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 tavanda · `sanal_dolar` P1X 8 — taban) · ⚪ 2 (`ad_taramasi` liste yok · `yol_paritesi` openapi yok — taban) · tsc **0** · jest **2240/2249, kırık 0** (9 atlanan `uctanUca.yerel`, taban) · `sayi_bicim` 🟢 · mutasyon 37/37 · ad taraması (dal farkı + commit kimliği/mesajı) **0**. Pre-push her push'ta koştu, `--no-verify` YOK.
+**Sayı dökümü:** `karne/k6b/sayilar-en-tr.txt` — 23 yüzey, aynı girdi EN/TR, ekranın çağırdığı gerçek fonksiyonlardan; `dokum.test.ts` kaymada kırmızı.
+**Kare:** emülatör karesi — aşağıdaki satıra bak. M0: terminal MARGIN çipleri `karne/k6b/m0-terminal-margin.png` (M0 parçası stilsiz çizilir; içerik EN `10% 25% 50% MAX`) · sezon M0 metni EN `1,240 / 2,000 HXP` ve `Monthly stipend: +200 Gold` (`M0/m0/ch-sk-m0.html` highwaypass/vip ekranı; başsız tarayıcıda gezinme işlevi dışarı açık değil → kırpım alınamadı).
+**Dört başlık:** animasyon/efekt · ses/haptik: kod satırı yok (yalnız metin değeri), cihazda ölçülemedi · anatomi: TR'de harf sayısı ±1 (`1.5K` → `1,5 B` +1 · `×1.70` → `1,70x` aynı · `10%` → `%10` aynı); dar hücre riski kısa sayı + boşluklu harf (`1,5 B`) — cihazda ölçülemedi · oynanış: teminat alanı TR'de virgüllü dolar, `girdiSayisi` iki ayracı da okur (test). M0 rol terimi aynı.
+
+**Açık (önerimle):** (a) RN ZeroLaw TR sözcükleri (iOS 68eeeffd paritesi) — ayrı RN dilimi · (b) Arcade `×` iOS `uyanis.arcade.kat` dizesiyle I-K6-7'de · (c) kancanın symlink'i `RN-canli-dil`deki kopyayı gösteriyor; o worktree silinirse kanca kırılır → birleşimden sonra `kanca-kur.sh` ana `RN`den yeniden koşulmalı.
+
+
 ## 2026-10-07 · Kur adı süpürmesi (h.34) — oyun parası ekranda virtual $ (aynı dal, commit `2fac4b7`; orkestra `local_cc9393fc` önerimi kabul etti)
 
 **Rol ayrımı (ölçüldü):** CH 1.3'te "USD" oyun cüzdanının parası (`usdBalance`) ve eşya pazarının kotasyonu (`quoteAsset 'USD'`) — ikisi de sanal $ rolü; gerçek kripto fiyatı bu yüzeylerde yok. **Kalan (kod/sözleşme):** her `=== 'USD'` karşılaştırması, `useTopUps('USD')`, filtre değerleri, `Intl` `currency: 'USD'` biçimi (ekrana `$` basar). **Değişen (ekran):** tek yardımcı `src/sk/para/kurAdi.ts` (`kurEtiketi` · `sanalKurEtiketi` · `sanalKurCumle`, dil `i18next`) — Kervan sekmesi · CurrencyCard (SubHeader, Activity, Margin) · marj/emir girişi · Create Order marj · Pro terminal + çift listesi filtre çipleri ve kotasyon adı · çift başlığı/seçici · LiveTicker · eşya pazar kartı · fiyat sayfası · son işlemler (TimeCard biçimi için kod `quoteName` ayrı tutuldu) · al/sat varlık adı · profil bakiyesi + işlem satırı · satış geçmişi · LFA / Mini / Laser TR metinleri + çarpan · Overload uyarısı · Refinement maliyeti · yetersiz bakiye + hasat diyalogları · SK terminal marj eki · JSON (Kervan sekmesi, ödüllü reklam alt yazısı, fiyat hatası, çarpan etiketi; TR "USD Carpani" → **Sanal $ Çarpanı**). Hiç kullanılmayan iki `'5000 USD'` varsayılan prop → boş (uydurma veri kalmasın). 32 ts/tsx dosyası.
