@@ -6,6 +6,8 @@ jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 
 import {
   gunlukDurumCoz,
+  gunlukBaglamaGerekli,
+  gunlukToplanabilir,
   gunlukGorevCoz,
   gunlukTahsilCoz,
   kampanyalarCoz,
@@ -77,6 +79,21 @@ describe('daily-challenge çözümleyicileri', () => {
     expect(gunlukDurumCoz({ date: '2026-10-01', modifier: MOD, currentChain: 0 })).toBeUndefined();
     expect(gunlukTahsilCoz({ success: true, alreadyClaimed: false, rewardP1x: 50, newP1xBalance: '1050' })?.newP1xBalance).toBe('1050');
     expect(gunlukTahsilCoz({ success: false, alreadyClaimed: false, rewardP1x: 0, reason: 'threshold not met' })?.reason).toBe('threshold not met');
+  });
+  // KARAR 53 (d) · iOS `DailyChallengeStatus` (eee94bd6): `rewardEligible: Bool?` — nil = eski sunucu = açık.
+  it('durum: rewardEligible okunur; tipi yanlışsa yanıt düşer; toplanabilir / bağlama gerekli iOS formülü', () => {
+    const D = { date: '2026-10-01', modifier: MOD, currentChain: 12, targetChain: 12, hasMet: true, claimed: false, rewardP1x: 50 };
+    const yok = gunlukDurumCoz(D)!;
+    const kapali = gunlukDurumCoz({ ...D, rewardEligible: false })!;
+    const acik = gunlukDurumCoz({ ...D, rewardEligible: true })!;
+    expect(yok.rewardEligible).toBeUndefined();
+    expect(kapali.rewardEligible).toBe(false);
+    expect(gunlukDurumCoz({ ...D, rewardEligible: 'no' })).toBeUndefined();
+    expect([gunlukToplanabilir(yok), gunlukBaglamaGerekli(yok)]).toEqual([true, false]);
+    expect([gunlukToplanabilir(acik), gunlukBaglamaGerekli(acik)]).toEqual([true, false]);
+    expect([gunlukToplanabilir(kapali), gunlukBaglamaGerekli(kapali)]).toEqual([false, true]);
+    expect(gunlukBaglamaGerekli({ ...kapali, claimed: true })).toBe(false);
+    expect(gunlukBaglamaGerekli({ ...kapali, hasMet: false })).toBe(false);
   });
 });
 

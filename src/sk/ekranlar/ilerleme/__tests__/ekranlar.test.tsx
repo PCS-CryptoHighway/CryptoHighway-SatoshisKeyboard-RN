@@ -47,6 +47,7 @@ import { useGunlukDurumu, useOdulDurumu, useSeriDurumu, useSezonDurumu, useTally
 import { YOL_TABANI, BOS_KOK_ROTASI, rnHedefi } from '../../../kabuk/yol';
 import { SK_YOLLAR } from '../../../kabuk/sozlesme';
 import { kayitDenetimi, skGruplari } from '../../kayit';
+import * as kabukHis from '../../../kabuk/his';
 
 const Yigin = createNativeStackNavigator();
 const bos = (id: string) => () => <View testID={id} />;
@@ -325,6 +326,46 @@ describe('DAILY CHALLENGE', () => {
     await bas(r, 'gunluk-tahsil');
     expect(var_(r, 'gunluk-tahsil-hata')).toBe(true);
     expect(useTorenKuyrugu.getState().kuyruk).toHaveLength(0);
+  });
+
+  // KARAR 53 (d/e) · iOS `DailyChallengeView` (eee94bd6) `SKOdulDuvari(kaynak: "daily_challenge")`:
+  // hedef tuttu ama sunucu toplamayı reddedecek → CLAIM çizilmez, duvar; dokunuş light his → bağlama sheet'i.
+  it('ödül duvarı: hedef tuttu + rewardEligible false → CLAIM yok, duvar → light his + bağlama sheet, POST yok', async () => {
+    const hisCasusu = jest.spyOn(kabukHis, 'his');
+    mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+    mockYanitlar['GET /daily-challenge/status'] = { data: { ...DURUM, currentChain: 12, hasMet: true, rewardEligible: false } };
+    const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+    expect(var_(r, 'gunluk-tahsil')).toBe(false);
+    expect(metin(r, 'sk-odul-duvari-daily_challenge')).toBe('You can keep playing. Connect your account with Apple or Google to collect.');
+    expect(var_(r, 'sk-hesap-bagla')).toBe(false);
+    hisCasusu.mockClear();
+    await bas(r, 'sk-odul-duvari-daily_challenge');
+    expect(hisCasusu.mock.calls).toEqual([['light']]);
+    expect(var_(r, 'sk-hesap-bagla')).toBe(true);
+    expect(mockCagrilar.filter(c => c.yol === '/daily-challenge/claim')).toHaveLength(0);
+    hisCasusu.mockRestore();
+  });
+
+  it('ödül duvarı şart emekten ÖNCE: hedefe ulaşılmadı + rewardEligible false → hedef satırı + duvar', async () => {
+    mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+    mockYanitlar['GET /daily-challenge/status'] = { data: { ...DURUM, rewardEligible: false } };
+    const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+    expect(metin(r, 'gunluk-hedefe-ulas')).toContain('Reach 12 chains today');
+    expect(var_(r, 'sk-odul-duvari-daily_challenge')).toBe(true);
+  });
+
+  it('ödül duvarı yalnız açık false: alan yok (eski sunucu) ya da true → duvar yok, CLAIM var; alındıysa duvar yok', async () => {
+    mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+    mockYanitlar['GET /daily-challenge/status'] = { data: { ...DURUM, currentChain: 12, hasMet: true, rewardEligible: true } };
+    let r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+    expect(var_(r, 'sk-odul-duvari-daily_challenge')).toBe(false);
+    expect(var_(r, 'gunluk-tahsil')).toBe(true);
+    act(() => r.unmount());
+    useGunlukDurumu.getState().sifirla();
+    mockYanitlar['GET /daily-challenge/status'] = { data: { ...DURUM, currentChain: 12, hasMet: true, claimed: true, rewardEligible: false } };
+    r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+    expect(var_(r, 'sk-odul-duvari-daily_challenge')).toBe(false);
+    expect(var_(r, 'gunluk-alindi')).toBe(true);
   });
 
   it('görev okunamadı → hata kartı + yeniden dene (uydurma modifier yok)', async () => {

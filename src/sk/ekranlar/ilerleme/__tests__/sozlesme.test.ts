@@ -55,7 +55,7 @@ export const ALAN_SOZLESMESI: ReadonlyArray<{ uc: string; dosyalar: string[]; al
       'date', 'modifier', 'resetsAt', 'serverTime', 'marketOffer', 'upcoming',
       'id', 'title', 'description', 'bonusMultiplier', 'targetScore',
       'coin', 'side', 'direction', 'sizeP1x', 'leverage', 'note',
-      'currentChain', 'targetChain', 'hasMet', 'claimed', 'rewardP1x',
+      'currentChain', 'targetChain', 'hasMet', 'claimed', 'rewardP1x', 'rewardEligible',
       'success', 'alreadyClaimed', 'newP1xBalance', 'reason',
     ],
   },
