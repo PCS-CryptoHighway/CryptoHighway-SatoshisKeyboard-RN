@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN 2. dalga birleşimi (dal `sk-rn-birlesim-2` ← `origin/sk-u3-ekonomi` 004c773; worktree `RN-birlesim-2`; orkestra `local_640730ca`) · **`sk`ye push YOK** (Reader betiği Blok 10)
+
+Sıra: `sk-dil-ustune` c4e5d79 → `sk-streak-chain` 7d80b02 → `sk-k6b` f6517c7. Çakışmalar: DURUM (üçünde de, iki taraf korundu) · `salon/sozlesme/uret.mjs` (dalganın `durumSozu`su iki iOS şeklini ve iki dili okur → k6b'nin `zeroLawEn`inin üst kümesi; ayna bayt aynı) · `tools/dil-ustune.mjs` (dalganın kapanış notu + iki EN Sefer satırı; açık 5 Sefer satırı). Üretilen tablolar elle seçilmedi: 17 üretici `--dogrula` iOS 59799879 · Server 2676bc5e'ye karşı **17/17 🟢**.
+**Kanıt:** tam filo **🟢 22 · 🔴 0** · 🟠 2 (eslint 64/226 · sanal_dolar P1X 8) · ⚪ 2 (ad listesi · openapi — taban) · tsc 0 · jest **2267/2276, kırık 0** (9 `uctanUca.yerel`) · mutasyon sayı **37/37** · canlı dil **32/32** · sanal $ **28/28** · `react-native bundle --platform android` çıkış 0 (7,14 MB) · Gradle `assembleDebug --no-daemon` **BUILD SUCCESSFUL 2m 41s** (APK 79,6 MB, sha256 `0cae4a7a70b85a523c8b…`) → `clean` ✓ · ad taraması (fark + commit kimliği/mesajı) 0 · `git status` temiz. Pre-push kancası `RN-birlesim-2/tools/nobet/pre-push`e yeniden kuruldu.
+
 ## 2026-10-08 · U3 — Ultimate Gold bonusu + rozet pasifi (KARAR 66 · 67 · 68) · dal `sk-u3-ekonomi` ← `origin/sk-canli-dil` e67cead, worktree `RN-u3` (Opus 5.5 · High; orkestra `local_cc9393fc` → `local_77ae6c7e`) · commit `abb8d64` `8cf01bd` `f5920be` + DURUM · **`sk`ye BİRLEŞMEDİ** · birleşme sırası: Server `sk-u1u5-ekonomi` d7a47374 → bu dal
 
 Dayanak: `KARAR-NOTU-ULTIMATE-LFA-2026-10-07.md` §4 U3 · `KARAR-NOTU-ROZET-PASIF-2026-10-07.md` §4 U3 · `KARAR-NOTU-ULTIMATE-GOLD-ORAN-2026-10-08.md` §4 · Server `sk-u1u5-ekonomi` d7a47374 (`goldEarned`, `goldBonusTavan`, `passiveLevel`, `passiveState`, `PASSIVE_NOT_OWNED`, şablon `lfa_badge_passive_dormant`) · Server `DURUM.md` 2026-10-08 "Deneyim kabulü" D1–D11. Dil anahtarları iOS U2 (`sk-u2-ekonomi`, `local_059b664a`) ile aynı adlar; TR seviye "Seviye {{level}}" (iOS `tr_etiket_kopyasi_guard`).
