@@ -437,7 +437,9 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
 
   it('tally a11y: her düğüm iOS `dugumSesi` etiketi + çekim ipucu, EN + TR (Blok 130)', async () => {
     const etiket = (r: ReactTestRenderer.ReactTestRenderer, id: string) => bul(r, id)[0]?.props.accessibilityLabel;
-    const ipucu = (r: ReactTestRenderer.ReactTestRenderer, id: string) => bul(r, id)[0]?.props.accessibilityHint;
+    // İpucu HOST düğümde ölçülür (Bas'ın Pressable'a geçirdiği; sarmalayıcının prop'u değil).
+    const ipucu = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
+      r.root.findAll(n => n.props.testID === id && typeof n.type === 'string')[0]?.props.accessibilityHint;
     const i18n = jest.requireMock('i18next') as { language: string };
     const beklenen = {
       en: {
