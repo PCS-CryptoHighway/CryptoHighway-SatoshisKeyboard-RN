@@ -1,5 +1,67 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · RN-his-medium — açık `'medium'` haptiklerin iOS rolüne birebir eşlemesi (iOS ref **56dc3e21** = `sk-k6-birlesim-6` ucu; 59799879 + streak 67889f23'ü içerir) (dal `sk-rn-his-medium` ← `origin/sk-rn-birlesim-4` ae921ce, worktree `RN-his-medium`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_0c43c830; **Blok 84**) · **`sk`ye BİRLEŞMEDİ**
+
+- **Kapsam:** Blok 79 "31 çağrı / 20 dosya" saydı (taban d7bae2d). Bu tabanda (ae921ce, tr-pano + toren-ses + his-ayar katlı) haptik `'medium'` yazan **40 kod satırı / 25 dosya** (açık `his/fx.his/paketHissi` + `hisTuru="medium"`; `SkAltNavigator` dahil, Blok 79'da doğrulandı). Hepsi tek tek iOS'ta aynı olaya bağlandı (dosya:satır okundu); komşu üç satır (whiff · vitrin seçimi · şifre tuşu) aynı dosyalarda bulunduğu için eklendi.
+- **Adım 1 ✓ kırmızı (`00d8eb6`):** `tools/nobet/his_rol.py` — K (iOS kaynağı, 41 kural: iddia edilen stil iOS'ta var mı) · R (RN rolü, 38 kural) · E (envanter: haptik `'medium'` geçen her kod satırı onaylı listede, dosya başı adet) → tabanda iOS 41/41 🟢, RN **🔴 48**; jest `__tests__/his-rol/rol.test.ts` (6) → **4 kırık**. `tools/nobetler.sh`e eklendi.
+- **Adım 2 ✓ kod (`b6c133e`):** `fx.ts` tür kümesi + `rigid` · `soft` (iOS `hapticFeedback(style:)`; kütüphane 2.3.3 iki platformda destekler) + `hata` (iOS `HapticManager.fire(.error)`: rigid + 80 ms sonra rigid) · kabuk `his()` bütün türleri alır (varsayılan `light` kalır) · sezon `Duyuru`ya `his` alanı (olaydan; ton yalnız renk) · `UyariKarti` düğmesi haptiği yalnız `his` verilirse çalar.
+- **Eşleme tablosu** (RN satırları ae921ce'deki hâliyle; iOS yolları `CryptoHighway/` altı):
+
+  | RN dosya:satır | olay | iOS dosya:satır | iOS stil | karar |
+  |---|---|---|---|---|
+  | `uyanis/ekran/Baglanti.tsx:65` | CONNECT "Bağla" | `SK/Uyanis/SKUyanisBaglantiSahnesi.swift:55` | medium | AYNI |
+  | `uyanis/ekran/Baglanti.tsx:116` | sağlayıcı kapısı | `SKUyanisBaglantiSahnesi.swift:195` `.login, .medium` | medium | AYNI |
+  | `uyanis/ekran/parcalar.tsx:110` | AksiyonTusu basış | `SK/Bilesen/SKAksiyonTusu.swift:183` | medium | AYNI |
+  | `sezon/parcalar.tsx:379` (uyarı dalı `light`) | Pass uyarısı (claim hatası · boş · mağaza · etkinlik) | `ViewModel/HighwayPassViewModel.swift:169` · `LiveEventsViewModel.swift:142` `fire(.warning)` | uyari | **light → uyari** |
+  | `sezon/parcalar.tsx:379` (kutlama dalı `medium`) | tier-up · premium açılış · claim-all · VIP · tek claim | `AchievementCelebrationOverlay.swift:202/211` (milestone heavy / değilse successPop) · `PurchaseAscensionHost.swift:239` (rank 2 → heavy) | heavy / success | **medium → olaydan:** tier-up · premium · claim-all · VIP `heavy`; tek claim zirve `heavy`, değilse `success` |
+  | `salon/DurusOdasiEkrani.tsx:78` | duruşu kuşan | `View/Main/Games/FightArena/StanceChamberView.swift:108/110` | success | **→ success** |
+  | `salon/DovusSahnesi.tsx:272` | perfect / hit | `FightBoutView.swift:350/354` | medium / light | AYNI |
+  | `salon/DovusSahnesi.tsx:409` | bandı yeniden gönder | `FightBoutView.swift:418` `.action, .medium` | medium | AYNI |
+  | `salon/DovusSahnesi.tsx:445` | tören (yenilgi / zafer) | `FightBoutView.swift:460–464` | rigid / success | **→ yenilgi rigid · zafer success** |
+  | `salon/VitrinEkrani.tsx:108` | vitrin kaydı | `ShowcaseManagement.swift:125` `.win, .successPop` | success | **→ success** |
+  | `rehber/Onboarding.tsx:232` | son sayfa Get Started | `View/Onboarding/Onboarding.swift:86` `.login, .successPop` | success | **→ success** |
+  | `ayarlar/SifreGuncelle.tsx:56` | şifre değişti | `Components/Settings/UpdatePasswordView.swift:307` | success | **→ success** |
+  | `ayarlar/BildirimAyarlari.tsx:144` | tercih okuma düştü | `NotificationsSettingsView.swift:666–667` `fire(.error)` | rigid ×2 | **→ hata** |
+  | `ayarlar/BildirimAyarlari.tsx:189` | tercih kaydı düştü | `NotificationsSettingsView.swift:803–804` `fire(.error)` | rigid ×2 | **→ hata** |
+  | `ayarlar/BildirimAyarlari.tsx:488` | pazarlama rızası kabul | `MarketingConsentSheet.swift:64` `hapticFeedback()` | light | **→ light** |
+  | `ayarlar/bilesenler.tsx:200` (`UyariKarti`, 6 kart) | şifre başarı/hata/posta "OK"·"mail" · bildirim "kapalı" Ayarlar/Vazgeç · primer "şimdi değil" | `UpdatePasswordView.swift:209–251` · `NotificationsSettingsView.swift:189–195` sistem `.alert` · `:401–403` `his:[YOK]` | **iOS'ta yok** | **haptik kalktı** (çift haptik de gitti: şifre başarısında `success` + OK `medium`) |
+  | `ayarlar/bilesenler.tsx:200` (primer CTA) | bildirim izni sor | `NotificationsSettingsView.swift:423` `.action, .medium` | medium | AYNI (artık açık `his: 'medium'`) |
+  | `ilerleme/StreakHubEkrani.tsx:156` | seri nabzı | `View/Main/Streak/StreakHubView.swift:180` | medium | AYNI |
+  | `ilerleme/SkStreakEkrani.tsx:209` | council satırı | `SK/Ekranlar/SKStreakKoku.swift:178` | light | **→ light** |
+  | `ilerleme/SkStreakEkrani.tsx:295` | adımlar bitti kapısı | `SKStreakKoku.swift:251` | light | **→ light** |
+  | `ilerleme/SkStreakEkrani.tsx:361` | gold al | `SKAksiyonTusu.swift:185` (mandal) | medium | AYNI |
+  | `ilerleme/SkStreakEkrani.tsx:376` | ödül duvarı | `SK/Bilesen/SKOdulDuvari.swift:27` | light | **→ light** |
+  | `ilerleme/SkStreakEkrani.tsx:636` | bildirim satırı | `SKStreakKoku.swift:648` | light | **→ light** |
+  | `store/skIlerlemeStore.ts:78` | gold talebi HATA | `SKStreakKoku.swift:428` `guard … else { return }` | **iOS'ta yok** | **kalktı**; başarı `:82` `success` → iOS `play(.success, haptic: .medium)` = `fx.sistem('success','medium')` |
+  | `lonca/clash/ClashLobiEkrani.tsx:69` | eşleşme geldi | `View/Main/Clash/ClashLobbyView.swift:51` `.win, .successPop` | success | **→ success** |
+  | `sefer/SeferEkrani.tsx:141` | sefer CLAIM | `Components/Sefer/SeferView.swift:188` | light | **→ light** (prop silindi, varsayılan) |
+  | `sefer/SeferEkrani.tsx:296` | boş durum → LFA | `SeferView.swift:425` | light | **→ light** |
+  | `ilerleme/GunlukGorevEkrani.tsx:231` | günlük tahsil | `View/Main/DailyChallenge/DailyChallengeView.swift:379` | light | **→ light** |
+  | `ilerleme/GunlukGorevEkrani.tsx:387` | pozisyon al → Pro | `DailyChallengeView.swift:670` `.tradeOpen, .medium` | medium | AYNI |
+  | `terminal/bilesen/SkAksiyonTusu.tsx:53` | LONG/SHORT/CLOSE/UPDATE | `SKAksiyonTusu.swift:183` | medium | AYNI |
+  | `paket/SkPaketKarti.tsx:198` · `:219` | OPEN · OPEN GIFT | `SK/Paket/SKPaketKarti.swift:140` · `:170` | medium | AYNI |
+  | `paket/SkSandik.tsx:79` · `:98` | sandık başı · sonuç (relic/epic heavy) | `SK/Paket/SKSandik.swift:85` · `:143` | medium · heavy/medium | AYNI |
+  | `piyasa/ManipKartlari.tsx:248` | bilet LONG/SHORT | `SKManipBileti.swift:65` | medium | AYNI |
+  | `piyasa/parcalar.tsx:268` | piyasa birincil tuş | `SK/Bilesen/SKPiyasaParcalari.swift:96` | medium | AYNI |
+  | `piyasa/LaunchKartlari.tsx:256` · `:317` · `:467` | BUY · CREATOR FEES · LAUNCH başarısı | `SKLaunchDetayi.swift:89` · `:144` · `SKLaunchFormu.swift:63` `haptic(.successPop)` | success | **→ success** (basış haptiği ayrıca kalır, iOS'la aynı) |
+  | `piyasa/ManipulationEkrani.tsx:68` | balina alarmı | `SKManipulationEkrani.swift:286–300` `alarmSahnesi` yalnız ses + parçacık | **iOS'ta yok** | **kalktı** (efekt de anahtarı da) |
+  | `components/Sheet/LoadoutBody.tsx:189` | LFA eşya çıkarma başarısı | `ViewModel/LFAViewModel.swift:256` `fire(.rigid)` | rigid | **→ rigid** |
+  | `kabuk/SkAltNavigator.tsx:81` | dünya geçişi | `SKKokKabuk` (Blok 79) | medium/light | AYNI |
+  | **komşu** `salon/DovusSahnesi.tsx:265` | whiff | `FightBoutView.swift:357` `.soft` | soft | **light → soft** |
+  | **komşu** `salon/VitrinEkrani.tsx:194` | vitrin eşya seçimi | `ShowcaseManagement.swift:479` `.selectionChange` | secim | **light → secim** |
+  | **komşu** `ayarlar/SifreGuncelle.tsx:95` | şifre tuşu basış | `Components/Common/CustomButton.swift:76` `hapticFeedback()` | light | **eksikti → light** |
+  | **komşu** `ilerleme/durum.ts:235` | günlük tahsil HATA | `ViewModel/DailyChallengeViewModel.swift:106` `play(.error, haptic: .warning)` | uyari | **eksikti → `fx.sistem('error','uyari')`** |
+
+  Sayım (40 satır): **16 AYNI** · **22 değişti** (`UyariKarti` satırı: 5 kart haptiksiz, primer CTA açık `medium`) · **2 kalktı** (iOS'ta yok: balina alarmı · seri talep hatası) · komşu 4. Sonra envanter **18 satır / 14 dosya** = 16 AYNI + primer CTA + seri talep başarısı (iOS `.medium`); hepsi iOS'ta `.medium`.
+- **Adım 3 ✓ mutasyon (`40703a0`, runner `tools/nobet/his_rol_mutasyon.py`):** her mutant ÖNCE `tsc` → **18/18 öldü · geçersiz 0**, izlenen dosyalar temiz (S1–S2 sezon · D1–D3 salon · A1–A3 ayarlar · I1–I5 ilerleme/sefer/seri · F1–F2 tür kümesi · P1–P2 piyasa · C1 Classic).
+- **Kanıt:** `tsc` **0** · tam jest **2570/2579, kırık 0** (taban 2564/2573 + 6) · tam filo (env `SK_KABUK_IOS_KOK`/`SK_AYNA_IOS=../IOS-k6-birlesim-6` · `SK_AYNA_SERVER=../Server-manip-klavye`) **🟢 35 · 🔴 0** (taban 34 + `his_rol`) · 🟠 2 tavanda (`sanal_dolar` · eslint **60/226** = tavan, yeni 0) · ⚪ 2 (ad listesi env'siz · yol paritesi) · Gradle `assembleDebug --no-daemon -PuseUnity=false -PreactNativeArchitectures=arm64-v8a` (JDK 17, `ANDROID_HOME=~/sk-data/android-sdk`, load ≈ 30–70) **BUILD SUCCESSFUL in 2m 23s** (16:57:18 → 16:59:42), 926 görev, apk 79 557 915 B (sha256 `7c72b8218b26697e…`) → `android/app/build` · `android/build` · `.cxx` silindi · ad taraması (eklenen satırlar, iki sözcük + ev yolu) **0**.
+- **Dört başlık (deneyim kabulü):**
+  1. **Animasyon/efekt:** dokunulmadı — **değişmedi** (yalnız haptik çağrıları; Manipulation'da kalkan efekt yalnız `his` çağıran `useEffect`ti, görsel yoktu).
+  2. **Ses/haptik:** tablo yukarıda; her satır iOS 56dc3e21'de dosya:satır ile, nöbet K kuralları kaynakta yeniden okur. Ses: `fx.sistem('success','medium')` (seri talebi) ve `fx.sistem('error','uyari')` (günlük tahsil hatası) iOS `play(...)` birebir — adaptör bugün sessiz (A-5), oyuncu duymaz. Cihazda his **ölçülemedi**.
+  3. **Anatomi:** yok.
+  4. **Oynanış hissi:** girişli Android test hesabı yok (Reader 7) → kare ve cihaz hissi **ölçülemedi**.
+- **Açık işler (bu dilimin dışında, ölçülen):** LFA eşya kuşanma başarısı iOS `HapticManager.fire(.success)` = heavy + 80 ms sonra success; RN yalnız `success` (`LoadoutBody.tsx:177`) · LoadoutBody basışta `light` çalar, iOS çıkarma yolunda basış haptiği yok · `soft` iOS'ta `intensity: 0.5`, kütüphane şiddet almaz · StreakHub nabzı iOS'ta ilk yüklemede de (`nil → değer`) çalar, RN ilk okumayı atlar · argümansız/`light` çağrıların iOS'a tam taraması yapılmadı (bu dilim yalnız `'medium'` + aynı dosyadaki komşular).
+
 ## 2026-10-08 · RN-birlesim-4 — Blok 72 + 77 + 79 tek dalda + manip klavye paritesi (Server 73) + çarpan x büyük harf rolünde (KARAR 62 b, Server 75 dalgası) (dal `sk-rn-birlesim-4` ← `origin/sk-rn-his-ayar` 3d39dfd ⊃ toren-ses d7bae2d; worktree `RN-birlesim-4`, `node_modules` RN-his-ayar'dan APFS klon; Opus 5.5 · High; orkestra local_f482ec38 → local_0c43c830 "ilerle"; **Blok 82**) · **`sk`ye BİRLEŞMEDİ**
 - **(a) birleşim ✅** `94468aa`: `git merge --no-ff origin/sk-rn-tr-pano` b63cbbc (çakışma `DURUM.md` + `tools/nobetler.sh`, iki taraf kaldı: `toren_ses` · `his_ayar` · `tr_pano`) → push `4b8f995` (kanca 🔴 0). tr-pano ilerleyince `7b8890f`: `--no-ff origin/sk-rn-tr-pano` **31b068e** (yalnız DURUM çakıştı: tr-pano'nun yeni "Açık istisna" satırı eskisinin yerine; `tr.json` kendiliğinden) · `tr_pano_mutasyon.py` yeniden **19/19**.
 - **(b) manip klavye paritesi (Server Blok 73 `sk-manip-klavye` 79694fd9, KARAR 75 b):**
