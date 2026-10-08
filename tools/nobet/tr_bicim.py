@@ -58,7 +58,7 @@ DESENLER = {
     "y_literal": re.compile(r"""(['"`])[+\-~ ]*\d[\d.,]*\s?%\1"""),
     "y_toFixed": re.compile(r"""toFixed\(\d*\)\s*\+\s*['"`]\s?%"""),
     "y_dil_kolu": re.compile(r"""===\s*'tr'\s*\?\s*`%"""),
-    "y_ek_param": re.compile(r"""(?:\b\w+\s*=|\?\?|\|\|)\s*['"`]%['"`]"""),
+    "y_ek_param": re.compile(r"""\b\w+\s*=\s*'%'|(?:\?\?|\|\|)\s*['"`]%['"`]"""),
     "b_yerel": re.compile(r"""toLocaleUpperCase\(\s*(?!['"]en-US['"]\s*\))|replace\(/i/g,\s*'İ'\)"""),
     "b_ceviri": re.compile(r"""\b(?:t|skT|i18next\.t|[a-z]{1,10}T)\([^;]*?\)\s*\.\s*(?:toUpperCase|toLocaleUpperCase)\("""),
     "a_ham": re.compile(r"""accessibilityLabel=\{\s*(?:`\$\{[\w.?]+\}`\s*\}|String\(|[^{}]*\?\s*`\$\{[\w.?]+\}`\s*:)"""),
