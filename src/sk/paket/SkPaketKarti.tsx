@@ -1,6 +1,6 @@
 /**
  * Tek paketin kartı (iOS `SKPaketKarti` @ d57474b2; prototip `Packs.tsx` `PackCard`):
- * ad · blurb · ⓘ `packs.currency` · para seçici (sunucu kataloğunun verdiği
+ * ad · açıklama (`sk.paket.blurb.<id>`, yedek DTO blurb) · ⓘ `packs.currency` · para seçici (sunucu kataloğunun verdiği
  * kadar sütun) · ücret satırı + ⓘ `packs.buyback` · ODDS · OPEN (tam genişlik,
  * 2 px vurgu çerçeve) · yetmiyor satırı · hediye paketi düğmesi (`veri`
  * çerçeve, ⓘ `packs.gift`) · son hata (tek satır).
@@ -28,7 +28,7 @@ import { OLCU_SABIT, temaStili, useTema } from '../tema';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import { PaketYazi, paketHissi } from './ortak';
 import { SkOranTablosu } from './SkOranTablosu';
-import { hataMetni, keysKaynakMetni, paketDili, paketT } from './dil';
+import { hataMetni, keysKaynakMetni, paketAciklamasi, paketDili, paketT } from './dil';
 import {
   hediyeAcilabilir,
   paketBedeli,
@@ -149,7 +149,7 @@ export const SkPaketKarti: React.FC<Props> = ({ paket, para, paraSec, bakiye, ke
       <View style={s.ust}>
         <View style={s.adlar}>
           <PaketYazi rol="kartBasligi" renk={renk.metin} tekSatir>{paket.name}</PaketYazi>
-          <PaketYazi rol="satirMetni" renk={renk.soluk} tekSatir>{paket.blurb}</PaketYazi>
+          <PaketYazi rol="satirMetni" renk={renk.soluk} tekSatir>{paketAciklamasi(paket)}</PaketYazi>
         </View>
         <SkBilgiDugmesi kimlik="packs.currency" />
       </View>

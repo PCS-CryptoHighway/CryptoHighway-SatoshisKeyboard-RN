@@ -20,6 +20,22 @@ export const paketDili = skDil;
 export const paketT = (anahtar: string, varsayilan: string): string =>
   TABLO[skDil()]?.[anahtar] ?? TABLO.en[anahtar] ?? varsayilan;
 
+/**
+ * Kartın açıklaması seçili dilde (iOS 6ac74826 `SKPaketDTO.aciklama`): Server i18n `paket.json`
+ * `blurb.<id>` (Blok 101; EN = `PACKS` blurb'ı bayt bayt). DTO'nun `blurb`u yalnız EN'dir —
+ * yalnız kataloğun tanımadığı kimlikte yedek.
+ */
+export const paketAciklamasi = (paket: { id: string; blurb: string }): string => {
+  switch (paket.id) {
+    case 'scroll':
+      return paketT('sk.paket.blurb.scroll', paket.blurb);
+    case 'cosmetic':
+      return paketT('sk.paket.blurb.cosmetic', paket.blurb);
+    default:
+      return paket.blurb;
+  }
+};
+
 /** KEYS kaynak satırı — iki hâl (`/sk/wallet keysEarnable`; iOS `SKPaketMetin.keysKaynak`). */
 export const keysKaynakMetni = (kazanilir: boolean): string =>
   paketT(...KEYS_KAYNAK_METNI[kazanilir ? 'kazanilir' : 'kazanilmaz']);
