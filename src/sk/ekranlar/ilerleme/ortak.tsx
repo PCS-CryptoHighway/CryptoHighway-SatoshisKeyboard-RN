@@ -338,12 +338,15 @@ export const Bas: React.FC<{
   children?: React.ReactNode;
   testID?: string;
   accessibilityLabel?: string;
+  /** VoiceOver/TalkBack ipucu (iOS `.accessibilityHint`). */
+  accessibilityHint?: string;
   hisTuru?: HisTuru | null;
-}> = ({ onPress, disabled, style, children, testID, accessibilityLabel, hisTuru = 'light' }) => (
+}> = ({ onPress, disabled, style, children, testID, accessibilityLabel, accessibilityHint, hisTuru = 'light' }) => (
   <Pressable
     testID={testID}
     accessibilityRole="button"
     accessibilityLabel={accessibilityLabel}
+    accessibilityHint={accessibilityHint}
     accessibilityState={{ disabled: !!disabled }}
     disabled={disabled}
     onPress={() => {

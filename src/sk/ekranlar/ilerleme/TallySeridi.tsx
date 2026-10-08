@@ -12,11 +12,24 @@ import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
 import { t } from './dil';
 import { IlerlemeIkon } from './ikon';
-import { TallyHatti, TallyTablosu, cekilenler as cekilenleriAl, sigilGlifi, tutarliMi, type TallyDugumu } from './tally';
+import { TallyHatti, TallyTablosu, cekilenler as cekilenleriAl, sigilGlifi, tutarliMi, type TallyDugumDurumu, type TallyDugumu } from './tally';
 import type { TallyDefteri } from './tipler';
 import { Bas, Kart, Yazi, alfa, hex, inter, mono } from './ortak';
 
 const ALTIN = '#FFD700';
+
+/**
+ * Düğümün sesli etiketi — iOS `TallySeridi.dugumSesi` (`:229–231`) aynası:
+ * çekilmiş · bekleyen · kilitli (eşikle; TR eki ilerleme `t` kapısında).
+ */
+const dugumSesi = (d: TallyDugumu, durum: TallyDugumDurumu): string => {
+  const ad = t(`tally.sigil.${d.sigilId}.name`);
+  switch (durum) {
+    case 'cekildi': return t('tally.a11y.knot.drawn', ad);
+    case 'bekliyor': return t('tally.a11y.knot.pending', ad);
+    case 'kilitli': return t('tally.a11y.knot.locked', ad, d.esik);
+  }
+};
 
 export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; cek: (d: TallyDugumu) => void }> = ({
   defter,
@@ -49,6 +62,7 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
       hisTuru={null}
       onPress={() => cek(d)}
       accessibilityLabel={t('tally.draw')}
+      accessibilityHint={t('tally.a11y.draw', t(`tally.sigil.${d.sigilId}.name`))}
       style={stiller.cekDugme}
     >
       <Yazi rol="eylem" renk={metin}>{t('tally.draw')}</Yazi>
@@ -79,7 +93,14 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
               {TallyHatti.dugumler.map(d => {
                 const durum = TallyHatti.durum(d, vurus, cekilen);
                 return (
-                  <View key={d.sira} testID={`tally-dugum-${d.sira}-${durum}`} style={stiller.dugum}>
+                  <View
+                    key={d.sira}
+                    testID={`tally-dugum-${d.sira}-${durum}`}
+                    accessible
+                    accessibilityRole="text"
+                    accessibilityLabel={dugumSesi(d, durum)}
+                    style={stiller.dugum}
+                  >
                     {durum === 'cekildi' ? (
                       <>
                         <View style={[stiller.nokta, { backgroundColor: ALTIN }]} />

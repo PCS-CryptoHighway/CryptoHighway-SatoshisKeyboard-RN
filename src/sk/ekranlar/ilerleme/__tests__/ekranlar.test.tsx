@@ -443,7 +443,8 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
       en: {
         'tally-dugum-1-cekildi': 'ONE STROKE, in the cabinet',
         'tally-dugum-2-bekliyor': 'THE GATE, waiting to be drawn',
-        'tally-dugum-3-kilitli': 'GILT STROKE, locked, at 60',
+        'tally-dugum-3-bekliyor': 'GILT STROKE, waiting to be drawn',
+        'tally-dugum-6-kilitli': 'THE PATIENT HAND, locked, at 350',
         'tally-dugum-4-kilitli': 'THE SHELF, locked, at 100',
         'tally-dugum-8-kilitli': 'THE FULL TALLY, locked, at 1000',
         ipucu: 'Draws THE GATE into the cabinet',
@@ -451,7 +452,8 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
       tr: {
         'tally-dugum-1-cekildi': 'ONE STROKE, dolapta',
         'tally-dugum-2-bekliyor': 'THE GATE, çekilmeyi bekliyor',
-        'tally-dugum-3-kilitli': "GILT STROKE, kilitli, 60'ta",
+        'tally-dugum-3-bekliyor': 'GILT STROKE, çekilmeyi bekliyor',
+        'tally-dugum-6-kilitli': "THE PATIENT HAND, kilitli, 350'de",
         'tally-dugum-4-kilitli': "THE SHELF, kilitli, 100'de",
         'tally-dugum-8-kilitli': "THE FULL TALLY, kilitli, 1000'de",
         ipucu: 'THE GATE nişanını dolaba çeker',

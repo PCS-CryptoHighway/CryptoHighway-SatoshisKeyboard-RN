@@ -347,8 +347,9 @@ def s7(canli, bulgu):
                     continue  # yorum
                 if bag is None:
                     bag = baglar(d, metin)
-                geri = re.sub(r"\s+", "", metin[max(0, m.start() - 120):m.start()])
-                ad = re.search(r"(?<![\w.$])([A-Za-z_$][\w$]*)\($", geri)
+                # Boşluk SİLİNMEZ, teke iner: `return t(` "returnt(" okunmasın (Blok 130 ölçtü).
+                geri = re.sub(r"\s+", " ", metin[max(0, m.start() - 120):m.start()])
+                ad = re.search(r"(?<![\w.$])([A-Za-z_$][\w$]*) ?\( ?$", geri)
                 if ad and ad.group(1) in bag and ust_virgul(metin, m.end()) >= 1 + bag[ad.group(1)]:
                     cagri += 1
                     continue
