@@ -586,7 +586,7 @@
       "market": "MARKET: En iyi mevcut fiyattan anında gerçekleşir"
     },
     "timeStatusDesc": {
-      "open": "Emir defterde bekliyor",
+      "open": "Emir defterinde bekliyor",
       "partial": "Bir kısmı doldu, kalan miktar açıkta bekliyor",
       "filled": "Emrin tamamı gerçekleşti",
       "closedExpired": "Emir iptal edildi veya süresi doldu"
