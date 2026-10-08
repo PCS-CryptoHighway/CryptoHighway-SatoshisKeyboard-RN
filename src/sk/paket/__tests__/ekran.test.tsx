@@ -39,7 +39,7 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuthStore } from '../../../store/authStore';
 import { PaketDeposuKapsami } from '../ortak';
-import { SkPaketlerKoku } from '../SkPaketlerKoku';
+import { SkPaketlerKoku, sandikAdi } from '../SkPaketlerKoku';
 import { paketDeposuKur, type IstemciCevabi, type Yontem } from '../servis';
 import { SANDIK_SURESI_MS } from '../SkSandik';
 
@@ -249,6 +249,49 @@ describe('kart açıklaması — sk.paket.blurb.<id>', () => {
     ]));
     expect(m).not.toContain('Copy and Boost scrolls.');
     expect(m).not.toContain('One cosmetic.');
+  });
+});
+
+// RN Blok 120 (Server Blok 113 b59befa4 · DERSLER KARAR 82 · iOS Blok 117 `SKPaketDTO.ad` / `SKPaketOranDTO.etiket`):
+// paket adı `sk.paket.ad.<id>`, oran etiketi `sk.paket.oran.<paket>.<oran>`; DTO `name`/`label` EN kod adıdır —
+// yalnız kataloğun tanımadığı kimlikte yedek.
+describe('paket adı + oran etiketi — sk.paket.ad / sk.paket.oran', () => {
+  const i18n = jest.requireMock('i18next') as { language: string };
+  const KATALOG = [
+    {
+      ...PAKETLER[0],
+      odds: [
+        { id: 'copy-1', label: '1 Copy Scroll', weightBps: 6000, rarity: 'common' },
+        { id: 'boost-5', label: '5 Boost Scrolls', weightBps: 4000, rarity: 'rare' },
+      ],
+    },
+    { ...PAKETLER[1], odds: [{ id: 'relic', label: 'Relic cosmetic', weightBps: 10000, rarity: 'relic' }] },
+    { id: 'gelecek', name: 'Future Pack', blurb: 'b', price: { gold: 100 }, odds: [{ id: 'g1', label: 'One', weightBps: 10000, rarity: 'common' }] },
+  ];
+  const ADLI: Cevaplar = { ...HAZIR, 'GET /sk/packs': () => ({ data: KATALOG }) };
+  afterEach(() => {
+    i18n.language = 'en';
+  });
+  it('EN: katalog adı = DTO adı; tanınmayan kimlik ve oran DTO metni', async () => {
+    const { r } = await kur(ADLI);
+    expect(metinler(r)).toEqual(expect.arrayContaining(['Scroll Pack', 'Cosmetic Pack', 'Future Pack', '1 Copy Scroll', '5 Boost Scrolls', 'Relic cosmetic', 'One']));
+  });
+  it('TR: kart başlığı ve oran satırı seçili dilde; İngilizce ad basılmaz', async () => {
+    i18n.language = 'tr';
+    const { r } = await kur(ADLI);
+    const m = metinler(r);
+    expect(m).toEqual(expect.arrayContaining(['Scroll Paketi', 'Kozmetik Paketi', 'Future Pack', '1 Copy Scroll', '5 Boost Scroll', 'Kalıntı kozmetik', 'One']));
+    for (const en of ['Scroll Pack', 'Cosmetic Pack', '5 Boost Scrolls', 'Relic cosmetic']) expect(m).not.toContain(en);
+    expect(id(r, 'sk-paket-oran-cosmetic-relic').props.accessibilityLabel).toMatch(/^Kalıntı kozmetik /);
+  });
+  it('TR: onay penceresinin ilk satırı ve sandık başlığı paketin TR adı', async () => {
+    i18n.language = 'tr';
+    const { r } = await kur(ADLI);
+    await bas(r, 'sk-paket-ac-scroll');
+    expect(String(alert.mock.calls[0][1]).split('\n')[0]).toBe('Scroll Paketi');
+    const istek = { paket: KATALOG[1] as never, para: 'gold' as const };
+    expect(sandikAdi({ istek })).toBe('Kozmetik Paketi');
+    expect(sandikAdi({ istek: { ...istek, hediye: true } })).toBe('Kozmetik Paketi · HEDİYE');
   });
 });
 
