@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Çekmece sunucu kapıları mutasyon koşusu (RN-cekmece-kapi, 2026-10-08; elle koşulur, nöbet değil).
+"""Sunucu kapıları mutasyon koşusu (RN-cekmece-kapi + RN-kapi-2, 2026-10-08; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir; listelenen HER denetçi (`nobet` = `cekmece_kapi.py`,
 `jest` = `__tests__/cekmece-kapi`) KIRMIZI vermeli — biri yeşil kalırsa mutasyon YAŞADI sayılır.
@@ -15,6 +15,11 @@ CE = "src/sk/kabuk/SkCekmece.tsx"
 ME = "src/sk/kabuk/kabukMetin.ts"
 TR = "src/localization/locales/tr.json"
 SV = "src/sk/ekranlar/sezon/servis.ts"
+RA = "src/sk/kabuk/SkRaySatiri.tsx"
+KB = "src/sk/kabuk/SkKabuk.tsx"
+HI = "src/sk/kabuk/his.ts"
+SD = "src/sk/ekranlar/salon/durum.ts"
+SS = "src/sk/ekranlar/salon/servis.ts"
 
 NOBET = [sys.executable, "tools/nobet/cekmece_kapi.py"]
 JEST = ["node_modules/.bin/jest", "--ci", "--silent", "__tests__/cekmece-kapi"]
@@ -42,6 +47,32 @@ M = [
      "    .catch(() => queryClient.removeQueries({ queryKey: ORDERS_ANAHTAR.standings }));\n};", ["jest"]),
     ("J2 kapısız satırlar da kapanır", KA, "return k !== undefined && kapali.has(k);", "return kapali.size > 0;", ["jest"]),
     ("N1 EN yedeği iOS'tan sapar", ME, "'kabuk.kapi.kapali': 'CLOSED',", "'kabuk.kapi.kapali': 'SHUT',", ["nobet"]),
+    # ── RN-kapi-2: kalan beş kapı + ray çipi kapalı rolü ──
+    ("K1 CLASH kapısı tablodan düşer", KA, "  clash: 'clash',\n", "", ["nobet", "jest"]),
+    ("K2 TRAIN bayrağı iOS adından sapar", KA, "train: 'SK_TRAIN_ENABLED',", "train: 'TRAIN_ENABLED',", ["nobet", "jest"]),
+    ("K3 okunmamış bayrak seti açık sayılır", KA, "b !== undefined && bayrakAcikMi(b, ad)", "b === undefined || bayrakAcikMi(b, ad)", ["nobet", "jest"]),
+    ("K4 okunmamış ARENA açık sayılır", KA, "if (k.arena?.available !== true) s.add('fightArena');",
+     "if (k.arena?.available === false) s.add('fightArena');", ["nobet", "jest"]),
+    ("K5 HIGHWAY PASS kapısı sabit açık", KA, "if (k.sezon?.available !== true) s.add('highwayPass');",
+     "if (false) s.add('highwayPass');", ["nobet", "jest"]),
+    ("K6 MINERIFT CLASH bayrağını okur", KA, "if (!bayrakAcik(k.bayraklar, KAPI_BAYRAGI.rift)) s.add('rift');",
+     "if (!bayrakAcik(k.bayraklar, KAPI_BAYRAGI.clash)) s.add('rift');", ["nobet", "jest"]),
+    ("K7 açılışta sezon tazelenmez", KA, "  useSezonDeposu.getState().tazeyseGetir();\n", "", ["nobet", "jest"]),
+    ("K8 ARENA freni yok", SD, "const TAZELIK_MS = 60_000;", "const TAZELIK_MS = 0;", ["nobet", "jest"]),
+    ("K9 kanca ARENA'yı gözlemez", KA, "  const arena = useArena(s => s.ev);\n", "  const arena = undefined;\n", ["nobet", "jest"]),
+    ("K10 ARENA yanlış uçtan okunur", SS, "apiClient.get<ArenaEvi>('/fight-arena/home')", "apiClient.get<ArenaEvi>('/fight-arena/state')", ["nobet", "jest"]),
+    ("K11 kapalı çip gider", RA, "onPress={() => { if (kapali) kapaliSoyle(cip); else { his('light'); cipGit(cip); } }}",
+     "onPress={() => { his('light'); cipGit(cip); }}", ["nobet", "jest"]),
+    ("K12 kapalı çip soluk (ikincil değil)", RA, "renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk}",
+     "renk={etkin ? r.vurgu : r.soluk}", ["nobet", "jest"]),
+    ("K13 çip erişilebilirlik değeri düşer", RA, "accessibilityValue={{ text: kapali ? kabukMetin('kabuk.kapi.ipucu') : undefined }}",
+     "accessibilityValue={{ text: undefined }}", ["nobet", "jest"]),
+    ("K14 uyarı yerine hafif haptik", RA, "    his('uyari');\n", "    his('light');\n", ["nobet", "jest"]),
+    ("K15 tost iletisi düşer", RA, "message: kabukMetin('kabuk.kapi.ipucu'), autoDismissMs", "message: '', autoDismissMs", ["nobet", "jest"]),
+    ("K16 kapalı çip basılmaz (iOS söyler)", RA, "testID={`sk-cip-${cip.ad}`}\n",
+     "testID={`sk-cip-${cip.ad}`}\n              disabled={kapali}\n", ["nobet", "jest"]),
+    ("N2 kök belirişinde kapılar okunmaz", KB, "React.useEffect(() => { kapilariTazele(); }, []);", "React.useEffect(() => {}, []);", ["nobet"]),
+    ("N3 uyarı haptiği darbe olur", HI, "tur === 'uyari' ? 'notificationWarning'", "tur === 'uyari' ? 'impactMedium'", ["nobet"]),
 ]
 
 DENETCI = {"nobet": NOBET, "jest": JEST}
