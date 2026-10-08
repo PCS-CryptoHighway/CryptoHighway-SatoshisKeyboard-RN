@@ -108,13 +108,13 @@ describe('sekmeler', () => {
 
 describe('satır biçimi (iOS skorMetni)', () => {
   it('lfa · streak: kısa sayı, 0 → NOT YET (EN) · HENÜZ DEĞİL (TR)', () => {
-    expect(skorMetni('1530', 'lfa')).toBe('1.53K');
+    expect(skorMetni('1530', 'lfa')).toBe('1.5K');
     expect(skorMetni('42', 'streak')).toBe('42');
     expect(skorMetni('0', 'streak')).toBe('NOT YET');
     expect(skorMetni('0', 'lfa')).toBe('NOT YET');
     mockDil.dil = 'tr';
     expect(skorMetni('0', 'streak')).toBe('HENÜZ DEĞİL');
-    expect(skorMetni('1530', 'lfa')).toBe('1,53 B');
+    expect(skorMetni('1530', 'lfa')).toBe('1,5\u00A0B');
   });
   it('mindleague: duruş sayısı taban 1, ZeroLaw değil', () => {
     expect(skorMetni('0', 'mindleague')).toBe('1');

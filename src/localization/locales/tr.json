@@ -657,12 +657,10 @@
       "allTime": "Tüm Zamanlar"
     },
     "game": {
+      "lfa": "LFA",
       "market": "Market",
-      "mergefall": "MergeFall",
-      "wallet": "Cüzdan",
-      "fightarena": "FightArena",
-      "minerift": "MineRift",
-      "lfa": "LFA"
+      "streak": "Streak",
+      "mindleague": "Mind League"
     },
     "table": {
       "rank": "Sıralama",

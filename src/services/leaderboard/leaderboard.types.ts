@@ -1,10 +1,7 @@
-export type LeaderboardTitle =
-  | 'market'
-  | 'mergefall'
-  | 'wallet'
-  | 'fightarena'
-  | 'minerift'
-  | 'lfa';
+// iOS `LBModule.slug` aynası (KARAR 73): oyuncunun seçebildiği her tahta dolar.
+// Sunucunun kasıtlı boş stub'ları (`OLU_TAHTA_SLUGLARI`) burada yok; nöbet
+// `tools/nobet/tahta_sekme.py`.
+export type LeaderboardTitle = 'lfa' | 'market' | 'streak' | 'mindleague';
 
 export type LeaderboardPeriod = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME';
 
