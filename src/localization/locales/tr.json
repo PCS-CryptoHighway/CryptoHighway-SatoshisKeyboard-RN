@@ -870,7 +870,7 @@
         "active": "AKTİF",
         "asleep": "UYUYOR"
       },
-      "level": "Lv {{level}}",
+      "level": "Seviye {{level}}",
       "asleep": {
         "line": "Bu eşya sende yok. Edindiğinde uyanır.",
         "toastTitle": "Rozet pasifin uyuyor",

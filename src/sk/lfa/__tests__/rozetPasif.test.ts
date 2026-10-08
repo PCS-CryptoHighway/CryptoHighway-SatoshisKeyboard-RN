@@ -71,7 +71,7 @@ describe('D6 — pasif satırı', () => {
     await dil('en');
     expect(pasifSatiri(r)).toBe('Omegatsu Master · Lv 10 · ACTIVE');
     await dil('tr');
-    expect(pasifSatiri(r)).toBe('Omegatsu Master · Lv 10 · AKTİF');
+    expect(pasifSatiri(r)).toBe('Omegatsu Master · Seviye 10 · AKTİF');
   });
   it('DORMANT: seviye yazılmaz, ASLEEP / UYUYOR', async () => {
     const r = ultimate({ passiveLevel: null, passiveState: 'DORMANT', passives: {} });

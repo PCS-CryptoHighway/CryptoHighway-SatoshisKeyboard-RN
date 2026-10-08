@@ -149,7 +149,7 @@ describe('LFA Badge — ACTIVE Ultimate', () => {
     mockDurum.badge = rozet();
     mockDurum.slot = yuva();
     const m = metinler(await ciz(<LfaEquipmentScreen />));
-    expect(m).toContain('Ultimate Master · Lv 10 · AKTİF');
+    expect(m).toContain('Ultimate Master · Seviye 10 · AKTİF');
     expect(m).toContain('Gold bonusu +%70 · günde en çok 1.000 Gold');
     expect(m).toContain('Rozet pasifini seç');
   });

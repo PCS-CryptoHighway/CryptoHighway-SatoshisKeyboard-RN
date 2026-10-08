@@ -18,6 +18,14 @@ Kural tek kaynak: proje kökü `SANAL-DOLAR-ISTEMCI-KURALI.md`. Dört yasa:
   Y4 VEKTÖR AYNASI — `src/sk/para/__tests__/sanal-dolar-vektorleri.json`
      Server `tests/icerik/sanal-dolar-vektorleri.json`ın bayt aynası
      (`origin/sk`, yoksa `origin/sk-sanal-dolar`). `../Server` yoksa ⚪.
+  Y5 SATIN ALMA ÖDEMEYİ ÇARPMAZ (KARAR 66 · 68; U3, 2026-10-08) — bütün
+     `src/` (test ve `__contract__` dışı .ts/.tsx + dil JSON'ları):
+     (a) kod `usdMultiplier` ile ÇARPMAZ (`x * …usdMultiplier`, `usdMultiplier * x`):
+         ULTIMATE_MASTER statı Gold bonusu yüzdesidir, sanal $'ı sunucu ham öder;
+     (b) oyuncu metni Ultimate statına "Virtual $ / USD Multiplier", "Sanal $
+         Çarpanı", "sanal $ çarpanı" ya da `…usdMultiplier}×` demez;
+     (c) Gold bonusu satırı tavanı yazar (EN "up to 1,000 Gold a day" ·
+         TR "günde en çok 1.000 Gold"; `lfa.gold.bonusLine`).
 
 Dedektör her koşuda kendini sınar (mutasyon): kör bir sayaç "0" derse yeşil
 ile "bakamadım" aynı şekle bürünürdü (RN/CLAUDE.md). Vakum: en az
@@ -42,6 +50,13 @@ EN_AZ_KOD, EN_AZ_JSON = 300, 90  # 2026-10-03 ölçümü: 310 kod · 101 JSON
 PARA_TANIMI = re.compile(r"\bexport\s+(?:const|function)\s+(dolar|isaretli|isaretliDolar|kisa|usdMetin)\b")
 GRUPLAMA = re.compile(r"\\B\(\?=\(\\d\{3\}\)\+\(\?!\\d\)\)")
 P1X = re.compile(r"(?<![A-Za-z0-9_])P1X(?![A-Za-z0-9_])")
+CARPIM = re.compile(r"\*\s*(?:\([^()]*?)?[\w.?!]*\busdMultiplier\b|\busdMultiplier\b\s*\)?\s*\*(?!\*)")
+CARPAN_METNI = re.compile(
+    r"(?:Virtual \$|USD|VIRTUAL \$)\s+Multiplier|Sanal \$ Çarpanı|sanal \$ çarpanı|usdMultiplier\s*\}?\s*×|×\s*\{?\s*[\w.?!]*usdMultiplier",
+    re.IGNORECASE,
+)
+TAVAN = {"src/localization/locales/en.json": "up to 1,000 Gold a day",
+         "src/localization/locales/tr.json": "günde en çok 1.000 Gold"}
 
 
 def y1(yol, metin):
@@ -60,6 +75,29 @@ def y1(yol, metin):
 
 def y2(yol, metin):
     return [(yol, no, "p1x_dizesi") for no, satir in enumerate(yorumsuz(metin).split("\n"), 1) if P1X.search(satir)]
+
+
+def y5(yol, metin):
+    """KARAR 66: istemci sanal $ ödemesini çarpmaz; Ultimate statı "çarpan" diye yazılmaz."""
+    isabet = []
+    if yol.endswith(".json"):
+        for no, satir in enumerate(metin.split("\n"), 1):
+            if CARPAN_METNI.search(satir):
+                isabet.append((yol, no, "ultimate_carpan_metni"))
+        if yol in TAVAN:
+            try:
+                satir = json.loads(metin)["lfa"]["gold"]["bonusLine"]
+            except (ValueError, KeyError, TypeError):
+                satir = ""
+            if TAVAN[yol] not in satir:
+                isabet.append((yol, 0, "gold_tavani_yazilmamis"))
+        return isabet
+    for no, satir in enumerate(yorumsuz(metin).split("\n"), 1):
+        if CARPIM.search(satir):
+            isabet.append((yol, no, "sanal_dolar_carpimi"))
+        if CARPAN_METNI.search(satir):
+            isabet.append((yol, no, "ultimate_carpan_metni"))
+    return isabet
 
 
 def y3(yol, metin):
@@ -97,6 +135,18 @@ MUTASYONLAR = [
     (y2, "src/sk/a.tsx", "/** 100 P1X = 1 $ */ const x = 1; // P1X adı görünmez", set()),
     (y3, "src/sk/d/en.json", '{"a": "CLAIM %d P1X", "b": "Virtual $"}', {"ayna_p1x"}),
     (y3, "src/sk/d/en.json", '{"p1xBalance": "x", "b": "toplamP1x"}', set()),
+    (y5, "src/store/a.ts", "finalCombo = state.combo * stats.usdMultiplier;", {"sanal_dolar_carpimi"}),
+    (y5, "src/store/a.ts", "const x = stats?.usdMultiplier * combo;", {"sanal_dolar_carpimi"}),
+    (y5, "src/store/a.ts", "const x = hamOdul * (100 + effects.usdMultiplier) / 100;", {"sanal_dolar_carpimi"}),
+    (y5, "src/store/a.ts", "return goldBonusDegeri(stats.usdMultiplier); // combo * usdMultiplier eskiydi", set()),
+    (y5, "src/a.tsx", "<Text>×{b.passives.usdMultiplier} USD Multiplier</Text>", {"ultimate_carpan_metni"}),
+    (y5, "src/a.tsx", "{multiplier ? `${p.usdMultiplier}×` : ''}", {"ultimate_carpan_metni"}),
+    (y5, "src/a.ts", "statLabel: 'Virtual $ Multiplier',", {"ultimate_carpan_metni"}),
+    (y5, "src/a.ts", "description: 'Claim ettiğindeki sanal $ çarpanını katlar.',", {"ultimate_carpan_metni"}),
+    (y5, "src/a.ts", "statLabel: 'Tap Multiplier', x: stats.mugetsuMultiplier * 2", set()),
+    (y5, "src/x/en.json", '{"usd_multiplier": "Sanal $ Çarpanı"}', {"ultimate_carpan_metni"}),
+    (y5, "src/localization/locales/en.json", '{"lfa": {"gold": {"bonusLine": "Gold bonus +{{p}}%"}}}', {"gold_tavani_yazilmamis"}),
+    (y5, "src/localization/locales/tr.json", '{"lfa": {"gold": {"bonusLine": "Gold bonusu +%{{p}} · günde en çok 1.000 Gold"}}}', set()),
 ]
 
 
@@ -151,6 +201,13 @@ def main():
         m = oku(y)
         kirmizi.extend(y1(y, m))
         kirmizi.extend(y2(y, m))
+    y5_dosya = [y for y in izlenen_dosyalar("src")
+                if y.endswith((".ts", ".tsx", ".json")) and "/__tests__/" not in y and "/__contract__/" not in y]
+    for y in y5_dosya:
+        kirmizi.extend(y5(y, oku(y)))
+    for y in TAVAN:
+        if y not in y5_dosya:
+            kirmizi.append((y, 0, "gold_tavani_dosyasi_yok"))
     ayna = []
     for y in jsonlar:
         ayna.extend(y3(y, oku(y)))
@@ -171,7 +228,7 @@ def main():
         for y, no, ad in kirmizi + (ayna if liste else []):
             print(f"   {y}:{no} {ad}")
     tavan = borc("sanal_dolar_ayna").get("tavan")
-    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2 {len(kirmizi)} · ayna P1X {len(ayna)}"
+    ozet = (f"{len(kod)} kod · {len(jsonlar)} JSON · Y1+Y2+Y5 {len(kirmizi)} ({len(y5_dosya)} dosya) · ayna P1X {len(ayna)}"
             f" (tavan {tavan}) · vektör {vektor} · mutasyon {len(MUTASYONLAR)}/{len(MUTASYONLAR)}")
     if kirmizi:
         bitir(KIRMIZI, f"sanal_dolar: {ozet}")
