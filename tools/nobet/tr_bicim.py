@@ -12,7 +12,7 @@ YÜZDE (KARAR 52 i: EN `45%` · TR `%45`, ayraç dilden). Yüzde yalnız
   y_literal    — tam yüzde literal `'98.9%'` · `'+5%'` (ölçü/snapPoint değilse)
   y_toFixed    — `x.toFixed(n) + '%'`
   y_dil_kolu   — `dil === 'tr' ? `%${…}` : …` yerel kopya (tek biçimleyici)
-  y_ek_param   — `= '%'` varsayılan ek (PnL rozeti deseni)
+  y_ek_param   — `= '%'` / `?? '%'` / `|| '%'` varsayılan ek (PnL rozeti deseni)
 
 BÜYÜK HARF (iOS `BuyukHarf.swift` + web `caps.ts`). Android `textTransform:
 'uppercase'` cihazın yerelini kullanır (`TextTransform.kt`:
@@ -58,7 +58,7 @@ DESENLER = {
     "y_literal": re.compile(r"""(['"`])[+\-~ ]*\d[\d.,]*\s?%\1"""),
     "y_toFixed": re.compile(r"""toFixed\(\d*\)\s*\+\s*['"`]\s?%"""),
     "y_dil_kolu": re.compile(r"""===\s*'tr'\s*\?\s*`%"""),
-    "y_ek_param": re.compile(r"""\b\w+\s*=\s*'%'"""),
+    "y_ek_param": re.compile(r"""(?:\b\w+\s*=|\?\?|\|\|)\s*['"`]%['"`]"""),
     "b_yerel": re.compile(r"""toLocaleUpperCase\(\s*(?!['"]en-US['"]\s*\))|replace\(/i/g,\s*'İ'\)"""),
     "b_ceviri": re.compile(r"""\b(?:t|skT|i18next\.t|[a-z]{1,10}T)\([^;]*?\)\s*\.\s*(?:toUpperCase|toLocaleUpperCase)\("""),
     "a_ham": re.compile(r"""accessibilityLabel=\{\s*(?:`\$\{[\w.?]+\}`\s*\}|String\(|[^{}]*\?\s*`\$\{[\w.?]+\}`\s*:)"""),
@@ -147,6 +147,8 @@ MUTASYONLAR = [
     ("return dil === 'tr' ? `%${g}` : `${g}%`;", {"y_dil_kolu", "y_onde", "y_sonda"}),
     ("const PnLTag = ({ value, suffix = '%', style }) => null;", {"y_ek_param"}),
     ("<Girdi yerTutucu=\"%\" />", set()),
+    ("const f = `${value.toFixed(2)}${suffix ?? '%'}`;", {"y_ek_param"}),
+    ("const e = ek || '%';", {"y_ek_param"}),
     ("<Kaydirici startLabel=\"1%\" endLabel=\"100%\" />", {"y_literal"}),
     ("<Rect x=\"0\" width=\"100%\" height=\"100%\" />", set()),
     ("<LinearGradient x1=\"0%\" y1=\"100%\" x2=\"0%\" y2=\"0%\">", set()),
