@@ -49,7 +49,7 @@ describe('admin ödül formu · düzenleme', () => {
   it('listedeki tahta etiketiyle görünür', async () => {
     mockTanim.tahta = 'lfa';
     const r = await ciz();
-    expect(metinler(r)).toContain('LFA');
+    expect(metinler(r)).toContain('Laser Focus Again'); // iOS LBModule.rawValue (KARAR 73 b′)
     act(() => r.unmount());
   });
 });
