@@ -40,6 +40,11 @@ export const USTUNE = {
     'hunt.slot.board': { tr: ['TAHTA HEDEFİ', 'TABLO HEDEFİ'] },
     'hunt.slot.board.opens': { tr: ['Aylık tahtayı', 'Aylık tabloyu'] },
   },
+  // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR (59 n metni; LEADERBOARDS LİDERLİK TABLOLARI zaten).
+  // iOS b6 aebde296 ve Server Blok 71 `cekmece.json` hâlâ PANOLAR → iOS/Server uygulayınca KAPANDI → sil.
+  kabuk: {
+    'sk.cekmece.boards': { tr: ['PANOLAR', 'TABLOLAR'] },
+  },
   // KARAR 62 b·c (RN-abonelik-dil 10-08): çarpan = sayı + ASCII x, sonda; × ve önde x yok;
   // TR ondalık virgül. Yeni metin iOS `sk-k6-birlesim-4` dizeleriyle BAYT EŞİT (I-K6-7);
   // iOS `sk`ye birleşince her satır KAPANDI diye kırmızıya düşer → sil.
@@ -52,6 +57,9 @@ export const USTUNE = {
     'purchase.starter.item3': { tr: ['3×', '3x'] },
   },
   sezon: {
+    // KARAR 59 n (RN-tr-pano 10-08): TR'de leaderboard anlamında "Leaderboard" 0 → liderlik tablosu (iOS b6 aebde296 bayt eşit).
+    'vip.guardrail': { tr: ['Leaderboard skorları', 'Liderlik tablosu skorları'] },
+    'vip.perk.frame': { tr: ['Leaderboard çerçevesi', 'Liderlik tablosu çerçevesi'] },
     'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
     'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
   },
@@ -79,6 +87,7 @@ export const USTUNE = {
     'sicil.rule.rank': { tr: ['Tahtanın dilimine gir', 'Tablonun dilimine gir'] },
   },
   rehber: {
+    'lfa.tut.mech.rank.t': { tr: ["Leaderboard'da Tırmandırır", 'Liderlik Tablosunda Tırmandırır'] }, // 59 n (iOS b6 aebde296)
     'lfa.tut.mech.multi.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
     'lfa.tut.mech.odds.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
     'subsTut.basic.f4': { en: ['1×', '1x'], tr: ['1×', '1x'] },
