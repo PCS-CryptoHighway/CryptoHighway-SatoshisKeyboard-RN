@@ -264,7 +264,17 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
     expect(Object.keys(iosEn)).toHaveLength(99); // iOS 7a022985: + sefer.rate.perHour
-    expect(iosEn).toEqual(en);
+    // RN'in iOS'tan önce uyguladığı satırlar (tools/dil-ustune.mjs) yedeğe de aynı
+    // biçimde uygulanır: fark yalnız bilinen, kendiliğinden kapanan satır olabilir.
+    const ustune = execFileSync(
+      process.execPath,
+      ['--input-type=module', '-e',
+        `import { ustuneUygula } from ${JSON.stringify(path.resolve(__dirname, '../../../../../tools/dil-ustune.mjs'))};` +
+        'const t = { en: JSON.parse(process.argv[1]) }; ustuneUygula("sefer", t); process.stdout.write(JSON.stringify(t.en));',
+        JSON.stringify(iosEn)],
+      { encoding: 'utf8' },
+    );
+    expect(JSON.parse(ustune)).toEqual(en);
   });
 
   test('dil tablosu üreticisi: --dogrula 🟢 (iOS .strings ile birebir)', () => {

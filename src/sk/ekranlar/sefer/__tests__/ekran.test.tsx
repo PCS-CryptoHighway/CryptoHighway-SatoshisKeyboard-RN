@@ -133,7 +133,7 @@ describe('SEFER', () => {
     }
     const m = metinler(r);
     expect(m).toContain('Open at the middle of the loop.');
-    expect(m).toContain('Opens on day 7 of the chain.');
+    expect(m).toContain('Opens on day 7 of your streak.');
     expect(m.filter(x => x.startsWith('Opens on day'))).toHaveLength(1);
     expect(m).toContain('PUT IN $250,000.00'); // iOS 7a022985: `PUT IN %@`, 25.000.000 P1X ÷100
     expect(m).toContain('400');
