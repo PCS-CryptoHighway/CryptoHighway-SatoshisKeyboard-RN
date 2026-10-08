@@ -21,7 +21,7 @@ import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navig
 import { useFlag } from '../../../store/flagsStore';
 import { his } from '../../kabuk/his';
 import { yolEkraniVarMi, yolYurut } from '../../kabuk/yol';
-import { sT } from './dil';
+import { sT, sezonDili } from './dil';
 import { hms, kalanSaniye, kesin, ledger, sezonBasligi, sonPencereMi, ZERO_LAW } from './bicim';
 import { duyur } from './kutlama';
 import { HEPSI, useSezonDeposu } from './depo';
@@ -307,7 +307,7 @@ const Dugum: React.FC<{
       </View>
       {kademe.deltaGold > 0 ? (
         <SezonYazi renk={vurgu} boy={10} agirlik="900" mono tekSatir>
-          {`+${kesin(kademe.deltaGold)}g`}
+          {`+${kesin(kademe.deltaGold, sezonDili())}g`}
         </SezonYazi>
       ) : kademe.label !== undefined ? (
         <SezonYazi renk={saydam(vurgu, 0.8)} boy={8} agirlik="700" mono tekSatir>
@@ -464,7 +464,7 @@ const SiradakiTas: React.FC<{ season: SezonBilgisi; progress: SezonIlerlemesi; t
           <View style={s.satir6}>
             {!tas.items.length ? <SezonIkon ad="circle.hexagongrid.fill" boy={24} renk={vurgu} /> : null}
             <SezonYazi renk={vurgu} boy={20} agirlik="900" mono>
-              {`+${kesin(tas.deltaGold)}g`}
+              {`+${kesin(tas.deltaGold, sezonDili())}g`}
             </SezonYazi>
           </View>
         ) : null}
@@ -483,7 +483,7 @@ const SiradakiTas: React.FC<{ season: SezonBilgisi; progress: SezonIlerlemesi; t
         </SezonYazi>
       ) : kalan > 0 ? (
         <SezonYazi rol="satir" renk={r.solukIkincil}>
-          {sT('highway.milestone.away', '%@ HXP TO GO', kesin(kalan))}
+          {sT('highway.milestone.away', '%@ HXP TO GO', kesin(kalan, sezonDili()))}
         </SezonYazi>
       ) : null}
     </View>

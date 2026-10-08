@@ -8,6 +8,7 @@
  *   HXP kaynakları (721–747) · sıradaki kilometre taşı (845–850).
  */
 import { bicimle, kesin } from './bicim';
+import { sezonDili } from './dil';
 import type { SezonBilgisi, SezonEvi, SezonIlerlemesi, SezonKademesi, SezonKotasi } from './tipler';
 
 /** Ekran içeriği çizilebilir mi — iOS: available + season(maxTier>0) + progress + tiers. */
@@ -71,7 +72,7 @@ export const sutunlar = (tiers: SezonKademesi[], maxTier: number) => {
 export const xpCubugu = (season: SezonBilgisi, p: SezonIlerlemesi, henuz: string) => {
   const zirve = p.tier >= season.maxTier || p.xpForNextTier <= 0;
   const oran = zirve ? 1 : Math.min(1, p.xpIntoTier / Math.max(1, p.xpForNextTier));
-  const sag = zirve ? 'MAX' : `${p.xpIntoTier > 0 ? kesin(p.xpIntoTier) : henuz} / ${kesin(p.xpForNextTier)} HXP`;
+  const sag = zirve ? 'MAX' : `${p.xpIntoTier > 0 ? kesin(p.xpIntoTier, sezonDili()) : henuz} / ${kesin(p.xpForNextTier, sezonDili())} HXP`;
   return { zirve, oran, sag };
 };
 

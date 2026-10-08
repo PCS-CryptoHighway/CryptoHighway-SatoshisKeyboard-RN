@@ -17,7 +17,7 @@ import { useFocusEffect, useNavigation, type NavigationProp } from '@react-navig
 import Svg, { Path } from 'react-native-svg';
 import { useProfile } from '../../../hook/profile/profile.hook';
 import { yolYurut } from '../../kabuk/yol';
-import { sT } from './dil';
+import { sT, sezonDili } from './dil';
 import { kesin, kisaSayi, ZERO_LAW } from './bicim';
 import { useVipDeposu } from './depo';
 import { basamakDurumu, cerceveKademesi, merdivenOrani, merdivenVar, odenekVar, type CerceveKademesi } from './vip';
@@ -166,7 +166,7 @@ const OmurKarti: React.FC<{ d: VipDurumu; vurgu: string; r: SezonRenkleri }> = (
           testID="vip-omur-puan"
           accessibilityLabel={omur > 0 ? sT('a11y.count.has', '%1$d %2$@', omur, ad) : sT('a11y.count.zero', 'No %@ yet, not started', ad)}
         >
-          {omur > 0 ? kisaSayi(omur) : ZERO_LAW.henuz}
+          {omur > 0 ? kisaSayi(omur, sezonDili()) : ZERO_LAW.henuz}
         </SezonYazi>
       </View>
       <SezonIkon ad="crown.fill" boy={20} renk={saydam(vurgu, 0.8)} />
@@ -201,12 +201,12 @@ const Basamak: React.FC<{ t: VipKademesi; simdiki: number; vurgu: string; r: Sez
           {t.name}
         </SezonYazi>
         <SezonYazi renk={r.solukIkincil} boy={9} mono>
-          {t.minPoints > 0 ? sT('vip.ladder.threshold', '%@ pts', kisaSayi(t.minPoints)) : sT('vip.ladder.entry', 'STARTING RUNG')}
+          {t.minPoints > 0 ? sT('vip.ladder.threshold', '%@ pts', kisaSayi(t.minPoints, sezonDili())) : sT('vip.ladder.entry', 'STARTING RUNG')}
         </SezonYazi>
         {odenekVar(t.monthlyStipendGold) ? (
           // Basamak ne verdiğini söyler; renk basamağın KENDİ rengi (altın "kazanıldı" der, ödenek satın alınır).
           <SezonYazi renk={yanik ? saydam(basamakRengi, 0.85) : saydam(r.solukIkincil, 0.8)} boy={10} mono tekSatir testID={`vip-basamak-${t.tier}-odenek`}>
-            {sT('vip.perk.stipend', 'Monthly stipend: +%@ Gold', kesin(t.monthlyStipendGold))}
+            {sT('vip.perk.stipend', 'Monthly stipend: +%@ Gold', kesin(t.monthlyStipendGold, sezonDili()))}
           </SezonYazi>
         ) : null}
       </View>
@@ -270,7 +270,7 @@ const PerkKarti: React.FC<{ d: VipDurumu; vurgu: string; r: SezonRenkleri; navig
         </SezonYazi>
       </View>
       {odenekVar(d.monthlyStipendGold)
-        ? satir('gift.fill', sT('vip.perk.stipend', 'Monthly stipend: +%@ Gold', kesin(d.monthlyStipendGold)), 'vip-perk-odenek')
+        ? satir('gift.fill', sT('vip.perk.stipend', 'Monthly stipend: +%@ Gold', kesin(d.monthlyStipendGold, sezonDili())), 'vip-perk-odenek')
         : null}
       {satir('seal.fill', sT('vip.perk.frame', ''), 'vip-perk-cerceve')}
       {!aktif ? (
@@ -316,7 +316,7 @@ const Icerik: React.FC<{ d: VipDurumu; r: SezonRenkleri; navigation: NavigationP
             </SezonYazi>
             <SezonYazi renk={r.solukIkincil} boy={9} agirlik="700" mono>
               {d.nextTier.pointsNeeded > 0
-                ? sT('vip.ptsToGo', '%@ pts to go', kisaSayi(d.nextTier.pointsNeeded))
+                ? sT('vip.ptsToGo', '%@ pts to go', kisaSayi(d.nextTier.pointsNeeded, sezonDili()))
                 : sT('vip.tierReady', 'TIER READY')}
             </SezonYazi>
           </View>

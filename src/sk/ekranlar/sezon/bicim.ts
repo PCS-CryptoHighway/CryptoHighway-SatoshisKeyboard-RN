@@ -5,10 +5,11 @@
  *   `bicimle`      ← `String(format:)` (`%@`, `%d`, `%1$@`, `%%`)
  *   `ledger/hms`   ← `TimeWindow.ledger/hms` (Components/Common/TimeWindowLabel.swift)
  *   `kalanSaniye`  ← `TimeWindow.secondsRemaining(iso:now:)`
- *   `kesin`        ← `TrueScale.exact` (en_US_POSIX, gruplamalı, `.floor`)
+ *   `kesin`        ← `TrueScale.exact` (gruplamalı, `.floor`; ayraç oyuncunun dili — KARAR 52 i)
  *   `kisaSayi`     ← `formatToShortNumber` (SymbolFormatting.swift: `floor`, `.0` temizliği)
  *   `ZERO_LAW`     ← `ZeroLaw` sözlüğü (Extensions&Enums/ZeroLaw.swift)
  */
+import { kisaSayiMetni, tamSayiMetni, type SayiDili } from '../../sayi/sayi';
 
 // ── String(format:) ─────────────────────────────────────────────────────
 
@@ -66,33 +67,11 @@ export const sonPencereMi = (iso: string, simdi: number = Date.now()): boolean =
 
 // ── Sayı ────────────────────────────────────────────────────────────────
 
-/** `TrueScale.exact` — tam sayı, en-US gruplamalı ("1,500"), `.floor`. */
-export const kesin = (n: number): string => {
-  const t = Math.floor(n);
-  const isaret = t < 0 ? '-' : '';
-  return isaret + String(Math.abs(t)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
+/** `TrueScale.exact` — tam sayı, gruplamalı, `.floor`: EN `1,500` · TR `1.500` (tek kaynak `src/sk/sayi`). */
+export const kesin = (n: number, dil: SayiDili): string => tamSayiMetni(n, dil);
 
-const EKLER = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
-
-/** `formatToShortNumber(_: Double)` — varsayılan (kayıp yönü, `floor`) dal. */
-export const kisaSayi = (n: number): string => {
-  if (Number.isNaN(n)) return '0';
-  const mutlak = Math.abs(n);
-  if (mutlak < 1000) {
-    if (Math.floor(n) === n) return String(Math.trunc(n));
-    const kirpik = Math.floor(n * 100) / 100;
-    return String(kirpik);
-  }
-  let kat = Math.floor(Math.log10(mutlak) / 3);
-  if (kat >= EKLER.length) kat = EKLER.length - 1;
-  if (kat < 0) kat = 0;
-  let yuvarlak = Math.floor((n / Math.pow(1000, kat)) * 10) / 10;
-  if (yuvarlak >= 1000) yuvarlak = 999.9;
-  else if (yuvarlak <= -1000) yuvarlak = -999.9;
-  const metin = yuvarlak.toFixed(1);
-  return (metin.endsWith('.0') ? metin.slice(0, -2) : metin) + EKLER[kat];
-};
+/** `formatToShortNumber(_: Double)` — varsayılan (kayıp yönü, `floor`) dal: EN `1.2K` · TR `1,2 B`. */
+export const kisaSayi = (n: number, dil: SayiDili): string => kisaSayiMetni(n, dil);
 
 // ── ZERO LAW (Doktrin 2. Kural) ─────────────────────────────────────────
 
