@@ -21,6 +21,7 @@ import { carpanMetni } from '../sayi/sayi';
 import { piyasaT } from './metin';
 import { durumSatiri, hataMetni } from './durum';
 import { MumGrafigi } from './MumGrafigi';
+import { sebepMetni } from '../terminal/SkPozisyonPaneli';
 import { PIkon } from './ikonlar';
 import {
   PAyrac,
@@ -312,6 +313,12 @@ const PozisyonSatiri: React.FC<{ p: Pozisyon; ticker: string; yukleniyor: boolea
         <View style={stiller.bosluk} />
         <PDeger metin={isaretliDolar(pnl, seciliParaDili())} renk={pnlRengi(t.renk, pnl)} />
       </View>
+      {/* KARAR 75 (b): terminal pozisyon satırıyla aynı rol — kaldıracı veren klavyenin adı (sunucunun); null → ad yok. */}
+      {p.keyboard ? (
+        <PYazi testID={`sk-manip-pozisyon-klavye-${p.id}`} rol="satirMetni" renk={t.renk.soluk}>
+          {p.keyboard.name}
+        </PYazi>
+      ) : null}
       <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.giris', 'ENTRY')} deger={B.dolarFiyat(p.entry, seciliParaDili())} />
       <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.mark', 'MARK')} deger={p.markPrice !== null ? B.dolarFiyat(p.markPrice, seciliParaDili()) : '—'} />
       <PSatir etiket={piyasaT('sk.m3.piyasa.pozisyon.liq', 'LIQUIDATION')} deger={B.dolarFiyat(p.liq, seciliParaDili())} renk={t.renk.zarar} />
@@ -347,9 +354,17 @@ export const PozisyonlarKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
       {kapanan.length > 0 ? <PAyrac /> : null}
       {kapanan.map(p => (
         <View key={p.id} style={stiller.satir6}>
-          <PYazi rol="etiket" renk={t.renk.soluk} style={stiller.esnek}>
-            {`${p.status === 'LIQUIDATED' ? piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED') : piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED')} · ${yonMetni(p.side === 'long')} ${B.ticker(ticker(p.instrument))}`}
-          </PYazi>
+          <View style={stiller.esnek}>
+            <PYazi rol="etiket" renk={t.renk.soluk}>
+              {`${p.status === 'LIQUIDATED' ? piyasaT('sk.m3.piyasa.pozisyon.likide', 'LIQUIDATED') : piyasaT('sk.m3.piyasa.pozisyon.kapandi', 'CLOSED')} · ${yonMetni(p.side === 'long')} ${B.ticker(ticker(p.instrument))}`}
+            </PYazi>
+            {/* Deneme bitince sunucu kapattı: terminal kapanış karnesinin sebep satırı (aynı anahtar). CLOSED/LIQUIDATED'ı tekrar etmez. */}
+            {p.closeReason === 'trial-ended' ? (
+              <PYazi testID={`sk-manip-kapanis-sebebi-${p.id}`} rol="satirMetni" renk={t.renk.soluk}>
+                {sebepMetni(p.closeReason)}
+              </PYazi>
+            ) : null}
+          </View>
           <PYazi rol="satirMetni" renk={pnlRengi(t.renk, p.pnlUsd ?? 0)} rakam>
             {isaretliDolar(p.pnlUsd ?? 0, seciliParaDili())}
           </PYazi>

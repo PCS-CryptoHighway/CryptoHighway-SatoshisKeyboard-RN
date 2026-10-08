@@ -228,6 +228,25 @@ export interface Pozisyon {
   pnlUsd: number | null;
   markPrice: number | null;
   unrealizedUsd: number | null;
+  /** Açılıştaki klavye (KARAR 75 b; terminalin özeti). KARAR 75'ten önceki satırda null — ad uydurulmaz. */
+  keyboard: KlavyeOzeti | null;
+  /** Açıkken ve KARAR 75'ten önceki satırda null. */
+  closeReason: ManipKapanisSebebi | null;
+}
+
+/** Server `manip-market.rules.ts` › `MANIP_KAPANIS_SEBEPLERI`. */
+export type ManipKapanisSebebi = 'manual' | 'liquidation' | 'trial-ended';
+
+/** Server `sk-terminal/terminal.rules.ts` › `KlavyeOzeti` (`id: null` = varsayılan yuva). */
+export interface KlavyeOzeti {
+  id: string | null;
+  name: string;
+  tier: 'standard' | 'paragon' | 'ancient' | 'legendary' | 'ancient-legendary' | 'primal' | 'pal';
+  plus: number;
+  leverage: number;
+  serial: number | null;
+  legend: boolean;
+  trialEndsAt: string | null;
 }
 
 export interface Pozisyonlar {

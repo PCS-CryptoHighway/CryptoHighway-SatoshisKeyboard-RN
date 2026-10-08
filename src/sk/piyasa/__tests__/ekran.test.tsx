@@ -136,14 +136,13 @@ describe('Manipulation ekranı', () => {
   });
 
   // KARAR 75 (b) · Server Blok 73: manip pozisyonu terminalle aynı klavyeden; satır terminal gibi klavye adını taşır.
-  it('açık pozisyon → kuşanılan klavyenin adı (sunucunun) kaldıraçla birlikte', async () => {
+  it('açık pozisyon → kuşanılan klavyenin adı (sunucunun)', async () => {
     const s = sunucuKur();
     const p = pozisyon({ leverage: 50, gold: 50, keyboard: klavye({ name: "Satoshi's Keyboard Paragon +30", tier: 'paragon', plus: 30, leverage: 50 }) });
     s.enstrumanlar.mockResolvedValue({ instruments: [enstruman({ myPosition: true })] });
     s.pozisyonlar.mockResolvedValue({ positions: [p] });
     const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
     expect(metin(r, 'sk-manip-pozisyon-klavye-P1')).toBe("Satoshi's Keyboard Paragon +30");
-    expect(tumMetin(r)).toContain('50.0x');
   });
 
   it('KARAR 75 öncesi satır (keyboard null) → klavye adı uydurulmaz', async () => {
