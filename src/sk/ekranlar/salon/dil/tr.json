@@ -36,7 +36,7 @@
   "dojo.worn.master.progress": "USTA HÂLİ · RELIC KUŞANILIYKEN %1$d/%2$d ZİNCİR",
   "dojo.worn.release": "HÂLİ BIRAK",
   "dojo.worn.release.note": "Dünya yine ekipmanını izler.",
-  "fight.bout.answered": "%d vuruşun %d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.",
+  "fight.bout.answered": "%2$d vuruşun %1$d'ine karşılık verdin. Kapı açık kalır — hiçbir slot yanmadı.",
   "fight.bout.bestChain": "BU MAÇIN EN İYİ ZİNCİRİ — %dx",
   "fight.bout.firstRule": "IT HURTS MORE.",
   "fight.bout.judging": "DŌJŌ DEĞERLENDİRİYOR",
