@@ -195,6 +195,19 @@ describe('Highway Pass', () => {
     expect(var_(r, 'pass-vaat')).toBe(true);
   });
 
+  it('TR: XP çubuğu sayısı TR ayraçla (KARAR 52 i, R-K6b)', async () => {
+    const i18n = i18next as unknown as { language: string };
+    const onceki = i18n.language;
+    i18n.language = 'tr';
+    try {
+      sunucu({ '/season/home': () => ok(EV) });
+      const r = await kur('SkSezonHighwayPass');
+      expect(metin(r, 'pass-xp-sag')).toBe('390 / 1.000 HXP');
+    } finally {
+      i18n.language = onceki;
+    }
+  });
+
   it('dolu ev: başlık, XP, CTA, toplu toplama, arşiv, otoban, HXP, sıradaki taş', async () => {
     sunucu({ '/season/home': () => ok(EV) });
     const r = await kur('SkSezonHighwayPass');
