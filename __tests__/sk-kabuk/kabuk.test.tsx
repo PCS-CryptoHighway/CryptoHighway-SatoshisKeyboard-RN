@@ -361,7 +361,7 @@ test('D-a çekmece metni: EN STREAK · DAILY QUESTS — TR STREAK · GÜNLÜK G�
   }
 });
 
-test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; STREAK → gerçek Streak Hub', async () => {
+test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; Streak Hub boş kök değil', async () => {
   // Kuyruk a8: RN Activity'de görev şeridi doğdu (`ekranlar/gorev/rotalar.ts`); eski "dürüst boş kök"
   // (görev şeridi yok) hükmü bilerek değişti. Taban kaydı yerinde (eksiltme yok).
   // `sonOkuma` taze: çekmece açılışındaki `fetchIfStale` bu testte ağa gitmez.
@@ -388,7 +388,8 @@ test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KA
   expect(var_(r, 'ch-activity')).toBe(true);
   act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
 
-  // STREAK: A-18 ilerleme grubu `streakHub`u gerçek ekrana çevirdi → boş kök DEĞİL.
+  // Pro rayı STREAK: A-18 ilerleme grubu `streakHub`u gerçek ekrana çevirdi → boş kök DEĞİL.
+  // Çekmece MORE · SK STREAK artık `skStreak` (sk-rn-sk-streak; aşağıdaki iki kapı testi).
   expect(bosKok('streakHub')).toBeUndefined();
   // DAILY QUESTS artık kayıtlı (gorev grubu); taban boş kökü yerinde: grup geri alınırsa yol oraya döner.
   expect(bosKok('dailyQuests')).toBeUndefined();

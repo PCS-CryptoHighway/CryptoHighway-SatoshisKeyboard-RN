@@ -33,10 +33,11 @@ const VARISLAR: Record<string, Record<string, string>> = {
   rayLessons: { 'TRUE MIND': 'trueMind' },
 };
 /** iOS `SKCekmeceIcerigi.skFazlasi` — on bir satırın on biri de bir yola gider.
- *  D-a (iOS 58be9bb5, KARAR 65 c): "STREAK & QUESTS" ikiye — STREAK → streakHub · DAILY QUESTS → dailyQuests. */
+ *  D-a (iOS 58be9bb5, KARAR 65 c): "STREAK & QUESTS" ikiye — STREAK → streakHub · DAILY QUESTS → dailyQuests.
+ *  sk-streak-anatomi (iOS 9a1a34fe, plan K1): STREAK → skStreak (SK'nin kendi sayfası); Pro rayı STREAK streakHub'da. */
 const SK_FAZLASI: [string, string][] = [
   ['LFK', 'lfk'], ['TOKEN LAUNCH', 'tokenLaunch'], ['PVP ROYALE', 'arenaRoyale'], ['MERGE FALL', 'mergeFall'],
-  ['BOARDS', 'skBoards'], ['STREAK', 'streakHub'], ['DAILY QUESTS', 'dailyQuests'], ['INVITE & GIFT', 'inviteGift'],
+  ['BOARDS', 'skBoards'], ['STREAK', 'skStreak'], ['DAILY QUESTS', 'dailyQuests'], ['INVITE & GIFT', 'inviteGift'],
   ['TRANSPARENCY', 'transparency'], ['SK WALLET', 'wallet'], ['SK INVENTORY', 'inventory'],
 ];
 const PILLER: Record<string, [string, string][]> = {
@@ -50,13 +51,14 @@ const PILLER: Record<string, [string, string][]> = {
 /** iOS PILLER["pro"] — `proPiyasalari` coin sırasıyla düzleştirilmiş (M1-E · E-2). */
 const PRO_PIYASA_DUZ: [string, string][] = [['BTC', 'BTC'], ['ETH', 'ETH'], ['PAXG', 'PAXG'], ['SOL', 'SOL'], ['KEY', 'KEY']];
 
-test('sayım: 5 dünya · 5 pil · 9 ray · 60 çip · 89 yol', () => {
+test('sayım: 5 dünya · 5 pil · 9 ray · 60 çip · 90 yol', () => {
   // iOS a8bb2aa0 (I4-K2): +6 kabuk 2 yolu (skEnvanter · skBoards · skUyarilar · skAkis · skJeton · skSinyalTahtasi).
-  // iOS sk-k6-birlesim-6 56e37b73: 84 + D-a `dailyQuests` + 4 K6 Train kökü = 89.
-  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 60, yol: 89 });
+  // iOS sk-k6-birlesim-6 56e37b73: 84 + D-a `dailyQuests` + 4 K6 Train kökü = 89;
+  // iOS b814c396 (sk-streak-anatomi 9a1a34fe): + `skStreak` = 90.
+  expect(SOZLESME.sayim).toEqual({ dunya: 5, pil: 5, ray: 9, cip: 60, yol: 90 });
   expect(SK_DUNYALAR.map(d => d.ad)).toEqual(['terminal', 'train', 'keyboard', 'signal', 'pro']);
-  expect(SK_YOLLAR).toHaveLength(89);
-  expect(new Set(SK_YOLLAR).size).toBe(89);
+  expect(SK_YOLLAR).toHaveLength(90);
+  expect(new Set(SK_YOLLAR).size).toBe(90);
   expect(SK_YOLLAR).toContain('dailyQuests');
 });
 
@@ -159,8 +161,8 @@ test('her `yol` hedefi SKYol listesinde; çekmece + raylar bütün `yol` hedefle
   // Train · Dōjō kökü = `lfa`, Keyboard · Workshop kökü = `skEnvanter` (iOS
   // `SKDunyaKoku`, I4-K2). Dördüncü bir istisna KIRMIZI.
   expect([...tum].filter(y => !yolHedefleri.has(y)).sort()).toEqual(['lfa', 'signal', 'skEnvanter']);
-  // iOS `kapsananYollar` raylar + bölümler (SK fazlası hariç): 89 − 11 = 78
-  // (3 dünya kökü + yalnız SK fazlasında duran 8 yol — D-a: dailyQuests de yalnız SK fazlasında;
+  // iOS `kapsananYollar` raylar + bölümler (SK fazlası hariç): 90 − 12 = 78
+  // (3 dünya kökü + yalnız SK fazlasında duran 9 yol — sk-streak-anatomi: skStreak da yalnız SK fazlasında; — D-a: dailyQuests de yalnız SK fazlasında;
   // I4-K2: +4 ray sayfası, BOARDS → skBoards; K6: +4 Train kökü rayda).
   expect(kapsananYollar().size).toBe(78);
 });

@@ -1703,5 +1703,36 @@
     "claim": {
       "gateTitle": "Kayıt bir isim taşımalı"
     }
-  }
+  },
+  "ilerleme.streak.etiket": "DAILY STREAK",
+  "ilerleme.streak.gun": "Gün %d",
+  "ilerleme.cumle.tutuldu": "Bugün tutuldu. Yarının ilk pozisyonu %d gold öder.",
+  "ilerleme.cumle.koru": "Streak'i korumak için saat %@ olmadan bir pozisyon aç: %@ kaldı.",
+  "ilerleme.cumle.basla": "Bugün bir pozisyon aç, Streak başlasın.",
+  "ilerleme.cumle.council": "Kazanmak gerekmez. Aynı Streak Konsey koltuklarını belirler.",
+  "ilerleme.adimlar.baslik": "İLK ADIMLARIN",
+  "ilerleme.adimlar.ilerleme": "%d / %d BİTTİ",
+  "ilerleme.adimlar.dene": "5 DK DENE",
+  "ilerleme.adimlar.bitti": "Hepsi bitti. Görevlerin buradan sürer.",
+  "ilerleme.adimlar.bitti.sebep": "Yoldaki her adım bitti; günlük görevler ve Streak sürer.",
+  "ilerleme.adimlar.bitti.kapi": "GÜNLÜK GÖREVLER",
+  "ilerleme.gold.baslik": "GÜNLÜK GOLD",
+  "ilerleme.gold.gun": "GÜN %d",
+  "ilerleme.gold.al": "%d GOLD AL",
+  "ilerleme.gold.alindi": "BUGÜN ALINDI",
+  "ilerleme.gold.oyna": "Önce bugün bir kez oyna, sonra al.",
+  "ilerleme.gold.dipnot": "gold zincir dışıdır: Streak ne KEYS basımına ne H2O hazinesine dokunur.",
+  "ilerleme.taslar.baslik": "KİLOMETRE TAŞLARI",
+  "ilerleme.taslar.gun": "Gün %d",
+  "ilerleme.taslar.odul": "Streak kozmetiği · rozet",
+  "ilerleme.taslar.kaldi": "%d gün kaldı",
+  "ilerleme.taslar.envanterde": "Envanterinde",
+  "ilerleme.bildirim.baslik": "BİLDİRİMLER",
+  "ilerleme.bildirim.acik": "Açık",
+  "ilerleme.bildirim.kapali": "Kapalı",
+  "ilerleme.bildirim.sorulmadi": "Henüz sorulmadı",
+  "ilerleme.hata.gunKapandi": "O gün bitti. Yarının hakkı sıfırlanınca açılır.",
+  "ilerleme.hata.oynanmadi": "Önce bugün bir kez oyna.",
+  "ilerleme.hata.zatenAlindi": "Bugün zaten alındı.",
+  "ilerleme.hata.ulasilamadi": "Sunucuya ulaşılamadı."
 }

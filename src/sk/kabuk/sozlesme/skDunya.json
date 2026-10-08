@@ -684,6 +684,7 @@
     "skAkis",
     "skJeton",
     "skSinyalTahtasi",
+    "skStreak",
     "trainDersler",
     "trainYollar",
     "trainUstalik",
@@ -790,7 +791,7 @@
         "ad": "STREAK",
         "hedef": {
           "tur": "yol",
-          "yol": "streakHub"
+          "yol": "skStreak"
         }
       },
       {
@@ -1091,6 +1092,6 @@
     "pil": 5,
     "ray": 9,
     "cip": 60,
-    "yol": 89
+    "yol": 90
   }
 }

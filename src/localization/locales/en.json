@@ -1703,5 +1703,36 @@
     "claim": {
       "gateTitle": "The record must carry a name"
     }
-  }
+  },
+  "ilerleme.streak.etiket": "DAILY STREAK",
+  "ilerleme.streak.gun": "Day %d",
+  "ilerleme.cumle.tutuldu": "Kept today. Tomorrow's first position pays %d gold.",
+  "ilerleme.cumle.koru": "Open one position before %@ to keep it: %@ left.",
+  "ilerleme.cumle.basla": "Open one position today to start a streak.",
+  "ilerleme.cumle.council": "Winning isn't required. The same streak decides the council seats.",
+  "ilerleme.adimlar.baslik": "YOUR FIRST STEPS",
+  "ilerleme.adimlar.ilerleme": "%d OF %d DONE",
+  "ilerleme.adimlar.dene": "TRY 5 MIN",
+  "ilerleme.adimlar.bitti": "All done. Your quests keep going from here.",
+  "ilerleme.adimlar.bitti.sebep": "Every step on the path is done; the daily quests and the streak carry on.",
+  "ilerleme.adimlar.bitti.kapi": "DAILY QUESTS",
+  "ilerleme.gold.baslik": "DAILY GOLD",
+  "ilerleme.gold.gun": "DAY %d",
+  "ilerleme.gold.al": "CLAIM %d GOLD",
+  "ilerleme.gold.alindi": "CLAIMED TODAY",
+  "ilerleme.gold.oyna": "Play once today, then claim.",
+  "ilerleme.gold.dipnot": "gold is off-chain: the streak never touches KEYS emission or the H2O treasury.",
+  "ilerleme.taslar.baslik": "MILESTONES",
+  "ilerleme.taslar.gun": "Day %d",
+  "ilerleme.taslar.odul": "Streak cosmetic · badge",
+  "ilerleme.taslar.kaldi": "%d days to go",
+  "ilerleme.taslar.envanterde": "In your inventory",
+  "ilerleme.bildirim.baslik": "NOTIFICATIONS",
+  "ilerleme.bildirim.acik": "On",
+  "ilerleme.bildirim.kapali": "Off",
+  "ilerleme.bildirim.sorulmadi": "Not asked yet",
+  "ilerleme.hata.gunKapandi": "That day is over. Tomorrow's claim opens at the reset.",
+  "ilerleme.hata.oynanmadi": "Play once today first.",
+  "ilerleme.hata.zatenAlindi": "Already claimed today.",
+  "ilerleme.hata.ulasilamadi": "Could not reach the server."
 }

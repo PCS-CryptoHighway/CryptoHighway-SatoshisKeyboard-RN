@@ -78,7 +78,9 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
             // iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346): "12 day streak" · "Henüz günlük Streak yok, ilk gün".
             // Okunamayan seri (`null`) sayı da söz de basmaz; ses iOS gibi "CONNECTING…".
             accessibilityLabel={ozet.seri === null ? skT('sk.m3.durum.soruluyor', 'CONNECTING…') : ZeroLaw.daysVoice(ozet.seri)}
-            onPress={() => { his(); git('streakHub'); }}
+            // sk-rn-sk-streak (iOS 9a1a34fe `SKUstBar` 🔥 → `SKYol.skStreak`): SK dünyasında 🔥 SK'nin kendi
+            // Streak sayfasını açar (M0 `streak`); CH Streak Protocol Pro rayı STREAK çipinde kalır.
+            onPress={() => { his(); git('skStreak'); }}
             style={styles.seri}
           >
             <SkIkon ad="flame.fill" boy={12} renk={r.brandRed} />

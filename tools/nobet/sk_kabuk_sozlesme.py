@@ -48,7 +48,8 @@ sayim = json.load(open(os.path.join(KOK, "src/sk/kabuk/sozlesme/skDunya.json"), 
 # REFORGE'a birleşti (M2 D1) → 60 çip; yol 60 + M1-E 2 + M3 9 + M4 7 = 78;
 # iOS a8bb2aa0 (I4-K2, RN-7): + kabuk 2 yüzeyleri 6 = 84.
 # iOS sk-k6-birlesim-6 56e37b73 (RN-cekmece, D-a + K6 Train): + dailyQuests + 4 Train kökü = 89.
-if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 60, "yol": 89}:
+# iOS sk-k6-birlesim-6 b814c396 (sk-streak-anatomi 9a1a34fe; sk-rn-sk-streak): + skStreak = 90.
+if sayim != {"dunya": 5, "pil": 5, "ray": 9, "cip": 60, "yol": 90}:
     kirmizi.append(f"sayım plan §0.3 değil: {sayim}")
 
 if kirmizi:

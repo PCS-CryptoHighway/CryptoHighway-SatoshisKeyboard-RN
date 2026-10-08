@@ -138,7 +138,8 @@ const metin = (r: ReactTestRenderer.ReactTestRenderer, id?: string): string => {
     .join(' | ');
 };
 const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
-  const d = bul(r, id)[0];
+  // Aynı testID dış bileşende de durur (SkAksiyonTusu → Pressable): basılabilen ilk düğüm.
+  const d = bul(r, id).find(n => n.props.onPress || n.props.onPressIn);
   if (!d) throw new Error(`düğme yok: ${id}`);
   await act(async () => {
     (d.props.onPress ?? d.props.onPressIn)?.();
@@ -262,10 +263,10 @@ test('hazır, bugün sayıldı: Day 3 · "Kept today…16 gold" · yedi kutu · 
   expect(metin(r, 'sk-streak-gold-al')).toBe('CLAIM 14 GOLD');
   expect(metin(r, 'sk-streak-gold')).toContain('gold is off-chain');
   expect(metin(r, 'sk-streak-taslar')).toContain('Day 7');
-  expect(metin(r, 'sk-streak-taslar')).toContain('4 days to go');
-  expect(metin(r, 'sk-streak-taslar')).toContain('97 days to go');
+  expect(metin(r, 'sk-streak-taslar')).toContain('4 DAYS TO GO');
+  expect(metin(r, 'sk-streak-taslar')).toContain('97 DAYS TO GO');
   expect(metin(r, 'sk-streak-adimlar')).toContain('4 OF 15 DONE');
-  expect(metin(r, 'sk-streak-adimlar')).toContain('Trade with trial Paragon');
+  expect(metin(r, 'sk-streak-adimlar')).toContain('TRADE WITH TRIAL PARAGON');
   expect(metin(r)).not.toMatch(/LAST 28|FIRST WEEK/);
 });
 
@@ -373,7 +374,7 @@ test('TR: Gün 3 · Bugün tutuldu… · İLK ADIMLARIN · GÜNLÜK GOLD · KİL
   expect(metin(r, 'sk-streak-gold')).toContain('GÜNLÜK GOLD');
   expect(metin(r, 'sk-streak-gold-al')).toBe('14 GOLD AL');
   expect(metin(r, 'sk-streak-taslar')).toContain('KİLOMETRE TAŞLARI');
-  expect(metin(r, 'sk-streak-taslar')).toContain('4 gün kaldı');
+  expect(metin(r, 'sk-streak-taslar')).toContain('4 GÜN KALDI');
   expect(metin(r, 'sk-streak-bildirim')).toContain('BİLDİRİMLER');
   expect(metin(r, 'sk-streak-bildirim')).toContain('Kapalı');
   expect(metin(r).toLocaleLowerCase('tr')).not.toContain('günlük seri');

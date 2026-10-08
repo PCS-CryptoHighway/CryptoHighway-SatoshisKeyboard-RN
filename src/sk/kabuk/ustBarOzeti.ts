@@ -93,8 +93,8 @@ const govdeOku = async (istek: Promise<HamYanit>): Promise<unknown> => {
 };
 
 /** Beş dünyanın beş çubuğu bu anahtarları paylaşır — beş abonelik BİR istek. */
-const SERI_ANAHTARI = 'sk-ust-bar-seri';
-const SK_CUZDAN_ANAHTARI = 'sk-ust-bar-sk-cuzdan';
+export const SERI_ANAHTARI = 'sk-ust-bar-seri';
+export const SK_CUZDAN_ANAHTARI = 'sk-ust-bar-sk-cuzdan';
 
 export const useUstBarOzeti = (): SkUstBarOzeti => {
   const { data: profil } = useProfile();

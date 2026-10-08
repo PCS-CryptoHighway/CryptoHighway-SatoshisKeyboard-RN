@@ -1,0 +1,44 @@
+{
+ "grup": "trial",
+ "dil": "tr",
+ "durum": "onayli",
+ "sayfalar": {
+  "trial.path": {
+   "baslik": "İlk adımların",
+   "nedir": "İlk adımların, üçer üçer ve biri sıradaki olarak işaretli; liste sonra da rehberin olarak kalır.",
+   "nasil": [
+    "Deneme Paragon 0. dakikada, Ancient 10.'da, Legendary 20.'de.",
+    "Adımlar sana açık modüllerden gelir; oyunda olmayan bir şeyin adımı asla listelenmez.",
+    "30. dakikada deneme klavyeleri kora döner; satırları envanterinde bitti işaretiyle kalır.",
+    "Liste onlarla gitmez: ekranın üstündeki REHBER sayfasında kalır, ilerledikçe işaretlenir; bir saat sonra da dönsen bir ay sonra da.",
+    "REHBER sayfası eğitimleri de listeler, her biri tek dokunuş.",
+    "Günde bir kez bir deneme klavyesi rehberden beş dakikalığına geri gelebilir. Kazandığı senindir; Ranked ona kapalı kalır."
+   ],
+   "prototip": "Hesabın bağlandığı andan itibaren oyun sunucusunun saatiyle işler; üstteki çip kalan gerçek süreyi gösterir.",
+   "dengeler": [
+    "Yeni bir oyuncu Ranked'e yine Standard klavyeyle, en çok 2x ile girer."
+   ]
+  },
+  "trial.unlock": {
+   "baslik": "Bir deneme klavyesi açılır",
+   "nedir": "İlk 30 dakikanın kalanı için ödünç bir klavye.",
+   "nasil": [
+    "Yalnız Fun modüllerinde geçer.",
+    "Takas edilemez, reforge edilemez. Quantum Reforge denemesi değildir; o, sahip olduğun bir eşyaya birkaç pozisyonluk daha yüksek bir seviye ödünç verir.",
+    "Ranked'de sayılmaz; çünkü sahte hesaplara karşı savunma, kendi reforge ettiğin şeydir.",
+    "Denemeden çok sonra rehber birini günde bir kez beş dakikalığına ödünç verir."
+   ],
+   "prototip": "Deneme Ancient +150 (25x) ve deneme Legendary +250 (50x); bantlarının tepesi."
+  },
+  "trial.end": {
+   "baslik": "Deneme biter",
+   "nedir": "30. dakikada her deneme klavyesi kora döner.",
+   "nasil": [
+    "Onlarla açık pozisyonlar piyasa fiyatından kapanır.",
+    "Kendi klavyelerin olduğu gibi kalır.",
+    "“Geri mi? Kendininkini reforge et.”"
+   ],
+   "prototip": "Oyun sunucusunun saati; satırlar envanterinde kor olarak kalır, hiçbir şey silinmez."
+  }
+ }
+}

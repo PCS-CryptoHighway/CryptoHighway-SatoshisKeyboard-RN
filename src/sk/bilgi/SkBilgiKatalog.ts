@@ -68,6 +68,11 @@ import walletEn from './icerik/wallet.icerik.json';
 import walletTr from './icerik-tr/wallet.icerik.tr.json';
 import barEn from './icerik/bar.icerik.json';
 import barTr from './icerik-tr/bar.icerik.tr.json';
+// sk-rn-sk-streak (iOS 9a1a34fe): SK Streak sayfasının ⓘ'leri (streak.page · streak.gold · streak.milestones · trial.path).
+import streakEn from './icerik/streak.icerik.json';
+import streakTr from './icerik-tr/streak.icerik.tr.json';
+import trialEn from './icerik/trial.icerik.json';
+import trialTr from './icerik-tr/trial.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -128,6 +133,10 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik-tr/wallet.icerik.tr.json': walletTr as unknown as Dosya,
   'icerik/bar.icerik.json': barEn as unknown as Dosya,
   'icerik-tr/bar.icerik.tr.json': barTr as unknown as Dosya,
+  'icerik/streak.icerik.json': streakEn as unknown as Dosya,
+  'icerik-tr/streak.icerik.tr.json': streakTr as unknown as Dosya,
+  'icerik/trial.icerik.json': trialEn as unknown as Dosya,
+  'icerik-tr/trial.icerik.tr.json': trialTr as unknown as Dosya,
 };
 
 const birlestir = (onek: string): Record<string, SkBilgiSayfa> => {

@@ -48,7 +48,10 @@ const SERVER_GRUPLARI = ['craft',
   'lfa', 'arena', 'mf', 'packs',
   // RN-7 (iOS a8bb2aa0 I4-K2): kabuk 2 boş kökleri — SK INVENTORY `inventory.nft` ·
   // BOARDS `boards.periods` · ALERTS `notify.page` (iOS iskeletlerinin ⓘ'si).
-  'inventory', 'boards', 'notify'];
+  'inventory', 'boards', 'notify',
+  // sk-rn-sk-streak (iOS 9a1a34fe `SKStreakKoku`): SK Streak sayfasının dört ⓘ'si —
+  // `streak.page` · `streak.gold` · `streak.milestones` · `trial.path` (ilk adımlar).
+  'streak', 'trial'];
 
 const KAYNAKLAR = [
   ...SERVER_GRUPLARI.flatMap(g => [

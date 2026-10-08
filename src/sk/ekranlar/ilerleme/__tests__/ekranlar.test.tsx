@@ -441,8 +441,9 @@ describe('REWARDS', () => {
 });
 
 describe('rotalar.ts — A-13 sözleşmesi', () => {
-  it('dört yol, hepsi sözleşmede ve TABANDA boş kök (devralma yok)', () => {
-    expect(Object.keys(rotalar.yollar).sort()).toEqual(['achievements', 'dailyChallenge', 'rewards', 'streakHub']);
+  // sk-rn-sk-streak (iOS 9a1a34fe): beşinci yol `skStreak` — SK › STREAK sayfası (SK 🔥 + çekmece).
+  it('beş yol, hepsi sözleşmede ve TABANDA boş kök (devralma yok)', () => {
+    expect(Object.keys(rotalar.yollar).sort()).toEqual(['achievements', 'dailyChallenge', 'rewards', 'skStreak', 'streakHub']);
     expect(rotalar.devralir).toBeUndefined();
     for (const y of Object.keys(rotalar.yollar)) {
       expect(SK_YOLLAR).toContain(y);
@@ -453,11 +454,12 @@ describe('rotalar.ts — A-13 sözleşmesi', () => {
     expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
     expect(skGruplari().ilerleme).toBe(rotalar);
   });
-  it('bindirilmiş tablo dört yolu gerçek ekrana açar', () => {
+  it('bindirilmiş tablo beş yolu gerçek ekrana açar', () => {
     expect(rnHedefi('streakHub')).toEqual({ rota: ILERLEME_ROTALARI.streakHub });
     expect(rnHedefi('dailyChallenge')).toEqual({ rota: ILERLEME_ROTALARI.dailyChallenge });
     expect(rnHedefi('achievements')).toEqual({ rota: ILERLEME_ROTALARI.achievements });
     expect(rnHedefi('rewards')).toEqual({ rota: ILERLEME_ROTALARI.rewards });
+    expect(rnHedefi('skStreak')).toEqual({ rota: ILERLEME_ROTALARI.skStreak });
   });
 });
 

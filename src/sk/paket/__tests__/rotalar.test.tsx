@@ -77,7 +77,7 @@ describe('paket grubu kaydı', () => {
     expect(bosKok('skPacks')).toBeUndefined();
     expect(yolEkraniVarMi('skPacks')).toBe(true);
     // c9ac0ed (iOS 7a022985 I4-K2): kabuk 84 yol (+6 dürüst kök); kabuk sayım nöbeti de 84.
-    expect(Object.keys(yolTablosu())).toHaveLength(89); // birlesim-6: +dailyQuests +4 Train
+    expect(Object.keys(yolTablosu())).toHaveLength(90); // birlesim-6: +dailyQuests +4 Train · sk-rn-sk-streak: +skStreak
   });
 
   it('kayıtlı bileşen paket ekranının kendisi; yığına giden listede', () => {

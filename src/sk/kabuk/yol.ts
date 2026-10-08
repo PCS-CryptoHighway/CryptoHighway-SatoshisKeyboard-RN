@@ -162,6 +162,9 @@ export const YOL_TABANI: Tablo = {
   skUyarilar:           { bos: 'RN: SK Alerts kökü yok (iOS SKUyarilarKoku, iskelet)', bilgi: 'notify.page' },
   skAkis:               { bos: 'RN: LIVE FLOW sayfası yok (iOS SKAkisSayfasi = SKAkisPaneli)' },
   skJeton:              { bos: 'RN: TOKEN REPORT sayfası yok (iOS SKJetonSayfasi)' },
+  // sk-rn-sk-streak (iOS 9a1a34fe `SKYol.skStreak`): SK › STREAK sayfası; ekranı A-18 ilerleme grubu açar.
+  // Bu TABAN kaydı yedektir: grup satırı geri alınırsa yol dürüst boş köke döner (A-13).
+  skStreak:             { bos: 'RN tabanında SK Streak sayfası yok (iOS SKStreakKoku)', bilgi: 'streak.page' },
   skSinyalTahtasi:      { bos: 'RN: SIGNAL BOARD sayfası yok (iOS SKSinyalTahtasiSayfasi = SKTahtaPaneli)' },
 };
 
