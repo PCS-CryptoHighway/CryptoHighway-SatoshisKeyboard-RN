@@ -26,7 +26,7 @@ DENETCI = {
 M = [
     ("P1 scroll DTO blurb'una düşer", DIL, "return paketT('sk.paket.blurb.scroll', paket.blurb);", "return paket.blurb;", ["jest"]),
     ("P2 cosmetic anahtarı kayar", DIL, "'sk.paket.blurb.cosmetic'", "'sk.paket.blurb.kozmetik'", ["jest"]),
-    ("P3 tanınmayan kimlik yedeği düşer", DIL, "    default:\n      return paket.blurb;", "    default:\n      return paket.name;", ["jest"]),
+    ("P3 tanınmayan kimlik yedeği düşer", DIL, "    default:\n      return paket.blurb;", "    default:\n      return paket.id;", ["jest"]),
     ("P4 kart DTO blurb'unu basar", KART, "{paketAciklamasi(paket)}", "{paket.blurb}", ["jest"]),
     ("P5 seçili dil yok sayılır (hep EN)", DIL, "return paketT('sk.paket.blurb.scroll', paket.blurb);", "return (en as Record<string, string>)['sk.paket.blurb.scroll'] ?? paket.blurb;", ["jest"]),
     ("P6 TR tablo elle EN metni", TR, '"sk.paket.blurb.scroll": "Quantum Reforge malzemeleri: Copy Scroll ve Boost Scroll."', '"sk.paket.blurb.scroll": "Quantum Reforge materials: Copy Scrolls and Boost Scrolls."', ["jest", "nobet"]),

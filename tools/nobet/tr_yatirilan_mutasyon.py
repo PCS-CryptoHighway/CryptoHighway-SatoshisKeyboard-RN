@@ -78,7 +78,7 @@ M = [
     ("M33 ⓘ bar.usd geri alır", "KIRMIZI", BA, "$1.000'ı buradan yatırır", "$1.000'ını buradan alır"),
     ("M34 terminal ⓘ geri stop-loss", "KIRMIZI", TE, "zarar durdur tersi.", "stop-loss tersi."),
     ("M35 terminal ⓘ geri trailing stop", "KIRMIZI", TE, "Oynak piyasada izleyen stop erken satabilir.", "Oynak piyasada trailing stop erken satabilir."),
-    ("M36 çapa: terminal ⓘ 'kâr al' yok (İngilizce adsız da)", "KIRMIZI", TE, [("likidasyon ve kâr al kesik", "likidasyon ve hedef kesik"), ("Kâr al long'da", "Hedef long'da"), ("Zarar durdur, kâr al, izleyen stop", "Zarar durdur, hedef, izleyen stop")]),
+    ("M36 çapa: terminal ⓘ 'kâr al' yok (İngilizce adsız da)", "KIRMIZI", TE, [("likidasyon ve kâr al kesik", "likidasyon ve hedef kesik"), ("Kâr al long'da", "Hedef long'da"), ("Zarar durdur, kâr al, izleyen stop", "Zarar durdur, hedef, izleyen stop"), ("Kâr al, fiyat hedefine", "Hedef, fiyat hedefine")]),
     ("M37 dedektör: trailing deseni düştü", "KIRMIZI", NB, 'r"take[\\s-]*profit|stop[\\s-]*loss|trailing"', 'r"take[\\s-]*profit|stop[\\s-]*loss"'),
     ("M38 paket blurb.cosmetic: tür etiketi de tuş da yok", "KIRMIZI", PK, "Klavye görünümleri, animasyonlar", "Klavye kaplamaları, animasyonlar"),
     ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer")', 'PAZAR_TR = re.compile(r"market\\s*place")'),
