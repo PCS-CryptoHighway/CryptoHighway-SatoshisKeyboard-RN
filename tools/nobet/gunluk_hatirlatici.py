@@ -206,7 +206,7 @@ kural(re.search(r"data: \{ deeplink: DERIN_BAG \}", pl), "H5-derin-bag", HAT)
 kural(re.search(r"const izin = await izinDurumu\(\)", pl), "H6-izin-okunur", HAT)
 kural(re.search(r"if \(izin !== 'izinli'\) \{\s*if \(izin === 'reddedildi'\) await redKoprusu\(\);\s*return false;", pl), "H6-izinsiz-sessiz-kopru", HAT)
 kp = govde(hat, "const redKoprusu", 600)
-kural(re.search(r"if \(\(await AsyncStorage\.getItem\(RED_KOPRUSU_ANAHTARI\)[^)]*\)\) === 'true'\) return;", kp), "H6-kopru-omurde-bir", HAT)
+kural(re.search(r"if \(\(await AsyncStorage\.getItem\(RED_KOPRUSU_ANAHTARI\)[^\n]{0,30}?\) === 'true'\) return;\s*await AsyncStorage\.setItem\(RED_KOPRUSU_ANAHTARI, 'true'\)", kp), "H6-kopru-omurde-bir", HAT)
 for y in ACILIS:
     m = kod(oku(y) or "")
     kural(not re.search(r"izinIste\(|requestPermission\(|PermissionsAndroid\.request\(", m), "H6-acilista-istek-0", y)
@@ -231,6 +231,7 @@ kural(re.search(r"const hatirlaticiAyariOku = async[\s\S]{0,200}?return v === nu
 
 # H8 — akış
 cl = govde(dr, "claim: async", 2600)
+cl = cl[: cl.find("\n  },\n") + 1] if "\n  },\n" in cl else cl
 blok = re.search(r"if \(r\.veri\.claimed\) \{([\s\S]*?)\n    \} else \{", cl)
 blok = blok.group(1) if blok else ""
 kural(re.search(r"hatirlaticiKur\(\{\s*nextClaimAt: r\.veri\.nextClaimAt,\s*streakCurrent: r\.veri\.streak\.current,\s*nextCycleDay: r\.veri\.nextCycleDay,\s*rewardHint: odulIpucu\(get\(\)\.home, r\.veri\.nextCycleDay\),?\s*\}\)", blok), "H8-claim-kur", DURUM)
@@ -243,7 +244,8 @@ kural(re.search(r"hatirlaticiYenidenPlanla: \(\) => \{\s*const g = hatirlaticiGi
 fe = govde(dr, "fetch: async", 1500)
 kural(re.search(r"if \(!acilisPlani\) \{\s*acilisPlani = true;\s*get\(\)\.hatirlaticiYenidenPlanla\(\);\s*\}", fe), "H8-acilista-yeniden", DURUM)
 kural(re.search(r"const hatirlaticiKur = async[\s\S]{0,160}?\(await hatirlaticiAyariOku\(\)\) \? hatirlaticiPlanla\(g\) : false", hat), "H8-kur-ayar-kapili", HAT)
-kural(len(re.findall(r"hatirlaticiIptal\(\);\s*\n\s*(?:await )?signOut\(getAuth\(\)\)", ck)) == 2, "H8-cikis-ve-silme-iptal", CIKIS)
+kural(re.search(r"hatirlaticiIptal\(\);\s*await signOut\(getAuth\(\)\);\s*setAuthenticated\(false\);", ck), "H8-cikista-iptal", CIKIS)
+kural(re.search(r"await deleteAccount\(\);[\s\S]*?hatirlaticiIptal\(\);\s*setAuthenticated\(false\);", ck), "H8-hesap-silmede-iptal", CIKIS)
 kural(re.search(r"hatirlaticiDokunusu\(\(\) => useGunlukDonus\.getState\(\)\.sunumIste\('notif'\)\)", ko), "H8-dokunus-sahne", KOKU)
 kural(re.search(r"type === EventType\.PRESS && bizim\(detail\.notification\)", hat), "H8-dokunus-press", HAT)
 kural(re.search(r"^hatirlaticiArkaPlan\(\);", gr, re.M), "H8-arka-plan-kaydi", GIRIS)

@@ -1,7 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Blok 121: Daily Return yerel hatırlatıcı. Android 13+ izni yalnız oyuncu
+         Ayarlar'da anahtarı açınca istenir. Kesin alarm istenmez (dar izin):
+         kütüphanenin eklediği SCHEDULE_EXACT_ALARM kaldırılır. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application

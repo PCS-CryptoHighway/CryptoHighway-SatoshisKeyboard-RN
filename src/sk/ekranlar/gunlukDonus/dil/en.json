@@ -39,7 +39,12 @@
   "daily.returnStreak.zero": "RETURN STREAK — %@",
   "daily.transparency": "All 28 rewards are shown up front. No chance, no surprises.",
   "daily.tryAgain": "Try Again",
+  "daily.waiting": "+%dg waiting",
   "dailyReturn.chip.day": "DAY %d",
   "etiket.ready": "READY",
-  "etiket.tomorrow": "TOMORROW"
+  "etiket.tomorrow": "TOMORROW",
+  "notif.denied.body": "Notifications are off for CryptoHighway — your streak reminder can't be delivered. Settings → Notifications turns them on.",
+  "notif.denied.title": "Reminders can't reach you",
+  "push.daily.body": "Day %@ reward is ready.%@",
+  "push.daily.title": "Your Daily Return is ready"
 }

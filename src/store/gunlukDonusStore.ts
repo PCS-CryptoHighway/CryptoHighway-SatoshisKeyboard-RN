@@ -31,6 +31,7 @@ import { fx } from '../sk/fx/fx';
 import { useTorenKuyrugu } from '../sk/ekranlar/ilerleme/durum';
 import { otomatikSessiz } from '../sk/ekranlar/gunlukDonus/kapilar';
 import { dT } from '../sk/ekranlar/gunlukDonus/dil';
+import { hatirlaticiGirdisi, hatirlaticiKur, odulIpucu } from '../sk/ekranlar/gunlukDonus/hatirlatici';
 import {
   OTOMATIK_GOSTERIM_ANAHTARI,
   PATLAMA_MS,
@@ -149,11 +150,23 @@ type GunlukDonusDurumu = {
   sunumIste: (kaynak: string) => void;
   sahneyiKapat: () => void;
   claim: () => Promise<void>;
+  /**
+   * iOS `rescheduleReturnReminderFromCurrentState` — bugün alındıysa tek atış hatırlatıcıyı
+   * mevcut evden yeniden kurar (anahtar açıkken). Ayarlar anahtarı açınca ve uygulama
+   * açılışında çağrılır.
+   */
+  hatirlaticiYenidenPlanla: () => void;
   hesapBaglaAc: () => void;
   hesapBaglaKapat: () => void;
 };
 
 let okumaSirasi = 0;
+/**
+ * Uygulama açılışında ilk taze okumadan sonra BİR kez yeniden planla. iOS'ta bekleyen
+ * bildirim kalıcıdır; Android'de "zorla durdur" alarmları siler — açılış onu geri kurar
+ * (aynı kimlik = tek slot, çift bildirim yok).
+ */
+let acilisPlani = false;
 
 /**
  * iOS `recordConfirmedReturn` — tohum yoksa (okumadan önce toplanmış nadir yol) güvenli
@@ -240,6 +253,10 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
     if (r.tur !== 'tamam') return;
     const sunucu = isoMs(r.veri.serverNow);
     if (sunucu !== undefined) set({ sunucuFarki: sunucu - Date.now() });
+    if (!acilisPlani) {
+      acilisPlani = true;
+      get().hatirlaticiYenidenPlanla();
+    }
     // BİRİKİM — ilk gözlemde defter gerçek seri TABANIYLA tohumlanır (veteran oyuncuya
     // "1. dönüş" gösterilmez); veri yoksa tohum yok.
     const seri = r.veri.streak;
@@ -323,6 +340,14 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
         if (get().claimedAt === an) set({ claimedAt: undefined });
       }, PATLAMA_TEMIZLIK_MS);
       toren(r.veri.day, r.veri.milestone);
+      // Daily Return reset hatırlatıcısı (iOS `apply`): tetik GERÇEK UTC reset, gövde sunucu
+      // gerçeğinden; anahtar kapılı, izin yoksa sessiz; tek slot her claim'de tazelenir.
+      hatirlaticiKur({
+        nextClaimAt: r.veri.nextClaimAt,
+        streakCurrent: r.veri.streak.current,
+        nextCycleDay: r.veri.nextCycleDay,
+        rewardHint: odulIpucu(get().home, r.veri.nextCycleDay),
+      });
       const tac = tacKarari(r.veri.streak.current, get().taclananSeri, r.veri.day, r.veri.milestone);
       if (tac) set({ bekleyenTac: tac });
     } else {
@@ -332,6 +357,11 @@ export const useGunlukDonus = create<GunlukDonusDurumu>((set, get) => ({
     const sunucu = isoMs(r.veri.serverNow);
     if (sunucu !== undefined) set({ sunucuFarki: sunucu - Date.now() });
     set({ home: uygula(get().home, r.veri) });
+  },
+
+  hatirlaticiYenidenPlanla: () => {
+    const g = hatirlaticiGirdisi(get().home);
+    if (g) hatirlaticiKur(g);
   },
 
   hesapBaglaAc: () => set({ hesapBaglaAcik: true }),

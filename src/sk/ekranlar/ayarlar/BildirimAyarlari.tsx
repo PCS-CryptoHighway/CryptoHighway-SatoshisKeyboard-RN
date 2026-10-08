@@ -27,10 +27,12 @@
  * Bilerek farklı (DURUM'da gerekçeli):
  *   · iOS önbelleği (`notificationsPreferencesVM` paylaşılan tercih) RN'de yok:
  *     ekran yalnız kendi taze okumasını çizer (iOS'ta da önbellek kilidi açmaz).
- *   · GAME REMINDERS (22 sa streak · Daily Return) iOS'ta yerel bildirim
- *     zamanlayıcısıdır; RN'de yerel zamanlayıcı kütüphanesi YOK (ölçüldü:
- *     package.json) → satırlar yerinde, anahtar kilitli, durum NOT AVAILABLE.
- *     `/daily-return/*` bu yüzden Android'de bu ekrandan çağrılmaz.
+ *   · GAME REMINDERS iOS'ta yerel bildirim zamanlayıcısıdır. Daily Return
+ *     (Blok 121) gerçek anahtar: `gunlukDonus/hatirlatici.ts` (iOS
+ *     `DailyReturnReminderScheduler` eşi, `react-native-notify-kit`). Android
+ *     13+ izni YALNIZ oyuncu bu anahtarı AÇINCA istenir (ekran açılışı yalnız
+ *     okur; KARAR 16). 22 sa streak hatırlatıcısının (iOS
+ *     `LFAStreakReminderScheduler`) RN eşi yok → satır yerinde, kilitli, NOT AVAILABLE.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -51,6 +53,8 @@ import {
   type RizaDurumu,
 } from './servis';
 import { BildirimKonuKaydi, EKRAN_KONU_KODLARI, type BildirimEkranHali } from './bildirimKonuKaydi';
+import { hatirlaticiAyariOku, hatirlaticiAyariYaz, hatirlaticiIptal } from '../gunlukDonus/hatirlatici';
+import { useGunlukDonus } from '../../../store/gunlukDonusStore';
 
 /**
  * Ekrandaki beş konu, iOS sırasıyla: başlık = iOS `topicRow(title: AppLocale.t(…))`
@@ -89,6 +93,8 @@ export const BildirimAyarlari: React.FC = () => {
   const [teyit, setTeyit] = useState(false);
   /** iOS `kayit.hidrasyonTamam` — çizim için ayna; GERÇEK kilit `kayit.current`. */
   const [kilitAcik, setKilitAcik] = useState(false);
+  /** iOS `@AppStorage("dailyReturnRemindersEnabled")` — yerel kayıt, sunucu tercihi değil. */
+  const [gunlukHatirlatma, setGunlukHatirlatma] = useState(true);
 
   /** IOS-SIGNAL — yazmanın TEK kapısı (taban yoksa ya da fark yoksa yazma yok). */
   const kayit = useRef(new BildirimKonuKaydi());
@@ -229,6 +235,7 @@ export const BildirimAyarlari: React.FC = () => {
     rizaOku().then(r => canli.current && setRiza(r)).catch(e => canli.current && setRizaHatasi(hataMetni(e)));
     izniTazele();
     sunucudanYukle();
+    hatirlaticiAyariOku().then(v => canli.current && setGunlukHatirlatma(v));
     // Uygulamaya dönüş: YALNIZ okuma (Ayarlar'dan izin verip dönen oyuncu gerçek durumu bulur).
     const abone = AppState.addEventListener('change', d => {
       if (d === 'active') {
@@ -286,6 +293,29 @@ export const BildirimAyarlari: React.FC = () => {
       setAyarUyarisi(true);
     }
     // Reddedildiyse hiçbir şey iddia edilmez: anahtar kapalı kalır.
+  };
+
+  /**
+   * Daily Return hatırlatıcı (iOS toggle: açınca `rescheduleReturnReminderFromCurrentState`,
+   * kapatınca `cancel`). Android 13+ izni yalnız BURADA, oyuncunun açma dokunuşuyla istenir;
+   * reddedildiyse tek yol sistem Ayarları (ana anahtarla aynı kart). Açılışta istek yok.
+   */
+  const gunlukHatirlatmaDegisti = async (v: boolean) => {
+    setGunlukHatirlatma(v);
+    await hatirlaticiAyariYaz(v);
+    if (!v) {
+      hatirlaticiIptal();
+      return;
+    }
+    let d = await izinDurumu().catch(() => 'sorulmadi' as IzinDurumu);
+    if (d === 'sorulmadi') d = await izinIste().catch(() => 'sorulmadi' as IzinDurumu);
+    if (!canli.current) return;
+    setIzin(d);
+    if (d === 'reddedildi') {
+      setAyarUyarisi(true);
+      return;
+    }
+    if (d === 'izinli') useGunlukDonus.getState().hatirlaticiYenidenPlanla();
   };
 
   const pazarlamaAcik = secili.has('MARKETING') && riza?.granted === true;
@@ -426,10 +456,8 @@ export const BildirimAyarlari: React.FC = () => {
             hisAcik={null}
             baslik={aT('settings.notif.dailyReturn')}
             alt={aT('settings.notif.dailyReturn.sub')}
-            acik={false}
-            degisti={() => undefined}
-            kilitli
-            durum={eksik}
+            acik={gunlukHatirlatma}
+            degisti={gunlukHatirlatmaDegisti}
           />
         </AyarKarti>
 

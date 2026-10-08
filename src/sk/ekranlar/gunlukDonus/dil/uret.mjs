@@ -46,6 +46,8 @@ export const ANAHTARLAR = [
   'daily.closing.hour', 'daily.closing.hours', 'daily.closing.days',
   // DailyReturnViewModel › pendingCrown (sahne kapanışında taç)
   'daily.ms.vigil.title', 'daily.ms.vigil.sub', 'daily.ms.circle.title', 'daily.ms.circle.sub',
+  // Blok 121 — DailyReturnReminderScheduler (başlık · gövde) · rewardHint · NotificationDeniedBridge
+  'push.daily.title', 'push.daily.body', 'daily.waiting', 'notif.denied.title', 'notif.denied.body',
 ];
 
 const oku = dil => {

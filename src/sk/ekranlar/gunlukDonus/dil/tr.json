@@ -39,7 +39,12 @@
   "daily.returnStreak.zero": "DÖNÜŞ STREAK'İ — %@",
   "daily.transparency": "28 ödülün tamamı önceden gösterilir. Şans yok, sürpriz yok.",
   "daily.tryAgain": "Tekrar Dene",
+  "daily.waiting": "+%dg bekliyor",
   "dailyReturn.chip.day": "GÜN %d",
   "etiket.ready": "HAZIR",
-  "etiket.tomorrow": "YARIN"
+  "etiket.tomorrow": "YARIN",
+  "notif.denied.body": "CryptoHighway bildirimleri sistemde kapalı — streak hatırlatması teslim edilemez. Ayarlar → Bildirimler'den açılır.",
+  "notif.denied.title": "Hatırlatmalar sana ulaşamıyor",
+  "push.daily.body": "%@. gün ödülü hazır.%@",
+  "push.daily.title": "Günlük Dönüşün hazır"
 }

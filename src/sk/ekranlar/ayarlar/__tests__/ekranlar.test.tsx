@@ -150,7 +150,7 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     it('kilitsiz; kayıt yoksa iOS varsayılanı AÇIK; ekran açılışı izin İSTEMEZ', async () => {
       iz.izinDurumu.mockResolvedValue('sorulmadi');
       await kur(<BildirimAyarlari />);
-      expect(sw('ayar-bildirim-gunluk').props.disabled).toBe(false);
+      expect(sw('ayar-bildirim-gunluk').props.disabled).toBeFalsy();
       expect(sw('ayar-bildirim-gunluk').props.value).toBe(true);
       expect(hepsi('ayar-bildirim-gunluk-durum')).toHaveLength(0);
       expect(iz.izinIste).not.toHaveBeenCalled();
