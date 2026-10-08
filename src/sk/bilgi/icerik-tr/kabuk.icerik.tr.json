@@ -51,11 +51,11 @@
   "sayfalar": {
    "pill.mid": {
     "baslik": "Train modları",
-    "nedir": "Bu pilin yanındaki ray Train'in hangi yüzünü listeliyor: LESSONS ya da DŌJŌ.",
+    "nedir": "Bu pilin yanındaki ray Train'in hangi yüzünü listeliyor: DERSLER ya da DŌJŌ.",
     "nasil": [
      "Bir yüze basınca pilin yanındaki ray değişir, sonra o rayın ilk durağı açılır.",
-     "LESSONS Train'in derslerini taşır; buradaki ders okunmaz, izlenmez: canlı veride, oyunda yaşanır. DŌJŌ serbest pratiği taşır.",
-     "İlk dersler açılana dek Train DŌJŌ'da açılır; LESSONS bir basış uzaktadır.",
+     "DERSLER Train'in derslerini taşır; buradaki ders okunmaz, izlenmez: canlı veride, oyunda yaşanır. DŌJŌ serbest pratiği taşır.",
+     "İlk dersler açılana dek Train DŌJŌ'da açılır; DERSLER bir basış uzaktadır.",
      "Sönük çizilen durağın henüz ekranı yok ve ona basılamaz."
     ],
     "prototip": "İki yüz de eksiksiz listelenir. Ekranı olan durak onu açar; kalanlar sönük kalır ve bunu saklamaz.",

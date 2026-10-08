@@ -22,7 +22,7 @@ import { ustuneUygula } from '../dil-ustune.mjs';
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
 const iosIx = args.indexOf('--ios');
-const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : resolve(KOK, '..', 'IOS'));
+const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS'));
 const DOGRULA = args.includes('--dogrula');
 
 /** Kabuğun okuduğu önekler — bütün `sk.*` değil, yalnız kabuk + ⓘ + kart. */

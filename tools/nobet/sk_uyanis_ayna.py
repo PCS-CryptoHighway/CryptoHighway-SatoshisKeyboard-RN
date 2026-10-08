@@ -16,8 +16,9 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
 
-for kardes in ("IOS", "Server"):
-    if not os.path.isdir(os.path.join(os.path.dirname(KOK), kardes)):
+# `SK_IOS_KOK` / `SK_AYNA_SERVER`: kardeş çalışma ağacı geride kaldığında kök (ayna.mjs aynı adları okur).
+for kardes, ortam in (("IOS", "SK_IOS_KOK"), ("Server", "SK_AYNA_SERVER")):
+    if not os.path.isdir(os.environ.get(ortam) or os.path.join(os.path.dirname(KOK), kardes)):
         bitir(OLCULEMEDI, f"sk_uyanis_ayna: {kardes} reposu yok, ayna ölçülemedi")
 
 r = subprocess.run(["node", os.path.join(KOK, "tools", "sk-uyanis", "ayna.mjs"), "--dogrula"],

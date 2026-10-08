@@ -100,7 +100,7 @@
   "lfa.tut.forge.sub": "Her zaman %100'lük bir yol vardır",
   "lfa.tut.mech.attempt.d": "Her Omegatsu = +1 zincir. Bir gün atla, zincir sıfırlanır. Emek birikir.",
   "lfa.tut.mech.attempt.t": "Her Zincir = Deneme",
-  "lfa.tut.mech.multi.d": "Omegatsu vuruş kazancı × streak gün sayısı. 60 günlük streak'te ×60.",
+  "lfa.tut.mech.multi.d": "Omegatsu vuruş kazancı × Streak gün sayısı. 60 günlük Streak'te ×60.",
   "lfa.tut.mech.multi.t": "Combo'yu Çarpar",
   "lfa.tut.mech.odds.d": "Streak, Omegatsu vuruşlarını çarpar. Büyük combo, iyi drop şansı — 60. günde her vuruş ×60.",
   "lfa.tut.mech.odds.t": "Drop Şansını Besler",

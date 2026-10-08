@@ -2,7 +2,7 @@
   "ne": "Uyanış aynası (A-8): iOS SKUyanis.strings + sk.iz.* · Server disclaimer.config.ts · iOS kaynak izi tablosu",
   "kaynaklar": {
     "IOS/Localization/en.lproj/SKUyanis.strings": "0e1085b42b6fb3fb6bb21275469ae3eaf0c44cb074e5b0cc599d2454e6d380a0",
-    "IOS/Localization/tr.lproj/SKUyanis.strings": "99570001bbfa2fbfb917bf7a68ff5b5dafa97b1ccac4aea30a0572464f66e040",
+    "IOS/Localization/tr.lproj/SKUyanis.strings": "3a05372b34467d9d2d47ba690867cf190cbddb5b817039bd32c628b854e7921f",
     "Server/src/features/app/disclaimer.config.ts": "dd0c2e3d95c5f0e2753519d068746ec44b23c41db6a46d32c16d11d96c49a6f5",
     "IOS/SK/KaynakIzi/SKKaynakIziSayfalari.swift": "4f958c4da8073cf6327039c4d4f8f90e36d88f90ff28d3ce201dd9e83d765999"
   },

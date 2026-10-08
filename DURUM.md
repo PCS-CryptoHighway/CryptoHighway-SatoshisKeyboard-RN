@@ -1,5 +1,33 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · Dil-üstüne istisnaları kapandı — iOS 59799879 (dal `sk-dil-ustune` ← `origin/sk` e67cead, worktree `RN-dil-ustune`; Opus 5.5 · High; orkestra `local_77ae6c7e`) · **`sk`ye BİRLEŞMEDİ** (Reader)
+
+iOS kaynağı **`IOS-dil-rol` @ 59799879 (= iOS `origin/sk`)**. Kardeş `../IOS` çalışma ağacı **edf9a926'da, `origin/sk`nin gerisinde** (ölçüldü) → çalışma ağacından okuyan üretici/nöbetlere `SK_IOS_KOK` eklendi (mağaza nöbetiyle aynı ad; varsayılan yine `../IOS`): `rehber/dil/uret.mjs` · `tools/sk-kabuk/{dil-cikar,sozlesme-cikar,bilgi-ayna}.mjs` · `tools/sk-uyanis/ayna.mjs` · `sk_kabuk_sozlesme.py` · `sk_uyanis_ayna.py`. git-ref okuyanlar (sefer · ilerleme · defterler) zaten `origin/sk` = 59799879 okur.
+
+| Üretici | `--dogrula` (59799879) | Sonuç |
+|---|---|---|
+| rehber | 2 KAPANDI (`onboarding.s1.position` = eski `AYNA_USTUNE`, `streak.tut.streak.1`) | silindi |
+| ilerleme | 6 KAPANDI (`streak.tut.streak.1` · `page.dailyChallenge` · `chrome.dailyChallenge` · `daily.claim.title` · `daily.claim.body.first` · `road.ceremony.sealed`) | silindi |
+| defterler | 4 KAPANDI (`dayLedger.calendar.missed` · `dayLedger.day.closed` · `dayLedger.row.kalici.enUzunSeri` · `whatRemains.a11y.counter.LONGEST_WATCH`) | silindi |
+| sefer | 3 KAPANDI (`hunt.slot.streak.opens` · `sefer.road.opens` · `sefer.slot.1.opens`) · **3 AÇIK** | açıklar kalır: iOS TR hâlâ `sefer.a11y.returned` "Kademe, seri…", `hunt.slot.streak` "SERİ HEDEFİ", `sefer.breakdown.streak` "SERİ" |
+| kabuk | 2 KAPANDI (`sk.cip.daily.challenge` · `sk.cekmece.daily.challenge`) | silindi |
+| uyanis | 1 KAPANDI (`uyanis.arcade.seri`) | silindi |
+
+**Çapa kayboldu: 0.** Toplam 18 parça silindi (17 anahtar satırı; `streak.tut.streak.1` iki üreticide) · kalan 3 (Sefer, KARAR 64 TR).
+
+**Yeniden üretim farkı (iOS 3acfa635/edf9a926 → 59799879; elle metin yok):**
+| Tablo | EN | TR |
+|---|---|---|
+| ilerleme | + `ach.cer.header` "◇  ACHIEVEMENT UNLOCKED  ◇", `ach.tagline.*` 6 (270 → 277 anahtar) · `daily.op.playLfa` "Or play today's LFA challenge" → "Or play today's Daily Operation in LFA" | + "◇  BAŞARIM AÇILDI  ◇", 6 tagline · `daily.op.playLfa` → "Ya da bugünün Günlük Operasyonunu LFA'da oyna" · `streak.hero.sub.days` "günlük streak" → "günlük Streak" |
+| defterler | — | `whatRemains.empty` "NOT YET — …" → "HENÜZ DEĞİL — …" |
+| rehber | — | `lfa.tut.mech.multi.d` "streak" → "Streak" (×2) |
+| kabuk | — | `sk.bolum.train.lessons` "TRAIN · LESSONS" → "TRAIN · DERSLER" · `sk.cekmece/cip/pil.lessons` "LESSONS" → "DERSLER" · `sk.cekmece/cip.paths` "YOLLAR" → "PATİKALAR" |
+| ⓘ kabuk (TR) | — | Train rayı "LESSONS" → "DERSLER" (2 madde) |
+| sefer · uyanis | metin farkı yok (yalnız kaynak sha / ref) | — |
+
+**Kanıt:** üreticiler `--dogrula` 6/6 🟢 (`SK_IOS_KOK=../IOS-dil-rol`) · jest ilgili 301/301 · tam filo (`SK_IOS_KOK=../IOS-dil-rol`) **🟢 21 · 🔴 1 · 🟠 2 · ⚪ 1** — 🔴 = jest `__tests__/sk-salon/sozlesme.test.ts` "ayna.json bugünkü kaynakla aynı": salon üreticisi iOS 59799879 kaynağını ayrıştıramıyor (`notYet, unmarked`); **taban e67cead'de de aynı kırık (ölçüldü, RN-u3)**, bu dal salon'a dokunmaz → ayrı iş (salon aynası iOS 59799879'a) · 🟠 sanal_dolar ayna 8/8 + eslint 64/226 tavanda · ⚪ yol_paritesi · ad taraması 0. Kare gerekmez (metin üretimi). Dar hücre: TR "DERSLER" (7) = "LESSONS" (7); "PATİKALAR" (9) > "YOLLAR" (6) — çip/pil taşması cihazda ölçülemedi.
+**Not (Reader/birleşim):** `../IOS` çalışma ağacı `origin/sk`ye ff edilmeden varsayılan nöbet (env'siz) rehber · kabuk · uyanış'ta 🔴 der — ayrışma gerçek: ağaç eski. ff birleşim betiğinin adımı.
+
 ## 2026-10-07 · Kur adı süpürmesi (h.34) — oyun parası ekranda virtual $ (aynı dal, commit `2fac4b7`; orkestra `local_cc9393fc` önerimi kabul etti)
 
 **Rol ayrımı (ölçüldü):** CH 1.3'te "USD" oyun cüzdanının parası (`usdBalance`) ve eşya pazarının kotasyonu (`quoteAsset 'USD'`) — ikisi de sanal $ rolü; gerçek kripto fiyatı bu yüzeylerde yok. **Kalan (kod/sözleşme):** her `=== 'USD'` karşılaştırması, `useTopUps('USD')`, filtre değerleri, `Intl` `currency: 'USD'` biçimi (ekrana `$` basar). **Değişen (ekran):** tek yardımcı `src/sk/para/kurAdi.ts` (`kurEtiketi` · `sanalKurEtiketi` · `sanalKurCumle`, dil `i18next`) — Kervan sekmesi · CurrencyCard (SubHeader, Activity, Margin) · marj/emir girişi · Create Order marj · Pro terminal + çift listesi filtre çipleri ve kotasyon adı · çift başlığı/seçici · LiveTicker · eşya pazar kartı · fiyat sayfası · son işlemler (TimeCard biçimi için kod `quoteName` ayrı tutuldu) · al/sat varlık adı · profil bakiyesi + işlem satırı · satış geçmişi · LFA / Mini / Laser TR metinleri + çarpan · Overload uyarısı · Refinement maliyeti · yetersiz bakiye + hasat diyalogları · SK terminal marj eki · JSON (Kervan sekmesi, ödüllü reklam alt yazısı, fiyat hatası, çarpan etiketi; TR "USD Carpani" → **Sanal $ Çarpanı**). Hiç kullanılmayan iki `'5000 USD'` varsayılan prop → boş (uydurma veri kalmasın). 32 ts/tsx dosyası.
@@ -53,7 +81,7 @@ Kanıt: tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · jest **2106
 **Kanıt:** üreticiler `--dogrula` 6/6 🟢 · tam filo **🟢 22 · 🔴 0** · 🟠 2 · ⚪ 1 (taban) · tsc 0 · jest **2104/2113, kırık 0** · `src` kod (.ts/.tsx) değişikliği 0 · ad taraması 0.
 **Deneyim:** yalnız metin; animasyon/efekt · ses/haptik değişmedi (kod satırı yok), cihazda **ölçülemedi** (RN hedefi yok) · anatomi: çip "DAILY OP" 15 → 8 harf (kısaldı), çekmece "DAILY OPERATION" +0; M0 taslakta aynı ad DAILY OP / DAILY OPERATION geçiyor (2× "DAILY CHALLENGE" M0'nun eski çipi) · oynanış etkisi yok.
 
-**Açık istisnalar (+):** `tools/dil-ustune.mjs` 20 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır.
+**Açık istisnalar (+):** `tools/dil-ustune.mjs` 20 satır — iOS KARAR 60/64/65 ve slogan dilimini uygulayınca tek tek kapanır. → **KAPANDI 10-08, iOS 59799879: 17 satır silindi; kalan 3 (Sefer TR `sefer.a11y.returned` · `hunt.slot.streak` · `sefer.breakdown.streak`, iOS hâlâ "seri/SERİ") — üstteki 2026-10-08 kaydı.**
 
 ## 2026-10-07 · RN canlı dil süpürmesi (dal `sk-canli-dil` ← `origin/sk` @ `d4d849d`, worktree `RN-canli-dil`; Opus 5.5 · High; orkestra dilimi) · **`sk`ye BİRLEŞMEDİ** · **birleşme sırası: önce Server `sk-canli-dil`**
 
@@ -98,8 +126,8 @@ Ses/haptik/animasyon cihazda **ölçülemedi** (hedef yok); kod tarafında bu da
 **Açık istisnalar (kendiliğinden kapanır):**
 | İstisna | Neden | Kapanış |
 |---|---|---|
-| `SK_AYNA_SERVER` ile eşitlenmiş iki ayna (`uyanis/yasal`, `bilgi`) | Server `sk-canli-dil` henüz `sk`de değil; varsayılan `../Server` (sk) ile `sk_uyanis_ayna` + `sk_kabuk_sozlesme` 🔴 | Server `sk-canli-dil` → `sk` birleşince varsayılanla 🟢; **RN bu daldan önce birleşmez** |
-| `rehber/dil/uret.mjs` › `AYNA_USTUNE['onboarding.s1.position']` | iOS `Localizable.strings` hâlâ eski satır | iOS kanonik slogana geçince `--dogrula` 🔴 → satır silinir |
+| ~~`SK_AYNA_SERVER` ile eşitlenmiş iki ayna~~ | — | **KAPANDI 10-08, Server sk 2676bc5e:** varsayılan `../Server` ile `sk_uyanis_ayna` + `sk_kabuk_sozlesme` 🟢 (ölçüldü) |
+| ~~`AYNA_USTUNE['onboarding.s1.position']`~~ (sonra `tools/dil-ustune.mjs` rehber) | — | **KAPANDI 10-08, iOS 59799879** (iOS kanonik slogan) — satır silindi |
 
 **Ölçülen, dokunulmadı (madde içeriği — Reader / ayrı karar):** RN Şartlar §2 "USD … can be acquired via in-app purchases" ↔ feragat "Virtual $ is never sold" çelişiyor; bu bir **madde içeriği** farkı (söz değil) → madde değişikliği hukuki metin, Reader'da. iOS `onboarding.s1.position` eski slogan → iOS dilimi.
 
