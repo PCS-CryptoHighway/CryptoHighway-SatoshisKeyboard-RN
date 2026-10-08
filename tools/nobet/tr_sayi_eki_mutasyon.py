@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TR SAYI EKİ mutasyon koşusu (RN-sayi-eki, Blok 109; elle koşulur, nöbet değil).
+"""TR SAYI EKİ mutasyon koşusu (RN-sayi-eki, Blok 109; RN-paket-113 Blok 120 E12–E15 + K4; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant GEÇERSİZ sayılır (öldü
 sayılmaz). Derlenen mutantta `tools/nobet/tr_sayi_eki.py` (S1 tablo + kapı testi jest'le · S2 kapılar · S5
@@ -34,10 +34,16 @@ M = [
     # Arka ekte d/t sertleşme dalı canlı hiçbir şablonda (iOS'ta da) ulaşılmaz: "-DAsIn" / "-(s)InA" arka eki d
     # taşımaz → o dalın mutantı eşdeğerdir (RN koşu 1'de yaşadı); yerine ulaşılan arka ek ünlü uyumu ölçülür.
     ("E11 arka ek ünlü uyumu düşer (Tier 6'dasın)", Y, "if (YUKSEK.has(h)) cikti.push(dar(onceki));", "if (YUKSEK.has(h)) cikti.push('i');"),
+    # RN Blok 120 ← iOS Blok 117 (4f0a5489): ondalık + -ki + 'inki ilgisi.
+    ("E12 ondalıkta virgül atılır (\"1,00\" yüz)", Y, "basamak = v >= 0 && v + 1 < govde.length", "basamak = v < -1 && v + 1 < govde.length"),
+    ("E13 ondalıkta virgül öncesi okunur", Y, "? govde.slice(v + 1).filter(c => c !== '.')", "? govde.slice(0, v).filter(c => c !== '.')"),
+    ("E14 -ki ünlü uyumuna girer (6'dakı)", Y, "if (kiYeri && (h === 'i' || h === 'ı')) {", "if (kiYeri && h === 'x') {"),
+    ("E15 'inki ilgi tanınmaz (2'sinki)", Y, " || (kalan[0] === 'n' && kalan[1] === 'k')", ""),
     # ── kapılar ──
     ("K1 Daily Return kapısı yardımcıyı atlar", GD, "return sayiEkiDuzelt(dT(anahtar), degerler, skDil()).replace(", "return dT(anahtar).replace("),
     ("K2 sezon bicimle yardımcıyı atlar", SZ, "return sayiEkiDuzelt(kalip, degerler, skDil()).replace(", "return kalip.replace("),
     ("K3 salon kapısı dili hep EN sanır", SL, "sayiEkiDuzelt(kalip, argumanlar, skDil())", "sayiEkiDuzelt(kalip, argumanlar, 'en')"),
+    ("K4 dövüş satırı TR sırasız (2 vuruşun 5'ine)", "src/sk/ekranlar/salon/dil/tr.json", "\"fight.bout.answered\": \"%2$d vuruşun %1$d'ine", "\"fight.bout.answered\": \"%d vuruşun %d'ine"),
     ("K4 QuestStrip yardımcıyı atlar", QS, "{sayiEkiDuzelt(t('quest.claimGold'), [q.rewardGold], seciliParaDili()).replace(", "{t('quest.claimGold').replace("),
     # ── nöbet ──
     ("N1 dedektör: dize biçimli kapıyı görmez", NB, """|['"]%[d@]['"])""", ")"),
