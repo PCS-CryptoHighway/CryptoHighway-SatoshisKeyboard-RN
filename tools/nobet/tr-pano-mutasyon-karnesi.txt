@@ -1,4 +1,4 @@
-# tr_pano mutasyon karnesi — sk-rn-tr-pano, ed8547a üstünde, 2026-10-08 15:58
+# tr_pano mutasyon karnesi — sk-rn-tr-pano, a996444 üstünde, 2026-10-08 15:58
 M1 Hunt tablo başlığı TAHTA EĞİMİ: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M2 Daily Pano → Tahta: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
 M3 Daily pano yerine tablo (karşıt rol): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_pano: 2 ihlal (KARAR 59 n) · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapası 21 · oyun alanı istisnası 2
@@ -17,5 +17,4 @@ K2 KONTROL: yorumdaki 'tahta kümesi': bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_
 K3 KONTROL: EN değişir, TR rol aynı: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 M0' geri alındı, taban: YESIL · 🟢 tr_pano: tahta yalnız oyun alanında · pano/tablo/skor tablosu/emir defteri çapaları · 46 TR dosyası · 4944 değer · 1047 kaynak · rol çapas
 
-TUTTU 16/16 · git status: ?? tools/nobet/tr-pano-mutasyon-karnesi.txt
-
+TUTTU 16/16 · git status: temiz
