@@ -242,7 +242,8 @@
       "expiredToken": "Token is invalid or expired.",
       "limitReached": "Limit reached. Please try again later.",
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
-      "insufficientFundsUsd": "You don't have enough virtual $ to open this position. Virtual $ is never sold; it comes free: connect your account, keep your Daily Streak, complete the Daily Operation, play LFA, or watch a rewarded ad where offered."
+      "insufficientFundsUsd": "You don't have enough virtual $ to open this position. Virtual $ is never sold; it comes free: connect your account, keep your Daily Streak, complete the Daily Operation, play LFA, or watch a rewarded ad where offered.",
+      "passiveNotOwned": "You don't own this item."
     },
     "sk": {
       "notTransferable": "Keyboards, Quantum Reforge Masters and cosmetics stay in your inventory: they can't be gifted, traded or sold."
@@ -822,6 +823,30 @@
       "right": {
         "label": "Right Side"
       }
+    },
+    "gold": {
+      "bonusLine": "Gold bonus +{{p}}% · up to 1,000 Gold a day",
+      "bonusValue": "+{{p}}% · up to 1,000 Gold a day",
+      "bonusShort": "+{{p}}% Gold"
+    },
+    "passive": {
+      "state": {
+        "active": "ACTIVE",
+        "asleep": "ASLEEP"
+      },
+      "level": "Lv {{level}}",
+      "asleep": {
+        "line": "You don't own this item. It wakes when you do.",
+        "toastTitle": "Your badge passive is asleep",
+        "toastBody": "Your badge passive {{item}} is asleep: you don't own it. It wakes when you do."
+      },
+      "picker": {
+        "title": "Select Badge Passive",
+        "rule": "Choose an item you own; it works at that item's own level.",
+        "empty": "You own no other LFA item to choose."
+      },
+      "failed": "Passive Failed",
+      "badgeRule": "Equip any 3 LFA items to unlock this badge. Choose one item you own as a passive; it works at that item's own level."
     }
   },
   "positionCard": {
@@ -1110,10 +1135,10 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Multiplier",
     "cps_limit": "CPS Limit",
-    "usd_multiplier": "Virtual $ Multiplier"
+    "usd_multiplier": "Gold Bonus"
   },
   "item_status": {
-    "usd_multiplier": "Virtual $ Multiplier"
+    "usd_multiplier": "Gold Bonus"
   },
   "swapDetail": {
     "title": "Transaction Detail",
@@ -1215,5 +1240,8 @@
         "confirm": "Go Premium"
       }
     }
+  },
+  "stat": {
+    "ULTIMATE_MASTER": "Gold Bonus"
   }
 }

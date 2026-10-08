@@ -220,17 +220,12 @@ export const useLFAStore = create<LFAState>()((set, get) => ({
     const state = get();
     if (state.combo === 0) return 0;
 
-    const { equippedItems } = state;
-
-    // ULTIMATE_MASTER: frontend çarpanı uygula
-    let finalCombo = state.combo;
-    const ultimateLevel = equippedItems[ITEM_CODES.ULTIMATE_MASTER];
-    if (ultimateLevel !== undefined) {
-      const stats = calcLFAItemStats(ITEM_CODES.ULTIMATE_MASTER, ultimateLevel);
-      if (stats?.usdMultiplier) {
-        finalCombo = state.combo * stats.usdMultiplier;
-      }
-    }
+    // KARAR 66 (2026-10-07): sanal $ ödemesi HAM — tüketilen combo kadar.
+    // ULTIMATE_MASTER statı (`usdMultiplier`) sanal $'ı çarpmaz; aynı yüzdeyle
+    // GOLD bonusunu SUNUCU öder (günde en çok 1.000, KARAR 68). Eskiden burada
+    // combo × usdMultiplier (lvl 10 = ×70) yollanıyordu; istemci hiçbir yolda
+    // ödemeyi çarpmaz (nöbet: `tools/nobet/sanal_dolar.py` Y5).
+    const finalCombo = state.combo;
 
     set({
       combo: 0,

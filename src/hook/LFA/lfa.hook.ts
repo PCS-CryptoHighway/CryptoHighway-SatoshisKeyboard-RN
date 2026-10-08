@@ -107,7 +107,7 @@ export const useUnequipItem = () => {
 };
 
 // ============================================================
-// CLAIM — ULTIMATE_MASTER çarpanı store'da hesaplanır
+// CLAIM — sanal $ ham combo (KARAR 66); Ultimate bonusu Gold, sunucuda
 // ============================================================
 
 export const useLFAClaim = () => {
@@ -116,7 +116,7 @@ export const useLFAClaim = () => {
 
   return useMutation({
     mutationFn: async (payload: LFAClaimPayload) => {
-      // Try store claim first (applies ULTIMATE_MASTER multiplier)
+      // Try store claim first (raw combo — KARAR 66: no client multiplier)
       const storeCombo = claimStore();
       // Use store combo if available, otherwise use the combo from payload (LFA3Store/OverloadButton)
       const finalCombo = storeCombo > 0 ? storeCombo : payload.combo;

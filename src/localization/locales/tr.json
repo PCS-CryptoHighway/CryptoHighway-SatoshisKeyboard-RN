@@ -242,7 +242,8 @@
       "expiredToken": "Token geçersiz veya süresi dolmuş.",
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
-      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyeniz yok. Sanal $ satılmaz, ücretsiz edinilir: hesabınızı bağlayın, Daily Streak'inizi sürdürün, Günlük Operasyon'u tamamlayın, LFA oynayın ya da sunulduğu yerde ödüllü reklam izleyin."
+      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyeniz yok. Sanal $ satılmaz, ücretsiz edinilir: hesabınızı bağlayın, Daily Streak'inizi sürdürün, Günlük Operasyon'u tamamlayın, LFA oynayın ya da sunulduğu yerde ödüllü reklam izleyin.",
+      "passiveNotOwned": "Bu eşya sende yok."
     },
     "sk": {
       "notTransferable": "Klavyeler, Quantum Reforge Master ve kozmetikler envanterinde kalır: hediye edilemez, takas edilemez, satılamaz."
@@ -858,6 +859,30 @@
       "right": {
         "label": "Sağ Taraf"
       }
+    },
+    "gold": {
+      "bonusLine": "Gold bonusu +%{{p}} · günde en çok 1.000 Gold",
+      "bonusValue": "+%{{p}} · günde en çok 1.000 Gold",
+      "bonusShort": "+%{{p}} Gold"
+    },
+    "passive": {
+      "state": {
+        "active": "AKTİF",
+        "asleep": "UYUYOR"
+      },
+      "level": "Lv {{level}}",
+      "asleep": {
+        "line": "Bu eşya sende yok. Edindiğinde uyanır.",
+        "toastTitle": "Rozet pasifin uyuyor",
+        "toastBody": "Rozet pasifin {{item}} uyuyor: bu eşya sende yok. Edindiğinde uyanır."
+      },
+      "picker": {
+        "title": "Rozet pasifini seç",
+        "rule": "Sahip olduğun bir eşyayı seç; o eşyanın kendi seviyesinde çalışır.",
+        "empty": "Seçilecek başka bir LFA eşyan yok."
+      },
+      "failed": "Pasif seçilemedi",
+      "badgeRule": "Rozeti açmak için herhangi 3 LFA eşyasını kuşan. Pasif olarak sahip olduğun bir eşyayı seç; o eşyanın kendi seviyesinde çalışır."
     }
   },
   "positionCard": {
@@ -1110,10 +1135,10 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Carpani",
     "cps_limit": "CPS Limiti",
-    "usd_multiplier": "Sanal $ Çarpanı"
+    "usd_multiplier": "Gold Bonusu"
   },
   "item_status": {
-    "usd_multiplier": "Sanal $ Çarpanı"
+    "usd_multiplier": "Gold Bonusu"
   },
   "swapDetail": {
     "title": "İşlem Detayı",
@@ -1215,5 +1240,8 @@
         "confirm": "Premium'a geç"
       }
     }
+  },
+  "stat": {
+    "ULTIMATE_MASTER": "Gold Bonusu"
   }
 }

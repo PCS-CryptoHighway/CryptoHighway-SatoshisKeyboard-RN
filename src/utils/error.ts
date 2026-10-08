@@ -23,6 +23,7 @@ export type AppErrorCode =
   | 'LIMIT_REACHED'
   | 'INSUFFICIENT_GOLD'
   | 'INSUFFICIENT_USD'
+  | 'PASSIVE_NOT_OWNED'
   | 'UNKNOWN';
 
 export type AppError = {
@@ -121,6 +122,11 @@ const BACKEND_TO_APP: Record<string, { code: AppErrorCode; key: string }> = {
   INSUFFICIENT_USD: {
     code: 'INSUFFICIENT_USD',
     key: 'errors.backend.insufficientFundsUsd',
+  },
+  // KARAR 67: rozet pasifi yalnız sahip olunan eşyadan (Server v3-badge).
+  PASSIVE_NOT_OWNED: {
+    code: 'PASSIVE_NOT_OWNED',
+    key: 'errors.backend.passiveNotOwned',
   },
   // Marketplace specific errors
   INSUFFICIENT_ITEMS: {
