@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""SK › STREAK sayfası — iOS `sk-streak-anatomi` aynası (plan PLAN-STREAK-ANATOMI-2026-10-08 K1–K7).
+"""SK › STREAK sayfası — iOS `sk-streak-anatomi` + `sk-streak-2` aynası
+(plan PLAN-STREAK-ANATOMI-2026-10-08 K1–K7 · PLAN-STREAK-2-2026-10-08 K1–K3 → K8).
 
 M0'da iki streak ekranı var: `ch-streak` (CH Streak Protocol = RN `StreakHubEkrani`,
 Pro rayı STREAK çipi; KALIR) ve `streak` (SK › Streak: alev · DAILY STREAK ⓘ ·
@@ -19,9 +20,9 @@ gider. Bu nöbet RN karşılığını ölçer (her ihlal dosya:satır + kural; d
       `okunmadi` (cümle yok); ekranda `currentStreak ?? 0` / `|| 0` yok (okunmayan
       seri sıfıra dönmez); geri sayım yalnız `koru` hâlinde
   K4  ANATOMİ (M0 sırası): alev → etiket → gün → cümle → council → ilk adımlar →
-      gold → taşlar → görev şeridi → bildirim; LAST 28 DAYS ve THE FIRST WEEK
-      ÇİZİLMEZ (sunucu `days` alanı okunmaz); dört ⓘ (`streak.page` ·
-      `trial.path` · `streak.gold` · `streak.milestones`) katalogda var
+      gold → LAST 28 DAYS → taşlar → görev şeridi → THE FIRST WEEK → bildirim;
+      beş ⓘ (`streak.page` · `trial.path` · `streak.gold` · `streak.milestones` ·
+      `week.page`) katalogda var
   K5  i18n: iOS `SKIlerleme.strings`in her anahtarı EN+TR `locales`te iOS
       değeriyle BİREBİR; ekranın okuduğu her `ilerleme.*` anahtarı iki dilde var
   K6  GOLD: formül tek yerde (`seriGold`: 10 + 2·(gün−1), tavan 60; iOS
@@ -29,6 +30,13 @@ gider. Bu nöbet RN karşılığını ölçer (her ihlal dosya:satır + kural; d
       ödül duvarı (`SkHesapBaglaSheet`)
   K7  KAPALI HÂL: 404 → `kapali` → `sk.m3.durum.kapali` ("NOT OPEN ON THIS
       SERVER"); ağ/401/5xx → `offline`; yolda → `soruluyor` (SkBosKok deseni)
+  K8  GÜN VERİSİ YALNIZ SUNUCUDAN (sk-rn-streak-2; iOS `sk_streak_gunler_guard` G1–G6,
+      Server 791c3827 add-only): servis `days` · `daysSince` · `all` · `week` okur,
+      dördü de OPSİYONEL (eski sunucu kırılmaz); `kept`/`done` `boolean | null`
+      (null = ölçülemedi); ekranda `?? false` / `=== true` / `!!` yok, `null` dalı açık;
+      "—" ve "not counted" tek yerde; ızgara yalnız `GUN_SAYISI` (28, tek tanım)
+      gün gelince; ilk adımlar `all ?? steps`, sabit `15` yok; istemci gün TÜRETMEZ
+      (`lastKept` · `FIRST_WEEK` · `length: 28` · gün aritmetiği yasak)
 
 iOS kaynağı `git -C <SK_STREAK_IOS_KOK|../IOS> show <SK_STREAK_IOS_REF|9a1a34fe>:…`;
 okunamazsa ⚪ ölçülemedi (kopya liste ile yeşil verilmez).
@@ -44,7 +52,7 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
 
 AD = "sk_streak"
 IOS_KOK = os.environ.get("SK_STREAK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-IOS_REF = os.environ.get("SK_STREAK_IOS_REF") or "9a1a34fe"
+IOS_REF = os.environ.get("SK_STREAK_IOS_REF") or "67889f23"
 IOS_DIL = {
     "en": "CryptoHighway/Localization/en.lproj/SKIlerleme.strings",
     "tr": "CryptoHighway/Localization/tr.lproj/SKIlerleme.strings",
@@ -58,13 +66,15 @@ EKRAN = "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx"
 CEKIRDEK = "src/sk/ekranlar/ilerleme/seriCumlesi.ts"
 SERVIS = "src/services/skIlerleme/skIlerleme.service.ts"
 DURUM = "src/store/skIlerlemeStore.ts"
-BILGI = ("src/sk/bilgi/icerik/streak.icerik.json", "src/sk/bilgi/icerik/trial.icerik.json")
+BILGI = ("src/sk/bilgi/icerik/streak.icerik.json", "src/sk/bilgi/icerik/trial.icerik.json",
+         "src/sk/bilgi/icerik/week.icerik.json")
 
 UCLAR = {("get", "/sk/streak"), ("post", "/sk/streak/claim"), ("get", "/sk/path"), ("post", "/sk/trial/replay")}
 # M0 `streak` sayfasının sırası (iOS `sk_streak_anatomi_guard` A1).
 SIRA = ["sk-streak-alev", "sk-streak-etiket", "sk-streak-gun", "sk-streak-cumle", "sk-streak-council",
-        "sk-streak-adimlar", "sk-streak-gold", "sk-streak-taslar", "<QuestStrip", "sk-streak-bildirim"]
-BILGILER = ["streak.page", "trial.path", "streak.gold", "streak.milestones"]
+        "sk-streak-adimlar", "sk-streak-gold", "sk-streak-takvim", "sk-streak-taslar", "<QuestStrip",
+        "sk-streak-hafta", "sk-streak-bildirim"]
+BILGILER = ["streak.page", "trial.path", "streak.gold", "streak.milestones", "week.page"]
 
 YORUM = re.compile(r"^\s*(//|\*|/\*)")
 
@@ -181,7 +191,10 @@ for yol, metin in ((EKRAN, ekran), (DURUM, durum), (SERVIS, servis), (CEKIRDEK, 
     for ad, desen in (("literal seri", r"\bcurrentStreak\s*:\s*\d"),
                       ("literal adım listesi", r"\bsteps\s*:\s*\[\s*\{"),
                       ("literal taş listesi", r"\bmilestones\s*:\s*\[\s*\{"),
-                      ("literal gold", r"\bgoldToday\s*:\s*\d")):
+                      ("literal gold", r"\bgoldToday\s*:\s*\d"),
+                      ("literal gün listesi", r"\bdays\s*:\s*\[\s*\{"),
+                      ("literal hafta listesi", r"\bweek\s*:\s*\[\s*\{"),
+                      ("literal tam adım listesi", r"\ball\s*:\s*\[\s*\{")):
         for m in re.finditer(desen, mk):
             ihlal.append(f"{yol}:{satir(mk, m.start())}: K2 {ad} (sahte veri)")
 
@@ -221,7 +234,8 @@ if ekran is not None:
                     "sk-streak-alev": "<Alev", "sk-streak-etiket": "<EtiketSatiri", "sk-streak-gun": "<GunBasligi",
                     "sk-streak-cumle": "<TutmaCumlesi", "sk-streak-council": "<CouncilSatiri",
                     "sk-streak-adimlar": "<IlkAdimlar", "sk-streak-gold": "<GunlukGold",
-                    "sk-streak-taslar": "<KilometreTaslari", "sk-streak-bildirim": "<BildirimSatiri",
+                    "sk-streak-takvim": "<SonYirmiSekizGun", "sk-streak-taslar": "<KilometreTaslari",
+                    "sk-streak-hafta": "<IlkHafta", "sk-streak-bildirim": "<BildirimSatiri",
                 }[parca]
                 i = ret.find(bilesen)
                 if f'testID="{parca}"' not in ek and f"testID='{parca}'" not in ek:
@@ -231,11 +245,7 @@ if ekran is not None:
             konum.append(i)
         bulunan = [k for k in konum if k >= 0]
         if bulunan != sorted(bulunan):
-            ihlal.append(f"{EKRAN}: K4 M0 blok sırası bozuk (alev→etiket→gün→cümle→council→adımlar→gold→taşlar→görevler→bildirim)")
-    for desen, ad in ((r"LAST\s*28|28\s*DAYS|last28|son28", "LAST 28 DAYS"), (r"FIRST\s*WEEK|firstWeek|ilkHafta", "THE FIRST WEEK"),
-                      (r"\.days\b|\bdaysSince\b", "sunucu days alanı")):
-        for m in re.finditer(desen, ek):
-            ihlal.append(f"{EKRAN}:{satir(ek, m.start())}: K4 {ad} çizilmemeli (plan K5: Server dilimi)")
+            ihlal.append(f"{EKRAN}: K4 M0 blok sırası bozuk (alev→etiket→gün→cümle→council→adımlar→gold→28 gün→taşlar→görevler→ilk hafta→bildirim)")
     for b in BILGILER:
         if f"'{b}'" not in ek and f'"{b}"' not in ek:
             ihlal.append(f"{EKRAN}: K4 ⓘ {b} yok")
@@ -308,8 +318,54 @@ if ekran is not None:
         if anahtar not in ek:
             ihlal.append(f"{EKRAN}: K7 {anahtar} durum satırı yok")
 
+# K8 · gün verisi yalnız sunucudan
+if servis is not None:
+    s8 = kod(servis)
+    for alan in ("days", "daysSince", "all", "week"):
+        if not re.search(rf"\bv\.{alan}\b", s8):
+            ihlal.append(f"{SERVIS}: K8 sunucunun `{alan}` alanı okunmuyor")
+        if not re.search(rf"\b{alan}\?\s*:", s8):
+            ihlal.append(f"{SERVIS}: K8 `{alan}` opsiyonel değil (eski sunucu kırılır)")
+    for alan in ("kept", "done"):
+        if not re.search(rf"\b{alan}\s*:\s*boolean\s*\|\s*null", s8):
+            ihlal.append(f"{SERVIS}: K8 `{alan}` boolean | null değil (ölçülemedi hâli düşer)")
+        for m in re.finditer(rf"\b{alan}\s*(\?\?|\|\|)\s*(false|true)", s8):
+            ihlal.append(f"{SERVIS}:{satir(s8, m.start())}: K8 `{alan}` null'u yutuyor")
+    tanim = re.findall(r"export const GUN_SAYISI\s*=\s*(\d+)", s8)
+    if tanim != ["28"]:
+        ihlal.append(f"{SERVIS}: K8 GUN_SAYISI = 28 tek tanım değil (Server SON_GUN_SAYISI)")
+if ekran is not None:
+    e8 = kod(ekran)
+    for ad, desen in (("istemci türetimi lastKept", r"\blastKept\b"), ("istemci türetimi FIRST_WEEK", r"\bFIRST_WEEK\b"),
+                      ("28 literal", r"(?<![\w.%])28(?![\w])"), ("15 literal (sayı progress.total'ın)", r"(?<![\w.%])15(?![\w])"),
+                      ("gün aritmetiği", r"\b(setDate|getDate|setUTCDate|getUTCDate)\(|86400000|864e5|24\s*\*\s*60\s*\*\s*60"),
+                      ("üretilmiş dizi", r"Array\.from\(\s*\{\s*length"),
+                      ("null yutan kept/done", r"\b(kept|done)\s*(\?\?|\|\|)\s*(false|true)|\b(kept|done)\s*===\s*true|!!\s*\w+\.(kept|done)\b")):
+        for m in re.finditer(desen, e8):
+            ihlal.append(f"{EKRAN}:{satir(e8, m.start())}: K8 {ad}")
+    if not re.search(r"\.days\b", e8):
+        ihlal.append(f"{EKRAN}: K8 LAST 28 DAYS sunucunun `days`ını okumuyor")
+    if not re.search(r"\.week\b", e8):
+        ihlal.append(f"{EKRAN}: K8 THE FIRST WEEK sunucunun `week`ini okumuyor")
+    if not re.search(r"\.all\s*\?\?\s*\w+\.steps", e8):
+        ihlal.append(f"{EKRAN}: K8 ilk adımlar `all ?? steps` değil")
+    if not re.search(r"\.length\s*[!=]==\s*GUN_SAYISI", e8):
+        ihlal.append(f"{EKRAN}: K8 28 gün kapısı (`length === GUN_SAYISI`) yok — bozuk cevap çizilir")
+    for alan in ("kept", "done"):
+        if not re.search(rf"\b{alan}\s*===\s*null|case null", e8) or not re.search(rf"\b{alan}\b", e8):
+            ihlal.append(f"{EKRAN}: K8 `{alan}` null dalı açık değil")
+    if len(re.findall(r"ilerleme\.hafta\.sayilmiyor", e8)) != 1:
+        ihlal.append(f"{EKRAN}: K8 'not counted' cümlesi tek yerde değil")
+    takvim = e8[e8.find("const GunKutusu"):e8.find("const SonYirmiSekizGun")] if "const GunKutusu" in e8 else ""
+    if "SifirYasasi.unknownTight" not in takvim:
+        ihlal.append(f"{EKRAN}: K8 ölçülmeyen gün kutusu '—' (SifirYasasi.unknownTight) çizmiyor")
+if durum is not None:
+    d8 = kod(durum)
+    for m in re.finditer(r"\blastKept\b|\bFIRST_WEEK\b|\bdays\s*=|\bweek\s*=", d8):
+        ihlal.append(f"{DURUM}:{satir(d8, m.start())}: K8 durum dosyası gün/hafta türetiyor")
+
 for s in ihlal[:60]:
     print(f"   {s}")
 if ihlal:
-    bitir(KIRMIZI, f"{AD}: {len(ihlal)} ihlal (K1 kapı · K2 veri · K3 cümle · K4 anatomi · K5 i18n · K6 gold · K7 kapalı)")
-bitir(YESIL, f"{AD}: iki kapı · 4 uç · tutma cümlesi · M0 sırası · {len(ios['en'])} anahtar EN+TR · gold · kapalı hâl")
+    bitir(KIRMIZI, f"{AD}: {len(ihlal)} ihlal (K1 kapı · K2 veri · K3 cümle · K4 anatomi · K5 i18n · K6 gold · K7 kapalı · K8 gün verisi)")
+bitir(YESIL, f"{AD}: iki kapı · 4 uç · tutma cümlesi · M0 sırası 12 blok · {len(BILGILER)} ⓘ · {len(ios['en'])} anahtar EN+TR · gold · kapalı hâl · 28 gün/ilk hafta/tam liste sunucudan")

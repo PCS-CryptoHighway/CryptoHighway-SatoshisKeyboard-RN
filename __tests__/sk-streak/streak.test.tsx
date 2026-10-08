@@ -5,7 +5,10 @@
  * ekranlar boş görünüm. Ölçülen: tutma cümlesinin üç hâli + okunmadı, kapalı (404) /
  * offline hâlleri, Day N, 7 gold kutusu (formül iOS `SKSeriGold`), CLAIM akışı ve 409
  * düşüşleri, ilk adımlar penceresi (rota · TRY 5 MIN · bitti), taşlar, M0 blok sırası,
- * 28 gün / ilk hafta YOK, EN + TR metinleri.
+ * EN + TR metinleri.
+ * 2. dilim (sk-rn-streak-2; iOS 67889f23): LAST 28 DAYS (`days`, üç hâl, 28 kapısı) ·
+ * THE FIRST WEEK (`week`, `done` null → "not counted") · YOUR FIRST STEPS tam liste
+ * (`all`, numaralı, ✓) · alan yoksa blok yok · bozuk gün → yanıtın tamamı okunamadı.
  */
 import React from 'react';
 import { View } from 'react-native';
@@ -57,7 +60,7 @@ import en from '../../src/localization/locales/en.json';
 import tr from '../../src/localization/locales/tr.json';
 import { rotalar, ILERLEME_ROTALARI } from '../../src/sk/ekranlar/ilerleme/rotalar';
 import { seriHali, seriGold, goldPenceresi, TABAN_GOLD, ADIM_GOLD, TAVAN_GOLD } from '../../src/sk/ekranlar/ilerleme/seriCumlesi';
-import { seriDurumuCoz, yolDurumuCoz, talepHatasiSinifla } from '../../src/services/skIlerleme/skIlerleme.service';
+import { seriDurumuCoz, yolDurumuCoz, talepHatasiSinifla, GUN_SAYISI } from '../../src/services/skIlerleme/skIlerleme.service';
 import { useSkIlerleme } from '../../src/store/skIlerlemeStore';
 import { useQuestDurumu } from '../../src/store/questStore';
 import { BOS_KOK_ROTASI, kayitDenetimi, skGruplari } from '../../src/sk/ekranlar/kayit';
@@ -100,6 +103,24 @@ const YOL_ = (o: Record<string, unknown> = {}) => ({
   ...o,
 });
 
+/** Sunucu şekli (Server `gunler.rules.ts`): eskiden yeniye, sonuncusu `claimDay`. Test verisi — ekran üretmez. */
+const GUNLER = (kept: Array<boolean | null>) =>
+  kept.map((k, i) => ({ day: `2026-09-${String(11 + i).padStart(2, '0')}`.replace(/2026-09-(3[1-9]|[4-9]\d)/, (_, g) => `2026-10-${String(Number(g) - 30).padStart(2, '0')}`), kept: k }));
+// 10 ölçülmemiş (defter öncesi) · 17 karışık · bugün tutuldu → 12 tutuldu, 6 tutulmadı, 10 ölçülmedi.
+const KEPT_28: Array<boolean | null> = [
+  ...Array<null>(10).fill(null),
+  true, false, true, true, false, true, true, true, false, true, false, true, true, false, true, false, true,
+  true,
+];
+const HAFTA = [
+  { day: 1, id: 'week-1', title: 'Open your first position', done: true },
+  { day: 2, id: 'week-2', title: 'Reforge a card', done: false },
+  { day: 3, id: 'week-3', title: 'Play one Ranked match', done: null },
+  { day: 4, id: 'week-4', title: 'Collect a leaderboard reward', done: false },
+];
+const TAM = Array.from({ length: 15 }, (_, i) =>
+  ADIM({ id: `a${i + 1}`, title: `Step ${i + 1}`, body: `Body ${i + 1}`, done: i < 4, current: i === 4 }));
+
 const Yigin = createNativeStackNavigator();
 const bos = (id: string) => () => <View testID={id} />;
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
@@ -137,6 +158,18 @@ const metin = (r: ReactTestRenderer.ReactTestRenderer, id?: string): string => {
     .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join(''))
     .join(' | ');
 };
+const metin_ = (kok: ReactTestRenderer.ReactTestInstance): string =>
+  kok
+    .findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join(''))
+    .join(' | ');
+/** LAST 28 DAYS kutuları sırayla (`sk-streak-gun-<hâl>[-bugun]`); hâl verilirse yalnız o. */
+const kutular = (r: ReactTestRenderer.ReactTestRenderer, hal?: string) =>
+  r.root.findAll(n => typeof n.type !== 'string' && typeof n.props.testID === 'string' &&
+    /^sk-streak-gun-(tutuldu|tutulmadi|olculmedi)(-bugun)?$/.test(n.props.testID) &&
+    (hal === undefined || n.props.testID.startsWith(`sk-streak-gun-${hal}`)));
+const haftaSatirlari = (r: ReactTestRenderer.ReactTestRenderer) =>
+  r.root.findAll(n => typeof n.type !== 'string' && /^sk-streak-hafta-(bitti|acik|olculmedi)$/.test(String(n.props.testID)));
 const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
   // Aynı testID dış bileşende de durur (SkAksiyonTusu → Pressable): basılabilen ilk düğüm.
   const d = bul(r, id).find(n => n.props.onPress || n.props.onPressIn);
@@ -234,7 +267,7 @@ test('bayraklar kapalı (404): dört kart dürüst "NOT OPEN ON THIS SERVER", g�
   expect(var_(r, 'sk-streak')).toBe(true);
   expect(metin(r, 'sk-streak-gun')).toBe('—');
   expect(metin(r, 'sk-streak-cumle')).toBe('NOT OPEN ON THIS SERVER');
-  for (const id of ['sk-streak-adimlar', 'sk-streak-gold', 'sk-streak-taslar']) {
+  for (const id of ['sk-streak-adimlar', 'sk-streak-gold', 'sk-streak-takvim', 'sk-streak-taslar', 'sk-streak-hafta']) {
     expect(metin(r, id)).toContain('NOT OPEN ON THIS SERVER');
   }
   expect(metin(r)).not.toMatch(/Day \d/);
@@ -338,22 +371,22 @@ test('ilk adımlar: rota satırı → SK yolu · TRY 5 MIN → POST /sk/trial/re
   mockYanitlar['GET /sk/path'] = { data: YOL_({ steps: [], progress: { done: 15, total: 15 } }) };
   r = await kur();
   expect(metin(r, 'sk-streak-adimlar')).toContain('15 OF 15 DONE');
-  expect(metin(r, 'sk-streak-adimlar')).toContain('All done. Your quests keep going from here.');
+  expect(metin(r, 'sk-streak-adimlar')).toContain('All done. Your quests and your first week keep going from here.');
   await bas(r, 'sk-streak-adimlar-bitti-kapi');
   expect(var_(r, 'hedef-bos-kok')).toBe(true); // görevler okunmamış → dürüst KAPALI kök (A-26 kapısı)
 });
 
-test('M0 blok sırası: alev → etiket → gün → cümle → council → adımlar → gold → taşlar → bildirim', async () => {
-  mockYanitlar['GET /sk/streak'] = { data: SERI() };
-  mockYanitlar['GET /sk/path'] = { data: YOL_() };
+test('M0 blok sırası: alev → etiket → gün → cümle → council → adımlar → gold → 28 gün → taşlar → ilk hafta → bildirim', async () => {
+  mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(KEPT_28), daysSince: '2026-09-21' }) };
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ all: TAM, week: HAFTA }) };
   const r = await kur();
   const sira = ['sk-streak-alev', 'sk-streak-etiket', 'sk-streak-gun', 'sk-streak-cumle', 'sk-streak-council',
-    'sk-streak-adimlar', 'sk-streak-gold', 'sk-streak-taslar', 'sk-streak-bildirim'];
+    'sk-streak-adimlar', 'sk-streak-gold', 'sk-streak-takvim', 'sk-streak-taslar', 'sk-streak-hafta', 'sk-streak-bildirim'];
   const hepsi = r.root.findAll(n => typeof n.type !== 'string' && sira.includes(n.props.testID)).map(n => n.props.testID as string);
   const ilk = sira.map(id => hepsi.indexOf(id));
   expect(ilk.every(i => i >= 0)).toBe(true);
   expect([...ilk].sort((a, b) => a - b)).toEqual(ilk);
-  for (const b of ['streak.page', 'trial.path', 'streak.gold', 'streak.milestones']) {
+  for (const b of ['streak.page', 'trial.path', 'streak.gold', 'streak.milestones', 'week.page']) {
     expect(var_(r, `sk-bilgi-${b}`)).toBe(true);
   }
 });
@@ -378,4 +411,143 @@ test('TR: Gün 3 · Bugün tutuldu… · İLK ADIMLARIN · GÜNLÜK GOLD · KİL
   expect(metin(r, 'sk-streak-bildirim')).toContain('BİLDİRİMLER');
   expect(metin(r, 'sk-streak-bildirim')).toContain('Kapalı');
   expect(metin(r).toLocaleLowerCase('tr')).not.toContain('günlük seri');
+});
+
+// ── 2. dilim: LAST 28 DAYS · THE FIRST WEEK · tam adım listesi (yalnız sunucu alanı) ──
+
+test('çözümleyici: days/daysSince/all/week opsiyonel; kept/done null korunur; bozuk gün → yanıtın tamamı okunamadı', () => {
+  expect(GUN_SAYISI).toBe(28);
+  const eski = seriDurumuCoz(SERI());
+  expect(eski).toBeDefined();
+  expect(eski?.days).toBeUndefined();
+  expect(eski?.daysSince).toBeUndefined();
+  const yeni = seriDurumuCoz(SERI({ days: GUNLER(KEPT_28), daysSince: '2026-09-21' }));
+  expect(yeni?.days).toHaveLength(28);
+  expect(yeni?.days?.[0]).toEqual({ day: '2026-09-11', kept: null });
+  expect(yeni?.days?.[27]).toEqual({ day: '2026-10-08', kept: true });
+  expect(yeni?.days?.filter(g => g.kept === false)).toHaveLength(6);
+  expect(seriDurumuCoz(SERI({ days: GUNLER(KEPT_28), daysSince: null }))?.daysSince).toBeNull();
+  expect(seriDurumuCoz(SERI({ days: [{ day: '2026-10-08', kept: 'yes' }] }))).toBeUndefined();
+  expect(seriDurumuCoz(SERI({ days: [{ kept: true }] }))).toBeUndefined();
+  expect(seriDurumuCoz(SERI({ days: 'x' }))).toBeUndefined();
+  expect(seriDurumuCoz(SERI({ daysSince: 7 }))).toBeUndefined();
+  const yol = yolDurumuCoz(YOL_({ all: TAM, week: HAFTA }));
+  expect(yol?.all).toHaveLength(15);
+  expect(yol?.week?.map(w => w.done)).toEqual([true, false, null, false]);
+  expect(yolDurumuCoz(YOL_())?.all).toBeUndefined();
+  expect(yolDurumuCoz(YOL_())?.week).toBeUndefined();
+  expect(yolDurumuCoz(YOL_({ week: [{ day: 1, id: 'week-1', title: 'x', done: 'no' }] }))).toBeUndefined();
+  expect(yolDurumuCoz(YOL_({ all: [{ id: 'x' }] }))).toBeUndefined();
+});
+
+test('LAST 28 DAYS: 7×4 kutu, üç hâl ayrı (true yanık · false sönük · null "—"), bugün çerçevesi, kapsam satırı', async () => {
+  mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(KEPT_28), daysSince: '2026-09-21' }) };
+  mockYanitlar['GET /sk/path'] = { data: YOL_() };
+  const r = await kur();
+  expect(metin(r, 'sk-streak-takvim')).toContain('LAST 28 DAYS');
+  expect(kutular(r)).toHaveLength(28);
+  expect(kutular(r, 'tutuldu')).toHaveLength(12);
+  expect(kutular(r, 'tutulmadi')).toHaveLength(6);
+  const olculmeyen = kutular(r, 'olculmedi');
+  expect(olculmeyen).toHaveLength(10);
+  expect(olculmeyen.every(k => metin_(k) === '—')).toBe(true);
+  expect(kutular(r, 'tutuldu').concat(kutular(r, 'tutulmadi')).every(k => metin_(k) === '')).toBe(true);
+  const bugun = kutular(r).filter(k => String(k.props.testID).endsWith('-bugun'));
+  expect(bugun).toHaveLength(1);
+  expect(kutular(r)[27]).toBe(bugun[0]);
+  expect(bul(r, 'sk-streak-takvim-izgara')[0].props.accessibilityValue).toEqual({ text: '12 kept, 6 not kept, 10 not measured' });
+  expect(metin(r, 'sk-streak-takvim')).toContain('The game server counts days from 2026-09-21; earlier ones show —.');
+});
+
+test('LAST 28 DAYS: hepsi ölçülmüşse kapsam satırı yok; alan yoksa / 28 değilse blok yok; kapalıysa dürüst satır', async () => {
+  const hepsi = KEPT_28.map(k => (k === null ? false : k));
+  mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(hepsi), daysSince: '2026-09-01' }) };
+  mockYanitlar['GET /sk/path'] = { data: YOL_() };
+  let r = await kur();
+  expect(kutular(r)).toHaveLength(28);
+  expect(kutular(r, 'olculmedi')).toHaveLength(0);
+  expect(metin(r, 'sk-streak-takvim')).not.toContain('counts days from');
+  act(() => r.unmount());
+
+  useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
+  mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(KEPT_28.slice(1)), daysSince: null }) };
+  r = await kur();
+  expect(metin(r, 'sk-streak-gun')).toBe('Day 3'); // yanıtın gerisi okunur
+  expect(var_(r, 'sk-streak-takvim')).toBe(false);
+  expect(kutular(r)).toHaveLength(0);
+  act(() => r.unmount());
+
+  useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
+  mockYanitlar['GET /sk/streak'] = { data: SERI() };
+  r = await kur();
+  expect(var_(r, 'sk-streak-takvim')).toBe(false);
+});
+
+test('THE FIRST WEEK: DAY N rozeti + sunucu başlığı; true ✓ · false sönük · null "not counted"; alan yoksa blok yok', async () => {
+  mockYanitlar['GET /sk/streak'] = { data: SERI() };
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ week: HAFTA }) };
+  let r = await kur();
+  expect(metin(r, 'sk-streak-hafta')).toContain('THE FIRST WEEK');
+  const satirlar = haftaSatirlari(r);
+  expect(satirlar).toHaveLength(4);
+  expect(metin_(satirlar[0])).toContain('DAY 1');
+  expect(metin_(satirlar[0])).toContain('✓');
+  expect(metin_(satirlar[0])).toContain('Open your first position');
+  expect(metin_(satirlar[1])).not.toContain('✓');
+  expect(metin_(satirlar[1])).not.toContain('not counted');
+  expect(metin_(satirlar[2])).toContain('Play one Ranked match');
+  expect(metin_(satirlar[2])).toContain('not counted on the game server yet');
+  expect(metin_(satirlar[2])).not.toContain('✓');
+  expect(satirlar.map(s => s.props.testID)).toEqual(['sk-streak-hafta-bitti', 'sk-streak-hafta-acik', 'sk-streak-hafta-olculmedi', 'sk-streak-hafta-acik']);
+  act(() => r.unmount());
+
+  useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
+  mockYanitlar['GET /sk/path'] = { data: YOL_() };
+  r = await kur();
+  expect(var_(r, 'sk-streak-hafta')).toBe(false);
+});
+
+test('YOUR FIRST STEPS tam liste: `all` 15 satır, numaralı, biten ✓; `all` yoksa pencere; hepsi bittiyse liste + kapı; yol yoksa dürüst satır', async () => {
+  mockYanitlar['GET /sk/streak'] = { data: SERI() };
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ all: TAM }) };
+  let r = await kur();
+  const satirlar = bul(r, 'sk-streak-adim');
+  expect(satirlar).toHaveLength(15);
+  expect(metin_(satirlar[0])).toContain('1.');
+  expect(metin_(satirlar[0])).toContain('✓');
+  expect(metin_(satirlar[14])).toContain('15.');
+  expect(metin_(satirlar[14])).not.toContain('✓');
+  expect(satirlar.filter(s => metin_(s).includes('✓'))).toHaveLength(4);
+  expect(metin(r, 'sk-streak-adimlar')).toContain('4 OF 15 DONE');
+  expect(var_(r, 'sk-streak-adimlar-bitti-kapi')).toBe(false);
+  act(() => r.unmount());
+
+  useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
+  const bitmis = TAM.map(a => ({ ...a, done: true, current: false }));
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ steps: [], all: bitmis, progress: { done: 15, total: 15 } }) };
+  r = await kur();
+  expect(bul(r, 'sk-streak-adim')).toHaveLength(15);
+  expect(metin(r, 'sk-streak-adimlar')).toContain('All done. Your quests and your first week keep going from here.');
+  expect(var_(r, 'sk-streak-adimlar-bitti-kapi')).toBe(true);
+  act(() => r.unmount());
+
+  useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ steps: [], all: [], progress: { done: 0, total: 0 } }) };
+  r = await kur();
+  expect(metin(r, 'sk-streak-adimlar')).toContain('No step of the path is open on this server yet.');
+  expect(var_(r, 'sk-streak-adimlar-bitti-kapi')).toBe(false);
+});
+
+test('TR: SON 28 GÜN · İLK HAFTA · GÜN 1 · sayılmıyor · kapsam cümlesi · ilk adımlar sayacı', async () => {
+  await act(async () => { await i18next.changeLanguage('tr'); });
+  mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(KEPT_28), daysSince: '2026-09-21' }) };
+  mockYanitlar['GET /sk/path'] = { data: YOL_({ all: TAM, week: HAFTA }) };
+  const r = await kur();
+  expect(metin(r, 'sk-streak-takvim')).toContain('SON 28 GÜN');
+  expect(metin(r, 'sk-streak-takvim')).toContain('Oyun sunucusu günleri 2026-09-21 tarihinden beri sayıyor; öncekiler — gösterir.');
+  expect(bul(r, 'sk-streak-takvim-izgara')[0].props.accessibilityValue).toEqual({ text: '12 tutuldu, 6 tutulmadı, 10 ölçülmedi' });
+  expect(metin(r, 'sk-streak-hafta')).toContain('İLK HAFTA');
+  expect(metin(r, 'sk-streak-hafta')).toContain('GÜN 1');
+  expect(metin(r, 'sk-streak-hafta')).toContain('oyun sunucusunda henüz sayılmıyor');
+  expect(metin(r, 'sk-streak-adimlar')).toContain('4 / 15 BİTTİ');
 });
