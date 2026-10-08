@@ -164,7 +164,7 @@ const metin_ = (kok: ReactTestRenderer.ReactTestInstance): string =>
     .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join(''))
     .join(' | ');
 /** LAST 28 DAYS kutuları sırayla (`sk-streak-gun-<hâl>[-bugun]`); hâl verilirse yalnız o. */
-const kutular = (r: ReactTestRenderer.ReactTestRenderer, hal?: string) =>
+const gunKutulari = (r: ReactTestRenderer.ReactTestRenderer, hal?: string) =>
   r.root.findAll(n => typeof n.type !== 'string' && typeof n.props.testID === 'string' &&
     /^sk-streak-gun-(tutuldu|tutulmadi|olculmedi)(-bugun)?$/.test(n.props.testID) &&
     (hal === undefined || n.props.testID.startsWith(`sk-streak-gun-${hal}`)));
@@ -445,16 +445,16 @@ test('LAST 28 DAYS: 7×4 kutu, üç hâl ayrı (true yanık · false sönük · 
   mockYanitlar['GET /sk/path'] = { data: YOL_() };
   const r = await kur();
   expect(metin(r, 'sk-streak-takvim')).toContain('LAST 28 DAYS');
-  expect(kutular(r)).toHaveLength(28);
-  expect(kutular(r, 'tutuldu')).toHaveLength(12);
-  expect(kutular(r, 'tutulmadi')).toHaveLength(6);
-  const olculmeyen = kutular(r, 'olculmedi');
+  expect(gunKutulari(r)).toHaveLength(28);
+  expect(gunKutulari(r, 'tutuldu')).toHaveLength(12);
+  expect(gunKutulari(r, 'tutulmadi')).toHaveLength(6);
+  const olculmeyen = gunKutulari(r, 'olculmedi');
   expect(olculmeyen).toHaveLength(10);
   expect(olculmeyen.every(k => metin_(k) === '—')).toBe(true);
-  expect(kutular(r, 'tutuldu').concat(kutular(r, 'tutulmadi')).every(k => metin_(k) === '')).toBe(true);
-  const bugun = kutular(r).filter(k => String(k.props.testID).endsWith('-bugun'));
+  expect(gunKutulari(r, 'tutuldu').concat(gunKutulari(r, 'tutulmadi')).every(k => metin_(k) === '')).toBe(true);
+  const bugun = gunKutulari(r).filter(k => String(k.props.testID).endsWith('-bugun'));
   expect(bugun).toHaveLength(1);
-  expect(kutular(r)[27]).toBe(bugun[0]);
+  expect(gunKutulari(r)[27]).toBe(bugun[0]);
   expect(bul(r, 'sk-streak-takvim-izgara')[0].props.accessibilityValue).toEqual({ text: '12 kept, 6 not kept, 10 not measured' });
   expect(metin(r, 'sk-streak-takvim')).toContain('The game server counts days from 2026-09-21; earlier ones show —.');
 });
@@ -464,8 +464,8 @@ test('LAST 28 DAYS: hepsi ölçülmüşse kapsam satırı yok; alan yoksa / 28 d
   mockYanitlar['GET /sk/streak'] = { data: SERI({ days: GUNLER(hepsi), daysSince: '2026-09-01' }) };
   mockYanitlar['GET /sk/path'] = { data: YOL_() };
   let r = await kur();
-  expect(kutular(r)).toHaveLength(28);
-  expect(kutular(r, 'olculmedi')).toHaveLength(0);
+  expect(gunKutulari(r)).toHaveLength(28);
+  expect(gunKutulari(r, 'olculmedi')).toHaveLength(0);
   expect(metin(r, 'sk-streak-takvim')).not.toContain('counts days from');
   act(() => r.unmount());
 
@@ -474,7 +474,7 @@ test('LAST 28 DAYS: hepsi ölçülmüşse kapsam satırı yok; alan yoksa / 28 d
   r = await kur();
   expect(metin(r, 'sk-streak-gun')).toBe('Day 3'); // yanıtın gerisi okunur
   expect(var_(r, 'sk-streak-takvim')).toBe(false);
-  expect(kutular(r)).toHaveLength(0);
+  expect(gunKutulari(r)).toHaveLength(0);
   act(() => r.unmount());
 
   useSkIlerleme.setState(useSkIlerleme.getInitialState(), true);
