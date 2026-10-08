@@ -17,6 +17,7 @@ EN ve anahtar/kod adı dokunulmaz (59 o).
   T3 — istisna canlı: her istisna anahtarı tabloda var ve hâlâ "tahta" der
        (ölü istisna 🔴); istisnanın EN'i "board" der.
   T4 — vakum: en az EN_AZ_DEGER TR değeri + EN_AZ_LITERAL kaynak dosyası.
+  T5 — TR değerde "Leaderboard" 0 (59 n; liderlik tablosu / tablo).
 
 Dedektör her koşuda kendini sınar (Türkçe büyük/küçük harf). Değer basılmaz:
 yalnız dosya · anahtar · kural.
@@ -129,6 +130,14 @@ def t1(deg):
             if TAHTA.search(kucuk(v)) and (d, y) not in ISTISNA]
 
 
+LEADERBOARD = re.compile(r"leader\s*board")
+
+
+def t5(deg):
+    """59 n: TR'de leaderboard anlamında "Leaderboard" 0 → liderlik tablosu / tablo."""
+    return [(d, y, "T5 TR Leaderboard → liderlik tablosu") for (d, y), v in deg.items() if LEADERBOARD.search(kucuk(v))]
+
+
 def literal_isabetleri(dosyalar):
     isabet = []
     for d in dosyalar:
@@ -183,6 +192,8 @@ def oz_sinama():
         (t1({("x", "a"): "GÜNLÜK TAHTAYA BAK"}), 1),
         (t1({("x", "a"): "TABLO EĞİMİ"}), 0),
         (t1({LONCA_ORNEK: "Tahta okunuyor…"}), 0),
+        (t5({("x", "a"): "🏆 MR LEADERBOARD"}), 1),
+        (t5({("x", "a"): "🏆 MR LİDERLİK TABLOSU"}), 0),
         (literal_satir("t('a', 'Tahta yükleniyor…')"), 1),
         (literal_satir("kapi: 'siralamaTahtasi',"), 0),
         (literal_satir("{ bos: 'RN: yok (iOS SKTahtaPaneli)' }"), 0),
@@ -210,7 +221,7 @@ def main():
     if len(deg) < EN_AZ_DEGER or len(kaynak) < EN_AZ_LITERAL:
         bitir(OLCULEMEDI, f"tr_pano: vakum — {len(deg)} TR değeri (en az {EN_AZ_DEGER}) · "
                           f"{len(kaynak)} kaynak dosyası (en az {EN_AZ_LITERAL})")
-    isabet = t1(deg) + literal_isabetleri(kaynak) + t2(deg) + t3(deg)
+    isabet = t1(deg) + literal_isabetleri(kaynak) + t2(deg) + t3(deg) + t5(deg)
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr_dosyalari())} TR dosyası · {len(deg)} değer · {len(kaynak)} kaynak · "

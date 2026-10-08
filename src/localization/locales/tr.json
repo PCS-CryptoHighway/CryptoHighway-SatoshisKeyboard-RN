@@ -1036,11 +1036,11 @@
         "cpsMasterTitle": "⚡ CPS Master (ITM_106)",
         "cpsMasterBody": "Sunucudaki eylem başına kombo limitini artırır. Ne kadar hızlı dokunursan her eylem o kadar değer kazanır, bu limitle sınırlı. Level arttıkça limit yükselir.",
         "mugetsuTitle": "🌙 Mugetsu Master (ITM_107)",
-        "mugetsuBody": "Sunucudaki 3,7 saniyelik Omegatsu fazında eylemlerini çarpar. Daha yüksek skor seni daha iyi bir leaderboard sırasına çıkarır.",
+        "mugetsuBody": "Sunucudaki 3,7 saniyelik Omegatsu fazında eylemlerini çarpar. Daha yüksek skor seni daha iyi bir liderlik tablosu sırasına çıkarır.",
         "idleTitle": "⏱ Zincir pencereleri",
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Üstteki 🔥 satırı sunucudaki fire yığınını gösterir.",
         "mrBoxTitle": "🏆 MR Box (Market Rank)",
-        "mrBoxBody": "Sayfanın en üstündeki MR kutusu güncel kombonu gösterir. Leaderboard skorunu Omegatsu fazı bitince sunucu belirler.",
+        "mrBoxBody": "Sayfanın en üstündeki MR kutusu güncel kombonu gösterir. Liderlik tablosu skorunu Omegatsu fazı bitince sunucu belirler.",
         "storeTitle": "📊 Store: LFAStore",
         "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve Activity kartında da aynı görünür."
       },
@@ -1073,7 +1073,7 @@
     },
     "mr": {
       "peak": "🌙 ZİRVE",
-      "leaderboardTitle": "🏆 MR LEADERBOARD"
+      "leaderboardTitle": "🏆 MR LİDERLİK TABLOSU"
     },
     "hud": {
       "momentum": "⏱ MOMENTUM: {{seconds}}sn"

@@ -57,6 +57,9 @@ export const USTUNE = {
     'purchase.starter.item3': { tr: ['3×', '3x'] },
   },
   sezon: {
+    // KARAR 59 n (RN-tr-pano 10-08): TR'de leaderboard anlamında "Leaderboard" 0 → liderlik tablosu (iOS b6 aebde296 bayt eşit).
+    'vip.guardrail': { tr: ['Leaderboard skorları', 'Liderlik tablosu skorları'] },
+    'vip.perk.frame': { tr: ['Leaderboard çerçevesi', 'Liderlik tablosu çerçevesi'] },
     'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
     'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
   },
@@ -84,6 +87,7 @@ export const USTUNE = {
     'sicil.rule.rank': { tr: ['Tahtanın dilimine gir', 'Tablonun dilimine gir'] },
   },
   rehber: {
+    'lfa.tut.mech.rank.t': { tr: ["Leaderboard'da Tırmandırır", 'Liderlik Tablosunda Tırmandırır'] }, // 59 n (iOS b6 aebde296)
     'lfa.tut.mech.multi.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
     'lfa.tut.mech.odds.d': { en: ['×60', '60x'], tr: ['×60', '60x'] },
     'subsTut.basic.f4': { en: ['1×', '1x'], tr: ['1×', '1x'] },
