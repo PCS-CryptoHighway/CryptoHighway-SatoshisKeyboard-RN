@@ -1,5 +1,27 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-08 · R-durum — ZERO LAW durum sözleri TR'de Türkçe (dal `sk-r-durum` ← `origin/sk-rn-birlesim-2` f0419e9, worktree `RN-r-durum`; Opus 5.5 · High; orkestra `local_c0a2c8fd`) · **`sk`ye BİRLEŞMEDİ** (RN 3. dalgaya)
+
+**Sorun:** TR modunda NOT YET · UNMARKED · UNSEALED · UNMEASURED · DAY ONE ve "TO n" İngilizce kalıyordu. iOS `ZeroLaw.swift` dil-rol'den (10-07, KARAR 58 b · 61 a) beri iki dilli (`dil("NOT YET", "HENÜZ DEĞİL")`); RN'de **9 tek dilli kopya** vardı (nöbet taraması tabanda 21 satır).
+**Çözüm (üretici, elle metin yok):** `src/sk/sifir/` tek kaynak — `ayna.json` iOS `origin/sk` 59799879 `ZeroLaw.swift`ten `uret.mjs` ile üretilir (`--dogrula`; tek dilli eski biçim kabul edilmez) · `sifir.ts` getter'lı (`seciliParaDili()` = iOS `paraDili`; dil değişince yeni söz).
+| Yüzey (aynı rol) | Önce | Sonra (TR) |
+|---|---|---|
+| ilerleme `ZeroLaw` (Streak Hub · Daily · Achievements · Rewards) | 6 söz + `TO n` EN | İLK GÜN · HENÜZ DEĞİL · MÜHÜRSÜZ · İŞARETSİZ · ÖLÇÜLMEDİ · BİLİNMİYOR · HEDEF n |
+| ayarlar `SIFIR`/`sira` (STATS · grafik Hz) | 3 söz EN | tek kaynak |
+| lonca `SifirYasasi` + `kisiBasiMetni` (Orders) | NOT YET · UNSEALED EN | "HENÜZ DEĞİL / member" (iOS'ta da "/ member" sabit EN) |
+| sezon `ZERO_LAW`/`zeroSira` (Etkinlik · VIP · Highway Pass) | EN | tek kaynak |
+| defterler kanıt `SIFIR_YASASI` | NOT YET + `TO n` EN | HENÜZ DEĞİL · HEDEF n |
+| mağaza VIP ömür satırı | NOT YET EN | tek kaynak |
+| üst çubuk (seri 0) | DAY ONE EN | İLK GÜN |
+| salon `SIFIR` | iki dilli elle kopya + `TO n` EN | tek kaynak · HEDEF n |
+**Nöbet (kalıcı):** `tools/nobet/sifir_yasasi.py` (nobetler.sh'ye kayıtlı) — ayna ↔ iOS + ürün kodunda durum sözü literal (EN ve TR) ya da `` `TO ${…}` `` 🔴 + tüketici tabanı 8. Taban f0419e9: 21 ihlal → 0.
+**Test:** `src/sk/sifir/__tests__/sifir.test.ts` 16 (her tüketici EN+TR, getter canlılığı) · TR render: Streak Hub (İLK GÜN/HENÜZ DEĞİL/ÖLÇÜLMEDİ/İŞARETSİZ, EN söz 0) · Daily "HENÜZ DEĞİL / 12" · üst çubuk İLK GÜN.
+**Mutasyon:** `tools/nobet/sifir_mutasyon.py` **16/16 öldü**, git status temiz.
+**Kanıt:** tam filo **🟢 23 · 🔴 0** · 🟠 2 (eslint 64/226 · sanal_dolar — taban) · ⚪ 2 (ad listesi · openapi — taban) · tsc 0 · jest **2286/2295, kırık 0** (taban 2267 + 19) · `react-native bundle --platform android --dev false` çıkış 0 (7,14 MB) · Gradle `assembleDebug --no-daemon` (`-PuseUnity=false -PreactNativeArchitectures=arm64-v8a`, JDK 17, yük 25) çıkış **0** ~3 dk · `app-debug.apk` 79,6 MB sha256 `9df3b0c419d19d3589e6…` → `clean` ✓ · ad taraması (fark) 0.
+**Kare:** **ölçülemedi** — SK kabuğu yalnız girişli oturumda açılır (`RootNavigator.tsx:127` `isAuthenticated`); Android test hesabı yok (kart madde 7). AVD `sk_spike_a5` kapalıydı, açılmadı (giriş duvarı her dokunulan yüzeyi kapatır). Metin render testinde çizilmiş ağaçtan okunur.
+**Dört başlık:** (1) animasyon/efekt — yeni hareket yok; cihazda ölçülemedi · (2) ses/haptik — değişmedi; ölçülemedi · (3) anatomi — yalnız söz değişti; TR sözler daha uzun ("HENÜZ DEĞİL" 11 ↔ "NOT YET" 7; "İŞARETSİZ" 9 ↔ 8): `isWord` punto düşürme aynı, taşma cihazda **ölçülemedi**; M0 yan yana kare ölçülemedi · (4) oynanış/akış — değişmedi; yalnız durum sözü ekranın dilinde.
+**Açık (bu dilimin dışı, not):** iOS `OrderHubView` "/ member" ve RN lonca "ahead/behind" cümleleri iOS'ta da sabit EN (dil-rol taraması gerekir) · üst çubuk a11y etiketi iOS `ZeroLaw.daysVoice` kullanır, RN ham sayı/söz (parite farkı, eski).
+
 ## 2026-10-08 · RN 2. dalga birleşimi (dal `sk-rn-birlesim-2` ← `origin/sk-u3-ekonomi` 004c773; worktree `RN-birlesim-2`; orkestra `local_640730ca`) · **`sk`ye push YOK** (Reader betiği Blok 10)
 
 Sıra: `sk-dil-ustune` c4e5d79 → `sk-streak-chain` 7d80b02 → `sk-k6b` f6517c7. Çakışmalar: DURUM (üçünde de, iki taraf korundu) · `salon/sozlesme/uret.mjs` (dalganın `durumSozu`su iki iOS şeklini ve iki dili okur → k6b'nin `zeroLawEn`inin üst kümesi; ayna bayt aynı) · `tools/dil-ustune.mjs` (dalganın kapanış notu + iki EN Sefer satırı; açık 5 Sefer satırı). Üretilen tablolar elle seçilmedi: 17 üretici `--dogrula` iOS 59799879 · Server 2676bc5e'ye karşı **17/17 🟢**.
