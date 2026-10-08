@@ -36,6 +36,10 @@ import { rotalar } from '../rotalar';
 import { sezonDepolariniSifirla } from '../depo';
 import { useSezonDuyurusu } from '../kutlama';
 import { useFlagsStore } from '../../../../store/flagsStore';
+import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { useGeriBildirimAyari } from '../../../fx/ayar';
+
+const tetik = ReactNativeHapticFeedback.trigger as jest.Mock;
 
 // ── Sunucu biçiminde cevaplar ───────────────────────────────────────────
 
@@ -241,11 +245,22 @@ describe('Highway Pass', () => {
     expect(var_(r, 'pass-hxp-FIGHTARENA_BOUT')).toBe(true);
   });
 
-  it('misafir: ödül uygunluğu açık false → uyarı (bağlama düğmesi yok)', async () => {
+  // iOS `HighwayPassView.guestRewardNotice` (eee94bd6): Button → `hapticFeedback()` (.light) →
+  // `.presentAccountLink` "season" (KARAR 36 sheet'i). Gövde KARAR 53 (e) tek metni + LINK ACCOUNT + ›.
+  it('misafir: ödül uygunluğu açık false → dokunulur uyarı → light his + hesap bağlama sheet, POST yok', async () => {
+    useGeriBildirimAyari.setState({ ses: true, his: true, yuklendi: true });
     sunucu({ '/season/home': () => ok({ ...EV, rewardEligible: false }) });
     const r = await kur('SkSezonHighwayPass');
     expect(var_(r, 'pass-misafir')).toBe(true);
-    expect(tumMetin(r)).not.toContain('LINK ACCOUNT');
+    expect(metin(r, 'pass-misafir')).toContain('THE CLIMB COUNTS');
+    expect(metin(r, 'pass-misafir')).toContain('You can keep playing. Connect your account with Apple or Google to collect.');
+    expect(metin(r, 'pass-misafir')).toContain('LINK ACCOUNT');
+    expect(var_(r, 'sk-hesap-bagla')).toBe(false);
+    tetik.mockClear();
+    await bas(r, 'pass-misafir');
+    expect(tetik.mock.calls.map(c => c[0])).toEqual(['impactLight']);
+    expect(var_(r, 'sk-hesap-bagla')).toBe(true);
+    expect(mockPost).not.toHaveBeenCalled();
   });
 
   it('KARAR 53 (d): linkRequired düğümü → POST YOK, hesap bağlama sheet açılır; Claim All çizilmez', async () => {
