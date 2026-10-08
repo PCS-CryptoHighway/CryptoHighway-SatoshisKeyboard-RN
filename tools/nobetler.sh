@@ -39,6 +39,7 @@ NOBETLER=(
   "tools/nobet/sk_uyanis_ayna.py"
   "tools/nobet/hex_yok.py"
   "tools/nobet/sanal_dolar.py"
+  "tools/nobet/lfa_ws.py"
   "tools/nobet/sayi_bicim.py"
   "tools/nobet/sifir_yasasi.py"
   "tools/nobet/okunamaz_sifir.py"
