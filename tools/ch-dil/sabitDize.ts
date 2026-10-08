@@ -52,6 +52,8 @@ export const KANONIK = new Set([
   'BID', 'ASK', 'AD', 'SLOT', 'XP', 'Market', 'Limit', 'Signal', 'Terminal', 'Caravan',
   'Merchant', 'CryptoMarket', 'CryptoHighway', 'Barbell Strategy', 'Item', 'Pro', 'Swap',
   'Streak', 'Trade', 'MTPI', 'LTPI', 'Bull', 'Bear', 'ADMIN',
+  // iOS CH TR'de de aynı (Localizable.strings "Long" = "Long", pro.zone.long = LONG); birimler
+  'Long', 'Short', 'LONG', 'SHORT', 'SPOT', 'USD', 'USDT',
 ]);
 
 const GORUNEN_OZELLIK = new Set([
