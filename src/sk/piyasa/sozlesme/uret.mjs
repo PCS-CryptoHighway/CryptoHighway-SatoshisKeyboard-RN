@@ -33,8 +33,9 @@ const arg = (ad, varsayilan) => {
   const i = args.indexOf(ad);
   return resolve(i >= 0 ? args[i + 1] : varsayilan);
 };
-const SERVER = arg('--server', resolve(KOK, '..', 'Server'));
-const IOS = arg('--ios', resolve(KOK, '..', 'IOS'));
+// `SK_AYNA_SERVER` · `SK_AYNA_IOS` (bilgi aynasıyla aynı değişken): kaynak dal `sk`ye birleşmeden önce o worktree'ye eşitle.
+const SERVER = arg('--server', process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server'));
+const IOS = arg('--ios', process.env.SK_AYNA_IOS || resolve(KOK, '..', 'IOS'));
 const DOGRULA = args.includes('--dogrula');
 
 const PIYASA = 'src/features/sk-piyasa';

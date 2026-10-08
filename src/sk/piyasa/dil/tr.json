@@ -80,7 +80,7 @@
   "sk.m3.piyasa.hata.bulunamadi": "BULUNAMADI · AKIŞTAN DÜŞTÜ",
   "sk.m3.piyasa.hata.emirKapali": "EMİR ZATEN DOLDU YA DA İPTAL EDİLDİ",
   "sk.m3.piyasa.hata.gold": "YETERLİ GOLD YOK",
-  "sk.m3.piyasa.hata.kurucu": "ÜCRETİ YALNIZ KURUCU ALIR",
+  "sk.m3.piyasa.hata.kurucu": "ÜCRETİ YALNIZ YARATICI ALIR",
   "sk.m3.piyasa.hata.pozisyonAcik": "TOKEN BAŞINA TEK AÇIK POZİSYON",
   "sk.m3.piyasa.hata.pozisyonKapali": "POZİSYON ZATEN KAPANDI",
   "sk.m3.piyasa.hata.short": "SHORT YOK · BU TOKENİ ÖDÜNÇ VEREN YOK",
@@ -101,12 +101,12 @@
   "sk.m3.piyasa.lansman.cantaYok": "LANSMAN ÇANTASI SATILDI YA DA DEV ALIMI YOK",
   "sk.m3.piyasa.lansman.kilitli": "ARZIN BU KADARI SANA VESTING’DE · HENÜZ SATILAMAZ",
   "sk.m3.piyasa.lansman.rug": "LANSMAN ÇANTASINI SAT",
-  "sk.m3.piyasa.lansman.rugKural": "SATIŞ ŞERİTTE KURUCUNUN OLARAK GÖRÜNÜR",
+  "sk.m3.piyasa.lansman.rugKural": "SATIŞ ŞERİTTE YARATICININ OLARAK GÖRÜNÜR",
   "sk.m3.piyasa.lansman.rugOnay": "ONAYLA · BÜTÜN LANSMAN ÇANTASINI SAT",
   "sk.m3.piyasa.lansman.rugUyari": "BEŞTE BİR YA DA DAHA BÜYÜK DÜŞÜŞ RUG OLARAK KAYDA GEÇER",
   "sk.m3.piyasa.lansman.talep": "AL",
   "sk.m3.piyasa.lansman.talepEdildi": "BUGÜN ALINDI",
-  "sk.m3.piyasa.lansman.ucret": "KURUCU ÜCRETİ",
+  "sk.m3.piyasa.lansman.ucret": "YARATICI ÜCRETİ",
   "sk.m3.piyasa.manip.bos": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
   "sk.m3.piyasa.manip.lansmanaGit": "BİR TOKEN ÇIKAR",
   "sk.m3.piyasa.mcap": "PİYASA DEĞERİ",
@@ -132,6 +132,6 @@
   "sk.m3.piyasa.serit.defter": "DEFTER",
   "sk.m3.piyasa.teminat": "TEMİNAT",
   "sk.m3.piyasa.ucret.simdi": "ŞİMDİKİ ÜCRET",
-  "sk.m3.piyasa.ucret.yarisi": "YARISI KURUCUYA",
-  "sk.m3.piyasa.vested": "VESTING"
+  "sk.m3.piyasa.ucret.yarisi": "YARISI YARATICIYA",
+  "sk.m3.piyasa.vested": "VESTED"
 }

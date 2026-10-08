@@ -13,12 +13,12 @@
     },
     "icerik/events.icerik.json": {
       "ev": "Server",
-      "sha256": "4f60a0f6aedfe93a5cb210ebe23ffdc63a9b6b2da43799eec9791cb79a4065f6",
+      "sha256": "25b6246f70850413f93684dfcc01ecc1bd87c38a8901d18a5b01689808081c66",
       "sayfa": 2
     },
     "icerik-tr/events.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "7fa941f5f62df318144dc41fe4fda228cac2123835c3f4bc79b30654bc1220ef",
+      "sha256": "405ee6d14ffe1102e1c284f25c19d26c355feac17f3119b893330d424a4c614e",
       "sayfa": 2
     },
     "icerik/manip.icerik.json": {
@@ -28,7 +28,7 @@
     },
     "icerik-tr/manip.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "83f298e451862d805f9bc90658543fc70c69f4b665c5ed1118d0ba2148826837",
+      "sha256": "c5e9382e04cf8ecbfc82a8f6f762a09d4f04ef22b718ab40e189f65e62eb63f4",
       "sayfa": 8
     },
     "icerik/launch.icerik.json": {
@@ -38,7 +38,7 @@
     },
     "icerik-tr/launch.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "c096a54d17395bf4af9b76fa283dfdde4d5362aeb46e93f2487fcea9719cc746",
+      "sha256": "9551ed824fa7473902127629d7df8b7f5012ebd770f67b6bc095031fd46e4300",
       "sayfa": 10
     },
     "icerik/council.icerik.json": {
@@ -68,7 +68,7 @@
     },
     "icerik-tr/hall.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "608ea8fcc460502c06b55445948f246aace566ad5358d751d59d53f7782418a3",
+      "sha256": "0c7ebfb77eb4d14781e49776d19b27cbeb4805b35022d52f0f489b4184efe1f6",
       "sayfa": 5
     },
     "icerik/transparency.icerik.json": {
@@ -78,7 +78,7 @@
     },
     "icerik-tr/transparency.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "d8b9f595b8aa95d08b5c85e2c9b2c4c6a00770b0b4194dadb7d2a0f7ba55f17e",
+      "sha256": "2ce75226b3efd9dbecd789457df5e8cdfbdfddc61db127867268e6c495b24981",
       "sayfa": 10
     },
     "icerik/invite.icerik.json": {
@@ -98,7 +98,7 @@
     },
     "icerik-tr/legend.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "09230090b10d9f085fc1151eed4fa84616e73910618024136a2e045cf71238b8",
+      "sha256": "75e1cbb722a280796e475008702ebd7d0c9c19e05d60e074221ca231abff4100",
       "sayfa": 7
     },
     "icerik/lfa.icerik.json": {
@@ -108,27 +108,27 @@
     },
     "icerik-tr/lfa.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "9cfe10e1c470adfec80159a38447a4b5295d150a447a7eb8db165485c89be4ff",
+      "sha256": "9aa119084f12aa9d02833647051f2c662460d1cb0ef14465ab945984ec9117b0",
       "sayfa": 11
     },
     "icerik/arena.icerik.json": {
       "ev": "Server",
-      "sha256": "77f7e99b078a3435fb4e70d32d935a265307cb76d4ac9ae8b1940747c9f1de1e",
+      "sha256": "3a147e7aa94312de622e80c8df48d0855f238bf302b8d182551101d4d80cf7af",
       "sayfa": 7
     },
     "icerik-tr/arena.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "bf42e5397fed56d20f02c0716185cd47545adcb55b8a1edc2901093054ecda6c",
+      "sha256": "f2609c40c02513a6fb8eb710d2a6f33886857bd132d22605f22f9abd70f24323",
       "sayfa": 7
     },
     "icerik/mf.icerik.json": {
       "ev": "Server",
-      "sha256": "15b5f4a2ac01c1f4fb1f62fbd2974fad5bac456730d18775795bdb99bcac28ed",
+      "sha256": "81c1c6ae2b606d5ebe8e2f6f44a102214b2f843bc0a7a36ff61651ea8cee1a83",
       "sayfa": 8
     },
     "icerik-tr/mf.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "21630ab0aeae3acf6f1936cb702be01647485ec2cdf555dd41e2dc2068fcf3ab",
+      "sha256": "1ecffcbc215e61940c05471bc4e66015a7a7220be7e4f06c1b43d398ffa4cde9",
       "sayfa": 8
     },
     "icerik/packs.icerik.json": {
@@ -148,7 +148,7 @@
     },
     "icerik-tr/inventory.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "075737e7fadce93796fc5e5a79bc5fb71cf9fe858eafc759a2402a55949d8d4a",
+      "sha256": "31172f9788367ce77fb7335e5be1fc18faaa38a29ea25c0c8c1de3d0b8144831",
       "sayfa": 6
     },
     "icerik/boards.icerik.json": {
@@ -158,7 +158,7 @@
     },
     "icerik-tr/boards.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "4ae298ebdccd691d5d032d69d9a87d03e936e2c196654c757e6650c101c1e0e6",
+      "sha256": "701df9b23569fa5d092113596fa6fc85972a5b96f96e5ebad3d6899eb0052826",
       "sayfa": 4
     },
     "icerik/notify.icerik.json": {
@@ -168,7 +168,7 @@
     },
     "icerik-tr/notify.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "17558d5c3ffae0722db6417fc49cffbfa23e610821854971b88d47cad3f8f5ba",
+      "sha256": "41fe61a7dd92f0348f8e52018a730a0fb18ed1a83f1d229494adaa522244e42a",
       "sayfa": 1
     },
     "icerik/kabuk.icerik.json": {
@@ -178,7 +178,7 @@
     },
     "icerik-tr/kabuk.icerik.tr.json": {
       "ev": "IOS",
-      "sha256": "04c004187e2d6c5ece92c9edaa190e3bb433d17c4acc95f09ee9175d6e68c695",
+      "sha256": "142c505c164a139176ad8e693c8de40525ff18341b4d9b8c1b56c7b793d83a98",
       "sayfa": 3
     },
     "icerik/landing.icerik.json": {
@@ -193,7 +193,7 @@
     },
     "icerik-tr/landing.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "02255a51f0aa573a7695c67251773da48dc8da9de8175f6434d5abb6211a42b4",
+      "sha256": "c175a7d0c14f8a0f0e231d0eb8364e8fab84d5d7158b3b4f028cf94d971611a7",
       "sayfa": 4,
       "ayiklanan": [
         "urun",
@@ -203,7 +203,7 @@
     },
     "icerik/strike.icerik.json": {
       "ev": "Server",
-      "sha256": "a81750b43a89a19dc48e984363feb037637696ff213f687d05a803df59cdead9",
+      "sha256": "b9ca0845b0548da4e217861fe2726e9be516c22c3edab4d02d099a7c995e84d0",
       "sayfa": 6,
       "ayiklanan": [
         "urun",
@@ -213,7 +213,7 @@
     },
     "icerik-tr/strike.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "cd3ff273966aa6e71b4efbd8078d51cd91c152fb30edae4c74c48a4c80f1f3a9",
+      "sha256": "78ec4e5d47dff48d9d753e5e2de6fd4eccf78d930b4b58785a64dfe0b30f4ef2",
       "sayfa": 6,
       "ayiklanan": [
         "urun",
@@ -243,7 +243,7 @@
     },
     "icerik/arcade.icerik.json": {
       "ev": "Server",
-      "sha256": "73d5b820f4caadc2229df7dbe4a5b1b20bb4f76d8b0810c6499c4bb110bbb73c",
+      "sha256": "64b954aba04e563fd571b18a1ae0a69974102f82cb7e8e792163cc1d0aab7944",
       "sayfa": 10,
       "ayiklanan": [
         "urun",
@@ -253,7 +253,7 @@
     },
     "icerik-tr/arcade.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "eec0e5b198af1ffe2c82697555ae3b9dc88e7e4d018a67266f7cdcede685dd06",
+      "sha256": "d9adc4355f9087c41f29ea92cef7a2d9985baddec5c3d804c3c7fc8bd74a72a2",
       "sayfa": 10,
       "ayiklanan": [
         "urun",
@@ -273,7 +273,7 @@
     },
     "icerik-tr/bar.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "e914639a3d36236f6f35fe0a159fa25df01a4ca11588b7e5b3e70946db89541e",
+      "sha256": "2b88b48420a81fd1680530bcc7039bb64b55786fd86a0d1daa3ddfffe52f05e5",
       "sayfa": 7,
       "ayiklanan": [
         "urun",

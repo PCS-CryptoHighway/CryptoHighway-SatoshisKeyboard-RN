@@ -43,7 +43,7 @@
    "baslik": "Düşme hızı",
    "nedir": "Tuşların düşme hızını BTC'nin son dakikası belirler.",
    "nasil": [
-    "Aralık = son 60 saniyede (en yüksek − en düşük) ÷ son fiyat.",
+    "Aralık = son 60 saniyede (en yüksek - en düşük) ÷ son fiyat.",
     "Bir sıra 760 ms ÷ (1 + 10 × yüzde aralık) sürer, 160–760 ms arası.",
     "Sakin bir %0,02 dakikası: sıra başına ~0,63 saniye. %0,3 dakikası: 0,19 saniye."
    ],
@@ -57,7 +57,7 @@
    "nedir": "Her birleşme yaptığı kademenin puanını öder.",
    "nasil": [
     "Bir kademe yapmak Paragon için 20 puan öder, üstündeki her kademe için üç katı: Ancient 60, Legendary 180, Ancient Legendary 540, Primal 1.620, Primal Ancient Legendary 4.860.",
-    "Tek düşüşün tetiklediği birleşmeler katlanır: ikincisi 1.5x, üçüncüsü 2x öder ve böyle sürer.",
+    "Tek düşüşün tetiklediği birleşmeler katlanır: ikincisi 1,5x, üçüncüsü 2x öder ve böyle sürer.",
     "Sonda gold: 400 puana 1, oyun başına 25'e kadar (oyun içi değerler)."
    ],
    "prototip": "Oyun içi değerler."
