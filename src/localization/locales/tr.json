@@ -13,7 +13,18 @@
       "reconnecting": "Yeniden Bağlanılıyor..."
     },
     "error": "Hata",
-    "locked": "Yakında geliyor"
+    "locked": "Yakında geliyor",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "confirm": "Onayla",
+    "continue": "Devam Et",
+    "ok": "Tamam",
+    "success": "Tamamlandı",
+    "loading": "Yükleniyor...",
+    "tapToRetry": "Yeniden denemek için dokun",
+    "all": "Tümü",
+    "submit": "Gönder"
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",

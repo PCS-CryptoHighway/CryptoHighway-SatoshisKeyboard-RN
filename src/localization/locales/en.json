@@ -13,7 +13,18 @@
       "reconnecting": "Reconnecting..."
     },
     "error": "Error",
-    "locked": "Coming soon"
+    "locked": "Coming soon",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "continue": "Continue",
+    "ok": "OK",
+    "success": "Success",
+    "loading": "Loading...",
+    "tapToRetry": "Tap to retry",
+    "all": "All",
+    "submit": "Submit"
   },
   "onboarding": {
     "title": "Welcome to CryptoHighway",
