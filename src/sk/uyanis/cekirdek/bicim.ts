@@ -16,6 +16,8 @@
  * kırmızı giymez.
  */
 import { carpanMetni, fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, yuzdeMetni, type SayiDili } from '../../sayi/sayi';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
+import { skDil } from '../../kabuk/dil';
 
 /** `fmtPrice`: EN `$84,409.83` · TR `$84.409,83` (hane `fiyatBasamagi`); `null` → "—". */
 export const fiyatMetni = (fiyat: number | null | undefined, dil: SayiDili): string => {
@@ -66,7 +68,7 @@ export const pnlRengi = (n: number | null | undefined, basamak = 2): PnlRengi =>
 /** iOS `%@` biçimi: sırayla yerine koyar (iOS `String(format:)` yalnız `%@`). */
 export const bicimle = (kalip: string, ...degerler: string[]): string => {
   let i = 0;
-  return kalip.replace(/%@/g, () => degerler[i++] ?? '');
+  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%@/g, () => degerler[i++] ?? '');
 };
 
 /** ISO anı (ms); okunamazsa `null`. */

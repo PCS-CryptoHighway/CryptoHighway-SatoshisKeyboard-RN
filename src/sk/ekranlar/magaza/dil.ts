@@ -15,6 +15,7 @@
 import i18next from 'i18next';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = { en, tr };
 
@@ -24,7 +25,7 @@ export const magazaDili = (): 'en' | 'tr' =>
 /** iOS `String(format:)` — `%@`, `%d`, `%n$@`, `%n$d`, `%%`. */
 export const bicimle = (kalip: string, degerler: ReadonlyArray<string | number>): string => {
   let sira = 0;
-  return kalip.replace(/%(?:(\d+)\$)?([@d%])/g, (_, konum: string | undefined, tur: string) => {
+  return sayiEkiDuzelt(kalip, degerler, magazaDili()).replace(/%(?:(\d+)\$)?([@d%])/g, (_, konum: string | undefined, tur: string) => {
     if (tur === '%') return '%';
     const i = konum ? Number(konum) - 1 : sira++;
     const v = degerler[i];

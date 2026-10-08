@@ -34,6 +34,7 @@ import { Icon } from '../../../../components/Icon';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
 import { baglamaGerekli, gorevlerAcik, useQuestDurumu } from '../../../../store/questStore';
 import type { QuestEntry, QuestHome } from '../../../../services/quest/quest.service';
+import { sayiEkiDuzelt } from '../../../../sk/sayi/turkceSayiEki';
 
 /**
  * 🎯 GÖREV = IŞINLANMA TUŞU (iOS `hedef(_:)`). Sunucunun metric kümesi ÜÇ değer
@@ -181,7 +182,7 @@ const SatirSagi: React.FC<{ q: QuestEntry; home: QuestHome; r: RenkFn }> = ({ q,
           <ActivityIndicator testID={`quest-claim-bekliyor-${q.code}`} size="small" color={r('kimlik', K.black)} style={s.bekleme} />
         ) : (
           <Text style={[s.satirYazi, { color: r('kimlik', K.black) }]}>
-            {t('quest.claimGold').replace('%d', tamSayiMetni(q.rewardGold, seciliParaDili()))}
+            {sayiEkiDuzelt(t('quest.claimGold'), [q.rewardGold], seciliParaDili()).replace('%d', tamSayiMetni(q.rewardGold, seciliParaDili()))}
           </Text>
         )}
       </Pressable>

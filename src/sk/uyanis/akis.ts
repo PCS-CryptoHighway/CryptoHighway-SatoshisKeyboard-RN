@@ -38,6 +38,8 @@ import { arcadeBitti, arcadeKilitli, sonuclandi } from './servis/tipler';
 import type { Sonuc } from './servis/istemci';
 import type { ParcacikTuru } from '../fx/parcacik';
 import type { SesSecenegi, SesTuru } from '../fx/fx';
+import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';
+import { skDil } from '../kabuk/dil';
 
 export type KlavyeDisFlas = { kod: string; an: number };
 export type Nokta = { x: number; y: number };
@@ -514,7 +516,8 @@ export class UyanisAkisi {
           }
         } else if (this.d.arcadeKilitAni != null && this.b.saat.simdi() >= this.d.arcadeKilitAni) {
           // Kilit geçti, sen yoksun: dürüst satır, sunucu yeni turu verir.
-          this.yaz({ arcadeBilgi: this.b.metin('uyanis.arcade.sensiz').replace('%@', arcadeSaat(t.callLeadMs)) });
+          const sablon = sayiEkiDuzelt(this.b.metin('uyanis.arcade.sensiz'), [arcadeSaat(t.callLeadMs)], skDil());
+          this.yaz({ arcadeBilgi: sablon.replace('%@', arcadeSaat(t.callLeadMs)) });
         }
       }
       await this.b.uyku(ARCADE_YOKLAMA_MS);

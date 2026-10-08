@@ -17,6 +17,7 @@ import tr from './dil/tr.json';
 import android from './dil/android.json';
 import * as RNLocalize from 'react-native-localize';
 import { skDil } from '../../kabuk/dil';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 type Tablo = Record<string, string>;
 const TABLO: Record<'en' | 'tr', Tablo> = {
@@ -31,7 +32,7 @@ export const aT = (anahtar: string, varsayilan: string = anahtar): string =>
 /** iOS `String(format:)` — yalnız `%d` ve `%@` (sırayla). */
 export const aTf = (anahtar: string, varsayilan: string, ...degerler: Array<string | number>): string => {
   let i = 0;
-  return aT(anahtar, varsayilan).replace(/%(?:\d+\$)?[d@]/g, () => String(degerler[i++] ?? ''));
+  return sayiEkiDuzelt(aT(anahtar, varsayilan), degerler, skDil()).replace(/%(?:\d+\$)?[d@]/g, () => String(degerler[i++] ?? ''));
 };
 
 /** Tarih/sayı biçimi için BCP-47 dil etiketi (iOS `DateFormatter` cihaz yereli; burada uygulama dili). */

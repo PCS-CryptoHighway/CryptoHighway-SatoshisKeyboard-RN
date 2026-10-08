@@ -14,13 +14,14 @@ import { skDil } from '../../kabuk/dil';
 import { SifirYasasi } from '../../sifir/sifir';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<string, Record<string, string>> = { en, tr };
 
 export const bicimle = (kalip: string, argumanlar: readonly (string | number)[]): string => {
   if (argumanlar.length === 0) return kalip;
   let sira = 0;
-  return kalip.replace(/%(?:(\d+)\$)?([@d%])/g, (_, konum: string | undefined, tur: string) => {
+  return sayiEkiDuzelt(kalip, argumanlar, skDil()).replace(/%(?:(\d+)\$)?([@d%])/g, (_, konum: string | undefined, tur: string) => {
     if (tur === '%') return '%';
     const i = konum ? Number(konum) - 1 : sira++;
     const v = argumanlar[i];

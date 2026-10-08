@@ -14,6 +14,7 @@
 import i18next from 'i18next';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
+import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';
 
 const TABLO: Record<string, Record<string, string>> = { en, tr };
 
@@ -27,4 +28,4 @@ export const skT = (anahtar: string, varsayilan: string): string =>
 
 /** `%d` biçimli tek sayı (iOS `String(format:)` karşılığı, yalnız `%d`). */
 export const skTf = (anahtar: string, varsayilan: string, sayi: number): string =>
-  skT(anahtar, varsayilan).replace('%d', String(sayi));
+  sayiEkiDuzelt(skT(anahtar, varsayilan), [sayi], skDil()).replace('%d', String(sayi));

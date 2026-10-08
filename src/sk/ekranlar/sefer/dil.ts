@@ -12,6 +12,7 @@
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import { skDil } from '../../kabuk/dil';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = { en, tr };
 
@@ -26,7 +27,7 @@ export const t = (anahtar: string): string => {
  */
 export const tf = (anahtar: string, ...degerler: Array<string | number>): string => {
   let i = 0;
-  return t(anahtar).replace(/%[d@]/g, m => (i < degerler.length ? String(degerler[i++]) : m));
+  return sayiEkiDuzelt(t(anahtar), degerler, skDil()).replace(/%[d@]/g, m => (i < degerler.length ? String(degerler[i++]) : m));
 };
 
 /** Test ve sözleşme için: iki dilin anahtar kümesi. */

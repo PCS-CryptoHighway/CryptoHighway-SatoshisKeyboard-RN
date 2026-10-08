@@ -53,11 +53,12 @@ import QuestStrip from '../../../screens/ActivityScreen/components/QuestStrip';
 import { useSkIlerleme } from '../../../store/skIlerlemeStore';
 import { GUN_SAYISI } from '../../../services/skIlerleme/skIlerleme.service';
 import type { GunKaydi, HaftaSatiri, IlerlemeHali, SeriDurumu, SeriTasi, TalepHatasi, YolAdimi } from '../../../services/skIlerleme/skIlerleme.service';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 /** iOS biçimli değer (`%d` · `%@`) → sırayla doldurulmuş metin. */
 const iT = (anahtar: string, ...a: Array<string | number>): string => {
   let i = 0;
-  return String(i18next.t(anahtar as never)).replace(/%(d|@)/g, () => String(a[i++] ?? ''));
+  return sayiEkiDuzelt(String(i18next.t(anahtar as never)), a, i18next.language ?? 'en').replace(/%(d|@)/g, () => String(a[i++] ?? ''));
 };
 
 /** iOS `SKM3KokDurumu` — veri yokken tek satır (SkBosKok ile aynı anahtarlar). */

@@ -12,6 +12,7 @@
  */
 import { seciliParaDili } from '../para/sanalDolar';
 import ayna from './ayna.json';
+import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';
 
 type Soz = keyof typeof ayna.sozluk;
 const soz = (ad: Soz): string => ayna.sozluk[ad][seciliParaDili()];
@@ -46,7 +47,8 @@ export const SifirYasasi = {
   unknownTight: ayna.unknownTight,
 
   /** `toTarget(_:)` — "0 / N" yerine hedef: EN "TO N" · TR "HEDEF N". */
-  toTarget: (hedef: number): string => ayna.toTarget[seciliParaDili()].replace('%d', String(hedef)),
+  toTarget: (hedef: number): string =>
+    sayiEkiDuzelt(ayna.toTarget[seciliParaDili()], [hedef], seciliParaDili()).replace('%d', String(hedef)),
   /** `days(_:)` — 0 → DAY ONE. */
   days: (v: number): string => (v > 0 ? String(v) : soz('dayOne')),
   /** `count(_:empty:)` — 0 → verilen söz (varsayılan NOT YET). */

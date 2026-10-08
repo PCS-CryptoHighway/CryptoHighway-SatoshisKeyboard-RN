@@ -12,6 +12,7 @@
 import i18next from 'i18next';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = { en, tr };
 
@@ -26,7 +27,7 @@ export const dilKodu = (): 'en' | 'tr' => {
  */
 export const bicimle = (sablon: string, degerler: ReadonlyArray<string | number>): string => {
   let sira = 0;
-  return sablon.replace(/%(?:(\d+)\$)?([d@%])/g, (_, konum: string | undefined, tur: string) => {
+  return sayiEkiDuzelt(sablon, degerler, dilKodu()).replace(/%(?:(\d+)\$)?([d@%])/g, (_, konum: string | undefined, tur: string) => {
     if (tur === '%') return '%';
     const ix = konum ? Number(konum) - 1 : sira++;
     const d = degerler[ix];

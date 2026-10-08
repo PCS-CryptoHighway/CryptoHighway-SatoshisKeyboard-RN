@@ -13,6 +13,7 @@ import { skDil } from '../kabuk/dil';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import yerli from './dil/yerli.json';
+import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = {
   en: { ...(en as Record<string, string>), ...yerli.en },
@@ -26,7 +27,7 @@ export const tT = (anahtar: string, varsayilan = anahtar): string =>
 /** `%@` / `%d` yer tutucularını sırayla doldurur. */
 export const bicimle = (kalip: string, ...degerler: Array<string | number>): string => {
   let i = 0;
-  return kalip.replace(/%[@d]/g, yer => {
+  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%[@d]/g, yer => {
     const d = degerler[i++];
     if (d === undefined) return yer;
     return yer === '%d' && typeof d === 'number' ? String(Math.trunc(d)) : String(d);

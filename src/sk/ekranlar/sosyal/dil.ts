@@ -15,6 +15,7 @@
 import i18next from 'i18next';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = { en, tr };
 
@@ -25,7 +26,8 @@ export const sosyalT = (anahtar: string): string =>
   TABLO[sosyalDil()][anahtar] ?? TABLO.en[anahtar] ?? anahtar;
 
 /** iOS `String(format: AppLocale.t(k), x)` — tek `%@`. */
-export const sosyalTf = (anahtar: string, deger: string): string => sosyalT(anahtar).replace('%@', deger);
+export const sosyalTf = (anahtar: string, deger: string): string =>
+  sayiEkiDuzelt(sosyalT(anahtar), [deger], sosyalDil()).replace('%@', deger);
 
 /** Testler için: iki tablonun anahtarları. */
 export const SOSYAL_DIL_TABLOSU = TABLO;

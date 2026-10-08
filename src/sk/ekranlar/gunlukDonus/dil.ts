@@ -8,6 +8,7 @@
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import { skDil } from '../../kabuk/dil';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 type Tablo = Record<string, string>;
 const TABLO: Record<'en' | 'tr', Tablo> = { en: en as Tablo, tr: tr as Tablo };
@@ -18,5 +19,5 @@ export const dT = (anahtar: string): string => TABLO[skDil() as 'en' | 'tr']?.[a
 /** iOS `AppLocale.t(_:_:)` (`String(format:)`) — yalnız `%d` ve `%@` (sırayla). */
 export const dTf = (anahtar: string, ...degerler: Array<string | number>): string => {
   let i = 0;
-  return dT(anahtar).replace(/%(?:\d+\$)?[d@]/g, () => String(degerler[i++] ?? ''));
+  return sayiEkiDuzelt(dT(anahtar), degerler, skDil()).replace(/%(?:\d+\$)?[d@]/g, () => String(degerler[i++] ?? ''));
 };

@@ -13,13 +13,14 @@
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 import { skDil } from '../../kabuk/dil';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
 const TABLO: Record<'en' | 'tr', Record<string, string>> = { en, tr };
 
 export const lonca = (anahtar: string, ...degerler: (string | number)[]): string => {
   const ham = TABLO[skDil() as 'en' | 'tr']?.[anahtar] ?? TABLO.en[anahtar] ?? anahtar;
   let i = 0;
-  return ham.replace(/%(@|d|ld|lld)/g, eslesme => (i < degerler.length ? String(degerler[i++]) : eslesme));
+  return sayiEkiDuzelt(ham, degerler, skDil()).replace(/%(@|d|ld|lld)/g, eslesme => (i < degerler.length ? String(degerler[i++]) : eslesme));
 };
 
 /** Test için: bir anahtarın iki tabloda da olup olmadığı. */

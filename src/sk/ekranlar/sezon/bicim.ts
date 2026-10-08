@@ -11,13 +11,15 @@
  */
 import { kisaSayiMetni, tamSayiMetni, type SayiDili } from '../../sayi/sayi';
 import { SifirYasasi } from '../../sifir/sifir';
+import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
+import { skDil } from '../../kabuk/dil';
 
 // ── String(format:) ─────────────────────────────────────────────────────
 
 /** iOS `String(format:)` — konumlu (`%2$@`) ve sıralı (`%@`, `%d`, `%ld`) yer tutucular. */
 export const bicimle = (kalip: string, ...degerler: Array<string | number>): string => {
   let sira = 0;
-  return kalip.replace(/%(?:(\d+)\$)?(l?d|@|%)/g, (_, konum: string | undefined, tur: string) => {
+  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%(?:(\d+)\$)?(l?d|@|%)/g, (_, konum: string | undefined, tur: string) => {
     if (tur === '%') return '%';
     const i = konum ? Number(konum) - 1 : sira++;
     const v = degerler[i];
