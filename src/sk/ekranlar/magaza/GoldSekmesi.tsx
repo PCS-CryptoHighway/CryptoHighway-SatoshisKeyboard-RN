@@ -20,7 +20,7 @@ import { purchase } from '../../../services/caravan/caravan.service';
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { yolYurut } from '../../kabuk/yol';
-import { mT } from './dil';
+import { magazaDili, mT } from './dil';
 import { MIkon } from './ikonlar';
 import { MDugme, MDurumSatiri, MMagazaHazirDegil, MYazi } from './bilesenler';
 import {
@@ -117,7 +117,7 @@ export const GoldSekmesi: React.FC<{ onSekme: (s: 'gold') => void }> = ({ onSekm
           key={s.id}
           testID={`magaza-gold-${i}`}
           ad={goldPaketAdi(i)}
-          miktar={`${miktarBicimi(s.amount)} GOLD`}
+          miktar={`${miktarBicimi(s.amount, magazaDili())} GOLD`}
           altSatir={mT('purchase.gold.forgeLevels', `${reforgeSeviyesi(s.amount)}`)}
           fiyat={fiyat(s)}
           sikke={Math.min(i, 2)}
@@ -214,7 +214,7 @@ const H2oBolumu: React.FC<H2oProps> = ({ acik, okunamadi, okuma, satirlar, fiyat
             <KademeSatiri
               key={s.id}
               testID={`magaza-h2o-${i}`}
-              ad={`${miktarBicimi(s.amount)} H2O`}
+              ad={`${miktarBicimi(s.amount, magazaDili())} H2O`}
               fiyat={fiyat(s)}
               sikke={Math.min(i, 2)}
               renk={r.veri}

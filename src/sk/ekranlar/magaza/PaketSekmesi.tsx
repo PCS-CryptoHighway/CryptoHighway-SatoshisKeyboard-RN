@@ -22,7 +22,7 @@ import { StyleSheet, View } from 'react-native';
 import { useIAPController, type IAPOutcome } from '../../../hook/iap/useIAPController';
 import { purchase } from '../../../services/caravan/caravan.service';
 import { useTema } from '../../tema';
-import { mT } from './dil';
+import { magazaDili, mT } from './dil';
 import { MIkon } from './ikonlar';
 import { MDugme, MDurumSatiri, MHediyeSeridi, MMagazaHazirDegil, MPaketSatiri, MYazi } from './bilesenler';
 import {
@@ -145,7 +145,7 @@ export const PaketSekmesi: React.FC = () => {
             testID="magaza-baslangic-teslim"
             baslik={mT('purchase.starter.delivered.title')}
             alt={mT('purchase.starter.delivered.sub')}
-            satir={paketIcerikSatiri(baslangic.gold, baslangic.itemsJson)}
+            satir={paketIcerikSatiri(baslangic.gold, baslangic.itemsJson, magazaDili())}
           />
         ) : null}
       </View>
@@ -259,7 +259,7 @@ const KurucuKarti: React.FC<{
       </View>
       <MYazi renk={alfa(r.metin, 0.6)} inter={[12, 'regular']}>{pack.description ?? mT('purchase.founder.blurb')}</MYazi>
       <View style={styles.dikey8}>
-        {pack.gold > 0 ? <MPaketSatiri metin={`${miktarBicimi(pack.gold)} Gold`} renk={r.brandAmber} /> : null}
+        {pack.gold > 0 ? <MPaketSatiri metin={`${miktarBicimi(pack.gold, magazaDili())} Gold`} renk={r.brandAmber} /> : null}
         {paketIcerigi(pack.items).map(i => (
           <MPaketSatiri key={i.itemCode} metin={esyaSatiri(i)} renk={r.brandCyan} />
         ))}
@@ -298,7 +298,7 @@ const DinamikKart: React.FC<{
   onAl: () => void;
 }> = ({ paket, fiyat, sahip, bekliyor, mesgul, teslim, onAl }) => {
   const r = useTema().renk;
-  const icerik = paketIcerikSatiri(paket.gold, paket.itemsJson);
+  const icerik = paketIcerikSatiri(paket.gold, paket.itemsJson, magazaDili());
   return (
     <View testID={`magaza-paket-${paket.key}`} style={[styles.kart, { borderColor: alfa(r.brandCyan, 0.2) }]}>
       <View style={styles.satirArasi}>
@@ -309,7 +309,7 @@ const DinamikKart: React.FC<{
       </View>
       {paket.description ? <MYazi renk={alfa(r.metin, 0.6)} inter={[12, 'regular']}>{paket.description}</MYazi> : null}
       <View style={styles.dikey8}>
-        {paket.gold > 0 ? <MPaketSatiri metin={`${miktarBicimi(paket.gold)} Gold`} renk={r.brandAmber} /> : null}
+        {paket.gold > 0 ? <MPaketSatiri metin={`${miktarBicimi(paket.gold, magazaDili())} Gold`} renk={r.brandAmber} /> : null}
         {paketIcerigi(paket.itemsJson).map(i => (
           <MPaketSatiri key={i.itemCode} metin={esyaSatiri(i)} renk={r.brandCyan} />
         ))}

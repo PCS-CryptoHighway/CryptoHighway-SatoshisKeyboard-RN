@@ -16,7 +16,7 @@ import { useSubscriptionController } from '../../../hook/subscription/useSubscri
 import { useTema } from '../../tema';
 import { his } from '../../kabuk/his';
 import { yolYurut } from '../../kabuk/yol';
-import { mT } from './dil';
+import { magazaDili, mT } from './dil';
 import { MIkon } from './ikonlar';
 import {
   MBolumEtiketi,
@@ -267,7 +267,7 @@ const YolAndi: React.FC = () => {
           <MYazi renk={alfa(vurgu, 0.85)} rol="satir">{mT('purchase.orders.notAlone')}</MYazi>
           {uyeler && uyeler > 0 ? (
             <MYazi renk={alfa(r.metin, 0.82)} inter={[11, 'semibold']}>
-              {mT('purchase.orders.stand', kisaSayi(uyeler), halkUst(ben.order))}
+              {mT('purchase.orders.stand', kisaSayi(uyeler, magazaDili()), halkUst(ben.order))}
             </MYazi>
           ) : null}
           {lider ? (
