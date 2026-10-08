@@ -110,8 +110,20 @@ describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () =
     expect(m).toContain('4');
     expect(m).toContain('50');
     expect(m.join('\n')).not.toMatch(/Idle reset|P1X/);
-    const kapali = ag.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityState?.disabled === true);
+    // ⚡ gerçekten kapalı (yalnız erişilebilirlik bayrağı değil): dokunuş sunucuya gitmez.
+    const giden: string[] = [];
+    useLFAStore.getState().bagla(a => giden.push(a));
+    // İç düğümler (Animated.View) rolü miras alır; `disabled` yalnız dokunulabilir sarmalayıcıda.
+    const kapali = ag.root.findAll(
+      n => n.props.accessibilityRole === 'button' && n.props.accessibilityState?.disabled === true && 'disabled' in n.props,
+    );
     expect(kapali.length).toBeGreaterThan(0);
+    expect(kapali.every(n => n.props.disabled === true)).toBe(true);
+    await act(async () => {
+      kapali.forEach(n => n.props.onPress?.());
+    });
+    expect(giden).toEqual([]); // store kapısı da kapalı
+    useLFAStore.getState().bagla(null);
   });
   it('TR', async () => {
     await dil('tr');
