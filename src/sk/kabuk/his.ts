@@ -3,16 +3,11 @@
  * Kural iOS'unki: dokunuş `.light`, dünya değişimi `.medium`; fren yutunca
  * his YOK (Reader 2026-09-24). `uyari` = iOS `HapticManager.fire(.warning)`
  * (kapısı kapalı ray çipi, `SKRaySatiri.kapaliSoyle`).
+ *
+ * A-5: tek adaptöre (`fx.his`) devreder → iOS'taki gibi Ayarlar › "Haptic
+ * Feedback" (`hapticEnabled`) kapalıyken kabuğun HİÇBİR haptiği tetiklenmez
+ * (iOS `hapticFeedback` · `HapticManager.fire` · `SFXManager.haptic` aynı guard).
  */
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { fx } from '../fx/fx';
 
-const AYAR = { enableVibrateFallback: true, ignoreAndroidSystemSettings: false };
-
-export const his = (tur: 'light' | 'medium' | 'uyari' = 'medium') => {
-  try {
-    ReactNativeHapticFeedback.trigger(
-      tur === 'uyari' ? 'notificationWarning' : tur === 'light' ? 'impactLight' : 'impactMedium',
-      AYAR,
-    );
-  } catch {}
-};
+export const his = (tur: 'light' | 'medium' | 'uyari' = 'medium') => fx.his(tur);

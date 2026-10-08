@@ -15,10 +15,14 @@ import { EkranKabugu } from '../../src/sk/ekranlar/ilerleme/ortak';
 import { useTorenKuyrugu } from '../../src/sk/ekranlar/ilerleme/durum';
 import { SkTorenHost } from '../../src/sk/toren/SkTorenHost';
 
-beforeEach(() => useTorenKuyrugu.setState({ kuyruk: [], kureselHost: 0 }));
+beforeEach(() => {
+  jest.useFakeTimers();
+  useTorenKuyrugu.setState({ kuyruk: [], kureselHost: 0 });
+});
+afterEach(() => jest.useRealTimers());
 
 const say = (a: ReactTestRenderer.ReactTestRenderer) =>
-  a.root.findAll(n => n.props.testID === 'ilerleme-toren-baslik' && typeof n.type === 'string').length;
+  a.root.findAll(n => n.props?.testID === 'ilerleme-toren-baslik' && typeof n.type === 'string').length;
 const ekle = () =>
   useTorenKuyrugu.getState().ekle({ id: 'x', ust: 'U', baslik: 'B', aciklama: 'A', kilometreTasi: false, renk: { rol: 'vurgu' } });
 

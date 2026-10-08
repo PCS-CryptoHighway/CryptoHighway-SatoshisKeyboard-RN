@@ -1694,6 +1694,13 @@
     "claim": {
       "failTitle": "The ledger didn't answer",
       "failBody": "Your reward stands untouched — the claim holds. Try again in a moment."
+    },
+    "dailyOpsCleared": "Daily Quests Cleared",
+    "cer": {
+      "header": "◇  DAILY QUESTS CLEARED  ◇",
+      "voice": {
+        "none": "Every daily quest complete. The chain holds."
+      }
     }
   },
   "ilerleme.streak.etiket": "DAILY STREAK",

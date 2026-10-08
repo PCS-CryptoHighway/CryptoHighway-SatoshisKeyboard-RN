@@ -10,13 +10,13 @@ import React, { createContext, useContext } from 'react';
 import { type StyleProp, type TextProps, type TextStyle } from 'react-native';
 import { Text } from '../harf/Metin';
 import Svg, { Path } from 'react-native-svg';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { useTema, type Rdl } from '../tema';
 import type { SkYaziRolu } from '../tema';
 import type { PaketNadirligi } from './sozlesme';
 import { paketDeposu, type PaketServisi } from './servis';
+import { fx } from '../fx/fx';
 
 // ── Yazı ─────────────────────────────────────────────────────────────────
 
@@ -89,17 +89,9 @@ export const PaketIkon: React.FC<{ ad: string; boy: number; renk: string }> = ({
 
 /**
  * Kabuğun `his()`i yalnız light/medium taşır; sandığın sonucu iOS'ta epic ve
- * relic için `.heavy`. Seçenekler kabuğunkiyle aynı (`his.ts`).
+ * relic için `.heavy`. A-5: tek adaptöre (`fx.his`) devreder → `hapticEnabled`a uyar.
  */
-const AYAR = { enableVibrateFallback: true, ignoreAndroidSystemSettings: false };
-export const paketHissi = (tur: 'light' | 'medium' | 'heavy') => {
-  try {
-    ReactNativeHapticFeedback.trigger(
-      tur === 'light' ? 'impactLight' : tur === 'medium' ? 'impactMedium' : 'impactHeavy',
-      AYAR,
-    );
-  } catch {}
-};
+export const paketHissi = (tur: 'light' | 'medium' | 'heavy') => fx.his(tur);
 
 // ── Depo bağlamı (test kendi deposunu verir) ─────────────────────────────
 

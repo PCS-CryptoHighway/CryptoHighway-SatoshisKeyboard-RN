@@ -1694,6 +1694,13 @@
     "claim": {
       "failTitle": "Defter cevap vermedi",
       "failBody": "Ödülün olduğu yerde duruyor — hak kaybolmadı. Az sonra yeniden dene."
+    },
+    "dailyOpsCleared": "Günlük Görevler Tamamlandı",
+    "cer": {
+      "header": "◇  GÜNLÜK GÖREVLER TAMAM  ◇",
+      "voice": {
+        "none": "Bütün günlük görevler tamam. Zincir tutuyor."
+      }
     }
   },
   "ilerleme.streak.etiket": "DAILY STREAK",

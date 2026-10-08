@@ -5,8 +5,8 @@
  *   `useOdulDurumu`    ← RewardViewModel
  *   `useSezonDurumu`   ← HighwayPassViewModel.shared.available (30 sn bayatlık)
  *   `useTallyDurumu`   ← TallyViewModel
- *   `useTorenKuyrugu`  ← AchievementCelebrationHost'un TEK kuyruğu (bu dilimin
- *                        ekranlarında çizilir; global host RN'de yok — DURUM)
+ *   `useTorenKuyrugu`  ← AchievementCelebrationHost'un TEK kuyruğu (küresel
+ *                        `SkTorenHost` çizer; host yokken bu dilimin ekranları)
  *
  * Kural: okunamayan şey `undefined` kalır ve ekran "okunamadı" der; sıfır
  * basılmaz. Her `oku` yarışa dayanıklıdır: geç dönen eski yanıt yenisini ezmez.
@@ -60,17 +60,26 @@ export type Toren = {
 
 type TorenKuyrugu = {
   kuyruk: Toren[];
+  /** Takılı küresel host sayısı (`SkTorenHost`). > 0 iken ekran içi katmanlar çizmez. */
+  kureselHost: number;
   ekle: (t: Toren) => void;
   kapat: () => void;
+  /** Host takılınca çağırır; dönen fonksiyon sökülürken kaydı düşürür. */
+  kureselHostTak: () => () => void;
 };
 
 export const useTorenKuyrugu = create<TorenKuyrugu>((set, get) => ({
   kuyruk: [],
+  kureselHost: 0,
   ekle: tor => {
     if (get().kuyruk.some(x => x.id === tor.id)) return;
     set({ kuyruk: [...get().kuyruk, tor] });
   },
   kapat: () => set({ kuyruk: get().kuyruk.slice(1) }),
+  kureselHostTak: () => {
+    set({ kureselHost: get().kureselHost + 1 });
+    return () => set({ kureselHost: Math.max(0, get().kureselHost - 1) });
+  },
 }));
 
 /**

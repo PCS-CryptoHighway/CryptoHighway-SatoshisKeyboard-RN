@@ -6,6 +6,7 @@ import {
 import RootNavigator from './RootNavigator';
 import AppProvider from '../providers/AppProvider';
 import { SheetHost } from '../components/Sheet';
+import { SkTorenHost } from '../sk/toren/SkTorenHost';
 import { WebSocketProvider } from '../providers/WebSocketProvider/WebSocketProvider';
 import { NetworkBarrier } from '../components/NetworkBarrier';
 import { useSocketToken } from '../hook/useSocketToken';
@@ -133,6 +134,8 @@ export default function AppNavigator() {
           <Sidebar />
         </NavigationContainer>
         <SheetHost />
+        {/* Tek küresel tören host'u (iOS AchievementCelebrationHost) — sheet'lerin üstünde. */}
+        <SkTorenHost />
         <ConfettiOverlay />
       </WebSocketProvider>
     </AppProvider>

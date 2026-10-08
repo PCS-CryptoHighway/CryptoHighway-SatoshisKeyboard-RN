@@ -34,6 +34,7 @@ import i18next from 'i18next';
 import { useTema, type Tema } from '../../tema';
 import type { SkYaziRolu } from '../../tema';
 import { his } from '../../kabuk/his';
+import { fx } from '../../fx/fx';
 import { IlerlemeIkon } from './ikon';
 import { KADEME_AKSANI, seriKademesi, type SeriKademesi } from './kurallar';
 import { useTorenKuyrugu, type Toren } from './durum';
@@ -370,8 +371,10 @@ export const EkranKabugu: React.FC<{
   const t = useTema();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  // Tören TEK yerde çizilir: yığında iki ilerleme ekranı varsa yalnız ÖNDEKİ.
+  // Tören TEK yerde çizilir: küresel `SkTorenHost` takılıysa O çizer; değilse
+  // (yalnız ekran testleri) yığında iki ilerleme ekranı varsa yalnız ÖNDEKİ.
   const odakta = useIsFocused();
+  const kureselHost = useTorenKuyrugu(s => s.kureselHost > 0);
   const ustPay = gomulu ? 0 : insets.top;
   return (
     <View testID={testID} style={[stiller.ekran, { backgroundColor: t.renk.derinlik, paddingTop: ustPay }]}>
@@ -405,7 +408,7 @@ export const EkranKabugu: React.FC<{
       >
         {children}
       </ScrollView>
-      {odakta ? <TorenKatmani /> : null}
+      {odakta && !kureselHost ? <TorenKatmani /> : null}
     </View>
   );
 };
@@ -414,6 +417,20 @@ export const EkranKabugu: React.FC<{
 
 export const TOREN_SURESI_MS = 3500;
 export const TAS_SURESI_MS = 5000;
+
+/**
+ * iOS `AchievementCelebrationHost.present` sesi + haptiği (kimlik sting'i RN'de
+ * yok → iOS'un "worn yoksa" dalı): normal `play(.rare, haptic: .successPop)`;
+ * kilometre taşı `play(.rare, haptic: .heavy)` + 0,35 sn sonra `playEnhanced(.win)`.
+ */
+const torenSesi = (tas: boolean) => {
+  if (!tas) {
+    fx.sistem('rare', 'success');
+    return;
+  }
+  fx.sistem('rare', 'heavy');
+  setTimeout(() => fx.eylem('win'), 350);
+};
 
 /** Gösterildi kancası tören başına BİR kez (katman yeniden kurulsa da). */
 const gosterilenler = new Set<string>();
@@ -427,7 +444,7 @@ export const TorenKatmani: React.FC = () => {
     if (!gosterilenler.has(tepe.id)) {
       gosterilenler.add(tepe.id);
       tepe.gosterildi?.();
-      his('medium');
+      torenSesi(tepe.kilometreTasi);
     }
     const z = setTimeout(kapat, tepe.kilometreTasi ? TAS_SURESI_MS : TOREN_SURESI_MS);
     return () => clearTimeout(z);

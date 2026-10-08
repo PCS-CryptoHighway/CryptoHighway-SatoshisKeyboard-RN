@@ -12,12 +12,22 @@
  *    `react-native-svg` katmanı, `requestAnimationFrame` ile YALNIZ havuz
  *    doluyken akar (`SkParcacikKatmani`). Skia gelirse yalnız çizici değişir.
  *  · Ses: **YOK**. RN'de sentez/örnek çalan kütüphane yok (A-5 `audio-api`
- *    ölçümü bekliyor). Sessiz adaptör çağrıyı düşürmez, SAYAR (`sesGunlugu`):
- *    iOS'un çaldığı her an Android'de de aynı yerde çağrılır, test bunu ölçer.
- *    Oyuncu bugün ses DUYMAZ — rapor bunu "ölçülemedi/yok" diye yazar.
+ *    ölçümü bekliyor). Sessiz adaptör çağrıyı düşürmez, SAYAR (`sesGunlugu`,
+ *    `eylemGunlugu`): iOS'un çaldığı her an Android'de de aynı yerde çağrılır,
+ *    test bunu ölçer. Oyuncu bugün ses DUYMAZ — rapor bunu "yok" diye yazar.
+ *
+ * ═══ A-5 · iOS `SFXManager` ROLLERİ (e1f33f22) ═══
+ *  · `fx.eylem(ActionSound, his?)` = `playEnhanced(_:haptic:)` (yeni yüzey sesi)
+ *  · `fx.sistem(SFX, his?)`        = `play(_:haptic:)` / `playEnhanced(SFX)`
+ *  · `fx.his(HapticEvent)`         = `haptic(_:)` — altı olay birebir
+ *  · AYAR: her çağrı ateşleme anında `sfxEnabled` / `hapticEnabled`ı okur
+ *    (`ayar.ts`); kapı ADAPTÖRÜN ÖNÜNDE durur, adaptör değişse de kalır.
+ *    Kabuk `his()` ve paket `paketHissi()` buraya devreder — `src/sk` altında
+ *    haptik kütüphanesini yalnız bu dosya içe aktarır (`toren_ses` nöbeti T4).
  */
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { havuz, type ParcacikTuru } from './parcacik';
+import { geriBildirimAyari } from './ayar';
 
 /** iOS `SKSes` — sentez kiti adları birebir. */
 export type SesTuru =
@@ -26,12 +36,29 @@ export type SesTuru =
 
 export type SesSecenegi = { kazanc?: number; perde?: number };
 
-export type SesAdaptoru = { ad: string; hazirla: () => void; cal: (tur: SesTuru, s: SesSecenegi) => void };
-export type HisTuru = 'light' | 'medium' | 'success';
+/** iOS `ActionSound` (kimlik sting'leri hariç — RN'de kuşanma sistemi yok). */
+export type EylemSesi =
+  | 'buy' | 'sell' | 'win' | 'loss' | 'tradeOpen' | 'attack' | 'harvest' | 'select' | 'tab'
+  | 'action' | 'equip' | 'unequip' | 'login' | 'error' | 'mantra' | 'step' | 'lfaHit' | 'lfaDash'
+  | 'equipParagon' | 'equipAncient' | 'equipPrimal';
+/** iOS `SFX` (sistem sesi ailesi). */
+export type SistemSesi = 'tap' | 'combo' | 'success' | 'rare' | 'error' | 'dismiss';
+export type SesAilesi = 'eylem' | 'sistem';
+
+export type SesAdaptoru = {
+  ad: string;
+  hazirla: () => void;
+  cal: (tur: SesTuru, s: SesSecenegi) => void;
+  /** iOS `playEnhanced(ActionSound)` · `play(SFX)`. */
+  calEylem: (aile: SesAilesi, ses: EylemSesi | SistemSesi) => void;
+};
+/** iOS `HapticEvent` birebir: light · medium · heavy · successPop · warning · selectionChange. */
+export type HisTuru = 'light' | 'medium' | 'heavy' | 'success' | 'uyari' | 'secim';
 export type HisAdaptoru = { ad: string; tetikle: (tur: HisTuru) => void };
 
 /** Son çağrılar (en çok 64) — sessiz adaptörün dürüst kaydı ve testlerin ölçüsü. */
 export const sesGunlugu: Array<{ tur: SesTuru; kazanc: number; perde: number }> = [];
+export const eylemGunlugu: Array<{ aile: SesAilesi; ses: EylemSesi | SistemSesi }> = [];
 
 export const SESSIZ: SesAdaptoru = {
   ad: 'sessiz (A-5 kararı bekleniyor)',
@@ -40,17 +67,28 @@ export const SESSIZ: SesAdaptoru = {
     sesGunlugu.push({ tur, kazanc: s.kazanc ?? 1, perde: s.perde ?? 1 });
     if (sesGunlugu.length > 64) sesGunlugu.shift();
   },
+  calEylem: (aile, ses) => {
+    eylemGunlugu.push({ aile, ses });
+    if (eylemGunlugu.length > 64) eylemGunlugu.shift();
+  },
 };
+
+/** iOS `UIImpactFeedbackGenerator` · `UINotificationFeedbackGenerator` · `UISelectionFeedbackGenerator`. */
+const HAPTIK_TURU = {
+  light: 'impactLight',
+  medium: 'impactMedium',
+  heavy: 'impactHeavy',
+  success: 'notificationSuccess',
+  uyari: 'notificationWarning',
+  secim: 'selection',
+} as const;
 
 const HAPTIK_AYAR = { enableVibrateFallback: true, ignoreAndroidSystemSettings: false };
 export const HAPTIK: HisAdaptoru = {
   ad: 'react-native-haptic-feedback',
   tetikle: tur => {
     try {
-      ReactNativeHapticFeedback.trigger(
-        tur === 'light' ? 'impactLight' : tur === 'success' ? 'notificationSuccess' : 'impactMedium',
-        HAPTIK_AYAR,
-      );
+      ReactNativeHapticFeedback.trigger(HAPTIK_TURU[tur], HAPTIK_AYAR);
     } catch {}
   },
 };
@@ -64,10 +102,25 @@ export const adaptorleriKur = (a: { ses?: SesAdaptoru; his?: HisAdaptoru }) => {
   if (a.his) his = a.his;
 };
 
+/** iOS `haptic(_:)` — `hapticEnabled` kapalıysa hiçbir şey. */
+const hisCal = (tur: HisTuru) => {
+  if (geriBildirimAyari().his) his.tetikle(tur);
+};
+/** iOS `playEnhanced` / `play` — `sfxEnabled` kapalıysa ses düşer, haptik sürer. */
+const sesCal = (aile: SesAilesi, s: EylemSesi | SistemSesi, h?: HisTuru) => {
+  if (geriBildirimAyari().ses) ses.calEylem(aile, s);
+  if (h) hisCal(h);
+};
+
 export const fx = {
   sesHazirla: () => ses.hazirla(),
-  ses: (tur: SesTuru, s: SesSecenegi = {}) => ses.cal(tur, s),
-  his: (tur: HisTuru = 'light') => his.tetikle(tur),
+  // iOS `SKSesCalar`: sentez kiti de `sfxEnabled`a uyar ("iki ayrı ses kapalı olmaz").
+  ses: (tur: SesTuru, s: SesSecenegi = {}) => {
+    if (geriBildirimAyari().ses) ses.cal(tur, s);
+  },
+  his: (tur: HisTuru = 'light') => hisCal(tur),
+  eylem: (s: EylemSesi, h?: HisTuru) => sesCal('eylem', s, h),
+  sistem: (s: SistemSesi, h?: HisTuru) => sesCal('sistem', s, h),
   /** Prototipin `emit(kind, x, y, count, power)`i — `nokta` pencere koordinatı. */
   yay: (tur: ParcacikTuru, nokta: { x: number; y: number }, sayi: number, guc: number) =>
     havuz.yay(tur, nokta.x, nokta.y, sayi, guc),

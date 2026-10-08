@@ -76,7 +76,8 @@ const OdulDuvari: React.FC<{ r: RenkFn }> = ({ r }) => {
       testID="sk-odul-duvari-quests"
       accessibilityRole="button"
       onPress={() => {
-        fx.his('medium');
+        // iOS `SKOdulDuvari`: `hapticFeedback()` = `.light`.
+        fx.his('light');
         ac();
       }}
       style={({ pressed }) => [s.duvar, { borderColor: amber, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
@@ -168,7 +169,8 @@ const SatirSagi: React.FC<{ q: QuestEntry; home: QuestHome; r: RenkFn }> = ({ q,
         accessibilityRole="button"
         disabled={claimingCode !== undefined}
         onPress={() => {
-          fx.his('medium');
+          // iOS `hapticFeedback()` = `.light` (varsayılan stil).
+          fx.his('light');
           claim(q.code).catch(() => undefined);
         }}
         style={({ pressed }) => [s.claim, { backgroundColor: gold, transform: [{ scale: pressed ? 0.96 : 1 }] }]}
@@ -194,7 +196,8 @@ const SatirSagi: React.FC<{ q: QuestEntry; home: QuestHome; r: RenkFn }> = ({ q,
           testID={`quest-go-${q.code}`}
           accessibilityRole="button"
           onPress={() => {
-            fx.his('light');
+            // iOS `SFXManager.playEnhanced(.select, haptic: .selectionChange)` (A-5).
+            fx.eylem('select', 'secim');
             yolYurut(hedef, navigation as never);
           }}
           style={({ pressed }) => [s.go, { borderColor: r('vurgu', K.cyan40, 0.35), transform: [{ scale: pressed ? 0.96 : 1 }] }]}
