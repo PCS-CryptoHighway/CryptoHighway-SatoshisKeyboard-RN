@@ -41,6 +41,7 @@ import { rotalar as sefer } from './sefer/rotalar';
 import { rotalar as rehber } from './rehber/rotalar';
 import { rotalar as paket } from './paket/rotalar';
 import { rotalar as piyasa } from './piyasa/rotalar';
+import { rotalar as gorev } from './gorev/rotalar';
 
 export type SkGrupEkrani = {
   /** Yığın rota adı: bütün SK yığınlarında tek. Öneri `Sk<Grup><Ekran>` (ör. `SkSosyalWorldChat`). */
@@ -74,7 +75,7 @@ export type SkChRotasi = (typeof SK_CH_ROTALARI)[number];
 /** Grup ekranının alamayacağı adlar: kök + CH ekranları + boş kök. */
 export const SK_KABUK_ROTALARI: readonly string[] = [SK_KOK_ROTASI, ...SK_CH_ROTALARI, BOS_KOK_ROTASI];
 
-/** A-14…A-25. Her satır bir dilimin klasörü; satırlar A-13'te yazıldı. */
+/** A-14…A-25 (+ A-26 görev). Her satır bir dilimin klasörü; satırlar A-13'te yazıldı. */
 export const skGruplari = (): Readonly<Record<string, SkGrupRotalari>> => ({
   sosyal,     // A-14
   ayarlar,    // A-15
@@ -88,6 +89,7 @@ export const skGruplari = (): Readonly<Record<string, SkGrupRotalari>> => ({
   rehber,     // A-23
   paket,      // A-24
   piyasa,     // A-25
+  gorev,      // A-26 · DAILY QUESTS (kuyruk a8; iOS 9c31896f kapılı yol)
 });
 
 /** Bütün grupların ekranları, kayıt sırasıyla (`SkNavigator` döngüsü). */

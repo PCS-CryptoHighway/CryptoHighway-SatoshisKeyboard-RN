@@ -91,8 +91,9 @@ export const YOL_TABANI: Tablo = {
   // M1-E · E-2: TRUE MIND iOS'ta Activity'nin `TrueMindCard` çıpası; RN Activity'de o kart yok.
   trueMind:       { bos: 'RN 1.3: Activity ekranında TRUE MIND kartı yok (iOS: Activity çıpası)' },
   // D-a (iOS 58be9bb5, KARAR 65 c): çekmece "STREAK & QUESTS" ikiye — STREAK → streakHub ·
-  // DAILY QUESTS → iOS'ta Activity'nin `QuestStripView` çıpası ("quests"); RN Activity'de görev şeridi yok
-  // (DENETİM-KUYRUK-UCLU a8, ayrı dilim). TRUE MIND deseni: dürüst boş kök, Activity'ye sapma yok.
+  // DAILY QUESTS → iOS'ta Activity'nin `QuestStripView` çıpası ("quests"). Kuyruk a8: RN Activity'de
+  // şerit doğdu; yolu A-26 `ekranlar/gorev/rotalar.ts` sunucu kapısıyla açar (iOS 9c31896f, KARAR 61).
+  // Bu TABAN kaydı yedektir: grup dosyası geri alınırsa yol yine dürüst boş köke döner (A-13).
   dailyQuests:    { bos: 'RN 1.3: Activity ekranında DAILY QUESTS şeridi yok (iOS: Activity çıpası)' },
   // K6 Train (iOS sk-k6-birlesim-6): Train · Lessons rayının dört çipi `henuzYok`tan yola geçti
   // (LESSONS · PATHS · MASTERCLASS · PROGRESS); RN'de Train ekranları yok → dürüst boş kök.

@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { View, Image, Text, ScrollView } from 'react-native';
+import { useRoute } from '@react-navigation/native';
 import { ekranStili, useRenk, useSkIcinde } from '../../sk/ekran/tema';
 import { skDunyayaGec } from '../../sk/ekran/gezinme';
 import { K } from '../../sk/ekran/klasik';
@@ -22,6 +24,8 @@ import CryptoMarketCard from './components/CryptoMarketCard';
 import { MODULE_REGISTRY } from '../../store/moduleStore';
 import { useTerminalStore } from '../TerminalScreen/store/terminalStore';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
+import QuestStrip from './components/QuestStrip';
+import { QUEST_CIPASI } from '../../store/questStore';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
@@ -31,7 +35,16 @@ const ActivityScreen: React.FC = () => {
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
   // SK: "Signal'i/Market'i aç" niyeti DÜNYA değişimidir (iOS #42), aynı yığına itme değil.
   const sk = useSkIcinde();
-
+  // SK çekmecesi DAILY QUESTS (iOS `SKYol.dailyQuests` → `activityCipasi = "quests"`):
+  // çıpa paramı gelince şeridin yerine kay, sonra çıpayı tüket (iOS `durum.activityCipasi = nil`).
+  const cipa = (useRoute().params as { cipa?: string } | undefined)?.cipa;
+  const kaydirma = useRef<ScrollView>(null);
+  const [seritY, setSeritY] = useState<number | null>(null);
+  useEffect(() => {
+    if (cipa !== QUEST_CIPASI || seritY === null) return;
+    kaydirma.current?.scrollTo({ y: seritY, animated: true });
+    (navigation as unknown as { setParams: (p: object) => void }).setParams({ cipa: undefined });
+  }, [cipa, seritY, navigation]);
 
   const handleOpenSignal = () => {
     const config = MODULE_REGISTRY.Signal;
@@ -82,6 +95,7 @@ const ActivityScreen: React.FC = () => {
         resizeMode="cover"
       />
       <ScrollView
+        ref={kaydirma}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: verticalScale(100) }}
       >
@@ -90,6 +104,11 @@ const ActivityScreen: React.FC = () => {
         <Spacer height={verticalScale(36)} />
         <PnlStats />
         <Spacer height={verticalScale(12)} />
+        {/* DAILY QUESTS (iOS `QuestStripView`, Daily Return'ün hemen ardı; RN'de Daily Return kartı yok).
+            Kapalıyken sıfır iz: alt boşluk şeridin içinde. Çıpa "quests" = bu sarmalayıcı. */}
+        <View testID="activity-quest-cipasi" onLayout={e => setSeritY(e.nativeEvent.layout.y)}>
+          <QuestStrip />
+        </View>
         <LfaCard />
         <Spacer height={verticalScale(12)} />
         {/* LFA Experience Selector */}

@@ -6,7 +6,7 @@
  * (POST → kutlama → yeniden okuma), hata dalları, EN + TR metinleri, DAILY QUESTS yolu.
  */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
 
 type Yanit = { data?: unknown; error?: { status?: number; message: string; code?: string } };
 const mockYanitlar: Record<string, Yanit | ((govde?: unknown) => Yanit)> = {};
@@ -211,7 +211,7 @@ describe('görevler', () => {
     expect(metinler(a)).toContain('DONE');
     expect(var_(a, 'quest-bitti-Q1')).toBe(true);
 
-    useQuestDurumu.setState({ home: undefined, sonOkuma: undefined });
+    act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
     mockYanitlar['GET /quests/home'] = {
       data: EV({ quests: [GOREV({ claimed: true, completed: true, progress: 5 }), GOREV({ code: 'Q2', claimed: true, completed: true })] }),
     };
@@ -238,7 +238,7 @@ describe('görevler', () => {
   it('rewardEligible yoksa (eski sunucu) açık sayılır; hepsi alındıysa duvar çizilmez', async () => {
     mockYanitlar['GET /quests/home'] = { data: EV({ quests: UC }) };
     expect(var_(await kur(), 'quest-claim-Q2')).toBe(true);
-    useQuestDurumu.setState({ home: undefined, sonOkuma: undefined });
+    act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
     mockYanitlar['GET /quests/home'] = { data: EV({ rewardEligible: false, quests: [GOREV({ claimed: true, completed: true })] }) };
     expect(var_(await kur(), 'sk-odul-duvari-quests')).toBe(false);
   });
@@ -335,7 +335,7 @@ describe('TR', () => {
     const m = metinler(await kur());
     expect(m).toContain("Bugün görev yok — tahta 00:00 UTC'de yeniden açılır.");
     expect(m).toContain('SONRAKİ');
-    useQuestDurumu.setState({ home: undefined, sonOkuma: undefined });
+    act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
     mockYanitlar['GET /quests/home'] = { data: EV({ quests: [GOREV({ claimed: true, completed: true })] }) };
     const m2 = metinler(await kur());
     expect(m2).toContain('✓ TAMAMLANDI');
@@ -374,4 +374,3 @@ describe('DAILY QUESTS yolu (iOS SKYol.dailyQuests + KARAR 61 kapısı)', () => 
   });
 });
 
-void View;

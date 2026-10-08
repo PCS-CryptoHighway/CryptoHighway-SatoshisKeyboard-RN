@@ -4,7 +4,7 @@
  * kapalıyken sıfır iz (Classic'te de, SK'de de aynı ekran). Yan kartlar yer tutucu.
  */
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 
 type Yanit = { data?: unknown; error?: { status?: number; message: string } };
 const mockYanitlar: Record<string, Yanit> = {};
@@ -123,5 +123,3 @@ it('çıpa "quests" → şeridin y\'sine kayar ve çıpayı tüketir; çıpasız
   expect(mockSetParams).toHaveBeenCalledWith({ cipa: undefined });
 });
 
-void ScrollView;
-void View;

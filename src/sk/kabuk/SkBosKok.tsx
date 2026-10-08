@@ -66,15 +66,21 @@ type Props = {
   /** Dünya içinde çizilirken kaydırma kanalı o dünyanınki (üst cam içerikle kayar). */
   dunya?: SkDunyaAdi;
   altPay?: number;
+  /**
+   * Sunucu kapısı kapalı (iOS `SKCipKapisi` · KARAR 61): yol Android'de ekranlı olsa
+   * da bu sunucuda AÇIK DEĞİL → aynı kök `kapali` hâliyle ("NOT OPEN ON THIS SERVER").
+   * Kapı varışta okunur (ör. `ekranlar/gorev/rotalar.ts` › `dailyQuests`).
+   */
+  durum?: SkBosKokDurumu;
 };
 
-/** Yolun boş kökü: kart + kaydırma bağlamı. Tanımı yoksa hiçbir şey çizmez (test sayar). */
-export const SkBosKok: React.FC<Props> = ({ yol, dunya, altPay = 0 }) => {
+/** Yolun boş kökü: kart + kaydırma bağlamı. Tanımı yoksa (ve kapı kapalı değilse) hiçbir şey çizmez (test sayar). */
+export const SkBosKok: React.FC<Props> = ({ yol, dunya, altPay = 0, durum }) => {
   const r = rdl();
   const tanim = bosKok(yol);
   const ad = yolAdi(yol);
   const kaydirma = useSkKaydirma(dunya ?? 'terminal');
-  if (!tanim || !ad) return null;
+  if ((!tanim && durum !== 'kapali') || !ad) return null;
   return (
     <ScrollView
       testID={`sk-bos-kok-${yol}`}
@@ -82,7 +88,7 @@ export const SkBosKok: React.FC<Props> = ({ yol, dunya, altPay = 0 }) => {
       style={{ backgroundColor: r.zemin }}
       contentContainerStyle={[styles.govde, { paddingBottom: 12 + altPay }]}
     >
-      <SkBosKokKarti baslik={ad.ad} dilAnahtari={ad.dilAnahtari} bilgi={tanim.bilgi} />
+      <SkBosKokKarti baslik={ad.ad} dilAnahtari={ad.dilAnahtari} bilgi={tanim?.bilgi} durum={durum} />
     </ScrollView>
   );
 };
@@ -92,7 +98,8 @@ export const SkBosKokEkrani: React.FC = () => {
   const r = rdl();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  const yol = (useRoute().params as { yol?: SkYol } | undefined)?.yol;
+  const p = useRoute().params as { yol?: SkYol; durum?: SkBosKokDurumu } | undefined;
+  const yol = p?.yol;
   const ad = yol ? yolAdi(yol) : undefined;
   return (
     <View style={[styles.ekran, { backgroundColor: r.zemin, paddingTop: insets.top }]}>
@@ -115,7 +122,7 @@ export const SkBosKokEkrani: React.FC = () => {
           <SkYazi rol="bolum" renk={r.metin} tekSatir style={styles.baslik}>{skT(ad.dilAnahtari, ad.ad)}</SkYazi>
         ) : null}
       </View>
-      {yol ? <SkBosKok yol={yol} /> : null}
+      {yol ? <SkBosKok yol={yol} durum={p?.durum} /> : null}
     </View>
   );
 };

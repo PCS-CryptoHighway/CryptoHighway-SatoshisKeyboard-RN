@@ -255,7 +255,8 @@
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
       "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyeniz yok. Sanal $ satılmaz, ücretsiz edinilir: hesabınızı bağlayın, Daily Streak'inizi sürdürün, Günlük Operasyon'u tamamlayın, LFA oynayın ya da sunulduğu yerde ödüllü reklam izleyin.",
-      "passiveNotOwned": "Bu eşya sende yok."
+      "passiveNotOwned": "Bu eşya sende yok.",
+      "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla."
     },
     "sk": {
       "notTransferable": "Klavyeler, Quantum Reforge Master ve kozmetikler envanterinde kalır: hediye edilemez, takas edilemez, satılamaz."
@@ -1407,6 +1408,10 @@
       "title": "Kripto Market",
       "description": "Canlı veri · Sanal $ — yalnızca oyun. Kaldıraçlı işlem yap ve piyasaya hakim ol.",
       "openPositions": "Açık Pozisyonlar:"
+    },
+    "quest": {
+      "dailyOps": "GÜNLÜK GÖREVLER",
+      "cleared": "✓ TAMAMLANDI"
     }
   },
   "limitOrder": {
@@ -1674,5 +1679,29 @@
     "explanationOne": "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
     "explanationOther": "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
     "confirm": "Evet, Tümünü Kapat"
+  },
+  "quest": {
+    "claimGold": "+%dg TOPLA",
+    "go": "GİT",
+    "strip": {
+      "next": {
+        "label": "SONRAKİ"
+      },
+      "empty": {
+        "body": "Bugün görev yok — tahta 00:00 UTC'de yeniden açılır."
+      }
+    },
+    "claim": {
+      "failTitle": "Defter cevap vermedi",
+      "failBody": "Ödülün olduğu yerde duruyor — hak kaybolmadı. Az sonra yeniden dene."
+    }
+  },
+  "etiket": {
+    "done": "BİTTİ"
+  },
+  "guest": {
+    "claim": {
+      "gateTitle": "Kayıt bir isim taşımalı"
+    }
   }
 }

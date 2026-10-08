@@ -57,7 +57,8 @@ import { useFlagsStore } from '../../src/store/flagsStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ray } from '../../src/sk/kabuk/sozlesme';
 import { cipCizilirMi } from '../../src/sk/kabuk/SkRaySatiri';
-import { bosKok } from '../../src/sk/kabuk/yol';
+import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
+import { useQuestDurumu } from '../../src/store/questStore';
 
 let son: ReactTestRenderer.ReactTestRenderer | undefined;
 const SES_12 = '12 day streak';
@@ -351,18 +352,36 @@ test('D-a çekmece metni: EN STREAK · DAILY QUESTS — TR STREAK · GÜNLÜK G�
   }
 });
 
-test('D-a çekmece varışı: DAILY QUESTS → dürüst boş kök (RN Activity\'de görev şeridi yok, DENETİM a8); STREAK → gerçek Streak Hub', async () => {
-  const r = await kur();
+test('D-a çekmece varışı: DAILY QUESTS → sunucu kapısı (iOS 9c31896f, KARAR 61): okunmamış/kapalı → dürüst KAPALI kök · açık → Activity "quests" çıpası; STREAK → gerçek Streak Hub', async () => {
+  // Kuyruk a8: RN Activity'de görev şeridi doğdu (`ekranlar/gorev/rotalar.ts`); eski "dürüst boş kök"
+  // (görev şeridi yok) hükmü bilerek değişti. Taban kaydı yerinde (eksiltme yok).
+  // `sonOkuma` taze: çekmece açılışındaki `fetchIfStale` bu testte ağa gitmez.
+  useQuestDurumu.setState({ home: undefined, sonOkuma: Date.now() });
+  let r = await kur();
   await bas(r, 'sk-cekmece-ac');
   await bas(r, 'sk-cekmece-DAILY QUESTS');
   await act(async () => { await new Promise(res => setTimeout(res, 250)); });
   expect(var_(r, 'sk-cekmece')).toBe(false);
   expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(true);
+  const durum = bul(r, 'sk-bos-kok-durum')[0].findAll(n => (n.type as unknown) === 'Text')
+    .map(n => [n.props.children].flat(5).filter(c => typeof c === 'string').join('')).join('');
+  expect(durum).toBe('NOT OPEN ON THIS SERVER');
   expect(var_(r, 'sk-bos-kok-geri')).toBe(true);
   await bas(r, 'sk-bos-kok-geri');
   expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(false);
+
+  act(() => useQuestDurumu.setState({ home: { available: true, serverNow: '2026-10-08T10:00:00.000Z', quests: [] }, sonOkuma: Date.now() }));
+  r = await kur();
+  await bas(r, 'sk-cekmece-ac');
+  await bas(r, 'sk-cekmece-DAILY QUESTS');
+  await act(async () => { await new Promise(res => setTimeout(res, 250)); });
+  expect(var_(r, 'sk-bos-kok-dailyQuests')).toBe(false);
+  expect(var_(r, 'ch-activity')).toBe(true);
+  act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
+
   // STREAK: A-18 ilerleme grubu `streakHub`u gerçek ekrana çevirdi → boş kök DEĞİL.
   expect(bosKok('streakHub')).toBeUndefined();
-  expect(bosKok('dailyQuests')?.bos).toContain('DAILY QUESTS');
-  expect(bosKok('dailyQuests')?.bos).toContain('Activity');
+  // DAILY QUESTS artık kayıtlı (gorev grubu); taban boş kökü yerinde: grup geri alınırsa yol oraya döner.
+  expect(bosKok('dailyQuests')).toBeUndefined();
+  expect((YOL_TABANI.dailyQuests as { bos: string }).bos).toContain('DAILY QUESTS');
 });

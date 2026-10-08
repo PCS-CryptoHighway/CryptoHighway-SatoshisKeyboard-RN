@@ -35,6 +35,7 @@ import {
 } from './sozlesme';
 import { yolYurut } from './yol';
 import { dunyaRotasi } from './SkAltNavigator';
+import { useQuestDurumu } from '../../store/questStore';
 
 export const CEKMECE_GENISLIGI = 300;
 const KAPANMA_ESIGI = 100;
@@ -84,6 +85,12 @@ export const SkCekmece: React.FC = () => {
     x.value = withSpring(acik ? 0 : -CEKMECE_GENISLIGI, HAREKET.panel);
     perde.value = withTiming(acik ? 1 : 0, { duration: HAREKET.reveal });
   }, [acik, x, perde]);
+
+  // iOS `SKKapiDurumu` çekmece açılınca kapıları tazeler (`fetchIfStale`): DAILY QUESTS
+  // satırının varışı (`ekranlar/gorev/rotalar.ts`) sunucunun `available`ını okur (KARAR 61).
+  useEffect(() => {
+    if (acik) useQuestDurumu.getState().fetchIfStale();
+  }, [acik]);
 
   const kapat = useCallback(() => kapatDurum(), [kapatDurum]);
 

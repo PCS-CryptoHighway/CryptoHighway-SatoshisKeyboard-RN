@@ -255,7 +255,8 @@
       "limitReached": "Limit reached. Please try again later.",
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
       "insufficientFundsUsd": "You don't have enough virtual $ to open this position. Virtual $ is never sold; it comes free: connect your account, keep your Daily Streak, complete the Daily Operation, play LFA, or watch a rewarded ad where offered.",
-      "passiveNotOwned": "You don't own this item."
+      "passiveNotOwned": "You don't own this item.",
+      "accountLinkRequired": "Guest records can play, not collect. Link your account to claim."
     },
     "sk": {
       "notTransferable": "Keyboards, Quantum Reforge Masters and cosmetics stay in your inventory: they can't be gifted, traded or sold."
@@ -1367,6 +1368,10 @@
       "title": "Crypto Market",
       "description": "Live Data · Virtual $ — gameplay only. Trade with leverage and master the market.",
       "openPositions": "Open Positions:"
+    },
+    "quest": {
+      "dailyOps": "DAILY QUESTS",
+      "cleared": "✓ CLEARED"
     }
   },
   "earlyBird": {
@@ -1674,5 +1679,29 @@
     "explanationOne": "This will close all {{count}} open position at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
     "explanationOther": "This will close all {{count}} open positions at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
     "confirm": "Yes, Realize All"
+  },
+  "quest": {
+    "claimGold": "CLAIM +%dg",
+    "go": "GO",
+    "strip": {
+      "next": {
+        "label": "NEXT BOARD"
+      },
+      "empty": {
+        "body": "No ops today — the board reopens 00:00 UTC."
+      }
+    },
+    "claim": {
+      "failTitle": "The ledger didn't answer",
+      "failBody": "Your reward stands untouched — the claim holds. Try again in a moment."
+    }
+  },
+  "etiket": {
+    "done": "DONE"
+  },
+  "guest": {
+    "claim": {
+      "gateTitle": "The record must carry a name"
+    }
   }
 }
