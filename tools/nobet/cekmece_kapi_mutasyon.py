@@ -52,8 +52,11 @@ def kos(ad):
 
 
 def main():
+    # İsteğe bağlı: `python3 … M12 J1` yalnız bu önekli mutasyonları koşar (kesilen koşuyu sürdürmek için).
+    secim = sys.argv[1:]
+    liste = [m for m in M if not secim or any(m[0].split()[0] == s for s in secim)]
     olen = 0
-    for ad, yol, eski, yeni, denetciler in M:
+    for ad, yol, eski, yeni, denetciler in liste:
         p = os.path.join(KOK, yol)
         with open(p, encoding="utf-8") as f:
             asil = f.read()
@@ -75,10 +78,10 @@ def main():
         else:
             durum = "YAŞADI"
         print(f"{ad}: {durum} ({', '.join(f'{d}={k}' for d, k in sonuc.items())})", flush=True)
-    print(f"\nmutasyon {olen}/{len(M)} öldü")
+    print(f"\nmutasyon {olen}/{len(liste)} öldü")
     temiz = subprocess.run(["git", "status", "--porcelain"], cwd=KOK, capture_output=True, text=True).stdout.strip()
     print("git status: temiz" if not temiz else f"git status: KİRLİ\n{temiz}")
-    sys.exit(0 if olen == len(M) and not temiz else 1)
+    sys.exit(0 if olen == len(liste) and not temiz else 1)
 
 
 if __name__ == "__main__":
