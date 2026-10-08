@@ -175,8 +175,8 @@ if durum is not None:
 # Q4
 if serit is not None:
     sk4 = kod(serit)
-    if "SifirYasasi.notYet" not in sk4:
-        ihlal.append(f"{SERIT}: Q4 sayaç ZERO LAW sözü (SifirYasasi.notYet) yok")
+    if not re.search(r"claimedCount\s*>\s*0\s*\?[^:]*:\s*SifirYasasi\.notYet", sk4):
+        ihlal.append(f"{SERIT}: Q4 sayaç hiç alınmamışken ZERO LAW sözü (claimedCount > 0 ? n/N : SifirYasasi.notYet) basmıyor")
     if "SifirYasasi.toTarget(" not in sk4:
         ihlal.append(f"{SERIT}: Q4 halka ZERO LAW hedefi (SifirYasasi.toTarget) yok")
     for m in re.finditer(r"(['\"`])0\s*/|`0/|\b0\s*/\s*\$\{", sk4):

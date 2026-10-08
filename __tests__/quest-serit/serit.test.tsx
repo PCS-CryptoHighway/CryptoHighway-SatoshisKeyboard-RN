@@ -263,7 +263,9 @@ describe('claim akışı', () => {
       expect(var_(a, 'quest-kutlama-Q2')).toBe(true);
       expect(metinler(a)).toContain('+30g');
       expect(mockBayat).toHaveBeenCalledWith({ queryKey: ['wallet'] });
-      await act(async () => { jest.advanceTimersByTime(QUEST_KUTLAMA_MS + 10); });
+      // iOS `asyncAfter(deadline: .now() + 1.6)` — süre literal: sabit kayarsa test de kayıp yeşil kalmasın.
+      expect(QUEST_KUTLAMA_MS).toBe(1600);
+      await act(async () => { jest.advanceTimersByTime(1610); });
       expect(var_(a, 'quest-kutlama-Q2')).toBe(false);
       expect(var_(a, 'quest-bitti-Q2')).toBe(true);
       expect(mockNotice).not.toHaveBeenCalled();
