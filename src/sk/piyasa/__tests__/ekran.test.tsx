@@ -143,6 +143,8 @@ describe('Manipulation ekranı', () => {
     s.pozisyonlar.mockResolvedValue({ positions: [p] });
     const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
     expect(metin(r, 'sk-manip-pozisyon-klavye-P1')).toBe("Satoshi's Keyboard Paragon +30");
+    // KARAR 62 (b): etiket rolü büyük harf; kaldıracın x'i küçük kalır.
+    expect(tumMetin(r)).toContain('50.0x · $500.00');
   });
 
   it('KARAR 75 öncesi satır (keyboard null) → klavye adı uydurulmaz', async () => {

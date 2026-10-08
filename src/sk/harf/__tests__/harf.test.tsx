@@ -85,6 +85,21 @@ describe('SK Text', () => {
     dil.language = 'tr';
     expect(yazilar(ciz(<Text style={BUYUK} harfDili="en">primal</Text>))).toEqual(['PRIMAL']);
   });
+  // KARAR 62 (b): kaldıraç/çarpan sonda KÜÇÜK ASCII x — büyük rolde de (iOS `RDLKasa.buyut`).
+  it('büyük rolde çarpan x küçük kalır (EN 50.0x · TR 1,0x · 250x)', () => {
+    expect(yazilar(ciz(<Text style={BUYUK}>{'50.0x · $500.00'}</Text>))).toEqual(['50.0x · $500.00']);
+    expect(yazilar(ciz(<Text style={BUYUK}>{'combo 12.5x'}</Text>))).toEqual(['COMBO 12.5x']);
+    dil.language = 'tr';
+    expect(yazilar(ciz(<Text style={BUYUK}>{'kombo 1,0x · 250x'}</Text>))).toEqual(['KOMBO 1,0x · 250x']);
+  });
+  it('çarpan olmayan x büyür (MAX · 0X1F · 4X4 · x2)', () => {
+    expect(yazilar(ciz(<Text style={BUYUK}>{'max 0x1f 4x4 x2 box'}</Text>))).toEqual(['MAX 0X1F 4X4 X2 BOX']);
+  });
+  it('tek yardımcı: buyukHarf da aynı kuralla (kod kipi dahil)', () => {
+    expect(buyukHarf('3x boost scroll', 'dil')).toBe('3x BOOST SCROLL');
+    expect(buyukHarfDilde('kaldıraç 2,5x', 'tr')).toBe('KALDIRAÇ 2,5x');
+    expect(buyukHarf('lev 10x', 'kod')).toBe('LEV 10x');
+  });
   it('büyük harf yoksa dokunulmaz', () => {
     dil.language = 'tr';
     const r = ciz(<Text style={{ fontSize: 10 }}>ilk</Text>);
