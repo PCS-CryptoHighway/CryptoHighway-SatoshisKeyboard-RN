@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
-"""Çekmece sunucu kapıları — iOS `SKCipKapisi` + `SKKapiDurumu` + `SKCekmece` aynası (9c31896f).
+"""Sunucu kapıları — iOS `SKCipKapisi` + `SKKapiDurumu` + `SKCekmece` + `SKRaySatiri` aynası (9c31896f).
 
-Kök hastalık: çekmecede sunucu bayrağı KAPALI bir satır açık gibi çizilir ve
-basılınca boş ekrana iner (ya da kapı sabit/her zaman açık yazılır, ya da
-okunmamış veri açık sayılır). Kapsam (orkestra "ilerle", 2026-10-08): ORDERS ·
-LIVE EVENTS · VIP · DAILY QUESTS. Ölçülen (dosya:satır + kural adı; değer basılmaz):
+Kök hastalık: çekmecede ya da rayda sunucu bayrağı KAPALI bir satır/çip açık
+gibi çizilir ve basılınca boş (404) ekrana iner (ya da kapı sabit/her zaman açık
+yazılır, ya da okunmamış veri açık sayılır). Kapsam: iOS'un DOKUZ kapısının
+hepsi (RN-cekmece-kapi: ORDERS · LIVE EVENTS · VIP · DAILY QUESTS; RN-kapi-2:
+CLASH · MINERIFT · FIGHT ARENA · HIGHWAY PASS · TRAIN). Ölçülen (dosya:satır +
+kural adı; değer basılmaz):
 
-  K1  kapı tablosu: RN `CIP_KAPISI` (src/sk/kabuk/kapi.ts) kapsamdaki dört yol
-      için iOS `SKCipKapisi.kapi(_ yol:)` ile BİREBİR (iOS kaynağından ayrıştırılır);
-      RN iOS'un kapılamadığı yolu kapılamaz; dört yolun her biri çekmece
-      sözleşmesinde bir `yol` satırı (ölü kapı yok)
-  K2  kaynak = iOS kaynağı: her kapının iOS `SKKapiDurumu.olc` satırındaki
-      view-model'i → onun `fetch()`inin servis çağrısı → `Endpoint(path:)`;
-      RN kapının okuyucusu aynı ucu `apiClient.get('<uç>')` ile okur ve uç
-      `server-rotalar.json`da var
+  K1  kapı tablosu: RN `CIP_KAPISI` (src/sk/kabuk/kapi.ts) iOS
+      `SKCipKapisi.kapi(_ yol:)` ile BİREBİR (iOS kaynağından ayrıştırılır; iOS'un
+      kapıladığı her yol kapsamda — eksik kapı yok); RN iOS'un kapılamadığı yolu
+      kapılamaz; her yol kabuk sözleşmesinde bir `yol` satırı (ölü kapı yok)
+  K2  kaynak = iOS kaynağı: her kapının iOS `SKKapiDurumu.olc` satırı ya bir
+      view-model'i (→ `fetch()`in servis çağrısı → `Endpoint(path:)`) ya da bir
+      `FeatureGate` uzak bayrağını (→ bayrak adı · `RemoteConfigManager`
+      `/config/flags`) okur; RN kapının okuyucusu aynı ucu literal okur ve uç
+      `server-rotalar.json`da var; bayrak kapısında RN `KAPI_BAYRAGI` adı iOS'unki
   K3  ölçüm sunucudan türer, okunmamış = KAPALI: `olc` her kapıyı tam bir kez,
-      yalnız `… !== true` ya da `!gorevlerAcik(…)` koşuluyla ekler (sabit küme,
-      `=== false`, koşulsuz ekleme yok); kanca dört okuyucuyu `olc`a verir
+      yalnız `… !== true`, `!gorevlerAcik(…)` ya da `!bayrakAcik(k.bayraklar, …)`
+      koşuluyla ekler (sabit küme, `=== false`, koşulsuz ekleme yok); bayrak
+      okunmamışsa kapalı; kanca bütün okuyucuları `olc`a verir
   K4  çekmece rolü = iOS `satirDugmesi`: kapalı satır `disabled` (iOS
       `.disabled(!acik)` — basış haptik/kapanış/varış YOK), etiket soluk (iOS
       `acik ? rdlMetin : rdlSoluk`), `›` yerine `rozet` rolünde CLOSED,
       erişilebilirlik ipucu `kabuk.kapi.ipucu`; kapı kümesi `useKapaliKapilar`dan
   K5  dil: `kabuk.kapi.kapali` · `kabuk.kapi.ipucu` EN+TR iOS `SKKabuk.strings`
       değeriyle BİREBİR; RN EN yedeği iOS `SKKabukMetin.enYedek` ile aynı
-  K6  çekmece açılınca kapılar tazelenir (iOS `.onAppear { kapilar.tazele() }`):
-      `kapilariTazele` dört okuyucunun bayatlık frenli tazelemesini çağırır;
-      ORDERS freni iOS `OrdersViewModel.fetchIfStale` eşiğiyle aynı
+  K6  çekmece açılınca VE kabuk kökü belirince kapılar tazelenir (iOS
+      `SKCekmece` `.onAppear { kapilar.tazele() }` · `SKKokKatmani.kokGorundu`):
+      `kapilariTazele` her view-model okuyucusunun bayatlık frenli tazelemesini
+      çağırır; frenler iOS `fetchIfStale` eşikleriyle aynı (ORDERS 45 · ARENA 60 ·
+      PASS 30 sn; LIVE EVENTS/VIP/QUESTS kendi depolarında)
+  K7  ray çipi kapalı rolü = iOS `SKRaySatiri.cipDugmesi`: kapalı çip YERİNDE ve
+      basılabilir (iOS `.disabled` yalnız `!hazir`), rengi `rdlSolukIkincil`,
+      erişilebilirlik değeri `kabuk.kapi.ipucu`; basınca gitmez, `kapaliSoyle`
+      der: uyarı haptiği (iOS `HapticManager.fire(.warning)`) + tost (başlık =
+      çipin adı, ileti = `kabuk.kapi.ipucu`; iOS `.showInAppToast`)
 
 iOS kaynağı `git -C <SK_CEKMECE_IOS_KOK|../IOS> show <SK_CEKMECE_IOS_REF|9c31896f>:…`;
 okunamazsa ⚪ ölçülemedi. Kabuk sözleşmesi (`skDunya.json`) 136c2ff5'ten üretilir
@@ -52,17 +63,25 @@ IOS_DIL = {
     "en": "CryptoHighway/Localization/en.lproj/SKKabuk.strings",
     "tr": "CryptoHighway/Localization/tr.lproj/SKKabuk.strings",
 }
+IOS_RAY = "CryptoHighway/SK/Kabuk/SKRaySatiri.swift"
+IOS_KOK_KATMANI = "CryptoHighway/SK/Kabuk/SKKokKatmani.swift"
+IOS_GATE = "CryptoHighway/Utils/FeatureGate.swift"
+IOS_REMOTE = "CryptoHighway/Service/RemoteConfigManager.swift"
 IOS_VM = "CryptoHighway/ViewModel/{}.swift"
 IOS_SERVIS = "CryptoHighway/Service/BackendService/{}.swift"
 
 KAPI = "src/sk/kabuk/kapi.ts"
 CEKMECE = "src/sk/kabuk/SkCekmece.tsx"
+RAY = "src/sk/kabuk/SkRaySatiri.tsx"
+KABUK = "src/sk/kabuk/SkKabuk.tsx"
+HIS = "src/sk/kabuk/his.ts"
 METIN = "src/sk/kabuk/kabukMetin.ts"
 SOZLESME = "src/sk/kabuk/sozlesme/skDunya.json"
 ROTALAR = "src/services/__contract__/server-rotalar.json"
 
-# Kapsam: orkestranın adlandırdığı dört yol (SKYol adı).
-KAPSAM = ["orders", "liveEvents", "vip", "dailyQuests"]
+# Kapsam: iOS'un kapıladığı BÜTÜN yollar (SKYol adı); iOS yeni kapı açarsa K1 kırmızı.
+KAPSAM = ["clash", "rift", "fightArena", "orders", "highwayPass", "liveEvents", "vip",
+          "trainDersler", "trainYollar", "trainUstalik", "trainIlerleme", "dailyQuests"]
 ANAHTARLAR = ["kabuk.kapi.kapali", "kabuk.kapi.ipucu"]
 
 # RN okuyucu zinciri: kapının `kapi.ts`te andığı okuyucu → ucu literal okuyan fonksiyon.
@@ -75,15 +94,44 @@ RN_OKUYUCU = {
             r"\bvipDurumuGetir\s*=[^;]*?apiClient\.get(?:<[^>]*>)?\('([^']+)'"),
     "gunlukGorevler": ("useQuestDurumu", "src/services/quest/quest.service.ts",
                        r"\bquestHomeOku\b[^;]*?apiClient\.get(?:<[^>]*>)?\('([^']+)'"),
+    "fightArena": ("useArena", "src/sk/ekranlar/salon/servis.ts",
+                   r"\barenaEviGetir\s*=[^;]*?apiClient\.get(?:<[^>]*>)?\('([^']+)'"),
+    "highwayPass": ("useSezonDeposu", "src/sk/ekranlar/sezon/servis.ts",
+                    r"\bsezonEviGetir\s*=[^;]*?apiClient\.get(?:<[^>]*>)?\('([^']+)'"),
 }
+# Uzak bayrak kapıları (iOS `FeatureGate.*SurfaceEnabled` → `RemoteConfigManager`): tek okuyucu.
+RN_BAYRAK_OKUYUCU = ("useFlagsStore", "src/services/sk/sk.service.ts",
+                     r"\bgetUserFlags\b[^;]*?guvenliGet(?:<[^>]*>)?\('([^']+)'")
 # Okuyucunun depo tarafı: o okuyucu ucu okuyan fonksiyonu gerçekten çağırıyor mu.
 RN_DEPO = {
     "liveEvents": ("src/sk/ekranlar/sezon/depo.ts", r"useTakvimDeposu\s*=.*?await\s+takvimGetir\(\)"),
     "vip": ("src/sk/ekranlar/sezon/depo.ts", r"useVipDeposu\s*=.*?await\s+vipDurumuGetir\(\)"),
     "gunlukGorevler": ("src/store/questStore.ts", r"useQuestDurumu\s*=.*?await\s+questHomeOku\(\)"),
+    "fightArena": ("src/sk/ekranlar/salon/durum.ts", r"useArena\s*=.*?await\s+arenaEviGetir\(\)"),
+    "highwayPass": ("src/sk/ekranlar/sezon/depo.ts", r"useSezonDeposu\s*=.*?await\s+sezonEviGetir\(\)"),
 }
+RN_BAYRAK_DEPO = ("src/store/flagsStore.ts", r"useFlagsStore\s*=.*?await\s+getUserFlags\(\)")
 # `olc` satırı hangi kaynak alanını okumalı (KapiKaynaklari anahtarı).
-OLC_KAYNAK = {"orders": "orders", "liveEvents": "takvim", "vip": "vip", "gunlukGorevler": "quest"}
+OLC_KAYNAK = {"orders": "orders", "liveEvents": "takvim", "vip": "vip", "gunlukGorevler": "quest",
+              "fightArena": "arena", "highwayPass": "sezon"}
+# Bayatlık freni: iOS view-model ↔ RN sabiti (dosya, sabit adı). LIVE EVENTS/VIP/QUESTS 1. dilimde ölçülmedi.
+RN_FREN = {
+    "orders": (KAPI, "ORDERS_BAYATLIK_MS"),
+    "fightArena": ("src/sk/ekranlar/salon/durum.ts", "TAZELIK_MS"),
+    "highwayPass": ("src/sk/ekranlar/sezon/depo.ts", "BAYATLIK_MS"),
+}
+# `kapilariTazele` içinde beklenen çağrı (view-model kapıları; bayrak kapısı kökte tazelenir).
+RN_TAZELE = {
+    "orders": r"ordersTazele\(\)",
+    "liveEvents": r"useTakvimDeposu\.getState\(\)\.tazeyseGetir\(\)",
+    "vip": r"useVipDeposu\.getState\(\)\.tazeyseGetir\(\)",
+    "gunlukGorevler": r"useQuestDurumu\.getState\(\)\.fetchIfStale\(\)",
+    "fightArena": r"useArena\.getState\(\)\.bayatsaGetir\(\)",
+    "highwayPass": r"useSezonDeposu\.getState\(\)\.tazeyseGetir\(\)",
+}
+# `useKapaliKapilar`ın gözlemesi gereken okuyucular.
+RN_GOZLEM = ("useTakvimDeposu", "useVipDeposu", "useQuestDurumu", "ORDERS_ANAHTAR.standings",
+             "useArena", "useSezonDeposu", "useFlagsStore")
 
 YORUM = re.compile(r"^\s*(//|\*|/\*)")
 
@@ -146,23 +194,46 @@ for c in re.finditer(r"case\s+([^:]+):\s*return\s+\.(\w+)", m.group(1)):
 for y in KAPSAM:
     if y not in IOS_TABLO:
         bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} '{y}' yolunu kapılamıyor — kapsam/kaynak değişmiş")
+EKSIK_KAPSAM = sorted(y for y in IOS_TABLO if y not in KAPSAM)
+KAPILAR = sorted({IOS_TABLO[y] for y in KAPSAM})
 
 kapi_ios = ios(IOS_KAPI)
 olc_ios = re.search(r"static func olc\(\).*?\n    \}", kapi_ios, re.S)
 if not olc_ios:
     bitir(OLCULEMEDI, f"{AD}: iOS SKKapiDurumu.olc bulunamadı")
 IOS_UC = {}
-for y in KAPSAM:
-    g = IOS_TABLO[y]
+IOS_BAYRAK = {}   # bayrak kapısı → uzak bayrak adı (FeatureGate)
+IOS_FREN = {}     # view-model kapısı → fetchIfStale eşiği (sn)
+gate_ios = None
+remote_uc = None
+for g in KAPILAR:
     mm = re.search(r"if\s+(.+?)\s*\{\s*k\.insert\(\.%s\)\s*\}" % g, olc_ios.group(0))
     if not mm:
         bitir(OLCULEMEDI, f"{AD}: iOS olc '{g}' satırı bulunamadı")
     kosul = mm.group(1)
+    # okunmamış = kapalı: iOS koşulu "true değil" biçiminde (`!x.available` · `!= true` · `!FeatureGate…`)
+    if not (kosul.startswith("!") or "!= true" in kosul):
+        bitir(OLCULEMEDI, f"{AD}: iOS olc '{g}' koşulu okunmamışı kapalı saymıyor — kaynak değişmiş")
+    fg = re.match(r"!FeatureGate\.(\w+)$", kosul)
+    if fg:
+        if gate_ios is None:
+            gate_ios = ios(IOS_GATE)
+            rm = re.search(r"Endpoint\(path:\s*\"([^\"]+)\",\s*method:\s*\.GET", ios(IOS_REMOTE))
+            if not rm or "func isEnabled" not in ios(IOS_REMOTE) or "flags[key] ?? false" not in ios(IOS_REMOTE):
+                bitir(OLCULEMEDI, f"{AD}: iOS RemoteConfigManager ucu/varsayılan REDDET bulunamadı")
+            remote_uc = rm.group(1)
+        gv = re.search(r"static var %s: Bool \{ RemoteConfigManager\.shared\.isEnabled\((\w+)\) \}" % fg.group(1), gate_ios)
+        bl = gv and re.search(r"static let %s = \"([A-Z0-9_]+)\"" % gv.group(1), gate_ios)
+        if not bl:
+            bitir(OLCULEMEDI, f"{AD}: iOS FeatureGate.{fg.group(1)} uzak bayrağı bulunamadı")
+        IOS_BAYRAK[g] = bl.group(1)
+        IOS_UC[g] = remote_uc
+        continue
     vm = re.search(r"(\w+ViewModel)\.shared", kosul)
     if not vm:
-        bitir(OLCULEMEDI, f"{AD}: iOS olc '{g}' bir view-model okumuyor")
+        bitir(OLCULEMEDI, f"{AD}: iOS olc '{g}' bir view-model ya da FeatureGate okumuyor")
     vmk = ios(IOS_VM.format(vm.group(1)))
-    f = re.search(r"func fetch\(\)\s*\{(.*?)\n    \}", vmk, re.S)
+    f = re.search(r"func fetch\([^)]*\)\s*\{(.*?)\n    \}", vmk, re.S)
     sc = f and re.search(r"\b(?!FirebaseAuth)(\w+Service)\.shared\.(\w+)\(", f.group(1))
     if not sc:
         bitir(OLCULEMEDI, f"{AD}: iOS {vm.group(1)}.fetch servis çağrısı bulunamadı")
@@ -171,9 +242,23 @@ for y in KAPSAM:
     if not ep:
         bitir(OLCULEMEDI, f"{AD}: iOS {sc.group(1)}.{sc.group(2)} ucu bulunamadı")
     IOS_UC[g] = ep.group(1)
-    # okunmamış = kapalı: iOS koşulu "true değil" biçiminde (`!x.available` · `!= true`)
-    if not (kosul.startswith("!") or "!= true" in kosul):
-        bitir(OLCULEMEDI, f"{AD}: iOS olc '{g}' koşulu okunmamışı kapalı saymıyor — kaynak değişmiş")
+    fr = re.search(r"func fetchIfStale\(\).*?< (\d+)", vmk, re.S)
+    if fr:
+        IOS_FREN[g] = int(fr.group(1))
+for g in RN_FREN:
+    if g not in IOS_FREN:
+        bitir(OLCULEMEDI, f"{AD}: iOS '{g}' fetchIfStale eşiği bulunamadı")
+
+ray_ios = ios(IOS_RAY)
+for isaret in (r"let kapali = kapilar\.kapali\(cip\.hedef\)", r"if kapali \{\s*kapaliSoyle\(cip\)",
+               r"kapali \? Color\.rdlSolukIkincil : Color\.rdlSoluk", r"\.disabled\(!hazir\)",
+               r"accessibilityValue\(kapali \? SKKabukMetin\.t\(\"kabuk\.kapi\.ipucu\"\)",
+               r"HapticManager\.fire\(\.warning\)", r"\"title\": AppLocale\.t\(cip\.dilAnahtari, value: cip\.ad\)",
+               r"\"message\": SKKabukMetin\.t\(\"kabuk\.kapi\.ipucu\"\)"):
+    if not re.search(isaret, ray_ios):
+        bitir(OLCULEMEDI, f"{AD}: iOS {IOS_RAY} kapalı çip işareti yok ({isaret[:30]}…) — kaynak değişmiş")
+if not re.search(r"static func kokGorundu\(.*?SKKapiDurumu\.ortak\.tazele\(\)", ios(IOS_KOK_KATMANI), re.S):
+    bitir(OLCULEMEDI, f"{AD}: iOS SKKokKatmani.kokGorundu kapı tazelemesi yok — kaynak değişmiş")
 
 cek_ios = ios(IOS_CEKMECE)
 for isaret in (r"let acik = satir\.hedef\.hazirMi && !kapali", r"\.disabled\(!acik\)",
@@ -189,20 +274,19 @@ for k in ANAHTARLAR:
     for d in ("en", "tr"):
         if k not in ios_dil[d]:
             bitir(OLCULEMEDI, f"{AD}: iOS {d} '{k}' yok — kaynak değişmiş")
-ios_bayatlik = re.search(r"func fetchIfStale\(\).*?< (\d+)", ios(IOS_VM.format("OrdersViewModel")), re.S)
-if not ios_bayatlik:
-    bitir(OLCULEMEDI, f"{AD}: iOS OrdersViewModel.fetchIfStale eşiği bulunamadı")
 
 # ── RN ölçümü ────────────────────────────────────────────────────────────
 ihlal = []
 kapi = oku(KAPI)
 cek = oku(CEKMECE)
 metin = oku(METIN)
-for yol, mt in ((KAPI, kapi), (CEKMECE, cek), (METIN, metin)):
+rayk = oku(RAY)
+for yol, mt in ((KAPI, kapi), (CEKMECE, cek), (METIN, metin), (RAY, rayk)):
     if mt is None:
         ihlal.append(f"{yol}: dosya yok")
 kk = kod(kapi or "")
 ck = kod(cek or "")
+rk = kod(rayk or "")
 
 # K1
 mt = re.search(r"export const CIP_KAPISI[^=]*=\s*\{(.*?)\}", kk, re.S)
@@ -217,6 +301,8 @@ for y in KAPSAM:
 for y in rn_tablo:
     if y not in IOS_TABLO:
         ihlal.append(f"{KAPI}: K1 '{y}' iOS'ta kapısız — RN kapı uyduruyor")
+for y in EKSIK_KAPSAM:
+    ihlal.append(f"{KAPI}: K1 iOS '{y}' yolunu kapılıyor, nöbet kapsamında değil (eksik kapı)")
 try:
     soz = json.loads(oku(SOZLESME) or "{}")
 except json.JSONDecodeError:
@@ -246,9 +332,15 @@ try:
     rotalar = oku(ROTALAR) or ""
 except OSError:
     rotalar = ""
-for y in KAPSAM:
-    g = IOS_TABLO[y]
-    okuyucu, dosya, desen = RN_OKUYUCU[g]
+mbt = re.search(r"export const KAPI_BAYRAGI[^=]*=\s*\{(.*?)\}", kk, re.S)
+rn_bayrak = dict(re.findall(r"(\w+)\s*:\s*'([A-Z0-9_]+)'", mbt.group(1))) if mbt else {}
+for g in KAPILAR:
+    if g in IOS_BAYRAK:
+        if rn_bayrak.get(g) != IOS_BAYRAK[g]:
+            ihlal.append(f"{KAPI}: K2 '{g}' KAPI_BAYRAGI iOS FeatureGate bayrağıyla aynı değil")
+        okuyucu, dosya, desen = RN_BAYRAK_OKUYUCU
+    else:
+        okuyucu, dosya, desen = RN_OKUYUCU[g]
     if okuyucu not in kk:
         ihlal.append(f"{KAPI}: K2 '{g}' kapısı {okuyucu} okuyucusunu kullanmıyor")
     src = kod(oku(dosya) or "")
@@ -259,10 +351,12 @@ for y in KAPSAM:
         ihlal.append(f"{dosya}:{satir(src, mu.start())}: K2 '{g}' ucu iOS {IOS_UC[g]} değil")
     if f'"GET {IOS_UC[g]}"' not in rotalar:
         ihlal.append(f"{ROTALAR}: K2 GET {IOS_UC[g]} sunucu rotalarında yok")
-    if g in RN_DEPO:
-        dd, dp = RN_DEPO[g]
-        if not re.search(dp, kod(oku(dd) or ""), re.S):
-            ihlal.append(f"{dd}: K2 '{g}' deposu ucu okuyan fonksiyonu çağırmıyor")
+    dd, dp = RN_BAYRAK_DEPO if g in IOS_BAYRAK else RN_DEPO.get(g, (None, None))
+    if dd and not re.search(dp, kod(oku(dd) or ""), re.S):
+        ihlal.append(f"{dd}: K2 '{g}' deposu ucu okuyan fonksiyonu çağırmıyor")
+for g in rn_bayrak:
+    if g not in IOS_BAYRAK:
+        ihlal.append(f"{KAPI}: K2 KAPI_BAYRAGI '{g}' iOS'ta bayrak kapısı değil")
 
 # K3
 mo = re.search(r"export const olc\s*=.*?=>\s*\{(.*?)\n\};", kk, re.S)
@@ -273,27 +367,30 @@ else:
     if re.search(r"===\s*false|!==\s*false|\btrue\s*\|\||\|\|\s*true", govde):
         ihlal.append(f"{KAPI}:{satir(kk, mo.start())}: K3 olc okunmamışı açık sayan koşul taşıyor")
     eklemeler = re.findall(r"\.add\('(\w+)'\)", govde)
-    for y in KAPSAM:
-        g = IOS_TABLO[y]
+    for g in KAPILAR:
         if eklemeler.count(g) != 1:
             ihlal.append(f"{KAPI}: K3 olc '{g}' kapısını tam bir kez eklemiyor ({eklemeler.count(g)})")
             continue
         sl = next(s for s in govde.split("\n") if f".add('{g}')" in s)
-        kaynak = OLC_KAYNAK[g]
-        if g == "gunlukGorevler":
+        kaynak = OLC_KAYNAK.get(g)
+        if g in IOS_BAYRAK:
+            dogru = re.match(r"\s*if\s*\(!bayrakAcik\(k\.bayraklar,\s*KAPI_BAYRAGI\.%s\)\)\s*\w+\.add" % g, sl)
+        elif g == "gunlukGorevler":
             dogru = re.match(r"\s*if\s*\(!gorevlerAcik\(k\.%s\)\)\s*\w+\.add" % kaynak, sl)
         else:
             dogru = re.match(r"\s*if\s*\(k\.%s\?\.available\s*!==\s*true\)\s*\w+\.add" % kaynak, sl)
         if not dogru:
             ihlal.append(f"{KAPI}: K3 olc '{g}' sunucunun available'ından (okunmamış = kapalı) türemiyor")
     for g in eklemeler:
-        if g not in [IOS_TABLO[y] for y in KAPSAM]:
+        if g not in KAPILAR:
             ihlal.append(f"{KAPI}: K3 olc kapsam dışı '{g}' ekliyor")
+    if IOS_BAYRAK and not re.search(r"const bayrakAcik\s*=\s*\([^)]*\)[^=]*=>\s*(\w+)\s*!==\s*undefined\s*&&\s*bayrakAcikMi\(\1,", kk):
+        ihlal.append(f"{KAPI}: K3 bayrakAcik okunmamış bayrak setini kapalı saymıyor (iOS flags[key] ?? false)")
     mh = re.search(r"export const useKapaliKapilar\s*=.*?\n\};", kk, re.S)
     if not mh or "olc(" not in mh.group(0):
         ihlal.append(f"{KAPI}: K3 useKapaliKapilar ölçümü olc'tan almıyor")
     else:
-        for okuyucu in ("useTakvimDeposu", "useVipDeposu", "useQuestDurumu", "ORDERS_ANAHTAR.standings"):
+        for okuyucu in RN_GOZLEM:
             if okuyucu not in mh.group(0):
                 ihlal.append(f"{KAPI}: K3 useKapaliKapilar {okuyucu} okuyucusunu gözlemiyor")
 
@@ -337,22 +434,52 @@ if metin is not None:
 # K6
 if cek is not None and not re.search(r"if\s*\(acik\)\s*\{?\s*[^}]*\bkapilariTazele\(\)", ck):
     ihlal.append(f"{CEKMECE}: K6 çekmece açılışında kapilariTazele yok (iOS .onAppear kapilar.tazele)")
+if not re.search(r"useEffect\(\(\)\s*=>\s*\{?\s*kapilariTazele\(\);?\s*\}?,\s*\[\]\)", kod(oku(KABUK) or "")):
+    ihlal.append(f"{KABUK}: K6 kabuk kökü belirişinde kapilariTazele yok (iOS SKKokKatmani.kokGorundu)")
 mz = re.search(r"export const kapilariTazele\s*=.*?\n\};", kk, re.S)
 if not mz:
     ihlal.append(f"{KAPI}: K6 kapilariTazele yok")
 else:
-    for cagri in (r"useTakvimDeposu\.getState\(\)\.tazeyseGetir\(\)", r"useVipDeposu\.getState\(\)\.tazeyseGetir\(\)",
-                  r"useQuestDurumu\.getState\(\)\.fetchIfStale\(\)", r"ordersTazele\(\)"):
+    for g, cagri in RN_TAZELE.items():
         if not re.search(cagri, mz.group(0)):
-            ihlal.append(f"{KAPI}: K6 kapilariTazele {cagri.split(chr(92))[0]} tazelemesini çağırmıyor")
-mb = re.search(r"ORDERS_BAYATLIK_MS\s*=\s*([\d_]+)", kk)
-if not mb or int(mb.group(1).replace("_", "")) != int(ios_bayatlik.group(1)) * 1000:
-    ihlal.append(f"{KAPI}: K6 ORDERS bayatlık freni iOS {ios_bayatlik.group(1)} sn değil")
+            ihlal.append(f"{KAPI}: K6 kapilariTazele '{g}' tazelemesini çağırmıyor")
+for g, (dosya, sabit) in RN_FREN.items():
+    mb = re.search(r"\b%s\s*=\s*([\d_]+)" % sabit, kod(oku(dosya) or ""))
+    if not mb or int(mb.group(1).replace("_", "")) != IOS_FREN[g] * 1000:
+        ihlal.append(f"{dosya}: K6 '{g}' bayatlık freni ({sabit}) iOS {IOS_FREN[g]} sn değil")
 
-kapsam_disi = sorted({g for y, g in IOS_TABLO.items() if y not in KAPSAM})
+# K7
+if rayk is not None:
+    for ad, desen in (
+        ("kapı kümesi useKapaliKapilar'dan", r"=\s*useKapaliKapilar\(\)"),
+        ("kapalı = kapının kümede olması", r"const kapali\s*=\s*kapiKapali\(cip\.hedef,\s*\w+\)"),
+        ("kapalı çip gitmez, söyler (iOS if kapali { kapaliSoyle })",
+         r"onPress=\{\(\)\s*=>\s*\{\s*if\s*\(kapali\)\s*kapaliSoyle\(cip\);\s*else\s*\{\s*his\('light'\);\s*cipGit\(cip\);"),
+        ("renk rdlSolukIkincil (iOS etkin ? vurgu : kapali ? solukIkincil : soluk)",
+         r"renk=\{etkin \? r\.vurgu : kapali \? r\.solukIkincil : r\.soluk\}"),
+        ("erişilebilirlik değeri kabuk.kapi.ipucu",
+         r"accessibilityValue=\{\{\s*text:\s*kapali \? kabukMetin\('kabuk\.kapi\.ipucu'\)"),
+    ):
+        if not re.search(desen, rk):
+            ihlal.append(f"{RAY}: K7 {ad} yok")
+    if re.search(r"disabled=\{[^}]*kapali", rk):
+        ihlal.append(f"{RAY}: K7 kapalı çip disabled — iOS basınca nedenini söyler (yalnız !hazir disabled)")
+    ms = re.search(r"const kapaliSoyle\s*=\s*\(cip: SkCip\)\s*=>\s*\{(.*?)\n\};", rk, re.S)
+    if not ms:
+        ihlal.append(f"{RAY}: K7 kapaliSoyle yok")
+    else:
+        for ad, desen in (("uyarı haptiği (iOS .warning)", r"his\('uyari'\)"),
+                          ("tost (iOS .showInAppToast)", r"SheetAPI\.open\(\s*'notice'"),
+                          ("tost başlığı çipin adı", r"title:\s*skT\(cipDilAnahtari\(cip\),\s*cip\.ad\)"),
+                          ("tost iletisi kabuk.kapi.ipucu", r"message:\s*kabukMetin\('kabuk\.kapi\.ipucu'\)")):
+            if not re.search(desen, ms.group(1)):
+                ihlal.append(f"{RAY}: K7 kapaliSoyle {ad} yok")
+if not re.search(r"tur === 'uyari'[^\n]*'notificationWarning'|'notificationWarning'[^\n]*tur === 'uyari'", kod(oku(HIS) or "")):
+    ihlal.append(f"{HIS}: K7 his('uyari') uyarı haptiği (notificationWarning) değil")
+
 if ihlal:
     for i in ihlal:
         print(f"   {i}")
-    bitir(KIRMIZI, f"{AD}: {len(ihlal)} ihlal — çekmece kapısı iOS {IOS_REF} aynası değil")
-bitir(YESIL, f"{AD}: 4/4 kapı iOS {IOS_REF} aynası (tablo · uç · okunmamış=kapalı · rol · dil · tazeleme); "
-             f"kapsam dışı ölçülen iOS kapıları: {', '.join(kapsam_disi)}")
+    bitir(KIRMIZI, f"{AD}: {len(ihlal)} ihlal — sunucu kapıları iOS {IOS_REF} aynası değil")
+bitir(YESIL, f"{AD}: {len(KAPILAR)}/{len(KAPILAR)} kapı iOS {IOS_REF} aynası (tablo · uç/bayrak · okunmamış=kapalı · "
+             f"çekmece rolü · ray çipi rolü · dil · tazeleme)")
