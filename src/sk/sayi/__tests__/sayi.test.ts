@@ -26,8 +26,11 @@ import {
   fiyatSayisi,
   kaldiracMetni,
   kaldiracTamMetni,
+  kisaSayiMetni,
   oranMetni,
+  sayiDizesiMetni,
   sayiMetni,
+  tamSayiMetni,
   yuzdeMetni,
   type SayiDili,
 } from '../sayi';
@@ -36,7 +39,8 @@ import { kardes, olcumlu } from '../../../../tools/jest/kardesDepo';
 
 type S = { n: number; min?: number; max?: number; en: string; tr: string };
 type H = { n: number; hane: number; en: string; tr: string };
-type Tablo = { surum: number; sayi: S[]; fiyat: S[]; yuzde: S[]; kaldirac: H[]; carpan: S[]; eksen: H[] };
+type D = { s: string; en: string; tr: string };
+type Tablo = { surum: number; sayi: S[]; fiyat: S[]; yuzde: S[]; dize: D[]; kaldirac: H[]; carpan: S[]; eksen: H[] };
 const AYNA = path.join(__dirname, 'sayi-vektorleri.json');
 const T: Tablo = JSON.parse(fs.readFileSync(AYNA, 'utf8'));
 const DILLER: readonly SayiDili[] = ['en', 'tr'];
@@ -85,6 +89,7 @@ describe('S1 · ortak vektör (Server ile aynı tablo)', () => {
     expect(T.kaldirac.length).toBeGreaterThanOrEqual(6);
     expect(T.carpan.length).toBeGreaterThanOrEqual(4);
     expect(T.eksen.length).toBeGreaterThanOrEqual(5);
+    expect(T.dize.length).toBeGreaterThanOrEqual(5);
   });
   for (const d of DILLER) {
     it.each(T.sayi.map(s => [`${s.n}/${s.min}-${s.max}`, s] as const))(`sayi ${d} %s`, (_a, s) => {
@@ -105,6 +110,9 @@ describe('S1 · ortak vektör (Server ile aynı tablo)', () => {
     });
     it.each(T.eksen.map(s => [`${s.n}/${s.hane}`, s] as const))(`eksen ${d} %s`, (_a, s) => {
       expect(eksenSayisi(s.n, d, s.hane)).toBe(s[d]);
+    });
+    it.each(T.dize.map(s => [s.s, s] as const))(`dize ${d} %s`, (_a, s) => {
+      expect(sayiDizesiMetni(s.s, d)).toBe(s[d]);
     });
   }
 });
@@ -295,5 +303,72 @@ describe('S5 · grafik sayfaları eksen biçimini dilden ve son kapanıştan kur
       expect(son.priceFormat.minMove).toBeCloseTo(1e-5, 12);
       expect(son.priceFormat.formatter(1234.5)).toBe(eksenSayisi(1234.5, dil, 5));
     }
+  });
+});
+
+/**
+ * S6 · RN'in iki yardımcısı (Server'da karşılığı yok): `tamSayiMetni` (iOS
+ * `TrueScale.exact`) ve `kisaSayiMetni` (iOS `formatToShortNumber`). Beş ekran
+ * modülünün eski en-US kopyaları buraya indi (R-K6b); EN çıktısı eski kopyayla
+ * bayt bayt aynı kalmalı, TR yalnız ayraç ve kademe harfi değişir.
+ */
+describe('S6 · tam ve kısa sayı (puan, üye, skor, Gold adedi)', () => {
+  /** Eski lonca/sezon/ayarlar kopyası (R-K6 öncesi, en-US) — EN ölçüsü. */
+  const eskiKisa = (n: number): string => {
+    if (Number.isNaN(n)) return '0';
+    const EK = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
+    const m = Math.abs(n);
+    if (m < 1000) return Math.floor(n) === n ? String(Math.trunc(n)) : String(Math.floor(n * 100 + 1e-9) / 100);
+    let kat = Math.floor(Math.log10(m) / 3);
+    if (kat >= EK.length) kat = EK.length - 1;
+    let y = Math.floor((n / Math.pow(1000, kat)) * 10) / 10;
+    if (y >= 1000) y = 999.9;
+    else if (y <= -1000) y = -999.9;
+    const t = y.toFixed(1);
+    return (t.endsWith('.0') ? t.slice(0, -2) : t) + EK[kat];
+  };
+  it.each([
+    [0, '0', '0'],
+    [999, '999', '999'],
+    [0.29, '0.29', '0,29'],
+    [1500, '1.5K', '1,5\u00A0B'],
+    [22_500, '22.5K', '22,5\u00A0B'],
+    [1_000, '1K', '1\u00A0B'],
+    [999_999, '999.9K', '999,9\u00A0B'],
+    [3_400_000, '3.4M', '3,4\u00A0Mn'],
+    [747_300_000_000, '747.3B', '747,3\u00A0Mr'],
+    [2e12, '2T', '2\u00A0Tn'],
+    [-1500, '-1.5K', '-1,5\u00A0B'],
+  ] as const)('kisaSayiMetni %p', (n, en, tr) => {
+    expect(kisaSayiMetni(n, 'en')).toBe(en);
+    expect(kisaSayiMetni(n, 'tr')).toBe(tr);
+  });
+  it('kisaSayiMetni EN = eski en-US kopya; TR = aynı rakam, TR ayraç ve harf (20.000 girdi)', () => {
+    let tohum = 7;
+    const rastgele = () => {
+      tohum = (tohum * 48271) % 2147483647;
+      return tohum / 2147483647;
+    };
+    const ENH = ['K', 'M', 'B', 'T'];
+    const TRH = ['\u00A0B', '\u00A0Mn', '\u00A0Mr', '\u00A0Tn'];
+    const fark: string[] = [];
+    for (let i = 0; i < 20000; i++) {
+      const v = Math.floor((rastgele() - 0.2) * Math.pow(10, Math.floor(rastgele() * 15))) / (rastgele() < 0.3 ? 100 : 1);
+      const en = kisaSayiMetni(v, 'en');
+      if (en !== eskiKisa(v)) fark.push(`${v}: ${en} ≠ ${eskiKisa(v)}`);
+      const ek = ENH.find(h => en.endsWith(h));
+      const bek = ek ? en.slice(0, -ek.length).replace('.', ',') + TRH[ENH.indexOf(ek)] : en.replace('.', ',');
+      if (kisaSayiMetni(v, 'tr') !== bek) fark.push(`${v}/tr: ${kisaSayiMetni(v, 'tr')} ≠ ${bek}`);
+      if (fark.length > 5) break;
+    }
+    expect(fark).toEqual([]);
+  });
+  it('tamSayiMetni: aşağı yuvarlar, gruplar; TR noktayla', () => {
+    expect(tamSayiMetni(1500, 'en')).toBe('1,500');
+    expect(tamSayiMetni(1500, 'tr')).toBe('1.500');
+    expect(tamSayiMetni(1234567.9, 'tr')).toBe('1.234.567');
+    expect(tamSayiMetni(-0.5, 'en')).toBe('-1');
+    expect(tamSayiMetni(0, 'tr')).toBe('0');
+    expect(tamSayiMetni(NaN, 'tr')).toBe('—');
   });
 });

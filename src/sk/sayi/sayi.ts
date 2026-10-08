@@ -118,6 +118,58 @@ export const carpanMetni = (x: number, dil: SayiDili, hane: Hane = { min: 0, max
 };
 
 /**
+ * Ondalık DİZE (`'84409.83'`, coin miktarı `'1234.56789012'`) → dilin ayracıyla,
+ * float'a çevirmeden (hane ve değer bayt bayt korunur): EN `84,409.83` · TR
+ * `84.409,83`. Sayı biçiminde değilse olduğu gibi döner. Server `sayiDizesiMetni`.
+ */
+export const sayiDizesiMetni = (dize: string, dil: SayiDili): string => {
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(dize.trim());
+  if (!m) return dize;
+  const [, eksi, tam, kesir] = m;
+  const sifir = /^0*$/.test(tam + (kesir ?? ''));
+  const { binlik, ondalik } = AYRAC[dil];
+  return (eksi && !sifir ? '-' : '') + grupla(tam.replace(/^0+(?=\d)/, ''), binlik) + (kesir ? ondalik + kesir : '');
+};
+
+// ── RN'in kendi iki yardımcısı (Server'da karşılığı yok; iOS `TrueScale.exact`
+//    ve `formatToShortNumber` aynası, R-K6b). Beş ekran modülünün kopyası buraya
+//    iner; EN çıktısı eski kopyalarla bayt bayt aynı, TR yalnız ayraç ve harf.
+
+/** iOS `TrueScale.exact` — tam sayıya AŞAĞI, gruplu: EN `1,500` · TR `1.500`. Sonlu değilse `—`. */
+export const tamSayiMetni = (n: number, dil: SayiDili): string =>
+  Number.isFinite(n) ? sayiMetni(Math.floor(n), dil, { max: 0 }) : '—';
+
+/** iOS `formatToShortNumber` ekleri; TR ilk dört kademe sanal $ `kisa` ile aynı (CLDR tr: B · Mn · Mr · Tn). */
+const KISA_EK: Readonly<Record<SayiDili, readonly string[]>> = (() => {
+  const en = ['', 'K', 'M', 'B', 'T', 'q', 'Q', 's', 'S', 'O', 'N', 'd', 'U', 'D', '!', '@', '#', '$', '%', '^', '&', '*'];
+  return { en, tr: ['', ' B', ' Mn', ' Mr', ' Tn', ...en.slice(5)] };
+})();
+
+/**
+ * KISA SAYI (puan, üye, skor — para DEĞİL; sanal $ için `sanalDolar.kisa`).
+ * iOS `formatToShortNumber` floor yolu: < 1000 olduğu gibi (en çok 2 hane,
+ * AŞAĞI); üstü kademe + bir ondalık AŞAĞI, `,0`/`.0` düşer, ±999,9'da durur.
+ * EN `1.5K` · `22.5K` · `3.4M` · TR `1,5 B` · `22,5 B` · `3,4 Mn`. NaN `0` (iOS).
+ */
+export const kisaSayiMetni = (n: number, dil: SayiDili): string => {
+  if (Number.isNaN(n)) return '0';
+  const { ondalik } = AYRAC[dil];
+  const mutlak = Math.abs(n);
+  if (mutlak < 1000) {
+    if (Math.floor(n) === n) return String(Math.trunc(n));
+    // NumberFormatter ondalık tabanda keser (0.29 → "0.29"); ikilik `0.29*100 = 28.99…` payı:
+    return String(Math.floor(n * 100 + 1e-9) / 100).replace('.', ondalik);
+  }
+  const ekler = KISA_EK[dil];
+  const kat = Math.min(Math.max(Math.floor(Math.log10(mutlak) / 3), 0), ekler.length - 1);
+  let yuvarlak = Math.floor((n / Math.pow(1000, kat)) * 10) / 10;
+  if (yuvarlak >= 1000) yuvarlak = 999.9;
+  else if (yuvarlak <= -1000) yuvarlak = -999.9;
+  const metin = yuvarlak.toFixed(1);
+  return (metin.endsWith('.0') ? metin.slice(0, -2) : metin.replace('.', ondalik)) + ekler[kat];
+};
+
+/**
  * EKSEN biçimleyicisi, WebView için ES5 metni: `function(n, hane, binlik, ondalik)`.
  * `eksenSayisi` ile aynı çıktı (vektörle sınanır). İki grafik sayfası bu metni
  * AYNEN taşır (`var EKSEN = …;`).
