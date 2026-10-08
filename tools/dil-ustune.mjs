@@ -42,16 +42,9 @@ export const USTUNE = {
     'road.ceremony.sealed': { tr: ['Seri kırılsa bile', 'Streak kırılsa bile'] }, // 64
   },
   defterler: {
-    'dayLedger.calendar.missed': { tr: ['Serin birden yeniden başladı.', "Streak'in birden yeniden başladı."] }, // 64
-    'dayLedger.day.closed': { tr: ['en uzun seri,', 'en uzun Streak,'] }, // 64
-    'dayLedger.row.kalici.enUzunSeri': { tr: ['En uzun seri', 'En uzun Streak'] }, // 64
-    'whatRemains.a11y.counter.LONGEST_WATCH': { tr: ['seri kırılsa da', 'Streak kırılsa da'] }, // 64
   },
   sefer: {
-    'hunt.slot.streak.opens': { tr: ['günlük seride açılır', "günlük Streak'te açılır"] }, // 64
     'sefer.a11y.returned': { tr: ['Kademe, seri ve sıralamadan', 'Kademe, Streak ve sıralamadan'] }, // 64
-    'sefer.road.opens': { tr: ['Serinin %d. gününde', "Streak'in %d. gününde"] }, // 64 (c): kaynak currentStreak
-    'sefer.slot.1.opens': { tr: ['Serinin ilk gününde', "Streak'in ilk gününde"] }, // 64 (c)
     'hunt.slot.streak': { tr: ['SERİ HEDEFİ', 'STREAK HEDEFİ'] }, // 64 (EN STREAK MARK)
     'sefer.breakdown.streak': { tr: ['SERİ', 'STREAK'] }, // 64 (EN STREAK)
   },
