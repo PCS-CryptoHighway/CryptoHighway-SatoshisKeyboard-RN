@@ -56,7 +56,7 @@ export const AbonelikDurumuEkrani: React.FC = () => {
           accessibilityRole="button"
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
         >
@@ -132,6 +132,7 @@ const AktifKart: React.FC<{ abonelik: UserSubscription }> = ({ abonelik }) => {
           </View>
           <MDugme
             testID="abonelik-durumu-yonet"
+            hisTuru="medium"
             etiket={mT('subs.manage')}
             ikon="gearshape"
             dolgu={alfa(r.brandCyan, 0.15)}
@@ -181,8 +182,8 @@ const AbonelikYokKarti: React.FC<{ onPlanlar: () => void; onKarsilastir: () => v
         <MIkon ad="checkmark.shield.fill" boy={11} renk={r.brandCyan} />
         <MYazi renk={r.soluk} inter={[10, 'medium']}>{mT('subs.p1xRule')}</MYazi>
       </View>
-      <MDugme testID="abonelik-durumu-planlar" etiket={mT('subs.viewPlans')} dolgu={vurgu} murekkep={MAGAZA_KIMLIK.inkOnGold} onPress={onPlanlar} style={styles.tamGenislik} />
-      <Pressable testID="abonelik-durumu-karsilastir" accessibilityRole="button" onPress={onKarsilastir} style={styles.yatay} hitSlop={8}>
+      <MDugme testID="abonelik-durumu-planlar" hisTuru="medium" etiket={mT('subs.viewPlans')} dolgu={vurgu} murekkep={MAGAZA_KIMLIK.inkOnGold} onPress={onPlanlar} style={styles.tamGenislik} />
+      <Pressable testID="abonelik-durumu-karsilastir" accessibilityRole="button" onPress={() => { his('secim'); onKarsilastir(); }} style={styles.yatay} hitSlop={8}>
         <MIkon ad="book.closed.fill" boy={11} renk={alfa(r.metin, 0.7)} />
         <MYazi renk={alfa(r.metin, 0.7)} inter={[12, 'semibold']}>{mT('subs.compare')}</MYazi>
       </Pressable>

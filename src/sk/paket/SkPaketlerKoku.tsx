@@ -430,7 +430,7 @@ export const SkPaketlerEkrani: React.FC = () => {
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            paketHissi('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={styles.geri}

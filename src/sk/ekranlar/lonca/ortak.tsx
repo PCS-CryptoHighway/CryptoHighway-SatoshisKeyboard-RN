@@ -19,7 +19,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';
 import { aileStili, useTema, OLCU_SABIT } from '../../tema';
 import { skT } from '../../kabuk/dil';
-import { his } from '../../kabuk/his';
 import { yolAdi, type SkYol } from '../../kabuk/sozlesme';
 
 export type IosAgirlik = 'regular' | 'medium' | 'semibold' | 'bold' | 'black' | 'light';
@@ -92,7 +91,7 @@ export const LoncaEkrani: React.FC<EkranProps> = ({ yol, testID, children }) => 
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={styles.geri}

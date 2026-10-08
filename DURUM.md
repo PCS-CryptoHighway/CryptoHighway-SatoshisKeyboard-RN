@@ -3,6 +3,7 @@
 ## 2026-10-08 · RN-his-light — `'light'` / argümansız haptiklerin iOS rolüne tam taraması (iOS ref **7ffed752** = `sk-k6-birlesim-6` ucu; Blok 84 ref'i 56dc3e21'i içerir, aradaki farkta haptik satırı yok) (dal `sk-rn-his-light` ← `sk-rn-his-medium` 0f3b05e, worktree `RN-his-light`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_fc0343a3; **Blok 86**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Adım 1 ✓ kırmızı:** `tools/nobet/his_rol.py` genişledi — K-L (iOS kaynağı, 7ffed752) · R-L (RN rolü) · T (tür envanteri: `src` altındaki HER haptik çağrısı, dosya başı tür adedi onaylı) → tabanda iOS kuralları 🟢, RN **🔴 79** (R-L 32 · T 44 · medium envanteri 3); jest `__tests__/his-rol/light.test.tsx` (17) → **10 kırık**.
+- **Adım 2 ✓ kod:** `fx.ts` + `agirBasari` (iOS `HapticManager.fire(.success)`: heavy + 80 ms success) + `fx.kusanma(tier, itemCode)` (iOS `playEquip(tier:itemCode:)` merdiveni + kimlik sting hissi) · LFA kuşanma/çıkarma hissi `useEquipItem`/`useUnequipItem` kancasına (üç yol) · StreakHub `useGununNabzi` (iOS onChange) · tarama düzeltmeleri (tablo aşağıda) → `his_rol` 🟢 · jest his-rol 17/17 · `tsc` 0.
 
 ## 2026-10-08 · RN-his-medium — açık `'medium'` haptiklerin iOS rolüne birebir eşlemesi (iOS ref **56dc3e21** = `sk-k6-birlesim-6` ucu; 59799879 + streak 67889f23'ü içerir) (dal `sk-rn-his-medium` ← `origin/sk-rn-birlesim-4` ae921ce, worktree `RN-his-medium`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_0c43c830; **Blok 84**) · **`sk`ye BİRLEŞMEDİ**
 

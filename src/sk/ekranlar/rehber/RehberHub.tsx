@@ -63,7 +63,7 @@ export const RehberHub: React.FC = () => {
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={stil.geri}

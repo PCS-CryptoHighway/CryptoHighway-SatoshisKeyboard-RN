@@ -204,9 +204,10 @@ const LFAScreen = () => {
   const nextFreeSlot = useMemo(() => slots.findIndex(s => s === null), [slots]);
 
   const handleEquip = useCallback(
-    (userItemId: string) => {
+    (owned: ILFAGameItem) => {
       if (nextFreeSlot === -1) return;
-      equipMutation.mutate({ userItemId, slot: nextFreeSlot });
+      // Başarı hissi kancada (iOS LFAViewModel: playEquip(tier:) + fire(.success)).
+      equipMutation.mutate({ userItemId: owned.id, slot: nextFreeSlot, level: owned.level, itemCode: owned.itemCode });
     },
     [equipMutation, nextFreeSlot],
   );
@@ -542,7 +543,7 @@ const LFAScreen = () => {
                     </Pressable>
                   ) : (
                     <Pressable
-                      onPress={() => owned && handleEquip(owned.id)}
+                      onPress={() => owned && handleEquip(owned)}
                       disabled={nextFreeSlot === -1}
                       style={[
                         styles.equipButton,

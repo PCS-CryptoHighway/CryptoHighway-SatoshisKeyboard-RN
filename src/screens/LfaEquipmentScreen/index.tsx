@@ -106,7 +106,8 @@ const LfaEquipmentScreen = () => {
     (item: ILFAGameItem) => {
       if (nextFreeSlot === -1) return;
       equipMutation.mutate(
-        { userItemId: item.id, slot: nextFreeSlot },
+        // Başarı hissi kancada (iOS LFAViewModel: playEquip(tier:) + fire(.success)).
+        { userItemId: item.id, slot: nextFreeSlot, level: item.level, itemCode: item.itemCode },
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });

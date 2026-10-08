@@ -16,6 +16,8 @@ import {
   selectLfaBadgePassive,
 } from '../../services/lfa/lfa.service';
 import { useEffect } from 'react';
+import { fx } from '../../sk/fx/fx';
+import { kademeBilgisi } from '../../sk/ekranlar/defterler/sicil/envanter';
 import { useLFAStore, EquippedItemMap } from '../../store/LFA/LFAStore';
 
 // ============================================================
@@ -66,14 +68,23 @@ export const useEquippedLFAItems = (enabled = true) => {
 // EQUIP / UNEQUIP MUTATIONS
 // ============================================================
 
+/**
+ * Kuşanma isteği + hissin girdisi. `level` / `itemCode` sunucuya GİTMEZ: yalnız iOS
+ * `LFAViewModel.equipItem(tier:itemCode:)`ın başarı seremonisini seçer.
+ */
+export type EsyaKusanma = Omit<EquipItemPayload, 'gameSlug'> & { level?: number; itemCode?: string };
+
 export const useEquipItem = () => {
   const uid = useAuthStore(state => state.user?.uid);
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (
-      payload: Omit<EquipItemPayload, 'gameSlug'> & { slot: number },
-    ) => equipItem(uid!, { ...payload, gameSlug: 'lfa' }),
-    onSuccess: () => {
+    mutationFn: ({ userItemId, slot }: EsyaKusanma) =>
+      equipItem(uid!, { userItemId, slot, gameSlug: 'lfa' }),
+    onSuccess: (_veri, girdi) => {
+      // iOS LFAViewModel.equipItem başarısı: `playEquip(tier:itemCode:)` + `HapticManager.fire(.success)`.
+      // Hiss burada (ekranda değil): yük sheet'i · LFA · donanım ekranı aynı seremoniyi alır.
+      fx.kusanma(kademeBilgisi(girdi.level ?? 0).tier, girdi.itemCode);
+      fx.his('agirBasari');
       console.log('[BADGE_DEBUG] equip onSuccess → invalidating lfa-badge');
       queryClient.invalidateQueries({
         queryKey: ['equipped-items', uid, 'lfa'],
@@ -90,6 +101,8 @@ export const useUnequipItem = () => {
   return useMutation({
     mutationFn: (slot: number) => unequipItem(uid!, 'lfa', slot),
     onSuccess: () => {
+      // iOS LFAViewModel.unequipItem: `playEnhanced(.unequip)` + `HapticManager.fire(.rigid)` — çıkarmak kazanım değil.
+      fx.eylem('unequip', 'rigid');
       console.log('[BADGE_DEBUG] unequip onSuccess → invalidating lfa-badge');
       queryClient.invalidateQueries({
         queryKey: ['equipped-items', uid, 'lfa'],

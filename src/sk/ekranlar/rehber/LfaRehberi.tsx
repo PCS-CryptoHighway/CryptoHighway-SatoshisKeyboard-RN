@@ -125,7 +125,7 @@ export const LfaRehberi: React.FC<{ kapat: () => void; zirveKombo?: number }> = 
           testID="rehber-lfa-antrenman"
           accessibilityRole="button"
           onPress={() => {
-            his('light');
+            his('secim');
             kapat();
           }}
           style={({ pressed }) => [stil.antrenman, { backgroundColor: renk('brandCyan', t), opacity: pressed ? 0.85 : 1 }]}

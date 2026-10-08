@@ -206,7 +206,7 @@ const KusanmaRayi: React.FC<{ esyalar: readonly SalonEsyasi[] }> = ({ esyalar })
         disabled={!d.acikMi}
         onPress={() => {
           if (!d.acikMi) return;
-          his('light');
+          his('secim');
           useSecimler.getState().hatSec(secili ? null : hat, esyalar);
         }}
         style={[styles.kusanKarti, secili ? styles.kalinKenar : styles.inceKenar, { backgroundColor: alfa(r.girdi, secili ? 0.55 : 0.28), borderColor: halka }]}
@@ -299,7 +299,7 @@ export const DojoEviEkrani: React.FC = () => {
   const setTam = kusanilan ? hatTamamMi(kusanilan, liste) : false;
   const vurgu = kusanilan ? HAT_RENGI[kusanilan] : r.brandCyan;
   const envantere = () => {
-    his('light');
+    his('secim');
     yolYurut('inventory', navigation);
   };
   const sahipMap = new Map(liste.filter(e => e.quantity > 0 && e.itemCode).map(e => [e.itemCode as string, e]));

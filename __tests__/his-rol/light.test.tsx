@@ -198,7 +198,7 @@ describe('sessiz düğme (iOS geri / kapatma haptiksiz)', () => {
     act(() => {
       r = ReactTestRenderer.create(el);
     });
-    act(() => r!.root.findByProps({ testID: 'd' }).props.onPress());
+    act(() => r!.root.findAll(n => n.props.testID === 'd' && typeof n.props.onPress === 'function')[0].props.onPress());
   };
 
   it('varsayılan light · hisTuru null → yok · medium · secim', () => {

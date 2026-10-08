@@ -236,7 +236,7 @@ export const EkranCercevesi: React.FC<{ testID: string; children: ReactNode }> =
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={[stil.geri, { width: t.olcu.hedef, height: t.olcu.hedef }]}

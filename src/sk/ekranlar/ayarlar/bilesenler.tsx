@@ -99,7 +99,7 @@ export const AyarEkrani: React.FC<EkranProps> = ({ baslik, testID, children, ust
             accessibilityLabel={i18next.t('tradeCards.goBack')}
             hitSlop={8}
             onPress={() => {
-              his('light');
+              // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
               navigation.goBack();
             }}
             style={s.geri}
@@ -143,10 +143,12 @@ type AnahtarProps = {
   /** Kilitliyken tek satır durum (ör. "NOT AVAILABLE") — neden kilitli olduğu yerinde söylenir. */
   durum?: string;
   sol?: ReactNode;
+  /** Açılınca haptik (iOS satırının kendisi; varsayılan light). iOS bildirim anahtarları haptiksiz → `null`. */
+  hisAcik?: HisTuru | null;
 };
 
 /** Başlık + alt satır + anahtar (iOS `Toggle` satırı). */
-export const AnahtarSatiri: React.FC<AnahtarProps> = ({ testID, baslik, alt, acik, degisti, kilitli, durum, sol }) => {
+export const AnahtarSatiri: React.FC<AnahtarProps> = ({ testID, baslik, alt, acik, degisti, kilitli, durum, sol, hisAcik = 'light' }) => {
   const t = useTema();
   const s = useStil();
   return (
@@ -163,7 +165,7 @@ export const AnahtarSatiri: React.FC<AnahtarProps> = ({ testID, baslik, alt, aci
         value={acik}
         disabled={kilitli}
         onValueChange={v => {
-          if (v) his('light');
+          if (v && hisAcik) his(hisAcik);
           degisti(v);
         }}
         trackColor={{ true: t.renk.vurgu, false: t.renk.cizgi }}

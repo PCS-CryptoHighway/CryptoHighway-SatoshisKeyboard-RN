@@ -261,6 +261,8 @@ export const useGunlukDurumu = create<GunlukDurumu>((set, get) => ({
         kilometreTasi: false,
       });
       get().durumOku();
+    } else {
+      fx.sistem('dismiss', 'light'); // iOS DailyChallengeViewModel: zaten alındı / eşik yok → play(.dismiss, haptic: .light)
     }
     return s.veri;
   },

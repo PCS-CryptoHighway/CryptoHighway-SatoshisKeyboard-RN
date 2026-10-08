@@ -133,7 +133,7 @@ export const SkEsik: React.FC = () => {
         <View style={[s.sheet, { backgroundColor: c.kart }]}>
           <View style={s.sheetBaslik}>
             <UYazi rol="kartBasligi" renk={c.metin} tekSatir>{ut(sayfa === 'renkler' ? 'esik.renkler' : 'esik.yazi')}</UYazi>
-            <Pressable accessibilityRole="button" onPress={() => setSayfa(null)} style={s.hedef}>
+            <Pressable accessibilityRole="button" onPress={() => { fx.his('light'); setSayfa(null); }} style={s.hedef}>
               <UYazi rol="dugme" renk={c.metin} tekSatir>{ut('esik.tamam')}</UYazi>
             </Pressable>
           </View>

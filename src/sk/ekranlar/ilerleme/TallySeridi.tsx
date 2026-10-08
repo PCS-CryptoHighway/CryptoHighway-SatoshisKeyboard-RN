@@ -46,6 +46,7 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
   const cekmeDugmesi = (d: TallyDugumu) => (
     <Bas
       testID={`tally-cek-${d.sira}`}
+      hisTuru={null}
       onPress={() => cek(d)}
       accessibilityLabel={t('tally.draw')}
       style={stiller.cekDugme}

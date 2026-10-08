@@ -33,6 +33,7 @@ import { Vibration } from 'react-native';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { havuz, type ParcacikTuru } from './parcacik';
 import { geriBildirimAyari } from './ayar';
+import type { EsyaKademesi } from '../ekranlar/defterler/sicil/envanter';
 
 /** iOS `SKSes` — sentez kiti adları birebir. */
 export type SesTuru =
@@ -61,8 +62,11 @@ export type SesAdaptoru = {
  * iOS `HapticEvent` birebir: light · medium · heavy · successPop · warning · selectionChange.
  * Blok 84: + iOS `hapticFeedback(style: .rigid/.soft)` (yenilgi töreni · LFA çıkarma ·
  * Dōjō whiff) ve `hata` = iOS `HapticManager.fire(.error)` (rigid + 80 ms sonra rigid).
+ * Blok 86: `agirBasari` = iOS `HapticManager.fire(.success)` (heavy + 80 ms sonra success;
+ * LFA kuşanma başarısı).
  */
-export type HisTuru = 'light' | 'medium' | 'heavy' | 'success' | 'uyari' | 'secim' | 'rigid' | 'soft' | 'hata';
+export type HisTuru =
+  | 'light' | 'medium' | 'heavy' | 'success' | 'uyari' | 'secim' | 'rigid' | 'soft' | 'hata' | 'agirBasari';
 export type HisAdaptoru = { ad: string; tetikle: (tur: HisTuru) => void };
 
 /** Son çağrılar (en çok 64) — sessiz adaptörün dürüst kaydı ve testlerin ölçüsü. */
@@ -99,6 +103,16 @@ export const HAPTIK: HisAdaptoru = {
   ad: 'react-native-haptic-feedback',
   tetikle: tur => {
     try {
+      if (tur === 'agirBasari') {
+        // iOS `HapticManager.fire(.success)`: heavy, 80 ms sonra success bildirimi.
+        ReactNativeHapticFeedback.trigger('impactHeavy', HAPTIK_AYAR);
+        setTimeout(() => {
+          try {
+            ReactNativeHapticFeedback.trigger('notificationSuccess', HAPTIK_AYAR);
+          } catch {}
+        }, 80);
+        return;
+      }
       if (tur === 'hata') {
         // iOS `HapticManager.fire(.error)`: rigid, 80 ms sonra ikinci rigid.
         ReactNativeHapticFeedback.trigger('rigid', HAPTIK_AYAR);
@@ -112,6 +126,20 @@ export const HAPTIK: HisAdaptoru = {
       ReactNativeHapticFeedback.trigger(HAPTIK_TURU[tur], HAPTIK_AYAR);
     } catch {}
   },
+};
+
+/** iOS `SFXManager.identitySting(for:)` — kimlik hattı eşyaları (sting'i olanlar). */
+const KIMLIK_KODLARI = new Set([
+  'BUSHIDO_ZANSHIN_BLADE', 'BUSHIDO_MUSHIN_KEYS', 'BUSHIDO_ENSO_BRUSH', 'BUSHIDO_FUDO_EMBER', 'BUSHIDO_IKKEN_TAIKO',
+  'TEMPEST_RAIKO_FANG', 'TEMPEST_ARASHI_KEYS', 'TEMPEST_KAMINARI_DRUM', 'TEMPEST_DENKO_COIL', 'TEMPEST_SUSANOO_BANNER',
+  'TETSU_ANVIL', 'TETSU_HAMMER', 'TETSU_CHAIN', 'TETSU_BRAND', 'TETSU_CORE',
+]);
+/** iOS `playEquip(tier:)` — kademe → (ses, ilk vuruş). */
+const KUSANMA: Record<EsyaKademesi, [EylemSesi, HisTuru]> = {
+  STANDARD: ['equip', 'medium'],
+  PARAGON: ['equipParagon', 'heavy'],
+  ANCIENT: ['equipAncient', 'heavy'],
+  PRIMAL_ANCIENT: ['equipPrimal', 'heavy'],
 };
 
 let ses: SesAdaptoru = SESSIZ;
@@ -147,6 +175,26 @@ export const fx = {
   titresimIptal: () => Vibration.cancel(),
   eylem: (s: EylemSesi, h?: HisTuru) => sesCal('eylem', s, h),
   sistem: (s: SistemSesi, h?: HisTuru) => sesCal('sistem', s, h),
+  /**
+   * iOS `SFXManager.playEquip(tier:itemCode:)` — kademe merdiveni: Standard medium ·
+   * Paragon heavy · Ancient heavy + 150 ms success · Primal heavy + 120 ms success +
+   * 260 ms heavy. Kimlik eşyasında sting katmanı: Ancient 400 ms light · Primal 750 ms
+   * success (sting sesinin kendisi RN ses kataloğunda yok; adaptör bugün sessiz).
+   */
+  kusanma: (tier: EsyaKademesi, itemCode?: string | null) => {
+    const [s, h] = KUSANMA[tier];
+    sesCal('eylem', s, h);
+    const sonra = (ms: number, t: HisTuru) => setTimeout(() => hisCal(t), ms);
+    if (tier === 'ANCIENT') sonra(150, 'success');
+    if (tier === 'PRIMAL_ANCIENT') {
+      sonra(120, 'success');
+      sonra(260, 'heavy');
+    }
+    if (itemCode && KIMLIK_KODLARI.has(itemCode)) {
+      if (tier === 'ANCIENT') sonra(400, 'light');
+      if (tier === 'PRIMAL_ANCIENT') sonra(750, 'success');
+    }
+  },
   /** Prototipin `emit(kind, x, y, count, power)`i — `nokta` pencere koordinatı. */
   yay: (tur: ParcacikTuru, nokta: { x: number; y: number }, sayi: number, guc: number) =>
     havuz.yay(tur, nokta.x, nokta.y, sayi, guc),

@@ -28,6 +28,9 @@ import { Belir, Bloom, RadyalLeke, YildizAlani, useBelirme } from './hareket';
 
 export const HERO_YUKSEKLIGI = 176;
 
+/** iOS `OrderHeroBanner.greetedThisSession` — selam oturumda bir kez (spam yok). */
+let heroSelamlandi = false;
+
 export const OrderHero: React.FC<{
   benimOrder: string | null;
   aksan: string;
@@ -36,6 +39,12 @@ export const OrderHero: React.FC<{
   halkAdi: string | null;
 }> = ({ benimOrder, aksan, uyeler, doktrinSatiri, halkAdi }) => {
   const t = useTema();
+  // iOS OrderHubView.entrance: karakter selamı oturumda bir kez (doktrin sting'i + light).
+  useEffect(() => {
+    if (!benimOrder || !doktrin(benimOrder) || heroSelamlandi) return;
+    heroSelamlandi = true;
+    his('light');
+  }, [benimOrder]);
   const { width } = useWindowDimensions();
   const bloom = useBelirme(HAREKET.ceremony);
   const metin = useBelirme(HAREKET.arrive, 120);
@@ -337,6 +346,10 @@ export const ZaferToreni: React.FC<{ order: string; kapat: () => void }> = ({ or
   const d = doktrin(order);
   const aksan = d ? KIMLIK_AKSANI[d] : KIMLIK_AKSANI.tempest;
   const v = useBelirme(HAREKET.ceremony);
+  // iOS AchievementCelebrationOverlay (milestone yükü): görünüşte heavy.
+  useEffect(() => {
+    his('heavy');
+  }, []);
   return (
     <View testID="orders-zafer" style={[StyleSheet.absoluteFill, styles.perde, { backgroundColor: alfa(t.renk.zemin, 0.86) }]}>
       <Belir v={v} dy={12} style={[styles.torenKarti, { backgroundColor: t.renk.girdi, borderColor: alfa(aksan, 0.5) }]}>
@@ -348,7 +361,7 @@ export const ZaferToreni: React.FC<{ order: string; kapat: () => void }> = ({ or
           testID="orders-zafer-gir"
           accessibilityRole="button"
           onPress={() => {
-            his('light');
+            // iOS tören CTA'sı haptiksiz (his görünüşte).
             kapat();
           }}
           style={({ pressed }) => [styles.kapsulDugme, { backgroundColor: aksan, transform: [{ scale: pressed ? 0.97 : 1 }] }]}

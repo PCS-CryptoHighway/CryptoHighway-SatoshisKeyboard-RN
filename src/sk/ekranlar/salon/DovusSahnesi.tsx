@@ -535,7 +535,7 @@ const Toren: React.FC<{ sonuc: KosuBitti; olaySayisi: number; enIyiKombo: number
           testID="salon-toren-donus"
           accessibilityRole="button"
           onPress={() => {
-            his('light');
+            his('secim');
             a().boutKapat();
           }}
           style={styles.ucuncul}

@@ -439,7 +439,7 @@ export const SezonSayfasi: React.FC<{ baslik: string; testID: string; children: 
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={styles.geri}

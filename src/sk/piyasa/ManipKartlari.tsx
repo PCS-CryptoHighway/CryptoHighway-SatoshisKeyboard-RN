@@ -105,7 +105,7 @@ export const EnstrumanSeridi: React.FC<{ enstrumanlar: Enstruman[]; seciliId: st
               accessibilityLabel={`${e.ticker} ${e.name}`}
               accessibilityState={{ selected: secili }}
               onPress={() => {
-                his('light');
+                his('secim');
                 sec(e.id);
               }}
               style={[

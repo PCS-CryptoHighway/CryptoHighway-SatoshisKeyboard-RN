@@ -100,6 +100,7 @@ export const PaketRafi: React.FC<{ paketler: EtkinlikPaketi[]; vurgu: string; ta
                 his('light');
                 if (!sku) {
                   // Play kimliği çözülemedi: ödeme başlamaz, sebep söylenir (ücret alınmadı).
+                  his('uyari'); // iOS LiveEventDetailView: playEnhanced(.error, haptic: .warning)
                   Alert.alert(t('iap.error.title'), t('iap.productMissing'));
                   return;
                 }

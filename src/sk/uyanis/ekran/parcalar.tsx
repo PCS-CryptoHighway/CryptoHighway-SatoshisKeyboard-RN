@@ -12,7 +12,7 @@ import { Animated, Easing, Pressable, StyleSheet, View, type StyleProp, type Tex
 import { Text } from '../../harf/Metin';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { OLCU, rdl, yaziRolu, type SkYaziRolu } from '../../kabuk/tema';
-import { fx } from '../../fx/fx';
+import { fx, type HisTuru } from '../../fx/fx';
 
 export const r = () => rdl();
 
@@ -133,16 +133,22 @@ export const AksiyonTusu: React.FC<{
   );
 };
 
-/** Sessiz düğme rolü (`.dugme` + soluk) — CLOSE NOW · Not now · Cancel aynı rol. */
-export const SessizDugme: React.FC<{ etiket: string; renk?: string; basildi: () => void; acik?: boolean; cerceve?: string; testID?: string }> = ({
-  etiket, renk, basildi, acik = true, cerceve, testID,
+/**
+ * Sessiz düğme rolü (`.dugme` + soluk) — CLOSE NOW · Not now · Cancel aynı rol.
+ * `hisTuru`: iOS çağrı yerinin haptiği (varsayılan light); geri / kapatma `null` (iOS
+ * `GuestEntryView` "his:[YOK] — GERİ / KAPATMA").
+ */
+export const SessizDugme: React.FC<{
+  etiket: string; renk?: string; basildi: () => void; acik?: boolean; cerceve?: string; testID?: string; hisTuru?: HisTuru | null;
+}> = ({
+  etiket, renk, basildi, acik = true, cerceve, testID, hisTuru = 'light',
 }) => (
   <Pressable
     testID={testID}
     accessibilityRole="button"
     disabled={!acik}
     onPress={() => {
-      fx.his('light');
+      if (hisTuru) fx.his(hisTuru);
       basildi();
     }}
     style={[s.sessiz, cerceve ? dinamik({ borderWidth: 1, borderColor: cerceve, borderRadius: OLCU.dugmeKosesi, marginVertical: 0, paddingHorizontal: 12 }) : null]}

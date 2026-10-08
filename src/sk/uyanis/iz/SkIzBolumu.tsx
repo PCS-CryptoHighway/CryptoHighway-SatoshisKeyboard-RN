@@ -106,7 +106,7 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
     const m = /^https:\/\/([^/]+)(\/[^?#]*)?/.exec(url);
     if (!m) return deger(url, c.soluk);
     return (
-      <Pressable accessibilityRole="link" accessibilityHint={ut('sk.iz.a11y.belge')} onPress={() => setBelge(url)} style={s.hedef}>
+      <Pressable accessibilityRole="link" accessibilityHint={ut('sk.iz.a11y.belge')} onPress={() => { fx.his('light'); setBelge(url); }} style={s.hedef}>
         <UYazi rol="satirMetni" renk={c.vurgu} style={s.sag}>{m[1] + (m[2] ?? '')}</UYazi>
       </Pressable>
     );
@@ -198,7 +198,7 @@ const IzBalonKarti: React.FC<{ sayfaAc?: (kimlik: string) => void }> = ({ sayfaA
       )}
       <Modal visible={belge != null} animationType="slide" onRequestClose={() => setBelge(null)}>
         <View style={dinamik({ flex: 1, backgroundColor: c.zemin })}>
-          <SessizDugme etiket={ut('common.cancel')} basildi={() => setBelge(null)} />
+          <SessizDugme etiket={ut('common.cancel')} hisTuru={null} basildi={() => setBelge(null)} />
           {belge && <WebView source={{ uri: belge }} style={s.esnek} originWhitelist={['https://*']} />}
         </View>
       </Modal>

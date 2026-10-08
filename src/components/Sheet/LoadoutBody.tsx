@@ -86,11 +86,11 @@ const LoadoutItem: React.FC<LoadoutItemProps> = React.memo(
 
       if (isLoading) return;
 
-      fx.his('light');
-
       if (isEquipped) {
+        // iOS: çıkarma basışı haptiksiz (LFAItemEquipSection sistem diyaloğu); his başarıda (rigid).
         onUnequip(item.equippedSlot!);
       } else {
+        fx.his('light'); // iOS LFAItemEquipSection seçici: hapticFeedback() dokunuşta
         // Find first available slot (0, 1, or 2)
         onEquip(item, 0); // Default to slot 0, will be changed if taken
       }
@@ -170,26 +170,16 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
   const handleEquip = useCallback(
     (item: ILFAGameItem, _slot: number) => {
       const slot = findAvailableSlot();
-      equipMutation.mutate(
-        { userItemId: item.id, slot },
-        {
-          onSuccess: () => {
-            fx.his('success');
-          },
-        },
-      );
+      // Başarı hissi kancada (iOS LFAViewModel: playEquip(tier:) + fire(.success)).
+      equipMutation.mutate({ userItemId: item.id, slot, level: item.level, itemCode: item.itemCode });
     },
     [equipMutation, findAvailableSlot],
   );
 
   const handleUnequip = useCallback(
     (slot: number) => {
-      unequipMutation.mutate(slot, {
-        onSuccess: () => {
-          // iOS LFAViewModel.unequipItem: HapticManager.fire(.rigid) — çıkarmak kazanım değil.
-          fx.his('rigid');
-        },
-      });
+      // Başarı hissi kancada (iOS LFAViewModel.unequipItem: fire(.rigid)).
+      unequipMutation.mutate(slot);
     },
     [unequipMutation],
   );

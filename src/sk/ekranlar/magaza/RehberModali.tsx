@@ -7,7 +7,6 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTema } from '../../tema';
-import { his } from '../../kabuk/his';
 import { mT } from './dil';
 import { MYazi } from './bilesenler';
 import { alfa } from './renkler';
@@ -33,7 +32,7 @@ export const RehberModali: React.FC<{ acik: boolean; onKapat: () => void }> = ({
             hitSlop={8}
             style={styles.tus}
             onPress={() => {
-              his('light');
+              // iOS StoreGuideModal "Done": yalnız dismiss() — haptiksiz.
               onKapat();
             }}
           >

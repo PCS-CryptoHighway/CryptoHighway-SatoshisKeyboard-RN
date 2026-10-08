@@ -56,7 +56,7 @@ export const MagazaEkrani: React.FC = () => {
           accessibilityRole="button"
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={styles.geri}
@@ -119,11 +119,11 @@ export const MagazaEkrani: React.FC = () => {
           {mT(sekme === 'subscriptions' ? 'purchase.legal.autorenew' : 'purchase.legal.onetime')}
         </MYazi>
         <View style={styles.yasal}>
-          <Pressable testID="magaza-kosullar" accessibilityRole="link" onPress={() => yolYurut('termsOfUse', navigation as never)} hitSlop={8}>
+          <Pressable testID="magaza-kosullar" accessibilityRole="link" onPress={() => { his('light'); yolYurut('termsOfUse', navigation as never); }} hitSlop={8}>
             <MYazi renk={r.brandCyan} inter={[10, 'semibold']}>{mT('purchase.legal.terms')}</MYazi>
           </Pressable>
           <MYazi renk={r.solukIkincil} inter={[10, 'regular']}>·</MYazi>
-          <Pressable testID="magaza-gizlilik" accessibilityRole="link" onPress={() => yolYurut('privacyPolicy', navigation as never)} hitSlop={8}>
+          <Pressable testID="magaza-gizlilik" accessibilityRole="link" onPress={() => { his('light'); yolYurut('privacyPolicy', navigation as never); }} hitSlop={8}>
             <MYazi renk={r.brandCyan} inter={[10, 'semibold']}>{mT('purchase.legal.privacy')}</MYazi>
           </Pressable>
         </View>

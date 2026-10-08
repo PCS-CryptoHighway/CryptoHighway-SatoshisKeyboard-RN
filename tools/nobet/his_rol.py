@@ -131,9 +131,11 @@ R = [
     # piyasa / paket / terminal / Classic
     ("launch-success-uc", "src/sk/piyasa/LaunchKartlari.tsx",
      r"ok && his\('success'\)[\s\S]*n > 0 && his\('success'\)[\s\S]*ok && his\('success'\)"),
-    ("lfa-cikar-rigid", "src/components/Sheet/LoadoutBody.tsx", r"onSuccess: \(\) => \{\s*fx\.his\('rigid'\);"),
+    # Blok 86: çıkarma hissi kancaya taşındı (iOS LFAViewModel.unequipItem; üç RN yolu aynı)
+    ("lfa-cikar-rigid", "src/hook/LFA/lfa.hook.ts", r"mutationFn: \(slot: number\) => unequipItem\(uid!, 'lfa', slot\),\s*onSuccess: \(\) => \{\s*fx\.eylem\('unequip', 'rigid'\);"),
     # tür kümesi iOS `UIImpactFeedbackGenerator` + `HapticManager.fire(.error)`
-    ("fx-tur-kumesi", "src/sk/fx/fx.ts", r"export type HisTuru = 'light' \| 'medium' \| 'heavy' \| 'success' \| 'uyari' \| 'secim' \| 'rigid' \| 'soft' \| 'hata';"),
+    ("fx-tur-kumesi", "src/sk/fx/fx.ts",
+     r"export type HisTuru =\s*\| 'light' \| 'medium' \| 'heavy' \| 'success' \| 'uyari' \| 'secim' \| 'rigid' \| 'soft' \| 'hata' \| 'agirBasari';"),
     ("fx-hata-iki-rigid", "src/sk/fx/fx.ts", r"tur === 'hata'[\s\S]{0,200}?trigger\('rigid'[\s\S]{0,200}?trigger\('rigid'[\s\S]{0,80}?80\)"),
     ("kabuk-his-tum-turler", "src/sk/kabuk/his.ts", r"his = \(tur: HisTuru = 'light'\) => fx\.his\(tur\)"),
 ]
@@ -276,8 +278,9 @@ R_L = [
     ("fx-agir-basari", "src/sk/fx/fx.ts",
      r"tur === 'agirBasari'[\s\S]{0,200}?trigger\('impactHeavy'[\s\S]{0,200}?trigger\('notificationSuccess'[\s\S]{0,80}?80\)"),
     ("fx-kusanma-merdiven", "src/sk/fx/fx.ts",
-     r"kusanma: \(tier: EsyaKademesi, itemCode\?: string \| null\) =>[\s\S]*?STANDARD: \['equip', 'medium'\][\s\S]*?PARAGON: \['equipParagon', 'heavy'\]"
-     r"[\s\S]*?ANCIENT: \['equipAncient', 'heavy'\][\s\S]*?PRIMAL_ANCIENT: \['equipPrimal', 'heavy'\]"),
+     r"const KUSANMA[^=]*= \{\s*STANDARD: \['equip', 'medium'\],\s*PARAGON: \['equipParagon', 'heavy'\],"
+     r"\s*ANCIENT: \['equipAncient', 'heavy'\],\s*PRIMAL_ANCIENT: \['equipPrimal', 'heavy'\],[\s\S]*?"
+     r"kusanma: \(tier: EsyaKademesi, itemCode\?: string \| null\) => \{\s*const \[s, h\] = KUSANMA\[tier\];\s*sesCal\('eylem', s, h\);"),
     ("fx-kusanma-gecikmeler", "src/sk/fx/fx.ts",
      r"tier === 'ANCIENT'\) sonra\(150, 'success'\)[\s\S]{0,200}?tier === 'PRIMAL_ANCIENT'\) \{\s*sonra\(120, 'success'\);\s*sonra\(260, 'heavy'\);"),
     ("fx-kusanma-kimlik", "src/sk/fx/fx.ts",
@@ -314,7 +317,7 @@ R_L = [
      r"if \(!benimOrder \|\| !doktrin\(benimOrder\) \|\| heroSelamlandi\) return;\s*heroSelamlandi = true;\s*his\('light'\);"),
     ("order-zafer-heavy", "src/sk/ekranlar/lonca/orders/parcalar.tsx", r"useEffect\(\(\) => \{\s*his\('heavy'\);[^}]*\}, \[\]\);"),
     ("emir-doldu-success", "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts",
-     r"didSubmitRef\.current = false;\s*fx\.his\('success'\);\s*goBack\(\);"),
+     r"didSubmitRef\.current = false;\s*fx\.his\('success'\);( //[^\n]*)?\s*goBack\(\);"),
     ("emir-hata-uyari", "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts", r"\(error: AppError\) => \{\s*fx\.his\('uyari'\);"),
 ]
 YOK_L = [
@@ -358,7 +361,7 @@ TUM = {
     "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},
     "src/screens/CreateOrderScreen/hooks/useCreateOrder.ts": {"light": 1, "success": 1, "uyari": 1},
-    "src/screens/MarketScreen/Action/index.tsx": {"light": 1},
+    "src/screens/MarketScreen/Action/index.tsx": {"desen": 1},  # ölü yüzey (MarketScreen hiçbir rotada yok) — dokunulmadı
     "src/screens/Profiles/SettingsScreen/components/FeedbackSection.tsx": {"light": 1, "success": 1},
     "src/sk/bilgi/SkBilgiDugmesi.tsx": {"light": 1},
     "src/sk/bilgi/SkBilgiSayfasi.tsx": {"light": 1},
@@ -554,7 +557,7 @@ def main():
         for h in hatalar:
             print(f"  🔴 {h}")
         bitir(KIRMIZI, f"{AD}: {len(hatalar)} kural kırmızı")
-    bitir(YESIL, f"{AD}: açık 'medium' haptikleri iOS {IOS_REF} birebir ({sum(ONAYLI.values())} onaylı · "
+    bitir(YESIL, f"{AD}: haptik rolleri iOS {IOS_REF} birebir (medium {sum(ONAYLI.values())} onaylı · "
                  f"{len(IOS) + len(IOS_L) + len(IOS_YOK)} iOS kaynak kuralı · {len(R) + len(YOK) + len(R_L) + len(YOK_L)} RN rol kuralı · "
                  f"{sum(sum(v.values()) for v in TUM.values())} haptik / {len(TUM)} dosya tür envanteri)")
 

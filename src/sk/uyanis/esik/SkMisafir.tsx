@@ -50,8 +50,8 @@ export const SkMisafir: React.FC = () => {
   const [gonderiliyor, setGonderiliyor] = useState(false);
   const yeterli = yas(d) >= ASGARI_YAS;
 
+  // iOS AgeGateField: sistem DatePicker — uygulama kodu haptik çalmaz.
   const degistir = (alan: 'y' | 'a' | 'g', adim: number) => {
-    fx.his('light');
     setD(o => {
       const n = { ...o, [alan]: o[alan] + adim };
       if (n.a < 1) n.a = 12;
@@ -132,16 +132,19 @@ export const SkMisafir: React.FC = () => {
         testID="sk-misafir-yolaCik"
         accessibilityRole="button"
         disabled={!yeterli || gonderiliyor}
-        onPress={yolaCik}
+        onPress={() => {
+          fx.his('light'); // iOS CustomButton: hapticFeedback() → action()
+          yolaCik();
+        }}
         style={[s.cta, dinamik({ backgroundColor: c.vurgu, opacity: yeterli ? 1 : 0.4 })]}
       >
         <UYazi rol="dugme" renk={c.vurguUstu} tekSatir>{ut(gonderiliyor ? 'guest.entry.opening' : 'guest.entry.setOut')}</UYazi>
       </Pressable>
       <UYazi rol="bilgi" renk={c.soluk} style={[s.orta, s.cihazNotu]}>{ut('guest.entry.deviceBound')}</UYazi>
       {/* h.53 — hesabı olanın kapısı: bugünkü giriş ekranı. */}
-      <SessizDugme etiket={ut('esik.hesap')} renk={c.vurgu} acik={!gonderiliyor} basildi={() => nav.navigate('Welcome')} />
+      <SessizDugme etiket={ut('esik.hesap')} renk={c.vurgu} acik={!gonderiliyor} hisTuru="secim" basildi={() => nav.navigate('Welcome')} />
       <View style={s.esnek} />
-      <SessizDugme etiket={ut('guest.entry.back')} acik={!gonderiliyor} basildi={() => nav.goBack()} />
+      <SessizDugme etiket={ut('guest.entry.back')} acik={!gonderiliyor} hisTuru={null} basildi={() => nav.goBack()} />
       {gonderiliyor && (
         <View style={[StyleSheet.absoluteFill, s.perde, { backgroundColor: alfa(c.zemin.slice(0, 7), 0.9) }]}>
           <ActivityIndicator color={c.vurgu} />

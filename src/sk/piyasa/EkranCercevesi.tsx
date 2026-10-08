@@ -13,7 +13,6 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';
 import { useTema } from '../tema';
-import { his } from '../kabuk/his';
 import { useSkKaydirma } from '../kabuk/kaydirma';
 import type { SkDunyaAdi } from '../kabuk/sozlesme';
 import { piyasaT } from './metin';
@@ -44,7 +43,7 @@ export const EkranCercevesi: React.FC<Props> = ({ testID, baslik, dilAnahtari, d
             accessibilityLabel={i18next.t('tradeCards.goBack')}
             hitSlop={8}
             onPress={() => {
-              his('light');
+              // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
               navigation.goBack();
             }}
             style={stiller.geri}

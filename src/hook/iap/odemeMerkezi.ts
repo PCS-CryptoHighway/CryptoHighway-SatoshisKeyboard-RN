@@ -9,6 +9,7 @@ import type { Purchase, PurchaseError } from 'react-native-iap';
 import i18n from 'i18next';
 import { getAuth } from '@react-native-firebase/auth';
 import { createUILogger } from '../../utils/logger';
+import { fx } from '../../sk/fx/fx';
 import { teslimKarari, hatadanCevap, tuketilebilirMi, finishBitmisSayilir } from './teslimKarari';
 import type { TeslimKarari } from './teslimKarari';
 import { rotaBul } from './grantRoutes';
@@ -159,15 +160,18 @@ function hepsiBitti(productId: string | null) {
 function akibetiSoyle(karar: TeslimKarari) {
   switch (karar.akibet) {
     case 'delivered':
+      fx.eylem('win', 'success'); // iOS PurchaseScreen teslim: playEnhanced(.win, haptic: .successPop)
       Alert.alert(t('iap.success.title'), t('iap.success.body'));
       break;
     case 'alreadyProcessed':
       Alert.alert(t('iap.alreadyYours.title'), t('iap.alreadyYours.body'));
       break;
     case 'reversed':
+      fx.his('uyari'); // iOS: HapticManager.fire(.warning)
       Alert.alert(t('iap.reversed.title'), t('iap.reversed.body'));
       break;
     case 'alreadyOwned':
+      fx.his('uyari'); // iOS: HapticManager.fire(.warning)
       Alert.alert(t('iap.alreadyOwnedRefund.title'), t('iap.alreadyOwnedRefund.body'));
       break;
     case 'ownedByAnother':
@@ -177,6 +181,7 @@ function akibetiSoyle(karar: TeslimKarari) {
       Alert.alert(t('iap.paidQueued.title'), t('iap.paidQueued.body'));
       break;
     case 'rejected':
+      fx.eylem('error', 'uyari'); // iOS: satın alma hatası playEnhanced(.error, haptic: .warning)
       Alert.alert(t('iap.rejected.title'), t('iap.rejected.body'));
       break;
   }

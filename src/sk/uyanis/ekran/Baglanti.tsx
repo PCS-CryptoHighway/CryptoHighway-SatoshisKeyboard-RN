@@ -138,7 +138,7 @@ const CuzdanSheet: React.FC<{ akis: UyanisAkisi; acik: boolean; kapat: () => voi
           {kapi('GOOGLE')}
         </View>
         {not && <UYazi rol="satirMetni" renk={c.zarar} style={s.orta}>{ut(CUZDAN_HATA_METNI[not])}</UYazi>}
-        <SessizDugme etiket={ut('common.cancel')} acik={!bekleniyor} basildi={kapat} />
+        <SessizDugme etiket={ut('common.cancel')} acik={!bekleniyor} hisTuru={null} basildi={kapat} />
         {bekleniyor && <ActivityIndicator color={c.vurgu} style={StyleSheet.absoluteFill} />}
         {sayfa && SkBilgiKatalog.sayfa(sayfa) && (
           <View style={[StyleSheet.absoluteFill, { backgroundColor: c.zemin }]}>

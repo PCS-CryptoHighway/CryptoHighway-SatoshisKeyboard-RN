@@ -15,7 +15,6 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18next from 'i18next';
 import { useTema, aileStili, type SkYaziRolu } from '../../../tema';
-import { his } from '../../../kabuk/his';
 
 /** Mono (`sfMono`) ya da gövde (`inter`) — punto + ağırlık; iOS `.medium` → 400 (Inter'in 500'ü yok). */
 export const yazi = (aile: 'mono' | 'inter', punto: number, agirlik: 400 | 700 | 900, aralik = 0): TextStyle => ({
@@ -124,7 +123,7 @@ export const SalonEkrani: React.FC<EkranProps> = ({ baslik, testID, children, sa
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={[styles.geri, { width: t.olcu.hedef - 12, height: t.olcu.hedef }]}

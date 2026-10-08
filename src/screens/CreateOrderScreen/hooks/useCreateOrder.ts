@@ -148,6 +148,7 @@ export const useCreateOrder = (
 
   const handleOrderError = useCallback(
     (error: AppError) => {
+      fx.his('uyari'); // iOS LongShortSheet: createError → playEnhanced(.error, haptic: .warning)
       if (error.code === 'INSUFFICIENT_GOLD') {
         const requiredGold = Math.floor(leverage / 100) || 1;
         // Okunamazsa 0 değil (RN-okunamaz): bilinmeyen Gold'a "You have 0 · Missing N" denmez.
@@ -202,6 +203,7 @@ export const useCreateOrder = (
       !orderError
     ) {
       didSubmitRef.current = false;
+      fx.his('success'); // iOS LongShortSheet doluluk: playEnhanced(.tradeOpen, haptic: .successPop)
       goBack();
     }
     prevIsSubmitting.current = isSubmitting;
@@ -210,8 +212,7 @@ export const useCreateOrder = (
   const execute = useCallback(
     (targetSide: 'LONG' | 'SHORT') => {
       setSide(targetSide);
-      const pattern = targetSide === 'LONG' ? [0, 10, 8, 18] : [0, 25, 12, 35];
-      fx.titresim(pattern);
+      fx.his('light'); // iOS CustomButton: hapticFeedback() (kaldıraç deseni iOS'ta yok)
       didSubmitRef.current = true;
       if (targetSide === 'LONG') {
         submitLong({ onError: handleOrderError });

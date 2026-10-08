@@ -221,6 +221,7 @@ export const StrikeSonucKarti: React.FC<{ akis: UyanisAkisi; sonuc: StrikeSonucu
             {!won && (
               <SessizDugme
                 testID="sk-strike-rovans"
+                hisTuru="medium"
                 etiket={ut(duz || !tamam ? 'uyanis.sonuc.tekrar' : 'uyanis.sonuc.rovans')}
                 renk={c.zarar}
                 cerceve={c.zarar}

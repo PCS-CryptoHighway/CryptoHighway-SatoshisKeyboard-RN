@@ -79,7 +79,7 @@ export const LfaModBasligi: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
                       accessibilityRole="button"
                       accessibilityState={{ selected: secili }}
                       onPress={() => {
-                        his('light');
+                        his('secim');
                         setAcik(false);
                         lfaModunaGit(m, simdiki, navigation);
                       }}

@@ -22,6 +22,7 @@ import {
 import { Text } from '../../harf/Metin';
 import { useTema, type SkYaziRolu } from '../../tema';
 import { his } from '../../kabuk/his';
+import type { HisTuru } from '../../fx/fx';
 import { MIkon } from './ikonlar';
 import { alfa, MAGAZA_KIMLIK } from './renkler';
 import { mT } from './dil';
@@ -88,10 +89,12 @@ type DugmeProps = {
   ikon?: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  /** iOS çağrı yerinin haptiği (varsayılan light; ör. abonelik yönet/planlar `.action, .medium`). */
+  hisTuru?: HisTuru;
 };
 
 export const MDugme: React.FC<DugmeProps> = ({
-  testID, etiket, dolgu, murekkep, cerceve, kapali, bekliyor, sonuk, ikon, onPress, style,
+  testID, etiket, dolgu, murekkep, cerceve, kapali, bekliyor, sonuk, ikon, onPress, style, hisTuru = 'light',
 }) => (
   <Pressable
     testID={testID}
@@ -99,7 +102,7 @@ export const MDugme: React.FC<DugmeProps> = ({
     accessibilityState={{ disabled: !!kapali, busy: !!bekliyor }}
     disabled={kapali}
     onPress={() => {
-      his('light');
+      his(hisTuru);
       onPress();
     }}
     style={({ pressed }) => [

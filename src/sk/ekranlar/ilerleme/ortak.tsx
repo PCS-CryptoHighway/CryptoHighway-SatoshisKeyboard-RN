@@ -34,7 +34,7 @@ import i18next from 'i18next';
 import { useTema, type Tema } from '../../tema';
 import type { SkYaziRolu } from '../../tema';
 import { his } from '../../kabuk/his';
-import { fx } from '../../fx/fx';
+import { fx, type HisTuru } from '../../fx/fx';
 import { IlerlemeIkon } from './ikon';
 import { KADEME_AKSANI, seriKademesi, type SeriKademesi } from './kurallar';
 import { useTorenKuyrugu, type Toren } from './durum';
@@ -338,7 +338,7 @@ export const Bas: React.FC<{
   children?: React.ReactNode;
   testID?: string;
   accessibilityLabel?: string;
-  hisTuru?: 'light' | 'medium' | null;
+  hisTuru?: HisTuru | null;
 }> = ({ onPress, disabled, style, children, testID, accessibilityLabel, hisTuru = 'light' }) => (
   <Pressable
     testID={testID}
@@ -386,7 +386,7 @@ export const EkranKabugu: React.FC<{
             accessibilityLabel={i18next.t('tradeCards.goBack')}
             hitSlop={8}
             onPress={() => {
-              his('light');
+              // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
               navigation.goBack();
             }}
             style={[stiller.geri, { height: t.olcu.hedef, width: t.olcu.hedef - 12 }]}

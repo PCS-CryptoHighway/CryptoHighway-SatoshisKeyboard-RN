@@ -220,7 +220,7 @@ const Segment: React.FC<{
               disabled={kilitli}
               onPress={() => {
                 if (on) return;
-                his('light');
+                his('secim');
                 sec(v);
               }}
               style={[stil.segmentTus, on ? { borderColor: t.renk.vurgu, backgroundColor: t.renk.vurgu } : { borderColor: t.renk.cizgi }]}
@@ -241,7 +241,7 @@ const Siddet: React.FC<{ deger: number; kilitli: boolean; eksik: string; ayarla:
   const adim = (yon: 1 | -1) => {
     const v = Math.round((deger + yon * 0.05) * 100) / 100;
     if (v < 0.5 - 1e-9 || v > 1.3 + 1e-9) return;
-    his('light');
+    // iOS Slider.onChange yalnız markCustom() — haptiksiz.
     ayarla(v);
   };
   return (
@@ -275,7 +275,7 @@ const OnAyarKarti: React.FC<{ q: Kalite; secili: boolean; dokumAcik: boolean; ki
       accessibilityState={{ selected: secili, disabled: kilitli }}
       disabled={kilitli}
       onPress={() => {
-        his('light');
+        his('secim');
         sec();
       }}
       style={[t.rol.kart, stil.onAyar, secili ? { borderColor: t.renk.vurguCerceve } : null]}

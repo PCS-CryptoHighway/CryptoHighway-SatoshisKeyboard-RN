@@ -81,7 +81,7 @@ export const Istatistik: React.FC = () => {
               accessibilityRole="button"
               accessibilityState={{ selected: secili }}
               onPress={() => {
-                his('light');
+                his('secim');
                 getir(b);
               }}
               style={[stil.secenek, { borderRadius: t.olcu.cipKosesi, backgroundColor: secili ? t.renk.vurgu : t.renk.vurgu10 }]}

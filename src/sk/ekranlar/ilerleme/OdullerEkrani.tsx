@@ -100,6 +100,7 @@ const BosDurum: React.FC = () => {
       </Text>
       <Bas
         testID={sezonCanli ? 'oduller-kapi-sezon' : 'oduller-kapi-lfa'}
+        hisTuru="secim"
         onPress={() => yolYurut(sezonCanli ? 'highwayPass' : 'lfaPlay', navigation)}
         style={[stiller.kapi, { backgroundColor: hex(tema, 'vurgu') }]}
       >

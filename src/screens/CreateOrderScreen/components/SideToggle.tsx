@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
+import { fx } from '../../../sk/fx/fx';
 import {
   horizontalScale,
   moderateScale,
@@ -19,7 +20,10 @@ const SideToggle = ({ side, onSelect }: SideToggleProps) => {
     <View style={styles.container}>
       <Pressable
         style={[styles.tab, side === 'SHORT' && styles.tabActiveShort]}
-        onPress={() => onSelect('SHORT')}
+        onPress={() => {
+          fx.his('medium'); // iOS LongShortSheet yön seçimi: hapticFeedback(style: .medium) — karar ağır
+          onSelect('SHORT');
+        }}
       >
         <Text
           style={[styles.label, side === 'SHORT' && styles.labelActiveShort]}
@@ -29,7 +33,10 @@ const SideToggle = ({ side, onSelect }: SideToggleProps) => {
       </Pressable>
       <Pressable
         style={[styles.tab, side === 'LONG' && styles.tabActiveLong]}
-        onPress={() => onSelect('LONG')}
+        onPress={() => {
+          fx.his('medium');
+          onSelect('LONG');
+        }}
       >
         <Text style={[styles.label, side === 'LONG' && styles.labelActiveLong]}>
           Long

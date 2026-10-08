@@ -80,6 +80,7 @@ export const LfaModKarti: React.FC<{ simdiki: LfaModu }> = ({ simdiki }) => {
                     <Bas
                       key={m}
                       testID={`lfa-mod-${m}`}
+                      hisTuru="secim"
                       onPress={() => sec(m)}
                       style={[
                         stiller.secenek,

@@ -145,14 +145,17 @@ const SayfaBasligi: React.FC<{ p: P; acEgitim: () => void }> = ({ p, acEgitim })
 /** Okunamayan değerin sesi (üst çubukla aynı: iOS `seri: nil`). */
 const soruluyor = () => skT('sk.m3.durum.soruluyor', 'CONNECTING…');
 
-const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri?: number }> = ({ p, ilerleme, seri }) => {
-  const renk = seri !== undefined && seri > 0 ? p.isi : p.soluk;
-  // Günün YUMUŞAK NABZI: seri değişince tek sefer (seremoni sunucuda, burada çiftlenmez).
+/**
+ * Günün YUMUŞAK NABZI: seri değişince tek sefer (seremoni sunucuda, burada çiftlenmez).
+ * iOS `.onChange(of: currentStreak) { old, new in guard let new, new > 0, old != new }`:
+ * onChange açılıştaki değeri görmez (önceki = ilk değer), ama boş → değer geçişi (ilk
+ * okuma) bir değişikliktir ve çalar. Depo paylaşımlı (`useSeriDurumu`, iOS EnvironmentObject).
+ */
+export const useGununNabzi = (ham: number | undefined) => {
   const nabiz = useRef(new Animated.Value(1)).current;
-  const onceki = useRef<number | undefined>(undefined);
-  const ham = ilerleme?.currentStreak;
+  const onceki = useRef(ham);
   useEffect(() => {
-    if (ham !== undefined && ham > 0 && onceki.current !== undefined && onceki.current !== ham) {
+    if (ham !== undefined && ham > 0 && onceki.current !== ham) {
       his('medium');
       Animated.sequence([
         Animated.spring(nabiz, { toValue: 1.08, useNativeDriver: true, speed: 30, bounciness: 10 }),
@@ -161,6 +164,12 @@ const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri?: number }> = (
     }
     onceki.current = ham;
   }, [ham, nabiz]);
+  return nabiz;
+};
+
+const Kahraman: React.FC<{ p: P; ilerleme?: SeriIlerlemesi; seri?: number }> = ({ p, ilerleme, seri }) => {
+  const renk = seri !== undefined && seri > 0 ? p.isi : p.soluk;
+  const nabiz = useGununNabzi(ilerleme?.currentStreak);
 
   const faz = aktiflikFazi(ilerleme?.lastActiveDate);
   const odul = yarinOdulu(seri ?? 0, faz.kirik, ilerleme?.dailyRewardEligible);

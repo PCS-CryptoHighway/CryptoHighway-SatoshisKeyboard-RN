@@ -207,7 +207,7 @@ export const BildirimAyarlari: React.FC = () => {
 
   /** iOS `loadFailRow` "Retry" → `refreshBackendData()`. */
   const tekrarDene = useCallback(() => {
-    his('light');
+    his('secim');
     sunucudanYukle();
   }, [sunucudanYukle]);
 
@@ -257,6 +257,7 @@ export const BildirimAyarlari: React.FC = () => {
     }
     if (izin === 'izinli') {
       pushAyarla(true);
+      his('success'); // iOS: yalnız izin VAR + ON geçişinde playEnhanced(.success, haptic: .successPop)
       kayitPlanla();
     } else if (izin === 'reddedildi') {
       pushAyarla(false);
@@ -278,6 +279,7 @@ export const BildirimAyarlari: React.FC = () => {
       // an cihaz Server'a kaydedilir (yoksa token bir sonraki açılışa kadar yok).
       pushCihaziniKaydet();
       pushAyarla(true);
+      his('success'); // iOS askForPermission granted: playEnhanced(.success, haptic: .successPop)
       kayitPlanla();
     } else if (d === 'reddedildi') {
       // Android "bir daha sorma"yı seçtiyse diyalog hiç açılmaz: tek yol Ayarlar.
@@ -395,6 +397,7 @@ export const BildirimAyarlari: React.FC = () => {
           <AyarKarti>
             <AnahtarSatiri
               testID="ayar-bildirim-push"
+              hisAcik={null}
               baslik={aT('settings.notif.push')}
               alt={aT('settings.notif.pushHint')}
               acik={push}
@@ -409,6 +412,7 @@ export const BildirimAyarlari: React.FC = () => {
         <AyarKarti testID="ayar-bildirim-hatirlatmalar">
           <AnahtarSatiri
             testID="ayar-bildirim-streak"
+            hisAcik={null}
             baslik={aT('settings.notif.streakReminder')}
             alt={aT('settings.notif.streakReminderHint')}
             acik={false}
@@ -419,6 +423,7 @@ export const BildirimAyarlari: React.FC = () => {
           <Ayrac />
           <AnahtarSatiri
             testID="ayar-bildirim-gunluk"
+            hisAcik={null}
             baslik={aT('settings.notif.dailyReturn')}
             alt={aT('settings.notif.dailyReturn.sub')}
             acik={false}
@@ -437,6 +442,7 @@ export const BildirimAyarlari: React.FC = () => {
                 {i > 0 ? <Ayrac /> : null}
                 <AnahtarSatiri
                   testID={`ayar-bildirim-konu-${k.kod}`}
+                  hisAcik={null}
                   baslik={aT(k.baslik)}
                   acik={acik}
                   kilitli={!push || !kilitAcik}

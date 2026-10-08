@@ -65,7 +65,7 @@ const AkisSatiri: React.FC<{ k: LansmanKarti; secili: boolean; sec: () => void; 
       accessibilityLabel={`${k.ticker} ${k.name}`}
       accessibilityState={{ selected: secili }}
       onPress={() => {
-        his('light');
+        his('secim');
         sec();
       }}
       style={[stiller.akisSatiri, { borderColor: secili ? t.renk.vurgu : t.renk.cizgi }, secili ? stiller.cerceve2 : stiller.cerceve1]}
@@ -488,7 +488,7 @@ export const BenimkilerKarti: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
           testID={`sk-launch-benim-${k.id}`}
           accessibilityRole="button"
           onPress={() => {
-            his('light');
+            his('secim');
             h.sec(k.id);
           }}
           style={stiller.benimSatiri}

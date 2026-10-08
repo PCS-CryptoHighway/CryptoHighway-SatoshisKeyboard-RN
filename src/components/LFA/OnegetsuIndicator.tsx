@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { View, StyleSheet, Modal, Pressable, Dimensions } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -74,7 +74,6 @@ const OnegetsuIndicator = () => {
   const showOverlay = useLFAStore(state => state.isOverlayVisible);
   const sendOmegatsu = useLFAStore(state => state.sendOmegatsu);
   const recordOmegatsuTap = useLFAStore(state => state.recordOmegatsuTap);
-  const hapticIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const lineHeight = useSharedValue(0);
   const lineOpacity = useSharedValue(0);
@@ -89,11 +88,8 @@ const OnegetsuIndicator = () => {
 
   useEffect(() => {
     if (isOnegetsuActive) {
-      fx.his('success');
-
-      hapticIntervalRef.current = setInterval(() => {
-        fx.his('light');
-      }, 800);
+      // iOS OnegetsuOverlay.startAnimation: fazın başında TEK heavy; periyodik haptik yok.
+      fx.his('heavy');
 
       shakeX.value = withRepeat(
         withSequence(
@@ -160,11 +156,6 @@ const OnegetsuIndicator = () => {
         true,
       );
     } else {
-      if (hapticIntervalRef.current) {
-        clearInterval(hapticIntervalRef.current);
-        hapticIntervalRef.current = null;
-      }
-
       cancelAnimation(glowScale);
       cancelAnimation(glowOpacity);
       cancelAnimation(glow2Scale);
@@ -179,12 +170,6 @@ const OnegetsuIndicator = () => {
       glowIntensity.value = 0;
       shakeX.value = 0;
     }
-
-    return () => {
-      if (hapticIntervalRef.current) {
-        clearInterval(hapticIntervalRef.current);
-      }
-    };
   }, [isOnegetsuActive]);
 
   const triggerSlash = useCallback(() => {

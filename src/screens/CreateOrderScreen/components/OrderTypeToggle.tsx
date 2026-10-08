@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
+import { fx } from '../../../sk/fx/fx';
 import {
   horizontalScale,
   moderateScale,
@@ -28,7 +29,10 @@ const OrderTypeToggle = ({ value, onSelect }: OrderTypeToggleProps) => {
         <Pressable
           key={key}
           style={[styles.tab, value === key && styles.tabActive]}
-          onPress={() => onSelect(key)}
+          onPress={() => {
+            fx.his('light'); // iOS LongShortSheet emir türü: hapticFeedback()
+            onSelect(key);
+          }}
         >
           <Text style={[styles.label, value === key && styles.labelActive]}>
             {label}

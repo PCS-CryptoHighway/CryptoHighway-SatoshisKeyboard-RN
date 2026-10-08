@@ -5,6 +5,7 @@ import type { Product, RequestPurchaseProps } from 'react-native-iap';
 import { getAuth } from '@react-native-firebase/auth';
 import { useTranslation } from 'react-i18next';
 import { createUILogger } from '../../utils/logger';
+import { fx } from '../../sk/fx/fx';
 import { hesapJetonu } from './hesapJetonu';
 import type { TeslimKarari } from './teslimKarari';
 import { rotaHatirla } from './grantRoutes';
@@ -126,15 +127,19 @@ export const useIAPController = ({
     const user = getAuth().currentUser;
     // MİSAFİR KAPISI — StoreKit/Play akışı BAŞLAMADAN. Teslim/kurtarma yolları
     // bu kapıdan geçmez: parası alınmış ürün daima teslim edilir.
+    // iOS PurchaseScreen: her satın alma hatası `playEnhanced(.error, haptic: .warning)`.
     if (!user || user.isAnonymous) {
+      fx.eylem('error', 'uyari');
       Alert.alert(t('iap.accountLinkRequired.title'), t('iap.accountLinkRequired.body'));
       return;
     }
     if (!connected) {
+      fx.eylem('error', 'uyari');
       Alert.alert(t('iap.error.title'), t('iap.storeUnavailable'));
       return;
     }
     if (!productMap[sku]) {
+      fx.eylem('error', 'uyari');
       Alert.alert(t('iap.error.title'), t('iap.productMissing'));
       return;
     }
@@ -159,6 +164,7 @@ export const useIAPController = ({
     } catch (err) {
       setProcessingSku(null);
       iapLogger.error('Request init failed', err);
+      fx.eylem('error', 'uyari');
       Alert.alert(t('iap.error.title'), t('iap.error.body'));
     }
   };

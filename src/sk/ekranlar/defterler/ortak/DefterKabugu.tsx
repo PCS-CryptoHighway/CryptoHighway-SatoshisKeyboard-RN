@@ -26,7 +26,6 @@ import i18next from 'i18next';
 import { useTema } from '../../../tema';
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { skT } from '../../../kabuk/dil';
-import { his } from '../../../kabuk/his';
 import { yolAdi, type SkYol } from '../../../kabuk/sozlesme';
 import { DEFTER_YAZI } from './stil';
 
@@ -58,7 +57,7 @@ export const DefterEkrani: React.FC<EkranProps> = ({ yol, testID, children }) =>
           accessibilityLabel={i18next.t('tradeCards.goBack')}
           hitSlop={8}
           onPress={() => {
-            his('light');
+            // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
           }}
           style={[styles.geri, { width: t.olcu.hedef - 12, height: t.olcu.hedef }]}
