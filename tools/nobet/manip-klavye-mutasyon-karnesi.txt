@@ -2,8 +2,12 @@ K1 klavye satırı çizilmez: öldü (jest=1)
 K2 ad yerelde uydurulur: öldü (jest=1)
 K3 null satıra varsayılan ad: öldü (jest=1)
 C1 legend-lost düz CLOSED kalır: öldü (jest=1)
-C2 sebep etiketi hiç yazılmaz: öldü (jest=1)
-C3 sebep yerel metin: öldü (jest=1)
+C2 trial-ended düz CLOSED kalır: öldü (jest=1)
+C3 sebep yerel metin (dil tablosu atlanır): öldü (jest=1)
+C3a m3 anahtarı sapar: öldü (jest=1)
+C3c iki sebep yer değiştirir: öldü (jest=1)
+C3d TR m3 metni elle değişir: öldü (jest=1, piyasa=1)
+C3e EN m3 anahtarı düşer: öldü (piyasa=1)
 C3b etiket rolü düşer (büyütülmez): öldü (jest=1)
 C4 terminal sebep anahtarı sapar: öldü (jest=1)
 C5 terminal EN sebep metni sapar: öldü (jest=1)
@@ -23,5 +27,5 @@ A2 TR ⓘ eski söz: öldü (ayna=1)
 A3 EN ⓘ legend-lost cümlesi düşer: öldü (ayna=1)
 A4 TR ⓘ legend-lost cümlesi düşer: öldü (ayna=1)
 
-TUTTU 24/24 · geçersiz 0
+TUTTU 28/28 · geçersiz 0
 ağaç: temiz

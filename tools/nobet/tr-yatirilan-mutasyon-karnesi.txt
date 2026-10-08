@@ -33,21 +33,4 @@ K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır: bekle=YESIL sonuc=Y
 K3 KONTROL: tuş kapağı biçimi serbest: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4970 TR · 5365 EN değeri · 1051 ka
 M0' geri alındı, taban: YESIL · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 4970 TR · 5365 EN değeri · 1051 ka
 
-TUTTU 33/33 · git status:  M src/localization/locales/tr.json
- M src/sk/ekranlar/ayarlar/dil/android.json
- M src/sk/ekranlar/ayarlar/dil/en.json
- M src/sk/ekranlar/ayarlar/dil/tr.json
- M src/sk/ekranlar/lonca/dil/en.json
- M src/sk/ekranlar/lonca/dil/tr.json
- M src/sk/ekranlar/lonca/sozlesme/cikar.mjs
- M src/sk/ekranlar/magaza/dil/tr.json
- M src/sk/ekranlar/rehber/dil/en.json
- M src/sk/ekranlar/rehber/dil/ios-ekranlar.json
- M src/sk/ekranlar/rehber/dil/tr.json
- M src/sk/ekranlar/salon/dil/en.json
- M src/sk/ekranlar/salon/dil/tr.json
- M src/sk/uyanis/AYNA.json
- M src/sk/uyanis/dil/tr.json
- M tools/dil-ustune.mjs
- M tools/nobet/tr_yatirilan_mutasyon.py
-
+TUTTU 33/33 · git status: temiz

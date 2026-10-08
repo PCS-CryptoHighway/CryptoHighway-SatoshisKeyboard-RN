@@ -10,7 +10,7 @@ vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `jest`   = `src/sk/piyasa/__tests__` (ekran + sözleşme) + terminal `kok` · `kural` (sebep tablosu)
   `piyasa` = `src/sk/piyasa/sozlesme/nobet.sh` (üretici `--dogrula`)
   `ayna`   = `tools/sk-kabuk/bilgi-ayna.mjs --dogrula` (ⓘ)
-Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-birlesim-7) ·
+Kaynak ağaçlar env ile: `SK_AYNA_SERVER` (vars. ../Server-birlesim-8) ·
 `SK_AYNA_IOS` (vars. ../IOS-k6-birlesim-6). Dosya her durumda geri yazılır.
 """
 import os
@@ -19,7 +19,7 @@ import sys
 
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 ENV = dict(os.environ)
-ENV.setdefault("SK_AYNA_SERVER", "../Server-birlesim-7")
+ENV.setdefault("SK_AYNA_SERVER", "../Server-birlesim-8")
 ENV.setdefault("SK_AYNA_IOS", "../IOS-k6-birlesim-6")
 
 MK = "src/sk/piyasa/ManipKartlari.tsx"
