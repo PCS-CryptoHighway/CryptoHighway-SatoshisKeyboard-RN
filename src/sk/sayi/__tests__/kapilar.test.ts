@@ -1,0 +1,60 @@
+/**
+ * TR sayı eki — CANLI şablonlar gerçek biçim kapılarından (RN Blok 109, iOS Blok 106 a97b2142 aynası).
+ * Şablon metni değişmez; yazılı ek yalnız EK TÜRÜNÜ söyler, biçim argümanın okunuşuna göre kurulur.
+ * Dil seçimi kabuğunki (i18next) — burada TR; EN dokunulmaz.
+ */
+const mockDil = { language: 'tr' };
+jest.mock('i18next', () => ({
+  get language() {
+    return mockDil.language;
+  },
+  t: (k: string) => k,
+}));
+
+import { dTf } from '../../ekranlar/gunlukDonus/dil';
+import { t as iT } from '../../ekranlar/ilerleme/dil';
+import { salonT } from '../../ekranlar/salon/dil';
+import { tf as seferTf } from '../../ekranlar/sefer/dil';
+import { sT } from '../../ekranlar/sezon/dil';
+
+afterEach(() => {
+  mockDil.language = 'tr';
+});
+
+describe('TR sayı eki — canlı şablonlar kapıdan geçer', () => {
+  it('Daily Return CLAIM (daily.claimDay): ek sayıya uyar, büyük harf korunur', () => {
+    expect([1, 2, 3, 6, 9, 10, 20, 40].map(n => dTf('daily.claimDay', n))).toEqual([
+      "GÜN 1'İ AL", "GÜN 2'Yİ AL", "GÜN 3'Ü AL", "GÜN 6'YI AL", "GÜN 9'U AL", "GÜN 10'U AL", "GÜN 20'Yİ AL", "GÜN 40'I AL",
+    ]);
+  });
+  it('Tally (tally.locked · tally.ceiling · tally.a11y.ceiling): bulunma sertleşir', () => {
+    expect(iT('tally.locked', 3)).toBe("3'TE");
+    expect(iT('tally.locked', 6)).toBe("6'DA");
+    expect(iT('tally.ceiling', 40)).toBe("HAT 40'TA BİTER. SAYIM BİTMEZ.");
+    expect(iT('tally.a11y.ceiling', 50)).toBe("hat 50'de biter, sayım bitmez");
+  });
+  it('Streak gün sınırı (streak.dayBoundary): saat okunur', () => {
+    expect(iT('streak.dayBoundary', '21:00')).toBe("Gün 21:00'de kapanır");
+    expect(iT('streak.dayBoundary', '03:00')).toBe("Gün 03:00'te kapanır");
+    expect(iT('streak.dayBoundary.voice', '22:30')).toBe("Streak günü senin saatinle 22:30'da kapanır");
+  });
+  it('Dojo (dojo.worn.locked): konumlu bulunma', () => {
+    expect(salonT('dojo.worn.locked', 1, 5, 2)).toBe("1/5 RELIC · 2'DE AÇILIR");
+    expect(salonT('dojo.worn.locked', 1, 5, 4)).toBe("1/5 RELIC · 4'TE AÇILIR");
+  });
+  it('Sefer pusulası (hunt.compass.board): yönelme', () => {
+    expect(seferTf('hunt.compass.board', 10, 3)).toBe("Günlük tablo ilk 10'a eşya öder. Sıran: 3.");
+    expect(seferTf('hunt.compass.board', 100, 3)).toBe("Günlük tablo ilk 100'e eşya öder. Sıran: 3.");
+  });
+  it('HighwayPass (pass.notif.tierUp · highway.earn.usedA11y): yönelme + kesir iyeliği', () => {
+    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 6)).toBe("Tier 6'ya Ulaşıldı");
+    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 3)).toBe("Tier 3'e Ulaşıldı");
+    expect(sT('highway.earn.usedA11y', '%1$@: %2$d of %3$d today', 'Arena', 2, 5)).toBe("Arena: bugün 5 hakkın 2'si");
+    expect(sT('highway.earn.usedA11y', '%1$@: %2$d of %3$d today', 'Arena', 6, 9)).toBe("Arena: bugün 9 hakkın 6'sı");
+  });
+  it('EN dokunulmaz', () => {
+    mockDil.language = 'en';
+    expect(dTf('daily.claimDay', 3)).toBe('CLAIM DAY 3');
+    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 6)).toBe('Tier 6 Reached');
+  });
+});

@@ -48,6 +48,7 @@ NOBETLER=(
   "tools/nobet/sk_streak.py"
   "tools/nobet/tr_yaratici.py"
   "tools/nobet/tr_yatirilan.py"
+  "tools/nobet/tr_sayi_eki.py"
   "tools/nobet/quest_serit.py"
   "tools/nobet/cekmece_kapi.py"
   "tools/nobet/toren_ses.py"
