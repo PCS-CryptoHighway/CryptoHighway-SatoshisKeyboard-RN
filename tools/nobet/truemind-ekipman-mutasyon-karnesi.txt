@@ -1,0 +1,45 @@
+# truemind_ekipman mutasyon karnesi (Blok 147; iOS fac13623)
+## koşu 1 (34 mutant)
+K1 Activity TRUE MIND çizmez: öldü (nobet=1, jest=1)
+K2 Activity EQUIPMENT çizmez: öldü (nobet=1, jest=1)
+K3 EQUIPMENT PnlStats'ın altına kayar: öldü (nobet=1, jest=1)
+K4 /v3/badges yerine tek yuva okunur: öldü (nobet=1)
+K5 kart available kapısını düşürür: GEÇERSİZ (tsc derlemedi)
+K6 kalan 0'da sayı basılır: öldü (jest=1)
+K7 borç 0'da satır çizilir: öldü (jest=1)
+K8 THE STANDING lifetime 0'da çizilir: öldü (nobet=1, jest=1)
+K9 WILL floor1 geçidinden geçmez: öldü (nobet=1, jest=1)
+K10 dört satır tek öğe değil: öldü (nobet=1, jest=1)
+K11 ses cümlesinden kayma düşer: öldü (nobet=1, jest=1)
+K12 TERMINAL a11y'de etkin: YAŞADI (jest yeşil)
+K13 ATTACK lfa → yanlış salon (lfa): öldü (nobet=1, jest=1)
+K14 bilinmeyen rota uydurulur: öldü (jest=1)
+K15 LFA yuvası yanlış varış: öldü (jest=1)
+K16 soğuk satır yanlış varış: öldü (nobet=1, jest=1)
+K17 çekmece yolu kesin karanlıkta da Activity'ye gider: öldü (jest=1)
+K18 TR kalan sözü iOS'tan kayar: öldü (nobet=1, jest=1)
+K19 TR ad çakışması anahtarı tabloya yazılır: öldü (nobet=1)
+K20 düşüş anı anahtarı iOS adından kayar: öldü (nobet=1, jest=1)
+K21 adlandırma sorudan SONRA (kart ödülle biter): öldü (jest=1)
+K22 sıfır yuva n/3 basar (ZERO LAW): öldü (jest=1)
+K23 paragon'suz tam set P.0: öldü (nobet=1, jest=1)
+K24 çerçeve kademesi 3 altın değil: öldü (jest=1)
+K25 set çipi adı iOS'tan kayar: öldü (jest=1)
+K26 uyku durumu ACTIVE der: öldü (nobet=1, jest=1)
+K27 pasifler anahtar sırasıyla dizilmez: öldü (jest=1)
+K28 Gold bonusunda değer basılır: öldü (jest=1)
+K29 Gold yüzdesi TR biçimsiz: öldü (jest=1)
+K30 aktif rozet adı eşya listelerine bakmaz: öldü (jest=1)
+K31 okunmamış rozet gösterge yerine hep döner: öldü (jest=1)
+K32 rozet okuma uydurulur (boş kart): öldü (jest=1)
+Y1 yorum eklenir: yeşil kaldı ✓
+Y2 eşdeğer yeniden yazım: yeşil kaldı ✓
+
+TUTTU 32/34 · geçersiz 1
+ağaç: temiz
+
+## koşu 2 (K5 · K12 düzeltildi: K5 derlenmiyordu — tip daraltması; K12 eşdeğerdi — Pressable disabled'dan accessibilityState türetir)
+K5 kart available kapısını düşürür: öldü (nobet=1)
+K12 TERMINAL etkin + a11y'de etkin: öldü (jest=1)
+
+SONUÇ: TUTTU 34/34 · geçersiz 0 · ağaç temiz
