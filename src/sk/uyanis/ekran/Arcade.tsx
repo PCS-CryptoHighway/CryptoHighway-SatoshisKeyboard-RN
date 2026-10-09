@@ -28,7 +28,8 @@ const tarafRengi = (t: string | null | undefined) => {
   const c = r();
   return t === 'up' ? c.veri : t === 'down' ? c.zarar : c.soluk;
 };
-const tarafMetni = (t: string) => ut(t === 'up' ? 'uyanis.arcade.up' : 'uyanis.arcade.down');
+/** Yön sözü katalog etiketidir (`sk.arcade.up/down` → UP/DOWN · YUKARI/AŞAĞI); cümle etiketi ekranda göründüğü sözle anar (KARAR 88 a · KARAR 58 b; iOS `SKArcadeYon.ad`). */
+const tarafMetni = (t: string) => ut(t === 'up' ? 'sk.arcade.up' : 'sk.arcade.down');
 
 /** "Open the terminal" — uyanışın tek çıkışı (birincil biçim). */
 export const TerminalTusu: React.FC<{ akis: UyanisAkisi }> = ({ akis }) => (
@@ -112,12 +113,12 @@ const ArcadeTurKarti: React.FC<{ akis: UyanisAkisi; tur: ArcadeTur; simdi: () =>
         </View>
         <View style={s.havuzKap}>
           <View style={s.baslikSatiri}>
-            <UYazi rol="satirMetni" renk={c.veri} mono tekSatir>{ut('uyanis.arcade.up') + ' ' + dolarMetni(tur.pools.up, seciliParaDili())}</UYazi>
+            <UYazi rol="satirMetni" renk={c.veri} mono tekSatir>{tarafMetni('up') + ' ' + dolarMetni(tur.pools.up, seciliParaDili())}</UYazi>
             <View style={s.satir6}>
               <UYazi rol="satirMetni" renk={c.soluk} mono tekSatir>{utf('uyanis.arcade.havuz', dolarMetni(toplam, seciliParaDili()))}</UYazi>
               <SkBilgiDugmesi kimlik="arcade.pool" />
             </View>
-            <UYazi rol="satirMetni" renk={c.zarar} mono tekSatir>{ut('uyanis.arcade.down') + ' ' + dolarMetni(tur.pools.down, seciliParaDili())}</UYazi>
+            <UYazi rol="satirMetni" renk={c.zarar} mono tekSatir>{tarafMetni('down') + ' ' + dolarMetni(tur.pools.down, seciliParaDili())}</UYazi>
           </View>
           <View style={[s.havuz, { backgroundColor: c.zarar }]}>
             <View style={[s.havuzUp, { backgroundColor: c.veri, width: `${pay * 100}%` }]} />
@@ -275,11 +276,12 @@ export const ArcadeSonucu: React.FC<{ akis: UyanisAkisi }> = ({ akis }) => {
   );
 };
 
-const aciklama = (g: ArcadeDurum): string => {
+export const aciklama = (g: ArcadeDurum): string => {
   if (g.status === 'VOID') return ut('uyanis.arcade.void');
   if (g.outcome === 'refund') return ut('uyanis.arcade.iade');
   if (!g.winningSide) return '';
-  return utf(g.outcome === 'win' && g.jackpot === true ? 'uyanis.arcade.gitti.kucuk' : 'uyanis.arcade.gitti', tarafMetni(g.winningSide));
+  // Tek kaynak: Server i18n `arcade:gitti` aynası (KARAR 88 a, iOS 143).
+  return utf(g.outcome === 'win' && g.jackpot === true ? 'sk.arcade.gitti.kucuk' : 'sk.arcade.gitti', tarafMetni(g.winningSide));
 };
 
 // ── ESC tuşundaki alev ("Day N") ───────────────────────────────────────────

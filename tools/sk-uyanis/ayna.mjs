@@ -7,7 +7,8 @@
  *   · `src/sk/uyanis/dil/{en,tr}.json`
  *       ← iOS `Localization/{en,tr}.lproj/SKUyanis.strings` (uyanış + eşik; TÜM anahtarlar)
  *       + iOS `Localizable.strings` › `sk.iz.*` (kaynak izi balonu) + `guest.entry.*` ve
- *         misafir kapısının birkaç genel anahtarı (`GENEL`)
+ *         misafir kapısının birkaç genel anahtarı (`GENEL`) + Arcade katalog sözü (`ARCADE_KATALOG`)
+ *       + iOS `SKUyanis.stringsdict` çoğulları (`anahtar#one` · `#other`; KARAR 88 / iOS 143)
  *   · `src/sk/uyanis/yasal/disclaimer.ayna.json`
  *       ← Server `src/features/app/disclaimer.config.ts` › `DEFAULT_DISCLAIMERS` +
  *         `DEFAULT_DISCLAIMERS_TR` (TS derlenir ve DEĞERLENDİRİLİR: metin bayt bayt
@@ -29,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { ustuneUygula } from '../dil-ustune.mjs';
+import { cogulDuzle, plistCoz } from '../../src/sk/ekranlar/ilerleme/kaynak/cikar.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // `SK_IOS_KOK` (mağaza nöbetiyle aynı ad): iOS kökü başka bir worktree'deyse (ör. kardeş `../IOS` çalışma
@@ -65,6 +67,14 @@ const GENEL = [
   "The gate didn't open. Check your connection and tap Set Out again.",
 ];
 
+/**
+ * KARAR 88 (a) (iOS 143): Arcade tur sonucu cümlesi ve yön sözü tek kaynaktan — onaylı
+ * katalog `sk.arcade.*` (Server i18n `arcade:` aynası). Uyanışın kendi literali kalktı.
+ */
+const ARCADE_KATALOG = ['sk.arcade.up', 'sk.arcade.down', 'sk.arcade.gitti', 'sk.arcade.gitti.kucuk'];
+/** `SKUyanis.stringsdict` çoğulları (iOS 143: "1 player live"). */
+const UYANIS_COGULLAR = ['uyanis.tablo.canli'];
+
 const kaynaklar = {};
 const ciktilar = {};
 
@@ -76,9 +86,24 @@ for (const dil of ['en', 'tr']) {
   const u = oku(uyanisYol);
   const g = oku(genelYol);
   kaynaklar[`IOS/Localization/${dil}.lproj/SKUyanis.strings`] = sha(u);
+  const sozlukYol = resolve(IOS, `Localization/${dil}.lproj/SKUyanis.stringsdict`);
+  const sz = oku(sozlukYol);
+  kaynaklar[`IOS/Localization/${dil}.lproj/SKUyanis.stringsdict`] = sha(sz);
+  const sozluk = plistCoz(sz);
+  const cogullar = {};
+  for (const k of UYANIS_COGULLAR) {
+    if (!sozluk[k]) {
+      console.error(`🔴 SKUyanis.stringsdict ${dil}: ${k} yok`);
+      process.exit(1);
+    }
+    const d = cogulDuzle(sozluk[k]);
+    cogullar[`${k}#one`] = d.one;
+    cogullar[`${k}#other`] = d.other;
+  }
   const tablo = {
     ...stringsAyristir(u),
-    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k)),
+    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k) || ARCADE_KATALOG.includes(k)),
+    ...cogullar,
   };
   dilTablolari[dil] = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));
 }

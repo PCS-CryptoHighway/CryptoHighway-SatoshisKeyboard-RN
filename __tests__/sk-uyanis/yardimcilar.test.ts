@@ -60,7 +60,10 @@ describe('uyanış dili', () => {
     for (const f of dosyalar) {
       const s = fs.readFileSync(f, 'utf8');
       for (const m of s.matchAll(/\but[f]?\(\s*'([^']+)'/g)) if (!(m[1] in en)) eksik.add(m[1]);
-      for (const m of s.matchAll(/'((?:uyanis|esik|sk\.iz|guest\.entry)\.[a-zA-Z0-9.]+)'/g)) if (!(m[1] in en)) eksik.add(m[1]);
+      // Çoğul kapısı (`ucogul`, iOS stringsdict): anahtar tabloda `#one` + `#other` olarak durur.
+      const cogulVar = (k: string) => `${k}#one` in en && `${k}#other` in en;
+      for (const m of s.matchAll(/\bucogul\(\s*'([^']+)'/g)) if (!cogulVar(m[1])) eksik.add(`${m[1]}#one|#other`);
+      for (const m of s.matchAll(/'((?:uyanis|esik|sk\.iz|guest\.entry)\.[a-zA-Z0-9.]+)'/g)) if (!(m[1] in en) && !cogulVar(m[1])) eksik.add(m[1]);
     }
     expect([...eksik]).toEqual([]);
   });

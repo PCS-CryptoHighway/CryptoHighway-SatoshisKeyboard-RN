@@ -7,7 +7,8 @@
  *  · "Costs are on us" YOK: canlı kartta gerçek ücret satırı; sonuçta KARAR 10
  *    dökümü (piyasanın verdiği → maliyet → net · BTC hareketi · başa baş).
  *  · Alan sunucunun penceresi ("last 24 h"); kimse yoksa dürüst boş. Uydurma
- *    sohbet satırı YOK. "N players live" sunucu `null` derse çizilmez.
+ *    sohbet satırı YOK. "N players live" sunucu `null` derse çizilmez (tekil/çoğul
+ *    `SKUyanis.stringsdict`, iOS 143).
  *  · Kapalı tuş NEDENİNİ söyler (canlı fiyat yok · strike ucu kapalı).
  */
 import React, { useEffect, useRef, useState } from 'react';
@@ -15,16 +16,17 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { bilgiSayfasiAc, type SkCanliDeger } from '../../bilgi/SkBilgiSayfasi';
 import { useUyanisServis } from '../servis/servisler';
-import { sonuclandi, type StrikeAcilisi, type StrikeAlan, type StrikeMaliyet, type StrikeSonucu } from '../servis/tipler';
+import { sonuclandi, type CuzdanDurumu, type StrikeAcilisi, type StrikeAlan, type StrikeMaliyet, type StrikeSonucu } from '../servis/tipler';
 import { STRIKE, STRIKE_HATA_METNI } from '../cekirdek/kurallar';
-import { bps, fiyatMetni, isoMs, kaldirac, pnlRengi, saatMetni, tamSayi, yuvarla, yuzde, type PnlRengi } from '../cekirdek/bicim';
+import { bps, fiyatMetni, isoMs, kaldirac, pnlRengi, saatMetni, yuvarla, yuzde, type PnlRengi } from '../cekirdek/bicim';
 import { oranMetni } from '../../sayi/sayi';
 import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../../para/sanalDolar';
-import { ut, utf } from '../metin';
+import { ucogul, ut, utf } from '../metin';
 import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
 import { useAkis } from '../useAkis';
 import { useBesleme } from './Ust';
+import { useKullaniciAdi } from './kullaniciAdi';
 import { AksiyonTusu, Giris, Halka, Kart, Nabiz, SessizDugme, UYazi, alfa, r, useKadans } from './parcalar';
 
 const renkAdi = (p: PnlRengi) => {
@@ -260,8 +262,21 @@ const StrikeDokumu: React.FC<{ sonuc: StrikeSonucu }> = ({ sonuc }) => {
 };
 
 // ── LEADERBOARD (sağdan kayan panel) ───────────────────────────────────────
+/**
+ * Kendi satırı (KARAR 88 c, iOS `SKUyanisStrikeSahnesi.kendiAdi`; M0 `G.wallet ? handle : 'YOU'`):
+ * hesap bağlıysa oyuncunun adı, değilse YOU / SEN. Bağlılık kimlik sahnesiyle aynı yüklem
+ * (`connected || account.linked`); ad boşsa yedek söz.
+ */
+export const kendiAdi = (durum: CuzdanDurumu | null | undefined, kullaniciAdi: string | null | undefined): string => {
+  const ad = kullaniciAdi?.trim() ?? '';
+  if (!durum || !(durum.connected || durum.account.linked) || ad === '') return ut('uyanis.tablo.sen');
+  return ad;
+};
+
 export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ sonuc, alan }) => {
   const c = r();
+  const cuzdan = useUyanisServis(x => x.cuzdan);
+  const kullaniciAdi = useKullaniciAdi();
   const [sira, setSira] = useState(alan.rankAtZero);
   useEffect(() => {
     // Sıra 0% PnL'in yerinden senin yerine sayar (prototip `CountUp`, 500 ms sonra).
@@ -278,7 +293,7 @@ export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ 
         {alan.playersLive != null && (
           <View style={s.satir6}>
             <View style={[s.nokta, { backgroundColor: c.veri }]} />
-            <UYazi rol="satirMetni" renk={c.veri}>{utf('uyanis.tablo.canli', tamSayi(alan.playersLive, seciliParaDili()))}</UYazi>
+            <UYazi rol="satirMetni" renk={c.veri}>{ucogul('uyanis.tablo.canli', alan.playersLive)}</UYazi>
           </View>
         )}
         {alan.top.length === 0 ? (
@@ -311,7 +326,7 @@ export const Siralama: React.FC<{ sonuc: StrikeSonucu; alan: StrikeAlan }> = ({ 
         <View style={[s.senSatir, { backgroundColor: alfa(c.vurgu, 0.1), borderColor: c.vurgu }]}>
           <UYazi rol="satirMetni" renk={c.vurgu} mono style={s.kalin}>{`#${sira}`}{alan.rankAfter < alan.rankAtZero ? ' ' : ''}</UYazi>
           {alan.rankAfter < alan.rankAtZero && <UYazi rol="satirMetni" renk={c.veri}>▲</UYazi>}
-          <UYazi rol="satirMetni" renk={c.metin} style={s.esnekKalin}>{ut('uyanis.tablo.sen')}</UYazi>
+          <UYazi rol="satirMetni" renk={c.metin} numberOfLines={1} style={s.esnekKalin}>{kendiAdi(cuzdan, kullaniciAdi)}</UYazi>
           {sonuc.pnlPct != null && <UYazi rol="satirMetni" renk={renkAdi(pnlRengi(sonuc.pnlPct))} mono>{yuzde(sonuc.pnlPct, seciliParaDili())}</UYazi>}
         </View>
       </View>

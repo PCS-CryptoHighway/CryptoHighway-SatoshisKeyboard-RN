@@ -20,8 +20,6 @@ import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { SkBilgiGovdesi } from '../../bilgi/SkBilgiSayfasi';
 import { SkBilgiKatalog, bilgiCizilirMi } from '../../bilgi/SkBilgiKatalog';
 import { APPLE_OAUTH_BAYRAGI, useFlag } from '../../../store/flagsStore';
-import { useAuthStore } from '../../../store/authStore';
-import { getProfile } from '../../../services/profile/profile.service';
 import { useUyanisServis } from '../servis/servisler';
 import type { CuzdanDurumu, CuzdanSaglayici } from '../servis/tipler';
 import { CUZDAN_HATA_METNI } from '../cekirdek/kurallar';
@@ -33,6 +31,7 @@ import { fx } from '../../fx/fx';
 import type { UyanisAkisi } from '../akis';
 import { useAkis } from '../useAkis';
 import { SkAiRozeti } from './Ust';
+import { useKullaniciAdi } from './kullaniciAdi';
 import { Imlec, Kart, SessizDugme, UYazi, alfa, dinamik, r, useKadans } from './parcalar';
 import { OLCU } from '../../kabuk/tema';
 
@@ -162,13 +161,8 @@ export const KimlikSahnesi: React.FC<{ akis: UyanisAkisi; simdi: () => number }>
   const bas = useAkis(akis, d => d.kimlikBaslangic) ?? simdi();
   const durum = useUyanisServis(s => s.cuzdan);
   const gold = useUyanisServis(s => s.gold);
-  const uid = useAuthStore(s => s.user?.uid);
-  const [ad, setAd] = useState<string | null>(null);
-  useEffect(() => {
-    // Handle sunucudan (`/users/:id`); yoksa "henüz ad yok" — uydurulmaz.
-    if (!uid) return;
-    getProfile(uid).then(p => setAd((p as { data?: { username?: string } })?.data?.username ?? null)).catch(() => {});
-  }, [uid]);
+  // Handle sunucudan (`/users/:id`); yoksa "henüz ad yok" — uydurulmaz.
+  const ad = useKullaniciAdi();
   useEffect(() => {
     // Sekiz yükselen tık (prototip `play('tick', {gain: 0.25, rate: 1 + i*0.06})`).
     const t: ReturnType<typeof setTimeout>[] = [];
