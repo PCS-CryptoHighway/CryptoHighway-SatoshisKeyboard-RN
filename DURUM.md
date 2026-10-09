@@ -1,5 +1,46 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-activity-2 — Activity TRUE MIND kartı + EQUIPMENT bölümü ← iOS (iOS ref **fac13623** = `IOS-koken-bandi`; Server `Server-tr-keyboard`; dal `sk-rn-activity-2` ← `sk-rn-kahraman-karti` e5ce519 (Blok 144), worktree `RN-activity-2`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 147**) · **`sk`ye BİRLEŞMEDİ**
+
+- **taban (env iOS fac13623, Server `Server-tr-keyboard`):** `--hizli` filo **🟢 43 · 🔴 0** · 🟠 1 (`sanal_dolar` tavanda) · ⚪ 2 (ad listesi · `openapi.json`).
+- **(0) ölçüm — iOS fac13623 `ActivityView` tam sırası:** Signal → `IdentityHailStrip` → `CharacterHeroCard` → **`TrueMindCard`** → **`ActivitySectionLabel` EQUIPMENT → `LFAEquipmentSection` → `LFABadgeSection`** → `KeyNetworkSerit(.ucuncuYuva)` → (extras) PnL → LFA etiketi → `InstantComboView`. (Sade Classic altı kartta ikisi de YOK — RN Activity tam sırayı izliyor: kahraman kartından sonra, `PnlStats`tan önce.)
+
+  **A. `Components/TrueMind/TrueMindCard.swift` (406 satır) — veri `GET /tme/home` (`TrueMindViewModel`, 60 sn tazelik, `TmeHome`)**
+
+  | # | Parça | Veri | Boş · okunmadı | Dokunuş | a11y | Dil | RN veri | RN yüzey |
+  |---|---|---|---|---|---|---|---|---|
+  | 0 | Sıfır yükseklikli çapa (okuma her zaman tetiklenir) | — | — | — | — | — | `useTmeEvi` ✓ (tip dar: `available` + `state.streakDays`) | ✗ |
+  | 1 | Kapı: `available == false` ya da okunmadı → **kart HİÇ çizilmez** | `available` | sıfır iz | — | — | — | ✓ | ✗ |
+  | 2 | Düşüş anı (bir kez): "1" + `tme.floor.title` + ⓘ `ch.activity.truemind` + `tme.floor.body`; koşul `mindScore ≤ 1 && streakDays ≤ 1 && !tme.floorSeen` | `state` + cihaz `tme.floorSeen` | yok | ⓘ | metin | 2 anahtar | ✓ (AsyncStorage) | ✗ |
+  | 3 | Başlık: "TRUE MIND" (verbatim) · lig adı büyük harf (sunucu, kanonik; kayıyorsa amber) | `league.name/slipping` | — | — | **tek öğe** (3–6) `TrueMind.voiceLine` | — | ✓ | ✗ |
+  | 4 | Kalan: `remaining > 0` → sayı + `tme.day.toGo`; değilse `tme.day.open` (0 glifi doğmaz) | `today.remaining` | — | — | ↑ | 2 | ✓ | ✗ |
+  | 5 | Oturuş pip'leri `● ○` (hedef > 0 ise her zaman) | `today.sittingsReached` · `state.sessionTarget` | hedef 0 → yok | — | ↑ | — | ✓ | ✗ |
+  | 6 | Borç: "DEBT" + sayı, renk kademeden (THRESHOLD kırmızı · PRESSED amber · cyan); 0'da SATIR YOK | `debt.amount/tier` | 0 → yok | — | ↑ | — | ✓ | ✗ |
+  | 7 | THE STANDING: pip ŞEKLİ (rakam asla) + "PROOF n · PEAK n" (`floor1`); `lifetime == 0` → bölüm YOK | `stand.*` | yok | — | ayrı öğe | — | ✓ | ✗ |
+  | 8 | Adlandırma satırı (sunucu; `null`/boş → yok) | `namingLine` | yok | — | metin | sunucu | ✓ | ✗ |
+  | 9 | Soru satırı (sunucu, cyan) | `askLine` | — | — | metin | sunucu | ✓ | ✗ |
+  | 10 | ATTACK (tek birincil CTA; etiket sunucu; `ctaLabel` yoksa yok) | `ctaRoute/ctaLabel` | yok | `lfa` → LFAPlay (iOS `.streak` sekmesi = `LFAPlayView`; RN'de streak sekmesi yok → `SKYol.lfaPlay`, aynı görünüm) · `terminal` → `itemTerminal` · bilinmeyen → hiçbir şey | düğme | sunucu | ✓ | ✗ |
+  | 11 | Taban: "WILL" + `floor1(willDays)` + `tme.base.line` + ⓘ — HİÇ KAYBOLMAZ | `state.willDays` | — | ⓘ | metin | 1 | ✓ | ✗ |
+
+  Ses (VoiceOver tek cümle): `tme.voice.league` (+ `.slipping`) · `.score` · `.toGo`/`.dayOpen` · `.debt`/`.noDebt` · `.closes` (`DayClock.localResetClock`) → ". " ile, sonda "." → 8 anahtar. Ses/haptik: ATTACK `SFXManager.play(.tap, haptic: .light)`. Hareket: YOK (kart katmanı; `.ceremony`/`repeatForever` yok). Panel: köşe 16, `rdlKart` + cyan .18 kenar, iç boşluk 16, satır aralığı 12. ATTACK: cyan dolgu köşe 12, yazı `rdlVurguUstu` mono 12 bold tracking 2.
+  Çıpa: `SKRayKoku.trueMindCipasi` (çekmece TRUE MIND çipi buraya kayar) — RN `yol.ts` `trueMind` bugün boş kök.
+  Dil: 5 görünen (`tme.floor.title/body` · `tme.day.toGo/open` · `tme.base.line`) + 8 ses = **13 anahtar** RN'de **yok**. ⓘ `ch.activity.truemind` RN bilgi kataloğunda **yok** → `SkBilgiDugmesi` kendini gizler (dürüst fark; katalog gelince çizilir).
+
+  **B. EQUIPMENT — `ActivitySectionLabel` + `LFAEquipmentSection.swift` (216) + `LFABadgeSection.swift` (317)**
+
+  | # | Parça | Veri | Boş · okunmadı | Dokunuş | a11y | Dil | RN veri | RN yüzey |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | Bölüm etiketi: cyan tick 3×12 + `activity.section.equipment` (`.rdlYazi(.bolum)`, metin .85) + sönen çizgi; tek-atış giriş (opaklık + x −6, arrive +0,1) | — | — | — | metin | 1 | — | ✗ |
+  | 2 | 3 yuva kartı (80 gen.): halkalar 48/42 + ikon plakası 36 + SF ikon (`scope` · `arrow.left.arrow.right` · `chart.line.uptrend.xyaxis`) + ad (LFA · TERMINAL · PRO, verbatim) + alt satır | `GET /v3/badges` (`fetchAllBadgeSlots`; `badgeSlot(forSlot:)`) | yuva okunmadı → `equippedCount` 0 → `ZeroLaw.toTarget(3)` | 1 LFA → `lfaEquipment` · 2 TERMINAL → **yok** (SEALED rozeti `SEALED`, .55 opak, disabled) · 3 PRO → `pushCryptoEquipment` (SKYol vakası yok) | düğme | `SEALED` · `lfa.equipment.complete` | **✗ istemci yok** (`getLfaBadgeSlot` yalnız yuva 1) | ✗ |
+  | 3 | Alt satır: tam set → `paragon > 0` ? "P.n" : `lfa.equipment.complete` (renk `frameColor`: 5 FF0000 · 4 tierAncient · 3 brandGold · 2 brandPurple · 1 brandCyan · gri); değilse `n/3` ya da `ZeroLaw.toTarget(3)` | `setComplete/paragon/frameLevel/equippedItems` | ↑ | — | — | 1 | ✗ | ✗ |
+  | 4 | Rozet bölümü — okunmadı & yükleniyor → ProgressView; okunmadı & yüklenmiyor → **hiçbir şey**; `equippedCount == 0` → soğuk katlı satır (3 kesik kare + `activity.badge.setBonus` + `activity.badge.equip3` + ›) | `GET /lfa/badge` | ↑ | soğuk satır → `lfaEquipment` (haptik + `ActionSound.select`) | düğme | 2 | `useBadgeStatus` ✓ (hata → `null`) | ✗ |
+  | 5 | Rozet kartı: başlık `activity.badge.setBonus` + `n/3` (tam → brandGold) · ilerleme çubuğu (n/3; tam → altın degrade) · 3 set çipi (✓ / kesik kare + `displayName` iOS eşlemesi FireMaster…) · tam & `activeBadge` → aktif rozet görünümü, değilse kilit + `activity.badge.incomplete` (italik) + `lfa.passive.badgeRule` | `setComplete/equippedCount/setItems/activeBadge` | — | **yok** (kart dokunulmaz) | metin | 2 + 1 | ✓ (`equippedCount` tipte yok, `setItems.equipped` sayılır — Server aynı sayıyı üretir: `equippedItems.length`) | ✗ |
+  | 6 | Aktif rozet: rosette + ad (`pasifEsyaAdi(itemCode)` ya da `displayName`) + durum satırı (`lfa.passive.level` "Lv n · " + `lfa.passive.state.active` / `.asleep`) + uyuyorsa `lfa.passive.asleep.line` + açıklama + pasif listesi (altın nokta + etiket [`usdMultiplier` → `lfa.gold.bonusLine` · `stat.*_MASTER` 4] + değer "n x"; Gold bonusunda değer yok) | `activeBadge.*` | — | — | metin | 4 + 5 | ✓ (`rozetPasif.ts`: i18next `lfa.passive.*`, `lfa.gold.bonusLine` var; `stat.*_MASTER` yok) | ✗ |
+
+  Ses/haptik: yuva dokunuşu `hapticFeedback()` (light); soğuk satır `hapticFeedback()` + `playEnhanced(ActionSound.select)`. Hareket: yuvalar statik (repeatForever kaldırılmış), `ScaleButtonStyle`; tam set kartında altın gölge yalnız `EffectsSettings.glowOn` (RN'de yok → çizilmez, Blok 144 kuralı).
+  Dil: `activity.section.equipment` · `activity.badge.setBonus/equip3/incomplete` · `lfa.equipment.complete` · `SEALED` · `stat.APS/OMEGATSU/FIRE/ATACK_MASTER` = **10 anahtar** RN'de **yok**; `lfa.passive.badgeRule/state.active/state.asleep/level/asleep.line` + `lfa.gold.bonusLine` RN i18next tablosunda **var** (EN+TR iOS ile metin aynı; yer tutucu biçimi `{{level}}`/`{{p}}` ↔ iOS `%@`).
+  **Sonuç:** TrueMind veri katmanı RN'de var (tip genişler); EQUIPMENT'ta `/lfa/badge` var, `/v3/badges` (üç yuva) istemcisi **yok** → eklenir (Server `v3-badge/badge.route.ts` `GET /`). Yüzeyler ve 23 anahtar eksik. Dürüst farklar (çizilmez/dokunuşsuz): PRO yuvası dokunuşu (RN'de `CryptoEquipment` ekranı yok) · ⓘ `ch.activity.truemind` (katalogda yok) · tam set altın parıltısı (`glowOn` yok).
+
 ## 2026-10-09 · RN-kahraman-karti — Activity kahraman kartı ← iOS `CharacterHeroCard` (iOS ref **fac13623** = `IOS-koken-bandi`; Server `Server-tr-keyboard`; dal `sk-rn-kahraman-karti` ← `sk-rn-a11y-87` e4180b4 (Blok 138), worktree `RN-kahraman-karti`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 144**) · **`sk`ye BİRLEŞMEDİ**
 
 - **taban (env iOS fac13623):** `--hizli` filo **🟢 42 · 🔴 0** · 🟠 1 (`sanal_dolar` tavanda) · ⚪ 2 (ad listesi · `openapi.json`) · ilerleme dili `cikar.mjs --dogrula` 🟢 fac13623 ile birebir (fac13623 ⊇ 61efb4c0).
