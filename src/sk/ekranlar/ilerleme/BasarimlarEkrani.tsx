@@ -321,8 +321,8 @@ const RozetKarti: React.FC<{ b: Basarim; giris: Animated.Value }> = ({ b, giris 
             b.ilerleme === undefined
               ? skT('sk.m3.durum.soruluyor', 'CONNECTING…')
               : b.ilerleme > 0
-                ? `${b.ilerleme} of ${b.esik}`
-                : `Not started, target ${b.esik}`
+                ? t('a11y.target.of', b.ilerleme, b.esik)
+                : t('a11y.target.zero', b.esik)
           }
           style={[mono(9, '600'), { color: yakin ? alfa(renkHex, 0.85) : alfa(metin, 0.45) }]}
         >

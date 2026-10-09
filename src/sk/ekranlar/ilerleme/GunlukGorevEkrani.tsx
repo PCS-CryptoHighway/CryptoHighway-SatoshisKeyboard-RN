@@ -200,7 +200,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
           <Text
             testID="gunluk-ilerleme-sayi"
             numberOfLines={1}
-            accessibilityLabel={durum.currentChain > 0 ? `${durum.currentChain} of ${durum.targetChain} chains` : `No chains yet, target ${durum.targetChain}`}
+            accessibilityLabel={durum.currentChain > 0 ? t('a11y.chains.of', durum.currentChain, durum.targetChain) : t('a11y.chains.zero', durum.targetChain)}
             style={[mono(12, '900'), { color: metin }]}
           >
             {durum.currentChain > 0 ? `${durum.currentChain} / ${durum.targetChain}` : `${ZeroLaw.notYet} / ${durum.targetChain}`}

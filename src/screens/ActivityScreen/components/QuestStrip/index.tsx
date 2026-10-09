@@ -25,6 +25,8 @@ import { aileStili } from '../../../../sk/tema/platform';
 import { SifirYasasi } from '../../../../sk/sifir/sifir';
 import { tamSayiMetni, seciliParaDili } from '../../../../sk/sayi/sayi';
 import { DayClock, kadans } from '../../../../sk/ekranlar/ilerleme/kurallar';
+// TalkBack sözü iOS `AppLocale.t("a11y.*")` tablosundan (iOS Blok 132; TR sayı eki bu kapıdan).
+import { t as ilerlemeT } from '../../../../sk/ekranlar/ilerleme/dil';
 import { tT } from '../../../../sk/terminal/dil';
 import { fx } from '../../../../sk/fx/fx';
 import { yolYurut } from '../../../../sk/kabuk/yol';
@@ -126,7 +128,7 @@ const Halka: React.FC<{ q: QuestEntry; accent: string; r: RenkFn }> = ({ q, acce
           adjustsFontSizeToFit
           minimumFontScale={0.7}
           style={[s.halkaYazi, s.o70, { color: r('metin', K.white) }]}
-          accessibilityLabel={q.progress > 0 ? `${q.progress} of ${q.target}` : `Not started, target ${q.target}`}
+          accessibilityLabel={q.progress > 0 ? ilerlemeT('a11y.target.of', q.progress, q.target) : ilerlemeT('a11y.target.zero', q.target)}
         >
           {q.progress > 0 ? `${tamSayiMetni(q.progress, dil)}/${tamSayiMetni(q.target, dil)}` : SifirYasasi.toTarget(q.target)}
         </Text>
@@ -312,7 +314,7 @@ const QuestStrip: React.FC = () => {
             testID="quest-sayac"
             style={[s.mono9, s.o40, { color: soluk }]}
             accessibilityLabel={
-              claimedCount > 0 ? `${claimedCount} of ${quests.length} quests claimed` : 'No quests claimed yet, not started'
+              claimedCount > 0 ? ilerlemeT('a11y.quests.claimed', claimedCount, quests.length) : ilerlemeT('a11y.quests.zero')
             }
           >
             {claimedCount > 0 ? `${tamSayiMetni(claimedCount, dil)}/${tamSayiMetni(quests.length, dil)}` : SifirYasasi.notYet}
