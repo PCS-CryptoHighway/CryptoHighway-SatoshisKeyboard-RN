@@ -65,6 +65,7 @@ NOBETLER=(
   "tools/nobet/kahraman_karti.py"
   "tools/nobet/truemind_ekipman.py"
   "tools/nobet/uyanis_tek_kaynak.py"
+  "tools/nobet/extras_nav.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"
