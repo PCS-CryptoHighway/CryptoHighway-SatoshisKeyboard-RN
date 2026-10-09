@@ -1,0 +1,28 @@
+# kahraman_karti mutasyon karnesi — Blok 144 (iOS fac13623, 01f1862)
+K1 Activity kartı çizmez: öldü (nobet=1)
+K2 kart PnlStats'ın altına kayar: öldü (nobet=1)
+K3 bakiye uydurulur (cüzdan yerine sabit): öldü (jest=1)
+K4 cüzdan okunmaz: öldü (nobet=1, jest=1)
+K5 quantity 0 sahiplik sayılır: öldü (jest=1)
+K6 okunmamış seri 0 basılır: öldü (jest=1)
+K7 kırık seri ham sayaçla basılır: öldü (jest=1)
+K8 TR köprü iOS'tan kayar: öldü (nobet=1, jest=1)
+K9 EN çoğul tekile düşer: öldü (nobet=1, jest=1)
+K10 çoğul seçici ters: öldü (jest=1)
+K11 rütbe anahtarı kayar (earned → aspirant): öldü (jest=1)
+K12 köprü eşiği 3 → 4: öldü (jest=1)
+K13 relic sayacı sesi düşer: öldü (nobet=1, jest=1)
+K14 relic sıfır sesi sahip cümlesine kayar: öldü (nobet=1, jest=1)
+K15 okunmamış seri sesi sıfır sesine kayar: öldü (jest=1)
+K16 relic sesi i18next t'ye kayar (S7 kapısı dışı): öldü (nobet=1, jest=1)
+K17 loadout yanlış salona (lfa): öldü (nobet=1, jest=1)
+K18 anıt dokunuşu düşer: öldü (nobet=1, jest=1)
+K19 sayaç '0/5' basar: öldü (jest=1)
+K20 okunmamış sayaç NOT YET der: öldü (jest=1)
+K21 origin anahtarı iOS adından kayar: öldü (nobet=1, jest=1)
+K22 ustalık: eşitlik sırası bozulur: öldü (jest=1)
+Y1 yorum eklenir: yeşil kaldı ✓
+Y2 sarmalayıcıya yorum: yeşil kaldı ✓
+
+TUTTU 24/24 · geçersiz 0
+ağaç: temiz
