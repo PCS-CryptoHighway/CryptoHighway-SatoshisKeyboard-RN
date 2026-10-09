@@ -11,6 +11,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../store/authStore';
 import {
+  getAllBadgeSlots,
   getLfaBadgeStatus,
   getLfaBadgeSlot,
   selectLfaBadgePassive,
@@ -130,6 +131,20 @@ export const useBadgeStatus = () => {
     queryFn: () => getLfaBadgeStatus(),
     enabled: !!uid,
     staleTime: 1000 * 60 * 2,
+  });
+};
+
+/**
+ * Üç rozet yuvası (iOS `LFAViewModel.fetchAllBadgeSlots`, Activity EQUIPMENT — Blok 147).
+ * Anahtar `['lfa-badge', uid, 'yuvalar']`: kuşan/çıkar/pasif seçimi `['lfa-badge']`ı
+ * tazelediğinde yuvalar da tazelenir.
+ */
+export const useRozetYuvalari = () => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['lfa-badge', uid, 'yuvalar'],
+    queryFn: () => getAllBadgeSlots(),
+    enabled: !!uid,
   });
 };
 

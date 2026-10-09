@@ -2,6 +2,8 @@ import type { AktifRozet, PasifDurumu } from '../../sk/lfa/rozetPasif';
 
 export interface BadgeStatusResponse {
   setComplete: boolean;
+  /** Server `badge.service.ts` `equippedItems.length` (iOS `BadgeStatus.equippedCount`). */
+  equippedCount?: number;
   setItems: Array<{ itemCode: string; equipped: boolean }>;
   /** KARAR 67: pasif statları + `passiveLevel` / `passiveState` (Server `ActiveBadgeView`). */
   activeBadge: AktifRozet | null;

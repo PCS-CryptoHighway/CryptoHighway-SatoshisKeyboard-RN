@@ -28,6 +28,9 @@ import QuestStrip from './components/QuestStrip';
 import { QUEST_CIPASI } from '../../store/questStore';
 import GunlukDonusKarti from './components/GunlukDonusKarti';
 import KahramanKarti from './components/KahramanKarti';
+import TrueMindKarti from './components/TrueMindKarti';
+import EkipmanBolumu from './components/EkipmanBolumu';
+import { TRUE_MIND_CIPASI } from '../../sk/ekranlar/aktivite/trueMind';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
@@ -42,11 +45,15 @@ const ActivityScreen: React.FC = () => {
   const cipa = (useRoute().params as { cipa?: string } | undefined)?.cipa;
   const kaydirma = useRef<ScrollView>(null);
   const [seritY, setSeritY] = useState<number | null>(null);
+  const [trueMindY, setTrueMindY] = useState<number | null>(null);
   useEffect(() => {
-    if (cipa !== QUEST_CIPASI || seritY === null) return;
-    kaydirma.current?.scrollTo({ y: seritY, animated: true });
+    // Çıpalar: DAILY QUESTS şeridi (iOS `SKRayKoku.dailyQuestsCipasi`) · TRUE MIND kartı
+    // (iOS `SKRayKoku.trueMindCipasi`, Blok 147).
+    const y = cipa === QUEST_CIPASI ? seritY : cipa === TRUE_MIND_CIPASI ? trueMindY : null;
+    if (y === null) return;
+    kaydirma.current?.scrollTo({ y, animated: true });
     (navigation as unknown as { setParams: (p: object) => void }).setParams({ cipa: undefined });
-  }, [cipa, seritY, navigation]);
+  }, [cipa, seritY, trueMindY, navigation]);
 
   const handleOpenSignal = () => {
     const config = MODULE_REGISTRY.Signal;
@@ -106,6 +113,13 @@ const ActivityScreen: React.FC = () => {
         {/* KAHRAMAN KARTI (iOS `CharacterHeroCard`, Blok 144) — Activity'nin kalbi: iOS
             Classic sade sırasında ilk kart (True Position'dan önce); üst boşluk kartın içinde. */}
         <KahramanKarti />
+        {/* TRUE MIND (iOS `TrueMindCard`, Blok 147) — kahramanın HEMEN ALTINDA (iOS sıra kararı:
+            kimliğin altında "bugün ne kaldığı"). Karanlıkken sıfır iz; çıpa "trueMind" bu sarmalayıcı. */}
+        <View testID="activity-truemind-cipasi" onLayout={e => setTrueMindY(e.nativeEvent.layout.y)}>
+          <TrueMindKarti />
+        </View>
+        {/* EQUIPMENT (iOS `ActivitySectionLabel` + `LFAEquipmentSection` + `LFABadgeSection`, Blok 147). */}
+        <EkipmanBolumu />
         <Spacer height={verticalScale(36)} />
         <PnlStats />
         <Spacer height={verticalScale(12)} />

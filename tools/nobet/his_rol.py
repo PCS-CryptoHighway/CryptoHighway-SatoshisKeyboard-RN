@@ -360,6 +360,8 @@ TUM = {
     "src/hook/iap/useIAPController.ts": {"uyari": 4},
     "src/screens/ActivityScreen/components/GunlukDonusKarti/index.tsx": {"light": 1},  # iOS DailyReturnActivityCard hapticFeedback() (Blok 100)
     "src/screens/ActivityScreen/components/KahramanKarti/index.tsx": {"light": 2},  # iOS CharacterHeroCard her dokunuş: hapticFeedback() + playEnhanced(.tab, haptic: .light) (Blok 144)
+    "src/screens/ActivityScreen/components/TrueMindKarti/index.tsx": {"light": 1},  # iOS TrueMindCard ATTACK SFXManager.play(.tap, haptic: .light) (Blok 147)
+    "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx": {"light": 2},  # iOS LFAEquipmentSection yuva hapticFeedback() + LFABadgeSection soğuk satır hapticFeedback() (+ playEnhanced(.select), hapsiz) (Blok 147)
     "src/screens/ActivityScreen/components/QuestStrip/index.tsx": {"light": 2, "secim": 1},
     "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},

@@ -200,12 +200,27 @@ export const useSalonEsyalari = () => {
   });
 };
 
-/** TRUE MIND evi — Dōjō odasının mührü yalnız `available` + zincir gününü okur. */
+/** Son okunan TRUE MIND kapısı (`available`); okunmadıysa `undefined`. Çekmece çipinin yolu okur. */
+let tmeSonKapi: boolean | undefined;
+export const tmeKapisi = (): boolean | undefined => tmeSonKapi;
+/** Okumanın kendisi yazar (`useTmeEvi`); başka yazar yok. */
+export const tmeKapisiniYaz = (ev: TmeEvi): void => {
+  tmeSonKapi = ev.available === true;
+};
+
+/**
+ * TRUE MIND evi — Dōjō odasının mührü `available` + zincir gününü, Activity TRUE MIND kartı
+ * (Blok 147) evin tamamını okur.
+ */
 export const useTmeEvi = () => {
   const uid = useAuthStore(s => s.user?.uid);
   return useQuery<TmeEvi>({
     queryKey: ['tme-home', uid],
     enabled: !!uid,
-    queryFn: () => atarsa(tmeEviGetir()),
+    queryFn: async () => {
+      const ev = await atarsa(tmeEviGetir());
+      tmeKapisiniYaz(ev);
+      return ev;
+    },
   });
 };

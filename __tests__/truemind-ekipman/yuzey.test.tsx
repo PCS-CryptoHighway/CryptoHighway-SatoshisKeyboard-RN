@@ -48,6 +48,7 @@ import {
   floor1,
   oturusPipleri,
   sesCumlesi,
+  type TamTme,
 } from '../../src/sk/ekranlar/aktivite/trueMind';
 import { cerceveKademesi, durumSatiri, pasifSatirlari, setEsyaAdi, yuvaAltSatiri } from '../../src/sk/ekranlar/aktivite/ekipman';
 import type { TmeEvi } from '../../src/sk/ekranlar/salon/tipler';
@@ -69,7 +70,7 @@ const dil = async (d: 'en' | 'tr') => {
 };
 
 /** Server `tme.service.ts` `TmeHome` şekli (iOS `TrueMind.swift` aynı alanları çözer). */
-const EV = (o: { [K in keyof TmeEvi]?: Partial<NonNullable<TmeEvi[K]>> | TmeEvi[K] } = {}): TmeEvi =>
+const EV = (o: { [K in keyof TmeEvi]?: Partial<NonNullable<TmeEvi[K]>> | TmeEvi[K] } = {}): TamTme =>
   ({
     available: true,
     dayKey: '2026-10-09',
@@ -83,7 +84,7 @@ const EV = (o: { [K in keyof TmeEvi]?: Partial<NonNullable<TmeEvi[K]>> | TmeEvi[
     league: { name: 'The Wanting', slipping: false, ...(o.league as object) },
     debt: { amount: 3, tier: 'PRESSED', ...(o.debt as object) },
     stand: { run: 2, lifetime: 4, peak: 6, capToday: 3, chainOpen: true, ...(o.stand as object) },
-  }) as TmeEvi;
+  }) as TamTme;
 
 const yuva = (slot: number, o: Partial<BadgeSlotResponse> = {}): BadgeSlotResponse => ({
   slot,
@@ -338,7 +339,8 @@ describe('yüzeyler — render', () => {
       activeBadge: { setId: 's', itemCode: 'FIRE_MASTER', displayName: 'LFA Badge', description: 'The rite is whole.', passives: { fireStackLimit: 2 }, passiveLevel: 10, passiveState: 'ACTIVE' },
     });
     let m = metinler(await ciz(<EkipmanBolumu />));
-    for (const s of ['3/3', 'Fire Master', 'Lv 10 · ACTIVE', 'The rite is whole.', 'Fire Stack Limit', '2x']) {
+    // Durum satırı rol yazısı `rozet` (iOS `.rdlYazi(.rozet)` büyük harf).
+    for (const s of ['3/3', 'Fire Master', 'LV 10 · ACTIVE', 'The rite is whole.', 'Fire Stack Limit', '2x']) {
       expect(m).toContain(s);
     }
     mockRozet = ROZET({

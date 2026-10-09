@@ -41,6 +41,19 @@ export const getLfaBadgeSlot = async (): Promise<BadgeSlotResponse> => {
   return data;
 };
 
+/**
+ * iOS `LFAService.getAllBadgeSlots` — `GET /v3/badges` (Server `getAllBadgeSlotsHandler`):
+ * üç yuva (1 lfa · 2 terminal · 3 crypto). Activity EQUIPMENT yuva kartları okur (Blok 147).
+ */
+export const getAllBadgeSlots = async (): Promise<BadgeSlotResponse[]> => {
+  const { data, error } = await apiClient.get<BadgeSlotResponse[]>('/v3/badges');
+  if (error || !data) {
+    logger.error('getAllBadgeSlots error', error);
+    throw toAppError(error);
+  }
+  return data;
+};
+
 /** Hata `PASSIVE_NOT_OWNED` → `errors.backend.passiveNotOwned` (D8). */
 export const selectLfaBadgePassive = async (itemCode: string): Promise<BadgeSlotResponse> => {
   const { data, error } = await apiClient.post<BadgeSlotResponse>(

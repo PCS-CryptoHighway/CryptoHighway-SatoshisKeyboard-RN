@@ -34,6 +34,8 @@ const bos = (id: string) => () => {
 jest.mock('../../src/screens/ActivityScreen/components/AccountInfo', () => bos('kart-account'));
 jest.mock('../../src/screens/ActivityScreen/components/PnlStats', () => bos('kart-pnl'));
 jest.mock('../../src/screens/ActivityScreen/components/KahramanKarti', () => bos('kart-kahraman'));
+jest.mock('../../src/screens/ActivityScreen/components/TrueMindKarti', () => bos('kart-truemind'));
+jest.mock('../../src/screens/ActivityScreen/components/EkipmanBolumu', () => bos('kart-ekipman'));
 jest.mock('../../src/screens/ActivityScreen/components/LfaCard', () => bos('kart-lfa'));
 jest.mock('../../src/screens/ActivityScreen/components/SignalCard', () => bos('kart-signal'));
 jest.mock('../../src/screens/ActivityScreen/components/CryptoMarketCard', () => bos('kart-market'));
@@ -52,6 +54,7 @@ import en from '../../src/localization/locales/en.json';
 import tr from '../../src/localization/locales/tr.json';
 import ActivityScreen from '../../src/screens/ActivityScreen';
 import { QUEST_CIPASI, useQuestDurumu } from '../../src/store/questStore';
+import { TRUE_MIND_CIPASI } from '../../src/sk/ekranlar/aktivite/trueMind';
 
 beforeAll(async () => {
   await i18next.use(initReactI18next).init({
@@ -97,7 +100,10 @@ it('şerit Activity\'de, True Position (PnL) kartının ardında, LFA kartından
   expect(s.indexOf('kart-lfa')).toBe(s.indexOf('activity-quest-cipasi') + 1);
   // Blok 144 — kahraman kartı (iOS `CharacterHeroCard`): AccountInfo'dan sonra, True Position'dan önce.
   expect(s.indexOf('kart-kahraman')).toBe(s.indexOf('kart-account') + 1);
-  expect(s.indexOf('kart-pnl')).toBe(s.indexOf('kart-kahraman') + 1);
+  // Blok 147 — iOS sırası: kahraman → TRUE MIND → EQUIPMENT → True Position.
+  expect(s.indexOf('kart-truemind')).toBe(s.indexOf('kart-kahraman') + 1);
+  expect(s.indexOf('kart-ekipman')).toBe(s.indexOf('kart-truemind') + 1);
+  expect(s.indexOf('kart-pnl')).toBe(s.indexOf('kart-ekipman') + 1);
 });
 
 it('kapalı sunucu → sıfır iz (sarmalayıcının içi boş, Activity\'nin geri kalanı yerinde)', async () => {
@@ -106,7 +112,7 @@ it('kapalı sunucu → sıfır iz (sarmalayıcının içi boş, Activity\'nin ge
   const sarma = id(a, 'activity-quest-cipasi').find(n => typeof n.type === 'string')!;
   expect(sarma.findAll(n => typeof n.type === 'string' && n !== sarma)).toHaveLength(0);
   expect(id(a, 'quest-serit').length + id(a, 'quest-serit-bos').length).toBe(0);
-  for (const k of ['kart-account', 'kart-kahraman', 'kart-pnl', 'kart-lfa', 'kart-signal', 'kart-market']) expect(id(a, k).length).toBeGreaterThan(0);
+  for (const k of ['kart-account', 'kart-kahraman', 'kart-truemind', 'kart-ekipman', 'kart-pnl', 'kart-lfa', 'kart-signal', 'kart-market']) expect(id(a, k).length).toBeGreaterThan(0);
 });
 
 it('çıpa "quests" → şeridin y\'sine kayar ve çıpayı tüketir; çıpasız açılışta kaymaz', async () => {
@@ -127,3 +133,15 @@ it('çıpa "quests" → şeridin y\'sine kayar ve çıpayı tüketir; çıpasız
   expect(mockSetParams).toHaveBeenCalledWith({ cipa: undefined });
 });
 
+it('çıpa "trueMind" (Blok 147) → TRUE MIND sarmalayıcısının y\'sine kayar ve çıpayı tüketir', async () => {
+  mockYanitlar['GET /quests/home'] = { data: EV };
+  mockParams.cipa = TRUE_MIND_CIPASI;
+  const a = await kur();
+  const scrollTo = () => a.root.findByType(ScrollView).instance.scrollTo as jest.Mock;
+  scrollTo().mockClear();
+  const sarma = id(a, 'activity-truemind-cipasi').find(n => typeof n.props.onLayout === 'function')!;
+  await act(async () => { sarma.props.onLayout({ nativeEvent: { layout: { x: 0, y: 610, width: 300, height: 200 } } }); });
+  expect(scrollTo()).toHaveBeenCalledWith({ y: 610, animated: true });
+  expect(mockSetParams).toHaveBeenCalledWith({ cipa: undefined });
+  act(() => a.unmount());
+});

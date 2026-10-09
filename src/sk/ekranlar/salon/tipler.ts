@@ -108,8 +108,24 @@ export type KozmetikKatalog = {
 /** `POST /users/me/cosmetics/showcase-slot` — makbuz. */
 export type KozmetikMakbuz = { spentGold: number; showcaseSlots?: number | null; nameColor?: string | null };
 
-/** `GET /tme/home` — Dōjō odası yalnız `available` ve zincir gününü okur. */
-export type TmeEvi = { available: boolean; state?: { streakDays: number } };
+/**
+ * `GET /tme/home` (Server `tme.service.ts` `TmeHome`; iOS `Model/TrueMind.swift`). Dōjō odası
+ * yalnız `available` + `state.streakDays` okur; Activity TRUE MIND kartı (Blok 147) gerisini.
+ * Kart yalnız alanların TAMAMI geldiyse çizer (iOS `Decodable` eksik alanda `home = nil` olur).
+ */
+export type TmeEvi = {
+  available: boolean;
+  dayKey?: string | null;
+  state?: { streakDays: number; willDays?: number; sessionTarget?: number; mindScore?: number };
+  today?: { remaining: number; sittingsReached: number };
+  league?: { name: string; slipping: boolean };
+  debt?: { amount: number; tier: string };
+  stand?: { run: number; lifetime: number; peak: number; capToday: number; chainOpen: boolean };
+  askLine?: string;
+  namingLine?: string | null;
+  ctaRoute?: string | null;
+  ctaLabel?: string | null;
+};
 
 /** `GET /users/:id/items` satırı — kimlik hesabının okuduğu alanlar (iOS `UserItem`). */
 export type SalonEsyasi = {
