@@ -7,6 +7,12 @@ vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `nobet` = `tools/nobet/kahraman_karti.py` (`SK_IOS_KOK`/`SK_IOS_REF` ortamdan; iOS fac13623)
   `jest`  = `__tests__/kahraman-karti/kart.test.tsx`
 Y* = sahte pozitif sınavı: anlamı değiştirmeyen düzenleme, iki denetçi de YEŞİL kalmalı.
+Nöbet YÜZEYİ ölçer (anahtar · kanca · yol · ad); dal anlamı (hangi anahtar hangi hâlde)
+jest'in işidir → K11/K15 yalnız jest (ilk koşuda nöbete atanmıştı, nöbet yeşil kaldı).
+Dürüst seyir (Blok 144): ilk koşu 20/24 — Y1/Y2 SAHTE POZİTİF çünkü kart testi
+renderer'ı sökmüyordu, giriş animasyonu ortam kapandıktan sonra koşup jest'i 1 ile
+çıkarıyordu (testler geçse de) → jest "öldürmeleri" geçersizdi. Düzeltme: test her
+kartı söker, kart yuva yayını ve rekor parıltısını unmount'ta durdurur.
 Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
 """
 import os
@@ -50,13 +56,13 @@ M = [
     ("K9 EN çoğul tekile düşer", EN, '"hero.streak.unit#other": "DAYS"', '"hero.streak.unit#other": "DAY"', NJ),
     ("K10 çoğul seçici ters", DIL, "${n === 1 ? 'one' : 'other'}", "${n !== 1 ? 'one' : 'other'}", J),
     ("K11 rütbe anahtarı kayar (earned → aspirant)", MANTIK, "t(kazanildi ? 'hero.rank.earned' : 'hero.rank.aspirant')",
-     "t(kazanildi ? 'hero.rank.aspirant' : 'hero.rank.aspirant')", NJ),
+     "t(kazanildi ? 'hero.rank.aspirant' : 'hero.rank.aspirant')", J),
     ("K12 köprü eşiği 3 → 4", MANTIK, "sahipSayisi >= 3 && sahipSayisi < SET_BOYU", "sahipSayisi >= 4 && sahipSayisi < SET_BOYU", J),
     # H4 — a11y
     ("K13 relic sayacı sesi düşer", KART, "              accessibilityLabel={sayacSesi}\n", "", NJ),
     ("K14 relic sıfır sesi sahip cümlesine kayar", KART, "        : t('a11y.relics.zero');", "        : t('a11y.relics.owned', 0, SET_BOYU);", NJ),
     ("K15 okunmamış seri sesi sıfır sesine kayar", KART, "  const seriSesi = h.seri === null ? t('sk.m3.durum.soruluyor') : ZeroLaw.daysVoice(h.seri);",
-     "  const seriSesi = ZeroLaw.daysVoice(h.seri ?? 0);", NJ),
+     "  const seriSesi = ZeroLaw.daysVoice(h.seri ?? 0);", J),
     ("K16 relic sesi i18next t'ye kayar (S7 kapısı dışı)", KART, "        ? t('a11y.relics.owned', h.sahipSayisi, SET_BOYU)",
      "        ? `${h.sahipSayisi} / ${SET_BOYU}`", NJ),
     # H5 — dokunuş

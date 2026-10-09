@@ -227,13 +227,22 @@ describe('<KahramanKarti /> — yüzey', () => {
     useSeriDurumu.setState({ ilerleme: ILERLEME(), oku: jest.fn() as never });
     useSecimler.setState({ yuklendi: true, yururluk: 'tempest', yukle: jest.fn() as never });
   });
-  afterEach(() => dil('en'));
+  // Çizilen her kart test sonunda sökülür: giriş/nefes animasyonları ortam kapandıktan
+  // sonra koşmasın (aynı jest işçisindeki sonraki dosyayı düşürüyordu).
+  const cizilenler: ReactTestRenderer.ReactTestRenderer[] = [];
+  afterEach(async () => {
+    await act(async () => {
+      cizilenler.splice(0).forEach(k => k.unmount());
+    });
+    await dil('en');
+  });
 
   const ciz = async () => {
     let k!: ReactTestRenderer.ReactTestRenderer;
     await act(async () => {
       k = ReactTestRenderer.create(<KahramanKarti />);
     });
+    cizilenler.push(k);
     return k;
   };
   const metinler = (k: ReactTestRenderer.ReactTestRenderer) =>

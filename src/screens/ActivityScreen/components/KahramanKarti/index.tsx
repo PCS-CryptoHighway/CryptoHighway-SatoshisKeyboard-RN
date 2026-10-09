@@ -202,6 +202,16 @@ const KahramanKarti: React.FC = () => {
   const [yanan, setYanan] = useState<Nisan['anahtar'] | null>(null);
   const parilti = useRef(new Animated.Value(0)).current;
   const anitBakildi = useRef(false);
+  const parlama = useRef<Animated.CompositeAnimation | undefined>(undefined);
+  const takili = useRef(true);
+  // iOS `DeedsMonument.onDisappear`: ekran dışında parıltı takılı kalmasın (snap).
+  useEffect(
+    () => () => {
+      takili.current = false;
+      parlama.current?.stop();
+    },
+    [],
+  );
   useEffect(() => {
     if (anitBakildi.current || !ilerleme || h.nisanlar.length === 0 || azalt === undefined) return;
     anitBakildi.current = true;
@@ -215,10 +225,11 @@ const KahramanKarti: React.FC = () => {
         });
         const yukselen = yeniRekor(nisanlar, taban);
         AsyncStorage.multiSet(nisanlar.map(n => [ANIT_ONEKI + n.anahtar, String(n.ham)])).catch(() => {});
-        if (!yukselen || azalt) return;
+        if (!yukselen || azalt || !takili.current) return;
         setYanan(yukselen);
         parilti.setValue(1);
-        Animated.timing(parilti, { toValue: 0, duration: 1100, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+        parlama.current = Animated.timing(parilti, { toValue: 0, duration: 1100, easing: Easing.out(Easing.quad), useNativeDriver: true });
+        parlama.current.start();
       })
       .catch(() => {});
   }, [ilerleme, h.nisanlar, azalt, parilti]);
@@ -445,13 +456,19 @@ const YuvaKutusu: React.FC<{ yuva: Yuva; sira: number; aksan: string; r: ReturnT
       v.setValue(1);
       return;
     }
+    let yay: Animated.CompositeAnimation | undefined;
     const id = giris.addListener(({ value }) => {
       if (value >= 1) {
-        Animated.spring(v, { toValue: 1, delay: 50 + sira * 60, damping: 10, stiffness: 247, useNativeDriver: true }).start();
+        yay = Animated.spring(v, { toValue: 1, delay: 50 + sira * 60, damping: 10, stiffness: 247, useNativeDriver: true });
+        yay.start();
         giris.removeListener(id);
       }
     });
-    return () => giris.removeListener(id);
+    // Ekrandan çıkınca tek-atış yay takılı kalmasın (iOS onDisappear snap).
+    return () => {
+      giris.removeListener(id);
+      yay?.stop();
+    };
   }, [azalt, giris, sira, v]);
   const soluk = r('solukIkincil', K.white40);
   return (
