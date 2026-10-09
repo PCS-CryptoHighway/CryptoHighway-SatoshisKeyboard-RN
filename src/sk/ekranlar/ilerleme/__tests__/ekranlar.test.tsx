@@ -258,6 +258,22 @@ describe('DAILY CHALLENGE', () => {
       i18n.language = 'en';
     }
   });
+  it('holo çerçeve etiketi ekranın dilinde: PROGRESS/TIMER · İLERLEME/SAYAÇ (iOS `daily.ch.frame.*`, Blok 138)', async () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    const beklenen = { en: ['PROGRESS', 'TIMER'], tr: ['İLERLEME', 'SAYAÇ'] } as const;
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      try {
+        mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+        mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
+        const r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+        const parca = (id: string) => metin(r, id).split(' | ');
+        expect([dil, parca('gunluk-ilerleme').includes(beklenen[dil][0]), parca('gunluk-sayac').includes(beklenen[dil][1])]).toEqual([dil, true, true]);
+      } finally {
+        i18n.language = 'en';
+      }
+    }
+  });
   it('TR: hedefsiz ilerleme "HENÜZ DEĞİL / 12" (R-durum)', async () => {
     const i18n = jest.requireMock('i18next') as { language: string };
     i18n.language = 'tr';
