@@ -55,10 +55,13 @@ import { GUN_SAYISI } from '../../../services/skIlerleme/skIlerleme.service';
 import type { GunKaydi, HaftaSatiri, IlerlemeHali, SeriDurumu, SeriTasi, TalepHatasi, YolAdimi } from '../../../services/skIlerleme/skIlerleme.service';
 import { sayiEkiDuzelt } from '../../sayi/turkceSayiEki';
 
-/** iOS biçimli değer (`%d` · `%@`) → sırayla doldurulmuş metin. */
-const iT = (anahtar: string, ...a: Array<string | number>): string => {
-  let i = 0;
-  return sayiEkiDuzelt(String(i18next.t(anahtar as never)), a, i18next.language ?? 'en').replace(/%(d|@)/g, () => String(a[i++] ?? ''));
+/** iOS biçimli değer (`%d` · `%@` sırayla, `%N$d` · `%N$@` konumla — Blok 164b) → doldurulmuş metin. */
+export const iT = (anahtar: string, ...a: Array<string | number>): string => {
+  let sira = 0;
+  return sayiEkiDuzelt(String(i18next.t(anahtar as never)), a, i18next.language ?? 'en').replace(
+    /%(?:(\d+)\$)?(d|@)/g,
+    (_, konum: string | undefined) => String(a[konum ? Number(konum) - 1 : sira++] ?? ''),
+  );
 };
 
 /** iOS `SKM3KokDurumu` — veri yokken tek satır (SkBosKok ile aynı anahtarlar). */

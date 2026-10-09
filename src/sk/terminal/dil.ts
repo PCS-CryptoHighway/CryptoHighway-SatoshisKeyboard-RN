@@ -24,13 +24,13 @@ const TABLO: Record<'en' | 'tr', Record<string, string>> = {
 export const tT = (anahtar: string, varsayilan = anahtar): string =>
   TABLO[skDil() === 'tr' ? 'tr' : 'en'][anahtar] ?? TABLO.en[anahtar] ?? varsayilan;
 
-/** `%@` / `%d` yer tutucularını sırayla doldurur. */
+/** `%@` / `%d` yer tutucularını sırayla, `%N$@` / `%N$d` konumla doldurur (Blok 164b). */
 export const bicimle = (kalip: string, ...degerler: Array<string | number>): string => {
-  let i = 0;
-  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%[@d]/g, yer => {
-    const d = degerler[i++];
+  let sira = 0;
+  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%(?:(\d+)\$)?([@d])/g, (yer, konum: string | undefined, tur: string) => {
+    const d = degerler[konum ? Number(konum) - 1 : sira++];
     if (d === undefined) return yer;
-    return yer === '%d' && typeof d === 'number' ? String(Math.trunc(d)) : String(d);
+    return tur === 'd' && typeof d === 'number' ? String(Math.trunc(d)) : String(d);
   });
 };
 

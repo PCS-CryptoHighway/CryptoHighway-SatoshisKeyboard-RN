@@ -65,10 +65,12 @@ export const pnlRengi = (n: number | null | undefined, basamak = 2): PnlRengi =>
   return y > 0 ? 'veri' : y < 0 ? 'zarar' : 'metin';
 };
 
-/** iOS `%@` biçimi: sırayla yerine koyar (iOS `String(format:)` yalnız `%@`). */
+/** iOS `%@` biçimi: sırayla, `%N$@` konumla yerine koyar (iOS `String(format:)`; Blok 164b). */
 export const bicimle = (kalip: string, ...degerler: string[]): string => {
-  let i = 0;
-  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%@/g, () => degerler[i++] ?? '');
+  let sira = 0;
+  return sayiEkiDuzelt(kalip, degerler, skDil()).replace(/%(?:(\d+)\$)?@/g, (_, konum: string | undefined) =>
+    degerler[konum ? Number(konum) - 1 : sira++] ?? '',
+  );
 };
 
 /** ISO anı (ms); okunamazsa `null`. */

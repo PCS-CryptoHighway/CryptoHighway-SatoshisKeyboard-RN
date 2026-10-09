@@ -118,7 +118,7 @@ export const GoldSekmesi: React.FC<{ onSekme: (s: 'gold') => void }> = ({ onSekm
           testID={`magaza-gold-${i}`}
           ad={goldPaketAdi(i)}
           miktar={`${miktarBicimi(s.amount, magazaDili())} GOLD`}
-          altSatir={mT('purchase.gold.forgeLevels', `${reforgeSeviyesi(s.amount)}`)}
+          altSatir={mT('purchase.gold.forgeLevels', reforgeSeviyesi(s.amount))}
           fiyat={fiyat(s)}
           sikke={Math.min(i, 2)}
           enIyi={s.id === enIyi}

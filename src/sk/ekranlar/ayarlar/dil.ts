@@ -29,10 +29,12 @@ const TABLO: Record<'en' | 'tr', Tablo> = {
 export const aT = (anahtar: string, varsayilan: string = anahtar): string =>
   TABLO[skDil() as 'en' | 'tr']?.[anahtar] ?? TABLO.en[anahtar] ?? varsayilan;
 
-/** iOS `String(format:)` — yalnız `%d` ve `%@` (sırayla). */
+/** iOS `String(format:)` — `%d` · `%@` sırayla, `%N$d` · `%N$@` konumla (Blok 164b). */
 export const aTf = (anahtar: string, varsayilan: string, ...degerler: Array<string | number>): string => {
-  let i = 0;
-  return sayiEkiDuzelt(aT(anahtar, varsayilan), degerler, skDil()).replace(/%(?:\d+\$)?[d@]/g, () => String(degerler[i++] ?? ''));
+  let sira = 0;
+  return sayiEkiDuzelt(aT(anahtar, varsayilan), degerler, skDil()).replace(/%(?:(\d+)\$)?[d@]/g, (_, konum: string | undefined) =>
+    String(degerler[konum ? Number(konum) - 1 : sira++] ?? ''),
+  );
 };
 
 /** Tarih/sayı biçimi için BCP-47 dil etiketi (iOS `DateFormatter` cihaz yereli; burada uygulama dili). */
