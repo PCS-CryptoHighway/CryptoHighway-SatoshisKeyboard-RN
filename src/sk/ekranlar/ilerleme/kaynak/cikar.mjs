@@ -16,6 +16,8 @@
  *
  * Kullanım:
  *   node src/sk/ekranlar/ilerleme/kaynak/cikar.mjs [--ios <yol>] [--ref <ref>] [--dogrula]
+ *   (varsayılan `SK_IOS_KOK` · `SK_IOS_REF`, yoksa ../IOS @ origin/sk — Blok 138: tablo iOS 132
+ *   61efb4c0'dan; iOS 132 `sk`ye birleşene dek env'siz koşu 🔴 = BIRLESIM önkoşulu)
  * Çıkış: 0 🟢 · 1 🔴 (fark) · 2 ⚪ ölçülemedi (iOS reposu yok)
  */
 import { execFileSync } from 'node:child_process';
@@ -33,8 +35,9 @@ const arg = (ad, vars) => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : vars;
 };
-const IOS = resolve(arg('--ios', resolve(RN_KOK, '..', 'IOS')));
-const REF = arg('--ref', 'origin/sk');
+// Varsayılan kök/ref filo env'inden (nöbetlerle aynı: `SK_IOS_KOK` · `SK_IOS_REF`); yoksa ../IOS @ origin/sk.
+const IOS = resolve(RN_KOK, arg('--ios', process.env.SK_IOS_KOK || resolve(RN_KOK, '..', 'IOS')));
+const REF = arg('--ref', process.env.SK_IOS_REF || 'origin/sk');
 const DOGRULA = args.includes('--dogrula');
 
 /** Dört ekranın + ortak parçalarının okuduğu `Localizable.strings` önekleri. */
@@ -73,6 +76,15 @@ export const ANAHTARLAR = [
   'a11y.noun.longestStreak',
   'a11y.noun.plays',
   'a11y.noun.achievementsUnlocked',
+  // iOS Blok 132 — ilerleme sayaçlarının TalkBack/VoiceOver sözü ("N of M"; TR kesir sayı eki kapıdan).
+  'a11y.chains.of',
+  'a11y.chains.zero',
+  'a11y.quests.claimed',
+  'a11y.quests.zero',
+  'a11y.relics.owned',
+  'a11y.relics.zero',
+  'a11y.target.of',
+  'a11y.target.zero',
 ];
 
 const iosVarMi = () => existsSync(resolve(IOS, '.git'));

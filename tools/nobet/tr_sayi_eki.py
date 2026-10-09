@@ -40,7 +40,7 @@ from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar  # no
 YARDIMCI = "src/sk/sayi/turkceSayiEki.ts"
 TABLO_TESTI = "src/sk/sayi/__tests__/turkceSayiEki.test.ts"
 KAPI_TESTI = "src/sk/sayi/__tests__/kapilar.test.ts"
-EN_AZ_SABLON, EN_AZ_TABLO, EN_AZ_KAPI, EN_AZ_IDDIA = 10, 4, 15, 163
+EN_AZ_SABLON, EN_AZ_TABLO, EN_AZ_KAPI, EN_AZ_IDDIA = 10, 4, 15, 171  # Blok 138: + iOS 132 a11y sayaçları 8
 EN_AZ_CAGRI = 12
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
 IOS_PROBE = "tools/i18n/tr_sayi_eki_probe.swift"

@@ -21,6 +21,8 @@ export const USTUNE = {
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.
   // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR — KAPANDI: iOS b6 7ffed752 (tur 15) +
   // Server birlesim-7 `cekmece.json` d142a421 TABLOLAR yazıyor; kabuk tr.json artık iOS'tan düz gelir.
+  // KAPANDI 10-09 (RN Blok 138), iOS 61efb4c0: ilerleme `daily.ch.rewardScale` (×%@ → %@) ·
+  // `daily.ch.subtitle` (Tahta → Pano, KARAR 59 n) — iOS kararı uyguladı, satırlar silindi.
   // KARAR 62 b·c (RN-abonelik-dil 10-08): çarpan = sayı + ASCII x, sonda; × ve önde x yok;
   // TR ondalık virgül. Yeni metin iOS `sk-k6-birlesim-4` dizeleriyle BAYT EŞİT (I-K6-7);
   // iOS `sk`ye birleşince her satır KAPANDI diye kırmızıya düşer → sil.
@@ -34,12 +36,6 @@ export const USTUNE = {
     'vip.perk.frame': { tr: ['Leaderboard çerçevesi', 'Liderlik tablosu çerçevesi'] },
     'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
     'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
-  },
-  ilerleme: {
-    'daily.ch.rewardScale': { en: ['×%@', '%@'], tr: ['×%@', '%@'] }, // %@ = carpanMetni
-    // KARAR 59 n (RN-tr-pano 10-08; Server Blok 71 rol ölçümü): Daily Challenge "board" =
-    // görev panosu (sıralama yok) → pano. Metin Server DURUM'daki iOS devriyle aynı.
-    'daily.ch.subtitle': { tr: ['Tahta herkes için aynı.', 'Pano herkes için aynı.'] },
   },
   defterler: {
     'dayLedger.cap.counts': { en: ['×2', '2x'], tr: ['×2', '2x'] },
@@ -66,7 +62,8 @@ export const USTUNE = {
  * iOS TR'si bir tabloda artık combo taşımıyorsa → 🔴 KAPANDI: tabloyu listeden sil.
  */
 // KAPANDI 10-08 (RN Blok 99), iOS birlesim-6 4189979e: ayarlar · lonca · magaza · rehber · salon TR'si combo taşımıyor.
-export const KOMBO_TABLOLARI = ['defterler', 'ilerleme'];
+// KAPANDI 10-09 (RN Blok 138), iOS 61efb4c0: ilerleme TR'si combo taşımıyor.
+export const KOMBO_TABLOLARI = ['defterler'];
 const KOMBO_UNVAN = /[◇✦]\s+(?:HIGH )?COMBO\s+[◇✦]/g;
 export const trKombo = metin => {
   const korunan = [];

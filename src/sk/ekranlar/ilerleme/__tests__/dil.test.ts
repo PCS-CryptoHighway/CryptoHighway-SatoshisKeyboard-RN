@@ -5,7 +5,8 @@
  *    EN ve TR tablosunda var → sessiz boşluk / anahtar basılması yok
  *  · `bicimle` iOS `String(format:)` biçimleri
  *  · `kaynak/cikar.mjs --dogrula`: dil tablosu + 7 rozet PNG'si iOS
- *    `origin/sk` ile BAYT BAYT aynı. iOS reposu yoksa ⚪ (atlanır, adıyla).
+ *    `origin/sk` (ya da filo env'i `SK_IOS_KOK` · `SK_IOS_REF`; Blok 138'den beri
+ *    iOS 132 61efb4c0) ile BAYT BAYT aynı. iOS reposu yoksa ⚪ (atlanır, adıyla).
  */
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 
@@ -82,7 +83,7 @@ const dogrula = spawnSync(process.execPath, [CIKAR, '--dogrula'], { encoding: 'u
 const iosVar = dogrula.status !== 2;
 
 describe('A-18 iOS aynası (dil + 7 rozet)', () => {
-  kosullu(iosVar, 'IOS')('cikar.mjs --dogrula 🟢 (iOS origin/sk ile bayt bayt)', () => {
+  kosullu(iosVar, 'IOS')(`cikar.mjs --dogrula 🟢 (iOS ${process.env.SK_IOS_REF || 'origin/sk'} ile bayt bayt)`, () => {
     expect({ kod: dogrula.status, hata: dogrula.stderr.trim() }).toEqual({ kod: 0, hata: '' });
   });
   it('kaynak.json: 7 rozet, her biri 160×160 PNG', () => {
