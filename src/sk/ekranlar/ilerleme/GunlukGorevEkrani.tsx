@@ -192,7 +192,7 @@ const IlerlemeKarti: React.FC<{ durum?: GunlukDurum }> = ({ durum }) => {
   const metin = hex(tema, 'metin');
   const hesapBaglaAc = useGunlukDurumu(s => s.hesapBaglaAc);
   return (
-    <HoloCerceve testID="gunluk-ilerleme" vurgu={vurgu} etiket="PROGRESS" style={stiller.holoIc}>
+    <HoloCerceve testID="gunluk-ilerleme" vurgu={vurgu} etiket={t('daily.ch.frame.progress')} style={stiller.holoIc}>
       <View style={stiller.satir}>
         <IlerlemeIkon ad="scope" boy={14} renk={vurgu} />
         <Yazi rol="bolum" renk={vurgu} style={stiller.flex1}>{t('daily.op.progress')}</Yazi>
@@ -293,7 +293,7 @@ const SayacKarti: React.FC<{ gorev: GunlukGorev }> = ({ gorev }) => {
   }, [simdi, kalan]);
   const metin = hex(tema, 'metin');
   return (
-    <HoloCerceve testID="gunluk-sayac" vurgu={hex(tema, 'vurgu')} etiket="TIMER" style={[stiller.holoIc, stiller.satir, stiller.gap12]}>
+    <HoloCerceve testID="gunluk-sayac" vurgu={hex(tema, 'vurgu')} etiket={t('daily.ch.frame.timer')} style={[stiller.holoIc, stiller.satir, stiller.gap12]}>
       <View style={[stiller.daire36, { borderColor: alfa(MAVI, 0.4) }]}>
         <IlerlemeIkon ad="timer" boy={16} renk={MAVI} />
       </View>
