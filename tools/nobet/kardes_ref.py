@@ -36,7 +36,9 @@ K1_ISTISNA = ("tools/jest/__tests__/kardesRef.test.ts",)
 UZANTI = (".js", ".mjs", ".ts", ".tsx", ".py", ".sh")
 DAL = re.compile(r"origin/sk(?![-\w])")
 SHOW = re.compile(r"""['"]show['"]|\bgit\b[^\n]*(?<![-\w])show\s""")
-YARDIMCI_CAGRI = re.compile(r"\bkardesKaynak\(|\bkardes_kaynak\(|tools/jest/kardesRef\.js")
+# Çağrı sayılır, yalnız `import` sayılmaz (mutasyon M12): JS/TS `kardesKaynak(` · Python `kardes_kaynak(` ·
+# kabuk `node <kardesRef.js> IOS|Server kok|ref`.
+YARDIMCI_CAGRI = re.compile(r"\bkardesKaynak\(|\bkardes_kaynak\(|\b(?:IOS|Server) (?:kok|ref)\)")
 KOK_ENV = re.compile(r"\bSK_\w*(?:KOK|DIR|IOS|SERVER)\b")
 REF_ENV = re.compile(r"\bSK_\w*REF\b")
 
@@ -94,8 +96,9 @@ def main():
             if "process.env" in kosul or adlar & env_adlari:
                 satir = kod[:m.start()].count("\n") + 1
                 k.append(f"K5 {yol}:{satir} kardeş kapısı env değişkeninin varlığına bağlı (`{kosul.strip()}`) — kardeş VARKEN atlanır")
-    js = open(os.path.join(KOK, YARDIMCI_JS), encoding="utf-8").read() if os.path.exists(os.path.join(KOK, YARDIMCI_JS)) else ""
-    py = open(os.path.join(KOK, YARDIMCI_PY), encoding="utf-8").read()
+    # Yorumsuz okunur: env adı yalnız açıklamada geçiyorsa okunmuyor demektir (mutasyon M5/M7).
+    js = yorumsuz(open(os.path.join(KOK, YARDIMCI_JS), encoding="utf-8").read(), YARDIMCI_JS) if os.path.exists(os.path.join(KOK, YARDIMCI_JS)) else ""
+    py = yorumsuz(open(os.path.join(KOK, YARDIMCI_PY), encoding="utf-8").read(), YARDIMCI_PY)
     beklenen = ["SK_IOS_KOK", "SK_IOS_DIR", "SK_IOS_REF", "SK_SERVER_DIR", "SK_AYNA_SERVER", "SK_SERVER_REF"]
     if not js:
         k.append(f"K3 {YARDIMCI_JS} yok")
