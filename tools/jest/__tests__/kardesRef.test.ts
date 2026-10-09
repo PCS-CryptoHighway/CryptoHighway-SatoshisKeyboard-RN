@@ -4,7 +4,6 @@
  */
 import { execFileSync } from 'child_process';
 import path from 'path';
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const { kardesKaynak, VARSAYILAN_REF } = require('../kardesRef');
 
 const KOK = path.resolve(__dirname, '../../..');

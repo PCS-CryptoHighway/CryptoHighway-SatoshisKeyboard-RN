@@ -24,7 +24,7 @@ M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("M1 üreteç sabit dala döner", "src/sk/ekranlar/sezon/dil/cikar.mjs", "const REF = deger('--ref', KARDES.ref);", "const REF = deger('--ref', 'origin/sk');", ("nobet",)),
     ("M2 test env'siz kök + sabit dal", "src/sk/ekranlar/sefer/__tests__/sozlesme.test.ts", "const { kok: IOS, ref: IOS_REF } = kardesKaynak('IOS');",
-     "const IOS = path.resolve(KOK, '../IOS');\nconst IOS_REF = 'origin/sk';", ("nobet",)),
+     "const IOS = path.resolve(__dirname, '../../../../../../IOS');\nconst IOS_REF = 'origin/sk';", ("nobet",)),
     ("M3 pin'li üreteç env'i bırakır", "src/sk/terminal/araclar/ayna.mjs", [
         ("const env = (ad, yedek) => process.env[ad] || yedek;\n", ""),
         ("resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS'))", "resolve(MASA, 'IOS')"),

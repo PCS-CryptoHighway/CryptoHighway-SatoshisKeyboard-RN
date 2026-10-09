@@ -1,0 +1,21 @@
+# kardes_ref mutasyon karnesi — Blok 162
+M1 üreteç sabit dala döner: öldü (nobet=1)
+M2 test env'siz kök + sabit dal: öldü (nobet=1)
+M3 pin'li üreteç env'i bırakır: öldü (nobet=1)
+M4 Python nöbeti sabit dal: öldü (nobet=1)
+M5 JS yardımcı ref adı kayar: öldü (nobet=1, jest=1)
+M6 Python yardımcı kök sırası kayar: öldü (nobet=1, jest=1)
+M7 Python yardımcı Server yedek kökü düşer: öldü (nobet=1, jest=1)
+M8 kapı env varlığına bağlanır: öldü (nobet=1)
+M8b kapı env'den atanmış ada bağlanır: öldü (nobet=1)
+M9 kabuk betiği sabit dal: öldü (nobet=1)
+M10 varsayılan ref kayar: öldü (jest=1)
+M11 test yardımcısız git okur: öldü (nobet=1)
+M12 Server okuyucusu env'siz: öldü (nobet=1)
+Y1 yorumda dal adı: yeşil kaldı ✓
+Y2 yardımcı eşdeğer yazım: yeşil kaldı ✓
+
+TUTTU 15/15 · geçersiz 0
+ağaç: temiz
+## eslint düzeltmesi sonrası (sefer testinde KOK kalktı → M2 çapası __dirname'e)
+M2 test env'siz kök + sabit dal: öldü (nobet=1) — TUTTU 1/1

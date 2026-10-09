@@ -33,7 +33,6 @@ import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
-const KOK = path.resolve(__dirname, '../../../../..');
 // Kök + ref filo env'inden (`kardesKaynak`, Blok 162).
 const { kok: SERVER, ref: SERVER_REF } = kardesKaynak('Server');
 const { kok: IOS, ref: IOS_REF } = kardesKaynak('IOS');

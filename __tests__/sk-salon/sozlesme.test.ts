@@ -55,7 +55,6 @@ import { YOL_TABANI, tabloyaBindir } from '../../src/sk/kabuk/yol';
 import { kosulluBlok, kardesKaynak } from '../../tools/jest/kardesDepo';
 
 const SALON = path.resolve(__dirname, '../../src/sk/ekranlar/salon');
-const KOK = path.resolve(__dirname, '../..');
 const hex = (h: string) => h.replace('#', '').toUpperCase();
 const ios = ayna.ios as Record<string, any>;
 const server = ayna.server as Record<string, any>;
