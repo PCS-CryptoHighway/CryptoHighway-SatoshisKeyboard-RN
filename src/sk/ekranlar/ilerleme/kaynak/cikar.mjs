@@ -71,6 +71,7 @@ export const ANAHTARLAR = [
   'a11y.measure.zero',
   'a11y.masteryTitle',
   'a11y.noun.dayStreak',
+  'a11y.noun.dayStreak.count', // ölçü ("5 günlük Streak"); ad sıfır cümlesinde (KARAR 60 + 64 a)
   'a11y.noun.chains',
   'a11y.noun.peakEffort',
   'a11y.noun.longestStreak',

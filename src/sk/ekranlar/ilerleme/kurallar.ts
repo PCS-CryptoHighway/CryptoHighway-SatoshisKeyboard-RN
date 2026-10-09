@@ -98,8 +98,12 @@ export const DurustSeri = {
 // Getter'lar kopyalanırken korunur: dil değişince bir sonraki çizim yeni sözü basar.
 
 const SESLER = {
-  daysVoice: (v: number, isim: string = t('a11y.noun.dayStreak')): string =>
-    v > 0 ? t('a11y.days.has', v, isim) : t('a11y.days.zero', isim),
+  // AD ≠ ÖLÇÜ (iOS `ZeroLaw.daysVoice`, KARAR 60 + 64 a): sayısız cümlede adın kendisi ("Henüz Daily
+  // Streak yok"), sayıyla ölçü ("5 günlük Streak"). Çağıran kendi adını verirse ikisi aynı.
+  daysVoice: (v: number, isim?: string): string =>
+    v > 0
+      ? t('a11y.days.has', v, isim ?? t('a11y.noun.dayStreak.count'))
+      : t('a11y.days.zero', isim ?? t('a11y.noun.dayStreak')),
   countVoice: (v: number, isim: string): string =>
     v > 0 ? t('a11y.count.has', v, isim) : t('a11y.count.zero', isim),
   recordVoice: (v: number, isim: string): string =>
