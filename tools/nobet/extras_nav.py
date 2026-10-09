@@ -17,7 +17,7 @@ RN:
      `apiClient` / `fetch(` / `Math.random` 0
   E3 KAPI — Order: `available` + `me` + `orders` içinde `me.order` (yoksa `null`);
      Daily: `gorev` yoksa `null`; Games: `ev?.available === true` değilse `null` (sıfır iz)
-  E4 DİL — iOS'un kartlarda okuduğu 9 anahtar RN ilerleme tablosunda EN+TR BAYT BAYT
+  E4 DİL — iOS'un kartlarda okuduğu 7 anahtar (ölü yedek dalı hariç) RN ilerleme tablosunda EN+TR BAYT BAYT
      ve kartta okunur; iOS'ta sabit EN sözler (`EKSTRA_SOZ`) iOS kaynağında aynen var
      (iOS paritesi: iki dilde aynı)
   E5 DOKUNUŞ — Order → `orders` (`fx.his('light')` + `fx.eylem('select')`) · Daily →
@@ -48,8 +48,9 @@ KART = os.path.join(ACT, "components/EkstraKartlar")
 HESAP = os.path.join(KOK, "src/sk/ekranlar/aktivite/ekstra.ts")
 ILER = os.path.join(KOK, "src/sk/ekranlar/ilerleme")
 BILGI = os.path.join(KOK, "src/sk/bilgi")
-ANAHTARLAR = ("orders.youAre", "daily.op.title", "daily.op.short", "daily.card.title", "daily.card.body",
-              "daily.ch.rewardScale", "etiket.enter", "activity.gameModules", "activity.gameModules.sub")
+# `daily.card.title/body`: iOS kartında yalnız `challenge == nil` yedeği — kart o hâlde çizilmez (ölü dal), alınmaz.
+ANAHTARLAR = ("orders.youAre", "daily.op.title", "daily.op.short", "daily.ch.rewardScale", "etiket.enter",
+              "activity.gameModules", "activity.gameModules.sub")
 SATIR = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 I = "CryptoHighway/"
 
@@ -187,7 +188,7 @@ def main():
     for sayfa in ("ch.activity.truemind", "ch.activity.market", "ch.activity.lfa"):
         if f'"{sayfa}"' not in ch:
             k.append(f"E7 katalog `{sayfa}` taşımıyor")
-    if "ch.icerik.json" not in oku(os.path.join(BILGI, "SkBilgiKatalog.ts")):
+    if "/ch.icerik.json'" not in oku(os.path.join(BILGI, "SkBilgiKatalog.ts")):
         k.append("E7 `SkBilgiKatalog` `ch` içeriğini yüklemiyor")
     # ── E8 sıfır yasası ────────────────────────────────────────────────────
     if not re.search(r"bonusMultiplier !== 1 && m\.bonusMultiplier > 0", hesap):

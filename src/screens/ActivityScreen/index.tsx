@@ -31,10 +31,16 @@ import KahramanKarti from './components/KahramanKarti';
 import TrueMindKarti from './components/TrueMindKarti';
 import EkipmanBolumu from './components/EkipmanBolumu';
 import { TRUE_MIND_CIPASI } from '../../sk/ekranlar/aktivite/trueMind';
+import OrderVarligiKarti from './components/EkstraKartlar/OrderVarligiKarti';
+import GunlukGorevKarti from './components/EkstraKartlar/GunlukGorevKarti';
+import OyunModulleriKarti from './components/EkstraKartlar/OyunModulleriKarti';
+import { useGunlukDurumu } from '../../sk/ekranlar/ilerleme/durum';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
   const styles = useStyles();
+  // iOS W8: Daily kartının altındaki ayıraç yalnız kart gerçekten çizildiyse (aynı kaynak: görev).
+  const gunlukGorevVar = useGunlukDurumu(x => x.gorev !== undefined);
   const { t } = useTranslation();
   const { navigateTo, navigation } = useAppNavigation();
   const setActiveModule = useTerminalStore(state => state.setActiveModule);
@@ -131,6 +137,11 @@ const ActivityScreen: React.FC = () => {
         <View testID="activity-quest-cipasi" onLayout={e => setSeritY(e.nativeEvent.layout.y)}>
           <QuestStrip />
         </View>
+        {/* EXTRAS (iOS `ActivityExtrasNavSection`, Blok 158): ORDER PRESENCE → DAILY CHALLENGE (+ ayıraç,
+            yalnız görev okunduysa — kart kendi kapısıyla sıfır iz) → … → GAME MODULES (son kart). */}
+        <OrderVarligiKarti />
+        <GunlukGorevKarti />
+        {gunlukGorevVar ? <View testID="activity-gunluk-ayirac" style={styles.ayirac} /> : null}
         <LfaCard />
         <Spacer height={verticalScale(12)} />
         {/* LFA Experience Selector */}
@@ -158,6 +169,7 @@ const ActivityScreen: React.FC = () => {
         <SignalCard onPress={handleOpenSignal} />
         <Spacer height={verticalScale(20)} />
         <CryptoMarketCard onPress={handleOpenMarket} />
+        <OyunModulleriKarti />
 
       </ScrollView>
 
@@ -180,6 +192,12 @@ const useStyles = ekranStili(r => ({
     width: '100%',
     height: undefined,
     aspectRatio: 1,
+  },
+  ayirac: {
+    height: 1,
+    marginTop: verticalScale(12),
+    marginHorizontal: horizontalScale(16),
+    backgroundColor: r('metin', K.white, 0.05),
   },
   lfaButtons: {
     flexDirection: 'row',

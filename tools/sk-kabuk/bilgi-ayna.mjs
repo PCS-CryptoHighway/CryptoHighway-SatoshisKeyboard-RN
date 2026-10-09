@@ -63,7 +63,9 @@ const KAYNAKLAR = [
   { ad: 'kabuk.icerik.json',    kaynak: resolve(IOS, 'icerik', 'kabuk.icerik.json'),        hedef: 'icerik',    ev: 'IOS' },
   { ad: 'kabuk.icerik.tr.json', kaynak: resolve(IOS, 'icerik-tr', 'kabuk.icerik.tr.json'),  hedef: 'icerik-tr', ev: 'IOS' },
   // A-8 uyanış: eşik + 13 vuruşun ⓘ'leri (landing · strike · wallet · arcade · bar), ev Server.
-  ...['landing', 'strike', 'wallet', 'arcade', 'bar'].flatMap(g => [
+  // Blok 158: Activity'nin `ch.activity.*` ⓘ'leri (TRUE MIND · Market · LFA; iOS `SKBilgiDugmesi`) —
+  // `ch` grubu inşaatçı alanı (`kararRef`) taşır → ayıklanır.
+  ...['landing', 'strike', 'wallet', 'arcade', 'bar', 'ch'].flatMap(g => [
     { ad: `${g}.icerik.json`,    kaynak: resolve(SERVER, 'info', `${g}.icerik.json`),       hedef: 'icerik',    ev: 'Server', ayikla: true },
     { ad: `${g}.icerik.tr.json`, kaynak: resolve(SERVER, 'info-tr', `${g}.icerik.tr.json`), hedef: 'icerik-tr', ev: 'Server', ayikla: true },
   ]),

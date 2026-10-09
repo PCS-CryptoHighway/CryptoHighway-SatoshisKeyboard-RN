@@ -37,7 +37,7 @@ import { useAuthStore } from '../../../store/authStore';
 import { dilKodu, t } from './dil';
 import { p1xMetni, seciliParaDili } from '../../para/sanalDolar';
 import { IlerlemeIkon } from './ikon';
-import { ZeroLaw, carpanMetni, gunAdi, ilerlemeKesri, kadans, kalanSaniye, modifierGlifi, saat } from './kurallar';
+import { ZeroLaw, carpanMetni, gosterilenAciklama, gosterilenAd, gunAdi, ilerlemeKesri, kadans, kalanSaniye, modifierGlifi, saat } from './kurallar';
 import { useGunlukDurumu } from './durum';
 import { gunlukBaglamaGerekli } from './tipler';
 import type { GunlukDurum, GunlukGorev, GunlukModifier, PiyasaTeklifi } from './tipler';
@@ -164,7 +164,7 @@ const ModifierKarti: React.FC<{ m: GunlukModifier; amber: string }> = ({ m, ambe
         </View>
         <View style={stiller.flex1Gap2}>
           <Yazi rol="satir" renk={alfa(amber, 0.7)}>MODIFIER</Yazi>
-          <Text style={[inter(20, 'bold'), { color: metin }]}>{m.title}</Text>
+          <Text style={[inter(20, 'bold'), { color: metin }]}>{gosterilenAd(m, dilKodu())}</Text>
         </View>
         {carpanVar ? (
           <View testID="gunluk-carpan" style={[stiller.cip, { backgroundColor: alfa(aksanHex, 0.12 * aksanAlfa), borderColor: alfa(aksanHex, 0.4 * aksanAlfa) }]}>
@@ -172,7 +172,7 @@ const ModifierKarti: React.FC<{ m: GunlukModifier; amber: string }> = ({ m, ambe
           </View>
         ) : null}
       </View>
-      <Text style={[inter(13, 'regular'), { color: alfa(metin, 0.75) }]}>{m.description}</Text>
+      <Text style={[inter(13, 'regular'), { color: alfa(metin, 0.75) }]}>{gosterilenAciklama(m, dilKodu())}</Text>
       {m.targetScore > 0 ? (
         <View testID="gunluk-hedef" style={[stiller.satir, stiller.gap6PaddingTop2]}>
           <IlerlemeIkon ad="scope" boy={11} renk={hex(tema, 'vurgu')} />
@@ -341,7 +341,7 @@ const RayHucresi: React.FC<{ tarih: string; m: GunlukModifier; bugun?: boolean }
         <IlerlemeIkon ad={modifierGlifi(m.id)} boy={14} renk={bugun ? aksan : alfa(metin, 0.7)} />
       </View>
       <Text numberOfLines={2} style={[inter(9, bugun ? 'bold' : 'medium'), stiller.ortala, { color: alfa(metin, adAlfa) }]}>
-        {m.title}
+        {gosterilenAd(m, dilKodu())}
       </Text>
     </View>
   );

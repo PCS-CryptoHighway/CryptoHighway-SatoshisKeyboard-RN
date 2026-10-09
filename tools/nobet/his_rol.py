@@ -362,6 +362,9 @@ TUM = {
     "src/screens/ActivityScreen/components/KahramanKarti/index.tsx": {"light": 2},  # iOS CharacterHeroCard her dokunuş: hapticFeedback() + playEnhanced(.tab, haptic: .light) (Blok 144)
     "src/screens/ActivityScreen/components/TrueMindKarti/index.tsx": {"light": 1},  # iOS TrueMindCard ATTACK SFXManager.play(.tap, haptic: .light) (Blok 147)
     "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx": {"light": 2},  # iOS LFAEquipmentSection yuva hapticFeedback() + LFABadgeSection soğuk satır hapticFeedback() (+ playEnhanced(.select), hapsiz) (Blok 147)
+    "src/screens/ActivityScreen/components/EkstraKartlar/OrderVarligiKarti.tsx": {"light": 1},  # iOS OrderPresenceCard hapticFeedback() + playEnhanced(ActionSound.select) (Blok 158)
+    "src/screens/ActivityScreen/components/EkstraKartlar/GunlukGorevKarti.tsx": {"light": 1},  # iOS ActivityExtrasNavSection Daily dokunuşu playEnhanced(.tab, haptic: .light) (Blok 158)
+    "src/screens/ActivityScreen/components/EkstraKartlar/OyunModulleriKarti.tsx": {"light": 1},  # iOS GameModulesCard hapticFeedback() (Blok 158)
     "src/screens/ActivityScreen/components/QuestStrip/index.tsx": {"light": 2, "secim": 1},
     "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},

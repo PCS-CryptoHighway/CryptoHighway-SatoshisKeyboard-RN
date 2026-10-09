@@ -76,6 +76,9 @@ import trialTr from './icerik-tr/trial.icerik.tr.json';
 // sk-rn-streak-2 (iOS 67889f23): THE FIRST WEEK ⓘ (week.page).
 import weekEn from './icerik/week.icerik.json';
 import weekTr from './icerik-tr/week.icerik.tr.json';
+// Blok 158 (iOS 72a330b9): Activity'nin `ch.activity.*` ⓘ'leri (TRUE MIND · Market · LFA).
+import chEn from './icerik/ch.icerik.json';
+import chTr from './icerik-tr/ch.icerik.tr.json';
 
 export type SkBilgiSayfa = {
   baslik: string;
@@ -95,6 +98,8 @@ const DOSYALAR: Record<string, Dosya> = {
   'icerik-tr/craft.icerik.tr.json': craftTr as unknown as Dosya,
   'icerik-tr/kabuk.icerik.tr.json': kabukTr as unknown as Dosya,
   'icerik/arcade.icerik.json': arcadeEn as unknown as Dosya,
+  'icerik/ch.icerik.json': chEn as unknown as Dosya,
+  'icerik-tr/ch.icerik.tr.json': chTr as unknown as Dosya,
   'icerik-tr/arcade.icerik.tr.json': arcadeTr as unknown as Dosya,
   'icerik/events.icerik.json': eventsEn as unknown as Dosya,
   'icerik-tr/events.icerik.tr.json': eventsTr as unknown as Dosya,

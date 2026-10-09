@@ -12,6 +12,7 @@
  */
 import { t } from './dil';
 import { SifirYasasi } from '../../sifir/sifir';
+import type { GunlukModifier } from './tipler';
 import { carpanMetni as sayiCarpanMetni, kisaSayiMetni, sayiMetni, yuzdeEki, type SayiDili } from '../../sayi/sayi';
 
 // ── Tarih ────────────────────────────────────────────────────────────────
@@ -229,6 +230,16 @@ export const oranMetni = (v: number, dil: SayiDili): string => {
  * KARAR 62 (c): sonda ASCII `x`, önde `×` yok; ayraç oyuncunun dili: EN `0.5x` · TR `0,5x`.
  */
 export const carpanMetni = (v: number, dil: SayiDili): string => sayiCarpanMetni(v, dil, { min: 0, max: 4 });
+
+/**
+ * Ekrana basılan modifier adı — iOS `DailyChallengeModifier.gosterilenAd` (tek kapı,
+ * `sunucu_tr_alani_guard` D2/D3): TR'de sunucunun `tr.title`ı, yoksa kanonik ad.
+ */
+export const gosterilenAd = (m: GunlukModifier, dil: 'en' | 'tr'): string => (dil === 'tr' ? m.tr?.title ?? m.title : m.title);
+
+/** Ekrana basılan gövde — iOS `gosterilenAciklama`: TR'de `tr` yoksa İngilizce gövdeye DÜŞMEZ, "—". */
+export const gosterilenAciklama = (m: GunlukModifier, dil: 'en' | 'tr'): string =>
+  dil === 'tr' ? m.tr?.description ?? '—' : m.description;
 
 /** Modifier → glif (iOS `iconForModifier`; id literali yalnız burada). */
 export const modifierGlifi = (id: string): string => {

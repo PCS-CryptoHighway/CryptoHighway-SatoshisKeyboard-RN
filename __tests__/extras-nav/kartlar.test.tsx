@@ -17,7 +17,6 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: jest.fn() }),
 }));
 jest.mock('../../src/sk/kabuk/yol', () => ({
-  ...jest.requireActual('../../src/sk/kabuk/yol'),
   yolYurut: (yol: string) => {
     mockGit(yol);
     return true;
@@ -116,7 +115,7 @@ describe('Order Presence (iOS OrderPresenceCard)', () => {
     mockStandings = STANDINGS();
     const t = await ciz(<OrderVarligiKarti />);
     const m = metinler(t);
-    expect(m).toContain('YOU · The Stormborn');
+    expect(m).toContain('YOU · THE STORMBORN'); // `.bolum` rolü büyük harf (iOS RDLYazi .uppercase)
     expect(m).toContain('1.2K strong · your order #2 · your 340');
     expect(m).toContain('satoshi_9 · joined the Order');
     await bas(t, 'activity-order-varligi');
@@ -132,7 +131,7 @@ describe('Order Presence (iOS OrderPresenceCard)', () => {
     });
     const t = await ciz(<OrderVarligiKarti />);
     const m = metinler(t);
-    expect(m).toContain('YOU · The Unbroken');
+    expect(m).toContain('YOU · THE UNBROKEN');
     expect(m).toContain('your order #1 · The Convergence · your first mark awaits');
     expect(m.join(' ')).not.toMatch(/your 0\b/);
   });
@@ -142,8 +141,9 @@ describe('Order Presence (iOS OrderPresenceCard)', () => {
     mockStandings = STANDINGS();
     const t = await ciz(<OrderVarligiKarti />);
     const m = metinler(t);
-    expect(m).toContain('SEN · The Stormborn');
-    expect(m).toContain('1,2 B strong · your order #2 · your 340');
+    expect(m).toContain('SEN · THE STORMBORN');
+    // TR kısa biçimde sayı ile ek arasında bölünmez boşluk (iOS `formatToShortNumber` TR aynı).
+    expect(m).toContain('1,2\u00a0B strong · your order #2 · your 340');
   });
 });
 

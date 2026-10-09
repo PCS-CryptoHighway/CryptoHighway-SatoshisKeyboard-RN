@@ -128,6 +128,12 @@ export const ANAHTARLAR = [
   'stat.FIRE_MASTER',
   'stat.ATACK_MASTER',
   'stat.ULTIMATE_MASTER', // `LFAGame.pasifAdi` geri düşüşü (pasif eşyanın adı listede yoksa)
+  // Blok 158 — Activity EXTRAS (iOS `OrderPresenceCard` · `DailyChallengeActivityCard` · `GameModulesCard`).
+  // (`daily.card.title/body` iOS'ta yalnız `challenge == nil` yedeği; kart o hâlde çizilmez → ölü dal, alınmadı.)
+  'orders.youAre',
+  'etiket.enter',
+  'activity.gameModules',
+  'activity.gameModules.sub',
 ];
 /**
  * TR değeri proje ad taramasının (CLAUDE.md §6) sözcüklerinden biriyle aynı Türkçe

@@ -39,6 +39,9 @@ jest.mock('../../src/screens/ActivityScreen/components/EkipmanBolumu', () => bos
 jest.mock('../../src/screens/ActivityScreen/components/LfaCard', () => bos('kart-lfa'));
 jest.mock('../../src/screens/ActivityScreen/components/SignalCard', () => bos('kart-signal'));
 jest.mock('../../src/screens/ActivityScreen/components/CryptoMarketCard', () => bos('kart-market'));
+jest.mock('../../src/screens/ActivityScreen/components/EkstraKartlar/OrderVarligiKarti', () => bos('kart-order'));
+jest.mock('../../src/screens/ActivityScreen/components/EkstraKartlar/GunlukGorevKarti', () => bos('kart-gunluk'));
+jest.mock('../../src/screens/ActivityScreen/components/EkstraKartlar/OyunModulleriKarti', () => bos('kart-oyun'));
 jest.mock('../../src/components/LFA/SlashFX', () => ({ SlashFXContainer: () => null }));
 jest.mock('../../src/screens/TerminalScreen/store/terminalStore', () => ({
   useTerminalStore: Object.assign((sel: (s: unknown) => unknown) => sel({ setActiveModule: jest.fn() }), {
@@ -97,7 +100,11 @@ it('şerit Activity\'de, True Position (PnL) kartının ardında, LFA kartından
   expect(id(a, 'quest-serit-bos').length).toBeGreaterThan(0);
   const s = sira(a);
   expect(s.indexOf('activity-quest-cipasi')).toBe(s.indexOf('kart-pnl') + 1);
-  expect(s.indexOf('kart-lfa')).toBe(s.indexOf('activity-quest-cipasi') + 1);
+  // Blok 158 — iOS `ActivityExtrasNavSection`: Quest → ORDER PRESENCE → DAILY CHALLENGE → … → GAME MODULES (son).
+  expect(s.indexOf('kart-order')).toBe(s.indexOf('activity-quest-cipasi') + 1);
+  expect(s.indexOf('kart-gunluk')).toBe(s.indexOf('kart-order') + 1);
+  expect(s.indexOf('kart-lfa')).toBe(s.indexOf('kart-gunluk') + 1);
+  expect(s[s.length - 1]).toBe('kart-oyun');
   // Blok 144 — kahraman kartı (iOS `CharacterHeroCard`): AccountInfo'dan sonra, True Position'dan önce.
   expect(s.indexOf('kart-kahraman')).toBe(s.indexOf('kart-account') + 1);
   // Blok 147 — iOS sırası: kahraman → TRUE MIND → EQUIPMENT → True Position.
@@ -112,7 +119,7 @@ it('kapalı sunucu → sıfır iz (sarmalayıcının içi boş, Activity\'nin ge
   const sarma = id(a, 'activity-quest-cipasi').find(n => typeof n.type === 'string')!;
   expect(sarma.findAll(n => typeof n.type === 'string' && n !== sarma)).toHaveLength(0);
   expect(id(a, 'quest-serit').length + id(a, 'quest-serit-bos').length).toBe(0);
-  for (const k of ['kart-account', 'kart-kahraman', 'kart-truemind', 'kart-ekipman', 'kart-pnl', 'kart-lfa', 'kart-signal', 'kart-market']) expect(id(a, k).length).toBeGreaterThan(0);
+  for (const k of ['kart-account', 'kart-kahraman', 'kart-truemind', 'kart-ekipman', 'kart-pnl', 'kart-order', 'kart-gunluk', 'kart-lfa', 'kart-signal', 'kart-market', 'kart-oyun']) expect(id(a, k).length).toBeGreaterThan(0);
 });
 
 it('çıpa "quests" → şeridin y\'sine kayar ve çıpayı tüketir; çıpasız açılışta kaymaz', async () => {

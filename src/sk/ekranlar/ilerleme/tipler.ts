@@ -121,6 +121,12 @@ export type GunlukModifier = {
   description: string;
   bonusMultiplier: number;
   targetScore: number;
+  /**
+   * Server 2026-10-08 (`sk-tr-info-rol`; iOS `DailyChallengeModifier.tr`): ad kanonik oyun adı
+   * (iki dilde aynı), gövde Türkçe. Eski sunucu göndermez → yok. Ekrana yalnız
+   * `gosterilenAd` / `gosterilenAciklama` (kurallar.ts) basar.
+   */
+  tr?: { title: string; description: string };
 };
 
 export type PiyasaTeklifi = {
@@ -171,10 +177,13 @@ export type GunlukTahsil = {
   reason?: string;
 };
 
-const modifierCoz = (v: unknown): GunlukModifier | undefined =>
-  nesne(v) && metin(v.id) && metin(v.title) && metin(v.description) && sayi(v.bonusMultiplier) && tamsayi(v.targetScore)
-    ? { id: v.id, title: v.title, description: v.description, bonusMultiplier: v.bonusMultiplier, targetScore: v.targetScore }
-    : undefined;
+const modifierCoz = (v: unknown): GunlukModifier | undefined => {
+  if (!(nesne(v) && metin(v.id) && metin(v.title) && metin(v.description) && sayi(v.bonusMultiplier) && tamsayi(v.targetScore))) return undefined;
+  const m: GunlukModifier = { id: v.id, title: v.title, description: v.description, bonusMultiplier: v.bonusMultiplier, targetScore: v.targetScore };
+  // DAYANIKLI: bozuk `tr` yalnız çeviriyi düşürür (iOS `Ceviri?` çözülemezse modifier'ı düşürmez).
+  if (nesne(v.tr) && metin(v.tr.title) && metin(v.tr.description)) m.tr = { title: v.tr.title, description: v.tr.description };
+  return m;
+};
 
 const teklifCoz = (v: unknown): PiyasaTeklifi | undefined => {
   if (!nesne(v) || !metin(v.coin) || !metin(v.side) || !sayi(v.sizeP1x) || !tamsayi(v.leverage)) return undefined;

@@ -49,6 +49,7 @@ const GLIFLER: Record<string, Parca[]> = {
   timer: [{ daire: [12, 13, 8.5], cizgi: 1.8 }, C('M12 9v4.5M10 2.5h4M12 2.5v2')],
   globe: [{ daire: [12, 12, 9], cizgi: 1.6 }, C('M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 1.4)],
   'arrow.clockwise': [C('M19 12a7 7 0 1 1-2.1-5'), D('M20.5 3.5v6h-6z')],
+  'arrow.right': [C('M4 12h15M13 6l6 6-6 6', 2.6)], // Activity Daily kartı ENTER → (Blok 158)
   'play.fill': [D('M7 4.5v15l12.5-7.5z')],
   'chevron.right': [C('M9 5l7 7-7 7', 2.2)],
   'gift.fill': [D('M3 8h18v4H3zM4.5 13h6.5v8H4.5zM13 13h6.5v8H13zM11 8h2v4h-2zM12 7.5C9.5 3 6 4.5 7.5 7.5zM12 7.5c2.5-4.5 6-3 4.5 0z')],
