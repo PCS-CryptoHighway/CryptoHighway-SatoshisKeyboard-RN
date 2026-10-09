@@ -57,7 +57,7 @@ let degradeSayaci = 0;
 const DikeyDegrade: React.FC<{ dolgu: [string, string]; kenar?: [string, string]; kose: number }> = ({ dolgu, kenar, kose }) => {
   const id = useMemo(() => `kh${++degradeSayaci}`, []);
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: kose, overflow: 'hidden' }]}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, s.kirp, { borderRadius: kose }]}>
       <Svg width="100%" height="100%">
         <Defs>
           <LinearGradient id={`${id}d`} x1="0" y1="0" x2="0" y2="1">
@@ -480,7 +480,9 @@ const YuvaKutusu: React.FC<{ yuva: Yuva; sira: number; aksan: string; r: ReturnT
           backgroundColor: yuva.sahip ? saydam(aksan, 0.12) : r('girdi', K.h00000044, 0.42),
           borderColor: yuva.sahip ? saydam(aksan, 0.6) : saydam(soluk, 0.2),
           shadowColor: aksan,
-          shadowOpacity: yuva.sahip ? 0.6 : 0,
+        },
+        yuva.sahip ? s.yuvaParlak : s.golgesiz,
+        {
           opacity: v,
           transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) }],
         },
@@ -512,11 +514,11 @@ const Anit: React.FC<{ nisanlar: Nisan[]; renk: string; kazanildi: boolean; yana
         {t('activity.hero.chronicle')}
       </SkYazi>
       <View style={s.anitGovde}>
-        <View style={[s.anitTas, { borderColor: saydam(renk, kazanildi ? 0.5 : 0.28), shadowColor: renk, shadowOpacity: kazanildi ? 0.28 : 0 }]}>
+        <View style={[s.anitTas, { borderColor: saydam(renk, kazanildi ? 0.5 : 0.28), shadowColor: renk }, kazanildi ? s.anitParlak : s.golgesiz]}>
           <DikeyDegrade kose={moderateScale(12)} dolgu={[r('derinlik', K.black, 0.5), saydam(renk, kazanildi ? 0.12 : 0.06)]} />
           {nisanlar.map((n, i) => (
             <View key={n.anahtar}>
-              {i > 0 ? <View style={[s.devre, { borderColor: saydam(renk, 0.16), borderStyle: kazanildi ? 'solid' : 'dashed' }]} /> : null}
+              {i > 0 ? <View style={[s.devre, kazanildi ? s.duz : s.kesikli, { borderColor: saydam(renk, 0.16) }]} /> : null}
               <View testID={`kahraman-nisan-${n.anahtar}`} style={s.bant}>
                 {n.anahtar === yanan ? (
                   <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, s.bantParilti, { backgroundColor: saydam(renk, 0.22), opacity: parilti }]} />
@@ -631,6 +633,12 @@ const s = StyleSheet.create({
   devre: { height: 0, borderTopWidth: 1, marginHorizontal: horizontalScale(8) },
   bant: { flexDirection: 'row', alignItems: 'center', gap: horizontalScale(8), paddingVertical: verticalScale(4), paddingHorizontal: horizontalScale(4) },
   bantParilti: { borderRadius: moderateScale(6) },
+  kirp: { overflow: 'hidden' },
+  yuvaParlak: { shadowOpacity: 0.6 },
+  anitParlak: { shadowOpacity: 0.28 },
+  golgesiz: { shadowOpacity: 0 },
+  duz: { borderStyle: 'solid' },
+  kesikli: { borderStyle: 'dashed' },
   run: { width: moderateScale(14), alignItems: 'center' },
   oyma: { textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 0 },
   kaide: { height: moderateScale(9), marginTop: moderateScale(-1), borderWidth: 1, borderBottomLeftRadius: moderateScale(2), borderBottomRightRadius: moderateScale(2) },

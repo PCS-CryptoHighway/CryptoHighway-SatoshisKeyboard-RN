@@ -359,6 +359,7 @@ TUM = {
     "src/hook/iap/odemeMerkezi.ts": {"success": 1, "uyari": 3},
     "src/hook/iap/useIAPController.ts": {"uyari": 4},
     "src/screens/ActivityScreen/components/GunlukDonusKarti/index.tsx": {"light": 1},  # iOS DailyReturnActivityCard hapticFeedback() (Blok 100)
+    "src/screens/ActivityScreen/components/KahramanKarti/index.tsx": {"light": 2},  # iOS CharacterHeroCard her dokunuş: hapticFeedback() + playEnhanced(.tab, haptic: .light) (Blok 144)
     "src/screens/ActivityScreen/components/QuestStrip/index.tsx": {"light": 2, "secim": 1},
     "src/screens/CreateOrderScreen/components/OrderTypeToggle.tsx": {"light": 1},
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": {"medium": 2},
