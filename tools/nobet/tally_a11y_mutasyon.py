@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""THE TALLY a11y mutasyon koşusu (RN-tally-a11y, Blok 130; elle koşulur, nöbet değil).
+"""THE TALLY a11y mutasyon koşusu (RN-tally-a11y, Blok 130; + KARAR 87 R1–R6, Blok 138; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
-  `nobet` = `tools/nobet/tally_a11y.py` (`SK_IOS_KOK` ortamdan; iOS ac30b063)
+  `nobet` = `tools/nobet/tally_a11y.py` (`SK_IOS_KOK`/`SK_IOS_REF` ortamdan; Blok 138'den beri iOS 61efb4c0)
   `jest`  = `src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx`
   `ek`    = `tools/nobet/tr_sayi_eki.py` (S7 kapı)
 Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
@@ -48,6 +48,17 @@ M = [
      "\"tally.a11y.knot.locked\": \"%1$@, kilitli, %2$d'da\"", ("nobet",)),
     ("D2 EN bekleyen satırı iOS'tan kayar", EN, "\"tally.a11y.knot.pending\": \"%1$@, waiting to be drawn\"",
      "\"tally.a11y.knot.pending\": \"%1$@, waiting\"", NJ),
+    # KARAR 87 (Blok 138 ← iOS 132) — önce özet, ayrıntı istenince
+    ("R1 hat kabı yine odak (çocukları yutar)", SERIT, '<View testID="tally-hat" style={stiller.gap8}>',
+     '<View testID="tally-hat" accessible style={stiller.gap8}>', NJ),
+    ("R2 özet düşer (üst satır odak değil)", SERIT, '<View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>',
+     '<View testID="tally-ozet" style={stiller.satir}>', NJ),
+    ("R3 özet kaba taşınır (iki öğe)", SERIT, '<View testID="tally-hat" style={stiller.gap8}>',
+     '<View testID="tally-hat" accessibilityLabel={sesli} style={stiller.gap8}>', NJ),
+    ("R4 tekrar satırı TalkBack'e açılır", SERIT, "              importantForAccessibility=\"no-hide-descendants\"\n", "", NJ),
+    ("R5 tekrar satırı VoiceOver'a açılır", SERIT, "              accessibilityElementsHidden\n", "", NJ),
+    ("R6 özet öğesi kaybolur (kimlik + odak)", SERIT, '<View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>',
+     '<View testID="tally-ust" style={stiller.satir}>', NJ),
 ]
 
 
