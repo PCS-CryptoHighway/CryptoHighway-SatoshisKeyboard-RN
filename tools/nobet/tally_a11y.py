@@ -52,7 +52,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "tally_a11y"
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -97,6 +97,11 @@ def main():
     k = []
     # ── I1 / R1 dil ─────────────────────────────────────────────────────────
     ios_satir = {d: {a: coz(v) for a, v in SATIR.findall(m) if a.startswith("tally.a11y.")} for d, m in ios_dil.items()}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz. Kendi `#one/#other` diye
+    # düzlediği `tally.a11y.pending` (I5/R7) düz kopya olarak girmez.
+    for d in ios_satir:
+        cogul = cogul_metinleri(ios_oku(cogul_yolu(f"CryptoHighway/Localization/{d}.lproj/Tally.strings")) or "", haric=("tally.a11y.pending",))
+        ios_satir[d].update({a: v for a, v in cogul.items() if a.startswith("tally.a11y.")})
     if min(len(v) for v in ios_satir.values()) < 7:
         k.append(f"VAKUM iOS tally.a11y satırı {[len(v) for v in ios_satir.values()]} (≥ 7)")
     for d in ("en", "tr"):

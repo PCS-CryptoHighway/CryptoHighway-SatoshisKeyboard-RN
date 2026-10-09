@@ -38,7 +38,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "extras_nav"
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -133,6 +133,10 @@ def main():
         k.append("E3 Games kartı `available` değilken sıfır iz değil")
     # ── E4 dil ─────────────────────────────────────────────────────────────
     ios_t = {d: {a: coz(v) for a, v in SATIR.findall(ios[d]) if a in ANAHTARLAR} for d in ("en", "tr")}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    for d in ("en", "tr"):
+        cogul = cogul_metinleri(ios_oku(cogul_yolu(I + f"Localization/{d}.lproj/Localizable.strings")) or "")
+        ios_t[d].update({a: v for a, v in cogul.items() if a in ANAHTARLAR})
     rn_t = {d: json.load(open(os.path.join(ILER, f"dil/{d}.json"), encoding="utf-8")) for d in ("en", "tr")}
     ios_kart = ios["order"] + ios["daily"] + ios["games"]
     kartlar = order + daily + games

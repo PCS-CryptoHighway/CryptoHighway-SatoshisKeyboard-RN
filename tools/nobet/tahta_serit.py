@@ -40,7 +40,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "tahta_serit"
 MASA = os.path.dirname(KOK)
@@ -130,6 +130,9 @@ def ios_strings(dil):
     tablo = {}
     for m in re.finditer(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', goster(IOS_KOK, IOS_REF, IOS_DIL[dil], "iOS"), re.M):
         tablo[m.group(1)] = m.group(2).replace('\\"', '"').replace("\\n", "\n")
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    c = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(IOS_DIL[dil])}"], capture_output=True)
+    tablo.update(cogul_metinleri(c.stdout if c.returncode == 0 else b""))
     return tablo
 
 

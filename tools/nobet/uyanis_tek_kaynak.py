@@ -35,7 +35,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "uyanis_tek_kaynak"
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -101,6 +101,12 @@ def main():
     # ── I1 iOS biçimi ──────────────────────────────────────────────────────
     ios_uy_t = {d: dict(SATIR.findall(m)) for d, m in ios_uy.items()}
     ios_lo_t = {d: {a: coz(v) for a, v in SATIR.findall(m) if a in KATALOG} for d, m in ios_lo.items()}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz. Uyanışın kendi
+    # `#one/#other` diye düzlediği `uyanis.tablo.canli` (U6) düz kopya olarak girmez.
+    for d in ("en", "tr"):
+        ios_uy_t[d].update(cogul_metinleri(ios_sz[d] or "", haric=("uyanis.tablo.canli",)))
+        lo_c = cogul_metinleri(ios_oku(cogul_yolu(f"{loc}/{d}.lproj/Localizable.strings")) or "")
+        ios_lo_t[d].update({a: v for a, v in lo_c.items() if a in KATALOG})
     ios_cogul = {d: cogul_duzle(ios_sz[d], "uyanis.tablo.canli") for d in ("en", "tr")}
     if (any(a in ios_uy_t[d] for d in ("en", "tr") for a in KALKAN)
             or any(len(ios_lo_t[d]) != len(KATALOG) for d in ("en", "tr"))

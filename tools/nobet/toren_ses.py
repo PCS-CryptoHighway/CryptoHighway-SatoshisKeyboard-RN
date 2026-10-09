@@ -38,7 +38,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "toren_ses"
 IOS_KOK = os.environ.get("SK_TOREN_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -115,6 +115,8 @@ def main():
     host_ios = ios("CryptoHighway/Components/Animations/AchievementCelebrationOverlay.swift")
     serit_ios = ios("CryptoHighway/NewComponents/Activity/QuestStripView.swift")
     dil_ios = {k: ios(v) for k, v in IOS_DIL.items()}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    dil_cogul = {k: cogul_metinleri(ios(cogul_yolu(v)) or "") for k, v in IOS_DIL.items()}
     if not vm or not host_ios or not serit_ios or not all(dil_ios.values()):
         bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} okunamadı ({IOS_KOK}) — ölçülemedi")
     m = re.search(r"maybeCelebrateBoardCleared[\s\S]*?asyncAfter\(deadline: \.now\(\) \+ ([\d.]+)\)", vm)
@@ -168,6 +170,8 @@ def main():
             d = {}
         for a in ANAHTARLAR:
             beklenen = ios_dizgi(dil_ios[dil], a)
+            if beklenen is None:
+                beklenen = dil_cogul[dil].get(a)
             kural(beklenen is not None and json_degeri(d, a) == beklenen, f"T3-{dil}-{a}", yol)
 
     # ── T4 adaptör ────────────────────────────────────────────────────────
