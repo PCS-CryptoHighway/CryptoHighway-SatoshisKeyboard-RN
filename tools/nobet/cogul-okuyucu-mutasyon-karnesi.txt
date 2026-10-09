@@ -35,3 +35,10 @@ Y2 Python eşdeğer yazım: yeşil kaldı ✓
 
 TUTTU 14/14 · geçersiz 0
 ağaç: koşu öncesiyle aynı
+
+## Blok 164b (iOS 50dffdc9 env) — M13 çift süslü f-string + Y3 eşdeğer yol
+M13 çoğul yolu çift süslü f-string (164b'nin bulduğu hata): öldü (nobet=1)
+Y3 Python eşdeğer yol yazımı: yeşil kaldı ✓
+
+TUTTU 2/2 · geçersiz 0
+ağaç: koşu öncesiyle aynı

@@ -50,11 +50,15 @@ M = [
     ("M12 Python tablo okuyucusu yeni ama çoğulsuz", "tools/nobet/toren_ses.py",
      "    dil_cogul = {k: cogul_metinleri(ios(cogul_yolu(v)) or \"\") for k, v in IOS_DIL.items()}\n",
      "    dil_cogul = {k: {} for k in IOS_DIL}\n", ("nobet",)),
+    ("M13 çoğul yolu çift süslü f-string (164b'nin bulduğu hata)", "tools/nobet/gunluk_donus.py",
+     'f"{IOS_REF}:{cogul_yolu(yol)}"', 'f"{{IOS_REF}}:{{cogul_yolu(yol)}}"', ("nobet",)),
     # Sahte pozitif sınavı (YEŞİL kalmalı)
     ("Y1 JS eşdeğer yazım", SEZON, "  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(sozluk(dil)))) {\n",
      "  const { cogulMetinleri } = cogulMetin;\n  for (const [k, v] of Object.entries(cogulMetinleri(sozluk(dil)))) {\n", ("nobet",)),
     ("Y2 Python eşdeğer yazım", KAHRAMAN, "        tablo.update(cogul_metinleri(ham_c, haric=cogul))\n",
      "        tablo = {**tablo, **cogul_metinleri(ham_c, haric=tuple(cogul))}\n", ("nobet",)),
+    ("Y3 Python eşdeğer yol yazımı", "tools/nobet/gunluk_donus.py",
+     'f"{IOS_REF}:{cogul_yolu(yol)}"', 'f"{IOS_REF}:" + cogul_yolu(yol)', ("nobet",)),
 ]
 
 
