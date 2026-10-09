@@ -1,0 +1,14 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ T1 toAppError details'ı düşürür: öldü {'nobet': 1, 'jest': 1}
+++ T2 details nesne denetimi kalkar (dize de geçer): öldü {'jest': 1}
+++ T3 boş dize sunucu sözü sayılır: öldü {'jest': 1}
+++ T4 dil yok sayılır (hep en): öldü {'jest': 1}
+++ T5 sunucu sözü hiç okunmaz (dal kapalı): öldü {'jest': 1}
+++ T6 OpenMerchantBody kataloğu doğrudan basar: öldü {'nobet': 1}
+++ T7 OpenMerchantBody dili sabitler: öldü {'nobet': 1}
+++ T8 paket: message details.en'den önce: öldü {'nobet': 1, 'jest': 1}
+++ T9 bayat yorum geri gelir: öldü {'nobet': 1}
+ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
+ok C2 kontrol: dönüş nesnesinde alan sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 9 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

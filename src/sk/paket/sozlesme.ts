@@ -493,10 +493,10 @@ export const katalogBayat = (h: PaketHatasi): boolean => h.tur === 'paraKapali' 
 export type IstemciHatasi = { status?: number; code?: string; message?: string; details?: unknown };
 
 /**
- * `apiClient` hatası → paket hatası. Server gövdesi `{status, message, code}`
- * (`core/middlewares/error.ts`; `details` bugün YAZILMIYOR → PACK_CURRENCY_CLOSED
- * TR'si istemci kopyasından — iOS `sinifla` aynı okuma sırası: `details.en` ??
- * `message`, `details.tr`).
+ * `apiClient` hatası → paket hatası. Server gövdesi `{status, message, code, details?}`
+ * (`core/middlewares/error.ts`; Server Blok 125 / KARAR 85: `details` yalnız "istemciye
+ * açık" hatada yazılır — PACK_CURRENCY_CLOSED `{currency, en, tr}` düz). Okuma sırası iOS
+ * `sinifla` ile aynı: `details.en` ?? `message`, `details.tr`; istemci kopyası yalnız yedek.
  */
 export const hataSinifla = (e: IstemciHatasi | undefined): PaketHatasi => {
   const status = e?.status;
