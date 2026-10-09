@@ -518,6 +518,41 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
     }
   });
 
+  it('a11y sayaç: zincir + başarım rozeti TalkBack\'te ekranın dilinde (iOS 132 `a11y.*`, Blok 138)', async () => {
+    const etiket = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
+      r.root.findAll(n => n.props.testID === id && typeof n.type === 'string')[0]?.props.accessibilityLabel;
+    // Rozet kartının içindeki ilerleme sözü (kartın host çocukları).
+    const rozet = (r: ReactTestRenderer.ReactTestRenderer, id: string): string[] =>
+      bul(r, id)[0]?.findAll(n => typeof n.type === 'string' && typeof n.props.accessibilityLabel === 'string').map(n => n.props.accessibilityLabel) ?? [];
+    const i18n = jest.requireMock('i18next') as { language: string };
+    const beklenen = {
+      en: { zincirSifir: 'No chains yet, target 12', zincir: '3 of 12 chains', rozet: '9 of 10', rozetSifir: 'Not started, target 1' },
+      tr: { zincirSifir: 'Henüz zincir yok, hedef 12', zincir: "12 zincirin 3'ü", rozet: '9, hedef 10', rozetSifir: 'Başlamadı, hedef 1' },
+    } as const;
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      try {
+        mockYanitlar['GET /daily-challenge/today'] = { data: GOREV };
+        mockYanitlar['GET /daily-challenge/status'] = { data: DURUM };
+        let r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+        expect([dil, etiket(r, 'gunluk-ilerleme-sayi')]).toEqual([dil, beklenen[dil].zincirSifir]);
+        mockYanitlar['GET /daily-challenge/status'] = { data: { ...DURUM, currentChain: 3 } };
+        r = await kur(ILERLEME_ROTALARI.dailyChallenge);
+        expect([dil, etiket(r, 'gunluk-ilerleme-sayi')]).toEqual([dil, beklenen[dil].zincir]);
+
+        mockYanitlar['GET /intel/progress'] = { data: { ...ILERLEME, currentStreak: 0, longestStreak: 31, longestChainCount: 9, bestPeakAps: 29.5, lastActiveDate: BUGUN } };
+        mockYanitlar['GET /tally'] = { data: TALLY };
+        mockKalemler.data = { pages: [{ data: [{ itemCode: 'GOLD', availableQuantity: 999, level: 0 }] }] };
+        mockCuzdan.data = { usdBalance: '0' };
+        r = await kur(ILERLEME_ROTALARI.achievements);
+        expect([dil, rozet(r, 'basarim-combat-chains-10-yakin')]).toEqual([dil, [beklenen[dil].rozet]]);
+        expect([dil, rozet(r, 'basarim-forge-first-kilitli')]).toEqual([dil, [beklenen[dil].rozetSifir]]);
+      } finally {
+        i18n.language = 'en';
+      }
+    }
+  });
+
   it('kategori çipi süzer', async () => {
     mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
     const r = await kur(ILERLEME_ROTALARI.achievements);

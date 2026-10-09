@@ -331,6 +331,32 @@ describe('TR', () => {
     expect(SifirYasasi.notYet).toBe('HENÜZ DEĞİL');
     expect(m).toContain('HEDEF 5');
   });
+  it('a11y: halka + sayaç TalkBack\'te ekranın dilinde (iOS 132 `a11y.target/quests.*`, Blok 138)', async () => {
+    const etiket = (a: ReactTestRenderer.ReactTestRenderer, id: string) =>
+      a.root.findAll(n => n.props.testID === id && typeof n.type === 'string')[0]?.props.accessibilityLabel;
+    const beklenen = {
+      en: { sifir: 'Not started, target 5', halka: '4 of 10', sayacSifir: 'No quests claimed yet, not started', sayac: '1 of 3 quests claimed' },
+      tr: { sifir: 'Başlamadı, hedef 5', halka: '4, hedef 10', sayacSifir: 'Henüz görev toplanmadı, başlamadı', sayac: "3 görevin 1'i toplandı" },
+    } as const;
+    const UC = [
+      GOREV({}),
+      GOREV({ code: 'Q2', metric: 'LFA_DROP', target: 3, progress: 3, completed: true, rewardGold: 30 }),
+      GOREV({ code: 'Q3', metric: 'SOMETHING_NEW', target: 10, progress: 4, rewardGold: 20 }),
+    ];
+    for (const dil of ['en', 'tr'] as const) {
+      await i18next.changeLanguage(dil);
+      act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
+      mockYanitlar['GET /quests/home'] = { data: EV({ quests: UC }) };
+      let a = await kur();
+      expect([dil, etiket(a, 'quest-halka-Q1'), etiket(a, 'quest-halka-Q3'), etiket(a, 'quest-sayac')]).toEqual([
+        dil, beklenen[dil].sifir, beklenen[dil].halka, beklenen[dil].sayacSifir,
+      ]);
+      act(() => useQuestDurumu.setState({ home: undefined, sonOkuma: undefined }));
+      mockYanitlar['GET /quests/home'] = { data: EV({ quests: [GOREV({ claimed: true, completed: true, progress: 5 }), UC[1], UC[2]] }) };
+      a = await kur();
+      expect([dil, etiket(a, 'quest-sayac')]).toEqual([dil, beklenen[dil].sayac]);
+    }
+  });
   it('TR boş pano + temiz pano', async () => {
     await i18next.changeLanguage('tr');
     mockYanitlar['GET /quests/home'] = { data: EV({ quests: [] }) };
