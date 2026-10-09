@@ -6,7 +6,7 @@
  * istatistik sıfır yasası.
  */
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 jest.mock('i18next', () => ({ language: 'en', t: (k: string, o?: { defaultValue?: string }) => o?.defaultValue ?? k }));
 const mockGeri = jest.fn();
@@ -52,7 +52,9 @@ import * as auth from '@react-native-firebase/auth';
 import * as servis from '../servis';
 import * as izin from '../bildirimIzni';
 import { pushCihaziniKaydet } from '../../../../hook/usePushNotification';
+import notifee from 'react-native-notify-kit';
 import { BildirimAyarlari } from '../BildirimAyarlari';
+import { useGunlukDonus } from '../../../../store/gunlukDonusStore';
 import { GrafikAyarlari } from '../GrafikAyarlari';
 import { SifreGuncelle } from '../SifreGuncelle';
 import { Istatistik } from '../Istatistik';
@@ -132,13 +134,168 @@ describe('NOTIFICATIONS (iOS NotificationsSettingsView)', () => {
     expect(var_('ayar-kayit-teyidi')).toBe(false);
   });
 
-  it('yerel hatırlatmalar Android’de yok: iki satır yerinde, kilitli, NOT AVAILABLE', async () => {
-    await kur(<BildirimAyarlari />);
-    for (const id of ['ayar-bildirim-streak', 'ayar-bildirim-gunluk']) {
-      expect(sw(id).props.disabled).toBe(true);
-      expect(sw(id).props.value).toBe(false);
-      expect(metin(bul(`${id}-durum`))).toBe('NOT AVAILABLE');
-    }
+  // Blok 123 — 22 sa streak hatırlatıcısı gerçek anahtar (iOS `lfaStreakRemindersEnabled`).
+  describe('Streak hatırlatıcı anahtarı', () => {
+    const n = notifee as unknown as Record<string, jest.Mock>;
+    const SA = 3600 * 1000;
+    beforeEach(async () => {
+      await AsyncStorage.clear();
+    });
+    it('kilitsiz, NOT AVAILABLE yok; kayıt yoksa iOS varsayılanı AÇIK; ekran açılışı izin İSTEMEZ', async () => {
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-streak').props.disabled).toBeFalsy();
+      expect(sw('ayar-bildirim-streak').props.value).toBe(true);
+      expect(hepsi('ayar-bildirim-streak-durum')).toHaveLength(0);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+    });
+    it('kapatınca kayıt "false" + iki slot iptal; Daily Return’e dokunmaz; izin sorulmaz', async () => {
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', false);
+      expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBe('false');
+      expect(n.cancelTriggerNotifications).toHaveBeenCalledWith(['lfa.streak.reminder', 'lfa.streak.reminder.d3']);
+      expect(n.cancelTriggerNotification).not.toHaveBeenCalledWith('dailyreturn.reset.reminder');
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+    });
+    it('açınca: izin sorulmadıysa ŞİMDİ istenir (Daily Return ile AYNI yol) → izinliyse son zincirden KALAN süreyle kurar', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await AsyncStorage.multiSet([['lfaLastChainTs', String((Date.now() - 2 * SA) / 1000)], ['lfaLastChainStreak', '3']]);
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      iz.izinIste.mockResolvedValue('izinli');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+      // Anahtar anında "sorulmadı" → istek → izin geldi; zamanlayıcının okuması artık "izinli".
+      iz.izinDurumu.mockResolvedValueOnce('sorulmadi').mockResolvedValue('izinli');
+      await anahtar('ayar-bildirim-streak', true);
+      expect(iz.izinIste).toHaveBeenCalledTimes(1);
+      expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBe('true');
+      const kurulan = n.createTriggerNotification.mock.calls.find(c => c[0].id === 'lfa.streak.reminder');
+      expect(kurulan).toBeDefined();
+      const kalan = kurulan![1].timestamp - Date.now();
+      expect(kalan).toBeGreaterThan(20 * SA - 60_000);
+      expect(kalan).toBeLessThanOrEqual(20 * SA);
+    });
+    it('açınca: son zincir yoksa izin akışı yine aynı, kurulum yok', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', true);
+      expect(n.createTriggerNotification).not.toHaveBeenCalled();
+    });
+    it('açınca: reddedildiyse sistem Ayarları kartı (ana anahtar ve Daily Return ile aynı kart); kurulum yok', async () => {
+      await AsyncStorage.setItem('lfaStreakRemindersEnabled', 'false');
+      await AsyncStorage.multiSet([['lfaLastChainTs', String((Date.now() - 2 * SA) / 1000)], ['lfaLastChainStreak', '3']]);
+      iz.izinDurumu.mockResolvedValue('reddedildi');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-streak', true);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(var_('ayar-bildirim-kapali')).toBe(true);
+      expect(n.createTriggerNotification).not.toHaveBeenCalled();
+    });
+    it('KARAR 86: Android API 32, kayıt yok → KAPALI; API 33 → AÇIK', async () => {
+      const ilkOS = Platform.OS;
+      const ilkSurum = Platform.Version;
+      const surum = (os: string, v: number) => {
+        Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+        Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
+      };
+      try {
+        surum('android', 32);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-streak').props.value).toBe(false);
+        expect(await AsyncStorage.getItem('lfaStreakRemindersEnabled')).toBeNull();
+        await act(async () => r?.unmount());
+        surum('android', 33);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-streak').props.value).toBe(true);
+      } finally {
+        surum(ilkOS, ilkSurum as number);
+      }
+    });
+  });
+
+  // Blok 121 — Daily Return hatırlatıcı gerçek anahtar (iOS `dailyReturnRemindersEnabled`).
+  describe('Daily Return hatırlatıcı anahtarı', () => {
+    const n = notifee as unknown as Record<string, jest.Mock>;
+    beforeEach(async () => {
+      await AsyncStorage.clear();
+    });
+    it('kilitsiz; kayıt yoksa iOS varsayılanı AÇIK; ekran açılışı izin İSTEMEZ', async () => {
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-gunluk').props.disabled).toBeFalsy();
+      expect(sw('ayar-bildirim-gunluk').props.value).toBe(true);
+      expect(hepsi('ayar-bildirim-gunluk-durum')).toHaveLength(0);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+    });
+    it('kapatınca kayıt "false" + bekleyen iptal; izin sorulmaz', async () => {
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-gunluk', false);
+      expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBe('false');
+      expect(n.cancelTriggerNotification).toHaveBeenCalledWith('dailyreturn.reset.reminder');
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(sw('ayar-bildirim-gunluk').props.value).toBe(false);
+    });
+    it('açınca: izin sorulmadıysa ŞİMDİ istenir (oyuncunun dokunuşu) → izinliyse yeniden planlar', async () => {
+      await AsyncStorage.setItem('dailyReturnRemindersEnabled', 'false');
+      iz.izinDurumu.mockResolvedValue('sorulmadi');
+      iz.izinIste.mockResolvedValue('izinli');
+      const yeniden = jest.spyOn(useGunlukDonus.getState(), 'hatirlaticiYenidenPlanla');
+      await kur(<BildirimAyarlari />);
+      expect(sw('ayar-bildirim-gunluk').props.value).toBe(false);
+      await anahtar('ayar-bildirim-gunluk', true);
+      expect(iz.izinIste).toHaveBeenCalledTimes(1);
+      expect(yeniden).toHaveBeenCalledTimes(1);
+      expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBe('true');
+    });
+    it('açınca: izin zaten varsa istenmez, yeniden planlar', async () => {
+      await AsyncStorage.setItem('dailyReturnRemindersEnabled', 'false');
+      const yeniden = jest.spyOn(useGunlukDonus.getState(), 'hatirlaticiYenidenPlanla');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-gunluk', true);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(yeniden).toHaveBeenCalledTimes(1);
+    });
+    // KARAR 86 (Blok 123): Android ≤ 12'de izin kurulumla gelir → varsayılan KAPALI.
+    describe('KARAR 86', () => {
+      const ilkOS = Platform.OS;
+      const ilkSurum = Platform.Version;
+      const surum = (os: string, v: number) => {
+        Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+        Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
+      };
+      afterEach(() => surum(ilkOS, ilkSurum as number));
+      it('API 32, kayıt yok → anahtar KAPALI (ilk çizimden), izin sorulmaz, kayıt yazılmaz', async () => {
+        surum('android', 32);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-gunluk').props.value).toBe(false);
+        expect(iz.izinIste).not.toHaveBeenCalled();
+        expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBeNull();
+      });
+      it('API 32, oyuncu açar → kayıt "true" + yeniden planlar', async () => {
+        surum('android', 32);
+        const yeniden = jest.spyOn(useGunlukDonus.getState(), 'hatirlaticiYenidenPlanla');
+        await kur(<BildirimAyarlari />);
+        await anahtar('ayar-bildirim-gunluk', true);
+        expect(await AsyncStorage.getItem('dailyReturnRemindersEnabled')).toBe('true');
+        expect(yeniden).toHaveBeenCalledTimes(1);
+      });
+      it('API 33, kayıt yok → iOS varsayılanı AÇIK', async () => {
+        surum('android', 33);
+        await kur(<BildirimAyarlari />);
+        expect(sw('ayar-bildirim-gunluk').props.value).toBe(true);
+      });
+    });
+    it('açınca: reddedildiyse sistem Ayarları kartı; planlama yok', async () => {
+      await AsyncStorage.setItem('dailyReturnRemindersEnabled', 'false');
+      iz.izinDurumu.mockResolvedValue('reddedildi');
+      const yeniden = jest.spyOn(useGunlukDonus.getState(), 'hatirlaticiYenidenPlanla');
+      await kur(<BildirimAyarlari />);
+      await anahtar('ayar-bildirim-gunluk', true);
+      expect(iz.izinIste).not.toHaveBeenCalled();
+      expect(var_('ayar-bildirim-kapali')).toBe(true);
+      expect(yeniden).not.toHaveBeenCalled();
+    });
   });
 
   it('ana anahtar kapalıyken konular kilitli', async () => {

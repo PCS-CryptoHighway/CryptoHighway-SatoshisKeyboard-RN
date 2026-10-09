@@ -51,6 +51,7 @@
     "react-native-linear-gradient": "^2.8.3",
     "react-native-localize": "^3.6.0",
     "react-native-nitro-modules": "^0.31.10",
+    "react-native-notify-kit": "10.8.0",
     "react-native-otp-entry": "^1.8.5",
     "react-native-reanimated": "^4.1.0",
     "react-native-restart": "^0.0.27",

@@ -32,8 +32,9 @@ kurulanı ölçer. Ölçülen (dosya:satır + kural adı; değer basılmaz):
       `claimed` dalında; taç kapanışta küresel tören kuyruğuna
   G8  DİL: sahnenin/kökün/takvimin okuduğu her anahtar üretici tablosunda;
       `SAHNE_ANAHTARLARI` iOS ebcd7751'in sahne anahtarlarını kapsar
-  G9  HATIRLATICI: yerel bildirim kütüphanesi YOK → yeni native bağımlılık 0,
-      ayar satırı kilitli + "NOT AVAILABLE" kalır, kodda zamanlama çağrısı 0
+  G9  HATIRLATICI (Blok 121'de 115 kilidi çözüldü): sahne/kök/durum kütüphaneye
+      doğrudan dokunmaz — tek kapı `gunlukDonus/hatirlatici.ts`; ayrıntılı
+      sözleşme `tools/nobet/gunluk_hatirlatici.py` (H1–H11)
   G10 elle metin 0: yeni dosyalarda JSX metin literali yok
 
 iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_SAHNE_IOS_REF|ebcd7751>:…`;
@@ -69,7 +70,8 @@ URET = D + "dil/uret.mjs"
 AYAR = "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx"
 PAKET = "package.json"
 
-# Yerel bildirim zamanlayan kütüphaneler (eklenirse karar gerekir — KARAR 16).
+# Blok 121: yerel bildirim kütüphanesi `react-native-notify-kit` (KARAR 16 dayanakları DURUM'da);
+# öteki adaylar (arşivli notifee, Android'de zamanlamayan wix, Expo altyapısı isteyen expo) 0.
 YEREL_BILDIRIM = ["@notifee/react-native", "expo-notifications", "react-native-push-notification",
                   "@react-native-community/push-notification-ios", "react-native-notifications"]
 
@@ -219,13 +221,13 @@ for yol, m in ((SAHNE, sh), (KOKU, ko), (TAKVIM, tk), (KURAL, kr), (DURUM, dr)):
     for k in re.findall(r"\bdTf?\('([\w.]+)'", m):
         kural(k in anahtarlar, f"G8-okunan-{k}", yol)
 
-# G9 — hatırlatıcı: yerel bildirim yok → kilitli satır, yeni bağımlılık 0
+# G9 — hatırlatıcı: tek kapı `hatirlatici.ts` (Blok 121; ayrıntı `gunluk_hatirlatici`)
 paket = json.loads(dosyalar[PAKET] or "{}")
 bag = {**paket.get("dependencies", {}), **paket.get("devDependencies", {})}
-kural(not any(k in bag for k in YEREL_BILDIRIM), "G9-yeni-native-bagimlilik", PAKET)
-kural(re.search(r'testID="ayar-bildirim-gunluk"[\s\S]{0,300}?kilitli\s*durum=\{eksik\}', dosyalar[AYAR] or ""), "G9-ayar-kilitli", AYAR)
-for yol, m in ((DURUM, dr), (KOKU, ko)):
-    kural(not re.search(r"schedule|zamanla|localNotification", m), "G9-zamanlama-0", yol)
+kural(not any(k in bag for k in YEREL_BILDIRIM), "G9-oteki-kutuphane-0", PAKET)
+kural(re.search(r'testID="ayar-bildirim-gunluk"[\s\S]{0,300}?acik=\{gunlukHatirlatma\}', dosyalar[AYAR] or ""), "G9-ayar-gercek-anahtar", AYAR)
+for yol, m in ((DURUM, dr), (KOKU, ko), (SAHNE, sh)):
+    kural(not re.search(r"react-native-notify-kit|@notifee|createTriggerNotification", m), "G9-kutuphane-tek-kapidan", yol)
 
 # G10 — elle metin
 for yol, m in ((SAHNE, sh), (KOKU, ko), (TAKVIM, tk), (PATLAMA, pt)):
@@ -234,4 +236,4 @@ for yol, m in ((SAHNE, sh), (KOKU, ko), (TAKVIM, tk), (PATLAMA, pt)):
 if kirmizi:
     print("\n".join(f"   {k}" for k in kirmizi))
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} kural kırmızı (iOS {IOS_REF})")
-bitir(YESIL, f"{AD}: Daily Return (b) iOS {IOS_REF} birebir (kök iki kabuk · sahne anatomisi · takvim 7×4 · sayaç · otomatik açılış · defter/taç · dil {len(IOS_SAHNE_ANAHTARLARI)} sahne anahtarı · hatırlatıcı kilitli)")
+bitir(YESIL, f"{AD}: Daily Return (b) iOS {IOS_REF} birebir (kök iki kabuk · sahne anatomisi · takvim 7×4 · sayaç · otomatik açılış · defter/taç · dil {len(IOS_SAHNE_ANAHTARLARI)} sahne anahtarı · hatırlatıcı tek kapıdan)")

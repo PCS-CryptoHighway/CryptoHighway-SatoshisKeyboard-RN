@@ -58,6 +58,7 @@ NOBETLER=(
   "tools/nobet/odul_duvari.py"
   "tools/nobet/gunluk_donus.py"
   "tools/nobet/gunluk_sahne.py"
+  "tools/nobet/gunluk_hatirlatici.py"
   "tools/nobet/tahta_serit.py"
   "tools/nobet/paket_ad_oran.py"
   "tools/nobet/tally_a11y.py"

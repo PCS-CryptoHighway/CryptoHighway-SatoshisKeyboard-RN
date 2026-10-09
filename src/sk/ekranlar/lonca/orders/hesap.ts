@@ -9,9 +9,9 @@
  * taşındı (TR oyuncu iOS'ta da İngilizce görür — çeviri iOS'la birlikte gelir).
  */
 import { CANLI_ESIK_SN, defterSuresi, isoMs, kisaSayi, SifirYasasi } from '../bicim';
-import { halk, halkBasligi } from '../kimlik';
+import { doktrin, halk, halkBasligi } from '../kimlik';
 import { lonca } from '../dil';
-import type { OrderStanding, OrderVanguardItem } from '../servis/tipler';
+import type { OrderStanding, OrderStandings, OrderVanguardItem } from '../servis/tipler';
 
 /** `obligationLine` — "sen olmazsan Order bu hafta kaybeder" satırı. */
 export const yukumlulukSatiri = (
@@ -61,6 +61,29 @@ export const yakinYaris = (
   const oran = fark / Math.max(1, lider.perCapita);
   if (oran > esik) return null;
   return { geride: true, farkYuzde: Math.max(1, Math.round(oran * 100)), rakipOrder: lider.order };
+};
+
+/**
+ * `convergenceReminderOverride(fireInSeconds:)` (iOS `OrdersViewModel`, Blok 123) — streak
+ * hatırlatıcısının Convergence sözü YALNIZ sunucu gerçeğiyle: Order'dasın · sunucu GERÇEK
+ * kesim anı veriyor · hatırlatma kesimden ÖNCE ve ona ≤ 24 sa (teslimde "closes soon" hâlâ
+ * doğru) · kişi başı yarış gerçekten yakın (`yakinYaris`, ≤ %15). Eksik sinyal → null →
+ * kanonik streak sözü (uydurma aciliyet yok). Halk adı iOS'ta da sabit EN; tanınmayan Order
+ * "your Order" (iOS `.none`; `halk`ın "the Nameless"ı değil).
+ */
+export const kapanisHatirlatmasi = (
+  s: OrderStandings | undefined,
+  sureMs: number,
+  simdi: number = Date.now(),
+): { title: string; body: string } | null => {
+  if (!s?.available || !s.me || !s.orders || !s.settlementAt) return null;
+  const kesim = isoMs(s.settlementAt);
+  if (kesim === null) return null;
+  const onde = kesim - (simdi + sureMs);
+  if (onde <= 0 || onde > 24 * 3600 * 1000) return null;
+  if (!yakinYaris(s.orders, s.me.order)) return null;
+  const halkAdi = doktrin(s.me.order) ? halk(s.me.order) : 'your Order';
+  return { title: lonca('orders.closingSoon.title'), body: lonca('orders.closingSoon.body', halkAdi) };
 };
 
 /** `convergenceCloseDate` — "YYYY-MM-DD" (Pazartesi-UTC) → sonraki Pazartesi 00:00 UTC (ms). */

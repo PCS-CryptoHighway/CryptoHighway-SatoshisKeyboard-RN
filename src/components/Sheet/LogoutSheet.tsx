@@ -8,6 +8,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { SheetAPI } from '../../store/sheetStore';
+import { hatirlaticiIptal, streakIptal } from '../../sk/ekranlar/gunlukDonus/hatirlatici';
 import { deleteUser, getAuth, signOut } from '@react-native-firebase/auth';
 import { useAuthStore } from '../../store/authStore';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +28,9 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
   const { mutateAsync: deleteAccount } = useDeleteAccount();
   const handleLogout = async () => {
     try {
+      // iOS `SessionManager.signOut`: bekleyen yerel hatırlatıcılar (streak, Daily Return) çıkışta söner.
+      streakIptal();
+      hatirlaticiIptal();
       await signOut(getAuth());
       setAuthenticated(false);
       SheetAPI.close(id);
@@ -68,6 +72,8 @@ const LogoutSheet: React.FC<LogoutSheetProps> = ({ id }) => {
                 await signOut(getAuth()).catch(() => undefined);
               }
             }
+            streakIptal();
+            hatirlaticiIptal();
             setAuthenticated(false);
             SheetAPI.close(id);
           },

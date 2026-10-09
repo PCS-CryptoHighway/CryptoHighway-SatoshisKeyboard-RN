@@ -92,6 +92,8 @@ require(require('path').join(
 ));
 
 jest.mock('react-native-localize', () => require('react-native-localize/mock'));
+// Blok 121 — yerel bildirim kütüphanesinin kendi sahtesi (README: `react-native-notify-kit/jest-mock`).
+jest.mock('react-native-notify-kit', () => require('react-native-notify-kit/jest-mock'));
 // Paket sahtesi `__esModule` taşımıyor; varsayılan içe aktarma nesne olurdu.
 jest.mock('@gorhom/bottom-sheet', () => ({
   __esModule: true,

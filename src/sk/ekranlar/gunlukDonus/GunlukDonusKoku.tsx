@@ -22,6 +22,7 @@ import { GunlukDonusSahnesi } from './GunlukDonusSahnesi';
 import { otomatikAcilabilir } from './kurallar';
 import { lfaRotasinda, otomatikSessiz } from './kapilar';
 import { useGunlukDonus } from '../../../store/gunlukDonusStore';
+import { hatirlaticiDokunusu } from './hatirlatici';
 import { useSezonDeposu } from '../sezon/depo';
 import { useFlagsStore } from '../../../store/flagsStore';
 
@@ -96,6 +97,9 @@ export const GunlukDonusKoku: React.FC = () => {
     const z = setInterval(() => refetchIfDayRolled(), DEVRILME_MS);
     return () => clearInterval(z);
   }, [refetchIfDayRolled]);
+
+  // iOS `AppDelegate.didReceive` (`deeplink: daily_return`) → ELLE yol `notif` (Blok 121).
+  useEffect(() => hatirlaticiDokunusu(() => useGunlukDonus.getState().sunumIste('notif')), []);
 
   return <GunlukDonusSahnesi />;
 };
