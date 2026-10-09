@@ -53,3 +53,34 @@ olcumlu(server)('Server item okuması SK satırlarına transferable:false yazar;
   const tipler = readFileSync(server.dosya('src/features/user/item/user.item.types.ts')!, 'utf8');
   for (const alan of ['coinSymbol', 'quantityE8', 'availableQuantityE8']) expect(tipler).toContain(alan);
 });
+
+// ── Blok 141b · Server Blok 125 (KARAR 85): 409 gövdesi `details {itemCode, en, tr}` taşır; RN önce sunucu sözü ──
+import { toAppError } from '../../src/utils/error';
+import { aktarimHataMetni } from '../../src/services/inventory/aktarimHata';
+
+const govde = { status: 409, code: SK_AKTARIM_HATA_KODU, message: 'S-EN', details: { itemCode: 'kb_std_1', en: 'S-EN', tr: 'S-TR' } };
+
+test('toAppError: sunucu `details`ı AppError\'a taşınır (yalnız nesne); backendCode ham kod', () => {
+  const ae = toAppError(govde);
+  expect(ae.backendCode).toBe(SK_AKTARIM_HATA_KODU);
+  expect(ae.details).toEqual(govde.details);
+  expect(toAppError({ status: 409, code: 'X', details: 'metin' }).details).toBeUndefined();
+  expect(toAppError({ status: 500 }).details).toBeUndefined();
+});
+
+test('aktarım 409 cümlesi: seçili dilde sunucu sözü önce, yoksa katalog yedeği (KARAR 85 d · 83 d)', () => {
+  const ae = toAppError(govde);
+  expect(aktarimHataMetni(ae, 'tr', 'K-TR')).toBe('S-TR');
+  expect(aktarimHataMetni(ae, 'en', 'K-EN')).toBe('S-EN');
+  // Sunucu TR vermedi → yedek
+  expect(aktarimHataMetni(toAppError({ ...govde, details: { itemCode: 'x', en: 'S-EN' } }), 'tr', 'K-TR')).toBe('K-TR');
+  // details yok (eski sunucu) → yedek
+  expect(aktarimHataMetni(toAppError({ status: 409, code: SK_AKTARIM_HATA_KODU, message: 'S-EN' }), 'tr', 'K-TR')).toBe('K-TR');
+  // Boş dize sunucu sözü sayılmaz
+  expect(aktarimHataMetni(toAppError({ ...govde, details: { itemCode: 'x', en: '', tr: ' ' } }), 'tr', 'K-TR')).toBe('K-TR');
+});
+
+olcumlu(server)('Server 125: aktarım kapısı `oyuncuHatasi` ile `details {itemCode, en, tr}` düz atar', () => {
+  const servis = readFileSync(server.dosya('src/features/user/item/user.item.service.ts')!, 'utf8');
+  expect(servis).toMatch(/oyuncuHatasi\(409, SK_AKTARIM_HATA_KODU, \{ itemCode \}, \{ en: SK_AKTARIM_METNI, tr: SK_AKTARIM_METNI_TR \}\)/);
+});
