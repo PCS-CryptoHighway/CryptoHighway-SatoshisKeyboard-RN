@@ -32,6 +32,17 @@ KARAR 87 (Blok 138 ← iOS 132 `hatBlogu`; önce özet, ayrıntı istenince):
       `tally-ozet` üst satırı `accessible` + `accessibilityLabel={sesli}`, dosyada
       TEK özet, düğüm haritasından ÖNCE; `tally-dugum-satiri` ("düğüm N / 8")
       `accessibilityElementsHidden` + `importantForAccessibility="no-hide-descendants"`
+KARAR 87 (e) (Blok 157 ← iOS 143 `sesliCumle`; yalnız karar bilgisi):
+  I5  iOS `Tally.stringsdict` `tally.a11y.pending` (EN one/other · TR other);
+      `sesliCumle` 0 nişanda `tally.a11y.line`, değilse `tally.a11y.line.pending`
+      + `TallyMetin.cogul("tally.a11y.pending", …)`; özet `.accessibilityHint`
+      = `tally.channel` — iOS ref bu biçimde değilse 🔴 (iOS ⊇ Blok 143)
+  R7  RN dil `tally.a11y.pending#one` / `#other` = iOS stringsdict düzlenmiş
+      hâli BAYT BAYT (ilerleme `cikar.mjs` `cogulDuzle`); `sesli` iki dallı
+      (`bekleyen.length === 0` → `tally.a11y.line` · değilse `.line.pending`
+      + `cogul('tally.a11y.pending', bekleyen.length)`); özette "düğüm N / 8"
+      YOK (`TallyHatti.ulasilan` · `TallyHatti.sayi` `sesli`de geçmez);
+      `tally-ozet` `accessibilityHint={t('tally.channel')}`
 Sayılı TR satırları (`'de` ekli) ilerleme `t` kapısından geçer: `tr_sayi_eki` S7.
 """
 import json
@@ -98,7 +109,7 @@ def main():
     # ── I2 / R2 çağrılar ────────────────────────────────────────────────────
     ios_cagri = set(re.findall(r'"(tally\.a11y\.[a-zA-Z.]+)"', ios_serit))
     serit = open(SERIT, encoding="utf-8").read()
-    rn_cagri = set(re.findall(r"t\(\s*'(tally\.a11y\.[a-zA-Z.]+)'", serit))
+    rn_cagri = set(re.findall(r"(?:\bt|\bcogul)\(\s*'(tally\.a11y\.[a-zA-Z.]+)'", serit))
     if len(ios_cagri) < 7:
         k.append(f"VAKUM iOS TallySeridi tally.a11y çağrısı {len(ios_cagri)} (≥ 7)")
     for a in sorted(ios_cagri - rn_cagri):
@@ -163,12 +174,46 @@ def main():
         k.append("R6 \"düğüm N / 8\" satırı `tally-dugum-satiri` yok")
     elif "accessibilityElementsHidden" not in tekrar.group(0) or 'importantForAccessibility="no-hide-descendants"' not in tekrar.group(0):
         k.append("R6 \"düğüm N / 8\" satırı TalkBack/VoiceOver'a açık — özetin tekrarı (KARAR 87)")
+    # ── I5 / R7 KARAR 87 (e) özet: yalnız karar bilgisi ───────────────────
+    ios_sozluk = {d: ios_oku(f"CryptoHighway/Localization/{d}.lproj/Tally.stringsdict") for d in ("en", "tr")}
+    ios_ses_cumle = govde(ios_serit, "private var sesliCumle")
+    if (None in ios_sozluk.values() or "tally.a11y.line.pending" not in ios_ses_cumle
+            or 'TallyMetin.cogul("tally.a11y.pending"' not in ios_ses_cumle or "bekleyenler.isEmpty" not in ios_ses_cumle
+            or '.accessibilityHint(TallyMetin.t("tally.channel"))' not in ios_hat):
+        k.append("I5 iOS `sesliCumle` KARAR 87 (e) biçiminde değil (iki dal · stringsdict çoğulu · kanal ipucu) — iOS ref ⊇ Blok 143 olmalı")
+    else:
+        def cogul_duzle(plist):
+            m = re.search(r"<key>tally\.a11y\.pending</key>(.*?)</dict>\s*</dict>", plist, re.S)
+            blok = m.group(1) if m else ""
+            kat = dict(re.findall(r"<key>(one|other)</key>\s*<string>([^<]*)</string>", blok))
+            return {"one": kat.get("one", kat.get("other")), "other": kat.get("other")}
+        for d in ("en", "tr"):
+            beklenen = cogul_duzle(ios_sozluk[d])
+            rn = json.load(open(os.path.join(RN, f"dil/{d}.json"), encoding="utf-8"))
+            if None in beklenen.values():
+                k.append(f"I5 iOS {d} `tally.a11y.pending` çoğulu okunamadı")
+            for kat, v in beklenen.items():
+                if rn.get(f"tally.a11y.pending#{kat}") != v:
+                    k.append(f"R7 {d}.json `tally.a11y.pending#{kat}` iOS stringsdict'ten farklı ya da yok")
+    sesli_m = re.search(r"const sesli\s*=([\s\S]*?);\n", serit)
+    sesli = sesli_m.group(1) if sesli_m else ""
+    if not sesli:
+        k.append("R7 RN `sesli` özeti yok")
+    else:
+        if "ulasilan" in sesli or "TallyHatti.sayi" in sesli:
+            k.append("R7 özet \"düğüm N / 8\" taşıyor (KARAR 87 e: sekiz düğüm ayrı odakta)")
+        if not re.search(r"bekleyen\.length === 0\s*\?\s*t\(\s*'tally\.a11y\.line',", sesli):
+            k.append("R7 0 nişanda yan cümlesiz `tally.a11y.line` dalı yok")
+        if not re.search(r"t\(\s*'tally\.a11y\.line\.pending',[\s\S]*cogul\(\s*'tally\.a11y\.pending',\s*bekleyen\.length\s*\)", sesli):
+            k.append("R7 bekleyen nişan `tally.a11y.line.pending` + `cogul('tally.a11y.pending', …)` değil")
+    if ust and "accessibilityHint={t('tally.channel')}" not in ust.group(0):
+        k.append("R7 `tally-ozet` kanal ipucunu (`tally.channel`) taşımıyor")
     if k:
         for x in k:
             print(f"  · {x}")
         bitir(KIRMIZI, f"{AD}: {len(k)} ihlal")
     bitir(YESIL, f"{AD}: iOS {len(ios_satir['en'])} satır EN+TR bayt bayt · {len(ios_cagri)} çağrı RN'de · "
-                 f"durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ · KARAR 87 hat: kap · özet önce · tekrar gizli ✓ ({os.path.basename(IOS_KOK)}"
+                 f"durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ · KARAR 87 hat: kap · özet önce · tekrar gizli ✓ · (e) özet 3 sayı · çoğul · kanal ipucu ✓ ({os.path.basename(IOS_KOK)}"
                  f"{' @' + IOS_REF if IOS_REF else ''})")
 
 

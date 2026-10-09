@@ -42,6 +42,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuthStore } from '../../../../store/authStore';
+import { TallySeridi } from '../TallySeridi';
 import { rotalar, ILERLEME_ROTALARI } from '../rotalar';
 import { useGunlukDurumu, useOdulDurumu, useSeriDurumu, useSezonDurumu, useTallyDurumu, useTorenKuyrugu } from '../durum';
 import { YOL_TABANI, BOS_KOK_ROTASI, rnHedefi } from '../../../kabuk/yol';
@@ -501,9 +502,15 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
     const host = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
       r.root.findAll(n => n.props.testID === id && typeof n.type === 'string')[0]?.props;
     const i18n = jest.requireMock('i18next') as { language: string };
+    // KARAR 87 (e) (iOS 143 `sesliCumle`): yalnız karar bilgisi — çetele · sonraki düğüm · bekleyen nişan;
+    // "düğüm N / 8" düşer, kanal cümlesi özetin ipucudur.
     const ozet = {
-      en: 'Tally 70, knot 3 of 8, next knot at 100, 2 sigils waiting. Everything on this wall comes from the chamber: chains, gilt pieces, earned relics, finished lines.',
-      tr: 'Çetele 70, düğüm 3 / 8, sonraki düğüm 100, 2 nişan bekliyor. Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış relikler, tamamlanmış hatlar.',
+      en: 'Tally 70, next knot at 100, 2 sigils waiting',
+      tr: 'Çetele 70, sonraki düğüm 100, 2 nişan bekliyor',
+    } as const;
+    const kanal = {
+      en: 'Everything on this wall comes from the chamber: chains, gilt pieces, earned relics, finished lines. Nothing else writes here.',
+      tr: 'Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış relikler, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz.',
     } as const;
     for (const dil of ['en', 'tr'] as const) {
       i18n.language = dil;
@@ -517,6 +524,8 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
         // İlk odak özet: üst satır tek öğe.
         const ust = host(r, 'tally-ozet');
         expect([dil, ust?.accessible, ust?.accessibilityLabel]).toEqual([dil, true, ozet[dil]]);
+        // Kanal cümlesi özetin İPUCU (iOS `.accessibilityHint(tally.channel)`; TalkBack duraklamadan sonra okur).
+        expect([dil, ust?.accessibilityHint]).toEqual([dil, kanal[dil]]);
         // Özet hatta TEK kez (kap ya da başka bir öğe tekrarlamaz).
         expect(r.root.findAll(n => typeof n.type === 'string' && n.props.accessibilityLabel === ozet[dil])).toHaveLength(1);
         // Sekiz düğüm ayrı odak, özetten SONRA (ağaç sırası).
@@ -528,6 +537,39 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
         // "DÜĞÜM N / 8" satırı özetin tekrarı → TalkBack ve VoiceOver'dan gizli.
         const tekrar = host(r, 'tally-dugum-satiri');
         expect([dil, tekrar?.accessibilityElementsHidden, tekrar?.importantForAccessibility]).toEqual([dil, true, 'no-hide-descendants']);
+      } finally {
+        i18n.language = 'en';
+      }
+    }
+  });
+
+  it('tally özeti (KARAR 87 e, iOS 143): EN tekil/çoğul nişan · 0 nişanda yan cümle YOK · tavanda "hat biter", EN + TR', () => {
+    const i18n = jest.requireMock('i18next') as { language: string };
+    const defter = (strokes: number, cekilen: number[]) => ({
+      strokes,
+      events: [{ family: 'chain', subject: '1', strokes }],
+      drawn: cekilen.map(knot => ({ knot, sigilId: 'one-stroke', drawnAt: '2026-09-30T00:00:00Z' })),
+      ceiling: 1000,
+      knots: [10, 30, 60, 100, 200, 350, 600, 1000],
+    });
+    const durumlar = [
+      { d: defter(70, [1]), en: 'Tally 70, next knot at 100, 2 sigils waiting', tr: 'Çetele 70, sonraki düğüm 100, 2 nişan bekliyor' },
+      { d: defter(30, [1]), en: 'Tally 30, next knot at 60, 1 sigil waiting', tr: 'Çetele 30, sonraki düğüm 60, 1 nişan bekliyor' },
+      { d: defter(10, [1]), en: 'Tally 10, next knot at 30', tr: 'Çetele 10, sonraki düğüm 30' },
+      { d: defter(1200, [1, 2, 3, 4, 5, 6, 7, 8]), en: 'Tally 1200, the line ends at 1000, the count does not', tr: "Çetele 1200, hat 1000'de biter, sayım bitmez" },
+    ];
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      try {
+        for (const x of durumlar) {
+          let r!: ReactTestRenderer.ReactTestRenderer;
+          ReactTestRenderer.act(() => {
+            r = ReactTestRenderer.create(<TallySeridi defter={x.d as never} okunuyor={false} cek={() => {}} />);
+          });
+          const ust = r.root.findAll(n => n.props.testID === 'tally-ozet' && typeof n.type === 'string')[0]?.props;
+          expect([dil, x.d.strokes, ust?.accessibilityLabel]).toEqual([dil, x.d.strokes, x[dil]]);
+          r.unmount();
+        }
       } finally {
         i18n.language = 'en';
       }
