@@ -3,7 +3,7 @@
  * her satır canlı TR şablonu (ya da yapısı) + gerçek argüman → oyuncunun okuyacağı metin.
  * 85 + 1 (çoğul yolu) = 86 iddia (RN Blok 120: ondalık + -ki 22 satır, `fight.bout.answered` konumlu sıra 4 satır). Nöbet `tools/nobet/tr_sayi_eki.py` S1 bu dosyayı koşar ve sayar.
  * RN Blok 126 ← iOS Blok 122 (ac30b063): `CANLI` = probe'un "Canlı şablonlar (Blok 122)" bölümü BİREBİR (78 satır) + çoğul
- * yolu 3 satır → 163 + 3 = 166 iddia (iOS ile aynı). RN Blok 138 ← iOS Blok 132 (61efb4c0): a11y sayaçları 8 satır → 171 + 3 = 174. S6: RN TR tablolarındaki sayı+ekli HER şablon burada canlı dizesiyle
+ * yolu 3 satır → 163 + 3 = 166 iddia (iOS ile aynı). RN Blok 138 ← iOS Blok 132 (61efb4c0): a11y sayaçları 8 satır → 171 + 3 = 174. RN Blok 157 ← iOS Blok 150 (72a330b9 ⊇ 143): relic kesri 2 satır → 173 + 3 = 176. S6: RN TR tablolarındaki sayı+ekli HER şablon burada canlı dizesiyle
  * ≥ 3 iddia / ≥ 2 ek biçimiyle koşar; `daily.claimDay` 1–28. Nöbet iOS probe'unu makineyle karşılaştırır (RN ⊇ iOS).
  */
 import * as fs from 'fs';
@@ -119,6 +119,10 @@ const TABLO: Iddia[] = [
   ["%2$d görevin %1$d'i toplandı", [1, 3], "3 görevin 1'i toplandı"],
   ["%2$d görevin %1$d'i toplandı", [2, 3], "3 görevin 2'si toplandı"],
   ["%2$d görevin %1$d'i toplandı", [3, 3], "3 görevin 3'ü toplandı"],
+  // a11y.relics.owned (iOS Blok 143, RN Blok 157): kesmeli sözcükte ekli kesir yazılmaz (A7);
+  // ayrılma eki sözcükte, sayı eksiz — motor dokunmaz
+  ["%2$d relic'ten %1$d elde", [3, 5], "5 relic'ten 3 elde"],
+  ["%2$d relic'ten %1$d elde", [6, 9], "9 relic'ten 6 elde"],
 ];
 
 // Canlı şablonlar (Blok 122): TR tablolarındaki sayı+ekli HER şablon BİREBİR (iOS probe aynası; nöbet S6).
@@ -274,8 +278,8 @@ describe('TR sayı eki — iOS tablosu', () => {
   it.each(COGUL)('çoğul yolu: biçim nesnesi bozulmasın diye ek biçimlenmiş metinde düzeltilir — %s', (metin, sablon, args, beklenen) => {
     expect(ciktiyiDuzelt(metin, sablon, args, 'tr')).toBe(beklenen);
   });
-  it('tablo boyu iOS ile aynı (171 + çoğul 3 = 174; iOS 61efb4c0 probe)', () => {
-    expect(TABLO.length + CANLI.length).toBe(171);
+  it('tablo boyu iOS ile aynı (173 + çoğul 3 = 176; iOS 72a330b9 probe)', () => {
+    expect(TABLO.length + CANLI.length).toBe(173);
     expect(COGUL.length).toBe(3);
   });
 });

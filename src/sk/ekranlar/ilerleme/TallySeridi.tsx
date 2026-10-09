@@ -10,7 +10,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../../harf/Metin';
 import { useTema } from '../../tema';
-import { t } from './dil';
+import { cogul, t } from './dil';
 import { IlerlemeIkon } from './ikon';
 import { TallyHatti, TallyTablosu, cekilenler as cekilenleriAl, sigilGlifi, tutarliMi, type TallyDugumDurumu, type TallyDugumu } from './tally';
 import type { TallyDefteri } from './tipler';
@@ -47,14 +47,13 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
   const altinMetin = tema.renk.altinMetin;
 
   const sonrakiMetni = sonraki ? t('tally.next', sonraki.esik) : t('tally.ceiling', TallyHatti.sonEsik);
-  const sesli = t(
-    'tally.a11y.line',
-    vurus,
-    TallyHatti.ulasilan(vurus),
-    TallyHatti.sayi,
-    sonraki ? t('tally.a11y.next', sonraki.esik) : t('tally.a11y.ceiling', TallyHatti.sonEsik),
-    bekleyen.length,
-  );
+  // TalkBack özeti — yalnız karar bilgisi (KARAR 87 e, iOS 143 `sesliCumle`): çetele · sonraki
+  // düğüm · bekleyen nişan. "Düğüm N / 8" düşer (sekiz düğüm ayrı odakta); kanal cümlesi özetin
+  // ipucudur; 0 nişanda yan cümle kurulmaz (ZeroLaw); nişan tekil/çoğul iOS `Tally.stringsdict`.
+  const sonrakiSesi = sonraki ? t('tally.a11y.next', sonraki.esik) : t('tally.a11y.ceiling', TallyHatti.sonEsik);
+  const sesli = bekleyen.length === 0
+    ? t('tally.a11y.line', vurus, sonrakiSesi)
+    : t('tally.a11y.line.pending', vurus, sonrakiSesi, cogul('tally.a11y.pending', bekleyen.length));
 
   const cekmeDugmesi = (d: TallyDugumu) => (
     <Bas
@@ -84,9 +83,10 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
         <>
           {/* KARAR 87 (iOS 132 `hatBlogu`) — önce özet, ayrıntı istenince: kap kendisi odak
               DEĞİL (Android'de `accessible` ebeveyn çocukları yutar); ilk odak üst satırın
-              özeti, sonra sekiz düğüm kendi etiketiyle; "düğüm N / 8" özetin tekrarı → gizli. */}
+              özeti, sonra sekiz düğüm kendi etiketiyle; "düğüm N / 8" özetin tekrarı → gizli.
+              Kanal cümlesi özetin ipucu (iOS 143 `.accessibilityHint(tally.channel)`). */}
           <View testID="tally-hat" style={stiller.gap8}>
-            <View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>
+            <View testID="tally-ozet" accessible accessibilityLabel={sesli} accessibilityHint={t('tally.channel')} style={stiller.satir}>
               <Text testID="tally-sayi" style={[mono(13, '900'), stiller.letterSpacing15Flex1, { color: metin }]}>
                 {t('tally.count', vurus)}
               </Text>

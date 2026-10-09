@@ -264,7 +264,7 @@ describe('<KahramanKarti /> — yüzey', () => {
   it('TR: relic sayacı S7 kapısından · seri sesi · köprü', async () => {
     await dil('tr');
     const k = await ciz();
-    expect(etiket(k, 'kahraman-relic-sayaci')).toBe('3 relic elde, hedef 5');
+    expect(etiket(k, 'kahraman-relic-sayaci')).toBe("5 relic'ten 3 elde"); // iOS 143 A7: ekli kesir yok, EN'de olmayan "hedef" yok
     expect(metinler(k)).toContain('◇  STORMBORN İÇİN 2 RELIC KALDI  ◇');
     expect(metinler(k)).toContain('TEÇHİZATIN');
   });

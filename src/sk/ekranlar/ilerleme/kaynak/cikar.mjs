@@ -9,6 +9,7 @@
  *
  *   dil/{en,tr}.json   ← `Localizable.strings` (aşağıdaki önek/anahtarlar)
  *                        + `Tally.strings` (THE TALLY'nin kendi tablosu)
+ *                        + `Localizable.stringsdict` / `Tally.stringsdict` çoğulları (düzlenmiş)
  *   varlik/seri-t{1..7}.png ← `StreakBadgeT{n}.imageset/*.svg` içine GÖMÜLÜ
  *                        PNG'nin baytları (SVG yalnız bir desen sarmalayıcısı;
  *                        yeni sanat yok, çizim iOS'unkinin kendisi)
@@ -141,6 +142,11 @@ export const AD_CAKISMASI_TR = ['tme.voice.score'];
  * Seçim `dil.ts` `cogul()`: n === 1 → one, gerisi other (EN ve TR CLDR kuralı).
  */
 export const COGULLAR = ['relic.bridge', 'hero.streak.unit'];
+/**
+ * iOS `Tally.stringsdict` çoğulları (Blok 157 ← iOS 143, KARAR 87 e): Tally özetinin
+ * bekleyen nişan parçası. Aynı düzleme (`anahtar#one` · `#other`); TR tek biçim (`other`).
+ */
+export const TALLY_COGULLAR = ['tally.a11y.pending'];
 
 const iosVarMi = () => existsSync(resolve(IOS, '.git'));
 
@@ -214,11 +220,14 @@ export const dilUret = dil => {
     if (k.startsWith('tally.')) cikti[k] = v;
   }
   const sozluk = plistCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Localizable.stringsdict`).toString('utf8'));
-  for (const k of COGULLAR) {
-    if (!sozluk[k]) throw new Error(`stringsdict ${dil}: ${k} yok`);
-    const d = cogulDuzle(sozluk[k]);
-    cikti[`${k}#one`] = d.one;
-    cikti[`${k}#other`] = d.other;
+  const tallySozluk = plistCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Tally.stringsdict`).toString('utf8'));
+  for (const [kaynak, liste] of [[sozluk, COGULLAR], [tallySozluk, TALLY_COGULLAR]]) {
+    for (const k of liste) {
+      if (!kaynak[k]) throw new Error(`stringsdict ${dil}: ${k} yok`);
+      const d = cogulDuzle(kaynak[k]);
+      cikti[`${k}#one`] = d.one;
+      cikti[`${k}#other`] = d.other;
+    }
   }
   return sirala(cikti);
 };
