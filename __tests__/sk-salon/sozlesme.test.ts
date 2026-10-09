@@ -159,18 +159,19 @@ describe('rota kaydı (A-13 kancası)', () => {
   it('kayıt temiz: çift yol/ekran yok, fightArena devralınıyor, her rota kayıtlı', () => {
     expect(kayitDenetimi(skGruplari(), YOL_TABANI)).toEqual([]);
     expect(rotalar.devralir).toEqual(['fightArena']);
-    expect(Object.keys(rotalar.yollar).sort()).toEqual(['dojoHome', 'fightArena', 'games', 'showcaseManagement', 'stanceChamber']);
+    expect(Object.keys(rotalar.yollar).sort()).toEqual(['dojoHome', 'fightArena', 'games', 'showcaseManagement', 'stanceChamber', 'trueMind']);
     for (const e of rotalar.ekranlar) expect(e.ad.startsWith('SkSalon')).toBe(true);
   });
 
-  it('salon bindirilince taban 27/63 → 31/59 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü; birlesim-6: +dailyQuests +4 Train; sk-rn-sk-streak: +skStreak)', () => {
+  it('salon bindirilince taban 27/63 → 32/58 (fightArena zaten ekrandı; RN-7: +6 kabuk 2 boş kökü; birlesim-6: +dailyQuests +4 Train; sk-rn-sk-streak: +skStreak; Blok 147: +trueMind)', () => {
     const sayi = (t: Record<string, unknown>) => {
       const v = Object.values(t);
       const bos = v.filter(h => h && typeof h === 'object' && 'bos' in (h as object)).length;
       return [v.length - bos, bos];
     };
     expect(sayi(YOL_TABANI)).toEqual([27, 63]);
-    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([31, 59]);
+    // Blok 147: + trueMind (TRUE MIND çipi Activity kartına kayar; boş kökten çıktı).
+    expect(sayi(tabloyaBindir(YOL_TABANI, { salon: rotalar }))).toEqual([32, 58]);
   });
 });
 

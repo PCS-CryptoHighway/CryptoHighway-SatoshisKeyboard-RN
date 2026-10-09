@@ -18,6 +18,20 @@ export const DUSUS_ANAHTARI = 'tme.floorSeen';
 /** iOS `SKRayKoku.trueMindCipasi` — çekmecenin TRUE MIND çipi Activity'de buraya kayar. */
 export const TRUE_MIND_CIPASI = 'trueMind';
 
+/**
+ * [K] Kanonik kart sözleri — iOS `TrueMindCard` bunları `Text(verbatim:)` ile basar (iki dilde
+ * aynı, çevrilmez); RN aynı sözü aynı kaynaktan tek yerde tutar.
+ */
+export const TME_SOZ = {
+  baslik: 'TRUE MIND',
+  borc: 'DEBT',
+  durus: 'THE STANDING',
+  irade: 'WILL',
+} as const;
+
+/** iOS `"PROOF \(floor1(lifetime)) · PEAK \(floor1(peak))"` — kanıt sayıları taban 1 geçidinden. */
+export const kanitSatiri = (lifetime: number, peak: number): string => `PROOF ${floor1(lifetime)} · PEAK ${floor1(peak)}`;
+
 /** Kartın çizdiği alanların tamamı geldi mi (iOS `TmeHome` Decodable eksik alanda `nil`). */
 export type TamTme = TmeEvi & {
   state: { streakDays: number; willDays: number; sessionTarget: number; mindScore: number };

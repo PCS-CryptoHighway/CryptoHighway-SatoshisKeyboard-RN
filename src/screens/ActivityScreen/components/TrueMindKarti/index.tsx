@@ -29,10 +29,12 @@ import { saydam } from '../../../../sk/ekranlar/sezon/parcalar';
 import { useTmeEvi } from '../../../../sk/ekranlar/salon/durum';
 import {
   DUSUS_ANAHTARI,
+  TME_SOZ,
   attackYolu,
   borcRolu,
   dususAniGosterilir,
   floor1,
+  kanitSatiri,
   oturusPipleri,
   sayiGosterilir,
   sesCumlesi,
@@ -103,7 +105,7 @@ const TrueMindKarti: React.FC = () => {
       {/* HERO TEK CÜMLE (iOS `TrueMind.voiceLine`): dört satır TEK ses öğesi. */}
       <View testID="truemind-ozet" accessible accessibilityLabel={sesCumlesi(ev)} style={s.ozet}>
         <View style={s.baslik}>
-          <Text style={[mono(9, '700'), s.iz15, { color: saydam(vurgu, 0.75) }]}>TRUE MIND</Text>
+          <Text style={[mono(9, '700'), s.iz15, { color: saydam(vurgu, 0.75) }]}>{TME_SOZ.baslik}</Text>
           <View style={s.esnek} />
           <Text style={[mono(9, '600'), s.iz1, { color: ev.league.slipping ? r('amber', K.lfaAmber) : soluk }]}>
             {ev.league.name.toUpperCase()}
@@ -136,7 +138,7 @@ const TrueMindKarti: React.FC = () => {
         {/* BORÇ — 0'da SATIRIN KENDİSİ ÇİZİLMEZ (F8); `floor1` uygulanmaz (borç bir sayımdır). */}
         {sayiGosterilir(ev.debt.amount) ? (
           <View style={s.satirOrta}>
-            <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>DEBT</Text>
+            <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>{TME_SOZ.borc}</Text>
             <Text style={[mono(13, '700'), { color: borcRengi }]}>{String(ev.debt.amount)}</Text>
           </View>
         ) : null}
@@ -146,13 +148,13 @@ const TrueMindKarti: React.FC = () => {
       {standGoster ? (
         <View style={s.stand}>
           <View style={s.satirOrta}>
-            <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>THE STANDING</Text>
+            <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>{TME_SOZ.durus}</Text>
             <Text style={[mono(10, '600'), { color: ev.stand.chainOpen ? vurgu : soluk }]}>
               {oturusPipleri(ev.stand.run, Math.max(ev.stand.capToday, ev.stand.run))}
             </Text>
           </View>
           <Text style={[mono(8, '500'), s.iz05, { color: solukIkincil }]}>
-            {`PROOF ${floor1(ev.stand.lifetime)} · PEAK ${floor1(ev.stand.peak)}`}
+            {kanitSatiri(ev.stand.lifetime, ev.stand.peak)}
           </Text>
         </View>
       ) : null}
@@ -179,7 +181,7 @@ const TrueMindKarti: React.FC = () => {
       {/* Taban — HİÇ KAYBOLMAZ (§7). */}
       <View style={s.taban}>
         <View style={s.satirOrta}>
-          <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>WILL</Text>
+          <Text style={[mono(8, '700'), s.iz15, { color: solukIkincil }]}>{TME_SOZ.irade}</Text>
           <Text style={[mono(11, '700'), { color: saydam(metin, 0.6) }]}>{floor1(ev.state.willDays)}</Text>
         </View>
         <View style={s.satirOrta}>
