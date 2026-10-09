@@ -1,5 +1,28 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-kahraman-karti — Activity kahraman kartı ← iOS `CharacterHeroCard` (iOS ref **fac13623** = `IOS-koken-bandi`; Server `Server-tr-keyboard`; dal `sk-rn-kahraman-karti` ← `sk-rn-a11y-87` e4180b4 (Blok 138), worktree `RN-kahraman-karti`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 144**) · **`sk`ye BİRLEŞMEDİ**
+
+- **taban (env iOS fac13623):** `--hizli` filo **🟢 42 · 🔴 0** · 🟠 1 (`sanal_dolar` tavanda) · ⚪ 2 (ad listesi · `openapi.json`) · ilerleme dili `cikar.mjs --dogrula` 🟢 fac13623 ile birebir (fac13623 ⊇ 61efb4c0).
+- **(0) ölçüm — iOS `NewComponents/Activity/CharacterHeroCard.swift` (723 satır) anatomisi; RN karşılığı:**
+
+  | # | Parça | Veri (iOS) | Boş · okunmadı | Dokunuş | a11y | RN veri | RN yüzey |
+  |---|---|---|---|---|---|---|---|
+  | 1 | Rütbe kaşı UNSWORN · ASPIRANT · ◆ THE ◆ (`.satir`) | kuşanma (cihaz `identityAmbienceLine`) + sahip sayısı | kuşanmamış → UNSWORN | — | metin | `useSecimler.yururluk` ✓ · `useUserItems` ✓ | ✗ |
+  | 2 | Unvan RONIN / STILL HAND… (Inter 32 black; 5/5 altın) | `IdentitySet.title` | RONIN | — | metin | `HAT_UNVANI` ✓ | ✗ |
+  | 3 | Ustalık kaydı: epithet · "N OF M TRIALS PASSED" · "ROSE AS X · NOW Y" | başarımlar (istemci hesabı: `/intel/progress` + cüzdan + envanter) + cihaz `mastery.originStrand.v1` | 0 açık → yok | — | metin | `basarimlariHesapla` ✓ · origin anahtarı ✗ | ✗ |
+  | 4 | Avatar + doktrin halkası + 5/5 altın çift halka + 4 köşe taşı + aura bloom + nefes (4 s, kapılı) | profil `avatarUrl` | varsayılan avatar | → Profile (`.profile`) | buton | `Avatar` ✓ | ✗ |
+  | 5 | @username | profil | boş | — | metin | `useProfile` ✓ | ✗ |
+  | 6 | Seri pili 🔥 | `GET /intel/progress` → `DurustSeri` | okunmadı "—" + ses CONNECTING… · 0 → DAY / ONE | → Streak Hub | `ZeroLaw.daysVoice` | `useSeriDurumu` ✓ · `DurustSeri` ✓ | ✗ |
+  | 7 | Bakiye pili (sanal $ tam) | cüzdan `p1xBalance` | okunmadı "—" | → Wallet | metin | `useWallet` + `p1xMetni` ✓ | ✗ |
+  | 8 | THE CHRONICLE anıtı (≥ 2 nişan): DAY WATCH · CHAINS · PEAK COMBO · PEAK APS · PLAYS; yeni rekor tek-atış parıltı; "▲ NEW" (72 sa) | `/intel/progress` 4 alan + cihaz `lfaPeakCombo`; taban cihaz `chronicle.hw.*`; `RecordsLedger` | nişan yalnız > 0 | → User Stats | metin | 4 alan ✓ · `lfaPeakCombo` yazarı **yok** · `RecordsLedger` **yok** | ✗ |
+  | 9 | Loadout: YOUR LOADOUT + sayaç N/5 · NOT YET + 5 yuva (sahip → ikon, değil → kilit) + alt satır (3–4/5 köprü "◇ N RELICS FROM X ◇" · unsworn · equip) | envanter `quantity > 0` | kuşanmamış → yuva yok | → LFA Equipment (`.lfaEquipment`) | sayaç `a11y.relics.owned/zero` | ✓ (`a11y.relics.*` tabloda, çağıran 0) | ✗ |
+  | 10 | Doktrin cümlesi (italik) · kuşanmamışta davet `identity.loadout.cta.earn` | `IdentitySet.doctrineLine` | davet | — | metin | `HAT_DOKTRINI` ✓ | ✗ |
+
+  Hareket: tek-atış giriş (avatar spring 0.5/0.6 · bloom ceremony · unvan arrive +0.12 · loadout arrive +0.3 · yuvalar spring 0.4/0.7, +0.35 + i·0.06); `repeatForever` yok (nefes `AmbientBreath` kapılı). Ses/haptik: her dokunuş `hapticFeedback()` (light) + `SFXManager.playEnhanced(.tab, haptic: .light)`. Panel: köşe 24, degrade deepNavy→bgDeepEnd %45, kenar aksan .55→.05.
+  Yer: iOS Classic sade sırası İlk kart (Rail'den sonra, True Position'dan önce); SK/tam sırası Signal'den sonra. RN Activity (`AccountInfo` · `PnlStats` · Daily Return · Quest · LFA …) → kart `AccountInfo`dan sonra, `PnlStats`dan önce.
+  Dil: 25 düz anahtar (`hero.*` 14 · `chronicle.*` 6 · `activity.hero.*` 2 · `identity.loadout.*` 3) + `etiket.new` + `sk.m3.durum.soruluyor` + 2 çoğul (`relic.bridge` · `hero.streak.unit`, iOS `Localizable.stringsdict`) RN'de **yok**; `a11y.relics.*` var. RN üreticinin stringsdict desteği yok.
+  **Sonuç:** veri katmanı RN'de hazır (eksik: origin anahtarı yeni, `lfaPeakCombo` yazarı ve `RecordsLedger` yok → o iki parça uydurulmaz, dürüstçe çizilmez); yüzey ve dil eksik.
+
 ## 2026-10-09 · RN-a11y-87 — KARAR 87 Tally "önce özet" + zincir/görev/başarım a11y i18n + a11y sabit dize nöbeti ← iOS Blok 132 (iOS ref **61efb4c0** = `IOS-a11y-zincir`; Server `Server-tr-keyboard` 8ec9b5c8; dal `sk-rn-a11y-87` ← `sk-rn-tahta-127` 550fd0b (Blok 133), worktree `RN-a11y-87`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 138**) · **`sk`ye BİRLEŞMEDİ**
 
 - **taban (yeni env, iOS 61efb4c0):** `--hizli` filo 🔴 1 = `tr_sayi_eki` 8 (iOS probe'un Blok 132 satırları RN tablosunda yok; bu dilimde kapanır) · `tally_a11y` 🟢 (KARAR 87'yi henüz ölçmüyordu).
