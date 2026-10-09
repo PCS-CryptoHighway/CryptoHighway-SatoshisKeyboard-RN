@@ -33,6 +33,7 @@ const bos = (id: string) => () => {
 };
 jest.mock('../../src/screens/ActivityScreen/components/AccountInfo', () => bos('kart-account'));
 jest.mock('../../src/screens/ActivityScreen/components/PnlStats', () => bos('kart-pnl'));
+jest.mock('../../src/screens/ActivityScreen/components/KahramanKarti', () => bos('kart-kahraman'));
 jest.mock('../../src/screens/ActivityScreen/components/LfaCard', () => bos('kart-lfa'));
 jest.mock('../../src/screens/ActivityScreen/components/SignalCard', () => bos('kart-signal'));
 jest.mock('../../src/screens/ActivityScreen/components/CryptoMarketCard', () => bos('kart-market'));
@@ -94,6 +95,9 @@ it('şerit Activity\'de, True Position (PnL) kartının ardında, LFA kartından
   const s = sira(a);
   expect(s.indexOf('activity-quest-cipasi')).toBe(s.indexOf('kart-pnl') + 1);
   expect(s.indexOf('kart-lfa')).toBe(s.indexOf('activity-quest-cipasi') + 1);
+  // Blok 144 — kahraman kartı (iOS `CharacterHeroCard`): AccountInfo'dan sonra, True Position'dan önce.
+  expect(s.indexOf('kart-kahraman')).toBe(s.indexOf('kart-account') + 1);
+  expect(s.indexOf('kart-pnl')).toBe(s.indexOf('kart-kahraman') + 1);
 });
 
 it('kapalı sunucu → sıfır iz (sarmalayıcının içi boş, Activity\'nin geri kalanı yerinde)', async () => {
@@ -102,7 +106,7 @@ it('kapalı sunucu → sıfır iz (sarmalayıcının içi boş, Activity\'nin ge
   const sarma = id(a, 'activity-quest-cipasi').find(n => typeof n.type === 'string')!;
   expect(sarma.findAll(n => typeof n.type === 'string' && n !== sarma)).toHaveLength(0);
   expect(id(a, 'quest-serit').length + id(a, 'quest-serit-bos').length).toBe(0);
-  for (const k of ['kart-account', 'kart-pnl', 'kart-lfa', 'kart-signal', 'kart-market']) expect(id(a, k).length).toBeGreaterThan(0);
+  for (const k of ['kart-account', 'kart-kahraman', 'kart-pnl', 'kart-lfa', 'kart-signal', 'kart-market']) expect(id(a, k).length).toBeGreaterThan(0);
 });
 
 it('çıpa "quests" → şeridin y\'sine kayar ve çıpayı tüketir; çıpasız açılışta kaymaz', async () => {
