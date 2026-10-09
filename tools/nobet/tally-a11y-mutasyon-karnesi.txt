@@ -10,6 +10,13 @@ H2 Bas ipucunu geçirmez: öldü (nobet=1, jest=1)
 D1 TR kilitli satırı iOS'tan kayar: öldü (nobet=1, jest=1)
 D1b TR eki yazımı iOS'tan kayar: öldü (nobet=1)
 D2 EN bekleyen satırı iOS'tan kayar: öldü (nobet=1, jest=1)
+R1 hat kabı yine odak (çocukları yutar): öldü (nobet=1, jest=1)
+R2 özet düşer (üst satır odak değil): öldü (nobet=1, jest=1)
+R3 özet kaba taşınır (iki öğe): öldü (nobet=1, jest=1)
+R4 tekrar satırı TalkBack'e açılır: öldü (nobet=1, jest=1)
+R5 tekrar satırı VoiceOver'a açılır: öldü (nobet=1, jest=1)
+R6 özet öğesi kaybolur (kimlik + odak): öldü (nobet=1, jest=1)
 
-TUTTU 12/12 · geçersiz 0
+TUTTU 18/18 · geçersiz 0
 ağaç: temiz
+(iOS 61efb4c0, Blok 138 — R1–R6 KARAR 87)

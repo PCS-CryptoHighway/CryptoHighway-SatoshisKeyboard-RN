@@ -1,0 +1,23 @@
+K1 zincir sayacı sabit EN'e döner: öldü (nobet=1, jil=1)
+K2 rozet sıfırı sabit EN'e döner: öldü (nobet=1, jil=1)
+K3 görev sayacı sıfırı sabit EN'e döner: öldü (nobet=1, jqs=1)
+K4 halka sabit EN'e döner: öldü (nobet=1, jqs=1)
+K5 düz tırnaklı ipucu (JSX dizesi): öldü (nobet=1)
+K6 aria-label sabit: öldü (nobet=1)
+K7 nesne alanı sabit: öldü (nobet=1)
+K8 anahtar yazım hatası: öldü (nobet=1, jil=1)
+K9 i18next t'ye kayar (locales'te yok): öldü (nobet=1, jqs=1)
+K10 üçlü dal anahtarı bozulur: öldü (nobet=1)
+K11 TR zincir kesri iOS'tan kayar: öldü (nobet=1, jil=1)
+K12 EN hedef sıfırı iOS'tan kayar: öldü (nobet=1, jil=1)
+K13 iOS anahtarı RN'den düşer (relic, çağıransız): öldü (nobet=1)
+K14 istisnanın dizesi değişir: öldü (nobet=1)
+K15 prop deseni körleşir: öldü (nobet=1)
+K16 zincir kesri tek argüman: öldü (nobet=1, jil=1)
+K17 yedekli kapıda argüman eksik: öldü (nobet=1)
+Y2 eylem kimliği söylenmez: yeşil kaldı ✓
+
+ağaç: temiz
+Y1 karşılaştırma işleneni söylenmez (solda): yeşil kaldı ✓   [ilk biçim 'linkRequiredX' tsc'de derlenmedi (tip birliği) → işlenen sola alındı, yeniden koşuldu]
+
+TUTTU 19/19 · geçersiz 0 (iOS 61efb4c0, Blok 138)

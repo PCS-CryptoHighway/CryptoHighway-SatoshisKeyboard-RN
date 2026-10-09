@@ -58,7 +58,7 @@ M = [
     ("K16 zincir kesri tek argüman", GG, "t('a11y.chains.of', durum.currentChain, durum.targetChain)", "t('a11y.chains.of', durum.currentChain)", ("nobet", "jil")),
     ("K17 yedekli kapıda argüman eksik", "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx", "ad, k.kota.used, k.kota.dailyCap)", "ad, k.kota.used)", N),
     # sahte pozitif sınavı — YEŞİL kalmalı
-    ("Y1 karşılaştırma işleneni söylenmez", "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx", "durum === 'linkRequired' ?", "durum === 'linkRequiredX' ?", YESIL_KALIR),
+    ("Y1 karşılaştırma işleneni söylenmez (solda)", "src/sk/ekranlar/sezon/HighwayPassEkrani.tsx", "durum === 'linkRequired' ?", "'linkRequired' === durum ?", YESIL_KALIR),
     ("Y2 eylem kimliği söylenmez", "src/sk/ekranlar/defterler/gunDefteri/GunDefteriEkrani.tsx", "{ name: 'activate' }", "{ name: 'activateX' }", YESIL_KALIR),
 ]
 
