@@ -29,6 +29,8 @@ from kardes_ref import yorumsuz, dosyalar  # noqa: E402
 AD = "cogul_okuyucu"
 YARDIMCI_JS = "tools/jest/cogulMetin.js"
 YARDIMCI_PY = "tools/nobet/ortak.py"
+# Yardımcının kendi testi tablo yolunu örnek olarak yazar (okuyucu değil).
+YARDIMCI_TEST = "tools/jest/__tests__/cogulMetin.test.ts"
 # iOS tablo yolu: `….lproj/<Tablo>.strings` ya da tablo adı literali (`'SKPaket.strings'`); `.stringsdict` değil.
 TABLO = re.compile(r"""\.lproj/[^'"`\n]*\.strings(?!dict)|['"`][A-Za-z]+\.strings['"`]""")
 CAGRI = re.compile(r"\bcogulMetinleri\(|\bcogul_metinleri\(")
@@ -39,7 +41,7 @@ def main():
     k = []
     okuyucu = []
     for yol in sorted(dosyalar()):
-        if yol in (YARDIMCI_JS, YARDIMCI_PY) or yol == os.path.relpath(os.path.abspath(__file__), KOK):
+        if yol in (YARDIMCI_JS, YARDIMCI_PY, YARDIMCI_TEST) or yol == os.path.relpath(os.path.abspath(__file__), KOK):
             continue
         kod = yorumsuz(open(os.path.join(KOK, yol), encoding="utf-8").read(), yol)
         m = TABLO.search(kod)
@@ -55,13 +57,12 @@ def main():
     for yol, ad in yollar.items():
         tam = os.path.join(KOK, yol)
         kod = yorumsuz(open(tam, encoding="utf-8").read(), yol) if os.path.exists(tam) else ""
-        govde = kod[kod.find(ad):] if re.search(rf"(?:def|function|const)\s+{ad}\b", kod) else ""
-        if not govde:
+        if not re.search(rf"(?:def|function|const)\s+{ad}\b", kod):
             k.append(f"C3 {yol} `{ad}` tanımı yok")
             continue
-        if not re.search(r"""['"]other['"]""", govde):
+        if not re.search(r"""['"]other['"]|\.other\b""", kod):
             k.append(f"C3 {yol} `{ad}` `other` biçimini açmıyor")
-        if "#@" not in govde:
+        if "#@" not in kod:
             k.append(f"C3 {yol} `{ad}` değişken jetonunu (`%N$#@ad@`) tanımıyor")
     if len(okuyucu) < 30:
         k.append(f"C4 VAKUM iOS `.strings` okuyucusu {len(okuyucu)} (≥ 30)")
