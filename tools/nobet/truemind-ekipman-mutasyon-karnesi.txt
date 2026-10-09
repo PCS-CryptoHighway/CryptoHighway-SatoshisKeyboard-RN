@@ -43,3 +43,18 @@ K5 kart available kapısını düşürür: öldü (nobet=1)
 K12 TERMINAL etkin + a11y'de etkin: öldü (jest=1)
 
 SONUÇ: TUTTU 34/34 · geçersiz 0 · ağaç temiz
+
+## koşu 3 (dfb7d09 kart düzeltmesinden sonra, kartı değiştiren mutantlar)
+K5 kart available kapısını düşürür: öldü (nobet=1)
+K6 kalan 0'da sayı basılır: öldü (jest=1)
+K7 borç 0'da satır çizilir: öldü (jest=1)
+K8 THE STANDING lifetime 0'da çizilir: öldü (nobet=1, jest=1)
+K9 WILL floor1 geçidinden geçmez: öldü (nobet=1, jest=1)
+K10 dört satır tek öğe değil: öldü (nobet=1, jest=1)
+K21 adlandırma sorudan SONRA (kart ödülle biter): öldü (jest=1)
+Y1 yorum eklenir: yeşil kaldı ✓
+
+TUTTU 8/8 · geçersiz 0
+ağaç: temiz
+
+SONUÇ (son hâl): TUTTU 34/34 · geçersiz 0 · ağaç temiz
