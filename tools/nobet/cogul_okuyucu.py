@@ -12,8 +12,8 @@
 
 Yasalar (yorumlar atlanır; `src/` · `tools/` · `__tests__/`, `.js/.mjs/.ts/.tsx/.py/.sh`):
   C1 ÇAĞRI — iOS `.strings` tablosu okuyan her dosya çoğul tabloyu ya AÇAR (`cogulMetinleri(` /
-     `cogul_metinleri(`) ya da açan araca TAŞIR (`cogulYolu(` / `cogul_yolu(`: tabloyu geçici
-     klasöre kopyalayan test); yalnız `import` sayılmaz
+     `cogul_metinleri(`) ya da — yalnız TEST dosyası — açan araca TAŞIR (`writeFileSync(…cogulYolu(…)…)`:
+     çoğul tabloyu geçici klasöre YAZAN test); yalnız `import` ya da yol kurmak üretece/nöbete yetmez
   C2 KAYNAK — açan dosya `.stringsdict` yolunu kurar (`cogulYolu(` / `cogul_yolu(` ya da
      `.stringsdict` yazımı): yardımcıya boş metin verip "çağırdım" denemez
   C3 YARDIMCI — iki yardımcı var, ikisi de `other` biçimini ve indis taşıyan jetonu açar
@@ -36,7 +36,8 @@ YARDIMCI_TEST = "tools/jest/__tests__/cogulMetin.test.ts"
 TABLO = re.compile(r"""\.lproj/[^'"`\n]*\.strings(?!dict)|['"`][A-Za-z]+\.strings['"`]""")
 CAGRI = re.compile(r"\bcogulMetinleri\(|\bcogul_metinleri\(")
 SOZLUK = re.compile(r"\bcogulYolu\(|\bcogul_yolu\(|\.stringsdict\b")
-TASI = re.compile(r"\bcogulYolu\(|\bcogul_yolu\(")
+# "Taşır" = çoğul tabloyu kopyaya YAZAR (yolu kurmak yetmez; mutasyon M8).
+TASI = re.compile(r"\b(?:writeFileSync|copyFileSync)\([^\n]*\bcogulYolu\(")
 
 
 def main():
@@ -51,7 +52,8 @@ def main():
             continue
         okuyucu.append(yol)
         satir = kod[:m.start()].count("\n") + 1
-        acar, tasir = CAGRI.search(kod), TASI.search(kod)
+        test = "__tests__/" in yol or ".test." in yol
+        acar, tasir = CAGRI.search(kod), test and TASI.search(kod)
         if not acar and not tasir:
             k.append(f"C1 {yol}:{satir} iOS `.strings` okuyor ama çoğul tabloyu açmıyor (`cogulMetinleri` / `cogul_metinleri` çağır)")
         elif acar and not SOZLUK.search(kod):
