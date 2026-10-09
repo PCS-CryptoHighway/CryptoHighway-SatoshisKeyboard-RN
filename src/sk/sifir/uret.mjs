@@ -7,9 +7,10 @@
  * sözler elle yazılmaz; `sifir.ts` yalnız bu JSON'u okur. iOS'a YAZILMAZ: `git show
  * <ref>:<yol>` ile okunur.
  *
- * Kullanım: node src/sk/sifir/uret.mjs [--ios <dizin>] [--ref origin/sk] [--dogrula]
+ * Kullanım: node src/sk/sifir/uret.mjs [--ios <dizin>] [--ref <ref>] [--dogrula]
  * Çıkış: 0 yeşil · 1 fark / ayrıştırılamayan söz · 2 ölçülemedi (iOS yok)
  */
+import kardesRef from '../../../tools/jest/kardesRef.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +20,10 @@ const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..');
 const args = process.argv.slice(2);
 const arg = (ad, v) => (args.indexOf(ad) >= 0 ? args[args.indexOf(ad) + 1] : v);
-const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
-const REF = arg('--ref', 'origin/sk');
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+const KARDES = kardesRef.kardesKaynak('IOS');
+const IOS = resolve(arg('--ios', KARDES.kok));
+const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 const HEDEF = resolve(BURASI, 'ayna.json');
 const YOL = 'CryptoHighway/Extensions&Enums/ZeroLaw.swift';
@@ -63,7 +66,8 @@ const sabit = ad => {
 };
 
 const ayna = {
-  kaynak: { ref: REF, dosya: YOL },
+  // Ref adı gömülmez (env'e göre değişir, `--dogrula` env'den bağımsız kalsın; Blok 162).
+  kaynak: { kural: `tools/jest/kardesRef.js (filo env; varsayılan ../IOS @ ${kardesRef.VARSAYILAN_REF})`, dosya: YOL },
   sozluk: {
     dayOne: soz('dayOne'),
     notYet: soz('notYet'),

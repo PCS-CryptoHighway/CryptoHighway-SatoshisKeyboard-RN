@@ -52,7 +52,7 @@ import { kosuBaslat, kosuBitir, vitrinKaydet } from '../../src/sk/ekranlar/salon
 import { rotalar } from '../../src/sk/ekranlar/salon/rotalar';
 import { kayitDenetimi, skGruplari } from '../../src/sk/ekranlar/kayit';
 import { YOL_TABANI, tabloyaBindir } from '../../src/sk/kabuk/yol';
-import { kosulluBlok } from '../../tools/jest/kardesDepo';
+import { kosulluBlok, kardesKaynak } from '../../tools/jest/kardesDepo';
 
 const SALON = path.resolve(__dirname, '../../src/sk/ekranlar/salon');
 const KOK = path.resolve(__dirname, '../..');
@@ -176,8 +176,9 @@ describe('rota kaydı (A-13 kancası)', () => {
 });
 
 // ── Canlı kaynak (depolar yanındaysa) ────────────────────────────────────
-const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '..', 'Server');
-const IOS = process.env.SK_IOS_KOK ? path.resolve(process.env.SK_IOS_KOK) : path.resolve(KOK, '..', 'IOS');
+// Kök filo env'inden (`kardesKaynak`, Blok 162); ref'i üreteç (`salon/sozlesme/uret.mjs`) aynı kuralla okur.
+const SERVER = kardesKaynak('Server').kok;
+const IOS = kardesKaynak('IOS').kok;
 const canli = fs.existsSync(path.join(SERVER, '.git')) && fs.existsSync(path.join(IOS, '.git'));
 const kos = (betik: string) => {
   try {
@@ -187,7 +188,7 @@ const kos = (betik: string) => {
   }
 };
 
-kosulluBlok(canli, 'Server', 'IOS')(`canlı Server + iOS @ origin/sk (${SERVER} · ${IOS})`, () => {
+kosulluBlok(canli, 'Server', 'IOS')(`canlı Server @ ${kardesKaynak('Server').ref} + iOS @ ${kardesKaynak('IOS').ref} (${SERVER} · ${IOS})`, () => {
   it('ayna.json bugünkü kaynakla aynı', () => {
     expect(kos(path.join(SALON, 'sozlesme/uret.mjs'))).toEqual({ kod: 0, cikti: expect.stringContaining('🟢') });
   });

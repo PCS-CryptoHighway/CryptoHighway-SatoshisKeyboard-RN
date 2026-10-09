@@ -13,7 +13,7 @@
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import { kosullu } from '../../../../../tools/jest/kardesDepo';
+import { kosullu, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
 const { istemciYollari, eslesir } = require('../../../../services/__contract__/istemci-yollari');
 const { rotaTablosu } = require('../../../../services/__contract__/rotalar-uret');
@@ -87,7 +87,7 @@ describe('A-18 sözleşme · istemci yolları', () => {
     expect(kirik).toEqual([]);
   });
 
-  const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
+  const serverDir = kardesKaynak('Server').kok;
   const canliVar = fs.existsSync(path.join(serverDir, 'src', 'app.ts'));
   kosullu(canliVar, 'Server')(`her uç CANLI Server tablosunda (${serverDir})`, () => {
     const canli = rotaTablosu(serverDir);
@@ -97,17 +97,17 @@ describe('A-18 sözleşme · istemci yolları', () => {
   });
 });
 
-/** Server `origin/sk` dosyası — çalışma ağacı değil, git nesnesi (salt okunur). */
+/** Server dosyası filo ref'inden (`kardesKaynak`, varsayılan origin/sk) — çalışma ağacı değil, git nesnesi. */
 const serverDosyasi = (dir: string, dosya: string): string | undefined => {
   try {
-    return execFileSync('git', ['-C', dir, 'show', `origin/sk:${dosya}`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+    return execFileSync('git', ['-C', dir, 'show', `${kardesKaynak('Server').ref}:${dosya}`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
   } catch {
     return undefined;
   }
 };
 
-describe('A-18 sözleşme · alan adları Server origin/sk kaynağında', () => {
-  const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
+describe(`A-18 sözleşme · alan adları Server ${kardesKaynak('Server').ref} kaynağında`, () => {
+  const serverDir = kardesKaynak('Server').kok;
   const gitVar = fs.existsSync(path.join(serverDir, '.git'));
   for (const s of ALAN_SOZLESMESI) {
     kosullu(gitVar, 'Server')(`${s.uc}: ${s.alanlar.length} alan`, () => {

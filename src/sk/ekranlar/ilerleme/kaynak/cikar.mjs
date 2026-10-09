@@ -21,6 +21,7 @@
  *   61efb4c0'dan; iOS 132 `sk`ye birleşene dek env'siz koşu 🔴 = BIRLESIM önkoşulu)
  * Çıkış: 0 🟢 · 1 🔴 (fark) · 2 ⚪ ölçülemedi (iOS reposu yok)
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -36,9 +37,10 @@ const arg = (ad, vars) => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : vars;
 };
-// Varsayılan kök/ref filo env'inden (nöbetlerle aynı: `SK_IOS_KOK` · `SK_IOS_REF`); yoksa ../IOS @ origin/sk.
-const IOS = resolve(RN_KOK, arg('--ios', process.env.SK_IOS_KOK || resolve(RN_KOK, '..', 'IOS')));
-const REF = arg('--ref', process.env.SK_IOS_REF || 'origin/sk');
+// Varsayılan kök/ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162; nöbetlerle aynı kural).
+const KARDES = kardesRef.kardesKaynak('IOS');
+const IOS = resolve(RN_KOK, arg('--ios', KARDES.kok));
+const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 /** Dört ekranın + ortak parçalarının okuduğu `Localizable.strings` önekleri. */

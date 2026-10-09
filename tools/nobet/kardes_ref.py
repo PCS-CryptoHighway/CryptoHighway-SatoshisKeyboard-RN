@@ -31,6 +31,8 @@ from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
 AD = "kardes_ref"
 YARDIMCI_JS = "tools/jest/kardesRef.js"
 YARDIMCI_PY = "tools/nobet/ortak.py"
+# Yardımcının KENDİ testi varsayılanı (`origin/sk`) beklenen değer olarak yazar — adlı tek istisna.
+K1_ISTISNA = ("tools/jest/__tests__/kardesRef.test.ts",)
 UZANTI = (".js", ".mjs", ".ts", ".tsx", ".py", ".sh")
 DAL = re.compile(r"origin/sk(?![-\w])")
 SHOW = re.compile(r"""['"]show['"]|\bgit\b[^\n]*(?<![-\w])show\s""")
@@ -68,7 +70,7 @@ def main():
         if yol == os.path.relpath(os.path.abspath(__file__), KOK):
             continue
         kod = yorumsuz(open(os.path.join(KOK, yol), encoding="utf-8").read(), yol)
-        if yol not in (YARDIMCI_JS, YARDIMCI_PY):
+        if yol not in (YARDIMCI_JS, YARDIMCI_PY) + K1_ISTISNA:
             for m in DAL.finditer(kod):
                 satir = kod[:m.start()].count("\n") + 1
                 k.append(f"K1 {yol}:{satir} sabit `origin/sk` (yardımcıdan oku)")

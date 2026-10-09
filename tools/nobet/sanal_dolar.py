@@ -73,7 +73,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, BORC, KIRMIZI, OLCULEMEDI, YESIL, bitir, borc, izlenen_dosyalar  # noqa: E402
+from ortak import KOK, BORC, KIRMIZI, OLCULEMEDI, YESIL, bitir, borc, izlenen_dosyalar, kardes_kaynak  # noqa: E402
 from hex_yok import yorumsuz  # noqa: E402
 
 TEK = "src/sk/para/sanalDolar.ts"
@@ -444,7 +444,8 @@ def oku(yol):
 
 def server_vektorleri():
     """(metin | None, neden). None + 'yok' → ⚪; None + 'dosya' → 🔴."""
-    adaylar = [os.environ.get("SK_SERVER_DIR"), os.path.join(KOK, "..", "Server")]
+    ks = kardes_kaynak("Server")  # filo env'i (Blok 162)
+    adaylar = [ks["kok"], os.path.join(KOK, "..", "Server")]
     kok = next((a for a in adaylar if a and os.path.exists(os.path.join(a, ".git"))), None)
     if not kok:
         return None, "yok"
@@ -452,7 +453,7 @@ def server_vektorleri():
     if os.path.exists(disk):
         with open(disk, encoding="utf-8") as f:
             return f.read(), "disk"
-    for ref in ("origin/sk", "origin/sk-sanal-dolar"):
+    for ref in (ks["ref"], "origin/sk-sanal-dolar"):
         r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{SERVER_YOL}"], capture_output=True, text=True)
         if r.returncode == 0:
             return r.stdout, ref

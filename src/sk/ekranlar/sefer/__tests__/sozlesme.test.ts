@@ -31,13 +31,12 @@ import {
 import { AV_DEFTERI_AYNASI, YUZ_BOLEN, seferEUygunMu } from '../cekirdek';
 import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
-import { kosulluBlok } from '../../../../../tools/jest/kardesDepo';
+import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
 const KOK = path.resolve(__dirname, '../../../../..');
-const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '../Server');
-const SERVER_REF = process.env.SK_SERVER_REF || 'origin/sk';
-const IOS = process.env.SK_IOS_DIR || path.resolve(KOK, '../IOS');
-const IOS_REF = process.env.SK_IOS_REF || 'origin/sk';
+// Kök + ref filo env'inden (`kardesKaynak`, Blok 162).
+const { kok: SERVER, ref: SERVER_REF } = kardesKaynak('Server');
+const { kok: IOS, ref: IOS_REF } = kardesKaynak('IOS');
 
 const goster = (repo: string, ref: string, yol: string): string | null => {
   try {

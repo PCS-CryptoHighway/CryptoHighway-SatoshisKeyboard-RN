@@ -12,8 +12,10 @@
 # Orkestra kaydı (sahiplik dışı): tools/nobetler.sh NOBETLER += "src/sk/ekranlar/sefer/nobet.sh"
 cd "$(git rev-parse --show-toplevel)" || exit 1
 D=src/sk/ekranlar/sefer
-SERVER=${SK_SERVER_DIR:-../Server}; SERVER_REF=${SK_SERVER_REF:-origin/sk}
-IOS=${SK_IOS_DIR:-../IOS};          IOS_REF=${SK_IOS_REF:-origin/sk}
+# Kök + ref filo env'inden — tek kural `tools/jest/kardesRef.js` (Blok 162).
+K=tools/jest/kardesRef.js
+SERVER=$(node "$K" Server kok); SERVER_REF=$(node "$K" Server ref)
+IOS=$(node "$K" IOS kok);       IOS_REF=$(node "$K" IOS ref)
 kirmizi=0; olculemedi=0
 
 node "$D/dil/cikar.mjs" --ios-repo "$IOS" --ref "$IOS_REF" --dogrula

@@ -11,7 +11,8 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import en from '../dil/en.json';
 import tr from '../dil/tr.json';
-import { kosullu } from '../../../../tools/jest/kardesDepo';
+import { kardesKaynak, kosullu } from '../../../../tools/jest/kardesDepo';
+import { execFileSync } from 'child_process';
 
 const PAKET = path.resolve(__dirname, '..');
 const urun = fs
@@ -64,7 +65,7 @@ describe('SK paket dili', () => {
   const ayna = spawnSync('node', [path.join(PAKET, 'araclar/ayna.mjs'), '--dogrula'], { encoding: 'utf8' });
   const olculdu = ayna.status !== 2;
   kosullu(olculdu, 'IOS')(
-    olculdu ? 'tablo iOS origin/sk Localizable.strings + SKPaket.strings ile birebir (ayna --dogrula)' : 'ayna — ÖLÇÜLEMEDİ: iOS deposu yok',
+    olculdu ? `tablo iOS ${process.env.SK_AYNA_IOS ?? kardesKaynak('IOS').ref} Localizable.strings + SKPaket.strings ile birebir (ayna --dogrula)` : 'ayna — ÖLÇÜLEMEDİ: iOS deposu yok',
     () => {
       expect(`${ayna.stdout}${ayna.stderr}`).not.toMatch(/🔴/);
       expect(ayna.status).toBe(0);
@@ -73,15 +74,23 @@ describe('SK paket dili', () => {
 
   // RN Blok 120: ad/oran anahtarlarının üçüncü kaynağı Server b59befa4 (KARAR 82). iOS'ta aynı anahtar
   // VARSA Server'la bayt bayt eş olmalı; Server okunamazsa hüküm yok (⚪), tablo sessizce küçülmez.
-  const iosKlasoru = process.env.SK_AYNA_IOS;
-  kosullu(olculdu && !!iosKlasoru, 'IOS')('ad/oran: iOS Server\'dan ayrışırsa 🔴 · Server okunamazsa ⚪', () => {
+  // Kaynak: `SK_AYNA_IOS` klasörü; yoksa filo env'i (`kardesKaynak` kök + ref, `git show`) — ayna
+  // `--dogrula` ile AYNI kaynak (Blok 162). Kapı ölçüme bağlı, env'in varlığına değil (`kardes_ref` K5).
+  const iosDosyasi = (dil: string, d: string): string => {
+    const goreli = `CryptoHighway/Localization/${dil}.lproj/${d}`;
+    const klasor = process.env.SK_AYNA_IOS;
+    if (klasor) return fs.readFileSync(path.resolve(klasor, goreli), 'utf8');
+    const { kok, ref } = kardesKaynak('IOS');
+    return execFileSync('git', ['-C', kok, 'show', `${ref}:${goreli}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  };
+  kosullu(olculdu, 'IOS')('ad/oran: iOS Server\'dan ayrışırsa 🔴 · Server okunamazsa ⚪', () => {
     const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'paket-ayna-'));
     try {
       for (const dil of ['en', 'tr']) {
         const hedef = path.join(gecici, 'CryptoHighway/Localization', `${dil}.lproj`);
         fs.mkdirSync(hedef, { recursive: true });
         for (const d of ['Localizable.strings', 'SKPaket.strings']) {
-          fs.copyFileSync(path.resolve(iosKlasoru!, 'CryptoHighway/Localization', `${dil}.lproj`, d), path.join(hedef, d));
+          fs.writeFileSync(path.join(hedef, d), iosDosyasi(dil, d));
         }
       }
       fs.appendFileSync(path.join(gecici, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), '\n"sk.paket.ad.scroll" = "Scroll Crate";\n');

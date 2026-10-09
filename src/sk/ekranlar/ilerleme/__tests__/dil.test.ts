@@ -19,7 +19,7 @@ import { TallyHatti } from '../tally';
 import { KATEGORILER, basarimlariHesapla } from '../basarimlar';
 import { SERI_ESIKLERI } from '../kurallar';
 import { EGITIM_BOLUMLERI } from '../StreakEgitimSayfasi';
-import { kosullu } from '../../../../../tools/jest/kardesDepo';
+import { kosullu, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
 const KLASOR = path.resolve(__dirname, '..');
 const kaynaklar = fs
@@ -83,7 +83,7 @@ const dogrula = spawnSync(process.execPath, [CIKAR, '--dogrula'], { encoding: 'u
 const iosVar = dogrula.status !== 2;
 
 describe('A-18 iOS aynası (dil + 7 rozet)', () => {
-  kosullu(iosVar, 'IOS')(`cikar.mjs --dogrula 🟢 (iOS ${process.env.SK_IOS_REF || 'origin/sk'} ile bayt bayt)`, () => {
+  kosullu(iosVar, 'IOS')(`cikar.mjs --dogrula 🟢 (iOS ${kardesKaynak('IOS').ref} ile bayt bayt)`, () => {
     expect({ kod: dogrula.status, hata: dogrula.stderr.trim() }).toEqual({ kod: 0, hata: '' });
   });
   it('kaynak.json: 7 rozet, her biri 160×160 PNG', () => {

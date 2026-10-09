@@ -21,12 +21,13 @@ import { execFileSync } from 'child_process';
 import ts from 'typescript';
 import { ALANLAR, HATA_METNI, KEYS_KAYNAK_METNI, PAKET_BAYRAGI, PAKET_PARALARI, UCLAR } from '../sozlesme';
 import { acilisKimligiUret } from '../servis';
-import { kosullu } from '../../../../tools/jest/kardesDepo';
+import { kosullu, kardesKaynak } from '../../../../tools/jest/kardesDepo';
 
 const { rotaTablosu } = require('../../../services/__contract__/rotalar-uret');
 
-const SERVER = process.env.SK_SERVER_DIR || path.resolve(__dirname, '../../../../../Server');
-const IOS = path.resolve(__dirname, '../../../../../IOS');
+// Kök + ref filo env'inden (`kardesKaynak`, Blok 162).
+const SERVER = kardesKaynak('Server').kok;
+const { kok: IOS, ref: IOS_REF } = kardesKaynak('IOS');
 const serverVar = fs.existsSync(path.join(SERVER, 'src', 'app.ts'));
 const serverDosya = (yol: string) => fs.readFileSync(path.join(SERVER, yol), 'utf8');
 const serverSurum = (() => {
@@ -38,7 +39,7 @@ const serverSurum = (() => {
 })();
 const iosDosya = (yol: string): string | null => {
   try {
-    return execFileSync('git', ['-C', IOS, 'show', `origin/sk:${yol}`], {
+    return execFileSync('git', ['-C', IOS, 'show', `${IOS_REF}:${yol}`], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     });
@@ -51,7 +52,7 @@ const IOS_SERVIS = iosDosya('CryptoHighway/SK/Paket/SKPaketServisi.swift');
 const sunucuda = kosullu(serverVar, 'Server');
 const iosta = kosullu(!!IOS_SERVIS, 'IOS');
 const S = serverVar ? `Server ${serverSurum}` : 'ÖLÇÜLEMEDİ: Server kaynağı yok';
-const I = IOS_SERVIS ? 'iOS origin/sk' : 'ÖLÇÜLEMEDİ: iOS deposu yok';
+const I = IOS_SERVIS ? `iOS ${IOS_REF}` : 'ÖLÇÜLEMEDİ: iOS deposu yok';
 
 /** `UCLAR` → merkezi nöbetin anahtar biçimi (`:param` → `{}`). */
 const anahtar = (u: { yontem: string; yol: string }) => `${u.yontem} ${u.yol.replace(/\{[^}]+\}/g, '{}')}`;

@@ -25,6 +25,7 @@
  *   node src/sk/paket/araclar/ayna.mjs [--ios <klasör> | --ref <git ref>] [--dogrula]
  * Çıkış: 0 🟢 · 1 🔴 (ayrıştı / tablo boş) · 2 ⚪ (kaynak yok — ölçülemedi)
  */
+import kardesRef from '../../../../tools/jest/kardesRef.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -38,10 +39,11 @@ const DOGRULA = args.includes('--dogrula');
 // `SK_AYNA_IOS` (sk_piyasa / bilgi aynasıyla aynı ad, RN Blok 108): iOS dalı `sk`ye inmeden önce o worktree'nin
 // DOSYALARI okunur (`--ios` önce gelir). Açık istisna: iOS Blok 102 `sk`de olunca değişken verilmez.
 const IOS_KLASORU = deger('--ios') ?? process.env.SK_AYNA_IOS;
-// `SK_AYNA_IOS` yoksa öteki nöbetler/üreteçlerle aynı filo env'i (Blok 158): kök `SK_IOS_KOK`,
-// ref `SK_IOS_REF` (`git show` — çalışma ağacı hangi dalda olursa olsun). İkisi de yoksa ../IOS @ origin/sk.
-const REF = deger('--ref') ?? process.env.SK_IOS_REF ?? 'origin/sk';
-const IOS_DEPO = process.env.SK_IOS_KOK ? resolve(KOK, process.env.SK_IOS_KOK) : resolve(KOK, '..', 'IOS');
+// `SK_AYNA_IOS` yoksa filo env'i (`tools/jest/kardesRef.js`, Blok 158/162): kök + ref, `git show`
+// (çalışma ağacı hangi dalda olursa olsun).
+const KARDES = kardesRef.kardesKaynak('IOS');
+const REF = deger('--ref') ?? KARDES.ref;
+const IOS_DEPO = KARDES.kok;
 /** Server kaynağı (3) — değişirse bilerek değişir (DURUM satırıyla). */
 export const SERVER = {
   repo: process.env.SK_PAKET_SERVER_KOK ? resolve(KOK, process.env.SK_PAKET_SERVER_KOK) : resolve(KOK, '..', 'Server'),

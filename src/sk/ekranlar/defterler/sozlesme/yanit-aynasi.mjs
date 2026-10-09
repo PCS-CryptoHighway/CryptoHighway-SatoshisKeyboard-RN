@@ -13,6 +13,7 @@
  * Kullanım: node src/sk/ekranlar/defterler/sozlesme/yanit-aynasi.mjs [--server <dizin>] [--ref <ref>]
  * Çıkış: 0 🟢 · 1 🔴 · 2 ⚪ (Server deposu yok — ölçülemedi).
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,8 +26,10 @@ const arg = ad => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const SERVER = resolve(arg('--server') ?? resolve(RN_KOK, '..', 'Server'));
-const REF = arg('--ref') ?? 'origin/sk';
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+const KARDES = kardesRef.kardesKaynak('Server');
+const SERVER = resolve(arg('--server') ?? KARDES.kok);
+const REF = arg('--ref') ?? KARDES.ref;
 const spec = JSON.parse(readFileSync(resolve(BURASI, 'yanit-aynasi.json'), 'utf8'));
 const tablo = JSON.parse(readFileSync(resolve(BURASI, '..', 'dil', 'en.json'), 'utf8'));
 

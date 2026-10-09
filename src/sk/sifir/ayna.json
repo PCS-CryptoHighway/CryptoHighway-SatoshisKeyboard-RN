@@ -1,6 +1,6 @@
 {
   "kaynak": {
-    "ref": "origin/sk",
+    "kural": "tools/jest/kardesRef.js (filo env; varsayılan ../IOS @ origin/sk)",
     "dosya": "CryptoHighway/Extensions&Enums/ZeroLaw.swift"
   },
   "sozluk": {

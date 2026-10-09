@@ -37,7 +37,7 @@ import {
   type SayiDili,
 } from '../sayi';
 import { GRAFIK_SAYFASI } from '../../terminal/grafik/grafikSayfasi';
-import { kardes, olcumlu } from '../../../../tools/jest/kardesDepo';
+import { kardes, olcumlu, kardesKaynak } from '../../../../tools/jest/kardesDepo';
 
 type S = { n: number; min?: number; max?: number; en: string; tr: string };
 type H = { n: number; hane: number; en: string; tr: string };
@@ -133,7 +133,7 @@ describe('S2 · ayna kayması (Server)', () => {
       }
     };
     // `sk`teki dosya aynanın sürümündeyse kaynak odur; eskiyse S-K6 dalı (sk'ye inene dek).
-    let kaynak = goster('origin/sk');
+    let kaynak = goster(kardesKaynak('Server').ref);
     if (kaynak === undefined || (JSON.parse(kaynak) as Tablo).surum < T.surum) kaynak = goster('origin/sk-k6-sayi');
     expect(kaynak).toBeDefined();
     expect(fs.readFileSync(AYNA, 'utf8')).toBe(kaynak);

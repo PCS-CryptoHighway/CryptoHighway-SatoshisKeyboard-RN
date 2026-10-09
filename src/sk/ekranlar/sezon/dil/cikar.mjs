@@ -16,6 +16,7 @@
  *   node src/sk/ekranlar/sezon/dil/cikar.mjs [--ios <IOS klasörü>] [--ref origin/sk] [--dogrula]
  * Çıkış: 0 yazıldı/birebir · 1 ayrıştı · 2 ⚪ kaynak yok (ölçülemedi).
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +27,10 @@ const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
 const deger = (ad, varsayilan) => (args.includes(ad) ? args[args.indexOf(ad) + 1] : varsayilan);
-const IOS = resolve(deger('--ios', resolve(KOK, '..', 'IOS')));
-const REF = deger('--ref', 'origin/sk');
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+const KARDES = kardesRef.kardesKaynak('IOS');
+const IOS = resolve(deger('--ios', KARDES.kok));
+const REF = deger('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 /** Ekranların okuduğu aileler. */

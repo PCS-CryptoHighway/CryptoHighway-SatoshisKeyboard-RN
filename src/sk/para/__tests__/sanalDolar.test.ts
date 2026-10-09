@@ -15,7 +15,7 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { grupla, isaretli, kisa, metin, p1xIsaretli, p1xMetni, seciliParaDili, type ParaDili } from '../sanalDolar';
-import { kardes, olcumlu } from '../../../../tools/jest/kardesDepo';
+import { kardes, olcumlu, kardesKaynak } from '../../../../tools/jest/kardesDepo';
 
 type Vektor = { p1x: number | 'NaN'; en: string; tr: string };
 const AYNA = path.join(__dirname, 'sanal-dolar-vektorleri.json');
@@ -48,7 +48,7 @@ describe('ayna kayması (Server)', () => {
     const yol = 'tests/icerik/sanal-dolar-vektorleri.json';
     const disk = path.join(kok!, yol);
     let kaynak: string | undefined = fs.existsSync(disk) ? fs.readFileSync(disk, 'utf8') : undefined;
-    for (const ref of ['origin/sk', 'origin/sk-sanal-dolar']) {
+    for (const ref of [kardesKaynak('Server').ref, 'origin/sk-sanal-dolar']) {
       if (kaynak !== undefined) break;
       try {
         kaynak = execFileSync('git', ['-C', kok!, 'show', `${ref}:${yol}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });

@@ -15,6 +15,7 @@
  * Kullanım: node src/sk/ekranlar/sefer/dil/cikar.mjs [--ios-repo <yol>] [--ref <ref>] [--dogrula]
  *   çıkış: 0 🟢 · 1 🔴 tablo iOS'tan farklı · 2 ⚪ iOS okunamadı
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,8 +29,10 @@ const arg = (ad, varsayilan) => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : varsayilan;
 };
-const IOS = resolve(arg('--ios-repo', resolve(KOK, '..', 'IOS')));
-const REF = arg('--ref', 'origin/sk');
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+const KARDES = kardesRef.kardesKaynak('IOS');
+const IOS = resolve(arg('--ios-repo', KARDES.kok));
+const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 /** iOS tabloları — yüzey başına bir tablo, iki dil. */

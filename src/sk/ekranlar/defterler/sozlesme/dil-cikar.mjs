@@ -16,6 +16,7 @@
  *   --dogrula: yazmaz; üretilen tablo mevcut JSON'la birebir mi → 0 🟢 · 1 🔴.
  * Kaynak yoksa çıkış 2 (⚪ ölçülemedi): uydurma tablo yazılmaz.
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -30,8 +31,10 @@ const arg = ad => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const IOS = resolve(arg('--ios') ?? resolve(RN_KOK, '..', 'IOS'));
-const REF = arg('--ref') ?? 'origin/sk';
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+const KARDES = kardesRef.kardesKaynak('IOS');
+const IOS = resolve(arg('--ios') ?? KARDES.kok);
+const REF = arg('--ref') ?? KARDES.ref;
 const IOS_DIR = arg('--ios-dir');
 const DOGRULA = args.includes('--dogrula');
 

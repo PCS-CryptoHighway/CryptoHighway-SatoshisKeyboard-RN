@@ -36,11 +36,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
 
 AD = "kahraman_karti"
-IOS_KOK = os.path.normpath(os.path.join(KOK, os.environ.get("SK_IOS_KOK") or os.path.join("..", "IOS")))
-IOS_REF = os.environ.get("SK_IOS_REF") or "origin/sk"
+IOS_KOK, IOS_REF = kardes_kaynak("IOS")["kok"], kardes_kaynak("IOS")["ref"]  # filo env'i (Blok 162)
 
 IOS_KART = "CryptoHighway/NewComponents/Activity/CharacterHeroCard.swift"
 IOS_ACTIVITY = "CryptoHighway/View/Main/Activity/ActivityView.swift"

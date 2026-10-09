@@ -30,27 +30,11 @@ export const USTUNE = {
   // uyanis (`uyanis.arcade.kat` ×%@ → %@ · `uyanis.kimlik.klavye.alt` 1.0x → 1,0x) · magaza
   // (`purchase.starter.item2/3` 3× → 3x) · salon (`fight.bout.bestChain` ×%d → %dx) · sefer (14: Streak 64,
   // chain → streak, tahta → tablo/pano 59 n) · rehber (9: Liderlik Tablosu 59 n, ×60 → 60x, 1× → 1x).
-  sezon: {
-    // KARAR 59 n (RN-tr-pano 10-08): TR'de leaderboard anlamında "Leaderboard" 0 → liderlik tablosu (iOS b6 aebde296 bayt eşit).
-    'vip.guardrail': { tr: ['Leaderboard skorları', 'Liderlik tablosu skorları'] },
-    'vip.perk.frame': { tr: ['Leaderboard çerçevesi', 'Liderlik tablosu çerçevesi'] },
-    'highway.earn.cap': { en: ['×%d', '%dx'], tr: ['×%d', '%dx'] },
-    'highway.earn.double': { en: ['2×', '2x'], tr: ['2×', '2x'] },
-  },
-  defterler: {
-    'dayLedger.cap.counts': { en: ['×2', '2x'], tr: ['×2', '2x'] },
-    // KARAR 59 n (RN-tr-pano 10-08): scoreboard → skor tablosu, leaderboard → tablo.
-    // Yeni metin iOS b6 aebde296 DayLedger/Kanit/Sicil.strings ile BAYT EŞİT.
-    'dayLedger.lore': {
-      tr: ['Defter bir skor tahtası değildir. Skor tahtası herkese', 'Defter bir skor tablosu değildir. Skor tablosu herkese'],
-    },
-    'kanit.channel.forge': { tr: ['TAHTA ÖDÜLÜ', 'TABLO ÖDÜLÜ'] },
-    'kanit.cond.seal': { tr: ['Kapanışta tahtada ol', 'Kapanışta tabloda ol'] },
-    'kanit.gate.board': { tr: ['TAHTAYA BAK', 'TABLOYA BAK'] },
-    'kanit.rule.seal': { tr: ['Dönem kapanırken tahtada ol.', 'Dönem kapanırken tabloda ol.'] },
-    'sicil.gate.board': { tr: ['TAHTAYA BAK', 'TABLOYA BAK'] },
-    'sicil.rule.rank': { tr: ['Tahtanın dilimine gir', 'Tablonun dilimine gir'] },
-  },
+  // KAPANDI 10-09 (RN Blok 162), iOS 72a330b9 (Blok 150): sezon (4: `vip.guardrail` · `vip.perk.frame`
+  // KARAR 59 n · `highway.earn.cap/double` KARAR 62) · defterler (8: `dayLedger.cap.counts` · `dayLedger.lore` ·
+  // `kanit.channel.forge` · `kanit.cond.seal` · `kanit.gate.board` · `kanit.rule.seal` · `sicil.gate.board` ·
+  // `sicil.rule.rank`) — iOS kararları uyguladı, satırlar silindi. Görünür oldu: üreteçler artık filo
+  // env'indeki iOS ref'ini okuyor (`tools/jest/kardesRef.js`); önce sabit origin/sk okuyorlardı.
 };
 
 /**
@@ -63,7 +47,8 @@ export const USTUNE = {
  */
 // KAPANDI 10-08 (RN Blok 99), iOS birlesim-6 4189979e: ayarlar · lonca · magaza · rehber · salon TR'si combo taşımıyor.
 // KAPANDI 10-09 (RN Blok 138), iOS 61efb4c0: ilerleme TR'si combo taşımıyor.
-export const KOMBO_TABLOLARI = ['defterler'];
+// KAPANDI 10-09 (RN Blok 162), iOS 72a330b9: defterler TR'si combo taşımıyor.
+export const KOMBO_TABLOLARI = [];
 const KOMBO_UNVAN = /[◇✦]\s+(?:HIGH )?COMBO\s+[◇✦]/g;
 export const trKombo = metin => {
   const korunan = [];

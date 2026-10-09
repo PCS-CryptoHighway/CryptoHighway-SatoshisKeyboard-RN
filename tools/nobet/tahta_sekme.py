@@ -37,11 +37,14 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
 
 AD = "tahta_sekme"
-IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-SERVER_KOK = os.environ.get("SK_SERVER_KOK") or os.path.join(os.path.dirname(KOK), "Server")
+# Kök + ref filo env'inden (`ortak.kardes_kaynak`, Blok 162). Eski dilim adı `SK_SERVER_KOK` önce gelir.
+_KI, _KS = kardes_kaynak("IOS"), kardes_kaynak("Server")
+IOS_KOK, IOS_REF = _KI["kok"], _KI["ref"]
+SERVER_KOK = os.environ.get("SK_SERVER_KOK") or _KS["kok"]
+SERVER_REF = _KS["ref"]
 IOS_DOSYA = "CryptoHighway/Components/LeaderBoard/LeaderBoardFilterModel.swift"
 SERVER_DOSYA = "src/features/leaderboard/olu-slug.ts"
 SERVER_ODUL = "src/features/leaderboard/reward/leaderboard.reward.service.ts"
@@ -64,9 +67,9 @@ TARANAN = [
 ]
 
 
-def kardes_oku(kok, yol):
-    """Önce `origin/sk` (birleşmiş gerçek), yoksa çalışma ağacı; ikisi de yoksa None."""
-    r = subprocess.run(["git", "-C", kok, "show", f"origin/sk:{yol}"], capture_output=True, text=True)
+def kardes_oku(kok, ref, yol):
+    """Önce filo ref'i (varsayılan origin/sk = birleşmiş gerçek), yoksa çalışma ağacı; ikisi de yoksa None."""
+    r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{yol}"], capture_output=True, text=True)
     if r.returncode == 0 and r.stdout:
         return r.stdout
     p = os.path.join(kok, yol)
@@ -85,13 +88,13 @@ def satir(metin, idx):
     return metin.count("\n", 0, idx) + 1
 
 
-ios = kardes_oku(IOS_KOK, IOS_DOSYA)
-srv = kardes_oku(SERVER_KOK, SERVER_DOSYA)
+ios = kardes_oku(IOS_KOK, IOS_REF, IOS_DOSYA)
+srv = kardes_oku(SERVER_KOK, SERVER_REF, SERVER_DOSYA)
 if ios is None:
     bitir(OLCULEMEDI, f"{AD}: iOS {IOS_DOSYA} okunamadı — sekme aynası ölçülemedi")
 if srv is None:
     bitir(OLCULEMEDI, f"{AD}: Server {SERVER_DOSYA} okunamadı — ölü slug kümesi ölçülemedi")
-odul = kardes_oku(SERVER_KOK, SERVER_ODUL)
+odul = kardes_oku(SERVER_KOK, SERVER_REF, SERVER_ODUL)
 if odul is None:
     bitir(OLCULEMEDI, f"{AD}: Server {SERVER_ODUL} okunamadı — ödül tahtaları ölçülemedi")
 mf = re.search(r"async function fetchLeaderboardRankings\b.*?switch \(leaderboardId\) \{(.*?)\n  \}", odul, re.S)

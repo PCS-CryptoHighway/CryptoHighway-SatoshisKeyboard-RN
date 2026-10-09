@@ -203,7 +203,7 @@ describe('Localizable anahtarları (ana tablodan üretilen sekiz anahtar)', () =
     const i = i18next as unknown as { language: string };
     i.language = 'tr';
     try {
-      expect(lt('koken.gate.hint.rank')).toBe('Sıralamayı açar');
+      expect(lt('koken.gate.hint.rank')).toBe('Liderlik tablosunu açar'); // iOS 150 (72a330b9) KARAR 59 n
       expect(dt('sicil.title')).toBe('KAZANIM SİCİLİ');
     } finally {
       i.language = 'en';

@@ -11,9 +11,10 @@
  * (her koşuda); `--dogrula` JSON'u canlı kaynağa karşı ölçer (kaynak yoksa ⚪).
  *
  * İki depoya da YAZILMAZ: `git show <ref>:<yol>` ile okunur.
- * Kullanım: node src/sk/ekranlar/salon/sozlesme/uret.mjs [--server <dizin>] [--ios <dizin>] [--ref origin/sk] [--dogrula]
+ * Kullanım: node src/sk/ekranlar/salon/sozlesme/uret.mjs [--server <dizin>] [--ios <dizin>] [--ref <ref>] [--dogrula]
  * Çıkış: 0 yeşil · 1 fark / ayrıştırılamayan alan · 2 ölçülemedi
  */
+import kardesRef from '../../../../../tools/jest/kardesRef.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,16 +24,20 @@ const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
 const arg = (ad, v) => (args.indexOf(ad) >= 0 ? args[args.indexOf(ad) + 1] : v);
-const SERVER = resolve(arg('--server', process.env.SK_SERVER_DIR || resolve(KOK, '..', 'Server')));
-const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
-const REF = arg('--ref', 'origin/sk');
+// Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); `--ref` ikisini birden ezer.
+const KS = kardesRef.kardesKaynak('Server');
+const KI = kardesRef.kardesKaynak('IOS');
+const SERVER = resolve(arg('--server', KS.kok));
+const IOS = resolve(arg('--ios', KI.kok));
+const REF_SERVER = arg('--ref', KS.ref);
+const REF_IOS = arg('--ref', KI.ref);
 const DOGRULA = args.includes('--dogrula');
 const HEDEF = resolve(BURASI, 'ayna.json');
 
 const goster = (depo, yol) => {
   if (!existsSync(join(depo, '.git'))) return null;
   try {
-    return execFileSync('git', ['-C', depo, 'show', `${REF}:${yol}`], { encoding: 'utf8', maxBuffer: 64 << 20 });
+    return execFileSync('git', ['-C', depo, 'show', `${depo === SERVER ? REF_SERVER : REF_IOS}:${yol}`], { encoding: 'utf8', maxBuffer: 64 << 20 });
   } catch {
     return null;
   }
@@ -72,7 +77,7 @@ const srv = {
   rota: goster(SERVER, 'src/features/fightarena/fightarena.route.ts'),
 };
 if (Object.values(srv).some(v => v === null)) {
-  console.error(`⚪ ölçülemedi: Server ${SERVER} @ ${REF} okunamadı (${Object.keys(srv).filter(k => srv[k] === null).join(', ')})`);
+  console.error(`⚪ ölçülemedi: Server ${SERVER} @ ${REF_SERVER} okunamadı (${Object.keys(srv).filter(k => srv[k] === null).join(', ')})`);
   process.exit(2);
 }
 
@@ -125,7 +130,7 @@ const ios = {
   oda: goster(IOS, 'CryptoHighway/View/Main/Identity/DojoHomeView.swift'),
 };
 if (Object.values(ios).some(v => v === null)) {
-  console.error(`⚪ ölçülemedi: iOS ${IOS} @ ${REF} okunamadı (${Object.keys(ios).filter(k => ios[k] === null).join(', ')})`);
+  console.error(`⚪ ölçülemedi: iOS ${IOS} @ ${REF_IOS} okunamadı (${Object.keys(ios).filter(k => ios[k] === null).join(', ')})`);
   process.exit(2);
 }
 
@@ -187,13 +192,13 @@ if (eksikler.length) {
   process.exit(1);
 }
 
-const cikti = JSON.stringify({ kaynak: { ref: REF }, server, ios: iosAyna }, null, 2) + '\n';
+const cikti = JSON.stringify({ kaynak: { kural: `tools/jest/kardesRef.js (filo env; varsayılan ../Server · ../IOS @ ${kardesRef.VARSAYILAN_REF})` }, server, ios: iosAyna }, null, 2) + '\n';
 if (DOGRULA) {
   if ((existsSync(HEDEF) ? readFileSync(HEDEF, 'utf8') : '') !== cikti) {
-    console.error(`🔴 ayna.json Server/iOS @ ${REF} ile uyuşmuyor — yeniden üret: node ${fileURLToPath(import.meta.url)}`);
+    console.error(`🔴 ayna.json Server @ ${REF_SERVER} / iOS @ ${REF_IOS} ile uyuşmuyor — yeniden üret: node ${fileURLToPath(import.meta.url)}`);
     process.exit(1);
   }
-  console.log(`🟢 salon sözleşme aynası Server + iOS @ ${REF} ile aynı`);
+  console.log(`🟢 salon sözleşme aynası Server @ ${REF_SERVER} + iOS @ ${REF_IOS} ile aynı`);
 } else {
   writeFileSync(HEDEF, cikti);
   console.log(`yazıldı: ${HEDEF}`);

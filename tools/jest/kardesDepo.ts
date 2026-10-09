@@ -15,6 +15,13 @@ import * as path from 'path';
 import { atlamaAdi, kardesKlasorleri } from './olculemedi';
 
 export type KardesAdi = 'Server' | 'IOS';
+
+/**
+ * Kardeş depo KAYNAĞI (kök + ref) — tek kural `kardesRef.js` (Blok 162; Python eşi `ortak.kardes_kaynak`).
+ * `git show <ref>:…` okuyan her test kökü ve ref'i buradan alır; sabit `origin/sk` yasak (`kardes_ref.py`).
+ */
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+export const kardesKaynak: (ad: KardesAdi, ortam?: NodeJS.ProcessEnv) => { kok: string; ref: string } = require('./kardesRef').kardesKaynak;
 export type Kardes = {
   ad: KardesAdi;
   /** Kardeş klasör var mı (yoksa testleri ⚪ ölçülemedi). */

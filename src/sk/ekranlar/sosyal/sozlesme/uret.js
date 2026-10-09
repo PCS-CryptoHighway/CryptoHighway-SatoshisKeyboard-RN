@@ -28,6 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { kardesKaynak } = require('../../../../../tools/jest/kardesRef');
 
 const BURASI = __dirname;
 const DILIM = path.resolve(BURASI, '..');
@@ -219,10 +220,11 @@ const kaynaklar = argv => {
     return i >= 0 ? argv[i + 1] : vars;
   };
   return {
-    ios: path.resolve(al('--ios', process.env.SK_IOS_DIR || path.resolve(KOK, '..', 'IOS'))),
-    server: path.resolve(al('--server', process.env.SK_SERVER_DIR || path.resolve(KOK, '..', 'Server'))),
-    ref: al('--ref', 'origin/sk'),
-    serverRef: al('--server-ref', 'origin/sk'),
+    // Kök + ref filo env'inden (`tools/jest/kardesRef.js`, Blok 162); bayraklar önce gelir.
+    ios: path.resolve(al('--ios', kardesKaynak('IOS').kok)),
+    server: path.resolve(al('--server', kardesKaynak('Server').kok)),
+    ref: al('--ref', kardesKaynak('IOS').ref),
+    serverRef: al('--server-ref', kardesKaynak('Server').ref),
   };
 };
 
