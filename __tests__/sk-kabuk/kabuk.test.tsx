@@ -145,7 +145,11 @@ test('üst çubuk seri sesi: iOS `ZeroLaw.daysVoice` (SKUstBar.swift:346) — ha
   const i18n = jest.requireMock('i18next') as { language: string };
   i18n.language = 'tr';
   try {
-    expect(ses(await kur())).toBe('Henüz günlük Streak yok, ilk gün');
+    // AD ≠ ÖLÇÜ (iOS `ZeroLaw.daysVoice`, KARAR 60 + 64 a; Blok 138 ← iOS 61efb4c0): sayısız cümlede
+    // adın kendisi ("Daily Streak"), sayıyla ölçü ("12 günlük Streak").
+    expect(ses(await kur())).toBe('Henüz Daily Streak yok, ilk gün');
+    mockSeri = 12;
+    expect(ses(await kur())).toBe('12 günlük Streak');
   } finally {
     i18n.language = 'en';
   }
