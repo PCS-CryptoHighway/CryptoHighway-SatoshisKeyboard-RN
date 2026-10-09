@@ -137,6 +137,17 @@ export const ANAHTARLAR = [
   'etiket.enter',
   'activity.gameModules',
   'activity.gameModules.sub',
+  // Blok 164b ← iOS 163: kartların sabit EN sözleri tabloya taşındı.
+  'orders.presence.line',
+  'orders.presence.line.solo',
+  'orders.presence.mine',
+  'orders.presence.mine.zero',
+  'purchase.orders.people.bushido',
+  'purchase.orders.people.tempest',
+  'purchase.orders.people.tetsu',
+  'purchase.orders.people.none',
+  'activity.gameModules.live',
+  'daily.card.syncing',
 ];
 /**
  * TR değeri proje ad taramasının (CLAUDE.md §6) sözcüklerinden biriyle aynı Türkçe
@@ -150,7 +161,8 @@ export const AD_CAKISMASI_TR = ['tme.voice.score'];
  * kategorinin iç metniyle değişir, içteki `%d` jetonun konumunu alır (`%1$d`).
  * Seçim `dil.ts` `cogul()`: n === 1 → one, gerisi other (EN ve TR CLDR kuralı).
  */
-export const COGULLAR = ['relic.bridge', 'hero.streak.unit'];
+// Blok 164b ← iOS 156: kahraman kartı `a11y.relics.owned`ı `AppLocale.plural` ile okur (jeton `%2$#@r@`).
+export const COGULLAR = ['relic.bridge', 'hero.streak.unit', 'a11y.relics.owned'];
 /**
  * iOS `Tally.stringsdict` çoğulları (Blok 157 ← iOS 143, KARAR 87 e): Tally özetinin
  * bekleyen nişan parçası. Aynı düzleme (`anahtar#one` · `#other`); TR tek biçim (`other`).

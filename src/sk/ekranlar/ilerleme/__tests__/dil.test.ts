@@ -13,7 +13,7 @@ jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
 import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import { DIL_TABLOSU, bicimle } from '../dil';
+import { COGUL_KONUM, DIL_TABLOSU, bicimle, cogulT } from '../dil';
 import { LFA_MODLARI } from '../LfaModSecici';
 import { TallyHatti } from '../tally';
 import { KATEGORILER, basarimlariHesapla } from '../basarimlar';
@@ -94,5 +94,26 @@ describe('A-18 iOS aynası (dil + 7 rozet)', () => {
       expect(b.subarray(1, 4).toString('ascii')).toBe('PNG');
       expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([160, 160]);
     }
+  });
+});
+
+describe('çoğul kategori konumu (Blok 164b ← iOS 156)', () => {
+  const ios = kardesKaynak('IOS');
+  const sozluk = spawnSync('git', ['-C', ios.kok, 'show', `${ios.ref}:CryptoHighway/Localization/en.lproj/Localizable.stringsdict`], {
+    encoding: 'utf8',
+  });
+  // Üretecin `COGULLAR` listesi (ESM; jest dinamik import'u açmaz → kaynaktan okunur).
+  const COGULLAR = [...(fs.readFileSync(CIKAR, 'utf8').match(/export const COGULLAR = \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(m => m[1]);
+  kosullu(sozluk.status === 0, 'IOS')('COGUL_KONUM = iOS jetonunun argümanı (`%N$#@…@`), her COGULLAR anahtarı', () => {
+    expect(COGULLAR).toContain('a11y.relics.owned');
+    for (const k of COGULLAR) {
+      const giris = sozluk.stdout.slice(sozluk.stdout.indexOf(`<key>${k}</key>`));
+      const m = giris.match(/<string>[^<]*?%(?:(\d+)\$)?#@\w+@/);
+      expect([k, m ? Number(m[1] ?? 1) : null]).toEqual([k, COGUL_KONUM[k] ?? 1]);
+    }
+  });
+  it('cogulT kategoriyi jetonun argümanından seçer: (1, 5) → "relics"; (sahip 5, toplam 1) → "relic"', () => {
+    expect(cogulT('a11y.relics.owned', 1, 5)).toBe('1 of 5 relics owned');
+    expect(cogulT('a11y.relics.owned', 5, 1)).toBe('5 of 1 relic owned');
   });
 });

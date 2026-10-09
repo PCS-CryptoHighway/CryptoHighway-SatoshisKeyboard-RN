@@ -383,8 +383,11 @@ def main():
         k.append(f"A3 VAKUM iOS sayaç anahtarı {len(sayac)} (≥ {EN_AZ_IOS_SAYAC}) — iOS ref ⊇ Blok 132 olmalı")
     for a in sayac:
         for d in ("en", "tr"):
-            if ilerleme[d].get(a) != ios[d].get(a):
-                k.append(f"A3 ilerleme/{d}.json `{a}` iOS'la bayt bayt değil" if a in ilerleme[d] else f"A3 ilerleme/{d}.json `{a}` yok")
+            # RN çoğul düzlemesi (`a#one` · `a#other`, ilerleme `COGULLAR`; Blok 164b `a11y.relics.owned`):
+            # `#other` iOS `other` açılımıyla bayt bayt.
+            rn = ilerleme[d].get(a, ilerleme[d].get(f"{a}#other"))
+            if rn != ios[d].get(a):
+                k.append(f"A3 ilerleme/{d}.json `{a}` iOS'la bayt bayt değil" if rn is not None else f"A3 ilerleme/{d}.json `{a}` yok")
     for a, tablo in sorted(a11y_okunan.items()):
         if a in ios["en"]:
             for d in ("en", "tr"):

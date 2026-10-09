@@ -136,14 +136,23 @@ describe('Order Presence (iOS OrderPresenceCard)', () => {
     expect(m.join(' ')).not.toMatch(/your 0\b/);
   });
 
-  it('TR: başlık katalogdan ("SEN · …"); alt satır iOS gibi EN (iOS sabit söz), sayı TR biçimli', async () => {
+  it('TR: başlık ve alt satır tablodan (iOS 163 `purchase.orders.people.*` · `orders.presence.*`), sayı TR biçimli', async () => {
     await dil('tr');
     mockStandings = STANDINGS();
-    const t = await ciz(<OrderVarligiKarti />);
-    const m = metinler(t);
-    expect(m).toContain('SEN · THE STORMBORN');
+    let t = await ciz(<OrderVarligiKarti />);
+    let m = metinler(t);
+    expect(m).toContain('SEN · STORMBORN'); // TR'de "the" taşınmaz (iOS 163)
     // TR kısa biçimde sayı ile ek arasında bölünmez boşluk (iOS `formatToShortNumber` TR aynı).
-    expect(m).toContain('1,2\u00a0B strong · your order #2 · your 340');
+    expect(m).toContain("1,2\u00a0B kişi · Order'ın #2 sırada · katkın 340");
+    mockStandings = STANDINGS({
+      orders: [{ order: 'TETSU', points: 0, members: 0, perCapita: 0 }],
+      me: { order: 'TETSU', points: 0, rank: null },
+      feed: [],
+    });
+    t = await ciz(<OrderVarligiKarti />);
+    m = metinler(t);
+    expect(m).toContain('SEN · UNBROKEN');
+    expect(m).toContain("Order'ın #1 sırada · The Convergence · ilk katkın seni bekliyor");
   });
 });
 
@@ -188,7 +197,7 @@ describe('Daily Challenge (iOS DailyChallengeActivityCard)', () => {
     expect(mockFx).toEqual(['eylem:tab:light']);
   });
 
-  it('çarpan çipi yalnız ≠ 1 ve > 0 (0,5x tabanın altı; 1,5x altın) · sayaç okunamazsa SYNCING', async () => {
+  it('çarpan çipi yalnız ≠ 1 ve > 0 (0,5x tabanın altı; 1,5x altın) · sayaç okunamazsa SYNCING (TR EŞİTLENİYOR)', async () => {
     useGunlukDurumu.setState({ gorev: GOREV(MOD({ bonusMultiplier: 1.5 }), 'bozuk') });
     let t = await ciz(<GunlukGorevKarti />);
     expect(metinler(t)).toEqual(expect.arrayContaining(['1.5x REWARD', 'SYNCING']));
@@ -200,6 +209,10 @@ describe('Daily Challenge (iOS DailyChallengeActivityCard)', () => {
     useGunlukDurumu.setState({ gorev: GOREV(MOD({ bonusMultiplier: 0 })) });
     t = await ciz(<GunlukGorevKarti />);
     expect(metinler(t).join(' ')).not.toMatch(/REWARD/);
+    await dil('tr');
+    useGunlukDurumu.setState({ gorev: GOREV(MOD(), 'bozuk') });
+    t = await ciz(<GunlukGorevKarti />);
+    expect(metinler(t)).toContain('EŞİTLENİYOR');
   });
 
   it('TR: ad + gövde sunucunun `tr` alanından; `tr` yoksa ad EN, gövde "—" (İngilizceye düşmez)', async () => {
@@ -240,7 +253,7 @@ describe('Game Modules (iOS GameModulesCard)', () => {
     }
   });
 
-  it('EN + TR: başlık · alt satır · DŌJŌ LIVE; dokunuş → games, his light', async () => {
+  it('EN + TR: başlık · alt satır · DŌJŌ LIVE / CANLI (iOS 163); dokunuş → games, his light', async () => {
     useArena.setState({ ev: { available: true, serverNow: '2026-10-09T20:00:00Z' } as never, bayatsaGetir: jest.fn() });
     let t = await ciz(<OyunModulleriKarti />);
     expect(metinler(t)).toEqual(expect.arrayContaining(['GAME MODULES', 'The Dōjō is open. Train the reflex, keep the discipline.', 'DŌJŌ LIVE']));
@@ -249,6 +262,6 @@ describe('Game Modules (iOS GameModulesCard)', () => {
     expect(mockFx).toEqual(['his:light']);
     await dil('tr');
     t = await ciz(<OyunModulleriKarti />);
-    expect(metinler(t)).toEqual(expect.arrayContaining(['OYUN MODÜLLERİ', 'DŌJŌ açık. Refleksi çalıştır, disiplini koru.', 'DŌJŌ LIVE']));
+    expect(metinler(t)).toEqual(expect.arrayContaining(['OYUN MODÜLLERİ', 'DŌJŌ açık. Refleksi çalıştır, disiplini koru.', 'DŌJŌ CANLI']));
   });
 });

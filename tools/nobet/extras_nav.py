@@ -17,9 +17,10 @@ RN:
      `apiClient` / `fetch(` / `Math.random` 0
   E3 KAPI — Order: `available` + `me` + `orders` içinde `me.order` (yoksa `null`);
      Daily: `gorev` yoksa `null`; Games: `ev?.available === true` değilse `null` (sıfır iz)
-  E4 DİL — iOS'un kartlarda okuduğu 7 anahtar (ölü yedek dalı hariç) RN ilerleme tablosunda EN+TR BAYT BAYT
-     ve kartta okunur; iOS'ta sabit EN sözler (`EKSTRA_SOZ`) iOS kaynağında aynen var
-     (iOS paritesi: iki dilde aynı)
+  E4 DİL — iOS'un kartlarda okuduğu 17 anahtar (ölü yedek dalı hariç; iOS 163'ün taşıdığı 10'u
+     dahil: `orders.presence.*` · `purchase.orders.people.*` · `activity.gameModules.live` ·
+     `daily.card.syncing`) RN ilerleme tablosunda EN+TR BAYT BAYT ve kartta ya da `ekstra.ts`te
+     okunur; kalan sabit söz (`EKSTRA_SOZ`: "UTC") iOS kaynağında aynen var (iki dilde aynı)
   E5 DOKUNUŞ — Order → `orders` (`fx.his('light')` + `fx.eylem('select')`) · Daily →
      `dailyChallenge` (`fx.eylem('tab', 'light')`) · Games → `games` (`fx.his('light')`);
      iOS kaynağında `pushOrderHub` · `pushDailyChallenge` · `pushGamesHub`
@@ -29,7 +30,7 @@ RN:
   E7 ⓘ — bilgi aynası `ch` grubunu Server'dan okur, katalog `ch.activity.truemind/market/lfa`
      sayfalarını taşır
   E8 SIFIR YASASI — çarpan çipi yalnız `bonusMultiplier !== 1 && > 0`, altın yalnız `> 1`;
-     sayaç okunamazsa "SYNCING" ("—" değil); Order puanı 0 → "your first mark awaits"
+     sayaç okunamazsa `daily.card.syncing` ("—" değil); Order puanı 0 → `orders.presence.mine.zero`
 """
 import json
 import os
@@ -50,7 +51,11 @@ ILER = os.path.join(KOK, "src/sk/ekranlar/ilerleme")
 BILGI = os.path.join(KOK, "src/sk/bilgi")
 # `daily.card.title/body`: iOS kartında yalnız `challenge == nil` yedeği — kart o hâlde çizilmez (ölü dal), alınmaz.
 ANAHTARLAR = ("orders.youAre", "daily.op.title", "daily.op.short", "daily.ch.rewardScale", "etiket.enter",
-              "activity.gameModules", "activity.gameModules.sub")
+              "activity.gameModules", "activity.gameModules.sub",
+              # iOS Blok 163: kartların sabit EN sözleri tabloya taşındı (RN Blok 164b).
+              "orders.presence.line", "orders.presence.line.solo", "orders.presence.mine", "orders.presence.mine.zero",
+              "purchase.orders.people.bushido", "purchase.orders.people.tempest", "purchase.orders.people.tetsu",
+              "purchase.orders.people.none", "activity.gameModules.live", "daily.card.syncing")
 SATIR = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 I = "CryptoHighway/"
 
@@ -148,12 +153,13 @@ def main():
                 k.append(f"E4 iOS {d} `{a}` yok")
             elif rn_t[d].get(a) != ios_t[d][a]:
                 k.append(f"E4 RN {d}.json `{a}` iOS'tan farklı ya da yok")
-        if f"t('{a}'" not in kartlar:
-            k.append(f"E4 kartlar `{a}` okumuyor")
+        if f"t('{a}'" not in kartlar + hesap:
+            k.append(f"E4 kartlar (ya da `ekstra.ts`) `{a}` okumuyor")
     soz = re.search(r"export const EKSTRA_SOZ = \{([\s\S]*?)\} as const;", hesap)
     sozler = re.findall(r"'([^']+)'", soz.group(1)) if soz else []
-    if len(sozler) < 8:
-        k.append(f"E4 `EKSTRA_SOZ` iOS sabit sözleri eksik ({len(sozler)} < 8)")
+    # iOS 163'ten beri kartlarda tek sabit söz kalır: "UTC" (birim, iki dilde aynı).
+    if not sozler:
+        k.append("E4 `EKSTRA_SOZ` iOS sabit sözleri eksik (0)")
     for s in sozler:
         if s not in ios_kart:
             k.append(f"E4 `EKSTRA_SOZ` '{s}' iOS kartlarında yok (uydurma söz)")
@@ -201,9 +207,9 @@ def main():
         k.append("E8 çarpan çipi kapısı (`!== 1 && > 0`) yok")
     if not re.search(r"bonusMultiplier > 1", hesap):
         k.append("E8 altın yalnız `> 1` değil")
-    if daily and ("EKSTRA_SOZ.syncing" not in daily or "'—'" in daily):
+    if daily and ("t('daily.card.syncing')" not in daily or "'—'" in daily):
         k.append("E8 sayaç okunamazsa \"SYNCING\" değil")
-    if "points > 0" not in hesap or "EKSTRA_SOZ.ilkIz" not in hesap:
+    if "points > 0" not in hesap or "t('orders.presence.mine.zero')" not in hesap:
         k.append("E8 Order puanı 0'da ileri bakan cümle (`your first mark awaits`) yok")
     if k:
         for x in k:
