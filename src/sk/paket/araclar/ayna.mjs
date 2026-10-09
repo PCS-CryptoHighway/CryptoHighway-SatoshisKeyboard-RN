@@ -38,8 +38,10 @@ const DOGRULA = args.includes('--dogrula');
 // `SK_AYNA_IOS` (sk_piyasa / bilgi aynasıyla aynı ad, RN Blok 108): iOS dalı `sk`ye inmeden önce o worktree'nin
 // DOSYALARI okunur (`--ios` önce gelir). Açık istisna: iOS Blok 102 `sk`de olunca değişken verilmez.
 const IOS_KLASORU = deger('--ios') ?? process.env.SK_AYNA_IOS;
-const REF = deger('--ref') ?? 'origin/sk';
-const IOS_DEPO = resolve(KOK, '..', 'IOS');
+// `SK_AYNA_IOS` yoksa öteki nöbetler/üreteçlerle aynı filo env'i (Blok 158): kök `SK_IOS_KOK`,
+// ref `SK_IOS_REF` (`git show` — çalışma ağacı hangi dalda olursa olsun). İkisi de yoksa ../IOS @ origin/sk.
+const REF = deger('--ref') ?? process.env.SK_IOS_REF ?? 'origin/sk';
+const IOS_DEPO = process.env.SK_IOS_KOK ? resolve(KOK, process.env.SK_IOS_KOK) : resolve(KOK, '..', 'IOS');
 /** Server kaynağı (3) — değişirse bilerek değişir (DURUM satırıyla). */
 export const SERVER = {
   repo: process.env.SK_PAKET_SERVER_KOK ? resolve(KOK, process.env.SK_PAKET_SERVER_KOK) : resolve(KOK, '..', 'Server'),
