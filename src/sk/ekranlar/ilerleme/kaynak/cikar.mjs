@@ -94,7 +94,46 @@ export const ANAHTARLAR = [
   // Blok 144 — kahraman kartı: anıtın FIRST MARKS mührü + okunmamış seri pilinin sesi.
   'etiket.new',
   'sk.m3.durum.soruluyor',
+  // Blok 147 — Activity TRUE MIND kartı (iOS `TrueMindCard` + `TrueMind.voiceLine`).
+  'tme.floor.title',
+  'tme.floor.body',
+  'tme.day.toGo',
+  'tme.day.open',
+  'tme.base.line',
+  'tme.voice.league',
+  'tme.voice.slipping',
+  'tme.voice.score',
+  'tme.voice.toGo',
+  'tme.voice.dayOpen',
+  'tme.voice.debt',
+  'tme.voice.noDebt',
+  'tme.voice.closes',
+  // Blok 147 — Activity EQUIPMENT (iOS `ActivitySectionLabel` · `LFAEquipmentSection` ·
+  // `LFABadgeSection` · `BadgeStatus.BadgePassive.displayLabel` · `LFAGoldBonusu.satir`).
+  'activity.section.equipment',
+  'SEALED',
+  'lfa.equipment.complete',
+  'activity.badge.setBonus',
+  'activity.badge.equip3',
+  'activity.badge.incomplete',
+  'lfa.passive.state.active',
+  'lfa.passive.state.asleep',
+  'lfa.passive.level',
+  'lfa.passive.asleep.line',
+  'lfa.passive.badgeRule',
+  'lfa.gold.bonusLine',
+  'stat.APS_MASTER',
+  'stat.OMEGATSU_MASTER',
+  'stat.FIRE_MASTER',
+  'stat.ATACK_MASTER',
+  'stat.ULTIMATE_MASTER', // `LFAGame.pasifAdi` geri düşüşü (pasif eşyanın adı listede yoksa)
 ];
+/**
+ * TR değeri proje ad taramasının (CLAUDE.md §6) sözcüklerinden biriyle aynı Türkçe
+ * ortak sözcüğü taşıyan anahtarlar (Blok 147): TR tabloya YAZILMAZ (commit kuralı),
+ * `ham()` EN'e düşer. Nöbet `truemind_ekipman` iOS TR değerinin sha256'sını tutar.
+ */
+export const AD_CAKISMASI_TR = ['tme.voice.score'];
 /**
  * iOS `Localizable.stringsdict` çoğulları (Blok 144, kahraman kartı). RN tablosunda
  * `anahtar#one` · `anahtar#other` olarak DÜZLENİR: değişken jetonu (`%1$#@relics@`)
@@ -168,6 +207,7 @@ export const dilUret = dil => {
   const tally = stringsCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Tally.strings`).toString('utf8'));
   const cikti = {};
   for (const [k, v] of Object.entries(lokal)) {
+    if (dil === 'tr' && AD_CAKISMASI_TR.includes(k)) continue;
     if (ONEKLER.some(o => k.startsWith(o)) || ANAHTARLAR.includes(k)) cikti[k] = v;
   }
   for (const [k, v] of Object.entries(tally)) {
