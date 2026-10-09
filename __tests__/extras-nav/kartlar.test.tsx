@@ -104,7 +104,7 @@ const STANDINGS = (o: Record<string, unknown> = {}) => ({
 
 describe('Order Presence (iOS OrderPresenceCard)', () => {
   it('sıfır iz: okunmadı · kapalı · Order yok · Order sıralamada yok', async () => {
-    for (const s of [undefined, { available: false }, STANDINGS({ me: null }), STANDINGS({ me: { order: 'NONE', points: 1, rank: null } })]) {
+    for (const s of [undefined, { available: false }, STANDINGS({ available: false }), STANDINGS({ me: null }), STANDINGS({ me: { order: 'NONE', points: 1, rank: null } })]) {
       mockStandings = s;
       const t = await ciz(<OrderVarligiKarti />);
       expect(t.toJSON()).toBeNull();
