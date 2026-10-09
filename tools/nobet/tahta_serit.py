@@ -46,7 +46,7 @@ MASA = os.path.dirname(KOK)
 IOS_KOK = os.environ.get("SK_TAHTA_IOS_KOK") or os.path.join(MASA, "IOS")
 IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "93907ef7"
 SRV_KOK = os.environ.get("SK_TAHTA_SERVER_KOK") or os.path.join(MASA, "Server")
-SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "4636f503"
+SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "da66ca27"
 
 IOS_TAHTA_SERVIS = "CryptoHighway/SK/Servis/SKKulvarTahtasiServisi.swift"
 IOS_KESIM_SERVIS = "CryptoHighway/SK/Servis/SKKesimKayitlariServisi.swift"

@@ -25,7 +25,7 @@ const MASA = resolve(KOK, '..');
 
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
-  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: '4636f503' },
+  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: 'da66ca27' },
   ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: '93907ef7' },
 };
 /** Server grubu → iOS anahtar öneki. */

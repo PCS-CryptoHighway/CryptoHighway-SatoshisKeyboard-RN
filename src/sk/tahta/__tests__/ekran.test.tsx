@@ -226,7 +226,7 @@ describe('WINNER RECORDS satırı + kesim kartı (`GET /sk/cutoff/history`)', ()
   it('TR: başlık, toplamlar, satır kaydın sayılarından', async () => {
     mockDil.language = 'tr';
     const r = await ciz();
-    expect(metin(r, 'sk-tahta-sirada')).toBe('2 SIRADA');
+    expect(metin(r, 'sk-tahta-sirada')).toBe('2 SIRALANDI');
     expect(metin(r, 'sk-tahta-kayitlar')).toBe('· KAZANAN KAYITLARI HER KESİMDEN SONRA AÇILIR');
     expect(metin(r, 'sk-kesim-baslik')).toBe('KESİM ÖDÜLLERİ');
     expect(metin(r, 'sk-kesim-toplam-keys')).toBe('120,4800 KEYS');

@@ -10,6 +10,7 @@ import {
   kesimOzeti,
   kesimSatiri,
   katilmaIpucu,
+  kulvarEtiketi,
   kulvarCozumu,
   kulvarDegeri,
   kulvarDonemli,
@@ -73,6 +74,13 @@ describe('kulvar · grup · dönem (web `Leaderboards.tsx` LANES · iOS `SKTahta
     expect(katilmaIpucu('team')).toBeNull();
     mockDil.language = 'tr';
     expect(katilmaIpucu('play')).toBe("Burada görünmek için Fun'da işlem yap.");
+  });
+
+  it('Fun kulvarının adı (Server Blok 127, DENETIM A #7): TR "Kripto piyasası" (kesimKayit kardeşi), EN değişmedi', () => {
+    mockDil.language = 'tr';
+    expect(kulvarEtiketi('play')).toBe('Kripto piyasası');
+    mockDil.language = 'en';
+    expect(kulvarEtiketi('play')).toBe('Cryptomarket');
   });
 });
 
@@ -163,7 +171,12 @@ describe('hâl ve sayaç metinleri', () => {
     expect(tahtaHalMetni({ tur: 'kapali' })).toBe('BU SUNUCUDA AÇIK DEĞİL');
     expect(kesimHalMetni({ tur: 'soruluyor' })).toBe('BAĞLANIYOR…');
     expect(kesimHalMetni({ tur: 'kayitlar', kayitlar: [] })).toBeNull();
-    expect(siradaMetni(1234, 'tr')).toBe('1.234 SIRADA');
+    // Server Blok 127 (da66ca27, DENETIM A #20): "{{p1}} SIRALANDI"; sayı RN hane biçimleyicisiyle (TR nokta binlik).
+    expect(siradaMetni(1234, 'tr')).toBe('1.234 SIRALANDI');
+    expect(siradaMetni(1, 'tr')).toBe('1 SIRALANDI');
+    expect(siradaMetni(1234567, 'tr')).toBe('1.234.567 SIRALANDI');
+    mockDil.language = 'en';
+    expect(siradaMetni(1234, 'en')).toBe('1,234 RANKED');
   });
 
   it('kesime sayaç (iOS `Text(timerInterval:)`): saat varsa H:MM:SS, yoksa M:SS', () => {
