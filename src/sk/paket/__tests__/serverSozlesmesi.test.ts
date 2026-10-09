@@ -189,11 +189,19 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     // `keysKapali()`: önek + `keysKaynakSatiri(false)` — istemci yedeği aynı birleştirme (dil.ts `hataMetni`).
     expect(servis).toContain(`en: \`${HATA_METNI.paraKapali[1]} \${kaynak.en}\``);
     expect(servis).toMatch(/const kaynak = keysKaynakSatiri\(false\)/);
-    // Hata ara katmanı `details` YAZMIYOR (iOS DURUM bulgusu): TR cümle bugün istemci kopyasından.
-    // Server `details` yazmaya başlarsa bu satır kırılır ve istemci zaten `details.tr`yi okur.
+    // Hata gövdesinde `details`: Server 136 (KARAR 85) öncesi hiç YAZILMAZ — TR cümle istemci
+    // kopyasından; 136'dan beri YALNIZ hatanın kendisi istemciye açıksa yazılır ve
+    // PACK_CURRENCY_CLOSED `oyuncuHatasi` ile açık doğar (`details.en/tr`). İstemci iki hâlde de
+    // aynı sırayla okur (`details.en` ?? `message`, `details.tr` ?? kopya — `sozlesme.ts`).
     const hataGovdesi = serverDosya('src/core/middlewares/error.ts');
     const json = hataGovdesi.slice(hataGovdesi.indexOf('res.status(httpError.statusCode).json('));
-    expect(json.slice(0, json.indexOf('});'))).not.toContain('details');
+    const govdeJson = json.slice(0, json.indexOf('});'));
+    if (govdeJson.includes('details')) {
+      expect(govdeJson).toContain('httpError.istemciyeAcik && httpError.details ? { details: httpError.details } : {}');
+      expect(servis).toMatch(/return oyuncuHatasi\(409, 'PACK_CURRENCY_CLOSED', \{ currency: 'keys' \}, metin\)/);
+    } else {
+      expect(govdeJson).not.toContain('details');
+    }
   });
 });
 
