@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""THE TALLY a11y mutasyon koşusu (RN-tally-a11y, Blok 130; + KARAR 87 R1–R6, Blok 138; elle koşulur, nöbet değil).
+"""THE TALLY a11y mutasyon koşusu (RN-tally-a11y, Blok 130; + KARAR 87 R1–R6, Blok 138; + KARAR 87 (e) E1–E8, Blok 157; elle koşulur, nöbet değil).
 
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
@@ -7,6 +7,7 @@ vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `nobet` = `tools/nobet/tally_a11y.py` (`SK_IOS_KOK`/`SK_IOS_REF` ortamdan; Blok 138'den beri iOS 61efb4c0)
   `jest`  = `src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx`
   `ek`    = `tools/nobet/tr_sayi_eki.py` (S7 kapı)
+  `uretec` = `node src/sk/ekranlar/ilerleme/kaynak/cikar.mjs --dogrula` (iOS stringsdict düzlemesi)
 Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
 """
 import os
@@ -23,7 +24,10 @@ DENETCI = {
     "nobet": ["python3", "tools/nobet/tally_a11y.py"],
     "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx"],
     "ek": ["python3", "tools/nobet/tr_sayi_eki.py"],
+    "uretec": ["node", "src/sk/ekranlar/ilerleme/kaynak/cikar.mjs", "--dogrula"],
 }
+URETEC = "src/sk/ekranlar/ilerleme/kaynak/cikar.mjs"
+OZET = '<View testID="tally-ozet" accessible accessibilityLabel={sesli} accessibilityHint={t(\'tally.channel\')} style={stiller.satir}>'
 NJ = ("nobet", "jest")
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
@@ -51,14 +55,27 @@ M = [
     # KARAR 87 (Blok 138 ← iOS 132) — önce özet, ayrıntı istenince
     ("R1 hat kabı yine odak (çocukları yutar)", SERIT, '<View testID="tally-hat" style={stiller.gap8}>',
      '<View testID="tally-hat" accessible style={stiller.gap8}>', NJ),
-    ("R2 özet düşer (üst satır odak değil)", SERIT, '<View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>',
-     '<View testID="tally-ozet" style={stiller.satir}>', NJ),
+    ("R2 özet düşer (üst satır odak değil)", SERIT, OZET,
+     '<View testID="tally-ozet" accessibilityHint={t(\'tally.channel\')} style={stiller.satir}>', NJ),
     ("R3 özet kaba taşınır (iki öğe)", SERIT, '<View testID="tally-hat" style={stiller.gap8}>',
      '<View testID="tally-hat" accessibilityLabel={sesli} style={stiller.gap8}>', NJ),
     ("R4 tekrar satırı TalkBack'e açılır", SERIT, "              importantForAccessibility=\"no-hide-descendants\"\n", "", NJ),
     ("R5 tekrar satırı VoiceOver'a açılır", SERIT, "              accessibilityElementsHidden\n", "", NJ),
-    ("R6 özet öğesi kaybolur (kimlik + odak)", SERIT, '<View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>',
+    ("R6 özet öğesi kaybolur (kimlik + odak)", SERIT, OZET,
      '<View testID="tally-ust" style={stiller.satir}>', NJ),
+    # KARAR 87 (e) (Blok 157 ← iOS 143) — özet yalnız karar bilgisi
+    ("E1 \"düğüm N / 8\" özete döner", SERIT, "? t('tally.a11y.line', vurus, sonrakiSesi)",
+     "? t('tally.a11y.line', vurus, `${TallyHatti.ulasilan(vurus)} / ${TallyHatti.sayi}, ${sonrakiSesi}`)", NJ),
+    ("E2 0 nişanda yan cümle kurulur", SERIT, "const sesli = bekleyen.length === 0", "const sesli = bekleyen.length < 0", NJ),
+    ("E3 kanal ipucu kalkar", SERIT, OZET, OZET.replace(" accessibilityHint={t('tally.channel')}", ""), NJ),
+    ("E4 kanal özete yazılır", SERIT, OZET,
+     OZET.replace("accessibilityLabel={sesli} accessibilityHint={t('tally.channel')}", "accessibilityLabel={sesli + '. ' + t('tally.channel')}"), NJ),
+    ("E5 EN tekil düşer", EN, '"tally.a11y.pending#one": "%d sigil waiting"', '"tally.a11y.pending#one": "%d sigils waiting"', NJ),
+    ("E6 TR çoğul EN kopyası", TR, '"tally.a11y.pending#other": "%d nişan bekliyor"', '"tally.a11y.pending#other": "%d sigils waiting"', NJ),
+    ("E7 çoğul kapısı yerine düz biçim", SERIT, "cogul('tally.a11y.pending', bekleyen.length)",
+     "t('tally.a11y.pending#other', bekleyen.length)", NJ),
+    ("E8 üreteç Tally çoğulunu okumaz", URETEC, "export const TALLY_COGULLAR = ['tally.a11y.pending'];",
+     "export const TALLY_COGULLAR = [];", ("uretec",)),
 ]
 
 

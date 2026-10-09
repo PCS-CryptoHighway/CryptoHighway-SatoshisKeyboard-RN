@@ -1,0 +1,23 @@
+# uyanis_tek_kaynak mutasyon karnesi — Blok 157 (iOS 72a330b9, env IOS-klavye-150)
+U1a sonuç cümlesi uyanış literaline döner: öldü (nobet=1, jest=1)
+U1b yön sözü uyanış literaline döner: öldü (nobet=1, jest=1)
+U2a havuz satırı sabit söz: öldü (nobet=1)
+U2b TR katalog sözü iOS'tan kayar: öldü (nobet=1, jest=1, ayna=1)
+U2c küçük taraf cümlesi düşer: öldü (jest=1)
+U3a bağlı hesap (linked) ad almaz: öldü (nobet=1, jest=1)
+U3b ad kırpılmaz: öldü (nobet=1, jest=1)
+U3c satır hep YOU/SEN: öldü (nobet=1, jest=1)
+U3d boş ad yedeğe düşmez: öldü (jest=1)
+U3e misafir de ad görür: öldü (nobet=1, jest=1)
+U3f TR yedek eski söz: öldü (nobet=1, jest=1, ayna=1)
+U4 başlık sabit 24 saat: öldü (nobet=1)
+U6a çoğul kapısı tekili seçmez: öldü (jest=1)
+U6b sayaç düz biçime döner: öldü (nobet=1, jest=1)
+U6c EN tekil satırı iOS'tan kayar: öldü (nobet=1, jest=1, ayna=1)
+A1 ayna katalog sözünü almaz: öldü (ayna=1)
+A2 ayna çoğulu almaz: öldü (ayna=1)
+Y1 kendiAdi yüklemi eşdeğer yazım: yeşil kaldı ✓
+Y2 yön sözü eşdeğer dal: yeşil kaldı ✓
+
+TUTTU 19/19 · geçersiz 0
+ağaç: temiz

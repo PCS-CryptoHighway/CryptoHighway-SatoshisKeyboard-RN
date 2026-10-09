@@ -1,3 +1,4 @@
+# tally_a11y mutasyon karnesi — Blok 157 (iOS 72a330b9, env IOS-klavye-150)
 K1 düğüm etiketi düşer: öldü (nobet=1, jest=1)
 K2 düğüm erişilebilir değil: öldü (nobet=1, jest=1)
 K3 düğüm rolü düşer: öldü (nobet=1, jest=1)
@@ -16,7 +17,14 @@ R3 özet kaba taşınır (iki öğe): öldü (nobet=1, jest=1)
 R4 tekrar satırı TalkBack'e açılır: öldü (nobet=1, jest=1)
 R5 tekrar satırı VoiceOver'a açılır: öldü (nobet=1, jest=1)
 R6 özet öğesi kaybolur (kimlik + odak): öldü (nobet=1, jest=1)
+E1 "düğüm N / 8" özete döner: öldü (nobet=1, jest=1)
+E2 0 nişanda yan cümle kurulur: öldü (nobet=1, jest=1)
+E3 kanal ipucu kalkar: öldü (nobet=1, jest=1)
+E4 kanal özete yazılır: öldü (nobet=1, jest=1)
+E5 EN tekil düşer: öldü (nobet=1, jest=1)
+E6 TR çoğul EN kopyası: öldü (nobet=1, jest=1)
+E7 çoğul kapısı yerine düz biçim: öldü (nobet=1, jest=1)
+E8 üreteç Tally çoğulunu okumaz: öldü (uretec=1)
 
-TUTTU 18/18 · geçersiz 0
+TUTTU 26/26 · geçersiz 0
 ağaç: temiz
-(iOS 61efb4c0, Blok 138 — R1–R6 KARAR 87)
