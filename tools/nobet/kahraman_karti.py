@@ -208,12 +208,16 @@ def main():
     pushlar = sorted(set(re.findall(r"router\.push(\w+)\(", kart_ios)))
     if len(pushlar) < 5:
         hatalar.append(f"H5 VAKUM: iOS kartında {len(pushlar)} push (beklenen ≥ 5)")
+    # Kart yolu ya doğrudan `yolYurut('<yol>'` ile ya da gövdesi `yolYurut(` çağıran tek
+    # sarmalayıcıyla (`const dokun = (yol: SkYol) => { … yolYurut(yol, … }`) yürütür.
+    sarmalayici = re.search(r"const (\w+) = \(yol: SkYol\) => \{[^}]*\byolYurut\(yol\b", kart)
+    cagri = rf"(?:yolYurut{'|' + sarmalayici.group(1) if sarmalayici else ''})\('{{yol}}'"
     for p in pushlar:
         yol = push_yol.get(p)
         if yol is None:
             hatalar.append(f"H5 iOS push{p}: SKYol eşlemesi yok")
-        elif f"yolYurut('{yol}'" not in kart:
-            hatalar.append(f"H5 {KART}: yolYurut('{yol}' yok (iOS push{p})")
+        elif not re.search(cagri.replace("{yol}", re.escape(yol)), kart):
+            hatalar.append(f"H5 {KART}: '{yol}' yolYurut'a gitmiyor (iOS push{p})")
 
     # H6 — ZERO LAW + okunamayan sıfır.
     for soz in ("notYet", "unknownTight", "dayOne"):

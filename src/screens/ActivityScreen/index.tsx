@@ -27,6 +27,7 @@ import { SlashFXContainer } from '../../components/LFA/SlashFX';
 import QuestStrip from './components/QuestStrip';
 import { QUEST_CIPASI } from '../../store/questStore';
 import GunlukDonusKarti from './components/GunlukDonusKarti';
+import KahramanKarti from './components/KahramanKarti';
 
 const ActivityScreen: React.FC = () => {
   const r = useRenk();
@@ -102,6 +103,9 @@ const ActivityScreen: React.FC = () => {
       >
         <Spacer height={verticalScale(16)} />
         <AccountInfo />
+        {/* KAHRAMAN KARTI (iOS `CharacterHeroCard`, Blok 144) — Activity'nin kalbi: iOS
+            Classic sade sırasında ilk kart (True Position'dan önce); üst boşluk kartın içinde. */}
+        <KahramanKarti />
         <Spacer height={verticalScale(36)} />
         <PnlStats />
         <Spacer height={verticalScale(12)} />

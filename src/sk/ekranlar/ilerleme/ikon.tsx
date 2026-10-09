@@ -74,6 +74,8 @@ const GLIFLER: Record<string, Parca[]> = {
   'shield.lefthalf.filled': [C('M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z', 1.6), D('M12 2v20c-4.6-1.8-8-6-8-11V5z')],
   'shield.fill': [D('M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z')],
   'diamond.fill': [D('M12 2l9 10-9 10-9-10z')],
+  // ── Activity kahraman kartı anıtı (Blok 144; iOS `Deed` "chains" runu) ──
+  link: [C('M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7l-1.1 1.1M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.1-1.1', 2)],
   'circle.grid.cross.fill': [{ daire: [12, 5, 3] }, { daire: [5, 12, 3] }, { daire: [19, 12, 3] }, { daire: [12, 19, 3] }, { daire: [12, 12, 2.2] }],
   'star.fill': [D('M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1-5.4-4.9 7.2-.8z')],
   'star.circle.fill': [OYUK('M12 6l1.7 3.8 4.1.4-3.1 2.8.9 4.1L12 15l-3.6 2.1.9-4.1-3.1-2.8 4.1-.4z')],
