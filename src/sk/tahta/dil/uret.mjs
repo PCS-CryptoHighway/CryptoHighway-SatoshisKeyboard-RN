@@ -3,8 +3,9 @@
  * BOARDS DİL tablosu (Blok 110) — Server i18n evinden düz JSON'a. Elle düzenlenmez.
  *
  * Kaynak SALT OKUNUR, SABİT commit'ten (`git show`, terminal `araclar/ayna.mjs` deseni):
- *   · Server Blok 104 `sk-i18n-boards` 4636f503: `src/content/sk/i18n/{en,tr}/{boards,kesimKayit}.json`
- *     (31 + 25 anahtar; TR'si KARAR 81 `i18n.onaysiz.tr` defterinde — tüketici TR'yi gösterir)
+ *   · Server Blok 127 `sk-tr-onay-124` da66ca27 (Blok 133; önce Blok 104 4636f503):
+ *     `src/content/sk/i18n/{en,tr}/{boards,kesimKayit}.json` (31 + 25 anahtar; 104 → 127 farkı yalnız TR
+ *     `boards:kulvar.play` "Kripto piyasası" + `boards:sirada` "{{p1}} SIRALANDI", KARAR 81 c onayı)
  *   · iOS 93907ef7 (`IOS-ayna-104`): aynı 56 anahtarın `Localizable.strings` satırı — `--dogrula`
  *     tablonun iOS ile de bayt bayt eş olduğunu ölçer.
  * Anahtar adı iOS'unki (`sk.boards.*` · `sk.kesimKayit.*`); yer tutucu iOS biçimi (Server `{{pN}}` →
@@ -28,16 +29,23 @@ export const KAYNAK = {
   server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: 'da66ca27' },
   ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: '93907ef7' },
 };
+/**
+ * iOS GECİKMESİ (Blok 133, kendiliğinden kapanır): Server 127 iki TR satırını değiştirdi, iOS aynası
+ * (`ayna.py --i18n` ← 127) henüz commit'li değil. Bu anahtarlarda iOS ref'i Server'ın ÖNCEKİ ref'inin
+ * değerini taşımalı (başka bir fark 🔴); RN tablosu yeni Server'ı. iOS yetişince (iOS = tablo) istisna
+ * bayattır → 🔴, buradan silinir. Nöbet `tahta_serit` B6 aynı listeyi okur.
+ */
+export const IOS_GECIKME = { onceki: '4636f503', tr: ['sk.boards.kulvar.play', 'sk.boards.sirada'] };
 /** Server grubu → iOS anahtar öneki. */
 export const GRUPLAR = { boards: 'sk.boards.', kesimKayit: 'sk.kesimKayit.' };
 
 const DOGRULA = process.argv.includes('--dogrula');
 
-const goster = (k, yol) => {
+const goster = (k, yol, ref = k.ref) => {
   try {
-    return execFileSync('git', ['-C', k.repo, 'show', `${k.ref}:${yol}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    return execFileSync('git', ['-C', k.repo, 'show', `${ref}:${yol}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch {
-    console.error(`⚪ ölçülemedi: ${k.repo} ${k.ref}:${yol} okunamadı`);
+    console.error(`⚪ ölçülemedi: ${k.repo} ${ref}:${yol} okunamadı`);
     process.exit(2);
   }
 };
@@ -48,10 +56,10 @@ export const iosBicimi = deger => {
   return yerler.size <= 1 ? deger.replace(/\{\{p\d+\}\}/g, '%@') : deger.replace(/\{\{p(\d+)\}\}/g, (_, n) => `%${n}$@`);
 };
 
-const tablo = dil => {
+const tablo = (dil, ref = KAYNAK.server.ref) => {
   const t = {};
   for (const [grup, onek] of Object.entries(GRUPLAR)) {
-    const json = JSON.parse(goster(KAYNAK.server, `src/content/sk/i18n/${dil}/${grup}.json`));
+    const json = JSON.parse(goster(KAYNAK.server, `src/content/sk/i18n/${dil}/${grup}.json`, ref));
     for (const [k, v] of Object.entries(json)) t[onek + k] = iosBicimi(v);
   }
   return Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
@@ -77,9 +85,16 @@ for (const dil of ['en', 'tr']) {
       kod = 1;
     }
     const ios = iosTablosu(dil);
-    const fark = Object.keys(t).filter(k => ios[k] !== t[k]);
+    const gecikme = IOS_GECIKME[dil] ?? [];
+    const onceki = gecikme.length ? tablo(dil, IOS_GECIKME.onceki) : {};
+    const fark = Object.keys(t).filter(k => ios[k] !== t[k] && !(gecikme.includes(k) && ios[k] === onceki[k]));
     if (fark.length) {
       console.error(`🔴 ${dil}: iOS ${KAYNAK.ios.ref} ile ${fark.length} anahtar farklı: ${fark.join(', ')}`);
+      kod = 1;
+    }
+    const bayat = gecikme.filter(k => ios[k] === t[k] || !(k in t));
+    if (bayat.length) {
+      console.error(`🔴 ${dil}: iOS gecikmesi bayat (iOS yetişti ya da anahtar yok): ${bayat.join(', ')} — IOS_GECIKME'den sil`);
       kod = 1;
     }
   } else {
@@ -87,5 +102,9 @@ for (const dil of ['en', 'tr']) {
     console.log(`yazıldı: ${dil}.json (${Object.keys(t).length} anahtar)`);
   }
 }
-if (DOGRULA && kod === 0) console.log(`🟢 BOARDS dili Server ${KAYNAK.server.ref} = iOS ${KAYNAK.ios.ref} (56 anahtar × 2 dil)`);
+if (DOGRULA && kod === 0) {
+  const g = IOS_GECIKME.tr.length;
+  console.log(`🟢 BOARDS dili Server ${KAYNAK.server.ref} = iOS ${KAYNAK.ios.ref} (56 anahtar × 2 dil` +
+    (g ? `; iOS gecikmesi ${g} TR anahtar = Server ${IOS_GECIKME.onceki} değeri, iOS 127 aynası bekleniyor)` : ')'));
+}
 process.exit(kod);

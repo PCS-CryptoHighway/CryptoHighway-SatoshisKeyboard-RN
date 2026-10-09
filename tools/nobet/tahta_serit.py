@@ -22,7 +22,8 @@ kural adı; değer basılmaz):
      (KEYS · H2O · gold, hepsi 0 → `odulYok`); WINNER RECORDS satırı yalnız son kayıt varken VE iki Craft
      kulvarında; kart tablonun ALTINDA, son 6 kayıt.
   B6 DİL — `src/sk/tahta/dil/{en,tr}.json` = Server ref `boards` + `kesimKayit` (`{{pN}}` → iOS biçimi) =
-     iOS ref `Localizable.strings` (56 anahtar × 2); ekranın okuduğu her anahtar tabloda (ortak üç anahtar
+     iOS ref `Localizable.strings` (56 anahtar × 2; Blok 133: Server 127'nin değiştirdiği 2 TR anahtarda iOS
+     ÖNCEKİ Server ref'inin değerini taşıyabilir — `IOS_GECIKME`, iOS yetişince bayat 🔴, `uret.mjs` ile aynı liste); ekranın okuduğu her anahtar tabloda (ortak üç anahtar
      kabuk/terminal tablosundan); TR değerlerinde pano · tahta · kurul · sıralama · leaderboard · şerit 0
      (KARAR 59 n/o: board = tablo).
   B7 YOL + YENİLEME — `skBoards` grup kaydıyla gerçek ekrana açılır (`ekranlar/tahta/rotalar.ts`,
@@ -30,7 +31,7 @@ kural adı; değer basılmaz):
   B8 ELLE METİN 0 — üç ekran dosyasında JSX metin literali yok.
 
 Kaynak: `git -C <SK_TAHTA_IOS_KOK|../IOS> show <SK_TAHTA_IOS_REF|93907ef7>:…` ·
-`git -C <SK_TAHTA_SERVER_KOK|../Server> show <SK_TAHTA_SERVER_REF|4636f503>:…`; okunamazsa ⚪ ölçülemedi.
+`git -C <SK_TAHTA_SERVER_KOK|../Server> show <SK_TAHTA_SERVER_REF|da66ca27>:…` (Blok 133; önce 4636f503); okunamazsa ⚪ ölçülemedi.
 """
 import json
 import os
@@ -58,6 +59,10 @@ SRV_ROTA = "src/features/sk-kesim/kesim.route.ts"
 SRV_SERVIS = "src/features/sk-kesim/kesim.service.ts"
 SRV_DIL = "src/content/sk/i18n/{dil}/{grup}.json"
 SRV_GRUPLAR = {"boards": "sk.boards.", "kesimKayit": "sk.kesimKayit."}
+# Blok 133: Server 127 iki TR satırını değiştirdi, iOS aynası henüz yok → iOS bu anahtarlarda ÖNCEKİ Server
+# ref'inin değerini taşır (başka değer 🔴); iOS yetişince istisna bayat 🔴. Liste `dil/uret.mjs` IOS_GECIKME ile aynı olmalı.
+IOS_GECIKME_ONCEKI = "4636f503"
+IOS_GECIKME_TR = ["sk.boards.kulvar.play", "sk.boards.sirada"]
 
 DIZIN = "src/sk/tahta"
 TIPLER = f"{DIZIN}/tipler.ts"
@@ -248,15 +253,26 @@ for dil in ("en", "tr"):
         for k, v in json.loads(goster(SRV_KOK, SRV_REF, SRV_DIL.format(dil=dil, grup=grup), "Server")).items():
             beklenen[onek + k] = ios_bicimi(v)
     kural(len(beklenen) == 56, f"B6-{dil}-server-56", SRV_DIL.format(dil=dil, grup="*"))
+    gecikme = IOS_GECIKME_TR if dil == "tr" else []
+    onceki = {}
+    for grup, onek in SRV_GRUPLAR.items():
+        if gecikme:
+            for k, v in json.loads(goster(SRV_KOK, IOS_GECIKME_ONCEKI, SRV_DIL.format(dil=dil, grup=grup), "Server")).items():
+                onceki[onek + k] = ios_bicimi(v)
     kural(sorted(tablo) == sorted(beklenen), f"B6-{dil}-anahtar-kumesi", f"{DIZIN}/dil/{dil}.json")
     for k, v in beklenen.items():
         kural(tablo.get(k) == v, f"B6-{dil}-{k}-server", f"{DIZIN}/dil/{dil}.json")
-        kural(ist.get(k) == v, f"B6-{dil}-{k}-iOS", IOS_DIL[dil])
+        kural(ist.get(k) == v or (k in gecikme and ist.get(k) == onceki.get(k)), f"B6-{dil}-{k}-iOS", IOS_DIL[dil])
+    for k in gecikme:
+        kural(k in beklenen and ist.get(k) != beklenen[k], f"B6-{dil}-{k}-iOS-gecikmesi-bayat", IOS_DIL[dil])
     anahtarlar[dil] = tablo
     if dil == "tr":
         for k, v in tablo.items():
             for yasak in YASAK_TR:
                 kural(yasak not in v.replace("I", "ı").replace("İ", "i").lower(), f"B6-tr-yasak-{k}", f"{DIZIN}/dil/tr.json")
+m_gec = re.search(r"IOS_GECIKME = \{ onceki: '(\w+)', tr: \[([^\]]*)\] \}", metinler[DIL_URET])
+kural(m_gec and m_gec.group(1) == IOS_GECIKME_ONCEKI and re.findall(r"'([\w.]+)'", m_gec.group(2)) == IOS_GECIKME_TR,
+      "B6-gecikme-listesi-uret-ile-ayni", DIL_URET)
 okunan = set(re.findall(r"\btahtaTf?\('([\w.]+)'", tum_src)) | set(re.findall(r"\b(?:skT|tT)\('([\w.]+)'", tum_src))
 for k in sorted(okunan):
     kural(k in anahtarlar.get("en", {}) or k in ORTAK_ANAHTAR, f"B6-okunan-{k}", DIZIN)
