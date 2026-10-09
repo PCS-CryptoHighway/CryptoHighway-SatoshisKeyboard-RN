@@ -82,8 +82,11 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
         </Yazi>
       ) : (
         <>
-          <View accessible accessibilityLabel={sesli} style={stiller.gap8}>
-            <View style={stiller.satir}>
+          {/* KARAR 87 (iOS 132 `hatBlogu`) — önce özet, ayrıntı istenince: kap kendisi odak
+              DEĞİL (Android'de `accessible` ebeveyn çocukları yutar); ilk odak üst satırın
+              özeti, sonra sekiz düğüm kendi etiketiyle; "düğüm N / 8" özetin tekrarı → gizli. */}
+          <View testID="tally-hat" style={stiller.gap8}>
+            <View testID="tally-ozet" accessible accessibilityLabel={sesli} style={stiller.satir}>
               <Text testID="tally-sayi" style={[mono(13, '900'), stiller.letterSpacing15Flex1, { color: metin }]}>
                 {t('tally.count', vurus)}
               </Text>
@@ -123,7 +126,15 @@ export const TallySeridi: React.FC<{ defter?: TallyDefteri; okunuyor: boolean; c
                 );
               })}
             </View>
-            <Yazi rol="satir" renk={ikincil}>{t('tally.knot', TallyHatti.ulasilan(vurus), TallyHatti.sayi)}</Yazi>
+            <Yazi
+              testID="tally-dugum-satiri"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              rol="satir"
+              renk={ikincil}
+            >
+              {t('tally.knot', TallyHatti.ulasilan(vurus), TallyHatti.sayi)}
+            </Yazi>
           </View>
           {!tutarli ? (
             <Text testID="tally-toplam-notu" style={[inter(11, 'regular'), { color: ikincil }]}>
