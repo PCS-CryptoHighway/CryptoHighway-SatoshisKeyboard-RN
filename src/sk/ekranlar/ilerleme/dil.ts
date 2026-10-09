@@ -44,5 +44,13 @@ export const ham = (anahtar: string): string =>
 export const t = (anahtar: string, ...degerler: Array<string | number>): string =>
   degerler.length ? bicimle(ham(anahtar), degerler) : ham(anahtar);
 
+/**
+ * iOS `AppLocale.plural(anahtar, n, değerler…)` — stringsdict çoğulu (`kaynak/cikar.mjs`
+ * `COGULLAR`, tabloda `anahtar#one` · `anahtar#other`). Kategori EN ve TR CLDR kuralı:
+ * n === 1 → one, gerisi other. `n` biçimin ilk değeridir (iOS'ta da öyle).
+ */
+export const cogul = (anahtar: string, n: number, ...degerler: Array<string | number>): string =>
+  bicimle(ham(`${anahtar}#${n === 1 ? 'one' : 'other'}`), [n, ...degerler]);
+
 /** Tablonun ham hâli (test). */
 export const DIL_TABLOSU = TABLO;

@@ -51,6 +51,11 @@ export const ONEKLER = [
   'ach.', // başarım kataloğu (22 × ad+açıklama) + ızgara
   'rewards.', // Rewards
   'lfa.mode.', // LFA mod kartı + seçici
+  // Blok 144 — Activity kahraman kartı (iOS `CharacterHeroCard`): rütbe · unvan sicili · anıt · loadout.
+  'hero.',
+  'chronicle.',
+  'activity.hero.',
+  'identity.loadout.',
 ];
 /** Önekle gelmeyen tek tek anahtarlar. */
 export const ANAHTARLAR = [
@@ -86,7 +91,17 @@ export const ANAHTARLAR = [
   'a11y.relics.zero',
   'a11y.target.of',
   'a11y.target.zero',
+  // Blok 144 — kahraman kartı: anıtın FIRST MARKS mührü + okunmamış seri pilinin sesi.
+  'etiket.new',
+  'sk.m3.durum.soruluyor',
 ];
+/**
+ * iOS `Localizable.stringsdict` çoğulları (Blok 144, kahraman kartı). RN tablosunda
+ * `anahtar#one` · `anahtar#other` olarak DÜZLENİR: değişken jetonu (`%1$#@relics@`)
+ * kategorinin iç metniyle değişir, içteki `%d` jetonun konumunu alır (`%1$d`).
+ * Seçim `dil.ts` `cogul()`: n === 1 → one, gerisi other (EN ve TR CLDR kuralı).
+ */
+export const COGULLAR = ['relic.bridge', 'hero.streak.unit'];
 
 const iosVarMi = () => existsSync(resolve(IOS, '.git'));
 
@@ -101,6 +116,51 @@ const stringsCoz = metin => {
   return tablo;
 };
 
+/** Asgari plist okuyucu: yalnız `<dict>` · `<key>` · `<string>` (stringsdict'in kullandığı). */
+export const plistCoz = metin => {
+  const jetonlar = [...metin.matchAll(/<(\/?)(dict|key|string)>|<string\/>/g)];
+  let i = 0;
+  const kacis = x => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const icerik = j => kacis(metin.slice(j.index + j[0].length, jetonlar[i].index));
+  const deger = () => {
+    const j = jetonlar[i++];
+    if (j[0] === '<string/>') return '';
+    if (j[2] === 'string') {
+      const v = icerik(j);
+      i++; // </string>
+      return v;
+    }
+    if (j[2] !== 'dict') throw new Error(`plist: beklenmeyen ${j[0]}`);
+    const d = {};
+    while (jetonlar[i] && !(jetonlar[i][1] === '/' && jetonlar[i][2] === 'dict')) {
+      const k = jetonlar[i++];
+      if (k[2] !== 'key') throw new Error(`plist: anahtar yok (${k[0]})`);
+      const ad = icerik(k);
+      i++; // </key>
+      d[ad] = deger();
+    }
+    i++; // </dict>
+    return d;
+  };
+  while (jetonlar[i] && jetonlar[i][2] !== 'dict') i++;
+  return deger();
+};
+
+/** stringsdict girdisi → `{ one, other }` (iOS `String.localizedStringWithFormat` ile aynı metin). */
+export const cogulDuzle = girdi => {
+  const bicim = girdi.NSStringLocalizedFormatKey;
+  const m = bicim.match(/%(?:(\d+)\$)?#@(\w+)@/);
+  if (!m) throw new Error(`stringsdict: değişken jetonu yok (${bicim})`);
+  const kurallar = girdi[m[2]];
+  const sonuc = {};
+  for (const kat of ['one', 'other']) {
+    let ic = kurallar[kat] ?? kurallar.other;
+    if (m[1]) ic = ic.replaceAll('%d', `%${m[1]}$d`);
+    sonuc[kat] = bicim.slice(0, m.index) + ic + bicim.slice(m.index + m[0].length);
+  }
+  return sonuc;
+};
+
 const sirala = t => Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
 
 export const dilUret = dil => {
@@ -112,6 +172,13 @@ export const dilUret = dil => {
   }
   for (const [k, v] of Object.entries(tally)) {
     if (k.startsWith('tally.')) cikti[k] = v;
+  }
+  const sozluk = plistCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Localizable.stringsdict`).toString('utf8'));
+  for (const k of COGULLAR) {
+    if (!sozluk[k]) throw new Error(`stringsdict ${dil}: ${k} yok`);
+    const d = cogulDuzle(sozluk[k]);
+    cikti[`${k}#one`] = d.one;
+    cikti[`${k}#other`] = d.other;
   }
   return sirala(cikti);
 };
