@@ -480,6 +480,44 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
     }
   });
 
+  it('tally a11y: önce özet, ayrıntı istenince — hat kap, özet üst satır, "düğüm N / 8" gizli, EN + TR (KARAR 87, Blok 138)', async () => {
+    // iOS 132 `hatBlogu`: kap `.contain` · üst satır `.ignore` + `sesliCumle` · düğümler ayrı · tekrar satırı gizli.
+    const host = (r: ReactTestRenderer.ReactTestRenderer, id: string) =>
+      r.root.findAll(n => n.props.testID === id && typeof n.type === 'string')[0]?.props;
+    const i18n = jest.requireMock('i18next') as { language: string };
+    const ozet = {
+      en: 'Tally 70, knot 3 of 8, next knot at 100, 2 sigils waiting. Everything on this wall comes from the chamber: chains, gilt pieces, earned relics, finished lines.',
+      tr: 'Çetele 70, düğüm 3 / 8, sonraki düğüm 100, 2 nişan bekliyor. Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış relikler, tamamlanmış hatlar.',
+    } as const;
+    for (const dil of ['en', 'tr'] as const) {
+      i18n.language = dil;
+      try {
+        mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
+        mockYanitlar['GET /tally'] = { data: TALLY };
+        const r = await kur(ILERLEME_ROTALARI.achievements);
+        // Kap: kendisi odak DEĞİL (Android'de `accessible` ebeveyn çocukları yutar).
+        const hat = host(r, 'tally-hat');
+        expect([dil, hat?.accessible, hat?.accessibilityLabel]).toEqual([dil, undefined, undefined]);
+        // İlk odak özet: üst satır tek öğe.
+        const ust = host(r, 'tally-ozet');
+        expect([dil, ust?.accessible, ust?.accessibilityLabel]).toEqual([dil, true, ozet[dil]]);
+        // Özet hatta TEK kez (kap ya da başka bir öğe tekrarlamaz).
+        expect(r.root.findAll(n => typeof n.type === 'string' && n.props.accessibilityLabel === ozet[dil])).toHaveLength(1);
+        // Sekiz düğüm ayrı odak, özetten SONRA (ağaç sırası).
+        const sira = r.root
+          .findAll(n => typeof n.type === 'string' && typeof n.props.testID === 'string' && /^tally-(ozet|dugum-\d)/.test(n.props.testID))
+          .map(n => n.props.testID as string);
+        expect(sira[0]).toBe('tally-ozet');
+        expect(sira.filter(id => id.startsWith('tally-dugum-'))).toHaveLength(8);
+        // "DÜĞÜM N / 8" satırı özetin tekrarı → TalkBack ve VoiceOver'dan gizli.
+        const tekrar = host(r, 'tally-dugum-satiri');
+        expect([dil, tekrar?.accessibilityElementsHidden, tekrar?.importantForAccessibility]).toEqual([dil, true, 'no-hide-descendants']);
+      } finally {
+        i18n.language = 'en';
+      }
+    }
+  });
+
   it('kategori çipi süzer', async () => {
     mockYanitlar['GET /intel/progress'] = { data: ILERLEME };
     const r = await kur(ILERLEME_ROTALARI.achievements);

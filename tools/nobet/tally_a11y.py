@@ -23,6 +23,15 @@ RN (`src/sk/ekranlar/ilerleme/`):
       `accessibilityLabel={dugumSesi(d, durum)}` taşır
   R5  çekim düğmesi `accessibilityHint={t('tally.a11y.draw', …)}`; `Bas` ipucunu
       `Pressable`a geçirir
+KARAR 87 (Blok 138 ← iOS 132 `hatBlogu`; önce özet, ayrıntı istenince):
+  I4  iOS hat `.accessibilityElement(children: .contain)` kabı, özet
+      (`sesliCumle`) düğümlerden ÖNCE tek öğe, "düğüm N / 8" `accessibilityHidden`
+      — iOS ref bu biçimde değilse 🔴 (nöbet iOS ⊇ Blok 132 ister)
+  R6  RN hat `tally-hat` kabı KENDİSİ odak değil (`accessible` / etiket yok —
+      TalkBack'te `accessible` ebeveyn çocukları yutar, Blok 130 bulgusu);
+      `tally-ozet` üst satırı `accessible` + `accessibilityLabel={sesli}`, dosyada
+      TEK özet, düğüm haritasından ÖNCE; `tally-dugum-satiri` ("düğüm N / 8")
+      `accessibilityElementsHidden` + `importantForAccessibility="no-hide-descendants"`
 Sayılı TR satırları (`'de` ekli) ilerleme `t` kapısından geçer: `tr_sayi_eki` S7.
 """
 import json
@@ -124,12 +133,42 @@ def main():
     bas_tam = ortak[ortak.find("export const Bas: React.FC<"):ortak.find("// ── İtilen ekran kabuğu")]
     if "accessibilityHint?: string" not in bas or "accessibilityHint={accessibilityHint}" not in bas_tam:
         k.append("R5 `Bas` ipucunu `Pressable`a geçirmiyor")
+    # ── I4 / R6 KARAR 87 hat ───────────────────────────────────────────────
+    ios_hat = govde(ios_serit, "private var hatBlogu")
+    ios_kap = re.findall(r"\.accessibilityElement\(children: \.(\w+)\)", ios_hat)
+    ios_ozet, ios_dugum = ios_hat.find(".accessibilityLabel(sesliCumle)"), ios_hat.find("ForEach(TallyHatti.dugumler)")
+    if (not ios_kap or ios_kap[-1] != "contain" or ios_hat.count(".accessibilityLabel(sesliCumle)") != 1
+            or ios_dugum < 0 or ios_ozet > ios_dugum
+            or not re.search(r'"tally\.knot"[^\n]*\)\s*(?:\.[^\n]*\n\s*)*?\.accessibilityHidden\(true\)', ios_hat)):
+        k.append("I4 iOS `hatBlogu` KARAR 87 biçiminde değil (kap `.contain` · özet önce · tekrar gizli) — iOS ref ⊇ Blok 132 olmalı")
+    acilis = lambda tid: (re.search(r"<View\b[^>]*testID=\"" + tid + r"\"[^>]*>", serit, re.S) or re.search(r"<\w+\b[^>]*testID=\"" + tid + r"\"[^>]*>", serit, re.S))
+    hat = acilis("tally-hat")
+    if not hat:
+        k.append("R6 hat kabı `tally-hat` yok")
+    elif re.search(r"\baccessible\b(?!\w)|accessibilityLabel=", hat.group(0)):
+        k.append("R6 hat kabı kendisi odak (`accessible`/etiket) — çocuk düğümleri yutar (KARAR 87)")
+    ust = acilis("tally-ozet")
+    dugum_yeri = serit.find("TallyHatti.dugumler.map(")
+    if not ust:
+        k.append("R6 özet üst satırı `tally-ozet` yok")
+    else:
+        if not re.search(r"\baccessible\b(?!=\{false\})", ust.group(0)) or "accessibilityLabel={sesli}" not in ust.group(0):
+            k.append("R6 `tally-ozet` tek öğe değil (`accessible` + `accessibilityLabel={sesli}`)")
+        if dugum_yeri < 0 or ust.start() > dugum_yeri:
+            k.append("R6 özet düğümlerden SONRA — önce özet, ayrıntı istenince (KARAR 87)")
+    if serit.count("accessibilityLabel={sesli}") != 1:
+        k.append(f"R6 özet etiketi {serit.count('accessibilityLabel={sesli}')} kez (tek olmalı)")
+    tekrar = acilis("tally-dugum-satiri")
+    if not tekrar or "t('tally.knot'" not in serit[tekrar.end():tekrar.end() + 200]:
+        k.append("R6 \"düğüm N / 8\" satırı `tally-dugum-satiri` yok")
+    elif "accessibilityElementsHidden" not in tekrar.group(0) or 'importantForAccessibility="no-hide-descendants"' not in tekrar.group(0):
+        k.append("R6 \"düğüm N / 8\" satırı TalkBack/VoiceOver'a açık — özetin tekrarı (KARAR 87)")
     if k:
         for x in k:
             print(f"  · {x}")
         bitir(KIRMIZI, f"{AD}: {len(k)} ihlal")
     bitir(YESIL, f"{AD}: iOS {len(ios_satir['en'])} satır EN+TR bayt bayt · {len(ios_cagri)} çağrı RN'de · "
-                 f"durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ ({os.path.basename(IOS_KOK)}"
+                 f"durum → etiket 3/3 · 8 düğüm etiketli · çekim ipucu ✓ · KARAR 87 hat: kap · özet önce · tekrar gizli ✓ ({os.path.basename(IOS_KOK)}"
                  f"{' @' + IOS_REF if IOS_REF else ''})")
 
 

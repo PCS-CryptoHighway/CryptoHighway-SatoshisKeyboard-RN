@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-a11y-87 — KARAR 87 Tally "önce özet" + zincir/görev/başarım a11y i18n + a11y sabit dize nöbeti ← iOS Blok 132 (iOS ref **61efb4c0** = `IOS-a11y-zincir`; Server `Server-tr-keyboard` 8ec9b5c8; dal `sk-rn-a11y-87` ← `sk-rn-tahta-127` 550fd0b (Blok 133), worktree `RN-a11y-87`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 138**) · **`sk`ye BİRLEŞMEDİ**
+
+- **taban (yeni env, iOS 61efb4c0):** `--hizli` filo 🔴 1 = `tr_sayi_eki` 8 (iOS probe'un Blok 132 satırları RN tablosunda yok; bu dilimde kapanır) · `tally_a11y` 🟢 (KARAR 87'yi henüz ölçmüyordu).
+- **(1a) 🔴** `tally_a11y` I4 (iOS `hatBlogu` KARAR 87 biçiminde: kap `.contain` · özet önce · tekrar gizli; iOS ac30b063'te 🔴 → nöbet iOS ⊇ 132 ister) + R6 (RN `tally-hat` kabı kendisi odak değil · `tally-ozet` üst satır `accessible` + `{sesli}`, tek, düğümlerden önce · `tally-dugum-satiri` gizli) → **🔴 3** · jest "KARAR 87" EN+TR **✕**.
 ## 2026-10-09 · RN-tahta-127 — BOARDS dili ← Server Blok 127 (TR 2 DÜZELT, KARAR 81 c) (Server `Server-tr-keyboard` 8ec9b5c8 ⊇ 127 da66ca27; dal `sk-rn-tahta-127` ← `sk-rn-tally-a11y` b2ec65f (Blok 130), worktree `RN-tahta-127`, `node_modules` APFS klonu; Opus 5.5 · High; orkestra local_1ba99a12; **Blok 133**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Ölçüm:** Server 104 (4636f503) → 127 (da66ca27) arasında `boards` + `kesimKayit` farkı yalnız 2 TR satırı: `boards:kulvar.play` "CryptoMarket" → "Kripto piyasası" · `boards:sirada` "{{p1}} SIRADA" → "{{p1}} SIRALANDI" (EN değişmedi); 127 → 128 bu dosyalara dokunmadı. iOS aynası ← 127 henüz commit'li değil (`IOS-olcum-127` commitsiz; ORKESTRA kartı "iOS ayna ← 127/128, 132 bitince"). 128'in değiştirdiği `ors` · `info-tr/ch` · `info-tr/forge` · forge `engel` metninin RN'de tüketicisi **0** (`sk.ors.` 0 · `icerik-tr`de ch/forge yok · `blockerText` tüketicisi 0, `paket_ad_oran` F1 kapısı).
