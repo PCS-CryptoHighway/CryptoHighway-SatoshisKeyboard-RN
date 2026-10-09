@@ -224,7 +224,7 @@ describe('sayaç · şart · ad', () => {
     try {
       expect(donemAdi('DAILY')).toBe('GÜNLÜK');
       expect(sart(muhurRafi([muhur({ sealedAt: null })])[0])).toBe('MÜHÜR BEKLİYOR');
-      expect(dt('kanit.shelf.forge')).toBe('DÖVME İZİ');
+      expect(dt('kanit.shelf.forge')).toBe('REFORGE İZİ');
     } finally {
       i.language = 'en';
     }

@@ -1,7 +1,7 @@
 {
   "hunt.a11y.distance": "Hedefe kalan: %@",
   "hunt.a11y.mark": "Hedefim. %@ hedefin olur.",
-  "hunt.a11y.unmark": "Hedefi bırak. Slotu boşaltır; yeni hedef günün ilk zincirini ister.",
+  "hunt.a11y.unmark": "Hedefi bırak. Yuvayı boşaltır; yeni hedef günün ilk zincirini ister.",
   "hunt.action.mark": "HEDEFİM",
   "hunt.action.unmark": "Hedefi bırak",
   "hunt.card.header": "HEDEFİM",
@@ -38,7 +38,7 @@
   "hunt.right.none": "Açılmadı. Günün ilk Omegatsu zinciri açar.",
   "hunt.right.ready": "Hazır — günün ilk zinciri açtı.",
   "hunt.right.used": "Bugün kullanıldı. Bir sonraki ilk zincir yeniden açar.",
-  "hunt.rule.noSale": "Burada satılık bir şey yok — ne hedef, ne slot, ne eğim.",
+  "hunt.rule.noSale": "Burada satılık bir şey yok — ne hedef, ne yuva, ne eğim.",
   "hunt.slot.base": "HEDEF",
   "hunt.slot.board": "TABLO HEDEFİ",
   "hunt.slot.board.opens": "Aylık tabloyu ilk %d içinde bitirince açılır.",
