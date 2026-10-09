@@ -15,6 +15,7 @@
  * Çıkış: 0 yeşil · 1 fark/eksik · 2 ölçülemedi (iOS deposu/ref yok)
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,8 +57,8 @@ export const kaynakAnahtarlari = () => {
   return [...kume].sort();
 };
 
-const stringsOku = dil => {
-  const goreli = `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+const stringsYolu = dil => `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+const goster = goreli => {
   if (!existsSync(join(IOS, '.git'))) return null;
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${goreli}`], { encoding: 'utf8', maxBuffer: 64 << 20 });
@@ -65,6 +66,7 @@ const stringsOku = dil => {
     return null;
   }
 };
+const stringsOku = dil => goster(stringsYolu(dil));
 
 const ayristir = metin => {
   const t = {};
@@ -83,7 +85,8 @@ for (const dil of ['en', 'tr']) {
     console.error(`⚪ ölçülemedi: ${IOS} @ ${REF} (${dil}) okunamadı`);
     process.exit(2);
   }
-  const ios = ayristir(ham);
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  const ios = { ...ayristir(ham), ...cogulMetin.cogulMetinleri(goster(cogulMetin.cogulYolu(stringsYolu(dil)))) };
   const eksik = anahtarlar.filter(k => !(k in ios));
   if (eksik.length) {
     console.error(`🔴 ${dil}: kaynakta olup iOS'ta olmayan ${eksik.length} anahtar: ${eksik.join(', ')}`);

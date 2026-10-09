@@ -17,6 +17,7 @@
  * Çıkış: 0 yazıldı/birebir · 1 ayrıştı · 2 ⚪ kaynak yok (ölçülemedi).
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,8 +51,21 @@ export const TEKLER = [
   'a11y.rank.zero',
 ];
 
+const stringsYolu = dil => `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+/** Tablonun `.stringsdict`i (yoksa boş). */
+const sozluk = dil => {
+  try {
+    return execFileSync('git', ['-C', IOS, 'show', `${REF}:${cogulMetin.cogulYolu(stringsYolu(dil))}`], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return '';
+  }
+};
 const strings = dil => {
-  const yol = `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+  const yol = stringsYolu(dil);
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${yol}`], {
       encoding: 'utf8',
@@ -70,6 +84,10 @@ const oku = dil => {
     if (ONEKLER.some(o => m[1].startsWith(o)) || TEKLER.includes(m[1])) {
       tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
     }
+  }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(sozluk(dil)))) {
+    if (ONEKLER.some(o => k.startsWith(o)) || TEKLER.includes(k)) tablo[k] = v;
   }
   return Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b)));
 };

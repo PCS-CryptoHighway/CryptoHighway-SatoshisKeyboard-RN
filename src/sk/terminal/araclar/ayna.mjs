@@ -24,6 +24,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import cogulMetin from '../../../../tools/jest/cogulMetin.js';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,12 +58,21 @@ const sha = s => createHash('sha256').update(s).digest('hex');
 const ONEKLER = ['sk.terminal.', 'sk.rozet.', 'sk.zaman.'];
 
 const dilTablosu = dil => {
-  const metin = goster(KAYNAK.ios, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);
+  const yol = `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+  const metin = goster(KAYNAK.ios, yol);
   const tablo = {};
   for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     if (ONEKLER.some(o => m[1].startsWith(o))) {
       tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
     }
+  }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz; yoksa boş.
+  let sozluk = '';
+  try {
+    sozluk = execFileSync('git', ['-C', KAYNAK.ios.repo, 'show', `${KAYNAK.ios.ref}:${cogulMetin.cogulYolu(yol)}`], { stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {}
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(sozluk))) {
+    if (ONEKLER.some(o => k.startsWith(o))) tablo[k] = v;
   }
   return JSON.stringify(Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
 };

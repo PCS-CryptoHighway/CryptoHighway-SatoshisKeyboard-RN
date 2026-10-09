@@ -17,6 +17,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import cogulMetin from '../../../../tools/jest/cogulMetin.js';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -68,11 +69,17 @@ const tablo = (dil, ref = KAYNAK.server.ref) => {
 
 const iosTablosu = dil => {
   const t = {};
-  const metin = goster(KAYNAK.ios, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);
+  const yol = `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
+  const metin = goster(KAYNAK.ios, yol);
   for (const m of metin.matchAll(/^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     t[m[1].replace(/\\"/g, '"')] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
   }
-  return t;
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz; yoksa boş.
+  let sozluk = '';
+  try {
+    sozluk = execFileSync('git', ['-C', KAYNAK.ios.repo, 'show', `${KAYNAK.ios.ref}:${cogulMetin.cogulYolu(yol)}`], { stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {}
+  return { ...t, ...cogulMetin.cogulMetinleri(sozluk) };
 };
 
 let kod = 0;

@@ -16,6 +16,7 @@
  *   çıkış: 0 🟢 · 1 🔴 tablo iOS'tan farklı · 2 ⚪ iOS okunamadı
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +50,14 @@ const iosOku = yol => {
     process.exit(2);
   }
 };
+/** Tablonun `.stringsdict`i (yoksa boş: her tablonun çoğulu yok). */
+const iosSozluk = yol => {
+  try {
+    return execFileSync('git', ['-C', IOS, 'show', `${REF}:${yol}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return '';
+  }
+};
 
 /** `"a" = "b";` satırları; önünde `/* [K] *\/` gibi tek satırlık yorum olabilir. */
 const cozumle = metin => {
@@ -63,7 +72,10 @@ const cozumle = metin => {
 const dilTablosu = dil => {
   const birlesik = {};
   for (const t of TABLOLAR) {
-    Object.assign(birlesik, cozumle(iosOku(`CryptoHighway/Localization/${dil}.lproj/${t}.strings`)));
+    const yol = `CryptoHighway/Localization/${dil}.lproj/${t}.strings`;
+    Object.assign(birlesik, cozumle(iosOku(yol)));
+    // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+    Object.assign(birlesik, cogulMetin.cogulMetinleri(iosSozluk(cogulMetin.cogulYolu(yol))));
   }
   return Object.fromEntries(Object.entries(birlesik).sort(([a], [b]) => a.localeCompare(b)));
 };

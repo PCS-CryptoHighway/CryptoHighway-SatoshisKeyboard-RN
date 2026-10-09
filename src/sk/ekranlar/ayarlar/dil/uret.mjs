@@ -14,6 +14,7 @@
  *   --dogrula: yazmaz; tablo iOS'la uyuşmuyorsa 1, iOS yoksa 2 (⚪).
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
@@ -93,6 +94,9 @@ const oku = dil => {
   for (const m of readFileSync(yol, 'utf8').matchAll(/^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     hepsi[m[1].replace(/\\"/g, '"')] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
   }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  Object.assign(hepsi, cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : ''));
   const tablo = {};
   const eksik = [];
   for (const k of ANAHTARLAR) {

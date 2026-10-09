@@ -17,6 +17,7 @@
  *   çıkış: 0 🟢 · 1 🔴 (fark ya da iOS'ta olmayan anahtar) · 2 ⚪ ölçülemedi
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
@@ -63,7 +64,9 @@ const stringsOku = dil => {
   for (const m of readFileSync(yol, 'utf8').matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
   }
-  return tablo;
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  return { ...tablo, ...cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : '') };
 };
 
 const anahtarlar = koddakiAnahtarlar();

@@ -21,6 +21,7 @@
  * Kaynak yoksa çıkış 2 ("ölçülemedi"): uydurma sözleşme yazılmaz.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
@@ -58,14 +59,26 @@ const dur = mesaj => {
  */
 const ONEKLER = ['clash.', 'orders.', 'orderhub.', 'orderHub.'];
 const TEKILLER = ['page.orders', 'equip.empty.cta', 'a11y.noun.contributionPoints'];
+/**
+ * iOS 150'den beri `.stringsdict`te olan (taşınmamış) `orderhub.*` çoğulları: RN lonca yüzeyi
+ * bunları okumuyor, tablo hiç taşımadı (Blok 164a ölçümü) — düz `other` kopyası tabloya girmez.
+ * Tekil/çoğul biçimiyle eklenmeleri ayrı dilim (DURUM Blok 164 "Ayrı dilim önerisi").
+ */
+const LONCA_COGUL_HARIC = ['orderhub.crestHall.won', 'orderhub.home.crests', 'orderhub.salutes.left', 'orderhub.witnessed'];
 
 const dilOku = dil => {
-  const metin = oku(resolve(IOS, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`));
+  const yol = resolve(IOS, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);
+  const metin = oku(yol);
   const tablo = {};
   for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     if (ONEKLER.some(o => m[1].startsWith(o)) || TEKILLER.includes(m[1])) {
       tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
     }
+  }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : '', { haric: LONCA_COGUL_HARIC }))) {
+    if (ONEKLER.some(o => k.startsWith(o)) || TEKILLER.includes(k)) tablo[k] = v;
   }
   return Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b)));
 };

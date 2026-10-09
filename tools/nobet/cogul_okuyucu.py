@@ -11,9 +11,10 @@
    JS = Python = iOS jest'te `tools/jest/__tests__/cogulMetin.test.ts`)
 
 Yasalar (yorumlar atlanır; `src/` · `tools/` · `__tests__/`, `.js/.mjs/.ts/.tsx/.py/.sh`):
-  C1 ÇAĞRI — iOS `.strings` tablosu okuyan her dosya yardımcıyı ÇAĞIRIR (`cogulMetinleri(` /
-     `cogul_metinleri(`; yalnız `import` sayılmaz)
-  C2 KAYNAK — aynı dosya `.stringsdict` yolunu kurar (`cogulYolu(` / `cogul_yolu(` ya da
+  C1 ÇAĞRI — iOS `.strings` tablosu okuyan her dosya çoğul tabloyu ya AÇAR (`cogulMetinleri(` /
+     `cogul_metinleri(`) ya da açan araca TAŞIR (`cogulYolu(` / `cogul_yolu(`: tabloyu geçici
+     klasöre kopyalayan test); yalnız `import` sayılmaz
+  C2 KAYNAK — açan dosya `.stringsdict` yolunu kurar (`cogulYolu(` / `cogul_yolu(` ya da
      `.stringsdict` yazımı): yardımcıya boş metin verip "çağırdım" denemez
   C3 YARDIMCI — iki yardımcı var, ikisi de `other` biçimini ve indis taşıyan jetonu açar
   C4 VAKUM — ≥ 30 okuyucu bulunur
@@ -35,6 +36,7 @@ YARDIMCI_TEST = "tools/jest/__tests__/cogulMetin.test.ts"
 TABLO = re.compile(r"""\.lproj/[^'"`\n]*\.strings(?!dict)|['"`][A-Za-z]+\.strings['"`]""")
 CAGRI = re.compile(r"\bcogulMetinleri\(|\bcogul_metinleri\(")
 SOZLUK = re.compile(r"\bcogulYolu\(|\bcogul_yolu\(|\.stringsdict\b")
+TASI = re.compile(r"\bcogulYolu\(|\bcogul_yolu\(")
 
 
 def main():
@@ -49,9 +51,10 @@ def main():
             continue
         okuyucu.append(yol)
         satir = kod[:m.start()].count("\n") + 1
-        if not CAGRI.search(kod):
+        acar, tasir = CAGRI.search(kod), TASI.search(kod)
+        if not acar and not tasir:
             k.append(f"C1 {yol}:{satir} iOS `.strings` okuyor ama çoğul tabloyu açmıyor (`cogulMetinleri` / `cogul_metinleri` çağır)")
-        elif not SOZLUK.search(kod):
+        elif acar and not SOZLUK.search(kod):
             k.append(f"C2 {yol}:{satir} yardımcıyı çağırıyor ama `.stringsdict` okumuyor (`cogulYolu` / `cogul_yolu`)")
     yollar = {YARDIMCI_JS: "cogulMetinleri", YARDIMCI_PY: "cogul_metinleri"}
     for yol, ad in yollar.items():

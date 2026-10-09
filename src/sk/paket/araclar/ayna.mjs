@@ -26,6 +26,7 @@
  * Çıkış: 0 🟢 · 1 🔴 (ayrıştı / tablo boş) · 2 ⚪ (kaynak yok — ölçülemedi)
  */
 import kardesRef from '../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../tools/jest/cogulMetin.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -122,6 +123,11 @@ for (const dil of ['en', 'tr']) {
       process.exit(1);
     }
     const t = tablo(kaynak.metin, onek);
+    // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz.
+    const cogul = kaynakOku(dil, cogulMetin.cogulYolu(dosya));
+    for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(cogul?.metin))) {
+      if (onek === undefined || k.startsWith(onek)) t[k] = v;
+    }
     if (Object.keys(t).length === 0) {
       console.error(`🔴 VAKUM: ${kaynak.nereden} içinde ${onek ?? ''}* anahtarı yok — boş küme hüküm veremez`);
       process.exit(1);

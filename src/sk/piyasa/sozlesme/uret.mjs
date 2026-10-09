@@ -25,6 +25,7 @@ import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 const { okuyucu, prismaEnumlari, yolNormal } = require('./sekil.js');
+const { cogulMetinleri, cogulYolu } = require('../../../../tools/jest/cogulMetin.js');
 
 const BURA = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURA, '..', '..', '..', '..');
@@ -138,6 +139,11 @@ const dilTablosu = dil => {
   const tablo = {};
   for (const m of oku(resolve(IOS, IOS_DIL(dil))).matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     if (m[1].startsWith(DIL_ONEKI)) tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
+  }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulYolu(resolve(IOS, IOS_DIL(dil)));
+  for (const [k, v] of Object.entries(cogulMetinleri(existsSync(sozluk) ? oku(sozluk) : ''))) {
+    if (k.startsWith(DIL_ONEKI)) tablo[k] = v;
   }
   return Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b)));
 };
