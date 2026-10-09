@@ -19,7 +19,8 @@ nesne alanı `accessibilityLabel/Hint/Value:`. Prop'un ifadesindeki her harf ta�
 YASALAR
   A1 SABİT DİZE — yukarıdakilerin dışında kalan her literal 🔴.
   A2 ANAHTAR VAR — her ANAHTAR, kapının kendi modülünün içe aktardığı `en`/`tr` tablolarında
-     (modül JSON içe aktarmıyorsa bütün `src/**/{en,tr}.json` birleşiminde) iki dilde de var.
+     (react-i18next/i18next `t` → `src/localization/locales`; modül JSON içe aktarmıyorsa bütün
+     `src/**/{en,tr}.json` birleşiminde) iki dilde de var.
   A3 AYNA — iOS Blok 132'nin sayaç anahtarları (`a11y.chains/quests/target/relics.*`, iOS
      `Localizable.strings`ten okunur, ≥ 8) RN ilerleme tablosunda EN + TR BAYT BAYT; RN'nin a11y
      prop'unda okuduğu ve iOS'ta da bulunan her `a11y.*` anahtarı da öyle (RN TR yazmaz, aynalar).
@@ -295,12 +296,15 @@ def main():
             for a, v in json_oku(f).items():
                 tum[d].setdefault(a, v)
 
+    yerel = {d: json_oku(f"src/localization/locales/{d}.json") for d in ("en", "tr")}
     k, prop_say, lit_say, anahtar_say = [], 0, 0, 0
     istisna_gorulen, a11y_okunan = set(), {}
     for f in dosyalar:
         s = yorumsuz(kaynak[f])
         bag = ice_aktarmalar(f, kaynak[f])
         onekler = [o + "." for o in re.findall(r"keyPrefix:\s*'([^']+)'", s)]
+        # react-i18next / i18next `t` → uygulama kataloğu (`src/localization/locales`), birleşim değil.
+        yerel_mi = bool(re.search(r"\buseTranslation\(|from 'i18next'", s))
         for m in PROP.finditer(s):
             i = m.end()
             if m.group(2) == "=" and s[i:i + 1] in "'\"":
@@ -334,13 +338,14 @@ def main():
                         anahtar_say += 1
                         dinamik = lit[0] == "`" and "${" in lit
                         modul = bag.get(ad.split(".")[0]) if "." not in ad else None
-                        tablo = (modul_tablolari(modul) if modul else None) or tum
+                        tablo = (modul_tablolari(modul) if modul else None) or (
+                            yerel if ad in ("t", "i18n.t", "i18next.t") and ad not in bag and yerel_mi else tum)
                         if not dinamik:
                             # react-i18next `useTranslation(…, { keyPrefix })` anahtarı önekler.
                             metin = next((o + metin for o in [""] + onekler if o + metin in tablo["en"]), metin)
                             for d in ("en", "tr"):
                                 if metin not in tablo[d]:
-                                    k.append(f"A2 {yer} `{metin}` {d} tablosunda yok ({os.path.dirname(modul) if modul and tablo is not tum else 'birleşim'})")
+                                    k.append(f"A2 {yer} `{metin}` {d} tablosunda yok ({'locales' if tablo is yerel else os.path.dirname(modul) if modul and tablo is not tum else 'birleşim'})")
                             if metin.startswith("a11y."):
                                 a11y_okunan[metin] = tablo
                             sablon = tablo["en"].get(metin)
