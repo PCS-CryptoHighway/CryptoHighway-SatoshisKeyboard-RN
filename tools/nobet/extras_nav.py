@@ -121,7 +121,9 @@ def main():
     # ── E3 kapı ────────────────────────────────────────────────────────────
     kapi = re.search(r"export const orderKapisi[\s\S]*?\n};", hesap)
     kapi = kapi.group(0) if kapi else ""
-    if not ("available" in kapi and ".me" in kapi and "some(" in kapi and "return null" in kapi):
+    # Yazım değil davranış: `orders` üzerinde `me.order` eşleşmesi (some/find/findIndex/filter eşdeğer; mutasyon Y1).
+    uyelik = re.search(r"orders\.(?:some|find|findIndex|filter)\(\s*\(?\s*(\w+)\s*\)?\s*=>\s*\1\.order === me\.order\s*\)", kapi)
+    if not ("s.available" in kapi and "s.me" in kapi and uyelik and "return null" in kapi):
         k.append("E3 Order kapısı (`orderKapisi`: available + me + orders içinde me.order) yok")
     if order and not re.search(r"if \(!kapi\) return null;", order):
         k.append("E3 Order kartı kapı kapalıyken sıfır iz değil")

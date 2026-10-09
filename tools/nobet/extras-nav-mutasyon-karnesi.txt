@@ -1,0 +1,37 @@
+# extras_nav mutasyon karnesi — Blok 158 (iOS 72a330b9, env IOS-klavye-150)
+## ilk koşu
+P1 Order Quest'ten önce: öldü (nobet=1, sira=1)
+P2 Games son kart değil: öldü (nobet=1, sira=1)
+K1 Order kapısı me.order sıralamada mı bakmaz: öldü (nobet=1, jest=1)
+K2 Order kapısı available bakmaz: öldü (nobet=1, jest=1)
+K3 Daily görev yokken sahte kart: öldü (nobet=1, jest=1)
+K4 Games kapalıyken çizilir: öldü (nobet=1, jest=1)
+K5 Daily okuma tetiklenmez: öldü (jest=1)
+K6 Games okuma tetiklenmez: öldü (jest=1)
+H1 puan 0 rakam basar: öldü (nobet=1, jest=1)
+H2 oyuncunun kişisel sırası: öldü (jest=1)
+H3 üye 0'da The Convergence düşer: öldü (jest=1)
+H4 halk adı kayar: öldü (jest=1)
+H5 nötr çarpan çip basar: öldü (nobet=1, jest=1)
+H6 sıfır çarpan çip basar: öldü (nobet=1, jest=1)
+H7 altın tabanın altına da: öldü (nobet=1, jest=1)
+H8 sayaç okunamazsa tire: öldü (nobet=1, jest=1)
+H9 iOS'ta olmayan söz: öldü (nobet=1, jest=1)
+T1 TR gövde EN'e düşer: öldü (nobet=1, jest=1)
+T2 çözücü tr'yi atar: öldü (nobet=1, jest=1)
+T3 Daily ekranı ham ad basar: öldü (nobet=1)
+T4 kart ham gövde basar: öldü (nobet=1, jest=1)
+T5 TR katalog satırı kayar: öldü (nobet=1, jest=1)
+D1 Order yanlış yola: öldü (nobet=1, jest=1)
+D2 Daily sesi düşer: öldü (nobet=1, jest=1)
+D3 Games hissi medium: öldü (nobet=1, jest=1, his=1)
+D4 Order düğme rolü düşer: öldü (nobet=1)
+D5 Order select sesi düşer: öldü (nobet=1, jest=1)
+B1 bilgi aynası ch almaz: öldü (nobet=1)
+Y1 kapı eşdeğer yazım: SAHTE POZİTİF (nobet kırmızı)
+Y2 altın eşdeğer karşılaştırma: yeşil kaldı ✓
+
+TUTTU 29/30 · geçersiz 0
+ağaç: temiz
+## nöbet E3 davranışa bağlandıktan sonra (Y1 sahte pozitif kapandı)
+K1 öldü (nobet=1, jest=1) · K2 öldü (nobet=1, jest=1) · Y1 yeşil kaldı ✓ · Y2 yeşil kaldı ✓ — TUTTU 4/4 · ağaç temiz
