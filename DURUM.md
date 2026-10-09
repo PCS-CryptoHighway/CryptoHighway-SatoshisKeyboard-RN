@@ -1,5 +1,8 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-09 · RN-cogul-164 — Blok 164a: iOS çoğul tablosu okuyucusu (nöbet + JS/Python yardımcı + 32 okuyucu) (dal `sk-rn-cogul-164` ← c1761411 (Blok 164 ölçüm/plan) ← `sk-rn-env-162` 8190fdbe (Blok 162), worktree `RN-cogul-164`; Opus 5.5 · High; orkestra local_bd1189df; **Blok 164a**; iOS 156 içerik aynası → **164b**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(1) 🔴** yeni nöbet `tools/nobet/cogul_okuyucu.py` (C1 iOS `.strings` okuyan her dosya `cogulMetinleri(` / `cogul_metinleri(` ÇAĞIRIR · C2 aynı dosya `.stringsdict` yolunu kurar · C3 iki yardımcı var, `other` + `#@` jetonu · C4 vakum ≥ 30 okuyucu) → **🔴 34** (32 okuyucu C1 + 2 yardımcı yok); filoya `kardes_ref`ten sonra eklendi.
 ## 2026-10-09 · RN-cogul-164 — iOS 156 çoğul taşıması: ÖLÇÜM + PLAN (kod YOK; bağlam sınırı) (dal `sk-rn-cogul-164` ← `sk-rn-env-162` 8190fdbe (Blok 162), worktree `RN-cogul-164`; Opus 5.5 · High; orkestra local_bd1189df; **Blok 164 — devir**) · **`sk`ye BİRLEŞMEDİ**
 
 - **Neden durdu:** bu oturum 157 · 158 · 162'yi taşıdı; bağlam protokol sınırını (%30) çoktan geçti → ölçüm + plan yazıldı, uygulama taze oturuma (CLAUDE.md "bağlam %30'u geçince DURUM'u yaz ve dur").
