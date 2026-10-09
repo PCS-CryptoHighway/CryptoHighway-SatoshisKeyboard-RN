@@ -15,6 +15,7 @@ import Button from '../../components/Button';
 import { SheetAPI } from '../../store/sheetStore';
 import { useAddStoreItem } from '../../hook/terminal/terminal.hook';
 import { AppError } from '../../utils/error';
+import { aktarimDili, aktarimHataMetni } from '../../services/inventory/aktarimHata';
 
 type Props = {
   id: string;
@@ -22,7 +23,7 @@ type Props = {
 };
 
 export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const availableQuantity = useMemo(
     () => item.availableQuantity ?? item.quantity ?? 0,
@@ -131,9 +132,15 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
         },
         onError: error => {
           console.error('Add store item error', error);
-          // 409 SK_ITEM_NOT_TRANSFERABLE "miktar fazla" DEĞİLDİR: Server cümlesi (iOS ErrorMapper).
-          if ((error as unknown as AppError | undefined)?.backendCode === SK_AKTARIM_HATA_KODU) {
-            Alert.alert(t('openMerchant.title'), t('errors.sk.notTransferable'));
+          // 409 SK_ITEM_NOT_TRANSFERABLE "miktar fazla" DEĞİLDİR. Server Blok 125 (KARAR 85):
+          // gövde `details {itemCode, en, tr}` taşır → önce sunucunun seçili dildeki sözü,
+          // yoksa katalog yedeği (iOS ErrorMapper / SKPaketServisi.sinifla ile aynı sıra).
+          const ae = error as unknown as AppError | undefined;
+          if (ae?.backendCode === SK_AKTARIM_HATA_KODU) {
+            Alert.alert(
+              t('openMerchant.title'),
+              aktarimHataMetni(ae, aktarimDili(i18n.language), t('errors.sk.notTransferable')),
+            );
             return;
           }
           if (isQuantityConflictError(error)) {

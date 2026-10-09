@@ -194,11 +194,14 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     // kopyasından; 136'dan beri YALNIZ hatanın kendisi istemciye açıksa yazılır ve
     // PACK_CURRENCY_CLOSED `oyuncuHatasi` ile açık doğar (`details.en/tr`). İstemci iki hâlde de
     // aynı sırayla okur (`details.en` ?? `message`, `details.tr` ?? kopya — `sozlesme.ts`).
+    // Server Blok 125 (KARAR 85): `keysKapali()` `oyuncuHatasi` ile atar → gövde `{currency, en, tr}`
+    // düz, istemci `details.tr`yi okur (RN Blok 141b `details_acik` nöbeti D2).
     const hataGovdesi = serverDosya('src/core/middlewares/error.ts');
     const json = hataGovdesi.slice(hataGovdesi.indexOf('res.status(httpError.statusCode).json('));
     const govdeJson = json.slice(0, json.indexOf('});'));
     if (govdeJson.includes('details')) {
       expect(govdeJson).toContain('httpError.istemciyeAcik && httpError.details ? { details: httpError.details } : {}');
+      expect(govdeJson).toMatch(/httpError\.istemciyeAcik && httpError\.details \? \{ details: httpError\.details \}/);
       expect(servis).toMatch(/return oyuncuHatasi\(409, 'PACK_CURRENCY_CLOSED', \{ currency: 'keys' \}, metin\)/);
     } else {
       expect(govdeJson).not.toContain('details');

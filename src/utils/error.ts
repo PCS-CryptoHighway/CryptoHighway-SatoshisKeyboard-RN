@@ -39,6 +39,12 @@ export type AppError = {
    * bu ham koddan verir ve release'de de gerekir — `original` yalnız __DEV__.
    */
   backendCode?: string;
+  /**
+   * Sunucu gövdesinin `details`ı (yalnız nesne). Server Blok 125 / KARAR 85: yalnız
+   * "istemciye açık" işaretli hatada gelir; oyuncu cümlesi taşıyanda `{…bağlam, en, tr}`
+   * düz. Tüketici önce `details.<seçili dil>`, yoksa kendi kataloğu (KARAR 85 d).
+   */
+  details?: Record<string, unknown>;
   /** Orijinal Firebase error (debug için) */
   original?: unknown;
 };
@@ -168,12 +174,18 @@ export function toAppError(error: any): AppError {
     error?.data?.message ||
     undefined;
 
+  const detaylar =
+    error?.details && typeof error.details === 'object' && !Array.isArray(error.details)
+      ? (error.details as Record<string, unknown>)
+      : undefined;
+
   return {
     code: mapping.code,
     key: mapping.key,
     message,
     status,
     backendCode: typeof beCode === 'string' ? beCode : undefined,
+    details: detaylar,
     original: __DEV__ ? error : undefined,
   };
 }
