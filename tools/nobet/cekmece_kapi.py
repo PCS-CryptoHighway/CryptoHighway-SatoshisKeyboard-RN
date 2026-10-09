@@ -169,8 +169,8 @@ def ios(yol):
 
 def ios_cogul(yol, haric=()):
     """iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
-    Tablonun `.stringsdict`i yoksa {{}}."""
-    r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{{IOS_REF}}:{{cogul_yolu(yol)}}"], capture_output=True)
+    Tablonun `.stringsdict`i yoksa {}."""
+    r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(yol)}"], capture_output=True)
     return cogul_metinleri(r.stdout if r.returncode == 0 else b"", haric)
 
 

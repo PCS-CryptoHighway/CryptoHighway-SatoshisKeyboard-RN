@@ -32,7 +32,7 @@
   "daily.return.memory.chain": "Yarın dön. Zincir devam ediyor.",
   "daily.return.memory.plain": "Çağrıya %d kez cevap verdin.",
   "daily.return.memory.seatOrder": "Yarın dön. Order'ın koltuğunu tutuyor.",
-  "daily.return.memory.titled": "%@ çağrıya %d kez cevap verdi.",
+  "daily.return.memory.titled": "%1$@ çağrıya %2$d kez cevap verdi.",
   "daily.return.trackKept": "Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.",
   "daily.returnStreak.best": "EN İYİ %@",
   "daily.returnStreak.day": "DÖNÜŞ STREAK'İ — GÜN %d",

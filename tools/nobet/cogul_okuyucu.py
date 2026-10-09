@@ -18,6 +18,9 @@ Yasalar (yorumlar atlanır; `src/` · `tools/` · `__tests__/`, `.js/.mjs/.ts/.t
      `.stringsdict` yazımı): yardımcıya boş metin verip "çağırdım" denemez
   C3 YARDIMCI — iki yardımcı var, ikisi de `other` biçimini ve indis taşıyan jetonu açar
   C4 VAKUM — ≥ 30 okuyucu bulunur
+  C5 YOL GERÇEK — Python'da `.stringsdict` yolu çift süslü f-string içinde kurulmaz
+     (`f"{{IOS_REF}}:{{cogul_yolu(yol)}}"` düz metin üretir; `git show` hiçbir şey okumaz, çoğul
+     açılımı sessizce {} döner — RN Blok 164b ölçtü: `gunluk_donus` · `cekmece_kapi`)
 """
 import os
 import re
@@ -38,6 +41,8 @@ CAGRI = re.compile(r"\bcogulMetinleri\(|\bcogul_metinleri\(")
 SOZLUK = re.compile(r"\bcogulYolu\(|\bcogul_yolu\(|\.stringsdict\b")
 # "Taşır" = çoğul tabloyu kopyaya YAZAR (yolu kurmak yetmez; mutasyon M8).
 TASI = re.compile(r"\b(?:writeFileSync|copyFileSync)\([^\n]*\bcogulYolu\(")
+# f-string içinde `{{…cogul_yolu(` = süslü parantez kaçışı; yol hiç hesaplanmaz (C5).
+CIFT_SUSLU = re.compile(r"""\bf(?:r)?(["'])[^\n]*?\{\{[^\n]*?\bcogul_yolu\([^\n]*?\1""")
 
 
 def main():
@@ -58,6 +63,9 @@ def main():
             k.append(f"C1 {yol}:{satir} iOS `.strings` okuyor ama çoğul tabloyu açmıyor (`cogulMetinleri` / `cogul_metinleri` çağır)")
         elif acar and not SOZLUK.search(kod):
             k.append(f"C2 {yol}:{satir} yardımcıyı çağırıyor ama `.stringsdict` okumuyor (`cogulYolu` / `cogul_yolu`)")
+        if yol.endswith(".py"):
+            for c in CIFT_SUSLU.finditer(kod):
+                k.append(f"C5 {yol}:{kod[:c.start()].count(chr(10)) + 1} `.stringsdict` yolu çift süslü f-string içinde (düz metin; çoğul hiç okunmaz)")
     yollar = {YARDIMCI_JS: "cogulMetinleri", YARDIMCI_PY: "cogul_metinleri"}
     for yol, ad in yollar.items():
         tam = os.path.join(KOK, yol)
