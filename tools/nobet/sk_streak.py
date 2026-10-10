@@ -48,7 +48,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "sk_streak"
 IOS_KOK = os.environ.get("SK_STREAK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -104,6 +104,9 @@ def ios_strings(dil):
     tablo = {}
     for m in re.finditer(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', r.stdout, re.M):
         tablo[m.group(1)] = m.group(2).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    c = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(IOS_DIL[dil])}"], capture_output=True)
+    tablo.update(cogul_metinleri(c.stdout if c.returncode == 0 else b""))
     return tablo
 
 

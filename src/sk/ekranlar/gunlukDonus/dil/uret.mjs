@@ -3,7 +3,7 @@
  * Blok 100 · Daily Return (a) DİL tablosu — iOS `Localizable.strings`ten düz JSON'a
  * (A-15 `ayarlar/dil/uret.mjs` deseni). Elle düzenlenmez.
  *
- * Kaynak SALT OKUNUR: iOS çalışma kopyası (`SK_AYNA_IOS` ya da `../IOS`; nöbet ref'i 4189979e).
+ * Kaynak SALT OKUNUR: iOS çalışma kopyası (`SK_AYNA_IOS` ya da `../IOS`; nöbet ref'i 50dffdc9).
  * Anahtarlar AŞAĞIDA ADIYLA: `DailyReturnActivityCard` ile `DailyReturnSceneHost`
  * CTA bölümünün okuduğu sözler (Blok 115: sahnenin tamamı + taç); önek süpürmesi yok. Ödül duvarının tek metni
  * (`sk.terminal.hata.hesapBagla`) Server aynasından (`tT`), hata metinleri ortak
@@ -13,6 +13,7 @@
  *   --dogrula: yazmaz; tablo iOS'la uyuşmuyorsa 1, iOS yoksa 2 (⚪).
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,6 +60,9 @@ const oku = dil => {
   for (const m of readFileSync(yol, 'utf8').matchAll(/^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     hepsi[m[1].replace(/\\"/g, '"')] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
   }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  Object.assign(hepsi, cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : ''));
   const tablo = {};
   const eksik = [];
   for (const k of ANAHTARLAR) {

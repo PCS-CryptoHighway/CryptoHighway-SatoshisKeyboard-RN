@@ -33,7 +33,7 @@ import { yolYurut } from '../../../../sk/kabuk/yol';
 import type { SkYol } from '../../../../sk/kabuk/sozlesme';
 import { SifirYasasi } from '../../../../sk/sifir/sifir';
 import { ZeroLaw } from '../../../../sk/ekranlar/ilerleme/kurallar';
-import { cogul, t } from '../../../../sk/ekranlar/ilerleme/dil';
+import { cogul, cogulT, t } from '../../../../sk/ekranlar/ilerleme/dil';
 import { basarimlariHesapla } from '../../../../sk/ekranlar/ilerleme/basarimlar';
 import { useSeriDurumu } from '../../../../sk/ekranlar/ilerleme/durum';
 import { IlerlemeIkon, ikonVarMi } from '../../../../sk/ekranlar/ilerleme/ikon';
@@ -251,7 +251,7 @@ const KahramanKarti: React.FC = () => {
     h.sahipSayisi === undefined
       ? t('sk.m3.durum.soruluyor')
       : h.sahipSayisi > 0
-        ? t('a11y.relics.owned', h.sahipSayisi, SET_BOYU)
+        ? cogulT('a11y.relics.owned', h.sahipSayisi, SET_BOYU)
         : t('a11y.relics.zero');
 
   const onem = (a: number) => saydam(vurgulu, a);

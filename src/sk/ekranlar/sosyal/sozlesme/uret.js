@@ -29,6 +29,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { kardesKaynak } = require('../../../../../tools/jest/kardesRef');
+const { cogulMetinleri, cogulYolu } = require('../../../../../tools/jest/cogulMetin');
 
 const BURASI = __dirname;
 const DILIM = path.resolve(BURASI, '..');
@@ -48,11 +49,13 @@ const IOS_YOLLARI = {
   hata: 'CryptoHighway/Utils/ErrorMapper.swift',
 };
 
-const stringsOku = metin => {
+/** `cogul` — tablonun `.stringsdict` açılımı (iOS 156 çoğul taşıması; taşınan anahtar "yok" sayılmaz). */
+const stringsOku = (metin, cogul = {}) => {
   const t = {};
   for (const m of metin.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) {
     if (DIL_DESENI.test(m[1])) t[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
   }
+  for (const [k, v] of Object.entries(cogul)) if (DIL_DESENI.test(k)) t[k] = v;
   return Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
 };
 
@@ -89,10 +92,18 @@ const hataEslemesiOku = metin => {
 };
 
 const iosCikar = oku => {
+  /** Tablonun `.stringsdict`i `other` açılımıyla (`tools/jest/cogulMetin.js`); yoksa boş. */
+  const cogul = yol => {
+    try {
+      return cogulMetinleri(oku(cogulYolu(yol)));
+    } catch {
+      return {};
+    }
+  };
   const vm = oku(IOS_YOLLARI.vm);
   const { harita, varsayilan } = cumleOku(vm);
   return {
-    dil: { en: stringsOku(oku(IOS_YOLLARI.en)), tr: stringsOku(oku(IOS_YOLLARI.tr)) },
+    dil: { en: stringsOku(oku(IOS_YOLLARI.en), cogul(IOS_YOLLARI.en)), tr: stringsOku(oku(IOS_YOLLARI.tr), cogul(IOS_YOLLARI.tr)) },
     tablo: {
       renk: { colorPrimary2: renkOku(oku(IOS_YOLLARI.primary2)), colorError: renkOku(oku(IOS_YOLLARI.error)) },
       azamiUzunluk: Number((vm.match(/static let azamiUzunluk = (\d+)/) || [])[1]),

@@ -20,6 +20,7 @@ import tr from '../dil/tr.json';
 import android from '../dil/android.json';
 import { aT, aTf, ayarYereli } from '../dil';
 import { kosullu } from '../../../../../tools/jest/kardesDepo';
+const { cogulMetinleri, cogulYolu } = require('../../../../../tools/jest/cogulMetin');
 
 const KLASOR = path.resolve(__dirname, '..');
 const KOK = path.resolve(KLASOR, '../../../..');
@@ -85,6 +86,21 @@ it('aT dil seçimini izler; aTf %d ve %@ doldurur', () => {
 });
 
 const iosVar = fs.existsSync(path.join(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'));
+/** iOS tablosu: `.strings` satırları + `.stringsdict` `other` açılımı (iOS 156 çoğul taşıması, Blok 164a). */
+const iosTablosu = (dil: string): Record<string, string> => {
+  const yol = path.join(IOS, `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`);
+  const t: Record<string, string> = {};
+  for (const m of fs.readFileSync(yol, 'utf8').matchAll(/^"((?:[^"\\]|\\.)+)"\s*=/gm)) t[m[1]] = '';
+  const sozluk = cogulYolu(yol);
+  return { ...t, ...cogulMetinleri(fs.existsSync(sozluk) ? fs.readFileSync(sozluk) : '') };
+};
+kosullu(iosVar, 'IOS')('ekranların okuduğu her anahtar iOS tablosunda var (`.strings` ya da `.stringsdict` — taşınan çoğul "yok" sayılmaz)', () => {
+  const hepsi = [...kaynakAnahtarlari(), ...sablonAnahtarlari()];
+  for (const dil of ['en', 'tr']) {
+    const ios = iosTablosu(dil);
+    expect([dil, hepsi.filter(k => !(k in ios))]).toEqual([dil, []]);
+  }
+});
 kosullu(iosVar, 'IOS')('üretici --dogrula: tablo iOS Localizable.strings ile birebir', () => {
   const r = spawnSync('node', [path.join(KLASOR, 'dil/uret.mjs'), '--dogrula', '--ios', IOS], { encoding: 'utf8' });
   expect(r.stderr).toBe('');

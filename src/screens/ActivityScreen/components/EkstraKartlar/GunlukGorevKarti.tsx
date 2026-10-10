@@ -3,7 +3,7 @@
  * aynası (Blok 158). Daily Challenge sayfasının görsel kimliğiyle kompakt giriş: HoloFrame (amber,
  * köşe etiketi `daily.op.short`) · halka + glif · DAILY OPERATION · modifier adı + gövde (sunucunun
  * `tr` alanı, tek kapı `gosterilenAd/Aciklama`) · ödül çarpanı çipi (yalnız ≠ 1; altın yalnız > 1) ·
- * UTC sayacı (kadans kalan süreye göre; okunamazsa "SYNCING") · ENTER →.
+ * UTC sayacı (kadans kalan süreye göre; okunamazsa `daily.card.syncing`) · ENTER →.
  * Veri YALNIZ `GET /daily-challenge/today` (`useGunlukDurumu`); görev okunmadıysa SIFIR iz (iOS:
  * sahte "Today's Mission" basılmaz) ama okuma her görünüşte tetiklenir (iOS `.onAppear { fetchToday }`).
  * Kart katmanı: `repeatForever` yok. Dokunuş: `.tab` + light → Daily Challenge.
@@ -97,7 +97,7 @@ const GunlukGorevKarti: React.FC = () => {
           <View style={s.altSatir}>
             <View style={[s.sayac, { backgroundColor: saydam(amber, 0.12), borderColor: saydam(amber, 0.4) }]}>
               <IlerlemeIkon ad="timer" boy={11} renk={amber} />
-              <Text style={[mono(13, '900'), { color: metin }]}>{kalan === null ? EKSTRA_SOZ.syncing : saat(kalan)}</Text>
+              <Text style={[mono(13, '900'), { color: metin }]}>{kalan === null ? t('daily.card.syncing') : saat(kalan)}</Text>
               <SkYazi rol="satir" renk={saydam(metin, 0.4)}>{EKSTRA_SOZ.utc}</SkYazi>
             </View>
             <View style={s.esnek} />

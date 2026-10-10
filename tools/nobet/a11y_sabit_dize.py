@@ -40,7 +40,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar  # noqa: E402
+from ortak import KOK, KIRMIZI, OLCULEMEDI, YESIL, bitir, izlenen_dosyalar, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "a11y_sabit_dize"
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -374,14 +374,20 @@ def main():
             print(f"  · {x}")
         bitir(OLCULEMEDI, f"{AD}: iOS Localizable.strings okunamadı ({IOS_KOK}{' @' + IOS_REF if IOS_REF else ''}) — A3 ölçülemedi")
     ios = {d: {a: coz(v) for a, v in STRINGS.findall(m)} for d, m in ios.items()}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    for d in ios:
+        ios[d].update(cogul_metinleri(ios_oku(cogul_yolu(f"CryptoHighway/Localization/{d}.lproj/Localizable.strings")) or ""))
     ilerleme = {d: json_oku(f"{ILERLEME}/{d}.json") for d in ("en", "tr")}
     sayac = sorted(a for a in ios["en"] if IOS_SAYAC.match(a))
     if len(sayac) < EN_AZ_IOS_SAYAC:
         k.append(f"A3 VAKUM iOS sayaç anahtarı {len(sayac)} (≥ {EN_AZ_IOS_SAYAC}) — iOS ref ⊇ Blok 132 olmalı")
     for a in sayac:
         for d in ("en", "tr"):
-            if ilerleme[d].get(a) != ios[d].get(a):
-                k.append(f"A3 ilerleme/{d}.json `{a}` iOS'la bayt bayt değil" if a in ilerleme[d] else f"A3 ilerleme/{d}.json `{a}` yok")
+            # RN çoğul düzlemesi (`a#one` · `a#other`, ilerleme `COGULLAR`; Blok 164b `a11y.relics.owned`):
+            # `#other` iOS `other` açılımıyla bayt bayt.
+            rn = ilerleme[d].get(a, ilerleme[d].get(f"{a}#other"))
+            if rn != ios[d].get(a):
+                k.append(f"A3 ilerleme/{d}.json `{a}` iOS'la bayt bayt değil" if rn is not None else f"A3 ilerleme/{d}.json `{a}` yok")
     for a, tablo in sorted(a11y_okunan.items()):
         if a in ios["en"]:
             for d in ("en", "tr"):

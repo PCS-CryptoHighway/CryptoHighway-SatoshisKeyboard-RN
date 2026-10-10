@@ -3,7 +3,7 @@
  * Aidiyetin her gün görünürlüğü: kendi Order'ın + Convergence sırası + canlı akış ipucu.
  * Veri YALNIZ `GET /orders/standings` (`useOrderStandings`); `available` değil, Order yok ya da
  * Order sıralamada değil → SIFIR iz (iOS `Color.clear.frame(height: 0)`). Dokunuş → Order Hub.
- * Alt satır iOS'ta sabit EN (anahtar yok) → `EKSTRA_SOZ`; sayı dilin kısa biçimi.
+ * Alt satır ve halk adı tablodan (iOS 163 `orders.presence.*` · `purchase.orders.people.*`); sayı dilin kısa biçimi.
  * Hesap `sk/ekranlar/aktivite/ekstra.ts`; nöbet `tools/nobet/extras_nav.py`.
  */
 import React from 'react';

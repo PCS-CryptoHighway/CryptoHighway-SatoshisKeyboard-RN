@@ -49,7 +49,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "cekmece_kapi"
 IOS_KOK = os.environ.get("SK_CEKMECE_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -167,6 +167,13 @@ def ios(yol):
     return r.stdout
 
 
+def ios_cogul(yol, haric=()):
+    """iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    Tablonun `.stringsdict`i yoksa {}."""
+    r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(yol)}"], capture_output=True)
+    return cogul_metinleri(r.stdout if r.returncode == 0 else b"", haric)
+
+
 def ios_strings(metin):
     t = {}
     for m in re.finditer(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', metin, re.M):
@@ -269,7 +276,7 @@ for isaret in (r"let acik = satir\.hedef\.hazirMi && !kapali", r"\.disabled\(!ac
                r"kapilar\.tazele\(\)"):
     if not re.search(isaret, cek_ios):
         bitir(OLCULEMEDI, f"{AD}: iOS {IOS_CEKMECE} kapalı satır işareti yok ({isaret[:30]}…) — kaynak değişmiş")
-ios_dil = {d: ios_strings(ios(p)) for d, p in IOS_DIL.items()}
+ios_dil = {d: {**ios_strings(ios(p)), **ios_cogul(p)} for d, p in IOS_DIL.items()}
 ios_yedek = dict(re.findall(r'"(kabuk\.kapi\.\w+)":\s*"([^"]*)"', ios(IOS_METIN)))
 for k in ANAHTARLAR:
     for d in ("en", "tr"):

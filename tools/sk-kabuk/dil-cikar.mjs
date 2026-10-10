@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../dil-ustune.mjs';
+import cogulMetin from '../jest/cogulMetin.js';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -42,6 +43,11 @@ const oku = dil => {
     if (ONEKLER.some(o => m[1].startsWith(o))) {
       tablo[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n');
     }
+  }
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : ''))) {
+    if (ONEKLER.some(o => k.startsWith(o))) tablo[k] = v;
   }
   return Object.fromEntries(Object.entries(tablo).sort(([a], [b]) => a.localeCompare(b)));
 };

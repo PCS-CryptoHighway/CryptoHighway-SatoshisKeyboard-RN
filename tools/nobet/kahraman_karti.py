@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri  # noqa: E402
 
 AD = "kahraman_karti"
 IOS_KOK, IOS_REF = kardes_kaynak("IOS")["kok"], kardes_kaynak("IOS")["ref"]  # filo env'i (Blok 162)
@@ -160,6 +160,10 @@ def main():
             hatalar.append(f"H3 {RN_DIL.format(dil=dil)} yok")
             continue
         tablo = strings_coz(ham.decode("utf-8"))
+        # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+        # Kartın `AppLocale.plural` ile okuduğu çoğullar (`cogul`) `#one/#other` olarak aşağıda denetlenir; düz
+        # `AppLocale.t` anahtarı `.stringsdict`e taşındıysa (`a11y.relics.owned`) düz metniyle karşılaştırılır.
+        tablo.update(cogul_metinleri(ham_c, haric=cogul))
         sozluk = plistlib.loads(ham_c)
         rn_tablo = json.loads(rn_dil)
         for k in duz:

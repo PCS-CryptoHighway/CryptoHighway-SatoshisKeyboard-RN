@@ -13,6 +13,7 @@ import en from '../dil/en.json';
 import tr from '../dil/tr.json';
 import { kardesKaynak, kosullu } from '../../../../tools/jest/kardesDepo';
 import { execFileSync } from 'child_process';
+const { cogulYolu } = require('../../../../tools/jest/cogulMetin');
 
 const PAKET = path.resolve(__dirname, '..');
 const urun = fs
@@ -91,6 +92,14 @@ describe('SK paket dili', () => {
         fs.mkdirSync(hedef, { recursive: true });
         for (const d of ['Localizable.strings', 'SKPaket.strings']) {
           fs.writeFileSync(path.join(hedef, d), iosDosyasi(dil, d));
+          // Çoğul tablosu da (iOS 156): ayna `.stringsdict`i açar; kopyada yoksa taşınan anahtar "yok" sayılırdı.
+          let sozluk: string | undefined;
+          try {
+            sozluk = iosDosyasi(dil, cogulYolu(d));
+          } catch {
+            sozluk = undefined;
+          }
+          if (sozluk !== undefined) fs.writeFileSync(path.join(hedef, cogulYolu(d)), sozluk);
         }
       }
       fs.appendFileSync(path.join(gecici, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), '\n"sk.paket.ad.scroll" = "Scroll Crate";\n');

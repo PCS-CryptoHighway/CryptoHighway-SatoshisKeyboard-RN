@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DAILY RETURN (a) — servis + DTO + Activity kartı + `daily_return` ödül duvarı (Blok 100).
 
-iOS 4189979e `DailyReturnService` · `DailyReturnViewModel` (claim/sunum) ·
+iOS 50dffdc9 (164b; önce 4189979e) `DailyReturnService` · `DailyReturnViewModel` (claim/sunum) ·
 `DailyReturnActivityCard` · `DailyReturnSceneHost.ctaSection` karşılığı. Tam ekran
 sahnenin başlığı, serisi, takvimi, patlaması, sayacı ve hatırlatıcı bildirim (b)
 dilimidir; burada sahne YALNIZ kapatma + CTA bölümüdür. Ölçülen (dosya:satır +
@@ -29,12 +29,12 @@ kural adı; değer basılmaz):
       bağlama sheet'i; hata `error`+`uyari`; alındı `win`+`success` (+ kilometre taşı
       merdiveni 7/14 · 21 · 28); zaten alındı `step`+`light`; okuma hatası `home`u ezmez;
       sahne açılışı `login`+`light`, kapanışı light + cüzdan tazelemesi
-  D7  dil: üretici tablosu (`gunlukDonus/dil/{en,tr}.json`) iOS 4189979e
+  D7  dil: üretici tablosu (`gunlukDonus/dil/{en,tr}.json`) iOS 50dffdc9
       `Localizable.strings` ile BİREBİR; kart/sahnenin okuduğu her anahtar tabloda;
       TR değerlerinde KARAR 57 e / 78 / 60 yasak sözleri 0
   D8  elle metin 0: kart ve sahnede JSX metin literali yok
 
-iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_DONUS_IOS_REF|4189979e>:…`;
+iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_DONUS_IOS_REF|50dffdc9>:…`;
 okunamazsa ⚪ ölçülemedi.
 """
 import json
@@ -44,11 +44,11 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "gunluk_donus"
 IOS_KOK = os.environ.get("SK_DONUS_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-IOS_REF = os.environ.get("SK_DONUS_IOS_REF") or "4189979e"
+IOS_REF = os.environ.get("SK_DONUS_IOS_REF") or "50dffdc9"
 IOS_SERVIS = "CryptoHighway/Service/BackendService/DailyReturnService.swift"
 IOS_KART = "CryptoHighway/NewComponents/Activity/DailyReturnActivityCard.swift"
 IOS_SAHNE = "CryptoHighway/Components/DailyReturn/DailyReturnSceneHost.swift"
@@ -108,10 +108,18 @@ def ios(yol):
     return r.stdout
 
 
+def ios_cogul(yol, haric=()):
+    """iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    Tablonun `.stringsdict`i yoksa {}."""
+    r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(yol)}"], capture_output=True)
+    return cogul_metinleri(r.stdout if r.returncode == 0 else b"", haric)
+
+
 def ios_strings(dil):
     tablo = {}
     for m in re.finditer(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', ios(IOS_DIL[dil]), re.M):
         tablo[m.group(1)] = m.group(2).replace('\\"', '"').replace("\\n", "\n")
+    tablo.update(ios_cogul(IOS_DIL[dil]))
     return tablo
 
 

@@ -32,7 +32,7 @@
   "daily.return.memory.chain": "Return tomorrow. The chain continues.",
   "daily.return.memory.plain": "You have answered the call %d times.",
   "daily.return.memory.seatOrder": "Return tomorrow. Your Order holds your seat.",
-  "daily.return.memory.titled": "The %@ has answered the call %d times.",
+  "daily.return.memory.titled": "The %1$@ has answered the call %2$d times.",
   "daily.return.trackKept": "The streak reset. The track did not — you resume at Day %d of %d.",
   "daily.returnStreak.best": "BEST %@",
   "daily.returnStreak.day": "RETURN STREAK — DAY %d",

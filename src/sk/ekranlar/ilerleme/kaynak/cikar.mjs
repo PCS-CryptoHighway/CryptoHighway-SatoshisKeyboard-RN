@@ -22,6 +22,7 @@
  * Çıkış: 0 🟢 · 1 🔴 (fark) · 2 ⚪ ölçülemedi (iOS reposu yok)
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -136,6 +137,17 @@ export const ANAHTARLAR = [
   'etiket.enter',
   'activity.gameModules',
   'activity.gameModules.sub',
+  // Blok 164b ← iOS 163: kartların sabit EN sözleri tabloya taşındı.
+  'orders.presence.line',
+  'orders.presence.line.solo',
+  'orders.presence.mine',
+  'orders.presence.mine.zero',
+  'purchase.orders.people.bushido',
+  'purchase.orders.people.tempest',
+  'purchase.orders.people.tetsu',
+  'purchase.orders.people.none',
+  'activity.gameModules.live',
+  'daily.card.syncing',
 ];
 /**
  * TR değeri proje ad taramasının (CLAUDE.md §6) sözcüklerinden biriyle aynı Türkçe
@@ -149,7 +161,8 @@ export const AD_CAKISMASI_TR = ['tme.voice.score'];
  * kategorinin iç metniyle değişir, içteki `%d` jetonun konumunu alır (`%1$d`).
  * Seçim `dil.ts` `cogul()`: n === 1 → one, gerisi other (EN ve TR CLDR kuralı).
  */
-export const COGULLAR = ['relic.bridge', 'hero.streak.unit'];
+// Blok 164b ← iOS 156: kahraman kartı `a11y.relics.owned`ı `AppLocale.plural` ile okur (jeton `%2$#@r@`).
+export const COGULLAR = ['relic.bridge', 'hero.streak.unit', 'a11y.relics.owned'];
 /**
  * iOS `Tally.stringsdict` çoğulları (Blok 157 ← iOS 143, KARAR 87 e): Tally özetinin
  * bekleyen nişan parçası. Aynı düzleme (`anahtar#one` · `#other`); TR tek biçim (`other`).
@@ -227,8 +240,19 @@ export const dilUret = dil => {
   for (const [k, v] of Object.entries(tally)) {
     if (k.startsWith('tally.')) cikti[k] = v;
   }
-  const sozluk = plistCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Localizable.stringsdict`).toString('utf8'));
-  const tallySozluk = plistCoz(goster(`CryptoHighway/Localization/${dil}.lproj/Tally.stringsdict`).toString('utf8'));
+  const lokalSozlukMetni = goster(`CryptoHighway/Localization/${dil}.lproj/Localizable.stringsdict`).toString('utf8');
+  const tallySozlukMetni = goster(`CryptoHighway/Localization/${dil}.lproj/Tally.stringsdict`).toString('utf8');
+  // iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı düz metin olarak (`tools/jest/cogulMetin.js`),
+  // taşınan anahtar "yok" sayılmaz. Bu üretecin `#one/#other` diye düzlediği çoğullar düz kopya olarak girmez.
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(lokalSozlukMetni, { haric: COGULLAR }))) {
+    if (dil === 'tr' && AD_CAKISMASI_TR.includes(k)) continue;
+    if (ONEKLER.some(o => k.startsWith(o)) || ANAHTARLAR.includes(k)) cikti[k] = v;
+  }
+  for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(tallySozlukMetni, { haric: TALLY_COGULLAR }))) {
+    if (k.startsWith('tally.')) cikti[k] = v;
+  }
+  const sozluk = plistCoz(lokalSozlukMetni);
+  const tallySozluk = plistCoz(tallySozlukMetni);
   for (const [kaynak, liste] of [[sozluk, COGULLAR], [tallySozluk, TALLY_COGULLAR]]) {
     for (const k of liste) {
       if (!kaynak[k]) throw new Error(`stringsdict ${dil}: ${k} yok`);

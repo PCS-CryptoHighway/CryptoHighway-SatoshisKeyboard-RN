@@ -69,6 +69,7 @@ NOBETLER=(
   "tools/nobet/extras_nav.py"
   "tools/nobet/kardes_ref.py"
   "tools/nobet/details_acik.py"
+  "tools/nobet/cogul_okuyucu.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"

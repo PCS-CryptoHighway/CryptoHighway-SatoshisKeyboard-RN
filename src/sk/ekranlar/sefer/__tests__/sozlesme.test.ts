@@ -32,6 +32,7 @@ import { AV_DEFTERI_AYNASI, YUZ_BOLEN, seferEUygunMu } from '../cekirdek';
 import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
+const { cogulMetinleri } = require('../../../../../tools/jest/cogulMetin');
 
 // Kök + ref filo env'inden (`kardesKaynak`, Blok 162).
 const { kok: SERVER, ref: SERVER_REF } = kardesKaynak('Server');
@@ -261,7 +262,13 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       return Object.fromEntries([...k.matchAll(/^\s+"([^"]+)": "((?:[^"\\]|\\.)*)",$/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]));
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
-    expect(Object.keys(iosEn)).toHaveLength(99); // iOS 7a022985: + sefer.rate.perHour
+    expect(Object.keys(iosEn)).toHaveLength(98); // iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul)
+    // iOS 156: çoğul şablonlar `.stringsdict`te, kod yedeğinde değil → tablonun çoğul anahtarları karşılaştırma dışı.
+    const cogul = new Set(
+      ['Sefer', 'Hunt'].flatMap(t => Object.keys(cogulMetinleri(I(`CryptoHighway/Localization/en.lproj/${t}.stringsdict`) ?? ''))),
+    );
+    expect([...cogul].filter(k => k in en)).toEqual(['hunt.distance.places']);
+    const enDuz = Object.fromEntries(Object.entries(en).filter(([k]) => !cogul.has(k)));
     // RN'in iOS'tan önce uyguladığı satırlar (tools/dil-ustune.mjs) yedeğe de aynı
     // biçimde uygulanır: fark yalnız bilinen, kendiliğinden kapanan satır olabilir.
     const ustune = execFileSync(
@@ -272,7 +279,7 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
         JSON.stringify(iosEn)],
       { encoding: 'utf8' },
     );
-    expect(JSON.parse(ustune)).toEqual(en);
+    expect(JSON.parse(ustune)).toEqual(enDuz);
   });
 
   test('dil tablosu üreticisi: --dogrula 🟢 (iOS .strings ile birebir)', () => {

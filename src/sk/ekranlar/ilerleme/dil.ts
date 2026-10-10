@@ -52,5 +52,20 @@ export const t = (anahtar: string, ...degerler: Array<string | number>): string 
 export const cogul = (anahtar: string, n: number, ...degerler: Array<string | number>): string =>
   bicimle(ham(`${anahtar}#${n === 1 ? 'one' : 'other'}`), [n, ...degerler]);
 
+/**
+ * Çoğul jetonunun argüman konumu (iOS stringsdict `%N$#@ad@`); listede yoksa 1 (`%1$#@…@`
+ * ya da konumsuz ilk jeton). Test `__tests__/dil.test.ts` iOS stringsdict'le ölçer.
+ */
+export const COGUL_KONUM: Readonly<Record<string, number>> = { 'a11y.relics.owned': 2 };
+
+/**
+ * iOS `AppLocale.plural(anahtar, değerler…)` birebir (Blok 164b): kategori jetonun kendi
+ * argümanından (`COGUL_KONUM`) seçilir — `a11y.relics.owned` (sahip, 5) her zaman "5 relics".
+ */
+export const cogulT = (anahtar: string, ...degerler: Array<string | number>): string => {
+  const n = Number(degerler[(COGUL_KONUM[anahtar] ?? 1) - 1]);
+  return bicimle(ham(`${anahtar}#${n === 1 ? 'one' : 'other'}`), degerler);
+};
+
 /** Tablonun ham hâli (test). */
 export const DIL_TABLOSU = TABLO;

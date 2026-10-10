@@ -2,7 +2,7 @@
  * Daily Return (a) dili — düz anahtar tablosu (Blok 100).
  *
  * `dil/{en,tr}.json` iOS `Localizable.strings`ten ÜRETİLİR (`dil/uret.mjs`;
- * nöbet `tools/nobet/gunluk_donus.py` D7 iOS 4189979e ile birebir ölçer); anahtar
+ * nöbet `tools/nobet/gunluk_donus.py` D7 iOS 50dffdc9 ile birebir ölçer); anahtar
  * adları iOS'unkiyle aynı. Dil seçimi SK kabuğununki (`skDil()` = i18next).
  */
 import en from './dil/en.json';

@@ -17,7 +17,6 @@ import { t } from '../../../../sk/ekranlar/ilerleme/dil';
 import { HoloCerceve, inter, mono } from '../../../../sk/ekranlar/ilerleme/ortak';
 import { useArena } from '../../../../sk/ekranlar/salon/durum';
 import { saydam } from '../../../../sk/ekranlar/sezon/parcalar';
-import { EKSTRA_SOZ } from '../../../../sk/ekranlar/aktivite/ekstra';
 import { horizontalScale, verticalScale } from '../../../../utils/metrics';
 
 const OyunModulleriKarti: React.FC = () => {
@@ -56,7 +55,7 @@ const OyunModulleriKarti: React.FC = () => {
             </Text>
           </View>
           <View style={[s.cip, { backgroundColor: saydam(vurgu, 0.12), borderColor: saydam(vurgu, 0.4) }]}>
-            <Text style={[mono(9, '900'), s.iz1, { color: vurgu }]}>{EKSTRA_SOZ.dojoCanli}</Text>
+            <Text style={[mono(9, '900'), s.iz1, { color: vurgu }]}>{t('activity.gameModules.live')}</Text>
           </View>
         </Pressable>
       </HoloCerceve>

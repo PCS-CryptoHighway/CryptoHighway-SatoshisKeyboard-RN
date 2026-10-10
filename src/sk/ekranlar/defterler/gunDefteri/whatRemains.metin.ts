@@ -19,14 +19,12 @@
  */
 import { dt, dtVarMi, iosBicim, type BicimArg } from '../ortak/metin';
 
-/** EN KANONİK GÖVDE — iOS `WhatRemainsMetin.enYedek` (= `en.lproj/WhatRemains.strings`) ile BİREBİR. */
+/** EN KANONİK GÖVDE — iOS `WhatRemainsMetin.enYedek` (= `en.lproj/WhatRemains.strings`) ile BİREBİR; iOS 156 çoğulları (`a11y.counter.LONGEST_WATCH` · `a11y.rung`) `.stringsdict`te, yedekte yok. */
 export const WHAT_REMAINS_EN_YEDEK: Readonly<Record<string, string>> = {
   'whatRemains.a11y.claim': 'Take this rung. Reward: %@ gold.',
   'whatRemains.a11y.counter.CHAINS': 'Chains, lifetime total: %@. This number never resets.',
   'whatRemains.a11y.counter.DEEPEST_CHAIN': 'Deepest chain: %@. A peak — it only rises.',
-  'whatRemains.a11y.counter.LONGEST_WATCH': 'Longest watch: %@ days. A peak — it stands even after a streak breaks.',
   'whatRemains.a11y.counter.PEAK_COMBO': 'Peak combo: %@. A peak — it only rises.',
-  'whatRemains.a11y.rung': 'Rung %1$@. Reached at %2$@ chains.',
   'whatRemains.claim.cta': 'TAKE IT',
   'whatRemains.counter.CHAINS': 'CHAINS',
   'whatRemains.counter.DEEPEST_CHAIN': 'DEEPEST CHAIN',

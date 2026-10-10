@@ -31,6 +31,7 @@ import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { ustuneUygula } from '../dil-ustune.mjs';
 import { cogulDuzle, plistCoz } from '../../src/sk/ekranlar/ilerleme/kaynak/cikar.mjs';
+import cogulMetin from '../jest/cogulMetin.js';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // `SK_IOS_KOK` (mağaza nöbetiyle aynı ad): iOS kökü başka bir worktree'deyse (ör. kardeş `../IOS` çalışma
@@ -100,9 +101,16 @@ for (const dil of ['en', 'tr']) {
     cogullar[`${k}#one`] = d.one;
     cogullar[`${k}#other`] = d.other;
   }
+  const genelSuz = k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k) || ARCADE_KATALOG.includes(k);
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar
+  // "yok" sayılmaz. Uyanışın kendi `#one/#other` diye düzlediği çoğullar düz kopya olarak girmez.
+  const genelSozlukYol = cogulMetin.cogulYolu(genelYol);
+  const genelCogul = cogulMetin.cogulMetinleri(existsSync(genelSozlukYol) ? readFileSync(genelSozlukYol) : '');
   const tablo = {
     ...stringsAyristir(u),
-    ...stringsAyristir(g, k => k.startsWith('sk.iz.') || k.startsWith('guest.entry.') || GENEL.includes(k) || ARCADE_KATALOG.includes(k)),
+    ...cogulMetin.cogulMetinleri(sz, { haric: UYANIS_COGULLAR }),
+    ...stringsAyristir(g, genelSuz),
+    ...Object.fromEntries(Object.entries(genelCogul).filter(([k]) => genelSuz(k))),
     ...cogullar,
   };
   dilTablolari[dil] = Object.fromEntries(Object.keys(tablo).sort().map(k => [k, tablo[k]]));

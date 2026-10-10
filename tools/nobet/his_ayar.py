@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "his_ayar"
 IOS_KOK = os.environ.get("SK_HIS_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -111,6 +111,8 @@ def main():
     kok_ios = ios("CryptoHighway/SK/Kabuk/SKKokKabuk.swift")
     pro_ios = ios("CryptoHighway/View/Main/Terminal/CryptoView.swift")
     dil_ios = {k: ios(v) for k, v in IOS_DIL.items()}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    dil_cogul = {k: cogul_metinleri(ios(cogul_yolu(v)) or "") for k, v in IOS_DIL.items()}
     if not all((ayar_ios, olcek_ios, kok_ios, pro_ios)) or not all(dil_ios.values()):
         bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} okunamadı ({IOS_KOK}) — ölçülemedi")
     kural(re.search(r'SettingsSectionTitle\(title: AppLocale\.t\("settings\.section\.general"\)[\s\S]*?'
@@ -155,6 +157,8 @@ def main():
             d = {}
         for rn, io in ESLEME.items():
             beklenen = ios_dizgi(dil_ios[dil], io)
+            if beklenen is None:
+                beklenen = dil_cogul[dil].get(io)
             kural(beklenen is not None and json_degeri(d, rn) == beklenen, f"H3-{dil}-{rn}", yol)
 
     # ── H4 tek haptik kapısı ──────────────────────────────────────────────

@@ -23,11 +23,15 @@ export const t = (anahtar: string): string => {
 
 /**
  * iOS `String(format:)`in bu tabloda geçen iki biçimi: `%d` (tam sayı) ve
- * `%@` (hazır dize). Sıra korunur; fazladan yer tutucu olduğu gibi kalır.
+ * `%@` (hazır dize); konumlu `%N$d` / `%N$@` (Blok 164b). Sıra korunur; fazladan
+ * yer tutucu olduğu gibi kalır.
  */
 export const tf = (anahtar: string, ...degerler: Array<string | number>): string => {
-  let i = 0;
-  return sayiEkiDuzelt(t(anahtar), degerler, skDil()).replace(/%[d@]/g, m => (i < degerler.length ? String(degerler[i++]) : m));
+  let sira = 0;
+  return sayiEkiDuzelt(t(anahtar), degerler, skDil()).replace(/%(?:(\d+)\$)?[d@]/g, (m, konum: string | undefined) => {
+    const i = konum ? Number(konum) - 1 : sira++;
+    return i < degerler.length ? String(degerler[i]) : m;
+  });
 };
 
 /** Test ve sözleşme için: iki dilin anahtar kümesi. */

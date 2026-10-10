@@ -11,7 +11,7 @@
  *   · hedefsiz (0) TARGET CHAIN satırı basılmaz; günün başında "NOT YET / 12"
  *   · ham modifier kimliği ekrana çıkmaz (köşe etiketi `daily.op.short`)
  *   · haftalık ray YALNIZ sunucu `upcoming` verirse; hedef/kese rayda yok
- *   · sayaç "SYNCING" der, "—" değil; kadans kalan süreden
+ *   · sayaç `daily.card.syncing` der ("SYNCING" · "EŞİTLENİYOR"; Blok 164b aynı rol), "—" değil; kadans kalan süreden
  *   · claim hatası düğmenin dibinde (ölü kod değil)
  *   · KARAR 53 (d/e): sunucu `rewardEligible == false` derse CLAIM çizilmez, ödül duvarı
  *     (`SkOdulDuvari kaynak="daily_challenge"`) çizilir — hedef tuttuysa CLAIM yerine,
@@ -300,7 +300,7 @@ const SayacKarti: React.FC<{ gorev: GunlukGorev }> = ({ gorev }) => {
       <View style={stiller.flex1Gap2}>
         <Yazi rol="satir" renk={alfa(MAVI, 0.8)}>{t('daily.op.nextRotation')}</Yazi>
         <Text testID="gunluk-geri-sayim" numberOfLines={1} style={[mono(20, '900'), { color: metin }]}>
-          {kalan === null ? 'SYNCING' : saat(kalan)}
+          {kalan === null ? t('daily.card.syncing') : saat(kalan)}
         </Text>
       </View>
       <View style={stiller.alignItemsFlexendGap2}>

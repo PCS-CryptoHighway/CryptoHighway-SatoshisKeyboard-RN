@@ -17,6 +17,7 @@
  * Kaynak yoksa çıkış 2 (⚪ ölçülemedi): uydurma tablo yazılmaz.
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -74,6 +75,23 @@ const kaynakOku = yol => {
   }
 };
 
+/**
+ * Tablonun `.stringsdict`i (iOS 156: çoğul şablonlar oraya taşındı) — `other` açılımıyla düz metin
+ * (`tools/jest/cogulMetin.js`); tablonun çoğulu yoksa boş. Taşınan anahtar "yok" sayılmaz.
+ */
+const cogulOku = stringsYolu => {
+  const yol = cogulMetin.cogulYolu(stringsYolu);
+  if (IOS_DIR) {
+    const tam = resolve(IOS_DIR, yol);
+    return cogulMetin.cogulMetinleri(existsSync(tam) ? readFileSync(tam) : '');
+  }
+  try {
+    return cogulMetin.cogulMetinleri(execFileSync('git', ['-C', IOS, 'show', `${REF}:${yol}`], { stdio: ['ignore', 'pipe', 'ignore'] }));
+  } catch {
+    return {};
+  }
+};
+
 const kaynakSha = () => {
   if (IOS_DIR) return null;
   return execFileSync('git', ['-C', IOS, 'rev-parse', REF], { encoding: 'utf8' }).trim();
@@ -116,7 +134,7 @@ const uret = () => {
     for (const t of TABLOLAR) {
       const { tablo, sayi } = stringsAyristir(kaynakOku(yolu(dil, t)), `${dil}/${t}`);
       sayim[`${dil}/${t}`] = sayi;
-      for (const [k, v] of Object.entries(tablo)) {
+      for (const [k, v] of Object.entries({ ...tablo, ...cogulOku(yolu(dil, t)) })) {
         // İki tablo aynı anahtarı taşıyabilir (`reckoning.line.*`); değer
         // AYNIYSA tek yazılır, farklıysa hangi cümlenin basılacağı belirsizdir.
         if (k in cikti[dil] && cikti[dil][k] !== v) kirmizi(`${dil}: "${k}" iki tabloda farklı değerle`);
@@ -126,11 +144,12 @@ const uret = () => {
   }
   for (const dil of DILLER) {
     const ana = kaynakOku(yolu(dil, 'Localizable'));
+    const anaCogul = cogulOku(yolu(dil, 'Localizable'));
     for (const k of LOCALIZABLE_ANAHTARLARI) {
       const kac = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const m = new RegExp(`^\\s*"${kac}"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"\\s*;`, 'm').exec(ana);
-      if (!m) kirmizi(`${dil}/Localizable: "${k}" yok`);
-      const { tablo } = stringsAyristir(`"${k}" = "${m[1]}";`, `${dil}/Localizable`);
+      if (!m && !(k in anaCogul)) kirmizi(`${dil}/Localizable: "${k}" yok`);
+      const { tablo } = m ? stringsAyristir(`"${k}" = "${m[1]}";`, `${dil}/Localizable`) : { tablo: anaCogul };
       if (k in cikti[dil] && cikti[dil][k] !== tablo[k]) kirmizi(`${dil}: "${k}" iki tabloda farklı değerle`);
       cikti[dil][k] = tablo[k];
     }

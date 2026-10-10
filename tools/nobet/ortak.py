@@ -7,6 +7,8 @@ Hiçbir nöbet eşleşen DEĞERİ basmaz: yalnız dosya:satır ve desen adı.
 """
 import json
 import os
+import plistlib
+import re
 import subprocess
 import sys
 
@@ -64,3 +66,47 @@ def kardes_kaynak(ad):
     env = next((os.environ[n] for n in koklar if os.environ.get(n)), None)
     kok = os.path.normpath(os.path.join(KOK, env)) if env else os.path.normpath(os.path.join(KOK, "..", klasor))
     return {"kok": kok, "ref": os.environ.get(ref_adi) or "origin/sk"}
+
+
+COGUL_JETON = re.compile(r"%(\d+\$)?#@(\w+)@")
+COGUL_INDISSIZ = re.compile(r"%%|%(?!\d+\$)")
+
+
+def cogul_yolu(strings_yolu):
+    """`<tablo>.strings` → `<tablo>.stringsdict` (aynı klasör, aynı ad)."""
+    return re.sub(r"\.strings$", ".stringsdict", str(strings_yolu))
+
+
+def cogul_metinleri(metin, haric=()):
+    """Çoğul girişin düz metni — JS `tools/jest/cogulMetin.js › cogulMetinleri` ile TEK KURAL (Blok 164a).
+
+    iOS `tools/ortak/cogul_metin.py` (Blok 156) ile aynı açılım: biçim anahtarındaki jeton
+    (`%2$#@c@`) değişkenin `other` biçimiyle açılır; indis taşıyan jetonda varyanttaki indissiz
+    belirteç (`%d`) jetonun argümanını alır (`%2$d`). `metin` `.stringsdict` içeriğidir (str/bytes);
+    boşsa/yoksa {}. `haric` — okuyucunun kendisi `anahtar#one/#other` diye düzlediği anahtarlar.
+    Kullanım: `tablo.update(cogul_metinleri(oku(cogul_yolu(strings_yolu)), haric=…))`.
+    """
+    if not metin:
+        return {}
+    if isinstance(metin, str):
+        if not metin.strip():
+            return {}
+        metin = metin.encode("utf-8")
+    sozluk = plistlib.loads(metin)
+    metinler = {}
+    for anahtar, giris in sozluk.items():
+        if not isinstance(giris, dict) or anahtar in haric:
+            continue
+        bicim = giris.get("NSStringLocalizedFormatKey", "")
+        metinler[anahtar] = COGUL_JETON.sub(lambda m: _cogul_ac(m, giris), bicim)
+    return metinler
+
+
+def _cogul_ac(m, giris):
+    degisken = giris.get(m.group(2))
+    diger = degisken.get("other") if isinstance(degisken, dict) else None
+    if not isinstance(diger, str):
+        return m.group(0)
+    if not m.group(1):
+        return diger
+    return COGUL_INDISSIZ.sub(lambda x: x.group(0) if x.group(0) == "%%" else "%" + m.group(1), diger)

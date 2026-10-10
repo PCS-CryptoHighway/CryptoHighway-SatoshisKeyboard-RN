@@ -23,6 +23,7 @@
  *   --dogrula: yazmaz; fark 🔴 1 · iOS yok ⚪ 2 · eş 🟢 0.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
@@ -71,7 +72,9 @@ const stringsOku = dil => {
     const anahtar = m[1].replace(/\\"/g, '"');
     tablo[anahtar] = m[2].replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
   }
-  return tablo;
+  // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
+  const sozluk = cogulMetin.cogulYolu(yol);
+  return { ...tablo, ...cogulMetin.cogulMetinleri(existsSync(sozluk) ? readFileSync(sozluk) : '') };
 };
 
 /** Swift yorumlarını söker (dize içi `//` bu dosyalarda yok — ölçüldü). */

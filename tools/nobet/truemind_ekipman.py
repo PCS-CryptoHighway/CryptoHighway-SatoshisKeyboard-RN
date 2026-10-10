@@ -41,7 +41,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
 
 AD = "truemind_ekipman"
 IOS_KOK, IOS_REF = kardes_kaynak("IOS")["kok"], kardes_kaynak("IOS")["ref"]  # filo env'i (Blok 162)
@@ -139,6 +139,9 @@ def main():
     if ios_en is None or ios_tr is None:
         bitir(OLCULEMEDI, f"{AD}: iOS dil tablosu okunamadı")
     ios_tablo = {"en": strings_coz(ios_en), "tr": strings_coz(ios_tr)}
+    # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    for d in ios_tablo:
+        ios_tablo[d].update(cogul_metinleri(ios(cogul_yolu(IOS_DIL.format(dil=d))) or ""))
 
     activity = oku(ACTIVITY) or ""
     dosyalar = {}
