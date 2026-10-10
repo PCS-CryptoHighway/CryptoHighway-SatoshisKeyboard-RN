@@ -49,7 +49,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, izlenen_dosyalar  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu, izlenen_dosyalar  # noqa: E402
 
 AD = "gunluk_hatirlatici"
 IOS_KOK = os.environ.get("SK_DONUS_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
@@ -116,11 +116,20 @@ def ios(yol):
     return r.stdout
 
 
+def ios_cogul(yol, haric=()):
+    """iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
+    Tablonun `.stringsdict`i yoksa {}."""
+    r = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(yol)}"], capture_output=True)
+    return cogul_metinleri(r.stdout if r.returncode == 0 else b"", haric)
+
+
 def ios_strings(dil):
-    m = ios(f"CryptoHighway/Localization/{dil}.lproj/Localizable.strings")
+    yol = f"CryptoHighway/Localization/{dil}.lproj/Localizable.strings"
+    m = ios(yol)
     out = {}
     for a in re.finditer(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)";', m, re.M):
         out[a.group(1).replace('\\"', '"')] = a.group(2).replace('\\"', '"').replace("\\n", "\n")
+    out.update(ios_cogul(yol))
     return out
 
 
