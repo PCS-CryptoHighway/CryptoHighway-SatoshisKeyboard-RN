@@ -1,5 +1,32 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-11 · RN-ayna-179 — Blok 179: RN ayna ← Server 166+180 (**220571a1**) + iOS 178/185 (**792aa12e**) (dal `sk-rn-ayna-179` ← `sk-rn-birlesim-170` b7520a77 (Blok 202 ucu), worktree `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 179**) · **`sk`ye BİRLEŞMEDİ**
+
+Env (b) (her koşu): `SK_IOS_KOK`/`SK_IOS_DIR`/`SK_KABUK_IOS_KOK`/`SK_AYNA_IOS=../IOS-ayna-185` · `SK_IOS_REF=792aa12e` · `SK_SERVER_DIR`/`SK_AYNA_SERVER`/`SK_TAHTA_SERVER_KOK=../Server-180` · `SK_SERVER_REF=220571a1` · `SK_SUNUCU_WORKTREE=Server-180`. `node_modules` APFS klonu `RN-birlesim-170` (notify-kit dahil). Kanca `RN/.git/hooks/pre-push` → RN-env-162 (dokunulmadı).
+
+- **(0) ölçüm (taban b7520a77, env b):** `--hizli` 🟢 48 · 🔴 2 + jest 1 = 202'nin 3 kırmızısı. Kapsam tablosu:
+
+  | Madde | RN'de bugün (b7520a77) | Server 180 / iOS 185 | İş |
+  |---|---|---|---|
+  | ⓘ kabuk aynası (`src/sk/bilgi`) | 10 dosya eski (craft · events · vote · transparency · arcade EN+TR, strike TR) | SOR-J `urun` · J1–J9 rol adları · strike TR nasil[3-4] ("düz", "Gold'u") | `bilgi-ayna.mjs` yeniden üretim |
+  | Terminal ⓘ (`src/sk/terminal/bilgi`) | pin Server b59befa4 / iOS b6ae46b1 → "fall back to Jupiter" (YANLIŞ, terminal.feed) · equip/battery "forge" | `terminal.feed` OFFLINE, yedek yok · Quantum Reforge · token J1–J9 | pin → 220571a1 / 792aa12e; perps.rules gövdesi aynı (yalnız başlık) |
+  | Sefer dil (`sefer/dil`) | TR "… SLOT" · `%d` · çoğul yok | iOS 178 TR "… YUVA" · `%1$d` · `Sefer.stringsdict` (returned.body, calibration.counter) | üreteç + `#one/#other` + `cogulTf` |
+  | Boards dil (`tahta/dil`) | pin Server da66ca27 / iOS 93907ef7; `sk.boards.puan` tekil yok ("1 pts") | Server 166 `puan_one/_other` · iOS 178 `Localizable.stringsdict` | pin → 220571a1 / 792aa12e; `_one/_other` sözleşmesi; IOS_GECIKME kapandı (iOS yetişti) |
+  | Salon sözleşme (`styleSignature`) | ayrıştırıcı düz dize bekliyor → 🔴 | iOS 171 `return AppLocale.t("fight.stance.style.*")` | ayrıştırıcı anahtarı EN tablodan çözer + anahtarı da yazar |
+  | Fight Arena metni (aynı rol) | 9 sabit EN: imza 4 · EQUIPPED · FIRST CLEAR · NEW BEST · PERFECT/HIT/MISS · yargı WHIFF | iOS 171 tablodan; TR "DENGELİ FORM", "KUŞANILI", "İLK GEÇİŞ", "YENİ REKOR", "KUSURSUZ/İSABET/ISKA"; tören MISS → `etiket.whiff` | RN salon kodu aynı anahtarları okur |
+  | iOS 178 öteki 7 çoğul (`arcade.tahta.*` · `ors.*` · `train.p02.olcum`) | RN'de yüzey yok (ölçüldü, grep 0) | — | iş yok |
+  | Pin'li iOS dilimleri (çekmece · dönüş · duvar · his · quest · sahne · streak · tören) | kendi pin'leri | iOS 792aa12e'de ölçüldü: hepsi 🟢; `gunluk_hatirlatici` ⚪ (iOS çapası `s-conv-halk-yok` kaybolmuş) | pin'ler değişmedi; ⚪ raporda |
+  | Server pin'li (paket b59befa4 · details 9a2ed6a2) | — | Server 220571a1'de 🟢 | değişmedi |
+
+- **(1) ✓ 🔴 kapılar (önce kırmızı):** `cogulMetin.test` `kategori:'one'` (JS = Python) · `sefer/sozlesme` çoğul satırları + `cogulTf` (✕ 2) · `tahta_serit` B6 yeni pin'lerde 🔴 14 · `sk-salon/sozlesme` `DURUS_IMZASI_ANAHTARI` + "Fight Arena: iOS ekranlarının okuduğu her anahtar RN'de" (✕ 2) · `kulvar.test` "1 pt" · `sk-salon/ekranlar` EN+TR imza/KUŞANILI · `sefer/ekran` 1 saat.
+- **(2) ✓ aynalar:** `f2f3b1f5` ⓘ kabuk (171 sayfa) · `fe2cc245` çoğul yardımcısı `kategori` (JS `cogulMetin.js` + Python `ortak.py`, tek kural) · `c6e4bc71` Sefer (105 anahtar, `#one/#other`; ekran `cogulTf('sefer.returned.body', saat, saat)` = iOS) · `a2cf0c66` Boards (58 anahtar; `tahtaCogulTf('sk.boards.puan', Int(v.rounded()))`; nöbet B6 aynı kural) · `58a40d32` + `4cc38954` Salon (ayrıştırıcı `AppLocale.t` çözer, `durusImzasi` EN değeri aynen = iddia gevşemedi; `durusImzasiAnahtari` + `dovusAnahtarlari` 34 anahtar; ONEKLER + `etiket.`; tablo 107 anahtar) · `50f0b7fe` Terminal (11 dosya) + `kardes_ref_mutasyon` M3 çapası.
+- **(3) kanıt (env b):** `tsc` **0** · tam jest `--no-cache` **3071/3080, kırık 0** (son filo içi 3072/3081) · **tam filo 🟢 52 · 🔴 0 · 🟠 2 (`sanal_dolar` · eslint 60/226 tavanda) · ⚪ 2 (ad listesi · `openapi.json`)** = 202 env (a) tabanı. Ara koşuda `cogul_okuyucu` C1 benim yeni salon okuyucumu yakaladı (iOS `.strings` okuyup `.stringsdict` açmıyordu) → `4cc38954`.
+- **Mutasyon** (temiz ağaç, env b): yeni `ayna179_mutasyon` **14/14** (koşu 1'de S2 "1 hours" YAŞADI → 1 saatlik ekran testi) · `tahta_serit` **24/24** (K8 çapası Blok 133'ten beri bayattı) · `cogul_okuyucu` **16/16** (M6 YAŞADI: C3 yalnız metin arıyordu → Python yardımcısının varsayılanı davranışla ölçülür; M9 çapası tek çağrılı salon üretecine) · `kardes_ref` **15/15**; geçersiz 0. Karneler `tools/nobet/*-mutasyon-karnesi.txt`.
+- **Gradle** `assembleDebug --no-daemon -Pandroid.builder.sdkDownload=false -PuseUnity=false -PreactNativeArchitectures=arm64-v8a` (JDK 17, `ANDROID_HOME=~/sk-data/android-sdk`) **çıkış 0, 1 dk 32 sn** (04:04:48 → 04:06:21), apk 80 211 989 B (sha256 `11b4b3899efee45a…`) → build klasörleri silindi.
+- **Dört başlık** (dokunulan yüzeyler: ⓘ sayfaları · Sefer dönüş kartı · Boards puan hücresi · Dōjō kapısı / Stance Chamber / dövüş yargısı + töreni · Terminal ⓘ): (1) animasyon/efekt — değişmedi (yalnız metin); hitch **ölçülemedi** · (2) ses/haptik — değişmedi; cihazda **ölçülemedi** · (3) anatomi — TR satırlar uzadı ("DAYANIKLILIK DURUŞU", "PARRY DİSİPLİNİ", "BİRİNCİ YUVA"): taşma cihazda **ölçülemedi**; M0 yan yana kare **ölçülemedi** (AVD `sk_spike_a5` var, açık cihaz ve girişli hesap yok) · (4) oynanış/akış — değişmedi; EN+TR render testleri jest'te yeşil.
+- **Env (a) notu:** pin'ler ileri alındı (Boards · Terminal 220571a1/792aa12e) ve ⓘ aynası Server 180'e eşit → 164b env'iyle (`Server-146`) koşulursa `bilgi-ayna` 🔴 beklenir; sk'ye iniş önkoşulu Server 180 + iOS 185 sk'de.
+- **Push:** yalnız dal `sk-rn-ayna-179` (env b). `sk`ye push YOK → `BIRLESIM-BETIGI-2.md` "## Blok 179".
+
 ## 2026-10-11 · RN-birlesim-170 — Blok 202: `sk-rn-birlesim-170` ← RN sk **01c5033d** (164a + 164b) (worktree `RN-birlesim-170`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 202**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(1) ✓ merge --no-ff origin/sk 01c5033d** → `64ecbfb3`. İki çakışma, eksiltmesiz: `DURUM.md` başı (170 bölümü üstte, 164b bölümü altında; hepsi kaldı) · `tools/nobetler.sh` (`details_acik` + `cogul_okuyucu` ikisi de listede). `gunlukDonus/dil/{uret.mjs,en.json,tr.json}` otomatik birleşti → `uret.mjs --dogrula` 🟢 (52 anahtar × 2 dil) iki env'de.
