@@ -91,6 +91,11 @@ describe('değer ve yön (iOS `deger` · `renk`)', () => {
     expect(kulvarDegeri('arcade', 0.004, 'en')).toBe('$0.00');
     expect(kulvarDegeri('volume', 1234.5, 'en')).toBe('$1,234.50');
     expect(kulvarDegeri('lfa', 1234, 'en')).toBe('1,234 pts');
+    // RN Blok 179 ← iOS 178/185 `AppLocale.plural("sk.boards.puan", metin, Int(v.rounded()))`: tekil "pt".
+    expect(kulvarDegeri('arena', 1, 'en')).toBe('1 pt');
+    expect(kulvarDegeri('lfa', 0.6, 'en')).toBe('1 pt');
+    expect(kulvarDegeri('lfa', 0, 'en')).toBe('0 pts');
+    expect(kulvarDegeri('lfa', 1.5, 'en')).toBe('2 pts');
     expect(kulvarDegeri('tradeAvg', 5.2, 'en')).toBe('+5.20%');
   });
 
@@ -99,6 +104,7 @@ describe('değer ve yön (iOS `deger` · `renk`)', () => {
     expect(kulvarDegeri('arcade', 12.5, 'tr')).toBe('+$12,50');
     expect(kulvarDegeri('volume', 1234.5, 'tr')).toBe('$1.234,50');
     expect(kulvarDegeri('mergeFall', 1234, 'tr')).toBe('1.234 puan');
+    expect(kulvarDegeri('arena', 1, 'tr')).toBe('1 puan'); // TR one = other
     expect(kulvarDegeri('account', -1.2, 'tr')).toBe('-%1,20');
   });
 

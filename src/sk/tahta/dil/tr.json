@@ -28,6 +28,8 @@
   "sk.boards.odul.h2oGold": "%1$@ H2O · %2$@ gold",
   "sk.boards.okunamadi": "SUNUCUNUN CEVABI OKUNAMADI",
   "sk.boards.puan": "%@ puan",
+  "sk.boards.puan#one": "%@ puan",
+  "sk.boards.puan#other": "%@ puan",
   "sk.boards.sirada": "%@ SIRALANDI",
   "sk.boards.tahtaYok": "SUNUCU BU KULVAR İÇİN TABLO TUTMUYOR",
   "sk.kesimKayit.baslik": "KESİM ÖDÜLLERİ",

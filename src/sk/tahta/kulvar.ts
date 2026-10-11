@@ -19,7 +19,7 @@ import { isaretli, metin as dolarMetni } from '../para/sanalDolar';
 import { sayiMetni, yuzdeMetni, type SayiDili } from '../sayi/sayi';
 import { yon } from '../piyasa/bicim';
 import { skT } from '../kabuk/dil';
-import { tahtaT, tahtaTf } from './dil';
+import { tahtaCogulTf, tahtaT, tahtaTf } from './dil';
 import type { KesimHali, TahtaHali } from './servis';
 import type { KesimKaydi, KesimSatiri, TahtaOdulu } from './tipler';
 
@@ -207,7 +207,8 @@ export const kulvarDegeri = (k: TahtaKulvari, v: number, dil: SayiDili): string 
     case 'lfa':
     case 'mergeFall':
     case 'arena':
-      return tahtaTf('sk.boards.puan', hane(v, dil, 0));
+      // iOS 185 `AppLocale.plural("sk.boards.puan", metin, Int(v.rounded()))` — "1 pt" / "2 pts".
+      return tahtaCogulTf('sk.boards.puan', Math.sign(v) * Math.round(Math.abs(v)), hane(v, dil, 0)); // Swift .rounded(): yarım sıfırdan uzağa
     default:
       return yuzdeMetni(v, dil);
   }

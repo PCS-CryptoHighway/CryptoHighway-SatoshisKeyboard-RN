@@ -28,6 +28,8 @@
   "sk.boards.odul.h2oGold": "%1$@ H2O · %2$@ gold",
   "sk.boards.okunamadi": "THE SERVER'S ANSWER COULDN'T BE READ",
   "sk.boards.puan": "%@ pts",
+  "sk.boards.puan#one": "%@ pt",
+  "sk.boards.puan#other": "%@ pts",
   "sk.boards.sirada": "%@ RANKED",
   "sk.boards.tahtaYok": "THE SERVER KEEPS NO BOARD FOR THIS LANE",
   "sk.kesimKayit.baslik": "CUTOFF REWARDS",

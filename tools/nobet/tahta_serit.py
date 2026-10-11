@@ -45,9 +45,9 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul
 AD = "tahta_serit"
 MASA = os.path.dirname(KOK)
 IOS_KOK = os.environ.get("SK_TAHTA_IOS_KOK") or os.path.join(MASA, "IOS")
-IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "93907ef7"
+IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "792aa12e"  # RN Blok 179 (önce 93907ef7)
 SRV_KOK = os.environ.get("SK_TAHTA_SERVER_KOK") or os.path.join(MASA, "Server")
-SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "da66ca27"
+SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "220571a1"  # RN Blok 179 (önce da66ca27)
 
 IOS_TAHTA_SERVIS = "CryptoHighway/SK/Servis/SKKulvarTahtasiServisi.swift"
 IOS_KESIM_SERVIS = "CryptoHighway/SK/Servis/SKKesimKayitlariServisi.swift"
@@ -62,7 +62,7 @@ SRV_GRUPLAR = {"boards": "sk.boards.", "kesimKayit": "sk.kesimKayit."}
 # Blok 133: Server 127 iki TR satırını değiştirdi, iOS aynası henüz yok → iOS bu anahtarlarda ÖNCEKİ Server
 # ref'inin değerini taşır (başka değer 🔴); iOS yetişince istisna bayat 🔴. Liste `dil/uret.mjs` IOS_GECIKME ile aynı olmalı.
 IOS_GECIKME_ONCEKI = "4636f503"
-IOS_GECIKME_TR = ["sk.boards.kulvar.play", "sk.boards.sirada"]
+IOS_GECIKME_TR = []  # RN Blok 179: iOS 185 iki satıra yetişti (önce kulvar.play · sirada)
 
 DIZIN = "src/sk/tahta"
 TIPLER = f"{DIZIN}/tipler.ts"
@@ -132,8 +132,31 @@ def ios_strings(dil):
         tablo[m.group(1)] = m.group(2).replace('\\"', '"').replace("\\n", "\n")
     # iOS 156: çoğul şablonlar `.stringsdict`te — `other` açılımı (`ortak.cogul_metinleri`); taşınan anahtar "yok" sayılmaz.
     c = subprocess.run(["git", "-C", IOS_KOK, "show", f"{IOS_REF}:{cogul_yolu(IOS_DIL[dil])}"], capture_output=True)
-    tablo.update(cogul_metinleri(c.stdout if c.returncode == 0 else b""))
+    sozluk = c.stdout if c.returncode == 0 else b""
+    tablo.update(cogul_metinleri(sozluk))
+    # RN Blok 179 ← iOS 178: stringsdict varyantları `K#one` · `K#other` (Server `K_one` · `K_other`).
+    for kategori in ("one", "other"):
+        tablo.update({f"{k}#{kategori}": v for k, v in cogul_metinleri(sozluk, kategori=kategori).items()})
     return tablo
+
+
+def sunucu_satirlari(onek, json_):
+    """Server i18next çoğulu `K_one` · `K_other` → `K` (= other) + `K#one` · `K#other`; `uret.mjs` ile aynı kural."""
+    t = {}
+    for k, v in json_.items():
+        m = re.match(r"^(.+)_(one|other)$", k)
+        if not m:
+            t[onek + k] = ios_bicimi(v)
+            continue
+        t[f"{onek}{m.group(1)}#{m.group(2)}"] = ios_bicimi(v)
+        if m.group(2) == "other":
+            t[onek + m.group(1)] = ios_bicimi(v)
+    return t
+
+
+def tek_konum(s):
+    """iOS çoğul açılımı tek yer tutucuyu `%1$@` yazar; tek konumlu metinde `%@` ile eş (`uret.mjs › tekKonum`)."""
+    return s.replace("%1$", "%") if isinstance(s, str) and not re.search(r"%[2-9]\$", s) else s
 
 
 def ios_bicimi(deger):
@@ -253,19 +276,18 @@ for dil in ("en", "tr"):
     ist = ios_strings(dil)
     beklenen = {}
     for grup, onek in SRV_GRUPLAR.items():
-        for k, v in json.loads(goster(SRV_KOK, SRV_REF, SRV_DIL.format(dil=dil, grup=grup), "Server")).items():
-            beklenen[onek + k] = ios_bicimi(v)
-    kural(len(beklenen) == 56, f"B6-{dil}-server-56", SRV_DIL.format(dil=dil, grup="*"))
+        beklenen.update(sunucu_satirlari(onek, json.loads(goster(SRV_KOK, SRV_REF, SRV_DIL.format(dil=dil, grup=grup), "Server"))))
+    # 56 düz anahtar + Blok 179 çoğulu `sk.boards.puan` (#one · #other).
+    kural(len([k for k in beklenen if "#" not in k]) == 56 and len([k for k in beklenen if "#" in k]) == 2, f"B6-{dil}-server-56", SRV_DIL.format(dil=dil, grup="*"))
     gecikme = IOS_GECIKME_TR if dil == "tr" else []
     onceki = {}
     for grup, onek in SRV_GRUPLAR.items():
         if gecikme:
-            for k, v in json.loads(goster(SRV_KOK, IOS_GECIKME_ONCEKI, SRV_DIL.format(dil=dil, grup=grup), "Server")).items():
-                onceki[onek + k] = ios_bicimi(v)
+            onceki.update(sunucu_satirlari(onek, json.loads(goster(SRV_KOK, IOS_GECIKME_ONCEKI, SRV_DIL.format(dil=dil, grup=grup), "Server"))))
     kural(sorted(tablo) == sorted(beklenen), f"B6-{dil}-anahtar-kumesi", f"{DIZIN}/dil/{dil}.json")
     for k, v in beklenen.items():
         kural(tablo.get(k) == v, f"B6-{dil}-{k}-server", f"{DIZIN}/dil/{dil}.json")
-        kural(ist.get(k) == v or (k in gecikme and ist.get(k) == onceki.get(k)), f"B6-{dil}-{k}-iOS", IOS_DIL[dil])
+        kural(tek_konum(ist.get(k)) == tek_konum(v) or (k in gecikme and ist.get(k) == onceki.get(k)), f"B6-{dil}-{k}-iOS", IOS_DIL[dil])
     for k in gecikme:
         kural(k in beklenen and ist.get(k) != beklenen[k], f"B6-{dil}-{k}-iOS-gecikmesi-bayat", IOS_DIL[dil])
     anahtarlar[dil] = tablo
@@ -276,7 +298,7 @@ for dil in ("en", "tr"):
 m_gec = re.search(r"IOS_GECIKME = \{ onceki: '(\w+)', tr: \[([^\]]*)\] \}", metinler[DIL_URET])
 kural(m_gec and m_gec.group(1) == IOS_GECIKME_ONCEKI and re.findall(r"'([\w.]+)'", m_gec.group(2)) == IOS_GECIKME_TR,
       "B6-gecikme-listesi-uret-ile-ayni", DIL_URET)
-okunan = set(re.findall(r"\btahtaTf?\('([\w.]+)'", tum_src)) | set(re.findall(r"\b(?:skT|tT)\('([\w.]+)'", tum_src))
+okunan = set(re.findall(r"\btahta(?:Tf?|CogulTf)\('([\w.]+)'", tum_src)) | set(re.findall(r"\b(?:skT|tT)\('([\w.]+)'", tum_src))
 for k in sorted(okunan):
     kural(k in anahtarlar.get("en", {}) or k in ORTAK_ANAHTAR, f"B6-okunan-{k}", DIZIN)
 kural(len(okunan) >= 50, "B6-vakum", DIZIN)
