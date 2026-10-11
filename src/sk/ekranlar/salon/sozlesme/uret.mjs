@@ -15,6 +15,7 @@
  * Çıkış: 0 yeşil · 1 fark / ayrıştırılamayan alan · 2 ölçülemedi
  */
 import kardesRef from '../../../../../tools/jest/kardesRef.js';
+import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -134,6 +135,8 @@ const ios = {
   kapi: goster(IOS, 'CryptoHighway/View/Main/Games/FightArena/DojoGateView.swift'),
   enTablo: goster(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'),
 };
+// iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı) — taşınan anahtar "yok" sayılmaz; yoksa boş.
+const enCogul = goster(IOS, cogulMetin.cogulYolu('CryptoHighway/Localization/en.lproj/Localizable.strings')) ?? '';
 if (Object.values(ios).some(v => v === null)) {
   console.error(`⚪ ölçülemedi: iOS ${IOS} @ ${REF_IOS} okunamadı (${Object.keys(ios).filter(k => ios[k] === null).join(', ')})`);
   process.exit(2);
@@ -143,6 +146,7 @@ if (Object.values(ios).some(v => v === null)) {
 const iosEn = Object.fromEntries(
   [...(ios.enTablo ?? '').matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]),
 );
+Object.assign(iosEn, cogulMetin.cogulMetinleri(enCogul));
 /**
  * `var ad: T { switch self { case .a: return "x" … } }` → { a: "x" } (yalnız ilk eşleşen blok).
  * iOS 171 şekli `case .a: return AppLocale.t("k")` → EN tablodaki değer (`anahtarlar: true` → { a: "k" });
