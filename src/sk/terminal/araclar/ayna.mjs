@@ -35,8 +35,8 @@ const MASA = resolve(TERMINAL, '..', '..', '..', '..');
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). Kök + ref dilim env'iyle ezilebilir (Blok 162). */
 const env = (ad, yedek) => process.env[ad] || yedek;
 export const KAYNAK = {
-  ios: { repo: resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS')), ref: env('SK_TERMINAL_IOS_REF', 'b6ae46b1') }, // RN Blok 108: iOS Blok 102 (dil farkı 0)
-  server: { repo: resolve(MASA, env('SK_TERMINAL_SERVER_KOK', 'Server')), ref: env('SK_TERMINAL_SERVER_REF', 'b59befa4') }, // RN Blok 120: Server Blok 113 (⊇ 105 ⊇ 104 ⊇ 101; terminal · perps · token ⓘ ve perps.rules 101'den beri aynı)
+  ios: { repo: resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS')), ref: env('SK_TERMINAL_IOS_REF', '792aa12e') }, // RN Blok 179: iOS Blok 185 (dil farkı 0; önce Blok 108 b6ae46b1)
+  server: { repo: resolve(MASA, env('SK_TERMINAL_SERVER_KOK', 'Server')), ref: env('SK_TERMINAL_SERVER_REF', '220571a1') }, // RN Blok 179: Server Blok 180 (⊇ 166: ⓘ equip/battery Quantum Reforge · SOR-J `urun` · J1–J9; perps.rules gövdesi aynı; önce Blok 120 b59befa4)
 };
 
 const DOGRULA = process.argv.includes('--dogrula');

@@ -28,9 +28,9 @@ M = [
     ("M3 pin'li üreteç env'i bırakır", "src/sk/terminal/araclar/ayna.mjs", [
         ("const env = (ad, yedek) => process.env[ad] || yedek;\n", ""),
         ("resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS'))", "resolve(MASA, 'IOS')"),
-        ("env('SK_TERMINAL_IOS_REF', 'b6ae46b1')", "'b6ae46b1'"),
+        ("env('SK_TERMINAL_IOS_REF', '792aa12e')", "'792aa12e'"),
         ("resolve(MASA, env('SK_TERMINAL_SERVER_KOK', 'Server'))", "resolve(MASA, 'Server')"),
-        ("env('SK_TERMINAL_SERVER_REF', 'b59befa4')", "'b59befa4'"),
+        ("env('SK_TERMINAL_SERVER_REF', '220571a1')", "'220571a1'"),
      ], None, ("nobet",)),
     ("M4 Python nöbeti sabit dal", "tools/nobet/tahta_sekme.py", 'r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{yol}"]',
      'r = subprocess.run(["git", "-C", kok, "show", f"origin/sk:{yol}"]', ("nobet",)),

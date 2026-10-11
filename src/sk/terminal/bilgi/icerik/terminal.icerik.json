@@ -12,7 +12,7 @@
     "Up candles are cool blue, down candles are ember. No green anywhere."
    ],
    "prototip": "Binance’s live trade stream as the game server records it, drawn with TradingView’s open-source Lightweight Charts. When the stream stops, the price shows OFFLINE and no candle is invented.",
-   "urun": "Binance for every market it lists; Jupiter for KEYS, H2O and long-tail tokens.",
+   "urun": "Binance for every market it lists; KEYS, H2O and long-tail tokens are planned from a swap router and have no chart until then.",
    "urunKarari": true,
    "kararRef": "Design doc · Free version, live price",
    "dengeler": [
@@ -28,7 +28,7 @@
     "Ranked’s market set changes every week by vote; every market that passes the criteria is a candidate."
    ],
    "prototip": "Four markets, BTC, ETH, SOL and JUP, all on Binance’s live stream. Ranked isn’t open yet, and there is no liquidity floor or weekly vote yet. No market runs on a stand-in price: without a live price it shows OFFLINE.",
-   "urun": "Binance stream for BTC, ETH, SOL, JUP and PAXG; Jupiter for the rest. The weekly Craft set follows an on-chain KEYS vote lock.",
+   "urun": "Binance stream for BTC, ETH, SOL, JUP and PAXG; the rest are planned from a swap router and not read by the game server today. The weekly Craft set follows an on-chain KEYS vote lock.",
    "urunKarari": true,
    "kararRef": "Design doc · Architecture (market list)"
   },
@@ -43,12 +43,12 @@
     "While OFFLINE your position is frozen: no trigger fires, and opening or closing is refused. When LIVE returns, triggers check that moment’s price; the gap isn’t replayed."
    ],
    "prototip": "Binance’s live trade stream for BTC, ETH, SOL and JUP, read by the game server every 500 ms. A price older than 5 seconds is never used; there is no in-game stand-in price.",
-   "urun": "Binance’s free websocket for everything Binance lists; Jupiter’s free plan for KEYS, H2O and long-tail tokens. If the Binance stream drops, prices fall back to Jupiter.",
+   "urun": "Binance’s free websocket for everything Binance lists; KEYS, H2O and long-tail tokens are planned from a swap router. If no Binance trade arrives for 5 seconds, the price shows OFFLINE and opening or closing waits: there is no fallback source.",
    "urunKarari": true,
    "kararRef": "Design doc · Free version (live price: Binance + on-chain prices)",
    "dengeler": [
     "Binance prices can’t be verified on-chain, and Binance’s API is closed to US IP addresses.",
-    "Jupiter prices update every few seconds, and the free plan may not keep up as traffic grows."
+    "If Binance goes quiet for 5 seconds, the price shows OFFLINE and trading waits: there is no backup source."
    ]
   },
   "terminal.leverage": {
@@ -62,7 +62,7 @@
     "Legendary 25x–50x · 250 levels",
     "Ancient Legendary 50x–125x · 750 levels (50x is Hyperliquid’s cap)",
     "Primal 125x–250x · 1,250 levels (125x is the Binance, OKX and Bitget cap)",
-    "Primal Ancient Legendary 250x (Jupiter Perps’ cap)",
+    "Primal Ancient Legendary 250x (an on-chain perps exchange’s cap)",
     "Each + adds 0.1x: 2,490 levels from 1x to 250x."
    ],
    "prototip": "The terminal doesn’t read your keyboards yet: every position opens on one default slot, Standard +0, at 1.0x. Design, not in the game yet: leverage taken from your equipped keyboard.",
@@ -78,7 +78,7 @@
     "Each keyboard carries its own position, its own batteries and its own leverage.",
     "The equipped keyboard sets the leverage and the batteries of your next position.",
     "Open positions stay on the keyboard that opened them when you switch.",
-    "Trial keyboards are marked trial: Fun only, and they go back to the forge when the trial ends."
+    "Trial keyboards are marked trial: Fun only, and they go back to the Quantum Reforge when the trial ends."
    ],
    "prototip": "Your keyboards are kept on the game server, but the terminal doesn’t read them yet: every position opens on one default slot, Standard +0, so there is nothing to switch here. Design, not in the game yet: the equipped keyboard setting leverage and batteries here, trial keyboards in the terminal and the waterblock that raises a keyboard’s one-position cap.",
    "urun": "The game server tracks what is equipped; from the Paragon transformation a keyboard is a Metaplex Core NFT in your wallet.",
@@ -108,7 +108,7 @@
     "Fun: leverage × 1 gold. Ranked: leverage × 1 gold + leverage × 1 H2O. A 250x Ranked battery is 250 gold + 250 H2O.",
     "A battery is spent when its position opens and never comes back, whatever the result. Liquidation burns it.",
     "Upgrading a keyboard keeps loaded batteries; they open at the new leverage.",
-    "Batteries on a keyboard used up as forge material are lost with it.",
+    "Batteries on a keyboard used up as Quantum Reforge material are lost with it.",
     "The price is fixed in tokens: the same H2O buys the same batteries whatever H2O trades at.",
     "When batteries run out, a small window refills them on the spot."
    ],
