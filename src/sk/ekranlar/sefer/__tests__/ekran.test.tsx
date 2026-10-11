@@ -114,6 +114,17 @@ describe('SEFER', () => {
     expect(r.root.findAll(n => typeof n.type === 'string' && n.props.testID === 'sefer-muhur' && n.props.accessibilityLabel === 'PROVEN')).toHaveLength(2);
   });
 
+  // RN Blok 179 ← iOS 178 `SeferMetin.cogul("sefer.returned.body", saat, saat)`: tek saatte "hour".
+  test('dönüş gövdesi çoğulu saatten: 1 → "1 hour", 4 → "4 hours"', async () => {
+    const ham = seferDurumuHam();
+    ham.acik[0] = { ...ham.acik[0], saat: 1, kirilim: { ...ham.acik[0].kirilim, saat: 1 } };
+    api.get.mockResolvedValue({ data: ham });
+    const { r } = await kur('sefer');
+    const m = metinler(r);
+    expect(m).toContain('1 hour without it. This is what the absence paid.');
+    expect(m).not.toContain('1 hours without it. This is what the absence paid.');
+  });
+
   test('tutarsız kırılım basılmaz: yalnız toplam (iOS çekirdek kuralı)', async () => {
     const ham = seferDurumuHam();
     ham.acik[0].kirilim = { ...ham.acik[0].kirilim, toplamP1x: 5_100_001 };

@@ -16,7 +16,8 @@ Yasalar (yorumlar atlanır; `src/` · `tools/` · `__tests__/`, `.js/.mjs/.ts/.t
      çoğul tabloyu geçici klasöre YAZAN test); yalnız `import` ya da yol kurmak üretece/nöbete yetmez
   C2 KAYNAK — açan dosya `.stringsdict` yolunu kurar (`cogulYolu(` / `cogul_yolu(` ya da
      `.stringsdict` yazımı): yardımcıya boş metin verip "çağırdım" denemez
-  C3 YARDIMCI — iki yardımcı var, ikisi de `other` biçimini ve indis taşıyan jetonu açar
+  C3 YARDIMCI — iki yardımcı var, ikisi de `other` biçimini ve indis taşıyan jetonu açar; Python
+     yardımcısı örnek girişte varsayılan `other`, `kategori="one"` ile `one` açar (RN Blok 179)
   C4 VAKUM — ≥ 30 okuyucu bulunur
   C5 YOL GERÇEK — Python'da `.stringsdict` yolu çift süslü f-string içinde kurulmaz
      (`f"{{IOS_REF}}:{{cogul_yolu(yol)}}"` düz metin üretir; `git show` hiçbir şey okumaz, çoğul
@@ -77,6 +78,20 @@ def main():
             k.append(f"C3 {yol} `{ad}` `other` biçimini açmıyor")
         if "#@" not in kod:
             k.append(f"C3 {yol} `{ad}` değişken jetonunu (`%N$#@ad@`) tanımıyor")
+    # C3 davranış (RN Blok 179: yardımcı `kategori` alır; metin araması `other`ın varsayılan olduğunu
+    # kanıtlamaz): Python yardımcısı örnek girişte varsayılan `other`, istenince `one` açar.
+    try:
+        from ortak import cogul_metinleri as _cm
+        ornek = ('<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>a</key><dict>'
+                 '<key>NSStringLocalizedFormatKey</key><string>%1$d of %2$#@c@</string><key>c</key><dict>'
+                 '<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>'
+                 '<key>one</key><string>%d chain</string><key>other</key><string>%d chains</string></dict></dict></dict></plist>')
+        if _cm(ornek) != {"a": "%1$d of %2$d chains"}:
+            k.append(f"C3 {YARDIMCI_PY} `cogul_metinleri` varsayılanı `other` değil ({_cm(ornek)})")
+        if _cm(ornek, kategori="one") != {"a": "%1$d of %2$d chain"}:
+            k.append(f"C3 {YARDIMCI_PY} `cogul_metinleri(kategori='one')` `one` açmıyor")
+    except Exception as e:  # noqa: BLE001
+        k.append(f"C3 {YARDIMCI_PY} örnek açılım koşmadı: {e}")
     if len(okuyucu) < 30:
         k.append(f"C4 VAKUM iOS `.strings` okuyucusu {len(okuyucu)} (≥ 30)")
     if k:

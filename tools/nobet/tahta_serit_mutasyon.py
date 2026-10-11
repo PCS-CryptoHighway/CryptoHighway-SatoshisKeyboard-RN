@@ -4,7 +4,7 @@
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
-  `nobet` = `tools/nobet/tahta_serit.py` (iOS 93907ef7 + Server 4636f503 + RN)
+  `nobet` = `tools/nobet/tahta_serit.py` (iOS 792aa12e + Server 220571a1 + RN; RN Blok 179, önce iOS 93907ef7 + Server 4636f503)
   `jest`  = `src/sk/tahta`
 Dosya her durumda geri yazılır.
 """
@@ -63,7 +63,7 @@ M = [
     ("K7 Team dönemli sayıldı", KV,
      "k === 'tradeAvg' || k === 'account';", "k === 'tradeAvg' || k === 'account' || k === 'team';", NJ),
     ("K8 TR dil tablosu Server'dan kaydı", TR,
-     '"sk.boards.sirada": "%@ SIRADA"', '"sk.boards.sirada": "%@ SIRALAMADA"', NJ),
+     '"sk.boards.sirada": "%@ SIRALANDI"', '"sk.boards.sirada": "%@ SIRALAMADA"', NJ),
     # ── ekran ──
     ("E1 WINNER RECORDS Craft koşulsuz", TE,
      "kayitlar={sonKayitVar && donemli}", "kayitlar={sonKayitVar}", NJ),
