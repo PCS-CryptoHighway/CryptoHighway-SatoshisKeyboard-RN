@@ -27,7 +27,7 @@ import { StyleSheet, View } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useTema } from '../../tema';
 import { yolYurut } from '../../kabuk/yol';
-import { t as m, tf } from './dil';
+import { t as m, tf, cogulTf } from './dil';
 import {
   basamakUlasildiMi,
   carpan,
@@ -129,7 +129,7 @@ const SeferKarti: React.FC<{ s: SeferSatiri }> = ({ s }) => {
         </Yazi>
       </View>
       <Yazi inter={[10, 400]} renk={t.renk.soluk}>
-        {tf('sefer.returned.body', s.saatSayisi)}
+        {cogulTf('sefer.returned.body', s.saatSayisi, s.saatSayisi)}
       </Yazi>
       <Kirilim k={s.kirilim} seferId={s.id} />
       {s.dondu ? (

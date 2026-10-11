@@ -34,5 +34,17 @@ export const tf = (anahtar: string, ...degerler: Array<string | number>): string
   });
 };
 
+/**
+ * iOS `SeferMetin.cogul(anahtar, n, değerler…)` (iOS 178 `Sefer.stringsdict`): kategori `n`den —
+ * EN ve TR CLDR kuralı n === 1 → `one`, gerisi `other` (TR iki varyant aynı). Satır `dil/cikar.mjs`
+ * üretir (`anahtar#one` · `#other`); çoğulu olmayan anahtarda düz satıra düşer. `n` biçime girmez:
+ * değerler iOS'taki gibi ayrıca verilir (`sefer.returned.body` → (saat, saat)).
+ */
+export const cogulTf = (anahtar: string, n: number, ...degerler: Array<string | number>): string => {
+  const k = `${anahtar}#${n === 1 ? 'one' : 'other'}`;
+  const dil = skDil() === 'tr' ? 'tr' : 'en';
+  return k in TABLO[dil] || k in TABLO.en ? tf(k, ...degerler) : tf(anahtar, ...degerler);
+};
+
 /** Test ve sözleşme için: iki dilin anahtar kümesi. */
 export const DIL_TABLOSU = TABLO;

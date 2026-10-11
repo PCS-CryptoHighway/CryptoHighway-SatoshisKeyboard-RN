@@ -75,7 +75,13 @@ const dilTablosu = dil => {
     const yol = `CryptoHighway/Localization/${dil}.lproj/${t}.strings`;
     Object.assign(birlesik, cozumle(iosOku(yol)));
     // iOS 156: çoğul şablonlar `.stringsdict`te (`other` açılımı, `tools/jest/cogulMetin.js`) — taşınan anahtar "yok" sayılmaz.
-    Object.assign(birlesik, cogulMetin.cogulMetinleri(iosSozluk(cogulMetin.cogulYolu(yol))));
+    const sozluk = iosSozluk(cogulMetin.cogulYolu(yol));
+    Object.assign(birlesik, cogulMetin.cogulMetinleri(sozluk));
+    // RN Blok 179 ← iOS 178: her çoğul `anahtar#one` · `anahtar#other` (iOS varyantı; `dil.ts › cogulTf`
+    // kategoriyi sayıdan seçer). Düz anahtar (`other`) yukarıda kalır: Server sözleşmesi + EN yedeği.
+    for (const kategori of ['one', 'other']) {
+      for (const [k, v] of Object.entries(cogulMetin.cogulMetinleri(sozluk, { kategori }))) birlesik[`${k}#${kategori}`] = v;
+    }
   }
   return Object.fromEntries(Object.entries(birlesik).sort(([a], [b]) => a.localeCompare(b)));
 };

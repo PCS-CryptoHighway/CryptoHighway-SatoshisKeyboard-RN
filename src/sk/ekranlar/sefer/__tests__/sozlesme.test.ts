@@ -31,6 +31,7 @@ import {
 import { AV_DEFTERI_AYNASI, YUZ_BOLEN, seferEUygunMu } from '../cekirdek';
 import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
+import { DIL_TABLOSU, cogulTf } from '../dil';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 const { cogulMetinleri } = require('../../../../../tools/jest/cogulMetin');
 
@@ -262,13 +263,15 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       return Object.fromEntries([...k.matchAll(/^\s+"([^"]+)": "((?:[^"\\]|\\.)*)",$/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]));
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
-    expect(Object.keys(iosEn)).toHaveLength(98); // iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul)
+    expect(Object.keys(iosEn)).toHaveLength(96); // iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul) · iOS 178: − sefer.returned.body · sefer.calibration.counter (çoğul)
     // iOS 156: çoğul şablonlar `.stringsdict`te, kod yedeğinde değil → tablonun çoğul anahtarları karşılaştırma dışı.
     const cogul = new Set(
       ['Sefer', 'Hunt'].flatMap(t => Object.keys(cogulMetinleri(I(`CryptoHighway/Localization/en.lproj/${t}.stringsdict`) ?? ''))),
     );
-    expect([...cogul].filter(k => k in en)).toEqual(['hunt.distance.places']);
-    const enDuz = Object.fromEntries(Object.entries(en).filter(([k]) => !cogul.has(k)));
+    // iOS 178: + sefer.calibration.counter · sefer.returned.body (Sefer.stringsdict, Server SEFER_COGUL).
+    expect([...cogul].filter(k => k in en).sort()).toEqual(['hunt.distance.places', 'sefer.calibration.counter', 'sefer.returned.body']);
+    // Blok 179: `#one/#other` satırları stringsdict varyantıdır, kod yedeğinde yok (aşağıdaki çoğul testi ölçer).
+    const enDuz = Object.fromEntries(Object.entries(en).filter(([k]) => !cogul.has(k) && !k.includes('#')));
     // RN'in iOS'tan önce uyguladığı satırlar (tools/dil-ustune.mjs) yedeğe de aynı
     // biçimde uygulanır: fark yalnız bilinen, kendiliğinden kapanan satır olabilir.
     const ustune = execFileSync(
@@ -289,5 +292,24 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       { encoding: 'utf8' },
     );
     expect(cikti).toMatch(/🟢/);
+  });
+
+  // RN Blok 179 ← iOS 178/185: Sefer/Hunt `.stringsdict` çoğulları tabloda `anahtar#one` · `#other`
+  // (iOS varyantlarıyla birebir); `cogulTf` kategoriyi SAYIDAN seçer (iOS `SeferMetin.cogul`).
+  test('çoğul satırları: tablo #one/#other = iOS stringsdict varyantları · cogulTf sayıdan seçer', () => {
+    for (const dil of ['en', 'tr'] as const) {
+      for (const t of ['Sefer', 'Hunt']) {
+        const sozluk = I(`CryptoHighway/Localization/${dil}.lproj/${t}.stringsdict`) ?? '';
+        const one = cogulMetinleri(sozluk, { kategori: 'one' });
+        const other = cogulMetinleri(sozluk);
+        for (const k of Object.keys(other)) {
+          expect([dil, k, DIL_TABLOSU[dil][`${k}#one`], DIL_TABLOSU[dil][`${k}#other`]]).toEqual([dil, k, one[k], other[k]]);
+        }
+      }
+    }
+    expect(DIL_TABLOSU.en['sefer.returned.body#one']).toBeDefined(); // vakum: iOS 178 çoğulu tabloda
+    expect(cogulTf('sefer.returned.body', 1, 1)).toBe('1 hour without it. This is what the absence paid.');
+    expect(cogulTf('sefer.returned.body', 4, 4)).toBe('4 hours without it. This is what the absence paid.');
+    expect(cogulTf('sefer.calibration.counter', 1, 0, 1)).toBe('0 / 1 chain');
   });
 });
