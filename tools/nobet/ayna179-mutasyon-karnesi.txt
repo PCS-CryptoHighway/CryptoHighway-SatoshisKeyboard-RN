@@ -1,0 +1,18 @@
+# Blok 179 ayna mutasyon karnesi (tools/nobet/ayna179_mutasyon.py; env (b): iOS 792aa12e · Server 220571a1)
+## Koşu 1 (S2 YAŞADI → 1 saatlik ekran testi eklendi) · Koşu 2: 14/14 (ağaç kirli = koşu dışı commit edilmemiş düzenleme) · Koşu 3 (temiz ağaç):
+Y1 JS çoğul `kategori` yok sayılır: öldü (cogul=1)
+Y2 Python çoğul `kategori` yok sayılır: öldü (cogul=1)
+S1 Sefer çoğulu kategoriyi ters seçer: öldü (sefer=1)
+S2 Sefer ekranı düz satıra döner (1 hours): öldü (sefer=1)
+S3 Sefer üreteci #one satırı yazmaz: öldü (sefer=1)
+B1 Boards puan çoğulsuz: öldü (tahta=1)
+B2 Boards EN #one Server'dan kaydı: öldü (tahta=1, tahta_nobet=1)
+B3 Boards nöbeti Server çoğulunu düz anahtar sayar: öldü (tahta_nobet=1)
+B4 Boards dil kapısı kategoriyi ters seçer: öldü (tahta=1)
+F1 duruş imzası sabit EN'e döner: öldü (salon=1)
+F2 KUŞANILI çipi sabit EN: öldü (salon=1)
+F3 FIRST CLEAR çipi sabit EN (anahtar koddan düşer): öldü (salon=1)
+F4 imza anahtarı kayar: öldü (salon=1)
+F5 ayrıştırıcı `AppLocale.t` dalını bilmez: öldü (salon=1)
+TUTTU 14/14 · geçersiz 0
+ağaç: temiz

@@ -42,3 +42,23 @@ Y3 Python eşdeğer yol yazımı: yeşil kaldı ✓
 
 TUTTU 2/2 · geçersiz 0
 ağaç: koşu öncesiyle aynı
+
+## Blok 179 (env (b): iOS 792aa12e · Server 220571a1) — yardımcı `kategori`; M6 çapası varsayılan parametreye, M9 salon üretecine; C3 davranış denetimi
+M1 JS üreteç çoğulu açmaz: öldü (nobet=1)
+M2 Python nöbeti çoğulu açmaz: öldü (nobet=1)
+M3 yardımcıya boş metin: öldü (nobet=1)
+M4 a11y nöbeti çoğulu bırakır (davranış): öldü (nobet=1, a11y=1)
+M5 JS yardımcı jeton indisini yok sayar: öldü (jest=1)
+M6 Python yardımcı `one` açar: öldü (jest=1, nobet=1)
+M7 JS yardımcı %% korumaz: öldü (jest=1)
+M8 test geçici kopyaya çoğulu yazmaz: öldü (nobet=1)
+M9 çağrı yalnız yorumda: öldü (nobet=1)
+M10 JS plist varlık çözmez: öldü (jest=1)
+M11 JS `haric` yok sayılır: öldü (jest=1)
+M12 Python tablo okuyucusu yeni ama çoğulsuz: öldü (nobet=1)
+M13 çoğul yolu çift süslü f-string (164b'nin bulduğu hata): öldü (nobet=1)
+Y1 JS eşdeğer yazım: yeşil kaldı ✓
+Y2 Python eşdeğer yazım: yeşil kaldı ✓
+Y3 Python eşdeğer yol yazımı: yeşil kaldı ✓
+TUTTU 16/16 · geçersiz 0
+ağaç: koşu öncesiyle aynı
