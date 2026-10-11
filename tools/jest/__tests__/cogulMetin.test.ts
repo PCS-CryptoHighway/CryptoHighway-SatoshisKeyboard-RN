@@ -154,3 +154,28 @@ kosullu(varMi(IOS.ref), 'IOS')(`iOS env ref ${IOS.ref}: JS = Python (iOS yardım
     if (s.ios) expect([s.y, s.js]).toEqual([s.y, s.ios]);
   }
 });
+
+// RN Blok 179: `kategori: 'one'` — üreteçlerin `anahtar#one` satırı (iOS 178/185 Sefer + Localizable çoğulları).
+it("`kategori: 'one'` aynı kuralla `one` varyantını açar; varyant yoksa `other` · JS = Python", () => {
+  const one = {
+    'a.of': '%1$d of %2$d chain',
+    'a.plain': '%d relic held',
+    'a.pct': '%1$d%% one & 100%% <ok>',
+    'a.obj': '%2$@ item by %1$@',
+    'a.eksik': '%1$#@yok@ left',
+  };
+  expect(cogulMetinleri(ORNEK, { kategori: 'one' })).toEqual(one);
+  const yalnizOther = PLIST(
+    '<key>b.x</key><dict><key>NSStringLocalizedFormatKey</key><string>%#@n@</string><key>n</key><dict>' +
+      '<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string><key>other</key><string>%d sayı</string></dict></dict>',
+  );
+  expect(cogulMetinleri(yalnizOther, { kategori: 'one' })).toEqual({ 'b.x': '%d sayı' });
+  const py = JSON.parse(
+    execFileSync(
+      'python3',
+      ['-c', "import json,sys; sys.path.insert(0,'tools/nobet'); from ortak import cogul_metinleri; print(json.dumps([cogul_metinleri(sys.argv[1], kategori='one'), cogul_metinleri(sys.argv[2], kategori='one')], ensure_ascii=False))", ORNEK, yalnizOther],
+      { cwd: KOK, encoding: 'utf8' },
+    ),
+  );
+  expect(py).toEqual([one, { 'b.x': '%d sayı' }]);
+});

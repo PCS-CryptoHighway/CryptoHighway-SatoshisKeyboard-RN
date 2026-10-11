@@ -77,7 +77,7 @@ def cogul_yolu(strings_yolu):
     return re.sub(r"\.strings$", ".stringsdict", str(strings_yolu))
 
 
-def cogul_metinleri(metin, haric=()):
+def cogul_metinleri(metin, haric=(), kategori="other"):
     """Çoğul girişin düz metni — JS `tools/jest/cogulMetin.js › cogulMetinleri` ile TEK KURAL (Blok 164a).
 
     iOS `tools/ortak/cogul_metin.py` (Blok 156) ile aynı açılım: biçim anahtarındaki jeton
@@ -85,6 +85,7 @@ def cogul_metinleri(metin, haric=()):
     belirteç (`%d`) jetonun argümanını alır (`%2$d`). `metin` `.stringsdict` içeriğidir (str/bytes);
     boşsa/yoksa {}. `haric` — okuyucunun kendisi `anahtar#one/#other` diye düzlediği anahtarlar.
     Kullanım: `tablo.update(cogul_metinleri(oku(cogul_yolu(strings_yolu)), haric=…))`.
+    `kategori="one"` aynı kuralla `one` varyantını açar (yoksa `other`; RN Blok 179, JS ile aynı).
     """
     if not metin:
         return {}
@@ -98,13 +99,14 @@ def cogul_metinleri(metin, haric=()):
         if not isinstance(giris, dict) or anahtar in haric:
             continue
         bicim = giris.get("NSStringLocalizedFormatKey", "")
-        metinler[anahtar] = COGUL_JETON.sub(lambda m: _cogul_ac(m, giris), bicim)
+        metinler[anahtar] = COGUL_JETON.sub(lambda m: _cogul_ac(m, giris, kategori), bicim)
     return metinler
 
 
-def _cogul_ac(m, giris):
+def _cogul_ac(m, giris, kategori="other"):
     degisken = giris.get(m.group(2))
-    diger = degisken.get("other") if isinstance(degisken, dict) else None
+    varyant = degisken.get(kategori) if isinstance(degisken, dict) else None
+    diger = varyant if isinstance(varyant, str) else (degisken.get("other") if isinstance(degisken, dict) else None)
     if not isinstance(diger, str):
         return m.group(0)
     if not m.group(1):

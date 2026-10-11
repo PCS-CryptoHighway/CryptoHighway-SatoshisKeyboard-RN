@@ -11,6 +11,9 @@
  * Kullanım: `Object.assign(tablo, cogulMetinleri(oku(cogulYolu(stringsYolu)), { haric }))`
  *   · metin boş/yok (tablonun `.stringsdict`i yok) → {}
  *   · `haric` — okuyucunun kendisi `anahtar#one/#other` diye düzlediği anahtarlar (düz kopyası girmez)
+ *   · `kategori` — açılan varyant; varsayılan `other` (düz `.strings` satırının yerini tutan). `one`
+ *     verilirse aynı kuralla `one` biçimi açılır (RN Blok 179: üreteçlerin `anahtar#one` satırı;
+ *     varyant yoksa `other`a düşer — iOS'un CLDR davranışı)
  */
 
 const { Buffer } = require('buffer');
@@ -66,9 +69,10 @@ const plistCoz = ham => {
 };
 
 /** Jetonu `other` biçimiyle açar; indis taşıyan jetonda varyanttaki indissiz belirteç jetonun argümanıdır. */
-const ac = (jeton, indis, ad, giris) => {
+const ac = (jeton, indis, ad, giris, kategori = 'other') => {
   const degisken = giris[ad];
-  const diger = degisken && typeof degisken === 'object' ? degisken.other : undefined;
+  const varyant = degisken && typeof degisken === 'object' ? degisken[kategori] : undefined;
+  const diger = typeof varyant === 'string' ? varyant : degisken && typeof degisken === 'object' ? degisken.other : undefined;
   if (typeof diger !== 'string') return jeton;
   if (!indis) return diger;
   return diger.replace(INDISSIZ, x => (x === '%%' ? x : `%${indis}`));
@@ -76,10 +80,10 @@ const ac = (jeton, indis, ad, giris) => {
 
 /**
  * @param {string | Buffer | null | undefined} metin `.stringsdict` içeriği (yoksa boş)
- * @param {{ haric?: Iterable<string> }} [secenek]
+ * @param {{ haric?: Iterable<string>, kategori?: 'one' | 'other' }} [secenek]
  * @returns {Record<string, string>}
  */
-function cogulMetinleri(metin, { haric = [] } = {}) {
+function cogulMetinleri(metin, { haric = [], kategori = 'other' } = {}) {
   const ham = metin == null ? '' : Buffer.isBuffer(metin) ? metin.toString('utf8') : String(metin);
   if (!ham.trim()) return {};
   const disari = new Set(haric);
@@ -88,7 +92,7 @@ function cogulMetinleri(metin, { haric = [] } = {}) {
   for (const [anahtar, giris] of Object.entries(sozluk)) {
     if (!giris || typeof giris !== 'object' || Array.isArray(giris) || disari.has(anahtar)) continue;
     const bicim = typeof giris.NSStringLocalizedFormatKey === 'string' ? giris.NSStringLocalizedFormatKey : '';
-    metinler[anahtar] = bicim.replace(JETON, (j, indis, ad) => ac(j, indis, ad, giris));
+    metinler[anahtar] = bicim.replace(JETON, (j, indis, ad) => ac(j, indis, ad, giris, kategori));
   }
   return metinler;
 }
