@@ -49,7 +49,7 @@ M = [
     ("G13 zaten alındı hata gibi", DR, "      fx.eylem('step', 'light');\n", "      fx.eylem('error', 'uyari');\n", ["nobet", "jest"]),
     ("G14 okuma hatası evi ezer", DR, "if (r.tur === 'tamam') set({ home: r.veri });", "set({ home: r.tur === 'tamam' ? r.veri : undefined });", ["nobet", "jest"]),
     ("G15 tahsil evi güncellemez", DR, "      claimable: false,\n      claimed: true,", "      claimable: true,\n      claimed: false,", ["jest"]),
-    ("G16 sunum available'ı yok sayar", DR, "if (!home?.available || get().sahneAcik) return;", "if (get().sahneAcik) return;", ["jest"]),
+    ("G16 sunum available'ı yok sayar", DR, "if (!home.available || get().sahneAcik) return;", "if (get().sahneAcik) return;", ["jest"]),
     ("G17 kapanış cüzdanı tazelemez", DR, "  queryClient.invalidateQueries({ queryKey: ['wallet'] });\n  queryClient.invalidateQueries({ queryKey: ['user-items'] });\n", "", ["jest"]),
     ("G18 açılış hissi düşer", DR, "    fx.eylem('login', 'light');\n", "", ["nobet", "jest"]),
     # ── kart ──

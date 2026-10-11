@@ -37,3 +37,5 @@ G34 TR yasak söz (KARAR 57 e): öldü (nobet=1, jest=1)
 G1 home ucu kayar: öldü (nobet=1, duvar=1, jest=1)
 
 TUTTU 34/34 · geçersiz 0 · ağaç temiz
+# Koşu 3 (Blok 202, sk-rn-birlesim-170 ← sk 01c5033d; G16 çapası `home?.` → `home.` (Blok 115 store biçimi; çapasız koşu 33/34 · geçersiz 1)):
+TUTTU 34/34 · geçersiz 0 · ağaç temiz
