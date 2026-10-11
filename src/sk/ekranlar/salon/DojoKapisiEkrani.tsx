@@ -26,7 +26,7 @@ import { useArena, useSalonEsyalari } from './durum';
 import { useSecimler } from './secimler';
 import {
   DURUS_ADI,
-  DURUS_IMZASI,
+  durusImzasi,
   durusHatti,
   durusRengi,
   durusUstaMi,
@@ -81,7 +81,7 @@ const DurusSeridi: React.FC<{ git: () => void }> = ({ git }) => {
           <Text style={[yazi('mono', 13, 900, 2), { color: vurgu }]}>{DURUS_ADI[durus]}</Text>
           {hat && durusUstaMi(durus, esyalar) ? <Cip metin={HAT_UNVANI[hat]} vurgu={r.brandGold} /> : null}
         </View>
-        <SalonYazi rol="satir" renk={r.solukIkincil}>{DURUS_IMZASI[durus]}</SalonYazi>
+        <SalonYazi rol="satir" renk={r.solukIkincil}>{durusImzasi(durus)}</SalonYazi>
       </View>
       <View style={styles.satirOrta}>
         <SalonYazi rol="satir" renk={r.solukIkincil}>{salonT('fight.gate.stanceChamber')}</SalonYazi>

@@ -11,6 +11,7 @@
 import { CELIK_KOYU, CELIK_NOTR, BANT_YESILI, FIIL_MENEKSE, HAT_KODLARI, HAT_RENGI, type KimlikHatti, hatTamamMi, sahiplenilen } from './kimlik';
 import type { AcilanKata, DovusFiili, GunlukSlotlar, KataOlayi } from './tipler';
 import type { SalonEsyasi } from './tipler';
+import { salonT } from './dil';
 
 // ── Duruş ────────────────────────────────────────────────────────────────
 
@@ -40,13 +41,17 @@ export const DURUS_DOKTRINI: Record<Durus, string> = {
   tetsu: "The anvil doesn't dodge. It answers.",
 };
 
-/** [K] — vitrin alt satırı (salt anlatı, mekanik değil). */
-export const DURUS_IMZASI: Record<Durus, string> = {
-  ronin: 'BALANCED FORM',
-  bushido: 'PARRY DISCIPLINE',
-  tempest: 'STRIKE VELOCITY',
-  tetsu: 'ENDURANCE STANCE',
+/**
+ * Vitrin alt satırı (salt anlatı, mekanik değil) — iOS 171/185 `FightStance.styleSignature`
+ * tablodan okur (`fight.stance.style.*`; TR "DENGELİ FORM"…). Sözleşme `ayna.json › durusImzasiAnahtari`.
+ */
+export const DURUS_IMZASI_ANAHTARI: Record<Durus, string> = {
+  ronin: 'fight.stance.style.ronin',
+  bushido: 'fight.stance.style.bushido',
+  tempest: 'fight.stance.style.tempest',
+  tetsu: 'fight.stance.style.tetsu',
 };
+export const durusImzasi = (d: Durus): string => salonT(DURUS_IMZASI_ANAHTARI[d]);
 
 /** RONIN nötr çelik: kazanılmamış hiçbir hat rengini taşımaz. */
 export const durusRengi = (d: Durus): string => (d === 'ronin' ? CELIK_NOTR : HAT_RENGI[d]);

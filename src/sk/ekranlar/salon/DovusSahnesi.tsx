@@ -347,7 +347,7 @@ export const DovusSahnesi: React.FC<{ bout: KosuBasladi }> = ({ bout }) => {
                   { color: sonYargi === 'perfect' ? r.altinMetin : sonYargi === 'hit' ? r.brandCyan : alfa(HAT_RENGI.tetsu, 0.8) },
                 ]}
               >
-                {sonYargi === 'perfect' ? 'PERFECT' : sonYargi === 'hit' ? 'HIT' : 'WHIFF'}
+                {salonT(sonYargi === 'perfect' ? 'etiket.perfect' : sonYargi === 'hit' ? 'etiket.hit' : 'etiket.whiff')}
               </Text>
             ) : null}
           </Animated.View>
@@ -466,13 +466,14 @@ const Toren: React.FC<{ sonuc: KosuBitti; olaySayisi: number; enIyiKombo: number
             {sonuc.band}
           </Text>
           <View style={styles.satirOrta}>
-            {sonuc.firstClear ? <Cip metin="FIRST CLEAR" vurgu={r.brandGold} /> : null}
-            {sonuc.newBest ? <Cip metin="NEW BEST" vurgu={r.brandCyan} /> : null}
+            {sonuc.firstClear ? <Cip metin={salonT('fight.bout.firstClear')} vurgu={r.brandGold} /> : null}
+            {sonuc.newBest ? <Cip metin={salonT('fight.bout.newBest')} vurgu={r.brandCyan} /> : null}
           </View>
           <View style={styles.istatistikler}>
-            <TorenIstatistigi etiket="PERFECT" deger={sonuc.perfects} renk={r.brandGold} />
-            <TorenIstatistigi etiket="HIT" deger={sonuc.hits} renk={r.brandCyan} />
-            <TorenIstatistigi etiket="MISS" deger={sonuc.misses} renk={CELIK_NOTR} />
+            <TorenIstatistigi etiket={salonT('etiket.perfect')} deger={sonuc.perfects} renk={r.brandGold} />
+            <TorenIstatistigi etiket={salonT('etiket.hit')} deger={sonuc.hits} renk={r.brandCyan} />
+            {/* iOS 185 `ceremonyStat(AppLocale.t("etiket.whiff"), …)` — EN "WHIFF" (önce "MISS"), TR "ISKA". */}
+            <TorenIstatistigi etiket={salonT('etiket.whiff')} deger={sonuc.misses} renk={CELIK_NOTR} />
           </View>
           {sonuc.rewardGold > 0 ? (
             <View style={styles.makbuz}>

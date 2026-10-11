@@ -26,7 +26,7 @@ jest.mock('../../src/services/apiClient', () => ({
 import ayna from '../../src/sk/ekranlar/salon/sozlesme/ayna.json';
 import en from '../../src/sk/ekranlar/salon/dil/en.json';
 import tr from '../../src/sk/ekranlar/salon/dil/tr.json';
-import { BANT_KUYRUK_MS, DURUS_ADI, DURUS_ANAHTARI, DURUS_DOKTRINI, DURUS_IMZASI, KUSURSUZ_PENCERESI_MS, VURUS_PENCERESI_MS } from '../../src/sk/ekranlar/salon/dovus';
+import { BANT_KUYRUK_MS, DURUS_ADI, DURUS_ANAHTARI, DURUS_DOKTRINI, DURUS_IMZASI_ANAHTARI, KUSURSUZ_PENCERESI_MS, VURUS_PENCERESI_MS } from '../../src/sk/ekranlar/salon/dovus';
 import {
   ACIK_ESIK,
   BANT_YESILI,
@@ -125,11 +125,21 @@ describe('kod ↔ iOS (ayna.json)', () => {
   it('duruşlar ve eşikler, anahtar adları (cihaz deposu iOS ile aynı adla)', () => {
     expect(DURUS_ADI).toEqual(ios.durusAdi);
     expect(DURUS_DOKTRINI).toEqual(ios.durusDoktrini);
-    expect(DURUS_IMZASI).toEqual(ios.durusImzasi);
+    // iOS 171/185: imza tablodan (`fight.stance.style.*`) — RN aynı anahtarı okur; EN değeri iOS'unki.
+    expect(DURUS_IMZASI_ANAHTARI).toEqual(ios.durusImzasiAnahtari);
+    expect(Object.fromEntries(Object.entries(DURUS_IMZASI_ANAHTARI).map(([d, k]) => [d, (en as Record<string, string>)[k]]))).toEqual(ios.durusImzasi);
     expect(DURUS_ANAHTARI).toBe(ios.durusAnahtari);
     expect([ACIK_ESIK, USTA_ESIK]).toEqual([ios.acikEsik, ios.ustaEsik]);
     expect(KUSANMA_ANAHTARLARI).toEqual(ios.kusanmaAnahtarlari);
     expect(TOREN_GUNU_ANAHTARI).toBe(ios.torenGunuAnahtari);
+  });
+
+  // RN Blok 179 ← iOS 171/185: Fight Arena ekranlarının tablodan okuduğu HER anahtar RN salon tablosunda
+  // (yani RN kodu da okuyor): çip · tören istatistiği · yargı · imza · KUŞANILI. Sabit EN kalmaz.
+  it('Fight Arena: iOS ekranlarının okuduğu her anahtar RN salon kodunda da okunur (EN + TR)', () => {
+    expect(ios.dovusAnahtarlari.length).toBeGreaterThanOrEqual(10);
+    const eksik = (ios.dovusAnahtarlari as string[]).filter(k => !(k in en) || !(k in tr));
+    expect(eksik).toEqual([]);
   });
 
   it('ZERO LAW glifleri ve nötr renkler', () => {

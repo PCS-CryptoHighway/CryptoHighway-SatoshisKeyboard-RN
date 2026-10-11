@@ -19,7 +19,7 @@ import {
   DURUSLAR,
   DURUS_ADI,
   DURUS_DOKTRINI,
-  DURUS_IMZASI,
+  durusImzasi,
   durusAcikMi,
   durusHatti,
   durusParcaSayisi,
@@ -65,11 +65,11 @@ export const DurusOdasiEkrani: React.FC = () => {
           <Text testID="salon-durus-ad" style={[yazi('mono', 24, 900, 3), { color: vurgu }]}>{DURUS_ADI[odak]}</Text>
           {hat && durusUstaMi(odak, esyalar) ? <Cip metin={HAT_UNVANI[hat]} vurgu={r.brandGold} buyuk /> : null}
         </View>
-        <SalonYazi rol="satir" renk={r.soluk}>{DURUS_IMZASI[odak]}</SalonYazi>
+        <SalonYazi rol="satir" renk={r.soluk}>{durusImzasi(odak)}</SalonYazi>
         <Text style={[yazi('inter', 12, 400), styles.doktrin, { color: r.solukIkincil }]}>{DURUS_DOKTRINI[odak]}</Text>
         <View style={styles.eylem}>
           {kusanili ? (
-            <Cip testID="salon-durus-kusanili" metin="EQUIPPED" vurgu={vurgu} buyuk />
+            <Cip testID="salon-durus-kusanili" metin={salonT('fight.stance.equipped')} vurgu={vurgu} buyuk />
           ) : acik ? (
             <Pressable
               testID="salon-durus-kusan"

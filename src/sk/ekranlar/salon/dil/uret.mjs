@@ -37,7 +37,8 @@ const REF = arg('--ref', KARDES.ref);
 const DOGRULA = args.includes('--dogrula');
 
 /** Salonun iOS'tan aldığı anahtar aileleri (kabuğun `sk.*`i `skT` ile kabuktan okunur). */
-export const ONEKLER = ['games.', 'gamesHub.', 'fight.', 'dojo.', 'identity.', 'showcase.', 'cosmetic.', 'common.', 'page.', 'clash.', 'rift.'];
+// Blok 179 ← iOS 171: + `etiket.` (Fight Arena yargı + tören istatistiği `etiket.perfect/hit/whiff`).
+export const ONEKLER = ['games.', 'gamesHub.', 'fight.', 'dojo.', 'identity.', 'showcase.', 'cosmetic.', 'common.', 'page.', 'clash.', 'rift.', 'etiket.'];
 
 const tara = dizin =>
   readdirSync(dizin).flatMap(ad => {

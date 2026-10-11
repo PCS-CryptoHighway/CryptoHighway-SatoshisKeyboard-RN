@@ -354,6 +354,24 @@ describe('Stance Chamber', () => {
     expect(var_(r, 'salon-durus-kusanili')).toBe(true);
     expect(await AsyncStorage.getItem('fightArenaStance')).toBe('bushido');
   });
+
+  // RN Blok 179 ← iOS 171/185: imza ve KUŞANILI çipi tablodan (EN aynı, TR çevrilir).
+  it('EN + TR: duruş imzası ve kuşanılı çipi iOS tablosundan', async () => {
+    S.tumEsyalariGetir.mockResolvedValue({ veri: [] });
+    const en = await kur(<DurusOdasiEkrani />);
+    expect(tumMetin(en)).toContain('BALANCED FORM');
+    expect(tumMetin(en)).toContain('EQUIPPED');
+    const i18n = jest.requireMock('i18next') as { language: string };
+    i18n.language = 'tr';
+    try {
+      const tr = await kur(<DurusOdasiEkrani />);
+      expect(tumMetin(tr)).toContain('DENGELİ FORM');
+      expect(tumMetin(tr)).toContain('KUŞANILI');
+      expect(tumMetin(tr)).not.toContain('BALANCED FORM');
+    } finally {
+      i18n.language = 'en';
+    }
+  });
 });
 
 describe('Dōjō odası', () => {

@@ -128,19 +128,37 @@ const ios = {
   ray: goster(IOS, 'CryptoHighway/NewComponents/Common/WornStateRail.swift'),
   sifir: goster(IOS, 'CryptoHighway/Extensions&Enums/ZeroLaw.swift'),
   oda: goster(IOS, 'CryptoHighway/View/Main/Identity/DojoHomeView.swift'),
+  // RN Blok 179 ← iOS 171: Fight Arena ekranları metni tablodan okur (`AppLocale.t`).
+  bout: goster(IOS, 'CryptoHighway/View/Main/Games/FightArena/FightBoutView.swift'),
+  durusOdasi: goster(IOS, 'CryptoHighway/View/Main/Games/FightArena/StanceChamberView.swift'),
+  kapi: goster(IOS, 'CryptoHighway/View/Main/Games/FightArena/DojoGateView.swift'),
+  enTablo: goster(IOS, 'CryptoHighway/Localization/en.lproj/Localizable.strings'),
 };
 if (Object.values(ios).some(v => v === null)) {
   console.error(`⚪ ölçülemedi: iOS ${IOS} @ ${REF_IOS} okunamadı (${Object.keys(ios).filter(k => ios[k] === null).join(', ')})`);
   process.exit(2);
 }
 
-/** `var ad: T { switch self { case .a: return "x" … } }` → { a: "x" } (yalnız ilk eşleşen blok). */
-const anahtarli = (metin, ozellik) => {
+/** iOS EN `Localizable.strings` (iOS 171: `styleSignature` `AppLocale.t("anahtar")` döndürür → EN değeri). */
+const iosEn = Object.fromEntries(
+  [...(ios.enTablo ?? '').matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]),
+);
+/**
+ * `var ad: T { switch self { case .a: return "x" … } }` → { a: "x" } (yalnız ilk eşleşen blok).
+ * iOS 171 şekli `case .a: return AppLocale.t("k")` → EN tablodaki değer (`anahtarlar: true` → { a: "k" });
+ * tabloda yoksa değer eksik sayılır (iddia gevşemez: ya düz dize ya çözülen anahtar).
+ */
+const anahtarli = (metin, ozellik, { anahtarlar = false } = {}) => {
   const bas = new RegExp(`var ${ozellik}:[^{]*\\{\\s*switch self \\{([\\s\\S]*?)\\n\\s{4}\\}`).exec(metin);
   if (!bas) return zorunlu(undefined, ozellik);
   const sonuc = {};
-  for (const m of bas[1].matchAll(/case \.([a-z]+):\s*return "((?:[^"\\]|\\.)*)"/g)) sonuc[m[1]] = m[2].replace(/\\"/g, '"');
-  for (const m of bas[1].matchAll(/case \.([a-z]+):\s*return\s*\[([\s\S]*?)\]/g)) sonuc[m[1]] = m[2].match(/"([A-Z_]+)"/g).map(s => s.slice(1, -1));
+  if (!anahtarlar) for (const m of bas[1].matchAll(/case \.([a-z]+):\s*return "((?:[^"\\]|\\.)*)"/g)) sonuc[m[1]] = m[2].replace(/\\"/g, '"');
+  for (const m of bas[1].matchAll(/case \.([a-z]+):\s*return AppLocale\.t\("([\w.]+)"\)/g)) {
+    if (anahtarlar) sonuc[m[1]] = m[2];
+    else if (m[2] in iosEn) sonuc[m[1]] = iosEn[m[2]];
+    else return zorunlu(undefined, `${ozellik} (${m[2]} iOS EN tabloda yok)`);
+  }
+  if (!anahtarlar) for (const m of bas[1].matchAll(/case \.([a-z]+):\s*return\s*\[([\s\S]*?)\]/g)) sonuc[m[1]] = m[2].match(/"([A-Z_]+)"/g).map(s => s.slice(1, -1));
   return zorunlu(Object.keys(sonuc).length ? sonuc : undefined, ozellik);
 };
 const statikSayi = (metin, ad) => zorunlu(Number(new RegExp(`static let ${ad}\\s*=\\s*(\\d+)`).exec(metin)?.[1] ?? NaN) || undefined, ad);
@@ -171,6 +189,11 @@ const iosAyna = {
   durusAdi: anahtarli(ios.durus, 'title'),
   durusDoktrini: anahtarli(ios.durus, 'doctrine'),
   durusImzasi: anahtarli(ios.durus, 'styleSignature'),
+  durusImzasiAnahtari: anahtarli(ios.durus, 'styleSignature', { anahtarlar: true }),
+  dovusAnahtarlari: zorunlu(
+    [...new Set([ios.durus, ios.bout, ios.durusOdasi, ios.kapi].flatMap(m => [...m.matchAll(/AppLocale\.t\("([\w.]+)"\)/g)].map(x => x[1])))].sort(),
+    'Fight Arena AppLocale.t',
+  ),
   durusAnahtari: statikDize(ios.durus, 'storageKey'),
   yargi: { hitWindowMs: statikSayi(ios.durus, 'hitWindowMs'), perfectWindowMs: statikSayi(ios.durus, 'perfectWindowMs') },
   acikEsik: statikSayi(ios.yuva, 'acikEsik'),
