@@ -278,7 +278,9 @@ describe('Convergence sözü (iOS `convergenceReminderOverride`) — yalnız sun
     const uzak = S({ orders: [{ order: 'BUSHIDO', perCapita: 1000, members: 1, points: 1000 }, { order: 'TEMPEST', perCapita: 800, members: 1, points: 800 }] });
     expect(kapanisHatirlatmasi(uzak, 22 * SA, SIMDI)).toBeNull();
   });
-  it('tanınmayan Order → "your Order"; TR söz iOS tr', () => {
+  // iOS 163 (a769d055 `OrdersViewModel`): halk adı dördü de TABLODAN (`purchase.orders.people.*`);
+  // EN bayt bayt eski söz, TR'de "the" taşınmaz, tanınmayan Order "Order'ın".
+  it('tanınmayan Order → "your Order"; TR söz iOS tr (halk adı tablodan)', () => {
     const yabanci = S({
       orders: [{ order: 'BUSHIDO', perCapita: 1000, members: 1, points: 1000 }, { order: 'NOVA', perCapita: 950, members: 1, points: 950 }],
       me: { order: 'NOVA', points: 1, rank: 2 },
@@ -287,8 +289,9 @@ describe('Convergence sözü (iOS `convergenceReminderOverride`) — yalnız sun
     i18next.changeLanguage('tr');
     expect(kapanisHatirlatmasi(YAKIN, 22 * SA, SIMDI)).toEqual({
       title: 'The Convergence yakında kapanıyor',
-      body: 'the Stormborn haftası neredeyse kapanıyor — her zincir hâlâ sayılıyor.',
+      body: 'Stormborn haftası neredeyse kapanıyor — her zincir hâlâ sayılıyor.',
     });
+    expect(kapanisHatirlatmasi(yabanci, 22 * SA, SIMDI)?.body).toBe("Order'ın haftası neredeyse kapanıyor — her zincir hâlâ sayılıyor.");
   });
 });
 

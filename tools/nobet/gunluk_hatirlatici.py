@@ -204,10 +204,13 @@ ios_say(r"\} else \{\s*LFAStreakReminderScheduler\.cancel\(\)", i_a, "s-kapatinc
 ios_say(r"LFAStreakReminderScheduler\.cancel\(\)\s*DailyReturnReminderScheduler\.cancel\(\)", i_o, "s-cikis-iptal")
 ios_say(r"guard leadBeforeDeadline > 0, leadBeforeDeadline <= 24 \* 60 \* 60 else \{ return nil \}", i_or, "s-conv-24sa")
 ios_say(r"let strikingFraction = 0\.15", i_or, "s-conv-esik")
-# iOS 163: halk adı tablodan; tanınmayan Order → `purchase.orders.people.none`, EN değeri bayt bayt "your Order"
+# iOS 163: halk adı dördü de tablodan; tanınmayan Order → `purchase.orders.people.none`, EN değeri bayt bayt "your Order"
+for _o in ("bushido", "tempest", "tetsu"):
+    ios_say(rf'case \.{_o}: return AppLocale\.t\("purchase\.orders\.people\.{_o}"\)', i_or, f"s-conv-halk-{_o}")
 ios_say(r'case \.none: return AppLocale\.t\("purchase\.orders\.people\.none"\)', i_or, "s-conv-halk-yok")
 if ios_strings("en").get("purchase.orders.people.none") != "your Order":
     bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} çapası kayboldu (s-conv-halk-yok-en) — yeniden ölç")
+HALK_ANAHTARLARI = [f"purchase.orders.people.{o}" for o in ("bushido", "tempest", "tetsu", "none")]
 ios_say(r'title: AppLocale\.t\("orders\.closingSoon\.title"\),\s*body: String\(format: AppLocale\.t\("orders\.closingSoon\.body"\), people\)', i_or, "s-conv-metin")
 ios_say(rf'userInfo\["deeplink"\] as\? String == "{S_BAG}" \{{[\s\S]{{0,200}}?PushDeepLinkRouter\.shared\.handle\("/lfa"\)', i_de, "s-dokunus-lfa")
 
@@ -435,7 +438,18 @@ kural(re.search(r"if \(!s\?\.available \|\| !s\.me \|\| !s\.orders \|\| !s\.sett
 kural(re.search(r"const onde = kesim - \(simdi \+ sureMs\);\s*if \(onde <= 0 \|\| onde > 24 \* 3600 \* 1000\) return null;", kh), "S8-kesimden-once-24sa", HESAP)
 kural(re.search(r"if \(!yakinYaris\(s\.orders, s\.me\.order\)\) return null;", kh), "S8-yakin-yaris", HESAP)
 kural(re.search(r"const esik = 0\.15;", govde(hs, "export const yakinYaris", 900)), "S8-esik-15", HESAP)
-kural(re.search(r"const halkAdi = doktrin\(s\.me\.order\) \? halk\(s\.me\.order\) : 'your Order';", kh), "S8-halk-adi", HESAP)
+kural(re.search(r"const halkAdi = kapanisHalki\(s\.me\.order\);", kh), "S8-halk-adi", HESAP)
+# Blok 209 ← iOS 163: halk adı dördü de lonca tablosundan (TR'de "the" yok, tanınmayan "Order'ın"); elle EN ad 0
+kha = govde(hs, "const kapanisHalki", 500)
+for _o in ("bushido", "tempest", "tetsu"):
+    kural(re.search(rf"case '{_o}':\s*return lonca\('purchase\.orders\.people\.{_o}'\);", kha), f"S8-halk-{_o}-tablodan", HESAP)
+kural(re.search(r"default:\s*return lonca\('purchase\.orders\.people\.none'\);", kha), "S8-halk-yok-tablodan", HESAP)
+kural(not re.search(r"'your Order'|'the (Still Hand|Stormborn|Unbroken)'", kh + kha), "S8-elle-halk-adi-yok", HESAP)
+for _dil in ("en", "tr"):
+    _lt = json.loads(oku(f"src/sk/ekranlar/lonca/dil/{_dil}.json") or "{}")
+    _it = ios_strings(_dil)
+    for _a in HALK_ANAHTARLARI:
+        kural(_a in _it and _lt.get(_a) == _it[_a], f"S8-halk-tablo-{_dil}-{_a}", f"src/sk/ekranlar/lonca/dil/{_dil}.json")
 kural(re.search(r"title: lonca\('orders\.closingSoon\.title'\), body: lonca\('orders\.closingSoon\.body', halkAdi\)", kh), "S8-metin", HESAP)
 kural(re.search(r"kapanisHatirlatmasi\(queryClient\.getQueryData<OrderStandings>\(ORDERS_ANAHTAR\.standings\), sureMs, simdi\)", st), "S8-onbellekten-gozlemsiz", STREAK)
 kural(re.search(r"title: ozel\?\.title \?\? dT\('push\.streakRisk\.title'\),\s*body: ozel\?\.body \?\? dT\('push\.streakRisk\.body'\),", sp), "S8-ozel-yoksa-kanonik", HAT)
