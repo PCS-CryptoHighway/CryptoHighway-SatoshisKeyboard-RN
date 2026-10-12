@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
+- **(1) ✓ `b5d27b29`:** pin ebcd7751 → **a769d055**; çapa = `.none` dalı tablo anahtarını okur **VE** iOS EN tablosunda değer bayt bayt `"your Order"`. RN iddiası (S8 `'your Order'`) değişmedi, gevşemedi. Sağlama: aynı nöbet ebcd7751'e karşı ⚪ (eski kod) · a769d055'e karşı 🟢 (öteki tüm çapalar da a769d055'te tuttu).
+- **(2) ✓ kanıt (env b: `SK_IOS_*=../IOS-emir-201` @a769d055 · `Server-180` @220571a1):** mutasyon `gunluk_hatirlatici_mutasyon` **83/83 · geçersiz 0**, ağaç temiz · tam filo **🟢 52 · 🔴 0** · 🟠 2 tavanda (`sanal_dolar` · eslint 60/226) · ⚪ 2 taban (ad listesi · `openapi.json`), yeni ⚪ 0 · tsc 0 · filo içi jest **3072/3081, kırık 0** · ad / ev yolu 0.
+- **Kuyruk (bu dilimin işi değil, ölçüldü):** RN `src/sk/ekranlar/lonca/orders/hesap.ts` tanınmayan Order için düz EN `'your Order'` yazıyor; iOS 163'ten beri TR'de `"Order'ın"` (tablo). RN `lonca/dil/*.json`'da `people.none` anahtarı var → RN TR bildirim paritesi ayrı küçük dilim (nöbet S8 + iOS çapası birlikte tabloya döner).
+
 ## 2026-10-11 · RN-ayna-179 — Blok 179: RN ayna ← Server 166+180 (**220571a1**) + iOS 178/185 (**792aa12e**) (dal `sk-rn-ayna-179` ← `sk-rn-birlesim-170` b7520a77 (Blok 202 ucu), worktree `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 179**) · **`sk`ye BİRLEŞMEDİ**
 
 Env (b) (her koşu): `SK_IOS_KOK`/`SK_IOS_DIR`/`SK_KABUK_IOS_KOK`/`SK_AYNA_IOS=../IOS-ayna-185` · `SK_IOS_REF=792aa12e` · `SK_SERVER_DIR`/`SK_AYNA_SERVER`/`SK_TAHTA_SERVER_KOK=../Server-180` · `SK_SERVER_REF=220571a1` · `SK_SUNUCU_WORKTREE=Server-180`. `node_modules` APFS klonu `RN-birlesim-170` (notify-kit dahil). Kanca `RN/.git/hooks/pre-push` → RN-env-162 (dokunulmadı).
