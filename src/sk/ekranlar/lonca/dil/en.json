@@ -128,5 +128,9 @@
   "orders.youAreOneOf": "YOU ARE ONE OF",
   "orders.yourContribution": "YOUR CONTRIBUTION",
   "orders.yourRank": "YOUR RANK",
-  "page.orders": "Orders"
+  "page.orders": "Orders",
+  "purchase.orders.people.bushido": "the Still Hand",
+  "purchase.orders.people.none": "your Order",
+  "purchase.orders.people.tempest": "the Stormborn",
+  "purchase.orders.people.tetsu": "the Unbroken"
 }

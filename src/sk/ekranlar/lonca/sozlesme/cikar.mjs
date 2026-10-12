@@ -58,7 +58,16 @@ const dur = mesaj => {
  * tekil anahtarlar başka ailedendir ama bu ekranlarda çizilir.
  */
 const ONEKLER = ['clash.', 'orders.', 'orderhub.', 'orderHub.'];
-const TEKILLER = ['page.orders', 'equip.empty.cta', 'a11y.noun.contributionPoints'];
+const TEKILLER = [
+  'page.orders',
+  'equip.empty.cta',
+  'a11y.noun.contributionPoints',
+  // Blok 209 ← iOS 163 `OrdersViewModel.convergenceReminderOverride`: Convergence sözünün halk adı.
+  'purchase.orders.people.bushido',
+  'purchase.orders.people.tempest',
+  'purchase.orders.people.tetsu',
+  'purchase.orders.people.none',
+];
 /**
  * iOS 150'den beri `.stringsdict`te olan (taşınmamış) `orderhub.*` çoğulları: RN lonca yüzeyi
  * bunları okumuyor, tablo hiç taşımadı (Blok 164a ölçümü) — düz `other` kopyası tabloya girmez.

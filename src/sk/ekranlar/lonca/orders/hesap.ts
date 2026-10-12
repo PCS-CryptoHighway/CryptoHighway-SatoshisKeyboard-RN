@@ -68,9 +68,27 @@ export const yakinYaris = (
  * hatırlatıcısının Convergence sözü YALNIZ sunucu gerçeğiyle: Order'dasın · sunucu GERÇEK
  * kesim anı veriyor · hatırlatma kesimden ÖNCE ve ona ≤ 24 sa (teslimde "closes soon" hâlâ
  * doğru) · kişi başı yarış gerçekten yakın (`yakinYaris`, ≤ %15). Eksik sinyal → null →
- * kanonik streak sözü (uydurma aciliyet yok). Halk adı iOS'ta da sabit EN; tanınmayan Order
- * "your Order" (iOS `.none`; `halk`ın "the Nameless"ı değil).
+ * kanonik streak sözü (uydurma aciliyet yok). Halk adı iOS 163'ten beri TABLODAN
+ * (`kapanisHalki`); tanınmayan Order "your Order" (iOS `.none`; `halk`ın "the Nameless"ı değil).
  */
+/**
+ * Convergence sözünün halk adı — iOS 163 `OrdersViewModel` (a769d055): dördü de tablodan
+ * (`purchase.orders.people.*`, OrderHub ile aynı anahtar). EN bayt bayt eski söz ("the Stormborn",
+ * "your Order"); TR'de "the" taşınmaz, tanınmayan Order "Order'ın".
+ */
+const kapanisHalki = (order: string): string => {
+  switch (doktrin(order)) {
+    case 'bushido':
+      return lonca('purchase.orders.people.bushido');
+    case 'tempest':
+      return lonca('purchase.orders.people.tempest');
+    case 'tetsu':
+      return lonca('purchase.orders.people.tetsu');
+    default:
+      return lonca('purchase.orders.people.none');
+  }
+};
+
 export const kapanisHatirlatmasi = (
   s: OrderStandings | undefined,
   sureMs: number,
@@ -82,7 +100,7 @@ export const kapanisHatirlatmasi = (
   const onde = kesim - (simdi + sureMs);
   if (onde <= 0 || onde > 24 * 3600 * 1000) return null;
   if (!yakinYaris(s.orders, s.me.order)) return null;
-  const halkAdi = doktrin(s.me.order) ? halk(s.me.order) : 'your Order';
+  const halkAdi = kapanisHalki(s.me.order);
   return { title: lonca('orders.closingSoon.title'), body: lonca('orders.closingSoon.body', halkAdi) };
 };
 

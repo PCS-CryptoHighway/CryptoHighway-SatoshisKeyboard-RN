@@ -128,5 +128,9 @@
   "orders.youAreOneOf": "SEN ŞUNLARDAN BİRİSİN",
   "orders.yourContribution": "KATKIN",
   "orders.yourRank": "SIRAN",
-  "page.orders": "Orders"
+  "page.orders": "Orders",
+  "purchase.orders.people.bushido": "Still Hand",
+  "purchase.orders.people.none": "Order'ın",
+  "purchase.orders.people.tempest": "Stormborn",
+  "purchase.orders.people.tetsu": "Unbroken"
 }
