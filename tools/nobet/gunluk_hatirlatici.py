@@ -26,7 +26,7 @@ kopya değil): iOS değişirse burası kırmızıya düşer.
       dokunuş → sahne (`notif`) · arka plan olay kaydı
   H9  manifest: POST_NOTIFICATIONS var; SCHEDULE_EXACT_ALARM ve ACCESS_NOTIFICATION_POLICY
       kaldırılmış (dar izin)
-  H10 dil: bildirim/köprü/ipucu metinleri iOS ebcd7751 ile bayt bayt; kanal
+  H10 dil: bildirim/köprü/ipucu metinleri iOS pin'i (a769d055) ile bayt bayt; kanal
       adı/açıklaması ayar satırının iOS anahtarları; elle metin 0
   H11 uzak push ikamesi 0: zamanlayıcı ve durum FCM'e / sunucuya gitmez
   H12 KARAR 86 (Blok 123): Android API < 33'te (izin kurulumla gelir, oyuncu
@@ -39,8 +39,9 @@ kopya değil): iOS değişirse burası kırmızıya düşer.
       `convergenceReminderOverride` + `AppDelegate` birebir; aynı tek kapıdan,
       aynı izin yolundan; kimlikler Daily Return'den ayrı (biri ötekini silmez)
 
-iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_SAHNE_IOS_REF|ebcd7751>:…`;
-okunamazsa ⚪ ölçülemedi.
+iOS kaynağı `git -C <SK_DONUS_IOS_KOK|../IOS> show <SK_SAHNE_IOS_REF|a769d055>:…`;
+okunamazsa ⚪ ölçülemedi. Pin ebcd7751 (Blok 123) → a769d055 (Blok 205): iOS 163
+halk adını tabloya taşıdı; `s-conv-halk-yok` çapası tablo anahtarı + EN değeri.
 """
 import json
 import os
@@ -53,7 +54,7 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul
 
 AD = "gunluk_hatirlatici"
 IOS_KOK = os.environ.get("SK_DONUS_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
-IOS_REF = os.environ.get("SK_SAHNE_IOS_REF") or "ebcd7751"
+IOS_REF = os.environ.get("SK_SAHNE_IOS_REF") or "a769d055"
 IOS_ZAMANLAYICI = "CryptoHighway/Service/DailyReturnReminderScheduler.swift"
 IOS_AYAR = "CryptoHighway/Components/Settings/NotificationsSettingsView.swift"
 IOS_KOPRU = "CryptoHighway/Service/LFAStreakReminderScheduler.swift"
@@ -203,7 +204,10 @@ ios_say(r"\} else \{\s*LFAStreakReminderScheduler\.cancel\(\)", i_a, "s-kapatinc
 ios_say(r"LFAStreakReminderScheduler\.cancel\(\)\s*DailyReturnReminderScheduler\.cancel\(\)", i_o, "s-cikis-iptal")
 ios_say(r"guard leadBeforeDeadline > 0, leadBeforeDeadline <= 24 \* 60 \* 60 else \{ return nil \}", i_or, "s-conv-24sa")
 ios_say(r"let strikingFraction = 0\.15", i_or, "s-conv-esik")
-ios_say(r'case \.none: return "your Order"', i_or, "s-conv-halk-yok")
+# iOS 163: halk adı tablodan; tanınmayan Order → `purchase.orders.people.none`, EN değeri bayt bayt "your Order"
+ios_say(r'case \.none: return AppLocale\.t\("purchase\.orders\.people\.none"\)', i_or, "s-conv-halk-yok")
+if ios_strings("en").get("purchase.orders.people.none") != "your Order":
+    bitir(OLCULEMEDI, f"{AD}: iOS {IOS_REF} çapası kayboldu (s-conv-halk-yok-en) — yeniden ölç")
 ios_say(r'title: AppLocale\.t\("orders\.closingSoon\.title"\),\s*body: String\(format: AppLocale\.t\("orders\.closingSoon\.body"\), people\)', i_or, "s-conv-metin")
 ios_say(rf'userInfo\["deeplink"\] as\? String == "{S_BAG}" \{{[\s\S]{{0,200}}?PushDeepLinkRouter\.shared\.handle\("/lfa"\)', i_de, "s-dokunus-lfa")
 
