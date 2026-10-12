@@ -1,5 +1,13 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-12 · RN-order-209 — Blok 209: Convergence hatırlatıcısının halk adı TR paritesi ← iOS 163 (a769d055) (dal `sk-rn-order-209` ← `sk-rn-capa-205` 9a504742, worktree `RN-order-209`, `node_modules` APFS klonu `RN-capa-205`; Opus 5.5 · High; orkestra local_d359141b; **Blok 209**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm:** `lonca/orders/hesap.ts` `kapanisHatirlatmasi` halk adını `kimlik.halk()` (sabit EN) + düz `'your Order'`dan alıyordu → TR bildirim "the Stormborn haftası…" / "your Order haftası…". iOS 163 (a769d055 `OrdersViewModel`) dördünü de tablodan okur: TR "Stormborn haftası…" · "Order'ın haftası…". **Rol kuralı:** yalnız tanınmayan Order değil, aynı roldeki üç bilinen ad da düzeltildi.
+- **(1) ✓ kırmızı `05976b73`:** nöbet S8 dört adı `purchase.orders.people.*` lonca tablosundan ister + tablo değerleri iOS a769d055 EN/TR ile bayt bayt + elle EN ad 0; iOS çapası üç bilinen dalı da sayar · jest TR beklentisi iOS sözü → nöbet 🔴 14 · jest 1 ✕.
+- **(2) ✓ kod `c5b559db`:** `cikar.mjs` TEKILLER'e 4 anahtar → lonca `dil/{en,tr}.json` iOS'tan yeniden üretildi (fark yalnız bu 4 satır; yeni TR yazılmadı, ayna) · `kapanisHalki()` dört dalı tablodan okur. EN çıktısı bayt bayt aynı. → nöbet 🟢 · `sk_lonca_sozlesme` 🟢 · jest `gunluk-donus` streak + lonca **134/134** · tsc 0.
+- **(3) ✓ mutasyon `c510177a`:** S20 çapası yeni biçime (davranış aynı) + S37 `halk()`a dönüş · S38 elle EN ad · S39 TR tablo iOS'tan sapar → **86/86 · geçersiz 0**, ağaç temiz (karne yenilendi).
+- **(4) ✓ kanıt (env b: `IOS-emir-201` @a769d055 · `Server-180` @220571a1):** tam filo **🟢 52 · 🔴 0** · 🟠 2 tavanda · ⚪ 2 taban, yeni ⚪ 0 · tsc 0 · jest **3072/3081, kırık 0** · ad / ev yolu 0. **EN+TR kare ölçülemedi:** açık Android emülatörü yok ve bildirim yalnız kapanışa ≤ 24 sa + yakın yarışta çıkar (jest sözü iki dilde ölçer).
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
