@@ -7,7 +7,8 @@ vermeli — biri yeşil kalırsa mutasyon YAŞADI:
   `nobet` = `tools/nobet/gunluk_hatirlatici.py` (iOS ebcd7751 kaynağı + RN)
   `jest`  = `__tests__/gunluk-donus` + `ayarlar/__tests__/ekranlar.test.tsx`
 Dosya her durumda geri yazılır. Gruplar: P pencere/tek atış · I izin · A ayar anahtarı ·
-F akış · M manifest · L dil · K KARAR 86 (Blok 123) · S 22 sa streak hatırlatıcısı (Blok 123).
+F akış · M manifest · L dil · K KARAR 86 (Blok 123) · S 22 sa streak hatırlatıcısı (Blok 123;
+S37–S39 Blok 209: Convergence halk adı tablodan, iOS 163).
 Blok 123'te 121 çapalarından beşi yeni biçime çevrildi (P10 I3 A5 A6 F11; davranış aynı).
 """
 import os
@@ -28,6 +29,7 @@ LK = "src/components/LFA/LfaSoketKoprusu.tsx"
 HS = "src/sk/ekranlar/lonca/orders/hesap.ts"
 KN = "src/navigations/RootNavigator.tsx"
 DT = "src/sk/ekranlar/gunlukDonus/dil/tr.json"
+LT = "src/sk/ekranlar/lonca/dil/tr.json"
 
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
@@ -114,7 +116,7 @@ M = [
     ("S17 Convergence 24 sa tavanı yok", HS, "if (onde <= 0 || onde > 24 * 3600 * 1000) return null;", "if (onde <= 0) return null;", NJ),
     ("S18 Convergence kesimden sonra da", HS, "if (onde <= 0 || onde > 24 * 3600 * 1000) return null;", "if (onde > 24 * 3600 * 1000) return null;", NJ),
     ("S19 yakın yarış şartı yok", HS, "  if (!yakinYaris(s.orders, s.me.order)) return null;\n", "", NJ),
-    ("S20 tanınmayan Order 'the Nameless'", HS, "doktrin(s.me.order) ? halk(s.me.order) : 'your Order'", "halk(s.me.order)", NJ),
+    ("S20 tanınmayan Order 'the Nameless'", HS, "    default:\n      return lonca('purchase.orders.people.none');", "    default:\n      return lonca('orderhub.people.none');", NJ),
     ("S21 Convergence önbelleği okunmaz", ST, "kapanisHatirlatmasi(queryClient.getQueryData<OrderStandings>(ORDERS_ANAHTAR.standings), sureMs, simdi)", "kapanisHatirlatmasi(undefined, sureMs, simdi)", NJ),
     ("S22 Omegatsu sonucu tetiklemez", LK, "            streakZinciri(sonuc.currentStreak);\n", "", N),
     ("S23 ayar satırı yeniden kilitli", AY, "            degisti={streakHatirlatmaDegisti}\n", "            degisti={streakHatirlatmaDegisti}\n            kilitli\n", NJ),
@@ -131,6 +133,10 @@ M = [
     ("S34 kanal Daily Return'le aynı", HT, "export const STREAK_KANAL_KIMLIK = 'lfa.streak';", "export const STREAK_KANAL_KIMLIK = 'dailyreturn.reset';", NJ),
     ("S35 başlık elle", HT, "title: ozel?.title ?? dT('push.streakRisk.title'),", "title: ozel?.title ?? 'Your streak is at risk',", NJ),
     ("S36 TR D3 metni iOS'tan sapar", DT, '"push.d3.title": "Dōjō yerini tutuyor"', '"push.d3.title": "Dōjō yerini tutar"', NJ),
+    # ── Blok 209: halk adı tablodan (iOS 163) ──
+    ("S37 halk adı yine kimlik.halk (TR'de EN 'the')", HS, "      return lonca('purchase.orders.people.tempest');", "      return halk(order);", NJ),
+    ("S38 halk adı elle EN", HS, "      return lonca('purchase.orders.people.bushido');", "      return 'the Still Hand';", N),
+    ("S39 TR tanınmayan Order tablosu iOS'tan sapar", LT, "\"purchase.orders.people.none\": \"Order'ın\"", "\"purchase.orders.people.none\": \"Order'in\"", NJ),
 ]
 
 

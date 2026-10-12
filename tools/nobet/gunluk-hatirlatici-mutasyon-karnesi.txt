@@ -1,7 +1,6 @@
-# gunluk_hatirlatici_mutasyon.py — Blok 123 (RN-hatirlatici-2), 2026-10-09 (Blok 121 karnesinin yerine; 121: 41/41)
-# denetçiler: nobet = tools/nobet/gunluk_hatirlatici.py · jest = __tests__/gunluk-donus (streak süiti dahil) + ayarlar ekranlar.test.tsx
-# 121 çapalarından beşi refactor'le yeni biçime çevrildi (P10 I3 A5 A6 F11; davranış aynı). Yeni: K1–K6 KARAR 86 · S1–S36 streak.
-# koşu 1: 82/83 — S12 (anahtar kapalıyken son zincir yazılmaz) jest'te öldü, nöbette yaşadı: S4 kuralı yazımın KOŞULSUZ olduğunu sınamıyordu → S4-son-zincir-ayardan-bagimsiz eklendi; koşu 2 (S12): 1/1
+# gunluk_hatirlatici_mutasyon.py — Blok 209 (RN-order-209), 2026-10-12 (Blok 123 karnesinin yerine; 123: 83/83, 205'te iOS a769d055 pin'iyle yeniden 83/83)
+# denetçiler: nobet = tools/nobet/gunluk_hatirlatici.py (iOS a769d055) · jest = __tests__/gunluk-donus (streak süiti dahil) + ayarlar ekranlar.test.tsx
+# 209: Convergence halk adı tablodan (iOS 163) → S20 çapası yeni biçime çevrildi (davranış aynı: tanınmayan Order 'the Nameless' olmaz). Yeni: S37–S39.
 
 P1 pencere 09:00'da açılır: öldü (nobet=1, jest=1)
 P2 pencere 22:00'ye uzar: öldü (nobet=1, jest=1)
@@ -61,7 +60,7 @@ S8 izinsizken de kurar: öldü (nobet=1, jest=1)
 S9 iptal Daily Return'ü de siler: öldü (nobet=1, jest=1)
 S10 seri 0'da da tetikler: öldü (nobet=1, jest=1)
 S11 tetik anahtarı yok sayar: öldü (nobet=1, jest=1)
-S12 anahtar kapalıyken son zincir yazılmaz: öldü (koşu 2: nobet=1, jest=1)
+S12 anahtar kapalıyken son zincir yazılmaz: öldü (nobet=1, jest=1)
 S13 açınca kalan değil 22 sa: öldü (nobet=1, jest=1)
 S14 kalan eşiği 0: öldü (nobet=1, jest=1)
 S15 açılış bekleyeni yok sayar: öldü (nobet=1, jest=1)
@@ -86,6 +85,9 @@ S33 arka plan derin bağ ayırmaz: öldü (nobet=1, jest=1)
 S34 kanal Daily Return'le aynı: öldü (nobet=1, jest=1)
 S35 başlık elle: öldü (nobet=1, jest=1)
 S36 TR D3 metni iOS'tan sapar: öldü (nobet=1, jest=1)
+S37 halk adı yine kimlik.halk (TR'de EN 'the'): öldü (nobet=1, jest=1)
+S38 halk adı elle EN: öldü (nobet=1)
+S39 TR tanınmayan Order tablosu iOS'tan sapar: öldü (nobet=1, jest=1)
 
-TUTTU 83/83 · geçersiz 0 (koşu 1 + koşu 2)
+TUTTU 86/86 · geçersiz 0
 ağaç: temiz
