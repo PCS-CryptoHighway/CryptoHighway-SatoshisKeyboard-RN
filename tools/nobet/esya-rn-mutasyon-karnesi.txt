@@ -69,9 +69,11 @@ M78 EN item_stats Server anahtarı silinir: öldü (nobet=1)
 M79 TR item_stats Server anahtarı silinir: öldü (nobet=1)
 M80 TR item_stats İngilizce kalır: öldü (nobet=1)
 M81 Server blueprint okunamaz (ÖLÇÜLEMEDİ): öldü (nobet=1)
-M82 defter ek 10 satırı onaysız silinir: öldü (nobet=1)
-M83 TR değer defterden ayrılır: öldü (nobet=1)
+M84 Reforge stat etiketi Limiti olur (defter dışı): öldü (nobet=1)
+M85 ölü cps_limit istisnası bayat: öldü (nobet=1)
+M86 CPS Master etiketi Limiti'ye döner: öldü (nobet=1)
+M87 defter ek 12 satırı onaysız silinir: öldü (nobet=1)
 M65 tireli eş-seviye döner (rehber, dil-ustune satırı): öldü (nobet=1)
 
-TUTTU 74/74 · geçersiz 0
+TUTTU 76/76 · geçersiz 0
 ağaç: temiz

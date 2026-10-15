@@ -126,6 +126,11 @@ M = [
     ("M81 Server blueprint okunamaz (ÖLÇÜLEMEDİ)", "tools/nobet/esya_rn.py", "show\", f\"{_sv['ref']}:src/features/items/item.blueprint.ts\"",
      "show\", f\"{_sv['ref']}:src/features/items/yok.ts\""),
     # Onay 24: defter boşaldı → deftere bağlı M82 · M83 çıktı (boş-defter kuralını M58/M59 sınar).
+    # Ek 12 · E6 ek 11 (onay 24 §D-2): stat "Limit" TR tek söz «Tavanı»
+    ("M84 Reforge stat etiketi Limiti olur (defter dışı)", LO, "\"aps_bonus\": \"APS Bonus Tavanı\"", "\"aps_bonus\": \"APS Bonus Limiti\""),
+    ("M85 ölü cps_limit istisnası bayat", LO, "\"cps_limit\": \"CPS Limiti\"", "\"cps_limit\": \"CPS Tavanı\""),
+    ("M86 CPS Master etiketi Limiti'ye döner", LO, "\"statLabel\": \"Maks. CPT Tavanı\"", "\"statLabel\": \"Maks. CPT Limiti\""),
+    ("M87 defter ek 12 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nlfa.items.CPS_MASTER.statLabel\t", "\nlfa.items.SILINDI.statLabel\t"),
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
