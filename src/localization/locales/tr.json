@@ -459,7 +459,7 @@
     "noAsks": "Satış emri yok",
     "loadingOrderBook": "Emir defteri yükleniyor…",
     "spread": "Makas:",
-    "selectPair": "Pair Seç",
+    "selectPair": "Çift Seç",
     "tapToChoose": "Seçmek için dokun",
     "tapToChoosePair": "İşlem çifti seçmek için dokun",
     "change": "Değiştir",
@@ -1591,7 +1591,7 @@
         "heroLocked": "Tüm premium özelliklerin kilidini aç",
         "featureSignalTitle": "Pro Sinyaller",
         "featureSignalBody": "Tüm premium sinyallere erişim",
-        "featureTerminalTitle": "Terminal Al-Sat",
+        "featureTerminalTitle": "Terminal İşlemleri",
         "featureTerminalBody": "Gerçek zamanlı işlem ve teklif emirleri",
         "active": "AKTİF",
         "duration": {

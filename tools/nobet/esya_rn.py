@@ -21,7 +21,7 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
   E6 (Blok 272; Denetim 270 DENETIM-ROL-SOZU-2026-10-15 · KARAR 98–102) TR: "tıkla…" 0 · "tık" 0 (tap birimi = vuruş) ·
      "buton" 0 (button = düğme) · "slot" 0 (yuva) · EN "button" taşıyan yaprağın TR'sinde "tuş" 0 (tuş yalnız klavye/aksiyon
      tuşu) · EN "click" 0 (tap) · iç ad (LFAStore · LFA3Store · LFAGameStore · Zustand · AsyncStorage) EN + TR 0.
-     Blok 272 satırları onaysız defterde bayt bayt (`onaysiz_272.py`).
+     Ek (onay 15 §L D-3 · D-4): TR "Pair" 0 (çift) · "Al-Sat" 0 (işlem). Blok 272 satırları onaysız defterde bayt bayt (`onaysiz_272.py`).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -63,6 +63,8 @@ TUS = re.compile(r"\btuş\w*", re.I)
 BUTTON = re.compile(r"\bbutton", re.I)
 CLICK = re.compile(r"\bclick\w*", re.I)
 IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
+PAIR = re.compile(r"\bPair\w*")  # onay 15 §L D-3: pair = çift
+AL_SAT = re.compile(r"\bAl-Sat\b", re.I)  # onay 15 §L D-4: trade = işlem (KARAR 95)
 SIL = re.compile(r"Item Terminal|ITEM TERMINAL|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 
@@ -158,7 +160,8 @@ for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "huku
 for (c, k), v in sorted(tablo.items()):
     for desen, ad, ne in ((TIKLA, "tıkla", "KARAR 98 → dokun / dokunuş"), (TIK, "tık", "KARAR 98 → vuruş (tap birimi)"),
                           (BUTON, "buton", "KARAR 99 → düğme"), (SLOT, "slot", "KARAR 100 → yuva"),
-                          (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü")):
+                          (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü"), (PAIR, "Pair", "onay 15 D-3 → çift"),
+                          (AL_SAT, "Al-Sat", "KARAR 95 → işlem")):
         h = bul(desen, v)
         if h:
             kirmizi.append(f"E6 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")

@@ -48,6 +48,8 @@ M = [
      "1, 2 ve 3 tuşları ya da yuva düğmeleri.", "1, 2 ve 3 ya da yuva düğmeleri."),
     ("M26 defter 272 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "activity.lfaCard.click\t\"Dokun\"\n", ""),
     ("M27 tablo defter 272'den sapar (bayt)", LO, "\"Vuruş Çarpanı\"", "\"Vuruş çarpanı\""),
+    ("M28 Pair döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Pair yok\""),
+    ("M29 Al-Sat döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Al-Sat yok\""),
 ]
 
 

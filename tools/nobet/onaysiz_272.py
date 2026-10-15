@@ -39,6 +39,8 @@ BEKLENEN_272 = frozenset({
     "activity.showcaseSlot",
     "activity.instantComboDescription",
     "activity.lfaCard.click",
+    "terminalPro.selectPair",  # ek: onay 15 §L D-3
+    "iap.subs.sheet.featureTerminalTitle",  # ek: onay 15 §L D-4
     _R + "forge.tut.gate.desc",
     _R + "forge.tut.transparency.rate.desc",
     _R + "tier.tut.rule.max.desc",

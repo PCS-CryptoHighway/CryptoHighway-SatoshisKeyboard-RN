@@ -73,3 +73,6 @@ src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.chain.ulti.d	"Sol düğme 1,9 sn parl
 src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.chain.omeg.d	"Ultimate'tan sonra sağ düğme parlar. 3,7 sn'lik boss fazına girmek için dokun."
 src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.flow.s2.d	"Parlayan sol düğmeye bas."
 src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.flow.s3.d	"Sağ düğme parlar. Hızlı dokun."
+# Blok 272 eki (onay 15 §L D-3 · D-4; local_571a6c0f): pair = çift (aynı ekran) · trade = işlem (KARAR 95).
+terminalPro.selectPair	"Çift Seç"
+iap.subs.sheet.featureTerminalTitle	"Terminal İşlemleri"
