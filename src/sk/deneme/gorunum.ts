@@ -11,6 +11,7 @@
  * (`ekranlar/magaza/kurallar.ts` `kalanSaniye` kalıbı) — `oyunSaati(cihaz, fark)`.
  */
 import type { DenemeDurumu, DenemeKlavyesi } from '../../services/skIlerleme/skIlerleme.service';
+import { BANTLAR } from '../terminal/bicim';
 
 /** Web sk-core `trial.endWarnMs` (30 000) — son 30 sn çip "TRIAL ENDS". */
 export const BITIYOR_MS = 30_000;
@@ -30,7 +31,7 @@ export type DenemeGorunumu = {
   /** İlk 30 dk'nın sonu ya da replay klavyesininki; hiçbir şey koşmuyorsa null. */
   bitisMs: number | null;
   kalanMs: number;
-  /** Elde kalan en yeni deneme klavyesi (sunucunun seri sırası, son eleman) — çip adı. */
+  /** Elde kalan en yeni deneme klavyesi (sunucunun seri sırası, son eleman) — çipin kademesi. */
   klavye: DenemeKlavyesi | null;
   /** Sunucu cevabının değişeceği bir sonraki an (açılım, bitiş): `/sk/path` o an bir kez okunur. */
   sonrakiMs: number | null;
@@ -112,13 +113,20 @@ export const gecisBul = (onceki: Gorulen | null, trial: DenemeDurumu | null, sim
 
 // ── üst çubuk çipi ──────────────────────────────────────────────────────────────────────────
 
-export type UstBarCipi = { tier: string; ad: string | null; kalanMs: number; bitiyor: boolean };
+export type UstBarCipi = { tier: string; ad: string; kalanMs: number; bitiyor: boolean };
+
+/**
+ * Kademe adı — web 221 `tierName(trial.tier)` · iOS 267 `SKOrsMetin.kademeAdi(d.tier)` ile aynı
+ * kaynak (`terminal/bicim.ts` `BANTLAR` = iOS `SKKlavyeMerdiveni`). Kademe adları özel addır, TR'de de
+ * İngilizce. Bilinmeyen kademe ham haliyle (ad uydurulmaz).
+ */
+export const kademeAdi = (tier: string): string => BANTLAR.find(b => b.id === tier)?.ad ?? tier;
 
 /** Canlı, bitiyor ya da replay → çip; yok/bitti → null (GUIDE). */
 export const ustBarCipi = (g: DenemeGorunumu, trial: DenemeDurumu | null): UstBarCipi | null => {
   if (!trial || g.faz === 'yok' || g.faz === 'bitti') return null;
   const tier = g.klavye?.tier ?? trial.unlocked[trial.unlocked.length - 1]?.tier ?? 'paragon';
-  return { tier, ad: g.klavye?.name ?? null, kalanMs: g.kalanMs, bitiyor: g.kalanMs <= BITIYOR_MS };
+  return { tier, ad: kademeAdi(tier), kalanMs: g.kalanMs, bitiyor: g.kalanMs <= BITIYOR_MS };
 };
 
 /** Web `fmtClock`: m:ss, saniye yukarı yuvarlanır. */
@@ -128,11 +136,11 @@ export const sureMetni = (ms: number): string => {
 };
 
 /**
- * `TRIAL mm:ss · <AD>`; son 30 sn `TRIAL ENDS mm:ss · <AD>` (web `appbar:trial*`).
- * ⚠ Ad sunucunun İngilizce özel adıdır: rozet rolü büyük harf basar ve TR'de `toLocaleUpperCase('tr')`
+ * `TRIAL mm:ss · <KADEME>`; son 30 sn `TRIAL ENDS mm:ss · <KADEME>` (web `appbar:trial*`).
+ * ⚠ Kademe adı İngilizce özel addır: rozet rolü büyük harf basar ve TR'de `toLocaleUpperCase('tr')`
  *   "Ancient"i "ANCİENT" yapardı. Ad burada dilden bağımsız büyütülür (rozet bir daha dokunmaz).
  */
 export const cipMetni = (c: UstBarCipi, t: (anahtar: string, varsayilan: string) => string): string => {
   const bas = c.bitiyor ? t('sk.bar.trial.ends', 'TRIAL ENDS') : t('sk.bar.trial', 'TRIAL');
-  return `${bas} ${sureMetni(c.kalanMs)}${c.ad ? ` · ${c.ad.toUpperCase()}` : ''}`;
+  return `${bas} ${sureMetni(c.kalanMs)} · ${c.ad.toUpperCase()}`;
 };

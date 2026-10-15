@@ -1,7 +1,7 @@
 /**
  * Üst çubuğun rehber çipi (Blok 268 · T4; web `AppBar` "one chip, always in the same place").
  * Sunucu denemesi canlı / bitiyor / replay iken `TRIAL m:ss · <ad>` (son 30 sn `TRIAL ENDS`);
- * aksi hâlde GUIDE — bugünkü hâl aynen. Ad sunucunun `keyboards[].name`i (seri sırası son eleman).
+ * aksi hâlde GUIDE — bugünkü hâl aynen. Ad KADEME adı (web `tierName` · iOS `kademeAdi`), sunucu klavye adı değil.
  * Saniye sayacı yalnız çip canlıyken döner; kalan oyun saatiyle (`serverNow` farkı) sayılır.
  */
 import React, { useEffect, useState } from 'react';
