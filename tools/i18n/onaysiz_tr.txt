@@ -48,5 +48,5 @@
 # (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.
 # Blok 272 eki 5 (onay 19 §D-1 · §L, orkestra 571a6c0f): "öğe" (ğ'li) → eşya (KARAR 94). description3 metni onay 19 verdi;
 # sidebar.sections.inventory.items aynı rol (ğ deseni buldu, okumada sayılmamıştı), 272 yazdı. Onay 20, başka göz.
-onboarding.description3	"Mini oyunları keşfet, nadir eşyalar topla ve sanal portföyünü tek bir yerde büyüt."
-sidebar.sections.inventory.items	"Eşyalar"
+# Onay 22 (2026-10-15, DENETIM-TR-ONAY-22-RN-2026-10-15, başka göz): 2/2 ONAY → silindi (onaysiz_272 boş, aynı commit).
+# Defter 0 satır.

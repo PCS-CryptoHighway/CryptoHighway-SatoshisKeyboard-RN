@@ -5,8 +5,5 @@ Onay satırı defterden silerken bu kümeden de AYNI commit'te çıkarır. Biçi
 """
 _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 19 (DENETIM-TR-ONAY-19-RN-2026-10-15): kalan 30 satır ONAY → küme boş.
-BEKLENEN_272 = frozenset({
-    # ek 5: onay 19 §D-1 (öğe → eşya)
-    "onboarding.description3",
-    "sidebar.sections.inventory.items",
-})
+# Onay 22 (DENETIM-TR-ONAY-22-RN-2026-10-15): ek 5'in 2 satırı ONAY → küme boş.
+BEKLENEN_272 = frozenset()

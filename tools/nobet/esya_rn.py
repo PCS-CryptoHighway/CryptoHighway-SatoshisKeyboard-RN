@@ -49,6 +49,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
+from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
 
 AD = "esya_rn"
 DEFTER = "tools/i18n/onaysiz_tr.txt"
@@ -246,6 +247,10 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
         if s and not s.startswith("#"):
             a, d = s.split("\t", 1)
             defter[a] = json.loads(d)
+# Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
+# girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272)):
+    kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:

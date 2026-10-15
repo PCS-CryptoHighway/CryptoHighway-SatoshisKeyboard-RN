@@ -86,8 +86,11 @@ M = [
     # Blok 272 eki 5 · onay 19 D-1 (öğe ğ yazımı) — defter yeniden doldu: satır çapaları description3'e
     ("M56 ğ'li öğe döner (kenar çubuğu envanter)", LO, "\"items\": \"Eşyalar\",\n        \"nfts\"", "\"items\": \"Öğeler\",\n        \"nfts\""),
     ("M57 hukuki öğe istisnası bayat", LO, "oyun içi öğeler", "oyun içi eşyalar"),
-    ("M58 defter satırı onaysız silinir (description3)", "tools/i18n/onaysiz_tr.txt", "onboarding.description3\t", "onboarding.SILINDI\t"),
-    ("M59 tablo defterden sapar (bayt, description3)", LO, "tek bir yerde büyüt.\"", "tek bir yerde büyüt!\""),
+    # Onay 22: defter yine boş → M58/M59 boş-defter kuralına (E4: defter ⊆ BEKLENEN kümeleri)
+    ("M58 onaylı satır deftere geri girer (description3)", "tools/i18n/onaysiz_tr.txt", "# Defter 0 satır.\n",
+     "# Defter 0 satır.\nonboarding.description3\t\"Mini oyunları keşfet, nadir eşyalar topla ve sanal portföyünü tek bir yerde büyüt.\"\n"),
+    ("M59 kümeye yazılmadan deftere satır girer", "tools/i18n/onaysiz_tr.txt", "# Defter 0 satır.\n",
+     "# Defter 0 satır.\nterminal.sheet.buy\t\"Satın Al\"\n"),
 ]
 
 
