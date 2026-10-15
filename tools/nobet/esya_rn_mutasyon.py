@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -235,7 +235,13 @@ M = [
     ("M142 EN fiyat etiketi birimsiz döner", LE, '"price": "Price (GOLD)"', '"price": "Price"'),
     ("M143 Merchant istisnası bayatlar (kenar çubuğu adı değişti, satır kaldı)", LO, '"merchant": "Merchant"', '"merchant": "Terminal"'),
     ("M144 defter dışı yaprağa «Merchant» + TR ek girer", LO, "\"Henüz eşya yok\"", "\"Henüz Merchant'ın yok\""),
-    ("M145 defter 341 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_341.py", "    \"openMerchant.total\",\n", ""),
+    # Onay 47: defter 341 boşaldı → M145 boş-defter kuralına; M150–M152 yalnız ONAY_341 çivisi yakalar (söz kuralı değil).
+    ("M145 onaylı 341 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# ONAY_341'de bayt bayt çivili. Defter 341 0 satır (aşağıdaki Blok 343 satırları ayrı okuma).\n",
+     "# ONAY_341'de bayt bayt çivili. Defter 341 0 satır (aşağıdaki Blok 343 satırları ayrı okuma).\nopenMerchant.total\t\"Toplam (GOLD)\"\n"),
+    ("M150 ilan toplam etiketi birimsiz döner (TR)", LO, '"total": "Toplam (GOLD)"', '"total": "Toplam"'),
+    ("M151 ilan CTA onaylı metinden sapar («Satışa Çıkar»sız)", LO, '"listForSale": "Listele"', '"listForSale": "Listeye Koy"'),
+    ("M152 ücretsiz hasat gövdesi onaylı metinden sapar", LO, "Ücretsiz. Devam edilsin mi?", "Ücret yok. Devam edilsin mi?"),
     # Blok 343 · KARAR 94 «item» kalanları (adlı istisna yalnız dünya adı · hukuki · köken notu).
     ("M146 lonca ilan kilidi «ITEM»e döner", "src/sk/ekranlar/lonca/dil/tr.json", "%d EŞYA TUTULUYOR", "%d ITEM TUTULUYOR"),
     ("M147 rehber satırına «item'lar» döner", "src/sk/ekranlar/rehber/dil/tr.json",

@@ -98,15 +98,8 @@
 # Blok 341 (KARAR 113; Denetim DENETIM-ROL-SOZU-3-2026-10-15 §L L2 + §D D-1; orkestra 571a6c0f): ilan rolü «İlan Aç» · «Listele»
 # (Merchant + TR ek 0 · Satışa Çıkar 0) · harvest «Kâr Hasadı» / «kâr hasadı» (Hasatı 0 · şapkasız kar 0) · ilan birimi GOLD (olgu;
 # «sanal $» → GOLD, etiketler iOS merchant.field.*Gold ile). Onay başka göz (onaysiz_341.py).
-openMerchant.title	"İlan Aç"
-openMerchant.listForSale	"Listele"
-openMerchant.price	"Fiyat (GOLD)"
-openMerchant.total	"Toplam (GOLD)"
-openMerchant.errors.priceRequired	"Geçerli bir GOLD miktarı gir."
-trades.harvest.dialog.title	"Kâr Hasadı"
-trades.harvest.dialog.message	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?"
-trades.harvest.dialog.freeHarvest	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcretsiz. Devam edilsin mi?"
-trades.action.harvestMessage	"{{harvested}} pozisyon için sanal {{profit}} kâr hasadı. Ücret: {{gold}} GOLD. Devam edilsin mi?"
+# Onay 47 (DENETIM-TR-ONAY-47-2026-10-15, başka göz): 9/9 ONAY → silindi (BEKLENEN_341 boş, aynı commit); onaylı metin esya_rn E9
+# ONAY_341'de bayt bayt çivili. Defter 341 0 satır (aşağıdaki Blok 343 satırları ayrı okuma).
 # Blok 343 (KARAR 94 «item» kalanları; onay 44 ölçümü; orkestra 571a6c0f): iOS 317 (0a89b667) bu dört mağaza rehberi satırında
 # hâlâ «item» (iOS 333 dışında kaldı) → RN dil-ustune `magaza` ile «eşya» (iOS 333 sözü). Onay başka göz (onaysiz_343.py).
 src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i1	"Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient"
