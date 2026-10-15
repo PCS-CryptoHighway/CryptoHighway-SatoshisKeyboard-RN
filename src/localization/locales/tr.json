@@ -353,7 +353,7 @@
   },
   "terminal": {
     "sheet": {
-      "bid": "Teklif/Satış",
+      "bid": "Teklif Ver",
       "buy": "Satın Al",
       "ownerTag": "Sahibi",
       "notePlaceholder": "Satıcı için kısa bir not ekle (isteğe bağlı).",

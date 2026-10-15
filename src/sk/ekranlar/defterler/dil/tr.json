@@ -103,7 +103,7 @@
   "locker.state.waiting": "SENİ BEKLİYOR",
   "locker.subtitle": "Buradaki her kapak camdır.",
   "locker.title": "THE PROOF LOCKER",
-  "proving.correction.rate": "Bu denemeye %%%1$d ile girdin. Aynı parça eşit seviyeli bir feda ve %2$d boost scroll ile %%100'e ulaşır — önizleme bunu ödemeden önce söyler.",
+  "proving.correction.rate": "Bu denemeye %%%1$d ile girdin. Aynı parça aynı seviye bir feda ve %2$d boost scroll ile %%100'e ulaşır — önizleme bunu ödemeden önce söyler.",
   "proving.correction.threshold": "Eşik %@ kadar aşıldı. Bir sonraki tahminle değil ölçüyle kurulur: mesafeyi aç ya da boyu kes.",
   "proving.correction.title": "DÜZELTME",
   "proving.empty.body": "Henüz ters giden bir şey yok — ve bu merdivenle ilgili bir gerçek, seninle değil. Paragon altında her reforge %100 ilan edilir ve %100 karşılık verir. İlk satır, 100'ün altındaki ilk oranda bekliyor.",

@@ -67,3 +67,10 @@ lfa.classic.info.statsTitle	"📊 Stats Card — KOMBO / CPS / CPT"
 lfa.classic.info.statsBody	"KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPT: Aynı pencerede ölçülen vuruş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil."
 lfa.items.CPS_MASTER.statLabel	"Maks. CPT Limiti"
 lfa.items.statCpsMaster	"Maks. {{limit}} CPT"
+# Blok 272 eki 4 (onay 17 §L RN · KARAR 101 · 104; DENETIM-TR-ONAY-17-IOS-2026-10-15 §A #18 · §D-2/3/5; orkestra 571a6c0f): metni 277
+# (onay 17) önerdi, 272 yazdı. `terminal.sheet.bid` eşyaya teklif CTA'sı (kardeşi `buy` «Satın Al»; çizim 0, ölü) «Teklif Ver» ·
+# `sk.pro.tus.realizeAll` aynı rol (iOS D-2) «Tümünü Kapat». `dosya:anahtar` satırları iOS'tan üretilir / iOS aynası; onay başka göz.
+terminal.sheet.bid	"Teklif Ver"
+src/sk/ekran/dil/tr.json:sk.pro.tus.realizeAll	"Tümünü Kapat"
+src/sk/ekranlar/defterler/dil/tr.json:proving.correction.rate	"Bu denemeye %%%1$d ile girdin. Aynı parça aynı seviye bir feda ve %2$d boost scroll ile %%100'e ulaşır — önizleme bunu ödemeden önce söyler."
+src/sk/ekranlar/lonca/dil/tr.json:orders.mine.fault.cancel	"Geri çekme tamamlanmadı"

@@ -58,6 +58,8 @@ export const USTUNE = {
     'settings.graphics.preset.d.performance.4': { tr: ['okunurluk takas edilmez', 'okunurluktan ödün verilmez'] },
   },
   lonca: {
+    // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
+    'orders.mine.fault.cancel': { tr: ['Geri çekme tamamlanamadı', 'Geri çekme tamamlanmadı'] },
     'orderhub.feeds.line': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
     'orderhub.feeds.quiet': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
   },
@@ -65,7 +67,9 @@ export const USTUNE = {
     'subs.p1xRule': { tr: ["scroll ve item'lar takas görür.", 'scroll ve eşyalar el değiştirir.'] },
   },
   defterler: {
-    'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'eşit seviyeli bir feda ve'] },
+    // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
+    // iOS 224 tabanında hâlâ «kurban»; 266 «eşit seviyeli bir feda» yazar → o hâlde ÇAPA KAYBOLDU (yeniden ölç), onay 17 inince KAPANDI → sil.
+    'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'aynı seviye bir feda ve'] },
   },
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.

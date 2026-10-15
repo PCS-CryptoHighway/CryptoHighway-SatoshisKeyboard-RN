@@ -110,7 +110,7 @@
   "orders.mine.empty.body": "Açık teklif Sanal $ bakiyeni, açık ilan item'ını tutar — dolana ya da sen geri çekene kadar. Şu an hiçbiri yok.",
   "orders.mine.empty.cta": "Pazara git",
   "orders.mine.empty.title": "Kilitli bir şeyin yok",
-  "orders.mine.fault.cancel": "Geri çekme tamamlanamadı",
+  "orders.mine.fault.cancel": "Geri çekme tamamlanmadı",
   "orders.mine.locks.item": "%d ITEM TUTULUYOR · süresi dolmaz",
   "orders.mine.locks.p1x": "%@ TUTULUYOR · süresi dolmaz",
   "orders.mine.title": "EMİRLERİM",

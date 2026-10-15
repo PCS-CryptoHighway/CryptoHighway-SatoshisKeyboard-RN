@@ -33,4 +33,9 @@ BEKLENEN_272 = frozenset({
     "lfa.classic.info.statsBody",
     "lfa.items.CPS_MASTER.statLabel",
     "lfa.items.statCpsMaster",
+    # ek 4: onay 17 §L RN (KARAR 101 · 104)
+    "terminal.sheet.bid",
+    "src/sk/ekran/dil/tr.json:sk.pro.tus.realizeAll",
+    "src/sk/ekranlar/defterler/dil/tr.json:proving.correction.rate",
+    "src/sk/ekranlar/lonca/dil/tr.json:orders.mine.fault.cancel",
 })
