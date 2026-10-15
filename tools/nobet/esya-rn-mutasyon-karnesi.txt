@@ -3,7 +3,7 @@ M2 ürün döner (Caravan boş hâli): öldü (nobet=1)
 M3 nesne girer (LFA loadout): öldü (nobet=1)
 M4 trade rolünde takas döner (kilit ekranı): öldü (nobet=1)
 M5 kurban döner (rehber, dil-ustune satırı): öldü (nobet=1)
-M6 ayna istisnası bayat (iOS eşyayı getirdi, liste kalmış): öldü (nobet=1)
+M6 iOS'tan üretilen mağaza satırına item döner (ayna istisnası yok): öldü (nobet=1)
 M7 takas izni bayat (barter üçlüsü değişti): öldü (nobet=1)
 M10 SK ⓘ içeriğine item girer (icerik-tr): öldü (nobet=1)
 M11 öge döner (Caravan arama): öldü (nobet=1)
@@ -128,9 +128,13 @@ M142 EN fiyat etiketi birimsiz döner: öldü (nobet=1)
 M143 Merchant istisnası bayatlar (kenar çubuğu adı değişti, satır kaldı): öldü (nobet=1)
 M144 defter dışı yaprağa «Merchant» + TR ek girer: öldü (nobet=1)
 M145 defter 341 satırı kümeye yazılmadan durur: öldü (nobet=1)
+M146 lonca ilan kilidi «ITEM»e döner: öldü (nobet=1)
+M147 rehber satırına «item'lar» döner: öldü (nobet=1)
+M148 defter 343 mağaza satırı tablodan sapar: öldü (nobet=1)
+M149 defter 343 satırı kümeye yazılmadan durur: öldü (nobet=1)
 M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz): öldü (nobet=1)
 M135 sefer.empty onaylı metinden sapar: öldü (nobet=1)
 M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat): öldü (nobet=1)
 
-TUTTU 133/133 · geçersiz 0
+TUTTU 137/137 · geçersiz 0
 ağaç: temiz
