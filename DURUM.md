@@ -1,5 +1,14 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-siz-232 — Blok 232: TR hata cümlelerinde "siz" → "sen" (KARAR 92 · TR okuma 6 §B-2) (dal `sk-rn-siz-232` ← `sk-rn-ayna-214` 65118543, worktree `RN-siz-232`, `node_modules` APFS klonu `RN-ayna-214`; Opus 5.5 · High; orkestra local_60d975c2; **Blok 232**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm:** `src/localization/locales/tr.json` hata yollarında (anahtar "error" içerir) "siz" **28** satır — denetim 27 saymıştı; fazlası `trades.harvest.error.message` ("GOLD'unuz var", aynı rol → bu blok yazdı). §B-1 salon `fight.gate.stanceChamber` "STANCE CHAMBER" **0** (214'te aynalandı) → dokunulmadı.
+- **(1) ✓ kırmızı `f90f7a56`:** yeni filo nöbeti `hata_sen` (S1 hata TR'de "siz" 0 · S2 RN onaysız defteri `tools/i18n/onaysiz_tr.txt` bayt bayt + BEKLENEN kümesi · S3 salon DURUŞ ODASI) + defter 28 satır (KARAR 81 c: R1–R27 metnini Blok 226 yazdı, R28'i Blok 232; onayı başka göz verir, satırı o siler) → 🔴 56.
+- **(2) ✓ `8bed32e4`:** 28 TR satırı §B-2 "yeni" sütunu (R3 · R6 "…" satırlarında yalnız "deneyin" → "dene"; R28 "GOLD'un var") · EN değişmedi · hukuki `registration.final.footer` dokunulmadı → `hata_sen` 🟢 (69 hata satırı) · `i18n_parite` 🟢 · `kesme_tek` 🟢.
+- **(3) ✓ mutasyon `6494a234`:** `hata_sen` **7/7 · geçersiz 0**, ağaç temiz.
+- **(4) ✓ kanıt (env b: ana `IOS/` — koşu anında **db580d08** (2fc7dabd'den ilerlemiş) · ana `Server/` 02904ccb):** tam filo **🟢 54 · 🔴 0** (yeni `hata_sen` dahil) · 🟠 2 tavanda · ⚪ 2 taban · tsc 0 · jest **3072/3081, kırık 0** · ad / ev yolu 0. **Deneyim kabulü (1–4) ölçülemedi** (açık Android emülatörü yok); değişiklik yalnız TR hata metni.
+- **Kuyruk:** §B-3 RN hesap/öteki ekranlarda "siz" 62 satır → ayrı RN SOR-S dilimi (çizim sayımı, hukuki → Reader). R19 "Günlük Operasyon" ↔ KARAR 65 kanonu ayrı rol sorusu (bu blokta yalnız hitap).
+
 ## 2026-10-15 · RN-ayna-214 — Blok 214: RN ayna ← Server 206 (**02904ccb**) + iOS 212 (**2fc7dabd**) · TR okuma 4 §L RN (F1 · F13 · KARAR 91 kesme) (dal `sk-rn-ayna-214` ← `sk-rn-order-209` 30aff65b, worktree `RN-ayna-214`, `node_modules` APFS klonu `RN-order-209`; Opus 5.5 · High; orkestra local_d359141b; **Blok 214**) · **`sk`ye BİRLEŞMEDİ**
 
 Env (b): `SK_IOS_KOK`/`SK_IOS_DIR`/`SK_KABUK_IOS_KOK`/`SK_AYNA_IOS=../IOS` · `SK_IOS_REF=2fc7dabd` · `SK_SERVER_DIR`/`SK_AYNA_SERVER`/`SK_TAHTA_SERVER_KOK=../Server` · `SK_SERVER_REF=02904ccb` · `SK_SUNUCU_WORKTREE=Server` (ana `IOS/` çalışma ağacında başkasının `project.pbxproj` değişikliği var; tablolar temiz).
