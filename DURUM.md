@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-yatirilan-271 — Blok 271: `tr_yatirilan_mutasyon` M38/K5 çapası (dal `sk-rn-yatirilan-271` ← RN sk 9a504742, worktree `RN-yatirilan-271`, `node_modules` APFS klonu `RN-capa-205`; Opus 5.5 · High; orkestra local_571a6c0f; **Blok 271**) · **`sk`ye BİRLEŞMEDİ** · yalnız nöbet çapası
+
+- **Bulgu (255):** M38 · K5 çapası "Klavye görünümleri, animasyonlar" paket `sk.paket.blurb.cosmetic` TR'sinde iOS Blok 117 (`4f4a6604`) ayna commit'inden beri yok (bugün "Tuş kapakları, animasyonlar, …") → iki mutasyon ÇAPA YOK, koşu 41/43.
+- **Korunan kural:** `tr_yatirilan.py` Y4 (77 a/b) — EN "keycap" satırının TR'si "tuş" ya da 77 b tür etiketi "Klavye görünümü" der. Elle ölçüldü: bugünkü metinde "Tuş kapakları" → "Klavye kaplamaları" = 🔴 `sk.paket.blurb.cosmetic · Y4 EN keycap → TR tuş (77 a)` → kural koruyor, önce kırmızı nöbet gerekmedi.
+- **Değişiklik (metne dokunulmadı):** M38 çapası bugünkü "Tuş kapakları, animasyonlar" → "Klavye kaplamaları, …" (KIRMIZI bekler); K5 yönü döndü: "Tuş kapakları" → "Klavye görünümleri" (YEŞİL bekler; 77 b tür etiketi serbest).
+- **Kanıt:** `tr_yatirilan_mutasyon.py` temiz ağaçta **43/43 TUTTU · taban YEŞİL · git status temiz · kod 0** (`tools/nobet/tr-yatirilan-mutasyon-karnesi.txt` yeniden yazıldı).
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
