@@ -8,6 +8,7 @@
 - **Bulgu (rol kuralı):** rozet rolü TR'de `toLocaleUpperCase('tr')` → sunucunun İngilizce klavye adı "ANCİENT" basılıyordu; ad dilden bağımsız büyütülür (`cipMetni`), test kilitli. Aynı rol başka yerde sunucu İngilizce özel adı taşıyor mu: bu dilimde taranmadı (öneri: ayrı tarama).
 - Mevcut test uyarlaması: `__tests__/sk-kabuk/ustBarSeri.test.tsx` GET sayısı 4 → yol başına sayım (seri+H2O 4 aynen, `/sk/path` 2; toplam 6) — gevşemedi.
 - Hedefli: `src/sk/deneme` **59/59** · ilgili 13 süit (sk-kabuk · his-rol/rol · sk-streak · WebSocketProvider · __contract__) yeşil · tsc 0 · eslint dokunulan dosyalarda 0.
+- **(3) ✓ mutasyon** `tools/nobet/deneme_mutasyon.py` (`SK_SERVER_DIR=../Server-180`; denetçi = adlı kapılar `jest -t`): **14/14 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0**. İlk-cevap kuralı silinir → G1 🔴 · `atMs>0` silinir → G2 🔴 · bitiş dalı → G3 🔴 · replay doğumu → G4 🔴 · bitti fazında çip → G5 🔴 · dürtü dalı → G6 🔴 · kayma silinir → G7 🔴 · alan listesi → S 🔴 · bozuk alan iki yol → 🔴 · TRIAL ENDS / ad büyütme / çubuk bağlantısı → çip 🔴 · zamanlayıcı negatif → 🔴. Koşu 1: 12/12 + **2 geçersiz** (S2/S3 ilk biçimi tip daraltmasıyla derlenmedi) → derlenen eşleri, koşu 2 14/14. Karne `tools/nobet/deneme-mutasyon-karnesi.txt`.
 
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
