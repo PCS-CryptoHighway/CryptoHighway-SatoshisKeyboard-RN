@@ -26,6 +26,7 @@ from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 KARAR 94 item ka
 from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 KARAR 113 ilan + harvest (esya_rn E9 bayt bayt bakar)
 from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 sonuçlanmış kâr + sefer düz kesme (esya_rn E8 bayt bayt bakar)
 from onaysiz_338 import BEKLENEN_338  # noqa: E402 — Blok 338 LFA Laser bilgi kartı (laser_etki N5 bayt bayt bakar)
+from onaysiz_340 import BEKLENEN_340  # noqa: E402 — Blok 340 (KARAR 112): Laser Verimi kartı; bayt bayt laser_hasat N5 (onay başka göz)
 
 AD = "hata_sen"
 TR = "src/localization/locales/tr.json"
@@ -77,8 +78,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_341 | BEKLENEN_343:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_341 | BEKLENEN_343))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

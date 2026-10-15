@@ -11,6 +11,7 @@ import HUD from '../../components/LFAGame/HUD';
 import LaserOrbit from '../../components/LFAGame/LaserOrbit';
 import ControlDeck from '../../components/LFAGame/ControlDeck';
 import FloatingText from '../../components/LFAGame/FloatingText';
+import LaserYieldCard from '../../components/LFAGame/LaserYieldCard';
 import {
   useLFAGameStore,
   LASER_CONFIGS,
@@ -64,7 +65,10 @@ const LFALaserScreen = () => {
             onPress={() => navigation.goBack()}
           />
 
-          {/* Game Area */}
+          {/* Server katmanı — pasif hasat (KARAR 112: tek ekran, iki katman; sanal $ yalnız Server'dan) */}
+          <LaserYieldCard />
+
+          {/* Game Area — cihaz-içi idle oyun (para yazmaz, KARAR 73) */}
           <View style={styles.gameArea}>
             <HUD />
             <LaserOrbit />
@@ -87,6 +91,11 @@ const LFALaserScreen = () => {
             <View style={styles.infoCard}>
               <Text style={styles.infoCardTitle}>{t('lfa.laser.info.goalTitle')}</Text>
               <Text style={styles.infoCardText}>{t('lfa.laser.info.goalBody')}</Text>
+            </View>
+
+            <View style={styles.infoCard}>
+              <Text style={styles.infoCardTitle}>{t('lfa.laser.info.yieldTitle')}</Text>
+              <Text style={styles.infoCardText}>{t('lfa.laser.info.yieldBody')}</Text>
             </View>
 
             <View style={styles.infoCard}>

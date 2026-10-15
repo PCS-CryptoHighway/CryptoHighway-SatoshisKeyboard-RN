@@ -118,3 +118,19 @@ src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i3	"Pro: girişte tüm taban ve fo
 # offlineBody Momentum cümlesi çıktı. Yeni söz Blok 338'in; onay başka göz (onaysiz_338.py).
 lfa.laser.info.loadoutBody	"3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur."
 lfa.laser.info.offlineBody	"Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir."
+# Blok 340 (KARAR 112 · 54 · 73; LASER-PARITE-MIMARI-NOTU-2026-10-15 §5 D-1; orkestra 571a6c0f): LFA Laser Server katmanı — Laser Verimi
+# kartı (iOS 0a89b667 tr.lproj lfa.laser.* sözü; tavan rakamı DTO yer tutucusu) + bilgi kartı + goalBody/overloadBody «yalnız sunucudan:
+# LFA Ultimate ve Laser Verimi». Onay başka göz (onaysiz_340.py).
+lfa.laser.yield.title	"Laser Verimi"
+lfa.laser.yield.claim	"LASER VERİMİNİ TOPLA"
+lfa.laser.yield.rate	"SAATTE {{rate}}"
+lfa.laser.yield.statusReady	"Sen yokken lazerin biriktirdiğini toplamak için dokun."
+lfa.laser.yield.statusNone	"Bekleyen bir şey yok. Lazer sen yokken dolar."
+lfa.laser.yield.capped	"Sen yokken lazerin ürettiği. {{hours}} saatte dolmayı bırakır."
+lfa.laser.yield.offlineHours	"ÇEVRİMDIŞI SAATLER"
+lfa.laser.yield.earned	"$ KAZANILDI"
+lfa.laser.yield.hours	"{{n}} sa"
+lfa.laser.info.yieldTitle	"📡 Laser Verimi — Sunucu Hasadı"
+lfa.laser.info.yieldBody	"Üstteki Laser Verimi kartı sunucunun hasadıdır: sen yokken kartta yazan oranla ve kartta yazan saate kadar dolar, topladığında cüzdanına sanal $ öder. Aşağıdaki lazer oyunu bu cihazda yaşar; offline kombosu oyunun kendi sayımıdır."
+lfa.laser.info.goalBody	"LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucudan gelir: LFA Ultimate ve üstteki Laser Verimi kartı."
+lfa.laser.info.overloadBody	"Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi."

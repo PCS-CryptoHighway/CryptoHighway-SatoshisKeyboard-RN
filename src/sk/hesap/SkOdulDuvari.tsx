@@ -22,7 +22,7 @@ import { tT } from '../terminal/dil';
 import { SezonIkon, saydam } from '../ekranlar/sezon/parcalar';
 
 /** iOS huni kaynağı (`.presentAccountLink` nesnesi). */
-export type OdulDuvariKaynagi = 'daily_challenge' | 'daily_return' | 'quests' | 'streak';
+export type OdulDuvariKaynagi = 'daily_challenge' | 'daily_return' | 'quests' | 'streak' | 'lfa_laser'; // lfa_laser: RN Blok 340 Laser Yield (KARAR 54 b)
 
 export const SkOdulDuvari: React.FC<{ kaynak: OdulDuvariKaynagi; ac: () => void }> = ({ kaynak, ac }) => {
   const r = renkCozucu(useSkTemaAdi());

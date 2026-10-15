@@ -9,7 +9,7 @@
  */
 import React from 'react';
 import { act, create, ReactTestRenderer } from 'react-test-renderer';
-import { Text, Pressable } from 'react-native';
+import { Text } from 'react-native';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -62,7 +62,8 @@ beforeAll(async () => {
 
 const agaclar: ReactTestRenderer[] = [];
 let qc: QueryClient;
-beforeEach(() => {
+beforeEach(async () => {
+  await i18next.changeLanguage('en');
   qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   mockGet.mockReset();
   mockPost.mockReset();
@@ -74,10 +75,10 @@ afterEach(() => {
 });
 
 const bekle = async () => {
-  for (let i = 0; i < 6; i++) {
-    // react-query sözleri + setState
+  for (let i = 0; i < 8; i++) {
+    // react-query sözleri + bildirim kuyruğu (setTimeout 0) + setState
     await act(async () => {
-      await Promise.resolve();
+      await new Promise(r => setTimeout(r, 0));
     });
   }
 };
@@ -105,7 +106,8 @@ const metinler = (ag: ReactTestRenderer): string =>
     })
     .join(' | ');
 
-const dugme = (ag: ReactTestRenderer, id: string) => ag.root.findAllByType(Pressable).filter(p => p.props.testID === id);
+const dugme = (ag: ReactTestRenderer, id: string) =>
+  ag.root.findAll(n => n.props.testID === id && typeof n.props.onPress === 'function' && typeof n.type !== 'string');
 const topla = (ag: ReactTestRenderer) => {
   const d = dugme(ag, 'laser-yield-claim');
   expect(d).toHaveLength(1);
@@ -249,9 +251,9 @@ describe('LaserYieldCard', () => {
     expect(eylemGunlugu.map(e => e.ses)).not.toContain('harvest');
   });
 
-  it('düğme Pressable (birincil eylem)', async () => {
+  it('düğme birincil eylem rolünde (button)', async () => {
     mockGet.mockResolvedValue({ data: ONIZLEME });
     const ag = await ciz();
-    expect(topla(ag).type).toBe(Pressable);
+    expect(topla(ag).props.accessibilityRole).toBe('button');
   });
 });

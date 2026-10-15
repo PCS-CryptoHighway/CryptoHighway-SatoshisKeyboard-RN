@@ -185,8 +185,10 @@ if '<SkOdulDuvari kaynak="lfa_laser"' not in kart:
     kirmizi.append(f"N4 {KART}: canClaim false → `SkOdulDuvari kaynak=\"lfa_laser\"` yok (KARAR 53/36)")
 if "<SkHesapBaglaSheet" not in kart:
     kirmizi.append(f"N4 {KART}: KARAR 36 bağlama sayfası yok")
-if "ACCOUNT_LINK_REQUIRED" not in kart + kanca:
-    kirmizi.append("N4 403 ACCOUNT_LINK_REQUIRED bağlama yoluna bağlanmıyor")
+if not re.search(r"hesapBaglamaGerekli\([^)]*\)\)\s*\{\s*setBaglaAcik\(true\)", kart):
+    kirmizi.append(f"N4 {KART}: 403 hasat cevabı bağlama sayfasını açmıyor (`hesapBaglamaGerekli(` → `setBaglaAcik(true)`)")
+if not re.search(r"durum === 403 && h\.kod === 'ACCOUNT_LINK_REQUIRED'", servis):
+    kirmizi.append(f"N4 {SERVIS}: `hesapBaglamaGerekli` 403 ACCOUNT_LINK_REQUIRED'ı tanımıyor")
 if "'lfa_laser'" not in (oku(DUVAR) or ""):
     kirmizi.append(f"N4 {DUVAR}: kaynak 'lfa_laser' tipte yok")
 
