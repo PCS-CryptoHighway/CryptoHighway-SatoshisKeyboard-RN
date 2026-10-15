@@ -35,6 +35,10 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      (101: tamamlanmadı) · "eşit seviye / eş seviye / eşit seviyeli" + İngilizce "Sacrifice" 0 (104 a: aynı seviye feda) ·
      eşyaya teklif CTA'sı `terminal.sheet.bid` = «Teklif Ver» ve "Teklif/Satış" 0 (104 b; emir defteri Alış/Satış ayrı rol) ·
      realize düğmesi "Realize Et / Realize ediliyor / Gerçekleştir" 0 (104 c: kapat).
+     Ek 6 (orkestra KARARI, KARAR 57 f; iOS `page.quantumForge` «Quantum Reforge» onaylı ad): oyuncu metninde "Refinement" 0 —
+     EN+TR katalog değeri ve `.tsx` `t('anahtar', 'yedek')` yedek metni; Classic çekmece satırı + Refinement ekran başlığı
+     katalogdan EN = TR = «Quantum Reforge». Dar istisna adıyla (yedek söz kalkınca BAYAT): `refinement.failed` ·
+     `refinement.errorDesc` (ekranın 12 anahtarı katalogda yok — ayrı dilim).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -83,6 +87,10 @@ TAMAMLANAMADI = re.compile(r"\btamamlanamad\w*|\byerleşmedi\b", re.I)  # KARAR 
 ESIT_SEVIYE = re.compile(r"\beşit[- ]seviye\w*|\beş seviye\w*|\bsacrifice\w*", re.I)  # KARAR 104 (a)
 TEKLIF_SATIS = re.compile(r"\bteklif\s*/\s*satış\b", re.I)  # KARAR 104 (b): iki rolün karışık sözü
 REALIZE = re.compile(r"\bRealize (?:Et|ediliyor)\w*|\bGerçekleştir\b")  # KARAR 104 (c): realize düğmesi = kapat
+REFINEMENT = re.compile(r"\brefinement\b", re.I)  # ek 6: Classic adı Quantum Reforge (kod/rota adı `Refinement` kalır)
+T_YEDEK = re.compile(r"""\bt\(\s*['"`]([^'"`]+)['"`]\s*,\s*(['"`])(.*?)\2""")
+REFINEMENT_YEDEK_IZIN = {"refinement.failed", "refinement.errorDesc"}
+QR_ANAHTAR = ("sidebar.sections.inventory.refinement", "refinement.title")
 CPC = re.compile(r"\bCPC\b")  # onay 16 D-1: combo per tap = CPT (Laser ile tek kısaltma)
 CPC_TSX = re.compile(r""">\s*CPC\s*<|['"`]CPC['"`]""")  # oyuncuya çizilen JSX metni / dize (yorum değil)
 BACKEND = re.compile(r"\bbackend\b", re.I)  # onay 16 D-2: geliştirici sözü → server
@@ -197,6 +205,7 @@ for (c, k), v in sorted(tablo.items()):
                           (AL_SAT, "alım-satım", "KARAR 103 d → işlem yap / al ve sat"),
                           (TRADE, "trade", "KARAR 103 a/c → işlem / oyuncu"),
                           (CPC, "CPC", "onay 16 D-1 → CPT"),
+                          (REFINEMENT, "Refinement", "KARAR 57 f → Quantum Reforge"),
                           (TAMAMLANAMADI, "tamamlanamadı", "KARAR 101 → tamamlanmadı"),
                           (ESIT_SEVIYE, "eşit seviye", "KARAR 104 a → aynı seviye feda"),
                           (TEKLIF_SATIS, "Teklif/Satış", "KARAR 104 b → Teklif Ver"),
@@ -221,6 +230,8 @@ for c in kataloglar:
 for (c, k), v in sorted(en_tablo.items()):
     if CLICK.search(v):
         kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"click\" (KARAR 98 → tap)")
+    if REFINEMENT.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"Refinement\" (KARAR 57 f → Quantum Reforge)")
     if CPC.search(v):
         kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"CPC\" (onay 16 D-1 → CPT)")
     if BACKEND.search(v):
@@ -229,12 +240,25 @@ for (c, k), v in sorted(en_tablo.items()):
         kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} iç ad «{IC_AD.search(v).group(0)}» (KARAR 102)")
     if BUTTON.search(v) and (c, k) in tablo and bul(TUS, tablo[(c, k)]) and (c, k) not in TUS_IZIN:
         kirmizi.append(f"E6 {c}: {k} EN \"button\" ↔ TR \"tuş\" (KARAR 99 → düğme)")
+_yedek_canli = set()
 _tsx = [p for p in glob.glob(os.path.join(KOK, "src/**/*.tsx"), recursive=True) if "__tests__" not in p]
 for p in sorted(_tsx):
     with open(p, encoding="utf-8") as f:
         for n, satir in enumerate(f, 1):
+            for m in T_YEDEK.finditer(satir):
+                if REFINEMENT.search(m.group(3)) and m.group(1) not in REFINEMENT_YEDEK_IZIN:
+                    kirmizi.append(f"E6 {os.path.relpath(p, KOK)}:{n} t('{m.group(1)}') yedeğinde \"Refinement\" (KARAR 57 f → katalog «Quantum Reforge»)")
+                if m.group(1) in REFINEMENT_YEDEK_IZIN and REFINEMENT.search(m.group(3)):
+                    _yedek_canli.add(m.group(1))
             if CPC_TSX.search(satir):
                 kirmizi.append(f"E6 {os.path.relpath(p, KOK)}:{n} oyuncu metninde \"CPC\" (onay 16 D-1 → CPT)")
+for a in sorted(REFINEMENT_YEDEK_IZIN - _yedek_canli):
+    kirmizi.append(f"istisna BAYAT (Refinement yedeği; söz artık yok, listeden çıkar): t('{a}')")
+for a in QR_ANAHTAR:
+    for dil, tb in (("tr", {k: v for (c, k), v in tablo.items() if c == _TR}),
+                    ("en", {k: v for (c, k), v in en_tablo.items() if c == _TR})):
+        if tb.get(a) != "Quantum Reforge":
+            kirmizi.append(f"E6 locales/{dil}.json: {a} «{tb.get(a)}» ≠ «Quantum Reforge» (KARAR 57 f; iOS page.quantumForge)")
 if len(_tsx) < 100:
     kirmizi.append(f"E6 .tsx taraması {len(_tsx)} dosya < 100 — ÖLÇÜLEMEDİ")
 if len(en_tablo) < 1000:
@@ -274,4 +298,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · defter 272 {len(BEKLENEN_272)} satır")
