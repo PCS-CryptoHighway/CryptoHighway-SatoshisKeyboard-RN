@@ -1,0 +1,30 @@
+M1 yuzdeEki TR'de % sonda: ÖLDÜ ✓ · Tests:       9 failed, 327 passed, 336 total
+M2 PnL rozeti toFixed + %: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M3 PnL rozeti (jest): ÖLDÜ ✓ · Tests:       1 failed, 3 passed, 4 total
+M4 işlem kartı dilsiz %önde: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M5 Launch vest literal %: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M6 mağaza düşme oranı literal: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M7 lonca fark dilsiz %önde: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M8 limit emir tuşu dilsiz: ÖLDÜ ✓ · Tests:       1 failed, 3 passed, 4 total
+M9 Pnl24h toFixed + %: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M10 grafik ölçek çipi literal: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M11 ilerleme yerel % kopyası: ÖLDÜ ✓ · 🔴 tr_bicim: 3 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M12 Text yerel dönüşümü kapatmaz: ÖLDÜ ✓ · Tests:       1 failed, 15 passed, 16 total
+M13 Text dili yok sayar (hep EN): ÖLDÜ ✓ · Tests:       2 failed, 14 passed, 16 total
+M14 iç içe yazı mirası yok: ÖLDÜ ✓ · Tests:       1 failed, 15 passed, 16 total
+M15 İngilizce kalan satır TR sayılır: ÖLDÜ ✓ · Tests:       3 failed, 13 passed, 16 total
+M16 katalog düşer (kabuk): ÖLDÜ ✓ · 🔴 tr_bicim: 1 katalog büyük harf dil tespitinin dışında
+M17 SkYazi yerel Text: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M18 CH bölüm başlığı stilde büyütür: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M19 Daily tören satırı tr-TR: ÖLDÜ ✓ · 🔴 tr_bicim: 2 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M20 rehber elle İ (jest): ÖLDÜ ✓ · Tests:       1 failed, 15 passed, 16 total
+M21 üst çubuk ham seri sesi: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M22 üst çubuk seri sesi (jest): ÖLDÜ ✓ · Tests:       2 failed, 16 passed, 18 total
+M23 MR tablosu başlığı stilde büyütür: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M24 emir defteri başlığı stilde büyütür (as const): ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M25 MR kutusu koşullu stilde büyütür: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M26 SK izni aşılır (ikinci ham stil): ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+M27 LFA Combo etiketi büyütülmez (jest): ÖLDÜ ✓ · Tests:       2 failed, 7 passed, 9 total
+M28 Admin etiketi stilde büyütür: ÖLDÜ ✓ · 🔴 tr_bicim: 1 yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · 1085 
+
+MUTASYON 28/28 öldü · git status: temiz
