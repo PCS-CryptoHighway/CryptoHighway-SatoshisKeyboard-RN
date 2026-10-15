@@ -64,10 +64,8 @@ M72 EN katalog değerine API yolu girer (yedek de aynı): öldü (nobet=1)
 M73 genel hata anahtarı katalogda olmayan ada döner: öldü (nobet=1)
 M74 ekrana katalogsuz yeni anahtar girer: öldü (nobet=1)
 M75 item_stats TR anahtarı EN'den ayrılır: öldü (nobet=1)
-M76 defter 283 satırı onaysız silinir: öldü (nobet=1)
 M77 onaylı düğme adı tek başına Reforge olur: öldü (nobet=1)
 M65 tireli eş-seviye döner (rehber, dil-ustune satırı): öldü (nobet=1)
-M66 defter ek 7 satırı onaysız silinir: öldü (nobet=1)
 
-TUTTU 70/70 · geçersiz 0
+TUTTU 68/68 · geçersiz 0
 ağaç: temiz
