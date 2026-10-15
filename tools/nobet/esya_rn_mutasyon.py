@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -246,10 +246,14 @@ M = [
     ("M146 lonca ilan kilidi «ITEM»e döner", "src/sk/ekranlar/lonca/dil/tr.json", "%d EŞYA TUTULUYOR", "%d ITEM TUTULUYOR"),
     ("M147 rehber satırına «item'lar» döner", "src/sk/ekranlar/rehber/dil/tr.json",
      "Tüm para birimleri ve eşyalar oyunun", "Tüm para birimleri ve item'lar oyunun"),
-    ("M148 defter 343 mağaza satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
-     "guide.forge.i1\t\"Eşyaları 4 kademede", "guide.forge.i1\t\"Eşyalar 4 kademede"),
-    ("M149 defter 343 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_343.py",
-     "    \"src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i3\",\n", ""),
+    # Onay 48: defter 343 boşaldı → M148 boş-defter kuralına; M149/M153 yalnız ONAY_343 çivisi yakalar (söz «item» değil).
+    ("M148 onaylı 343 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15, başka göz): 4/4 ONAY → silindi (BEKLENEN_343 boş, aynı commit); onaylı metin\n",
+     "# Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15, başka göz): 4/4 ONAY → silindi (BEKLENEN_343 boş, aynı commit); onaylı metin\nsrc/sk/ekranlar/magaza/dil/tr.json:guide.forge.i1\t\"Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient\"\n"),
+    ("M149 mağaza rehberi forge.i1 onaylı metinden sapar", "src/sk/ekranlar/magaza/dil/tr.json",
+     "Eşyaları 4 kademede yükselt", "Eşyaları 4 aşamada yükselt"),
+    ("M153 mağaza rehberi subs.i3 onaylı metinden sapar", "src/sk/ekranlar/magaza/dil/tr.json",
+     "ikinci ay Standard'a döner", "üçüncü ay Standard'a döner"),
     ("M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz)", "src/sk/piyasa/dil/tr.json",
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN KAPANAN İŞLEM YOK"),
     ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
