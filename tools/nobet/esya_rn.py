@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""KARAR 94 (eşya) · 95 (trade = işlem / al ve sat · barter = takas) · 96 (sacrifice = feda) — RN TR metni (Blok 255;
+denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
+
+  E1 Bütün RN TR katalogları (`src/localization/locales/tr.json` · `src/sk/**/dil/tr.json` · `src/sk/**/icerik-tr/*.tr.json`),
+     her yaprak (dizi dahil): oyun eşyası rolünde "item" 0 · "nesne" 0 · "ürün" yalnız `iap.*` (mağaza/IAP malı).
+     Kalanlar (KARAR 94): Item Terminal modül adı (`Item Terminal` · `ITEM TERMINAL` · `item.title` · `terminal.modules.item`)
+     ve `{{item}}` yer tutucu (eşya adı sunucudan).
+  E2 "takas" yalnız barter rolünde ve "hediye · takas · satış" üçlüsünde (adıyla izin listesi `TAKAS_IZIN`); trade/exchange
+     rolünde "takas" → "al ve sat" (KARAR 95 ek).
+  E3 "kurban" 0 (KARAR 96: feda · feda eşyası · feda et).
+  Dar istisna (adıyla; kendiliğinden kapanır — yaprak artık sözü taşımıyorsa ya da yoksa BAYAT/VAKUM = kırmızı):
+     · AYNA: iOS'tan bayt bayt aynalanan magaza 23 · lonca 3 · rehber 7 "item" satırı + magaza `subs.p1xRule` "takas" —
+       iOS 244/248 `sk`ye inince ayrı ayna dilimi; iOS metni gelince satır sözü bırakır → kırmızı → listeden sil.
+     · HUKUKİ: `termsOfUse.sections[1].content` (karar Reader).
+     · KÖKEN NOTU: `ch.icerik.tr.json › kaynak` (editör sözü, çizilmez).
+  E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
+     beklenen küme `onaysiz_255.py`.
+  Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
+from onaysiz_255 import BEKLENEN_255  # noqa: E402
+
+AD = "esya_rn"
+DEFTER = "tools/i18n/onaysiz_tr.txt"
+_TR = "src/localization/locales/tr.json"
+_MAG = "src/sk/ekranlar/magaza/dil/tr.json"
+_LON = "src/sk/ekranlar/lonca/dil/tr.json"
+_REH = "src/sk/ekranlar/rehber/dil/tr.json"
+_CH = "src/sk/bilgi/icerik-tr/ch.icerik.tr.json"
+
+ITEM = re.compile(r"\bitem\w*(?:'\w+)?", re.I)
+NESNE = re.compile(r"\bnesne\w*", re.I)
+URUN = re.compile(r"\bürün\w*", re.I)
+TAKAS = re.compile(r"\btakas\w*", re.I)
+KURBAN = re.compile(r"\bkurban\w*", re.I)
+SIL = re.compile(r"Item Terminal|ITEM TERMINAL|\{\{[^}]*\}\}")
+MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
+
+AYNA_ITEM = {(_MAG, k) for k in (
+    "guide.drop.i1", "guide.drop.i3", "guide.forge.i1", "guide.forge.i2", "guide.forge.i4",
+    "guide.subs.i1", "guide.subs.i2", "guide.subs.i3", "purchase.subs.wiifm",
+    "subs.basic.desc", "subs.basic.fp2", "subs.basic.ok1", "subs.p1xRule",
+    "subs.premium.em2", "subs.premium.fp2", "subs.premium.ok1",
+    "subs.pro.desc", "subs.pro.em2", "subs.pro.fp2", "subs.pro.ok1",
+    "subs.ultimate.desc", "subs.ultimate.em2", "subs.ultimate.fp2")} \
+    | {(_LON, k) for k in ("orders.mine.confirm.sell", "orders.mine.empty.body", "orders.mine.locks.item")} \
+    | {(_REH, k) for k in ("lfa.tut.moves.drops.d", "lfa.tut.rates.normal.t", "lfa.tut.rates.paragon.t",
+                           "lfa.tut.rates.ancient.t", "lfa.tut.rates.primal.t", "lfa.tut.virtual.value.d",
+                           "subsTut.compliance.body")}
+HUKUKI_ITEM = {(_TR, "termsOfUse.sections[1].content")}
+NOT_ITEM = {(_CH, "kaynak")}  # dosyanın köken notu (editör sözü, oyuncuya çizilmez; denetim §A-1 Server ikizi)
+TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi (denetim §B "kalır")
+    (_TR, "errors.sk.notTransferable"),
+    (_CH, "sayfalar.ch.item.offers.nedir"),
+    (_CH, "sayfalar.ch.item.offers.nasil[3]"),
+    ("src/sk/bilgi/icerik-tr/inventory.icerik.tr.json", "sayfalar.inventory.nft.nasil[0]"),
+    ("src/sk/bilgi/icerik-tr/trial.icerik.tr.json", "sayfalar.trial.unlock.nasil[1]"),
+    (_REH, "lfa.tut.virtual.p1x.d"),
+    ("src/sk/ekranlar/ayarlar/dil/tr.json", "settings.graphics.preset.d.performance.4"),
+    ("src/sk/ekranlar/salon/dil/tr.json", "showcase.limit.full"),
+}
+AYNA_TAKAS = {(_MAG, "subs.p1xRule")}
+
+
+def yapraklar(d, yol=""):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            yield from yapraklar(v, f"{yol}.{k}" if yol else k)
+    elif isinstance(d, list):
+        for i, v in enumerate(d):
+            yield from yapraklar(v, f"{yol}[{i}]")
+    elif isinstance(d, str):
+        yield yol, d
+
+
+kataloglar = [_TR] + sorted(os.path.relpath(p, KOK) for p in
+                            glob.glob(os.path.join(KOK, "src/sk/**/dil/tr.json"), recursive=True)
+                            + glob.glob(os.path.join(KOK, "src/sk/**/icerik-tr/*.tr.json"), recursive=True))
+tablo = {}
+for c in kataloglar:
+    with open(os.path.join(KOK, c), encoding="utf-8") as f:
+        for k, v in yapraklar(json.load(f)):
+            tablo[(c, k)] = v
+
+
+def bul(desen, v):
+    return [m.group(0) for m in desen.finditer(SIL.sub(" ", v))]
+
+
+kirmizi = []
+for (c, k), v in sorted(tablo.items()):
+    if (c, k) in MODUL_ADI:
+        continue
+    h = bul(ITEM, v)
+    if h and (c, k) not in AYNA_ITEM | HUKUKI_ITEM | NOT_ITEM:
+        kirmizi.append(f"E1 {c}: {k} \"item\" «{' · '.join(h[:3])}» (KARAR 94 → eşya)")
+    h = bul(NESNE, v)
+    if h:
+        kirmizi.append(f"E1 {c}: {k} \"nesne\" «{h[0]}» (KARAR 94 → eşya)")
+    h = bul(URUN, v)
+    if h and not (c == _TR and k.startswith("iap.")):
+        kirmizi.append(f"E1 {c}: {k} \"ürün\" «{h[0]}» (KARAR 94 → eşya; yalnız iap.* mağaza malı)")
+    h = bul(TAKAS, v)
+    if h and (c, k) not in TAKAS_IZIN | AYNA_TAKAS:
+        kirmizi.append(f"E2 {c}: {k} \"takas\" «{h[0]}» (KARAR 95: trade → al ve sat; takas yalnız barter)")
+    h = bul(KURBAN, v)
+    if h:
+        kirmizi.append(f"E3 {c}: {k} \"kurban\" «{h[0]}» (KARAR 96 → feda)")
+for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
+                       (NOT_ITEM, ITEM, "köken notu"),
+                       (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas")):
+    for y in sorted(ist):
+        if y not in tablo:
+            kirmizi.append(f"istisna yaprağı yok ({ad}): {y[0]}: {y[1]} (VAKUM)")
+        elif not bul(desen, tablo[y]):
+            kirmizi.append(f"istisna BAYAT ({ad}; söz artık yok, listeden çıkar): {y[0]}: {y[1]}")
+# E4
+defter = {}
+with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
+    for s in f.read().splitlines():
+        if s and not s.startswith("#"):
+            a, d = s.split("\t", 1)
+            defter[a] = json.loads(d)
+for a in sorted(BEKLENEN_255):
+    c, k = a.split(":", 1) if ":" in a else (_TR, a)
+    if a not in defter:
+        kirmizi.append(f"E4 {DEFTER}: {a} yok (Blok 255 yazdı, onay başka göz — KARAR 81 c)")
+    elif tablo.get((c, k)) != defter[a]:
+        kirmizi.append(f"E4 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+if len(tablo) == 0 or len(kataloglar) < 2:
+    kirmizi.append("katalog bulunamadı — ÖLÇÜLEMEDİ")
+
+if kirmizi:
+    for k in kirmizi:
+        print(f"   {k}")
+    bitir(KIRMIZI, f"{AD}: {len(kirmizi)} ihlal")
+bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · item/nesne/ürün 0 · takas yalnız barter "
+             f"({len(TAKAS_IZIN)} izin) · kurban 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
+             f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır")
