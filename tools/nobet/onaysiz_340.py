@@ -8,8 +8,6 @@ RN-yerli (`locales/tr.json`). Onay başka göz (KARAR 81 c): satırı defterden 
 # çivili). #13 yieldBody DÜZELT («offline» → «çevrimdışı», A-2) yeni metinle kalır. Onay 51 §B (defter dışı, aynı ekran): storeBody
 # «eşyalar korunur» → eşyalar sunucuda (KARAR 106/111; EN de) · offlineTitle «Offline» → «Çevrimdışı» (A-2, KARAR 57/58) — yazan 340,
 # onay 52+ başka göz.
-BEKLENEN_340 = frozenset({
-    "lfa.laser.info.yieldBody",
-    "lfa.laser.info.storeBody",
-    "lfa.laser.info.offlineTitle",
-})
+# Onay 53 (DENETIM-TR-ONAY-53-2026-10-15, başka göz): kalan satır(lar) ONAY → çıktı. Küme boş; onaylı metin laser_hasat N5
+# ONAY_340'ta çivili.
+BEKLENEN_340 = frozenset()

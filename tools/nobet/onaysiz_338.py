@@ -6,6 +6,6 @@ iOS/Server/web'de eşi yok). Onay başka göz (KARAR 81 c): satırı defterden s
 """
 # Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15, başka göz): #1 loadoutBody ONAY → çıktı (onaylı metin laser_hasat N5
 # ONAY_340'ta çivili). #2 offlineBody DÜZELT («offline» → «çevrimdışı», A-2) yeni metinle kalır (yazan 340 → onay 52+ başka göz).
-BEKLENEN_338 = frozenset({
-    "lfa.laser.info.offlineBody",
-})
+# Onay 53 (DENETIM-TR-ONAY-53-2026-10-15, başka göz): kalan satır(lar) ONAY → çıktı. Küme boş; onaylı metin laser_hasat N5
+# ONAY_340'ta çivili.
+BEKLENEN_338 = frozenset()

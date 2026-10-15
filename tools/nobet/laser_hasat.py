@@ -21,7 +21,7 @@ her istemcide aynı kartla; (2) RN'nin cihaz-içi idle oyunu aynen kalır. İste
      `['wallet']`'ı tazeler; `canClaim` false → `SkOdulDuvari kaynak="lfa_laser"` + `SkHesapBaglaSheet`;
      403 `ACCOUNT_LINK_REQUIRED` bağlama sayfasını açar; yeni söz canlı dil (simulated/stale/bayat/demo 0).
   N5 RN-yerli yeni TR satırları (`onaysiz_340.BEKLENEN_340`) onaysız defterde tablo değeriyle bayt bayt.
-     Onay 51: onaylı 13 satır `ONAY_340` çivisinde tablo değeriyle bayt bayt.
+     Onay 51 + 53: onaylı 17 satır `ONAY_340` çivisinde tablo değeriyle bayt bayt; onaylı satır deftere geri girerse 🔴.
   N6 (onay 51 A-2 · §B) `lfa.laser.*` TR'de İngilizce «offline» 0 (söz «çevrimdışı»); `storeBody` EN+TR eşya
      cümlesinde cihaz-kayıt iddiası (cihaz/device · korun/kept · saklan/saved) 0 ve cümle sunucuyu anar (KARAR 106/111).
 iOS okunamazsa ⚪ ölçülemedi (yeşil değil).
@@ -233,6 +233,15 @@ ONAY_340 = {
         "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucudan gelir: LFA Ultimate ve üstteki Laser Verimi kartı.",
     "lfa.laser.info.overloadBody":
         "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
+    # Onay 53 (DENETIM-TR-ONAY-53-2026-10-15, başka göz): onay 51'in 2 DÜZELT + §B 2 satırı ONAY → defterden çıktı, burada çivili.
+    "lfa.laser.info.offlineBody":
+        "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat çevrimdışı kazanç birikir. Uygulamayı açtığında çevrimdışı kombo otomatik olarak eklenir.",
+    "lfa.laser.info.yieldBody":
+        "Üstteki Laser Verimi kartı sunucunun hasadıdır: sen yokken kartta yazan oranla ve kartta yazan saate kadar dolar, topladığında cüzdanına sanal $ öder. Aşağıdaki lazer oyunu bu cihazda yaşar; çevrimdışı kombosu oyunun kendi sayımıdır.",
+    "lfa.laser.info.storeBody":
+        "Bu oyun bu cihazda saklanır — uygulama kapatılsa bile kombo ve lazerler korunur. Eşyaların sunucudaki LFA yuvalarındadır. Oyun LFA Mini ve LFA Classic'ten ayrıdır; ilerlemeleri bağımsızdır.",
+    "lfa.laser.info.offlineTitle":
+        "💾 Çevrimdışı Kazanç",
 }
 try:
     from onaysiz_340 import BEKLENEN_340  # noqa: E402
@@ -249,6 +258,8 @@ for a in sorted(BEKLENEN_340 or ()):
         kirmizi.append(f"N5 {DEFTER}: {a} yok (onay başka göz, KARAR 81 c)")
     elif defter[a] != tablolar["tr"].get(a):
         kirmizi.append(f"N5 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+for a in sorted(set(defter) & set(ONAY_340)):
+    kirmizi.append(f"N5 {DEFTER}: {a} onaylı satır deftere geri girdi (onay 51/53 sonrası defter 338+340 boş)")
 for k, beklenen in sorted(ONAY_340.items()):
     if tablolar["tr"].get(k) != beklenen:
         kirmizi.append(f"N5 {LOC['tr']} {k}: onay 51 metninden sapıyor (onaylı satır bayt bayt çivili)")

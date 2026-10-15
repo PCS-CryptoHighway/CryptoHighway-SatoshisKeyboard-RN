@@ -18,6 +18,7 @@ EKR = "src/screens/LFALaserScreen/index.tsx"
 LE = "src/localization/locales/en.json"
 LT = "src/localization/locales/tr.json"
 DEF = "tools/i18n/onaysiz_tr.txt"
+NOB = "tools/nobet/laser_hasat.py"
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
     "nobet": ["python3", "tools/nobet/laser_hasat.py"],
@@ -57,17 +58,17 @@ M = [
     ("M13 TR başlık onaylı metinden sapar (ONAY_340)", [(LT, "\"title\": \"Laser Verimi\"", "\"title\": \"Lazer Verimi\"")], N),
     ("M14 TR tavan satırına rakam yazılır", [(LT, "{{hours}} saatte dolmayı bırakır.", "12 saatte dolmayı bırakır.")], N),
     ("M15 önizleme ucu yolu kayar", [(SRV, "apiClient.get('/v3/tycoon/overload/preview')", "apiClient.get('/v3/tycoon/overload/previews')")], NJ),
-    # Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15) A-2 · §B: tablo + defter birlikte değişir → yalnız N6 yakalar.
-    ("M16 TR offlineBody «offline»a döner (tablo + defter)", [
+    # Onay 53 (DENETIM-TR-ONAY-53-2026-10-15): defter boş → M16–M18 tablo + ONAY_340 çivisi birlikte değişir → yalnız N6 yakalar.
+    ("M16 TR offlineBody «offline»a döner (tablo + çivi)", [
         (LT, "En fazla 8 saat çevrimdışı kazanç birikir.", "En fazla 8 saat offline kazanç birikir."),
-        (DEF, "En fazla 8 saat çevrimdışı kazanç birikir.", "En fazla 8 saat offline kazanç birikir.")], N),
-    ("M17 TR offlineTitle «Offline Kazanç»a döner (tablo + defter)", [
+        (NOB, "En fazla 8 saat çevrimdışı kazanç birikir.", "En fazla 8 saat offline kazanç birikir.")], N),
+    ("M17 TR offlineTitle «Offline Kazanç»a döner (tablo + çivi)", [
         (LT, "\"offlineTitle\": \"💾 Çevrimdışı Kazanç\"", "\"offlineTitle\": \"💾 Offline Kazanç\""),
-        (DEF, "\t\"💾 Çevrimdışı Kazanç\"", "\t\"💾 Offline Kazanç\"")], N),
-    ("M18 TR storeBody «eşyalar korunur» döner (tablo + defter)", [
+        (NOB, "\"💾 Çevrimdışı Kazanç\"", "\"💾 Offline Kazanç\"")], N),
+    ("M18 TR storeBody «eşyalar korunur» döner (tablo + çivi)", [
         (LT, "kombo ve lazerler korunur. Eşyaların sunucudaki LFA yuvalarındadır. Oyun",
          "kombo, lazerler ve eşyalar korunur. Oyun"),
-        (DEF, "kombo ve lazerler korunur. Eşyaların sunucudaki LFA yuvalarındadır. Oyun",
+        (NOB, "kombo ve lazerler korunur. Eşyaların sunucudaki LFA yuvalarındadır. Oyun",
          "kombo, lazerler ve eşyalar korunur. Oyun")], N),
     ("M19 EN storeBody 'items are kept' döner", [
         (LE, "your combo and lasers are kept even if the app is closed. Your items live in your LFA slots on the server. The game",
@@ -76,6 +77,9 @@ M = [
         (LT, "Sen yokken lazerin biriktirdiğini toplamak için dokun.", "Sen yokken lazerin biriktirdiğini toplamak için bas.")], N),
     ("M21 TR onaylı loadoutBody sapar (338 satırı, ONAY_340 çivisi)", [
         (LT, "eşyaları orada kuşan ya da çıkar.", "eşyaları orada kuşan ya da kaldır.")], N),
+    ("M22 onaylı offlineTitle satırı deftere geri yazılır (onay 53 ters kural)", [
+        (DEF, "# Defter 338 + 340 0 satır. Onay 53 sonrası defter boş: 0 veri satırı.\n",
+         "# Defter 338 + 340 0 satır. Onay 53 sonrası defter boş: 0 veri satırı.\nlfa.laser.info.offlineTitle\t\"💾 Çevrimdışı Kazanç\"\n")], N),
     ("C1 kontrol: kart yorum satırı değişir (eşdeğer)", [(KRT, " * oran satırı + hasat kartı", " *  oran satırı + hasat kartı")], None),
 ]
 
