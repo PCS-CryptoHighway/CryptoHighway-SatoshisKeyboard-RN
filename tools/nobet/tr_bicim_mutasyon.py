@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TR biçim mutasyon koşusu (RN-tr-bicim 2026-10-08; elle koşulur, nöbet değil).
+"""TR biçim mutasyon koşusu (RN-tr-bicim 2026-10-08 · Blok 320 KARAR 110 e; elle koşulur, nöbet değil).
 
 Nöbet: `tools/nobet/tr_bicim.py` (yapışık yüzde · cihaz yerelli büyük harf · ham seri sesi)
 + jest: `src/sk/sayi` · `src/sk/harf` · `__tests__/tr-bicim` · `__tests__/sk-kabuk/kabuk.test.tsx`.
@@ -52,8 +52,9 @@ M = [
      "import kabukEn from '../kabuk/dil/en.json';", "const kabukEn = {};", "NOBET"),
     ("M17 SkYazi yerel Text", "src/sk/kabuk/SkYazi.tsx",
      "import { Text } from '../harf/Metin';", "import { Text } from 'react-native';", "NOBET"),
-    ("M18 CH bölüm başlığı yerel Text", "src/components/Sidebar/SectionTitle.tsx",
-     "import { Text } from '../../sk/harf/Metin';", "import { Text } from 'react-native';", "NOBET"),
+    # M18 (Blok 320): SectionTitle artık stilde büyütmez (KARAR 110 e) → yerel `Text` mutantı anlamsız; çapa stile döndü.
+    ("M18 CH bölüm başlığı stilde büyütür", "src/components/Sidebar/SectionTitle.tsx",
+     "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: 'uppercase',\n", "NOBET"),
     ("M19 Daily tören satırı tr-TR", "src/sk/ekranlar/ilerleme/durum.ts",
      "${buyukHarf(t('daily.claim.title'), 'dil')}", "${t('daily.claim.title').toLocaleUpperCase('tr-TR')}", "NOBET"),
     ("M20 rehber elle İ (jest)", "src/sk/ekranlar/rehber/dil.ts",
@@ -64,6 +65,20 @@ M = [
      "accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}", "accessibilityLabel={ozet.seri > 0 ? `${ozet.seri}` : SifirYasasi.dayOne}", "NOBET"),
     ("M22 üst çubuk seri sesi (jest)", "src/sk/kabuk/SkUstBar.tsx",
      "accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}", "accessibilityLabel={SifirYasasi.dayOne}", T_KABUK),
+    # (d) KARAR 110 e (Blok 320): stilde büyütme 0 — kip çağrı yerinde
+    ("M23 MR tablosu başlığı stilde büyütür", "src/components/LFA/MRLeaderboard.tsx",
+     "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: 'uppercase',\n", "NOBET"),
+    ("M24 emir defteri başlığı stilde büyütür (as const)", "src/screens/TerminalProScreen/components/OrderBook.tsx",
+     "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: 'uppercase' as const,\n", "NOBET"),
+    ("M25 MR kutusu koşullu stilde büyütür", "src/components/LFA/MRBox.tsx",
+     "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: aktif ? 'uppercase' : 'none',\n", "NOBET"),
+    ("M26 SK izni aşılır (ikinci ham stil)", "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx",
+     "letterSpacing2TextTransformUppercase: { letterSpacing: 2, textTransform: 'uppercase' },",
+     "letterSpacing2TextTransformUppercase: { letterSpacing: 2, textTransform: 'uppercase' },\n  ek: { textTransform: 'uppercase' },", "NOBET"),
+    ("M27 LFA Combo etiketi büyütülmez (jest)", "src/screens/LFAScreen/index.tsx",
+     "{buyukHarf(t('lfa.screen.combo'), 'dil')}", "{t('lfa.screen.combo')}", ["src/store/LFA/__tests__/ekran.test.tsx"]),
+    ("M28 Admin etiketi stilde büyütür", "src/screens/Admin/Signals/SignalHistoryScreen.tsx",
+     "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: 'uppercase',\n", "NOBET"),
 ]
 
 

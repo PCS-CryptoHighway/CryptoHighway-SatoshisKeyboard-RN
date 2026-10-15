@@ -98,6 +98,18 @@ M109 EN rehber bitişik RefineMaster döner: öldü (nobet=1)
 M110 TR rehber büyük harf REFINEMASTER: öldü (nobet=1)
 M112 onaylı 309 gövde satırı deftere geri yazılır: öldü (nobet=1)
 M111 onaylı rehber 299 satırı deftere geri yazılır: öldü (nobet=1)
+M113 TR drop döner (defter dışı yaprak): öldü (nobet=1)
+M114 TR drop + kesmeli ek döner (defter dışı yaprak): öldü (nobet=1)
+M115 TR kesmesiz Droplar döner (defter dışı yaprak): öldü (nobet=1)
+M116 TR büyük DROP etiketi döner (sezon, dil-ustune satırı): öldü (nobet=1)
+M117 TR Unrealized döner (defter dışı yaprak): öldü (nobet=1)
+M118 TR Gerçekleşmiş PNL döner (PnL Analysis): öldü (nobet=1)
+M119 EN makronsuz dojo döner (ayarlar, dil-ustune en): öldü (nobet=1)
+M120 TR Dōjō eki kesmesiz: öldü (nobet=1)
+M121 defter 320 satırı tablodan sapar: öldü (nobet=1)
+M122 defter 320 satırı kümeye yazılmadan durur: öldü (nobet=1)
+M123 rehber düşüş satırında item geri gelir (ayna istisnası kapandı): öldü (nobet=1)
+M124 düşüş satırları geri drop'a döner (rehber oranlar başlığı): öldü (nobet=1)
 
-TUTTU 100/100 · geçersiz 0
+TUTTU 112/112 · geçersiz 0
 ağaç: temiz

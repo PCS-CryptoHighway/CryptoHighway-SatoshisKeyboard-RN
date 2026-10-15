@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -181,6 +181,26 @@ M = [
     ("M111 onaylı rehber 299 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
      "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\n",
      "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\nsrc/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title\t\"Refine Master seviyesi\"\n"),
+    # Blok 320 · E7 (KARAR 110 L2; Denetim 316 §B · §C · §F). Defter dışı yaprak (`walletScreen.noItems`) yalnız sözü sınar.
+    ("M113 TR drop döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz drop yok\""),
+    ("M114 TR drop + kesmeli ek döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz drop'ların yok\""),
+    ("M115 TR kesmesiz Droplar döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Droplar yok\""),
+    ("M116 TR büyük DROP etiketi döner (sezon, dil-ustune satırı)", "src/sk/ekranlar/sezon/dil/tr.json",
+     "\"highway.earn.drop\": \"LFA düşüşü\"", "\"highway.earn.drop\": \"LFA DROP\""),
+    ("M117 TR Unrealized döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Unrealized PNL yok\""),
+    ("M118 TR Gerçekleşmiş PNL döner (PnL Analysis)", LO,
+     "\"realizedPnl\": \"Sonuçlanmış PNL\"", "\"realizedPnl\": \"Gerçekleşmiş PNL\""),
+    ("M119 EN makronsuz dojo döner (ayarlar, dil-ustune en)", "src/sk/ekranlar/ayarlar/dil/en.json",
+     "(dōjō warp emblem", "(dojo warp emblem"),
+    ("M120 TR Dōjō eki kesmesiz", "src/sk/ekranlar/sezon/dil/tr.json", "\"Dōjō'ya dön\"", "\"Dōjōya dön\""),
+    ("M121 defter 320 satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
+     "highway.earn.drop\t\"LFA düşüşü\"", "highway.earn.drop\t\"LFA düşüş\""),
+    ("M122 defter 320 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_320.py",
+     "    \"src/sk/ekranlar/sezon/dil/tr.json:highway.earn.drop\",\n", ""),
+    ("M123 rehber düşüş satırında item geri gelir (ayna istisnası kapandı)", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Normal düşüş — Standard eşya\"", "\"Normal düşüş — Standard item\""),
+    ("M124 düşüş satırları geri drop'a döner (rehber oranlar başlığı)", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"lfa.tut.rates.title\": \"Düşüş Oranları\"", "\"lfa.tut.rates.title\": \"Drop Oranları\""),
 ]
 
 
