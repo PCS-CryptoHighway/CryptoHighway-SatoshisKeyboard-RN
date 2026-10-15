@@ -318,7 +318,7 @@ const Sidebar = () => {
               <SectionItem
                 iconName="flash"
                 iconColor={COLORS.white60}
-                label={t('sidebar.sections.inventory.refinement', 'Refinement')}
+                label={t('sidebar.sections.inventory.refinement', 'Quantum Reforge')}
                 onPress={handleNavigateToRefinement}
               />
             </View>

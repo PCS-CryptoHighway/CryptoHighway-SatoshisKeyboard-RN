@@ -162,7 +162,7 @@ const RefinementScreen = () => {
   return (
     <View style={[styles.container, { paddingTop: top }]}>
       <BackHeader
-        title={t('refinement.title', 'Refinement')}
+        title={t('refinement.title', 'Quantum Reforge')}
         onPress={() => navigation.goBack()}
         paddingHorizontal={16}
       />

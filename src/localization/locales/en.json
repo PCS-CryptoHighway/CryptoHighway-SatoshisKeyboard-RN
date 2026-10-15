@@ -1335,7 +1335,8 @@
       "inventory": {
         "title": "Inventory",
         "items": "Items",
-        "nfts": "NFTs (Soon)"
+        "nfts": "NFTs (Soon)",
+        "refinement": "Quantum Reforge"
       },
       "purchase": "Subscribe",
       "settings": "Settings"
@@ -1759,5 +1760,8 @@
       "kapali": "CLOSED",
       "ipucu": "Closed on the server right now"
     }
+  },
+  "refinement": {
+    "title": "Quantum Reforge"
   }
 }
