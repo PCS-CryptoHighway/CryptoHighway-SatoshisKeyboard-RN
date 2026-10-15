@@ -59,6 +59,8 @@ import terminalEn from '../terminal/dil/en.json';
 import terminalTr from '../terminal/dil/tr.json';
 import uyanisEn from '../uyanis/dil/en.json';
 import uyanisTr from '../uyanis/dil/tr.json';
+import denemeEn from '../deneme/dil/en.json';
+import denemeTr from '../deneme/dil/tr.json';
 
 export type HarfDili = 'en' | 'tr';
 /** `'dil'`: oyuncunun okuduğu çevrilmiş metin · `'kod'`: sembol, sunucu kodu, İngilizce veri adı. */
@@ -71,6 +73,7 @@ const CIFTLER: ReadonlyArray<readonly [Katalog, Katalog]> = [
   [salonEn, salonTr], [seferEn, seferTr], [sezonEn, sezonTr], [sosyalEn, sosyalTr],
   [kabukEn, kabukTr], [paketEn, paketTr], [piyasaEn, piyasaTr], [terminalEn, terminalTr],
   [uyanisEn, uyanisTr], [gunlukDonusEn, gunlukDonusTr], [tahtaEn, tahtaTr],
+  [denemeEn, denemeTr],
 ];
 
 /** İç içe katalogu `a.b.c` → metin düz haritasına indirir. */
