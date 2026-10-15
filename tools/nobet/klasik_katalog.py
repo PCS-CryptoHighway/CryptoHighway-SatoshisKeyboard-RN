@@ -40,6 +40,11 @@ ve hayalet `ITEM_CODES` girdileri SİLİNMEZ (silme Reader): `@deprecated`, okuy
      🔴 = yeniden ölç); RN `lfa.classic.info.{cpsMasterBody,fireBody,mugetsuBody}` EN+TR künyenin iddiasını
      taşır (APS kadar bonus · tavan = seviye · on APS bir yığın · seviye kadar katlar, en az 1x); TR gövdelerde
      "limit" 0 (stat rolü tek söz «tavan»); `lfa.mini.info.cpsBody` eşyayı tam adla («Fire Master») anar.
+  N11 künye ucu (K4 · RN Blok 314; KARAR 109) — Classic kartın stat cümlesi Server `GET /users/:id/items/kunye/lfa`
+     ucundan (`cumle` + `deger` + `hal`): `klasikKatalog.ts` yerel stat hesabı (`calculateItemStats` · `refinementUtils`)
+     içe aktarmaz; uç kodda çağrılır; Server rotası var (önkoşul Server 313); RN `ItemStatBlueprint.minStats` +
+     `calculateItemStats` tabanı uygular (Reforge OMEGATSU L0 = 1, gösterim = motor); jest vektörü künye şablonlarını
+     (`DAL_KAYDI` LFA dalları) Server'dan taşır.
 Server kökü: `SK_SUNUCU_KOK` (çalışma ağacı) → yoksa filo `kardes_kaynak("Server")` (ref).
 Okunamazsa ⚪ ölçülemedi (yeşil değil).
 """
@@ -69,6 +74,10 @@ SV_BLUEPRINT = "src/features/items/item.blueprint.ts"
 SV_SEED = "src/seed/start.ts"
 SV_KANAL = "src/features/user/item/kanal-haritasi.ts"
 SV_ESYA = "src/features/user/item/user.item.service.ts"
+SV_KUNYE = "src/features/items/kunye/kunye.katalog.ts"
+SV_ROTA = "src/features/user/item/user.item.route.ts"
+REF_UTIL = "src/utils/refinementUtils.ts"
+REF_TIP = "src/services/refinement/refinement.types.ts"
 
 HAYALET = re.compile(r"\bITM_10[1-7]\b|\bCPS_MASTER\b|\bMUGETSU_MASTER\b")
 # Yerel katalogun yetim sembolleri (silme Reader; KARAR 106). `ITEM_CODES.<ad>` ya da çıplak ad.
@@ -91,7 +100,6 @@ PASIF_ADI_OKUYUCULARI = [
     "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx",
 ]
 SV_ROZET = "src/features/lfa/badge/badge.service.ts"
-SV_KUNYE = "src/features/items/kunye/kunye.katalog.ts"
 # N10: Server künye şablonu (çapa; değişirse RN gövdesi yeniden ölçülür) → RN gövdesinin taşıması gereken iddia.
 KUNYE_CAPA = {
     # Server Blok 310 (sk-server-kunye-310): APS cümlesi motorun çarpanıyla, FIRE «fire yığını» (KARAR 107);
@@ -182,6 +190,9 @@ def blueprintler(metin):
         }
         if tk:
             bp["translationKey"] = tk.group(1)
+        ms = re.search(r"minStats:\s*\{([^}]*)\}", govde)
+        if ms:
+            bp["minStats"] = {k: sayi(v) for k, v in re.findall(r"(\w+):\s*(-?[\d.]+)", ms.group(1))}
         sonuc[kod] = bp
     return sonuc or None
 
@@ -222,6 +233,34 @@ def lfa_dusus(metin):
     return sonuc
 
 
+LFA_MOTOR = "src/features/lfa/"
+
+
+def tirnakli_alan(govde, alan):
+    """`alan: '…'` ya da `alan: "…"` (tek satır; kaçışlar sökülür)."""
+    a = re.search(rf"\b{alan}:\s*\n?\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")", govde)
+    if not a:
+        return None
+    return ts_dize(a.group(1) if a.group(1) is not None else a.group(2))
+
+
+def kunye_sablonlari(metin, bp_kodlar):
+    """`DAL_KAYDI` içinden LFA motor dalı olan blueprint kodlarının şablonları (Server `LFA_KUNYE_KODLARI` kümesi)."""
+    m = re.search(r"export const DAL_KAYDI[^=]*=\s*\{(.*?)\n\};", metin, re.S)
+    if not m:
+        return None
+    sonuc = {}
+    for kod, govde in re.findall(r"\n  (\w+): \{(.*?)\n  \},", m.group(1), re.S):
+        dosya = tirnakli_alan(govde, "dosya")
+        if kod not in bp_kodlar or not dosya or not dosya.startswith(LFA_MOTOR):
+            continue
+        alanlar = {a: tirnakli_alan(govde, a) for a in ("sablonEN", "sablonTR", "uyuyanEN", "uyuyanTR")}
+        if any(v is None for v in alanlar.values()):
+            return None
+        sonuc[kod] = alanlar
+    return sonuc or None
+
+
 def sunucu_vektoru():
     kaynaklar = {y: sv_oku(y) for y in (SV_BLUEPRINT, SV_SEED, SV_KANAL)}
     eksik = [y for y, v in kaynaklar.items() if v is None]
@@ -230,14 +269,16 @@ def sunucu_vektoru():
     bp = blueprintler(kaynaklar[SV_BLUEPRINT])
     kt = seed_masterlar(kaynaklar[SV_SEED])
     ld = lfa_dusus(kaynaklar[SV_KANAL])
-    for ad, deger in (("ITEM_BLUEPRINTS", bp), ("seedMasterItems", kt), ("KANAL_DEFTERI.LFA_DROP", ld)):
+    ks = kunye_sablonlari(sv_oku(SV_KUNYE) or "", set(bp or {}))
+    for ad, deger in (("ITEM_BLUEPRINTS", bp), ("seedMasterItems", kt), ("KANAL_DEFTERI.LFA_DROP", ld), ("DAL_KAYDI (LFA)", ks)):
         if not deger:
             bitir(OLCULEMEDI, f"{AD}: Server {ad} ayrıştırılamadı — ölçülemedi")
     return {
-        "not": "Server kaynağının aynası (RN Blok 299; tools/nobet/klasik_katalog.py --uret). Elle düzenlenmez.",
+        "not": "Server kaynağının aynası (RN Blok 299/314; tools/nobet/klasik_katalog.py --uret). Elle düzenlenmez.",
         "blueprints": bp,
         "katalog": kt,
         "lfaDusus": ld,
+        "kunyeSablon": ks,
     }
 
 
@@ -325,13 +366,6 @@ else:
         kirmizi.append(f"N3 {KATALOG}: `ATES_KODU` yok (VAKUM)")
     elif a.group(1) not in BP_KOD:
         kirmizi.append(f"N3 {KATALOG}: ATES_KODU «{a.group(1)}» Server ITEM_BLUEPRINTS'te yok")
-    c = re.search(r"export const CARPAN_STATLARI[^=]*=\s*new Set(?:<[^>]*>)?\(\[([^\]]*)\]", _kat)
-    cs = re.findall(r"'(\w+)'", c.group(1)) if c else []
-    if not cs:
-        kirmizi.append(f"N3 {KATALOG}: `CARPAN_STATLARI` yok/boş (VAKUM)")
-    for s in cs:
-        if s not in BP_STAT:
-            kirmizi.append(f"N3 {KATALOG}: CARPAN_STATLARI «{s}» Server baseStats'ta yok")
 
 # N4 stat etiketi translationKey'den + yetim dil anahtarları
 for yol in STAT_ETIKET_KAPSAMI:
@@ -379,7 +413,7 @@ if _v is None:
     kirmizi.append(f"N6 {VEKTOR} yok (VAKUM — `python3 tools/nobet/klasik_katalog.py --uret`)")
 else:
     vek = json.loads(_v)
-    for alan in ("blueprints", "katalog", "lfaDusus"):
+    for alan in ("blueprints", "katalog", "lfaDusus", "kunyeSablon"):
         if vek.get(alan) != SV[alan]:
             kirmizi.append(f"N6 {VEKTOR}: `{alan}` Server kaynağından ayrıştı (bayat vektör — `--uret` ile yenile, testleri yeniden koş)")
 
@@ -470,6 +504,27 @@ for anahtar in GOVDE_IDDIA:
     if isinstance(v, str) and re.search(r"\blimit", v, re.I):
         kirmizi.append(f"N10 locales/tr.json: {anahtar} \"limit\" (KARAR 57: tavan rolünde tek söz «tavan»)")
 
+# N11 künye ucu (Blok 314)
+if _kat is not None:
+    tz = yorumsuz(_kat)
+    for h in re.finditer(r"\bcalculateItemStats\b|refinementUtils", tz):
+        kirmizi.append(f"N11 {KATALOG}:{satir(tz, h.start())} yerel stat hesabı «{h.group(0)}» (stat cümlesi Server künye ucundan)")
+    if "kunye" not in tz or "cumle" not in tz:
+        kirmizi.append(f"N11 {KATALOG}: künye satırı (`cumle`) okunmuyor (VAKUM)")
+_kunye_cagri = [y for y in URUN if re.search(r"`/users/\$\{\w+\}/items/kunye/lfa`", yorumsuz(_metin[y]))]
+if not _kunye_cagri:
+    kirmizi.append("N11 src: `/users/:id/items/kunye/lfa` istemci çağrısı yok")
+_rota = sv_oku(SV_ROTA)
+if _rota is None:
+    bitir(OLCULEMEDI, f"{AD}: Server {SV_ROTA} okunamadı — ölçülemedi")
+if not re.search(r"router\.get\(\s*['\"]/kunye/lfa['\"]", yorumsuz(_rota)):
+    kirmizi.append(f"N11 Server {SV_ROTA}: `GET /users/:id/items/kunye/lfa` yok — önkoşul Server Blok 313 (SK_SUNUCU_KOK)")
+_ru = _metin.get(REF_UTIL, "")
+if not re.search(r"minStats\?\.\[", yorumsuz(_ru)):
+    kirmizi.append(f"N11 {REF_UTIL}: `calculateItemStats` `minStats` tabanını uygulamıyor (KARAR 109: OMEGATSU L0 = 1)")
+if not re.search(r"\bminStats\?:\s*Record<string, number>", _metin.get(REF_TIP, "")):
+    kirmizi.append(f"N11 {REF_TIP}: `ItemStatBlueprint.minStats` yok")
+
 if kirmizi:
     for k in kirmizi:
         print("  " + k)
@@ -477,4 +532,4 @@ if kirmizi:
 bitir(YESIL, f"{AD}: hayalet kod 0 · yetim {len(YETIM_SEMBOL) + len(YETIM_KOD_ANAHTARI)} sembol okuyucusuz + {len(YETIM_DIL)} dil anahtarı (Reader) · "
              f"yerel formül 0 · kozmetik ⊆ Server {len(BP_KOD)} kod · etiket translationKey · ad üretimi 0 · "
              f"vektör = Server · game DTO level · tüketici {len(TUKETICILER)} + harita ucu · "
-             f"rozet passiveName ({len(PASIF_ADI_OKUYUCULARI)} okuyucu, sabit ad 0) · bilgi gövdesi ↔ künye {len(GOVDE_IDDIA)}")
+             f"rozet passiveName ({len(PASIF_ADI_OKUYUCULARI)} okuyucu, sabit ad 0) · bilgi gövdesi ↔ künye {len(GOVDE_IDDIA)} · künye ucu + minStats")
