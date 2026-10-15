@@ -22,6 +22,7 @@ from onaysiz_272 import BEKLENEN_272  # noqa: E402 — Blok 272 satırları (esy
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki rehber satırları (esya_rn E6 bayt bayt bakar)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309 bilgi kartı gövdeleri (esya_rn E6 bayt bayt bakar)
 from onaysiz_320 import BEKLENEN_320  # noqa: E402 — Blok 320 düşüş + Açık/Sonuçlanmış PNL (esya_rn E7 bayt bayt bakar)
+from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 KARAR 94 item kalanı (esya_rn E10 bayt bayt bakar)
 from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 KARAR 113 ilan + harvest (esya_rn E9 bayt bayt bakar)
 from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 sonuçlanmış kâr + sefer düz kesme (esya_rn E8 bayt bayt bakar)
 
@@ -75,8 +76,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

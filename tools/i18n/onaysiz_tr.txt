@@ -107,3 +107,9 @@ trades.harvest.dialog.title	"Kâr Hasadı"
 trades.harvest.dialog.message	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?"
 trades.harvest.dialog.freeHarvest	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcretsiz. Devam edilsin mi?"
 trades.action.harvestMessage	"{{harvested}} pozisyon için sanal {{profit}} kâr hasadı. Ücret: {{gold}} GOLD. Devam edilsin mi?"
+# Blok 343 (KARAR 94 «item» kalanları; onay 44 ölçümü; orkestra 571a6c0f): iOS 317 (0a89b667) bu dört mağaza rehberi satırında
+# hâlâ «item» (iOS 333 dışında kaldı) → RN dil-ustune `magaza` ile «eşya» (iOS 333 sözü). Onay başka göz (onaysiz_343.py).
+src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i1	"Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient"
+src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i4	"Copy Scroll feda eşyasının yerine geçer (feda koruması)"
+src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i2	"Premium: girişte tüm taban eşyalar Standard + APS Master — sonra 4.000 Gold ve taban set yeniden"
+src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i3	"Pro: girişte tüm taban ve fonksiyon eşyaları Paragon +0 + iki Master — ikinci ay Standard'a döner"

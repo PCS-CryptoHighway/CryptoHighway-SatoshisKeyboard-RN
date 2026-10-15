@@ -91,6 +91,7 @@ from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı g�
 from onaysiz_320 import BEKLENEN_320  # noqa: E402 — Blok 320 (KARAR 110 L2): düşüş + Açık/Sonuçlanmış PNL (onay başka göz)
 from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 (KARAR 110 c): sonuçlanmış kâr + sefer düz kesme (onay başka göz)
 from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 (KARAR 113): ilan + harvest rolü (onay başka göz)
+from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 (KARAR 94): mağaza rehberi item → eşya (onay başka göz)
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
 
 AD = "esya_rn"
@@ -140,16 +141,10 @@ TRADE = re.compile(r"\btrad(?:e|ing|er)\w*(?:'\w+)?", re.I)  # KARAR 103 (a) · 
 SIL = re.compile(r"Item Terminal|ITEM TERMINAL|TradingView|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 
-AYNA_ITEM = {(_MAG, k) for k in (
-    "guide.drop.i1", "guide.drop.i3", "guide.forge.i1", "guide.forge.i2", "guide.forge.i4",
-    "guide.subs.i1", "guide.subs.i2", "guide.subs.i3", "purchase.subs.wiifm",
-    "subs.basic.desc", "subs.basic.fp2", "subs.basic.ok1",
-    "subs.premium.em2", "subs.premium.fp2", "subs.premium.ok1",
-    "subs.pro.desc", "subs.pro.em2", "subs.pro.fp2", "subs.pro.ok1",
-    "subs.ultimate.desc", "subs.ultimate.em2", "subs.ultimate.fp2")} \
-    | {(_LON, k) for k in ("orders.mine.confirm.sell", "orders.mine.empty.body", "orders.mine.locks.item")} \
-    | {(_REH, k) for k in ("lfa.tut.moves.drops.d", "lfa.tut.virtual.value.d",
-                           "subsTut.compliance.body")}
+# Blok 343 (KARAR 94; onay 44): iOS ayna istisnası KAPANDI — RN tabloları iOS 317 (0a89b667, iOS 333 «eşya» 42 satır) ile
+# yeniden üretildi; iOS'un kaçırdığı 4 mağaza satırı `dil-ustune` ile. TR «item» yalnız adlı istisnada: dünya adı (MODUL_ADI ·
+# SIL «Item Terminal»), hukuki metin (Reader) ve editör köken notu (oyuncuya çizilmez).
+AYNA_ITEM = set()
 # Blok 320 (KARAR 110 b · 94): rehber `lfa.tut.rates.{normal,paragon,ancient,primal}.t` düşüş satırında item → eşya
 # (Denetim 316 §B (b) bayt bayt, `dil-ustune`) → ayna istisnasından çıktı.
 HUKUKI_ITEM = {(_TR, "termsOfUse.sections[1].content")}
@@ -573,7 +568,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
@@ -593,6 +588,12 @@ for a in sorted(BEKLENEN_320):
         kirmizi.append(f"E7 {DEFTER}: {a} yok (Blok 320 yazdı, onay başka göz — KARAR 81 c)")
     elif tablo.get((c, k)) != defter[a]:
         kirmizi.append(f"E7 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+for a in sorted(BEKLENEN_343):
+    c, k = a.split(":", 1) if ":" in a else (_TR, a)
+    if a not in defter:
+        kirmizi.append(f"E10 {DEFTER}: {a} yok (Blok 343 yazdı, onay başka göz — KARAR 81 c)")
+    elif tablo.get((c, k)) != defter[a]:
+        kirmizi.append(f"E10 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
 for a in sorted(BEKLENEN_341):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
