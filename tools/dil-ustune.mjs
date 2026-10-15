@@ -4,7 +4,8 @@
  *
  * Dil tabloları iOS'tan ÜRETİLİR (elle düzenlenmez). iOS bir KARAR'ı henüz
  * uygulamadıysa üretici, iOS'tan kurduğu tabloya burayı uygular. Her satır
- * `[eski, yeni]` parçası: iOS değeri `eski`yi taşıyorsa `yeni` yazılır.
+ * `[eski, yeni]` parçası: iOS değeri `eski`yi taşıyorsa `yeni` yazılır. Aynı dilde birden çok
+ * parça gerekiyorsa (iki karar aynı değerde ya da söz iki kez geçiyor) `[[eski, yeni], …]` dizisi.
  *   · iOS değeri artık `yeni`yi taşıyor ve `eski` yok → 🔴 KAPANDI: satırı sil.
  *   · iOS değeri ikisini de taşımıyor → 🔴 ÇAPA KAYBOLDU: iOS metni değişti, satırı yeniden ölç.
  *   · anahtar tabloda yok → 🔴.
@@ -34,13 +35,42 @@ export const USTUNE = {
     'subsTut.premium.note': { tr: ['kurban etmek', 'feda etmek'] },
     // KARAR 99 (button = düğme · "buton" 0 · tuş yalnız klavye/aksiyon tuşu) — RN Blok 272 (Denetim 270
     // DENETIM-ROL-SOZU-2026-10-15 §B (b), metin bayt bayt). iOS L2 dilimi `sk`ye inince KAPANDI → sil.
-    'forge.tut.gate.desc': { tr: ['Reforge butonu ölü kalır', 'Reforge düğmesi ölü kalır'] },
+    'forge.tut.gate.desc': {
+      tr: [
+        ['Reforge butonu ölü kalır', 'Reforge düğmesi ölü kalır'],
+        // KARAR 105 e (aşağıdaki blok): «Refine Master» boşluklu
+        ["RefineMaster'ın, eşyanın", "Refine Master'ın, eşyanın"],
+        ["RefineMaster, Omegatsu'dan", "Refine Master, Omegatsu'dan"],
+      ],
+      en: [
+        ['Your RefineMaster must', 'Your Refine Master must'],
+        ['RefineMaster drops from', 'Refine Master drops from'],
+      ],
+    },
     'forge.tut.transparency.rate.desc': { tr: ['Reforge butonunun üstünde', 'Reforge düğmesinin üstünde'] },
     'tier.tut.rule.max.desc': { tr: ['Reforge butonu ölür', 'Reforge düğmesi ölür'] },
     'lfa.tut.chain.ulti.d': { tr: ['Sol tuş 1,9 sn parlar', 'Sol düğme 1,9 sn parlar'] },
     'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
     'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
     'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
+    // KARAR 105 e (Master yazımı boşluklu tek biçim) — RN Blok 299 eki (Denetim 33 DENETIM-TR-ONAY-33-IOS-2026-10-15 §E-1;
+    // iOS 296 `sk-ios-ad-296` 57e731e9 sözü, bayt bayt; `forge.tut.gate.desc` yukarıda). iOS 296 `sk`ye inince KAPANDI → sil.
+    'forge.tut.gate.row.title': { en: ['RefineMaster level', 'Refine Master level'], tr: ['RefineMaster seviyesi', 'Refine Master seviyesi'] },
+    'forge.tut.gate.title': { en: [': RefineMaster', ': Refine Master'], tr: [': RefineMaster', ': Refine Master'] },
+    'tier.tut.rule.refinemaster.desc': {
+      en: [
+        ['Your RefineMaster must', 'Your Refine Master must'],
+        ['Only RefineMaster itself', 'Only Refine Master itself'],
+      ],
+      tr: [
+        ["RefineMaster'ın, eşyanın", "Refine Master'ın, eşyanın"],
+        ["Yalnız RefineMaster'ın kendisi", "Yalnız Refine Master'ın kendisi"],
+      ],
+    },
+    'tier.tut.rule.refinemaster.title': {
+      en: ['RefineMaster gates every rung', 'Refine Master gates every rung'],
+      tr: ['Her basamağı RefineMaster açar', 'Her basamağı Refine Master açar'],
+    },
     // KARAR 103 (a) trade = işlem — RN Blok 272 eki 2 (Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A I11/R9,
     // metin bayt bayt). iOS L1 dilimi (`sk-ios-feda-266`) `sk`ye inince KAPANDI → sil.
     'lfa.tutorial.hurts.i1.d': { tr: ['Trade kızardığındaki', 'İşlem kızardığındaki'] },
@@ -126,20 +156,23 @@ export const ustuneUygula = (ad, tablolar) => {
   const sorun = [];
   for (const [anahtar, diller] of Object.entries(USTUNE[ad] ?? {})) {
     const durum = [];
-    for (const [dil, [eski, yeni]] of Object.entries(diller)) {
+    for (const [dil, parca] of Object.entries(diller)) {
       const t = tablolar[dil];
       if (!t || !(anahtar in t)) {
         sorun.push(`🔴 dil-ustune ${ad}/${dil}: "${anahtar}" tabloda yok`);
         continue;
       }
-      const deger = t[anahtar];
-      if (deger.includes(eski)) {
-        t[anahtar] = deger.replace(eski, yeni);
-        durum.push('acik');
-      } else if (deger.includes(yeni)) durum.push('kapali');
-      else {
-        sorun.push(`🔴 dil-ustune ${ad}/${dil}: "${anahtar}" çapası kayboldu — iOS metni değişti, yeniden ölç`);
-        durum.push('kayip');
+      // Tek parça `[eski, yeni]` ya da çok parça `[[eski, yeni], …]` (aynı değerde iki karar / iki geçiş).
+      for (const [eski, yeni] of Array.isArray(parca[0]) ? parca : [parca]) {
+        const deger = t[anahtar];
+        if (deger.includes(eski)) {
+          t[anahtar] = deger.replace(eski, yeni);
+          durum.push('acik');
+        } else if (deger.includes(yeni)) durum.push('kapali');
+        else {
+          sorun.push(`🔴 dil-ustune ${ad}/${dil}: "${anahtar}" çapası kayboldu — iOS metni değişti, yeniden ölç`);
+          durum.push('kayip');
+        }
       }
     }
     if (durum.length && durum.every(d => d === 'kapali')) {
