@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -223,6 +223,18 @@ M = [
     ("M132 onaylı 334 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
      "# Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.\n",
      "# Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.\nsrc/sk/piyasa/dil/tr.json:sk.m3.piyasa.board.bos\t\"BOŞ · BUGÜN SONUÇLANMIŞ İŞLEM YOK\"\n"),
+    # Blok 341 · E9 (KARAR 113 ilan + harvest rolü; Denetim 3 D-1 ilan birimi GOLD).
+    ("M136 ilan başlığı «Merchant Aç»a döner", LO, '"title": "İlan Aç"', '"title": "Merchant Aç"'),
+    ("M137 ilan CTA «Satışa Çıkar»a döner", LO, '"listForSale": "Listele"', '"listForSale": "Satışa Çıkar"'),
+    ("M138 harvest başlığı şapkasız «Kar»", LO, '"title": "Kâr Hasadı"', '"title": "Kar Hasadı"'),
+    ("M139 harvest gövdesi «hasatı»na döner", LO,
+     "{{harvested}} pozisyon için sanal {{profit}} kâr hasadı.", "{{harvested}} pozisyon için sanal {{profit}} kâr hasatı."),
+    ("M140 ilan hatası «sanal $»a döner (TR)", LO, "Geçerli bir GOLD miktarı gir.", "Geçerli bir sanal $ miktarı gir."),
+    ("M141 ilan hatası «virtual $»a döner (EN)", LE, "Enter a valid GOLD amount.", "Enter a valid virtual $ amount."),
+    ("M142 EN fiyat etiketi birimsiz döner", LE, '"price": "Price (GOLD)"', '"price": "Price"'),
+    ("M143 Merchant istisnası bayatlar (kenar çubuğu adı değişti, satır kaldı)", LO, '"merchant": "Merchant"', '"merchant": "Terminal"'),
+    ("M144 defter dışı yaprağa «Merchant» + TR ek girer", LO, "\"Henüz eşya yok\"", "\"Henüz Merchant'ın yok\""),
+    ("M145 defter 341 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_341.py", "    \"openMerchant.total\",\n", ""),
     ("M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz)", "src/sk/piyasa/dil/tr.json",
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN KAPANAN İŞLEM YOK"),
     ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
