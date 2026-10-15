@@ -22,6 +22,13 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      "buton" 0 (button = düğme) · "slot" 0 (yuva) · EN "button" taşıyan yaprağın TR'sinde "tuş" 0 (tuş yalnız klavye/aksiyon
      tuşu) · EN "click" 0 (tap) · iç ad (LFAStore · LFA3Store · LFAGameStore · Zustand · AsyncStorage) EN + TR 0.
      Ek (onay 15 §L D-3 · D-4): TR "Pair" 0 (çift) · "Al-Sat" 0 (işlem). Blok 272 satırları onaysız defterde bayt bayt (`onaysiz_272.py`).
+     Ek 2 (KARAR 103 · Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A R1–R9 · §L L2): TR değerde İngilizce
+     `trade/trading/trader` 0 (ek takılı biçimler dahil) · "alım-satım / alım satım / al-sat" 0 (fiil tek aile: işlem yap ·
+     al ve sat) · barter dışı "takas" 0 (mecaz ve yuva değişimi dahil; E2 izin listesi daraldı) · `trades.filter.trades`
+     = «İşlemler» ("Geçmiş" değil; KARAR 103 b). Katalog kümesine Android dar geçersiz kılması (`ayarlar/dil/android.json`
+     › tr) eklendi. Marka adı "TradingView" (`SIL`) söz değildir.
+     Dar istisna (adıyla, kendiliğinden kapanır): AYNA_TRADE — Server ⓘ / çekmece aynası (S1–S6; Server L3 inince
+     `bilgi-ayna.mjs` / iOS `dil-cikar` ile iner, söz kalkınca BAYAT) · HUKUKİ `termsOfUse.sections[4].content`.
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -64,14 +71,15 @@ BUTTON = re.compile(r"\bbutton", re.I)
 CLICK = re.compile(r"\bclick\w*", re.I)
 IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
 PAIR = re.compile(r"\bPair\w*")  # onay 15 §L D-3: pair = çift
-AL_SAT = re.compile(r"\bAl-Sat\b", re.I)  # onay 15 §L D-4: trade = işlem (KARAR 95)
-SIL = re.compile(r"Item Terminal|ITEM TERMINAL|\{\{[^}]*\}\}")
+AL_SAT = re.compile(r"\bal-sat\b|\balım[- ]?satım\w*", re.I)  # onay 15 §L D-4 · KARAR 103 (d): fiil tek aile
+TRADE = re.compile(r"\btrad(?:e|ing|er)\w*(?:'\w+)?", re.I)  # KARAR 103 (a) · (c): trade = işlem · trader = oyuncu
+SIL = re.compile(r"Item Terminal|ITEM TERMINAL|TradingView|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 
 AYNA_ITEM = {(_MAG, k) for k in (
     "guide.drop.i1", "guide.drop.i3", "guide.forge.i1", "guide.forge.i2", "guide.forge.i4",
     "guide.subs.i1", "guide.subs.i2", "guide.subs.i3", "purchase.subs.wiifm",
-    "subs.basic.desc", "subs.basic.fp2", "subs.basic.ok1", "subs.p1xRule",
+    "subs.basic.desc", "subs.basic.fp2", "subs.basic.ok1",
     "subs.premium.em2", "subs.premium.fp2", "subs.premium.ok1",
     "subs.pro.desc", "subs.pro.em2", "subs.pro.fp2", "subs.pro.ok1",
     "subs.ultimate.desc", "subs.ultimate.em2", "subs.ultimate.fp2")} \
@@ -88,10 +96,18 @@ TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi
     ("src/sk/bilgi/icerik-tr/inventory.icerik.tr.json", "sayfalar.inventory.nft.nasil[0]"),
     ("src/sk/bilgi/icerik-tr/trial.icerik.tr.json", "sayfalar.trial.unlock.nasil[1]"),
     (_REH, "lfa.tut.virtual.p1x.d"),
-    ("src/sk/ekranlar/ayarlar/dil/tr.json", "settings.graphics.preset.d.performance.4"),
-    ("src/sk/ekranlar/salon/dil/tr.json", "showcase.limit.full"),
 }
-AYNA_TAKAS = {(_MAG, "subs.p1xRule")}
+# KARAR 103 (e): mecaz ("okunurluk takas edilmez") ve yuva değişimi ("takas için") izinden çıktı; magaza `subs.p1xRule`
+# trade rolü → «el değiştirir» (iOS 244 sözü, `dil-ustune` üstüne yazma) → ayna istisnası kapandı.
+AYNA_TAKAS = set()
+_KAB = "src/sk/kabuk/dil/tr.json"
+_AN = "src/sk/ekranlar/ayarlar/dil/android.json"
+# KARAR 103 (a)/(f): Server ⓘ ve çekmece aynası (Denetim 274 S1–S6) — Server L3 inince ayna ile iner; söz kalkınca BAYAT.
+AYNA_TRADE = {(_KAB, "sk.bolum.market.trade"), (_KAB, "sk.cekmece.trade"),
+              (_CH, "sayfalar.ch.activity.market.baslik"), (_CH, "sayfalar.ch.item.offers.nasil[0]"),
+              ("src/sk/bilgi/icerik-tr/mf.icerik.tr.json", "sayfalar.mf.speed.dengeler[0]"),
+              ("src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json", "sayfalar.terminal.costs.nasil[4]")}
+HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
 TUS_IZIN = {("src/sk/bilgi/icerik-tr/lfa.icerik.tr.json", "sayfalar.lfa.powers.prototip")}
 BID_IZIN = set()  # onay 15 §B: `terminalPro.bidShort` istisnası reddedildi (Bid/Ask → Alış/Satış); küme boş, BID deseni istisnasız
@@ -110,11 +126,12 @@ def yapraklar(d, yol=""):
 
 kataloglar = [_TR] + sorted(os.path.relpath(p, KOK) for p in
                             glob.glob(os.path.join(KOK, "src/sk/**/dil/tr.json"), recursive=True)
-                            + glob.glob(os.path.join(KOK, "src/sk/**/icerik-tr/*.tr.json"), recursive=True))
+                            + glob.glob(os.path.join(KOK, "src/sk/**/icerik-tr/*.tr.json"), recursive=True)) + [_AN]
 tablo = {}
 for c in kataloglar:
     with open(os.path.join(KOK, c), encoding="utf-8") as f:
-        for k, v in yapraklar(json.load(f)):
+        d = json.load(f)
+        for k, v in yapraklar(d["tr"] if c == _AN else d):  # Android dar geçersiz kılması: yalnız TR dalı
             tablo[(c, k)] = v
 
 
@@ -150,6 +167,7 @@ for (c, k), v in sorted(tablo.items()):
 for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
                        (NOT_ITEM, ITEM, "köken notu"),
                        (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas"),
+                       (AYNA_TRADE, TRADE, "ayna trade (Server L3)"), (HUKUKI_TRADE, TRADE, "hukuki trade"),
                        (BID_IZIN, BID, "Bid/Ask etiketi"), (TUS_IZIN, TUS, "tuş + düğme (Denetim 270 §B kalır)")):
     for y in sorted(ist):
         if y not in tablo:
@@ -161,10 +179,14 @@ for (c, k), v in sorted(tablo.items()):
     for desen, ad, ne in ((TIKLA, "tıkla", "KARAR 98 → dokun / dokunuş"), (TIK, "tık", "KARAR 98 → vuruş (tap birimi)"),
                           (BUTON, "buton", "KARAR 99 → düğme"), (SLOT, "slot", "KARAR 100 → yuva"),
                           (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü"), (PAIR, "Pair", "onay 15 D-3 → çift"),
-                          (AL_SAT, "Al-Sat", "KARAR 95 → işlem")):
+                          (AL_SAT, "alım-satım", "KARAR 103 d → işlem yap / al ve sat"),
+                          (TRADE, "trade", "KARAR 103 a/c → işlem / oyuncu")):
         h = bul(desen, v)
-        if h:
+        if h and not (desen is TRADE and (c, k) in AYNA_TRADE | HUKUKI_TRADE):
             kirmizi.append(f"E6 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
+_FILTRE = (_TR, "trades.filter.trades")  # KARAR 103 (b): Positions · Orders · Trades → Pozisyon · Emir · İşlemler
+if tablo.get(_FILTRE) != "İşlemler":
+    kirmizi.append(f"E6 {_TR}: trades.filter.trades «{tablo.get(_FILTRE)}» ≠ «İşlemler» (KARAR 103 b; iOS tr \"Trades\")")
 en_tablo = {}
 for c in kataloglar:
     e = c.replace("/locales/tr.json", "/locales/en.json").replace("/dil/tr.json", "/dil/en.json") \
@@ -212,4 +234,5 @@ if kirmizi:
 bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · item/nesne/ürün 0 · takas yalnız barter "
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
-             f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · defter 272 {len(BEKLENEN_272)} satır")
+             f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · defter 272 {len(BEKLENEN_272)} satır")
