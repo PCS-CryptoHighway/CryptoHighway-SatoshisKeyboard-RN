@@ -1,12 +1,10 @@
 M1 hata satırına 'deneyin' döner: öldü (nobet=1)
 M2 iyelik -nız döner (R19): öldü (nobet=1)
 M3 fiil -sınız döner (R22): öldü (nobet=1)
-M4 tablo defterden sapar (bayt): öldü (nobet=1)
-M5 defter satırı onaysız silinir: öldü (nobet=1)
+M5 boş deftere BEKLENEN dışı satır girer: öldü (nobet=1)
 M6 salon STANCE CHAMBER döner: öldü (nobet=1)
-M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki): öldü (nobet=1)
-M9 onay 16 DÜZELT / ek 2 satırı sapar (tablo ↔ defter): öldü (nobet=1)
+M8 ONAY'lı satır deftere geri yazılır (onay 19 sonrası boş defter): öldü (nobet=1)
 M7 emir -In: 'dokunun' döner: öldü (nobet=1)
 
-TUTTU 9/9 · geçersiz 0
+TUTTU 7/7 · geçersiz 0
 ağaç: temiz
