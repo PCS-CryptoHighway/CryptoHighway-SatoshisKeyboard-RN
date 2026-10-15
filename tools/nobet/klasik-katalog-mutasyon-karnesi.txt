@@ -1,0 +1,23 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ M1 kozmetik haritaya hayalet CPS_MASTER: öldü {'nobet': 1, 'jest': 1}
+++ M2 SlashFX yerel kataloğu yeniden okur: öldü {'nobet': 1}
+++ M3 LFA_ITEMS @deprecated işareti düşer: öldü {'nobet': 1}
+++ M4 yerel stat adı geri gelir (cpsMaxLimit dalı): öldü {'nobet': 1}
+++ M5 koddan ad üretilir (split): öldü {'nobet': 1, 'jest': 1}
+++ M6 stat etiketi translationKey yerine literal item_stats.: öldü {'nobet': 1, 'jest': 1}
+++ M7 yetim dil anahtarı yeniden okunur (statFire): öldü {'nobet': 1, 'jest': 1}
+++ M8 jest vektörü Server'dan kayar (APS ölçeği 2): öldü {'nobet': 1, 'jest': 1}
+++ M9 harita ucu çağrılmaz (yol değişir): öldü {'nobet': 1}
+++ M10 ateş satırı hayalet koda döner: öldü {'nobet': 1}
+++ M11 LFA düşüşü süzgeci kalkar: öldü {'jest': 1}
+++ M12 kuşanılı yuva sırası kalkar: öldü {'jest': 1}
+++ M13 seviye bilinmezse 0 (ZERO LAW ihlali): öldü {'jest': 1}
+++ M14 blueprint dışı sahip satırı listeye girer: öldü {'jest': 1}
+++ M15 sahip olunan kod 'sahip değilsin' de çizilir: öldü {'jest': 1}
+++ M16 kanal satırı dili sabit EN: öldü {'jest': 1}
+++ M17 Ultimate Gold yüzdesi yerine düz sayı (KARAR 66): öldü {'jest': 1}
+++ M18 Equipment set listesi sabit üçlüye döner: öldü {'jest': 1}
+ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
+ok C2 kontrol: süs sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 18 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

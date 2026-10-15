@@ -70,7 +70,13 @@ describe('klasikKatalog — kaynak Server', () => {
   it('sıra kuşanılı (yuva) → sahip → sahip olunmayan; hayalet kod yok', () => {
     const kartlar = klasikKatalog({
       blueprints: BP,
-      sahipler: [oyunSatiri('ULTIMATE_MASTER', 'u-ult', 10), oyunSatiri('APS_MASTER', 'u-aps', 3), oyunSatiri('FIRE_MASTER', 'u-fire', 1)],
+      sahipler: [
+        oyunSatiri('ULTIMATE_MASTER', 'u-ult', 10),
+        oyunSatiri('APS_MASTER', 'u-aps', 3),
+        oyunSatiri('FIRE_MASTER', 'u-fire', 1),
+        // LFA oyununa bağlı scroll (seed) blueprint'te yok → Classic kataloğu dışında
+        oyunSatiri('REFINEMENT_BOOST_SCROLL', 'u-scroll', 0),
+      ],
       kusanililar: [
         kusanSatiri('FIRE_MASTER', 'u-fire', 1, 2),
         kusanSatiri('APS_MASTER', 'u-aps', 3, 0),
@@ -78,6 +84,8 @@ describe('klasikKatalog — kaynak Server', () => {
       ],
       harita: [
         haritaKarti('APS_MASTER', true),
+        // harita önbelleği eski olsa da sahip olunan kod "sahip değilsin" diye ikinci kez çizilmez
+        haritaKarti('FIRE_MASTER'),
         haritaKarti('OMEGATSU_MASTER'),
         haritaKarti('REFINEMENT_BOOST_SCROLL'),
       ],

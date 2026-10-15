@@ -357,11 +357,12 @@ for yol, adlar in TUKETICILER.items():
     if metin is None:
         kirmizi.append(f"N8 {yol} yok (VAKUM)")
         continue
-    ith = re.search(r"import\s*\{([^}]*)\}\s*from\s*'[./]*sk/lfa/klasikKatalog'", metin)
+    ith = re.search(r"import\s*\{([^}]*)\}\s*from\s*'[./]*sk/lfa/klasikKatalog'", yorumsuz(metin))
     for ad in adlar:
         if not ith or not re.search(rf"\b{ad}\b", ith.group(1)):
             kirmizi.append(f"N8 {yol}: `{ad}` sk/lfa/klasikKatalog'tan okunmuyor")
-_harita = [y for y in URUN if re.search(r"/items/harita\b", _metin[y])]
+# Çağrı = kodda (yorum değil) `…/users/${uid}/items/harita` şablon yolu; yorumdaki uç adı sayılmaz.
+_harita = [y for y in URUN if re.search(r"`/users/\$\{\w+\}/items/harita`", yorumsuz(_metin[y]))]
 if not _harita:
     kirmizi.append("N8 src: `/users/:id/items/harita` istemci çağrısı yok (sahip olunmayan kart + kanal)")
 
