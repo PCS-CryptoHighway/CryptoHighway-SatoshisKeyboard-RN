@@ -1,0 +1,10 @@
+M1 Game formu yüklemesi kaynak dili bırakır: öldü (jest=1)
+M2 Item yüklemesi kaynak dili bırakır: öldü (jest=1)
+M3 kaynak dil tr olur: öldü (jest=1)
+M4 başlık adı bozulur: öldü (jest=1)
+M5 Item formu liste satırını yeniden kullanır: öldü (jest=1)
+M6 Game formu yüklenen açıklamayı forma yazmaz: öldü (jest=1)
+M7 istemci uygulama dilini seçenek başlığının üstüne yazar: öldü (jest=1)
+
+TUTTU 7/7 · geçersiz 0
+ağaç: temiz
