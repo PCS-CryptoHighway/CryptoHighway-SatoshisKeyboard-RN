@@ -3,7 +3,7 @@
  *
  * ═══ NE ═══
  * Web `w-trial-221` `TrialUnlockCinematic` ve `TrialEndCinematic` ile aynı içerik, aynı söz
- * (EN = web `fx:*`, ad yasası istisnasıyla; iOS T5 EN ile bayt bayt):
+ * (EN = web `fx:*`; Quantum Reforge adı web Blok 293'ten beri webde de; iOS T5 EN ile bayt bayt):
  *   · AÇILIM — 10./20. dakika (ya da replay): kademe adı, uyanık klavye, kademenin görünüm satırı,
  *     ad · kaldıraç · kalan süre (oyun saatiyle), "Equip it" → `POST /sk/keyboard/equip`, "Later".
  *   · BİTİŞ — 30. dakika (ya da replay'in 5 dakikası): klavyeler çatlar, köze döner; SK·AI satırı

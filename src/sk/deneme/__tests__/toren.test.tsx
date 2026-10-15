@@ -6,8 +6,8 @@
  *      açıkken bayrak öteki otomatik açılışları susturur (`otomatikSessiz`)
  *   C2 Equip → TEK `POST /sk/keyboard/equip` `{keyboardId}`; başarı `['sk-path', uid]` bayatlatır ve kapanır
  *   C3 404 → düğmenin yerinde satır; ikinci istek yok, yerel kuşanma yok, yenileme yok
- *   C4 EN = iOS T5 EN (`Localizable.strings`) ve web `fx:*` · `forge:tier.look.*` · `terminalScreen:server.closed`;
- *      tek istisna ad yasası (Quantum Reforge, KARAR 57 f) — web değeri çivili
+ *   C4 EN = iOS T5 EN (`Localizable.strings`) ve web `fx:*` · `forge:tier.look.*` · `terminalScreen:server.closed`
+ *      (Blok 293'ten beri istisnasız); TR onay 27: 21 onaylı satır çivili ve defter dışı, DÜZELT satırı defterde;
  *   G1 (268) ilk cevap hiçbir şey göstermez (dedektör tüketicisinde de)
  */
 import React from 'react';
@@ -308,7 +308,8 @@ const strings = (kok: string, dil: string): Record<string, string> => {
 
 // Web kardeşi (iOS/Server yardımcısının dışında): kök VE ref kendi env'inden (`kardes_ref` K2).
 const WEB = process.env.SK_DENEME_WEB_KOK || path.resolve(KOK, '..', 'CryptoHighwayApp');
-const WEB_REF = process.env.SK_DENEME_WEB_REF || 'origin/w-trial-221';
+// Web Blok 293 (`w-beat-247` 6a4113c) bitiş sinemasını Quantum Reforge adıyla yazdı → ad yasası istisnası kalktı.
+const WEB_REF = process.env.SK_DENEME_WEB_REF || 'origin/w-beat-247';
 const webJson = (f: string): Record<string, string> | null => {
   const ortam = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
   try {
@@ -341,26 +342,46 @@ const SOZ: Record<string, [keyof typeof webler, string]> = {
   ...Object.fromEntries(KADEMELER.map(k => [`sk.deneme.gorunum.${k}`, ['forge', `tier.look.${k}`]])),
 };
 /**
- * Ad yasası (Reader 09-07 · KARAR 57 f; iOS T5 `AD_YASASI`): mekaniğin adı Quantum Reforge. Web bu üç
- * satırda "Forge" diyor; web değeri burada çivili — değişirse istisna yeniden okunur.
+ * Onay 27 (`DENETIM-TR-ONAY-27-2026-10-15.md`, başka göz; KARAR 81 c): 21 satır ONAY — defterde OLMAMALI ve TR
+ * değeri burada çivili (kayarsa 🔴). 1 satır DÜZELT — yeni metin yazıldı, defterde KALIR (onayı yine başka göz verir).
  */
-const AD_YASASI: Record<string, [string, string]> = {
-  'sk.deneme.bitis.aiarti': ['Want them back? Forge them. Your Standard is +{{plus}} already.', 'Want them back? Reforge them. Your Standard is +%d already.'],
-  'sk.deneme.bitis.aisifir': ['Want them back? Forge them. Your Standard is waiting at +0.', 'Want them back? Reforge them. Your Standard is waiting at +0.'],
-  'sk.deneme.bitis.orsagit': ['Go to the forge', 'Go to Quantum Reforge'],
+const ONAY_27: Record<string, string> = {
+  'sk.deneme.acilim.replay': 'DENEME TEKRARI · BEŞ DAKİKA',
+  'sk.deneme.acilim.dakika': '%d. DAKİKA · DENEME KLAVYESİ AÇILDI',
+  'sk.deneme.acilim.kalan': 'Yalnız Fun modülleri · %@ kaldı',
+  'sk.deneme.acilim.kusan': 'Kuşan',
+  'sk.deneme.acilim.sonra': 'Sonra',
+  'sk.deneme.bitis.baslik': 'Deneme biter',
+  'sk.deneme.bitis.besdakika': 'BEŞ DAKİKA DOLDU',
+  'sk.deneme.bitis.dakika30': '30. DAKİKA',
+  'sk.deneme.bitis.aiarti': 'Geri mi istiyorsun? Reforge et. Standard\'ın şimdiden +%d.',
+  'sk.deneme.bitis.aisifir': 'Geri mi istiyorsun? Reforge et. Standard\'ın +0\'da bekliyor.',
+  'sk.deneme.bitis.orsagit': 'Quantum Reforge\'a git',
+  'sk.deneme.bitis.devam': 'Oynamaya devam et',
+  'sk.deneme.bitis.kendin': 'Kendi klavyelerin olduğu gibi kalır.',
+  'sk.deneme.kusan.kapali': 'Oyun sunucusu terminali şu an kapalı tutuyor.',
+  'sk.deneme.gorunum.standard': 'Solmuş plastik, ışık yok.',
+  'sk.deneme.gorunum.paragon': 'Metal bir kenar ve tuşların arasında soluk bir amber ışıltı.',
+  'sk.deneme.gorunum.ancient': 'Yıpranmış koyu metal, sabit bir ışık.',
+  'sk.deneme.gorunum.legendary': 'Metale kazınmış kod satırları; ışık satırların içinden okunur.',
+  'sk.deneme.gorunum.ancient-legendary': 'Aynı satırlar koyu metale işlenmiş; oyuklardan sabit, güçlü bir ışık gelir.',
+  'sk.deneme.gorunum.primal': 'Çatlaklardan kalp atışı gibi atan bir ışık.',
+  'sk.deneme.gorunum.pal': 'İçindekini zor tutuyor; her ek yerinden kor sızıyor.',
 };
+const ONAY_27_DUZELT: Record<string, string> = { 'sk.deneme.acilim.aria': '%@ deneme klavyesi açıldı' };
 const yerTutucusuz = (s: string) => s.replace(/\{\{\w+\}\}|%@|%d/g, '•');
 const TABLO = { en: en as Record<string, string>, tr: tr as Record<string, string> };
 const ONAYSIZ = path.join(KOK, 'tools/i18n/deneme279_onaysiz_tr.txt');
 
 describe('C4 söz', () => {
   const iosIt = iosKok ? it : it.skip;
-  iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}C4 EN = iOS T5 EN (Localizable), TR = iOS TR`, () => {
+  iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}C4 EN = iOS T5 EN (Localizable), onaylı TR = iOS TR bayt bayt`, () => {
     const ie = strings(iosKok!, 'en');
     const it_ = strings(iosKok!, 'tr');
     for (const k of Object.keys(SOZ)) {
       expect([k, TABLO.en[k]]).toEqual([k, ie[k]]);
-      expect([k, TABLO.tr[k]]).toEqual([k, it_[k]]);
+      // DÜZELT satırı iOS'a ayrı dilimde iner; o satır aşağıda onay 27 metnine çivili.
+      if (!ONAY_27_DUZELT[k]) expect([k, TABLO.tr[k]]).toEqual([k, it_[k]]);
     }
     expect(TABLO.en['sk.deneme.kusan.ag']).toBe(ie['errors.auth.network']);
     expect(TABLO.tr['sk.deneme.kusan.ag']).toBe(it_['errors.auth.network']);
@@ -372,24 +393,22 @@ describe('C4 söz', () => {
     expect(rn).toMatch(/if \(birincil\) fx\.his\('medium'\);\s*else fx\.his\('light'\);/);
   });
   const webIt = webVar ? it : it.skip;
-  webIt(`${webVar ? '' : '⚪ ÖLÇÜLEMEDİ (../CryptoHighwayApp yok) · '}C4 EN = web 221 EN; tek istisna ad yasası (çivili)`, () => {
+  webIt(`${webVar ? '' : '⚪ ÖLÇÜLEMEDİ (../CryptoHighwayApp yok) · '}C4 EN = web EN (w-beat-247, Blok 293 sonrası istisnasız)`, () => {
     for (const [k, [f, w]] of Object.entries(SOZ)) {
-      const d = webler[f]!;
-      if (AD_YASASI[k]) {
-        expect([k, d[w]]).toEqual([k, AD_YASASI[k][0]]);
-        expect([k, TABLO.en[k]]).toEqual([k, AD_YASASI[k][1]]);
-      } else {
-        expect([k, yerTutucusuz(TABLO.en[k] ?? '')]).toEqual([k, yerTutucusuz(d[w] ?? '')]);
-      }
+      expect([k, yerTutucusuz(TABLO.en[k] ?? '')]).toEqual([k, yerTutucusuz(webler[f]![w] ?? '')]);
     }
   });
-  it('C4 her anahtar EN+TR dolu; TR satırı onaysız defterde (KARAR 81); tören her sözü okur', () => {
+  it('C4 onay 27: onaylı 21 satır defterde YOK ve TR çivili değerde; DÜZELT satırı defterde; tören her sözü okur', () => {
     const defter = new Set(
       fs.readFileSync(ONAYSIZ, 'utf8').split('\n').map(s => s.split('#')[0].trim()).filter(Boolean),
     );
     const toren = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
+    expect(Object.keys(ONAY_27).length + Object.keys(ONAY_27_DUZELT).length).toBe(Object.keys(SOZ).length);
+    expect([...defter].sort()).toEqual(Object.keys(ONAY_27_DUZELT).sort());
     for (const k of Object.keys(SOZ)) {
-      expect([k, !!TABLO.en[k], !!TABLO.tr[k], defter.has(k)]).toEqual([k, true, true, true]);
+      expect([k, !!TABLO.en[k]]).toEqual([k, true]);
+      const beklenen = ONAY_27[k] ?? ONAY_27_DUZELT[k];
+      expect([k, TABLO.tr[k], defter.has(k)]).toEqual([k, beklenen, !!ONAY_27_DUZELT[k]]);
       if (!k.startsWith('sk.deneme.gorunum.')) expect([k, toren.includes(`'${k}'`)]).toEqual([k, true]);
     }
     expect(toren.includes("'sk.deneme.gorunum.'")).toBe(true);

@@ -1,27 +1,6 @@
-# ONAYSIZ TR — RN Blok 279 (T6) deneme sinemaları + Equip satırı (KARAR 81; iOS ikizi `tools/i18n/deneme269_onaysiz_tr.txt`, satırlar aynı)
-# TR metni iOS T5 TR'sinin bayt bayt aynısı (o da web `w-trial-221` src/i18n/tr/{fx,forge,terminalScreen}.json); web TR'de olmayan tek
-# satır (`trialEnd.goToForge`) iOS T5'in önerisi. Yazan oturum satırı ÇIKARMAZ (KARAR 23 · 81 c): onay = ayrı oturumun dersler
-# (KARAR 16) + rol kurallarıyla okuyup silmesi. `sk.deneme.kusan.ag` burada değil: iOS `errors.auth.network`ın onaylı TR'si.
-# Nöbet: `src/sk/deneme/__tests__/toren.test.tsx` C4.
-sk.deneme.acilim.aria             # "Deneme %@ açıldı" (web tr/fx.json trialUnlock.aria)
-sk.deneme.acilim.replay           # "DENEME TEKRARI · BEŞ DAKİKA" (web tr/fx.json trialUnlock.replay)
-sk.deneme.acilim.dakika           # "%d. DAKİKA · DENEME KLAVYESİ AÇILDI" (web tr/fx.json trialUnlock.minute)
-sk.deneme.acilim.kalan            # "Yalnız Fun modülleri · %@ kaldı" (web tr/fx.json trialUnlock.timeLeft)
-sk.deneme.acilim.kusan            # "Kuşan" (web tr/fx.json trialUnlock.equip)
-sk.deneme.acilim.sonra            # "Sonra" (web tr/fx.json trialUnlock.later)
-sk.deneme.bitis.baslik            # "Deneme biter" (web tr/fx.json trialEnd.title)
-sk.deneme.bitis.besdakika         # "BEŞ DAKİKA DOLDU" (web tr/fx.json trialEnd.fiveMinutesUp)
-sk.deneme.bitis.dakika30          # "30. DAKİKA" (web tr/fx.json trialEnd.minute30)
-sk.deneme.bitis.aiarti            # "Geri mi istiyorsun? Reforge et. Standard'ın şimdiden +%d." (web tr/fx.json trialEnd.aiPlus)
-sk.deneme.bitis.aisifir           # "Geri mi istiyorsun? Reforge et. Standard'ın +0'da bekliyor." (web tr/fx.json trialEnd.aiZero)
-sk.deneme.bitis.orsagit           # "Quantum Reforge'a git" (web TR'de yok, bu dilimin önerisi)
-sk.deneme.bitis.devam             # "Oynamaya devam et" (web tr/fx.json trialEnd.keepPlaying)
-sk.deneme.bitis.kendin            # "Kendi klavyelerin olduğu gibi kalır." (web tr/fx.json trialEnd.ownStay)
-sk.deneme.kusan.kapali            # "Oyun sunucusu terminali şu an kapalı tutuyor." (web tr/terminalScreen.json server.closed)
-sk.deneme.gorunum.standard        # "Solmuş plastik, ışık yok." (web tr/forge.json tier.look.standard)
-sk.deneme.gorunum.paragon         # "Metal bir kenar ve tuşların arasında soluk bir amber ışıltı." (web tr/forge.json tier.look.paragon)
-sk.deneme.gorunum.ancient         # "Yıpranmış koyu metal, sabit bir ışık." (web tr/forge.json tier.look.ancient)
-sk.deneme.gorunum.legendary       # "Metale kazınmış kod satırları; ışık satırların içinden okunur." (web tr/forge.json tier.look.legendary)
-sk.deneme.gorunum.ancient-legendary# "Aynı satırlar koyu metale işlenmiş; oyuklardan sabit, güçlü bir ışık gelir." (web tr/forge.json tier.look.ancient-legendary)
-sk.deneme.gorunum.primal          # "Çatlaklardan kalp atışı gibi atan bir ışık." (web tr/forge.json tier.look.primal)
-sk.deneme.gorunum.pal             # "İçindekini zor tutuyor; her ek yerinden kor sızıyor." (web tr/forge.json tier.look.pal)
+# ONAYSIZ TR — RN Blok 279 (T6) deneme sinemaları (KARAR 81; iOS ikizi `tools/i18n/deneme269_onaysiz_tr.txt`).
+# Onay 27 (`DENETIM-TR-ONAY-27-2026-10-15.md`, başka göz): 22 satırdan 21'i ONAYLANDI ve defterden çıktı; web TR'leri de
+# bağımsız okumayla onaylıdır (2a258de · 8729530 · 3042541 · 355559e) — eski başlıktaki "web'de de onaysız" notu yanlıştı (E-1).
+# Kalan tek satır onay 27'nin DÜZELT'i: yeni metin yazıldı, onayı yine başka göz verir (KARAR 81 c). Yazan oturum satırı ÇIKARMAZ.
+# `sk.deneme.kusan.ag` burada değil: iOS `errors.auth.network`ın onaylı TR'si. Nöbet: `src/sk/deneme/__tests__/toren.test.tsx` C4.
+sk.deneme.acilim.aria             # "%@ deneme klavyesi açıldı" (onay 27 DÜZELT; eski "Deneme %@ açıldı" = web tr/fx.json trialUnlock.aria)

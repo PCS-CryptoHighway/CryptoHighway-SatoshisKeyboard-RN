@@ -3,7 +3,7 @@
   "sk.bar.trial.aria": "İlk 30 dakikan",
   "sk.bar.trial.ends": "DENEME BİTİYOR",
   "sk.deneme.kusan.ag": "Ağ hatası. Bağlantını kontrol edip tekrar dene",
-  "sk.deneme.acilim.aria": "Deneme %@ açıldı",
+  "sk.deneme.acilim.aria": "%@ deneme klavyesi açıldı",
   "sk.deneme.acilim.replay": "DENEME TEKRARI · BEŞ DAKİKA",
   "sk.deneme.acilim.dakika": "%d. DAKİKA · DENEME KLAVYESİ AÇILDI",
   "sk.deneme.acilim.kalan": "Yalnız Fun modülleri · %@ kaldı",
