@@ -50,3 +50,7 @@
 # sidebar.sections.inventory.items aynı rol (ğ deseni buldu, okumada sayılmamıştı), 272 yazdı. Onay 20, başka göz.
 # Onay 22 (2026-10-15, DENETIM-TR-ONAY-22-RN-2026-10-15, başka göz): 2/2 ONAY → silindi (onaysiz_272 boş, aynı commit).
 # Defter 0 satır.
+# Blok 272 eki 7 (orkestra 571a6c0f; iOS 266 02acfae6 aynası, KARAR 104 a): rehber "eş-seviye" → "aynı seviye" (iOS ile bayt bayt;
+# tools/dil-ustune.mjs iOS'tan önce uygular). RN'de errors.refinement.* eşi 0 · realize satırları zaten «Kapat» (ölçüldü). Onay başka göz.
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.forge.path.d	"Aynı seviye feda + 5 Boost Scroll = %100."
+src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.paragon.desc	"Copy Scroll'un karşılayamadığı tek geçiş. Burada aynı seviye gerçek bir eşya yanar."

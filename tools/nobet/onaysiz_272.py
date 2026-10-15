@@ -6,4 +6,8 @@ Onay satırı defterden silerken bu kümeden de AYNI commit'te çıkarır. Biçi
 _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 19 (DENETIM-TR-ONAY-19-RN-2026-10-15): kalan 30 satır ONAY → küme boş.
 # Onay 22 (DENETIM-TR-ONAY-22-RN-2026-10-15): ek 5'in 2 satırı ONAY → küme boş.
-BEKLENEN_272 = frozenset()
+BEKLENEN_272 = frozenset({
+    # ek 7: iOS 266 aynası (KARAR 104 a)
+    _R + "lfa.tut.forge.path.d",
+    _R + "tier.tut.rule.paragon.desc",
+})
