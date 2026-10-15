@@ -30,6 +30,11 @@ ve hayalet `ITEM_CODES` girdileri SİLİNMEZ (silme Reader): `@deprecated`, okuy
      (KARAR 106 K2); yoksa sahip-kuşanılmamış kart seviyesiz kalır.
   N8 tüketiciler — `LFAScreen` · `LfaEquipmentScreen` · `SlashFX` kataloğu/kozmetiği
      `sk/lfa/klasikKatalog`tan okur; harita ucu (`/items/harita`) istemcide çağrılır.
+  N9 rozet pasif adı (orkestra ek, Server Blok 304 `activeBadge.passiveName`; KARAR 105) —
+     `AktifRozet.passiveName` tipte; `rozetPasif.pasifAdi` önce `passiveName`, sonra sunucu adı;
+     pasif satırı · uyku toast'ı · LFA Badge · Activity rozet kartı `pasifAdi(` ile okur; sabit
+     ad «Ultimate Master Paragon» ürün kodunda 0 ve `lfa.equipment.defaultBadgeName` okuyucusuz
+     (yetim, silme Reader); Server `getBadgeStatus` `passiveName` taşır (önkoşul Blok 304).
 Server kökü: `SK_SUNUCU_KOK` (çalışma ağacı) → yoksa filo `kardes_kaynak("Server")` (ref).
 Okunamazsa ⚪ ölçülemedi (yeşil değil).
 """
@@ -71,7 +76,17 @@ YETIM_DIL = sorted(
     [f"lfa.items.{k}.{a}" for k in ("ITM_104", "ULTIMATE_MASTER", "CPS_MASTER", "MUGETSU_MASTER")
      for a in ("name", "description", "statLabel")]
     + ["lfa.items.APS_MASTER.name", "lfa.items.statFire", "lfa.items.statCpsMaster", "lfa.items.statMugetsu"]
+    # N9: rozetin sabit geri düşüş adı «Ultimate Master Paragon» (istemci ad uydurmaz; KARAR 105)
+    + ["lfa.equipment.defaultBadgeName"]
 )
+ROZET = "src/sk/lfa/rozetPasif.ts"
+PASIF_ADI_OKUYUCULARI = [
+    "src/sk/lfa/usePasifUykuBildirimi.ts",
+    "src/screens/LfaEquipmentScreen/index.tsx",
+    "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx",
+]
+SV_ROZET = "src/features/lfa/badge/badge.service.ts"
+SABIT_ROZET_ADI = re.compile(r"Ultimate Master Paragon")
 HARF_OYUNU = re.compile(r"\.split\(|toUpperCase|toLowerCase|charAt|\.replace\(|capitaliz", re.I)
 
 
@@ -366,10 +381,43 @@ _harita = [y for y in URUN if re.search(r"`/users/\$\{\w+\}/items/harita`", yoru
 if not _harita:
     kirmizi.append("N8 src: `/users/:id/items/harita` istemci çağrısı yok (sahip olunmayan kart + kanal)")
 
+# N9 rozet pasif adı (Blok 304)
+_rz = _metin.get(ROZET)
+if _rz is None:
+    kirmizi.append(f"N9 {ROZET} yok (VAKUM)")
+else:
+    tz = yorumsuz(_rz)
+    if not re.search(r"export interface AktifRozet \{[^}]*\bpassiveName\?:\s*string \| null;", tz, re.S):
+        kirmizi.append(f"N9 {ROZET}: AktifRozet.passiveName yok (Server 304 alanı okunmuyor)")
+    g = re.search(r"export const pasifAdi =(.*?)\n\};", tz, re.S)
+    if not g:
+        kirmizi.append(f"N9 {ROZET}: `pasifAdi` yok (VAKUM)")
+    else:
+        i_pn, i_ad = g.group(1).find("r.passiveName"), g.group(1).find("? ad :")
+        if i_pn < 0 or i_ad < 0 or i_pn > i_ad:
+            kirmizi.append(f"N9 {ROZET}: `pasifAdi` önce `passiveName` okumuyor (sıra: passiveName ?? sunucu adı ?? kod)")
+    p = re.search(r"export const pasifSatiri =(.*?)\n\};", tz, re.S)
+    if not p or "pasifAdi(" not in p.group(1):
+        kirmizi.append(f"N9 {ROZET}: `pasifSatiri` adı `pasifAdi(` ile kurmuyor")
+for yol in PASIF_ADI_OKUYUCULARI:
+    metin = _metin.get(yol)
+    if metin is None or "pasifAdi(" not in yorumsuz(metin):
+        kirmizi.append(f"N9 {yol}: rozet pasif adı `pasifAdi(` ile okunmuyor (Blok 304 passiveName)")
+for yol in URUN:
+    temiz = yorumsuz(_metin[yol])
+    for h in SABIT_ROZET_ADI.finditer(temiz):
+        kirmizi.append(f"N9 {yol}:{satir(temiz, h.start())} sabit rozet adı (KARAR 105: istemci ad uydurmaz)")
+_svr = sv_oku(SV_ROZET)
+if _svr is None:
+    bitir(OLCULEMEDI, f"{AD}: Server {SV_ROZET} okunamadı — ölçülemedi")
+if not re.search(r"^\s*passiveName:\s*\w+", yorumsuz(_svr), re.M):
+    kirmizi.append(f"N9 Server {SV_ROZET}: getBadgeStatus `passiveName` taşımıyor — önkoşul Server Blok 304 (SK_SUNUCU_KOK)")
+
 if kirmizi:
     for k in kirmizi:
         print("  " + k)
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} ihlal (Server kökü {os.path.relpath(SV_KOK, KOK)}{'@' + SV_REF if SV_REF else ''})")
 bitir(YESIL, f"{AD}: hayalet kod 0 · yetim {len(YETIM_SEMBOL) + len(YETIM_KOD_ANAHTARI)} sembol okuyucusuz + {len(YETIM_DIL)} dil anahtarı (Reader) · "
              f"yerel formül 0 · kozmetik ⊆ Server {len(BP_KOD)} kod · etiket translationKey · ad üretimi 0 · "
-             f"vektör = Server · game DTO level · tüketici {len(TUKETICILER)} + harita ucu")
+             f"vektör = Server · game DTO level · tüketici {len(TUKETICILER)} + harita ucu · "
+             f"rozet passiveName ({len(PASIF_ADI_OKUYUCULARI)} okuyucu, sabit ad 0)")
