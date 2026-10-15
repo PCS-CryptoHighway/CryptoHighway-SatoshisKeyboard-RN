@@ -61,6 +61,9 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
            harf oyunu (`toUpperCase/toLowerCase/charAt/split/replace`) 0; işlev yoksa VAKUM.
        (f) yetim liste: RN `item_stats` − Server `translationKey` kümesi = `YETIM_STAT` (adıyla; silme Reader). Yeni yetim
            kırmızı; listedeki anahtar gider ya da Server'a girerse VAKUM/BAYAT kırmızı.
+       (a′ · e, orkestra ek; Mimari 298 §3) RN Classic `CPS_MASTER` = Server `APS_MASTER`: bilgi başlığı «⚡ APS Master»,
+           eşya adı anahtarı `lfa.items.APS_MASTER.name` «APS Master» (EN = TR); EN + TR değerde "CPS Master" 0 — yalnız yetim
+           `lfa.items.CPS_MASTER.name` (`YETIM_AD`; silme Reader) katalogda durur ve hiçbir `src` dosyası onu okumaz.
        Mağaza aynası: `sunucu-aynasi/sunucu.json` `paketSatiri` + `kurucuPaketSatiri` ∋ `name` (Server 290 add-only) ve
        `sozlesme.ts` `OKUNAN_ALANLAR.paketSatiri` ∋ `name` (istemci okuduğunu sözleşmeye yazar).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
@@ -360,7 +363,8 @@ _OMEGATSU = "Omegatsu Master"
 BILGI_BASLIK = {  # LFA Classic bilgi kartı (`LFAScreen` info) — kod parantezi düşer, EN = TR (KARAR 105 a · b)
     "lfa.classic.info.fireTitle": "🔥 Fire",
     "lfa.classic.info.ultimateTitle": "👑 Ultimate Master",
-    "lfa.classic.info.cpsMasterTitle": "⚡ CPS Master",
+    "lfa.classic.info.cpsMasterTitle": "⚡ APS Master",  # ek 13′: RN CPS_MASTER = Server APS_MASTER (Mimari 298 §3)
+    "lfa.items.APS_MASTER.name": "APS Master",
     "lfa.classic.info.mugetsuTitle": f"🌙 {_OMEGATSU}",
     "lfa.items.MUGETSU_MASTER.name": _OMEGATSU,
 }
@@ -397,6 +401,22 @@ for dosya, islev in AD_ISLEVLERI:
     elif HARF_OYUNU.search(_m.group(1)):
         kirmizi.append(f"E6 {dosya}: `{islev}` gövdesinde harf oyunu «{HARF_OYUNU.search(_m.group(1)).group(0)}» (KARAR 105: koddan ad üretilmez)")
 YETIM_STAT = {"mugetsu_multiplier", "cps_limit"}  # KARAR 105 f: Server'da karşılığı yok; silme Reader (DENETIM-ESYA-AD §D)
+# Ek 13′ (orkestra, Mimari 298 `RN-CLASSIC-KATALOG-MIMARI-NOTU` §3; KARAR 105 a/e): RN Classic `CPS_MASTER` = Server `APS_MASTER`
+# → eşya rolünde "CPS Master" 0. Ad anahtarı silinmez (silme Reader), yetim: katalogda durur, hiçbir kod okumaz.
+YETIM_AD = {"lfa.items.CPS_MASTER.name"}
+CPS_MASTER_AD = re.compile(r"\bCPS Master\b", re.I)
+for etiket, tb in (("", tablo), ("EN ", en_tablo)):
+    for (c, k), v in sorted(tb.items()):
+        if CPS_MASTER_AD.search(v) and not (c == _TR and k in YETIM_AD):
+            kirmizi.append(f"E6 {etiket}{c.replace('tr', 'en') if etiket else c}: {k} \"CPS Master\" (KARAR 105 a/e → «APS Master»; Server kodu APS_MASTER)")
+for a in sorted(YETIM_AD):
+    for dil, tb in (("en", _loc_en), ("tr", _loc_tr)):
+        if not isinstance(tb.get(a), str):
+            kirmizi.append(f"istisna yaprağı yok (yetim ad): locales/{dil}.json {a} (VAKUM — silindiyse YETIM_AD'dan çıkar)")
+    for p in sorted(set(_ts)):
+        with open(p, encoding="utf-8") as f:
+            if a in f.read():
+                kirmizi.append(f"E6 {os.path.relpath(p, KOK)}: yetim ad anahtarı {a} okunuyor (KARAR 105: eşya rolünde 0)")
 if len(_sv_anahtar) >= 8:
     _yetim = _ist_en - _sv_anahtar
     for a in sorted(_yetim - YETIM_STAT):
@@ -454,4 +474,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} (Reader) · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır")
