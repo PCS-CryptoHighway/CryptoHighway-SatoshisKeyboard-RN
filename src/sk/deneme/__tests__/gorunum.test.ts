@@ -20,6 +20,7 @@ import {
   sunucuFarki,
   sureMetni,
   ustBarCipi,
+  kademeAdi,
 } from '../gorunum';
 import { denemeCoz, type DenemeDurumu } from '../../../services/skIlerleme/skIlerleme.service';
 
@@ -87,23 +88,39 @@ describe('G7 RN kayması: serverNow okunduğu andaki farkla ileri sarılır (kur
   });
 });
 
-describe('çip metni (web appbar:trial* ile aynı EN)', () => {
+describe('çip metni (web appbar:trial* ile aynı EN; ad = kademe adı, web tierName · iOS kademeAdi)', () => {
   const t = (_k: string, v: string) => v;
   it('mm:ss web fmtClock (yukarı yuvarlar)', () => {
     expect(sureMetni(1_080_000)).toBe('18:00');
     expect(sureMetni(14_001)).toBe('0:15');
     expect(sureMetni(-5)).toBe('0:00');
   });
-  it('canlı: TRIAL mm:ss · ad', () => {
-    expect(cipMetni({ tier: 'ancient', ad: 'Ancient +0', kalanMs: 1_080_000, bitiyor: false }, t)).toBe('TRIAL 18:00 · ANCIENT +0');
+  it('canlı: TRIAL mm:ss · KADEME', () => {
+    expect(cipMetni({ tier: 'ancient', ad: 'Ancient', kalanMs: 1_080_000, bitiyor: false }, t)).toBe('TRIAL 18:00 · ANCIENT');
   });
   it('son 30 sn: TRIAL ENDS', () => {
-    expect(cipMetni({ tier: 'legendary', ad: 'Legendary +0', kalanMs: 15_000, bitiyor: true }, t)).toBe('TRIAL ENDS 0:15 · LEGENDARY +0');
+    expect(cipMetni({ tier: 'legendary', ad: 'Legendary', kalanMs: 15_000, bitiyor: true }, t)).toBe('TRIAL ENDS 0:15 · LEGENDARY');
   });
   it('ad dilden bağımsız büyür (TR rozetinde "ANCİENT" olmaz)', () => {
-    expect(cipMetni({ tier: 'ancient', ad: 'Ancient +0', kalanMs: 60_000, bitiyor: false }, t)).toContain('ANCIENT +0');
+    expect(cipMetni({ tier: 'ancient', ad: 'Ancient', kalanMs: 60_000, bitiyor: false }, t)).toContain('ANCIENT');
   });
-  it('ad yoksa ayraç da yok', () => {
-    expect(cipMetni({ tier: 'paragon', ad: null, kalanMs: 60_000, bitiyor: false }, t)).toBe('TRIAL 1:00');
+});
+
+describe('çip adı kademeden (sunucunun keyboards[].name\'i değil)', () => {
+  const t0 = Date.parse('2026-10-15T08:12:00.000Z');
+  it.each([
+    ['ancient', 'Ancient'], ['legendary', 'Legendary'], ['paragon', 'Paragon'],
+    ['ancient-legendary', 'Ancient Legendary'], ['pal', 'Primal Ancient Legendary'],
+  ])('%s → %s (terminal BANTLAR = iOS SKKlavyeMerdiveni)', (tier, ad) => {
+    expect(kademeAdi(tier)).toBe(ad);
+  });
+  it('sunucu adı farklı olsa da çip kademe adını yazar', () => {
+    const tr = coz(JSON.parse(JSON.stringify(vektor.gorunum[1].trial)))!;
+    tr.keyboards = tr.keyboards.map(k => ({ ...k, name: 'Satoshi\'s Keyboard Ancient +3' }));
+    const c = ustBarCipi(denemeGorunumu(tr, t0), tr)!;
+    expect(c.ad).toBe('Ancient');
+  });
+  it('bilinmeyen kademe → ham tier (uydurma ad yok)', () => {
+    expect(kademeAdi('mythic')).toBe('mythic');
   });
 });

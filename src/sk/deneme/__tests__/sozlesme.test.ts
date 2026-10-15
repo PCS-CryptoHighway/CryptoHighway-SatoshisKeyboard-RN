@@ -84,7 +84,7 @@ describe('G5 trial null / 404 / offline → çip yok (GUIDE)', () => {
   const simdi = Date.parse('2026-10-15T08:12:00.000Z');
   const hazir = (trial: unknown) => ({ hal: { tur: 'hazir' as const, veri: yolDurumuCoz(yol(trial))! }, okunduguAnMs: simdi });
   it('canlı trial → çip', () => {
-    expect(ustBarDenemesi(hazir(ornek()), simdi)).toMatchObject({ tier: 'ancient', ad: 'Ancient +0', bitiyor: false });
+    expect(ustBarDenemesi(hazir(ornek()), simdi)).toMatchObject({ tier: 'ancient', ad: 'Ancient', bitiyor: false });
   });
   it('trial null → yok', () => expect(ustBarDenemesi(hazir(null), simdi)).toBeNull());
   it('alan yok → yok', () => expect(ustBarDenemesi(hazir(undefined), simdi)).toBeNull());

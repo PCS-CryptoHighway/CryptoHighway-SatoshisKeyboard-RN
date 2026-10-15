@@ -50,19 +50,19 @@ describe('çip', () => {
     mockDil = 'tr';
     expect(metin(ciz(undefined))).not.toBe('');
   });
-  it('canlı → TRIAL 18:00 · ANCIENT +0 (rozet rolü büyük harf)', () => {
-    expect(metin(ciz(kaynak(canli())))).toBe('TRIAL 18:00 · ANCIENT +0');
+  it('canlı → TRIAL 18:00 · ANCIENT (kademe adı; rozet rolü büyük harf)', () => {
+    expect(metin(ciz(kaynak(canli())))).toBe('TRIAL 18:00 · ANCIENT');
   });
   it('son 30 sn → TRIAL ENDS', () => {
     expect(metin(ciz(kaynak(canli()), Date.parse('2026-10-15T08:29:45.000Z')))).toMatch(/^TRIAL ENDS 0:15 · /);
   });
-  it('TR: DENEME (web appbar TR; KARAR 81 onaysız)', () => {
+  it('TR: DENEME + kademe adı (ANCIENT, noktalı İ yok; web appbar TR; KARAR 81 onaysız)', () => {
     mockDil = 'tr';
-    expect(metin(ciz(kaynak(canli())))).toBe('DENEME 18:00 · ANCIENT +0');
+    expect(metin(ciz(kaynak(canli())))).toBe('DENEME 18:00 · ANCIENT');
   });
   it('G7 −90 sn kayma: cihaz 90 sn ileri okunsa da kalan sunucu saatiyle', () => {
     const okunan = simdi + 90_000;
-    expect(metin(ciz(kaynak(canli(), '2026-10-15T08:12:00.000Z', okunan), okunan))).toBe('TRIAL 18:00 · ANCIENT +0');
+    expect(metin(ciz(kaynak(canli(), '2026-10-15T08:12:00.000Z', okunan), okunan))).toBe('TRIAL 18:00 · ANCIENT');
   });
   it('rol rozet', () => {
     const r = ciz(kaynak(canli()));
