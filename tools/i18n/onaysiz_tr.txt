@@ -59,3 +59,10 @@
 # successDesc · errorDesc · loading yeni; noItemsBackend KARAR 102 (API adı çıktı, EN de değişti); item_stats Türkçe harf. Onay başka göz.
 # Onay 23 (2026-10-15, DENETIM-TR-ONAY-23-RN-2026-10-15, başka göz): 13/13 ONAY (ek 7 rehber 2 + Blok 283 11) → silindi
 # (onaysiz_272 BEKLENEN_272 boş, aynı commit). Defter 0 satır.
+# Blok 283 ek 10 (onay 23 §D-1, orkestra KARARI, KARAR 102): Reforge stat etiketleri — Server item.blueprint.ts translationKey
+# kümesi RN item_stats'a. iOS stat.* bayt bayt 4 (aps_bonus · omegatsu_multiplier · fire_stacks · combo_damage) deftere girmez;
+# iOS stat.* karşılığı olmayan 3 aşağıda: refine_cap yeni ("… Tavanı" kalıbı) · leverage_multiplier ← iOS "Leverage" = "Kaldıraç"
+# (stat.* değil) · phase_multiplier_bonus yeni (RN «Omegatsu Fazı» + "… Bonusu" kalıbı). Onay başka göz.
+item_stats.refine_cap	"Reforge Seviye Tavanı"
+item_stats.leverage_multiplier	"Kaldıraç"
+item_stats.phase_multiplier_bonus	"Faz Çarpanı Bonusu"

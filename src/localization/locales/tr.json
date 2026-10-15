@@ -1460,7 +1460,14 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Çarpanı",
     "cps_limit": "CPS Limiti",
-    "usd_multiplier": "Gold Bonusu"
+    "usd_multiplier": "Gold Bonusu",
+    "aps_bonus": "APS Bonus Tavanı",
+    "omegatsu_multiplier": "Omegatsu Çarpanı",
+    "fire_stacks": "Fire Yığın Tavanı",
+    "combo_damage": "Kombo Hasar Bonusu",
+    "refine_cap": "Reforge Seviye Tavanı",
+    "leverage_multiplier": "Kaldıraç",
+    "phase_multiplier_bonus": "Faz Çarpanı Bonusu"
   },
   "item_status": {
     "usd_multiplier": "Gold Bonusu"

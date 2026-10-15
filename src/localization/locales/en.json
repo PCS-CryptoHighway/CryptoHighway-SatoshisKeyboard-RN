@@ -1460,7 +1460,14 @@
   "item_stats": {
     "mugetsu_multiplier": "Mugetsu Multiplier",
     "cps_limit": "CPS Limit",
-    "usd_multiplier": "Gold Bonus"
+    "usd_multiplier": "Gold Bonus",
+    "aps_bonus": "APS Bonus Limit",
+    "omegatsu_multiplier": "Omegatsu Multiplier",
+    "fire_stacks": "Fire Stack Limit",
+    "combo_damage": "Combo Damage Bonus",
+    "refine_cap": "Reforge Level Limit",
+    "leverage_multiplier": "Leverage",
+    "phase_multiplier_bonus": "Phase Multiplier Bonus"
   },
   "item_status": {
     "usd_multiplier": "Gold Bonus"
