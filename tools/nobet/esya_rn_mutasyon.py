@@ -165,6 +165,15 @@ M = [
     ("M102 defter onay 30 DÜZELT satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
      "\nlfa.classic.info.fireTitle\t", "\nlfa.classic.info.SILINDI\t"),
     ("M107 Classic başlığı kısa ada döner (onay 30 #2)", LE, "\"fireTitle\": \"🔥 Fire Master\"", "\"fireTitle\": \"🔥 Fire\""),
+    # Blok 299 eki (KARAR 105 e · Denetim 33 §E-1): rehber «Refine Master» boşluklu
+    ("M108 TR rehber bitişik RefineMaster döner", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Her basamağı Refine Master açar\"", "\"Her basamağı RefineMaster açar\""),
+    ("M109 EN rehber bitişik RefineMaster döner", "src/sk/ekranlar/rehber/dil/en.json",
+     "\"Refine Master gates every rung\"", "\"RefineMaster gates every rung\""),
+    ("M110 TR rehber büyük harf REFINEMASTER", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Bunların hepsinden önce: Refine Master\"", "\"Bunların hepsinden önce: REFINEMASTER\""),
+    ("M111 defter 299 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
+     "\nsrc/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title\t", "\nsrc/sk/ekranlar/rehber/dil/tr.json:SILINDI\t"),
 ]
 
 
