@@ -15,6 +15,7 @@
  * K4 cihaz bitti ∧ sunucu completed:false → tek complete (açılış garantisi)
  * K5 (T2b) garanti complete'ten ÖNCE son vuruşu (`arcade-result`) yollar ve BEKLER (web 247 sırası)
  * K6 (T2b) probe yalıtımı: probe açıkken oturum olsa da hiçbir kayıt yazılmaz (iOS `uid != nil && !probe`)
+ * K7 (KARAR 16, Server D6) cihaz işareti uyanışı BİTİREN uid'i saklar; garanti yalnız o uid'de koşar
  */
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -38,6 +39,11 @@ const { hesapKaydi, uyanisKapisiAcik } = kayit;
 const m = api as jest.Mocked<typeof api>;
 
 const oturum = (u: string | null) => m.uid.mockImplementation(() => u);
+/** Bu cihazda uyanışı `u` bitirdi: eski işaret (kapı) + bitiren uid (garanti, K7). */
+const cihazBitir = async (u: string | null) => {
+  await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+  if (u) await AsyncStorage.setItem(kayit.CIHAZ_UID_ANAHTARI ?? 'sk_uyanis_uid', u);
+};
 const sayac = () => ({
   beat: m.vurusGonder.mock.calls.length,
   complete: m.tamamlaGonder.mock.calls.length,
@@ -81,7 +87,7 @@ describe('K1 YAYINDA=false + oturum → beat ve complete gider', () => {
 
 describe('K2 oturum yok → hiçbir şey gitmez', () => {
   it('vuruş, bitiş ve açılış garantisi ağa çıkmaz', async () => {
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     hesapKaydi.vurusYaz('intro');
     hesapKaydi.tamamlaYaz();
     await kayit.bitisiGarantile();
@@ -134,7 +140,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
 
   it('açılış (acilisKaydi) kaybolan bitişi bir kez yeniden yollar', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     sunucu({ completed: false, lastBeat: 'arcade-result' });
     await kayit.acilisKaydi();
     expect(sayac()).toEqual({ beat: 1, complete: 1, oku: 1 });
@@ -145,7 +151,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
 
   it('sunucu zaten bitti diyorsa complete gitmez', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     sunucu({ completed: true, lastBeat: 'arcade-result' });
     await kayit.bitisiGarantile();
     expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
@@ -160,7 +166,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
 
   it('sunucu okunamadıysa (hata) complete gitmez — okunamadı ≠ bitmedi', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     sunucu(null);
     await kayit.bitisiGarantile();
     expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
@@ -168,7 +174,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
 
   it('okuma sırasında oturum değiştiyse öteki hesaba complete yazılmaz', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     m.onboardingOku.mockImplementation(async () => {
       oturum('u2');
       return { veri: { completed: false, lastBeat: 'arcade-result' } };
@@ -180,7 +186,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
   it('YAYINDA=false iken de çalışır (kapıdan bağımsız)', async () => {
     expect(YAYINDA).toBe(false);
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     sunucu({ completed: false, lastBeat: 'arcade-result' });
     await kayit.bitisiGarantile();
     expect(sayac().complete).toBe(1);
@@ -197,7 +203,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
 describe('K5 garanti: son vuruş complete\'ten önce, beklenerek (T2b, web 247 sırası)', () => {
   it('sıra: arcade-result beat → complete; beat bitmeden complete gitmez', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
     const sira: string[] = [];
     let beatBitir: () => void = () => {};
@@ -221,7 +227,7 @@ describe('K5 garanti: son vuruş complete\'ten önce, beklenerek (T2b, web 247 s
 
   it('beat beklenirken oturum değiştiyse complete yazılmaz', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
     m.vurusGonder.mockImplementation(async () => {
       oturum('u2');
@@ -233,7 +239,7 @@ describe('K5 garanti: son vuruş complete\'ten önce, beklenerek (T2b, web 247 s
 
   it('sunucu zaten bitti diyorsa beat de gitmez', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     m.onboardingOku.mockResolvedValue({ veri: { completed: true, lastBeat: 'arcade-result' } });
     await kayit.bitisiGarantile();
     expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
@@ -245,7 +251,7 @@ describe('K6 probe yalıtımı (T2b, iOS `uid != nil && !probe`)', () => {
 
   it('probe açıkken oturum olsa da vuruş, bitiş ve garanti yazılmaz', async () => {
     oturum('u1');
-    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    await cihazBitir('u1');
     m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
     kayit.uyanisProbu.ac('strike-offer');
     expect(kayit.uyanisProbu.baslangic()).toBe('strike-offer');
@@ -262,5 +268,52 @@ describe('K6 probe yalıtımı (T2b, iOS `uid != nil && !probe`)', () => {
     kayit.uyanisProbu.sifirla();
     hesapKaydi.vurusYaz('prompt');
     expect(m.vurusGonder.mock.calls).toEqual([['prompt']]);
+  });
+});
+
+describe('K7 garanti yalnız uyanışı bitiren hesapta (KARAR 16 · Server D6)', () => {
+  const sunucuBitmedi = () => m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
+
+  it('anahtar adı (iOS ikiziyle aynı)', () => {
+    expect(kayit.CIHAZ_UID_ANAHTARI).toBe('sk_uyanis_uid');
+  });
+
+  it('başka hesap (ikinci uid) → hiçbir istek yok', async () => {
+    oturum('u2');
+    await cihazBitir('u1');
+    sunucuBitmedi();
+    expect(await kayit.bitisiGarantile()).toBe(false);
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 0 });
+  });
+
+  it('aynı hesap → beat + complete', async () => {
+    oturum('u1');
+    await cihazBitir('u1');
+    sunucuBitmedi();
+    expect(await kayit.bitisiGarantile()).toBe(true);
+    expect(sayac()).toEqual({ beat: 1, complete: 1, oku: 1 });
+  });
+
+  it('eski kurulum: işaret var, saklı uid yok → garanti koşmaz (bilinçli dar kayıp)', async () => {
+    oturum('u1');
+    await cihazBitir(null);
+    sunucuBitmedi();
+    expect(await kayit.bitisiGarantile()).toBe(false);
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 0 });
+  });
+
+  it('uyanisKaydi.tamamla bitiren uid\'i yazar; kapı işareti de aynen yazılır', async () => {
+    oturum('u1');
+    kayit.uyanisKaydi.tamamla(true);
+    await new Promise(r => setTimeout(r, 0));
+    expect(await AsyncStorage.getItem(CIHAZ_ANAHTARI)).toBe('true');
+    expect(await AsyncStorage.getItem('sk_uyanis_uid')).toBe('u1');
+  });
+
+  it('oturumsuz bitiş uid yazmaz (işaret yine yazılır)', async () => {
+    kayit.uyanisKaydi.tamamla(true);
+    await new Promise(r => setTimeout(r, 0));
+    expect(await AsyncStorage.getItem(CIHAZ_ANAHTARI)).toBe('true');
+    expect(await AsyncStorage.getItem('sk_uyanis_uid')).toBeNull();
   });
 });
