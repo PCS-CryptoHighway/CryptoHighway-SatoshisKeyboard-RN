@@ -4,7 +4,7 @@
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
-  `nobet` = `tools/nobet/tahta_serit.py` (iOS 792aa12e + Server 220571a1 + RN; RN Blok 179, önce iOS 93907ef7 + Server 4636f503)
+  `nobet` = `tools/nobet/tahta_serit.py` (iOS 2fc7dabd + Server 02904ccb + RN; RN Blok 214, önce 179 iOS 792aa12e + Server 220571a1 · iOS 93907ef7 + Server 4636f503)
   `jest`  = `src/sk/tahta`
 Dosya her durumda geri yazılır.
 """

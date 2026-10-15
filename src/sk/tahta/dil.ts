@@ -1,8 +1,8 @@
 /**
  * BOARDS dili — düz anahtar tablosu (Blok 110).
  *
- * `dil/{en,tr}.json` Server i18n evinden (Blok 179 Server 180 220571a1 ← Blok 127 da66ca27 `boards` +
- * `kesimKayit`; önce Blok 104 4636f503) ÜRETİLİR (`dil/uret.mjs`; `--dogrula` iOS 792aa12e (önce 93907ef7) ile de
+ * `dil/{en,tr}.json` Server i18n evinden (Blok 214 Server 206 02904ccb · Blok 179 Server 180 220571a1 ← Blok 127 da66ca27 `boards` +
+ * `kesimKayit`; önce Blok 104 4636f503) ÜRETİLİR (`dil/uret.mjs`; `--dogrula` iOS 2fc7dabd (önce 792aa12e · 93907ef7) ile de
  * bayt bayt ölçer, nöbet `tools/nobet/tahta_serit.py` B6). Anahtar adları
  * iOS'unkiyle aynı. Dil seçimi SK kabuğununki (`skDil()` = i18next).
  * Ortak üç kaynak burada DEĞİL: `sk.m3.durum.*` + `sk.cekmece.boards` kabuk

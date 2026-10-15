@@ -8,6 +8,7 @@
  *     `boards:kulvar.play` "Kripto piyasası" + `boards:sirada` "{{p1}} SIRALANDI", KARAR 81 c onayı)
  *   · iOS 93907ef7 (`IOS-ayna-104`): aynı 56 anahtarın `Localizable.strings` satırı — `--dogrula`
  *     tablonun iOS ile de bayt bayt eş olduğunu ölçer.
+ *   · RN Blok 214: pin Server 206 02904ccb · iOS 212 2fc7dabd (TR okuma 4, KARAR 91).
  *   · RN Blok 179: pin Server 180 220571a1 (Server 166 `puan_one/_other`) · iOS 185 792aa12e (iOS 178
  *     `Localizable.stringsdict` `sk.boards.puan`). ÇOĞUL SÖZLEŞMESİ (iOS 178 = Server): Server `K_one` ·
  *     `K_other` → tabloda `K` = `other` (iOS `.strings` satırı) + `K#one` · `K#other` (iOS stringsdict
@@ -33,8 +34,8 @@ const MASA = resolve(KOK, '..');
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). */
 export const KAYNAK = {
   // Pin'li kaynak; kök + ref dilim env'iyle ezilebilir (`tahta_serit.py` ile aynı adlar, Blok 162).
-  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: process.env.SK_TAHTA_SERVER_REF || '220571a1' },
-  ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: process.env.SK_TAHTA_IOS_REF || '792aa12e' },
+  server: { repo: process.env.SK_TAHTA_SERVER_KOK ? resolve(KOK, process.env.SK_TAHTA_SERVER_KOK) : resolve(MASA, 'Server'), ref: process.env.SK_TAHTA_SERVER_REF || '02904ccb' },
+  ios: { repo: process.env.SK_TAHTA_IOS_KOK ? resolve(KOK, process.env.SK_TAHTA_IOS_KOK) : resolve(MASA, 'IOS'), ref: process.env.SK_TAHTA_IOS_REF || '2fc7dabd' },
 };
 /**
  * iOS GECİKMESİ (Blok 133, kendiliğinden kapanır): Server 127 iki TR satırını değiştirdi, iOS aynası

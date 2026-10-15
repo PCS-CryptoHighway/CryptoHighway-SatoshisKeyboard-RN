@@ -45,9 +45,9 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul
 AD = "tahta_serit"
 MASA = os.path.dirname(KOK)
 IOS_KOK = os.environ.get("SK_TAHTA_IOS_KOK") or os.path.join(MASA, "IOS")
-IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "792aa12e"  # RN Blok 179 (önce 93907ef7)
+IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "2fc7dabd"  # RN Blok 214 (önce 179 792aa12e · 93907ef7)
 SRV_KOK = os.environ.get("SK_TAHTA_SERVER_KOK") or os.path.join(MASA, "Server")
-SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "220571a1"  # RN Blok 179 (önce da66ca27)
+SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "02904ccb"  # RN Blok 214 (önce 179 220571a1 · da66ca27)
 
 IOS_TAHTA_SERVIS = "CryptoHighway/SK/Servis/SKKulvarTahtasiServisi.swift"
 IOS_KESIM_SERVIS = "CryptoHighway/SK/Servis/SKKesimKayitlariServisi.swift"
