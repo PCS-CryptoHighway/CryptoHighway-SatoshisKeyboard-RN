@@ -120,3 +120,74 @@ describe('tüketiciler', () => {
     expect(rehberBuyuk('Laser Focus Again')).toBe('LASER FOCUS AGAIN');
   });
 });
+
+// KARAR 110 (e) eki (RN Blok 324): karışık Türkçe cümlede İngilizce kalan söz
+// (KARAR 57 "İngilizce kalanlar" + KARAR 105 Server katalog adları) KELİME
+// düzeyinde yerelsiz büyür; Türkçe sözler Türkçe kuralla. Liste tek kaynak:
+// `src/sk/harf/ingilizce-sozler.json` (`tools/nobet/ingilizce_soz.py --yaz`).
+describe('İngilizce kalan söz kelime düzeyinde (KARAR 110 e eki)', () => {
+  it('«🔥 FIRE YIĞINI» — FİRE değil, YIĞINI Türkçe', () => {
+    dil.language = 'tr';
+    expect(buyukHarfDilde('🔥 Fire yığını', 'tr')).toBe('🔥 FIRE YIĞINI');
+    expect(buyukHarf('Fire yığını', 'dil')).toBe('FIRE YIĞINI');
+    expect(buyukHarfDilde('fire yığını', 'tr')).toBe('FIRE YIĞINI');
+  });
+  it('katalog adı + Türkçe ek (kesmeyle) · kademe adı · Türkçe söz İ alır', () => {
+    expect(buyukHarfDilde("Omegatsu Master'ın zinciri", 'tr')).toBe("OMEGATSU MASTER'IN ZİNCİRİ");
+    expect(buyukHarfDilde('Primal Ancient Legendary sahibi', 'tr')).toBe('PRIMAL ANCIENT LEGENDARY SAHİBİ');
+    expect(buyukHarfDilde('Boost Scroll ile Refine Master', 'tr')).toBe('BOOST SCROLL İLE REFINE MASTER');
+    expect(buyukHarfDilde('Daily Streak serin: ilk gün', 'tr')).toBe('DAILY STREAK SERİN: İLK GÜN');
+  });
+  it('söz sınırı: listede olmayan Türkçe söz Türkçe büyür (ek kesmesiz yapışırsa söz değildir)', () => {
+    expect(buyukHarfDilde('Fireyi', 'tr')).toBe('FİREYİ');
+    expect(buyukHarfDilde('terminal limiti', 'tr')).toBe('TERMİNAL LİMİTİ');
+  });
+  it('EN değişmez; çarpan x kuralı aynen', () => {
+    expect(buyukHarfDilde('fire stacks', 'en')).toBe('FIRE STACKS');
+    expect(buyukHarfDilde('Fire yığını 2,5x', 'tr')).toBe('FIRE YIĞINI 2,5x');
+  });
+  it('listenin her sözü TR büyütmede yerelsiz (tek kaynak)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const liste: string[] = require('../ingilizce-sozler.json');
+    expect(liste.length).toBeGreaterThan(50);
+    const sapan = liste.filter(s => buyukHarfDilde(s, 'tr') !== s.toUpperCase());
+    expect(sapan).toEqual([]);
+  });
+  it('her TR katalog metni büyütülünce İngilizce sözde noktalı İ 0', () => {
+    /* eslint-disable @typescript-eslint/no-var-requires */
+    const fs = require('fs');
+    const path = require('path');
+    const liste = new Set<string>(require('../ingilizce-sozler.json'));
+    /* eslint-enable @typescript-eslint/no-var-requires */
+    const kok = path.resolve(__dirname, '../../..');
+    const dosyalar: string[] = [];
+    const gez = (d: string) => {
+      for (const ad of fs.readdirSync(d)) {
+        const p = path.join(d, ad);
+        if (fs.statSync(p).isDirectory()) { if (ad !== '__tests__' && ad !== 'node_modules') gez(p); }
+        else if (/(^|[/.])tr\.json$/.test(ad) || (p.includes(`${path.sep}icerik-tr${path.sep}`) && ad.endsWith('.json'))) dosyalar.push(p);
+      }
+    };
+    gez(kok);
+    const metinler: string[] = [];
+    const topla = (o: unknown) => {
+      if (typeof o === 'string') metinler.push(o);
+      else if (o && typeof o === 'object') Object.values(o).forEach(topla);
+    };
+    dosyalar.forEach(p => topla(JSON.parse(fs.readFileSync(p, 'utf8'))));
+    expect(dosyalar.length).toBeGreaterThan(20);
+    expect(metinler.length).toBeGreaterThan(3000);
+    const isabet: string[] = [];
+    let ingilizceSoz = 0;
+    for (const m of metinler) {
+      for (const s of buyukHarfDilde(m, 'tr').match(/\p{L}+/gu) ?? []) {
+        const duz = s.replace(/İ/g, 'I').toLowerCase();
+        if (!liste.has(duz)) continue;
+        ingilizceSoz += 1;
+        if (s.includes('İ')) isabet.push(s);
+      }
+    }
+    expect(ingilizceSoz).toBeGreaterThan(200); // vakum değil: TR kataloglarında İngilizce söz gerçekten var
+    expect(isabet).toEqual([]);
+  });
+});

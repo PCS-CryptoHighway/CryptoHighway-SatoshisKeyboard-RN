@@ -49,6 +49,7 @@ NOBETLER=(
   "tools/nobet/sifir_yasasi.py"
   "tools/nobet/okunamaz_sifir.py"
   "tools/nobet/tr_bicim.py"
+  "tools/nobet/ingilizce_soz.py"
   "tools/nobet/tahta_sekme.py"
   "tools/nobet/sk_streak.py"
   "tools/nobet/tr_yaratici.py"

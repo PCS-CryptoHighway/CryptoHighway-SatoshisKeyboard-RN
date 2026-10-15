@@ -142,7 +142,8 @@ describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () =
   it('TR', async () => {
     await dil('tr');
     const m = metinler(await ciz(<LFAScreen />));
-    expect(m).toContain('🔥 FİRE YIĞINI');
+    expect(m).toContain('🔥 FIRE YIĞINI'); // İngilizce söz yerelsiz, Türkçe söz Türkçe kuralla (KARAR 110 e eki)
+    expect(m.join('\n')).not.toMatch(/FİRE/);
     expect(m).toEqual(expect.arrayContaining(['KOMBO', 'YUVA 1'])); // TR katalog metni uygulama diliyle büyür (KARAR 110 e)
     expect(m.join('\n')).toMatch(/Zincir pencereleri/i);
     expect(m.join('\n')).not.toMatch(/P1X|Oto Sıfırlama/);
