@@ -101,11 +101,13 @@ KUNYE_CAPA = {
 GOVDE_IDDIA = {  # anahtar → (EN zorunlu parçalar, TR zorunlu parçalar)
     "lfa.classic.info.cpsMasterBody": (["Bonus damage equal to your APS", "ceiling"],
                                        ["APS'in kadar bonus hasar — tavan", "seviye"]),
-    "lfa.classic.info.fireBody": (["Fire Master", "ten APS feeds one stack", "100 seconds"],
-                                  ["Fire Master", "on APS bir yığın besler", "100 saniye"]),
-    "lfa.classic.info.mugetsuBody": (["Omegatsu", "multiplies your chain", "at least 1x"],
-                                     ["Omegatsu", "zincirin", "en az 1x"]),
-    "lfa.mini.info.cpsBody": (["the Fire Master item"], ["Fire Master eşyası"]),
+    # Onay 35: 100 sn ilk yığından (dokunuş yenilemez; `lfa.redis.ts` ilk yığın damgası) · skor fazdaki çiğ dokunuş, çarpansız.
+    "lfa.classic.info.fireBody": (["Fire Master", "ten APS feeds one stack", "100 seconds after the first stack"],
+                                  ["Fire Master", "on APS bir yığın besler", "ilk yığından 100 saniye"]),
+    "lfa.classic.info.mugetsuBody": (["Omegatsu", "multiplies your chain", "at least 1x", "raw taps"],
+                                     ["Omegatsu", "zincirin", "en az 1x", "çiğ dokunuş"]),
+    "lfa.mini.info.cpsBody": (["the Fire Master item", "100 seconds after the first stack"],
+                              ["Fire Master eşyası", "ilk yığından 100 saniye"]),
 }
 KISA_FIRE = re.compile(r"\bthe Fire item\b|(?<!Master )\bFire eşyası")
 SABIT_ROZET_ADI = re.compile(r"Ultimate Master Paragon")

@@ -113,6 +113,13 @@ M = [
     ("M26 TR Fire gövdesi on APS kuralını düşürür", LT, "on APS bir yığın besler", "saniyede 10 eylem bir yığın", N),
     ("M27 EN Omegatsu gövdesi en az 1x'i düşürür", LE, "by the item's level (at least 1x)", "by the item's level", N),
     ("M28 Mini gövde kısa ada döner", LT, "Fire Master eşyası kuşanılıysa", "Fire eşyası kuşanılıysa", N),
+    # Onay 35: eski yanlış iddialar geri gelirse 🔴
+    ("M29 TR Fire gövdesi 'dokunuş olmazsa söner'e döner", LT,
+     "Yığınlar ilk yığından 100 saniye sonra söner; Ultimate hepsini tüketir.\",",
+     "Yığın 100 saniye dokunuş olmazsa söner.\",", N),
+    ("M30 TR Omegatsu gövdesi sıra vaadine döner", LT,
+     "Liderlik tablosu skoru fazdaki çiğ dokunuş sayısıdır; çarpan onu oynatmaz.",
+     "Daha yüksek skor seni daha iyi bir liderlik tablosu sırasına çıkarır.", N),
     ("C1 kontrol: yorum sözcüğü", KAT,
      "/** Kanal satırı oyuncunun dilinde:", "/** Kanal satırı oyuncunun DİLİNDE:", ()),
     ("C2 kontrol: süs sırası", KAT,
