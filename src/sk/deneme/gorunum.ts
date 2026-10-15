@@ -12,7 +12,7 @@
  */
 import type { DenemeDurumu, DenemeKlavyesi } from '../../services/skIlerleme/skIlerleme.service';
 
-/** Web `DEMO.trial.endWarnMs` — son 30 sn çip "TRIAL ENDS". */
+/** Web sk-core `trial.endWarnMs` (30 000) — son 30 sn çip "TRIAL ENDS". */
 export const BITIYOR_MS = 30_000;
 
 export type DenemeFaz = 'yok' | 'canli' | 'bitiyor' | 'bitti' | 'replay';

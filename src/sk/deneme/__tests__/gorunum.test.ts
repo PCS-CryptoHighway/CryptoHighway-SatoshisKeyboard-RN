@@ -38,7 +38,7 @@ describe('vektör (iOS 267 ile ortak)', () => {
     expect(vektor.gorunum.length).toBeGreaterThanOrEqual(6);
     expect(vektor.saat.length).toBeGreaterThanOrEqual(2);
   });
-  it('BITIYOR_MS = web DEMO.trial.endWarnMs (30 sn)', () => {
+  it('BITIYOR_MS = web sk-core trial.endWarnMs (30 sn)', () => {
     expect(BITIYOR_MS).toBe(30_000);
   });
 });

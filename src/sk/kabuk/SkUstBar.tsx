@@ -69,7 +69,7 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
       <View style={styles.seritKabi}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.serit}>
           {/* Blok 268: sunucu denemesi koşarken aynı yerde TRIAL saati; aksi hâlde GUIDE (bugünkü gibi). */}
-          <SkRehberCipi deneme={ozet.deneme} onPress={() => git('tutorials')} />
+          <SkRehberCipi deneme={ozet.deneme} onPress={() => { his(); git('tutorials'); }} />
           <Deger metin={ozet.para} renk={r.vurgu} onPress={() => git('wallet')} />
           <Deger metin={ozet.gold} etiket={skT('sk.birim.gold', 'gold')} renk={r.metin} onPress={() => git('wallet')} />
           <Deger metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />

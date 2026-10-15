@@ -9,7 +9,6 @@ import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-nat
 import { SkYazi } from '../kabuk/SkYazi';
 import { OLCU, rdl } from '../kabuk/tema';
 import { skT } from '../kabuk/dil';
-import { his } from '../kabuk/his';
 import { cipMetni } from './gorunum';
 import { denemeT } from './dil';
 import { ustBarDenemesi, type DenemeYolKaynagi } from './useDenemeYolu';
@@ -40,7 +39,7 @@ export const SkRehberCipi: React.FC<Props> = ({ deneme, onPress, simdiMs, style 
       testID="sk-rehber-cipi"
       accessibilityRole="button"
       accessibilityLabel={cip ? denemeT('sk.bar.trial.aria', 'Your first 30 minutes') : undefined}
-      onPress={() => { his(); onPress(); }}
+      onPress={onPress}
       style={[styles.rehber, style, { borderColor: cip ? renk : r.cizgi }]}
     >
       <SkYazi rol="rozet" renk={renk} mono={cip != null} tekSatir>
