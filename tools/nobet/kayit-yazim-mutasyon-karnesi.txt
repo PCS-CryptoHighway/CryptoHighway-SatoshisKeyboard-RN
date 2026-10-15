@@ -1,0 +1,20 @@
+taban: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0} tsc 0
+++ V1 vuruş: eski koşul (önbellek bilinmiyor → çık): öldü {'K1': 1}
+++ V2 bitiş: eski koşul (bilinmiyor ∨ önbellek yok → çık): öldü {'K1': 1}
+++ V3 vuruş: oturum koşulu kalkar: öldü {'K2': 1}
+++ V4 bitiş: oturum koşulu kalkar: öldü {'K2': 1}
+++ G1 açılış garantisi çağrısı silinir (acilisKaydi): öldü {'K4': 1}
+++ G2 App.tsx açılış çağrısı silinir: öldü {'K4': 1}
+++ G3 garanti hesap başına bir kez değil: öldü {'K4': 1}
+++ G4 cihaz işareti okunmaz: öldü {'K4': 1}
+++ G5 okunamadı = bitmedi sayılır: öldü {'K4': 1}
+++ G6 oturum değişimi denetlenmez: öldü {'K4': 1}
+++ G7 garanti oturumsuz da okur: öldü {'K2': 1}
+++ K1m kapı uid'ye bağlanır: öldü {'K3': 1}
+++ K2m vuruş bilinmiyor önbelleği basladi yapar: öldü {'K3': 1}
+++ K3m bitiş bilinmiyor önbelleği bitti yapar: öldü {'K3': 1}
+++ K4m önbellek başka hesabınkini sayar: öldü {'K3': 1}
+ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0}
+ok C2 kontrol: kanıt satırı isteğin ardından: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0}
+geri alma tabanı: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0}
+SONUÇ: öldü 15 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
