@@ -1038,7 +1038,7 @@
         "offlineTitle": "💾 Offline Earnings",
         "offlineBody": "When you leave the game, the automatic earnings of your CPS lasers continue. Up to 8 hours of offline earnings accumulate. When you open the app, offline combo is added automatically.",
         "storeTitle": "📊 Saved on this device",
-        "storeBody": "This game is saved on this device — your combo, lasers and items are kept even if the app is closed. It is separate from LFA Mini and LFA Classic; their progress is independent."
+        "storeBody": "This game is saved on this device — your combo and lasers are kept even if the app is closed. Your items live in your LFA slots on the server. The game is separate from LFA Mini and LFA Classic; their progress is independent."
       },
       "title": "LFA Laser Game",
       "yield": {

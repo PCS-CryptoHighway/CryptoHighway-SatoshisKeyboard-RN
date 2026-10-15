@@ -4,18 +4,12 @@ katmanı (Laser Verimi kartı): kart sözleri iOS 0a89b667 `tr.lproj` `lfa.laser
 `goalBody`/`overloadBody` «sanal $ yalnız sunucunun … LFA Ultimate» iddiası «yalnız sunucudan: LFA Ultimate ve Laser Verimi»ne.
 RN-yerli (`locales/tr.json`). Onay başka göz (KARAR 81 c): satırı defterden silerken bu kümeden de AYNI commit'te çıkarır.
 """
+# Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15, başka göz): 12 ONAY → çıktı (onaylı metin laser_hasat N5 ONAY_340'ta
+# çivili). #13 yieldBody DÜZELT («offline» → «çevrimdışı», A-2) yeni metinle kalır. Onay 51 §B (defter dışı, aynı ekran): storeBody
+# «eşyalar korunur» → eşyalar sunucuda (KARAR 106/111; EN de) · offlineTitle «Offline» → «Çevrimdışı» (A-2, KARAR 57/58) — yazan 340,
+# onay 52+ başka göz.
 BEKLENEN_340 = frozenset({
-    "lfa.laser.yield.title",
-    "lfa.laser.yield.claim",
-    "lfa.laser.yield.rate",
-    "lfa.laser.yield.statusReady",
-    "lfa.laser.yield.statusNone",
-    "lfa.laser.yield.capped",
-    "lfa.laser.yield.offlineHours",
-    "lfa.laser.yield.earned",
-    "lfa.laser.yield.hours",
-    "lfa.laser.info.yieldTitle",
     "lfa.laser.info.yieldBody",
-    "lfa.laser.info.goalBody",
-    "lfa.laser.info.overloadBody",
+    "lfa.laser.info.storeBody",
+    "lfa.laser.info.offlineTitle",
 })

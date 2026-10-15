@@ -1058,7 +1058,7 @@
         "goalTitle": "🎯 Amaç",
         "goalBody": "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucudan gelir: LFA Ultimate ve üstteki Laser Verimi kartı.",
         "yieldTitle": "📡 Laser Verimi — Sunucu Hasadı",
-        "yieldBody": "Üstteki Laser Verimi kartı sunucunun hasadıdır: sen yokken kartta yazan oranla ve kartta yazan saate kadar dolar, topladığında cüzdanına sanal $ öder. Aşağıdaki lazer oyunu bu cihazda yaşar; offline kombosu oyunun kendi sayımıdır.",
+        "yieldBody": "Üstteki Laser Verimi kartı sunucunun hasadıdır: sen yokken kartta yazan oranla ve kartta yazan saate kadar dolar, topladığında cüzdanına sanal $ öder. Aşağıdaki lazer oyunu bu cihazda yaşar; çevrimdışı kombosu oyunun kendi sayımıdır.",
         "tapTitle": "👆 TAP — Elle Dokunuş",
         "tapBody": "Ortadaki \"THE CORE\" bileşenine her dokunduğunda kombo sayacın CPT (vuruş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Dokunduğun yerde uçan rakamlar görünür.",
         "cpsTitle": "🔄 CPS — Otomatik Kombo",
@@ -1071,10 +1071,10 @@
         "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
         "loadoutTitle": "🎒 LOADOUT — Eşya Yuvaları",
         "loadoutBody": "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
-        "offlineTitle": "💾 Offline Kazanç",
-        "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir.",
+        "offlineTitle": "💾 Çevrimdışı Kazanç",
+        "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat çevrimdışı kazanç birikir. Uygulamayı açtığında çevrimdışı kombo otomatik olarak eklenir.",
         "storeTitle": "📊 Bu cihazda saklanır",
-        "storeBody": "Bu oyun bu cihazda saklanır — uygulama kapatılsa bile kombo, lazerler ve eşyalar korunur. LFA Mini ve LFA Classic'ten ayrıdır; ilerlemeleri bağımsızdır."
+        "storeBody": "Bu oyun bu cihazda saklanır — uygulama kapatılsa bile kombo ve lazerler korunur. Eşyaların sunucudaki LFA yuvalarındadır. Oyun LFA Mini ve LFA Classic'ten ayrıdır; ilerlemeleri bağımsızdır."
       },
       "title": "LFA Laser Game",
       "yield": {

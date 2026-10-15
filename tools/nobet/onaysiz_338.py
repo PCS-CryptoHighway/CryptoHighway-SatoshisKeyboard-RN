@@ -4,7 +4,8 @@ yok ya da başka) yerine yuvaların gerçeği (Server LFA yuvaları · LFA Class
 LOADOUT listesindeki kartında); `offlineBody` var olmayan Momentum bonusunun cümlesi çıktı. RN-yerli (`locales/tr.json`;
 iOS/Server/web'de eşi yok). Onay başka göz (KARAR 81 c): satırı defterden silerken bu kümeden de AYNI commit'te çıkarır.
 """
+# Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15, başka göz): #1 loadoutBody ONAY → çıktı (onaylı metin laser_hasat N5
+# ONAY_340'ta çivili). #2 offlineBody DÜZELT («offline» → «çevrimdışı», A-2) yeni metinle kalır (yazan 340 → onay 52+ başka göz).
 BEKLENEN_338 = frozenset({
-    "lfa.laser.info.loadoutBody",
     "lfa.laser.info.offlineBody",
 })

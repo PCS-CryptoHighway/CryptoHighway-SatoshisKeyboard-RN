@@ -21,6 +21,9 @@ her istemcide aynı kartla; (2) RN'nin cihaz-içi idle oyunu aynen kalır. İste
      `['wallet']`'ı tazeler; `canClaim` false → `SkOdulDuvari kaynak="lfa_laser"` + `SkHesapBaglaSheet`;
      403 `ACCOUNT_LINK_REQUIRED` bağlama sayfasını açar; yeni söz canlı dil (simulated/stale/bayat/demo 0).
   N5 RN-yerli yeni TR satırları (`onaysiz_340.BEKLENEN_340`) onaysız defterde tablo değeriyle bayt bayt.
+     Onay 51: onaylı 13 satır `ONAY_340` çivisinde tablo değeriyle bayt bayt.
+  N6 (onay 51 A-2 · §B) `lfa.laser.*` TR'de İngilizce «offline» 0 (söz «çevrimdışı»); `storeBody` EN+TR eşya
+     cümlesinde cihaz-kayıt iddiası (cihaz/device · korun/kept · saklan/saved) 0 ve cümle sunucuyu anar (KARAR 106/111).
 iOS okunamazsa ⚪ ölçülemedi (yeşil değil).
 """
 import json
@@ -59,6 +62,12 @@ IOS_ESI = {
 YENI_ONEK = ("lfa.laser.yield.", "lfa.laser.info.yield")
 CANLI_YASAK = re.compile(r"simulat|simülasyon|simüle|\bdemo\b|\bstale\b|bayat", re.I)
 ESKI_ULTIMATE = re.compile(r"only from LFA Ultimate|only from the server's LFA Ultimate|yalnız sunucunun (?:ödediği )?LFA Ultimate", re.I)
+# N6 (onay 51 A-2 · §B): Laser TR'de İngilizce «offline» 0; storeBody'de eşya cümlesi cihaz-kayıt iddiası taşımaz, sunucuyu anar.
+OFFLINE_TR = re.compile(r"\boffline\b", re.I)
+STORE_BODY = "lfa.laser.info.storeBody"
+ESYA = re.compile(r"eşya|\bitems?\b", re.I)
+CIHAZ_PERSIST = re.compile(r"cihaz|device|korun|saklan|\bkept\b|\bsaved\b|\bstored\b", re.I)
+SUNUCU = re.compile(r"sunucu|\bserver\b", re.I)
 
 
 def oku(yol):
@@ -195,6 +204,36 @@ if "'lfa_laser'" not in (oku(DUVAR) or ""):
     kirmizi.append(f"N4 {DUVAR}: kaynak 'lfa_laser' tipte yok")
 
 # ── N5 ─────────────────────────────────────────────────────────────────────
+# Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15, başka göz): 13 ONAY satırı defterden ve BEKLENEN_338/340'tan çıktı; onaylı metin
+# burada tablo değeriyle bayt bayt çivili (onay 43/45/47/48 kalıbı; loadoutBody Blok 338'in satırı, aynı okuma).
+ONAY_340 = {
+    "lfa.laser.info.loadoutBody":
+        "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
+    "lfa.laser.yield.title":
+        "Laser Verimi",
+    "lfa.laser.yield.claim":
+        "LASER VERİMİNİ TOPLA",
+    "lfa.laser.yield.rate":
+        "SAATTE {{rate}}",
+    "lfa.laser.yield.statusReady":
+        "Sen yokken lazerin biriktirdiğini toplamak için dokun.",
+    "lfa.laser.yield.statusNone":
+        "Bekleyen bir şey yok. Lazer sen yokken dolar.",
+    "lfa.laser.yield.capped":
+        "Sen yokken lazerin ürettiği. {{hours}} saatte dolmayı bırakır.",
+    "lfa.laser.yield.offlineHours":
+        "ÇEVRİMDIŞI SAATLER",
+    "lfa.laser.yield.earned":
+        "$ KAZANILDI",
+    "lfa.laser.yield.hours":
+        "{{n}} sa",
+    "lfa.laser.info.yieldTitle":
+        "📡 Laser Verimi — Sunucu Hasadı",
+    "lfa.laser.info.goalBody":
+        "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucudan gelir: LFA Ultimate ve üstteki Laser Verimi kartı.",
+    "lfa.laser.info.overloadBody":
+        "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
+}
 try:
     from onaysiz_340 import BEKLENEN_340  # noqa: E402
 except ImportError:
@@ -210,6 +249,28 @@ for a in sorted(BEKLENEN_340 or ()):
         kirmizi.append(f"N5 {DEFTER}: {a} yok (onay başka göz, KARAR 81 c)")
     elif defter[a] != tablolar["tr"].get(a):
         kirmizi.append(f"N5 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+for k, beklenen in sorted(ONAY_340.items()):
+    if tablolar["tr"].get(k) != beklenen:
+        kirmizi.append(f"N5 {LOC['tr']} {k}: onay 51 metninden sapıyor (onaylı satır bayt bayt çivili)")
+
+# ── N6 ─────────────────────────────────────────────────────────────────────
+for k, v in sorted(tablolar["tr"].items()):
+    if k.startswith("lfa.laser.") and OFFLINE_TR.search(v):
+        kirmizi.append(f"N6 {LOC['tr']} {k}: «{OFFLINE_TR.search(v).group(0)}» (TR söz «çevrimdışı», KARAR 57/58; onay 51 A-2)")
+for dil, tablo in tablolar.items():
+    govde = tablo.get(STORE_BODY)
+    if govde is None:
+        kirmizi.append(f"N6 {LOC[dil]}: {STORE_BODY} yok (VAKUM)")
+        continue
+    esya_cumle = [c for c in re.split(r"(?<=[.!?])\s+", govde) if ESYA.search(c)]
+    if not esya_cumle:
+        kirmizi.append(f"N6 {LOC[dil]} {STORE_BODY}: eşyaların yeri yazmıyor (onay 51 §B: eşyalar sunucudaki LFA yuvalarında)")
+    for c in esya_cumle:
+        if CIHAZ_PERSIST.search(c):
+            kirmizi.append(f"N6 {LOC[dil]} {STORE_BODY}: eşya cümlesinde cihaz-kayıt iddiası «{CIHAZ_PERSIST.search(c).group(0)}» "
+                           f"(eşyalar Server'da, KARAR 106/111)")
+        if not SUNUCU.search(c):
+            kirmizi.append(f"N6 {LOC[dil]} {STORE_BODY}: eşya cümlesi sunucuyu anmıyor (KARAR 106)")
 
 if kirmizi:
     for k in kirmizi:
@@ -221,4 +282,5 @@ if olculemedi:
     bitir(OLCULEMEDI, f"{AD}: {len(olculemedi)} ölçülemedi")
 bitir(YESIL, f"{AD}: oran/tavan literali 0 (3 dosya) · yeni dil {yeni_say} değer rakamsız · kaynak hook/tycoon · iki uç + sözleşme · "
       f"OFFLINE rozeti · kart oyundan önce · EN {len(IOS_ESI)} söz = iOS {_ks['ref']} · Ultimate-yalnız iddiası 0 · "
-      f"kutlama claimed dalında · wallet tazelenir · ödül duvarı + bağlama · defter 340 {len(BEKLENEN_340 or ())} satır")
+      f"kutlama claimed dalında · wallet tazelenir · ödül duvarı + bağlama · defter 340 {len(BEKLENEN_340 or ())} satır · "
+      f"onay 51 çivi {len(ONAY_340)} · Laser TR «offline» 0 · storeBody eşya sunucuda (cihaz iddiası 0)")
