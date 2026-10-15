@@ -21,6 +21,7 @@ import { selectCombo, useLFAStore } from '../../store/LFA/LFAStore';
 import {
   useEquippedLFAItems,
   useEnvanterHaritasi,
+  useLfaKunye,
   useLFAGameItems,
   useEquipItem,
   useUnequipItem,
@@ -36,15 +37,15 @@ import {
   kanalSatiri,
   klasikKatalog,
   klasikSus,
-  statMetni,
+  kunyeMetni,
 } from '../../sk/lfa/klasikKatalog';
 import { seciliParaDili } from '../../sk/para/sanalDolar';
 
 const SLOT_COUNT = 3;
 
-// KARAR 106 (RN Blok 299): katalog, ad, açıklama, stat etiketi/değeri SUNUCUDAN
-// (`sk/lfa/klasikKatalog`); ikon/renk yalnız kozmetik (`klasikSus`, Server koduyla).
-// Ultimate değeri Gold bonusu yüzdesi + tavan (KARAR 66/68), çarpan sonda `x` (KARAR 62 c).
+// KARAR 106 (RN Blok 299/314): katalog, ad, açıklama ve stat CÜMLESİ SUNUCUDAN
+// (`sk/lfa/klasikKatalog` · künye ucu, motorun okuduğu sayı — KARAR 109); ikon/renk yalnız
+// kozmetik (`klasikSus`, Server koduyla).
 
 // ── CPS-based gradient colors ────────────────────────────────
 const getCpsGradient = (cpsVal: number, r: RenkFn): string[] => {
@@ -141,6 +142,7 @@ const LFAScreen = () => {
   const { data: inventoryData } = useLFAGameItems();
   const { data: blueprints } = useRefinementBlueprints();
   const { data: haritaData } = useEnvanterHaritasi();
+  const { data: kunyeData } = useLfaKunye();
   const dil = seciliParaDili();
 
   const equipMutation = useEquipItem();
@@ -154,8 +156,9 @@ const LFAScreen = () => {
         sahipler: inventoryData?.data,
         kusanililar: equippedData?.data,
         harita: haritaData?.data,
+        kunye: kunyeData?.data,
       }),
-    [blueprints, inventoryData, equippedData, haritaData],
+    [blueprints, inventoryData, equippedData, haritaData, kunyeData],
   );
 
   // Slot array
@@ -359,13 +362,15 @@ const LFAScreen = () => {
           const ikon = sus?.ikon ?? BILINMEYEN_IKON;
           const level = kart.level;
           const isEquipped = kart.equippedSlot !== null;
-          const statDegeri = statMetni(kart, dil);
+          const kunyeCumlesi = kunyeMetni(kart, dil);
 
           if (!kart.sahip) {
             // "Sahip değilsin" kartı: sunucu adı + nereden kazanılır (harita kanalları; yoksa sunucunun boş-durum cümlesi).
-            const nereden = kart.kanallar.length > 0
-              ? kart.kanallar.map(k => kanalSatiri(k, dil)).join('\n')
-              : kart.bosDurumMetni;
+            // + künye cümlesi (sahipsiz: şablonun kendi sözü, sayı yok — KARAR 109).
+            const nereden = [
+              ...(kart.kanallar.length > 0 ? kart.kanallar.map(k => kanalSatiri(k, dil)) : [kart.bosDurumMetni]),
+              kunyeCumlesi,
+            ].filter(Boolean).join('\n');
             return (
               <View
                 key={kart.anahtar}
@@ -464,18 +469,16 @@ const LFAScreen = () => {
                     </Text>
                   ) : null}
 
-                  {/* Stat row — etiket Server translationKey, değer Server blueprint'i × seviye */}
-                  {kart.statEtiketi ? (
+                  {/* Stat row — Server künye cümlesi, motorun okuduğu sayıyla (KARAR 106 S3 · 109); uyuyan hâl soluk */}
+                  {kunyeCumlesi ? (
                     <View style={styles.itemStatRow}>
                       <Text
-                        style={[styles.itemStatLabel, { color: r('soluk', K.textMutedDark2) }]}
+                        style={[
+                          styles.itemStatValue,
+                          { color: kart.kunye?.hal === 'UYUYAN' ? r('soluk', K.textMutedDark2) : renk },
+                        ]}
                       >
-                        {t(kart.statEtiketi)}:
-                      </Text>
-                      <Text
-                        style={[styles.itemStatValue, { color: renk }]}
-                      >
-                        {statDegeri ?? '—'}
+                        {kunyeCumlesi}
                       </Text>
                     </View>
                   ) : null}

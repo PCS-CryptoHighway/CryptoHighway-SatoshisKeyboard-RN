@@ -2,7 +2,9 @@ import { ItemStatBlueprint } from '../services/refinement/refinement.types';
 
 /**
  * Calculates item stats based on scaling definitions in the blueprint.
- * Formula: Base + (StandardLevel * StandardScale) + (ParagonLevel * ParagonScale)
+ * Formula: Base + (StandardLevel * StandardScale) + (ParagonLevel * ParagonScale),
+ * `minStats` varsa o tabandan aşağı inmez (Server Blok 313 · KARAR 109: gösterim = motor,
+ * OMEGATSU `max(1, seviye)`).
  */
 export const calculateItemStats = (
   blueprint: ItemStatBlueprint,
@@ -19,9 +21,9 @@ export const calculateItemStats = (
     const standardGain = standardLevels * blueprint.standardScaling;
     const paragonGain = paragonLevels * blueprint.paragonScaling;
 
-    finalStats[stat] = Number(
-      (baseValue + standardGain + paragonGain).toFixed(4),
-    );
+    const deger = Number((baseValue + standardGain + paragonGain).toFixed(4));
+    const taban = blueprint.minStats?.[stat];
+    finalStats[stat] = taban === undefined ? deger : Math.max(taban, deger);
   }
 
   return finalStats;

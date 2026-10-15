@@ -1,5 +1,5 @@
 {
-  "not": "Server kaynağının aynası (RN Blok 299; tools/nobet/klasik_katalog.py --uret). Elle düzenlenmez.",
+  "not": "Server kaynağının aynası (RN Blok 299/314; tools/nobet/klasik_katalog.py --uret). Elle düzenlenmez.",
   "blueprints": {
     "ULTIMATE_MASTER": {
       "itemCode": "ULTIMATE_MASTER",
@@ -22,11 +22,14 @@
     "OMEGATSU_MASTER": {
       "itemCode": "OMEGATSU_MASTER",
       "baseStats": {
-        "omegatsuMultiplier": 1.0
+        "omegatsuMultiplier": 0
       },
       "standardScaling": 1.0,
       "paragonScaling": 1.0,
-      "translationKey": "item_stats.omegatsu_multiplier"
+      "translationKey": "item_stats.omegatsu_multiplier",
+      "minStats": {
+        "omegatsuMultiplier": 1
+      }
     },
     "FIRE_MASTER": {
       "itemCode": "FIRE_MASTER",
@@ -124,5 +127,43 @@
     "satir": "Every Omegatsu you close rolls once. The chain decides, not the wallet.",
     "adTr": "LFA Düşüşü",
     "satirTr": "Kapattığın her Omegatsu bir kez zar atar. Kararı zincir verir, cüzdan değil."
+  },
+  "kunyeSablon": {
+    "ATACK_MASTER": {
+      "sablonEN": "Every strike carries +{n} combo.",
+      "sablonTR": "Her vuruş +{n} kombo taşır.",
+      "uyuyanEN": "At this rung it adds nothing to a strike. The next rung does.",
+      "uyuyanTR": "Bu basamakta vuruşa hiçbir şey eklemiyor. Sonraki basamak ekliyor."
+    },
+    "APS_MASTER": {
+      "sablonEN": "Each APS adds +100% to a strike's combo, ceiling {n} APS.",
+      "sablonTR": "Her APS vuruşun kombosuna +%100 ekler — tavan {n} APS.",
+      "uyuyanEN": "Its ceiling is closed at this rung. Speed earns nothing extra yet.",
+      "uyuyanTR": "Tavanı bu basamakta kapalı. Hız henüz fazladan bir şey kazandırmıyor."
+    },
+    "OMEGATSU_MASTER": {
+      "sablonEN": "Inside Omegatsu the chain multiplies {n}x.",
+      "sablonTR": "Omegatsu içinde zincir {n}x katlanır.",
+      "uyuyanEN": "Inside Omegatsu it multiplies 1x — the chain is unchanged at this rung.",
+      "uyuyanTR": "Omegatsu içinde 1x katlar — bu basamakta zincir değişmiyor."
+    },
+    "FIRE_MASTER": {
+      "sablonEN": "Holds up to {n} fire stacks. Ten APS feeds one.",
+      "sablonTR": "En çok {n} fire yığını taşır. On APS bir fire yığını besler.",
+      "uyuyanEN": "It holds no fire stack at this rung — the fire is lit one rung up.",
+      "uyuyanTR": "Bu basamakta fire yığını tutmuyor — ateş bir basamak yukarıda yanıyor."
+    },
+    "PRISM_REFRACTOR": {
+      "sablonEN": "Omegatsu phase base rises from 10x to {n}x.",
+      "sablonTR": "Omegatsu faz tabanı 10x’ten {n}x’e çıkar.",
+      "uyuyanEN": "Phase base stays at 10x here. Every rung adds exactly one.",
+      "uyuyanTR": "Faz tabanı burada 10x kalıyor. Her basamak tam olarak bir ekliyor."
+    },
+    "ULTIMATE_MASTER": {
+      "sablonEN": "Ultimate pays +{n}% Gold on top of your Virtual $ · up to 1,000 Gold a day.",
+      "sablonTR": "Ultimate, Sanal $’ının üstüne +%{n} Gold öder · günde en çok 1.000 Gold.",
+      "uyuyanEN": "",
+      "uyuyanTR": ""
+    }
   }
 }

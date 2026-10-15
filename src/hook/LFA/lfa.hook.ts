@@ -1,5 +1,6 @@
 import {
   getEnvanterHaritasi,
+  getLfaKunye,
   getLFAGameItems,
   getEquippedLFAItems,
   equipItem,
@@ -45,6 +46,20 @@ export const useEnvanterHaritasi = (enabled = true) => {
   return useQuery({
     queryKey: ['items-harita', uid],
     queryFn: () => getEnvanterHaritasi(uid!),
+    enabled: !!uid && enabled,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+
+/**
+ * LFA künyesi (KARAR 106 S3 · 109): kartın stat cümlesi sunucudan, motorun okuduğu sayıyla.
+ * Kuşan/çıkar seviyeyi değiştirebilir → aşağıdaki mutasyonlar bu anahtarı da tazeler.
+ */
+export const useLfaKunye = (enabled = true) => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['items-kunye-lfa', uid],
+    queryFn: () => getLfaKunye(uid!),
     enabled: !!uid && enabled,
     staleTime: 1000 * 60 * 5,
   });
@@ -107,6 +122,7 @@ export const useEquipItem = () => {
       });
       queryClient.invalidateQueries({ queryKey: ['user-items', uid, 'lfa'] });
       queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
+      queryClient.invalidateQueries({ queryKey: ['items-kunye-lfa', uid] });
     },
   });
 };
@@ -125,6 +141,7 @@ export const useUnequipItem = () => {
       });
       queryClient.invalidateQueries({ queryKey: ['user-items', uid, 'lfa'] });
       queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
+      queryClient.invalidateQueries({ queryKey: ['items-kunye-lfa', uid] });
     },
   });
 };

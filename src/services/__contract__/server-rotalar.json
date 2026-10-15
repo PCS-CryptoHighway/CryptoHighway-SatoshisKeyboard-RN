@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 935f55a2",
+  "kaynak": "Server sk-server-kunye-ucu-313 @ 7e0b755d",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -1355,6 +1355,11 @@
     },
     {
       "key": "GET /users/{}/items/harita",
+      "conditional": false,
+      "file": "src/features/user/item/user.item.route.ts"
+    },
+    {
+      "key": "GET /users/{}/items/kunye/lfa",
       "conditional": false,
       "file": "src/features/user/item/user.item.route.ts"
     },

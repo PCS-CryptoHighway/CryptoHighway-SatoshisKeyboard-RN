@@ -54,7 +54,9 @@ describe('REST sözleşmesi (RN → Server)', () => {
 
   // Yerel Server çalışma kopyası varsa tablo CANLI da üretilir: snapshot
   // bayatlasa bile bugünkü sunucuya karşı ölçülür. Yoksa "ölçülemedi".
-  const serverDir = process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
+  // Dalın istediği Server kökü verildiyse (`SK_SUNUCU_KOK`, ör. RN 299 → Server 313 künye ucu) canlı ölçüm onu okur;
+  // yoksa filo kökü. Böylece henüz `sk`ye inmemiş add-only uç, inmiş gibi "kırık" sayılmaz ve bilinen-kırık listesi büyümez.
+  const serverDir = process.env.SK_SUNUCU_KOK || process.env.SK_SERVER_DIR || path.resolve(SRC, '../../Server');
   const canliVar = fs.existsSync(path.join(serverDir, 'src', 'app.ts'));
   kosullu(canliVar, 'Server')(`canlı Server kaynağına karşı da uyar (${serverDir})`, () => {
     const canli = rotaTablosu(serverDir);

@@ -37,4 +37,9 @@ export interface ItemStatBlueprint {
   standardScaling: number;
   paragonScaling: number;
   translationKey?: string;
+  /**
+   * Server Blok 313 (add-only, KARAR 109): stat başına TABAN — sonuç bundan aşağı inmez
+   * (motor `max(taban, seviye)` okuyorsa gösterim aynı sayı; OMEGATSU `omegatsuMultiplier` 1).
+   */
+  minStats?: Record<string, number>;
 }

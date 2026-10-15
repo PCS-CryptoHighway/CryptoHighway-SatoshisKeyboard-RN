@@ -86,6 +86,25 @@ export interface IHaritaKarti {
   bosDurumMetni?: string | null;
 }
 
+/**
+ * `GET /users/:id/items/kunye/lfa` satırı — Server `kunye.lfa.ts › LfaKunyeSatiri` (Blok 313 · KARAR 106 S3 /
+ * 109): her LFA eşyasının künye cümlesi, motorun okuduğu sayıyla; kod başına tek satır.
+ */
+export interface ILfaKunyeSatiri {
+  itemCode: string;
+  name: string | null;
+  description: string | null;
+  imageUrl: string | null;
+  sahip: boolean;
+  /** Motorun okuyacağı seviye (kuşanılı satır, yoksa sahip olunan en yüksek kopya); sahip değilse null. */
+  level: number | null;
+  kusanili: boolean;
+  hal: 'DOLU' | 'UYUYAN';
+  /** Künye şablonu + motor değeri; iki dil hep dolu. */
+  cumle: { en: string; tr: string };
+  deger: number | null;
+}
+
 export interface EquipItemPayload {
   userItemId: string;
   gameSlug: string;

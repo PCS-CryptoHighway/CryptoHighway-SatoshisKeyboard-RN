@@ -5,9 +5,10 @@
  * kodları (`ITM_104` · `CPS_MASTER` · `MUGETSU_MASTER`) "sahip değilsin" diye çiziyor, oyuncunun
  * gerçekten sahip olduğu Master'ları göstermiyordu. Katalog artık yalnız sunucunun dört ucundan
  * kurulur; bu modülde eşya kodu sabiti, ad tablosu ve formül KOPYASI yoktur:
- *   · `GET /refinement/blueprints` — hangi kodlar LFA kataloğu (Server `ITEM_BLUEPRINTS`),
- *     stat etiketi (`translationKey` → `item_stats.*`) ve değeri (`calculateItemStats`, Reforge
- *     ekranıyla aynı fonksiyon);
+ *   · `GET /refinement/blueprints` — hangi kodlar LFA kataloğu (Server `ITEM_BLUEPRINTS`);
+ *   · `GET /users/:id/items/kunye/lfa` — kartın stat CÜMLESİ (Server künyesi, motorun okuduğu sayıyla;
+ *     KARAR 106 S3 · 109 · RN Blok 314). İstemcide stat formülü yok; uyuyan hâlde sayı yerine
+ *     şablonun kendi sözü (sunucu verir);
  *   · `GET /users/:id/items/game/lfa` + `…/equipped/lfa` — sahip olunan satırlar (ad · açıklama ·
  *     resim · seviye · yuva; aynı kod farklı seviyede ayrı satırdır, her satır kendi kartıdır);
  *   · `GET /users/:id/items/harita` — sahip olunmayanlar + "nereden kazanılır" kanalları. Classic
@@ -16,18 +17,13 @@
  * Ekran yüzeyleri (yuvalar · liste · "sahip değilsin" · stat · seviye · Equip) aynen kalır.
  */
 import type { ItemStatBlueprint } from '../../services/refinement/refinement.types';
-import { calculateItemStats } from '../../utils/refinementUtils';
-import { carpanMetni, sayiMetni } from '../sayi/sayi';
-import { esyaAdi, goldBonusDegeri, ULTIMATE_KODU } from './rozetPasif';
+import { esyaAdi } from './rozetPasif';
 
 /** Server'ın LFA düşüş kanalı (`kanal-haritasi.ts › KANAL_DEFTERI.LFA_DROP`). */
 export const LFA_DUSUS_KANALI = 'LFA_DROP';
 
 /** Ateş yığını satırı bu eşya kuşanılıyken açılır (Server motoru `FIRE_MASTER` → `fireStackLimit`). */
 export const ATES_KODU = 'FIRE_MASTER';
-
-/** Çarpan olarak okunan statlar (KARAR 62 c: sonda `x`) — adlar Server `baseStats` anahtarları. */
-export const CARPAN_STATLARI: ReadonlySet<string> = new Set(['omegatsuMultiplier', 'leverageMultiplier']);
 
 /**
  * KOZMETİK süs — ad değil; ikon (emoji) + tema rengi, Server koduyla anahtarlı. Bilinmeyen kod
@@ -79,6 +75,16 @@ export interface KlasikHaritaKarti {
   bosDurumMetni?: string | null;
 }
 
+/** `items/kunye/lfa` satırı (kod başına; Server `LfaKunyeSatiri`). */
+export interface KlasikKunye {
+  itemCode: string;
+  sahip: boolean;
+  level: number | null;
+  hal: 'DOLU' | 'UYUYAN';
+  cumle: { en: string; tr: string };
+  deger: number | null;
+}
+
 export interface KlasikKart {
   /** React anahtarı: sahip olunan satırda `userItemId`, değilse `harita:<kod>`. */
   anahtar: string;
@@ -92,11 +98,12 @@ export interface KlasikKart {
   userItemId: string | null;
   level: number | null;
   equippedSlot: number | null;
-  /** `item_stats.*` — Server `translationKey`; yoksa null (satır çizilmez). */
-  statEtiketi: string | null;
-  statAnahtari: string | null;
-  /** `calculateItemStats(blueprint, level)`; seviye yoksa null. */
-  statDegeri: number | null;
+  /**
+   * Server künye cümlesi (EN + TR) — motorun bu kartın seviyesinde okuduğu sayıyla. Künye satırı
+   * yoksa (eski sunucu / OFFLINE) ya da kodun künye seviyesi bu kartınki değilse (aynı kodun öteki
+   * kopyası) null: cümle uydurulmaz, satır çizilmez.
+   */
+  kunye: { cumle: { en: string; tr: string }; hal: 'DOLU' | 'UYUYAN'; deger: number | null } | null;
   /** Sahip olunmayan kartta bugün açık kazanım kanalları (sunucu sırası). */
   kanallar: KlasikKanal[];
   /** Kanal yoksa sunucunun dürüst boş-durum cümlesi. */
@@ -108,24 +115,31 @@ export interface KlasikGirdi {
   sahipler?: ReadonlyArray<KlasikSahipSatiri> | null;
   kusanililar?: ReadonlyArray<KlasikSahipSatiri> | null;
   harita?: ReadonlyArray<KlasikHaritaKarti> | null;
+  kunye?: ReadonlyArray<KlasikKunye> | null;
 }
 
 const dolu = (s: string | null | undefined): s is string => typeof s === 'string' && s.trim() !== '';
 const yuvaMi = (n: number | null | undefined): n is number => typeof n === 'number' && Number.isFinite(n);
 const seviye = (n: number | null | undefined): number | null => (yuvaMi(n) ? n : null);
 
-const statBilgisi = (bp: ItemStatBlueprint, level: number | null) => {
-  const statAnahtari = Object.keys(bp.baseStats)[0] ?? null;
-  const statDegeri =
-    statAnahtari !== null && level !== null ? calculateItemStats(bp, level)[statAnahtari] ?? null : null;
-  return { statAnahtari, statDegeri, statEtiketi: dolu(bp.translationKey) ? bp.translationKey : null };
+/** Künye satırı bu karta ait mi: sahip kartta aynı seviye, sahip olunmayan kartta sahipsiz satır. */
+const kunyeBul = (
+  kunyeler: ReadonlyArray<KlasikKunye> | null | undefined,
+  kod: string,
+  sahip: boolean,
+  level: number | null,
+): KlasikKart['kunye'] => {
+  const k = (kunyeler ?? []).find(x => x && x.itemCode === kod);
+  if (!k || !k.cumle || !dolu(k.cumle.en) || !dolu(k.cumle.tr)) return null;
+  if (sahip ? !(k.sahip && k.level === level) : k.sahip) return null;
+  return { cumle: { en: k.cumle.en, tr: k.cumle.tr }, hal: k.hal === 'UYUYAN' ? 'UYUYAN' : 'DOLU', deger: k.deger ?? null };
 };
 
 /**
  * Kartlar: kuşanılı (yuva sırası) → sahip olunan (sunucu sırası) → sahip olunmayan (harita sırası).
  * Blueprint'ler yoksa (yükleniyor / OFFLINE) katalog bilinmez → boş liste (uydurma kart yok).
  */
-export const klasikKatalog = ({ blueprints, sahipler, kusanililar, harita }: KlasikGirdi): KlasikKart[] => {
+export const klasikKatalog = ({ blueprints, sahipler, kusanililar, harita, kunye }: KlasikGirdi): KlasikKart[] => {
   if (!blueprints) return [];
   const bpBul = (kod: string): ItemStatBlueprint | null =>
     Object.prototype.hasOwnProperty.call(blueprints, kod) ? blueprints[kod] : null;
@@ -166,7 +180,7 @@ export const klasikKatalog = ({ blueprints, sahipler, kusanililar, harita }: Kla
       userItemId: id,
       level,
       equippedSlot: yuvaMi(s.equippedSlot) ? s.equippedSlot : null,
-      ...statBilgisi(bp, level),
+      kunye: kunyeBul(kunye, s.itemCode, true, level),
       kanallar: [],
       bosDurumMetni: null,
     });
@@ -194,7 +208,7 @@ export const klasikKatalog = ({ blueprints, sahipler, kusanililar, harita }: Kla
       userItemId: null,
       level: null,
       equippedSlot: null,
-      ...statBilgisi(bp, null),
+      kunye: kunyeBul(kunye, h.itemCode, false, null),
       kanallar,
       bosDurumMetni: dolu(h.bosDurumMetni) ? h.bosDurumMetni : null,
     });
@@ -206,13 +220,6 @@ export const klasikKatalog = ({ blueprints, sahipler, kusanililar, harita }: Kla
 export const kanalSatiri = (k: KlasikKanal, dil: 'en' | 'tr'): string =>
   dil === 'tr' ? `${k.adTr} · ${k.satirTr}` : `${k.ad} · ${k.satir}`;
 
-/**
- * Stat değeri metni: Ultimate → Gold bonusu yüzdesi + tavan (KARAR 66; kod adı `usdMultiplier`);
- * çarpan statları → `2x` (KARAR 62 c); öteki → sayı. Değer yoksa null.
- */
-export const statMetni = (kart: Pick<KlasikKart, 'itemCode' | 'statAnahtari' | 'statDegeri'>, dil: 'en' | 'tr'): string | null => {
-  if (kart.statDegeri === null || kart.statAnahtari === null) return null;
-  if (kart.itemCode === ULTIMATE_KODU) return goldBonusDegeri(kart.statDegeri);
-  if (CARPAN_STATLARI.has(kart.statAnahtari)) return carpanMetni(kart.statDegeri, dil);
-  return sayiMetni(kart.statDegeri, dil);
-};
+/** Künye cümlesi oyuncunun dilinde (sunucu iki dili birlikte verir); yoksa null. */
+export const kunyeMetni = (kart: Pick<KlasikKart, 'kunye'>, dil: 'en' | 'tr'): string | null =>
+  kart.kunye ? (dil === 'tr' ? kart.kunye.cumle.tr : kart.kunye.cumle.en) : null;

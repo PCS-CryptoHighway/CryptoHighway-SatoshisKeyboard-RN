@@ -12,7 +12,6 @@ import tr from '../../../localization/locales/tr.json';
 import vektor from './__vektor__/sunucu-katalog.json';
 import {
   ATES_KODU,
-  CARPAN_STATLARI,
   KLASIK_SUS,
   KlasikHaritaKarti,
   KlasikSahipSatiri,
@@ -20,13 +19,31 @@ import {
   kanalSatiri,
   klasikKatalog,
   klasikSus,
-  statMetni,
+  kunyeMetni,
 } from '../klasikKatalog';
 import type { ItemStatBlueprint } from '../../../services/refinement/refinement.types';
+import { calculateItemStats } from '../../../utils/refinementUtils';
 
 const BP = vektor.blueprints as unknown as Record<string, ItemStatBlueprint>;
 const SEED = Object.fromEntries(vektor.katalog.map(k => [k.itemCode, k]));
 const DUSUS = vektor.lfaDusus;
+const KS = vektor.kunyeSablon as Record<string, { sablonEN: string; sablonTR: string; uyuyanEN: string; uyuyanTR: string }>;
+
+/**
+ * Sunucu `items/kunye/lfa` satırı — Server `lfaKunyeSatiriDerle` aynası: künye şablonu (vektör, Server
+ * `DAL_KAYDI`) + motorun okuduğu sayı (`deger`); uyuyan hâlde şablonun kendi sözü.
+ */
+const kunyeSatiri = (kod: string, sahip: boolean, level: number | null, deger: number | null, hal: 'DOLU' | 'UYUYAN' = 'DOLU') => ({
+  itemCode: kod,
+  sahip,
+  level,
+  hal,
+  deger,
+  cumle:
+    hal === 'UYUYAN'
+      ? { en: KS[kod].uyuyanEN, tr: KS[kod].uyuyanTR }
+      : { en: KS[kod].sablonEN.replace('{n}', String(deger)), tr: KS[kod].sablonTR.replace('{n}', String(deger)) },
+});
 
 /** Sunucu `items/game/lfa` satırı (seed alanları + satırın kendi seviyesi, Server Blok 300). */
 const oyunSatiri = (kod: string, id: string, level?: number): KlasikSahipSatiri => ({
@@ -114,7 +131,7 @@ describe('klasikKatalog — kaynak Server', () => {
     expect(adsiz.imageUrl).toBeNull();
   });
 
-  it('stat etiketi Server translationKey, değer Server blueprint × seviye (Reforge ekranıyla aynı formül)', () => {
+  it('stat cümlesi Server künye ucundan, motorun okuduğu sayıyla (KARAR 106 S3 · 109); istemcide formül yok', () => {
     const kartlar = klasikKatalog({
       blueprints: BP,
       sahipler: [
@@ -123,24 +140,46 @@ describe('klasikKatalog — kaynak Server', () => {
         oyunSatiri('FIRE_MASTER', 'f', 12),
         oyunSatiri('ULTIMATE_MASTER', 'u', 10),
       ],
+      kunye: [
+        kunyeSatiri('APS_MASTER', true, 3, 3),
+        kunyeSatiri('OMEGATSU_MASTER', true, 2, 2), // motor max(1, L)
+        kunyeSatiri('FIRE_MASTER', true, 12, 12),
+        kunyeSatiri('ULTIMATE_MASTER', true, 10, 70),
+      ],
     });
     const bul = (kod: string) => kartlar.find(k => k.itemCode === kod)!;
-    expect(bul('APS_MASTER')).toMatchObject({ statEtiketi: 'item_stats.aps_bonus', statAnahtari: 'apsBonus', statDegeri: 3 });
-    expect(bul('OMEGATSU_MASTER')).toMatchObject({ statEtiketi: 'item_stats.omegatsu_multiplier', statDegeri: 3 });
-    // FIRE: 0 + 10×1 (standart) + 2×1 (paragon)
-    expect(bul('FIRE_MASTER')).toMatchObject({ statEtiketi: 'item_stats.fire_stacks', statDegeri: 12 });
-    // ULTIMATE: 20 + 10×5 = 70 → Gold bonusu yüzdesi (KARAR 66)
-    expect(bul('ULTIMATE_MASTER')).toMatchObject({ statEtiketi: 'item_stats.usd_multiplier', statDegeri: 70 });
-    expect(statMetni(bul('APS_MASTER'), 'en')).toBe('3');
-    expect(statMetni(bul('OMEGATSU_MASTER'), 'tr')).toBe('3x');
-    expect(statMetni(bul('ULTIMATE_MASTER'), 'en')).toBe('+70% · up to 1,000 Gold a day');
+    expect(kunyeMetni(bul('APS_MASTER'), 'tr')).toBe(KS.APS_MASTER.sablonTR.replace('{n}', '3'));
+    expect(kunyeMetni(bul('APS_MASTER'), 'en')).toBe(KS.APS_MASTER.sablonEN.replace('{n}', '3'));
+    expect(kunyeMetni(bul('OMEGATSU_MASTER'), 'en')).toBe(KS.OMEGATSU_MASTER.sablonEN.replace('{n}', '2'));
+    expect(kunyeMetni(bul('FIRE_MASTER'), 'tr')).toBe(KS.FIRE_MASTER.sablonTR.replace('{n}', '12'));
+    expect(kunyeMetni(bul('ULTIMATE_MASTER'), 'en')).toContain('+70% Gold');
+    expect(bul('APS_MASTER').kunye).toMatchObject({ hal: 'DOLU', deger: 3 });
+  });
+
+  it('künye satırı yoksa (eski sunucu / OFFLINE) ya da seviye bu kartın değilse cümle yok — uydurulmaz', () => {
+    const [yok] = klasikKatalog({ blueprints: BP, sahipler: [oyunSatiri('APS_MASTER', 'a', 3)] });
+    expect(yok.kunye).toBeNull();
+    expect(kunyeMetni(yok, 'en')).toBeNull();
+    // aynı kodun öteki kopyası (künye kuşanılı/en yüksek seviyeyi anlatır)
+    const [baska] = klasikKatalog({
+      blueprints: BP,
+      sahipler: [oyunSatiri('APS_MASTER', 'a1', 1)],
+      kunye: [kunyeSatiri('APS_MASTER', true, 3, 3)],
+    });
+    expect(baska.kunye).toBeNull();
+    // uyuyan hâl: sayı yerine şablonun kendi sözü
+    const [uyuyan] = klasikKatalog({
+      blueprints: BP,
+      sahipler: [oyunSatiri('FIRE_MASTER', 'f', 0)],
+      kunye: [kunyeSatiri('FIRE_MASTER', true, 0, 0, 'UYUYAN')],
+    });
+    expect(uyuyan.kunye?.hal).toBe('UYUYAN');
+    expect(kunyeMetni(uyuyan, 'tr')).toBe(KS.FIRE_MASTER.uyuyanTR);
   });
 
   it('seviye: kuşanılı uç önce, sonra oyun ucu (Server 300); ikisi de yoksa null — 0 basılmaz', () => {
     const [eski] = klasikKatalog({ blueprints: BP, sahipler: [oyunSatiri('APS_MASTER', 'u-aps')] });
     expect(eski.level).toBeNull();
-    expect(eski.statDegeri).toBeNull();
-    expect(statMetni(eski, 'en')).toBeNull();
     const [birlesik] = klasikKatalog({
       blueprints: BP,
       sahipler: [oyunSatiri('APS_MASTER', 'u-aps')],
@@ -148,6 +187,12 @@ describe('klasikKatalog — kaynak Server', () => {
     });
     expect(birlesik.level).toBe(4);
     expect(birlesik.userItemId).toBe('u-aps');
+  });
+
+  it('KARAR 109: RN calculateItemStats minStats tabanı — Reforge OMEGATSU L0 = 1 · L1 = 1 · L2 = 2 (gösterim = motor)', () => {
+    expect([0, 1, 2, 12].map(l => calculateItemStats(BP.OMEGATSU_MASTER, l).omegatsuMultiplier)).toEqual([1, 1, 2, 12]);
+    // tabanı olmayan stat aynen (APS L3 = 3)
+    expect(calculateItemStats(BP.APS_MASTER, 3).apsBonus).toBe(3);
   });
 
   it('aynı kod farklı seviyede iki satır → iki kart (her satır kuşanılabilir)', () => {
@@ -176,6 +221,7 @@ describe('klasikKatalog — kaynak Server', () => {
     const [omega] = kartlar;
     expect(omega).toMatchObject({ ad: 'Omegatsu Master', sahip: false, userItemId: null, level: null, aciklama: null });
     expect(omega.kanallar.map(k => k.id)).toEqual([LFA_DUSUS_KANALI]);
+    expect(omega.kunye).toBeNull(); // künye verilmedi
     expect(kanalSatiri(omega.kanallar[0], 'en')).toBe(`${DUSUS.ad} · ${DUSUS.satir}`);
     expect(kanalSatiri(omega.kanallar[0], 'tr')).toBe(`${DUSUS.adTr} · ${DUSUS.satirTr}`);
   });
@@ -183,10 +229,18 @@ describe('klasikKatalog — kaynak Server', () => {
   it('kozmetik süs yalnız Server kodlarıyla; ateş satırı FIRE_MASTER ile', () => {
     Object.keys(KLASIK_SUS).forEach(kod => expect(Object.keys(BP)).toContain(kod));
     expect(Object.keys(BP)).toContain(ATES_KODU);
-    const statlar = new Set(Object.values(BP).flatMap(b => Object.keys(b.baseStats)));
-    CARPAN_STATLARI.forEach(s => expect(statlar.has(s)).toBe(true));
     expect(klasikSus('CPS_MASTER')).toBeNull();
     expect(klasikSus('ITM_104')).toBeNull();
     expect(klasikSus('APS_MASTER')?.ikon).toBe('⚡');
+  });
+
+  it('sahip olunmayan kartın künyesi sahipsiz satırdan (+0 şablon sözü, deger null)', () => {
+    const [omega] = klasikKatalog({
+      blueprints: BP,
+      harita: [haritaKarti('OMEGATSU_MASTER')],
+      kunye: [kunyeSatiri('OMEGATSU_MASTER', false, null, null, 'UYUYAN')],
+    });
+    expect(omega.kunye).toMatchObject({ hal: 'UYUYAN', deger: null });
+    expect(kunyeMetni(omega, 'en')).toBe(KS.OMEGATSU_MASTER.uyuyanEN);
   });
 });

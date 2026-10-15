@@ -1,5 +1,5 @@
 import { apiClient, ListParams } from '../apiClient';
-import { EquipItemPayload, IHaritaKarti, ILFAGameItem, IUserItem } from './inventory.types';
+import { EquipItemPayload, IHaritaKarti, ILFAGameItem, ILfaKunyeSatiri, IUserItem } from './inventory.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 
@@ -96,6 +96,27 @@ export const getEnvanterHaritasi = async (userId: string) => {
     return { data };
   } catch (error) {
     logger.error('getEnvanterHaritasi error', error);
+    throw toAppError(error);
+  }
+};
+
+/**
+ * LFA künyesi — her LFA eşyasının cümlesi, motorun okuduğu sayıyla (Server `GET /users/:id/items/kunye/lfa`,
+ * Blok 313). KARAR 106 S3 · 109: Classic kartın stat cümlesi istemcide kurulmaz.
+ */
+export const getLfaKunye = async (userId: string) => {
+  try {
+    const { data, error } = await apiClient.get<ILfaKunyeSatiri[]>(
+      `/users/${userId}/items/kunye/lfa`,
+    );
+    if (error) {
+      logger.error('getLfaKunye error', error);
+      throw toAppError(error);
+    }
+    logger.info('getLfaKunye success', { userId, count: data.length });
+    return { data };
+  } catch (error) {
+    logger.error('getLfaKunye error', error);
     throw toAppError(error);
   }
 };
