@@ -61,10 +61,11 @@ M = [
      "export const buyuk = (s: string): string => buyukHarf(s, 'dil');",
      "export const buyuk = (s: string): string => (skDil() === 'tr' ? s.replace(/i/g, 'İ') : s).toUpperCase();", T_HARF),
     # (c) seri sesi
+    # M21/M22 çapası (Blok 320): ed6c7e53 seri sesini `ozet.seri === null ? … : ZeroLaw.daysVoice(…)` yaptı → eski çapa 0 eşleşme; yeni ifadeye.
     ("M21 üst çubuk ham seri sesi", "src/sk/kabuk/SkUstBar.tsx",
-     "accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}", "accessibilityLabel={ozet.seri > 0 ? `${ozet.seri}` : SifirYasasi.dayOne}", "NOBET"),
+     ": ZeroLaw.daysVoice(ozet.seri)}", ": ozet.seri > 0 ? `${ozet.seri}` : SifirYasasi.dayOne}", "NOBET"),
     ("M22 üst çubuk seri sesi (jest)", "src/sk/kabuk/SkUstBar.tsx",
-     "accessibilityLabel={ZeroLaw.daysVoice(ozet.seri)}", "accessibilityLabel={SifirYasasi.dayOne}", T_KABUK),
+     ": ZeroLaw.daysVoice(ozet.seri)}", ": SifirYasasi.dayOne}", T_KABUK),
     # (d) KARAR 110 e (Blok 320): stilde büyütme 0 — kip çağrı yerinde
     ("M23 MR tablosu başlığı stilde büyütür", "src/components/LFA/MRLeaderboard.tsx",
      "    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)\n", "    textTransform: 'uppercase',\n", "NOBET"),
