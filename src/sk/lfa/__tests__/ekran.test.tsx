@@ -160,6 +160,8 @@ describe('LFA Badge — ACTIVE Ultimate', () => {
     expect(m).toContain("Choose an item you own; it works at that item's own level.");
     expect(m).toContain('Prism Refractor');
     expect(m).not.toContain('Omegatsu Master');
+    // seçici set eşyalarını (sahip olunmayan) eklemez — ne adla ne kodla (sanal_dolar M27)
+    expect(m.join('\n')).not.toMatch(/FIRE_MASTER|APS_MASTER|OMEGATSU_MASTER/);
     expect(mockAc).not.toHaveBeenCalled();
   });
   it('TR', async () => {
