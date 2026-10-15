@@ -36,7 +36,7 @@ PK = "src/sk/paket/dil/tr.json"
 M = [
     # Y3 bildirim konusu
     ("M1 ayar sayfası MARKETPLACE geri Pazar Yeri", "KIRMIZI", LO, '"MARKETPLACE": "Pazar",\n        "TRADE"', '"MARKETPLACE": "Pazar Yeri",\n        "TRADE"'),
-    ("M2 SK ayarları TRADE → Ticaret", "KIRMIZI", AY, '"settings.notif.topic.trade": "Trade"', '"settings.notif.topic.trade": "Ticaret"'),
+    ("M2 SK ayarları TRADE → Ticaret", "KIRMIZI", AY, '"settings.notif.topic.trade": "İşlem"', '"settings.notif.topic.trade": "Ticaret"'),
     ("M3 konu açıklaması geri siz dili", "KIRMIZI", LO, "Almak istediğin bildirim türlerini seç", "Almak istediğiniz bildirim türlerini seçin"),
     ("M4 çapasız bildirim metni siz dili", "KIRMIZI", LO, "bildirimler burada görünecek.", "bildirimler burada görünecek, kontrol edin."),
     # Y1 stake sözü
@@ -67,7 +67,7 @@ M = [
     ("M23 Y6 vakum: EN stake satırı wager olur", "KIRMIZI", LC_EN, '"clash.match.stake": "STAKE"', '"clash.match.stake": "WAGER"'),
     # Y7 KARAR 78
     ("M19 EN konu adı MarketPlace yazımı", "KIRMIZI", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MarketPlace"'),
-    ("M24 Android TR primer geri MarketPlace", "KIRMIZI", AN, "Sistem, Pazar, Trade", "Sistem, MarketPlace, Trade"),
+    ("M24 Android TR primer geri MarketPlace", "KIRMIZI", AN, "Sistem, Pazar, İşlem", "Sistem, MarketPlace, İşlem"),
     ("M25 Android EN primer geri MarketPlace", "KIRMIZI", AN, "System, Marketplace, Trade", "System, MarketPlace, Trade"),
     ("M26 1.3 kilit ekranı pazar yeri", "KIRMIZI", LO, "yakında açılacak pazarda al ve sat.", "yakında açılacak pazar yerinde al ve sat."),
     ("M27 ⓘ istisnasız sayfada pazar yeri", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 yatırır; ödül pazar yerinde."),

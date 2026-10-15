@@ -5,7 +5,7 @@
     "notifications.disabled.body": "Turn notifications on in Android Settings to use this."
   },
   "tr": {
-    "notifications.primer.body": "Beş konu, her birinin kendi anahtarı var: Sistem, Pazar, Trade, Pazarlama, Sosyal. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada Android soracak.",
+    "notifications.primer.body": "Beş konu, her birinin kendi anahtarı var: Sistem, Pazar, İşlem, Pazarlama, Sosyal. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada Android soracak.",
     "notifications.primer.cta": "Android'e şimdi sor",
     "notifications.disabled.body": "Bunu kullanmak için Android Ayarlar'dan bildirimleri aç."
   }

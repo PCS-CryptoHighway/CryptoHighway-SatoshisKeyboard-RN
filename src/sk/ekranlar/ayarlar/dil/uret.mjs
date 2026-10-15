@@ -107,6 +107,7 @@ const oku = dil => {
 };
 
 let kod = 0;
+const sonuclar = {};
 for (const dil of ['en', 'tr']) {
   const sonuc = oku(dil);
   if (!sonuc) {
@@ -117,11 +118,16 @@ for (const dil of ['en', 'tr']) {
     console.error(`🔴 ${dil}: iOS'ta olmayan ${sonuc.eksik.length} anahtar: ${sonuc.eksik.join(', ')}`);
     kod = 1;
   }
-  // KARAR 69 kombo (tools/dil-ustune.mjs): iOS TR'si uygulayana dek üretici uygular.
-  for (const ileti of ustuneUygula('ayarlar', { [dil]: sonuc.tablo })) {
-    console.error(ileti);
-    kod = 1;
-  }
+  sonuclar[dil] = sonuc;
+}
+// tools/dil-ustune.mjs (KARAR 69 kombo · 103 trade = işlem): iOS uygulayana dek üretici uygular. İki dil BİRLİKTE
+// verilir: satır yalnız `tr` taşıyınca tek dilli çağrı öbür dilde "tabloda yok" derdi (Blok 272 eki 2).
+for (const ileti of ustuneUygula('ayarlar', { en: sonuclar.en.tablo, tr: sonuclar.tr.tablo })) {
+  console.error(ileti);
+  kod = 1;
+}
+for (const dil of ['en', 'tr']) {
+  const sonuc = sonuclar[dil];
   const hedef = resolve(BURASI, `${dil}.json`);
   const cikti = JSON.stringify(sonuc.tablo, null, 2) + '\n';
   if (DOGRULA) {

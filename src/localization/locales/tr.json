@@ -30,7 +30,7 @@
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
     "description1": "Sanal bakiye ile sıfır riskle kripto al ve sat. Canlı piyasa verileriyle piyasayı öğren.",
-    "description2": "Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. Trade yeteneklerini kanıtla.",
+    "description2": "Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. İşlem yeteneklerini kanıtla.",
     "description3": "Mini oyunları keşfet, nadir öğeler topla ve sanal portföyünü tek bir yerde büyüt.",
     "register": "Kayıt Ol",
     "login": "Giriş Yap"
@@ -477,7 +477,7 @@
     "title": "Envanter",
     "empty": {
       "title": "Envanterinde eşya yok",
-      "description": "Henüz eşya yok.\nMarketi keşfet, alım-satıma başla."
+      "description": "Henüz eşya yok.\nMarketi keşfet, işlem yapmaya başla."
     }
   },
   "openMerchant": {
@@ -596,7 +596,7 @@
     "filter": {
       "positions": "Pozisyon",
       "orders": "Emir",
-      "trades": "Geçmiş"
+      "trades": "İşlemler"
     },
     "harvest": {
       "button": "Hasat",
@@ -624,7 +624,7 @@
         "description": "Henüz bekleyen bir emrin yok.\nBaşlamak için bir emir ver."
       },
       "trades": {
-        "title": "Trade Geçmişi Yok",
+        "title": "İşlem Geçmişi Yok",
         "description": "Tamamlanan işlemlerin burada görünecek."
       },
       "error": "Yüklenemedi. Tekrar denemek için dokun.",
@@ -743,7 +743,7 @@
     "filters": {
       "all": "Tümü",
       "marketplace": "Pazar",
-      "trade": "Trade",
+      "trade": "İşlem",
       "social": "Sosyal",
       "system": "Sistem",
       "marketing": "Pazarlama"
@@ -757,7 +757,7 @@
     "emptyDescription": "Bir şeyler olduğunda bildirimler burada görünecek.",
     "topics": {
       "MARKETPLACE": "Pazar",
-      "TRADE": "Trade",
+      "TRADE": "İşlem",
       "SOCIAL": "Sosyal",
       "SYSTEM": "Sistem",
       "MARKETING": "Pazarlama"
@@ -802,7 +802,7 @@
       "topics": {
         "SYSTEM": "Sistem",
         "MARKETPLACE": "Pazar",
-        "TRADE": "Trade",
+        "TRADE": "İşlem",
         "MARKETING": "Pazarlama",
         "SOCIAL": "Sosyal"
       }
@@ -838,7 +838,7 @@
     "updateSubtitle": "Uygulama sürümün ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelle.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
     "updateButton": "Şimdi Güncelle",
     "modules": {
-      "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
+      "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir işlem deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
       "fightArena": "Arena zafere hazırlanıyor! Kılıçlarını bile, kalkanlarını hazırla. Şampiyonların nihai savaş alanı inşa ediliyor.",
       "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazarda al ve sat."
     },
@@ -1199,7 +1199,7 @@
       "learnTitle": "Ne öğreneceksin?",
       "realTitle": "Gerçek dünya uygulaması",
       "whatBody": "Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır.",
-      "whyBody": "Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
+      "whyBody": "Yeni oyuncuların en yaygın hatası tüm sermayelerini tek bir işleme yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel işlem açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
       "howBody": "Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır.",
       "learnBody": "• Risk Yönetimi: Her işlemde ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile işlem yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
       "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi canlı piyasa koşullarında, sanal $ bakiyenle ve kontrollü risk altında deneyimleme fırsatı sunar."

@@ -41,9 +41,28 @@ export const USTUNE = {
     'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
     'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
     'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
+    // KARAR 103 (a) trade = işlem — RN Blok 272 eki 2 (Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A I11/R9,
+    // metin bayt bayt). iOS L1 dilimi (`sk-ios-feda-266`) `sk`ye inince KAPANDI → sil.
+    'lfa.tutorial.hurts.i1.d': { tr: ['Trade kızardığındaki', 'İşlem kızardığındaki'] },
   },
   salon: {
     'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },
+    // KARAR 103 (e) barter dışı "takas" 0 (yuva değişimi; iOS `item.swap` "Eşyayı değiştir") — Denetim 274 §A I18.
+    'showcase.limit.full': { tr: ['Dolu — takas için', 'Dolu — değiştirmek için'] },
+  },
+  // KARAR 103 — RN Blok 272 eki 2 (Denetim 274 §A I2 · I3 · I17 · I9 · I10 · R8, metin bayt bayt). iOS L1 dilimi
+  // `sk`ye inince (magaza `subs.p1xRule`: iOS 244 8519ff23 zaten «el değiştirir») KAPANDI → sil.
+  ayarlar: {
+    'settings.notif.topic.trade': { tr: ['Trade', 'İşlem'] },
+    'notifications.primer.body': { tr: ['Sistem, Pazar, Trade,', 'Sistem, Pazar, İşlem,'] },
+    'settings.graphics.preset.d.performance.4': { tr: ['okunurluk takas edilmez', 'okunurluktan ödün verilmez'] },
+  },
+  lonca: {
+    'orderhub.feeds.line': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
+    'orderhub.feeds.quiet': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
+  },
+  magaza: {
+    'subs.p1xRule': { tr: ["scroll ve item'lar takas görür.", 'scroll ve eşyalar el değiştirir.'] },
   },
   defterler: {
     'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'eşit seviyeli bir feda ve'] },
