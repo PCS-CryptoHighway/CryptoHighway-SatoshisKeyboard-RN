@@ -22,16 +22,17 @@ M = [
     # Blok 255 eki (onay 11): #1–3 ONAY → çapalar onay 11 DÜZELT satırlarına (defterde kalır) taşındı.
     # Blok 255 eki 3 (onay 12): onay 11 DÜZELT satırları ONAY → çapalar onay 12 DÜZELT / eki 3 satırlarına taşındı.
     # Blok 255 eki 4 (onay 15): defterde 3 satır kaldı (reconnecting · bidShort · askShort); çapalar onlara.
+    # Onay 16 (Blok 275): üç satır ONAY → çapalar defterde kalan #17 tapBody ve 272 eki 2 satırlarına.
     ("M4 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "\"Yeniden Bağlanıyor…\"", "\"Yeniden Bağlanıyor… \""),
+     "uçan rakamlar görünür.\"", "uçan rakamlar görünür. \""),
     ("M5 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "terminalPro.bidShort\t\"Alış\"\n", ""),
+     "trades.filter.trades\t\"İşlemler\"\n", ""),
     ("M6 salon STANCE CHAMBER döner", "src/sk/ekranlar/salon/dil/tr.json",
      "\"fight.gate.stanceChamber\": \"DURUŞ ODASI\"", "\"fight.gate.stanceChamber\": \"STANCE CHAMBER\""),
     ("M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki)", "tools/i18n/onaysiz_tr.txt",
-     "terminalPro.bidShort\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\nterminalPro.bidShort\t"),
-    ("M9 onay 15 DÜZELT sapar: Bid/Ask etiketi (tablo ↔ defter)", "src/localization/locales/tr.json",
-     "\"askShort\": \"Satış\"", "\"askShort\": \"Satış.\""),
+     "lfa.laser.info.tapBody\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\nlfa.laser.info.tapBody\t"),
+    ("M9 onay 16 DÜZELT / ek 2 satırı sapar (tablo ↔ defter)", "src/localization/locales/tr.json",
+     "\"trades\": \"İşlemler\"", "\"trades\": \"İşlemler.\""),
     ("M7 emir -In: 'dokunun' döner", "src/localization/locales/tr.json",
      "Tekrar denemek için dokun.", "Tekrar denemek için dokunun."),
 ]

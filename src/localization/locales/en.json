@@ -1022,7 +1022,7 @@
         "goalTitle": "🎯 Goal",
         "goalBody": "LFA Laser Game is an advanced idle tap game built around buying lasers to build combo automatically and increase your tap power. Build combo, buy lasers, grow stronger and end the cycle with an OVERLOAD. This game is local to your device: it pays no virtual $ — virtual $ comes only from LFA Ultimate, paid by the server.",
         "tapTitle": "👆 TAP — Manual Tap",
-        "tapBody": "Each time you tap the \"THE CORE\" component in the middle, your combo counter goes up by baseCPT (Combo Per Tap). Default CPT = 1. This value increases as you buy CPT-type lasers. Floating text numbers appear at the tap position.",
+        "tapBody": "Each time you tap the \"THE CORE\" component in the middle, your combo counter goes up by CPT (Combo Per Tap). Default CPT = 1. This value increases as you buy CPT-type lasers. Floating text numbers appear at the tap position.",
         "cpsTitle": "🔄 CPS — Automatic Combo",
         "cpsBody": "When you buy CPS (Combo Per Second) lasers, you start building combo automatically every second. Your combo keeps growing even if you never tap. The higher your CPS, the faster you earn.",
         "upgradeTitle": "🔧 UPGRADE — Buy Lasers",

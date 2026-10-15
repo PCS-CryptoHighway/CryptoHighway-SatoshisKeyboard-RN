@@ -5,11 +5,5 @@ Onay satırı defterden silerken bu kümeden de AYNI commit'te çıkarır. Biçi
 `walletScreen.ownedItems` Blok 233 kümesinde de durur (233'ün "Ögelerin" metni üstüne tek yazım).
 """
 _R = "src/sk/ekranlar/rehber/dil/tr.json:"
-BEKLENEN_255 = frozenset({
-    # Blok 255 eki (onay 11 §L): defter dışı aynı rol — "öge" 7 · "trade yap" 2; metni 255 yazdı (denetimde yok)
-    # Blok 255 eki 3 (onay 12 §L "..." deseni): aynı rol, üç nokta → tek karakter "…"; yazan 255 → onay başka göz
-    "common.network.reconnecting",
-    # Blok 255 eki 4 (onay 15 §B · §L): emir defteri etiketi Bid/Ask → Alış/Satış; yazan 255 → onay 16 başka göz
-    "terminalPro.bidShort",
-    "terminalPro.askShort",
-})
+# Onay 16 (DENETIM-TR-ONAY-16-RN §L, Blok 275): son 3 satır ONAY → küme boş.
+BEKLENEN_255 = frozenset()
