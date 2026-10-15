@@ -11,6 +11,7 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
   E3 "kurban" 0 (KARAR 96: feda · feda eşyası · feda et).
   E5 (onay 11 §L, Blok 255 eki) "öge" 0 (KARAR 94) · "trade yap…" / "trade işlem…" 0 (KARAR 95: işlem; nesneli fiil "al ve sat")
      · "Teklif işlem…" 0 (rol adı cümlede küçük, "işlem" trade rolünde değil).
+     Onay 12 §L (Blok 255 eki 3): "BID" 0 (bid rolü = teklif) · üç ayrı nokta "..." 0 (tek karakter "…").
   Dar istisna (adıyla; kendiliğinden kapanır — yaprak artık sözü taşımıyorsa ya da yoksa BAYAT/VAKUM = kırmızı):
      · AYNA: iOS'tan bayt bayt aynalanan magaza 23 · lonca 3 · rehber 7 "item" satırı + magaza `subs.p1xRule` "takas" —
        iOS 244/248 `sk`ye inince ayrı ayna dilimi; iOS metni gelince satır sözü bırakır → kırmızı → listeden sil.
@@ -46,6 +47,8 @@ KURBAN = re.compile(r"\bkurban\w*", re.I)
 OGE = re.compile(r"\böge\w*", re.I)
 TRADE_YAP = re.compile(r"\btrade\w* (?:yap|işlem)\w*", re.I)
 TEKLIF_ISLEM = re.compile(r"\bteklif işlem\w*", re.I)
+BID = re.compile(r"\bbids?\b", re.I)
+UC_NOKTA = re.compile(r"\.\.\.")
 SIL = re.compile(r"Item Terminal|ITEM TERMINAL|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 
@@ -120,7 +123,8 @@ for (c, k), v in sorted(tablo.items()):
     if h:
         kirmizi.append(f"E3 {c}: {k} \"kurban\" «{h[0]}» (KARAR 96 → feda)")
     for desen, ad, ne in ((OGE, "öge", "KARAR 94 → eşya"), (TRADE_YAP, "trade yap", "KARAR 95 → işlem / al ve sat"),
-                          (TEKLIF_ISLEM, "Teklif işlem", "KARAR 95 → teklif")):
+                          (TEKLIF_ISLEM, "Teklif işlem", "KARAR 95 → teklif"), (BID, "BID", "bid rolü → teklif"),
+                          (UC_NOKTA, "...", "üç nokta tek karakter …")):
         h = bul(desen, v)
         if h:
             kirmizi.append(f"E5 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
@@ -153,5 +157,5 @@ if kirmizi:
         print(f"   {k}")
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} ihlal")
 bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · item/nesne/ürün 0 · takas yalnız barter "
-             f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
+             f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır")
