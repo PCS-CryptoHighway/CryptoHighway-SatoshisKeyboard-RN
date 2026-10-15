@@ -237,7 +237,7 @@
       "userDisabled": "Bu hesap devre dışı bırakıldı.",
       "userNotFound": "Bu kimlik bilgileriyle eşleşen kullanıcı bulunamadı.",
       "wrongPassword": "E-posta veya şifre hatalı.",
-      "tooManyRequests": "Çok fazla deneme. Lütfen daha sonra tekrar dene.",
+      "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.",
       "network": "Bir ağ hatası oluştu. İnternet bağlantını kontrol et.",
       "operationNotAllowed": "Bu işleme şu anda izin verilmiyor.",
       "expiredActionCode": "İşlem bağlantısının süresi dolmuş.",
@@ -254,7 +254,7 @@
       "expiredToken": "Token geçersiz veya süresi dolmuş.",
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar dene.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD al.",
-      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyen yok. Sanal $ satılmaz, ücretsiz edinilir: hesabını bağla, Daily Streak'ini sürdür, Günlük Operasyon'u tamamla, LFA oyna ya da sunulduğu yerde ödüllü reklam izle.",
+      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyen yok. Sanal $ asla satılmaz, ücretsiz edinilir: hesabını bağla, Daily Streak'ini sürdür, Günlük Operasyon'u tamamla, LFA oyna ya da sunulduğu yerde ödüllü reklam izle.",
       "passiveNotOwned": "Bu eşya sende yok.",
       "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla."
     },
@@ -637,7 +637,7 @@
       "topUp": "Yükle",
       "insufficientUsdTitle": "Yetersiz SANAL $",
       "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinde {{balance}} GOLD var.",
-      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyen yetersiz. Elinde sanal {{balance}} var. Sanal $ satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
+      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyen yetersiz. Elinde sanal {{balance}} var. Sanal $ asla satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
       "harvestMessage": "{{harvested}} pozisyon için sanal {{profit}} kâr hasatı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
       "harvestPrompt": "Açık pozisyonlar şimdi hasat edilsin mi?",
       "noProfits": "Hasat edilecek kâr yok."
@@ -1263,7 +1263,7 @@
       "requires_recent_login": "Güvenlik nedeniyle lütfen şifreni değiştirmeden önce çıkış yap ve tekrar giriş yap."
     },
     "common": {
-      "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar dene."
+      "unknown_error": "Bilinmeyen bir hata oluştu. Lütfen daha sonra tekrar dene."
     }
   },
   "termsOfUse": {

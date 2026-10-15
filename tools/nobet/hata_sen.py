@@ -29,16 +29,8 @@ SIZ = re.compile(
 )
 # Blok 232: R1–R27 (Blok 226 yazdı) + R28 (Blok 232 yazdı). Onay satırı silerken buradan da çıkarır.
 BEKLENEN = {
-    "signin.errors.auth.invalidEmail", "signin.errors.auth.weakPassword", "signin.errors.auth.tooManyRequests",
-    "signin.errors.auth.network", "signin.errors.auth.requiresRecentLogin",
-    "forgotPasswordFlow.result.error.description", "verifyOtp.errors.backend.unknown",
-    "resetpassword.errors.backend.unknown", "errors.auth.unknown", "errors.auth.invalidEmail",
-    "errors.auth.weakPassword", "errors.auth.tooManyRequests", "errors.auth.network",
-    "errors.auth.requiresRecentLogin", "errors.backend.unknown", "errors.backend.validation",
-    "errors.backend.internal", "errors.backend.limitReached", "errors.backend.insufficientFundsUsd",
-    "storyboard.username.error", "openMerchant.errors.priceRequired", "openMerchant.errors.quantityTooHigh",
-    "openMerchant.errors.unknown", "action.errors.selectPair", "action.errors.enterQuantity",
-    "trades.harvest.error.message", "trades.empty.error", "changepassword.common.unknown_error",
+    # Blok 234 (DENETIM-TR-ONAY-7 §A): 25/28 ONAY → defterden ve buradan silindi; kalan 3 DÜZELT yeni metinle (onay başka göz).
+    "errors.auth.tooManyRequests", "errors.backend.insufficientFundsUsd", "changepassword.common.unknown_error",
 }
 
 

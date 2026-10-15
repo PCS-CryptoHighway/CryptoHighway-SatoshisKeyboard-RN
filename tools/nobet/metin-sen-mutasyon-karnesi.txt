@@ -10,4 +10,6 @@ M9 tablo defterden sapar (bayt): öldü (nobet=1)
 M10 izin listesine sızdırma: 'sizin' sözü (siz…): öldü (nobet=1)
 
 TUTTU 10/10 · geçersiz 0
-ağaç: temiz
+ağaç: KİRLİ
+M src/localization/locales/tr.json
+ M tools/i18n/onaysiz_tr.txt
