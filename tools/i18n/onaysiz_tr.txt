@@ -80,7 +80,5 @@
 # (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.
 # Blok 309 (K3; KARAR 106 · onay 30 D-3/D-4; orkestra 571a6c0f): LFA Classic/Mini bilgi kartı gövdeleri Server künyesiyle
 # (APS kadar bonus · tavan = seviye · on APS bir yığın · seviye kadar katlar, en az 1x); «limit» → «tavan» (KARAR 57); «Fire Master eşyası». Onay başka göz (onaysiz_309.py).
-lfa.classic.info.fireBody	"Fire Master seviyesi kadar fire yığını taşır; on APS bir yığın besler. Sunucu tuttuğu yığınlardan komboyu otomatik ekler. Seviye 0'da yığın tutmaz. Yığınlar ilk yığından 100 saniye sonra söner; Ultimate hepsini tüketir."
-lfa.classic.info.mugetsuBody	"Sunucudaki 3,7 saniyelik Omegatsu fazında zincirin eşyanın seviyesi kadar katlanır (en az 1x). Liderlik tablosu skoru fazdaki çiğ dokunuş sayısıdır; çarpan onu oynatmaz."
-lfa.mini.info.cpsBody	"Fire Master eşyası kuşanılıysa sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığınlar ilk yığından 100 saniye sonra söner; Ultimate hepsini tüketir. Buradaki CPS o büyümenin ölçümüdür, ödül değil."
 # Onay 35 (DENETIM-TR-ONAY-35-RN-2026-10-15, başka göz): 1 ONAY (cpsMasterBody) → silindi; 3 DÜZELT (fireBody · mugetsuBody · mini cpsBody: 100 sn ilk yığından · skor çiğ dokunuş) → defterde, onay 36.
+# Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → silindi. Defter 0 satır.

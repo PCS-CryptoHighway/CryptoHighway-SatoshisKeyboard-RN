@@ -96,7 +96,8 @@ M107 Classic başlığı kısa ada döner (onay 30 #2): öldü (nobet=1)
 M108 TR rehber bitişik RefineMaster döner: öldü (nobet=1)
 M109 EN rehber bitişik RefineMaster döner: öldü (nobet=1)
 M110 TR rehber büyük harf REFINEMASTER: öldü (nobet=1)
+M112 onaylı 309 gövde satırı deftere geri yazılır: öldü (nobet=1)
 M111 onaylı rehber 299 satırı deftere geri yazılır: öldü (nobet=1)
 
-TUTTU 99/99 · geçersiz 0
+TUTTU 100/100 · geçersiz 0
 ağaç: temiz

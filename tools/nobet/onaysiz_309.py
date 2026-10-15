@@ -3,8 +3,5 @@ künyesiyle (`kunye.katalog.ts › DAL_KAYDI`) hizalandı; «limit» → «tavan
 (KARAR 105 e). Onay başka göz (KARAR 81 c): satırı defterden silerken bu kümeden de AYNI commit'te çıkarır.
 """
 # Onay 35 (DENETIM-TR-ONAY-35-RN-2026-10-15, başka göz): cpsMasterBody ONAY → çıktı; 3 DÜZELT yeni metinle kalır (onay 36).
-BEKLENEN_309 = frozenset({
-    "lfa.classic.info.fireBody",
-    "lfa.classic.info.mugetsuBody",
-    "lfa.mini.info.cpsBody",
-})
+# Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → küme boş.
+BEKLENEN_309 = frozenset()

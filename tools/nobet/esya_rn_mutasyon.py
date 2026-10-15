@@ -174,6 +174,10 @@ M = [
      "\"Refine Master gates every rung\"", "\"RefineMaster gates every rung\""),
     ("M110 TR rehber büyük harf REFINEMASTER", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Bunların hepsinden önce: Refine Master\"", "\"Bunların hepsinden önce: REFINEMASTER\""),
+    # Onay 36: 309 gövdeleri ONAY → defter 0 satır; boş-defter kuralı 309 satırı için de.
+    ("M112 onaylı 309 gövde satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → silindi. Defter 0 satır.\n",
+     "# Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → silindi. Defter 0 satır.\nlfa.mini.info.cpsBody\t\"x\"\n"),
     ("M111 onaylı rehber 299 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
      "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\n",
      "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\nsrc/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title\t\"Refine Master seviyesi\"\n"),
