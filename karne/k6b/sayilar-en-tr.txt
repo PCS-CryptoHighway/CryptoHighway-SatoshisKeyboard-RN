@@ -6,7 +6,7 @@ Sezon · HXP çubuğu                    390 / 1000                390 / 1,000 H
 Sezon · VIP ödenek                    2500                      +2,500 Gold                       +2.500 Gold
 Sezon · etkinlik skoru                22590                     22.5K                             22,5 B
 Mağaza · Gold kademesi                25000                     25,000 GOLD                       25.000 GOLD
-Mağaza · paket içeriği                5000 + 3 scroll           5,000 Gold + 3x Refinement Boost Scroll 5.000 Gold + 3x Refinement Boost Scroll
+Mağaza · paket içeriği                5000 + 3 scroll           5,000 Gold + 3x Boost Scroll      5.000 Gold + 3x Boost Scroll
 Mağaza · VIP puanı                    747394027310              747.3B                            747,3 Mr
 Ayarlar · tüm zaman skoru             2500                      2.5K                              2,5 B
 İlerleme · drop oranı (Normal)        0.0999                    0.0999%                           %0,0999
