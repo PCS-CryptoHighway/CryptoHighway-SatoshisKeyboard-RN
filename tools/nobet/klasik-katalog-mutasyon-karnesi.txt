@@ -29,7 +29,9 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M28 Mini gövde kısa ada döner: öldü {'nobet': 1}
 ++ M29 TR Fire gövdesi 'dokunuş olmazsa söner'e döner: öldü {'nobet': 1}
 ++ M30 TR Omegatsu gövdesi sıra vaadine döner: öldü {'nobet': 1}
+++ M31 TR APS gövdesi eski 'kadar bonus hasar'a döner: öldü {'nobet': 1}
+++ M32 EN APS gövdesi eski iddiaya döner: öldü {'nobet': 1}
 ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
 ok C2 kontrol: süs sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
 geri alma tabanı: {'nobet': 0, 'jest': 0}
-SONUÇ: öldü 30 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
+SONUÇ: öldü 32 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0

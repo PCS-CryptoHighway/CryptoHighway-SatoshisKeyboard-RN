@@ -4,4 +4,6 @@ künyesiyle (`kunye.katalog.ts › DAL_KAYDI`) hizalandı; «limit» → «tavan
 """
 # Onay 35 (DENETIM-TR-ONAY-35-RN-2026-10-15, başka göz): cpsMasterBody ONAY → çıktı; 3 DÜZELT yeni metinle kalır (onay 36).
 # Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → küme boş.
-BEKLENEN_309 = frozenset()
+BEKLENEN_309 = frozenset({
+    "lfa.classic.info.cpsMasterBody",  # Blok 299 eki: Server 310 künye APS cümlesi (+%100 / APS, tavan)
+})

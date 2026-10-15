@@ -94,13 +94,14 @@ SV_ROZET = "src/features/lfa/badge/badge.service.ts"
 SV_KUNYE = "src/features/items/kunye/kunye.katalog.ts"
 # N10: Server künye şablonu (çapa; değişirse RN gövdesi yeniden ölçülür) → RN gövdesinin taşıması gereken iddia.
 KUNYE_CAPA = {
-    "APS_MASTER": ("Bonus damage equal to your APS, ceiling {n}.", "APS'in kadar bonus hasar — tavan {n}."),
-    "FIRE_MASTER": ("Holds up to {n} embers. Ten APS feeds one.", "En çok {n} köz taşır. On APS bir köz besler."),
+    # Server Blok 310 (sk-server-kunye-310): APS cümlesi motorun çarpanıyla, FIRE «fire yığını» (KARAR 107).
+    "APS_MASTER": ("Each APS adds +100% to a strike’s combo, ceiling {n} APS.", "Her APS vuruşun kombosuna +%100 ekler — tavan {n} APS."),
+    "FIRE_MASTER": ("Holds up to {n} fire stacks. Ten APS feeds one.", "En çok {n} fire yığını taşır. On APS bir fire yığını besler."),
     "OMEGATSU_MASTER": ("Inside Omegatsu the chain multiplies {n}x.", "Omegatsu içinde zincir {n}x katlanır."),
 }
 GOVDE_IDDIA = {  # anahtar → (EN zorunlu parçalar, TR zorunlu parçalar)
-    "lfa.classic.info.cpsMasterBody": (["Bonus damage equal to your APS", "ceiling"],
-                                       ["APS'in kadar bonus hasar — tavan", "seviye"]),
+    "lfa.classic.info.cpsMasterBody": (["Each APS adds +100% to a strike's combo", "ceiling", "in APS"],
+                                       ["Her APS vuruşun kombosuna +%100 ekler — tavan", "seviyesi kadar APS"]),
     # Onay 35: 100 sn ilk yığından (dokunuş yenilemez; `lfa.redis.ts` ilk yığın damgası) · skor fazdaki çiğ dokunuş, çarpansız.
     "lfa.classic.info.fireBody": (["Fire Master", "ten APS feeds one stack", "100 seconds after the first stack"],
                                   ["Fire Master", "on APS bir yığın besler", "ilk yığından 100 saniye"]),
@@ -109,6 +110,8 @@ GOVDE_IDDIA = {  # anahtar → (EN zorunlu parçalar, TR zorunlu parçalar)
     "lfa.mini.info.cpsBody": (["the Fire Master item", "100 seconds after the first stack"],
                               ["Fire Master eşyası", "ilk yığından 100 saniye"]),
 }
+# Server 310 öncesi künye iddiası (motor çarpanı "APS kadar" değil, APS başına +%100): geri gelirse 🔴.
+ESKI_APS = re.compile(r"Bonus damage equal to your APS|APS'in kadar bonus hasar", re.I)
 KISA_FIRE = re.compile(r"\bthe Fire item\b|(?<!Master )\bFire eşyası")
 SABIT_ROZET_ADI = re.compile(r"Ultimate Master Paragon")
 HARF_OYUNU = re.compile(r"\.split\(|toUpperCase|toLowerCase|charAt|\.replace\(|capitaliz", re.I)
@@ -454,6 +457,8 @@ for anahtar, (en_p, tr_p) in GOVDE_IDDIA.items():
         for p in parcalar:
             if p.lower() not in v.lower():
                 kirmizi.append(f"N10 locales/{dil}.json: {anahtar} künye iddiası «{p}» yok (Server künye cümlesiyle hizala)")
+        if ESKI_APS.search(v):
+            kirmizi.append(f"N10 locales/{dil}.json: {anahtar} eski künye iddiası «{ESKI_APS.search(v).group(0)}» (Server 310: APS başına +%100)")
         if KISA_FIRE.search(v):
             kirmizi.append(f"N10 locales/{dil}.json: {anahtar} eşya kısa adla «{KISA_FIRE.search(v).group(0)}» (KARAR 105 e → «Fire Master»)")
 for anahtar in GOVDE_IDDIA:

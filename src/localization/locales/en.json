@@ -1003,7 +1003,7 @@
         "ultimateTitle": "👑 Ultimate Master",
         "ultimateBody": "On ⚡ Ultimate the server consumes your combo and pays it into your wallet as virtual $, as is; no item multiplies it. Ultimate Master pays a Gold bonus at the same percentage on top: +70% at lvl 10, up to 1,000 Gold a day.",
         "cpsMasterTitle": "⚡ APS Master",
-        "cpsMasterBody": "Bonus damage equal to your APS, with a ceiling equal to the item's level. The faster you tap, the more APS you bring — up to that ceiling. The ceiling rises with every level.",
+        "cpsMasterBody": "Each APS adds +100% to a strike's combo, ceiling = the item's level in APS. The faster you tap, the more APS you bring — up to that ceiling. The ceiling rises with every level.",
         "mugetsuTitle": "🌙 Omegatsu Master",
         "mugetsuBody": "During the 3.7-second Omegatsu phase the server multiplies your chain by the item's level (at least 1x). The leaderboard score is raw taps inside the phase; the multiplier moves nothing there.",
         "idleTitle": "⏱ Chain windows",

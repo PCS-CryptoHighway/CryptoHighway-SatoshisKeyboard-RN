@@ -82,3 +82,6 @@
 # (APS kadar bonus · tavan = seviye · on APS bir yığın · seviye kadar katlar, en az 1x); «limit» → «tavan» (KARAR 57); «Fire Master eşyası». Onay başka göz (onaysiz_309.py).
 # Onay 35 (DENETIM-TR-ONAY-35-RN-2026-10-15, başka göz): 1 ONAY (cpsMasterBody) → silindi; 3 DÜZELT (fireBody · mugetsuBody · mini cpsBody: 100 sn ilk yığından · skor çiğ dokunuş) → defterde, onay 36.
 # Onay 36 (DENETIM-TR-ONAY-36-RN-2026-10-15, başka göz): 3/3 ONAY → silindi. Defter 0 satır.
+# Blok 299 eki (Server 310 künye APS cümlesi motorla hizalandı, KARAR 58 b; orkestra 571a6c0f): cpsMasterBody ilk cümlesi künye «Her APS vuruşun
+# kombosuna +%100 ekler — tavan {n} APS.» sözüne (yer tutucu → «eşyanın seviyesi kadar APS»). Onay başka göz (onaysiz_309.py).
+lfa.classic.info.cpsMasterBody	"Her APS vuruşun kombosuna +%100 ekler — tavan, eşyanın seviyesi kadar APS. Ne kadar hızlı dokunursan o kadar APS getirirsin, bu tavana kadar. Tavan her seviyede yükselir."
