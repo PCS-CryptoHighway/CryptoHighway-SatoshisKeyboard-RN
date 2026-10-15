@@ -19,6 +19,14 @@
  *
  * Türkçe büyütme motor yereline bırakılmaz (Hermes `toLocaleUpperCase('tr')`
  * Intl'e bağlı): i → İ, ı → I elle, kalan harfler `toUpperCase()`.
+ *
+ * KARAR 110 (e) eki (RN Blok 324): Türkçe metnin İÇİNDE İngilizce kalan söz
+ * (eşya/özellik adı — KARAR 57 "İngilizce kalanlar" + KARAR 105 Server katalog
+ * adları) KELİME düzeyinde yerelsiz büyür: «Fire yığını» → «FIRE YIĞINI»
+ * ("FİRE" değil). Liste tek kaynak `./ingilizce-sozler.json` (iOS `buyukHarf(.dil)`
+ * ile bayt bayt aynı; `tools/nobet/ingilizce_soz.py --yaz` üretir, elle yazılmaz).
+ * Söz = harf dizisi (`\p{L}+`); kesmeyle gelen Türkçe ek ayrı söz, Türkçe büyür
+ * («Master'ın» → «MASTER'IN»).
  */
 import { skDil } from '../kabuk/dil';
 import chEn from '../../localization/locales/en.json';
@@ -59,6 +67,7 @@ import terminalEn from '../terminal/dil/en.json';
 import terminalTr from '../terminal/dil/tr.json';
 import uyanisEn from '../uyanis/dil/en.json';
 import uyanisTr from '../uyanis/dil/tr.json';
+import ingilizceSozler from './ingilizce-sozler.json';
 
 export type HarfDili = 'en' | 'tr';
 /** `'dil'`: oyuncunun okuduğu çevrilmiş metin · `'kod'`: sembol, sunucu kodu, İngilizce veri adı. */
@@ -117,12 +126,21 @@ export const metinDili = (metin: string, dil: HarfDili = uygulamaDili()): HarfDi
  */
 const CARPAN_PARCASI = /(?<![\p{L}\p{N}])(\d(?:[\d.,]*\d)?)X(?![\p{L}\p{N}])/gu;
 
+/** TR metinde yerelsiz büyüyen İngilizce sözler (küçük ASCII; tek kaynak, KARAR 110 e eki). */
+const INGILIZCE_SOZ: ReadonlySet<string> = new Set<string>(ingilizceSozler);
+const SOZ = /\p{L}+/gu;
+
+/** Türkçe söz: i → İ, ı → I; listedeki İngilizce söz olduğu gibi (yerelsiz büyüyecek). */
+const trSoz = (soz: string): string =>
+  INGILIZCE_SOZ.has(soz.toLowerCase()) ? soz : soz.replace(/i/g, 'İ').replace(/ı/g, 'I');
+
 /**
- * `metin`i verilen dilde büyütür: TR i → İ, ı → I; EN yerelsiz. Kaldıraç ve
- * çarpan sonda KÜÇÜK ASCII x kalır (`1,0x` · `12.5x` · `250x`; iOS `RDLKasa.buyut`).
+ * `metin`i verilen dilde büyütür: TR i → İ, ı → I (İngilizce kalan söz hariç,
+ * kelime düzeyinde); EN yerelsiz. Kaldıraç ve çarpan sonda KÜÇÜK ASCII x kalır
+ * (`1,0x` · `12.5x` · `250x`; iOS `RDLKasa.buyut`).
  */
 export const buyukHarfDilde = (metin: string, dil: HarfDili): string =>
-  (dil === 'tr' ? metin.replace(/i/g, 'İ').replace(/ı/g, 'I') : metin).toUpperCase().replace(CARPAN_PARCASI, '$1x');
+  (dil === 'tr' ? metin.replace(SOZ, trSoz) : metin).toUpperCase().replace(CARPAN_PARCASI, '$1x');
 
 /** TEK büyük harf yardımcısı (iOS `buyukHarf(_ kip:)`). `'dil'` → metnin kendi dili · `'kod'` → yerelsiz. */
 export const buyukHarf = (metin: string, kip: HarfKipi): string =>

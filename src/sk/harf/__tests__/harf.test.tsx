@@ -147,18 +147,15 @@ describe('İngilizce kalan söz kelime düzeyinde (KARAR 110 e eki)', () => {
     expect(buyukHarfDilde('Fire yığını 2,5x', 'tr')).toBe('FIRE YIĞINI 2,5x');
   });
   it('listenin her sözü TR büyütmede yerelsiz (tek kaynak)', () => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const liste: string[] = require('../ingilizce-sozler.json');
     expect(liste.length).toBeGreaterThan(50);
     const sapan = liste.filter(s => buyukHarfDilde(s, 'tr') !== s.toUpperCase());
     expect(sapan).toEqual([]);
   });
   it('her TR katalog metni büyütülünce İngilizce sözde noktalı İ 0', () => {
-    /* eslint-disable @typescript-eslint/no-var-requires */
     const fs = require('fs');
     const path = require('path');
     const liste = new Set<string>(require('../ingilizce-sozler.json'));
-    /* eslint-enable @typescript-eslint/no-var-requires */
     const kok = path.resolve(__dirname, '../../..');
     const dosyalar: string[] = [];
     const gez = (d: string) => {

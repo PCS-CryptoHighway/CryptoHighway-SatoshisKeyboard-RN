@@ -275,8 +275,15 @@ def main():
         govde = re.search(r"export const buyukHarfDilde\b(.*?)\n\n", harf, re.S)
         if not kume:
             kirmizi.append(f"S3 {HARF} liste kümesi (`new Set<string>({ad})`) yok")
-        elif not govde or kume.group(1) not in govde.group(1):
-            kirmizi.append(f"S3 {HARF} `buyukHarfDilde` İngilizce söz kümesini ({kume.group(1)}) okumuyor")
+        else:
+            # Kümeyi okuyan yardımcılar (`const trSoz = … INGILIZCE_SOZ …`); buyukHarfDilde
+            # kümeyi ya doğrudan ya bu yardımcılardan biriyle okur.
+            okuyan = {kume.group(1)} | {
+                m.group(1) for m in re.finditer(r"\nconst\s+(\w+)\s*=(.*?)(?=\n\n|\nexport|\Z)", harf, re.S)
+                if re.search(rf"\b{kume.group(1)}\b", m.group(2)) and m.group(1) != kume.group(1)
+            }
+            if not govde or not any(re.search(rf"\b{o}\b", govde.group(1)) for o in okuyan):
+                kirmizi.append(f"S3 {HARF} `buyukHarfDilde` İngilizce söz kümesini ({kume.group(1)}) okumuyor")
     for y in izlenen_dosyalar("src/**/*.ts", "src/**/*.tsx"):
         if "__tests__" in y or y == HARF:
             continue
