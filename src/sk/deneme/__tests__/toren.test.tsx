@@ -296,13 +296,19 @@ const iosKok = iosAdaylari.find(k => {
   const p = path.join(k, LOC.replace('%s', 'en'));
   return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('"sk.deneme.acilim.kusan"');
 });
+const { cogulMetinleri, cogulYolu } = require('../../../../tools/jest/cogulMetin');
+/** iOS tablosu + çoğul tablosu (`cogul_okuyucu` C1: çoğul biçimi olan anahtar da okunur). */
 const strings = (kok: string, dil: string): Record<string, string> => {
-  const t = fs.readFileSync(path.join(kok, LOC.replace('%s', dil)), 'utf8');
-  return Object.fromEntries([...t.matchAll(/^"([^"]+)" = "((?:[^"\\]|\\.)*)";/gm)].map(m => [m[1], m[2]]));
+  const yol = path.join(kok, LOC.replace('%s', dil));
+  const t = fs.readFileSync(yol, 'utf8');
+  const duz = Object.fromEntries([...t.matchAll(/^"([^"]+)" = "((?:[^"\\]|\\.)*)";/gm)].map(m => [m[1], m[2]]));
+  const sozluk = cogulYolu(yol);
+  return { ...duz, ...(fs.existsSync(sozluk) ? cogulMetinleri(fs.readFileSync(sozluk, 'utf8')) : {}) };
 };
 
+// Web kardeşi (iOS/Server yardımcısının dışında): kök VE ref kendi env'inden (`kardes_ref` K2).
 const WEB = process.env.SK_DENEME_WEB_KOK || path.resolve(KOK, '..', 'CryptoHighwayApp');
-const WEB_REF = 'origin/w-trial-221';
+const WEB_REF = process.env.SK_DENEME_WEB_REF || 'origin/w-trial-221';
 const webJson = (f: string): Record<string, string> | null => {
   const ortam = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
   try {
