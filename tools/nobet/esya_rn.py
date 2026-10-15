@@ -39,6 +39,11 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      EN+TR katalog değeri ve `.tsx` `t('anahtar', 'yedek')` yedek metni; Classic çekmece satırı + Refinement ekran başlığı
      katalogdan EN = TR = «Quantum Reforge». Dar istisna adıyla (yedek söz kalkınca BAYAT): `refinement.failed` ·
      `refinement.errorDesc` (ekranın 12 anahtarı katalogda yok — ayrı dilim).
+     Ek 8 (Blok 283, orkestra 571a6c0f; KARAR 57 · 94–104): `src/screens/RefinementScreen/**.tsx` içindeki her `t('anahtar')`
+     EN + TR katalogda (`locales/{en,tr}.json`) dize yaprağı olarak var (eksik 0) · `t()` yedeği katalog EN'iyle bayt bayt ·
+     TR değeri EN'den farklı (yalnız onaylı ad EN = TR: `refinement.title` · `refinement.refineBtn` «Quantum Reforge») ·
+     ekran anahtarı ≥ 15 (yoksa ÖLÇÜLEMEDİ) · `item_stats` EN ↔ TR aynı anahtar kümesi · Refinement yedek istisnası kapandı
+     (küme boş) · KARAR 102 (iç ad 0): API alan/yol adı (`itemCode` · `/users` yolu) EN + TR katalogda ve `t()` yedeğinde 0.
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -89,8 +94,12 @@ TEKLIF_SATIS = re.compile(r"\bteklif\s*/\s*satış\b", re.I)  # KARAR 104 (b): i
 REALIZE = re.compile(r"\bRealize (?:Et|ediliyor)\w*|\bGerçekleştir\b")  # KARAR 104 (c): realize düğmesi = kapat
 REFINEMENT = re.compile(r"\brefinement\b", re.I)  # ek 6: Classic adı Quantum Reforge (kod/rota adı `Refinement` kalır)
 T_YEDEK = re.compile(r"""\bt\(\s*['"`]([^'"`]+)['"`]\s*,\s*(['"`])(.*?)\2""")
-REFINEMENT_YEDEK_IZIN = {"refinement.failed", "refinement.errorDesc"}
+REFINEMENT_YEDEK_IZIN = set()  # ek 8 (Blok 283): ekranın anahtarları kataloğa girdi → `refinement.failed` · `refinement.errorDesc` istisnası kapandı
 QR_ANAHTAR = ("sidebar.sections.inventory.refinement", "refinement.title")
+T_ANAHTAR = re.compile(r"""\bt\(\s*['"]([\w.]+)['"]\s*(?:,\s*(['"`])((?:(?!\2).)*?)\2)?""", re.S)  # ek 8: çok satırlı t() çağrısı
+API_AD = re.compile(r"\bitemCode\b|/users?/")  # ek 8 (KARAR 102): API alan/yol adı oyuncu cümlesinde 0
+_RS = "src/screens/RefinementScreen"
+EN_ESIT_TR = {"refinement.title", "refinement.refineBtn"}  # onaylı ad «Quantum Reforge» (KARAR 57 f; iOS forge.quantumReforge.caps)
 CPC = re.compile(r"\bCPC\b")  # onay 16 D-1: combo per tap = CPT (Laser ile tek kısaltma)
 CPC_TSX = re.compile(r""">\s*CPC\s*<|['"`]CPC['"`]""")  # oyuncuya çizilen JSX metni / dize (yorum değil)
 BACKEND = re.compile(r"\bbackend\b", re.I)  # onay 16 D-2: geliştirici sözü → server
@@ -259,6 +268,43 @@ for a in QR_ANAHTAR:
                     ("en", {k: v for (c, k), v in en_tablo.items() if c == _TR})):
         if tb.get(a) != "Quantum Reforge":
             kirmizi.append(f"E6 locales/{dil}.json: {a} «{tb.get(a)}» ≠ «Quantum Reforge» (KARAR 57 f; iOS page.quantumForge)")
+# Ek 8 (Blok 283): RefinementScreen Türkçesi
+_loc_en = {k: v for (c, k), v in en_tablo.items() if c == _TR}
+_loc_tr = {k: v for (c, k), v in tablo.items() if c == _TR}
+for (c, k), v in sorted(tablo.items()):
+    if API_AD.search(v):
+        kirmizi.append(f"E6 {c}: {k} API adı «{API_AD.search(v).group(0)}» (KARAR 102 → oyuncu sözü)")
+for (c, k), v in sorted(en_tablo.items()):
+    if API_AD.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} API adı «{API_AD.search(v).group(0)}» (KARAR 102 → oyuncu sözü)")
+_rs_anahtar = {}
+for p in sorted(glob.glob(os.path.join(KOK, _RS, "**/*.tsx"), recursive=True)):
+    with open(p, encoding="utf-8") as f:
+        _metin = f.read()
+    for m in T_ANAHTAR.finditer(_metin):
+        _rs_anahtar.setdefault(m.group(1), []).append(
+            (os.path.relpath(p, KOK), _metin.count("\n", 0, m.start()) + 1, m.group(3)))
+for a, yerler in sorted(_rs_anahtar.items()):
+    en_d, tr_d = _loc_en.get(a), _loc_tr.get(a)
+    for dil, d in (("en", en_d), ("tr", tr_d)):
+        if not isinstance(d, str):
+            kirmizi.append(f"E6 locales/{dil}.json: {a} yok — RefinementScreen t('{a}') yedeğe düşer (ek 8, eksik 0)")
+    if isinstance(en_d, str) and isinstance(tr_d, str) and en_d == tr_d and a not in EN_ESIT_TR:
+        kirmizi.append(f"E6 locales/tr.json: {a} «{tr_d}» EN ile aynı — TR yazılmamış (ek 8)")
+    for dosya, n, yedek in yerler:
+        if yedek is not None and isinstance(en_d, str) and yedek != en_d:
+            kirmizi.append(f"E6 {dosya}:{n} t('{a}') yedeği «{yedek}» ≠ katalog EN «{en_d}» (ek 8)")
+        if yedek is not None and API_AD.search(yedek):
+            kirmizi.append(f"E6 {dosya}:{n} t('{a}') yedeğinde API adı «{API_AD.search(yedek).group(0)}» (KARAR 102)")
+for a in sorted(EN_ESIT_TR):
+    if _loc_en.get(a) != "Quantum Reforge" or _loc_tr.get(a) != "Quantum Reforge":
+        kirmizi.append(f"E6 locales: {a} EN «{_loc_en.get(a)}» / TR «{_loc_tr.get(a)}» ≠ «Quantum Reforge» (KARAR 57 f)")
+_ist_en = {k.split(".", 1)[1] for k in _loc_en if k.startswith("item_stats.")}
+_ist_tr = {k.split(".", 1)[1] for k in _loc_tr if k.startswith("item_stats.")}
+if not _ist_en or _ist_en != _ist_tr:
+    kirmizi.append(f"E6 locales: item_stats EN {sorted(_ist_en)} ↔ TR {sorted(_ist_tr)} (RefinementStats stat satırı, ek 8)")
+if len(_rs_anahtar) < 15:
+    kirmizi.append(f"E6 RefinementScreen t() anahtarı {len(_rs_anahtar)} < 15 — ÖLÇÜLEMEDİ")
 if len(_tsx) < 100:
     kirmizi.append(f"E6 .tsx taraması {len(_tsx)} dosya < 100 — ÖLÇÜLEMEDİ")
 if len(en_tablo) < 1000:
@@ -298,4 +344,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · defter 272 {len(BEKLENEN_272)} satır")
