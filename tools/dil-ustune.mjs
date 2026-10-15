@@ -44,24 +44,13 @@ export const USTUNE = {
     'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
     'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
     'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
-    // KARAR 103 (a) trade = işlem — RN Blok 272 eki 2 (Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A I11/R9,
-    // metin bayt bayt). iOS L1 dilimi (`sk-ios-feda-266`) `sk`ye inince KAPANDI → sil.
-    'lfa.tutorial.hurts.i1.d': { tr: ['Trade kızardığındaki', 'İşlem kızardığındaki'] },
     // KARAR 104 (a) "aynı seviye feda" — iOS 266 02acfae6 sözü, bayt bayt (ek 7). iOS 266 `sk`ye inince KAPANDI → sil.
     'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
     'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
   },
-  // KARAR 103 — RN Blok 272 eki 2 (Denetim 274 §A I2 · I3 · I17 · I9 · I10 · R8, metin bayt bayt). iOS L1 dilimi
-  // `sk`ye inince (magaza `subs.p1xRule`: iOS 244 8519ff23 zaten «el değiştirir») KAPANDI → sil.
-  ayarlar: {
-    'settings.notif.topic.trade': { tr: ['Trade', 'İşlem'] },
-    'notifications.primer.body': { tr: ['Sistem, Pazar, Trade,', 'Sistem, Pazar, İşlem,'] },
-  },
   lonca: {
     // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
     'orders.mine.fault.cancel': { tr: ['Geri çekme tamamlanamadı', 'Geri çekme tamamlanmadı'] },
-    'orderhub.feeds.line': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
-    'orderhub.feeds.quiet': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
   },
   defterler: {
     // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
@@ -79,6 +68,10 @@ export const USTUNE = {
       ],
     },
   },
+  // KAPANDI 10-16 (RN Blok 350), kaynak iOS `origin/sk-ios-kesme-317` a250a961: lonca `orderhub.feeds.line` · `orderhub.feeds.quiet`
+  // («Her zincir, her işlem», KARAR 103 a) · ayarlar `settings.notif.topic.trade` «İşlem» · `notifications.primer.body` «Sistem, Pazar,
+  // İşlem,» (KARAR 103 b; iOS f5ca358c/a784c7e6/672ec061 aynı bayt) silindi · rehber `lfa.tutorial.hurts.i1.d` «İşlem kızardığındaki» parçası
+  // AŞILDI: iOS 012329eb onay 50 B-2 «Pozisyon kızardığındaki» (KARAR 57) yazar → çapa kayboldu, parça silindi, RN iOS baytını alır.
   // KAPANDI 10-16 (onay 47/48 sonrası, RN), kaynak iOS `origin/sk-ios-kesme-317` 6e3e79c9 (c7214706 «4 guide rows to RN 343
   // bytes» · ed93cda4 KARAR 103 e): magaza `guide.forge.i1/i4` · `guide.subs.i2/i3` (KARAR 94 item = eşya, Blok 343) ·
   // ayarlar `settings.graphics.preset.d.performance.4` («okunurluktan ödün verilmez») · salon `identity.piecesHeld` («al ve sat») ·
