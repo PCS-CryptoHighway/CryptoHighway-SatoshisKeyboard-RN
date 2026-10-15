@@ -1,0 +1,19 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ M1 dokunuşa crit zarı döner (Math.random() < 0.05 → ×10): öldü {'nobet': 1, 'jest': 1}
+++ M2 ItemSlots yine LFA3Store equippedItems'ı okur: öldü {'nobet': 1, 'jest': 1}
+++ M3 EN loadoutBody'ye '+1 CPS' geri gelir: öldü {'nobet': 1}
+++ M4 TR loadoutBody'ye 'Critical Overdrive' adı girer: öldü {'nobet': 1}
+++ M5 HUD momentum bonusu geri çizilir: öldü {'nobet': 1, 'jest': 1}
+++ M6 saniyede Prism ×1.5 döner: öldü {'nobet': 1, 'jest': 1}
+++ M7 çevrimdışında Prism ×1.5 döner: öldü {'nobet': 1, 'jest': 1}
+++ M8 lazer alımında eski momentum CPS'e eklenir: öldü {'nobet': 1, 'jest': 1}
+++ M9 ItemSlots kendi renk kopyasını kullanır (tek kaynak bozulur): öldü {'nobet': 1}
+++ M10 yuva adı harf oyunuyla kısalır (split): öldü {'nobet': 1, 'jest': 1}
+++ M11 ITEM_COLORS @deprecated işareti düşer: öldü {'nobet': 1}
+++ M12 persist alanı equippedItems partialize'dan düşer (cihaz kaydı uyumu): öldü {'nobet': 1}
+++ M13 EN offlineBody'ye Momentum inkâr cümlesi döner: öldü {'nobet': 1}
+++ M14 HUD yetim lfa.hud.momentum anahtarını okur: öldü {'nobet': 1, 'jest': 1}
+++ M15 Laser'da Prism adıyla çarpan cümlesi (EN goalBody): öldü {'nobet': 1}
+ok C1 kontrol: ItemSlots yorum satırı değişir (eşdeğer): yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 15 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
