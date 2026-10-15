@@ -219,8 +219,14 @@ M = [
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN GERÇEKLEŞEN İŞLEM YOK"),
     ("M130 defter dışı yaprağa «gerçekleşen kâr» girer", LO, "\"Henüz eşya yok\"", "\"Henüz gerçekleşen kâr yok\""),
     ("M131 emir dolumu istisnası bayatlar (söz gitti, satır kaldı)", LO, "Emrin tamamı gerçekleşti", "Emrin tamamı doldu"),
-    ("M132 defter 334 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_334.py",
-     "    \"realizeSheet.explanationOther\",\n", ""),
+    # Onay 45: defter 334 boşaldı → M132 boş-defter kuralına; M134/M135 yalnız ONAY_334 çivisi yakalar (söz «gerçekleş» değil).
+    ("M132 onaylı 334 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.\n",
+     "# Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.\nsrc/sk/piyasa/dil/tr.json:sk.m3.piyasa.board.bos\t\"BOŞ · BUGÜN SONUÇLANMIŞ İŞLEM YOK\"\n"),
+    ("M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz)", "src/sk/piyasa/dil/tr.json",
+     "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN KAPANAN İŞLEM YOK"),
+    ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
+     "alır: LFA'da düşen", "alır: LFA'de düşen"),
     ("M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat)", LO,
      "fiyatlarından tüm {{count}} açık pozisyonu kapatır.", "fiyatlarından tüm {{count}} açık pozisyonu gerçekleştirir."),
 ]
