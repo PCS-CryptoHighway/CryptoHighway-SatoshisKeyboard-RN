@@ -248,28 +248,38 @@ export const BASLANGIC_ANAHTARI = 'starter_499';
 export interface PaketIcerigi {
   itemCode: string;
   quantity: number;
+  /**
+   * KARAR 105 (c) · Server Blok 290 add-only: satırdaki eşyanın katalog adı (DB `Item.name`);
+   * katalogda yoksa ya da eski sunucuda alan yoksa `null`.
+   */
+  name: string | null;
 }
 
 /** `itemsJson` / `items` → güvenli liste (bozuk satır atlanır, uydurulmaz). */
 export const paketIcerigi = (ham: unknown): PaketIcerigi[] =>
   Array.isArray(ham)
     ? ham.flatMap(x => {
-        const o = x as { itemCode?: unknown; quantity?: unknown };
+        const o = x as { itemCode?: unknown; quantity?: unknown; name?: unknown };
         return typeof o?.itemCode === 'string'
-          ? [{ itemCode: o.itemCode, quantity: Math.max(1, Math.trunc(Number(o.quantity) || 1)) }]
+          ? [
+              {
+                itemCode: o.itemCode,
+                quantity: Math.max(1, Math.trunc(Number(o.quantity) || 1)),
+                name: typeof o.name === 'string' && o.name.trim() !== '' ? o.name : null,
+              },
+            ]
           : [];
       })
     : [];
 
-/** iOS `prettyFounderItemName`: `REFINEMENT_BOOST_SCROLL` → "Refinement Boost Scroll". */
-export const esyaAdi = (kod: string): string =>
-  kod
-    .split('_')
-    .filter(Boolean)
-    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
-    .join(' ');
+/**
+ * KARAR 105: `name ?? itemCode` — eşya adı sunucu kataloğundan; yoksa kod OLDUĞU GİBİ.
+ * İstemci koddan ad üretmez (eski iOS `prettyFounderItemName` aynası "Itm 001" /
+ * "Refinement Boost Scroll" üretiyordu).
+ */
+export const esyaAdi = (i: Pick<PaketIcerigi, 'itemCode' | 'name'>): string => i.name ?? i.itemCode;
 
-export const esyaSatiri = (i: PaketIcerigi) => (i.quantity > 1 ? `${i.quantity}x ${esyaAdi(i.itemCode)}` : esyaAdi(i.itemCode));
+export const esyaSatiri = (i: PaketIcerigi) => (i.quantity > 1 ? `${i.quantity}x ${esyaAdi(i)}` : esyaAdi(i));
 
 /** iOS `dynamicPackContentsLine`: "5,000 Gold + 3x Boost Scroll" — erişim paketinde ''. */
 export const paketIcerikSatiri = (gold: number, ham: unknown, dil: SayiDili): string => {

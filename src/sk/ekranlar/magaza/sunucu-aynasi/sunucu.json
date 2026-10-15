@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk @ 3eab805d",
+  "kaynak": "Server sk @ 0cab6cf6",
   "uretici": "src/sk/ekranlar/magaza/sunucu-aynasi/uret.mjs",
   "paketKatalogu": [
     "key",
@@ -28,6 +28,18 @@
     "priceUsd"
   ],
   "kurucuAnahtari": "genesis_founder",
+  "paketSatiri": [
+    "itemCode",
+    "quantity",
+    "level",
+    "name"
+  ],
+  "kurucuPaketSatiri": [
+    "itemCode",
+    "quantity",
+    "level",
+    "name"
+  ],
   "topup": [
     "id",
     "currency",

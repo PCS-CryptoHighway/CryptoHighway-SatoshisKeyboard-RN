@@ -10,4 +10,10 @@ _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 24 (DENETIM-TR-ONAY-24-RN-2026-10-15): ek 10 item_stats 3 satır ONAY → küme boş.
 BEKLENEN_272 = frozenset({
     "lfa.items.CPS_MASTER.statLabel",  # ek 12 (onay 24 §D-2): «Maks. CPT Tavanı»
+    # Blok 297 (KARAR 105 a · b): LFA Classic bilgi kartı başlıkları kodsuz + «Omegatsu Master» (EN = TR)
+    "lfa.classic.info.fireTitle",
+    "lfa.classic.info.ultimateTitle",
+    "lfa.classic.info.cpsMasterTitle",
+    "lfa.classic.info.mugetsuTitle",
+    "lfa.items.MUGETSU_MASTER.name",
 })

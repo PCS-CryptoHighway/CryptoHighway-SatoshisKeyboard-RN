@@ -24,7 +24,7 @@ export interface PaketKatalogSatiri {
   name: string;
   description: string | null;
   gold: number;
-  /** `[{ itemCode, quantity }]` — sunucu `itemsJson`ı olduğu gibi döner. */
+  /** `[{ itemCode, quantity, level?, name }]` — `name` katalog adı (KARAR 105 c, Server 290 add-only; yoksa null). */
   itemsJson: unknown;
   founderWindowHours: number | null;
   /**
@@ -125,6 +125,10 @@ export const OKUNAN_ALANLAR = {
   paketKatalogu: ['key', 'googleProductId', 'name', 'description', 'gold', 'itemsJson', 'owned'],
   kurucuTeklifi: ['available', 'serverNow', 'windowEndsAt', 'pack'],
   kurucuPaketi: ['key', 'name', 'description', 'gold', 'items'],
+  /** `itemsJson[i]` (katalog) — KARAR 105: ad sunucudan (`name ?? itemCode`). */
+  paketSatiri: ['itemCode', 'quantity', 'name'],
+  /** `pack.items[i]` (Genesis) — aynı satır biçimi. */
+  kurucuPaketSatiri: ['itemCode', 'quantity', 'name'],
   topup: ['id', 'currency', 'amount', 'googleProductId', 'defaultPrice', 'defaultPriceCurrency'],
   vipDurumu: ['available', 'tierName', 'color', 'lifetimePoints', 'activePerksEnabled', 'nextTier', 'pointsIntoTier', 'pointsForNextTier'],
   siraDurumu: ['available', 'orders', 'me', 'vanguard'],

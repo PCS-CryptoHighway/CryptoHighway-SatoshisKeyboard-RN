@@ -164,15 +164,23 @@ describe('paketler', () => {
     expect(kurucuGoogleKimligi(undefined, [p('genesis_founder')])).toBeNull();
   });
   it('içerik satırı: Gold + eşyalar; bozuk satır atlanır; erişim paketinde boş', () => {
-    expect(paketIcerigi([{ itemCode: 'A', quantity: 3 }, { nope: 1 }, { itemCode: 'B' }])).toEqual([
-      { itemCode: 'A', quantity: 3 },
-      { itemCode: 'B', quantity: 1 },
+    expect(
+      paketIcerigi([{ itemCode: 'A', quantity: 3, name: 'Alpha' }, { nope: 1 }, { itemCode: 'B' }, { itemCode: 'C', name: ' ' }]),
+    ).toEqual([
+      { itemCode: 'A', quantity: 3, name: 'Alpha' },
+      { itemCode: 'B', quantity: 1, name: null },
+      { itemCode: 'C', quantity: 1, name: null },
     ]);
     expect(paketIcerigi(null)).toEqual([]);
-    expect(paketIcerikSatiri(5000, [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }], 'en')).toBe('5,000 Gold + 3x Refinement Boost Scroll');
-    expect(paketIcerikSatiri(5000, [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3 }], 'tr')).toBe('5.000 Gold + 3x Refinement Boost Scroll');
+    // KARAR 105 · Server 290: ad sunucu kataloğundan (`itemsJson[i].name`).
+    const scroll = [{ itemCode: 'REFINEMENT_BOOST_SCROLL', quantity: 3, name: 'Boost Scroll' }];
+    expect(paketIcerikSatiri(5000, scroll, 'en')).toBe('5,000 Gold + 3x Boost Scroll');
+    expect(paketIcerikSatiri(5000, scroll, 'tr')).toBe('5.000 Gold + 3x Boost Scroll');
+    expect(paketIcerikSatiri(0, [{ itemCode: 'ITM_001', quantity: 1, name: 'Chaos Blade' }], 'en')).toBe('Chaos Blade');
     expect(paketIcerikSatiri(0, [], 'en')).toBe('');
-    expect(esyaAdi('ITM_001')).toBe('Itm 001');
+    // Ad yoksa (290 öncesi sunucu / katalogda yok) kod OLDUĞU GİBİ — koddan ad üretilmez ("Itm 001" yok).
+    expect(esyaAdi({ itemCode: 'ITM_001', name: null })).toBe('ITM_001');
+    expect(paketIcerikSatiri(0, [{ itemCode: 'REFINEMENT_COPY_SCROLL', quantity: 2 }], 'en')).toBe('2x REFINEMENT_COPY_SCROLL');
   });
 });
 

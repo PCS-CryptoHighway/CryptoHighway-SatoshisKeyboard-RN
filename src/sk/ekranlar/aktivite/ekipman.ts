@@ -14,7 +14,7 @@ import { sayiMetni, tamSayiMetni, seciliParaDili } from '../../sayi/sayi';
 import { MAGAZA_KIMLIK } from '../magaza/renkler';
 import { t } from '../ilerleme/dil';
 import type { BadgeSlotResponse } from '../../../services/lfa/lfa.types';
-import type { AktifRozet } from '../../lfa/rozetPasif';
+import { esyaAdi, esyaAdiBul, type AdliEsya, type AktifRozet } from '../../lfa/rozetPasif';
 
 /** Bir setin kaç parçası (iOS sabit `/3`). */
 export const SET_BOYU = 3;
@@ -91,15 +91,13 @@ export const yuvaAltSatiri = (yuva: BadgeSlotResponse | undefined): YuvaAltSatir
   return { metin: n > 0 ? `${n}/${SET_BOYU}` : SifirYasasi.toTarget(SET_BOYU), tam: false };
 };
 
-/** iOS `BadgeStatus.SetItem.displayName` — kanonik kısa adlar (verbatim). */
-const SET_ADI: Readonly<Record<string, string>> = {
-  FIRE_MASTER: 'FireMaster',
-  APS_MASTER: 'APSMaster',
-  OMEGATSU_MASTER: 'OmegatsuMaster',
-  ATACK_MASTER: 'AtackMaster',
-  ULTIMATE_MASTER: 'UltimateMaster',
-};
-export const setEsyaAdi = (itemCode: string): string => SET_ADI[itemCode] ?? itemCode;
+/**
+ * Rozet çipindeki set eşyasının adı — KARAR 105 (DERSLER 105 c · e): sunucu katalog adı
+ * (yuvaların kuşanılı eşyaları · oyuncunun LFA eşyaları); yoksa kod olduğu gibi. Eski sabit
+ * kısa ad tablosu («OmegatsuMaster» · «AtackMaster», iOS `SetItem.displayName` kopyası) kalktı.
+ */
+export const setEsyaAdi = (itemCode: string, kaynaklar: ReadonlyArray<ReadonlyArray<AdliEsya> | null | undefined>): string =>
+  esyaAdi(itemCode, esyaAdiBul(itemCode, kaynaklar));
 
 /** iOS `LFAPasifDurumu` — sunucu `passiveState`. */
 const uyuyor = (a: Partial<AktifRozet>): boolean => a.passiveState === 'DORMANT';

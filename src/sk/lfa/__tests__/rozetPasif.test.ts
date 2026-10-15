@@ -9,6 +9,7 @@ import {
   AktifRozet,
   ULTIMATE_GOLD_GUNLUK_TAVAN,
   esyaAdi,
+  esyaAdiBul,
   goldBonusDegeri,
   goldBonusSatiri,
   goldBonusYuzdesi,
@@ -69,24 +70,31 @@ describe('D6 — pasif satırı', () => {
   it('ACTIVE: ad · seviye · durum (EN/TR)', async () => {
     const r = ultimate({ itemCode: 'OMEGATSU_MASTER', passives: { omegatsuComboMultiplier: 10 } });
     await dil('en');
-    expect(pasifSatiri(r)).toBe('Omegatsu Master · Lv 10 · ACTIVE');
+    expect(pasifSatiri(r, 'Omegatsu Master')).toBe('Omegatsu Master · Lv 10 · ACTIVE');
     await dil('tr');
-    expect(pasifSatiri(r)).toBe('Omegatsu Master · Seviye 10 · AKTİF');
+    expect(pasifSatiri(r, 'Omegatsu Master')).toBe('Omegatsu Master · Seviye 10 · AKTİF');
   });
   it('DORMANT: seviye yazılmaz, ASLEEP / UYUYOR', async () => {
     const r = ultimate({ passiveLevel: null, passiveState: 'DORMANT', passives: {} });
     await dil('en');
-    expect(pasifSatiri(r)).toBe('Ultimate Master · ASLEEP');
+    expect(pasifSatiri(r, 'Ultimate Master')).toBe('Ultimate Master · ASLEEP');
     await dil('tr');
-    expect(pasifSatiri(r)).toBe('Ultimate Master · UYUYOR');
+    expect(pasifSatiri(r, 'Ultimate Master')).toBe('Ultimate Master · UYUYOR');
+    // KARAR 105: sunucu adı yoksa kod olduğu gibi (ad uydurulmaz)
+    expect(pasifSatiri(r)).toBe('ULTIMATE_MASTER · UYUYOR');
   });
   it('eski sunucu (durum alanı yok): durum iddia edilmez', async () => {
     await dil('en');
     const r = ultimate({ passiveState: undefined, passiveLevel: undefined });
-    expect(pasifSatiri(r)).toBe('Ultimate Master');
+    expect(pasifSatiri(r, 'Ultimate Master')).toBe('Ultimate Master');
   });
-  it('eşya kodu ham gitmez', () => {
-    expect(esyaAdi('PRISM_REFRACTOR')).toBe('Prism Refractor');
+  it('KARAR 105: ad sunucudan (name ?? itemCode); koddan ad üretilmez', () => {
+    expect(esyaAdi('PRISM_REFRACTOR', 'Prism Refractor')).toBe('Prism Refractor');
+    expect(esyaAdi('ATACK_MASTER')).toBe('ATACK_MASTER');
+    expect(esyaAdi('ATACK_MASTER', '  ')).toBe('ATACK_MASTER');
+    const kaynaklar = [undefined, [{ itemCode: 'APS_MASTER', name: '' }], [{ itemCode: 'APS_MASTER', name: 'APS Master' }]];
+    expect(esyaAdiBul('APS_MASTER', kaynaklar)).toBe('APS Master');
+    expect(esyaAdiBul('OMEGATSU_MASTER', kaynaklar)).toBeNull();
   });
 });
 

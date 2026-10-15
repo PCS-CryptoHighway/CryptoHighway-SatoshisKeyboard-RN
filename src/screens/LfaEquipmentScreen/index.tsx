@@ -22,6 +22,7 @@ import { useRenk } from '../../sk/ekran/tema';
 import { useTranslation } from 'react-i18next';
 import {
   esyaAdi,
+  esyaAdiBul,
   goldBonusSatiri,
   goldBonusYuzdesi,
   pasifDurumu,
@@ -65,8 +66,12 @@ const LfaEquipmentScreen = () => {
   const passiveMutation = useSelectLfaBadgePassive();
   const activeBadge = badgeStatus?.activeBadge ?? null;
   const goldYuzde = goldBonusYuzdesi(activeBadge);
+  // KARAR 105: eşya adı sunucudan (envanter · kuşanılı · rozet yuvası; iOS `pasifEsyaAdi`); yoksa kod.
+  const adKaynaklari = [inventoryData?.data, equippedData?.data, badgeSlot?.equippedItems];
+  const sunucuAdi = (kod: string) => esyaAdiBul(kod, adKaynaklari);
+  const aktifPasifAdi = activeBadge ? sunucuAdi(activeBadge.itemCode) : null;
   // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
-  usePasifUykuBildirimi(activeBadge);
+  usePasifUykuBildirimi(activeBadge, aktifPasifAdi);
 
   // Owned items by code
   const ownedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
@@ -182,7 +187,7 @@ const LfaEquipmentScreen = () => {
               </Text>
               {/* D6 — pasif · seviye · durum; D2 — Ultimate ise Gold bonusu + tavan */}
               {isComplete && activeBadge && (
-                <Text style={styles.passiveLine}>{pasifSatiri(activeBadge)}</Text>
+                <Text style={styles.passiveLine}>{pasifSatiri(activeBadge, aktifPasifAdi)}</Text>
               )}
               {isComplete && pasifDurumu(activeBadge) === 'DORMANT' && (
                 <Text style={styles.passiveAsleepLine}>{t('lfa.passive.asleep.line')}</Text>
@@ -293,9 +298,9 @@ const LfaEquipmentScreen = () => {
                       >
                         <Text style={styles.itemEmoji}>{ITEM_ICONS[code] ?? '📦'}</Text>
                         <View style={styles.itemInfo}>
-                          <Text style={styles.itemName}>{esyaAdi(code)}</Text>
+                          <Text style={styles.itemName}>{esyaAdi(code, sunucuAdi(code))}</Text>
                           {secili && activeBadge && (
-                            <Text style={styles.itemDesc}>{pasifSatiri(activeBadge)}</Text>
+                            <Text style={styles.itemDesc}>{pasifSatiri(activeBadge, aktifPasifAdi)}</Text>
                           )}
                         </View>
                       </Pressable>

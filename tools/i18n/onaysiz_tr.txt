@@ -68,3 +68,11 @@
 # Ek 12 (onay 24 §D-2, orkestra KARARI, KARAR 57): stat "Limit" rolü tek TR söz «… Tavanı» (iOS stat.* onaylı kalıp); LFA Classic
 # bilgi kartı CPS Master etiketi. Ölü item_stats.cps_limit dokunulmadı (silme Reader). Onay başka göz.
 lfa.items.CPS_MASTER.statLabel	"Maks. CPT Tavanı"
+# Blok 297 (KARAR 105 L2; Denetim 287 DENETIM-ESYA-AD-2026-10-15 §A a · §B d; orkestra 571a6c0f): LFA Classic bilgi kartının dört
+# başlığı eşya kodu parantezsiz (ITM_104–107 Server'da yok/oyuncuya kod 0) · eşya adı «Omegatsu Master» (EN = TR; "Karanlık Usta"
+# özel adı çeviriyordu, "Mugetsu Master" ikinci addı; anahtar/kod adı MUGETSU_MASTER kalır). Onay başka göz.
+lfa.classic.info.fireTitle	"🔥 Fire"
+lfa.classic.info.ultimateTitle	"👑 Ultimate Master"
+lfa.classic.info.cpsMasterTitle	"⚡ CPS Master"
+lfa.classic.info.mugetsuTitle	"🌙 Omegatsu Master"
+lfa.items.MUGETSU_MASTER.name	"Omegatsu Master"

@@ -35,14 +35,28 @@ export interface AktifRozet {
   passiveState?: PasifDurumu;
 }
 
-/** `ULTIMATE_MASTER` → `Ultimate Master`. Sunucu eşya kodu oyuncuya ham gitmez. */
-export const esyaAdi = (kod: string): string =>
-  kod
-    .toLowerCase()
-    .split('_')
-    .filter(Boolean)
-    .map(p => p[0].toUpperCase() + p.slice(1))
-    .join(' ');
+/** Sunucudan gelen eşya listesi satırı (envanter · kuşanılı · rozet yuvası): kod + katalog adı. */
+export type AdliEsya = { itemCode: string; name?: string | null };
+
+/**
+ * KARAR 105 (DERSLER 105 c; iOS `LFAViewModel.pasifEsyaAdi` kalıbı): eşyanın katalog adı
+ * (Server `Item.name`) oyuncunun sunucudan gelen eşya listelerinden okunur; hiçbirinde
+ * yoksa `null` — ad UYDURULMAZ.
+ */
+export const esyaAdiBul = (kod: string, kaynaklar: ReadonlyArray<ReadonlyArray<AdliEsya> | null | undefined>): string | null => {
+  for (const liste of kaynaklar) {
+    const ad = liste?.find(e => e.itemCode === kod)?.name;
+    if (typeof ad === 'string' && ad.trim() !== '') return ad;
+  }
+  return null;
+};
+
+/**
+ * KARAR 105: `name ?? itemCode` — eşya adı sunucudan; yoksa kod OLDUĞU GİBİ
+ * (istemci koddan ad üretmez: "Atack Master" / "Aps Master" yasak).
+ */
+export const esyaAdi = (kod: string, ad?: string | null): string =>
+  typeof ad === 'string' && ad.trim() !== '' ? ad : kod;
 
 /**
  * Durum: alan yoksa (U1+U5 öncesi sunucu) `null` — ne ACTIVE ne ASLEEP
@@ -70,10 +84,10 @@ export const goldBonusDegeri = (p: number): string => i18next.t('lfa.gold.bonusV
 /** Dar hücre (Activity rozet yuvası) — "+70% Gold". */
 export const goldBonusKisa = (p: number): string => i18next.t('lfa.gold.bonusShort', { p });
 
-/** D6 — "Omegatsu Master · Lv 10 · ACTIVE" / "Omegatsu Master · ASLEEP". */
-export const pasifSatiri = (r: AktifRozet): string => {
+/** D6 — "Omegatsu Master · Lv 10 · ACTIVE" / "Omegatsu Master · ASLEEP". `ad`: sunucu adı (`esyaAdiBul`). */
+export const pasifSatiri = (r: AktifRozet, ad?: string | null): string => {
   const durum = pasifDurumu(r);
-  const parcalar = [esyaAdi(r.itemCode)];
+  const parcalar = [esyaAdi(r.itemCode, ad)];
   if (durum !== 'DORMANT' && typeof r.passiveLevel === 'number') {
     parcalar.push(i18next.t('lfa.passive.level', { level: r.passiveLevel }));
   }

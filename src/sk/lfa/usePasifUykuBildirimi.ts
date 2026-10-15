@@ -17,7 +17,11 @@ import { AktifRozet, esyaAdi, pasifDurumu, uykuIsaretAnahtari, uykuKarari } from
 
 const islenen = new Set<string>();
 
-export const pasifUykusunuIsle = async (uid: string, rozet: AktifRozet | null | undefined): Promise<void> => {
+export const pasifUykusunuIsle = async (
+  uid: string,
+  rozet: AktifRozet | null | undefined,
+  ad?: string | null,
+): Promise<void> => {
   if (!rozet) return;
   const anahtar = uykuIsaretAnahtari(uid, rozet.itemCode);
   if (islenen.has(anahtar)) return;
@@ -31,7 +35,7 @@ export const pasifUykusunuIsle = async (uid: string, rozet: AktifRozet | null | 
         'notice',
         {
           title: i18next.t('lfa.passive.asleep.toastTitle'),
-          message: i18next.t('lfa.passive.asleep.toastBody', { item: esyaAdi(rozet.itemCode) }),
+          message: i18next.t('lfa.passive.asleep.toastBody', { item: esyaAdi(rozet.itemCode, ad) }),
           autoDismissMs: 4000,
         },
         { allowBackdropClose: true },
@@ -46,12 +50,13 @@ export const pasifUykusunuIsle = async (uid: string, rozet: AktifRozet | null | 
   }
 };
 
-export const usePasifUykuBildirimi = (rozet: AktifRozet | null | undefined): void => {
+/** `ad`: eşyanın sunucu adı (`esyaAdiBul`; KARAR 105) — yoksa kod olduğu gibi. */
+export const usePasifUykuBildirimi = (rozet: AktifRozet | null | undefined, ad?: string | null): void => {
   const uid = useAuthStore(s => s.user?.uid);
   const itemCode = rozet?.itemCode;
   const durum = pasifDurumu(rozet);
   useEffect(() => {
-    if (uid && rozet) pasifUykusunuIsle(uid, rozet);
+    if (uid && rozet) pasifUykusunuIsle(uid, rozet, ad);
     // Yalnız eşya ya da durum değişince yeniden bakılır.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid, itemCode, durum]);

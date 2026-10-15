@@ -108,6 +108,23 @@ const h2oUrunleri = urunler
 const paketler = JSON.parse(oku('src/seed/packdefinition.seed.json'));
 const paketAnahtarlari = paketler.map(p => p.key).sort();
 
+// KARAR 105 (c) · Server Blok 290: paket satırı (katalog `itemsJson[i]`, Genesis `pack.items[i]`) =
+// tohumdaki alanlar + `items/esya-adi.ts › paketSatirlarinaAd` add-only eki (`name`). Ek yalnız
+// yanıtı gerçekten o işlevden geçen uçta sayılır; modül yoksa (290 öncesi Server) ek yok.
+const satirTohumu = [
+  ...new Set(paketler.flatMap(p => (Array.isArray(p.itemsJson) ? p.itemsJson : []).flatMap(r => Object.keys(r ?? {})))),
+];
+const ES_ADI = 'src/features/items/esya-adi.ts';
+const adModulu = existsSync(resolve(SERVER, ES_ADI)) ? readFileSync(resolve(SERVER, ES_ADI), 'utf8') : '';
+const adEki = adModulu
+  ? anahtarlar(bul('paketSatirlarinaAd eki', adModulu, /return \{ \.\.\.\(satir as [^)]*\), ([\s\S]*?) \};/))
+  : [];
+const katalogIslevi = (/export const getPackCatalogHandler[\s\S]*?(?=\nexport |$)/.exec(kontrolcu) ?? [''])[0];
+const katalogAdli = /itemsJson: paketSatirlarinaAd\(p\.itemsJson/.test(katalogIslevi);
+const kurucuAdli = /items: paketSatirlarinaAd\(pack\.itemsJson/.test(teklif);
+const paketSatiri = [...satirTohumu, ...(katalogAdli ? adEki : [])];
+const kurucuPaketSatiri = [...satirTohumu, ...(kurucuAdli ? adEki : [])];
+
 const ayna = {
   kaynak: SHA ? `Server sk @ ${SHA}` : 'Server (sha verilmedi)',
   uretici: 'src/sk/ekranlar/magaza/sunucu-aynasi/uret.mjs',
@@ -115,6 +132,8 @@ const ayna = {
   kurucuTeklifi: kurucu,
   kurucuPaketi: kurucuPaket,
   kurucuAnahtari,
+  paketSatiri,
+  kurucuPaketSatiri,
   topup: topupAlanlari,
   vipDurumu: vipAlanlari,
   siraDurumu: siraAlanlari,

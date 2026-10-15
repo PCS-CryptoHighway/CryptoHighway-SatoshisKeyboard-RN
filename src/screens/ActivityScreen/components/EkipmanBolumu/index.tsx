@@ -276,7 +276,7 @@ const RozetBolumu: React.FC<{
             ) : (
               <View style={[s.kesikKucuk, { borderColor: saydam(aksan, 0.35) }]} />
             )}
-            <Text style={[inter(10, 'semibold'), { color: i.equipped ? metin : saydam(metin, 0.4) }]}>{setEsyaAdi(i.itemCode)}</Text>
+            <Text style={[inter(10, 'semibold'), { color: i.equipped ? metin : saydam(metin, 0.4) }]}>{setEsyaAdi(i.itemCode, [yuvaEsyalari, lfaEsyalari])}</Text>
           </View>
         ))}
       </View>

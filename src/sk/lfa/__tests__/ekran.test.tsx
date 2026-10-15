@@ -17,17 +17,20 @@ import type { BadgeSlotResponse, BadgeStatusResponse } from '../../../services/l
 const mockDurum: {
   badge: BadgeStatusResponse | null;
   slot: BadgeSlotResponse | null;
+  /** Oyuncunun LFA eşyaları (sunucunun LFA eşya ucu `items/game/lfa`, yalnız quantity > 0) — ad kaynağı (KARAR 105). */
+  esyalar: Array<{ itemCode: string; name: string }>;
   secim: { isError: boolean; isPending: boolean; error: unknown; mutate: jest.Mock };
 } = {
   badge: null,
   slot: null,
+  esyalar: [],
   secim: { isError: false, isPending: false, error: null, mutate: jest.fn() },
 };
 const mockAc = jest.fn();
 
 jest.mock('../../../hook/LFA/lfa.hook', () => ({
   useBadgeStatus: () => ({ data: mockDurum.badge, isLoading: false }),
-  useLFAGameItems: () => ({ data: { data: [] }, isLoading: false }),
+  useLFAGameItems: () => ({ data: { data: mockDurum.esyalar }, isLoading: false }),
   useEquippedLFAItems: () => ({ data: { data: [] } }),
   useEquipItem: () => ({ mutate: jest.fn() }),
   useUnequipItem: () => ({ mutate: jest.fn() }),
@@ -122,8 +125,14 @@ const yuva = (o: Partial<BadgeSlotResponse> = {}): BadgeSlotResponse => ({
   ...o,
 });
 
+const SAHIP = [
+  { itemCode: 'PRISM_REFRACTOR', name: 'Prism Refractor' },
+  { itemCode: 'ULTIMATE_MASTER', name: 'Ultimate Master' },
+];
+
 beforeEach(async () => {
   mockAc.mockClear();
+  mockDurum.esyalar = SAHIP;
   mockDurum.secim = { isError: false, isPending: false, error: null, mutate: jest.fn() };
   await AsyncStorage.clear();
 });
@@ -160,16 +169,19 @@ describe('LFA Badge — DORMANT', () => {
     await dil('en');
     mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {} });
     mockDurum.slot = yuva({ availablePassives: ['PRISM_REFRACTOR'], passiveLevel: null, passiveState: 'DORMANT', passives: null });
+    // Uyuyan pasif sahip olunmuyor → envanterde yok → sunucu adı yok → kod olduğu gibi (KARAR 105; ad uydurulmaz).
+    mockDurum.esyalar = [SAHIP[0]];
     const m = metinler(await ciz(<LfaEquipmentScreen />));
-    expect(m).toContain('Ultimate Master · ASLEEP');
+    expect(m).toContain('ULTIMATE_MASTER · ASLEEP');
     expect(m).toContain("You don't own this item. It wakes when you do.");
-    expect(m.join('\n')).not.toMatch(/Gold bonus/);
-    // uyuyan seçim listede kalır (silinmez), sahip olunan diğerleri seçilebilir
-    expect(m.filter(x => x === 'Ultimate Master')).toHaveLength(1);
+    expect(m.join('\n')).not.toMatch(/Gold bonus|Ultimate Master ·/);
+    // uyuyan seçim listede kalır (silinmez), sahip olunan diğerleri seçilebilir (adı sunucudan)
+    expect(m.filter(x => x === 'ULTIMATE_MASTER')).toHaveLength(1);
+    expect(m).toContain('Prism Refractor');
     expect(mockAc).toHaveBeenCalledTimes(1);
     expect(mockAc.mock.calls[0][1]).toMatchObject({
       title: 'Your badge passive is asleep',
-      message: "Your badge passive Ultimate Master is asleep: you don't own it. It wakes when you do.",
+      message: "Your badge passive ULTIMATE_MASTER is asleep: you don't own it. It wakes when you do.",
     });
     // ikinci görüş: toast yok
     await ciz(<LfaEquipmentScreen />);
@@ -179,8 +191,9 @@ describe('LFA Badge — DORMANT', () => {
     await dil('tr');
     mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {} });
     mockDurum.slot = yuva({ passiveLevel: null, passiveState: 'DORMANT', passives: null });
+    mockDurum.esyalar = [SAHIP[0]];
     const m = metinler(await ciz(<LfaEquipmentScreen />));
-    expect(m).toContain('Ultimate Master · UYUYOR');
+    expect(m).toContain('ULTIMATE_MASTER · UYUYOR');
     expect(m).toContain('Bu eşya sende yok. Edindiğinde uyanır.');
   });
 });

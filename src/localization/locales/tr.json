@@ -1034,13 +1034,13 @@
         "statsBody": "KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPT: Aynı pencerede ölçülen vuruş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil.",
         "slotsTitle": "🎒 Eşya Yuvaları (3 Yuva)",
         "slotsBody": "Üstte 3 yuva var. Sahip olduğun eşyaları kuşanabilirsin. Yuvadaki eşyaya dokunarak çıkarırsın.",
-        "fireTitle": "🔥 Fire (ITM_104)",
+        "fireTitle": "🔥 Fire",
         "fireBody": "Sunucu dokundukça fire yığını biriktirir (saniyede 10 eylem = 1 yığın) ve komboyu otomatik ekler. Level arttıkça daha fazla ekler. Yığın 100 saniye dokunuş olmazsa söner.",
-        "ultimateTitle": "👑 Ultimate Master (ITM_105)",
+        "ultimateTitle": "👑 Ultimate Master",
         "ultimateBody": "⚡ Ultimate'te sunucu kombonu tüketir ve sanal $ olarak aynen cüzdanına yazar; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.",
-        "cpsMasterTitle": "⚡ CPS Master (ITM_106)",
+        "cpsMasterTitle": "⚡ CPS Master",
         "cpsMasterBody": "Sunucudaki eylem başına kombo limitini artırır. Ne kadar hızlı dokunursan her eylem o kadar değer kazanır, bu limitle sınırlı. Level arttıkça limit yükselir.",
-        "mugetsuTitle": "🌙 Mugetsu Master (ITM_107)",
+        "mugetsuTitle": "🌙 Omegatsu Master",
         "mugetsuBody": "Sunucudaki 3,7 saniyelik Omegatsu fazında eylemlerini çarpar. Daha yüksek skor seni daha iyi bir liderlik tablosu sırasına çıkarır.",
         "idleTitle": "⏱ Zincir pencereleri",
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Üstteki 🔥 satırı sunucudaki fire yığınını gösterir.",
@@ -1125,7 +1125,7 @@
         "statLabel": "Maks. CPT Tavanı"
       },
       "MUGETSU_MASTER": {
-        "name": "Karanlık Usta",
+        "name": "Omegatsu Master",
         "description": "3,7 saniyelik pencerede tüm vuruşlarını çarpar.",
         "statLabel": "Vuruş Çarpanı"
       },

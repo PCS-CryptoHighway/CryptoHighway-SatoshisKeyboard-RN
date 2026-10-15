@@ -14,9 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { ShowcaseItem } from '../../services/showcase.service';
 import { bilinenMetin, cuzdanBakiyesi } from '../../../../sk/sifir/yokluk';
 import { p1xKisa, seciliParaDili } from '../../../../sk/para/sanalDolar';
-import { useBadgeStatus } from '../../../../hook/LFA/lfa.hook';
+import { useBadgeStatus, useLFAGameItems } from '../../../../hook/LFA/lfa.hook';
 import { useAppNavigation } from '../../../../hooks/useAppNavigation';
-import { rozetYuvasiEtiketi } from '../../../../sk/lfa/rozetPasif';
+import { esyaAdiBul, rozetYuvasiEtiketi } from '../../../../sk/lfa/rozetPasif';
 import { usePasifUykuBildirimi } from '../../../../sk/lfa/usePasifUykuBildirimi';
 
 const AccountInfo = () => {
@@ -25,6 +25,8 @@ const AccountInfo = () => {
   const { data: wallet } = useWallet();
   const { data: showcase } = useShowcaseQuery();
   const { data: badgeStatus } = useBadgeStatus();
+  // KARAR 105: toast'taki eşya adı sunucudan (Activity'de EkipmanBolumu aynı sorguyu okur, önbellek ortak).
+  const { data: lfaKalemleri } = useLFAGameItems();
   const { t } = useTranslation();
   const { navigateTo } = useAppNavigation();
 
@@ -40,7 +42,8 @@ const AccountInfo = () => {
 
   const isComplete = badgeStatus?.setComplete ?? false;
   // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
-  usePasifUykuBildirimi(badgeStatus?.activeBadge);
+  const aktifKod = badgeStatus?.activeBadge?.itemCode;
+  usePasifUykuBildirimi(badgeStatus?.activeBadge, aktifKod ? esyaAdiBul(aktifKod, [lfaKalemleri?.data]) : null);
 
   return (
     <View style={styles.container}>

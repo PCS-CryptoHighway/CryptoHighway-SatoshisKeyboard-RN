@@ -171,13 +171,12 @@ describe('ekipman.ts — iOS yuva + rozet hesabı', () => {
     expect(yuvaAltSatiri(yuva(3, { setComplete: true })).metin).toBe('TAMAMLANDI');
   });
 
-  it('set çipi adı (iOS displayName) · durum satırı · pasif satırları', async () => {
-    expect(['FIRE_MASTER', 'APS_MASTER', 'OMEGATSU_MASTER', 'ATACK_MASTER', 'ULTIMATE_MASTER', 'X_Y'].map(setEsyaAdi)).toEqual([
-      'FireMaster',
-      'APSMaster',
-      'OmegatsuMaster',
-      'AtackMaster',
-      'UltimateMaster',
+  it('set çipi adı (KARAR 105: sunucu adı ?? kod) · durum satırı · pasif satırları', async () => {
+    const kaynaklar = [[esya('FIRE_MASTER', 'Fire Master')], undefined, [esya('ATACK_MASTER', 'Attack Master'), esya('OMEGATSU_MASTER', '')]];
+    expect(['FIRE_MASTER', 'ATACK_MASTER', 'OMEGATSU_MASTER', 'X_Y'].map(k => setEsyaAdi(k, kaynaklar))).toEqual([
+      'Fire Master',
+      'Attack Master',
+      'OMEGATSU_MASTER',
       'X_Y',
     ]);
     const aktif = { setId: 's', itemCode: 'OMEGATSU_MASTER', displayName: 'Omegatsu', description: 'd', passives: { omegatsuMultiplier: 1.5, apsBonus: 2, zeta: 3 }, passiveLevel: 10, passiveState: 'ACTIVE' as const };
@@ -303,7 +302,7 @@ describe('yüzeyler — render', () => {
   it('EQUIPMENT EN: etiket · üç yuva (LFA · TERMINAL SEALED · PRO) · 2/3 · P.1200 · rozet kartı 2/3 + kilit', async () => {
     const k = await ciz(<EkipmanBolumu />);
     const m = metinler(k);
-    for (const s of ['EQUIPMENT', 'LFA', 'TERMINAL', 'PRO', 'SEALED', '2/3', 'TO 3', 'P.1200', 'SET BONUS', 'FireMaster', 'APSMaster', 'OmegatsuMaster', 'Three relics, one rite — the set stands incomplete.']) {
+    for (const s of ['EQUIPMENT', 'LFA', 'TERMINAL', 'PRO', 'SEALED', '2/3', 'TO 3', 'P.1200', 'SET BONUS', 'Fire Master', 'APS Master', 'OMEGATSU_MASTER', 'Three relics, one rite — the set stands incomplete.']) {
       expect(m).toContain(s);
     }
     expect(dugum(k, 'ekipman-yuva-1').props.accessibilityRole).toBe('button');
