@@ -66,6 +66,11 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
            `lfa.items.CPS_MASTER.name` (`YETIM_AD`; silme Reader) katalogda durur ve hiçbir `src` dosyası onu okumaz.
        Mağaza aynası: `sunucu-aynasi/sunucu.json` `paketSatiri` + `kurucuPaketSatiri` ∋ `name` (Server 290 add-only) ve
        `sozlesme.ts` `OKUNAN_ALANLAR.paketSatiri` ∋ `name` (istemci okuduğunu sözleşmeye yazar).
+  E7 (Blok 320 · KARAR 110 L2; Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16 §B · §C · §F) TR: loot "drop" + ek 0 (drop · Drop ·
+     drop'lar · droplar · DROP …; KARAR 110 b → «düşüş / düşer», kod/anahtar adı kalır) · "Unrealized/Realized" 0 ve
+     "Gerçekleşmemiş/Gerçekleşmiş PnL" 0 (110 c → «Açık PnL» · «Sonuçlanmış PnL»; üç RN satırı bayt bayt) · TR kesmesiz
+     "Dōjōda" 0 (110 f + KARAR 60 b). EN: makronsuz "dojo/DOJO" 0 (110 f: dōjō tek yazım). Blok 320 satırları onaysız
+     defterde bayt bayt (`onaysiz_320.py`). Taban ölçüsü: TR "düşüş" ailesi ≥ 29 yaprak (yoksa ÖLÇÜLEMEDİ).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -83,6 +88,7 @@ from onaysiz_255 import BEKLENEN_255  # noqa: E402
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki: rehber «Refine Master» (onay başka göz)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı gövdeleri ↔ Server künye (onay başka göz)
+from onaysiz_320 import BEKLENEN_320  # noqa: E402 — Blok 320 (KARAR 110 L2): düşüş + Açık/Sonuçlanmış PNL (onay başka göz)
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
 
 AD = "esya_rn"
@@ -446,6 +452,35 @@ if len(_tsx) < 100:
 if len(en_tablo) < 1000:
     kirmizi.append(f"E6 EN katalog eşleşmesi {len(en_tablo)} < 1000 — ÖLÇÜLEMEDİ")
 
+# E7 (Blok 320 · KARAR 110 L2)
+DROP = re.compile(r"\bdrop\w*(?:['’]\w+)?", re.I)  # 110 b: loot drop → düşüş (TR'de İngilizce kelime + ek 0)
+UNREALIZED = re.compile(r"\b(?:un)?realized\b", re.I)  # 110 c: TR = EN kalmış PnL adı
+GERCEKLESM_PNL = re.compile(r"(?:[Gg]erçekleşm|GERÇEKLEŞM)\w*\s+(?:PnL|PNL)")  # 110 c: «Açık / Sonuçlanmış PnL»
+DOJO_EKSIZ = re.compile(r"[Dd]ōjō(?!['’])[a-zçğıöşü]|DŌJŌ(?!['’])[A-ZÇĞİÖŞÜ]")  # 110 f + 60 b: özel ad eki kesmeyle
+DOJO_EN = re.compile(r"\b[Dd]ojo\b|\bDOJO\b")  # 110 f: dōjō tek yazım (makron)
+DUSUS = re.compile(r"\b[Dd]üşüş|DÜŞÜŞ")
+PNL_320 = {"pnlAnalysis.pnl.unrealizedPnl": "Açık PNL", "pnlAnalysis.pnl.realizedPnl": "Sonuçlanmış PNL",
+           "realizeSheet.unrealizedPnl": "Açık PNL"}  # 110 c b-satırları (EN yazımı PNL, K4)
+_dusus = 0
+for (c, k), v in sorted(tablo.items()):
+    if DUSUS.search(v):
+        _dusus += 1
+    for desen, ad, ne in ((DROP, "drop", "KARAR 110 b → düşüş / düşüşler / düşüşü"),
+                          (UNREALIZED, "Unrealized/Realized", "KARAR 110 c → Açık PnL / Sonuçlanmış PnL"),
+                          (GERCEKLESM_PNL, "Gerçekleşm… PnL", "KARAR 110 c → Açık PnL / Sonuçlanmış PnL"),
+                          (DOJO_EKSIZ, "Dōjō + kesmesiz ek", "KARAR 110 f + 60 b → Dōjō'da")):
+        h = bul(desen, v)
+        if h:
+            kirmizi.append(f"E7 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
+for (c, k), v in sorted(en_tablo.items()):
+    if DOJO_EN.search(v):
+        kirmizi.append(f"E7 EN {c.replace('tr', 'en')}: {k} \"{DOJO_EN.search(v).group(0)}\" (KARAR 110 f → dōjō / DŌJŌ)")
+for a, beklenen in sorted(PNL_320.items()):
+    if _loc_tr.get(a) != beklenen:
+        kirmizi.append(f"E7 locales/tr.json: {a} «{_loc_tr.get(a)}» ≠ «{beklenen}» (KARAR 110 c)")
+if _dusus < 29:
+    kirmizi.append(f"E7 TR \"düşüş\" ailesi {_dusus} yaprak < 29 — ÖLÇÜLEMEDİ ya da düşüş satırları geri döndü")
+
 # E4
 defter = {}
 with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
@@ -455,7 +490,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
@@ -469,6 +504,12 @@ for a in sorted(BEKLENEN_299 | BEKLENEN_309):
         kirmizi.append(f"E6 {DEFTER}: {a} yok (Blok 299 eki yazdı, onay başka göz — KARAR 81 c)")
     elif tablo.get((c, k)) != defter[a]:
         kirmizi.append(f"E6 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+for a in sorted(BEKLENEN_320):
+    c, k = a.split(":", 1) if ":" in a else (_TR, a)
+    if a not in defter:
+        kirmizi.append(f"E7 {DEFTER}: {a} yok (Blok 320 yazdı, onay başka göz — KARAR 81 c)")
+    elif tablo.get((c, k)) != defter[a]:
+        kirmizi.append(f"E7 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
 for a in sorted(BEKLENEN_255):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
@@ -486,4 +527,5 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır · "
+             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır")

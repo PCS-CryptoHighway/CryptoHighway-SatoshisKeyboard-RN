@@ -27,6 +27,12 @@ yapılır: `src/sk/harf/` (`buyukHarf` · `Text`).
   b_yerel      — `toLocaleUpperCase()` dilsiz ya da `'en-US'` dışı yerel;
                  elle `replace(/i/g, 'İ')` (tek yer: `src/sk/harf/harf.ts`)
   b_ceviri     — çeviri sonucu `t(…).toUpperCase()` (TR'de İ düşer)
+  b_ham_stil   — (Blok 320 · KARAR 110 e; Denetim 316 §E) `src/**` (`screens` + `components`
+                 + `sk`) içinde stil `textTransform: … 'uppercase'`: büyütme dili stilde
+                 saklı kalır, `Metin` bilinmeyen İngilizce dizeyi (sunucu adı, yönetim
+                 sözü) Türkçe sayar → "ANCİENT". Büyütme çağrı yerinde, kipi yazılarak
+                 yapılır: `buyukHarf(metin, 'dil' | 'kod')`. Yalnız tek kaynak
+                 (`src/sk/harf/`) ve adıyla izinli SK rol yazıları (IZIN, gerekçeli).
 
 SERİ SESİ (iOS `ZeroLaw.daysVoice`, SKUstBar.swift:346):
   a_ham        — `accessibilityLabel` ham sayı şablonu (`${n}`, `String(n)`):
@@ -69,10 +75,15 @@ RN_TEXT = re.compile(r"""import\s*(?:type\s*)?\{[^}]*\bText\b(?!\s*as\s)[^}]*\}\
 # Büyük harf taşıyan `Animated.Text` (rol yazısı, textTransform) ya da `Text`ten türetilen animasyonlu bileşen.
 ANIMATED_TEXT = re.compile(r"<Animated\.Text\b[^>]*?(?:textTransform|yazi\.|yaziRolu|\brol=)|createAnimatedComponent\(\s*Text\s*\)", re.S)
 BUYUK_STIL = re.compile(r"""textTransform\s*:\s*['"]uppercase['"]""")
+HAM_STIL = re.compile(r"""textTransform\s*:[^,;}\n]*['"]uppercase['"]""")
 GORELI = re.compile(r"""from\s+['"](\.{1,2}/[^'"]+)['"]""")
 
 # (yol, desen) → (izin sayısı, gerekçe). Her satır ölçüldü (RN-tr-bicim).
 IZIN = {
+    # KARAR 110 e (Blok 320): SK rol yazıları — metin SK katalogundan, `Metin` 'dil' kipinde büyütür (Denetim 316 §E "risk yok").
+    ("src/sk/tema/useTema.tsx", "b_ham_stil"): (1, "tema rol yazısı `buyukHarf: true` → uppercase; her SK yazısı `Metin`ten geçer (b_rn_text), metin katalogdan"),
+    ("src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx", "b_ham_stil"): (1, "streak.hero.sub.* TR/EN katalog metni, SK `Text` (Metin) 'dil' kipi"),
+    ("src/sk/uyanis/ekran/parcalar.tsx", "b_ham_stil"): (1, "`istem` rolü — uyanış katalog metni, SK `Text` (Metin) 'dil' kipi"),
     ("src/sk/ekranlar/ayarlar/GrafikAyarlari.tsx", "a_ham"): (1, "enerji noktaları: iOS'ta VoiceOver etiketi yok (GraphicsSettingsView.swift:331 energyMeter), ses dizesi yok; RN rakamı okur, dilden bağımsız"),
 }
 
@@ -133,6 +144,14 @@ def harf_isabetleri(yol, metin):
     return isabet
 
 
+def ham_stil_isabetleri(yol, metin):
+    """KARAR 110 e: stilde büyütme 0 (tek kaynak dışında); kip çağrı yerinde yazılır."""
+    if yol in TEK_KAYNAK or not yol.endswith((".ts", ".tsx")):
+        return []
+    temiz = yorumsuz(metin)
+    return [(yol, temiz[: m.start()].count("\n") + 1, "b_ham_stil") for m in HAM_STIL.finditer(temiz)]
+
+
 MUTASYONLAR = [
     ("const s = `${isProfit ? '+' : ''}${p.toFixed(2)}%`;", {"y_sonda"}),
     ("<Text>{priceChange.toFixed(2)}%</Text>", {"y_sonda"}),
@@ -180,6 +199,16 @@ HARF_MUTASYONLARI = [
     ("src/screens/X/A.tsx", "import { Text } from 'react-native';\nconst s = { t: { fontSize: 12 } };", set()),
 ]
 
+HAM_STIL_MUTASYONLARI = [
+    ("src/screens/X/styles.ts", "export const s = { etiket: { fontSize: 11, textTransform: 'uppercase' } };", {"b_ham_stil"}),
+    ("src/components/X/A.tsx", "const s = StyleSheet.create({ t: { textTransform: \"uppercase\" as const } });", {"b_ham_stil"}),
+    ("src/screens/X/A.tsx", "<Text style={{ textTransform: aktif ? 'uppercase' : 'none' }}>x</Text>", {"b_ham_stil"}),
+    ("src/screens/X/A.tsx", "<Text style={{ textTransform: 'none' }}>{buyukHarf(t('a.b'), 'dil')}</Text>", set()),
+    ("src/screens/X/A.tsx", "// eski: textTransform: 'uppercase'\nconst a = 1;", set()),
+    ("src/sk/harf/Metin.tsx", "const kasa = { textTransform: 'uppercase' };", set()),
+    ("src/screens/X/notlar.md", "textTransform: 'uppercase'", set()),
+]
+
 
 def mutasyon():
     kor = []
@@ -189,6 +218,10 @@ def mutasyon():
             kor.append(f"{ornek!r}: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
     for yol, ornek, beklenen in HARF_MUTASYONLARI:
         bulunan = {ad for _y, _no, ad in harf_isabetleri(yol, ornek)}
+        if bulunan != beklenen:
+            kor.append(f"{yol} {ornek!r}: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
+    for yol, ornek, beklenen in HAM_STIL_MUTASYONLARI:
+        bulunan = {ad for _y, _no, ad in ham_stil_isabetleri(yol, ornek)}
         if bulunan != beklenen:
             kor.append(f"{yol} {ornek!r}: beklenen {sorted(beklenen)} · bulunan {sorted(bulunan)}")
     return kor
@@ -227,7 +260,7 @@ def kapsam():
 
 def main():
     kor = mutasyon()
-    toplam_m = len(MUTASYONLAR) + len(HARF_MUTASYONLARI)
+    toplam_m = len(MUTASYONLAR) + len(HARF_MUTASYONLARI) + len(HAM_STIL_MUTASYONLARI)
     if kor:
         for k in kor:
             print(f"   {k}")
@@ -245,7 +278,7 @@ def main():
         if yol in TEK_KAYNAK:
             continue
         metin = oku(yol)
-        for y, no, ad in say(yol, metin) + harf_isabetleri(yol, metin):
+        for y, no, ad in say(yol, metin) + harf_isabetleri(yol, metin) + ham_stil_isabetleri(yol, metin):
             sayac[(y, ad)] = sayac.get((y, ad), 0) + 1
             yerler.setdefault((y, ad), []).append(no)
     if "--liste" in sys.argv:
@@ -264,10 +297,10 @@ def main():
     if asan:
         for a in asan:
             print(f"   🔴 {a}")
-        bitir(1, f"tr_bicim: {len(asan)} yer dilsiz yüzde / yerel büyük harf / ham seri sesi · {ozet}")
+        bitir(1, f"tr_bicim: {len(asan)} yer dilsiz yüzde / yerel büyük harf / stilde büyütme / ham seri sesi · {ozet}")
     for d in dusur:
         print(f"   ↓ izni düşür: {d}")
-    bitir(0, f"tr_bicim: yapışık yüzde · cihaz yerelli büyük harf · ham seri sesi izin dışı 0 · {ozet}")
+    bitir(0, f"tr_bicim: yapışık yüzde · cihaz yerelli büyük harf · stilde büyütme (KARAR 110 e) · ham seri sesi izin dışı 0 · {ozet}")
 
 
 if __name__ == "__main__":

@@ -85,3 +85,38 @@
 # Blok 299 eki (Server 310 künye APS cümlesi motorla hizalandı, KARAR 58 b; orkestra 571a6c0f): cpsMasterBody ilk cümlesi künye «Her APS vuruşun
 # kombosuna +%100 ekler — tavan {n} APS.» sözüne (yer tutucu → «eşyanın seviyesi kadar APS»). Onay başka göz (onaysiz_309.py).
 # Onay 38 (DENETIM-TR-ONAY-38-RN-2026-10-15, başka göz): 1/1 ONAY (cpsMasterBody) → silindi. Defter 0 satır.
+# Blok 320 (KARAR 110 L2; Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16 §B (b) · §C (b); orkestra 571a6c0f): loot rolünde «drop» + TR ek →
+# «düşüş» ailesi (29: rehber 16 · ilerleme 6 · magaza 2 · defterler 1 · sezon 2 dil-ustune ile, locales 2 elle; aynı satırlarda item → eşya) ·
+# Unrealized/Realized PNL → «Açık PNL» / «Sonuçlanmış PNL» (3). Onay başka göz (onaysiz_320.py).
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.drop.title	"DÜŞÜŞ ORANI — TABAN"
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.how.body	"Günde bir zincir Streak'i yaşatır. Yüksek Streak, büyük kombo, daha iyi düşüş. Bir gün kaçır — zincir sıfırlanır."
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.tut.anticheat.3	"Düşüş yine ödül verir; yalnız sıralama durur"
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.tut.drop.5	"Streak kombo birikimini hızlandırır → düşüş kilidi kombodan okunur"
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.tut.sec.drop	"DÜŞÜŞ ÇARPANI"
+src/sk/ekranlar/ilerleme/dil/tr.json:streak.tut.tips.2	"Yüksek Streak → Omegatsu içindeki her dokunuş daha çok kombo yığar → daha zengin düşüş"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.flow.s4.d	"Skor kazan, düşüşleri topla, tekrarla."
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.mech.odds.d	"Streak, Omegatsu vuruşlarını çarpar. Büyük kombo, iyi düşüş şansı — 60. günde her vuruş 60x."
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.mech.odds.t	"Düşüş Şansını Besler"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.moves.drops.t	"Düşüşler"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.nav.hub.sub	"Streak Protokolü ve düşüş analizi"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.ancient.t	"Ancient düşüş — Ancient eşya"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.basic.t	"Basic düşüş — Gold, Scroll'lar"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.normal.t	"Normal düşüş — Standard eşya"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.paragon.t	"Paragon düşüş — Paragon eşya"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.primal.t	"Primal düşüş — Primal Ancient eşya"
+src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.rates.title	"Düşüş Oranları"
+src/sk/ekranlar/rehber/dil/tr.json:onboarding.point.streak.multiplies	"Streak kombonu çarpar — büyük kombo, zengin Omegatsu düşüşü"
+src/sk/ekranlar/rehber/dil/tr.json:streak.tut.anticheat.3	"Düşüş yine ödül verir; yalnız sıralama durur"
+src/sk/ekranlar/rehber/dil/tr.json:streak.tut.drop.5	"Streak kombo birikimini hızlandırır → düşüş kilidi kombodan okunur"
+src/sk/ekranlar/rehber/dil/tr.json:streak.tut.sec.drop	"DÜŞÜŞ ÇARPANI"
+src/sk/ekranlar/rehber/dil/tr.json:streak.tut.tips.2	"Yüksek Streak → Omegatsu içindeki her dokunuş daha çok kombo yığar → daha zengin düşüş"
+src/sk/ekranlar/magaza/dil/tr.json:guide.drop.title	"DÜŞÜŞ SİSTEMİ"
+src/sk/ekranlar/magaza/dil/tr.json:purchase.drop.title	"LASER FOCUS AGAIN DÜŞÜŞ ORANLARI"
+src/sk/ekranlar/defterler/dil/tr.json:dayLedger.day.capFull.hxp	"Koşuların sayılmaya devam ediyor: score, Sanal $ ve düşüş etkilenmiyor. Yalnız HXP sonraki güne kalıyor; o gün 00:00 UTC’de açılıyor."
+src/sk/ekranlar/sezon/dil/tr.json:highway.earn.capReached	"Sönük satırların bugünkü HXP kotası doldu. Turların sayılmaya devam ediyor — skor, Sanal $ ve düşüş etkilenmiyor. HXP yarın yenilenir."
+src/sk/ekranlar/sezon/dil/tr.json:highway.earn.drop	"LFA düşüşü"
+lfa.mini.info.onegetsuBody	"⚡ Ultimate'ten hemen sonra 🌙 göstergesi yanar. Ona basınca 3,7 saniyelik Omegatsu fazı başlar: olabildiğince hızlı dokun — her dokunuş sunucuya gider; koşuyu puanlayan, zirve APS'ini ölçen ve düşüşünü çeken sunucudur. Sonuç faz bitince görünür."
+lfa.omegatsu.drop	"Düşüş: {{item}} ({{tier}})"
+pnlAnalysis.pnl.unrealizedPnl	"Açık PNL"
+pnlAnalysis.pnl.realizedPnl	"Sonuçlanmış PNL"
+realizeSheet.unrealizedPnl	"Açık PNL"
