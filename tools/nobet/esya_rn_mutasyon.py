@@ -23,9 +23,8 @@ M = [
      "seansından sonra item düşebilir", "seansından sonra eşya düşebilir"),
     ("M7 takas izni bayat (barter üçlüsü değişti)", LO,
      "hediye edilemez, takas edilemez, satılamaz", "hediye edilemez, devredilemez, satılamaz"),
-    # Onay 16 (Blok 275): 255 kümesi boşaldı; M8/M9/M26/M27 çapaları defterde kalan satırlara (#17 tapBody · ek 2) taşındı.
-    ("M8 defter satırı onaysız silinir (#17 tapBody)", "tools/i18n/onaysiz_tr.txt", "lfa.laser.info.tapBody\t", "lfa.laser.info.tapBody_SILINDI\t"),
-    ("M9 tablo defterden sapar (bayt, #17 tapBody)", LO, "uçan rakamlar görünür.\"", "uçan rakamlar  görünür.\""),
+    # Onay 19: defter boşaldı → defter satırına bağlı mutantlar (M8 · M9 · M26 · M27 · M41 · M46 · M55) çıktı; defter ↔ BEKLENEN
+    # küme eşitliğini hata_sen sınar (M5 · M8). Defter yeniden dolunca çapa oraya döner.
     ("M10 SK ⓘ içeriğine item girer (icerik-tr)", "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json",
      "öteki eşyalarının", "öteki item'larının"),
     ("M11 öge döner (Caravan arama)", LO, "\"Eşya ara…\"", "\"Öge ara…\""),
@@ -47,10 +46,6 @@ M = [
      "\"Sağ düğme parlar. Hızlı dokun.\"", "\"Sağ tuş parlar. Hızlı dokun.\""),
     ("M25 tuş + düğme istisnası bayat", "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
      "1, 2 ve 3 tuşları ya da yuva düğmeleri.", "1, 2 ve 3 ya da yuva düğmeleri."),
-    ("M26 defter 272 satırı onaysız silinir (Android primer)", "tools/i18n/onaysiz_tr.txt",
-     "src/sk/ekranlar/ayarlar/dil/android.json:notifications.primer.body\t", "src/sk/ekranlar/ayarlar/dil/android.json:SILINDI\t"),
-    ("M27 tablo defter 272'den sapar (bayt, SK ekran tablosu)", "src/sk/ekran/dil/tr.json",
-     "Cüzdan'dan Barbell", "Cüzdandan Barbell"),
     ("M28 Pair döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Pair yok\""),
     ("M29 Al-Sat döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Al-Sat yok\""),
     # Blok 272 eki 2 · KARAR 103 (Denetim 274 §A R1–R9)
@@ -70,14 +65,12 @@ M = [
     ("M39 ayna trade istisnası bayat (Server çekmece indi, liste kalmış)", "src/sk/kabuk/dil/tr.json",
      "PİYASA · TRADE", "PİYASA · İŞLEM"),
     ("M40 hukuki trade istisnası bayat", LO, "(Real World Trading)", "(Real World)"),
-    ("M41 defter 272 ek 2 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "trades.filter.trades\t\"İşlemler\"\n", ""),
     # Blok 272 eki 3 · onay 16 D-1/D-2 (orkestra KARARI)
     ("M42 TR CPC döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz CPC yok\""),
     ("M43 EN CPC döner (defter dışı yaprak)", "src/localization/locales/en.json", "\"No items yet\"", "\"No CPC yet\""),
     ("M44 EN backend döner (Laser loadout)", "src/localization/locales/en.json",
      "items coming from the server:", "items coming from the backend:"),
     ("M45 LFA Mini JSX etiketi CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx", ">CPT</Text>", ">CPC</Text>"),
-    ("M46 defter ek 3 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "lfa.screen.cpc\t\"CPT\"\n", ""),
     # Blok 272 eki 4 · onay 17 RN (KARAR 101 · 104)
     ("M47 tamamlanamadı döner (lonca geri çekme)", "src/sk/ekranlar/lonca/dil/tr.json",
      "\"Geri çekme tamamlanmadı\"", "\"Geri çekme tamamlanamadı\""),
@@ -89,7 +82,6 @@ M = [
     ("M52 eşyaya teklif CTA'sı emir defteri sözüne kayar (Alış/Satış)", LO, "\"bid\": \"Teklif Ver\"", "\"bid\": \"Alış/Satış\""),
     ("M53 realize düğmesi Gerçekleştir'e döner", "src/sk/ekran/dil/tr.json", "\"Tümünü Kapat\"", "\"Tümünü Gerçekleştir\""),
     ("M54 realize düğmesi Realize Et olur (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Tümünü Realize Et\""),
-    ("M55 defter ek 4 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "terminal.sheet.bid\t\"Teklif Ver\"\n", ""),
 ]
 
 

@@ -22,17 +22,16 @@ M = [
     # Blok 255 eki (onay 11): #1–3 ONAY → çapalar onay 11 DÜZELT satırlarına (defterde kalır) taşındı.
     # Blok 255 eki 3 (onay 12): onay 11 DÜZELT satırları ONAY → çapalar onay 12 DÜZELT / eki 3 satırlarına taşındı.
     # Blok 255 eki 4 (onay 15): defterde 3 satır kaldı (reconnecting · bidShort · askShort); çapalar onlara.
-    # Onay 16 (Blok 275): üç satır ONAY → çapalar defterde kalan #17 tapBody ve 272 eki 2 satırlarına.
-    ("M4 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "uçan rakamlar görünür.\"", "uçan rakamlar görünür. \""),
-    ("M5 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "trades.filter.trades\t\"İşlemler\"\n", ""),
+    # Onay 19: defter boş. Boş-defter kuralı: BEKLENEN dışı satır deftere girerse kırmızı (M5 · M8); tablo↔defter bayt
+    # mutantı (M4 · M9) defter yeniden dolunca döner.
+    ("M5 boş deftere BEKLENEN dışı satır girer", "tools/i18n/onaysiz_tr.txt",
+     "# (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.\n",
+     "# (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.\nterminal.sheet.buy\t\"Satın Al\"\n"),
     ("M6 salon STANCE CHAMBER döner", "src/sk/ekranlar/salon/dil/tr.json",
      "\"fight.gate.stanceChamber\": \"DURUŞ ODASI\"", "\"fight.gate.stanceChamber\": \"STANCE CHAMBER\""),
-    ("M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki)", "tools/i18n/onaysiz_tr.txt",
-     "lfa.laser.info.tapBody\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\nlfa.laser.info.tapBody\t"),
-    ("M9 onay 16 DÜZELT / ek 2 satırı sapar (tablo ↔ defter)", "src/localization/locales/tr.json",
-     "\"trades\": \"İşlemler\"", "\"trades\": \"İşlemler.\""),
+    ("M8 ONAY'lı satır deftere geri yazılır (onay 19 sonrası boş defter)", "tools/i18n/onaysiz_tr.txt",
+     "# (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.\n",
+     "# (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.\nerrors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\n"),
     ("M7 emir -In: 'dokunun' döner", "src/localization/locales/tr.json",
      "Tekrar denemek için dokun.", "Tekrar denemek için dokunun."),
 ]

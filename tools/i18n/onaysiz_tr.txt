@@ -32,45 +32,17 @@
 # Onay 16 (2026-10-15, DENETIM-TR-ONAY-16-RN §L, başka göz Blok 275): 45 ONAY silindi (onaysiz_255 boş, onaysiz_272'den
 # 42, aynı commit); #17 lfa.laser.info.tapBody DÜZELT (baseCPT → CPT, "(floating text)" gloss'u çıktı; EN de) yeni metinle KALIR
 # (metni 275 yazdı → onay başka göz).
-lfa.laser.info.tapBody	"Ortadaki \"THE CORE\" bileşenine her dokunduğunda kombo sayacın CPT (vuruş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Dokunduğun yerde uçan rakamlar görünür."
 # Blok 272 eki (onay 15 §L D-3 · D-4; local_571a6c0f): pair = çift (aynı ekran) · trade = işlem (KARAR 95).
 # Blok 272 eki 2 (2026-10-15, KARAR 103 · Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A R1–R9 · §L L2; orkestra 571a6c0f):
 # trade = işlem (ek takılı İngilizce 0) · Trades filtresi «İşlemler» · trader = oyuncu · fiil tek aile («işlem yapmaya başla»;
 # alım-satım 0) · barter dışı takas 0 · «Pro İşlem · Blockchain». Metni Denetim 274 önerdi, Blok 272 yazdı; Android primer
 # (`ayarlar/dil/android.json` › tr) aynı rol, denetimde yoktu. `dosya:anahtar` satırları iOS'tan üretilir; tools/dil-ustune.mjs
 # iOS L1'den önce uygular. Onay başka göz (KARAR 81 c). Beklenen küme tools/nobet/onaysiz_272.py.
-notificationsScreen.filters.trade	"İşlem"
-notificationsScreen.topics.TRADE	"İşlem"
-settingsScreen.notifications.topics.TRADE	"İşlem"
-trades.empty.trades.title	"İşlem Geçmişi Yok"
-trades.filter.trades	"İşlemler"
-onboarding.description2	"Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. İşlem yeteneklerini kanıtla."
-lockScreen.modules.cryptoHighway	"Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir işlem deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol."
-walletScreen.barbell.whyBody	"Yeni oyuncuların en yaygın hatası tüm sermayelerini tek bir işleme yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel işlem açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun."
-inventory.empty.description	"Henüz eşya yok.\nMarketi keşfet, işlem yapmaya başla."
-src/sk/ekran/dil/tr.json:activity.market.subtitle	"Pro İşlem · Blockchain"
-src/sk/ekran/dil/tr.json:Activate Barbell in Wallet to start trading.	"İşlem yapmaya başlamak için Cüzdan'dan Barbell'i aktif et."
-src/sk/ekranlar/ayarlar/dil/android.json:notifications.primer.body	"Beş konu, her birinin kendi anahtarı var: Sistem, Pazar, İşlem, Pazarlama, Sosyal. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada Android soracak."
-src/sk/ekranlar/ayarlar/dil/tr.json:settings.notif.topic.trade	"İşlem"
-src/sk/ekranlar/ayarlar/dil/tr.json:notifications.primer.body	"Beş konu, her birinin kendi anahtarı var: Sistem, Pazar, İşlem, Pazarlama, Sosyal — ayrıca yerel Streak ve Günlük Dönüş hatırlatmaları. Kapalı bıraktığın konu hiçbir şey göndermez, anahtarların hepsi bu ekranda kalır. Sırada iOS soracak ve iOS bir kez sorar."
-src/sk/ekranlar/ayarlar/dil/tr.json:settings.graphics.preset.d.performance.4	"Pop, flash ve slash kalır — okunurluktan ödün verilmez"
-src/sk/ekranlar/lonca/dil/tr.json:orderhub.feeds.line	"Her zincir, her işlem %@ saflarını besler. Yalnız değilsin."
-src/sk/ekranlar/lonca/dil/tr.json:orderhub.feeds.quiet	"Her zincir, her işlem %@ saflarını besler. Bu hafta salon sessiz — onu dolduran zincir seninki."
-src/sk/ekranlar/rehber/dil/tr.json:lfa.tutorial.hurts.i1.d	"Canlı grafikler senden izin almadan hareket eder. İşlem kızardığındaki o batma — antrenman tam olarak o."
-src/sk/ekranlar/salon/dil/tr.json:showcase.limit.full	"Dolu — değiştirmek için bir yuvayı boşalt."
-src/sk/ekranlar/magaza/dil/tr.json:subs.p1xRule	"Sanal $ asla satılmaz — oyunda kazanılır. Yalnız Gold, scroll ve eşyalar el değiştirir."
 # Blok 272 eki 3 (onay 16 §D-1, orkestra KARARI; KARAR 98 c + 102 emsali): LFA Classic "CPC" → "CPT" (combo per tap; Laser ile tek
 # kısaltma; kod adı `cpc` kalır) + aynı rol CPS Master etiketi; statsBody birim sözü "dokunuş başına" → "vuruş başına" (KARAR 98: tap
 # birimi = vuruş; Laser tapBody «CPT (vuruş başına kombo)»). EN "backend" → "server" (D-2) yalnız EN. Yazan 272 → onay başka göz.
-lfa.screen.cpc	"CPT"
-lfa.classic.info.statsTitle	"📊 Stats Card — KOMBO / CPS / CPT"
-lfa.classic.info.statsBody	"KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPT: Aynı pencerede ölçülen vuruş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil."
-lfa.items.CPS_MASTER.statLabel	"Maks. CPT Limiti"
-lfa.items.statCpsMaster	"Maks. {{limit}} CPT"
 # Blok 272 eki 4 (onay 17 §L RN · KARAR 101 · 104; DENETIM-TR-ONAY-17-IOS-2026-10-15 §A #18 · §D-2/3/5; orkestra 571a6c0f): metni 277
 # (onay 17) önerdi, 272 yazdı. `terminal.sheet.bid` eşyaya teklif CTA'sı (kardeşi `buy` «Satın Al»; çizim 0, ölü) «Teklif Ver» ·
 # `sk.pro.tus.realizeAll` aynı rol (iOS D-2) «Tümünü Kapat». `dosya:anahtar` satırları iOS'tan üretilir / iOS aynası; onay başka göz.
-terminal.sheet.bid	"Teklif Ver"
-src/sk/ekran/dil/tr.json:sk.pro.tus.realizeAll	"Tümünü Kapat"
-src/sk/ekranlar/defterler/dil/tr.json:proving.correction.rate	"Bu denemeye %%%1$d ile girdin. Aynı parça aynı seviye bir feda ve %2$d boost scroll ile %%100'e ulaşır — önizleme bunu ödemeden önce söyler."
-src/sk/ekranlar/lonca/dil/tr.json:orders.mine.fault.cancel	"Geri çekme tamamlanmadı"
+# Onay 19 (2026-10-15, DENETIM-TR-ONAY-19-RN-2026-10-15, başka göz): 30 ONAY · 0 DÜZELT · 0 SOR → 30 satır silindi
+# (onaysiz_272 BEKLENEN boş, aynı commit). Defter 0 satır; yorumlar tarihçe olarak kalır.
