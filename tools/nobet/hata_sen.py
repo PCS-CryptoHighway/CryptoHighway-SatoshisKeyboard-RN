@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
+from onaysiz_233 import BEKLENEN_233  # noqa: E402 — Blok 233 satırları (metin_sen T3 bayt bayt bakar)
 
 AD = "hata_sen"
 TR = "src/localization/locales/tr.json"
@@ -72,10 +73,12 @@ for satir in oku(DEFTER).splitlines():
     anahtar, deger = satir.split("\t", 1)
     defter[anahtar] = json.loads(deger)
 for k, v in defter.items():
+    if ":" in k:  # `dosya:anahtar` — SK katalogu (Blok 233), metin_sen T3 ölçer
+        continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN:
-    fark = sorted(set(defter) ^ BEKLENEN)
+if set(defter) != BEKLENEN | BEKLENEN_233:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

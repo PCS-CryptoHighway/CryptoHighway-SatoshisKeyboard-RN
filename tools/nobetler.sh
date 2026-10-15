@@ -33,6 +33,7 @@ NOBETLER=(
   "tools/nobet/simulated_yok.py"
   "tools/nobet/kesme_tek.py"
   "tools/nobet/hata_sen.py"
+  "tools/nobet/metin_sen.py"
   "tools/nobet/canli_dil.py"
   "tools/nobet/yol_paritesi.py"
   "tools/nobet/i18n_parite.py"
