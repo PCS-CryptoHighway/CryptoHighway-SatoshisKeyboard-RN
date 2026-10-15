@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-his-264 — Blok 264: `his-rol/light` kararsız jest testi (dal `sk-rn-his-264` ← RN sk 9a504742, worktree `RN-his-264`, `node_modules` APFS klonu `RN-capa-205`; Opus 5.5 · High; orkestra local_571a6c0f; **Blok 264**) · **`sk`ye BİRLEŞMEDİ** · yalnız test
+
+- **Sebep:** `HAPTIK.tetikle('agirBasari')` (src/sk/fx/fx.ts) iOS `fire(.success)` gibi heavy + **gerçek `setTimeout` 80 ms** sonra `notificationSuccess` kurar. "LFA kuşanma kancası" testleri gerçek saatle koşuyordu: yükte `mutateAsync` + `act` 80 ms'yi aşınca bildirim `['impactMedium','impactHeavy']` beklentisine girer; hızlı koşuda da zamanlayıcı sonraki testin (`kuşanma hatası` `[]`) içine sızabilir. React-query ya da ağ mock'u sebep değil.
+- **Yeniden üretim:** dosya tek başına 30 kez (load 1 dk 35–52) → 30/30 yeşil (bu yükte çıkmadı) · kesin üretim: başarı testine `mutateAsync` sonrası gerçek 100 ms bekleme → `✕ kuşanma … + "notificationSuccess"` (1 kırmızı / 11).
+- **Düzeltme (yalnız test, ürün kodu değişmedi):** o `describe`'a `beforeEach jest.useFakeTimers()` / `afterEach runOnlyPendingTimers + useRealTimers`; başarı testi 79 ms'de iki his, 80 ms'de `notificationSuccess` (iOS dizisinin tamamı artık kilitli); hata testi 1000 ms ilerletip `[]`.
+- **Kanıt:** düzeltilmiş teste gerçek 150 ms bekleme (`jest.requireActual('timers')`) → 11/11 yeşil · **50 koşu (5 paralel şerit × 10, load 1 dk 16→20, 5 dk 50→42) 50/50 yeşil, 0 kırmızı**.
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
