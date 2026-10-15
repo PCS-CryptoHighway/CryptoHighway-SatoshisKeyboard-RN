@@ -31,6 +31,10 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      `bilgi-ayna.mjs` / iOS `dil-cikar` ile iner, söz kalkınca BAYAT) · HUKUKİ `termsOfUse.sections[4].content`.
      Ek 3 (onay 16 §D-1 · §D-2, orkestra KARARI; KARAR 98 c + 102 emsali): oyuncu metninde "CPC" 0 (EN + TR katalog ve
      `.tsx` dize/JSX metni; tap rolünün kısaltması CPT — kod adı `cpc` kalır) · EN "backend" 0 (server).
+     Ek 4 (onay 17 §L RN · KARAR 101 · 104; DENETIM-TR-ONAY-17-IOS-2026-10-15 §A #18 · §D-2/3/5) TR: "tamamlanamadı / yerleşmedi" 0
+     (101: tamamlanmadı) · "eşit seviye / eş seviye / eşit seviyeli" + İngilizce "Sacrifice" 0 (104 a: aynı seviye feda) ·
+     eşyaya teklif CTA'sı `terminal.sheet.bid` = «Teklif Ver» ve "Teklif/Satış" 0 (104 b; emir defteri Alış/Satış ayrı rol) ·
+     realize düğmesi "Realize Et / Realize ediliyor / Gerçekleştir" 0 (104 c: kapat).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -74,6 +78,10 @@ CLICK = re.compile(r"\bclick\w*", re.I)
 IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
 PAIR = re.compile(r"\bPair\w*")  # onay 15 §L D-3: pair = çift
 AL_SAT = re.compile(r"\bal-sat\b|\balım[- ]?satım\w*", re.I)  # onay 15 §L D-4 · KARAR 103 (d): fiil tek aile
+TAMAMLANAMADI = re.compile(r"\btamamlanamad\w*|\byerleşmedi\b", re.I)  # KARAR 101
+ESIT_SEVIYE = re.compile(r"\beşit[- ]seviye\w*|\beş seviye\w*|\bsacrifice\w*", re.I)  # KARAR 104 (a)
+TEKLIF_SATIS = re.compile(r"\bteklif\s*/\s*satış\b", re.I)  # KARAR 104 (b): iki rolün karışık sözü
+REALIZE = re.compile(r"\bRealize (?:Et|ediliyor)\w*|\bGerçekleştir\b")  # KARAR 104 (c): realize düğmesi = kapat
 CPC = re.compile(r"\bCPC\b")  # onay 16 D-1: combo per tap = CPT (Laser ile tek kısaltma)
 CPC_TSX = re.compile(r""">\s*CPC\s*<|['"`]CPC['"`]""")  # oyuncuya çizilen JSX metni / dize (yorum değil)
 BACKEND = re.compile(r"\bbackend\b", re.I)  # onay 16 D-2: geliştirici sözü → server
@@ -186,11 +194,18 @@ for (c, k), v in sorted(tablo.items()):
                           (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü"), (PAIR, "Pair", "onay 15 D-3 → çift"),
                           (AL_SAT, "alım-satım", "KARAR 103 d → işlem yap / al ve sat"),
                           (TRADE, "trade", "KARAR 103 a/c → işlem / oyuncu"),
-                          (CPC, "CPC", "onay 16 D-1 → CPT")):
+                          (CPC, "CPC", "onay 16 D-1 → CPT"),
+                          (TAMAMLANAMADI, "tamamlanamadı", "KARAR 101 → tamamlanmadı"),
+                          (ESIT_SEVIYE, "eşit seviye", "KARAR 104 a → aynı seviye feda"),
+                          (TEKLIF_SATIS, "Teklif/Satış", "KARAR 104 b → Teklif Ver"),
+                          (REALIZE, "Realize/Gerçekleştir", "KARAR 104 c → kapat")):
         h = bul(desen, v)
         if h and not (desen is TRADE and (c, k) in AYNA_TRADE | HUKUKI_TRADE):
             kirmizi.append(f"E6 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
 _FILTRE = (_TR, "trades.filter.trades")  # KARAR 103 (b): Positions · Orders · Trades → Pozisyon · Emir · İşlemler
+_BID = (_TR, "terminal.sheet.bid")  # KARAR 104 (b): eşyaya teklif CTA'sı (kardeşi `buy` «Satın Al»); çizim 0 — metin yine düzelir
+if tablo.get(_BID) != "Teklif Ver":
+    kirmizi.append(f"E6 {_TR}: terminal.sheet.bid «{tablo.get(_BID)}» ≠ «Teklif Ver» (KARAR 104 b)")
 if tablo.get(_FILTRE) != "İşlemler":
     kirmizi.append(f"E6 {_TR}: trades.filter.trades «{tablo.get(_FILTRE)}» ≠ «İşlemler» (KARAR 103 b; iOS tr \"Trades\")")
 en_tablo = {}
@@ -253,4 +268,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · defter 272 {len(BEKLENEN_272)} satır")
