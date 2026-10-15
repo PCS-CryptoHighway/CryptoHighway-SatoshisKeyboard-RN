@@ -113,6 +113,12 @@ M124 düşüş satırları geri drop'a döner (rehber oranlar başlığı): öld
 M125 onay 40'ta onaylı 320 satırı deftere geri yazılır: öldü (nobet=1)
 M126 capReached tabloda «Turların»a döner (onay 40 A-6): öldü (nobet=1)
 M127 capFull.hxp tabloda «score»a döner (onay 40 A-5): öldü (nobet=1)
+M128 realize açıklaması «Gerçekleşen kâr»a döner: öldü (nobet=1)
+M129 piyasa tablosu «GERÇEKLEŞEN İŞLEM»e döner: öldü (nobet=1)
+M130 defter dışı yaprağa «gerçekleşen kâr» girer: öldü (nobet=1)
+M131 emir dolumu istisnası bayatlar (söz gitti, satır kaldı): öldü (nobet=1)
+M132 defter 334 satırı kümeye yazılmadan durur: öldü (nobet=1)
+M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat): öldü (nobet=1)
 
-TUTTU 115/115 · geçersiz 0
+TUTTU 121/121 · geçersiz 0
 ağaç: temiz
