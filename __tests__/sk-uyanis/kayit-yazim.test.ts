@@ -13,6 +13,8 @@
  * K2 oturum yok → hiçbiri gitmez
  * K3 kapı kararı değişmedi
  * K4 cihaz bitti ∧ sunucu completed:false → tek complete (açılış garantisi)
+ * K5 (T2b) garanti complete'ten ÖNCE son vuruşu (`arcade-result`) yollar ve BEKLER (web 247 sırası)
+ * K6 (T2b) probe yalıtımı: probe açıkken oturum olsa da hiçbir kayıt yazılmaz (iOS `uid != nil && !probe`)
  */
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -44,6 +46,8 @@ const sayac = () => ({
 
 beforeEach(async () => {
   jest.clearAllMocks();
+  m.vurusGonder.mockImplementation(() => Promise.resolve({ veri: { completed: false, lastBeat: null } }));
+  m.tamamlaGonder.mockImplementation(() => Promise.resolve({ veri: { completed: true, lastBeat: 'arcade-result' } }));
   oturum(null);
   hesapKaydi.onbellekKur(null);
   kayit.bitisGarantisiSifirla();
@@ -133,10 +137,10 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
     await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
     sunucu({ completed: false, lastBeat: 'arcade-result' });
     await kayit.acilisKaydi();
-    expect(sayac()).toEqual({ beat: 0, complete: 1, oku: 1 });
+    expect(sayac()).toEqual({ beat: 1, complete: 1, oku: 1 });
     await kayit.acilisKaydi();
     await kayit.bitisiGarantile();
-    expect(sayac()).toEqual({ beat: 0, complete: 1, oku: 1 });
+    expect(sayac()).toEqual({ beat: 1, complete: 1, oku: 1 });
   });
 
   it('sunucu zaten bitti diyorsa complete gitmez', async () => {
@@ -187,5 +191,76 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
     const app = fs.readFileSync(path.join(__dirname, '../../App.tsx'), 'utf8');
     expect(app).toMatch(/import \{[^}]*\bacilisKaydi\b[^}]*\} from '\.\/src\/sk\/uyanis\/servis\/kayit'/);
     expect(app).toMatch(/if \(!loading\) acilisKaydi\(\)/);
+  });
+});
+
+describe('K5 garanti: son vuruş complete\'ten önce, beklenerek (T2b, web 247 sırası)', () => {
+  it('sıra: arcade-result beat → complete; beat bitmeden complete gitmez', async () => {
+    oturum('u1');
+    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
+    const sira: string[] = [];
+    let beatBitir: () => void = () => {};
+    m.vurusGonder.mockImplementation(v => {
+      sira.push(`beat:${v}`);
+      return new Promise(c => {
+        beatBitir = () => c({ veri: { completed: false, lastBeat: v } });
+      });
+    });
+    m.tamamlaGonder.mockImplementation(async () => {
+      sira.push('complete');
+      return { veri: { completed: true, lastBeat: 'arcade-result' } };
+    });
+    const is = kayit.bitisiGarantile();
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    expect(sira).toEqual(['beat:arcade-result']);
+    beatBitir();
+    expect(await is).toBe(true);
+    expect(sira).toEqual(['beat:arcade-result', 'complete']);
+  });
+
+  it('beat beklenirken oturum değiştiyse complete yazılmaz', async () => {
+    oturum('u1');
+    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
+    m.vurusGonder.mockImplementation(async () => {
+      oturum('u2');
+      return { veri: { completed: false, lastBeat: 'arcade-result' } };
+    });
+    await kayit.bitisiGarantile();
+    expect(sayac()).toEqual({ beat: 1, complete: 0, oku: 1 });
+  });
+
+  it('sunucu zaten bitti diyorsa beat de gitmez', async () => {
+    oturum('u1');
+    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    m.onboardingOku.mockResolvedValue({ veri: { completed: true, lastBeat: 'arcade-result' } });
+    await kayit.bitisiGarantile();
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
+  });
+});
+
+describe('K6 probe yalıtımı (T2b, iOS `uid != nil && !probe`)', () => {
+  afterEach(() => kayit.uyanisProbu.sifirla());
+
+  it('probe açıkken oturum olsa da vuruş, bitiş ve garanti yazılmaz', async () => {
+    oturum('u1');
+    await AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true');
+    m.onboardingOku.mockResolvedValue({ veri: { completed: false, lastBeat: null } });
+    kayit.uyanisProbu.ac('strike-offer');
+    expect(kayit.uyanisProbu.baslangic()).toBe('strike-offer');
+    hesapKaydi.vurusYaz('strike-offer');
+    hesapKaydi.tamamlaYaz();
+    await kayit.bitisiGarantile();
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 0 });
+  });
+
+  it('probe kapanınca aynı hesap yeniden yazar', () => {
+    oturum('u1');
+    kayit.uyanisProbu.ac('intro');
+    hesapKaydi.vurusYaz('intro');
+    kayit.uyanisProbu.sifirla();
+    hesapKaydi.vurusYaz('prompt');
+    expect(m.vurusGonder.mock.calls).toEqual([['prompt']]);
   });
 });
