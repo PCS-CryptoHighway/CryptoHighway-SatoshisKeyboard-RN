@@ -62,7 +62,9 @@ describe('çip', () => {
     expect(metin(ciz(kaynak(canli())))).toBe('DENEME 18:00 · ANCIENT');
   });
   it('TR tablosu onay 21 metinleriyle bayt bayt (= web w-trial-221 tr/appbar.json trial*)', () => {
-    expect(trTablo).toEqual({
+    // Blok 279: aynı tabloda sinema anahtarları (`sk.deneme.*`, kendi onaysız defterinde) de var; onay 21 yalnız çip satırları.
+    const cip = Object.fromEntries(Object.entries(trTablo).filter(([k]) => k.startsWith('sk.bar.trial')));
+    expect(cip).toEqual({
       'sk.bar.trial': 'DENEME',
       'sk.bar.trial.aria': 'İlk 30 dakikan',
       'sk.bar.trial.ends': 'DENEME BİTİYOR',
