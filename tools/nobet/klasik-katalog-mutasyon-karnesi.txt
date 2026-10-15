@@ -2,9 +2,9 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M1 kozmetik haritaya hayalet CPS_MASTER: öldü {'nobet': 1, 'jest': 1}
 ++ M2 SlashFX yerel kataloğu yeniden okur: öldü {'nobet': 1}
 ++ M3 LFA_ITEMS @deprecated işareti düşer: öldü {'nobet': 1}
-++ M4 yerel stat adı geri gelir (cpsMaxLimit dalı): öldü {'nobet': 1}
+++ M4 yerel stat adı geri gelir (cpsMaxLimit): öldü {'nobet': 1}
 ++ M5 koddan ad üretilir (split): öldü {'nobet': 1, 'jest': 1}
-++ M6 stat etiketi translationKey yerine literal item_stats.: öldü {'nobet': 1, 'jest': 1}
+++ M6 stat satırı künye yerine literal item_stats. etiketi: öldü {'nobet': 1, 'jest': 1}
 ++ M7 yetim dil anahtarı yeniden okunur (statFire): öldü {'nobet': 1, 'jest': 1}
 ++ M8 jest vektörü Server'dan kayar (APS ölçeği 2): öldü {'nobet': 1, 'jest': 1}
 ++ M9 harita ucu çağrılmaz (yol değişir): öldü {'nobet': 1}
@@ -15,7 +15,7 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M14 blueprint dışı sahip satırı listeye girer: öldü {'jest': 1}
 ++ M15 sahip olunan kod 'sahip değilsin' de çizilir: öldü {'jest': 1}
 ++ M16 kanal satırı dili sabit EN: öldü {'jest': 1}
-++ M17 Ultimate Gold yüzdesi yerine düz sayı (KARAR 66): öldü {'jest': 1}
+++ M17 katalog yerel stat hesabına döner (künye yerine): öldü {'nobet': 1}
 ++ M18 Equipment set listesi sabit üçlüye döner: öldü {'jest': 1}
 ++ M19 pasifAdi sırası ters (liste adı passiveName'den önce): öldü {'nobet': 1, 'jest': 1}
 ++ M20 pasif satırı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
@@ -31,7 +31,13 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M30 TR Omegatsu gövdesi sıra vaadine döner: öldü {'nobet': 1}
 ++ M31 TR APS gövdesi eski 'kadar bonus hasar'a döner: öldü {'nobet': 1}
 ++ M32 EN APS gövdesi eski iddiaya döner: öldü {'nobet': 1}
+++ M33 künye seviye eşleşmesi kalkar (başka kopyaya cümle): öldü {'jest': 1}
+++ M34 RN minStats tabanı uygulanmaz (Reforge OMEGATSU L0 = 0): öldü {'jest': 1}
+++ M35 künye dili sabit EN: öldü {'jest': 1}
+++ M36 sahip olunmayan kartın künyesi düşer: öldü {'jest': 1}
+++ M37 künye ucu çağrılmaz (yol değişir): öldü {'nobet': 1}
+++ M38 jest vektörü künye şablonu Server'dan kayar: öldü {'nobet': 1}
 ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
 ok C2 kontrol: süs sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
 geri alma tabanı: {'nobet': 0, 'jest': 0}
-SONUÇ: öldü 32 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
+SONUÇ: öldü 38 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
