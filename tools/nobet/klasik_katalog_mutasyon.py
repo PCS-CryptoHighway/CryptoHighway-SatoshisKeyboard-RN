@@ -6,7 +6,7 @@ YAŞADI. C* kontrolleri eşdeğer değişikliktir: hepsi YEŞİL kalmalı. Dosya
 Koşu sürerken bu dosyalar düzenlenmez.
   `nobet` = `tools/nobet/klasik_katalog.py` (Server kökü `SK_SUNUCU_KOK` — Blok 300 ağacı)
   `jest`  = `src/sk/lfa/__tests__` + `src/store/LFA/__tests__/ekran.test.tsx` + `__tests__/truemind-ekipman`
-  (M19–M23: N9 rozet pasif adı, Server Blok 304 `passiveName`; `SK_SUNUCU_KOK` = Server-rozet-304)
+  (M24–M28: N10 bilgi kartı gövdeleri, K3 Blok 309; M19–M23: N9 rozet pasif adı, Server Blok 304 `passiveName`; `SK_SUNUCU_KOK` = Server-rozet-304)
 N7 (Server game DTO `level`) Server ağacında durur; bu depodan mutasyonla sınanmaz (Server
 `tools/nobet/lfa_seviye_300_mutasyon.py` 11/11 ölçer). Ölçüm dışı: Server deposu.
 """
@@ -24,6 +24,8 @@ SRV = "src/services/inventory/inventory.service.ts"
 ROZ = "src/sk/lfa/rozetPasif.ts"
 UYK = "src/sk/lfa/usePasifUykuBildirimi.ts"
 AKT = "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx"
+LE = "src/localization/locales/en.json"
+LT = "src/localization/locales/tr.json"
 VEK = "src/sk/lfa/__tests__/__vektor__/sunucu-katalog.json"
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
@@ -105,6 +107,12 @@ M = [
     ("M23 Activity rozet kartı passiveName'i atlar", AKT,
      "{aktif.itemCode ? pasifAdi(aktif) ?? pasifEsyaAdi(",
      "{aktif.itemCode ? pasifEsyaAdi(", NJ),
+    # K3 · RN Blok 309: bilgi kartı gövdeleri ↔ Server künye (N10)
+    ("M24 TR APS gövdesi limit'e döner", LT, "— tavan, eşyanın seviyesi.", "— limit, eşyanın seviyesi.", N),
+    ("M25 EN APS gövdesi eski CPT iddiası", LE, "Bonus damage equal to your APS, with a ceiling", "Raises the combo-per-action limit, with a ceiling", N),
+    ("M26 TR Fire gövdesi on APS kuralını düşürür", LT, "on APS bir yığın besler", "saniyede 10 eylem bir yığın", N),
+    ("M27 EN Omegatsu gövdesi en az 1x'i düşürür", LE, "by the item's level (at least 1x)", "by the item's level", N),
+    ("M28 Mini gövde kısa ada döner", LT, "Fire Master eşyası kuşanılıysa", "Fire eşyası kuşanılıysa", N),
     ("C1 kontrol: yorum sözcüğü", KAT,
      "/** Kanal satırı oyuncunun dilinde:", "/** Kanal satırı oyuncunun DİLİNDE:", ()),
     ("C2 kontrol: süs sırası", KAT,

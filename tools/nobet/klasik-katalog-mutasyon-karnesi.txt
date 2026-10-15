@@ -22,7 +22,12 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M21 uyku toast'ı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
 ++ M22 LFA Badge sabit rozet adına döner: öldü {'nobet': 1, 'jest': 1}
 ++ M23 Activity rozet kartı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
+++ M24 TR APS gövdesi limit'e döner: öldü {'nobet': 1}
+++ M25 EN APS gövdesi eski CPT iddiası: öldü {'nobet': 1}
+++ M26 TR Fire gövdesi on APS kuralını düşürür: öldü {'nobet': 1}
+++ M27 EN Omegatsu gövdesi en az 1x'i düşürür: öldü {'nobet': 1}
+++ M28 Mini gövde kısa ada döner: öldü {'nobet': 1}
 ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
 ok C2 kontrol: süs sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
 geri alma tabanı: {'nobet': 0, 'jest': 0}
-SONUÇ: öldü 23 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
+SONUÇ: öldü 28 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
