@@ -174,7 +174,7 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
       return { veri: { completed: false, lastBeat: 'arcade-result' } };
     });
     await kayit.bitisiGarantile();
-    expect(sayac().complete).toBe(0);
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
   });
 
   it('YAYINDA=false iken de çalışır (kapıdan bağımsız)', async () => {
