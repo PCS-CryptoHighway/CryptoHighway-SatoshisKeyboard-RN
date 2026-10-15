@@ -3,9 +3,5 @@ mağaza rehberi satırında hâlâ «item» taşıyor (iOS 333'ün 42 satırın�
 önce «eşya»ya çeker (iOS 333 sözü: «feda eşyası» · «taban eşya»). Onay başka göz (KARAR 81 c): satırı defterden silerken bu
 kümeden de AYNI commit'te çıkarır.
 """
-BEKLENEN_343 = frozenset({
-    "src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i1",
-    "src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i4",
-    "src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i2",
-    "src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i3",
-})
+# Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15, başka göz): 4/4 ONAY → çıktı. Küme boş; onaylı metin esya_rn E10 ONAY_343'te çivili.
+BEKLENEN_343 = frozenset()

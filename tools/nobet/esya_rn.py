@@ -553,6 +553,24 @@ EN_341 = {"openMerchant.price": "Price (GOLD)", "openMerchant.total": "Total (GO
 for k, beklenen in sorted(EN_341.items()):
     if en_tablo.get((_TR, k)) != beklenen:
         kirmizi.append(f"E9 EN locales/en.json: {k} «{en_tablo.get((_TR, k))}» ≠ «{beklenen}» (ilan birimi GOLD)")
+# Onay 47 (DENETIM-TR-ONAY-47-2026-10-15): defter 341 boşaldı, onaylı metin burada bayt bayt çivili (onay 43/45 kalıbı).
+ONAY_341 = {
+    "openMerchant.title": "İlan Aç",
+    "openMerchant.listForSale": "Listele",
+    "openMerchant.price": "Fiyat (GOLD)",
+    "openMerchant.total": "Toplam (GOLD)",
+    "openMerchant.errors.priceRequired": "Geçerli bir GOLD miktarı gir.",
+    "trades.harvest.dialog.title": "Kâr Hasadı",
+    "trades.harvest.dialog.message":
+        "{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
+    "trades.harvest.dialog.freeHarvest":
+        "{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcretsiz. Devam edilsin mi?",
+    "trades.action.harvestMessage":
+        "{{harvested}} pozisyon için sanal {{profit}} kâr hasadı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
+}
+for k, beklenen in sorted(ONAY_341.items()):
+    if tablo.get((_TR, k)) != beklenen:
+        kirmizi.append(f"E9 {_TR}: {k} «{tablo.get((_TR, k))}» ≠ onay 47 metni (onaylı satır bayt bayt çivili)")
 for ck in sorted(set(MERCHANT_IZIN) - _merchant):
     kirmizi.append(f"E9 istisna bayat: {ck[0]}: {ck[1]} artık «Merchant» taşımıyor — MERCHANT_IZIN satırını sil")
 for (c, k), v in sorted(list(tablo.items()) + [((c2, "EN " + k2), v2) for (c2, k2), v2 in en_tablo.items()]):
@@ -590,6 +608,21 @@ for a in sorted(BEKLENEN_320):
         kirmizi.append(f"E7 {DEFTER}: {a} yok (Blok 320 yazdı, onay başka göz — KARAR 81 c)")
     elif tablo.get((c, k)) != defter[a]:
         kirmizi.append(f"E7 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
+# Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15): defter 343 boşaldı, onaylı metin burada bayt bayt çivili (onay 43/45/47 kalıbı;
+# iOS 317 6e3e79c9 aynı baytı taşır, `dil-ustune` magaza KAPANDI).
+ONAY_343 = {
+    (_MAG, "guide.forge.i1"):
+        "Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient",
+    (_MAG, "guide.forge.i4"):
+        "Copy Scroll feda eşyasının yerine geçer (feda koruması)",
+    (_MAG, "guide.subs.i2"):
+        "Premium: girişte tüm taban eşyalar Standard + APS Master — sonra 4.000 Gold ve taban set yeniden",
+    (_MAG, "guide.subs.i3"):
+        "Pro: girişte tüm taban ve fonksiyon eşyaları Paragon +0 + iki Master — ikinci ay Standard'a döner",
+}
+for (c, k), beklenen in sorted(ONAY_343.items()):
+    if tablo.get((c, k)) != beklenen:
+        kirmizi.append(f"E10 {c}: {k} «{tablo.get((c, k))}» ≠ onay 48 metni (onaylı satır bayt bayt çivili)")
 for a in sorted(BEKLENEN_343):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
@@ -626,4 +659,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
              f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır · "
-             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · defter 341 {len(BEKLENEN_341)} satır")
+             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi {len(ONAY_341)} · defter 341 {len(BEKLENEN_341)} satır · E10 onay 48 çivi {len(ONAY_343)} · defter 343 {len(BEKLENEN_343)} satır")
