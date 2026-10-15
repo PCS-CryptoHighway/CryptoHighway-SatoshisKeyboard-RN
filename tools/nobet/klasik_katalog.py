@@ -94,8 +94,9 @@ SV_ROZET = "src/features/lfa/badge/badge.service.ts"
 SV_KUNYE = "src/features/items/kunye/kunye.katalog.ts"
 # N10: Server künye şablonu (çapa; değişirse RN gövdesi yeniden ölçülür) → RN gövdesinin taşıması gereken iddia.
 KUNYE_CAPA = {
-    # Server Blok 310 (sk-server-kunye-310): APS cümlesi motorun çarpanıyla, FIRE «fire yığını» (KARAR 107).
-    "APS_MASTER": ("Each APS adds +100% to a strike’s combo, ceiling {n} APS.", "Her APS vuruşun kombosuna +%100 ekler — tavan {n} APS."),
+    # Server Blok 310 (sk-server-kunye-310): APS cümlesi motorun çarpanıyla, FIRE «fire yığını» (KARAR 107);
+    # Server 311 (sk-server-fire-311): APS EN düz kesme «strike's» (onay 37, KARAR 91).
+    "APS_MASTER": ("Each APS adds +100% to a strike's combo, ceiling {n} APS.", "Her APS vuruşun kombosuna +%100 ekler — tavan {n} APS."),
     "FIRE_MASTER": ("Holds up to {n} fire stacks. Ten APS feeds one.", "En çok {n} fire yığını taşır. On APS bir fire yığını besler."),
     "OMEGATSU_MASTER": ("Inside Omegatsu the chain multiplies {n}x.", "Omegatsu içinde zincir {n}x katlanır."),
 }
@@ -446,7 +447,10 @@ if _ku is None:
     bitir(OLCULEMEDI, f"{AD}: Server {SV_KUNYE} okunamadı — ölçülemedi")
 for kod, (en_s, tr_s) in KUNYE_CAPA.items():
     g = re.search(rf"\n  {kod}: \{{(.*?)\n  \}},", _ku, re.S)
-    if not g or f"sablonEN: '{en_s}'" not in g.group(1) or f'sablonTR: "{tr_s}"' not in g.group(1) and f"sablonTR: '{tr_s}'" not in g.group(1):
+    # Şablon tek ya da çift tırnaklı olabilir (düz kesme taşıyan EN çift tırnakla yazılır; Server 311).
+    ici = g.group(1) if g else ""
+    tirnakli = lambda alan, metin: f"{alan}: '{metin}'" in ici or f'{alan}: "{metin}"' in ici
+    if not g or not tirnakli("sablonEN", en_s) or not tirnakli("sablonTR", tr_s):
         kirmizi.append(f"N10 Server {SV_KUNYE}: {kod} künye şablonu çapadan kaydı — RN bilgi kartı gövdesini yeniden ölç (KUNYE_CAPA)")
 for anahtar, (en_p, tr_p) in GOVDE_IDDIA.items():
     for dil, parcalar in (("en", en_p), ("tr", tr_p)):
