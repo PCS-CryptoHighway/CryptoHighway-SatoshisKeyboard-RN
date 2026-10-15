@@ -7,7 +7,7 @@
  *   C2 Equip → TEK `POST /sk/keyboard/equip` `{keyboardId}`; başarı `['sk-path', uid]` bayatlatır ve kapanır
  *   C3 404 → düğmenin yerinde satır; ikinci istek yok, yerel kuşanma yok, yenileme yok
  *   C4 EN = iOS T5 EN (`Localizable.strings`) ve web `fx:*` · `forge:tier.look.*` · `terminalScreen:server.closed`
- *      (Blok 293'ten beri istisnasız); TR onay 27: 21 onaylı satır çivili ve defter dışı, DÜZELT satırı defterde;
+ *      (Blok 293'ten beri istisnasız); TR onay 27+28: 22 satır çivili, onaysız defter boş; iOS TR 22/22 bayt bayt;
  *   G1 (268) ilk cevap hiçbir şey göstermez (dedektör tüketicisinde de)
  */
 import React from 'react';
@@ -290,20 +290,30 @@ const iosAdaylari = [
   process.env.SK_IOS_DIR,
   path.resolve(KOK, '..', 'IOS'),
   path.resolve(KOK, '..', 'IOS-deneme-269'),
-].filter((x): x is string => !!x);
-/** T5 sözünü taşıyan ilk iOS kökü (T5 inmemiş kök atlanır). */
-const iosKok = iosAdaylari.find(k => {
-  const p = path.join(k, LOC.replace('%s', 'en'));
-  return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('"sk.deneme.acilim.kusan"');
-});
+].filter((x): x is string => !!x && fs.existsSync(x));
+/**
+ * iOS T5 sözü çalışma ağacından değil DALDAN okunur (iOS worktree'leri aynı ref'leri paylaşır): varsayılan
+ * `origin/sk-ios-deneme-269` (onay 27 sonrası 17a3a287), env `SK_DENEME_TOREN_IOS_REF`. Okunamazsa ⚪.
+ */
+const IOS_REF = process.env.SK_DENEME_TOREN_IOS_REF || 'origin/sk-ios-deneme-269';
+const gitOrtami = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+const iosOku = (kok: string, goreli: string): string | null => {
+  try {
+    return execFileSync('git', ['-C', kok, 'show', `${IOS_REF}:${goreli}`], { env: gitOrtami, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return null;
+  }
+};
+/** T5 sözünü o ref'te taşıyan ilk iOS kökü. */
+const iosKok = iosAdaylari.find(k => (iosOku(k, LOC.replace('%s', 'en')) ?? '').includes('"sk.deneme.acilim.kusan"'));
 const { cogulMetinleri, cogulYolu } = require('../../../../tools/jest/cogulMetin');
 /** iOS tablosu + çoğul tablosu (`cogul_okuyucu` C1: çoğul biçimi olan anahtar da okunur). */
 const strings = (kok: string, dil: string): Record<string, string> => {
-  const yol = path.join(kok, LOC.replace('%s', dil));
-  const t = fs.readFileSync(yol, 'utf8');
+  const yol = LOC.replace('%s', dil);
+  const t = iosOku(kok, yol) ?? '';
   const duz = Object.fromEntries([...t.matchAll(/^"([^"]+)" = "((?:[^"\\]|\\.)*)";/gm)].map(m => [m[1], m[2]]));
-  const sozluk = cogulYolu(yol);
-  return { ...duz, ...(fs.existsSync(sozluk) ? cogulMetinleri(fs.readFileSync(sozluk, 'utf8')) : {}) };
+  const sozluk = iosOku(kok, cogulYolu(yol));
+  return { ...duz, ...(sozluk ? cogulMetinleri(sozluk) : {}) };
 };
 
 // Web kardeşi (iOS/Server yardımcısının dışında): kök VE ref kendi env'inden (`kardes_ref` K2).
@@ -342,10 +352,10 @@ const SOZ: Record<string, [keyof typeof webler, string]> = {
   ...Object.fromEntries(KADEMELER.map(k => [`sk.deneme.gorunum.${k}`, ['forge', `tier.look.${k}`]])),
 };
 /**
- * Onay 27 (`DENETIM-TR-ONAY-27-2026-10-15.md`, başka göz; KARAR 81 c): 21 satır ONAY — defterde OLMAMALI ve TR
- * değeri burada çivili (kayarsa 🔴). 1 satır DÜZELT — yeni metin yazıldı, defterde KALIR (onayı yine başka göz verir).
+ * Onay 27 (`DENETIM-TR-ONAY-27-2026-10-15.md`) 21 satır + onay 28 (`DENETIM-TR-ONAY-28-2026-10-15.md`) `aria` =
+ * 22/22 ONAY (başka göz; KARAR 81 c): hiçbiri defterde OLMAMALI ve TR değeri burada çivili (kayarsa 🔴).
  */
-const ONAY_27: Record<string, string> = {
+const ONAY_27_28: Record<string, string> = {
   'sk.deneme.acilim.replay': 'DENEME TEKRARI · BEŞ DAKİKA',
   'sk.deneme.acilim.dakika': '%d. DAKİKA · DENEME KLAVYESİ AÇILDI',
   'sk.deneme.acilim.kalan': 'Yalnız Fun modülleri · %@ kaldı',
@@ -367,27 +377,27 @@ const ONAY_27: Record<string, string> = {
   'sk.deneme.gorunum.ancient-legendary': 'Aynı satırlar koyu metale işlenmiş; oyuklardan sabit, güçlü bir ışık gelir.',
   'sk.deneme.gorunum.primal': 'Çatlaklardan kalp atışı gibi atan bir ışık.',
   'sk.deneme.gorunum.pal': 'İçindekini zor tutuyor; her ek yerinden kor sızıyor.',
+  'sk.deneme.acilim.aria': '%@ deneme klavyesi açıldı',
 };
-const ONAY_27_DUZELT: Record<string, string> = { 'sk.deneme.acilim.aria': '%@ deneme klavyesi açıldı' };
 const yerTutucusuz = (s: string) => s.replace(/\{\{\w+\}\}|%@|%d/g, '•');
 const TABLO = { en: en as Record<string, string>, tr: tr as Record<string, string> };
 const ONAYSIZ = path.join(KOK, 'tools/i18n/deneme279_onaysiz_tr.txt');
 
 describe('C4 söz', () => {
   const iosIt = iosKok ? it : it.skip;
-  iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}C4 EN = iOS T5 EN (Localizable), onaylı TR = iOS TR bayt bayt`, () => {
+  iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}C4 EN = iOS T5 EN (Localizable), TR = iOS TR 22/22 bayt bayt`, () => {
     const ie = strings(iosKok!, 'en');
     const it_ = strings(iosKok!, 'tr');
     for (const k of Object.keys(SOZ)) {
       expect([k, TABLO.en[k]]).toEqual([k, ie[k]]);
-      // DÜZELT satırı iOS'a ayrı dilimde iner; o satır aşağıda onay 27 metnine çivili.
-      if (!ONAY_27_DUZELT[k]) expect([k, TABLO.tr[k]]).toEqual([k, it_[k]]);
+      // iOS 17a3a287 (onay 27+28): 22/22 TR bayt bayt, atlama yok.
+      expect([k, TABLO.tr[k]]).toEqual([k, it_[k]]);
     }
     expect(TABLO.en['sk.deneme.kusan.ag']).toBe(ie['errors.auth.network']);
     expect(TABLO.tr['sk.deneme.kusan.ag']).toBe(it_['errors.auth.network']);
   });
   iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}his: birincil düğme medium, ikincil light (iOS T5 SKDenemeDugmesi)`, () => {
-    const ios = fs.readFileSync(path.join(iosKok!, 'CryptoHighway/SK/Rehber/SKDenemeToreni.swift'), 'utf8');
+    const ios = iosOku(iosKok!, 'CryptoHighway/SK/Rehber/SKDenemeToreni.swift') ?? '';
     expect(ios).toContain('SFXManager.shared.haptic(birincil ? .medium : .light)');
     const rn = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
     expect(rn).toMatch(/if \(birincil\) fx\.his\('medium'\);\s*else fx\.his\('light'\);/);
@@ -398,17 +408,16 @@ describe('C4 söz', () => {
       expect([k, yerTutucusuz(TABLO.en[k] ?? '')]).toEqual([k, yerTutucusuz(webler[f]![w] ?? '')]);
     }
   });
-  it('C4 onay 27: onaylı 21 satır defterde YOK ve TR çivili değerde; DÜZELT satırı defterde; tören her sözü okur', () => {
+  it('C4 onay 27+28: 22 satır onaylı — defter boş, TR çivili değerde; tören her sözü okur', () => {
     const defter = new Set(
       fs.readFileSync(ONAYSIZ, 'utf8').split('\n').map(s => s.split('#')[0].trim()).filter(Boolean),
     );
     const toren = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
-    expect(Object.keys(ONAY_27).length + Object.keys(ONAY_27_DUZELT).length).toBe(Object.keys(SOZ).length);
-    expect([...defter].sort()).toEqual(Object.keys(ONAY_27_DUZELT).sort());
+    expect(Object.keys(ONAY_27_28).sort()).toEqual(Object.keys(SOZ).sort());
+    expect([...defter]).toEqual([]);
     for (const k of Object.keys(SOZ)) {
       expect([k, !!TABLO.en[k]]).toEqual([k, true]);
-      const beklenen = ONAY_27[k] ?? ONAY_27_DUZELT[k];
-      expect([k, TABLO.tr[k], defter.has(k)]).toEqual([k, beklenen, !!ONAY_27_DUZELT[k]]);
+      expect([k, TABLO.tr[k], defter.has(k)]).toEqual([k, ONAY_27_28[k], false]);
       if (!k.startsWith('sk.deneme.gorunum.')) expect([k, toren.includes(`'${k}'`)]).toEqual([k, true]);
     }
     expect(toren.includes("'sk.deneme.gorunum.'")).toBe(true);

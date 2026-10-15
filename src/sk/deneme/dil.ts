@@ -6,7 +6,7 @@
  *
  * Blok 279 (T6): sinema anahtarları `sk.deneme.*` iOS T5 `Localizable.strings` ile bayt bayt (EN = web
  * `fx:trialUnlock*`/`trialEnd*` · `forge:tier.look.*` · `terminalScreen:server.closed`; web Blok 293'ten beri istisnasız);
- * TR onay 27: 21 satır onaylı, 1 DÜZELT satırı onaysız defterde `tools/i18n/deneme279_onaysiz_tr.txt`. Biçim iOS'unki: `%@` metin, `%d` sayı.
+ * TR onay 27 + 28: 22 satır onaylı (iOS ile bayt bayt); onaysız defter `tools/i18n/deneme279_onaysiz_tr.txt` boş. Biçim iOS'unki: `%@` metin, `%d` sayı.
  */
 import { skDil } from '../kabuk/dil';
 import { sayiEkiBicimle } from '../sayi/turkceSayiEki';

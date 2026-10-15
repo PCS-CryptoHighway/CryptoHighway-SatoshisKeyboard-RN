@@ -1,6 +1,7 @@
 # ONAYSIZ TR — RN Blok 279 (T6) deneme sinemaları (KARAR 81; iOS ikizi `tools/i18n/deneme269_onaysiz_tr.txt`).
 # Onay 27 (`DENETIM-TR-ONAY-27-2026-10-15.md`, başka göz): 22 satırdan 21'i ONAYLANDI ve defterden çıktı; web TR'leri de
 # bağımsız okumayla onaylıdır (2a258de · 8729530 · 3042541 · 355559e) — eski başlıktaki "web'de de onaysız" notu yanlıştı (E-1).
-# Kalan tek satır onay 27'nin DÜZELT'i: yeni metin yazıldı, onayı yine başka göz verir (KARAR 81 c). Yazan oturum satırı ÇIKARMAZ.
+# Onay 28 (`DENETIM-TR-ONAY-28-2026-10-15.md`): onay 27'nin DÜZELT'i `sk.deneme.acilim.aria` «%@ deneme klavyesi açıldı»
+# ONAYLANDI (iOS 17a3a287 ile bayt bayt) ve defterden çıktı. Yazan oturum satırı ÇIKARMAZ (KARAR 23 · 81 c); yeni TR satırı buraya girer.
 # `sk.deneme.kusan.ag` burada değil: iOS `errors.auth.network`ın onaylı TR'si. Nöbet: `src/sk/deneme/__tests__/toren.test.tsx` C4.
-sk.deneme.acilim.aria             # "%@ deneme klavyesi açıldı" (onay 27 DÜZELT; eski "Deneme %@ açıldı" = web tr/fx.json trialUnlock.aria)
+# (onay 28 sonrası onaysız satır yok)

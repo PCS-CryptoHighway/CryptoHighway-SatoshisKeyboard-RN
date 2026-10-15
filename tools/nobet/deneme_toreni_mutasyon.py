@@ -29,6 +29,8 @@ def jest(desen):
 DENETCI = {
     "G1": jest("G1"), "C1": jest("C1"), "C2": jest("C2"), "C3": jest("C3"), "C4": jest("C4"),
     "HIS": jest("his: birincil"),
+    # Yalnız iOS ↔ RN TR bayt eşitliği (onay 27 çivisinden bağımsız): iOS ref `origin/sk-ios-deneme-269`.
+    "IOS": jest("TR = iOS TR 22/22"),
 }
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
@@ -51,11 +53,14 @@ M = [
     ("S1 EN söz değişir", EN, '"sk.deneme.acilim.kusan": "Equip it"', '"sk.deneme.acilim.kusan": "Equip"', ("C4",)),
     ("S2 Quantum Reforge adı düşer (web 293 + iOS sözü)", EN, '"sk.deneme.bitis.orsagit": "Go to Quantum Reforge"',
      '"sk.deneme.bitis.orsagit": "Go to the forge"', ("C4",)),
-    # Onay 27: kural ters döndü — onaylı satır deftere geri yazılırsa / DÜZELT satırı defterden çıkarsa / onaylı TR kayarsa 🔴.
-    ("S3 onaylı satır deftere geri yazılır", DEF, "sk.deneme.acilim.aria ", "sk.deneme.acilim.kusan\nsk.deneme.acilim.aria ", ("C4",)),
-    ("S4 DÜZELT satırı defterden çıkar", DEF, "sk.deneme.acilim.aria ", "sk.deneme.acilim.ariaX ", ("C4",)),
+    # Onay 27+28: kural ters döndü — onaylı satır deftere geri yazılırsa / onaylı TR kayarsa / iOS'tan ayrışırsa 🔴.
+    # Onay 28: defter boş; çapa son yorum satırı. Onaylı satır deftere geri yazılırsa 🔴.
+    ("S3 onaylı satır deftere geri yazılır", DEF, "# (onay 28 sonrası onaysız satır yok)", "sk.deneme.acilim.kusan\n# (onay 28 sonrası onaysız satır yok)", ("C4",)),
+    ("S4 aria deftere geri yazılır (onay 28)", DEF, "# (onay 28 sonrası onaysız satır yok)", "sk.deneme.acilim.aria\n# (onay 28 sonrası onaysız satır yok)", ("C4",)),
     ("S5 onaylı TR değeri kayar", "src/sk/deneme/dil/tr.json", '"sk.deneme.acilim.sonra": "Sonra"', '"sk.deneme.acilim.sonra": "Daha sonra"', ("C4",)),
-    ("S6 DÜZELT metni eskiye döner", "src/sk/deneme/dil/tr.json", '"sk.deneme.acilim.aria": "%@ deneme klavyesi açıldı"', '"sk.deneme.acilim.aria": "Deneme %@ açıldı"', ("C4",)),
+    ("S7 aria iOS'tan kayar (iOS denetçisi tek başına)", "src/sk/deneme/dil/tr.json", '"sk.deneme.acilim.aria": "%@ deneme klavyesi açıldı"',
+     '"sk.deneme.acilim.aria": "%@ deneme klavyesi açıldı."', ("IOS",)),
+    ("S6 aria eski metne döner (onay 27 öncesi)", "src/sk/deneme/dil/tr.json", '"sk.deneme.acilim.aria": "%@ deneme klavyesi açıldı"', '"sk.deneme.acilim.aria": "Deneme %@ açıldı"', ("C4",)),
     ("G1 tüketici ilk cevabı gösterir", TOR, "gecisBul(get().gorulen, ",
      "gecisBul(get().gorulen ?? { acilanlar: [], klavyeler: [], bitti: false }, ", ("G1",)),
     ("H1 birincil düğme light", SKT, "if (birincil) fx.his('medium');", "if (birincil) fx.his('light');", ("HIS",)),
