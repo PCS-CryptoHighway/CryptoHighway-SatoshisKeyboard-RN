@@ -29,11 +29,13 @@ büyük-küçük harf duyarsız; tam söz ya da İngilizce çoğulu (söz + s: �
 Denetimler:
   S1 liste dosyası var, kanonik baytlarda; iki dizi sıralı/tekrarsız/`^[A-Za-z0-9]+$`
   S2 katalog = Server sözleri (iki yön) · karar = `KARAR_SOZLERI` · kesişim 0 ·
-     KARAR 57 sözleri (Keyboard · Quantum · Reforge) listede · Server okunamazsa ⚪
+     KARAR 57 "İngilizce kalanlar"ın her sözü (`KARAR57_TERIMLER`, Blok 327) listede ·
+     imza = `LISTE_IMZASI` (iOS L5) · Server okunamazsa ⚪
   S3 `src/sk/harf/harf.ts` listeyi içe aktarır ve `buyukHarfDilde` onu okur;
      ikinci İngilizce söz listesi 0
   S4 kaynakta (TR katalogları + `src/**` TS/TSX, yorumsuz; testler hariç)
-     İngilizce sözün noktalı İ'li yazımı 0 («FİRE», «ANCİENT», «PRİMAL»)
+     İngilizce sözün noktalı İ'li yazımı 0 («FİRE», «ANCİENT», «PRİMAL»; Blok 327: «FİRST» ·
+     «STRİKE» · «SNİPER» · «AGAİN»); söz ölçüsü liste ∪ KARAR 57 sözleri
   S5 iOS listesi (iOS kökü `kardes_kaynak("IOS")`; ref `SK_HARF_IOS_REF` → yoksa
      `kardes_kaynak` ref'i (SK_IOS_REF / varsayılan dal) → `origin/sk-ios-kesme-317`; `BuyukHarf.swift` `katalog`/`karar`)
      ile kanonik metin bayt bayt aynı; iOS listesi henüz yoksa ⚪ ölçülemedi
@@ -59,24 +61,86 @@ LISTE = "src/sk/harf/ingilizce-sozler.json"
 HARF = "src/sk/harf/harf.ts"
 
 # karar — katalogda olmayan İngilizce kalanlar, dayanağıyla (DERSLER.md).
-# iOS 323 `tools/i18n/ingilizce_soz_323_guard.py › KARAR_SOZLERI` ile AYNI; S5 iki
+# iOS `tools/i18n/ingilizce_soz_323_guard.py › KARAR_SOZLERI` ile AYNI; S5 iki
 # tarafın listesini bayt bayt karşılaştırır.
+# Blok 327 (iOS c57542e9; KARAR 57 c · 60 e · 110 e eki): KARAR 57 "İngilizce kalanlar"
+# listesinin bütün sözleri (kaynak web `CryptoHighwayApp-tr/karne/web/tr-taslak/SOZLUK.md:15`;
+# 57 c vesting · VESTED, 60 e Daily Streak). Söz yazımı listedeki İLK geçişiyle. 13 → 58.
 KARAR_SOZLERI = {
+    "AI": "KARAR 57 İngilizce kalanlar (SK·AI)",
+    "Again": "KARAR 57 İngilizce kalanlar (Laser Focus Again)",
     "Ancient": "KARAR 110 (e) basamak adı («ANCİENT» 0)",
+    "Arcade": "KARAR 57 İngilizce kalanlar",
+    "Arena": "KARAR 57 İngilizce kalanlar (PvP Arena)",
+    "BTC": "KARAR 57 İngilizce kalanlar (BTC Fall · varlık kodu)",
+    "Bonding": "KARAR 57 İngilizce kalanlar (Bonding curve)",
+    "DEV": "KARAR 57 İngilizce kalanlar",
+    "DUMPING": "KARAR 57 İngilizce kalanlar",
     "Daily": "KARAR 60 (Daily Streak)",
+    "ELO": "KARAR 57 İngilizce kalanlar",
+    "ETH": "KARAR 57 İngilizce kalanlar (varlık kodu)",
+    "Fall": "KARAR 57 İngilizce kalanlar (Merge Fall · BTC Fall)",
+    "First": "KARAR 57 İngilizce kalanlar (First Strike)",
+    "Focus": "KARAR 57 İngilizce kalanlar (Laser Focus Again)",
     "Founder": "KARAR 59 (l)",
     "Fun": "KARAR 23 (b) (Fun/Ranked)",
+    "JUP": "KARAR 57 İngilizce kalanlar (varlık kodu)",
+    "KEYS": "KARAR 57 İngilizce kalanlar",
+    "LFA": "KARAR 57 İngilizce kalanlar",
+    "LFK": "KARAR 57 İngilizce kalanlar",
+    "LOCK": "KARAR 57 İngilizce kalanlar (LOCK-ON)",
+    "LONG": "KARAR 57 İngilizce kalanlar",
+    "LUCKY": "KARAR 57 İngilizce kalanlar (LUCKY STRIKE)",
+    "Laser": "KARAR 57 İngilizce kalanlar (Laser Focus Again)",
+    "Legendary": "KARAR 57 İngilizce kalanlar (Primal Ancient Legendary)",
+    "Merge": "KARAR 57 İngilizce kalanlar (Merge Fall)",
     "Mugetsu": "KARAR 105 (a) (LFA zirve derecesi)",
+    "ON": "KARAR 57 İngilizce kalanlar (LOCK-ON)",
+    "PUMPING": "KARAR 57 İngilizce kalanlar",
     "Paragon": "KARAR 110 (e) basamak adı",
     "PnL": "KARAR 110 (c)",
     "Primal": "KARAR 110 (e) basamak adı",
+    "PvP": "KARAR 57 İngilizce kalanlar (PvP Arena)",
     "Ranked": "KARAR 23 (b) (Fun/Ranked)",
+    "SHORT": "KARAR 57 İngilizce kalanlar",
+    "SK": "KARAR 57 İngilizce kalanlar (SK·AI)",
+    "SOL": "KARAR 57 İngilizce kalanlar (varlık kodu)",
     "Standard": "KARAR 110 (e) basamak adı",
     "Streak": "KARAR 60 (Daily Streak · STREAK)",
+    "Strike": "KARAR 57 İngilizce kalanlar (First Strike · LUCKY STRIKE)",
+    "VIRTUAL": "KARAR 57 İngilizce kalanlar (VIRTUAL $; TR adı SANAL $ — KARAR 52 g, DERSLER.md:93 notu: VIRTUAL $ yalnız EN için)",
     "Vested": "KARAR 57 (c)",
     "Vesting": "KARAR 57 (c)",
+    "anti": "KARAR 57 İngilizce kalanlar (anti-sniper)",
+    "curve": "KARAR 57 İngilizce kalanlar (Bonding curve)",
+    "loss": "KARAR 57 İngilizce kalanlar (stop-loss)",
+    "mark": "KARAR 57 İngilizce kalanlar",
+    "nonce": "KARAR 57 İngilizce kalanlar",
+    "profit": "KARAR 57 İngilizce kalanlar (take-profit)",
+    "pump": "KARAR 57 İngilizce kalanlar",
+    "royale": "KARAR 57 İngilizce kalanlar",
+    "rug": "KARAR 57 İngilizce kalanlar",
+    "sniper": "KARAR 57 İngilizce kalanlar (anti-sniper)",
+    "stop": "KARAR 57 İngilizce kalanlar (trailing stop · stop-loss)",
+    "take": "KARAR 57 İngilizce kalanlar (take-profit)",
+    "token": "KARAR 57 İngilizce kalanlar",
+    "trailing": "KARAR 57 İngilizce kalanlar (trailing stop)",
 }
-KARAR57 = ("Keyboard", "Quantum", "Reforge")
+# KARAR 57 "İngilizce kalanlar" terimleri (iOS `KARAR57_TERIMLER` ile aynı; SOZLUK.md:15 sırası). Her terimin
+# her sözü (`[A-Za-z0-9]+`, 2+ karakter) katalog ∪ karar içinde olmalı (S2) ve S4 ölçüsü listeden
+# bağımsız bu sözleri de sayar (liste söz düşürse de «FİRST» görünür).
+KARAR57_TERIMLER = (
+    "Fun", "Ranked", "FUN", "RANKED", "VIRTUAL $", "KEYS", "gold", "H2O", "LONG", "SHORT",
+    "PnL", "PNL", "ELO", "Arcade", "Merge Fall", "BTC Fall", "PvP Arena", "royale",
+    "Satoshi’s Keyboard", "Master", "Quantum Reforge", "Quantum Reforge Master", "reforge",
+    "Copy Scroll", "Boost Scroll", "Paragon", "Ancient", "Legendary", "Primal Ancient Legendary",
+    "First Strike", "trailing stop", "stop-loss", "take-profit", "nonce", "SK·AI", "LFK", "LFA",
+    "Laser Focus Again", "LOCK-ON", "LUCKY STRIKE", "pump", "rug", "RUG", "DEV", "PUMPING",
+    "DUMPING", "Bonding curve", "anti-sniper", "BTC", "ETH", "SOL", "JUP", "coin", "token", "mark",
+    "vesting", "VESTED", "Daily Streak",
+)
+# iOS L5 — liste imzası (kanonik metnin sha256 ilk 16'sı); liste değişince imza BİLEREK güncellenir.
+LISTE_IMZASI = "6ed39f36501ad6cf"
 
 
 def sozler(ad):
@@ -263,12 +327,16 @@ def main():
         if karar != sorted(KARAR_SOZLERI):
             kirmizi.append(f"S2 karar ≠ KARAR_SOZLERI: eksik {sorted(set(KARAR_SOZLERI) - set(karar))} · "
                            f"fazla {sorted(set(karar) - set(KARAR_SOZLERI))}")
-        ortak = sorted(set(katalog) & set(karar))
+        ortak = sorted({w.lower() for w in katalog} & {w.lower() for w in karar})
         if ortak:
-            kirmizi.append(f"S2 iki dizide birden: {ortak} (bir sözün tek evi var)")
-        for w in KARAR57:
-            if w not in katalog and w not in karar:
-                kirmizi.append(f"S2 KARAR 57 sözü listede yok: {w}")
+            kirmizi.append(f"S2 iki dizide birden: {ortak} (bir sözün tek evi var; büyük/küçük harf duyarsız)")
+        liste_kucuk = {w.lower() for w in katalog + karar}
+        k57_eksik = sorted({w for terim in KARAR57_TERIMLER for w in sozler(terim) if w.lower() not in liste_kucuk},
+                           key=str.lower)
+        if k57_eksik:
+            kirmizi.append(f"S2 KARAR 57 İngilizce kalan söz listede yok: {k57_eksik}")
+        if imza(katalog, karar) != LISTE_IMZASI:
+            kirmizi.append(f"S1 liste imzası {imza(katalog, karar)} ≠ LISTE_IMZASI {LISTE_IMZASI} (iOS L5)")
 
     # S3
     with open(os.path.join(KOK, HARF), encoding="utf-8") as f:
@@ -308,7 +376,8 @@ def main():
 
     # S4
     if katalog is not None:
-        isabet = i_isabetleri({w.lower() for w in katalog + karar})
+        k57_kume = {w.lower() for terim in KARAR57_TERIMLER for w in sozler(terim)}
+        isabet = i_isabetleri({w.lower() for w in katalog + karar} | k57_kume)
         if isabet:
             kirmizi.append(f"S4 İngilizce sözde noktalı İ {len(isabet)}: {' · '.join(isabet[:6])}")
 

@@ -154,6 +154,18 @@ describe('İngilizce kalan söz kelime düzeyinde (KARAR 110 e eki)', () => {
     expect(buyukHarfDilde('DÜŞÜŞ · %@ · %@', 'tr')).toBe('DÜŞÜŞ · %@ · %@');
     expect(buyukHarfDilde('', 'tr')).toBe('');
   });
+  // Blok 327 (iOS c57542e9; KARAR 57 c · 60 e · 110 e eki): KARAR 57 "İngilizce kalanlar"ın bütün sözleri listede.
+  it('KARAR 57 İngilizce kalanlar: First Strike · anti-sniper · Laser Focus Again · trailing stop', () => {
+    expect(buyukHarfDilde('First Strike · anti-sniper', 'tr')).toBe('FIRST STRIKE · ANTI-SNIPER');
+    expect(buyukHarfDilde('Laser Focus Again düşüş oranları', 'tr')).toBe('LASER FOCUS AGAIN DÜŞÜŞ ORANLARI');
+    expect(buyukHarfDilde('trailing stop ve take-profit emri', 'tr')).toBe('TRAILING STOP VE TAKE-PROFIT EMRİ');
+    expect(buyukHarfDilde("Bonding curve'de satıyor", 'tr')).toBe("BONDING CURVE'DE SATIYOR");
+    expect(buyukHarfDilde('LUCKY STRIKE kilidi', 'tr')).toBe('LUCKY STRIKE KİLİDİ');
+    expect(buyukHarfDilde('VIRTUAL $ · SK·AI ipucu', 'tr')).toBe('VIRTUAL $ · SK·AI İPUCU');
+    // Türkçe sözler Türkçe kuralla kalır (listedeki ON · SOL · DEV i taşımaz; çevresi İ alır)
+    expect(buyukHarfDilde('Sol tarafta on dev işlem', 'tr')).toBe('SOL TARAFTA ON DEV İŞLEM');
+    expect(LISTE.karar).toEqual(expect.arrayContaining(['First', 'Strike', 'sniper', 'Again', 'anti', 'trailing']));
+  });
   it('söz sınırı: tam söz; listede olmayan söz Türkçe büyür', () => {
     expect(buyukHarfDilde('Firestorm iz', 'tr')).toBe('FİRESTORM İZ');
     expect(buyukHarfDilde('Fireyi', 'tr')).toBe('FİREYİ');
