@@ -65,3 +65,6 @@
 # (stat.* değil) · phase_multiplier_bonus yeni (RN «Omegatsu Fazı» + "… Bonusu" kalıbı). Onay başka göz.
 # Onay 24 (2026-10-15, DENETIM-TR-ONAY-24-RN-2026-10-15, başka göz): 3/3 ONAY (ek 10 item_stats) → silindi
 # (onaysiz_272 BEKLENEN_272 boş, aynı commit). Defter 0 satır.
+# Ek 12 (onay 24 §D-2, orkestra KARARI, KARAR 57): stat "Limit" rolü tek TR söz «… Tavanı» (iOS stat.* onaylı kalıp); LFA Classic
+# bilgi kartı CPS Master etiketi. Ölü item_stats.cps_limit dokunulmadı (silme Reader). Onay başka göz.
+lfa.items.CPS_MASTER.statLabel	"Maks. CPT Tavanı"

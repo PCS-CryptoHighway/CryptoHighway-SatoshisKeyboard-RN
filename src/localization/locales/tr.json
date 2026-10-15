@@ -1122,7 +1122,7 @@
       "CPS_MASTER": {
         "name": "CPS Master",
         "description": "Dokunuş hızını ölçüp vuruş başına komboyu artırır.",
-        "statLabel": "Maks. CPT Limiti"
+        "statLabel": "Maks. CPT Tavanı"
       },
       "MUGETSU_MASTER": {
         "name": "Karanlık Usta",

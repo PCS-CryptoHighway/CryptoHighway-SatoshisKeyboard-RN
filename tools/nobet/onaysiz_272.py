@@ -8,4 +8,6 @@ _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 22 (DENETIM-TR-ONAY-22-RN-2026-10-15): ek 5'in 2 satırı ONAY → küme boş.
 # Onay 23 (DENETIM-TR-ONAY-23-RN-2026-10-15): ek 7 rehber 2 + Blok 283 11 satır ONAY → küme boş.
 # Onay 24 (DENETIM-TR-ONAY-24-RN-2026-10-15): ek 10 item_stats 3 satır ONAY → küme boş.
-BEKLENEN_272 = frozenset()
+BEKLENEN_272 = frozenset({
+    "lfa.items.CPS_MASTER.statLabel",  # ek 12 (onay 24 §D-2): «Maks. CPT Tavanı»
+})
