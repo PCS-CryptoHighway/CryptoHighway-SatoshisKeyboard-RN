@@ -67,15 +67,11 @@
 # (onaysiz_272 BEKLENEN_272 boş, aynı commit). Defter 0 satır.
 # Ek 12 (onay 24 §D-2, orkestra KARARI, KARAR 57): stat "Limit" rolü tek TR söz «… Tavanı» (iOS stat.* onaylı kalıp); LFA Classic
 # bilgi kartı CPS Master etiketi. Ölü item_stats.cps_limit dokunulmadı (silme Reader). Onay başka göz.
-lfa.items.CPS_MASTER.statLabel	"Maks. CPT Tavanı"
 # Blok 297 (KARAR 105 L2; Denetim 287 DENETIM-ESYA-AD-2026-10-15 §A a · §B d; orkestra 571a6c0f): LFA Classic bilgi kartının dört
 # başlığı eşya kodu parantezsiz (ITM_104–107 Server'da yok/oyuncuya kod 0) · eşya adı «Omegatsu Master» (EN = TR; "Karanlık Usta"
 # özel adı çeviriyordu, "Mugetsu Master" ikinci addı; anahtar/kod adı MUGETSU_MASTER kalır). Onay başka göz.
-lfa.classic.info.fireTitle	"🔥 Fire"
-lfa.classic.info.ultimateTitle	"👑 Ultimate Master"
-lfa.classic.info.cpsMasterTitle	"⚡ APS Master"
-lfa.classic.info.mugetsuTitle	"🌙 Omegatsu Master"
-lfa.items.MUGETSU_MASTER.name	"Omegatsu Master"
+# Onay 30 (2026-10-15, DENETIM-TR-ONAY-30-RN-2026-10-15, başka göz): 6 ONAY (CPS_MASTER.statLabel · ultimateTitle · cpsMasterTitle ·
+# mugetsuTitle · MUGETSU_MASTER.name · APS_MASTER.name) → silindi; #2 fireTitle DÜZELT «🔥 Fire Master» (KARAR 105 e · 106) → defterde kalır (onay 31).
+lfa.classic.info.fireTitle	"🔥 Fire Master"
 # Blok 297 ek (orkestra, Mimari 298 RN-CLASSIC-KATALOG-MIMARI-NOTU §3; KARAR 105 a/e): RN Classic CPS_MASTER = Server APS_MASTER →
 # bilgi başlığı «⚡ APS Master» (yukarıdaki satır güncellendi) + ad anahtarı «APS Master»; lfa.items.CPS_MASTER.name yetim. Onay başka göz.
-lfa.items.APS_MASTER.name	"APS Master"

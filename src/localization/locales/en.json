@@ -998,7 +998,7 @@
         "statsBody": "COMBO: Your current combo on the server. It goes up with every tap and automatically through Fire stacks.\n\nCPS: Measured combo growth per second over the last 10-second window.\n\nCPT: Measured combo gained per tap over the same window. Both are measurements of the server's combo, not rewards.",
         "slotsTitle": "🎒 Item Slots (3 Slots)",
         "slotsBody": "There are 3 slots at the top. You can equip the items you own from the server. Tap an item in a slot to unequip it.",
-        "fireTitle": "🔥 Fire",
+        "fireTitle": "🔥 Fire Master",
         "fireBody": "The server builds fire stacks as you tap (10 actions per second = 1 stack) and adds combo automatically. The higher the level, the more it adds. Stacks fade after 100 seconds without tapping.",
         "ultimateTitle": "👑 Ultimate Master",
         "ultimateBody": "On ⚡ Ultimate the server consumes your combo and pays it into your wallet as virtual $, as is; no item multiplies it. Ultimate Master pays a Gold bonus at the same percentage on top: +70% at lvl 10, up to 1,000 Gold a day.",

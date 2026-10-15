@@ -361,7 +361,7 @@ ITM_KOD = re.compile(r"\bITM_\d+")
 ATACK = re.compile(r"\batack", re.I)
 _OMEGATSU = "Omegatsu Master"
 BILGI_BASLIK = {  # LFA Classic bilgi kartı (`LFAScreen` info) — kod parantezi düşer, EN = TR (KARAR 105 a · b)
-    "lfa.classic.info.fireTitle": "🔥 Fire",
+    "lfa.classic.info.fireTitle": "🔥 Fire Master",  # onay 30 DÜZELT #2 (KARAR 105 e · 106: ITM_104 = Server FIRE_MASTER)
     "lfa.classic.info.ultimateTitle": "👑 Ultimate Master",
     "lfa.classic.info.cpsMasterTitle": "⚡ APS Master",  # ek 13′: RN CPS_MASTER = Server APS_MASTER (Mimari 298 §3)
     "lfa.items.APS_MASTER.name": "APS Master",

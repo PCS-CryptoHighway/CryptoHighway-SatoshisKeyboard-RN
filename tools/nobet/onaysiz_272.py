@@ -8,13 +8,7 @@ _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 22 (DENETIM-TR-ONAY-22-RN-2026-10-15): ek 5'in 2 satırı ONAY → küme boş.
 # Onay 23 (DENETIM-TR-ONAY-23-RN-2026-10-15): ek 7 rehber 2 + Blok 283 11 satır ONAY → küme boş.
 # Onay 24 (DENETIM-TR-ONAY-24-RN-2026-10-15): ek 10 item_stats 3 satır ONAY → küme boş.
+# Onay 30 (2026-10-15, DENETIM-TR-ONAY-30-RN-2026-10-15, başka göz): 6 ONAY → silindi; fireTitle DÜZELT «🔥 Fire Master» → kalır (onay 31).
 BEKLENEN_272 = frozenset({
-    "lfa.items.CPS_MASTER.statLabel",  # ek 12 (onay 24 §D-2): «Maks. CPT Tavanı»
-    # Blok 297 (KARAR 105 a · b): LFA Classic bilgi kartı başlıkları kodsuz + «Omegatsu Master» (EN = TR)
-    "lfa.classic.info.fireTitle",
-    "lfa.classic.info.ultimateTitle",
-    "lfa.classic.info.cpsMasterTitle",
-    "lfa.classic.info.mugetsuTitle",
-    "lfa.items.MUGETSU_MASTER.name",
-    "lfa.items.APS_MASTER.name",  # Blok 297 ek (Mimari 298 §3): CPS_MASTER = Server APS_MASTER
+    "lfa.classic.info.fireTitle",  # Blok 297 + onay 30 DÜZELT #2 (KARAR 105 e · 106): «🔥 Fire Master»
 })

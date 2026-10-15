@@ -130,7 +130,7 @@ M = [
     ("M84 Reforge stat etiketi Limiti olur (defter dışı)", LO, "\"aps_bonus\": \"APS Bonus Tavanı\"", "\"aps_bonus\": \"APS Bonus Limiti\""),
     ("M85 ölü cps_limit istisnası bayat", LO, "\"cps_limit\": \"CPS Limiti\"", "\"cps_limit\": \"CPS Tavanı\""),
     ("M86 CPS Master etiketi Limiti'ye döner", LO, "\"statLabel\": \"Maks. CPT Tavanı\"", "\"statLabel\": \"Maks. CPT Limiti\""),
-    ("M87 defter ek 12 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nlfa.items.CPS_MASTER.statLabel\t", "\nlfa.items.SILINDI.statLabel\t"),
+    # Onay 30: ek 12 satırı ONAY → defterden çıktı; deftere bağlı M87 çıktı (defter satırını M102 sınar).
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
@@ -138,7 +138,7 @@ M = [
     # Blok 297 · E6 ek 13 (KARAR 105 L2): eşya adı tek kaynak Server kataloğu; istemci ad üretmez
     ("M88 TR eşya adı Karanlık Usta'ya döner", LO, "\"name\": \"Omegatsu Master\"", "\"name\": \"Karanlık Usta\""),
     ("M89 EN bilgi başlığı Mugetsu Master'a döner", LE, "\"mugetsuTitle\": \"🌙 Omegatsu Master\"", "\"mugetsuTitle\": \"🌙 Mugetsu Master\""),
-    ("M90 TR bilgi başlığına eşya kodu döner", LO, "\"fireTitle\": \"🔥 Fire\"", "\"fireTitle\": \"🔥 Fire (ITM_104)\""),
+    ("M90 TR bilgi başlığına eşya kodu döner", LO, "\"fireTitle\": \"🔥 Fire Master\"", "\"fireTitle\": \"🔥 Fire Master (ITM_104)\""),
     ("M91 EN bilgi başlığı TR'den ayrılır", LE, "\"cpsMasterTitle\": \"⚡ APS Master\"", "\"cpsMasterTitle\": \"⚡ APS-Master\""),
     ("M92 Atack oyuncu metnine girer (defter dışı)", LO, "\"Henüz eşya yok\"", "\"Henüz Atack Master yok\""),
     ("M93 EN değere eşya kodu girer (defter dışı)", LE, "\"No items yet\"", "\"No items yet (ITM_001)\""),
@@ -162,8 +162,9 @@ M = [
      "nameKey: 'lfa.items.APS_MASTER.name',", "nameKey: 'lfa.items.CPS_MASTER.name',"),
     ("M105 yetim ad anahtarı Reader'sız silinir (VAKUM)", LE, "\"name\": \"CPS Master\",", "\"nameX\": \"CPS Master\","),
     ("M106 EN eşya adı CPS Master olur", LE, "\"name\": \"APS Master\"", "\"name\": \"CPS Master\""),
-    ("M102 defter Blok 297 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "\nlfa.items.MUGETSU_MASTER.name\t", "\nlfa.items.SILINDI.name\t"),
+    ("M102 defter onay 30 DÜZELT satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
+     "\nlfa.classic.info.fireTitle\t", "\nlfa.classic.info.SILINDI\t"),
+    ("M107 Classic başlığı kısa ada döner (onay 30 #2)", LE, "\"fireTitle\": \"🔥 Fire Master\"", "\"fireTitle\": \"🔥 Fire\""),
 ]
 
 
