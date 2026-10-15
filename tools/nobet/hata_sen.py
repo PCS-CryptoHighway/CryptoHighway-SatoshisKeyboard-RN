@@ -20,6 +20,7 @@ from onaysiz_233 import BEKLENEN_233  # noqa: E402 — Blok 233 satırları (met
 from onaysiz_255 import BEKLENEN_255  # noqa: E402 — Blok 255 satırları (esya_rn E4 bayt bayt bakar)
 from onaysiz_272 import BEKLENEN_272  # noqa: E402 — Blok 272 satırları (esya_rn E6 bayt bayt bakar)
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki rehber satırları (esya_rn E6 bayt bayt bakar)
+from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309 bilgi kartı gövdeleri (esya_rn E6 bayt bayt bakar)
 
 AD = "hata_sen"
 TR = "src/localization/locales/tr.json"
@@ -71,8 +72,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

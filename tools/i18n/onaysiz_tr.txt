@@ -78,3 +78,9 @@
 # (iOS 296 sk-ios-ad-296 57e731e9 sözü bayt bayt, tools/dil-ustune.mjs; 5 anahtar / 7 TR geçiş). Onay başka göz (onaysiz_299.py).
 # Onay 31 (2026-10-15, DENETIM-TR-ONAY-31-RN-2026-10-15, başka göz): 6/6 ONAY (fireTitle + 5 rehber «Refine Master») → silindi
 # (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.
+# Blok 309 (K3; KARAR 106 · onay 30 D-3/D-4; orkestra 571a6c0f): LFA Classic/Mini bilgi kartı gövdeleri Server künyesiyle
+# (APS kadar bonus · tavan = seviye · on APS bir yığın · seviye kadar katlar, en az 1x); «limit» → «tavan» (KARAR 57); «Fire Master eşyası». Onay başka göz (onaysiz_309.py).
+lfa.classic.info.cpsMasterBody	"APS'in kadar bonus hasar — tavan, eşyanın seviyesi. Ne kadar hızlı dokunursan o kadar APS getirirsin, bu tavana kadar. Tavan her seviyede yükselir."
+lfa.classic.info.fireBody	"Fire Master seviyesi kadar fire yığını taşır; on APS bir yığın besler. Sunucu tuttuğu yığınlardan komboyu otomatik ekler. Seviye 0'da yığın tutmaz. Yığın 100 saniye dokunuş olmazsa söner."
+lfa.classic.info.mugetsuBody	"Sunucudaki 3,7 saniyelik Omegatsu fazında zincirin eşyanın seviyesi kadar katlanır (en az 1x). Daha yüksek skor seni daha iyi bir liderlik tablosu sırasına çıkarır."
+lfa.mini.info.cpsBody	"Fire Master eşyası kuşanılıysa sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığın 100 saniye dokunuş olmazsa söner. Buradaki CPS o büyümenin ölçümüdür, ödül değil."
