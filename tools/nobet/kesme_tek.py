@@ -8,7 +8,7 @@ kıvrık kesme 0. Tırnak “ ” ve tire bu kuralın dışında (yalnız iki ha
   [K] kaynak-aynası — satır iOS tablosunun bayt bayt aynası (o dilimin sözleşme nöbeti ölçer) ve
       kaynakta ’ hâlâ duruyor (Server 216 `gun-defteri.icerik.ts` + `sefer.icerik.ts` düzeltir, iOS
       aynalar). iOS değeri düzelince istisna KIRMIZI olur → RN aynasını yeniden üret, satırı sil.
-  [H] hukuki metin — Reader'ın (CLAUDE.md "hukuki metin"); RN değeri düzelince istisna KIRMIZI → satırı sil.
+  [H] hukuki metin — Reader'ın (CLAUDE.md "hukuki metin"); değer bayt bayt kayıtlı, her değişiklik KIRMIZI.
 iOS kökü `SK_IOS_KOK|SK_IOS_DIR|../IOS` çalışma ağacı (öteki aynaların okuduğu yer); yoksa ⚪.
 """
 import json
@@ -24,7 +24,7 @@ KIVRIK = re.compile(r"\w’\w")
 IOS_KOK = os.environ.get("SK_IOS_KOK") or os.environ.get("SK_IOS_DIR") or os.path.join(os.path.dirname(KOK), "IOS")
 IOS_DIL = os.path.join(IOS_KOK, "CryptoHighway", "Localization")
 
-# (RN dosyası, anahtar yolu, tür, iOS tablosu | None)
+# (RN dosyası, anahtar yolu, tür, [K] iOS tablosu | [H] kayıtlı değer)
 ISTISNA = [
     ("src/sk/ekranlar/defterler/dil/en.json", "dayLedger.clock.season", "K", "en.lproj/DayLedger.strings"),
     ("src/sk/ekranlar/defterler/dil/en.json", "dayLedger.day.closed", "K", "en.lproj/DayLedger.strings"),
@@ -32,7 +32,9 @@ ISTISNA = [
     ("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.clock.week", "K", "tr.lproj/DayLedger.strings"),
     ("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.day.capFull.hxp", "K", "tr.lproj/DayLedger.strings"),
     ("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty", "K", "tr.lproj/Sefer.strings"),
-    ("src/localization/locales/tr.json", "registration.final.footer", "H", None),
+    # [H] değer BAYT BAYT kayıtlı: hukuki metnin herhangi bir değişikliği (kısmi düzeltme dahil) Reader'a döner
+    ("src/localization/locales/tr.json", "registration.final.footer", "H",
+     "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."),
 ]
 
 
@@ -74,6 +76,9 @@ for yol in izlenen_dosyalar("src"):
             continue
         if (yol, anahtar) in istisna:
             kullanilan.add((yol, anahtar))
+            tur, kaynak = istisna[(yol, anahtar)]
+            if tur == "H" and deger != kaynak:
+                kirmizi.append(f"{yol}: {anahtar} hukuki metin kayıttan farklı — Reader onayı, ISTISNA'yı güncelle ya da sil")
             continue
         kirmizi.append(f"{yol}: {anahtar} kıvrık kesme (KARAR 91 → ')")
 
