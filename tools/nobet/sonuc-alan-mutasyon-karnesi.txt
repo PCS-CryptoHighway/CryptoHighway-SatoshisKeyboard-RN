@@ -1,0 +1,13 @@
+M1 alan-yok dalı kaybeden sözüne döner (E-1 geri): ÖLDÜ (tsc=0, jest=1)
+M2 alan-yok dalı ilk-sensin sözünü basar: ÖLDÜ (tsc=0, jest=1)
+M3 alan-yok saati pencereden kayar: ÖLDÜ (tsc=0, jest=1)
+M4 kaybeden dalı da alan-yok sözünü basar: ÖLDÜ (tsc=0, jest=1)
+M5 ilk-sensin dalı sunucu penceresini bırakır: ÖLDÜ (tsc=0, jest=1)
+M6 alan-yok rengi kazanan rengine döner: ÖLDÜ (tsc=0, jest=1)
+M7 alanYok yüklemi kaybedeni de kapsar: ÖLDÜ (tsc=0, jest=1)
+M8 pencere Server aynasından kayar: ÖLDÜ (tsc=0, jest=1)
+M9 TR eski «vuruşlar» sözü döner (onay 3 W33): ÖLDÜ (tsc=0, jest=1)
+M10 EN web metninden kayar: ÖLDÜ (tsc=0, jest=1)
+
+mutasyon 10/10 öldü · geçersiz 0
+git status: temiz
