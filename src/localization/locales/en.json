@@ -1002,7 +1002,7 @@
         "fireBody": "The server builds fire stacks as you tap (10 actions per second = 1 stack) and adds combo automatically. The higher the level, the more it adds. Stacks fade after 100 seconds without tapping.",
         "ultimateTitle": "👑 Ultimate Master",
         "ultimateBody": "On ⚡ Ultimate the server consumes your combo and pays it into your wallet as virtual $, as is; no item multiplies it. Ultimate Master pays a Gold bonus at the same percentage on top: +70% at lvl 10, up to 1,000 Gold a day.",
-        "cpsMasterTitle": "⚡ CPS Master",
+        "cpsMasterTitle": "⚡ APS Master",
         "cpsMasterBody": "Raises the server's combo-per-action limit. The faster you tap, the more each action is worth, capped by this limit. The limit rises as the level goes up.",
         "mugetsuTitle": "🌙 Omegatsu Master",
         "mugetsuBody": "Multiplies your actions during the 3.7-second Omegatsu phase on the server. A higher score climbs you to a better leaderboard rank.",
@@ -1082,6 +1082,9 @@
         "name": "Ultimate Master",
         "description": "On claim, virtual $ is credited as is; on top, a Gold bonus at the same percentage (up to 1,000 Gold a day).",
         "statLabel": "Gold Bonus"
+      },
+      "APS_MASTER": {
+        "name": "APS Master"
       },
       "CPS_MASTER": {
         "name": "CPS Master",

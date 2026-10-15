@@ -73,6 +73,9 @@ lfa.items.CPS_MASTER.statLabel	"Maks. CPT Tavanı"
 # özel adı çeviriyordu, "Mugetsu Master" ikinci addı; anahtar/kod adı MUGETSU_MASTER kalır). Onay başka göz.
 lfa.classic.info.fireTitle	"🔥 Fire"
 lfa.classic.info.ultimateTitle	"👑 Ultimate Master"
-lfa.classic.info.cpsMasterTitle	"⚡ CPS Master"
+lfa.classic.info.cpsMasterTitle	"⚡ APS Master"
 lfa.classic.info.mugetsuTitle	"🌙 Omegatsu Master"
 lfa.items.MUGETSU_MASTER.name	"Omegatsu Master"
+# Blok 297 ek (orkestra, Mimari 298 RN-CLASSIC-KATALOG-MIMARI-NOTU §3; KARAR 105 a/e): RN Classic CPS_MASTER = Server APS_MASTER →
+# bilgi başlığı «⚡ APS Master» (yukarıdaki satır güncellendi) + ad anahtarı «APS Master»; lfa.items.CPS_MASTER.name yetim. Onay başka göz.
+lfa.items.APS_MASTER.name	"APS Master"

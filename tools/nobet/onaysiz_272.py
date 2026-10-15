@@ -16,4 +16,5 @@ BEKLENEN_272 = frozenset({
     "lfa.classic.info.cpsMasterTitle",
     "lfa.classic.info.mugetsuTitle",
     "lfa.items.MUGETSU_MASTER.name",
+    "lfa.items.APS_MASTER.name",  # Blok 297 ek (Mimari 298 §3): CPS_MASTER = Server APS_MASTER
 })

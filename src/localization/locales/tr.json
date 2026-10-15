@@ -1038,7 +1038,7 @@
         "fireBody": "Sunucu dokundukça fire yığını biriktirir (saniyede 10 eylem = 1 yığın) ve komboyu otomatik ekler. Level arttıkça daha fazla ekler. Yığın 100 saniye dokunuş olmazsa söner.",
         "ultimateTitle": "👑 Ultimate Master",
         "ultimateBody": "⚡ Ultimate'te sunucu kombonu tüketir ve sanal $ olarak aynen cüzdanına yazar; hiçbir eşya onu çarpmaz. Ultimate Master üstüne aynı yüzdeyle Gold bonusu öder: lvl 10'da +%70, günde en çok 1.000 Gold.",
-        "cpsMasterTitle": "⚡ CPS Master",
+        "cpsMasterTitle": "⚡ APS Master",
         "cpsMasterBody": "Sunucudaki eylem başına kombo limitini artırır. Ne kadar hızlı dokunursan her eylem o kadar değer kazanır, bu limitle sınırlı. Level arttıkça limit yükselir.",
         "mugetsuTitle": "🌙 Omegatsu Master",
         "mugetsuBody": "Sunucudaki 3,7 saniyelik Omegatsu fazında eylemlerini çarpar. Daha yüksek skor seni daha iyi bir liderlik tablosu sırasına çıkarır.",
@@ -1118,6 +1118,9 @@
         "name": "Ultimate Master",
         "description": "Claim'de sanal $ aynen; üstüne aynı yüzdeyle Gold bonusu (günde en çok 1.000 Gold).",
         "statLabel": "Gold Bonusu"
+      },
+      "APS_MASTER": {
+        "name": "APS Master"
       },
       "CPS_MASTER": {
         "name": "CPS Master",

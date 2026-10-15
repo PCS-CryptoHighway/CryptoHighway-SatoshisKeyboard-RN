@@ -67,7 +67,9 @@ export const LFA_ITEMS: LFAItemDefinition[] = [
   },
   {
     itemCode: ITEM_CODES.CPS_MASTER,
-    nameKey: 'lfa.items.CPS_MASTER.name',
+    // KARAR 105 (a/e) · Mimari 298 §3: RN Classic CPS_MASTER = Server APS_MASTER → ad «APS Master»;
+    // eski CPS_MASTER ad anahtarı yetim (katalogda durur, silme Reader). Mekanik eşlemesi L4.
+    nameKey: 'lfa.items.APS_MASTER.name',
     descriptionKey: 'lfa.items.CPS_MASTER.description',
     imageUrl:
       'https://firebasestorage.googleapis.com/v0/b/cyriptohighway.firebasestorage.app/o/items%2Fcps_master.png?alt=media',
