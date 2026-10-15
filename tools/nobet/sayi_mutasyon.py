@@ -18,7 +18,7 @@ GS = "src/sk/terminal/grafik/grafikSayfasi.ts"
 T_SAYI = ["src/sk/sayi"]
 M = [
     ("M1 TR ayraçları en-US", SY, "tr: { binlik: '.', ondalik: ',' },", "tr: { binlik: ',', ondalik: '.' },", T_SAYI),
-    ("M2 TR yüzdede % sonda", SY, "return dil === 'tr' ? `${isaret}%${govde}` : `${isaret}${govde}%`;", "return `${isaret}${govde}%`;", T_SAYI),
+    ("M2 TR yüzdede % sonda", SY, "return dil === 'tr' ? `${isaret}%${g}` : `${isaret}${g}%`;", "return `${isaret}${g}%`;", T_SAYI),
     ("M3 sıfıra yuvarlanan negatif '-' taşır", SY, "const isaret = sifir ? '' : n < 0 ? '-' : isaretli ? '+' : '';", "const isaret = n < 0 ? '-' : isaretli && !sifir ? '+' : '';", T_SAYI),
     ("M4 fiyat hanesi eski 4 bandı", SY, "  if (p >= 0.01) return 5;\n  return 8;\n};", "  if (p >= 0.01) return 4;\n  return 8;\n};", T_SAYI),
     ("M5 fiyat eksisi $'dan sonra", SY, "return g.startsWith('-') ? `-$${g.slice(1)}` : `$${g}`;\n};\n\n/** Yüzde", "return `$${g}`;\n};\n\n/** Yüzde", T_SAYI),
@@ -41,10 +41,10 @@ M = [
     ("M21 mağaza Gold adedi en-US", "src/sk/ekranlar/magaza/kurallar.ts", "sayiMetni(Math.trunc(Number(miktar) || 0), dil, { max: 0 });", "sayiMetni(Math.trunc(Number(miktar) || 0), 'en', { max: 0 });", ["__tests__/sk-magaza/kurallar.test.ts"]),
     ("M22 Gold sekmesi dilsiz", "src/sk/ekranlar/magaza/GoldSekmesi.tsx", "miktar={`${miktarBicimi(s.amount, magazaDili())} GOLD`}", "miktar={`${miktarBicimi(s.amount, 'en')} GOLD`}", ["__tests__/sk-magaza/ekran.test.tsx"]),
     ("M23 kariyer skoru TR'de en-US", "src/sk/ekranlar/ayarlar/Istatistik.tsx", "tumZamanSkoru(skor, seciliParaDili())", "tumZamanSkoru(skor, 'en')", ["src/sk/ekranlar/ayarlar/__tests__/ekranlar.test.tsx"]),
-    ("M24 drop oranı TR'de % sonda", "src/sk/ekranlar/ilerleme/kurallar.ts", "const yuzde = (govde: string) => (dil === 'tr' ? `%${govde}` : `${govde}%`);", "const yuzde = (govde: string) => `${govde}%`;", ["src/sk/ekranlar/ilerleme/__tests__/kurallar.test.ts"]),
+    ("M24 drop oranı TR'de % sonda", "src/sk/ekranlar/ilerleme/kurallar.ts", "const yuzde = (govde: string) => yuzdeEki(govde, dil);", "const yuzde = (govde: string) => `${govde}%`;", ["src/sk/ekranlar/ilerleme/__tests__/kurallar.test.ts"]),
     ("M25 Daily çarpanı önde ×", "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx", "{carpanMetni(m.bonusMultiplier, dilKodu())}", "{`×${carpanMetni(m.bonusMultiplier, dilKodu()).slice(0, -1)}`}", ["src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx"]),
     ("M26 Proving fiyatı TR ayraç kaybı", "src/sk/ekranlar/defterler/ortak/bicim.ts", "${grupla(tam || '0', dil)}${ondalik}${kesir2}", "${grupla(tam || '0', 'en')}.${kesir2}", ["__tests__/sk-defterler/proving.test.tsx"]),
-    ("M27 Proving oranı EN'de % önde", "src/sk/ekranlar/defterler/proving/ProvingEkrani.tsx", "  const g = sayiDizesiMetni(s, dil);\n  return dil === 'tr' ? `%${g}` : `${g}%`;", "  const g = sayiDizesiMetni(s, dil);\n  return `%${g}`;", ["__tests__/sk-defterler/proving.test.tsx"]),
+    ("M27 Proving oranı EN'de % önde", "src/sk/ekranlar/defterler/proving/ProvingEkrani.tsx", "  const g = sayiDizesiMetni(s, dil);\n  return yuzdeEki(g, dil);", "  const g = sayiDizesiMetni(s, dil);\n  return `%${g}`;", ["__tests__/sk-defterler/proving.test.tsx"]),
     ("M28 Kayıt Salonu gücü ×", "src/sk/ekranlar/defterler/kayitSalonu/KayitSalonuEkrani.tsx", "${kaldiracTamMetni(d.power, seciliParaDili())}", "×${d.power}", ["__tests__/sk-defterler/kayitSalonu.test.tsx"]),
     ("M29 salon Gold en-US", "src/sk/ekranlar/salon/dil.ts", "tamSayiMetni(n, dil);", "tamSayiMetni(n, 'en');", ["__tests__/sk-salon/mantik.test.ts"]),
     ("M30 Sefer çarpanı önde ×", "src/sk/ekranlar/sefer/cekirdek.ts", "return `${tamKisim}${AYRAC[dil].ondalik}${kalan < 10 ? '0' + kalan : kalan}x`;", "return `×${tamKisim}.${kalan < 10 ? '0' + kalan : kalan}`;", ["src/sk/ekranlar/sefer/__tests__/cekirdek.test.ts"]),

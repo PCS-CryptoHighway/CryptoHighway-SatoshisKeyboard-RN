@@ -17,7 +17,7 @@ M = [
     ("M2 Server ⓘ aynasında kıvrık kesme", "src/sk/bilgi/icerik/vote.icerik.json",
      "verified on the swap router's token list", "verified on the swap router’s token list"),
     ("M3 RN-yerli TR tabloda kıvrık kesme", "src/localization/locales/tr.json",
-     "CryptoHighway'da yeni hesabınızı oluşturun.", "CryptoHighway’da yeni hesabınızı oluşturun."),
+     "CryptoHighway'e Hoş Geldin", "CryptoHighway’e Hoş Geldin"),
     ("M4 hukuki istisna düzeldi, satır kalır", "src/localization/locales/tr.json",
      "Gizlilik Sözleşmesi’ni", "Gizlilik Sözleşmesi'ni"),
     ("M5 kaynak-aynası istisnası iOS'tan ayrı düzeldi", "src/sk/ekranlar/defterler/dil/en.json",

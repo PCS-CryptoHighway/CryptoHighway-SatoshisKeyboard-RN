@@ -175,7 +175,9 @@ TR_OP_QUEST = re.compile(r"Günlük Operasyonlar|Günlük Operasyon Tamamland|G�
 #        CPS / CPC der; TR uydurma kısaltma "SBT / TBT" 0. (Mekanik söz "kombo" 59 d'de
 #        TR'dir — o rol bu kuralın dışında, RC2 nöbetinin.) SBT/TBT her oyuncu dizesinde
 #        (JSON + kod) aranır; CPS/CPC eşliği EN/TR tablolarında.
-OYUN_KISALTMA = (re.compile(r"\bCPS\b"), re.compile(r"\bCPC\b"))
+# Onay 16 (083524c6) CPC → CPT yeniden adlandırdı (EN + TR); eşlik CPT'yi de sayar — kural
+# gevşemez (RN Blok 324 çapa süpürmesi: M34 `"cpc": "CPT"` çapası).
+OYUN_KISALTMA = (re.compile(r"\bCPS\b"), re.compile(r"\bCPC\b"), re.compile(r"\bCPT\b"))
 TR_UYDURMA_KISALTMA = re.compile(r"\b(?:SBT|TBT)\b")
 
 
@@ -329,7 +331,7 @@ def main():
         for tur, y in bulgu:
             print(f"   {tur}: {y}")
         bitir(KIRMIZI, f"canli_dil: {len(bulgu)} isabet ({sayi} oyuncu dizesi)")
-    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC · 60/64/65) {cift} EN/TR eş 0 isabet · KARAR 69 TR combo 0 ({tr_dize} TR dize, merdiven unvanı 2/2)")
+    bitir(YESIL, f"canli_dil: {sayi} oyuncu dizesi · simulated/simülasyon/demo/stale/bayat/SIM 0 · çip + slogan tek biçim · sanal $ satış iddiası 0 · gerçek bakiye 0 · SBT/TBT 0 · kur adı USD 0 · rol (KARAR 59 CPS/CPC/CPT · 60/64/65) {cift} EN/TR eş 0 isabet · KARAR 69 TR combo 0 ({tr_dize} TR dize, merdiven unvanı 2/2)")
 
 
 if __name__ == "__main__":
