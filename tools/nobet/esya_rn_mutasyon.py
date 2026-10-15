@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -135,6 +135,30 @@ M = [
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
     # Onay 23: defter boşaldı → defter satırına bağlı M66 · M76 çıktı (boş-defter kuralını M58/M59 sınar).
+    # Blok 297 · E6 ek 13 (KARAR 105 L2): eşya adı tek kaynak Server kataloğu; istemci ad üretmez
+    ("M88 TR eşya adı Karanlık Usta'ya döner", LO, "\"name\": \"Omegatsu Master\"", "\"name\": \"Karanlık Usta\""),
+    ("M89 EN bilgi başlığı Mugetsu Master'a döner", LE, "\"mugetsuTitle\": \"🌙 Omegatsu Master\"", "\"mugetsuTitle\": \"🌙 Mugetsu Master\""),
+    ("M90 TR bilgi başlığına eşya kodu döner", LO, "\"fireTitle\": \"🔥 Fire\"", "\"fireTitle\": \"🔥 Fire (ITM_104)\""),
+    ("M91 EN bilgi başlığı TR'den ayrılır", LE, "\"cpsMasterTitle\": \"⚡ CPS Master\"", "\"cpsMasterTitle\": \"⚡ CPS-Master\""),
+    ("M92 Atack oyuncu metnine girer (defter dışı)", LO, "\"Henüz eşya yok\"", "\"Henüz Atack Master yok\""),
+    ("M93 EN değere eşya kodu girer (defter dışı)", LE, "\"No items yet\"", "\"No items yet (ITM_001)\""),
+    ("M94 mağaza esyaAdi koddan ad üretir (split)", "src/sk/ekranlar/magaza/kurallar.ts",
+     "string => i.name ?? i.itemCode;", "string => i.name ?? i.itemCode.split('_').join(' ');"),
+    ("M95 rozet esyaAdi harf oyunu (split'siz)", "src/sk/lfa/rozetPasif.ts",
+     "ad.trim() !== '' ? ad : kod;", "ad.trim() !== '' ? ad : kod.toLowerCase();"),
+    ("M96 Activity çipine istemci ad tablosu döner", "src/sk/ekranlar/aktivite/ekipman.ts",
+     "export const setEsyaAdi =", "const SET_ADI = { ATACK_MASTER: 'AtackMaster' };\nexport const setEsyaAdi ="),
+    ("M97 ad işlevi adı değişir (VAKUM)", "src/sk/lfa/rozetPasif.ts", "export const esyaAdi = (kod", "export const esyaAdiX = (kod"),
+    ("M98 yetim listesinden anahtar düşer (yeni yetim)", "tools/nobet/esya_rn.py",
+     "YETIM_STAT = {\"mugetsu_multiplier\", \"cps_limit\"}", "YETIM_STAT = {\"mugetsu_multiplier\"}"),
+    ("M99 yetim listesi bayat (Server anahtarı yetim sayılır)", "tools/nobet/esya_rn.py",
+     "YETIM_STAT = {\"mugetsu_multiplier\", \"cps_limit\"}", "YETIM_STAT = {\"mugetsu_multiplier\", \"cps_limit\", \"aps_bonus\"}"),
+    ("M100 mağaza aynasında paket satırı adı düşer", "src/sk/ekranlar/magaza/sunucu-aynasi/sunucu.json",
+     "\"name\"\n  ],\n  \"kurucuPaketSatiri\"", "\"level\"\n  ],\n  \"kurucuPaketSatiri\""),
+    ("M101 sözleşme paket satırı adını okumaz", "src/sk/ekranlar/magaza/sozlesme.ts",
+     "paketSatiri: ['itemCode', 'quantity', 'name'],", "paketSatiri: ['itemCode', 'quantity'],"),
+    ("M102 defter Blok 297 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
+     "\nlfa.items.MUGETSU_MASTER.name\t", "\nlfa.items.SILINDI.name\t"),
 ]
 
 
