@@ -29,6 +29,8 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      › tr) eklendi. Marka adı "TradingView" (`SIL`) söz değildir.
      Dar istisna (adıyla, kendiliğinden kapanır): AYNA_TRADE — Server ⓘ / çekmece aynası (S1–S6; Server L3 inince
      `bilgi-ayna.mjs` / iOS `dil-cikar` ile iner, söz kalkınca BAYAT) · HUKUKİ `termsOfUse.sections[4].content`.
+     Ek 3 (onay 16 §D-1 · §D-2, orkestra KARARI; KARAR 98 c + 102 emsali): oyuncu metninde "CPC" 0 (EN + TR katalog ve
+     `.tsx` dize/JSX metni; tap rolünün kısaltması CPT — kod adı `cpc` kalır) · EN "backend" 0 (server).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -72,6 +74,9 @@ CLICK = re.compile(r"\bclick\w*", re.I)
 IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
 PAIR = re.compile(r"\bPair\w*")  # onay 15 §L D-3: pair = çift
 AL_SAT = re.compile(r"\bal-sat\b|\balım[- ]?satım\w*", re.I)  # onay 15 §L D-4 · KARAR 103 (d): fiil tek aile
+CPC = re.compile(r"\bCPC\b")  # onay 16 D-1: combo per tap = CPT (Laser ile tek kısaltma)
+CPC_TSX = re.compile(r""">\s*CPC\s*<|['"`]CPC['"`]""")  # oyuncuya çizilen JSX metni / dize (yorum değil)
+BACKEND = re.compile(r"\bbackend\b", re.I)  # onay 16 D-2: geliştirici sözü → server
 TRADE = re.compile(r"\btrad(?:e|ing|er)\w*(?:'\w+)?", re.I)  # KARAR 103 (a) · (c): trade = işlem · trader = oyuncu
 SIL = re.compile(r"Item Terminal|ITEM TERMINAL|TradingView|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
@@ -180,7 +185,8 @@ for (c, k), v in sorted(tablo.items()):
                           (BUTON, "buton", "KARAR 99 → düğme"), (SLOT, "slot", "KARAR 100 → yuva"),
                           (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü"), (PAIR, "Pair", "onay 15 D-3 → çift"),
                           (AL_SAT, "alım-satım", "KARAR 103 d → işlem yap / al ve sat"),
-                          (TRADE, "trade", "KARAR 103 a/c → işlem / oyuncu")):
+                          (TRADE, "trade", "KARAR 103 a/c → işlem / oyuncu"),
+                          (CPC, "CPC", "onay 16 D-1 → CPT")):
         h = bul(desen, v)
         if h and not (desen is TRADE and (c, k) in AYNA_TRADE | HUKUKI_TRADE):
             kirmizi.append(f"E6 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
@@ -198,10 +204,22 @@ for c in kataloglar:
 for (c, k), v in sorted(en_tablo.items()):
     if CLICK.search(v):
         kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"click\" (KARAR 98 → tap)")
+    if CPC.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"CPC\" (onay 16 D-1 → CPT)")
+    if BACKEND.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"backend\" (onay 16 D-2 → server)")
     if IC_AD.search(v):
         kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} iç ad «{IC_AD.search(v).group(0)}» (KARAR 102)")
     if BUTTON.search(v) and (c, k) in tablo and bul(TUS, tablo[(c, k)]) and (c, k) not in TUS_IZIN:
         kirmizi.append(f"E6 {c}: {k} EN \"button\" ↔ TR \"tuş\" (KARAR 99 → düğme)")
+_tsx = [p for p in glob.glob(os.path.join(KOK, "src/**/*.tsx"), recursive=True) if "__tests__" not in p]
+for p in sorted(_tsx):
+    with open(p, encoding="utf-8") as f:
+        for n, satir in enumerate(f, 1):
+            if CPC_TSX.search(satir):
+                kirmizi.append(f"E6 {os.path.relpath(p, KOK)}:{n} oyuncu metninde \"CPC\" (onay 16 D-1 → CPT)")
+if len(_tsx) < 100:
+    kirmizi.append(f"E6 .tsx taraması {len(_tsx)} dosya < 100 — ÖLÇÜLEMEDİ")
 if len(en_tablo) < 1000:
     kirmizi.append(f"E6 EN katalog eşleşmesi {len(en_tablo)} < 1000 — ÖLÇÜLEMEDİ")
 
@@ -235,4 +253,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · defter 272 {len(BEKLENEN_272)} satır")
