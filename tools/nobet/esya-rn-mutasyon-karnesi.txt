@@ -133,11 +133,12 @@ M151 ilan CTA onaylı metinden sapar («Satışa Çıkar»sız): öldü (nobet=1
 M152 ücretsiz hasat gövdesi onaylı metinden sapar: öldü (nobet=1)
 M146 lonca ilan kilidi «ITEM»e döner: öldü (nobet=1)
 M147 rehber satırına «item'lar» döner: öldü (nobet=1)
-M148 defter 343 mağaza satırı tablodan sapar: öldü (nobet=1)
-M149 defter 343 satırı kümeye yazılmadan durur: öldü (nobet=1)
+M148 onaylı 343 satırı deftere geri yazılır: öldü (nobet=1)
+M149 mağaza rehberi forge.i1 onaylı metinden sapar: öldü (nobet=1)
+M153 mağaza rehberi subs.i3 onaylı metinden sapar: öldü (nobet=1)
 M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz): öldü (nobet=1)
 M135 sefer.empty onaylı metinden sapar: öldü (nobet=1)
 M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat): öldü (nobet=1)
 
-TUTTU 140/140 · geçersiz 0
+TUTTU 141/141 · geçersiz 0
 ağaç: temiz
