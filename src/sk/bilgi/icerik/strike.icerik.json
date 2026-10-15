@@ -13,7 +13,7 @@
     "Your first strike pays +50 gold for a win and +25 gold otherwise, flat included; later strikes pay none. Nothing burns and no real money moves.",
     "Connect your account with Apple or Google to keep the gold on every device."
    ],
-   "prototip": "Bitcoin price from Binance’s live trade stream; with no fresh price the keys wait. Everyone on the board is a real player; none are invented. Gold amounts are in-game values."
+   "prototip": "Bitcoin price from Binance's live trade stream; with no fresh price the keys wait. Everyone on the board is a real player; none are invented. Gold amounts are in-game values."
   },
   "strike.trial": {
    "baslik": "Trial Paragon",
@@ -25,7 +25,7 @@
     "On loan for this strike only: not yours to keep, trade or reforge.",
     "Design, not in the game yet: a 30-minute trial with Ancient at minute 10 and Legendary at minute 20."
    ],
-   "prototip": "The game server opens First Strike at Paragon +30’s fixed 5.0x. The 30-minute trial clock and the Ancient and Legendary trials aren’t in the game yet.",
+   "prototip": "The game server opens First Strike at Paragon +30's fixed 5.0x. The 30-minute trial clock and the Ancient and Legendary trials aren't in the game yet.",
    "dengeler": [
     "Design, not in the game yet: a new player still enters Ranked with a Standard keyboard, at most 2x."
    ]
@@ -51,7 +51,7 @@
     "The open fee is 0.1% of the $5,000 fill, $5; the close fee is 0.1% again. The live card shows what you paid to open.",
     "The result card breaks it down: what the market gave, the costs, the net, and the move BTC needed to break even."
    ],
-   "prototip": "First Strike’s fee is 0.1% per fill. Price impact, slippage and borrow use in-game parameters shaped like an on-chain perps exchange.",
+   "prototip": "First Strike's fee is 0.1% per fill. Price impact, slippage and borrow use in-game parameters shaped like an on-chain perps exchange.",
    "dengeler": [
     "With real costs, a small move in your favor can still end as a loss: BTC has to pass the break-even move first."
    ]
@@ -65,7 +65,7 @@
     "Everyone ranked here struck with the same trial Paragon +30 and $1,000, and paid costs by the same rule.",
     "Rank moves from where 0% PnL sits to where your result sits."
    ],
-   "prototip": "Computed on the game server from other real players’ settled strikes in the last 24 hours. If nobody else struck, it says so; no players are invented."
+   "prototip": "Computed on the game server from other real players' settled strikes in the last 24 hours. If nobody else struck, it says so; no players are invented."
   },
   "strike.leaderboard": {
    "baslik": "Live leaderboard",
@@ -74,9 +74,9 @@
    "nasil": [
     "Only real players, each by their best strike, measured up to the moment your strike closed. If no one else struck, the board says so.",
     "This First Strike board pays nothing. Design, not in the game yet: daily boards paying by rank at the 00:00 UTC cutoff.",
-    "Design, not in the game yet: Fun leaderboards paying H2O, gold and cosmetic and prestige NFTs; KEYS only from Ranked’s cryptomarket."
+    "Design, not in the game yet: Fun leaderboards paying H2O, gold and cosmetic and prestige NFTs; KEYS only from Ranked's cryptomarket."
    ],
-   "prototip": "Computed on the game server from real players’ settled strikes. The players-live count is players connected right now; it is hidden when it can’t be read."
+   "prototip": "Computed on the game server from real players' settled strikes. The players-live count is players connected right now; it is hidden when it can't be read."
   }
  }
 }

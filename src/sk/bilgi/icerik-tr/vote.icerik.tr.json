@@ -25,7 +25,7 @@
     "Oy için kilitlenen KEYS bire bir eklenir ve bitince döner, stake edilen JUP gibi.",
     "Tek birim, ayarlanacak oran yok demektir; KEYS'i klavyelere bölmek bir şey kazandırmaz."
    ],
-   "prototip": "Klavyelerinin reforge KEYS'i artı burada kilitlediğin; koruyucu Satoshi’s Keyboard'ın 0,2100 KEYS'ini ekler. Master sayılmaz. Ağırlık yoksa oy yok. Tasarım, henüz oyunda değil: KEYS ve reforge edilmiş klavyeler; bugün kimsenin ağırlığı yok.",
+   "prototip": "Klavyelerinin reforge KEYS'i artı burada kilitlediğin; koruyucu Satoshi's Keyboard'ın 0,2100 KEYS'ini ekler. Master sayılmaz. Ağırlık yoksa oy yok. Tasarım, henüz oyunda değil: KEYS ve reforge edilmiş klavyeler; bugün kimsenin ağırlığı yok.",
    "dengeler": [
     "Standard klavyeye KEYS harcanmaz; bu yüzden KEYS'i olmayan yeni oyuncunun oyu yoktur."
    ]
@@ -56,7 +56,7 @@
    "baslik": "Piyasa takımı adayları",
    "nedir": "Ranked'in haftalık takımına hangi piyasalar girebilir.",
    "nasil": [
-    "Pyth fiyatı, swap yönlendiricisinin token listesinde doğrulanmış, organik skor çıtasının üstünde, yeterli hacim ve havuz derinliği.",
+    "Zincir üstü bir fiyat oracle'ından fiyat, swap yönlendiricisinin token listesinde doğrulanmış, organik skor çıtasının üstünde, yeterli hacim ve havuz derinliği.",
     "Organik skor, swap yönlendiricisinin bot ve kopya işlemlerini süzen 0–100 skorudur; botla şişirilmiş tokenları dışarıda tutar.",
     "Listeyi kimse elle kurmaz."
    ],
