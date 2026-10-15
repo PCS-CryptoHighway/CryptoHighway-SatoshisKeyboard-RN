@@ -359,6 +359,9 @@ if len(_stat_tr) < 10:
 MUGETSU_ESYA = re.compile(r"mugetsu master|karanlık usta|KARANLIK USTA", re.I)
 ITM_KOD = re.compile(r"\bITM_\d+")
 ATACK = re.compile(r"\batack", re.I)
+# Ek 14 (orkestra · Denetim 33 `DENETIM-TR-ONAY-33-IOS-2026-10-15` §E-1; KARAR 105 e): Master yazımı boşluklu tek biçim —
+# EN + TR her katalogda (rehber tablosu dahil) bitişik "RefineMaster/REFINEMASTER" 0 (kod adı REFINE_MASTER değişmez).
+REFINE_BITISIK = re.compile(r"RefineMaster|REFINEMASTER")
 _OMEGATSU = "Omegatsu Master"
 BILGI_BASLIK = {  # LFA Classic bilgi kartı (`LFAScreen` info) — kod parantezi düşer, EN = TR (KARAR 105 a · b)
     "lfa.classic.info.fireTitle": "🔥 Fire Master",  # onay 30 DÜZELT #2 (KARAR 105 e · 106: ITM_104 = Server FIRE_MASTER)
@@ -372,7 +375,8 @@ for etiket, tb in (("", tablo), ("EN ", en_tablo)):
     for (c, k), v in sorted(tb.items()):
         for desen, ad, ne in ((MUGETSU_ESYA, "Mugetsu Master/Karanlık Usta", "KARAR 105 a → «Omegatsu Master»"),
                               (ITM_KOD, "ITM_", "KARAR 105 b → eşya kodu oyuncu metninde 0"),
-                              (ATACK, "Atack", "KARAR 105 e → kod yazım hatası oyuncuya 0")):
+                              (ATACK, "Atack", "KARAR 105 e → kod yazım hatası oyuncuya 0"),
+                              (REFINE_BITISIK, "RefineMaster", "KARAR 105 e → «Refine Master», boşluklu")):
             h = desen.search(v)
             if h:
                 kirmizi.append(f"E6 {etiket}{c.replace('tr', 'en') if etiket else c}: {k} \"{ad}\" «{h.group(0)}» ({ne})")
