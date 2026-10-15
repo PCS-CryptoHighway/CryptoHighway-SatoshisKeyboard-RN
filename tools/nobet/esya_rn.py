@@ -84,7 +84,7 @@ IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
 PAIR = re.compile(r"\bPair\w*")  # onay 15 §L D-3: pair = çift
 AL_SAT = re.compile(r"\bal-sat\b|\balım[- ]?satım\w*", re.I)  # onay 15 §L D-4 · KARAR 103 (d): fiil tek aile
 TAMAMLANAMADI = re.compile(r"\btamamlanamad\w*|\byerleşmedi\b", re.I)  # KARAR 101
-ESIT_SEVIYE = re.compile(r"\beşit[- ]seviye\w*|\beş seviye\w*|\bsacrifice\w*", re.I)  # KARAR 104 (a)
+ESIT_SEVIYE = re.compile(r"\beşit[- ]?seviye\w*|\beş[- ]?seviye\w*|\bsacrifice\w*", re.I)  # KARAR 104 (a); ek 7: tireli "eş-seviye" de
 TEKLIF_SATIS = re.compile(r"\bteklif\s*/\s*satış\b", re.I)  # KARAR 104 (b): iki rolün karışık sözü
 REALIZE = re.compile(r"\bRealize (?:Et|ediliyor)\w*|\bGerçekleştir\b")  # KARAR 104 (c): realize düğmesi = kapat
 REFINEMENT = re.compile(r"\brefinement\b", re.I)  # ek 6: Classic adı Quantum Reforge (kod/rota adı `Refinement` kalır)
