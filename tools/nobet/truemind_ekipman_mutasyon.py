@@ -87,7 +87,7 @@ M = [
     ("K22 sıfır yuva n/3 basar (ZERO LAW)", EK, "metin: n > 0 ? `${n}/${SET_BOYU}` : SifirYasasi.toTarget(SET_BOYU)", "metin: `${n}/${SET_BOYU}`", J),
     ("K23 paragon'suz tam set P.0", EK, "metin: paragon > 0 ? `P.${paragon}` : t('lfa.equipment.complete'),", "metin: `P.${paragon}`,", NJ),
     ("K24 çerçeve kademesi 3 altın değil", EK, "    : frameLevel === 3\n    ? 'altin'", "    : frameLevel === 3\n    ? 'menekse'", J),
-    ("K25 set çipi adı iOS'tan kayar", EK, "  APS_MASTER: 'APSMaster',", "  APS_MASTER: 'ApsMaster',", J),
+    ("K25 set çipi adı Server kataloğundan kayar (koda düşer)", EK, "  esyaAdi(itemCode, esyaAdiBul(itemCode, kaynaklar));", "  esyaAdi(itemCode, undefined);", J),
     ("K26 uyku durumu ACTIVE der", EK, "  if (uyuyor(a)) return t('lfa.passive.state.asleep');\n", "", NJ),
     ("K27 pasifler anahtar sırasıyla dizilmez", EK, "    .sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))\n", "", J),
     ("K28 Gold bonusunda değer basılır", EK, "return { anahtar, etiket: goldBonusSatiri(deger), deger: null };",
@@ -101,7 +101,7 @@ M = [
      "  const rozet: BadgeStatusResponse | null = { setComplete: false, setItems: [], activeBadge: null };", J),
     # sahte pozitif sınavı
     ("Y1 yorum eklenir", TM_KART, "  const standGoster = ev.stand.lifetime >= 1;", "  const standGoster = ev.stand.lifetime >= 1; // THE STANDING", ()),
-    ("Y2 eşdeğer yeniden yazım", EK, "  APS_MASTER: 'APSMaster',", "  ['APS_MASTER']: 'APSMaster',", ()),
+    ("Y2 eşdeğer yeniden yazım", EK, "  esyaAdi(itemCode, esyaAdiBul(itemCode, kaynaklar));", "  esyaAdi(itemCode, esyaAdiBul(itemCode, [...kaynaklar]));", ()),
 ]
 
 

@@ -39,8 +39,8 @@ M = [
     # H1 — yüzey
     ("K1 Activity kartı çizmez", ACTIVITY, "        <KahramanKarti />\n", "", NJ[:1]),
     ("K2 kart PnlStats'ın altına kayar", ACTIVITY,
-     "        <KahramanKarti />\n        <Spacer height={verticalScale(36)} />\n        <PnlStats />",
-     "        <Spacer height={verticalScale(36)} />\n        <PnlStats />\n        <KahramanKarti />", N),
+     "        <KahramanKarti />\n        {/* TRUE MIND",
+     "        {/* TRUE MIND", N),
     # H2 — veri
     ("K3 bakiye uydurulur (cüzdan yerine sabit)", KART, "  const usd = cuzdan.data?.usdBalance;",
      "  const usd: string | undefined = cuzdan.data ? cuzdan.data.usdBalance : '0';", J),
@@ -54,7 +54,7 @@ M = [
     ("K8 TR köprü iOS'tan kayar", TR, '"relic.bridge#other": "◇  %2$@ İÇİN %1$d RELIC KALDI  ◇"',
      '"relic.bridge#other": "◇  %2$@ İÇİN %1$d RELIC  ◇"', NJ),
     ("K9 EN çoğul tekile düşer", EN, '"hero.streak.unit#other": "DAYS"', '"hero.streak.unit#other": "DAY"', NJ),
-    ("K10 çoğul seçici ters", DIL, "${n === 1 ? 'one' : 'other'}", "${n !== 1 ? 'one' : 'other'}", J),
+    ("K10 çoğul seçici ters", DIL, "${n === 1 ? 'one' : 'other'}`), [n, ...degerler]", "${n !== 1 ? 'one' : 'other'}`), [n, ...degerler]", J),
     ("K11 rütbe anahtarı kayar (earned → aspirant)", MANTIK, "t(kazanildi ? 'hero.rank.earned' : 'hero.rank.aspirant')",
      "t(kazanildi ? 'hero.rank.aspirant' : 'hero.rank.aspirant')", J),
     ("K12 köprü eşiği 3 → 4", MANTIK, "sahipSayisi >= 3 && sahipSayisi < SET_BOYU", "sahipSayisi >= 4 && sahipSayisi < SET_BOYU", J),
@@ -63,7 +63,7 @@ M = [
     ("K14 relic sıfır sesi sahip cümlesine kayar", KART, "        : t('a11y.relics.zero');", "        : t('a11y.relics.owned', 0, SET_BOYU);", NJ),
     ("K15 okunmamış seri sesi sıfır sesine kayar", KART, "  const seriSesi = h.seri === null ? t('sk.m3.durum.soruluyor') : ZeroLaw.daysVoice(h.seri);",
      "  const seriSesi = ZeroLaw.daysVoice(h.seri ?? 0);", J),
-    ("K16 relic sesi i18next t'ye kayar (S7 kapısı dışı)", KART, "        ? t('a11y.relics.owned', h.sahipSayisi, SET_BOYU)",
+    ("K16 relic sesi çoğul tablosundan ham sayıya kayar", KART, "        ? cogulT('a11y.relics.owned', h.sahipSayisi, SET_BOYU)",
      "        ? `${h.sahipSayisi} / ${SET_BOYU}`", NJ),
     # H5 — dokunuş
     ("K17 loadout yanlış salona (lfa)", KART, "onPress={() => dokun('lfaEquipment')}", "onPress={() => dokun('lfa')}", NJ),

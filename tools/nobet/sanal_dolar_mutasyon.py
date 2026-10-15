@@ -31,8 +31,8 @@ M = [
     ("M18 pozisyon boyutu dilsiz", "src/sk/terminal/SkPozisyonPaneli.tsx", "deger={dolarMetni(pozisyon.sizeUsd, seciliParaDili())}", "deger={dolarMetni(pozisyon.sizeUsd, 'en')}", ["src/sk/terminal/__tests__/kok.test.tsx"]),
     ("M19 piyasa eski U+2212", SD, "  return (o.eksi && !g.sifir ? '-' : '') + g.metin;", "  return (o.eksi && !g.sifir ? '\\u2212' : '') + g.metin;", ["src/sk/piyasa", "__tests__/sk-uyanis/cekirdek.test.ts"]),
     # U3 (KARAR 66 · 67 · 68, 2026-10-08) — Gold bonusu + rozet pasifi
-    ("M20 istemci çarpanı geri", "src/store/LFA/LFAStore.ts", "    const finalCombo = state.combo;\n",
-     "    const u = state.equippedItems[ITEM_CODES.ULTIMATE_MASTER];\n    const finalCombo = u !== undefined ? state.combo * (calcLFAItemStats(ITEM_CODES.ULTIMATE_MASTER, u)?.usdMultiplier ?? 1) : state.combo;\n", HEDEF_LFA),
+    ("M20 istemci çarpanı geri (sunucu ödemesi çarpılır)", "src/store/LFA/LFAStore.ts", "        yama.lastP1xEarned = state.p1xEarned;\n",
+     "        yama.lastP1xEarned = String(Number(state.p1xEarned) * 2);\n", ["src/store/LFA/__tests__/lfaStore.test.ts", "src/store/LFA/__tests__/lfaSoket.test.ts"]),
     ("M21 Gold tavanı metinden düşer", "src/localization/locales/en.json", '"bonusLine": "Gold bonus +{{p}}% · up to 1,000 Gold a day",', '"bonusLine": "Gold bonus +{{p}}%",', HEDEF_LFA),
     ("M22 rozet yuvası eski 70×", "src/screens/ActivityScreen/components/AccountInfo/index.tsx", "passiveLabel={rozetYuvasiEtiketi(badgeStatus?.activeBadge)}",
      "passiveLabel={`${badgeStatus?.activeBadge?.passives?.usdMultiplier}×`}", HEDEF_LFA),

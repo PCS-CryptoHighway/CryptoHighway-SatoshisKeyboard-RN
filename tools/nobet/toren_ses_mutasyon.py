@@ -40,7 +40,7 @@ M = [
     ("A6 iOS anahtar adı sapar", AY, "his: 'hapticEnabled' } as const", "his: 'hapticOn' } as const", ["nobet", "jest"]),
     ("A7 kabuk his() türü yutar", HI, "=> fx.his(tur);", "=> fx.his(tur === 'uyari' ? 'medium' : tur);", ["jest"]),
     ("A8 paket heavy medium'a düşer", PA, "=> fx.his(tur);", "=> fx.his(tur === 'heavy' ? 'medium' : tur);", ["jest"]),
-    ("A9 eylem ailesi sistem kaydedilir", FX, "sesCal('eylem', s, h)", "sesCal('sistem', s, h)", ["jest"]),
+    ("A9 eylem ailesi sistem kaydedilir", FX, "  eylem: (s: EylemSesi, h?: HisTuru) => sesCal('eylem', s, h),", "  eylem: (s: EylemSesi, h?: HisTuru) => sesCal('sistem', s, h),", ["jest"]),
     # ── tek host ──
     ("T1 host takılmaz", AN, "        <SkTorenHost />\n", "", ["nobet"]),
     ("T2 host kaydolmaz", HO, "useEffect(() => kureselHostTak(), [kureselHostTak]);", "useEffect(() => undefined, [kureselHostTak]);", ["jest"]),

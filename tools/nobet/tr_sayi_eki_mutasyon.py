@@ -55,7 +55,7 @@ M = [
     # ── RN Blok 126 ← iOS Blok 122: S6 canlı şablon · S7 çağrı kapıda · S8 events:soru ──
     ("S6a canlı şablon değişir, tablo eski dizeyi sınar", "src/sk/ekranlar/ilerleme/dil/tr.json", "\"tally.a11y.knot.locked\": \"%1$@, kilitli, %2$d'de\"", "\"tally.a11y.knot.locked\": \"%1$@ kilitli, %2$d'de\""),
     ("S6b claimDay 28. gün düşer (27 iki kez)", TT, """["GÜN %d'İ AL", [28], "GÜN 28'İ AL"],""", """["GÜN %d'İ AL", [27], "GÜN 27'Yİ AL"],"""),
-    ("S6c iOS satırı RN'de başka argümanla (jest yeşil, iOS farkı)", TT, """["Slot %d'e Kuşan", [6], "Slot 6'ya Kuşan"],""", """["Slot %d'e Kuşan", [9], "Slot 9'a Kuşan"],"""),
+    ("S6c iOS satırı RN'de başka argümanla (jest yeşil, iOS farkı)", TT, """["Yuva %d'e Kuşan", [6], "Yuva 6'ya Kuşan"],""", """["Yuva %d'e Kuşan", [9], "Yuva 9'a Kuşan"],"""),
     ("S7a argümansız çağrı (ek sabit kalır)", "src/sk/ekranlar/ilerleme/TallySeridi.tsx", "{t('tally.locked', d.esik)}", "{t('tally.locked')}"),
     ("S7b sT yalnız varsayılanla (değer yok)", "src/sk/ekranlar/sezon/depo.ts", "sT('pass.notif.tierUp', 'Tier %d Reached', tier)", "sT('pass.notif.tierUp', 'Tier %d Reached')"),
     ("S7c kapı olmayan fonksiyon (skT)", "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx", "{t('streak.dayBoundary', saatMetni)}", "{skT('streak.dayBoundary', saatMetni)}"),

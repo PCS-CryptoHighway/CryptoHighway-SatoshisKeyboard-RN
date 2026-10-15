@@ -92,9 +92,9 @@ M = [
      "Kaldıraç kuşandığın klavyeden gelir, terminaldeki kuralın aynısı; kuşanılı klavye yoksa 1,0x (Standard), yani 1 gold.",
      "Klavyeler gelene dek bugün her pozisyon 1,0x (Standard), yani 1 gold.", ["ayna"]),
     ("A3 EN ⓘ legend-lost cümlesi düşer", IE,
-     " Satoshi’s Keyboard follows the same rule: when the next keeper takes it, a position opened with it closes, selling on the curve.", "", ["ayna"]),
+     " Satoshi's Keyboard follows the same rule: when the next keeper takes it, a position opened with it closes, selling on the curve.", "", ["ayna"]),
     ("A4 TR ⓘ legend-lost cümlesi düşer", IT,
-     " Satoshi’s Keyboard'da da kural aynı: sonraki koruyucu onu alınca, onunla açılan pozisyon kapanır, eğriye satar.", "", ["ayna"]),
+     " Satoshi's Keyboard'da da kural aynı: sonraki koruyucu onu alınca, onunla açılan pozisyon kapanır, eğriye satar.", "", ["ayna"]),
 ]
 
 

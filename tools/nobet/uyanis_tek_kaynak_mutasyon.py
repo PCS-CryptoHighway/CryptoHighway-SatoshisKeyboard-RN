@@ -60,7 +60,7 @@ M = [
     ("U6c EN tekil satırı iOS'tan kayar", EN, '"uyanis.tablo.canli#one": "%d player live"',
      '"uyanis.tablo.canli#one": "%d players live"', ("nobet", "jest", "ayna")),
     # Üreteç
-    ("A1 ayna katalog sözünü almaz", AYNA, " || ARCADE_KATALOG.includes(k)),", "),", ("ayna",)),
+    ("A1 ayna katalog sözünü almaz", AYNA, " || ARCADE_KATALOG.includes(k);", ";", ("ayna",)),
     ("A2 ayna çoğulu almaz", AYNA, "const UYANIS_COGULLAR = ['uyanis.tablo.canli'];", "const UYANIS_COGULLAR = [];", ("ayna",)),
     # Sahte pozitif sınavı (YEŞİL kalmalı)
     ("Y1 kendiAdi yüklemi eşdeğer yazım", STRIKE, KENDI,
