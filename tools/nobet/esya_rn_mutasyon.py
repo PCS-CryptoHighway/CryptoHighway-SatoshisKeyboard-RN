@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -22,8 +22,9 @@ M = [
     ("M4 trade rolünde takas döner (kilit ekranı)", LO, "pazarda al ve sat.", "pazarda takas et."),
     ("M5 kurban döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"forge.tut.rate.sacrifice.title\": \"Aynı seviye feda\"", "\"forge.tut.rate.sacrifice.title\": \"Aynı seviye kurban\""),
-    ("M6 ayna istisnası bayat (iOS eşyayı getirdi, liste kalmış)", "src/sk/ekranlar/magaza/dil/tr.json",
-     "seansından sonra item düşebilir", "seansından sonra eşya düşebilir"),
+    # Blok 343: ayna istisnası kapandı (AYNA_ITEM boş) → iOS'tan üretilen satıra «item» dönerse kırmızı.
+    ("M6 iOS'tan üretilen mağaza satırına item döner (ayna istisnası yok)", "src/sk/ekranlar/magaza/dil/tr.json",
+     "seansından sonra eşya düşebilir", "seansından sonra item düşebilir"),
     ("M7 takas izni bayat (barter üçlüsü değişti)", LO,
      "hediye edilemez, takas edilemez, satılamaz", "hediye edilemez, devredilemez, satılamaz"),
     # Onay 19: defter boşaldı → defter satırına bağlı mutantlar (M8 · M9 · M26 · M27 · M41 · M46 · M55) çıktı; defter ↔ BEKLENEN
@@ -235,6 +236,14 @@ M = [
     ("M143 Merchant istisnası bayatlar (kenar çubuğu adı değişti, satır kaldı)", LO, '"merchant": "Merchant"', '"merchant": "Terminal"'),
     ("M144 defter dışı yaprağa «Merchant» + TR ek girer", LO, "\"Henüz eşya yok\"", "\"Henüz Merchant'ın yok\""),
     ("M145 defter 341 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_341.py", "    \"openMerchant.total\",\n", ""),
+    # Blok 343 · KARAR 94 «item» kalanları (adlı istisna yalnız dünya adı · hukuki · köken notu).
+    ("M146 lonca ilan kilidi «ITEM»e döner", "src/sk/ekranlar/lonca/dil/tr.json", "%d EŞYA TUTULUYOR", "%d ITEM TUTULUYOR"),
+    ("M147 rehber satırına «item'lar» döner", "src/sk/ekranlar/rehber/dil/tr.json",
+     "Tüm para birimleri ve eşyalar oyunun", "Tüm para birimleri ve item'lar oyunun"),
+    ("M148 defter 343 mağaza satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
+     "guide.forge.i1\t\"Eşyaları 4 kademede", "guide.forge.i1\t\"Eşyalar 4 kademede"),
+    ("M149 defter 343 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_343.py",
+     "    \"src/sk/ekranlar/magaza/dil/tr.json:guide.subs.i3\",\n", ""),
     ("M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz)", "src/sk/piyasa/dil/tr.json",
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN KAPANAN İŞLEM YOK"),
     ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
