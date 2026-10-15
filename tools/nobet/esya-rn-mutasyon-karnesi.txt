@@ -25,6 +25,8 @@ M24 EN button ↔ TR tuş (rehber, dil-ustune satırı): öldü (nobet=1)
 M25 tuş + düğme istisnası bayat: öldü (nobet=1)
 M26 defter 272 satırı onaysız silinir: öldü (nobet=1)
 M27 tablo defter 272'den sapar (bayt): öldü (nobet=1)
+M28 Pair döner (defter dışı yaprak): öldü (nobet=1)
+M29 Al-Sat döner (defter dışı yaprak): öldü (nobet=1)
 
-TUTTU 27/27 · geçersiz 0
+TUTTU 29/29 · geçersiz 0
 ağaç: temiz
