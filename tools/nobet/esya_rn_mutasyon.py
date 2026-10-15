@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -11,6 +11,9 @@ import sys
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 NOBET = ["python3", "tools/nobet/esya_rn.py"]
 LO = "src/localization/locales/tr.json"
+LE = "src/localization/locales/en.json"
+RS = "src/screens/RefinementScreen/index.tsx"
+RST = "src/screens/RefinementScreen/components/RefinementStats.tsx"
 
 M = [
     ("M1 item döner (cüzdan boş hâli)", LO, "\"Henüz eşya yok\"", "\"Henüz item yok\""),
@@ -97,10 +100,26 @@ M = [
      "\"title\": \"Quantum Reforge\"", "\"title\": \"Refinement\""),
     ("M62 çekmece yedeği Refinement'a döner", "src/components/Sidebar/index.tsx",
      "refinement', 'Quantum Reforge')", "refinement', 'Refinement')"),
+    # Blok 283: blok büyüdü → çapa başlık satırına; istisna kapandı → M64 yedek sözü döner
     ("M63 ekran başlığı katalog anahtarı silinir (yedeğe düşer)", LO,
-     ",\n  \"refinement\": {\n    \"title\": \"Quantum Reforge\"\n  }\n}", "\n}"),
-    ("M64 Refinement yedek istisnası bayat", "src/screens/RefinementScreen/index.tsx",
-     "'Refinement Failed'", "'Reforge Failed'"),
+     "\n  \"refinement\": {\n    \"title\": \"Quantum Reforge\",", "\n  \"refinement\": {"),
+    ("M64 Refinement yedeği döner (istisna yok)", RS, "t('refinement.failed', 'Miss')", "t('refinement.failed', 'Refinement Failed')"),
+    # Blok 283 · ek 8: RefinementScreen anahtarları EN+TR katalogda
+    ("M67 TR katalogdan ekran anahtarı silinir", LO, "\n    \"chance\": \"Başarı Oranı\",", ""),
+    ("M68 EN katalogdan ekran anahtarı silinir", LE, "\n    \"costGold\": \"Cost (Gold)\"", "\n    \"costGoldX\": \"Cost (Gold)\""),
+    ("M69 yedek katalog EN'inden ayrılır", RST, "t('refinement.chance', 'Success Rate')", "t('refinement.chance', 'Success Chance')"),
+    ("M70 TR değeri İngilizce kalır", LO, "\"chance\": \"Başarı Oranı\"", "\"chance\": \"Success Rate\""),
+    ("M71 çok satırlı yedekte API adı döner", RS,
+     "'Your items loaded, but the server did not say which ones can be reforged.'",
+     "'Inventory loaded but itemCode is missing.'"),
+    ("M72 EN katalog değerine API yolu girer (yedek de aynı)", LE,
+     "\"noItemsBackend\": \"Your items loaded, but the server did not say which ones can be reforged.\"",
+     "\"noItemsBackend\": \"Your items loaded, but the server did not say which ones can be reforged.\",\n    \"apiNot\": \"See /user/1/items\""),
+    ("M73 genel hata anahtarı katalogda olmayan ada döner", RS, "t('common.error', 'Error')", "t('error', 'Error')"),
+    ("M74 ekrana katalogsuz yeni anahtar girer", RST, "t('refinement.level', 'Level')", "t('refinement.levelX', 'Level')"),
+    ("M75 item_stats TR anahtarı EN'den ayrılır", LO, "\"mugetsu_multiplier\": \"Mugetsu Çarpanı\"", "\"mugetsu_multiplierX\": \"Mugetsu Çarpanı\""),
+    ("M76 defter 283 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nrefinement.loading\t", "\nSILINDI.loading\t"),
+    ("M77 onaylı düğme adı tek başına Reforge olur", LO, "\"refineBtn\": \"Quantum Reforge\"", "\"refineBtn\": \"Reforge\""),
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),

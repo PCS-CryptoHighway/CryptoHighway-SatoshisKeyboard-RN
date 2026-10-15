@@ -54,9 +54,20 @@ M60 TR katalogda Refinement döner (çekmece satırı): öldü (nobet=1)
 M61 EN ekran başlığı Refinement'a döner: öldü (nobet=1)
 M62 çekmece yedeği Refinement'a döner: öldü (nobet=1)
 M63 ekran başlığı katalog anahtarı silinir (yedeğe düşer): öldü (nobet=1)
-M64 Refinement yedek istisnası bayat: öldü (nobet=1)
+M64 Refinement yedeği döner (istisna yok): öldü (nobet=1)
+M67 TR katalogdan ekran anahtarı silinir: öldü (nobet=1)
+M68 EN katalogdan ekran anahtarı silinir: öldü (nobet=1)
+M69 yedek katalog EN'inden ayrılır: öldü (nobet=1)
+M70 TR değeri İngilizce kalır: öldü (nobet=1)
+M71 çok satırlı yedekte API adı döner: öldü (nobet=1)
+M72 EN katalog değerine API yolu girer (yedek de aynı): öldü (nobet=1)
+M73 genel hata anahtarı katalogda olmayan ada döner: öldü (nobet=1)
+M74 ekrana katalogsuz yeni anahtar girer: öldü (nobet=1)
+M75 item_stats TR anahtarı EN'den ayrılır: öldü (nobet=1)
+M76 defter 283 satırı onaysız silinir: öldü (nobet=1)
+M77 onaylı düğme adı tek başına Reforge olur: öldü (nobet=1)
 M65 tireli eş-seviye döner (rehber, dil-ustune satırı): öldü (nobet=1)
 M66 defter ek 7 satırı onaysız silinir: öldü (nobet=1)
 
-TUTTU 59/59 · geçersiz 0
+TUTTU 70/70 · geçersiz 0
 ağaç: temiz
