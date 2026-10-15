@@ -1,0 +1,21 @@
+taban: {'G1': 0, 'C1': 0, 'C2': 0, 'C3': 0, 'C4': 0, 'HIS': 0} tsc 0
+++ K1 kapı sessizliği sormaz: öldü {'C1': 1}
+++ K2 sessizlik deneme törenini saymaz: öldü {'C1': 1}
+++ K3 tören kapıyı atlar: öldü {'C1': 1}
+++ K4 sökümde bayrak inmez: öldü {'C1': 1}
+++ E1 yerel kuşanma (istek yok): öldü {'C2': 1}
+++ E2 çift basış ikinci istek: öldü {'C2': 1}
+++ E3 başarıda kullanıcının yolu yenilenmez: öldü {'C2': 1}
+++ E4 yol sözleşmeden ayrışır: öldü {'C2': 1}
+++ R1 404 yok sayılır (kuşandı sayılır): öldü {'C3': 1}
+++ R2 404'te düğme kalır: öldü {'C3': 1}
+++ R3 kodsuz 404 kapalı satırı yok: öldü {'C3': 1}
+++ S1 EN söz değişir: öldü {'C4': 1}
+++ S2 ad yasası istisnası düşer (web sözü): öldü {'C4': 1}
+++ S3 TR satırı onaysız defterden çıkar: öldü {'C4': 1}
+++ G1 tüketici ilk cevabı gösterir: öldü {'G1': 1}
+++ H1 birincil düğme light: öldü {'HIS': 1}
+ok Z1 kontrol: yorum sözcüğü: yeşil kaldı {'G1': 0, 'C1': 0, 'C2': 0, 'C3': 0, 'C4': 0, 'HIS': 0}
+ok Z2 kontrol: eşdeğer bekleme: yeşil kaldı {'G1': 0, 'C1': 0, 'C2': 0, 'C3': 0, 'C4': 0, 'HIS': 0}
+geri alma tabanı: {'G1': 0, 'C1': 0, 'C2': 0, 'C3': 0, 'C4': 0, 'HIS': 0}
+SONUÇ: öldü 16 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
