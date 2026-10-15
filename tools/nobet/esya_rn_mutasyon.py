@@ -70,7 +70,8 @@ M = [
     ("M43 EN CPC döner (defter dışı yaprak)", "src/localization/locales/en.json", "\"No items yet\"", "\"No CPC yet\""),
     ("M44 EN backend döner (Laser loadout)", "src/localization/locales/en.json",
      "items coming from the server:", "items coming from the backend:"),
-    ("M45 LFA Mini JSX etiketi CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx", ">CPT</Text>", ">CPC</Text>"),
+    ("M45 LFA Mini etiketi katalogdan sabit CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx",
+     ">{t('lfa.screen.cpc')}</Text>", ">CPC</Text>"),
     # Blok 272 eki 4 · onay 17 RN (KARAR 101 · 104)
     ("M47 tamamlanamadı döner (lonca geri çekme)", "src/sk/ekranlar/lonca/dil/tr.json",
      "\"Geri çekme tamamlanmadı\"", "\"Geri çekme tamamlanamadı\""),
@@ -82,6 +83,11 @@ M = [
     ("M52 eşyaya teklif CTA'sı emir defteri sözüne kayar (Alış/Satış)", LO, "\"bid\": \"Teklif Ver\"", "\"bid\": \"Alış/Satış\""),
     ("M53 realize düğmesi Gerçekleştir'e döner", "src/sk/ekran/dil/tr.json", "\"Tümünü Kapat\"", "\"Tümünü Gerçekleştir\""),
     ("M54 realize düğmesi Realize Et olur (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Tümünü Realize Et\""),
+    # Blok 272 eki 5 · onay 19 D-1 (öğe ğ yazımı) — defter yeniden doldu: satır çapaları description3'e
+    ("M56 ğ'li öğe döner (kenar çubuğu envanter)", LO, "\"items\": \"Eşyalar\",\n        \"nfts\"", "\"items\": \"Öğeler\",\n        \"nfts\""),
+    ("M57 hukuki öğe istisnası bayat", LO, "oyun içi öğeler", "oyun içi eşyalar"),
+    ("M58 defter satırı onaysız silinir (description3)", "tools/i18n/onaysiz_tr.txt", "onboarding.description3\t", "onboarding.SILINDI\t"),
+    ("M59 tablo defterden sapar (bayt, description3)", LO, "tek bir yerde büyüt.\"", "tek bir yerde büyüt!\""),
 ]
 
 

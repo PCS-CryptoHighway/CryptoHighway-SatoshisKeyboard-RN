@@ -37,7 +37,7 @@ M40 hukuki trade istisnası bayat: öldü (nobet=1)
 M42 TR CPC döner (defter dışı yaprak): öldü (nobet=1)
 M43 EN CPC döner (defter dışı yaprak): öldü (nobet=1)
 M44 EN backend döner (Laser loadout): öldü (nobet=1)
-M45 LFA Mini JSX etiketi CPC'ye döner: öldü (nobet=1)
+M45 LFA Mini etiketi katalogdan sabit CPC'ye döner: öldü (nobet=1)
 M47 tamamlanamadı döner (lonca geri çekme): öldü (nobet=1)
 M48 yerleşmedi döner (defter dışı yaprak): öldü (nobet=1)
 M49 eşit seviyeli döner (deneme defteri): öldü (nobet=1)
@@ -46,6 +46,10 @@ M51 eşyaya teklif CTA'sı Teklif/Satış'a döner: öldü (nobet=1)
 M52 eşyaya teklif CTA'sı emir defteri sözüne kayar (Alış/Satış): öldü (nobet=1)
 M53 realize düğmesi Gerçekleştir'e döner: öldü (nobet=1)
 M54 realize düğmesi Realize Et olur (defter dışı yaprak): öldü (nobet=1)
+M56 ğ'li öğe döner (kenar çubuğu envanter): öldü (nobet=1)
+M57 hukuki öğe istisnası bayat: öldü (nobet=1)
+M58 defter satırı onaysız silinir (description3): öldü (nobet=1)
+M59 tablo defterden sapar (bayt, description3): öldü (nobet=1)
 
-TUTTU 48/48 · geçersiz 0
+TUTTU 52/52 · geçersiz 0
 ağaç: temiz
