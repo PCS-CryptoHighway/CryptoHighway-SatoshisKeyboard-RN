@@ -95,3 +95,15 @@
 # «Gerçekleşen kâr» → «Sonuçlanmış kâr» (locales 2 elle) · piyasa board.bos «SONUÇLANMIŞ İŞLEM» (dil-ustune) · sefer.empty düz kesme
 # (dil-ustune; Server 2bd2c66a bayt bayt). Onay başka göz (onay 44; onaysiz_334.py).
 # Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.
+# Blok 341 (KARAR 113; Denetim DENETIM-ROL-SOZU-3-2026-10-15 §L L2 + §D D-1; orkestra 571a6c0f): ilan rolü «İlan Aç» · «Listele»
+# (Merchant + TR ek 0 · Satışa Çıkar 0) · harvest «Kâr Hasadı» / «kâr hasadı» (Hasatı 0 · şapkasız kar 0) · ilan birimi GOLD (olgu;
+# «sanal $» → GOLD, etiketler iOS merchant.field.*Gold ile). Onay başka göz (onaysiz_341.py).
+openMerchant.title	"İlan Aç"
+openMerchant.listForSale	"Listele"
+openMerchant.price	"Fiyat (GOLD)"
+openMerchant.total	"Toplam (GOLD)"
+openMerchant.errors.priceRequired	"Geçerli bir GOLD miktarı gir."
+trades.harvest.dialog.title	"Kâr Hasadı"
+trades.harvest.dialog.message	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?"
+trades.harvest.dialog.freeHarvest	"{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcretsiz. Devam edilsin mi?"
+trades.action.harvestMessage	"{{harvested}} pozisyon için sanal {{profit}} kâr hasadı. Ücret: {{gold}} GOLD. Devam edilsin mi?"
