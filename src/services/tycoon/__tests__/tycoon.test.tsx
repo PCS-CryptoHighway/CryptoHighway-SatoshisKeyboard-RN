@@ -120,7 +120,8 @@ describe('tycoon.service — okunamadı ≠ boş', () => {
   });
 
   it('zorunlu alan eksikse ya da tipi yanlışsa çözüm düşer', () => {
-    const { pendingAmount: _p, ...eksik } = ONIZLEME;
+    const eksik: Partial<typeof ONIZLEME> = { ...ONIZLEME };
+    delete eksik.pendingAmount;
     expect(tycoonOnizlemeCoz(eksik)).toBeUndefined();
     expect(tycoonOnizlemeCoz({ ...ONIZLEME, canClaim: 'evet' })).toBeUndefined();
     expect(tycoonOnizlemeCoz({ ...ONIZLEME, ratePerHour: 1500000 })).toBeUndefined();

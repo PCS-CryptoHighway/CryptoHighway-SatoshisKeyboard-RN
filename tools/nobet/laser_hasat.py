@@ -30,7 +30,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
 from hex_yok import yorumsuz  # noqa: E402
 
 AD = "laser_hasat"
@@ -156,6 +156,8 @@ if _r.returncode != 0 or not _r.stdout:
     olculemedi.append(f"N3 iOS {IOS_EN} ({_ks['ref']}) okunamadı")
 else:
     ios = dict(re.findall(r'^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";', _r.stdout, re.M))
+    _c = subprocess.run(["git", "-C", _ks["kok"], "show", f"{_ks['ref']}:{cogul_yolu(IOS_EN)}"], capture_output=True, text=True)
+    ios.update(cogul_metinleri(_c.stdout if _c.returncode == 0 else ""))
     for rn, ik in IOS_ESI.items():
         if ik not in ios:
             kirmizi.append(f"N3 iOS {ik} yok ({_ks['ref']}) — iOS sözü değişti, yeniden ölç")

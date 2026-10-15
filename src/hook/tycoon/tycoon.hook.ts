@@ -23,7 +23,7 @@ export const useTycoonOnizleme = () => {
 /**
  * Hasat — Server tek kapı (`POST /v3/tycoon/overload`). Kutlama YALNIZ `claimed:true` ve Server
  * tutarıyla (KARAR 73: meyve hesaba geçmeden kutlama yok); iOS `SFXManager.playEnhanced(.harvest,
- * haptic: .successPop)`. Başarıda cüzdan ve önizleme tazelenir. Sonuç (403 dahil) veri olarak döner;
+ * haptic: .successPop)` + `TycoonViewModel` claimed dalı `.success, haptic: .successPop`; iOS hata dalı haptiksiz). Başarıda cüzdan ve önizleme tazelenir. Sonuç (403 dahil) veri olarak döner;
  * çağıran 403 `ACCOUNT_LINK_REQUIRED`ı bağlama yoluna çevirir.
  */
 export const useTycoonHasat = () => {
@@ -36,7 +36,6 @@ export const useTycoonHasat = () => {
         fx.eylem('harvest', 'success');
         queryClient.invalidateQueries({ queryKey: ['wallet'] });
       }
-      if (sonuc.tur === 'hata') fx.eylem('error', 'uyari');
       queryClient.invalidateQueries({ queryKey: tycoonOnizlemeAnahtari(uid) });
     },
   });
