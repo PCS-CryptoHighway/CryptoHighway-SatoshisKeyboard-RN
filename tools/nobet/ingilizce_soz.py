@@ -35,7 +35,7 @@ Denetimler:
   S4 kaynakta (TR katalogları + `src/**` TS/TSX, yorumsuz; testler hariç)
      İngilizce sözün noktalı İ'li yazımı 0 («FİRE», «ANCİENT», «PRİMAL»)
   S5 iOS listesi (iOS kökü `kardes_kaynak("IOS")`; ref `SK_HARF_IOS_REF` → yoksa
-     `origin/sk` → `origin/sk-ios-kesme-317`; `BuyukHarf.swift` `katalog`/`karar`)
+     `kardes_kaynak` ref'i (SK_IOS_REF / varsayılan dal) → `origin/sk-ios-kesme-317`; `BuyukHarf.swift` `katalog`/`karar`)
      ile kanonik metin bayt bayt aynı; iOS listesi henüz yoksa ⚪ ölçülemedi
 Davranış jest'tedir: `src/sk/harf/__tests__/harf.test.tsx` (iOS çapa cümleleri,
 her sözün TR büyütmesi, bütün TR katalogları: İngilizce sözde İ 0 · yalnız İ→I
@@ -168,9 +168,11 @@ def swift_dizi(swift, ad):
 
 
 def ios_listesi():
-    kok = kardes_kaynak("IOS")["kok"]
+    ks = kardes_kaynak("IOS")
+    kok = ks["kok"]
     env = os.environ.get("SK_HARF_IOS_REF")
-    for ref in ([env] if env else ["origin/sk", "origin/sk-ios-kesme-317"]):
+    # filo ref'i (`SK_IOS_REF`, yoksa yardımcının varsayılan dalı) → iOS 323 dalı (sk'ye inene dek)
+    for ref in ([env] if env else [ks["ref"], "origin/sk-ios-kesme-317"]):
         yol = "CryptoHighway/Utils/BuyukHarf.swift"
         r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{yol}"], capture_output=True, text=True)
         if r.returncode != 0:
