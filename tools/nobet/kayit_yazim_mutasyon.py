@@ -44,7 +44,7 @@ M = [
     ("G3 garanti hesap başına bir kez değil", KAY,
      "  if (!u || garantiUid === u) return false;", "  if (!u) return false;", ("K4",)),
     ("G4 cihaz işareti okunmaz", KAY,
-     "  if (!(await cihazBitti())) return false;\n  garantiUid = u;", "  garantiUid = u;", ("K4",)),
+     "  if (!(await cihazBitti())) return false;\n", "", ("K4",)),
     ("G5 okunamadı = bitmedi sayılır", KAY,
      "r.hata || r.veri?.completed !== false", "r.veri?.completed === true", ("K4",)),
     ("G6 oturum değişimi denetlenmez", KAY,

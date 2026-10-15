@@ -86,6 +86,12 @@ describe('K1 YAYINDA=false + oturum → beat ve complete gider', () => {
 });
 
 describe('K2 oturum yok → hiçbir şey gitmez', () => {
+  it('eski kurulum (işaret var, uid yok) + oturum yok → garanti okumaz', async () => {
+    await cihazBitir(null);
+    await kayit.bitisiGarantile();
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 0 });
+  });
+
   it('vuruş, bitiş ve açılış garantisi ağa çıkmaz', async () => {
     await cihazBitir('u1');
     hesapKaydi.vurusYaz('intro');
@@ -155,6 +161,14 @@ describe('K4 açılış garantisi: cihaz bitti ∧ sunucu completed:false → te
     sunucu({ completed: true, lastBeat: 'arcade-result' });
     await kayit.bitisiGarantile();
     expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 1 });
+  });
+
+  it('bitiren uid var ama işaret yok → okunmaz (kapının işareti de şart)', async () => {
+    oturum('u1');
+    await AsyncStorage.setItem(kayit.CIHAZ_UID_ANAHTARI, 'u1');
+    sunucu({ completed: false, lastBeat: null });
+    await kayit.bitisiGarantile();
+    expect(sayac()).toEqual({ beat: 0, complete: 0, oku: 0 });
   });
 
   it('cihaz işareti yoksa sunucu okunmaz bile', async () => {

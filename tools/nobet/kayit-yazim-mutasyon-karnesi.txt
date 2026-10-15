@@ -1,4 +1,4 @@
-taban: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0} tsc 0
+taban: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0} tsc 0
 ++ V1 vuruş: eski koşul (önbellek bilinmiyor → çık): öldü {'K1': 1}
 ++ V2 bitiş: eski koşul (bilinmiyor ∨ önbellek yok → çık): öldü {'K1': 1}
 ++ V3 vuruş: oturum koşulu kalkar: öldü {'K2': 1}
@@ -20,7 +20,10 @@ taban: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0} tsc 0
 ++ B4 beat sonrası oturum denetlenmez: öldü {'K5': 1}
 ++ P1 yazma kuralında probe yok: öldü {'K6': 1}
 ++ P2 garantide probe yok: öldü {'K6': 1}
-ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0}
-ok C2 kontrol: kanıt satırı isteğin ardından: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0}
-geri alma tabanı: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0}
-SONUÇ: öldü 21 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
+++ U1 uid karşılaştırması yok sayılır: öldü {'K7': 1}
+++ U2 tamamla uid yazmaz: öldü {'K7': 1}
+++ U3 saklı uid yoksa da koşar (eski kurulum): öldü {'K7': 1}
+ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}
+ok C2 kontrol: kanıt satırı isteğin ardından: yeşil kaldı {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}
+geri alma tabanı: {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}
+SONUÇ: öldü 24 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
