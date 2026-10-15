@@ -32,6 +32,15 @@ export const USTUNE = {
       tr: ['Tier tabanı kurban yeter; aynı seviye kurbanı +50', 'Tier tabanı feda yeter; aynı seviye feda +50'],
     },
     'subsTut.premium.note': { tr: ['kurban etmek', 'feda etmek'] },
+    // KARAR 99 (button = düğme · "buton" 0 · tuş yalnız klavye/aksiyon tuşu) — RN Blok 272 (Denetim 270
+    // DENETIM-ROL-SOZU-2026-10-15 §B (b), metin bayt bayt). iOS L2 dilimi `sk`ye inince KAPANDI → sil.
+    'forge.tut.gate.desc': { tr: ['Reforge butonu ölü kalır', 'Reforge düğmesi ölü kalır'] },
+    'forge.tut.transparency.rate.desc': { tr: ['Reforge butonunun üstünde', 'Reforge düğmesinin üstünde'] },
+    'tier.tut.rule.max.desc': { tr: ['Reforge butonu ölür', 'Reforge düğmesi ölür'] },
+    'lfa.tut.chain.ulti.d': { tr: ['Sol tuş 1,9 sn parlar', 'Sol düğme 1,9 sn parlar'] },
+    'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
+    'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
+    'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
   },
   salon: {
     'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },

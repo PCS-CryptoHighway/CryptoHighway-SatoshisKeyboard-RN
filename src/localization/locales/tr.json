@@ -926,13 +926,13 @@
       "cps": "CPS",
       "cpc": "CPC",
       "autoPerSec": "oto / sn",
-      "perClick": "tık başına",
-      "tap": "tık",
+      "perClick": "vuruş başına",
+      "tap": "vuruş",
       "itemSlots": "Eşya Yuvaları",
       "equip": "Kuşan",
       "unequip": "Çıkar",
       "notOwned": "Sahip Değilsin",
-      "slot": "SLOT",
+      "slot": "YUVA",
       "empty": "Boş",
       "full": "Dolu",
       "fireStacks": "Fire yığını"
@@ -1008,22 +1008,22 @@
         "title": "📖 LFA Mini — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
         "goalBody": "LFA Mini, Activity ekranında bulunan basitleştirilmiş LFA deneyimidir. Tek amacın dokunarak kombo biriktirmek ve ⚡ Ultimate ile tüketmektir — ödülü sunucu sanal $ olarak cüzdanına yazar.",
-        "clickTitle": "👆 Tıklama (Click)",
-        "clickBody": "Ortadaki dairesel butona her dokunduğunda sunucuya bir Normal eylemi gider ve kombon 1 artar. Kombo sunucuda yaşar; bu ekran onu aynalar.",
+        "clickTitle": "👆 Dokunuş",
+        "clickBody": "Ortadaki yuvarlak düğmeye her dokunduğunda sunucuya bir Normal eylemi gider ve kombon 1 artar. Kombo sunucuda yaşar; bu ekran onu aynalar.",
         "claimTitle": "⚡ Ultimate",
-        "claimBody": "Bir dokunuştan sonraki 1,9 saniye içinde soldaki ⚡ butonuna bas: sunucu biriken kombonu tüketir ve sanal $ olarak cüzdanına yazar — hesabı sunucu yapar, bu cihaz asla yapmaz. Ultimate Master eşyası kuşanılıysa sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Ultimate sonrası kombo sıfırlanır.",
+        "claimBody": "Bir dokunuştan sonraki 1,9 saniye içinde soldaki ⚡ düğmesine bas: sunucu biriken kombonu tüketir ve sanal $ olarak cüzdanına yazar — hesabı sunucu yapar, bu cihaz asla yapmaz. Ultimate Master eşyası kuşanılıysa sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Ultimate sonrası kombo sıfırlanır.",
         "cpsTitle": "🔥 CPS (saniye başına kombo)",
         "cpsBody": "Fire eşyası kuşanılıysa sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığın 100 saniye dokunuş olmazsa söner. Buradaki CPS o büyümenin ölçümüdür, ödül değil.",
         "idleTitle": "⏱ Zincir pencereleri",
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Sunucu aynı saati tutar; geç basış yalnızca yok sayılır.",
         "onegetsuTitle": "🌙 Omegatsu Fazı",
         "onegetsuBody": "⚡ Ultimate'ten hemen sonra 🌙 göstergesi yanar. Ona basınca 3,7 saniyelik Omegatsu fazı başlar: olabildiğince hızlı dokun — her dokunuş sunucuya gider; koşuyu puanlayan, zirve APS'ini ölçen ve drop'unu çeken sunucudur. Sonuç faz bitince görünür.",
-        "storeTitle": "📊 Store: LFAStore",
-        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve LFA Classic sayfasında da aynı görünür."
+        "storeTitle": "📊 Sunucuda yaşar",
+        "storeBody": "Bu ekran, canlı bağlantı üstünden sunucunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve LFA Classic sayfasında da aynı görünür."
       },
       "title": "LFA Mini",
       "heroSubtitle": "Dokun, kombo biriktir, ⚡ Ultimate yap; sanal $'ı sunucu öder.",
-      "clicks": "TIKLAMA"
+      "clicks": "VURUŞ"
     },
     "classic": {
       "info": {
@@ -1046,8 +1046,8 @@
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Üstteki 🔥 satırı sunucudaki fire yığınını gösterir.",
         "mrBoxTitle": "🏆 MR Box (Market Rank)",
         "mrBoxBody": "Sayfanın en üstündeki MR kutusu güncel kombonu gösterir. Liderlik tablosu skorunu Omegatsu fazı bitince sunucu belirler.",
-        "storeTitle": "📊 Store: LFAStore",
-        "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve Activity kartında da aynı görünür."
+        "storeTitle": "📊 Sunucuda yaşar",
+        "storeBody": "Bu ekran, canlı bağlantı üstünden sunucunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve Activity kartında da aynı görünür."
       },
       "secondsShort": "{{n}}sn",
       "itemsTitle": "LFA Eşyaları"
@@ -1056,23 +1056,23 @@
       "info": {
         "title": "📖 LFA Laser Game — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
-        "goalBody": "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle clicker oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucunun ödediği LFA Ultimate'ten gelir.",
-        "tapTitle": "👆 TAP — Manuel Tıklama",
-        "tapBody": "Ortadaki \"THE CORE\" bileşenine her tıkladığında kombo sayacın baseCPT (dokunuş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Tıklama pozisyonunda uçan rakamlar (floating text) görünür.",
+        "goalBody": "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucunun ödediği LFA Ultimate'ten gelir.",
+        "tapTitle": "👆 TAP — Elle Dokunuş",
+        "tapBody": "Ortadaki \"THE CORE\" bileşenine her dokunduğunda kombo sayacın baseCPT (vuruş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Dokunduğun yerde uçan rakamlar (floating text) görünür.",
         "cpsTitle": "🔄 CPS — Otomatik Kombo",
-        "cpsBody": "CPS (saniye başına kombo) lazerleri satın aldığında otomatik olarak her saniye kombo biriktirmeye başlarsın. Hiç tıklamasan bile kombo artmaya devam eder. CPS ne kadar yüksekse o kadar hızlı kazanırsın.",
+        "cpsBody": "CPS (saniye başına kombo) lazerleri satın aldığında otomatik olarak her saniye kombo biriktirmeye başlarsın. Hiç dokunmasan bile kombo artmaya devam eder. CPS ne kadar yüksekse o kadar hızlı kazanırsın.",
         "upgradeTitle": "🔧 UPGRADE — Lazer Satın Al",
-        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" butonuna bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
         "cpsLasersTitle": "CPS Lazerleri (Otomatik):",
-        "cptLasersTitle": "CPT Lazerleri (Tıklama):",
+        "cptLasersTitle": "CPT Lazerleri (Dokunuş):",
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
-        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" butonuna 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucunun LFA Ultimate ödülünden gelir.",
+        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucunun LFA Ultimate ödülünden gelir.",
         "loadoutTitle": "🎒 LOADOUT — Eşya Yuvaları",
-        "loadoutBody": "3 eşya yuvası var. Sunucudan gelen eşyaları kuşanabilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.",
+        "loadoutBody": "3 eşya yuvası var. Sunucudan gelen eşyaları kuşanabilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla dokunuşun 10x critical hit yapar.",
         "offlineTitle": "💾 Offline Kazanç",
         "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir. Momentum bonus offline sırasında çalışmaz.",
-        "storeTitle": "📊 Store: LFA3Store (LFAGameStore)",
-        "storeBody": "Bu deneyim LFA3Store (Zustand + persist) kullanır. AsyncStorage'a kaydedilir — uygulama kapatılsa bile kombo, lazerler ve eşyalar korunur. LFA Mini ve LFA Classic ile FARKLI store kullanır, state'ler bağımsızdır."
+        "storeTitle": "📊 Bu cihazda saklanır",
+        "storeBody": "Bu oyun bu cihazda saklanır — uygulama kapatılsa bile kombo, lazerler ve eşyalar korunur. LFA Mini ve LFA Classic'ten ayrıdır; ilerlemeleri bağımsızdır."
       },
       "title": "LFA Laser Game"
     },
@@ -1094,13 +1094,13 @@
       "title": "LAZER YÜKSELTMELERİ",
       "close": "KAPAT",
       "autoPerSecond": "Oto/Saniye",
-      "perTap": "Tıklama Başına"
+      "perTap": "Vuruş Başına"
     },
     "loadout": {
       "noDescription": "Açıklama yok",
-      "slotN": "SLOT {{n}}",
+      "slotN": "YUVA {{n}}",
       "off": "KAPALI",
-      "equippedCount": "Kuşanılan: {{count}}/3 slot",
+      "equippedCount": "Kuşanılan: {{count}}/3 yuva",
       "loadingItems": "Eşyalar yükleniyor…",
       "noItems": "LFA eşyası bulunamadı",
       "noItemsHint": "Burada kuşanmak için mağazadan eşya al",
@@ -1111,7 +1111,7 @@
     "items": {
       "ITM_104": {
         "name": "Fire",
-        "description": "Her 10 tıklamada otomatik CPS kazandırır.",
+        "description": "Her 10 vuruşta otomatik CPS kazandırır.",
         "statLabel": "Tetik Başına CPS"
       },
       "ULTIMATE_MASTER": {
@@ -1121,21 +1121,21 @@
       },
       "CPS_MASTER": {
         "name": "CPS Master",
-        "description": "Tıklama hızını ölçüp CPC'yi (tıklama başına kombo) artırır.",
+        "description": "Dokunuş hızını ölçüp vuruş başına komboyu artırır.",
         "statLabel": "Maks. CPC Limiti"
       },
       "MUGETSU_MASTER": {
         "name": "Karanlık Usta",
-        "description": "3.7 saniyelik pencerede tüm tıklamalarını çarpar.",
-        "statLabel": "Tıklama Çarpanı"
+        "description": "3,7 saniyelik pencerede tüm vuruşlarını çarpar.",
+        "statLabel": "Vuruş Çarpanı"
       },
-      "statFire": "+{{cps}} CPS / {{n}} tık",
+      "statFire": "+{{cps}} CPS / {{n}} vuruş",
       "statCpsMaster": "Maks. {{limit}} CPC",
-      "statMugetsu": "{{multiplier}} Tık",
+      "statMugetsu": "{{multiplier}} Vuruş",
       "level": "Sv.{{level}}"
     },
     "card": {
-      "instantClick": "Anlık Tıklama.",
+      "instantClick": "Anlık Dokunuş.",
       "laserFocus": "Laser Focus!",
       "again": "AGAIN.",
       "miniButton": "🎯 LFA Mini",
@@ -1387,7 +1387,7 @@
     "subtitle": "Başlamak için HİÇBİR ŞEYE ihtiyacın yok!",
     "openLfa": "LFA'yı Aç",
     "openMarket": "Marketi Aç",
-    "showcaseSlot": "Showcase\nSlot",
+    "showcaseSlot": "Vitrin\nYuvası",
     "showcaseAlert": {
       "title": "Bilgi",
       "message": "Showcase yönetimi yakında eklenecek"
@@ -1399,10 +1399,10 @@
       "error": "PnL verileri alınamadı"
     },
     "instantCombo": "Anlık Kombo",
-    "instantComboDescription": "Hızlı LFA aksiyonu! Katılmak ve odaklanmanı test etmek için tıkla.",
+    "instantComboDescription": "Hızlı LFA aksiyonu! Katılmak ve odaklanmanı test etmek için dokun.",
     "lfaCard": {
       "title": "Anlık Kombo",
-      "click": "Tıkla"
+      "click": "Dokun"
     },
     "signalCard": {
       "title": "Sinyalleri Uygula",
