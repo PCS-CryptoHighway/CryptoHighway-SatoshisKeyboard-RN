@@ -48,7 +48,7 @@
     "email": "E-posta",
     "name": "İsim",
     "footer": {
-      "prefix": "Zaten bir hesabınız var mı? ",
+      "prefix": "Zaten bir hesabın var mı? ",
       "link": "Giriş Yap"
     },
     "validation": {
@@ -66,15 +66,15 @@
   },
   "signin": {
     "signin": "Giriş Yap",
-    "header": "Hesabınıza giriş yapın",
-    "subtitle": "CryptoHighway hesabınıza giriş yapın.",
-    "emailPlaceholder": "E-Posta adresiniz",
-    "passwordPlaceholder": "Şifreniz",
+    "header": "Hesabına giriş yap",
+    "subtitle": "CryptoHighway hesabına giriş yap.",
+    "emailPlaceholder": "E-posta adresin",
+    "passwordPlaceholder": "Şifren",
     "email": "E-posta",
     "forgotPassword": "Şifremi unuttum",
     "password": "Şifre",
     "footer": {
-      "prefix": "Hesabınız yok mu? ",
+      "prefix": "Hesabın yok mu? ",
       "link": "Kayıt Ol"
     },
     "validation": {
@@ -102,11 +102,11 @@
   },
   "forgotPassword": {
     "title": "Şifremi Unuttum",
-    "subtitle": "Endişelenmeyin! Olabilir. Lütfen hesabınızla ilişkili e-posta adresini girin.",
+    "subtitle": "Endişelenme! Olabilir. Lütfen hesabınla ilişkili e-posta adresini gir.",
     "label": "E-posta",
     "button": "Kod Gönder",
     "footer": {
-      "prefix": "Şifrenizi hatırladınız mı? ",
+      "prefix": "Şifreni hatırladın mı? ",
       "link": "Giriş Yap"
     },
     "validation": {
@@ -114,49 +114,49 @@
       "required_email": "E-posta gerekli"
     },
     "sheet": {
-      "title": "E-postanızı kontrol edin",
+      "title": "E-postanı kontrol et",
       "subtitle": "Şifre sıfırlama bağlantısını şu adrese gönderdik:"
     }
   },
   "forgotPasswordFlow": {
     "email": {
       "header": "Şifremi unuttum",
-      "subtitle": "Bu menüden CryptoHighway şifrenizi sıfırlayabilirsiniz. E-Posta adresinize bir doğrulama kodu gidecektir.",
-      "placeholder": "E-posta adresiniz",
+      "subtitle": "Bu menüden CryptoHighway şifreni sıfırlayabilirsin. E-posta adresine bir doğrulama kodu gidecek.",
+      "placeholder": "E-posta adresin",
       "button": "Kodu Gönder",
       "footer": {
-        "prefix": "Şifrenizi hatırladınız mı? ",
+        "prefix": "Şifreni hatırladın mı? ",
         "link": "Giriş Yap"
       },
       "validation": {
-        "invalid": "Lütfen geçerli bir e-posta adresi girin.",
+        "invalid": "Lütfen geçerli bir e-posta adresi gir.",
         "notFound": "Bu e-posta ile kayıtlı bir hesap bulunamadı."
       }
     },
     "otp": {
-      "header": "Doğrulama kodunu giriniz",
-      "subtitle": "{{email}} E-Posta adresinize 4 haneli bir kod gönderdik. Lütfen gelen kutunuzu kontrol edin ve kodu aşağıya girin.",
+      "header": "Doğrulama kodunu gir",
+      "subtitle": "{{email}} adresine 4 haneli bir kod gönderdik. Lütfen gelen kutunu kontrol et ve kodu aşağıya gir.",
       "button": "Kodu Doğrula",
       "resend": "Tekrar Gönder",
-      "resendText": "Kodu almadınız mı? ",
+      "resendText": "Kodu almadın mı? ",
       "resendedText": "Kod gönderildi!",
       "verifying": "Doğrulanıyor..."
     },
     "password": {
-      "header": "Yeni şifrenizi belirleyin",
-      "placeholder": "Yeni Şifreniz",
-      "placeHolderAgain": "Yeni Şifreniz (Tekrardan)",
+      "header": "Yeni şifreni belirle",
+      "placeholder": "Yeni Şifren",
+      "placeHolderAgain": "Yeni Şifren (Tekrar)",
       "button": "Şifremi Değiştir",
       "suggestions": {
         "title": "Öneriler",
-        "validation": "Şifrenizde sayılar, yazılar ve semboller karışık olsun.",
-        "security": "Doğum tarihi, isim-soyisim gibi verileri kullanmamanızı tavsiye ederiz."
+        "validation": "Şifrende sayılar, harfler ve semboller karışık olsun.",
+        "security": "Doğum tarihi, ad-soyad gibi bilgileri kullanmamanı öneririz."
       }
     },
     "result": {
       "success": {
-        "title": "Şifreniz Başarıyla Değiştirildi",
-        "description": "Şifreniz başarıyla güncellendi. Yeni şifrenizi kullanarak giriş yapabilirsiniz.",
+        "title": "Şifren Başarıyla Değiştirildi",
+        "description": "Şifren başarıyla güncellendi. Yeni şifrenle giriş yapabilirsin.",
         "button": "Tekrar Giriş Yap"
       },
       "error": {
@@ -171,7 +171,7 @@
     "password": "Şifre",
     "passwordConfirm": "Şifreyi Onayla",
     "button": "Şifre oluştur",
-    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullanın.",
+    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullan.",
     "validation": {
       "required_password": "Şifre gerekli",
       "password_uppercase": "En az bir büyük harf gerekli",
@@ -189,7 +189,7 @@
     }
   },
   "verifyOtp": {
-    "title": "Lütfen e-postanızı kontrol edin",
+    "title": "Lütfen e-postanı kontrol et",
     "subtitle": "Kodu şuraya gönderdik: ",
     "resend": "Yeniden Gönder",
     "resendText": "Kod gelmedi mi? ",
@@ -207,14 +207,14 @@
   },
   "resetpassword": {
     "title": "Şifreyi Sıfırla",
-    "subtitle": "Yeni şifreniz önceki şifrenizden farklı olmalıdır.",
+    "subtitle": "Yeni şifren önceki şifrenden farklı olmalı.",
     "button": "Şifreyi Sıfırla",
     "newpassword": "Yeni Şifre",
     "newpasswordconfirm": "Yeni Şifreyi Onayla",
-    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullanın.",
+    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullan.",
     "bottomsheet": {
       "title": "Şifre Değiştirildi",
-      "subtitle": "Şifreniz başarıyla değiştirildi"
+      "subtitle": "Şifren başarıyla değiştirildi"
     },
     "validation": {
       "required_password": "Şifre gerekli",
@@ -253,7 +253,7 @@
       "internal": "Bir sunucu hatası oluştu. Lütfen daha sonra tekrar dene.",
       "expiredToken": "Token geçersiz veya süresi dolmuş.",
       "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar dene.",
-      "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
+      "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD al.",
       "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyen yok. Sanal $ satılmaz, ücretsiz edinilir: hesabını bağla, Daily Streak'ini sürdür, Günlük Operasyon'u tamamla, LFA oyna ya da sunulduğu yerde ödüllü reklam izle.",
       "passiveNotOwned": "Bu eşya sende yok.",
       "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla."
@@ -264,39 +264,39 @@
   },
   "registration": {
     "email": {
-      "header": "Yeni hesap oluşturun",
-      "subtitle": "CryptoHighway'da yeni hesabınızı oluşturun.",
-      "placeholder": "E-posta adresiniz",
+      "header": "Yeni hesap oluştur",
+      "subtitle": "CryptoHighway'de yeni hesabını oluştur.",
+      "placeholder": "E-posta adresin",
       "button": "Devam Et",
       "footer": {
         "prefix": "Hesabın var mı? ",
         "link": "Giriş Yap"
       },
       "validation": {
-        "invalid": "Lütfen geçerli bir e-posta adresi girin.",
+        "invalid": "Lütfen geçerli bir e-posta adresi gir.",
         "alreadyExists": "Bu e-posta ile kayıtlı bir hesap zaten var."
       }
     },
     "otp": {
-      "header": "Doğrulama kodunu giriniz",
-      "subtitle": "{{email}} adresinize 4 haneli bir kod gönderdik. Lütfen gelen kutunuzu kontrol edin ve kodu aşağıya girin.",
+      "header": "Doğrulama kodunu gir",
+      "subtitle": "{{email}} adresine 4 haneli bir kod gönderdik. Lütfen gelen kutunu kontrol et ve kodu aşağıya gir.",
       "button": "Kodu Doğrula",
       "resend": "Tekrar Gönder",
-      "resendText": "Kodu almadınız mı? ",
+      "resendText": "Kodu almadın mı? ",
       "resendedText": "Kod gönderildi!",
       "verifying": "Doğrulanıyor..."
     },
     "name": {
-      "header": "Yeni hesap oluşturun",
-      "placeholder": "Adınızı yazın...",
+      "header": "Yeni hesap oluştur",
+      "placeholder": "Adını yaz...",
       "button": "Devam Et",
       "validation": {
         "minLength": "Ad en az 2 karakter olmalıdır."
       }
     },
     "username": {
-      "header": "Kullanıcı adınızı belirleyin",
-      "subtitle": "Profiliniz için benzersiz bir kullanıcı adı seçin.",
+      "header": "Kullanıcı adını belirle",
+      "subtitle": "Profilin için benzersiz bir kullanıcı adı seç.",
       "placeholder": "Kullanıcı adı",
       "button": "Devam Et",
       "validation": {
@@ -308,14 +308,14 @@
       }
     },
     "password": {
-      "header": "Şifrenizi belirleyin",
-      "placeholder": "Yeni Şifreniz",
-      "placeHolderAgain": "Yeni Şifreniz (Tekrardan)",
+      "header": "Şifreni belirle",
+      "placeholder": "Yeni Şifren",
+      "placeHolderAgain": "Yeni Şifren (Tekrar)",
       "button": "Şifremi Oluştur",
       "suggestions": {
         "title": "Öneriler",
-        "validation": "Şifrenizde sayılar, yazılar ve semboller karışık olsun.",
-        "security": "Doğum tarihi, isim-soyisim gibi verileri kullanmamanızı tavsiye ederiz."
+        "validation": "Şifrende sayılar, harfler ve semboller karışık olsun.",
+        "security": "Doğum tarihi, ad-soyad gibi bilgileri kullanmamanı öneririz."
       }
     },
     "avatar": {
@@ -356,23 +356,23 @@
       "bid": "Teklif/Satış",
       "buy": "Satın Al",
       "ownerTag": "Sahibi",
-      "notePlaceholder": "Satıcı için kısa bir not ekleyin (isteğe bağlı).",
+      "notePlaceholder": "Satıcı için kısa bir not ekle (isteğe bağlı).",
       "purchaseSuccess": "Öge başarıyla satın alındı!",
       "bidSuccessTitle": "Teklif gönderildi",
-      "bidSuccessMessage": "{{item}} için {{price}} {{currency}} tutarındaki Teklif işleminiz gönderildi.",
+      "bidSuccessMessage": "{{item}} için {{price}} {{currency}} tutarındaki Teklif işlemin gönderildi.",
       "bidAlreadyPlacedTitle": "Teklif zaten var",
-      "bidAlreadyPlacedMessage": "Bu öge için zaten aktif bir Teklif işleminiz var.",
+      "bidAlreadyPlacedMessage": "Bu öge için zaten aktif bir Teklif işlemin var.",
       "bidTooHighTitle": "Teklif çok yüksek",
-      "bidTooHighMessage": "Teklif miktarınız öge fiyatından ({{price}} {{currency}}) yüksek olamaz.",
+      "bidTooHighMessage": "Teklif miktarın öge fiyatından ({{price}} {{currency}}) yüksek olamaz.",
       "bidInsufficientFundsTitle": "Yetersiz bakiye",
-      "bidInsufficientFundsMessage": "Yeterli bakiyeniz yok. Bakiye: {{balance}} {{currency}}. Teklif: {{price}} {{currency}}.",
+      "bidInsufficientFundsMessage": "Yeterli bakiyen yok. Bakiye: {{balance}} {{currency}}. Teklif: {{price}} {{currency}}.",
       "deleteListingTitle": "İlanı sil?",
-      "deleteListingDescription": "Bu işlem ilanınızı pazardan kaldıracaktır. Bu işlem geri alınamaz.",
+      "deleteListingDescription": "Bu işlem ilanını pazardan kaldıracak. Bu işlem geri alınamaz.",
       "deleteListingCancel": "İptal",
       "deleteListingConfirm": "Sil",
       "insufficientFundsTitle": "Yetersiz Bakiye",
-      "insufficientFundsMessage": "Bu ögeyi satın almak için yeterli bakiyeniz yok.",
-      "insufficientFundsBalance": "Bakiyeniz: {{balance}} {{currency}}",
+      "insufficientFundsMessage": "Bu ögeyi satın almak için yeterli bakiyen yok.",
+      "insufficientFundsBalance": "Bakiyen: {{balance}} {{currency}}",
       "insufficientFundsPrice": "Öge fiyatı: {{price}} {{currency}}"
     },
     "gasless": "Gasless",
@@ -469,15 +469,15 @@
     "noTradingPairs": "Mevcut işlem çifti yok"
   },
   "linkSolanaWallet": {
-    "title": "Solana cüzdanınızı bağlayın",
-    "subtitle": "Varlıklarınızı yönetmek ve trade yapmak için bir cüzdan bağlayın.",
+    "title": "Solana cüzdanını bağla",
+    "subtitle": "Varlıklarını yönetmek ve trade yapmak için bir cüzdan bağla.",
     "button": "Solana Cüzdanını Bağla"
   },
   "inventory": {
     "title": "Envanter",
     "empty": {
-      "title": "Envanterinizde öge yok",
-      "description": "Henüz öge yok.\nTrade yapmaya başlamak için pazara göz atın."
+      "title": "Envanterinde öge yok",
+      "description": "Henüz öge yok.\nTrade yapmaya başlamak için pazara göz at."
     }
   },
   "openMerchant": {
@@ -485,7 +485,7 @@
     "price": "Fiyat",
     "quantity": "Miktar",
     "total": "Toplam",
-    "notePlaceholder": "Alıcılar için not ekleyin (isteğe bağlı)",
+    "notePlaceholder": "Alıcılar için not ekle (isteğe bağlı)",
     "cancel": "İptal",
     "listForSale": "Satışa Çıkar",
     "available": "Mevcut: {{count}}",
@@ -503,8 +503,8 @@
     "errors": {
       "selectPair": "Lütfen önce bir işlem çifti seç",
       "enterQuantity": "Lütfen bir miktar gir",
-      "validLimitPrice": "Lütfen geçerli bir limit fiyatı belirleyin",
-      "setExpiry": "Lütfen emir bitiş süresini belirleyin",
+      "validLimitPrice": "Lütfen geçerli bir limit fiyatı belirle",
+      "setExpiry": "Lütfen emir bitiş süresini belirle",
       "limitOrderFailed": "Limit emri oluşturulamadı"
     },
     "limitOrderCreated": "Limit emri oluşturuldu: {{side}} {{quantity}} {{name}} @ {{price}} · son: {{expiry}}",
@@ -523,7 +523,7 @@
   "caravan": {
     "header": {
       "title": "Kervan",
-      "subtitle": "Bakiyenizi yükleyin veya sınırlı süreli ürünleri kaçırmayın."
+      "subtitle": "Bakiyeni yükle veya sınırlı süreli ürünleri kaçırma."
     },
     "tab": {
       "premium": "Premium",
@@ -603,7 +603,7 @@
       "dialog": {
         "title": "Kar Hasatı",
         "message": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
-        "noProfit": "Açık pozisyonlarınızın mevcut fiyatlarda hasat edilecek karı yok.",
+        "noProfit": "Açık pozisyonlarının mevcut fiyatlarda hasat edilecek kârı yok.",
         "freeHarvest": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcretsiz. Devam edilsin mi?",
         "confirm": "Onayla",
         "close": "Kapat",
@@ -617,15 +617,15 @@
     "empty": {
       "positions": {
         "title": "Açık Pozisyon Yok",
-        "description": "Henüz aktif bir pozisyonunuz yok.\nBurada görmek için trade yapmaya başlayın."
+        "description": "Henüz aktif bir pozisyonun yok.\nBurada görmek için trade yapmaya başla."
       },
       "orders": {
         "title": "Bekleyen Emir Yok",
-        "description": "Henüz bekleyen bir emriniz yok.\nBaşlamak için bir emir verin."
+        "description": "Henüz bekleyen bir emrin yok.\nBaşlamak için bir emir ver."
       },
       "trades": {
         "title": "Trade Geçmişi Yok",
-        "description": "Tamamlanan trade işlemleriniz burada görünecek."
+        "description": "Tamamlanan trade işlemlerin burada görünecek."
       },
       "error": "Yüklenemedi. Tekrar denemek için dokun.",
       "noData": {
@@ -636,8 +636,8 @@
     "action": {
       "topUp": "Yükle",
       "insufficientUsdTitle": "Yetersiz SANAL $",
-      "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinizde {{balance}} GOLD var.",
-      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyeniz yetersiz. Elinizde sanal {{balance}} var. Sanal $ satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
+      "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinde {{balance}} GOLD var.",
+      "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyen yetersiz. Elinde sanal {{balance}} var. Sanal $ satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
       "harvestMessage": "{{harvested}} pozisyon için sanal {{profit}} kâr hasatı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
       "harvestPrompt": "Açık pozisyonlar şimdi hasat edilsin mi?",
       "noProfits": "Hasat edilecek kâr yok."
@@ -679,7 +679,7 @@
   "profileScreen": {
     "wallet": {
       "title": "Cüzdan",
-      "description": "Cüzdan bilgileriniz burada görüntülenecek."
+      "description": "Cüzdan bilgilerin burada görünecek."
     },
     "sales": {
       "title": "Satış Geçmişi",
@@ -695,19 +695,19 @@
       "title": "Envanter",
       "empty": "Henüz öge yok.",
       "seeAll": "Tümünü gör",
-      "empty_state": "Envanteriniz boş.",
-      "empty_description": "Koleksiyonunuzu genişletmek ve avantajlar elde etmek için Terminal'den ilk ögenizi satın alın."
+      "empty_state": "Envanterin boş.",
+      "empty_description": "Koleksiyonunu genişletmek ve avantaj elde etmek için Terminal'den ilk ögeni satın al."
     },
     "friends": {
       "title": "Arkadaşlar",
       "emptyTitle": "Henüz arkadaş yok",
-      "emptyDescription": "Eşleşme bonusları kazanmak için karşılaştığınız oyuncuları ekleyin.",
+      "emptyDescription": "Eşleşme bonusları kazanmak için karşılaştığın oyuncuları ekle.",
       "seeAll": "Tümünü gör"
     },
     "notifications": {
       "title": "Bildirimler",
       "emptyTitle": "Henüz bildirim yok",
-      "emptyDescription": "Herhangi bir bildirim olduğunda burada göreceksiniz",
+      "emptyDescription": "Bir bildirim olduğunda burada göreceksin",
       "seeAll": "Tümünü gör"
     }
   },
@@ -717,24 +717,24 @@
       "requests": "İstekler"
     },
     "empty": {
-      "friends": "Henüz arkadaş yok. Tanıştığınız oyuncuları ekleyerek eşleşme bonusları kazanın.",
+      "friends": "Henüz arkadaş yok. Tanıştığın oyuncuları ekleyerek eşleşme bonusları kazan.",
       "requests": "Henüz arkadaşlık isteği yok."
     },
     "deleteDialog": {
       "title": "Arkadaşı Sil",
-      "message": "Bu arkadaşı silmek istediğinize emin misiniz?",
+      "message": "Bu arkadaşı silmek istediğine emin misin?",
       "cancel": "İptal",
       "delete": "Sil"
     },
     "acceptDialog": {
       "title": "İsteği Kabul Et",
-      "message": "Bu isteği kabul etmek istediğinize emin misiniz?",
+      "message": "Bu isteği kabul etmek istediğine emin misin?",
       "accept": "Kabul Et",
       "cancel": "İptal"
     },
     "rejectDialog": {
       "title": "İsteği Reddet",
-      "message": "Bu isteği reddetmek istediğinize emin misiniz?",
+      "message": "Bu isteği reddetmek istediğine emin misin?",
       "reject": "Reddet",
       "cancel": "İptal"
     }
@@ -779,7 +779,7 @@
       "languageEnglish": "İngilizce",
       "languageTurkish": "Türkçe",
       "languageSheetTitle": "Dil Seçimi",
-      "languageSheetMessage": "Uygulama dilini seçin."
+      "languageSheetMessage": "Uygulama dilini seç."
     },
     "feedback": {
       "title": "Geri Bildirim",
@@ -835,7 +835,7 @@
   },
   "lockScreen": {
     "updateRequired": "Güncelleme Gerekli",
-    "updateSubtitle": "Uygulama sürümünüz ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelleyin.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
+    "updateSubtitle": "Uygulama sürümün ({{currentVersion}}) güncel değil. Devam etmek için lütfen {{minVersion}} veya daha yeni bir sürüme güncelle.\n\nMevcut sürüm: {{currentVersion}}\nGerekli minimum sürüm: {{minVersion}}",
     "updateButton": "Şimdi Güncelle",
     "modules": {
       "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
@@ -850,7 +850,7 @@
   },
   "deleteAccount": {
     "title": "Hesabı Sil",
-    "message": "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "message": "Hesabını silmek istediğinden emin misin? Bu işlem geri alınamaz.",
     "cancel": "İptal",
     "confirm": "Sil",
     "failed": "Hesap şu an silinemedi. Hiçbir şey kaldırılmadı. Daha sonra yeniden dene."
@@ -863,7 +863,7 @@
     "ltpi": "LTPI",
     "empty": {
       "title": "Sinyal Pozisyonu Yok",
-      "description": "Henüz herhangi bir sinyal pozisyonunuz yok."
+      "description": "Henüz bir sinyal pozisyonun yok."
     },
     "tabs": {
       "current": "Güncel",
@@ -879,7 +879,7 @@
     "execute": {
       "button": "Uygula",
       "confirmTitle": "Sinyali Uygula",
-      "confirmMessage": "Bu işlem pozisyonlarınızı en son sinyale göre yeniden dengeleyecektir. Devam etmek istiyor musunuz?",
+      "confirmMessage": "Bu işlem pozisyonlarını en son sinyale göre yeniden dengeleyecek. Devam etmek istiyor musun?",
       "confirmButton": "Uygula",
       "cannotExecute": "Şu anda uygulanamaz",
       "appliedFirstTime": "Sinyaller uygulandı!",
@@ -945,7 +945,7 @@
     },
     "settings": {
       "title": "LFA Görünürlük Ayarları",
-      "subtitle": "LFA bar'ının hangi sayfalarda görüneceğini seçin"
+      "subtitle": "LFA bar'ının hangi sayfalarda görüneceğini seç"
     },
     "sections": {
       "visibility": "Görünüm Modu",
@@ -1188,11 +1188,11 @@
     "hide": "Gizle",
     "show": "Göster",
     "itemCount": "{{count}} adet",
-    "ownedItems": "Sahip Olduğunuz Item'ler",
+    "ownedItems": "Ögelerin",
     "noItems": "Henüz item yok",
     "barbell": {
       "notActive": "Barbell Strategy aktif değil",
-      "disableConfirm": "Barbell Strategy'yi kapatmak açık market pozisyonlarınızı otomatik kapatacaktır. Devam etmek istiyor musunuz?",
+      "disableConfirm": "Barbell Strategy'yi kapatmak açık market pozisyonlarını otomatik kapatacak. Devam etmek istiyor musun?",
       "whatTitle": "Barbell Strategy nedir?",
       "whyTitle": "CryptoHighway bunu neden kullanıyor?",
       "howTitle": "Nasıl çalışır?",
@@ -1239,13 +1239,13 @@
   },
   "changepassword": {
     "title": "Şifre Değiştir",
-    "subtitle": "Mevcut şifrenizi girin ve yeni bir şifre seçin.",
+    "subtitle": "Mevcut şifreni gir ve yeni bir şifre seç.",
     "old_password": "Mevcut Şifre",
     "new_password": "Yeni Şifre",
     "confirm_password": "Yeni Şifreyi Onayla",
     "button_update": "Şifre Değiştir",
     "success_title": "Şifre Değiştirildi",
-    "success_message": "Şifreniz başarıyla güncellendi. Lütfen yeni şifrenizle tekrar giriş yapın.",
+    "success_message": "Şifren başarıyla güncellendi. Lütfen yeni şifrenle tekrar giriş yap.",
     "validation": {
       "required_old_password": "Mevcut şifre gerekli",
       "required_password": "Yeni şifre gerekli",
@@ -1254,13 +1254,13 @@
       "password_lowercase": "Şifre en az bir küçük harf içermelidir",
       "password_number": "Şifre en az bir rakam içermelidir",
       "password_special": "Şifre en az bir özel karakter içermelidir",
-      "required_password_confirm": "Şifrenizi onaylayın",
+      "required_password_confirm": "Şifreni onayla",
       "password_mismatch": "Şifreler eşleşmiyor",
-      "wrong_old_password": "Mevcut şifrenizi yanlış girdiniz"
+      "wrong_old_password": "Mevcut şifreni yanlış girdin"
     },
     "auth": {
       "user_not_found": "Kullanıcı oturumu bulunamadı",
-      "requires_recent_login": "Güvenlik nedenleriyle, lütfen şifrenizi değiştirmeden önce çıkış yapın ve tekrar giriş yapın."
+      "requires_recent_login": "Güvenlik nedeniyle lütfen şifreni değiştirmeden önce çıkış yap ve tekrar giriş yap."
     },
     "common": {
       "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar dene."
@@ -1490,9 +1490,9 @@
     "cancel": "İptal",
     "goBack": "Geri Dön",
     "closePosition": "Pozisyonu Kapat",
-    "closePositionConfirm": "Bu pozisyonu kapatmak istediğinizden emin misiniz?",
+    "closePositionConfirm": "Bu pozisyonu kapatmak istediğinden emin misin?",
     "cancelOrder": "Emri İptal Et",
-    "cancelOrderConfirm": "Bu emri iptal etmek istediğinizden emin misiniz?",
+    "cancelOrderConfirm": "Bu emri iptal etmek istediğinden emin misin?",
     "netValue": "Net Değer",
     "estimatedLiqPrice": "Tahmini Lik. Fiyatı",
     "closedAt": "Kapanış Zamanı",
@@ -1618,7 +1618,7 @@
   },
   "leverageWarning": {
     "title": "Kaldıraçlı İşlem Uyarısı",
-    "line1": "• Signal sayfasındaki analizler dışında hareket ediyorsunuz",
+    "line1": "• Signal sayfasındaki analizler dışında hareket ediyorsun",
     "line2": "• Bu bir oyun deneyimidir, gerçek borsa değildir",
     "line3": "• İstatistikler Binance API'den çekilmektedir",
     "dontShow": "30 gün boyunca gösterme",
@@ -1657,7 +1657,7 @@
     "marketPrice": "Piyasa Fiyatı",
     "openLong": "Long Aç",
     "openShort": "Short Aç",
-    "insufficientGoldMessage": "Bu pozisyonu {{leverage}}x kaldıraçla açmak için {{required}} GOLD gerekiyor.\n\nElinizde: {{current}} GOLD\nEksik: {{missing}} GOLD"
+    "insufficientGoldMessage": "Bu pozisyonu {{leverage}}x kaldıraçla açmak için {{required}} GOLD gerekiyor.\n\nElinde: {{current}} GOLD\nEksik: {{missing}} GOLD"
   },
   "coinCard": {
     "volume": "Hacim: {{value}}"
