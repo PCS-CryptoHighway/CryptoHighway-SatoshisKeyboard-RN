@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-deneme-246 — Blok 246 (T2 RN): uyanış KAYDI kapı kararından ayrılır + açılışta bitiş garantisi (dal `sk-rn-deneme-246` ← RN sk 9a504742, worktree `RN-deneme-246`, `node_modules` APFS klonu `RN-capa-205`; Opus 5.5; iOS ikizi Blok 245; plan `IOS-RN-TRIAL-MIMARI-NOTU.md` §5 §7.1 §9) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm (9a504742):** `hesapKaydi.vurusYaz`/`tamamlaYaz` önbellek `bilinmiyor` iken çıkıyor; `YAYINDA = false` ⇒ önbellek hiç dolmaz ⇒ `POST /sk/onboarding/beat` ve `/complete` hiç gitmez ⇒ Server denemeyi başlatamaz (`completedAt` yok). Ek bulgu: RN'de `hesapKaydi.yukle` **hiçbir yerden çağrılmıyor** (iOS'ta `AppCoordinator.startPrefetchingData`).
+- **(1) ✓ 🔴 kapılar:** `__tests__/sk-uyanis/kayit-yazim.test.ts` 15 test — K1 beat/complete gider (✕) · K2 oturum yok → 0 (✕) · K3 kapı kararı aynı (tabanda ✓, değişmemeli) · K4 açılış garantisi tek complete (✕) · App.tsx çağrısı (✕). Taban: **11 ✕ / 4 ✓**.
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
