@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52 · 354 KARAR 114 b; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52 · 354 KARAR 114 b · onay 57; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -280,8 +280,11 @@ M = [
     ("M161 EN count ≥ 2 gövdesi sapar (değişmez satır)", LE,
      "close all {{count}} open positions at current market prices.", "close all {{count}} open positions at market prices."),
     ("M162 TR count = 1 iyelik düşer («tüm»süz, yalnız çivi)", LO, "açık pozisyonunu güncel", "açık pozisyonu güncel"),
-    ("M163 defter 354 satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
-     "realizeSheet.explanationOne\t\"Bu işlem, {{count}} açık pozisyonunu", "realizeSheet.explanationOne\t\"Bu işlem, {{count}} açık pozisyonu"),
+    # Onay 57: defter 354 boşaldı → M163 boş-defter kuralına (onaylı satır geri yazılır); M162 yalnız ONAY_354 çivisi yakalar.
+    ("M163 onaylı 354 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# E12 ONAY_354'te bayt bayt çivili (ters kural: defter dışında, tabloda aynı bayt). Defter 0 veri satırı.\n",
+     "# E12 ONAY_354'te bayt bayt çivili (ters kural: defter dışında, tabloda aynı bayt). Defter 0 veri satırı.\n"
+     "realizeSheet.explanationOne\t\"Bu işlem, {{count}} açık pozisyonunu güncel piyasa fiyatından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.\"\n"),
     ("M164 RealizeSheet count = 1 dalı kayar (tek pozisyon explanationOther okur)",
      "src/screens/TerminalScreen/Contents/CryptoContent/components/RealizeSheet/index.tsx",
      "{openCount === 1", "{openCount === 0"),

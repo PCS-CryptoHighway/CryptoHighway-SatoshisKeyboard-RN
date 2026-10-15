@@ -148,7 +148,7 @@ M159 TR count ≥ 2 «tüm {{count}} … pozisyonu»na döner: öldü (nobet=1)
 M160 TR count ≥ 2 «tamamını»na döner (düğme sözünden ayrılır): öldü (nobet=1)
 M161 EN count ≥ 2 gövdesi sapar (değişmez satır): öldü (nobet=1)
 M162 TR count = 1 iyelik düşer («tüm»süz, yalnız çivi): öldü (nobet=1)
-M163 defter 354 satırı tablodan sapar: öldü (nobet=1)
+M163 onaylı 354 satırı deftere geri yazılır: öldü (nobet=1)
 M164 RealizeSheet count = 1 dalı kayar (tek pozisyon explanationOther okur): öldü (nobet=1)
 
 TUTTU 152/152 · geçersiz 0

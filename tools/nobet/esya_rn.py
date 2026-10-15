@@ -577,7 +577,8 @@ for (c, k), v in sorted(list(tablo.items()) + [((c2, "EN " + k2), v2) for (c2, k
 # yazılmaz (RealizeSheet `openCount === 1` → `explanationOne`). EN one "your {{count}} open position", other "all {{count}} open
 # positions" (değişmez); TR one «{{count}} açık pozisyonunu», other «{{count}} açık pozisyonun tümünü» (düğme «Tümünü Kapat» sözü;
 # «tüm {{count}} … pozisyonu» · «tamamını» 0; KARAR 104 c «kapat» korunur). Çizilmiş sheet: __tests__/realize-sheet/tekPozisyon.test.tsx.
-REALIZE_354_TR = {
+# Onay 57 (DENETIM-TR-ONAY-57-2026-10-16 §A.3 #12–#13, başka göz): 2/2 ONAY → defter 354 boşaldı; onaylı TR metin burada bayt bayt çivili.
+ONAY_354 = {
     "realizeSheet.explanationOne":
         "Bu işlem, {{count}} açık pozisyonunu güncel piyasa fiyatından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.",
     "realizeSheet.explanationOther":
@@ -601,9 +602,9 @@ if ALL_TEK.search(_one_en):
 for k in sorted(a for a in _loc_tr if a.startswith("realizeSheet.explanation")):
     if TUM_SAYI.search(_loc_tr[k]):
         kirmizi.append(f"E12 {_TR}: {k} «{TUM_SAYI.search(_loc_tr[k]).group(0)}» (KARAR 114 b: «{{{{count}}}} açık pozisyonun tümünü»)")
-for k, beklenen in sorted(REALIZE_354_TR.items()):
+for k, beklenen in sorted(ONAY_354.items()):
     if _loc_tr.get(k) != beklenen:
-        kirmizi.append(f"E12 {_TR}: {k} «{_loc_tr.get(k)}» ≠ KARAR 114 b metni (bayt bayt)")
+        kirmizi.append(f"E12 {_TR}: {k} «{_loc_tr.get(k)}» ≠ onay 57 metni (KARAR 114 b; onaylı satır bayt bayt çivili)")
 for k, beklenen in sorted(REALIZE_354_EN.items()):
     if _loc_en.get(k) != beklenen:
         kirmizi.append(f"E12 EN locales/en.json: {k} «{_loc_en.get(k)}» ≠ KARAR 114 b metni (bayt bayt)")
@@ -716,4 +717,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
              f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır · "
-             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi {len(ONAY_341)} · defter 341 {len(BEKLENEN_341)} satır · E10 onay 48 çivi {len(ONAY_343)} · defter 343 {len(BEKLENEN_343)} satır · E11 onay 52 çivi {len(ONAY_350) + len(ONAY_350_EN)} · E12 Realize All count = 1 «tüm»/all 0 · çivi {len(REALIZE_354_TR) + len(REALIZE_354_EN)} · defter 354 {len(BEKLENEN_354)} satır")
+             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi {len(ONAY_341)} · defter 341 {len(BEKLENEN_341)} satır · E10 onay 48 çivi {len(ONAY_343)} · defter 343 {len(BEKLENEN_343)} satır · E11 onay 52 çivi {len(ONAY_350) + len(ONAY_350_EN)} · E12 Realize All count = 1 «tüm»/all 0 · onay 57 çivi {len(ONAY_354)} + EN {len(REALIZE_354_EN)} · defter 354 {len(BEKLENEN_354)} satır")
