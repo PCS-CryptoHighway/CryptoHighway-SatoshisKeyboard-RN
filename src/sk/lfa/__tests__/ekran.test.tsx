@@ -287,6 +287,10 @@ describe('LFA Badge — sunucu passiveName (Server Blok 304 · KARAR 105)', () =
     mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {}, passiveName: 'Ultimate Master' });
     mockDurum.esyalar = [SAHIP[0]];
     expect(metinler(await ciz(<AccountInfo />))).toContain('ASLEEP');
+    // AccountInfo listesinde pasif yok → toast adı yalnız sunucunun passiveName'inden
+    expect(mockAc.mock.calls[0][1]).toMatchObject({
+      message: "Your badge passive Ultimate Master is asleep: you don't own it. It wakes when you do.",
+    });
   });
 });
 

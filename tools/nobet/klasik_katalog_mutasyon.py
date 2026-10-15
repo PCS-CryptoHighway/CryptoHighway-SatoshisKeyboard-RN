@@ -5,7 +5,8 @@ Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mu
 YAŞADI. C* kontrolleri eşdeğer değişikliktir: hepsi YEŞİL kalmalı. Dosya her durumda geri yazılır.
 Koşu sürerken bu dosyalar düzenlenmez.
   `nobet` = `tools/nobet/klasik_katalog.py` (Server kökü `SK_SUNUCU_KOK` — Blok 300 ağacı)
-  `jest`  = `src/sk/lfa/__tests__` + `src/store/LFA/__tests__/ekran.test.tsx`
+  `jest`  = `src/sk/lfa/__tests__` + `src/store/LFA/__tests__/ekran.test.tsx` + `__tests__/truemind-ekipman`
+  (M19–M23: N9 rozet pasif adı, Server Blok 304 `passiveName`; `SK_SUNUCU_KOK` = Server-rozet-304)
 N7 (Server game DTO `level`) Server ağacında durur; bu depodan mutasyonla sınanmaz (Server
 `tools/nobet/lfa_seviye_300_mutasyon.py` 11/11 ölçer). Ölçüm dışı: Server deposu.
 """
@@ -20,11 +21,15 @@ DON = "src/screens/LfaEquipmentScreen/index.tsx"
 SLA = "src/components/LFA/SlashFX.tsx"
 SAB = "src/constants/items.ts"
 SRV = "src/services/inventory/inventory.service.ts"
+ROZ = "src/sk/lfa/rozetPasif.ts"
+UYK = "src/sk/lfa/usePasifUykuBildirimi.ts"
+AKT = "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx"
 VEK = "src/sk/lfa/__tests__/__vektor__/sunucu-katalog.json"
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
     "nobet": ["python3", "tools/nobet/klasik_katalog.py"],
-    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/lfa/__tests__", "src/store/LFA/__tests__/ekran.test.tsx"],
+    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/lfa/__tests__", "src/store/LFA/__tests__/ekran.test.tsx",
+             "__tests__/truemind-ekipman"],
 }
 NJ = ("nobet", "jest")
 N = ("nobet",)
@@ -85,6 +90,21 @@ M = [
     ("M18 Equipment set listesi sabit üçlüye döner", DON,
      "              {kartlar.map(kart => {",
      "              {kartlar.filter(k => ['FIRE_MASTER', 'APS_MASTER', 'OMEGATSU_MASTER'].includes(k.itemCode)).map(kart => {", J),
+    ("M19 pasifAdi sırası ters (liste adı passiveName'den önce)", ROZ,
+     "  if (typeof r.passiveName === 'string' && r.passiveName.trim() !== '') return r.passiveName;\n  return typeof ad === 'string' && ad.trim() !== '' ? ad : null;",
+     "  if (typeof ad === 'string' && ad.trim() !== '') return ad;\n  return typeof r.passiveName === 'string' && r.passiveName.trim() !== '' ? r.passiveName : null;", NJ),
+    ("M20 pasif satırı passiveName'i atlar", ROZ,
+     "  const parcalar = [esyaAdi(r.itemCode, pasifAdi(r, ad))];",
+     "  const parcalar = [esyaAdi(r.itemCode, ad)];", NJ),
+    ("M21 uyku toast'ı passiveName'i atlar", UYK,
+     "{ item: esyaAdi(rozet.itemCode, pasifAdi(rozet, ad)) }",
+     "{ item: esyaAdi(rozet.itemCode, ad) }", NJ),
+    ("M22 LFA Badge sabit rozet adına döner", DON,
+     "?? t('lfa.equipment.badgeTitle') // KARAR 105",
+     "?? t('lfa.equipment.defaultBadgeName') // KARAR 105", NJ),
+    ("M23 Activity rozet kartı passiveName'i atlar", AKT,
+     "{aktif.itemCode ? pasifAdi(aktif) ?? pasifEsyaAdi(",
+     "{aktif.itemCode ? pasifEsyaAdi(", NJ),
     ("C1 kontrol: yorum sözcüğü", KAT,
      "/** Kanal satırı oyuncunun dilinde:", "/** Kanal satırı oyuncunun DİLİNDE:", ()),
     ("C2 kontrol: süs sırası", KAT,

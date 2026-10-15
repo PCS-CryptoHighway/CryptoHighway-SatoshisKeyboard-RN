@@ -17,7 +17,12 @@ taban: {'nobet': 0, 'jest': 0} tsc 0
 ++ M16 kanal satırı dili sabit EN: öldü {'jest': 1}
 ++ M17 Ultimate Gold yüzdesi yerine düz sayı (KARAR 66): öldü {'jest': 1}
 ++ M18 Equipment set listesi sabit üçlüye döner: öldü {'jest': 1}
+++ M19 pasifAdi sırası ters (liste adı passiveName'den önce): öldü {'nobet': 1, 'jest': 1}
+++ M20 pasif satırı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
+++ M21 uyku toast'ı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
+++ M22 LFA Badge sabit rozet adına döner: öldü {'nobet': 1, 'jest': 1}
+++ M23 Activity rozet kartı passiveName'i atlar: öldü {'nobet': 1, 'jest': 1}
 ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'nobet': 0, 'jest': 0}
 ok C2 kontrol: süs sırası: yeşil kaldı {'nobet': 0, 'jest': 0}
 geri alma tabanı: {'nobet': 0, 'jest': 0}
-SONUÇ: öldü 18 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
+SONUÇ: öldü 23 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
