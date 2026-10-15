@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Uyanış KAYDI ≠ KAPI mutasyon koşusu (RN Blok 246, T2; elle koşulur, nöbet değil).
+"""Uyanış KAYDI ≠ KAPI mutasyon koşusu (RN Blok 246, T2 + T2b; elle koşulur, nöbet değil).
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI. C* kontrolleri eşdeğer değişikliktir:
 hepsi YEŞİL kalmalı. Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
-Denetçiler `__tests__/sk-uyanis/kayit-yazim.test.ts` içindeki K1–K4 bloklarıdır
+Denetçiler `__tests__/sk-uyanis/kayit-yazim.test.ts` içindeki K1–K6 bloklarıdır
 (`jest -t`), yani mutant tam olarak sözü geçen kapıyı kırmızıya düşürmelidir.
 Env gerekmez (kardeş depo okumaz).
 """
@@ -23,19 +23,19 @@ def jest(k):
     return ["node_modules/.bin/jest", "--ci", "--silent", TEST, "-t", f"^{k} "]
 
 
-DENETCI = {k: jest(k) for k in ("K1", "K2", "K3", "K4")}
+DENETCI = {k: jest(k) for k in ("K1", "K2", "K3", "K4", "K5", "K6")}
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("V1 vuruş: eski koşul (önbellek bilinmiyor → çık)", KAY,
-     "    if (!api.uid()) return;\n    const d = hesapKaydi.durum();\n",
+     "    if (!yazilir()) return;\n    const d = hesapKaydi.durum();\n",
      "    const d = hesapKaydi.durum();\n    if (d === 'bilinmiyor') return;\n", ("K1",)),
     ("V2 bitiş: eski koşul (bilinmiyor ∨ önbellek yok → çık)", KAY,
-     "    if (!api.uid()) return;\n    if (hesapKaydi.durum() !== 'bilinmiyor' && onbellek) onbellek = { ...onbellek, durum: 'bitti' };\n",
+     "    if (!yazilir()) return;\n    if (hesapKaydi.durum() !== 'bilinmiyor' && onbellek) onbellek = { ...onbellek, durum: 'bitti' };\n",
      "    if (hesapKaydi.durum() === 'bilinmiyor' || !onbellek) return;\n    onbellek = { ...onbellek, durum: 'bitti' };\n", ("K1",)),
     ("V3 vuruş: oturum koşulu kalkar", KAY,
-     "    if (!api.uid()) return;\n    const d = hesapKaydi.durum();\n", "    const d = hesapKaydi.durum();\n", ("K2",)),
+     "    if (!yazilir()) return;\n    const d = hesapKaydi.durum();\n", "    const d = hesapKaydi.durum();\n", ("K2",)),
     ("V4 bitiş: oturum koşulu kalkar", KAY,
-     "    if (!api.uid()) return;\n    if (hesapKaydi.durum() !== 'bilinmiyor'",
+     "    if (!yazilir()) return;\n    if (hesapKaydi.durum() !== 'bilinmiyor'",
      "    if (hesapKaydi.durum() !== 'bilinmiyor'", ("K2",)),
     ("G1 açılış garantisi çağrısı silinir (acilisKaydi)", KAY,
      "Promise.all([hesapKaydi.yukle(), bitisiGarantile()])", "Promise.all([hesapKaydi.yukle()])", ("K4",)),
@@ -61,6 +61,18 @@ M = [
      "    onbellek = { uid: api.uid() as string, durum: 'bitti' };", ("K3",)),
     ("K4m önbellek başka hesabınkini sayar", KAY,
      "onbellek && u && onbellek.uid === u ? onbellek.durum", "onbellek && u ? onbellek.durum", ("K3",)),
+    # T2b — son vuruş complete'ten önce (K5) · probe yalıtımı (K6)
+    ("B1 garanti beat'i düşer", KAY,
+     "  await api.vurusGonder(SON_VURUS);\n", "", ("K5",)),
+    ("B2 sıra ters: complete beat'ten önce", KAY,
+     "  await api.vurusGonder(SON_VURUS);\n  if (api.uid() !== u) return false;\n  gunluk('complete (açılış garantisi)');\n  await api.tamamlaGonder();\n",
+     "  await api.tamamlaGonder();\n  await api.vurusGonder(SON_VURUS);\n  if (api.uid() !== u) return false;\n  gunluk('complete (açılış garantisi)');\n", ("K5",)),
+    ("B3 beat beklenmez", KAY, "  await api.vurusGonder(SON_VURUS);\n", "  api.vurusGonder(SON_VURUS);\n", ("K5",)),
+    ("B4 beat sonrası oturum denetlenmez", KAY,
+     "  await api.vurusGonder(SON_VURUS);\n  if (api.uid() !== u) return false;\n", "  await api.vurusGonder(SON_VURUS);\n", ("K5",)),
+    ("P1 yazma kuralında probe yok", KAY,
+     "api.uid() != null && uyanisProbu.baslangic() == null", "api.uid() != null", ("K6",)),
+    ("P2 garantide probe yok", KAY, "  if (uyanisProbu.baslangic() != null) return false;\n", "", ("K6",)),
     ("C1 kontrol: yorum sözcüğü", KAY, "Kapının kararı (`kapiAcik`, `YAYINDA`, önbellek anlamı) DEĞİŞMEDİ",
      "Kapının kararı (`kapiAcik` · `YAYINDA` · önbellek anlamı) DEĞİŞMEDİ", ()),
     ("C2 kontrol: kanıt satırı isteğin ardından", KAY,

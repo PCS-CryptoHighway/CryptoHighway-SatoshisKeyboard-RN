@@ -20,7 +20,9 @@
  *   `YAYINDA = false` iken sorgu atılmadığından sunucuya hiç yazılmıyordu.)_
  * AÇILIŞ GARANTİSİ (`bitisiGarantile`, web `ensureOnboardingCompleted` eşi):
  *   oturum ∧ cihaz işareti `sk_uyanis` ⇒ `GET /sk/onboarding`; `completed:false`
- *   ⇒ tek `complete`. Hesap başına süreçte bir kez; kapıyı etkilemez.
+ *   ⇒ son vuruş `arcade-result` (beklenir) + tek `complete` (T2b, web 247 sırası).
+ *   Hesap başına süreçte bir kez; kapıyı etkilemez.
+ * PROBE YALITIMI (T2b, iOS 245): probe açıkken hiçbir kayıt yazılmaz.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as api from './istemci';
@@ -60,6 +62,13 @@ export const uyanisProbu = {
 };
 
 // ── Hesap kaydı ─────────────────────────────────────────────────────────────
+/**
+ * Kayıt yazılır mı (iOS 245 `SKUyanisKayitKurali.yazilir`): oturum var VE probe
+ * değil. Probe bir YALITIMDIR — oturum kalmış olsa da sunucuya atlanmış vuruş
+ * ya da bitiş yazmaz (T2b). `YAYINDA` girdisi YOK.
+ */
+const yazilir = (): boolean => api.uid() != null && uyanisProbu.baslangic() == null;
+
 export const hesapKaydi = {
   durum: (): HesapDurumu => {
     const u = api.uid();
@@ -78,9 +87,9 @@ export const hesapKaydi = {
     onbellek = { uid: u, durum: hesapDurumu(cevap) };
   },
 
-  /** Her vuruşa girişte; sunucu monotondur. Yazma koşulu oturum (kapı değil). */
+  /** Her vuruşa girişte; sunucu monotondur. Yazma koşulu oturum ∧ probe değil (kapı değil). */
   vurusYaz: (v: SkVurus) => {
-    if (!api.uid()) return;
+    if (!yazilir()) return;
     const d = hesapKaydi.durum();
     if (d === 'yok' && onbellek) onbellek = { ...onbellek, durum: 'basladi' };
     gunluk(`beat ${v}`);
@@ -89,7 +98,7 @@ export const hesapKaydi = {
 
   /** Bitiş; `complete` idempotent. Önbellek yalnız biliniyorsa `bitti` olur. */
   tamamlaYaz: () => {
-    if (!api.uid()) return;
+    if (!yazilir()) return;
     if (hesapKaydi.durum() !== 'bilinmiyor' && onbellek) onbellek = { ...onbellek, durum: 'bitti' };
     gunluk('complete');
     api.tamamlaGonder();
@@ -104,6 +113,9 @@ export const hesapKaydi = {
 // ── Açılış garantisi ─────────────────────────────────────────────────────────
 let garantiUid: string | null = null;
 
+/** Uyanışın son vuruşu (web 247 `LAST_BEAT`); garanti complete'ten önce yazar. */
+export const SON_VURUS: SkVurus = 'arcade-result';
+
 /**
  * Açılışta (`acilisKaydi`): bu cihaz uyanışı bitirdi ama sunucu bitmedi diyorsa
  * (bitiş kaybolmuş, iOS h.52) bitişi BİR KEZ yeniden yollar. `YAYINDA`dan
@@ -113,10 +125,18 @@ let garantiUid: string | null = null;
 export const bitisiGarantile = async (): Promise<boolean> => {
   const u = api.uid();
   if (!u || garantiUid === u) return false;
+  if (uyanisProbu.baslangic() != null) return false;
   if (!(await cihazBitti())) return false;
   garantiUid = u;
   const r = await api.onboardingOku();
   if (api.uid() !== u || r.hata || r.veri?.completed !== false) return false;
+  // T2b (web 247 sırası): bu yamadan önce bitiren hesabın beat satırı yok →
+  // complete 409 ONBOARDING_NOT_STARTED. Son vuruş önce yazılır ve BEKLENİR;
+  // Server monoton (daha ileri bir beat varsa korunur). Cevabı okunmaz: düştüyse
+  // complete de aynı biçimde düşer ve bir sonraki açılışta yeniden denenir.
+  gunluk(`beat ${SON_VURUS} (açılış garantisi)`);
+  await api.vurusGonder(SON_VURUS);
+  if (api.uid() !== u) return false;
   gunluk('complete (açılış garantisi)');
   await api.tamamlaGonder();
   return true;
