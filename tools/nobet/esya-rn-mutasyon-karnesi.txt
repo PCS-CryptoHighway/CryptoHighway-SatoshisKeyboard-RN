@@ -65,7 +65,13 @@ M73 genel hata anahtarı katalogda olmayan ada döner: öldü (nobet=1)
 M74 ekrana katalogsuz yeni anahtar girer: öldü (nobet=1)
 M75 item_stats TR anahtarı EN'den ayrılır: öldü (nobet=1)
 M77 onaylı düğme adı tek başına Reforge olur: öldü (nobet=1)
+M78 EN item_stats Server anahtarı silinir: öldü (nobet=1)
+M79 TR item_stats Server anahtarı silinir: öldü (nobet=1)
+M80 TR item_stats İngilizce kalır: öldü (nobet=1)
+M81 Server blueprint okunamaz (ÖLÇÜLEMEDİ): öldü (nobet=1)
+M82 defter ek 10 satırı onaysız silinir: öldü (nobet=1)
+M83 TR değer defterden ayrılır: öldü (nobet=1)
 M65 tireli eş-seviye döner (rehber, dil-ustune satırı): öldü (nobet=1)
 
-TUTTU 68/68 · geçersiz 0
+TUTTU 74/74 · geçersiz 0
 ağaç: temiz

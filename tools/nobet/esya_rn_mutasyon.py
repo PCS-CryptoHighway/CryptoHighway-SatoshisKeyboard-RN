@@ -119,6 +119,14 @@ M = [
     ("M74 ekrana katalogsuz yeni anahtar girer", RST, "t('refinement.level', 'Level')", "t('refinement.levelX', 'Level')"),
     ("M75 item_stats TR anahtarı EN'den ayrılır", LO, "\"mugetsu_multiplier\": \"Mugetsu Çarpanı\"", "\"mugetsu_multiplierX\": \"Mugetsu Çarpanı\""),
     ("M77 onaylı düğme adı tek başına Reforge olur", LO, "\"refineBtn\": \"Quantum Reforge\"", "\"refineBtn\": \"Reforge\""),
+    # Ek 10 · E6 ek 9 (onay 23 §D-1): item_stats ⊇ Server translationKey
+    ("M78 EN item_stats Server anahtarı silinir", LE, "\"omegatsu_multiplier\": \"Omegatsu Multiplier\"", "\"omegatsu_multiplierX\": \"Omegatsu Multiplier\""),
+    ("M79 TR item_stats Server anahtarı silinir", LO, "\"fire_stacks\": \"Fire Yığın Tavanı\"", "\"fire_stacksX\": \"Fire Yığın Tavanı\""),
+    ("M80 TR item_stats İngilizce kalır", LO, "\"combo_damage\": \"Kombo Hasar Bonusu\"", "\"combo_damage\": \"Combo Damage Bonus\""),
+    ("M81 Server blueprint okunamaz (ÖLÇÜLEMEDİ)", "tools/nobet/esya_rn.py", "show\", f\"{_sv['ref']}:src/features/items/item.blueprint.ts\"",
+     "show\", f\"{_sv['ref']}:src/features/items/yok.ts\""),
+    ("M82 defter ek 10 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nitem_stats.refine_cap\t", "\nitem_stats.SILINDI\t"),
+    ("M83 TR değer defterden ayrılır", LO, "\"leverage_multiplier\": \"Kaldıraç\"", "\"leverage_multiplier\": \"Kaldıraç Çarpanı\""),
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
