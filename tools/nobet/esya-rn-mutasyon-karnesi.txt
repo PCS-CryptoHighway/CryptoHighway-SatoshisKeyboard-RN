@@ -142,6 +142,14 @@ M156 EN rehber laser.sub «Masters' yield»e döner: öldü (nobet=1)
 M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz): öldü (nobet=1)
 M135 sefer.empty onaylı metinden sapar: öldü (nobet=1)
 M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat): öldü (nobet=1)
+M157 TR count = 1 gövdesi «tüm 1 … pozisyonu»na döner: öldü (nobet=1)
+M158 EN count = 1 gövdesi "all 1"e döner: öldü (nobet=1)
+M159 TR count ≥ 2 «tüm {{count}} … pozisyonu»na döner: öldü (nobet=1)
+M160 TR count ≥ 2 «tamamını»na döner (düğme sözünden ayrılır): öldü (nobet=1)
+M161 EN count ≥ 2 gövdesi sapar (değişmez satır): öldü (nobet=1)
+M162 TR count = 1 iyelik düşer («tüm»süz, yalnız çivi): öldü (nobet=1)
+M163 defter 354 satırı tablodan sapar: öldü (nobet=1)
+M164 RealizeSheet count = 1 dalı kayar (tek pozisyon explanationOther okur): öldü (nobet=1)
 
-TUTTU 144/144 · geçersiz 0
+TUTTU 152/152 · geçersiz 0
 ağaç: temiz
