@@ -1692,8 +1692,8 @@
     "title": "Tüm Pozisyonları Kapat",
     "openPositions": "Açık Pozisyonlar",
     "unrealizedPnl": "Açık PNL",
-    "explanationOne": "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.",
-    "explanationOther": "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.",
+    "explanationOne": "Bu işlem, {{count}} açık pozisyonunu güncel piyasa fiyatından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.",
+    "explanationOther": "Bu işlem, {{count}} açık pozisyonun tümünü güncel piyasa fiyatlarından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır.",
     "confirm": "Evet, Tümünü Kapat"
   },
   "quest": {

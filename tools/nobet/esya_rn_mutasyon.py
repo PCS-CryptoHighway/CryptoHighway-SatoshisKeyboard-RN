@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52 · 354 KARAR 114 b; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -215,7 +215,7 @@ M = [
      "ediyor: skor, Sanal $", "ediyor: score, Sanal $"),
     # Blok 334 · E8 (KARAR 110 c realize = sonuçlanmış · 104; onay 40 D-3): «gerçekleş» yalnız adlı istisnada.
     ("M128 realize açıklaması «Gerçekleşen kâr»a döner", LO,
-     "fiyatından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr", "fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr"),
+     "fiyatından kapatır. Sonuçlanmış kâr", "fiyatından kapatır. Gerçekleşen kâr"),  # Blok 354: çapa KARAR 114 b metnine
     ("M129 piyasa tablosu «GERÇEKLEŞEN İŞLEM»e döner", "src/sk/piyasa/dil/tr.json",
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN GERÇEKLEŞEN İŞLEM YOK"),
     ("M130 defter dışı yaprağa «gerçekleşen kâr» girer", LO, "\"Henüz eşya yok\"", "\"Henüz gerçekleşen kâr yok\""),
@@ -266,7 +266,25 @@ M = [
     ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
      "alır: LFA'da düşen", "alır: LFA'de düşen"),
     ("M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat)", LO,
-     "fiyatlarından tüm {{count}} açık pozisyonu kapatır.", "fiyatlarından tüm {{count}} açık pozisyonu gerçekleştirir."),
+     "pozisyonun tümünü güncel piyasa fiyatlarından kapatır.", "pozisyonun tümünü güncel piyasa fiyatlarından gerçekleştirir."),
+    # Blok 354 · E12 (KARAR 114 b Realize All count = 1). M157–M160 söz kuralı + çivi, M161–M163 yalnız çivi/defter yakalar,
+    # M164 kod dalı (tsx; mutant önce tsc ile derlendi — DURUM Blok 354).
+    ("M157 TR count = 1 gövdesi «tüm 1 … pozisyonu»na döner", LO,
+     "Bu işlem, {{count}} açık pozisyonunu güncel piyasa fiyatından kapatır.",
+     "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır."),
+    ("M158 EN count = 1 gövdesi \"all 1\"e döner", LE, "close your {{count}} open position at", "close all {{count}} open position at"),
+    ("M159 TR count ≥ 2 «tüm {{count}} … pozisyonu»na döner", LO,
+     "Bu işlem, {{count}} açık pozisyonun tümünü güncel piyasa fiyatlarından kapatır.",
+     "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır."),
+    ("M160 TR count ≥ 2 «tamamını»na döner (düğme sözünden ayrılır)", LO, "pozisyonun tümünü güncel", "pozisyonun tamamını güncel"),
+    ("M161 EN count ≥ 2 gövdesi sapar (değişmez satır)", LE,
+     "close all {{count}} open positions at current market prices.", "close all {{count}} open positions at market prices."),
+    ("M162 TR count = 1 iyelik düşer («tüm»süz, yalnız çivi)", LO, "açık pozisyonunu güncel", "açık pozisyonu güncel"),
+    ("M163 defter 354 satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
+     "realizeSheet.explanationOne\t\"Bu işlem, {{count}} açık pozisyonunu", "realizeSheet.explanationOne\t\"Bu işlem, {{count}} açık pozisyonu"),
+    ("M164 RealizeSheet count = 1 dalı kayar (tek pozisyon explanationOther okur)",
+     "src/screens/TerminalScreen/Contents/CryptoContent/components/RealizeSheet/index.tsx",
+     "{openCount === 1", "{openCount === 0"),
 ]
 
 

@@ -1692,7 +1692,7 @@
     "title": "Realize All Positions",
     "openPositions": "Open Positions",
     "unrealizedPnl": "Unrealized PNL",
-    "explanationOne": "This will close all {{count}} open position at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
+    "explanationOne": "This will close your {{count}} open position at the current market price. Your realized profit or loss will be reflected in your wallet balance.",
     "explanationOther": "This will close all {{count}} open positions at current market prices. Your realized profit or loss will be reflected in your wallet balance.",
     "confirm": "Yes, Realize All"
   },
