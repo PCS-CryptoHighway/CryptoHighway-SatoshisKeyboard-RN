@@ -1458,7 +1458,7 @@
     }
   },
   "item_stats": {
-    "mugetsu_multiplier": "Mugetsu Carpani",
+    "mugetsu_multiplier": "Mugetsu Çarpanı",
     "cps_limit": "CPS Limiti",
     "usd_multiplier": "Gold Bonusu"
   },
@@ -1762,6 +1762,21 @@
     }
   },
   "refinement": {
-    "title": "Quantum Reforge"
+    "title": "Quantum Reforge",
+    "success": "Başarı!",
+    "successDesc": "Eşya +{{level}} seviyesine yükseldi",
+    "failed": "Iska",
+    "failedDesc": "Eşya seviyesini korudu.",
+    "errorDesc": "Reforge sırasında bir hata oluştu.",
+    "yourItems": "Eşyaların",
+    "noItems": "Henüz reforge edilebilir eşyan yok",
+    "noItemsBackend": "Eşyaların yüklendi ama sunucu hangilerinin reforge edilebileceğini bildirmedi.",
+    "refineBtn": "Quantum Reforge",
+    "loading": "Önizleme yükleniyor…",
+    "selectItemDesc": "Reforge için bir eşya seç",
+    "level": "Seviye",
+    "chance": "Başarı Oranı",
+    "costUsd": "Bedel ({{kur}})",
+    "costGold": "Bedel (Gold)"
   }
 }

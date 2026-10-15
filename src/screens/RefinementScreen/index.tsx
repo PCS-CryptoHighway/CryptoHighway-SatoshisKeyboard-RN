@@ -119,17 +119,17 @@ const RefinementScreen = () => {
             setSelectedItem(null);
           } else {
             Alert.alert(
-              t('refinement.failed', 'Refinement Failed'),
+              t('refinement.failed', 'Miss'),
               result.message ||
-                t('refinement.failedDesc', 'Item level did not increase.'),
+                t('refinement.failedDesc', 'The item kept its level.'),
             );
           }
         },
         onError: (err: any) => {
           Alert.alert(
-            t('error', 'Error'),
+            t('common.error', 'Error'),
             err.message ||
-              t('refinement.errorDesc', 'An error occurred during refinement.'),
+              t('refinement.errorDesc', 'An error occurred during the reforge.'),
           );
         },
       },
@@ -181,9 +181,9 @@ const RefinementScreen = () => {
                 {hasInventoryButNoItemCode
                   ? t(
                       'refinement.noItemsBackend',
-                      'Inventory loaded but itemCode is missing in /users/:id/items response.',
+                      'Your items loaded, but the server did not say which ones can be reforged.',
                     )
-                  : t('refinement.noItems', 'You have no items to refine.')}
+                  : t('refinement.noItems', 'No reforgeable items yet')}
               </Text>
             </View>
           ) : (
@@ -240,7 +240,7 @@ const RefinementScreen = () => {
                 (!isItemOnAnvil || !previewData) && styles.buttonTextDisabled,
               ]}
             >
-              {t('refinement.refineBtn', 'Refine')}
+              {t('refinement.refineBtn', 'Quantum Reforge')}
             </Text>
           )}
         </Pressable>

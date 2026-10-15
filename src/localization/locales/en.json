@@ -1762,6 +1762,21 @@
     }
   },
   "refinement": {
-    "title": "Quantum Reforge"
+    "title": "Quantum Reforge",
+    "success": "Success!",
+    "successDesc": "Item upgraded to +{{level}}",
+    "failed": "Miss",
+    "failedDesc": "The item kept its level.",
+    "errorDesc": "An error occurred during the reforge.",
+    "yourItems": "Your Items",
+    "noItems": "No reforgeable items yet",
+    "noItemsBackend": "Your items loaded, but the server did not say which ones can be reforged.",
+    "refineBtn": "Quantum Reforge",
+    "loading": "Loading preview...",
+    "selectItemDesc": "Select an item to reforge",
+    "level": "Level",
+    "chance": "Success Rate",
+    "costUsd": "Cost ({{kur}})",
+    "costGold": "Cost (Gold)"
   }
 }
