@@ -144,7 +144,11 @@ describe('tazeleme hatası son gerçek değeri silmez (iOS `fetchSignalProgress`
       await qc.invalidateQueries();
       await new Promise(r => setTimeout(r, 0));
     });
-    expect(get).toHaveBeenCalledTimes(4);
+    // Blok 268: çubuk `/sk/path`i de okur (deneme çipi); seri + H2O sayımı aynı kalır.
+    const yollar = get.mock.calls.map(c => c[0]);
+    expect(yollar.filter(y => y === '/intel/progress' || y === '/sk/wallet')).toHaveLength(4);
+    expect(yollar.filter(y => y === '/sk/path')).toHaveLength(2);
+    expect(get).toHaveBeenCalledTimes(6);
     expect(son?.seri).toBe(12);
     expect(son?.h2o).toBe('40');
     act(() => kok?.unmount());

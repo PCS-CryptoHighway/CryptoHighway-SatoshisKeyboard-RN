@@ -95,10 +95,13 @@ describe('çip metni (web appbar:trial* ile aynı EN)', () => {
     expect(sureMetni(-5)).toBe('0:00');
   });
   it('canlı: TRIAL mm:ss · ad', () => {
-    expect(cipMetni({ tier: 'ancient', ad: 'Ancient +0', kalanMs: 1_080_000, bitiyor: false }, t)).toBe('TRIAL 18:00 · Ancient +0');
+    expect(cipMetni({ tier: 'ancient', ad: 'Ancient +0', kalanMs: 1_080_000, bitiyor: false }, t)).toBe('TRIAL 18:00 · ANCIENT +0');
   });
   it('son 30 sn: TRIAL ENDS', () => {
-    expect(cipMetni({ tier: 'legendary', ad: 'Legendary +0', kalanMs: 15_000, bitiyor: true }, t)).toBe('TRIAL ENDS 0:15 · Legendary +0');
+    expect(cipMetni({ tier: 'legendary', ad: 'Legendary +0', kalanMs: 15_000, bitiyor: true }, t)).toBe('TRIAL ENDS 0:15 · LEGENDARY +0');
+  });
+  it('ad dilden bağımsız büyür (TR rozetinde "ANCİENT" olmaz)', () => {
+    expect(cipMetni({ tier: 'ancient', ad: 'Ancient +0', kalanMs: 60_000, bitiyor: false }, t)).toContain('ANCIENT +0');
   });
   it('ad yoksa ayraç da yok', () => {
     expect(cipMetni({ tier: 'paragon', ad: null, kalanMs: 60_000, bitiyor: false }, t)).toBe('TRIAL 1:00');
