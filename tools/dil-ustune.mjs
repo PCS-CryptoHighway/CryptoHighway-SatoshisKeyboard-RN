@@ -61,21 +61,12 @@ export const USTUNE = {
   ayarlar: {
     'settings.notif.topic.trade': { tr: ['Trade', 'İşlem'] },
     'notifications.primer.body': { tr: ['Sistem, Pazar, Trade,', 'Sistem, Pazar, İşlem,'] },
-    'settings.graphics.preset.d.performance.4': { tr: ['okunurluk takas edilmez', 'okunurluktan ödün verilmez'] },
   },
   lonca: {
     // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
     'orders.mine.fault.cancel': { tr: ['Geri çekme tamamlanamadı', 'Geri çekme tamamlanmadı'] },
     'orderhub.feeds.line': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
     'orderhub.feeds.quiet': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
-  },
-  magaza: {
-    // KARAR 94 (item = eşya) — RN Blok 343 (onay 44 ölçümü): iOS 317 (0a89b667) bu dört satırda hâlâ «item» (iOS 333'ün 42
-    // satırı dışında kaldı); söz iOS 333'ünkü («feda eşyası» · «taban eşya»). iOS aynası inince KAPANDI → sil.
-    'guide.forge.i1': { tr: ['Itemları 4 kademede', 'Eşyaları 4 kademede'] },
-    'guide.forge.i4': { tr: ['feda itemın yerine', 'feda eşyasının yerine'] },
-    'guide.subs.i2': { tr: ['tüm taban itemlar Standard', 'tüm taban eşyalar Standard'] },
-    'guide.subs.i3': { tr: ['fonksiyon itemları Paragon', 'fonksiyon eşyaları Paragon'] },
   },
   defterler: {
     // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
@@ -93,6 +84,10 @@ export const USTUNE = {
       ],
     },
   },
+  // KAPANDI 10-16 (onay 47/48 sonrası, RN), kaynak iOS `origin/sk-ios-kesme-317` 6e3e79c9 (c7214706 «4 guide rows to RN 343
+  // bytes» · ed93cda4 KARAR 103 e): magaza `guide.forge.i1/i4` · `guide.subs.i2/i3` (KARAR 94 item = eşya, Blok 343) ·
+  // ayarlar `settings.graphics.preset.d.performance.4` («okunurluktan ödün verilmez», iOS aynı bayt) silindi. Onaylı metin `esya_rn`
+  // E10 `ONAY_343` çivisinde bayt bayt kalır (onay 48).
   // KAPANDI 10-16 (RN Blok 343), kaynak iOS `origin/sk-ios-kesme-317` 0a89b667 (iOS 319 L1 + 296 + 317/334 aynaları) — 35 satır
   // silindi: ilerleme 6 + rehber 16 + magaza 2 + sezon 1 (KARAR 110 b düşüş) · rehber 5 (KARAR 105 e Refine Master) · magaza
   // `subs.p1xRule` (KARAR 103) · ayarlar `settings.graphics.fps.60` (110 f dōjō) · sezon `highway.earn.capReached` (onay 40 A-6) ·
