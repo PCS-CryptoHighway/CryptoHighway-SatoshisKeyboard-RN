@@ -155,7 +155,7 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
   it('yetersiz sanal $ uyarısı: satın alma yok, ücretsiz kaynaklara yönlendirir', () => {
     const yerel = (dil === 'tr' ? trYerel : enYerel) as { errors: { backend: Record<string, string> } };
     const m = yerel.errors.backend.insufficientFundsUsd;
-    expect(m).toMatch(dil === 'tr' ? /Sanal \$ satılmaz, ücretsiz edinilir/ : /Virtual \$ is never sold; it comes free/);
+    expect(m).toMatch(dil === 'tr' ? /Sanal \$ asla satılmaz, ücretsiz edinilir/ : /Virtual \$ is never sold; it comes free/);
     expect(m).not.toMatch(/buy more|alın\./i);
   });
 

@@ -18,7 +18,7 @@ test('EN/TR tablodan; TR\'de olmayan EN\'e, ikisinde de olmayan anahtarın kendi
   expect(rT(A('Get Started'))).toBe('Get Started');
   mockDil.language = 'tr-TR';
   expect(rT('chrome.tutorials')).toBe('Rehberler');
-  expect(rT(A('Get Started'))).toBe('Başlayın');
+  expect(rT(A('Get Started'))).toBe('Başla'); // KARAR 92 (iOS Blok 224 S15 · RN 233 R043)
   expect(rT('Next')).toBe('Next'); // iOS: LocalizedStringKey anahtarsız → birebir
 });
 
