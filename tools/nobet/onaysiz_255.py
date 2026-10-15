@@ -24,4 +24,7 @@ BEKLENEN_255 = frozenset({
     "iap.subs.sheet.checking",
     "iap.subs.sheet.loadingPlans",
     "iap.subs.sheet.featureTerminalBody",  # aynı rol: "trading ve bid işlemleri" → işlem · teklif
+    # Blok 255 eki 4 (onay 15 §B · §L): emir defteri etiketi Bid/Ask → Alış/Satış; yazan 255 → onay 16 başka göz
+    "terminalPro.bidShort",
+    "terminalPro.askShort",
 })

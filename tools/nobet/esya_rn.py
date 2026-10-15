@@ -12,7 +12,7 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
   E5 (onay 11 §L, Blok 255 eki) "öge" 0 (KARAR 94) · "trade yap…" / "trade işlem…" 0 (KARAR 95: işlem; nesneli fiil "al ve sat")
      · "Teklif işlem…" 0 (rol adı cümlede küçük, "işlem" trade rolünde değil).
      Onay 12 §L (Blok 255 eki 3): "BID" 0 (bid rolü = teklif) · üç ayrı nokta "..." 0 (tek karakter "…").
-     Dar istisna: `terminalPro.bidShort` "Bid" — emir defteri Bid/Ask sütun etiketi (ayrı rol).
+     (Onay 15 §B: emir defteri Bid/Ask etiketi istisnası reddedildi → «Alış/Satış»; BID istisnasız.)
   Dar istisna (adıyla; kendiliğinden kapanır — yaprak artık sözü taşımıyorsa ya da yoksa BAYAT/VAKUM = kırmızı):
      · AYNA: iOS'tan bayt bayt aynalanan magaza 23 · lonca 3 · rehber 7 "item" satırı + magaza `subs.p1xRule` "takas" —
        iOS 244/248 `sk`ye inince ayrı ayna dilimi; iOS metni gelince satır sözü bırakır → kırmızı → listeden sil.
@@ -77,7 +77,7 @@ TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi
     ("src/sk/ekranlar/salon/dil/tr.json", "showcase.limit.full"),
 }
 AYNA_TAKAS = {(_MAG, "subs.p1xRule")}
-BID_IZIN = {(_TR, "terminalPro.bidShort")}  # emir defteri Bid/Ask sütun etiketi (piyasa alış fiyatı rolü, teklif değil)
+BID_IZIN = set()  # onay 15 §B: `terminalPro.bidShort` istisnası reddedildi (Bid/Ask → Alış/Satış); küme boş, BID deseni istisnasız
 
 
 def yapraklar(d, yol=""):
