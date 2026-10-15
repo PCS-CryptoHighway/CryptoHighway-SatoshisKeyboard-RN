@@ -189,12 +189,12 @@ describe('açılış — idempotent kimlik', () => {
 
   it('KARAR 55 d: 409 PACK_CURRENCY_CLOSED kendi hatası; katalog ve cüzdan yeniden okunur', async () => {
     const { depo, cagrilar, paket } = await hazirla(() => ({
-      error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'KEYS can’t open packs yet. x' },
+      error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: "KEYS can't open packs yet. x" },
     }));
     const once = cagrilar.length;
     expect(await depo.getState().paketAc(paket, 'keys')).toEqual({
       tamam: false,
-      hata: { tur: 'paraKapali', en: 'KEYS can’t open packs yet. x' },
+      hata: { tur: 'paraKapali', en: "KEYS can't open packs yet. x" },
     });
     expect(cagrilar.slice(once).map(c => `${c.yontem} ${c.yol}`)).toEqual([AC, LISTE, CUZDAN]);
   });

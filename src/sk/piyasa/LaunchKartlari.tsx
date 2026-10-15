@@ -340,7 +340,7 @@ export const LaunchDetayi: React.FC<{ depo: LaunchDeposu; kart: LansmanKarti; si
                 <PYazi rol="etiket" renk={t.renk.soluk} style={stiller.esnekKucul}>
                   {h.rugOnayi
                     ? piyasaT('sk.m3.piyasa.lansman.rugUyari', 'A DROP OF A FIFTH OR MORE IS LOGGED AS RUG')
-                    : piyasaT('sk.m3.piyasa.lansman.rugKural', 'THE SALE SHOWS ON THE TAPE AS THE CREATOR’S')}
+                    : piyasaT('sk.m3.piyasa.lansman.rugKural', "THE SALE SHOWS ON THE TAPE AS THE CREATOR'S")}
                 </PYazi>
                 <SkBilgiDugmesi kimlik="launch.rug" />
               </View>

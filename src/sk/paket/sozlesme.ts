@@ -458,7 +458,7 @@ export const HATA_METNI: Record<string, [string, string]> = {
   'yetersiz.gold': ['sk.paket.hata.gold', 'Not enough gold for this pack.'],
   'yetersiz.h2o': ['sk.paket.hata.h2o', 'Not enough H2O for this pack.'],
   'yetersiz.keys': ['paket.hata.keys', 'Not enough KEYS for this pack.'],
-  paraKapali: ['paket.hata.keysKapali', 'KEYS can’t open packs yet.'],
+  paraKapali: ['paket.hata.keysKapali', 'KEYS can\'t open packs yet.'],
   hediyeKullanildi: ['paket.hata.hediyeKullanildi', 'The gift pack is already open.'],
   hediyeYalnizKozmetik: ['paket.hata.hediyeKozmetik', 'The gift pack is a Cosmetic Pack.'],
   geriAlimKapali: ['sk.paket.hata.geriAlim', 'This item can no longer be sold back.'],
@@ -476,8 +476,8 @@ export const hataAnahtari = (h: PaketHatasi): [string, string] =>
  * — iki hâl, `/sk/wallet keysEarnable` (iOS `SKPaketMetin.keysKaynak`).
  */
 export const KEYS_KAYNAK_METNI: Record<'kazanilir' | 'kazanilmaz', [string, string]> = {
-  kazanilir: ['paket.keys.kaynak.kazanilir', 'KEYS are earned only from Craft ranking at the daily cutoff; they can’t be bought.'],
-  kazanilmaz: ['paket.keys.kaynak.kazanilmaz', 'Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.'],
+  kazanilir: ['paket.keys.kaynak.kazanilir', 'KEYS are earned only from Craft ranking at the daily cutoff; they can\'t be bought.'],
+  kazanilmaz: ['paket.keys.kaynak.kazanilmaz', 'Craft ranking doesn\'t pay KEYS yet; KEYS can\'t be bought.'],
 };
 
 /** Kesin cevap mı — kesinse bekleyen `openingId` düşer (ağ hatasında KALIR). */

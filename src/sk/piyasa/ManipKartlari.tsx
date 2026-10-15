@@ -555,7 +555,7 @@ export const SeritKarti: React.FC<{ rows: SeritSatiri[] }> = ({ rows }) => {
 export const BoardKarti: React.FC<{ board: { rows: BoardSatiri[]; me: BoardSatiri | null } | null }> = ({ board }) => {
   const t = useTema();
   return (
-    <PKart testID="sk-manip-board" baslik="TODAY’S MANIPULATION BOARD" dilAnahtari="sk.m3.piyasa.board" bilgi="manip.board">
+    <PKart testID="sk-manip-board" baslik="TODAY'S MANIPULATION BOARD" dilAnahtari="sk.m3.piyasa.board" bilgi="manip.board">
       {board ? (
         <View style={stiller.dikey4}>
           {board.me ? (

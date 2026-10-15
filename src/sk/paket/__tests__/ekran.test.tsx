@@ -508,7 +508,7 @@ describe('KEYS sütunu — katalog güdümlü (KARAR 55 c)', () => {
     expect(id(r, 'sk-paket-ac-scroll').props.accessibilityState).toEqual({ disabled: true });
     expect(metin(r, 'sk-paket-yetmiyor-scroll')).toBe(
       'Price: 1.5000 KEYS + 0.0100 KEYS chain fee · Balance: 0.0000 KEYS · ' +
-        'KEYS are earned only from Craft ranking at the daily cutoff; they can’t be bought.',
+        "KEYS are earned only from Craft ranking at the daily cutoff; they can't be bought.",
     );
     // Gold'a dönünce (envanter 1 500 ≥ 1 201) düğme açılır, satır düşer.
     await bas(r, 'sk-paket-para-scroll-gold');
@@ -521,7 +521,7 @@ describe('KEYS sütunu — katalog güdümlü (KARAR 55 c)', () => {
     await bas(r, 'sk-paket-para-scroll-keys');
     expect(metin(r, 'sk-paket-yetmiyor-scroll')).toBe(
       'Price: 1.5000 KEYS + 0.0100 KEYS chain fee · Balance: 0.0000 KEYS · ' +
-        'Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.',
+        "Craft ranking doesn't pay KEYS yet; KEYS can't be bought.",
     );
   });
 
@@ -559,10 +559,10 @@ describe('yeni ret kodları — "Sunucuya ulaşılamadı"ya DÜŞMEZ, kendi sat�
       ...BILINMEZ,
       'GET /sk/packs': () => ({ data: ++liste === 1 ? KEYSLI : PAKETLER }),
       'POST /sk/packs/open': () => ({
-        error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: 'KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.' },
+        error: { status: 409, code: 'PACK_CURRENCY_CLOSED', message: "KEYS can't open packs yet. Craft ranking doesn't pay KEYS yet; KEYS can't be bought." },
       }),
     }, 'scroll', 'keys');
-    expect(metin(r, 'sk-paket-hata-scroll')).toBe('KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.');
+    expect(metin(r, 'sk-paket-hata-scroll')).toBe("KEYS can't open packs yet. Craft ranking doesn't pay KEYS yet; KEYS can't be bought.");
     expect(metin(r, 'sk-paket-hata-scroll')).not.toBe(AG);
     expect(cagrilar.filter(c => c.yontem === 'GET' && c.yol === '/sk/packs')).toHaveLength(2);
     expect(varMi(r, 'sk-paket-para-scroll-keys')).toBe(false);
@@ -576,7 +576,7 @@ describe('yeni ret kodları — "Sunucuya ulaşılamadı"ya DÜŞMEZ, kendi sat�
       'GET /sk/packs': () => ({ data: KEYSLI }),
       'POST /sk/packs/open': () => ({ error: { status: 409, code: 'PACK_CURRENCY_CLOSED' } }),
     }, 'scroll', 'keys');
-    expect(metin(r, 'sk-paket-hata-scroll')).toBe('KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.');
+    expect(metin(r, 'sk-paket-hata-scroll')).toBe("KEYS can't open packs yet. Craft ranking doesn't pay KEYS yet; KEYS can't be bought.");
   });
 
   it.each([

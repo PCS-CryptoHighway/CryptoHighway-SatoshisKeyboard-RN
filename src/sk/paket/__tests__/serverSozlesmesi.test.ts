@@ -186,9 +186,15 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     // `keysKaynakSatiri(true|false)` EN cümleleri = istemci tablosu (iOS SKPaket.strings → dil/en.json).
     const govde = engel.slice(engel.indexOf('export function keysKaynakSatiri'));
     const enler = [...govde.slice(0, govde.indexOf('\n}\n')).matchAll(/en: '([^']+)'/g)].map(m => m[1]);
-    expect(enler).toEqual([KEYS_KAYNAK_METNI.kazanilir[1], KEYS_KAYNAK_METNI.kazanilmaz[1]]);
+    // KARAR 91 geçiş istisnası (RN Blok 214; dar, kendiliğinden kapanır): iOS 212 SKPaket.strings ve RN
+    // tablosu düz '; Server 02904ccb bu iki dosyada hâlâ kıvrık ’ (Server 206 yalnız info + i18n'i süpürdü).
+    // Eşleme YALNIZ harf arası kesme karakterini düzler; Server'da ’ kalmayınca ilk iddia KIRMIZI → bu
+    // istisnayı sil, karşılaştırmayı ham hâline döndür.
+    const kesmeGecisi = (m: string) => m.replace(/(?<=\w)’(?=\w)/g, "'");
+    expect(/\w’\w/.test(enler.join(' ')) || /\w’\w/.test(servis)).toBe(true);
+    expect(enler.map(kesmeGecisi)).toEqual([KEYS_KAYNAK_METNI.kazanilir[1], KEYS_KAYNAK_METNI.kazanilmaz[1]]);
     // `keysKapali()`: önek + `keysKaynakSatiri(false)` — istemci yedeği aynı birleştirme (dil.ts `hataMetni`).
-    expect(servis).toContain(`en: \`${HATA_METNI.paraKapali[1]} \${kaynak.en}\``);
+    expect(kesmeGecisi(servis)).toContain(`en: \`${HATA_METNI.paraKapali[1]} \${kaynak.en}\``);
     expect(servis).toMatch(/const kaynak = keysKaynakSatiri\(false\)/);
     // Hata gövdesinde `details`: Server 136 (KARAR 85) öncesi hiç YAZILMAZ — TR cümle istemci
     // kopyasından; 136'dan beri YALNIZ hatanın kendisi istemciye açıksa yazılır ve
