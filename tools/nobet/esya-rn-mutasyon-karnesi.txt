@@ -88,7 +88,11 @@ M98 yetim listesinden anahtar düşer (yeni yetim): öldü (nobet=1)
 M99 yetim listesi bayat (Server anahtarı yetim sayılır): öldü (nobet=1)
 M100 mağaza aynasında paket satırı adı düşer: öldü (nobet=1)
 M101 sözleşme paket satırı adını okumaz: öldü (nobet=1)
+M103 bilgi başlığı CPS Master'a döner: öldü (nobet=1)
+M104 Classic kataloğu yetim ad anahtarını yeniden okur: öldü (nobet=1)
+M105 yetim ad anahtarı Reader'sız silinir (VAKUM): öldü (nobet=1)
+M106 EN eşya adı CPS Master olur: öldü (nobet=1)
 M102 defter Blok 297 satırı onaysız silinir: öldü (nobet=1)
 
-TUTTU 91/91 · geçersiz 0
+TUTTU 95/95 · geçersiz 0
 ağaç: temiz
