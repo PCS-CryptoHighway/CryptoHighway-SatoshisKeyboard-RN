@@ -1,0 +1,12 @@
+# kesme_tek_mutasyon.py — Blok 214 (RN-ayna-214), 2026-10-15 · env (b) iOS 2fc7dabd
+# koşu 1: 5/6 — M4 (hukuki satırın iki kesmesinden biri düzelir) yaşadı: istisna yalnız 'kıvrık var mı'ya bakıyordu → [H] satırı değeri bayt bayt kaydeder; koşu 2:
+
+M1 RN-yerli EN tabloda kıvrık kesme: öldü (nobet=1)
+M2 Server ⓘ aynasında kıvrık kesme: öldü (nobet=1)
+M3 RN-yerli TR tabloda kıvrık kesme: öldü (nobet=1)
+M4 hukuki istisna düzeldi, satır kalır: öldü (nobet=1)
+M5 kaynak-aynası istisnası iOS'tan ayrı düzeldi: öldü (nobet=1)
+M6 istisna satırı başka anahtarı örter: öldü (nobet=1)
+
+TUTTU 6/6 · geçersiz 0
+ağaç: temiz
