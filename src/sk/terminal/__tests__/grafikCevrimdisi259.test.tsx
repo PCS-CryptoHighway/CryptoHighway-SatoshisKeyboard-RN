@@ -39,16 +39,16 @@ const ciz = (gecmis: Array<{ time: number; value: number }>) => {
       </QueryClientProvider>,
     );
   });
+  // Grafik sayfası yüklendi (WebView "hazir" mesajı); öncesi opaklık 0'dır, soluk ölçülmez.
+  act(() => web().props.onMessage({ nativeEvent: { data: JSON.stringify({ type: 'hazir' }) } }));
 };
 const metin = () =>
   r.root
     .findAll(n => typeof n.props.children === 'string' || typeof n.props.children === 'number')
     .map(n => String(n.props.children))
     .join(' | ');
-const webOpakligi = () => {
-  const w = r.root.findAll(n => (n.type as unknown as string) === 'WebView' || (n.type as { displayName?: string })?.displayName === 'WebView')[0];
-  return StyleSheet.flatten(w?.props.style)?.opacity ?? 1;
-};
+const web = () => r.root.findAll(n => typeof n.props.onMessage === 'function' && n.props.source !== undefined)[0]!;
+const webOpakligi = () => StyleSheet.flatten(web().props.style)?.opacity ?? 1;
 
 beforeEach(() => {
   jest.useFakeTimers({ now: SAAT });
@@ -98,7 +98,7 @@ describe('SkTerminalGrafigi OFFLINE katmanı', () => {
     act(() => r.unmount());
     dil('tr');
     ciz([]);
-    expect(metin()).toContain('ÇEVRİMDIŞI · son görülen $83,160.00 · 1 dk önce');
+    expect(metin()).toContain('ÇEVRİMDIŞI · son görülen $83.160,00 · 1 dk önce');
   });
 
   it('G2 tik yoksa grafiğin son gerçek noktasından', () => {

@@ -12,6 +12,9 @@
  *  · Çizgiler (`cizgiler.ts`) değişince yeniden kurulur.
  *  · Geçmiş gelmezse grafik boş kalır ve tek satır söyler; canlı tik yoksa
  *    son mum durur (FK6JTC1W).
+ *  · OFFLINE (Blok 259 · KARAR 97): eski veri soluklaşır ve üstünde tek satır
+ *    son GERÇEK fiyatı + yaşını söyler (`cevrimdisi.ts`; tik yoksa geçmişin
+ *    son noktası). Saniyede bir yenilenir; iz kodu tek başına durmaz.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -27,6 +30,8 @@ import { HATA_METNI } from '../hata';
 import { YuzeyDurumu, withAlpha } from '../bilesen/temel';
 import { GRAFIK_SAYFASI, GRAFIK_TABANI } from './grafikSayfasi';
 import { dakikaMumlari, tikIsle, type FiyatCizgisi, type Mum } from './cizgiler';
+import { cevrimdisiSatiri, sonGercekNokta, SOLUK_OPAKLIK } from './cevrimdisi';
+import { useTerminalBesleme } from '../SkPazarListesi';
 
 /** Canlı tikin grafiğe iniş kadansı (M1-D §6: ≤ 4 Hz). */
 export const TIK_ARALIGI_MS = 250;
@@ -113,6 +118,18 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
     }
   }, []);
 
+  const besleme = useTerminalBesleme(sembol);
+  const cevrimdisi = besleme.hal === 'cevrimdisi';
+  const [simdi, setSimdi] = useState(() => Date.now());
+  useEffect(() => {
+    if (!cevrimdisi) return;
+    setSimdi(Date.now());
+    const saat = setInterval(() => setSimdi(Date.now()), 1_000);
+    return () => clearInterval(saat);
+  }, [cevrimdisi]);
+  const tik = besleme.fiyat !== null && besleme.yasMs !== null ? { fiyat: besleme.fiyat, zaman: Date.now() - besleme.yasMs } : null;
+  const katman = cevrimdisi ? cevrimdisiSatiri(sonGercekNokta(tik, gecmis.data ?? []), simdi) : null;
+
   const bos = (gecmis.data?.length ?? 0) === 0 && !gecmis.isLoading;
   return (
     <View style={styles.kap} testID="sk-terminal-grafik">
@@ -123,7 +140,7 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
         allowFileAccess
         allowFileAccessFromFileURLs
         onShouldStartLoadWithRequest={q => q.url.startsWith(GRAFIK_TABANI) || q.url.startsWith('about:')}
-        style={[styles.web, !hazir && styles.gizli]}
+        style={[styles.web, cevrimdisi && styles.soluk, !hazir && styles.gizli]}
         scrollEnabled={false}
         javaScriptEnabled
         onMessage={mesaj}
@@ -131,7 +148,11 @@ export const SkTerminalGrafigi: React.FC<Props> = ({ sembol, cizgiler }) => {
         androidLayerType="hardware"
         nestedScrollEnabled
       />
-      {bos ? (
+      {katman !== null ? (
+        <View style={styles.katman} pointerEvents="none" testID="sk-terminal-grafik-cevrimdisi">
+          <YuzeyDurumu metin={katman} />
+        </View>
+      ) : bos ? (
         <View style={styles.not} pointerEvents="none">
           <YuzeyDurumu metin={tT(gecmis.error ? HATA_METNI.ulasilamadi : HATA_METNI.kaynakYok)} />
         </View>
@@ -144,5 +165,7 @@ const styles = StyleSheet.create({
   kap: { height: YERLESIM.grafik, overflow: 'hidden' },
   web: { flex: 1, backgroundColor: 'transparent' },
   gizli: { opacity: 0 },
+  soluk: { opacity: SOLUK_OPAKLIK },
+  katman: { position: 'absolute', left: 8, right: 8, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   not: { position: 'absolute', left: 8, bottom: 8 },
 });

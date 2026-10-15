@@ -1,0 +1,40 @@
+/**
+ * Grafiğin OFFLINE katmanı (Blok 259 · DERSLER KARAR 97; iOS 258 `SKGrafikCanlilikKatmani`, web `PriceChart.tsx`
+ * `OfflineLine` emsali) — saf.
+ *
+ * OFFLINE iken grafik son gerçek fiyatı ve YAŞINI söyler: "OFFLINE · last seen $83,160.00 · 31h 05m ago". Son gerçek
+ * nokta canlı tik (WS) ile `/market/chart` geçmişinin son noktasından hangisi YENİYSE odur; ikisi de yoksa iOS'un
+ * "OFFLINE · no live price" satırı. Fiyat uydurulmaz, yaş saklanmaz.
+ */
+import type { GrafikNoktasi } from '../../../providers/Price/grafikVerisi';
+import { seciliParaDili } from '../../para/sanalDolar';
+import { fiyatIkiHane } from '../bicim';
+import { tT, tTf } from '../dil';
+
+export type GercekNokta = { fiyat: number; zaman: number };
+
+/** Web `fmtAgoT` kalıbı: EN 42s · 7m · 31h 05m — TR 42 sn · 7 dk · 31 sa 05 dk. */
+export const yasYazisi = (ms: number): string => {
+  const sn = Math.max(0, Math.floor(ms / 1000));
+  if (sn < 60) return tTf('sk.terminal.grafik.yas.sn', sn);
+  const dk = Math.floor(sn / 60);
+  if (dk < 60) return tTf('sk.terminal.grafik.yas.dk', dk);
+  return tTf('sk.terminal.grafik.yas.saDk', Math.floor(dk / 60), String(dk % 60).padStart(2, '0'));
+};
+
+/** Canlı tik ile geçmişin son noktasından yenisi (geçmiş `time` saniyedir). */
+export const sonGercekNokta = (tik: GercekNokta | null, gecmis: readonly GrafikNoktasi[]): GercekNokta | null => {
+  const son = gecmis.length ? gecmis[gecmis.length - 1] : null;
+  const g = son ? { fiyat: son.value, zaman: son.time * 1000 } : null;
+  if (!tik) return g;
+  if (!g) return tik;
+  return tik.zaman >= g.zaman ? tik : g;
+};
+
+export const cevrimdisiSatiri = (nokta: GercekNokta | null, simdi: number): string =>
+  nokta
+    ? tTf('sk.terminal.grafik.sonGorulen', fiyatIkiHane(nokta.fiyat, seciliParaDili()), yasYazisi(simdi - nokta.zaman))
+    : tT('sk.terminal.grafik.canliYok');
+
+/** OFFLINE'da eski verinin solukluğu (iOS 258: son değer etiketi örtüyle aynı solukluk). */
+export const SOLUK_OPAKLIK = 0.4;
