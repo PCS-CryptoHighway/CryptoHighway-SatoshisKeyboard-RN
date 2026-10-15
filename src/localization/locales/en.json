@@ -888,7 +888,7 @@
       "idleReset": "Idle reset",
       "combo": "Combo",
       "cps": "CPS",
-      "cpc": "CPC",
+      "cpc": "CPT",
       "autoPerSec": "auto / sec",
       "perClick": "per tap",
       "tap": "tap",
@@ -994,10 +994,10 @@
         "title": "📖 LFA Classic — How to Play",
         "goalTitle": "🎯 Goal",
         "goalBody": "LFA Classic is the same server-run LFA game with item slots and stats. Build combo, equip your items, track your stats and consume combo with ⚡ Ultimate — the reward is paid by the server as virtual $.",
-        "statsTitle": "📊 Stats Card — COMBO / CPS / CPC",
-        "statsBody": "COMBO: Your current combo on the server. It goes up with every tap and automatically through Fire stacks.\n\nCPS: Measured combo growth per second over the last 10-second window.\n\nCPC: Measured combo gained per tap over the same window. Both are measurements of the server's combo, not rewards.",
+        "statsTitle": "📊 Stats Card — COMBO / CPS / CPT",
+        "statsBody": "COMBO: Your current combo on the server. It goes up with every tap and automatically through Fire stacks.\n\nCPS: Measured combo growth per second over the last 10-second window.\n\nCPT: Measured combo gained per tap over the same window. Both are measurements of the server's combo, not rewards.",
         "slotsTitle": "🎒 Item Slots (3 Slots)",
-        "slotsBody": "There are 3 slots at the top. You can equip the items you own from the backend. Tap an item in a slot to unequip it.",
+        "slotsBody": "There are 3 slots at the top. You can equip the items you own from the server. Tap an item in a slot to unequip it.",
         "fireTitle": "🔥 Fire (ITM_104)",
         "fireBody": "The server builds fire stacks as you tap (10 actions per second = 1 stack) and adds combo automatically. The higher the level, the more it adds. Stacks fade after 100 seconds without tapping.",
         "ultimateTitle": "👑 Ultimate Master (ITM_105)",
@@ -1032,7 +1032,7 @@
         "overloadTitle": "⚡ OVERLOAD — End the Cycle",
         "overloadBody": "Hold the red \"OVERLOAD\" button on the bottom panel for 1.5 seconds. The whole game resets — lasers, combo, everything — and a new cycle begins. Nothing is paid out: the laser game is a local idle loop and virtual $ comes only from the server's LFA Ultimate reward.",
         "loadoutTitle": "🎒 LOADOUT — Item Slots",
-        "loadoutBody": "There are 3 item slots. You can equip items coming from the backend:\n\n🔵 Momentum Lens: +1 CPS bonus for every 10 manual combo. The bonus resets if there is no interaction for 60 seconds.\n\n🟣 Prism Refractor: Increases all laser efficiency by 1.5x (CPS and CPT).\n\n🔴 Critical Overdrive: Your tap has a 5% chance to land a 10x critical hit.",
+        "loadoutBody": "There are 3 item slots. You can equip items coming from the server:\n\n🔵 Momentum Lens: +1 CPS bonus for every 10 manual combo. The bonus resets if there is no interaction for 60 seconds.\n\n🟣 Prism Refractor: Increases all laser efficiency by 1.5x (CPS and CPT).\n\n🔴 Critical Overdrive: Your tap has a 5% chance to land a 10x critical hit.",
         "offlineTitle": "💾 Offline Earnings",
         "offlineBody": "When you leave the game, the automatic earnings of your CPS lasers continue. Up to 8 hours of offline earnings accumulate. When you open the app, offline combo is added automatically. The Momentum bonus does not work while offline.",
         "storeTitle": "📊 Saved on this device",
@@ -1086,7 +1086,7 @@
       "CPS_MASTER": {
         "name": "CPS Master",
         "description": "Measures your tap rate and raises your combo per tap.",
-        "statLabel": "Max CPC Limit"
+        "statLabel": "Max CPT Limit"
       },
       "MUGETSU_MASTER": {
         "name": "Mugetsu Master",
@@ -1094,7 +1094,7 @@
         "statLabel": "Tap Multiplier"
       },
       "statFire": "+{{cps}} CPS / {{n}} tap",
-      "statCpsMaster": "Max {{limit}} CPC",
+      "statCpsMaster": "Max {{limit}} CPT",
       "statMugetsu": "{{multiplier}} Tap",
       "level": "Lv.{{level}}"
     },

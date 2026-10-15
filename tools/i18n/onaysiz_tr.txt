@@ -59,3 +59,11 @@ src/sk/ekranlar/lonca/dil/tr.json:orderhub.feeds.quiet	"Her zincir, her işlem %
 src/sk/ekranlar/rehber/dil/tr.json:lfa.tutorial.hurts.i1.d	"Canlı grafikler senden izin almadan hareket eder. İşlem kızardığındaki o batma — antrenman tam olarak o."
 src/sk/ekranlar/salon/dil/tr.json:showcase.limit.full	"Dolu — değiştirmek için bir yuvayı boşalt."
 src/sk/ekranlar/magaza/dil/tr.json:subs.p1xRule	"Sanal $ asla satılmaz — oyunda kazanılır. Yalnız Gold, scroll ve eşyalar el değiştirir."
+# Blok 272 eki 3 (onay 16 §D-1, orkestra KARARI; KARAR 98 c + 102 emsali): LFA Classic "CPC" → "CPT" (combo per tap; Laser ile tek
+# kısaltma; kod adı `cpc` kalır) + aynı rol CPS Master etiketi; statsBody birim sözü "dokunuş başına" → "vuruş başına" (KARAR 98: tap
+# birimi = vuruş; Laser tapBody «CPT (vuruş başına kombo)»). EN "backend" → "server" (D-2) yalnız EN. Yazan 272 → onay başka göz.
+lfa.screen.cpc	"CPT"
+lfa.classic.info.statsTitle	"📊 Stats Card — KOMBO / CPS / CPT"
+lfa.classic.info.statsBody	"KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPT: Aynı pencerede ölçülen vuruş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil."
+lfa.items.CPS_MASTER.statLabel	"Maks. CPT Limiti"
+lfa.items.statCpsMaster	"Maks. {{limit}} CPT"

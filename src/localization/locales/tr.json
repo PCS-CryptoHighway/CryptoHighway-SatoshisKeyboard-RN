@@ -924,7 +924,7 @@
       "idleReset": "Oto Sıfırlama",
       "combo": "Kombo",
       "cps": "CPS",
-      "cpc": "CPC",
+      "cpc": "CPT",
       "autoPerSec": "oto / sn",
       "perClick": "vuruş başına",
       "tap": "vuruş",
@@ -1030,8 +1030,8 @@
         "title": "📖 LFA Classic — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
         "goalBody": "LFA Classic, eşya yuvaları ve istatistikleriyle aynı sunucu güdümlü LFA oyunudur. Kombo biriktir, eşyalarını kuşan, istatistiklerini izle ve komboyu ⚡ Ultimate ile tüket — ödülü sunucu sanal $ olarak öder.",
-        "statsTitle": "📊 Stats Card — KOMBO / CPS / CPC",
-        "statsBody": "KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPC: Aynı pencerede ölçülen dokunuş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil.",
+        "statsTitle": "📊 Stats Card — KOMBO / CPS / CPT",
+        "statsBody": "KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPT: Aynı pencerede ölçülen vuruş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil.",
         "slotsTitle": "🎒 Eşya Yuvaları (3 Yuva)",
         "slotsBody": "Üstte 3 yuva var. Sahip olduğun eşyaları kuşanabilirsin. Yuvadaki eşyaya dokunarak çıkarırsın.",
         "fireTitle": "🔥 Fire (ITM_104)",
@@ -1122,7 +1122,7 @@
       "CPS_MASTER": {
         "name": "CPS Master",
         "description": "Dokunuş hızını ölçüp vuruş başına komboyu artırır.",
-        "statLabel": "Maks. CPC Limiti"
+        "statLabel": "Maks. CPT Limiti"
       },
       "MUGETSU_MASTER": {
         "name": "Karanlık Usta",
@@ -1130,7 +1130,7 @@
         "statLabel": "Vuruş Çarpanı"
       },
       "statFire": "+{{cps}} CPS / {{n}} vuruş",
-      "statCpsMaster": "Maks. {{limit}} CPC",
+      "statCpsMaster": "Maks. {{limit}} CPT",
       "statMugetsu": "{{multiplier}} Vuruş",
       "level": "Sv.{{level}}"
     },

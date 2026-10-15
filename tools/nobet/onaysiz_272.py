@@ -27,4 +27,10 @@ BEKLENEN_272 = frozenset({
     "src/sk/ekranlar/rehber/dil/tr.json:lfa.tutorial.hurts.i1.d",
     "src/sk/ekranlar/salon/dil/tr.json:showcase.limit.full",
     "src/sk/ekranlar/magaza/dil/tr.json:subs.p1xRule",
+    # ek 3: onay 16 §D-1 CPC → CPT (orkestra KARARI)
+    "lfa.screen.cpc",
+    "lfa.classic.info.statsTitle",
+    "lfa.classic.info.statsBody",
+    "lfa.items.CPS_MASTER.statLabel",
+    "lfa.items.statCpsMaster",
 })
