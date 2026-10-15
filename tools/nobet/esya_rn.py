@@ -44,6 +44,10 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      TR değeri EN'den farklı (yalnız onaylı ad EN = TR: `refinement.title` · `refinement.refineBtn` «Quantum Reforge») ·
      ekran anahtarı ≥ 15 (yoksa ÖLÇÜLEMEDİ) · `item_stats` EN ↔ TR aynı anahtar kümesi · Refinement yedek istisnası kapandı
      (küme boş) · KARAR 102 (iç ad 0): API alan/yol adı (`itemCode` · `/users` yolu) EN + TR katalogda ve `t()` yedeğinde 0.
+     Ek 9 (Blok 283 D-1, onay 23 §D-1 · orkestra KARARI, KARAR 102): Reforge stat satırı `t(blueprint.translationKey)`
+     okur → RN `item_stats` (EN + TR) ⊇ Server `item.blueprint.ts` `translationKey` kümesi (Server kökü/ref filo env'inden,
+     `ortak.kardes_kaynak('Server')`; okunamaz ya da küme < 8 ise ÖLÇÜLEMEDİ = kırmızı) · TR ≠ EN. Server'da olmayan
+     RN anahtarları (`mugetsu_multiplier` · `cps_limit`) kalır (eksiltme yok; silme Reader).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -52,10 +56,11 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, bitir, kardes_kaynak  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
@@ -303,6 +308,20 @@ _ist_en = {k.split(".", 1)[1] for k in _loc_en if k.startswith("item_stats.")}
 _ist_tr = {k.split(".", 1)[1] for k in _loc_tr if k.startswith("item_stats.")}
 if not _ist_en or _ist_en != _ist_tr:
     kirmizi.append(f"E6 locales: item_stats EN {sorted(_ist_en)} ↔ TR {sorted(_ist_tr)} (RefinementStats stat satırı, ek 8)")
+# Ek 9 (Blok 283 D-1): RN item_stats ⊇ Server translationKey kümesi
+_sv = kardes_kaynak("Server")
+_sv_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}  # kanca GIT_DIR sızdırır
+_sv_r = subprocess.run(["git", "-C", _sv["kok"], "show", f"{_sv['ref']}:src/features/items/item.blueprint.ts"],
+                       capture_output=True, text=True, env=_sv_env)
+_sv_anahtar = set(re.findall(r"translationKey:\s*['\"]item_stats\.(\w+)['\"]", _sv_r.stdout)) if _sv_r.returncode == 0 else set()
+if len(_sv_anahtar) < 8:
+    kirmizi.append(f"E6 Server {_sv['ref']} item.blueprint.ts translationKey {len(_sv_anahtar)} < 8 — ÖLÇÜLEMEDİ ({_sv['kok']})")
+for a in sorted(_sv_anahtar):
+    for dil, kume in (("en", _ist_en), ("tr", _ist_tr)):
+        if a not in kume:
+            kirmizi.append(f"E6 locales/{dil}.json: item_stats.{a} yok — Server translationKey, Reforge stat satırı ham anahtar basar (KARAR 102)")
+    if a in _ist_en and a in _ist_tr and _loc_en.get(f"item_stats.{a}") == _loc_tr.get(f"item_stats.{a}"):
+        kirmizi.append(f"E6 locales/tr.json: item_stats.{a} «{_loc_tr.get(f'item_stats.{a}')}» EN ile aynı — TR yazılmamış (ek 9)")
 if len(_rs_anahtar) < 15:
     kirmizi.append(f"E6 RefinementScreen t() anahtarı {len(_rs_anahtar)} < 15 — ÖLÇÜLEMEDİ")
 if len(_tsx) < 100:
@@ -344,4 +363,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · defter 272 {len(BEKLENEN_272)} satır")
