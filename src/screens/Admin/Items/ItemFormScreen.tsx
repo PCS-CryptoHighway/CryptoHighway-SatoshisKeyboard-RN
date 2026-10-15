@@ -83,7 +83,6 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
   const styles = useStyles();
   const isEdit = route.params.mode === 'edit';
   const editingItemId = isEdit ? route.params.itemId : undefined;
-  const initialEditItem = isEdit ? route.params.initialItem : undefined;
   const [form, setForm] = useState<ItemFormState>(INITIAL_FORM);
   const [games, setGames] = useState<AdminGame[]>([]);
   const [categories, setCategories] = useState<AdminCategory[]>([]);
@@ -114,7 +113,8 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
         setCategories(categoriesResponse);
 
         if (isEdit) {
-          const existing = initialEditItem ?? (await getItem(editingItemId || ''));
+          // Blok 331: liste satırı uygulama dilinde (TR giydirilmiş) — form kaynak dilde (en) yeniden yükler.
+          const existing = await getItem(editingItemId || '');
 
           if (!active) {
             return;
@@ -152,7 +152,7 @@ const ItemFormScreen = ({ route, navigation }: Props) => {
     return () => {
       active = false;
     };
-  }, [editingItemId, initialEditItem, isEdit, route.params]);
+  }, [editingItemId, isEdit, route.params]);
 
   const updateField = <K extends keyof ItemFormState>(field: K, value: ItemFormState[K]) => {
     setForm(previous => ({ ...previous, [field]: value }));

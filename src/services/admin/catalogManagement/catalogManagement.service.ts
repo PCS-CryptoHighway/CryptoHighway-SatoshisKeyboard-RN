@@ -14,6 +14,14 @@ import {
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 100;
 
+/**
+ * KAYNAK DİL (Blok 331; Server 326): Server `GET /games`, `/games/:id` ve `/items` açıklamayı (Item'da adı da)
+ * `Accept-Language`a göre TR giydirir. Düzenleme formu yüklediğini `PUT` ile aynen geri yazar → yükleme
+ * kaynak dilde (en) olmalı, yoksa TR dilli admin EN kaynak satırın üstüne TR yazar. Liste uçları yalnız
+ * gösterir ve uygulama dilinde kalır; forma metin değil yalnız kimlik taşır.
+ */
+const KAYNAK_DIL = { headers: { 'Accept-Language': 'en' } };
+
 const extractErrorMessage = (fallback: string, error?: { message?: string }) => {
   if (error?.message && error.message.trim()) {
     return error.message;
@@ -35,7 +43,7 @@ export const getGames = async () => {
 };
 
 export const getGame = async (gameId: string) => {
-  const response = await apiClient.get<AdminGame>(`/games/${gameId}`);
+  const response = await apiClient.get<AdminGame>(`/games/${gameId}`, KAYNAK_DIL);
 
   if (response.error || !response.data) {
     throw new Error(extractErrorMessage('Game details could not be loaded.', response.error));
@@ -84,8 +92,18 @@ export const getItems = async () => {
   return response.data ?? [];
 };
 
+/** Düzenleme formu yüklemesi: Server'da tekil admin uç yok, liste kaynak dilde (en) okunur (KAYNAK_DIL). */
 export const getItem = async (itemId: string) => {
-  const items = await getItems();
+  const response = await apiClient.get<AdminItem[]>('/items', {
+    params: { page: DEFAULT_PAGE, size: DEFAULT_LIMIT },
+    ...KAYNAK_DIL,
+  });
+
+  if (response.error) {
+    throw new Error(extractErrorMessage('Item details could not be loaded.', response.error));
+  }
+
+  const items = response.data ?? [];
   const item = items.find(entry => entry.id === itemId);
 
   if (!item) {

@@ -49,20 +49,7 @@ export type ItemManagementStackParamList = {
     | {
         mode: 'edit';
         itemId: string;
-        initialItem?: {
-          id: string;
-          name: string;
-          description: string;
-          status: string;
-          imageUrl: string;
-          itemCode: string;
-          gameId?: string | null;
-          categoryId?: string | null;
-          metadata?: unknown;
-          consumable?: boolean;
-          createdAt?: string;
-          updatedAt?: string;
-        };
+        // Blok 331: liste satırı (uygulama dili) forma taşınmaz; form kaynak dilde (en) yükler.
       };
   CategoryList: undefined;
   CategoryForm: { mode: 'create' } | { mode: 'edit'; categoryId: string };

@@ -185,7 +185,6 @@ const ItemListScreen = () => {
               navigation.navigate('ItemForm', {
                 mode: 'edit',
                 itemId: item.id,
-                initialItem: item,
               })
             }
             style={[styles.actionButton, { borderColor: r('cizgi', K.white10) }]}
