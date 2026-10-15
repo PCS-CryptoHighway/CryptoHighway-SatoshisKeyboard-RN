@@ -23,6 +23,9 @@ export const USTUNE = {
   // 255'in bulduğu iOS ikizleri (`identity.piecesHeld` Localizable.stringsdict · `proving.correction.rate`
   // Proving.stringsdict) `sk`ye inince her satır KAPANDI diye kırmızıya düşer → sil.
   rehber: {
+    // KARAR 92 (sen dili) — RN Blok 343: kaynak iOS 317 (0a89b667) iOS 224'ü (0ffbf754, SOR-S «Başla») taşımıyor; RN eski
+    // kaynağın onaylı sözünü korur (eksiltme yok). iOS 224 317'ye/`sk`ye inince KAPANDI → sil.
+    'Get Started': { tr: ['Başlayın', 'Başla'] },
     'forge.tut.fail.burned.title': { tr: ['Kurban ve', 'Feda ve'] },
     'forge.tut.hero.desc': { tr: ['Aynı seviye kurban ve', 'Aynı seviye feda ve'] },
     'forge.tut.path.math.desc': { tr: ['aynı seviye kurban,', 'aynı seviye feda,'] },
@@ -35,66 +38,18 @@ export const USTUNE = {
     'subsTut.premium.note': { tr: ['kurban etmek', 'feda etmek'] },
     // KARAR 99 (button = düğme · "buton" 0 · tuş yalnız klavye/aksiyon tuşu) — RN Blok 272 (Denetim 270
     // DENETIM-ROL-SOZU-2026-10-15 §B (b), metin bayt bayt). iOS L2 dilimi `sk`ye inince KAPANDI → sil.
-    'forge.tut.gate.desc': {
-      tr: [
-        ['Reforge butonu ölü kalır', 'Reforge düğmesi ölü kalır'],
-        // KARAR 105 e (aşağıdaki blok): «Refine Master» boşluklu
-        ["RefineMaster'ın, eşyanın", "Refine Master'ın, eşyanın"],
-        ["RefineMaster, Omegatsu'dan", "Refine Master, Omegatsu'dan"],
-      ],
-      en: [
-        ['Your RefineMaster must', 'Your Refine Master must'],
-        ['RefineMaster drops from', 'Refine Master drops from'],
-      ],
-    },
     'forge.tut.transparency.rate.desc': { tr: ['Reforge butonunun üstünde', 'Reforge düğmesinin üstünde'] },
     'tier.tut.rule.max.desc': { tr: ['Reforge butonu ölür', 'Reforge düğmesi ölür'] },
     'lfa.tut.chain.ulti.d': { tr: ['Sol tuş 1,9 sn parlar', 'Sol düğme 1,9 sn parlar'] },
     'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
     'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
     'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
-    // KARAR 105 e (Master yazımı boşluklu tek biçim) — RN Blok 299 eki (Denetim 33 DENETIM-TR-ONAY-33-IOS-2026-10-15 §E-1;
-    // iOS 296 `sk-ios-ad-296` 57e731e9 sözü, bayt bayt; `forge.tut.gate.desc` yukarıda). iOS 296 `sk`ye inince KAPANDI → sil.
-    'forge.tut.gate.row.title': { en: ['RefineMaster level', 'Refine Master level'], tr: ['RefineMaster seviyesi', 'Refine Master seviyesi'] },
-    'forge.tut.gate.title': { en: [': RefineMaster', ': Refine Master'], tr: [': RefineMaster', ': Refine Master'] },
-    'tier.tut.rule.refinemaster.desc': {
-      en: [
-        ['Your RefineMaster must', 'Your Refine Master must'],
-        ['Only RefineMaster itself', 'Only Refine Master itself'],
-      ],
-      tr: [
-        ["RefineMaster'ın, eşyanın", "Refine Master'ın, eşyanın"],
-        ["Yalnız RefineMaster'ın kendisi", "Yalnız Refine Master'ın kendisi"],
-      ],
-    },
-    'tier.tut.rule.refinemaster.title': {
-      en: ['RefineMaster gates every rung', 'Refine Master gates every rung'],
-      tr: ['Her basamağı RefineMaster açar', 'Her basamağı Refine Master açar'],
-    },
     // KARAR 103 (a) trade = işlem — RN Blok 272 eki 2 (Denetim 274 DENETIM-KARAR95-SAYIM-2026-10-15 §A I11/R9,
     // metin bayt bayt). iOS L1 dilimi (`sk-ios-feda-266`) `sk`ye inince KAPANDI → sil.
     'lfa.tutorial.hurts.i1.d': { tr: ['Trade kızardığındaki', 'İşlem kızardığındaki'] },
     // KARAR 104 (a) "aynı seviye feda" — iOS 266 02acfae6 sözü, bayt bayt (ek 7). iOS 266 `sk`ye inince KAPANDI → sil.
     'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
     'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
-    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
-    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
-    "lfa.tut.flow.s4.d": { tr: ["drop'ları topla", "düşüşleri topla"] },
-    "lfa.tut.mech.odds.d": { tr: ["iyi drop şansı", "iyi düşüş şansı"] },
-    "lfa.tut.mech.odds.t": { tr: ["Drop Şansını Besler", "Düşüş Şansını Besler"] },
-    "lfa.tut.moves.drops.t": { tr: ["Drop'lar", "Düşüşler"] },
-    "lfa.tut.nav.hub.sub": { tr: ["Streak Protokolü & drop analizi", "Streak Protokolü ve düşüş analizi"] },
-    "lfa.tut.rates.ancient.t": { tr: ["Ancient drop — Ancient item", "Ancient düşüş — Ancient eşya"] },
-    "lfa.tut.rates.basic.t": { tr: ["Basic drop — Gold", "Basic düşüş — Gold"] },
-    "lfa.tut.rates.normal.t": { tr: ["Normal drop — Standard item", "Normal düşüş — Standard eşya"] },
-    "lfa.tut.rates.paragon.t": { tr: ["Paragon drop — Paragon item", "Paragon düşüş — Paragon eşya"] },
-    "lfa.tut.rates.primal.t": { tr: ["Primal drop — Primal Ancient item", "Primal düşüş — Primal Ancient eşya"] },
-    "lfa.tut.rates.title": { tr: ["Drop Oranları", "Düşüş Oranları"] },
-    "onboarding.point.streak.multiplies": { tr: ["zengin Omegatsu drop'u", "zengin Omegatsu düşüşü"] },
-    "streak.tut.anticheat.3": { tr: ["Drop yine ödül verir", "Düşüş yine ödül verir"] },
-    "streak.tut.drop.5": { tr: ["drop kilidi kombodan", "düşüş kilidi kombodan"] },
-    "streak.tut.sec.drop": { tr: ["DROP ÇARPANI", "DÜŞÜŞ ÇARPANI"] },
-    "streak.tut.tips.2": { tr: ["daha zengin drop", "daha zengin düşüş"] },
   },
   salon: {
     'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },
@@ -107,8 +62,6 @@ export const USTUNE = {
     'settings.notif.topic.trade': { tr: ['Trade', 'İşlem'] },
     'notifications.primer.body': { tr: ['Sistem, Pazar, Trade,', 'Sistem, Pazar, İşlem,'] },
     'settings.graphics.preset.d.performance.4': { tr: ['okunurluk takas edilmez', 'okunurluktan ödün verilmez'] },
-    // KARAR 110 f (dōjō tek yazım, EN) — RN Blok 320 (Denetim 316 §F (a)). iOS L1 (Blok 319) `sk`ye inince KAPANDI → sil.
-    'settings.graphics.fps.60': { en: ['(dojo warp emblem', '(dōjō warp emblem'] },
   },
   lonca: {
     // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
@@ -117,11 +70,12 @@ export const USTUNE = {
     'orderhub.feeds.quiet': { tr: ['Her zincir, her trade', 'Her zincir, her işlem'] },
   },
   magaza: {
-    'subs.p1xRule': { tr: ["scroll ve item'lar takas görür.", 'scroll ve eşyalar el değiştirir.'] },
-    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
-    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
-    "guide.drop.title": { tr: ["DROP SİSTEMİ", "DÜŞÜŞ SİSTEMİ"] },
-    "purchase.drop.title": { tr: ["LASER FOCUS AGAIN DROP ORANLARI", "LASER FOCUS AGAIN DÜŞÜŞ ORANLARI"] },
+    // KARAR 94 (item = eşya) — RN Blok 343 (onay 44 ölçümü): iOS 317 (0a89b667) bu dört satırda hâlâ «item» (iOS 333'ün 42
+    // satırı dışında kaldı); söz iOS 333'ünkü («feda eşyası» · «taban eşya»). iOS aynası inince KAPANDI → sil.
+    'guide.forge.i1': { tr: ['Itemları 4 kademede', 'Eşyaları 4 kademede'] },
+    'guide.forge.i4': { tr: ['feda itemın yerine', 'feda eşyasının yerine'] },
+    'guide.subs.i2': { tr: ['tüm taban itemlar Standard', 'tüm taban eşyalar Standard'] },
+    'guide.subs.i3': { tr: ['fonksiyon itemları Paragon', 'fonksiyon eşyaları Paragon'] },
   },
   defterler: {
     // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
@@ -139,35 +93,11 @@ export const USTUNE = {
       ],
     },
   },
-  // KARAR 110 b (drop = düşüş) — RN Blok 320 (Denetim 316 §B (b), metin bayt bayt). iOS L1 (Blok 319) `sk`ye inince KAPANDI → sil.
-  ilerleme: {
-    "streak.drop.title": { tr: ["DROP ORANI — TABAN", "DÜŞÜŞ ORANI — TABAN"] },
-    "streak.how.body": { tr: ["daha iyi drop.", "daha iyi düşüş."] },
-    "streak.tut.anticheat.3": { tr: ["Drop yine ödül verir", "Düşüş yine ödül verir"] },
-    "streak.tut.drop.5": { tr: ["drop kilidi kombodan", "düşüş kilidi kombodan"] },
-    "streak.tut.sec.drop": { tr: ["DROP ÇARPANI", "DÜŞÜŞ ÇARPANI"] },
-    "streak.tut.tips.2": { tr: ["daha zengin drop", "daha zengin düşüş"] },
-  },
-  sezon: {
-    // + onay 40 A-6 (DENETIM-TR-ONAY-40-RN-2026-10-15; KARAR 57 run = koşu; tur = Clash turn). iOS aynası inince KAPANDI → sil.
-    "highway.earn.capReached": {
-      tr: [
-        ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"],
-        ["Turların sayılmaya", "Koşuların sayılmaya"],
-      ],
-    },
-    "highway.earn.drop": { tr: ["LFA drop", "LFA düşüşü"] },
-  },
-  // KARAR 110 c (realize = sonuçlanmış; onay 40 D-3) — RN Blok 334. iOS `sk.m3.piyasa.board.bos` (c57542e9/1c6aec29) hâlâ
-  // «GERÇEKLEŞEN»; iOS aynası inince KAPANDI → sil. Üretici `src/sk/piyasa/sozlesme/uret.mjs` (Blok 334'ten beri uygular).
-  piyasa: {
-    'sk.m3.piyasa.board.bos': { tr: ['BUGÜN GERÇEKLEŞEN İŞLEM YOK', 'BUGÜN SONUÇLANMIŞ İŞLEM YOK'] },
-  },
-  // KARAR 91 (düz kesme; onay 42 §C d) — RN Blok 334: Server `sefer.icerik.ts:357` (2bd2c66a) «LFA'da» düz; iOS `Sefer.strings`
-  // hâlâ kıvrık. Server `sk`ye + iOS aynası inince KAPANDI → sil.
-  sefer: {
-    'sefer.empty': { tr: ['LFA\u2019da düşen', "LFA'da düşen"] },
-  },
+  // KAPANDI 10-16 (RN Blok 343), kaynak iOS `origin/sk-ios-kesme-317` 0a89b667 (iOS 319 L1 + 296 + 317/334 aynaları) — 35 satır
+  // silindi: ilerleme 6 + rehber 16 + magaza 2 + sezon 1 (KARAR 110 b düşüş) · rehber 5 (KARAR 105 e Refine Master) · magaza
+  // `subs.p1xRule` (KARAR 103) · ayarlar `settings.graphics.fps.60` (110 f dōjō) · sezon `highway.earn.capReached` (onay 40 A-6) ·
+  // piyasa `sk.m3.piyasa.board.bos` (110 c, Blok 334) · sefer `sefer.empty` (KARAR 91, Blok 334). Onaylı metinler `esya_rn`
+  // E7 `ONAY_320` / E8 `ONAY_334` çivisinde bayt bayt kalır.
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.
   // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR — KAPANDI: iOS b6 7ffed752 (tur 15) +
