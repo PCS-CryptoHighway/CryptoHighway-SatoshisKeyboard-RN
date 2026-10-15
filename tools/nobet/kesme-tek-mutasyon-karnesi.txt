@@ -4,6 +4,7 @@ M3 RN-yerli TR tabloda kıvrık kesme: öldü (nobet=1)
 M4 hukuki istisna düzeldi, satır kalır: öldü (nobet=1)
 M5 kaynak-aynası istisnası iOS'tan ayrı düzeldi: öldü (nobet=1)
 M6 istisna satırı başka anahtarı örter: öldü (nobet=1)
+M7 capFull.hxp kıvrık ’ geri gelir (istisna kapandı): öldü (nobet=1)
 
-TUTTU 6/6 · geçersiz 0
+TUTTU 7/7 · geçersiz 0
 ağaç: temiz
