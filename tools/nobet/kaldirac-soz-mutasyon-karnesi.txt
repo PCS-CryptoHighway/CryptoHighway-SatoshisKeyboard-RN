@@ -1,0 +1,9 @@
+M1 EN line2 eski söze döner: öldü (nobet=1)
+M2 TR line2 eski söze döner: öldü (nobet=1)
+M3 TR madde imi düşer: öldü (nobet=1)
+M4 EN tek harf sapar (bayt): öldü (nobet=1)
+M5 'acoount' döner: öldü (nobet=1)
+M6 'succesfully' döner: öldü (nobet=1)
+
+TUTTU 6/6 · geçersiz 0
+ağaç: temiz
