@@ -136,9 +136,12 @@ M147 rehber satırına «item'lar» döner: öldü (nobet=1)
 M148 onaylı 343 satırı deftere geri yazılır: öldü (nobet=1)
 M149 mağaza rehberi forge.i1 onaylı metinden sapar: öldü (nobet=1)
 M153 mağaza rehberi subs.i3 onaylı metinden sapar: öldü (nobet=1)
+M154 rehber hurts.i1.d «İşlem kızardığındaki»ne döner: öldü (nobet=1)
+M155 rehber laser.sub «Master verimi» iddiasına döner (KARAR 111): öldü (nobet=1)
+M156 EN rehber laser.sub «Masters' yield»e döner: öldü (nobet=1)
 M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz): öldü (nobet=1)
 M135 sefer.empty onaylı metinden sapar: öldü (nobet=1)
 M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat): öldü (nobet=1)
 
-TUTTU 141/141 · geçersiz 0
+TUTTU 144/144 · geçersiz 0
 ağaç: temiz
