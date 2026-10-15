@@ -91,3 +91,10 @@
 # Onay 40 (DENETIM-TR-ONAY-40-RN-2026-10-15, başka göz): 30 ONAY → silindi; #25 capFull.hxp (score → skor, ’ → ') · #26 capReached
 # (Turların → Koşuların) DÜZELT yeni metinle kalır (yazan 320 → onay 41+ başka göz; tools/dil-ustune.mjs üstüne yazar).
 # Onay 43 (DENETIM-TR-ONAY-43-IOS-RN-2026-10-15, başka göz): 2/2 ONAY (capFull.hxp · capReached) → silindi. Defter 0 satır.
+# Blok 334 (onay 40 D-3 · KARAR 110 c realize = sonuçlanmış · 104 eylem = kapat; onay 42 §C d · KARAR 91; orkestra 571a6c0f):
+# «Gerçekleşen kâr» → «Sonuçlanmış kâr» (locales 2 elle) · piyasa board.bos «SONUÇLANMIŞ İŞLEM» (dil-ustune) · sefer.empty düz kesme
+# (dil-ustune; Server 2bd2c66a bayt bayt). Onay başka göz (onay 44; onaysiz_334.py).
+realizeSheet.explanationOne	"Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır."
+realizeSheet.explanationOther	"Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır."
+src/sk/piyasa/dil/tr.json:sk.m3.piyasa.board.bos	"BOŞ · BUGÜN SONUÇLANMIŞ İŞLEM YOK"
+src/sk/ekranlar/sefer/dil/tr.json:sefer.empty	"Sefere yollayacak parça yok. Yol yalnız kazandığını alır: LFA'da düşen ya da günlük tablonun ödediği bir parça."
