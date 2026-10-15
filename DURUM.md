@@ -1,5 +1,14 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-sors-233 — Blok 233: SOR-S kalanı, bütün oyuncu TR metninde "siz" → "sen" (KARAR 92 · DENETIM-SOR-S-RN-2026-10-15) (dal `sk-rn-sors-233` ← `sk-rn-siz-232` 9543de01, worktree `RN-sors-233`, `node_modules` APFS klonu `RN-siz-232`; Opus 5.5 · High; orkestra local_959cdf00; **Blok 233**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm:** denetim §A 43 · §B 19 · §C 24 · §V 5 · §E 4 = 95 satır; §E4 `trades.harvest.error.message` 232'de yapılmış → **94**. 88 satır tabloda "şimdi" sütunuyla bayt bayt; 6'sı yalnız yazım farkı (`\n` · R029'da 214'ün ' kesmesi) — gerçek sapma 0. §E1–E3 (232'nin deseni `alın/belirleyin` yakalamıyordu) bu blokta. HUKUKİ 12 (§H) ve gerçek çoğul 4 dokunulmadı; 16 ölü anahtar silinmedi, metni düzeldi.
+- **(1) ✓ kırmızı `c90b8cbf`:** yeni filo nöbeti `metin_sen` (T1 49 katalog · bütün yapraklar, dizi/`returnObjects` dahil, `{{…}}` yer tutucu hariç, denetim §L 4 deseni · T2 adıyla istisna: çoğul 4 + hukuki 12, bayat/vakum istisna kırmızı → kendiliğinden kapanır · T3 defter bayt bayt + `onaysiz_233.py` beklenen küme) → taban 🔴 188 (T1 94 + T3 94). `hata_sen` S2 defter kümesi `BEKLENEN | BEKLENEN_233`; `dosya:anahtar` satırını T3'e bırakır.
+- **(2) ✓ `35a169a1`:** 94 TR satırı denetimin "yeni" sütunu (iOS 217/224 ile bayt bayt; ’ → ' 0 kaldı) · EN ve anahtar değişmedi · tr.json'da yalnız 93 değer satırı değişti (biçim gürültüsü 0) + rehber `Get Started` "Başla" · onaysız defter +94 → **122** satır (KARAR 81 c: metni Blok 230 denetimi önerdi, 233 yazdı; onay başka göz) → `metin_sen` 🟢 (5339 TR satırı) · `hata_sen` 🟢.
+- **(3) ✓ mutasyon `de69c16e`:** `metin_sen` **10/10 · geçersiz 0**, ağaç temiz (ürün satırı emir/iyelik · SK ⓘ içeriği · SK dil `size` · hukuki ve çoğul istisna bayat · defter silinir/sapar · `Sizin`).
+- **(4) kanıt:** tsc **0** · hedefli jest (TR katalogunu okuyan 12 dosya) **424/424** · hızlı filo (ana `IOS/`) 🟢 52 · 🔴 1 `sk_rehber_dil` — R043 rehber `Get Started` iOS'ta **Blok 224** dalında "Başla" (`IOS-siz-224` 48290567), iOS `sk`ye inmedi; `--ios ../IOS-siz-224` ile 🟢 (317 anahtar) → **önkoşul iOS Blok 224**; filo/kanca `SK_IOS_KOK=IOS-siz-224` ile koşar. Tam filo + tam jest yük kapısında (5 dk ort. < 40) — sonuç aşağıda.
+- **Deneyim kabulü (1–4) ölçülemedi** (açık Android emülatörü yok); değişiklik yalnız TR metni.
+
 ## 2026-10-15 · RN-siz-232 — Blok 232: TR hata cümlelerinde "siz" → "sen" (KARAR 92 · TR okuma 6 §B-2) (dal `sk-rn-siz-232` ← `sk-rn-ayna-214` 65118543, worktree `RN-siz-232`, `node_modules` APFS klonu `RN-ayna-214`; Opus 5.5 · High; orkestra local_60d975c2; **Blok 232**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) ölçüm:** `src/localization/locales/tr.json` hata yollarında (anahtar "error" içerir) "siz" **28** satır — denetim 27 saymıştı; fazlası `trades.harvest.error.message` ("GOLD'unuz var", aynı rol → bu blok yazdı). §B-1 salon `fight.gate.stanceChamber` "STANCE CHAMBER" **0** (214'te aynalandı) → dokunulmadı.
