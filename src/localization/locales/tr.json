@@ -10,7 +10,7 @@
     "network": {
       "title": "Bağlantı Koptu",
       "description": "Ağ bağlantısı bekleniyor…",
-      "reconnecting": "Yeniden Bağlanılıyor…"
+      "reconnecting": "Yeniden Bağlanıyor…"
     },
     "error": "Hata",
     "locked": "Yakında geliyor",
@@ -453,8 +453,8 @@
     "qty": "Miktar",
     "bidPrice": "Alış Fiyatı",
     "askPrice": "Satış Fiyatı",
-    "bidShort": "Bid",
-    "askShort": "Ask",
+    "bidShort": "Alış",
+    "askShort": "Satış",
     "noBids": "Alış emri yok",
     "noAsks": "Satış emri yok",
     "loadingOrderBook": "Emir defteri yükleniyor…",

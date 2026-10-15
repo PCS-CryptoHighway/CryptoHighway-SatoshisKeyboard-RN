@@ -12,7 +12,6 @@
 # Blok 233 (2026-10-15): SOR-S RN kalanı — metni Blok 230 denetimi önerdi (DENETIM-SOR-S-RN-2026-10-15 §A §B §C §V §E;
 # iOS 217 ile aynı satırlar bayt bayt), Blok 233 tabloya yazdı. HUKUKİ 12 (§H) ve gerçek çoğul 4 burada YOK.
 # SK katalogu satırı `dosya:anahtar` biçimindedir. Beklenen küme: tools/nobet/onaysiz_233.py.
-inventory.empty.description	"Henüz eşya yok.\nMarketi keşfet, alım-satıma başla."
 # Blok 255 (2026-10-15, KARAR 94 eşya · 95 ek "al ve sat" · 96 feda): metni Blok 250 denetimi
 # (DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A-2 · §B · §C) önerdi, Blok 255 yazdı → onay başka göz (nöbet esya_rn E4,
 # küme tools/nobet/onaysiz_255.py). `lfa.equipment.notOwnedDescription` aynı rol, denetim tablosunda yoktu (255 yazdı).
@@ -21,22 +20,12 @@ inventory.empty.description	"Henüz eşya yok.\nMarketi keşfet, alım-satıma b
 # Blok 255 eki (2026-10-15, DENETIM-TR-ONAY-11-RN §L, başka göz Blok 257): 68 ONAY satırı silindi (onaysiz_233 +
 # hata_sen BEKLENEN aynı commit); 29 DÜZELT yeni metinle KALIR (metni 257 yazdı → onay 12 başka göz). Aşağıdaki 9 satır
 # defter dışı aynı rol ("öge" 7 · "trade yap" 2), metni 255 yazdı.
-caravan.searchItems	"Eşya ara…"
-profileScreen.sales.empty_state	"Burada henüz eşya ya da teklif bulunamadı."
 # Blok 255 eki 3 (2026-10-15, DENETIM-TR-ONAY-12-RN §L, başka göz Blok 265): 64 ONAY satırı silindi (onaysiz_233 /
 # onaysiz_255 aynı commit); 3 DÜZELT (#20 · #59 · #64) yeni metinle KALIR (metni 265 yazdı → onay 13+ başka göz).
 # Aşağıdaki 14 satır aynı rol (featureTerminalBody: trading → işlem, bid → teklif): üç nokta "..." → tek karakter "…" (esya_rn E5), yazan 255 → onay başka göz.
-common.searchPlaceholder	"Ara…"
-common.network.description	"Ağ bağlantısı bekleniyor…"
-common.network.reconnecting	"Yeniden Bağlanılıyor…"
-common.loading	"Yükleniyor…"
-forgotPasswordFlow.otp.verifying	"Doğrulanıyor…"
-registration.otp.verifying	"Doğrulanıyor…"
-registration.name.placeholder	"Adını yaz…"
-terminalPro.loadingOrderBook	"Emir defteri yükleniyor…"
-terminalPro.searchPairs	"Çift ara…"
-action.calculating	"Hesaplanıyor…"
-caravan.ad.loading	"Reklam yükleniyor…"
-iap.subs.sheet.checking	"Abonelik kontrol ediliyor…"
-iap.subs.sheet.loadingPlans	"Planlar yükleniyor…"
-iap.subs.sheet.featureTerminalBody	"Gerçek zamanlı işlem ve teklif emirleri"
+common.network.reconnecting	"Yeniden Bağlanıyor…"
+# Blok 255 eki 4 (2026-10-15, DENETIM-TR-ONAY-15-RN §L, başka göz Blok 273): 16 ONAY satırı silindi (onaysiz_233 boş,
+# onaysiz_255 aynı commit); #6 common.network.reconnecting yeni metinle KALIR (metni 273 yazdı → onay 16). Emir defteri
+# etiketi Bid/Ask → Alış/Satış (onay 15 §B dar istisnayı reddetti), yazan 255 → onay 16 başka göz.
+terminalPro.bidShort	"Alış"
+terminalPro.askShort	"Satış"

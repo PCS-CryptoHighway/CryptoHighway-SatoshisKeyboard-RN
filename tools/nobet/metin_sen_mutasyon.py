@@ -28,10 +28,11 @@ M = [
      "Ya birlikte kazarsınız", "Ya birlikte kazarsın"),
     # Blok 255 eki (onay 11): rehber `Get Started` ve `linkSolanaWallet.title` ONAY → defterden çıktı; çapa DÜZELT satırlarına.
     # Blok 255 eki 3 (onay 12): 233 kümesinde tek satır kaldı (`inventory.empty.description`); çapalar ona.
-    ("M8 defter satırı onaysız silinir (233 kümesi)", "tools/i18n/onaysiz_tr.txt",
-     "inventory.empty.description\t", "inventory.empty.descriptionX\t"),
-    ("M9 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "Marketi keşfet, alım-satıma başla.", "Marketi keşfet, alım-satıma başla!"),
+    # Blok 255 eki 4 (onay 15): 233 kümesi boş → T3 kümeye onaylı (defterde olmayan) satır geri girince kırmızı.
+    ("M8 233 kümesine onaylı satır geri girer (defterde yok)", "tools/nobet/onaysiz_233.py",
+     "BEKLENEN_233 = frozenset({\n})", "BEKLENEN_233 = frozenset({\n    \"signin.header\",\n})"),
+    ("M9 233 kümesine SK katalog satırı geri girer (dosya:anahtar)", "tools/nobet/onaysiz_233.py",
+     "BEKLENEN_233 = frozenset({\n})", "BEKLENEN_233 = frozenset({\n    \"src/sk/ekranlar/rehber/dil/tr.json:Get Started\",\n})"),
     ("M10 izin listesine sızdırma: 'sizin' sözü (siz…)", "src/localization/locales/tr.json",
      "Hesabını silmek istediğinden emin misin?", "Sizin hesabı silmek istediğinden emin misin?"),
 ]

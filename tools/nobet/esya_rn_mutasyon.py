@@ -23,8 +23,8 @@ M = [
      "seansından sonra item düşebilir", "seansından sonra eşya düşebilir"),
     ("M7 takas izni bayat (barter üçlüsü değişti)", LO,
      "hediye edilemez, takas edilemez, satılamaz", "hediye edilemez, devredilemez, satılamaz"),
-    ("M8 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "common.loading\t\"Yükleniyor…\"\n", ""),
-    ("M9 tablo defterden sapar (bayt)", LO, "\"Planlar yükleniyor…\"", "\"Planlar yükleniyor… \""),
+    ("M8 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "terminalPro.askShort\t\"Satış\"\n", ""),
+    ("M9 tablo defterden sapar (bayt)", LO, "\"askShort\": \"Satış\"", "\"askShort\": \"Satış \""),
     ("M10 SK ⓘ içeriğine item girer (icerik-tr)", "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json",
      "öteki eşyalarının", "öteki item'larının"),
     ("M11 öge döner (Caravan arama)", LO, "\"Eşya ara…\"", "\"Öge ara…\""),
@@ -32,7 +32,7 @@ M = [
     ("M13 'Teklif işlem' döner (teklif başarı)", LO, "tutarındaki teklifin gönderildi.", "tutarındaki Teklif işlemin gönderildi."),
     ("M14 'BID' döner (satış geçmişi boş hâli)", LO, "eşya ya da teklif bulunamadı.", "eşya ya da BID bulunamadı."),
     ("M15 üç nokta döner (yükleniyor)", LO, "\"Yükleniyor…\"", "\"Yükleniyor...\""),
-    ("M16 Bid/Ask istisnası bayat (etiket değişti, liste kalmış)", LO, "\"bidShort\": \"Bid\"", "\"bidShort\": \"Alış\""),
+    ("M16 emir defteri Bid etiketi geri gelir (onay 15 §B istisnası yok)", LO, "\"bidShort\": \"Alış\"", "\"bidShort\": \"Bid\""),
 ]
 
 

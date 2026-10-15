@@ -21,16 +21,17 @@ M = [
     # Blok 234: M4/M5 çapası onaylanan (defterden çıkan) satırdan defterde kalan DÜZELT satırına taşındı.
     # Blok 255 eki (onay 11): #1–3 ONAY → çapalar onay 11 DÜZELT satırlarına (defterde kalır) taşındı.
     # Blok 255 eki 3 (onay 12): onay 11 DÜZELT satırları ONAY → çapalar onay 12 DÜZELT / eki 3 satırlarına taşındı.
+    # Blok 255 eki 4 (onay 15): defterde 3 satır kaldı (reconnecting · bidShort · askShort); çapalar onlara.
     ("M4 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "\"Hesaplanıyor…\"", "\"Hesaplanıyor… \""),
+     "\"Yeniden Bağlanıyor…\"", "\"Yeniden Bağlanıyor… \""),
     ("M5 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "caravan.ad.loading\t\"Reklam yükleniyor…\"\n", ""),
+     "terminalPro.bidShort\t\"Alış\"\n", ""),
     ("M6 salon STANCE CHAMBER döner", "src/sk/ekranlar/salon/dil/tr.json",
      "\"fight.gate.stanceChamber\": \"DURUŞ ODASI\"", "\"fight.gate.stanceChamber\": \"STANCE CHAMBER\""),
     ("M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki)", "tools/i18n/onaysiz_tr.txt",
-     "caravan.ad.loading\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\ncaravan.ad.loading\t"),
-    ("M9 onay 12 DÜZELT sapar: 'bir' geri girer (tablo ↔ defter)", "src/localization/locales/tr.json",
-     "Burada henüz eşya ya da teklif bulunamadı.", "Burada henüz bir eşya ya da teklif bulunamadı."),
+     "terminalPro.bidShort\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\nterminalPro.bidShort\t"),
+    ("M9 onay 15 DÜZELT sapar: Bid/Ask etiketi (tablo ↔ defter)", "src/localization/locales/tr.json",
+     "\"askShort\": \"Satış\"", "\"askShort\": \"Satış.\""),
     ("M7 emir -In: 'dokunun' döner", "src/localization/locales/tr.json",
      "Tekrar denemek için dokun.", "Tekrar denemek için dokunun."),
 ]

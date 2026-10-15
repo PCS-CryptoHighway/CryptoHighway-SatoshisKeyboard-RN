@@ -3,5 +3,4 @@ metnini Blok 230 (denetim) önerdi, Blok 233 tabloya yazdı; onay başka göz (K
 silerken bu kümeden de AYNI commit'te çıkarır. Biçim: `anahtar` (locales/tr.json) ya da `dosya:anahtar` (SK katalogu).
 """
 BEKLENEN_233 = frozenset({
-    "inventory.empty.description",
 })
