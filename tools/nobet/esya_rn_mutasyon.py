@@ -30,6 +30,9 @@ M = [
     ("M11 öge döner (Caravan arama)", LO, "\"Eşya ara...\"", "\"Öge ara...\""),
     ("M12 'trade yap' döner (karşılama)", LO, "kripto al ve sat.", "kripto trade yap."),
     ("M13 'Teklif işlem' döner (teklif başarı)", LO, "tutarındaki teklifin gönderildi.", "tutarındaki Teklif işlemin gönderildi."),
+    ("M14 'BID' döner (satış geçmişi boş hâli)", LO, "eşya ya da teklif bulunamadı.", "eşya ya da BID bulunamadı."),
+    ("M15 üç nokta döner (yükleniyor)", LO, "\"Yükleniyor…\"", "\"Yükleniyor...\""),
+    ("M16 Bid/Ask istisnası bayat (etiket değişti, liste kalmış)", LO, "\"bidShort\": \"Bid\"", "\"bidShort\": \"Alış\""),
 ]
 
 

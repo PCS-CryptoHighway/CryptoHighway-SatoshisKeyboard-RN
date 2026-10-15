@@ -12,6 +12,7 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
   E5 (onay 11 §L, Blok 255 eki) "öge" 0 (KARAR 94) · "trade yap…" / "trade işlem…" 0 (KARAR 95: işlem; nesneli fiil "al ve sat")
      · "Teklif işlem…" 0 (rol adı cümlede küçük, "işlem" trade rolünde değil).
      Onay 12 §L (Blok 255 eki 3): "BID" 0 (bid rolü = teklif) · üç ayrı nokta "..." 0 (tek karakter "…").
+     Dar istisna: `terminalPro.bidShort` "Bid" — emir defteri Bid/Ask sütun etiketi (ayrı rol).
   Dar istisna (adıyla; kendiliğinden kapanır — yaprak artık sözü taşımıyorsa ya da yoksa BAYAT/VAKUM = kırmızı):
      · AYNA: iOS'tan bayt bayt aynalanan magaza 23 · lonca 3 · rehber 7 "item" satırı + magaza `subs.p1xRule` "takas" —
        iOS 244/248 `sk`ye inince ayrı ayna dilimi; iOS metni gelince satır sözü bırakır → kırmızı → listeden sil.
@@ -76,6 +77,7 @@ TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi
     ("src/sk/ekranlar/salon/dil/tr.json", "showcase.limit.full"),
 }
 AYNA_TAKAS = {(_MAG, "subs.p1xRule")}
+BID_IZIN = {(_TR, "terminalPro.bidShort")}  # emir defteri Bid/Ask sütun etiketi (piyasa alış fiyatı rolü, teklif değil)
 
 
 def yapraklar(d, yol=""):
@@ -126,11 +128,12 @@ for (c, k), v in sorted(tablo.items()):
                           (TEKLIF_ISLEM, "Teklif işlem", "KARAR 95 → teklif"), (BID, "BID", "bid rolü → teklif"),
                           (UC_NOKTA, "...", "üç nokta tek karakter …")):
         h = bul(desen, v)
-        if h:
+        if h and not (desen is BID and (c, k) in BID_IZIN):
             kirmizi.append(f"E5 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
 for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
                        (NOT_ITEM, ITEM, "köken notu"),
-                       (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas")):
+                       (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas"),
+                       (BID_IZIN, BID, "Bid/Ask etiketi")):
     for y in sorted(ist):
         if y not in tablo:
             kirmizi.append(f"istisna yaprağı yok ({ad}): {y[0]}: {y[1]} (VAKUM)")

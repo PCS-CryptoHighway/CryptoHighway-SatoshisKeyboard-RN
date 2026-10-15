@@ -4,13 +4,13 @@
     "appName": "CryptoHighway",
     "or": "veya",
     "search": "Ara",
-    "searchPlaceholder": "Ara...",
+    "searchPlaceholder": "Ara…",
     "price": "Fiyat",
     "close": "Kapat",
     "network": {
       "title": "Bağlantı Koptu",
-      "description": "Ağ bağlantısı bekleniyor...",
-      "reconnecting": "Yeniden Bağlanılıyor..."
+      "description": "Ağ bağlantısı bekleniyor…",
+      "reconnecting": "Yeniden Bağlanılıyor…"
     },
     "error": "Hata",
     "locked": "Yakında geliyor",
@@ -21,7 +21,7 @@
     "continue": "Devam Et",
     "ok": "Tamam",
     "success": "Tamamlandı",
-    "loading": "Yükleniyor...",
+    "loading": "Yükleniyor…",
     "tapToRetry": "Yeniden denemek için dokun",
     "all": "Tümü",
     "submit": "Gönder",
@@ -140,7 +140,7 @@
       "resend": "Tekrar Gönder",
       "resendText": "Kodu almadın mı? ",
       "resendedText": "Kod gönderildi!",
-      "verifying": "Doğrulanıyor..."
+      "verifying": "Doğrulanıyor…"
     },
     "password": {
       "header": "Yeni şifreni belirle",
@@ -284,11 +284,11 @@
       "resend": "Tekrar Gönder",
       "resendText": "Kodu almadın mı? ",
       "resendedText": "Kod gönderildi!",
-      "verifying": "Doğrulanıyor..."
+      "verifying": "Doğrulanıyor…"
     },
     "name": {
       "header": "Yeni hesap oluştur",
-      "placeholder": "Adını yaz...",
+      "placeholder": "Adını yaz…",
       "button": "Devam Et",
       "validation": {
         "minLength": "Ad en az 2 karakter olmalıdır."
@@ -457,14 +457,14 @@
     "askShort": "Ask",
     "noBids": "Alış emri yok",
     "noAsks": "Satış emri yok",
-    "loadingOrderBook": "Emir defteri yükleniyor...",
+    "loadingOrderBook": "Emir defteri yükleniyor…",
     "spread": "Makas:",
     "selectPair": "Pair Seç",
     "tapToChoose": "Seçmek için dokun",
     "tapToChoosePair": "İşlem çifti seçmek için dokun",
     "change": "Değiştir",
     "selectTradingPair": "İşlem Çifti Seç",
-    "searchPairs": "Çift ara...",
+    "searchPairs": "Çift ara…",
     "noPairsFound": "Çift bulunamadı",
     "noTradingPairs": "Mevcut işlem çifti yok"
   },
@@ -477,7 +477,7 @@
     "title": "Envanter",
     "empty": {
       "title": "Envanterinde eşya yok",
-      "description": "Henüz eşya yok.\nAlım-satıma başlamak için pazara göz at."
+      "description": "Henüz eşya yok.\nMarketi keşfet, alım-satıma başla."
     }
   },
   "openMerchant": {
@@ -513,7 +513,7 @@
     "sideBuy": "AL",
     "sideSell": "SAT",
     "sell": "Sat",
-    "calculating": "Hesaplanıyor..."
+    "calculating": "Hesaplanıyor…"
   },
   "orderCard": {
     "limit": "Limit",
@@ -545,7 +545,7 @@
       "title": "Reklam İzle",
       "subtitle": "Kısa video izleyerek sanal $ kazan.",
       "comingSoon": "Yakında",
-      "loading": "Reklam yükleniyor...",
+      "loading": "Reklam yükleniyor…",
       "watchBtn": "İzle",
       "rewardGold": "+{{gold}} Gold",
       "subtitleGold": "Kısa bir video izle, {{gold}} Gold al.",
@@ -554,7 +554,7 @@
     },
     "empty": "Şu an eşya yok.",
     "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak.",
-    "searchItems": "Eşya ara..."
+    "searchItems": "Eşya ara…"
   },
   "lastTransaction": {
     "title": "Geçmiş",
@@ -683,7 +683,7 @@
     },
     "sales": {
       "title": "Satış Geçmişi",
-      "empty_state": "Burada henüz bir eşya veya BID bulunamadı.",
+      "empty_state": "Burada henüz eşya ya da teklif bulunamadı.",
       "seeAll": "Tümünü Gör",
       "tabs": {
         "listings": "Satışlarım",
@@ -1584,15 +1584,15 @@
         "confirm": "Premium'a geç"
       },
       "sheet": {
-        "checking": "Abonelik kontrol ediliyor...",
-        "loadingPlans": "Planlar yükleniyor...",
+        "checking": "Abonelik kontrol ediliyor…",
+        "loadingPlans": "Planlar yükleniyor…",
         "noPlan": "Plan bulunamadı",
         "heroActive": "Premium üyesin, tüm özelliklere erişimin var!",
         "heroLocked": "Tüm premium özelliklerin kilidini aç",
         "featureSignalTitle": "Pro Sinyaller",
         "featureSignalBody": "Tüm premium sinyallere erişim",
         "featureTerminalTitle": "Terminal Al-Sat",
-        "featureTerminalBody": "Gerçek zamanlı trading ve bid işlemleri",
+        "featureTerminalBody": "Gerçek zamanlı işlem ve teklif emirleri",
         "active": "AKTİF",
         "duration": {
           "MONTHLY": "aylık",
