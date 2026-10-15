@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-sonuc-303 — Blok 303: Uyanış sonuç kartı "kazandı ∧ alan yok" rolü (onay 29 E-1; iOS 302 ikizi; dal `sk-rn-sonuc-303` ← RN sk **9a504742**, worktree `RN-sonuc-303`, `node_modules` APFS klonu `RN-his-264`; Opus 5.5 · High; orkestra local_571a6c0f; **Blok 303**) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm:** `src/sk/uyanis/ekran/Strike.tsx` `satir()` kazandı ∧ `field == null` → `uyanis.sonuc.sanal` «Virtual money — no real money moved.» (kaybeden satırı); web `StrikeStage.tsx` `standing()` aynı dalda `strike:result.noField`. Yeni jest `__tests__/sk-uyanis/sonuc-alan.test.tsx` (A1–A7) taban 9a504742'de **🔴 5 kırık · 2 geçti** (A4 kaybeden/düz · A5 alan var dalları zaten doğru).
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
