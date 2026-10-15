@@ -43,6 +43,7 @@ import {
   type YuvaTanimi,
 } from '../../../../sk/ekranlar/aktivite/ekipman';
 import { useBadgeStatus, useLFAGameItems, useRozetYuvalari } from '../../../../hook/LFA/lfa.hook';
+import { pasifAdi } from '../../../../sk/lfa/rozetPasif';
 import type { BadgeSlotResponse, BadgeStatusResponse } from '../../../../services/lfa/lfa.types';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
 
@@ -286,7 +287,7 @@ const RozetBolumu: React.FC<{
             <Ikon ad="rosette" boy={moderateScale(16)} renk={altin} />
             <View style={s.esnekAralik}>
               <Text style={[inter(14, 'bold'), { color: altin }]}>
-                {aktif.itemCode ? pasifEsyaAdi(aktif.itemCode, [lfaEsyalari, yuvaEsyalari]) : aktif.displayName}
+                {aktif.itemCode ? pasifAdi(aktif) ?? pasifEsyaAdi(aktif.itemCode, [lfaEsyalari, yuvaEsyalari]) : aktif.displayName}
               </Text>
               {aktif.passiveState ? (
                 <SkYazi rol="rozet" renk={aktif.passiveState === 'DORMANT' ? soluk : aksan}>

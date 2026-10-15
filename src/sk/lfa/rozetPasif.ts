@@ -33,6 +33,11 @@ export interface AktifRozet {
   /** Sahip olunan en yüksek kopyanın seviyesi; uyurken `null`. */
   passiveLevel?: number | null;
   passiveState?: PasifDurumu;
+  /**
+   * Server Blok 304 (add-only, KARAR 105): pasif eşyanın KATALOG adı (DB `Item.name`); uyuyan
+   * (DORMANT, sahip olunmayan) pasifte de dolu, katalogda yoksa `null`. Eski sunucuda alan yok.
+   */
+  passiveName?: string | null;
 }
 
 /** Sunucudan gelen eşya listesi satırı (envanter · kuşanılı · rozet yuvası): kod + katalog adı. */
@@ -49,6 +54,16 @@ export const esyaAdiBul = (kod: string, kaynaklar: ReadonlyArray<ReadonlyArray<A
     if (typeof ad === 'string' && ad.trim() !== '') return ad;
   }
   return null;
+};
+
+/**
+ * Rozet pasifinin adı (Blok 304): `passiveName ?? <oyuncunun listelerindeki sunucu adı> ?? null`.
+ * Pasif satırı · uyku toast'ı · Activity rozet kartı bu tek kuraldan okur; ad uydurulmaz.
+ */
+export const pasifAdi = (r: AktifRozet | null | undefined, ad?: string | null): string | null => {
+  if (!r) return null;
+  if (typeof r.passiveName === 'string' && r.passiveName.trim() !== '') return r.passiveName;
+  return typeof ad === 'string' && ad.trim() !== '' ? ad : null;
 };
 
 /**
@@ -84,10 +99,10 @@ export const goldBonusDegeri = (p: number): string => i18next.t('lfa.gold.bonusV
 /** Dar hücre (Activity rozet yuvası) — "+70% Gold". */
 export const goldBonusKisa = (p: number): string => i18next.t('lfa.gold.bonusShort', { p });
 
-/** D6 — "Omegatsu Master · Lv 10 · ACTIVE" / "Omegatsu Master · ASLEEP". `ad`: sunucu adı (`esyaAdiBul`). */
+/** D6 — "Omegatsu Master · Lv 10 · ACTIVE" / "Omegatsu Master · ASLEEP". Ad `pasifAdi` (Blok 304 `passiveName` önce). */
 export const pasifSatiri = (r: AktifRozet, ad?: string | null): string => {
   const durum = pasifDurumu(r);
-  const parcalar = [esyaAdi(r.itemCode, ad)];
+  const parcalar = [esyaAdi(r.itemCode, pasifAdi(r, ad))];
   if (durum !== 'DORMANT' && typeof r.passiveLevel === 'number') {
     parcalar.push(i18next.t('lfa.passive.level', { level: r.passiveLevel }));
   }

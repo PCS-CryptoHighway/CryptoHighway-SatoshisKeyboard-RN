@@ -351,4 +351,15 @@ describe('yüzeyler — render', () => {
     m = metinler(await ciz(<EkipmanBolumu />));
     expect(m).toEqual(expect.arrayContaining(['EKİPMAN', 'MÜHÜRLÜ', 'SET BONUSU', 'UYUYOR', 'Bu eşya sende yok. Edindiğinde uyanır.']));
   });
+  it('EQUIPMENT uyuyan pasif: Server 304 passiveName önce (listede olmasa da katalog adı; KARAR 105)', async () => {
+    mockRozet = ROZET({
+      setComplete: true,
+      equippedCount: 3,
+      activeBadge: { setId: 's', itemCode: 'ULTIMATE_MASTER', displayName: 'Ultimate Master Badge', description: '', passives: {}, passiveLevel: null, passiveState: 'DORMANT', passiveName: 'Ultimate Master' },
+    });
+    await dil('en');
+    const m = metinler(await ciz(<EkipmanBolumu />));
+    expect(m).toContain('Ultimate Master');
+    expect(m).not.toContain('ULTIMATE_MASTER');
+  });
 });

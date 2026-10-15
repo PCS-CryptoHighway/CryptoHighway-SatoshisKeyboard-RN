@@ -260,6 +260,36 @@ describe('Activity rozet yuvası', () => {
   });
 });
 
+describe('LFA Badge — sunucu passiveName (Server Blok 304 · KARAR 105)', () => {
+  it('EN: uyuyan pasif listede yok ama sunucu adı gelir → satır + toast katalog adıyla; sabit rozet adı yok', async () => {
+    await dil('en');
+    mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {}, passiveName: 'Ultimate Master' });
+    mockDurum.slot = yuva({ availablePassives: ['PRISM_REFRACTOR'], passiveLevel: null, passiveState: 'DORMANT', passives: null });
+    mockDurum.esyalar = [SAHIP[0]];
+    const m = metinler(await ciz(<LfaEquipmentScreen />));
+    expect(m).toContain('Ultimate Master · ASLEEP');
+    expect(m).not.toContain('ULTIMATE_MASTER · ASLEEP');
+    expect(mockAc.mock.calls[0][1]).toMatchObject({
+      message: "Your badge passive Ultimate Master is asleep: you don't own it. It wakes when you do.",
+    });
+    expect(m.join('\n')).not.toMatch(/Ultimate Master Paragon/);
+  });
+  it('rozet adı yoksa ekran başlığı (uydurma «Ultimate Master Paragon» değil)', async () => {
+    await dil('en');
+    mockDurum.badge = { ...rozet(), activeBadge: { ...rozet().activeBadge!, displayName: undefined as unknown as string } };
+    mockDurum.slot = yuva();
+    const m = metinler(await ciz(<LfaEquipmentScreen />));
+    expect(m.join('\n')).not.toMatch(/Ultimate Master Paragon/);
+    expect(m).toContain('LFA Badge');
+  });
+  it('Activity rozet kartı: passiveName önce', async () => {
+    await dil('en');
+    mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {}, passiveName: 'Ultimate Master' });
+    mockDurum.esyalar = [SAHIP[0]];
+    expect(metinler(await ciz(<AccountInfo />))).toContain('ASLEEP');
+  });
+});
+
 describe('LFA Equipment — set listesi Server kataloğundan (KARAR 106 · Blok 299)', () => {
   const vektor = require('./__vektor__/sunucu-katalog.json');
   const omega = vektor.katalog.find((k: { itemCode: string }) => k.itemCode === 'OMEGATSU_MASTER');

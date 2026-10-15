@@ -33,6 +33,7 @@ import {
   esyaAdiBul,
   goldBonusSatiri,
   goldBonusYuzdesi,
+  pasifAdi,
   pasifDurumu,
   pasifSatiri,
 } from '../../sk/lfa/rozetPasif';
@@ -69,7 +70,8 @@ const LfaEquipmentScreen = () => {
   // KARAR 105: eşya adı sunucudan (envanter · kuşanılı · rozet yuvası; iOS `pasifEsyaAdi`); yoksa kod.
   const adKaynaklari = [inventoryData?.data, equippedData?.data, badgeSlot?.equippedItems];
   const sunucuAdi = (kod: string) => esyaAdiBul(kod, adKaynaklari);
-  const aktifPasifAdi = activeBadge ? sunucuAdi(activeBadge.itemCode) : null;
+  // Blok 304: sunucunun `passiveName`i önce (uyuyan pasifte de), sonra oyuncunun listeleri; yoksa kod.
+  const aktifPasifAdi = activeBadge ? pasifAdi(activeBadge, sunucuAdi(activeBadge.itemCode)) : null;
   // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
   usePasifUykuBildirimi(activeBadge, aktifPasifAdi);
 
@@ -173,7 +175,7 @@ const LfaEquipmentScreen = () => {
               </View>
               <Text style={styles.badgeTitle}>
                 {isComplete
-                  ? badgeStatus?.activeBadge?.displayName ?? t('lfa.equipment.defaultBadgeName')
+                  ? badgeStatus?.activeBadge?.displayName ?? t('lfa.equipment.badgeTitle') // KARAR 105: sabit ad («Ultimate Master Paragon») uydurulmaz
                   : t('lfa.equipment.badgeTitle')}
               </Text>
               <Text style={styles.badgeSubtitle}>

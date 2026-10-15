@@ -13,6 +13,7 @@ import {
   goldBonusDegeri,
   goldBonusSatiri,
   goldBonusYuzdesi,
+  pasifAdi,
   pasifSatiri,
   rozetYuvasiEtiketi,
   uykuKarari,
@@ -95,6 +96,24 @@ describe('D6 — pasif satırı', () => {
     const kaynaklar = [undefined, [{ itemCode: 'APS_MASTER', name: '' }], [{ itemCode: 'APS_MASTER', name: 'APS Master' }]];
     expect(esyaAdiBul('APS_MASTER', kaynaklar)).toBe('APS Master');
     expect(esyaAdiBul('OMEGATSU_MASTER', kaynaklar)).toBeNull();
+  });
+});
+
+describe('Blok 304 — sunucunun passiveName\'i (KARAR 105; uyuyan pasifte de)', () => {
+  it('sıra: passiveName ?? oyuncu listesindeki sunucu adı ?? kod', async () => {
+    const uyuyan = ultimate({ passiveLevel: null, passiveState: 'DORMANT', passives: {}, passiveName: 'Ultimate Master' });
+    expect(pasifAdi(uyuyan, null)).toBe('Ultimate Master');
+    expect(pasifAdi(uyuyan, 'Liste Adı')).toBe('Ultimate Master');
+    expect(pasifAdi(ultimate({ passiveName: null }), 'Ultimate Master')).toBe('Ultimate Master');
+    expect(pasifAdi(ultimate({ passiveName: '  ' }), null)).toBeNull();
+    expect(pasifAdi(null, 'x')).toBeNull();
+    await dil('en');
+    // uyuyan (sahip olunmayan) pasif artık kod değil katalog adıyla
+    expect(pasifSatiri(uyuyan)).toBe('Ultimate Master · ASLEEP');
+    await dil('tr');
+    expect(pasifSatiri(uyuyan)).toBe('Ultimate Master · UYUYOR');
+    // eski sunucu (alan yok) + liste yok → kod (ad uydurulmaz)
+    expect(pasifSatiri(ultimate({ passiveLevel: null, passiveState: 'DORMANT', passives: {} }))).toBe('ULTIMATE_MASTER · UYUYOR');
   });
 });
 

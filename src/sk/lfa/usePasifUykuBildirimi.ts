@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18next from 'i18next';
 import { SheetAPI } from '../../store/sheetStore';
 import { useAuthStore } from '../../store/authStore';
-import { AktifRozet, esyaAdi, pasifDurumu, uykuIsaretAnahtari, uykuKarari } from './rozetPasif';
+import { AktifRozet, esyaAdi, pasifAdi, pasifDurumu, uykuIsaretAnahtari, uykuKarari } from './rozetPasif';
 
 const islenen = new Set<string>();
 
@@ -35,7 +35,7 @@ export const pasifUykusunuIsle = async (
         'notice',
         {
           title: i18next.t('lfa.passive.asleep.toastTitle'),
-          message: i18next.t('lfa.passive.asleep.toastBody', { item: esyaAdi(rozet.itemCode, ad) }),
+          message: i18next.t('lfa.passive.asleep.toastBody', { item: esyaAdi(rozet.itemCode, pasifAdi(rozet, ad)) }),
           autoDismissMs: 4000,
         },
         { allowBackdropClose: true },
