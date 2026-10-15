@@ -62,11 +62,11 @@ const LFAMiniScreen = () => {
         {/* Stats */}
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>CPS</Text>
+            <Text style={styles.statLabel}>{t('lfa.screen.cps')}</Text>
             <Text style={styles.statValue}>{cps.toFixed(1)}</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>CPT</Text>
+            <Text style={styles.statLabel}>{t('lfa.screen.cpc')}</Text>
             <Text style={styles.statValue}>{cpc.toFixed(1)}</Text>
           </View>
           <View style={styles.statCard}>
