@@ -481,16 +481,16 @@
     }
   },
   "openMerchant": {
-    "title": "Merchant Aç",
-    "price": "Fiyat",
+    "title": "İlan Aç",
+    "price": "Fiyat (GOLD)",
     "quantity": "Miktar",
-    "total": "Toplam",
+    "total": "Toplam (GOLD)",
     "notePlaceholder": "Alıcılar için not ekle (isteğe bağlı)",
     "cancel": "İptal",
-    "listForSale": "Satışa Çıkar",
+    "listForSale": "Listele",
     "available": "Mevcut: {{count}}",
     "errors": {
-      "priceRequired": "Geçerli bir sanal $ miktarı gir.",
+      "priceRequired": "Geçerli bir GOLD miktarı gir.",
       "quantityTooLow": "Miktar en az 1 olmalıdır.",
       "quantityTooHigh": "Sahip olduğundan ({{max}}) fazlasını listeleyemezsin.",
       "unknown": "Eşya şu an listelenemiyor. Lütfen tekrar dene."
@@ -601,10 +601,10 @@
     "harvest": {
       "button": "Hasat",
       "dialog": {
-        "title": "Kar Hasatı",
-        "message": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
+        "title": "Kâr Hasadı",
+        "message": "{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcret: {{gold}} GOLD. Devam edilsin mi?",
         "noProfit": "Açık pozisyonlarının mevcut fiyatlarda hasat edilecek kârı yok.",
-        "freeHarvest": "{{count}} pozisyon için sanal {{profit}} kar hasatı.\nÜcretsiz. Devam edilsin mi?",
+        "freeHarvest": "{{count}} pozisyon için sanal {{profit}} kâr hasadı.\nÜcretsiz. Devam edilsin mi?",
         "confirm": "Onayla",
         "close": "Kapat",
         "cancel": "İptal"
@@ -638,7 +638,7 @@
       "insufficientUsdTitle": "Yetersiz SANAL $",
       "insufficientGoldMessage": "Bu işlemi yapmak için {{needed}} GOLD gerekiyor. Elinde {{balance}} GOLD var.",
       "insufficientUsdMessage": "Bu pozisyonu açmak için sanal $ bakiyen yetersiz. Elinde sanal {{balance}} var. Sanal $ asla satılmaz, ücretsiz edinilir: oyun ödülleri, Daily Streak, Günlük Operasyon ve sunulduğu yerde ödüllü reklamlarla gelir.",
-      "harvestMessage": "{{harvested}} pozisyon için sanal {{profit}} kâr hasatı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
+      "harvestMessage": "{{harvested}} pozisyon için sanal {{profit}} kâr hasadı. Ücret: {{gold}} GOLD. Devam edilsin mi?",
       "harvestPrompt": "Açık pozisyonlar şimdi hasat edilsin mi?",
       "noProfits": "Hasat edilecek kâr yok."
     }
