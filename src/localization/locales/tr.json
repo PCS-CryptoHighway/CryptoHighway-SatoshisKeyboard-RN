@@ -1619,7 +1619,7 @@
   "leverageWarning": {
     "title": "Kaldıraçlı İşlem Uyarısı",
     "line1": "• Signal sayfasındaki analizin dışında hareket ediyorsun",
-    "line2": "• Bu bir oyun deneyimidir, gerçek borsa değildir",
+    "line2": "• Bu oyun canlı piyasa verisi ve sanal parayla oynanır",
     "line3": "• İstatistikler Binance API'den çekilmektedir",
     "dontShow": "30 gün boyunca gösterme",
     "continue": "Devam Et"
