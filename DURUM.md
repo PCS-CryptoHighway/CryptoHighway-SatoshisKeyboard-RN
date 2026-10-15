@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-grafik-259 — Blok 259: KARAR 97 SK grafik OFFLINE katmanı (dal `sk-rn-grafik-259` ← RN sk 9a504742, worktree `RN-grafik-259`, `node_modules` APFS klonu `RN-capa-205` (aynı yarn.lock); Opus 5.5 · High; orkestra local_98339cf9)
+
+- **(0) ölçüm:** `src/sk/terminal/grafik/SkTerminalGrafigi.tsx` OFFLINE'da eski veriyi soluk bile göstermiyordu, yalnız veri boşken durum satırı (denetim `DENETIM-GRAFIK-CEVRIMDISI-2026-10-15.md` §C satır 43). iOS 258 (`sk-ios-grafik-258`) henüz push'lanmadı → metin emsali web `PriceChart.tsx` OfflineLine + `common:ago.*`; iOS'un mevcut `sk.terminal.grafik.canliYok` ("OFFLINE · no live price") ve `sk.terminal.sonGorulen` ("son görülen") sözleri.
+- **(1) ✓ `926dcebe` 🔴:** `src/sk/terminal/__tests__/grafikCevrimdisi259.test.tsx` (modül yok → kırmızı).
+- **(2) ✓ `0803525f`:** `grafik/cevrimdisi.ts` (saf: `yasYazisi` · `sonGercekNokta` = WS tiki ile geçmişin son noktasından yenisi · `cevrimdisiSatiri`) · bileşen OFFLINE'da WebView opaklığı 0.4 + ortada tek satır "OFFLINE · last seen $83,160.00 · 31h 05m ago" / "ÇEVRİMDIŞI · son görülen $83.160,00 · 31 sa 05 dk önce", saniyede bir yenilenir; ne tik ne nokta → `canliYok`. İz kodu (FK6JTC1W) grafikte yok (G5). Yeni 4 anahtar `dil/yerli.json` ayrı blok (`_ne_grafik`), TR `tools/i18n/onaysiz_tr.txt` (dosya bu tabanda yoktu; 233'te de doğuyor → birleşimde satırlar birleşir). jest 9/9 · tsc 0 · eslint 0 · ad taraması 0.
+- **(3) bekleyen:** mutasyon `karne/259/mutasyon.py` · nöbet filosu · tam jest — 05:09 load 1 dk 760 / 5 dk 308; kapı 5 dk < 40.
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
