@@ -125,8 +125,7 @@ M = [
     ("M80 TR item_stats İngilizce kalır", LO, "\"combo_damage\": \"Kombo Hasar Bonusu\"", "\"combo_damage\": \"Combo Damage Bonus\""),
     ("M81 Server blueprint okunamaz (ÖLÇÜLEMEDİ)", "tools/nobet/esya_rn.py", "show\", f\"{_sv['ref']}:src/features/items/item.blueprint.ts\"",
      "show\", f\"{_sv['ref']}:src/features/items/yok.ts\""),
-    ("M82 defter ek 10 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nitem_stats.refine_cap\t", "\nitem_stats.SILINDI\t"),
-    ("M83 TR değer defterden ayrılır", LO, "\"leverage_multiplier\": \"Kaldıraç\"", "\"leverage_multiplier\": \"Kaldıraç Çarpanı\""),
+    # Onay 24: defter boşaldı → deftere bağlı M82 · M83 çıktı (boş-defter kuralını M58/M59 sınar).
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),

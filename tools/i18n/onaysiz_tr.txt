@@ -63,6 +63,5 @@
 # kümesi RN item_stats'a. iOS stat.* bayt bayt 4 (aps_bonus · omegatsu_multiplier · fire_stacks · combo_damage) deftere girmez;
 # iOS stat.* karşılığı olmayan 3 aşağıda: refine_cap yeni ("… Tavanı" kalıbı) · leverage_multiplier ← iOS "Leverage" = "Kaldıraç"
 # (stat.* değil) · phase_multiplier_bonus yeni (RN «Omegatsu Fazı» + "… Bonusu" kalıbı). Onay başka göz.
-item_stats.refine_cap	"Reforge Seviye Tavanı"
-item_stats.leverage_multiplier	"Kaldıraç"
-item_stats.phase_multiplier_bonus	"Faz Çarpanı Bonusu"
+# Onay 24 (2026-10-15, DENETIM-TR-ONAY-24-RN-2026-10-15, başka göz): 3/3 ONAY (ek 10 item_stats) → silindi
+# (onaysiz_272 BEKLENEN_272 boş, aynı commit). Defter 0 satır.

@@ -7,9 +7,5 @@ _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 19 (DENETIM-TR-ONAY-19-RN-2026-10-15): kalan 30 satır ONAY → küme boş.
 # Onay 22 (DENETIM-TR-ONAY-22-RN-2026-10-15): ek 5'in 2 satırı ONAY → küme boş.
 # Onay 23 (DENETIM-TR-ONAY-23-RN-2026-10-15): ek 7 rehber 2 + Blok 283 11 satır ONAY → küme boş.
-BEKLENEN_272 = frozenset({
-    # ek 10 (onay 23 §D-1): Reforge stat etiketi, iOS stat.* karşılığı yok
-    "item_stats.refine_cap",
-    "item_stats.leverage_multiplier",
-    "item_stats.phase_multiplier_bonus",
-})
+# Onay 24 (DENETIM-TR-ONAY-24-RN-2026-10-15): ek 10 item_stats 3 satır ONAY → küme boş.
+BEKLENEN_272 = frozenset()
