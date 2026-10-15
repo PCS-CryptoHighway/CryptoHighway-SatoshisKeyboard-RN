@@ -20,6 +20,12 @@ jest.mock('i18next', () => ({
   exists: () => false,
   t: (k: string) => k,
 }));
+jest.mock('react-native-reanimated', () => ({
+  ...require('react-native-reanimated/mock'),
+  makeMutable: (v: unknown) => ({ value: v }),
+  // Resmi sahtede yok; sinemalar azaltılmış hareketi sorar.
+  useReducedMotion: () => false,
+}));
 jest.mock('../../../services/apiClient', () => ({
   ApiClient: jest.fn(),
   apiClient: { get: jest.fn(), post: jest.fn(), delete: jest.fn() },
@@ -64,10 +70,19 @@ const iki = (ad: string) => {
   const v = vaka(ad);
   const s = useDenemeToreni.getState();
   s.isle(kaynak(v.onceki, v.oncekiSimdi as string), Date.parse(v.oncekiSimdi as string));
-  s.isle(kaynak(v.yeni, v.simdi), Date.parse(v.simdi));
+  const k = kaynak(v.yeni, v.simdi);
+  // Uygulamada cevap okunduğu an cihaz saatidir; testte cihaz saati cevabın anına kurulur.
+  jest.setSystemTime(Date.parse(v.simdi));
+  s.isle(k, Date.parse(v.simdi));
+  sonKaynak = k;
   return v;
 };
+let sonKaynak: DenemeYolKaynagi | undefined;
 
+/** İstek zinciri (kus → servis → apiClient) birkaç mikro görevdir; sahte saatte de akar. */
+const bosalt = async () => {
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+};
 const yazi = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAllByType(Text).map(t => [t.props.children].flat().join('')).join('|');
 const var_ = (r: ReactTestRenderer.ReactTestRenderer, id: string) => r.root.findAll(n => n.props.testID === id).length > 0;
@@ -76,20 +91,24 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
   if (!n) throw new Error(`düğme yok: ${id}`);
   await act(async () => {
     n.props.onPress();
+    await bosalt();
   });
 };
 
 let qc: QueryClient;
+/** Her test kendi ağacını söker (açık kalan katman bir sonraki testin gösterimini kapardı). */
+const agaclar: ReactTestRenderer.ReactTestRenderer[] = [];
 const ciz = (k?: DenemeYolKaynagi) => {
   qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   let r!: ReactTestRenderer.ReactTestRenderer;
   act(() => {
     r = ReactTestRenderer.create(
       <QueryClientProvider client={qc}>
-        <SkDenemeToreniKatmani uid="u-1" kaynak={k} />
+        <SkDenemeToreniKatmani uid="u-1" kaynak={k ?? sonKaynak} />
       </QueryClientProvider>,
     );
   });
+  agaclar.push(r);
   return r;
 };
 
@@ -99,11 +118,21 @@ beforeEach(() => {
   get.mockReset();
   get.mockResolvedValue({ error: { status: 404, message: 'Not Found' } });
   useDenemeToreni.getState().sifirla();
+  sonKaynak = undefined;
   useTorenKuyrugu.setState({ kuyruk: [] });
   denemeToreniBayragi.sondur();
   mockDil = 'en';
 });
 afterEach(() => {
+  act(() => {
+    agaclar.splice(0).forEach(a => {
+      try {
+        a.unmount();
+      } catch {
+        // test kendi söktü
+      }
+    });
+  });
   jest.useRealTimers();
 });
 
@@ -157,6 +186,13 @@ describe('C1 tek tören', () => {
     expect(otomatikSessiz()).toBe(true);
     expect(useDenemeToreni.getState().gosterim).toBeNull();
   });
+  it('C1 açılım metni sunucunun satırından: dakika `unlocked[].atMs`, kalan süre oyun saatiyle', () => {
+    iki('G2 dakika 10');
+    const r = ciz();
+    expect(yazi(r)).toContain('MINUTE 10 · TRIAL KEYBOARD UNLOCKED');
+    // vektör: cevap 08:10:01, endsAt 08:30:00 → 19:59 (web `fmtClock` saniye yukarı)
+    expect(yazi(r)).toContain('Fun modules only · 19:59 left');
+  });
   it('C1 söküm bayrağı indirir (bayrak sızarsa bütün törenler susar)', () => {
     iki('G2 dakika 10');
     const r = ciz();
@@ -192,6 +228,7 @@ describe('C2 Equip', () => {
     expect(KUSANMA_YOLU).toBe('/sk/keyboard/equip');
     await act(async () => {
       coz({ data: { equipped: null, keyboards: [] }, error: undefined });
+      await bosalt();
     });
     expect(bayat).toHaveBeenCalledWith({ queryKey: ['sk-path', 'u-1'] });
     expect(var_(r, 'deneme-toren-acilim')).toBe(false);
@@ -322,6 +359,12 @@ describe('C4 söz', () => {
     expect(TABLO.en['sk.deneme.kusan.ag']).toBe(ie['errors.auth.network']);
     expect(TABLO.tr['sk.deneme.kusan.ag']).toBe(it_['errors.auth.network']);
   });
+  iosIt(`${iosKok ? '' : '⚪ ÖLÇÜLEMEDİ (../IOS T5 yok) · '}his: birincil düğme medium, ikincil light (iOS T5 SKDenemeDugmesi)`, () => {
+    const ios = fs.readFileSync(path.join(iosKok!, 'CryptoHighway/SK/Rehber/SKDenemeToreni.swift'), 'utf8');
+    expect(ios).toContain('SFXManager.shared.haptic(birincil ? .medium : .light)');
+    const rn = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
+    expect(rn).toMatch(/if \(birincil\) fx\.his\('medium'\);\s*else fx\.his\('light'\);/);
+  });
   const webIt = webVar ? it : it.skip;
   webIt(`${webVar ? '' : '⚪ ÖLÇÜLEMEDİ (../CryptoHighwayApp yok) · '}C4 EN = web 221 EN; tek istisna ad yasası (çivili)`, () => {
     for (const [k, [f, w]] of Object.entries(SOZ)) {
@@ -338,19 +381,20 @@ describe('C4 söz', () => {
     const defter = new Set(
       fs.readFileSync(ONAYSIZ, 'utf8').split('\n').map(s => s.split('#')[0].trim()).filter(Boolean),
     );
-    const kaynak = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
+    const toren = fs.readFileSync(path.resolve(__dirname, '../SkDenemeToreni.tsx'), 'utf8');
     for (const k of Object.keys(SOZ)) {
       expect([k, !!TABLO.en[k], !!TABLO.tr[k], defter.has(k)]).toEqual([k, true, true, true]);
-      if (!k.startsWith('sk.deneme.gorunum.')) expect([k, kaynak.includes(`'${k}'`)]).toEqual([k, true]);
+      if (!k.startsWith('sk.deneme.gorunum.')) expect([k, toren.includes(`'${k}'`)]).toEqual([k, true]);
     }
-    expect(kaynak.includes("'sk.deneme.gorunum.'")).toBe(true);
-    expect(kaynak.includes("'sk.deneme.kusan.ag'")).toBe(true);
+    expect(toren.includes("'sk.deneme.gorunum.'")).toBe(true);
+    expect(toren.includes("'sk.deneme.kusan.ag'")).toBe(true);
   });
   it('C4 TR tören metni çizer (TR tablosu)', () => {
     mockDil = 'tr';
     iki('G2 dakika 10');
     const r = ciz();
-    expect(yazi(r)).toContain(tr['sk.deneme.acilim.sonra']);
-    expect(yazi(r)).toContain(tr['sk.deneme.acilim.kusan']);
+    expect(yazi(r)).toContain(tr['sk.deneme.acilim.sonra'].toLocaleUpperCase('tr'));
+    expect(yazi(r)).toContain(tr['sk.deneme.acilim.kusan'].toLocaleUpperCase('tr'));
+    expect(yazi(r)).toContain('10. DAKİKA · DENEME KLAVYESİ AÇILDI');
   });
 });

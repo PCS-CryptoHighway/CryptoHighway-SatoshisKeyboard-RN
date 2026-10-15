@@ -92,6 +92,10 @@ export const kademe = (x: number | null | undefined): Kademe | null => {
   return null;
 };
 
+/** iOS `SKKlavyeMerdiveni.kaldirac(kademe, arti)`: bandın başı + 0,1 × artı, tek haneye yuvarlı (Blok 279). */
+export const merdivenKaldiraci = (k: Kademe, arti: number): number =>
+  Math.round((BANTLAR.find(b => b.id === k)!.baslangic + 0.1 * arti) * 10) / 10;
+
 /** iOS `SKKlavyeMerdiveni.klavyeAdi` (artı bugün 0: kuşanılan klavye M2'de). */
 export const klavyeAdi = (k: Kademe, arti = 0): string =>
   k === 'pal'

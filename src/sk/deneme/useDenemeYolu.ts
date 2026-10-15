@@ -7,7 +7,7 @@
  * Okunduğu an saklanır: kalan süre `serverNow` farkıyla oyun saatinden sayılır (`gorunum.ts`).
  */
 import { useEffect, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { yolOku, type DenemeDurumu, type IlerlemeHali, type YolDurumu } from '../../services/skIlerleme/skIlerleme.service';
 import { denemeGorunumu, oyunSaati, sunucuFarki, ustBarCipi, type UstBarCipi } from './gorunum';
 import { DENEME_YOL_ONEKI } from '../../providers/WebSocketProvider/cuzdanDurtusu';
@@ -48,14 +48,25 @@ const sonrakiAn = (k: DenemeYolKaynagi | undefined, cihazMs: number): number | n
   return s != null && Number.isFinite(s) ? s : null;
 };
 
+/**
+ * Aynı önbelleğin zamanlayıcısız gözlemcisi (Blok 279: deneme töreni). Zamanlayıcı tek kalır: yalnız
+ * `useDenemeYolu` (üst çubuk) kurar; ikinci gözlemci aynı ana ikinci okuma koymaz. `istemci` verilirse
+ * sağlayıcı yerine o (tören uygulamanın tek `queryClient`ını açıkça verir — sağlayıcının verdiğinin aynısı).
+ */
+export const useDenemeKaynagi = (uid: string | undefined, istemci?: QueryClient): DenemeYolKaynagi | undefined =>
+  useQuery(
+    {
+      queryKey: [DENEME_YOL_ANAHTARI, uid],
+      queryFn: denemeKaynagiOku,
+      enabled: !!uid,
+      staleTime: 30_000,
+    },
+    istemci,
+  ).data;
+
 export const useDenemeYolu = (uid: string | undefined): DenemeYolKaynagi | undefined => {
   const qc = useQueryClient();
-  const { data } = useQuery({
-    queryKey: [DENEME_YOL_ANAHTARI, uid],
-    queryFn: denemeKaynagiOku,
-    enabled: !!uid,
-    staleTime: 30_000,
-  });
+  const data = useDenemeKaynagi(uid);
   const sorulan = useRef<number | null>(null);
   useEffect(() => {
     if (!uid) return;
