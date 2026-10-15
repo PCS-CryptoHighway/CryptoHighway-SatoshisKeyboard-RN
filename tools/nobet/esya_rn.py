@@ -63,7 +63,7 @@ NESNE = re.compile(r"\bnesne\w*", re.I)
 URUN = re.compile(r"\bürün\w*", re.I)
 TAKAS = re.compile(r"\btakas\w*", re.I)
 KURBAN = re.compile(r"\bkurban\w*", re.I)
-OGE = re.compile(r"\böge\w*", re.I)
+OGE = re.compile(r"\bö[gğ]e\w*", re.I)  # onay 19 D-1: "öğe" (ğ'li yazım) da KARAR 94 → eşya
 TRADE_YAP = re.compile(r"\btrade\w* (?:yap|işlem)\w*", re.I)
 TEKLIF_ISLEM = re.compile(r"\bteklif işlem\w*", re.I)
 BID = re.compile(r"\bbids?\b", re.I)
@@ -101,6 +101,7 @@ AYNA_ITEM = {(_MAG, k) for k in (
                            "lfa.tut.rates.ancient.t", "lfa.tut.rates.primal.t", "lfa.tut.virtual.value.d",
                            "subsTut.compliance.body")}
 HUKUKI_ITEM = {(_TR, "termsOfUse.sections[1].content")}
+HUKUKI_OGE = {(_TR, "termsOfUse.sections[1].content")}  # onay 19 D-1 ğ deseni hukuki metne değdi; karar Reader
 NOT_ITEM = {(_CH, "kaynak")}  # dosyanın köken notu (editör sözü, oyuncuya çizilmez; denetim §A-1 Server ikizi)
 TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi (denetim §B "kalır")
     (_TR, "errors.sk.notTransferable"),
@@ -175,10 +176,10 @@ for (c, k), v in sorted(tablo.items()):
                           (TEKLIF_ISLEM, "Teklif işlem", "KARAR 95 → teklif"), (BID, "BID", "bid rolü → teklif"),
                           (UC_NOKTA, "...", "üç nokta tek karakter …")):
         h = bul(desen, v)
-        if h and not (desen is BID and (c, k) in BID_IZIN):
+        if h and not (desen is BID and (c, k) in BID_IZIN) and not (desen is OGE and (c, k) in HUKUKI_OGE):
             kirmizi.append(f"E5 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
 for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
-                       (NOT_ITEM, ITEM, "köken notu"),
+                       (NOT_ITEM, ITEM, "köken notu"), (HUKUKI_OGE, OGE, "hukuki öğe"),
                        (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas"),
                        (AYNA_TRADE, TRADE, "ayna trade (Server L3)"), (HUKUKI_TRADE, TRADE, "hukuki trade"),
                        (BID_IZIN, BID, "Bid/Ask etiketi"), (TUS_IZIN, TUS, "tuş + düğme (Denetim 270 §B kalır)")):
