@@ -48,6 +48,9 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      okur → RN `item_stats` (EN + TR) ⊇ Server `item.blueprint.ts` `translationKey` kümesi (Server kökü/ref filo env'inden,
      `ortak.kardes_kaynak('Server')`; okunamaz ya da küme < 8 ise ÖLÇÜLEMEDİ = kırmızı) · TR ≠ EN. Server'da olmayan
      RN anahtarları (`mugetsu_multiplier` · `cps_limit`) kalır (eksiltme yok; silme Reader).
+     Ek 11 (onay 24 §D-2 · orkestra KARARI, KARAR 57; iOS onaylı `stat.*` 2/2 + Reforge ekranı 3/3 «… Tavanı»): stat "Limit"
+     rolü tek TR söz **Tavanı** — TR stat etiketlerinde (`item_stats.*` · `lfa.items.*.statLabel`) "Limit/Limiti" 0. Dar
+     istisna adıyla: ölü `item_stats.cps_limit` (Server'da 0, çizim 0; silme Reader) — söz kalkınca BAYAT, anahtar gidince VAKUM.
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -322,6 +325,21 @@ for a in sorted(_sv_anahtar):
             kirmizi.append(f"E6 locales/{dil}.json: item_stats.{a} yok — Server translationKey, Reforge stat satırı ham anahtar basar (KARAR 102)")
     if a in _ist_en and a in _ist_tr and _loc_en.get(f"item_stats.{a}") == _loc_tr.get(f"item_stats.{a}"):
         kirmizi.append(f"E6 locales/tr.json: item_stats.{a} «{_loc_tr.get(f'item_stats.{a}')}» EN ile aynı — TR yazılmamış (ek 9)")
+# Ek 11 (onay 24 §D-2): stat "Limit" rolü TR'de tek söz «Tavanı»
+LIMIT = re.compile(r"\blimit\w*", re.I)
+LIMIT_OLU = {"item_stats.cps_limit"}  # ölü anahtar (Server translationKey kümesinde 0); silme Reader
+_stat_tr = {k: v for k, v in _loc_tr.items()
+            if k.startswith("item_stats.") or (k.startswith("lfa.items.") and k.endswith(".statLabel"))}
+for k, v in sorted(_stat_tr.items()):
+    if LIMIT.search(v) and k not in LIMIT_OLU:
+        kirmizi.append(f"E6 locales/tr.json: {k} «{v}» stat \"Limit\" (KARAR 57 → «… Tavanı»; iOS stat.* onaylı)")
+for k in sorted(LIMIT_OLU):
+    if k not in _stat_tr:
+        kirmizi.append(f"istisna yaprağı yok (ölü stat Limit): {k} (VAKUM — listeden çıkar)")
+    elif not LIMIT.search(_stat_tr[k]):
+        kirmizi.append(f"istisna BAYAT (ölü stat Limit; söz artık yok, listeden çıkar): {k}")
+if len(_stat_tr) < 10:
+    kirmizi.append(f"E6 TR stat etiketi {len(_stat_tr)} < 10 — ÖLÇÜLEMEDİ")
 if len(_rs_anahtar) < 15:
     kirmizi.append(f"E6 RefinementScreen t() anahtarı {len(_rs_anahtar)} < 15 — ÖLÇÜLEMEDİ")
 if len(_tsx) < 100:
@@ -363,4 +381,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · defter 272 {len(BEKLENEN_272)} satır")
