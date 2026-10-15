@@ -35,6 +35,11 @@ ve hayalet `ITEM_CODES` girdileri SİLİNMEZ (silme Reader): `@deprecated`, okuy
      pasif satırı · uyku toast'ı · LFA Badge · Activity rozet kartı `pasifAdi(` ile okur; sabit
      ad «Ultimate Master Paragon» ürün kodunda 0 ve `lfa.equipment.defaultBadgeName` okuyucusuz
      (yetim, silme Reader); Server `getBadgeStatus` `passiveName` taşır (önkoşul Blok 304).
+  N10 bilgi kartı gövdeleri Server künyesiyle hizalı (K3 · RN Blok 309; onay 30 D-3/D-4; KARAR 57/105/106) —
+     Server `kunye/kunye.katalog.ts › DAL_KAYDI` APS/FIRE/OMEGATSU şablonları beklenen çapada (değişirse
+     🔴 = yeniden ölç); RN `lfa.classic.info.{cpsMasterBody,fireBody,mugetsuBody}` EN+TR künyenin iddiasını
+     taşır (APS kadar bonus · tavan = seviye · on APS bir yığın · seviye kadar katlar, en az 1x); TR gövdelerde
+     "limit" 0 (stat rolü tek söz «tavan»); `lfa.mini.info.cpsBody` eşyayı tam adla («Fire Master») anar.
 Server kökü: `SK_SUNUCU_KOK` (çalışma ağacı) → yoksa filo `kardes_kaynak("Server")` (ref).
 Okunamazsa ⚪ ölçülemedi (yeşil değil).
 """
@@ -86,6 +91,23 @@ PASIF_ADI_OKUYUCULARI = [
     "src/screens/ActivityScreen/components/EkipmanBolumu/index.tsx",
 ]
 SV_ROZET = "src/features/lfa/badge/badge.service.ts"
+SV_KUNYE = "src/features/items/kunye/kunye.katalog.ts"
+# N10: Server künye şablonu (çapa; değişirse RN gövdesi yeniden ölçülür) → RN gövdesinin taşıması gereken iddia.
+KUNYE_CAPA = {
+    "APS_MASTER": ("Bonus damage equal to your APS, ceiling {n}.", "APS'in kadar bonus hasar — tavan {n}."),
+    "FIRE_MASTER": ("Holds up to {n} embers. Ten APS feeds one.", "En çok {n} köz taşır. On APS bir köz besler."),
+    "OMEGATSU_MASTER": ("Inside Omegatsu the chain multiplies {n}x.", "Omegatsu içinde zincir {n}x katlanır."),
+}
+GOVDE_IDDIA = {  # anahtar → (EN zorunlu parçalar, TR zorunlu parçalar)
+    "lfa.classic.info.cpsMasterBody": (["Bonus damage equal to your APS", "ceiling"],
+                                       ["APS'in kadar bonus hasar — tavan", "seviye"]),
+    "lfa.classic.info.fireBody": (["Fire Master", "ten APS feeds one stack", "100 seconds"],
+                                  ["Fire Master", "on APS bir yığın besler", "100 saniye"]),
+    "lfa.classic.info.mugetsuBody": (["Omegatsu", "multiplies your chain", "at least 1x"],
+                                     ["Omegatsu", "zincirin", "en az 1x"]),
+    "lfa.mini.info.cpsBody": (["the Fire Master item"], ["Fire Master eşyası"]),
+}
+KISA_FIRE = re.compile(r"\bthe Fire item\b|(?<!Master )\bFire eşyası")
 SABIT_ROZET_ADI = re.compile(r"Ultimate Master Paragon")
 HARF_OYUNU = re.compile(r"\.split\(|toUpperCase|toLowerCase|charAt|\.replace\(|capitaliz", re.I)
 
@@ -413,6 +435,30 @@ if _svr is None:
 if not re.search(r"^\s*passiveName:\s*\w+", yorumsuz(_svr), re.M):
     kirmizi.append(f"N9 Server {SV_ROZET}: getBadgeStatus `passiveName` taşımıyor — önkoşul Server Blok 304 (SK_SUNUCU_KOK)")
 
+# N10 bilgi kartı gövdeleri ↔ Server künyesi
+_ku = sv_oku(SV_KUNYE)
+if _ku is None:
+    bitir(OLCULEMEDI, f"{AD}: Server {SV_KUNYE} okunamadı — ölçülemedi")
+for kod, (en_s, tr_s) in KUNYE_CAPA.items():
+    g = re.search(rf"\n  {kod}: \{{(.*?)\n  \}},", _ku, re.S)
+    if not g or f"sablonEN: '{en_s}'" not in g.group(1) or f'sablonTR: "{tr_s}"' not in g.group(1) and f"sablonTR: '{tr_s}'" not in g.group(1):
+        kirmizi.append(f"N10 Server {SV_KUNYE}: {kod} künye şablonu çapadan kaydı — RN bilgi kartı gövdesini yeniden ölç (KUNYE_CAPA)")
+for anahtar, (en_p, tr_p) in GOVDE_IDDIA.items():
+    for dil, parcalar in (("en", en_p), ("tr", tr_p)):
+        v = yaprak(_loc[dil], anahtar)
+        if not isinstance(v, str):
+            kirmizi.append(f"N10 locales/{dil}.json: {anahtar} yok (VAKUM)")
+            continue
+        for p in parcalar:
+            if p.lower() not in v.lower():
+                kirmizi.append(f"N10 locales/{dil}.json: {anahtar} künye iddiası «{p}» yok (Server künye cümlesiyle hizala)")
+        if KISA_FIRE.search(v):
+            kirmizi.append(f"N10 locales/{dil}.json: {anahtar} eşya kısa adla «{KISA_FIRE.search(v).group(0)}» (KARAR 105 e → «Fire Master»)")
+for anahtar in GOVDE_IDDIA:
+    v = yaprak(_loc["tr"], anahtar)
+    if isinstance(v, str) and re.search(r"\blimit", v, re.I):
+        kirmizi.append(f"N10 locales/tr.json: {anahtar} \"limit\" (KARAR 57: tavan rolünde tek söz «tavan»)")
+
 if kirmizi:
     for k in kirmizi:
         print("  " + k)
@@ -420,4 +466,4 @@ if kirmizi:
 bitir(YESIL, f"{AD}: hayalet kod 0 · yetim {len(YETIM_SEMBOL) + len(YETIM_KOD_ANAHTARI)} sembol okuyucusuz + {len(YETIM_DIL)} dil anahtarı (Reader) · "
              f"yerel formül 0 · kozmetik ⊆ Server {len(BP_KOD)} kod · etiket translationKey · ad üretimi 0 · "
              f"vektör = Server · game DTO level · tüketici {len(TUKETICILER)} + harita ucu · "
-             f"rozet passiveName ({len(PASIF_ADI_OKUYUCULARI)} okuyucu, sabit ad 0)")
+             f"rozet passiveName ({len(PASIF_ADI_OKUYUCULARI)} okuyucu, sabit ad 0) · bilgi gövdesi ↔ künye {len(GOVDE_IDDIA)}")
