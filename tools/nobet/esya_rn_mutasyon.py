@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -50,6 +50,24 @@ M = [
     ("M27 tablo defter 272'den sapar (bayt)", LO, "\"Vuruş Çarpanı\"", "\"Vuruş çarpanı\""),
     ("M28 Pair döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Pair yok\""),
     ("M29 Al-Sat döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Al-Sat yok\""),
+    # Blok 272 eki 2 · KARAR 103 (Denetim 274 §A R1–R9)
+    ("M30 trade döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz trade yok\""),
+    ("M31 trader ek takılı döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz trader'ların eşyası yok\""),
+    ("M32 Trading döner (Activity kartı, SK ekran tablosu)", "src/sk/ekran/dil/tr.json",
+     "\"Pro İşlem · Blockchain\"", "\"Pro Trading · Blockchain\""),
+    ("M33 alım-satım döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz alım-satım yok\""),
+    ("M34 tiresiz alım satım döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz alım satım yok\""),
+    ("M35 yuva değişiminde takas döner (izin daraldı)", "src/sk/ekranlar/salon/dil/tr.json",
+     "Dolu — değiştirmek için", "Dolu — takas için"),
+    ("M36 mecaz takas döner (izin daraldı)", "src/sk/ekranlar/ayarlar/dil/tr.json",
+     "okunurluktan ödün verilmez", "okunurluk takas edilmez"),
+    ("M37 Trades filtresi Geçmiş'e döner", LO, "\"trades\": \"İşlemler\"", "\"trades\": \"Geçmiş\""),
+    ("M38 Android primer trade döner", "src/sk/ekranlar/ayarlar/dil/android.json",
+     "Sistem, Pazar, İşlem", "Sistem, Pazar, Trade"),
+    ("M39 ayna trade istisnası bayat (Server çekmece indi, liste kalmış)", "src/sk/kabuk/dil/tr.json",
+     "PİYASA · TRADE", "PİYASA · İŞLEM"),
+    ("M40 hukuki trade istisnası bayat", LO, "(Real World Trading)", "(Real World)"),
+    ("M41 defter 272 ek 2 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "trades.filter.trades\t\"İşlemler\"\n", ""),
 ]
 
 
