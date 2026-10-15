@@ -621,6 +621,22 @@ ONAY_343 = {
 for (c, k), beklenen in sorted(ONAY_343.items()):
     if tablo.get((c, k)) != beklenen:
         kirmizi.append(f"E10 {c}: {k} «{tablo.get((c, k))}» ≠ onay 48 metni (onaylı satır bayt bayt çivili)")
+# Blok 350 (iOS 317 a250a961; DENETIM-TR-ONAY-52-IOS-2026-10-15 §A #4/#5 ONAY + §D D-1 · onay 50 B-2): iOS'tan üretilen rehber
+# satırları onaylı iOS baytıyla gelir, defter satırı değildir (iOS onay 52 okudu). Geri dönüş (eski «İşlem kızardığındaki» ·
+# «Master verimi — hasat merkezi» KARAR 111 ihlali) iOS ile ayrışmadan önce burada yakalanır; EN alt satır da çivili.
+_REH_EN = "src/sk/ekranlar/rehber/dil/en.json"
+ONAY_350 = {
+    (_REH, "lfa.tutorial.hurts.i1.d"):
+        "Canlı grafikler senden izin almadan hareket eder. Pozisyon kızardığındaki o batma — antrenman tam olarak o.",
+    (_REH, "lfa.tut.nav.laser.sub"): "Laser Verimi — sunucu hasadı",
+}
+ONAY_350_EN = {(_REH, "lfa.tut.nav.laser.sub"): "Laser Yield — server harvest"}
+for (c, k), beklenen in sorted(ONAY_350.items()):
+    if tablo.get((c, k)) != beklenen:
+        kirmizi.append(f"E11 {c}: {k} «{tablo.get((c, k))}» ≠ onay 52 metni (iOS a250a961, bayt bayt çivili)")
+for (c, k), beklenen in sorted(ONAY_350_EN.items()):
+    if en_tablo.get((c, k)) != beklenen:
+        kirmizi.append(f"E11 EN {_REH_EN}: {k} «{en_tablo.get((c, k))}» ≠ iOS a250a961 metni (KARAR 111)")
 for a in sorted(BEKLENEN_343):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
@@ -657,4 +673,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
              f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır · "
-             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi {len(ONAY_341)} · defter 341 {len(BEKLENEN_341)} satır · E10 onay 48 çivi {len(ONAY_343)} · defter 343 {len(BEKLENEN_343)} satır")
+             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır · E8 gerçekleş 0 (adlı istisna {len(GERCEKLES_IZIN)}) · onay 45 çivi {len(ONAY_334)} · defter 334 {len(BEKLENEN_334)} satır · E9 Merchant/Satışa Çıkar/Hasatı/kar 0 · ilan GOLD · onay 47 çivi {len(ONAY_341)} · defter 341 {len(BEKLENEN_341)} satır · E10 onay 48 çivi {len(ONAY_343)} · defter 343 {len(BEKLENEN_343)} satır · E11 onay 52 çivi {len(ONAY_350) + len(ONAY_350_EN)}")

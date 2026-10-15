@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -254,6 +254,13 @@ M = [
      "Eşyaları 4 kademede yükselt", "Eşyaları 4 aşamada yükselt"),
     ("M153 mağaza rehberi subs.i3 onaylı metinden sapar", "src/sk/ekranlar/magaza/dil/tr.json",
      "ikinci ay Standard'a döner", "üçüncü ay Standard'a döner"),
+    # Blok 350: iOS a250a961'den gelen onay 52 satırları (E11 ONAY_350) — eski RN baytı dönerse yalnız çivi yakalar.
+    ("M154 rehber hurts.i1.d «İşlem kızardığındaki»ne döner", "src/sk/ekranlar/rehber/dil/tr.json",
+     "Pozisyon kızardığındaki", "İşlem kızardığındaki"),
+    ("M155 rehber laser.sub «Master verimi» iddiasına döner (KARAR 111)", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Laser Verimi — sunucu hasadı\"", "\"Master verimi — hasat merkezi\""),
+    ("M156 EN rehber laser.sub «Masters' yield»e döner", "src/sk/ekranlar/rehber/dil/en.json",
+     "\"Laser Yield — server harvest\"", "\"Masters' yield — harvest hub\""),
     ("M134 piyasa board.bos onaylı metinden sapar (gerçekleş'siz)", "src/sk/piyasa/dil/tr.json",
      "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN KAPANAN İŞLEM YOK"),
     ("M135 sefer.empty onaylı metinden sapar", "src/sk/ekranlar/sefer/dil/tr.json",
