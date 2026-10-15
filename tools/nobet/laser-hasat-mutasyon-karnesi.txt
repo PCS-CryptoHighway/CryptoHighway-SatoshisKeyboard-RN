@@ -1,0 +1,19 @@
+taban: {'nobet': 0, 'jest': 0} tsc 0
+++ M1 tavan satırı sabit 12 saat: öldü {'nobet': 1}
+++ M2 oran sabit 1500000 P1X: öldü {'nobet': 1}
+++ M3 okunamadı = boş (bozuk gövde tamam sayılır): öldü {'jest': 1}
+++ M4 OFFLINE rozeti başlığa döner: öldü {'nobet': 1, 'jest': 1}
+++ M5 kart yerel oyunu (LFA3Store) okur: öldü {'nobet': 1}
+++ M6 hasat sesi claimed dalının dışına çıkar: öldü {'nobet': 1, 'jest': 1}
+++ M7 claim sonrası cüzdan tazelenmez: öldü {'nobet': 1, 'jest': 1}
+++ M8 canClaim false iken Topla çizilir (duvar düşer): öldü {'jest': 1}
+++ M9 403 hasat cevabı bağlama sayfasını açmaz: öldü {'nobet': 1, 'jest': 1}
+++ M10 kart oyun alanından sonra: öldü {'nobet': 1}
+++ M11 EN düğme sözü iOS'tan sapar: öldü {'nobet': 1, 'jest': 1}
+++ M12 EN goalBody 'yalnız LFA Ultimate' iddiasına döner: öldü {'nobet': 1}
+++ M13 TR başlık defterden sapar: öldü {'nobet': 1}
+++ M14 TR tavan satırına rakam yazılır: öldü {'nobet': 1}
+++ M15 önizleme ucu yolu kayar: öldü {'nobet': 1, 'jest': 1}
+ok C1 kontrol: kart yorum satırı değişir (eşdeğer): yeşil kaldı {'nobet': 0, 'jest': 0}
+geri alma tabanı: {'nobet': 0, 'jest': 0}
+SONUÇ: öldü 15 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
