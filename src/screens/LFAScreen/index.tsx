@@ -1,6 +1,7 @@
 import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import { View, ScrollView, Pressable } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
+import { buyukHarf } from '../../sk/harf/harf';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, {
   useSharedValue,
@@ -229,7 +230,7 @@ const LFAScreen = () => {
           {/* Fire stacks — sunucunun otokombo sayacı (100 sn'de söner) */}
           <View style={styles.idleRow}>
             <Text style={[styles.idleLabel, { color: r('soluk', K.textMutedDark2) }]}>
-              🔥 {t('lfa.screen.fireStacks')}
+              🔥 {buyukHarf(t('lfa.screen.fireStacks'), 'dil')}
             </Text>
             <Text
               style={[
@@ -247,7 +248,7 @@ const LFAScreen = () => {
             {/* Combo */}
             <View style={[styles.statBox, styles.statBoxCombo]}>
               <Text style={[styles.statBoxLabel, styles.statBoxComboLabel]}>
-                {t('lfa.screen.combo')}
+                {buyukHarf(t('lfa.screen.combo'), 'dil')}
               </Text>
               <Text style={[styles.statBoxValue, styles.statBoxComboValue]}>
                 {Math.floor(combo).toLocaleString()}
@@ -257,7 +258,7 @@ const LFAScreen = () => {
             {/* CPS */}
             <View style={[styles.statBox, styles.statBoxCps]}>
               <Text style={[styles.statBoxLabel, styles.statBoxCpsLabel]}>
-                {t('lfa.screen.cps')}
+                {buyukHarf(t('lfa.screen.cps'), 'dil')}
               </Text>
               <Text style={[styles.statBoxValue, styles.statBoxCpsValue]}>
                 {cps.toFixed(1)}
@@ -276,7 +277,7 @@ const LFAScreen = () => {
             {/* CPC */}
             <View style={[styles.statBox, styles.statBoxCpc]}>
               <Text style={[styles.statBoxLabel, styles.statBoxCpcLabel]}>
-                {t('lfa.screen.cpc')}
+                {buyukHarf(t('lfa.screen.cpc'), 'dil')}
               </Text>
               <Text style={[styles.statBoxValue, styles.statBoxCpcValue]}>
                 {cpc.toFixed(1)}
@@ -325,7 +326,7 @@ const LFAScreen = () => {
               >
                 <View style={[styles.slotGlow, { backgroundColor: color }]} />
                 <Text style={[styles.slotLabel, { color: r('soluk', K.textMutedDark2) }]}>
-                  {t('lfa.screen.slot')} {index + 1}
+                  {buyukHarf(t('lfa.screen.slot'), 'dil')} {index + 1}
                 </Text>
                 {slotItem ? (
                   <>

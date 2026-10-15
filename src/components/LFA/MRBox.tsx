@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
+import { buyukHarf } from '../../sk/harf/harf';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -153,7 +154,7 @@ const MRBox = () => {
       <View style={styles.labelRow}>
         <Text style={styles.labelIcon}>📈</Text>
         <Text style={styles.labelText}>
-          {isOnegetsuActive ? t('lfa.mr.peak') : 'MR'}
+          {isOnegetsuActive ? buyukHarf(t('lfa.mr.peak'), 'dil') : 'MR'}
         </Text>
       </View>
 
@@ -269,7 +270,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
     color: COLORS.lfaOrange,
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 1,
   },
 

@@ -35,7 +35,7 @@ const useStyles = ekranStili(r => ({
   sectionLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(12),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.5,
   },
   sectionValue: {

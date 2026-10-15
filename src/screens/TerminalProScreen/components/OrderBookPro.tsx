@@ -7,6 +7,7 @@ import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, ActivityIndicator } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import Animated, { FadeIn, FadeInRight, FadeInLeft } from 'react-native-reanimated';
 import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -130,21 +131,21 @@ const OrderBookPro: React.FC<OrderBookProProps> = memo(({
       {/* Header */}
       <View style={styles.orderBookHeader}>
         <View style={styles.orderBookHeaderCell}>
-          <Text style={styles.orderBookHeaderText}>{t('terminalPro.qty')}</Text>
+          <Text style={styles.orderBookHeaderText}>{buyukHarf(t('terminalPro.qty'), 'dil')}</Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight, { color: r('kazanc', K.h00DC82) }]}>
-            {t('terminalPro.bidShort')}
+            {buyukHarf(t('terminalPro.bidShort'), 'dil')}
           </Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, { color: r('zarar', K.hFF4757) }]}>
-            {t('terminalPro.askShort')}
+            {buyukHarf(t('terminalPro.askShort'), 'dil')}
           </Text>
         </View>
         <View style={styles.orderBookHeaderCell}>
           <Text style={[styles.orderBookHeaderText, styles.orderBookHeaderTextRight]}>
-            {t('terminalPro.qty')}
+            {buyukHarf(t('terminalPro.qty'), 'dil')}
           </Text>
         </View>
       </View>

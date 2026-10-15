@@ -61,7 +61,7 @@ export const useStyles = ekranStili(r => ({
     fontSize: moderateScale(14),
     color: r('metinYumusak', K.hA1A1AA),
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -216,7 +216,7 @@ export const useStyles = ekranStili(r => ({
     fontFamily: PRO_FONTS.regular,
     fontSize: moderateScale(10),
     color: r('soluk', K.h71717A),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.5,
     marginBottom: verticalScale(4),
   },
@@ -258,7 +258,7 @@ export const useStyles = ekranStili(r => ({
     fontFamily: PRO_FONTS.medium,
     fontSize: moderateScale(10),
     color: r('soluk', K.h71717A),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.5,
   },
   orderBookHeaderTextRight: {
@@ -431,7 +431,7 @@ export const useStyles = ekranStili(r => ({
   depthCardTitle: {
     fontFamily: PRO_FONTS.semiBold,
     fontSize: moderateScale(12),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.5,
   },
   depthCardTitleBuy: {

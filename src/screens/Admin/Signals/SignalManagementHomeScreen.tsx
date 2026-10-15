@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -177,7 +178,7 @@ const SignalManagementHomeScreen = () => {
           ]}
         >
           <Text style={[styles.sectionLabel, { color: r('soluk', K.textMutedDark) }]}>
-            Active signal snapshot
+            {buyukHarf('Active signal snapshot', 'kod')}
           </Text>
 
           {loading ? (
@@ -310,7 +311,7 @@ const SignalManagementHomeScreen = () => {
                         { color: r('solukIkincil', K.textMutedDark) },
                       ]}
                     >
-                      unavailable
+                      {buyukHarf('unavailable', 'kod')}
                     </Text>
                   ) : null}
                 </View>
@@ -395,7 +396,7 @@ const styles = StyleSheet.create({
   actionDisabledLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
   },
   actionEyebrow: {
     fontFamily: 'Inter-Bold',
@@ -489,7 +490,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
     letterSpacing: 0.3,
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
   },
   sectionSubtitle: {
     fontFamily: 'Inter-Regular',

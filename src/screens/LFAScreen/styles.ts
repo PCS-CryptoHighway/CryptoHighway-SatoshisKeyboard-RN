@@ -25,7 +25,7 @@ export const useStyles = ekranStili(r => ({
   idleLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.6,
   },
   idleValue: {
@@ -57,7 +57,7 @@ export const useStyles = ekranStili(r => ({
   statBoxLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(10),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.8,
   },
   statBoxValue: {
@@ -142,7 +142,7 @@ export const useStyles = ekranStili(r => ({
   slotLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(9),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 1,
   },
   slotItemName: {
@@ -211,7 +211,7 @@ export const useStyles = ekranStili(r => ({
   itemStatLabel: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(9),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.6,
   },
   itemStatValue: {

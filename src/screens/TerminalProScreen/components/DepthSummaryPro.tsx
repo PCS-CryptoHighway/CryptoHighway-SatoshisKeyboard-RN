@@ -7,6 +7,7 @@ import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { useStyles } from '../styles';
 import { IOrderBookEntry } from '../../../services/marketplace/marketplace.types';
@@ -62,7 +63,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
         <View style={styles.depthCardHeader}>
           <View style={[styles.depthCardDot, styles.depthCardDotBuy]} />
           <Text style={[styles.depthCardTitle, styles.depthCardTitleBuy]}>
-            {t('terminalPro.buySide')}
+            {buyukHarf(t('terminalPro.buySide'), 'dil')}
           </Text>
         </View>
 
@@ -94,7 +95,7 @@ const DepthSummaryPro: React.FC<DepthSummaryProProps> = memo(({
         <View style={styles.depthCardHeader}>
           <View style={[styles.depthCardDot, styles.depthCardDotSell]} />
           <Text style={[styles.depthCardTitle, styles.depthCardTitleSell]}>
-            {t('terminalPro.sellSide')}
+            {buyukHarf(t('terminalPro.sellSide'), 'dil')}
           </Text>
         </View>
 

@@ -119,7 +119,8 @@ describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () =
     });
     const ag = await ciz(<LFAScreen />);
     const m = metinler(ag);
-    expect(m).toContain('🔥 FIRE STACKS'); // `Metin` rol büyük harfi
+    expect(m).toContain('🔥 FIRE STACKS'); // büyük harf çağrı yerinde `buyukHarf(…, 'dil')` (KARAR 110 e)
+    expect(m).toEqual(expect.arrayContaining(['COMBO', 'CPS', 'CPT', 'SLOT 1']));
     expect(m).toContain('4');
     expect(m).toContain('50');
     expect(m.join('\n')).not.toMatch(/Idle reset|P1X/);
@@ -142,6 +143,7 @@ describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () =
     await dil('tr');
     const m = metinler(await ciz(<LFAScreen />));
     expect(m).toContain('🔥 FİRE YIĞINI');
+    expect(m).toEqual(expect.arrayContaining(['KOMBO', 'YUVA 1'])); // TR katalog metni uygulama diliyle büyür (KARAR 110 e)
     expect(m.join('\n')).toMatch(/Zincir pencereleri/i);
     expect(m.join('\n')).not.toMatch(/P1X|Oto Sıfırlama/);
   });

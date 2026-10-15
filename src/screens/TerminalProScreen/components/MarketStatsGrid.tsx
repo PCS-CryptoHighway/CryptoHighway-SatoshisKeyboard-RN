@@ -6,6 +6,7 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useStyles } from '../styles';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -46,7 +47,7 @@ const StatItem = memo(({ label, value, color, isLast, isBottom, delay = 0 }: Sta
         isBottom && styles.statItemBottom,
       ]}
     >
-      <Text style={styles.statLabel}>{label}</Text>
+      <Text style={styles.statLabel}>{buyukHarf(label, 'dil')}</Text>
       <Text style={[styles.statValue, color ? { color } : null]}>
         {value}
       </Text>

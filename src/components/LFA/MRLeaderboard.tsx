@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
+import { buyukHarf } from '../../sk/harf/harf';
 import { useTranslation } from 'react-i18next';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
@@ -135,7 +136,7 @@ const MRLeaderboard: React.FC<MRLeaderboardProps> = ({ entries }) => {
   const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{t('lfa.mr.leaderboardTitle')}</Text>
+      <Text style={styles.title}>{buyukHarf(t('lfa.mr.leaderboardTitle'), 'dil')}</Text>
       {entries.map(entry => (
         <ScoreCard
           key={entry.rank}
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(12),
     color: COLORS.lfaGold,
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 1,
     marginBottom: verticalScale(4),
   },

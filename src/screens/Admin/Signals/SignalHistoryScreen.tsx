@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { AdminHeader } from '../Caravan/CaravanAdminShared';
 import { useRenk } from '../../../sk/ekran/tema';
@@ -238,7 +239,7 @@ const SignalHistoryScreen = () => {
             <Text
               style={[styles.expandedLabel, { color: r('soluk', K.textMutedDark) }]}
             >
-              Description
+              {buyukHarf('Description', 'kod')}
             </Text>
             <Text
               style={[
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-SemiBold',
     fontSize: moderateScale(11),
     letterSpacing: 0.3,
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
   },
   expandedMeta: {
     fontFamily: 'Inter-Medium',

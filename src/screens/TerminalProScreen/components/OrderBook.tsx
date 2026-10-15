@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { Text } from '../../../sk/harf/Metin';
+import { buyukHarf } from '../../../sk/harf/harf';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { moderateScale, verticalScale } from '../../../utils/metrics';
@@ -117,24 +118,24 @@ const OrderBook: React.FC<OrderBookProps> = ({ bids, asks, isLoading, quoteAsset
               <Text
                 style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
-                {t('terminalPro.qty')}
+                {buyukHarf(t('terminalPro.qty'), 'dil')}
               </Text>
               <Text
                 style={[styles.headerText, { color: r('kazanc', K.tradeBuy) }]}
               >
-                {t('terminalPro.bidPrice')}
+                {buyukHarf(t('terminalPro.bidPrice'), 'dil')}
               </Text>
             </View>
             <View style={[styles.headerSide, styles.askHeader]}>
               <Text
                 style={[styles.headerText, { color: r('zarar', K.tradeSell) }]}
               >
-                {t('terminalPro.askPrice')}
+                {buyukHarf(t('terminalPro.askPrice'), 'dil')}
               </Text>
               <Text
                 style={[styles.headerText, { color: r('soluk', K.textMutedDark2) }]}
               >
-                {t('terminalPro.qty')}
+                {buyukHarf(t('terminalPro.qty'), 'dil')}
               </Text>
             </View>
           </View>
@@ -215,7 +216,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(11),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
   },
   booksWrapper: {
     flexDirection: 'row',

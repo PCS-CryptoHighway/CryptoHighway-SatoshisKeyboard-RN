@@ -67,7 +67,7 @@ const useStyles = ekranStili(r => ({
     fontSize: moderateScale(11),
     color: r('soluk', K.textMutedDark5),
     marginBottom: verticalScale(8),
-    textTransform: 'uppercase',
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 0.5,
   },
 }));

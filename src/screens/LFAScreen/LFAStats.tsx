@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Text } from '../../sk/harf/Metin';
+import { buyukHarf } from '../../sk/harf/harf';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTranslation } from 'react-i18next';
@@ -65,7 +66,7 @@ const LFAStats = () => {
             r('kimlik', K.lfaEmerald),
             r('kimlik', K.lfaGold),
           ]}
-          text={t('lfa.stats.title')}
+          text={buyukHarf(t('lfa.stats.title'), 'dil')}
           style={styles.title}
         />
         <Text style={styles.sparkleIcon}>✨</Text>
@@ -173,7 +174,7 @@ const useStyles = ekranStili(r => ({
   title: {
     fontFamily: 'Inter-Bold',
     fontSize: moderateScale(14),
-    textTransform: 'uppercase' as const,
+    // büyük harf çağrı yerinde: buyukHarf(…, 'dil' | 'kod') (KARAR 110 e)
     letterSpacing: 1,
   },
   sparkleIcon: {
