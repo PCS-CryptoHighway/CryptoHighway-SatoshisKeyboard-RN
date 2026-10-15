@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -71,6 +71,13 @@ M = [
      "PİYASA · TRADE", "PİYASA · İŞLEM"),
     ("M40 hukuki trade istisnası bayat", LO, "(Real World Trading)", "(Real World)"),
     ("M41 defter 272 ek 2 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "trades.filter.trades\t\"İşlemler\"\n", ""),
+    # Blok 272 eki 3 · onay 16 D-1/D-2 (orkestra KARARI)
+    ("M42 TR CPC döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz CPC yok\""),
+    ("M43 EN CPC döner (defter dışı yaprak)", "src/localization/locales/en.json", "\"No items yet\"", "\"No CPC yet\""),
+    ("M44 EN backend döner (Laser loadout)", "src/localization/locales/en.json",
+     "items coming from the server:", "items coming from the backend:"),
+    ("M45 LFA Mini JSX etiketi CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx", ">CPT</Text>", ">CPC</Text>"),
+    ("M46 defter ek 3 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "lfa.screen.cpc\t\"CPT\"\n", ""),
 ]
 
 
