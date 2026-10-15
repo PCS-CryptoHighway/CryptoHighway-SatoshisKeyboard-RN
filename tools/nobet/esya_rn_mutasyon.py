@@ -101,6 +101,11 @@ M = [
      ",\n  \"refinement\": {\n    \"title\": \"Quantum Reforge\"\n  }\n}", "\n}"),
     ("M64 Refinement yedek istisnası bayat", "src/screens/RefinementScreen/index.tsx",
      "'Refinement Failed'", "'Reforge Failed'"),
+    # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
+    ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
+    ("M66 defter ek 7 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
+     "src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.paragon.desc\t", "src/sk/ekranlar/rehber/dil/tr.json:SILINDI\t"),
 ]
 
 
