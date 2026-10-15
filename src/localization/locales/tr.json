@@ -85,17 +85,17 @@
     "errors": {
       "auth": {
         "emailAlreadyInUse": "Bu e-posta ile kayıtlı bir hesap zaten var.",
-        "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
-        "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre deneyin.",
+        "invalidEmail": "Lütfen geçerli bir e-posta adresi gir.",
+        "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre dene.",
         "userDisabled": "Bu hesap devre dışı bırakıldı.",
         "userNotFound": "Bu e-posta ile kayıtlı kullanıcı bulunamadı.",
         "wrongPassword": "E-posta veya şifre hatalı.",
-        "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin.",
-        "network": "Bir ağ hatası oluştu. İnternet bağlantınızı kontrol edin.",
+        "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.",
+        "network": "Bir ağ hatası oluştu. İnternet bağlantını kontrol et.",
         "operationNotAllowed": "Bu işleme şu anda izin verilmiyor.",
         "expiredActionCode": "İşlem bağlantısının süresi dolmuş.",
         "invalidCredential": "Sağlanan bilgiler geçersiz.",
-        "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yapın.",
+        "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yap.",
         "unknown": "Beklenmedik bir hata oluştu."
       }
     }
@@ -161,7 +161,7 @@
       },
       "error": {
         "title": "Şifre değiştirilirken hata",
-        "description": "Şifre sıfırlama işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.",
+        "description": "Şifre sıfırlama işlemi sırasında bir hata oluştu. Lütfen tekrar dene.",
         "button": "Yeniden Dene"
       }
     }
@@ -201,7 +201,7 @@
       },
       "backend": {
         "expiredToken": "Token geçersiz veya süresi dolmuş",
-        "unknown": "Kod doğrulanamadı. Lütfen tekrar deneyin."
+        "unknown": "Kod doğrulanamadı. Lütfen tekrar dene."
       }
     }
   },
@@ -224,37 +224,37 @@
       "backend": {
         "expiredToken": "Bu sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
         "entityNotFound": "Bu sıfırlama isteği artık geçerli değil.",
-        "unknown": "Şifre sıfırlanamadı. Lütfen tekrar deneyin."
+        "unknown": "Şifre sıfırlanamadı. Lütfen tekrar dene."
       }
     }
   },
   "errors": {
     "auth": {
-      "unknown": "Beklenmedik bir hata oluştu. Lütfen tekrar deneyin.",
+      "unknown": "Beklenmedik bir hata oluştu. Lütfen tekrar dene.",
       "emailAlreadyInUse": "Bu e-posta ile kayıtlı bir hesap zaten var.",
-      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
-      "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre deneyin.",
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi gir.",
+      "weakPassword": "Şifre çok zayıf. Daha güçlü bir şifre dene.",
       "userDisabled": "Bu hesap devre dışı bırakıldı.",
       "userNotFound": "Bu kimlik bilgileriyle eşleşen kullanıcı bulunamadı.",
       "wrongPassword": "E-posta veya şifre hatalı.",
-      "tooManyRequests": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
-      "network": "Bir ağ hatası oluştu. İnternet bağlantınızı kontrol edin.",
+      "tooManyRequests": "Çok fazla deneme. Lütfen daha sonra tekrar dene.",
+      "network": "Bir ağ hatası oluştu. İnternet bağlantını kontrol et.",
       "operationNotAllowed": "Bu işleme şu anda izin verilmiyor.",
       "expiredActionCode": "İşlem bağlantısının süresi dolmuş.",
       "invalidCredential": "Sağlanan bilgiler geçersiz.",
-      "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yapın."
+      "requiresRecentLogin": "Bu işlemi yapmak için lütfen tekrar giriş yap."
     },
     "backend": {
-      "unknown": "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.",
-      "validation": "Bazı alanlar geçersiz. Lütfen kontrol edip tekrar deneyin.",
+      "unknown": "Bir şeyler yanlış gitti. Lütfen tekrar dene.",
+      "validation": "Bazı alanlar geçersiz. Lütfen kontrol edip tekrar dene.",
       "entityAlreadyExists": "Bu kayıt zaten mevcut.",
       "entityNotFound": "Bu istek artık geçerli değil veya süresi dolmuş.",
       "foreignKeyConstraintFailed": "İlişkili veriler nedeniyle işlem tamamlanamıyor.",
-      "internal": "Bir sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
+      "internal": "Bir sunucu hatası oluştu. Lütfen daha sonra tekrar dene.",
       "expiredToken": "Token geçersiz veya süresi dolmuş.",
-      "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar deneyin.",
+      "limitReached": "Sınıra ulaşıldı. Lütfen daha sonra tekrar dene.",
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD alın.",
-      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyeniz yok. Sanal $ satılmaz, ücretsiz edinilir: hesabınızı bağlayın, Daily Streak'inizi sürdürün, Günlük Operasyon'u tamamlayın, LFA oynayın ya da sunulduğu yerde ödüllü reklam izleyin.",
+      "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyen yok. Sanal $ satılmaz, ücretsiz edinilir: hesabını bağla, Daily Streak'ini sürdür, Günlük Operasyon'u tamamla, LFA oyna ya da sunulduğu yerde ödüllü reklam izle.",
       "passiveNotOwned": "Bu eşya sende yok.",
       "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla."
     },
@@ -341,7 +341,7 @@
       "title": "kullanıcı adı*",
       "label": "CryptoHighway",
       "taken": "Bu kullanıcı adı zaten alınmış.",
-      "error": "Kullanıcı adı doğrulanamadı. Lütfen tekrar deneyin."
+      "error": "Kullanıcı adı doğrulanamadı. Lütfen tekrar dene."
     },
     "avatarselect": {
       "title": "bir avatar seç*"
@@ -490,10 +490,10 @@
     "listForSale": "Satışa Çıkar",
     "available": "Mevcut: {{count}}",
     "errors": {
-      "priceRequired": "Geçerli bir sanal $ miktarı girin.",
+      "priceRequired": "Geçerli bir sanal $ miktarı gir.",
       "quantityTooLow": "Miktar en az 1 olmalıdır.",
-      "quantityTooHigh": "Sahip olduğunuzdan ({{max}}) fazlasını listeleyemezsiniz.",
-      "unknown": "Öge şu an listelenemiyor. Lütfen tekrar deneyin."
+      "quantityTooHigh": "Sahip olduğundan ({{max}}) fazlasını listeleyemezsin.",
+      "unknown": "Öge şu an listelenemiyor. Lütfen tekrar dene."
     }
   },
   "action": {
@@ -501,8 +501,8 @@
     "long": "L",
     "text": "Aksiyon",
     "errors": {
-      "selectPair": "Lütfen önce bir işlem çifti seçin",
-      "enterQuantity": "Lütfen bir miktar girin",
+      "selectPair": "Lütfen önce bir işlem çifti seç",
+      "enterQuantity": "Lütfen bir miktar gir",
       "validLimitPrice": "Lütfen geçerli bir limit fiyatı belirleyin",
       "setExpiry": "Lütfen emir bitiş süresini belirleyin",
       "limitOrderFailed": "Limit emri oluşturulamadı"
@@ -611,7 +611,7 @@
       },
       "error": {
         "title": "Yetersiz GOLD",
-        "message": "Hasat için {{required}} GOLD gerekiyor.\nŞu an {{available}} GOLD'unuz var."
+        "message": "Hasat için {{required}} GOLD gerekiyor.\nŞu an {{available}} GOLD'un var."
       }
     },
     "empty": {
@@ -627,7 +627,7 @@
         "title": "Trade Geçmişi Yok",
         "description": "Tamamlanan trade işlemleriniz burada görünecek."
       },
-      "error": "Yüklenemedi. Tekrar denemek için dokunun.",
+      "error": "Yüklenemedi. Tekrar denemek için dokun.",
       "noData": {
         "title": "Veri Yok",
         "description": "Gösterilecek bir şey yok."
@@ -1263,7 +1263,7 @@
       "requires_recent_login": "Güvenlik nedenleriyle, lütfen şifrenizi değiştirmeden önce çıkış yapın ve tekrar giriş yapın."
     },
     "common": {
-      "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+      "unknown_error": "Beklenmedik bir hata oluştu. Lütfen daha sonra tekrar dene."
     }
   },
   "termsOfUse": {
