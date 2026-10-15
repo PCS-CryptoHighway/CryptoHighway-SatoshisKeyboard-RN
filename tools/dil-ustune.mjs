@@ -51,11 +51,6 @@ export const USTUNE = {
     'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
     'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
   },
-  salon: {
-    'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },
-    // KARAR 103 (e) barter dışı "takas" 0 (yuva değişimi; iOS `item.swap` "Eşyayı değiştir") — Denetim 274 §A I18.
-    'showcase.limit.full': { tr: ['Dolu — takas için', 'Dolu — değiştirmek için'] },
-  },
   // KARAR 103 — RN Blok 272 eki 2 (Denetim 274 §A I2 · I3 · I17 · I9 · I10 · R8, metin bayt bayt). iOS L1 dilimi
   // `sk`ye inince (magaza `subs.p1xRule`: iOS 244 8519ff23 zaten «el değiştirir») KAPANDI → sil.
   ayarlar: {
@@ -86,7 +81,8 @@ export const USTUNE = {
   },
   // KAPANDI 10-16 (onay 47/48 sonrası, RN), kaynak iOS `origin/sk-ios-kesme-317` 6e3e79c9 (c7214706 «4 guide rows to RN 343
   // bytes» · ed93cda4 KARAR 103 e): magaza `guide.forge.i1/i4` · `guide.subs.i2/i3` (KARAR 94 item = eşya, Blok 343) ·
-  // ayarlar `settings.graphics.preset.d.performance.4` («okunurluktan ödün verilmez», iOS aynı bayt) silindi. Onaylı metin `esya_rn`
+  // ayarlar `settings.graphics.preset.d.performance.4` («okunurluktan ödün verilmez») · salon `identity.piecesHeld` («al ve sat») ·
+  // `showcase.limit.full` («değiştirmek için») — iOS aynı bayt, üreteç --dogrula 🟢 — silindi. Onaylı metin `esya_rn`
   // E10 `ONAY_343` çivisinde bayt bayt kalır (onay 48).
   // KAPANDI 10-16 (RN Blok 343), kaynak iOS `origin/sk-ios-kesme-317` 0a89b667 (iOS 319 L1 + 296 + 317/334 aynaları) — 35 satır
   // silindi: ilerleme 6 + rehber 16 + magaza 2 + sezon 1 (KARAR 110 b düşüş) · rehber 5 (KARAR 105 e Refine Master) · magaza
