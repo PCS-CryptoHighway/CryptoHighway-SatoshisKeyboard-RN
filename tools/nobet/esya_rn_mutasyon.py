@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -78,6 +78,18 @@ M = [
      "items coming from the server:", "items coming from the backend:"),
     ("M45 LFA Mini JSX etiketi CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx", ">CPT</Text>", ">CPC</Text>"),
     ("M46 defter ek 3 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "lfa.screen.cpc\t\"CPT\"\n", ""),
+    # Blok 272 eki 4 · onay 17 RN (KARAR 101 · 104)
+    ("M47 tamamlanamadı döner (lonca geri çekme)", "src/sk/ekranlar/lonca/dil/tr.json",
+     "\"Geri çekme tamamlanmadı\"", "\"Geri çekme tamamlanamadı\""),
+    ("M48 yerleşmedi döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz eşya yerleşmedi\""),
+    ("M49 eşit seviyeli döner (deneme defteri)", "src/sk/ekranlar/defterler/dil/tr.json",
+     "Aynı parça aynı seviye bir feda", "Aynı parça eşit seviyeli bir feda"),
+    ("M50 TR'ye Sacrifice girer (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Sacrifice yok\""),
+    ("M51 eşyaya teklif CTA'sı Teklif/Satış'a döner", LO, "\"bid\": \"Teklif Ver\"", "\"bid\": \"Teklif/Satış\""),
+    ("M52 eşyaya teklif CTA'sı emir defteri sözüne kayar (Alış/Satış)", LO, "\"bid\": \"Teklif Ver\"", "\"bid\": \"Alış/Satış\""),
+    ("M53 realize düğmesi Gerçekleştir'e döner", "src/sk/ekran/dil/tr.json", "\"Tümünü Kapat\"", "\"Tümünü Gerçekleştir\""),
+    ("M54 realize düğmesi Realize Et olur (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Tümünü Realize Et\""),
+    ("M55 defter ek 4 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "terminal.sheet.bid\t\"Teklif Ver\"\n", ""),
 ]
 
 
