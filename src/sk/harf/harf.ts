@@ -23,10 +23,12 @@
  * KARAR 110 (e) eki (RN Blok 324): Türkçe metnin İÇİNDE İngilizce kalan söz
  * (eşya/özellik adı — KARAR 57 "İngilizce kalanlar" + KARAR 105 Server katalog
  * adları) KELİME düzeyinde yerelsiz büyür: «Fire yığını» → «FIRE YIĞINI»
- * ("FİRE" değil). Liste tek kaynak `./ingilizce-sozler.json` (iOS `buyukHarf(.dil)`
- * ile bayt bayt aynı; `tools/nobet/ingilizce_soz.py --yaz` üretir, elle yazılmaz).
- * Söz = harf dizisi (`\p{L}+`); kesmeyle gelen Türkçe ek ayrı söz, Türkçe büyür
- * («Master'ın» → «MASTER'IN»).
+ * ("FİRE" değil). Liste tek kaynak `./ingilizce-sozler.json` (`katalog` = Server
+ * eşya adlarının sözleri · `karar` = KARAR'lı İngilizce kalanlar); iOS Blok 323
+ * `BuyukHarf.swift › IngilizceSozler` ile bayt bayt aynı, `tools/nobet/ingilizce_soz.py
+ * --yaz` üretir, elle yazılmaz. Söz = harf/rakam dizisi; eşleşme büyük-küçük harf
+ * duyarsız, tam söz ya da İngilizce çoğulu (söz + s: «Coins»; iOS `iceriyor`).
+ * Kesmeyle gelen Türkçe ek ayrı söz, Türkçe büyür («Master'ın» → «MASTER'IN»).
  */
 import { skDil } from '../kabuk/dil';
 import chEn from '../../localization/locales/en.json';
@@ -126,13 +128,21 @@ export const metinDili = (metin: string, dil: HarfDili = uygulamaDili()): HarfDi
  */
 const CARPAN_PARCASI = /(?<![\p{L}\p{N}])(\d(?:[\d.,]*\d)?)X(?![\p{L}\p{N}])/gu;
 
-/** TR metinde yerelsiz büyüyen İngilizce sözler (küçük ASCII; tek kaynak, KARAR 110 e eki). */
-const INGILIZCE_SOZ: ReadonlySet<string> = new Set<string>(ingilizceSozler);
-const SOZ = /\p{L}+/gu;
+/** TR metinde yerelsiz büyüyen İngilizce sözler (küçük harf; tek kaynak, KARAR 110 e eki). */
+const INGILIZCE_SOZ: ReadonlySet<string> = new Set<string>(
+  [...ingilizceSozler.katalog, ...ingilizceSozler.karar].map(s => s.toLowerCase()),
+);
+/** Söz = harf/rakam dizisi (iOS `isLetter || isNumber`). */
+const SOZ = /[\p{L}\p{N}]+/gu;
 
-/** Türkçe söz: i → İ, ı → I; listedeki İngilizce söz olduğu gibi (yerelsiz büyüyecek). */
-const trSoz = (soz: string): string =>
-  INGILIZCE_SOZ.has(soz.toLowerCase()) ? soz : soz.replace(/i/g, 'İ').replace(/ı/g, 'I');
+/** iOS `IngilizceSozler.iceriyor`: tam söz ya da İngilizce çoğulu (söz + s). */
+const ingilizceMi = (soz: string): boolean => {
+  const k = soz.toLowerCase();
+  return INGILIZCE_SOZ.has(k) || (k.length > 2 && k.endsWith('s') && INGILIZCE_SOZ.has(k.slice(0, -1)));
+};
+
+/** Türkçe söz: i → İ, ı → I; İngilizce kalan söz olduğu gibi (yerelsiz büyüyecek). */
+const trSoz = (soz: string): string => (ingilizceMi(soz) ? soz : soz.replace(/i/g, 'İ').replace(/ı/g, 'I'));
 
 /**
  * `metin`i verilen dilde büyütür: TR i → İ, ı → I (İngilizce kalan söz hariç,
