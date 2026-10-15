@@ -2,7 +2,9 @@
 """Blok 255 eki 2 (onay 13 istek 3 · orkestra KARARI, KARAR 57 aynı rol aynı söz): kaldıraç uyarısının "oyun" satırı.
 
   K1 `leverageWarning.line2` EN + TR = iOS 253 `market.leverage.liveVirtual` (36b8fec8) baytı, önünde RN madde imi "• ".
-     iOS değeri iOS deposundan okunur (`SK_IOS_KOK` ya da `../IOS`; `git show 36b8fec8:…`); okunamazsa ⚪ ölçülemedi.
+     iOS kökü filo env'inden (`ortak.kardes_kaynak('IOS')`); ref iOS 253 pin'i 36b8fec8 (253 iOS `sk`ye inmeden
+     `origin/sk`de bu anahtar yok; pin taşınır, terminal ⓘ aynası gibi). `.strings` + `.stringsdict` (`other`) birlikte
+     okunur. Okunamazsa ⚪ ölçülemedi.
   K2 EN yazım: `src/localization/locales/en.json` değerlerinde "acoount" · "succesful" 0 (bileşen adı `OrSeperator`
      iç ad, kodda; bu nöbet yalnız oyuncu metnine bakar).
 """
@@ -13,7 +15,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu, kardes_kaynak  # noqa: E402
 
 AD = "kaldirac_soz"
 IOS_REF = "36b8fec8"
@@ -23,14 +25,20 @@ YAZIM = re.compile(r"acoount|succesful", re.I)
 
 
 def ios_deger(dil):
-    ios = os.environ.get("SK_IOS_KOK") or os.path.join(KOK, "..", "IOS")
-    ios = ios if os.path.isabs(ios) else os.path.join(KOK, ios)
-    r = subprocess.run(["git", "-C", ios, "show", f"{IOS_REF}:CryptoHighway/Localization/{dil}.lproj/Localizable.strings"],
-                       capture_output=True, text=True, env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
-    if r.returncode:
+    kok = kardes_kaynak("IOS")["kok"]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def oku(yol):
+        r = subprocess.run(["git", "-C", kok, "show", f"{IOS_REF}:{yol}"], capture_output=True, text=True, env=env)
+        return r.stdout if r.returncode == 0 else None
+
+    yol = f"CryptoHighway/Localization/{dil}.lproj/Localizable.strings"
+    duz = oku(yol)
+    if duz is None:
         return None
-    m = re.search(r'^"%s"\s*=\s*"((?:[^"\\]|\\.)*)";' % re.escape(ANAHTAR), r.stdout, re.M)
-    return m and m.group(1)
+    tablo = {m.group(1): m.group(2) for m in re.finditer(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";', duz, re.M)}
+    tablo.update(cogul_metinleri(oku(cogul_yolu(yol)) or ""))
+    return tablo.get(ANAHTAR)
 
 
 def yapraklar(d, yol=""):
