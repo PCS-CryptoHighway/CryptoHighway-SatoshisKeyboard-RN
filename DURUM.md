@@ -6,6 +6,7 @@
 - **Yeniden üretim:** dosya tek başına 30 kez (load 1 dk 35–52) → 30/30 yeşil (bu yükte çıkmadı) · kesin üretim: başarı testine `mutateAsync` sonrası gerçek 100 ms bekleme → `✕ kuşanma … + "notificationSuccess"` (1 kırmızı / 11).
 - **Düzeltme (yalnız test, ürün kodu değişmedi):** o `describe`'a `beforeEach jest.useFakeTimers()` / `afterEach runOnlyPendingTimers + useRealTimers`; başarı testi 79 ms'de iki his, 80 ms'de `notificationSuccess` (iOS dizisinin tamamı artık kilitli); hata testi 1000 ms ilerletip `[]`.
 - **Kanıt:** düzeltilmiş teste gerçek 150 ms bekleme (`jest.requireActual('timers')`) → 11/11 yeşil · **50 koşu (5 paralel şerit × 10, load 1 dk 16→20, 5 dk 50→42) 50/50 yeşil, 0 kırmızı**.
+- **Tam jest** (load 5 dk 37, `--no-cache`, env b: `SK_IOS_*=../IOS-emir-201` @a769d055 · `Server-180` @220571a1): **178 süit · 3072 geçti · 9 atlandı · 0 kırık / 3081** (233: 3071 + 1 kırık = bu test). Deneyim kabulü: arayüz değişmedi (yalnız test) — dört başlık uygulanmaz.
 
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
