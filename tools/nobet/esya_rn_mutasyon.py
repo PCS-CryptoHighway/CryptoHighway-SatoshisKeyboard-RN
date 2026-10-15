@@ -118,13 +118,11 @@ M = [
     ("M73 genel hata anahtarı katalogda olmayan ada döner", RS, "t('common.error', 'Error')", "t('error', 'Error')"),
     ("M74 ekrana katalogsuz yeni anahtar girer", RST, "t('refinement.level', 'Level')", "t('refinement.levelX', 'Level')"),
     ("M75 item_stats TR anahtarı EN'den ayrılır", LO, "\"mugetsu_multiplier\": \"Mugetsu Çarpanı\"", "\"mugetsu_multiplierX\": \"Mugetsu Çarpanı\""),
-    ("M76 defter 283 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "\nrefinement.loading\t", "\nSILINDI.loading\t"),
     ("M77 onaylı düğme adı tek başına Reforge olur", LO, "\"refineBtn\": \"Quantum Reforge\"", "\"refineBtn\": \"Reforge\""),
     # Blok 272 eki 7 · iOS 266 aynası (KARAR 104 a, tireli yazım)
     ("M65 tireli eş-seviye döner (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Aynı seviye feda + 5 Boost", "\"Eş-seviye feda + 5 Boost"),
-    ("M66 defter ek 7 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.paragon.desc\t", "src/sk/ekranlar/rehber/dil/tr.json:SILINDI\t"),
+    # Onay 23: defter boşaldı → defter satırına bağlı M66 · M76 çıktı (boş-defter kuralını M58/M59 sınar).
 ]
 
 

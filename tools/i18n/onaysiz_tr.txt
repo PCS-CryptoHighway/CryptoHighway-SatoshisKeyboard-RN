@@ -52,21 +52,10 @@
 # Defter 0 satır.
 # Blok 272 eki 7 (orkestra 571a6c0f; iOS 266 02acfae6 aynası, KARAR 104 a): rehber "eş-seviye" → "aynı seviye" (iOS ile bayt bayt;
 # tools/dil-ustune.mjs iOS'tan önce uygular). RN'de errors.refinement.* eşi 0 · realize satırları zaten «Kapat» (ölçüldü). Onay başka göz.
-src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.forge.path.d	"Aynı seviye feda + 5 Boost Scroll = %100."
-src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.paragon.desc	"Copy Scroll'un karşılayamadığı tek geçiş. Burada aynı seviye gerçek bir eşya yanar."
 # Blok 283 (orkestra 571a6c0f; RN RefinementScreen Türkçesi, KARAR 57 · 94–104 · 102): iOS 02acfae6'da bayt bayt karşılığı
 # olmayan ya da büyük/küçük harf uyarlanan TR satırları (iOS bayt eşitleri failedDesc · yourItems · noItems · selectItemDesc
 # ve onaylı ad title/refineBtn «Quantum Reforge» defterde değil). Kaynak: success ← iOS "SUCCESS!" · failed ← forge.fail.title ·
 # level ← item.band.level · chance ← forge.label.successRate · costUsd/costGold ← forge.label.cost (harf uyarlaması);
 # successDesc · errorDesc · loading yeni; noItemsBackend KARAR 102 (API adı çıktı, EN de değişti); item_stats Türkçe harf. Onay başka göz.
-refinement.success	"Başarı!"
-refinement.successDesc	"Eşya +{{level}} seviyesine yükseldi"
-refinement.failed	"Iska"
-refinement.errorDesc	"Reforge sırasında bir hata oluştu."
-refinement.noItemsBackend	"Eşyaların yüklendi ama sunucu hangilerinin reforge edilebileceğini bildirmedi."
-refinement.loading	"Önizleme yükleniyor…"
-refinement.level	"Seviye"
-refinement.chance	"Başarı Oranı"
-refinement.costUsd	"Bedel ({{kur}})"
-refinement.costGold	"Bedel (Gold)"
-item_stats.mugetsu_multiplier	"Mugetsu Çarpanı"
+# Onay 23 (2026-10-15, DENETIM-TR-ONAY-23-RN-2026-10-15, başka göz): 13/13 ONAY (ek 7 rehber 2 + Blok 283 11) → silindi
+# (onaysiz_272 BEKLENEN_272 boş, aynı commit). Defter 0 satır.
