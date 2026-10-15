@@ -1,5 +1,5 @@
 import { apiClient, ListParams } from '../apiClient';
-import { EquipItemPayload, ILFAGameItem, IUserItem } from './inventory.types';
+import { EquipItemPayload, IHaritaKarti, ILFAGameItem, IUserItem } from './inventory.types';
 import { toAppError } from '../../utils/error';
 import { createUILogger } from '../../utils/logger';
 
@@ -74,6 +74,28 @@ export const getEquippedLFAItems = async (userId: string) => {
     return { data };
   } catch (error) {
     logger.error('getEquippedLFAItems error', error);
+    throw toAppError(error);
+  }
+};
+
+/**
+ * Envanter haritası — katalogun tamamı (sahip olunan VE olunmayan), her kartın bugün açık
+ * kazanım kanallarıyla (Server `GET /users/:id/items/harita`). KARAR 106: LFA Classic
+ * "sahip değilsin" kartı buradan okunur (yerel katalog yok).
+ */
+export const getEnvanterHaritasi = async (userId: string) => {
+  try {
+    const { data, error } = await apiClient.get<IHaritaKarti[]>(
+      `/users/${userId}/items/harita`,
+    );
+    if (error) {
+      logger.error('getEnvanterHaritasi error', error);
+      throw toAppError(error);
+    }
+    logger.info('getEnvanterHaritasi success', { userId, count: data.length });
+    return { data };
+  } catch (error) {
+    logger.error('getEnvanterHaritasi error', error);
     throw toAppError(error);
   }
 };

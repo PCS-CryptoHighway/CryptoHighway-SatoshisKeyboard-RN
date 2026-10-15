@@ -14,9 +14,17 @@ import {
   useEquippedLFAItems,
   useLfaBadgeSlot,
   useSelectLfaBadgePassive,
+  useEnvanterHaritasi,
 } from '../../hook/LFA/lfa.hook';
-import { ITEM_CODES } from '../../constants/items';
-import { ILFAGameItem } from '../../services/inventory/inventory.types';
+import { useRefinementBlueprints } from '../../hook/refinement/useRefinement';
+import {
+  BILINMEYEN_IKON,
+  KlasikKart,
+  kanalSatiri,
+  klasikKatalog,
+  klasikSus,
+} from '../../sk/lfa/klasikKatalog';
+import { seciliParaDili } from '../../sk/para/sanalDolar';
 import { useStyles } from './styles';
 import { useRenk } from '../../sk/ekran/tema';
 import { useTranslation } from 'react-i18next';
@@ -32,19 +40,11 @@ import { usePasifUykuBildirimi } from '../../sk/lfa/usePasifUykuBildirimi';
 import { toAppError } from '../../utils/error';
 import { K } from '../../sk/ekran/klasik';
 
-// Badge set requires these 3 items
-const BADGE_SET_ITEMS = [
-  ITEM_CODES.FIRE,            // ITM_104
-  ITEM_CODES.CPS_MASTER,      // ITM_106
-  ITEM_CODES.MUGETSU_MASTER,  // ITM_107
-];
-
-const ITEM_ICONS: Record<string, string> = {
-  [ITEM_CODES.FIRE]: '🔥',
-  [ITEM_CODES.ULTIMATE_MASTER]: '👑',
-  [ITEM_CODES.CPS_MASTER]: '⚡',
-  [ITEM_CODES.MUGETSU_MASTER]: '🌙',
-};
+// KARAR 106 (RN Blok 299): rozet seti Server kuralıyla — LFA yuvasına HERHANGİ 3 eşya
+// (`badge.service.ts` REQUIRED_ITEMS = 3; 1.3'ün sabit hayalet üçlüsü ITM_104/CPS/MUGETSU değil).
+// Yuvalar kuşanılı satırlardan, set listesi Server kataloğundan (`sk/lfa/klasikKatalog`).
+const YUVALAR = [0, 1, 2];
+const ikonu = (kod: string): string => klasikSus(kod)?.ikon ?? BILINMEYEN_IKON;
 
 const LfaEquipmentScreen = () => {
   const r = useRenk();
@@ -73,25 +73,21 @@ const LfaEquipmentScreen = () => {
   // D7: uyuyan pasif ilk görüşte bir kez toast (zil sunucudan).
   usePasifUykuBildirimi(activeBadge, aktifPasifAdi);
 
-  // Owned items by code
-  const ownedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
-    const map: Record<string, ILFAGameItem> = {};
-    inventoryData?.data?.forEach(item => {
-      map[item.itemCode] = item;
-    });
-    return map;
-  }, [inventoryData]);
+  const { data: blueprints } = useRefinementBlueprints();
+  const { data: haritaData } = useEnvanterHaritasi();
+  const dil = seciliParaDili();
 
-  // Equipped items by code
-  const equippedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
-    const map: Record<string, ILFAGameItem> = {};
-    equippedData?.data?.forEach(item => {
-      if (item.equippedSlot !== null) {
-        map[item.itemCode] = item;
-      }
-    });
-    return map;
-  }, [equippedData]);
+  // Set listesi: kuşanılı → sahip → sahip olunmayan (LFA düşüşü), hepsi sunucu satırı.
+  const kartlar = useMemo<KlasikKart[]>(
+    () =>
+      klasikKatalog({
+        blueprints,
+        sahipler: inventoryData?.data,
+        kusanililar: equippedData?.data,
+        harita: haritaData?.data,
+      }),
+    [blueprints, inventoryData, equippedData, haritaData],
+  );
 
   // Find next free slot
   const nextFreeSlot = useMemo(() => {
@@ -108,11 +104,11 @@ const LfaEquipmentScreen = () => {
   }, [equippedData]);
 
   const handleEquip = useCallback(
-    (item: ILFAGameItem) => {
-      if (nextFreeSlot === -1) return;
+    (item: KlasikKart) => {
+      if (nextFreeSlot === -1 || item.userItemId === null) return;
       equipMutation.mutate(
         // Başarı hissi kancada (iOS LFAViewModel: playEquip(tier:) + fire(.success)).
-        { userItemId: item.id, slot: nextFreeSlot, level: item.level, itemCode: item.itemCode },
+        { userItemId: item.userItemId, slot: nextFreeSlot, level: item.level, itemCode: item.itemCode },
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['lfa-badge'] });
@@ -218,11 +214,11 @@ const LfaEquipmentScreen = () => {
             <View style={styles.slotsSection}>
               <Text style={styles.sectionTitle}>{t('lfa.equipment.equippedItems')}</Text>
               <View style={styles.slotsRow}>
-                {BADGE_SET_ITEMS.map((itemCode, index) => {
-                  const equipped = equippedByCode[itemCode];
+                {YUVALAR.map(yuva => {
+                  const equipped = equippedData?.data?.find(i => i.equippedSlot === yuva) ?? null;
                   return (
                     <Pressable
-                      key={itemCode}
+                      key={`yuva-${yuva}`}
                       onPress={() =>
                         equipped?.equippedSlot !== null &&
                         equipped?.equippedSlot !== undefined &&
@@ -242,23 +238,18 @@ const LfaEquipmentScreen = () => {
                             />
                           ) : (
                             <Text style={styles.slotEmoji}>
-                              {ITEM_ICONS[itemCode] ?? '📦'}
+                              {ikonu(equipped.itemCode)}
                             </Text>
                           )}
                           <Text style={styles.slotName} numberOfLines={1}>
-                            {equipped.name}
+                            {esyaAdi(equipped.itemCode, equipped.name)}
                           </Text>
                           <Text style={styles.slotLevel}>
                             {t('lfa.items.level', { level: equipped.level })}
                           </Text>
                         </>
                       ) : (
-                        <>
-                          <Text style={styles.slotEmoji}>
-                            {ITEM_ICONS[itemCode] ?? '📦'}
-                          </Text>
-                          <Text style={styles.slotEmpty}>{t('lfa.equipment.tapToEquip')}</Text>
-                        </>
+                        <Text style={styles.slotEmpty}>{t('lfa.equipment.tapToEquip')}</Text>
                       )}
                     </Pressable>
                   );
@@ -296,7 +287,7 @@ const LfaEquipmentScreen = () => {
                         accessibilityRole="button"
                         accessibilityState={{ selected: secili }}
                       >
-                        <Text style={styles.itemEmoji}>{ITEM_ICONS[code] ?? '📦'}</Text>
+                        <Text style={styles.itemEmoji}>{ikonu(code)}</Text>
                         <View style={styles.itemInfo}>
                           <Text style={styles.itemName}>{esyaAdi(code, sunucuAdi(code))}</Text>
                           {secili && activeBadge && (
@@ -313,38 +304,44 @@ const LfaEquipmentScreen = () => {
             {/* Item List */}
             <View style={styles.itemsSection}>
               <Text style={styles.sectionTitle}>{t('lfa.equipment.setItems')}</Text>
-              {BADGE_SET_ITEMS.map(itemCode => {
-                const owned = ownedByCode[itemCode];
-                const equipped = equippedByCode[itemCode];
-                const isEquipped = !!equipped;
+              {kartlar.map(kart => {
+                const isEquipped = kart.equippedSlot !== null;
+                // Sahip olunmayan: nereden kazanılır (sunucu kanalları) ?? sunucunun boş-durum cümlesi ?? genel satır.
+                const aciklama = kart.sahip
+                  ? kart.aciklama
+                  : kart.kanallar.length > 0
+                    ? kart.kanallar.map(k => kanalSatiri(k, dil)).join('\n')
+                    : kart.bosDurumMetni ?? t('lfa.equipment.notOwnedDescription');
 
                 return (
-                  <View key={itemCode} style={styles.itemCard}>
-                    {owned?.imageUrl ? (
+                  <View key={kart.anahtar} style={styles.itemCard}>
+                    {kart.imageUrl ? (
                       <Image
-                        source={{ uri: owned.imageUrl }}
+                        source={{ uri: kart.imageUrl }}
                         style={styles.itemImage}
                       />
                     ) : (
                       <Text style={styles.itemEmoji}>
-                        {ITEM_ICONS[itemCode] ?? '📦'}
+                        {ikonu(kart.itemCode)}
                       </Text>
                     )}
                     <View style={styles.itemInfo}>
                       <Text style={styles.itemName}>
-                        {owned?.name ?? itemCode}
+                        {kart.ad}
                       </Text>
-                      <Text style={styles.itemDesc}>
-                        {owned?.description ?? t('lfa.equipment.notOwnedDescription')}
-                      </Text>
+                      {aciklama ? (
+                        <Text style={styles.itemDesc}>
+                          {aciklama}
+                        </Text>
+                      ) : null}
                     </View>
-                    {!owned ? (
+                    {!kart.sahip ? (
                       <Text style={styles.notOwnedText}>{t('lfa.equipment.none')}</Text>
                     ) : isEquipped ? (
                       <Pressable
                         onPress={() =>
-                          equipped.equippedSlot !== null &&
-                          handleUnequip(equipped.equippedSlot)
+                          kart.equippedSlot !== null &&
+                          handleUnequip(kart.equippedSlot)
                         }
                         style={[styles.actionBtn, styles.unequipBtn]}
                       >
@@ -354,7 +351,7 @@ const LfaEquipmentScreen = () => {
                       </Pressable>
                     ) : (
                       <Pressable
-                        onPress={() => handleEquip(owned)}
+                        onPress={() => handleEquip(kart)}
                         disabled={nextFreeSlot === -1}
                         style={[
                           styles.actionBtn,

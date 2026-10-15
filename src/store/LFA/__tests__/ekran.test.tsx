@@ -20,11 +20,22 @@ jest.mock('../../../store/authStore', () => ({
   }),
 }));
 jest.mock('../../../providers/QueryProvider', () => ({ queryClient: { invalidateQueries: jest.fn() } }));
+// KARAR 106 (Blok 299): Classic kataloğu sunucu uçlarından — vektör Server kaynağının aynası.
+const mockKatalog: { blueprints: unknown; esyalar: unknown[]; kusanili: unknown[]; harita: unknown[] } = {
+  blueprints: undefined,
+  esyalar: [],
+  kusanili: [],
+  harita: [],
+};
 jest.mock('../../../hook/LFA/lfa.hook', () => ({
-  useLFAGameItems: () => ({ data: { data: [] }, isLoading: false }),
-  useEquippedLFAItems: () => ({ data: { data: [] } }),
+  useLFAGameItems: () => ({ data: { data: mockKatalog.esyalar }, isLoading: false }),
+  useEquippedLFAItems: () => ({ data: { data: mockKatalog.kusanili } }),
+  useEnvanterHaritasi: () => ({ data: { data: mockKatalog.harita } }),
   useEquipItem: () => ({ mutate: jest.fn() }),
   useUnequipItem: () => ({ mutate: jest.fn() }),
+}));
+jest.mock('../../../hook/refinement/useRefinement', () => ({
+  useRefinementBlueprints: () => ({ data: mockKatalog.blueprints }),
 }));
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ goBack: jest.fn() }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -131,6 +142,66 @@ describe('LFA Classic — fire stack satırı sunucudan, idle sayacı yok', () =
     expect(m).toContain('🔥 FİRE YIĞINI');
     expect(m.join('\n')).toMatch(/Zincir pencereleri/i);
     expect(m.join('\n')).not.toMatch(/P1X|Oto Sıfırlama/);
+  });
+});
+
+describe('LFA Classic kataloğu sunucudan (KARAR 106 · Blok 299)', () => {
+  const vektor = require('../../../sk/lfa/__tests__/__vektor__/sunucu-katalog.json');
+  const seed = (kod: string) => vektor.katalog.find((k: { itemCode: string }) => k.itemCode === kod);
+  const satir = (kod: string, id: string, level: number, equippedSlot: number | null) => ({
+    id, itemCode: kod, name: seed(kod).name, description: seed(kod).description, imageUrl: seed(kod).imageUrl,
+    metadata: {}, level, equippedSlot,
+  });
+  beforeEach(() => {
+    mockKatalog.blueprints = vektor.blueprints;
+    mockKatalog.esyalar = [satir('APS_MASTER', 'u-aps', 3, null), satir('ULTIMATE_MASTER', 'u-ult', 10, null)];
+    mockKatalog.kusanili = [satir('APS_MASTER', 'u-aps', 3, 0), satir('ULTIMATE_MASTER', 'u-ult', 10, null)];
+    mockKatalog.harita = [
+      { itemCode: 'APS_MASTER', name: 'APS Master', imageUrl: '', sahip: true, kanallar: [vektor.lfaDusus] },
+      { itemCode: 'OMEGATSU_MASTER', name: seed('OMEGATSU_MASTER').name, imageUrl: '', sahip: false, kanallar: [vektor.lfaDusus] },
+    ];
+  });
+  afterEach(() => {
+    mockKatalog.blueprints = undefined;
+    mockKatalog.esyalar = [];
+    mockKatalog.kusanili = [];
+    mockKatalog.harita = [];
+  });
+  it('EN: yuva + sahip kart sunucu adı/açıklaması, stat Server etiketi; sahip olunmayan LFA düşüşü satırıyla; hayalet yok', async () => {
+    await dil('en');
+    const m = metinler(await ciz(<LFAScreen />));
+    expect(m).toContain('APS Master'); // yuva + kart
+    expect(m.filter(x => x === 'APS Master').length).toBe(2);
+    expect(m).toContain(seed('APS_MASTER').description);
+    expect(m).toContain('APS BONUS LIMIT:'); // stat etiketi rolü büyük harf (`Metin`)
+    expect(m).toContain('3');
+    expect(m).toContain('Lv.3');
+    expect(m).toContain('GOLD BONUS:');
+    expect(m).toContain('+70% · up to 1,000 Gold a day');
+    expect(m).toContain('Omegatsu Master');
+    expect(m).toContain('Not owned');
+    expect(m).toContain(`${vektor.lfaDusus.ad} · ${vektor.lfaDusus.satir}`);
+    expect(m.join('\n')).not.toMatch(/CPS Master|ITM_|Mugetsu|Max CPT|per 10 taps/i);
+  });
+  it('TR', async () => {
+    await dil('tr');
+    const m = metinler(await ciz(<LFAScreen />));
+    expect(m).toContain('APS BONUS TAVANI:');
+    expect(m).toContain('Sv.3');
+    expect(m).toContain('GOLD BONUSU:');
+    expect(m).toContain('+%70 · günde en çok 1.000 Gold');
+    expect(m).toContain('Sahip Değilsin');
+    expect(m).toContain(`${vektor.lfaDusus.adTr} · ${vektor.lfaDusus.satirTr}`);
+    expect(m.join('\n')).not.toMatch(/CPS Master|ITM_|Karanlık Usta|Mugetsu/i);
+  });
+  it('blueprint gelmezse (OFFLINE) liste boş — uydurma kart yok, yuva sunucudan durur', async () => {
+    await dil('en');
+    mockKatalog.blueprints = undefined;
+    const m = metinler(await ciz(<LFAScreen />));
+    expect(m).toContain('APS Master'); // yalnız yuva
+    expect(m.filter(x => x === 'APS Master').length).toBe(1);
+    expect(m).not.toContain('Not owned');
+    expect(m).not.toContain('Omegatsu Master');
   });
 });
 

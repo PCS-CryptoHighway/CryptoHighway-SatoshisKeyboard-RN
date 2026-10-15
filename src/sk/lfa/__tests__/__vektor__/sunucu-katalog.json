@@ -1,0 +1,128 @@
+{
+  "not": "Server kaynağının aynası (RN Blok 299; tools/nobet/klasik_katalog.py --uret). Elle düzenlenmez.",
+  "blueprints": {
+    "ULTIMATE_MASTER": {
+      "itemCode": "ULTIMATE_MASTER",
+      "baseStats": {
+        "usdMultiplier": 20.0
+      },
+      "standardScaling": 5.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.usd_multiplier"
+    },
+    "APS_MASTER": {
+      "itemCode": "APS_MASTER",
+      "baseStats": {
+        "apsBonus": 0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.aps_bonus"
+    },
+    "OMEGATSU_MASTER": {
+      "itemCode": "OMEGATSU_MASTER",
+      "baseStats": {
+        "omegatsuMultiplier": 1.0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.omegatsu_multiplier"
+    },
+    "FIRE_MASTER": {
+      "itemCode": "FIRE_MASTER",
+      "baseStats": {
+        "fireStackLimit": 0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.fire_stacks"
+    },
+    "ATACK_MASTER": {
+      "itemCode": "ATACK_MASTER",
+      "baseStats": {
+        "comboDamageBonus": 0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.combo_damage"
+    },
+    "REFINE_MASTER": {
+      "itemCode": "REFINE_MASTER",
+      "baseStats": {
+        "refineCap": 0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.refine_cap"
+    },
+    "KEYBOARD": {
+      "itemCode": "KEYBOARD",
+      "baseStats": {
+        "leverageMultiplier": 1
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.leverage_multiplier"
+    },
+    "PRISM_REFRACTOR": {
+      "itemCode": "PRISM_REFRACTOR",
+      "baseStats": {
+        "phaseMultiplierBonus": 0
+      },
+      "standardScaling": 1.0,
+      "paragonScaling": 1.0,
+      "translationKey": "item_stats.phase_multiplier_bonus"
+    }
+  },
+  "katalog": [
+    {
+      "itemCode": "APS_MASTER",
+      "name": "APS Master",
+      "description": "Amplifies damage based on your current APS. Limit equals item level.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/10433/10433055.png",
+      "consumable": false
+    },
+    {
+      "itemCode": "OMEGATSU_MASTER",
+      "name": "Omegatsu Master",
+      "description": "Multiplies damage during Omegatsu boss phase. Level determines multiplier.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/10433/10433060.png",
+      "consumable": false
+    },
+    {
+      "itemCode": "FIRE_MASTER",
+      "name": "Fire Master",
+      "description": "Every 10 APS drops a fire charge. Each charge deals auto-combo damage every 0.1s. 100s lifetime.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/785/785116.png",
+      "consumable": false
+    },
+    {
+      "itemCode": "ULTIMATE_MASTER",
+      "name": "Ultimate Master",
+      "description": "The supreme artifact for LFA. Gold bonus on every Ultimate.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/10433/10433048.png",
+      "consumable": false
+    },
+    {
+      "itemCode": "REFINEMENT_BOOST_SCROLL",
+      "name": "Boost Scroll",
+      "description": "Increases the success chance of your next refinement attempt. Use up to 5 per try.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/3306/3306631.png",
+      "consumable": true
+    },
+    {
+      "itemCode": "REFINEMENT_COPY_SCROLL",
+      "name": "Copy Scroll",
+      "description": "A special scroll that acts as a duplicate of the item you are refining. Required for Paragon levels.",
+      "imageUrl": "https://cdn-icons-png.flaticon.com/512/3306/3306640.png",
+      "consumable": true
+    }
+  ],
+  "lfaDusus": {
+    "id": "LFA_DROP",
+    "ad": "LFA Drop",
+    "satir": "Every Omegatsu you close rolls once. The chain decides, not the wallet.",
+    "adTr": "LFA Düşüşü",
+    "satirTr": "Kapattığın her Omegatsu bir kez zar atar. Kararı zincir verir, cüzdan değil."
+  }
+}

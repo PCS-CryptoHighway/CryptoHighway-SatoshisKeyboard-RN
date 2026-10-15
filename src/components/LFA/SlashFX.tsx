@@ -9,7 +9,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { useLFAStore } from '../../store/LFA/LFAStore';
-import { LFA_ITEMS } from '../../constants/items';
+import { klasikSus } from '../../sk/lfa/klasikKatalog';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -90,12 +90,9 @@ export const SlashFXContainer = () => {
 
   const [slashes, setSlashes] = useState<SlashData[]>([]);
 
-  // Get available colors from equipped items
+  // Kuşanılı eşyaların kozmetik rengi (Server koduyla; KARAR 106 — eski yerel katalog hayalet kodlarla hiç eşleşmiyordu)
   const colors = Object.keys(equippedItems)
-    .map(code => {
-      const def = LFA_ITEMS.find(item => item.itemCode === code);
-      return def?.themeColor;
-    })
+    .map(code => klasikSus(code)?.renk)
     .filter(Boolean) as string[];
 
   useEffect(() => {

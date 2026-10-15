@@ -1,4 +1,5 @@
 import {
+  getEnvanterHaritasi,
   getLFAGameItems,
   getEquippedLFAItems,
   equipItem,
@@ -31,6 +32,20 @@ export const useLFAGameItems = () => {
     queryKey: ['user-items', uid, 'lfa'],
     queryFn: () => getLFAGameItems(uid!),
     enabled: !!uid,
+    staleTime: 1000 * 60 * 5,
+  });
+};
+
+/**
+ * Envanter haritası (sahip olunan VE olunmayan her ACTIVE eşya + kazanım kanalları).
+ * KARAR 106: LFA Classic "sahip değilsin" kartları ve kanal satırı buradan.
+ */
+export const useEnvanterHaritasi = (enabled = true) => {
+  const uid = useAuthStore(state => state.user?.uid);
+  return useQuery({
+    queryKey: ['items-harita', uid],
+    queryFn: () => getEnvanterHaritasi(uid!),
+    enabled: !!uid && enabled,
     staleTime: 1000 * 60 * 5,
   });
 };
@@ -73,7 +88,7 @@ export const useEquippedLFAItems = (enabled = true) => {
  * Kuşanma isteği + hissin girdisi. `level` / `itemCode` sunucuya GİTMEZ: yalnız iOS
  * `LFAViewModel.equipItem(tier:itemCode:)`ın başarı seremonisini seçer.
  */
-export type EsyaKusanma = Omit<EquipItemPayload, 'gameSlug'> & { level?: number; itemCode?: string };
+export type EsyaKusanma = Omit<EquipItemPayload, 'gameSlug'> & { level?: number | null; itemCode?: string };
 
 export const useEquipItem = () => {
   const uid = useAuthStore(state => state.user?.uid);

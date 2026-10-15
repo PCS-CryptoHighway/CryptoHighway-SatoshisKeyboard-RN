@@ -51,6 +51,41 @@ export interface ILFAGameItem {
   level: number;
 }
 
+/**
+ * `GET /users/:id/items/harita` kart kanalı — Server `kanal-haritasi.ts › KanalSatiri`
+ * ("nereden kazanılır": LFA_DROP · QUEST_REWARD · SEASON_TIER …). Metin sunucudan, EN + TR.
+ */
+export interface IHaritaKanali {
+  id: string;
+  ad: string;
+  satir: string;
+  adTr: string;
+  satirTr: string;
+  renkRolu?: string;
+  yuzey?: string;
+  kazanim?: boolean;
+}
+
+/**
+ * `GET /users/:id/items/harita` kartı — Server `envanter-haritasi.kurulum.ts › HaritaKarti`
+ * (+ `bosDurumMetni`, sunucunun dilinde). Katalogun TAMAMI: sahip olunan VE olunmayan her
+ * ACTIVE eşya (KARAR 106: LFA Classic "sahip değilsin" kartı buradan).
+ */
+export interface IHaritaKarti {
+  itemId: string;
+  itemCode: string;
+  name: string;
+  imageUrl: string;
+  sahip: boolean;
+  adet: number;
+  acquisition: string | null;
+  sourceLabel: string | null;
+  kanitRozeti: boolean;
+  kanallar: IHaritaKanali[];
+  bosDurum?: string;
+  bosDurumMetni?: string | null;
+}
+
 export interface EquipItemPayload {
   userItemId: string;
   gameSlug: string;

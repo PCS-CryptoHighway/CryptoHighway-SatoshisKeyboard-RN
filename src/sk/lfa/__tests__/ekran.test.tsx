@@ -18,12 +18,15 @@ const mockDurum: {
   badge: BadgeStatusResponse | null;
   slot: BadgeSlotResponse | null;
   /** Oyuncunun LFA eşyaları (sunucunun LFA eşya ucu `items/game/lfa`, yalnız quantity > 0) — ad kaynağı (KARAR 105). */
-  esyalar: Array<{ itemCode: string; name: string }>;
+  esyalar: Array<{ id?: string; itemCode: string; name: string }>;
+  /** Sunucunun envanter haritası (`items/harita`): sahip olunmayan kart + kanal. */
+  harita: unknown[];
   secim: { isError: boolean; isPending: boolean; error: unknown; mutate: jest.Mock };
 } = {
   badge: null,
   slot: null,
   esyalar: [],
+  harita: [],
   secim: { isError: false, isPending: false, error: null, mutate: jest.fn() },
 };
 const mockAc = jest.fn();
@@ -36,6 +39,11 @@ jest.mock('../../../hook/LFA/lfa.hook', () => ({
   useUnequipItem: () => ({ mutate: jest.fn() }),
   useLfaBadgeSlot: () => ({ data: mockDurum.slot }),
   useSelectLfaBadgePassive: () => mockDurum.secim,
+  useEnvanterHaritasi: () => ({ data: { data: mockDurum.harita } }),
+}));
+// KARAR 106 (Blok 299): set listesi Server kataloğundan — blueprint vektörü Server `item.blueprint.ts` aynası.
+jest.mock('../../../hook/refinement/useRefinement', () => ({
+  useRefinementBlueprints: () => ({ data: require('./__vektor__/sunucu-katalog.json').blueprints }),
 }));
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ goBack: jest.fn() }) }));
 jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: jest.fn() }) }));
@@ -126,13 +134,14 @@ const yuva = (o: Partial<BadgeSlotResponse> = {}): BadgeSlotResponse => ({
 });
 
 const SAHIP = [
-  { itemCode: 'PRISM_REFRACTOR', name: 'Prism Refractor' },
-  { itemCode: 'ULTIMATE_MASTER', name: 'Ultimate Master' },
+  { id: 'u-prism', itemCode: 'PRISM_REFRACTOR', name: 'Prism Refractor' },
+  { id: 'u-ult', itemCode: 'ULTIMATE_MASTER', name: 'Ultimate Master' },
 ];
 
 beforeEach(async () => {
   mockAc.mockClear();
   mockDurum.esyalar = SAHIP;
+  mockDurum.harita = [];
   mockDurum.secim = { isError: false, isPending: false, error: null, mutate: jest.fn() };
   await AsyncStorage.clear();
 });
@@ -248,5 +257,38 @@ describe('Activity rozet yuvası', () => {
     await dil('en');
     mockDurum.badge = rozet({ passiveLevel: null, passiveState: 'DORMANT', passives: {} });
     expect(metinler(await ciz(<AccountInfo />))).toContain('ASLEEP');
+  });
+});
+
+describe('LFA Equipment — set listesi Server kataloğundan (KARAR 106 · Blok 299)', () => {
+  const vektor = require('./__vektor__/sunucu-katalog.json');
+  const omega = vektor.katalog.find((k: { itemCode: string }) => k.itemCode === 'OMEGATSU_MASTER');
+  it('EN: sahip olunanlar Equip ile; sahip olunmayan sunucu adı + LFA düşüşü satırı + None; hayalet üçlü yok', async () => {
+    await dil('en');
+    mockDurum.badge = { setComplete: false, setItems: [], activeBadge: null } as unknown as BadgeStatusResponse;
+    mockDurum.slot = null;
+    mockDurum.harita = [{ itemCode: 'OMEGATSU_MASTER', name: omega.name, imageUrl: '', sahip: false, kanallar: [vektor.lfaDusus] }];
+    const m = metinler(await ciz(<LfaEquipmentScreen />));
+    expect(m).toContain('Set Items');
+    expect(m).toContain('Prism Refractor');
+    expect(m).toContain('Ultimate Master');
+    expect(m.filter(x => x === 'Equip')).toHaveLength(2);
+    expect(m).toContain('Omegatsu Master');
+    expect(m).toContain(`${vektor.lfaDusus.ad} · ${vektor.lfaDusus.satir}`);
+    expect(m).toContain('None');
+    // üç yuva kuşanılı satırlardan: boş yuvalar "Tap to equip"
+    expect(m.filter(x => x === 'Tap to equip')).toHaveLength(3);
+    expect(m.join('\n')).not.toMatch(/ITM_|CPS_MASTER|MUGETSU_MASTER|CPS Master|Mugetsu/);
+  });
+  it('TR', async () => {
+    await dil('tr');
+    mockDurum.badge = { setComplete: false, setItems: [], activeBadge: null } as unknown as BadgeStatusResponse;
+    mockDurum.slot = null;
+    mockDurum.harita = [{ itemCode: 'OMEGATSU_MASTER', name: omega.name, imageUrl: '', sahip: false, kanallar: [vektor.lfaDusus] }];
+    const m = metinler(await ciz(<LfaEquipmentScreen />));
+    expect(m).toContain('Set Eşyaları');
+    expect(m.filter(x => x === 'Kuşan')).toHaveLength(2);
+    expect(m).toContain(`${vektor.lfaDusus.adTr} · ${vektor.lfaDusus.satirTr}`);
+    expect(m).toContain('Yok');
   });
 });

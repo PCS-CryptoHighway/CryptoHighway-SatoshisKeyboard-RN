@@ -1,20 +1,29 @@
 /**
- * Tüm backend item kodları - statik sabitler.
- * Backend'de bir item eklendiğinde buraya da eklenmeli.
+ * Backend item kodları - statik sabitler (GOLD · scroll · Photon okuyucuları).
+ * LFA Classic kataloğu burada DEĞİL: Server'dan (`sk/lfa/klasikKatalog`, KARAR 106).
  */
 export const ITEM_CODES = {
   // === GOLD ===
   GOLD: 'GOLD',
 
   // === LFA Game Items ===
+  // KARAR 106 (Mimari 298 §3): 1.3'ten devralınan bu kodlar Server'da HİÇ yok. LFA Classic
+  // kataloğu artık Server'dan (`sk/lfa/klasikKatalog`); eşleme ITM_104 → FIRE_MASTER ·
+  // CPS_MASTER → APS_MASTER · MUGETSU_MASTER → OMEGATSU_MASTER. Silme Reader'da.
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   SPEED_MASTER: 'ITM_101',
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   FIRE_MASTER: 'ITM_102',
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   ONEGETSU: 'ITM_103',
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   FIRE: 'ITM_104',
 
   // === LFA Refinement Masters ===
   ULTIMATE_MASTER: 'ULTIMATE_MASTER',
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   CPS_MASTER: 'CPS_MASTER',
+  /** @deprecated KARAR 106 (RN Blok 299): Server'da yok — hayalet kod; okuyucu 0, silme Reader. */
   MUGETSU_MASTER: 'MUGETSU_MASTER',
 
   // === Refinement Scrolls ===
@@ -31,9 +40,11 @@ export const ITEM_CODES = {
 export type ItemCode = (typeof ITEM_CODES)[keyof typeof ITEM_CODES];
 
 // ============================================================
-// LFA ITEMS — Statik tanım (frontend her itemi önceden bilir)
+// LFA ITEMS — 1.3'ün yerel kataloğu. KARAR 106 (RN Blok 299): okuyucu 0, silme Reader
+// (yetim listesi `tools/nobet/klasik_katalog.py`). Katalog Server'dan: `sk/lfa/klasikKatalog`.
 // ============================================================
 
+/** @deprecated KARAR 106: yerel katalog tipi — okuyucu 0, silme Reader. */
 export interface LFAItemDefinition {
   itemCode: string;
   /** i18n anahtarları — gösterildiği yerde t(nameKey) ile okunur (modül yüklenirken çevrilmez) */
@@ -45,6 +56,7 @@ export interface LFAItemDefinition {
   statLabelKey: string;
 }
 
+/** @deprecated KARAR 106: 4 karttan 3'ü Server'da olmayan hayalet; katalog `sk/lfa/klasikKatalog` (Server). Okuyucu 0, silme Reader. */
 export const LFA_ITEMS: LFAItemDefinition[] = [
   {
     itemCode: ITEM_CODES.FIRE,
@@ -88,9 +100,11 @@ export const LFA_ITEMS: LFAItemDefinition[] = [
 ];
 
 // ============================================================
-// Blueprint hesaplama (backend formülü ile birebir aynı)
+// Yerel blueprint KOPYASI — Server formülü DEĞİL (5 + 2L ≠ Server L; Mimari 298 §3).
+// KARAR 106: okuyucu 0; stat Server `GET /refinement/blueprints` + `utils/refinementUtils`.
 // ============================================================
 
+/** @deprecated KARAR 106: Server'ın okumadığı yerel formül kopyası — okuyucu 0, silme Reader. */
 const BLUEPRINTS: Record<
   string,
   {
@@ -123,8 +137,8 @@ const BLUEPRINTS: Record<
 };
 
 /**
- * Bir LFA item'ının level'a göre istatistiklerini hesaplar.
- * Backend'deki calculateItemStats ile aynı formülü kullanır.
+ * Bir LFA item'ının level'a göre istatistiklerini hesaplar (YEREL kopya ile).
+ * @deprecated KARAR 106: yerel formül; okuyucu 0, silme Reader. Server stat'ı: `utils/refinementUtils.calculateItemStats`.
  */
 export const calcLFAItemStats = (
   itemCode: string,

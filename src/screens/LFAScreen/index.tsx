@@ -10,7 +10,6 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import i18n from '../../localization/i18n';
 import { useRenk, type RenkFn } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
@@ -21,56 +20,31 @@ import { SlashFXContainer } from '../../components/LFA/SlashFX';
 import { selectCombo, useLFAStore } from '../../store/LFA/LFAStore';
 import {
   useEquippedLFAItems,
+  useEnvanterHaritasi,
   useLFAGameItems,
   useEquipItem,
   useUnequipItem,
 } from '../../hook/LFA/lfa.hook';
-import {
-  LFA_ITEMS,
-  LFAItemDefinition,
-  calcLFAItemStats,
-  ITEM_CODES,
-} from '../../constants/items';
+import { useRefinementBlueprints } from '../../hook/refinement/useRefinement';
 import { ILFAGameItem } from '../../services/inventory/inventory.types';
 import { useStyles } from './styles';
-import { goldBonusDegeri } from '../../sk/lfa/rozetPasif';
-import { carpanMetni } from '../../sk/sayi/sayi';
+import { esyaAdi } from '../../sk/lfa/rozetPasif';
+import {
+  ATES_KODU,
+  BILINMEYEN_IKON,
+  KlasikKart,
+  kanalSatiri,
+  klasikKatalog,
+  klasikSus,
+  statMetni,
+} from '../../sk/lfa/klasikKatalog';
 import { seciliParaDili } from '../../sk/para/sanalDolar';
 
 const SLOT_COUNT = 3;
 
-// ── Item icons (emoji fallback) ──────────────────────────────
-const ITEM_ICONS: Record<string, string> = {
-  [ITEM_CODES.FIRE]: '🔥',
-  [ITEM_CODES.ULTIMATE_MASTER]: '👑',
-  [ITEM_CODES.CPS_MASTER]: '⚡',
-  [ITEM_CODES.MUGETSU_MASTER]: '🌙',
-};
-
-// ── Stat formatter ───────────────────────────────────────────
-const formatStatValue = (itemCode: string, level: number): string => {
-  const stats = calcLFAItemStats(itemCode, level);
-  if (!stats) return '—';
-
-  switch (itemCode) {
-    case ITEM_CODES.FIRE:
-      return i18n.t('lfa.items.statFire', {
-        cps: stats.cpsPerTrigger,
-        n: stats.triggerEveryNClicks,
-      });
-    case ITEM_CODES.ULTIMATE_MASTER:
-      // KARAR 66/68: yüzde Gold bonusu (sanal $ çarpanı değil), tavan yazılı.
-      return goldBonusDegeri(stats.usdMultiplier);
-    case ITEM_CODES.CPS_MASTER:
-      return i18n.t('lfa.items.statCpsMaster', { limit: stats.cpsMaxLimit });
-    case ITEM_CODES.MUGETSU_MASTER:
-      return i18n.t('lfa.items.statMugetsu', {
-        multiplier: carpanMetni(stats.mugetsuMultiplier, seciliParaDili()),
-      }); // KARAR 62 c
-    default:
-      return '—';
-  }
-};
+// KARAR 106 (RN Blok 299): katalog, ad, açıklama, stat etiketi/değeri SUNUCUDAN
+// (`sk/lfa/klasikKatalog`); ikon/renk yalnız kozmetik (`klasikSus`, Server koduyla).
+// Ultimate değeri Gold bonusu yüzdesi + tavan (KARAR 66/68), çarpan sonda `x` (KARAR 62 c).
 
 // ── CPS-based gradient colors ────────────────────────────────
 const getCpsGradient = (cpsVal: number, r: RenkFn): string[] => {
@@ -161,33 +135,28 @@ const LFAScreen = () => {
     0,
     Math.ceil((10_000 - (now - lastWindowTime)) / 1000),
   );
-  const hasFireEquipped = equippedItems[ITEM_CODES.FIRE] !== undefined;
+  const hasFireEquipped = equippedItems[ATES_KODU] !== undefined;
 
   const { data: equippedData } = useEquippedLFAItems(true);
   const { data: inventoryData } = useLFAGameItems();
+  const { data: blueprints } = useRefinementBlueprints();
+  const { data: haritaData } = useEnvanterHaritasi();
+  const dil = seciliParaDili();
 
   const equipMutation = useEquipItem();
   const unequipMutation = useUnequipItem();
 
-  // Build lookup: itemCode → equipped item
-  const equippedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
-    const map: Record<string, ILFAGameItem> = {};
-    equippedData?.data?.forEach(item => {
-      if (item.equippedSlot !== null) {
-        map[item.itemCode] = item;
-      }
-    });
-    return map;
-  }, [equippedData]);
-
-  // Build lookup: itemCode → owned user item (ILFAGameItem)
-  const ownedByCode = useMemo<Record<string, ILFAGameItem>>(() => {
-    const map: Record<string, ILFAGameItem> = {};
-    inventoryData?.data?.forEach(item => {
-      map[item.itemCode] = item;
-    });
-    return map;
-  }, [inventoryData]);
+  // Katalog: kuşanılı → sahip → sahip olunmayan (LFA düşüşü), hepsi sunucu satırı.
+  const kartlar = useMemo<KlasikKart[]>(
+    () =>
+      klasikKatalog({
+        blueprints,
+        sahipler: inventoryData?.data,
+        kusanililar: equippedData?.data,
+        harita: haritaData?.data,
+      }),
+    [blueprints, inventoryData, equippedData, haritaData],
+  );
 
   // Slot array
   const slots = useMemo<Array<ILFAGameItem | null>>(() => {
@@ -204,10 +173,11 @@ const LFAScreen = () => {
   const nextFreeSlot = useMemo(() => slots.findIndex(s => s === null), [slots]);
 
   const handleEquip = useCallback(
-    (owned: ILFAGameItem) => {
-      if (nextFreeSlot === -1) return;
+    (kart: KlasikKart) => {
+      if (nextFreeSlot === -1 || kart.userItemId === null) return;
       // Başarı hissi kancada (iOS LFAViewModel: playEquip(tier:) + fire(.success)).
-      equipMutation.mutate({ userItemId: owned.id, slot: nextFreeSlot, level: owned.level, itemCode: owned.itemCode });
+      // Seviye sunucu satırından (yoksa null → his tabanı kademesi; ZERO LAW: ekranda 0 basılmaz).
+      equipMutation.mutate({ userItemId: kart.userItemId, slot: nextFreeSlot, level: kart.level, itemCode: kart.itemCode });
     },
     [equipMutation, nextFreeSlot],
   );
@@ -331,10 +301,8 @@ const LFAScreen = () => {
 
         <View style={styles.slotsRow}>
           {slots.map((slotItem, index) => {
-            const def = slotItem
-              ? LFA_ITEMS.find(d => d.itemCode === slotItem.itemCode)
-              : null;
-            const color = def?.themeColor ?? r('kimlik', K.h4B5563);
+            const sus = slotItem ? klasikSus(slotItem.itemCode) : null;
+            const color = sus?.renk ?? r('kimlik', K.h4B5563);
 
             return (
               <Pressable
@@ -359,13 +327,13 @@ const LFAScreen = () => {
                 {slotItem ? (
                   <>
                     <Text style={styles.itemIconText}>
-                      {ITEM_ICONS[slotItem.itemCode] ?? '📦'}
+                      {sus?.ikon ?? BILINMEYEN_IKON}
                     </Text>
                     <Text
                       style={[styles.slotItemName, { color }]}
                       numberOfLines={1}
                     >
-                      {def ? t(def.nameKey) : slotItem.name}
+                      {esyaAdi(slotItem.itemCode, slotItem.name)}
                     </Text>
                   </>
                 ) : (
@@ -385,21 +353,26 @@ const LFAScreen = () => {
           </Text>
         </View>
 
-        {LFA_ITEMS.map((def: LFAItemDefinition) => {
-          const owned = ownedByCode[def.itemCode];
-          const equipped = equippedByCode[def.itemCode];
-          const level = equipped?.level ?? owned?.level ?? 0;
-          const isEquipped = !!equipped;
-          const isOwned = !!owned;
+        {kartlar.map((kart: KlasikKart) => {
+          const sus = klasikSus(kart.itemCode);
+          const renk = sus?.renk ?? r('kimlik', K.h4B5563);
+          const ikon = sus?.ikon ?? BILINMEYEN_IKON;
+          const level = kart.level;
+          const isEquipped = kart.equippedSlot !== null;
+          const statDegeri = statMetni(kart, dil);
 
-          if (!isOwned) {
+          if (!kart.sahip) {
+            // "Sahip değilsin" kartı: sunucu adı + nereden kazanılır (harita kanalları; yoksa sunucunun boş-durum cümlesi).
+            const nereden = kart.kanallar.length > 0
+              ? kart.kanallar.map(k => kanalSatiri(k, dil)).join('\n')
+              : kart.bosDurumMetni;
             return (
               <View
-                key={def.itemCode}
+                key={kart.anahtar}
                 style={[
                   styles.notOwnedCard,
                   {
-                    borderColor: def.themeColor + '30',
+                    borderColor: renk + '30',
                     backgroundColor: r('kart', K.surfaceDark4),
                   },
                 ]}
@@ -407,20 +380,22 @@ const LFAScreen = () => {
                 <View
                   style={[
                     styles.notOwnedIcon,
-                    { backgroundColor: def.themeColor + '18' },
+                    { backgroundColor: renk + '18' },
                   ]}
                 >
                   <Text style={styles.itemIconText}>
-                    {ITEM_ICONS[def.itemCode] ?? '📦'}
+                    {ikon}
                   </Text>
                 </View>
                 <View style={styles.notOwnedInfo}>
                   <Text style={[styles.notOwnedName, { color: r('metinYumusak', K.textMutedDark) }]}>
-                    {t(def.nameKey)}
+                    {kart.ad}
                   </Text>
-                  <Text style={[styles.notOwnedDesc, { color: r('soluk', K.textMutedDark2) }]}>
-                    {t(def.descriptionKey)}
-                  </Text>
+                  {nereden ? (
+                    <Text style={[styles.notOwnedDesc, { color: r('soluk', K.textMutedDark2) }]}>
+                      {nereden}
+                    </Text>
+                  ) : null}
                 </View>
                 <Text
                   style={[
@@ -439,12 +414,12 @@ const LFAScreen = () => {
 
           return (
             <View
-              key={def.itemCode}
+              key={kart.anahtar}
               style={[
                 styles.itemCard,
                 {
                   borderColor: isEquipped
-                    ? def.themeColor + '50'
+                    ? renk + '50'
                     : r('cizgi', K.white2 + '14', 0.08),
                   backgroundColor: r('kart', K.white10),
                 },
@@ -456,7 +431,7 @@ const LFAScreen = () => {
                   styles.itemColorBar,
                   {
                     backgroundColor: isEquipped
-                      ? def.themeColor
+                      ? renk
                       : 'transparent',
                   },
                 ]}
@@ -467,75 +442,81 @@ const LFAScreen = () => {
                 <View
                   style={[
                     styles.itemIcon,
-                    { backgroundColor: def.themeColor + '20' },
+                    { backgroundColor: renk + '20' },
                   ]}
                 >
                   <Text style={styles.itemIconText}>
-                    {ITEM_ICONS[def.itemCode] ?? '📦'}
+                    {ikon}
                   </Text>
                 </View>
 
                 {/* Info */}
                 <View style={styles.itemInfo}>
                   <Text style={[styles.itemName, { color: r('metin', K.white2) }]}>
-                    {t(def.nameKey)}
+                    {kart.ad}
                   </Text>
-                  <Text
-                    style={[styles.itemDescription, { color: r('metinYumusak', K.textMutedDark) }]}
-                    numberOfLines={2}
-                  >
-                    {t(def.descriptionKey)}
-                  </Text>
+                  {kart.aciklama ? (
+                    <Text
+                      style={[styles.itemDescription, { color: r('metinYumusak', K.textMutedDark) }]}
+                      numberOfLines={2}
+                    >
+                      {kart.aciklama}
+                    </Text>
+                  ) : null}
 
-                  {/* Stat row */}
-                  <View style={styles.itemStatRow}>
-                    <Text
-                      style={[styles.itemStatLabel, { color: r('soluk', K.textMutedDark2) }]}
-                    >
-                      {t(def.statLabelKey)}:
-                    </Text>
-                    <Text
-                      style={[styles.itemStatValue, { color: def.themeColor }]}
-                    >
-                      {formatStatValue(def.itemCode, level)}
-                    </Text>
-                  </View>
+                  {/* Stat row — etiket Server translationKey, değer Server blueprint'i × seviye */}
+                  {kart.statEtiketi ? (
+                    <View style={styles.itemStatRow}>
+                      <Text
+                        style={[styles.itemStatLabel, { color: r('soluk', K.textMutedDark2) }]}
+                      >
+                        {t(kart.statEtiketi)}:
+                      </Text>
+                      <Text
+                        style={[styles.itemStatValue, { color: renk }]}
+                      >
+                        {statDegeri ?? '—'}
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
 
                 {/* Actions */}
                 <View style={styles.itemActions}>
-                  {/* Level badge */}
-                  <View
-                    style={[
-                      styles.levelBadge,
-                      { backgroundColor: def.themeColor + '20' },
-                    ]}
-                  >
-                    <Text
-                      style={[styles.levelBadgeText, { color: def.themeColor }]}
+                  {/* Level badge — seviye sunucudan; yoksa çizilmez (ZERO LAW) */}
+                  {level !== null ? (
+                    <View
+                      style={[
+                        styles.levelBadge,
+                        { backgroundColor: renk + '20' },
+                      ]}
                     >
-                      {t('lfa.items.level', { level })}
-                    </Text>
-                  </View>
+                      <Text
+                        style={[styles.levelBadgeText, { color: renk }]}
+                      >
+                        {t('lfa.items.level', { level })}
+                      </Text>
+                    </View>
+                  ) : null}
 
                   {isEquipped ? (
                     <Pressable
                       onPress={() =>
-                        equipped.equippedSlot !== null &&
-                        handleUnequip(equipped.equippedSlot)
+                        kart.equippedSlot !== null &&
+                        handleUnequip(kart.equippedSlot)
                       }
                       style={[
                         styles.equipButton,
                         {
-                          backgroundColor: def.themeColor + '18',
-                          borderColor: def.themeColor + '60',
+                          backgroundColor: renk + '18',
+                          borderColor: renk + '60',
                         },
                       ]}
                     >
                       <Text
                         style={[
                           styles.equipButtonText,
-                          { color: def.themeColor },
+                          { color: renk },
                         ]}
                       >
                         {t('lfa.screen.unequip')}
@@ -543,7 +524,7 @@ const LFAScreen = () => {
                     </Pressable>
                   ) : (
                     <Pressable
-                      onPress={() => owned && handleEquip(owned)}
+                      onPress={() => handleEquip(kart)}
                       disabled={nextFreeSlot === -1}
                       style={[
                         styles.equipButton,
@@ -551,11 +532,11 @@ const LFAScreen = () => {
                           backgroundColor:
                             nextFreeSlot === -1
                               ? r('girdi', K.surfaceDark4)
-                              : def.themeColor + '22',
+                              : renk + '22',
                           borderColor:
                             nextFreeSlot === -1
                               ? r('cizgi', K.white2 + '20', 0.125)
-                              : def.themeColor + '80',
+                              : renk + '80',
                           opacity: nextFreeSlot === -1 ? 0.5 : 1,
                         },
                       ]}
@@ -567,7 +548,7 @@ const LFAScreen = () => {
                             color:
                               nextFreeSlot === -1
                                 ? r('metinYumusak', K.textMutedDark)
-                                : def.themeColor,
+                                : renk,
                           },
                         ]}
                       >
