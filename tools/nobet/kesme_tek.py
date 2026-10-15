@@ -17,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, izlenen_dosyalar  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu, izlenen_dosyalar  # noqa: E402
 
 AD = "kesme_tek"
 KIVRIK = re.compile(r"\w’\w")
@@ -55,7 +55,11 @@ def ios_deger(tablo, anahtar):
         bitir(OLCULEMEDI, f"{AD}: iOS {tablo} yok ({IOS_KOK}) — istisna kaynağı ölçülemedi")
     with open(yol, encoding="utf-8") as f:
         m = re.search(rf'^"{re.escape(anahtar)}"\s*=\s*"((?:[^"\\]|\\.)*)";', f.read(), re.M)
-    return m.group(1) if m else None
+    if m:
+        return m.group(1)
+    # iOS 156: anahtar `.stringsdict`e taşınmış olabilir (`other` açılımı) — taşınan anahtar "yok" sayılmaz
+    sozluk = cogul_yolu(yol)
+    return cogul_metinleri(open(sozluk, "rb").read() if os.path.isfile(sozluk) else b"").get(anahtar)
 
 
 def tablo_mu(yol):
