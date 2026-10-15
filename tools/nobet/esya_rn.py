@@ -18,6 +18,10 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
        iOS 244/248 `sk`ye inince ayrı ayna dilimi; iOS metni gelince satır sözü bırakır → kırmızı → listeden sil.
      · HUKUKİ: `termsOfUse.sections[1].content` (karar Reader).
      · KÖKEN NOTU: `ch.icerik.tr.json › kaynak` (editör sözü, çizilmez).
+  E6 (Blok 272; Denetim 270 DENETIM-ROL-SOZU-2026-10-15 · KARAR 98–102) TR: "tıkla…" 0 · "tık" 0 (tap birimi = vuruş) ·
+     "buton" 0 (button = düğme) · "slot" 0 (yuva) · EN "button" taşıyan yaprağın TR'sinde "tuş" 0 (tuş yalnız klavye/aksiyon
+     tuşu) · EN "click" 0 (tap) · iç ad (LFAStore · LFA3Store · LFAGameStore · Zustand · AsyncStorage) EN + TR 0.
+     Blok 272 satırları onaysız defterde bayt bayt (`onaysiz_272.py`).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -31,6 +35,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
+from onaysiz_272 import BEKLENEN_272  # noqa: E402
 
 AD = "esya_rn"
 DEFTER = "tools/i18n/onaysiz_tr.txt"
@@ -50,6 +55,14 @@ TRADE_YAP = re.compile(r"\btrade\w* (?:yap|işlem)\w*", re.I)
 TEKLIF_ISLEM = re.compile(r"\bteklif işlem\w*", re.I)
 BID = re.compile(r"\bbids?\b", re.I)
 UC_NOKTA = re.compile(r"\.\.\.")
+TIKLA = re.compile(r"\btıkla\w*|\bTIKLA\w*", re.I)
+TIK = re.compile(r"\btık\b|\bTIK\b")
+BUTON = re.compile(r"\bbuton\w*", re.I)
+SLOT = re.compile(r"\bslot\w*", re.I)
+TUS = re.compile(r"\btuş\w*", re.I)
+BUTTON = re.compile(r"\bbutton", re.I)
+CLICK = re.compile(r"\bclick\w*", re.I)
+IC_AD = re.compile(r"Zustand|AsyncStorage|LFA3Store|LFAStore|LFAGameStore")
 SIL = re.compile(r"Item Terminal|ITEM TERMINAL|\{\{[^}]*\}\}")
 MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 
@@ -77,6 +90,8 @@ TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi
     ("src/sk/ekranlar/salon/dil/tr.json", "showcase.limit.full"),
 }
 AYNA_TAKAS = {(_MAG, "subs.p1xRule")}
+# Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
+TUS_IZIN = {("src/sk/bilgi/icerik-tr/lfa.icerik.tr.json", "sayfalar.lfa.powers.prototip")}
 BID_IZIN = set()  # onay 15 §B: `terminalPro.bidShort` istisnası reddedildi (Bid/Ask → Alış/Satış); küme boş, BID deseni istisnasız
 
 
@@ -133,12 +148,38 @@ for (c, k), v in sorted(tablo.items()):
 for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
                        (NOT_ITEM, ITEM, "köken notu"),
                        (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas"),
-                       (BID_IZIN, BID, "Bid/Ask etiketi")):
+                       (BID_IZIN, BID, "Bid/Ask etiketi"), (TUS_IZIN, TUS, "tuş + düğme (Denetim 270 §B kalır)")):
     for y in sorted(ist):
         if y not in tablo:
             kirmizi.append(f"istisna yaprağı yok ({ad}): {y[0]}: {y[1]} (VAKUM)")
         elif not bul(desen, tablo[y]):
             kirmizi.append(f"istisna BAYAT ({ad}; söz artık yok, listeden çıkar): {y[0]}: {y[1]}")
+# E6
+for (c, k), v in sorted(tablo.items()):
+    for desen, ad, ne in ((TIKLA, "tıkla", "KARAR 98 → dokun / dokunuş"), (TIK, "tık", "KARAR 98 → vuruş (tap birimi)"),
+                          (BUTON, "buton", "KARAR 99 → düğme"), (SLOT, "slot", "KARAR 100 → yuva"),
+                          (IC_AD, "iç ad", "KARAR 102 → oyuncu sözü")):
+        h = bul(desen, v)
+        if h:
+            kirmizi.append(f"E6 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
+en_tablo = {}
+for c in kataloglar:
+    e = c.replace("/locales/tr.json", "/locales/en.json").replace("/dil/tr.json", "/dil/en.json") \
+         .replace("/icerik-tr/", "/icerik/").replace(".tr.json", ".json")
+    if e != c and os.path.exists(os.path.join(KOK, e)):
+        with open(os.path.join(KOK, e), encoding="utf-8") as f:
+            for k, v in yapraklar(json.load(f)):
+                en_tablo[(c, k)] = v
+for (c, k), v in sorted(en_tablo.items()):
+    if CLICK.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} \"click\" (KARAR 98 → tap)")
+    if IC_AD.search(v):
+        kirmizi.append(f"E6 EN {c.replace('tr', 'en')}: {k} iç ad «{IC_AD.search(v).group(0)}» (KARAR 102)")
+    if BUTTON.search(v) and (c, k) in tablo and bul(TUS, tablo[(c, k)]) and (c, k) not in TUS_IZIN:
+        kirmizi.append(f"E6 {c}: {k} EN \"button\" ↔ TR \"tuş\" (KARAR 99 → düğme)")
+if len(en_tablo) < 1000:
+    kirmizi.append(f"E6 EN katalog eşleşmesi {len(en_tablo)} < 1000 — ÖLÇÜLEMEDİ")
+
 # E4
 defter = {}
 with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
@@ -146,6 +187,12 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
         if s and not s.startswith("#"):
             a, d = s.split("\t", 1)
             defter[a] = json.loads(d)
+for a in sorted(BEKLENEN_272):
+    c, k = a.split(":", 1) if ":" in a else (_TR, a)
+    if a not in defter:
+        kirmizi.append(f"E6 {DEFTER}: {a} yok (Blok 272 yazdı, onay başka göz — KARAR 81 c)")
+    elif tablo.get((c, k)) != defter[a]:
+        kirmizi.append(f"E6 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
 for a in sorted(BEKLENEN_255):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
@@ -161,4 +208,5 @@ if kirmizi:
     bitir(KIRMIZI, f"{AD}: {len(kirmizi)} ihlal")
 bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · item/nesne/ürün 0 · takas yalnız barter "
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
-             f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır")
+             f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
+             f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · defter 272 {len(BEKLENEN_272)} satır")

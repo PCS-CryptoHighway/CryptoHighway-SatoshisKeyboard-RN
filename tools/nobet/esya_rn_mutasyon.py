@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -33,6 +33,21 @@ M = [
     ("M14 'BID' döner (satış geçmişi boş hâli)", LO, "eşya ya da teklif bulunamadı.", "eşya ya da BID bulunamadı."),
     ("M15 üç nokta döner (yükleniyor)", LO, "\"Yükleniyor…\"", "\"Yükleniyor...\""),
     ("M16 emir defteri Bid etiketi geri gelir (onay 15 §B istisnası yok)", LO, "\"bidShort\": \"Alış\"", "\"bidShort\": \"Bid\""),
+    # Blok 272 · E6 (KARAR 98–102). Defter dışı yaprak (`walletScreen.noItems`) yalnız sözü sınar; defter satırları ayrı.
+    ("M17 tıkla döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz eşya yok — tıkla\""),
+    ("M18 tık birimi döner", LO, "\"Henüz eşya yok\"", "\"Henüz eşya yok · 3 tık\""),
+    ("M19 buton döner", LO, "\"Henüz eşya yok\"", "\"Henüz eşya yok — butona bas\""),
+    ("M20 slot döner", LO, "\"Henüz eşya yok\"", "\"Henüz slot yok\""),
+    ("M21 iç ad TR'ye girer", LO, "\"Henüz eşya yok\"", "\"Henüz eşya yok (Zustand)\""),
+    ("M22 EN click döner", "src/localization/locales/en.json", "\"No items yet\"", "\"No items yet — click\""),
+    ("M23 EN iç ad döner (LFA Mini kartı)", "src/localization/locales/en.json",
+     "\"storeTitle\": \"📊 Saved on this device\"", "\"storeTitle\": \"📊 Store: LFA3Store\""),
+    ("M24 EN button ↔ TR tuş (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
+     "\"Sağ düğme parlar. Hızlı dokun.\"", "\"Sağ tuş parlar. Hızlı dokun.\""),
+    ("M25 tuş + düğme istisnası bayat", "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+     "1, 2 ve 3 tuşları ya da yuva düğmeleri.", "1, 2 ve 3 ya da yuva düğmeleri."),
+    ("M26 defter 272 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt", "activity.lfaCard.click\t\"Dokun\"\n", ""),
+    ("M27 tablo defter 272'den sapar (bayt)", LO, "\"Vuruş Çarpanı\"", "\"Vuruş çarpanı\""),
 ]
 
 
