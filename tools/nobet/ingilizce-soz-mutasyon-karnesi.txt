@@ -1,0 +1,21 @@
+M1 katalogdan Server sözü düştü (Fire): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 50 = Server 51 · karar 13 · sha256 531562599d12b05b]
+M2 karara kaynaksız söz eklendi (Legendary): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 14 · sha256 eb05737377976e8e]
+M3 karar sırası bozuldu: ÖLDÜ ✓ · 🔴 ingilizce_soz: 2 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 0d39e9d065e166aa]
+M4 buyukHarfDilde listeyi okumaz (eski bütün-metin kuralı): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M5 aynı mutant jest'te: LFA TR «FIRE YIĞINI»: ÖLDÜ ✓ · Tests:       1 failed, 8 passed, 9 total
+M6 çoğul kuralı düştü (Coins): ÖLDÜ ✓ · Tests:       2 failed, 20 passed, 22 total
+M7 eşleşme büyük-küçük harf duyarlı: ÖLDÜ ✓ · Tests:       5 failed, 17 passed, 22 total
+M8 küme yalnız katalogdan (karar düştü): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M9 aynı mutant jest'te: Primal Ancient «PRİMAL»: ÖLDÜ ✓ · Tests:       3 failed, 19 passed, 22 total
+M10 TR katalogda literal FİRE: ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M11 ikinci liste (Metin.tsx): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M12 liste içe aktarılmaz: ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M13 liste kanonik baytlarda değil (girinti): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M14 iOS listesinde bir söz eksik (S5): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M15 iOS aynı küme, farklı yazım (S5 bayt): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M16 iOS karar fazladan söz (S5): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+M17 Server kataloğuna yeni eşya (S2): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 53 · karar 13 · sha256 ddc2879253341e9b]
+M18 Server'da Türkçe ad (S2 ASCII): ÖLDÜ ✓ · 🔴 ingilizce_soz: 1 kırmızı [katalog 51 = Server 51 · karar 13 · sha256 ddc2879253341e9b]
+K1 KONTROL: iOS listesi bayt bayt aynı → S5 eşit (yeşil): YEŞİL ✓ · 🟢 ingilizce_soz: liste Server + KARAR ile eşit, iOS ile bayt bayt aynı, İngilizce sözde noktalı İ 0 [katalog 5
+
+MUTASYON 19/19 tuttu · git status: temiz
