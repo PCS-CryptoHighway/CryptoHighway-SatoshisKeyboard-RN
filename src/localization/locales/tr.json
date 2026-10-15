@@ -1068,9 +1068,9 @@
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
         "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucunun LFA Ultimate ödülünden gelir.",
         "loadoutTitle": "🎒 LOADOUT — Eşya Yuvaları",
-        "loadoutBody": "3 eşya yuvası var. Sunucudan gelen eşyaları kuşanabilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla dokunuşun 10x critical hit yapar.",
+        "loadoutBody": "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
         "offlineTitle": "💾 Offline Kazanç",
-        "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir. Momentum bonus offline sırasında çalışmaz.",
+        "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir.",
         "storeTitle": "📊 Bu cihazda saklanır",
         "storeBody": "Bu oyun bu cihazda saklanır — uygulama kapatılsa bile kombo, lazerler ve eşyalar korunur. LFA Mini ve LFA Classic'ten ayrıdır; ilerlemeleri bağımsızdır."
       },

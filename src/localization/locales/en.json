@@ -1032,9 +1032,9 @@
         "overloadTitle": "⚡ OVERLOAD — End the Cycle",
         "overloadBody": "Hold the red \"OVERLOAD\" button on the bottom panel for 1.5 seconds. The whole game resets — lasers, combo, everything — and a new cycle begins. Nothing is paid out: the laser game is a local idle loop and virtual $ comes only from the server's LFA Ultimate reward.",
         "loadoutTitle": "🎒 LOADOUT — Item Slots",
-        "loadoutBody": "There are 3 item slots. You can equip items coming from the server:\n\n🔵 Momentum Lens: +1 CPS bonus for every 10 manual combo. The bonus resets if there is no interaction for 60 seconds.\n\n🟣 Prism Refractor: Increases all laser efficiency by 1.5x (CPS and CPT).\n\n🔴 Critical Overdrive: Your tap has a 5% chance to land a 10x critical hit.",
+        "loadoutBody": "There are 3 item slots — your LFA slots on the server. LFA Classic reads the same slots. Tap a slot to open the LOADOUT list: equip or remove items there. Each item's own line is on its card in that list.",
         "offlineTitle": "💾 Offline Earnings",
-        "offlineBody": "When you leave the game, the automatic earnings of your CPS lasers continue. Up to 8 hours of offline earnings accumulate. When you open the app, offline combo is added automatically. The Momentum bonus does not work while offline.",
+        "offlineBody": "When you leave the game, the automatic earnings of your CPS lasers continue. Up to 8 hours of offline earnings accumulate. When you open the app, offline combo is added automatically.",
         "storeTitle": "📊 Saved on this device",
         "storeBody": "This game is saved on this device — your combo, lasers and items are kept even if the app is closed. It is separate from LFA Mini and LFA Classic; their progress is independent."
       },

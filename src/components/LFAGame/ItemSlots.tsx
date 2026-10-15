@@ -1,6 +1,8 @@
 /**
- * ItemSlots - 3 item slot placeholders for LFA game
- * Shows equipped items with colored backgrounds and labels
+ * ItemSlots - LFA Laser ekranının 3 yuvası.
+ * RN Blok 338 (KARAR 106): yuvalar Server'ın LFA yuvalarıdır — `useEquippedLFAItems` (dokununca açılan
+ * LOADOUT sheet'iyle aynı kaynak; LFA Classic de aynı yuvaları okur). Ad Server `name` (`esyaAdi`,
+ * KARAR 105), renk `LoadoutBody` › `getItemColor` (tek kaynak). Boş yuva "+".
  */
 
 import React, { useMemo } from 'react';
@@ -15,37 +17,34 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
-import {
-  useLFAGameStore,
-  LFAItem,
-  ITEM_COLORS,
-} from '../../store/LFA/LFA3Store';
-import { openLoadoutSheet } from '../Sheet/LoadoutBody';
+import { useEquippedLFAItems } from '../../hook/LFA/lfa.hook';
+import { ILFAGameItem } from '../../services/inventory/inventory.types';
+import { esyaAdi } from '../../sk/lfa/rozetPasif';
+import { getItemColor, openLoadoutSheet } from '../Sheet/LoadoutBody';
 
-// Get visual properties for an item
+const YUVA_SAYISI = 3;
+
+// Get visual properties for a slot
 const getItemVisuals = (
-  item: LFAItem | null,
-): { bg: string; border: string; label: string } => {
-  if (!item || !item.isActive) {
+  item: ILFAGameItem | null,
+): { bg: string; border: string } => {
+  if (!item) {
     return {
       bg: 'rgba(255, 255, 255, 0.05)',
       border: 'rgba(255, 255, 255, 0.2)',
-      label: '+',
     };
   }
 
-  const color = item.color || ITEM_COLORS[item.itemCode] || '#00FFFF';
-  const label = item.name ? item.name.charAt(0).toUpperCase() : '?';
+  const color = getItemColor(item);
 
   return {
     bg: color + '26', // ~15% opacity
     border: color,
-    label,
   };
 };
 
 interface ItemSlotProps {
-  item: LFAItem | null;
+  item: ILFAGameItem | null;
   index: number;
   onPress?: () => void;
 }
@@ -76,20 +75,22 @@ const ItemSlot: React.FC<ItemSlotProps> = ({ item, index: _index, onPress }) => 
         {
           backgroundColor: visuals.bg,
           borderColor: visuals.border,
-          opacity: item?.isActive ? 1 : 0.5,
+          opacity: item ? 1 : 0.5,
         },
         animatedStyle,
       ]}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
     >
-      <Text style={[styles.slotLabel, { color: visuals.border }]}>
-        {visuals.label}
-      </Text>
-      {item && item.isActive && (
-        <Text style={styles.slotName} numberOfLines={1}>
-          {item.name.split(' ')[0]}
-        </Text>
+      {item ? (
+        <>
+          <View style={[styles.slotDot, { backgroundColor: visuals.border }]} />
+          <Text style={styles.slotName} numberOfLines={2}>
+            {esyaAdi(item.itemCode, item.name)}
+          </Text>
+        </>
+      ) : (
+        <Text style={[styles.slotLabel, { color: visuals.border }]}>+</Text>
       )}
     </AnimatedPressable>
   );
@@ -100,24 +101,24 @@ interface ItemSlotsProps {
 }
 
 const ItemSlots: React.FC<ItemSlotsProps> = ({ onItemPress: _onItemPress }) => {
-  const equippedItems = useLFAGameStore(state => state.equippedItems);
+  const { data } = useEquippedLFAItems();
 
-  // Map items to slots based on equippedSlot field
+  // Map server items to slots based on equippedSlot (0–2)
   const slots = useMemo(() => {
-    const slotArray: (LFAItem | null)[] = [null, null, null];
+    const slotArray: (ILFAGameItem | null)[] = Array(YUVA_SAYISI).fill(null);
 
-    equippedItems.forEach(item => {
+    (data?.data ?? []).forEach(item => {
       if (
         item.equippedSlot !== null &&
         item.equippedSlot >= 0 &&
-        item.equippedSlot < 3
+        item.equippedSlot < YUVA_SAYISI
       ) {
         slotArray[item.equippedSlot] = item;
       }
     });
 
     return slotArray;
-  }, [equippedItems]);
+  }, [data]);
 
   const handleSlotPress = () => {
     // Open the loadout sheet to manage items
@@ -159,11 +160,17 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(24),
     letterSpacing: 0,
   },
+  slotDot: {
+    width: moderateScale(10),
+    height: moderateScale(10),
+    borderRadius: moderateScale(5),
+  },
   slotName: {
     fontFamily: 'Inter-Medium',
     fontSize: moderateScale(8),
     color: 'rgba(255, 255, 255, 0.6)',
-    marginTop: verticalScale(2),
+    marginTop: verticalScale(4),
+    paddingHorizontal: horizontalScale(4),
     textAlign: 'center',
   },
 });

@@ -105,7 +105,7 @@ for ad in ("MOMENTUM_THRESHOLD", "MOMENTUM_IDLE_TIMEOUT_MS"):
     for i in gecis[1:]:
         kirmizi.append(f"N1 {STORE}:{satir(kod, i)} {ad} okunuyor (yetim sabit; okuyucu 0)")
 for ad in YETIM_SEMBOL:
-    m = re.search(rf"/\*\*[^*]*@deprecated[^/]*\*/\s*export (?:const|type|interface) {ad}\b", ham)
+    m = re.search(rf"/\*\*(?:(?!\*/).)*@deprecated(?:(?!\*/).)*\*/\s*export (?:const|type|interface) {ad}\b", ham, re.S)
     if not m:
         kirmizi.append(f"N1 {STORE}: {ad} `@deprecated` taşımıyor ya da dışa açık değil (yetim defteri, silme Reader)")
 _pz = re.search(r"partialize:\s*state\s*=>\s*\(\{(.*?)\}\)", kod, re.S)

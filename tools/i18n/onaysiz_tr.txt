@@ -95,3 +95,8 @@
 # «Gerçekleşen kâr» → «Sonuçlanmış kâr» (locales 2 elle) · piyasa board.bos «SONUÇLANMIŞ İŞLEM» (dil-ustune) · sefer.empty düz kesme
 # (dil-ustune; Server 2bd2c66a bayt bayt). Onay başka göz (onay 44; onaysiz_334.py).
 # Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15, başka göz): 4/4 ONAY → silindi. Defter 0 satır.
+# Blok 338 (KARAR 106 · 109 · 111; OLCUM-RN-338-LASER-2026-10-15 §2 m.4; orkestra 571a6c0f): LFA Laser bilgi kartı — loadoutBody
+# 1.3'ün üç eşya etki satırı yerine yuvaların gerçeği (Server LFA yuvaları · Classic aynı yuvaları okur · eşyanın cümlesi kartında);
+# offlineBody Momentum cümlesi çıktı. Yeni söz Blok 338'in; onay başka göz (onaysiz_338.py).
+lfa.laser.info.loadoutBody	"3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur."
+lfa.laser.info.offlineBody	"Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir."
