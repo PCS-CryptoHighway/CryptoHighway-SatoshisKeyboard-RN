@@ -15,7 +15,7 @@
   "dayLedger.clock.season": "Sezonun bitiş tarihinde döner. O tarih bir kez yazıldı ve asla oynatılmaz.",
   "dayLedger.clock.week": "Pazartesi 00:00 UTC’de döner.",
   "dayLedger.day.capFull": "BUGÜN DOLDU — %1$@, %2$d/%3$d.",
-  "dayLedger.day.capFull.hxp": "Koşuların sayılmaya devam ediyor: score, Sanal $ ve düşüş etkilenmiyor. Yalnız HXP sonraki güne kalıyor; o gün 00:00 UTC’de açılıyor.",
+  "dayLedger.day.capFull.hxp": "Koşuların sayılmaya devam ediyor: skor, Sanal $ ve düşüş etkilenmiyor. Yalnız HXP sonraki güne kalıyor; o gün 00:00 UTC'de açılıyor.",
   "dayLedger.day.closed": "GÜN KAPANDI. Bugünün emeği dört kalıcı sayaca sunuldu: en uzun Streak, en uzun zincir, tepe efor, mühürlü sıralar. Rekorunu geçen ne varsa onu tuttu.",
   "dayLedger.empty": "BUGÜN HENÜZ HİÇBİR ŞEY YAZILMADI. Defter yaptıklarından dolar: bir zincir, bir düşüş, bir işlem. Sana satacak bir şeyi ve seni sıkıştıracak bir şeyi yok. Bir turdan sonra dön.",
   "dayLedger.info.source": "Bu sayı sunucudan okunur, telefonunda hesaplanmaz.",

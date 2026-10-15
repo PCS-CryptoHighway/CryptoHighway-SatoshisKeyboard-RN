@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kesme_tek mutasyon koşusu (Blok 214; elle koşulur, nöbet değil).
+"""kesme_tek mutasyon koşusu (Blok 214 · onay 40; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/kesme_tek.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır. iOS kökü nöbetinkiyle aynı env'den.
@@ -26,6 +26,9 @@ M = [
      '("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty", "K", "tr.lproj/Sefer.strings"),',
      '("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty", "K", "tr.lproj/Sefer.strings"),\n'
      '    ("src/localization/locales/en.json", "forgotPassword.subtitle", "H", None),'),
+    # Onay 40 A-5: capFull.hxp ISTISNA satırı silindi (dil-ustune düz ' yazar) → kıvrık geri gelirse kırmızı.
+    ("M7 capFull.hxp kıvrık ’ geri gelir (istisna kapandı)", "src/sk/ekranlar/defterler/dil/tr.json",
+     "00:00 UTC'de açılıyor.", "00:00 UTC’de açılıyor."),
 ]
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -193,14 +193,23 @@ M = [
     ("M119 EN makronsuz dojo döner (ayarlar, dil-ustune en)", "src/sk/ekranlar/ayarlar/dil/en.json",
      "(dōjō warp emblem", "(dojo warp emblem"),
     ("M120 TR Dōjō eki kesmesiz", "src/sk/ekranlar/sezon/dil/tr.json", "\"Dōjō'ya dön\"", "\"Dōjōya dön\""),
+    # Onay 40: 30 ONAY defterden çıktı → M121/M122 çapası kalan DÜZELT satırına (capReached) taşındı; M125 boş-defter kuralı.
     ("M121 defter 320 satırı tablodan sapar", "tools/i18n/onaysiz_tr.txt",
-     "highway.earn.drop\t\"LFA düşüşü\"", "highway.earn.drop\t\"LFA düşüş\""),
+     "\"Sönük satırların bugünkü HXP kotası doldu. Koşuların", "\"Sönük satırların bugünkü HXP kotası doldu. Turların"),
     ("M122 defter 320 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_320.py",
-     "    \"src/sk/ekranlar/sezon/dil/tr.json:highway.earn.drop\",\n", ""),
+     "    \"src/sk/ekranlar/sezon/dil/tr.json:highway.earn.capReached\",\n", ""),
     ("M123 rehber düşüş satırında item geri gelir (ayna istisnası kapandı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Normal düşüş — Standard eşya\"", "\"Normal düşüş — Standard item\""),
     ("M124 düşüş satırları geri drop'a döner (rehber oranlar başlığı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"lfa.tut.rates.title\": \"Düşüş Oranları\"", "\"lfa.tut.rates.title\": \"Drop Oranları\""),
+    # Onay 40 (DENETIM-TR-ONAY-40-RN-2026-10-15 §L): onaylı satır geri gelmez · DÜZELT metni tabloda geri dönmez.
+    ("M125 onaylı 320 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "src/sk/ekranlar/sezon/dil/tr.json:highway.earn.capReached\t",
+     "src/sk/ekranlar/sezon/dil/tr.json:highway.earn.drop\t\"LFA düşüşü\"\nsrc/sk/ekranlar/sezon/dil/tr.json:highway.earn.capReached\t"),
+    ("M126 capReached tabloda «Turların»a döner (onay 40 A-6)", "src/sk/ekranlar/sezon/dil/tr.json",
+     "kotası doldu. Koşuların sayılmaya", "kotası doldu. Turların sayılmaya"),
+    ("M127 capFull.hxp tabloda «score»a döner (onay 40 A-5)", "src/sk/ekranlar/defterler/dil/tr.json",
+     "ediyor: skor, Sanal $", "ediyor: score, Sanal $"),
 ]
 
 

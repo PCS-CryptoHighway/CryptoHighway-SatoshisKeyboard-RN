@@ -129,7 +129,15 @@ export const USTUNE = {
     'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'aynı seviye bir feda ve'] },
     // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
     // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
-    "dayLedger.day.capFull.hxp": { tr: ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"] },
+    // + onay 40 A-5 (DENETIM-TR-ONAY-40-RN-2026-10-15; KARAR 57 skor · 91 düz kesme): Server `kota-doldu-hxp` + iOS DayLedger
+    // düzelince KAPANDI → sil.
+    "dayLedger.day.capFull.hxp": {
+      tr: [
+        ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"],
+        ["ediyor: score, Sanal", "ediyor: skor, Sanal"],
+        ["UTC’de açılıyor", "UTC'de açılıyor"],
+      ],
+    },
   },
   // KARAR 110 b (drop = düşüş) — RN Blok 320 (Denetim 316 §B (b), metin bayt bayt). iOS L1 (Blok 319) `sk`ye inince KAPANDI → sil.
   ilerleme: {
@@ -141,7 +149,13 @@ export const USTUNE = {
     "streak.tut.tips.2": { tr: ["daha zengin drop", "daha zengin düşüş"] },
   },
   sezon: {
-    "highway.earn.capReached": { tr: ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"] },
+    // + onay 40 A-6 (DENETIM-TR-ONAY-40-RN-2026-10-15; KARAR 57 run = koşu; tur = Clash turn). iOS aynası inince KAPANDI → sil.
+    "highway.earn.capReached": {
+      tr: [
+        ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"],
+        ["Turların sayılmaya", "Koşuların sayılmaya"],
+      ],
+    },
     "highway.earn.drop": { tr: ["LFA drop", "LFA düşüşü"] },
   },
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
