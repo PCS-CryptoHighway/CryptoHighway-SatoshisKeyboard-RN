@@ -5,11 +5,9 @@ M4 SK ⓘ içeriğine 'siz' girer (icerik-tr): öldü (nobet=1)
 M5 SK dil katalogu 'size' (ekran dili): öldü (nobet=1)
 M6 hukuki istisna bayat (Reader olur demeden önce de yakalanır): öldü (nobet=1)
 M7 çoğul istisna bayat (rift): öldü (nobet=1)
-M8 defter satırı onaysız silinir (SK katalogu): öldü (nobet=1)
+M8 defter satırı onaysız silinir (233 kümesi): öldü (nobet=1)
 M9 tablo defterden sapar (bayt): öldü (nobet=1)
 M10 izin listesine sızdırma: 'sizin' sözü (siz…): öldü (nobet=1)
 
 TUTTU 10/10 · geçersiz 0
-ağaç: KİRLİ
-M src/localization/locales/tr.json
- M tools/i18n/onaysiz_tr.txt
+ağaç: temiz

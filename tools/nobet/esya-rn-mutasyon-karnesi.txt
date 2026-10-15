@@ -8,6 +8,9 @@ M7 takas izni bayat (barter üçlüsü değişti): öldü (nobet=1)
 M8 defter satırı onaysız silinir: öldü (nobet=1)
 M9 tablo defterden sapar (bayt): öldü (nobet=1)
 M10 SK ⓘ içeriğine item girer (icerik-tr): öldü (nobet=1)
+M11 öge döner (Caravan arama): öldü (nobet=1)
+M12 'trade yap' döner (karşılama): öldü (nobet=1)
+M13 'Teklif işlem' döner (teklif başarı): öldü (nobet=1)
 
-TUTTU 10/10 · geçersiz 0
+TUTTU 13/13 · geçersiz 0
 ağaç: temiz

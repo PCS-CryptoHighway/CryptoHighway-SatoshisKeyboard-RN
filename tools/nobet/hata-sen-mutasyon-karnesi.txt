@@ -4,12 +4,9 @@ M3 fiil -sınız döner (R22): öldü (nobet=1)
 M4 tablo defterden sapar (bayt): öldü (nobet=1)
 M5 defter satırı onaysız silinir: öldü (nobet=1)
 M6 salon STANCE CHAMBER döner: öldü (nobet=1)
-M8 ONAY'lı satır deftere geri yazılır (Blok 234): öldü (nobet=1)
-M9 #19 'asla' düşer (tablo ↔ defter): öldü (nobet=1)
+M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki): öldü (nobet=1)
+M9 onay 11 DÜZELT sapar: 'Olur böyle' eskiye döner (tablo ↔ defter): öldü (nobet=1)
 M7 emir -In: 'dokunun' döner: öldü (nobet=1)
 
 TUTTU 9/9 · geçersiz 0
-ağaç: KİRLİ
-M src/localization/locales/tr.json
- M tools/i18n/onaysiz_tr.txt
- M tools/nobet/hata_sen.py
+ağaç: temiz
