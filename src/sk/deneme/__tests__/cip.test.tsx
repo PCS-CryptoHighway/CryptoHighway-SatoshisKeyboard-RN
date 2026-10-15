@@ -18,6 +18,7 @@ import path from 'path';
 import ReactTestRenderer from 'react-test-renderer';
 import { Text } from 'react-native';
 import vektor from '../__vektor__/gecis.json';
+import trTablo from '../dil/tr.json';
 import { SkRehberCipi } from '../SkRehberCipi';
 import { sonrakiOkumaGecikmesi, type DenemeYolKaynagi } from '../useDenemeYolu';
 import { yolDurumuCoz } from '../../../services/skIlerleme/skIlerleme.service';
@@ -56,9 +57,17 @@ describe('çip', () => {
   it('son 30 sn → TRIAL ENDS', () => {
     expect(metin(ciz(kaynak(canli()), Date.parse('2026-10-15T08:29:45.000Z')))).toMatch(/^TRIAL ENDS 0:15 · /);
   });
-  it('TR: DENEME + kademe adı (ANCIENT, noktalı İ yok; web appbar TR; KARAR 81 onaysız)', () => {
+  it('TR: DENEME + kademe adı (ANCIENT, noktalı İ yok; web appbar TR; onay 21)', () => {
     mockDil = 'tr';
     expect(metin(ciz(kaynak(canli())))).toBe('DENEME 18:00 · ANCIENT');
+  });
+  it('TR tablosu onay 21 metinleriyle bayt bayt (= web w-trial-221 tr/appbar.json trial*)', () => {
+    expect(trTablo).toEqual({
+      'sk.bar.trial': 'DENEME',
+      'sk.bar.trial.aria': 'İlk 30 dakikan',
+      'sk.bar.trial.ends': 'DENEME BİTİYOR',
+    });
+    expect(Buffer.from(trTablo['sk.bar.trial.ends'], 'utf8').toString('hex')).toBe(Buffer.from('DENEME BİTİYOR', 'utf8').toString('hex'));
   });
   it('G7 −90 sn kayma: cihaz 90 sn ileri okunsa da kalan sunucu saatiyle', () => {
     const okunan = simdi + 90_000;
