@@ -20,17 +20,17 @@ M = [
      "fazlasını listeleyemezsin.", "fazlasını listeleyemezsiniz."),
     # Blok 234: M4/M5 çapası onaylanan (defterden çıkan) satırdan defterde kalan DÜZELT satırına taşındı.
     # Blok 255 eki (onay 11): #1–3 ONAY → çapalar onay 11 DÜZELT satırlarına (defterde kalır) taşındı.
+    # Blok 255 eki 3 (onay 12): onay 11 DÜZELT satırları ONAY → çapalar onay 12 DÜZELT / eki 3 satırlarına taşındı.
     ("M4 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "\"Yeni şifren daha önce kullandığın şifreden farklı olmalı.\"",
-     "\"Yeni şifren daha önce kullandığın şifreden farklı olmalı\""),
+     "\"Hesaplanıyor…\"", "\"Hesaplanıyor… \""),
     ("M5 defter satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "registration.otp.header\t\"E-postanı doğrula\"\n", ""),
+     "caravan.ad.loading\t\"Reklam yükleniyor…\"\n", ""),
     ("M6 salon STANCE CHAMBER döner", "src/sk/ekranlar/salon/dil/tr.json",
      "\"fight.gate.stanceChamber\": \"DURUŞ ODASI\"", "\"fight.gate.stanceChamber\": \"STANCE CHAMBER\""),
     ("M8 ONAY'lı satır deftere geri yazılır (Blok 234 · 255 eki)", "tools/i18n/onaysiz_tr.txt",
-     "registration.otp.header\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\nregistration.otp.header\t"),
-    ("M9 onay 11 DÜZELT sapar: 'Olur böyle' eskiye döner (tablo ↔ defter)", "src/localization/locales/tr.json",
-     "Endişelenme! Olur böyle.", "Endişelenme! Olabilir."),
+     "caravan.ad.loading\t", "errors.auth.tooManyRequests\t\"Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.\"\ncaravan.ad.loading\t"),
+    ("M9 onay 12 DÜZELT sapar: 'bir' geri girer (tablo ↔ defter)", "src/localization/locales/tr.json",
+     "Burada henüz eşya ya da teklif bulunamadı.", "Burada henüz bir eşya ya da teklif bulunamadı."),
     ("M7 emir -In: 'dokunun' döner", "src/localization/locales/tr.json",
      "Tekrar denemek için dokun.", "Tekrar denemek için dokunun."),
 ]

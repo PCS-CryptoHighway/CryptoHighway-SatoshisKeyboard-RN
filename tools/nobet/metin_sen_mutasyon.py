@@ -27,10 +27,11 @@ M = [
     ("M7 çoğul istisna bayat (rift)", "src/sk/ekranlar/salon/dil/tr.json",
      "Ya birlikte kazarsınız", "Ya birlikte kazarsın"),
     # Blok 255 eki (onay 11): rehber `Get Started` ve `linkSolanaWallet.title` ONAY → defterden çıktı; çapa DÜZELT satırlarına.
+    # Blok 255 eki 3 (onay 12): 233 kümesinde tek satır kaldı (`inventory.empty.description`); çapalar ona.
     ("M8 defter satırı onaysız silinir (233 kümesi)", "tools/i18n/onaysiz_tr.txt",
-     "friendsScreen.deleteDialog.message\t\"Bu arkadaşı silmek istediğinden emin misin?\"\n", ""),
+     "inventory.empty.description\t", "inventory.empty.descriptionX\t"),
     ("M9 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "\"E-postanı doğrula\"", "\"E-postanı doğrula.\""),
+     "Marketi keşfet, alım-satıma başla.", "Marketi keşfet, alım-satıma başla!"),
     ("M10 izin listesine sızdırma: 'sizin' sözü (siz…)", "src/localization/locales/tr.json",
      "Hesabını silmek istediğinden emin misin?", "Sizin hesabı silmek istediğinden emin misin?"),
 ]
