@@ -1,0 +1,1672 @@
+{
+ "_aciklama": "Deneme geçiş/görünüm test vektörü (iOS Blok 267 T3 doğurdu; RN Blok 268 T4 bayt bayt kopyalar). trial = Server DenemeDurumu (deneme.service.ts) şekli. gecis: onceki cevap oncekiSimdi anında görülür (onceki null = ilk cevap), yeni cevap simdi anında; beklenen.acilim/bitis = web w-trial-221 noteServerTrial unlockShow/endShow. gorunum: faz = web TrialPhase adları (none|live|ending|ended|replay), dueAt = bir sonraki /sk/path okuması, cip = üst çubuk (null → GUIDE). saat: kalan = endsAt − (cihaz + sunucuFarkiMs).",
+ "surum": 1,
+ "gecis": [
+  {
+   "ad": "G1 ilk cevap (dakika 12): gösterim yok",
+   "onceki": null,
+   "oncekiSimdi": null,
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1080000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:12:00.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G1 ilk cevap bitişten sonra: gösterim yok",
+   "onceki": null,
+   "oncekiSimdi": null,
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:31:00.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G1 cevap yok (trial null): gösterim yok",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1260000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     }
+    ],
+    "next": {
+     "tier": "ancient",
+     "plus": 0,
+     "atMs": 600000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:09:00.000Z",
+   "yeni": null,
+   "simdi": "2026-10-15T08:10:01.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G2 dakika 10: yeni tier ancient atMs>0 → tek açılım",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1260000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     }
+    ],
+    "next": {
+     "tier": "ancient",
+     "plus": 0,
+     "atMs": 600000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:09:00.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1199000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:10:01.000Z",
+   "beklenen": {
+    "acilim": {
+     "tier": "ancient",
+     "plus": 0,
+     "keyboardId": "k-anc",
+     "replay": false
+    },
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G2 dakika 0 paragon (atMs 0) sinema değil",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1795000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [],
+    "next": {
+     "tier": "paragon",
+     "plus": 0,
+     "atMs": 0
+    },
+    "keyboards": [],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:00:05.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1790000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     }
+    ],
+    "next": {
+     "tier": "ancient",
+     "plus": 0,
+     "atMs": 600000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:00:10.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G2 aynı cevap iki kez → gösterim yok",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1199000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:10:01.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1170000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:10:30.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G2 iki tier birden (uyku sonrası) → son açılan tek",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1260000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     }
+    ],
+    "next": {
+     "tier": "ancient",
+     "plus": 0,
+     "atMs": 600000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:09:00.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 598000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-leg",
+      "userItemId": "ui-k-leg",
+      "kind": "KEYBOARD",
+      "tier": "legendary",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Legendary +0",
+      "serial": 3,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:20:02.000Z",
+   "beklenen": {
+    "acilim": {
+     "tier": "legendary",
+     "plus": 0,
+     "keyboardId": "k-leg",
+     "replay": false
+    },
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G3 ended false→true → bitiş (elde olan üç tier)",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 10000,
+    "ending": true,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-leg",
+      "userItemId": "ui-k-leg",
+      "kind": "KEYBOARD",
+      "tier": "legendary",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Legendary +0",
+      "serial": 3,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:29:50.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:30:02.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": {
+     "tiers": [
+      "paragon",
+      "ancient",
+      "legendary"
+     ],
+     "replay": false
+    }
+   }
+  },
+  {
+   "ad": "G3 ended true→true → gösterim yok",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:31:00.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:32:00.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G4 replay klavyesi doğdu → replay açılımı",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:39:00.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-rep",
+      "userItemId": "ui-k-rep",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 4,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:45:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": "ancient",
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:40:00.000Z",
+   "beklenen": {
+    "acilim": {
+     "tier": "ancient",
+     "plus": 0,
+     "keyboardId": "k-rep",
+     "replay": true
+    },
+    "bitis": null
+   }
+  },
+  {
+   "ad": "G4 replay klavyesi düştü → replay bitişi",
+   "onceki": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-rep",
+      "userItemId": "ui-k-rep",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 4,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:45:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": "ancient",
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "oncekiSimdi": "2026-10-15T08:44:00.000Z",
+   "yeni": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-rep",
+      "userItemId": "ui-k-rep",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 4,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:45:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": "ancient",
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:45:05.000Z",
+   "beklenen": {
+    "acilim": null,
+    "bitis": {
+     "tiers": [
+      "ancient"
+     ],
+     "replay": true
+    }
+   }
+  }
+ ],
+ "gorunum": [
+  {
+   "ad": "G5 trial null → faz none, çip yok (GUIDE)",
+   "trial": null,
+   "simdi": "2026-10-15T08:12:00.000Z",
+   "beklenen": {
+    "faz": "none",
+    "kalanMs": 0,
+    "keyboardId": null,
+    "dueAt": null,
+    "cip": null
+   }
+  },
+  {
+   "ad": "canlı dakika 12",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1080000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:12:00.000Z",
+   "beklenen": {
+    "faz": "live",
+    "kalanMs": 1080000,
+    "keyboardId": "k-anc",
+    "dueAt": "2026-10-15T08:20:00.000Z",
+    "cip": {
+     "tier": "ancient",
+     "kalanMs": 1080000,
+     "ending": false
+    }
+   }
+  },
+  {
+   "ad": "son 30 sn → ending",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 15000,
+    "ending": true,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-leg",
+      "userItemId": "ui-k-leg",
+      "kind": "KEYBOARD",
+      "tier": "legendary",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Legendary +0",
+      "serial": 3,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:29:45.000Z",
+   "beklenen": {
+    "faz": "ending",
+    "kalanMs": 15000,
+    "keyboardId": "k-leg",
+    "dueAt": "2026-10-15T08:30:00.000Z",
+    "cip": {
+     "tier": "legendary",
+     "kalanMs": 15000,
+     "ending": true
+    }
+   }
+  },
+  {
+   "ad": "süre doldu, sunucu henüz ember yazmadı → ended, due endsAt",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-leg",
+      "userItemId": "ui-k-leg",
+      "kind": "KEYBOARD",
+      "tier": "legendary",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Legendary +0",
+      "serial": 3,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:30:01.000Z",
+   "beklenen": {
+    "faz": "ended",
+    "kalanMs": 0,
+    "keyboardId": null,
+    "dueAt": "2026-10-15T08:30:00.000Z",
+    "cip": null
+   }
+  },
+  {
+   "ad": "G5 bitti, klavye yok → ended, çip yok (GUIDE)",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [],
+    "replay": {
+     "allowedToday": true,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:31:00.000Z",
+   "beklenen": {
+    "faz": "ended",
+    "kalanMs": 0,
+    "keyboardId": null,
+    "dueAt": null,
+    "cip": null
+   }
+  },
+  {
+   "ad": "replay 5 dk",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 0,
+    "ending": false,
+    "ended": true,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     },
+     {
+      "tier": "legendary",
+      "plus": 0,
+      "atMs": 1200000
+     }
+    ],
+    "next": null,
+    "keyboards": [
+     {
+      "id": "k-rep",
+      "userItemId": "ui-k-rep",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 4,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:45:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": "ancient",
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "simdi": "2026-10-15T08:41:00.000Z",
+   "beklenen": {
+    "faz": "replay",
+    "kalanMs": 240000,
+    "keyboardId": "k-rep",
+    "dueAt": "2026-10-15T08:45:00.000Z",
+    "cip": {
+     "tier": "ancient",
+     "kalanMs": 240000,
+     "ending": false
+    }
+   }
+  }
+ ],
+ "saat": [
+  {
+   "ad": "G7 cihaz saati 90 sn ileri (sunucuFarkiMs −90000): kalan oyun saatiyle",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1080000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "cihaz": "2026-10-15T08:13:30.000Z",
+   "sunucuFarkiMs": -90000,
+   "beklenen": {
+    "kalanMs": 1080000
+   }
+  },
+  {
+   "ad": "G7 hizalanmamış saat (fark null): cihaz saati",
+   "trial": {
+    "startedAt": "2026-10-15T08:00:00.000Z",
+    "endsAt": "2026-10-15T08:30:00.000Z",
+    "remainingMs": 1080000,
+    "ending": false,
+    "ended": false,
+    "unlocked": [
+     {
+      "tier": "paragon",
+      "plus": 0,
+      "atMs": 0
+     },
+     {
+      "tier": "ancient",
+      "plus": 0,
+      "atMs": 600000
+     }
+    ],
+    "next": {
+     "tier": "legendary",
+     "plus": 0,
+     "atMs": 1200000
+    },
+    "keyboards": [
+     {
+      "id": "k-par",
+      "userItemId": "ui-k-par",
+      "kind": "KEYBOARD",
+      "tier": "paragon",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Paragon +0",
+      "serial": 1,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": true,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     },
+     {
+      "id": "k-anc",
+      "userItemId": "ui-k-anc",
+      "kind": "KEYBOARD",
+      "tier": "ancient",
+      "plus": 0,
+      "leverage": 10,
+      "name": "Ancient +0",
+      "serial": 2,
+      "season": 1,
+      "batteryPlay": 100,
+      "batteryRanked": 100,
+      "equipped": false,
+      "trialEndsAt": "2026-10-15T08:30:00.000Z",
+      "status": "ACTIVE",
+      "legend": false
+     }
+    ],
+    "replay": {
+     "allowedToday": false,
+     "tier": null,
+     "tiers": [
+      "ancient",
+      "legendary"
+     ]
+    }
+   },
+   "cihaz": "2026-10-15T08:12:00.000Z",
+   "sunucuFarkiMs": null,
+   "beklenen": {
+    "kalanMs": 1080000
+   }
+  }
+ ]
+}

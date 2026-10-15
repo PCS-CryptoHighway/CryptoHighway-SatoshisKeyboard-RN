@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-15 · RN-deneme-268 — Blok 268 (T4 RN): sunucu denemesi DTO + saf türetim + dürtü + üst çubuk çipi (dal `sk-rn-deneme-268` ← RN sk 9a504742, worktree `RN-deneme-268`, `node_modules` APFS klonu `RN-capa-205`; Opus 5.5; orkestra local_571a6c0f "ilerle" `ORKESTRA-IS-BLOK-263.md` › Deneme eki; plan `IOS-RN-TRIAL-MIMARI-NOTU.md` §4 §7(2–5) §9 T3/T4; iOS ikizi Blok 267) · **`sk`ye BİRLEŞMEDİ**
+
+- **(0) ölçüm (9a504742):** `YolDurumu`'nda `trial` yok · `/sk/path` yalnız SK STREAK ekranının zustand deposundan (`skIlerlemeStore.yenile`) okunuyor, react-query anahtarı yok · `sk:wallet` dürtüsü `trial` sebebinde de yalnız cüzdan anahtarlarını bayatlatıyor · `SkUstBar.tsx:70` sabit GUIDE. Ortak vektör iOS 267 worktree'sinde var (`tools/numbers/deneme_gecis_vektor.json`, iOS'ta henüz commit'siz; sha256 `e339b5112ea114d9…`) → `src/sk/deneme/__vektor__/gecis.json` bayt bayt kopya.
+- **(1) ✓ 🔴 kapılar:** `src/sk/deneme/__tests__/{gorunum,sozlesme,cip}` — vektörden G1–G5 + G7 (11 geçiş · 6 görünüm · 2 saat), S (alanlar Server `deneme.service.ts` `DenemeDurumu` + `SkKeyboardDTO`), bozuk alan → yanıtın tamamı okunamadı, G5 null/404/offline → GUIDE, G6 dürtü `trial` → `['sk-path', uid]`, çip EN+TR metni, tek zamanlayıcı. Taban: 3 süit modül yok (🔴).
+
 ## 2026-10-12 · RN-capa-205 — Blok 205: `gunluk_hatirlatici` iOS çapası ← iOS 201 (**a769d055**) (dal `sk-rn-capa-205` ← RN sk b006df70, worktree `RN-capa-205`, `node_modules` APFS klonu `RN-ayna-179`; Opus 5.5 · High; orkestra local_0cfd5750; **Blok 205**) · **`sk`ye BİRLEŞMEDİ**
 
 - **(0) bulgu (179):** iOS 792aa12e+ üstünde nöbet ⚪ `s-conv-halk-yok` — iOS 163 halk adını tabloya taşıdı (`case .none: return AppLocale.t("purchase.orders.people.none")`; EN `"your Order"`, TR `"Order'ın"`). Pin ebcd7751'de 🟢.
