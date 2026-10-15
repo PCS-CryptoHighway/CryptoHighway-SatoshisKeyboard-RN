@@ -54,6 +54,13 @@ export const STRIKE = {
   halkaMs: 15_000,
 } as const;
 
+/**
+ * Alan penceresi (saat) — Server `strike.rules.ts` `ALAN_PENCERE_MS` aynası (web
+ * `STRIKE_WINDOW_HOURS`, iOS `SKStrikeSaatBicimi.pencereSaat`). Yalnız alan GELMEDİĞİNDE
+ * okunur (sonuç kartı `uyanis.sonuc.alan.yok`); alan varsa sunucunun `windowHours`u.
+ */
+export const STRIKE_ALAN_PENCERE_SAAT = 24;
+
 /** Uyanış patlaması (`Landing.tsx` `wake`). */
 export const UYANIS_PATLAMASI = {
   kivilcim: { sayi: 28, guc: 1.1 },

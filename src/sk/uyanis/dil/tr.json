@@ -142,6 +142,7 @@
   "uyanis.serit.cevrimdisi": "Çevrimdışı",
   "uyanis.serit.sanal": "Sanal $",
   "uyanis.sonuc.alan.bos": "Son %@ saatte senden başka strike yapan yok — ilk sensin.",
+  "uyanis.sonuc.alan.yok": "Son %@ saatin sıralaması henüz yok: diğer oyuncuların strike'ları oyun sunucusundan gelir.",
   "uyanis.sonuc.basabas": "Başa baş hareketi",
   "uyanis.sonuc.baslik": "İlk STRIKE · %@ BTC · %@",
   "uyanis.sonuc.brut": "Piyasanın verdiği",
