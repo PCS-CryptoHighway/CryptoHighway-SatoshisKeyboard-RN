@@ -4,7 +4,7 @@ Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mu
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI. C* kontrolleri eşdeğer değişikliktir:
 hepsi YEŞİL kalmalı. Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
-Denetçiler `__tests__/sk-uyanis/kayit-yazim.test.ts` içindeki K1–K6 bloklarıdır
+Denetçiler `__tests__/sk-uyanis/kayit-yazim.test.ts` içindeki K1–K7 bloklarıdır
 (`jest -t`), yani mutant tam olarak sözü geçen kapıyı kırmızıya düşürmelidir.
 Env gerekmez (kardeş depo okumaz).
 """
@@ -23,7 +23,7 @@ def jest(k):
     return ["node_modules/.bin/jest", "--ci", "--silent", TEST, "-t", f"^{k} "]
 
 
-DENETCI = {k: jest(k) for k in ("K1", "K2", "K3", "K4", "K5", "K6")}
+DENETCI = {k: jest(k) for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7")}
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("V1 vuruş: eski koşul (önbellek bilinmiyor → çık)", KAY,
@@ -73,6 +73,10 @@ M = [
     ("P1 yazma kuralında probe yok", KAY,
      "api.uid() != null && uyanisProbu.baslangic() == null", "api.uid() != null", ("K6",)),
     ("P2 garantide probe yok", KAY, "  if (uyanisProbu.baslangic() != null) return false;\n", "", ("K6",)),
+    # K7 — garanti yalnız uyanışı bitiren uid'de (KARAR 16)
+    ("U1 uid karşılaştırması yok sayılır", KAY, "  if ((await cihazBitirenUid()) !== u) return false;\n", "", ("K7",)),
+    ("U2 tamamla uid yazmaz", KAY, "    if (bitiren && yazilir()) AsyncStorage.setItem(CIHAZ_UID_ANAHTARI, bitiren).catch(() => {});\n", "", ("K7",)),
+    ("U3 saklı uid yoksa da koşar (eski kurulum)", KAY, "(await cihazBitirenUid()) !== u", "((await cihazBitirenUid()) ?? u) !== u", ("K7",)),
     ("C1 kontrol: yorum sözcüğü", KAY, "Kapının kararı (`kapiAcik`, `YAYINDA`, önbellek anlamı) DEĞİŞMEDİ",
      "Kapının kararı (`kapiAcik` · `YAYINDA` · önbellek anlamı) DEĞİŞMEDİ", ()),
     ("C2 kontrol: kanıt satırı isteğin ardından", KAY,

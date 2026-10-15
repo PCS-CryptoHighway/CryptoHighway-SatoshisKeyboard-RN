@@ -23,6 +23,8 @@
  *   ⇒ son vuruş `arcade-result` (beklenir) + tek `complete` (T2b, web 247 sırası).
  *   Hesap başına süreçte bir kez; kapıyı etkilemez.
  * PROBE YALITIMI (T2b, iOS 245): probe açıkken hiçbir kayıt yazılmaz.
+ * BİTİREN HESAP (K7, KARAR 16): `tamamla` uid'i `sk_uyanis_uid`ye yazar; garanti yalnız
+ *   şimdiki uid = saklı uid iken koşar (eski kurulum: uid yok → koşmaz).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as api from './istemci';
@@ -33,6 +35,14 @@ import { useFlagsStore } from '../../../store/flagsStore';
 import { useSkDurum } from '../../kabuk/durum';
 
 export const TAVAN_MS = 2_000;
+
+/**
+ * Uyanışı bu cihazda BİTİREN hesabın uid'i (K7, KARAR 16 · Server D6). Kapı eski
+ * `CIHAZ_ANAHTARI` (`sk_uyanis`) ile aynen karar verir; bu anahtar yalnız açılış
+ * garantisinin kime yazacağını söyler: cihaz geneli işaret, uyanışı hiç oynamamış
+ * ikinci bir hesaba bitiş yazdırmasın.
+ */
+export const CIHAZ_UID_ANAHTARI = 'sk_uyanis_uid';
 
 let onbellek: { uid: string; durum: HesapDurumu } | null = null;
 
@@ -127,6 +137,8 @@ export const bitisiGarantile = async (): Promise<boolean> => {
   if (!u || garantiUid === u) return false;
   if (uyanisProbu.baslangic() != null) return false;
   if (!(await cihazBitti())) return false;
+  // K7: yalnız uyanışı bu cihazda bitiren hesap. Eski kurulum (işaret var, uid yok) → koşmaz.
+  if ((await cihazBitirenUid()) !== u) return false;
   garantiUid = u;
   const r = await api.onboardingOku();
   if (api.uid() !== u || r.hata || r.veri?.completed !== false) return false;
@@ -165,6 +177,15 @@ export const cihazBitti = async (): Promise<boolean> => {
   }
 };
 
+/** Uyanışı bu cihazda bitiren uid; yoksa (eski kurulum / okunamadı) null. */
+export const cihazBitirenUid = async (): Promise<string | null> => {
+  try {
+    return await AsyncStorage.getItem(CIHAZ_UID_ANAHTARI);
+  } catch {
+    return null;
+  }
+};
+
 export const uyanisKapisiAcik = async (): Promise<boolean> =>
   kapiAcik({
     probe: uyanisProbu.baslangic() != null,
@@ -185,6 +206,9 @@ export const uyanisKaydi = {
   /** "Open the terminal" — uyanışın TEK çıkışı. Sıra: bitiş kaydı → kabuk → varış. */
   tamamla: (basladigindaYanitliydi: boolean): UyanisVaris => {
     AsyncStorage.setItem(CIHAZ_ANAHTARI, 'true').catch(() => {});
+    // K7: bitiren hesap (oturum ∧ probe değil — probe kayıt yazmaz, garantiyi de doğurmaz).
+    const bitiren = api.uid();
+    if (bitiren && yazilir()) AsyncStorage.setItem(CIHAZ_UID_ANAHTARI, bitiren).catch(() => {});
     hesapKaydi.tamamlaYaz();
     const c = cikis(basladigindaYanitliydi);
     if (c === 'skTerminal') SkKabukKarti.yanitla('sk');

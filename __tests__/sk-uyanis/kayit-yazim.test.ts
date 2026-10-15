@@ -218,7 +218,7 @@ describe('K5 garanti: son vuruş complete\'ten önce, beklenerek (T2b, web 247 s
       return { veri: { completed: true, lastBeat: 'arcade-result' } };
     });
     const is = kayit.bitisiGarantile();
-    for (let i = 0; i < 5; i++) await Promise.resolve();
+    await new Promise(r => setTimeout(r, 0)); // AsyncStorage okumaları (işaret + uid) bitsin; beat askıda
     expect(sira).toEqual(['beat:arcade-result']);
     beatBitir();
     expect(await is).toBe(true);
