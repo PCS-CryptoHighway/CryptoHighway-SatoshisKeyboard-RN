@@ -12,6 +12,7 @@ import { sendConsoleErrorLog } from './src/services/log/log.service';
 import { StatusBar } from 'react-native';
 import { preWarmUnity } from './src/services/unity/unityBridge';
 import { useOdemeKurtarma } from './src/hook/iap/useOdemeKurtarma';
+import { acilisKaydi } from './src/sk/uyanis/servis/kayit';
 
 const installConsoleErrorForwarder = () => {
   const originalConsoleError = console.error;
@@ -43,6 +44,12 @@ function App() {
     initializeI18Next().then(() => setReady(true));
     GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
   }, [setReady]);
+
+  // Uyanış kaydı (Blok 246): auth hazır olunca kapının hesap kaydı + kaybolan
+  // bitişin garantisi (oturum ∧ cihaz bitti ∧ sunucu bitmedi → tek complete).
+  useEffect(() => {
+    if (!loading) acilisKaydi();
+  }, [loading]);
 
   // Pre-warm Unity player after splash so first game open is instant
   useEffect(() => {

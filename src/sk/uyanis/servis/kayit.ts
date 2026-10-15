@@ -9,9 +9,18 @@
  * BAŞLARKEN `sk` yazılır (yarıda kesilirse Classic'te açılmasın).
  * VARIŞ: SK'de Fun › Terminal (pil Fun'a alınır), Classic'te Classic'in Terminal'i.
  *
- * ⚠ YAZMA YALNIZ SUNUCU CEVAP VERDİYSE: önbellek `bilinmiyor` iken vuruş ve
- *   bitiş sunucuya yazılmaz (iOS ile aynı). `YAYINDA = false` iken sorgu da
- *   atılmaz ⇒ bugün sunucuya HİÇ yazılmaz; cihaz işareti yazılır.
+ * KAYIT ≠ KAPI (Blok 246, iOS Blok 245 ile aynı kural; IOS-RN-TRIAL-MIMARI-NOTU §5):
+ *   oturum (uid) varsa vuruş (`POST /sk/onboarding/beat`) ve bitiş
+ *   (`POST /sk/onboarding/complete`) `YAYINDA`dan BAĞIMSIZ yazılır — Server
+ *   denemeyi `completedAt` dolunca başlatır (D6) ve `complete` önce bir beat
+ *   satırı ister. Server monoton (beat geri düşmez) ve `complete` idempotenttir.
+ *   Kapının kararı (`kapiAcik`, `YAYINDA`, önbellek anlamı) DEĞİŞMEDİ: önbellek
+ *   `bilinmiyor` iken yazım önbelleğe dokunmaz, yalnız istek gider.
+ *   _(Önceki hâl, 9a504742'ye kadar: "yazma yalnız sunucu cevap verdiyse";
+ *   `YAYINDA = false` iken sorgu atılmadığından sunucuya hiç yazılmıyordu.)_
+ * AÇILIŞ GARANTİSİ (`bitisiGarantile`, web `ensureOnboardingCompleted` eşi):
+ *   oturum ∧ cihaz işareti `sk_uyanis` ⇒ `GET /sk/onboarding`; `completed:false`
+ *   ⇒ tek `complete`. Hesap başına süreçte bir kez; kapıyı etkilemez.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as api from './istemci';
@@ -24,6 +33,11 @@ import { useSkDurum } from '../../kabuk/durum';
 export const TAVAN_MS = 2_000;
 
 let onbellek: { uid: string; durum: HesapDurumu } | null = null;
+
+/** Yalnız geliştirmede: kaydın ağa çıktığı an (görünmez dilimin kanıt satırı). */
+const gunluk = (s: string) => {
+  if (typeof __DEV__ !== 'undefined' && __DEV__) console.log(`[skUyanis] kayit: ${s}`);
+};
 
 // ── Probe (yalnız geliştirme) ────────────────────────────────────────────────
 /**
@@ -64,17 +78,20 @@ export const hesapKaydi = {
     onbellek = { uid: u, durum: hesapDurumu(cevap) };
   },
 
-  /** Her vuruşa girişte; sunucu monotondur. */
+  /** Her vuruşa girişte; sunucu monotondur. Yazma koşulu oturum (kapı değil). */
   vurusYaz: (v: SkVurus) => {
+    if (!api.uid()) return;
     const d = hesapKaydi.durum();
-    if (d === 'bilinmiyor') return;
     if (d === 'yok' && onbellek) onbellek = { ...onbellek, durum: 'basladi' };
+    gunluk(`beat ${v}`);
     api.vurusGonder(v);
   },
 
+  /** Bitiş; `complete` idempotent. Önbellek yalnız biliniyorsa `bitti` olur. */
   tamamlaYaz: () => {
-    if (hesapKaydi.durum() === 'bilinmiyor' || !onbellek) return;
-    onbellek = { ...onbellek, durum: 'bitti' };
+    if (!api.uid()) return;
+    if (hesapKaydi.durum() !== 'bilinmiyor' && onbellek) onbellek = { ...onbellek, durum: 'bitti' };
+    gunluk('complete');
     api.tamamlaGonder();
   },
 
@@ -82,6 +99,41 @@ export const hesapKaydi = {
   onbellekKur: (o: { uid: string; durum: HesapDurumu } | null) => {
     onbellek = o;
   },
+};
+
+// ── Açılış garantisi ─────────────────────────────────────────────────────────
+let garantiUid: string | null = null;
+
+/**
+ * Açılışta (`acilisKaydi`): bu cihaz uyanışı bitirdi ama sunucu bitmedi diyorsa
+ * (bitiş kaybolmuş, iOS h.52) bitişi BİR KEZ yeniden yollar. `YAYINDA`dan
+ * bağımsız; kapıyı etkilemez. Okunamadı ≠ bitmedi: hata ⇒ yazılmaz. Okuma
+ * sürerken oturum değiştiyse öteki hesaba yazılmaz. Döner: complete gitti mi.
+ */
+export const bitisiGarantile = async (): Promise<boolean> => {
+  const u = api.uid();
+  if (!u || garantiUid === u) return false;
+  if (!(await cihazBitti())) return false;
+  garantiUid = u;
+  const r = await api.onboardingOku();
+  if (api.uid() !== u || r.hata || r.veri?.completed !== false) return false;
+  gunluk('complete (açılış garantisi)');
+  await api.tamamlaGonder();
+  return true;
+};
+
+/** Testler. */
+export const bitisGarantisiSifirla = () => {
+  garantiUid = null;
+};
+
+/**
+ * Uygulama açılışı (App.tsx, auth hazır olunca) — iOS `AppCoordinator
+ * .startPrefetchingData` eşi: kapının hesap kaydı (yayında değilse ağa çıkmaz)
+ * + bitiş garantisi.
+ */
+export const acilisKaydi = async (): Promise<void> => {
+  await Promise.all([hesapKaydi.yukle(), bitisiGarantile()]);
 };
 
 // ── Kapı ────────────────────────────────────────────────────────────────────

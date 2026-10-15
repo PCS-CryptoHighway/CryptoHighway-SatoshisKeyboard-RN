@@ -46,7 +46,7 @@ beforeEach(async () => {
   jest.clearAllMocks();
   oturum(null);
   hesapKaydi.onbellekKur(null);
-  kayit.bitisGarantisiSifirla?.();
+  kayit.bitisGarantisiSifirla();
   await AsyncStorage.clear();
 });
 
