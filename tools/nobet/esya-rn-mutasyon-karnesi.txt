@@ -48,8 +48,13 @@ M53 realize düğmesi Gerçekleştir'e döner: öldü (nobet=1)
 M54 realize düğmesi Realize Et olur (defter dışı yaprak): öldü (nobet=1)
 M56 ğ'li öğe döner (kenar çubuğu envanter): öldü (nobet=1)
 M57 hukuki öğe istisnası bayat: öldü (nobet=1)
-M58 defter satırı onaysız silinir (description3): öldü (nobet=1)
-M59 tablo defterden sapar (bayt, description3): öldü (nobet=1)
+M58 onaylı satır deftere geri girer (description3): öldü (nobet=1)
+M59 kümeye yazılmadan deftere satır girer: öldü (nobet=1)
+M60 TR katalogda Refinement döner (çekmece satırı): öldü (nobet=1)
+M61 EN ekran başlığı Refinement'a döner: öldü (nobet=1)
+M62 çekmece yedeği Refinement'a döner: öldü (nobet=1)
+M63 ekran başlığı katalog anahtarı silinir (yedeğe düşer): öldü (nobet=1)
+M64 Refinement yedek istisnası bayat: öldü (nobet=1)
 
-TUTTU 52/52 · geçersiz 0
+TUTTU 57/57 · geçersiz 0
 ağaç: temiz

@@ -91,6 +91,16 @@ M = [
      "# Defter 0 satır.\nonboarding.description3\t\"Mini oyunları keşfet, nadir eşyalar topla ve sanal portföyünü tek bir yerde büyüt.\"\n"),
     ("M59 kümeye yazılmadan deftere satır girer", "tools/i18n/onaysiz_tr.txt", "# Defter 0 satır.\n",
      "# Defter 0 satır.\nterminal.sheet.buy\t\"Satın Al\"\n"),
+    # Blok 272 eki 6 · KARAR 57 f (Quantum Reforge)
+    ("M60 TR katalogda Refinement döner (çekmece satırı)", LO, "\"refinement\": \"Quantum Reforge\"\n", "\"refinement\": \"Refinement\"\n"),
+    ("M61 EN ekran başlığı Refinement'a döner", "src/localization/locales/en.json",
+     "\"title\": \"Quantum Reforge\"", "\"title\": \"Refinement\""),
+    ("M62 çekmece yedeği Refinement'a döner", "src/components/Sidebar/index.tsx",
+     "refinement', 'Quantum Reforge')", "refinement', 'Refinement')"),
+    ("M63 ekran başlığı katalog anahtarı silinir (yedeğe düşer)", LO,
+     ",\n  \"refinement\": {\n    \"title\": \"Quantum Reforge\"\n  }\n}", "\n}"),
+    ("M64 Refinement yedek istisnası bayat", "src/screens/RefinementScreen/index.tsx",
+     "'Refinement Failed'", "'Reforge Failed'"),
 ]
 
 
