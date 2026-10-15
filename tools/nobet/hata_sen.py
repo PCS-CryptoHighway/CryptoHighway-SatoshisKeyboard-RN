@@ -29,10 +29,9 @@ SIZ = re.compile(
     re.I,
 )
 # Blok 232: R1–R27 (Blok 226 yazdı) + R28 (Blok 232 yazdı). Onay satırı silerken buradan da çıkarır.
-BEKLENEN = {
-    # Blok 234 (DENETIM-TR-ONAY-7 §A): 25/28 ONAY → defterden ve buradan silindi; kalan 3 DÜZELT yeni metinle (onay başka göz).
-    "errors.auth.tooManyRequests", "errors.backend.insufficientFundsUsd", "changepassword.common.unknown_error",
-}
+# Blok 234 (DENETIM-TR-ONAY-7 §A): 25/28 ONAY → defterden ve buradan silindi; kalan 3 DÜZELT yeni metinle (onay başka göz).
+# Blok 255 eki (DENETIM-TR-ONAY-11-RN §A #1–3): o 3 satır ONAY → defterden ve buradan silindi; küme boş.
+BEKLENEN = set()
 
 
 def oku(yol):

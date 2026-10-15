@@ -29,7 +29,7 @@
   },
   "onboarding": {
     "title": "CryptoHighway'e Hoş Geldin",
-    "description1": "Sanal bakiye ile sıfır riskle kripto trade yap. Canlı piyasa verileriyle piyasayı öğren.",
+    "description1": "Sanal bakiye ile sıfır riskle kripto al ve sat. Canlı piyasa verileriyle piyasayı öğren.",
     "description2": "Global sıralamada yarış ve dünya genelindeki oyuncularla mücadele et. Trade yeteneklerini kanıtla.",
     "description3": "Mini oyunları keşfet, nadir öğeler topla ve sanal portföyünü tek bir yerde büyüt.",
     "register": "Kayıt Ol",
@@ -102,7 +102,7 @@
   },
   "forgotPassword": {
     "title": "Şifremi Unuttum",
-    "subtitle": "Endişelenme! Olabilir. Lütfen hesabınla ilişkili e-posta adresini gir.",
+    "subtitle": "Endişelenme! Olur böyle. Lütfen hesabınla ilişkili e-posta adresini gir.",
     "label": "E-posta",
     "button": "Kod Gönder",
     "footer": {
@@ -121,7 +121,7 @@
   "forgotPasswordFlow": {
     "email": {
       "header": "Şifremi unuttum",
-      "subtitle": "Bu menüden CryptoHighway şifreni sıfırlayabilirsin. E-posta adresine bir doğrulama kodu gidecek.",
+      "subtitle": "Bu sayfadan CryptoHighway şifreni sıfırlayabilirsin. E-posta adresine bir doğrulama kodu gidecek.",
       "placeholder": "E-posta adresin",
       "button": "Kodu Gönder",
       "footer": {
@@ -149,7 +149,7 @@
       "button": "Şifremi Değiştir",
       "suggestions": {
         "title": "Öneriler",
-        "validation": "Şifrende sayılar, harfler ve semboller karışık olsun.",
+        "validation": "Şifrende sayı, harf ve simgeleri karışık kullan.",
         "security": "Doğum tarihi, ad-soyad gibi bilgileri kullanmamanı öneririz."
       }
     },
@@ -171,7 +171,7 @@
     "password": "Şifre",
     "passwordConfirm": "Şifreyi Onayla",
     "button": "Şifre oluştur",
-    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullan.",
+    "info": "Harf, sayı ve simgelerin karışımından oluşan 8 veya daha fazla karakter kullan.",
     "validation": {
       "required_password": "Şifre gerekli",
       "password_uppercase": "En az bir büyük harf gerekli",
@@ -185,7 +185,7 @@
   "item": {
     "title": "Item",
     "empty": {
-      "title": "Öge bulunamadı"
+      "title": "Eşya bulunamadı"
     }
   },
   "verifyOtp": {
@@ -207,11 +207,11 @@
   },
   "resetpassword": {
     "title": "Şifreyi Sıfırla",
-    "subtitle": "Yeni şifren önceki şifrenden farklı olmalı.",
+    "subtitle": "Yeni şifren daha önce kullandığın şifreden farklı olmalı.",
     "button": "Şifreyi Sıfırla",
     "newpassword": "Yeni Şifre",
     "newpasswordconfirm": "Yeni Şifreyi Onayla",
-    "info": "Harf, rakam ve sembol karışımından oluşan 8 veya daha fazla karakter kullan.",
+    "info": "Harf, sayı ve simgelerin karışımından oluşan 8 veya daha fazla karakter kullan.",
     "bottomsheet": {
       "title": "Şifre Değiştirildi",
       "subtitle": "Şifren başarıyla değiştirildi"
@@ -265,7 +265,7 @@
   "registration": {
     "email": {
       "header": "Yeni hesap oluştur",
-      "subtitle": "CryptoHighway'de yeni hesabını oluştur.",
+      "subtitle": "Başlamak için e-posta adresini gir.",
       "placeholder": "E-posta adresin",
       "button": "Devam Et",
       "footer": {
@@ -278,8 +278,8 @@
       }
     },
     "otp": {
-      "header": "Doğrulama kodunu gir",
-      "subtitle": "{{email}} adresine 4 haneli bir kod gönderdik. Lütfen gelen kutunu kontrol et ve kodu aşağıya gir.",
+      "header": "E-postanı doğrula",
+      "subtitle": "{{email}} adresine bir doğrulama kodu gönderdik",
       "button": "Kodu Doğrula",
       "resend": "Tekrar Gönder",
       "resendText": "Kodu almadın mı? ",
@@ -314,7 +314,7 @@
       "button": "Şifremi Oluştur",
       "suggestions": {
         "title": "Öneriler",
-        "validation": "Şifrende sayılar, harfler ve semboller karışık olsun.",
+        "validation": "Şifrende sayı, harf ve simgeleri karışık kullan.",
         "security": "Doğum tarihi, ad-soyad gibi bilgileri kullanmamanı öneririz."
       }
     },
@@ -357,13 +357,13 @@
       "buy": "Satın Al",
       "ownerTag": "Sahibi",
       "notePlaceholder": "Satıcı için kısa bir not ekle (isteğe bağlı).",
-      "purchaseSuccess": "Öge başarıyla satın alındı!",
+      "purchaseSuccess": "Eşya başarıyla satın alındı!",
       "bidSuccessTitle": "Teklif gönderildi",
-      "bidSuccessMessage": "{{item}} için {{price}} {{currency}} tutarındaki Teklif işlemin gönderildi.",
+      "bidSuccessMessage": "{{item}} için {{price}} {{currency}} tutarındaki teklifin gönderildi.",
       "bidAlreadyPlacedTitle": "Teklif zaten var",
-      "bidAlreadyPlacedMessage": "Bu öge için zaten aktif bir Teklif işlemin var.",
+      "bidAlreadyPlacedMessage": "Bu eşya için zaten aktif bir teklifin var.",
       "bidTooHighTitle": "Teklif çok yüksek",
-      "bidTooHighMessage": "Teklif miktarın öge fiyatından ({{price}} {{currency}}) yüksek olamaz.",
+      "bidTooHighMessage": "Teklif tutarın eşya fiyatından ({{price}} {{currency}}) yüksek olamaz.",
       "bidInsufficientFundsTitle": "Yetersiz bakiye",
       "bidInsufficientFundsMessage": "Yeterli bakiyen yok. Bakiye: {{balance}} {{currency}}. Teklif: {{price}} {{currency}}.",
       "deleteListingTitle": "İlanı sil?",
@@ -371,9 +371,9 @@
       "deleteListingCancel": "İptal",
       "deleteListingConfirm": "Sil",
       "insufficientFundsTitle": "Yetersiz Bakiye",
-      "insufficientFundsMessage": "Bu ögeyi satın almak için yeterli bakiyen yok.",
+      "insufficientFundsMessage": "Bu eşyayı satın almak için yeterli bakiyen yok.",
       "insufficientFundsBalance": "Bakiyen: {{balance}} {{currency}}",
-      "insufficientFundsPrice": "Öge fiyatı: {{price}} {{currency}}"
+      "insufficientFundsPrice": "Eşya fiyatı: {{price}} {{currency}}"
     },
     "gasless": "Gasless",
     "priceInfo": "Fiyat Bilgisi",
@@ -470,14 +470,14 @@
   },
   "linkSolanaWallet": {
     "title": "Solana cüzdanını bağla",
-    "subtitle": "Varlıklarını yönetmek ve trade yapmak için bir cüzdan bağla.",
+    "subtitle": "İşlem yapmak ve varlıklarını yönetmek için bir cüzdanı güvenle bağla.",
     "button": "Solana Cüzdanını Bağla"
   },
   "inventory": {
     "title": "Envanter",
     "empty": {
-      "title": "Envanterinde öge yok",
-      "description": "Henüz öge yok.\nTrade yapmaya başlamak için pazara göz at."
+      "title": "Envanterinde eşya yok",
+      "description": "Henüz eşya yok.\nAlım-satıma başlamak için pazara göz at."
     }
   },
   "openMerchant": {
@@ -493,7 +493,7 @@
       "priceRequired": "Geçerli bir sanal $ miktarı gir.",
       "quantityTooLow": "Miktar en az 1 olmalıdır.",
       "quantityTooHigh": "Sahip olduğundan ({{max}}) fazlasını listeleyemezsin.",
-      "unknown": "Öge şu an listelenemiyor. Lütfen tekrar dene."
+      "unknown": "Eşya şu an listelenemiyor. Lütfen tekrar dene."
     }
   },
   "action": {
@@ -554,7 +554,7 @@
     },
     "empty": "Şu an eşya yok.",
     "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak.",
-    "searchItems": "Öge ara..."
+    "searchItems": "Eşya ara..."
   },
   "lastTransaction": {
     "title": "Geçmiş",
@@ -617,7 +617,7 @@
     "empty": {
       "positions": {
         "title": "Açık Pozisyon Yok",
-        "description": "Henüz aktif bir pozisyonun yok.\nBurada görmek için trade yapmaya başla."
+        "description": "Henüz aktif bir pozisyonun yok.\nBurada görmek için işlem yapmaya başla."
       },
       "orders": {
         "title": "Bekleyen Emir Yok",
@@ -625,7 +625,7 @@
       },
       "trades": {
         "title": "Trade Geçmişi Yok",
-        "description": "Tamamlanan trade işlemlerin burada görünecek."
+        "description": "Tamamlanan işlemlerin burada görünecek."
       },
       "error": "Yüklenemedi. Tekrar denemek için dokun.",
       "noData": {
@@ -683,7 +683,7 @@
     },
     "sales": {
       "title": "Satış Geçmişi",
-      "empty_state": "Burada henüz bir öge veya BID bulunamadı.",
+      "empty_state": "Burada henüz bir eşya veya BID bulunamadı.",
       "seeAll": "Tümünü Gör",
       "tabs": {
         "listings": "Satışlarım",
@@ -693,10 +693,10 @@
     },
     "inventory": {
       "title": "Envanter",
-      "empty": "Henüz öge yok.",
+      "empty": "Henüz eşya yok.",
       "seeAll": "Tümünü gör",
       "empty_state": "Envanterin boş.",
-      "empty_description": "Koleksiyonunu genişletmek ve avantaj elde etmek için Terminal'den ilk ögeni satın al."
+      "empty_description": "Koleksiyonunu genişletmek ve avantaj elde etmek için Terminal'den ilk eşyanı satın al."
     },
     "friends": {
       "title": "Arkadaşlar",
@@ -717,24 +717,24 @@
       "requests": "İstekler"
     },
     "empty": {
-      "friends": "Henüz arkadaş yok. Tanıştığın oyuncuları ekleyerek eşleşme bonusları kazan.",
+      "friends": "Henüz arkadaş yok. Eşleşme bonusları kazanmak için karşılaştığın oyuncuları ekle.",
       "requests": "Henüz arkadaşlık isteği yok."
     },
     "deleteDialog": {
       "title": "Arkadaşı Sil",
-      "message": "Bu arkadaşı silmek istediğine emin misin?",
+      "message": "Bu arkadaşı silmek istediğinden emin misin?",
       "cancel": "İptal",
       "delete": "Sil"
     },
     "acceptDialog": {
       "title": "İsteği Kabul Et",
-      "message": "Bu isteği kabul etmek istediğine emin misin?",
+      "message": "Bu isteği kabul etmek istediğinden emin misin?",
       "accept": "Kabul Et",
       "cancel": "İptal"
     },
     "rejectDialog": {
       "title": "İsteği Reddet",
-      "message": "Bu isteği reddetmek istediğine emin misin?",
+      "message": "Bu isteği reddetmek istediğinden emin misin?",
       "reject": "Reddet",
       "cancel": "İptal"
     }
@@ -945,7 +945,7 @@
     },
     "settings": {
       "title": "LFA Görünürlük Ayarları",
-      "subtitle": "LFA bar'ının hangi sayfalarda görüneceğini seç"
+      "subtitle": "LFA çubuğunun uygulamada nasıl ve nerede görüneceğini ayarla."
     },
     "sections": {
       "visibility": "Görünüm Modu",
@@ -1201,7 +1201,7 @@
       "whatBody": "Nassim Nicholas Taleb'in ünlü yatırım felsefesinden esinlenen Barbell Strategy, portföyünün büyük çoğunluğunu ultra-güvenli varlıklarda tutarken küçük bir dilimini agresif, yüksek-getiri fırsatlarına ayırır.\n\nCryptoHighway'de bakiyenin %90'ı Terminal'de (sinyal takibi) kalırken sadece %10'u CryptoMarket'te kendi pozisyonlarını açmak için kullanılır.",
       "whyBody": "Yeni traderların en yaygın hatası tüm sermayelerini tek bir trade'e yatırmaktır. Barbell Strategy bu riski yapısal olarak engeller.\n\nManuel trading açık olsa bile senin risk limitin asla toplam bakiyenin %10'unu aşamaz — böylece öğrenirken büyük kayıplardan korunursun.",
       "howBody": "Toggle AÇIK → CryptoMarket'te Long/Short pozisyon açabilirsin, ancak toplam bakiyenin maksimum %10'u kadar.\n\nToggle KAPALI → Sadece Terminal (Signal Follow) modu aktif, otomatik sinyal takibi yapılır. Mevcut açık market pozisyonların güvenli şekilde kapatılır.",
-      "learnBody": "• Risk Yönetimi: Her trade'de ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile trade yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
+      "learnBody": "• Risk Yönetimi: Her işlemde ne kadar riske edebileceğini hesaplamayı öğrenirsin.\n\n• Pozisyon Boyutlandırma: Küçük pozisyonlarla büyük hareketleri yakalamayı deneyimlersin.\n\n• Duygusal Kontrol: Sınırlı sermaye ile işlem yapmak panik satış/alım alışkanlığını kırar.\n\n• Asimetrik Getiri: Küçük kayıplar, büyük kazançlar prensibini pratiğe dökersin.",
       "realBody": "Barbell Strategy sadece kripto ile sınırlı değildir. Ray Dalio'nun All-Weather portföyü, Warren Buffett'ın nakit+konsantre bahis stratejisi hep aynı mantığa dayanır.\n\nCryptoHighway sana bu stratejiyi canlı piyasa koşullarında, sanal $ bakiyenle ve kontrollü risk altında deneyimleme fırsatı sunar."
     }
   },
@@ -1239,7 +1239,7 @@
   },
   "changepassword": {
     "title": "Şifre Değiştir",
-    "subtitle": "Mevcut şifreni gir ve yeni bir şifre seç.",
+    "subtitle": "Hesap güvenliğini güncellemek için mevcut şifreni gir ve yeni bir şifre seç.",
     "old_password": "Mevcut Şifre",
     "new_password": "Yeni Şifre",
     "confirm_password": "Yeni Şifreyi Onayla",
@@ -1618,7 +1618,7 @@
   },
   "leverageWarning": {
     "title": "Kaldıraçlı İşlem Uyarısı",
-    "line1": "• Signal sayfasındaki analizler dışında hareket ediyorsun",
+    "line1": "• Signal sayfasındaki analizin dışında hareket ediyorsun",
     "line2": "• Bu bir oyun deneyimidir, gerçek borsa değildir",
     "line3": "• İstatistikler Binance API'den çekilmektedir",
     "dontShow": "30 gün boyunca gösterme",

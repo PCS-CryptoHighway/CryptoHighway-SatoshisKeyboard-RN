@@ -26,10 +26,11 @@ M = [
      "Politikası</1>'nı kabul etmiş sayılırsınız.\"", "Politikası</1>'nı kabul etmiş sayılırsın.\""),
     ("M7 çoğul istisna bayat (rift)", "src/sk/ekranlar/salon/dil/tr.json",
      "Ya birlikte kazarsınız", "Ya birlikte kazarsın"),
-    ("M8 defter satırı onaysız silinir (SK katalogu)", "tools/i18n/onaysiz_tr.txt",
-     "src/sk/ekranlar/rehber/dil/tr.json:Get Started\t\"Başla\"\n", ""),
+    # Blok 255 eki (onay 11): rehber `Get Started` ve `linkSolanaWallet.title` ONAY → defterden çıktı; çapa DÜZELT satırlarına.
+    ("M8 defter satırı onaysız silinir (233 kümesi)", "tools/i18n/onaysiz_tr.txt",
+     "friendsScreen.deleteDialog.message\t\"Bu arkadaşı silmek istediğinden emin misin?\"\n", ""),
     ("M9 tablo defterden sapar (bayt)", "src/localization/locales/tr.json",
-     "\"Solana cüzdanını bağla\"", "\"Solana cüzdanını bağla.\""),
+     "\"E-postanı doğrula\"", "\"E-postanı doğrula.\""),
     ("M10 izin listesine sızdırma: 'sizin' sözü (siz…)", "src/localization/locales/tr.json",
      "Hesabını silmek istediğinden emin misin?", "Sizin hesabı silmek istediğinden emin misin?"),
 ]

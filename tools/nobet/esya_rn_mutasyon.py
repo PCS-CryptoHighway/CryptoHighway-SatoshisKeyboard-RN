@@ -27,6 +27,9 @@ M = [
     ("M9 tablo defterden sapar (bayt)", LO, "\"Bu eşyaya sahip değilsin.\"", "\"Bu eşyaya sahip değilsin!\""),
     ("M10 SK ⓘ içeriğine item girer (icerik-tr)", "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json",
      "öteki eşyalarının", "öteki item'larının"),
+    ("M11 öge döner (Caravan arama)", LO, "\"Eşya ara...\"", "\"Öge ara...\""),
+    ("M12 'trade yap' döner (karşılama)", LO, "kripto al ve sat.", "kripto trade yap."),
+    ("M13 'Teklif işlem' döner (teklif başarı)", LO, "tutarındaki teklifin gönderildi.", "tutarındaki Teklif işlemin gönderildi."),
 ]
 
 
