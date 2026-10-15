@@ -22,6 +22,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import { ustuneUygula } from '../../../../tools/dil-ustune.mjs';
 
 const require = createRequire(import.meta.url);
 const { okuyucu, prismaEnumlari, yolNormal } = require('./sekil.js');
@@ -150,13 +151,20 @@ const dilTablosu = dil => {
 
 // `kaynak` satırı (commit) doğrulamada karşılaştırılmaz: aynı içerik başka commit'te de yeşildir.
 const icerik = o => JSON.stringify({ ...o, kaynak: undefined }, null, 2);
+// iOS'tan önce uygulanan KARAR satırları (tools/dil-ustune.mjs `piyasa`, Blok 334) — kendiliğinden kapanır.
+const tablolar = { en: dilTablosu('en'), tr: dilTablosu('tr') };
+const ustuneSorun = ustuneUygula('piyasa', tablolar);
 const ciktilar = [
   [resolve(BURA, 'server.json'), JSON.stringify(sozlesme, null, 2) + '\n', icerik],
-  [resolve(BURA, '..', 'dil', 'en.json'), JSON.stringify(dilTablosu('en'), null, 2) + '\n', null],
-  [resolve(BURA, '..', 'dil', 'tr.json'), JSON.stringify(dilTablosu('tr'), null, 2) + '\n', null],
+  [resolve(BURA, '..', 'dil', 'en.json'), JSON.stringify(tablolar.en, null, 2) + '\n', null],
+  [resolve(BURA, '..', 'dil', 'tr.json'), JSON.stringify(tablolar.tr, null, 2) + '\n', null],
 ];
 
 let fark = 0;
+for (const ileti of ustuneSorun) {
+  console.error(ileti);
+  fark++;
+}
 for (const [hedef, metin, ozet] of ciktilar) {
   if (DOGRULA) {
     const var_ = existsSync(hedef) ? readFileSync(hedef, 'utf8') : '';
@@ -174,4 +182,5 @@ if (DOGRULA) {
   console.log(fark ? `🔴 ${fark} fark (Server ${surum(SERVER)} · IOS ${surum(IOS)})` : `🟢 sözleşme + dil kaynakla aynı (Server ${surum(SERVER)} · IOS ${surum(IOS)})`);
   process.exit(fark ? 1 : 0);
 }
-console.log(`uç ${Object.keys(uclar).length} · iOS uç ${iosUclari.length} · dil en ${Object.keys(dilTablosu('en')).length} / tr ${Object.keys(dilTablosu('tr')).length}`);
+console.log(`uç ${Object.keys(uclar).length} · iOS uç ${iosUclari.length} · dil en ${Object.keys(tablolar.en).length} / tr ${Object.keys(tablolar.tr).length}`);
+if (fark) process.exit(1);

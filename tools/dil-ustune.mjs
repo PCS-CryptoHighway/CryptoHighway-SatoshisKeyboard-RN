@@ -158,6 +158,16 @@ export const USTUNE = {
     },
     "highway.earn.drop": { tr: ["LFA drop", "LFA düşüşü"] },
   },
+  // KARAR 110 c (realize = sonuçlanmış; onay 40 D-3) — RN Blok 334. iOS `sk.m3.piyasa.board.bos` (c57542e9/1c6aec29) hâlâ
+  // «GERÇEKLEŞEN»; iOS aynası inince KAPANDI → sil. Üretici `src/sk/piyasa/sozlesme/uret.mjs` (Blok 334'ten beri uygular).
+  piyasa: {
+    'sk.m3.piyasa.board.bos': { tr: ['BUGÜN GERÇEKLEŞEN İŞLEM YOK', 'BUGÜN SONUÇLANMIŞ İŞLEM YOK'] },
+  },
+  // KARAR 91 (düz kesme; onay 42 §C d) — RN Blok 334: Server `sefer.icerik.ts:357` (2bd2c66a) «LFA'da» düz; iOS `Sefer.strings`
+  // hâlâ kıvrık. Server `sk`ye + iOS aynası inince KAPANDI → sil.
+  sefer: {
+    'sefer.empty': { tr: ['LFA\u2019da düşen', "LFA'da düşen"] },
+  },
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.
   // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR — KAPANDI: iOS b6 7ffed752 (tur 15) +
