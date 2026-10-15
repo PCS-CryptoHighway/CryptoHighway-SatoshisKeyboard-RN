@@ -13,7 +13,18 @@ M12 'trade yap' döner (karşılama): öldü (nobet=1)
 M13 'Teklif işlem' döner (teklif başarı): öldü (nobet=1)
 M14 'BID' döner (satış geçmişi boş hâli): öldü (nobet=1)
 M15 üç nokta döner (yükleniyor): öldü (nobet=1)
-M16 emir defteri Bid etiketi geri gelir (onay 15 §B istisnası yok): öldü (nobet=1)
+M16 Bid/Ask istisnası bayat (etiket değişti, liste kalmış): öldü (nobet=1)
+M17 tıkla döner (defter dışı yaprak): öldü (nobet=1)
+M18 tık birimi döner: öldü (nobet=1)
+M19 buton döner: öldü (nobet=1)
+M20 slot döner: öldü (nobet=1)
+M21 iç ad TR'ye girer: öldü (nobet=1)
+M22 EN click döner: öldü (nobet=1)
+M23 EN iç ad döner (LFA Mini kartı): öldü (nobet=1)
+M24 EN button ↔ TR tuş (rehber, dil-ustune satırı): öldü (nobet=1)
+M25 tuş + düğme istisnası bayat: öldü (nobet=1)
+M26 defter 272 satırı onaysız silinir: öldü (nobet=1)
+M27 tablo defter 272'den sapar (bayt): öldü (nobet=1)
 
-TUTTU 16/16 · geçersiz 0
+TUTTU 27/27 · geçersiz 0
 ağaç: temiz
