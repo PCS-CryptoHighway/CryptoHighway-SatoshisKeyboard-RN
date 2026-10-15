@@ -162,8 +162,10 @@ M = [
      "nameKey: 'lfa.items.APS_MASTER.name',", "nameKey: 'lfa.items.CPS_MASTER.name',"),
     ("M105 yetim ad anahtarı Reader'sız silinir (VAKUM)", LE, "\"name\": \"CPS Master\",", "\"nameX\": \"CPS Master\","),
     ("M106 EN eşya adı CPS Master olur", LE, "\"name\": \"APS Master\"", "\"name\": \"CPS Master\""),
-    ("M102 defter onay 30 DÜZELT satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "\nlfa.classic.info.fireTitle\t", "\nlfa.classic.info.SILINDI\t"),
+    # Onay 31: fireTitle + 5 rehber satırı ONAY → defter 0 satır; deftere bağlı çapalar 0-satır kuralına döndü (onay 19/22 emsali).
+    ("M102 onaylı fireTitle satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\n",
+     "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\nlfa.classic.info.fireTitle\t\"🔥 Fire Master\"\n"),
     ("M107 Classic başlığı kısa ada döner (onay 30 #2)", LE, "\"fireTitle\": \"🔥 Fire Master\"", "\"fireTitle\": \"🔥 Fire\""),
     # Blok 299 eki (KARAR 105 e · Denetim 33 §E-1): rehber «Refine Master» boşluklu
     ("M108 TR rehber bitişik RefineMaster döner", "src/sk/ekranlar/rehber/dil/tr.json",
@@ -172,8 +174,9 @@ M = [
      "\"Refine Master gates every rung\"", "\"RefineMaster gates every rung\""),
     ("M110 TR rehber büyük harf REFINEMASTER", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Bunların hepsinden önce: Refine Master\"", "\"Bunların hepsinden önce: REFINEMASTER\""),
-    ("M111 defter 299 satırı onaysız silinir", "tools/i18n/onaysiz_tr.txt",
-     "\nsrc/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title\t", "\nsrc/sk/ekranlar/rehber/dil/tr.json:SILINDI\t"),
+    ("M111 onaylı rehber 299 satırı deftere geri yazılır", "tools/i18n/onaysiz_tr.txt",
+     "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\n",
+     "# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.\nsrc/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title\t\"Refine Master seviyesi\"\n"),
 ]
 
 

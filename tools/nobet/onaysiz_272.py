@@ -9,6 +9,5 @@ _R = "src/sk/ekranlar/rehber/dil/tr.json:"
 # Onay 23 (DENETIM-TR-ONAY-23-RN-2026-10-15): ek 7 rehber 2 + Blok 283 11 satır ONAY → küme boş.
 # Onay 24 (DENETIM-TR-ONAY-24-RN-2026-10-15): ek 10 item_stats 3 satır ONAY → küme boş.
 # Onay 30 (2026-10-15, DENETIM-TR-ONAY-30-RN-2026-10-15, başka göz): 6 ONAY → silindi; fireTitle DÜZELT «🔥 Fire Master» → kalır (onay 31).
-BEKLENEN_272 = frozenset({
-    "lfa.classic.info.fireTitle",  # Blok 297 + onay 30 DÜZELT #2 (KARAR 105 e · 106): «🔥 Fire Master»
-})
+# Onay 31 (2026-10-15, DENETIM-TR-ONAY-31-RN-2026-10-15, başka göz): fireTitle «🔥 Fire Master» ONAY → küme boş.
+BEKLENEN_272 = frozenset()

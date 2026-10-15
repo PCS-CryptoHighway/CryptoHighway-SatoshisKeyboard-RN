@@ -72,13 +72,9 @@
 # özel adı çeviriyordu, "Mugetsu Master" ikinci addı; anahtar/kod adı MUGETSU_MASTER kalır). Onay başka göz.
 # Onay 30 (2026-10-15, DENETIM-TR-ONAY-30-RN-2026-10-15, başka göz): 6 ONAY (CPS_MASTER.statLabel · ultimateTitle · cpsMasterTitle ·
 # mugetsuTitle · MUGETSU_MASTER.name · APS_MASTER.name) → silindi; #2 fireTitle DÜZELT «🔥 Fire Master» (KARAR 105 e · 106) → defterde kalır (onay 31).
-lfa.classic.info.fireTitle	"🔥 Fire Master"
 # Blok 297 ek (orkestra, Mimari 298 RN-CLASSIC-KATALOG-MIMARI-NOTU §3; KARAR 105 a/e): RN Classic CPS_MASTER = Server APS_MASTER →
 # bilgi başlığı «⚡ APS Master» (yukarıdaki satır güncellendi) + ad anahtarı «APS Master»; lfa.items.CPS_MASTER.name yetim. Onay başka göz.
 # Blok 299 eki (KARAR 105 e; Denetim 33 DENETIM-TR-ONAY-33-IOS-2026-10-15 §E-1; orkestra 571a6c0f): rehber «RefineMaster» → «Refine Master»
 # (iOS 296 sk-ios-ad-296 57e731e9 sözü bayt bayt, tools/dil-ustune.mjs; 5 anahtar / 7 TR geçiş). Onay başka göz (onaysiz_299.py).
-src/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.desc	"Refine Master'ın, eşyanın mevcut seviyesinde ya da üstünde olmalı — +0'dan itibaren. Altındaysa Reforge düğmesi ölü kalır ve istediği seviyeyi söyler. Refine Master, Omegatsu'dan düşer."
-src/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.row.title	"Refine Master seviyesi"
-src/sk/ekranlar/rehber/dil/tr.json:forge.tut.gate.title	"Bunların hepsinden önce: Refine Master"
-src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.refinemaster.desc	"Refine Master'ın, eşyanın mevcut seviyesinde ya da üstünde olmalı — tepede değil, +0'dan itibaren. Yalnız Refine Master'ın kendisi bu kapıdan muaftır. Omegatsu'dan düşer."
-src/sk/ekranlar/rehber/dil/tr.json:tier.tut.rule.refinemaster.title	"Her basamağı Refine Master açar"
+# Onay 31 (2026-10-15, DENETIM-TR-ONAY-31-RN-2026-10-15, başka göz): 6/6 ONAY (fireTitle + 5 rehber «Refine Master») → silindi
+# (onaysiz_272 + onaysiz_299 boş, aynı commit). Defter 0 satır.

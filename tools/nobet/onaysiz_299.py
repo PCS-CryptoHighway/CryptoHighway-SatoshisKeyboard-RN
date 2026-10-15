@@ -4,10 +4,5 @@ uygular). Onay başka göz (KARAR 81 c): satırı defterden silerken bu kümeden
 Biçim `dosya:anahtar` (rehber iOS'tan üretilir).
 """
 _R = "src/sk/ekranlar/rehber/dil/tr.json:"
-BEKLENEN_299 = frozenset({
-    _R + "forge.tut.gate.desc",
-    _R + "forge.tut.gate.row.title",
-    _R + "forge.tut.gate.title",
-    _R + "tier.tut.rule.refinemaster.desc",
-    _R + "tier.tut.rule.refinemaster.title",
-})
+# Onay 31 (2026-10-15, DENETIM-TR-ONAY-31-RN-2026-10-15, başka göz): 5/5 ONAY (iOS 296 57e731e9 bayt bayt) → küme boş.
+BEKLENEN_299 = frozenset()
