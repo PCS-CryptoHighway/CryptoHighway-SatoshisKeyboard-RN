@@ -90,5 +90,4 @@
 # Unrealized/Realized PNL → «Açık PNL» / «Sonuçlanmış PNL» (3). Onay başka göz (onaysiz_320.py).
 # Onay 40 (DENETIM-TR-ONAY-40-RN-2026-10-15, başka göz): 30 ONAY → silindi; #25 capFull.hxp (score → skor, ’ → ') · #26 capReached
 # (Turların → Koşuların) DÜZELT yeni metinle kalır (yazan 320 → onay 41+ başka göz; tools/dil-ustune.mjs üstüne yazar).
-src/sk/ekranlar/defterler/dil/tr.json:dayLedger.day.capFull.hxp	"Koşuların sayılmaya devam ediyor: skor, Sanal $ ve düşüş etkilenmiyor. Yalnız HXP sonraki güne kalıyor; o gün 00:00 UTC'de açılıyor."
-src/sk/ekranlar/sezon/dil/tr.json:highway.earn.capReached	"Sönük satırların bugünkü HXP kotası doldu. Koşuların sayılmaya devam ediyor — skor, Sanal $ ve düşüş etkilenmiyor. HXP yarın yenilenir."
+# Onay 43 (DENETIM-TR-ONAY-43-IOS-RN-2026-10-15, başka göz): 2/2 ONAY (capFull.hxp · capReached) → silindi. Defter 0 satır.

@@ -462,6 +462,14 @@ DOJO_EN = re.compile(r"\b[Dd]ojo\b|\bDOJO\b")  # 110 f: dōjō tek yazım (makro
 DUSUS = re.compile(r"\b[Dd]üşüş|DÜŞÜŞ")
 PNL_320 = {"pnlAnalysis.pnl.unrealizedPnl": "Açık PNL", "pnlAnalysis.pnl.realizedPnl": "Sonuçlanmış PNL",
            "realizeSheet.unrealizedPnl": "Açık PNL"}  # 110 c b-satırları (EN yazımı PNL, K4)
+# Onay 40 A-5/A-6 DÜZELT → onay 43 ONAY (DENETIM-TR-ONAY-43-IOS-RN-2026-10-15): defter boşaldı, onaylı metin burada çivili
+# (tablo değeri bayt bayt; `dil-ustune` parçası iOS/Server inince kapanır, metin değişmez).
+ONAY_320 = {
+    ("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.day.capFull.hxp"):
+        "Koşuların sayılmaya devam ediyor: skor, Sanal $ ve düşüş etkilenmiyor. Yalnız HXP sonraki güne kalıyor; o gün 00:00 UTC'de açılıyor.",
+    ("src/sk/ekranlar/sezon/dil/tr.json", "highway.earn.capReached"):
+        "Sönük satırların bugünkü HXP kotası doldu. Koşuların sayılmaya devam ediyor — skor, Sanal $ ve düşüş etkilenmiyor. HXP yarın yenilenir.",
+}
 _dusus = 0
 for (c, k), v in sorted(tablo.items()):
     if DUSUS.search(v):
@@ -479,6 +487,9 @@ for (c, k), v in sorted(en_tablo.items()):
 for a, beklenen in sorted(PNL_320.items()):
     if _loc_tr.get(a) != beklenen:
         kirmizi.append(f"E7 locales/tr.json: {a} «{_loc_tr.get(a)}» ≠ «{beklenen}» (KARAR 110 c)")
+for (c, k), beklenen in sorted(ONAY_320.items()):
+    if tablo.get((c, k)) != beklenen:
+        kirmizi.append(f"E7 {c}: {k} «{tablo.get((c, k))}» ≠ onay 43 metni (onaylı satır bayt bayt çivili)")
 if _dusus < 29:
     kirmizi.append(f"E7 TR \"düşüş\" ailesi {_dusus} yaprak < 29 — ÖLÇÜLEMEDİ ya da düşüş satırları geri döndü")
 
@@ -529,4 +540,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
              f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} + ad {len(YETIM_AD)} (Reader) · CPS Master 0 → APS Master · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır · RefineMaster 0 + defter 299 {len(BEKLENEN_299)} satır · "
-             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır")
+             f"E7 drop 0 (düşüş {_dusus} yaprak) · Unrealized/Realized/Gerçekleşm… PnL 0 · Açık/Sonuçlanmış PNL {len(PNL_320)} · onay 43 çivi {len(ONAY_320)} · Dōjō kesmesiz 0 · EN dojo 0 · defter 320 {len(BEKLENEN_320)} satır")
