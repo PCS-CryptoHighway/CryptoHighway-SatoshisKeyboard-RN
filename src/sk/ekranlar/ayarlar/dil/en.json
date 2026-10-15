@@ -42,7 +42,7 @@
   "settings.graphics.custom": "CUSTOM — manual overrides active. Pick a preset to reset every control to a tuned profile.",
   "settings.graphics.footer": "Frame rate limit and render scale govern continuously-running ambient layers. One-shot celebrations, UI transitions and gestures are scheduled by the system and always stay responsive.",
   "settings.graphics.fps.30": "Ambient layers capped at 30 fps — maximum battery preservation. One-shot celebration effects and UI transitions are not affected.",
-  "settings.graphics.fps.60": "Continuously-running ambient layers (dojo warp emblem, arena stage, loading canvases) update at most 60 times per second. UI transitions and gestures always follow the system. Solid battery saving on ProMotion panels.",
+  "settings.graphics.fps.60": "Continuously-running ambient layers (dōjō warp emblem, arena stage, loading canvases) update at most 60 times per second. UI transitions and gestures always follow the system. Solid battery saving on ProMotion panels.",
   "settings.graphics.fps.native": "Ambient layers run at the display's native ceiling — up to %d Hz on this panel. The richest motion, the highest energy draw.",
   "settings.graphics.fpsCounter": "FPS Counter",
   "settings.graphics.fpsCounter.detail": "Live frame rate and frame time, top right of the screen. Green = locked to the panel ceiling, amber = 55+ fps, red = over budget. The counter samples twice a second — it costs nothing itself.",

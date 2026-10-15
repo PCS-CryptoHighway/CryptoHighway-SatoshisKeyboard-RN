@@ -77,6 +77,24 @@ export const USTUNE = {
     // KARAR 104 (a) "aynı seviye feda" — iOS 266 02acfae6 sözü, bayt bayt (ek 7). iOS 266 `sk`ye inince KAPANDI → sil.
     'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
     'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
+    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
+    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
+    "lfa.tut.flow.s4.d": { tr: ["drop'ları topla", "düşüşleri topla"] },
+    "lfa.tut.mech.odds.d": { tr: ["iyi drop şansı", "iyi düşüş şansı"] },
+    "lfa.tut.mech.odds.t": { tr: ["Drop Şansını Besler", "Düşüş Şansını Besler"] },
+    "lfa.tut.moves.drops.t": { tr: ["Drop'lar", "Düşüşler"] },
+    "lfa.tut.nav.hub.sub": { tr: ["Streak Protokolü & drop analizi", "Streak Protokolü ve düşüş analizi"] },
+    "lfa.tut.rates.ancient.t": { tr: ["Ancient drop — Ancient item", "Ancient düşüş — Ancient eşya"] },
+    "lfa.tut.rates.basic.t": { tr: ["Basic drop — Gold", "Basic düşüş — Gold"] },
+    "lfa.tut.rates.normal.t": { tr: ["Normal drop — Standard item", "Normal düşüş — Standard eşya"] },
+    "lfa.tut.rates.paragon.t": { tr: ["Paragon drop — Paragon item", "Paragon düşüş — Paragon eşya"] },
+    "lfa.tut.rates.primal.t": { tr: ["Primal drop — Primal Ancient item", "Primal düşüş — Primal Ancient eşya"] },
+    "lfa.tut.rates.title": { tr: ["Drop Oranları", "Düşüş Oranları"] },
+    "onboarding.point.streak.multiplies": { tr: ["zengin Omegatsu drop'u", "zengin Omegatsu düşüşü"] },
+    "streak.tut.anticheat.3": { tr: ["Drop yine ödül verir", "Düşüş yine ödül verir"] },
+    "streak.tut.drop.5": { tr: ["drop kilidi kombodan", "düşüş kilidi kombodan"] },
+    "streak.tut.sec.drop": { tr: ["DROP ÇARPANI", "DÜŞÜŞ ÇARPANI"] },
+    "streak.tut.tips.2": { tr: ["daha zengin drop", "daha zengin düşüş"] },
   },
   salon: {
     'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },
@@ -89,6 +107,8 @@ export const USTUNE = {
     'settings.notif.topic.trade': { tr: ['Trade', 'İşlem'] },
     'notifications.primer.body': { tr: ['Sistem, Pazar, Trade,', 'Sistem, Pazar, İşlem,'] },
     'settings.graphics.preset.d.performance.4': { tr: ['okunurluk takas edilmez', 'okunurluktan ödün verilmez'] },
+    // KARAR 110 f (dōjō tek yazım, EN) — RN Blok 320 (Denetim 316 §F (a)). iOS L1 (Blok 319) `sk`ye inince KAPANDI → sil.
+    'settings.graphics.fps.60': { en: ['(dojo warp emblem', '(dōjō warp emblem'] },
   },
   lonca: {
     // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
@@ -98,11 +118,31 @@ export const USTUNE = {
   },
   magaza: {
     'subs.p1xRule': { tr: ["scroll ve item'lar takas görür.", 'scroll ve eşyalar el değiştirir.'] },
+    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
+    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
+    "guide.drop.title": { tr: ["DROP SİSTEMİ", "DÜŞÜŞ SİSTEMİ"] },
+    "purchase.drop.title": { tr: ["LASER FOCUS AGAIN DROP ORANLARI", "LASER FOCUS AGAIN DÜŞÜŞ ORANLARI"] },
   },
   defterler: {
     // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
     // iOS 224 tabanında hâlâ «kurban»; 266 «eşit seviyeli bir feda» yazar → o hâlde ÇAPA KAYBOLDU (yeniden ölç), onay 17 inince KAPANDI → sil.
     'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'aynı seviye bir feda ve'] },
+    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
+    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
+    "dayLedger.day.capFull.hxp": { tr: ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"] },
+  },
+  // KARAR 110 b (drop = düşüş) — RN Blok 320 (Denetim 316 §B (b), metin bayt bayt). iOS L1 (Blok 319) `sk`ye inince KAPANDI → sil.
+  ilerleme: {
+    "streak.drop.title": { tr: ["DROP ORANI — TABAN", "DÜŞÜŞ ORANI — TABAN"] },
+    "streak.how.body": { tr: ["daha iyi drop.", "daha iyi düşüş."] },
+    "streak.tut.anticheat.3": { tr: ["Drop yine ödül verir", "Düşüş yine ödül verir"] },
+    "streak.tut.drop.5": { tr: ["drop kilidi kombodan", "düşüş kilidi kombodan"] },
+    "streak.tut.sec.drop": { tr: ["DROP ÇARPANI", "DÜŞÜŞ ÇARPANI"] },
+    "streak.tut.tips.2": { tr: ["daha zengin drop", "daha zengin düşüş"] },
+  },
+  sezon: {
+    "highway.earn.capReached": { tr: ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"] },
+    "highway.earn.drop": { tr: ["LFA drop", "LFA düşüşü"] },
   },
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.

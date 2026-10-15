@@ -146,9 +146,10 @@ AYNA_ITEM = {(_MAG, k) for k in (
     "subs.pro.desc", "subs.pro.em2", "subs.pro.fp2", "subs.pro.ok1",
     "subs.ultimate.desc", "subs.ultimate.em2", "subs.ultimate.fp2")} \
     | {(_LON, k) for k in ("orders.mine.confirm.sell", "orders.mine.empty.body", "orders.mine.locks.item")} \
-    | {(_REH, k) for k in ("lfa.tut.moves.drops.d", "lfa.tut.rates.normal.t", "lfa.tut.rates.paragon.t",
-                           "lfa.tut.rates.ancient.t", "lfa.tut.rates.primal.t", "lfa.tut.virtual.value.d",
+    | {(_REH, k) for k in ("lfa.tut.moves.drops.d", "lfa.tut.virtual.value.d",
                            "subsTut.compliance.body")}
+# Blok 320 (KARAR 110 b · 94): rehber `lfa.tut.rates.{normal,paragon,ancient,primal}.t` düşüş satırında item → eşya
+# (Denetim 316 §B (b) bayt bayt, `dil-ustune`) → ayna istisnasından çıktı.
 HUKUKI_ITEM = {(_TR, "termsOfUse.sections[1].content")}
 HUKUKI_OGE = {(_TR, "termsOfUse.sections[1].content")}  # onay 19 D-1 ğ deseni hukuki metne değdi; karar Reader
 NOT_ITEM = {(_CH, "kaynak")}  # dosyanın köken notu (editör sözü, oyuncuya çizilmez; denetim §A-1 Server ikizi)

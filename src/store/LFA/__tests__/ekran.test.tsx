@@ -236,7 +236,7 @@ describe('kutlama ve sonuç yalnız sunucunun sayısıyla, sanal $ (KARAR 52 g)'
     });
     expect(mockAc.mock.calls[1][1]).toMatchObject({
       title: '🌙 OMEGATSU',
-      message: 'Skor 99 · Zirve APS 7\nDrop: Fire (Basic)\nSıralamaya sayılmadı.',
+      message: 'Skor 99 · Zirve APS 7\nDüşüş: Fire (Basic)\nSıralamaya sayılmadı.', // KARAR 110 b (Blok 320)
     });
     expect(JSON.stringify(mockAc.mock.calls)).not.toMatch(/P1X/);
   });

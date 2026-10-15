@@ -1017,7 +1017,7 @@
         "idleTitle": "⏱ Zincir pencereleri",
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Sunucu aynı saati tutar; geç basış yalnızca yok sayılır.",
         "onegetsuTitle": "🌙 Omegatsu Fazı",
-        "onegetsuBody": "⚡ Ultimate'ten hemen sonra 🌙 göstergesi yanar. Ona basınca 3,7 saniyelik Omegatsu fazı başlar: olabildiğince hızlı dokun — her dokunuş sunucuya gider; koşuyu puanlayan, zirve APS'ini ölçen ve drop'unu çeken sunucudur. Sonuç faz bitince görünür.",
+        "onegetsuBody": "⚡ Ultimate'ten hemen sonra 🌙 göstergesi yanar. Ona basınca 3,7 saniyelik Omegatsu fazı başlar: olabildiğince hızlı dokun — her dokunuş sunucuya gider; koşuyu puanlayan, zirve APS'ini ölçen ve düşüşünü çeken sunucudur. Sonuç faz bitince görünür.",
         "storeTitle": "📊 Sunucuda yaşar",
         "storeBody": "Bu ekran, canlı bağlantı üstünden sunucunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve LFA Classic sayfasında da aynı görünür."
       },
@@ -1169,7 +1169,7 @@
     "omegatsu": {
       "resultTitle": "🌙 OMEGATSU",
       "score": "Skor {{score}} · Zirve APS {{aps}}",
-      "drop": "Drop: {{item}} ({{tier}})",
+      "drop": "Düşüş: {{item}} ({{tier}})",
       "notRanked": "Sıralamaya sayılmadı."
     }
   },
@@ -1456,8 +1456,8 @@
     "pnl": {
       "balance": "Bakiye",
       "totalPnl": "Toplam PNL",
-      "unrealizedPnl": "Unrealized PNL",
-      "realizedPnl": "Realized PNL"
+      "unrealizedPnl": "Açık PNL",
+      "realizedPnl": "Sonuçlanmış PNL"
     }
   },
   "item_stats": {
@@ -1691,7 +1691,7 @@
   "realizeSheet": {
     "title": "Tüm Pozisyonları Kapat",
     "openPositions": "Açık Pozisyonlar",
-    "unrealizedPnl": "Unrealized PNL",
+    "unrealizedPnl": "Açık PNL",
     "explanationOne": "Bu işlem, güncel piyasa fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
     "explanationOther": "Bu işlem, güncel piyasa fiyatlarından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr ya da zararın cüzdan bakiyene yansır.",
     "confirm": "Evet, Tümünü Kapat"
