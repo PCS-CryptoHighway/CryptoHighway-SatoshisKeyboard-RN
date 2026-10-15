@@ -11,6 +11,9 @@ M10 SK ⓘ içeriğine item girer (icerik-tr): öldü (nobet=1)
 M11 öge döner (Caravan arama): öldü (nobet=1)
 M12 'trade yap' döner (karşılama): öldü (nobet=1)
 M13 'Teklif işlem' döner (teklif başarı): öldü (nobet=1)
+M14 'BID' döner (satış geçmişi boş hâli): öldü (nobet=1)
+M15 üç nokta döner (yükleniyor): öldü (nobet=1)
+M16 Bid/Ask istisnası bayat (etiket değişti, liste kalmış): öldü (nobet=1)
 
-TUTTU 13/13 · geçersiz 0
+TUTTU 16/16 · geçersiz 0
 ağaç: temiz
