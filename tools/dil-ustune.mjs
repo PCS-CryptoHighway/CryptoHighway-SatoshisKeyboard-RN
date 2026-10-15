@@ -17,6 +17,28 @@
  */
 
 export const USTUNE = {
+  // KARAR 96 (sacrifice = feda) · 95 ek (trade → "al ve sat") — RN Blok 255 (denetim Blok 250
+  // DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §B · §C metni, bayt bayt). iOS kurban dilimi (250 §L (4)) ve
+  // 255'in bulduğu iOS ikizleri (`identity.piecesHeld` Localizable.stringsdict · `proving.correction.rate`
+  // Proving.stringsdict) `sk`ye inince her satır KAPANDI diye kırmızıya düşer → sil.
+  rehber: {
+    'forge.tut.fail.burned.title': { tr: ['Kurban ve', 'Feda ve'] },
+    'forge.tut.hero.desc': { tr: ['Aynı seviye kurban ve', 'Aynı seviye feda ve'] },
+    'forge.tut.path.math.desc': { tr: ['aynı seviye kurban,', 'aynı seviye feda,'] },
+    'forge.tut.rate.sacrifice.title': { tr: ['Aynı seviye kurban', 'Aynı seviye feda'] },
+    'forge.tut.rate.sacrifice.desc': { tr: ['Tier tabanı kurban kabul', 'Tier tabanı feda kabul'] },
+    'tier.tut.ancient.desc': { tr: ['Aynı seviye kurbanı +50', 'Aynı seviye feda +50'] },
+    'tier.tut.rule.ancient.desc': {
+      tr: ['Tier tabanı kurban yeter; aynı seviye kurbanı +50', 'Tier tabanı feda yeter; aynı seviye feda +50'],
+    },
+    'subsTut.premium.note': { tr: ['kurban etmek', 'feda etmek'] },
+  },
+  salon: {
+    'identity.piecesHeld': { tr: ["Terminal'de takas et.", "Terminal'de al ve sat."] },
+  },
+  defterler: {
+    'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'eşit seviyeli bir feda ve'] },
+  },
   // KAPANDI 10-08, iOS 59799879: rehber (onboarding.s1.position · streak.tut.streak.1) ·
   // ilerleme (6) · defterler (4) · kabuk (2) · uyanis (1) · sefer (3) — iOS kararları uyguladı.
   // KARAR 59 n (RN-tr-pano 10-08): çekmece BOARDS → TABLOLAR — KAPANDI: iOS b6 7ffed752 (tur 15) +

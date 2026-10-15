@@ -523,13 +523,13 @@
   "caravan": {
     "header": {
       "title": "Kervan",
-      "subtitle": "Bakiyeni yükle veya sınırlı süreli ürünleri kaçırma."
+      "subtitle": "Bakiyeni yükle ya da sınırlı süreli eşyaları kaçırma."
     },
     "tab": {
       "premium": "Premium",
       "gold": "GOLD",
       "usd": "SANAL $",
-      "items": "Ürünler"
+      "items": "Eşyalar"
     },
     "item": {
       "buy": "Satın Al",
@@ -552,7 +552,7 @@
       "remaining": "bugün {{remaining}} hak kaldı",
       "capReached": "Yarın yeniden gel"
     },
-    "empty": "Şu anda mevcut ürün bulunmuyor.",
+    "empty": "Şu an eşya yok.",
     "iapNotReady": "Mağaza bağlantısı kuruluyor. Satın almalar kısa süre içinde aktif olacak.",
     "searchItems": "Öge ara..."
   },
@@ -840,7 +840,7 @@
     "modules": {
       "cryptoHighway": "Yollar döşeniyor! Senin için yüksek hızlı, merkeziyetsiz bir trade deneyimi inşa ediyoruz. Geleceğin otoyoluna çıkmaya hazır ol.",
       "fightArena": "Arena zafere hazırlanıyor! Kılıçlarını bile, kalkanlarını hazırla. Şampiyonların nihai savaş alanı inşa ediliyor.",
-      "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazarda takas et."
+      "nfts": "Galeri hazırlanıyor. Eşsiz dijital varlıkları topla ve yakında açılacak pazarda al ve sat."
     },
     "defaultSubtitle": "CryptoHighway deneyimini senin için hazırlıyoruz. Bu özellik çok yakında kullanıma açılacak.\n Sabrın için teşekkürler!"
   },
@@ -1011,9 +1011,9 @@
         "clickTitle": "👆 Tıklama (Click)",
         "clickBody": "Ortadaki dairesel butona her dokunduğunda sunucuya bir Normal eylemi gider ve kombon 1 artar. Kombo sunucuda yaşar; bu ekran onu aynalar.",
         "claimTitle": "⚡ Ultimate",
-        "claimBody": "Bir dokunuştan sonraki 1,9 saniye içinde soldaki ⚡ butonuna bas: sunucu biriken kombonu tüketir ve sanal $ olarak cüzdanına yazar — hesabı sunucu yapar, bu cihaz asla yapmaz. Ultimate Master item'ı equip edilmişse sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Ultimate sonrası kombo sıfırlanır.",
+        "claimBody": "Bir dokunuştan sonraki 1,9 saniye içinde soldaki ⚡ butonuna bas: sunucu biriken kombonu tüketir ve sanal $ olarak cüzdanına yazar — hesabı sunucu yapar, bu cihaz asla yapmaz. Ultimate Master eşyası kuşanılıysa sanal $ çarpılmaz; üstüne aynı yüzdeyle Gold bonusu ödenir (günde en çok 1.000 Gold). Ultimate sonrası kombo sıfırlanır.",
         "cpsTitle": "🔥 CPS (saniye başına kombo)",
-        "cpsBody": "Fire item'ı equip edilmişse sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığın 100 saniye dokunuş olmazsa söner. Buradaki CPS o büyümenin ölçümüdür, ödül değil.",
+        "cpsBody": "Fire eşyası kuşanılıysa sunucu dokundukça fire yığını biriktirir ve komboyu otomatik ekler — dokunmasan bile kombo büyümeye devam eder. Yığın 100 saniye dokunuş olmazsa söner. Buradaki CPS o büyümenin ölçümüdür, ödül değil.",
         "idleTitle": "⏱ Zincir pencereleri",
         "idleBody": "Her dokunuş ⚡ Ultimate için 1,9 saniyelik bir pencere açar; her Ultimate 🌙 Omegatsu için 1,9 saniyelik bir pencere açar. Sunucu aynı saati tutar; geç basış yalnızca yok sayılır.",
         "onegetsuTitle": "🌙 Omegatsu Fazı",
@@ -1029,11 +1029,11 @@
       "info": {
         "title": "📖 LFA Classic — Nasıl Oynanır?",
         "goalTitle": "🎯 Amaç",
-        "goalBody": "LFA Classic, item slotları ve istatistikleriyle aynı sunucu-güdümlü LFA oyunudur. Kombo biriktir, itemlerini equip et, istatistiklerini izle ve komboyu ⚡ Ultimate ile tüket — ödülü sunucu sanal $ olarak öder.",
+        "goalBody": "LFA Classic, eşya yuvaları ve istatistikleriyle aynı sunucu güdümlü LFA oyunudur. Kombo biriktir, eşyalarını kuşan, istatistiklerini izle ve komboyu ⚡ Ultimate ile tüket — ödülü sunucu sanal $ olarak öder.",
         "statsTitle": "📊 Stats Card — KOMBO / CPS / CPC",
         "statsBody": "KOMBO: Sunucudaki güncel kombon. Her dokunuşta ve Fire yığınıyla otomatik artar.\n\nCPS: Son 10 saniyelik pencerede ölçülen saniye başına kombo artışı.\n\nCPC: Aynı pencerede ölçülen dokunuş başına kombo. İkisi de sunucu kombosunun ölçümüdür, ödül değil.",
-        "slotsTitle": "🎒 Item Slotları (3 Slot)",
-        "slotsBody": "Üst kısımda 3 slot mevcut. Backend'den sahip olduğun itemleri equip edebilirsin. Bir slottaki iteme tıklayarak unequip yapabilirsin.",
+        "slotsTitle": "🎒 Eşya Yuvaları (3 Yuva)",
+        "slotsBody": "Üstte 3 yuva var. Sahip olduğun eşyaları kuşanabilirsin. Yuvadaki eşyaya dokunarak çıkarırsın.",
         "fireTitle": "🔥 Fire (ITM_104)",
         "fireBody": "Sunucu dokundukça fire yığını biriktirir (saniyede 10 eylem = 1 yığın) ve komboyu otomatik ekler. Level arttıkça daha fazla ekler. Yığın 100 saniye dokunuş olmazsa söner.",
         "ultimateTitle": "👑 Ultimate Master (ITM_105)",
@@ -1050,7 +1050,7 @@
         "storeBody": "Bu deneyim LFAStore (Zustand) kullanır: canlı WebSocket üstünden sunucunun LFA durumunun aynasıdır. Cihazda hiçbir şey saklanmaz — kombo sunucuda yaşar ve Activity kartında da aynı görünür."
       },
       "secondsShort": "{{n}}sn",
-      "itemsTitle": "LFA Item'ları"
+      "itemsTitle": "LFA Eşyaları"
     },
     "laser": {
       "info": {
@@ -1067,12 +1067,12 @@
         "cptLasersTitle": "CPT Lazerleri (Tıklama):",
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
         "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" butonuna 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucunun LFA Ultimate ödülünden gelir.",
-        "loadoutTitle": "🎒 LOADOUT — Item Slotları",
-        "loadoutBody": "3 adet item slotu mevcut. Backend'den gelen itemleri equip edebilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.",
+        "loadoutTitle": "🎒 LOADOUT — Eşya Yuvaları",
+        "loadoutBody": "3 eşya yuvası var. Sunucudan gelen eşyaları kuşanabilirsin:\n\n🔵 Momentum Lens: Her 10 manuel komboda +1 CPS bonus. 60 saniye etkileşim olmazsa bonus sıfırlanır.\n\n🟣 Prism Refractor: Tüm lazer verimliliğini 1,5x artırır (CPS ve CPT).\n\n🔴 Critical Overdrive: %5 şansla tıklama 10x critical hit yapar.",
         "offlineTitle": "💾 Offline Kazanç",
         "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat offline kazanç birikir. Uygulamayı açtığında offline kombo otomatik olarak eklenir. Momentum bonus offline sırasında çalışmaz.",
         "storeTitle": "📊 Store: LFA3Store (LFAGameStore)",
-        "storeBody": "Bu deneyim LFA3Store (Zustand + persist) kullanır. AsyncStorage'a kaydedilir — uygulama kapatılsa bile kombo, lazerler ve itemler korunur. LFA Mini ve LFA Classic ile FARKLI store kullanır, state'ler bağımsızdır."
+        "storeBody": "Bu deneyim LFA3Store (Zustand + persist) kullanır. AsyncStorage'a kaydedilir — uygulama kapatılsa bile kombo, lazerler ve eşyalar korunur. LFA Mini ve LFA Classic ile FARKLI store kullanır, state'ler bağımsızdır."
       },
       "title": "LFA Laser Game"
     },
@@ -1101,9 +1101,9 @@
       "slotN": "SLOT {{n}}",
       "off": "KAPALI",
       "equippedCount": "Kuşanılan: {{count}}/3 slot",
-      "loadingItems": "Item'lar yükleniyor...",
-      "noItems": "LFA item'ı bulunamadı",
-      "noItemsHint": "Burada kuşanmak için mağazadan item satın al",
+      "loadingItems": "Eşyalar yükleniyor…",
+      "noItems": "LFA eşyası bulunamadı",
+      "noItemsHint": "Burada kuşanmak için mağazadan eşya al",
       "equipped": "KUŞANILAN",
       "available": "MEVCUT",
       "close": "KAPAT"
@@ -1146,10 +1146,10 @@
       "badgeTitle": "LFA Rozeti",
       "defaultBadgeName": "Ultimate Master Paragon",
       "setCompleteDescription": "Set tamamlandı! Pasif etki aktif.",
-      "equippedItems": "Kuşanılan Item'lar",
+      "equippedItems": "Kuşanılan Eşyalar",
       "tapToEquip": "Kuşanmak için dokun",
-      "setItems": "Set Item'ları",
-      "notOwnedDescription": "Bu iteme sahip değilsin.",
+      "setItems": "Set Eşyaları",
+      "notOwnedDescription": "Bu eşyaya sahip değilsin.",
       "none": "Yok"
     },
     "floating": {
@@ -1188,8 +1188,8 @@
     "hide": "Gizle",
     "show": "Göster",
     "itemCount": "{{count}} adet",
-    "ownedItems": "Ögelerin",
-    "noItems": "Henüz item yok",
+    "ownedItems": "Eşyaların",
+    "noItems": "Henüz eşya yok",
     "barbell": {
       "notActive": "Barbell Strategy aktif değil",
       "disableConfirm": "Barbell Strategy'yi kapatmak açık market pozisyonlarını otomatik kapatacak. Devam etmek istiyor musun?",

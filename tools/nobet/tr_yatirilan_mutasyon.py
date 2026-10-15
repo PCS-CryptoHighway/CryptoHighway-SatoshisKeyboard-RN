@@ -69,7 +69,7 @@ M = [
     ("M19 EN konu adı MarketPlace yazımı", "KIRMIZI", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MarketPlace"'),
     ("M24 Android TR primer geri MarketPlace", "KIRMIZI", AN, "Sistem, Pazar, Trade", "Sistem, MarketPlace, Trade"),
     ("M25 Android EN primer geri MarketPlace", "KIRMIZI", AN, "System, Marketplace, Trade", "System, MarketPlace, Trade"),
-    ("M26 1.3 kilit ekranı pazar yeri", "KIRMIZI", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazar yerinde takas et."),
+    ("M26 1.3 kilit ekranı pazar yeri", "KIRMIZI", LO, "yakında açılacak pazarda al ve sat.", "yakında açılacak pazar yerinde al ve sat."),
     ("M27 ⓘ istisnasız sayfada pazar yeri", "KIRMIZI", LF, "Seans ortak bakiyenden $1.000 yatırır.", "Seans ortak bakiyenden $1.000 yatırır; ödül pazar yerinde."),
     ("M28 ⓘ craft geri pazar yeri (Blok 108: istisna kapandı)", "KIRMIZI", CR, "Paragon sonrası reforge, pazar, KEYS", "Paragon sonrası reforge, pazar yeri, KEYS"),
     ("M30 ⓘ transparency geri pazar yeri", "KIRMIZI", TP, "ayrıca pazar komisyonları", "ayrıca pazar yeri komisyonları"),
@@ -85,7 +85,7 @@ M = [
     # kontroller
     ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE)", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MARKETPLACE"'),
     ("K5 KONTROL: blurb.cosmetic tuş kapağı der (77 b)", "YESIL", PK, "Klavye görünümleri, animasyonlar", "Tuş kapakları, animasyonlar"),
-    ("K4 KONTROL: TR pazar sözü serbest (pazar → pazarlar)", "YESIL", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazarlarda takas et."),
+    ("K4 KONTROL: TR pazar sözü serbest (pazar → pazarlar)", "YESIL", LO, "yakında açılacak pazarda al ve sat.", "yakında açılacak pazarlarda al ve sat."),
     ("K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır", "YESIL", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapak cam."'),
     ("K3 KONTROL: tuş kapağı biçimi serbest", "YESIL", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan tuşlara bas; tuş kapağı kozmetiktir."),
 ]
