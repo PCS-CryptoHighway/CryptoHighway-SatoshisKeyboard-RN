@@ -102,7 +102,7 @@
   },
   "forgotPassword": {
     "title": "Forgot Password",
-    "subtitle": "Don’t worry! It happens. Please enter the email associated with your account.",
+    "subtitle": "Don't worry! It happens. Please enter the email associated with your account.",
     "label": "Email",
     "button": "Send Code",
     "footer": {
@@ -115,7 +115,7 @@
     },
     "sheet": {
       "title": "Check your email",
-      "subtitle": "We’ve sent a password reset link to"
+      "subtitle": "We've sent a password reset link to"
     }
   },
   "forgotPasswordFlow": {
@@ -190,7 +190,7 @@
   },
   "verifyOtp": {
     "title": "Please check your email",
-    "subtitle": "We’ve sent a code to ",
+    "subtitle": "We've sent a code to ",
     "resend": "Resend",
     "resendText": "Didn't get a code? ",
     "resendedText": "Send code again",

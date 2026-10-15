@@ -265,7 +265,7 @@
   "registration": {
     "email": {
       "header": "Yeni hesap oluşturun",
-      "subtitle": "CryptoHighway’da yeni hesabınızı oluşturun.",
+      "subtitle": "CryptoHighway'da yeni hesabınızı oluşturun.",
       "placeholder": "E-posta adresiniz",
       "button": "Devam Et",
       "footer": {
