@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -212,6 +212,17 @@ M = [
      "kotası doldu. Koşuların sayılmaya", "kotası doldu. Turların sayılmaya"),
     ("M127 capFull.hxp tabloda «score»a döner (onay 40 A-5)", "src/sk/ekranlar/defterler/dil/tr.json",
      "ediyor: skor, Sanal $", "ediyor: score, Sanal $"),
+    # Blok 334 · E8 (KARAR 110 c realize = sonuçlanmış · 104; onay 40 D-3): «gerçekleş» yalnız adlı istisnada.
+    ("M128 realize açıklaması «Gerçekleşen kâr»a döner", LO,
+     "fiyatından tüm {{count}} açık pozisyonu kapatır. Sonuçlanmış kâr", "fiyatından tüm {{count}} açık pozisyonu kapatır. Gerçekleşen kâr"),
+    ("M129 piyasa tablosu «GERÇEKLEŞEN İŞLEM»e döner", "src/sk/piyasa/dil/tr.json",
+     "BUGÜN SONUÇLANMIŞ İŞLEM YOK", "BUGÜN GERÇEKLEŞEN İŞLEM YOK"),
+    ("M130 defter dışı yaprağa «gerçekleşen kâr» girer", LO, "\"Henüz eşya yok\"", "\"Henüz gerçekleşen kâr yok\""),
+    ("M131 emir dolumu istisnası bayatlar (söz gitti, satır kaldı)", LO, "Emrin tamamı gerçekleşti", "Emrin tamamı doldu"),
+    ("M132 defter 334 satırı kümeye yazılmadan durur", "tools/nobet/onaysiz_334.py",
+     "    \"realizeSheet.explanationOther\",\n", ""),
+    ("M133 realize eylemi «gerçekleştir» olarak girer (KARAR 104 eylem = kapat)", LO,
+     "fiyatlarından tüm {{count}} açık pozisyonu kapatır.", "fiyatlarından tüm {{count}} açık pozisyonu gerçekleştirir."),
 ]
 
 

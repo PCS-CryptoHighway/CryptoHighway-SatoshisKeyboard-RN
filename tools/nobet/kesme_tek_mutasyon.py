@@ -29,6 +29,9 @@ M = [
     # Onay 40 A-5: capFull.hxp ISTISNA satırı silindi (dil-ustune düz ' yazar) → kıvrık geri gelirse kırmızı.
     ("M7 capFull.hxp kıvrık ’ geri gelir (istisna kapandı)", "src/sk/ekranlar/defterler/dil/tr.json",
      "00:00 UTC'de açılıyor.", "00:00 UTC’de açılıyor."),
+    # Blok 334 (onay 42 §C d): sefer.empty ISTISNA satırı silindi (dil-ustune düz ' yazar; Server 2bd2c66a) → kıvrık geri gelirse kırmızı.
+    ("M8 sefer.empty kıvrık ’ geri gelir (istisna kapandı)", "src/sk/ekranlar/sefer/dil/tr.json",
+     "alır: LFA'da düşen", "alır: LFA’da düşen"),
 ]
 
 
