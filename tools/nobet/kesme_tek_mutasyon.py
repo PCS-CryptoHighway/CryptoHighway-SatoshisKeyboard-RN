@@ -23,8 +23,8 @@ M = [
     ("M5 kaynak-aynası istisnası iOS'tan ayrı düzeldi", "src/sk/ekranlar/defterler/dil/en.json",
      "Turns at the season’s end date.", "Turns at the season's end date."),
     ("M6 istisna satırı başka anahtarı örter", "tools/nobet/kesme_tek.py",
-     '("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty", "K", "tr.lproj/Sefer.strings"),',
-     '("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty", "K", "tr.lproj/Sefer.strings"),\n'
+     '("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.clock.week", "K", "tr.lproj/DayLedger.strings"),',
+     '("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.clock.week", "K", "tr.lproj/DayLedger.strings"),\n'
      '    ("src/localization/locales/en.json", "forgotPassword.subtitle", "H", None),'),
     # Onay 40 A-5: capFull.hxp ISTISNA satırı silindi (dil-ustune düz ' yazar) → kıvrık geri gelirse kırmızı.
     ("M7 capFull.hxp kıvrık ’ geri gelir (istisna kapandı)", "src/sk/ekranlar/defterler/dil/tr.json",
