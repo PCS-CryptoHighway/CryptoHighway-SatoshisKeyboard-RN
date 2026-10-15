@@ -51,6 +51,18 @@ denetim DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §A · §B · §C · §L).
      Ek 11 (onay 24 §D-2 · orkestra KARARI, KARAR 57; iOS onaylı `stat.*` 2/2 + Reforge ekranı 3/3 «… Tavanı»): stat "Limit"
      rolü tek TR söz **Tavanı** — TR stat etiketlerinde (`item_stats.*` · `lfa.items.*.statLabel`) "Limit/Limiti" 0. Dar
      istisna adıyla: ölü `item_stats.cps_limit` (Server'da 0, çizim 0; silme Reader) — söz kalkınca BAYAT, anahtar gidince VAKUM.
+     Ek 13 (Blok 297 · KARAR 105 L2; Denetim 287 DENETIM-ESYA-AD-2026-10-15 §A · §B · §D · §L): eşya adının tek kaynağı
+     Server kataloğu (`Item.name`); istemci ad ÜRETMEZ, `name ?? itemCode`.
+       (a) EN + TR katalog değerlerinde "Mugetsu Master" / "Karanlık Usta" 0; `lfa.items.MUGETSU_MASTER.name` EN = TR =
+           «Omegatsu Master» (anahtar/kod adı KALIR). (b) EN + TR değerde eşya kodu `ITM_\\d+` 0; LFA Classic bilgi kartının
+           dört başlığı kod parantezsiz, EN = TR (`BILGI_BASLIK`). (e) EN + TR değerde "Atack" 0.
+       (c) koddan ad üretimi 0: `src/**/*.{ts,tsx}` (test dışı) `split('_')` 0 · istemci ad tablosu (`'OmegatsuMaster'` …
+           dize sabiti) 0 · üç ad işlevinin gövdesinde (`kurallar.esyaAdi` · `rozetPasif.esyaAdi` · `ekipman.setEsyaAdi`)
+           harf oyunu (`toUpperCase/toLowerCase/charAt/split/replace`) 0; işlev yoksa VAKUM.
+       (f) yetim liste: RN `item_stats` − Server `translationKey` kümesi = `YETIM_STAT` (adıyla; silme Reader). Yeni yetim
+           kırmızı; listedeki anahtar gider ya da Server'a girerse VAKUM/BAYAT kırmızı.
+       Mağaza aynası: `sunucu-aynasi/sunucu.json` `paketSatiri` + `kurucuPaketSatiri` ∋ `name` (Server 290 add-only) ve
+       `sozlesme.ts` `OKUNAN_ALANLAR.paketSatiri` ∋ `name` (istemci okuduğunu sözleşmeye yazar).
   E4 KARAR 81 (c): Blok 255 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt bayt;
      beklenen küme `onaysiz_255.py`.
   Sayım 0 ise ÖLÇÜLEMEDİ = kırmızı.
@@ -340,6 +352,67 @@ for k in sorted(LIMIT_OLU):
         kirmizi.append(f"istisna BAYAT (ölü stat Limit; söz artık yok, listeden çıkar): {k}")
 if len(_stat_tr) < 10:
     kirmizi.append(f"E6 TR stat etiketi {len(_stat_tr)} < 10 — ÖLÇÜLEMEDİ")
+# Ek 13 (Blok 297 · KARAR 105 L2): eşya adı tek kaynak Server kataloğu; istemci ad üretmez
+MUGETSU_ESYA = re.compile(r"mugetsu master|karanlık usta|KARANLIK USTA", re.I)
+ITM_KOD = re.compile(r"\bITM_\d+")
+ATACK = re.compile(r"\batack", re.I)
+_OMEGATSU = "Omegatsu Master"
+BILGI_BASLIK = {  # LFA Classic bilgi kartı (`LFAScreen` info) — kod parantezi düşer, EN = TR (KARAR 105 a · b)
+    "lfa.classic.info.fireTitle": "🔥 Fire",
+    "lfa.classic.info.ultimateTitle": "👑 Ultimate Master",
+    "lfa.classic.info.cpsMasterTitle": "⚡ CPS Master",
+    "lfa.classic.info.mugetsuTitle": f"🌙 {_OMEGATSU}",
+    "lfa.items.MUGETSU_MASTER.name": _OMEGATSU,
+}
+for etiket, tb in (("", tablo), ("EN ", en_tablo)):
+    for (c, k), v in sorted(tb.items()):
+        for desen, ad, ne in ((MUGETSU_ESYA, "Mugetsu Master/Karanlık Usta", "KARAR 105 a → «Omegatsu Master»"),
+                              (ITM_KOD, "ITM_", "KARAR 105 b → eşya kodu oyuncu metninde 0"),
+                              (ATACK, "Atack", "KARAR 105 e → kod yazım hatası oyuncuya 0")):
+            h = desen.search(v)
+            if h:
+                kirmizi.append(f"E6 {etiket}{c.replace('tr', 'en') if etiket else c}: {k} \"{ad}\" «{h.group(0)}» ({ne})")
+for a, beklenen in sorted(BILGI_BASLIK.items()):
+    for dil, tb in (("en", _loc_en), ("tr", _loc_tr)):
+        if tb.get(a) != beklenen:
+            kirmizi.append(f"E6 locales/{dil}.json: {a} «{tb.get(a)}» ≠ «{beklenen}» (KARAR 105 a/b; EN = TR)")
+AD_URET = re.compile(r"""\.split\(\s*['"]_['"]\s*\)""")
+AD_TABLOSU = re.compile(r"""['"](?:APS|Aps|Atack|Attack|Fire|Omegatsu|Ultimate|Refine)Master['"]""")
+HARF_OYUNU = re.compile(r"toUpperCase|toLowerCase|charAt|\.split\(|\.replace\(|capitaliz", re.I)
+AD_ISLEVLERI = (("src/sk/ekranlar/magaza/kurallar.ts", "esyaAdi"), ("src/sk/lfa/rozetPasif.ts", "esyaAdi"),
+                ("src/sk/ekranlar/aktivite/ekipman.ts", "setEsyaAdi"))
+_ts = [p for p in glob.glob(os.path.join(KOK, "src/**/*.ts"), recursive=True) + _tsx
+       if "__tests__" not in p and not p.endswith(".d.ts")]
+for p in sorted(set(_ts)):
+    with open(p, encoding="utf-8") as f:
+        for n, satir in enumerate(f, 1):
+            for desen, ne in ((AD_URET, "koddan ad üretimi `split('_')`"), (AD_TABLOSU, "istemci eşya ad tablosu")):
+                if desen.search(satir):
+                    kirmizi.append(f"E6 {os.path.relpath(p, KOK)}:{n} {ne} (KARAR 105: ad sunucudan, `name ?? itemCode`)")
+for dosya, islev in AD_ISLEVLERI:
+    with open(os.path.join(KOK, dosya), encoding="utf-8") as f:
+        _m = re.search(rf"^export const {islev} =(.*?)(?=^\S)", f.read() + "\n.", re.S | re.M)
+    if not _m:
+        kirmizi.append(f"E6 {dosya}: `{islev}` yok (VAKUM — ad işlevi taşındıysa listeyi güncelle)")
+    elif HARF_OYUNU.search(_m.group(1)):
+        kirmizi.append(f"E6 {dosya}: `{islev}` gövdesinde harf oyunu «{HARF_OYUNU.search(_m.group(1)).group(0)}» (KARAR 105: koddan ad üretilmez)")
+YETIM_STAT = {"mugetsu_multiplier", "cps_limit"}  # KARAR 105 f: Server'da karşılığı yok; silme Reader (DENETIM-ESYA-AD §D)
+if len(_sv_anahtar) >= 8:
+    _yetim = _ist_en - _sv_anahtar
+    for a in sorted(_yetim - YETIM_STAT):
+        kirmizi.append(f"E6 locales: item_stats.{a} Server translationKey kümesinde yok — yeni yetim (KARAR 105 f)")
+    for a in sorted(YETIM_STAT - _yetim):
+        kirmizi.append(f"istisna VAKUM/BAYAT (yetim item_stats.{a} artık yetim değil ya da silindi; YETIM_STAT'tan çıkar)")
+_AYNA = "src/sk/ekranlar/magaza/sunucu-aynasi/sunucu.json"
+with open(os.path.join(KOK, _AYNA), encoding="utf-8") as f:
+    _ayna = json.load(f)
+for alan in ("paketSatiri", "kurucuPaketSatiri"):
+    if "name" not in (_ayna.get(alan) or []):
+        kirmizi.append(f"E6 {_AYNA}: {alan} «{_ayna.get(alan)}» ∌ name (Server 290 add-only; `uret.mjs --server <Server-ad-290>`)")
+with open(os.path.join(KOK, "src/sk/ekranlar/magaza/sozlesme.ts"), encoding="utf-8") as f:
+    _okunan = re.search(r"paketSatiri:\s*\[([^\]]*)\]", f.read())
+if not _okunan or "'name'" not in _okunan.group(1):
+    kirmizi.append("E6 src/sk/ekranlar/magaza/sozlesme.ts: OKUNAN_ALANLAR.paketSatiri ∌ 'name' (istemci sunucu adını okur)")
 if len(_rs_anahtar) < 15:
     kirmizi.append(f"E6 RefinementScreen t() anahtarı {len(_rs_anahtar)} < 15 — ÖLÇÜLEMEDİ")
 if len(_tsx) < 100:
@@ -381,4 +454,4 @@ bitir(YESIL, f"{AD}: {len(kataloglar)} katalog · {len(tablo)} TR satırı · it
              f"({len(TAKAS_IZIN)} izin) · kurban 0 · öge/trade yap/Teklif işlem/BID/... 0 · istisna ayna {len(AYNA_ITEM) + len(AYNA_TAKAS)} + hukuki "
              f"{len(HUKUKI_ITEM)}, hepsi canlı · defter 255 {len(BEKLENEN_255)} satır · "
              f"E6 tıkla/tık/buton/slot/iç ad 0 · EN click 0 ({len(en_tablo)} EN yaprağı) · trade/trading/trader 0 "
-             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · defter 272 {len(BEKLENEN_272)} satır")
+             f"(ayna {len(AYNA_TRADE)} + hukuki {len(HUKUKI_TRADE)}) · alım-satım 0 · filtre İşlemler · CPC 0 (+{len(_tsx)} tsx) · EN backend 0 · tamamlanamadı/eşit seviye/Teklif-Satış/Gerçekleştir 0 · bid Teklif Ver · Refinement 0 / Quantum Reforge · RefinementScreen {len(_rs_anahtar)} anahtar EN+TR katalogda, yedek = EN · API adı 0 · item_stats ⊇ Server translationKey {len(_sv_anahtar)} · stat Limit 0 ({len(_stat_tr)} etiket, ölü 1) · KARAR 105: Mugetsu Master/Karanlık Usta/ITM_/Atack 0 · bilgi başlığı {len(BILGI_BASLIK)} EN = TR · koddan ad 0 ({len(_ts)} ts/tsx, ad işlevi {len(AD_ISLEVLERI)}) · yetim item_stats {len(YETIM_STAT)} (Reader) · mağaza aynası name · defter 272 {len(BEKLENEN_272)} satır")
