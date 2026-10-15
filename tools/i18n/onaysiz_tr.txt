@@ -105,3 +105,8 @@
 # Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15, başka göz): 4/4 ONAY → silindi (BEKLENEN_343 boş, aynı commit); onaylı metin
 # esya_rn E10 ONAY_343'te bayt bayt çivili. iOS 317 6e3e79c9 dört satırı aynı baytla taşıyor → dil-ustune magaza KAPANDI, silindi.
 # Onay 48 sonrası defter boş: 0 veri satırı.
+# Blok 354 (KARAR 114 b; Denetim DENETIM-ROL-SOZU-4-2026-10-16 §B.3 · §L L3; orkestra 571a6c0f): Realize All onay gövdesi —
+# count = 1 «tüm» taşımaz («{{count}} açık pozisyonunu»), count ≥ 2 «{{count}} açık pozisyonun tümünü» (düğme «Tümünü Kapat»;
+# «tüm {{count}} … pozisyonu» · «tamamını» 0). Onay 45'in iki satırı (ONAY_334) yeni metinle defterde. Onay başka göz (onaysiz_354.py).
+realizeSheet.explanationOne	"Bu işlem, {{count}} açık pozisyonunu güncel piyasa fiyatından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır."
+realizeSheet.explanationOther	"Bu işlem, {{count}} açık pozisyonun tümünü güncel piyasa fiyatlarından kapatır. Sonuçlanmış kâr ya da zararın cüzdan bakiyene yansır."
