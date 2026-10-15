@@ -2,7 +2,7 @@
 """TR YATIRILAN mutasyon koşusu (KARAR 59 k + 77 · sk-rn-tr-yatirilan, 2026-10-08; elle koşulur, nöbet değil).
 RN Blok 99 (sk-rn-87-ayna): Y6 stake satırı + Y7 KARAR 78 Pazar tek ad; K1 (EN MarketPlace serbest) Y7 ile M19 oldu.
 RN Blok 108 (sk-rn-info-101): Server 101 ⓘ aynası — Pazar istisnası kapandı (M28 · M30), Arena/bakiye çapası (M31–M33),
-Y8 TP/SL TR adları (M34–M37), 77 b tür etiketi (M38 · K5). Bir mutasyon birden çok (eski, yeni) çifti taşıyabilir.
+Y8 TP/SL TR adları (M34–M37), 77 b tür etiketi (M38 · K5; Blok 271 çapası bugünkü "Tuş kapakları"). Bir mutasyon birden çok (eski, yeni) çifti taşıyabilir.
 her mutasyon tek çapayı değiştirir, `tr_yatirilan.py` koşar. M* KIRMIZI (vakum ⚪), K* (kontrol) YEŞİL beklenir.
 Dosya her durumda geri yazılır; sonda git status temiz olmalı."""
 import os
@@ -80,11 +80,13 @@ M = [
     ("M35 terminal ⓘ geri trailing stop", "KIRMIZI", TE, "Oynak piyasada izleyen stop erken satabilir.", "Oynak piyasada trailing stop erken satabilir."),
     ("M36 çapa: terminal ⓘ 'kâr al' yok (İngilizce adsız da)", "KIRMIZI", TE, [("likidasyon ve kâr al kesik", "likidasyon ve hedef kesik"), ("Kâr al long'da", "Hedef long'da"), ("Zarar durdur, kâr al, izleyen stop", "Zarar durdur, hedef, izleyen stop"), ("Kâr al, fiyat hedefine", "Hedef, fiyat hedefine")]),
     ("M37 dedektör: trailing deseni düştü", "KIRMIZI", NB, 'r"take[\\s-]*profit|stop[\\s-]*loss|trailing"', 'r"take[\\s-]*profit|stop[\\s-]*loss"'),
-    ("M38 paket blurb.cosmetic: tür etiketi de tuş da yok", "KIRMIZI", PK, "Klavye görünümleri, animasyonlar", "Klavye kaplamaları, animasyonlar"),
+    # RN Blok 271: iOS Blok 117 (4f4a6604) blurb.cosmetic'i "Tuş kapakları, …" yaptı; çapa bugünkü metinde. M38 iki yolu da
+    # (tuş · 77 b tür etiketi) kaldırır; K5 77 b tür etiketine dönüşün serbest olduğunu korur.
+    ("M38 paket blurb.cosmetic: tür etiketi de tuş da yok", "KIRMIZI", PK, "Tuş kapakları, animasyonlar", "Klavye kaplamaları, animasyonlar"),
     ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer")', 'PAZAR_TR = re.compile(r"market\\s*place")'),
     # kontroller
     ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE)", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MARKETPLACE"'),
-    ("K5 KONTROL: blurb.cosmetic tuş kapağı der (77 b)", "YESIL", PK, "Klavye görünümleri, animasyonlar", "Tuş kapakları, animasyonlar"),
+    ("K5 KONTROL: blurb.cosmetic 77 b tür etiketini der (Klavye görünümleri)", "YESIL", PK, "Tuş kapakları, animasyonlar", "Klavye görünümleri, animasyonlar"),
     ("K4 KONTROL: TR pazar sözü serbest (pazar → pazarlar)", "YESIL", LO, "yakında açılacak pazarda takas et.", "yakında açılacak pazarlarda takas et."),
     ("K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır", "YESIL", DE, '"locker.subtitle": "Buradaki her kapak camdır."', '"locker.subtitle": "Buradaki her kapak cam."'),
     ("K3 KONTROL: tuş kapağı biçimi serbest", "YESIL", LF, "Lazer sönmeden yanan tuşlara bas.", "Lazer sönmeden yanan tuşlara bas; tuş kapağı kozmetiktir."),
