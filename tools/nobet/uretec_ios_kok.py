@@ -152,6 +152,18 @@ def main():
             r = subprocess.run(["python3", u], cwd=KOK, env=env, capture_output=True, text=True, timeout=180)
             if r.returncode != 2 or YOK_ILETI not in r.stdout + r.stderr:
                 hatalar.append(f"K10 {u}: kök yokken ⚪ «{YOK_ILETI}» değil (çıkış {r.returncode})")
+        # Python yardımcısı davranışta: env kökü döner, takma ad yalnız SK_IOS_KOK yokken, dar ad önce.
+        py_cagri = ("import sys; sys.path.insert(0, 'tools/nobet'); from ortak import ios_koku; "
+                    "print(ios_koku(sys.argv[1] if len(sys.argv) > 1 else None))")
+        for ek, dar, beklenen in (({"SK_IOS_KOK": bos_a}, None, bos_a), ({"SK_AYNA_IOS": bos_b}, None, bos_b),
+                                  ({"SK_IOS_KOK": bos_a, "SK_AYNA_IOS": bos_b}, None, bos_a),
+                                  ({"SK_IOS_KOK": bos_a, "SK_KABUK_IOS_KOK": bos_b}, "SK_KABUK_IOS_KOK", bos_b)):
+            env = {k: v for k, v in os.environ.items() if k not in SIL}
+            env.update(ek)
+            r = subprocess.run(["python3", "-c", py_cagri, *([dar] if dar else [])], cwd=KOK, env=env,
+                               capture_output=True, text=True, timeout=60)
+            if r.returncode != 0 or r.stdout.strip() != os.path.normpath(beklenen):
+                hatalar.append(f"K10 ios_koku({dar or ''}) {sorted(ek)}: beklenen kök dönmedi (çıkış {r.returncode})")
         # Takma ad: `SK_AYNA_IOS` yalnız `SK_IOS_KOK` yokken geçer.
         u = "src/sk/piyasa/sozlesme/uret.mjs"
         kod, ileti = kos(u, {"SK_AYNA_IOS": bos_b}, [])
