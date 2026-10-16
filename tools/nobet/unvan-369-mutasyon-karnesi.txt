@@ -15,5 +15,6 @@
 ✅ K13 Dōjō boş hâli «relic'i»ye döner → 🔴 nobet
 ✅ K14 başka TR satırda kesmeli ek «relic'ler» → 🔴 nobet
 ✅ K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa) → 🔴 nobet
-✅ K16 L3 defter satırı düşer (onay 71 bekler) → 🔴 nobet + defter
-✅ MUTASYON 16/16 · dosyalar bayt bayt geri
+✅ K16 ONAY_369_L3 satırı deftere döner (onay 71 ters kural) → 🔴 nobet + defter
+✅ K17 satır ONAY_369_L3'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ MUTASYON 17/17 · dosyalar bayt bayt geri

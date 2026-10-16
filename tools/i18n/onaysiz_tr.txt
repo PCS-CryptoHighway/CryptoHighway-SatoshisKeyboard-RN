@@ -198,6 +198,5 @@ src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.other	"%1$@x %2$@"
 # Onay 70 §L L3 (2026-10-16, orkestra KARARI; KARAR 57 d · 116 c): relic'e takılı TR ek — §D baytı, iOS `sk-ios-unvan-369`
 # f43a8c76 ile bayt bayt (salon `dil/uret.mjs` + ilerleme `cikar.mjs` iOS'tan üretti). Dōjō cümlesinin kalanı mevcut bayt.
 # Yazan Blok 369 → onay başka göz (onay 71); küme onaysiz_369.py BEKLENEN_369_L3, nöbet unvan_369.py U9.
-src/sk/ekranlar/salon/dil/tr.json:dojo.worn.empty	"Henüz açık bir hâl yok. Aynı hattan üç relic o hattın dünyasını açar. O zamana kadar dünya kuşandığın ekipmanı izler."
-src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one	"%2$d relic içinden %1$d elde"
-src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other	"%2$d relic içinden %1$d elde"
+# Onay 71 (DENETIM-TR-ONAY-71-RELIC-2026-10-16 §A, başka göz): 3/3 ONAY → silindi (BEKLENEN_369_L3 boş, ONAY_369_L3 üç satır, aynı commit);
+# unvan_369 U9 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 71 §D-4).

@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-16 · Onay 71 §L L2 — RN Blok 369 (aynı dal `sk-rn-unvan-369`, 8abb140a üstüne; `DENETIM-TR-ONAY-71-RELIC-2026-10-16.md` §A, başka göz) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
+- ✓ **Onay 71** (KARAR 81 c): L3'ün üç satırı (salon `dojo.worn.empty` · ilerleme `a11y.relics.owned#one/#other`) 3/3 ONAY → `onaysiz_tr.txt` −3 (kalan 73 = 364'ün cüzdan satırları, §D-4 dokunulmadı); `onaysiz_369.py` `BEKLENEN_369_L3` boş · `ONAY_369_L3` üç satır açık yazılı. Metin değişmedi.
+- ✓ Mutasyon **17/17** (ters kural önce kırmızı): K16 ONAY_369_L3 satırı deftere döner → 🔴 nöbet + `hata_sen` · K17 satır ONAY_369_L3'ten düşer → 🔴 nöbet. Tam filo **🟢 62 · 🔴 0 · 🟠 2 · ⚪ 2** · jest 3131/3140 kırık 0.
+
 ## 2026-10-16 · Onay 70 §L L3 — relic'e takılı TR ek, RN Blok 369 (orkestra KARARI; KARAR 57 d · 116 c; aynı dal `sk-rn-unvan-369`) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
 - ✓ **Ne (§D baytı, iOS `sk-ios-unvan-369` f43a8c76 ile bayt bayt):** salon `dojo.worn.empty` «… Bir hattın üç relic'i o hattın …» → «… Aynı hattan üç relic o hattın …» (cümlenin kalanı mevcut bayt, fark yok) · ilerleme `a11y.relics.owned#one/#other` «%2$d relic'ten %1$d elde» → «%2$d relic içinden %1$d elde». Üreteçler iOS'tan: `salon/dil/uret.mjs` + `ilerleme/kaynak/cikar.mjs --ios …/IOS-unvan-369 --ref f43a8c76`; tablo farkı yalnız bu 3 satır + `kaynak.json` ref. `inventory.summary.empty` RN'de yok (§D-1). EN değişmez.
 - ✓ **Kırmızı önce:** `unvan_369` U7 (izlenen bütün `src/**/tr.json`, 4098 yaprak: relic' + harf 0) · U8 üç çapa + iOS · U9 defter → 🔴 9; jest kart sayacı «5 relic içinden 3 elde» → 🔴 1. Testler: `kart.test.tsx` sayaç + `turkceSayiEki.test.ts` iki iddia (iOS probe f43a8c76 aynası, `tr_sayi_eki` S6 🟢).

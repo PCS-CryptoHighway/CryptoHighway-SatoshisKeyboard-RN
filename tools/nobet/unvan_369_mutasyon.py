@@ -30,6 +30,7 @@ C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
 D_SON = "# unvan_369 U6 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 70 §D-6: birleşimde 364 tarafı alınır).\n"
 D_L3 = 'src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one\t"%2$d relic içinden %1$d elde"\n'
+D_SON71 = "# unvan_369 U9 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 71 §D-4).\n"
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("K1 eski yarım çeviri «KEEPER · ALEV»", TR, S, '  "hero.epithet.streak": "KEEPER · ALEV",\n', ("nobet", "jest")),
@@ -57,7 +58,10 @@ M = [
     ("K14 başka TR satırda kesmeli ek «relic'ler»", TR, '"a11y.relics.zero": "Henüz relic yok, başlamadı"',
      '"a11y.relics.zero": "Henüz relic\'ler yok, başlamadı"', ("nobet",)),
     ("K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa)", SALON, "Aynı hattan üç relic o hattın", "Aynı hattan üç relic hattın", ("nobet",)),
-    ("K16 L3 defter satırı düşer (onay 71 bekler)", DEFTER, D_L3, "", ("nobet", "defter")),
+    ("K16 ONAY_369_L3 satırı deftere döner (onay 71 ters kural)", DEFTER, D_SON71, D_SON71 + D_L3, ("nobet", "defter")),
+    ("K17 satır ONAY_369_L3'ten düşer (ne BEKLENEN ne ONAY)", KUME,
+     '    "src/sk/ekranlar/salon/dil/tr.json:dojo.worn.empty",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",\n})\n',
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",\n})\n', ("nobet",)),
 ]
 
 
