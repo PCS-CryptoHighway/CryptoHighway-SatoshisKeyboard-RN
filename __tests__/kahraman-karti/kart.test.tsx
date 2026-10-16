@@ -178,6 +178,10 @@ describe('kahramanHesapla — iOS CharacterHeroCard hesabı', () => {
     await dil('tr');
     expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ forge: 1 }) }).ustalik).toBe('1 / 22 SINAV GEÇİLDİ');
     expect(kahramanHesapla({ ...g, origin: 'streak', basarimlar: basarimlar({ combat: 3 }) }).ustalik).toBe('ALEV OLARAK YÜKSELDİ · ŞİMDİ ZİNCİR');
+    // Blok 369 (onay 66 §D-1 · KARAR-NOTU-369): unvan ailesi TR tek dil, tek biçim — «KEEPER · …» yarım çevirisi 0
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ streak: 2, forge: 2 }) }).ustalik).toBe('ALEVİN KORUYUCUSU');
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ collector: 2 }) }).ustalik).toBe('RELIC KORUYUCUSU');
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ combat: 2 }) }).ustalik).toBe('ZİNCİRİN USTASI');
   });
 
   it('origin damgası: boşken ve baskın ≥ 2 iken tek sefer (iOS stampOriginStrandIfNeeded)', () => {
