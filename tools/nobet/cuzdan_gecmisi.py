@@ -22,9 +22,8 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
      (KARAR 115 S2 ↔ S4 aynı söz); web kökü yoksa ⚪ (bakamadım ≠ yeşil).
   H8 iOS paritesi (orkestra, onay 63 §L L4): kaynak iOS 363 `SKUyanis.strings` `uyanis.cuzdan.hareket.<tür>`
      (+ `.diger`) ve `uyanis.cuzdan.kalem.*` — RN tablosu EN ve TR bayt bayt. Kök `SK_GECMIS_IOS_KOK` →
-     `kardes_kaynak("IOS")` kökü; ref `SK_GECMIS_IOS_REF` → `origin/sk-ios-gecmis-363` (son uç). Onay 63 §B'nin
-     4 TR düzeltmesi (`SB_ISTISNA`) iOS §B commit'i inene dek adlı geçici istisna: RN §B değerini taşır, iOS hâlâ
-     eski değeri taşıyorsa geçer; iOS §B'ye gelince istisna kendiliğinden kapanır, başka bir şeye giderse 🔴.
+     `kardes_kaynak("IOS")` kökü; ref `SK_GECMIS_IOS_REF` → `origin/sk-ios-gecmis-363` (son uç; onay 63 §B
+     bf672c34 ile EN+TR iOS'ta — 293dcad6'ya karşı açılan 4 satırlık geçici istisna KAPANDI, onay 64 L4).
      iOS okunamazsa ⚪.
 """
 import json
@@ -235,19 +234,11 @@ IOS_STRINGS = "CryptoHighway/Localization/{dil}.lproj/SKUyanis.strings"
 KALEM_IOS = {"gold": "cuzdan.hareket.gold", "h2o": "cuzdan.hareket.kalem.H2O", "copy": "cuzdan.hareket.kalem.REFINEMENT_COPY_SCROLL",
              "boost": "cuzdan.hareket.kalem.REFINEMENT_BOOST_SCROLL", "klavye": "cuzdan.hareket.kalem.SK_KEYBOARD",
              "master": "cuzdan.hareket.kalem.SK_MASTER", "kozmetik": "cuzdan.hareket.kalem.SK_COSMETIC", "diger": "cuzdan.hareket.kalem.other"}
-# Onay 63 §B (orkestra KARARI, 10-16): RN bu değeri taşır; iOS 293dcad6 hâlâ ESKİ değeri taşıyorsa geçer (adlı geçici istisna).
-SB_ISTISNA = {
-    "EVENT_REWARD": ("Canlı Etkinlikler ödülü", "Canlı Etkinlik ödülü"),
-    "SK_M4_COSMETIC": ("Kozmetik ödülü", "Royale kozmetiği"),
-    "SK_LEGEND_SHIELD": ("Günlük kalkan", "Satoshi's Keyboard kalkanı"),
-    "SK_LFK_FORGE_COST": ("LFK + ve reforge vuruşu", "LFK reforge vuruşu"),
-}
 _ios_kok = os.environ.get("SK_GECMIS_IOS_KOK")
 ios_kok = os.path.normpath(os.path.join(KOK, _ios_kok)) if _ios_kok else kardes_kaynak("IOS")["kok"]
 ios_ref = os.environ.get("SK_GECMIS_IOS_REF") or IOS_REF_VARSAYILAN
 ios_olculdu = False
 ios_sayi = 0
-istisna_acik = []
 def _strings(metin):
     """`"uyanis.cuzdan.<grup>.<anahtar>" = "<değer>";` satırları → {(grup, anahtar): değer}."""
     desen = r'^"uyanis\.cuzdan\.(hareket|kalem)\.([^"]+)" = "((?:[^"\\]|\\.)*)";'
@@ -270,15 +261,8 @@ if ios_en and ios_tr:
                 rk = KALEM_IOS[k]
             ios_sayi += 1
             r = rn_t.get(rk)
-            if r == v:
-                continue
-            if dil == "tr" and k in SB_ISTISNA and r == SB_ISTISNA[k][0] and v == SB_ISTISNA[k][1]:
-                istisna_acik.append(k)
-                continue
-            kirmizi.append(f"H8 iOS {ios_ref} {dil} `{k}` {v!r} ≠ RN {r!r}")
-    for k, (rn_v, _) in SB_ISTISNA.items():
-        if tr.get(TUR + k) != rn_v:
-            kirmizi.append(f"H8 onay 63 §B: RN TR `{k}` {rn_v!r} olmalı, {tr.get(TUR + k)!r}")
+            if r != v:
+                kirmizi.append(f"H8 iOS {ios_ref} {dil} `{k}` {v!r} ≠ RN {r!r}")
 
 if kirmizi:
     for k in kirmizi:
@@ -290,4 +274,4 @@ if not server_olculdu:
     bitir(OLCULEMEDI, f"{AD}: Server kaynağı okunamadı ({server['kok']} @ {server['ref']}) — etiket kapsamı ölçülemedi")
 if not web_olculdu:
     bitir(OLCULEMEDI, f"{AD}: web kökü yok (`SK_WEB_DIR` @ {web_ref}) — etiket paritesi ölçülemedi; yüzey/sözleşme/Server kapsamı 🟢")
-bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · iOS {ios_ref} {ios_sayi} satır bayt bayt (§B istisna açık {len(istisna_acik)}) · web {web_ref} ortak {ortak_sayisi} tür aynı söz")
+bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · iOS {ios_ref} {ios_sayi} satır EN+TR bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")

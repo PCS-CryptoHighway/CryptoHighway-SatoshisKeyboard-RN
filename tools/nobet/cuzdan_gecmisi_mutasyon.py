@@ -63,7 +63,7 @@ M = [
     ("K14 TR etiketi defterden kayar", TR, '"cuzdan.hareket.tur.LFA_HARVEST": "Laser Verimi"', '"cuzdan.hareket.tur.LFA_HARVEST": "Lazer verimi"', NJ),
     ("K15 web sözünden sapar (EN)", EN, '"cuzdan.hareket.tur.SK_STARTER_PACK": "Starter pack"', '"cuzdan.hareket.tur.SK_STARTER_PACK": "Starter Pack"', NJ),
     ("K25 iOS sözünden sapar (EN, yalnız iOS'ta olan tür)", EN, '"cuzdan.hareket.tur.SK_COIN_KASA_BUY": "Live price desk buy"', '"cuzdan.hareket.tur.SK_COIN_KASA_BUY": "Vault buy"', N),
-    ("K26 onay 63 §B değeri iOS eskisine döner", TR, '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Günlük kalkan"', '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Satoshi\'s Keyboard kalkanı"', N),
+    ("K26 onay 63 §B TR değeri iOS 293dcad6 eskisine döner", TR, '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Günlük kalkan"', '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Satoshi\'s Keyboard kalkanı"', N),
     ("K27 kalem biçimi iOS'tan sapar", TR, '"cuzdan.hareket.kalem.SK_KEYBOARD": "%@x klavye"', '"cuzdan.hareket.kalem.SK_KEYBOARD": "%@ klavye"', N),
     # H5 — hâl ve biçim
     ("K16 okunamadı boş liste olur", HAREKET,
