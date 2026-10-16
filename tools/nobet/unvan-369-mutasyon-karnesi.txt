@@ -1,0 +1,13 @@
+# unvan_369 mutasyon karnesi (RN Blok 369) — tools/nobet/unvan_369_mutasyon.py
+✅ kontrol: nobet · jest · defter temiz ağaçta yeşil
+✅ K1 eski yarım çeviri «KEEPER · ALEV» → 🔴 nobet + jest
+✅ K2 EN birebir «KEEPER OF RELICS» → 🔴 nobet + jest
+✅ K3 «·» biçimi TR sözlerle «KORUYUCU · ALEV» → 🔴 nobet + jest
+✅ K4 İngilizce söze ek «RELIC'LERİN KORUYUCUSU» → 🔴 nobet + jest
+✅ K5 noktasız I «ALEVIN KORUYUCUSU» → 🔴 nobet + jest
+✅ K6 başka söz «ALEVİN BEKÇİSİ» (59 g) → 🔴 nobet + jest
+✅ K7 kardeş unvanda artık «MASTER · ZİNCİR» → 🔴 nobet + jest
+✅ K8 defter satırı düşer → 🔴 nobet + defter
+✅ K9 defter baytı tablodan sapar → 🔴 nobet
+✅ K10 satır BEKLENEN'den ONAY'a kaçar (defterde kalır) → 🔴 nobet + defter
+✅ MUTASYON 10/10 · dosyalar bayt bayt geri
