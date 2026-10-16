@@ -89,8 +89,8 @@ M = [
      "          {skT(DURUM_METNI[durum][0], DURUM_METNI[durum][1])}",
      "          {DURUM_METNI[durum][1]}", NJ),
     ("K24 Classic kabukta liste çizilmez", KART,
-     "      {durum === 'var' ? (",
-     "      {durum === 'var' && sk ? (", J),
+     "        hareketler.map((h, i) => (",
+     "        !sk ? null : hareketler.map((h, i) => (", J),
     # sahte pozitif sınavı
     ("Y1 yorum eklenir", HAREKET, "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.';", "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.'; // tür öneki", ()),
     ("Y2 kart stilinde boşluk", KART, "  etiket: { flex: 1 },", "  etiket: { flex: 1 }, // etiket", ()),

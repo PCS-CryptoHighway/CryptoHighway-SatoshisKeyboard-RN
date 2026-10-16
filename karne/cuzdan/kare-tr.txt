@@ -1,0 +1,33 @@
+# RN 364 · ACTIVITY kartı · jest ağacı (tr) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır
+
+## satırlar
+[sk-cuzdan-hareket-baslik] Hareketler
+[Text] i
+[sk-cuzdan-hareket-etiket] Laser Verimi
+[sk-cuzdan-hareket-parca] +$12,50
+[sk-cuzdan-hareket-zaman] 2026-10-16 05:12 UTC
+[sk-cuzdan-hareket-etiket] Kesim ödülü
+[sk-cuzdan-hareket-parca] +300 gold
+[sk-cuzdan-hareket-zaman] 2026-10-16 00:00 UTC
+[sk-cuzdan-hareket-etiket] Paket açıldı
+[sk-cuzdan-hareket-parca] -500 gold · +3x Copy Scroll
+[sk-cuzdan-hareket-zaman] 2026-10-15 21:40 UTC
+[sk-cuzdan-hareket-etiket] H2O alımı
+[sk-cuzdan-hareket-parca] +2,50 H2O
+[sk-cuzdan-hareket-zaman] 2026-10-15 20:01 UTC
+[sk-cuzdan-hareket-etiket] Günlük Operasyon ödülü
+[sk-cuzdan-hareket-parca] +$50,00
+[sk-cuzdan-hareket-zaman] 2026-10-15 18:30 UTC
+[sk-cuzdan-hareket-etiket] Başlangıç paketi
+[sk-cuzdan-hareket-parca] +$10.000,00
+[sk-cuzdan-hareket-zaman] 2026-10-14 09:00 UTC
+
+## boş defter
+[sk-cuzdan-hareket-baslik] Hareketler
+[Text] i
+[sk-cuzdan-hareket-durum] BOŞ · HENÜZ KAYIT YOK
+
+## okunamadı
+[sk-cuzdan-hareket-baslik] Hareketler
+[Text] i
+[sk-cuzdan-hareket-durum] ÇEVRİMDIŞI · BAĞLI DEĞİL

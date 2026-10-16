@@ -1,0 +1,35 @@
+# cuzdan_gecmisi mutasyon karnesi (RN Blok 364, KARAR 115 S4) — tools/nobet/cuzdan_gecmisi_mutasyon.py
+# Koşu 3 (tam liste, 29) + koşu 4 (K7 · K23 · K24 onarım sonrası). Koşu 3'te K7 YAŞADI (jest eksik usdCents'i
+# gold ile birlikte düşürüyordu → iki ayrık iddia), K23 YAŞADI (jest yalnız EN; literal EN aynı söz → TR hâl testi),
+# K24 DERLENMEDİ (çapa daralmayı bozuyordu → derlenen çapa). Son durum:
+K1 Wallet ekranı ACTIVITY kartını çizmez: ÖLDÜ (nobet=🔴)
+K2 kart Item kartının üstüne kayar: ÖLDÜ (nobet=🔴)
+K3 ⓘ hiç çizilmez: ÖLDÜ (nobet=🔴, jest=🔴)
+K4 ⓘ başka sayfaya bağlanır: ÖLDÜ (nobet=🔴, jest=🔴)
+K5 activity çözülmez (alan düşer): ÖLDÜ (jest=🔴)
+K6 bozuk satır sessizce atlanır: ÖLDÜ (jest=🔴)
+K7 eksik usdCents 0 sayılır: ÖLDÜ (jest=🔴)
+K8 activity alanı yokken boş liste uydurulur: ÖLDÜ (jest=🔴)
+K9 kart kendi anahtarıyla ikinci istek atar: ÖLDÜ (nobet=🔴, jest=🔴)
+K10 üst çubuk kendi okuyucusuna döner: ÖLDÜ (nobet=🔴)
+K11 bilinmeyen tür ham kod adı basar: ÖLDÜ (jest=🔴)
+K12 görünür tür etiketini yitirir (EN): ÖLDÜ (nobet=🔴, jest=🔴)
+K13 iz türü etiket alır: ÖLDÜ (nobet=🔴)
+K14 TR etiketi defterden kayar: ÖLDÜ (nobet=🔴, jest=🔴)
+K15 web sözünden sapar (EN): ÖLDÜ (nobet=🔴, jest=🔴)
+K25 iOS sözünden sapar (EN, yalnız iOS'ta olan tür): ÖLDÜ (nobet=🔴)
+K26 onay 63 §B TR değeri iOS 293dcad6 eskisine döner: ÖLDÜ (nobet=🔴)
+K27 kalem biçimi iOS'tan sapar: ÖLDÜ (nobet=🔴)
+K16 okunamadı boş liste olur: ÖLDÜ (jest=🔴)
+K17 beklerken OFFLINE basılır: ÖLDÜ (jest=🔴)
+K18 oturumsuz beklerken soruluyor kalır: ÖLDÜ (jest=🔴)
+K19 işaret düşer: ÖLDÜ (jest=🔴)
+K20 H2O centi bölünmez: ÖLDÜ (jest=🔴)
+K21 sıfır parça yazılır: ÖLDÜ (jest=🔴)
+K22 zaman yerel saate kayar: ÖLDÜ (jest=🔴)
+K23 OFFLINE hâli literal basılır: ÖLDÜ (nobet=🔴, jest=🔴)
+K24 Classic kabukta liste çizilmez: ÖLDÜ (jest=🔴)
+Y1 yorum eklenir: SAHTE POZİTİF YOK (yeşil kaldı)
+Y2 kart stilinde boşluk: SAHTE POZİTİF YOK (yeşil kaldı)
+
+TOPLAM: 29/29 (27 mutant ÖLDÜ · 2 sahte pozitif sınavı yeşil kaldı) · 0 geçersiz

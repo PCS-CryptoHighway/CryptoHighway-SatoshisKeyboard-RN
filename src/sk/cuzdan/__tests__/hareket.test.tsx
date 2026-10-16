@@ -171,6 +171,9 @@ describe('S1 sözleşme: /sk/wallet activity add-only', () => {
       createdAt: '2026-10-16T05:12:33.000Z',
     });
     expect(hareketCoz({ kind: 'X', createdAt: '2026-10-16T05:12:33.000Z' })).toBeUndefined();
+    // Her alan tek başına: biri varken öteki eksikse de satır düşer (biri 0 sayılmaz).
+    expect(hareketCoz({ kind: 'X', createdAt: '2026-10-16T05:12:33.000Z', gold: 0, items: [] })).toBeUndefined();
+    expect(hareketCoz({ kind: 'X', createdAt: '2026-10-16T05:12:33.000Z', usdCents: 0, items: [] })).toBeUndefined();
   });
 });
 
@@ -264,6 +267,17 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
     expect(var_(kok, 'sk-cuzdan-hareket-etiket')).toBe(false);
     sok();
+  });
+  it('TR hâl sözü kabuk kataloğundan: ÇEVRİMDIŞI · BAĞLI DEĞİL / BOŞ · HENÜZ KAYIT YOK (literal EN değil)', async () => {
+    mockDil = 'tr';
+    sunucu({ error: { status: 500, message: 'x' } });
+    const a = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(a.kok, 'sk-cuzdan-hareket-durum')).toEqual(['ÇEVRİMDIŞI · BAĞLI DEĞİL']);
+    a.sok();
+    sunucu({ data: { activity: [] } });
+    const b = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual(['BOŞ · HENÜZ KAYIT YOK']);
+    b.sok();
   });
   it('eski Server (activity alanı yok) → OFFLINE, boş liste uydurulmaz', async () => {
     sunucu({ data: { balances: { gold: 1 } } });

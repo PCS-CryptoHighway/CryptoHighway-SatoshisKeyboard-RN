@@ -114,6 +114,8 @@
 # sözleri web Blok 360 `account.json` ile bayt bayt, öneksiz türler kaynağın adı (KARAR-NOTU-CUZDAN-GECMISI §4.3);
 # parça şablonları (`gold`, `kalem.*`) web `activity.gold`/`activity.item.*` ile aynı. Yazan Blok 364 → onay başka göz;
 # küme tools/nobet/onaysiz_364.py, nöbet cuzdan_gecmisi.py H6 bayt bayt bakar.
+# 364 eki (onay 63 §L L4 + onay 64 L4): değerler iOS `origin/sk-ios-gecmis-363` 8041f2a3 `SKUyanis.strings` baytına
+# (H8 EN+TR 146 satır); web Blok 360 eşitliği yalnız ortak türlerde (H7). Defter 73 satır, onay okuması bekler.
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.tur.SK_STARTER_PACK	"Başlangıç paketi"
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.tur.SK_STARTER_KIT	"Başlangıç kiti"
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.tur.SK_FORGE_COST	"Quantum Reforge vuruşu"

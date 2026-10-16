@@ -1,0 +1,33 @@
+# RN 364 · ACTIVITY kartı · jest ağacı (en) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır
+
+## satırlar
+[sk-cuzdan-hareket-baslik] Activity
+[Text] i
+[sk-cuzdan-hareket-etiket] Laser Yield
+[sk-cuzdan-hareket-parca] +$12.50
+[sk-cuzdan-hareket-zaman] 2026-10-16 05:12 UTC
+[sk-cuzdan-hareket-etiket] Cutoff reward
+[sk-cuzdan-hareket-parca] +300 gold
+[sk-cuzdan-hareket-zaman] 2026-10-16 00:00 UTC
+[sk-cuzdan-hareket-etiket] Pack opened
+[sk-cuzdan-hareket-parca] -500 gold · +3x Copy Scroll
+[sk-cuzdan-hareket-zaman] 2026-10-15 21:40 UTC
+[sk-cuzdan-hareket-etiket] H2O purchase
+[sk-cuzdan-hareket-parca] +2.50 H2O
+[sk-cuzdan-hareket-zaman] 2026-10-15 20:01 UTC
+[sk-cuzdan-hareket-etiket] Daily Op reward
+[sk-cuzdan-hareket-parca] +$50.00
+[sk-cuzdan-hareket-zaman] 2026-10-15 18:30 UTC
+[sk-cuzdan-hareket-etiket] Starter pack
+[sk-cuzdan-hareket-parca] +$10,000.00
+[sk-cuzdan-hareket-zaman] 2026-10-14 09:00 UTC
+
+## boş defter
+[sk-cuzdan-hareket-baslik] Activity
+[Text] i
+[sk-cuzdan-hareket-durum] EMPTY · NO ENTRIES YET
+
+## okunamadı
+[sk-cuzdan-hareket-baslik] Activity
+[Text] i
+[sk-cuzdan-hareket-durum] OFFLINE · NOT CONNECTED
