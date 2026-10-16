@@ -100,7 +100,10 @@ const sunucu = (yanit: Yanit | (() => Promise<Yanit>)) =>
   get.mockImplementation(async (yol: string) => (yol === '/sk/wallet' ? (typeof yanit === 'function' ? yanit() : yanit) : { error: { status: 404, message: 'yok' } }));
 
 const ciz = async (govde: React.ReactElement, bekle = true) => {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // gcTime ∞: react-query `Query.fetch` `finally` → `scheduleGc()` yanıt gelmeden silinen sorguya da
+  // 5 dk'lık zamanlayıcı kurar (5.90 `query.ts`; "yanıt gelmeden" testi) → jest süit bitince ~300 sn
+  // çıkamıyordu. ∞ = zamanlayıcı kurulmaz (`isValidTimeout`); `sok` → `qc.clear()` önbelleği zaten boşaltır.
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   let kok: ReactTestRenderer.ReactTestRenderer | undefined;
   await act(async () => {
     kok = ReactTestRenderer.create(<QueryClientProvider client={qc}>{govde}</QueryClientProvider>);
