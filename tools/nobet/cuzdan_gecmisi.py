@@ -33,7 +33,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
 from onaysiz_364 import BEKLENEN_364  # noqa: E402
 
 AD = "cuzdan_gecmisi"
@@ -245,11 +245,26 @@ def _strings(metin):
     return {(g, k): v for g, k, v in re.findall(desen, metin, re.M)}
 
 
-ios_en = git_oku(ios_kok, ios_ref, IOS_STRINGS.format(dil="en"))
-ios_tr = git_oku(ios_kok, ios_ref, IOS_STRINGS.format(dil="tr"))
+def _ios_tablo(dil):
+    """`.strings` + çoğul tablo (`.stringsdict`, `cogul_metinleri`; cogul_okuyucu C1): iOS bir anahtarı
+    çoğula taşırsa da H8 onu görür. `.strings` okunamazsa None (ölçülemedi)."""
+    yol = IOS_STRINGS.format(dil=dil)
+    duz = git_oku(ios_kok, ios_ref, yol)
+    if not duz:
+        return None
+    tablo = _strings(duz)
+    for anahtar, v in cogul_metinleri(git_oku(ios_kok, ios_ref, cogul_yolu(yol)) or "").items():
+        m = re.match(r"^uyanis\.cuzdan\.(hareket|kalem)\.(.+)$", anahtar)
+        if m:
+            tablo[(m.group(1), m.group(2))] = v
+    return tablo
+
+
+ios_en = _ios_tablo("en")
+ios_tr = _ios_tablo("tr")
 if ios_en and ios_tr:
     ios_olculdu = True
-    for dil, kaynak, rn_t in (("en", _strings(ios_en), en), ("tr", _strings(ios_tr), tr)):
+    for dil, kaynak, rn_t in (("en", ios_en, en), ("tr", ios_tr, tr)):
         for (grup, k), v in kaynak.items():
             if grup == "hareket":
                 if not (re.match(r"^[A-Z_0-9]+$", k) or k == "diger"):

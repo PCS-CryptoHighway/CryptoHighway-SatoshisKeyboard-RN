@@ -5,10 +5,11 @@
  *
  * `cuzdan.hareket.tur.<EconomyMutationKind>` = kaynağın adı (KARAR 115 §4.3); bilinmeyen tür
  * `cuzdan.hareket.tur.other`. Parça şablonları `%@` (iOS biçimi): `cuzdan.hareket.gold` ·
- * `cuzdan.hareket.kalem.<itemCode>` · `cuzdan.hareket.kalem.other` (`%@x %@` = adet, kod).
+ * `cuzdan.hareket.kalem.<itemCode>` · `cuzdan.hareket.kalem.other` (`%1$@x %2$@` = adet, kod).
  * TR satırları KARAR 81 c defterinde (`tools/i18n/onaysiz_tr.txt`, küme `onaysiz_364.py`).
  */
 import { skDil } from '../kabuk/dil';
+import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';
 import en from './dil/en.json';
 import tr from './dil/tr.json';
 
@@ -17,12 +18,13 @@ const TABLO: Record<string, Record<string, string>> = { en, tr };
 /** Anahtar seçili dilde, yoksa EN; hiçbirinde yoksa `undefined` (çağıran kaynağın adına düşer). */
 export const cT = (anahtar: string): string | undefined => TABLO[skDil()]?.[anahtar] ?? TABLO.en[anahtar];
 
-/** `%@` ve konumlu `%1$@` yer tutucularını doldurur (iOS `String(format:)` karşılığı; iOS 363 `kalem.diger` = `%1$@x %2$@`). */
+/**
+ * iOS `String(format:)` karşılığı: `%@` sırayla, `%N$@` konumla (iOS 363 `kalem.diger` = `%1$@x %2$@`);
+ * şablon önce `sayiEkiDuzelt` kapısından geçer (TR sayı eki tek yardımcı, nöbet `tr_sayi_eki` S2).
+ */
 export const cTf = (anahtar: string, ...degerler: string[]): string => {
-  let metin = cT(anahtar) ?? anahtar;
-  degerler.forEach((d, i) => {
-    metin = metin.replace(`%${i + 1}$@`, d);
-  });
-  for (const d of degerler) metin = metin.replace('%@', d);
-  return metin;
+  let sira = 0;
+  return sayiEkiDuzelt(cT(anahtar) ?? anahtar, degerler, skDil()).replace(/%(?:(\d+)\$)?@/g, (_, konum: string | undefined) =>
+    String(degerler[konum ? Number(konum) - 1 : sira++] ?? ''),
+  );
 };

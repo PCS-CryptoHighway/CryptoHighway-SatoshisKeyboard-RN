@@ -33,3 +33,5 @@ Y1 yorum eklenir: SAHTE POZİTİF YOK (yeşil kaldı)
 Y2 kart stilinde boşluk: SAHTE POZİTİF YOK (yeşil kaldı)
 
 TOPLAM: 29/29 (27 mutant ÖLDÜ · 2 sahte pozitif sınavı yeşil kaldı) · 0 geçersiz
+
+# Koşu 5 (filo onarımı sonrası: H8 çoğul tabloyu da okur): K25 · K26 · K27 yeniden — 3/3 ÖLDÜ (nobet=🔴).
