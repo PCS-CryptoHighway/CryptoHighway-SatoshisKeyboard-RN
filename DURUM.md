@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-16 · Onay 70 §L L3 — relic'e takılı TR ek, RN Blok 369 (orkestra KARARI; KARAR 57 d · 116 c; aynı dal `sk-rn-unvan-369`) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
+- ✓ **Ne (§D baytı, iOS `sk-ios-unvan-369` f43a8c76 ile bayt bayt):** salon `dojo.worn.empty` «… Bir hattın üç relic'i o hattın …» → «… Aynı hattan üç relic o hattın …» (cümlenin kalanı mevcut bayt, fark yok) · ilerleme `a11y.relics.owned#one/#other` «%2$d relic'ten %1$d elde» → «%2$d relic içinden %1$d elde». Üreteçler iOS'tan: `salon/dil/uret.mjs` + `ilerleme/kaynak/cikar.mjs --ios …/IOS-unvan-369 --ref f43a8c76`; tablo farkı yalnız bu 3 satır + `kaynak.json` ref. `inventory.summary.empty` RN'de yok (§D-1). EN değişmez.
+- ✓ **Kırmızı önce:** `unvan_369` U7 (izlenen bütün `src/**/tr.json`, 4098 yaprak: relic' + harf 0) · U8 üç çapa + iOS · U9 defter → 🔴 9; jest kart sayacı «5 relic içinden 3 elde» → 🔴 1. Testler: `kart.test.tsx` sayaç + `turkceSayiEki.test.ts` iki iddia (iOS probe f43a8c76 aynası, `tr_sayi_eki` S6 🟢).
+- ✓ **Defter:** `onaysiz_tr.txt` +3 (`BEKLENEN_369_L3`; `hata_sen` / `esya_rn` tanır). Onay 71 okur.
+- ✓ Mutasyon **16/16** (K12–K16 yeni). Tam filo **🟢 62 · 🔴 0 · 🟠 2 · ⚪ 2** (taban) · jest 3131/3140 kırık 0 · env369 = iOS IOS-unvan-369 @ f43a8c76.
+- **Ölçülemedi:** emülatör yok; simülatör bileşeni kurulumu bekliyor. Deneyim kabulü dört başlık ölçülemedi.
+
 ## 2026-10-16 · Onay 70 §L L2 — RN Blok 369 (aynı dal `sk-rn-unvan-369`, 9f1beb9e üstüne; `DENETIM-TR-ONAY-70-UNVAN-2026-10-16.md` §A, başka göz) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
 - ✓ **Onay 70** (KARAR 81 c): iki `hero.epithet` satırı 2/2 ONAY → `tools/i18n/onaysiz_tr.txt` −2; `onaysiz_369.py` BEKLENEN_369 boş · ONAY_369 iki satır (aynı commit). Metin değişmedi. 364'ün 73 cüzdan satırına dokunulmadı (§D-6: birleşimde 364 tarafı alınır, 73 satır geri gelmez).
 - ✓ Mutasyon **11/11** (ters kural önce kırmızı): K8 onaylı satır deftere döner · K9 sapmış baytla döner · K10 ONAY'dan düşer · K11 BEKLENEN'e geri yazılır. `hata_sen` / `esya_rn` 🟢.

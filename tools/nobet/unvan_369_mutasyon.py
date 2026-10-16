@@ -15,12 +15,13 @@ import sys
 
 KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 TR = "src/sk/ekranlar/ilerleme/dil/tr.json"
+SALON = "src/sk/ekranlar/salon/dil/tr.json"
 DEFTER = "tools/i18n/onaysiz_tr.txt"
 KUME = "tools/nobet/onaysiz_369.py"
 KARNE = "tools/nobet/unvan-369-mutasyon-karnesi.txt"
 DENETCI = {
     "nobet": ["python3", "tools/nobet/unvan_369.py"],
-    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "--no-cache", "-t", "ustalık sicili",
+    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "--no-cache", "-t", "ustalık sicili|relic sayacı|relic",
              "__tests__/kahraman-karti/kart.test.tsx"],
     "defter": ["python3", "tools/nobet/hata_sen.py"],
 }
@@ -28,6 +29,7 @@ S = '  "hero.epithet.streak": "ALEVİN KORUYUCUSU",\n'
 C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
 D_SON = "# unvan_369 U6 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 70 §D-6: birleşimde 364 tarafı alınır).\n"
+D_L3 = 'src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one\t"%2$d relic içinden %1$d elde"\n'
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("K1 eski yarım çeviri «KEEPER · ALEV»", TR, S, '  "hero.epithet.streak": "KEEPER · ALEV",\n', ("nobet", "jest")),
@@ -48,6 +50,14 @@ M = [
     ("K11 onaylı satır BEKLENEN'e geri yazılır (defterde yok)", KUME,
      'BEKLENEN_369 = frozenset()', 'BEKLENEN_369 = frozenset({"src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak"})',
      ("nobet", "defter")),
+    # onay 70 §L L3 — relic eki
+    ("K12 kart sayacı «relic'ten»e döner", TR, '  "a11y.relics.owned#other": "%2$d relic içinden %1$d elde",\n',
+     '  "a11y.relics.owned#other": "%2$d relic\'ten %1$d elde",\n', ("nobet", "jest")),
+    ("K13 Dōjō boş hâli «relic'i»ye döner", SALON, "Aynı hattan üç relic o hattın", "Bir hattın üç relic\'i o hattın", ("nobet",)),
+    ("K14 başka TR satırda kesmeli ek «relic'ler»", TR, '"a11y.relics.zero": "Henüz relic yok, başlamadı"',
+     '"a11y.relics.zero": "Henüz relic\'ler yok, başlamadı"', ("nobet",)),
+    ("K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa)", SALON, "Aynı hattan üç relic o hattın", "Aynı hattan üç relic hattın", ("nobet",)),
+    ("K16 L3 defter satırı düşer (onay 71 bekler)", DEFTER, D_L3, "", ("nobet", "defter")),
 ]
 
 
@@ -61,7 +71,7 @@ def kos(ad):
 
 
 def main():
-    dosyalar = (TR, DEFTER, KUME)
+    dosyalar = (TR, DEFTER, KUME, SALON)
     once = {p: sha(p) for p in dosyalar}
     for ad in DENETCI:
         if kos(ad) != 0:

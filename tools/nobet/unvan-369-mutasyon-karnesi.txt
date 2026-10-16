@@ -11,4 +11,9 @@
 ✅ K9 onaylı satır deftere sapmış baytla döner → 🔴 nobet + defter
 ✅ K10 onaylı satır ONAY_369'dan düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
 ✅ K11 onaylı satır BEKLENEN'e geri yazılır (defterde yok) → 🔴 nobet + defter
-✅ MUTASYON 11/11 · dosyalar bayt bayt geri
+✅ K12 kart sayacı «relic'ten»e döner → 🔴 nobet + jest
+✅ K13 Dōjō boş hâli «relic'i»ye döner → 🔴 nobet
+✅ K14 başka TR satırda kesmeli ek «relic'ler» → 🔴 nobet
+✅ K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa) → 🔴 nobet
+✅ K16 L3 defter satırı düşer (onay 71 bekler) → 🔴 nobet + defter
+✅ MUTASYON 16/16 · dosyalar bayt bayt geri

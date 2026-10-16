@@ -94,7 +94,7 @@ from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 (KARAR 113): ila
 from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 (KARAR 94): mağaza rehberi item → eşya (onay başka göz)
 from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 (KARAR 114 b): Realize All count = 1 (onay başka göz)
 from onaysiz_364 import BEKLENEN_364  # noqa: E402 — Blok 364 (KARAR 115 S4): cüzdan geçmişi etiketleri (cuzdan_gecmisi H6 bayt bayt bakar)
-from onaysiz_369 import BEKLENEN_369  # noqa: E402 — Blok 369 (KARAR 116 taslağı): kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
+from onaysiz_369 import BEKLENEN_369, BEKLENEN_369_L3  # noqa: E402 — Blok 369 (KARAR 116 taslağı): kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
 
 AD = "esya_rn"
@@ -623,7 +623,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369 | BEKLENEN_369_L3)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
