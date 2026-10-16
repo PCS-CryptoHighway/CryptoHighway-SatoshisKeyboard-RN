@@ -11,7 +11,7 @@ Hermetik: kardeş iOS deposuna dokunmaz, yalnız geçici klasör; her koşu `--d
                (dosya o kökten gerçekten okundu)
   K3 SIRA    — `SK_IOS_KOK=<A>` + `--ios <B>`: ileti B'yi adlandırır, A'yı değil
   K4 KÖK YOK — ne `--ios` ne `SK_IOS_KOK`: çıkış 2 + "iOS kökü verilmedi"; `../IOS` adı geçmez
-  K5 BOŞ ARG — `--ios` değersiz: çıkış 2 + "iOS kökü verilmedi" (çökme değil)
+  K5 BOŞ ARG — `--ios --dogrula` (değer yerine bayrak): çıkış 2 + "iOS kökü verilmedi" (`--dogrula` kök sayılmaz)
   K6 TABLO   — koşular izlenen `en.json`/`tr.json` baytını değiştirmedi
 """
 import os
@@ -32,7 +32,7 @@ SIL = ("SK_IOS_KOK", "SK_IOS_DIR", "SK_KABUK_IOS_KOK", "SK_AYNA_IOS")
 def kos(uretec, ek_env, argumanlar):
     env = {k: v for k, v in os.environ.items() if k not in SIL}
     env.update(ek_env)
-    r = subprocess.run(["node", uretec, "--dogrula", *argumanlar], cwd=KOK, env=env,
+    r = subprocess.run(["node", uretec, *argumanlar, "--dogrula"], cwd=KOK, env=env,
                        capture_output=True, text=True, timeout=120)
     return r.returncode, r.stdout + r.stderr
 
