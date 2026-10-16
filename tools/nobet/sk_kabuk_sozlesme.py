@@ -13,13 +13,13 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir  # noqa: E402
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, ios_koku  # noqa: E402
 
-# `SK_IOS_KOK`: kardeş `../IOS` çalışma ağacı `origin/sk`nin gerisindeyken iOS kökü (mağaza nöbetiyle aynı ad).
+# iOS kökü `ortak.ios_koku` (RN 357): `SK_KABUK_IOS_KOK` → `SK_IOS_KOK` → (`SK_AYNA_IOS`) → yoksa ⚪; sessiz kardeş klasör yok.
 # `SK_KABUK_IOS_KOK` (RN-cekmece 2026-10-08, dar öncelik): yalnız BU nöbetin iOS kökü — kabuk sözleşmesi
 # iOS `sk-k6-birlesim-6`dan üretildi, öteki aynalar (uyanış, rehber) hâlâ `sk`yi okur; tek env ikisini
 # birden çevirince onlar sahte 🔴 verir. Açık istisna: birlesim-6 `sk`ye inince bu değişken verilmez.
-IOS_KOK = os.environ.get("SK_KABUK_IOS_KOK") or os.environ.get("SK_IOS_KOK") or os.path.join(os.path.dirname(KOK), "IOS")
+IOS_KOK = ios_koku("SK_KABUK_IOS_KOK")
 IOS = os.path.join(IOS_KOK, "CryptoHighway", "SK", "Kabuk")
 if not os.path.isdir(IOS):
     bitir(OLCULEMEDI, "sk_kabuk_sozlesme: IOS reposu yok, iOS ↔ JSON ölçülemedi")

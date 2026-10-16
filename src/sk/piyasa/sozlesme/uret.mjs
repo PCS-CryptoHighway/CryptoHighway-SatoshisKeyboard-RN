@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { ustuneUygula } from '../../../../tools/dil-ustune.mjs';
+import { iosKoku } from '../../../../tools/iosKok.mjs';
 
 const require = createRequire(import.meta.url);
 const { okuyucu, prismaEnumlari, yolNormal } = require('./sekil.js');
@@ -35,9 +36,10 @@ const arg = (ad, varsayilan) => {
   const i = args.indexOf(ad);
   return resolve(i >= 0 ? args[i + 1] : varsayilan);
 };
-// `SK_AYNA_SERVER` · `SK_AYNA_IOS` (bilgi aynasıyla aynı değişken): kaynak dal `sk`ye birleşmeden önce o worktree'ye eşitle.
+// `SK_AYNA_SERVER` (bilgi aynasıyla aynı değişken): kaynak dal `sk`ye birleşmeden önce o worktree'ye eşitle.
 const SERVER = arg('--server', process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server'));
-const IOS = arg('--ios', process.env.SK_AYNA_IOS || resolve(KOK, '..', 'IOS'));
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` (`SK_AYNA_IOS` takma ad) → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const DOGRULA = args.includes('--dogrula');
 
 const PIYASA = 'src/features/sk-piyasa';

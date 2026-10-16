@@ -1,7 +1,8 @@
 /**
  * iOS ÇALIŞMA AĞACINDAN üreten araçların kökü — TEK KURAL (RN Blok 357).
  *
- *   `--ios <yol>` → `SK_IOS_KOK` → yoksa açık hata (⚪ çıkış 2, hiçbir şey yazılmaz).
+ *   `--ios <yol>` → `SK_IOS_KOK` → `SK_AYNA_IOS` (eski ad, yalnız takma ad) → yoksa açık hata
+ *   (⚪ çıkış 2, hiçbir şey yazılmaz). Python eşi `tools/nobet/ortak.py` › `ios_koku`.
  *
  * Sessiz kardeş klasör varsayılanı YOK: RN 350'de `--ios` verilmeyen üreteç eski kardeş klasörü
  * açıp tabloya eski sözleri geri yazdı. `--ios`'tan sonra bayrak gelirse (`--ios --dogrula`) o da
@@ -20,7 +21,7 @@ export const IOS_YOK = 'iOS kökü verilmedi';
  */
 export function iosKoku(args = process.argv.slice(2), ortam = process.env) {
   const ix = args.indexOf('--ios');
-  const kaynak = ix >= 0 ? args[ix + 1] : ortam.SK_IOS_KOK;
+  const kaynak = ix >= 0 ? args[ix + 1] : ortam.SK_IOS_KOK || ortam.SK_AYNA_IOS;
   if (!kaynak || kaynak.startsWith('--')) {
     console.error(`⚪ ölçülemedi: ${IOS_YOK} — \`--ios <yol>\` ya da \`SK_IOS_KOK\` ver (sessiz kardeş klasör varsayılanı yok)`);
     process.exit(2);

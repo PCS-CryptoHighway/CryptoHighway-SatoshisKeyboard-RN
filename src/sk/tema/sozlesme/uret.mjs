@@ -27,6 +27,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iosKoku } from '../../../../tools/iosKok.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..');
@@ -35,7 +36,8 @@ const arg = ad => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const IOS = resolve(arg('--ios') ?? resolve(KOK, '..', 'IOS'));
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` (`SK_AYNA_IOS` takma ad) → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const SERVER = resolve(arg('--server') ?? resolve(KOK, '..', 'Server'));
 const DOGRULA = args.includes('--dogrula');
 const HEDEF_IOS = resolve(BURASI, 'ios-tema.json');

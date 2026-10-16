@@ -68,6 +68,20 @@ def kardes_kaynak(ad):
     return {"kok": kok, "ref": os.environ.get(ref_adi) or "origin/sk"}
 
 
+
+def ios_koku(dar=None):
+    """iOS ÇALIŞMA AĞACI kökü — JS `tools/iosKok.mjs › iosKoku` ile TEK KURAL (RN Blok 357).
+
+    `dar` (yalnız o nöbetin öncelikli env adı, ör. `SK_KABUK_IOS_KOK`) → `SK_IOS_KOK` → `SK_AYNA_IOS`
+    (eski ad, takma ad) → yoksa ⚪ çıkış 2 ("iOS kökü verilmedi"). Sessiz kardeş klasör varsayılanı yok
+    (RN 350). Göreli yol depo kökünden. `git show` ile ref okuyanlar `kardes_kaynak` kullanır.
+    """
+    for ad in ((dar,) if dar else ()) + ("SK_IOS_KOK", "SK_AYNA_IOS"):
+        if os.environ.get(ad):
+            return os.path.normpath(os.path.join(KOK, os.environ[ad]))
+    bitir(OLCULEMEDI, "iOS kökü verilmedi — `SK_IOS_KOK` ver (sessiz kardeş klasör varsayılanı yok; ölçülemedi)")
+
+
 COGUL_JETON = re.compile(r"%(\d+\$)?#@(\w+)@")
 COGUL_INDISSIZ = re.compile(r"%%|%(?!\d+\$)")
 

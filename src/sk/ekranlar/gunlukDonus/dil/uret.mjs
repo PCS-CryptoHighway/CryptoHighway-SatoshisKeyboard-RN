@@ -3,7 +3,7 @@
  * Blok 100 · Daily Return (a) DİL tablosu — iOS `Localizable.strings`ten düz JSON'a
  * (A-15 `ayarlar/dil/uret.mjs` deseni). Elle düzenlenmez.
  *
- * Kaynak SALT OKUNUR: iOS çalışma kopyası (`SK_AYNA_IOS` ya da `../IOS`; nöbet ref'i 50dffdc9).
+ * Kaynak SALT OKUNUR: iOS çalışma kopyası (`--ios` → `SK_IOS_KOK` → `SK_AYNA_IOS`, yoksa hata; nöbet ref'i 50dffdc9).
  * Anahtarlar AŞAĞIDA ADIYLA: `DailyReturnActivityCard` ile `DailyReturnSceneHost`
  * CTA bölümünün okuduğu sözler (Blok 115: sahnenin tamamı + taç); önek süpürmesi yok. Ödül duvarının tek metni
  * (`sk.terminal.hata.hesapBagla`) Server aynasından (`tT`), hata metinleri ortak
@@ -16,14 +16,13 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iosKoku } from '../../../../../tools/iosKok.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
-const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
-const iosIx = args.indexOf('--ios');
-// Varsayılan kök filonun iOS aynası (`SK_AYNA_IOS`), yoksa kardeş `../IOS`. `etiket.ready` /
-// `etiket.tomorrow` iOS birlesim-6'da (4189979e) doğdu; `sk` ucunda yoksa 🔴 dürüst.
-const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : process.env.SK_AYNA_IOS ? resolve(KOK, process.env.SK_AYNA_IOS) : resolve(KOK, '..', 'IOS'));
+// `etiket.ready` / `etiket.tomorrow` iOS birlesim-6'da (4189979e) doğdu; kökte yoksa 🔴 dürüst.
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` (`SK_AYNA_IOS` takma ad) → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const DOGRULA = args.includes('--dogrula');
 
 export const ANAHTARLAR = [

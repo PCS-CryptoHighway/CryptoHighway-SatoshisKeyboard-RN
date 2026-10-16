@@ -32,11 +32,11 @@ import vm from 'node:vm';
 import { ustuneUygula } from '../dil-ustune.mjs';
 import { cogulDuzle, plistCoz } from '../../src/sk/ekranlar/ilerleme/kaynak/cikar.mjs';
 import cogulMetin from '../jest/cogulMetin.js';
+import { iosKoku } from '../iosKok.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-// `SK_IOS_KOK` (mağaza nöbetiyle aynı ad): iOS kökü başka bir worktree'deyse (ör. kardeş `../IOS` çalışma
-// ağacı `origin/sk`nin gerisindeyken). Yoksa kardeş `../IOS`.
-const IOS = resolve(process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS'), 'CryptoHighway');
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` (`SK_AYNA_IOS` takma ad) → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = resolve(iosKoku(), 'CryptoHighway');
 // `SK_AYNA_SERVER`: Server kökü başka bir worktree'deyse (ör. Server dalı henüz
 // `sk`ye birleşmemişken RN aynası o dala eşitlenir). Yoksa kardeş `../Server`.
 const SERVER = resolve(process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server'), 'src');
