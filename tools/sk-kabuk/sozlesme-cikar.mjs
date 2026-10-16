@@ -23,11 +23,12 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iosKoku } from '../iosKok.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
-const iosIx = args.indexOf('--ios');
-const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS'));
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const DOGRULA = args.includes('--dogrula');
 const HEDEF = resolve(KOK, 'src/sk/kabuk/sozlesme/skDunya.json');
 const KABUK = resolve(IOS, 'CryptoHighway/SK/Kabuk');

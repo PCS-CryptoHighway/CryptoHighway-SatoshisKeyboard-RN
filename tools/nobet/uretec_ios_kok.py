@@ -16,7 +16,8 @@ Hermetik: kardeş iOS deposuna dokunmaz, yalnız geçici klasör; her koşu `--d
   K6 AĞAÇ    — koşular izlenen dosyaların hâlini değiştirmedi (`git status`)
   K7 TEK KAPI — her üreteç `iosKoku(` çağırır; kodunda `../IOS` / `'..', 'IOS'` varsayılanı yok
   K8 YARDIMCI — `tools/iosKok.mjs` `SK_IOS_KOK` okur, `SK_IOS_DIR` / `../IOS` okumaz
-  K9 NÖBET   — `ayarlar/nobet.sh` kökü `SK_IOS_KOK`'tan alır (`SK_IOS_DIR` yalnız takma ad), `../IOS` yok
+  K9 NÖBET   — üreteci çağıran 4 nöbet `../IOS` yazmaz; `--ios` veren kökü `SK_IOS_KOK`'tan alır
+               (`ayarlar/nobet.sh`: `SK_IOS_DIR` yalnız takma ad; yoksa ⚪)
 """
 import os
 import re
@@ -38,7 +39,9 @@ URETECLER = [
     "tools/sk-kabuk/sozlesme-cikar.mjs",
     "tools/sk-kabuk/bilgi-ayna.mjs",
 ]
-AYARLAR_NOBET = "src/sk/ekranlar/ayarlar/nobet.sh"
+# Üreteci çağıran nöbetler: kök ya `SK_IOS_KOK`'tan gelir ya da üretece bırakılır; `../IOS` yazılmaz.
+NOBETLER = ["src/sk/ekranlar/ayarlar/nobet.sh", "src/sk/ekranlar/magaza/nobet.sh",
+            "src/sk/ekranlar/rehber/dil/nobet.sh", "src/sk/ekranlar/lonca/sozlesme/nobet.sh"]
 YOK_ILETI = "iOS kökü verilmedi"
 # Filo env'inde iOS kökü taşıyan her ad koşudan çıkarılır; testi yalnız verilen env belirler.
 SIL = ("SK_IOS_KOK", "SK_IOS_DIR", "SK_KABUK_IOS_KOK", "SK_AYNA_IOS")
@@ -86,10 +89,11 @@ def main():
             hatalar.append(f"K7 {u}: `iosKoku(` çağırmıyor")
         if VARSAYILAN.search(kod):
             hatalar.append(f"K7 {u}: sessiz `../IOS` varsayılanı var")
-    nobet = kod_satirlari(AYARLAR_NOBET).replace("$KOK/../IOS", "../IOS")
-    nobet = "\n".join(s for s in nobet.split("\n") if not s.lstrip().startswith("#"))
-    if "SK_IOS_KOK" not in nobet or "../IOS" in nobet:
-        hatalar.append(f"K9 {AYARLAR_NOBET}: kök `SK_IOS_KOK`'tan değil ya da `../IOS` varsayılanı var")
+    for yol in NOBETLER:
+        nobet = open(os.path.join(KOK, yol), encoding="utf-8").read()
+        nobet = "\n".join(s for s in nobet.split("\n") if not s.lstrip().startswith("#"))
+        if "SK_IOS_KOK" not in nobet and "--ios" in nobet or "../IOS" in nobet:
+            hatalar.append(f"K9 {yol}: iOS kökü `SK_IOS_KOK`'tan değil ya da `../IOS` varsayılanı var")
     once = agac()
     with tempfile.TemporaryDirectory(prefix="sk357-") as tmp:
         bos_a, bos_b, sahte = (os.path.join(tmp, ad) for ad in ("bosA", "bosB", "sahte"))
@@ -119,7 +123,7 @@ def main():
         for h in hatalar:
             print(f"  {h}")
         bitir(KIRMIZI, f"{AD}: {len(hatalar)} ihlal")
-    bitir(YESIL, f"{AD}: {len(URETECLER)} üreteç × K1–K7 + yardımcı + ayarlar nöbeti — kök --ios → SK_IOS_KOK → açık hata")
+    bitir(YESIL, f"{AD}: {len(URETECLER)} üreteç × K1–K7 + yardımcı + 4 nöbet — kök --ios → SK_IOS_KOK → açık hata")
 
 
 if __name__ == "__main__":

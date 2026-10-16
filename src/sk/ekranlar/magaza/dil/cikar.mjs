@@ -21,19 +21,13 @@ import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
+import { iosKoku } from '../../../../../tools/iosKok.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const MAGAZA = resolve(BURASI, '..');
 const args = process.argv.slice(2);
-const iosIx = args.indexOf('--ios');
-// Kök (RN 357, öteki üreteçlerle aynı sıra): `--ios <yol>` → `SK_IOS_KOK` → açık hata. Sessiz `../IOS`
-// varsayılanı YOK: RN 350'de eski kardeş klasör tabloya eski sözleri geri yazdı (nöbet `uretec_ios_kok`).
-const iosKaynak = iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK;
-if (!iosKaynak || iosKaynak.startsWith('--')) {
-  console.error('⚪ ölçülemedi: iOS kökü verilmedi — `--ios <yol>` ya da `SK_IOS_KOK` ver (sessiz ../IOS varsayılanı yok)');
-  process.exit(2);
-}
-const IOS = resolve(iosKaynak);
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const DOGRULA = args.includes('--dogrula');
 
 const kaynaklar = dir =>

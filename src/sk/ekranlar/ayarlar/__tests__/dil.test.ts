@@ -19,12 +19,12 @@ import en from '../dil/en.json';
 import tr from '../dil/tr.json';
 import android from '../dil/android.json';
 import { aT, aTf, ayarYereli } from '../dil';
-import { kosullu } from '../../../../../tools/jest/kardesDepo';
+import { kosullu, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 const { cogulMetinleri, cogulYolu } = require('../../../../../tools/jest/cogulMetin');
 
 const KLASOR = path.resolve(__dirname, '..');
-const KOK = path.resolve(KLASOR, '../../../..');
-const IOS = process.env.SK_IOS_DIR || path.resolve(KOK, '..', 'IOS');
+// iOS kökü filo kuralından (RN 357): `SK_IOS_KOK` → `SK_IOS_DIR` (takma ad) → ../IOS (`tools/jest/kardesRef.js`).
+const IOS = kardesKaynak('IOS').kok;
 
 /** Ekran kaynağındaki sabit `aT('…')` / `aTf('…'` anahtarları. */
 const kaynakAnahtarlari = () => {

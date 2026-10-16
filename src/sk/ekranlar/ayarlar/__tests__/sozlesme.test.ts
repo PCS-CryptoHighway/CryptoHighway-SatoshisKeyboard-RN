@@ -19,7 +19,7 @@ import { EKRAN_KONULARI, KAYIT_GECIKMESI_MS, TEYIT_MS } from '../BildirimAyarlar
 import { EKRAN_KONU_KODLARI } from '../bildirimKonuKaydi';
 import { saatDilimi } from '../dil';
 import { MADALYA } from '../Istatistik';
-import { kosullu, kosulluBlok } from '../../../../../tools/jest/kardesDepo';
+import { kosullu, kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
 jest.mock('react-native-localize', () => ({ getTimeZone: jest.fn(() => 'Europe/Istanbul') }));
 jest.mock('i18next', () => ({ language: 'en', t: (k: string) => k }));
@@ -31,7 +31,8 @@ const { rotaTablosu } = require(path.join(SRC, 'services/__contract__/rotalar-ur
 const anlik = require(path.join(SRC, 'services/__contract__/server-rotalar.json'));
 
 const SERVER = process.env.SK_SERVER_DIR || path.resolve(KOK, '..', 'Server');
-const IOS = process.env.SK_IOS_DIR || path.resolve(KOK, '..', 'IOS');
+// iOS kökü filo kuralından (RN 357): `SK_IOS_KOK` → `SK_IOS_DIR` (takma ad) → ../IOS (`tools/jest/kardesRef.js`).
+const IOS = kardesKaynak('IOS').kok;
 const serverVar = fs.existsSync(path.join(SERVER, 'src', 'app.ts'));
 const iosVar = fs.existsSync(path.join(IOS, 'CryptoHighway', 'Utils', 'EffectsSettings.swift'));
 const sOku = (p: string) => fs.readFileSync(path.join(SERVER, p), 'utf8');

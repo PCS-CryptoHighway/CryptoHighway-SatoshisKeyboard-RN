@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iosKoku } from '../iosKok.mjs';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -34,7 +35,8 @@ const arg = (ad, varsayilan) => {
 };
 // `SK_AYNA_SERVER` (uyanış aynasıyla aynı değişken): Server dalı `sk`ye birleşmeden önce o worktree'ye eşitle.
 const SERVER = resolve(arg('--server', process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server')), 'src', 'content', 'sk');
-const IOS = resolve(arg('--ios', process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')), 'CryptoHighway', 'SK', 'Bilgi');
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = resolve(iosKoku(args), 'CryptoHighway', 'SK', 'Bilgi');
 const HEDEF = resolve(KOK, 'src', 'sk', 'bilgi');
 const DOGRULA = args.includes('--dogrula');
 

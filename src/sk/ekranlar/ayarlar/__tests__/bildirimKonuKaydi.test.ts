@@ -19,10 +19,10 @@ import {
   type BildirimEkranHali,
   type BildirimKayitGovdesi,
 } from '../bildirimKonuKaydi';
-import { kosulluBlok } from '../../../../../tools/jest/kardesDepo';
+import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
 
-const KOK = path.resolve(__dirname, '../../../../..');
-const IOS = process.env.SK_IOS_DIR || path.resolve(KOK, '..', 'IOS');
+// iOS kökü filo kuralından (RN 357): `SK_IOS_KOK` → `SK_IOS_DIR` (takma ad) → ../IOS (`tools/jest/kardesRef.js`).
+const IOS = kardesKaynak('IOS').kok;
 const NOBET = path.join(IOS, 'tools/numbers/bildirim_konu_koruma_guard.py');
 const MODEL = path.join(IOS, 'CryptoHighway/ViewModel/Notifications/BildirimKonuKaydi.swift');
 const iosVar = fs.existsSync(NOBET) && fs.existsSync(MODEL);

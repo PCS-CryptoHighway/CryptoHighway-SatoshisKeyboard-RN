@@ -3,7 +3,7 @@
 # ↔ RN `src/sk/ekranlar/lonca/{dil,sozlesme}/*.json` (A-20). Alan listelerinin RN
 # tipleriyle eşliğini jest ölçer (`__tests__/sozlesme.test.ts`); bu nöbet JSON'un
 # KAYNAĞINDAN kaymadığını ölçer.
-# Kaynak: varsayılan ../IOS ve ../Server çalışma kopyaları (hangi dalda oldukları
+# Kaynak: iOS `--ios` → `SK_IOS_KOK` → yoksa ⚪ (RN 357); Server varsayılanı ../Server (hangi dalda oldukları
 # önemli: üretim `origin/sk`ten yapıldı — `--ios/--server` ile arşiv verilebilir).
 # Çıkış (tools/nobet/ortak.py ile aynı): 0 🟢 · 1 🔴 · 2 ⚪ (IOS/Server klasörü yok).
 cd "$(git rev-parse --show-toplevel)" || exit 1

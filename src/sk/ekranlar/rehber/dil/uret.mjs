@@ -27,12 +27,12 @@ import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
+import { iosKoku } from '../../../../../tools/iosKok.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
-const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
-const iosIx = args.indexOf('--ios');
-const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS'));
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const DOGRULA = args.includes('--dogrula');
 
 /** RN ekranı → iOS kaynak dosyası (CryptoHighway/ altında). */

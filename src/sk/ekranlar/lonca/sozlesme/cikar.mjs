@@ -25,6 +25,7 @@ import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
+import { iosKoku } from '../../../../../tools/iosKok.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
@@ -33,8 +34,9 @@ const arg = ad => {
   const i = args.indexOf(ad);
   return i >= 0 ? args[i + 1] : undefined;
 };
-// `SK_IOS_KOK` · `SK_AYNA_SERVER` (öteki üreticilerle aynı ad): kaynak dal `sk`ye inmeden o worktree'ye eşitlenir.
-const IOS = resolve(arg('--ios') ?? (process.env.SK_IOS_KOK || resolve(KOK, '..', 'IOS')));
+// `SK_AYNA_SERVER` (öteki üreticilerle aynı ad): kaynak dal `sk`ye inmeden o worktree'ye eşitlenir.
+// Kök: `tools/iosKok.mjs` (RN 357) — `--ios <yol>` → `SK_IOS_KOK` → açık hata; sessiz kardeş klasör varsayılanı yok.
+const IOS = iosKoku(args);
 const SERVER = resolve(arg('--server') ?? (process.env.SK_AYNA_SERVER || resolve(KOK, '..', 'Server')));
 const DOGRULA = args.includes('--dogrula');
 
