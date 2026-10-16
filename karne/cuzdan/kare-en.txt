@@ -1,4 +1,4 @@
-# RN 364 L2 · ACTIVITY kartı · jest ağacı (en) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır (test verisi)
+# RN 364 L2 + D-2 · ACTIVITY kartı · jest ağacı (en) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır (test verisi)
 
 ## satırlar
 [sk-cuzdan-hareket-baslik] ACTIVITY
@@ -34,7 +34,7 @@
 ## modül kapalı (404)
 [sk-cuzdan-hareket-baslik] ACTIVITY
 [Text] i
-[sk-cuzdan-hareket-durum] Account linking isn't open yet.
+[sk-cuzdan-hareket-durum] NOT OPEN ON THIS SERVER
 
 ## ulaşılamadı (ağ)
 [sk-cuzdan-hareket-baslik] ACTIVITY

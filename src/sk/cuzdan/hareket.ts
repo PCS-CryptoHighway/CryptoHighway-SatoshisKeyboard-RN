@@ -7,7 +7,7 @@
  *     `apiClient` burada çağrılmaz.
  *   · Dürüst hâl (iOS 363 `SKUyanisCuzdanHareketleri` + `SKCuzdanServisi.yukle`): yanıt yok →
  *     `soruluyor`; sunucu cevap verdi ama hesap istedi → `hesap`; 404 (modül bayrağı kapalı) →
- *     `kapali`; yalnız gerçekten okunamadı (ağ · 5xx · eski Server `activity` yok · oturum yok) →
+ *     `kapali` («BU SUNUCUDA AÇIK DEĞİL», orkestra D-2); yalnız gerçekten okunamadı (ağ · 5xx · eski Server `activity` yok · oturum yok) →
  *     `offline`; `[]` → `bos` (dört parça); satır → `var`. Sıfır uydurulmaz, OFFLINE uydurulmaz.
  *   · Etiket kaynağın adıdır (`cuzdan.hareket.tur.<kind>`), bilinmeyen tür `…tur.other`;
  *     parçalar işaretli, para `p1xMetni` (P1X defteri), zaman UTC (web ile aynı biçim).

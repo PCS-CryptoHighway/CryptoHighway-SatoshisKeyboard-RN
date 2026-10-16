@@ -32,9 +32,9 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
   H9 iOS 363 hâl/rol hizası (onay 67 §L L2): (a) boş hâl DÖRT parça — `tray` glifi · `cuzdan.hareket.bos.baslik`
      (`satir`) · `cuzdan.hareket.bos` · kapı `cuzdan.hareket.bos.kapi` → `bilgiSayfasiAc` ⓘ `wallet.activity`;
      anahtarlar EN+TR iOS `uyanis.cuzdan.hareket.bos*` baytı (H8 de bakar), TR defterde (`BEKLENEN_364_L2`).
-     (b) sebep ayrı: kart `sk.paket.hata.hesap` · `uyanis.cuzdan.kapali` · `sk.m3.durum.offline` okur, hâl
-     makinesi `hataSebebi` taşır; söz RN kataloğunda iOS baytıyla (EN+TR: paket ↔ iOS `Localizable`, uyanış ↔
-     iOS `SKUyanis`). (c) başlık M0 `frag.wallet` ACTIVITY etiketi: rol `etiket` + soluk, ⓘ başlığı dil
+     (b) sebep ayrı: kart `sk.paket.hata.hesap` · `sk.m3.durum.kapali` (404; orkestra D-2, bağlama sözü değil) ·
+     `sk.m3.durum.offline` okur, hâl makinesi `hataSebebi` taşır; söz RN kataloğunda iOS `Localizable` baytıyla
+     (EN+TR). `uyanis.cuzdan.kapali` kartta 0. (c) başlık M0 `frag.wallet` ACTIVITY etiketi: rol `etiket` + soluk, ⓘ başlığı dil
      duyarlı büyütülünce iOS `uyanis.cuzdan.hareketler` ile bayt bayt; zaman rolü `etiket`.
 """
 import json
@@ -178,7 +178,7 @@ if server_olculdu:
 
 # ── H5 dürüst hâl ───────────────────────────────────────────────────────────
 if kart is not None:
-    for anahtar in ("sk.m3.durum.offline", "sk.m3.durum.soruluyor", "sk.paket.hata.hesap", "uyanis.cuzdan.kapali"):
+    for anahtar in ("sk.m3.durum.offline", "sk.m3.durum.soruluyor", "sk.paket.hata.hesap", "sk.m3.durum.kapali"):
         if anahtar not in yorumsuz(kart) and anahtar not in yorumsuz(hareket):  # yorumdaki anma sayılmaz (K41)
             kirmizi.append(f"H5 kart `{anahtar}` anahtarını okumuyor")
     if "skT(" not in kart:
@@ -332,7 +332,7 @@ elif civi_olculdu:
 
 # ── H9 iOS 363 hâl/rol hizası (onay 67 §L L2) ────────────────────────────────
 DIL_PAKET = "src/sk/paket/dil/{dil}.json"
-DIL_UYANIS = "src/sk/uyanis/dil/{dil}.json"
+DIL_KABUK = "src/sk/kabuk/dil/{dil}.json"
 IOS_LOCALIZABLE = "CryptoHighway/Localization/{dil}.lproj/Localizable.strings"
 
 
@@ -354,9 +354,11 @@ if kart is not None:
     for hal, desen in (("soruluyor", r"soruluyor: \(\) => skT\('sk\.m3\.durum\.soruluyor'"),
                        ("offline", r"offline: \(\) => skT\('sk\.m3\.durum\.offline'"),
                        ("hesap", r"hesap: \(\) => paketT\('sk\.paket\.hata\.hesap'"),
-                       ("kapali", r"kapali: \(\) => ut\('uyanis\.cuzdan\.kapali'\)")):
+                       ("kapali", r"kapali: \(\) => skT\('sk\.m3\.durum\.kapali'")):
         if not re.search(desen, k9):
-            kirmizi.append(f"H9 {KART}: `{hal}` hâli kendi sözünü okumuyor (iOS: hesap `sk.paket.hata.hesap` · kapalı `uyanis.cuzdan.kapali` · OFFLINE `sk.m3.durum.offline`)")
+            kirmizi.append(f"H9 {KART}: `{hal}` hâli kendi sözünü okumuyor (iOS: hesap `sk.paket.hata.hesap` · 404 `sk.m3.durum.kapali` · OFFLINE `sk.m3.durum.offline`)")
+    if "uyanis.cuzdan.kapali" in k9:
+        kirmizi.append(f"H9 {KART}: 404 bağlama sözü `uyanis.cuzdan.kapali` (orkestra D-2: `sk.m3.durum.kapali`)")
     if "sk.m3.durum.bos" in k9:
         kirmizi.append(f"H9 {KART}: boş hâl tek satır `sk.m3.durum.bos` (iOS dört parça)")
 if "export const hataSebebi" not in hareket or "hataSebebi(hata)" not in hareket:
@@ -368,11 +370,11 @@ if ios_olculdu:
         ios_l = {k: v for k, v in re.findall(r'^"(sk\.paket\.hata\.hesap|sk\.m3\.durum\.[a-z]+)" = "((?:[^"\\]|\\.)*)";',
                                              git_oku(ios_kok, ios_ref, IOS_LOCALIZABLE.format(dil=dil)) or "", re.M)}
         rn_p = json.loads(oku(DIL_PAKET.format(dil=dil)) or "{}")
-        rn_u = json.loads(oku(DIL_UYANIS.format(dil=dil)) or "{}")
+        rn_k = json.loads(oku(DIL_KABUK.format(dil=dil)) or "{}")
         kat = json.loads(oku(KATALOG_EN if dil == "en" else KATALOG_TR) or "{}").get("sayfalar", {}).get("wallet.activity", {})
         ciftler = (
             ("sk.paket.hata.hesap", rn_p.get("sk.paket.hata.hesap"), ios_l.get("sk.paket.hata.hesap")),
-            ("uyanis.cuzdan.kapali", rn_u.get("uyanis.cuzdan.kapali"), ios_u.get("uyanis.cuzdan.kapali")),
+            ("sk.m3.durum.kapali", rn_k.get("sk.m3.durum.kapali"), ios_l.get("sk.m3.durum.kapali")),
             ("başlık (ⓘ büyük harf) ↔ uyanis.cuzdan.hareketler", _tr_buyuk(kat.get("baslik", ""), dil), ios_u.get("uyanis.cuzdan.hareketler")),
         )
         for ad, rn_v, ios_v in ciftler:

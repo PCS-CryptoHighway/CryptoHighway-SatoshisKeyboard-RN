@@ -10,8 +10,9 @@
  *   · satır: etiket + parçalar `satirMetni`, zaman `etiket` soluk (iOS; ikincil ton yok).
  *   · boş (`[]`): DÖRT parça — `tray` glifi · başlık `satir` · sebep `satirMetni` soluk · kapı
  *     «Burada ne görünür ›» `satirMetni` vurgu, 44 pt → ⓘ `wallet.activity`. Söz iOS ONAY63 baytı.
- *   · okunamadı: sebep ayrı (iOS `SKCuzdanHatasi`) — hesap `sk.paket.hata.hesap` · kapalı
- *     `uyanis.cuzdan.kapali` · ulaşılamadı `sk.m3.durum.offline` · bekleniyor `sk.m3.durum.soruluyor`.
+ *   · okunamadı: sebep ayrı (iOS `SKCuzdanHatasi`) — hesap `sk.paket.hata.hesap` · 404 bayrak kapalı
+ *     `sk.m3.durum.kapali` (orkestra D-2: bayrak listeyi de kapatır, kart Classic'te de var; bağlama
+ *     sözü değil) · ulaşılamadı `sk.m3.durum.offline` · bekleniyor `sk.m3.durum.soruluyor`.
  *     Söz katalogdan; kod literali yalnız `DURUM_METNI` yedeği.
  */
 import React from 'react';
@@ -27,7 +28,6 @@ import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import { SkBilgiKatalog } from '../bilgi/SkBilgiKatalog';
 import { bilgiSayfasiAc } from '../bilgi/SkBilgiSayfasi';
 import { paketT } from '../paket/dil';
-import { ut } from '../uyanis/metin';
 import { cT } from './dil';
 import { seciliParaDili } from '../para/sanalDolar';
 import type { CuzdanHareketi } from '../paket/sozlesme';
@@ -36,14 +36,14 @@ import { hareketEtiketi, hareketParcalari, hareketPozitif, hareketZamani, useSkC
 const BILGI_KIMLIGI = 'wallet.activity';
 
 /**
- * Tek satır hâl sözü — iOS `SKUyanisCuzdanHareketleri` `else` dalı ile aynı anahtarlar: `SKM3KokDurumu`
- * (`sk.m3.durum.*` kabuk · `sk.paket.hata.hesap` paket kataloğu) + `uyanis.cuzdan.kapali` (uyanış tablosu).
+ * Tek satır hâl sözü — iOS `SKM3KokDurumu` sözleri: `sk.m3.durum.*` (kabuk) + `sk.paket.hata.hesap` (paket
+ * kataloğu). 404 = `.kapali` «BU SUNUCUDA AÇIK DEĞİL» (orkestra D-2, KARAR 57 bir rol bir söz).
  */
 const DURUM_METNI: Record<Exclude<HareketDurumu, 'var' | 'bos'>, () => string> = {
   soruluyor: () => skT('sk.m3.durum.soruluyor', 'CONNECTING…'),
   offline: () => skT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED'),
   hesap: () => paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.'),
-  kapali: () => ut('uyanis.cuzdan.kapali'),
+  kapali: () => skT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER'),
 };
 
 /** Boş defter (Server `activity == []`) — iOS `emptyState` dört parçası; satır uydurulmaz, "yakında" yazılmaz. */

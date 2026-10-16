@@ -116,7 +116,9 @@ M = [
     ("K38 boş kapı sözü iOS'tan sapar (EN)", EN, '"cuzdan.hareket.bos.kapi": "What shows up here ›"', '"cuzdan.hareket.bos.kapi": "What shows up here >"', NJ),
     ("K40 ⓘ kapısı Classic kabukta da çizilir", KART, "<BosHal sk={sk} ", "<BosHal sk={true} ", J),
     ("K41 hesap hâli kapalı sözünü basar", KART,
-     "  hesap: () => paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.'),", "  hesap: () => ut('uyanis.cuzdan.kapali'),", NJ),
+     "  hesap: () => paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.'),", "  hesap: () => skT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER'),", NJ),
+    ("K47 404 OFFLINE sözüne döner (orkestra D-2)", KART, "  kapali: () => skT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER'),", "  kapali: () => skT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED'),", NJ),
+    ("K48 404 bağlama sözüne döner (orkestra D-2)", KART, "  kapali: () => skT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER'),", "  kapali: () => paketT('uyanis.cuzdan.kapali', 'Account linking isn\\'t open yet.'),", NJ),
     ("K42 zaman ikincil role döner", KART, 'testID="sk-cuzdan-hareket-zaman" rol="etiket"', 'testID="sk-cuzdan-hareket-zaman" rol="bilgi"', NJ),
     # onay 69 (DENETIM-TR-ONAY-69-RN-2026-10-16 §L L1: 3/3 ONAY → defter 0, BEKLENEN_364_L2 boş; ters kural)
     ("K44 onaylı L2 anahtarı kümeye geri döner", KUME, "BEKLENEN_364_L2 = frozenset()",

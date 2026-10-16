@@ -308,7 +308,7 @@ const WalletScreen = () => {
 
         {/* ── 4. ACTIVITY (M0 `frag.wallet` son bölümü; ⓘ `wallet.activity`; DERSLER KARAR 115 S4,
             RN Blok 364) — oyunun tek defterindeki para hareketleri, `/sk/wallet` `activity[]`
-            (üst çubukla BİR istek). Okunamazsa OFFLINE · NOT CONNECTED, boşsa EMPTY · NO ENTRIES YET. */}
+            (üst çubukla BİR istek). Boşsa iOS dört parçası; okunamazsa sebebiyle: hesap · BU SUNUCUDA AÇIK DEĞİL · OFFLINE. */}
         <SkCuzdanHareketleri />
       </ScrollView>
 
