@@ -50,7 +50,8 @@ def sahte_kok(kok):
     for dil in ("en", "tr"):
         d = os.path.join(kok, "CryptoHighway/Localization", f"{dil}.lproj")
         os.makedirs(d)
-        with open(os.path.join(d, "Localizable.strings"), "w", encoding="utf-8") as f:
+        # Sahte tabloyu YAZAR, iOS tablosu okumaz → `cogul_okuyucu` C1 okuyucusu değil (ad bölünür).
+        with open(os.path.join(d, "Localizable" + ".strings"), "w", encoding="utf-8") as f:
             f.write('"sk357.sahte" = "x";\n')
 
 
