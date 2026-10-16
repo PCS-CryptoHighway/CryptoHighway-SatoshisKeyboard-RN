@@ -20,6 +20,15 @@ Relic eki (onay 70 §D-2 – D-3 · §L L3; orkestra KARARI: KARAR 57 d + 116 c)
   U7 EK — RN'nin bütün TR dil tablolarında (`src/**/tr.json`, izlenen) İngilizce «relic»e kesmeli Türkçe ek 0.
   U8 ÇAPA — `dojo.worn.empty` (salon) · `a11y.relics.owned#one/#other` (ilerleme) onay 70 §D baytı ve iOS ile bayt bayt.
   U9 DEFTER — üç satır onay 71 okuyana dek defterde (BEKLENEN_369_L3 / ONAY_369_L3).
+
+Eşya türü relic (KARAR 116 eki f–g; onay 72 §D-1 – D-2; orkestra KARARI):
+  U10 TÜR SÖZÜ — bütün TR dil tabloları + ⓘ TR aynaları (`src/sk/bilgi/icerik-tr/*.json`) eşya türü relic'in
+      ikinci/üçüncü sözü 0: Türkçeleşmiş «relik» (söz başı sınırı; «reliği» dahil, «bir kerelik» sayılmaz) ve
+      tür rolünde «KALINTI/Kalıntı/kalıntı». Nadirlik derecesi «Kalıntı» ayrı rol → adlı istisna DERECE; Server
+      ⓘ aynası tür satırı istemcide elle düzeltilmez → adlı istisna AYNA_BEKLER (Server 372 ayna dalgası).
+      İsabet vermeyen istisna bayat → 🔴.
+  U11 ÇAPA — beş Tally satırı karar baytıyla ve iOS `Tally.strings` ile bayt bayt.
+  U12 DEFTER — beş satır onay 74 okuyana dek defterde (BEKLENEN_369_L4 / ONAY_369_L4).
 """
 import json
 import os
@@ -30,6 +39,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
 from onaysiz_369 import BEKLENEN_369, ONAY_369, BEKLENEN_369_L3, ONAY_369_L3  # noqa: E402
+from onaysiz_369 import BEKLENEN_369_L4, ONAY_369_L4  # noqa: E402
 from ortak import izlenen_dosyalar  # noqa: E402
 
 AD = "unvan_369"
@@ -59,6 +69,45 @@ IOS_KARSILIK = {  # RN satırı → iOS (tablo, anahtar ya da stringsdict yolu)
     f"{ILERLEME_TR}:a11y.relics.owned#one": "a11y.relics.owned",
     f"{ILERLEME_TR}:a11y.relics.owned#other": "a11y.relics.owned",
 }
+
+HARF = "A-Za-zÇĞİÖŞÜçğıöşü"
+RELIK = re.compile(rf"(?<![{HARF}])(?:[Rr]eli[kğ]|REL[İI][KĞ])")
+KALINTI = re.compile(rf"(?<![{HARF}])(?:[Kk]al[ıi]nt[ıi]|KAL[Iİ]NT[Iİ])")
+BILGI_TR = "src/sk/bilgi/icerik-tr/*.json"
+# Nadirlik derecesi «Kalıntı» (Sıradan · Nadir · Destansı · Kalıntı) — ayrı rol, KALIR (KARAR 116 g).
+DERECE = frozenset({
+    "src/sk/paket/dil/tr.json:sk.paket.nadirlik.relic",
+    "src/sk/paket/dil/tr.json:sk.paket.oran.cosmetic.relic",
+    "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json:sayfalar.inventory.cosmetics.nasil[1]",
+    "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json:sayfalar.lfa.drops.nasil[2]",
+    "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json:sayfalar.lfa.items.nasil[2]",
+})
+# Server ⓘ aynası (tür rolü, «Doktrin relikleri»): RN'de elle dokunulmaz; Server 372 ayna dalgasıyla gelir.
+# Ayna inince isabet biter → istisna bayat 🔴 → bu satır silinir.
+AYNA_BEKLER = frozenset({
+    "src/sk/bilgi/icerik-tr/ch.icerik.tr.json:sayfalar.ch.activity.lfa.nasil[4]",
+})
+IOS_TALLY = "CryptoHighway/Localization/tr.lproj/Tally.strings"
+CAPA_L4 = {
+    f"{ILERLEME_TR}:tally.source.relic": "İLK KAZANILMIŞ RELIC",
+    f"{ILERLEME_TR}:tally.channel": ("Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, "
+                                     "kazanılmış her relic, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."),
+    f"{ILERLEME_TR}:tally.sigil.the-shelf.desc": "Yüz. Her relic burada saymaya başlar.",
+    f"{ILERLEME_TR}:tally.sigil.the-patient-hand.desc": ("Üç yüz elli. Hiçbir zincir sayısı buraya tek başına "
+                                                         "ulaşmaz. Relic, yaldızlı parça, tamamlanmış hat."),
+    f"{ILERLEME_TR}:tally.sigil.the-long-wall.desc": ("Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, "
+                                                      "her relic tutulmuş."),
+}
+
+
+def ios_tally():
+    k = kardes_kaynak("IOS")
+    r = subprocess.run(["git", "-C", k["kok"], "show", f"{k['ref']}:{IOS_TALLY}"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    return {m.group(1): m.group(2) for m in
+            re.finditer(r'^[ \t]*"((?:[^"\\]|\\.)*)"[ \t]*=[ \t]*"((?:[^"\\]|\\.)*)"[ \t]*;', r.stdout, re.M)}
 
 
 def tablo(dil):
@@ -191,12 +240,72 @@ def main():
     for anah in sorted(set(CAPA_L3) - BEKLENEN_369_L3 - ONAY_369_L3):
         bulgu.append(f"U9 {anah} ne BEKLENEN ne ONAY kümesinde")
 
+    # U10–U12 eşya türü relic (KARAR 116 f–g)
+    bilgi_say = 0
+    for yol in izlenen_dosyalar(BILGI_TR):
+        try:
+            with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+                veri = json.load(f)
+        except (OSError, ValueError):
+            continue
+        once = len(yaprak)
+        def yuru2(x, ad):
+            if isinstance(x, dict):
+                for k2, v2 in x.items():
+                    yuru2(v2, f"{ad}.{k2}" if ad else k2)
+            elif isinstance(x, list):
+                for i2, v2 in enumerate(x):
+                    yuru2(v2, f"{ad}[{i2}]")
+            elif isinstance(x, str):
+                yaprak[f"{yol}:{ad}"] = x
+        yuru2(veri, "")
+        bilgi_say += len(yaprak) - once
+    if bilgi_say < 500:
+        bitir(OLCULEMEDI, f"{AD} (U10): ⓘ TR yaprak sayısı {bilgi_say} — vakum")
+    gorulen = set()
+    for anah, v in sorted(yaprak.items()):
+        if RELIK.search(v):
+            if anah in AYNA_BEKLER:
+                gorulen.add(anah)
+            else:
+                bulgu.append(f"U10 {anah} «{v[:70]}»: «relik» — eşya türü TR'de RELIC (KARAR 116 f)")
+        if KALINTI.search(v):
+            if anah in DERECE:
+                gorulen.add(anah)
+            else:
+                bulgu.append(f"U10 {anah} «{v[:70]}»: «Kalıntı» derece dışında — eşya türü RELIC "
+                             f"(KARAR 116 f; derece ise DERECE istisnasına adıyla yaz)")
+    for anah in sorted((DERECE | AYNA_BEKLER) - gorulen):
+        bulgu.append(f"U10 istisna bayat: {anah} artık isabet değil — istisnayı sil")
+    itally = ios_tally()
+    if itally is None:
+        bitir(OLCULEMEDI, f"{AD} (U11): iOS Tally tablosu okunamadı ({kaynak})")
+    for anah, b in CAPA_L4.items():
+        if yaprak.get(anah) != b:
+            bulgu.append(f"U11 {anah} «{yaprak.get(anah)}» ≠ çapa «{b}» (KARAR 116 f)")
+        iv = itally.get(anah.split(":", 1)[1])
+        if iv != b:
+            bulgu.append(f"U11 {anah} iOS «{iv}» ≠ çapa ({kaynak})")
+    for anah in sorted(BEKLENEN_369_L4):
+        if anah not in d:
+            bulgu.append(f"U12 {anah} onaysız defterde yok (KARAR 81 c; onay 74)")
+        elif d[anah] != yaprak.get(anah):
+            bulgu.append(f"U12 {anah} defter «{d[anah]}» ≠ tablo «{yaprak.get(anah)}»")
+    for anah in sorted(ONAY_369_L4 & set(d)):
+        bulgu.append(f"U12 onaylı {anah} deftere döndü — ters kural (KARAR 81 c)")
+    if BEKLENEN_369_L4 & ONAY_369_L4:
+        bulgu.append("U12 aynı satır hem BEKLENEN hem ONAY kümesinde")
+    for anah in sorted(set(CAPA_L4) - BEKLENEN_369_L4 - ONAY_369_L4):
+        bulgu.append(f"U12 {anah} ne BEKLENEN ne ONAY kümesinde")
+
     if bulgu:
         print("\n".join("   🔴 " + b for b in bulgu))
         bitir(KIRMIZI, f"{AD}: {len(bulgu)} bulgu (kahraman unvanı TR)")
     bitir(YESIL, f"{AD}: 5/5 unvan · İngilizce artık 0 · «·» 0 · EN söze ek 0 · çapa 2/2 · iOS {kaynak} bayt bayt · "
                  f"defter {len(BEKLENEN_369)} bekliyor · onaylı {len(ONAY_369)} · relic eki 0 / {len(yaprak)} TR yaprak "
-                 f"({len(tablolar)} tablo) · çapa L3 3/3 iOS ile · L3 defter {len(BEKLENEN_369_L3)} bekliyor")
+                 f"({len(tablolar)} tablo) · çapa L3 3/3 iOS ile · L3 defter {len(BEKLENEN_369_L3)} bekliyor · "
+                 f"tür sözü relik/KALINTI 0 / {len(yaprak)} yaprak (ⓘ {bilgi_say}; derece {len(DERECE)} · ayna bekler "
+                 f"{len(AYNA_BEKLER)}) · çapa L4 5/5 iOS ile · L4 defter {len(BEKLENEN_369_L4)} bekliyor")
 
 
 if __name__ == "__main__":

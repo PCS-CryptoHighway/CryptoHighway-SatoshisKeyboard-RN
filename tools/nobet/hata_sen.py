@@ -27,7 +27,7 @@ from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 KARAR 113 ilan +
 from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 sonuçlanmış kâr + sefer düz kesme (esya_rn E8 bayt bayt bakar)
 from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 KARAR 114 b Realize All count = 1 (esya_rn E12 bayt bayt bakar)
 from onaysiz_364 import BEKLENEN_364  # noqa: E402 — Blok 364 KARAR 115 S4 cüzdan geçmişi etiketleri (cuzdan_gecmisi H6 bayt bayt bakar)
-from onaysiz_369 import BEKLENEN_369, BEKLENEN_369_L3  # noqa: E402 — Blok 369 kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
+from onaysiz_369 import BEKLENEN_369, BEKLENEN_369_L3, BEKLENEN_369_L4  # noqa: E402 — Blok 369 kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
 
 AD = "hata_sen"
 TR = "src/localization/locales/tr.json"
@@ -79,8 +79,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369 | BEKLENEN_369_L3:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369 | BEKLENEN_369_L3))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

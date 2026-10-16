@@ -17,3 +17,14 @@ ONAY_369_L3 = frozenset({
     "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",
     "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",
 })
+
+# Blok 369 ek (orkestra KARARI; KARAR 116 eki f–g · onay 72 §D-2): eşya türü relic TR'de RELIC — Tally beş satırı
+# «relik» → RELIC (iOS `sk-ios-unvan-369` 8788cee5 baytı, `ilerleme/kaynak/cikar.mjs` ile üretildi). Onay 74 okur.
+BEKLENEN_369_L4 = frozenset({
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-shelf.desc",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-patient-hand.desc",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",
+})
+ONAY_369_L4 = frozenset()

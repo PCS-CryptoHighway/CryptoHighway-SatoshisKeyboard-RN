@@ -510,7 +510,7 @@ describe('ACHIEVEMENTS + THE TALLY', () => {
     } as const;
     const kanal = {
       en: 'Everything on this wall comes from the chamber: chains, gilt pieces, earned relics, finished lines. Nothing else writes here.',
-      tr: 'Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış relikler, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz.',
+      tr: 'Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış her relic, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz.',
     } as const;
     for (const dil of ['en', 'tr'] as const) {
       i18n.language = dil;
