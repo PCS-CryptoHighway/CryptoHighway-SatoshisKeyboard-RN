@@ -17,9 +17,12 @@ const TABLO: Record<string, Record<string, string>> = { en, tr };
 /** Anahtar seçili dilde, yoksa EN; hiçbirinde yoksa `undefined` (çağıran kaynağın adına düşer). */
 export const cT = (anahtar: string): string | undefined => TABLO[skDil()]?.[anahtar] ?? TABLO.en[anahtar];
 
-/** `%@` yer tutucuları sırayla doldurur (iOS `String(format:)` karşılığı, yalnız `%@`). */
+/** `%@` ve konumlu `%1$@` yer tutucularını doldurur (iOS `String(format:)` karşılığı; iOS 363 `kalem.diger` = `%1$@x %2$@`). */
 export const cTf = (anahtar: string, ...degerler: string[]): string => {
   let metin = cT(anahtar) ?? anahtar;
+  degerler.forEach((d, i) => {
+    metin = metin.replace(`%${i + 1}$@`, d);
+  });
   for (const d of degerler) metin = metin.replace('%@', d);
   return metin;
 };
