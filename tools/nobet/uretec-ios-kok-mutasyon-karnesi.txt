@@ -1,0 +1,17 @@
+ayarlar M1 eski sessiz ../IOS varsayılanı döner: öldü (nobet=1)
+ayarlar M2 env okunmaz (RN 350 hâli): öldü (nobet=1)
+ayarlar M3 sıra ters: env --ios'tan önce: öldü (nobet=1)
+ayarlar M4 değersiz --ios koruması düşer: öldü (nobet=1)
+ayarlar M5 kök yokken çıkış 1 (⚪ değil): öldü (nobet=1)
+ayarlar M6 hata iletisi düşer, ../IOS'a sessiz geçer: öldü (nobet=1)
+ayarlar M7 başka env adı (SK_IOS_DIR): öldü (nobet=1)
+magaza M1 eski sessiz ../IOS varsayılanı döner: öldü (nobet=1)
+magaza M2 env okunmaz (RN 350 hâli): öldü (nobet=1)
+magaza M3 sıra ters: env --ios'tan önce: öldü (nobet=1)
+magaza M4 değersiz --ios koruması düşer: öldü (nobet=1)
+magaza M5 kök yokken çıkış 1 (⚪ değil): öldü (nobet=1)
+magaza M6 hata iletisi düşer, ../IOS'a sessiz geçer: öldü (nobet=1)
+magaza M7 başka env adı (SK_IOS_DIR): öldü (nobet=1)
+
+TUTTU 14/14 · geçersiz 0
+ağaç: temiz
