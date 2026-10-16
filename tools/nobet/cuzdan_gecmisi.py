@@ -17,6 +17,10 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
   H6 KARAR 81 c: `src/sk/cuzdan/dil/tr.json`un onaysız satırları `tools/i18n/onaysiz_tr.txt`te
      `dosya:anahtar` biçiminde, tabloyla bayt bayt; defterdeki küme = `onaysiz_364.BEKLENEN_364`
      (onay satırı silerken kümeyi aynı commit'te küçültür).
+     Ters kural (onay 67, DENETIM-TR-ONAY-67-RN-2026-10-16: 73/73 ONAY → defter 364 bölümü 0): defterde
+     OLMAYAN her TR tablo satırı iOS `origin/sk-ios-gecmis-363` `tools/i18n/cuzdan_gecmisi_363_guard.py`
+     `ONAY63` ∪ `ONAY64` çivisinde karşılığı olan ve ona BAYT BAYT eşit satırdır; çivisi yoksa (yeni söz,
+     deftere yazılmadı) ya da çividen saparsa 🔴. Onaylı satır deftere/kümeye dönerse küme farkı 🔴. EN = H8.
   H7 web paritesi: `SK_WEB_DIR` (+ `SK_WEB_REF`, varsayılan `origin/w-laser-349`) verilmişse web
      `src/i18n/{en,tr}/account.json` `activity.kind.<tür>` ile ortak türlerde EN ve TR bayt bayt
      (KARAR 115 S2 ↔ S4 aynı söz); web kökü yoksa ⚪ (bakamadım ≠ yeşil).
@@ -279,6 +283,41 @@ if ios_en and ios_tr:
             if r != v:
                 kirmizi.append(f"H8 iOS {ios_ref} {dil} `{k}` {v!r} ≠ RN {r!r}")
 
+# ── H6 ters kural: defter dışındaki TR = iOS onaylı çivi (ONAY63 ∪ ONAY64) ────────
+IOS_CIVI = "tools/i18n/cuzdan_gecmisi_363_guard.py"
+RN_IOS_ANAHTAR = {v: f"uyanis.cuzdan.kalem.{k}" for k, v in KALEM_IOS.items()}
+RN_IOS_ANAHTAR[TUR + "other"] = "uyanis.cuzdan.hareket.diger"
+
+
+def _civi(metin, ad):
+    """`AD: dict[str, str] = { "anahtar": "değer", ... }` bloğu → dict (Python dize sözdizimi)."""
+    m = re.search(r"^" + ad + r": dict\[str, str\] = \{\n(.*?)\n\}", metin or "", re.M | re.S)
+    if not m:
+        return None
+    return {a: json.loads(f'"{d}"') for a, d in re.findall(r'^\s*"([^"]+)": "((?:[^"\\]|\\.)*)",\s*$', m.group(1), re.M)}
+
+
+civi_metin = git_oku(ios_kok, ios_ref, IOS_CIVI) if ios_olculdu else None
+onay63, onay64 = _civi(civi_metin, "ONAY63"), _civi(civi_metin, "ONAY64")
+civi_olculdu = bool(onay63) and bool(onay64)
+civi_sayi = 0
+if ios_olculdu and not civi_olculdu:
+    kirmizi.append(f"H6 iOS {ios_ref} {IOS_CIVI}: `ONAY63`/`ONAY64` çivisi ayrıştırılamadı (ters kural ölçülemez)")
+elif civi_olculdu:
+    if len(onay63) < 74 or len(onay64) < 4:
+        kirmizi.append(f"H6 iOS {ios_ref} çivi vakumu: ONAY63 {len(onay63)} < 74 · ONAY64 {len(onay64)} < 4 — ayrıştırma şüpheli")
+    onayli = {**onay63, **onay64}
+    for k, v in sorted(tr.items()):
+        if f"{onek}{k}" in defter:
+            continue  # onay bekleyen satır: yukarıdaki defter kuralı bayt bayt bakar
+        ia = RN_IOS_ANAHTAR.get(k) or ("uyanis.cuzdan.hareket." + k[len(TUR):] if k.startswith(TUR) else None)
+        if ia is None or ia not in onayli:
+            kirmizi.append(f"H6 {TR}: {k} «{v}» deftere yazılmadı ve iOS onaylı çivisi yok (yeni söz → defter + onay, KARAR 81 c)")
+            continue
+        civi_sayi += 1
+        if v != onayli[ia]:
+            kirmizi.append(f"H6 {TR}: {k} «{v}» ≠ iOS onaylı çivi {ia} «{onayli[ia]}» (onay 63/64 bayt bayt)")
+
 if kirmizi:
     for k in kirmizi:
         print(f"   {k}")
@@ -289,4 +328,4 @@ if not server_olculdu:
     bitir(OLCULEMEDI, f"{AD}: Server kaynağı okunamadı ({server['kok']} @ {server['ref']}) — etiket kapsamı ölçülemedi")
 if not web_olculdu:
     bitir(OLCULEMEDI, f"{AD}: web kökü yok (`SK_WEB_DIR` @ {web_ref}) — etiket paritesi ölçülemedi; yüzey/sözleşme/Server kapsamı 🟢")
-bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · iOS {ios_ref} {ios_sayi} satır EN+TR bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")
+bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · ters kural {civi_sayi} satır = iOS ONAY63+64 çivisi · iOS {ios_ref} {ios_sayi} satır EN+TR bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")

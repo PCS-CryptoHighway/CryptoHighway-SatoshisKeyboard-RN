@@ -6,7 +6,8 @@
  * `cuzdan.hareket.tur.<EconomyMutationKind>` = kaynağın adı (KARAR 115 §4.3); bilinmeyen tür
  * `cuzdan.hareket.tur.other`. Parça şablonları `%@` (iOS biçimi): `cuzdan.hareket.gold` ·
  * `cuzdan.hareket.kalem.<itemCode>` · `cuzdan.hareket.kalem.other` (`%1$@x %2$@` = adet, kod).
- * TR satırları KARAR 81 c defterinde (`tools/i18n/onaysiz_tr.txt`, küme `onaysiz_364.py`).
+ * TR satırları onay 67'de onaylandı (KARAR 81 c; defter 364 bölümü 0): değerler iOS 363 `ONAY63`/`ONAY64`
+ * çivisiyle bayt bayt, nöbet `cuzdan_gecmisi.py` H6 ters kural.
  */
 import { skDil } from '../kabuk/dil';
 import { sayiEkiDuzelt } from '../sayi/turkceSayiEki';

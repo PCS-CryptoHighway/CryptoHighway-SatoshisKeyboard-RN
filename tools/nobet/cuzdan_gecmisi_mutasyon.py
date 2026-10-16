@@ -23,6 +23,8 @@ HAREKET = "src/sk/cuzdan/hareket.ts"
 KART = "src/sk/cuzdan/SkCuzdanHareketleri.tsx"
 EN = "src/sk/cuzdan/dil/en.json"
 TR = "src/sk/cuzdan/dil/tr.json"
+DEFTER = "tools/i18n/onaysiz_tr.txt"
+KUME = "tools/nobet/onaysiz_364.py"
 TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
 DENETCI = {
     "nobet": ["python3", "tools/nobet/cuzdan_gecmisi.py"],
@@ -65,6 +67,14 @@ M = [
     ("K25 iOS sözünden sapar (EN, yalnız iOS'ta olan tür)", EN, '"cuzdan.hareket.tur.SK_COIN_KASA_BUY": "Live price desk buy"', '"cuzdan.hareket.tur.SK_COIN_KASA_BUY": "Vault buy"', N),
     ("K26 onay 63 §B TR değeri iOS 293dcad6 eskisine döner", TR, '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Günlük kalkan"', '"cuzdan.hareket.tur.SK_LEGEND_SHIELD": "Satoshi\'s Keyboard kalkanı"', N),
     ("K27 kalem biçimi iOS'tan sapar", TR, '"cuzdan.hareket.kalem.SK_KEYBOARD": "%@x klavye"', '"cuzdan.hareket.kalem.SK_KEYBOARD": "%@ klavye"', N),
+    # H6 — ters kural (onay 67: 73/73 ONAY, defter 364 bölümü 0)
+    ("K28 onaysız yeni TR satırı deftere yazılmadan tabloya girer", [
+        (EN, '  "cuzdan.hareket.kalem.other": "%1$@x %2$@"', '  "cuzdan.hareket.kalem.SK_TICKET": "%@x ticket",\n  "cuzdan.hareket.kalem.other": "%1$@x %2$@"'),
+        (TR, '  "cuzdan.hareket.kalem.other": "%1$@x %2$@"', '  "cuzdan.hareket.kalem.SK_TICKET": "%@x bilet",\n  "cuzdan.hareket.kalem.other": "%1$@x %2$@"'),
+    ], N),
+    ("K29 onaylı satır deftere geri döner", DEFTER, "# dönen ya da çividen sapan satır kırmızı; EN H8). Blok 364 bölümü 0 veri satırı.\n",
+     "# dönen ya da çividen sapan satır kırmızı; EN H8). Blok 364 bölümü 0 veri satırı.\nsrc/sk/cuzdan/dil/tr.json:cuzdan.hareket.tur.SK_TRIAL\t\"Deneme klavyesi\"\n", N),
+    ("K30 onaylı anahtar kümeye geri döner", KUME, "BEKLENEN_364 = frozenset()", 'BEKLENEN_364 = frozenset({"src/sk/cuzdan/dil/tr.json:cuzdan.hareket.tur.SK_TRIAL"})', N),
     # H5 — hâl ve biçim
     ("K16 okunamadı boş liste olur", HAREKET,
      "  if (hareketler === undefined) return { durum: 'offline', hareketler: [] };",
@@ -105,26 +115,41 @@ def main():
     secim = sys.argv[1:]
     liste = [m for m in M if not secim or any(m[0].split()[0] == s for s in secim)]
     olen = gecersiz = 0
-    for ad, yol, eski, yeni, denetciler in liste:
-        p = os.path.join(KOK, yol)
-        with open(p, encoding="utf-8") as f:
-            asil = f.read()
-        if asil.count(eski) != 1:
-            print(f"{ad}: ÇAPA YOK ({asil.count(eski)} eşleşme) — sayılmadı", flush=True)
+    for m in liste:
+        ad, denetciler = m[0], m[-1]
+        # tek dosya (ad, yol, eski, yeni, den) ya da çok dosya (ad, [(yol, eski, yeni), ...], den)
+        parcalar = m[1] if isinstance(m[1], list) else [(m[1], m[2], m[3])]
+        asillar = {}
+        capa_yok = None
+        for yol, eski, yeni in parcalar:
+            p = os.path.join(KOK, yol)
+            with open(p, encoding="utf-8") as f:
+                asillar.setdefault(p, f.read())
+            if asillar[p].count(eski) != 1:
+                capa_yok = f"{yol} {asillar[p].count(eski)} eşleşme"
+                break
+        if capa_yok:
+            print(f"{ad}: ÇAPA YOK ({capa_yok}) — sayılmadı", flush=True)
             gecersiz += 1
             continue
         sonuc = {}
         yesil_beklenir = not denetciler
         try:
-            with open(p, "w", encoding="utf-8") as f:
-                f.write(asil.replace(eski, yeni, 1))
+            yeni_metin = dict(asillar)
+            for yol, eski, yeni in parcalar:
+                p = os.path.join(KOK, yol)
+                yeni_metin[p] = yeni_metin[p].replace(eski, yeni, 1)
+            for p, metin in yeni_metin.items():
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(metin)
             derlendi = kos(TSC) == 0
             if derlendi:
                 for d in (DENETCI if yesil_beklenir else denetciler):
                     sonuc[d] = kos(DENETCI[d])
         finally:
-            with open(p, "w", encoding="utf-8") as f:
-                f.write(asil)
+            for p, asil in asillar.items():
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(asil)
         if not derlendi:
             print(f"{ad}: DERLENMEDİ — geçersiz (sayılmadı)", flush=True)
             gecersiz += 1

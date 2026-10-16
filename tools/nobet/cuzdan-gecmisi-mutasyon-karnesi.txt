@@ -35,3 +35,10 @@ Y2 kart stilinde boşluk: SAHTE POZİTİF YOK (yeşil kaldı)
 TOPLAM: 29/29 (27 mutant ÖLDÜ · 2 sahte pozitif sınavı yeşil kaldı) · 0 geçersiz
 
 # Koşu 5 (filo onarımı sonrası: H8 çoğul tabloyu da okur): K25 · K26 · K27 yeniden — 3/3 ÖLDÜ (nobet=🔴).
+
+# Koşu 6 (onay 67: 73/73 ONAY → defter 364 bölümü 0, BEKLENEN_364 boş; H6 ters kural = iOS ONAY63 ∪ ONAY64 çivisi):
+# önce kırmızı — ESKİ H6 ile: K28 YAŞADI (nobet=🟢; deftere yazılmamış yeni TR satırı görünmüyordu) · K29 ÖLDÜ · K30 ÖLDÜ → 2/3.
+# ters kural sonrası: K26 · K27 · K28 · K29 · K30 — 5/5 ÖLDÜ (nobet=🔴).
+K28 onaysız yeni TR satırı deftere yazılmadan tabloya girer: ÖLDÜ (nobet=🔴)
+K29 onaylı satır deftere geri döner: ÖLDÜ (nobet=🔴)
+K30 onaylı anahtar kümeye geri döner: ÖLDÜ (nobet=🔴)
