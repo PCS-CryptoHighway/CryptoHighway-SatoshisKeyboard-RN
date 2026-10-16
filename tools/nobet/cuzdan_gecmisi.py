@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Cüzdan geçmişi — KARAR 115 S4 (RN Blok 364): `/sk/wallet` `activity[]` RN'de çözülür ve
+CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet.activity`) çizilir.
+
+  H1 yüzey: `WalletScreen` ACTIVITY kartını çizer (`<SkCuzdanHareketleri />`), Item kartından
+     SONRA (M0 sırası: son bölüm); kart dosyası kabuğa bakmadan listeyi çizer.
+  H2 sözleşme add-only: `PaketCuzdani.activity?: CuzdanHareketi[]`; `cuzdanCoz` `v.activity`yi
+     çözer, `v.balances` + `v.keysEarnable` aynen; `hareketCoz` dışa açık.
+  H3 BİR istek: kart `ustBarOzeti`nin `SK_CUZDAN_ANAHTARI` + `skCuzdanOku`sunu okur; `cuzdan/`
+     altında `apiClient` 0; üst çubuk aynı `skCuzdanOku`yu kullanır.
+  H4 etiket = kaynağın adı: Server enum'unun (`EconomyMutationKind`) `ETKINLIK_DISI_TURLERI`
+     dışındaki HER türü RN tablosunda EN+TR; iz türleri 0; EN↔TR aynı küme; `other` var;
+     değer boş 0; SK türü dışında yetim anahtar 0. Server `kardes_kaynak('Server')`; okunamazsa ⚪.
+  H5 dürüst hâl: kart `sk.m3.durum.offline|bos|soruluyor` anahtarlarını `skT` ile okur; `cuzdan/`
+     altında "OFFLINE"/"NOT CONNECTED"/"simulated"/"stale" literali 0; ⓘ kimliği `wallet.activity`
+     ve iki dilde katalog sayfası var; `$` literali yok (para `p1xMetni`).
+  H6 KARAR 81 c: `src/sk/cuzdan/dil/tr.json`un onaysız satırları `tools/i18n/onaysiz_tr.txt`te
+     `dosya:anahtar` biçiminde, tabloyla bayt bayt; defterdeki küme = `onaysiz_364.BEKLENEN_364`
+     (onay satırı silerken kümeyi aynı commit'te küçültür).
+  H7 web paritesi: `SK_WEB_DIR` (+ `SK_WEB_REF`, varsayılan `origin/w-laser-349`) verilmişse web
+     `src/i18n/{en,tr}/account.json` `activity.kind.<tür>` ile ortak türlerde EN ve TR bayt bayt
+     (KARAR 115 S2 ↔ S4 aynı söz); web kökü yoksa ⚪ (bakamadım ≠ yeşil).
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from onaysiz_364 import BEKLENEN_364  # noqa: E402
+
+AD = "cuzdan_gecmisi"
+EKRAN = "src/screens/Profiles/WalletScreen/index.tsx"
+SOZLESME = "src/sk/paket/sozlesme.ts"
+USTBAR = "src/sk/kabuk/ustBarOzeti.ts"
+HAREKET = "src/sk/cuzdan/hareket.ts"
+KART = "src/sk/cuzdan/SkCuzdanHareketleri.tsx"
+DIL = "src/sk/cuzdan/dil.ts"
+EN = "src/sk/cuzdan/dil/en.json"
+TR = "src/sk/cuzdan/dil/tr.json"
+DEFTER = "tools/i18n/onaysiz_tr.txt"
+KATALOG_EN = "src/sk/bilgi/icerik/wallet.icerik.json"
+KATALOG_TR = "src/sk/bilgi/icerik-tr/wallet.icerik.tr.json"
+TUR = "cuzdan.hareket.tur."
+SERVER_ENUM = "src/features/memoryCore/economy.service.ts"
+SERVER_FILTRE = "src/features/sk-cuzdan/cuzdan.service.ts"
+WEB_REF_VARSAYILAN = "origin/w-laser-349"
+
+kirmizi = []
+
+
+def oku(yol):
+    p = os.path.join(KOK, yol)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+def git_oku(kok, ref, yol):
+    r = subprocess.run(["git", "-C", kok, "show", f"{ref}:{yol}"], capture_output=True)
+    return r.stdout.decode("utf-8") if r.returncode == 0 else None
+
+
+def yorumsuz(s):
+    s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+    return re.sub(r"//[^\n]*", "", s)
+
+
+def turler(kaynak, baslangic):
+    i = kaynak.find(baslangic)
+    if i < 0:
+        return []
+    govde = yorumsuz(kaynak[i:i + 16000])
+    govde = govde[:govde.find(";")]
+    return re.findall(r"'([A-Z_0-9]+)'", govde)
+
+
+# ── H1 yüzey ────────────────────────────────────────────────────────────────
+ekran = oku(EKRAN) or ""
+if "<SkCuzdanHareketleri />" not in ekran:
+    kirmizi.append(f"H1 {EKRAN}: ACTIVITY kartı `<SkCuzdanHareketleri />` çizilmiyor")
+else:
+    item = ekran.find("3d. Item")
+    kart_ix = ekran.find("<SkCuzdanHareketleri />")
+    if item < 0 or kart_ix < item:
+        kirmizi.append(f"H1 {EKRAN}: ACTIVITY kartı Item kartından SONRA değil (M0 sırası: son bölüm)")
+    if "from '../../../sk/cuzdan/SkCuzdanHareketleri'" not in ekran:
+        kirmizi.append(f"H1 {EKRAN}: kart `sk/cuzdan/SkCuzdanHareketleri`ten içe aktarılmıyor")
+kart = oku(KART)
+if kart is None:
+    kirmizi.append(f"H1 {KART} yok")
+else:
+    if 'testID="sk-cuzdan-hareketler"' not in kart:
+        kirmizi.append(f"H1 {KART}: kart testID yok")
+    if "useSkIcinde" not in kart or 'kimlik="wallet.activity"' not in kart:
+        kirmizi.append(f"H1 {KART}: ⓘ `wallet.activity` SK kabuğunda çizilmiyor (LfaCard emsali)")
+
+# ── H2 sözleşme add-only ────────────────────────────────────────────────────
+soz = oku(SOZLESME) or ""
+if not re.search(r"export type PaketCuzdani = \{[^}]*activity\?: CuzdanHareketi\[\]", soz):
+    kirmizi.append(f"H2 {SOZLESME}: `PaketCuzdani.activity?: CuzdanHareketi[]` yok")
+coz = soz[soz.find("export const cuzdanCoz"):]
+coz = coz[:coz.find("\n};") + 3] if "\n};" in coz else coz
+for alan in ("v.activity", "v.balances", "v.keysEarnable"):
+    if alan not in coz:
+        kirmizi.append(f"H2 {SOZLESME}: `cuzdanCoz` `{alan}` okumuyor (add-only: eski alanlar kalır, activity eklenir)")
+if "export const hareketCoz" not in soz:
+    kirmizi.append(f"H2 {SOZLESME}: `hareketCoz` dışa açık değil")
+
+# ── H3 BİR istek ────────────────────────────────────────────────────────────
+hareket = oku(HAREKET) or ""
+ustbar = oku(USTBAR) or ""
+for ad in ("SK_CUZDAN_ANAHTARI", "skCuzdanOku"):
+    if ad not in hareket:
+        kirmizi.append(f"H3 {HAREKET}: `{ad}` okunmuyor (üst çubukla aynı sorgu = BİR istek)")
+if "export const skCuzdanOku" not in ustbar:
+    kirmizi.append(f"H3 {USTBAR}: `skCuzdanOku` dışa açık değil")
+elif "queryFn: skCuzdanOku" not in ustbar:
+    kirmizi.append(f"H3 {USTBAR}: üst çubuk `skCuzdanOku` ile okumuyor")
+for yol in (HAREKET, KART, DIL):
+    m = oku(yol) or ""
+    if "apiClient" in m:
+        kirmizi.append(f"H3 {yol}: `apiClient` doğrudan (ikinci istek yolu)")
+
+# ── H4 etiket = kaynağın adı ────────────────────────────────────────────────
+en_m, tr_m = oku(EN), oku(TR)
+if en_m is None or tr_m is None:
+    kirmizi.append(f"H4 {EN} / {TR} yok")
+    en, tr = {}, {}
+else:
+    en, tr = json.loads(en_m), json.loads(tr_m)
+    if set(en) != set(tr):
+        kirmizi.append(f"H4 EN↔TR anahtar kümesi farklı: {sorted(set(en) ^ set(tr))}")
+    for d, yol in ((en, EN), (tr, TR)):
+        for k, v in d.items():
+            if not isinstance(v, str) or not v.strip():
+                kirmizi.append(f"H4 {yol}: {k} boş")
+    if TUR + "other" not in en:
+        kirmizi.append(f"H4 {EN}: `{TUR}other` (bilinmeyen tür) yok")
+server = kardes_kaynak("Server")
+enum_k = git_oku(server["kok"], server["ref"], SERVER_ENUM)
+filtre_k = git_oku(server["kok"], server["ref"], SERVER_FILTRE)
+server_olculdu = enum_k is not None and filtre_k is not None
+if server_olculdu:
+    ENUM = [t for t in turler(enum_k, "export type EconomyMutationKind =") if t not in ("GAMEPLAY", "SYSTEM")]
+    DISI = turler(filtre_k, "export const ETKINLIK_DISI_TURLERI")
+    if len(ENUM) < 60 or not DISI:
+        kirmizi.append(f"H4 Server {server['ref']}: enum {len(ENUM)} · iz listesi {len(DISI)} — ayrıştırma şüpheli")
+    gorunur = [t for t in ENUM if t not in DISI]
+    eksik = [t for t in gorunur if TUR + t not in en or TUR + t not in tr]
+    if eksik:
+        kirmizi.append(f"H4 görünür tür etiketsiz ({len(eksik)}): {' '.join(eksik)}")
+    fazla = [t for t in DISI if TUR + t in en or TUR + t in tr]
+    if fazla:
+        kirmizi.append(f"H4 iz türü etiketli (satır olmaz, etiket ölü): {' '.join(fazla)}")
+    yetim = [k[len(TUR):] for k in en if k.startswith(TUR) and k[len(TUR):] != "other" and k[len(TUR):] not in ENUM]
+    if yetim:
+        kirmizi.append(f"H4 Server enum'unda olmayan tür etiketli: {' '.join(yetim)}")
+
+# ── H5 dürüst hâl ───────────────────────────────────────────────────────────
+if kart is not None:
+    for anahtar in ("sk.m3.durum.offline", "sk.m3.durum.bos", "sk.m3.durum.soruluyor"):
+        if anahtar not in kart and anahtar not in hareket:
+            kirmizi.append(f"H5 kart `{anahtar}` anahtarını okumuyor")
+    if "skT(" not in kart:
+        kirmizi.append(f"H5 {KART}: durum metni `skT` kapısından geçmiyor")
+for yol in (HAREKET, KART, DIL):
+    m = oku(yol) or ""
+    for literal in ("OFFLINE", "NOT CONNECTED", "simulated", "stale", "bayat"):
+        if re.search(r"['\"`][^'\"`\n]*" + re.escape(literal), m):
+            kirmizi.append(f"H5 {yol}: `{literal}` literali (hâl sözü katalogdan gelir)")
+    if re.search(r"['\"`]\$", m) or "'$'" in m:
+        kirmizi.append(f"H5 {yol}: `$` literali (para `p1xMetni`)")
+for yol, dil in ((KATALOG_EN, "en"), (KATALOG_TR, "tr")):
+    k = oku(yol)
+    sayfa = json.loads(k).get("sayfalar", {}).get("wallet.activity") if k else None
+    if not sayfa or not sayfa.get("baslik"):
+        kirmizi.append(f"H5 {yol}: ⓘ `wallet.activity` sayfası ({dil}) yok")
+
+# ── H6 KARAR 81 c defter ────────────────────────────────────────────────────
+defter = {}
+for s in (oku(DEFTER) or "").splitlines():
+    if s and not s.startswith("#"):
+        a, d = s.split("\t", 1)
+        defter[a] = json.loads(d)
+onek = TR + ":"
+bizim = {a[len(onek):]: v for a, v in defter.items() if a.startswith(onek)}
+for k, v in bizim.items():
+    if tr.get(k) != v:
+        kirmizi.append(f"H6 {DEFTER}: {onek}{k} tablodaki TR ile bayt bayt değil")
+if set(bizim) != set(BEKLENEN_364):
+    kirmizi.append(f"H6 {DEFTER}: Blok 364 kümesi BEKLENEN_364'ten farklı ({', '.join(sorted(set(bizim) ^ set(BEKLENEN_364)))})")
+for k in BEKLENEN_364:
+    if k not in tr:
+        kirmizi.append(f"H6 BEKLENEN_364 anahtarı tabloda yok: {k}")
+
+# ── H7 web paritesi ─────────────────────────────────────────────────────────
+web_kok = os.environ.get("SK_WEB_DIR")
+web_ref = os.environ.get("SK_WEB_REF") or WEB_REF_VARSAYILAN
+web_olculdu = False
+ortak_sayisi = 0
+if web_kok:
+    web_kok = os.path.normpath(os.path.join(KOK, web_kok))
+    w_en = git_oku(web_kok, web_ref, "src/i18n/en/account.json")
+    w_tr = git_oku(web_kok, web_ref, "src/i18n/tr/account.json")
+    if w_en and w_tr:
+        web_olculdu = True
+        w_en, w_tr = json.loads(w_en), json.loads(w_tr)
+        for k in sorted(en):
+            if not k.startswith(TUR):
+                continue
+            t = k[len(TUR):]
+            wk = f"activity.kind.{t}"
+            if wk in w_en:
+                ortak_sayisi += 1
+                if w_en[wk] != en[k]:
+                    kirmizi.append(f"H7 web {web_ref} EN `{wk}` {w_en[wk]!r} ≠ RN {en[k]!r}")
+                if wk in w_tr and w_tr[wk] != tr.get(k):
+                    kirmizi.append(f"H7 web {web_ref} TR `{wk}` {w_tr[wk]!r} ≠ RN {tr.get(k)!r}")
+
+if kirmizi:
+    for k in kirmizi:
+        print(f"   {k}")
+    bitir(KIRMIZI, f"{AD}: {len(kirmizi)} ihlal")
+if not server_olculdu:
+    bitir(OLCULEMEDI, f"{AD}: Server kaynağı okunamadı ({server['kok']} @ {server['ref']}) — etiket kapsamı ölçülemedi")
+if not web_olculdu:
+    bitir(OLCULEMEDI, f"{AD}: web kökü yok (`SK_WEB_DIR` @ {web_ref}) — etiket paritesi ölçülemedi; yüzey/sözleşme/Server kapsamı 🟢")
+bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")
