@@ -189,3 +189,9 @@ src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.SK_KEYBOARD	"%@x klavye"
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.SK_MASTER	"%@x Master"
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.SK_COSMETIC	"%@x kozmetik"
 src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.other	"%1$@x %2$@"
+# Blok 369 (2026-10-16, onay 66 §D-1; KARAR-NOTU-369-UNVAN-2026-10-16 · KARAR 116 taslağı; orkestra 571a6c0f): kahraman
+# unvanı ailesi TR tek dil, tek biçim — «KEEPER · ALEV» → «ALEVİN KORUYUCUSU» · «KEEPER · RELIC» → «RELIC KORUYUCUSU»
+# (keeper = koruyucu KARAR 59 g; RELIC eksiz KARAR 57 d). `ilerleme/kaynak/cikar.mjs` iOS `sk-ios-unvan-369` 682fa4b0'dan
+# üretti (iOS defteri aynı iki satır). Yazan Blok 369 → onay başka göz; küme tools/nobet/onaysiz_369.py, nöbet unvan_369.py U6.
+src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak	"ALEVİN KORUYUCUSU"
+src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.collector	"RELIC KORUYUCUSU"
