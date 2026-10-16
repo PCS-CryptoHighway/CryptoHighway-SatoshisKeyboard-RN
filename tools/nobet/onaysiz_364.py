@@ -9,8 +9,6 @@ BEKLENEN_364 = frozenset()
 
 # Blok 364 L2 (onay 67 §L L2 a): ACTIVITY boş hâli dört parça — yeni RN anahtarları, değer iOS 363 ONAY63 baytı.
 # Onay başka göz: satırı defterden silerken bu kümeden de AYNI commit'te çıkarır.
-BEKLENEN_364_L2 = frozenset({
-    "src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.baslik",
-    "src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos",
-    "src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.kapi",
-})
+# Onay 69 (DENETIM-TR-ONAY-69-RN-2026-10-16 §A, başka göz): 3/3 ONAY → çıktı. Küme boş; onaylı TR değerler iOS ONAY63
+# çivisinde — `cuzdan_gecmisi.py` H6 ters kuralı bayt bayt bakar.
+BEKLENEN_364_L2 = frozenset()

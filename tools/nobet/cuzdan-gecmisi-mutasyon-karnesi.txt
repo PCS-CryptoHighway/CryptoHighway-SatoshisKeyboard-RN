@@ -92,3 +92,13 @@ Y2 kart stilinde boşluk: SAHTE POZİTİF YOK (yeşil kaldı)
 K41 hesap hâli kapalı sözünü basar: ÖLDÜ (nobet=🔴, jest=🔴)
 
 TOPLAM: 45/45 (43 mutant ÖLDÜ · 2 sahte pozitif sınavı yeşil kaldı) · 0 geçersiz
+
+# Koşu 8 (onay 69: 3/3 ONAY → defter 0, BEKLENEN_364_L2 boş): önce kırmızı — K44 · K46 ÇAPA YOK (boş defter hâli yok), K45 ÖLDÜ → 1/1 · 2 geçersiz (koşu kırmızı).
+# defter 0 sonrası (K39 · K43 defter çapaları K44–K46'ya taşındı):
+K14 TR etiketi defterden kayar: ÖLDÜ (nobet=🔴, jest=🔴)
+K28 onaysız yeni TR satırı deftere yazılmadan tabloya girer: ÖLDÜ (nobet=🔴)
+K29 onaylı satır deftere geri döner: ÖLDÜ (nobet=🔴)
+K30 onaylı anahtar kümeye geri döner: ÖLDÜ (nobet=🔴)
+K44 onaylı L2 anahtarı kümeye geri döner: ÖLDÜ (nobet=🔴)
+K45 onaylı bos satırı iOS çivisinden sapar (defter boş): ÖLDÜ (nobet=🔴)
+K46 onaylı bos satırı deftere geri döner: ÖLDÜ (nobet=🔴)

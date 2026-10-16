@@ -114,16 +114,16 @@ M = [
     ("K37 başlık kart başlığına döner (M0 etiketi değil)", KART,
      'testID="sk-cuzdan-hareket-baslik" rol="etiket" renk={renk.soluk}', 'testID="sk-cuzdan-hareket-baslik" rol="kartBasligi" renk={renk.metin}', NJ),
     ("K38 boş kapı sözü iOS'tan sapar (EN)", EN, '"cuzdan.hareket.bos.kapi": "What shows up here ›"', '"cuzdan.hareket.bos.kapi": "What shows up here >"', NJ),
-    ("K39 boş TR satırı defterden kayar", DEFTER, 'src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.baslik\t"Henüz hareket yok"',
-     'src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.baslik\t"Henüz kayıt yok"', N),
     ("K40 ⓘ kapısı Classic kabukta da çizilir", KART, "<BosHal sk={sk} ", "<BosHal sk={true} ", J),
     ("K41 hesap hâli kapalı sözünü basar", KART,
      "  hesap: () => paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.'),", "  hesap: () => ut('uyanis.cuzdan.kapali'),", NJ),
     ("K42 zaman ikincil role döner", KART, 'testID="sk-cuzdan-hareket-zaman" rol="etiket"', 'testID="sk-cuzdan-hareket-zaman" rol="bilgi"', NJ),
-    ("K43 boş hâl TR sözü iOS onaylı çividen sapar (defter de aynı)", [
-        (TR, '"cuzdan.hareket.bos.kapi": "Burada ne görünür ›"', '"cuzdan.hareket.bos.kapi": "Burada neler var ›"'),
-        (DEFTER, 'src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.kapi\t"Burada ne görünür ›"', 'src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.kapi\t"Burada neler var ›"'),
-    ], N),
+    # onay 69 (DENETIM-TR-ONAY-69-RN-2026-10-16 §L L1: 3/3 ONAY → defter 0, BEKLENEN_364_L2 boş; ters kural)
+    ("K44 onaylı L2 anahtarı kümeye geri döner", KUME, "BEKLENEN_364_L2 = frozenset()",
+     'BEKLENEN_364_L2 = frozenset({"src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.baslik"})', N),
+    ("K45 onaylı bos satırı iOS çivisinden sapar (defter boş)", TR, '"cuzdan.hareket.bos.baslik": "Henüz hareket yok"', '"cuzdan.hareket.bos.baslik": "Henüz kayıt yok"', N),
+    ("K46 onaylı bos satırı deftere geri döner", DEFTER, "# Onay 69 (DENETIM-TR-ONAY-69-RN-2026-10-16 §A, başka göz): 3/3 ONAY → silindi.\n",
+     "# Onay 69 (DENETIM-TR-ONAY-69-RN-2026-10-16 §A, başka göz): 3/3 ONAY → silindi.\nsrc/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.kapi\t\"Burada ne görünür ›\"\n", N),
     # sahte pozitif sınavı
     ("Y1 yorum eklenir", HAREKET, "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.';", "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.'; // tür öneki", ()),
     ("Y2 kart stilinde boşluk", KART, "  etiket: { flex: 1 },", "  etiket: { flex: 1 }, // etiket", ()),
