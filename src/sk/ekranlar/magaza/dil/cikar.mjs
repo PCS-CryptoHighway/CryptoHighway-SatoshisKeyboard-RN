@@ -13,7 +13,7 @@
  * verilebilir). Kalıcı ev Server i18n'i (S-A2); o gün kaynak değişir, biçim
  * değişmez.
  *
- * Kullanım: node src/sk/ekranlar/magaza/dil/cikar.mjs --ios <iOS kökü> [--dogrula]
+ * Kullanım: node src/sk/ekranlar/magaza/dil/cikar.mjs [--ios <iOS kökü>] [--dogrula]   (yoksa `SK_IOS_KOK`)
  *   çıkış: 0 🟢 · 1 🔴 (fark ya da iOS'ta olmayan anahtar) · 2 ⚪ ölçülemedi
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
@@ -26,7 +26,14 @@ const BURASI = dirname(fileURLToPath(import.meta.url));
 const MAGAZA = resolve(BURASI, '..');
 const args = process.argv.slice(2);
 const iosIx = args.indexOf('--ios');
-const IOS = iosIx >= 0 ? resolve(args[iosIx + 1]) : resolve(MAGAZA, '../../../../../IOS');
+// Kök (RN 357, öteki üreteçlerle aynı sıra): `--ios <yol>` → `SK_IOS_KOK` → açık hata. Sessiz `../IOS`
+// varsayılanı YOK: RN 350'de eski kardeş klasör tabloya eski sözleri geri yazdı (nöbet `uretec_ios_kok`).
+const iosKaynak = iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK;
+if (!iosKaynak || iosKaynak.startsWith('--')) {
+  console.error('⚪ ölçülemedi: iOS kökü verilmedi — `--ios <yol>` ya da `SK_IOS_KOK` ver (sessiz ../IOS varsayılanı yok)');
+  process.exit(2);
+}
+const IOS = resolve(iosKaynak);
 const DOGRULA = args.includes('--dogrula');
 
 const kaynaklar = dir =>

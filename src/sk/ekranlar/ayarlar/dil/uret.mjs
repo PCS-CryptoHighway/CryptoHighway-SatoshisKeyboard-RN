@@ -3,15 +3,15 @@
  * A-15 · Ayarlar + istatistik DİL tablosu — iOS `Localizable.strings`ten
  * düz JSON'a (A-10 `tools/sk-kabuk/dil-cikar.mjs` deseni, ANDROID-PARITE §2).
  *
- * Kaynak SALT OKUNUR: iOS `sk` çalışma kopyası (`../IOS`). Dört ekranın
+ * Kaynak SALT OKUNUR: iOS kökü (`--ios` ya da `SK_IOS_KOK`; yoksa hata). Dört ekranın
  * (`NotificationsSettingsView` · `GraphicsSettingsView` · `UpdatePasswordView`
  * · `UserStats`) ve onların çağırdığı iOS parçalarının (`MarketingConsentSheet`
  * · `EffectQuality` · `PasswordPolicy` · `ZeroLaw` · `SealedRankEntry`) okuduğu
  * anahtarlar AŞAĞIDA ADIYLA; önek süpürmesi yok — tablo yalnız bu dilimin.
  * Ortak JSON'a yazılmaz (`src/localization/**`, `src/sk/kabuk/dil/**`).
  *
- * Kullanım: node src/sk/ekranlar/ayarlar/dil/uret.mjs [--ios <yol>] [--dogrula]
- *   --dogrula: yazmaz; tablo iOS'la uyuşmuyorsa 1, iOS yoksa 2 (⚪).
+ * Kullanım: node src/sk/ekranlar/ayarlar/dil/uret.mjs [--ios <yol>] [--dogrula]   (yoksa `SK_IOS_KOK`)
+ *   --dogrula: yazmaz; tablo iOS'la uyuşmuyorsa 1, iOS (ya da kök) yoksa 2 (⚪).
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import cogulMetin from '../../../../../tools/jest/cogulMetin.js';
@@ -20,10 +20,16 @@ import { fileURLToPath } from 'node:url';
 import { ustuneUygula } from '../../../../../tools/dil-ustune.mjs';
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
-const KOK = resolve(BURASI, '..', '..', '..', '..', '..');
 const args = process.argv.slice(2);
 const iosIx = args.indexOf('--ios');
-const IOS = resolve(iosIx >= 0 ? args[iosIx + 1] : resolve(KOK, '..', 'IOS'));
+// Kök (RN 357, öteki üreteçlerle aynı sıra): `--ios <yol>` → `SK_IOS_KOK` → açık hata. Sessiz `../IOS`
+// varsayılanı YOK: RN 350'de eski kardeş klasör tabloya eski sözleri geri yazdı (nöbet `uretec_ios_kok`).
+const iosKaynak = iosIx >= 0 ? args[iosIx + 1] : process.env.SK_IOS_KOK;
+if (!iosKaynak || iosKaynak.startsWith('--')) {
+  console.error('⚪ ölçülemedi: iOS kökü verilmedi — `--ios <yol>` ya da `SK_IOS_KOK` ver (sessiz ../IOS varsayılanı yok)');
+  process.exit(2);
+}
+const IOS = resolve(iosKaynak);
 const DOGRULA = args.includes('--dogrula');
 
 // `EffectQuality.detailLines`: `settings.graphics.preset.d.<ad>.<1…n>`.
