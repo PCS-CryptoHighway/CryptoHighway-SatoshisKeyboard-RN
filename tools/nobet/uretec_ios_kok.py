@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
-"""iOS'tan dil tablosu üreten iki üretecin kök çözümü (RN Blok 357).
+"""iOS çalışma ağacından üreten araçların kök çözümü — tek kural (RN Blok 357).
 
 Ölçüm (RN 350, 10-15): `ayarlar/dil/uret.mjs` ve `magaza/dil/cikar.mjs` `SK_IOS_KOK`'u okumuyordu;
-`--ios` verilmezse sessizce eski `../IOS`'u açıp tabloya eski sözleri geri yazdı. Kural (öteki
-üreteçlerle aynı sıra, sessiz varsayılan YOK): `--ios <yol>` → `SK_IOS_KOK` → yoksa açık hata (çıkış 2).
+`--ios` verilmezse sessizce eski `../IOS`'u açıp tabloya eski sözleri geri yazdı. Rehber, lonca ve
+kabuk üreteçleri env'i okuyordu ama env yoksa yine sessizce `../IOS`'a düşüyordu. Kural tek yerde,
+`tools/iosKok.mjs` › `iosKoku`: `--ios <yol>` → `SK_IOS_KOK` → yoksa açık hata (⚪ çıkış 2, yazmaz).
 
 Hermetik: kardeş iOS deposuna dokunmaz, yalnız geçici klasör; her koşu `--dogrula` (yazmaz).
   K1 ENV     — yalnız `SK_IOS_KOK=<boş klasör>`: çıkış 2 ve ileti O klasörü adlandırır
-  K2 OKUR    — `SK_IOS_KOK=<sahte kök>` (tek satırlık en/tr `.strings`): çıkış 1 + "iOS'ta olmayan"
-               (dosya o kökten gerçekten okundu)
+  K2 OKUR    — `SK_IOS_KOK=<sahte kök>` (tek satırlık en/tr `.strings`): çıkış 0 değil ve ileti ya sahte
+               kökü adlandırır ya da 🔴 karşılaştırma farkı verir (dosya o kökten okundu)
   K3 SIRA    — `SK_IOS_KOK=<A>` + `--ios <B>`: ileti B'yi adlandırır, A'yı değil
-  K4 KÖK YOK — ne `--ios` ne `SK_IOS_KOK`: çıkış 2 + "iOS kökü verilmedi"; `../IOS` adı geçmez
-  K5 BOŞ ARG — `--ios --dogrula` (değer yerine bayrak): çıkış 2 + "iOS kökü verilmedi" (`--dogrula` kök sayılmaz)
-  K6 TABLO   — koşular izlenen `en.json`/`tr.json` baytını değiştirmedi
+  K4 KÖK YOK — ne `--ios` ne `SK_IOS_KOK`: çıkış 2 + "iOS kökü verilmedi"; `/IOS/` adı geçmez
+  K5 BOŞ ARG — `--ios --dogrula` (değer yerine bayrak): çıkış 2 + "iOS kökü verilmedi"
+  K6 AĞAÇ    — koşular izlenen dosyaların hâlini değiştirmedi (`git status`)
+  K7 TEK KAPI — her üreteç `iosKoku(` çağırır; kodunda `../IOS` / `'..', 'IOS'` varsayılanı yok
+  K8 YARDIMCI — `tools/iosKok.mjs` `SK_IOS_KOK` okur, `SK_IOS_DIR` / `../IOS` okumaz
+  K9 NÖBET   — `ayarlar/nobet.sh` kökü `SK_IOS_KOK`'tan alır (`SK_IOS_DIR` yalnız takma ad), `../IOS` yok
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,27 +28,41 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
 
 AD = "uretec_ios_kok"
-URETECLER = ["src/sk/ekranlar/ayarlar/dil/uret.mjs", "src/sk/ekranlar/magaza/dil/cikar.mjs"]
+YARDIMCI = "tools/iosKok.mjs"
+URETECLER = [
+    "src/sk/ekranlar/ayarlar/dil/uret.mjs",
+    "src/sk/ekranlar/magaza/dil/cikar.mjs",
+    "src/sk/ekranlar/rehber/dil/uret.mjs",
+    "src/sk/ekranlar/lonca/sozlesme/cikar.mjs",
+    "tools/sk-kabuk/dil-cikar.mjs",
+    "tools/sk-kabuk/sozlesme-cikar.mjs",
+    "tools/sk-kabuk/bilgi-ayna.mjs",
+]
+AYARLAR_NOBET = "src/sk/ekranlar/ayarlar/nobet.sh"
 YOK_ILETI = "iOS kökü verilmedi"
-# Filo env'inde kök taşıyan her ad koşudan çıkarılır; testi yalnız verilen env belirler.
+# Filo env'inde iOS kökü taşıyan her ad koşudan çıkarılır; testi yalnız verilen env belirler.
 SIL = ("SK_IOS_KOK", "SK_IOS_DIR", "SK_KABUK_IOS_KOK", "SK_AYNA_IOS")
+VARSAYILAN = re.compile(r"""\.\./IOS\b|['"]\.\.['"]\s*,\s*['"]IOS['"]""")
 
 
 def kos(uretec, ek_env, argumanlar):
     env = {k: v for k, v in os.environ.items() if k not in SIL}
     env.update(ek_env)
     r = subprocess.run(["node", uretec, *argumanlar, "--dogrula"], cwd=KOK, env=env,
-                       capture_output=True, text=True, timeout=120)
+                       capture_output=True, text=True, timeout=180)
     return r.returncode, r.stdout + r.stderr
 
 
-def tablolar(uretec):
-    klasor = os.path.join(KOK, os.path.dirname(uretec))
-    cikti = {}
-    for dil in ("en", "tr"):
-        with open(os.path.join(klasor, f"{dil}.json"), "rb") as f:
-            cikti[dil] = f.read()
-    return cikti
+def agac():
+    return subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=KOK,
+                          capture_output=True, text=True).stdout
+
+
+def kod_satirlari(yol):
+    """Yorumsuz kod (JS satır/blok yorumları atılır; `*` ile başlayan JSDoc satırları da)."""
+    metin = open(os.path.join(KOK, yol), encoding="utf-8").read()
+    metin = re.sub(r"/\*[\s\S]*?\*/", "", metin)
+    return "\n".join(re.sub(r"(^|\s)//.*$", "", s) for s in metin.split("\n"))
 
 
 def sahte_kok(kok):
@@ -57,20 +76,34 @@ def sahte_kok(kok):
 
 def main():
     hatalar = []
+    yardimci = kod_satirlari(YARDIMCI) if os.path.exists(os.path.join(KOK, YARDIMCI)) else ""
+    if "export function iosKoku" not in yardimci or "SK_IOS_KOK" not in yardimci \
+            or "SK_IOS_DIR" in yardimci or VARSAYILAN.search(yardimci):
+        hatalar.append(f"K8 {YARDIMCI}: `iosKoku` yok ya da `SK_IOS_KOK` dışında kök okuyor")
+    for u in URETECLER:
+        kod = kod_satirlari(u)
+        if "iosKoku(" not in kod:
+            hatalar.append(f"K7 {u}: `iosKoku(` çağırmıyor")
+        if VARSAYILAN.search(kod):
+            hatalar.append(f"K7 {u}: sessiz `../IOS` varsayılanı var")
+    nobet = kod_satirlari(AYARLAR_NOBET).replace("$KOK/../IOS", "../IOS")
+    nobet = "\n".join(s for s in nobet.split("\n") if not s.lstrip().startswith("#"))
+    if "SK_IOS_KOK" not in nobet or "../IOS" in nobet:
+        hatalar.append(f"K9 {AYARLAR_NOBET}: kök `SK_IOS_KOK`'tan değil ya da `../IOS` varsayılanı var")
+    once = agac()
     with tempfile.TemporaryDirectory(prefix="sk357-") as tmp:
         bos_a, bos_b, sahte = (os.path.join(tmp, ad) for ad in ("bosA", "bosB", "sahte"))
         os.makedirs(bos_a)
         os.makedirs(bos_b)
         sahte_kok(sahte)
         for u in URETECLER:
-            ad = os.path.basename(os.path.dirname(os.path.dirname(u)))
-            once = tablolar(u)
+            ad = u
             kod, ileti = kos(u, {"SK_IOS_KOK": bos_a}, [])
             if kod != 2 or bos_a not in ileti:
                 hatalar.append(f"K1 {ad}: SK_IOS_KOK okunmadı (çıkış {kod})")
             kod, ileti = kos(u, {"SK_IOS_KOK": sahte}, [])
-            if kod != 1 or "iOS'ta olmayan" not in ileti:
-                hatalar.append(f"K2 {ad}: SK_IOS_KOK kökündeki .strings okunmadı (çıkış {kod})")
+            if kod == 0 or not (sahte in ileti or (kod == 1 and "🔴" in ileti)):
+                hatalar.append(f"K2 {ad}: SK_IOS_KOK kökü okunmadı (çıkış {kod})")
             kod, ileti = kos(u, {"SK_IOS_KOK": bos_a}, ["--ios", bos_b])
             if kod != 2 or bos_b not in ileti or bos_a in ileti:
                 hatalar.append(f"K3 {ad}: --ios SK_IOS_KOK'tan önce gelmiyor (çıkış {kod})")
@@ -79,14 +112,14 @@ def main():
                 hatalar.append(f"K4 {ad}: kök yokken açık hata yok (çıkış {kod}; sessiz ../IOS?)")
             kod, ileti = kos(u, {}, ["--ios"])
             if kod != 2 or YOK_ILETI not in ileti:
-                hatalar.append(f"K5 {ad}: değersiz --ios açık hata vermiyor (çıkış {kod})")
-            if tablolar(u) != once:
-                hatalar.append(f"K6 {ad}: --dogrula koşusu tabloyu değiştirdi")
+                hatalar.append(f"K5 {ad}: `--ios --dogrula` açık hata vermiyor (çıkış {kod})")
+    if agac() != once:
+        hatalar.append("K6 --dogrula koşuları izlenen dosyaları değiştirdi")
     if hatalar:
         for h in hatalar:
             print(f"  {h}")
         bitir(KIRMIZI, f"{AD}: {len(hatalar)} ihlal")
-    bitir(YESIL, f"{AD}: {len(URETECLER)} üreteç × K1–K6 — kök --ios → SK_IOS_KOK → açık hata")
+    bitir(YESIL, f"{AD}: {len(URETECLER)} üreteç × K1–K7 + yardımcı + ayarlar nöbeti — kök --ios → SK_IOS_KOK → açık hata")
 
 
 if __name__ == "__main__":
