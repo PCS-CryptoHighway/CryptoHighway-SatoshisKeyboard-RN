@@ -23,9 +23,6 @@ export const USTUNE = {
   // 255'in bulduğu iOS ikizleri (`identity.piecesHeld` Localizable.stringsdict · `proving.correction.rate`
   // Proving.stringsdict) `sk`ye inince her satır KAPANDI diye kırmızıya düşer → sil.
   rehber: {
-    // KARAR 92 (sen dili) — RN Blok 343: kaynak iOS 317 (0a89b667) iOS 224'ü (0ffbf754, SOR-S «Başla») taşımıyor; RN eski
-    // kaynağın onaylı sözünü korur (eksiltme yok). iOS 224 317'ye/`sk`ye inince KAPANDI → sil.
-    'Get Started': { tr: ['Başlayın', 'Başla'] },
     'forge.tut.fail.burned.title': { tr: ['Kurban ve', 'Feda ve'] },
     'forge.tut.hero.desc': { tr: ['Aynı seviye kurban ve', 'Aynı seviye feda ve'] },
     'forge.tut.path.math.desc': { tr: ['aynı seviye kurban,', 'aynı seviye feda,'] },
@@ -48,10 +45,6 @@ export const USTUNE = {
     'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
     'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
   },
-  lonca: {
-    // KARAR 101 ("didn't settle" = tamamlanmadı) — onay 17 §D-5 (iOS B7 ile bayt bayt; iOS 266 inince KAPANDI → sil).
-    'orders.mine.fault.cancel': { tr: ['Geri çekme tamamlanamadı', 'Geri çekme tamamlanmadı'] },
-  },
   defterler: {
     // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
     // iOS 224 tabanında hâlâ «kurban»; 266 «eşit seviyeli bir feda» yazar → o hâlde ÇAPA KAYBOLDU (yeniden ölç), onay 17 inince KAPANDI → sil.
@@ -68,6 +61,9 @@ export const USTUNE = {
       ],
     },
   },
+  // KAPANDI 10-16 (RN Blok 357), kaynak iOS `origin/sk-ios-kesme-317` b46e3e51: rehber `Get Started` «Başla» (KARAR 92; iOS
+  // e40a2b72 sen dili) · lonca `orders.mine.fault.cancel` «Geri çekme tamamlanmadı» (KARAR 101; iOS 4309252e) — iOS aynı bayt,
+  // üreteç --dogrula 🟢 — silindi (lonca bölümü boşaldı).
   // KAPANDI 10-16 (RN Blok 350), kaynak iOS `origin/sk-ios-kesme-317` a250a961: lonca `orderhub.feeds.line` · `orderhub.feeds.quiet`
   // («Her zincir, her işlem», KARAR 103 a) · ayarlar `settings.notif.topic.trade` «İşlem» · `notifications.primer.body` «Sistem, Pazar,
   // İşlem,» (KARAR 103 b; iOS f5ca358c/a784c7e6/672ec061 aynı bayt) silindi · rehber `lfa.tutorial.hurts.i1.d` «İşlem kızardığındaki» parçası
