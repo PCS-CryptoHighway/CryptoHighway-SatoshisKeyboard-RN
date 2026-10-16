@@ -10,8 +10,11 @@
  *      bilinmeyen tür "Game activity" / «Oyun hareketi» — kaynağın adı, yer tutucu yok.
  *   S3 satır: işaret sayıyla (`+300 gold` · `-$0.42` · `+3x Copy Scroll` · H2O centi → H2O);
  *      zaman UTC; sayı biçimi dilde.
- *   S4 yüzey: dört hâl — CONNECTING… · OFFLINE · NOT CONNECTED (okunamadı ya da eski Server) ·
- *      EMPTY · NO ENTRIES YET · satırlar; ⓘ `wallet.activity`; TR aynı yüzey.
+ *   S4 yüzey (iOS 363 `SKUyanisCuzdanHareketleri` hizası, onay 67 §L L2): CONNECTING… · sebebi
+ *      ayrılmış hata (iOS `SKCuzdanHatasi.sinifla`: 401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED
+ *      → hesap cümlesi; 404 → «Hesap bağlama henüz açık değil.»; ağ · 5xx · eski Server · oturum yok
+ *      → OFFLINE) · boş hâl DÖRT parça (glif · başlık · sebep · kapı → ⓘ) · satırlar; başlık M0
+ *      `frag.wallet` ACTIVITY etiketi (rol `etiket`, soluk); ⓘ `wallet.activity`; TR aynı yüzey.
  *   S5 BİR istek: üst çubuk ve kart aynı sorgu anahtarını okur → `/sk/wallet` bir kez.
  */
 import React from 'react';
@@ -38,11 +41,16 @@ jest.mock('../../../store/authStore', () => ({
   useAuthStore: (sel: (s: unknown) => unknown) => sel({ user: mockUid ? { uid: mockUid } : null }),
 }));
 jest.mock('../../kabuk/his', () => ({ his: jest.fn() }));
+jest.mock('../../bilgi/SkBilgiSayfasi', () => ({
+  ...jest.requireActual('../../bilgi/SkBilgiSayfasi'),
+  bilgiSayfasiAc: jest.fn(() => true),
+}));
 
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { apiClient } from '../../../services/apiClient';
 import { useFlagsStore } from '../../../store/flagsStore';
+import { bilgiSayfasiAc } from '../../bilgi/SkBilgiSayfasi';
 import { kardesKaynak, kosullu } from '../../../../tools/jest/kardesDepo';
 import { cuzdanCoz, hareketCoz, type CuzdanHareketi } from '../../paket/sozlesme';
 import { useUstBarOzeti } from '../../kabuk/ustBarOzeti';
@@ -50,6 +58,7 @@ import {
   TUR_ANAHTARI,
   hareketDurumu,
   hareketEtiketi,
+  hataSebebi,
   hareketParcalari,
   hareketZamani,
 } from '../hareket';
@@ -95,7 +104,7 @@ const DISI = filtreKaynagi ? turleriAyikla(filtreKaynagi, 'export const ETKINLIK
 const GORUNUR = ENUM.filter(t => !DISI.includes(t));
 
 // ── Yüzey ───────────────────────────────────────────────────────────────────
-type Yanit = { data?: unknown; error?: { status: number; message: string } };
+type Yanit = { data?: unknown; error?: { status?: number; message: string; code?: string } };
 const sunucu = (yanit: Yanit | (() => Promise<Yanit>)) =>
   get.mockImplementation(async (yol: string) => (yol === '/sk/wallet' ? (typeof yanit === 'function' ? yanit() : yanit) : { error: { status: 404, message: 'yok' } }));
 
@@ -127,9 +136,13 @@ const metinler = (kok: ReactTestRenderer.ReactTestRenderer, testID: string): str
     return topla(n.props.children);
   });
 const var_ = (kok: ReactTestRenderer.ReactTestRenderer, testID: string) => kok.root.findAll(n => n.props.testID === testID).length > 0;
+/** `SkYazi`nın rolü (rol kuralı plan §0.3: aynı rol = aynı görünüm). */
+const rolu = (kok: ReactTestRenderer.ReactTestRenderer, testID: string): unknown[] =>
+  kok.root.findAll(n => n.props.testID === testID && typeof n.type !== 'string' && n.props.rol !== undefined).map(n => n.props.rol);
 
 beforeEach(() => {
   get.mockReset();
+  (bilgiSayfasiAc as jest.Mock).mockClear();
   mockUid = 'u-1';
   mockDil = 'en';
   useFlagsStore.setState({ kabuk: 'sk' } as never);
@@ -240,6 +253,23 @@ describe('S4 hâl makinesi (saf)', () => {
     expect(d.durum).toBe('var');
     expect(d.hareketler).toHaveLength(1);
   });
+  it('hata sebebi iOS `SKCuzdanHatasi.sinifla` ile: hesap · kapalı · yalnız gerçek ulaşılamazlık OFFLINE', () => {
+    expect(hataSebebi({ status: 401, message: 'x' })).toBe('hesap');
+    expect(hataSebebi({ status: 409, code: 'ACCOUNT_REQUIRED', message: 'x' })).toBe('hesap');
+    expect(hataSebebi({ status: 403, code: 'ACCOUNT_LINK_REQUIRED', message: 'x' })).toBe('hesap');
+    expect(hataSebebi({ status: 404, message: 'x' })).toBe('kapali');
+    // iOS: kanıt isteyen 403 ve başka 409 hesap DEĞİL (sinifla → .kanitYok / .ulasilamadi → OFFLINE).
+    expect(hataSebebi({ status: 403, code: 'PROVIDER_PROOF_REQUIRED', message: 'x' })).toBe('offline');
+    expect(hataSebebi({ status: 409, code: 'EMAIL_TAKEN', message: 'x' })).toBe('offline');
+    expect(hataSebebi({ status: 500, message: 'x' })).toBe('offline');
+    expect(hataSebebi({ message: 'Network error' })).toBe('offline');
+    expect(hataSebebi(null)).toBe('offline');
+    // Gövde okunduysa hata sebebi değil gövde konuşur; okunamadıysa sebep.
+    expect(hareketDurumu(undefined, false, { status: 401, message: 'x' }).durum).toBe('hesap');
+    expect(hareketDurumu(undefined, false, { status: 404, message: 'x' }).durum).toBe('kapali');
+    expect(hareketDurumu(undefined, false, { message: 'Network error' }).durum).toBe('offline');
+    expect(hareketDurumu({ activity: [] }, false, { status: 500, message: 'x' }).durum).toBe('bos');
+  });
 });
 
 describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
@@ -253,6 +283,10 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-parca')).toEqual(['+$10,000.00', '+$0.42 · -2.50 H2O']);
     expect(metinler(kok, 'sk-cuzdan-hareket-zaman')).toEqual(['2026-10-16 05:12 UTC', '2026-10-16 05:12 UTC']);
     expect(metinler(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['Activity']);
+    // M0 `frag.wallet` ACTIVITY = etiket (10 px · BÜYÜK · geniş aralık · soluk) — iOS `.etiket` «HAREKETLER».
+    expect(rolu(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['etiket']);
+    // Zaman iOS'ta `.etiket` (soluk, tek satır; ikincil ton yok).
+    expect(rolu(kok, 'sk-cuzdan-hareket-zaman')).toEqual(['etiket', 'etiket']);
     sok();
   });
   it('TR: aynı yüzey, dilde', async () => {
@@ -271,7 +305,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(var_(kok, 'sk-cuzdan-hareket-etiket')).toBe(false);
     sok();
   });
-  it('TR hâl sözü kabuk kataloğundan: ÇEVRİMDIŞI · BAĞLI DEĞİL / BOŞ · HENÜZ KAYIT YOK (literal EN değil)', async () => {
+  it('TR hâl sözü katalogdan: ÇEVRİMDIŞI · BAĞLI DEĞİL / boş hâl iOS onaylı TR (literal EN değil)', async () => {
     mockDil = 'tr';
     sunucu({ error: { status: 500, message: 'x' } });
     const a = await ciz(<SkCuzdanHareketleri />);
@@ -279,8 +313,42 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     a.sok();
     sunucu({ data: { activity: [] } });
     const b = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual(['BOŞ · HENÜZ KAYIT YOK']);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual([]);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['Henüz hareket yok']);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-sebep')).toEqual([
+      'Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür.',
+    ]);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-kapi-metni')).toEqual(['Burada ne görünür ›']);
     b.sok();
+  });
+  it('hesap isteyen cevap (401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED) → hesap cümlesi, OFFLINE değil', async () => {
+    for (const error of [{ status: 401, message: 'x' }, { status: 409, code: 'ACCOUNT_REQUIRED', message: 'x' }, { status: 403, code: 'ACCOUNT_LINK_REQUIRED', message: 'x' }]) {
+      sunucu({ error });
+      const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
+      expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['Connect your account with Apple or Google first.']);
+      sok();
+    }
+    mockDil = 'tr';
+    sunucu({ error: { status: 401, message: 'x' } });
+    const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['Önce hesabını Apple ya da Google ile bağla.']);
+    sok();
+  });
+  it('404 (modül bayrağı kapalı) → iOS `uyanis.cuzdan.kapali`, OFFLINE değil', async () => {
+    sunucu({ error: { status: 404, message: 'x' } });
+    const a = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(a.kok, 'sk-cuzdan-hareket-durum')).toEqual(["Account linking isn't open yet."]);
+    a.sok();
+    mockDil = 'tr';
+    const b = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual(['Hesap bağlama henüz açık değil.']);
+    b.sok();
+  });
+  it('gerçek ulaşılamazlık (ağ hatası, status yok) → OFFLINE · NOT CONNECTED', async () => {
+    sunucu({ error: { message: 'Network error' } });
+    const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
+    sok();
   });
   it('eski Server (activity alanı yok) → OFFLINE, boş liste uydurulmaz', async () => {
     sunucu({ data: { balances: { gold: 1 } } });
@@ -288,10 +356,24 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
     sok();
   });
-  it('boş defter → EMPTY · NO ENTRIES YET (sk.m3.durum.bos)', async () => {
+  it('boş defter → dört parça (iOS `emptyState`): glif · başlık · sebep · kapı → ⓘ wallet.activity', async () => {
     sunucu({ data: { activity: [] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['EMPTY · NO ENTRIES YET']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual([]);
+    expect(var_(kok, 'sk-cuzdan-hareket-bos-glif')).toBe(true);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['No activity yet']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-sebep')).toEqual([
+      'The starter pack, packs, Quantum Reforge strikes and rewards show up here as the game server records them.',
+    ]);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-kapi-metni')).toEqual(['What shows up here ›']);
+    // iOS rolleri: başlık `.satir` · sebep `.satirMetni` · kapı `.satirMetni` (vurgu, 44 pt hedef).
+    expect(rolu(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['satir']);
+    expect(rolu(kok, 'sk-cuzdan-hareket-bos-sebep')).toEqual(['satirMetni']);
+    expect(rolu(kok, 'sk-cuzdan-hareket-bos-kapi-metni')).toEqual(['satirMetni']);
+    const kapi = kok.root.findAll(n => n.props.testID === 'sk-cuzdan-hareket-bos-kapi' && typeof n.props.onPress === 'function')[0];
+    expect(bilgiSayfasiAc).not.toHaveBeenCalled();
+    act(() => kapi.props.onPress());
+    expect(bilgiSayfasiAc).toHaveBeenCalledWith({ kimlik: 'wallet.activity', canli: [] });
     sok();
   });
   it('yanıt gelmeden → CONNECTING… (sk.m3.durum.soruluyor); sıfır ya da OFFLINE uydurulmaz', async () => {
@@ -300,7 +382,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['CONNECTING…']);
     sok();
   });
-  it('oturum yok → OFFLINE, istek atılmaz', async () => {
+  it('oturum yok → OFFLINE, istek atılmaz (iOS `SKCuzdanServisi.yukle`: adres/oturum yok → acik=false, hesap=false → OFFLINE)', async () => {
     mockUid = undefined;
     sunucu({ data: { activity: [] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
@@ -314,6 +396,14 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
     expect(metinler(kok, 'sk-cuzdan-hareket-etiket')).toEqual(['Starter pack']);
     expect(var_(kok, 'sk-bilgi-wallet.activity')).toBe(false);
+    sok();
+  });
+  it('Classic kabukta boş hâl: glif · başlık · sebep; ⓘ kapısı çizilmez (ⓘ katmanı yalnız SK kabuğunda)', async () => {
+    useFlagsStore.setState({ kabuk: 'classic' } as never);
+    sunucu({ data: { activity: [] } });
+    const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['No activity yet']);
+    expect(var_(kok, 'sk-cuzdan-hareket-bos-kapi')).toBe(false);
     sok();
   });
 });
