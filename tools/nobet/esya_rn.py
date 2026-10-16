@@ -93,6 +93,7 @@ from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 (KARAR 110 c): s
 from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 (KARAR 113): ilan + harvest rolü (onay başka göz)
 from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 (KARAR 94): mağaza rehberi item → eşya (onay başka göz)
 from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 (KARAR 114 b): Realize All count = 1 (onay başka göz)
+from onaysiz_364 import BEKLENEN_364  # noqa: E402 — Blok 364 (KARAR 115 S4): cüzdan geçmişi etiketleri (cuzdan_gecmisi H6 bayt bayt bakar)
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — boş-defter kuralı (onay 22)
 
 AD = "esya_rn"
@@ -165,9 +166,8 @@ AYNA_TAKAS = set()
 _KAB = "src/sk/kabuk/dil/tr.json"
 _AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 # KARAR 103 (a)/(f): Server ⓘ ve çekmece aynası (Denetim 274 S1–S6) — Server L3 inince ayna ile iner; söz kalkınca BAYAT.
+# RN 364: Server 215ac54a aynasıyla ch.activity.market.baslik · ch.item.offers.nasil[0] · mf.speed.dengeler[0] «trade»yi bıraktı → istisna kapandı.
 AYNA_TRADE = {(_KAB, "sk.bolum.market.trade"), (_KAB, "sk.cekmece.trade"),
-              (_CH, "sayfalar.ch.activity.market.baslik"), (_CH, "sayfalar.ch.item.offers.nasil[0]"),
-              ("src/sk/bilgi/icerik-tr/mf.icerik.tr.json", "sayfalar.mf.speed.dengeler[0]"),
               ("src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json", "sayfalar.terminal.costs.nasil[4]")}
 HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
@@ -499,9 +499,7 @@ GERCEKLES_IZIN = {
     (_TR, "lastTransaction.timeStatusDesc.filled"): "emir dolumu rolü (filled; iOS market.filledAt «gerçekleşti»)",
     (_TR, "termsOfUse.sections[4].content"): "hukuki metin (Reader)",
     (_TR, "termsOfUse.sections[6].content"): "hukuki metin (Reader)",
-    (_MANIP, "sayfalar.manip.board.nedir"): "Server ⓘ aynası (AYNA.json sha256) — Server dilimi «sonuçlanmış» → ayna",
-    (_MANIP, "sayfalar.manip.board.nasil[1]"): "Server ⓘ aynası — Server dilimi",
-    (_MANIP, "sayfalar.manip.board.prototip"): "Server ⓘ aynası — Server dilimi",
+    # RN 364: manip.board.nedir · nasil[1] · prototip Server 215ac54a aynasında «sonuçlanmış» — istisna kapandı (E8 bayat yakaladı).
 }
 # Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15): defter 334 boşaldı, onaylı metin burada bayt bayt çivili (onay 43 kalıbı).
 # Blok 354 (KARAR 114 b): `realizeSheet.explanationOne/Other` yeni metinle defter 354'te (onay başka göz) → bu çividen çıktı,
@@ -624,7 +622,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
