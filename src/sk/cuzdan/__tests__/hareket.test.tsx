@@ -12,7 +12,7 @@
  *      zaman UTC; sayı biçimi dilde.
  *   S4 yüzey (iOS 363 `SKUyanisCuzdanHareketleri` hizası, onay 67 §L L2): CONNECTING… · sebebi
  *      ayrılmış hata (iOS `SKCuzdanHatasi.sinifla`: 401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED
- *      → hesap cümlesi; 404 → «Hesap bağlama henüz açık değil.»; ağ · 5xx · eski Server · oturum yok
+ *      → hesap cümlesi; 404 → «BU SUNUCUDA AÇIK DEĞİL» (orkestra D-2); ağ · 5xx · eski Server · oturum yok
  *      → OFFLINE) · boş hâl DÖRT parça (glif · başlık · sebep · kapı → ⓘ) · satırlar; başlık M0
  *      `frag.wallet` ACTIVITY etiketi (rol `etiket`, soluk); ⓘ `wallet.activity`; TR aynı yüzey.
  *   S5 BİR istek: üst çubuk ve kart aynı sorgu anahtarını okur → `/sk/wallet` bir kez.
@@ -336,15 +336,20 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['Önce hesabını Apple ya da Google ile bağla.']);
     sok();
   });
-  it('404 (modül bayrağı kapalı) → iOS `uyanis.cuzdan.kapali`, OFFLINE değil', async () => {
+  it('404 (modül bayrağı kapalı) → ürünün bayrak-kapalı sözü `sk.m3.durum.kapali`, OFFLINE değil, bağlama sözü değil (orkestra D-2, KARAR 57)', async () => {
     sunucu({ error: { status: 404, message: 'x' } });
     const a = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(a.kok, 'sk-cuzdan-hareket-durum')).toEqual(["Account linking isn't open yet."]);
+    expect(metinler(a.kok, 'sk-cuzdan-hareket-durum')).toEqual(['NOT OPEN ON THIS SERVER']);
     a.sok();
     mockDil = 'tr';
     const b = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual(['Hesap bağlama henüz açık değil.']);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual(['BU SUNUCUDA AÇIK DEĞİL']);
     b.sok();
+    // Classic kabukta da aynı söz (bağlama öğesi olmayan yer).
+    useFlagsStore.setState({ kabuk: 'classic' } as never);
+    const c = await ciz(<SkCuzdanHareketleri />);
+    expect(metinler(c.kok, 'sk-cuzdan-hareket-durum')).toEqual(['BU SUNUCUDA AÇIK DEĞİL']);
+    c.sok();
   });
   it('gerçek ulaşılamazlık (ağ hatası, status yok) → OFFLINE · NOT CONNECTED', async () => {
     sunucu({ error: { message: 'Network error' } });
