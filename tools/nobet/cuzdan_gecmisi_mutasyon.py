@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Cüzdan geçmişi (RN Blok 364, KARAR 115 S4) mutasyon koşusu — elle koşulur, nöbet değil.
+
+Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant GEÇERSİZ sayılır
+(öldü sayılmaz; macOS notu: derlenmeyen mutant jest'i "0 total" ile askıda bırakır). Derlenenlerde
+listelenen HER denetçi KIRMIZI vermeli — biri yeşil kalırsa mutasyon YAŞADI:
+  `nobet` = `tools/nobet/cuzdan_gecmisi.py` (Server kökü `SK_SERVER_DIR`/`SK_SERVER_REF`, web `SK_WEB_DIR`)
+  `jest`  = `src/sk/cuzdan/__tests__/hareket.test.tsx`
+Y* = sahte pozitif sınavı: anlamı değiştirmeyen düzenleme, iki denetçi de YEŞİL kalmalı.
+Nöbet YÜZEYİ ve SÖZLEŞMEYİ ölçer (kart yeri · alan · anahtar · etiket kapsamı · defter); dal anlamı
+(hangi hâl, işaret, biçim) jest'in işidir. Dosya her durumda geri yazılır. Koşu sürerken bu
+dosyalar düzenlenmez (mutation-concurrent-edit-loss).
+"""
+import os
+import subprocess
+import sys
+
+KOK = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+EKRAN = "src/screens/Profiles/WalletScreen/index.tsx"
+SOZ = "src/sk/paket/sozlesme.ts"
+USTBAR = "src/sk/kabuk/ustBarOzeti.ts"
+HAREKET = "src/sk/cuzdan/hareket.ts"
+KART = "src/sk/cuzdan/SkCuzdanHareketleri.tsx"
+EN = "src/sk/cuzdan/dil/en.json"
+TR = "src/sk/cuzdan/dil/tr.json"
+TSC = ["node_modules/.bin/tsc", "--noEmit", "-p", "."]
+DENETCI = {
+    "nobet": ["python3", "tools/nobet/cuzdan_gecmisi.py"],
+    "jest": ["node_modules/.bin/jest", "--ci", "--silent", "src/sk/cuzdan/__tests__/hareket.test.tsx"],
+}
+NJ = ("nobet", "jest")
+J = ("jest",)
+N = ("nobet",)
+M = [
+    # (ad, dosya, eski, yeni, denetçiler)
+    # H1 — yüzey
+    ("K1 Wallet ekranı ACTIVITY kartını çizmez", EKRAN, "        <SkCuzdanHareketleri />\n", "", N),
+    ("K2 kart Item kartının üstüne kayar", EKRAN,
+     "        {/* ── 3d. Item ───────────────────────────────── */}\n",
+     "        <SkCuzdanHareketleri />\n        {/* ── 3d. Item ───────────────────────────────── */}\n", N),
+    ("K3 ⓘ hiç çizilmez", KART, "        {sk ? <SkBilgiDugmesi kimlik={BILGI_KIMLIGI} /> : null}\n", "", NJ),
+    ("K4 ⓘ başka sayfaya bağlanır", KART, "const BILGI_KIMLIGI = 'wallet.activity';", "const BILGI_KIMLIGI = 'wallet.keys';", NJ),
+    # H2 — sözleşme
+    ("K5 activity çözülmez (alan düşer)", SOZ, "  const activity = hareketListesiCoz(v.activity);", "  const activity = undefined as CuzdanHareketi[] | undefined;", NJ),
+    ("K6 bozuk satır sessizce atlanır", SOZ,
+     "  return satirlar.some(s => s === undefined) ? SAKAT : (satirlar as CuzdanHareketi[]);",
+     "  return satirlar.filter(s => s !== undefined) as CuzdanHareketi[];", J),
+    ("K7 eksik usdCents 0 sayılır", SOZ,
+     "  if (!nesne(v) || !dize(v.kind) || !tamSayi(v.usdCents) || !tamSayi(v.gold)) return undefined;",
+     "  if (!nesne(v) || !dize(v.kind) || !tamSayi(v.gold)) return undefined;", J),
+    ("K8 activity alanı yokken boş liste uydurulur", SOZ,
+     "  if (v === undefined || v === null) return undefined;\n  if (!Array.isArray(v)) return SAKAT;",
+     "  if (v === undefined || v === null) return [];\n  if (!Array.isArray(v)) return SAKAT;", J),
+    # H3 — BİR istek
+    ("K9 kart kendi anahtarıyla ikinci istek atar", HAREKET, "    queryKey: [SK_CUZDAN_ANAHTARI, uid],", "    queryKey: ['sk-cuzdan-gecmisi', uid],", NJ),
+    ("K10 üst çubuk kendi okuyucusuna döner", USTBAR, "    queryFn: skCuzdanOku,", "    queryFn: () => govdeOku(apiClient.get('/sk/wallet')),", N),
+    # H4 — etiket
+    ("K11 bilinmeyen tür ham kod adı basar", HAREKET,
+     "  cT(TUR_ANAHTARI + kind) ?? cT(TUR_ANAHTARI + 'other') ?? kind;",
+     "  cT(TUR_ANAHTARI + kind) ?? kind;", J),
+    ("K12 görünür tür etiketini yitirir (EN)", EN, '  "cuzdan.hareket.tur.LFA_HARVEST": "Laser Yield",\n', "", NJ),
+    ("K13 iz türü etiket alır", EN, '  "cuzdan.hareket.tur.other": "Game activity",', '  "cuzdan.hareket.tur.TRIAL_GRANT": "Trial",\n  "cuzdan.hareket.tur.other": "Game activity",', N),
+    ("K14 TR etiketi defterden kayar", TR, '"cuzdan.hareket.tur.LFA_HARVEST": "Laser Verimi"', '"cuzdan.hareket.tur.LFA_HARVEST": "Lazer verimi"', NJ),
+    ("K15 web sözünden sapar (EN)", EN, '"cuzdan.hareket.tur.SK_STARTER_PACK": "Starter pack"', '"cuzdan.hareket.tur.SK_STARTER_PACK": "Starter Pack"', NJ),
+    # H5 — hâl ve biçim
+    ("K16 okunamadı boş liste olur", HAREKET,
+     "  if (hareketler === undefined) return { durum: 'offline', hareketler: [] };",
+     "  if (hareketler === undefined) return { durum: 'bos', hareketler: [] };", J),
+    ("K17 beklerken OFFLINE basılır", HAREKET,
+     "  if (bekliyor) return { durum: 'soruluyor', hareketler: [] };",
+     "  if (bekliyor) return { durum: 'offline', hareketler: [] };", J),
+    ("K18 oturumsuz beklerken soruluyor kalır", HAREKET,
+     "  return useMemo(() => hareketDurumu(data, !!uid && isPending), [data, isPending, uid]);",
+     "  return useMemo(() => hareketDurumu(data, isPending), [data, isPending, uid]);", J),
+    ("K19 işaret düşer", HAREKET,
+     "const isaretli = (n: number, metin: string): string => `${n > 0 ? '+' : n < 0 ? '-' : ''}${metin}`;",
+     "const isaretli = (n: number, metin: string): string => `${n < 0 ? '-' : ''}${metin}`;", J),
+    ("K20 H2O centi bölünmez", HAREKET,
+     "        ? sayiMetni(Math.abs(k.quantity) / 100, dil, { min: 2, max: 2 }) // H2O defterde centi",
+     "        ? sayiMetni(Math.abs(k.quantity), dil, { min: 2, max: 2 })", J),
+    ("K21 sıfır parça yazılır", HAREKET, "  if (h.gold !== 0) parcalar.push(", "  if (h.gold >= 0) parcalar.push(", J),
+    ("K22 zaman yerel saate kayar", HAREKET,
+     "export const hareketZamani = (iso: string): string => `${new Date(iso).toISOString().slice(0, 16).replace('T', ' ')} UTC`;",
+     "export const hareketZamani = (iso: string): string => `${iso.slice(0, 10)} UTC`;", J),
+    ("K23 OFFLINE hâli literal basılır", KART,
+     "          {skT(DURUM_METNI[durum][0], DURUM_METNI[durum][1])}",
+     "          {DURUM_METNI[durum][1]}", NJ),
+    ("K24 Classic kabukta liste çizilmez", KART,
+     "      {durum === 'var' ? (",
+     "      {durum === 'var' && sk ? (", J),
+    # sahte pozitif sınavı
+    ("Y1 yorum eklenir", HAREKET, "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.';", "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.'; // tür öneki", ()),
+    ("Y2 kart stilinde boşluk", KART, "  etiket: { flex: 1 },", "  etiket: { flex: 1 }, // etiket", ()),
+]
+
+
+def kos(komut):
+    return subprocess.run(komut, cwd=KOK, capture_output=True, text=True).returncode
+
+
+def main():
+    secim = sys.argv[1:]
+    liste = [m for m in M if not secim or any(m[0].split()[0] == s for s in secim)]
+    olen = gecersiz = 0
+    for ad, yol, eski, yeni, denetciler in liste:
+        p = os.path.join(KOK, yol)
+        with open(p, encoding="utf-8") as f:
+            asil = f.read()
+        if asil.count(eski) != 1:
+            print(f"{ad}: ÇAPA YOK ({asil.count(eski)} eşleşme) — sayılmadı", flush=True)
+            gecersiz += 1
+            continue
+        sonuc = {}
+        yesil_beklenir = not denetciler
+        try:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil.replace(eski, yeni, 1))
+            derlendi = kos(TSC) == 0
+            if derlendi:
+                for d in (DENETCI if yesil_beklenir else denetciler):
+                    sonuc[d] = kos(DENETCI[d])
+        finally:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(asil)
+        if not derlendi:
+            print(f"{ad}: DERLENMEDİ — geçersiz (sayılmadı)", flush=True)
+            gecersiz += 1
+            continue
+        if yesil_beklenir:
+            ok = all(k == 0 for k in sonuc.values())
+            print(f"{ad}: {'SAHTE POZİTİF YOK (yeşil kaldı)' if ok else 'SAHTE POZİTİF (' + ', '.join(f'{d}={k}' for d, k in sonuc.items()) + ')'}", flush=True)
+            olen += ok
+            continue
+        oldu = all(k != 0 for k in sonuc.values())
+        print(f"{ad}: {'ÖLDÜ' if oldu else 'YAŞADI'} (" + ", ".join(f"{d}={'🔴' if k else '🟢'}" for d, k in sonuc.items()) + ")", flush=True)
+        olen += oldu
+    print(f"\nTOPLAM: {olen}/{len(liste) - gecersiz} öldü · {gecersiz} geçersiz")
+    sys.exit(0 if olen == len(liste) - gecersiz and gecersiz == 0 else 1)
+
+
+if __name__ == "__main__":
+    main()

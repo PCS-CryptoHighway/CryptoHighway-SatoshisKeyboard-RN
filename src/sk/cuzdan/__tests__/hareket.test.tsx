@@ -209,9 +209,11 @@ describe('S3 satır parçaları ve zaman', () => {
   it('işaret sayıyla; $ P1X defterinden (100 P1X = $1); gold; eşya; H2O centi → H2O', () => {
     const h = satir({ usdCents: -42, gold: 300, items: [{ itemCode: 'H2O', quantity: 250 }, { itemCode: 'REFINEMENT_COPY_SCROLL', quantity: 3 }, { itemCode: 'SK_COSMETIC', quantity: -1 }, { itemCode: 'ITM_009', quantity: 2 }] });
     expect(hareketParcalari(h, 'en')).toEqual(['-$0.42', '+300 gold', '+2.50 H2O', '+3x Copy Scroll', '-1x cosmetic', '+2x ITM_009']);
+    mockDil = 'tr'; // söz uygulamanın dilinden (`cT`), sayı biçimi `dil`den
     expect(hareketParcalari(h, 'tr')).toEqual(['-$0,42', '+300 gold', '+2,50 H2O', '+3x Copy Scroll', '-1x kozmetik', '+2x ITM_009']);
-    expect(hareketParcalari(satir({ usdCents: 1_000_000 }), 'en')).toEqual(['+$10,000.00']);
     expect(hareketParcalari(satir({ usdCents: 1_000_000 }), 'tr')).toEqual(['+$10.000,00']);
+    mockDil = 'en';
+    expect(hareketParcalari(satir({ usdCents: 1_000_000 }), 'en')).toEqual(['+$10,000.00']);
   });
   it('sıfır parça yazılmaz; her şey sıfırsa parça yok (SK_* iz satırı)', () => {
     expect(hareketParcalari(satir({ usdCents: 0, gold: 0, items: [] }), 'en')).toEqual([]);
@@ -259,33 +261,33 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
   it('okunamadı → OFFLINE · NOT CONNECTED (sk.m3.durum.offline); satır yok', async () => {
     sunucu({ error: { status: 500, message: 'x' } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['sk.m3.durum.offline']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
     expect(var_(kok, 'sk-cuzdan-hareket-etiket')).toBe(false);
     sok();
   });
   it('eski Server (activity alanı yok) → OFFLINE, boş liste uydurulmaz', async () => {
     sunucu({ data: { balances: { gold: 1 } } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['sk.m3.durum.offline']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
     sok();
   });
   it('boş defter → EMPTY · NO ENTRIES YET (sk.m3.durum.bos)', async () => {
     sunucu({ data: { activity: [] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['sk.m3.durum.bos']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['EMPTY · NO ENTRIES YET']);
     sok();
   });
   it('yanıt gelmeden → CONNECTING… (sk.m3.durum.soruluyor); sıfır ya da OFFLINE uydurulmaz', async () => {
     sunucu(() => new Promise(() => undefined));
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />, false);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['sk.m3.durum.soruluyor']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['CONNECTING…']);
     sok();
   });
   it('oturum yok → OFFLINE, istek atılmaz', async () => {
     mockUid = undefined;
     sunucu({ data: { activity: [] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['sk.m3.durum.offline']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual(['OFFLINE · NOT CONNECTED']);
     expect(get).not.toHaveBeenCalled();
     sok();
   });

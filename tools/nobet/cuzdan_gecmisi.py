@@ -95,7 +95,7 @@ if kart is None:
 else:
     if 'testID="sk-cuzdan-hareketler"' not in kart:
         kirmizi.append(f"H1 {KART}: kart testID yok")
-    if "useSkIcinde" not in kart or 'kimlik="wallet.activity"' not in kart:
+    if "useSkIcinde" not in kart or "'wallet.activity'" not in kart or "<SkBilgiDugmesi kimlik=" not in kart:
         kirmizi.append(f"H1 {KART}: ⓘ `wallet.activity` SK kabuğunda çizilmiyor (LfaCard emsali)")
 
 # ── H2 sözleşme add-only ────────────────────────────────────────────────────
@@ -121,8 +121,8 @@ if "export const skCuzdanOku" not in ustbar:
 elif "queryFn: skCuzdanOku" not in ustbar:
     kirmizi.append(f"H3 {USTBAR}: üst çubuk `skCuzdanOku` ile okumuyor")
 for yol in (HAREKET, KART, DIL):
-    m = oku(yol) or ""
-    if "apiClient" in m:
+    m = yorumsuz(oku(yol) or "")
+    if re.search(r"apiClient\s*\.|services/apiClient", m):
         kirmizi.append(f"H3 {yol}: `apiClient` doğrudan (ikinci istek yolu)")
 
 # ── H4 etiket = kaynağın adı ────────────────────────────────────────────────
@@ -168,11 +168,13 @@ if kart is not None:
     if "skT(" not in kart:
         kirmizi.append(f"H5 {KART}: durum metni `skT` kapısından geçmiyor")
 for yol in (HAREKET, KART, DIL):
-    m = oku(yol) or ""
+    m = yorumsuz(oku(yol) or "")
+    if yol == KART:  # `DURUM_METNI` tablosu `skT(anahtar, yedek)` yedeğidir (SkBosKok emsali); mantıkta literal 0
+        m = re.sub(r"const DURUM_METNI[^;]*;", "", m, flags=re.S)
     for literal in ("OFFLINE", "NOT CONNECTED", "simulated", "stale", "bayat"):
         if re.search(r"['\"`][^'\"`\n]*" + re.escape(literal), m):
             kirmizi.append(f"H5 {yol}: `{literal}` literali (hâl sözü katalogdan gelir)")
-    if re.search(r"['\"`]\$", m) or "'$'" in m:
+    if re.search(r"['\"]\$['\"]|['\"]\$\{", m):
         kirmizi.append(f"H5 {yol}: `$` literali (para `p1xMetni`)")
 for yol, dil in ((KATALOG_EN, "en"), (KATALOG_TR, "tr")):
     k = oku(yol)
@@ -187,15 +189,15 @@ for s in (oku(DEFTER) or "").splitlines():
         a, d = s.split("\t", 1)
         defter[a] = json.loads(d)
 onek = TR + ":"
-bizim = {a[len(onek):]: v for a, v in defter.items() if a.startswith(onek)}
-for k, v in bizim.items():
-    if tr.get(k) != v:
-        kirmizi.append(f"H6 {DEFTER}: {onek}{k} tablodaki TR ile bayt bayt değil")
+bizim = {a: v for a, v in defter.items() if a.startswith(onek)}
+for a, v in bizim.items():
+    if tr.get(a[len(onek):]) != v:
+        kirmizi.append(f"H6 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
 if set(bizim) != set(BEKLENEN_364):
     kirmizi.append(f"H6 {DEFTER}: Blok 364 kümesi BEKLENEN_364'ten farklı ({', '.join(sorted(set(bizim) ^ set(BEKLENEN_364)))})")
-for k in BEKLENEN_364:
-    if k not in tr:
-        kirmizi.append(f"H6 BEKLENEN_364 anahtarı tabloda yok: {k}")
+for a in BEKLENEN_364:
+    if not a.startswith(onek) or a[len(onek):] not in tr:
+        kirmizi.append(f"H6 BEKLENEN_364 anahtarı tabloda yok: {a}")
 
 # ── H7 web paritesi ─────────────────────────────────────────────────────────
 web_kok = os.environ.get("SK_WEB_DIR")

@@ -29,6 +29,7 @@ import { K } from '../../../sk/ekran/klasik';
 import { oranMetni, seciliParaDili } from '../../../sk/sayi/sayi';
 import { bilinenMetin } from '../../../sk/sifir/yokluk';
 import { p1xKisa } from '../../../sk/para/sanalDolar';
+import { SkCuzdanHareketleri } from '../../../sk/cuzdan/SkCuzdanHareketleri';
 
 // ═══════════════════════════════════════════════════════════
 // WALLET SCREEN — Barbell Strategy + Real Data
@@ -304,6 +305,11 @@ const WalletScreen = () => {
             </View>
           )}
         </View>
+
+        {/* ── 4. ACTIVITY (M0 `frag.wallet` son bölümü; ⓘ `wallet.activity`; DERSLER KARAR 115 S4,
+            RN Blok 364) — oyunun tek defterindeki para hareketleri, `/sk/wallet` `activity[]`
+            (üst çubukla BİR istek). Okunamazsa OFFLINE · NOT CONNECTED, boşsa EMPTY · NO ENTRIES YET. */}
+        <SkCuzdanHareketleri />
       </ScrollView>
 
       {/* ═══════════════════════════════════════════════ */}

@@ -95,6 +95,13 @@ const govdeOku = async (istek: Promise<HamYanit>): Promise<unknown> => {
 /** Beş dünyanın beş çubuğu bu anahtarları paylaşır — beş abonelik BİR istek. */
 export const SERI_ANAHTARI = 'sk-ust-bar-seri';
 export const SK_CUZDAN_ANAHTARI = 'sk-ust-bar-sk-cuzdan';
+/** `GET /sk/wallet` tazeliği (sn) — üst çubuk ve cüzdan geçmişi kartı aynı değer. */
+export const SK_CUZDAN_TAZELIK = 30_000;
+/**
+ * `GET /sk/wallet` ham gövdesi (bakiye · etkinlik · klavye). Üst çubuk (H2O) ve cüzdan geçmişi
+ * kartı (`cuzdan/hareket.ts`, RN Blok 364) AYNI anahtar + AYNI okuyucu ile sorar: BİR istek.
+ */
+export const skCuzdanOku = () => govdeOku(apiClient.get('/sk/wallet'));
 
 export const useUstBarOzeti = (): SkUstBarOzeti => {
   const { data: profil } = useProfile();
@@ -111,9 +118,9 @@ export const useUstBarOzeti = (): SkUstBarOzeti => {
   });
   const { data: skCuzdan } = useQuery({
     queryKey: [SK_CUZDAN_ANAHTARI, uid],
-    queryFn: () => govdeOku(apiClient.get('/sk/wallet')),
+    queryFn: skCuzdanOku,
     enabled: !!uid,
-    staleTime: 30_000,
+    staleTime: SK_CUZDAN_TAZELIK,
   });
   const dil = seciliParaDili();
   return useMemo(

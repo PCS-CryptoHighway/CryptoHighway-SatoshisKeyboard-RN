@@ -1,0 +1,25 @@
+/**
+ * Cüzdan geçmişinin dili (RN Blok 364, KARAR 115 S4) — DÜZ anahtar tablosu `dil/{en,tr}.json`,
+ * RN-yerli (iOS/Server'da eşi yok; web `account.json` `activity.kind.*` ile aynı söz, nöbet
+ * `cuzdan_gecmisi.py` H7 ölçer). Dil seçimi kabuğunki (`skDil`); seçili dilde yoksa EN.
+ *
+ * `cuzdan.hareket.tur.<EconomyMutationKind>` = kaynağın adı (KARAR 115 §4.3); bilinmeyen tür
+ * `cuzdan.hareket.tur.other`. Parça şablonları `%@` (iOS biçimi): `cuzdan.hareket.gold` ·
+ * `cuzdan.hareket.kalem.<itemCode>` · `cuzdan.hareket.kalem.other` (`%@x %@` = adet, kod).
+ * TR satırları KARAR 81 c defterinde (`tools/i18n/onaysiz_tr.txt`, küme `onaysiz_364.py`).
+ */
+import { skDil } from '../kabuk/dil';
+import en from './dil/en.json';
+import tr from './dil/tr.json';
+
+const TABLO: Record<string, Record<string, string>> = { en, tr };
+
+/** Anahtar seçili dilde, yoksa EN; hiçbirinde yoksa `undefined` (çağıran kaynağın adına düşer). */
+export const cT = (anahtar: string): string | undefined => TABLO[skDil()]?.[anahtar] ?? TABLO.en[anahtar];
+
+/** `%@` yer tutucuları sırayla doldurur (iOS `String(format:)` karşılığı, yalnız `%@`). */
+export const cTf = (anahtar: string, ...degerler: string[]): string => {
+  let metin = cT(anahtar) ?? anahtar;
+  for (const d of degerler) metin = metin.replace('%@', d);
+  return metin;
+};

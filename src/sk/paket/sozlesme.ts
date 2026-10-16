@@ -157,7 +157,20 @@ export type Paket = {
 export type PaketBakiyesi = { gold?: number; h2oCenti?: number; keyUnits?: number };
 
 /** `GET /sk/wallet` gövdesinin paket ekranının okuduğu iki alanı (iOS `SKPaketCuzdanDTO`). */
-export type PaketCuzdani = { balances?: PaketBakiyesi; keysEarnable?: boolean };
+/**
+ * `/sk/wallet` `activity[]` satırı — Server `CuzdanGovdesi.activity` (Blok 361, KARAR 115) bire bir:
+ * oyunun tek defterindeki (EconomyMutation) para taşıyan satır. `usdCents` P1X'tir (100 P1X = $1 ⇒
+ * P1X = cent), bedel eksi; `gold` işaretli; `items` eşya kalemleri (H2O centi dahil). RN Blok 364.
+ */
+export type CuzdanHareketi = {
+  kind: string;
+  usdCents: number;
+  gold: number;
+  items: Array<{ itemCode: string; quantity: number }>;
+  createdAt: string;
+};
+
+export type PaketCuzdani = { balances?: PaketBakiyesi; keysEarnable?: boolean; activity?: CuzdanHareketi[] };
 
 export type PaketOdulu = {
   type: string;
@@ -311,13 +324,52 @@ export const bakiyeCoz = (v: unknown): PaketBakiyesi | undefined => {
  * opsiyonel: cüzdan gövdesinin başka bir alanı değişirse paket bakiyesi düşmez).
  * Okunan alanlardan biri sakatsa tümü düşer (iOS `try?` decode).
  */
+const hareketKalemiCoz = (v: unknown): CuzdanHareketi['items'][number] | undefined =>
+  nesne(v) && dize(v.itemCode) && tamSayi(v.quantity) ? { itemCode: v.itemCode, quantity: v.quantity } : undefined;
+
+/**
+ * Tek geçmiş satırı (RN Blok 364). `kind` + `createdAt` (ISO) zorunlu; `usdCents` · `gold` tam sayı
+ * zorunlu (Server her alanı gönderir — eksik alan 0 SAYILMAZ, satır düşer); `items` dizi, her kalem
+ * `{itemCode, quantity}`. Tek bozuk alan satırı düşürür; `cuzdanCoz` o zaman gövdeyi düşürür.
+ */
+export const hareketCoz = (v: unknown): CuzdanHareketi | undefined => {
+  if (!nesne(v) || !dize(v.kind) || !tamSayi(v.usdCents) || !tamSayi(v.gold)) return undefined;
+  const ms = an(v.createdAt);
+  if (ms === undefined || ms === SAKAT || !dize(v.createdAt)) return undefined;
+  if (v.items !== undefined && v.items !== null && !Array.isArray(v.items)) return undefined;
+  const kalemler = (Array.isArray(v.items) ? v.items : []).map(hareketKalemiCoz);
+  if (kalemler.some(k => k === undefined)) return undefined;
+  return {
+    kind: v.kind,
+    usdCents: v.usdCents,
+    gold: v.gold,
+    items: kalemler as CuzdanHareketi['items'],
+    createdAt: v.createdAt,
+  };
+};
+
+/** `activity` yok/null → undefined (eski Server: okunamadı, boş liste UYDURULMAZ); dizi değil ya da bozuk satır → SAKAT. */
+const hareketListesiCoz = (v: unknown): CuzdanHareketi[] | undefined | typeof SAKAT => {
+  if (v === undefined || v === null) return undefined;
+  if (!Array.isArray(v)) return SAKAT;
+  const satirlar = v.map(hareketCoz);
+  return satirlar.some(s => s === undefined) ? SAKAT : (satirlar as CuzdanHareketi[]);
+};
+
 export const cuzdanCoz = (v: unknown): PaketCuzdani | undefined => {
   if (!nesne(v)) return undefined;
   const balances = v.balances === undefined || v.balances === null ? undefined : bakiyeCoz(v.balances);
   if (v.balances !== undefined && v.balances !== null && balances === undefined) return undefined;
   const keysEarnable = ops(v.keysEarnable, (x): x is boolean => typeof x === 'boolean');
   if (keysEarnable === SAKAT) return undefined;
-  return { ...(balances ? { balances } : {}), ...(keysEarnable !== undefined ? { keysEarnable } : {}) };
+  // RN Blok 364 (KARAR 115 S4): `activity` add-only — Server Blok 361 gönderir, eski Server göndermez.
+  const activity = hareketListesiCoz(v.activity);
+  if (activity === SAKAT) return undefined;
+  return {
+    ...(balances ? { balances } : {}),
+    ...(keysEarnable !== undefined ? { keysEarnable } : {}),
+    ...(activity !== undefined ? { activity } : {}),
+  };
 };
 
 const odulCoz = (v: unknown): PaketOdulu | undefined => {
