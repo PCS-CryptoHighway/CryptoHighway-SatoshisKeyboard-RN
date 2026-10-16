@@ -71,5 +71,8 @@
   "cuzdan.hareket.kalem.SK_KEYBOARD": "%@x keyboard",
   "cuzdan.hareket.kalem.SK_MASTER": "%@x Master",
   "cuzdan.hareket.kalem.SK_COSMETIC": "%@x cosmetic",
-  "cuzdan.hareket.kalem.other": "%1$@x %2$@"
+  "cuzdan.hareket.kalem.other": "%1$@x %2$@",
+  "cuzdan.hareket.bos.baslik": "No activity yet",
+  "cuzdan.hareket.bos": "The starter pack, packs, Quantum Reforge strikes and rewards show up here as the game server records them.",
+  "cuzdan.hareket.bos.kapi": "What shows up here ›"
 }

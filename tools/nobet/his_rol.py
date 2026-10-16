@@ -373,6 +373,7 @@ TUM = {
     "src/screens/Profiles/SettingsScreen/components/FeedbackSection.tsx": {"light": 1, "success": 1},
     "src/sk/bilgi/SkBilgiDugmesi.tsx": {"light": 1},
     "src/sk/bilgi/SkBilgiSayfasi.tsx": {"light": 1},
+    "src/sk/cuzdan/SkCuzdanHareketleri.tsx": {"light": 1},  # iOS 363 SKUyanisCuzdanHareketleri emptyState kapısı SFXManager.shared.haptic(.light) (RN Blok 364 L2)
     "src/sk/ekran/ekranlar/SkItemTerminal.tsx": {"light": 2},
     "src/sk/ekranlar/ayarlar/BildirimAyarlari.tsx": {"hata": 2, "light": 1, "medium": 1, "secim": 1, "success": 2},
     "src/sk/ekranlar/ayarlar/GrafikAyarlari.tsx": {"secim": 2},

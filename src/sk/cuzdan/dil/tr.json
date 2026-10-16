@@ -71,5 +71,8 @@
   "cuzdan.hareket.kalem.SK_KEYBOARD": "%@x klavye",
   "cuzdan.hareket.kalem.SK_MASTER": "%@x Master",
   "cuzdan.hareket.kalem.SK_COSMETIC": "%@x kozmetik",
-  "cuzdan.hareket.kalem.other": "%1$@x %2$@"
+  "cuzdan.hareket.kalem.other": "%1$@x %2$@",
+  "cuzdan.hareket.bos.baslik": "Henüz hareket yok",
+  "cuzdan.hareket.bos": "Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür.",
+  "cuzdan.hareket.bos.kapi": "Burada ne görünür ›"
 }

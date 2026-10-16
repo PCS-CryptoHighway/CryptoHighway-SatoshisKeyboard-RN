@@ -1,7 +1,7 @@
-# RN 364 · ACTIVITY kartı · jest ağacı (en) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır
+# RN 364 L2 · ACTIVITY kartı · jest ağacı (en) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır (test verisi)
 
 ## satırlar
-[sk-cuzdan-hareket-baslik] Activity
+[sk-cuzdan-hareket-baslik] ACTIVITY
 [Text] i
 [sk-cuzdan-hareket-etiket] Laser Yield
 [sk-cuzdan-hareket-parca] +$12.50
@@ -12,22 +12,36 @@
 [sk-cuzdan-hareket-etiket] Pack opened
 [sk-cuzdan-hareket-parca] -500 gold · +3x Copy Scroll
 [sk-cuzdan-hareket-zaman] 2026-10-15 21:40 UTC
-[sk-cuzdan-hareket-etiket] H2O purchase
-[sk-cuzdan-hareket-parca] +2.50 H2O
-[sk-cuzdan-hareket-zaman] 2026-10-15 20:01 UTC
-[sk-cuzdan-hareket-etiket] Daily Op reward
-[sk-cuzdan-hareket-parca] +$50.00
-[sk-cuzdan-hareket-zaman] 2026-10-15 18:30 UTC
-[sk-cuzdan-hareket-etiket] Starter pack
-[sk-cuzdan-hareket-parca] +$10,000.00
-[sk-cuzdan-hareket-zaman] 2026-10-14 09:00 UTC
 
-## boş defter
-[sk-cuzdan-hareket-baslik] Activity
+## boş defter (Server activity = [])
+[sk-cuzdan-hareket-baslik] ACTIVITY
 [Text] i
-[sk-cuzdan-hareket-durum] EMPTY · NO ENTRIES YET
+[sk-cuzdan-hareket-bos-glif] ◻ tray
+[sk-cuzdan-hareket-bos-baslik] NO ACTIVITY YET
+[sk-cuzdan-hareket-bos-sebep] The starter pack, packs, Quantum Reforge strikes and rewards show up here as the game server records them.
+[sk-cuzdan-hareket-bos-kapi-metni] What shows up here ›
 
-## okunamadı
-[sk-cuzdan-hareket-baslik] Activity
+## hesap (401)
+[sk-cuzdan-hareket-baslik] ACTIVITY
+[Text] i
+[sk-cuzdan-hareket-durum] Connect your account with Apple or Google first.
+
+## hesap (409 ACCOUNT_REQUIRED)
+[sk-cuzdan-hareket-baslik] ACTIVITY
+[Text] i
+[sk-cuzdan-hareket-durum] Connect your account with Apple or Google first.
+
+## modül kapalı (404)
+[sk-cuzdan-hareket-baslik] ACTIVITY
+[Text] i
+[sk-cuzdan-hareket-durum] Account linking isn't open yet.
+
+## ulaşılamadı (ağ)
+[sk-cuzdan-hareket-baslik] ACTIVITY
+[Text] i
+[sk-cuzdan-hareket-durum] OFFLINE · NOT CONNECTED
+
+## eski Server (activity yok)
+[sk-cuzdan-hareket-baslik] ACTIVITY
 [Text] i
 [sk-cuzdan-hareket-durum] OFFLINE · NOT CONNECTED

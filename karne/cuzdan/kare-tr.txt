@@ -1,7 +1,7 @@
-# RN 364 · ACTIVITY kartı · jest ağacı (tr) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır
+# RN 364 L2 · ACTIVITY kartı · jest ağacı (tr) — emülatör yok, kare ölçülemedi; bu metin react-test-renderer çıktısıdır (test verisi)
 
 ## satırlar
-[sk-cuzdan-hareket-baslik] Hareketler
+[sk-cuzdan-hareket-baslik] HAREKETLER
 [Text] i
 [sk-cuzdan-hareket-etiket] Laser Verimi
 [sk-cuzdan-hareket-parca] +$12,50
@@ -12,22 +12,36 @@
 [sk-cuzdan-hareket-etiket] Paket açıldı
 [sk-cuzdan-hareket-parca] -500 gold · +3x Copy Scroll
 [sk-cuzdan-hareket-zaman] 2026-10-15 21:40 UTC
-[sk-cuzdan-hareket-etiket] H2O alımı
-[sk-cuzdan-hareket-parca] +2,50 H2O
-[sk-cuzdan-hareket-zaman] 2026-10-15 20:01 UTC
-[sk-cuzdan-hareket-etiket] Günlük Operasyon ödülü
-[sk-cuzdan-hareket-parca] +$50,00
-[sk-cuzdan-hareket-zaman] 2026-10-15 18:30 UTC
-[sk-cuzdan-hareket-etiket] Başlangıç paketi
-[sk-cuzdan-hareket-parca] +$10.000,00
-[sk-cuzdan-hareket-zaman] 2026-10-14 09:00 UTC
 
-## boş defter
-[sk-cuzdan-hareket-baslik] Hareketler
+## boş defter (Server activity = [])
+[sk-cuzdan-hareket-baslik] HAREKETLER
 [Text] i
-[sk-cuzdan-hareket-durum] BOŞ · HENÜZ KAYIT YOK
+[sk-cuzdan-hareket-bos-glif] ◻ tray
+[sk-cuzdan-hareket-bos-baslik] HENÜZ HAREKET YOK
+[sk-cuzdan-hareket-bos-sebep] Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür.
+[sk-cuzdan-hareket-bos-kapi-metni] Burada ne görünür ›
 
-## okunamadı
-[sk-cuzdan-hareket-baslik] Hareketler
+## hesap (401)
+[sk-cuzdan-hareket-baslik] HAREKETLER
+[Text] i
+[sk-cuzdan-hareket-durum] Önce hesabını Apple ya da Google ile bağla.
+
+## hesap (409 ACCOUNT_REQUIRED)
+[sk-cuzdan-hareket-baslik] HAREKETLER
+[Text] i
+[sk-cuzdan-hareket-durum] Önce hesabını Apple ya da Google ile bağla.
+
+## modül kapalı (404)
+[sk-cuzdan-hareket-baslik] HAREKETLER
+[Text] i
+[sk-cuzdan-hareket-durum] Hesap bağlama henüz açık değil.
+
+## ulaşılamadı (ağ)
+[sk-cuzdan-hareket-baslik] HAREKETLER
+[Text] i
+[sk-cuzdan-hareket-durum] ÇEVRİMDIŞI · BAĞLI DEĞİL
+
+## eski Server (activity yok)
+[sk-cuzdan-hareket-baslik] HAREKETLER
 [Text] i
 [sk-cuzdan-hareket-durum] ÇEVRİMDIŞI · BAĞLI DEĞİL

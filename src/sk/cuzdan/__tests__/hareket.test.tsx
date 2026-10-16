@@ -282,7 +282,9 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     expect(metinler(kok, 'sk-cuzdan-hareket-etiket')).toEqual(['Starter pack', 'Laser Yield']);
     expect(metinler(kok, 'sk-cuzdan-hareket-parca')).toEqual(['+$10,000.00', '+$0.42 · -2.50 H2O']);
     expect(metinler(kok, 'sk-cuzdan-hareket-zaman')).toEqual(['2026-10-16 05:12 UTC', '2026-10-16 05:12 UTC']);
-    expect(metinler(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['Activity']);
+    // Söz Server ⓘ başlığı ("Activity"); `etiket` rolü harf kapısında (`harf/Metin`, dil duyarlı) büyütür
+    // → iOS `uyanis.cuzdan.hareketler` "ACTIVITY" ile bayt bayt aynı görünür.
+    expect(metinler(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['ACTIVITY']);
     // M0 `frag.wallet` ACTIVITY = etiket (10 px · BÜYÜK · geniş aralık · soluk) — iOS `.etiket` «HAREKETLER».
     expect(rolu(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['etiket']);
     // Zaman iOS'ta `.etiket` (soluk, tek satır; ikincil ton yok).
@@ -293,7 +295,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     mockDil = 'tr';
     sunucu({ data: { activity: [satir({ kind: 'SK_CUTOFF_REWARD', usdCents: 0, gold: 300 })] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['Hareketler']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-baslik')).toEqual(['HAREKETLER']); // iOS ONAY63 «HAREKETLER»
     expect(metinler(kok, 'sk-cuzdan-hareket-etiket')).toEqual(['Kesim ödülü']);
     expect(metinler(kok, 'sk-cuzdan-hareket-parca')).toEqual(['+300 gold']);
     sok();
@@ -314,7 +316,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     sunucu({ data: { activity: [] } });
     const b = await ciz(<SkCuzdanHareketleri />);
     expect(metinler(b.kok, 'sk-cuzdan-hareket-durum')).toEqual([]);
-    expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['Henüz hareket yok']);
+    expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['HENÜZ HAREKET YOK']); // `satir` rolü büyütür (iOS `.satir` gibi)
     expect(metinler(b.kok, 'sk-cuzdan-hareket-bos-sebep')).toEqual([
       'Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür.',
     ]);
@@ -361,7 +363,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
     expect(metinler(kok, 'sk-cuzdan-hareket-durum')).toEqual([]);
     expect(var_(kok, 'sk-cuzdan-hareket-bos-glif')).toBe(true);
-    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['No activity yet']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['NO ACTIVITY YET']);
     expect(metinler(kok, 'sk-cuzdan-hareket-bos-sebep')).toEqual([
       'The starter pack, packs, Quantum Reforge strikes and rewards show up here as the game server records them.',
     ]);
@@ -402,7 +404,7 @@ describe('S4 yüzey: ACTIVITY kartı (M0 frag.wallet)', () => {
     useFlagsStore.setState({ kabuk: 'classic' } as never);
     sunucu({ data: { activity: [] } });
     const { kok, sok } = await ciz(<SkCuzdanHareketleri />);
-    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['No activity yet']);
+    expect(metinler(kok, 'sk-cuzdan-hareket-bos-baslik')).toEqual(['NO ACTIVITY YET']);
     expect(var_(kok, 'sk-cuzdan-hareket-bos-kapi')).toBe(false);
     sok();
   });

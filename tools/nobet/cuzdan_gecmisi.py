@@ -29,6 +29,13 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
      `kardes_kaynak("IOS")` kökü; ref `SK_GECMIS_IOS_REF` → `origin/sk-ios-gecmis-363` (son uç; onay 63 §B
      bf672c34 ile EN+TR iOS'ta — 293dcad6'ya karşı açılan 4 satırlık geçici istisna KAPANDI, onay 64 L4).
      iOS okunamazsa ⚪.
+  H9 iOS 363 hâl/rol hizası (onay 67 §L L2): (a) boş hâl DÖRT parça — `tray` glifi · `cuzdan.hareket.bos.baslik`
+     (`satir`) · `cuzdan.hareket.bos` · kapı `cuzdan.hareket.bos.kapi` → `bilgiSayfasiAc` ⓘ `wallet.activity`;
+     anahtarlar EN+TR iOS `uyanis.cuzdan.hareket.bos*` baytı (H8 de bakar), TR defterde (`BEKLENEN_364_L2`).
+     (b) sebep ayrı: kart `sk.paket.hata.hesap` · `uyanis.cuzdan.kapali` · `sk.m3.durum.offline` okur, hâl
+     makinesi `hataSebebi` taşır; söz RN kataloğunda iOS baytıyla (EN+TR: paket ↔ iOS `Localizable`, uyanış ↔
+     iOS `SKUyanis`). (c) başlık M0 `frag.wallet` ACTIVITY etiketi: rol `etiket` + soluk, ⓘ başlığı dil
+     duyarlı büyütülünce iOS `uyanis.cuzdan.hareketler` ile bayt bayt; zaman rolü `etiket`.
 """
 import json
 import os
@@ -38,7 +45,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
-from onaysiz_364 import BEKLENEN_364  # noqa: E402
+from onaysiz_364 import BEKLENEN_364, BEKLENEN_364_L2  # noqa: E402
 
 AD = "cuzdan_gecmisi"
 EKRAN = "src/screens/Profiles/WalletScreen/index.tsx"
@@ -171,8 +178,8 @@ if server_olculdu:
 
 # ── H5 dürüst hâl ───────────────────────────────────────────────────────────
 if kart is not None:
-    for anahtar in ("sk.m3.durum.offline", "sk.m3.durum.bos", "sk.m3.durum.soruluyor"):
-        if anahtar not in kart and anahtar not in hareket:
+    for anahtar in ("sk.m3.durum.offline", "sk.m3.durum.soruluyor", "sk.paket.hata.hesap", "uyanis.cuzdan.kapali"):
+        if anahtar not in yorumsuz(kart) and anahtar not in yorumsuz(hareket):  # yorumdaki anma sayılmaz (K41)
             kirmizi.append(f"H5 kart `{anahtar}` anahtarını okumuyor")
     if "skT(" not in kart:
         kirmizi.append(f"H5 {KART}: durum metni `skT` kapısından geçmiyor")
@@ -202,9 +209,10 @@ bizim = {a: v for a, v in defter.items() if a.startswith(onek)}
 for a, v in bizim.items():
     if tr.get(a[len(onek):]) != v:
         kirmizi.append(f"H6 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
-if set(bizim) != set(BEKLENEN_364):
-    kirmizi.append(f"H6 {DEFTER}: Blok 364 kümesi BEKLENEN_364'ten farklı ({', '.join(sorted(set(bizim) ^ set(BEKLENEN_364)))})")
-for a in BEKLENEN_364:
+BEKLENEN_KUME = BEKLENEN_364 | BEKLENEN_364_L2
+if set(bizim) != set(BEKLENEN_KUME):
+    kirmizi.append(f"H6 {DEFTER}: Blok 364 kümesi BEKLENEN_364 ∪ BEKLENEN_364_L2'den farklı ({', '.join(sorted(set(bizim) ^ set(BEKLENEN_KUME)))})")
+for a in BEKLENEN_KUME:
     if not a.startswith(onek) or a[len(onek):] not in tr:
         kirmizi.append(f"H6 BEKLENEN_364 anahtarı tabloda yok: {a}")
 
@@ -238,6 +246,7 @@ IOS_STRINGS = "CryptoHighway/Localization/{dil}.lproj/SKUyanis.strings"
 KALEM_IOS = {"gold": "cuzdan.hareket.gold", "h2o": "cuzdan.hareket.kalem.H2O", "copy": "cuzdan.hareket.kalem.REFINEMENT_COPY_SCROLL",
              "boost": "cuzdan.hareket.kalem.REFINEMENT_BOOST_SCROLL", "klavye": "cuzdan.hareket.kalem.SK_KEYBOARD",
              "master": "cuzdan.hareket.kalem.SK_MASTER", "kozmetik": "cuzdan.hareket.kalem.SK_COSMETIC", "diger": "cuzdan.hareket.kalem.other"}
+HAREKET_IOS_EK = {"bos.baslik": "cuzdan.hareket.bos.baslik", "bos": "cuzdan.hareket.bos", "bos.kapi": "cuzdan.hareket.bos.kapi"}
 _ios_kok = os.environ.get("SK_GECMIS_IOS_KOK")
 ios_kok = os.path.normpath(os.path.join(KOK, _ios_kok)) if _ios_kok else kardes_kaynak("IOS")["kok"]
 ios_ref = os.environ.get("SK_GECMIS_IOS_REF") or IOS_REF_VARSAYILAN
@@ -270,7 +279,9 @@ if ios_en and ios_tr:
     ios_olculdu = True
     for dil, kaynak, rn_t in (("en", ios_en, en), ("tr", ios_tr, tr)):
         for (grup, k), v in kaynak.items():
-            if grup == "hareket":
+            if grup == "hareket" and k in HAREKET_IOS_EK:
+                rk = HAREKET_IOS_EK[k]
+            elif grup == "hareket":
                 if not (re.match(r"^[A-Z_0-9]+$", k) or k == "diger"):
                     continue
                 rk = TUR + ("other" if k == "diger" else k)
@@ -287,6 +298,7 @@ if ios_en and ios_tr:
 IOS_CIVI = "tools/i18n/cuzdan_gecmisi_363_guard.py"
 RN_IOS_ANAHTAR = {v: f"uyanis.cuzdan.kalem.{k}" for k, v in KALEM_IOS.items()}
 RN_IOS_ANAHTAR[TUR + "other"] = "uyanis.cuzdan.hareket.diger"
+RN_IOS_ANAHTAR.update({v: f"uyanis.cuzdan.hareket.{k}" for k, v in HAREKET_IOS_EK.items()})
 
 
 def _civi(metin, ad):
@@ -308,15 +320,65 @@ elif civi_olculdu:
         kirmizi.append(f"H6 iOS {ios_ref} çivi vakumu: ONAY63 {len(onay63)} < 74 · ONAY64 {len(onay64)} < 4 — ayrıştırma şüpheli")
     onayli = {**onay63, **onay64}
     for k, v in sorted(tr.items()):
-        if f"{onek}{k}" in defter:
-            continue  # onay bekleyen satır: yukarıdaki defter kuralı bayt bayt bakar
+        defterde = f"{onek}{k}" in defter  # onay bekleyen satır: yukarıdaki defter kuralı bayt bayt bakar
         ia = RN_IOS_ANAHTAR.get(k) or ("uyanis.cuzdan.hareket." + k[len(TUR):] if k.startswith(TUR) else None)
         if ia is None or ia not in onayli:
-            kirmizi.append(f"H6 {TR}: {k} «{v}» deftere yazılmadı ve iOS onaylı çivisi yok (yeni söz → defter + onay, KARAR 81 c)")
+            if not defterde:
+                kirmizi.append(f"H6 {TR}: {k} «{v}» deftere yazılmadı ve iOS onaylı çivisi yok (yeni söz → defter + onay, KARAR 81 c)")
             continue
         civi_sayi += 1
         if v != onayli[ia]:
             kirmizi.append(f"H6 {TR}: {k} «{v}» ≠ iOS onaylı çivi {ia} «{onayli[ia]}» (onay 63/64 bayt bayt)")
+
+# ── H9 iOS 363 hâl/rol hizası (onay 67 §L L2) ────────────────────────────────
+DIL_PAKET = "src/sk/paket/dil/{dil}.json"
+DIL_UYANIS = "src/sk/uyanis/dil/{dil}.json"
+IOS_LOCALIZABLE = "CryptoHighway/Localization/{dil}.lproj/Localizable.strings"
+
+
+def _tr_buyuk(metin, dil):
+    """`harf/Metin` dil duyarlı büyük harf (TR: i → İ, ı → I)."""
+    return (metin.replace("i", "İ").replace("ı", "I") if dil == "tr" else metin).upper()
+
+
+if kart is not None:
+    k9 = yorumsuz(kart)
+    if not re.search(r'testID="sk-cuzdan-hareket-baslik" rol="etiket" renk=\{renk\.soluk\}', k9):
+        kirmizi.append(f"H9 {KART}: başlık M0 ACTIVITY etiketi değil (rol `etiket` + soluk; iOS `.etiket` «HAREKETLER»)")
+    if not re.search(r'testID="sk-cuzdan-hareket-zaman" rol="etiket"', k9):
+        kirmizi.append(f"H9 {KART}: zaman rolü `etiket` değil (iOS `.etiket`, ikincil ton yok)")
+    for parca in ('ad="tray"', "cT('cuzdan.hareket.bos.baslik')", "cT('cuzdan.hareket.bos')", "cT('cuzdan.hareket.bos.kapi')",
+                  "bilgiSayfasiAc({ kimlik: BILGI_KIMLIGI"):
+        if parca not in k9:
+            kirmizi.append(f"H9 {KART}: boş hâlin dört parçasından `{parca}` yok (iOS `emptyState`: glif · başlık · sebep · kapı → ⓘ)")
+    for hal, desen in (("soruluyor", r"soruluyor: \(\) => skT\('sk\.m3\.durum\.soruluyor'"),
+                       ("offline", r"offline: \(\) => skT\('sk\.m3\.durum\.offline'"),
+                       ("hesap", r"hesap: \(\) => paketT\('sk\.paket\.hata\.hesap'"),
+                       ("kapali", r"kapali: \(\) => ut\('uyanis\.cuzdan\.kapali'\)")):
+        if not re.search(desen, k9):
+            kirmizi.append(f"H9 {KART}: `{hal}` hâli kendi sözünü okumuyor (iOS: hesap `sk.paket.hata.hesap` · kapalı `uyanis.cuzdan.kapali` · OFFLINE `sk.m3.durum.offline`)")
+    if "sk.m3.durum.bos" in k9:
+        kirmizi.append(f"H9 {KART}: boş hâl tek satır `sk.m3.durum.bos` (iOS dört parça)")
+if "export const hataSebebi" not in hareket or "hataSebebi(hata)" not in hareket:
+    kirmizi.append(f"H9 {HAREKET}: hata sebebi ayrılmıyor (`hataSebebi`: hesap · kapali · offline; iOS `SKCuzdanHatasi.sinifla`)")
+h9_sayi = 0
+if ios_olculdu:
+    for dil in ("en", "tr"):
+        ios_u = {k: v for k, v in re.findall(r'^"([^"]+)" = "((?:[^"\\]|\\.)*)";', git_oku(ios_kok, ios_ref, IOS_STRINGS.format(dil=dil)) or "", re.M)}
+        ios_l = {k: v for k, v in re.findall(r'^"(sk\.paket\.hata\.hesap|sk\.m3\.durum\.[a-z]+)" = "((?:[^"\\]|\\.)*)";',
+                                             git_oku(ios_kok, ios_ref, IOS_LOCALIZABLE.format(dil=dil)) or "", re.M)}
+        rn_p = json.loads(oku(DIL_PAKET.format(dil=dil)) or "{}")
+        rn_u = json.loads(oku(DIL_UYANIS.format(dil=dil)) or "{}")
+        kat = json.loads(oku(KATALOG_EN if dil == "en" else KATALOG_TR) or "{}").get("sayfalar", {}).get("wallet.activity", {})
+        ciftler = (
+            ("sk.paket.hata.hesap", rn_p.get("sk.paket.hata.hesap"), ios_l.get("sk.paket.hata.hesap")),
+            ("uyanis.cuzdan.kapali", rn_u.get("uyanis.cuzdan.kapali"), ios_u.get("uyanis.cuzdan.kapali")),
+            ("başlık (ⓘ büyük harf) ↔ uyanis.cuzdan.hareketler", _tr_buyuk(kat.get("baslik", ""), dil), ios_u.get("uyanis.cuzdan.hareketler")),
+        )
+        for ad, rn_v, ios_v in ciftler:
+            h9_sayi += 1
+            if ios_v is None or rn_v != ios_v:
+                kirmizi.append(f"H9 {dil} {ad}: RN {rn_v!r} ≠ iOS {ios_ref} {ios_v!r}")
 
 if kirmizi:
     for k in kirmizi:
@@ -328,4 +390,4 @@ if not server_olculdu:
     bitir(OLCULEMEDI, f"{AD}: Server kaynağı okunamadı ({server['kok']} @ {server['ref']}) — etiket kapsamı ölçülemedi")
 if not web_olculdu:
     bitir(OLCULEMEDI, f"{AD}: web kökü yok (`SK_WEB_DIR` @ {web_ref}) — etiket paritesi ölçülemedi; yüzey/sözleşme/Server kapsamı 🟢")
-bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · ters kural {civi_sayi} satır = iOS ONAY63+64 çivisi · iOS {ios_ref} {ios_sayi} satır EN+TR bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")
+bitir(YESIL, f"{AD}: ACTIVITY kartı Item'dan sonra · activity add-only · BİR istek · Server {server['ref']} görünür türlerin hepsi EN+TR · defter {len(bizim)} satır bayt bayt · ters kural {civi_sayi} satır = iOS ONAY63+64 çivisi · H9 boş hâl 4 parça + sebep 3 + rol, iOS {h9_sayi} söz bayt bayt · iOS {ios_ref} {ios_sayi} satır EN+TR bayt bayt · web {web_ref} ortak {ortak_sayisi} tür aynı söz")

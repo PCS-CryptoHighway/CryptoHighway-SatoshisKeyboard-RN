@@ -119,3 +119,10 @@
 # Onay 67 (DENETIM-TR-ONAY-67-RN-2026-10-16 §A, başka göz): 73/73 ONAY → silindi (BEKLENEN_364 boş, aynı commit); TR değerler
 # iOS origin/sk-ios-gecmis-363 8041f2a3 ONAY63 (69) + ONAY64 (4) çivisiyle bayt bayt — ters kural cuzdan_gecmisi H6 (deftere
 # dönen ya da çividen sapan satır kırmızı; EN H8). Blok 364 bölümü 0 veri satırı.
+# Blok 364 L2 (onay 67 §L L2 a; orkestra «ilerle»): ACTIVITY kartının boş hâli iOS 363 dört parçasına — üç yeni RN anahtarı,
+# değerler iOS origin/sk-ios-gecmis-363 8041f2a3 `SKUyanis.strings` `uyanis.cuzdan.hareket.bos{.baslik,,.kapi}` baytı (git show ile
+# alındı, elle yazılmadı; iOS ONAY63 çivisinde onaylı). RN kuralı: yeni anahtar → defter, onay başka göz (onaysiz_364.BEKLENEN_364_L2);
+# cuzdan_gecmisi H6 defter + iOS çivisine bayt bayt, H8 EN+TR iOS tablosuna.
+src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.baslik	"Henüz hareket yok"
+src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos	"Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür."
+src/sk/cuzdan/dil/tr.json:cuzdan.hareket.bos.kapi	"Burada ne görünür ›"
