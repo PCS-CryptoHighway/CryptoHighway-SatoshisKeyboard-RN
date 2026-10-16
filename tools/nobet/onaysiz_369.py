@@ -8,3 +8,11 @@ ONAY_369 = frozenset({
     "src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak",
     "src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.collector",
 })
+
+# Onay 70 §L L3 (orkestra KARARI; KARAR 57 d · 116 c): relic'e takılı TR ek — iOS `sk-ios-unvan-369` 2adcc493 baytı. Onay 71 okur.
+BEKLENEN_369_L3 = frozenset({
+    "src/sk/ekranlar/salon/dil/tr.json:dojo.worn.empty",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",
+})
+ONAY_369_L3 = frozenset()

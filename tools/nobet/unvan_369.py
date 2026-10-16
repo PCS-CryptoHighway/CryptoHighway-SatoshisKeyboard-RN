@@ -15,6 +15,11 @@ hep nesnesiyle; İngilizce kalan terim (QUANTUM REFORGE · RELIC) eksiz (KARAR 5
   U5 iOS — iki satır iOS `Localizable.strings` ile bayt bayt (kök/ref filo env'i; okunamazsa ⚪).
   U6 DEFTER — onarılan satırlar onay okunana dek `tools/i18n/onaysiz_tr.txt`te ve BEKLENEN_369'da
      (`tools/nobet/onaysiz_369.py`); onaylanan satır ONAY_369'a geçer, deftere dönerse 🔴 (ters kural).
+
+Relic eki (onay 70 §D-2 – D-3 · §L L3; orkestra KARARI: KARAR 57 d + 116 c):
+  U7 EK — RN'nin bütün TR dil tablolarında (`src/**/tr.json`, izlenen) İngilizce «relic»e kesmeli Türkçe ek 0.
+  U8 ÇAPA — `dojo.worn.empty` (salon) · `a11y.relics.owned#one/#other` (ilerleme) onay 70 §D baytı ve iOS ile bayt bayt.
+  U9 DEFTER — üç satır onay 71 okuyana dek defterde (BEKLENEN_369_L3 / ONAY_369_L3).
 """
 import json
 import os
@@ -24,7 +29,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak, cogul_metinleri, cogul_yolu  # noqa: E402
-from onaysiz_369 import BEKLENEN_369, ONAY_369  # noqa: E402
+from onaysiz_369 import BEKLENEN_369, ONAY_369, BEKLENEN_369_L3, ONAY_369_L3  # noqa: E402
+from ortak import izlenen_dosyalar  # noqa: E402
 
 AD = "unvan_369"
 DIL = "src/sk/ekranlar/ilerleme/dil/{dil}.json"
@@ -38,6 +44,21 @@ CAPA = {
     "hero.epithet.collector": "RELIC KORUYUCUSU",
 }
 TR_HARF = "A-Za-zÇĞİÖŞÜçğıöşü"
+RELIC_EK = re.compile(r"\brelic['\u2019][a-zçğıöşü]", re.I)
+SALON_TR = "src/sk/ekranlar/salon/dil/tr.json"
+ILERLEME_TR = DIL.format(dil="tr")
+DOJO = ("Henüz açık bir hâl yok. Aynı hattan üç relic o hattın dünyasını açar. "
+        "O zamana kadar dünya kuşandığın ekipmanı izler.")
+CAPA_L3 = {
+    f"{SALON_TR}:dojo.worn.empty": DOJO,
+    f"{ILERLEME_TR}:a11y.relics.owned#one": "%2$d relic içinden %1$d elde",
+    f"{ILERLEME_TR}:a11y.relics.owned#other": "%2$d relic içinden %1$d elde",
+}
+IOS_KARSILIK = {  # RN satırı → iOS (tablo, anahtar ya da stringsdict yolu)
+    f"{SALON_TR}:dojo.worn.empty": "dojo.worn.empty",
+    f"{ILERLEME_TR}:a11y.relics.owned#one": "a11y.relics.owned",
+    f"{ILERLEME_TR}:a11y.relics.owned#other": "a11y.relics.owned",
+}
 
 
 def tablo(dil):
@@ -130,11 +151,52 @@ def main():
     for satir in sorted(set(tam) - BEKLENEN_369 - ONAY_369):
         bulgu.append(f"U6 {satir} ne BEKLENEN ne ONAY kümesinde")
 
+    # U7–U9 relic eki
+    tablolar = [p for p in izlenen_dosyalar("src/**/tr.json") if "node_modules" not in p]
+    if len(tablolar) < 10:
+        bitir(OLCULEMEDI, f"{AD} (U7): yalnız {len(tablolar)} TR tablosu — vakum")
+    yaprak = {}
+    for yol in tablolar:
+        try:
+            with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+                veri = json.load(f)
+        except (OSError, ValueError):
+            continue
+        def yuru(x, ad):
+            if isinstance(x, dict):
+                for k2, v2 in x.items():
+                    yuru(v2, f"{ad}.{k2}" if ad else k2)
+            elif isinstance(x, list):
+                for i2, v2 in enumerate(x):
+                    yuru(v2, f"{ad}[{i2}]")
+            elif isinstance(x, str):
+                yaprak[f"{yol}:{ad}"] = x
+        yuru(veri, "")
+    for anah, v in sorted(yaprak.items()):
+        if RELIC_EK.search(v):
+            bulgu.append(f"U7 {anah} «{v[:70]}»: İngilizce «relic»e Türkçe ek (KARAR 57 d · 116 c)")
+    for anah, b in CAPA_L3.items():
+        if yaprak.get(anah) != b:
+            bulgu.append(f"U8 {anah} «{yaprak.get(anah)}» ≠ çapa «{b}» (onay 70 §D)")
+        iv = ios.get(IOS_KARSILIK[anah])
+        if iv != b:
+            bulgu.append(f"U8 {anah} iOS «{iv}» ≠ çapa ({kaynak})")
+    for anah in sorted(BEKLENEN_369_L3):
+        if anah not in d:
+            bulgu.append(f"U9 {anah} onaysız defterde yok (KARAR 81 c; onay 71)")
+        elif d[anah] != yaprak.get(anah):
+            bulgu.append(f"U9 {anah} defter «{d[anah]}» ≠ tablo «{yaprak.get(anah)}»")
+    for anah in sorted(ONAY_369_L3 & set(d)):
+        bulgu.append(f"U9 onaylı {anah} deftere döndü — ters kural (KARAR 81 c)")
+    for anah in sorted(set(CAPA_L3) - BEKLENEN_369_L3 - ONAY_369_L3):
+        bulgu.append(f"U9 {anah} ne BEKLENEN ne ONAY kümesinde")
+
     if bulgu:
         print("\n".join("   🔴 " + b for b in bulgu))
         bitir(KIRMIZI, f"{AD}: {len(bulgu)} bulgu (kahraman unvanı TR)")
     bitir(YESIL, f"{AD}: 5/5 unvan · İngilizce artık 0 · «·» 0 · EN söze ek 0 · çapa 2/2 · iOS {kaynak} bayt bayt · "
-                 f"defter {len(BEKLENEN_369)} bekliyor")
+                 f"defter {len(BEKLENEN_369)} bekliyor · onaylı {len(ONAY_369)} · relic eki 0 / {len(yaprak)} TR yaprak "
+                 f"({len(tablolar)} tablo) · çapa L3 3/3 iOS ile · L3 defter {len(BEKLENEN_369_L3)} bekliyor")
 
 
 if __name__ == "__main__":
