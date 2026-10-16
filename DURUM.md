@@ -1,5 +1,9 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-16 · Onay 70 §L L2 — RN Blok 369 (aynı dal `sk-rn-unvan-369`, 9f1beb9e üstüne; `DENETIM-TR-ONAY-70-UNVAN-2026-10-16.md` §A, başka göz) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
+- ✓ **Onay 70** (KARAR 81 c): iki `hero.epithet` satırı 2/2 ONAY → `tools/i18n/onaysiz_tr.txt` −2; `onaysiz_369.py` BEKLENEN_369 boş · ONAY_369 iki satır (aynı commit). Metin değişmedi. 364'ün 73 cüzdan satırına dokunulmadı (§D-6: birleşimde 364 tarafı alınır, 73 satır geri gelmez).
+- ✓ Mutasyon **11/11** (ters kural önce kırmızı): K8 onaylı satır deftere döner · K9 sapmış baytla döner · K10 ONAY'dan düşer · K11 BEKLENEN'e geri yazılır. `hata_sen` / `esya_rn` 🟢.
+
 ## 2026-10-16 · Kahraman unvanı TR — RN Blok 369 (onay 66 §D-1; `KARAR-NOTU-369-UNVAN-2026-10-16.md`, KARAR 116 taslağı) · dal `sk-rn-unvan-369` ← `origin/sk-rn-gecmis-364` e73c6048 (kırmızı `08d56c08` · ürün `622183c6` · uyanış aynası `f4f96207` · karne + DURUM bu commit) · Opus 5.5 · High · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
 - ✓ **Ne:** `src/sk/ekranlar/ilerleme/dil/tr.json` `hero.epithet.streak` «KEEPER · ALEV» → **«ALEVİN KORUYUCUSU»** · `hero.epithet.collector` «KEEPER · RELIC» → **«RELIC KORUYUCUSU»** = iOS `sk-ios-unvan-369` **682fa4b0** baytı (`ilerleme/kaynak/cikar.mjs --ios …/IOS-unvan-369 --ref 682fa4b0`; tablo farkı yalnız iki satır + `kaynak.json` ref). EN değişmez; öteki 3 unvan zaten TR tamlama.
 - ✓ **Kırmızı önce** (`08d56c08`): nöbet `tools/nobet/unvan_369.py` U0–U6 (eski tabloda 🔴 10) + jest `kart.test.tsx` ustalık sicili TR üç iddia (eski tabloda `Received: "KEEPER · ALEV"`). U5 iOS okuması çoğul tabloyu da açar (`cogul_okuyucu` C1).

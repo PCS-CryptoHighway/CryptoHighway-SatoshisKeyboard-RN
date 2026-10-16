@@ -7,7 +7,8 @@
 ✅ K5 noktasız I «ALEVIN KORUYUCUSU» → 🔴 nobet + jest
 ✅ K6 başka söz «ALEVİN BEKÇİSİ» (59 g) → 🔴 nobet + jest
 ✅ K7 kardeş unvanda artık «MASTER · ZİNCİR» → 🔴 nobet + jest
-✅ K8 defter satırı düşer → 🔴 nobet + defter
-✅ K9 defter baytı tablodan sapar → 🔴 nobet
-✅ K10 satır BEKLENEN'den ONAY'a kaçar (defterde kalır) → 🔴 nobet + defter
-✅ MUTASYON 10/10 · dosyalar bayt bayt geri
+✅ K8 onaylı satır deftere döner (onay 70 ters kural) → 🔴 nobet + defter
+✅ K9 onaylı satır deftere sapmış baytla döner → 🔴 nobet + defter
+✅ K10 onaylı satır ONAY_369'dan düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K11 onaylı satır BEKLENEN'e geri yazılır (defterde yok) → 🔴 nobet + defter
+✅ MUTASYON 11/11 · dosyalar bayt bayt geri

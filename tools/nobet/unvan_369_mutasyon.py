@@ -27,6 +27,7 @@ DENETCI = {
 S = '  "hero.epithet.streak": "ALEVİN KORUYUCUSU",\n'
 C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
+D_SON = "# unvan_369 U6 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 70 §D-6: birleşimde 364 tarafı alınır).\n"
 M = [
     # (ad, dosya, eski, yeni, denetçiler)
     ("K1 eski yarım çeviri «KEEPER · ALEV»", TR, S, '  "hero.epithet.streak": "KEEPER · ALEV",\n', ("nobet", "jest")),
@@ -39,11 +40,14 @@ M = [
      '  "hero.epithet.streak": "ALEVİN BEKÇİSİ",\n', ("nobet", "jest")),
     ("K7 kardeş unvanda artık «MASTER · ZİNCİR»", TR, '  "hero.epithet.combat": "ZİNCİRİN USTASI",\n',
      '  "hero.epithet.combat": "MASTER · ZİNCİR",\n', ("nobet", "jest")),
-    ("K8 defter satırı düşer", DEFTER, D_S, "", ("nobet", "defter")),
-    ("K9 defter baytı tablodan sapar", DEFTER, D_S, D_S.replace("KORUYUCUSU", "KORUYUCU"), ("nobet",)),
-    ("K10 satır BEKLENEN'den ONAY'a kaçar (defterde kalır)", KUME,
-     '    "src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.collector",\n})\nONAY_369 = frozenset()',
-     '})\nONAY_369 = frozenset({"src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.collector"})', ("nobet", "defter")),
+    ("K8 onaylı satır deftere döner (onay 70 ters kural)", DEFTER, D_SON, D_SON + D_S, ("nobet", "defter")),
+    ("K9 onaylı satır deftere sapmış baytla döner", DEFTER, D_SON, D_SON + D_S.replace("KORUYUCUSU", "KORUYUCU"), ("nobet", "defter")),
+    ("K10 onaylı satır ONAY_369'dan düşer (ne BEKLENEN ne ONAY)", KUME,
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.collector",\n})',
+     '})', ("nobet",)),
+    ("K11 onaylı satır BEKLENEN'e geri yazılır (defterde yok)", KUME,
+     'BEKLENEN_369 = frozenset()', 'BEKLENEN_369 = frozenset({"src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak"})',
+     ("nobet", "defter")),
 ]
 
 
