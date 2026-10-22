@@ -1,0 +1,25 @@
+# SÖZ 402 mutasyon karnesi (soz_402.py; RN Blok 402, KARAR 120 a/b/d)
+TABAN rc=0 · ✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam/Kuşanım/kurulum/LOADOUT 0) · lfa.loadout.title · onaylı 9 · onaysız 2 (onay 92) [TR tablo 21 · TR d
+ÖLDÜ M1 R1/R2 TR çapa eski bayta (guide.forge.i4) · 🔴 R1 TR src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i4 «Copy Scroll, Standard'da +9'a kadar feda eşyasının yerine ge»
+ÖLDÜ M2 R1/R2 EN bozuk «(x +25%)» geri · 🔴 R1 EN src/sk/ekranlar/magaza/dil/en.json:guide.forge.i3 «Boost Scrolls add +5% success chance (x +25%)» ≠ «Boost Scrol
+ÖLDÜ M3 R2 TR motor «klavye» düştü (subs.basic.fp3) · 🔴 R1 TR src/sk/ekranlar/magaza/dil/tr.json:subs.basic.fp3 «3x Boost Scroll (teçhizatta her biri +%5 başarı)» ≠ «3x Boost
+ÖLDÜ M4 R3 «kurulum» teçhizat rolünde (sefer.a11y.send) · 🔴 R1 TR src/sk/ekranlar/sefer/dil/tr.json:sefer.a11y.send «Sefere yolla. Dönene kadar kurulumundan çıkar.» ≠ «Sefere yol
+ÖLDÜ M5 R3 «kuşam» çapasız satırda · 🔴 R3 src/sk/ekranlar/rehber/dil/tr.json:lfa.tut.nav.forge.sub «kuşam» → «Eşya yükseltme ve reforge ve kuşam» (KARAR 120 
+ÖLDÜ M6 R3 «DONANIM» büyük harf (TR küçültme İ/I) · 🔴 R3 src/localization/locales/tr.json:lfa.loadout.equipped «donanım» → «KUŞANILAN DONANIM» (KARAR 120 b: teçhizat)
+ÖLDÜ M7 R3 ⓘ «donanım» · 🔴 R3 ⓘ arcade.icerik.tr.json grup «donanım arcade» (Server aynası: Server dilimi gerekir)
+ÖLDÜ M8 R3 «Her upgrade» geri · 🔴 R3 src/sk/ekranlar/magaza/dil/tr.json:subs.upgrade.body «Her upgrade» (KARAR 120 d: yükseltme)
+ÖLDÜ M9 R3 TR'de İngilizce LOADOUT (çapasız satır) · 🔴 R3 src/localization/locales/tr.json:lfa.loadout.available TR'de İngilizce «LOADOUT» görünür → «LOADOUT» (KARAR 120 b: 
+ÖLDÜ M10 R1/R3 lfa.loadout.title TR = LOADOUT · 🔴 R1 TR src/localization/locales/tr.json:lfa.loadout.title «LOADOUT» ≠ «TEÇHİZAT»
+ÖLDÜ M11 R1 ⓘ loadoutTitle eski bayt · 🔴 R1 TR src/localization/locales/tr.json:lfa.laser.info.loadoutTitle «🎒 LOADOUT — Eşya Yuvaları» ≠ «🎒 TEÇHİZAT — Eşya Yu
+ÖLDÜ M12 R4 ControlDeck düz literal · 🔴 R4 src/components/LFAGame/ControlDeck.tsx düz «LOADOUT» literali (TR ekranda İngilizce) → t('lfa.loadout.title')
+ÖLDÜ M13 R4 LoadoutBody düz literal · 🔴 R4 src/components/Sheet/LoadoutBody.tsx düz «LOADOUT» literali (TR ekranda İngilizce) → t('lfa.loadout.title')
+ÖLDÜ M14 R3 BEKLER_SERVER bayat (Server düzeltmesi indi) · 🔴 R3 BEKLER_SERVER sefer.reject.bought: Server düzeltmesi indi («Satın alınmış teçhizat sefere girmez. Yalnız kazan») — 
+ÖLDÜ M15 R5 ters: iOS-onaylı satır onaysız deftere · 🔴 R5 guide.forge.i4 hem onaysız hem onaylı — ters kural
+ÖLDÜ M16 R5 ters: iOS'ta eşi olmayan satır onaylıya (yazan çıkardı) · 🔴 R5 lfa.laser.info.loadoutBody iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 92)
+ÖLDÜ M17 R5 onaysız satır silindi · 🔴 R5 lfa.laser.info.loadoutTitle iki defterde de yok (yazan çıkaramaz)
+ÖLDÜ M18 R5 iki defterde birden · 🔴 R5 lfa.laser.info.loadoutTitle hem onaysız hem onaylı — ters kural
+ÖLDÜ M19 R5 çapasız defter satırı · 🔴 R5 çapasız defter satırı src/localization/locales/tr.json	lfa.loadout.close
+ÖLDÜ M20 R5 defter dosyası yok (ölçülemedi ≠ temiz) · 🔴 R5 soz402_onaysiz_tr.txt yok (ölçülemedi, temiz değil)
+ÖLDÜ M21 V1 ⓘ dizini boş (vakum) · 🔴 V1 VAKUM TR değer 4145 (≥3000) · ⓘ TR yaprak 0 (≥1000)
+ÖLDÜ M22 R1 EN lfa.loadout.title düştü · 🔴 R1 EN src/localization/locales/en.json:lfa.loadout.title «EQUIPPED» ≠ «LOADOUT»
+GERİ YÜKLEME rc=0

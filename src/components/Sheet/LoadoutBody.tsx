@@ -211,7 +211,7 @@ export const LoadoutBody: React.FC<Props> = ({ id }) => {
       {/* Header */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>LOADOUT</Text>
+          <Text style={styles.title}>{t('lfa.loadout.title')}</Text>
           <Text style={styles.subtitle}>
             {t('lfa.loadout.equippedCount', { count: equippedItems.length })}
           </Text>

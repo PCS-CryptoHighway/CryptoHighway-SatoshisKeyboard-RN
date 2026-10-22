@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -38,6 +39,7 @@ const ControlDeck: React.FC<ControlDeckProps> = ({
   onUpgradePress,
   onOverloadComplete,
 }) => {
+  const { t } = useTranslation();
   // Upgrade button animation
   const upgradeScale = useSharedValue(1);
 
@@ -58,7 +60,7 @@ const ControlDeck: React.FC<ControlDeckProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.itemsRow}>
-        <Text style={styles.sectionLabel}>LOADOUT</Text>
+        <Text style={styles.sectionLabel}>{t('lfa.loadout.title')}</Text>
         <ItemSlots />
       </View>
 
