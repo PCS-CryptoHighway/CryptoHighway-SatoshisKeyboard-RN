@@ -199,7 +199,7 @@ describe('SEFER', () => {
     expect(m).toContain('SEFERDEN DÖNDÜ');
     expect(m).toContain('ÖDEDİĞİNİ AL');
     expect(m).toContain('It only pays while it is gone.');
-    expect(metin(r, 'sefer-taban-oran')).toBe('TEMEL ORAN  $3.200,00/sa'); // TR ayraçları (KARAR 52) + `sefer.rate.perHour` TR `%@/sa`
+    expect(metin(r, 'sefer-taban-oran')).toBe('TABAN ORAN  $3.200,00/sa'); // TR ayraçları (KARAR 52) + `sefer.rate.perHour` TR `%@/sa`
     expect(m).toContain('1,70x'); // KARAR 52 i + 62 c: çarpan TR virgülle, sonda x
     expect(m).not.toContain('×1.70');
   });
