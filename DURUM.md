@@ -4,7 +4,8 @@
 - Kökler: iOS ana `IOS` sk 810dba66 · Server ana `Server` sk **b0455aec** (387: KARAR 120, onay 83). Env `scratchpad/394/env394.sh`.
 - Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna --dogrula` 🔴 (ch TR + AYNA.json). Öteki Server kaynaklı 10 üreteç 🟢 (terminal yalnız başlık ref adı; `perps.rules` gövdesi aynı → sabit varsayılan a79230ba kaldı, 🟢).
 - ✓ `2ab5dd48` ⓘ `ch.activity.loadout.baslik` TR «Kuşanım» → «Teçhizat» (Server 387 baytı).
-- ⏸ Sefer `sefer.breakdown.base` («TEMEL ORAN» → «TABAN ORAN»): RN tablosunun kaynağı **iOS** `Sefer.strings` (`sefer/dil/cikar.mjs`); iOS `sk` 810dba66'da hâlâ «TEMEL ORAN», iOS 392 uzakta yok (22:5x ölçüldü). Server 387'nin `sefer.icerik.ts` değişikliği RN'ye aynalanmaz. iOS 392 inince aynı dalda `cikar.mjs --ref <uç>` ile üretilir.
+- (o anki ⏸) Sefer `sefer.breakdown.base` («TEMEL ORAN» → «TABAN ORAN»): RN tablosunun kaynağı **iOS** `Sefer.strings` (`sefer/dil/cikar.mjs`); iOS `sk` 810dba66'da hâlâ «TEMEL ORAN», iOS 392 uzakta yok (22:5x ölçüldü). Server 387'nin `sefer.icerik.ts` değişikliği RN'ye aynalanmaz. iOS 392 inince aynı dalda `cikar.mjs --ref <uç>` ile üretilir.
+- ✓ `fb53e070` iOS 392 indi (iOS `sk` **9a0345e5**, dil farkı yalnız `tr.lproj/Sefer.strings` 1 satır): `sefer.breakdown.base` TR «TEMEL ORAN» → «TABAN ORAN» (`cikar.mjs --ref 9a0345e5`) + `sefer/__tests__/ekran.test.tsx` beklentisi. Kırmızı önce `cikar.mjs --dogrula` 🔴 tr.json. Öteki 19 iOS/Server üreteci 9a0345e5 + b0455aec ile 🟢. Sefer jest 69/69 · tam filo 🟢 65 · 🔴 0 · tsc 0 · jest 3316/3325 kırık 0.
 - Kanıt: tam filo 🟢 65 · 🔴 0 · 🟠 2 · ⚪ 3 · tsc 0 · jest 3316/3325 kırık 0. Yeni yerel TR satırı 0.
 
 ## 2026-10-22 · RN Blok 389 — son ayna dalgası (`sk-rn-ayna-389` ← `origin/sk` 2692c46a; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
