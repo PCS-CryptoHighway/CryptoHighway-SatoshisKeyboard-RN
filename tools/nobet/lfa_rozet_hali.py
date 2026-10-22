@@ -15,8 +15,8 @@ EQUIPMENT'ta düşen istek "rozet yok" ile aynı görünüyordu, yuvalar "0/3". 
   H5  EkipmanBolumu: iki sorgunun hâli okunur (`rozetHaliOku(uid, …)` ×2), rozet hâl satırı
       (`ekipman-rozet-hali`) + yuva hâl satırı (`ekipman-yuva-hali`) çizilir, yuva sayısı
       bilinmezken `bilinmiyor` ile "—"
-  H6  ayna: iOS kökünde `LFARozetHali` + `badgeHali` + `badgeSlotsHali` (okunamazsa ⚪);
-      kök `SK_ROZET_HALI_IOS_KOK`/`_REF` (dar) → filo `SK_IOS_KOK`/`SK_IOS_REF`
+  H6  ayna: iOS kökünde `LFARozetHali` + `badgeHali` + `badgeSlotsHali` (okunamazsa ⚪); kök filo
+      `SK_IOS_KOK`/`SK_IOS_REF` (375-iniş: dar `SK_ROZET_HALI_IOS_*` kalktı, iki iOS hattı `sk`de)
 """
 import os
 import re
@@ -105,13 +105,7 @@ def main():
     if h:
         bitir(KIRMIZI, f"{len(h)} ihlal:\n  · " + "\n  · ".join(h))
 
-    # Dar kök (kalıp `SK_KABUK_IOS_KOK`): RN tabanı iOS 369 hattında, iOS aynası
-    # `sk-ios-rozet-375` dalında (373 zinciri) — iki hat iOS `sk`de buluşana dek
-    # bu nöbet iOS'u kendi değişkeninden okur; yoksa filo kökü.
     kk = kardes_kaynak("IOS")
-    if os.environ.get("SK_ROZET_HALI_IOS_KOK"):
-        kk = {"kok": os.path.normpath(os.path.join(KOK, os.environ["SK_ROZET_HALI_IOS_KOK"])),
-              "ref": os.environ.get("SK_ROZET_HALI_IOS_REF") or "origin/sk-ios-rozet-375"}
     r = subprocess.run(["git", "-C", kk["kok"], "show", f"{kk['ref']}:{IOS_VM}"], capture_output=True, text=True)
     if r.returncode != 0:
         bitir(OLCULEMEDI, f"RN tarafı temiz; iOS aynası okunamadı ({kk['kok']} @ {kk['ref']})")
