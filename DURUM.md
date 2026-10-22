@@ -1,5 +1,15 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 402 — KARAR 120 a · b · d RN dilimi + A4 + `sefer.empty` (`sk-rn-soz-402` ← `origin/sk` 6620418f; orkestra local_571a6c0f "ilerle") · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 402-R)
+- **(a)(d) üreteçle:** magaza/rehber/sefer `dil/` iOS'tan (`--ios` kendi salt-okunur klonu; son kök iOS `sk` d3d45916). Değişen: `guide.forge.i3/i4` · `subs.basic.fp2/fp3/fp4` · `purchase.starter.item2` (EN + TR) · `lfa.tut.nav.equip.sub` · `sefer.a11y.send` (A5). «Her upgrade» RN'de 0 (ikizler zaten «yükseltme»). Python eşitliği 15/15 (fp3/item2 sha 5dd8b4b61343 = iOS onay 88 B-1).
+- **(b) A7 ürün kodu:** `ControlDeck.tsx` + `LoadoutBody.tsx` başlığı `t('lfa.loadout.title')` (EN LOADOUT · TR TEÇHİZAT = iOS `EQUIPMENT` TR); ⓘ `lfa.laser.info.loadoutTitle/Body` «TEÇHİZAT» (118 e). `sabitDize` KANONIK'ten LOADOUT çıktı.
+- **A4 + sefer.empty:** Server 400 `satinAlinmisRetTr` (56072f9890fe, onay 90) önce `tools/dil-ustune.mjs` köprüsüyle geldi; iOS 415 d3d45916 aynı baytı taşıyınca köprü KAPANDI diye kırmızıya düştü → silindi. `sefer.empty` TR bd509ec9ddc8 / EN 050ffc249bb3 (Server 417, onay 98) üreteçten.
+- **Nöbet `soz_402`** (R1 çapa · R1b Server `sefer.icerik.ts` · R2 iki motor · R3 söz · R4 literal · R5 iki defter ters kural · V1 vakum): taban 6620418f'de 🔴 36 → 🟢; mutasyon **25/25**. Çivi devri: `esya_rn` (guide.forge.i4 · sefer.empty) · `laser_hasat` ONAY_340 loadoutBody → DEVIR_402, mutasyon M21 yeni hedef 22/22 · laser_etki 15/15.
+- **Defter:** onaylı (iOS/Server bayt-eşit, 10-22 kuralı) **11** · onaysız **2** (ⓘ loadoutTitle/Body, iOS'ta eşi yok) → **onay 92**.
+- **Kalıntı (ölçüm, Python):** DONANIM/kuşam/Kuşanım 0 · rol içi kurulum 0 · TR'de LOADOUT/EQUIPMENT 0. Rol dışı «parça» (piece/part: kimlik merdiveni, doktrin, Footing, tally gilt) KALIR; eşya rolü `showcase.pickFromInventory` · `proving.correction.rate` (EN item) süpürme kuyruğuna.
+- **Kanıt** (iOS d3d45916 klonu · ana Server 065773bb ⊇ a1f56094): filo **🟢 67 · 🔴 0** · 🟠 2 borç (sanal_dolar · eslint tavanda) · ⚪ 3 ortam · `tsc` 0 · jest `--no-cache` **3317/3326 kırık 0** · üreteç `--dogrula` 3/3 🟢. Gradle koşulmadı: Android/native dosya değişmedi (yalnız TS/JSON).
+- **Borç (önceden var):** `esya_rn_mutasyon` 154/156 · geçersiz 2 (M39 kabuk «PİYASA · TRADE», M44 «items coming from the server:» çapası 6620418f'de de 0).
+
 ## 2026-10-22 · RN Blok 391 — onay 87 §L + iniş hazırlığı (`sk-rn-ek-391`; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 391-R)
 - **Onay 87** (`DENETIM-TR-ONAY-87-EK-2026-10-22.md`): RN'nin 49 yeri hepsi ONAY, §B DÜZELT RN'ye düşmedi → `ek391_onaysiz_tr.txt` → `ek391_onayli.txt`, **defter 0**. D-8 DERSLER 309 ile kapalı.
 - **Nöbet `ek_391`** (Server 391 ile ortak metin, cmp 0 iOS/RN/Server): `COMBO` OZEL'e (D-2) · Y3 ters kural (OZEL ∩ CINS boş, tabanda özel ad 🔴) · mutasyon M10/M11 iki defterli ters kural · M12 COMBO taban satırı 🔴 · C5 «COMBO'dan» ✅ → **17/17**.
