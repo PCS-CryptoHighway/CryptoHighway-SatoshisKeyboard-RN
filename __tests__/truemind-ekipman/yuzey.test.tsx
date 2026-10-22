@@ -174,11 +174,11 @@ describe('ekipman.ts — iOS yuva + rozet hesabı', () => {
   // RN 399 (K30): render yolu adı ayırt etmiyordu (aynı söz set çipinde de var) — sıra ve iki liste burada doğrudan.
   it('aktif rozet adı (iOS pasifEsyaAdi): önce LFA eşyaları, sonra yuva eşyaları; yoksa stat çevirisi ya da kod', () => {
     const lfa = [esya('FIRE_MASTER', 'Fire Master (LFA list)')];
-    const yuva = [esya('FIRE_MASTER', 'Fire Master (slot list)'), esya('APS_MASTER', 'APS Master (slot list)')];
-    expect(pasifEsyaAdi('FIRE_MASTER', [lfa, yuva])).toBe('Fire Master (LFA list)');
-    expect(pasifEsyaAdi('APS_MASTER', [lfa, yuva])).toBe('APS Master (slot list)');
-    expect(pasifEsyaAdi('APS_MASTER', [undefined, yuva])).toBe('APS Master (slot list)');
-    expect(pasifEsyaAdi('X_Y', [lfa, yuva])).toBe('X_Y');
+    const yuvaListesi = [esya('FIRE_MASTER', 'Fire Master (slot list)'), esya('APS_MASTER', 'APS Master (slot list)')];
+    expect(pasifEsyaAdi('FIRE_MASTER', [lfa, yuvaListesi])).toBe('Fire Master (LFA list)');
+    expect(pasifEsyaAdi('APS_MASTER', [lfa, yuvaListesi])).toBe('APS Master (slot list)');
+    expect(pasifEsyaAdi('APS_MASTER', [undefined, yuvaListesi])).toBe('APS Master (slot list)');
+    expect(pasifEsyaAdi('X_Y', [lfa, yuvaListesi])).toBe('X_Y');
   });
   it('set çipi adı (KARAR 105: sunucu adı ?? kod) · durum satırı · pasif satırları', async () => {
     const kaynaklar = [[esya('FIRE_MASTER', 'Fire Master')], undefined, [esya('ATACK_MASTER', 'Attack Master'), esya('OMEGATSU_MASTER', '')]];
