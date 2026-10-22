@@ -13,6 +13,9 @@ Dürüst seyir (Blok 147): ilk koşu 32/34 · geçersiz 1 — K5 tsc'de derlenme
 mutantı `ev` daraltmasını bozuyordu) → `!tamMi(ev)`; K12 YAŞADI çünkü `Pressable`
 `disabled`dan `accessibilityState.disabled`ı kendisi türetir → mutant iki satırı birlikte
 değiştirir. İkinci koşu 2/2 → 34/34.
+RN 399: 375'ten sonra 31/34 — K30 YAŞADI (render testi adı ayırt etmiyordu, aynı söz set çipinde de var →
+`pasifEsyaAdi` birim testi), K31 tsc'de derlenmedi (`true ? (` dalı daraltıyordu → `rozetYukleniyor || !rozet`),
+K32 çapası yok (375 `rozetSorgusu` bölünmesi → çapa izler). Koşu 34/34.
 Dosya her durumda geri yazılır. Koşu sürerken bu dosyalar düzenlenmez.
 """
 import os
@@ -94,10 +97,13 @@ M = [
      "return { anahtar, etiket: goldBonusSatiri(deger), deger: String(deger) };", J),
     ("K29 Gold yüzdesi TR biçimsiz", EK, "sayiMetni(yuzde, dil, { min: 1, max: 1 })", "String(yuzde)", J),
     ("K30 aktif rozet adı eşya listelerine bakmaz", EK, "  for (const liste of kaynaklar) {", "  for (const liste of kaynaklar.slice(2)) {", J),
-    ("K31 okunmamış rozet gösterge yerine hep döner", EKIPMAN, "      ) : rozetYukleniyor ? (", "      ) : true ? (", J),
+    # RN 399: `true ? (` literal dalı TS'de daraltıp `rozetHali`yi `RozetHali | undefined` bırakıyordu (TS2322, derlenmez);
+    # aynı niyet (rozet yokken gösterge hep döner, hâl satırı hiç gelmez) boolean koşulla.
+    ("K31 okunmamış rozet gösterge yerine hep döner", EKIPMAN, "      ) : rozetYukleniyor ? (", "      ) : rozetYukleniyor || !rozet ? (", J),
+    # RN 399: Blok 375 okumayı `rozetSorgusu`na böldü → çapa onu izler (niyet aynı).
     ("K32 rozet okuma uydurulur (boş kart)", EKIPMAN,
-     "  const { data: rozet, isLoading: rozetYukleniyor } = useBadgeStatus();",
-     "  const { isLoading: rozetYukleniyor } = useBadgeStatus();\n"
+     "  const { data: rozet, isLoading: rozetYukleniyor } = rozetSorgusu;",
+     "  const { isLoading: rozetYukleniyor } = rozetSorgusu;\n"
      "  const rozet: BadgeStatusResponse | null = { setComplete: false, setItems: [], activeBadge: null };", J),
     # sahte pozitif sınavı
     ("Y1 yorum eklenir", TM_KART, "  const standGoster = ev.stand.lifetime >= 1;", "  const standGoster = ev.stand.lifetime >= 1; // THE STANDING", ()),
