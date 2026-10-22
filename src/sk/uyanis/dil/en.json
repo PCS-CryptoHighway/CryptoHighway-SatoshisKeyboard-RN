@@ -220,6 +220,7 @@
   "uyanis.serit.cevrimdisi": "Offline",
   "uyanis.serit.sanal": "Virtual $",
   "uyanis.sonuc.alan.bos": "No one else has struck in the last %@ h — you're first.",
+  "uyanis.sonuc.alan.yok": "No ranking for the last %@ h yet: other strikers come from the game server.",
   "uyanis.sonuc.basabas": "Break-even move",
   "uyanis.sonuc.baslik": "First strike · %@ BTC · %@",
   "uyanis.sonuc.brut": "Market gave",

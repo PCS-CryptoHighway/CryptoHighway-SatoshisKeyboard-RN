@@ -17,7 +17,7 @@ import { SkBilgiDugmesi } from '../../bilgi/SkBilgiDugmesi';
 import { bilgiSayfasiAc, type SkCanliDeger } from '../../bilgi/SkBilgiSayfasi';
 import { useUyanisServis } from '../servis/servisler';
 import { sonuclandi, type CuzdanDurumu, type StrikeAcilisi, type StrikeAlan, type StrikeMaliyet, type StrikeSonucu } from '../servis/tipler';
-import { STRIKE, STRIKE_HATA_METNI } from '../cekirdek/kurallar';
+import { STRIKE, STRIKE_ALAN_PENCERE_SAAT, STRIKE_HATA_METNI } from '../cekirdek/kurallar';
 import { bps, fiyatMetni, isoMs, kaldirac, pnlRengi, saatMetni, yuvarla, yuzde, type PnlRengi } from '../cekirdek/bicim';
 import { oranMetni } from '../../sayi/sayi';
 import { isaretli as isaretliDolar, metin as dolarMetni, seciliParaDili } from '../../para/sanalDolar';
@@ -177,13 +177,18 @@ export const StrikeSonucKarti: React.FC<{ akis: UyanisAkisi; sonuc: StrikeSonucu
   const won = sonuc.won === true;
   const tamam = sonuclandi(sonuc);
   const duz = tamam && yuvarla(sonuc.pnlNet ?? 0, 2) === 0;
+  // Kazandı ∧ alan yok (onay 29 E-1): web `result.noField`, rengi `text-amber-dim` = soluk.
+  const alanYok = won && sonuc.field == null;
   const cerceve = !tamam ? c.cizgi : won ? c.veri : duz ? c.vurgu : c.zarar;
   const long = sonuc.side === 'long';
   const rozet = useRef<View>(null);
   const satir = (): string => {
     if (won) {
       const f = sonuc.field;
-      if (!f) return ut('uyanis.sonuc.sanal');
+      // Alan (öteki oyuncuların strike'ları) gelmediyse dürüst "sıralama henüz yok" — kaybeden
+      // satırı DEĞİL (onay 29 E-1; web `StrikeStage.tsx` `result.noField`, iOS 302). Web'in
+      // `result.ranking` dalı yok: alan sonuçla aynı cevapta gelir, sonradan gelmez.
+      if (!f) return utf('uyanis.sonuc.alan.yok', saatMetni(STRIKE_ALAN_PENCERE_SAAT, seciliParaDili()));
       if (f.percentile != null) return utf('uyanis.sonuc.yuzdelik', oranMetni(f.percentile, seciliParaDili(), 0), saatMetni(f.windowHours, seciliParaDili()));
       return utf('uyanis.sonuc.alan.bos', saatMetni(f.windowHours, seciliParaDili()));
     }
@@ -202,7 +207,7 @@ export const StrikeSonucKarti: React.FC<{ akis: UyanisAkisi; sonuc: StrikeSonucu
                 {isaretliDolar(sonuc.pnlNet, seciliParaDili()) + ' (' + yuzde(sonuc.pnlPct, seciliParaDili()) + ')'}
               </UYazi>
               <View style={s.satir6}>
-                <UYazi rol="satirMetni" renk={won ? c.metin : c.vurgu} style={s.orta}>{satir()}</UYazi>
+                <UYazi rol="satirMetni" renk={alanYok ? c.soluk : won ? c.metin : c.vurgu} style={s.orta}>{satir()}</UYazi>
                 <SkBilgiDugmesi kimlik="strike.result" />
               </View>
               <StrikeDokumu sonuc={sonuc} />
