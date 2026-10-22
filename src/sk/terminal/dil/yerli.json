@@ -1,6 +1,6 @@
 {
   "_ne": "Android'in iOS terminalinde KARŞILIĞI OLMAYAN dürüst durum satırları (A-9). Server terminali bu kodları döndürüyor (409 MATCH_OVER · MATCH_BUSY · RANKED_* · Server-3 KEYBOARD_CHANGED), iOS terminali sınıflamıyor. Metin Server'ın kendi hata cümlesinden. Kalıcı ev Server i18n (S-A2); oraya taşınınca bu dosya silinir.",
-  "_ne_grafik": "Blok 259 (KARAR 97): grafiğin OFFLINE katmanı — son gerçek fiyat + yaş. iOS 258 aynı katmanı yazıyor; iOS sk'ye inince ayna.mjs bu anahtarları iOS'tan üretir ve buradan kalkar. Metin web PriceChart/ago (common:ago.*) kalıbı, TR onaysız: tools/i18n/onaysiz_tr.txt.",
+  "_ne_grafik": "Blok 259 (KARAR 97): grafiğin OFFLINE katmanının yaş birimleri. Blok 379: `sk.terminal.grafik.sonGorulen` artık iOS 258'den (ayna.mjs → dil/{en,tr}.json) geliyor ve buradan kalktı. iOS yaşı anahtarsız yazar (`SKGecenSure.kisa`, kodda birim) — bu üç anahtarın iOS'ta eşi yok, burada kalır. Metin web PriceChart/ago (common:ago.*) kalıbı, TR onaysız: tools/i18n/onaysiz_tr.txt.",
   "en": {
     "sk.terminal.hata.macBitti": "The match is over · nothing opened",
     "sk.terminal.hata.macMesgul": "The match was ending · try again",
@@ -9,7 +9,6 @@
     "sk.terminal.hata.ranked": "Ranked is closed right now · nothing opened",
     "sk.terminal.hata.teminat": "Margin does not cover the opening costs.",
     "sk.terminal.hata.klavye": "The equipped keyboard changed · quote again",
-    "sk.terminal.grafik.sonGorulen": "OFFLINE · last seen %@ · %@ ago",
     "sk.terminal.grafik.yas.sn": "%ds",
     "sk.terminal.grafik.yas.dk": "%dm",
     "sk.terminal.grafik.yas.saDk": "%dh %@m"
@@ -22,7 +21,6 @@
     "sk.terminal.hata.ranked": "Ranked şu an kapalı · hiçbir şey açılmadı",
     "sk.terminal.hata.teminat": "Teminat açılış maliyetlerini karşılamıyor.",
     "sk.terminal.hata.klavye": "Kuşanılı klavye değişti · yeniden fiyat al",
-    "sk.terminal.grafik.sonGorulen": "ÇEVRİMDIŞI · son görülen %@ · %@ önce",
     "sk.terminal.grafik.yas.sn": "%d sn",
     "sk.terminal.grafik.yas.dk": "%d dk",
     "sk.terminal.grafik.yas.saDk": "%d sa %@ dk"

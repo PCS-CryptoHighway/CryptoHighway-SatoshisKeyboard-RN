@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52 · 354 KARAR 114 b · onay 57; elle koşulur, nöbet değil).
+"""esya_rn mutasyon koşusu (Blok 255 · 272 E6 · 272 eki 2 KARAR 103 · eki 3 onay 16 D-1/D-2 · eki 4 onay 17 KARAR 101/104 · 283 RefinementScreen · 297 KARAR 105 · 320 KARAR 110 · onay 40/43 · 334 E8 · 341 E9 · 343 item · onay 47 · onay 48 · 350 onay 52 · 354 KARAR 114 b · onay 57 · 379 259 ayna; elle koşulur, nöbet değil).
 
 Her mutant tek satırı değiştirir; `tools/nobet/esya_rn.py` KIRMIZI (çıkış 1) vermeli, yoksa YAŞADI.
 Dosya her durumda geri yazılır.
@@ -288,6 +288,13 @@ M = [
     ("M164 RealizeSheet count = 1 dalı kayar (tek pozisyon explanationOther okur)",
      "src/screens/TerminalScreen/Contents/CryptoContent/components/RealizeSheet/index.tsx",
      "{openCount === 1", "{openCount === 0"),
+    # RN 379: 259 `sonGorulen` iOS aynasından (dil/tr.json); E4 satırı dosyasına göre okur.
+    ("M165 259 ayna satırı defterden kayar (dil/tr.json sonGorulen)", "src/sk/terminal/dil/tr.json",
+     "ÇEVRİMDIŞI · son görülen %@ · %@ önce", "ÇEVRİMDIŞI · son görülen %@ · %@ evvel"),
+    ("M166 259 yerli yaş satırı defterden kayar (yerli.json yas.dk)", "src/sk/terminal/dil/yerli.json",
+     "\"sk.terminal.grafik.yas.dk\": \"%d dk\"", "\"sk.terminal.grafik.yas.dk\": \"%d dak\""),
+    ("M167 259 defter öneki eski yerli yoluna döner", "tools/i18n/onaysiz_tr.txt",
+     "src/sk/terminal/dil/tr.json:sk.terminal.grafik.sonGorulen", "src/sk/terminal/dil/yerli.json:sk.terminal.grafik.sonGorulen"),
 ]
 
 

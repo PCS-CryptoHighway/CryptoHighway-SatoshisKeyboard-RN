@@ -85,7 +85,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir, kardes_kaynak  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
-from onaysiz_259 import BEKLENEN_259, YERLI_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (yerli.json; birleşim 1022)
+from onaysiz_259 import BEKLENEN_259, tr_tablosu as tr_tablosu_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (yerli.json + Blok 379 ayna dil/tr.json)
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki: rehber «Refine Master» (onay başka göz)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı gövdeleri ↔ Server künye (onay başka göz)
@@ -172,7 +172,8 @@ _AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 # KARAR 103 (a)/(f): Server ⓘ ve çekmece aynası (Denetim 274 S1–S6) — Server L3 inince ayna ile iner; söz kalkınca BAYAT.
 # RN 364: Server 215ac54a aynasıyla ch.activity.market.baslik · ch.item.offers.nasil[0] · mf.speed.dengeler[0] «trade»yi bıraktı → istisna kapandı.
 # Birleşim 1022: iOS 71c8b062 kabuk aynası sk.bolum.market.trade · sk.cekmece.trade «İŞLEM» yazıyor → iki satır kapandı.
-AYNA_TRADE = {("src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json", "sayfalar.terminal.costs.nasil[4]")}
+# RN 379: terminal ⓘ aynası Server aa597097 → costs.nasil[4] «Yeni oyuncuları…» (trade söz yok) → son satır kapandı.
+AYNA_TRADE = set()
 HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
 TUS_IZIN = {("src/sk/bilgi/icerik-tr/lfa.icerik.tr.json", "sayfalar.lfa.powers.prototip")}
@@ -628,14 +629,16 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
 for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
-with open(os.path.join(KOK, YERLI_259), encoding="utf-8") as f:
-    _yerli_259 = json.load(f).get("tr", {})
+_tablo_259 = {}
 for a in sorted(BEKLENEN_259):
-    k = a.split(":", 1)[1]
+    c, k = a.split(":", 1)
+    if c not in _tablo_259:
+        with open(os.path.join(KOK, c), encoding="utf-8") as f:
+            _tablo_259[c] = tr_tablosu_259(c, json.load(f))
     if a not in defter:
         kirmizi.append(f"E4 {DEFTER}: {a} yok (Blok 259 yazdı, onay başka göz — KARAR 81 c)")
-    elif _yerli_259.get(k) != defter[a]:
-        kirmizi.append(f"E4 {DEFTER}: {a} {YERLI_259} TR ile bayt bayt değil")
+    elif _tablo_259[c].get(k) != defter[a]:
+        kirmizi.append(f"E4 {DEFTER}: {a} {c} TR ile bayt bayt değil")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:
