@@ -29,6 +29,9 @@ Eşya türü relic (KARAR 116 eki f–g; onay 72 §D-1 – D-2; orkestra KARARI)
       İsabet vermeyen istisna bayat → 🔴.
   U11 ÇAPA — beş Tally satırı karar baytıyla ve iOS `Tally.strings` ile bayt bayt.
   U12 DEFTER — beş satır onay 74 okuyana dek defterde (BEKLENEN_369_L4 / ONAY_369_L4).
+      Onay 74 (DENETIM-TR-ONAY-74-RELIC-TUR-2026-10-22 §A): 3 ONAY → ONAY_369_L4 (ters kural); 2 DÜZELT
+      (`tally.channel` «her RELIC» — satır büyük harf rolüyle çizilir, RN `trSoz` «relic»i «RELİC» yapardı;
+      `the-long-wall.desc` «birçok relic») yeni baytla, iOS ile bayt bayt, defterde → onay 75.
 """
 import json
 import os
@@ -91,12 +94,12 @@ IOS_TALLY = "CryptoHighway/Localization/tr.lproj/Tally.strings"
 CAPA_L4 = {
     f"{ILERLEME_TR}:tally.source.relic": "İLK KAZANILMIŞ RELIC",
     f"{ILERLEME_TR}:tally.channel": ("Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, "
-                                     "kazanılmış her relic, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."),
+                                     "kazanılmış her RELIC, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."),
     f"{ILERLEME_TR}:tally.sigil.the-shelf.desc": "Yüz. Her relic burada saymaya başlar.",
     f"{ILERLEME_TR}:tally.sigil.the-patient-hand.desc": ("Üç yüz elli. Hiçbir zincir sayısı buraya tek başına "
                                                          "ulaşmaz. Relic, yaldızlı parça, tamamlanmış hat."),
     f"{ILERLEME_TR}:tally.sigil.the-long-wall.desc": ("Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, "
-                                                      "her relic tutulmuş."),
+                                                      "birçok relic tutulmuş."),
 }
 
 
@@ -289,7 +292,7 @@ def main():
             bulgu.append(f"U11 {anah} iOS «{iv}» ≠ çapa ({kaynak})")
     for anah in sorted(BEKLENEN_369_L4):
         if anah not in d:
-            bulgu.append(f"U12 {anah} onaysız defterde yok (KARAR 81 c; onay 74)")
+            bulgu.append(f"U12 {anah} onaysız defterde yok (KARAR 81 c; onay 74 · 75)")
         elif d[anah] != yaprak.get(anah):
             bulgu.append(f"U12 {anah} defter «{d[anah]}» ≠ tablo «{yaprak.get(anah)}»")
     for anah in sorted(ONAY_369_L4 & set(d)):
