@@ -349,7 +349,7 @@ describe('yüzeyler — render', () => {
     });
     await dil('tr');
     m = metinler(await ciz(<EkipmanBolumu />));
-    expect(m).toEqual(expect.arrayContaining(['EKİPMAN', 'MÜHÜRLÜ', 'SET BONUSU', 'UYUYOR', 'Bu eşya sende yok. Edindiğinde uyanır.']));
+    expect(m).toEqual(expect.arrayContaining(['TEÇHİZAT', 'MÜHÜRLÜ', 'SET BONUSU', 'UYUYOR', 'Bu eşya sende yok. Edindiğinde uyanır.']));
   });
   it('EQUIPMENT uyuyan pasif: Server 304 passiveName önce (listede olmasa da katalog adı; KARAR 105)', async () => {
     mockRozet = ROZET({
