@@ -148,10 +148,7 @@
 # Blok 379: `sk.terminal.grafik.sonGorulen` iOS 258'den aynalanır → önek `src/sk/terminal/dil/tr.json` (iOS ile bayt bayt aynı);
 # üç yaş birimi iOS'ta anahtarsız (SKGecenSure) → yerli.json'da kalır. Dört satır da defterde KALIR, onay 80 okur (KARAR 81 c).
 # biçim: anahtar<TAB>TR değer (JSON dizesi, bayt bayt)
-src/sk/terminal/dil/tr.json:sk.terminal.grafik.sonGorulen	"ÇEVRİMDIŞI · son görülen %@ · %@ önce"
-src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.sn	"%d sn"
-src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.dk	"%d dk"
-src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.saDk	"%d sa %@ dk"
+# Onay 80 (DENETIM-TR-ONAY-80-RN-2026-10-22 §A, başka göz): 4/4 ONAY → silindi (BEKLENEN_259 boş, ONAY_259 dört satır bayt bayt, aynı commit).
 # Blok 369 (2026-10-16, onay 66 §D-1; KARAR-NOTU-369-UNVAN-2026-10-16 · KARAR 116 taslağı; orkestra 571a6c0f): kahraman
 # unvanı ailesi TR tek dil, tek biçim — «KEEPER · ALEV» → «ALEVİN KORUYUCUSU» · «KEEPER · RELIC» → «RELIC KORUYUCUSU»
 # (keeper = koruyucu KARAR 59 g; RELIC eksiz KARAR 57 d). `ilerleme/kaynak/cikar.mjs` iOS `sk-ios-unvan-369` 682fa4b0'dan

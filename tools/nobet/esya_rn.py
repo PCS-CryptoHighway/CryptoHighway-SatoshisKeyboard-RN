@@ -85,7 +85,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir, kardes_kaynak  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
-from onaysiz_259 import BEKLENEN_259, tr_tablosu as tr_tablosu_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (yerli.json + Blok 379 ayna dil/tr.json)
+from onaysiz_259 import BEKLENEN_259, ONAY_259, tr_tablosu as tr_tablosu_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (onay 80: ters kural)
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki: rehber «Refine Master» (onay başka göz)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı gövdeleri ↔ Server künye (onay başka göz)
@@ -630,12 +630,18 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
 for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 _tablo_259 = {}
-for a in sorted(BEKLENEN_259):
+for a in sorted(BEKLENEN_259 | set(ONAY_259)):
     c, k = a.split(":", 1)
     if c not in _tablo_259:
         with open(os.path.join(KOK, c), encoding="utf-8") as f:
             _tablo_259[c] = tr_tablosu_259(c, json.load(f))
-    if a not in defter:
+    if a in ONAY_259:
+        # Onay 80 ters kuralı: onaylı satır deftere dönmez, tablo onaylı bayttan sapmaz.
+        if a in defter:
+            kirmizi.append(f"E4 {DEFTER}: {a} onaylı (onay 80) ama deftere döndü")
+        if _tablo_259[c].get(k) != ONAY_259[a]:
+            kirmizi.append(f"E4 {c}: {k} «{_tablo_259[c].get(k)}» ≠ onay 80 baytı «{ONAY_259[a]}»")
+    elif a not in defter:
         kirmizi.append(f"E4 {DEFTER}: {a} yok (Blok 259 yazdı, onay başka göz — KARAR 81 c)")
     elif _tablo_259[c].get(k) != defter[a]:
         kirmizi.append(f"E4 {DEFTER}: {a} {c} TR ile bayt bayt değil")
