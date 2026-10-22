@@ -90,22 +90,26 @@ def main() -> int:
         p.write_text(t.replace('"' + ham(c0["dosya"], c0["yeni"]) + '"', '"' + ham(c0["dosya"], c0["eski"]) + '"', 1), encoding="utf-8")
 
     hedef_sat = f"{c0['dosya']}\t{c0['anahtar']}"
-    DEFTERLER = ("ek391_onaysiz_tr.txt", "ek391_onayli.txt")
-
-    def satirlar(ad):
-        return (defter / ad).read_text(encoding="utf-8").split("\n")
 
     def defter_sil(k):
-        # satır hangi defterdeyse (onay öncesi onaysız, onay 87 sonrası onaylı) oradan silinir → hiçbirinde yok
-        for ad in DEFTERLER:
-            (defter / ad).write_text("\n".join(l for l in satirlar(ad) if l != hedef_sat), encoding="utf-8")
+        # onay 87'den beri satır onaylı defterde: iki defterden de silinirse Y5 🔴
+        for ad in ("ek391_onaysiz_tr.txt", "ek391_onayli.txt"):
+            p = defter / ad
+            sat = p.read_text(encoding="utf-8").split("\n")
+            p.write_text("\n".join(l for l in sat if l != hedef_sat), encoding="utf-8")
 
     def iki_defter(k):
-        # ters kural: satır eksik olduğu deftere de yazılır → iki defterde birden
-        for ad in DEFTERLER:
-            if hedef_sat not in satirlar(ad):
-                with open(defter / ad, "a", encoding="utf-8") as h:
-                    h.write(f"\n{hedef_sat}\n")
+        # satır hangi defterde değilse oraya da yazılır → iki defterde birden
+        for ad in ("ek391_onaysiz_tr.txt", "ek391_onayli.txt"):
+            p = defter / ad
+            if hedef_sat not in p.read_text(encoding="utf-8").split("\n"):
+                with open(p, "a", encoding="utf-8") as h:
+                    h.write(hedef_sat + "\n")
+
+    def taban_combo(k):
+        # ters kural (onay 87 D-2): COMBO özel ad, tabana geri yazılırsa Y3 🔴
+        with open(defter / "ek391_taban.txt", "a", encoding="utf-8") as h:
+            h.write("\n" + "\t".join((hedef[0], hedef[1], "COMBO")) + "\n")
 
     MUT = [
         ("M1 çapa eski bayta döner (Y1+Y4)", capa_geri, True, ("Y1", "Y4")),
@@ -117,8 +121,9 @@ def main() -> int:
         ("M7 kıvrık ’ (Y2)", lambda k: enjekte(k, hedef, " Binance’ten"), True, ("Y2",)),
         ("M8 yeni cins isim «sniper'lar» (Y3)", lambda k: enjekte(k, hedef, " sniper'lar"), True, ("Y3",)),
         ("M9 tanınmayan söz «Zorblax'ı» (Y3)", lambda k: enjekte(k, hedef, " Zorblax'ı"), True, ("Y3",)),
-        ("M10 defter satırı iki defterden de silinir (Y5)", defter_sil, True, ("Y5",)),
-        ("M11 ters kural: satır hem onaysız hem onaylı (Y5)", iki_defter, True, ("Y5",)),
+        ("M10 defter satırı silinir (Y5)", defter_sil, True, ("Y5",)),
+        ("M11 satır hem onaysız hem onaylı (Y5)", iki_defter, True, ("Y5",)),
+        ("M12 ters kural: tabana özel ad «COMBO» satırı (Y3)", taban_combo, True, ("Y3",)),
         ("C1 özel ad «Standard'a» ✅", lambda k: enjekte(k, hedef, " Standard'a"), False, ()),
         ("C2 özel ad «Daily Streak'in» ✅", lambda k: enjekte(k, hedef, " Daily Streak'in"), False, ()),
         ("C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅", lambda k: enjekte(k, hedef, " +9'a LFA'ya Binance'ten"), False, ()),

@@ -9,11 +9,12 @@ K0 bozulmamış kopya: ✅
 ✓ M7 kıvrık ’ (Y2) → 🔴
 ✓ M8 yeni cins isim «sniper'lar» (Y3) → 🔴
 ✓ M9 tanınmayan söz «Zorblax'ı» (Y3) → 🔴
-✓ M10 defter satırı iki defterden de silinir (Y5) → 🔴
-✓ M11 ters kural: satır hem onaysız hem onaylı (Y5) → 🔴
+✓ M10 defter satırı silinir (Y5) → 🔴
+✓ M11 satır hem onaysız hem onaylı (Y5) → 🔴
+✓ M12 ters kural: tabana özel ad «COMBO» satırı (Y3) → 🔴
 ✓ C1 özel ad «Standard'a» ✅ → ✅
 ✓ C2 özel ad «Daily Streak'in» ✅ → ✅
 ✓ C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅ → ✅
 ✓ C4 eksiz «token fiyatı» ✅ → ✅
 ✓ C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2) → ✅
-SONUÇ 16/16 · K0 ✅
+SONUÇ 17/17 · K0 ✅

@@ -17,10 +17,10 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
   Y3 TABAN — «söz + ' + TR ek» kalıbının her eşleşmesi sınıflanır: özel ad / marka / kısaltma / sayı-biçim /
      Türkçe söz / EN iyelik serbest; cins isim (dalga 2) yalnız `ek391_taban.txt`deki satırda. Yeni cins isim
      satırı 🔴 · listede olmayan söz 🔴 («sınıflandır»: OZEL'e ya da CINS'e adıyla eklenir).
+     Ters kural (onay 87 D-2): bir söz iki kümede birden olamaz ve tabanda kökü OZEL olan satır donmaz — COMBO kombo
+     kademesinin ADIDIR (LEGENDARY · PRIMAL · ABSOLUTE ailesi), cins isim değil; tabana geri yazılırsa 🔴.
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`).
   Y5 DEFTER — `ek391_onaysiz_tr.txt` çapa satırlarının hepsini taşır (yazan çıkaramaz — KARAR 81 c; onay 87).
-     Onay 87 (10-22): ONAY + bayt eşit DÜZELT satırı `ek391_onayli.txt`ye taşındı; satır iki defterde birden 🔴,
-     hiçbirinde değilse 🔴 (ters kural). COMBO kombo kademesinin adı → OZEL (onay 87 D-2).
   V1 VAKUM — TR değer sayısı ≥ depo tabanı · serbest sınıf eşleşmesi ≥ 150 (tarayıcı kalıbı görüyor).
 """
 from __future__ import annotations
@@ -212,6 +212,12 @@ def main() -> int:
             else:
                 serbest += 1
     eski_taban = sorted(taban - gorulen_taban)
+    for kesisen in sorted(OZEL & CINS):
+        bulgu.append(f"Y3 ters kural: «{kesisen}» hem OZEL hem CINS")
+    for t in sorted(taban):
+        kok = t.split("\t")[-1]
+        if kok in OZEL:
+            bulgu.append(f"Y3 ters kural: tabanda özel ad «{kok}» donuyor ({t.replace(chr(9), ' ')}) — özel ad tabana girmez")
     # Y4 · Y5
     capa_f = DEFTER_DIZIN / "ek391_capa.json"
     capa = json.loads(capa_f.read_text(encoding="utf-8")) if capa_f.exists() else []
