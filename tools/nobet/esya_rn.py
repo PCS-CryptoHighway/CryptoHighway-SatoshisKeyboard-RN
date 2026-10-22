@@ -664,16 +664,17 @@ for a in sorted(BEKLENEN_320):
     elif tablo.get((c, k)) != defter[a]:
         kirmizi.append(f"E7 {DEFTER}: {a} tablodaki TR ile bayt bayt değil")
 # Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15): defter 343 boşaldı, onaylı metin burada bayt bayt çivili (onay 43/45/47 kalıbı;
-# iOS 317 6e3e79c9 aynı baytı taşır, `dil-ustune` magaza KAPANDI).
+# iOS 317 6e3e79c9 aynı baytı taşır, `dil-ustune` magaza KAPANDI). RN 389: `guide.forge.i4` (KARAR 118 S6) · `guide.subs.i3`
+# («işlev», 118 S2) iOS 382 baytına geçti — onay 82 (DENETIM-TR-ONAY-82-IOS-2026-10-22 #16 · #17) ONAY.
 ONAY_343 = {
     (_MAG, "guide.forge.i1"):
         "Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient",
     (_MAG, "guide.forge.i4"):
-        "Copy Scroll feda eşyasının yerine geçer (feda koruması)",
+        "Copy Scroll, Standard'da +9'a kadar feda eşyasının yerine geçer; Paragon geçişi ve üstü gerçek feda ister.",
     (_MAG, "guide.subs.i2"):
         "Premium: girişte tüm taban eşyalar Standard + APS Master — sonra 4.000 Gold ve taban set yeniden",
     (_MAG, "guide.subs.i3"):
-        "Pro: girişte tüm taban ve fonksiyon eşyaları Paragon +0 + iki Master — ikinci ay Standard'a döner",
+        "Pro: girişte tüm taban ve işlev eşyaları Paragon +0 + iki Master — ikinci ay Standard'a döner",
 }
 for (c, k), beklenen in sorted(ONAY_343.items()):
     if tablo.get((c, k)) != beklenen:

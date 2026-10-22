@@ -60,8 +60,9 @@ TR_HARF = "A-Za-zÇĞİÖŞÜçğıöşü"
 RELIC_EK = re.compile(r"\brelic['\u2019][a-zçğıöşü]", re.I)
 SALON_TR = "src/sk/ekranlar/salon/dil/tr.json"
 ILERLEME_TR = DIL.format(dil="tr")
+# RN 389: «ekipmanı» → «teçhizatı» (KARAR 118 S1; iOS 382, onay 82 #34 ONAY).
 DOJO = ("Henüz açık bir hâl yok. Aynı hattan üç relic o hattın dünyasını açar. "
-        "O zamana kadar dünya kuşandığın ekipmanı izler.")
+        "O zamana kadar dünya kuşandığın teçhizatı izler.")
 CAPA_L3 = {
     f"{SALON_TR}:dojo.worn.empty": DOJO,
     f"{ILERLEME_TR}:a11y.relics.owned#one": "%2$d relic içinden %1$d elde",
