@@ -1,5 +1,10 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-22 · Birleşim 1022-R (`sk-birlesim-1022`, taban `origin/sk` 9a504742; orkestra local_571a6c0f)
+- Kapsam ölçüldü (`merge-base --is-ancestor` origin/sk): bekleyen dış dallar 364 (⊇ 209 · 214 · 232 · 233 · 255 · 272 · 299) · 340 (⊇ 338) · 270 (⊇ 268) · 246 · 259 · 264 · 271 · 303. Dışarıda: 369 (onay 74), `sk-spike` (blok değil).
+- ✓ ff 364 `9db41332` (blok başlığı e73c6048; origin ucu esas) · `f06aae76` merge 340 (338/340 ← 299: DURUM · onaysiz_tr · nobetler.sh · hata_sen/esya_rn BEKLENEN birliği, iki taraf) · `998604db` 279 (+ harf.ts CIFTLER) · `ebfe8065` 246 · `4f1517cf` 259 (defter add/add birleşti) · `cd16578a` fix(birlesim) 259 defter RN biçimi + `onaysiz_259.py` + metin_sen «sızıyor» · `f42701c0` 264 · `3e5ba22e` 271 (mutasyon K4/K5 ağaca göre; 42/43, M23 364 ucunda da kaçıyor = taban).
+- ⏸ 303: `src/sk/uyanis/AYNA.json` çakışıyor → `ayna.mjs` iOS 302 + 363 birlikte olan kökten (IOS-birlesim-1022) yeniden koşulacak; o zamana dek alınmadı.
+
 ## 2026-10-16 · Cüzdan geçmişi — RN Blok 364 (KARAR 115 S4; `KARAR-NOTU-CUZDAN-GECMISI-2026-10-16.md` §4 · §7; orkestra onay 63 §L L4 + onay 64 L4) · dal `sk-rn-gecmis-364` ← `sk-rn-katalog-299` a7dfc47f (kırmızı `b013ed42` · ürün `271d45cf` · ⓘ aynası `57dff6ef` · iOS hizası `6a251543` · EN 4 satır `1cd7f0a1` · karne `af8f39ff` · filo onarımı `3c93b0af` · DURUM bu commit) · Fable 5.1 · High → devralan Opus 5.5 · High (Fable model sınırında durdu) · orkestra local_571a6c0f · **`sk`ye BİRLEŞME Reader'da**
 - **Ölçüm (299 a7dfc47f):** `/sk/wallet` `activity[]` (Server Blok 361) RN'de çözülmüyordu (`cuzdanCoz` yalnız `balances` + `keysEarnable`); CH Profile › Wallet ekranında hareket listesi yoktu; M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet.activity`) çizilmiyordu. Emülatör/SDK yok (`adb`/`emulator` yok).
 - ✓ (1) kırmızı `b013ed42`: jest `src/sk/cuzdan/__tests__/hareket.test.tsx` (modül yok) + nöbet `tools/nobet/cuzdan_gecmisi.py` H1–H7 🔴 10.
