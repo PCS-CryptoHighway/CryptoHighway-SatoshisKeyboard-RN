@@ -131,7 +131,7 @@ const BolumEtiketi: React.FC<{ baslik: string; r: Renk }> = ({ baslik, r }) => {
 const YuvaKarti: React.FC<{
   yuva: YuvaTanimi;
   veri: BadgeSlotResponse | undefined;
-  /** Blok 375: sunucu cevap vermedi → sayı BİLİNMİYOR, "0/3" yazılmaz (iOS `sayiBilinmiyor`). */
+  /** Blok 375: sunucu cevap vermedi → sayı BİLİNMİYOR, sıfır-üçte yazılmaz (iOS `sayiBilinmiyor`). */
   bilinmiyor: boolean;
   r: Renk;
   dokun: (yol: SkYol) => void;

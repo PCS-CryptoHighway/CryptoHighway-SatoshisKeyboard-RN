@@ -2,7 +2,7 @@
  * Rozet / yuva isteğinin KARAR 93 hâli — iOS `LFARozetHali` aynası (Blok 375).
  *
  * `/lfa/badge` ve `/v3/badges` düşünce ekran sessiz kalıyordu (servis `null`
- * dönüyor, `isError` hiç `true` olmuyordu): rozet kartı yok, yuvalar "0/3".
+ * dönüyor, `isError` hiç `true` olmuyordu): rozet kartı yok, yuvalar sıfır sayıyordu.
  * "Bağlı değil" ile "hiç eşyan yok" aynı şekle sahipti (plan §0.3).
  *
  *   · yerel oturum yok · 401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED → `hesap`
