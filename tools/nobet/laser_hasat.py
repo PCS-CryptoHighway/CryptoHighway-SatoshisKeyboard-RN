@@ -55,7 +55,8 @@ IOS_ESI = {
     "lfa.laser.yield.rate": "lfa.laser.rate",
     "lfa.laser.yield.statusReady": "lfa.laser.status.ready",
     "lfa.laser.yield.statusNone": "lfa.laser.status.none",
-    "lfa.laser.yield.capped": "lfa.laser.harvestBody",
+    # Birleşim 1022: iOS onay 52 D-4 (9e2b55c5) tavan cümlesini harvestBody'den çoğul lfa.laser.status.capped'e taşıdı (RN sözü aynı).
+    "lfa.laser.yield.capped": "lfa.laser.status.capped",
     "lfa.laser.yield.offlineHours": "lfa.laser.offlineHours",
     "lfa.laser.yield.earned": "lfa.laser.p1xEarned",
 }
@@ -91,7 +92,7 @@ def yapraklar(d, yol=""):
 
 
 def normal(s):
-    s = re.sub(r"%@|%\d\$@|\{\{\w+\}\}", "§", s)
+    s = re.sub(r"%@|%\d\$@|%d|%\d\$d|\{\{\w+\}\}", "§", s)  # %d: iOS çoğul (stringsdict) yer tutucusu
     return re.sub(r"\d+", "§", s)
 
 
