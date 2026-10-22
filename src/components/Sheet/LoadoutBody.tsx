@@ -44,8 +44,11 @@ const COLORS = {
   danger: '#FF0033',
 };
 
-// Slot color mapping based on item metadata or itemCode
-const getItemColor = (item: ILFAGameItem): string => {
+/**
+ * Eşya rengi — TEK KAYNAK (RN Blok 338): sheet satırı ve Laser yuva satırı (`LFAGame/ItemSlots`)
+ * buradan okur. Önce Server `metadata.color`, yoksa koda göre yedek.
+ */
+export const getItemColor = (item: Pick<ILFAGameItem, 'itemCode' | 'metadata'>): string => {
   if (item.metadata?.color) return item.metadata.color;
 
   // Fallback colors based on itemCode

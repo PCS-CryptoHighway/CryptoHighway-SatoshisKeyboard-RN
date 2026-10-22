@@ -90,6 +90,8 @@ from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki: rehber «Re
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı gövdeleri ↔ Server künye (onay başka göz)
 from onaysiz_320 import BEKLENEN_320  # noqa: E402 — Blok 320 (KARAR 110 L2): düşüş + Açık/Sonuçlanmış PNL (onay başka göz)
 from onaysiz_334 import BEKLENEN_334  # noqa: E402 — Blok 334 (KARAR 110 c): sonuçlanmış kâr + sefer düz kesme (onay başka göz)
+from onaysiz_338 import BEKLENEN_338  # noqa: E402 — Blok 338 (KARAR 111): LFA Laser bilgi kartı; bayt bayt laser_etki N5 (onay başka göz)
+from onaysiz_340 import BEKLENEN_340  # noqa: E402 — Blok 340 (KARAR 112): Laser Verimi kartı; bayt bayt laser_hasat N5 (onay başka göz)
 from onaysiz_341 import BEKLENEN_341  # noqa: E402 — Blok 341 (KARAR 113): ilan + harvest rolü (onay başka göz)
 from onaysiz_343 import BEKLENEN_343  # noqa: E402 — Blok 343 (KARAR 94): mağaza rehberi item → eşya (onay başka göz)
 from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 (KARAR 114 b): Realize All count = 1 (onay başka göz)
@@ -622,7 +624,7 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)

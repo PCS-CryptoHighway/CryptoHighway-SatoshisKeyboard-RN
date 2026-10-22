@@ -2,60 +2,24 @@
  * HUD - Heads-Up Display for LFA game
  *
  * OPTIMIZED: Uses AnimatedComboText and AnimatedOverloadText for zero re-render updates
- * Only CPS, CPT, and momentum timer cause React re-renders (infrequent)
+ * Only CPS and CPT cause React re-renders (infrequent)
+ * RN Blok 338 (KARAR 111): 1.3'ün eşya bonusu ve sayacı Server motorunda yok; HUD lazerlerin CPS/CPT'sini çizer.
  */
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { moderateScale, verticalScale } from '../../utils/metrics';
-import {
-  useLFAGameStore,
-  ITEM_COLORS,
-  MOMENTUM_IDLE_TIMEOUT_MS,
-} from '../../store/LFA/LFA3Store';
+import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedComboText from './AnimatedComboText';
 
 const HUD: React.FC = () => {
-  const { t } = useTranslation();
   // SharedValues - NO re-renders when these change
   const { comboValue } = useLFAAnimatedValues();
 
   // These CAN cause re-renders but change infrequently
   const baseCps = useLFAGameStore(state => state.baseCps);
-  const momentumCpsBonus = useLFAGameStore(state => state.momentumCpsBonus);
   const baseCpt = useLFAGameStore(state => state.baseCpt);
-  const lastInteractionTime = useLFAGameStore(
-    state => state.lastInteractionTime,
-  );
-  const equippedItems = useLFAGameStore(state => state.equippedItems);
-
-  // Check if Momentum Lens is active
-  const hasMomentum = equippedItems.some(
-    item => item.type === 'momentum_lens' && item.isActive,
-  );
-
-  // Countdown timer state - updates every second
-  const [countdown, setCountdown] = useState<number>(60);
-
-  useEffect(() => {
-    if (!hasMomentum || momentumCpsBonus === 0) {
-      setCountdown(60);
-      return;
-    }
-
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - lastInteractionTime;
-      const remaining = Math.max(
-        0,
-        Math.ceil((MOMENTUM_IDLE_TIMEOUT_MS - elapsed) / 1000),
-      );
-      setCountdown(remaining);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [hasMomentum, momentumCpsBonus, lastInteractionTime]);
 
   return (
     <View style={styles.container}>
@@ -72,14 +36,6 @@ const HUD: React.FC = () => {
           <Text style={styles.statLabel}>CPS</Text>
           <View style={styles.cpsValueRow}>
             <Text style={styles.statValue}>{baseCps}</Text>
-            {momentumCpsBonus > 0 && (
-              <Text
-                style={[styles.bonusText, { color: ITEM_COLORS.momentum_lens }]}
-              >
-                {' '}
-                (+{momentumCpsBonus})
-              </Text>
-            )}
           </View>
         </View>
 
@@ -89,18 +45,6 @@ const HUD: React.FC = () => {
           <Text style={styles.statValue}>{baseCpt}</Text>
         </View>
       </View>
-
-      {/* Momentum Timer */}
-      {hasMomentum && momentumCpsBonus > 0 && countdown < 60 && (
-        <View style={styles.momentumTimer}>
-          <Text
-            style={[styles.timerText, { color: ITEM_COLORS.momentum_lens }]}
-          >
-            {t('lfa.hud.momentum', { seconds: countdown })}
-          </Text>
-        </View>
-      )}
-
     </View>
   );
 };
@@ -150,16 +94,5 @@ const styles = StyleSheet.create({
   cpsValueRow: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  bonusText: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(14),
-  },
-  momentumTimer: {
-    marginBottom: verticalScale(4),
-  },
-  timerText: {
-    fontFamily: 'Inter-Bold',
-    fontSize: moderateScale(12),
   },
 });

@@ -17,12 +17,16 @@ export interface LaserConfig {
   color: string;
 }
 
+/** @deprecated RN Blok 338 (KARAR 106 · 111): Laser eşya etkisi istemcide hesaplanmaz; okuyucu 0, silme Reader. */
 export type ItemType =
   | 'momentum_lens'
   | 'prism_refractor'
   | 'critical_overdrive';
 
-// Backend item structure
+/**
+ * @deprecated RN Blok 338 (KARAR 106 · 111): 1.3 eşya biçimi. Yuvalar Server'dan (`useEquippedLFAItems`);
+ * yalnız persist alanı `equippedItems` bu tipi taşır (cihaz kaydıyla uyum). Okuyucu 0, silme Reader.
+ */
 export interface LFAItem {
   id: string;
   itemCode: string;
@@ -53,16 +57,20 @@ export interface LFAGameState {
 
   // CPS System (Combos Per Second - auto)
   baseCps: number; // From lasers
-  momentumCpsBonus: number; // From Momentum Lens
-  totalCps: number; // baseCps + momentumCpsBonus
+  /** Persist uyumu (RN Blok 338): değer 0, hesaba girmez. */
+  momentumCpsBonus: number;
+  totalCps: number; // = baseCps (lazerler)
 
   // CPT System (Combo Per Tap - manual)
   baseCpt: number; // Starts at 1, increased by lasers
 
-  // Momentum Lens Tracking
-  manualComboAccumulator: number; // Tracks manual combo for Momentum calculation
+  /** Persist uyumu (RN Blok 338): değer 0, okuyucu 0. */
+  manualComboAccumulator: number;
 
-  // Items
+  /**
+   * Persist uyumu (RN Blok 338): 1.3'ten beri yazan kod 0; oyun ve yuvalar okumaz
+   * (yuvalar Server'dan, `components/LFAGame/ItemSlots` › `useEquippedLFAItems`).
+   */
   equippedItems: LFAItem[];
 
   // Lasers
@@ -185,7 +193,9 @@ export const LASER_CONFIGS: Record<LaserTier, LaserConfig> = {
   },
 };
 
-// Item colors for UI (fallback colors if metadata doesn't have color)
+/**
+ * @deprecated RN Blok 338: eşya rengi tek kaynak `components/Sheet/LoadoutBody` › `getItemColor`. Okuyucu 0, silme Reader.
+ */
 export const ITEM_COLORS: Record<string, string> = {
   MOMENTUM_LENS: '#00FFFF', // Cyan
   PRISM_REFRACTOR: '#9933FF', // Purple
@@ -196,8 +206,10 @@ export const ITEM_COLORS: Record<string, string> = {
 };
 
 
-const MOMENTUM_THRESHOLD = 10; // Every 10 manual combo = +1 CPS
-export const MOMENTUM_IDLE_TIMEOUT_MS = 60000; // 60 seconds - momentum resets if idle
+/** @deprecated RN Blok 338 (KARAR 111): 1.3 Momentum Lens eşiği; Server motorunda yok. Okuyucu 0, silme Reader. */
+export const MOMENTUM_THRESHOLD = 10;
+/** @deprecated RN Blok 338 (KARAR 111): 1.3 Momentum Lens süresi; Server motorunda yok. Okuyucu 0, silme Reader. */
+export const MOMENTUM_IDLE_TIMEOUT_MS = 60000;
 
 // ============== HELPER FUNCTIONS ==============
 
@@ -241,7 +253,7 @@ const initialState = {
   totalCps: 0,
   baseCpt: 1,
   manualComboAccumulator: 0,
-  equippedItems: [] as LFAItem[], // Now fetched from backend
+  equippedItems: [] as LFAItem[], // persist uyumu; yuvalar Server'dan
   ownedLasers: {
     1: 0,
     2: 0,
@@ -276,44 +288,9 @@ export const useLFAGameStore = create<LFAGameState>()(
         const state = get();
         const now = Date.now();
 
-        // Check if Prism Refractor is active (x1.5 laser efficiency)
-        const hasPrismRefractor = state.equippedItems.some(
-          item => item.type === 'prism_refractor' && item.isActive,
-        );
-        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
-
-        // Check if Critical Overdrive is active (5% chance for x10 crit)
-        const hasCriticalOverdrive = state.equippedItems.some(
-          item => item.type === 'critical_overdrive' && item.isActive,
-        );
-        const isCriticalHit = hasCriticalOverdrive && Math.random() < 0.05;
-        const critMultiplier = isCriticalHit ? 10 : 1;
-
-        // Calculate manual combo dealt with all multipliers
-        const baseCombo = state.baseCpt * prismMultiplier;
-        const comboGain = Math.floor(baseCombo * critMultiplier);
-
-        // Update manual accumulator for Momentum Lens
-        let newManualAccumulator = state.manualComboAccumulator + comboGain;
-        let newMomentumBonus = state.momentumCpsBonus;
-
-        // Check if Momentum Lens is active
-        const hasMomentumLens = state.equippedItems.some(
-          item => item.type === 'momentum_lens' && item.isActive,
-        );
-
-        if (hasMomentumLens) {
-          // Every MOMENTUM_THRESHOLD manual combo = +1 CPS bonus
-          const bonusGained = Math.floor(
-            newManualAccumulator / MOMENTUM_THRESHOLD,
-          );
-          if (bonusGained > 0) {
-            newMomentumBonus += bonusGained;
-            newManualAccumulator = newManualAccumulator % MOMENTUM_THRESHOLD;
-          }
-        }
-
-        const newTotalCps = state.baseCps + newMomentumBonus;
+        // Dokunuş = CPT (lazerler). Eşya etkisi istemcide hesaplanmaz: 1.3'ün Prism ×1,5,
+        // Critical zarı ve Momentum dalları Server motorunda yok (KARAR 111 · RN Blok 338).
+        const comboGain = state.baseCpt;
 
         // Generate floating text for manual tap
         const floatingText = position
@@ -322,7 +299,7 @@ export const useLFAGameStore = create<LFAGameState>()(
               value: comboGain,
               x: position.x,
               y: position.y,
-              type: isCriticalHit ? ('crit' as const) : ('manual' as const),
+              type: 'manual' as const,
             }
           : null;
 
@@ -332,9 +309,6 @@ export const useLFAGameStore = create<LFAGameState>()(
 
         set({
           combo: state.combo + comboGain,
-          manualComboAccumulator: newManualAccumulator,
-          momentumCpsBonus: newMomentumBonus,
-          totalCps: newTotalCps,
           floatingTexts: newFloatingTexts,
           lastTickTime: now,
         });
@@ -347,35 +321,13 @@ export const useLFAGameStore = create<LFAGameState>()(
         const state = get();
         const now = Date.now();
 
-        // Check for momentum idle timeout (60s)
-        const timeSinceLastTap = now - state.lastTickTime;
-        if (
-          timeSinceLastTap > MOMENTUM_IDLE_TIMEOUT_MS &&
-          state.momentumCpsBonus > 0
-        ) {
-          // Reset momentum bonus
-          set({
-            momentumCpsBonus: 0,
-            manualComboAccumulator: 0,
-            totalCps: state.baseCps,
-            lastTickTime: now,
-          });
-          return;
-        }
-
         // Always update lastTickTime even if no CPS
         if (state.totalCps <= 0) {
           set({ lastTickTime: now });
           return;
         }
 
-        // Check if Prism Refractor is active (x1.5 laser efficiency for CPS too)
-        const hasPrismRefractor = state.equippedItems.some(
-          item => item.type === 'prism_refractor' && item.isActive,
-        );
-        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
-
-        const comboFromCps = state.totalCps * deltaTime * prismMultiplier;
+        const comboFromCps = state.totalCps * deltaTime;
 
         if (comboFromCps > 0) {
           set({
@@ -403,14 +355,12 @@ export const useLFAGameStore = create<LFAGameState>()(
 
         const newBaseCps = calculateBaseCps(newOwnedLasers);
         const newBaseCpt = calculateBaseCpt(newOwnedLasers);
-        const newTotalCps = newBaseCps + state.momentumCpsBonus;
-
         set({
           combo: state.combo - cost,
           ownedLasers: newOwnedLasers,
           baseCps: newBaseCps,
           baseCpt: newBaseCpt,
-          totalCps: newTotalCps,
+          totalCps: newBaseCps,
         });
 
         return true;
@@ -447,16 +397,8 @@ export const useLFAGameStore = create<LFAGameState>()(
           return { elapsed: elapsedSeconds, earned: 0 };
         }
 
-        // Use baseCps only (no momentum bonus for offline)
-        // Check if Prism Refractor is active
-        const hasPrismRefractor = state.equippedItems.some(
-          item => item.type === 'prism_refractor' && item.isActive,
-        );
-        const prismMultiplier = hasPrismRefractor ? 1.5 : 1;
-
-        const earned = Math.floor(
-          state.baseCps * elapsedSeconds * prismMultiplier,
-        );
+        // Çevrimdışı = CPS lazerleri × süre (RN Blok 338: eşya çarpanı istemcide yok).
+        const earned = Math.floor(state.baseCps * elapsedSeconds);
 
         return { elapsed: elapsedSeconds, earned };
       },
@@ -470,8 +412,7 @@ export const useLFAGameStore = create<LFAGameState>()(
           set({
             combo: state.combo + earned,
             lastTickTime: Date.now(),
-            // Reset momentum when coming back from offline
-            momentumCpsBonus: 0,
+            momentumCpsBonus: 0, // persist uyumu (değer 0)
             manualComboAccumulator: 0,
             totalCps: state.baseCps,
           });
@@ -536,8 +477,8 @@ export const useLFAGameStore = create<LFAGameState>()(
         if (state) {
           const now = Date.now();
 
-          // Recalculate totalCps from baseCps after hydration
-          const newTotalCps = state.baseCps + state.momentumCpsBonus;
+          // Recalculate totalCps from baseCps after hydration (lazerler; eşya bonusu yok)
+          const newTotalCps = state.baseCps;
 
           // Calculate offline earnings
           let offlineCombo = 0;
@@ -548,7 +489,7 @@ export const useLFAGameStore = create<LFAGameState>()(
             const cappedElapsedMs = Math.min(elapsedMs, MAX_OFFLINE_MS);
             const elapsedSeconds = cappedElapsedMs / 1000;
 
-            // Calculate combo earned while offline (no momentum, no prism for simplicity)
+            // Calculate combo earned while offline (CPS lasers × time)
             offlineCombo = Math.floor(state.baseCps * elapsedSeconds);
 
             console.log(
@@ -561,8 +502,7 @@ export const useLFAGameStore = create<LFAGameState>()(
             totalCps: newTotalCps,
             combo: state.combo + offlineCombo,
             lastTickTime: now,
-            // Reset momentum after offline
-            momentumCpsBonus: 0,
+            momentumCpsBonus: 0, // persist uyumu (eski kayıttaki değer sıfırlanır)
             manualComboAccumulator: 0,
           });
         }

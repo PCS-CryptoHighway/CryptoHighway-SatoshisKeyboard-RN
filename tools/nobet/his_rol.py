@@ -356,6 +356,7 @@ TUM = {
     "src/components/Sheet/LoadoutBody.tsx": {"light": 1},
     "src/components/Sheet/UpgradeBody.tsx": {"success": 1, "uyari": 1},
     "src/hook/LFA/lfa.hook.ts": {"agirBasari": 1, "kusanma": 1, "rigid": 1},
+    "src/hook/tycoon/tycoon.hook.ts": {"success": 1},  # iOS TycoonViewModel claimed: play(.success, haptic: .successPop); hata haptiksiz (RN Blok 340)
     "src/hook/iap/odemeMerkezi.ts": {"success": 1, "uyari": 3},
     "src/hook/iap/useIAPController.ts": {"uyari": 4},
     "src/screens/ActivityScreen/components/GunlukDonusKarti/index.tsx": {"light": 1},  # iOS DailyReturnActivityCard hapticFeedback() (Blok 100)
