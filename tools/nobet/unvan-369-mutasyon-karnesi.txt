@@ -17,4 +17,15 @@
 ✅ K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa) → 🔴 nobet
 ✅ K16 ONAY_369_L3 satırı deftere döner (onay 71 ters kural) → 🔴 nobet + defter
 ✅ K17 satır ONAY_369_L3'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
-✅ MUTASYON 17/17 · dosyalar bayt bayt geri
+✅ K18 Tally «İLK KAZANILMIŞ RELİK» geri döner → 🔴 nobet
+✅ K19 Tally kanal «kazanılmış relikler» geri döner → 🔴 nobet + jest_tally
+✅ K20 yumuşamış «reliği» başka satırda → 🔴 nobet
+✅ K21 tür rolünde «kalıntı» başka satırda → 🔴 nobet
+✅ K22 nadirlik derecesi RELIC'e çekilir (DERECE istisnası bayat; KARAR 116 g) → 🔴 nobet
+✅ K23 ⓘ aynada derece dışı «relik» (envanter) → 🔴 nobet
+✅ K24 Server ayna dalgası gelir, AYNA_BEKLER istisnası kalır (bayat) → 🔴 nobet
+✅ K25 Tally kanal çapadan sapar «kazanılmış relic» → 🔴 nobet + jest_tally
+✅ K26 L4 satırı onaysız defterden düşer → 🔴 nobet + defter
+✅ K27 L4 satırı BEKLENEN_369_L4'ten düşer → 🔴 nobet + defter
+✅ K28 kontrol: «bir kerelik» relik sayılmaz (söz başı sınırı) — nöbet YEŞİL kalmalı → 🟢 nobet
+✅ MUTASYON 28/28 · dosyalar bayt bayt geri

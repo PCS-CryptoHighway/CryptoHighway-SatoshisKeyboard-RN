@@ -241,6 +241,7 @@ def main():
         bulgu.append(f"U9 {anah} ne BEKLENEN ne ONAY kümesinde")
 
     # U10–U12 eşya türü relic (KARAR 116 f–g)
+    tablo_yaprak = len(yaprak)
     bilgi_say = 0
     for yol in izlenen_dosyalar(BILGI_TR):
         try:
@@ -302,7 +303,7 @@ def main():
         print("\n".join("   🔴 " + b for b in bulgu))
         bitir(KIRMIZI, f"{AD}: {len(bulgu)} bulgu (kahraman unvanı TR)")
     bitir(YESIL, f"{AD}: 5/5 unvan · İngilizce artık 0 · «·» 0 · EN söze ek 0 · çapa 2/2 · iOS {kaynak} bayt bayt · "
-                 f"defter {len(BEKLENEN_369)} bekliyor · onaylı {len(ONAY_369)} · relic eki 0 / {len(yaprak)} TR yaprak "
+                 f"defter {len(BEKLENEN_369)} bekliyor · onaylı {len(ONAY_369)} · relic eki 0 / {tablo_yaprak} TR yaprak "
                  f"({len(tablolar)} tablo) · çapa L3 3/3 iOS ile · L3 defter {len(BEKLENEN_369_L3)} bekliyor · "
                  f"tür sözü relik/KALINTI 0 / {len(yaprak)} yaprak (ⓘ {bilgi_say}; derece {len(DERECE)} · ayna bekler "
                  f"{len(AYNA_BEKLER)}) · çapa L4 5/5 iOS ile · L4 defter {len(BEKLENEN_369_L4)} bekliyor")

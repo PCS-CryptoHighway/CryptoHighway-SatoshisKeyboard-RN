@@ -5,6 +5,8 @@ Her mutasyon tek çapayı değiştirir; listelenen HER denetçi KIRMIZI vermeli 
   `nobet` = `tools/nobet/unvan_369.py` (iOS kökü/ref filo env'i: SK_IOS_KOK · SK_IOS_REF)
   `jest`  = `__tests__/kahraman-karti/kart.test.tsx` (ustalık sicili TR)
   `defter` = `tools/nobet/hata_sen.py` (onaysız defter ↔ BEKLENEN kümeleri)
+  `jest_tally` = `src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx` (Tally kanal cümlesi TR; KARAR 116 f)
+  `KONTROL` = sahte isabet sınavı: nöbet YEŞİL kalmalı («bir kerelik» relik sayılmaz).
 Dosya her durumda bayt bayt geri yazılır. Koşu sürerken bu dosyalar düzenlenmez. Karne:
 `tools/nobet/unvan-369-mutasyon-karnesi.txt`.
 """
@@ -24,7 +26,14 @@ DENETCI = {
     "jest": ["node_modules/.bin/jest", "--ci", "--silent", "--no-cache", "-t", "ustalık sicili|relic sayacı|relic",
              "__tests__/kahraman-karti/kart.test.tsx"],
     "defter": ["python3", "tools/nobet/hata_sen.py"],
+    "jest_tally": ["node_modules/.bin/jest", "--ci", "--silent", "--no-cache", "-t", "tally a11y: önce özet",
+                   "src/sk/ekranlar/ilerleme/__tests__/ekranlar.test.tsx"],
 }
+PAKET = "src/sk/paket/dil/tr.json"
+BILGI_CH = "src/sk/bilgi/icerik-tr/ch.icerik.tr.json"
+BILGI_INV = "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json"
+SIFIR = '"a11y.relics.zero": "Henüz relic yok, başlamadı"'
+D_L4 = 'src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic\t"İLK KAZANILMIŞ RELIC"\n'
 S = '  "hero.epithet.streak": "ALEVİN KORUYUCUSU",\n'
 C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
@@ -62,6 +71,24 @@ M = [
     ("K17 satır ONAY_369_L3'ten düşer (ne BEKLENEN ne ONAY)", KUME,
      '    "src/sk/ekranlar/salon/dil/tr.json:dojo.worn.empty",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",\n})\n',
      '    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",\n})\n', ("nobet",)),
+    # KARAR 116 eki f–g — eşya türü relic TR'de RELIC; derece «Kalıntı» kalır
+    ("K18 Tally «İLK KAZANILMIŞ RELİK» geri döner", TR, '"İLK KAZANILMIŞ RELIC"', '"İLK KAZANILMIŞ RELİK"', ("nobet",)),
+    ("K19 Tally kanal «kazanılmış relikler» geri döner", TR, "kazanılmış her relic,", "kazanılmış relikler,",
+     ("nobet", "jest_tally")),
+    ("K20 yumuşamış «reliği» başka satırda", TR, SIFIR, '"a11y.relics.zero": "Henüz reliği yok, başlamadı"', ("nobet",)),
+    ("K21 tür rolünde «kalıntı» başka satırda", TR, SIFIR, '"a11y.relics.zero": "Henüz kalıntı yok, başlamadı"', ("nobet",)),
+    ("K22 nadirlik derecesi RELIC'e çekilir (DERECE istisnası bayat; KARAR 116 g)", PAKET,
+     '"sk.paket.nadirlik.relic": "Kalıntı",', '"sk.paket.nadirlik.relic": "Relic",', ("nobet",)),
+    ("K23 ⓘ aynada derece dışı «relik» (envanter)", BILGI_INV, "destansı ya da kalıntı", "destansı ya da relik", ("nobet",)),
+    ("K24 Server ayna dalgası gelir, AYNA_BEKLER istisnası kalır (bayat)", BILGI_CH,
+     "Doktrin relikleri düşmez; kazanılır.", "Doktrin hattından relic düşmez; kazanılır.", ("nobet",)),
+    ("K25 Tally kanal çapadan sapar «kazanılmış relic»", TR, "kazanılmış her relic,", "kazanılmış relic,",
+     ("nobet", "jest_tally")),
+    ("K26 L4 satırı onaysız defterden düşer", DEFTER, D_L4, "", ("nobet", "defter")),
+    ("K27 L4 satırı BEKLENEN_369_L4'ten düşer", KUME,
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic",\n', "", ("nobet", "defter")),
+    ("K28 kontrol: «bir kerelik» relik sayılmaz (söz başı sınırı) — nöbet YEŞİL kalmalı", TR, SIFIR,
+     '"a11y.relics.zero": "Henüz relic yok, bir kerelik başlamadı"', ("KONTROL",)),
 ]
 
 
@@ -75,7 +102,7 @@ def kos(ad):
 
 
 def main():
-    dosyalar = (TR, DEFTER, KUME, SALON)
+    dosyalar = (TR, DEFTER, KUME, SALON, PAKET, BILGI_CH, BILGI_INV)
     once = {p: sha(p) for p in dosyalar}
     for ad in DENETCI:
         if kos(ad) != 0:
@@ -92,9 +119,19 @@ def main():
             continue
         try:
             open(yol, "w", encoding="utf-8").write(metin.replace(eski, yeni))
-            sonuc = {d: kos(d) for d in denetciler}
+            if denetciler == ("KONTROL",):
+                sonuc = {"nobet": kos("nobet")}
+            else:
+                sonuc = {d: kos(d) for d in denetciler}
         finally:
             open(yol, "wb").write(asil)
+        if denetciler == ("KONTROL",):
+            if sonuc["nobet"] == 0:
+                oldu += 1
+                satirlar.append(f"✅ {ad} → 🟢 nobet")
+            else:
+                satirlar.append(f"🔴 {ad}: kontrol kırmızı (sahte isabet)")
+            continue
         yasayan = [d for d, k in sonuc.items() if k == 0]
         if yasayan:
             satirlar.append(f"🔴 {ad}: YAŞADI ({', '.join(yasayan)} yeşil kaldı)")
