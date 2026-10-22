@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-22 · RN Blok 391 — onay 87 §L + iniş hazırlığı (`sk-rn-ek-391`; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 391-R)
+- **Onay 87** (`DENETIM-TR-ONAY-87-EK-2026-10-22.md`): RN'nin 49 yeri hepsi ONAY, §B DÜZELT RN'ye düşmedi → `ek391_onaysiz_tr.txt` → `ek391_onayli.txt`, **defter 0**. D-8 DERSLER 309 ile kapalı.
+- **Nöbet `ek_391`** (Server 391 ile ortak metin, cmp 0 iOS/RN/Server): `COMBO` OZEL'e (D-2) · Y3 ters kural (OZEL ∩ CINS boş, tabanda özel ad 🔴) · mutasyon M10/M11 iki defterli ters kural · M12 COMBO taban satırı 🔴 · C5 «COMBO'dan» ✅ → **17/17**.
+- **`origin/sk` cd2c6275 `--no-ff`** (b50b7f30): çakışma 0. Aynalar `bilgi-ayna.mjs` + terminal `ayna.mjs` kökler iOS `IOS-ek-391` 8bdb0d80 · Server `Server-ek-391` 9a72ae9d → içerik aynı, yalnız terminal manifest ref'i (48bf23d1).
+- **Kanıt:** filo **🟢 66 · 🔴 0** · 🟠 2 borç (sanal_dolar · eslint 59/226, tavanında) · ⚪ 3 ortam (ad listesi · openapi · web kökü) · `tsc_nobet` 🟢 · jest **3316/3325, kırık 0** (9 atlanan) · env `scratchpad/env391b.sh`.
+- **İniş:** Server 391 + iOS 391 `sk`ye indikten sonra `--no-ff`; aynalar ana `IOS`/`Server` köküyle yeniden üretilir (beklenen fark: yalnız manifest ref'i).
+
 ## 2026-10-22 · RN Blok 394 — Server 387 aynası (`sk-rn-ayna-394` ← `origin/sk` f89db69c; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
 - Kökler: iOS ana `IOS` sk 810dba66 · Server ana `Server` sk **b0455aec** (387: KARAR 120, onay 83). Env `scratchpad/394/env394.sh`.
 - Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna --dogrula` 🔴 (ch TR + AYNA.json). Öteki Server kaynaklı 10 üreteç 🟢 (terminal yalnız başlık ref adı; `perps.rules` gövdesi aynı → sabit varsayılan a79230ba kaldı, 🟢).
