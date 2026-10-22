@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-22 · RN Blok 394 — Server 387 aynası (`sk-rn-ayna-394` ← `origin/sk` f89db69c; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
+- Kökler: iOS ana `IOS` sk 810dba66 · Server ana `Server` sk **b0455aec** (387: KARAR 120, onay 83). Env `scratchpad/394/env394.sh`.
+- Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna --dogrula` 🔴 (ch TR + AYNA.json). Öteki Server kaynaklı 10 üreteç 🟢 (terminal yalnız başlık ref adı; `perps.rules` gövdesi aynı → sabit varsayılan a79230ba kaldı, 🟢).
+- ✓ `2ab5dd48` ⓘ `ch.activity.loadout.baslik` TR «Kuşanım» → «Teçhizat» (Server 387 baytı).
+- ⏸ Sefer `sefer.breakdown.base` («TEMEL ORAN» → «TABAN ORAN»): RN tablosunun kaynağı **iOS** `Sefer.strings` (`sefer/dil/cikar.mjs`); iOS `sk` 810dba66'da hâlâ «TEMEL ORAN», iOS 392 uzakta yok (22:5x ölçüldü). Server 387'nin `sefer.icerik.ts` değişikliği RN'ye aynalanmaz. iOS 392 inince aynı dalda `cikar.mjs --ref <uç>` ile üretilir.
+- Kanıt: tam filo 🟢 65 · 🔴 0 · 🟠 2 · ⚪ 3 · tsc 0 · jest 3316/3325 kırık 0. Yeni yerel TR satırı 0.
+
 ## 2026-10-22 · RN Blok 389 — son ayna dalgası (`sk-rn-ayna-389` ← `origin/sk` 2692c46a; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
 - Kökler (ana ağaçlar, salt okunur; çoğu worktree Çöp'te): iOS `IOS` sk **810dba66** (381–385) · Server `Server` sk **a79230ba** (372 · 374 · 377 · 380). Env `scratchpad/389/env389.sh`. node_modules Çöp'teki RN-ayna-379'dan APFS klon (package farkı 0; ana `RN/`de yok).
 - Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna` 🔴 (lfa · mf · packs · inventory · ch · landing TR) · uyanış · rehber · salon · ilerleme · mağaza · terminal `--dogrula` 🔴.
