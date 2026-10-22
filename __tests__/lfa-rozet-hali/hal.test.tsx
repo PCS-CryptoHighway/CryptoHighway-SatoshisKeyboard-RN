@@ -38,11 +38,20 @@ beforeAll(async () => {
   });
 });
 
+// Blok 144 dersi: çizilen her yüzey sökülür (bölüm etiketinin giriş animasyonu
+// zamanlayıcısı test ortamı kapandıktan sonra düşmesin).
+const cizilenler: ReactTestRenderer.ReactTestRenderer[] = [];
+afterEach(async () => {
+  await act(async () => {
+    cizilenler.splice(0).forEach(k => k.unmount());
+  });
+});
 const ciz = async () => {
   let k!: ReactTestRenderer.ReactTestRenderer;
   await act(async () => {
     k = ReactTestRenderer.create(<EkipmanBolumu />);
   });
+  cizilenler.push(k);
   return k;
 };
 const metinler = (k: ReactTestRenderer.ReactTestRenderer) =>
