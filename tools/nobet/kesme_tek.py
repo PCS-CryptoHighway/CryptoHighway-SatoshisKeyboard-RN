@@ -26,9 +26,8 @@ IOS_DIL = os.path.join(IOS_KOK, "CryptoHighway", "Localization")
 
 # (RN dosyası, anahtar yolu, tür, [K] iOS tablosu | [H] kayıtlı değer)
 ISTISNA = [
-    # [H] değer BAYT BAYT kayıtlı: hukuki metnin herhangi bir değişikliği (kısmi düzeltme dahil) Reader'a döner
-    ("src/localization/locales/tr.json", "registration.final.footer", "H",
-     "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."),
+    # Blok 391 (KARAR 121 dalga 1 · 91; Reader 10-22 15:2x hukuki metni orkestraya verdi): registration.final.footer
+    # düz ' ile yazıldı (yalnız işaret değişti) → [H] istisnası silindi.
 ]
 
 

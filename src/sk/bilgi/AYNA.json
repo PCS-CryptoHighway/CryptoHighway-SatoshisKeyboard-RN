@@ -28,7 +28,7 @@
     },
     "icerik-tr/manip.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "a801539f7da0117b024a1ac3dc0730e68bdb7a5df026f1a11f1c8e770b2eff21",
+      "sha256": "647437fa27b64c942e64abeb794f02946a4f4f3d6f8daf5a6c54bb5ea6425b01",
       "sayfa": 8
     },
     "icerik/launch.icerik.json": {
@@ -38,7 +38,7 @@
     },
     "icerik-tr/launch.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "0479de93d020c4a8677c7924e6b2d63ae405876e62c77a2b0c352fe39a531f64",
+      "sha256": "e55f0c5011b82ce2d537fe3635c5297b508c7874837a05ce93628a59f0353e22",
       "sayfa": 10
     },
     "icerik/council.icerik.json": {
@@ -58,7 +58,7 @@
     },
     "icerik-tr/vote.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "ed1663de12574706d31cae39b829280c25a29d420cd5f5b8f5cda08f90cc7454",
+      "sha256": "cb8dfbcd4ff8ae1fbf746cadf7aaf4bc4df9d40ed22fd0effddd6db8a6c3ba90",
       "sayfa": 6
     },
     "icerik/hall.icerik.json": {
@@ -108,7 +108,7 @@
     },
     "icerik-tr/lfa.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "266f8ebad34e0bdd119a4bb60659183f61d085f069dc6bc5f8bd61f0e07fb61d",
+      "sha256": "fbbea9a672f9e2b7a08e49d7867a5d8e7ed41264abad77d9755a199c66ef7383",
       "sayfa": 11
     },
     "icerik/arena.icerik.json": {
@@ -208,7 +208,7 @@
     },
     "icerik-tr/kabuk.icerik.tr.json": {
       "ev": "IOS",
-      "sha256": "142c505c164a139176ad8e693c8de40525ff18341b4d9b8c1b56c7b793d83a98",
+      "sha256": "a1e9e8b77a5b31642641542271d73980b216ecd38a6a2302e1ba7eff870c11de",
       "sayfa": 3
     },
     "icerik/landing.icerik.json": {
@@ -283,7 +283,7 @@
     },
     "icerik-tr/arcade.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "f05cfa66f40c6d0c73c47e9918c8682e37a17e576ed3c83f99ff8f8e39c505bd",
+      "sha256": "e3e18e51fea507b0041f3e609305f507530162416fd162de6c3df967653f2193",
       "sayfa": 10,
       "ayiklanan": [
         "urun",
@@ -303,7 +303,7 @@
     },
     "icerik-tr/bar.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "12a6995ef1361b9af08556c73e2173b7d89243ae057b112804cb911f342d9acc",
+      "sha256": "b29423ed91e836935922ae942abed09bae86412d635d41ea06f0ecbd82b2c196",
       "sayfa": 7,
       "ayiklanan": [
         "urun",

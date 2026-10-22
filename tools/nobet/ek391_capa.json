@@ -59,15 +59,15 @@
   "dosya": "src/sk/ekran/dil/tr.json",
   "anahtar": "sk.terminal.pil.coins",
   "eski": "COIN'LER",
-  "yeni": "COINS",
-  "kaynak": "tc-ozelad"
+  "yeni": "COIN",
+  "kaynak": "tc"
  },
  {
   "dosya": "src/sk/terminal/dil/tr.json",
   "anahtar": "sk.terminal.pil.coins",
   "eski": "COIN'LER",
-  "yeni": "COINS",
-  "kaynak": "tc-ozelad"
+  "yeni": "COIN",
+  "kaynak": "tc"
  },
  {
   "dosya": "src/sk/bilgi/icerik-tr/arcade.icerik.tr.json",
@@ -206,7 +206,7 @@
   "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
   "anahtar": "sayfalar.manip.page.nedir",
   "eski": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal tokenları alıp sattığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
-  "yeni": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal token ile alım satım yaptığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+  "yeni": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal token ile işlem yaptığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
   "kaynak": "tc"
  },
  {
