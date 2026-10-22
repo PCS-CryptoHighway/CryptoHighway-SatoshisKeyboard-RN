@@ -43,6 +43,8 @@ import {
   type YuvaTanimi,
 } from '../../../../sk/ekranlar/aktivite/ekipman';
 import { useBadgeStatus, useLFAGameItems, useRozetYuvalari } from '../../../../hook/LFA/lfa.hook';
+import { rozetHaliMetni, rozetHaliOku, type RozetHali } from '../../../../hook/LFA/rozetHali';
+import { useAuthStore } from '../../../../store/authStore';
 import { pasifAdi } from '../../../../sk/lfa/rozetPasif';
 import type { BadgeSlotResponse, BadgeStatusResponse } from '../../../../services/lfa/lfa.types';
 import { horizontalScale, moderateScale, verticalScale } from '../../../../utils/metrics';
@@ -126,14 +128,16 @@ const BolumEtiketi: React.FC<{ baslik: string; r: Renk }> = ({ baslik, r }) => {
 };
 
 /** iOS `premiumSlotCard` — halkalar 48/42 + ikon plakası 36 + ad + alt satır. */
-const YuvaKarti: React.FC<{ yuva: YuvaTanimi; veri: BadgeSlotResponse | undefined; r: Renk; dokun: (yol: SkYol) => void }> = ({
-  yuva,
-  veri,
-  r,
-  dokun,
-}) => {
+const YuvaKarti: React.FC<{
+  yuva: YuvaTanimi;
+  veri: BadgeSlotResponse | undefined;
+  /** Blok 375: sunucu cevap vermedi → sayı BİLİNMİYOR, sıfır-üçte yazılmaz (iOS `sayiBilinmiyor`). */
+  bilinmiyor: boolean;
+  r: Renk;
+  dokun: (yol: SkYol) => void;
+}> = ({ yuva, veri, bilinmiyor, r, dokun }) => {
   const aksan = r('vurgu', K.cyan);
-  const alt = yuvaAltSatiri(veri);
+  const alt = !veri && bilinmiyor ? { metin: '—', tam: false as const } : yuvaAltSatiri(veri);
   const kademe = alt.tam ? cerceveKademesi(alt.kademe) : null;
   const cerceve =
     kademe === 'vurgu' ? aksan : kademe === 'menekse' ? r('menekse', K.purpleEnd) : kademe ? r('kimlik', CERCEVE_KIMLIK[kademe]) : aksan;
@@ -333,8 +337,14 @@ const EkipmanBolumu: React.FC = () => {
   const r = useRenk();
   const navigation = useNavigation();
   // iOS `.onAppear { fetchAllBadgeSlots() }` + `.onAppear { fetchBadgeStatus() }`.
-  const { data: yuvalar } = useRozetYuvalari();
-  const { data: rozet, isLoading: rozetYukleniyor } = useBadgeStatus();
+  const uid = useAuthStore(state => state.user?.uid);
+  const yuvaSorgusu = useRozetYuvalari();
+  const rozetSorgusu = useBadgeStatus();
+  const { data: yuvalar } = yuvaSorgusu;
+  const { data: rozet, isLoading: rozetYukleniyor } = rozetSorgusu;
+  // Blok 375 · KARAR 93 — cevapsız istek sessiz kalmaz (iOS `badgeSlotsHali` · `badgeHali`).
+  const yuvaHali = rozetHaliOku(uid, yuvaSorgusu);
+  const rozetHali = rozetHaliOku(uid, rozetSorgusu);
   const { data: lfaKalemleri } = useLFAGameItems();
   const lfaEsyalari = lfaKalemleri?.data;
 
@@ -348,21 +358,32 @@ const EkipmanBolumu: React.FC = () => {
       <BolumEtiketi baslik={t('activity.section.equipment')} r={r} />
       <View style={s.yuvalar}>
         {YUVALAR.map(y => (
-          <YuvaKarti key={y.no} yuva={y} veri={yuvalar?.find(v => v.slot === y.no)} r={r} dokun={dokun} />
+          <YuvaKarti key={y.no} yuva={y} veri={yuvalar?.find(v => v.slot === y.no)} bilinmiyor={!!yuvaHali} r={r} dokun={dokun} />
         ))}
       </View>
+      {!yuvalar?.length && yuvaHali ? <HalSatiri testID="ekipman-yuva-hali" hal={yuvaHali} r={r} /> : null}
       {rozet ? (
         <RozetBolumu rozet={rozet} yuvalar={yuvalar} lfaEsyalari={lfaEsyalari} r={r} dokun={yol => yolYurut(yol, navigation as never)} />
       ) : rozetYukleniyor ? (
         <View testID="ekipman-rozet-yukleniyor" style={s.yukleniyor}>
           <ActivityIndicator color={r('metin', K.white)} />
         </View>
+      ) : rozetHali ? (
+        <HalSatiri testID="ekipman-rozet-hali" hal={rozetHali} r={r} />
       ) : null}
     </View>
   );
 };
 
+/** iOS `SKYuzeyDurumu` — tek satır hâl (OFFLINE · kapalı · hesap), onaylı söz. */
+const HalSatiri: React.FC<{ testID: string; hal: RozetHali; r: Renk }> = ({ testID, hal, r }) => (
+  <SkYazi testID={testID} rol="satirMetni" renk={r('soluk', K.white40)} tekSatir style={s.halSatiri}>
+    {rozetHaliMetni(hal)}
+  </SkYazi>
+);
+
 const s = StyleSheet.create({
+  halSatiri: { marginHorizontal: horizontalScale(16), marginTop: verticalScale(8) },
   kirp: { overflow: 'hidden' },
   etiket: {
     flexDirection: 'row',

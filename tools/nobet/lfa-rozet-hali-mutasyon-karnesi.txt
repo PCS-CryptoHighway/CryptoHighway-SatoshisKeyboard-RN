@@ -1,0 +1,17 @@
+# lfa_rozet_hali mutasyon karnesi — RN Blok 375 (2026-10-22; iOS kökü IOS-rozet-375 @ f60a1c97)
+# Dürüst seyir: ilk koşu 11/12 (Y1 sahte pozitif = testin sökmediği Animated zamanlayıcısı; afterEach unmount) → ikinci 11/12 (K1 YAŞADI: yüzey testi kancaları sahteler, servis sınanmıyordu → servis.test.ts) → üçüncü 12/12.
+K1 servis null döner: öldü (nobet=1, jest=1)
+K2 BADGE_DEBUG geri: öldü (nobet=1)
+K3 404 OFFLINE: öldü (nobet=1, jest=1)
+K4 401 OFFLINE: öldü (nobet=1, jest=1)
+K5 ACCOUNT_LINK_REQUIRED düşer: öldü (nobet=1, jest=1)
+K6 oturumsuz OFFLINE: öldü (nobet=1, jest=1)
+K7 veri varken hâl: öldü (nobet=1, jest=1)
+K8 hesap sözü başka anahtar: öldü (nobet=1, jest=1)
+K9 rozet hâl satırı yok: öldü (nobet=1, jest=1)
+K10 yuva hâl satırı yok: öldü (nobet=1, jest=1)
+K11 yuva 0/3 basar: öldü (nobet=1, jest=1)
+Y1 yorum eklenir: yeşil kaldı ✓
+
+TUTTU 12/12 · geçersiz 0
+ağaç: temiz
