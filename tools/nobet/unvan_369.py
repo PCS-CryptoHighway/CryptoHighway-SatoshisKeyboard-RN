@@ -290,6 +290,9 @@ def main():
         iv = itally.get(anah.split(":", 1)[1])
         if iv != b:
             bulgu.append(f"U11 {anah} iOS «{iv}» ≠ çapa ({kaynak})")
+    if not os.path.isfile(os.path.join(KOK, DEFTER)):
+        # Ters kural boş kümede de ölçer: defter yoksa "deftere dönmedi" ile "bakamadım" aynı şekle girer.
+        bitir(OLCULEMEDI, f"{AD} (U12): onaysız defter {DEFTER} YOK — ters kural ölçülemez")
     for anah in sorted(BEKLENEN_369_L4):
         if anah not in d:
             bulgu.append(f"U12 {anah} onaysız defterde yok (KARAR 81 c; onay 74 · 75)")

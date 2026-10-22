@@ -22,12 +22,13 @@ ONAY_369_L3 = frozenset({
 # «relik» → RELIC (iOS `sk-ios-unvan-369` 8788cee5 baytı, `ilerleme/kaynak/cikar.mjs` ile üretildi). Onay 74 okur.
 # Onay 74 (DENETIM-TR-ONAY-74-RELIC-TUR-2026-10-22 §A, başka göz): 3 ONAY → defterden silindi, ONAY_369_L4'e geçti.
 # 2 DÜZELT (tally.channel «her RELIC» · the-long-wall «birçok relic», iOS 9a979aae baytı) yeni değerle defterde → onay 75.
-BEKLENEN_369_L4 = frozenset({
-    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel",
-    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",
-})
+# Onay 75 (DENETIM-TR-ONAY-75-RELIC-2026-10-22 §A, başka göz): 2/2 ONAY → defterden silindi, ONAY_369_L4'e geçti.
+# Blok 369'un RN'de onay bekleyen satırı kalmadı.
+BEKLENEN_369_L4 = frozenset()
 ONAY_369_L4 = frozenset({
     "src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic",
     "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-shelf.desc",
     "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-patient-hand.desc",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel",
+    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",
 })
