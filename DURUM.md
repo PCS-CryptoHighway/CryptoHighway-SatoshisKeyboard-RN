@@ -1,5 +1,16 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-22 · RN Blok 389 — son ayna dalgası (`sk-rn-ayna-389` ← `origin/sk` 2692c46a; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
+- Kökler (ana ağaçlar, salt okunur; çoğu worktree Çöp'te): iOS `IOS` sk **810dba66** (381–385) · Server `Server` sk **a79230ba** (372 · 374 · 377 · 380). Env `scratchpad/389/env389.sh`. node_modules Çöp'teki RN-ayna-379'dan APFS klon (package farkı 0; ana `RN/`de yok).
+- Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna` 🔴 (lfa · mf · packs · inventory · ch · landing TR) · uyanış · rehber · salon · ilerleme · mağaza · terminal `--dogrula` 🔴.
+- ✓ `692e7997` aynalar: ⓘ Server 374 TR (teçhizat · doktrin hattı · düşüş oranı · oranlar) · rehber/salon/ilerleme/mağaza ← iOS 382 KARAR 118 L2 («teçhizat», «oran», «işlev», «taban»; `guide.forge.i4` +9 kuralı EN+TR) · terminal varsayılanı 810dba66/a79230ba · **uyanış `disclaimer.ayna.json` Server 377 yasal metninden bayt bayt kopya** («aynı seviye feda», «Gold, teçhizat»; RN metin yazmadı). Öteki 15 üreteç zaten eşti.
+- ✓ `d5b44f43` onaylı çiviler iOS 382 baytına (onay 82 #16 · #17 · #34): `esya_rn` ONAY_343 `guide.forge.i4` · `guide.subs.i3`, `unvan_369` DOJO. Kırmızı önce E10 2 + U8 2.
+- ✓ `87ffedd8` 🔴 → `da241566` `yasYazisi` NaN/±∞ → 0 (onay 80 D-6; iOS `SKGecenSure` eşi). `yasParite389.test.ts` iOS 383 `SINIR` tablosunu (16 satır, EN+TR) çiviler + iOS guard'ı okuyup eşliğini ölçer. Kırmızı önce NaN · Infinity ✕. iOS `yas_parite_383_guard.py` `SK_YAS_RN_REF=da241566` ile ✅ (iOS = RN = web, gün 0).
+- ✓ `d312a105` `truemind-ekipman` yüzey testi «TEÇHİZAT» (aynadan gelen başlık).
+- (b) RN-yerli tarama (aynalanmayan TR tabloları, Python `re`): aynı rolde eski söz (ekipman · fonksiyon · şans/ihtimal · temel · buton) **0**. Yalnız `locales/tr.json` yasal metinde genel anlamda «temel amaçlar» (3; teçhizat rolü değil). Server ⓘ aynalarındaki «şans» (talih anlamı, 9) Server'ın.
+- Onay 86 §D-3: `lfa.icerik.tr.json:12` (Server 374) ve `rehber/dil/tr.json:106` (iOS 382) aynadan geldi → «düşüş oranı» (`692e7997`); RN-yerli değil, onay 85'e satır YOK. TR'de «düşüş şansı» 0; EN ⓘ'de 2 "drop chance" Server kaynağında.
+- Kanıt: tam filo 🟢 65 · 🔴 0 · 🟠 2 · ⚪ 3 · tsc 0 · jest 3316/3325 kırık 0 · 9 atlandı. Mutasyon (scratch): `esya_rn` 154/156 (M39 · M44 taban) · `unvan_369` 34/34 · `kardes_ref` 15/15 · `truemind_ekipman` 31/34 (K30 yaşadı + K31 tsc — 2692c46a tabanında da aynı, taban 29/34). **Yeni yerel TR satırı 0** (onay 85'e iş yok).
+
 ## 2026-10-22 · RN Blok 379 — 1022 sonrası ayna dalgası (`sk-rn-ayna-379` ← `origin/sk` 69865455; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
 - Kökler (salt okunur): iOS ana `IOS` sk 07948ab5 (Blok 378) · Server ana `Server` sk aa597097 (1022-S2). Env `scratchpad/379/env379.sh` (Blok 1022-R döngüleri, ref'ler yeni uçlara).
 - Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna --dogrula` 🔴 4 (wallet EN/TR · ch TR · AYNA.json) · terminal `ayna.mjs --dogrula` 🔴 6 (iOS 2fc7dabd / Server 02904ccb'ye çiviliydi).
