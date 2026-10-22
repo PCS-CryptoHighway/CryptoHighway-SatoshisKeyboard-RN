@@ -19,6 +19,8 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
      satırı 🔴 · listede olmayan söz 🔴 («sınıflandır»: OZEL'e ya da CINS'e adıyla eklenir).
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`).
   Y5 DEFTER — `ek391_onaysiz_tr.txt` çapa satırlarının hepsini taşır (yazan çıkaramaz — KARAR 81 c; onay 87).
+     Onay 87 (10-22): ONAY + bayt eşit DÜZELT satırı `ek391_onayli.txt`ye taşındı; satır iki defterde birden 🔴,
+     hiçbirinde değilse 🔴 (ters kural). COMBO kombo kademesinin adı → OZEL (onay 87 D-2).
   V1 VAKUM — TR değer sayısı ≥ depo tabanı · serbest sınıf eşleşmesi ≥ 150 (tarayıcı kalıbı görüyor).
 """
 from __future__ import annotations
@@ -123,7 +125,7 @@ def kume(s: str) -> set[str]:
 
 OZEL = kume("""
 Standard Paragon Legendary Ancient Primal Ultimate Premium Basic Pro ABSOLUTE PRIMAL GENESIS WANTING WITNESS MIND
-VANGUARD Vanguard Founder FOUNDER ETERNITY LEGENDARY
+VANGUARD Vanguard Founder FOUNDER ETERNITY LEGENDARY COMBO
 Master Omegatsu Scroll SCROLL Keyboard KEYBOARD CREST Onegetsu Mugetsu master
 Streak STREAK Ranked Fun Reforge REFORGE Terminal TERMINAL Arcade Arena Strike Pass PASS Train Wallet Order ORDER Royale
 ROYALE OFFICIAL Dōjō dōjō DŌJŌ Barbell Strategy Signal Activity Showcase Market MARKET HIGHWAY Again AGAIN Classic
@@ -138,7 +140,7 @@ LFA LFK NFT AI API UTC PnL PNL SL TP HXP RP EN TR T1 T9 M0 APS USDT XP ATR JSON
 CINS = kume("""
 tier relic coin token strike reforge rug royale swap scroll sniper long short stop pump hash curve key nonce pop
 roll ticker launchpad transaction oracle websocket render grant streak vesting Vesting VESTING Tutorial tutorial
-Operator Dash COMBO combo arcade jackpot forge Claim Pump Avatar Rug Stop Sniper Pop Token Coin COIN TOKEN Tier TIER
+Operator Dash combo arcade jackpot forge Claim Pump Avatar Rug Stop Sniper Pop Token Coin COIN TOKEN Tier TIER
 drop buff bonus boost tick spot slot perpetual
 """)
 BIRIM = kume("sn dk ms Hz pt SA DK SN sa ⓘ A R")
