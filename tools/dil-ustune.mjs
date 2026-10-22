@@ -18,49 +18,10 @@
  */
 
 export const USTUNE = {
-  // KARAR 96 (sacrifice = feda) · 95 ek (trade → "al ve sat") — RN Blok 255 (denetim Blok 250
-  // DENETIM-ESYA-ISLEM-YUZEY-2026-10-15 §B · §C metni, bayt bayt). iOS kurban dilimi (250 §L (4)) ve
-  // 255'in bulduğu iOS ikizleri (`identity.piecesHeld` Localizable.stringsdict · `proving.correction.rate`
-  // Proving.stringsdict) `sk`ye inince her satır KAPANDI diye kırmızıya düşer → sil.
-  rehber: {
-    'forge.tut.fail.burned.title': { tr: ['Kurban ve', 'Feda ve'] },
-    'forge.tut.hero.desc': { tr: ['Aynı seviye kurban ve', 'Aynı seviye feda ve'] },
-    'forge.tut.path.math.desc': { tr: ['aynı seviye kurban,', 'aynı seviye feda,'] },
-    'forge.tut.rate.sacrifice.title': { tr: ['Aynı seviye kurban', 'Aynı seviye feda'] },
-    'forge.tut.rate.sacrifice.desc': { tr: ['Tier tabanı kurban kabul', 'Tier tabanı feda kabul'] },
-    'tier.tut.ancient.desc': { tr: ['Aynı seviye kurbanı +50', 'Aynı seviye feda +50'] },
-    'tier.tut.rule.ancient.desc': {
-      tr: ['Tier tabanı kurban yeter; aynı seviye kurbanı +50', 'Tier tabanı feda yeter; aynı seviye feda +50'],
-    },
-    'subsTut.premium.note': { tr: ['kurban etmek', 'feda etmek'] },
-    // KARAR 99 (button = düğme · "buton" 0 · tuş yalnız klavye/aksiyon tuşu) — RN Blok 272 (Denetim 270
-    // DENETIM-ROL-SOZU-2026-10-15 §B (b), metin bayt bayt). iOS L2 dilimi `sk`ye inince KAPANDI → sil.
-    'forge.tut.transparency.rate.desc': { tr: ['Reforge butonunun üstünde', 'Reforge düğmesinin üstünde'] },
-    'tier.tut.rule.max.desc': { tr: ['Reforge butonu ölür', 'Reforge düğmesi ölür'] },
-    'lfa.tut.chain.ulti.d': { tr: ['Sol tuş 1,9 sn parlar', 'Sol düğme 1,9 sn parlar'] },
-    'lfa.tut.chain.omeg.d': { tr: ['sağ tuş parlar', 'sağ düğme parlar'] },
-    'lfa.tut.flow.s2.d': { tr: ['Parlayan sol tuşa bas', 'Parlayan sol düğmeye bas'] },
-    'lfa.tut.flow.s3.d': { tr: ['Sağ tuş parlar', 'Sağ düğme parlar'] },
-    // KARAR 104 (a) "aynı seviye feda" — iOS 266 02acfae6 sözü, bayt bayt (ek 7). iOS 266 `sk`ye inince KAPANDI → sil.
-    'lfa.tut.forge.path.d': { tr: ['Eş-seviye feda', 'Aynı seviye feda'] },
-    'tier.tut.rule.paragon.desc': { tr: ['Burada gerçek bir eş-seviye eşya yanar.', 'Burada aynı seviye gerçek bir eşya yanar.'] },
-  },
-  defterler: {
-    // KARAR 104 (a) "aynı seviye feda" — onay 17 §A #18 (iOS DÜZELT ile bayt bayt; Blok 255'in «eşit seviyeli bir feda»sının yerine).
-    // iOS 224 tabanında hâlâ «kurban»; 266 «eşit seviyeli bir feda» yazar → o hâlde ÇAPA KAYBOLDU (yeniden ölç), onay 17 inince KAPANDI → sil.
-    'proving.correction.rate': { tr: ['eşit seviyeli bir kurban ve', 'aynı seviye bir feda ve'] },
-    // KARAR 110 b (drop = düşüş; aynı satırda item → eşya, KARAR 94) — RN Blok 320 (Denetim 316 DENETIM-ROL-SOZU-2-2026-10-16
-    // §B (b), metin bayt bayt). iOS L1 dilimi (Blok 319) `sk`ye inince KAPANDI → sil.
-    // + onay 40 A-5 (DENETIM-TR-ONAY-40-RN-2026-10-15; KARAR 57 skor · 91 düz kesme): Server `kota-doldu-hxp` + iOS DayLedger
-    // düzelince KAPANDI → sil.
-    "dayLedger.day.capFull.hxp": {
-      tr: [
-        ["Sanal $ ve drop etkilenmiyor", "Sanal $ ve düşüş etkilenmiyor"],
-        ["ediyor: score, Sanal", "ediyor: skor, Sanal"],
-        ["UTC’de açılıyor", "UTC'de açılıyor"],
-      ],
-    },
-  },
+  // KAPANDI 10-22 (Birleşim 1022-R), kaynak iOS `sk-birlesim-1022` 71c8b062 (iOS 266 · 319 L1 · L2 · onay 17/40 sk'ye
+  // birleşimde): rehber 16 (KARAR 96 feda 8 · KARAR 99 düğme 6 · KARAR 104 a aynı seviye feda 2) · defterler 2
+  // (`proving.correction.rate` KARAR 104 a · `dayLedger.day.capFull.hxp` KARAR 110 b + onay 40 A-5) — iOS aynı bayt,
+  // üreteç --dogrula 🟢 — silindi (rehber ve defterler bölümü boşaldı).
   // KAPANDI 10-16 (RN Blok 357), kaynak iOS `origin/sk-ios-kesme-317` b46e3e51: rehber `Get Started` «Başla» (KARAR 92; iOS
   // e40a2b72 sen dili) · lonca `orders.mine.fault.cancel` «Geri çekme tamamlanmadı» (KARAR 101; iOS 4309252e) — iOS aynı bayt,
   // üreteç --dogrula 🟢 — silindi (lonca bölümü boşaldı).

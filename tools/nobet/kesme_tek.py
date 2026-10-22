@@ -26,10 +26,6 @@ IOS_DIL = os.path.join(IOS_KOK, "CryptoHighway", "Localization")
 
 # (RN dosyası, anahtar yolu, tür, [K] iOS tablosu | [H] kayıtlı değer)
 ISTISNA = [
-    ("src/sk/ekranlar/defterler/dil/en.json", "dayLedger.clock.season", "K", "en.lproj/DayLedger.strings"),
-    ("src/sk/ekranlar/defterler/dil/en.json", "dayLedger.day.closed", "K", "en.lproj/DayLedger.strings"),
-    ("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.clock.day", "K", "tr.lproj/DayLedger.strings"),
-    ("src/sk/ekranlar/defterler/dil/tr.json", "dayLedger.clock.week", "K", "tr.lproj/DayLedger.strings"),
     # [H] değer BAYT BAYT kayıtlı: hukuki metnin herhangi bir değişikliği (kısmi düzeltme dahil) Reader'a döner
     ("src/localization/locales/tr.json", "registration.final.footer", "H",
      "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."),

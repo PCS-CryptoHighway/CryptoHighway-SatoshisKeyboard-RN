@@ -81,14 +81,14 @@
     {
       "itemCode": "APS_MASTER",
       "name": "APS Master",
-      "description": "Amplifies damage based on your current APS. Limit equals item level.",
+      "description": "Each APS adds +100% to a strike's combo. The APS ceiling equals item level.",
       "imageUrl": "https://cdn-icons-png.flaticon.com/512/10433/10433055.png",
       "consumable": false
     },
     {
       "itemCode": "OMEGATSU_MASTER",
       "name": "Omegatsu Master",
-      "description": "Multiplies damage during Omegatsu boss phase. Level determines multiplier.",
+      "description": "Inside Omegatsu the chain multiplies by item level, minimum 1x.",
       "imageUrl": "https://cdn-icons-png.flaticon.com/512/10433/10433060.png",
       "consumable": false
     },
@@ -155,13 +155,13 @@
     },
     "PRISM_REFRACTOR": {
       "sablonEN": "Omegatsu phase base rises from 10x to {n}x.",
-      "sablonTR": "Omegatsu faz tabanı 10x’ten {n}x’e çıkar.",
+      "sablonTR": "Omegatsu faz tabanı 10x'ten {n}x'e çıkar.",
       "uyuyanEN": "Phase base stays at 10x here. Every rung adds exactly one.",
       "uyuyanTR": "Faz tabanı burada 10x kalıyor. Her basamak tam olarak bir ekliyor."
     },
     "ULTIMATE_MASTER": {
       "sablonEN": "Ultimate pays +{n}% Gold on top of your Virtual $ · up to 1,000 Gold a day.",
-      "sablonTR": "Ultimate, Sanal $’ının üstüne +%{n} Gold öder · günde en çok 1.000 Gold.",
+      "sablonTR": "Ultimate, Sanal $'ının üstüne +%{n} Gold öder · günde en çok 1.000 Gold.",
       "uyuyanEN": "",
       "uyuyanTR": ""
     }
