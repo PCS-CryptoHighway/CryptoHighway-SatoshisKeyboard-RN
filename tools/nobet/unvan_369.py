@@ -86,10 +86,8 @@ DERECE = frozenset({
     "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json:sayfalar.lfa.items.nasil[2]",
 })
 # Server ⓘ aynası (tür rolü, «Doktrin relikleri»): RN'de elle dokunulmaz; Server 372 ayna dalgasıyla gelir.
-# Ayna inince isabet biter → istisna bayat 🔴 → bu satır silinir.
-AYNA_BEKLER = frozenset({
-    "src/sk/bilgi/icerik-tr/ch.icerik.tr.json:sayfalar.ch.activity.lfa.nasil[4]",
-})
+# RN 379: ayna Server aa597097'den indi («Doktrin hattından relic düşmez; kazanılır.») → istisna kapandı (iOS 378 eşi).
+AYNA_BEKLER = frozenset()
 IOS_TALLY = "CryptoHighway/Localization/tr.lproj/Tally.strings"
 CAPA_L4 = {
     f"{ILERLEME_TR}:tally.source.relic": "İLK KAZANILMIŞ RELIC",
