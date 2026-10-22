@@ -204,8 +204,9 @@ src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.other	"%1$@x %2$@"
 # «relik/relikler/RELİK» → RELIC, ek yok (KARAR 57 d: çoğul «her relic»). iOS `sk-ios-unvan-369` 8788cee5 ile bayt bayt
 # (`ilerleme/kaynak/cikar.mjs` iOS'tan üretti). Nadirlik «Kalıntı» ayrı rol, kaldı. ⓘ `ch` «Doktrin relikleri» Server 372 aynasıyla gelir.
 # Yazan Blok 369 → onay başka göz (onay 74); küme onaysiz_369.py BEKLENEN_369_L4, nöbet unvan_369.py U12.
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic	"İLK KAZANILMIŞ RELIC"
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel	"Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış her relic, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-shelf.desc	"Yüz. Her relic burada saymaya başlar."
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-patient-hand.desc	"Üç yüz elli. Hiçbir zincir sayısı buraya tek başına ulaşmaz. Relic, yaldızlı parça, tamamlanmış hat."
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc	"Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, her relic tutulmuş."
+# Onay 74 (DENETIM-TR-ONAY-74-RELIC-TUR-2026-10-22 §A, başka göz; KARAR 81 c): 3 ONAY (tally.source.relic · the-shelf ·
+# the-patient-hand) → silindi; onaysiz_369.py ONAY_369_L4 (unvan_369 U12 ters kural). 2 DÜZELT bayt bayt (iOS 9a979aae, cikar.mjs):
+# tally.channel «her RELIC» (satır büyük harf rolüyle çizilir; RN trSoz «relic»i «RELİC» yapardı) · the-long-wall «birçok relic».
+# Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).
+src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel	"Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış her RELIC, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."
+src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc	"Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, birçok relic tutulmuş."

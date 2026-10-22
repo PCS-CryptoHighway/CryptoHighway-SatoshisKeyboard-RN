@@ -33,7 +33,10 @@ PAKET = "src/sk/paket/dil/tr.json"
 BILGI_CH = "src/sk/bilgi/icerik-tr/ch.icerik.tr.json"
 BILGI_INV = "src/sk/bilgi/icerik-tr/inventory.icerik.tr.json"
 SIFIR = '"a11y.relics.zero": "Henüz relic yok, başlamadı"'
-D_L4 = 'src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic\t"İLK KAZANILMIŞ RELIC"\n'
+D_L4 = ('src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc\t'
+        '"Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, birçok relic tutulmuş."\n')
+D_L4_ONAY = 'src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic\t"İLK KAZANILMIŞ RELIC"\n'
+D_SON74 = "# Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).\n"
 S = '  "hero.epithet.streak": "ALEVİN KORUYUCUSU",\n'
 C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
@@ -73,7 +76,7 @@ M = [
      '    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#one",\n    "src/sk/ekranlar/ilerleme/dil/tr.json:a11y.relics.owned#other",\n})\n', ("nobet",)),
     # KARAR 116 eki f–g — eşya türü relic TR'de RELIC; derece «Kalıntı» kalır
     ("K18 Tally «İLK KAZANILMIŞ RELİK» geri döner", TR, '"İLK KAZANILMIŞ RELIC"', '"İLK KAZANILMIŞ RELİK"', ("nobet",)),
-    ("K19 Tally kanal «kazanılmış relikler» geri döner", TR, "kazanılmış her relic,", "kazanılmış relikler,",
+    ("K19 Tally kanal «kazanılmış relikler» geri döner", TR, "kazanılmış her RELIC,", "kazanılmış relikler,",
      ("nobet", "jest_tally")),
     ("K20 yumuşamış «reliği» başka satırda", TR, SIFIR, '"a11y.relics.zero": "Henüz reliği yok, başlamadı"', ("nobet",)),
     ("K21 tür rolünde «kalıntı» başka satırda", TR, SIFIR, '"a11y.relics.zero": "Henüz kalıntı yok, başlamadı"', ("nobet",)),
@@ -82,11 +85,19 @@ M = [
     ("K23 ⓘ aynada derece dışı «relik» (envanter)", BILGI_INV, "destansı ya da kalıntı", "destansı ya da relik", ("nobet",)),
     ("K24 Server ayna dalgası gelir, AYNA_BEKLER istisnası kalır (bayat)", BILGI_CH,
      "Doktrin relikleri düşmez; kazanılır.", "Doktrin hattından relic düşmez; kazanılır.", ("nobet",)),
-    ("K25 Tally kanal çapadan sapar «kazanılmış relic»", TR, "kazanılmış her relic,", "kazanılmış relic,",
+    ("K25 Tally kanal çapadan sapar «kazanılmış RELIC»", TR, "kazanılmış her RELIC,", "kazanılmış RELIC,",
      ("nobet", "jest_tally")),
     ("K26 L4 satırı onaysız defterden düşer", DEFTER, D_L4, "", ("nobet", "defter")),
-    ("K27 L4 satırı BEKLENEN_369_L4'ten düşer", KUME,
-     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic",\n', "", ("nobet", "defter")),
+    ("K27 DÜZELT satırı BEKLENEN_369_L4'ten düşer", KUME,
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",\n', "", ("nobet", "defter")),
+    # onay 74 §A / §L — ters kural + iki DÜZELT
+    ("K29 kanal «her relic» küçük geri döner (onay 74 #3 DÜZELT öncesi; ekranda RELİC)", TR, "kazanılmış her RELIC,",
+     "kazanılmış her relic,", ("nobet", "jest_tally")),
+    ("K30 duvar «her relic tutulmuş» geri döner (onay 74 #6 DÜZELT öncesi)", TR, "birçok relic tutulmuş.",
+     "her relic tutulmuş.", ("nobet",)),
+    ("K31 onaylı L4 satırı deftere döner (onay 74 ters kural)", DEFTER, D_SON74, D_SON74 + D_L4_ONAY, ("nobet", "defter")),
+    ("K32 satır ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY)", KUME,
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic",\n', "", ("nobet",)),
     ("K28 kontrol: «bir kerelik» relik sayılmaz (söz başı sınırı) — nöbet YEŞİL kalmalı", TR, SIFIR,
      '"a11y.relics.zero": "Henüz relic yok, bir kerelik başlamadı"', ("KONTROL",)),
 ]
