@@ -139,3 +139,13 @@
 # Onay 53 (DENETIM-TR-ONAY-53-2026-10-15, başka göz): RN 4/4 ONAY (offlineBody · yieldBody · storeBody · offlineTitle) → silindi
 # (BEKLENEN_338 ve BEKLENEN_340 boş, aynı commit); onaylı metin laser_hasat N5 ONAY_340'ta bayt bayt çivili, N6 «offline» 0 kalır.
 # Defter 338 + 340 0 satır. Onay 53 sonrası defter boş: 0 veri satırı.
+# ONAYSIZ TR — RN (KARAR 81'in RN-yerli defteri). Yazan oturum satırı ÇIKARMAZ (KARAR 23 · 81 c): onay = ayrı oturumun
+# dersler (KARAR 16) + rol kurallarıyla okuyup satırı silmesi, DURUM'da kanıtıyla.
+# Blok 259 (2026-10-15, KARAR 97): grafiğin OFFLINE katmanı, src/sk/terminal/dil/yerli.json (iOS 258 inince ayna.mjs
+# iOS'tan üretir). Kalıp web common:ago.* + PriceChart. Bu dosya RN origin/sk-rn-sors-233'te de doğuyor: birleşimde
+# iki dosyanın satırları BİRLEŞİR (başlıklar ikisi de kalır).
+# biçim: anahtar<TAB>TR değer (JSON dizesi, bayt bayt)
+sk.terminal.grafik.sonGorulen	"ÇEVRİMDIŞI · son görülen %@ · %@ önce"
+sk.terminal.grafik.yas.sn	"%d sn"
+sk.terminal.grafik.yas.dk	"%d dk"
+sk.terminal.grafik.yas.saDk	"%d sa %@ dk"
