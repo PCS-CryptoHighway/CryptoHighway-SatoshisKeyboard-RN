@@ -205,7 +205,7 @@ describe('LFA Classic kataloğu sunucudan (KARAR 106 · Blok 299)', () => {
     const m = metinler(await ciz(<LFAScreen />));
     expect(m).toContain('Her APS vuruşun kombosuna +%100 ekler — tavan 3 APS.');
     expect(m).toContain('Sv.3');
-    expect(m).toContain('Ultimate, Sanal $’ının üstüne +%70 Gold öder · günde en çok 1.000 Gold.');
+    expect(m).toContain("Ultimate, Sanal $'ının üstüne +%70 Gold öder · günde en çok 1.000 Gold.");
     expect(m).toContain('Sahip Değilsin');
     expect(m).toContain(`${vektor.lfaDusus.adTr} · ${vektor.lfaDusus.satirTr}\n${vektor.kunyeSablon.OMEGATSU_MASTER.uyuyanTR}`);
     expect(m.join('\n')).not.toMatch(/CPS Master|ITM_|Karanlık Usta|Mugetsu/i);

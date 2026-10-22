@@ -171,8 +171,8 @@ _KAB = "src/sk/kabuk/dil/tr.json"
 _AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 # KARAR 103 (a)/(f): Server ⓘ ve çekmece aynası (Denetim 274 S1–S6) — Server L3 inince ayna ile iner; söz kalkınca BAYAT.
 # RN 364: Server 215ac54a aynasıyla ch.activity.market.baslik · ch.item.offers.nasil[0] · mf.speed.dengeler[0] «trade»yi bıraktı → istisna kapandı.
-AYNA_TRADE = {(_KAB, "sk.bolum.market.trade"), (_KAB, "sk.cekmece.trade"),
-              ("src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json", "sayfalar.terminal.costs.nasil[4]")}
+# Birleşim 1022: iOS 71c8b062 kabuk aynası sk.bolum.market.trade · sk.cekmece.trade «İŞLEM» yazıyor → iki satır kapandı.
+AYNA_TRADE = {("src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json", "sayfalar.terminal.costs.nasil[4]")}
 HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
 TUS_IZIN = {("src/sk/bilgi/icerik-tr/lfa.icerik.tr.json", "sayfalar.lfa.powers.prototip")}
