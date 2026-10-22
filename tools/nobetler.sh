@@ -71,6 +71,7 @@ NOBETLER=(
   "tools/nobet/a11y_sabit_dize.py"
   "tools/nobet/kahraman_karti.py"
   "tools/nobet/truemind_ekipman.py"
+  "tools/nobet/lfa_rozet_hali.py"
   "tools/nobet/uyanis_tek_kaynak.py"
   "tools/nobet/extras_nav.py"
   "tools/nobet/kardes_ref.py"

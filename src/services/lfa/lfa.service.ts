@@ -9,19 +9,18 @@ const logger = createUILogger('Service:Statistics');
 // CH 1.3 kalıntısı `POST lfa/claim` · `POST lfa/score` · `GET /lfa/stats`
 // sunucuda yoktu (2026-04-13'ten beri); istemci ödül formülüyle birlikte silindi.
 
+/**
+ * Blok 375 · KARAR 93: hata YUTULMAZ — `toAppError` fırlatılır, ekran hâli
+ * (`hook/LFA/rozetHali`) OFFLINE · kapalı · hesap ayırır. Eskiden `null` dönüyordu:
+ * düşen istek "rozet yok" ile aynı görünüyordu (iOS sessiz hata dalının aynası).
+ */
 export const getLfaBadgeStatus = async (): Promise<BadgeStatusResponse | null> => {
-  try {
-    const response = await apiClient.get<BadgeStatusResponse>('/lfa/badge');
-    console.log('[BADGE_DEBUG] response:', JSON.stringify(response));
-    if (response.error) {
-      console.warn('[BADGE] API error:', response.error.status, response.error.message);
-      return null;
-    }
-    return response.data ?? null;
-  } catch (error) {
-    console.warn('[BADGE] exception:', error);
-    return null;
+  const { data, error } = await apiClient.get<BadgeStatusResponse>('/lfa/badge');
+  if (error) {
+    logger.error('getLfaBadgeStatus error', error);
+    throw toAppError(error);
   }
+  return data ?? null;
 };
 
 /** apiClient `{ data }` zarfını açar. LFA rozetinin v3 yuvası (Server `SLOT_GAME_MAP` 1 = lfa). */
