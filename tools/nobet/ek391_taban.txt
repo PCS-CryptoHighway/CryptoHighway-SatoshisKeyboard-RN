@@ -8,7 +8,6 @@ src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.elimination.nasil[2]	
 src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.page.prototip	royale
 src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.rewards.nasil[2]	royale
 src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.standard.prototip	reforge
-src/sk/bilgi/icerik-tr/ch.icerik.tr.json	sayfalar.ch.activity.dojo.nasil[1]	Dash
 src/sk/bilgi/icerik-tr/ch.icerik.tr.json	sayfalar.ch.activity.truemind.nasil[3]	roll
 src/sk/bilgi/icerik-tr/craft.icerik.tr.json	sayfalar.craft.fee.nasil[1]	swap
 src/sk/bilgi/icerik-tr/inventory.icerik.tr.json	sayfalar.inventory.history.nedir	reforge
