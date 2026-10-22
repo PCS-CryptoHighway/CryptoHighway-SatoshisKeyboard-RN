@@ -35,8 +35,8 @@ const MASA = resolve(TERMINAL, '..', '..', '..', '..');
 /** Sabit kaynaklar — değişirse bilerek değişir (DURUM satırıyla). Kök + ref dilim env'iyle ezilebilir (Blok 162). */
 const env = (ad, yedek) => process.env[ad] || yedek;
 export const KAYNAK = {
-  ios: { repo: resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS')), ref: env('SK_TERMINAL_IOS_REF', '2fc7dabd') }, // RN Blok 214: iOS Blok 212 (KARAR 91 kesme; önce RN Blok 179 792aa12e) (dil farkı 0; önce Blok 108 b6ae46b1)
-  server: { repo: resolve(MASA, env('SK_TERMINAL_SERVER_KOK', 'Server')), ref: env('SK_TERMINAL_SERVER_REF', '02904ccb') }, // RN Blok 214: Server Blok 206 (TR okuma 4: F1 · F13 · KARAR 91 kesme; önce RN Blok 179 220571a1 = Server Blok 180 (⊇ 166: ⓘ equip/battery Quantum Reforge · SOR-J `urun` · J1–J9; perps.rules gövdesi aynı; önce Blok 120 b59befa4)
+  ios: { repo: resolve(MASA, env('SK_TERMINAL_IOS_KOK', 'IOS')), ref: env('SK_TERMINAL_IOS_REF', '07948ab5') }, // RN Blok 379: iOS sk 07948ab5 (Blok 378; iOS 258 grafik OFFLINE `sk.terminal.grafik.sonGorulen` + `sk.terminal.sonGorulenOnce`; önce RN Blok 214 2fc7dabd): iOS Blok 212 (KARAR 91 kesme; önce RN Blok 179 792aa12e) (dil farkı 0; önce Blok 108 b6ae46b1)
+  server: { repo: resolve(MASA, env('SK_TERMINAL_SERVER_KOK', 'Server')), ref: env('SK_TERMINAL_SERVER_REF', 'aa597097') }, // RN Blok 379: Server sk aa597097 (1022-S2; ⓘ terminal/equip/battery prototip satırları; önce RN Blok 214 02904ccb): Server Blok 206 (TR okuma 4: F1 · F13 · KARAR 91 kesme; önce RN Blok 179 220571a1 = Server Blok 180 (⊇ 166: ⓘ equip/battery Quantum Reforge · SOR-J `urun` · J1–J9; perps.rules gövdesi aynı; önce Blok 120 b59befa4)
 };
 
 const DOGRULA = process.argv.includes('--dogrula');
