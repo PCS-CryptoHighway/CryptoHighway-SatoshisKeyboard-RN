@@ -36,7 +36,9 @@ SIFIR = '"a11y.relics.zero": "Henüz relic yok, başlamadı"'
 D_L4 = ('src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc\t'
         '"Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, birçok relic tutulmuş."\n')
 D_L4_ONAY = 'src/sk/ekranlar/ilerleme/dil/tr.json:tally.source.relic\t"İLK KAZANILMIŞ RELIC"\n'
-D_SON74 = "# Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).\n"
+D_SON74 = "# onaysiz_369.py ONAY_369_L4 beş satır (unvan_369 U12 ters kural). Blok 369 satırı 0; kalan 73 = Blok 364 cüzdan satırları (dokunulmadı).\n"
+D_KANAL = ('src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel\t"Bu duvardaki her şey odadan gelir: zincirler, yaldızlı '
+           'parçalar, kazanılmış her RELIC, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."\n')
 S = '  "hero.epithet.streak": "ALEVİN KORUYUCUSU",\n'
 C = '  "hero.epithet.collector": "RELIC KORUYUCUSU",\n'
 D_S = 'src/sk/ekranlar/ilerleme/dil/tr.json:hero.epithet.streak\t"ALEVİN KORUYUCUSU"\n'
@@ -87,9 +89,12 @@ M = [
      "Doktrin relikleri düşmez; kazanılır.", "Doktrin hattından relic düşmez; kazanılır.", ("nobet",)),
     ("K25 Tally kanal çapadan sapar «kazanılmış RELIC»", TR, "kazanılmış her RELIC,", "kazanılmış RELIC,",
      ("nobet", "jest_tally")),
-    ("K26 L4 satırı onaysız defterden düşer", DEFTER, D_L4, "", ("nobet", "defter")),
-    ("K27 DÜZELT satırı BEKLENEN_369_L4'ten düşer", KUME,
-     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",\n', "", ("nobet", "defter")),
+    ("K26 onaylı duvar satırı deftere döner (onay 75 ters kural)", DEFTER, D_SON74, D_SON74 + D_L4, ("nobet", "defter")),
+    ("K27 onay 75 satırı ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY)", KUME,
+     '    "src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc",\n', "", ("nobet",)),
+    ("K33 onaylı kanal satırı deftere döner (onay 75 ters kural)", DEFTER, D_SON74, D_SON74 + D_KANAL, ("nobet", "defter")),
+    ("K34 onaylı kanal satırı BEKLENEN'e geri yazılır (defterde yok)", KUME, "BEKLENEN_369_L4 = frozenset()",
+     'BEKLENEN_369_L4 = frozenset({"src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel"})', ("nobet", "defter")),
     # onay 74 §A / §L — ters kural + iki DÜZELT
     ("K29 kanal «her relic» küçük geri döner (onay 74 #3 DÜZELT öncesi; ekranda RELİC)", TR, "kazanılmış her RELIC,",
      "kazanılmış her relic,", ("nobet", "jest_tally")),

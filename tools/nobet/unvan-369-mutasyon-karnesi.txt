@@ -25,11 +25,13 @@
 ✅ K23 ⓘ aynada derece dışı «relik» (envanter) → 🔴 nobet
 ✅ K24 Server ayna dalgası gelir, AYNA_BEKLER istisnası kalır (bayat) → 🔴 nobet
 ✅ K25 Tally kanal çapadan sapar «kazanılmış RELIC» → 🔴 nobet + jest_tally
-✅ K26 L4 satırı onaysız defterden düşer → 🔴 nobet + defter
-✅ K27 DÜZELT satırı BEKLENEN_369_L4'ten düşer → 🔴 nobet + defter
+✅ K26 onaylı duvar satırı deftere döner (onay 75 ters kural) → 🔴 nobet + defter
+✅ K27 onay 75 satırı ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K33 onaylı kanal satırı deftere döner (onay 75 ters kural) → 🔴 nobet + defter
+✅ K34 onaylı kanal satırı BEKLENEN'e geri yazılır (defterde yok) → 🔴 nobet + defter
 ✅ K29 kanal «her relic» küçük geri döner (onay 74 #3 DÜZELT öncesi; ekranda RELİC) → 🔴 nobet + jest_tally
 ✅ K30 duvar «her relic tutulmuş» geri döner (onay 74 #6 DÜZELT öncesi) → 🔴 nobet
 ✅ K31 onaylı L4 satırı deftere döner (onay 74 ters kural) → 🔴 nobet + defter
 ✅ K32 satır ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
 ✅ K28 kontrol: «bir kerelik» relik sayılmaz (söz başı sınırı) — nöbet YEŞİL kalmalı → 🟢 nobet
-✅ MUTASYON 32/32 · dosyalar bayt bayt geri
+✅ MUTASYON 34/34 · dosyalar bayt bayt geri

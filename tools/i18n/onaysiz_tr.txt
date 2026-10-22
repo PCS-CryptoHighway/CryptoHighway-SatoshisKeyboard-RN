@@ -208,5 +208,5 @@ src/sk/cuzdan/dil/tr.json:cuzdan.hareket.kalem.other	"%1$@x %2$@"
 # the-patient-hand) → silindi; onaysiz_369.py ONAY_369_L4 (unvan_369 U12 ters kural). 2 DÜZELT bayt bayt (iOS 9a979aae, cikar.mjs):
 # tally.channel «her RELIC» (satır büyük harf rolüyle çizilir; RN trSoz «relic»i «RELİC» yapardı) · the-long-wall «birçok relic».
 # Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.channel	"Bu duvardaki her şey odadan gelir: zincirler, yaldızlı parçalar, kazanılmış her RELIC, tamamlanmış hatlar. Başka hiçbir şey buraya yazmaz."
-src/sk/ekranlar/ilerleme/dil/tr.json:tally.sigil.the-long-wall.desc	"Altı yüz. Hatlar tamamlanmış, parçalar yaldızlanmış, birçok relic tutulmuş."
+# Onay 75 (DENETIM-TR-ONAY-75-RELIC-2026-10-22 §A, başka göz; KARAR 81 c): 2/2 ONAY (tally.channel · the-long-wall) → silindi;
+# onaysiz_369.py ONAY_369_L4 beş satır (unvan_369 U12 ters kural). Blok 369 satırı 0; kalan 73 = Blok 364 cüzdan satırları (dokunulmadı).
