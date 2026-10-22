@@ -511,8 +511,9 @@ GERCEKLES_IZIN = {
 # E12 bayt bayt çiviler.
 ONAY_334 = {
     (_PIY, "sk.m3.piyasa.board.bos"): "BOŞ · BUGÜN SONUÇLANMIŞ İŞLEM YOK",
+    # RN 402: sefer.empty Server 417 / iOS 415 d3d45916 baytı (KARAR 124, onay 98 ONAY); aynı bayt `soz_402` R1 + R1b.
     ("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty"):
-        "Sefere yollayacak parça yok. Yol yalnız kazandığını alır: LFA'da düşen ya da günlük tablonun ödediği bir parça.",
+        "Sefere yollayacak teçhizat yok. Yol yalnız kazandığını alır: LFA'da düşen ya da tablonun ödediği teçhizat.",
 }
 for (c, k), beklenen in sorted(ONAY_334.items()):
     if tablo.get((c, k)) != beklenen:

@@ -18,6 +18,8 @@
  */
 
 export const USTUNE = {
+  // KAPANDI 10-23 (RN Blok 402), iOS `sk` d3d45916 (415 sefer aynası ← Server 400 25e3e010): sefer `sefer.reject.bought`
+  // «Satın alınmış teçhizat …» (KARAR 120 b A4, onay 90) — iOS aynı bayt, üreteç --dogrula 🟢 — silindi. Bayt `soz_402` R1 + R1b.
   // KAPANDI 10-22 (Birleşim 1022-R), kaynak iOS `sk-birlesim-1022` 71c8b062 (iOS 266 · 319 L1 · L2 · onay 17/40 sk'ye
   // birleşimde): rehber 16 (KARAR 96 feda 8 · KARAR 99 düğme 6 · KARAR 104 a aynı seviye feda 2) · defterler 2
   // (`proving.correction.rate` KARAR 104 a · `dayLedger.day.capFull.hxp` KARAR 110 b + onay 40 A-5) — iOS aynı bayt,

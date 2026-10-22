@@ -30,7 +30,8 @@ def modul():
 
 def kos(kok: pathlib.Path, defter: pathlib.Path) -> tuple[int, str]:
     r = subprocess.run([sys.executable, "-I", str(NOBET)], capture_output=True, text=True,
-                       env={**os.environ, "SK_SOZ402_KOK": str(kok), "SK_SOZ402_DEFTER": str(defter)})
+                       env={**os.environ, "SK_SOZ402_KOK": str(kok), "SK_SOZ402_DEFTER": str(defter),
+                            "SK_SOZ402_SERVER": str(kok.parent / "server")})
     return r.returncode, r.stdout
 
 
@@ -46,6 +47,9 @@ def main() -> int:
         (kok / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(KOK / f, kok / f)
     defter.mkdir()
+    sk = pathlib.Path(os.environ.get("SK_SOZ402_SERVER") or KOK.parent / "Server") / g.SERVER_KAYNAK
+    (tmp / "server" / g.SERVER_KAYNAK).parent.mkdir(parents=True)
+    shutil.copy2(sk, tmp / "server" / g.SERVER_KAYNAK)
     for ad in ("soz402_onaysiz_tr.txt", "soz402_onayli.txt"):
         shutil.copy2(BURASI / ad, defter / ad)
     yedek = {p: p.read_bytes() for p in tmp.rglob("*") if p.is_file()}
@@ -102,8 +106,8 @@ def main() -> int:
         ("M11 R1 ⓘ loadoutTitle eski bayt", lambda: metin(f"{LOC}/tr.json", "🎒 TEÇHİZAT — Eşya Yuvaları", "🎒 LOADOUT — Eşya Yuvaları")),
         ("M12 R4 ControlDeck düz literal", lambda: metin(g.LITERAL[0], "{t('lfa.loadout.title')}", "LOADOUT")),
         ("M13 R4 LoadoutBody düz literal", lambda: metin(g.LITERAL[1], "{t('lfa.loadout.title')}", "LOADOUT")),
-        ("M14 R3 BEKLER_SERVER bayat (Server düzeltmesi indi)", lambda: jdeg(f"{SEF}/tr.json", "sefer.reject.bought",
-         "Satın alınmış teçhizat sefere girmez. Yalnız kazandığın gider.")),
+        ("M14 R1/R3 A4 eski «parça» baytı", lambda: jdeg(f"{SEF}/tr.json", "sefer.reject.bought",
+         "Satın alınmış parça sefere girmez. Yalnız kazandığın gider.")),
         ("M15 R5 ters: iOS-onaylı satır onaysız deftere", lambda: metin("soz402_onaysiz_tr.txt", "# Biçim",
          f"{MAG}/tr.json\tguide.forge.i4\n# Biçim", kok_mu=False)),
         ("M16 R5 ters: iOS'ta eşi olmayan satır onaylıya (yazan çıkardı)", lambda: (
@@ -117,6 +121,11 @@ def main() -> int:
          f"{LOC}/tr.json\tlfa.loadout.title\n{LOC}/tr.json\tlfa.loadout.close\n", kok_mu=False)),
         ("M20 R5 defter dosyası yok (ölçülemedi ≠ temiz)", lambda: (defter / "soz402_onaysiz_tr.txt").unlink()),
         ("M21 V1 ⓘ dizini boş (vakum)", lambda: [p.unlink() for p in (kok / g.BILGI_TR).glob("*.json")]),
+        ("M23 R1b Server baytı RN'den ayrıştı", lambda: metin("../server/" + g.SERVER_KAYNAK,
+         "Satın alınmış teçhizat sefere", "Satın alınan teçhizat sefere")),
+        ("M24 R1b Server kaynağı yok (ölçülemedi ≠ temiz)", lambda: (tmp / "server" / g.SERVER_KAYNAK).unlink()),
+        ("M25 R5 ters: Server-onaylı satır onaysız deftere", lambda: metin("soz402_onaysiz_tr.txt", "# Biçim",
+         f"{SEF}/tr.json\tsefer.reject.bought\n# Biçim", kok_mu=False)),
         ("M22 R1 EN lfa.loadout.title düştü", lambda: jdeg(f"{LOC}/en.json", "lfa.loadout.title", "EQUIPPED")),
     ]
 

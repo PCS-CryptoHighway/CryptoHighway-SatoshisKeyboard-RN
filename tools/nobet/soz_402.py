@@ -19,12 +19,14 @@ SÖZ 402 NÖBETİ — KARAR 120 RN dilimi · DERSLER KARAR 120 a · b · d (+ 57
      "keyboard"; EN'de bozuk "(x +" 0.
   R3 SÖZ — RN TR tabloları + ⓘ TR aynası: «donanım» 0 · «kuşam» 0 · «kuşanım» 0 · EN'i equipment/gear/
      loadout diyen değerde «kurulum» 0 · «Her upgrade» 0 · TR değerde büyük harf LOADOUT/EQUIPMENT/GEAR 0.
-     `sefer.reject.bought` Server'ın satırı (Server 400 düzeltiyor; iOS `BEKLER_SERVER` kalıbı): adıyla
-     bekler; «parça» isabeti biterse istisna bayat → 🔴 sil.
+     Server'ın Sefer satırları iOS 415 (`sk` d3d45916) aynasıyla üretilir: A4 `sefer.reject.bought` (Server
+     400 `satinAlinmisRetTr`, onay 90) · `sefer.empty` TR + EN (Server 417 `bosDurumTr/En`, KARAR 124, onay 98).
+  R1b SERVER — bu satırlar Server `sefer.icerik.ts` alanlarıyla bayt bayt (kök `SK_SOZ402_SERVER` → `../Server`;
+     okunamazsa 🔴 ölçülemedi).
   R4 LİTERAL — `ControlDeck.tsx` · `LoadoutBody.tsx` başlığı `t('lfa.loadout.title')`; JSX'te düz
      `>LOADOUT<` 0.
   R5 DEFTER — 10-22 kuralı: iOS'ta onaylı satırla bayt-eşit RN satırı (`soz402_onayli.txt`) deftere
-     düşmez; iOS'ta eşi olmayan yeni TR satırı `soz402_onaysiz_tr.txt`te (yazan çıkaramaz — KARAR 81 c;
+     düşmez (A4: Server baytı, onay 90 ONAY — aynı kural); iOS'ta eşi olmayan yeni TR satırı `soz402_onaysiz_tr.txt`te (yazan çıkaramaz — KARAR 81 c;
      onay 92 taşır). Ters kural: satır iki defterde birden 🔴 · onaylı satır onaysıza dönerse 🔴 ·
      çapasız defter satırı 🔴 · çapa satırı iki defterde de yoksa 🔴.
   V1 VAKUM — TR değer ≥ 3000 · ⓘ TR yaprak ≥ 1000.
@@ -60,12 +62,25 @@ IOS_TR = {
     # A7: iOS `"EQUIPMENT" = "TEÇHİZAT"` (Blok 382, onay 82) ile bayt-eşit.
     (f"{LOC}/tr.json", "lfa.loadout.title"): "TEÇHİZAT",
 }
+# Server'ın satırları (iOS 415 d3d45916 aynası; Server `sk` a1f56094): A4 400 `satinAlinmisRetTr` (56072f9890fe, onay 90) ·
+# `sefer.empty` 417 `bosDurumTr` (bd509ec9ddc8) / `bosDurumEn` (050ffc249bb3), onay 98 ONAY.
+SERVER_TR = {
+    (f"{SEF}/tr.json", "sefer.reject.bought"): "Satın alınmış teçhizat sefere girmez. Yalnız kazandığın gider.",
+    (f"{SEF}/tr.json", "sefer.empty"): "Sefere yollayacak teçhizat yok. Yol yalnız kazandığını alır: LFA'da düşen ya da tablonun ödediği teçhizat.",
+}
+SERVER_EN = {
+    (f"{SEF}/en.json", "sefer.empty"): "Nothing to send out yet. The road takes only what you won — gear dropped in LFA, or gear the board paid you.",
+}
+# RN anahtarı → Server `sefer.icerik.ts` alanı.
+SERVER_ALAN = {"sefer.reject.bought": ("satinAlinmisRetTr",), "sefer.empty": ("bosDurumTr", "bosDurumEn")}
+SERVER_KAYNAK = "src/features/sefer/sefer.icerik.ts"
 # iOS'ta eşi olmayan RN satırı (ⓘ) — onay 92'ye kadar onaysız.
 RN_TR = {
     (f"{LOC}/tr.json", "lfa.laser.info.loadoutTitle"): "🎒 TEÇHİZAT — Eşya Yuvaları",
     (f"{LOC}/tr.json", "lfa.laser.info.loadoutBody"): "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, TEÇHİZAT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
 }
-TR_CAPA = {**IOS_TR, **RN_TR}
+ONAYLI_TR = {**IOS_TR, **SERVER_TR}
+TR_CAPA = {**ONAYLI_TR, **RN_TR}
 EN_CAPA = {
     (f"{MAG}/en.json", "guide.forge.i4"): "Copy Scrolls replace the sacrifice item: on keyboards and Quantum Reforge Masters at every step; on equipment only on Standard, up to +9 — the Paragon step and above need a real sacrifice.",
     (f"{MAG}/en.json", "subs.basic.fp4"): "3x Copy Scroll (replaces the sacrifice: every step on keyboards, up to +9 on equipment)",
@@ -73,10 +88,9 @@ EN_CAPA = {
     (f"{MAG}/en.json", "subs.basic.fp3"): "3x Boost Scroll (+5% each on equipment, 100% on keyboards)",
     (f"{MAG}/en.json", "purchase.starter.item2"): "3x Boost Scroll (+5% each on equipment, 100% on keyboards)",
     (f"{LOC}/en.json", "lfa.loadout.title"): "LOADOUT",
+    **SERVER_EN,
 }
 MOTOR = ("guide.forge.i4", "subs.basic.fp4", "guide.forge.i3", "subs.basic.fp3", "purchase.starter.item2")
-# Server'ın satırı (Server 400 düzeltiyor, henüz inmedi): istemcide yazılmaz. Server düzeltince isabet biter.
-BEKLER_SERVER = {(f"{SEF}/tr.json", "sefer.reject.bought")}
 
 DISARI = re.compile(r"(^|/)(node_modules|\.git|android|ios|build|coverage|Arsiv|karne|tools|__tests__|__mocks__)(/|$)|\.test\.")
 SOZ = re.compile(r"(?<![\wçğıöşü])(donanım|kuşam|kuşanım)")
@@ -156,6 +170,18 @@ def main() -> int:
         if v != bek:
             bulgu.append(f"R1 EN {g}:{k} «{(v or '—')[:60]}» ≠ «{bek[:60]}»")
 
+    # R1b
+    sk = pathlib.Path(os.environ.get("SK_SOZ402_SERVER") or KOK.parent / "Server") / SERVER_KAYNAK
+    st = sk.read_text(encoding="utf-8") if sk.exists() else ""
+    server_capa = {**SERVER_TR, **SERVER_EN}
+    for (g, k), bek in server_capa.items():
+        alan = next(a for a in SERVER_ALAN[k] if a.endswith("En" if g.endswith("en.json") else "Tr"))
+        sm = re.search(alan + r"""\s*:\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")""", st)
+        if not sm:
+            bulgu.append(f"R1b Server {sk} {alan} okunamadı (ölçülemedi, temiz değil)")
+        elif (sm.group(1) if sm.group(1) is not None else sm.group(2)) != bek:
+            bulgu.append(f"R1b Server {alan} «{(sm.group(1) or sm.group(2))[:60]}» ≠ RN çapası «{bek[:60]}»")
+
     # R2
     mag_tr, mag_en = tablolar.get(f"{MAG}/tr.json", {}), en_cache.setdefault(f"{MAG}/en.json", oku(f"{MAG}/en.json"))
     for k in MOTOR:
@@ -168,13 +194,9 @@ def main() -> int:
             bulgu.append(f"R2 EN {k} bozuk «(x +»")
 
     # R3
-    gorulen = set()
     for g, t in tablolar.items():
         en_t = en_cache.setdefault(g[: -len("tr.json")] + "en.json", oku(g[: -len("tr.json")] + "en.json"))
         for k, v in t.items():
-            if (g, k) in BEKLER_SERVER:
-                gorulen.add((g, k))
-                continue
             kv = kucuk(v)
             if SOZ.search(kv):
                 bulgu.append(f"R3 {g}:{k} «{SOZ.search(kv).group(1)}» → «{v[:70]}» (KARAR 120 b: teçhizat)")
@@ -185,12 +207,9 @@ def main() -> int:
             m = EN_GORUNUR.search(v)
             if m:
                 bulgu.append(f"R3 {g}:{k} TR'de İngilizce «{m.group(1)}» görünür → «{v[:70]}» (KARAR 120 b: TEÇHİZAT)")
-    for g, k in sorted(BEKLER_SERVER):
-        v = tablolar.get(g, {}).get(k)
-        if v is None:
-            bulgu.append(f"R3 BEKLER_SERVER {k} {g}'de yok — istisna bayat, sil")
-        elif "parça" not in kucuk(v):
-            bulgu.append(f"R3 BEKLER_SERVER {k}: Server düzeltmesi indi («{v[:50]}») — istisnayı sil, çapaya al")
+    for k in SERVER_ALAN:
+        if "parça" in kucuk(tablolar.get(f"{SEF}/tr.json", {}).get(k, "")):
+            bulgu.append(f"R3 {k} «parça» (Server «teçhizat»)")
     bilgi = 0
     for f in sorted((KOK / BILGI_TR).glob("*.json")):
         for yol, v in yapraklar(json.loads(f.read_text(encoding="utf-8"))):
@@ -216,8 +235,8 @@ def main() -> int:
     onayli = defter_oku("soz402_onayli.txt", bulgu)
     for a in sorted(onaysiz & onayli):
         bulgu.append(f"R5 {a[1]} hem onaysız hem onaylı — ters kural")
-    for a in sorted(onaysiz & set(IOS_TR)):
-        bulgu.append(f"R5 {a[1]} iOS'ta onaylı bayt-eşit satır onaysız deftere düştü — ters kural (10-22)")
+    for a in sorted(onaysiz & set(ONAYLI_TR)):
+        bulgu.append(f"R5 {a[1]} iOS/Server'da onaylı bayt-eşit satır onaysız deftere düştü — ters kural (10-22)")
     for a in sorted(onayli & set(RN_TR)):
         bulgu.append(f"R5 {a[1]} iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 92)")
     for a in sorted((onaysiz | onayli) - set(TR_CAPA)):
@@ -230,7 +249,7 @@ def main() -> int:
         bulgu.append(f"V1 VAKUM TR değer {tr_sayi} (≥3000) · ⓘ TR yaprak {bilgi} (≥1000)")
 
     ozet = (f"TR tablo {len(tablolar)} · TR değer {tr_sayi} · ⓘ yaprak {bilgi} · çapa TR {len(TR_CAPA)} + EN {len(EN_CAPA)} · "
-            f"Server bekler {len(gorulen)} · onaylı {len(onayli)} · onaysız {len(onaysiz)}")
+            f"Server {len(SERVER_TR)} · onaylı {len(onayli)} · onaysız {len(onaysiz)}")
     if bulgu:
         for b in bulgu:
             print("🔴", b)
