@@ -6,6 +6,7 @@
 - **`origin/sk` cd2c6275 `--no-ff`** (b50b7f30): çakışma 0. Aynalar `bilgi-ayna.mjs` + terminal `ayna.mjs` kökler iOS `IOS-ek-391` 8bdb0d80 · Server `Server-ek-391` 9a72ae9d → içerik aynı, yalnız terminal manifest ref'i (48bf23d1).
 - **Kanıt:** filo **🟢 66 · 🔴 0** · 🟠 2 borç (sanal_dolar · eslint 59/226, tavanında) · ⚪ 3 ortam (ad listesi · openapi · web kökü) · `tsc_nobet` 🟢 · jest **3316/3325, kırık 0** (9 atlanan) · env `scratchpad/env391b.sh`.
 - **İniş:** Server 391 + iOS 391 `sk`ye indikten sonra `--no-ff`; aynalar ana `IOS`/`Server` köküyle yeniden üretilir (beklenen fark: yalnız manifest ref'i).
+- **10-23 iniş hazırlığı:** iOS 391 `sk` 05d9b24c · Server 3db04970 indi → `origin/sk` 6d575d49 (RN 399) `--no-ff` (fc1c27c9; çakışma yalnız DURUM, iki bölüm kaldı) · aynalar ana `IOS` 05d9b24c / `Server` 3db04970 köküyle: içerik aynı, terminal manifest ref'i (12d29d84) · filo **🟢 66 · 🔴 0** (🟠 2 · ⚪ 3 aynı) · tsc 0 · jest **3317/3326, kırık 0** · env `scratchpad/env391c.sh`.
 
 ## 2026-10-23 · RN Blok 399 — `truemind_ekipman` mutasyon borcu (`sk-rn-mut-399` ← `origin/sk` cd2c6275; orkestra local_571a6c0f) · Opus 5.5 · High · **ürün kodu DEĞİŞMEDİ** · **`sk` ff orkestrada**
 - Taban ölçüldü: **31/34 · geçersiz 2** (389 raporu 29/34 eski tabandı) — K30 YAŞADI · K31 tsc derlemedi · K32 ÇAPA YOK.
