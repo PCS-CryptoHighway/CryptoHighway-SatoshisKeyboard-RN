@@ -1,0 +1,345 @@
+[
+ {
+  "dosya": "src/sk/ekranlar/ilerleme/dil/tr.json",
+  "anahtar": "ach.forge_paragon.desc",
+  "eski": "Bir eşyayı Paragon tier'a çıkar.",
+  "yeni": "Bir eşyayı Paragon kademesine çıkar.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/ekranlar/ilerleme/dil/tr.json",
+  "anahtar": "ach.forge_ancient.desc",
+  "eski": "Bir eşyayı Ancient tier'a çıkar.",
+  "yeni": "Bir eşyayı Ancient kademesine çıkar.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.err.one",
+  "eski": "Tier'ın güvende — hiçbir şey harcanmadı. Birazdan tekrar dene.",
+  "yeni": "Kademen güvende — hiçbir şey harcanmadı. Birazdan tekrar dene.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.err.many",
+  "eski": "Tier'ların güvende — hiçbir şey harcanmadı. Birazdan tekrar dene.",
+  "yeni": "Kademelerin güvende — hiçbir şey harcanmadı. Birazdan tekrar dene.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.none.many",
+  "eski": "Bu turda hiçbir tier alınmadı. Tier'ların güvende — yol tazeleniyor.",
+  "yeni": "Bu turda hiçbir kademe alınmadı. Kademelerin güvende — yol tazeleniyor.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/piyasa/dil/tr.json",
+  "anahtar": "sk.m3.piyasa.benimkiler",
+  "eski": "TOKENLERİN",
+  "yeni": "ÇANTANDAKİ TOKEN",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/piyasa/dil/tr.json",
+  "anahtar": "sk.m3.piyasa.form.sanal",
+  "eski": "SANAL TOKENLER",
+  "yeni": "SANAL TOKEN",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/piyasa/dil/tr.json",
+  "anahtar": "sk.m3.piyasa.hata.short",
+  "eski": "SHORT YOK · BU TOKENİ ÖDÜNÇ VEREN YOK",
+  "yeni": "SHORT YOK · BU TOKEN İÇİN ÖDÜNÇ VEREN YOK",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/ekran/dil/tr.json",
+  "anahtar": "sk.terminal.pil.coins",
+  "eski": "COIN'LER",
+  "yeni": "COINS",
+  "kaynak": "tc-ozelad"
+ },
+ {
+  "dosya": "src/sk/terminal/dil/tr.json",
+  "anahtar": "sk.terminal.pil.coins",
+  "eski": "COIN'LER",
+  "yeni": "COINS",
+  "kaynak": "tc-ozelad"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/arcade.icerik.tr.json",
+  "anahtar": "sayfalar.arcade.stocks.nedir",
+  "eski": "Oyunda yok: Arcade'de hisse havuzu yok; yalnız oyunun canlı fiyat referansı olarak gösterdiği coin'ler listelenir.",
+  "yeni": "Oyunda yok: Arcade'de hisse havuzu yok; yalnız oyunun canlı fiyat referansı olarak gösterdiği coin listelenir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/arcade.icerik.tr.json",
+  "anahtar": "sayfalar.arcade.stocks.nasil[0]",
+  "eski": "Listedeki coin'ler BTC, ETH, SOL, JUP ve PAXG.",
+  "yeni": "Listede beş coin var: BTC, ETH, SOL, JUP ve PAXG.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/arcade.icerik.tr.json",
+  "anahtar": "sayfalar.arcade.thin.prototip",
+  "eski": "Bu havuzlar henüz oyunda değil: KEYS ve H2O'nun canlı fiyatı yok ve Arcade yalnız oyunun canlı fiyat referansı olarak ilan ettiği coin'leri listeler.",
+  "yeni": "Bu havuzlar henüz oyunda değil: KEYS ve H2O'nun canlı fiyatı yok ve Arcade yalnız oyunun canlı fiyat referansı olarak ilan ettiği coin listesini gösterir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/bar.icerik.tr.json",
+  "anahtar": "sayfalar.bar.h2o.prototip",
+  "eski": "Oyun sunucusunda yüzde birlerle tutulan, iki ondalıkla gösterilen oyun içi bir bakiye, örneğin 1,25 H2O: başlangıç paketi 40 H2O ekler; günlük kesim, ödüllü reklam ve App Store satın almaları ekler; Scroll ve kozmetik paketleri harcar, H2O ile açılan paket H2O ile geri satılır. Hesabında kalır: öteki oyunculara ya da Item Terminal'de satılamaz. Solana token'ı henüz oyunda değil.",
+  "yeni": "Oyun sunucusunda yüzde birlerle tutulan, iki ondalıkla gösterilen oyun içi bir bakiye, örneğin 1,25 H2O: başlangıç paketi 40 H2O ekler; günlük kesim, ödüllü reklam ve App Store satın almaları ekler; Scroll ve kozmetik paketleri harcar, H2O ile açılan paket H2O ile geri satılır. Hesabında kalır: öteki oyunculara ya da Item Terminal'de satılamaz. Solana token sürümü henüz oyunda değil.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/kabuk.icerik.tr.json",
+  "anahtar": "sayfalar.pro.market.nedir",
+  "eski": "Pro'nun şu an işlem yaptığı piyasa: seçtiğin coinin piyasaları arasından.",
+  "yeni": "Pro'nun şu an işlem yaptığı piyasa: seçtiğin coin piyasaları arasından.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/kabuk.icerik.tr.json",
+  "anahtar": "sayfalar.pro.market.nasil[0]",
+  "eski": "Coin'i değiştirmek için Pro'ya yeniden bas (BTC, ETH, SOL); pil o coinin piyasalarını sıralar: BTC, ETH · PAXG ya da SOL · KEY.",
+  "yeni": "Coin seçimini değiştirmek için Pro'ya yeniden bas (BTC, ETH, SOL); pil o coin piyasalarını sıralar: BTC, ETH · PAXG ya da SOL · KEY.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/kabuk.icerik.tr.json",
+  "anahtar": "sayfalar.pro.market.dengeler[1]",
+  "eski": "Yalnız bulunduğun coinin piyasaları görünür; pil kısa kalır.",
+  "yeni": "Yalnız bulunduğun coin piyasaları görünür; pil kısa kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.page.nasil[4]",
+  "eski": "Lansman ücreti: 20 gold (oyun içi değer). Gerçek tokenların ve oyunun tokenlarının ticker'ları alınmıştır.",
+  "yeni": "Lansman ücreti: 20 gold (oyun içi değer). Gerçek token ve oyun token ticker'ları alınmıştır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.page.prototip",
+  "eski": "Oyun sunucusu, yalnız gerçek oyuncular: senin yerine kimse piyasaya sürmez, kimse almaz. 6 saat işlem görmeyen tokenın süresi dolar: yeni alım yok, geri satış açık.",
+  "yeni": "Oyun sunucusu, yalnız gerçek oyuncular: senin yerine kimse piyasaya sürmez, kimse almaz. 6 saat işlem görmeyen token için süre dolar: yeni alım yok, geri satış açık.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.feed.nedir",
+  "eski": "Son 90 dakikada piyasaya sürülen sanal tokenlar, en yenisi başta. Kendi lansmanların listede kalır.",
+  "yeni": "Son 90 dakikada piyasaya sürülen her sanal token, en yenisi başta. Kendi lansmanların listede kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.bags.baslik",
+  "eski": "Tokenların",
+  "yeni": "Çantandaki token",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.bags.nedir",
+  "eski": "Piyasaya sürdüğün ya da aldığın sanal tokenlar ve şimdi satsan ne getirecekleri.",
+  "yeni": "Piyasaya sürdüğün ya da aldığın her sanal token ve şimdi satsan ne getireceği.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.bags.nasil[2]",
+  "eski": "Dev alımınla aldığın lansman çantan, sonradan aldığın tokenlardan ayrı tutulur.",
+  "yeni": "Dev alımınla aldığın lansman çantan, sonradan aldığın token miktarından ayrı tutulur.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.curve.dengeler[0]",
+  "eski": "İlk alıcılar en ucuz tokenları alır; sniper'lar tam bunun içindir.",
+  "yeni": "İlk alıcılar en ucuz fiyattan token alır; sniper'lar tam bunun içindir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.fees.nedir",
+  "eski": "Her işlem ücretinin yarısı tokenın yaratıcısına gider.",
+  "yeni": "Her işlem ücretinin yarısı token yaratıcısına gider.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/launch.icerik.tr.json",
+  "anahtar": "sayfalar.launch.rug.prototip",
+  "eski": "Oyun sunucusu: rug, gerçek bir yaratıcının gerçek bir olayıdır; hakkında hiçbir şey varsayılmaz. RUG etiketi işlemde ve tokendadır.",
+  "yeni": "Oyun sunucusu: rug, gerçek bir yaratıcının gerçek bir olayıdır; hakkında hiçbir şey varsayılmaz. RUG etiketi hem işlemde hem token üzerinde durur.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.page.nedir",
+  "eski": "İki parçalı bir Fun modülü: tuşlarda bir refleks oyunu ve tek bir coin'de odak seansı.",
+  "yeni": "İki parçalı bir Fun modülü: tuşlarda bir refleks oyunu ve tek bir coin üzerinde odak seansı.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.page.nasil[1]",
+  "eski": "Odak: tek bir coin'e kilitli, süreli ve yoğun bir işlem seansı.",
+  "yeni": "Odak: tek bir coin için kilitli, süreli ve yoğun bir işlem seansı.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.focus.nedir",
+  "eski": "Tek bir coin'e kilitli süreli seans.",
+  "yeni": "Tek bir coin için kilitli süreli seans.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.page.nedir",
+  "eski": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal tokenları alıp sattığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+  "yeni": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal token ile alım satım yaptığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.page.nasil[0]",
+  "eski": "Enstrümanlar bu oyunda gerçek oyuncuların piyasaya sürdüğü sanal tokenlardır; burada başka hiçbir şey işlem görmez.",
+  "yeni": "Bu oyunda enstrüman, gerçek oyuncuların piyasaya sürdüğü sanal token demektir; burada başka hiçbir şey işlem görmez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.copies.nedir",
+  "eski": "Manipülasyon modunda işlem gören şey: gerçek oyuncuların piyasaya sürdüğü sanal tokenlar. gold, H2O, KEYS ya da klavyelerin sanal kopyası yok.",
+  "yeni": "Manipülasyon modunda işlem gören şey: gerçek oyuncuların piyasaya sürdüğü sanal token. gold, H2O, KEYS ya da klavyelerin sanal kopyası yok.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.copies.nasil[1]",
+  "eski": "Lansman tokenı almak KEYS'ine, gold'una, H2O'na ya da klavyelerine dokunmaz.",
+  "yeni": "Lansman token alımı KEYS'ine, gold'una, H2O'na ya da klavyelerine dokunmaz.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.copies.nasil[2]",
+  "eski": "Bir tokenın fiyatı bonding curve'ünden ve gerçek oyuncuların limit emirlerinden gelir, başka hiçbir şeyden değil.",
+  "yeni": "Token fiyatı bonding curve'ünden ve gerçek oyuncuların limit emirlerinden gelir, başka hiçbir şeyden değil.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.copies.nasil[3]",
+  "eski": "Süresi dolan tokenlar (6 saat işlemsiz) enstrüman listesinden çıkar; rug'lanan ve mezun olanlar kalır.",
+  "yeni": "Süresi dolan token (6 saat işlemsiz) enstrüman listesinden çıkar; rug'lanan ve mezun olan kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.copies.dengeler[0]",
+  "eski": "Sığ bir tokenın fiyatı tek gerçek emirle çok oynayabilir.",
+  "yeni": "Sığ bir token fiyatı tek gerçek emirle çok oynayabilir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.market.nasil[0]",
+  "eski": "Günlük yeniden açılış ve sıfırlama yok: bir tokenın eğrisi ve defteri son gerçek işlemden devam eder.",
+  "yeni": "Günlük yeniden açılış ve sıfırlama yok: token eğrisi ve defteri son gerçek işlemden devam eder.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.book.nasil[0]",
+  "eski": "AL emri fiyat × büyüklük sanal doları rezerve eder; SAT emri tokenları çantandan ayırır.",
+  "yeni": "AL emri fiyat × büyüklük sanal doları rezerve eder; SAT emri token miktarını çantandan ayırır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.book.nasil[2]",
+  "eski": "Dolmayan kısım iptal edene dek defterde bekler; iptal rezervi ya da tokenları geri verir.",
+  "yeni": "Dolmayan kısım iptal edene dek defterde bekler; iptal rezervi ya da token miktarını geri verir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.position.nedir",
+  "eski": "Bir lansman tokenında long pozisyon: teminatın eğriden token alır, kapatana dek çantandan ayrı tutulur.",
+  "yeni": "Lansman token üzerinde long pozisyon: teminatın eğriden token alır, kapatana dek çantandan ayrı tutulur.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.position.prototip",
+  "eski": "Oyun sunucusu: likidasyon o tokendaki her gerçek işlemde denetlenir, zamanlayıcıyla değil; kimse işlem yapmazken hiçbir şey oynamaz.",
+  "yeni": "Oyun sunucusu: likidasyon o token üzerindeki her gerçek işlemde denetlenir, zamanlayıcıyla değil; kimse işlem yapmazken hiçbir şey oynamaz.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.whale.nedir",
+  "eski": "Bir tokendaki son 30 dakikanın en büyük gerçek işlemleri.",
+  "yeni": "Bir token üzerinde son 30 dakikanın en büyük gerçek işlemleri.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/manip.icerik.tr.json",
+  "anahtar": "sayfalar.manip.board.nasil[0]",
+  "eski": "Kapanan pozisyonları, likidasyonları, eğride ya da defterde satılan tokenları ve alınan yaratıcı ücretlerini sayar.",
+  "yeni": "Kapanan pozisyonları, likidasyonları, eğride ya da defterde satılan token miktarını ve alınan yaratıcı ücretlerini sayar.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json",
+  "anahtar": "sayfalar.terminal.markets.nasil[0]",
+  "eski": "Fun'da likidite tabanı var: belli hacim ve havuz derinliğinin altındaki tokenlar işlem göremez.",
+  "yeni": "Fun'da likidite tabanı var: belli hacim ve havuz derinliğinin altında kalan token işlem göremez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/terminal/bilgi/icerik-tr/token.icerik.tr.json",
+  "anahtar": "sayfalar.token.card.nasil[2]",
+  "eski": "Yalnızca bilgi: piyasaları süzmez. Oynarken dolandırıcı tokenları tanımayı öğrenirsin.",
+  "yeni": "Yalnızca bilgi: piyasaları süzmez. Oynarken dolandırıcı token tanımayı öğrenirsin.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/vote.icerik.tr.json",
+  "anahtar": "sayfalar.vote.markets.nasil[1]",
+  "eski": "Organik skor, swap yönlendiricisinin bot ve kopya işlemlerini süzen 0–100 skorudur; botla şişirilmiş tokenları dışarıda tutar.",
+  "yeni": "Organik skor, swap yönlendiricisinin bot ve kopya işlemlerini süzen 0–100 skorudur; botla şişirilmiş token dışarıda kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/localization/locales/tr.json",
+  "anahtar": "registration.final.footer",
+  "eski": "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız.",
+  "yeni": "Başla tuşuna basarak; CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsınız.",
+  "kaynak": "k91"
+ },
+ {
+  "dosya": "src/localization/locales/tr.json",
+  "anahtar": "lfa.laser.info.upgradeBody",
+  "eski": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+  "yeni": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+  "kaynak": "k59c"
+ },
+ {
+  "dosya": "src/sk/ekranlar/ayarlar/dil/tr.json",
+  "anahtar": "settings.notif.streakReminderHint",
+  "eski": "Her Omegatsu'dan 22 sa sonra — \"streak'in risk altında\"",
+  "yeni": "Her Omegatsu'dan 22 sa sonra — \"Streak'in risk altında\"",
+  "kaynak": "k60"
+ }
+]
