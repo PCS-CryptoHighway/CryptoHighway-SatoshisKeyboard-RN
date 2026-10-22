@@ -13,6 +13,9 @@
  *   ['user-item-by-code', uid]  → GOLD, H2O ve her seviye (useUserItem)
  *   ['user-items', uid]         → envanter listesi (paket/forge kalemleri)
  *
+ * Sebep `trial` (Blok 268): deneme başladı ya da EMBER — üst çubuğun deneme çipi
+ * `['sk-path', uid]` (`sk/deneme/useDenemeYolu.ts`) de bayatlar; `/sk/path` hemen okunur.
+ *
  * iOS 09-30 itibarıyla `sk:wallet`i henüz işlemiyor (origin/sk grep 0);
  * emsal aynı sunucu kalıbındaki `clash:changed` işleyicisidir.
  */
@@ -46,6 +49,13 @@ export const cuzdanSorgulari = (uid: string): (readonly unknown[])[] => [
   ['user-items', uid],
 ];
 
+/** `/sk/path` sorgu anahtarının ön eki (`DENEME_YOL_ANAHTARI` ile aynı; nöbet G6 eşler). */
+export const DENEME_YOL_ONEKI = 'sk-path';
+
+/** Sebebe göre bayatlatılan anahtarlar: her sebepte cüzdan; `trial`de ek olarak `/sk/path`. */
+export const durtuSorgulari = (uid: string, sebep: unknown): (readonly unknown[])[] =>
+  sebep === 'trial' ? [...cuzdanSorgulari(uid), [DENEME_YOL_ONEKI, uid]] : cuzdanSorgulari(uid);
+
 /**
  * `sk:wallet` ise bakiyeyi REST'ten yeniden okutur ve `true` döner.
  * Oturum yoksa (uid yok) hiçbir şey yapmaz: dürtü zaten kişiye özeldir.
@@ -57,6 +67,7 @@ export const cuzdanDurtusunuIsle = (
 ): boolean => {
   if (mesaj.type !== 'sk:wallet') return false;
   if (!uid) return true;
-  cuzdanSorgulari(uid).forEach(queryKey => sorgular.invalidateQueries({ queryKey }));
+  const sebep = (mesaj.payload as { reason?: unknown } | undefined)?.reason;
+  durtuSorgulari(uid, sebep).forEach(queryKey => sorgular.invalidateQueries({ queryKey }));
   return true;
 };

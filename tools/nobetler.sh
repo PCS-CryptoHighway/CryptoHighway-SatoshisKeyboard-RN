@@ -81,6 +81,7 @@ NOBETLER=(
   "tools/nobet/cuzdan_gecmisi.py"
   "tools/nobet/laser_etki.py"
   "tools/nobet/laser_hasat.py"
+  "tools/nobet/deneme_vektor.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"

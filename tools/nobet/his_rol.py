@@ -169,6 +169,11 @@ ONAYLI = {
     "src/sk/uyanis/ekran/Strike.tsx": 1,              # rövanş (SKUyanisStrikeSahnesi haptic(.medium))
     "src/sk/ekranlar/magaza/AbonelikDurumuEkrani.tsx": 2,  # yönet · planlar (.action, .medium)
     "src/screens/CreateOrderScreen/components/SideToggle.tsx": 2,  # yön seçimi (LongShortSheet .medium)
+    # Blok 279 (T6): deneme sinemasının birincil düğmesi (Equip it · Go to Quantum Reforge) — iOS T5
+    # `SKDenemeToreni.swift` `SKDenemeDugmesi` `SFXManager.shared.haptic(birincil ? .medium : .light)`
+    # (IOS-deneme-269 d673827d). K kaynağı 7ffed752'de yok (T5 sk'ye inmedi): eşleme jest
+    # `src/sk/deneme/__tests__/toren.test.tsx` "his" testinde iOS T5 kaynağından okunur.
+    "src/sk/deneme/SkDenemeToreni.tsx": 1,
 }
 # Tür tanımları (çağrı değil) envantere girmez.
 TANIM = re.compile(r"(\|\s*'medium'|'medium'\s*\||medium: 'impactMedium')")
@@ -448,6 +453,7 @@ TUM = {
     "src/sk/terminal/bilesen/SkAksiyonTusu.tsx": {"medium": 1},
     "src/sk/terminal/bilesen/SkTerminalBilgi.tsx": {"light": 1},
     "src/sk/terminal/bilesen/temel.tsx": {"light": 1},
+    "src/sk/deneme/SkDenemeToreni.tsx": {"light": 1, "medium": 1},  # Blok 279: birincil medium · ikincil light (iOS T5 SKDenemeDugmesi)
     "src/sk/uyanis/ekran/Arcade.tsx": {"light": 1},
     "src/sk/uyanis/ekran/Baglanti.tsx": {"light": 1, "medium": 2},
     "src/sk/uyanis/ekran/Strike.tsx": {"light": 1, "medium": 1},

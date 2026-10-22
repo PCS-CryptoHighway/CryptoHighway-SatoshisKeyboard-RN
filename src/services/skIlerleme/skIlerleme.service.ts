@@ -20,6 +20,10 @@
  * `hazir`. Veri yokken sayı yok. Yollar `apiClient.<m>('/sabit')` biçiminde: REST sözleşme
  * nöbeti (`src/services/__contract__`) onları kaynaktan okur.
  *
+ * 3. dilim (Blok 268 · T4; Server `deneme.service.ts` `DenemeDurumu` @02904ccb), add-only:
+ *   /sk/path `trial: DenemeDurumu | null` — sunucunun 30 dk denemesi (null = başlamadı ya da
+ *   `SK_TRIAL_ENABLED` kapalı; alan yok = eski sunucu). Bozuk → yanıtın tamamı okunamadı.
+ *
  * ⚠ OKUNAMADI ≠ BOŞ: zorunlu alan eksikse yanıtın TAMAMI okunamadı (`offline`); boş liste
  *   ya da sıfır seri UYDURULMAZ.
  */
@@ -57,6 +61,39 @@ export type YolAdimi = {
   current: boolean;
   replay: string | null;
 };
+export type DenemeKademesi = { tier: string; plus: number; atMs: number };
+/** Server `SkKeyboardDTO` — deneme çipinin okuduğu alanlar zorunlu, gerisi olduğu gibi taşınır. */
+export type DenemeKlavyesi = {
+  id: string;
+  tier: string;
+  plus: number;
+  name: string;
+  serial: number;
+  equipped: boolean;
+  trialEndsAt: string | null;
+  status: string;
+  [alan: string]: unknown;
+};
+/** Server `DenemeDurumu` (deneme.service.ts:187-198). */
+export type DenemeDurumu = {
+  startedAt: string;
+  endsAt: string;
+  remainingMs: number;
+  ending: boolean;
+  ended: boolean;
+  unlocked: DenemeKademesi[];
+  next: DenemeKademesi | null;
+  /** Hâlâ elde olan deneme klavyeleri (ilk 30 dk ya da replay), seri sırası. */
+  keyboards: DenemeKlavyesi[];
+  replay: { allowedToday: boolean; tier: string | null; tiers: string[] };
+};
+/** Sözleşme nöbeti (S): Server `DenemeDurumu` alanlarıyla birebir. */
+export const DENEME_ALANLARI = [
+  'startedAt', 'endsAt', 'remainingMs', 'ending', 'ended', 'unlocked', 'next', 'keyboards', 'replay',
+] as const;
+/** Okunan klavye alanları — hepsi Server `SkKeyboardDTO`da (S). */
+export const DENEME_KLAVYE_ALANLARI = ['id', 'tier', 'plus', 'name', 'serial', 'equipped', 'trialEndsAt', 'status'] as const;
+
 export type YolDurumu = {
   /** Pencere (D7): bitmemişlerden en çok üçü — üst çubuk çipi bunu okur. */
   steps: YolAdimi[];
@@ -65,6 +102,8 @@ export type YolDurumu = {
   progress: { done: number; total: number };
   /** THE FIRST WEEK — dört satır. Eski sunucuda yok. */
   week?: HaftaSatiri[];
+  /** Sunucu denemesi (Blok 268). null = başlamadı / bayrak kapalı; alan yok = eski sunucu. */
+  trial?: DenemeDurumu | null;
   serverNow: string;
 };
 
@@ -153,6 +192,38 @@ const adimCoz = (v: unknown): YolAdimi | undefined => {
   return { id: v.id, title: v.title, body: v.body, route, done: v.done, current: v.current, replay };
 };
 
+const kademeCoz = (v: unknown): DenemeKademesi | undefined =>
+  nesne(v) && metin(v.tier) && sayi(v.plus) && sayi(v.atMs) ? { tier: v.tier, plus: v.plus, atMs: v.atMs } : undefined;
+
+const denemeKlavyesiCoz = (v: unknown): DenemeKlavyesi | undefined => {
+  if (!nesne(v) || !metin(v.id) || !metin(v.tier) || !sayi(v.plus) || !metin(v.name)) return undefined;
+  if (!sayi(v.serial) || !mantik(v.equipped) || !metinYaDaNull(v.trialEndsAt) || !metin(v.status)) return undefined;
+  return { ...v } as DenemeKlavyesi;
+};
+
+/** `trial` nesnesi; herhangi bir alan bozuksa `undefined` (çağıran yanıtın tamamını okunamadı sayar). */
+export const denemeCoz = (v: unknown): DenemeDurumu | undefined => {
+  if (!nesne(v) || !metin(v.startedAt) || !metin(v.endsAt) || !sayi(v.remainingMs)) return undefined;
+  if (!mantik(v.ending) || !mantik(v.ended) || !nesne(v.replay)) return undefined;
+  const unlocked = dizi(v.unlocked, kademeCoz);
+  const next = v.next === null ? null : kademeCoz(v.next);
+  const keyboards = dizi(v.keyboards, denemeKlavyesiCoz);
+  const { allowedToday, tier } = v.replay;
+  const tiers = dizi(v.replay.tiers, x => (metin(x) ? x : undefined));
+  if (!unlocked || next === undefined || !keyboards || !tiers || !mantik(allowedToday) || !metinYaDaNull(tier)) return undefined;
+  return {
+    startedAt: v.startedAt,
+    endsAt: v.endsAt,
+    remainingMs: v.remainingMs,
+    ending: v.ending,
+    ended: v.ended,
+    unlocked,
+    next,
+    keyboards,
+    replay: { allowedToday, tier, tiers },
+  };
+};
+
 export const yolDurumuCoz = (v: unknown): YolDurumu | undefined => {
   if (!nesne(v) || !metin(v.serverNow) || !nesne(v.progress)) return undefined;
   const { done, total } = v.progress;
@@ -160,10 +231,12 @@ export const yolDurumuCoz = (v: unknown): YolDurumu | undefined => {
   const steps = dizi(v.steps, adimCoz);
   const all = opsiyonel(v.all, x => dizi(x, adimCoz));
   const week = opsiyonel(v.week, x => dizi(x, haftaCoz));
-  if (!steps || all === BOZUK || week === BOZUK) return undefined;
+  const trial = opsiyonel(v.trial, x => (x === null ? { d: null } : (d => (d ? { d } : undefined))(denemeCoz(x))));
+  if (!steps || all === BOZUK || week === BOZUK || trial === BOZUK) return undefined;
   const y: YolDurumu = { steps, progress: { done, total }, serverNow: v.serverNow };
   if (all) y.all = all;
   if (week) y.week = week;
+  if (trial) y.trial = trial.d;
   return y;
 };
 

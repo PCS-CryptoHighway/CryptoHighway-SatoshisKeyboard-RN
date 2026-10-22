@@ -18,6 +18,7 @@
  */
 import { useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useDenemeYolu, type DenemeYolKaynagi } from '../deneme/useDenemeYolu';
 import { useProfile, useWallet } from '../../hook/profile/profile.hook';
 import { useUserItem } from '../../hook/inventory/inventory.hook';
 import { useUnreadCount } from '../../hook/notification.hook';
@@ -41,6 +42,8 @@ export type SkUstBarOzeti = {
   okunmamis: number;
   bagli: boolean;
   cevrimici: number;
+  /** Blok 268: `/sk/path` (deneme çipi). Yoksa (eski taklit, okunmadı) çip GUIDE. */
+  deneme?: DenemeYolKaynagi;
 };
 
 /** Gold adedi (en çok 2 hane, gruplu); ayraç oyuncunun dili (KARAR 52 i): EN `12,500` · TR `12.500`. Okunamazsa `-`. */
@@ -122,6 +125,7 @@ export const useUstBarOzeti = (): SkUstBarOzeti => {
     enabled: !!uid,
     staleTime: SK_CUZDAN_TAZELIK,
   });
+  const deneme = useDenemeYolu(uid);
   const dil = seciliParaDili();
   return useMemo(
     () => ({
@@ -133,8 +137,9 @@ export const useUstBarOzeti = (): SkUstBarOzeti => {
       okunmamis: okunmamis?.count ?? 0,
       bagli: !!isConnected,
       cevrimici: onlineCount ?? 0,
+      deneme,
     }),
-    [profil?.avatarUrl, cuzdan, gold, skCuzdan, ilerleme, okunmamis?.count, isConnected, onlineCount, dil],
+    [profil?.avatarUrl, cuzdan, gold, skCuzdan, ilerleme, okunmamis?.count, isConnected, onlineCount, dil, deneme],
   );
 };
 

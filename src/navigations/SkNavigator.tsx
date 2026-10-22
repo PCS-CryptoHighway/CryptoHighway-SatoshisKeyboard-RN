@@ -55,6 +55,7 @@ import { uyanisProbuKabukta } from '../sk/uyanis/esik/probe';
 import { SkKabuk } from '../sk/kabuk/SkKabuk';
 import { SkAltNavigator, KAPSUL, dunyaRotasi } from '../sk/kabuk/SkAltNavigator';
 import { SkCekmece } from '../sk/kabuk/SkCekmece';
+import { SkDenemeToreni } from '../sk/deneme/SkDenemeToreni';
 import { SkBosKokEkrani } from '../sk/kabuk/SkBosKok';
 import { BOS_KOK_ROTASI, SK_KOK_ROTASI, grupEkranlari, type SkChRotasi } from '../sk/ekranlar/kayit';
 import { useSkDurum } from '../sk/kabuk/durum';
@@ -171,6 +172,9 @@ export default function SkNavigator() {
       <SkCekmece />
       {/* Unity katmanı Classic kökündeki gibi (eksiltme yok): MineRift · MergeFall. */}
       <UnityGameLayer />
+      {/* SK kökünün tören katmanı (iOS `SKKokKatmani` sırası: kesim · DENEME · piyasa şovu · Omegatsu;
+          RN SK kökünde öteki üç yuva yok). Blok 279 · T6. */}
+      <SkDenemeToreni />
     </View>
   );
 }

@@ -21,6 +21,7 @@ import { useUstBarOzeti, type SkUstBarOzeti } from './ustBarOzeti';
 import { yolYurut } from './yol';
 import { SifirYasasi } from '../sifir/sifir';
 import { ZeroLaw } from '../ekranlar/ilerleme/kurallar';
+import { SkRehberCipi } from '../deneme/SkRehberCipi';
 import type { SkDunyaAdi } from './sozlesme';
 
 export const UST_BAR_YUKSEKLIGI = 48;
@@ -67,9 +68,8 @@ export const SkUstBar: React.FC<Props> = ({ dunya }) => {
       />
       <View style={styles.seritKabi}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.serit}>
-          <Pressable onPress={() => { his(); git('tutorials'); }} style={[styles.rehber, { borderColor: r.cizgi }]}>
-            <SkYazi rol="rozet" renk={r.soluk} tekSatir>{skT('sk.bar.guide', 'GUIDE')}</SkYazi>
-          </Pressable>
+          {/* Blok 268: sunucu denemesi koşarken aynı yerde TRIAL saati; aksi hâlde GUIDE (bugünkü gibi). */}
+          <SkRehberCipi deneme={ozet.deneme} onPress={() => { his(); git('tutorials'); }} />
           <Deger metin={ozet.para} renk={r.vurgu} onPress={() => git('wallet')} />
           <Deger metin={ozet.gold} etiket={skT('sk.birim.gold', 'gold')} renk={r.metin} onPress={() => git('wallet')} />
           <Deger metin={ozet.h2o} etiket={skT('sk.birim.h2o', 'H2O')} renk={r.veri} onPress={() => git('wallet')} />
@@ -156,7 +156,6 @@ const styles = StyleSheet.create({
   seritKabi: { flex: 1, minWidth: 0 },
   serit: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4 },
   solma: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 24 },
-  rehber: { borderWidth: 1, borderRadius: OLCU.cipKosesi, paddingHorizontal: 4, paddingVertical: 2 },
   deger: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   seri: { flexDirection: 'row', alignItems: 'center', gap: 4, height: OLCU.hedef },
   rozet: {

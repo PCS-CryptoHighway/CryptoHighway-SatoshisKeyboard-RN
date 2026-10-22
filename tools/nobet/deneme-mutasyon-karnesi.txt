@@ -1,0 +1,20 @@
+taban: {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0, 'G6': 0, 'G7': 0, 'S': 0, 'BOZUK': 0, 'CIP': 0, 'ZAMAN': 0} tsc 0
+++ D1 ilk cevap kuralı silinir: öldü {'G1': 1}
+++ D2 atMs>0 silinir (0. dk Paragon sinema olur): öldü {'G2': 1}
+++ D3 bitiş dalı kapanır: öldü {'G3': 1}
+++ D4 replay doğumu görülmez: öldü {'G4': 1}
+++ D5 bitti fazında çip kalır: öldü {'G5': 1}
+++ D6 dürtü dalı silinir: öldü {'G6': 1}
+++ D7 sunucu kayması silinir: öldü {'G7': 1}
+++ S1 alan listesinden replay düşer: öldü {'S': 1}
+++ S2 replay.tiers yoksa boş sayılır: öldü {'BOZUK': 1}
+++ S3 bozuk trial null sayılır (yanıt düşmez): öldü {'BOZUK': 1}
+++ C3 son 30 sn TRIAL ENDS olmaz: öldü {'CIP': 1}
+++ C4 ad TR'de büyük İ alır: öldü {'CIP': 1}
+++ C6 ad sunucu klavye adından (kademe değil): öldü {'CIP': 1}
+++ C5 çubuk çipe denemeyi vermez: öldü {'CIP': 1}
+++ Z1 zamanlayıcı geçmiş anı negatif bekler: öldü {'ZAMAN': 1}
+ok C1 kontrol: yorum sözcüğü: yeşil kaldı {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0, 'G6': 0, 'G7': 0, 'S': 0, 'BOZUK': 0, 'CIP': 0, 'ZAMAN': 0}
+ok C2 kontrol: eşdeğer ayraç: yeşil kaldı {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0, 'G6': 0, 'G7': 0, 'S': 0, 'BOZUK': 0, 'CIP': 0, 'ZAMAN': 0}
+geri alma tabanı: {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0, 'G6': 0, 'G7': 0, 'S': 0, 'BOZUK': 0, 'CIP': 0, 'ZAMAN': 0}
+SONUÇ: öldü 15 · yaşadı 0 · geçersiz 0 · kontrol kırmızı 0
