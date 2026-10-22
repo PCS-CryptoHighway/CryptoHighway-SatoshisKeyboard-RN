@@ -114,6 +114,17 @@ describe('fx — iOS HapticManager.fire(.success) ve playEquip(tier:itemCode:)',
 });
 
 describe('LFA kuşanma kancası (iOS LFAViewModel — hiss başarıda, üç yolda aynı)', () => {
+  // Blok 264: `agirBasari` success'i 80 ms sonra kurar (HAPTIK.tetikle setTimeout). Gerçek saatle yük altında
+  // `mutateAsync` 80 ms'yi aşınca bildirim beklentiye girer ya da sonraki testin içine sızar (kararsız kırmızı).
+  // Saat sahte: 80 ms testte açıkça ilerletilir, test sonunda bekleyen zamanlayıcı kalmaz.
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+  afterEach(() => {
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
+  });
+
   const kur = () => {
     const ref: { equip?: ReturnType<typeof useEquipItem>; unequip?: ReturnType<typeof useUnequipItem> } = {};
     const Kanca = () => {
@@ -140,6 +151,10 @@ describe('LFA kuşanma kancası (iOS LFAViewModel — hiss başarıda, üç yold
     });
     expect(mockEquip).toHaveBeenCalledWith('u1', { userItemId: 'e1', slot: 1, gameSlug: 'lfa' });
     expect(turler()).toEqual(['impactMedium', 'impactHeavy']);
+    act(() => jest.advanceTimersByTime(79));
+    expect(turler()).toEqual(['impactMedium', 'impactHeavy']);
+    act(() => jest.advanceTimersByTime(1));
+    expect(turler()).toEqual(['impactMedium', 'impactHeavy', 'notificationSuccess']);
   });
 
   it('kuşanma hatası: hiçbir his yok', async () => {
@@ -148,6 +163,7 @@ describe('LFA kuşanma kancası (iOS LFAViewModel — hiss başarıda, üç yold
     await act(async () => {
       await ref.equip!.mutateAsync({ userItemId: 'e1', slot: 1, level: 0, itemCode: 'X' }).catch(() => undefined);
     });
+    act(() => jest.advanceTimersByTime(1000));
     expect(turler()).toEqual([]);
   });
 
