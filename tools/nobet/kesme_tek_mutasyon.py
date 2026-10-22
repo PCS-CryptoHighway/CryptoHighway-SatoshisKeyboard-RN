@@ -18,8 +18,9 @@ M = [
      "verified on the swap router's token list", "verified on the swap router’s token list"),
     ("M3 RN-yerli TR tabloda kıvrık kesme", "src/localization/locales/tr.json",
      "CryptoHighway'e Hoş Geldin", "CryptoHighway’e Hoş Geldin"),
-    ("M4 hukuki istisna düzeldi, satır kalır", "src/localization/locales/tr.json",
-     "Gizlilik Sözleşmesi’ni", "Gizlilik Sözleşmesi'ni"),
+    # Blok 391: hukuki satır düz ' ile indi, [H] istisnası silindi → M4 ters yönü sınar (kıvrık geri gelirse kırmızı).
+    ("M4 hukuki satıra kıvrık ’ geri gelir (istisna kapandı)", "src/localization/locales/tr.json",
+     "Gizlilik Sözleşmesi'ni", "Gizlilik Sözleşmesi’ni"),
     ("M5 kaynak-aynası istisnası iOS'tan ayrı düzeldi", "src/sk/ekranlar/defterler/dil/en.json",
      "Turns at the season’s end date.", "Turns at the season's end date."),
     ("M6 istisna satırı başka anahtarı örter", "tools/nobet/kesme_tek.py",
