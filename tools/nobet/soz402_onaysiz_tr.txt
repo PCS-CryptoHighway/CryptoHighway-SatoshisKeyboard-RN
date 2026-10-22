@@ -1,0 +1,5 @@
+# ONAYSIZ TR — RN Blok 402 (DERSLER KARAR 120 b · 118 e; nöbet soz_402 R5). iOS'ta eşi yok → onay 92 başka göz.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c); onay satırı buradan soz402_onayli.txt'ye değil, okuyanın kararıyla taşınır.
+# Biçim: dosya<TAB>anahtar (yeni bayt soz_402.py RN_TR'de).
+src/localization/locales/tr.json	lfa.laser.info.loadoutTitle
+src/localization/locales/tr.json	lfa.laser.info.loadoutBody

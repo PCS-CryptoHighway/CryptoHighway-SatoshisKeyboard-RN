@@ -1,0 +1,12 @@
+# SÖZ 402 onaylı satırlar — 10-22 kuralı: iOS'ta onaylı satırla bayt-eşit RN satırı deftere düşmez (soz_402 R5).
+# Kaynak: iOS sk f3821ffa (Blok 395, onay 88 16/16 ONAY, soz395_onaysiz_tr.txt 0) · lfa.loadout.title = iOS "EQUIPMENT" TR (Blok 382, onay 82).
+# Ters kural: buradaki satır onaysız deftere dönerse ya da iOS'ta eşi olmayan satır buraya yazılırsa 🔴.
+src/sk/ekranlar/magaza/dil/tr.json	guide.forge.i4
+src/sk/ekranlar/magaza/dil/tr.json	subs.basic.fp4
+src/sk/ekranlar/magaza/dil/tr.json	guide.forge.i3
+src/sk/ekranlar/magaza/dil/tr.json	subs.basic.fp3
+src/sk/ekranlar/magaza/dil/tr.json	purchase.starter.item2
+src/sk/ekranlar/magaza/dil/tr.json	subs.basic.fp2
+src/sk/ekranlar/rehber/dil/tr.json	lfa.tut.nav.equip.sub
+src/sk/ekranlar/sefer/dil/tr.json	sefer.a11y.send
+src/localization/locales/tr.json	lfa.loadout.title
