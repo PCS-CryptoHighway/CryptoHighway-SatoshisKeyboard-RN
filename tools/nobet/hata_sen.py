@@ -30,6 +30,7 @@ from onaysiz_354 import BEKLENEN_354  # noqa: E402 — Blok 354 KARAR 114 b Real
 from onaysiz_364 import BEKLENEN_364, BEKLENEN_364_L2  # noqa: E402 — Blok 364 KARAR 115 S4 cüzdan geçmişi etiketleri (cuzdan_gecmisi H6 bayt bayt bakar)
 from onaysiz_338 import BEKLENEN_338  # noqa: E402 — Blok 338 LFA Laser bilgi kartı (laser_etki N5 bayt bayt bakar)
 from onaysiz_340 import BEKLENEN_340  # noqa: E402 — Blok 340 (KARAR 112): Laser Verimi kartı; bayt bayt laser_hasat N5 (onay başka göz)
+from onaysiz_369 import BEKLENEN_369, BEKLENEN_369_L3, BEKLENEN_369_L4  # noqa: E402 — Blok 369 kahraman unvanı (unvan_369 U4/U6 bayt bayt bakar)
 
 AD = "hata_sen"
 TR = "src/localization/locales/tr.json"
@@ -81,8 +82,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2 | BEKLENEN_369 | BEKLENEN_369_L3 | BEKLENEN_369_L4))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

@@ -1,0 +1,37 @@
+# unvan_369 mutasyon karnesi (RN Blok 369) — tools/nobet/unvan_369_mutasyon.py
+✅ kontrol: nobet · jest · defter temiz ağaçta yeşil
+✅ K1 eski yarım çeviri «KEEPER · ALEV» → 🔴 nobet + jest
+✅ K2 EN birebir «KEEPER OF RELICS» → 🔴 nobet + jest
+✅ K3 «·» biçimi TR sözlerle «KORUYUCU · ALEV» → 🔴 nobet + jest
+✅ K4 İngilizce söze ek «RELIC'LERİN KORUYUCUSU» → 🔴 nobet + jest
+✅ K5 noktasız I «ALEVIN KORUYUCUSU» → 🔴 nobet + jest
+✅ K6 başka söz «ALEVİN BEKÇİSİ» (59 g) → 🔴 nobet + jest
+✅ K7 kardeş unvanda artık «MASTER · ZİNCİR» → 🔴 nobet + jest
+✅ K8 onaylı satır deftere döner (onay 70 ters kural) → 🔴 nobet + defter
+✅ K9 onaylı satır deftere sapmış baytla döner → 🔴 nobet + defter
+✅ K10 onaylı satır ONAY_369'dan düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K11 onaylı satır BEKLENEN'e geri yazılır (defterde yok) → 🔴 nobet + defter
+✅ K12 kart sayacı «relic'ten»e döner → 🔴 nobet + jest
+✅ K13 Dōjō boş hâli «relic'i»ye döner → 🔴 nobet
+✅ K14 başka TR satırda kesmeli ek «relic'ler» → 🔴 nobet
+✅ K15 Dōjō cümlesinin kalanı sapar (ek yok, çapa) → 🔴 nobet
+✅ K16 ONAY_369_L3 satırı deftere döner (onay 71 ters kural) → 🔴 nobet + defter
+✅ K17 satır ONAY_369_L3'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K18 Tally «İLK KAZANILMIŞ RELİK» geri döner → 🔴 nobet
+✅ K19 Tally kanal «kazanılmış relikler» geri döner → 🔴 nobet + jest_tally
+✅ K20 yumuşamış «reliği» başka satırda → 🔴 nobet
+✅ K21 tür rolünde «kalıntı» başka satırda → 🔴 nobet
+✅ K22 nadirlik derecesi RELIC'e çekilir (DERECE istisnası bayat; KARAR 116 g) → 🔴 nobet
+✅ K23 ⓘ aynada derece dışı «relik» (envanter) → 🔴 nobet
+✅ K24 Server ayna dalgası gelir, AYNA_BEKLER istisnası kalır (bayat) → 🔴 nobet
+✅ K25 Tally kanal çapadan sapar «kazanılmış RELIC» → 🔴 nobet + jest_tally
+✅ K26 onaylı duvar satırı deftere döner (onay 75 ters kural) → 🔴 nobet + defter
+✅ K27 onay 75 satırı ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K33 onaylı kanal satırı deftere döner (onay 75 ters kural) → 🔴 nobet + defter
+✅ K34 onaylı kanal satırı BEKLENEN'e geri yazılır (defterde yok) → 🔴 nobet + defter
+✅ K29 kanal «her relic» küçük geri döner (onay 74 #3 DÜZELT öncesi; ekranda RELİC) → 🔴 nobet + jest_tally
+✅ K30 duvar «her relic tutulmuş» geri döner (onay 74 #6 DÜZELT öncesi) → 🔴 nobet
+✅ K31 onaylı L4 satırı deftere döner (onay 74 ters kural) → 🔴 nobet + defter
+✅ K32 satır ONAY_369_L4'ten düşer (ne BEKLENEN ne ONAY) → 🔴 nobet
+✅ K28 kontrol: «bir kerelik» relik sayılmaz (söz başı sınırı) — nöbet YEŞİL kalmalı → 🟢 nobet
+✅ MUTASYON 34/34 · dosyalar bayt bayt geri

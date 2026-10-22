@@ -178,6 +178,10 @@ describe('kahramanHesapla — iOS CharacterHeroCard hesabı', () => {
     await dil('tr');
     expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ forge: 1 }) }).ustalik).toBe('1 / 22 SINAV GEÇİLDİ');
     expect(kahramanHesapla({ ...g, origin: 'streak', basarimlar: basarimlar({ combat: 3 }) }).ustalik).toBe('ALEV OLARAK YÜKSELDİ · ŞİMDİ ZİNCİR');
+    // Blok 369 (onay 66 §D-1 · KARAR-NOTU-369): unvan ailesi TR tek dil, tek biçim — «KEEPER · …» yarım çevirisi 0
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ streak: 2, forge: 2 }) }).ustalik).toBe('ALEVİN KORUYUCUSU');
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ collector: 2 }) }).ustalik).toBe('RELIC KORUYUCUSU');
+    expect(kahramanHesapla({ ...g, basarimlar: basarimlar({ combat: 2 }) }).ustalik).toBe('ZİNCİRİN USTASI');
   });
 
   it('origin damgası: boşken ve baskın ≥ 2 iken tek sefer (iOS stampOriginStrandIfNeeded)', () => {
@@ -264,7 +268,7 @@ describe('<KahramanKarti /> — yüzey', () => {
   it('TR: relic sayacı S7 kapısından · seri sesi · köprü', async () => {
     await dil('tr');
     const k = await ciz();
-    expect(etiket(k, 'kahraman-relic-sayaci')).toBe("5 relic'ten 3 elde"); // iOS 143 A7: ekli kesir yok, EN'de olmayan "hedef" yok
+    expect(etiket(k, 'kahraman-relic-sayaci')).toBe('5 relic içinden 3 elde'); // iOS 143 A7: ekli kesir yok, EN'de olmayan "hedef" yok; onay 70 L3: relic eksiz (KARAR 57 d)
     expect(metinler(k)).toContain('◇  STORMBORN İÇİN 2 RELIC KALDI  ◇');
     expect(metinler(k)).toContain('TEÇHİZATIN');
   });

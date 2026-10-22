@@ -150,3 +150,24 @@ src/sk/terminal/dil/yerli.json:sk.terminal.grafik.sonGorulen	"ÇEVRİMDIŞI · s
 src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.sn	"%d sn"
 src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.dk	"%d dk"
 src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.saDk	"%d sa %@ dk"
+# Blok 369 (2026-10-16, onay 66 §D-1; KARAR-NOTU-369-UNVAN-2026-10-16 · KARAR 116 taslağı; orkestra 571a6c0f): kahraman
+# unvanı ailesi TR tek dil, tek biçim — «KEEPER · ALEV» → «ALEVİN KORUYUCUSU» · «KEEPER · RELIC» → «RELIC KORUYUCUSU»
+# (keeper = koruyucu KARAR 59 g; RELIC eksiz KARAR 57 d). `ilerleme/kaynak/cikar.mjs` iOS `sk-ios-unvan-369` 682fa4b0'dan
+# üretti (iOS defteri aynı iki satır). Yazan Blok 369 → onay başka göz; küme tools/nobet/onaysiz_369.py, nöbet unvan_369.py U6.
+# Onay 70 (DENETIM-TR-ONAY-70-UNVAN-2026-10-16 §A, başka göz): 2/2 ONAY → silindi (BEKLENEN_369 boş, ONAY_369 iki satır, aynı commit);
+# unvan_369 U6 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 70 §D-6: birleşimde 364 tarafı alınır).
+# Onay 70 §L L3 (2026-10-16, orkestra KARARI; KARAR 57 d · 116 c): relic'e takılı TR ek — §D baytı, iOS `sk-ios-unvan-369`
+# f43a8c76 ile bayt bayt (salon `dil/uret.mjs` + ilerleme `cikar.mjs` iOS'tan üretti). Dōjō cümlesinin kalanı mevcut bayt.
+# Yazan Blok 369 → onay başka göz (onay 71); küme onaysiz_369.py BEKLENEN_369_L3, nöbet unvan_369.py U9.
+# Onay 71 (DENETIM-TR-ONAY-71-RELIC-2026-10-16 §A, başka göz): 3/3 ONAY → silindi (BEKLENEN_369_L3 boş, ONAY_369_L3 üç satır, aynı commit);
+# unvan_369 U9 ters kural. 364'ün 73 cüzdan satırına bu dalda dokunulmadı (onay 71 §D-4).
+# Blok 369 ek (2026-10-16, orkestra KARARI; KARAR 116 eki f–g · onay 72 §D-2): eşya türü relic TR'de RELIC — Tally beş satırı
+# «relik/relikler/RELİK» → RELIC, ek yok (KARAR 57 d: çoğul «her relic»). iOS `sk-ios-unvan-369` 8788cee5 ile bayt bayt
+# (`ilerleme/kaynak/cikar.mjs` iOS'tan üretti). Nadirlik «Kalıntı» ayrı rol, kaldı. ⓘ `ch` «Doktrin relikleri» Server 372 aynasıyla gelir.
+# Yazan Blok 369 → onay başka göz (onay 74); küme onaysiz_369.py BEKLENEN_369_L4, nöbet unvan_369.py U12.
+# Onay 74 (DENETIM-TR-ONAY-74-RELIC-TUR-2026-10-22 §A, başka göz; KARAR 81 c): 3 ONAY (tally.source.relic · the-shelf ·
+# the-patient-hand) → silindi; onaysiz_369.py ONAY_369_L4 (unvan_369 U12 ters kural). 2 DÜZELT bayt bayt (iOS 9a979aae, cikar.mjs):
+# tally.channel «her RELIC» (satır büyük harf rolüyle çizilir; RN trSoz «relic»i «RELİC» yapardı) · the-long-wall «birçok relic».
+# Orkestra kararıyla yeni değerle defterde kalır → onay 75 (BEKLENEN_369_L4).
+# Onay 75 (DENETIM-TR-ONAY-75-RELIC-2026-10-22 §A, başka göz; KARAR 81 c): 2/2 ONAY (tally.channel · the-long-wall) → silindi;
+# onaysiz_369.py ONAY_369_L4 beş satır (unvan_369 U12 ters kural). Blok 369 satırı 0; kalan 73 = Blok 364 cüzdan satırları (dokunulmadı).
