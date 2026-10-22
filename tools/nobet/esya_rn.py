@@ -85,6 +85,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir, kardes_kaynak  # noqa: E402
 from onaysiz_255 import BEKLENEN_255  # noqa: E402
+from onaysiz_259 import BEKLENEN_259, YERLI_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (yerli.json; birleşim 1022)
 from onaysiz_272 import BEKLENEN_272  # noqa: E402
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki: rehber «Refine Master» (onay başka göz)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309: bilgi kartı gövdeleri ↔ Server künye (onay başka göz)
@@ -624,8 +625,16 @@ with open(os.path.join(KOK, DEFTER), encoding="utf-8") as f:
             defter[a] = json.loads(d)
 # Boş-defter kuralı (onay 19 · 22): defterdeki her satır bir BEKLENEN kümesinde olmalı — onaylanıp çıkan satır geri
 # girerse ya da kümeye yazılmadan satır eklenirse kırmızı (küme boşken bayt karşılaştırması tek başına bunu görmez).
-for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2)):
+for a in sorted(set(defter) - (BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2)):
     kirmizi.append(f"E4 {DEFTER}: {a} hiçbir BEKLENEN kümesinde yok (onaysız satır kümeye yazılmadan girdi ya da onaylı satır geri geldi)")
+with open(os.path.join(KOK, YERLI_259), encoding="utf-8") as f:
+    _yerli_259 = json.load(f).get("tr", {})
+for a in sorted(BEKLENEN_259):
+    k = a.split(":", 1)[1]
+    if a not in defter:
+        kirmizi.append(f"E4 {DEFTER}: {a} yok (Blok 259 yazdı, onay başka göz — KARAR 81 c)")
+    elif _yerli_259.get(k) != defter[a]:
+        kirmizi.append(f"E4 {DEFTER}: {a} {YERLI_259} TR ile bayt bayt değil")
 for a in sorted(BEKLENEN_272):
     c, k = a.split(":", 1) if ":" in a else (_TR, a)
     if a not in defter:

@@ -144,8 +144,9 @@
 # Blok 259 (2026-10-15, KARAR 97): grafiğin OFFLINE katmanı, src/sk/terminal/dil/yerli.json (iOS 258 inince ayna.mjs
 # iOS'tan üretir). Kalıp web common:ago.* + PriceChart. Bu dosya RN origin/sk-rn-sors-233'te de doğuyor: birleşimde
 # iki dosyanın satırları BİRLEŞİR (başlıklar ikisi de kalır).
+# Birleşim 1022: 259 satırları RN biçiminde `dosya:anahtar` (yerli.json `tr` altı); küme tools/nobet/onaysiz_259.py.
 # biçim: anahtar<TAB>TR değer (JSON dizesi, bayt bayt)
-sk.terminal.grafik.sonGorulen	"ÇEVRİMDIŞI · son görülen %@ · %@ önce"
-sk.terminal.grafik.yas.sn	"%d sn"
-sk.terminal.grafik.yas.dk	"%d dk"
-sk.terminal.grafik.yas.saDk	"%d sa %@ dk"
+src/sk/terminal/dil/yerli.json:sk.terminal.grafik.sonGorulen	"ÇEVRİMDIŞI · son görülen %@ · %@ önce"
+src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.sn	"%d sn"
+src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.dk	"%d dk"
+src/sk/terminal/dil/yerli.json:sk.terminal.grafik.yas.saDk	"%d sa %@ dk"

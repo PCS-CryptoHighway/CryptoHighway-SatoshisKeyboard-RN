@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from ortak import KOK, YESIL, KIRMIZI, bitir  # noqa: E402
 from onaysiz_233 import BEKLENEN_233  # noqa: E402 — Blok 233 satırları (metin_sen T3 bayt bayt bakar)
 from onaysiz_255 import BEKLENEN_255  # noqa: E402 — Blok 255 satırları (esya_rn E4 bayt bayt bakar)
+from onaysiz_259 import BEKLENEN_259  # noqa: E402 — Blok 259 grafik OFFLINE katmanı (yerli.json; birleşim 1022)
 from onaysiz_272 import BEKLENEN_272  # noqa: E402 — Blok 272 satırları (esya_rn E6 bayt bayt bakar)
 from onaysiz_299 import BEKLENEN_299  # noqa: E402 — Blok 299 eki rehber satırları (esya_rn E6 bayt bayt bakar)
 from onaysiz_309 import BEKLENEN_309  # noqa: E402 — Blok 309 bilgi kartı gövdeleri (esya_rn E6 bayt bayt bakar)
@@ -80,8 +81,8 @@ for k, v in defter.items():
         continue
     if tablo.get(k) != v:
         kirmizi.append(f"{DEFTER}: {k} tablodaki TR ile bayt bayt değil")
-if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2:
-    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2))
+if set(defter) != BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2:
+    fark = sorted(set(defter) ^ (BEKLENEN | BEKLENEN_233 | BEKLENEN_255 | BEKLENEN_259 | BEKLENEN_272 | BEKLENEN_299 | BEKLENEN_309 | BEKLENEN_320 | BEKLENEN_334 | BEKLENEN_338 | BEKLENEN_340 | BEKLENEN_341 | BEKLENEN_343 | BEKLENEN_354 | BEKLENEN_364 | BEKLENEN_364_L2))
     kirmizi.append(f"{DEFTER}: anahtar kümesi BEKLENEN'den farklı ({', '.join(fark)})")
 
 # S3

@@ -33,7 +33,7 @@ EMIR = ("deneyin|girin|yapın|edin|belirleyin|seçin|bağlayın|oluşturun|ekley
         "endişelenmeyin|sürdürün|tamamlayın|oynayın|izleyin|yazın|atın|yükleyin|kaçırmayın|verin|dokunun|"
         "güncelleyin|onaylayın|giriniz")
 SIZ = re.compile(r"\bsiz\w*|\w*n[ıiuü]z\w*|\b(?:%s)\b" % EMIR, re.I)
-IZIN = {"yalnız", "yalnızca", "henüz", "organizasyon", "önizleme", "sızıntısı", "yalniz", "yalnizca"}
+IZIN = {"yalnız", "yalnızca", "henüz", "organizasyon", "önizleme", "sızıntısı", "sızıyor", "yalniz", "yalnizca"}
 CIFT = {  # gerçek çoğul — ONAY (denetim §0)
     ("src/sk/bilgi/icerik-tr/invite.icerik.tr.json", "sayfalar.invite.page.nedir"),
     ("src/sk/bilgi/icerik-tr/invite.icerik.tr.json", "sayfalar.invite.page.prototip"),
