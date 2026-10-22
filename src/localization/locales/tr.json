@@ -333,7 +333,7 @@
       "welcome": "Hoşgeldin {{name}}",
       "subtitle": "Şimdi eğlenmeye ve kazanmaya başlama zamanı!",
       "button": "Başla",
-      "footer": "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız."
+      "footer": "Başla tuşuna basarak; CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsınız."
     }
   },
   "storyboard": {
@@ -1064,7 +1064,7 @@
         "cpsTitle": "🔄 CPS — Otomatik Kombo",
         "cpsBody": "CPS (saniye başına kombo) lazerleri satın aldığında otomatik olarak her saniye kombo biriktirmeye başlarsın. Hiç dokunmasan bile kombo artmaya devam eder. CPS ne kadar yüksekse o kadar hızlı kazanırsın.",
         "upgradeTitle": "🔧 UPGRADE — Lazer Satın Al",
-        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
         "cpsLasersTitle": "CPS Lazerleri (Otomatik):",
         "cptLasersTitle": "CPT Lazerleri (Dokunuş):",
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
