@@ -1,5 +1,13 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 399 — `truemind_ekipman` mutasyon borcu (`sk-rn-mut-399` ← `origin/sk` cd2c6275; orkestra local_571a6c0f) · Opus 5.5 · High · **ürün kodu DEĞİŞMEDİ** · **`sk` ff orkestrada**
+- Taban ölçüldü: **31/34 · geçersiz 2** (389 raporu 29/34 eski tabandı) — K30 YAŞADI · K31 tsc derlemedi · K32 ÇAPA YOK.
+- K30 (`pasifEsyaAdi` listeleri atlar) **kör nokta, eşdeğer DEĞİL:** `pasifAdi(aktif)` yalnız `passiveName` varken ad döner; yoksa iki liste `pasifEsyaAdi`ye gider ve `slice(2)` ikisini de düşürür → ad kod olur. Render testi bunu ayırt etmiyordu (aynı «Fire Master» sözü set çipinde de var). → `yuzey.test.tsx`'e `pasifEsyaAdi` birim testi: LFA listesi önce, yuva listesi sonra, kod geri düşüşü; sunucu adları ayırt edici.
+- K31 (`true ? (`): literal dal TS'de `rozetHali`yi `RozetHali | undefined` bırakıyordu (TS2322) → aynı niyet `rozetYukleniyor || !rozet ? (` (rozet yokken gösterge hep döner, hâl satırı gelmez).
+- K32: Blok 375 okumayı `rozetSorgusu`na böldü → çapa `= rozetSorgusu;` satırını izler (niyet aynı).
+- ✓ `1dcbc63d` (mutant + test + karne) · `fe97ee96` eslint no-shadow (uyarı 227 → 226 tavan). **Mutasyon 34/34 · geçersiz 0 · ağaç temiz** (karne `truemind-ekipman-mutasyon-karnesi.txt` RN 399 bölümü). Adlı istisna gerekmedi.
+- Kanıt: tam filo 🟢 65 · 🔴 0 · 🟠 2 (eslint 59/226 tavanda) · ⚪ 3 · tsc 0 · jest 3317/3326 kırık 0 (+1 test). Kökler: iOS 549dc092 · Server b0455aec (nöbet env 394; bu blok kök okumaz).
+
 ## 2026-10-22 · RN Blok 394 — Server 387 aynası (`sk-rn-ayna-394` ← `origin/sk` f89db69c; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
 - Kökler: iOS ana `IOS` sk 810dba66 · Server ana `Server` sk **b0455aec** (387: KARAR 120, onay 83). Env `scratchpad/394/env394.sh`.
 - Kırmızı önce: `sk_kabuk_sozlesme` 🔴 1 · `bilgi-ayna --dogrula` 🔴 (ch TR + AYNA.json). Öteki Server kaynaklı 10 üreteç 🟢 (terminal yalnız başlık ref adı; `perps.rules` gövdesi aynı → sabit varsayılan a79230ba kaldı, 🟢).
