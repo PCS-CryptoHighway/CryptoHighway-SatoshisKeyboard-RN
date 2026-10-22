@@ -13,9 +13,9 @@ import { tT, tTf } from '../dil';
 
 export type GercekNokta = { fiyat: number; zaman: number };
 
-/** Web `fmtAgoT` kalıbı: EN 42s · 7m · 31h 05m — TR 42 sn · 7 dk · 31 sa 05 dk. */
+/** Web `fmtAgoT` kalıbı: EN 42s · 7m · 31h 05m — TR 42 sn · 7 dk · 31 sa 05 dk. Sonlu olmayan girdi 0 (iOS `SKGecenSure`, onay 80 D-6). */
 export const yasYazisi = (ms: number): string => {
-  const sn = Math.max(0, Math.floor(ms / 1000));
+  const sn = Math.max(0, Math.floor(Number.isFinite(ms) ? ms / 1000 : 0));
   if (sn < 60) return tTf('sk.terminal.grafik.yas.sn', sn);
   const dk = Math.floor(sn / 60);
   if (dk < 60) return tTf('sk.terminal.grafik.yas.dk', dk);
