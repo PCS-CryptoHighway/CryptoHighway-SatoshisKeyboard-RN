@@ -329,13 +329,6 @@
   "kaynak": "k91"
  },
  {
-  "dosya": "src/localization/locales/tr.json",
-  "anahtar": "lfa.laser.info.upgradeBody",
-  "eski": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
-  "yeni": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
-  "kaynak": "k59c"
- },
- {
   "dosya": "src/sk/ekranlar/ayarlar/dil/tr.json",
   "anahtar": "settings.notif.streakReminderHint",
   "eski": "Her Omegatsu'dan 22 sa sonra — \"streak'in risk altında\"",
