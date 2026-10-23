@@ -47,8 +47,9 @@ const TR_ASCII = /\b(Alis|Satis|Durum|Fiyat|Dolum|Orani|Tamam|Evet|Hayir|Kapat|K
 
 /** İki dilde aynı kalan oyuncu terimleri (tr.json'da EN = TR olanlar + oyun HUD kısaltmaları). */
 // LOADOUT çıktı (RN Blok 402, KARAR 120 b): TR «TEÇHİZAT» → düz literal artık sabit dize sayılır.
+// COMBO · UPGRADE çıktı (RN Blok 428, KARAR 122 c): TR «KOMBO» · «Yükselt».
 export const KANONIK = new Set([
-  'COMBO', 'CPS', 'CPC', 'CPT', 'MR', 'LFA', 'OVERLOAD', 'UPGRADE', 'LASERS',
+  'CPS', 'CPC', 'CPT', 'MR', 'LFA', 'OVERLOAD', 'LASERS',
   'GOLD', 'Gold', 'PREMIUM', 'Premium', 'TP', 'SL', 'TP / SL', 'TP/SL', 'uPNL', 'PNL', 'PnL',
   'BID', 'ASK', 'AD', 'SLOT', 'XP', 'Market', 'Limit', 'Signal', 'Terminal', 'Caravan',
   'Merchant', 'CryptoMarket', 'CryptoHighway', 'Barbell Strategy', 'Item', 'Pro', 'Swap',

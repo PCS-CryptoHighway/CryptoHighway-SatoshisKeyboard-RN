@@ -1109,6 +1109,12 @@
       "autoPerSecond": "Oto/Saniye",
       "perTap": "Vuruş Başına"
     },
+    "hud": {
+      "combo": "KOMBO"
+    },
+    "deck": {
+      "upgrade": "Yükselt"
+    },
     "loadout": {
       "title": "TEÇHİZAT",
       "noDescription": "Açıklama yok",

@@ -190,7 +190,7 @@ const UpgradeModal: React.FC = () => {
               </Text>
             </View>
             <View style={styles.balanceContainer}>
-              <Text style={styles.balanceLabel}>COMBO</Text>
+              <Text style={styles.balanceLabel}>{t('lfa.hud.combo')}</Text>
               <Text style={styles.balanceValue}>{formatNumber(combo)}</Text>
             </View>
           </View>

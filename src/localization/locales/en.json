@@ -1073,6 +1073,12 @@
       "autoPerSecond": "Auto/Second",
       "perTap": "Per Tap"
     },
+    "hud": {
+      "combo": "COMBO"
+    },
+    "deck": {
+      "upgrade": "Upgrade"
+    },
     "loadout": {
       "title": "LOADOUT",
       "noDescription": "No description",

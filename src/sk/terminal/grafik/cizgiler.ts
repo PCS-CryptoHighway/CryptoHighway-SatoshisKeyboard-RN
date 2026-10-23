@@ -11,6 +11,7 @@
  */
 import { trailStopPrice, type Position } from '../kural/perps.rules';
 import type { PozisyonDTO } from '../sozlesme';
+import { tT } from '../dil';
 
 export type CizgiStili = 'duz' | 'kesik' | 'noktali';
 export type FiyatCizgisi = { id: string; fiyat: number; renk: string; stil: CizgiStili; baslik: string };
@@ -58,14 +59,14 @@ export function fiyatCizgileri(
   for (const p of pozisyonlar) {
     if (p.rulesVersion !== 'SK_1' || p.marketId !== sembol) continue;
     const c: FiyatCizgisi[] = [
-      { id: 'poz.entry', fiyat: p.entryPrice, renk: renk.amber, stil: 'duz', baslik: 'ENTRY' },
-      { id: 'poz.liq', fiyat: p.liqPrice, renk: renk.zarar, stil: 'kesik', baslik: 'LIQ' },
+      { id: 'poz.entry', fiyat: p.entryPrice, renk: renk.amber, stil: 'duz', baslik: tT('sk.terminal.poz.entry') },
+      { id: 'poz.liq', fiyat: p.liqPrice, renk: renk.zarar, stil: 'kesik', baslik: tT('sk.terminal.poz.liq') },
     ];
     if (p.tp != null) c.push({ id: 'poz.tp', fiyat: p.tp, renk: renk.veri, stil: 'kesik', baslik: 'TP' });
     if (p.sl != null) c.push({ id: 'poz.sl', fiyat: p.sl, renk: renk.zarar, stil: 'noktali', baslik: 'SL' });
     const kural = dtodanKuralPozisyonu(p);
     const trail = kural ? trailStopPrice(kural) : null;
-    if (trail != null) c.push({ id: 'poz.trail', fiyat: trail, renk: renk.soluk, stil: 'noktali', baslik: 'TRAIL' });
+    if (trail != null) c.push({ id: 'poz.trail', fiyat: trail, renk: renk.soluk, stil: 'noktali', baslik: tT('sk.terminal.poz.trail') });
     return c;
   }
   const c: FiyatCizgisi[] = [];

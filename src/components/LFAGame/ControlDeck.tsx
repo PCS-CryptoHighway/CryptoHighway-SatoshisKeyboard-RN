@@ -74,7 +74,7 @@ const ControlDeck: React.FC<ControlDeckProps> = ({
         >
           <Text style={styles.upgradeIcon}>🔧</Text>
           <View style={styles.upgradeTextContainer}>
-            <Text style={styles.upgradeLabel}>UPGRADE</Text>
+            <Text style={styles.upgradeLabel}>{t('lfa.deck.upgrade')}</Text>
             <Text style={styles.upgradeSubLabel}>LASERS</Text>
           </View>
         </AnimatedPressable>
@@ -133,6 +133,8 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(12),
     color: COLORS.cyan,
     letterSpacing: 1,
+    // ikiz bayt «Upgrade» / «Yükselt» (KARAR 122 c B-3); ekranda büyük harf
+    textTransform: 'uppercase',
   },
   upgradeSubLabel: {
     fontFamily: 'Inter-Medium',

@@ -192,7 +192,7 @@ export const UpgradeBody: React.FC<Props> = ({ id }) => {
           <StatsDisplay />
         </View>
         <View style={styles.balanceContainer}>
-          <Text style={styles.balanceLabel}>COMBO</Text>
+          <Text style={styles.balanceLabel}>{t('lfa.hud.combo')}</Text>
           <ComboDisplay />
         </View>
       </View>

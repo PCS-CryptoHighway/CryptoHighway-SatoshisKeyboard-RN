@@ -8,12 +8,14 @@
 
 import React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { useLFAGameStore } from '../../store/LFA/LFA3Store';
 import { useLFAAnimatedValues } from '../../contexts/LFAAnimatedContext';
 import AnimatedComboText from './AnimatedComboText';
 
 const HUD: React.FC = () => {
+  const { t } = useTranslation();
   // SharedValues - NO re-renders when these change
   const { comboValue } = useLFAAnimatedValues();
 
@@ -25,7 +27,7 @@ const HUD: React.FC = () => {
     <View style={styles.container}>
       {/* Combo Counter - ZERO RE-RENDER */}
       <View style={styles.comboContainer}>
-        <Text style={styles.comboLabel}>COMBO</Text>
+        <Text style={styles.comboLabel}>{t('lfa.hud.combo')}</Text>
         <AnimatedComboText comboValue={comboValue} style={styles.comboValue} />
       </View>
 

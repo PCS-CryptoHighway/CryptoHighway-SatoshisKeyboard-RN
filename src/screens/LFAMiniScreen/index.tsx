@@ -46,7 +46,7 @@ const LFAMiniScreen = () => {
 
           {/* Combo Display */}
           <View style={styles.comboDisplay}>
-            <Text style={styles.comboLabel}>COMBO</Text>
+            <Text style={styles.comboLabel}>{t('lfa.hud.combo')}</Text>
             <Text style={styles.comboValue}>
               {Math.floor(combo).toLocaleString()}
               <Text style={styles.comboSuffix}>X</Text>
