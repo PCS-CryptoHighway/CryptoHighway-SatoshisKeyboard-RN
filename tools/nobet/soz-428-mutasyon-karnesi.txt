@@ -1,5 +1,5 @@
 # SÖZ 428 mutasyon karnesi (soz_428.py; RN Blok 428, KARAR 122 c)
-TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · ikiz bayt · 59 d′ merdiven EN [KOMBO 4 dosya · YÜKSELT 1 · grafik 3 · onaylı 1 · onaysız 1]
+TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · ikiz bayt · 59 d′ merdiven EN [KOMBO 4 dosya · YÜKSELT 1 · grafik 3 · onaylı 2 · onaysız 0]
 ÖLDÜ M1 B1 HUD düz COMBO · 🔴 B1 src/components/LFAGame/HUD.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
 ÖLDÜ M2 B1 UpgradeModal düz COMBO · 🔴 B1 src/components/LFAGame/UpgradeModal.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
 ÖLDÜ M3 B1 UpgradeBody düz COMBO · 🔴 B1 src/components/Sheet/UpgradeBody.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
@@ -18,8 +18,9 @@ TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · i
 ÖLDÜ M16 B5 KANONIK COMBO geri · 🔴 B5 KANONIK 'COMBO' taşıyor (TR'de farklı söz; düz literal sessiz geçer)
 ÖLDÜ M17 B5 KANONIK UPGRADE geri · 🔴 B5 KANONIK 'UPGRADE' taşıyor (TR'de farklı söz; düz literal sessiz geçer)
 ÖLDÜ M18 R5 ters: onaylı satır onaysıza · 🔴 R5 lfa.hud.combo hem onaysız hem onaylı — ters kural
-ÖLDÜ M19 R5 onaysız satır silindi (yazan çıkardı) · 🔴 R5 lfa.deck.upgrade iki defterde de yok
-ÖLDÜ M23 R5 ters: ikizsiz satır onaylıya · 🔴 R5 lfa.deck.upgrade hem onaysız hem onaylı — ters kural
+ÖLDÜ M19 R5 onay 93 satırı onaylıdan düştü · 🔴 R5 lfa.deck.upgrade onay 93 ONAY'ladı; onaylı defterde olmalı
+ÖLDÜ M23 R5 onay 93 baytı sapar (sha çivisi; RN_TR'ye de uyar) · 🔴 B3 src/localization/locales/tr.json:lfa.deck.upgrade «YÜKSELT!» ≠ «YÜKSELT»
+ÖLDÜ M24 R5 ters: onay 93 satırı onaysıza döndü (iki defter) · 🔴 R5 lfa.deck.upgrade hem onaysız hem onaylı — ters kural
 ÖLDÜ M20 R5 çapasız satır · 🔴 R5 çapasız defter satırı src/localization/locales/tr.json	lfa.loadout.title
 ÖLDÜ M21 R5 defter yok (ölçülemedi ≠ temiz) · 🔴 R5 soz428_onaysiz_tr.txt yok (ölçülemedi, temiz değil)
 ÖLDÜ M22 B4 cizgiler yok (ölçülemedi ≠ temiz) · 🔴 B4 src/sk/terminal/grafik/cizgiler.ts yok (ölçülemedi, temiz değil)

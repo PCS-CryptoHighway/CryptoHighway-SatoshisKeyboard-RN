@@ -5,7 +5,8 @@
 - **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).
 - **B-4 grafik:** `cizgiler.ts` poz.entry/liq/trail `tT('sk.terminal.poz.*')` (iOS'tan üretilmiş tablo: giriş · lik · izleyen stop; EN entry · liq · trailing stop at — iOS baytı birebir).
 - `sabitDize` KANONIK'ten COMBO · UPGRADE çıktı; `chSabitDize` öz-örneği COMBO'nun yakalandığını çiviler.
-- **Nöbet `soz_428`:** taban 🔴 23 → 🟢; mutasyon **23/23**. Python eşitliği iOS 775cf091 ile 10/10.
+- **Nöbet `soz_428`:** taban 🔴 23 → 🟢; mutasyon **23/23**.
+- **Onay 93** (`DENETIM-TR-ONAY-93-RN-2026-10-23.md`, ONAY): `lfa.deck.upgrade` «YÜKSELT» 94411e47dd3c → `soz428_onayli.txt` (2), **onaysız 0**; R5 `ONAY_93` sha çivisi + ters kural; mutasyon **24/24**. Python eşitliği iOS 775cf091 ile 10/10.
 - **Kanıt** (iOS 775cf091 klonu · ana Server d28af556): filo **🟢 68 · 🔴 0** · 🟠 2 · ⚪ 3 ortam · tsc 0 · jest `--no-cache` 3317/3326 kırık 0 · laser_etki 15/15 · esya_rn 154/156 (geçersiz 2 önceden var). Gradle koşulmadı (Android/native dosya yok).
 - **TR karesi (402 + 428: Laser etiketi · TEÇHİZAT sheet · KOMBO): ölçülemedi** — bu kullanıcıda Android SDK / adb / emülatör yok (SDK yalnız `ustareader`'da; kurulum Reader'ın).
 

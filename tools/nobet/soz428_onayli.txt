@@ -1,3 +1,5 @@
 # SÖZ 428 onaylı satırlar — 10-22 kuralı: ikiz anahtarla bayt-eşit RN satırı deftere düşmez (soz_428 R5).
 # lfa.hud.combo «KOMBO» = RN clash.card.combo = iOS laser.hud.combo.
 src/localization/locales/tr.json	lfa.hud.combo
+# Onay 93 (DENETIM-TR-ONAY-93-RN-2026-10-23.md): lfa.deck.upgrade «YÜKSELT» ONAY · sha256[:12] 94411e47dd3c (soz_428 ONAY_93).
+src/localization/locales/tr.json	lfa.deck.upgrade

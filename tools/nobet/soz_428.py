@@ -14,7 +14,8 @@ SÖZ 428 NÖBETİ — KARAR 122 RN dilimi · DERSLER KARAR 122 (c) B-1 · B-3 ·
      adları `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kalır (sayı ≥ 2; KOMBO'ya çevrilirse 🔴).
   B3 YÜKSELT — ControlDeck düz `>UPGRADE<` 0, düğme `t('lfa.deck.upgrade')` EN «UPGRADE» · TR «YÜKSELT». İkiz
      (iOS `Upgrade` · RN `settingsScreen.premium.upgradeCta`) «Yükselt» küçük harfli; stilde büyütme yasak
-     (`tr_bicim` b_ham_stil · KARAR 110 e) → büyük harf bayt yeni → onaysız defter (onay 93). Ölçü: TR bayt =
+     (`tr_bicim` b_ham_stil · KARAR 110 e) → büyük harf bayt yeni → onaysız doğdu; onay 93
+     (`DENETIM-TR-ONAY-93-RN-2026-10-23.md`) ONAY → onaylı, bayt `ONAY_93` sha'sıyla çivili. Ölçü: TR bayt =
      ikizin TR büyük harfi (i/ı yok) ve upgradeLabel'da textTransform 0.
   B4 GRAFİK — `cizgiler.ts` poz.entry/liq/trail başlığı `tT('sk.terminal.poz.entry|liq|trail')`; 'ENTRY' · 'LIQ' ·
      'TRAIL' literali 0; terminal TR tablosu giriş · lik · izleyen stop (iOS'tan üretilir).
@@ -24,6 +25,7 @@ SÖZ 428 NÖBETİ — KARAR 122 RN dilimi · DERSLER KARAR 122 (c) B-1 · B-3 ·
      Ters kural: satır iki defterde 🔴 · onaylı satır onaysıza dönerse 🔴 · çapasız satır 🔴 · defter yok 🔴.
 """
 from __future__ import annotations
+import hashlib
 import json
 import os
 import pathlib
@@ -48,8 +50,9 @@ KANONIK = "tools/ch-dil/sabitDize.ts"
 TR_CAPA = {
     (f"{LOC}/tr.json", "lfa.hud.combo"): (f"{LONCA}/tr.json", "clash.card.combo", "KOMBO"),
 }
-# İkizle bayt-eşit olmayan yeni TR satırı (büyük harf) — onay 93'e kadar onaysız.
+# İkizle bayt-eşit olmayan yeni TR satırı (büyük harf) — onay 93 ONAY (sha256[:12]); bayt saparsa 🔴.
 RN_TR = {(f"{LOC}/tr.json", "lfa.deck.upgrade"): "YÜKSELT"}
+ONAY_93 = {"lfa.deck.upgrade": "94411e47dd3c"}
 IKIZ_BUYUK = {(f"{LOC}/tr.json", "lfa.deck.upgrade"): (f"{LOC}/tr.json", "settingsScreen.premium.upgradeCta")}
 EN_CAPA = {
     (f"{LOC}/en.json", "lfa.hud.combo"): (f"{LONCA}/en.json", "clash.card.combo", "COMBO"),
@@ -173,7 +176,13 @@ def main() -> int:
     for a in sorted(onaysiz & set(TR_CAPA)):
         bulgu.append(f"R5 {a[1]} ikizle bayt-eşit onaylı satır onaysız deftere düştü — ters kural (10-22)")
     for a in sorted(onayli & set(RN_TR)):
-        bulgu.append(f"R5 {a[1]} ikizle bayt-eşit değil; onaylıya yazan taşıyamaz (KARAR 81 c, onay 93)")
+        if a[1] not in ONAY_93:
+            bulgu.append(f"R5 {a[1]} ikizle bayt-eşit değil ve onay 93'te değil; onaylıya yazan taşıyamaz (KARAR 81 c)")
+        elif hashlib.sha256((tablo(a[0]).get(a[1]) or "").encode()).hexdigest()[:12] != ONAY_93[a[1]]:
+            bulgu.append(f"R5 {a[1]} baytı onay 93 sha'sından sapıyor — onaylı kalamaz")
+    for a in sorted(set(RN_TR) - onayli):
+        if a[1] in ONAY_93:
+            bulgu.append(f"R5 {a[1]} onay 93 ONAY'ladı; onaylı defterde olmalı")
     for a in sorted((onaysiz | onayli) - set(TR_CAPA) - set(RN_TR)):
         bulgu.append(f"R5 çapasız defter satırı {a[0]}\t{a[1]}")
     for a in sorted((set(TR_CAPA) | set(RN_TR)) - onayli - onaysiz):

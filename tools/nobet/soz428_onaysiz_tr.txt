@@ -1,4 +1,3 @@
-# ONAYSIZ TR — RN Blok 428 (DERSLER KARAR 122 c B-3; nöbet soz_428 R5) → onay 93.
-# lfa.deck.upgrade «YÜKSELT»: ikiz iOS `Upgrade` / RN upgradeCta «Yükselt» küçük harfli; stilde büyütme yasak (KARAR 110 e) → büyük harf bayt yeni.
-# Yazan satırı ÇIKARMAZ (KARAR 81 c). Biçim: dosya<TAB>anahtar.
-src/localization/locales/tr.json	lfa.deck.upgrade
+# ONAYSIZ TR — RN Blok 428 (DERSLER KARAR 122 c B-3; nöbet soz_428 R5).
+# Yazan satırı ÇIKARMAZ (KARAR 81 c). Onay 93 (DENETIM-TR-ONAY-93-RN-2026-10-23.md, ONAY): lfa.deck.upgrade → soz428_onayli.txt. Defter 0.
+# Biçim: dosya<TAB>anahtar.
