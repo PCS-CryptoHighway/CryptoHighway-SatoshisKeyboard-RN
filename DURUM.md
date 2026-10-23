@@ -1,5 +1,14 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 428 — KARAR 122 (c) RN dilimi B-1 · B-3 · B-4 (`sk-rn-baslik-428` ← `sk-rn-soz-402` cfdd4206; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 428-R; 402'den sonra iner)
+- **B-1 KOMBO:** HUD · UpgradeModal · UpgradeBody · LFAMini düz «COMBO» → `t('lfa.hud.combo')` (mevcut `lfa.hud` nesnesine; EN COMBO · TR KOMBO = iOS `laser.hud.combo` = RN `clash.card.combo`). 59 d′ rehber merdiven `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kaldı (nöbet çiviler).
+- **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).
+- **B-4 grafik:** `cizgiler.ts` poz.entry/liq/trail `tT('sk.terminal.poz.*')` (iOS'tan üretilmiş tablo: giriş · lik · izleyen stop; EN entry · liq · trailing stop at — iOS baytı birebir).
+- `sabitDize` KANONIK'ten COMBO · UPGRADE çıktı; `chSabitDize` öz-örneği COMBO'nun yakalandığını çiviler.
+- **Nöbet `soz_428`:** taban 🔴 23 → 🟢; mutasyon **23/23**. Python eşitliği iOS 775cf091 ile 10/10.
+- **Kanıt** (iOS 775cf091 klonu · ana Server d28af556): filo **🟢 68 · 🔴 0** · 🟠 2 · ⚪ 3 ortam · tsc 0 · jest `--no-cache` 3317/3326 kırık 0 · laser_etki 15/15 · esya_rn 154/156 (geçersiz 2 önceden var). Gradle koşulmadı (Android/native dosya yok).
+- **TR karesi (402 + 428: Laser etiketi · TEÇHİZAT sheet · KOMBO): ölçülemedi** — bu kullanıcıda Android SDK / adb / emülatör yok (SDK yalnız `ustareader`'da; kurulum Reader'ın).
+
 ## 2026-10-23 · RN Blok 402 — KARAR 120 a · b · d RN dilimi + A4 + `sefer.empty` (`sk-rn-soz-402` ← `origin/sk` 6620418f; orkestra local_571a6c0f "ilerle") · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 402-R)
 - **(a)(d) üreteçle:** magaza/rehber/sefer `dil/` iOS'tan (`--ios` kendi salt-okunur klonu; son kök iOS `sk` d3d45916). Değişen: `guide.forge.i3/i4` · `subs.basic.fp2/fp3/fp4` · `purchase.starter.item2` (EN + TR) · `lfa.tut.nav.equip.sub` · `sefer.a11y.send` (A5). «Her upgrade» RN'de 0 (ikizler zaten «yükseltme»). Python eşitliği 15/15 (fp3/item2 sha 5dd8b4b61343 = iOS onay 88 B-1).
 - **(b) A7 ürün kodu:** `ControlDeck.tsx` + `LoadoutBody.tsx` başlığı `t('lfa.loadout.title')` (EN LOADOUT · TR TEÇHİZAT = iOS `EQUIPMENT` TR); ⓘ `lfa.laser.info.loadoutTitle/Body` «TEÇHİZAT» (118 e). `sabitDize` KANONIK'ten LOADOUT çıktı.
