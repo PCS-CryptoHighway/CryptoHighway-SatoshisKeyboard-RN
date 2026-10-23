@@ -67,12 +67,10 @@ def main() -> int:
         ("M6 R2 lfa.deck.upgrade değişti", lambda: metin(f"{LOC}/tr.json", '"upgrade": "YÜKSELT"', '"upgrade": "YÜKSELT AL"')),
         ("M7 R2 alt satır ölçülemez (literal yerine değişken)", lambda: metin(g.DECK, "upgradeSubLabel}>LASERS<", "upgradeSubLabel}>{alt}<")),
         ("M8 R1 EN dokunuldu", lambda: metin(f"{LOC}/en.json", "🔧 UPGRADE — Buy Lasers", "🔧 UPGRADE — Buy lasers")),
-        ("M9 R5 ters: onaysız satır onaylıya (yazan çıkardı)", lambda: (
-            metin("soz431_onaysiz_tr.txt", f"{LOC}/tr.json\tlfa.laser.info.upgradeBody\n", "", kok_mu=False),
-            metin("soz431_onayli.txt", "🔴.\n", f"🔴.\n{LOC}/tr.json\tlfa.laser.info.upgradeBody\n", kok_mu=False))),
-        ("M10 R5 onaysız satır silindi", lambda: metin("soz431_onaysiz_tr.txt", f"{LOC}/tr.json\tlfa.laser.info.upgradeTitle\n", "", kok_mu=False)),
-        ("M11 R5 iki defterde birden", lambda: metin("soz431_onayli.txt", "🔴.\n", f"🔴.\n{LOC}/tr.json\tlfa.laser.info.upgradeTitle\n", kok_mu=False)),
-        ("M12 R5 çapasız satır", lambda: metin("soz431_onaysiz_tr.txt", "upgradeBody\n", "upgradeBody\nsrc/localization/locales/tr.json\tlfa.deck.upgrade\n", kok_mu=False)),
+        ("M9 R5 onay 99 satırı onaylıdan düştü", lambda: metin("soz431_onayli.txt", f"{LOC}/tr.json\tlfa.laser.info.upgradeBody\n", "", kok_mu=False)),
+        ("M10 R5 onay 99 baytı sapar (sha çivisi)", lambda: metin(f"{LOC}/tr.json", "→ lazer mağazası açılır.", "→ lazer dükkânı açılır.")),
+        ("M11 R5 iki defterde birden (onaylı onaysıza döndü)", lambda: metin("soz431_onaysiz_tr.txt", "# Biçim", f"{LOC}/tr.json\tlfa.laser.info.upgradeTitle\n# Biçim", kok_mu=False)),
+        ("M12 R5 çapasız satır", lambda: metin("soz431_onayli.txt", "upgradeBody\n", "upgradeBody\nsrc/localization/locales/tr.json\tlfa.deck.upgrade\n", kok_mu=False)),
         ("M13 R5 defter yok (ölçülemedi ≠ temiz)", lambda: (defter / "soz431_onaysiz_tr.txt").unlink()),
         ("M14 R2 ControlDeck yok (ölçülemedi ≠ temiz)", lambda: (kok / g.DECK).unlink()),
     ]

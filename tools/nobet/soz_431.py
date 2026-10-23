@@ -14,10 +14,12 @@ SÖZ 431 NÖBETİ — ⓘ kartı düğmeyi ekrandaki adıyla anar · DERSLER KAR
      ControlDeck alt satır literalini («LASERS») taşır; TR ⓘ'de «UPGRADE» 0. ControlDeck alt satırı değişirse ya da
      `lfa.deck.upgrade` değişirse 🔴 (ad ikisinden ölçülür, sabit yazılmaz).
   R3 TIRNAK — TR ⓘ satırlarında düz " 0, düğme adı “ ” içinde (KARAR 91).
-  R5 DEFTER — iOS'ta eşi yok → iki TR satırı `soz431_onaysiz_tr.txt`te (yazan çıkaramaz — KARAR 81 c; onay 99).
-     Ters kural: onaylıya yazılırsa 🔴 · onaysızdan düşerse 🔴 · çapasız satır 🔴 · defter yok 🔴.
+  R5 DEFTER — iOS'ta eşi yok → iki TR satırı onaysız doğdu (yazan çıkaramaz — KARAR 81 c). Onay 99
+     (`DENETIM-TR-ONAY-99-RN-2026-10-23.md`, 2 ONAY) → onaylı, bayt `ONAY_99` sha'sıyla çivili. Ters kural: onaylıdan
+     düşerse 🔴 · bayt sha'dan saparsa 🔴 · iki defterde 🔴 · çapasız satır 🔴 · defter yok 🔴.
 """
 from __future__ import annotations
+import hashlib
 import json
 import os
 import pathlib
@@ -34,6 +36,7 @@ TR_CAPA = {
     (f"{LOC}/tr.json", "lfa.laser.info.upgradeTitle"): "🔧 YÜKSELT — Lazer Satın Al",
     (f"{LOC}/tr.json", "lfa.laser.info.upgradeBody"): "Alt paneldeki “YÜKSELT LASERS” düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
 }
+ONAY_99 = {"lfa.laser.info.upgradeTitle": "281d1f4e3424", "lfa.laser.info.upgradeBody": "0f1ecab9e983"}
 EN_CAPA = {
     (f"{LOC}/en.json", "lfa.laser.info.upgradeTitle"): "🔧 UPGRADE — Buy Lasers",
     (f"{LOC}/en.json", "lfa.laser.info.upgradeBody"): "Press the \"UPGRADE LASERS\" button on the bottom panel → the laser shop opens. There are 10 different laser tiers. Each laser you buy raises its cost by 15%. You buy lasers by spending combo — invest so you can earn faster.",
@@ -108,7 +111,13 @@ def main() -> int:
     for a in sorted(onaysiz & onayli):
         bulgu.append(f"R5 {a[1]} hem onaysız hem onaylı — ters kural")
     for a in sorted(onayli & set(TR_CAPA)):
-        bulgu.append(f"R5 {a[1]} iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 99)")
+        if a[1] not in ONAY_99:
+            bulgu.append(f"R5 {a[1]} iOS'ta eşi yok ve onay 99'da değil; onaylıya yazan taşıyamaz (KARAR 81 c)")
+        elif hashlib.sha256(tr.get(a[1], "").encode()).hexdigest()[:12] != ONAY_99[a[1]]:
+            bulgu.append(f"R5 {a[1]} baytı onay 99 sha'sından sapıyor — onaylı kalamaz")
+    for a in sorted(set(TR_CAPA) - onayli):
+        if a[1] in ONAY_99:
+            bulgu.append(f"R5 {a[1]} onay 99 ONAY'ladı; onaylı defterde olmalı")
     for a in sorted((onaysiz | onayli) - set(TR_CAPA)):
         bulgu.append(f"R5 çapasız defter satırı {a[0]}\t{a[1]}")
     for a in sorted(set(TR_CAPA) - onaysiz - onayli):
@@ -120,7 +129,7 @@ def main() -> int:
             print("🔴", b)
         print(f"🔴 soz_431: {len(bulgu)} bulgu [{ozet}]")
         return 1
-    print(f"✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“{tam}”) · UPGRADE 0 · düz \" 0 (onay 99) [{ozet}]")
+    print(f"✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“{tam}”) · UPGRADE 0 · düz \" 0 (onay 99 2/2) [{ozet}]")
     return 0
 
 

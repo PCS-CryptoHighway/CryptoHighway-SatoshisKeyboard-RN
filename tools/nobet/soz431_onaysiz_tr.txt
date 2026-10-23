@@ -1,4 +1,3 @@
-# ONAYSIZ TR — RN Blok 431 (DERSLER KARAR 118 e · 91; nöbet soz_431 R5). iOS'ta ⓘ ikizi yok → onay 99 başka göz.
-# Yazan satırı ÇIKARMAZ (KARAR 81 c). Biçim: dosya<TAB>anahtar (yeni bayt soz_431.py TR_CAPA'da).
-src/localization/locales/tr.json	lfa.laser.info.upgradeTitle
-src/localization/locales/tr.json	lfa.laser.info.upgradeBody
+# ONAYSIZ TR — RN Blok 431 (DERSLER KARAR 118 e · 91; nöbet soz_431 R5). iOS'ta ⓘ ikizi yok → yeni satır burada doğar.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c). Onay 99 (DENETIM-TR-ONAY-99-RN-2026-10-23.md, 2 ONAY): upgradeTitle · upgradeBody → soz431_onayli.txt. Defter 0.
+# Biçim: dosya<TAB>anahtar.

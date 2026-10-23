@@ -1,1 +1,4 @@
-# SÖZ 431 onaylı satırlar (onay 99 sonrası). Ters kural: onaylı satır onaysıza dönerse ya da onaysız yazanca buraya taşınırsa 🔴.
+# SÖZ 431 onaylı satırlar. Ters kural: onaylı satır onaysıza dönerse, buradan düşerse ya da baytı sha'dan saparsa 🔴.
+# Onay 99 (DENETIM-TR-ONAY-99-RN-2026-10-23.md, 2 ONAY · 0 DÜZELT): upgradeTitle 281d1f4e3424 · upgradeBody 0f1ecab9e983 (soz_431 ONAY_99).
+src/localization/locales/tr.json	lfa.laser.info.upgradeTitle
+src/localization/locales/tr.json	lfa.laser.info.upgradeBody

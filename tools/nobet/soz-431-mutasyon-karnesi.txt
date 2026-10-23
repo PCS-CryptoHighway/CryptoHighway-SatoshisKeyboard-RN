@@ -1,5 +1,5 @@
 # SÖZ 431 mutasyon karnesi (soz_431.py; RN Blok 431, KARAR 118 e)
-TABAN rc=0 · ✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“YÜKSELT LASERS”) · UPGRADE 0 · düz " 0 (onay 99) [çapa TR 2 + EN 2 · onaylı 0 · onaysız 2]
+TABAN rc=0 · ✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“YÜKSELT LASERS”) · UPGRADE 0 · düz " 0 (onay 99 2/2) [çapa TR 2 + EN 2 · onaylı 2 · onaysız 0]
 ÖLDÜ M1 R1/R2 TR başlık UPGRADE geri · 🔴 R1 src/localization/locales/tr.json:lfa.laser.info.upgradeTitle «🔧 UPGRADE — Lazer Satın Al» ≠ «🔧 YÜKSELT — Lazer Satı
 ÖLDÜ M2 R1/R2/R3 TR gövde eski bayt · 🔴 R1 src/localization/locales/tr.json:lfa.laser.info.upgradeBody «Alt paneldeki "UPGRADE LASERS" düğmesine bas → lazer m
 ÖLDÜ M3 R3 düz tırnak (ad doğru) · 🔴 R1 src/localization/locales/tr.json:lfa.laser.info.upgradeBody «Alt paneldeki "YÜKSELT LASERS" düğmesine bas → lazer m
@@ -8,9 +8,9 @@ TABAN rc=0 · ✅ soz_431: ⓘ düğmeyi ekrandaki adıyla anar (“YÜKSELT LAS
 ÖLDÜ M6 R2 lfa.deck.upgrade değişti · 🔴 R2 upgradeTitle düğme adını «YÜKSELT AL» taşımıyor «🔧 YÜKSELT — Lazer Satın Al»
 ÖLDÜ M7 R2 alt satır ölçülemez (literal yerine değişken) · 🔴 R2 düğme adı ölçülemedi (src/components/LFAGame/ControlDeck.tsx alt satır literali / lfa.deck.upgrade) — temiz değil
 ÖLDÜ M8 R1 EN dokunuldu · 🔴 R1 src/localization/locales/en.json:lfa.laser.info.upgradeTitle «🔧 UPGRADE — Buy lasers» ≠ «🔧 UPGRADE — Buy Lasers»
-ÖLDÜ M9 R5 ters: onaysız satır onaylıya (yazan çıkardı) · 🔴 R5 lfa.laser.info.upgradeBody iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 99)
-ÖLDÜ M10 R5 onaysız satır silindi · 🔴 R5 lfa.laser.info.upgradeTitle iki defterde de yok (yazan çıkaramaz)
-ÖLDÜ M11 R5 iki defterde birden · 🔴 R5 lfa.laser.info.upgradeTitle hem onaysız hem onaylı — ters kural
+ÖLDÜ M9 R5 onay 99 satırı onaylıdan düştü · 🔴 R5 lfa.laser.info.upgradeBody onay 99 ONAY'ladı; onaylı defterde olmalı
+ÖLDÜ M10 R5 onay 99 baytı sapar (sha çivisi) · 🔴 R1 src/localization/locales/tr.json:lfa.laser.info.upgradeBody «Alt paneldeki “YÜKSELT LASERS” düğmesine bas → lazer d
+ÖLDÜ M11 R5 iki defterde birden (onaylı onaysıza döndü) · 🔴 R5 lfa.laser.info.upgradeTitle hem onaysız hem onaylı — ters kural
 ÖLDÜ M12 R5 çapasız satır · 🔴 R5 çapasız defter satırı src/localization/locales/tr.json	lfa.deck.upgrade
 ÖLDÜ M13 R5 defter yok (ölçülemedi ≠ temiz) · 🔴 R5 soz431_onaysiz_tr.txt yok (ölçülemedi, temiz değil)
 ÖLDÜ M14 R2 ControlDeck yok (ölçülemedi ≠ temiz) · 🔴 R2 düğme adı ölçülemedi (src/components/LFAGame/ControlDeck.tsx alt satır literali / lfa.deck.upgrade) — temiz değil
