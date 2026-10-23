@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 432-R — KARAR 123 S1 RN dilimi: ekisiz tier → kademe (`sk-rn-kademe-432` ← `origin/sk` 66c2b445; orkestra local_3b2e4438) · Opus 5.5 · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 432-R)
+- **24 satır, 24'ü iOS ikizi.** Dosyalar: `sezon/dil/tr.json` 13 · `rehber/dil/tr.json` 6 · `gunlukDonus/dil/tr.json` 4 · `ilerleme/dil/tr.json` 1. Her satırın eski baytı iOS'taki eski bayta eşit. Yeni bayt iOS 5ffac2fa onaylı baytı (onay 94-I); Python eşitliği ve sha256[:12] okunanla eşit, 24/24. Bu yüzden onaylı deftere girdi (10-22 kuralı); **onaysız defter 0, onay 94-R gerekmiyor**. Highway Pass · Premium Pass · PREMIUM · COMBO kaldı. EN değişmedi. `lfa.laser.info.upgrade*` (431) dokunulmadı.
+- **Literal:** `HighwayPassEkrani.tsx:133` XP çubuğu «`TIER ${n}`» TR'de de EN çiziyordu → `sT('highway.milestone.tier', 'TIER %d', n)`; EN bayt aynı. `src/screens/Admin` «Tier ${i}» yönetici formu EN'dir, TR yüzeyi yok → kapsam dışı.
+- **Nöbet `ek_391`** iOS 5ffac2fa'dan eşitlendi ve depo bilir hâle geldi:
+  - Y7: ekisiz tier 0.
+  - Y7b: RN'de TS literali 0.
+  - Y7c: `ek391_onay94.txt` iOS sha çivisi.
+  Kırmızı 53820568 🔴 25. Mutasyon betiği iki yerde düzeldi: kopya yalnız gerçek deponun işaretini kurar (önce dördü birden kuruluyordu, kopya hep iOS sanılıyordu) ve mutasyonun yarattığı dosyayı geri alır. Sonuç `ek_391_mutasyon` **33/33**; çalışma ağacında artık 0.
+- **Üreticiler:** `gunlukDonus/dil/uret.mjs` · `rehber/dil/uret.mjs` · `sezon/dil/cikar.mjs` · `ilerleme/kaynak/cikar.mjs` `--dogrula --ios` → iOS 5ffac2fa ile birebir 🟢. Yani Python baytı = üretici baytı.
+- **Çapa devri:** `gunluk_donus` iOS ref 50dffdc9 → 5ffac2fa (D7). TR sayı eki tabloları: `turkceSayiEki.test.ts` 15 · `kapilar.test.ts` 5 · `sahne-b.test.tsx` 1. Yalnız TR literali değişti; EN yedek «Tier %d Reached» kaldı. `gunluk_donus_mutasyon` 34/34, ağaç temiz.
+- **Kanıt** (iOS 5ffac2fa salt-okunur klonu · ana Server, ref 85b2dbbc): filo **🟢 68 · 🔴 0** · 🟠 2 · ⚪ 3 · tsc 0 · jest `--no-cache` 3321/3330 kırık 0 · ad taraması 0.
+- ⚠ **Server ref cc9ca554 (Server 421) ile** `cuzdan_gecmisi` 🔴 1 ve jest 2 kırık çıkıyor (S2 kaynak etiketi: Server'da yeni tür). Bu blokta değil, cüzdan dosyası değişikliği 0. Ayrı RN aynası işi.
+- **TR karesi ölçülemedi:** bu kullanıcıda Android SDK / adb / emülatör yok.
+
 ## 2026-10-23 · RN Blok 428 — KARAR 122 (c) RN dilimi B-1 · B-3 · B-4 (`sk-rn-baslik-428` ← `sk-rn-soz-402` cfdd4206; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 428-R; 402'den sonra iner)
 - **B-1 KOMBO:** HUD · UpgradeModal · UpgradeBody · LFAMini düz «COMBO» → `t('lfa.hud.combo')` (mevcut `lfa.hud` nesnesine; EN COMBO · TR KOMBO = iOS `laser.hud.combo` = RN `clash.card.combo`). 59 d′ rehber merdiven `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kaldı (nöbet çiviler).
 - **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).
