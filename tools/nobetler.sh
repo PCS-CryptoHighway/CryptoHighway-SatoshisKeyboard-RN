@@ -86,6 +86,7 @@ NOBETLER=(
   "tools/nobet/unvan_369.py"
   "tools/nobet/ek_391.py"
   "tools/nobet/soz_402.py"
+  "tools/nobet/soz_428.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"
