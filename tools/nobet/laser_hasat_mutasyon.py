@@ -75,8 +75,9 @@ M = [
          "your combo, lasers and items are kept even if the app is closed. The game")], N),
     ("M20 TR onaylı statusReady sapar (yalnız ONAY_340 çivisi)", [
         (LT, "Sen yokken lazerin biriktirdiğini toplamak için dokun.", "Sen yokken lazerin biriktirdiğini toplamak için bas.")], N),
-    ("M21 TR onaylı loadoutBody sapar (338 satırı, ONAY_340 çivisi)", [
-        (LT, "eşyaları orada kuşan ya da çıkar.", "eşyaları orada kuşan ya da kaldır.")], N),
+    # RN 402 DEVIR_402: loadoutBody ONAY_340'tan soz_402'ye geçti → M21 aynı yasayı başka onaylı satırda dener.
+    ("M21 TR onaylı statusNone sapar (ONAY_340 çivisi)", [
+        (LT, "Bekleyen bir şey yok. Lazer sen yokken dolar.", "Bekleyen bir şey yok. Lazer sen yokken birikir.")], N),
     ("M22 onaylı offlineTitle satırı deftere geri yazılır (onay 53 ters kural)", [
         (DEF, "# Defter 338 + 340 0 satır. Onay 53 sonrası defter boş: 0 veri satırı.\n",
          "# Defter 338 + 340 0 satır. Onay 53 sonrası defter boş: 0 veri satırı.\nlfa.laser.info.offlineTitle\t\"💾 Çevrimdışı Kazanç\"\n")], N),

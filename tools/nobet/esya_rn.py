@@ -511,8 +511,9 @@ GERCEKLES_IZIN = {
 # E12 bayt bayt çiviler.
 ONAY_334 = {
     (_PIY, "sk.m3.piyasa.board.bos"): "BOŞ · BUGÜN SONUÇLANMIŞ İŞLEM YOK",
+    # RN 402: sefer.empty Server 417 / iOS 415 d3d45916 baytı (KARAR 124, onay 98 ONAY); aynı bayt `soz_402` R1 + R1b.
     ("src/sk/ekranlar/sefer/dil/tr.json", "sefer.empty"):
-        "Sefere yollayacak parça yok. Yol yalnız kazandığını alır: LFA'da düşen ya da günlük tablonun ödediği bir parça.",
+        "Sefere yollayacak teçhizat yok. Yol yalnız kazandığını alır: LFA'da düşen ya da tablonun ödediği teçhizat.",
 }
 for (c, k), beklenen in sorted(ONAY_334.items()):
     if tablo.get((c, k)) != beklenen:
@@ -666,11 +667,13 @@ for a in sorted(BEKLENEN_320):
 # Onay 48 (DENETIM-TR-ONAY-48-SERVER-RN-2026-10-15): defter 343 boşaldı, onaylı metin burada bayt bayt çivili (onay 43/45/47 kalıbı;
 # iOS 317 6e3e79c9 aynı baytı taşır, `dil-ustune` magaza KAPANDI). RN 389: `guide.forge.i4` (KARAR 118 S6) · `guide.subs.i3`
 # («işlev», 118 S2) iOS 382 baytına geçti — onay 82 (DENETIM-TR-ONAY-82-IOS-2026-10-22 #16 · #17) ONAY.
+# RN 402: `guide.forge.i4` iOS 395 f3821ffa baytına geçti (KARAR 120 a, iki motor) — onay 88 (DENETIM-TR-ONAY-88-IOS-2026-10-23) ONAY;
+# aynı bayt `soz_402` R1'de de çivili.
 ONAY_343 = {
     (_MAG, "guide.forge.i1"):
         "Eşyaları 4 kademede yükselt: Standard > Paragon > Ancient > Primal Ancient",
     (_MAG, "guide.forge.i4"):
-        "Copy Scroll, Standard'da +9'a kadar feda eşyasının yerine geçer; Paragon geçişi ve üstü gerçek feda ister.",
+        "Copy Scroll feda eşyasının yerine geçer: klavyede ve Quantum Reforge Master'ında her adımda; teçhizatta yalnız Standard'da +9'a kadar — Paragon geçişi ve üstü gerçek feda ister.",
     (_MAG, "guide.subs.i2"):
         "Premium: girişte tüm taban eşyalar Standard + APS Master — sonra 4.000 Gold ve taban set yeniden",
     (_MAG, "guide.subs.i3"):

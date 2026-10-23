@@ -1074,6 +1074,7 @@
       "perTap": "Per Tap"
     },
     "loadout": {
+      "title": "LOADOUT",
       "noDescription": "No description",
       "slotN": "SLOT {{n}}",
       "off": "OFF",

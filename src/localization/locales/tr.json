@@ -1069,8 +1069,8 @@
         "cptLasersTitle": "CPT Lazerleri (Dokunuş):",
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
         "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
-        "loadoutTitle": "🎒 LOADOUT — Eşya Yuvaları",
-        "loadoutBody": "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
+        "loadoutTitle": "🎒 TEÇHİZAT — Eşya Yuvaları",
+        "loadoutBody": "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, TEÇHİZAT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
         "offlineTitle": "💾 Çevrimdışı Kazanç",
         "offlineBody": "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat çevrimdışı kazanç birikir. Uygulamayı açtığında çevrimdışı kombo otomatik olarak eklenir.",
         "storeTitle": "📊 Bu cihazda saklanır",
@@ -1110,6 +1110,7 @@
       "perTap": "Vuruş Başına"
     },
     "loadout": {
+      "title": "TEÇHİZAT",
       "noDescription": "Açıklama yok",
       "slotN": "YUVA {{n}}",
       "off": "KAPALI",

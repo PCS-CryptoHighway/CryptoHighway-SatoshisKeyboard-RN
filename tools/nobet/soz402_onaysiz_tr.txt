@@ -1,0 +1,3 @@
+# ONAYSIZ TR — RN Blok 402 (DERSLER KARAR 120 b · 118 e; nöbet soz_402 R5). iOS'ta eşi olmayan yeni TR satırı burada doğar.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c). Onay 92 (DENETIM-TR-ONAY-92-RN-2026-10-23.md, 2/2 ONAY): loadoutTitle · loadoutBody → soz402_onayli.txt. Defter 0.
+# Biçim: dosya<TAB>anahtar (yeni bayt soz_402.py RN_TR'de).

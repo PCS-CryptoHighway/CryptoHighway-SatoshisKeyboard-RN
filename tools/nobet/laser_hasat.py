@@ -21,7 +21,7 @@ her istemcide aynı kartla; (2) RN'nin cihaz-içi idle oyunu aynen kalır. İste
      `['wallet']`'ı tazeler; `canClaim` false → `SkOdulDuvari kaynak="lfa_laser"` + `SkHesapBaglaSheet`;
      403 `ACCOUNT_LINK_REQUIRED` bağlama sayfasını açar; yeni söz canlı dil (simulated/stale/bayat/demo 0).
   N5 RN-yerli yeni TR satırları (`onaysiz_340.BEKLENEN_340`) onaysız defterde tablo değeriyle bayt bayt.
-     Onay 51 + 53: onaylı 17 satır `ONAY_340` çivisinde tablo değeriyle bayt bayt; onaylı satır deftere geri girerse 🔴.
+     Onay 51 + 53: onaylı 16 satır (17; loadoutBody DEVIR_402 → soz_402) `ONAY_340` çivisinde tablo değeriyle bayt bayt; onaylı satır deftere geri girerse 🔴.
   N6 (onay 51 A-2 · §B) `lfa.laser.*` TR'de İngilizce «offline» 0 (söz «çevrimdışı»); `storeBody` EN+TR eşya
      cümlesinde cihaz-kayıt iddiası (cihaz/device · korun/kept · saklan/saved) 0 ve cümle sunucuyu anar (KARAR 106/111).
 iOS okunamazsa ⚪ ölçülemedi (yeşil değil).
@@ -207,9 +207,9 @@ if "'lfa_laser'" not in (oku(DUVAR) or ""):
 # ── N5 ─────────────────────────────────────────────────────────────────────
 # Onay 51 (DENETIM-TR-ONAY-51-RN-LASER-2026-10-15, başka göz): 13 ONAY satırı defterden ve BEKLENEN_338/340'tan çıktı; onaylı metin
 # burada tablo değeriyle bayt bayt çivili (onay 43/45/47/48 kalıbı; loadoutBody Blok 338'in satırı, aynı okuma).
+# DEVIR_402 (RN Blok 402, KARAR 120 b): `lfa.laser.info.loadoutBody` yeni bayt «TEÇHİZAT listesi» → onay 51 çivisinden
+# çıktı; yeni bayt `soz_402` RN_TR + `soz402_onaysiz_tr.txt` (onay 92).
 ONAY_340 = {
-    "lfa.laser.info.loadoutBody":
-        "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, LOADOUT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
     "lfa.laser.yield.title":
         "Laser Verimi",
     "lfa.laser.yield.claim":
