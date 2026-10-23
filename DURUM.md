@@ -5,6 +5,7 @@
 - Pazar yalnız +0 işlem görür. RN'de pazara giden iki yol (ölçüldü): envanter sheet'i → `OpenMerchantBody` (`POST /store/items`, `satilabilirMi` süzer) ve Terminal › Merchant SELL (en çok adet `userItems.find(itemId)` = ilk eşleşen satır, +3 olabilirdi; Server rezervasyonu yalnız `level: 0`). Toplu satış yok.
 - Ürün kodu: `inventory.types.ts` `pazardaIslenirMi` (`(level ?? 0) === 0`) → `satilabilirMi`'ye eklendi; `pazarSatiri(items, itemId)` Merchant SELL adedini +0 satırından okur. Yeni metin baytı yok (Server 425a `LEVELED_ITEM_NOT_TRADABLE` beklenir).
 - Önce 🔴: `__tests__/sk-aktarim/pazar-seviye.test.ts` 3/3 kırmızı → yeşil.
+- GOLD (orkestra, aynı blok): `satilabilirMi` GOLD'u dışlar (iOS `isSellable` `itemCode != "GOLD"`, `ITEM_CODES.GOLD`). Önce 🔴 1/4 → 🟢 4/4; mutasyon (GOLD şartı silindi) → 🔴, geri alındı. tsc 0 · jest `--no-cache` 3319/3330, kırık yine yalnız `sefer/sozlesme` 2.
 - Kanıt: tsc 0 · jest `--no-cache` **3318/3329**, kırık 2 = `sefer/sozlesme.test.ts` (iOS `origin/sk` `sefer.empty` 415 baytı; RN 402 getirir → iniş sırası) · filo (ana `IOS` 055f990f · `Server` d28af556 kökleri) 🟢 74 · 🔴 9 · 🟠 2 · ⚪ 2 — 🔴'lerin hepsi iOS ↔ RN taban dil farkı (sk_sefer · sk_rehber_dil · sk_magaza_sozlesme · jest), bu dilimin dosyalarına dokunmuyor. Gradle koşulmadı. Sim karesi: **ölçülemedi** (hazır RN `.app` yok; +N eşyalı oturumlu kullanıcı gerekir).
 
 ## 2026-10-22 · RN Blok 391 — onay 87 §L + iniş hazırlığı (`sk-rn-ek-391`; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 391-R)

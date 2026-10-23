@@ -1,4 +1,5 @@
 import { ItemMetadata } from '../../store/LFA/types';
+import { ITEM_CODES } from '../../constants/items';
 
 export interface IUserItem {
   id: string;
@@ -40,9 +41,17 @@ export const aktarilabilir = (item: Pick<IUserItem, 'sk'>): boolean => item.sk?.
  */
 export const pazardaIslenirMi = (item: Pick<IUserItem, 'level'>): boolean => (item.level ?? 0) === 0;
 
-/** Satışa (oyuncu mağazası) sunulabilir mi — iOS `ItemStageView.isSellable` / CreateStoreItem süzgeci. */
-export const satilabilirMi = (item: Pick<IUserItem, 'availableQuantity' | 'quantity' | 'sk' | 'level'>): boolean =>
-  (item.availableQuantity ?? item.quantity ?? 0) > 0 && aktarilabilir(item) && pazardaIslenirMi(item);
+/**
+ * Satışa (oyuncu mağazası) sunulabilir mi — iOS `ItemStageView.isSellable` / CreateStoreItem süzgeci.
+ * GOLD para birimidir, ilan edilmez (iOS `itemCode != "GOLD"`).
+ */
+export const satilabilirMi = (
+  item: Pick<IUserItem, 'availableQuantity' | 'quantity' | 'sk' | 'level' | 'itemCode'>,
+): boolean =>
+  (item.availableQuantity ?? item.quantity ?? 0) > 0 &&
+  item.itemCode !== ITEM_CODES.GOLD &&
+  aktarilabilir(item) &&
+  pazardaIslenirMi(item);
 
 /** Bir eşyanın pazarda işlem gören satırı (+0); aynı eşyanın +N satırı adet vermez. */
 export const pazarSatiri = <T extends Pick<IUserItem, 'itemId' | 'level'>>(

@@ -43,3 +43,10 @@ test('Merchant SELL en çok adedi pazar satırından okur (ilk eşleşen satırd
   expect(kaynak).toMatch(/pazarSatiri\(userItems, selectedPair\.baseItemId\)/);
   expect(kaynak).not.toMatch(/item\.itemId === selectedPair\.baseItemId/);
 });
+
+test('satış seçicisi: GOLD sunulmaz (iOS `ItemStageView.isSellable` `itemCode != "GOLD"`); başka kod sunulur', () => {
+  expect(satilabilirMi(satir({ itemCode: 'GOLD', level: 0 }))).toBe(false);
+  expect(satilabilirMi(satir({ itemCode: 'GOLD' }))).toBe(false);
+  expect(satilabilirMi(satir({ itemCode: 'REFINE_MASTER', level: 0 }))).toBe(true);
+  expect(satilabilirMi(satir({ itemCode: undefined }))).toBe(true);
+});
