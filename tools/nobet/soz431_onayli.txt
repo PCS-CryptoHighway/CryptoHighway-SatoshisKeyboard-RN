@@ -1,0 +1,1 @@
+# SÖZ 431 onaylı satırlar (onay 99 sonrası). Ters kural: onaylı satır onaysıza dönerse ya da onaysız yazanca buraya taşınırsa 🔴.
