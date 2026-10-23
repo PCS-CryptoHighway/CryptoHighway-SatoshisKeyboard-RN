@@ -23,6 +23,7 @@ import { useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
 import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
+import { pazarSatiri } from '../../../../../../services/inventory/inventory.types';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -90,9 +91,8 @@ const Action = () => {
 
     // Envanter kontrolü (ortak)
     const userItems = userItemsData?.pages.flatMap(p => p.data) ?? [];
-    const userItem = userItems.find(
-      item => item.itemId === selectedPair.baseItemId,
-    );
+    // Pazar yalnız +0 satırını rezerve eder (KARAR 130 a): +N satırı adet vermez.
+    const userItem = pazarSatiri(userItems, selectedPair.baseItemId);
     const inventoryQty = userItem?.availableQuantity ?? 0;
 
     // --- TIME (LIMIT) MODE ---

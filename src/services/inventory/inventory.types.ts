@@ -1,4 +1,5 @@
 import { ItemMetadata } from '../../store/LFA/types';
+import { ITEM_CODES } from '../../constants/items';
 
 export interface IUserItem {
   id: string;
@@ -33,9 +34,30 @@ export interface IUserItem {
  */
 export const aktarilabilir = (item: Pick<IUserItem, 'sk'>): boolean => item.sk?.transferable !== false;
 
-/** Satışa (oyuncu mağazası) sunulabilir mi — iOS `ItemStageView.isSellable` / CreateStoreItem süzgeci. */
-export const satilabilirMi = (item: Pick<IUserItem, 'availableQuantity' | 'quantity' | 'sk'>): boolean =>
-  (item.availableQuantity ?? item.quantity ?? 0) > 0 && aktarilabilir(item);
+/**
+ * Pazar yalnız +0 işlem görür (DERSLER KARAR 130 a): Server `createStoreItem`
+ * seviyeli satırı reddeder (`LEVELED_ITEM_NOT_TRADABLE`), emir rezervasyonu
+ * yalnız `level: 0` satırına bakar. Seviyesi gelmeyen satır +0'dır.
+ */
+export const pazardaIslenirMi = (item: Pick<IUserItem, 'level'>): boolean => (item.level ?? 0) === 0;
+
+/**
+ * Satışa (oyuncu mağazası) sunulabilir mi — iOS `ItemStageView.isSellable` / CreateStoreItem süzgeci.
+ * GOLD para birimidir, ilan edilmez (iOS `itemCode != "GOLD"`).
+ */
+export const satilabilirMi = (
+  item: Pick<IUserItem, 'availableQuantity' | 'quantity' | 'sk' | 'level' | 'itemCode'>,
+): boolean =>
+  (item.availableQuantity ?? item.quantity ?? 0) > 0 &&
+  item.itemCode !== ITEM_CODES.GOLD &&
+  aktarilabilir(item) &&
+  pazardaIslenirMi(item);
+
+/** Bir eşyanın pazarda işlem gören satırı (+0); aynı eşyanın +N satırı adet vermez. */
+export const pazarSatiri = <T extends Pick<IUserItem, 'itemId' | 'level'>>(
+  items: readonly T[],
+  itemId: string | null | undefined,
+): T | undefined => items.find(item => item.itemId === itemId && pazardaIslenirMi(item));
 
 /** Server `sk-klavye/aktarim.rules.ts` `SK_AKTARIM_HATA_KODU`. */
 export const SK_AKTARIM_HATA_KODU = 'SK_ITEM_NOT_TRANSFERABLE';

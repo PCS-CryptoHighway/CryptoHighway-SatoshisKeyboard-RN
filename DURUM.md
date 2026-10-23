@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 430 — KARAR 130 (a) istemci aynası (`sk-rn-pazar-430` ← `origin/sk` 6620418f; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk` ff orkestrada**
+
+- Pazar yalnız +0 işlem görür. RN'de pazara giden iki yol (ölçüldü): envanter sheet'i → `OpenMerchantBody` (`POST /store/items`, `satilabilirMi` süzer) ve Terminal › Merchant SELL (en çok adet `userItems.find(itemId)` = ilk eşleşen satır, +3 olabilirdi; Server rezervasyonu yalnız `level: 0`). Toplu satış yok.
+- Ürün kodu: `inventory.types.ts` `pazardaIslenirMi` (`(level ?? 0) === 0`) → `satilabilirMi`'ye eklendi; `pazarSatiri(items, itemId)` Merchant SELL adedini +0 satırından okur. Yeni metin baytı yok (Server 425a `LEVELED_ITEM_NOT_TRADABLE` beklenir).
+- Önce 🔴: `__tests__/sk-aktarim/pazar-seviye.test.ts` 3/3 kırmızı → yeşil.
+- GOLD (orkestra, aynı blok): `satilabilirMi` GOLD'u dışlar (iOS `isSellable` `itemCode != "GOLD"`, `ITEM_CODES.GOLD`). Önce 🔴 1/4 → 🟢 4/4; mutasyon (GOLD şartı silindi) → 🔴, geri alındı. tsc 0 · jest `--no-cache` 3319/3330, kırık yine yalnız `sefer/sozlesme` 2.
+- Kanıt: tsc 0 · jest `--no-cache` **3318/3329**, kırık 2 = `sefer/sozlesme.test.ts` (iOS `origin/sk` `sefer.empty` 415 baytı; RN 402 getirir → iniş sırası) · filo (ana `IOS` 055f990f · `Server` d28af556 kökleri) 🟢 74 · 🔴 9 · 🟠 2 · ⚪ 2 — 🔴'lerin hepsi iOS ↔ RN taban dil farkı (sk_sefer · sk_rehber_dil · sk_magaza_sozlesme · jest), bu dilimin dosyalarına dokunmuyor. Gradle koşulmadı. Sim karesi: **ölçülemedi** (hazır RN `.app` yok; +N eşyalı oturumlu kullanıcı gerekir).
 ## 2026-10-23 · RN Blok 402 — KARAR 120 a · b · d RN dilimi + A4 + `sefer.empty` (`sk-rn-soz-402` ← `origin/sk` 6620418f; orkestra local_571a6c0f "ilerle") · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 402-R)
 - **(a)(d) üreteçle:** magaza/rehber/sefer `dil/` iOS'tan (`--ios` kendi salt-okunur klonu; son kök iOS `sk` d3d45916). Değişen: `guide.forge.i3/i4` · `subs.basic.fp2/fp3/fp4` · `purchase.starter.item2` (EN + TR) · `lfa.tut.nav.equip.sub` · `sefer.a11y.send` (A5). «Her upgrade» RN'de 0 (ikizler zaten «yükseltme»). Python eşitliği 15/15 (fp3/item2 sha 5dd8b4b61343 = iOS onay 88 B-1).
 - **(b) A7 ürün kodu:** `ControlDeck.tsx` + `LoadoutBody.tsx` başlığı `t('lfa.loadout.title')` (EN LOADOUT · TR TEÇHİZAT = iOS `EQUIPMENT` TR); ⓘ `lfa.laser.info.loadoutTitle/Body` «TEÇHİZAT» (118 e). `sabitDize` KANONIK'ten LOADOUT çıktı.
