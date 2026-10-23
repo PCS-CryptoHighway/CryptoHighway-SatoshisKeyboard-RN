@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-23 · RN Blok 431 — ⓘ Laser kartı düğmeyi ekrandaki adıyla anar (`sk-rn-bilgi-431` ← `origin/sk` 66c2b445; orkestra local_3b2e4438) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 431-R)
+- **Ölçüm:** ControlDeck düğmesi TR'de iki satır: `t('lfa.deck.upgrade')` «YÜKSELT» + sabit «LASERS» (KANONIK). EN ⓘ bunu «UPGRADE LASERS» diye birleştiriyor → TR tam ad **«YÜKSELT LASERS»**. iOS'ta bu ⓘ ikizi **yok** (iOS c74530f9 · 5ffac2fa grep 0).
+- **TR:** `lfa.laser.info.upgradeTitle` «🔧 YÜKSELT — Lazer Satın Al» · `upgradeBody` «Alt paneldeki “YÜKSELT LASERS” düğmesine bas …» (düz " → “ ”, KARAR 91). EN dokunulmadı. **Onay 99: 2 satır** (`soz431_onaysiz_tr.txt`).
+- **Nöbet `soz_431`** (R1 çapa · R2 ad ekrandan ölçülür: `lfa.deck.upgrade` + ControlDeck alt satır literali · R3 tırnak · R5 iki defter ters kural): taban 🔴 7 → 🟢; mutasyon **14/14**. `ek_391` upgradeBody çapası `DEVIR_431` ile çıktı (çapa 48/48; mutasyon 25/25).
+- **Kanıt** (iOS c74530f9 klonu · Server 85b2dbbc): filo **🟢 69 · 🔴 0** · 🟠 2 · ⚪ 3 · jest `--no-cache` 3321/3330 kırık 0 · tsc 0 · laser_hasat mutasyon 22/22. iOS **5ffac2fa** köküyle filo 🔴 5 + jest 2: hepsi iOS ayna farkı (iOS 427 tier → kademe: sezon · rehber · günlük dönüş · tr_sayi_eki · ilerleme) — bu dalla ilgisi yok; **RN 427 aynası ayrı dilim gerekir**.
+- TR karesi: ölçülemedi (bu kullanıcıda Android SDK / emülatör yok).
+
 ## 2026-10-23 · RN Blok 428 — KARAR 122 (c) RN dilimi B-1 · B-3 · B-4 (`sk-rn-baslik-428` ← `sk-rn-soz-402` cfdd4206; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 428-R; 402'den sonra iner)
 - **B-1 KOMBO:** HUD · UpgradeModal · UpgradeBody · LFAMini düz «COMBO» → `t('lfa.hud.combo')` (mevcut `lfa.hud` nesnesine; EN COMBO · TR KOMBO = iOS `laser.hud.combo` = RN `clash.card.combo`). 59 d′ rehber merdiven `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kaldı (nöbet çiviler).
 - **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).
