@@ -1,0 +1,26 @@
+# RN Blok 432-R — iOS ikizi sha256[:12] (iOS 5ffac2fa ek391_onay94.txt, DENETIM-TR-ONAY-94I-IOS-2026-10-23.md); ek_391 Y7c canlı baytı buna çiviler.
+# Biçim: dosya<TAB>anahtar<TAB>sha
+src/sk/ekranlar/sezon/dil/tr.json	highway.milestone.tier	b71c54922d08
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.bushido	d048ddb763d7
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.plain	7ae6fbfe4c4c
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.worn	70e8d99bce2b
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tempest	8d70028baa01
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tetsu	bfe735940b13
+src/sk/ekranlar/sezon/dil/tr.json	pass.claim.one	5ed1ee472799
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.belowPeak	a14cacbf9bb5
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.climbed	f1f5bbdf27ad
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.newPeak	e97b5771b8c4
+src/sk/ekranlar/sezon/dil/tr.json	pass.none.one	0d13a4ae28dc
+src/sk/ekranlar/sezon/dil/tr.json	pass.notif.tierUp	bdc9f1a7e3b4
+src/sk/ekranlar/sezon/dil/tr.json	pass.tier.approaching	9bac0d61fe74
+src/sk/ekranlar/rehber/dil/tr.json	forge.tut.rate.sacrifice.desc	c8f12d624816
+src/sk/ekranlar/rehber/dil/tr.json	streak.tut.drop.4	84a157d94bf9
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.desc	749b2a15342d
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.title	a182a802cd43
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.rule.ancient.desc	1bd26a5ee610
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.title	db1f1cc628b5
+src/sk/ekranlar/ilerleme/dil/tr.json	streak.tut.drop.4	84a157d94bf9
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.closing	3c721cafb746
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.momentum	d7c96592d304
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.proximity	e3145e7d5de7
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.top	f0adf4f45f10

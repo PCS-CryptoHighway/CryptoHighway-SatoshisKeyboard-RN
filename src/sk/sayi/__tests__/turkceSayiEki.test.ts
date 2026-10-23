@@ -29,9 +29,9 @@ const TABLO: Iddia[] = [
   ["GÜN %d'İ AL", [40], "GÜN 40'I AL"],
   ["GÜN %d'İ AL", [0], "GÜN 0'I AL"],
   // Yönelme (-(y)A) — pass.notif.tierUp · equip.toSlot · footing.locked.II
-  ["Tier %d'ye Ulaşıldı", [2], "Tier 2'ye Ulaşıldı"],
-  ["Tier %d'ye Ulaşıldı", [3], "Tier 3'e Ulaşıldı"],
-  ["Tier %d'ye Ulaşıldı", [6], "Tier 6'ya Ulaşıldı"],
+  ["Kademe %d'ye Ulaşıldı", [2], "Kademe 2'ye Ulaşıldı"],
+  ["Kademe %d'ye Ulaşıldı", [3], "Kademe 3'e Ulaşıldı"],
+  ["Kademe %d'ye Ulaşıldı", [6], "Kademe 6'ya Ulaşıldı"],
   ["Yuva %d'e Kuşan", [2], "Yuva 2'ye Kuşan"],
   ["Yuva %d'e Kuşan", [1], "Yuva 1'e Kuşan"],
   ["ilk %d'e girince", [100], "ilk 100'e girince"],
@@ -54,9 +54,9 @@ const TABLO: Iddia[] = [
   ["Gün %d/%d'den devam", [3, 30], "Gün 3/30'dan devam"],
   ["Gün %d/%d'den devam", [3, 4], "Gün 3/4'ten devam"],
   // Bulunma + 2. tekil (-DAsIn) ve yönelme — daily.nudge.momentum (konumlu)
-  ["Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [3, 120, 4], "Tier 3'tesin · Tier 4'e 120 HXP."],
-  ["Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [6, 120, 7], "Tier 6'dasın · Tier 7'ye 120 HXP."],
-  ["Tier %d'desin — zirve.", [9], "Tier 9'dasın — zirve."],
+  ["Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [3, 120, 4], "Kademe 3'tesin · Kademe 4'e 120 HXP."],
+  ["Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [6, 120, 7], "Kademe 6'dasın · Kademe 7'ye 120 HXP."],
+  ["Kademe %d'desin — zirve.", [9], "Kademe 9'dasın — zirve."],
   // İyelik (-(s)I) — "M X'in N'i" kesir yapısı (footing.result.partial · highway.earn.usedA11y)
   ["%2$d parçanın %1$d'i kuruldu.", [2, 5], "5 parçanın 2'si kuruldu."],
   ["%2$d parçanın %1$d'i kuruldu.", [3, 5], "5 parçanın 3'ü kuruldu."],
@@ -164,15 +164,15 @@ const CANLI: Iddia[] = [
   ["Günlük tablo ilk %d'ye eşya öder. Sıran: %d.", [6, 4], "Günlük tablo ilk 6'ya eşya öder. Sıran: 4."],
   ["Günlük tablo ilk %d'ye eşya öder. Sıran: %d.", [10, 4], "Günlük tablo ilk 10'a eşya öder. Sıran: 4."],
   // daily.nudge.momentum
-  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [1, 50, 2], "Highway Pass'te Tier 1'desin · Tier 2'ye 50 HXP."],
-  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [3, 50, 4], "Highway Pass'te Tier 3'tesin · Tier 4'e 50 HXP."],
-  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [6, 50, 7], "Highway Pass'te Tier 6'dasın · Tier 7'ye 50 HXP."],
-  ["Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.", [5, 50, 6], "Highway Pass'te Tier 5'tesin · Tier 6'ya 50 HXP."],
+  ["Highway Pass'te Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [1, 50, 2], "Highway Pass'te Kademe 1'desin · Kademe 2'ye 50 HXP."],
+  ["Highway Pass'te Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [3, 50, 4], "Highway Pass'te Kademe 3'tesin · Kademe 4'e 50 HXP."],
+  ["Highway Pass'te Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [6, 50, 7], "Highway Pass'te Kademe 6'dasın · Kademe 7'ye 50 HXP."],
+  ["Highway Pass'te Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.", [5, 50, 6], "Highway Pass'te Kademe 5'tesin · Kademe 6'ya 50 HXP."],
   // daily.nudge.top
-  ["Tier %d'desin — Highway Pass'in zirvesi.", [1], "Tier 1'desin — Highway Pass'in zirvesi."],
-  ["Tier %d'desin — Highway Pass'in zirvesi.", [3], "Tier 3'tesin — Highway Pass'in zirvesi."],
-  ["Tier %d'desin — Highway Pass'in zirvesi.", [6], "Tier 6'dasın — Highway Pass'in zirvesi."],
-  ["Tier %d'desin — Highway Pass'in zirvesi.", [40], "Tier 40'tasın — Highway Pass'in zirvesi."],
+  ["Kademe %d'desin — Highway Pass'in zirvesi.", [1], "Kademe 1'desin — Highway Pass'in zirvesi."],
+  ["Kademe %d'desin — Highway Pass'in zirvesi.", [3], "Kademe 3'tesin — Highway Pass'in zirvesi."],
+  ["Kademe %d'desin — Highway Pass'in zirvesi.", [6], "Kademe 6'dasın — Highway Pass'in zirvesi."],
+  ["Kademe %d'desin — Highway Pass'in zirvesi.", [40], "Kademe 40'tasın — Highway Pass'in zirvesi."],
   // daily.return.trackKept
   ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 7], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/7'den devam ediyorsun."],
   ["Streak sıfırlandı. Parkur sıfırlanmadı — Gün %d/%d'den devam ediyorsun.", [5, 4], "Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/4'ten devam ediyorsun."],
@@ -237,7 +237,7 @@ const COGUL: Array<[string, string, Array<string | number>, string]> = [
 const RN_EK: Iddia[] = [
     ["GÜN %d'İ AL", [100], "GÜN 100'Ü AL"],
     ["GÜN %d'İ AL", [300], "GÜN 300'Ü AL"],
-    ["Tier %d'ye Ulaşıldı", [2000], "Tier 2000'e Ulaşıldı"],
+    ["Kademe %d'ye Ulaşıldı", [2000], "Kademe 2000'e Ulaşıldı"],
 ];
 
 /** RN'nin canlı TR tabloları (`src/` altında `tr.json` · `*.tr.json`): sayı+ekli şablonlar [dosya, anahtar, değer] — nöbet S6 ile aynı süzgeç. */
