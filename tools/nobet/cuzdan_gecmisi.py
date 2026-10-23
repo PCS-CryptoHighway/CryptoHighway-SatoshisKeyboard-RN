@@ -28,7 +28,12 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
      (+ `.diger`) ve `uyanis.cuzdan.kalem.*` — RN tablosu EN ve TR bayt bayt. Kök `SK_GECMIS_IOS_KOK` →
      `kardes_kaynak("IOS")` kökü; ref `SK_GECMIS_IOS_REF` → `origin/sk-ios-gecmis-363` (son uç; onay 63 §B
      bf672c34 ile EN+TR iOS'ta — 293dcad6'ya karşı açılan 4 satırlık geçici istisna KAPANDI, onay 64 L4).
-     iOS okunamazsa ⚪.
+     iOS okunamazsa ⚪. Ref varsayılanı Blok 432-R'den beri `origin/sk` (363 sk'de; 433 SEFER_KALIBRASYON sk'ye inince
+     H8 onu da bayt bayt bakar).
+  H10 ONAY 97 (Blok 432-R, KARAR 128 · Server 421 `SEFER_KALIBRASYON`; DENETIM-TR-ONAY-97-KALIB-2026-10-23): iOS 433
+     etiketi RN'de iOS ikizi baytıyla — TR «Sefer kalibrasyonu» sha256[:12] f83249979990 · EN «Outbound calibration»
+     6bca84a2f82e. Çivi `ONAY97`; tablo satırı yoksa, sapmışsa ya da çivinin kendi sha'sı tutmazsa 🔴. H6 ters kuralında
+     onaylı çivi = ONAY63 ∪ ONAY64 ∪ ONAY97 (10-22 kuralı: iOS ikizi onaylı, deftere girmez).
   H9 iOS 363 hâl/rol hizası (onay 67 §L L2): (a) boş hâl DÖRT parça — `tray` glifi · `cuzdan.hareket.bos.baslik`
      (`satir`) · `cuzdan.hareket.bos` · kapı `cuzdan.hareket.bos.kapi` → `bilgiSayfasiAc` ⓘ `wallet.activity`;
      anahtarlar EN+TR iOS `uyanis.cuzdan.hareket.bos*` baytı (H8 de bakar), TR defterde (`BEKLENEN_364_L2`).
@@ -37,6 +42,7 @@ CH Profile › Wallet ekranına M0 `frag.wallet` ACTIVITY bölümü (ⓘ `wallet
      (EN+TR). `uyanis.cuzdan.kapali` kartta 0. (c) başlık M0 `frag.wallet` ACTIVITY etiketi: rol `etiket` + soluk, ⓘ başlığı dil
      duyarlı büyütülünce iOS `uyanis.cuzdan.hareketler` ile bayt bayt; zaman rolü `etiket`.
 """
+import hashlib
 import json
 import os
 import re
@@ -241,7 +247,7 @@ if web_kok:
                     kirmizi.append(f"H7 web {web_ref} TR `{wk}` {w_tr[wk]!r} ≠ RN {tr.get(k)!r}")
 
 # ── H8 iOS paritesi ─────────────────────────────────────────────────────────
-IOS_REF_VARSAYILAN = "origin/sk-ios-gecmis-363"
+IOS_REF_VARSAYILAN = "origin/sk"  # Blok 432-R; önce origin/sk-ios-gecmis-363 (sk'nin atası)
 IOS_STRINGS = "CryptoHighway/Localization/{dil}.lproj/SKUyanis.strings"
 KALEM_IOS = {"gold": "cuzdan.hareket.gold", "h2o": "cuzdan.hareket.kalem.H2O", "copy": "cuzdan.hareket.kalem.REFINEMENT_COPY_SCROLL",
              "boost": "cuzdan.hareket.kalem.REFINEMENT_BOOST_SCROLL", "klavye": "cuzdan.hareket.kalem.SK_KEYBOARD",
@@ -294,6 +300,20 @@ if ios_en and ios_tr:
             if r != v:
                 kirmizi.append(f"H8 iOS {ios_ref} {dil} `{k}` {v!r} ≠ RN {r!r}")
 
+# ── H10 ONAY 97 (Blok 432-R) ─────────────────────────────────────────────────
+# iOS anahtarı → (EN, TR); sha256[:12] onay 97 belgesinden (EN 6bca84a2f82e · TR f83249979990).
+ONAY97: dict[str, tuple[str, str]] = {
+    "uyanis.cuzdan.hareket.SEFER_KALIBRASYON": ("Outbound calibration", "Sefer kalibrasyonu"),
+}
+ONAY97_SHA = {"uyanis.cuzdan.hareket.SEFER_KALIBRASYON": ("6bca84a2f82e", "f83249979990")}
+for _a, (_en, _tr) in ONAY97.items():
+    _rk = TUR + _a.rsplit(".", 1)[1]
+    if tuple(hashlib.sha256(s.encode()).hexdigest()[:12] for s in (_en, _tr)) != ONAY97_SHA.get(_a):
+        kirmizi.append(f"H10 ONAY97 çivisi kendi sha'sını tutmuyor: {_a}")
+    for _dil, _t, _v in (("en", en, _en), ("tr", tr, _tr)):
+        if _t.get(_rk) != _v:
+            kirmizi.append(f"H10 onay 97 {_dil} `{_rk}` = {_t.get(_rk)!r} ≠ iOS ikizi {_v!r}")
+
 # ── H6 ters kural: defter dışındaki TR = iOS onaylı çivi (ONAY63 ∪ ONAY64) ────────
 IOS_CIVI = "tools/i18n/cuzdan_gecmisi_363_guard.py"
 RN_IOS_ANAHTAR = {v: f"uyanis.cuzdan.kalem.{k}" for k, v in KALEM_IOS.items()}
@@ -318,7 +338,7 @@ if ios_olculdu and not civi_olculdu:
 elif civi_olculdu:
     if len(onay63) < 74 or len(onay64) < 4:
         kirmizi.append(f"H6 iOS {ios_ref} çivi vakumu: ONAY63 {len(onay63)} < 74 · ONAY64 {len(onay64)} < 4 — ayrıştırma şüpheli")
-    onayli = {**onay63, **onay64}
+    onayli = {**onay63, **onay64, **{a: tr_v for a, (_, tr_v) in ONAY97.items()}}
     for k, v in sorted(tr.items()):
         defterde = f"{onek}{k}" in defter  # onay bekleyen satır: yukarıdaki defter kuralı bayt bayt bakar
         ia = RN_IOS_ANAHTAR.get(k) or ("uyanis.cuzdan.hareket." + k[len(TUR):] if k.startswith(TUR) else None)
