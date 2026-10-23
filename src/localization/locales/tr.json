@@ -1094,7 +1094,8 @@
       "leaderboardTitle": "🏆 MR LİDERLİK TABLOSU"
     },
     "hud": {
-      "momentum": "⏱ MOMENTUM: {{seconds}}sn"
+      "momentum": "⏱ MOMENTUM: {{seconds}}sn",
+      "combo": "KOMBO"
     },
     "overload": {
       "completeTitle": "⚡ OVERLOAD TAMAMLANDI",
@@ -1109,11 +1110,8 @@
       "autoPerSecond": "Oto/Saniye",
       "perTap": "Vuruş Başına"
     },
-    "hud": {
-      "combo": "KOMBO"
-    },
     "deck": {
-      "upgrade": "Yükselt"
+      "upgrade": "YÜKSELT"
     },
     "loadout": {
       "title": "TEÇHİZAT",

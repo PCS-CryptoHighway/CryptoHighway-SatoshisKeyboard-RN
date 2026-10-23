@@ -12,8 +12,10 @@ SÖZ 428 NÖBETİ — KARAR 122 RN dilimi · DERSLER KARAR 122 (c) B-1 · B-3 ·
   B1 KOMBO — dört dosyada düz `>COMBO<` 0, başlık `t('lfa.hud.combo')`; `lfa.hud.combo` EN «COMBO» · TR «KOMBO» =
      ikiz RN `clash.card.combo` (lonca, iOS'tan üretilir) = iOS `laser.hud.combo`. 59 d′: rehber merdiven basamak
      adları `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kalır (sayı ≥ 2; KOMBO'ya çevrilirse 🔴).
-  B3 YÜKSELT — ControlDeck düz `>UPGRADE<` 0, düğme `t('lfa.deck.upgrade')`; değer = ikiz RN
-     `settingsScreen.premium.upgradeCta` (= iOS `Upgrade`, «Yükselt») bayt bayt; büyük harf `textTransform` ile.
+  B3 YÜKSELT — ControlDeck düz `>UPGRADE<` 0, düğme `t('lfa.deck.upgrade')` EN «UPGRADE» · TR «YÜKSELT». İkiz
+     (iOS `Upgrade` · RN `settingsScreen.premium.upgradeCta`) «Yükselt» küçük harfli; stilde büyütme yasak
+     (`tr_bicim` b_ham_stil · KARAR 110 e) → büyük harf bayt yeni → onaysız defter (onay 93). Ölçü: TR bayt =
+     ikizin TR büyük harfi (i/ı yok) ve upgradeLabel'da textTransform 0.
   B4 GRAFİK — `cizgiler.ts` poz.entry/liq/trail başlığı `tT('sk.terminal.poz.entry|liq|trail')`; 'ENTRY' · 'LIQ' ·
      'TRAIL' literali 0; terminal TR tablosu giriş · lik · izleyen stop (iOS'tan üretilir).
   B5 KANONIK — `tools/ch-dil/sabitDize.ts` KANONIK'te COMBO ve UPGRADE yok (TR'de farklı söz; geri girerse literal
@@ -45,11 +47,13 @@ KANONIK = "tools/ch-dil/sabitDize.ts"
 # (dosya, anahtar) → (ikiz dosya, ikiz anahtar, beklenen bayt)
 TR_CAPA = {
     (f"{LOC}/tr.json", "lfa.hud.combo"): (f"{LONCA}/tr.json", "clash.card.combo", "KOMBO"),
-    (f"{LOC}/tr.json", "lfa.deck.upgrade"): (f"{LOC}/tr.json", "settingsScreen.premium.upgradeCta", "Yükselt"),
 }
+# İkizle bayt-eşit olmayan yeni TR satırı (büyük harf) — onay 93'e kadar onaysız.
+RN_TR = {(f"{LOC}/tr.json", "lfa.deck.upgrade"): "YÜKSELT"}
+IKIZ_BUYUK = {(f"{LOC}/tr.json", "lfa.deck.upgrade"): (f"{LOC}/tr.json", "settingsScreen.premium.upgradeCta")}
 EN_CAPA = {
     (f"{LOC}/en.json", "lfa.hud.combo"): (f"{LONCA}/en.json", "clash.card.combo", "COMBO"),
-    (f"{LOC}/en.json", "lfa.deck.upgrade"): (f"{LOC}/en.json", "settingsScreen.premium.upgradeCta", "Upgrade"),
+    (f"{LOC}/en.json", "lfa.deck.upgrade"): (f"{LOC}/en.json", "lfa.deck.upgrade", "UPGRADE"),
 }
 GRAFIK = {"poz.entry": ("sk.terminal.poz.entry", "giriş"), "poz.liq": ("sk.terminal.poz.liq", "lik"),
           "poz.trail": ("sk.terminal.poz.trail", "izleyen stop")}
@@ -102,6 +106,15 @@ def main() -> int:
             if iv != bek:
                 bulgu.append(f"B1/B3 ikiz {ig}:{ik} «{iv or '—'}» ≠ «{bek}» (ikiz değişti, yeniden ölç)")
 
+    for (g, k), bek in RN_TR.items():
+        v = tablo(g).get(k)
+        ig, ik = IKIZ_BUYUK[(g, k)]
+        iv = tablo(ig).get(ik) or ""
+        if v != bek:
+            bulgu.append(f"B3 {g}:{k} «{v or '—'}» ≠ «{bek}»")
+        if "i" in iv.lower() or iv.replace("ü", "Ü").upper() != bek:
+            bulgu.append(f"B3 ikiz {ik} «{iv}» büyük harfi «{bek}» değil (ikiz değişti, yeniden ölç)")
+
     # B1
     for g in KOMBO_DOSYA:
         src = oku(g)
@@ -125,9 +138,8 @@ def main() -> int:
             bulgu.append(f"B3 {DECK} düz «UPGRADE» literali → t('lfa.deck.upgrade')")
         if "t('lfa.deck.upgrade')" not in deck:
             bulgu.append(f"B3 {DECK} düğmesi t('lfa.deck.upgrade') değil")
-        m = re.search(r"upgradeLabel:\s*\{([^}]*)\}", deck)
-        if not m or not re.search(r"textTransform:\s*'uppercase'", m.group(1)):
-            bulgu.append(f"B3 {DECK} upgradeLabel textTransform 'uppercase' değil (ikiz bayt «Yükselt», ekranda YÜKSELT)")
+        if re.search(r"textTransform:\s*'uppercase'", deck):
+            bulgu.append(f"B3 {DECK} stilde büyütme (KARAR 110 e; büyük harf baytta)")
 
     # B4
     cz = oku(CIZGI)
@@ -160,9 +172,11 @@ def main() -> int:
         bulgu.append(f"R5 {a[1]} hem onaysız hem onaylı — ters kural")
     for a in sorted(onaysiz & set(TR_CAPA)):
         bulgu.append(f"R5 {a[1]} ikizle bayt-eşit onaylı satır onaysız deftere düştü — ters kural (10-22)")
-    for a in sorted((onaysiz | onayli) - set(TR_CAPA)):
+    for a in sorted(onayli & set(RN_TR)):
+        bulgu.append(f"R5 {a[1]} ikizle bayt-eşit değil; onaylıya yazan taşıyamaz (KARAR 81 c, onay 93)")
+    for a in sorted((onaysiz | onayli) - set(TR_CAPA) - set(RN_TR)):
         bulgu.append(f"R5 çapasız defter satırı {a[0]}\t{a[1]}")
-    for a in sorted(set(TR_CAPA) - onayli - onaysiz):
+    for a in sorted((set(TR_CAPA) | set(RN_TR)) - onayli - onaysiz):
         bulgu.append(f"R5 {a[1]} iki defterde de yok")
 
     ozet = f"KOMBO {len(KOMBO_DOSYA)} dosya · YÜKSELT 1 · grafik {len(GRAFIK)} · onaylı {len(onayli)} · onaysız {len(onaysiz)}"

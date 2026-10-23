@@ -1058,7 +1058,8 @@
       "leaderboardTitle": "🏆 MR LEADERBOARD"
     },
     "hud": {
-      "momentum": "⏱ MOMENTUM: {{seconds}}s"
+      "momentum": "⏱ MOMENTUM: {{seconds}}s",
+      "combo": "COMBO"
     },
     "overload": {
       "completeTitle": "⚡ OVERLOAD COMPLETE",
@@ -1073,11 +1074,8 @@
       "autoPerSecond": "Auto/Second",
       "perTap": "Per Tap"
     },
-    "hud": {
-      "combo": "COMBO"
-    },
     "deck": {
-      "upgrade": "Upgrade"
+      "upgrade": "UPGRADE"
     },
     "loadout": {
       "title": "LOADOUT",

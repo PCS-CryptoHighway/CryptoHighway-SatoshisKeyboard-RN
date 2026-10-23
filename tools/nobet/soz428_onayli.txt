@@ -1,4 +1,3 @@
 # SÖZ 428 onaylı satırlar — 10-22 kuralı: ikiz anahtarla bayt-eşit RN satırı deftere düşmez (soz_428 R5).
-# lfa.hud.combo «KOMBO» = RN clash.card.combo = iOS laser.hud.combo · lfa.deck.upgrade «Yükselt» = RN settingsScreen.premium.upgradeCta = iOS "Upgrade".
+# lfa.hud.combo «KOMBO» = RN clash.card.combo = iOS laser.hud.combo.
 src/localization/locales/tr.json	lfa.hud.combo
-src/localization/locales/tr.json	lfa.deck.upgrade

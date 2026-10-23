@@ -1,5 +1,5 @@
 # SÖZ 428 mutasyon karnesi (soz_428.py; RN Blok 428, KARAR 122 c)
-TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · ikiz bayt · 59 d′ merdiven EN [KOMBO 4 dosya · YÜKSELT 1 · grafik 3 · onaylı 2 · onaysız 0]
+TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · ikiz bayt · 59 d′ merdiven EN [KOMBO 4 dosya · YÜKSELT 1 · grafik 3 · onaylı 1 · onaysız 1]
 ÖLDÜ M1 B1 HUD düz COMBO · 🔴 B1 src/components/LFAGame/HUD.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
 ÖLDÜ M2 B1 UpgradeModal düz COMBO · 🔴 B1 src/components/LFAGame/UpgradeModal.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
 ÖLDÜ M3 B1 UpgradeBody düz COMBO · 🔴 B1 src/components/Sheet/UpgradeBody.tsx düz «COMBO» literali (TR ekranda İngilizce) → t('lfa.hud.combo')
@@ -8,9 +8,9 @@ TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · i
 ÖLDÜ M6 B1 ikiz clash.card.combo değişti · 🔴 B1/B3 ikiz src/sk/ekranlar/lonca/dil/tr.json:clash.card.combo «Kombo» ≠ «KOMBO» (ikiz değişti, yeniden ölç)
 ÖLDÜ M7 B1 59 d′ merdiven KOMBO'ya çevrildi · 🔴 B1 59 d′ istisnası: src/sk/ekranlar/rehber/icerik.ts merdiven basamak adları EN kalmalı (`◇  COMBO  ◇` · `◇  HIGH COMB
 ÖLDÜ M8 B3 ControlDeck düz UPGRADE · 🔴 B3 src/components/LFAGame/ControlDeck.tsx düz «UPGRADE» literali → t('lfa.deck.upgrade')
-ÖLDÜ M9 B3 textTransform düştü · 🔴 B3 src/components/LFAGame/ControlDeck.tsx upgradeLabel textTransform 'uppercase' değil (ikiz bayt «Yükselt», ekranda Y
-ÖLDÜ M10 B3 TR lfa.deck.upgrade YÜKSELT (ikizden ayrıştı) · 🔴 B1/B3 src/localization/locales/tr.json:lfa.deck.upgrade «YÜKSELT» ≠ «Yükselt»
-ÖLDÜ M11 B3 EN ikiz upgradeCta değişti · 🔴 B1/B3 ikiz src/localization/locales/en.json:settingsScreen.premium.upgradeCta «Go Pro» ≠ «Upgrade» (ikiz değişti, yeni
+ÖLDÜ M9 B3 stilde büyütme geri (KARAR 110 e) · 🔴 B3 src/components/LFAGame/ControlDeck.tsx stilde büyütme (KARAR 110 e; büyük harf baytta)
+ÖLDÜ M10 B3 TR lfa.deck.upgrade ikizin küçük harfine döndü · 🔴 B3 src/localization/locales/tr.json:lfa.deck.upgrade «Yükselt» ≠ «YÜKSELT»
+ÖLDÜ M11 B3 TR ikiz upgradeCta değişti · 🔴 B3 ikiz settingsScreen.premium.upgradeCta «Premium'a geç» büyük harfi «YÜKSELT» değil (ikiz değişti, yeniden ölç)
 ÖLDÜ M12 B4 ENTRY literali geri · 🔴 B4 src/sk/terminal/grafik/cizgiler.ts poz.entry başlığı tT('sk.terminal.poz.entry') değil
 ÖLDÜ M13 B4 LIQ literali geri · 🔴 B4 src/sk/terminal/grafik/cizgiler.ts poz.liq başlığı tT('sk.terminal.poz.liq') değil
 ÖLDÜ M14 B4 TRAIL literali geri · 🔴 B4 src/sk/terminal/grafik/cizgiler.ts poz.trail başlığı tT('sk.terminal.poz.trail') değil
@@ -18,7 +18,8 @@ TABAN rc=0 · ✅ soz_428: TR'de COMBO/UPGRADE/ENTRY·LIQ·TRAIL literali 0 · i
 ÖLDÜ M16 B5 KANONIK COMBO geri · 🔴 B5 KANONIK 'COMBO' taşıyor (TR'de farklı söz; düz literal sessiz geçer)
 ÖLDÜ M17 B5 KANONIK UPGRADE geri · 🔴 B5 KANONIK 'UPGRADE' taşıyor (TR'de farklı söz; düz literal sessiz geçer)
 ÖLDÜ M18 R5 ters: onaylı satır onaysıza · 🔴 R5 lfa.hud.combo hem onaysız hem onaylı — ters kural
-ÖLDÜ M19 R5 onaylıdan düştü · 🔴 R5 lfa.deck.upgrade iki defterde de yok
+ÖLDÜ M19 R5 onaysız satır silindi (yazan çıkardı) · 🔴 R5 lfa.deck.upgrade iki defterde de yok
+ÖLDÜ M23 R5 ters: ikizsiz satır onaylıya · 🔴 R5 lfa.deck.upgrade hem onaysız hem onaylı — ters kural
 ÖLDÜ M20 R5 çapasız satır · 🔴 R5 çapasız defter satırı src/localization/locales/tr.json	lfa.loadout.title
 ÖLDÜ M21 R5 defter yok (ölçülemedi ≠ temiz) · 🔴 R5 soz428_onaysiz_tr.txt yok (ölçülemedi, temiz değil)
 ÖLDÜ M22 B4 cizgiler yok (ölçülemedi ≠ temiz) · 🔴 B4 src/sk/terminal/grafik/cizgiler.ts yok (ölçülemedi, temiz değil)

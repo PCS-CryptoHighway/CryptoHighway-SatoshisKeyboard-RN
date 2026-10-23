@@ -133,8 +133,6 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(12),
     color: COLORS.cyan,
     letterSpacing: 1,
-    // ikiz bayt «Upgrade» / «Yükselt» (KARAR 122 c B-3); ekranda büyük harf
-    textTransform: 'uppercase',
   },
   upgradeSubLabel: {
     fontFamily: 'Inter-Medium',
