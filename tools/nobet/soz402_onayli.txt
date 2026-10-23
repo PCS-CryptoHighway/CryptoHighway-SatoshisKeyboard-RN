@@ -14,3 +14,6 @@ src/sk/ekranlar/sefer/dil/tr.json	sefer.a11y.send
 src/localization/locales/tr.json	lfa.loadout.title
 src/sk/ekranlar/sefer/dil/tr.json	sefer.reject.bought
 src/sk/ekranlar/sefer/dil/tr.json	sefer.empty
+# Onay 92 (DENETIM-TR-ONAY-92-RN-2026-10-23.md): iOS'ta eşi olmayan ⓘ iki satır ONAY — sha256[:12] c80112e71135 · bc21d8c252de (soz_402 ONAY_92).
+src/localization/locales/tr.json	lfa.laser.info.loadoutTitle
+src/localization/locales/tr.json	lfa.laser.info.loadoutBody

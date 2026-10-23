@@ -26,8 +26,9 @@ SÖZ 402 NÖBETİ — KARAR 120 RN dilimi · DERSLER KARAR 120 a · b · d (+ 57
   R4 LİTERAL — `ControlDeck.tsx` · `LoadoutBody.tsx` başlığı `t('lfa.loadout.title')`; JSX'te düz
      `>LOADOUT<` 0.
   R5 DEFTER — 10-22 kuralı: iOS'ta onaylı satırla bayt-eşit RN satırı (`soz402_onayli.txt`) deftere
-     düşmez (A4: Server baytı, onay 90 ONAY — aynı kural); iOS'ta eşi olmayan yeni TR satırı `soz402_onaysiz_tr.txt`te (yazan çıkaramaz — KARAR 81 c;
-     onay 92 taşır). Ters kural: satır iki defterde birden 🔴 · onaylı satır onaysıza dönerse 🔴 ·
+     düşmez (A4: Server baytı, onay 90 ONAY — aynı kural); iOS'ta eşi olmayan yeni TR satırı onaysız deftere doğar
+     (yazan çıkaramaz — KARAR 81 c). Onay 92 (`DENETIM-TR-ONAY-92-RN-2026-10-23.md`) ⓘ iki satırı ONAY'ladı →
+     onaylı defterde, baytı `ONAY_92` sha'sıyla çivili; bayt değişirse satır onaysıza döner. Ters kural: satır iki defterde birden 🔴 · onaylı satır onaysıza dönerse 🔴 ·
      çapasız defter satırı 🔴 · çapa satırı iki defterde de yoksa 🔴.
   V1 VAKUM — TR değer ≥ 3000 · ⓘ TR yaprak ≥ 1000.
 """
@@ -35,6 +36,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import hashlib
 import re
 import sys
 
@@ -74,12 +76,13 @@ SERVER_EN = {
 # RN anahtarı → Server `sefer.icerik.ts` alanı.
 SERVER_ALAN = {"sefer.reject.bought": ("satinAlinmisRetTr",), "sefer.empty": ("bosDurumTr", "bosDurumEn")}
 SERVER_KAYNAK = "src/features/sefer/sefer.icerik.ts"
-# iOS'ta eşi olmayan RN satırı (ⓘ) — onay 92'ye kadar onaysız.
+# iOS'ta eşi olmayan RN satırı (ⓘ) — onay 92 ONAY (sha256[:12]); başka göz okudu, bayt bu sha'dan saparsa 🔴.
 RN_TR = {
     (f"{LOC}/tr.json", "lfa.laser.info.loadoutTitle"): "🎒 TEÇHİZAT — Eşya Yuvaları",
     (f"{LOC}/tr.json", "lfa.laser.info.loadoutBody"): "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, TEÇHİZAT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
 }
 ONAYLI_TR = {**IOS_TR, **SERVER_TR}
+ONAY_92 = {"lfa.laser.info.loadoutTitle": "c80112e71135", "lfa.laser.info.loadoutBody": "bc21d8c252de"}
 TR_CAPA = {**ONAYLI_TR, **RN_TR}
 EN_CAPA = {
     (f"{MAG}/en.json", "guide.forge.i4"): "Copy Scrolls replace the sacrifice item: on keyboards and Quantum Reforge Masters at every step; on equipment only on Standard, up to +9 — the Paragon step and above need a real sacrifice.",
@@ -238,7 +241,13 @@ def main() -> int:
     for a in sorted(onaysiz & set(ONAYLI_TR)):
         bulgu.append(f"R5 {a[1]} iOS/Server'da onaylı bayt-eşit satır onaysız deftere düştü — ters kural (10-22)")
     for a in sorted(onayli & set(RN_TR)):
-        bulgu.append(f"R5 {a[1]} iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 92)")
+        if a[1] not in ONAY_92:
+            bulgu.append(f"R5 {a[1]} iOS'ta eşi yok ve onay 92'de değil; onaylıya yazan taşıyamaz (KARAR 81 c)")
+        elif hashlib.sha256(RN_TR[a].encode()).hexdigest()[:12] != ONAY_92[a[1]]:
+            bulgu.append(f"R5 {a[1]} baytı onay 92 sha'sından sapıyor — onaylı kalamaz")
+    for a in sorted(set(RN_TR) - onayli):
+        if a[1] in ONAY_92:
+            bulgu.append(f"R5 {a[1]} onay 92 ONAY'ladı; onaylı defterde olmalı")
     for a in sorted((onaysiz | onayli) - set(TR_CAPA)):
         bulgu.append(f"R5 çapasız defter satırı {a[0]}\t{a[1]}")
     for a in sorted(set(TR_CAPA) - onaysiz - onayli):
@@ -256,7 +265,7 @@ def main() -> int:
         print(f"🔴 soz_402: {len(bulgu)} bulgu [{ozet}]")
         return 1
     print(f"✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam/Kuşanım/kurulum/LOADOUT 0) · "
-          f"lfa.loadout.title · onaylı {len(onayli)} · onaysız {len(onaysiz)} (onay 92) [{ozet}]")
+          f"lfa.loadout.title · onaylı {len(onayli)} · onaysız {len(onaysiz)} (onay 92 2/2) [{ozet}]")
     return 0
 
 

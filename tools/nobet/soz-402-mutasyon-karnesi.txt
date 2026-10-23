@@ -1,5 +1,5 @@
 # SÖZ 402 mutasyon karnesi (soz_402.py; RN Blok 402, KARAR 120 a/b/d)
-TABAN rc=0 · ✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam/Kuşanım/kurulum/LOADOUT 0) · lfa.loadout.title · onaylı 11 · onaysız 2 (onay 92) [TR tablo 21 · TR 
+TABAN rc=0 · ✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam/Kuşanım/kurulum/LOADOUT 0) · lfa.loadout.title · onaylı 13 · onaysız 0 (onay 92 2/2) [TR tablo 21 ·
 ÖLDÜ M1 R1/R2 TR çapa eski bayta (guide.forge.i4) · 🔴 R1 TR src/sk/ekranlar/magaza/dil/tr.json:guide.forge.i4 «Copy Scroll, Standard'da +9'a kadar feda eşyasının yerine ge»
 ÖLDÜ M2 R1/R2 EN bozuk «(x +25%)» geri · 🔴 R1 EN src/sk/ekranlar/magaza/dil/en.json:guide.forge.i3 «Boost Scrolls add +5% success chance (x +25%)» ≠ «Boost Scrol
 ÖLDÜ M3 R2 TR motor «klavye» düştü (subs.basic.fp3) · 🔴 R1 TR src/sk/ekranlar/magaza/dil/tr.json:subs.basic.fp3 «3x Boost Scroll (teçhizatta her biri +%5 başarı)» ≠ «3x Boost
@@ -15,14 +15,14 @@ TABAN rc=0 · ✅ soz_402: scroll iki motor adıyla · teçhizat (DONANIM/kuşam
 ÖLDÜ M13 R4 LoadoutBody düz literal · 🔴 R4 src/components/Sheet/LoadoutBody.tsx düz «LOADOUT» literali (TR ekranda İngilizce) → t('lfa.loadout.title')
 ÖLDÜ M14 R1/R3 A4 eski «parça» baytı · 🔴 R1 TR src/sk/ekranlar/sefer/dil/tr.json:sefer.reject.bought «Satın alınmış parça sefere girmez. Yalnız kazandığın gide
 ÖLDÜ M15 R5 ters: iOS-onaylı satır onaysız deftere · 🔴 R5 guide.forge.i4 hem onaysız hem onaylı — ters kural
-ÖLDÜ M16 R5 ters: iOS'ta eşi olmayan satır onaylıya (yazan çıkardı) · 🔴 R5 lfa.laser.info.loadoutBody iOS'ta eşi yok; onaylıya yazan taşıyamaz (KARAR 81 c, onay 92)
-ÖLDÜ M17 R5 onaysız satır silindi · 🔴 R5 lfa.laser.info.loadoutTitle iki defterde de yok (yazan çıkaramaz)
+ÖLDÜ M16 R5 onay 92 satırı onaylıdan düştü · 🔴 R5 lfa.laser.info.loadoutBody onay 92 ONAY'ladı; onaylı defterde olmalı
+ÖLDÜ M17 R5 onay 92 baytı sapar (sha çivisi) · 🔴 R1 TR src/localization/locales/tr.json:lfa.laser.info.loadoutBody «3 eşya yuvası var — sunucudaki LFA yuvaların. LFA C
 ÖLDÜ M18 R5 iki defterde birden · 🔴 R5 lfa.laser.info.loadoutTitle hem onaysız hem onaylı — ters kural
 ÖLDÜ M19 R5 çapasız defter satırı · 🔴 R5 çapasız defter satırı src/localization/locales/tr.json	lfa.loadout.close
 ÖLDÜ M20 R5 defter dosyası yok (ölçülemedi ≠ temiz) · 🔴 R5 soz402_onaysiz_tr.txt yok (ölçülemedi, temiz değil)
 ÖLDÜ M21 V1 ⓘ dizini boş (vakum) · 🔴 V1 VAKUM TR değer 4145 (≥3000) · ⓘ TR yaprak 0 (≥1000)
 ÖLDÜ M23 R1b Server baytı RN'den ayrıştı · 🔴 R1b Server satinAlinmisRetTr «Satın alınan teçhizat sefere girmez. Yalnız kazandığın gider» ≠ RN çapası «Satın alınmış
-ÖLDÜ M24 R1b Server kaynağı yok (ölçülemedi ≠ temiz) · 🔴 R1b Server /var/folders/c8/29ktcdbx5916x5_r5b0q95b00000gq/T/soz402-6xqp3p49/server/src/features/sefer/sefer.icerik.ts 
+ÖLDÜ M24 R1b Server kaynağı yok (ölçülemedi ≠ temiz) · 🔴 R1b Server /var/folders/c8/29ktcdbx5916x5_r5b0q95b00000gq/T/soz402-vzoqp0gj/server/src/features/sefer/sefer.icerik.ts 
 ÖLDÜ M25 R5 ters: Server-onaylı satır onaysız deftere · 🔴 R5 sefer.reject.bought hem onaysız hem onaylı — ters kural
 ÖLDÜ M22 R1 EN lfa.loadout.title düştü · 🔴 R1 EN src/localization/locales/en.json:lfa.loadout.title «EQUIPPED» ≠ «LOADOUT»
 GERİ YÜKLEME rc=0
