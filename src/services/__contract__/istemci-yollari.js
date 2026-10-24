@@ -108,7 +108,7 @@ const istemciYollari = srcRoot => {
     // Dosya düzeyi yol sabitleri: `const YOL = '/logs/error'`.
     const sabitler = new Map();
     for (const st of sf.statements) {
-      if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+      if (!ts.isVariableStatement(st) || !/^const\b/.test(st.declarationList.getText(sf))) continue;
       for (const d of st.declarationList.declarations) {
         if (ts.isIdentifier(d.name) && d.initializer && ts.isStringLiteralLike(d.initializer) &&
             d.initializer.text.startsWith('/')) {
