@@ -1,5 +1,19 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-24 · RN Blok 433-R — KARAR 128 Sefer kalibrasyon istemcisi = iOS d15911bd (aynı dal `sk-rn-kademe-432`; orkestra local_3b2e4438 "ilerle") · Opus 5.5 · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 432-R: 432 + cüzdan + 433-R tek iniş)
+- **Model:** `SeferDurumu.kalibrasyon` (Server 421 `KalibrasyonDurumu{basamak, pencere|null}` · `KalibrasyonPenceresi{hedefBasamak, atilan, hedef}` · `KalibrasyonYatirSonucu`; alan adları iOS `let`leriyle eşit). Alan yok/null → `null` = bugünkü gövde; alan VAR ama bozuksa cevap reddedilir.
+- **Uç:** `POST /sefer/kalibrasyon` gövdesiz (`server-rotalar.json` Server sk 5453afec'ten yeniden üretildi, fark yalnız bu rota).
+- **Durum:** `kalibrasyonYatir` çift dokunuş kilidi; başarı da ret de sonrası sunucudan yeniden okur. Hata kodları adıyla: 404 `SEFER_KALIBRASYON_KAPALI` → `sk.m3.durum.kapali` · 409 `…PENCERE_ACIK` → `sefer.calibration.error.windowOpen` · 409 `…TAVAN` → `…error.top` · öteki (bakiye dahil) → `hataMetni`. `yukselenBasamak` = iki okuma arasında sunucu basamağı artınca.
+- **Ekran:** «YATIR» düğmesi yalnız alan varken + pencere yokken + sunucunun `basamak+1` satırında; açık pencerede o basamakta çoğul canlı sayaç; mühürlenince `rungUp`; ret merdiven kartının içinde.
+- **Baytlar:** `dil/cikar.mjs` iOS d15911bd'den üretti (+2 anahtar ×2 dil); `--dogrula` 🟢. sha256[:12] onay 97 ile 4/4: windowOpen 6aa53c1a0ace / 2601f8bc7ca9 · top 306d403e629a / 9fe15607b908 → `tools/nobet/kalib433_onayli.txt` (10-22 kuralı), **onaysız 0**. EN yedek tablosu 96 → 98.
+- **Nöbet `kalib_433`** (K1 defter + iOS ikizi + ters kural · K2 gövdesiz uç · K3 kodlar adıyla · K4 kapı 3 hâl · K5 çözücü · V1 vakum); mutasyon `kalib_433_mutasyon` geçici kopyada **23/23 öldü**, taban önce/sonra 🟢, ağaç temiz.
+- **Dalda önceden kalan iki 🔴 kapandı:** `kardes_ref` (cuzdan_gecmisi iOS ref literali → `kardes_kaynak`) · `sk_kabuk_sozlesme` (bilgi aynası Server sk 5453afec'ten bayt kopyası, 13 dosya).
+- **Önce 🔴:** b1e26d09 sefer jest 24 kırık (taban 4 kırık `sozlesme.test.ts` dahil) → 842ad656 87/87.
+- **Kanıt** (iOS d15911bd salt-okunur klonu · ana Server 5453afec, ref 1f720110 · `SK_GECMIS_IOS_REF` unset · `SK_WEB_DIR`): filo **🟢 71 · 🔴 0** · 🟠 2 (sanal_dolar · eslint tavanda) · ⚪ 1 (yol_paritesi, tabanda da) · tsc 0 · jest `--no-cache` **3339/3348 kırık 0** · ad taraması 0. Not: yük ~50'de ilk tam koşuda `ilerleme/ekranlar.test.tsx` 6 test 5 sn zaman aşımı verdi; tek başına 33/33, `--maxWorkers=4` tam koşuda 0.
+- **Kapalı hâl = bugün:** `ekran.test.tsx` kalibrasyon kartının host ağacı (tip · testID · metin · renk · boyut, 40 düğüm) 7904a779 kodundan çıkarılıp çivilendi; alan yok ve `null` hâlinde aynı.
+- **Kare: ölçülemedi** (Android SDK / emülatör yok). **Bayrak açık hâl: ölçülemedi** (bayrak kapalı doğar; açık hâl yalnız jest'te).
+- `origin/sk` hâlâ 66c2b445 → merge gerekmedi.
+
 ## 2026-10-23 · RN Blok 432-R — KARAR 123 S1 RN dilimi: ekisiz tier → kademe (`sk-rn-kademe-432` ← `origin/sk` 66c2b445; orkestra local_3b2e4438) · Opus 5.5 · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 432-R)
 - **24 satır, 24'ü iOS ikizi.** Dosyalar: `sezon/dil/tr.json` 13 · `rehber/dil/tr.json` 6 · `gunlukDonus/dil/tr.json` 4 · `ilerleme/dil/tr.json` 1. Her satırın eski baytı iOS'taki eski bayta eşit. Yeni bayt iOS 5ffac2fa onaylı baytı (onay 94-I); Python eşitliği ve sha256[:12] okunanla eşit, 24/24. Bu yüzden onaylı deftere girdi (10-22 kuralı); **onaysız defter 0, onay 94-R gerekmiyor**. Highway Pass · Premium Pass · PREMIUM · COMBO kaldı. EN değişmedi. `lfa.laser.info.upgrade*` (431) dokunulmadı.
 - **Literal:** `HighwayPassEkrani.tsx:133` XP çubuğu «`TIER ${n}`» TR'de de EN çiziyordu → `sT('highway.milestone.tier', 'TIER %d', n)`; EN bayt aynı. `src/screens/Admin` «Tier ${i}» yönetici formu EN'dir, TR yüzeyi yok → kapsam dışı.
