@@ -41,7 +41,7 @@
       "signin": "Giriş Yap",
       "signup": "Yeni hesap oluştur"
     },
-    "footer": "{{appName}} kullanarak, <0>Kullanım Şartları</0> ve <1>Gizlilik Politikası</1>'nı kabul etmiş sayılırsınız."
+    "footer": "{{appName}} kullanarak, <0>Kullanım Şartları</0> ve <1>Gizlilik Politikası</1>'nı kabul etmiş sayılırsın."
   },
   "signup": {
     "signup": "Yeni hesap oluştur",
@@ -333,7 +333,7 @@
       "welcome": "Hoşgeldin {{name}}",
       "subtitle": "Şimdi eğlenmeye ve kazanmaya başlama zamanı!",
       "button": "Başla",
-      "footer": "Başla tuşuna basarak; CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsınız."
+      "footer": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın."
     }
   },
   "storyboard": {
@@ -1293,15 +1293,15 @@
     "sections": [
       {
         "title": "1. GİRİŞ VE TARAFLAR",
-        "content": "Bu Kullanım Şartları ve Koşulları (\"Şartlar\"), PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ (\"Şirket\") tarafından geliştirilen ve işletilen CryptoHighway mobil uygulamasının (\"Uygulama\" veya \"Hizmet\") kullanımını düzenler.\n\nUygulamayı indirerek, hesap oluşturarak veya kullanarak; bu Şartları ve Gizlilik Politikamızı okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan edersiniz."
+        "content": "Bu Kullanım Şartları ve Koşulları (\"Şartlar\"), PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ (\"Şirket\") tarafından geliştirilen ve işletilen CryptoHighway mobil uygulamasının (\"Uygulama\" veya \"Hizmet\") kullanımını düzenler.\n\nUygulamayı indirerek, hesap oluşturarak veya kullanarak; bu Şartları ve Gizlilik Politikamızı okuduğunu, anladığını ve kabul ettiğini beyan edersin."
       },
       {
         "title": "2. HİZMETİN TANIMI VE OYUN YAPISI",
-        "content": "CryptoHighway, kullanıcıların canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $) borsa ve kripto para ticari deneyimi yaşamalarını sağlayan, çeşitli mini oyunlar ve aktiviteler içeren bir mobil oyundur.\n\nUygulama içerisinde iki temel sanal birim bulunmaktadır: sanal dolar (sanal $) ve Gold. Sanal $ birincil oyun-içi para birimidir. Asla satılmaz ve hiçbir satın alma veya aboneliğe dahil değildir; yalnızca ücretsiz edinilir: Apple veya Google ile hesabınızı bağladığınızda bir kerelik başlangıç tutarı, oynama ödülleri ve sunulduğu yerde ödüllü reklamlar. Gold ise oyun-içi kazanılabilen veya uygulama-içi satın alma ile sanal içerik olarak edinilebilen ikincil para birimidir. Bu birimler, oyun içindeki kaldıraçlı borsada işlem yapmak ve oyun içi öğeler (Itemler) satın almak için kullanılır."
+        "content": "CryptoHighway, kullanıcıların canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $) borsa ve kripto para ticari deneyimi yaşamalarını sağlayan, çeşitli mini oyunlar ve aktiviteler içeren bir mobil oyundur.\n\nUygulama içerisinde iki temel sanal birim bulunmaktadır: sanal dolar (sanal $) ve Gold. Sanal $ birincil oyun-içi para birimidir. Asla satılmaz ve hiçbir satın alma veya aboneliğe dahil değildir; yalnızca ücretsiz edinilir: Apple veya Google ile hesabını bağladığında bir kerelik başlangıç tutarı, oynama ödülleri ve sunulduğu yerde ödüllü reklamlar. Gold ise oyun-içi kazanılabilen veya uygulama-içi satın alma ile sanal içerik olarak edinilebilen ikincil para birimidir. Bu birimler, oyun içindeki kaldıraçlı borsada işlem yapmak ve oyun içi öğeler (Itemler) satın almak için kullanılır."
       },
       {
         "title": "3. SANAL VARLIKLAR, SANAL PARA VE MÜLKİYET",
-        "content": "A. Gerçek Parasal Değeri Yoktur\nUygulama içindeki sanal $ (sanal dolar), \"Gold\" ve cüzdan bakiyesinde gösterilen herhangi bir kripto para birimi (Bitcoin/BTC, Ethereum/ETH vb. karşılıkları); tamamen kurgusal, oyun içi sanal değerlerdir. Bu birimlerin gerçek dünyada bir nakdi karşılığı, yatırım değeri veya kripto para borsalarında bir geçerliliği YOKTUR.\n\nB. BTC/Kripto Gösterimi Hakkında Önemli Bildirim\nUygulama içerisindeki cüzdanınızda, toplam varlığınızın Bitcoin (BTC) veya diğer kripto para birimleri cinsinden karşılığını görebilirsiniz. Bu gösterim sadece oyun içi ve görsel amaçlıdır. Kullanıcı, bu gösterimin kendisine gerçek bir Bitcoin veya kripto para mülkiyeti kazandırmadığını, Şirket'in kullanıcı adına herhangi bir gerçek kripto para saklamadığını kabul eder.\n\nC. Nakde Çevrilemez (No Cash-Out)\nUygulama içerisinde kazanılan veya satın alınan hiçbir Sanal Para veya Sanal Eşya; gerçek paraya, gerçek kripto paraya veya herhangi bir menkul kıymete dönüştürülemez. Uygulama dışına transfer edilemez, iade edilemez ve satılamaz.\n\nD. Lisans Hakkı\nKullanıcının gerçek parayla yaptığı uygulama içi satın alımlar, kullanıcıya yalnızca ilgili sanal içerikleri Uygulama dahilinde kullanması için sınırlı, geri alınabilir ve devredilemez bir lisans hakkı sağlar. Mülkiyet hakları daima Şirket'e aittir."
+        "content": "A. Gerçek Parasal Değeri Yoktur\nUygulama içindeki sanal $ (sanal dolar), \"Gold\" ve cüzdan bakiyesinde gösterilen herhangi bir kripto para birimi (Bitcoin/BTC, Ethereum/ETH vb. karşılıkları); tamamen kurgusal, oyun içi sanal değerlerdir. Bu birimlerin gerçek dünyada bir nakdi karşılığı, yatırım değeri veya kripto para borsalarında bir geçerliliği YOKTUR.\n\nB. BTC/Kripto Gösterimi Hakkında Önemli Bildirim\nUygulama içerisindeki cüzdanında, toplam varlığının Bitcoin (BTC) veya diğer kripto para birimleri cinsinden karşılığını görebilirsin. Bu gösterim sadece oyun içi ve görsel amaçlıdır. Kullanıcı, bu gösterimin kendisine gerçek bir Bitcoin veya kripto para mülkiyeti kazandırmadığını, Şirket'in kullanıcı adına herhangi bir gerçek kripto para saklamadığını kabul eder.\n\nC. Nakde Çevrilemez (No Cash-Out)\nUygulama içerisinde kazanılan veya satın alınan hiçbir Sanal Para veya Sanal Eşya; gerçek paraya, gerçek kripto paraya veya herhangi bir menkul kıymete dönüştürülemez. Uygulama dışına transfer edilemez, iade edilemez ve satılamaz.\n\nD. Lisans Hakkı\nKullanıcının gerçek parayla yaptığı uygulama içi satın alımlar, kullanıcıya yalnızca ilgili sanal içerikleri Uygulama dahilinde kullanması için sınırlı, geri alınabilir ve devredilemez bir lisans hakkı sağlar. Mülkiyet hakları daima Şirket'e aittir."
       },
       {
         "title": "4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR",
@@ -1329,7 +1329,7 @@
       },
       {
         "title": "10. İLETİŞİM",
-        "content": "Uygulama ile ilgili destek, öneri ve şikayetleriniz için:\n\nŞirket Ünvanı: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+        "content": "Uygulama ile ilgili destek, öneri ve şikayetlerin için:\n\nŞirket Ünvanı: PCS YAZILIM ORGANIZASYON LİMİTED ŞİRKETİ\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
   },
@@ -1343,27 +1343,27 @@
       },
       {
         "title": "2. TOPLANAN VERİLER",
-        "content": "Veri Güvenliği beyanımıza uygun olarak aşağıdaki veri türlerini toplamaktayız:\n\nA. Kişisel Bilgiler\n• Ad ve E-posta Adresi: Hesap Yönetimi ve Uygulama İşlevselliği için toplanır.\n• Kullanıcı Kimlikleri: Hesabınızla ilişkilendirilen benzersiz tanımlayıcılar.\n• Diğer Bilgiler: Profiliniz için sağladığınız ek bilgiler.\n\nB. Cihaz veya Diğer Kimlikler\n• Cihaz Kimlikleri: Uygulama İşlevselliği, güvenlik ve bildirim gönderimi için toplanır."
+        "content": "Veri Güvenliği beyanımıza uygun olarak aşağıdaki veri türlerini toplamaktayız:\n\nA. Kişisel Bilgiler\n• Ad ve E-posta Adresi: Hesap Yönetimi ve Uygulama İşlevselliği için toplanır.\n• Kullanıcı Kimlikleri: Hesabınla ilişkilendirilen benzersiz tanımlayıcılar.\n• Diğer Bilgiler: Profilin için sağladığın ek bilgiler.\n\nB. Cihaz veya Diğer Kimlikler\n• Cihaz Kimlikleri: Uygulama İşlevselliği, güvenlik ve bildirim gönderimi için toplanır."
       },
       {
         "title": "3. VERİLERİN KULLANIM AMACI",
-        "content": "Toplanan veriler şu temel amaçlarla işlenmektedir:\n• Uygulama İşlevselliği: Oyunun temel özelliklerini sunmak, ilerlemenizi kaydetmek ve oyunu çalıştırmak.\n• Hesap Yönetimi: Kimliğinizi doğrulamak, hesabınızı oluşturmak ve tercihlerinizi yönetmek.\n• Güvenlik: Hile ve dolandırıcılığı önlemek."
+        "content": "Toplanan veriler şu temel amaçlarla işlenmektedir:\n• Uygulama İşlevselliği: Oyunun temel özelliklerini sunmak, ilerlemeni kaydetmek ve oyunu çalıştırmak.\n• Hesap Yönetimi: Kimliğini doğrulamak, hesabını oluşturmak ve tercihlerini yönetmek.\n• Güvenlik: Hile ve dolandırıcılığı önlemek."
       },
       {
         "title": "4. VERİLERİN PAYLAŞIMI",
-        "content": "Kişisel verileriniz kesinlikle üçüncü taraflara satılmaz. Veriler, yalnızca Uygulama İşlevselliği için gerekli olan teknik altyapı sağlayıcıları (örn. Firebase, Bulut Sunucular) ile paylaşılabilir."
+        "content": "Kişisel verilerin kesinlikle üçüncü taraflara satılmaz. Veriler, yalnızca Uygulama İşlevselliği için gerekli olan teknik altyapı sağlayıcıları (örn. Firebase, Bulut Sunucular) ile paylaşılabilir."
       },
       {
         "title": "5. VERİ SAKLAMA VE SİLME",
-        "content": "Verileriniz, uygulamayı kullandığınız süre boyunca saklanır. Ayarlar menüsündeki 'Hesabı Sil' seçeneği ile hesabınızın ve ilişkili verilerin silinmesini talep edebilirsiniz. Talep üzerine verileriniz sunucularımızdan kalıcı olarak silinir."
+        "content": "Verilerin, uygulamayı kullandığın süre boyunca saklanır. Ayarlar menüsündeki 'Hesabı Sil' seçeneği ile hesabının ve ilişkili verilerin silinmesini talep edebilirsin. Talep üzerine verilerin sunucularımızdan kalıcı olarak silinir."
       },
       {
         "title": "6. GÜVENLİK",
-        "content": "Verilerinizi korumak için endüstri standardı güvenlik önlemleri (HTTPS/SSL şifreleme) kullanılmaktadır."
+        "content": "Verilerini korumak için endüstri standardı güvenlik önlemleri (HTTPS/SSL şifreleme) kullanılmaktadır."
       },
       {
         "title": "7. İLETİŞİM",
-        "content": "Gizlilik ile ilgili sorularınız için:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
+        "content": "Gizlilik ile ilgili soruların için:\n\nPCS Yazılım ve Organizasyon LTD. ŞTİ.\nE-posta: info@cryptohighway.app\nAdres: HALKALI MERKEZ MAH. HALKALI CAD. NO: 281/24 İÇ KAPI NO: 53 KÜÇÜKÇEKMECE / İSTANBUL"
       }
     ]
   },

@@ -104,7 +104,7 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
     const yerel = dil === 'tr' ? trYerel : enYerel;
     for (const b of yerel.privacyPolicy.sections) expect(m).toContain(b.title);
     expect(m.filter(s => YASAK.test(s))).toEqual([]);
-    expect(m.join('\n')).toContain(dil === 'tr' ? 'ilerlemenizi kaydetmek ve oyunu çalıştırmak.' : 'save progress, and run the game.');
+    expect(m.join('\n')).toContain(dil === 'tr' ? 'ilerlemeni kaydetmek ve oyunu çalıştırmak.' : 'save progress, and run the game.');
     act(() => r.unmount());
   });
 

@@ -9,9 +9,8 @@
   T2 Adıyla istisna (yaprak = dosya + anahtar):
      · GERÇEK ÇOĞUL (ONAY, iki kişiye konuşur): invite ⓘ `nedir` · `prototip` · salon `rift.subtitle` ·
        sosyal `dm.empty.reason`.
-     · HUKUKİ (karar Reader, CLAUDE.md "hukuki metin"): `welcome.footer` · `registration.final.footer` ·
-       `termsOfUse.sections[0,1,2,9]` · `privacyPolicy.sections[1–6]`. Kendiliğinden kapanır: Reader
-       "olur" deyip metin "sen"e dönünce istisna BAYAT olur ve nöbet kırmızı der → listeden çıkar.
+     · HUKUKİ: Blok 448'de 12 yaprak «sen»e döndü → küme boş (eskiden `welcome.footer` ·
+       `registration.final.footer` · `termsOfUse.sections[0,1,2,9]` · `privacyPolicy.sections[1–6]`).
      İstisna yaprağı yoksa ya da artık "siz" taşımıyorsa kırmızı (vakum/bayat istisna yeşil sayılmaz).
   T3 KARAR 81 (c): Blok 233 satırları RN onaysız defterinde (`tools/i18n/onaysiz_tr.txt`), tabloda bayt
      bayt; beklenen küme `onaysiz_233.py` (onay = ayrı oturum satırı siler + kümeyi aynı commit'te düşer).
@@ -41,9 +40,9 @@ CIFT = {  # gerçek çoğul — ONAY (denetim §0)
     ("src/sk/ekranlar/sosyal/dil/tr.json", "dm.empty.reason"),
 }
 _TR = "src/localization/locales/tr.json"
-HUKUKI = {(_TR, "welcome.footer"), (_TR, "registration.final.footer")} \
-    | {(_TR, f"termsOfUse.sections[{i}].content") for i in (0, 1, 2, 9)} \
-    | {(_TR, f"privacyPolicy.sections[{i}].content") for i in range(1, 7)}
+# Blok 448 (Reader 10-22 hukuki metni orkestraya verdi; orkestra «ilerle»): 12 hukuki yaprak «sen»e döndü
+# (DENETIM-SOR-S-RN-2026-10-15 §H R092–R103) → istisna kendiliğinden kapandı, küme boş.
+HUKUKI: set[tuple[str, str]] = set()
 
 
 def yapraklar(d, yol=""):

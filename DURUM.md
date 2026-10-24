@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-24 · Blok 448-R · hukuki TR hitap (8b) · dal `sk-rn-hukuk-448`, worktree `../RN-hukuk-448`, taban **66c2b445** (`origin/sk`) · Opus 5.5 · High · orkestra local_e4b8f147 «ilerle» · **`sk`ye BİRLEŞMEDİ**
+- `src/localization/locales/tr.json` 12 hukuki yaprak «sen»e (DENETIM-SOR-S-RN-2026-10-15 §H R092–R103 öneri metni): `welcome.footer` · `registration.final.footer` (§L 6a: hitap + «;» kalktı; kesme zaten düz) · `termsOfUse.sections[0,1,2,9]` · `privacyPolicy.sections[1–6]`. EN değişmedi, anahtar değişmedi.
+- **Uygulanmadı — ad ikiliği** (Şartlar/Koşullar · Politika/Sözleşme): bağlantının açtığı Server sayfası TR başlığı «Gizlilik Politikası» · «Kullanım Şartları» (`legal.route.ts` pageTitle, site/landing), iOS kendi içinde ikili (`Localizable.strings` «Privacy Policy» = Gizlilik Politikası, `accept_terms_and_privacy` = Gizlilik Sözleşmesi). Brifin «iOS onaylı ad = Gizlilik Sözleşmesi» önkabulü ölçümde tutmadı; tek ad kararı üç depo + Server sayfası dilimi (orkestra).
+- Nöbet: `tools/nobet/metin_sen.py` HUKUKI kümesi boşaldı (kendiliğinden kapanan istisna, 12 yaprak BAYAT olmuştu) → 🟢; `metin_sen_mutasyon.py` M6 «hukuki satır siz'e döner» → **10/10**. `tools/nobet/ek391_capa.json` registration.final.footer yeni bayt (ek_391 🟢 49/49). `__tests__/canli-dil/yuzeyler.test.tsx` beklentisi «ilerlemeni kaydetmek» (16/16).
+- Tam nöbet `bash tools/nobetler.sh`: 🔴 5 = tr_sayi_eki · cuzdan_gecmisi · sk_sefer · sk_sezon_sozlesme · jest 7 kırık — **hepsi taban**: aynı nöbetler ve aynı jest dosyaları temiz `RN-baslik-428` @66c2b445'te birebir aynı kırmızı (iOS/Server origin/sk ileri, ayna bayat). Bu dalın getirdiği kırmızı 0. eslint 🟠 borç eski.
+- Bayt tablosu: kök `HUKUK-448-BAYTLAR.md`.
+
 ## 2026-10-23 · RN Blok 428 — KARAR 122 (c) RN dilimi B-1 · B-3 · B-4 (`sk-rn-baslik-428` ← `sk-rn-soz-402` cfdd4206; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 428-R; 402'den sonra iner)
 - **B-1 KOMBO:** HUD · UpgradeModal · UpgradeBody · LFAMini düz «COMBO» → `t('lfa.hud.combo')` (mevcut `lfa.hud` nesnesine; EN COMBO · TR KOMBO = iOS `laser.hud.combo` = RN `clash.card.combo`). 59 d′ rehber merdiven `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kaldı (nöbet çiviler).
 - **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).

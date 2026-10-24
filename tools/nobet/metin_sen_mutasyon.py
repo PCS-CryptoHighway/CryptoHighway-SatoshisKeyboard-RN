@@ -22,8 +22,8 @@ M = [
      "15 saniye sonra kapanır, sen kapatırsan daha erken.", "15 saniye sonra kapanır, siz kapatırsanız daha erken."),
     ("M5 SK dil katalogu 'size' (ekran dili)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Get Started\": \"Başla\"", "\"Get Started\": \"Size uygun başlayın\""),
-    ("M6 hukuki istisna bayat (Reader olur demeden önce de yakalanır)", "src/localization/locales/tr.json",
-     "Politikası</1>'nı kabul etmiş sayılırsınız.\"", "Politikası</1>'nı kabul etmiş sayılırsın.\""),
+    ("M6 hukuki satır «siz»e döner (Blok 448: hukuki istisna yok)", "src/localization/locales/tr.json",
+     "Politikası</1>'nı kabul etmiş sayılırsın.\"", "Politikası</1>'nı kabul etmiş sayılırsınız.\""),
     ("M7 çoğul istisna bayat (rift)", "src/sk/ekranlar/salon/dil/tr.json",
      "Ya birlikte kazarsınız", "Ya birlikte kazarsın"),
     # Blok 255 eki (onay 11): rehber `Get Started` ve `linkSolanaWallet.title` ONAY → defterden çıktı; çapa DÜZELT satırlarına.

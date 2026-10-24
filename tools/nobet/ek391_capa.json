@@ -325,8 +325,8 @@
   "dosya": "src/localization/locales/tr.json",
   "anahtar": "registration.final.footer",
   "eski": "Başla tuşuna basarak; CryptoHighway’in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi’ni</bold> kabul etmiş sayılırsınız.",
-  "yeni": "Başla tuşuna basarak; CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsınız.",
-  "kaynak": "k91"
+  "yeni": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın.",
+  "kaynak": "k91 + 448 (hitap sen, ; kalktı; kesme düz kalır)"
  },
  {
   "dosya": "src/localization/locales/tr.json",
