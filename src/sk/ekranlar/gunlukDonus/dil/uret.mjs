@@ -3,7 +3,7 @@
  * Blok 100 · Daily Return (a) DİL tablosu — iOS `Localizable.strings`ten düz JSON'a
  * (A-15 `ayarlar/dil/uret.mjs` deseni). Elle düzenlenmez.
  *
- * Kaynak SALT OKUNUR: iOS çalışma kopyası (`--ios` → `SK_IOS_KOK` → `SK_AYNA_IOS`, yoksa hata; nöbet ref'i 50dffdc9).
+ * Kaynak SALT OKUNUR: iOS çalışma kopyası (`--ios` → `SK_IOS_KOK` → `SK_AYNA_IOS`, yoksa hata; nöbet ref'i 5ffac2fa).
  * Anahtarlar AŞAĞIDA ADIYLA: `DailyReturnActivityCard` ile `DailyReturnSceneHost`
  * CTA bölümünün okuduğu sözler (Blok 115: sahnenin tamamı + taç); önek süpürmesi yok. Ödül duvarının tek metni
  * (`sk.terminal.hata.hesapBagla`) Server aynasından (`tT`), hata metinleri ortak

@@ -130,7 +130,9 @@ const Baslik: React.FC<{ season: SezonBilgisi; progress: SezonIlerlemesi; sonPen
         <View style={s.xpAlani}>
           <View style={s.xpSatiri}>
             <SezonYazi renk={r.altinMetin} boy={11} agirlik="900" mono tekSatir testID="pass-xp-sol">
-              {progress.tier > 0 ? `TIER ${progress.tier}` : sT('pass.tier.approaching', 'APPROACHING TIER 1')}
+              {progress.tier > 0
+                ? sT('highway.milestone.tier', 'TIER %d', progress.tier) // KARAR 123 S1 (Blok 432-R): literal TR'de de TIER çiziyordu
+                : sT('pass.tier.approaching', 'APPROACHING TIER 1')}
             </SezonYazi>
             <SezonYazi renk={r.solukIkincil} boy={9} agirlik="700" mono tekSatir testID="pass-xp-sag">
               {xp.sag}

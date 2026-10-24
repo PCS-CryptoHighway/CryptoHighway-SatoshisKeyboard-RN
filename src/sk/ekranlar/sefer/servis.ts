@@ -4,6 +4,7 @@
  *   GET  /sefer/durum            açık seferler + slot tavanı + katalog
  *   POST /sefer/gonder           { userItemId, saat } — kırılım GÖNDERİM anında donar
  *   POST /sefer/topla            { seferId } — ödeme idempotent, erken toplama YOK
+ *   POST /sefer/kalibrasyon      gövdesiz — sıradaki basamağın penceresini açar (KARAR 128)
  *   GET  /hunt/durum             slotlar + tavan + hak durumu
  *   POST /hunt/bildir            { slot, hedefTuru, hedefKodu, categoryId?, ilkMesafe }
  *   DELETE /hunt/:slot           hedefi bırak — HAK İSTEMEZ
@@ -22,12 +23,14 @@ import {
   huntDurumuCoz,
   seferDurumuCoz,
   seferGonderSonucuCoz,
+  seferKalibrasyonSonucuCoz,
   seferToplamaSonucuCoz,
   type HuntBildirimi,
   type HuntBildirimSonucu,
   type HuntDurumu,
   type SeferDurumu,
   type SeferGonderSonucu,
+  type SeferKalibrasyonSonucu,
   type SeferToplamaSonucu,
 } from './tipler';
 
@@ -78,6 +81,14 @@ export const seferGonder = (userItemId: string, saat: number): Promise<Sonuc<Sef
 
 export const seferTopla = (seferId: string): Promise<Sonuc<SeferToplamaSonucu>> =>
   istek(() => apiClient.post('/sefer/topla', { seferId }), seferToplamaSonucuCoz);
+
+/**
+ * Gövde YOK (iOS `EmptyRequestBody` none): hedef her zaman sunucunun
+ * `basamak + 1`'i, bedel katalogdan — ikisi de sunucunun. Ret kodları adıyla
+ * `durum.ts › kalibrasyonHatasi`nda.
+ */
+export const seferKalibrasyonYatir = (): Promise<Sonuc<SeferKalibrasyonSonucu>> =>
+  istek(() => apiClient.post('/sefer/kalibrasyon'), seferKalibrasyonSonucuCoz);
 
 // ── Hunt ─────────────────────────────────────────────────────────────────
 

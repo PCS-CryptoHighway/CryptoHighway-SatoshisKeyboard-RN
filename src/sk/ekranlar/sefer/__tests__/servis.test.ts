@@ -13,10 +13,11 @@ import {
   huntDurumuOku,
   seferDurumuOku,
   seferGonder,
+  seferKalibrasyonYatir,
   seferTopla,
 } from '../servis';
 import { huntDurumuCoz, seferDurumuCoz } from '../tipler';
-import { huntDurumuHam, seferDurumuHam } from '../__ornek__/ornek';
+import { huntDurumuHam, kalibrasyonHam, kalibrasyonSonucuHam, seferDurumuHam } from '../__ornek__/ornek';
 
 const api = apiClient as unknown as Record<'get' | 'post' | 'delete', jest.Mock>;
 beforeEach(() => jest.clearAllMocks());
@@ -100,5 +101,48 @@ describe('servis', () => {
   test('toplama sonucu: tekrar bayrağı aynen taşınır', async () => {
     api.post.mockResolvedValueOnce({ data: { seferId: 'sf-1', toplandi: false, tekrar: true, odenenP1x: 0 } });
     expect(await seferTopla('sf-1')).toEqual({ veri: { seferId: 'sf-1', toplandi: false, tekrar: true, odenenP1x: 0 } });
+  });
+});
+
+// RN 433-R ← iOS d15911bd (KARAR 128, Server 421): kalibrasyon alanı yalnız bayrak açıkken gelir.
+describe('kalibrasyon', () => {
+  test('alan YOKSA null (bayrak kapalı = bugünkü gövde); varsa sunucunun sayıları aynen', () => {
+    expect(seferDurumuCoz(seferDurumuHam())!.kalibrasyon).toBeNull();
+    expect(seferDurumuCoz(seferDurumuHam({ kalibrasyon: null }))!.kalibrasyon).toBeNull();
+    expect(seferDurumuCoz(seferDurumuHam({ kalibrasyon: kalibrasyonHam(1) }))!.kalibrasyon).toEqual({ basamak: 1, pencere: null });
+    const acik = seferDurumuCoz(seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) }));
+    expect(acik!.kalibrasyon).toEqual({ basamak: 1, pencere: { hedefBasamak: 2, atilan: 12, hedef: 150 } });
+  });
+
+  test('çözücü kapalı düşer: alan VAR ama biçimi bozuksa cevap reddedilir (sıfırla doldurulmaz)', () => {
+    for (const bozuk of [
+      { pencere: null },
+      { basamak: '1', pencere: null },
+      { basamak: 1.5, pencere: null },
+      { basamak: 1 },
+      { basamak: 1, pencere: { hedefBasamak: 2, atilan: 12 } },
+      { basamak: 1, pencere: { hedefBasamak: 2, atilan: '12', hedef: 150 } },
+      7,
+    ]) {
+      expect([bozuk, seferDurumuCoz(seferDurumuHam({ kalibrasyon: bozuk }))]).toEqual([bozuk, null]);
+    }
+  });
+
+  test('POST /sefer/kalibrasyon GÖVDESİZ (hedef ve bedel sunucunun); sonuç çözülür', async () => {
+    api.post.mockResolvedValueOnce({ data: kalibrasyonSonucuHam(2) });
+    expect(await seferKalibrasyonYatir()).toEqual({
+      veri: { hedefBasamak: 2, bedelP1x: 120_000_000, durum: { basamak: 1, pencere: { hedefBasamak: 2, atilan: 0, hedef: 150 } } },
+    });
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0]).toEqual(['/sefer/kalibrasyon']);
+  });
+
+  test('ret kodu adıyla taşınır; biçimsiz sonuç → çözüm hatası', async () => {
+    api.post.mockResolvedValueOnce({ error: { status: 409, code: 'SEFER_KALIBRASYON_PENCERE_ACIK', message: 'A calibration window is already open' } });
+    expect(await seferKalibrasyonYatir()).toEqual({
+      hata: { tur: 'sunucu', status: 409, code: 'SEFER_KALIBRASYON_PENCERE_ACIK', message: 'A calibration window is already open' },
+    });
+    api.post.mockResolvedValueOnce({ data: { hedefBasamak: 2, bedelP1x: 1 } });
+    expect(await seferKalibrasyonYatir()).toEqual({ hata: { tur: 'cozum' } });
   });
 });

@@ -129,6 +129,11 @@ M = [
     # sahte pozitif sınavı
     ("Y1 yorum eklenir", HAREKET, "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.';", "export const TUR_ANAHTARI = 'cuzdan.hareket.tur.'; // tür öneki", ()),
     ("Y2 kart stilinde boşluk", KART, "  etiket: { flex: 1 },", "  etiket: { flex: 1 }, // etiket", ()),
+    # H10 — onay 97 (Blok 432-R): SEFER_KALIBRASYON etiketi iOS 433 ikizi baytıyla
+    ("K50 TR kalibrasyon etiketi iOS ikizinden sapar (H10)", TR, '"cuzdan.hareket.tur.SEFER_KALIBRASYON": "Sefer kalibrasyonu"', '"cuzdan.hareket.tur.SEFER_KALIBRASYON": "Sefer ayarı"', N),
+    ("K51 EN kalibrasyon etiketi iOS ikizinden sapar (H10)", EN, '"cuzdan.hareket.tur.SEFER_KALIBRASYON": "Outbound calibration"', '"cuzdan.hareket.tur.SEFER_KALIBRASYON": "Sefer calibration"', N),
+    ("K52 kalibrasyon etiketi düşer (H4 + H10)", EN, '  "cuzdan.hareket.tur.SEFER_KALIBRASYON": "Outbound calibration",\n', "", N),
+    ("K53 ONAY97 çivisi kendi sha'sını yitirir (H10)", "tools/nobet/cuzdan_gecmisi.py", '("6bca84a2f82e", "f83249979990")', '("6bca84a2f82e", "000000000000")', N),
 ]
 
 

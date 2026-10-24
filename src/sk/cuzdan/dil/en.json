@@ -63,6 +63,7 @@
   "cuzdan.hareket.tur.MARKET_FILL": "Market fill",
   "cuzdan.hareket.tur.SUBSCRIPTION_STIPEND": "Subscription stipend",
   "cuzdan.hareket.tur.ADMIN_ADJUSTMENT": "Balance correction",
+  "cuzdan.hareket.tur.SEFER_KALIBRASYON": "Outbound calibration",
   "cuzdan.hareket.tur.other": "Game activity",
   "cuzdan.hareket.gold": "%@ gold",
   "cuzdan.hareket.kalem.H2O": "%@ H2O",

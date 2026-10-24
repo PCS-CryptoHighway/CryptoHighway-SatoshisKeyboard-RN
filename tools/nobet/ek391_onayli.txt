@@ -48,4 +48,29 @@ src/sk/terminal/bilgi/icerik-tr/token.icerik.tr.json	sayfalar.token.card.nasil[2
 src/sk/bilgi/icerik-tr/vote.icerik.tr.json	sayfalar.vote.markets.nasil[1]
 src/localization/locales/tr.json	registration.final.footer
 src/sk/ekranlar/ayarlar/dil/tr.json	settings.notif.streakReminderHint
+# Blok 432-R · KARAR 123 S1 (tier → kademe) — 24 satırın hepsi iOS ikizi: bayt iOS 5ffac2fa onay 94-I baytına eşit (10-22 kuralı; sha ek391_onay94.txt, Y7c).
+src/sk/ekranlar/sezon/dil/tr.json	highway.milestone.tier
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.bushido
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.plain
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.worn
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tempest
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tetsu
+src/sk/ekranlar/sezon/dil/tr.json	pass.claim.one
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.belowPeak
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.climbed
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.newPeak
+src/sk/ekranlar/sezon/dil/tr.json	pass.none.one
+src/sk/ekranlar/sezon/dil/tr.json	pass.notif.tierUp
+src/sk/ekranlar/sezon/dil/tr.json	pass.tier.approaching
+src/sk/ekranlar/rehber/dil/tr.json	forge.tut.rate.sacrifice.desc
+src/sk/ekranlar/rehber/dil/tr.json	streak.tut.drop.4
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.desc
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.title
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.rule.ancient.desc
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.title
+src/sk/ekranlar/ilerleme/dil/tr.json	streak.tut.drop.4
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.closing
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.momentum
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.proximity
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.top
 # DEVIR_431 (RN Blok 431, KARAR 118 e): lfa.laser.info.upgradeBody yeni bayt «“YÜKSELT LASERS”» → çapa + onay soz_431 (onay 99); «kademesi» dalga 1 baytı korundu.
