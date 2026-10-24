@@ -176,7 +176,8 @@ _AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 AYNA_TRADE = set()
 HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
-TUS_IZIN = {("src/sk/bilgi/icerik-tr/lfa.icerik.tr.json", "sayfalar.lfa.powers.prototip")}
+# RN 471 (Server 466 aynası, KARAR 134 j · onay 116 #13): prototip «Yuva düğmeleri.» — tuş sözü kalktı → istisna kapandı.
+TUS_IZIN = set()
 BID_IZIN = set()  # onay 15 §B: `terminalPro.bidShort` istisnası reddedildi (Bid/Ask → Alış/Satış); küme boş, BID deseni istisnasız
 
 

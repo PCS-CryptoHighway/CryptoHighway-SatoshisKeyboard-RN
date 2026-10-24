@@ -502,5 +502,47 @@
   "eski": "Tier %d'desin — Highway Pass'in zirvesi.",
   "yeni": "Kademe %d'desin — Highway Pass'in zirvesi.",
   "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/bar.icerik.tr.json",
+  "anahtar": "sayfalar.bar.trial.nasil[2]",
+  "eski": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge maliyetidir.",
+  "yeni": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge bedelidir.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/craft.icerik.tr.json",
+  "anahtar": "sayfalar.craft.trial.nasil[0]",
+  "eski": "Sybil savunması reforge maliyetidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "yeni": "Sybil savunması reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.plus.nasil[1]",
+  "eski": "Maliyet: 15 gold, ulaşılan her seviye için 1,5 kat: +0'da 15, +1'de 23, +9'da 577 (oyun içi).",
+  "yeni": "Bedel: 15 gold, ulaşılan her seviye için 1,5 kat: +0'da 15, +1'de 23, +9'da 577 (oyun içi).",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.focus.nedir",
+  "eski": "Tek bir coin için kilitli süreli seans.",
+  "yeni": "LSA: tek bir coin için kilitli süreli seans.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.powers.prototip",
+  "eski": "1, 2 ve 3 tuşları ya da yuva düğmeleri.",
+  "yeni": "Yuva düğmeleri.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.reflex.nasil[4]",
+  "eski": "1, 2 ve 3 tuşları o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
+  "yeni": "Yuva düğmesi, o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
+  "kaynak": "soz-466"
  }
 ]

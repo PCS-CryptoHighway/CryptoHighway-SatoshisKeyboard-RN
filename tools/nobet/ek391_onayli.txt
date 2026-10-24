@@ -28,6 +28,7 @@ src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.fees.nedir
 src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.rug.prototip
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.page.nedir
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.page.nasil[1]
+# RN 471 (Server 466 aynası, KARAR 134 d): lfa.focus.nedir «LSA:» bağıyla yeniden yazıldı; çapa iki halka (tc → soz-466), onay 116 #7 yeni baytı ONAY'ladı:
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.focus.nedir
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.page.nedir
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.page.nasil[0]
@@ -74,3 +75,10 @@ src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.momentum
 src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.proximity
 src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.top
 # DEVIR_431 (RN Blok 431, KARAR 118 e): lfa.laser.info.upgradeBody yeni bayt «“YÜKSELT LASERS”» → çapa + onay soz_431 (onay 99); «kademesi» dalga 1 baytı korundu.
+
+# RN 471 — Server 466 ⓘ aynası (onay 116, `DENETIM-TR-ONAY-116-SERVER-466-SOZ-2026-10-24.md`; onaylı ikiz, Server fee80f77 ile bayt-eşit):
+src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.trial.nasil[2]
+src/sk/bilgi/icerik-tr/craft.icerik.tr.json	sayfalar.craft.trial.nasil[0]
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.plus.nasil[1]
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.powers.prototip
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.reflex.nasil[4]

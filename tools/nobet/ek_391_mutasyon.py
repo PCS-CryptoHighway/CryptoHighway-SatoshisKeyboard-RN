@@ -180,6 +180,24 @@ def main() -> int:
         with open(sw, "a", encoding="utf-8") as h:
             h.write('\nlet m23 = Text("TIER \\(tier)")\n')
 
+    ODAK = "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json"
+
+    def zincir_kopar(k):
+        # RN 471 (Server 466 aynası): lfa.focus.nedir çapası iki halka (tc → soz-466); ikinci halkanın «eski»si bozulur → Y4 zincir
+        p = defter / "ek391_capa.json"
+        t = p.read_text(encoding="utf-8")
+        a = '"eski": "Tek bir coin için kilitli süreli seans.",'
+        assert t.count(a) == 1
+        p.write_text(t.replace(a, '"eski": "Tek bir coin için kilitli seans.",', 1), encoding="utf-8")
+
+    def ara_halka_canli(k):
+        # RN 471: canlı bayt ara halkaya (tc'nin «yeni»si) döner → son halka tutmaz, Y4
+        p = kok / ODAK
+        t = p.read_text(encoding="utf-8")
+        a = '"LSA: tek bir coin için kilitli süreli seans."'
+        assert t.count(a) == 1
+        p.write_text(t.replace(a, '"Tek bir coin için kilitli süreli seans."', 1), encoding="utf-8")
+
     MUT = [
         ("M1 çapa eski bayta döner (Y1+Y4)", capa_geri, True, ("Y1", "Y4")),
         ("M2 yapışık «coinin» (Y1)", lambda k: enjekte(k, hedef, " coinin fiyatı"), True, ("Y1",)),
@@ -207,6 +225,8 @@ def main() -> int:
         ("M24 onay 94-I baytı sapar (Y4 + Y7c)", bayt_sapar94, True, ("Y4", "Y7c")),
         ("M25 onay 94-I sha satırı silinir (Y7c)", sha94_sil, True, ("Y7c",)),
         ("M26 onaylı satır onaysız deftere döner (Y7c)", onaysiza_doner94, True, ("Y7c",)),
+        ("M27 çapa zinciri koptu (Y4, RN 471)", zincir_kopar, True, ("Y4",)),
+        ("M28 canlı bayt ara halkaya döner (Y4, RN 471)", ara_halka_canli, True, ("Y4",)),
         ("C1 özel ad «Standard'a» ✅", lambda k: enjekte(k, hedef, " Standard'a"), False, ()),
         ("C2 özel ad «Daily Streak'in» ✅", lambda k: enjekte(k, hedef, " Daily Streak'in"), False, ()),
         ("C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅", lambda k: enjekte(k, hedef, " +9'a LFA'ya Binance'ten"), False, ()),

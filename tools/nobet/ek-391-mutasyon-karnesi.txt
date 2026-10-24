@@ -26,6 +26,8 @@ K0 bozulmamış kopya: ✅
 ✓ M24 onay 94-I baytı sapar (Y4 + Y7c) → 🔴
 ✓ M25 onay 94-I sha satırı silinir (Y7c) → 🔴
 ✓ M26 onaylı satır onaysız deftere döner (Y7c) → 🔴
+✓ M27 çapa zinciri koptu (Y4, RN 471) → 🔴
+✓ M28 canlı bayt ara halkaya döner (Y4, RN 471) → 🔴
 ✓ C1 özel ad «Standard'a» ✅ → ✅
 ✓ C2 özel ad «Daily Streak'in» ✅ → ✅
 ✓ C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅ → ✅
@@ -33,4 +35,4 @@ K0 bozulmamış kopya: ✅
 ✓ C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2) → ✅
 ✓ C6 hamle adı «Dash'tir» özel ad ✅ (KARAR 123 d) → ✅
 ✓ C7 yer tutucu «{{tier}}» · anahtar «pass.tier» · özel ad «Highway Pass · Premium Pass» ✅ (Y7) → ✅
-SONUÇ 33/33 · K0 ✅
+SONUÇ 35/35 · K0 ✅

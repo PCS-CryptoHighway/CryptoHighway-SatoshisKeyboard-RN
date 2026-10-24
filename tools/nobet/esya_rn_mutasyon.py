@@ -48,8 +48,9 @@ M = [
      "\"storeTitle\": \"📊 Saved on this device\"", "\"storeTitle\": \"📊 Store: LFA3Store\""),
     ("M24 EN button ↔ TR tuş (rehber, dil-ustune satırı)", "src/sk/ekranlar/rehber/dil/tr.json",
      "\"Sağ düğme parlar. Hızlı dokun.\"", "\"Sağ tuş parlar. Hızlı dokun.\""),
-    ("M25 tuş + düğme istisnası bayat", "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
-     "1, 2 ve 3 tuşları ya da yuva düğmeleri.", "1, 2 ve 3 ya da yuva düğmeleri."),
+    # RN 471: TUS_IZIN boş — prototip eski «tuş + düğme» baytına dönerse istisnasız kırmızı.
+    ("M25 tuş + düğme döner (istisna kapandı)", "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+     "\"Yuva düğmeleri.\"", "\"1, 2 ve 3 tuşları ya da yuva düğmeleri.\""),
     ("M28 Pair döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Pair yok\""),
     ("M29 Al-Sat döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz Al-Sat yok\""),
     # Blok 272 eki 2 · KARAR 103 (Denetim 274 §A R1–R9)

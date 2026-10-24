@@ -31,7 +31,9 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
      Y7c ONAY 94-I (iOS) / iOS İKİZİ (RN, Blok 432-R): `ek391_onay94.txt`deki her satırın canlı baytı okunan
      sha256[:12]'ye eşit (RN: iOS 5ffac2fa onaylı baytın sha'sı — 10-22 kuralı), satır onaylı defterde; her k123s1
      çapası bu dosyada ya da onaysız defterde; dosya ≥ depo vakumu (iOS 33 · RN 24).
-  Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`).
+  Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`). Aynı alan sonraki bir blokta
+     yeniden yazıldıysa çapalar zincir olur (Server Blok 466, RN 471 aynası): canlı bayta yalnız son halka eşit, her
+     halkanın «yeni»si sonrakinin «eski»sine eşit (zincir kopamaz, ara bayt kaybolmaz).
   Y5 DEFTER — `ek391_onaysiz_tr.txt` çapa satırlarının hepsini taşır (yazan çıkaramaz — KARAR 81 c; onay 87).
   V1 VAKUM — TR değer sayısı ≥ depo tabanı · serbest sınıf eşleşmesi ≥ 150 (tarayıcı kalıbı görüyor).
 """
@@ -280,8 +282,16 @@ def main() -> int:
             swift_lit.setdefault(f, set()).add(v)
     defter = set(oku_satirlar("ek391_onaysiz_tr.txt"))
     onayli = set(oku_satirlar("ek391_onayli.txt"))
-    for c in capa:
+    son_halka: dict[tuple[str, str], int] = {}
+    for i, c in enumerate(capa):
+        onceki = son_halka.get((c["dosya"], c["anahtar"]))
+        if onceki is not None and capa[onceki]["yeni"] != c["eski"]:
+            bulgu.append(f"Y4 zincir koptu: {c['dosya']} {c['anahtar']} «{capa[onceki]['yeni'][:50]}» ≠ sonraki eski «{c['eski'][:50]}»")
+        son_halka[(c["dosya"], c["anahtar"])] = i
+    for i, c in enumerate(capa):
         f, k, yeni = c["dosya"], c["anahtar"], c["yeni"]
+        if son_halka[(f, k)] != i:
+            continue  # ara halka: canlı bayt sonraki halkanın işi
         if f.endswith(".swift"):
             if yeni not in swift_lit.get(f, set()):
                 bulgu.append(f"Y4 çapa yok: {f} literal «{yeni[:70]}»")
