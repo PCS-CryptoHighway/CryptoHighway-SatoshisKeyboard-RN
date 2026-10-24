@@ -8,15 +8,17 @@ import {
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { kurEtiketi } from '../../../sk/para/kurAdi';
+import { girdiKanonik } from '../../../sk/terminal/bicim';
 
 const MAX_INTEGER_DIGITS = 9;
 const MAX_DECIMAL_DIGITS = 6;
 
 // --- Helper Functions ---
 
-const sanitizePriceInput = (text: string) => {
+export const sanitizePriceInput = (text: string) => {
   if (!text) return '';
-  let normalized = text.replace(/[^0-9.]/g, '');
+  // TR "12,5" → "12.5" (eskiden virgül silinir, "125" olurdu).
+  let normalized = girdiKanonik(text);
 
   const parts = normalized.split('.');
   if (parts.length > 2) {

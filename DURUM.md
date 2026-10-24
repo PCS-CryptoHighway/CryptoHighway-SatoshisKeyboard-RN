@@ -1,5 +1,12 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-24 · RN Blok 450 — TR para girişi ondalık virgül (`sk-rn-girdi-virgul` ← `origin/sk` 66c2b445; orkestra local_187f4a64, KUYRUK H1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (iniş orkestrada)
+- **Kusur:** TR klavyenin ondalık tuşu `,` basar; `replace(/[^0-9.]/g,'')` virgülü siliyordu → "12,5" = **125** (on kat emir). TP/SL `parseFloat("12,5")` = 12 ve server'a ham "12,5" gidiyordu.
+- **Çözüm:** `bicim.ts` › yeni `girdiKanonik` (yazarken kanonik noktalı metin; son ayraç ondalık, öncekiler binlik; "12," → "12." korunur). `girdiSayisi` artık onu kullanır (davranış aynı; `kural.test` yeşil).
+- **Rol taraması (aynı türdeki her yer, 6 dosya):** Market `OrderInput.sanitizePriceInput` · `openOrderStore.setPrice` · `TpSlBody` (doğrulama `girdiSayisi`, gönderim `tpSlMetni` kanonik) · admin `CaravanAdminShared.sanitizeNumberInput` · `RewardConfigForm` rewardAmount · `SignalEditor.sanitizeNumberInput` (eksi yalnız başta). Dokunulmayan: tam sayı alanları (`[^0-9]`, virgül zaten anlamsız), LimitOrder özel numpad (virgül tuşu yok), server'dan gelen fiyat `parseFloat`ları (girdi değil).
+- **Test** `__tests__/girdi-virgul`: önce 🔴 8/10 düştü → 🟢 11/11. **Rol kilidi:** src altında `[^0-9.]` süzgeci 0 ve TP/SL'de çıplak `parseFloat` yok (ilk koşuda kaçan `SignalEditor`ı bu kilit yakaladı). **Mutasyon:** `girdiKanonik` virgül dalı kapatılınca 8/11 🔴.
+- **Kare: ölçülemedi** — bu kullanıcıda Android emülatör yok.
+
 ## 2026-10-23 · RN Blok 428 — KARAR 122 (c) RN dilimi B-1 · B-3 · B-4 (`sk-rn-baslik-428` ← `sk-rn-soz-402` cfdd4206; orkestra local_571a6c0f) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 428-R; 402'den sonra iner)
 - **B-1 KOMBO:** HUD · UpgradeModal · UpgradeBody · LFAMini düz «COMBO» → `t('lfa.hud.combo')` (mevcut `lfa.hud` nesnesine; EN COMBO · TR KOMBO = iOS `laser.hud.combo` = RN `clash.card.combo`). 59 d′ rehber merdiven `◇  COMBO  ◇` · `◇  HIGH COMBO  ◇` EN kaldı (nöbet çiviler).
 - **B-3 YÜKSELT:** ControlDeck «UPGRADE» → `t('lfa.deck.upgrade')` EN UPGRADE · TR **YÜKSELT**. İkiz (iOS `Upgrade` / RN `upgradeCta`) «Yükselt» küçük harfli; stilde büyütme `tr_bicim` b_ham_stil ile yasak (KARAR 110 e; ilk denemede 3 🔴 verdi) → büyük harf bayt yeni → **onay 93** (1 satır).
