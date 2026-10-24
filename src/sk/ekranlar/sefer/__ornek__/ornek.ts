@@ -27,6 +27,22 @@ export const KATALOG_HAM = {
   metinler: {},
 };
 
+/**
+ * KARAR 128 (Server 421 `KalibrasyonDurumu`): yalnız `SK_SEFER_KALIBRASYON_ENABLED`
+ * açıkken gövdede. Varsayılan örnek alanı TAŞIMAZ (bayrak kapalı = bugünkü gövde);
+ * açık hâl testleri `seferDurumuHam({ kalibrasyon: kalibrasyonHam(…) })` ile kurar.
+ */
+export const kalibrasyonHam = (
+  basamak = 1,
+  pencere: { hedefBasamak: number; atilan: number; hedef: number } | null = null,
+) => ({ basamak, pencere });
+
+export const kalibrasyonSonucuHam = (hedefBasamak = 2) => ({
+  hedefBasamak,
+  bedelP1x: 120_000_000,
+  durum: kalibrasyonHam(hedefBasamak - 1, { hedefBasamak, atilan: 0, hedef: 150 }),
+});
+
 export const seferDurumuHam = (p: Record<string, unknown> = {}) => ({
   acik: [
     {
