@@ -62,12 +62,28 @@ export type SeferKatalogu = {
   slotlar: SeferSlotu[];
 };
 
+/**
+ * Açık kalibrasyon penceresi (KARAR 128) — Server `KalibrasyonPenceresi`, iOS
+ * `SeferKalibrasyonPenceresi`. İlerleme bir SAYAÇTIR, zamanlayıcı değil:
+ * `atilan` = pencerede atılan temiz LFA zinciri.
+ */
+export type SeferKalibrasyonPenceresi = { hedefBasamak: number; atilan: number; hedef: number };
+
+/** Server `KalibrasyonDurumu`. Dolmuş pencereyi SUNUCU mühürler; istemci basamağı ilerletmez. */
+export type SeferKalibrasyonDurumu = { basamak: number; pencere: SeferKalibrasyonPenceresi | null };
+
 export type SeferDurumu = {
   acik: SeferSatiri[];
   slotTavani: number;
   seriGun: number;
   kalibrasyonBasamagi: number;
   temelSaatlikP1x: number;
+  /**
+   * KARAR 128 — yalnız `SK_SEFER_KALIBRASYON_ENABLED` açıkken gövdede (iOS
+   * `kalibrasyon?`). Alan YOKSA `null`: «YATIR» düğmesi doğmaz, istemci
+   * bayrağı tahmin etmez.
+   */
+  kalibrasyon: SeferKalibrasyonDurumu | null;
   katalog: SeferKatalogu;
 };
 
@@ -80,6 +96,9 @@ export type SeferToplamaSonucu = {
   tekrar: boolean;
   odenenP1x: number;
 };
+
+/** Server `KalibrasyonYatirSonucu`. Bedel KAZANILMIŞ P1X'tir ve iade edilmez. */
+export type SeferKalibrasyonSonucu = { hedefBasamak: number; bedelP1x: number; durum: SeferKalibrasyonDurumu };
 
 // ── Hunt ─────────────────────────────────────────────────────────────────
 
@@ -218,6 +237,17 @@ const katalogCoz = (v: unknown): SeferKatalogu => {
   };
 };
 
+/** Alan VAR ama biçimi bozuksa bütün cevap reddedilir (eksik alan sıfırla doldurulmaz). */
+const kalibrasyonDurumuCoz = (v: unknown): SeferKalibrasyonDurumu => {
+  const o = nesne(v, 'kalibrasyon');
+  if (!('pencere' in o)) throw new CozumHatasi('pencere');
+  const p = o.pencere === null ? null : nesne(o.pencere, 'pencere');
+  return {
+    basamak: tam(o, 'basamak'),
+    pencere: p && { hedefBasamak: tam(p, 'hedefBasamak'), atilan: tam(p, 'atilan'), hedef: tam(p, 'hedef') },
+  };
+};
+
 const huntSatiriCoz = (v: unknown): HuntSatiri => {
   const o = nesne(v, 'slotlar[]');
   return {
@@ -252,8 +282,14 @@ export const seferDurumuCoz = guvenli((v): SeferDurumu => {
     seriGun: tam(o, 'seriGun'),
     kalibrasyonBasamagi: tam(o, 'kalibrasyonBasamagi'),
     temelSaatlikP1x: tam(o, 'temelSaatlikP1x'),
+    kalibrasyon: o.kalibrasyon === undefined || o.kalibrasyon === null ? null : kalibrasyonDurumuCoz(o.kalibrasyon),
     katalog: katalogCoz(o.katalog),
   };
+});
+
+export const seferKalibrasyonSonucuCoz = guvenli((v): SeferKalibrasyonSonucu => {
+  const o = nesne(v, 'data');
+  return { hedefBasamak: tam(o, 'hedefBasamak'), bedelP1x: tam(o, 'bedelP1x'), durum: kalibrasyonDurumuCoz(o.durum) };
 });
 
 export const seferGonderSonucuCoz = guvenli((v): SeferGonderSonucu => {

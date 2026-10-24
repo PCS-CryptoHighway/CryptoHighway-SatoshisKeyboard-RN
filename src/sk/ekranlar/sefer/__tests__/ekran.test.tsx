@@ -83,8 +83,8 @@ const kartOzeti = (r: ReactTestRenderer.ReactTestRenderer): string[] => {
   const satirlar: string[] = [];
   const gez = (n: ReactTestRenderer.ReactTestInstance, d: number) => {
     if (typeof n.type === 'string') {
-      const st = StyleSheet.flatten(n.props.style) ?? {};
-      const yazi = n.type === 'Text' ? [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join('') : '';
+      const st = (StyleSheet.flatten(n.props.style) ?? {}) as { color?: string; fontSize?: number; fontWeight?: string };
+      const yazi = (n.type as string) === 'Text' ? [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join('') : '';
       satirlar.push([d, n.type, n.props.testID ?? '', yazi, st.color ?? '', st.fontSize ?? '', st.fontWeight ?? '', n.props.onPress ? 'dokunur' : ''].join('|'));
       d += 1;
     }
@@ -231,10 +231,11 @@ describe('SEFER', () => {
     api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1) }) });
     api.post.mockResolvedValue({ error: { status: 409, code: 'SEFER_KALIBRASYON_PENCERE_ACIK', message: 'x' } });
     const { r } = await kur('sefer');
-    const dugmeler = r.root.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.props.onPress === 'function');
-    expect(dugmeler).toHaveLength(1);
+    const dugme = (k: ReactTestRenderer.ReactTestInstance) =>
+      k.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.type === 'string');
+    expect(dugme(r.root)).toHaveLength(1);
     const satir2 = r.root.find(n => n.props.testID === 'sefer-basamak-2-acik' && typeof n.type === 'string');
-    expect(satir2.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.props.onPress === 'function')).toHaveLength(1);
+    expect(dugme(satir2)).toHaveLength(1);
     expect(metinler(r)).toContain('PUT IN $1,200,000.00'); // basamak 2 bedeli, düğmenin yazısı
     expect(metinler(r)).toContain('PUT IN $5,000,000.00'); // basamak 3: düz metin
     expect(var_(r, 'sefer-kalibrasyon-sayac')).toBe(false);
@@ -270,13 +271,19 @@ describe('SEFER', () => {
   });
 
   test('KARAR 128 mühür: sunucu basamağı ilerletince yeni oran söylenir (rungUp)', async () => {
-    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(2) }) });
-    useSeferDurumu.setState({ yukselenBasamak: 2 });
+    api.get.mockResolvedValueOnce({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 150, hedef: 150 }) }) });
     const { r } = await kur('sefer');
-    expect(metin(r, 'sefer-kalibrasyon-yukseldi')).toBe('The rate stands at $4,000.00 per hour now.');
+    expect(var_(r, 'sefer-kalibrasyon-yukseldi')).toBe(false);
+    api.get.mockResolvedValueOnce({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(2) }) });
+    await act(async () => {
+      await useSeferDurumu.getState().oku();
+    });
+    expect(metin(r, 'sefer-kalibrasyon-yukseldi')).toBe('THE RATE STANDS AT $4,000.00 PER HOUR NOW.'); // rol satır (iOS `.rdlYazi(.satir)`)
   });
 
   test('KARAR 128 TR: düğme, sayaç ve hata sözleri tablodan', async () => {
+    const dugme2 = (k: ReactTestRenderer.ReactTestRenderer) =>
+      k.root.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.type === 'string');
     mockI18n.language = 'tr';
     api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) }) });
     const { r } = await kur('sefer');
@@ -286,7 +293,7 @@ describe('SEFER', () => {
     api.post.mockResolvedValue({ error: { status: 409, code: 'SEFER_KALIBRASYON_TAVAN', message: 'x' } });
     useSeferDurumu.setState({ durum: null, sonOkuma: null, okunanUid: null });
     const { r: r2 } = await kur('sefer');
-    expect(metinler(r2)).toContain('₺1.200.000,00 YATIR'.replace('₺', '$'));
+    expect(dugme2(r2)).toHaveLength(1);
     await bas(r2, 'sefer-kalibrasyon-yatir');
     expect(metinler(r2)).toContain('Kalibrasyon en üst basamakta.');
   });

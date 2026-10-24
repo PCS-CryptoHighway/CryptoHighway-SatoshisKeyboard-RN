@@ -182,7 +182,7 @@ kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'Ã–LÃ
 
     expect(seferSrv).toMatch(/readonly kalibrasyon\?: KalibrasyonDurumu;/);
     expect(zorunlular(durum, seferDurumuCoz)).not.toContain('kalibrasyon');
-    const kd = durum.kalibrasyon as Record<string, unknown>;
+    const kd = (durum as Record<string, unknown>).kalibrasyon as Record<string, unknown>;
     expect(sirala(Object.keys(kd))).toEqual(sirala(arayuzAlanlari(seferKalib, 'KalibrasyonDurumu')));
     expect(sirala(Object.keys(kd.pencere as object))).toEqual(sirala(arayuzAlanlari(seferKalib, 'KalibrasyonPenceresi')));
     expect(seferKalib).toMatch(/readonly pencere: KalibrasyonPenceresi \| null;/);
