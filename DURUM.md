@@ -8,6 +8,16 @@
 - **`origin/sk` edd2bbaf (RN 432 kademe + 433 kalibrasyon) `--no-ff`** (01f0416e; çakışma DURUM · nobetler.sh · ek391_onayli — üçü de iki taraf korunarak): iOS 5ffac2fa köküyle önceki 🔴 5 kapandı (tr_sayi_eki · gunluk_donus · sezon · rehber 🟢; jest sezon + ilerleme 54/54) · iOS **e9aba9d3** klonu + Server **5453afec** ile filo **🟢 70 · 🔴 0** · jest `--no-cache` 3339/3348 kırık 0 · tsc 0.
 - TR karesi: ölçülemedi (bu kullanıcıda Android SDK / emülatör yok).
 
+## 2026-10-24 · RN Blok 450 — TR para girişi ondalık virgül (`sk-rn-girdi-virgul` ← `origin/sk` 66c2b445; orkestra local_187f4a64, KUYRUK H1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (iniş orkestrada)
+- **Kusur:** TR klavyenin ondalık tuşu `,` basar; `replace(/[^0-9.]/g,'')` virgülü siliyordu → "12,5" = **125** (on kat emir). TP/SL `parseFloat("12,5")` = 12 ve server'a ham "12,5" gidiyordu.
+- **Çözüm:** `bicim.ts` › yeni `girdiKanonik` (yazarken kanonik noktalı metin; son ayraç ondalık, öncekiler binlik; "12," → "12." korunur). `girdiSayisi` artık onu kullanır (davranış aynı; `kural.test` yeşil).
+- **Rol taraması (aynı türdeki her yer, 6 dosya):** Market `OrderInput.sanitizePriceInput` · `openOrderStore.setPrice` · `TpSlBody` (doğrulama `girdiSayisi`, gönderim `tpSlMetni` kanonik) · admin `CaravanAdminShared.sanitizeNumberInput` · `RewardConfigForm` rewardAmount · `SignalEditor.sanitizeNumberInput` (eksi yalnız başta). Dokunulmayan: tam sayı alanları (`[^0-9]`, virgül zaten anlamsız), LimitOrder özel numpad (virgül tuşu yok), server'dan gelen fiyat `parseFloat`ları (girdi değil).
+- **Test** `__tests__/girdi-virgul`: önce 🔴 8/10 düştü → 🟢 11/11. **Rol kilidi:** src altında `[^0-9.]` süzgeci 0 ve TP/SL'de çıplak `parseFloat` yok (ilk koşuda kaçan `SignalEditor`ı bu kilit yakaladı). **Mutasyon:** `girdiKanonik` virgül dalı kapatılınca 8/11 🔴.
+- **Kare: ölçülemedi** — bu kullanıcıda Android emülatör yok.
+- **Nöbet (taban vs dal, aynı ortam):** ikisi de 🟢 56 · 🔴 5 · 🟠 2 · ⚪ 10; jest kırık listesi **birebir aynı** (7, hepsi iOS/Server origin/sk aynası: sefer · sezon · SEFER_KALIBRASYON · tr_sayi_eki S6). Dal: jest 3314 → 3325 geçen (+11), eslint tavanda. Yeni kırık 0.
+- **Push: YAPILMADI** — pre-push kancası tabandaki bu 5 🔴 yüzünden reddetti; `--no-verify` yasak, aynalar 433-R'nin dosyaları. Dal yalnız yerelde (`RN-girdi-450`); ayna 433-R ile inince push.
+- **İniş (orkestra local_06b7d1f1, 10-24):** `origin/sk` edd2bbaf (433-R) merge edildi; yalnız bu DURUM tepesi çakıştı → iki taraf korundu.
+
 ## 2026-10-24 · RN Blok 433-R — KARAR 128 Sefer kalibrasyon istemcisi = iOS d15911bd (aynı dal `sk-rn-kademe-432`; orkestra local_3b2e4438 "ilerle") · Opus 5.5 · **`sk`ye BİRLEŞMEDİ** (`BIRLESIM-BETIGI-2.md` 432-R: 432 + cüzdan + 433-R tek iniş)
 - **Model:** `SeferDurumu.kalibrasyon` (Server 421 `KalibrasyonDurumu{basamak, pencere|null}` · `KalibrasyonPenceresi{hedefBasamak, atilan, hedef}` · `KalibrasyonYatirSonucu`; alan adları iOS `let`leriyle eşit). Alan yok/null → `null` = bugünkü gövde; alan VAR ama bozuksa cevap reddedilir.
 - **Uç:** `POST /sefer/kalibrasyon` gövdesiz (`server-rotalar.json` Server sk 5453afec'ten yeniden üretildi, fark yalnız bu rota).

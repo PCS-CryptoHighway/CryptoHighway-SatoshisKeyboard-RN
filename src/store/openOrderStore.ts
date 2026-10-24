@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { IOrderCreate } from '../services/market/market.types';
+import { girdiKanonik } from '../sk/terminal/bicim';
 
 type Side = IOrderCreate['side'];
 type OrderType = IOrderCreate['type'];
 
-const sanitizeDecimalString = (value: string) => value.replace(/[^0-9.]/g, '');
+const sanitizeDecimalString = (value: string) => girdiKanonik(value);
 const sanitizeIntegerString = (value: string) =>
   value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '') || '0';
 

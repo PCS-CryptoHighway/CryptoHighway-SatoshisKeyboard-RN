@@ -30,6 +30,7 @@ import {
   verticalScale,
 } from '../../../utils/metrics';
 import { yuzdeSabit } from '../../../sk/sayi/sayi';
+import { girdiKanonik } from '../../../sk/terminal/bicim';
 
 type SignalEditorMode = 'create' | 'update';
 
@@ -86,17 +87,10 @@ const formatAdminDateTime = (value?: string) => {
   });
 };
 
-const sanitizeNumberInput = (value: string, allowNegative = false) => {
-  const cleaned = value.replace(allowNegative ? /[^0-9.-]/g : /[^0-9.]/g, '');
-  const signNormalized = allowNegative
-    ? cleaned.replace(/(?!^)-/g, '')
-    : cleaned.replace(/-/g, '');
-  const segments = signNormalized.split('.');
-  if (segments.length <= 2) {
-    return signNormalized;
-  }
-
-  return `${segments[0]}.${segments.slice(1).join('')}`;
+export const sanitizeNumberInput = (value: string, allowNegative = false) => {
+  // TR "12,5" → "12.5" (Blok 450): ondalık ayraç `girdiKanonik`ten; eksi yalnız başta.
+  const eksi = allowNegative && value.replace(/[^0-9.,-]/g, '').startsWith('-') ? '-' : '';
+  return eksi + girdiKanonik(value);
 };
 
 const calculateTotalPercentage = (assets: SignalAssetDraft[]) => {

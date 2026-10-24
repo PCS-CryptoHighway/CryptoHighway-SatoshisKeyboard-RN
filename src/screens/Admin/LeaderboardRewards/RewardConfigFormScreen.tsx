@@ -25,6 +25,7 @@ import {
 } from '../../../services/admin/leaderboardManagement/leaderboardManagement.types';
 import { ODUL_TAHTA_SECENEKLERI } from './tahtaSecenekleri';
 import { LeaderboardRewardsStackParamList } from '../../../navigations/types';
+import { girdiKanonik } from '../../../sk/terminal/bicim';
 import {
   AdminHeader,
   HeroCard,
@@ -405,7 +406,7 @@ const RewardConfigFormScreen = ({ route, navigation }: Props) => {
                       label="Amount"
                       value={tier.rewardAmount}
                       onChangeText={v =>
-                        updateTier(index, 'rewardAmount', v.replace(/[^0-9.]/g, ''))
+                        updateTier(index, 'rewardAmount', girdiKanonik(v))
                       }
                       placeholder="100"
                       keyboardType="numeric"
