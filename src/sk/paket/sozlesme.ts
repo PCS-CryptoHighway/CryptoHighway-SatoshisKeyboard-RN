@@ -156,7 +156,7 @@ export type Paket = {
  */
 export type PaketBakiyesi = { gold?: number; h2oCenti?: number; keyUnits?: number };
 
-/** `GET /sk/wallet` gövdesinin paket ekranının okuduğu iki alanı (iOS `SKPaketCuzdanDTO`). */
+/** `GET /sk/wallet` gövdesinin paket ekranının okuduğu alanları (iOS Blok 455: `SKCuzdanDurumuDTO`). */
 /**
  * `/sk/wallet` `activity[]` satırı — Server `CuzdanGovdesi.activity` (Blok 361, KARAR 115) bire bir:
  * oyunun tek defterindeki (EconomyMutation) para taşıyan satır. `usdCents` P1X'tir (100 P1X = $1 ⇒
@@ -231,7 +231,8 @@ export const ALANLAR = {
   // paket ekranının işi değil (iOS da okumuyor).
   bakiye: { okunan: ['gold', 'h2oCenti', 'keyUnits'], okunmayan: ['usdCents'] },
   // `/sk/wallet` (Server `CuzdanGovdesi`) — paket ekranı yalnız bu ikisini okur
-  // (iOS `SKPaketCuzdanDTO`); gövdenin geri kalanı uyanış/cüzdan yüzeyinindir.
+  // (iOS `SKPaketServisi.cuzdaniYukle` › `c?.balances` · `c?.keysEarnable`; Blok 455'ten beri
+  // tek ayna `SKCuzdanDurumuDTO`); gövdenin tamamı RN `uyanis/servis/tipler.ts › CuzdanDurumu`.
   cuzdan: { okunan: ['balances', 'keysEarnable'] },
 } as const;
 
@@ -320,8 +321,9 @@ export const bakiyeCoz = (v: unknown): PaketBakiyesi | undefined => {
 };
 
 /**
- * `GET /sk/wallet` → paket ekranının iki alanı (iOS `SKPaketCuzdanDTO`, ayrı ve
- * opsiyonel: cüzdan gövdesinin başka bir alanı değişirse paket bakiyesi düşmez).
+ * `GET /sk/wallet` → paket ekranının iki alanı. RN çözücüsü ayrı ve opsiyonel kalır: cüzdan
+ * gövdesinin başka bir alanı değişirse paket bakiyesi düşmez. (iOS Blok 455'ten beri gövdenin
+ * tamamını `SKCuzdanDurumuDTO`ya `try?` ile çözer — orada sakat bir başka alan bakiyeyi de düşürür.)
  * Okunan alanlardan biri sakatsa tümü düşer (iOS `try?` decode).
  */
 const hareketKalemiCoz = (v: unknown): CuzdanHareketi['items'][number] | undefined =>
