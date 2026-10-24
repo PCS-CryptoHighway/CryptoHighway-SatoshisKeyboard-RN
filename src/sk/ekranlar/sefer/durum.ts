@@ -23,12 +23,15 @@ import i18next from 'i18next';
 import { create } from 'zustand';
 import { useAuthStore } from '../../../store/authStore';
 import { toAppError } from '../../../utils/error';
+import { skT } from '../../kabuk/dil';
+import { t as seferT } from './dil';
 import {
   huntBildir,
   huntBirak,
   huntDurumuOku,
   seferDurumuOku,
   seferGonder,
+  seferKalibrasyonYatir,
   seferTopla,
   type SeferHatasi,
 } from './servis';
@@ -56,6 +59,20 @@ export const hataMetni = (h: SeferHatasi): string => {
   }
 };
 
+/**
+ * Server `sefer.kalibrasyon.ts` kodları ADIYLA (iOS `SeferViewModel.kalibrasyonHatasi`).
+ * Kapalı bayrak, aynı bayrağın her yüzeyindeki sözle konuşur (`sk.m3.durum.kapali`,
+ * KARAR 57 + onay 69 D-2); bakiye ve öteki hatalar ortak yoldan (`hataMetni`).
+ */
+export const kalibrasyonHatasi = (h: SeferHatasi): string => {
+  if (h.tur === 'sunucu') {
+    if (h.status === 404 && h.code === 'SEFER_KALIBRASYON_KAPALI') return skT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
+    if (h.status === 409 && h.code === 'SEFER_KALIBRASYON_PENCERE_ACIK') return seferT('sefer.calibration.error.windowOpen');
+    if (h.status === 409 && h.code === 'SEFER_KALIBRASYON_TAVAN') return seferT('sefer.calibration.error.top');
+  }
+  return hataMetni(h);
+};
+
 const simdikiUid = (): string | null => useAuthStore.getState().user?.uid ?? null;
 
 // ── Sefer ────────────────────────────────────────────────────────────────
@@ -69,6 +86,15 @@ type SeferDurumDeposu = {
   yollanan: string | null;
   /** Az önce DÖNEN sefer; tören tetiği bunu okur, sonra temizler. */
   sonDonen: SeferToplamaSonucu | null;
+  /** Kalibrasyon yatırımı uçuşta — çift dokunuşu kapatır (bedel iadesiz). */
+  kalibrasyonIsleniyor: boolean;
+  /** Kalibrasyon hatası — merdiven kartının içinde çizilir (hata yerinde). */
+  kalibrasyonHatasi: string | null;
+  /**
+   * Sunucunun bu oturumda MÜHÜRLEDİĞİ yeni basamak — `rungUp` satırı bunu okur.
+   * İstemci basamağı ilerletmez; yalnız iki okuma arasındaki farkı söyler.
+   */
+  yukselenBasamak: number | null;
   hataMesaji: string | null;
   sonOkuma: number | null;
   okunanUid: string | null;
@@ -76,6 +102,7 @@ type SeferDurumDeposu = {
   oku: () => Promise<void>;
   gonder: (userItemId: string, saat: number) => Promise<void>;
   topla: (seferId: string) => Promise<void>;
+  kalibrasyonYatir: () => Promise<void>;
   sonDoneniTemizle: () => void;
 };
 
@@ -85,6 +112,9 @@ const SEFER_BOS = {
   toplanan: null,
   yollanan: null,
   sonDonen: null,
+  kalibrasyonIsleniyor: false,
+  kalibrasyonHatasi: null,
+  yukselenBasamak: null,
   hataMesaji: null,
   sonOkuma: null,
   okunanUid: null,
@@ -104,8 +134,14 @@ export const useSeferDurumu = create<SeferDurumDeposu>((set, get) => ({
   oku: async () => {
     set({ sonOkuma: Date.now(), okunanUid: simdikiUid(), yukleniyor: true });
     const s = await seferDurumuOku();
-    if (s.hata) set({ yukleniyor: false, hataMesaji: hataMetni(s.hata) });
-    else set({ yukleniyor: false, durum: s.veri });
+    if (s.hata) {
+      set({ yukleniyor: false, hataMesaji: hataMetni(s.hata) });
+      return;
+    }
+    const once = get().durum?.kalibrasyon?.basamak;
+    const simdi = s.veri.kalibrasyon?.basamak;
+    if (once !== undefined && simdi !== undefined && simdi > once) set({ yukselenBasamak: simdi });
+    set({ yukleniyor: false, durum: s.veri });
   },
 
   gonder: async (userItemId, saat) => {
@@ -132,6 +168,17 @@ export const useSeferDurumu = create<SeferDurumDeposu>((set, get) => ({
     }
     // `tekrar` → ödeme zaten yapılmıştı: TÖREN YOK.
     if (s.veri.toplandi && !s.veri.tekrar) set({ sonDonen: s.veri });
+    set({ sonOkuma: null });
+    await get().oku();
+  },
+
+  kalibrasyonYatir: async () => {
+    if (get().kalibrasyonIsleniyor) return;
+    set({ kalibrasyonIsleniyor: true, kalibrasyonHatasi: null });
+    const s = await seferKalibrasyonYatir();
+    set({ kalibrasyonIsleniyor: false });
+    // Ret de bir durum bilgisidir (pencere zaten açık / tavan): her iki yolda yeniden oku.
+    if (s.hata) set({ kalibrasyonHatasi: kalibrasyonHatasi(s.hata) });
     set({ sonOkuma: null });
     await get().oku();
   },

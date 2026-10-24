@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server sk-server-kunye-ucu-313 @ 7e0b755d",
+  "kaynak": "Server sk @ 5453afec",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -1945,6 +1945,11 @@
     },
     {
       "key": "POST /sefer/gonder",
+      "conditional": false,
+      "file": "src/features/sefer/sefer.route.ts"
+    },
+    {
+      "key": "POST /sefer/kalibrasyon",
       "conditional": false,
       "file": "src/features/sefer/sefer.route.ts"
     },

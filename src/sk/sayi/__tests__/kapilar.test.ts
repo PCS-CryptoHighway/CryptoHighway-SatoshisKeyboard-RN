@@ -29,9 +29,9 @@ describe('TR sayı eki — canlı şablonlar kapıdan geçer', () => {
   });
   // RN Blok 126 ← iOS Blok 122: kalan Daily Return şablonları gerçek kapıdan (konumlu `%1$d … %3$d … %2$d` dahil).
   it('Daily Return dürtü + parkur (daily.nudge.momentum · daily.nudge.top · daily.return.trackKept)', () => {
-    expect(dTf('daily.nudge.momentum', 3, 50, 4)).toBe("Highway Pass'te Tier 3'tesin · Tier 4'e 50 HXP.");
-    expect(dTf('daily.nudge.momentum', 6, 50, 7)).toBe("Highway Pass'te Tier 6'dasın · Tier 7'ye 50 HXP.");
-    expect(dTf('daily.nudge.top', 40)).toBe("Tier 40'tasın — Highway Pass'in zirvesi.");
+    expect(dTf('daily.nudge.momentum', 3, 50, 4)).toBe("Highway Pass'te Kademe 3'tesin · Kademe 4'e 50 HXP.");
+    expect(dTf('daily.nudge.momentum', 6, 50, 7)).toBe("Highway Pass'te Kademe 6'dasın · Kademe 7'ye 50 HXP.");
+    expect(dTf('daily.nudge.top', 40)).toBe("Kademe 40'tasın — Highway Pass'in zirvesi.");
     expect(dTf('daily.return.trackKept', 5, 4)).toBe("Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/4'ten devam ediyorsun.");
     expect(dTf('daily.return.trackKept', 5, 30)).toBe("Streak sıfırlandı. Parkur sıfırlanmadı — Gün 5/30'dan devam ediyorsun.");
   });
@@ -63,8 +63,8 @@ describe('TR sayı eki — canlı şablonlar kapıdan geçer', () => {
     expect(seferTf('hunt.compass.board', 100, 3)).toBe("Günlük tablo ilk 100'e eşya öder. Sıran: 3.");
   });
   it('HighwayPass (pass.notif.tierUp · highway.earn.usedA11y): yönelme + kesir iyeliği', () => {
-    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 6)).toBe("Tier 6'ya Ulaşıldı");
-    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 3)).toBe("Tier 3'e Ulaşıldı");
+    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 6)).toBe("Kademe 6'ya Ulaşıldı");
+    expect(sT('pass.notif.tierUp', 'Tier %d Reached', 3)).toBe("Kademe 3'e Ulaşıldı");
     expect(sT('highway.earn.usedA11y', '%1$@: %2$d of %3$d today', 'Arena', 2, 5)).toBe("Arena: bugün 5 hakkın 2'si");
     expect(sT('highway.earn.usedA11y', '%1$@: %2$d of %3$d today', 'Arena', 6, 9)).toBe("Arena: bugün 9 hakkın 6'sı");
   });

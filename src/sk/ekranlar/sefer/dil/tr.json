@@ -62,6 +62,8 @@
   "sefer.calibration.counter": "%1$d / %2$d zincir",
   "sefer.calibration.counter#one": "%1$d / %2$d zincir",
   "sefer.calibration.counter#other": "%1$d / %2$d zincir",
+  "sefer.calibration.error.top": "Kalibrasyon en üst basamakta.",
+  "sefer.calibration.error.windowOpen": "Bir kalibrasyon penceresi zaten açık. Artık onu yalnız zincir ilerletir.",
   "sefer.calibration.goldReject": "Bu sayacı altın ilerletmez. Zincir ilerletir.",
   "sefer.calibration.invest": "%@ YATIR",
   "sefer.calibration.KALIBRASYON_0.lore": "Yol açık. Henüz hiçbir şey ayarlanmadı.",

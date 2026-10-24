@@ -1,0 +1,5 @@
+# 433-R onaylı satırlar — iOS d15911bd tools/i18n/kalib433_onayli.txt (onay 97 · 2026-10-23 · 3 ONAY · 0 DÜZELT, DENETIM-TR-ONAY-97-KALIB-2026-10-23.md).
+# 10-22 kuralı: ikizle bayt-eşit RN satırı onaylı deftere. Sütunlar: TR tablo · anahtar · sha256[:12] TR · sha256[:12] EN (kalib_433 K1).
+# Cüzdan satırı uyanis.cuzdan.hareket.SEFER_KALIBRASYON → cuzdan_gecmisi H10 ONAY97 (Blok 432-R).
+src/sk/ekranlar/sefer/dil/tr.json	sefer.calibration.error.windowOpen	6aa53c1a0ace	2601f8bc7ca9
+src/sk/ekranlar/sefer/dil/tr.json	sefer.calibration.error.top	306d403e629a	9fe15607b908

@@ -219,7 +219,7 @@ describe('kurallar (iOS sayıları)', () => {
     await i18next.changeLanguage('tr');
     expect(dTf('daily.claimDay', 3)).toBe("GÜN 3'Ü AL");
     expect(dTf('daily.claimDay', 2)).toBe("GÜN 2'Yİ AL");
-    expect(dTf('daily.nudge.momentum', 4, 50, 5)).toBe("Highway Pass'te Tier 4'tesin · Tier 5'e 50 HXP.");
+    expect(dTf('daily.nudge.momentum', 4, 50, 5)).toBe("Highway Pass'te Kademe 4'tesin · Kademe 5'e 50 HXP.");
   });
 });
 

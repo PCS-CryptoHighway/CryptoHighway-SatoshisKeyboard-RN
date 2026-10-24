@@ -26,10 +26,11 @@ import {
   huntDurumuCoz,
   seferDurumuCoz,
   seferGonderSonucuCoz,
+  seferKalibrasyonSonucuCoz,
   seferToplamaSonucuCoz,
 } from '../tipler';
 import { AV_DEFTERI_AYNASI, YUZ_BOLEN, seferEUygunMu } from '../cekirdek';
-import { huntDurumuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
+import { huntDurumuHam, kalibrasyonHam, kalibrasyonSonucuHam, seferDurumuHam, KATALOG_HAM } from '../__ornek__/ornek';
 import en from '../dil/en.json';
 import { DIL_TABLOSU, cogulTf } from '../dil';
 import { kosulluBlok, kardesKaynak } from '../../../../../tools/jest/kardesDepo';
@@ -79,7 +80,7 @@ const sirala = (a: string[]) => [...a].sort();
 
 // ── Her zaman: depodaki Server rota tablosu ────────────────────────────────
 
-test('altı çağrının altısı da Server rota tablosunda (server-rotalar.json)', async () => {
+test('yedi çağrının yedisi de Server rota tablosunda (server-rotalar.json)', async () => {
   const tablo: { rotalar: { key: string }[] } = require('../../../../services/__contract__/server-rotalar.json');
   const anahtarlar = new Set(tablo.rotalar.map(r => r.key));
   const api = apiClient as unknown as Record<'get' | 'post' | 'delete', jest.Mock>;
@@ -93,6 +94,7 @@ test('altı çağrının altısı da Server rota tablosunda (server-rotalar.json
   await servis.seferDurumuOku();
   await servis.seferGonder('u', 4);
   await servis.seferTopla('s');
+  await servis.seferKalibrasyonYatir();
   await servis.huntDurumuOku();
   await servis.huntBildir({ slot: 1, hedefTuru: 'ITEM', hedefKodu: 'X', categoryId: null, ilkMesafe: '1' });
   await servis.huntBirak(1);
@@ -100,6 +102,7 @@ test('altı çağrının altısı da Server rota tablosunda (server-rotalar.json
     'GET /sefer/durum',
     'POST /sefer/gonder',
     'POST /sefer/topla',
+    'POST /sefer/kalibrasyon',
     'GET /hunt/durum',
     'POST /hunt/bildir',
     'DELETE /hunt/{}',
@@ -118,6 +121,7 @@ kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖL�
   const seferSrv = S('src/features/sefer/sefer.service.ts')!;
   const seferHesap = S('src/features/sefer/sefer.hesap.ts')!;
   const seferIcerik = S('src/features/sefer/sefer.icerik.ts')!;
+  const seferKalib = S('src/features/sefer/sefer.kalibrasyon.ts')!;
   const huntSrv = S('src/features/hunt/hunt.service.ts')!;
 
   test('rota bağları: /sefer ve /hunt bayraksız bağlı; üçer uç', () => {
@@ -126,6 +130,7 @@ kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖL�
     expect(seferRoute).toMatch(/router\.get\('\/durum'/);
     expect(seferRoute).toMatch(/router\.post\('\/gonder'/);
     expect(seferRoute).toMatch(/router\.post\('\/topla'/);
+    expect(seferRoute).toMatch(/router\.post\('\/kalibrasyon', postSeferKalibrasyonHandler\)/);
     expect(huntRoute).toMatch(/router\.get\('\/durum'/);
     expect(huntRoute).toMatch(/router\.post\('\/bildir'/);
     expect(huntRoute).toMatch(/router\.delete\('\/:slot'/);
@@ -153,7 +158,8 @@ kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖL�
   });
 
   test('cevap: örnek girdi Server arayüzünün AYNISI; çözücünün istediği her alan Server\'da VAR', () => {
-    const durum = seferDurumuHam();
+    // KARAR 128: `kalibrasyon` Server arayüzünde İSTEĞE BAĞLI (bayrak kapalıyken alan yok).
+    const durum = seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) });
     const satir = durum.acik[0] as Record<string, unknown>;
     const kirilim = satir.kirilim as Record<string, unknown>;
     // Controller `katalog`u durumun yanına ekler (`...durum, katalog: {...}`).
@@ -173,6 +179,25 @@ kosulluBlok(!!appTs, 'Server')(`Server ${SERVER_REF} (${appTs ? 'okundu' : 'ÖL�
       const ornek = (KATALOG_HAM[k] as Record<string, unknown>[])[0];
       for (const z of zorunlular(ornek, katalogCoz(k))) expect([ad, z, icerik(ad).includes(z)]).toEqual([ad, z, true]);
     }
+
+    expect(seferSrv).toMatch(/readonly kalibrasyon\?: KalibrasyonDurumu;/);
+    expect(zorunlular(durum, seferDurumuCoz)).not.toContain('kalibrasyon');
+    const kd = (durum as Record<string, unknown>).kalibrasyon as Record<string, unknown>;
+    expect(sirala(Object.keys(kd))).toEqual(sirala(arayuzAlanlari(seferKalib, 'KalibrasyonDurumu')));
+    expect(sirala(Object.keys(kd.pencere as object))).toEqual(sirala(arayuzAlanlari(seferKalib, 'KalibrasyonPenceresi')));
+    expect(seferKalib).toMatch(/readonly pencere: KalibrasyonPenceresi \| null;/);
+    const kalibCoz = (k: unknown) => seferDurumuCoz({ ...durum, kalibrasyon: k });
+    expect(zorunlular(kd, kalibCoz)).toEqual(Object.keys(kd));
+    expect(zorunlular(kd.pencere as Record<string, unknown>, p => kalibCoz({ ...kd, pencere: p }))).toEqual(Object.keys(kd.pencere as object));
+    const yatir = kalibrasyonSonucuHam(2);
+    expect(sirala(Object.keys(yatir))).toEqual(sirala(arayuzAlanlari(seferKalib, 'KalibrasyonYatirSonucu')));
+    expect(zorunlular(yatir, seferKalibrasyonSonucuCoz)).toEqual(Object.keys(yatir));
+    // Hata kodları: RN'nin adıyla eşlediği üç kod Server'da bu statülerle atılıyor.
+    for (const [st, kod] of [[404, 'SEFER_KALIBRASYON_KAPALI'], [409, 'SEFER_KALIBRASYON_PENCERE_ACIK'], [409, 'SEFER_KALIBRASYON_TAVAN']] as const) {
+      expect([kod, new RegExp(`new HttpError\\(${st}, [^\\n]*'${kod}'\\)`).test(seferKalib)]).toEqual([kod, true]);
+    }
+    // Gövdesiz: handler gövdeden alan okumaz.
+    expect(seferCtrl.slice(seferCtrl.indexOf('postSeferKalibrasyonHandler'))).not.toMatch(/gövdeden(?:Metin|Sayi)\(req\.body/);
 
     const toplama = { seferId: 's', toplandi: true, tekrar: false, odenenP1x: 1 };
     expect(sirala(Object.keys(toplama))).toEqual(sirala(arayuzAlanlari(seferSrv, 'SeferToplamaSonucu')));
@@ -244,6 +269,13 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
     expect(sirala(Object.keys(d.katalog.basamaklar[0]))).toEqual(sirala(structAlanlari(iosSeferServis!, 'SeferBasamagi')));
     expect(sirala(Object.keys(d.katalog.slotlar[0]))).toEqual(sirala(structAlanlari(iosSeferServis!, 'SeferSlotu')));
     expect(sirala(Object.keys(d.acik[0].kirilim))).toEqual(sirala(structAlanlari(cekirdek, 'SeferKirilimi')));
+    // RN 433-R ← iOS d15911bd: kalibrasyon modelleri.
+    const k = seferDurumuCoz(seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) }))!.kalibrasyon!;
+    expect(sirala(Object.keys(k))).toEqual(sirala(structAlanlari(iosSeferServis!, 'SeferKalibrasyonDurumu')));
+    expect(sirala(Object.keys(k.pencere!))).toEqual(sirala(structAlanlari(iosSeferServis!, 'SeferKalibrasyonPenceresi')));
+    const y = seferKalibrasyonSonucuCoz(kalibrasyonSonucuHam(2))!;
+    expect(sirala(Object.keys(y))).toEqual(sirala(structAlanlari(iosSeferServis!, 'SeferKalibrasyonSonucu')));
+    expect(iosSeferServis).toMatch(/Endpoint\(path: "\/sefer\/kalibrasyon", method: \.POST\)/);
     expect(iosSeferServis).toMatch(/case saatSayisi = "saat"/);
     expect(cekirdek).toMatch(/case saatSayisi = "saat"/);
     const h = huntDurumuCoz(huntDurumuHam())!;
@@ -263,7 +295,7 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       return Object.fromEntries([...k.matchAll(/^\s+"([^"]+)": "((?:[^"\\]|\\.)*)",$/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]));
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
-    expect(Object.keys(iosEn)).toHaveLength(96); // iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul) · iOS 178: − sefer.returned.body · sefer.calibration.counter (çoğul)
+    expect(Object.keys(iosEn)).toHaveLength(98); // iOS d15911bd: + sefer.calibration.error.windowOpen · .top (433-I) · iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul) · iOS 178: − sefer.returned.body · sefer.calibration.counter (çoğul)
     // iOS 156: çoğul şablonlar `.stringsdict`te, kod yedeğinde değil → tablonun çoğul anahtarları karşılaştırma dışı.
     const cogul = new Set(
       ['Sefer', 'Hunt'].flatMap(t => Object.keys(cogulMetinleri(I(`CryptoHighway/Localization/en.lproj/${t}.stringsdict`) ?? ''))),

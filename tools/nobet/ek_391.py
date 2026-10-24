@@ -21,6 +21,16 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
      kademesinin ADIDIR (LEGENDARY · PRIMAL · ABSOLUTE ailesi), cins isim değil; tabana geri yazılırsa 🔴.
   Y6 KÜME KARARI (KARAR 123 d, Blok 406) — `KUME_KARARI`'ndaki her söz kendi kümesinde, öbüründe değil: COMBO ·
      Dash → OZEL; Restore · küçük master → CINS. Söz yanlış kümeye dönerse ya da kümesiz kalırsa 🔴.
+  Y7 KADEME (KARAR 123 S1, Blok 427) — TR değerlerinde ekisiz «tier/Tier/TIER» sözü 0 (59 c: Pass KADEME %d dahil).
+     Yer tutucu `{{tier}}` ve anahtar parçası `x.tier` söz değildir. Highway Pass · Premium Pass · PREMIUM şerit özel
+     ad, kalır. Yeni bayt çapada (`kaynak` k123s1), satırı onaysız defterde (onay 94).
+     Y7b (iOS): Swift'te çevrilmeden çizilen «TIER \(n)» / «Tier \(n)» literali 0 — TR'de EN çizer; yol
+     `highway.milestone.tier` biçimidir (EN «TIER %d» bayt bayt aynı, TR «KADEME %d»).
+     RN (Blok 432-R): `src/**/*.ts(x)`te «`TIER ${…}`» şablon literali 0 (yönetici ekranı `src/screens/Admin` EN'dir,
+     TR yüzeyi yok → dışarıda); yol `sT('highway.milestone.tier', 'TIER %d', n)`.
+     Y7c ONAY 94-I (iOS) / iOS İKİZİ (RN, Blok 432-R): `ek391_onay94.txt`deki her satırın canlı baytı okunan
+     sha256[:12]'ye eşit (RN: iOS 5ffac2fa onaylı baytın sha'sı — 10-22 kuralı), satır onaylı defterde; her k123s1
+     çapası bu dosyada ya da onaysız defterde; dosya ≥ depo vakumu (iOS 33 · RN 24).
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`).
   Y5 DEFTER — `ek391_onaysiz_tr.txt` çapa satırlarının hepsini taşır (yazan çıkaramaz — KARAR 81 c; onay 87).
   V1 VAKUM — TR değer sayısı ≥ depo tabanı · serbest sınıf eşleşmesi ≥ 150 (tarayıcı kalıbı görüyor).
@@ -170,6 +180,11 @@ DALGA1 = [
     ("küçük harf streak + ek", re.compile(r"(?<![\w.])streak['’][a-zçğıöşü]")),
     ("küçük harf forge + ek", re.compile(r"(?<![\w.])forge['’][a-zçğıöşü]")),
 ]
+# Y7 · KARAR 123 S1: ekli biçim Y1'de; burada ekisiz söz (sınırda harf/rakam/nokta/küme parantezi yok).
+KADEME = re.compile(r"(?<![\w.{])(tier|Tier|TIER)(?![\w}])")
+KADEME_SWIFT = re.compile(r'"(TIER|Tier) \\\(')
+KADEME_TS = re.compile(r"`(TIER|Tier) \$\{")
+VAKUM94 = {"iOS": 33, "RN": 24}
 META = re.compile(r"KARAR \d|Blok \d|onay \d|20\d\d-\d\d-\d\d|\.swift|icerik\.json|denetleyen|\['’\]|\\[bdw]|\(\?:")
 
 
@@ -209,6 +224,9 @@ def main() -> int:
             m = rx.search(v)
             if m:
                 bulgu.append(f"Y1 {ad}: {f} {k} «{m.group(0)}» — {v[:90]}")
+        m = KADEME.search(v)
+        if m:
+            bulgu.append(f"Y7 ekisiz tier → kademe: {f} {k} «{m.group(0)}» — {v[:90]}")
         if "’" in v:
             bulgu.append(f"Y2 kıvrık ’: {f} {k} — {v[:90]}")
         for m in KALIP.finditer(v):
@@ -225,6 +243,19 @@ def main() -> int:
                 bulgu.append(f"Y3 sınıflandır: «{kok}» ({f} {k} «{m.group(0)}») — OZEL'e ya da CINS'e adıyla ekle")
             else:
                 serbest += 1
+    if DEPO == "RN":
+        for s in sorted((KOK / "src").rglob("*.ts*")):
+            rel = str(s.relative_to(KOK))
+            if not rel.endswith((".ts", ".tsx")) or rel.startswith("src/screens/Admin/") or DISARI.search(rel):
+                continue
+            for i, l in enumerate(s.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
+                if not l.strip().startswith("//") and KADEME_TS.search(l):
+                    bulgu.append(f"Y7b TS literali «{KADEME_TS.search(l).group(0)}»: {rel}:{i} — sT('highway.milestone.tier', 'TIER %d', n) ile çiz")
+    if DEPO == "iOS":
+        for s in sorted((KOK / "CryptoHighway").rglob("*.swift")):
+            for i, l in enumerate(s.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
+                if not l.strip().startswith("//") and KADEME_SWIFT.search(l):
+                    bulgu.append(f"Y7b Swift literali «{KADEME_SWIFT.search(l).group(0)}»: {s.relative_to(KOK)}:{i} — highway.milestone.tier biçimiyle çiz")
     eski_taban = sorted(taban - gorulen_taban)
     for soz, (hedef, neden) in KUME_KARARI.items():
         ic = {"OZEL": soz in OZEL, "CINS": soz in CINS}
@@ -261,6 +292,27 @@ def main() -> int:
             bulgu.append(f"Y5 defter: {sat} onaysız defterde yok (yazan çıkaramaz; onay 87 ek391_onayli.txt'ye taşır)")
         if sat in defter and sat in onayli:
             bulgu.append(f"Y5 defter: {sat} hem onaysız hem onaylı")
+    k123 = [c for c in capa if c["kaynak"] == "k123s1"]
+    if DEPO == "iOS" or k123:
+        o94 = [l.split("\t") for l in oku_satirlar("ek391_onay94.txt")]
+        o94_sat = {f"{f}\t{k}" for f, k, _ in o94}
+        for f, k, sha in o94:
+            if f.endswith(".swift"):
+                ok = any(hashlib.sha256(v.encode()).hexdigest()[:12] == sha for v in swift_lit.get(f, set()))
+                simdi = "literal yok"
+            else:
+                v = dizin.get((f, k))
+                simdi = hashlib.sha256(v.encode()).hexdigest()[:12] if v is not None else "yok"
+                ok = simdi == sha
+            if not ok:
+                bulgu.append(f"Y7c onay 94-I baytı: {f} {k} sha {simdi} ≠ okunan {sha}")
+            if f"{f}\t{k}" not in onayli:
+                bulgu.append(f"Y7c onay 94-I: {f} {k} onaylı defterde yok")
+        for c in capa:
+            if c["kaynak"] == "k123s1" and f"{c['dosya']}\t{c['anahtar']}" not in o94_sat | defter:
+                bulgu.append(f"Y7c onay 94-I: k123s1 çapası {c['dosya']} {c['anahtar']} sha dosyasında yok")
+        if len(o94) < VAKUM94.get(DEPO, 0):
+            bulgu.append(f"Y7c vakum: ek391_onay94.txt {len(o94)} satır < {VAKUM94.get(DEPO)}")
     if len(degerler) < VAKUM.get(DEPO, 10 ** 9):
         bulgu.append(f"V1 vakum: {DEPO} TR değer {len(degerler)} < {VAKUM.get(DEPO)}")
     if serbest < 150:
