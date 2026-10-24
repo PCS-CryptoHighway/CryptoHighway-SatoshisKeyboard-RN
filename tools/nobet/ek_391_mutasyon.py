@@ -45,8 +45,10 @@ def kopya() -> tuple[pathlib.Path, pathlib.Path, list]:
     for f in dosyalar:
         (kok / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(KOK / f, kok / f)
+    # Blok 432-R: yalnız gerçek deponun işaretleri kurulur (önce dördü birden kuruluyordu → kopya her depoda iOS sanılırdı)
     for isaret in ("CryptoHighway/Localization", "src/sk/bilgi", "src/localization", "src/content/sk/i18n", "src/i18n/tr"):
-        (kok / isaret).mkdir(parents=True, exist_ok=True)
+        if (KOK / isaret).exists():
+            (kok / isaret).mkdir(parents=True, exist_ok=True)
     shutil.copytree(BURASI, defter, ignore=shutil.ignore_patterns("*.py", "__pycache__"))
     return kok, defter, list(g.tr_degerleri())
 
@@ -79,6 +81,8 @@ def main() -> int:
     dyedek = {p: p.read_bytes() for p in defter.rglob("*") if p.is_file()}
 
     def geri():
+        for p in [q for q in kok.rglob("*") if q.is_file() and q not in yedek]:
+            p.unlink()  # mutasyonun yarattığı dosya (M23 RN) kopyadan silinir
         for p, b in yedek.items():
             p.write_bytes(b)
         for p, b in dyedek.items():
@@ -90,6 +94,14 @@ def main() -> int:
         p.write_text(t.replace('"' + ham(c0["dosya"], c0["yeni"]) + '"', '"' + ham(c0["dosya"], c0["eski"]) + '"', 1), encoding="utf-8")
 
     hedef_sat = f"{c0['dosya']}\t{c0['anahtar']}"
+
+    # KARAR 123 S1 (Blok 427): kademe çapası (kaynak k123s1) eski «Tier» baytına döner → Y4 + Y7
+    c1 = next((c for c in capa if c["kaynak"] == "k123s1" and not c["dosya"].endswith(".swift")), c0)
+
+    def capa_k123(k):
+        p = kok / c1["dosya"]
+        t = p.read_text(encoding="utf-8")
+        p.write_text(t.replace('"' + ham(c1["dosya"], c1["yeni"]) + '"', '"' + ham(c1["dosya"], c1["eski"]) + '"', 1), encoding="utf-8")
 
     def defter_sil(k):
         # onay 87'den beri satır onaylı defterde: iki defterden de silinirse Y5 🔴
@@ -136,6 +148,56 @@ def main() -> int:
         with open(defter / "ek391_taban.txt", "a", encoding="utf-8") as h:
             h.write("\n" + "\t".join((hedef[0], hedef[1], "Dash")) + "\n")
 
+    # Onay 94-I (Blok 427-I): Y7c canlı baytı okuyanın sha'sına çiviler
+    sat94 = f"{c1['dosya']}\t{c1['anahtar']}"
+
+    def bayt_sapar94(k):
+        p = kok / c1["dosya"]
+        t = p.read_text(encoding="utf-8")
+        p.write_text(t.replace('"' + ham(c1["dosya"], c1["yeni"]) + '"', '"' + ham(c1["dosya"], c1["yeni"] + ".") + '"', 1), encoding="utf-8")
+
+    def sha94_sil(k):
+        p = defter / "ek391_onay94.txt"
+        p.write_text("\n".join(l for l in p.read_text(encoding="utf-8").split("\n") if not l.startswith(sat94 + "\t")), encoding="utf-8")
+
+    def onaysiza_doner94(k):
+        p = defter / "ek391_onayli.txt"
+        p.write_text("\n".join(l for l in p.read_text(encoding="utf-8").split("\n") if l != sat94), encoding="utf-8")
+        with open(defter / "ek391_onaysiz_tr.txt", "a", encoding="utf-8") as h:
+            h.write(sat94 + "\n")
+
+    depo_adi = nobet_modulu(KOK, BURASI).DEPO
+
+    def swift_tier(k):
+        # Y7b (Blok 427 iOS · 432-R RN): çevrilmeden çizilen literal; iOS Swift «TIER \(n)», RN TS «`TIER ${n}`»
+        if depo_adi == "RN":
+            ts = k / "src" / "sk" / "M23.tsx"
+            ts.parent.mkdir(parents=True, exist_ok=True)
+            ts.write_text("export const m23 = (tier: number) => `TIER ${tier}`;\n", encoding="utf-8")
+            return
+        sw = next((p for p in sorted(k.rglob("*.swift"))), None) or (k / "CryptoHighway" / "M23.swift")
+        sw.parent.mkdir(parents=True, exist_ok=True)
+        with open(sw, "a", encoding="utf-8") as h:
+            h.write('\nlet m23 = Text("TIER \\(tier)")\n')
+
+    ODAK = "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json"
+
+    def zincir_kopar(k):
+        # RN 471 (Server 466 aynası): lfa.focus.nedir çapası iki halka (tc → soz-466); ikinci halkanın «eski»si bozulur → Y4 zincir
+        p = defter / "ek391_capa.json"
+        t = p.read_text(encoding="utf-8")
+        a = '"eski": "Tek bir coin için kilitli süreli seans.",'
+        assert t.count(a) == 1
+        p.write_text(t.replace(a, '"eski": "Tek bir coin için kilitli seans.",', 1), encoding="utf-8")
+
+    def ara_halka_canli(k):
+        # RN 471: canlı bayt ara halkaya (tc'nin «yeni»si) döner → son halka tutmaz, Y4
+        p = kok / ODAK
+        t = p.read_text(encoding="utf-8")
+        a = '"LSA: tek bir coin için kilitli süreli seans."'
+        assert t.count(a) == 1
+        p.write_text(t.replace(a, '"Tek bir coin için kilitli süreli seans."', 1), encoding="utf-8")
+
     MUT = [
         ("M1 çapa eski bayta döner (Y1+Y4)", capa_geri, True, ("Y1", "Y4")),
         ("M2 yapışık «coinin» (Y1)", lambda k: enjekte(k, hedef, " coinin fiyatı"), True, ("Y1",)),
@@ -156,12 +218,22 @@ def main() -> int:
         ("M17 küme kararı: küçük master OZEL'e de girer (Y3 + Y6)", kume_oynat({}, {"OZEL": "master"}), True, ("Y3", "Y6")),
         ("M18 ters kural: tabana özel ad «Dash» satırı (Y3)", taban_dash, True, ("Y3",)),
         ("M19 cins «Restore'u» yeni satır (Y3)", lambda k: enjekte(k, hedef, " Restore'u yenile"), True, ("Y3",)),
+        ("M20 ekisiz «TIER %d» (Y7, KARAR 123 S1)", lambda k: enjekte(k, hedef, " TIER %d"), True, ("Y7",)),
+        ("M21 ekisiz küçük «1 tier kaldı» (Y7)", lambda k: enjekte(k, hedef, " 1 tier kaldı"), True, ("Y7",)),
+        ("M22 kademe çapası eski «Tier» baytına döner (Y4 + Y7)", lambda k: capa_k123(k), True, ("Y4", "Y7")),
+        ("M23 literal «TIER \\(n)» / «`TIER ${n}`» geri gelir (Y7b)", swift_tier, True, ("Y7b",)),
+        ("M24 onay 94-I baytı sapar (Y4 + Y7c)", bayt_sapar94, True, ("Y4", "Y7c")),
+        ("M25 onay 94-I sha satırı silinir (Y7c)", sha94_sil, True, ("Y7c",)),
+        ("M26 onaylı satır onaysız deftere döner (Y7c)", onaysiza_doner94, True, ("Y7c",)),
+        ("M27 çapa zinciri koptu (Y4, RN 471)", zincir_kopar, True, ("Y4",)),
+        ("M28 canlı bayt ara halkaya döner (Y4, RN 471)", ara_halka_canli, True, ("Y4",)),
         ("C1 özel ad «Standard'a» ✅", lambda k: enjekte(k, hedef, " Standard'a"), False, ()),
         ("C2 özel ad «Daily Streak'in» ✅", lambda k: enjekte(k, hedef, " Daily Streak'in"), False, ()),
         ("C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅", lambda k: enjekte(k, hedef, " +9'a LFA'ya Binance'ten"), False, ()),
         ("C4 eksiz «token fiyatı» ✅", lambda k: enjekte(k, hedef, " token fiyatı"), False, ()),
         ("C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2)", lambda k: enjekte(k, hedef, " COMBO'dan"), False, ()),
         ("C6 hamle adı «Dash'tir» özel ad ✅ (KARAR 123 d)", lambda k: enjekte(k, hedef, " Dash'tir"), False, ()),
+        ("C7 yer tutucu «{{tier}}» · anahtar «pass.tier» · özel ad «Highway Pass · Premium Pass» ✅ (Y7)", lambda k: enjekte(k, hedef, " {{tier}} pass.tier Highway Pass · Premium Pass"), False, ()),
     ]
     karne, gecti = [], 0
     rc0, o0 = kos(kok, defter)

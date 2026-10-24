@@ -1,0 +1,25 @@
+# 471 onaylı satırlar — RN ayna dalgası (orkestra local_a86fa814, 2026-10-24).
+# 10-22 kuralı: ikizle bayt-eşit RN satırı onaylı deftere. Sütunlar: TR tablo · anahtar · sha256[:12] TR · sha256[:12] EN · ikiz/onay.
+src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.trial.nasil[2]	d6101e9ebeba	-	Server fee80f77 (466) · onay 116
+src/sk/bilgi/icerik-tr/craft.icerik.tr.json	sayfalar.craft.trial.nasil[0]	f9a749e912d3	-	Server fee80f77 (466) · onay 116
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.focus.nedir	7918553bf540	32752a4e4c45	Server fee80f77 (466) · onay 116
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.plus.nasil[1]	01eda94b397b	-	Server fee80f77 (466) · onay 116
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.powers.prototip	e285a99a0895	7c84ea7844e9	Server fee80f77 (466) · onay 116
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.reflex.nasil[4]	61d4efc4a0bb	52030afdb3ca	Server fee80f77 (466) · onay 116
+src/sk/ekranlar/rehber/dil/tr.json	forge.tut.fail.burned.title	10ebb97f4cb0	19cdb30d6ba5	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/rehber/dil/tr.json	lfa.tut.forge.prob.d	fb08106a168a	-	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.rule.max.desc	b1a3a8864983	-	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.rule.paragon.desc	6a44204a41fd	6e14d0d0a885	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.standard.desc	aa18002c2392	5a661e888b63	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/magaza/dil/tr.json	guide.gold.i2	1c68523a51a6	-	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/magaza/dil/tr.json	guide.p1x.i3	4bc7a5c0cbe7	-	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/magaza/dil/tr.json	purchase.gold.body	43414cf7f14d	-	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/magaza/dil/tr.json	subs.upgrade.body	f14b2f5f87d6	a0eb9b656353	iOS c75b3d3d (462) · onay 113
+src/sk/ekranlar/lonca/dil/tr.json	clash.match.raise	c9012938763f	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.kimlik.ai	969d13687dd3	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.sonuc.alan.bos	bc5dd0cefabf	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.sonuc.void	c30855b55c78	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.strike.canli.yok	2483dcc0b0ef	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.strike.hata.acik	319bb1dbce55	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.strike.kapali	534b693257f7	-	iOS c75b3d3d (462) · onay 113
+src/sk/uyanis/dil/tr.json	uyanis.tablo.bos	7287c911035b	-	iOS c75b3d3d (462) · onay 113

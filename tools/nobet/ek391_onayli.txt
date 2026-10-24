@@ -28,6 +28,7 @@ src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.fees.nedir
 src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.rug.prototip
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.page.nedir
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.page.nasil[1]
+# RN 471 (Server 466 aynası, KARAR 134 d): lfa.focus.nedir «LSA:» bağıyla yeniden yazıldı; çapa iki halka (tc → soz-466), onay 116 #7 yeni baytı ONAY'ladı:
 src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.focus.nedir
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.page.nedir
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.page.nasil[0]
@@ -47,5 +48,37 @@ src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json	sayfalar.terminal.market
 src/sk/terminal/bilgi/icerik-tr/token.icerik.tr.json	sayfalar.token.card.nasil[2]
 src/sk/bilgi/icerik-tr/vote.icerik.tr.json	sayfalar.vote.markets.nasil[1]
 src/localization/locales/tr.json	registration.final.footer
-src/localization/locales/tr.json	lfa.laser.info.upgradeBody
 src/sk/ekranlar/ayarlar/dil/tr.json	settings.notif.streakReminderHint
+# Blok 432-R · KARAR 123 S1 (tier → kademe) — 24 satırın hepsi iOS ikizi: bayt iOS 5ffac2fa onay 94-I baytına eşit (10-22 kuralı; sha ek391_onay94.txt, Y7c).
+src/sk/ekranlar/sezon/dil/tr.json	highway.milestone.tier
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.bushido
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.plain
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.header.worn
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tempest
+src/sk/ekranlar/sezon/dil/tr.json	pass.cer.tetsu
+src/sk/ekranlar/sezon/dil/tr.json	pass.claim.one
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.belowPeak
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.climbed
+src/sk/ekranlar/sezon/dil/tr.json	pass.ledger.newPeak
+src/sk/ekranlar/sezon/dil/tr.json	pass.none.one
+src/sk/ekranlar/sezon/dil/tr.json	pass.notif.tierUp
+src/sk/ekranlar/sezon/dil/tr.json	pass.tier.approaching
+src/sk/ekranlar/rehber/dil/tr.json	forge.tut.rate.sacrifice.desc
+src/sk/ekranlar/rehber/dil/tr.json	streak.tut.drop.4
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.desc
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.hero.title
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.rule.ancient.desc
+src/sk/ekranlar/rehber/dil/tr.json	tier.tut.title
+src/sk/ekranlar/ilerleme/dil/tr.json	streak.tut.drop.4
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.closing
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.momentum
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.proximity
+src/sk/ekranlar/gunlukDonus/dil/tr.json	daily.nudge.top
+# DEVIR_431 (RN Blok 431, KARAR 118 e): lfa.laser.info.upgradeBody yeni bayt «“YÜKSELT LASERS”» → çapa + onay soz_431 (onay 99); «kademesi» dalga 1 baytı korundu.
+
+# RN 471 — Server 466 ⓘ aynası (onay 116, `DENETIM-TR-ONAY-116-SERVER-466-SOZ-2026-10-24.md`; onaylı ikiz, Server fee80f77 ile bayt-eşit):
+src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.trial.nasil[2]
+src/sk/bilgi/icerik-tr/craft.icerik.tr.json	sayfalar.craft.trial.nasil[0]
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.plus.nasil[1]
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.powers.prototip
+src/sk/bilgi/icerik-tr/lfa.icerik.tr.json	sayfalar.lfa.reflex.nasil[4]

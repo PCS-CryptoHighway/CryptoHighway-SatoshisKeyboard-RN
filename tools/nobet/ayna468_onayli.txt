@@ -1,0 +1,4 @@
+# 468 onaylı satırlar — RN Blok 468 (orkestra local_a8e036a3, 2026-10-24).
+# İkizle bayt-eşit RN satırı onaylı deftere (431/461 emsali). Sütunlar: TR tablo · anahtar · sha256[:12] TR · sha256[:12] EN · ikiz/onay.
+src/sk/ekranlar/sezon/dil/tr.json	vip.permanentNote	8d9536a2b963	a4e3d884b078	iOS 82f34a3f (462 4c22c93b, KARAR 134 I1) · onay 113 (DENETIM-TR-ONAY-113-IOS-462-AYNA) #42
+src/sk/ekranlar/sezon/dil/tr.json	vip.rankUp.desc	d42afc62eac2	f7f69fc8331b	iOS 82f34a3f (462 4c22c93b, KARAR 134 I1) · onay 113 (DENETIM-TR-ONAY-113-IOS-462-AYNA) #43

@@ -21,6 +21,13 @@ import {
   useAddOrderToPosition,
   useAddOrderToOrder,
 } from '../../hook/market/market.hook';
+import { girdiSayisi } from '../../sk/terminal/bicim';
+
+/** Server'a giden TP/SL fiyatı: kanonik noktalı metin ya da null (TR "12,5" → "12.5"). */
+const tpSlMetni = (s: string): string | null => {
+  const n = girdiSayisi(s);
+  return n === null ? null : String(n);
+};
 
 type Props = {
   id: string;
@@ -59,8 +66,9 @@ export const TpSlBody: React.FC<Props> = ({
   const isLoading = isPosLoading || isOrdLoading;
 
   const validate = () => {
-    const tp = parseFloat(takeProfit);
-    const sl = parseFloat(stopLoss);
+    // TR "12,5" → 12.5 (parseFloat "12,5"i 12 okurdu).
+    const tp = girdiSayisi(takeProfit) ?? NaN;
+    const sl = girdiSayisi(stopLoss) ?? NaN;
 
     if (isNaN(tp) && isNaN(sl)) {
       return true;
@@ -98,8 +106,8 @@ export const TpSlBody: React.FC<Props> = ({
     const payload = {
       id: targetId,
       order: {
-        takeProfitPrice: takeProfit || null,
-        stopLossPrice: stopLoss || null,
+        takeProfitPrice: tpSlMetni(takeProfit),
+        stopLossPrice: tpSlMetni(stopLoss),
       },
     };
 

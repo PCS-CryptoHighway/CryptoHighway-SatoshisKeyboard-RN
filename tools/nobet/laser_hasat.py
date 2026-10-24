@@ -209,6 +209,8 @@ if "'lfa_laser'" not in (oku(DUVAR) or ""):
 # burada tablo değeriyle bayt bayt çivili (onay 43/45/47/48 kalıbı; loadoutBody Blok 338'in satırı, aynı okuma).
 # DEVIR_402 (RN Blok 402, KARAR 120 b): `lfa.laser.info.loadoutBody` yeni bayt «TEÇHİZAT listesi» → onay 51 çivisinden
 # çıktı; yeni bayt `soz_402` RN_TR + `soz402_onaysiz_tr.txt` (onay 92).
+# DEVIR_461b (KARAR 118 e): `lfa.laser.info.overloadBody` düz " → “ ” → onay 51 çivisinden çıktı; yeni bayt
+# `tirnak_461b` TR_CAPA + `tirnak461b_onaysiz_tr.txt`.
 ONAY_340 = {
     "lfa.laser.yield.title":
         "Laser Verimi",
@@ -232,8 +234,6 @@ ONAY_340 = {
         "📡 Laser Verimi — Sunucu Hasadı",
     "lfa.laser.info.goalBody":
         "LFA Laser Game, lazer satın alarak otomatik kombo biriktirme ve dokunuş gücünü artırma üzerine kurulu gelişmiş bir idle dokunuş oyunudur. Kombo biriktir, lazer satın al, güçlen ve döngüyü OVERLOAD ile bitir. Bu oyun cihazında yereldir: sanal $ ödemez — sanal $ yalnız sunucudan gelir: LFA Ultimate ve üstteki Laser Verimi kartı.",
-    "lfa.laser.info.overloadBody":
-        "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
     # Onay 53 (DENETIM-TR-ONAY-53-2026-10-15, başka göz): onay 51'in 2 DÜZELT + §B 2 satırı ONAY → defterden çıktı, burada çivili.
     "lfa.laser.info.offlineBody":
         "Oyundan çıktığında CPS lazerlerinin otomatik kazancı devam eder. En fazla 8 saat çevrimdışı kazanç birikir. Uygulamayı açtığında çevrimdışı kombo otomatik olarak eklenir.",

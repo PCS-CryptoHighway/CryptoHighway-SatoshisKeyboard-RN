@@ -15,7 +15,7 @@ import Button from '../../components/Button';
 import { SheetAPI } from '../../store/sheetStore';
 import { useAddStoreItem } from '../../hook/terminal/terminal.hook';
 import { AppError } from '../../utils/error';
-import { aktarimDili, aktarimHataMetni } from '../../services/inventory/aktarimHata';
+import { aktarimDili, aktarimHataMetni, seviyeliIlanHataMetni } from '../../services/inventory/aktarimHata';
 
 type Props = {
   id: string;
@@ -141,6 +141,12 @@ export const OpenMerchantBody: React.FC<Props> = ({ id, item }) => {
               t('openMerchant.title'),
               aktarimHataMetni(ae, aktarimDili(i18n.language), t('errors.sk.notTransferable')),
             );
+            return;
+          }
+          // 425a: +N satırı ilan edilemez — sebep sunucunun sözüyle (KARAR 130 a; onay 101).
+          const seviyeli = seviyeliIlanHataMetni(ae, aktarimDili(i18n.language), t('market.leveled.reject'));
+          if (seviyeli !== null) {
+            Alert.alert(t('openMerchant.title'), seviyeli);
             return;
           }
           if (isQuantityConflictError(error)) {

@@ -48,6 +48,11 @@ const iosDosya = (yol: string): string | null => {
   }
 };
 const IOS_SERVIS = iosDosya('CryptoHighway/SK/Paket/SKPaketServisi.swift');
+// iOS Blok 455: `/sk/wallet` gövdesinin TEK aynası (`SKCuzdanDurumuDTO`) uyanış cüzdan servisinde.
+const IOS_CUZDAN = iosDosya('CryptoHighway/SK/Uyanis/SKUyanisCuzdanServisi.swift');
+// RN aynası: uyanış sözleşmesi `CuzdanDurumu` (A-8) — `GET /sk/wallet` · link · defer üçü de.
+const RN_TIPLER = fs.readFileSync(path.join(__dirname, '../../uyanis/servis/tipler.ts'), 'utf8');
+const RN_SOZLESME = fs.readFileSync(path.join(__dirname, '../sozlesme.ts'), 'utf8');
 
 const sunucuda = kosullu(serverVar, 'Server');
 const iosta = kosullu(!!IOS_SERVIS, 'IOS');
@@ -70,6 +75,44 @@ const arayuzAlanlari = (metin: string, ad: string): string[] => {
   gez(sf);
   if (!alanlar) throw new Error(`interface ${ad} bulunamadı`);
   return alanlar;
+};
+
+/** `interface Ad { … }` ya da `type Ad = { … }` üye adları, kaynaktaki sırayla. */
+const tipGovdesi = (metin: string, ad: string): { sf: ts.SourceFile; uyeler: ts.NodeArray<ts.TypeElement> } => {
+  const sf = ts.createSourceFile('x.ts', metin, ts.ScriptTarget.Latest, true);
+  let uyeler: ts.NodeArray<ts.TypeElement> | null = null;
+  const gez = (n: ts.Node) => {
+    if (ts.isInterfaceDeclaration(n) && n.name.text === ad) uyeler = n.members;
+    if (ts.isTypeAliasDeclaration(n) && n.name.text === ad && ts.isTypeLiteralNode(n.type)) uyeler = n.type.members;
+    ts.forEachChild(n, gez);
+  };
+  gez(sf);
+  if (!uyeler) throw new Error(`tip ${ad} bulunamadı`);
+  return { sf, uyeler };
+};
+const tipAlanlari = (metin: string, ad: string): string[] => {
+  const { sf, uyeler } = tipGovdesi(metin, ad);
+  return uyeler.filter(ts.isPropertySignature).map(m => m.name.getText(sf));
+};
+/** `Ad.uye` satır içi nesne tipinin alanları (`{ … } | null` açılır). */
+const uyeAlanlari = (metin: string, ad: string, uye: string): string[] => {
+  const { sf, uyeler } = tipGovdesi(metin, ad);
+  const m = uyeler.filter(ts.isPropertySignature).find(u => u.name.getText(sf) === uye);
+  if (!m?.type) throw new Error(`${ad}.${uye} bulunamadı`);
+  let tip: ts.TypeNode | undefined = ts.isUnionTypeNode(m.type) ? m.type.types.find(ts.isTypeLiteralNode) : m.type;
+  // `Array<{ … }>` ya da `{ … }[]` → satır tipi.
+  if (tip && ts.isTypeReferenceNode(tip) && tip.typeName.getText(sf) === 'Array') tip = tip.typeArguments?.[0];
+  if (tip && ts.isArrayTypeNode(tip)) tip = tip.elementType;
+  const lit = tip;
+  if (!lit || !ts.isTypeLiteralNode(lit)) throw new Error(`${ad}.${uye} satır içi nesne değil`);
+  return lit.members.filter(ts.isPropertySignature).map(p => p.name.getText(sf));
+};
+/** Swift `struct Ad:` gövdesindeki `let` alanları, sırayla (4 boşluk = üye düzeyi). */
+const swiftAlanlari = (metin: string, ad: string): string[] => {
+  const i = metin.indexOf(`struct ${ad}:`);
+  if (i < 0) throw new Error(`struct ${ad} bulunamadı`);
+  const govde = metin.slice(i, metin.indexOf('\n}', i));
+  return [...govde.matchAll(/^\s{4}let (\w+):/gm)].map(m => m[1]);
 };
 
 /** `export async function ad(…) { … return { a, b, c } }` — dönen nesnenin anahtarları. */
@@ -132,6 +175,25 @@ describe(`A-24 sözleşmesi — ${S}`, () => {
     expect(kume(donenAnahtarlar(cuzdan, 'skBakiyeleri'))).toEqual(birlesim(ALANLAR.bakiye));
     // `/sk/wallet` gövdesi: paket ekranının okuduğu iki alan Server tipinde var (KARAR 55 c).
     expect(arayuzAlanlari(cuzdan, 'CuzdanGovdesi')).toEqual(expect.arrayContaining([...ALANLAR.cuzdan.okunan]));
+  });
+
+  sunucuda('cüzdan aynası (Blok 468): RN CuzdanDurumu = Server CuzdanDurumu ∪ CuzdanGovdesi (+ link `created`), iç gövdeler + SkKeyboardDTO alan alan', () => {
+    const cuzdan = serverDosya('src/features/sk-cuzdan/cuzdan.service.ts');
+    const klavye = serverDosya('src/features/sk-klavye/klavye.service.ts');
+    // `created` yalnız `POST /sk/wallet/link` cevabında (201 = ilk yazım).
+    expect(cuzdan).toMatch(/Promise<CuzdanGovdesi & \{ created: boolean \}>/);
+    expect(kume(tipAlanlari(RN_TIPLER, 'CuzdanDurumu'))).toEqual(
+      kume([...tipAlanlari(cuzdan, 'CuzdanDurumu'), ...tipAlanlari(cuzdan, 'CuzdanGovdesi'), 'created']),
+    );
+    const icler: Array<[string, string]> = [
+      ['CuzdanDurumu', 'account'], ['CuzdanDurumu', 'starterPack'], ['CuzdanDurumu', 'connectPrompt'],
+      ['CuzdanGovdesi', 'balances'], ['CuzdanGovdesi', 'keyboard'], ['CuzdanGovdesi', 'starterKit'],
+    ];
+    for (const [ad, uye] of icler) {
+      expect([uye, uyeAlanlari(RN_TIPLER, 'CuzdanDurumu', uye)]).toEqual([uye, uyeAlanlari(cuzdan, ad, uye)]);
+    }
+    expect(tipAlanlari(RN_TIPLER, 'CuzdanKlavyesi')).toEqual(tipAlanlari(klavye, 'SkKeyboardDTO'));
+    expect(tipAlanlari(RN_SOZLESME, 'CuzdanHareketi')).toEqual(uyeAlanlari(cuzdan, 'CuzdanGovdesi', 'activity'));
   });
 
   sunucuda('para listesi: Server PAKET_PARALARI = istemci; katalog `keys`i yalnız yüklemle verir (KARAR 55 c)', () => {
@@ -229,21 +291,42 @@ describe(`A-24 iOS aynası — ${I}`, () => {
   });
 
   iosta('iOS DTO alanları istemcinin okuduklarıyla aynı', () => {
-    const struct = (ad: string) => {
-      const i = IOS_SERVIS!.indexOf(`struct ${ad}:`);
-      const govde = IOS_SERVIS!.slice(i, IOS_SERVIS!.indexOf('\n}', i));
-      return [...govde.matchAll(/^\s{4}let (\w+):/gm)].map(m => m[1]);
-    };
+    const struct = (ad: string) => swiftAlanlari(IOS_SERVIS!, ad);
     expect(kume(struct('SKPaketDTO'))).toEqual(kume(ALANLAR.paket.okunan));
     expect(kume(struct('SKPaketOranDTO'))).toEqual(kume(ALANLAR.oran.okunan));
     expect(kume(struct('SKPaketAcilisiDTO'))).toEqual(kume(ALANLAR.acilis.okunan));
     expect(kume(struct('SKPaketBakiyeDTO'))).toEqual(kume(ALANLAR.bakiye.okunan));
-    expect(kume(struct('SKPaketCuzdanDTO'))).toEqual(kume(ALANLAR.cuzdan.okunan));
     // Para kayıtları ve para enum'u: iOS'un okuduğu paralar = RN `PAKET_PARALARI` (KEYS dahil).
     expect(struct('SKPaketFiyatDTO')).toEqual([...PAKET_PARALARI]);
     const i = IOS_SERVIS!.indexOf('enum SKPaketParasi:');
     const enumGovde = IOS_SERVIS!.slice(i, IOS_SERVIS!.indexOf('func metin', i));
     expect([...enumGovde.matchAll(/^\s{4}case (\w+)$/gm)].map(m => m[1])).toEqual([...PAKET_PARALARI]);
     expect(kume(struct('SKPaketHediyeDTO'))).toEqual(kume(['available', 'valueGold', 'buyback']));
+  });
+
+  iosta('iOS Blok 455: paket ekranı /sk/wallet\'ı TEK aynadan (SKCuzdanDurumuDTO) okur; okuduğu alanlar = RN', () => {
+    const bas = IOS_SERVIS!.indexOf('func cuzdaniYukle');
+    expect(bas).toBeGreaterThan(-1);
+    const govde = IOS_SERVIS!.slice(bas, IOS_SERVIS!.indexOf('\n    }\n', bas));
+    expect(govde).toMatch(/let c: SKCuzdanDurumuDTO\? = try\? await istek\(Endpoint\(path: "\/sk\/wallet", method: \.GET\)/);
+    expect(kume([...new Set([...govde.matchAll(/\bc\?\.(\w+)/g)].map(m => m[1]))])).toEqual(kume(ALANLAR.cuzdan.okunan));
+    // Dar ikinci ayna geri gelmez (iOS 455 sildi).
+    expect(IOS_SERVIS).not.toContain('SKPaketCuzdanDTO');
+  });
+
+  iosta('iOS SKCuzdanDurumuDTO = RN CuzdanDurumu alan alan, aynı sıra; iç DTO\'lar da (Blok 468)', () => {
+    expect(IOS_CUZDAN).not.toBeNull();
+    const ios = (ad: string) => swiftAlanlari(IOS_CUZDAN!, ad);
+    expect(ios('SKCuzdanDurumuDTO')).toEqual(tipAlanlari(RN_TIPLER, 'CuzdanDurumu'));
+    const icler: Array<[string, string]> = [
+      ['SKCuzdanHesapDTO', 'account'], ['SKCuzdanBaslangicPaketiDTO', 'starterPack'],
+      ['SKCuzdanSoruHakkiDTO', 'connectPrompt'], ['SKCuzdanBakiyeleriDTO', 'balances'],
+      ['SKCuzdanKlavyeYuvasiDTO', 'keyboard'], ['SKCuzdanKitDTO', 'starterKit'],
+    ];
+    for (const [dto, uye] of icler) {
+      expect([dto, ios(dto)]).toEqual([dto, uyeAlanlari(RN_TIPLER, 'CuzdanDurumu', uye)]);
+    }
+    expect(ios('SKCuzdanKlavyeDTO')).toEqual(tipAlanlari(RN_TIPLER, 'CuzdanKlavyesi'));
+    expect(ios('SKCuzdanHareketDTO')).toEqual(tipAlanlari(RN_SOZLESME, 'CuzdanHareketi'));
   });
 });

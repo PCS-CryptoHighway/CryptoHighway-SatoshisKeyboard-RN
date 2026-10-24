@@ -1,0 +1,27 @@
+# kalib_433 mutasyon karnesi (tools/nobet/kalib_433_mutasyon.py)
+taban: 0 🟢 kalib_433: onay 97 2/2 satır TR+EN sha · iOS ikizi bayt bayt · uç gövdesiz · 3 kod adıyla · kapı 3 hâl · çözücü kapalı düşer
+M1 K1 TR windowOpen baytı değişti: öldü
+M2 K1 EN top baytı değişti: öldü
+M3 K1 defter sha'sı onay 97'den saptı: öldü
+M4 K1 defter satırı silindi: öldü
+M5 K1 ters kural: satır onaysız deftere döndü: öldü
+M6 K1 ters kural: defterde olmayan yeni hata satırı: öldü
+M7 K1 iOS ikizi yok (iOS 433 öncesi ref): öldü
+M8 K1 RN satırı silindi: öldü
+M9 K2 uç gövde taşıyor: öldü
+M10 K2 uç yolu değişti: öldü
+M11 K3 KAPALI 409'a bağlandı: öldü
+M12 K3 KAPALI OFFLINE sözüne bağlandı: öldü
+M13 K3 PENCERE_ACIK top sözüne bağlandı: öldü
+M14 K3 TAVAN satırı silindi: öldü
+M15 K4 düğme pencere açıkken de doğar: öldü
+M16 K4 düğme mevcut basamakta: öldü
+M17 K4 sayaç her basamakta: öldü
+M18 K4 sayaç tekil (çoğulsuz): öldü
+M19 K4 ikinci YATIR düğmesi: öldü
+M20 K4 rungUp istemci basamağından: öldü
+M21 K5 alan yokken sıfırla dolduruldu: öldü
+M22 K5 pencere alanı isteğe bağlı: öldü
+M23 V1 vakum: TR tablo boş: öldü
+geri yükleme sonrası taban: 0
+SONUÇ: 23/23 öldü

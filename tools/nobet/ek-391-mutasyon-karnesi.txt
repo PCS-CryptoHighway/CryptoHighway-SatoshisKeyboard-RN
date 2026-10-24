@@ -19,10 +19,20 @@ K0 bozulmamış kopya: ✅
 ✓ M17 küme kararı: küçük master OZEL'e de girer (Y3 + Y6) → 🔴
 ✓ M18 ters kural: tabana özel ad «Dash» satırı (Y3) → 🔴
 ✓ M19 cins «Restore'u» yeni satır (Y3) → 🔴
+✓ M20 ekisiz «TIER %d» (Y7, KARAR 123 S1) → 🔴
+✓ M21 ekisiz küçük «1 tier kaldı» (Y7) → 🔴
+✓ M22 kademe çapası eski «Tier» baytına döner (Y4 + Y7) → 🔴
+✓ M23 literal «TIER \(n)» / «`TIER ${n}`» geri gelir (Y7b) → 🔴
+✓ M24 onay 94-I baytı sapar (Y4 + Y7c) → 🔴
+✓ M25 onay 94-I sha satırı silinir (Y7c) → 🔴
+✓ M26 onaylı satır onaysız deftere döner (Y7c) → 🔴
+✓ M27 çapa zinciri koptu (Y4, RN 471) → 🔴
+✓ M28 canlı bayt ara halkaya döner (Y4, RN 471) → 🔴
 ✓ C1 özel ad «Standard'a» ✅ → ✅
 ✓ C2 özel ad «Daily Streak'in» ✅ → ✅
 ✓ C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅ → ✅
 ✓ C4 eksiz «token fiyatı» ✅ → ✅
 ✓ C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2) → ✅
 ✓ C6 hamle adı «Dash'tir» özel ad ✅ (KARAR 123 d) → ✅
-SONUÇ 25/25 · K0 ✅
+✓ C7 yer tutucu «{{tier}}» · anahtar «pass.tier» · özel ad «Highway Pass · Premium Pass» ✅ (Y7) → ✅
+SONUÇ 35/35 · K0 ✅

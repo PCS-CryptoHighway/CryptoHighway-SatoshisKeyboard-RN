@@ -143,7 +143,7 @@ describe('çalışma anı çözücüleri', () => {
     expect(acilisCoz(acilis({ gift: true }))?.gift).toBe(true);
     expect(acilisCoz(acilis({ gift: 'evet' }))).toBeUndefined();
   });
-  it('bakiye keyUnits + /sk/wallet keysEarnable (iOS SKPaketBakiyeDTO · SKPaketCuzdanDTO)', () => {
+  it('bakiye keyUnits + /sk/wallet keysEarnable (iOS SKPaketBakiyeDTO · SKCuzdanDurumuDTO)', () => {
     const b = bakiyeCoz({ usdCents: 5, gold: 80, h2oCenti: 450, keyUnits: 0 })!;
     expect(b).toEqual({ gold: 80, h2oCenti: 450, keyUnits: 0 });
     expect(bakiyeDegeri(b, 'keys')).toBe(0);

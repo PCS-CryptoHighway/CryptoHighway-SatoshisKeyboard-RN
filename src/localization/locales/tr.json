@@ -480,6 +480,11 @@
       "description": "Henüz eşya yok.\nMarketi keşfet, işlem yapmaya başla."
     }
   },
+  "market": {
+    "leveled": {
+      "reject": "Pazarda yalnız Standard +0 eşya listelenir. Kademesi ya da seviyesi daha yüksek eşya envanterinde kalır."
+    }
+  },
   "openMerchant": {
     "title": "İlan Aç",
     "price": "Fiyat (GOLD)",
@@ -1060,15 +1065,15 @@
         "yieldTitle": "📡 Laser Verimi — Sunucu Hasadı",
         "yieldBody": "Üstteki Laser Verimi kartı sunucunun hasadıdır: sen yokken kartta yazan oranla ve kartta yazan saate kadar dolar, topladığında cüzdanına sanal $ öder. Aşağıdaki lazer oyunu bu cihazda yaşar; çevrimdışı kombosu oyunun kendi sayımıdır.",
         "tapTitle": "👆 TAP — Elle Dokunuş",
-        "tapBody": "Ortadaki \"THE CORE\" bileşenine her dokunduğunda kombo sayacın CPT (vuruş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Dokunduğun yerde uçan rakamlar görünür.",
+        "tapBody": "Ortadaki “THE CORE” bileşenine her dokunduğunda kombo sayacın CPT (vuruş başına kombo) kadar artar. Varsayılan CPT = 1'dir. CPT tipi lazerler satın aldıkça bu değer artar. Dokunduğun yerde uçan rakamlar görünür.",
         "cpsTitle": "🔄 CPS — Otomatik Kombo",
         "cpsBody": "CPS (saniye başına kombo) lazerleri satın aldığında otomatik olarak her saniye kombo biriktirmeye başlarsın. Hiç dokunmasan bile kombo artmaya devam eder. CPS ne kadar yüksekse o kadar hızlı kazanırsın.",
-        "upgradeTitle": "🔧 UPGRADE — Lazer Satın Al",
-        "upgradeBody": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
+        "upgradeTitle": "🔧 YÜKSELT — Lazer Satın Al",
+        "upgradeBody": "Alt paneldeki “YÜKSELT LASERS” düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
         "cpsLasersTitle": "CPS Lazerleri (Otomatik):",
         "cptLasersTitle": "CPT Lazerleri (Dokunuş):",
         "overloadTitle": "⚡ OVERLOAD — Döngüyü Bitir",
-        "overloadBody": "Alt paneldeki kırmızı \"OVERLOAD\" düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
+        "overloadBody": "Alt paneldeki kırmızı “OVERLOAD” düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
         "loadoutTitle": "🎒 TEÇHİZAT — Eşya Yuvaları",
         "loadoutBody": "3 eşya yuvası var — sunucudaki LFA yuvaların. LFA Classic de aynı yuvaları okur. Bir yuvaya dokun, TEÇHİZAT listesi açılır: eşyaları orada kuşan ya da çıkar. Her eşyanın kendi cümlesi o listedeki kartında durur.",
         "offlineTitle": "💾 Çevrimdışı Kazanç",

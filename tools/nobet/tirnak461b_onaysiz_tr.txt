@@ -1,0 +1,3 @@
+# ONAYSIZ TR — RN Blok 461b (DERSLER KARAR 118 e · 91; nöbet tirnak_461b T3). iOS'ta ⓘ ikizi yok → yeni bayt burada doğar.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c). Onay 111 (DENETIM-TR-ONAY-111-RN-461B-TIRNAK-2026-10-24.md, 5 ONAY): tapBody · overloadBody → tirnak461b_onayli.txt. Defter 0.
+# Biçim: dosya<TAB>anahtar.

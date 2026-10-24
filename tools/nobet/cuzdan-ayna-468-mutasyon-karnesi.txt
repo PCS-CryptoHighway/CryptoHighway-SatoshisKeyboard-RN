@@ -1,0 +1,10 @@
+K1 starterKit düşer: ÖLDÜ (jest=🔴)
+K2 keysEarnable sırası kayar (Server kümesi aynı, iOS sırası değil): ÖLDÜ (jest=🔴)
+K3 klavye alanı yeniden adlanır: ÖLDÜ (jest=🔴)
+K4 bakiye usdCents düşer: ÖLDÜ (jest=🔴)
+K5 connectPrompt iç alanı düşer: ÖLDÜ (jest=🔴)
+K6 paket ekranı okunanına activity eklenir: ÖLDÜ (jest=🔴)
+K7 link `created` düşer: ÖLDÜ (jest=🔴)
+K8 keyboard.equipped adı değişir: ÖLDÜ (jest=🔴)
+Y1 yorum düzenlenir: YEŞİL KALDI
+9/9

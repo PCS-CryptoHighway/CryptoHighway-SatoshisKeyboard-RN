@@ -4,7 +4,7 @@
 Her mutasyon tek çapayı değiştirir. ÖNCE `tsc` ile derlenir: derlenmeyen mutant
 GEÇERSİZ sayılır (öldü sayılmaz). Derlenenlerde listelenen HER denetçi KIRMIZI
 vermeli — biri yeşil kalırsa mutasyon YAŞADI:
-  `nobet` = `tools/nobet/gunluk_donus.py` (iOS 50dffdc9 kaynağı + RN)
+  `nobet` = `tools/nobet/gunluk_donus.py` (iOS 5ffac2fa kaynağı + RN)
   `duvar` = `tools/nobet/odul_duvari.py` (R6 Daily Return duvarı)
   `jest`  = `__tests__/gunluk-donus`
 Dosya her durumda geri yazılır.

@@ -329,17 +329,220 @@
   "kaynak": "k91 + 448 (hitap sen, ; kalktı; kesme düz kalır)"
  },
  {
-  "dosya": "src/localization/locales/tr.json",
-  "anahtar": "lfa.laser.info.upgradeBody",
-  "eski": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer tier'ı mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
-  "yeni": "Alt paneldeki \"UPGRADE LASERS\" düğmesine bas → lazer mağazası açılır. 10 farklı lazer kademesi mevcut. Her lazer satın aldığında maliyeti %15 artar. Kombo harcayarak lazer satın alırsın — yatırım yap ki daha hızlı kazanasın.",
-  "kaynak": "k59c"
- },
- {
   "dosya": "src/sk/ekranlar/ayarlar/dil/tr.json",
   "anahtar": "settings.notif.streakReminderHint",
   "eski": "Her Omegatsu'dan 22 sa sonra — \"streak'in risk altında\"",
   "yeni": "Her Omegatsu'dan 22 sa sonra — \"Streak'in risk altında\"",
   "kaynak": "k60"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "highway.milestone.tier",
+  "eski": "TIER %d",
+  "yeni": "KADEME %d",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.cer.bushido",
+  "eski": "Tier %d. Durgunluk hızdır — acele etmeden vardın. Yolda yeni ödüller bekliyor.",
+  "yeni": "Kademe %d. Durgunluk hızdır — acele etmeden vardın. Yolda yeni ödüller bekliyor.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.cer.header.plain",
+  "eski": "◇  HIGHWAY PASS · TIER %d  ◇",
+  "yeni": "◇  HIGHWAY PASS · KADEME %d  ◇",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.cer.header.worn",
+  "eski": "◇  %@ · TIER %d  ◇",
+  "yeni": "◇  %@ · KADEME %d  ◇",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.cer.tempest",
+  "eski": "Tier %d. Fırtına seninle tırmanıyor. Yolda yeni ödüller bekliyor.",
+  "yeni": "Kademe %d. Fırtına seninle tırmanıyor. Yolda yeni ödüller bekliyor.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.cer.tetsu",
+  "eski": "Tier %d. Dövüldü, verilmedi. Yolda yeni ödüller bekliyor.",
+  "yeni": "Kademe %d. Dövüldü, verilmedi. Yolda yeni ödüller bekliyor.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.claim.one",
+  "eski": "Tier %d Alındı",
+  "yeni": "Kademe %d Alındı",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.ledger.belowPeak",
+  "eski": "%@ · zirve Tier %d · bu koşu %d",
+  "yeni": "%@ · zirve Kademe %d · bu koşu %d",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.ledger.climbed",
+  "eski": "%1$@ · son sürüşünden bu yana +%2$d tier",
+  "yeni": "%1$@ · son sürüşünden bu yana +%2$d kademe",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.ledger.newPeak",
+  "eski": "%@ · Tier %d — yeni en uzak",
+  "yeni": "%@ · Kademe %d — yeni en uzak",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.none.one",
+  "eski": "Bu tier zaten alınmıştı — ödülü bakiyende.",
+  "yeni": "Bu kademe zaten alınmıştı — ödülü bakiyende.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.notif.tierUp",
+  "eski": "Tier %d'ye Ulaşıldı",
+  "yeni": "Kademe %d'ye Ulaşıldı",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/sezon/dil/tr.json",
+  "anahtar": "pass.tier.approaching",
+  "eski": "TIER 1'E YAKLAŞIYOR",
+  "yeni": "KADEME 1'E YAKLAŞIYOR",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "forge.tut.rate.sacrifice.desc",
+  "eski": "+50; Paragon ve üstü hedeflerde. Tier tabanı feda kabul edilir ama hiçbir şey eklemez.",
+  "yeni": "+50; Paragon ve üstü hedeflerde. Kademe tabanı feda kabul edilir ama hiçbir şey eklemez.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "streak.tut.drop.4",
+  "eski": "daha çok kilitlenen kombo → daha iyi tier zarı",
+  "yeni": "daha çok kilitlenen kombo → daha iyi kademe zarı",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "tier.tut.hero.desc",
+  "eski": "Reforge edilebilen her eşya aynı basamakları tırmanır. Tier adının yanındaki sayı, bedelini çoktan ödediğin basamak sayısıdır.",
+  "yeni": "Reforge edilebilen her eşya aynı basamakları tırmanır. Kademe adının yanındaki sayı, bedelini çoktan ödediğin basamak sayısıdır.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "tier.tut.hero.title",
+  "eski": "Dört tier. Tek merdiven.",
+  "yeni": "Dört kademe. Tek merdiven.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "tier.tut.rule.ancient.desc",
+  "eski": "Sıradan basamak. Tier tabanı feda yeter; aynı seviye feda +50 ekler.",
+  "yeni": "Sıradan basamak. Kademe tabanı feda yeter; aynı seviye feda +50 ekler.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/rehber/dil/tr.json",
+  "anahtar": "tier.tut.title",
+  "eski": "Tier Sistemi",
+  "yeni": "Kademe Sistemi",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/ilerleme/dil/tr.json",
+  "anahtar": "streak.tut.drop.4",
+  "eski": "daha çok kilitlenen kombo → daha iyi tier zarı",
+  "yeni": "daha çok kilitlenen kombo → daha iyi kademe zarı",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/gunlukDonus/dil/tr.json",
+  "anahtar": "daily.nudge.closing",
+  "eski": "Highway Pass %1$@ kapanıyor — Tier %2$d ödüllerin sıfırlamada kilitlenir.",
+  "yeni": "Highway Pass %1$@ kapanıyor — Kademe %2$d ödüllerin sıfırlamada kilitlenir.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/gunlukDonus/dil/tr.json",
+  "anahtar": "daily.nudge.momentum",
+  "eski": "Highway Pass'te Tier %1$d'desin · Tier %3$d'ye %2$d HXP.",
+  "yeni": "Highway Pass'te Kademe %1$d'desin · Kademe %3$d'ye %2$d HXP.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/gunlukDonus/dil/tr.json",
+  "anahtar": "daily.nudge.proximity",
+  "eski": "Premium şeritte %@ ödülüne 1 tier kaldı.",
+  "yeni": "Premium şeritte %@ ödülüne 1 kademe kaldı.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/ekranlar/gunlukDonus/dil/tr.json",
+  "anahtar": "daily.nudge.top",
+  "eski": "Tier %d'desin — Highway Pass'in zirvesi.",
+  "yeni": "Kademe %d'desin — Highway Pass'in zirvesi.",
+  "kaynak": "k123s1"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/bar.icerik.tr.json",
+  "anahtar": "sayfalar.bar.trial.nasil[2]",
+  "eski": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge maliyetidir.",
+  "yeni": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge bedelidir.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/craft.icerik.tr.json",
+  "anahtar": "sayfalar.craft.trial.nasil[0]",
+  "eski": "Sybil savunması reforge maliyetidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "yeni": "Sybil savunması reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.plus.nasil[1]",
+  "eski": "Maliyet: 15 gold, ulaşılan her seviye için 1,5 kat: +0'da 15, +1'de 23, +9'da 577 (oyun içi).",
+  "yeni": "Bedel: 15 gold, ulaşılan her seviye için 1,5 kat: +0'da 15, +1'de 23, +9'da 577 (oyun içi).",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.focus.nedir",
+  "eski": "Tek bir coin için kilitli süreli seans.",
+  "yeni": "LSA: tek bir coin için kilitli süreli seans.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.powers.prototip",
+  "eski": "1, 2 ve 3 tuşları ya da yuva düğmeleri.",
+  "yeni": "Yuva düğmeleri.",
+  "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/lfa.icerik.tr.json",
+  "anahtar": "sayfalar.lfa.reflex.nasil[4]",
+  "eski": "1, 2 ve 3 tuşları o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
+  "yeni": "Yuva düğmesi, o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
+  "kaynak": "soz-466"
  }
 ]

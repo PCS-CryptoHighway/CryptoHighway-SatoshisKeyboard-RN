@@ -24,6 +24,7 @@ import { K } from '../../../../../../sk/ekran/klasik';
 import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { getActiveDisplayBalance } from '../../../../../../utils/balance';
 import { pazarSatiri } from '../../../../../../services/inventory/inventory.types';
+import { aktarimDili, seviyeliIlanHataMetni } from '../../../../../../services/inventory/aktarimHata';
 
 // Integer quantity için numpad layout
 const NUMPAD_LAYOUT = [
@@ -54,7 +55,7 @@ const NUMPAD_LAYOUT = [
 ];
 
 const Action = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const r = useRenk();
   const { data: userItemsData } = useUserItems();
 
@@ -323,7 +324,10 @@ const Action = () => {
             />
           ),
           title: t('common.error'),
-          message: appError?.message || t('action.errors.limitOrderFailed'),
+          // 425a LIMIT SELL rezervi +N'i reddeder: iki dilli sunucu sözü (onay 101).
+          message:
+            seviyeliIlanHataMetni(appError, aktarimDili(i18n.language), t('market.leveled.reject')) ??
+            (appError?.message || t('action.errors.limitOrderFailed')),
         });
       }
       return;
@@ -376,8 +380,22 @@ const Action = () => {
       // Cast to AppError and handle by code (same pattern as old Terminal)
       const appError = error as import('../../../../../../utils/error').AppError;
 
+      // 425a MARKET SELL: +N satırı işlem görmez — sebep sunucunun sözüyle (onay 101).
+      const seviyeli = seviyeliIlanHataMetni(appError, aktarimDili(i18n.language), t('market.leveled.reject'));
       // Check for specific error codes
-      if (
+      if (seviyeli !== null) {
+        SheetAPI.open('notice', {
+          icon: (
+            <Image
+              source={IMAGES.error2}
+              style={styles.noticeIcon}
+              resizeMode="contain"
+            />
+          ),
+          title: t('common.error'),
+          message: seviyeli,
+        });
+      } else if (
         appError?.code === 'INSUFFICIENT_GOLD' ||
         appError?.code === 'INSUFFICIENT_USD'
       ) {

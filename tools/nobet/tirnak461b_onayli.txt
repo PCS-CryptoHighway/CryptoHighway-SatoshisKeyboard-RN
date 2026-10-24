@@ -1,0 +1,5 @@
+# ONAYLI TR — RN Blok 461b (tirnak_461b T3). Onay 111 (DENETIM-TR-ONAY-111-RN-461B-TIRNAK-2026-10-24.md, 5/5 ONAY, 0 DÜZELT):
+# TR tapBody 44b36a681006 · overloadBody 3673d2092413 (EN 3 bayt da onaylı: tapBody 56db28f5a781 · upgradeBody e1bf9d1d870d · overloadBody 50bb6e5e6ee8).
+# Biçim: dosya<TAB>anahtar.
+src/localization/locales/tr.json	lfa.laser.info.tapBody
+src/localization/locales/tr.json	lfa.laser.info.overloadBody

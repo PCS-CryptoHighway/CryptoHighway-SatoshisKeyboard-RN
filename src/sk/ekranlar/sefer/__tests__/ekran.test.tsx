@@ -23,7 +23,7 @@ import { yolYurut } from '../../../kabuk/yol';
 import { SkTemaKapsami, temaKur, type SkTemaAdi } from '../../../tema';
 import { rotalar } from '../rotalar';
 import { useHuntDurumu, useSeferDurumu } from '../durum';
-import { huntDurumuHam, seferDurumuHam } from '../__ornek__/ornek';
+import { huntDurumuHam, kalibrasyonHam, seferDurumuHam } from '../__ornek__/ornek';
 
 const api = apiClient as unknown as Record<'get' | 'post' | 'delete', jest.Mock>;
 const yurut = yolYurut as unknown as jest.Mock;
@@ -77,11 +77,69 @@ const bas = async (r: ReactTestRenderer.ReactTestRenderer, id: string) => {
   });
 };
 
+/** Kalibrasyon kartının host ağacı: tip · testID · metin · renk · boyut (kapalı hâl eşitliği için). */
+const kartOzeti = (r: ReactTestRenderer.ReactTestRenderer): string[] => {
+  const kart = r.root.find(n => n.props.testID === 'sefer-kalibrasyon' && typeof n.type === 'string');
+  const satirlar: string[] = [];
+  const gez = (n: ReactTestRenderer.ReactTestInstance, d: number) => {
+    if (typeof n.type === 'string') {
+      const st = (StyleSheet.flatten(n.props.style) ?? {}) as { color?: string; fontSize?: number; fontWeight?: string };
+      const yazi = (n.type as string) === 'Text' ? [n.props.children].flat(5).filter(c => typeof c === 'string' || typeof c === 'number').join('') : '';
+      satirlar.push([d, n.type, n.props.testID ?? '', yazi, st.color ?? '', st.fontSize ?? '', st.fontWeight ?? '', n.props.onPress ? 'dokunur' : ''].join('|'));
+      d += 1;
+    }
+    for (const c of n.children) if (typeof c !== 'string') gez(c, d);
+  };
+  gez(kart, 0);
+  return satirlar;
+};
+const KAPALI_KART: string[] = [
+  '0|View|sefer-kalibrasyon|||||',
+  '1|Text||CALIBRATION|rgba(255,255,255,0.72)|10|900|',
+  '1|View|sefer-basamak-0-ulasildi|||||',
+  '2|View||||||',
+  '3|View||||||',
+  '4|Text||✓|#FFD700|8|700|',
+  '4|Text||UNCALIBRATED|#FFFFFF|10|900|',
+  '3|Text||$2,500.00/h|#94A3B8|10|400|',
+  '2|Text||The road is open. Nothing has been tuned yet.|#94A3B8|10||',
+  '1|View|sefer-basamak-1-ulasildi|||||',
+  '2|View||||||',
+  '3|View||||||',
+  '4|Text||✓|#FFD700|8|700|',
+  '4|Text||THE FIRST THRESHOLD|#FFFFFF|10|900|',
+  '3|Text||$3,200.00/h|#94A3B8|10|400|',
+  '2|Text||Fifty chains and the money you already earned. Gold buys none of it.|#94A3B8|10||',
+  '2|View||||||',
+  '3|Text||PUT IN $250,000.00|#94A3B8|9|900|',
+  '3|Text||50|#94A3B8|9|400|',
+  '1|View|sefer-basamak-2-acik|||||',
+  '2|View||||||',
+  '3|View||||||',
+  '4|Text||THE MIDDLE OF THE LOOP|#94A3B8|10|900|',
+  '3|Text||$4,000.00/h|#94A3B8|10|400|',
+  '2|Text||The middle is where the counter stops moving on its own.|#94A3B8|10||',
+  '2|View||||||',
+  '3|Text||PUT IN $1,200,000.00|#94A3B8|9|900|',
+  '3|Text||150|#94A3B8|9|400|',
+  '1|View|sefer-basamak-3-acik|||||',
+  '2|View||||||',
+  '3|View||||||',
+  '4|Text||THE LONG PATIENCE|#94A3B8|10|900|',
+  '3|Text||$5,000.00/h|#94A3B8|10|400|',
+  '2|Text||Four hundred chains. The rate stops here; the proof does not.|#94A3B8|10||',
+  '2|View||||||',
+  '3|Text||PUT IN $5,000,000.00|#94A3B8|9|900|',
+  '3|Text||400|#94A3B8|9|400|',
+  '1|Text||GOLD DOES NOT MOVE THIS COUNTER. CHAINS DO.|rgba(255,255,255,0.58)|9|900|',
+  '1|Text||The counter does not answer to gold. It answers to chains.|rgba(255,255,255,0.6)|10||',
+];
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockI18n.language = 'en';
   useAuthStore.setState({ user: { uid: 'u1' } as never });
-  useSeferDurumu.setState({ durum: null, hataMesaji: null, sonOkuma: null, okunanUid: null, toplanan: null, yollanan: null, sonDonen: null });
+  useSeferDurumu.setState({ durum: null, hataMesaji: null, sonOkuma: null, okunanUid: null, toplanan: null, yollanan: null, sonDonen: null, kalibrasyonIsleniyor: false, kalibrasyonHatasi: null, yukselenBasamak: null });
   useHuntDurumu.setState({ durum: null, hataMesaji: null, sonOkuma: null, okunanUid: null, yazilan: null });
 });
 
@@ -150,6 +208,94 @@ describe('SEFER', () => {
     expect(m).toContain('400');
     expect(m).toContain('GOLD DOES NOT MOVE THIS COUNTER. CHAINS DO.');
     expect(m.some(x => / chains$/.test(x))).toBe(false); // `sefer.calibration.counter` yok
+  });
+
+  // RN 433-R: bayrak kapalı (alan yok) → kalibrasyon kartı 433-R ÖNCESİ ağacın AYNISI
+  // (tip · testID · metin · renk · boyut; 7904a779 kodundan çıkarıldı, elle yazılmadı).
+  test('KARAR 128 bayrak kapalı: kalibrasyon kartı bugünkü ağaçla birebir; düğme/sayaç/rungUp yok', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam() });
+    const { r } = await kur('sefer');
+    expect(kartOzeti(r)).toEqual(KAPALI_KART);
+    expect(var_(r, 'sefer-kalibrasyon-yatir')).toBe(false);
+    expect(var_(r, 'sefer-kalibrasyon-sayac')).toBe(false);
+    expect(var_(r, 'sefer-kalibrasyon-yukseldi')).toBe(false);
+    // `kalibrasyon: null` da aynı (Server alanı göndermez; null gelirse de bugünkü gibi).
+    act(() => son?.unmount());
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: null }) });
+    useSeferDurumu.setState({ durum: null, sonOkuma: null, okunanUid: null });
+    const { r: r2 } = await kur('sefer');
+    expect(kartOzeti(r2)).toEqual(KAPALI_KART);
+  });
+
+  test('KARAR 128 pencere yok: düğme YALNIZ sunucunun basamak+1 satırında; öteki basamaklar düz metin', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1) }) });
+    api.post.mockResolvedValue({ error: { status: 409, code: 'SEFER_KALIBRASYON_PENCERE_ACIK', message: 'x' } });
+    const { r } = await kur('sefer');
+    const dugme = (k: ReactTestRenderer.ReactTestInstance) =>
+      k.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.type === 'string');
+    expect(dugme(r.root)).toHaveLength(1);
+    const satir2 = r.root.find(n => n.props.testID === 'sefer-basamak-2-acik' && typeof n.type === 'string');
+    expect(dugme(satir2)).toHaveLength(1);
+    expect(metinler(r)).toContain('PUT IN $1,200,000.00'); // basamak 2 bedeli, düğmenin yazısı
+    expect(metinler(r)).toContain('PUT IN $5,000,000.00'); // basamak 3: düz metin
+    expect(var_(r, 'sefer-kalibrasyon-sayac')).toBe(false);
+    // Basınca POST gider, ret merdivenin içinde yazılır (listenin başında değil).
+    await bas(r, 'sefer-kalibrasyon-yatir');
+    expect(api.post).toHaveBeenCalledWith('/sefer/kalibrasyon');
+    const kart = r.root.find(n => n.props.testID === 'sefer-kalibrasyon' && typeof n.type === 'string');
+    expect(kart.findAll(n => n.props.testID === 'sefer-kalibrasyon-hata').length).toBeGreaterThan(0);
+    expect(metinler(r)).toContain('A calibration window is already open. Only chains move it now.');
+    expect(var_(r, 'sefer-hata')).toBe(false);
+  });
+
+  test('KARAR 128 tavanda düğme yok (basamak+1 katalogda yok)', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(3) }) });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-kalibrasyon-yatir')).toBe(false);
+  });
+
+  test('KARAR 128 açık pencere: hedef basamakta CANLI SAYAÇ (çoğul, sunucunun sayıları); düğme yok', async () => {
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) }) });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-kalibrasyon-yatir')).toBe(false);
+    const satir2 = r.root.find(n => n.props.testID === 'sefer-basamak-2-acik' && typeof n.type === 'string');
+    const sayac = satir2.find(n => n.props.testID === 'sefer-kalibrasyon-sayac' && (n.type as unknown) === 'Text');
+    expect([sayac.props.children].flat(5).join('')).toBe('12 / 150 chains');
+    expect(StyleSheet.flatten(sayac.props.style).color).toBe(temaKur('default').renk.brandCyan);
+    expect(metinler(r)).not.toContain('PUT IN $1,200,000.00');
+    act(() => son?.unmount());
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(0, { hedefBasamak: 1, atilan: 0, hedef: 1 }) }) });
+    useSeferDurumu.setState({ durum: null, sonOkuma: null, okunanUid: null });
+    const { r: r2 } = await kur('sefer');
+    expect(metin(r2, 'sefer-kalibrasyon-sayac')).toBe('0 / 1 chain');
+  });
+
+  test('KARAR 128 mühür: sunucu basamağı ilerletince yeni oran söylenir (rungUp)', async () => {
+    api.get.mockResolvedValueOnce({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 150, hedef: 150 }) }) });
+    const { r } = await kur('sefer');
+    expect(var_(r, 'sefer-kalibrasyon-yukseldi')).toBe(false);
+    api.get.mockResolvedValueOnce({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(2) }) });
+    await act(async () => {
+      await useSeferDurumu.getState().oku();
+    });
+    expect(metin(r, 'sefer-kalibrasyon-yukseldi')).toBe('THE RATE STANDS AT $4,000.00 PER HOUR NOW.'); // rol satır (iOS `.rdlYazi(.satir)`)
+  });
+
+  test('KARAR 128 TR: düğme, sayaç ve hata sözleri tablodan', async () => {
+    const dugme2 = (k: ReactTestRenderer.ReactTestRenderer) =>
+      k.root.findAll(n => n.props.testID === 'sefer-kalibrasyon-yatir' && typeof n.type === 'string');
+    mockI18n.language = 'tr';
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1, { hedefBasamak: 2, atilan: 12, hedef: 150 }) }) });
+    const { r } = await kur('sefer');
+    expect(metin(r, 'sefer-kalibrasyon-sayac')).toBe('12 / 150 zincir');
+    act(() => son?.unmount());
+    api.get.mockResolvedValue({ data: seferDurumuHam({ kalibrasyon: kalibrasyonHam(1) }) });
+    api.post.mockResolvedValue({ error: { status: 409, code: 'SEFER_KALIBRASYON_TAVAN', message: 'x' } });
+    useSeferDurumu.setState({ durum: null, sonOkuma: null, okunanUid: null });
+    const { r: r2 } = await kur('sefer');
+    expect(dugme2(r2)).toHaveLength(1);
+    await bas(r2, 'sefer-kalibrasyon-yatir');
+    expect(metinler(r2)).toContain('Kalibrasyon en üst basamakta.');
   });
 
   test('altın yasası: altın YALNIZ PROVEN mührü ve ulaşılmış basamak glifinde', async () => {

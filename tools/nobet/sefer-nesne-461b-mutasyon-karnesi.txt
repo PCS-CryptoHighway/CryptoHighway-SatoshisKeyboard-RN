@@ -1,0 +1,12 @@
+# sefer nesne 461b mutasyon karnesi
+🟢 öldü P1 H2O para birimi değil
+🟢 öldü S1 para birimi kolu düşer
+🟢 öldü S2 consumable kolu düşer
+🟢 öldü S3 sıra ters: teçhizat önce
+🟢 öldü S4 teçhizat kolu düşer
+🟢 öldü A1 aday hep gösterilir
+🟢 öldü G1 durum kodu süzgeci 409
+🟢 öldü G2 tüketilir sözü kayar
+🟢 öldü G3 teçhizat sözü düşer
+🟢 öldü G4 gönder genel yoldan
+10/10 öldü

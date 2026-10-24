@@ -1,4 +1,5 @@
 import React from 'react';
+import { girdiKanonik } from '../../../sk/terminal/bicim';
 import {
   ActivityIndicator,
   FlatList,
@@ -49,7 +50,7 @@ export const resolveErrorMessage = (error: unknown, fallback: string) => {
 };
 
 export const sanitizeNumberInput = (value: string) => {
-  const cleaned = value.replace(/[^0-9.]/g, '');
+  const cleaned = girdiKanonik(value);
   const parts = cleaned.split('.');
   if (parts.length <= 2) {
     return cleaned;

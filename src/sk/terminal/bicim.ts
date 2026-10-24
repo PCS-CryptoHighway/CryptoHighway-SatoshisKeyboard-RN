@@ -121,19 +121,28 @@ export const once = (iso: string, simdiMetni: string, simdi = Date.now()): strin
   return `${Math.floor(sn / 86_400)}d`;
 };
 
+/**
+ * Oyuncu yazımı → kanonik ondalık metin (noktalı, binliksiz), yazarken: "1.234,5" → "1234.5" ·
+ * "1,234.5" → "1234.5" · "12," → "12." · "12,0" → "12.0" (sondaki ayraç ve sıfırlar korunur).
+ * Rakam ve ayraç dışı her şey düşer. TR klavyenin ondalık tuşu `,` basar (Blok 450).
+ */
+export const girdiKanonik = (s: string): string => {
+  const t = s.replace(/[^0-9.,]/g, '');
+  const v = t.lastIndexOf(',');
+  const n = t.lastIndexOf('.');
+  if (v >= 0 && (n < 0 || v > n)) {
+    // Son ayraç virgül: ondalıktır; noktalar binliktir.
+    return t.slice(0, v).replace(/[.,]/g, '') + '.' + t.slice(v + 1).replace(/[.,]/g, '');
+  }
+  return t.replace(/,/g, '');
+};
+
 /** Oyuncu yazımı → sayı: "1,250.50" · "1250,5" · "1250" (iOS `SKTerminalDurumu.sayi`). */
 export const girdiSayisi = (s: string): number | null => {
   const t = s.replace(/\s/g, '');
   if (!t) return null;
-  const v = t.lastIndexOf(',');
-  const n = t.lastIndexOf('.');
-  let temiz: string;
-  if (v >= 0 && (n < 0 || v > n)) {
-    // Son ayraç virgül: ondalıktır; noktalar binliktir.
-    temiz = t.slice(0, v).replace(/[.,]/g, '') + '.' + t.slice(v + 1).replace(/[.,]/g, '');
-  } else {
-    temiz = t.replace(/,/g, '');
-  }
+  if (/[^0-9.,]/.test(t)) return null;
+  const temiz = girdiKanonik(t);
   if (!/^\d*\.?\d*$/.test(temiz) || temiz === '.' || temiz === '') return null;
   const d = Number(temiz);
   return Number.isFinite(d) && d >= 0 ? d : null;
