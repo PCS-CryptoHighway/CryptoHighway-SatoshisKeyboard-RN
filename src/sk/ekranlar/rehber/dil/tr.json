@@ -12,7 +12,7 @@
   "forge.tut.cost.p1x.title": "$",
   "forge.tut.cost.subtitle": "Taahhütten önce bilinir",
   "forge.tut.cost.title": "Neye mal olur",
-  "forge.tut.fail.burned.desc": "Feda edilen eşya ve yüklediğin her Boost Scroll tükenir.",
+  "forge.tut.fail.burned.desc": "Feda edilen eşya tüketilir, yüklediğin her Boost Scroll harcanır.",
   "forge.tut.fail.burned.title": "Feda ve Boost Scroll yanar",
   "forge.tut.fail.preserved.desc": "Hedef, tam olarak olduğu seviyede kalır. Bu Reforge'da seviye düşmesi yoktur.",
   "forge.tut.fail.preserved.title": "Eşyan düşmez",
