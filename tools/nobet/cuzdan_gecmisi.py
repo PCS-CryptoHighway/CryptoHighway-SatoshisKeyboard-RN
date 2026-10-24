@@ -247,7 +247,6 @@ if web_kok:
                     kirmizi.append(f"H7 web {web_ref} TR `{wk}` {w_tr[wk]!r} ≠ RN {tr.get(k)!r}")
 
 # ── H8 iOS paritesi ─────────────────────────────────────────────────────────
-IOS_REF_VARSAYILAN = "origin/sk"  # Blok 432-R; önce origin/sk-ios-gecmis-363 (sk'nin atası)
 IOS_STRINGS = "CryptoHighway/Localization/{dil}.lproj/SKUyanis.strings"
 KALEM_IOS = {"gold": "cuzdan.hareket.gold", "h2o": "cuzdan.hareket.kalem.H2O", "copy": "cuzdan.hareket.kalem.REFINEMENT_COPY_SCROLL",
              "boost": "cuzdan.hareket.kalem.REFINEMENT_BOOST_SCROLL", "klavye": "cuzdan.hareket.kalem.SK_KEYBOARD",
@@ -255,7 +254,8 @@ KALEM_IOS = {"gold": "cuzdan.hareket.gold", "h2o": "cuzdan.hareket.kalem.H2O", "
 HAREKET_IOS_EK = {"bos.baslik": "cuzdan.hareket.bos.baslik", "bos": "cuzdan.hareket.bos", "bos.kapi": "cuzdan.hareket.bos.kapi"}
 _ios_kok = os.environ.get("SK_GECMIS_IOS_KOK")
 ios_kok = os.path.normpath(os.path.join(KOK, _ios_kok)) if _ios_kok else kardes_kaynak("IOS")["kok"]
-ios_ref = os.environ.get("SK_GECMIS_IOS_REF") or IOS_REF_VARSAYILAN
+# Blok 433-R: varsayılan filo kuralından (`kardes_kaynak`, ref yoksa origin/sk); önce sabit literal (kardes_ref K1).
+ios_ref = os.environ.get("SK_GECMIS_IOS_REF") or kardes_kaynak("IOS")["ref"]
 ios_olculdu = False
 ios_sayi = 0
 def _strings(metin):
