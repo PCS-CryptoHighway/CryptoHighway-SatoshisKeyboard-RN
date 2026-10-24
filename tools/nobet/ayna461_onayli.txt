@@ -1,0 +1,4 @@
+# 461-R onaylı satırlar — RN ayna dalgası (orkestra local_06b7d1f1, 2026-10-24).
+# 10-22 kuralı: ikizle bayt-eşit RN satırı onaylı deftere. Sütunlar: TR tablo · anahtar · sha256[:12] TR · sha256[:12] EN · ikiz/onay.
+src/sk/ekranlar/sefer/dil/tr.json	sefer.reject.spent	0acbec56fbb5	a9a3aebf7075	iOS f39d1257 (437-I 55db974d) · Server sefer.icerik.ts:354-355 · onay 96+102 (105 tablosu)
+src/sk/ekranlar/sefer/dil/tr.json	sefer.reject.notGear	6a32465ed1a5	ccd4baab015b	iOS f39d1257 (437-I 55db974d) · Server sefer.icerik.ts:358-359 · onay 96 (105 tablosu)

@@ -1,5 +1,8 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-24 · RN Blok 461 — RN ayna dalgası (`sk-rn-ayna-461` ← `origin/sk` 1dcaa03d; 431 henüz sk'de değil; orkestra local_06b7d1f1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ**
+- **1 · sefer/dil ← iOS f39d1257:** önce 🔴 `sk_sefer` (`SK_IOS_REF` yok: en/tr iOS origin/sk ile uyuşmuyor). `cikar.mjs` üretti: +`sefer.reject.spent` · `.notGear` (EN+TR; iOS 437-I 55db974d). sha256[:12] 4/4 = onay 105 tablosu (TR 0acbec56fbb5 / 6a32465ed1a5 · EN a9a3aebf7075 / ccd4baab015b) → `tools/nobet/ayna461_onayli.txt`. `--dogrula` 🟢 · `sk_sefer` 🟢 · `sozlesme.test` EN yedek sayacı 98 → 100 · sefer jest 87/87.
+
 ## 2026-10-24 · RN Blok 450 — TR para girişi ondalık virgül (`sk-rn-girdi-virgul` ← `origin/sk` 66c2b445; orkestra local_187f4a64, KUYRUK H1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (iniş orkestrada)
 - **Kusur:** TR klavyenin ondalık tuşu `,` basar; `replace(/[^0-9.]/g,'')` virgülü siliyordu → "12,5" = **125** (on kat emir). TP/SL `parseFloat("12,5")` = 12 ve server'a ham "12,5" gidiyordu.
 - **Çözüm:** `bicim.ts` › yeni `girdiKanonik` (yazarken kanonik noktalı metin; son ayraç ondalık, öncekiler binlik; "12," → "12." korunur). `girdiSayisi` artık onu kullanır (davranış aynı; `kural.test` yeşil).
