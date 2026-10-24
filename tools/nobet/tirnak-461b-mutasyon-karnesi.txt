@@ -1,0 +1,14 @@
+# TIRNAK 461b mutasyon karnesi (tirnak_461b.py; RN Blok 461b, KARAR 118 e)
+🟢 öldü T1 EN tap düz tırnak geri
+🟢 öldü T1 EN upgrade düz tırnak geri
+🟢 öldü T1 EN overload düz tırnak geri
+🟢 öldü T1 TR tap düz tırnak geri
+🟢 öldü T1 TR overload düz tırnak geri
+🟢 öldü T1 başka ⓘ satırına düz tırnak
+🟢 öldü T2 « » tırnak
+🟢 öldü T2 söz kayar
+🟢 öldü T3 defterden yazan çıkarır
+🟢 öldü T3 onaylıya yazan taşır
+🟢 öldü T3 çapasız defter satırı
+🟢 öldü T3 bozuk sütun
+12/12 öldü

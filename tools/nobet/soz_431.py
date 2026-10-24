@@ -9,7 +9,8 @@ SÖZ 431 NÖBETİ — ⓘ kartı düğmeyi ekrandaki adıyla anar · DERSLER KAR
  düğmeyi arar. EN dokunulmaz (EN «UPGRADE LASERS» zaten ekrandaki ad).
 
 ═══ YASALAR ═══════════════════════════════════════════════════════════════
-  R1 ÇAPA — TR `lfa.laser.info.upgradeTitle` · `upgradeBody` yeni bayt; EN iki satır eski baytında (dokunulmaz).
+  R1 ÇAPA — TR `lfa.laser.info.upgradeTitle` · `upgradeBody` yeni bayt; EN iki satır eski sözünde (461b: EN gövde
+     yalnız tırnağı “ ” oldu, KARAR 118 e — `tirnak_461b.py` T2).
   R2 AD — TR ⓘ düğmeyi canlı adlarla anar: kart başlığı ve gövdesi `lfa.deck.upgrade` TR değerini, gövde ayrıca
      ControlDeck alt satır literalini («LASERS») taşır; TR ⓘ'de «UPGRADE» 0. ControlDeck alt satırı değişirse ya da
      `lfa.deck.upgrade` değişirse 🔴 (ad ikisinden ölçülür, sabit yazılmaz).
@@ -39,7 +40,7 @@ TR_CAPA = {
 ONAY_99 = {"lfa.laser.info.upgradeTitle": "281d1f4e3424", "lfa.laser.info.upgradeBody": "0f1ecab9e983"}
 EN_CAPA = {
     (f"{LOC}/en.json", "lfa.laser.info.upgradeTitle"): "🔧 UPGRADE — Buy Lasers",
-    (f"{LOC}/en.json", "lfa.laser.info.upgradeBody"): "Press the \"UPGRADE LASERS\" button on the bottom panel → the laser shop opens. There are 10 different laser tiers. Each laser you buy raises its cost by 15%. You buy lasers by spending combo — invest so you can earn faster.",
+    (f"{LOC}/en.json", "lfa.laser.info.upgradeBody"): "Press the “UPGRADE LASERS” button on the bottom panel → the laser shop opens. There are 10 different laser tiers. Each laser you buy raises its cost by 15%. You buy lasers by spending combo — invest so you can earn faster.",
 }
 
 

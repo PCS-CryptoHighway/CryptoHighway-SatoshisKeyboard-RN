@@ -1,0 +1,4 @@
+# ONAYSIZ TR — RN Blok 461b (DERSLER KARAR 118 e · 91; nöbet tirnak_461b T3). iOS'ta ⓘ ikizi yok → yeni bayt burada doğar.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c). Biçim: dosya<TAB>anahtar.
+src/localization/locales/tr.json	lfa.laser.info.tapBody
+src/localization/locales/tr.json	lfa.laser.info.overloadBody
