@@ -1,0 +1,19 @@
+# 461-R onaylı satırlar — RN ayna dalgası (orkestra local_06b7d1f1, 2026-10-24).
+# 10-22 kuralı: ikizle bayt-eşit RN satırı onaylı deftere. Sütunlar: TR tablo · anahtar · sha256[:12] TR · sha256[:12] EN · ikiz/onay.
+src/sk/ekranlar/sefer/dil/tr.json	sefer.reject.spent	0acbec56fbb5	a9a3aebf7075	iOS f39d1257 (437-I 55db974d) · Server sefer.icerik.ts:354-355 · onay 96+102 (105 tablosu)
+src/sk/ekranlar/sefer/dil/tr.json	sefer.reject.notGear	6a32465ed1a5	ccd4baab015b	iOS f39d1257 (437-I 55db974d) · Server sefer.icerik.ts:358-359 · onay 96 (105 tablosu)
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.page.nedir	4904b5681fd0	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.page.nasil[4]	e2712baa47ec	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.royale.baslik	c80e69ba9f25	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.royale.nasil[0]	a64598670ac4	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.royale.nasil[2]	96ee7dd63bb7	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.royale.prototip	30c1debc95de	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.rewards.nedir	b2c7634f7447	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.rewards.nasil[1]	aca9966ff1bb	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.rewards.prototip	5d87c1d81133	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.trial.prototip	b4eff5771673	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.streak.prototip	c75776943a0e	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/ch.icerik.tr.json	sayfalar.ch.activity.streak.nasil[1]	fc67b180d67c	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/landing.icerik.tr.json	sayfalar.landing.price.prototip	92f1da302cea	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.trial.nasil[2]	6334987b78b2	-	Server 6277a1d0 (438-S) · onay 106
+src/sk/ekranlar/rehber/dil/tr.json	forge.tut.fail.burned.desc	c735ca91dd5b	718d3fca3527	iOS f39d1257 (437-I 06f83fa8) · KARAR 131 L-5 · onay 105

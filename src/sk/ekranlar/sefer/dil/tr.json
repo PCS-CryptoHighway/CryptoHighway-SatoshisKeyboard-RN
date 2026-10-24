@@ -85,6 +85,8 @@
   "sefer.mantra.cost": "A thing you can spare was never a cost.",
   "sefer.rate.perHour": "%@/sa",
   "sefer.reject.bought": "Satın alınmış teçhizat sefere girmez. Yalnız kazandığın gider.",
+  "sefer.reject.notGear": "Yol yalnız teçhizat alır.",
+  "sefer.reject.spent": "Harcanan eşya sefere girmez. Yol yalnız teçhizat alır.",
   "sefer.reject.unknown": "Kökeni kayıtlı değil. Yol yalnız kazandığını alır.",
   "sefer.returned.body": "%1$d saat onsuz. Yokluğun ödediği bu.",
   "sefer.returned.body#one": "%1$d saat onsuz. Yokluğun ödediği bu.",
