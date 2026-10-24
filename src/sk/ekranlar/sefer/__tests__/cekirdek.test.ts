@@ -19,6 +19,9 @@ import {
   mesafeMetni,
   seferEUygunMu,
   seferRetAnahtari,
+  seferAdayGosterilir,
+  seferNesneRetAnahtari,
+  PARA_BIRIMI_KODLARI,
   tamSayi,
   yolAnahtari,
   YUZ_BOLEN,
@@ -186,5 +189,26 @@ describe('hunt', () => {
     expect(huntSlotSarti(3)).toEqual(['hunt.slot.board.opens', 25]);
     expect(AV_DEFTERI_AYNASI).toEqual({ seriSeviye2Gun: 316, tahtaEsyaSiraTavani: 25, gunlukHakSayisi: 1 });
     expect([1, 2, 3].map(huntSlotAdi)).toEqual(['hunt.slot.base', 'hunt.slot.streak', 'hunt.slot.board']);
+  });
+});
+
+// Blok 461b ← iOS 55db974d `SeferGonderimKapisi.nesneRetAnahtari` / `adayGosterilir`
+// = Server `sefer.hesap.ts#seferNesneRedi` (KARAR 125 d; Blok 410c).
+describe('nesne kapısı (tüketilen · teçhizat değil)', () => {
+  test('para birimi = Server PARA_BIRIMI_ITEM_KODLARI', () => {
+    expect(PARA_BIRIMI_KODLARI).toEqual(['GOLD', 'H2O']);
+  });
+  test('sıra Server ile aynı: önce tüketilir, sonra teçhizat değil (iOS sınavının satırları)', () => {
+    expect(seferNesneRetAnahtari('GOLD', false, 'lfa')).toBe('sefer.reject.spent');
+    expect(seferNesneRetAnahtari('H2O', false, null)).toBe('sefer.reject.spent');
+    expect(seferNesneRetAnahtari('SCROLL_X', true, 'lfa')).toBe('sefer.reject.spent');
+    expect(seferNesneRetAnahtari('SK_SKIN', false, null)).toBe('sefer.reject.notGear');
+    expect(seferNesneRetAnahtari('SK_SKIN', false, undefined)).toBe('sefer.reject.notGear');
+    expect(seferNesneRetAnahtari('LFA_BLADE', false, 'lfa')).toBeNull();
+  });
+  test('aday listesi tüketilen ve teçhizat olmayanı göstermez; teçhizat kalır', () => {
+    expect(seferAdayGosterilir('GOLD', true, 'lfa')).toBe(false);
+    expect(seferAdayGosterilir('SK_SKIN', false, null)).toBe(false);
+    expect(seferAdayGosterilir('LFA_BLADE', false, 'lfa')).toBe(true);
   });
 });

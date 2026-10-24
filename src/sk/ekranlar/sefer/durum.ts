@@ -73,6 +73,18 @@ export const kalibrasyonHatasi = (h: SeferHatasi): string => {
   return hataMetni(h);
 };
 
+/**
+ * Server `sefer.service.ts` nesne kodları ADIYLA (KARAR 125; iOS 55db974d
+ * `SeferViewModel.gonderHatasi`): söz sunucunun `SEFER_METINLERI` baytı, `sefer/dil`den.
+ */
+export const gonderHatasi = (h: SeferHatasi): string => {
+  if (h.tur === 'sunucu' && h.status === 422) {
+    if (h.code === 'SEFER_TUKETILIR') return seferT('sefer.reject.spent');
+    if (h.code === 'SEFER_TECHIZAT_DEGIL') return seferT('sefer.reject.notGear');
+  }
+  return hataMetni(h);
+};
+
 const simdikiUid = (): string | null => useAuthStore.getState().user?.uid ?? null;
 
 // ── Sefer ────────────────────────────────────────────────────────────────
@@ -150,7 +162,7 @@ export const useSeferDurumu = create<SeferDurumDeposu>((set, get) => ({
     const s = await seferGonder(userItemId, saat);
     set({ yollanan: null });
     if (s.hata) {
-      set({ hataMesaji: hataMetni(s.hata) });
+      set({ hataMesaji: gonderHatasi(s.hata) });
       return;
     }
     set({ sonOkuma: null });

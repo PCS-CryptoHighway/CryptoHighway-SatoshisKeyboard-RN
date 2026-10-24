@@ -110,6 +110,20 @@ describe('sefer', () => {
     expect(api.get).toHaveBeenCalledTimes(1);
     expect(useSeferDurumu.getState().yollanan).toBeNull();
   });
+
+  // Blok 461b ← iOS 55db974d `SeferViewModel.gonderHatasi`: nesne kodları ADIYLA, söz `sefer/dil`den.
+  test.each([
+    [422, 'SEFER_TUKETILIR', 'Spent items do not go out. The road takes only gear.'],
+    [422, 'SEFER_TECHIZAT_DEGIL', 'The road takes only gear.'],
+    [409, 'SEFER_TUKETILIR', 'An unexpected error occurred.'],
+  ])('gönder reddi %i %s → kendi sözü; yeniden okuma yok', async (status, code, soz) => {
+    api.post.mockResolvedValueOnce({ error: { status, code, message: 'server words' } });
+    await useSeferDurumu.getState().gonder('ui-7', 4);
+    const s = useSeferDurumu.getState();
+    expect(s.hataMesaji).toBe(soz);
+    expect(s.yollanan).toBeNull();
+    expect(api.get).not.toHaveBeenCalled();
+  });
 });
 
 // RN 433-R ← iOS d15911bd `SeferViewModel.kalibrasyonYatir` (KARAR 128).

@@ -127,6 +127,39 @@ export const seferRetAnahtari = (acquisition: string | null | undefined): string
   }
 };
 
+/**
+ * Server `para.rules.ts#PARA_BIRIMI_ITEM_KODLARI` — para birimi, `consumable`
+ * bayrağından BAĞIMSIZ tüketilir (Blok 410c; iOS 55db974d `paraBirimiKodlari`).
+ */
+export const PARA_BIRIMI_KODLARI: readonly string[] = ['GOLD', 'H2O'];
+
+/**
+ * Server `sefer.hesap.ts#seferNesneRedi`in aynası (KARAR 125; iOS
+ * `SeferGonderimKapisi.nesneRetAnahtari`). Kazanım izinden AYRI sorulur. `null` = teçhizat.
+ *  · para birimi ya da `consumable` → `sefer.reject.spent` (SEFER_TUKETILIR)
+ *  · bir oyuna bağlı değil → `sefer.reject.notGear` (SEFER_TECHIZAT_DEGIL)
+ */
+export const seferNesneRetAnahtari = (
+  itemCode: string | null | undefined,
+  consumable: boolean,
+  gameId: string | null | undefined,
+): string | null => {
+  if (itemCode != null && PARA_BIRIMI_KODLARI.includes(itemCode)) return 'sefer.reject.spent';
+  if (consumable) return 'sefer.reject.spent';
+  if (gameId == null) return 'sefer.reject.notGear';
+  return null;
+};
+
+/**
+ * Aday listesi tüketilen ve teçhizat olmayan eşyayı GÖSTERMEZ (KARAR 125 d);
+ * satın alınmış teçhizat ise listede kalır, devre dışı ve sebebiyle.
+ */
+export const seferAdayGosterilir = (
+  itemCode: string | null | undefined,
+  consumable: boolean,
+  gameId: string | null | undefined,
+): boolean => seferNesneRetAnahtari(itemCode, consumable, gameId) === null;
+
 // ── Sefer görünüm kuralları (iOS `SeferView`) ─────────────────────────────
 
 /** Pencere saatinden içerik anahtarına. Saat SUNUCUDAN; bu eşleme yalnız ADI bulur. */
