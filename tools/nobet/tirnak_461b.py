@@ -11,8 +11,8 @@ TIRNAK 461b NÖBETİ — Laser ⓘ düğmeyi “ ” içinde anar · DERSLER KAR
 ═══ YASALAR ═══════════════════════════════════════════════════════════════
   T1 TIRNAK — `lfa.laser.info.*` EN + TR: düz " 0.
   T2 ÇAPA — beş satır yeni baytında (yalnız işaret değişti; söz aynı), düğme adı “ ” içinde.
-  T3 DEFTER — iOS'ta eşi yok → iki TR satırı onaysız doğdu (yazan çıkaramaz — KARAR 81 c). Onay gelince
-     `tirnak461b_onayli.txt` + `ONAY` sha'sı. Ters kural: onaylı ama sha'sız 🔴 · sha'dan sapan 🔴 · iki defterde 🔴 ·
+  T3 DEFTER — iOS'ta eşi yok → iki TR satırı onaysız doğdu (yazan çıkaramaz — KARAR 81 c). Onay 111 → ikisi
+     `tirnak461b_onayli.txt` + `ONAY` sha'sı; onaysız 0. Ters kural: onaylı ama sha'sız 🔴 · sha'dan sapan 🔴 · iki defterde 🔴 ·
      çapasız satır 🔴 · defterde yok 🔴 · defter yok 🔴.
 """
 from __future__ import annotations
@@ -38,8 +38,9 @@ TR_CAPA = {
     "lfa.laser.info.overloadBody": "Alt paneldeki kırmızı “OVERLOAD” düğmesini 1,5 saniye basılı tut. Tüm oyun sıfırlanır — lazerler, kombo, her şey — ve yeni bir döngü başlar. Hiçbir ödeme yapılmaz: lazer oyunu yerel bir idle döngüsüdür, sanal $ yalnız sunucudan gelir: LFA Ultimate ve Laser Verimi.",
 }
 AD = {"lfa.laser.info.tapBody": "“THE CORE”", "lfa.laser.info.upgradeBody": "“UPGRADE LASERS”", "lfa.laser.info.overloadBody": "“OVERLOAD”"}
-# Onay gelince: anahtar → sha256[:12] (orkestra numara verir; yazan doldurmaz).
-ONAY: dict[str, str] = {}
+# Onay 111 (DENETIM-TR-ONAY-111-RN-461B-TIRNAK-2026-10-24.md, 5/5 ONAY): TR sha256[:12]. EN 3 bayt da onaylı
+# (tapBody 56db28f5a781 · upgradeBody e1bf9d1d870d · overloadBody 50bb6e5e6ee8) ve EN_CAPA'da bayt bayt çivili.
+ONAY: dict[str, str] = {"lfa.laser.info.tapBody": "44b36a681006", "lfa.laser.info.overloadBody": "3673d2092413"}
 
 
 def yapraklar(o, yol=""):

@@ -59,10 +59,11 @@ def main() -> int:
         ("T1 başka ⓘ satırına düz tırnak", metin(kok, f"{LOC}/en.json", "When you buy CPS (Combo Per Second) lasers", 'When you buy \\"CPS\\" (Combo Per Second) lasers')),
         ("T2 « » tırnak", metin(kok, f"{LOC}/tr.json", "kırmızı “OVERLOAD” düğmesini", "kırmızı «OVERLOAD» düğmesini")),
         ("T2 söz kayar", metin(kok, f"{LOC}/en.json", "for 1.5 seconds. The whole game", "for 2 seconds. The whole game")),
-        ("T3 defterden yazan çıkarır", metin(defter, DEFTERLER[0], TRS, "")),
-        ("T3 onaylıya yazan taşır", metin(defter, DEFTERLER[1], "Defter 0.\n", "Defter 0.\n" + TRS)),
-        ("T3 çapasız defter satırı", metin(defter, DEFTERLER[0], TRS, TRS + "src/localization/locales/tr.json\tlfa.laser.info.cpsBody\n")),
-        ("T3 bozuk sütun", metin(defter, DEFTERLER[0], TRS, "lfa.laser.info.tapBody\n")),
+        ("T3 onaylıdan düşer (iki defterde yok)", metin(defter, DEFTERLER[1], TRS, "")),
+        ("T3 onaylı satır onaysıza geri girer", metin(defter, DEFTERLER[0], "Defter 0.\n", "Defter 0.\n" + TRS)),
+        ("T3 onay 111 sha'sı olmayan satır onaylıya", metin(defter, DEFTERLER[1], TRS, TRS + "src/localization/locales/tr.json\tlfa.laser.info.cpsBody\n")),
+        ("T3 onaylı baytı sha'dan sapar", metin(kok, f"{LOC}/tr.json", "Varsayılan CPT = 1'dir.", "Varsayılan CPT 1'dir.")),
+        ("T3 bozuk sütun", metin(defter, DEFTERLER[1], TRS, "lfa.laser.info.tapBody\n")),
     ]
     satirlar, yasayan = [], 0
     if kos(kok, defter) != 0:

@@ -7,8 +7,9 @@
 🟢 öldü T1 başka ⓘ satırına düz tırnak
 🟢 öldü T2 « » tırnak
 🟢 öldü T2 söz kayar
-🟢 öldü T3 defterden yazan çıkarır
-🟢 öldü T3 onaylıya yazan taşır
-🟢 öldü T3 çapasız defter satırı
+🟢 öldü T3 onaylıdan düşer (iki defterde yok)
+🟢 öldü T3 onaylı satır onaysıza geri girer
+🟢 öldü T3 onay 111 sha'sı olmayan satır onaylıya
+🟢 öldü T3 onaylı baytı sha'dan sapar
 🟢 öldü T3 bozuk sütun
-12/12 öldü
+13/13 öldü
