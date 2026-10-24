@@ -53,6 +53,21 @@ export const satilabilirMi = (
   aktarilabilir(item) &&
   pazardaIslenirMi(item);
 
+/**
+ * iOS `UserItem.seviyeliIlanRedi` (437-I 85fb5332): satılabilir olurdu ama seviyeli (+N).
+ * Sebep gizlenmez, yazılır — sunucunun `LEVELED_ITEM_NOT_TRADABLE` sözü `market.leveled.reject` (onay 101).
+ */
+export const seviyeliIlanRedi = (
+  item: Pick<IUserItem, 'availableQuantity' | 'quantity' | 'sk' | 'level' | 'itemCode'>,
+): boolean =>
+  (item.level ?? 0) > 0 &&
+  (item.availableQuantity ?? item.quantity ?? 0) > 0 &&
+  item.itemCode !== ITEM_CODES.GOLD &&
+  aktarilabilir(item);
+
+/** Server `store/item/seviye.rules.ts` `SEVIYELI_ILAN_KODU` (425a; gövde `details {en, tr}`). */
+export const SEVIYELI_ILAN_KODU = 'LEVELED_ITEM_NOT_TRADABLE';
+
 /** Bir eşyanın pazarda işlem gören satırı (+0); aynı eşyanın +N satırı adet vermez. */
 export const pazarSatiri = <T extends Pick<IUserItem, 'itemId' | 'level'>>(
   items: readonly T[],

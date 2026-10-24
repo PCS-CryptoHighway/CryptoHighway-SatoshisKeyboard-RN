@@ -1,0 +1,17 @@
+# pazar seviye 461b mutasyon karnesi
+🟢 öldü B1 EN baytı kayar
+🟢 öldü B2 TR baytı kayar
+🟢 öldü R1 +0 satırı da reddedilir
+🟢 öldü R2 adet şartı düşer
+🟢 öldü R3 GOLD şartı düşer
+🟢 öldü R4 aktarım şartı düşer
+🟢 öldü K1 kod adı kayar
+🟢 öldü H1 kod süzgeci düşer
+🟢 öldü H2 sunucu sözü yok sayılır
+🟢 öldü Y1 boş hâl sebebi seçmez
+🟢 öldü Y2 gövde seviyeyi aramaz
+🟢 öldü Y3 gövde bayrağı geçmez
+🟢 öldü Y4 ilan aç genel hataya düşer
+🟢 öldü Y5 Merchant LIMIT ham mesaj
+🟢 öldü Y6 Merchant MARKET genel anahtar
+15/15 öldü

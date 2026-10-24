@@ -480,6 +480,11 @@
       "description": "No items yet.\nExplore the market to start trading."
     }
   },
+  "market": {
+    "leveled": {
+      "reject": "Only Standard +0 items can be listed on the market. Items of a higher tier or level stay in your inventory."
+    }
+  },
   "openMerchant": {
     "title": "Open Merchant",
     "price": "Price (GOLD)",

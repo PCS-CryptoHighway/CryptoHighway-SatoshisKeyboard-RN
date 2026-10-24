@@ -17,3 +17,4 @@ src/sk/bilgi/icerik-tr/ch.icerik.tr.json	sayfalar.ch.activity.streak.nasil[1]	fc
 src/sk/bilgi/icerik-tr/landing.icerik.tr.json	sayfalar.landing.price.prototip	92f1da302cea	-	Server 6277a1d0 (438-S) · onay 106
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.trial.nasil[2]	6334987b78b2	-	Server 6277a1d0 (438-S) · onay 106
 src/sk/ekranlar/rehber/dil/tr.json	forge.tut.fail.burned.desc	c735ca91dd5b	718d3fca3527	iOS f39d1257 (437-I 06f83fa8) · KARAR 131 L-5 · onay 105
+src/localization/locales/tr.json	market.leveled.reject	fa2941175b5a	236aa60059b0	iOS f39d1257 (437-I 85fb5332) · Server seviye.rules.ts SEVIYELI_ILAN_METNI[_TR] · onay 101

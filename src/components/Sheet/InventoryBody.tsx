@@ -9,7 +9,7 @@ import {
   verticalScale,
 } from '../../utils/metrics';
 import { useUserItems } from '../../hook/inventory/inventory.hook';
-import { IUserItem, satilabilirMi } from '../../services/inventory/inventory.types';
+import { IUserItem, satilabilirMi, seviyeliIlanRedi } from '../../services/inventory/inventory.types';
 import { InventoryEmptyState } from './InventoryEmptyState';
 import { ItemCard } from './ItemCard';
 import { SheetAPI } from '../../store/sheetStore';
@@ -22,10 +22,11 @@ export const InventoryBody: React.FC<Props> = ({ id: _id }) => {
   const { theme } = useTheme();
   const { data, isLoading, fetchNextPage, hasNextPage } = useUserItems();
 
-  const items = useMemo(() => {
+  const { items, seviyeliVar } = useMemo(() => {
     const list = data?.pages.flatMap(p => p.data) ?? [];
     // iOS CreateStoreItem/ItemStageView (6088f81c): SK klavye/Master/kozmetik sunulmaz (KARAR 46).
-    return list.filter(satilabilirMi);
+    // +N eşya süzülür ama sebebi boş hâlde yazılır (iOS 437-I `seviyeliIlanRedi`).
+    return { items: list.filter(satilabilirMi), seviyeliVar: list.some(seviyeliIlanRedi) };
   }, [data]);
 
   const handleItemPress = (item: IUserItem) => {
@@ -72,7 +73,7 @@ export const InventoryBody: React.FC<Props> = ({ id: _id }) => {
           </View>
         ) : (
           <View style={styles.emptyStateContainer}>
-            <InventoryEmptyState />
+            <InventoryEmptyState seviyeli={seviyeliVar} />
           </View>
         )
       }

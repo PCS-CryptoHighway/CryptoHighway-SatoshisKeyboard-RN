@@ -8,6 +8,7 @@
  * ve paket `hataSinifla` ile aynı okuma sırası.
  */
 import type { AppError } from '../../utils/error';
+import { SEVIYELI_ILAN_KODU } from './inventory.types';
 
 export type AktarimDili = 'en' | 'tr';
 
@@ -25,3 +26,13 @@ export const aktarimHataMetni = (hata: Pick<AppError, 'details'> | undefined, di
   }
   return yedek;
 };
+
+/**
+ * Server 425a `LEVELED_ITEM_NOT_TRADABLE` (ilan aç · Merchant SELL): aynı okuma sırası —
+ * `details.<dil>`, yoksa `market.leveled.reject` yedeği. Başka kod → null (çağıran kendi dalına geçer).
+ */
+export const seviyeliIlanHataMetni = (
+  hata: Pick<AppError, 'details' | 'backendCode'> | undefined,
+  dil: AktarimDili,
+  yedek: string,
+): string | null => (hata?.backendCode === SEVIYELI_ILAN_KODU ? aktarimHataMetni(hata, dil, yedek) : null);

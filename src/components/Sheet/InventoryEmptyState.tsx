@@ -9,7 +9,12 @@ import {
 } from '../../utils/metrics';
 import { IMAGES } from '../../constants/images';
 
-export const InventoryEmptyState: React.FC = () => {
+type Props = {
+  /** +N eşya varsa sebep seviyedir (iOS CreateStoreItem · KARAR 130 a; onay 101). */
+  seviyeli?: boolean;
+};
+
+export const InventoryEmptyState: React.FC<Props> = ({ seviyeli = false }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
 
@@ -20,7 +25,7 @@ export const InventoryEmptyState: React.FC = () => {
         {t('inventory.empty.title')}
       </Text>
       <Text style={[styles.description, { color: theme.colors.text.muted }]}>
-        {t('inventory.empty.description')}
+        {t(seviyeli ? 'market.leveled.reject' : 'inventory.empty.description')}
       </Text>
     </View>
   );
