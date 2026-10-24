@@ -2,6 +2,8 @@
 
 ## 2026-10-24 · RN Blok 461 — RN ayna dalgası (`sk-rn-ayna-461` ← `origin/sk` 1dcaa03d; 431 henüz sk'de değil; orkestra local_06b7d1f1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ**
 - **1 · sefer/dil ← iOS f39d1257:** önce 🔴 `sk_sefer` (`SK_IOS_REF` yok: en/tr iOS origin/sk ile uyuşmuyor). `cikar.mjs` üretti: +`sefer.reject.spent` · `.notGear` (EN+TR; iOS 437-I 55db974d). sha256[:12] 4/4 = onay 105 tablosu (TR 0acbec56fbb5 / 6a32465ed1a5 · EN a9a3aebf7075 / ccd4baab015b) → `tools/nobet/ayna461_onayli.txt`. `--dogrula` 🟢 · `sk_sefer` 🟢 · `sozlesme.test` EN yedek sayacı 98 → 100 · sefer jest 87/87.
+- **2 · Server 438-S ⓘ 14 satır → `src/sk/bilgi/icerik-tr/`:** önce 🔴 `bilgi-ayna.mjs --dogrula` (Server 6277a1d0 klonu: arena · bar · ch · landing · strike TR + AYNA.json). Üretildi: arena 9 · bar 2 · ch 1 · landing 1 · strike 1 = **14 satır** (royale → Royale maçı · strike → vuruş). sha256[:12] 14/14 onay 106 tablosunda → `ayna461_onayli.txt`. `--dogrula` 🟢. Hızlı filo (iOS f39d1257 · Server 6277a1d0 klonları, `*_REF` ezmesi yok): 🟢 68 · 🔴 1 (`sk_rehber_dil` = madde 3 L-5) · 🟠 1 · ⚪ 1 (openapi).
+  - **Bekleyen (ikiz yok, yazılmadı):** `sk.boards.katil.arena` TR — Server 438-S «Royale maçı», iOS f39d1257 hâlâ «battle royale»; RN tahta tablosu iOS `--dogrula`lı → iOS 438 aynası inince.
 
 ## 2026-10-24 · RN Blok 450 — TR para girişi ondalık virgül (`sk-rn-girdi-virgul` ← `origin/sk` 66c2b445; orkestra local_187f4a64, KUYRUK H1) · Opus 5.5 · High · **`sk`ye BİRLEŞMEDİ** (iniş orkestrada)
 - **Kusur:** TR klavyenin ondalık tuşu `,` basar; `replace(/[^0-9.]/g,'')` virgülü siliyordu → "12,5" = **125** (on kat emir). TP/SL `parseFloat("12,5")` = 12 ve server'a ham "12,5" gidiyordu.
