@@ -34,7 +34,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import KOK as _KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, kardes_kaynak  # noqa: E402
+from ortak import KOK as _KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul_yolu, kardes_kaynak  # noqa: E402
 
 KOK = pathlib.Path(os.environ.get("SK_KALIB433_KOK") or _KOK)
 DEFTER = pathlib.Path(os.environ.get("SK_KALIB433_DEFTER") or pathlib.Path(__file__).resolve().parent)
@@ -54,14 +54,23 @@ oku = lambda f: (KOK / f).read_text(encoding="utf-8")  # noqa: E731
 
 
 def ios_strings(dil: str) -> dict[str, str] | None:
+    """iOS `Sefer.strings` + çoğul tablosu `Sefer.stringsdict` (cogul_okuyucu C1: çoğul satır da tabloda sayılır)."""
     k = kardes_kaynak("IOS")
-    try:
-        metin = subprocess.run(["git", "-C", k["kok"], "show", f"{k['ref']}:{IOS_STRINGS.format(dil=dil)}"],
-                               capture_output=True, text=True, check=True).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
+
+    def goster(yol: str) -> str | None:
+        try:
+            return subprocess.run(["git", "-C", k["kok"], "show", f"{k['ref']}:{yol}"],
+                                  capture_output=True, text=True, check=True).stdout
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            return None
+
+    yol = IOS_STRINGS.format(dil=dil)
+    metin = goster(yol)
+    if metin is None:
         return None
-    return {a: v.replace('\\"', '"').replace("\\\\", "\\")
-            for a, v in re.findall(r'^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";', metin, re.M)}
+    duz = {a: v.replace('\\"', '"').replace("\\\\", "\\")
+           for a, v in re.findall(r'^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";', metin, re.M)}
+    return {**cogul_metinleri(goster(cogul_yolu(yol)) or ""), **duz}
 
 
 def main() -> None:

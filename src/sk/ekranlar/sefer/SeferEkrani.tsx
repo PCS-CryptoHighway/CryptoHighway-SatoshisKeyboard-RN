@@ -314,7 +314,7 @@ const YatirDugmesi: React.FC<{ b: SeferBasamagi }> = ({ b }) => {
   const isleniyor = useSeferDurumu(s => s.kalibrasyonIsleniyor);
   const yatir = useSeferDurumu(s => s.kalibrasyonYatir);
   return (
-    <View style={{ opacity: isleniyor ? 0.5 : 1 }}>
+    <View style={isleniyor ? stil.isleniyor : undefined}>
       <Eylem
         testID="sefer-kalibrasyon-yatir"
         metin={tf('sefer.calibration.invest', p1xMetni(b.bedelP1x, seciliParaDili()))}
@@ -354,4 +354,5 @@ const stil = StyleSheet.create({
   ikiSatir: { gap: 2 },
   satir: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
   adSatiri: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  isleniyor: { opacity: 0.5 },
 });
