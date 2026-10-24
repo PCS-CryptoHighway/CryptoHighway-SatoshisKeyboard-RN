@@ -174,7 +174,7 @@ const rotaTablosu = serverRootArg => {
   let branch = 'bilinmiyor';
   try {
     commit = execSync('git rev-parse --short=8 HEAD', { cwd: serverRoot }).toString().trim();
-    branch = execSync('git branch --show-current', { cwd: serverRoot }).toString().trim();
+    branch = execSync('git branch --show-current', { cwd: serverRoot }).toString().trim() || 'detached';
   } catch (_) {}
 
   const out = {
