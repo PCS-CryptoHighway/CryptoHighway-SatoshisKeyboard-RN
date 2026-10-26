@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, FlatList, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, FlatList, StatusBar, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRenk } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
@@ -12,13 +12,9 @@ import {
 } from '../../utils/metrics';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigations/types';
+import { LegalSection, termsPlatforma } from './termsPlatforma';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'TermsOfUse'>;
-
-type LegalSection = {
-  title: string;
-  content: string;
-};
 
 const TermsOfUseScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
@@ -27,9 +23,12 @@ const TermsOfUseScreen: React.FC<Props> = ({ navigation }) => {
 
   const sections: LegalSection[] = useMemo(
     () =>
-      ((t('termsOfUse.sections', {
-        returnObjects: true,
-      }) as LegalSection[]) ?? []) as LegalSection[],
+      termsPlatforma(
+        ((t('termsOfUse.sections', {
+          returnObjects: true,
+        }) as LegalSection[]) ?? []) as LegalSection[],
+        Platform.OS,
+      ),
     [t],
   );
 
