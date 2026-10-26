@@ -6,7 +6,8 @@
  * Server'ın TS kaynağını derleyip değerlendirerek üretir; nöbet eşliği ölçer).
  * PAXG'li Jupiter maddesi dahil — hukuki metne istemcide dokunulmaz.
  * PLATFORM (Blok 473 · onay 117 Y-2): aynada iki varyant — kök `en`/`tr` Apple-only
- * (iOS'ta Google Play yok), `android.{en,tr}` Server `platformaGore` çıktısı (D-2).
+ * (iOS'ta Google Play yok), `android.{en,tr}.firstLaunch.body` Server `platformaGore` gövdesi (D-2;
+ * kalan alanlar Apple yüküyle aynı, `ayna.mjs` denetler).
  * Yedek cihazın platformuna göre seçilir; istek de aynı bilgiyi taşır (`yasalUyariSorgusu`).
  *
  * DİL (iOS ile aynı kural): TR oyuncu için sunucu cevabı yalnız `locale: "tr"`
@@ -32,7 +33,11 @@ const yedekOf = (k: { en: unknown; tr: unknown }): Yedek => ({
   en: { ...(k.en as YasalUyari), locale: 'en', policyVersion: null, policyLastUpdated: null },
   tr: { ...(k.tr as YasalUyari), locale: 'tr', policyVersion: null, policyLastUpdated: null },
 });
-const VARYANT = { apple: yedekOf(ayna), android: yedekOf(ayna.android) };
+const govdeyle = (yuk: unknown, body: string) => ({ ...(yuk as YasalUyari), firstLaunch: { ...(yuk as YasalUyari).firstLaunch, body } });
+const VARYANT = {
+  apple: yedekOf(ayna),
+  android: yedekOf({ en: govdeyle(ayna.en, ayna.android.en.firstLaunch.body), tr: govdeyle(ayna.tr, ayna.android.tr.firstLaunch.body) }),
+};
 const varyant = (): Yedek => (Platform.OS === 'android' ? VARYANT.android : VARYANT.apple);
 /** Cihazın platformundaki yedek (erişimde okunur; nesne kimliği platform başına sabit). */
 export const YEDEK: Yedek = {

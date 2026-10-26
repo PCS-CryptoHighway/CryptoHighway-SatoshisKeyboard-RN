@@ -13,8 +13,8 @@
  *       ← Server `src/features/app/disclaimer.config.ts` › `DEFAULT_DISCLAIMERS` +
  *         `DEFAULT_DISCLAIMERS_TR` (TS derlenir ve DEĞERLENDİRİLİR: metin bayt bayt
  *         Server'ın kendi `join('\n\n')` çıktısıdır, elle kopya değil)
- *       + `android.{en,tr}` ← Server `platformaGore(…, 'android')` (Blok 473 · onay 117 Y-2:
- *         onaylı D-2 baytı; kök `en`/`tr` Apple-only kalır)
+ *       + `android.{en,tr}.firstLaunch.body` ← Server `platformaGore(…, 'android')` (Blok 473 ·
+ *         onay 117 Y-2: onaylı D-2 baytı; yalnız gövde farklıdır; kök `en`/`tr` Apple-only kalır)
  *   · `src/sk/uyanis/iz/sayfalar.json`
  *       ← iOS `SK/KaynakIzi/SKKaynakIziSayfalari.swift` (Server `kaynak-izi/kayit.json`dan
  *         üretilmiş ⓘ sayfası → iz kodları tablosu)
@@ -142,13 +142,22 @@ for (const dil of ['en', 'tr']) ciktilar[`dil/${dil}.json`] = JSON.stringify(dil
     console.error('🔴 disclaimer.config.ts: platformaGore / ANDROID_ABONELIK_MADDESI okunamadı');
     process.exit(1);
   }
-  const android = { en: platformaGore(en, 'en', 'android'), tr: platformaGore(tr, 'tr', 'android') };
-  for (const dil of ['en', 'tr']) {
-    const govde = { apple: (dil === 'en' ? en : tr).firstLaunch.body, android: android[dil].firstLaunch.body };
-    if (govde.apple.includes('Google Play') || govde.android.split(madde[dil].android).length !== 2) {
+  // Aynada yalnız FARKLI alan tutulur (gövde): kalan alanlar Apple yüküyle aynı olmalı —
+  // değilse sessiz kayıp olurdu, 🔴. (Tam kopya P1X ayna borcunu da ikiye katlardı.)
+  const android = {};
+  for (const [dil, yuk] of [['en', en], ['tr', tr]]) {
+    const v = platformaGore(yuk, dil, 'android');
+    const apple = yuk.firstLaunch.body;
+    const govde = v.firstLaunch.body;
+    if (JSON.stringify({ ...v, firstLaunch: { ...v.firstLaunch, body: apple } }) !== JSON.stringify(yuk)) {
+      console.error(`🔴 disclaimer ${dil}: platformaGore gövde dışında da değiştiriyor — ayna yalnız gövdeyi taşır`);
+      process.exit(1);
+    }
+    if (apple.includes('Google Play') || govde.split(madde[dil].android).length !== 2) {
       console.error(`🔴 disclaimer ${dil}: Apple-only gövdede Google Play var ya da Android gövdede D-2 maddesi tek değil`);
       process.exit(1);
     }
+    android[dil] = { firstLaunch: { body: govde } };
   }
   ciktilar['yasal/disclaimer.ayna.json'] = JSON.stringify({ en, tr, android }, null, 2) + '\n';
 }

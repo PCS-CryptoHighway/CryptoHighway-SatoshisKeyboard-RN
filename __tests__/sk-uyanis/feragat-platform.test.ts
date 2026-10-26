@@ -59,6 +59,13 @@ describe('feragat platforma göre (Y-2)', () => {
       expect(sayi(YEDEK[dil].firstLaunch.body, D2[dil])).toBe(1);
       expect(YEDEK[dil].firstLaunch.body).toBe(ayna.android[dil].firstLaunch.body);
       expect(gosterilecek(null, dil).firstLaunch.body).toBe(ayna.android[dil].firstLaunch.body);
+      // Gövde dışındaki her alan (başlık, kabul, para birimi, alt notlar) Apple yüküyle aynı.
+      expect({ ...YEDEK[dil], firstLaunch: { ...YEDEK[dil].firstLaunch, body: ayna[dil].firstLaunch.body } }).toEqual({
+        ...ayna[dil],
+        locale: dil,
+        policyVersion: null,
+        policyLastUpdated: null,
+      });
     }
   });
 
@@ -69,7 +76,7 @@ describe('feragat platforma göre (Y-2)', () => {
       expect(sayi(apple, 'Google Play')).toBe(0);
       expect(sayi(android, D2[dil])).toBe(1);
       expect(android.replace(` ${D2[dil]}`, '')).toBe(apple);
-      expect({ ...ayna.android[dil], firstLaunch: { ...ayna.android[dil].firstLaunch, body: apple } }).toEqual(ayna[dil]);
+      expect(ayna.android[dil]).toEqual({ firstLaunch: { body: android } });
     }
   });
 });
