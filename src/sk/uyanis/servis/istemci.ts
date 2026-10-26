@@ -9,6 +9,7 @@
  *   da aynısı (A-10 `guvenliGet` dersi).
  */
 import { API_URL } from '@env';
+import { Platform } from 'react-native';
 import { apiClient, type UrlParams } from '../../../services/apiClient';
 import { useAuthStore } from '../../../store/authStore';
 import type {
@@ -108,7 +109,13 @@ export const goldOku = async (): Promise<Sonuc<number>> => {
 };
 
 // ── Yasal uyarı (Server evi) ──────────────────────────────────────────────────
-export const yasalUyariOku = () => guvenliGet<YasalUyari>('/app-disclaimer');
+/**
+ * Platform sorgusu (Blok 473 · onay 117 Y-2): Server abonelik maddesini Android'de
+ * onaylı D-2 baytıyla (Apple cümlesi + Google Play eşi) verir. iOS'ta sorgu YOK —
+ * platformsuz istek Apple-only varsayılandır (Apple 2.3.10: iOS metninde Google Play geçmez).
+ */
+export const yasalUyariSorgusu = (): UrlParams | undefined => (Platform.OS === 'android' ? { platform: 'android' } : undefined);
+export const yasalUyariOku = () => guvenliGet<YasalUyari>('/app-disclaimer', yasalUyariSorgusu());
 
 // ── Kaynak izi (açık uç; iOS `SKKaynakIziDeposu`) ──────────────────────────
 export const kaynakIziOku = () => guvenliGet<{ surum: number; kayitlar: unknown[] }>('/sk/kaynak-izi');

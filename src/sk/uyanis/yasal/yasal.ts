@@ -5,6 +5,9 @@
  * BAYT BAYT aynıdır (`disclaimer.ayna.json`, `tools/sk-uyanis/ayna.mjs`
  * Server'ın TS kaynağını derleyip değerlendirerek üretir; nöbet eşliği ölçer).
  * PAXG'li Jupiter maddesi dahil — hukuki metne istemcide dokunulmaz.
+ * PLATFORM (Blok 473 · onay 117 Y-2): aynada iki varyant — kök `en`/`tr` Apple-only
+ * (iOS'ta Google Play yok), `android.{en,tr}` Server `platformaGore` çıktısı (D-2).
+ * Yedek cihazın platformuna göre seçilir; istek de aynı bilgiyi taşır (`yasalUyariSorgusu`).
  *
  * DİL (iOS ile aynı kural): TR oyuncu için sunucu cevabı yalnız `locale: "tr"`
  * BEYAN ediyorsa kullanılır; etmiyorsa (TR bilmeyen eski sunucu) TR yedek
@@ -14,6 +17,7 @@
  * MODAL AÇIKKEN METİN TAKAS EDİLMEZ (iOS İ-11): gelen veri kapanışta uygulanır.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 import ayna from './disclaimer.ayna.json';
 import { yasalUyariOku } from '../servis/istemci';
@@ -23,9 +27,21 @@ import { skDil } from '../../kabuk/dil';
 export const GORULDU_ANAHTARI = 'hasSeenFirstLaunchDisclaimer';
 export const SURUM_ANAHTARI = 'policy.seenVersion';
 
-export const YEDEK: { en: YasalUyari; tr: YasalUyari } = {
-  en: { ...(ayna.en as YasalUyari), locale: 'en', policyVersion: null, policyLastUpdated: null },
-  tr: { ...(ayna.tr as YasalUyari), locale: 'tr', policyVersion: null, policyLastUpdated: null },
+type Yedek = { en: YasalUyari; tr: YasalUyari };
+const yedekOf = (k: { en: unknown; tr: unknown }): Yedek => ({
+  en: { ...(k.en as YasalUyari), locale: 'en', policyVersion: null, policyLastUpdated: null },
+  tr: { ...(k.tr as YasalUyari), locale: 'tr', policyVersion: null, policyLastUpdated: null },
+});
+const VARYANT = { apple: yedekOf(ayna), android: yedekOf(ayna.android) };
+const varyant = (): Yedek => (Platform.OS === 'android' ? VARYANT.android : VARYANT.apple);
+/** Cihazın platformundaki yedek (erişimde okunur; nesne kimliği platform başına sabit). */
+export const YEDEK: Yedek = {
+  get en() {
+    return varyant().en;
+  },
+  get tr() {
+    return varyant().tr;
+  },
 };
 
 /** Gösterilecek metin: sunucu (dil beyanıyla) > yedek. Saf. */

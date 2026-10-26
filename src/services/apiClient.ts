@@ -30,6 +30,8 @@ export type UrlParams = {
   side?: string;
   /** `GET /sk/boards` kulvar kimliği (SK BOARDS, Blok 110). */
   lane?: string;
+  /** `GET /app-disclaimer` istemci platformu (Server `istemciPlatformu`; RN Blok 473). */
+  platform?: 'ios' | 'android' | 'web';
 };
 
 export type ListParams = {

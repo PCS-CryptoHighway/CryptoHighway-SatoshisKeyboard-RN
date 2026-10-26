@@ -17,32 +17,25 @@ const D2 = {
 };
 const sayi = (metin: string, parca: string) => metin.split(parca).length - 1;
 
-const ilkOS = Platform.OS;
-const platformla = <T>(os: 'ios' | 'android', yukle: () => T): T => {
-  Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
-  let m!: T;
-  jest.isolateModules(() => {
-    m = yukle();
-  });
-  return m;
-};
-afterEach(() => {
-  Object.defineProperty(Platform, 'OS', { get: () => ilkOS, configurable: true });
-});
+import { yasalUyariSorgusu } from '../../src/sk/uyanis/servis/istemci';
+import { YEDEK, gosterilecek } from '../../src/sk/uyanis/yasal/yasal';
 
-type Yasal = typeof import('../../src/sk/uyanis/yasal/yasal');
-type Istemci = typeof import('../../src/sk/uyanis/servis/istemci');
+const ilkOS = Platform.OS;
+const platform = (os: 'ios' | 'android') => Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
+afterEach(() => {
+  platform(ilkOS as 'ios');
+});
 
 describe('feragat platforma göre (Y-2)', () => {
   // `@env` babel'da gömülür (API_URL testte yok → istek atılmaz); sorgu saf yardımcıda ölçülür,
   // çağrı satırı da kaynakta: `yasalUyariOku` yardımcıyı `guvenliGet`e geçirmezse kırmızı.
   it('iOS: istek platformsuz (Apple-only varsayılan)', () => {
-    const { yasalUyariSorgusu } = platformla<Istemci>('ios', () => require('../../src/sk/uyanis/servis/istemci'));
+    platform('ios');
     expect(yasalUyariSorgusu()).toBeUndefined();
   });
 
   it('Android: istek `platform=android` taşır', () => {
-    const { yasalUyariSorgusu } = platformla<Istemci>('android', () => require('../../src/sk/uyanis/servis/istemci'));
+    platform('android');
     expect(yasalUyariSorgusu()).toEqual({ platform: 'android' });
   });
 
@@ -52,15 +45,16 @@ describe('feragat platforma göre (Y-2)', () => {
   });
 
   it('iOS offline yedek: Google Play 0 (EN+TR)', () => {
-    const { YEDEK } = platformla<Yasal>('ios', () => require('../../src/sk/uyanis/yasal/yasal'));
+    platform('ios');
     for (const dil of ['en', 'tr'] as const) {
       expect(sayi(YEDEK[dil].firstLaunch.body, 'Google Play')).toBe(0);
       expect(YEDEK[dil].firstLaunch.body).toBe(ayna[dil].firstLaunch.body);
+      expect(gosterilecek(null, dil)).toBe(YEDEK[dil]);
     }
   });
 
   it('Android offline yedek: D-2 cümlesi TEK kez, gövde Server android aynası (EN+TR)', () => {
-    const { YEDEK, gosterilecek } = platformla<Yasal>('android', () => require('../../src/sk/uyanis/yasal/yasal'));
+    platform('android');
     for (const dil of ['en', 'tr'] as const) {
       expect(sayi(YEDEK[dil].firstLaunch.body, D2[dil])).toBe(1);
       expect(YEDEK[dil].firstLaunch.body).toBe(ayna.android[dil].firstLaunch.body);

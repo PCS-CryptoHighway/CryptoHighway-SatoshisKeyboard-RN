@@ -1,0 +1,7 @@
+🟢 öldü: F1 Android sorgusu yok
+🟢 öldü: F2 iOS'a da platform=android
+🟢 öldü: F3 yasalUyariOku sorguyu geçirmez
+🟢 öldü: F4 Android yedeği Apple-only
+🟢 öldü: F5 iOS yedeğinde Google Play
+🟢 öldü: F6 TR Android D-2 çift (Y-3)
+feragat platform mutasyonu: 6/6 öldü · geçersiz 0 · yaşayan 0

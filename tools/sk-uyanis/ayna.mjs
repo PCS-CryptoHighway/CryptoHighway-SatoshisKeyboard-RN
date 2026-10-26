@@ -13,6 +13,8 @@
  *       ← Server `src/features/app/disclaimer.config.ts` › `DEFAULT_DISCLAIMERS` +
  *         `DEFAULT_DISCLAIMERS_TR` (TS derlenir ve DEĞERLENDİRİLİR: metin bayt bayt
  *         Server'ın kendi `join('\n\n')` çıktısıdır, elle kopya değil)
+ *       + `android.{en,tr}` ← Server `platformaGore(…, 'android')` (Blok 473 · onay 117 Y-2:
+ *         onaylı D-2 baytı; kök `en`/`tr` Apple-only kalır)
  *   · `src/sk/uyanis/iz/sayfalar.json`
  *       ← iOS `SK/KaynakIzi/SKKaynakIziSayfalari.swift` (Server `kaynak-izi/kayit.json`dan
  *         üretilmiş ⓘ sayfası → iz kodları tablosu)
@@ -134,7 +136,21 @@ for (const dil of ['en', 'tr']) ciktilar[`dil/${dil}.json`] = JSON.stringify(dil
     console.error('🔴 disclaimer.config.ts: DEFAULT_DISCLAIMERS(_TR) okunamadı');
     process.exit(1);
   }
-  ciktilar['yasal/disclaimer.ayna.json'] = JSON.stringify({ en, tr }, null, 2) + '\n';
+  // Android varyantı Server'ın kendi işleviyle (D-2 baytı elle kopyalanmaz).
+  const { platformaGore, ANDROID_ABONELIK_MADDESI: madde } = modul.exports;
+  if (typeof platformaGore !== 'function' || !madde?.en?.android || !madde?.tr?.android) {
+    console.error('🔴 disclaimer.config.ts: platformaGore / ANDROID_ABONELIK_MADDESI okunamadı');
+    process.exit(1);
+  }
+  const android = { en: platformaGore(en, 'en', 'android'), tr: platformaGore(tr, 'tr', 'android') };
+  for (const dil of ['en', 'tr']) {
+    const govde = { apple: (dil === 'en' ? en : tr).firstLaunch.body, android: android[dil].firstLaunch.body };
+    if (govde.apple.includes('Google Play') || govde.android.split(madde[dil].android).length !== 2) {
+      console.error(`🔴 disclaimer ${dil}: Apple-only gövdede Google Play var ya da Android gövdede D-2 maddesi tek değil`);
+      process.exit(1);
+    }
+  }
+  ciktilar['yasal/disclaimer.ayna.json'] = JSON.stringify({ en, tr, android }, null, 2) + '\n';
 }
 
 // ── 3 · Kaynak izi: ⓘ sayfası → kodlar ────────────────────────────────────────
