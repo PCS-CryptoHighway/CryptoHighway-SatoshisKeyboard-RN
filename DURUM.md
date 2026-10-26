@@ -1,5 +1,14 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-26 · Blok 480 · Koşullar gövdesi = Server TERMS_EN/TR (KUYRUK 1) · dal `sk-rn-kosul-480`, worktree `../RN-kosul-480`, taban **6aa32bda** (`origin/sk`) · Server sk **6b5e1840** · iOS `sk-ios-kosul-480` · Opus 5.5 · High · orkestra local_8eeff0df
+
+- **Önce kırmızı** (e2f5136e): `tools/nobet/kosullar_esitlik.py` (filoda) — `{en,tr}.json › termsOfUse` = Server `/terms?platform=android` (15 bölüm, başlık `"<no> <başlık>"`, içerik bayt bayt) + `screenTitle`/`lastUpdated` = Server render'ı. Tabanda **44 ihlal** (10 ↔ 15 bölüm, «borsa ve kripto para ticari deneyimi», «kaldıraçlı borsa», «(Itemler)», 17+ ve EULA yok, info@ · «NO: 281/24»).
+- **Düzeltme** (13e8d318): JSON Server'dan üretildi (EN de, aynı gerekçe; fark yalnız `termsOfUse`). `src/screens/Legal/termsPlatforma.ts`: Android dışında §5 Android maddesi düşer (Server `termsPlatformaGore` ikizi, yeni bayt 0). `AYNA.json` Koşullar'ı taşımıyor → yeniden üretim gerekmedi.
+- Testler (4fbb86a5): `__tests__/canli-dil/kosullar-platform.test.ts` (EN+TR × Android tam / iOS Google Play 0) · `yuzeyler.test.tsx` beklentileri Server baytına · ekran `initialNumToRender={sections.length}` (15 bölüm bütünüyle çizilir; test FlatList'in ilk 10'unu görüyordu).
+- Nöbet istisnaları Server baytına adıyla (c010fe52, d93bf45c): `esya_rn` HUKUKI_ITEM/OGE kapandı · `HUKUKI_URUN` §4 «SANAL ÜRÜNLER» · TAKAS_IZIN §4/§8 barter · GERCEKLES_IZIN [4]/[6] → [2] (mutasyon **154/156**, geçersiz 2 = taban M39/M44; M57 yeni istisnaya) · `tr_yatirilan` `PAZAR_HUKUKI` §3 «pazar yeri» (KARAR 78 ↔ Server baytı; mutasyon 43/43) · `ek_391` TR_SOZ «Destek» («Apple Destek'e», mutasyon 35/35).
+- **Kabul:** `npx jest --no-cache` 201 süit · **3386 ✓ · 0 ✕** (12 atlanan) · tsc 0 · hızlı filo (`SK_AYNA_SERVER=../Server-sk-476n SK_IOS_KOK=../IOS-kosul-480 SK_IOS_REF=sk-ios-kosul-480`) 🟢 70 · 🔴 0 · 🟠 1 (sanal_dolar P1X 8 = tavan) · ⚪ 3 (ad listesi · openapi · web kökü) — taban borcuyla aynı. Ad taraması 0. node_modules APFS klonu `RN-rn-473` (package/yarn.lock farkı 0).
+- **Ölçülemedi:** Android emülatör karesi EN+TR — Android SDK / adb yok (SDK `ustareader`'da). Deneyim kabulü dört başlık ölçülemedi; yerine birim testi (kare değildir).
+
 ## 2026-10-26 · Blok 477 · Server 476 hukuki söz aynası (onay 121 B12 · B13 · B15) · dal `sk-rn-ayna-477`, worktree `../RN-ayna-477`, taban **1da18df7** (`origin/sk`) · Server sk **6b5e1840** · iOS kaynağı `sk-ios-ayna-477` 4126c5b4 · Opus 5.5 · High · orkestra local_0aa15dd8
 
 - `disclaimer.ayna.json` + `AYNA.json` `SK_AYNA_SERVER=../Server-sk-476n SK_IOS_KOK=../IOS-ayna-477 node tools/sk-uyanis/ayna.mjs` ile yeniden üretildi (önce `--dogrula` 🔴 2 dosya → 🟢 5 dosya). TR gövde «Gerçek işlem, transfer» (B12) · «gerçek dünya işlem sonucu» (B13); 473'ün `android` varyantı korundu (o da Server `platformaGore` çıktısı, aynı iki söz). EN değişmedi.
