@@ -1,5 +1,11 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-26 · Blok 481 · paket roll = «atış» aynası (onay 124) · dal `sk-rn-zar-481`, worktree `../RN-zar-481`, taban **7a468457** (`origin/sk`, 480 inişi) · Server sk **3a8aca31** · iOS ikizi `sk-ios-zar-481` · Opus 5.5 · orkestra local_8eeff0df · **`sk`ye orkestra alır**
+
+- **Önce kırmızı:** `node src/sk/paket/araclar/ayna.mjs --dogrula` (`SK_IOS_KOK=../IOS-zar-481 SK_IOS_REF=sk-ios-zar-481`) 🔴 «dil/tr.json iOS ile uyuşmuyor» → **Düzeltme** (`382b45ab`) aynı aracın yazma kipi: TR `sk.paket.alt` «Açık oranlar, doğrulanabilir atışlar, açılışta %85 geri.» · `sk.paket.defterBos` «Açılışların atışı ve nonce'uyla burada görünür.» · `sk.paket.defterBosKapi` «Atışlar nasıl doğrulanır ›» → 🟢. Yalnız bu üç satır değişti; EN aynı. Bayt = Server = iOS; sha onay 124 §A ile birebir (1066cf9210ef · ccd2425ca9ec · 2551d672d4b3) → yeni TR bayt 0, yeni onay gerekmez. `bilgi/AYNA.json` değişmedi (ⓘ dokunulmadı).
+- **Kabul:** `npx jest --no-cache` 201 süit · **3386 ✓ · 0 ✕** (12 atlanan) · tsc 0 · hızlı filo (`SK_AYNA_SERVER=../Server-zar-481 SK_IOS_KOK=../IOS-zar-481 SK_IOS_REF=sk-ios-zar-481`) 🟢 70 · 🔴 0 · 🟠 1 (sanal_dolar P1X 8 = tavan, artmadı) · ⚪ 3 (ad listesi · openapi · web kökü — ortam). `node_modules` → `../RN-kosul-480/node_modules` bağı (yarn.lock + package.json birebir; `npm ci` lock yok diye koşmaz).
+- **Ölçülemedi:** Android emülatör karesi EN+TR — Android SDK / adb yok (480 ile aynı). Yerine ayna nöbeti + jest.
+
 ## 2026-10-26 · Blok 480 · Koşullar gövdesi = Server TERMS_EN/TR (KUYRUK 1) · dal `sk-rn-kosul-480`, worktree `../RN-kosul-480`, taban **6aa32bda** (`origin/sk`) · Server sk **6b5e1840** · iOS `sk-ios-kosul-480` · Opus 5.5 · High · orkestra local_8eeff0df
 
 - **Önce kırmızı** (e2f5136e): `tools/nobet/kosullar_esitlik.py` (filoda) — `{en,tr}.json › termsOfUse` = Server `/terms?platform=android` (15 bölüm, başlık `"<no> <başlık>"`, içerik bayt bayt) + `screenTitle`/`lastUpdated` = Server render'ı. Tabanda **44 ihlal** (10 ↔ 15 bölüm, «borsa ve kripto para ticari deneyimi», «kaldıraçlı borsa», «(Itemler)», 17+ ve EULA yok, info@ · «NO: 281/24»).
