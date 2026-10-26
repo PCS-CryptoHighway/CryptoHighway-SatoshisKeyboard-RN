@@ -511,7 +511,7 @@ GERCEKLES_IZIN = {
     (_TR, "lastTransaction.timeTypeDesc.market"): "emir dolumu rolü (fill/execute)",
     (_TR, "lastTransaction.timeStatusDesc.filled"): "emir dolumu rolü (filled; iOS market.filledAt «gerçekleşti»)",
     # Blok 480: termsOfUse Server TERMS_TR'ye eşitlendi → eski [4]/[6] istisnaları kapandı.
-    (_TR, "termsOfUse.sections[2].content"): "Server TERMS_TR §3 pazar yeri baytı «sonuçlanma … gerçekleşir» (onay 121), rol «yer almak»",
+    (_TR, "termsOfUse.sections[2].content"): "Server TERMS_TR §3 Pazar maddesi baytı «sonuçlanma … gerçekleşir» (onay 121 · 482 «Pazar»), rol «yer almak»",
     # RN 364: manip.board.nedir · nasil[1] · prototip Server 215ac54a aynasında «sonuçlanmış» — istisna kapandı (E8 bayat yakaladı).
 }
 # Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15): defter 334 boşaldı, onaylı metin burada bayt bayt çivili (onay 43 kalıbı).

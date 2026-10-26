@@ -544,5 +544,12 @@
   "eski": "1, 2 ve 3 tuşları o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
   "yeni": "Yuva düğmesi, o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
   "kaynak": "soz-466"
+ },
+ {
+  "dosya": "src/localization/locales/tr.json",
+  "anahtar": "registration.final.footer",
+  "eski": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın.",
+  "yeni": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Şartları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın.",
+  "kaynak": "onay 125 Y-4 · Blok 485 (belge adı tek: Server /terms başlığı «Kullanım Şartları», 482)"
  }
 ]

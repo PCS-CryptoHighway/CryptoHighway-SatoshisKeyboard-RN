@@ -40,7 +40,7 @@ const RegFinalScreen: React.FC<Props> = ({ navigation }) => {
 
     const handlers: Record<string, () => void> = {
       'Terms of Use': openTermsOfUse,
-      'Kullanım Koşulları': openTermsOfUse,
+      'Kullanım Şartları': openTermsOfUse,
       'Privacy Policy': openPrivacyPolicy,
       "Gizlilik Sözleşmesi'ni": openPrivacyPolicy,
     };

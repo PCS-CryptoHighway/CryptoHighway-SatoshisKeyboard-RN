@@ -126,11 +126,10 @@ ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 # RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
 # Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
 PAZAR_ISTISNA = {}
-# Blok 480: katalogda tek adlı istisna — Kullanım Şartları gövdesi Server TERMS_TR'nin bayt bayt aynısı (kosullar_esitlik);
-# §3 «Oyuncu pazar yeri» · «oyun-içi pazar yeri» Server baytı. Kapanış: Server TERMS_TR §3 «Pazar»a dönerse BAYAT 🔴.
-PAZAR_HUKUKI = {
-    ("src/localization/locales/tr.json", "termsOfUse.sections[2].content"): "Server TERMS_TR §3 hukuki baytı (onay 121); söz kararı Server'da",
-}
+# Blok 480: katalogda tek adlı istisna vardı — Kullanım Şartları §3 «Oyuncu pazar yeri» Server baytı.
+# Blok 485: Server 482 §3 «Pazar» / «bir oyun-içi pazar» (KARAR 78, onay 126) → istisna kapandı; tablo boş kalır,
+# Şartlar Y7'nin tam kapsamında. Yeni istisna gerekçe ve kapanış koşuluyla eklenir.
+PAZAR_HUKUKI = {}
 # ── Y8 ───────────────────────────────────────────────────────────────────────
 EMIR_EN_ADI = re.compile(r"take[\s-]*profit|stop[\s-]*loss|trailing")
 # Sözcük sınırlı: "kâr alır" / "zarar durdurur" çapayı tutmaz (RN Blok 108 mutasyonu M36 yaşadı).
