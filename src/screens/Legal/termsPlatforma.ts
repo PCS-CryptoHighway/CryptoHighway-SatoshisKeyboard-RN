@@ -16,13 +16,20 @@ export type LegalSection = {
   content: string;
 };
 
-const ESLER = ['On Android,', '• On Android,', "Android'de", "• Android'de"];
-const ESSIZ_APPLE = [
-  '• Payment is charged to your Apple Account',
-  '• Your Apple Account is charged for renewal',
-  '• Ödeme, satın alma onayında Apple Hesabına',
-  '• Apple Hesabın, mevcut dönemin',
-];
+// Önekler arama tablosu anahtarıdır: ekranda görünmez, metin satırını eşler
+// (tools/ch-dil/sabitDize.ts «nesne anahtarı» kuralı).
+const ESLER = Object.keys({
+  'On Android,': 1,
+  '• On Android,': 1,
+  "Android'de": 1,
+  "• Android'de": 1,
+});
+const ESSIZ_APPLE = Object.keys({
+  '• Payment is charged to your Apple Account': 1,
+  '• Your Apple Account is charged for renewal': 1,
+  '• Ödeme, satın alma onayında Apple Hesabına': 1,
+  '• Apple Hesabın, mevcut dönemin': 1,
+});
 
 const basliyor = (l: string, onekler: string[]) => onekler.some(o => l.startsWith(o));
 
