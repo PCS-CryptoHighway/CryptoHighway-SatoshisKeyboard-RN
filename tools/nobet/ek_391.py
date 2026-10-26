@@ -171,7 +171,8 @@ KUME_KARARI = {
 BIRIM = kume("sn dk ms Hz pt SA DK SN sa ⓘ A R")
 # TR_SOZ — TR harfi taşımayan Türkçe söz (ekran adı, ay, düğme): ek TR yazım kuralıyla gelir, serbest (121 d).
 TR_SOZ = kume("Ayarlar HAYIR Salonu Ekim Mart Mod Emirler Abonelikler Bildirimler Rehberler Maksimum Merkez Gönder "
-              "Başla Yükle Pazartesi Vadeli KAPAT SAKLA Operasyon Koruyucu KATIL BUL CANLI Cüzdan Çık Aç TEKLİFLER Şirket Boşluk")
+              "Başla Yükle Pazartesi Vadeli KAPAT SAKLA Operasyon Koruyucu KATIL BUL CANLI Cüzdan Çık Aç TEKLİFLER Şirket Boşluk "
+              "Destek")  # Blok 480: «Apple Destek'e» (Server TERMS_TR §7) — Türkçe söz, özel ad içinde kesmeyle
 
 KALIP = re.compile(r"([^\s'’\"«»(){}\[\],;:!?/\\]+)(['’])([a-zçğıöşüâîû]+)", re.I)
 DALGA1 = [

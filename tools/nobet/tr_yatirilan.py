@@ -126,6 +126,11 @@ ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 # RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
 # Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
 PAZAR_ISTISNA = {}
+# Blok 480: katalogda tek adlı istisna — Kullanım Şartları gövdesi Server TERMS_TR'nin bayt bayt aynısı (kosullar_esitlik);
+# §3 «Oyuncu pazar yeri» · «oyun-içi pazar yeri» Server baytı. Kapanış: Server TERMS_TR §3 «Pazar»a dönerse BAYAT 🔴.
+PAZAR_HUKUKI = {
+    ("src/localization/locales/tr.json", "termsOfUse.sections[2].content"): "Server TERMS_TR §3 hukuki baytı (onay 121); söz kararı Server'da",
+}
 # ── Y8 ───────────────────────────────────────────────────────────────────────
 EMIR_EN_ADI = re.compile(r"take[\s-]*profit|stop[\s-]*loss|trailing")
 # Sözcük sınırlı: "kâr alır" / "zarar durdurur" çapayı tutmaz (RN Blok 108 mutasyonu M36 yaşadı).
@@ -386,8 +391,12 @@ def y7(tr, en, trb=None):
     """`trb` = ⓘ TR sayfaları (main gerçek dosyayı verir; öz sınav vermez)."""
     isabet = []
     for (d, y), v in tr.items():
-        if "/icerik-tr/" not in d and PAZAR_TR.search(kucuk(v)):  # ⓘ aşağıda sayfa olarak (istisna sayfa adıyla)
+        if "/icerik-tr/" not in d and PAZAR_TR.search(kucuk(v)) and (d, y) not in PAZAR_HUKUKI:  # ⓘ aşağıda sayfa olarak (istisna sayfa adıyla)
             isabet.append((d, y, "Y7 TR Marketplace / pazar yeri → Pazar (78)"))
+    dosyalar = {d for d, _ in tr}
+    for yer, karar in PAZAR_HUKUKI.items():  # öz sınav başka tablo verir; ölçü yalnız gerçek katalogda
+        if yer[0] in dosyalar and not PAZAR_TR.search(kucuk(tr.get(yer, ""))):
+            isabet.append((*yer, f"Y7 ölü hukuki pazar istisnası — «pazar yeri» yok, satırı sil ({karar})"))
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
@@ -474,7 +483,7 @@ def main():
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr)} TR · {len(en)} EN değeri · {len(kaynak)} kaynak · {len(KONULAR)} bildirim konusu × 4 yüzey · "
-            f"istisna {len(SERMAYE_ISTISNA) + len(TAPE_ISTISNA) + len(KAPAK_ISTISNA) + len(PAZAR_ISTISNA)}")
+            f"istisna {len(SERMAYE_ISTISNA) + len(TAPE_ISTISNA) + len(KAPAK_ISTISNA) + len(PAZAR_ISTISNA) + len(PAZAR_HUKUKI)}")
     if isabet:
         bitir(KIRMIZI, f"tr_yatirilan: {len(isabet)} ihlal (KARAR 59 k · 77 · 78 · 58 c) · {ozet}")
     bitir(YESIL, f"tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · {ozet}")
