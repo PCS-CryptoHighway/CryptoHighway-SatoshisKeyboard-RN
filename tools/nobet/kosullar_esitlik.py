@@ -1,19 +1,24 @@
-"""KOŞULLAR EŞİTLİĞİ — RN Kullanım Şartları = Server /terms (Blok 480, 2026-10-26).
+"""KOŞULLAR EŞİTLİĞİ — RN Kullanım Şartları = Server /terms (Blok 480, 2026-10-26; Blok 485).
 
 Kusur (ölçüldü, RN sk 6aa32bda ↔ Server sk 6b5e1840): `termsOfUse` 10 bölüm,
 Server 15 · TR §2 «borsa ve kripto para ticari deneyimi» (KARAR 95/103) ·
 «(Itemler)» · «oyun içindeki kaldıraçlı borsa» · iletişim e-postası ve adres
 Server'dan farklı · tarih 07.10.2026 ↔ 2026-10-26.
+Blok 485 (Server 482 + 485, sk 55ecf659): Server §4/§5/§6/§7'ye Android eşleri
+ve §6 `androidTitle` geldi; RN Android oyuncusu Apple satırlarını görüyordu.
 
-Sözleşme:
-  K1 · `{en,tr}.json › termsOfUse.sections` = Server `TERMS_EN/TR` bölüm
-       bölüm: başlık `"<numara> <başlık>"`, içerik bayt bayt (`${SABİT}`ler
-       Server değeriyle çözülür). RN Android hattıdır → Server'ın
-       `platform=android` çıktısı (tam metin, §5 Android maddesi dahil);
-       iOS'ta ekran o maddeyi `termsPlatformaGore` kuralıyla düşer
-       (`src/screens/Legal/termsPlatforma.ts`).
+Sözleşme (tek kaynak Server baytı — AI Agents [990–1020 sn] «one source of truth … from any platform»):
+  K1 · `{en,tr}.json › termsOfUse.sections` = Server `TERMS_EN/TR` KAYNAĞI bölüm
+       bölüm: başlık `"<numara> <başlık>"`, `androidTitle` `"<numara> <androidTitle>"`
+       (yalnız Server'da varsa), içerik bayt bayt (`${SABİT}`ler çözülür) —
+       Apple satırları ve Android eşleri birlikte.
   K2 · `screenTitle` = Server `headerTitle` · `lastUpdated` = Server
        `lastUpdatedLabel` (`LAST_UPDATED` çözülmüş).
+  K3 · ÇIKTI: ekranın seçicisi (`src/screens/Legal/termsPlatforma.ts`, TypeScript
+       derleyicisiyle koşulur) `android` için Server `/terms?platform=android`,
+       `ios` için Server varsayılan çıktısını verir. Server kuralı kaynaktan
+       okunur: `esler(TERMS_X, '<önek>')` önekleri (eşin Apple satırı hemen üstü)
+       + `essizler(TERMS_X, [...])` Apple maddeleri (Android'de eşsiz düşer).
   Yön tek: RN kopyası Server'a uyar. Server okunamazsa ⚪ (temiz DEĞİL).
 
 Server kökü `kardes_kaynak("Server")` (`SK_AYNA_SERVER=../Server-…`), ref'ten okunur.
@@ -35,18 +40,79 @@ def sabitler(ts):
 
 
 def sunucu_terms(ts, dil):
+    """Server TERMS_<DİL> kaynağı → [{title, androidTitle?, content}] (RN biçimi)."""
     m = re.search(rf"export const TERMS_{dil.upper()}: Section\[\] = \[(.*?)\n\];", ts, re.S)
     if not m:
         raise ValueError(f"TERMS_{dil.upper()} bulunamadı")
     s = sabitler(ts)
     out = []
-    for num, baslik, govde in re.findall(
-        r"number: '([^']*)',\s*title: '([^']*)',\s*content: `(.*?)`,\s*\}", m.group(1), re.S
+    for num, baslik, abaslik, govde in re.findall(
+        r"number: '([^']*)',\s*title: '([^']*)',(?:\s*androidTitle: '([^']*)',)?\s*content: `(.*?)`,\s*\}",
+        m.group(1), re.S,
     ):
-        out.append((f"{num} {baslik}", re.sub(r"\$\{([A-Z_]+)\}", lambda x: s[x.group(1)], govde)))
+        b = {"title": f"{num} {baslik}"}
+        if abaslik:
+            b["androidTitle"] = f"{num} {abaslik}"
+        b["content"] = re.sub(r"\$\{([A-Z_]+)\}", lambda x: s[x.group(1)], govde)
+        out.append(b)
     if not out:
         raise ValueError(f"TERMS_{dil.upper()} ayrıştırılamadı")
     return out
+
+
+def sunucu_kurali(ts, dil):
+    """Server `TERMS_ANDROID_ESLERI` girdileri: eş önekleri + eşsiz Apple maddesi önekleri."""
+    d = dil.upper()
+    esler = re.findall(rf"\.\.\.esler\(TERMS_{d}, ('[^']*'|\"[^\"]*\")\)", ts)
+    essiz = re.search(rf"\.\.\.essizler\(TERMS_{d}, \[(.*?)\]\)", ts, re.S)
+    if not esler or not essiz:
+        raise ValueError(f"TERMS_ANDROID_ESLERI {dil} ayrıştırılamadı")
+    dize = lambda x: x[1:-1]
+    return [dize(e) for e in esler], [dize(e) for e in re.findall(r"'[^']*'|\"[^\"]*\"", essiz.group(1))]
+
+
+def sunucu_cikti(kaynak, kural, android):
+    """Server `termsPlatformaGore` (tam satır eşitliği, bölümler arası tek küme)."""
+    esler, essiz = kural
+    apple, eslik = set(), set()
+    for b in kaynak:
+        st = b["content"].split("\n")
+        for i, l in enumerate(st):
+            if any(l.startswith(o) for o in esler):
+                if i == 0:
+                    raise ValueError(f"{b['title']} Android eşinin üstünde Apple satırı yok")
+                apple.add(st[i - 1])
+                eslik.add(l)
+            if any(l.startswith(o) for o in essiz):
+                apple.add(l)
+    for o in essiz:
+        if not any(l.startswith(o) for b in kaynak for l in b["content"].split("\n")):
+            raise ValueError(f"§5 eşsiz Apple maddesi bulunamadı ({o})")
+    dusen = apple if android else eslik
+    return [{"title": b["androidTitle"] if android and b.get("androidTitle") else b["title"],
+             "content": "\n".join(l for l in b["content"].split("\n") if l not in dusen)} for b in kaynak]
+
+
+SECICI = r"""
+const ts = require('typescript'); const fs = require('fs'); const path = require('path');
+const kok = process.argv[1];
+const kod = ts.transpileModule(fs.readFileSync(path.join(kok, 'src/screens/Legal/termsPlatforma.ts'), 'utf8'),
+  { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
+const m = { exports: {} }; new Function('module', 'exports', 'require', kod)(m, m.exports, require);
+const out = {};
+for (const dil of ['en', 'tr']) {
+  const s = JSON.parse(fs.readFileSync(path.join(kok, `src/localization/locales/${dil}.json`), 'utf8')).termsOfUse.sections;
+  out[dil] = { android: m.exports.termsPlatforma(s, 'android'), ios: m.exports.termsPlatforma(s, 'ios') };
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def rn_cikti():
+    r = subprocess.run(["node", "-e", SECICI, KOK], capture_output=True, text=True, cwd=KOK)
+    if r.returncode != 0:
+        raise ValueError(f"termsPlatforma koşulamadı: {r.stderr.strip()[:200]}")
+    return json.loads(r.stdout)
 
 
 def sunucu_etiket(ts):
@@ -69,31 +135,41 @@ def main():
     ts = r.stdout
     try:
         etiket = sunucu_etiket(ts)
-        cift = {}
+        cift, cikti = {}, {}
         for dil in ("en", "tr"):
             with open(os.path.join(KOK, f"src/localization/locales/{dil}.json"), encoding="utf-8") as f:
                 rn = json.load(f)["termsOfUse"]
-            cift[dil] = (sunucu_terms(ts, dil), rn)
-    except (ValueError, KeyError, OSError) as e:
+            kaynak = sunucu_terms(ts, dil)
+            kural = sunucu_kurali(ts, dil)
+            cift[dil] = (kaynak, rn)
+            cikti[dil] = {"android": sunucu_cikti(kaynak, kural, True), "ios": sunucu_cikti(kaynak, kural, False)}
+        rn_sec = rn_cikti()
+    except (ValueError, KeyError, OSError, json.JSONDecodeError) as e:
         bitir(OLCULEMEDI, f"kosullar_esitlik: ayrıştırılamadı ({e})")
 
     ihlal = []
     for dil, (srv, rn) in cift.items():
         if (rn.get("screenTitle"), rn.get("lastUpdated")) != etiket[dil]:
-            ihlal.append(f"{dil} etiket ≠ Server /terms")
+            ihlal.append(f"{dil} etiket {(rn.get('screenTitle'), rn.get('lastUpdated'))} ≠ Server /terms {etiket[dil]}")
         bol = rn.get("sections") or []
         if len(bol) != len(srv):
             ihlal.append(f"{dil} bölüm sayısı RN {len(bol)} ≠ Server {len(srv)}")
-        for i, ((st, sc), b) in enumerate(zip(srv, bol)):
-            if b.get("title") != st:
-                ihlal.append(f"{dil} sections[{i}].title ≠ Server")
-            if b.get("content") != sc:
-                ihlal.append(f"{dil} sections[{i}].content ≠ Server ({st.split(' ')[0]})")
+        for i, (sb, b) in enumerate(zip(srv, bol)):
+            for alan in ("title", "androidTitle", "content"):
+                if b.get(alan) != sb.get(alan):
+                    ihlal.append(f"{dil} sections[{i}].{alan} ≠ Server kaynağı ({sb['title'].split(' ')[0]})")
+        for plat in ("android", "ios"):
+            beklenen, gercek = cikti[dil][plat], rn_sec[dil][plat]
+            if len(beklenen) != len(gercek):
+                ihlal.append(f"{dil} {plat} çıktısı bölüm sayısı RN {len(gercek)} ≠ Server {len(beklenen)}")
+            for sb, b in zip(beklenen, gercek):
+                if (b.get("title"), b.get("content")) != (sb["title"], sb["content"]):
+                    ihlal.append(f"{dil} {plat} çıktısı {sb['title'].split(' ')[0]} ≠ Server /terms{'?platform=android' if plat == 'android' else ''}")
     if ihlal:
         print("\n".join("   · " + x for x in ihlal))
         bitir(KIRMIZI, f"kosullar_esitlik: {len(ihlal)} ihlal (termsOfUse ≠ Server /terms)")
     n = {d: len(v[0]) for d, v in cift.items()}
-    bitir(YESIL, f"kosullar_esitlik: termsOfUse = Server /terms (EN {n['en']} · TR {n['tr']} bölüm, android tam metin) · {os.path.basename(k['kok'])}@{k['ref']}")
+    bitir(YESIL, f"kosullar_esitlik: termsOfUse = Server /terms kaynağı (EN {n['en']} · TR {n['tr']} bölüm) · android/ios çıktısı = Server · {os.path.basename(k['kok'])}@{k['ref']}")
 
 
 if __name__ == "__main__":
