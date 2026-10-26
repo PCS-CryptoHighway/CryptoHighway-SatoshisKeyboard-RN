@@ -37,6 +37,7 @@ NOBETLER=(
   "tools/nobet/esya_rn.py"
   "tools/nobet/kaldirac_soz.py"
   "tools/nobet/canli_dil.py"
+  "tools/nobet/kosullar_esitlik.py"
   "tools/nobet/yol_paritesi.py"
   "tools/nobet/i18n_parite.py"
   "tools/nobet/sk_kabuk_sozlesme.py"
