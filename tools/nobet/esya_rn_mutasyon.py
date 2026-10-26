@@ -69,7 +69,8 @@ M = [
      "Sistem, Pazar, İşlem", "Sistem, Pazar, Trade"),
     ("M39 ayna trade istisnası bayat (Server çekmece indi, liste kalmış)", "src/sk/kabuk/dil/tr.json",
      "PİYASA · TRADE", "PİYASA · İŞLEM"),
-    ("M40 hukuki trade istisnası bayat", LO, "(Real World Trading)", "(Real World)"),
+    ("M40 Koşullar §8 «(Real World Trading)»a döner (hukuki istisna kapandı, RN 477)", LO,
+     "(gerçek dünya işlemi)", "(Real World Trading)"),
     # Blok 272 eki 3 · onay 16 D-1/D-2 (orkestra KARARI)
     ("M42 TR CPC döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz CPC yok\""),
     ("M43 EN CPC döner (defter dışı yaprak)", "src/localization/locales/en.json", "\"No items yet\"", "\"No CPC yet\""),

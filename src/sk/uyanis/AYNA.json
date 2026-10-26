@@ -5,13 +5,13 @@
     "IOS/Localization/en.lproj/SKUyanis.stringsdict": "7626fcfb80f8989f227fb7e7ab6c5fe85240fc3437587fdad385ae3598d1c011",
     "IOS/Localization/tr.lproj/SKUyanis.strings": "0496bd517345dae0ea46ef682ee2585e0d3b9eb00085eca60baca6325dd491f9",
     "IOS/Localization/tr.lproj/SKUyanis.stringsdict": "5407ff41f1c308b80ff260b4d1eac2e7daf84798768366022e8b4757100454a9",
-    "Server/src/features/app/disclaimer.config.ts": "eda75f835a9f73424a54230554c6512c4d140bb841d803e1a0403c58d1b6a3b9",
+    "Server/src/features/app/disclaimer.config.ts": "489a1c47c790402696985e6a7e8ec6d59ab82d8a0dadcbeec52cd2706a2b6dba",
     "IOS/SK/KaynakIzi/SKKaynakIziSayfalari.swift": "4f958c4da8073cf6327039c4d4f8f90e36d88f90ff28d3ce201dd9e83d765999"
   },
   "ciktilar": {
     "dil/en.json": "0019fba4640f842939ad4b795618bedae6156acf11b1c92cbd0726620f420f44",
     "dil/tr.json": "0ac6d7b5063bfeeb374b4d8a70a15350125abab9c76272726fec2d92df25ae27",
-    "yasal/disclaimer.ayna.json": "2acf05ba44333340addfe79031ce32d92e8c77d62fb21907c65917eea6bdbdbc",
+    "yasal/disclaimer.ayna.json": "7440dd02c26b6950d75612c88d90b20a3c7ac31b87ca14329a92a07c916f9d53",
     "iz/sayfalar.json": "50a8e68a753705328b37ee371756ac78b043c8eb85c8d9229c7bf7a7962bf5d5"
   }
 }

@@ -174,7 +174,8 @@ _AN = "src/sk/ekranlar/ayarlar/dil/android.json"
 # Birleşim 1022: iOS 71c8b062 kabuk aynası sk.bolum.market.trade · sk.cekmece.trade «İŞLEM» yazıyor → iki satır kapandı.
 # RN 379: terminal ⓘ aynası Server aa597097 → costs.nasil[4] «Yeni oyuncuları…» (trade söz yok) → son satır kapandı.
 AYNA_TRADE = set()
-HUKUKI_TRADE = {(_TR, "termsOfUse.sections[4].content")}
+# RN 477 (Server 476 aynası · onay 121 E2/B15): Koşullar §8 «(gerçek dünya işlemi)» → hukuki trade istisnası kapandı.
+HUKUKI_TRADE = set()
 # Denetim 270 §B (b) "kalır": aynı cümlede klavye tuşları (1, 2, 3 = tuş) ve yuva düğmeleri (button = düğme) — iki rol, iki söz.
 # RN 471 (Server 466 aynası, KARAR 134 j · onay 116 #13): prototip «Yuva düğmeleri.» — tuş sözü kalktı → istisna kapandı.
 TUS_IZIN = set()

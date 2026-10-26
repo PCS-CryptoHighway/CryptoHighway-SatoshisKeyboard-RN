@@ -1,5 +1,11 @@
 # DURUM — RN (2.0 hattı)
 
+## 2026-10-26 · Blok 477 · Server 476 hukuki söz aynası (onay 121 B12 · B13 · B15) · dal `sk-rn-ayna-477`, worktree `../RN-ayna-477`, taban **1da18df7** (`origin/sk`) · Server sk **6b5e1840** · iOS kaynağı `sk-ios-ayna-477` 4126c5b4 · Opus 5.5 · High · orkestra local_0aa15dd8
+
+- `disclaimer.ayna.json` + `AYNA.json` `SK_AYNA_SERVER=../Server-sk-476n SK_IOS_KOK=../IOS-ayna-477 node tools/sk-uyanis/ayna.mjs` ile yeniden üretildi (önce `--dogrula` 🔴 2 dosya → 🟢 5 dosya). TR gövde «Gerçek işlem, transfer» (B12) · «gerçek dünya işlem sonucu» (B13); 473'ün `android` varyantı korundu (o da Server `platformaGore` çıktısı, aynı iki söz). EN değişmedi.
+- `tr.json` `termsOfUse.sections[4].content` §8 «(Real World Trading)» → «(gerçek dünya işlemi)» (B15/E2). Satırın kalanı Server TERMS_TR §8 cümlesinden farklı kuruluşta (yalnız E2 baytı alındı; tam eşitleme orkestra kararı).
+- `esya_rn.py` `HUKUKI_TRADE` boşaldı (hukuki trade istisnası kapandı); M40 yeni yönde («(Real World Trading)»a dönüş 🔴) → öldü. Mutasyon **154/156**, geçersiz 2 (M39 «PİYASA · TRADE» · M44 «items coming from the server:» çapaları tabanda zaten yok — bu blokla ilgisiz, açık borç).
+
 ## 2026-10-26 · Blok 473 · feragat platforma göre (onay 117 Y-2) · dal `sk-rn-feragat-473`, worktree `../RN-rn-473`, taban **024d0927** (`origin/sk`) · Opus 5.5 · High · orkestra local_0aa15dd8 · **`sk`ye BİRLEŞMEDİ**
 - **İstek:** `yasalUyariOku` → `guvenliGet('/app-disclaimer', yasalUyariSorgusu())`; sorgu yalnız `Platform.OS === 'android'` iken `{ platform: 'android' }` (Server `istemciPlatformu`), iOS'ta YOK → Apple-only varsayılan. `UrlParams.platform` eklendi.
 - **Offline yedek:** `disclaimer.ayna.json` kök `en`/`tr` Apple-only (değişmedi) + `android.{en,tr}.firstLaunch.body` = Server sk 72e1835b `platformaGore(…, 'android')` çıktısı (onaylı D-2 baytı, yeni TR baytı 0). Üretim: `SK_AYNA_SERVER=../Server-sk-448n SK_IOS_KOK=../IOS-hukuk-448 node tools/sk-uyanis/ayna.mjs`; `AYNA.json`da yalnız feragat çıktı sha'sı değişti. Üreteç 🔴 verir: Apple gövdesinde Google Play · D-2 tek değil · `platformaGore` gövde dışını değiştirirse. Yalnız gövde tutulur — tam kopya `sanal_dolar` ayna P1X'i 8 → 12 yapıyordu (ölçüldü, düzeltildi). `YEDEK` platformu erişimde okur (iki varyant önceden hesaplı, kimlik sabit).

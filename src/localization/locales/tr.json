@@ -1314,7 +1314,7 @@
       },
       {
         "title": "5. KULLANICI HESABI VE YASAKLI FAALİYETLER",
-        "content": "A. Hesap Güvenliği\nKullanıcı, hesap bilgilerinin güvenliğinden ve hesabı üzerinden gerçekleşen tüm işlemlerden bizzat sorumludur.\n\nB. Yasaklı Eylemler\nAşağıdaki eylemlerin tespiti halinde hesap kalıcı olarak kapatılabilir:\n• Uygulama açıkları, hile (cheat), bot veya otomasyon yazılımları kullanarak haksız kazanç sağlamak.\n• Uygulama içi sanal birimleri (Gold/sanal $) gerçek para karşılığında üçüncü şahıslara satmaya çalışmak (Real World Trading).\n• Sistemi manipüle ederek oyun verilerini değiştirmeye çalışmak."
+        "content": "A. Hesap Güvenliği\nKullanıcı, hesap bilgilerinin güvenliğinden ve hesabı üzerinden gerçekleşen tüm işlemlerden bizzat sorumludur.\n\nB. Yasaklı Eylemler\nAşağıdaki eylemlerin tespiti halinde hesap kalıcı olarak kapatılabilir:\n• Uygulama açıkları, hile (cheat), bot veya otomasyon yazılımları kullanarak haksız kazanç sağlamak.\n• Uygulama içi sanal birimleri (Gold/sanal $) gerçek para karşılığında üçüncü şahıslara satmaya çalışmak (gerçek dünya işlemi).\n• Sistemi manipüle ederek oyun verilerini değiştirmeye çalışmak."
       },
       {
         "title": "6. GARANTİDEN FERAGAT VE SORUMLULUK SINIRI",
