@@ -153,8 +153,12 @@ MODUL_ADI = {(_TR, "item.title"), (_TR, "terminal.modules.item")}
 AYNA_ITEM = set()
 # Blok 320 (KARAR 110 b · 94): rehber `lfa.tut.rates.{normal,paragon,ancient,primal}.t` düşüş satırında item → eşya
 # (Denetim 316 §B (b) bayt bayt, `dil-ustune`) → ayna istisnasından çıktı.
-HUKUKI_ITEM = {(_TR, "termsOfUse.sections[1].content")}
-HUKUKI_OGE = {(_TR, "termsOfUse.sections[1].content")}  # onay 19 D-1 ğ deseni hukuki metne değdi; karar Reader
+# Blok 480: termsOfUse Server TERMS_TR'ye bayt bayt eşitlendi (kosullar_esitlik) → «(Itemler)» kalktı, iki istisna kapandı.
+HUKUKI_ITEM = set()
+HUKUKI_OGE = set()
+# Blok 480: Server TERMS_TR §4 «SANAL ÜRÜNLER VE UYGULAMA-İÇİ SATIN ALMALAR» · «Sanal ürünlerin» — Server baytı (IAP malı rolü,
+# Apple «virtual goods»); RN kopyası Server'a uyar. KARAR 94 ile ad sorusu orkestrada; söz kalkarsa BAYAT 🔴.
+HUKUKI_URUN = {(_TR, "termsOfUse.sections[3].title"), (_TR, "termsOfUse.sections[3].content")}
 NOT_ITEM = {(_CH, "kaynak")}  # dosyanın köken notu (editör sözü, oyuncuya çizilmez; denetim §A-1 Server ikizi)
 TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi (denetim §B "kalır")
     (_TR, "errors.sk.notTransferable"),
@@ -163,6 +167,8 @@ TAKAS_IZIN = {  # barter · "takas edilemez" üçlüsü · mecaz/yuva değişimi
     ("src/sk/bilgi/icerik-tr/inventory.icerik.tr.json", "sayfalar.inventory.nft.nasil[0]"),
     ("src/sk/bilgi/icerik-tr/trial.icerik.tr.json", "sayfalar.trial.unlock.nasil[1]"),
     (_REH, "lfa.tut.virtual.p1x.d"),
+    (_TR, "termsOfUse.sections[3].content"),  # Blok 480 Server TERMS_TR §4 «satılamaz veya takas edilemez» (barter)
+    (_TR, "termsOfUse.sections[7].content"),  # Blok 480 Server TERMS_TR §8 «satmaya veya takas etmeye çalışmak» (barter)
 }
 # KARAR 103 (e): mecaz ("okunurluk takas edilmez") ve yuva değişimi ("takas için") izinden çıktı; magaza `subs.p1xRule`
 # trade rolü → «el değiştirir» (iOS 244 sözü, `dil-ustune` üstüne yazma) → ayna istisnası kapandı.
@@ -219,7 +225,7 @@ for (c, k), v in sorted(tablo.items()):
     if h:
         kirmizi.append(f"E1 {c}: {k} \"nesne\" «{h[0]}» (KARAR 94 → eşya)")
     h = bul(URUN, v)
-    if h and not (c == _TR and k.startswith("iap.")):
+    if h and not (c == _TR and k.startswith("iap.")) and (c, k) not in HUKUKI_URUN:
         kirmizi.append(f"E1 {c}: {k} \"ürün\" «{h[0]}» (KARAR 94 → eşya; yalnız iap.* mağaza malı)")
     h = bul(TAKAS, v)
     if h and (c, k) not in TAKAS_IZIN | AYNA_TAKAS:
@@ -234,7 +240,7 @@ for (c, k), v in sorted(tablo.items()):
         if h and not (desen is BID and (c, k) in BID_IZIN) and not (desen is OGE and (c, k) in HUKUKI_OGE):
             kirmizi.append(f"E5 {c}: {k} \"{ad}\" «{h[0]}» ({ne})")
 for ist, desen, ad in ((AYNA_ITEM, ITEM, "ayna item"), (HUKUKI_ITEM, ITEM, "hukuki item"),
-                       (NOT_ITEM, ITEM, "köken notu"), (HUKUKI_OGE, OGE, "hukuki öğe"),
+                       (NOT_ITEM, ITEM, "köken notu"), (HUKUKI_OGE, OGE, "hukuki öğe"), (HUKUKI_URUN, URUN, "hukuki ürün"),
                        (TAKAS_IZIN, TAKAS, "takas izni"), (AYNA_TAKAS, TAKAS, "ayna takas"),
                        (AYNA_TRADE, TRADE, "ayna trade (Server L3)"), (HUKUKI_TRADE, TRADE, "hukuki trade"),
                        (BID_IZIN, BID, "Bid/Ask etiketi"), (TUS_IZIN, TUS, "tuş + düğme (Denetim 270 §B kalır)")):
@@ -504,8 +510,8 @@ GERCEKLES_IZIN = {
     (_TR, "lastTransaction.timeTypeDesc.limit"): "emir dolumu rolü (fill/execute; iOS trade.locked.limitOnBuy «gerçekleşir»)",
     (_TR, "lastTransaction.timeTypeDesc.market"): "emir dolumu rolü (fill/execute)",
     (_TR, "lastTransaction.timeStatusDesc.filled"): "emir dolumu rolü (filled; iOS market.filledAt «gerçekleşti»)",
-    (_TR, "termsOfUse.sections[4].content"): "hukuki metin (Reader)",
-    (_TR, "termsOfUse.sections[6].content"): "hukuki metin (Reader)",
+    # Blok 480: termsOfUse Server TERMS_TR'ye eşitlendi → eski [4]/[6] istisnaları kapandı.
+    (_TR, "termsOfUse.sections[2].content"): "Server TERMS_TR §3 pazar yeri baytı «sonuçlanma … gerçekleşir» (onay 121), rol «yer almak»",
     # RN 364: manip.board.nedir · nasil[1] · prototip Server 215ac54a aynasında «sonuçlanmış» — istisna kapandı (E8 bayat yakaladı).
 }
 # Onay 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15): defter 334 boşaldı, onaylı metin burada bayt bayt çivili (onay 43 kalıbı).

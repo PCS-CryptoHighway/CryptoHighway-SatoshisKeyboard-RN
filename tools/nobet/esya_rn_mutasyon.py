@@ -91,7 +91,8 @@ M = [
     ("M54 realize düğmesi Realize Et olur (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Tümünü Realize Et\""),
     # Blok 272 eki 5 · onay 19 D-1 (öğe ğ yazımı) — defter yeniden doldu: satır çapaları description3'e
     ("M56 ğ'li öğe döner (kenar çubuğu envanter)", LO, "\"items\": \"Eşyalar\",\n        \"nfts\"", "\"items\": \"Öğeler\",\n        \"nfts\""),
-    ("M57 hukuki öğe istisnası bayat", LO, "oyun içi öğeler", "oyun içi eşyalar"),
+    # Blok 480: hukuki öğe istisnası kapandı (Şartlar Server'a eşit); M57 yeni hukuki ürün istisnasının bayatlığını sınar.
+    ("M57 hukuki ürün istisnası bayat (Server §4 başlığı değişir)", LO, "\"4. SANAL ÜRÜNLER VE UYGULAMA-İÇİ SATIN ALMALAR\"", "\"4. SANAL EŞYALAR VE UYGULAMA-İÇİ SATIN ALMALAR\""),
     # Onay 22: defter yine boş → M58/M59 boş-defter kuralına (E4: defter ⊆ BEKLENEN kümeleri)
     ("M58 onaylı satır deftere geri girer (description3)", "tools/i18n/onaysiz_tr.txt", "# Defter 0 satır.\n",
      "# Defter 0 satır.\nonboarding.description3\t\"Mini oyunları keşfet, nadir eşyalar topla ve sanal portföyünü tek bir yerde büyüt.\"\n"),
