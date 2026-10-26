@@ -19,7 +19,7 @@ describe.each(Object.entries(diller))('termsOfUse %s', (_dil, kaynak) => {
   it('Android: tam metin, Google Play maddesi bir kez', () => {
     const a = termsPlatforma(bolumler, 'android');
     expect(a).toEqual(bolumler);
-    expect(metin(a).match(/Google Play/g)).toHaveLength(1);
+    expect(metin(a).split('\n').filter(l => /Google Play/.test(l))).toHaveLength(1);
   });
 
   it('iOS: Google Play / Android 0, gerisi aynen', () => {

@@ -75,6 +75,8 @@ const TermsOfUseScreen: React.FC<Props> = ({ navigation }) => {
         data={sections}
         keyExtractor={(item, index) => `${item.title}-${index}`}
         renderItem={renderItem}
+        // Blok 480: 15 bölümlük hukuki metin bütünüyle çizilir (Server /terms ile aynı belge).
+        initialNumToRender={sections.length}
         ListHeaderComponent={renderHeader()}
         contentContainerStyle={[
           styles.listContent,

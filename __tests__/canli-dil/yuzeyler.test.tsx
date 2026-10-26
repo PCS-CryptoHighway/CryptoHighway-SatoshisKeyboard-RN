@@ -82,17 +82,17 @@ describe.each(['en', 'tr'] as const)('canlı dil yüzeyleri · %s', dil => {
     expect(m.filter(s => YASAK.test(s))).toEqual([]);
     const hepsi = m.join('\n');
     if (dil === 'en') {
-      expect(m).toContain('4. IN-GAME EXCHANGE AND FINANCIAL DISCLAIMERS');
-      expect(hepsi).toContain('on live market data with virtual money (Live Data · Virtual $)');
-      expect(m).toContain('Last Updated: 07.10.2026');
-      // Server tur 8: sanal $ asla satılmaz; ücretsiz kaynaklar tek tek (Şartlar §2).
-      expect(hepsi).toContain('virtual dollars (virtual $) and Gold. Virtual $ is the primary in-game currency. It is never sold');
+      expect(m).toContain('3. SERVICE DESCRIPTION (LIVE DATA · VIRTUAL $)');
+      expect(hepsi).toContain('Live data, virtual money. All trading mechanics inside the App are virtual.');
+      expect(m).toContain('Last Updated: 2026-10-26');
+      // Blok 480: metin Server TERMS_EN/TR'nin aynısı (kosullar_esitlik); sanal $ asla satılmaz (Şartlar §3).
+      expect(hepsi).toContain('virtual dollars (virtual $) and Gold, together with virtual items. Virtual $ is the primary in-game currency. It is never sold');
       expect(hepsi).not.toMatch(/acquire them via in-app purchases|\\"USD\\"/);
     } else {
-      expect(m).toContain('4. OYUN İÇİ BORSA VE FİNANSAL UYARILAR');
-      expect(hepsi).toContain('canlı piyasa verisiyle ve sanal parayla (Canlı veri · Sanal $)');
-      expect(m).toContain('Son Güncelleme: 07.10.2026');
-      expect(hepsi).toContain('sanal dolar (sanal $) ve Gold. Sanal $ birincil oyun-içi para birimidir. Asla satılmaz');
+      expect(m).toContain('3. HİZMETİN TANIMI (CANLI VERİ · SANAL $)');
+      expect(hepsi).toContain('Canlı veri, sanal para. Uygulama içindeki tüm işlem mekanikleri sanaldır.');
+      expect(m).toContain('Son Güncelleme: 2026-10-26');
+      expect(hepsi).toContain('sanal dolar (sanal $) ve Gold oyun-içi birimleriyle birlikte sanal eşyalar kullanır. Sanal $ birincil oyun-içi para birimidir. Asla satılmaz');
       expect(hepsi).not.toMatch(/satın alma yoluyla edinebilirler/);
     }
     act(() => r.unmount());
