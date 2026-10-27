@@ -266,11 +266,11 @@ describe('C3 404 satırı', () => {
     expect(var_(r, 'deneme-kusan')).toBe(false);
   });
   it('C3 ret 409 → sunucunun satırı; ağ yok → ağ satırı', async () => {
-    post.mockResolvedValueOnce({ error: { status: 409, code: 'TRIAL_ENDED', message: 'This trial keyboard has gone back to the forge' } });
+    post.mockResolvedValueOnce({ error: { status: 409, code: 'TRIAL_ENDED', message: 'This trial keyboard has gone back to the Quantum Reforge' } });
     iki('G2 dakika 10');
     let r = ciz();
     await bas(r, 'deneme-kusan');
-    expect(yazi(r)).toContain('This trial keyboard has gone back to the forge');
+    expect(yazi(r)).toContain('This trial keyboard has gone back to the Quantum Reforge');
     act(() => r.unmount());
     useDenemeToreni.getState().sifirla();
     post.mockResolvedValueOnce({ error: { message: 'Network error' } });

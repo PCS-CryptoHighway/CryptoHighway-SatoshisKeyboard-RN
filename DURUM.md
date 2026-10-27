@@ -1,3 +1,7 @@
+## 2026-10-27 · RN Blok 494 — KARAR 57 f: TRIAL_ENDED fikstürü «Quantum Reforge» (Server 493 aynası, iOS probe eşi) · dal `RN-reforge-494`, taban **4f550b52** · **push yok (onay 147 bekliyor)**
+
+- `src/sk/deneme/__tests__/toren.test.tsx:269,273` «gone back to the forge» → «gone back to the Quantum Reforge». Ürün kodu değişmedi. jest `--no-cache` toren **14 ✓ · 3 atlandı** (atlananlar tabanda da). RN `src` «Quantum Forge»/REFINEMENT_COST ayrıştırması 0 → ayna yok.
+
 ## 2026-10-27 · RN Blok 491 — KUYRUK (27): ⓘ EN «marketplace» → Marketplace (Server aynası) + Y7 `/icerik/` dışlaması kapandı · dal `sk-rn-info-pazar-491`, taban **ee8ecda9**, Server `sk-server-info-pazar-491` · iOS `sk-ios-info-pazar-491` · **onay 144 ✅ (DÜZELT 0) · `sk`ye ff indi** (Server sk e4628115 · iOS sk 725f2379 üstüne)
 
 - `bilgi-ayna.mjs --ios ../IOS-info-pazar-491 --server ../Server-info-pazar-491`: craft + transparency EN 2 bayt + AYNA.json; TR 0. `tr_yatirilan` Y7 EN küçük marketplace artık ⓘ aynasını da tarar (Server P4 kuralı aldı); mutasyon 56/56 (M49/M50 ⓘ geri → 🔴).
