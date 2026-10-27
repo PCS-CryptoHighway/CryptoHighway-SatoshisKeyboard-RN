@@ -122,7 +122,9 @@ TAPE_ISTISNA = {
 # ── Y6 · Y7 ─────────────────────────────────────────────────────────────────
 STAKE_EN = re.compile(r"\bstak(?:e|es|ed)\b", re.I)
 STAKE_YANLIS = re.compile(r"miktar|bahis|ayrılan")
-STAKE_CIFT_EN_AZ = 4  # 2026-10-08: lonca clash.match.stake + uyanış arcade giriş/iade/void
+# RN Blok 490: tavan bugünkü çifte çivili (ölçüm 2026-10-27: 10). 4 iken bir stake satırı «wager»a dönünce
+# vakum yeşil kalıyordu (M23 kaçtı). Çift eklenirse sayı yükseltilir; düşerse 🔴 (silerek yeşil olunmaz).
+STAKE_CIFT_EN_AZ = 10  # 2026-10-08: 4 (lonca clash.match.stake + uyanış arcade giriş/iade/void)
 PAZAR_TR = re.compile(r"market\s*place|pazar\s*yer|oyuncu\s+pazar")
 PAZAR_EN_YAZIM = re.compile(r"MarketPlace|[Pp]layer\s+[Mm]arketplace")
 PAZAR_LITERAL = re.compile(r"oyuncu\s+pazar|pazar\s*yer|player\s+marketplace")
