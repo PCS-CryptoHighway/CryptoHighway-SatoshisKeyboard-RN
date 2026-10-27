@@ -26,7 +26,7 @@ import { SkAksiyonTusu, SkRozet, SkYuzeyDurumu, SkYuzeyEtiketi, SkYuzeyKarti } f
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { rdl } from '../../../kabuk/tema';
 import { fx } from '../../../fx/fx';
-import { carpanMetni, fiyatDolar, kaldiracMetni, sayiMetni, seciliParaDili } from '../../../sayi/sayi';
+import { carpanMetni, fiyatDolar, kaldiracMetni, oranMetni, sayiMetni, seciliParaDili } from '../../../sayi/sayi';
 import { yasYazisi } from '../../../terminal/grafik/cevrimdisi';
 import { cogulTf, t, tf } from '../dil';
 import { para, pnl, pnlRolu } from '../bicim';
@@ -36,12 +36,8 @@ import { GeriSayim } from '../bilesen';
 import type { KalipBaglami } from './kayit';
 
 const tam = (n: number) => sayiMetni(n, seciliParaDili(), { min: 0, max: 0 });
-/** Risk yüzdesi — EN "2%" · TR "%2" (KARAR 52). */
-const yuzde = (r: number) => {
-  const dil = seciliParaDili();
-  const g = sayiMetni(r, dil, { min: 0, max: 1 });
-  return dil === 'tr' ? `%${g}` : `${g}%`;
-};
+/** Risk yüzdesi — EN "2%" · TR "%2" (KARAR 52; tek kapı `oranMetni`, sondaki sıfır düşer). */
+const yuzde = (r: number) => oranMetni(r, seciliParaDili(), 1);
 const fiyat = (f: number) => fiyatDolar(f, seciliParaDili());
 
 const yonMetni = (y: SinyalYonu) => t(y === 'LONG' ? 'sk.terminal.long' : 'sk.terminal.short');

@@ -33,6 +33,7 @@ import type { SkYol } from '../../kabuk/sozlesme';
 import { skDunyayaGec } from '../../ekran/gezinme';
 import { seciliParaDili, sayiMetni } from '../../sayi/sayi';
 import { SifirYasasi } from '../../sifir/sifir';
+import { buyukHarf } from '../../harf/harf';
 import { useTmeEvi } from '../salon/durum';
 import { floor1, sayiGosterilir, tamMi } from '../aktivite/trueMind';
 import { t } from './dil';
@@ -111,7 +112,7 @@ export const TrainKoku: React.FC<{ altPay: number }> = ({ altPay }) => {
         <SkYuzeyKarti
           testID="train-truemind"
                     bilgi="train.truemind"
-          rozet={<SkRozet metin={tme.data.league.name.toLocaleUpperCase('en')} rol={tme.data.league.slipping ? 'amber' : 'soluk'} bicim="ciplak" />}
+          rozet={<SkRozet metin={buyukHarf(tme.data.league.name, 'kod')} rol={tme.data.league.slipping ? 'amber' : 'soluk'} bicim="ciplak" />}
         >
           <View style={styles.satir}>
             <SkYuzeyDegeri metin={floor1(tme.data.state.mindScore)} />

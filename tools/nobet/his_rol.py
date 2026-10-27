@@ -157,6 +157,8 @@ ONAYLI = {
     "src/sk/ekranlar/ilerleme/StreakHubEkrani.tsx": 1,  # seri nabzı (StreakHubView .medium)
     "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": 1,   # gold al (SKAksiyonTusu .medium)
     "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": 1,  # pozisyon al (.tradeOpen, .medium)
+    "src/sk/ekranlar/train/DersOynatici.tsx": 1,     # tur açıldı (SKDersOynatici playEnhanced(.tradeOpen, haptic: .medium), Blok 519)
+    "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": 1,  # P02 giriş tuşu (SKKalipSinyal playEnhanced(.action, haptic: .medium), Blok 519)
     "src/store/gunlukDonusStore.ts": 1,               # iOS playClaimCeremony 7/14 equipParagon haptic: .medium (Blok 100)
     "src/store/skIlerlemeStore.ts": 1,                # talep başarı (play(.success, haptic: .medium))
     "src/sk/terminal/bilesen/SkAksiyonTusu.tsx": 1,   # aksiyon tuşu (SKBasisMandali .medium)
@@ -394,6 +396,11 @@ TUM = {
     "src/sk/ekranlar/defterler/sicil/SicilDetayPerdesi.tsx": {"light": 2},
     "src/sk/ekranlar/defterler/sicil/SicilKaidesi.tsx": {"light": 2},
     "src/sk/ekranlar/ilerleme/GunlukGorevEkrani.tsx": {"medium": 1},
+    # Blok 519 · Train — iOS origin/sk 541e291f `SK/Train/*` birebir (successPop → success · warning → uyari · selectionChange → secim)
+    "src/sk/ekranlar/train/TrainKoku.tsx": {"light": 3},  # SKTrainKoku cipeGit · pratikTusu · yardimSatiri hapticFeedback(.light)
+    "src/sk/ekranlar/train/DersListesi.tsx": {"light": 1},  # SKDersListesi süzgeç SFXManager.haptic(.light)
+    "src/sk/ekranlar/train/DersOynatici.tsx": {"light": 2, "medium": 1, "success": 1, "uyari": 2},  # action .light · tradeOpen .medium · win .successPop · loss/error .warning · dismiss .light
+    "src/sk/ekranlar/train/kalip/KalipSinyal.tsx": {"light": 1, "medium": 1, "secim": 2, "success": 1},  # kaçırma dismiss .light · giriş action .medium · kesme .selectionChange · kabul tradeOpen .successPop
     "src/sk/ekranlar/ilerleme/LfaModSecici.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/OdullerEkrani.tsx": {"secim": 1},
     "src/sk/ekranlar/ilerleme/SkStreakEkrani.tsx": {"light": 6, "medium": 1},

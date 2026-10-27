@@ -128,7 +128,7 @@ export const yeniAnahtar = (): string => {
 export const homeOku = (): Promise<Sonuc<TrainHome>> => istek(() => apiClient.get('/sk/train/home'), homeCoz);
 
 export const derslerOku = (yol?: string): Promise<Sonuc<DersKarti[]>> =>
-  istek(() => apiClient.get(yol ? `/sk/train/dersler?yol=${encodeURIComponent(yol)}` : '/sk/train/dersler'), derslerCoz);
+  istek(() => (yol ? apiClient.get(`/sk/train/dersler?yol=${encodeURIComponent(yol)}`) : apiClient.get('/sk/train/dersler')), derslerCoz);
 
 export const dersOku = (id: string): Promise<Sonuc<DersDetay>> =>
   istek(() => apiClient.get(`/sk/train/dersler/${encodeURIComponent(id)}`), dersCoz);

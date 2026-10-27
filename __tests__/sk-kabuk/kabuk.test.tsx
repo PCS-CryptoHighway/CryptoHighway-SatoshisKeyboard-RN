@@ -17,6 +17,8 @@ const bos = (id: string) => () => <View testID={id} />;
 jest.mock('../../src/screens/LFAScreen', () => bos('ch-lfa'));
 jest.mock('../../src/screens/ProScreen', () => bos('ch-pro'));
 // A-9: Fun/Ranked kökü artık gerçek terminal (kendi testleri `src/sk/terminal/__tests__`); burada yer tutucu.
+// Blok 519: Train · Lessons kökü kendi süitinde (`src/sk/ekranlar/train/__tests__`) ölçülür.
+jest.mock('../../src/sk/ekranlar/train/TrainKoku', () => ({ TrainKoku: bos('sk-train-koku') }));
 jest.mock('../../src/sk/terminal/SkTerminalKoku', () => ({ SkTerminalKoku: ({ mod }: { mod: string }) => bos(`sk-terminal-${mod}`)() }));
 jest.mock('../../src/screens/TerminalScreen', () => bos('ch-terminal'));
 jest.mock('../../src/screens/ActivityScreen', () => bos('ch-activity'));
