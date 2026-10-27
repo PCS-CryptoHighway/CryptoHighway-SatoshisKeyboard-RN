@@ -35,6 +35,7 @@ TE = "src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json"
 PK = "src/sk/paket/dil/tr.json"
 MG = "src/sk/ekranlar/magaza/dil/tr.json"
 MG_EN = "src/sk/ekranlar/magaza/dil/en.json"
+RH_EN = "src/sk/ekranlar/rehber/dil/en.json"
 D489 = "tools/nobet/pazar489_onayli.txt"
 D489_ONAYSIZ = "tools/nobet/pazar489_onaysiz_tr.txt"
 RM = "src/sk/ekranlar/magaza/RehberModali.tsx"
@@ -95,6 +96,8 @@ M = [
     ("M41 dedektör: oyuncu pazarı deseni düştü", "KIRMIZI", NB, '|oyuncu\\s+pazar")\nPAZAR_EN_YAZIM', '")\nPAZAR_EN_YAZIM'),
     ("M42 defter 489 satırı silinir (yazan çıkaramaz)", "KIRMIZI", D489, "src/sk/ekranlar/magaza/dil/tr.json\tguide.gold.i2\tReforge bedeli + pazarın para birimi\n", ""),
     ("M42b onaylı satır onaysız deftere döner (ters kural, onay 142)", "KIRMIZI", D489_ONAYSIZ, "defter boş.", "defter boş.\nsrc/sk/ekranlar/magaza/dil/tr.json\tguide.gold.i2\tReforge bedeli + pazarın para birimi"),
+    ("M45 EN rehber geri: Reforge and marketplace", "KIRMIZI", RH_EN, "Used for Reforge and Marketplace.", "Used for Reforge and marketplace."),
+    ("M46 EN mağaza geri: Reforge cost + marketplace", "KIRMIZI", MG_EN, "Reforge cost + Marketplace. Virtual", "Reforge cost + marketplace. Virtual"),
     ("M43 canlı bayt defterden sapar", "KIRMIZI", MG, '"Reforge bedeli + pazarın para birimi"', '"Reforge bedeli + pazar para birimi"'),
     ("M44 kaynak dizesinde oyuncu pazarı", "KIRMIZI", RM, "['guide.gold.title',", "['oyuncu pazarı başlığı', 'guide.gold.title',"),
     # kontroller

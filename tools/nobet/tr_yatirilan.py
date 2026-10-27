@@ -28,6 +28,8 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
        (RN Blok 489 · KARAR 78 c) TR "oyuncu pazarı" 0; EN "player marketplace" 0 (ad tek söz: Marketplace);
        kaynak dizelerinde (src .ts/.tsx) ikisi ve "pazar yeri" 0. Defter: `pazar489_onaysiz_tr.txt` (+ onaylı eşi)
        her satırının baytı canlı değere eşit, satır sayısı 1 (yazan çıkaramaz), iki defterde birden 🔴.
+       (RN Blok 490 · onay 142 NOT a) EN değerlerinde cümle içi küçük "marketplace" 0 (özel ad Marketplace);
+       ⓘ EN Server baytıdır → sayılmaz; API yolu "/marketplace" sayılmaz.
   Y8 — (RN Blok 108, Server Blok 101 · KARAR 58 c) TR ⓘ (kabuk + terminal) emir adlarını Türkçe söyler:
        "take-profit / stop-loss / trailing" 0; çapa: terminal ⓘ TR "kâr al" · "zarar durdur" · "izleyen stop".
 
@@ -130,6 +132,7 @@ PAZAR_EN_YAZIM = re.compile(r"MarketPlace|[Pp]layer\s+[Mm]arketplace")
 PAZAR_LITERAL = re.compile(r"oyuncu\s+pazar|pazar\s*yer|player\s+marketplace")
 DEFTER_489 = ("tools/nobet/pazar489_onaysiz_tr.txt", "tools/nobet/pazar489_onayli.txt")
 DEFTER_489_SATIR = 1
+PAZAR_EN_KUCUK = re.compile(r"(?<![/\w.])marketplace\b")
 ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 # RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
 # Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
@@ -409,6 +412,8 @@ def y7(tr, en, trb=None):
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
+        if "/icerik/" not in d and PAZAR_EN_KUCUK.search(v):
+            isabet.append((d, y, "Y7 EN cümle içi küçük marketplace → Marketplace (onay 142 a)"))
     trb = trb or {}
     for (grup, sid), v in trb.items():
         yer = (f"{BILGI_TR}/{grup}", sid)
@@ -482,6 +487,8 @@ def oz_sinama():
         (len(y7({}, {("x", "a"): "System, MarketPlace, Trade"})), 1),
         (len(y7({("x", "a"): "Reforge bedeli + OYUNCU PAZARININ para birimi"}, {})), 1),
         (len(y7({}, {("x", "a"): "Used for reforge cost + player marketplace currency"})), 1),
+        (len(y7({}, {("x", "a"): "Used for Reforge and marketplace."})), 1),
+        (len(y7({}, {("x", "a"): "GET /marketplace/pairs"})), 0),
         (len(y7({("x", "a"): "Reforge bedeli + pazarın para birimi"}, {("x", "a"): "Used for reforge cost + Marketplace currency"})), 0),
         (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
         (len(y8({("terminal", "a"): "Stop-Loss ve TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
