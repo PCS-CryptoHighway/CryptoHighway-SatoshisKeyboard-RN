@@ -4,6 +4,7 @@
 - **Yazıldı** (b408530f): iOS ikiziyle bayt eşit. `tr_yatirilan` Y7 «oyuncu pazar» + EN "player marketplace" + kaynak dizesi + defter `pazar489_onaysiz_tr.txt` (1 satır). Mutasyon **48/49** (M39–M44 yeni, hepsi tuttu); kaçan **M23** (Y6 stake vakumu, `STAKE_CIFT_EN_AZ` 4 < bugünkü 10 çift) `sk` tabanında da aynı — bu blokla ilgisiz, kuyruğa.
 - **Kabul:** `npx jest --no-cache __tests__/sk-magaza` 6 süit **87 ✓** · filo `--hizli` (`SK_AYNA_SERVER=../Server-hukuk-485 SK_IOS_KOK=../IOS-pazar-489 SK_IOS_REF=sk-ios-pazar-489`) 🟢 70 · 🔴 0 · 🟠 1 · ⚪ 3 (ortam). `node_modules` → `../RN-kosul-480/node_modules` (package.json + yarn.lock birebir).
 - **Ölçülemedi:** Android emülatör karesi (SDK/adb yok).
+- **İndi (2026-10-27):** onay 142 → defter `pazar489_onayli.txt` (1 satır; M42b ters kural, mutasyon 49/50, M23 taban) · `--no-ff` merge **78c950d7** → `origin/sk` (c46bfe3b..78c950d7), pre-push kancası jest 9 süit 141 ✓ · filo 🟢 70 · 🔴 0 · 🟠 1 · ⚪ 3.
 
 ## 2026-10-26 · Blok 485-B · Server 482 + 485 hukuk aynası (onay 126 · 127) · dal `sk-rn-ayna-485`, worktree `../RN-ayna-485`, taban **1c3782e8** (`origin/sk`) · Server sk **55ecf659** (`Server-hukuk-485`) · iOS ikizi `sk-ios-ayna-485` 11cdd7b4 · Opus 5.5 · High · orkestra local_8f1eaa43 · **`sk`ye orkestra alır**
 
