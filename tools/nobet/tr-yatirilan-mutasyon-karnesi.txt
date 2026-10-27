@@ -40,6 +40,7 @@ M39 TR guide.gold.i2 geri: oyuncu pazarının: bekle=KIRMIZI sonuc=KIRMIZI TUTTU
 M40 EN guide.gold.i2 geri: player marketplace: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M41 dedektör: oyuncu pazarı deseni düştü: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: dedektör kendi sınavından kaldı (vaka [17])
 M42 defter 489 satırı silinir (yazan çıkaramaz): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M42b onaylı satır onaysız deftere döner (ters kural, onay 142): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M43 canlı bayt defterden sapar: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M44 kaynak dizesinde oyuncu pazarı: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE): bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
@@ -49,4 +50,4 @@ K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır: bekle=YESIL sonuc=Y
 K3 KONTROL: tuş kapağı biçimi serbest: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
 M0' geri alındı, taban: YESIL · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
 
-TUTTU 48/49 · git status: temiz
+TUTTU 49/50 · git status: temiz
