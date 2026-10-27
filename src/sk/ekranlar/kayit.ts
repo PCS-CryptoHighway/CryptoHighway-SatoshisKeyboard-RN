@@ -43,6 +43,7 @@ import { rotalar as paket } from './paket/rotalar';
 import { rotalar as piyasa } from './piyasa/rotalar';
 import { rotalar as gorev } from './gorev/rotalar';
 import { rotalar as tahta } from './tahta/rotalar';
+import { rotalar as train } from './train/rotalar';
 
 export type SkGrupEkrani = {
   /** Yığın rota adı: bütün SK yığınlarında tek. Öneri `Sk<Grup><Ekran>` (ör. `SkSosyalWorldChat`). */
@@ -92,6 +93,7 @@ export const skGruplari = (): Readonly<Record<string, SkGrupRotalari>> => ({
   piyasa,     // A-25
   gorev,      // A-26 · DAILY QUESTS (kuyruk a8; iOS 9c31896f kapılı yol)
   tahta,      // Blok 110 · SK BOARDS (iOS tur 18 + 19: şerit tablosu + kesim kayıtları)
+  train,      // Blok 519 · SK TRAIN (iOS SKDersListesi + SKDersOynatici)
 });
 
 /** Bütün grupların ekranları, kayıt sırasıyla (`SkNavigator` döngüsü). */

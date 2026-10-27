@@ -9,7 +9,8 @@
  *   · Keyboard · Legend → boş kök (iOS `SKLegendKoku`, M3 I4-K: başlık + ⓘ + OFFLINE)
  *   · Keyboard · Workshop → boş kök SK INVENTORY (iOS `SKEnvanterKoku`, I4-K2 a8bb2aa0;
  *                           M0 `ROOT.kb`; içini I3-c doldurur)
- *   · Lessons · SK·AI   → yok (içerik · A-9)
+ *   · Train · Lessons   → `TrainKoku` (iOS `SKTrainKoku`, Blok 519)          ✅
+ *   · SK·AI             → yok (içerik · A-9)
  *
  * ⚠ OLMAYAN EKRANIN YERİNE YAKIN BİR EKRAN KONMADI: boş olan boş görünür —
  *   dünyanın adı + "SEALED" + bugün gidilebilen çipleri (D7). Kilometre taşı
@@ -30,6 +31,7 @@ import { cipCizilirMi } from './SkRaySatiri';
 import { SkBosKokKarti } from './SkBosKok';
 import { useSkKaydirma } from './kaydirma';
 import { SkTerminalKoku } from '../terminal/SkTerminalKoku';
+import { TrainKoku } from '../ekranlar/train/TrainKoku';
 
 type Props = { dunya: SkDunyaAdi; pilDegeri: string; altPay: number };
 
@@ -46,6 +48,7 @@ const SignalKoku: React.FC = () => {
 
 export const SkDunyaKoku: React.FC<Props> = ({ dunya, pilDegeri, altPay }) => {
   if (dunya === 'train' && pilDegeri === 'dojo') return <LFAScreen />;
+  if (dunya === 'train' && pilDegeri === 'lessons') return <TrainKoku altPay={altPay} />;
   if (dunya === 'signal' && pilDegeri === 'signals') return <SignalKoku />;
   if (dunya === 'pro') return <ProScreen />;
   if (dunya === 'keyboard' && pilDegeri === 'legend') return <SkLegendKoku dunya={dunya} altPay={altPay} />;

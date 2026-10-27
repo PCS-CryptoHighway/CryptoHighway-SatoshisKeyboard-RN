@@ -93,6 +93,7 @@ NOBETLER=(
   "tools/nobet/kalib_433.py"
   # Ekran dilimlerinin sözleşme nöbetleri (A-14…A-25; RN-2 birleşiminde orkestra ekledi)
   "src/sk/ekranlar/sefer/nobet.sh"
+  "src/sk/ekranlar/train/nobet.sh"
   "src/sk/ekranlar/sosyal/sozlesme/nobet.sh"
   "src/sk/piyasa/sozlesme/nobet.sh"
   "src/sk/ekranlar/sezon/nobet.sh"

@@ -1,0 +1,71 @@
+/**
+ * TRAIN gösterim sözlüğü (Blok 519) — iOS `SKTrainZaman` · `SKTrainPara` ·
+ * durum uzantıları (`SKTurDurumu.swift`, `SKDersKarti.swift`). Hesap YOK:
+ * yalnız birim çevirisi (P1X → sanal $) ve sunucu alanının sözü.
+ */
+import type { SkRol } from '../../ekran/tema';
+import { p1xIsaretli, p1xMetni, seciliParaDili } from '../../para/sanalDolar';
+import { t, tf } from './dil';
+import type { DersTuru, OyuncuDurumu, SeferDurumu, Sure, TurDurumu } from './tipler';
+
+/** Mum aralığı (KARAR 58 d): "15m" → EN `15M` · TR `15DK`. Tanınmayan biçim olduğu gibi. */
+export const aralik = (a: string, dil = seciliParaDili()): string => {
+  const m = /^(\d+)([smhd])$/.exec(a);
+  if (!m) return a;
+  const tr = dil === 'tr';
+  const ek = { s: tr ? 'SN' : 'S', m: tr ? 'DK' : 'M', h: tr ? 'SA' : 'H', d: tr ? 'GÜN' : 'D' }[m[2] as 's' | 'm' | 'h' | 'd'];
+  return m[1] + ek;
+};
+
+/** `$1,234.56` (TR `$1.234,56`). */
+export const para = (p1x: number): string => p1xMetni(p1x, seciliParaDili());
+
+/** PnL: `+$0.75` · `-$0.75` · sıfır İŞARETSİZ `$0.00` (iOS `SKSanalDolar.pnl`). */
+export const pnl = (p1x: number): string => (p1x === 0 ? para(0) : p1xIsaretli(p1x, seciliParaDili()));
+
+/** Yön rengi — sıfır nötr (iOS `skParaYonRengi`). */
+export const pnlRolu = (p1x: number): SkRol => (p1x > 0 ? 'kazanc' : p1x < 0 ? 'zarar' : 'metin');
+
+export const turAdi = (tur: DersTuru): string =>
+  tur === 'KARAR' ? t('sk.train.kart.tur.KARAR') : tur === 'ALGI' ? t('sk.train.kart.tur.ALGI') : t('sk.train.kart.tur.BILGI');
+
+/** `15DK MUM · 12 TUR` — süre yoksa `null` (sefer kalıpla biter, KARAR 39). */
+export const sureMetni = (s: Sure | null): string | null =>
+  s ? tf('sk.train.kart.sure', aralik(s.aralik), String(s.tur)) : null;
+
+export const TUR_DURUM_ANAHTARI: Record<TurDurumu, string> = {
+  BEKLIYOR: 'sk.train.durum.bekliyor',
+  ACIK: 'sk.train.durum.acik',
+  KAPANDI: 'sk.train.durum.bitti',
+  KACIRILDI_GECERLI: 'sk.train.durum.kacirildiGecerli',
+  KACIRILDI_HATA: 'sk.train.durum.kacirildiHata',
+  VOID: 'sk.train.durum.void',
+};
+export const turDurumSozu = (d: TurDurumu): string => t(TUR_DURUM_ANAHTARI[d]);
+/** Kaçırma ve VOID oyuncu hatası DEĞİL (KARAR 9b) → soluk, kırmızı değil. */
+export const turDurumRolu = (d: TurDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'BEKLIYOR' ? 'amber' : 'soluk');
+
+export const seferDurumSozu = (d: SeferDurumu): string =>
+  t(d === 'ACIK' ? 'sk.train.durum.acik' : d === 'BITTI' ? 'sk.train.durum.bitti' : d === 'IFLAS' ? 'sk.train.durum.iflas' : 'sk.train.durum.void');
+export const seferDurumRolu = (d: SeferDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'IFLAS' ? 'zarar' : 'soluk');
+
+/** Oyuncu durumu tek söz; `devam` = açık sefer; `kilitli`nin sözü koşul satırıdır. */
+export const oyuncuDurumSozu = (d: OyuncuDurumu): string | null =>
+  d === 'acik' ? t('sk.train.durum.acik')
+    : d === 'bitti' ? t('sk.train.durum.bitti')
+    : d === 'devam' ? `${t('sk.train.etiket.sefer')} · ${t('sk.train.durum.acik')}`
+    : null;
+
+/** Kalan süre `MM:SS` / `H:MM:SS` (iOS `SKM3Bicim.sure`); geçmiş → `0:00`. */
+export const kalanSure = (ms: number): string => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const sa = Math.floor(s / 3600);
+  const dk = Math.floor((s % 3600) / 60);
+  const sn = String(s % 60).padStart(2, '0');
+  return sa > 0 ? `${sa}:${String(dk).padStart(2, '0')}:${sn}` : `${dk}:${sn}`;
+};
+
+/** ⓘ kimliği Server sayfasıyla (`train.ders.p01`); katalogda yoksa ⓘ çizilmez. */
+export const dersBilgiKimligi = (id: string): string => `train.ders.${id.toLowerCase()}`;
+
+export const SANAL_SATIRI = 'sk.train.kok.apple';

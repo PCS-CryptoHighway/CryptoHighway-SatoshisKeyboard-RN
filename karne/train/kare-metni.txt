@@ -1,0 +1,255 @@
+# Blok 519 · RN Train jest ağacı metni (KARE DEĞİLDİR; RN'de ios/ yok, Android SDK yok)
+## en · Train kökü (dolu, sunucu biçimli fikstür)
+TRAIN
+VIRTUAL $
+Education · VIRTUAL $ · not investment advice
+TODAY'S LESSON
+Pick your risk
+Survive 30 trades
+DECISION
+15M CANDLES · 30 ROUNDS
+OPEN
+START
+PATHS
+Foundations
+1/7
+LESSONS
+3
+SCORECARD AVG
+72
+DAILY STREAK
+DAY ONE
+PRACTICE
+DŌJŌ
+TERMINAL
+ARCADE
+HELP
+TUTORIALS
+›
+LFA
+›
+## en · Train kökü (SK_TRAIN_ENABLED kapalı → kodsuz 404)
+TRAIN
+VIRTUAL $
+Education · VIRTUAL $ · not investment advice
+TODAY'S LESSON
+NOT OPEN ON THIS SERVER
+PRACTICE
+DŌJŌ
+TERMINAL
+ARCADE
+HELP
+TUTORIALS
+›
+LFA
+›
+## en · LESSONS listesi (kökün altında)
+TRAIN
+VIRTUAL $
+Education · VIRTUAL $ · not investment advice
+TODAY'S LESSON
+Pick your risk
+Survive 30 trades
+DECISION
+15M CANDLES · 30 ROUNDS
+OPEN
+START
+PATHS
+Foundations
+1/7
+LESSONS
+3
+SCORECARD AVG
+72
+DAILY STREAK
+DAY ONE
+PRACTICE
+DŌJŌ
+TERMINAL
+ARCADE
+HELP
+TUTORIALS
+›
+LFA
+›
+‹
+LESSONS
+LESSONS
+VIRTUAL $
+ALL 2
+FOUNDATIONS
+Pick your risk
+DECISION
+Survive 30 trades
+15M CANDLES · 30 ROUNDS
+START
+Locked one
+DECISION
+Survive 30 trades
+Not yet: finish P02
+Education · VIRTUAL $ · not investment advice
+## en · oynatıcı (sefer yok, START)
+TRAIN
+VIRTUAL $
+Education · VIRTUAL $ · not investment advice
+TODAY'S LESSON
+Pick your risk
+Survive 30 trades
+DECISION
+15M CANDLES · 30 ROUNDS
+OPEN
+START
+PATHS
+Foundations
+1/7
+LESSONS
+3
+SCORECARD AVG
+72
+DAILY STREAK
+DAY ONE
+PRACTICE
+DŌJŌ
+TERMINAL
+ARCADE
+HELP
+TUTORIALS
+›
+LFA
+›
+‹
+LESSONS
+Pick your risk
+DECISION
+Survive 30 trades
+15M CANDLES · 30 ROUNDS
+› 20-candle breakout, 15m
+START
+Education · VIRTUAL $ · not investment advice
+## tr · Train kökü (dolu, sunucu biçimli fikstür)
+TRAIN
+SANAL $
+Eğitim · SANAL $ · yatırım tavsiyesi değil
+BUGÜNÜN DERSİ
+Pick your risk
+Survive 30 trades
+KARAR
+15DK MUM · 30 TUR
+AÇIK
+BAŞLAT
+PATİKALAR
+Foundations
+1/7
+DERSLER
+3
+KARNE ORT.
+72
+DAILY STREAK
+İLK GÜN
+PRATİK
+DŌJŌ
+TERMINAL
+ARCADE
+YARDIM
+REHBERLER
+›
+LFA
+›
+## tr · Train kökü (SK_TRAIN_ENABLED kapalı → kodsuz 404)
+TRAIN
+SANAL $
+Eğitim · SANAL $ · yatırım tavsiyesi değil
+BUGÜNÜN DERSİ
+BU SUNUCUDA AÇIK DEĞİL
+PRATİK
+DŌJŌ
+TERMINAL
+ARCADE
+YARDIM
+REHBERLER
+›
+LFA
+›
+## tr · LESSONS listesi (kökün altında)
+TRAIN
+SANAL $
+Eğitim · SANAL $ · yatırım tavsiyesi değil
+BUGÜNÜN DERSİ
+Pick your risk
+Survive 30 trades
+KARAR
+15DK MUM · 30 TUR
+AÇIK
+BAŞLAT
+PATİKALAR
+Foundations
+1/7
+DERSLER
+3
+KARNE ORT.
+72
+DAILY STREAK
+İLK GÜN
+PRATİK
+DŌJŌ
+TERMINAL
+ARCADE
+YARDIM
+REHBERLER
+›
+LFA
+›
+‹
+DERSLER
+DERSLER
+SANAL $
+HEPSİ 2
+FOUNDATİONS
+Pick your risk
+KARAR
+Survive 30 trades
+15DK MUM · 30 TUR
+BAŞLAT
+Locked one
+KARAR
+Survive 30 trades
+Not yet: finish P02
+Eğitim · SANAL $ · yatırım tavsiyesi değil
+## tr · oynatıcı (sefer yok, START)
+TRAIN
+SANAL $
+Eğitim · SANAL $ · yatırım tavsiyesi değil
+BUGÜNÜN DERSİ
+Pick your risk
+Survive 30 trades
+KARAR
+15DK MUM · 30 TUR
+AÇIK
+BAŞLAT
+PATİKALAR
+Foundations
+1/7
+DERSLER
+3
+KARNE ORT.
+72
+DAILY STREAK
+İLK GÜN
+PRATİK
+DŌJŌ
+TERMINAL
+ARCADE
+YARDIM
+REHBERLER
+›
+LFA
+›
+‹
+DERSLER
+Pick your risk
+KARAR
+Survive 30 trades
+15DK MUM · 30 TUR
+› 20-candle breakout, 15m
+BAŞLAT
+Eğitim · SANAL $ · yatırım tavsiyesi değil
