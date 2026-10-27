@@ -8,7 +8,8 @@
  * `z.record(z.unknown())` → burada `HamNesne`; şeklini kalıp görünümü okur.
  *
  * Çözücüler (`*Coz`) yalnız kabuğun dayandığı alanları sınar; şekle uymayan
- * cevap `null` → servis `cozum` hatası (OFFLINE değil, sözleşme kırıldı).
+ * cevap `null` → servis `ulasilamadi` (OFFLINE) — iOS'ta da çözülemeyen cevap
+ * `SKTrainHatasi.sinifla` varsayılanı `.ulasilamadi`dır (ayrı "sözleşme" hâli yok).
  */
 
 export type HamNesne = Record<string, unknown>;
@@ -69,7 +70,8 @@ export type Tur = {
   kapandi: string | null;
   dolumlar: Dolum[];
   gorunurDurum: HamNesne | null;
-  odul: Odul | null;
+  /** Server `OdulDtoSemasi.optional()`: KARAR 4 satırı yoksa alan HİÇ gelmez (null değil). */
+  odul?: Odul;
 };
 
 export type Sefer = {
@@ -85,7 +87,8 @@ export type Sefer = {
   turlar: Tur[];
   karne: HamNesne | null;
   siradakiTur: string | null;
-  odul: Odul | null;
+  /** Server `OdulDtoSemasi.optional()`: KARAR 4 satırı yoksa alan HİÇ gelmez (null değil). */
+  odul?: Odul;
 };
 
 export type P02Onizleme = {

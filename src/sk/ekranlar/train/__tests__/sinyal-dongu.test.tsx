@@ -12,24 +12,31 @@ jest.mock('../../../../services/apiClient', () => ({
   apiClient: { get: jest.fn(), post: jest.fn() },
 }));
 jest.mock('i18next', () => ({ language: 'en', exists: () => false, t: (k: string) => k }));
-const mockNav = { odakta: true };
+const mockNav: { odakta: boolean; odak: (() => void) | null; baglam: unknown } = { odakta: true, odak: null, baglam: null };
+// Oynatıcının kalıba verdiği bağlam yakalanır (turAc'ı bugün hiçbir kalıp çağırmaz); çizim gerçek kalıptır.
+jest.mock('../kalip/kayit', () => {
+  const asil = jest.requireActual('../kalip/kayit');
+  return { ...asil, KalipGorunumu: (p: { baglam: unknown }) => { mockNav.baglam = p.baglam; return asil.KalipGorunumu(p); } };
+});
 jest.mock('@react-navigation/native', () => {
   const R = require('react');
   return {
     useIsFocused: () => mockNav.odakta,
     useRoute: () => ({ params: { id: 'P02' } }),
     useNavigation: () => ({ goBack: jest.fn(), navigate: jest.fn() }),
-    useFocusEffect: (cb: () => void) => R.useEffect(cb, [cb]),
+    useFocusEffect: (cb: () => void) => { mockNav.odak = cb; R.useEffect(cb, [cb]); },
   };
 });
 
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { AppState, type AppStateStatus } from 'react-native';
 import { apiClient } from '../../../../services/apiClient';
+import { fx } from '../../../fx/fx';
 import { useAuthStore } from '../../../../store/authStore';
 import { KalipSinyal, KisiselSureSatiri, kisiselSureMetni } from '../kalip/KalipSinyal';
 import { DersOynatici } from '../DersOynatici';
-import type { AcikSinyal, Sefer, Tur } from '../tipler';
+import { seferCoz, type AcikSinyal, type Sefer, type Tur } from '../tipler';
+import type { KalipBaglami } from '../kalip/kayit';
 
 const api = apiClient as unknown as Record<'get' | 'post', jest.Mock>;
 
@@ -39,11 +46,11 @@ const tur = (o: Partial<Tur> = {}): Tur => ({
   id: 't1', sira: 1, kalip: 'sinyal-seferi', durum: 'ACIK', sembol: 'BTCUSDT', aralik: '15m', acilisMumMs: null,
   kapanisMumMs: null, karar: { yon: 'LONG' }, sonuc: null, netP1x: null, ucretP1x: 12, oyuncuKarari: true, kararAni: null,
   kapatan: null, sinyalId: null, olusturuldu: '2026-10-27T10:00:00.000Z', kapandi: null, dolumlar: [], gorunurDurum: null,
-  odul: null, ...o,
+  ...o,
 });
 const sefer = (o: Partial<Sefer> = {}): Sefer => ({
   id: 's1', dersId: 'P02', durum: 'ACIK', baslangicP1x: 0, bakiyeP1x: 0, hedefTur: 30, bitenTur: 0,
-  acildi: '2026-10-27T10:00:00.000Z', bitti: null, turlar: [], karne: null, siradakiTur: null, odul: null, ...o,
+  acildi: '2026-10-27T10:00:00.000Z', bitti: null, turlar: [], karne: null, siradakiTur: null, ...o,
 });
 const onizleme = (riskYuzde: number) => ({
   riskYuzde, riskP1x: riskYuzde * 100, sl: 100, tp: 110, adet: 0.01, stopNetP1x: -riskYuzde * 100, hedefNetP1x: 200,
@@ -190,6 +197,26 @@ describe('P02 GET /sinyaller döngüsü (görüldü sözleşmesi)', () => {
       sayilar.push(sinyalCagrisi());
     }
     expect(sayilar).toEqual([2, 3, 4, 5]);
+    await act(async () => { r.unmount(); });
+  });
+
+  it('(R) teklif yok → sıradaki tur anına göre bekler; teklif gelince 15 sn ritmi', async () => {
+    const siradaki = new Date(Date.now() + 40_000).toISOString();
+    api.get.mockResolvedValueOnce({ data: [] });
+    api.get.mockResolvedValue({ data: [sinyal()] });
+    const r = await p02(sefer({ siradakiTur: siradaki, turlar: [] }));
+    expect(sinyalCagrisi()).toBe(1);
+    // Bekleme = sıradaki an + 5 sn = 45 sn (60 sn tavanı değil, 15 sn değil).
+    await ilerle(44_000);
+    expect(sinyalCagrisi()).toBe(1);
+    await ilerle(1_000);
+    expect(sinyalCagrisi()).toBe(2);
+    expect(idVar(r, 'train-p02-karar')).toBe(true);
+    // Teklif geldi: artık 15 sn (kalanMs 120 sn'den küçük olan).
+    await ilerle(14_000);
+    expect(sinyalCagrisi()).toBe(2);
+    await ilerle(1_000);
+    expect(sinyalCagrisi()).toBe(3);
     await act(async () => { r.unmount(); });
   });
 
@@ -373,5 +400,98 @@ describe('Ders oynatıcısı: hata · yarış · oturum', () => {
     await bosalt();
     expect(idVar(r, 'train-basla')).toBe(false);
     await act(async () => { r.unmount(); });
+  });
+
+  it('(B2) ders okuma hatası seferi de siler: ritim hata ekranının arkasında /sefer/:id yoklamaz', async () => {
+    let dersHata = false;
+    api.get.mockImplementation(async (yol: string) => {
+      if (yol === '/sk/train/dersler/P02') return dersHata ? { error: { status: 503 } } : { data: kart };
+      if (yol === '/sk/train/sinyaller') return { data: [] };
+      return { data: sefer({ turlar: [tur()] }) };
+    });
+    api.post.mockImplementation(async () => ({ data: sefer({ turlar: [tur()] }) }));
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<DersOynatici />); });
+    await bosalt();
+    expect(idVar(r, 'train-oynatici-kart')).toBe(true);
+    dersHata = true;
+    await act(async () => { mockNav.odak?.(); }); // ekrana yeniden odaklanıldı
+    await bosalt();
+    expect(idVar(r, 'train-oynatici-kart')).toBe(false);
+    expect(metin(r)).toContain('OFFLINE · NOT CONNECTED');
+    const once = seferGetSayisi();
+    await ilerle(120_000);
+    expect(seferGetSayisi()).toBe(once);
+    await act(async () => { r.unmount(); });
+  });
+
+  it('(D2) uid değişimi sırasında uçan karar POST\'unun hatası yeni oyuncuda satır ya da ses doğurmaz', async () => {
+    let kararCoz!: (v: unknown) => void;
+    api.get.mockImplementation(async (yol: string) => {
+      if (yol === '/sk/train/dersler/P02') return { data: kart };
+      if (yol === '/sk/train/sinyaller') return { data: [sinyal()] };
+      return { data: sefer({ turlar: [tur({ durum: 'BEKLIYOR' })] }) };
+    });
+    api.post.mockImplementation((yol: string) => (String(yol).includes('/karar')
+      ? new Promise(res => { kararCoz = res; })
+      : Promise.resolve({ data: sefer({ turlar: [tur({ durum: 'BEKLIYOR' })] }) })));
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<DersOynatici />); });
+    await bosalt();
+    await act(async () => { r.root.findByProps({ testID: 'train-p02-giris' }).props.basildi(); });
+    await bosalt();
+    expect(kararCoz).toBeDefined();
+    await act(async () => { useAuthStore.setState({ user: { uid: 'oyuncu-b' } as never }); });
+    await bosalt();
+    const ses = jest.spyOn(fx, 'eylem');
+    await act(async () => { kararCoz({ error: { status: 400, code: 'INVALID_DECISION' } }); });
+    await bosalt();
+    expect(metin(r)).not.toContain('That choice is not valid for this round.');
+    expect(ses.mock.calls.filter(c => c[0] === 'error')).toHaveLength(0);
+    // Yeni oyuncunun giriş tuşu meşgul kalmaz.
+    expect(r.root.findByProps({ testID: 'train-p02-giris' }).props.acik).toBe(true);
+    await act(async () => { r.unmount(); });
+  });
+
+  it('(D3) uid değişimi sırasında uçan tur açılışının (turAc) hatası yeni oyuncuda satır ya da ses doğurmaz', async () => {
+    let turCoz!: (v: unknown) => void;
+    api.get.mockImplementation(async (yol: string) => {
+      if (yol === '/sk/train/dersler/P02') return { data: kart };
+      if (yol === '/sk/train/sinyaller') return { data: [] };
+      return { data: sefer() };
+    });
+    api.post.mockImplementation((yol: string) => (String(yol).endsWith('/tur')
+      ? new Promise(res => { turCoz = res; })
+      : Promise.resolve({ data: sefer() })));
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<DersOynatici />); });
+    await bosalt();
+    const baglam = mockNav.baglam as KalipBaglami;
+    let sonuc: unknown = 'bekliyor';
+    await act(async () => { baglam.turAc({ yon: 'LONG' }).then(h => { sonuc = h; }); });
+    await bosalt();
+    expect(turCoz).toBeDefined();
+    await act(async () => { useAuthStore.setState({ user: { uid: 'oyuncu-b' } as never }); });
+    await bosalt();
+    const ses = jest.spyOn(fx, 'eylem');
+    const getOnce = seferGetSayisi();
+    await act(async () => { turCoz({ error: { status: 400, code: 'INVALID_DECISION' } }); });
+    await bosalt();
+    expect(sonuc).toEqual({ tur: 'gecersizKarar' });
+    expect(metin(r)).not.toContain('That choice is not valid for this round.');
+    expect(ses.mock.calls.filter(c => c[0] === 'error')).toHaveLength(0);
+    expect(seferGetSayisi()).toBe(getOnce);
+    await act(async () => { r.unmount(); });
+  });
+});
+
+describe('Train sözleşmesi: odul alanı', () => {
+  it('odul gelmezse alan yoktur (null değil); gelirse aynen geçer', () => {
+    const cevap: Record<string, unknown> = { ...sefer() };
+    delete cevap.odul;
+    const s = seferCoz(cevap);
+    expect(s).not.toBeNull();
+    expect(s && 'odul' in s ? s.odul : undefined).toBeUndefined();
+    expect(seferCoz({ ...cevap, odul: { gold: 5, rozetId: null, sezon: null } })?.odul?.gold).toBe(5);
   });
 });

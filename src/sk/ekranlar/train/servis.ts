@@ -56,6 +56,9 @@ export const hataSinifla = (e: Pick<ApiError, 'status' | 'code' | 'details'> | u
     return { tur: 'bulunamadi' };
   }
   if (status === 404 && !code) return { tur: 'modulKapali' };
+  // Train Server bugün yalnız 401 üretir (`train.route.ts` `oku`; `TRAIN_HATA_HTTP`te ACCOUNT_* yok).
+  // 409 ACCOUNT_REQUIRED / 403 ACCOUNT_LINK_REQUIRED iOS `SKTrainHatasi.sinifla` eşi olarak kalır
+  // (aynı kodlar `/sk/*` kimlikli uçlarında var); eksiltme yok, ölü dal olduğu bilinerek.
   if (status === 401 || (status === 409 && code === 'ACCOUNT_REQUIRED') || (status === 403 && code === 'ACCOUNT_LINK_REQUIRED')) {
     return { tur: 'hesapGerekli' };
   }

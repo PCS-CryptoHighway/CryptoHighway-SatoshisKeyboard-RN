@@ -52,11 +52,11 @@ const tur = (o: Partial<Tur> = {}): Tur => ({
   id: 't1', sira: 1, kalip: 'sinyal-seferi', durum: 'ACIK', sembol: 'BTCUSDT', aralik: '15m', acilisMumMs: null,
   kapanisMumMs: null, karar: { yon: 'LONG' }, sonuc: null, netP1x: null, ucretP1x: 12, oyuncuKarari: true, kararAni: null,
   kapatan: null, sinyalId: null, olusturuldu: '2026-10-27T10:00:00.000Z', kapandi: null, dolumlar: [], gorunurDurum: null,
-  odul: null, ...o,
+  ...o,
 });
 const sefer = (o: Partial<Sefer> = {}): Sefer => ({
   id: 's1', dersId: 'P02', durum: 'ACIK', baslangicP1x: 0, bakiyeP1x: 0, hedefTur: 30, bitenTur: 0,
-  acildi: '2026-10-27T10:00:00.000Z', bitti: null, turlar: [], karne: null, siradakiTur: null, odul: null, ...o,
+  acildi: '2026-10-27T10:00:00.000Z', bitti: null, turlar: [], karne: null, siradakiTur: null, ...o,
 });
 const onizleme = (riskYuzde: number) => ({
   riskYuzde, riskP1x: riskYuzde * 100, sl: 100, tp: 110, adet: 0.01, stopNetP1x: -riskYuzde * 100, hedefNetP1x: 200,

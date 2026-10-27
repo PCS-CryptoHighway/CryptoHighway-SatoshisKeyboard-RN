@@ -119,6 +119,8 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const [kararHatasi, setKararHatasi] = React.useState<TrainHatasi | null>(null);
   // İstek sırası (DersListesi deseni): yalnız en son isteğin cevabı yazılır.
   const istek = React.useRef(0);
+  // Oturum nesli: uid değişince uçan girişin (POST) sonucu yeni oyuncuda satır/ses doğurmaz.
+  const nesil = React.useRef(0);
 
   const { sefer, ders } = baglam;
   // Okuma hatasında eski teklif çizilmez (veri zaten silinir; çift kapı).
@@ -144,11 +146,13 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     if (oncekiUid.current === uid) return;
     oncekiUid.current = uid;
     istek.current += 1;
+    nesil.current += 1;
     setSinyaller(null);
     setOkumaHatasi(null);
     setSecilenRisk(null);
     setSecilenKesme(null);
     setKararHatasi(null);
+    setMesgul(false);
   }, [uid]);
 
   const dersId = ders.id;
@@ -196,9 +200,11 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
 
   const gir = async (s: AcikSinyal, o: P02Onizleme | null) => {
     if (!o || mesgul) return;
+    const n = nesil.current;
     fx.eylem('action', 'medium');
     setMesgul(true);
     const h = await baglam.kararVer(s.tur.id, girisKarari(s, o, secilenKesme));
+    if (n !== nesil.current) return;
     setMesgul(false);
     setKararHatasi(h);
     if (!h) {

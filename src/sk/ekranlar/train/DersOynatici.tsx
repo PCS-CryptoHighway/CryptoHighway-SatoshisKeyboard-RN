@@ -139,7 +139,10 @@ export const DersOynatici: React.FC = () => {
     const d = await dersOku(dersId);
     if (!yasiyor.current || n !== nesil.current) return;
     if (d.hata) {
+      // Ders silinince sefer de silinir; yoksa ritim hata ekranının arkasında `/sefer/:id`i yoklar.
+      istek.current += 1;
       setDers(null);
+      seferSil();
       setYukleme(kokDurumu(d.hata));
       return;
     }
@@ -197,12 +200,15 @@ export const DersOynatici: React.FC = () => {
   const turAc = async (karar: HamNesne): Promise<TrainHatasi | null> => {
     const s = seferRef.current;
     if (!ders || !s) return { tur: 'bulunamadi' };
+    const n = nesil.current;
     setCalisiyor(true);
     setHata(null);
     fx.eylem('action', 'light');
     const anahtar = bekleyenAnahtar.current ?? yeniAnahtar();
     bekleyenAnahtar.current = anahtar;
     const c = await turAcIstegi(s.id, ders.kalip, karar, anahtar);
+    // Oturum değiştiyse cevap önceki oyuncunundur: satır, ses, anahtar ve tazeleme yok.
+    if (!yasiyor.current || n !== nesil.current) return c.hata ?? null;
     setCalisiyor(false);
     if (c.hata) {
       // Sunucu cevap verdiyse deneme bitti; ağda düştüyse anahtar kalır.
@@ -218,9 +224,11 @@ export const DersOynatici: React.FC = () => {
   };
 
   const kararVer = async (turId: string, karar: HamNesne): Promise<TrainHatasi | null> => {
+    const n = nesil.current;
     setCalisiyor(true);
     setHata(null);
     const c = await kararGonder(turId, karar);
+    if (!yasiyor.current || n !== nesil.current) return c.hata ?? null;
     setCalisiyor(false);
     if (c.hata) {
       setHata(c.hata);
