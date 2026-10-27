@@ -33,6 +33,11 @@ TP = "src/sk/bilgi/icerik-tr/transparency.icerik.tr.json"
 BA = "src/sk/bilgi/icerik-tr/bar.icerik.tr.json"
 TE = "src/sk/terminal/bilgi/icerik-tr/terminal.icerik.tr.json"
 PK = "src/sk/paket/dil/tr.json"
+MG = "src/sk/ekranlar/magaza/dil/tr.json"
+MG_EN = "src/sk/ekranlar/magaza/dil/en.json"
+D489 = "tools/nobet/pazar489_onayli.txt"
+D489_ONAYSIZ = "tools/nobet/pazar489_onaysiz_tr.txt"
+RM = "src/sk/ekranlar/magaza/RehberModali.tsx"
 M = [
     # Y3 bildirim konusu
     ("M1 ayar sayfası MARKETPLACE geri Pazar Yeri", "KIRMIZI", LO, '"MARKETPLACE": "Pazar",\n        "TRADE"', '"MARKETPLACE": "Pazar Yeri",\n        "TRADE"'),
@@ -83,7 +88,15 @@ M = [
     # RN Blok 271: iOS Blok 117 (4f4a6604) blurb.cosmetic'i "Tuş kapakları, …" yaptı; çapa bugünkü metinde. M38 iki yolu da
     # (tuş · 77 b tür etiketi) kaldırır; K5 77 b tür etiketine dönüşün serbest olduğunu korur.
     ("M38 paket blurb.cosmetic: tür etiketi de tuş da yok", "KIRMIZI", PK, "Tuş kapakları, animasyonlar", "Klavye kaplamaları, animasyonlar"),
-    ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer")', 'PAZAR_TR = re.compile(r"market\\s*place")'),
+    ("M29 dedektör: pazar yeri deseni düştü", "KIRMIZI", NB, 'PAZAR_TR = re.compile(r"market\\s*place|pazar\\s*yer|oyuncu\\s+pazar")', 'PAZAR_TR = re.compile(r"market\\s*place|oyuncu\\s+pazar")'),
+    # RN Blok 489 (KARAR 78 c): rol adı «oyuncu pazarı» / "player marketplace" + defter (onay 142)
+    ("M39 TR guide.gold.i2 geri: oyuncu pazarının", "KIRMIZI", MG, '"Reforge bedeli + pazarın para birimi"', '"Reforge bedeli + oyuncu pazarının para birimi"'),
+    ("M40 EN guide.gold.i2 geri: player marketplace", "KIRMIZI", MG_EN, '"Used for reforge cost + Marketplace currency"', '"Used for reforge cost + player marketplace currency"'),
+    ("M41 dedektör: oyuncu pazarı deseni düştü", "KIRMIZI", NB, '|oyuncu\\s+pazar")\nPAZAR_EN_YAZIM', '")\nPAZAR_EN_YAZIM'),
+    ("M42 defter 489 satırı silinir (yazan çıkaramaz)", "KIRMIZI", D489, "src/sk/ekranlar/magaza/dil/tr.json\tguide.gold.i2\tReforge bedeli + pazarın para birimi\n", ""),
+    ("M42b onaylı satır onaysız deftere döner (ters kural, onay 142)", "KIRMIZI", D489_ONAYSIZ, "defter boş.", "defter boş.\nsrc/sk/ekranlar/magaza/dil/tr.json\tguide.gold.i2\tReforge bedeli + pazarın para birimi"),
+    ("M43 canlı bayt defterden sapar", "KIRMIZI", MG, '"Reforge bedeli + pazarın para birimi"', '"Reforge bedeli + pazar para birimi"'),
+    ("M44 kaynak dizesinde oyuncu pazarı", "KIRMIZI", RM, "['guide.gold.title',", "['oyuncu pazarı başlığı', 'guide.gold.title',"),
     # kontroller
     ("K1 KONTROL: EN konu adı yalnız harf büyüklüğüyle ayrışır (MARKETPLACE)", "YESIL", LO_EN, '"marketplace": "Marketplace"', '"marketplace": "MARKETPLACE"'),
     ("K5 KONTROL: blurb.cosmetic 77 b tür etiketini der (Klavye görünümleri)", "YESIL", PK, "Tuş kapakları, animasyonlar", "Klavye görünümleri, animasyonlar"),
