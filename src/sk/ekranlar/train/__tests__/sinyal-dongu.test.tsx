@@ -350,4 +350,28 @@ describe('Ders oynatıcısı: hata · yarış · oturum', () => {
     expect(idVar(r, 'train-basla')).toBe(true);
     await act(async () => { r.unmount(); });
   });
+
+  it('(D) önceki oyuncunun uçan sefer açılışı (POST) yeni oyuncuya yazılmaz', async () => {
+    const postlar: Array<(v: unknown) => void> = [];
+    api.get.mockImplementation(async (yol: string) => {
+      if (yol === '/sk/train/dersler/P02') return { data: kart };
+      if (yol === '/sk/train/sinyaller') return { data: [] };
+      return { data: sefer({ turlar: [tur()] }) };
+    });
+    api.post.mockImplementation(() => new Promise(res => { postlar.push(res); }));
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => { r = ReactTestRenderer.create(<DersOynatici />); });
+    await bosalt();
+    expect(postlar).toHaveLength(1);
+    await act(async () => { useAuthStore.setState({ user: { uid: 'oyuncu-b' } as never }); });
+    await bosalt();
+    expect(postlar).toHaveLength(2);
+    await act(async () => { postlar[0]({ data: sefer({ id: 'eski', turlar: [tur()] }) }); });
+    await bosalt();
+    expect(idVar(r, 'train-basla')).toBe(true);
+    await act(async () => { postlar[1]({ data: sefer({ id: 's2', turlar: [tur()] }) }); });
+    await bosalt();
+    expect(idVar(r, 'train-basla')).toBe(false);
+    await act(async () => { r.unmount(); });
+  });
 });
