@@ -5,7 +5,7 @@
  * ÜÇ RAF, ÜÇ BESLEYİCİ, SIFIR FİYAT:
  *   · GILT GROUND  ← `UserItem.gildedAt` / `masteryCount` (identity-mastery.service.ts, GILD_THRESHOLD=25)
  *   · PERIOD SEAL  ← `SealedRankEntry.sealedAt` / `rank` (statistics.service.ts, getLfaSealedRanks)
- *   · FORGE MARK   ← `UserItem.level` (refinement.service.ts, STANDARD_MAX=10 · PARAGON_MAX=1010)
+ *   · REFORGE MARK ← `UserItem.level` (refinement.service.ts, STANDARD_MAX=10 · PARAGON_MAX=1010)
  * Hiçbiri diğerinin sayacını beslemez. Hiçbiri satılmaz: yaldız yalnız
  * kullanımla, mühür yalnız dağıtım defteriyle, çerçevenin altın çipi yalnız
  * KAZANIM İZİYLE (`rozetBasar`) doğar — Gold'la alınıp dövülen parça çerçeveyi

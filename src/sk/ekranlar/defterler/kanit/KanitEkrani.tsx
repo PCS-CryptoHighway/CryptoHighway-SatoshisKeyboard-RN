@@ -3,7 +3,7 @@
  * ekranı; A-17; iOS `KanitKozmetikleriView.swift` sayfa kabuğu +
  * `Components/Kanit/KanitRafiView.swift` raf yüzeyi).
  *
- * Üç raf: GILT GROUND · PERIOD SEAL · FORGE MARK. Her rafın kendi n/N sayacı
+ * Üç raf: GILT GROUND · PERIOD SEAL · REFORGE MARK. Her rafın kendi n/N sayacı
  * ve kendi besleyicisi var; hiçbiri satılmaz; kilitli karo ŞARTIYLA görünür.
  *
  * ÜÇ HÂL, İKİ DİL — üçü de çizilir, kilitli karo silinmez:
