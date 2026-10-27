@@ -412,7 +412,7 @@ def y7(tr, en, trb=None):
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
-        if "/icerik/" not in d and PAZAR_EN_KUCUK.search(v):
+        elif "/icerik/" not in d and PAZAR_EN_KUCUK.search(v):  # "player marketplace" yukarıda sayıldı
             isabet.append((d, y, "Y7 EN cümle içi küçük marketplace → Marketplace (onay 142 a)"))
     trb = trb or {}
     for (grup, sid), v in trb.items():
