@@ -3,7 +3,7 @@
   "dosyalar": {
     "icerik/craft.icerik.json": {
       "ev": "Server",
-      "sha256": "58491113aac6288f8eaa8512e625c0bc767daec5edded7300ca1346020386dfe",
+      "sha256": "4bc8a6e290c05f5871a1c98872c8e129781d82c89967ad3353d74f823fbf1335",
       "sayfa": 9
     },
     "icerik-tr/craft.icerik.tr.json": {
@@ -73,7 +73,7 @@
     },
     "icerik/transparency.icerik.json": {
       "ev": "Server",
-      "sha256": "a06e82426a6cd82671522330c74c4711ab70835480ecf3a539e899c8422de44a",
+      "sha256": "d67a346a303abe6961ad427f6b69adaa3d21dfeb13cb982346ee5cca57112b69",
       "sayfa": 10
     },
     "icerik-tr/transparency.icerik.tr.json": {

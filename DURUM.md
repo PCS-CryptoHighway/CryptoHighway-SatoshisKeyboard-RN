@@ -1,3 +1,7 @@
+## 2026-10-27 · RN Blok 491 — KUYRUK (27): ⓘ EN «marketplace» → Marketplace (Server aynası) + Y7 `/icerik/` dışlaması kapandı · dal `sk-rn-info-pazar-491`, taban **ee8ecda9**, Server `sk-server-info-pazar-491` · iOS `sk-ios-info-pazar-491` · onay 144 bekler, push YOK
+
+- `bilgi-ayna.mjs --ios ../IOS-info-pazar-491 --server ../Server-info-pazar-491`: craft + transparency EN 2 bayt + AYNA.json; TR 0. `tr_yatirilan` Y7 EN küçük marketplace artık ⓘ aynasını da tarar (Server P4 kuralı aldı); mutasyon 56/56 (M49/M50 ⓘ geri → 🔴).
+
 ## 2026-10-27 · Blok 490 · KUYRUK (26) + (23) · dal `sk-rn-pazar-490`, taban **ea24c64a** · **push yok (onay 143 bekliyor)**
 
 - (26) iOS'tan üreteçle ayna: rehber `lfa.tut.virtual.gold.d` · mağaza `purchase.gold.body` «Marketplace»; RN'ye özgü 1.3 kilit ekranı `lockScreen.modules.nfts` «upcoming Marketplace». Y7: EN küçük «marketplace» 0, Şartlar §3 «an in-game marketplace» (Server baytı, tür betimi) adıyla istisna, bayatlarsa 🔴; ⓘ ve API yolu dışarıda. (İlk sayımım 0 demişti — desen yanlıştı; filo `sk_rehber_dil`/`sk_magaza_sozlesme` ayrışmayı gösterdi.)

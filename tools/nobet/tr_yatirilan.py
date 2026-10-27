@@ -29,7 +29,8 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
        kaynak dizelerinde (src .ts/.tsx) ikisi ve "pazar yeri" 0. Defter: `pazar489_onaysiz_tr.txt` (+ onaylı eşi)
        her satırının baytı canlı değere eşit, satır sayısı 1 (yazan çıkaramaz), iki defterde birden 🔴.
        (RN Blok 490 · onay 142 NOT a) EN değerlerinde cümle içi küçük "marketplace" 0 (özel ad Marketplace);
-       ⓘ EN Server baytıdır → sayılmaz; API yolu "/marketplace" sayılmaz.
+       API yolu "/marketplace" sayılmaz. (RN Blok 491) Server ⓘ EN de büyük yazınca (Server nöbeti
+       `tr-info-tpsl-pazar` P4) ⓘ aynası (`/icerik/`) da taranır; dışlama kapandı.
   Y8 — (RN Blok 108, Server Blok 101 · KARAR 58 c) TR ⓘ (kabuk + terminal) emir adlarını Türkçe söyler:
        "take-profit / stop-loss / trailing" 0; çapa: terminal ⓘ TR "kâr al" · "zarar durdur" · "izleyen stop".
 
@@ -416,7 +417,7 @@ def y7(tr, en, trb=None):
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
-        elif "/icerik/" not in d and PAZAR_EN_KUCUK.search(v) and (d, y) not in PAZAR_EN_KUCUK_ISTISNA:
+        elif PAZAR_EN_KUCUK.search(v) and (d, y) not in PAZAR_EN_KUCUK_ISTISNA:
             isabet.append((d, y, "Y7 EN cümle içi küçük marketplace → Marketplace (onay 142 a)"))
     for yer, gerekce in PAZAR_EN_KUCUK_ISTISNA.items():  # öz sınav başka tablo verir; ölçü yalnız gerçek katalogda
         if yer[0] in {d for d, _ in en} and not PAZAR_EN_KUCUK.search(en.get(yer, "")):
@@ -496,6 +497,7 @@ def oz_sinama():
         (len(y7({}, {("x", "a"): "Used for reforge cost + player marketplace currency"})), 1),
         (len(y7({}, {("x", "a"): "Used for Reforge and marketplace."})), 1),
         (len(y7({}, {("x", "a"): "GET /marketplace/pairs"})), 0),
+        (len(y7({}, {("src/sk/bilgi/icerik/craft.icerik.json", "a"): "plus marketplace commissions"})), 1),
         (len(y7({("x", "a"): "Reforge bedeli + pazarın para birimi"}, {("x", "a"): "Used for reforge cost + Marketplace currency"})), 0),
         (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
         (len(y8({("terminal", "a"): "Stop-Loss ve TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
