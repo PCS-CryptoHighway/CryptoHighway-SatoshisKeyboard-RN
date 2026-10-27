@@ -25,6 +25,9 @@ EN ve anahtar/kod adı dokunulmaz (59 o · 77 d).
   Y7 — (KARAR 78) Pazar tek ad: TR değerlerinde "Marketplace / MarketPlace / pazar yeri" 0 (TR "Pazar/pazar");
        EN değerlerinde "MarketPlace" yazımı 0 (EN "Marketplace"). Android geçersiz kılması ve ⓘ dahil.
        (RN Blok 108: Server Blok 101 75524aee ⓘ'yi düzeltti → craft.fee · transparency.stock istisnası kapandı.)
+       (RN Blok 489 · KARAR 78 c) TR "oyuncu pazarı" 0; EN "player marketplace" 0 (ad tek söz: Marketplace);
+       kaynak dizelerinde (src .ts/.tsx) ikisi ve "pazar yeri" 0. Defter: `pazar489_onaysiz_tr.txt` (+ onaylı eşi)
+       her satırının baytı canlı değere eşit, satır sayısı 1 (yazan çıkaramaz), iki defterde birden 🔴.
   Y8 — (RN Blok 108, Server Blok 101 · KARAR 58 c) TR ⓘ (kabuk + terminal) emir adlarını Türkçe söyler:
        "take-profit / stop-loss / trailing" 0; çapa: terminal ⓘ TR "kâr al" · "zarar durdur" · "izleyen stop".
 
@@ -120,8 +123,11 @@ TAPE_ISTISNA = {
 STAKE_EN = re.compile(r"\bstak(?:e|es|ed)\b", re.I)
 STAKE_YANLIS = re.compile(r"miktar|bahis|ayrılan")
 STAKE_CIFT_EN_AZ = 4  # 2026-10-08: lonca clash.match.stake + uyanış arcade giriş/iade/void
-PAZAR_TR = re.compile(r"market\s*place|pazar\s*yer")
-PAZAR_EN_YAZIM = re.compile(r"MarketPlace")
+PAZAR_TR = re.compile(r"market\s*place|pazar\s*yer|oyuncu\s+pazar")
+PAZAR_EN_YAZIM = re.compile(r"MarketPlace|[Pp]layer\s+[Mm]arketplace")
+PAZAR_LITERAL = re.compile(r"oyuncu\s+pazar|pazar\s*yer|player\s+marketplace")
+DEFTER_489 = ("tools/nobet/pazar489_onaysiz_tr.txt", "tools/nobet/pazar489_onayli.txt")
+DEFTER_489_SATIR = 1
 ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 # RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
 # Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
@@ -197,6 +203,8 @@ def literal_isabetleri(dosyalar):
                     s = m.group(2)
                     if " " in s and (BANKROLL_EN.search(s) or BANKROL_TR.search(kucuk(s))):
                         isabet.append((d, f"satır {no}", "Y1 kaynak dizesinde bankroll/bankrol"))
+                    if PAZAR_LITERAL.search(kucuk(s)):
+                        isabet.append((d, f"satır {no}", "Y7 kaynak dizesinde oyuncu pazarı / pazar yeri / player marketplace (78)"))
     return isabet
 
 
@@ -410,6 +418,32 @@ def y7(tr, en, trb=None):
     return isabet
 
 
+def y7_defter(tr):
+    """Blok 489 defteri (onay 142): her satırın baytı canlı TR değerine eşit; yazan çıkaramaz."""
+    isabet, gorulen = [], {}
+    for ad in DEFTER_489:
+        yol = os.path.join(KOK, ad)
+        if not os.path.isfile(yol):
+            continue
+        with open(yol, encoding="utf-8") as f:
+            for s in f.read().splitlines():
+                if not s.strip() or s.startswith("#"):
+                    continue
+                p = s.split("\t")
+                if len(p) != 3:
+                    isabet.append((ad, s[:40], "Y7 defter 489 bozuk satır"))
+                    continue
+                gorulen[(p[0], p[1])] = gorulen.get((p[0], p[1]), 0) + 1
+                if tr.get((p[0], p[1])) != p[2]:
+                    isabet.append((p[0], p[1], "Y7 defter 489 baytı canlı değerden sapıyor"))
+    for (d, y), adet in gorulen.items():
+        if adet > 1:
+            isabet.append((d, y, "Y7 defter 489: satır iki defterde birden"))
+    if len(gorulen) != DEFTER_489_SATIR:
+        isabet.append(("tools/nobet", "pazar489", f"Y7 defter 489 {len(gorulen)} satır ≠ {DEFTER_489_SATIR} (KARAR 81 c)"))
+    return isabet
+
+
 def y8(trb):
     """TR ⓘ'de emir adları Türkçe (58 c); çapa terminal ⓘ'sinde (silerek yeşil olunmaz)."""
     isabet = []
@@ -444,6 +478,9 @@ def oz_sinama():
         (len(y7({("x", "a"): "Marketplace Geçmişi"}, {})), 1),
         (len(y7({("x", "a"): "Pazarı Aç"}, {("x", "a"): "Open Marketplace"})), 0),
         (len(y7({}, {("x", "a"): "System, MarketPlace, Trade"})), 1),
+        (len(y7({("x", "a"): "Reforge bedeli + OYUNCU PAZARININ para birimi"}, {})), 1),
+        (len(y7({}, {("x", "a"): "Used for reforge cost + player marketplace currency"})), 1),
+        (len(y7({("x", "a"): "Reforge bedeli + pazarın para birimi"}, {("x", "a"): "Used for reforge cost + Marketplace currency"})), 0),
         (bool(STAKE_YANLIS.search(kucuk("MİKTAR GERİ DÖNDÜ"))), True),
         (len(y8({("terminal", "a"): "Stop-Loss ve TRAILING stop", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
         (len(y8({("terminal", "a"): "Take profit", ("terminal", "b"): "kâr al zarar durdur izleyen stop"})), 1),
@@ -478,7 +515,7 @@ def main():
     atr, aen = android_degerleri()
     trb = bilgi_sayfalari("tr")
     isabet = (y1(tr, en) + y1_capa() + literal_isabetleri(kaynak) + y2(tr, kaynak) + y3(tr, en) + y4(tr, en)
-              + y6(tr, en) + y7({**tr, **atr}, {**en, **aen}, trb) + y8(trb))
+              + y6(tr, en) + y7({**tr, **atr}, {**en, **aen}, trb) + y7_defter(tr) + y8(trb))
     for d, y, k in isabet:
         print(f"  {d} · {y} · {k}")
     ozet = (f"{len(tr)} TR · {len(en)} EN değeri · {len(kaynak)} kaynak · {len(KONULAR)} bildirim konusu × 4 yüzey · "

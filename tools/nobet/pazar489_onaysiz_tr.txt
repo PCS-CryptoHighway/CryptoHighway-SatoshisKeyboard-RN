@@ -1,0 +1,4 @@
+# ONAYSIZ TR — RN Blok 489 (DERSLER KARAR 78: «oyuncu pazarı» → pazar; nöbet tr_yatirilan Y7). iOS ikizi IOS sk-ios-pazar-489 aynı bayt.
+# Yazan satırı ÇIKARMAZ (KARAR 81 c) — onay 142 başka göz. Onaylanınca satır pazar489_onayli.txt'ye geçer (aynı bayt kuralı).
+# Biçim: dosya<TAB>anahtar<TAB>yeni TR bayt.
+src/sk/ekranlar/magaza/dil/tr.json	guide.gold.i2	Reforge bedeli + pazarın para birimi
