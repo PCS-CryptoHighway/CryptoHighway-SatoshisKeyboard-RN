@@ -67,15 +67,19 @@ M = [
     ("M37 Trades filtresi Geçmiş'e döner", LO, "\"trades\": \"İşlemler\"", "\"trades\": \"Geçmiş\""),
     ("M38 Android primer trade döner", "src/sk/ekranlar/ayarlar/dil/android.json",
      "Sistem, Pazar, İşlem", "Sistem, Pazar, Trade"),
-    ("M39 ayna trade istisnası bayat (Server çekmece indi, liste kalmış)", "src/sk/kabuk/dil/tr.json",
-     "PİYASA · TRADE", "PİYASA · İŞLEM"),
+    # Blok 505: eski M39 «PİYASA · TRADE» → «İŞLEM» istisna BAYAT yolunu sınıyordu; ayna indi, AYNA_TRADE
+    # boşaldı, çapa 0 kez (geçersiz). Canlı risk tersi: istisna yokken çekmece aynasına TRADE geri döner.
+    ("M39 çekmece aynasına TRADE döner (AYNA_TRADE boş, istisna kapandı)", "src/sk/kabuk/dil/tr.json",
+     "\"sk.bolum.market.trade\": \"PİYASA · İŞLEM\"", "\"sk.bolum.market.trade\": \"PİYASA · TRADE\""),
     ("M40 Koşullar §8 «(Real World Trading)»a döner (hukuki istisna kapandı, RN 477)", LO,
      "(gerçek dünya işlemi)", "(Real World Trading)"),
     # Blok 272 eki 3 · onay 16 D-1/D-2 (orkestra KARARI)
     ("M42 TR CPC döner (defter dışı yaprak)", LO, "\"Henüz eşya yok\"", "\"Henüz CPC yok\""),
     ("M43 EN CPC döner (defter dışı yaprak)", "src/localization/locales/en.json", "\"No items yet\"", "\"No CPC yet\""),
-    ("M44 EN backend döner (Laser loadout)", "src/localization/locales/en.json",
-     "items coming from the server:", "items coming from the backend:"),
+    # Blok 505: Laser loadout cümlesi RN 338'de yeniden yazıldı («items coming from the server:» gitti, çapa
+    # 0 kez); aynı rolün bugünkü satırı `slotsBody`.
+    ("M44 EN backend döner (Laser loadout yuvaları)", "src/localization/locales/en.json",
+     "the items you own from the server.", "the items you own from the backend."),
     ("M45 LFA Mini etiketi katalogdan sabit CPC'ye döner", "src/screens/LFAMiniScreen/index.tsx",
      ">{t('lfa.screen.cpc')}</Text>", ">CPC</Text>"),
     # Blok 272 eki 4 · onay 17 RN (KARAR 101 · 104)
