@@ -22,6 +22,7 @@
 import React from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
+import { useAuthStore } from '../../../../store/authStore';
 import { SkAksiyonTusu, SkRozet, SkYuzeyDurumu, SkYuzeyEtiketi, SkYuzeyKarti } from '../../../ekran/SkYuzey';
 import { SkYazi } from '../../../kabuk/SkYazi';
 import { rdl } from '../../../kabuk/tema';
@@ -31,7 +32,7 @@ import { yasYazisi } from '../../../terminal/grafik/cevrimdisi';
 import { cogulTf, t, tf } from '../dil';
 import { para, pnl, pnlRolu } from '../bicim';
 import { hataMetni, sinyallerOku, type TrainHatasi } from '../servis';
-import type { AcikSinyal, HamNesne, P02Onizleme, SinyalYonu, Tur } from '../tipler';
+import type { AcikSinyal, HamNesne, KisiselSure, P02Onizleme, SinyalYonu, Tur } from '../tipler';
 import { GeriSayim } from '../bilesen';
 import type { KalipBaglami } from './kayit';
 
@@ -77,9 +78,36 @@ const Satir: React.FC<{ etiket: string; deger?: string; rol?: string }> = ({ eti
   );
 };
 
+/**
+ * P02 kişisel süre (tetikten girişe, KARAR 14) — iOS `SKKisiselSureSatiri`.
+ * Sayılar sunucudan; ölçüm yoksa değer "—" (sayı uydurulmaz).
+ */
+export const kisiselSureMetni = (s: KisiselSure | null): string =>
+  s
+    ? `${t('sk.train.etiket.ortalama')} ${yasYazisi(s.ortalamaMs)} · ${t('sk.train.etiket.medyan')} ${yasYazisi(s.medyanMs)}`
+    : '—';
+
+export const KisiselSureSatiri: React.FC<{ sure: KisiselSure | null }> = ({ sure }) => {
+  const r = rdl();
+  return (
+    <View testID="train-p02-kisisel-sure" style={styles.satir}>
+      <View style={styles.dikey}>
+        <SkYuzeyEtiketi metin={t('sk.train.etiket.kisiselSure')} bilgi="train.ders.p02" />
+        {sure ? <SkYuzeyDurumu metin={tf('sk.train.etiket.olcum', tam(sure.olcum))} /> : null}
+      </View>
+      <View style={styles.esnek} />
+      <SkYazi rol="satirMetni" renk={sure ? r.metin : r.soluk} tekSatir>{kisiselSureMetni(sure)}</SkYazi>
+    </View>
+  );
+};
+
+/** Bir `GET /sinyaller` turu; `kalanMs` = bu dersin teklifinin penceresi (döngü cevaptan okur, state'ten değil). */
+type Okuma = { durum: 'dolu' | 'kalici' | 'hata' | 'eski'; kalanMs?: number };
+
 export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const r = rdl();
   const odakta = useIsFocused();
+  const uid = useAuthStore(s => s.user?.uid);
   // Açılışta durum bilinmeyebilir (`unknown`/null): yalnız açıkça arkadaysa sorma.
   const [onde, setOnde] = React.useState(AppState.currentState !== 'background' && AppState.currentState !== 'inactive');
   const [sinyaller, setSinyaller] = React.useState<AcikSinyal[] | null>(null);
@@ -89,9 +117,12 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
   const [secilenKesme, setSecilenKesme] = React.useState<string | null>(null);
   const [mesgul, setMesgul] = React.useState(false);
   const [kararHatasi, setKararHatasi] = React.useState<TrainHatasi | null>(null);
+  // İstek sırası (DersListesi deseni): yalnız en son isteğin cevabı yazılır.
+  const istek = React.useRef(0);
 
   const { sefer, ders } = baglam;
-  const teklif = sinyaller?.find(s => s.sinyal.dersId === ders.id) ?? null;
+  // Okuma hatasında eski teklif çizilmez (veri zaten silinir; çift kapı).
+  const teklif = okumaHatasi ? null : sinyaller?.find(s => s.sinyal.dersId === ders.id) ?? null;
   const acikIslem = [...sefer.turlar].reverse().find(x => x.kalip === 'sinyal-seferi' && x.durum === 'ACIK') ?? null;
   const kacanlar = sefer.turlar
     .filter(x => x.kalip === 'sinyal-seferi' && (x.durum === 'KACIRILDI_GECERLI' || x.durum === 'KACIRILDI_HATA'))
@@ -107,40 +138,61 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
     return () => abone.remove();
   }, []);
 
-  const yukle = React.useCallback(async (): Promise<'dolu' | 'kalici' | 'hata'> => {
+  // Oturum değişince önceki oyuncunun teklifi ve seçimleri düşer; uçan cevap da (sayaç artar).
+  const oncekiUid = React.useRef(uid);
+  React.useEffect(() => {
+    if (oncekiUid.current === uid) return;
+    oncekiUid.current = uid;
+    istek.current += 1;
+    setSinyaller(null);
+    setOkumaHatasi(null);
+    setSecilenRisk(null);
+    setSecilenKesme(null);
+    setKararHatasi(null);
+  }, [uid]);
+
+  const dersId = ders.id;
+  const yukle = React.useCallback(async (): Promise<Okuma> => {
+    const no = ++istek.current;
     const c = await sinyallerOku();
+    if (no !== istek.current) return { durum: 'eski' };
     if (c.hata) {
+      setSinyaller(null);
       setOkumaHatasi(c.hata);
-      return c.hata.tur === 'modulKapali' || c.hata.tur === 'hesapGerekli' ? 'kalici' : 'hata';
+      return { durum: c.hata.tur === 'modulKapali' || c.hata.tur === 'hesapGerekli' ? 'kalici' : 'hata' };
     }
     setSinyaller(c.veri);
     setOkunduAn(Date.now());
     setOkumaHatasi(null);
-    return 'dolu';
-  }, []);
+    return { durum: 'dolu', kalanMs: c.veri.find(s => s.sinyal.dersId === dersId)?.kalanMs };
+  }, [dersId]);
 
   // Döngü yalnız ekrandayken ve öndeyken. Teklif varsa 15 sn (ya da pencere dolunca);
   // yoksa sıradaki kapanışta; hata sürdükçe aralık seyrelir (tavan 30 sn); kalıcı hata biter.
-  const teklifKalan = teklif?.kalanMs;
+  // Bekleme cevabın `kalanMs`inden hesaplanır: her cevapta azalan sayı effect'i yeniden
+  // KURMAZ (yoksa her cevap hemen yeni istek doğurur — sel).
+  const siradakiTur = baglam.sefer.siradakiTur;
   React.useEffect(() => {
     if (!odakta || !onde) return;
     let iptal = false;
     let id: ReturnType<typeof setTimeout> | undefined;
     let deneme = 0;
+    let kalan: number | undefined;
     const tur = async () => {
       const s = await yukle();
-      if (iptal || s === 'kalici') return;
-      deneme = s === 'dolu' ? 0 : deneme + 1;
-      const siradaki = baglam.sefer.siradakiTur ? Date.parse(baglam.sefer.siradakiTur) : NaN;
-      let bekle = teklifKalan !== undefined
-        ? Math.min(15_000, Math.max(1_000, teklifKalan + 1_000))
+      if (iptal || s.durum === 'kalici') return;
+      if (s.durum === 'dolu') { deneme = 0; kalan = s.kalanMs; }
+      else if (s.durum === 'hata') { deneme += 1; kalan = undefined; }
+      const siradaki = siradakiTur ? Date.parse(siradakiTur) : NaN;
+      let bekle = kalan !== undefined
+        ? Math.min(15_000, Math.max(1_000, kalan + 1_000))
         : Number.isFinite(siradaki) ? Math.min(60_000, Math.max(5_000, siradaki - Date.now() + 5_000)) : 60_000;
       if (deneme > 0) bekle = Math.max(bekle, Math.min(30_000, 1_000 * 2 ** deneme));
       id = setTimeout(tur, bekle);
     };
     tur();
     return () => { iptal = true; if (id) clearTimeout(id); };
-  }, [odakta, onde, yukle, teklifKalan, baglam.sefer.siradakiTur]);
+  }, [odakta, onde, yukle, siradakiTur, uid]);
 
   const gir = async (s: AcikSinyal, o: P02Onizleme | null) => {
     if (!o || mesgul) return;
@@ -299,6 +351,7 @@ export const KalipSinyal: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
             <SkYuzeyDurumu metin={cogulTf('sk.train.p02.olcum', s.olcum.gereken, tam(s.olcum.gereken), tam(s.olcum.n), tam(s.olcum.gereken))} />
           ) : null}
         </View>
+        {s.kisiselSure ? <KisiselSureSatiri sure={s.kisiselSure} /> : null}
         <SkAksiyonTusu
           testID="train-p02-giris"
           etiket={t(long ? 'sk.m3.piyasa.bilet.longAc' : 'sk.m3.piyasa.bilet.shortAc')}

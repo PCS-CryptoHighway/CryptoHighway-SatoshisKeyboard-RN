@@ -33,6 +33,7 @@ import {
 import { turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
 import { KalipGorunumu } from './kalip/kayit';
+import { useAuthStore } from '../../../store/authStore';
 
 /** Açık ya da en son tur (sıraya göre). */
 export const guncelTur = (s: Sefer | null): Tur | null =>
@@ -77,18 +78,34 @@ export const DersOynatici: React.FC = () => {
   const bekleyenAnahtar = React.useRef<string | null>(null);
   const yasiyor = React.useRef(true);
   React.useEffect(() => () => { yasiyor.current = false; }, []);
+  // İstek sırası (DersListesi deseni): yalnız en son `seferOku` cevabı yazılır.
+  const istek = React.useRef(0);
+  // Oturum nesli: uid değişince önceki oyuncunun uçan cevapları (ders · sefer açılışı) düşer.
+  const nesil = React.useRef(0);
+  const uid = useAuthStore(s => s.user?.uid);
 
   const seferYaz = (s: Sefer) => {
     seferRef.current = s;
     setSefer(s);
   };
 
+  const seferSil = () => {
+    seferRef.current = null;
+    setSefer(null);
+  };
+
+  /** `true` = ritim sürer. Eski cevap yazılmaz ama ritmi durdurmaz (yeni istek yazacak). */
   const tazele = React.useCallback(async (): Promise<boolean> => {
     const s = seferRef.current;
     if (!s) return false;
+    const no = ++istek.current;
     const c = await seferOku(s.id);
     if (!yasiyor.current) return false;
+    if (no !== istek.current) return seferRef.current !== null;
     if (c.hata) {
+      // Hata = eski sefer çizilmez (TrainKoku/DersListesi emsali); odak ya da öne geliş
+      // `yukle()` ile geri getirir (devam eden sefer `seferAc` idempotent).
+      seferSil();
       setHata(c.hata);
       return false;
     }
@@ -105,10 +122,11 @@ export const DersOynatici: React.FC = () => {
   };
 
   const seferiGetir = React.useCallback(async () => {
+    const n = nesil.current;
     setCalisiyor(true);
     setHata(null);
     const c = await seferAcIstegi(dersId);
-    if (!yasiyor.current) return;
+    if (!yasiyor.current || n !== nesil.current) return;
     setCalisiyor(false);
     if (c.hata) {
       setHata(c.hata);
@@ -117,9 +135,11 @@ export const DersOynatici: React.FC = () => {
   }, [dersId]);
 
   const yukle = React.useCallback(async () => {
+    const n = nesil.current;
     const d = await dersOku(dersId);
-    if (!yasiyor.current) return;
+    if (!yasiyor.current || n !== nesil.current) return;
     if (d.hata) {
+      setDers(null);
       setYukleme(kokDurumu(d.hata));
       return;
     }
@@ -130,10 +150,32 @@ export const DersOynatici: React.FC = () => {
   }, [dersId, tazele, seferiGetir]);
 
   useFocusEffect(React.useCallback(() => { yukle(); }, [yukle]));
+  const yukleRef = React.useRef(yukle);
+  yukleRef.current = yukle;
+  // Öne geliş: sefer varsa ritim yeniden kurulur; hata seferi sildiyse ders + sefer baştan okunur.
   React.useEffect(() => {
-    const abone = AppState.addEventListener('change', s => { if (s === 'active') setRitim(x => x + 1); });
+    const abone = AppState.addEventListener('change', s => {
+      if (s !== 'active') return;
+      if (seferRef.current) setRitim(x => x + 1);
+      else yukleRef.current();
+    });
     return () => abone.remove();
   }, []);
+
+  // Oturum değişimi: önceki oyuncunun seferi, hatası ve bekleyen tur anahtarı düşer;
+  // uçan cevaplar (sayaç + nesil) yazılmaz; yeni oyuncu için ders baştan okunur.
+  const oncekiUid = React.useRef(uid);
+  React.useEffect(() => {
+    if (oncekiUid.current === uid) return;
+    oncekiUid.current = uid;
+    istek.current += 1;
+    nesil.current += 1;
+    bekleyenAnahtar.current = null;
+    seferSil();
+    setHata(null);
+    setCalisiyor(false);
+    yukleRef.current();
+  }, [uid]);
 
   // Tazeleme ritmi (WS yok): tek zamanlayıcı; sefer değişince ya da öne gelişte yeniden kurulur.
   React.useEffect(() => {
