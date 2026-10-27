@@ -67,7 +67,7 @@
   "purchase.founder.genesisOnly": "GENESIS ONLY",
   "purchase.founder.get": "GET",
   "purchase.gold.bestRate": "BEST RATE",
-  "purchase.gold.body": "Secondary currency. Used for Reforge cost + marketplace. Virtual $ is never sold — earned in play.",
+  "purchase.gold.body": "Secondary currency. Used for Reforge cost + Marketplace. Virtual $ is never sold — earned in play.",
   "purchase.gold.forgeLevels": "≈ %d reforge levels from +0",
   "purchase.gold.loading": "Loading packs…",
   "purchase.gold.what": "WHAT IS GOLD?",

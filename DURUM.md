@@ -1,3 +1,9 @@
+## 2026-10-27 · Blok 490 · KUYRUK (26) + (23) · dal `sk-rn-pazar-490`, taban **ea24c64a** · **push yok (onay 143 bekliyor)**
+
+- (26) iOS'tan üreteçle ayna: rehber `lfa.tut.virtual.gold.d` · mağaza `purchase.gold.body` «Marketplace»; RN'ye özgü 1.3 kilit ekranı `lockScreen.modules.nfts` «upcoming Marketplace». Y7: EN küçük «marketplace» 0, Şartlar §3 «an in-game marketplace» (Server baytı, tür betimi) adıyla istisna, bayatlarsa 🔴; ⓘ ve API yolu dışarıda. (İlk sayımım 0 demişti — desen yanlıştı; filo `sk_rehber_dil`/`sk_magaza_sozlesme` ayrışmayı gösterdi.)
+- (23) `STAKE_CIFT_EN_AZ` 4 → **10** (guard'ın kendi y6 sayacı: 10 çift) → M23 artık kırmızı. Mutasyon **54/54** (M45–M48 yeni).
+- Kabul: jest `--no-cache` sk-magaza + sk-rehber 11 süit **122 ✓** · filo `--hizli` 🟢 70 · 🔴 0 · 🟠 1 · ⚪ 3 · ad taraması 0.
+
 ## 2026-10-27 · Blok 489 · KARAR 78 c kalanı: `guide.gold.i2` «oyuncu pazarı» → pazar · dal `sk-rn-pazar-489`, worktree `../RN-pazar-489`, taban **c46bfe3b** · **push yok (onay 142 bekliyor)**
 
 - **Ölçüm:** bildirim alt sayfası zaten «Pazar» (KARAR 78 c'nin RN payı önceden kapanmış); kalan TR «oyuncu pazarının» 1 + EN "player marketplace" 1 (`magaza/dil/{tr,en}.json` `guide.gold.i2`). Kaynak dizelerinde 0.
