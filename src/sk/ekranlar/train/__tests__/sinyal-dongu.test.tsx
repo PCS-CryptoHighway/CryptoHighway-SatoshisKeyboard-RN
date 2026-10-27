@@ -200,6 +200,28 @@ describe('P02 GET /sinyaller döngüsü (görüldü sözleşmesi)', () => {
     await act(async () => { r.unmount(); });
   });
 
+  it('(D4) uid değişimi sırasında uçan girişin hatası yeni oyuncunun P02 kartında satır doğurmaz, tuş meşgul kalmaz', async () => {
+    api.get.mockResolvedValue({ data: [sinyal()] });
+    let kararCoz!: (h: unknown) => void;
+    const kararVer = () => new Promise(res => { kararCoz = res; });
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await act(async () => {
+      r = ReactTestRenderer.create(
+        <KalipSinyal baglam={{ ders, sefer: sefer({ turlar: [tur({ durum: 'BEKLIYOR' })] }), tur: null, turAc: async () => null, kararVer } as never} />,
+      );
+    });
+    await bosalt();
+    await act(async () => { r.root.findByProps({ testID: 'train-p02-giris' }).props.basildi(); });
+    expect(kararCoz).toBeDefined();
+    await act(async () => { useAuthStore.setState({ user: { uid: 'oyuncu-b' } as never }); });
+    await bosalt();
+    await act(async () => { kararCoz({ tur: 'gecersizKarar' }); });
+    await bosalt();
+    expect(metin(r)).not.toContain('That choice is not valid for this round.');
+    expect(r.root.findByProps({ testID: 'train-p02-giris' }).props.acik).toBe(true);
+    await act(async () => { r.unmount(); });
+  });
+
   it('(R) teklif yok → sıradaki tur anına göre bekler; teklif gelince 15 sn ritmi', async () => {
     const siradaki = new Date(Date.now() + 40_000).toISOString();
     api.get.mockResolvedValueOnce({ data: [] });
