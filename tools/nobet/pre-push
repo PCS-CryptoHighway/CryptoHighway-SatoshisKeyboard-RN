@@ -16,6 +16,10 @@ if [ ! -f tools/nobetler.sh ]; then
   echo "   (Dal A-0'dan önce açıldıysa: 'git merge sk' ya da --no-verify ile bilerek geç.)"
   exit 1
 fi
+# Server çalışma ağacı TEK yerden çözülür (Blok 505): `SK_SUNUCU_KOK` yoksa ve ../Server
+# origin/sk ucunda değilse kanca nöbet koşmadan 🔴 verir — bayat ağacı ölçmek yerine.
+SUNUCU_ENV="$(bash tools/nobet/sunucu_koku.sh "$KOK")" || { echo "🔴 pre-push: Server kökü çözülemedi — push REDDEDİLDİ."; exit 1; }
+eval "$SUNUCU_ENV"
 bash tools/nobetler.sh --hizli
 case $? in
   0) exit 0 ;;

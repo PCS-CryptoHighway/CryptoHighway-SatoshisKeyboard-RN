@@ -1,3 +1,9 @@
+## 2026-10-27 · RN Blok 505 — KARAR 136 dilim 4 + esya_rn M39/M44 + pre-push Server kökü · dal `sk-505-rn`, taban **d67e5963** · orkestra d280ee8d · **push yalnız dal**
+
+- Dilim 4: `KanitEkrani.tsx:6` · `kanitKozmetikleri.ts:8` yorum «FORGE MARK» → «REFORGE MARK» (oyuncu metni 0). Çıplak `(?<!RE)FORGE MARK` RN'de 0.
+- esya_rn mutasyon: M39 (AYNA_TRADE boşaldı → istisna-bayat yolu imkânsız) ve M44 (Laser loadout cümlesi RN 338'de yeniden yazıldı) **mutant bayattı, nöbet kaçırmıyordu**. Canlı çapalar: M39 `sk.bolum.market.trade` «PİYASA · İŞLEM» → «TRADE» · M44 `slotsBody` «from the server.» → «backend.». Karne **154/156 · geçersiz 2 → 156/156 · geçersiz 0**.
+- pre-push: Server kökü `tools/nobet/sunucu_koku.sh`ten. `SK_SUNUCU_KOK` yoksa ve `../Server` HEAD ≠ `origin/sk` (ref `kardesRef.js`ten) → nöbet koşmadan 🔴; bulunan kök boş `SK_SERVER_DIR`/`SK_AYNA_SERVER`/`SK_SOZ402_SERVER`e yazılır. Ölçüm (../Server 5453afec, origin/sk 64fd9cee): eski kanca 61 sn, **2 sahte 🔴** (sk_kabuk_sozlesme · sk_uyanis_ayna — çalışma ağacı okuyan nöbetler); yeni kanca env'siz 0 sn açık 🔴, `SK_SUNUCU_KOK=../Server-reforge-mark-498` ile 60 sn · 🟢 70 · 🔴 0 · ⚪ 3 (ad listesi · openapi · web kökü, tabanda da). Sınama `sunucu_koku_mutasyon.py` S1–S6 + K1 ✅ · mutasyon 3/3. kardes_ref 🟢. jest `--no-cache` tools/jest + defterler 4 suite · 22 ✓.
+
 ## 2026-10-27 · RN Blok 494 — KARAR 57 f: TRIAL_ENDED fikstürü «Quantum Reforge» (Server 493 aynası, iOS probe eşi) · dal `RN-reforge-494`, taban **4f550b52** · **push yok (onay 147 bekliyor)**
 
 - `src/sk/deneme/__tests__/toren.test.tsx:269,273` «gone back to the forge» → «gone back to the Quantum Reforge». Ürün kodu değişmedi. jest `--no-cache` toren **14 ✓ · 3 atlandı** (atlananlar tabanda da). RN `src` «Quantum Forge»/REFINEMENT_COST ayrıştırması 0 → ayna yok.
