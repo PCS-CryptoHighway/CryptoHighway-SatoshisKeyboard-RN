@@ -4,7 +4,7 @@ M3 konu açıklaması geri siz dili: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 t
 M4 çapasız bildirim metni siz dili: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M5 TR bankrol (uyanış iade): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M6 TR sermaye (ⓘ Arena): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
-M7 EN bankroll (uyanış iade): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
+M7 EN bankroll (uyanış iade): bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M8 kaynak dizesinde bankroll: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M9 silerek yeşil: ⓘ stake cümlesi yatır demiyor: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M10 ölçüm kilidi: LSA ekranı geldi: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
@@ -19,7 +19,7 @@ M18 dedektör: vakum tabanı aşılır: bekle=OLCULEMEDI sonuc=OLCULEMEDI TUTTU 
 M20 Clash stake geri BAHİS: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M21 uyanış giriş geri miktar: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M22 uyanış void ayrılan: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 2 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
-M23 Y6 vakum: EN stake satırı wager olur: bekle=KIRMIZI sonuc=YESIL KAÇIRDI · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
+M23 Y6 vakum: EN stake satırı wager olur: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M19 EN konu adı MarketPlace yazımı: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M24 Android TR primer geri MarketPlace: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
 M25 Android EN primer geri MarketPlace: bekle=KIRMIZI sonuc=KIRMIZI TUTTU · 🔴 tr_yatirilan: 1 ihlal (KARAR 59 k · 77 · 78 · 58 c) · 5582 TR · 5995 EN değeri · 1103 kaynak · 5 bildirim konusu × 4 yüzey · istisna 5
@@ -50,4 +50,4 @@ K2 KONTROL: Dolap kapağı cümlesi değişir, kapak kalır: bekle=YESIL sonuc=Y
 K3 KONTROL: tuş kapağı biçimi serbest: bekle=YESIL sonuc=YESIL TUTTU · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
 M0' geri alındı, taban: YESIL · 🟢 tr_yatirilan: stake = yatırılan · Pazar tek ad · ⓘ emir adları TR · bildirim konusu tek ad, sen dili · tuş/şerit sözlüğü · 5582 TR · 5995 
 
-TUTTU 49/50 · git status: temiz
+TUTTU 50/50 · git status: temiz
