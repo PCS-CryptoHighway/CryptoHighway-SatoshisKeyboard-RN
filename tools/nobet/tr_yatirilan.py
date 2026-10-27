@@ -133,6 +133,10 @@ PAZAR_LITERAL = re.compile(r"oyuncu\s+pazar|pazar\s*yer|player\s+marketplace")
 DEFTER_489 = ("tools/nobet/pazar489_onaysiz_tr.txt", "tools/nobet/pazar489_onayli.txt")
 DEFTER_489_SATIR = 1
 PAZAR_EN_KUCUK = re.compile(r"(?<![/\w.])marketplace\b")
+# Tür betimi (rol adı değil), Server hukuk baytı: «an in-game marketplace» (KARAR 78 · onay 126/142). Bayatlarsa 🔴.
+PAZAR_EN_KUCUK_ISTISNA = {
+    ("src/localization/locales/en.json", "termsOfUse.sections[2].content"): "Server TERMS_EN §3 baytı, tür betimi",
+}
 ANDROID_AYAR = "src/sk/ekranlar/ayarlar/dil/android.json"
 # RN Blok 108: Server Blok 101 (2eb98a99) ⓘ'yi düzeltti; craft.fee · transparency.stock istisnası kapandı.
 # Tablo boş kalır — yeni istisna gerekçe ve kapanış koşuluyla eklenir.
@@ -412,8 +416,11 @@ def y7(tr, en, trb=None):
     for (d, y), v in en.items():
         if PAZAR_EN_YAZIM.search(v):
             isabet.append((d, y, "Y7 EN MarketPlace → Marketplace (78)"))
-        elif "/icerik/" not in d and PAZAR_EN_KUCUK.search(v):  # "player marketplace" yukarıda sayıldı
+        elif "/icerik/" not in d and PAZAR_EN_KUCUK.search(v) and (d, y) not in PAZAR_EN_KUCUK_ISTISNA:
             isabet.append((d, y, "Y7 EN cümle içi küçük marketplace → Marketplace (onay 142 a)"))
+    for yer, gerekce in PAZAR_EN_KUCUK_ISTISNA.items():  # öz sınav başka tablo verir; ölçü yalnız gerçek katalogda
+        if yer[0] in {d for d, _ in en} and not PAZAR_EN_KUCUK.search(en.get(yer, "")):
+            isabet.append((*yer, f"Y7 bayat EN küçük marketplace istisnası — satırı sil ({gerekce})"))
     trb = trb or {}
     for (grup, sid), v in trb.items():
         yer = (f"{BILGI_TR}/{grup}", sid)

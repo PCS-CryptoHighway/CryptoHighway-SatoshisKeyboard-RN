@@ -98,6 +98,8 @@ M = [
     ("M42b onaylı satır onaysız deftere döner (ters kural, onay 142)", "KIRMIZI", D489_ONAYSIZ, "defter boş.", "defter boş.\nsrc/sk/ekranlar/magaza/dil/tr.json\tguide.gold.i2\tReforge bedeli + pazarın para birimi"),
     ("M45 EN rehber geri: Reforge and marketplace", "KIRMIZI", RH_EN, "Used for Reforge and Marketplace.", "Used for Reforge and marketplace."),
     ("M46 EN mağaza geri: Reforge cost + marketplace", "KIRMIZI", MG_EN, "Reforge cost + Marketplace. Virtual", "Reforge cost + marketplace. Virtual"),
+    ("M47 EN kilit ekranı geri: upcoming marketplace", "KIRMIZI", LO_EN, "the upcoming Marketplace.", "the upcoming marketplace."),
+    ("M48 Şartlar tür betimi istisnası bayatlar", "KIRMIZI", LO_EN, "includes an in-game marketplace where", "includes an in-game market where"),
     ("M43 canlı bayt defterden sapar", "KIRMIZI", MG, '"Reforge bedeli + pazarın para birimi"', '"Reforge bedeli + pazar para birimi"'),
     ("M44 kaynak dizesinde oyuncu pazarı", "KIRMIZI", RM, "['guide.gold.title',", "['oyuncu pazarı başlığı', 'guide.gold.title',"),
     # kontroller
