@@ -52,7 +52,7 @@
   "fight.bout.trainingYield": "ANTRENMAN VERİMİ — YUVALAR KAPANDI, İLERLEME İŞLENDİ",
   "fight.cta.attackAgain": "YENİDEN SALDIR",
   "fight.cta.oneMore": "BİR MAÇ DAHA",
-  "fight.dojo.kataLine": "%d VURUŞ · %ds",
+  "fight.dojo.kataLine": "%d VURUŞ · %d SN",
   "fight.dojo.nextFull": "SONRAKİ MAÇ · TAM ÖDÜL",
   "fight.dojo.nextHalf": "SONRAKİ MAÇ · %50 ÖDÜL",
   "fight.dojo.slotRule": "1-3. yuvalar tam öder, 4-6 yarım, sonrası saf antrenman. Yenilgi asla yuva yakmaz.",

@@ -166,7 +166,7 @@
   "recordhall.lesson.body": "LESSON TAKEN. The session is closed and the file keeps the mark. It pays nothing. It is not a reward; it is a record, and it does not come off.",
   "recordhall.lesson.header": "LESSON TAKEN",
   "recordhall.lesson.open": "SESSION OPEN",
-  "recordhall.lesson.open.since": "SESSION OPEN · %d POSITIONS SINCE",
+  "recordhall.lesson.open.since": "SESSION OPEN · %1$d POSITIONS SINCE",
   "recordhall.lesson.takenOn": "TAKEN ON POSITION %d",
   "recordhall.lesson.written": "WRITTEN %@",
   "recordhall.lore": "The hall was not built to keep your best day. Your best day was already kept, and one number is a poor witness. The hall keeps the ordinary ones: the run that ended at forty, the position you opened without a line, the seven files that turned out to be the same file wearing seven dates. A record is not a trophy. It is the only thing that lets the next attempt begin with evidence instead of a guess. It is not sold here, and it never could be: it was measured off you, and it is only being handed back.",

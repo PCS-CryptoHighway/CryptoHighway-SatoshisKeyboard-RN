@@ -36,6 +36,8 @@
   "events.cal.startingSoon": "YAKINDA BAŞLIYOR",
   "events.cal.startsIn": "%@ sonra başlar",
   "events.cal.startsNow": "Şimdi başlıyor",
+  "events.calendar.entered": "KATILDIN",
+  "events.calendar.enteredScore": "KATILDIN · %1$@ puan",
   "events.none.body": "Etkinlikler takvimle açılır. Hiçbiri canlı değilken Streak'in ve sezon işlemeye devam eder.",
   "events.none.bodyNoSeason": "Etkinlikler takvimle açılır. Hiçbiri canlı değilken Streak'in işlemeye devam eder.",
   "events.none.cta": "Highway Pass'i aç",

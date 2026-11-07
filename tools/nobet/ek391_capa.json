@@ -56,6 +56,13 @@
   "kaynak": "tc"
  },
  {
+  "dosya": "src/sk/piyasa/dil/tr.json",
+  "anahtar": "sk.m3.piyasa.hata.short",
+  "eski": "SHORT YOK · BU TOKEN İÇİN ÖDÜNÇ VEREN YOK",
+  "yeni": "Short yok. Bu token için ödünç veren yok.",
+  "kaynak": "m3-sebep (Onay 230; iOS c765842f ardil · RN X40 aynası iOS 2a9a72b2)"
+ },
+ {
   "dosya": "src/sk/ekran/dil/tr.json",
   "anahtar": "sk.terminal.pil.coins",
   "eski": "COIN'LER",

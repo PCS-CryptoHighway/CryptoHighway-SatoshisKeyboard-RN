@@ -65,7 +65,7 @@
       "vurgu": "111111",
       "kazanc": "0F9D6E",
       "veri": "0F9D6E",
-      "zarar": "D6453D",
+      "zarar": "C23A33",
       "amber": "4A4A4A",
       "kor": "1F1F1F",
       "menekse": "3A3A3A",
@@ -83,7 +83,7 @@
       "vurgu": "111111",
       "kazanc": "2B2B2B",
       "veri": "2B2B2B",
-      "zarar": "8D8D8D",
+      "zarar": "5A5A5A",
       "amber": "4A4A4A",
       "kor": "1F1F1F",
       "menekse": "3A3A3A",
@@ -784,7 +784,7 @@
         "alfa": 1
       },
       "rdlZarar": {
-        "hex": "D6453D",
+        "hex": "C23A33",
         "alfa": 1
       },
       "rdlAmber": {
@@ -850,7 +850,7 @@
         "alfa": 1
       },
       "rdlZarar": {
-        "hex": "8D8D8D",
+        "hex": "5A5A5A",
         "alfa": 1
       },
       "rdlAmber": {

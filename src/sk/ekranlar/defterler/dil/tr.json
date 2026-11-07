@@ -166,7 +166,7 @@
   "recordhall.lesson.body": "DERS ALINDI. Seans kapandı, mühür dosyada kaldı. Hiçbir şey ödemez. Ödül değildir; kayıttır ve çıkmaz.",
   "recordhall.lesson.header": "DERS ALINDI",
   "recordhall.lesson.open": "SEANS AÇIK",
-  "recordhall.lesson.open.since": "SEANS AÇIK · SONRASINDA %d POZİSYON",
+  "recordhall.lesson.open.since": "SEANS AÇIK · SONRASINDA %1$d POZİSYON",
   "recordhall.lesson.takenOn": "%d. POZİSYONDA ALINDI",
   "recordhall.lesson.written": "YAZILDI %@",
   "recordhall.lore": "Bu salon en iyi gününü saklamak için kurulmadı. En iyi günün zaten saklanıyordu ve tek bir sayı zayıf bir tanıktır. Salon sıradan olanları saklar: kırkta biten koşuyu, çizgisiz açtığın pozisyonu, aynı dosya olduğu anlaşılan yedi dosyayı. Kayıt bir kupa değildir. Bir sonraki denemeye tahminle değil kanıtla başlamanı sağlayan tek şeydir. Burada satılmaz ve satılamazdı da: senden ölçüldü, yalnızca sana geri veriliyor.",

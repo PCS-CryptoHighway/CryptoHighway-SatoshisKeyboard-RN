@@ -36,6 +36,8 @@
   "events.cal.startingSoon": "STARTING SOON",
   "events.cal.startsIn": "Starts in %@",
   "events.cal.startsNow": "Starts now",
+  "events.calendar.entered": "ENTERED",
+  "events.calendar.enteredScore": "ENTERED · %1$@ pts",
   "events.none.body": "Events open on a schedule. Your streak and the season keep running while none is live.",
   "events.none.bodyNoSeason": "Events open on a schedule. Your streak keeps running while none is live.",
   "events.none.cta": "Open Highway Pass",
