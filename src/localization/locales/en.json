@@ -256,7 +256,8 @@
       "insufficientFundsGold": "Insufficient funds. Please buy more gold.",
       "insufficientFundsUsd": "You don't have enough virtual $ to open this position. Virtual $ is never sold; it comes free: connect your account, keep your Daily Streak, complete the Daily Operation, play LFA, or watch a rewarded ad where offered.",
       "passiveNotOwned": "You don't own this item.",
-      "accountLinkRequired": "Guest records can play, not collect. Link your account to claim."
+      "accountLinkRequired": "Guest records can play, not collect. Link your account to claim.",
+      "rateLimited": "Too many attempts. Give it a minute and try again."
     },
     "sk": {
       "notTransferable": "Keyboards, Quantum Reforge Masters and cosmetics stay in your inventory: they can't be gifted, traded or sold."

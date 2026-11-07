@@ -256,7 +256,8 @@
       "insufficientFundsGold": "Yetersiz bakiye. Lütfen daha fazla GOLD al.",
       "insufficientFundsUsd": "Bu pozisyonu açmak için yeterli sanal $ bakiyen yok. Sanal $ asla satılmaz, ücretsiz edinilir: hesabını bağla, Daily Streak'ini sürdür, Günlük Operasyon'u tamamla, LFA oyna ya da sunulduğu yerde ödüllü reklam izle.",
       "passiveNotOwned": "Bu eşya sende yok.",
-      "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla."
+      "accountLinkRequired": "Misafir kayıt oynar, toplayamaz. Ödülü almak için hesabını bağla.",
+      "rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene."
     },
     "sk": {
       "notTransferable": "Klavyeler, Quantum Reforge Master ve kozmetikler envanterinde kalır: hediye edilemez, takas edilemez, satılamaz."

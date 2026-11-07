@@ -3,17 +3,27 @@
  * Üçüncü hâl (veri var) bir satır değil ekranın kendisidir.
  */
 import { piyasaT } from './metin';
+import i18next from 'i18next';
+import { paketT } from '../paket/dil';
 import { hataSinifla, type PiyasaHatasi } from './servis';
 
-/** `istekReddi`: tanınmayan 4xx — sunucu cevap verdi, isteği kabul etmedi (KARAR 97; iOS `SKPiyasaDurumu.istekReddi`, RN X41). */
-export type PiyasaDurumu = 'yukleniyor' | 'offline' | 'kapali' | 'istekReddi' | 'bos' | 'hazir';
+/**
+ * `hesap`: sunucu cevap verdi, önce hesap bağlanmalı (iOS `SKPiyasaDurumu.hesap`, Blok 210) — OFFLINE de kapalı da değil.
+ * `istekReddi`: tanınmayan 4xx — sunucu cevap verdi, isteği kabul etmedi (KARAR 97; RN X41).
+ * `sinirli`: 429 — sunucu sınırladı, istek işlenmedi (iOS `SKPiyasaDurumu.sinirli`; RN X45).
+ */
+export type PiyasaDurumu = 'yukleniyor' | 'offline' | 'kapali' | 'hesap' | 'istekReddi' | 'sinirli' | 'bos' | 'hazir';
 
 export const durumHatadan = (e: unknown): PiyasaDurumu => {
   switch (hataSinifla(e)) {
     case 'modulKapali':
       return 'kapali';
+    case 'hesapGerekli':
+      return 'hesap';
     case 'istekReddi':
       return 'istekReddi';
+    case 'sinirli':
+      return 'sinirli';
     default:
       return 'offline';
   }
@@ -27,8 +37,14 @@ export const durumSatiri = (d: PiyasaDurumu): string | null => {
       return piyasaT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED');
     case 'kapali':
       return piyasaT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
+    case 'hesap':
+      // iOS `SKM3KokDurumu.hesap.metin` — onaylı hesap cümlesi (paket tablosu, `SkCuzdanHareketleri` emsali).
+      return paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.');
     case 'istekReddi':
       return piyasaT('sk.m3.durum.istekReddi', 'REQUEST NOT ACCEPTED');
+    case 'sinirli':
+      // iOS `SKM3KokDurumu.sinirli.metin` (`sk.m3.durum.sinirli`, Onay 218; kabuk tablosunda).
+      return piyasaT('sk.m3.durum.sinirli', 'TOO MANY REQUESTS · WAIT A MINUTE');
     case 'bos':
       return piyasaT('sk.m3.durum.bos', 'EMPTY · NO ENTRIES YET');
     default:
@@ -71,6 +87,14 @@ export const hataMetni = (h: PiyasaHatasi): string => {
       return piyasaT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
     case 'istekReddi':
       return piyasaT('sk.m3.piyasa.hata.istekReddi', 'Request not accepted.');
+    case 'hesapGerekli':
+      return paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.');
+    case 'sinirli':
+      // iOS `SKIstekReddiSatiri.sinirliMetin` (`errors.backend.rateLimited`, iOS 78ce4cef): eylem hatası CÜMLE biçimi; ekran
+      // satırı (`durumSatiri('sinirli')`, BÜYÜK HARF kök ailesi) ayrı rol. Anahtar uygulama dil dosyasında (`sefer/durum` emsali).
+      return i18next.exists?.('errors.backend.rateLimited')
+        ? i18next.t('errors.backend.rateLimited')
+        : 'Too many attempts. Give it a minute and try again.';
     default:
       return piyasaT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED');
   }

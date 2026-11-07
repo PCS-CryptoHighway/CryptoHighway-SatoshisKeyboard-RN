@@ -70,7 +70,11 @@ export type PiyasaHatasi =
   | 'emirAcikDegil'
   | 'bulunamadi'
   | 'modulKapali'
+  /** 401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED: sunucu cevap verdi, önce hesap bağlanmalı (iOS `hesapGerekli`, Blok 210; RN X45). */
+  | 'hesapGerekli'
   | 'ulasilamadi'
+  /** 429: sunucu sınırladı, istek işlenmedi — ret değil, bekleme (iOS `sinirli`, Onay 213 notu; RN X45). */
+  | 'sinirli'
   /** Tanınmayan 4xx: sunucuya ULAŞILDI, isteği kabul etmedi (KARAR 97; iOS `SKPiyasaHatasi.istekReddi`) — OFFLINE yalan olur. */
   | 'istekReddi';
 
@@ -98,7 +102,10 @@ const KODLAR: Record<string, PiyasaHatasi> = {
   '404 INSTRUMENT_NOT_FOUND': 'bulunamadi',
   '404 ORDER_NOT_FOUND': 'bulunamadi',
   '404 POSITION_NOT_FOUND': 'bulunamadi',
-  '409 ACCOUNT_REQUIRED': 'modulKapali',
+  // RN X45 (iOS `case (401, _), (409, "ACCOUNT_REQUIRED"), (403, "ACCOUNT_LINK_REQUIRED"): return .hesapGerekli`):
+  // eskiden `modulKapali` («açık değil») derdi — sunucu açıkken yalan.
+  '409 ACCOUNT_REQUIRED': 'hesapGerekli',
+  '403 ACCOUNT_LINK_REQUIRED': 'hesapGerekli',
 };
 
 /** Sınıflandırma dize değil KOD üstünden (iOS `SKPiyasaHatasi.sinifla`). */
@@ -109,10 +116,11 @@ export const hataSinifla = (e: unknown): PiyasaHatasi => {
   if (typeof durum !== 'number') return 'ulasilamadi';
   const tur = KODLAR[`${durum} ${h?.code ?? ''}`];
   if (tur) return tur;
-  if (durum === 404 || durum === 401) return 'modulKapali';
-  // iOS `case (400...499, _): return .istekReddi` (RN X41). iOS 429'u ayrı `sinirli` satırına, 401 · 409 ACCOUNT_REQUIRED ·
-  // 403 ACCOUNT_LINK_REQUIRED'ı `hesapGerekli`ye ayırır; RN'de o iki hâl henüz yok → 429 burada «istek kabul edilmedi»
-  // (sunucu cevap verdi, doğru), hesap ayrımı bugünkü `modulKapali` hâlinde kalır (DURUM X41 notu).
+  // iOS `SKPiyasaHatasi.sinifla` sırası (RN X41 + X45): kodlu satırlar (yukarıda) → 401 hesap → kodsuz 404 kapalı →
+  // 429 sınırlı → öteki 4xx istek reddi (KARAR 97) → gerisi ulaşılamadı.
+  if (durum === 401) return 'hesapGerekli';
+  if (durum === 404) return 'modulKapali';
+  if (durum === 429) return 'sinirli';
   if (durum >= 400 && durum <= 499) return 'istekReddi';
   return 'ulasilamadi';
 };
