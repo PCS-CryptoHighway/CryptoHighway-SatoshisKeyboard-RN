@@ -64,12 +64,12 @@ describe('piyasa sözleşmesi: yollar', () => {
   const liste = cagrilar();
   const anahtarlar = liste.map(c => c.anahtar).sort();
 
-  it('servis 16 uç çağırır, her biri bir kez', () => {
-    expect(liste).toHaveLength(16);
-    expect(new Set(anahtarlar).size).toBe(16);
+  it('servis 18 uç çağırır, her biri bir kez (16 piyasa + 2 geçmiş, X41)', () => {
+    expect(liste).toHaveLength(18);
+    expect(new Set(anahtarlar).size).toBe(18);
   });
 
-  it('paylaşılan REST tarayıcısı aynı 16 yolu görür (gizli çağrı yok)', () => {
+  it('paylaşılan REST tarayıcısı aynı 18 yolu görür (gizli çağrı yok)', () => {
     const tarayici = istemciYollari(SRC)
       .filter((c: { yer: string }) => c.yer.startsWith('src/sk/piyasa/'))
       .map((c: { key: string }) => c.key)

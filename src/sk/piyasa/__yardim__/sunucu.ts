@@ -192,4 +192,7 @@ export const sunucuKur = (): SunucuIkizi => ({
   balinalar: uc('balinalar', async inst => ({ instrument: inst, windowMs: 30 * 60_000, whales: [] })),
   board: uc('board', async () => bosBoard()),
   benimDurumum: uc('benimDurumum', async inst => bosBenim(inst)),
+  // Piyasa geçmişi (X41): bugün hiçbir piyasa ekranı çağırmaz (iOS'ta yalnız Train dersleri); ikiz boş geçmiş verir.
+  klines: uc('klines', async () => []),
+  markKlines: uc('markKlines', async () => []),
 });

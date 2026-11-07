@@ -1,5 +1,5 @@
 {
-  "kaynak": "Server detached @ 6277a1d0",
+  "kaynak": "Server sk @ fe893ec3",
   "uretici": "src/services/__contract__/rotalar-uret.js",
   "not": "Express rota tablosu kaynaktan (AST). \":param\" → \"{}\". conditional = if bloğu içinde bağlı.",
   "rotalar": [
@@ -505,6 +505,11 @@
     },
     {
       "key": "GET /market/klines",
+      "conditional": false,
+      "file": "src/features/market/klines.route.ts"
+    },
+    {
+      "key": "GET /market/mark-klines",
       "conditional": false,
       "file": "src/features/market/klines.route.ts"
     },
@@ -1200,6 +1205,11 @@
     },
     {
       "key": "GET /sk/train/sefer/{}",
+      "conditional": false,
+      "file": "src/features/sk-train/train.route.ts"
+    },
+    {
+      "key": "GET /sk/train/sefer/{}/onizleme",
       "conditional": false,
       "file": "src/features/sk-train/train.route.ts"
     },

@@ -32,6 +32,10 @@ export type UrlParams = {
   lane?: string;
   /** `GET /app-disclaimer` istemci platformu (Server `istemciPlatformu`; RN Blok 473). */
   platform?: 'ios' | 'android' | 'web';
+  /** `GET /market/klines` · `/market/mark-klines` sembol · aralık · başlangıç ms (RN X41, iOS `SKPiyasaServisi.klines`). */
+  symbol?: string;
+  interval?: string;
+  startTime?: number;
 };
 
 export type ListParams = {

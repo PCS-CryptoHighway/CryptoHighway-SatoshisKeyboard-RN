@@ -5,9 +5,19 @@
 import { piyasaT } from './metin';
 import { hataSinifla, type PiyasaHatasi } from './servis';
 
-export type PiyasaDurumu = 'yukleniyor' | 'offline' | 'kapali' | 'bos' | 'hazir';
+/** `istekReddi`: tanınmayan 4xx — sunucu cevap verdi, isteği kabul etmedi (KARAR 97; iOS `SKPiyasaDurumu.istekReddi`, RN X41). */
+export type PiyasaDurumu = 'yukleniyor' | 'offline' | 'kapali' | 'istekReddi' | 'bos' | 'hazir';
 
-export const durumHatadan = (e: unknown): PiyasaDurumu => (hataSinifla(e) === 'modulKapali' ? 'kapali' : 'offline');
+export const durumHatadan = (e: unknown): PiyasaDurumu => {
+  switch (hataSinifla(e)) {
+    case 'modulKapali':
+      return 'kapali';
+    case 'istekReddi':
+      return 'istekReddi';
+    default:
+      return 'offline';
+  }
+};
 
 export const durumSatiri = (d: PiyasaDurumu): string | null => {
   switch (d) {
@@ -17,6 +27,8 @@ export const durumSatiri = (d: PiyasaDurumu): string | null => {
       return piyasaT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED');
     case 'kapali':
       return piyasaT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
+    case 'istekReddi':
+      return piyasaT('sk.m3.durum.istekReddi', 'REQUEST NOT ACCEPTED');
     case 'bos':
       return piyasaT('sk.m3.durum.bos', 'EMPTY · NO ENTRIES YET');
     default:
@@ -57,6 +69,8 @@ export const hataMetni = (h: PiyasaHatasi): string => {
       return piyasaT('sk.m3.piyasa.hata.bulunamadi', 'Not found. Gone from the feed.');
     case 'modulKapali':
       return piyasaT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
+    case 'istekReddi':
+      return piyasaT('sk.m3.piyasa.hata.istekReddi', 'Request not accepted.');
     default:
       return piyasaT('sk.m3.durum.offline', 'OFFLINE · NOT CONNECTED');
   }

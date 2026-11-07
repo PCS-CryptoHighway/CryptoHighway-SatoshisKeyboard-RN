@@ -36,8 +36,11 @@ import type {
   EmirSonucu,
   Enstrumanlar,
   IslemSonucu,
+  Klines,
+  KlineMum,
   LansmanAkisi,
   LansmanDetayi,
+  MarkKlines,
   Pozisyon,
   Pozisyonlar,
   Serit,
@@ -67,7 +70,9 @@ export type PiyasaHatasi =
   | 'emirAcikDegil'
   | 'bulunamadi'
   | 'modulKapali'
-  | 'ulasilamadi';
+  | 'ulasilamadi'
+  /** Tanınmayan 4xx: sunucuya ULAŞILDI, isteği kabul etmedi (KARAR 97; iOS `SKPiyasaHatasi.istekReddi`) — OFFLINE yalan olur. */
+  | 'istekReddi';
 
 export class PiyasaIstekHatasi extends Error {
   constructor(public readonly tur: PiyasaHatasi, public readonly durum?: number) {
@@ -105,6 +110,10 @@ export const hataSinifla = (e: unknown): PiyasaHatasi => {
   const tur = KODLAR[`${durum} ${h?.code ?? ''}`];
   if (tur) return tur;
   if (durum === 404 || durum === 401) return 'modulKapali';
+  // iOS `case (400...499, _): return .istekReddi` (RN X41). iOS 429'u ayrı `sinirli` satırına, 401 · 409 ACCOUNT_REQUIRED ·
+  // 403 ACCOUNT_LINK_REQUIRED'ı `hesapGerekli`ye ayırır; RN'de o iki hâl henüz yok → 429 burada «istek kabul edilmedi»
+  // (sunucu cevap verdi, doğru), hesap ayrımı bugünkü `modulKapali` hâlinde kalır (DURUM X41 notu).
+  if (durum >= 400 && durum <= 499) return 'istekReddi';
   return 'ulasilamadi';
 };
 
@@ -198,6 +207,26 @@ export const board = () => iste(() => apiClient.get<Board>('/sk/manip/board'));
 
 export const benimDurumum = (inst: string) => iste(() => apiClient.get<BenimDurumum>(`/sk/manip/${yolParcasi(inst)}/me`));
 
+// ── Piyasa geçmişi (RN X41 ← iOS `SKPiyasaServisi.klines` / `markKlines`, Blok 544 · S-P08g) ─────────
+
+/**
+ * `GET /market/klines?symbol&interval&limit[&startTime]` — kapanmış mumlar + oluşan son mum, hacimli. Kaynak yoksa uç
+ * 503 `KLINES_OFFLINE` (veri uydurulmaz → `ulasilamadi`). Aralık çağıranın (dersin `IV` sabiti, sunucudan); burada yazılı
+ * değil. `baslangicMs` yoksa istek birebir eskisi (iOS Brif 546).
+ */
+export const klines = (sembol: string, aralik: string, limit: number, baslangicMs?: number): Promise<KlineMum[]> =>
+  iste(() =>
+    apiClient.get<Klines>('/market/klines', {
+      params: { symbol: sembol, interval: aralik, limit, ...(baslangicMs === undefined ? {} : { startTime: baslangicMs }) },
+    }),
+  ).then(y => y.candles);
+
+/** `GET /market/mark-klines?symbol&interval&limit` — USDⓈ-M perp MARK mumları (hacim 0); kaynak yoksa 503 `MARK_KLINES_OFFLINE`. */
+export const markKlines = (sembol: string, aralik: string, limit: number): Promise<KlineMum[]> =>
+  iste(() => apiClient.get<MarkKlines>('/market/mark-klines', { params: { symbol: sembol, interval: aralik, limit } })).then(
+    y => y.candles,
+  );
+
 /** Ekran modellerinin bağımlılığı — testte gerçek ağ yerine sahte taşıma verilir. */
 export const piyasaServisi = {
   lansmanAkisi,
@@ -216,5 +245,7 @@ export const piyasaServisi = {
   balinalar,
   board,
   benimDurumum,
+  klines,
+  markKlines,
 };
 export type PiyasaServisi = typeof piyasaServisi;

@@ -27,6 +27,7 @@ import { iosKoku } from '../../../../tools/iosKok.mjs';
 
 const require = createRequire(import.meta.url);
 const { okuyucu, prismaEnumlari, yolNormal } = require('./sekil.js');
+const ts = require('typescript');
 const { cogulMetinleri, cogulYolu } = require('../../../../tools/jest/cogulMetin.js');
 
 const BURA = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,9 @@ const PIYASA = 'src/features/sk-piyasa';
 const SERVER_DOSYALARI = ['piyasa.service.ts', 'manip.service.ts', 'launchpad.rules.ts', 'manip-defter.rules.ts', 'manip-market.rules.ts'];
 // Piyasa DTO'sunun başka modülden aldığı tipler (KARAR 75 b: manip pozisyonu terminalin `KlavyeOzeti`ni taşır).
 const SERVER_EK_DOSYALAR = ['src/features/sk-terminal/terminal.rules.ts', 'src/features/sk-klavye/keyboard.rules.ts'];
+// RN X41: piyasa geçmişi (iOS Blok 544 · S-P08g) — `/market/klines` + `/market/mark-klines` (`app.ts` `/market` altı).
+const MARKET = 'src/features/market';
+const MARKET_DOSYALARI = ['klines.route.ts', 'klines.service.ts', 'klines.schema.ts', 'mark-klines.schema.ts'];
 const IOS_SERVIS = 'CryptoHighway/SK/Servis/SKPiyasaServisi.swift';
 const IOS_DIL = dil => `CryptoHighway/Localization/${dil}.lproj/Localizable.strings`;
 const DIL_ONEKI = 'sk.m3.piyasa.';
@@ -56,6 +60,7 @@ const gerekli = [
   resolve(SERVER, 'prisma/schema.prisma'),
   ...SERVER_DOSYALARI.map(d => resolve(SERVER, PIYASA, d)),
   ...SERVER_EK_DOSYALAR.map(d => resolve(SERVER, d)),
+  ...MARKET_DOSYALARI.map(d => resolve(SERVER, MARKET, d)),
   resolve(IOS, IOS_SERVIS),
   resolve(IOS, IOS_DIL('en')),
   resolve(IOS, IOS_DIL('tr')),
@@ -121,6 +126,84 @@ for (const m of rota.matchAll(/router\.(get|post|delete|put|patch)\(\s*'([^']+)'
     istek: sema ? govdeAlanlari(sema) : null,
     yanit: sunucu.donus(h[1]),
   };
+}
+
+// ── Server market: piyasa geçmişi (RN X41) ───────────────────────────────
+// Rota satır içi handler'la yazılı (`router.get('/klines', skKapisi, validator(…), async …)`), gövde `res.json({ data: cevap })`;
+// istemci (`apiClient`) `data` zarfını açar → yanıt şekli zarfın İÇİ. İki kaynak, ikisi de Server'ın kendi bildirimi:
+//   · klines: `klines.service.ts` › `KlinesCevabi` (TS arayüzü); `KlinesSorgusu['interval']` aralık tablosunun anahtarları
+//     (`klines.schema.ts` › `KLINE_ARALIK_MS`, zod `z.enum(ARALIKLAR)`'ın kaynağı).
+//   · mark-klines: `mark-klines.schema.ts` › `markKlinesCevapSemasi` (zod; `MarkKlinesCevabi = z.infer<…>`).
+const marketRota = oku(resolve(SERVER, MARKET, 'klines.route.ts'));
+const marketSema = oku(resolve(SERVER, MARKET, 'klines.schema.ts'));
+const markSema = oku(resolve(SERVER, MARKET, 'mark-klines.schema.ts'));
+const araliklar = (() => {
+  const m = marketSema.match(/export const KLINE_ARALIK_MS = \{([\s\S]*?)\} as const;/);
+  if (!m) throw new Error('market: KLINE_ARALIK_MS çözülemedi');
+  return [...m[1].matchAll(/'([^']+)'\s*:/g)].map(x => x[1]).sort();
+})();
+const aralikTipi = { t: 'enum', v: araliklar };
+const marketOkuyucu = okuyucu([
+  { ad: 'klines.sorgu (KLINE_ARALIK_MS)', metin: `export type KlinesSorgusu = { interval: ${araliklar.map(a => `'${a}'`).join(' | ')} };` },
+  { ad: 'klines.service.ts', metin: oku(resolve(SERVER, MARKET, 'klines.service.ts')) },
+]);
+/** Küçük zod okuyucusu: `z.object/array/enum/literal/number/string/boolean`; zincir kısıtları (`.int()` · `.positive()` · `.strict()` · `.min()`) şekil değildir. */
+const zodSekli = (() => {
+  const sf = ts.createSourceFile('mark-klines.schema.ts', markSema, ts.ScriptTarget.Latest, true);
+  const sabitler = {};
+  sf.forEachChild(n => {
+    if (!ts.isVariableStatement(n)) return;
+    for (const d of n.declarationList.declarations) {
+      let i = d.initializer;
+      if (i && ts.isAsExpression(i)) i = i.expression;
+      if (ts.isIdentifier(d.name) && i && ts.isArrayLiteralExpression(i) && i.elements.every(ts.isStringLiteral)) {
+        sabitler[d.name.text] = i.elements.map(e => e.text).sort();
+      }
+    }
+  });
+  const KISIT = new Set(['int', 'positive', 'nonnegative', 'strict', 'min', 'max', 'trim', 'finite']);
+  const tip = e => {
+    if (!ts.isCallExpression(e) || !ts.isPropertyAccessExpression(e.expression)) throw new Error(`zod çözülemedi: ${e.getText(sf).slice(0, 60)}`);
+    const ad = e.expression.name.text;
+    const ust = e.expression.expression;
+    if (ts.isIdentifier(ust) && ust.text === 'z') {
+      const a = e.arguments[0];
+      if (ad === 'object') {
+        const f = {};
+        for (const p of a.properties) f[p.name.getText(sf)] = tip(p.initializer);
+        return { t: 'obj', f };
+      }
+      if (ad === 'array') return { t: 'arr', e: tip(a) };
+      if (ad === 'enum') {
+        const k = a.getText(sf);
+        if (k === 'ARALIKLAR') return aralikTipi;
+        if (sabitler[k]) return { t: 'enum', v: sabitler[k] };
+        throw new Error(`zod enum çözülemedi: ${k}`);
+      }
+      if (ad === 'literal') return ts.isStringLiteral(a) ? { t: 'enum', v: [a.text] } : { t: 'number' };
+      if (ad === 'number' || ad === 'string' || ad === 'boolean') return { t: ad };
+      throw new Error(`zod kurucusu bilinmiyor: z.${ad}`);
+    }
+    if (KISIT.has(ad)) return tip(ust);
+    throw new Error(`zod zinciri bilinmiyor: .${ad}()`);
+  };
+  let sema;
+  sf.forEachChild(n => {
+    if (!ts.isVariableStatement(n)) return;
+    for (const d of n.declarationList.declarations) if (d.name.getText(sf) === 'markKlinesCevapSemasi') sema = d.initializer;
+  });
+  if (!sema) throw new Error('market: markKlinesCevapSemasi yok');
+  return tip(sema);
+})();
+for (const [yol, yanit] of [['/klines', marketOkuyucu.ada('KlinesCevabi')], ['/mark-klines', zodSekli]]) {
+  // Çapa: rota var ve gövde `data` zarfında (istemci zarfı açar). Yoksa uç tabloya girmez → sözleşme testi kırmızı.
+  const bas = marketRota.indexOf(`router.get(\n  '${yol}',`);
+  const govde = bas < 0 ? '' : marketRota.slice(bas, marketRota.indexOf('\n);', bas));
+  if (!govde.includes('res.json({ data: ')) {
+    console.error(`🔴 market: ${yol} rotası ya da \`res.json({ data: … })\` gövdesi bulunamadı`);
+    process.exit(1);
+  }
+  uclar[`GET ${yolNormal('/market' + yol)}`] = { fonksiyon: yol === '/klines' ? 'getKlines' : 'getMarkKlines', durum: 200, istek: null, yanit };
 }
 
 // ── iOS: çağrılan uçlar ──────────────────────────────────────────────────

@@ -305,3 +305,38 @@ export interface BenimDurumum {
   position: Pozisyon | null;
   markPrice: number;
 }
+
+// ── Piyasa geçmişi (RN X41 ← iOS `SKKlineMumDTO` · Blok 544 / S-P08g) ──────────
+// Server `src/features/market/klines.service.ts` › `Mum` / `KlinesCevabi` ve `mark-klines.schema.ts` ›
+// `markKlinesCevapSemasi`. Zamanlar epoch **ms** (Launch/Manip `Mum` saniye — AYRI kalır).
+
+/** Server `klines.schema.ts` › `KLINE_ARALIK_MS` anahtarları (zod `z.enum(ARALIKLAR)`). */
+export type KlineAraligi = '1m' | '3m' | '5m' | '15m' | '30m' | '1h' | '2h' | '4h' | '6h' | '8h' | '12h' | '1d' | '3d' | '1w';
+
+export interface KlineMum {
+  openTime: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  /** Mark mumunda 0 (kaynak hacim taşımaz; alan klines biçimi için durur). */
+  volume: number;
+  closeTime: number;
+}
+
+/** `GET /market/klines` gövdesi (`{ data }` zarfı `apiClient`te açılır): Binance spot, kapanmış mumlar + oluşan son mum. */
+export interface Klines {
+  symbol: string;
+  interval: KlineAraligi;
+  source: 'binance';
+  candles: KlineMum[];
+}
+
+/** `GET /market/mark-klines` gövdesi: USDⓈ-M perp MARK mumları (P08; tasfiye tetiği mark, KARAR 40). Son mum süren saattir. */
+export interface MarkKlines {
+  symbol: 'BTC';
+  interval: KlineAraligi;
+  source: 'binance-usdm-mark';
+  candles: KlineMum[];
+}
+

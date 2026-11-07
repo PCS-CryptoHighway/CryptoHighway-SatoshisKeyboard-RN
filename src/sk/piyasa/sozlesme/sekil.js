@@ -91,6 +91,12 @@ const okuyucu = (dosyalar, disEnumlar = {}) => {
       const dizi = ts.isTypeQueryNode(nesneTipi) ? sabitDiziler.get(nesneTipi.exprName.getText()) : undefined;
       if (dizi) return { t: 'enum', v: [...new Set(dizi)].sort() };
     }
+    // RN X41: `KlinesSorgusu['interval']` — bildirilmiş tipin adlı alanı (Server klines.service `KlinesCevabi`).
+    if (ts.isIndexedAccessTypeNode(node) && ts.isLiteralTypeNode(node.indexType) && ts.isStringLiteral(node.indexType.literal)) {
+      const ust = tip(node.objectType, yigin);
+      const alan = node.indexType.literal.text;
+      if (ust.t === 'obj' && ust.f[alan]) return ust.f[alan];
+    }
     if (ts.isTypeLiteralNode(node)) return nesne(node.members, yigin);
     if (ts.isTypeReferenceNode(node)) {
       const ad = node.typeName.getText();

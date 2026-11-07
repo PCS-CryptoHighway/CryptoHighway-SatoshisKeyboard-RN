@@ -28,7 +28,14 @@ describe('hata sözlüğü (iOS SKPiyasaHatasi.sinifla)', () => {
     [hata(404), 'modulKapali'],
     [hata(401), 'modulKapali'],
     [hata(409, 'ACCOUNT_REQUIRED'), 'modulKapali'],
+    // X41 (iOS `case (400...499, _): return .istekReddi`): sunucuya ulaşıldı, isteği kabul etmedi — OFFLINE yalan olur.
+    [hata(400, 'BAD_REQUEST'), 'istekReddi'],
+    [hata(400), 'istekReddi'],
+    [hata(409, 'UNKNOWN_CONFLICT'), 'istekReddi'],
+    [hata(422), 'istekReddi'],
+    [hata(429), 'istekReddi'],
     [hata(500, 'INTERNAL_ERROR'), 'ulasilamadi'],
+    [hata(503, 'KLINES_OFFLINE'), 'ulasilamadi'],
     [{ message: 'Network error' }, 'ulasilamadi'],
     [new PiyasaIstekHatasi('talepYok'), 'talepYok'],
   ])('%p → %s', (e, beklenen) => expect(hataSinifla(e)).toBe(beklenen));
