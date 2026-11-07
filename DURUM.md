@@ -1,3 +1,11 @@
+## 2026-11-07 · RN X55 — RN aynaları iOS 9c1de915 + Server f0c54bea'ye tazelendi · dal `sk-x55`, taban **2874f4bc** · orkestra 938ef051 · **push yok**
+
+- **Train dil (`train/dil/cikar.mjs --ios-repo ../IOS-x55 --ref 9c1de915`):** 824 → **890** anahtar (+66 × 2 dil: P16 56 · kart vb.; çıkan 0, değişen 0). Elle yama yok. **Yeni TR baytı 0** — hepsi iOS sk 9c1de915 `Localizable` baytı.
+- **Terminal aynası:** yeni uçlarda yalnız manifest ref'i + `perps.rules.ts` kaynak başlığı değişti (gövde, dil, ⓘ aynı) → sabitler 2a9a72b2 / 77e2b8eb → **9c1de915 / f0c54bea**.
+- **`server-rotalar.json`:** 511 rota, küme aynı; yalnız `kaynak` satırı f0c54bea.
+- Öteki 22 `.mjs` üretici + sosyal `uret.js` iOS 9c1de915 / Server f0c54bea'ya karşı `--dogrula` 🟢 (fark yok). RN kodu değişmedi, yeni ekran yok (M7).
+- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · pre-push aşağıda.
+
 ## 2026-11-07 · RN X47 — BOARDS (tahta) hâlleri iOS'la eşit: oturumsuz → hesap + hesap / ret / sınırlı sınıflaması · dal `sk-x47`, taban origin/sk **6ecaec7f** · orkestra 938ef051 · **push yok**
 
 - **iOS ölçüldü (8b24b9d4):** `SKKulvarTahtasiServisi` · `SKKesimKayitlariServisi` · `SKM3KokSiniflama.durum` (BOARDS kökü) üçü de `guard SKM3Istemci.istenebilir else { hal = SKM3Istemci.oturumsuz ? .hesap : .offline }` ve sınıflama `404 kapalı (LANE_NOT_INSTALLED kurulmamış) → hesapIster (401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED) hesap → 429 sınırlı → öteki 4xx istekReddi → OFFLINE`. RN'de ikisi de yoktu (401/409 → OFFLINE). → **iOS ayrım yapıyor, RN'ye aynı kapı verildi.** Yalnız kapıyı vermek tutarsız olurdu (oturumsuz «hesap», sunucu 401'i «OFFLINE»), sınıflama da iOS'la birlikte eşitlendi.

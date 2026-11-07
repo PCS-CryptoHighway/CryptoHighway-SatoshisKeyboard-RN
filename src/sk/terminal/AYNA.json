@@ -1,8 +1,8 @@
 {
   "ne": "SK terminali aynası (A-9): dil · ⓘ · kural — ev iOS/Server, kopya burada",
   "kaynak": {
-    "ios": "2a9a72b2",
-    "server": "77e2b8eb"
+    "ios": "9c1de915",
+    "server": "f0c54bea"
   },
   "dosyalar": {
     "dil/en.json": {
@@ -39,7 +39,7 @@
     },
     "kural/perps.rules.ts": {
       "ev": "Server",
-      "sha256": "7375fbbe71e6336c16c9e215d4e03b467075188a1d2f1f11feb69bb622fdf225"
+      "sha256": "e2452f774da9b4746f711ef03b53d94d9d335be4587a493a429377300f015e40"
     },
     "__tests__/vektorler/perps-sk1.json": {
       "ev": "Server",
