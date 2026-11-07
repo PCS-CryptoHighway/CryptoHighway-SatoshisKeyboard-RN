@@ -12,7 +12,8 @@ let mockBagli = true;
 jest.mock('../../../services/apiClient', () => ({
   apiClient: { get: (...a: unknown[]) => mockGet(...a) },
 }));
-jest.mock('../../piyasa/baglanti', () => ({ baglanabilir: () => mockBagli }));
+let mockOturumsuz = false;
+jest.mock('../../piyasa/baglanti', () => ({ baglanabilir: () => mockBagli, oturumsuz: () => mockOturumsuz }));
 
 const ok = <T>(data: T) => ({ data, error: undefined });
 const hata = (status: number, code?: string) => ({ data: undefined, error: { status, code, message: 'x' } });
@@ -53,6 +54,7 @@ const kayit = (ek: Record<string, unknown> = {}) => ({
 beforeEach(() => {
   mockGet.mockReset();
   mockBagli = true;
+  mockOturumsuz = false;
 });
 
 describe('uçlar', () => {
@@ -81,6 +83,16 @@ describe('uçlar', () => {
     expect(await servis.kokKapisiOku()).toBe('offline');
     expect(mockGet).not.toHaveBeenCalled();
   });
+
+  // X47 (iOS `guard SKM3Istemci.istenebilir else { hal = SKM3Istemci.oturumsuz ? .hesap : .offline }`, KARAR 93).
+  it('adres var ama oturum yok → hesap (üç uçta da), istek KURULMAZ', async () => {
+    mockBagli = false;
+    mockOturumsuz = true;
+    expect(await servis.tahtaOku()).toEqual({ tur: 'hesap' });
+    expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'hesap' });
+    expect(await servis.kokKapisiOku()).toBe('hesap');
+    expect(mockGet).not.toHaveBeenCalled();
+  });
 });
 
 describe('tablo hâlleri (iOS `SKKulvarTahtasiServisi.sinifla`)', () => {
@@ -94,13 +106,23 @@ describe('tablo hâlleri (iOS `SKKulvarTahtasiServisi.sinifla`)', () => {
     }
   });
 
-  it('404 LANE_NOT_INSTALLED → kurulmamış · 404 → kapalı · 409/500/ağ → OFFLINE', async () => {
+  it('404 LANE_NOT_INSTALLED → kurulmamış · 404 → kapalı · hesap kodları → hesap · 429 → sınırlı · 4xx → ret · 500/ağ → OFFLINE', async () => {
     mockGet.mockResolvedValueOnce(hata(404, 'LANE_NOT_INSTALLED'));
     expect(await servis.tahtaOku('team')).toEqual({ tur: 'kurulmamis' });
     mockGet.mockResolvedValueOnce(hata(404));
     expect(await servis.tahtaOku()).toEqual({ tur: 'kapali' });
     mockGet.mockResolvedValueOnce(hata(409, 'ACCOUNT_REQUIRED'));
-    expect(await servis.tahtaOku()).toEqual({ tur: 'offline' });
+    expect(await servis.tahtaOku()).toEqual({ tur: 'hesap' });
+    mockGet.mockResolvedValueOnce(hata(401));
+    expect(await servis.tahtaOku()).toEqual({ tur: 'hesap' });
+    mockGet.mockResolvedValueOnce(hata(403, 'ACCOUNT_LINK_REQUIRED'));
+    expect(await servis.tahtaOku()).toEqual({ tur: 'hesap' });
+    mockGet.mockResolvedValueOnce(hata(429));
+    expect(await servis.tahtaOku()).toEqual({ tur: 'sinirli' });
+    mockGet.mockResolvedValueOnce(hata(400));
+    expect(await servis.tahtaOku()).toEqual({ tur: 'istekReddi' });
+    mockGet.mockResolvedValueOnce(hata(409, 'BASKA'));
+    expect(await servis.tahtaOku()).toEqual({ tur: 'istekReddi' });
     mockGet.mockResolvedValueOnce(hata(500));
     expect(await servis.tahtaOku()).toEqual({ tur: 'offline' });
     mockGet.mockImplementationOnce(() => {
@@ -170,6 +192,12 @@ describe('kesim kayıtları hâlleri (iOS `SKKesimKayitlariServisi.sinifla`)', (
     expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'okunamadi' });
     mockGet.mockResolvedValueOnce(hata(503));
     expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'offline' });
+    mockGet.mockResolvedValueOnce(hata(401));
+    expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'hesap' });
+    mockGet.mockResolvedValueOnce(hata(429));
+    expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'sinirli' });
+    mockGet.mockResolvedValueOnce(hata(422));
+    expect(await servis.kesimGecmisiOku()).toEqual({ tur: 'istekReddi' });
   });
 });
 
@@ -182,6 +210,12 @@ describe('kök kapısı (iOS `SKM3KokSiniflama` · `SKM3KokUcu.boards`)', () => 
     mockGet.mockResolvedValueOnce(hata(404));
     expect(await servis.kokKapisiOku()).toBe('kapali');
     mockGet.mockResolvedValueOnce(hata(401));
+    expect(await servis.kokKapisiOku()).toBe('hesap');
+    mockGet.mockResolvedValueOnce(hata(429));
+    expect(await servis.kokKapisiOku()).toBe('sinirli');
+    mockGet.mockResolvedValueOnce(hata(400));
+    expect(await servis.kokKapisiOku()).toBe('istekReddi');
+    mockGet.mockResolvedValueOnce(hata(503));
     expect(await servis.kokKapisiOku()).toBe('offline');
   });
 

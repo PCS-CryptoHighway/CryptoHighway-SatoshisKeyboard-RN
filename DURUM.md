@@ -1,3 +1,11 @@
+## 2026-11-07 · RN X47 — BOARDS (tahta) hâlleri iOS'la eşit: oturumsuz → hesap + hesap / ret / sınırlı sınıflaması · dal `sk-x47`, taban origin/sk **6ecaec7f** · orkestra 938ef051 · **push yok**
+
+- **iOS ölçüldü (8b24b9d4):** `SKKulvarTahtasiServisi` · `SKKesimKayitlariServisi` · `SKM3KokSiniflama.durum` (BOARDS kökü) üçü de `guard SKM3Istemci.istenebilir else { hal = SKM3Istemci.oturumsuz ? .hesap : .offline }` ve sınıflama `404 kapalı (LANE_NOT_INSTALLED kurulmamış) → hesapIster (401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED) hesap → 429 sınırlı → öteki 4xx istekReddi → OFFLINE`. RN'de ikisi de yoktu (401/409 → OFFLINE). → **iOS ayrım yapıyor, RN'ye aynı kapı verildi.** Yalnız kapıyı vermek tutarsız olurdu (oturumsuz «hesap», sunucu 401'i «OFFLINE»), sınıflama da iOS'la birlikte eşitlendi.
+- **`sk/tahta/servis.ts`:** `cagir` kapısı X46'nın `oturumsuz()`unu okur → `{ tur: 'oturumsuz' }` → üç okuyucu `hesap`. `hesapIster` (iOS adı) · `kesimSinifla` (kesim + kök) · `tahtaSinifla` (= kesim + `LANE_NOT_INSTALLED`). `TahtaHali` · `KesimHali` · `KokDurumu` + `hesap` · `istekReddi` · `sinirli` (iOS `SKTahtaHali` / `SKKesimKayitHali` / `SKM3KokDurumu`; yeni hâl yok, iOS'takiler).
+- **Metin** (`kulvar.ts` `ortakDurum`, onaylı baytlar, X45 ile aynı): hesap `sk.paket.hata.hesap` · ret `sk.m3.durum.istekReddi` · sınırlı `sk.m3.durum.sinirli`.
+- **Test:** `tahta/__tests__/servis.test` eski 3 beklenti (409 ACCOUNT_REQUIRED / 401 → OFFLINE — iOS'tan sapma) iOS hâline + oturumsuz vakası + 429/400/422/409-başka · `kulvar.test` 6 TR metin iddiası. **Mutasyon 5/5** (kapı oturumsuzu görmez · 401 hesap değil · 429 dalı · 4xx dalı · hesap satırı OFFLINE metni); hepsi geri alındı.
+- **Kabul:** aşağıdaki son koşu satırı.
+
 ## 2026-11-07 · RN X46 — yerel oturum yokken piyasa hatası `hesap` (iOS KARAR 93) · dal `sk-x46`, taban origin/sk **70a48cb5** · orkestra 938ef051 · **push yok**
 
 - **Kapı** (`piyasa/baglanti.ts`, iOS `SKM3Istemci.istenebilir` / `oturumsuz`): saf karar `kapiKarari(adresVar, oturumVar)` → `baglanabilir = adres && oturum` · `oturumsuz = adres && !oturum`; iki sarıcı tek okumadan (`kapi()`: `API_URL` + `useAuthStore.user` — mevcut oturum kaynağı, yeni durum yok).

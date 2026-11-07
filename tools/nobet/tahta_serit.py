@@ -16,6 +16,8 @@ kural adı; değer basılmaz):
      `src/sk/paket/sozlesme.ts`, 4 hane, KARAR 52 i / 79 a); H2O ve gold ikisi 0 ise hücre yok; yerel ödül
      hesabı (harmonik · önizleme · tablo) 0.
   B4 DÜRÜST HÂL — 404 `LANE_NOT_INSTALLED` → kurulmamış · 404 → kapalı · çözülemeyen 200 → okunamadı ·
+     RN X47 (iOS `SKKulvarTahtasiServisi.sinifla` · `SKM3KokSiniflama.durum`): adres var + oturum yok, 401 ·
+     409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED → hesap · 429 → sınırlı · öteki 4xx → istek reddi ·
      gerisi OFFLINE; sunucunun tablo tutmadığı seçim (Volume · Win rate · ALL TIME) istek atmaz → `tahtaYok`;
      kök kapısı `boards/me` iOS `SKM3KokSiniflama` birebir (oyuncusu olan kulvar → açık, yoksa boş).
   B5 KESİM — sunucunun `summary` alanı OKUNMAZ (yalnız EN); satır kaydın sayılarından seçili dille
@@ -92,6 +94,7 @@ YAPILAR = {
 # Ekranın tablo dışından okuduğu ortak anahtarlar (kabuk `skT` · terminal `tT`).
 ORTAK_ANAHTAR = {
     "sk.m3.durum.soruluyor", "sk.m3.durum.offline", "sk.m3.durum.kapali", "sk.m3.durum.bos", "sk.m3.durum.acik",
+    "sk.m3.durum.istekReddi", "sk.m3.durum.sinirli",  # X47: iOS `SKM3KokDurumu` ret / sınırlı satırları (kabuk tablosu)
     "sk.cekmece.boards", "sk.terminal.kulvar.kesim",
 }
 # KARAR 59 (n)/(o): board = tablo; iOS T5/K5 TR yasakları.
@@ -248,7 +251,15 @@ kural(re.search(r"odulMetni\(satir\.reward, dil\)", te), "B3-hucre-reward", TAHT
 
 # B4 — dürüst hâller
 sinif = re.search(r"export const tahtaSinifla = \(([\s\S]*?)\n\};", sv)
-kural(sinif and re.search(r"durum === 404 && h\?\.code === 'LANE_NOT_INSTALLED'\) return 'kurulmamis';\s*if \(durum === 404\) return 'kapali';", sinif.group(1)), "B4-404-sira", SERVIS)
+kural(sinif and re.search(r"durum === 404 && h\?\.code === 'LANE_NOT_INSTALLED'\) return 'kurulmamis';\s*return kesimSinifla\(e\);", sinif.group(1)), "B4-404-sira", SERVIS)
+# X47 — iOS sırası kesim + kök sınıflamasında: 404 kapalı → hesap → 429 sınırlı → öteki 4xx ret → OFFLINE.
+kural(re.search(r"export const kesimSinifla = [\s\S]*?if \(durum === 404\) return 'kapali';\s*if \(hesapIster\(e\)\) return 'hesap';\s*"
+                r"if \(durum === 429\) return 'sinirli';[\s\S]*?durum >= 400 && durum <= 499\) return 'istekReddi';\s*return 'offline';", sv),
+      "B4-x47-sira", SERVIS)
+kural(re.search(r"h\?\.status === 401 \|\| \(h\?\.status === 409 && h\.code === 'ACCOUNT_REQUIRED'\) \|\| "
+                r"\(h\?\.status === 403 && h\.code === 'ACCOUNT_LINK_REQUIRED'\)", sv), "B4-x47-hesapIster", SERVIS)
+kural(re.search(r"if \(!baglanabilir\(\)\) return oturumsuz\(\) \? \{ tur: 'oturumsuz' \} : \{ tur: 'hata', hata: undefined \};", sv)
+      and len(re.findall(r"if \(c\.tur === 'oturumsuz'\) return (?:\{ tur: )?'hesap'", sv)) == 3, "B4-x47-oturumsuz", SERVIS)
 kural(len(re.findall(r"veri === undefined \? \{ tur: 'okunamadi' \}", sv)) == 2, "B4-okunamadi", SERVIS)
 kural(re.search(r"export const kesimSinifla = \(([\s\S]*?)if \(durum === 404\) return 'kapali';", sv), "B4-kesim-404", SERVIS)
 sunucu = re.search(r"export const sunucuKulvari = \(([\s\S]*?)\n\};", kv)

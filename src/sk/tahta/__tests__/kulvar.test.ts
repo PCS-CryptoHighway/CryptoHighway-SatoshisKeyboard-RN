@@ -6,6 +6,7 @@ import {
   KULVARLAR,
   kesimGunu,
   kesimHalMetni,
+  kokDurumMetni,
   kesimKulvarAdi,
   kesimOzeti,
   kesimSatiri,
@@ -177,6 +178,13 @@ describe('hâl ve sayaç metinleri', () => {
     expect(tahtaHalMetni({ tur: 'kapali' })).toBe('BU SUNUCUDA AÇIK DEĞİL');
     expect(kesimHalMetni({ tur: 'soruluyor' })).toBe('BAĞLANIYOR…');
     expect(kesimHalMetni({ tur: 'kayitlar', kayitlar: [] })).toBeNull();
+    // X47 (iOS `SKM3KokDurumu.hesap / .istekReddi / .sinirli`): onaylı baytlar, piyasa X45 ile aynı.
+    expect(tahtaHalMetni({ tur: 'hesap' })).toBe('Önce hesabını Apple ya da Google ile bağla.');
+    expect(tahtaHalMetni({ tur: 'istekReddi' })).toBe('İSTEK KABUL EDİLMEDİ');
+    expect(tahtaHalMetni({ tur: 'sinirli' })).toBe('ÇOK FAZLA İSTEK · BİR DAKİKA BEKLE');
+    expect(kesimHalMetni({ tur: 'hesap' })).toBe(tahtaHalMetni({ tur: 'hesap' }));
+    expect(kokDurumMetni('sinirli')).toBe('ÇOK FAZLA İSTEK · BİR DAKİKA BEKLE');
+    expect(kokDurumMetni('hesap')).not.toBe(kokDurumMetni('offline'));
     // Server Blok 127 (da66ca27, DENETIM A #20): "{{p1}} SIRALANDI"; sayı RN hane biçimleyicisiyle (TR nokta binlik).
     expect(siradaMetni(1234, 'tr')).toBe('1.234 SIRALANDI');
     expect(siradaMetni(1, 'tr')).toBe('1 SIRALANDI');

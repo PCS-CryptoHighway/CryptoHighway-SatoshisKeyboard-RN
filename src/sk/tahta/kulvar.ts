@@ -19,6 +19,7 @@ import { isaretli, metin as dolarMetni } from '../para/sanalDolar';
 import { sayiMetni, yuzdeMetni, type SayiDili } from '../sayi/sayi';
 import { yon } from '../piyasa/bicim';
 import { skT } from '../kabuk/dil';
+import { paketT } from '../paket/dil';
 import { tahtaCogulTf, tahtaT, tahtaTf } from './dil';
 import type { KesimHali, TahtaHali } from './servis';
 import type { KesimKaydi, KesimSatiri, TahtaOdulu } from './tipler';
@@ -253,8 +254,15 @@ export const sayacMetni = (kalanMs: number): string => {
 
 // ── Hâl metinleri ───────────────────────────────────────────────────────
 
-const ortakDurum = (tur: 'soruluyor' | 'offline' | 'kapali'): string => {
+/** iOS `SKM3KokDurumu.metin` ortak satırları — hesap / ret / sınırlı X47 (piyasa X45 ile aynı onaylı baytlar). */
+const ortakDurum = (tur: 'soruluyor' | 'offline' | 'kapali' | 'hesap' | 'istekReddi' | 'sinirli'): string => {
   switch (tur) {
+    case 'hesap':
+      return paketT('sk.paket.hata.hesap', 'Connect your account with Apple or Google first.');
+    case 'istekReddi':
+      return skT('sk.m3.durum.istekReddi', 'REQUEST NOT ACCEPTED');
+    case 'sinirli':
+      return skT('sk.m3.durum.sinirli', 'TOO MANY REQUESTS · WAIT A MINUTE');
     case 'soruluyor':
       return skT('sk.m3.durum.soruluyor', 'CONNECTING…');
     case 'offline':
@@ -293,7 +301,7 @@ export const kesimHalMetni = (h: KesimHali): string | null => {
 };
 
 /** iOS `SKM3KokDurumu.metin` (iskeletin tek satırı). */
-export const kokDurumMetni = (d: 'soruluyor' | 'offline' | 'kapali' | 'bos' | 'acik'): string => {
+export const kokDurumMetni = (d: 'soruluyor' | 'offline' | 'kapali' | 'hesap' | 'istekReddi' | 'sinirli' | 'bos' | 'acik'): string => {
   switch (d) {
     case 'bos':
       return skT('sk.m3.durum.bos', 'EMPTY · NO ENTRIES YET');
