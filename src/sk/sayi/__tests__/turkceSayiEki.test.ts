@@ -3,7 +3,7 @@
  * her satır canlı TR şablonu (ya da yapısı) + gerçek argüman → oyuncunun okuyacağı metin.
  * 85 + 1 (çoğul yolu) = 86 iddia (RN Blok 120: ondalık + -ki 22 satır, `fight.bout.answered` konumlu sıra 4 satır). Nöbet `tools/nobet/tr_sayi_eki.py` S1 bu dosyayı koşar ve sayar.
  * RN Blok 126 ← iOS Blok 122 (ac30b063): `CANLI` = probe'un "Canlı şablonlar (Blok 122)" bölümü BİREBİR (78 satır) + çoğul
- * yolu 3 satır → 163 + 3 = 166 iddia (iOS ile aynı). RN Blok 138 ← iOS Blok 132 (61efb4c0): a11y sayaçları 8 satır → 171 + 3 = 174. RN Blok 157 ← iOS Blok 150 (72a330b9 ⊇ 143): relic kesri 2 satır → 173 + 3 = 176. S6: RN TR tablolarındaki sayı+ekli HER şablon burada canlı dizesiyle
+ * yolu 3 satır → 163 + 3 = 166 iddia (iOS ile aynı). RN Blok 138 ← iOS Blok 132 (61efb4c0): a11y sayaçları 8 satır → 171 + 3 = 174. RN Blok 157 ← iOS Blok 150 (72a330b9 ⊇ 143): relic kesri 2 satır → 173 + 3 = 176. RN X31 ← iOS 2a9a72b2: P12 `sonraVardi` 3 satır → 176 + 3 = 179. S6: RN TR tablolarındaki sayı+ekli HER şablon burada canlı dizesiyle
  * ≥ 3 iddia / ≥ 2 ek biçimiyle koşar; `daily.claimDay` 1–28. Nöbet iOS probe'unu makineyle karşılaştırır (RN ⊇ iOS).
  */
 import * as fs from 'fs';
@@ -220,6 +220,12 @@ const CANLI: Iddia[] = [
   ["%1$@, kilitli, %2$d'de", ["Düğüm", 1], "Düğüm, kilitli, 1'de"],
   ["%1$@, kilitli, %2$d'de", ["Düğüm", 3], "Düğüm, kilitli, 3'te"],
   ["%1$@, kilitli, %2$d'de", ["Düğüm", 6], "Düğüm, kilitli, 6'da"],
+  // I-P12a-1 · `sk.train.p12.sonraVardi` (Server S-P12-1, Onay 226 A-7): %3$@ yalnız TP/SL alır (pilot `lh.after`);
+  // yardımcı «TP'ye · SL'ye» baytını korur. Sayı satırı yardımcının bu şablonda eki gerçekten yeniden kurduğunu sınar.
+  // RN X31 ← iOS 2a9a72b2 probe (Train dil tablosu P12 anahtarını taşıyınca S6 canlı şablon oldu).
+  ["Tur %1$@: %2$@ fiyatından elle kapandı; fiyat %4$@ sonra %3$@'ye vardı.", ["3", "76.006,11", "TP", "12 dk"], "Tur 3: 76.006,11 fiyatından elle kapandı; fiyat 12 dk sonra TP'ye vardı."],
+  ["Tur %1$@: %2$@ fiyatından elle kapandı; fiyat %4$@ sonra %3$@'ye vardı.", ["7", "75.910,02", "SL", "4 dk"], "Tur 7: 75.910,02 fiyatından elle kapandı; fiyat 4 dk sonra SL'ye vardı."],
+  ["Tur %1$@: %2$@ fiyatından elle kapandı; fiyat %4$@ sonra %3$@'ye vardı.", ["3", "76.006,11", "76.425,79", "12 dk"], "Tur 3: 76.006,11 fiyatından elle kapandı; fiyat 12 dk sonra 76.425,79'a vardı."],
   // tally.ceiling
   ["HAT %1$d'DE BİTER. SAYIM BİTMEZ.", [1], "HAT 1'DE BİTER. SAYIM BİTMEZ."],
   ["HAT %1$d'DE BİTER. SAYIM BİTMEZ.", [3], "HAT 3'TE BİTER. SAYIM BİTMEZ."],
@@ -278,8 +284,8 @@ describe('TR sayı eki — iOS tablosu', () => {
   it.each(COGUL)('çoğul yolu: biçim nesnesi bozulmasın diye ek biçimlenmiş metinde düzeltilir — %s', (metin, sablon, args, beklenen) => {
     expect(ciktiyiDuzelt(metin, sablon, args, 'tr')).toBe(beklenen);
   });
-  it('tablo boyu iOS ile aynı (173 + çoğul 3 = 176; iOS 72a330b9 probe)', () => {
-    expect(TABLO.length + CANLI.length).toBe(173);
+  it('tablo boyu iOS ile aynı (176 + çoğul 3 = 179; iOS 2a9a72b2 probe)', () => {
+    expect(TABLO.length + CANLI.length).toBe(176);
     expect(COGUL.length).toBe(3);
   });
 });
