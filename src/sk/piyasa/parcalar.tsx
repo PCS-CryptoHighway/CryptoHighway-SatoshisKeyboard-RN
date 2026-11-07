@@ -27,6 +27,8 @@ type YaziProps = {
   rol: SkYaziRolu;
   renk: string;
   tekSatir?: boolean;
+  /** Sarılan yazının satır sınırı (`tekSatir={false}` iken; yoksa sınırsız). */
+  satirSiniri?: number;
   /** Rakamlar eşit genişlikte (`monospacedDigit`). */
   rakam?: boolean;
   kalin?: boolean;
@@ -35,12 +37,12 @@ type YaziProps = {
   children: React.ReactNode;
 };
 
-export const PYazi: React.FC<YaziProps> = ({ rol, renk, tekSatir = true, rakam, kalin, style, testID, children }) => {
+export const PYazi: React.FC<YaziProps> = ({ rol, renk, tekSatir = true, satirSiniri, rakam, kalin, style, testID, children }) => {
   const t = useTema();
   return (
     <Text
       testID={testID}
-      numberOfLines={tekSatir ? 1 : undefined}
+      numberOfLines={tekSatir ? 1 : satirSiniri}
       adjustsFontSizeToFit={tekSatir}
       minimumFontScale={ASGARI_OLCEK}
       style={[
@@ -275,7 +277,9 @@ export const PBirincilTus: React.FC<TusProps> = ({ metin, acik = true, sebep, yu
         </PYazi>
       </Pressable>
       {!acik && sebep ? (
-        <PYazi rol="etiket" renk={t.renk.soluk}>
+        // Rol kuralı (iOS `SKPiyasaParcalari` I-P14a, KARAR 2026-11-06 · Onay 230; RN X40 aynası): kilit sebebi bir
+        // CÜMLEDİR, etiket değil — `satirMetni` (sarılan rol), en çok 2 satır; büyük harf ve tek satır kesiği yok.
+        <PYazi rol="satirMetni" renk={t.renk.soluk} tekSatir={false} satirSiniri={2}>
           {sebep}
         </PYazi>
       ) : null}
@@ -315,7 +319,9 @@ export const PIkincilTus: React.FC<TusProps & { renk?: string; style?: StyleProp
         </PYazi>
       </Pressable>
       {!acik && sebep ? (
-        <PYazi rol="etiket" renk={t.renk.soluk}>
+        // Rol kuralı (iOS `SKPiyasaParcalari` I-P14a, KARAR 2026-11-06 · Onay 230; RN X40 aynası): kilit sebebi bir
+        // CÜMLEDİR, etiket değil — `satirMetni` (sarılan rol), en çok 2 satır; büyük harf ve tek satır kesiği yok.
+        <PYazi rol="satirMetni" renk={t.renk.soluk} tekSatir={false} satirSiniri={2}>
           {sebep}
         </PYazi>
       ) : null}

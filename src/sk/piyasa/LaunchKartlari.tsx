@@ -461,7 +461,7 @@ export const LaunchFormu: React.FC<{ depo: LaunchDeposu }> = ({ depo }) => {
         testID="sk-launch-form-baslat"
         metin={`${piyasaT('sk.m3.piyasa.form.baslat', 'LAUNCH')}${h.ticker ? ` ${B.ticker(h.ticker)}` : ''}`}
         acik={formGecerli(h)}
-        sebep={piyasaT('sk.m3.piyasa.form.eksik', 'NAME 2–24 · TICKER 2–8 FIRST')}
+        sebep={piyasaT('sk.m3.piyasa.form.eksik', 'Enter a name (2–24) and a ticker (2–8) first.')}
         yukleniyor={h.yukleniyor}
         bas={() => {
           h.lansmanAc().then(ok => ok && his('success')); // iOS SKLaunchFormu: haptic(.successPop)

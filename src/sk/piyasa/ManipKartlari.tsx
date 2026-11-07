@@ -473,7 +473,7 @@ export const DefterKarti: React.FC<{ depo: ManipDeposu }> = ({ depo }) => {
         testID="sk-manip-emir-ver"
         metin={piyasaT('sk.m3.piyasa.emir.ver', 'PLACE LIMIT ORDER')}
         acik={emirGecerli}
-        sebep={piyasaT('sk.m3.piyasa.emir.eksik', 'ENTER A PRICE AND A SIZE FIRST')}
+        sebep={piyasaT('sk.m3.piyasa.emir.eksik', 'Enter a price and a size first.')}
         yukleniyor={h.yukleniyor}
         bas={() => {
           h.emirVer();

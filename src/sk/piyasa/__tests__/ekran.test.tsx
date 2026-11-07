@@ -130,13 +130,13 @@ describe('Manipulation ekranı', () => {
     expect(tumMetin(r)).toContain('WHALE BUY HASH +20.0%');
   });
 
-  it('açık pozisyon → bilet kapısı konuşur (ONE OPEN POSITION PER TOKEN)', async () => {
+  it('açık pozisyon → bilet kapısı konuşur (One open position per token.)', async () => {
     const s = sunucuKur();
     s.enstrumanlar.mockResolvedValue({ instruments: [enstruman({ myPosition: true })] });
     s.benimDurumum.mockResolvedValue({ instrument: 'L1', bag: null, openOrders: [], position: pozisyon(), markPrice: 1 });
     s.pozisyonlar.mockResolvedValue({ positions: [pozisyon()] });
     const r = await ciz(<ManipulationEkrani depo={manipDeposuKur(s, anindaNabiz())} />);
-    expect(tumMetin(r)).toContain('ONE OPEN POSITION PER TOKEN');
+    expect(tumMetin(r)).toContain('One open position per token.');
     expect(bul(r, 'sk-manip-ac')[0].props.accessibilityState.disabled).toBe(true);
     expect(var_(r, 'sk-manip-pozisyon-P1')).toBe(true);
   });
@@ -238,7 +238,7 @@ describe('Token Launch ekranı', () => {
     expect(var_(r, 'sk-launch-form')).toBe(true);
     expect(var_(r, 'sk-launch-detay')).toBe(false);
     expect(bul(r, 'sk-launch-form-baslat')[0].props.accessibilityState.disabled).toBe(true);
-    expect(tumMetin(r)).toContain('NAME 2–24 · TICKER 2–8 FIRST');
+    expect(tumMetin(r)).toContain('Enter a name (2–24) and a ticker (2–8) first.');
   });
 
   it('holders = sunucunun sayısı, çizimde birebir (akış + detay)', async () => {
@@ -264,7 +264,7 @@ describe('Token Launch ekranı', () => {
     s.lansmanAkisi.mockResolvedValue({ windowMs: 1, launches: [kart({ status: 'expired' })] });
     const r = await ciz(<TokenLaunchEkrani depo={launchDeposuKur(s, anindaNabiz())} />);
     expect(bul(r, 'sk-launch-al')[0].props.accessibilityState.disabled).toBe(true);
-    expect(tumMetin(r)).toContain('EXPIRED · NO TRADE FOR 6 H · SELLING STAYS OPEN');
+    expect(tumMetin(r)).toContain('Expired. No trade for 6 h; selling stays open.');
   });
 
   it('kurucu: rug iki adımlı onay (ilk basış satmaz)', async () => {

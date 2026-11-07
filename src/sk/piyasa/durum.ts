@@ -28,33 +28,33 @@ export const durumSatiri = (d: PiyasaDurumu): string | null => {
 export const hataMetni = (h: PiyasaHatasi): string => {
   switch (h) {
     case 'tickerGecersiz':
-      return piyasaT('sk.m3.piyasa.hata.ticker', 'TICKER · 2–8 LETTERS OR DIGITS, NOT A LIVE COIN');
+      return piyasaT('sk.m3.piyasa.hata.ticker', 'Ticker: 2–8 letters or digits, not a live coin.');
     case 'tickerAlinmis':
-      return piyasaT('sk.m3.piyasa.hata.tickerAlinmis', 'TICKER · TAKEN');
+      return piyasaT('sk.m3.piyasa.hata.tickerAlinmis', 'Ticker taken.');
     case 'goldYok':
-      return piyasaT('sk.m3.piyasa.hata.gold', 'NOT ENOUGH GOLD');
+      return piyasaT('sk.m3.piyasa.hata.gold', 'Not enough gold.');
     case 'bakiyeYok':
-      return piyasaT('sk.m3.piyasa.hata.bakiye', 'NOT ENOUGH VIRTUAL $');
+      return piyasaT('sk.m3.piyasa.hata.bakiye', 'Not enough virtual $.');
     case 'tokenYok':
-      return piyasaT('sk.m3.piyasa.hata.token', 'NOTHING TO SELL');
+      return piyasaT('sk.m3.piyasa.hata.token', 'Nothing to sell.');
     case 'lansmanBitti':
-      return piyasaT('sk.m3.piyasa.hata.bitti', 'EXPIRED · NO TRADE FOR 6 H · SELLING STAYS OPEN');
+      return piyasaT('sk.m3.piyasa.hata.bitti', 'Expired. No trade for 6 h; selling stays open.');
     case 'kurucuDegil':
-      return piyasaT('sk.m3.piyasa.hata.kurucu', 'ONLY THE CREATOR CLAIMS FEES');
+      return piyasaT('sk.m3.piyasa.hata.kurucu', 'Only the creator claims fees.');
     case 'talepYok':
-      return piyasaT('sk.m3.piyasa.hata.talepYok', 'NOTHING TO CLAIM');
+      return piyasaT('sk.m3.piyasa.hata.talepYok', 'Nothing to claim.');
     case 'bugunTalepEdildi':
-      return piyasaT('sk.m3.piyasa.hata.talepBugun', 'CLAIMED TODAY · ONCE A DAY');
+      return piyasaT('sk.m3.piyasa.hata.talepBugun', 'Claimed today. Once a day.');
     case 'shortYok':
-      return piyasaT('sk.m3.piyasa.hata.short', 'SHORT NOT AVAILABLE · NO ONE LENDS THIS TOKEN');
+      return piyasaT('sk.m3.piyasa.hata.short', 'Short not available. No one lends this token.');
     case 'pozisyonAcik':
-      return piyasaT('sk.m3.piyasa.hata.pozisyonAcik', 'ONE OPEN POSITION PER TOKEN');
+      return piyasaT('sk.m3.piyasa.hata.pozisyonAcik', 'One open position per token.');
     case 'pozisyonAcikDegil':
-      return piyasaT('sk.m3.piyasa.hata.pozisyonKapali', 'POSITION ALREADY CLOSED');
+      return piyasaT('sk.m3.piyasa.hata.pozisyonKapali', 'Position already closed.');
     case 'emirAcikDegil':
-      return piyasaT('sk.m3.piyasa.hata.emirKapali', 'ORDER ALREADY FILLED OR CANCELLED');
+      return piyasaT('sk.m3.piyasa.hata.emirKapali', 'Order already filled or cancelled.');
     case 'bulunamadi':
-      return piyasaT('sk.m3.piyasa.hata.bulunamadi', 'NOT FOUND · GONE FROM THE FEED');
+      return piyasaT('sk.m3.piyasa.hata.bulunamadi', 'Not found. Gone from the feed.');
     case 'modulKapali':
       return piyasaT('sk.m3.durum.kapali', 'NOT OPEN ON THIS SERVER');
     default:

@@ -89,16 +89,16 @@ export const PALETLER: Record<SkTemaAdi, SkPalet> = {
     metin: 'DBE7EE', soluk: '7D95A3', vurgu: '2DD4A8', kazanc: '2DD4A8', veri: '53EAFD', zarar: 'FF7A6B',
     amber: 'FFC24B', kor: 'FF8A3D', menekse: 'A78BFA', vurguUstu: '03231A',
   },
-  // Simple (KARAR v7: kazanç mint #0F9D6E; h.48 kapandı).
+  // Simple (KARAR v7: kazanç mint #0F9D6E; h.48 kapandı). K32 (iOS 9ff0b1d4, RN X40 aynası): zarar #D6453D → #C23A33 (AA).
   simple: {
     zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
-    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '0F9D6E', veri: '0F9D6E', zarar: 'D6453D',
+    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '0F9D6E', veri: '0F9D6E', zarar: 'C23A33',
     amber: '4A4A4A', kor: '1F1F1F', menekse: '3A3A3A', vurguUstu: 'FFFFFF',
   },
-  // Focus (tasarım gereği renksiz: siyah ▲, gri ▼).
+  // Focus (tasarım gereği renksiz: siyah ▲, gri ▼). K32 (iOS 9ff0b1d4, RN X40 aynası): zarar #8D8D8D → #5A5A5A (AA, soluktan koyu).
   focus: {
     zemin: 'FFFFFF', kart: 'F4F4F5', kartOpaklik: 1, girdi: 'EBEBED', cizgi: '000000', cizgiOpaklik: 0.14,
-    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '2B2B2B', veri: '2B2B2B', zarar: '8D8D8D',
+    metin: '111111', soluk: '707070', vurgu: '111111', kazanc: '2B2B2B', veri: '2B2B2B', zarar: '5A5A5A',
     amber: '4A4A4A', kor: '1F1F1F', menekse: '3A3A3A', vurguUstu: 'FFFFFF',
   },
   // Pro = bugünkü CH (asset kataloğu + Color.swift kanonu). Classic bu temayla çizilir.
