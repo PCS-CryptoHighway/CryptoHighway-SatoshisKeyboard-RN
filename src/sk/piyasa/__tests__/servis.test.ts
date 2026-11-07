@@ -16,7 +16,8 @@ jest.mock('../../../services/apiClient', () => ({
     delete: (...a: unknown[]) => mockDelete(...a),
   },
 }));
-jest.mock('../baglanti', () => ({ baglanabilir: () => mockBagli }));
+let mockOturumsuz = false;
+jest.mock('../baglanti', () => ({ baglanabilir: () => mockBagli, oturumsuz: () => mockOturumsuz }));
 
 const ok = <T>(data: T) => ({ data, error: undefined });
 
@@ -25,12 +26,22 @@ beforeEach(() => {
   mockPost.mockReset();
   mockDelete.mockReset();
   mockBagli = true;
+  mockOturumsuz = false;
 });
 
 describe('bağlantı kapısı', () => {
   it('adres/oturum yoksa istek KURULMAZ → ulasilamadi (OFFLINE)', async () => {
     mockBagli = false;
     await expect(servis.enstrumanlar()).rejects.toMatchObject({ tur: 'ulasilamadi' });
+    expect(mockGet).not.toHaveBeenCalled();
+  });
+
+  // X46 (iOS `SKM3Istemci.oturumsuz`, KARAR 93): adres var, yerel oturum yok → hesap bağlanmalı; OFFLINE yalan olur.
+  it('adres var ama oturum yok → hesapGerekli; istek yine KURULMAZ', async () => {
+    mockBagli = false;
+    mockOturumsuz = true;
+    await expect(servis.enstrumanlar()).rejects.toMatchObject({ tur: 'hesapGerekli' });
+    await expect(servis.klines('BTC', '1h', 40)).rejects.toMatchObject({ tur: 'hesapGerekli' });
     expect(mockGet).not.toHaveBeenCalled();
   });
 

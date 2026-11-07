@@ -26,7 +26,7 @@
  * ≤ 4 Hz (`nabiz.ts`). Kanal adları tek yerde (`PIYASA_KANALI`).
  */
 import { apiClient, type ApiError } from '../../services/apiClient';
-import { baglanabilir } from './baglanti';
+import { baglanabilir, oturumsuz } from './baglanti';
 import type {
   Balinalar,
   BenimDurumum,
@@ -128,11 +128,12 @@ export const hataSinifla = (e: unknown): PiyasaHatasi => {
 type Yanit<T> = { data: T | undefined; error: ApiError | undefined };
 
 /**
- * Kapı + hata: adres/oturum yoksa istek kurulmaz; `apiClient`in `{ error }`u ve
+ * Kapı + hata: adres/oturum yoksa istek kurulmaz (oturum yoksa `hesapGerekli`, adres yoksa `ulasilamadi`); `apiClient`in `{ error }`u ve
  * taban adres yokken fırlayan `new URL()` aynı yoldan sınıflanır.
  */
 const iste = async <T>(cagri: () => Promise<Yanit<T>>): Promise<T> => {
-  if (!baglanabilir()) throw new PiyasaIstekHatasi('ulasilamadi');
+  // iOS `guard baglanabilir else { throw SKM3Istemci.oturumsuz ? .hesapGerekli : .ulasilamadi }` (KARAR 93; RN X46).
+  if (!baglanabilir()) throw new PiyasaIstekHatasi(oturumsuz() ? 'hesapGerekli' : 'ulasilamadi');
   let y: Yanit<T>;
   try {
     y = await cagri();

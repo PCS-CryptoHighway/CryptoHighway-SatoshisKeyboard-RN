@@ -11,7 +11,8 @@ let mockBagli = true;
 jest.mock('../../../services/apiClient', () => ({
   apiClient: { get: (...a: unknown[]) => mockGet(...a), post: jest.fn(), delete: jest.fn() },
 }));
-jest.mock('../baglanti', () => ({ baglanabilir: () => mockBagli }));
+let mockOturumsuz = false;
+jest.mock('../baglanti', () => ({ baglanabilir: () => mockBagli, oturumsuz: () => mockOturumsuz }));
 
 const mum = (openTime: number, close: number) => ({
   openTime,
@@ -26,6 +27,7 @@ const mum = (openTime: number, close: number) => ({
 beforeEach(() => {
   mockGet.mockReset();
   mockBagli = true;
+  mockOturumsuz = false;
 });
 
 describe('GET /market/klines', () => {

@@ -1,3 +1,11 @@
+## 2026-11-07 · RN X46 — yerel oturum yokken piyasa hatası `hesap` (iOS KARAR 93) · dal `sk-x46`, taban origin/sk **70a48cb5** · orkestra 938ef051 · **push yok**
+
+- **Kapı** (`piyasa/baglanti.ts`, iOS `SKM3Istemci.istenebilir` / `oturumsuz`): saf karar `kapiKarari(adresVar, oturumVar)` → `baglanabilir = adres && oturum` · `oturumsuz = adres && !oturum`; iki sarıcı tek okumadan (`kapi()`: `API_URL` + `useAuthStore.user` — mevcut oturum kaynağı, yeni durum yok).
+- **Servis** (`iste`): istek kurulamıyorsa iOS `throw SKM3Istemci.oturumsuz ? .hesapGerekli : .ulasilamadi` → adres var + oturum yok **`hesapGerekli`** (ekran «Connect your account with Apple or Google first.», X45 satırı) · adres yok → `ulasilamadi` (OFFLINE, gerçek çevrimdışı). İstek iki durumda da KURULMAZ.
+- **Test:** `baglanti-x46.test.ts` 7 ✓ (karar tablosu 4 vaka · hesap satırı ≠ OFFLINE · sarıcılar jest derlemesinde) · `servis.test` +1 (oturumsuz → hesapGerekli, `enstrumanlar` + `klines`, ağ çağrısı 0). **Mutasyon 3/3** (kapı hep ulasilamadi · oturumsuz adres şartsız · oturumsuz = adres). ⚠ **Ölçülemedi:** sarıcının ADRESLİ yolu jest'te sınanamaz — `@env` derlemede gömülür, jest'te `API_URL` boş (ölçüldü); bu yüzden iki sarıcı tek `kapi()` okumasına bağlandı (biri tek başına ters dönemez) ve adressiz yolu gerçek girdiyle sınandı.
+- **Kapsam dışı:** `sk/tahta/servis.ts` aynı `baglanabilir`i kullanır, oturumsuz ayrımını almadı (bu dilim yalnız piyasa).
+- **Kabul:** jest `--no-cache` tam 207 süit · **3478 ✓ · 0 ✕** (13 atlanan) · tsc 0 · `SK_SUNUCU_KOK=../Server` (f92852a9 = origin/sk) `SK_IOS_KOK=../IOS-550 SK_IOS_REF=8b24b9d4 bash tools/nobet/pre-push < /dev/null` → 🟢 71 · 🔴 0 · 🟠 1 borç · ⚪ 3 = taban, exit 0. Ad taraması 0.
+
 ## 2026-11-07 · RN X45 — piyasa hata eşlemesi iOS'la eşit: 401 · 409 ACCOUNT_REQUIRED · 403 ACCOUNT_LINK_REQUIRED → hesap · 429 → sınırlı · dal `sk-x45`, taban origin/sk **82defaec** · orkestra 938ef051 · **push yok**
 
 - **Sınıflama** (`servis.ts` `hataSinifla`, iOS `SKPiyasaHatasi.sinifla` sırası): kodlu satırlar → `401` / `409 ACCOUNT_REQUIRED` / `403 ACCOUNT_LINK_REQUIRED` **`hesapGerekli`** (önce `modulKapali` = «açık değil» derdi — sunucu açıkken yalan) → kodsuz `404` `modulKapali` → **`429` `sinirli`** (X41'de geçici olarak `istekReddi`ydi) → öteki 4xx `istekReddi` → gerisi `ulasilamadi`. X41 notundaki «kalan fark» kapandı.
