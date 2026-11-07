@@ -4,7 +4,7 @@
 - **Terminal aynası:** yeni uçlarda yalnız manifest ref'i + `perps.rules.ts` kaynak başlığı değişti (gövde, dil, ⓘ aynı) → sabitler 2a9a72b2 / 77e2b8eb → **9c1de915 / f0c54bea**.
 - **`server-rotalar.json`:** 511 rota, küme aynı; yalnız `kaynak` satırı f0c54bea.
 - Öteki 22 `.mjs` üretici + sosyal `uret.js` iOS 9c1de915 / Server f0c54bea'ya karşı `--dogrula` 🟢 (fark yok). RN kodu değişmedi, yeni ekran yok (M7).
-- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · pre-push aşağıda.
+- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=../Server SK_IOS_KOK=../IOS-x55 SK_IOS_REF=9c1de915 bash tools/nobet/pre-push < /dev/null` → 🟢 71 · 🔴 0 · 🟠 1 borç (sanal_dolar P1X tavanı) · ⚪ 3 (ad listesi · openapi · web kökü) = taban, exit 0. Ad taraması 0.
 
 ## 2026-11-07 · RN X47 — BOARDS (tahta) hâlleri iOS'la eşit: oturumsuz → hesap + hesap / ret / sınırlı sınıflaması · dal `sk-x47`, taban origin/sk **6ecaec7f** · orkestra 938ef051 · **push yok**
 
