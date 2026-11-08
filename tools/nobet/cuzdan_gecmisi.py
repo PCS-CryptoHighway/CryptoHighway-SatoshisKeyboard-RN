@@ -326,7 +326,7 @@ def _civi(metin, ad):
     m = re.search(r"^" + ad + r": dict\[str, str\] = \{\n(.*?)\n\}", metin or "", re.M | re.S)
     if not m:
         return None
-    return {a: json.loads(f'"{d}"') for a, d in re.findall(r'^\s*"([^"]+)": "((?:[^"\\]|\\.)*)",\s*$', m.group(1), re.M)}
+    return {a: json.loads(f'"{d}"') for a, d in re.findall(r'^\s*"([^"]+)": "((?:[^"\\]|\\.)*)",\s*(?:#.*)?$', m.group(1), re.M)}  # RN X75: iOS satırı sonda yorum taşıyabilir (onay 256)
 
 
 civi_metin = git_oku(ios_kok, ios_ref, IOS_CIVI) if ios_olculdu else None
