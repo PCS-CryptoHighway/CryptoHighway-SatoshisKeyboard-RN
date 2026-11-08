@@ -1,3 +1,13 @@
+## 2026-11-09 · RN X66 — Train 13 kalıp, hoşgörülü sayımlar, dürüst yedek · dal `sk-x66`, taban `sk-x75` **08f5ae7e** · orkestra d33a3228 · **push yok**
+
+- **Ölçülen kusur:** `TRAIN_KALIPLARI` 7'de kalmıştı (Server 13). Çözücü tek tanınmayan kalıpta bütün cevabı düşürüyordu: `GET /dersler` listesi ve home OFFLINE. Server'ın `SURESI_DOLDU` durumu da seferi aynı yoldan OFFLINE yapıyordu.
+- **Üretici:** `train/sozlesme/uret.mjs` → `sozlesme/sunucu.ts` (kalıp 13 · ders türü · oyuncu durumu · tur + sefer durumu; Server `kalip.arayuz.ts` · `train.schema.ts` · `schema.prisma`). `--dogrula` `nobet.sh`'de. Elle liste kalktı. **Alan şekli (`tipler.ts`) elle kalır:** Server'da kalıba özgü alanlar `z.record(z.unknown())`, üreticiyle türetilmedi.
+- **Hoşgörü (iOS I-P09c `SKHosgoruluSayim`):** tanınmayan sayım DTO'yu düşürmez, kart kalır, söz soluk «—». Metin olmayan değer hâlâ bozuk cevap. `SURESI_DOLDU` onaylı `sk.train.durum.suresiDoldu` sözünü okur.
+- **Dürüst yedek:** `KALIP_KAYDI` 13 kalıp; gerçek görünüm yalnız `sinyal-seferi`, öteki 12 kalıp + tanınmayan kalıp yedek. `oynanirMi` (iOS I-P09c d1): oynanmayan derste kart, kök ve oynatıcı START'ı + yeni sefer tuşu KAPALI, söz `sk.train.kart.guncelle` (Onay 217, yeni TR baytı 0); sunucuda oynanamayan sefer açılmaz. Açık sefer (iOS'ta açıldıysa) görünür, kalıp yuvasında aynı satır. **Davranış farkı:** P02 dışındaki dersler RN'de artık START vermiyor.
+- **`magaza/dil/tr.json` `forgeLevels`:** X75 aynasıyla iOS baytı.
+- **Kapsam dışı (M7):** 12 kalıbın gerçek görünümü yazılmadı. Emülatör karesi alınmadı (AVD sırası orkestrada).
+- **Kabul:** tsc 0 · jest `--no-cache --testTimeout=60000` tam 207 süit **3486 ✓ · 0 ✕** (13 atlanan; bu koşu X75'i de kapsar) · elle mutasyon **11/11 tuttu** + `sunucu.ts`'ten satır silinince üretici 🔴 · `SK_SUNUCU_KOK=../Server SK_IOS_KOK=../IOS-541-x75 SK_IOS_REF=5a22c9fd bash tools/nobet/pre-push < /dev/null` → 🟢 71 · 🔴 0 · 🟠 1 borç · ⚪ 3 = taban, exit 0. Ad taraması 0.
+
 ## 2026-11-09 · RN X75 — RN aynaları iOS 5a22c9fd + Server 6a4ea344'e tazelendi (X63 · X64 · X69 · X73 metinleri) · dal `sk-x75`, taban origin/sk **ddce4ef6** · orkestra d33a3228 · **push yok**
 
 - **Üreteçle (elle yama yok, yeni TR baytı 0, hepsi iOS/Server baytı):** Train dil 1017 → **1026** (+9 × 2 dil: `sk.train.hata.*` · `sk.train.p18.*`) · defterler +6 `*.row` · sefer +2 `*.row` · ilerleme +1 `streak.reward.today` (X64) · bilgi TR 10 dosya 16 alan + uyanış 1 + rehber 1 + mağaza `purchase.starter.blurb`: «Reforge» adı (Onay 254/257/259, X73/X69) · mağaza `purchase.gold.forgeLevels` «≈ %d Reforge seviyesi (+0'dan)» · tema +2 ölçü (`dokunmaTabani` 44 · `seritKapPayi` 2) · terminal manifest + `perps.rules` başlığı · `server-rotalar.json` yalnız `kaynak` (511 rota, küme aynı).
