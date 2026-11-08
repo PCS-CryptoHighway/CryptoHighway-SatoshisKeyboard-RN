@@ -1,3 +1,13 @@
+## 2026-11-08 · RN X61 — RN aynaları iOS ad165ae7 + Server 239a4ea7'ye tazelendi (X56 + P17 + X58 + P18 inişlerinin ardı) · dal `sk-x61`, taban origin/sk **c4101a98** · orkestra 938ef051 · **push yok**
+
+- **Train dil (`train/dil/cikar.mjs --ios-repo ../IOS-541-x61 --ref ad165ae7`):** 890 → **1017** anahtar (+127 × 2 dil; çıkan 0, değişen 0). Elle yama yok. **Yeni TR baytı 0** — hepsi iOS sk ad165ae7 `Localizable` baytı.
+- **Terminal aynası:** yalnız manifest ref'i + `perps.rules.ts` kaynak başlığı (gövde, dil, ⓘ aynı) → sabitler 9c1de915 / f0c54bea → **ad165ae7 / 239a4ea7**.
+- **BOARDS (`tahta/dil/uret.mjs`):** sabitler 02904ccb / 2fc7dabd → **239a4ea7 / ad165ae7**; tek bayt `sk.boards.katil.arena` TR «… düello ya da Royale maçı bitir.» (Server Blok 438-S f6b6b3d2 · iOS Blok 462 6aba6f9d, Onay 106, KARAR 123 a — Server = iOS, yeni TR baytı değil). EN ve öteki 57 anahtar aynı. Nöbet `tools/nobet/tahta_serit.py` aynı sabitleri ayrıca taşıyordu (eski uçla B6 🔴) → aynı uçlara; 🟢 · `tahta_serit_mutasyon.py` **29/29 tuttu**.
+- **`server-rotalar.json`:** 511 rota, küme aynı; yalnız `kaynak` satırı 239a4ea7.
+- Öteki 21 üretici (sosyal `uret.js` dahil) iOS ad165ae7 / Server 239a4ea7'ye karşı `--dogrula` 🟢 (fark yok). RN kodu değişmedi.
+- **Açık (ölçüldü, dokunulmadı):** Train DTO aynası `train/tipler.ts` elle yazılı (üretici yok); `TRAIN_KALIPLARI` 7 kalıp, Server 13 (`rejim` · `ikili` · `sikisma` · `itki` · `kabul-ret` · `akis` yok; X55'te de yoktu). Elle birleştirme yasak → orkestraya soruldu.
+- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=../Server SK_IOS_KOK=../IOS-541-x61 SK_IOS_REF=ad165ae7 bash tools/nobet/pre-push < /dev/null` (sonuç commit sonrası, aşağıdaki docs commit'inde).
+
 ## 2026-11-07 · RN X55 — RN aynaları iOS 9c1de915 + Server f0c54bea'ye tazelendi · dal `sk-x55`, taban **2874f4bc** · orkestra 938ef051 · **push yok**
 
 - **Train dil (`train/dil/cikar.mjs --ios-repo ../IOS-x55 --ref 9c1de915`):** 824 → **890** anahtar (+66 × 2 dil: P16 56 · kart vb.; çıkan 0, değişen 0). Elle yama yok. **Yeni TR baytı 0** — hepsi iOS sk 9c1de915 `Localizable` baytı.
