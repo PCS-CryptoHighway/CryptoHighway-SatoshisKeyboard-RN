@@ -47,9 +47,9 @@ from ortak import KOK, YESIL, KIRMIZI, OLCULEMEDI, bitir, cogul_metinleri, cogul
 AD = "tahta_serit"
 MASA = os.path.dirname(KOK)
 IOS_KOK = os.environ.get("SK_TAHTA_IOS_KOK") or os.path.join(MASA, "IOS")
-IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "ad165ae7"  # RN X61 (Onay 106 «Royale maçı» baytı); önce RN Blok 214 2fc7dabd (önce 179 792aa12e · 93907ef7)
+IOS_REF = os.environ.get("SK_TAHTA_IOS_REF") or "5a22c9fd"  # RN X75; önce RN X61 ad165ae7 (Onay 106 «Royale maçı» baytı); önce RN Blok 214 2fc7dabd (önce 179 792aa12e · 93907ef7)
 SRV_KOK = os.environ.get("SK_TAHTA_SERVER_KOK") or os.path.join(MASA, "Server")
-SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "239a4ea7"  # RN X61 (Server 438-S f6b6b3d2); önce RN Blok 214 02904ccb (önce 179 220571a1 · da66ca27)
+SRV_REF = os.environ.get("SK_TAHTA_SERVER_REF") or "6a4ea344"  # RN X75; önce RN X61 239a4ea7 (Server 438-S f6b6b3d2); önce RN Blok 214 02904ccb (önce 179 220571a1 · da66ca27)
 
 IOS_TAHTA_SERVIS = "CryptoHighway/SK/Servis/SKKulvarTahtasiServisi.swift"
 IOS_KESIM_SERVIS = "CryptoHighway/SK/Servis/SKKesimKayitlariServisi.swift"

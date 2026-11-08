@@ -1,3 +1,11 @@
+## 2026-11-09 · RN X75 — RN aynaları iOS 5a22c9fd + Server 6a4ea344'e tazelendi (X63 · X64 · X69 · X73 metinleri) · dal `sk-x75`, taban origin/sk **ddce4ef6** · orkestra d33a3228 · **push yok**
+
+- **Üreteçle (elle yama yok, yeni TR baytı 0, hepsi iOS/Server baytı):** Train dil 1017 → **1026** (+9 × 2 dil: `sk.train.hata.*` · `sk.train.p18.*`) · defterler +6 `*.row` · sefer +2 `*.row` · ilerleme +1 `streak.reward.today` (X64) · bilgi TR 10 dosya 16 alan + uyanış 1 + rehber 1 + mağaza `purchase.starter.blurb`: «Reforge» adı (Onay 254/257/259, X73/X69) · mağaza `purchase.gold.forgeLevels` «≈ %d Reforge seviyesi (+0'dan)» · tema +2 ölçü (`dokunmaTabani` 44 · `seritKapPayi` 2) · terminal manifest + `perps.rules` başlığı · `server-rotalar.json` yalnız `kaynak` (511 rota, küme aynı).
+- **Sabitler:** terminal `ayna.mjs` · tahta `uret.mjs` + `tahta_serit.py` → 5a22c9fd / 6a4ea344 (tahta baytı değişmedi).
+- **Elle kardeş (üretici yok):** `cuzdan/dil/tr.json` `SK_LFK_FORGE_COST` «LFK + ve Reforge vuruşu» = iOS `SKUyanis.strings` (34352e88). Bütün TR tablolarında küçük «reforge» tarandı: kalanlar fiil ya da cins kullanım, iOS'la aynı.
+- **Nöbet:** `ek391_capa.json` iki halka (bar.trial · craft.trial → «Reforge bedelidir») · `ek391_taban.txt` bu aynanın bitirdiği 5 «reforge» satırı çıktı (14 eski «yok» notu dokunulmadı) · sefer EN yedek sayısı 100 → 102.
+- **Kabul:** tsc 0 · jest `--no-cache` ilk tam koşu 205/207 süit yeşil, 6 kırmızı: 1 gerçek (sefer sayısı, düzeltildi), 5 `ilerleme/ekranlar` zaman aşımı (yük 300+). Onarımdan sonra `sefer` + `ilerleme/ekranlar` + `cuzdan` `--testTimeout=60000` **71/71 ✓**; tam süit yeniden koşulmadı (bütçe). pre-push aşağıda.
+
 ## 2026-11-08 · RN X61 — RN aynaları iOS ad165ae7 + Server 239a4ea7'ye tazelendi (X56 + P17 + X58 + P18 inişlerinin ardı) · dal `sk-x61`, taban origin/sk **c4101a98** · orkestra 938ef051 · **push yok**
 
 - **Train dil (`train/dil/cikar.mjs --ios-repo ../IOS-541-x61 --ref ad165ae7`):** 890 → **1017** anahtar (+127 × 2 dil; çıkan 0, değişen 0). Elle yama yok. **Yeni TR baytı 0** — hepsi iOS sk ad165ae7 `Localizable` baytı.

@@ -558,5 +558,19 @@
   "eski": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Koşulları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın.",
   "yeni": "Başla tuşuna basarak CryptoHighway'in <bold>Kullanım Şartları</bold> ve <bold>Gizlilik Sözleşmesi'ni</bold> kabul etmiş sayılırsın.",
   "kaynak": "onay 125 Y-4 · Blok 485 (belge adı tek: Server /terms başlığı «Kullanım Şartları», 482)"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/bar.icerik.tr.json",
+  "anahtar": "sayfalar.bar.trial.nasil[2]",
+  "eski": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge bedelidir.",
+  "yeni": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması Reforge bedelidir.",
+  "kaynak": "onay 259 · RN X75 (Server/iOS aynası)"
+ },
+ {
+  "dosya": "src/sk/bilgi/icerik-tr/craft.icerik.tr.json",
+  "anahtar": "sayfalar.craft.trial.nasil[0]",
+  "eski": "Sybil savunması reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "yeni": "Sybil savunması Reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+  "kaynak": "onay 259 · RN X75 (Server/iOS aynası)"
  }
 ]

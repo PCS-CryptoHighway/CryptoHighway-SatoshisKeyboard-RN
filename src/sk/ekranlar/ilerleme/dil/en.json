@@ -241,6 +241,7 @@
   "streak.phase.playToday": "Play today to keep your streak",
   "streak.reward.pending": "The chain counts. Virtual $ waits for a verified account.",
   "streak.reward.restart": "Restart chain: ",
+  "streak.reward.today": "Today's chain: ",
   "streak.reward.tomorrow": "Tomorrow's chain: ",
   "streak.stat.longest": "LONGEST",
   "streak.stat.toRecord": "TO RECORD",

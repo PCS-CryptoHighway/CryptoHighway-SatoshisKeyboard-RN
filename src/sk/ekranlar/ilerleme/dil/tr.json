@@ -241,6 +241,7 @@
   "streak.phase.playToday": "Streak'ini korumak için bugün oyna",
   "streak.reward.pending": "Zincir sayılıyor. Sanal $, doğrulanmış hesabı bekliyor.",
   "streak.reward.restart": "Zinciri yeniden başlat: ",
+  "streak.reward.today": "Bugünkü zincir: ",
   "streak.reward.tomorrow": "Yarınki zincir: ",
   "streak.stat.longest": "EN UZUN",
   "streak.stat.toRecord": "REKORA",

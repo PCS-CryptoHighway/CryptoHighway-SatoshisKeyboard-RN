@@ -3,14 +3,14 @@
   "kaynaklar": {
     "IOS/Localization/en.lproj/SKUyanis.strings": "2244f26ca6db32f69ef181da2a8d191c2821ce6b6a29585cc35cde64b2c6efb3",
     "IOS/Localization/en.lproj/SKUyanis.stringsdict": "7626fcfb80f8989f227fb7e7ab6c5fe85240fc3437587fdad385ae3598d1c011",
-    "IOS/Localization/tr.lproj/SKUyanis.strings": "0496bd517345dae0ea46ef682ee2585e0d3b9eb00085eca60baca6325dd491f9",
+    "IOS/Localization/tr.lproj/SKUyanis.strings": "4d3a60836cfa4c3524bbc1959bd721d5a3dab01fd7ecfb13543b306d6b17e192",
     "IOS/Localization/tr.lproj/SKUyanis.stringsdict": "5407ff41f1c308b80ff260b4d1eac2e7daf84798768366022e8b4757100454a9",
     "Server/src/features/app/disclaimer.config.ts": "3f10dd3e78c9206fe6e7b4d4361002872963fb7b44180e23a73d3faf38b63164",
     "IOS/SK/KaynakIzi/SKKaynakIziSayfalari.swift": "4f958c4da8073cf6327039c4d4f8f90e36d88f90ff28d3ce201dd9e83d765999"
   },
   "ciktilar": {
     "dil/en.json": "0019fba4640f842939ad4b795618bedae6156acf11b1c92cbd0726620f420f44",
-    "dil/tr.json": "0ac6d7b5063bfeeb374b4d8a70a15350125abab9c76272726fec2d92df25ae27",
+    "dil/tr.json": "bd61aa8fa1070ab0c3a675d9e5b5f2809ea9c1de48f1d2a0e625d6bca07bd7f1",
     "yasal/disclaimer.ayna.json": "6528ae58cd392a7d6318f5b0637c77ec1a2739a41525a3f0b2497d4a773dbcef",
     "iz/sayfalar.json": "50a8e68a753705328b37ee371756ac78b043c8eb85c8d9229c7bf7a7962bf5d5"
   }

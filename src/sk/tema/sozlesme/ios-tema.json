@@ -402,7 +402,9 @@
   },
   "olcuSabit": {
     "altBarPayi": 92,
-    "cipKosesi": 4
+    "cipKosesi": 4,
+    "dokunmaTabani": 44,
+    "seritKapPayi": 2
   },
   "yaziRolleri": {
     "bolum": {

@@ -7,15 +7,11 @@ src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.board.nedir	royale
 src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.elimination.nasil[2]	royale
 src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.page.prototip	royale
 src/sk/bilgi/icerik-tr/arena.icerik.tr.json	sayfalar.arena.rewards.nasil[2]	royale
-src/sk/bilgi/icerik-tr/bar.icerik.tr.json	sayfalar.bar.standard.prototip	reforge
 src/sk/bilgi/icerik-tr/ch.icerik.tr.json	sayfalar.ch.activity.truemind.nasil[3]	roll
 src/sk/bilgi/icerik-tr/craft.icerik.tr.json	sayfalar.craft.fee.nasil[1]	swap
-src/sk/bilgi/icerik-tr/inventory.icerik.tr.json	sayfalar.inventory.history.nedir	reforge
-src/sk/bilgi/icerik-tr/inventory.icerik.tr.json	sayfalar.inventory.history.prototip	reforge
 src/sk/bilgi/icerik-tr/inventory.icerik.tr.json	sayfalar.inventory.nft.nedir	scroll
 src/sk/bilgi/icerik-tr/invite.icerik.tr.json	sayfalar.invite.page.prototip	strike
 src/sk/bilgi/icerik-tr/landing.icerik.tr.json	sayfalar.landing.ai.nasil[2]	swap
-src/sk/bilgi/icerik-tr/landing.icerik.tr.json	sayfalar.landing.keyboard.prototip	reforge
 src/sk/bilgi/icerik-tr/landing.icerik.tr.json	sayfalar.landing.price.nasil[1]	websocket
 src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.curve.dengeler[0]	sniper
 src/sk/bilgi/icerik-tr/launch.icerik.tr.json	sayfalar.launch.page.nasil[4]	ticker
@@ -34,7 +30,6 @@ src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.position.dengeler[0]	
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.position.nasil[3]	transaction
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.records.nasil[2]	pump
 src/sk/bilgi/icerik-tr/manip.icerik.tr.json	sayfalar.manip.records.nasil[2]	rug
-src/sk/bilgi/icerik-tr/packs.icerik.tr.json	sayfalar.packs.odds.prototip	reforge
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.leaderboard.nasil[0]	strike
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.leaderboard.prototip	strike
 src/sk/bilgi/icerik-tr/strike.icerik.tr.json	sayfalar.strike.offer.nasil[3]	strike

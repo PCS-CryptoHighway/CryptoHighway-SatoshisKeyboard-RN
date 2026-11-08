@@ -295,7 +295,7 @@ kosulluBlok(!!iosSeferServis, 'IOS')(`iOS ${IOS_REF} (${iosSeferServis ? 'okundu
       return Object.fromEntries([...k.matchAll(/^\s+"([^"]+)": "((?:[^"\\]|\\.)*)",$/gm)].map(m => [m[1], m[2].replace(/\\"/g, '"')]));
     };
     const iosEn = { ...yedek('CryptoHighway/Components/Sefer/SeferMetin.swift'), ...yedek('CryptoHighway/Components/Hunt/HuntMetin.swift') };
-    expect(Object.keys(iosEn)).toHaveLength(100); // iOS f39d1257 (437-I 55db974d): + sefer.reject.spent · .notGear · iOS d15911bd: + sefer.calibration.error.windowOpen · .top (433-I) · iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul) · iOS 178: − sefer.returned.body · sefer.calibration.counter (çoğul)
+    expect(Object.keys(iosEn)).toHaveLength(102); // iOS 5a22c9fd (X60): + sefer.row · hunt.row · iOS f39d1257 (437-I 55db974d): + sefer.reject.spent · .notGear · iOS d15911bd: + sefer.calibration.error.windowOpen · .top (433-I) · iOS 7a022985: + sefer.rate.perHour · iOS 156: − hunt.distance.places (çoğul) · iOS 178: − sefer.returned.body · sefer.calibration.counter (çoğul)
     // iOS 156: çoğul şablonlar `.stringsdict`te, kod yedeğinde değil → tablonun çoğul anahtarları karşılaştırma dışı.
     const cogul = new Set(
       ['Sefer', 'Hunt'].flatMap(t => Object.keys(cogulMetinleri(I(`CryptoHighway/Localization/en.lproj/${t}.stringsdict`) ?? ''))),
