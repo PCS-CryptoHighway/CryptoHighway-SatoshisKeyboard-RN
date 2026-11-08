@@ -23,12 +23,13 @@ import { yolYurut } from '../../../kabuk/yol';
 import { rotalar } from '../rotalar';
 import { TrainKoku } from '../TrainKoku';
 import { hataSinifla, hataMetni, kokDurumu, durumMetni } from '../servis';
-import { dersCoz, homeCoz, seferCoz, sinyallerCoz, type AcikSinyal, type Sefer, type Tur } from '../tipler';
-import { aralik, kalanSure, pnl, dersBilgiKimligi } from '../bicim';
+import { dersCoz, derslerCoz, homeCoz, seferCoz, sinyallerCoz, type AcikSinyal, type Sefer, type Tur } from '../tipler';
+import { aralik, kalanSure, oynanirMi, pnl, dersBilgiKimligi, seferDurumSozu, turAdi, turDurumSozu } from '../bicim';
+import { TrainDersKarti } from '../bilesen';
 import { gecisSesi, guncelTur, ritimMs, sonKapananTur } from '../DersOynatici';
 import { girisKarari, seciliOnizleme } from '../kalip/KalipSinyal';
-import { KALIP_KAYDI, KalipIskeleti } from '../kalip/kayit';
-import { DIL_TABLOSU } from '../dil';
+import { KALIP_KAYDI, KalipGorunumu, KalipIskeleti, type KalipBaglami } from '../kalip/kayit';
+import { DIL_TABLOSU, t } from '../dil';
 import { TRAIN_KALIPLARI } from '../tipler';
 
 const api = apiClient as unknown as Record<'get' | 'post', jest.Mock>;
@@ -108,7 +109,25 @@ describe('çözücüler', () => {
     expect(seferCoz(sefer({ turlar: [tur()] }))).not.toBeNull();
     expect(seferCoz({ ...sefer(), turlar: [{ id: 'x' }] })).toBeNull();
     expect(sinyallerCoz([sinyal()])).not.toBeNull();
-    expect(homeCoz(home({ bugununDersi: kart({ kalip: 'uydurma' }) }))).toBeNull();
+  });
+  it('RN X66 · tanınmayan sayım DTO\'yu düşürmez (iOS I-P09c): liste OFFLINE olmaz, kart kalır', () => {
+    expect(homeCoz(home({ bugununDersi: kart({ kalip: 'uydurma' }) }))).not.toBeNull();
+    const liste = derslerCoz([kart(), kart({ id: 'P99', kalip: 'uydurma', tur: 'YENI', oyuncuDurumu: 'yeni' })]);
+    expect(liste?.map(k => k.id)).toEqual(['P02', 'P99']);
+    expect(seferCoz(sefer({ durum: 'SURESI_DOLDU', turlar: [tur({ durum: 'SURESI_DOLDU' })] }))).not.toBeNull();
+    expect(seferCoz(sefer({ durum: 'BIRAKILDI', turlar: [tur({ kalip: 'uydurma', durum: 'YENI' })] }))).not.toBeNull();
+    // Metin olmayan değer hâlâ bozuk cevaptır.
+    expect(derslerCoz([{ ...kart(), kalip: 7 }])).toBeNull();
+    expect(seferCoz({ ...sefer(), durum: null })).toBeNull();
+  });
+  it('RN X66 · durum sözü: SURESI_DOLDU okunur, tanınmayan soluk «—»; Object üyesi anahtar sayılmaz', () => {
+    expect(turDurumSozu('SURESI_DOLDU')).toBe(t('sk.train.durum.suresiDoldu'));
+    expect(seferDurumSozu('SURESI_DOLDU')).toBe(t('sk.train.durum.suresiDoldu'));
+    for (const d of ['YENI', 'constructor']) {
+      expect(turDurumSozu(d)).toBe('—');
+      expect(seferDurumSozu(d)).toBe('—');
+    }
+    expect(turAdi('YENI')).toBe('—');
   });
 });
 
@@ -159,10 +178,39 @@ describe('oynatıcı saf kuralları', () => {
 });
 
 describe('kalıp kaydı', () => {
-  it('yedi kalıbın hepsi kayıtlı; yalnız P02 gerçek, öteki altısı dürüst iskelet', () => {
+  it('on üç kalıbın hepsi kayıtlı; yalnız P02 gerçek, öteki on ikisi dürüst yedek', () => {
+    expect(TRAIN_KALIPLARI).toHaveLength(13);
     expect(Object.keys(KALIP_KAYDI).sort()).toEqual([...TRAIN_KALIPLARI].sort());
     const iskelet = TRAIN_KALIPLARI.filter(k => KALIP_KAYDI[k] === KalipIskeleti);
-    expect(iskelet).toEqual(['tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye']);
+    expect(iskelet).toEqual(['tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim', 'ikili', 'sikisma', 'itki', 'kabul-ret', 'akis']);
+  });
+  it('oynanırlık = kayıt: gerçek görünümü olan kalıp oynanır, iskelet ve tanınmayan oynanmaz', () => {
+    for (const k of TRAIN_KALIPLARI) expect([k, oynanirMi(k)]).toEqual([k, KALIP_KAYDI[k] !== KalipIskeleti]);
+    expect(oynanirMi('uydurma')).toBe(false);
+    expect(oynanirMi('constructor')).toBe(false);
+  });
+  it('tanınmayan kalıp sessiz düşmez: görünüm yedek satırı çizer', () => {
+    const baglam = { ders: { ...kart({ kalip: 'uydurma' }), nasilCalisir: [], sabitler: {} }, sefer: sefer(), tur: null, turAc: async () => null, kararVer: async () => null } as unknown as KalipBaglami;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => { r = ReactTestRenderer.create(<KalipGorunumu baglam={baglam} />); });
+    expect(r.root.findAllByProps({ testID: 'train-kalip-iskelet' }).length).toBeGreaterThan(0);
+    expect(JSON.stringify(r.toJSON())).toContain(t('sk.train.kart.guncelle'));
+  });
+  it('kapalı tuş: oynanmayan kartta START yok, «güncelle» kapalı; oynanan kartta START', () => {
+    const ac = jest.fn();
+    const ciz = (k: ReturnType<typeof kart>) => {
+      let r!: ReactTestRenderer.ReactTestRenderer;
+      act(() => { r = ReactTestRenderer.create(<TrainDersKarti kart={k} ac={ac} />); });
+      return r;
+    };
+    const kapali = ciz(kart({ id: 'P09', kalip: 'rejim' }));
+    expect(kapali.root.findAllByProps({ testID: 'train-basla-P09' })).toHaveLength(0);
+    const tus = kapali.root.findAllByProps({ testID: 'train-guncelle-P09' })[0];
+    expect(tus.props.acik).toBe(false);
+    expect(JSON.stringify(kapali.toJSON())).toContain(t('sk.train.kart.guncelle'));
+    const acik = ciz(kart());
+    expect(acik.root.findAllByProps({ testID: 'train-basla-P02' }).length).toBeGreaterThan(0);
+    expect(acik.root.findAllByProps({ testID: 'train-guncelle-P02' })).toHaveLength(0);
   });
 });
 
@@ -322,6 +370,30 @@ describe('oynatıcı + P02', () => {
     });
     await act(async () => { await new Promise(res => setImmediate(res)); });
     expect(api.post).toHaveBeenCalledWith('/sk/train/tur/g/karar', { karar: { riskYuzde: 2 } });
+  });
+  it('RN X66 · oynanmayan kalıp: START kapalı «güncelle», sefer açılmaz; AÇIK seferde yedek satır, yeni sefer kapalı', async () => {
+    const detay = { ...kart({ id: 'P09', kalip: 'rejim', oyuncuDurumu: 'acik' }), nasilCalisir: ['x'], sabitler: {} };
+    api.get.mockResolvedValue({ data: detay });
+    const { r } = await kur('SkTrainDers', { id: 'P09' });
+    const tus = r.root.findAllByProps({ testID: 'train-basla' })[0];
+    expect(tus.props.acik).toBe(false);
+    expect(tus.props.etiket).toBe(t('sk.train.kart.guncelle'));
+    expect(api.post).not.toHaveBeenCalled();
+    // iOS'ta açılmış sefer: görünür kalır, oyun değil yedek satır.
+    api.get.mockImplementation(async (yol: string) => (yol.startsWith('/sk/train/dersler/') ? { data: { ...detay, oyuncuDurumu: 'devam' } } : { error: { status: 500 } }));
+    api.post.mockResolvedValue({ data: sefer({ dersId: 'P09', durum: 'SURESI_DOLDU', turlar: [tur({ kalip: 'rejim', durum: 'SURESI_DOLDU' })] }) });
+    const { r: r2 } = await kur('SkTrainDers', { id: 'P09' });
+    const yeni = r2.root.findAllByProps({ testID: 'train-yeni-sefer' })[0];
+    expect(yeni.props.acik).toBe(false);
+    expect(yeni.props.etiket).toBe(t('sk.train.kart.guncelle'));
+    expect(yazilar(r2)).toContain(t('sk.train.durum.suresiDoldu'));
+  });
+  it('RN X66 · kök: oynanmayan bugünün dersinde CTA kapalı «güncelle»', async () => {
+    api.get.mockResolvedValue({ data: home({ bugununDersi: kart({ id: 'P18', kalip: 'akis' }) }) });
+    const { r } = await kur('Kok');
+    const tus = r.root.findAllByProps({ testID: 'train-bugun-tus' })[0];
+    expect(tus.props.acik).toBe(false);
+    expect(tus.props.etiket).toBe(t('sk.train.kart.guncelle'));
   });
   it('ders bulunamadı (kodlu 404) → dürüst boş satır', async () => {
     api.get.mockResolvedValue({ error: { status: 404, code: 'LESSON_NOT_FOUND' } });

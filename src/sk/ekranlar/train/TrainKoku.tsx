@@ -37,7 +37,7 @@ import { buyukHarf } from '../../harf/harf';
 import { useTmeEvi } from '../salon/durum';
 import { floor1, sayiGosterilir, tamMi } from '../aktivite/trueMind';
 import { t } from './dil';
-import { oyuncuDurumSozu, sureMetni, turAdi } from './bicim';
+import { guncelleSozu, oynanirMi, oyuncuDurumSozu, sureMetni, turAdi } from './bicim';
 import { durumMetni, homeOku, kokDurumu, type KokDurumu } from './servis';
 import type { DersKarti, TrainHome, Ustalik, Yol } from './tipler';
 import { TrainSanalSatiri } from './bilesen';
@@ -164,7 +164,8 @@ const BugununDersi: React.FC<{ d: DersKarti; git: () => void }> = ({ d, git }) =
       {d.oyuncuDurumu !== 'kilitli' ? (
         <SkAksiyonTusu
           testID="train-bugun-tus"
-          etiket={d.oyuncuDurumu === 'devam' ? t('daily.return.cta.continue') : t('sk.train.eylem.basla')}
+          etiket={!oynanirMi(d.kalip) ? guncelleSozu() : d.oyuncuDurumu === 'devam' ? t('daily.return.cta.continue') : t('sk.train.eylem.basla')}
+          acik={oynanirMi(d.kalip)}
           renk={r.amber}
           bicim="birincil"
           asgariYukseklik={44}

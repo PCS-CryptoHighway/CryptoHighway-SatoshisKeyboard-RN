@@ -1,15 +1,17 @@
 /**
  * Kalıp görünümü sözleşmesi (Blok 519) — iOS `SKKalipGorunumu.swift`.
  *
- * Oynatıcının karar yuvası: dersin kalıbına göre hangi görünüm çizilir. Yedi
- * kalıp = Server `TRAIN_KALIPLARI`. Bugün yalnız `sinyal-seferi` (P02) gerçek
- * görünümdür (iOS'la aynı); öteki altısı iOS'taki gibi DÜRÜST İSKELET: tek
- * satır, örnek kart yok, sahte veri yok. Kalıp görünümü HESAP YAPMAZ.
+ * Oynatıcının karar yuvası: dersin kalıbına göre hangi görünüm çizilir. On üç
+ * kalıp = Server `TRAIN_KALIPLARI` (RN X66: `sozlesme/uret.mjs` üretir). Bugün
+ * yalnız `sinyal-seferi` (P02) gerçek görünümdür; öteki on iki kalıp ve tanınmayan
+ * kalıp DÜRÜST YEDEK: tek satır «uygulamayı güncelle» (Onay 217), örnek kart yok,
+ * sahte veri yok. Kalıp görünümü HESAP YAPMAZ.
  */
 import React from 'react';
 import { SkYuzeyDurumu } from '../../../ekran/SkYuzey';
-import { t } from '../dil';
+import { guncelleSozu } from '../bicim';
 import type { TrainHatasi } from '../servis';
+import { trainKalipMi } from '../tipler';
 import type { DersDetay, HamNesne, Sefer, TrainKalip, Tur } from '../tipler';
 import { KalipSinyal } from './KalipSinyal';
 
@@ -25,8 +27,11 @@ export type KalipBaglami = {
   kararVer: (turId: string, karar: HamNesne) => Promise<TrainHatasi | null>;
 };
 
-/** Henüz yazılmamış kalıbın yuvası — tek dürüst satır (iOS `SKKalipIskeleti`). */
-export const KalipIskeleti: React.FC = () => <SkYuzeyDurumu testID="train-kalip-iskelet" metin={t('sk.train.kok.kapali')} />;
+/**
+ * Görünümü olmayan kalıbın yuvası — tek dürüst satır. Sefer AÇIKken çizilir (iOS'ta açıldıysa), o yüzden
+ * «oynanabilir ders yok» değil «uygulamayı güncelle» (iOS I-P09c d1).
+ */
+export const KalipIskeleti: React.FC = () => <SkYuzeyDurumu testID="train-kalip-iskelet" metin={guncelleSozu()} />;
 
 /** Kalıp adı → görünüm. Kayıt kapsamlıdır: yeni kalıp tsc'de eksik vaka verir. */
 export const KALIP_KAYDI: Record<TrainKalip, React.FC<{ baglam: KalipBaglami }>> = {
@@ -37,9 +42,16 @@ export const KALIP_KAYDI: Record<TrainKalip, React.FC<{ baglam: KalipBaglami }>>
   'zamana-yayma': KalipIskeleti,
   likidite: KalipIskeleti,
   tasfiye: KalipIskeleti,
+  rejim: KalipIskeleti,
+  ikili: KalipIskeleti,
+  sikisma: KalipIskeleti,
+  itki: KalipIskeleti,
+  'kabul-ret': KalipIskeleti,
+  akis: KalipIskeleti,
 };
 
 export const KalipGorunumu: React.FC<{ baglam: KalipBaglami }> = ({ baglam }) => {
-  const G = KALIP_KAYDI[baglam.ders.kalip];
+  const k = baglam.ders.kalip;
+  const G = trainKalipMi(k) ? KALIP_KAYDI[k] : KalipIskeleti; // tanınmayan kalıp sessiz düşmez
   return <G baglam={baglam} />;
 };

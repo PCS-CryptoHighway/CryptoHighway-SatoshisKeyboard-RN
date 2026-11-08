@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # sk_train — Blok 519 (SK TRAIN kökü + liste + oynatıcı + P02) nöbeti.
 #   1. dil tablosu iOS `origin/sk` Localizable ile birebir (`dil/cikar.mjs --dogrula`)
+#      sayımlar Server ile birebir (`sozlesme/uret.mjs --dogrula`, RN X66)
 #   2. doktrin taraması (kaynak, testler hariç):
 #      · hesap yok — kalıp/karne dosyalarında `* 100` · `/ 100` · `Math.round(` para işlemi yok
 #        (birim çevirisi yalnız `para/sanalDolar`; karne puanı yuvarlaması kökte, sayaçta)
@@ -16,6 +17,10 @@ IOS=$(node "$K" IOS kok); IOS_REF=$(node "$K" IOS ref)
 kirmizi=0; olculemedi=0
 
 node "$D/dil/cikar.mjs" --ios-repo "$IOS" --ref "$IOS_REF" --dogrula
+case $? in 0) ;; 2) olculemedi=1 ;; *) kirmizi=1 ;; esac
+
+# RN X66: kalıp + ders/oyuncu/tur/sefer sayımları Server'dan üretilir, elle yazılmaz.
+node "$D/sozlesme/uret.mjs" --dogrula
 case $? in 0) ;; 2) olculemedi=1 ;; *) kirmizi=1 ;; esac
 
 KAYNAK=$(git ls-files -co --exclude-standard -- "$D/*.ts" "$D/*.tsx" | grep -v -e '/__tests__/')
@@ -40,5 +45,5 @@ fi
 
 if [ $kirmizi -ne 0 ]; then echo "🔴 sk_train"; exit 1; fi
 if [ $olculemedi -ne 0 ]; then echo "⚪ sk_train: iOS okunamadı — ölçülemedi (yeşil değil)"; exit 2; fi
-echo "🟢 sk_train: dil iOS'la birebir · literal renk 0 · satış ucu 0 · message 0 · /sk/train tek evde · istemci para hesabı 0"
+echo "🟢 sk_train: dil iOS'la birebir · sayımlar Server'la birebir · literal renk 0 · satış ucu 0 · message 0 · /sk/train tek evde · istemci para hesabı 0"
 exit 0

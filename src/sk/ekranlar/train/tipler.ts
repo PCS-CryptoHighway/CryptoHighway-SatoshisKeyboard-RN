@@ -12,18 +12,25 @@
  * `SKTrainHatasi.sinifla` varsayılanı `.ulasilamadi`dır (ayrı "sözleşme" hâli yok).
  */
 
+import { DERS_TURLERI, OYUNCU_DERS_DURUMLARI, SEFER_DURUMLARI, TRAIN_KALIPLARI, TUR_DURUMLARI } from './sozlesme/sunucu';
+
 export type HamNesne = Record<string, unknown>;
 
-/** `TRAIN_KALIPLARI` (`kalip.arayuz.ts`) — sıra Server'ınki. */
-export const TRAIN_KALIPLARI = [
-  'tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye',
-] as const;
-export type TrainKalip = (typeof TRAIN_KALIPLARI)[number];
+export { TRAIN_KALIPLARI };
 
-export type DersTuru = 'KARAR' | 'ALGI' | 'BILGI';
-export type OyuncuDurumu = 'bitti' | 'devam' | 'acik' | 'kilitli';
-export type TurDurumu = 'BEKLIYOR' | 'ACIK' | 'KAPANDI' | 'KACIRILDI_GECERLI' | 'KACIRILDI_HATA' | 'VOID';
-export type SeferDurumu = 'ACIK' | 'BITTI' | 'IFLAS' | 'VOID';
+/**
+ * Hoşgörülü sayım (iOS I-P09c `SKHosgoruluSayim`): Server bu build'in tanımadığı yeni ham değer
+ * gönderirse DTO düşmez (ders listesi OFFLINE olmaz); o alan soluk «—» çizilir, kalıp oynanmaz.
+ */
+export type Hosgorulu<T extends string> = T | (string & {});
+
+export type TrainKalip = (typeof TRAIN_KALIPLARI)[number];
+export type DersKalibi = Hosgorulu<TrainKalip>;
+
+export type DersTuru = Hosgorulu<(typeof DERS_TURLERI)[number]>;
+export type OyuncuDurumu = Hosgorulu<(typeof OYUNCU_DERS_DURUMLARI)[number]>;
+export type TurDurumu = Hosgorulu<(typeof TUR_DURUMLARI)[number]>;
+export type SeferDurumu = Hosgorulu<(typeof SEFER_DURUMLARI)[number]>;
 export type SinyalYonu = 'LONG' | 'SHORT';
 
 export type Odul = { gold: number | null; rozetId: string | null; sezon: number | null };
@@ -33,7 +40,7 @@ export type DersKarti = {
   id: string;
   baslik: string;
   vaat: string;
-  kalip: TrainKalip;
+  kalip: DersKalibi;
   tur: DersTuru;
   yol: string | null;
   sure: Sure | null;
@@ -52,7 +59,7 @@ export type Dolum = { zaman: string; fiyat: string; adet: string; yon: 'BUY' | '
 export type Tur = {
   id: string;
   sira: number;
-  kalip: TrainKalip;
+  kalip: DersKalibi;
   durum: TurDurumu;
   sembol: string;
   aralik: string;
@@ -164,24 +171,22 @@ const dizi = (v: unknown): v is unknown[] => Array.isArray(v);
 const yaDaNull = <T>(v: unknown, f: (x: unknown) => x is T) => v === null || f(v);
 
 const KALIP = new Set<string>(TRAIN_KALIPLARI);
-const DERS_TURU = new Set(['KARAR', 'ALGI', 'BILGI']);
-const OYUNCU = new Set(['bitti', 'devam', 'acik', 'kilitli']);
-const TUR_DURUM = new Set(['BEKLIYOR', 'ACIK', 'KAPANDI', 'KACIRILDI_GECERLI', 'KACIRILDI_HATA', 'VOID']);
-const SEFER_DURUM = new Set(['ACIK', 'BITTI', 'IFLAS', 'VOID']);
+/** Server'ın listesindeki kalıp mı; `false` = bu build'in tanımadığı kalıp. */
+export const trainKalipMi = (k: string): k is TrainKalip => KALIP.has(k);
 
 const kartMi = (v: unknown): v is DersKarti =>
-  nesne(v) && metin(v.id) && metin(v.baslik) && metin(v.vaat) && KALIP.has(v.kalip as string) &&
-  DERS_TURU.has(v.tur as string) && OYUNCU.has(v.oyuncuDurumu as string) &&
+  nesne(v) && metin(v.id) && metin(v.baslik) && metin(v.vaat) && metin(v.kalip) &&
+  metin(v.tur) && metin(v.oyuncuDurumu) &&
   yaDaNull(v.sure, (s): s is Sure => nesne(s) && metin(s.aralik) && sayi(s.tur)) &&
   yaDaNull(v.kosul, metin) && dizi(v.kaynakIzleri);
 
 const turMu = (v: unknown): v is Tur =>
-  nesne(v) && metin(v.id) && sayi(v.sira) && KALIP.has(v.kalip as string) && TUR_DURUM.has(v.durum as string) &&
+  nesne(v) && metin(v.id) && sayi(v.sira) && metin(v.kalip) && metin(v.durum) &&
   metin(v.sembol) && metin(v.aralik) && nesne(v.karar) && yaDaNull(v.netP1x, sayi) && sayi(v.ucretP1x) &&
   dizi(v.dolumlar) && metin(v.olusturuldu);
 
 const seferMi = (v: unknown): v is Sefer =>
-  nesne(v) && metin(v.id) && metin(v.dersId) && SEFER_DURUM.has(v.durum as string) && sayi(v.baslangicP1x) &&
+  nesne(v) && metin(v.id) && metin(v.dersId) && metin(v.durum) && sayi(v.baslangicP1x) &&
   sayi(v.bakiyeP1x) && yaDaNull(v.hedefTur, sayi) && sayi(v.bitenTur) && dizi(v.turlar) && v.turlar.every(turMu) &&
   yaDaNull(v.siradakiTur, metin);
 

@@ -18,6 +18,8 @@ import { t, tf } from './dil';
 import {
   aralik, dersBilgiKimligi, kalanSure, para, pnl, pnlRolu, seferDurumRolu, seferDurumSozu, sureMetni,
   turAdi, turDurumRolu, turDurumSozu,
+  guncelleSozu,
+  oynanirMi,
 } from './bicim';
 import { hataMetni, type TrainHatasi } from './servis';
 import type { DersKarti, Dolum, HamNesne, Sefer, Tur } from './tipler';
@@ -50,7 +52,11 @@ export const TrainDersKarti: React.FC<{ kart: DersKarti; ac: () => void }> = ({ 
           {kart.oyuncuDurumu === 'devam' ? <SkRozet metin={t('sk.train.durum.acik')} rol="vurgu" nokta /> : null}
           <View style={styles.esnek} />
           <View style={styles.tus}>
-            <SkAksiyonTusu testID={`train-basla-${kart.id}`} etiket={t('sk.train.eylem.basla')} bicim="birincil" basildi={ac} />
+            {oynanirMi(kart.kalip) ? (
+              <SkAksiyonTusu testID={`train-basla-${kart.id}`} etiket={t('sk.train.eylem.basla')} bicim="birincil" basildi={ac} />
+            ) : (
+              <SkAksiyonTusu testID={`train-guncelle-${kart.id}`} etiket={guncelleSozu()} bicim="birincil" acik={false} basildi={ac} />
+            )}
           </View>
         </View>
       )}

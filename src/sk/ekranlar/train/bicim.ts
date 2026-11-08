@@ -27,26 +27,47 @@ export const pnl = (p1x: number): string => (p1x === 0 ? para(0) : p1xIsaretli(p
 export const pnlRolu = (p1x: number): SkRol => (p1x > 0 ? 'kazanc' : p1x < 0 ? 'zarar' : 'metin');
 
 export const turAdi = (tur: DersTuru): string =>
-  tur === 'KARAR' ? t('sk.train.kart.tur.KARAR') : tur === 'ALGI' ? t('sk.train.kart.tur.ALGI') : t('sk.train.kart.tur.BILGI');
+  tur === 'KARAR' ? t('sk.train.kart.tur.KARAR') : tur === 'ALGI' ? t('sk.train.kart.tur.ALGI') : tur === 'BILGI' ? t('sk.train.kart.tur.BILGI') : BILINMEYEN_SOZ;
 
 /** `15DK MUM · 12 TUR` — süre yoksa `null` (sefer kalıpla biter, KARAR 39). */
 export const sureMetni = (s: Sure | null): string | null =>
   s ? tf('sk.train.kart.sure', aralik(s.aralik), String(s.tur)) : null;
 
-export const TUR_DURUM_ANAHTARI: Record<TurDurumu, string> = {
+export const TUR_DURUM_ANAHTARI: Record<string, string> = {
   BEKLIYOR: 'sk.train.durum.bekliyor',
   ACIK: 'sk.train.durum.acik',
   KAPANDI: 'sk.train.durum.bitti',
   KACIRILDI_GECERLI: 'sk.train.durum.kacirildiGecerli',
   KACIRILDI_HATA: 'sk.train.durum.kacirildiHata',
   VOID: 'sk.train.durum.void',
+  SURESI_DOLDU: 'sk.train.durum.suresiDoldu',
 };
-export const turDurumSozu = (d: TurDurumu): string => t(TUR_DURUM_ANAHTARI[d]);
+/** Tanınmayan ham değer soluk «—» (iOS I-P09c). */
+export const BILINMEYEN_SOZ = '—';
+const anahtarSozu = (tablo: Record<string, string>, d: string): string =>
+  Object.prototype.hasOwnProperty.call(tablo, d) ? t(tablo[d]) : BILINMEYEN_SOZ;
+export const turDurumSozu = (d: TurDurumu): string => anahtarSozu(TUR_DURUM_ANAHTARI, d);
 /** Kaçırma ve VOID oyuncu hatası DEĞİL (KARAR 9b) → soluk, kırmızı değil. */
 export const turDurumRolu = (d: TurDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'BEKLIYOR' ? 'amber' : 'soluk');
 
-export const seferDurumSozu = (d: SeferDurumu): string =>
-  t(d === 'ACIK' ? 'sk.train.durum.acik' : d === 'BITTI' ? 'sk.train.durum.bitti' : d === 'IFLAS' ? 'sk.train.durum.iflas' : 'sk.train.durum.void');
+const SEFER_DURUM_ANAHTARI: Record<string, string> = {
+  ACIK: 'sk.train.durum.acik',
+  BITTI: 'sk.train.durum.bitti',
+  IFLAS: 'sk.train.durum.iflas',
+  VOID: 'sk.train.durum.void',
+  SURESI_DOLDU: 'sk.train.durum.suresiDoldu',
+};
+export const seferDurumSozu = (d: SeferDurumu): string => anahtarSozu(SEFER_DURUM_ANAHTARI, d);
+
+/**
+ * Bu build bu dersi oynayabilir mi (iOS `SKTrainKalip.oynanirMi`, I-P09c d1). Görünümü olmayan kalıpta
+ * START rolündeki her tuş KAPALI: sunucuda oynanamayan sefer açılmaz, 14 gün asılı kalmaz. `kalip/kayit.tsx`
+ * ile eşitliğini test sayar.
+ */
+export const RN_OYNANAN_KALIPLAR: ReadonlySet<string> = new Set(['sinyal-seferi']);
+export const oynanirMi = (k: string): boolean => RN_OYNANAN_KALIPLAR.has(k);
+/** Kapalı tuşun tek sözü (Onay 217, iOS `SKTrainDurumSozu.guncelle`). */
+export const guncelleSozu = (): string => t('sk.train.kart.guncelle');
 export const seferDurumRolu = (d: SeferDurumu): SkRol => (d === 'ACIK' ? 'vurgu' : d === 'IFLAS' ? 'zarar' : 'soluk');
 
 /** Oyuncu durumu tek söz; `devam` = açık sefer; `kilitli`nin sözü koşul satırıdır. */

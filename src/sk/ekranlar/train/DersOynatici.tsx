@@ -25,12 +25,12 @@ import { SkYazi } from '../../kabuk/SkYazi';
 import { rdl } from '../../kabuk/tema';
 import { fx } from '../../fx/fx';
 import { t } from './dil';
-import { dersBilgiKimligi, sureMetni, turAdi } from './bicim';
+import { dersBilgiKimligi, guncelleSozu, oynanirMi, sureMetni, turAdi } from './bicim';
 import {
   dersOku, durumMetni, hataMetni, kararVer as kararGonder, kokDurumu, seferAc as seferAcIstegi, seferOku,
   turAc as turAcIstegi, yeniAnahtar, type KokDurumu, type TrainHatasi,
 } from './servis';
-import { turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
+import { trainKalipMi, turBittiMi, type DersDetay, type HamNesne, type Sefer, type Tur } from './tipler';
 import { TrainDefter, TrainItilenEkran, TrainKarne, TrainSanalSatiri, TrainTurDurumu } from './bilesen';
 import { KalipGorunumu } from './kalip/kayit';
 import { useAuthStore } from '../../../store/authStore';
@@ -199,7 +199,8 @@ export const DersOynatici: React.FC = () => {
 
   const turAc = async (karar: HamNesne): Promise<TrainHatasi | null> => {
     const s = seferRef.current;
-    if (!ders || !s) return { tur: 'bulunamadi' };
+    // Tanınmayan kalıp istemciden gönderilmez (iOS I-P09c).
+    if (!ders || !s || !trainKalipMi(ders.kalip)) return { tur: 'bulunamadi' };
     const n = nesil.current;
     setCalisiyor(true);
     setHata(null);
@@ -265,7 +266,7 @@ export const DersOynatici: React.FC = () => {
               {sefer.durum === 'ACIK' ? <KalipGorunumu baglam={{ ders, sefer, tur, turAc, kararVer }} /> : null}
               {sefer.durum !== 'ACIK' || kapanan ? <TrainKarne sefer={sefer} tur={kapanan} /> : null}
               {sefer.durum !== 'ACIK' ? (
-                <SkAksiyonTusu testID="train-yeni-sefer" etiket={t('sk.train.eylem.yeniSefer')} bicim="birincil" acik={!calisiyor} basildi={seferiGetir} />
+                <SkAksiyonTusu testID="train-yeni-sefer" etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.yeniSefer') : guncelleSozu()} bicim="birincil" acik={oynanirMi(ders.kalip) && !calisiyor} basildi={seferiGetir} />
               ) : null}
               <TrainDefter turlar={sefer.turlar} />
             </>
@@ -273,9 +274,9 @@ export const DersOynatici: React.FC = () => {
             <View style={styles.dikey}>
               <SkAksiyonTusu
                 testID="train-basla"
-                etiket={t('sk.train.eylem.basla')}
+                etiket={oynanirMi(ders.kalip) ? t('sk.train.eylem.basla') : guncelleSozu()}
                 bicim="birincil"
-                acik={ders.oyuncuDurumu !== 'kilitli' && !calisiyor}
+                acik={oynanirMi(ders.kalip) && ders.oyuncuDurumu !== 'kilitli' && !calisiyor}
                 basildi={seferiGetir}
               />
               {ders.oyuncuDurumu === 'kilitli' ? <SkYuzeyDurumu metin={ders.kosul ?? t('sk.train.hata.LESSON_LOCKED')} /> : null}
