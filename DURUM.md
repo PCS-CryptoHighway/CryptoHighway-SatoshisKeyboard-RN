@@ -6,7 +6,7 @@
 - **`server-rotalar.json`:** 511 rota, küme aynı; yalnız `kaynak` satırı 239a4ea7.
 - Öteki 21 üretici (sosyal `uret.js` dahil) iOS ad165ae7 / Server 239a4ea7'ye karşı `--dogrula` 🟢 (fark yok). RN kodu değişmedi.
 - **Açık (ölçüldü, dokunulmadı):** Train DTO aynası `train/tipler.ts` elle yazılı (üretici yok); `TRAIN_KALIPLARI` 7 kalıp, Server 13 (`rejim` · `ikili` · `sikisma` · `itki` · `kabul-ret` · `akis` yok; X55'te de yoktu). Elle birleştirme yasak → orkestraya soruldu.
-- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=../Server SK_IOS_KOK=../IOS-541-x61 SK_IOS_REF=ad165ae7 bash tools/nobet/pre-push < /dev/null` (sonuç commit sonrası, aşağıdaki docs commit'inde).
+- **Kabul:** tsc 0 · jest `--no-cache` 207 süit **3479 ✓ · 0 ✕** (13 atlanan) · `SK_SUNUCU_KOK=../Server SK_IOS_KOK=../IOS-541-x61 SK_IOS_REF=ad165ae7 bash tools/nobet/pre-push < /dev/null` → 🟢 71 · 🔴 0 · 🟠 1 borç (sanal_dolar P1X tavanı) · ⚪ 3 (ad listesi · openapi · web kökü) = taban, exit 0 (ilk koşu 🔴 1 = tahta_serit eski sabit; düzeltildi). Ad taraması 0.
 
 ## 2026-11-07 · RN X55 — RN aynaları iOS 9c1de915 + Server f0c54bea'ye tazelendi · dal `sk-x55`, taban **2874f4bc** · orkestra 938ef051 · **push yok**
 
