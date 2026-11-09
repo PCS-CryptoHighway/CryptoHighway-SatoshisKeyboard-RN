@@ -12,6 +12,18 @@
 - **Ölçülemedi:** gerçek oturum ve canlı değerli LIVE VALUES dolu sayfa · cüzdan `Modal` katmanı cihazda (yalnız jest) · gerçek Android cihaz · 375 dp · 120 Hz animasyon ölçümü · iOS ile yan yana kare alınmadı, karşılaştırma iOS kaynağından (`SKBilgiSayfasi.panelBoyu`) · M0 taslak karesi alınmadı · `ucdugme-notice` dışında Classic sheet'lerin üç düğmeli hâli.
 - **Kabul:** kod commit **0dff8f8a** · tsc 0 · jest `--no-cache --maxWorkers=2 --testTimeout=60000` (Server + iOS env'li) 208 süit **3498 ✓ · 0 ✕** (13 atlanan) · pre-push 🟢 72 · 🔴 0 · 🟠 1 borç (`sanal_dolar`) · ⚪ 3 = taban (`ad_taramasi` ad listesi yok; elle tarama eklenen satırda 0) · yeni TR bayt 0 (yalnız kod yorumu). Giriş iskelesi commit'e girmedi, emülatör ve sunucular kendi PID'iyle kapandı.
 - **Dört başlık:** animasyon: yeni hareket yok, kütüphane yayı; artık çalışıyor (önceden hiç oynamıyordu). Ses/haptik: `his('light')` aynı, yeni yok. Anatomi: panel zemin, köşe, bölüm sırası aynı, boy iOS kuralı; altta güvenli alan payı. Oynanış: etkisi yok; ⓘ arkadaki oyunu durdurmaz, davranış değişmedi.
+## 2026-11-09 · RN X83 — Classic B bulguları (X76 R4 · R5 · R6 · R8 · R9 · R10) + X86 · dal `sk-x83`, taban **6b4f73c5** · orkestra d33a3228 · **push yok**
+
+- **R4 kök:** etiketler (`kurEtiketi`, `skT`, `seciliParaDili`) dili çizimde bir kez okuyor; `languageChanged` abonesi hiç yoktu, 104 dosyanın 50'si `useTranslation`sız. Dosya dosya abonelik yerine kök: `useSeciliDil` + `AppNavigator` `RootNavigator`/`Sidebar`'a `key`. Ekranlar yeniden kurulur, gezinme durumu kapta kalır. Cihazda **doğrulanmadı**.
+- **R5:** `SubHeader paraGizli`: GlobalHeader altındaki 6 Profil ekranında para satırı çizilmez; sinyal ve çevrimiçi çipleri kalır (eksiltme yok), Wallet'e geçiş üst şeritte.
+- **R6:** `dokunmaPayi` (`utils/metrics`) ile 44 dp: üst şerit düğmeleri · avatar · LTPI/online · para grubu · modül filtresi · coin · zaman · grafik · Positions/Orders/Trades · Harvest · kategori · arama/sıralama · pazar sekmesi · LFA dock yanları. Görsel ölçü aynı. `hitSlop` uiautomator'da görünmez, dokunuşla ölçülmesi gerekiyor. Yan yana sık düğmelerde paylar çakışır, etkin genişlik 44'ün altında kalabilir.
+- **R8:** LFA dock tabanı opak. **Kaldı:** LFA'da başlık/geri ve gizli sekmede seçili sekme yok.
+- **R9:** `PayAsset` «Select Pair» → katalog · tuş takımı `tusAdi`: CLEAR → `terminal.numpad.clear` (iOS baytı CLEAR / TEMİZLE), yüzde dile göre (iOS `SKSayi.bps`: EN 75% · TR %75). Üç tuş takımı da ortak `NumpadItem`.
+- **R10:** 8 döngü dosyası `useAzHareket` kapısından geçer (`src/hook/useAzHareket.ts`, `DefterKabugu` oradan okur). `__tests__/klasik-x83.test.tsx` döngülü her Classic dosyasını tarar; yeni döngü kapısız girerse kırmızı.
+- **X86:** `sahne-b.test.tsx:288` üst sınır 3601 (1 ms yuvarlama yarışı).
+- **Yeni TR:** `terminal.numpad.clear` «TEMİZLE»: iOS `terminal.numpad.clear` onaylı baytı. Başka yok.
+- **Kabul:** tsc 0 · `npx jest --no-cache --testTimeout=60000` **3516 ✓ · 0 ✕** (13 atlanan) · pre-push (`SK_SUNUCU_KOK=Server-542-x77 · SK_IOS_KOK=../IOS-x74-muhur · SK_IOS_REF=8c4d4126 · SK_SERVER_REF=4498dfc4`) 🟢 71 · 🔴 0 · 🟠 1 · ⚪ 3. Ad taraması 0.
+- **Ölçülemedi:** kare yok, AVD RN-x90'da: dil değişimi, Profil, LFA dock, TR tuşları, dokunma alanı ve Reduce Motion cihazda bakılmadı. Gerçek oturum.
 
 ## 2026-11-09 · RN X89 — Dolap gövde başlığı, Train ⓘ karesi · dal `sk-x89`, taban origin/sk **61e6a398** · **push yok**
 
