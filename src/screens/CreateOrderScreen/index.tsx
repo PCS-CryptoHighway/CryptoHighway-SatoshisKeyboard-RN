@@ -18,6 +18,7 @@ import LeverageSection from './components/LeverageSection';
 import MarginSection from './components/MarginSection';
 import OrderSummaryRow from './components/OrderSummaryRow';
 import { useCreateOrder } from './hooks/useCreateOrder';
+import { useDokunmaPayi } from '../../hook/useDokunmaPayi';
 import { useOpenOrderStore } from '../../store/openOrderStore';
 import { MainStackParamList } from '../../navigations/types';
 import { ekranStili, useRenk } from '../../sk/ekran/tema';
@@ -59,6 +60,7 @@ const CreateOrderScreen = () => {
     handleSubmit,
     goBack,
   } = useCreateOrder(symbol, initialSide);
+  const geriPayi = useDokunmaPayi(); // X94b: 20 dp ok → 44 dp alan
 
   const handleUseMarket = useCallback(() => {
     if (stats.currentPrice > 0) {
@@ -81,7 +83,7 @@ const CreateOrderScreen = () => {
     <View style={[styles.container, { paddingTop: top }]}>
       {/* Header */}
       <View style={styles.header}>
-        <Pressable onPress={goBack} hitSlop={8}>
+        <Pressable onPress={goBack} testID="emir-olustur-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop ?? 8}>
           <Icon
             name="arrow-left"
             height={20}

@@ -26,6 +26,7 @@ import { his } from '../../kabuk/his';
 import { yolYurut } from '../../kabuk/yol';
 import { mT, magazaDili } from './dil';
 import { MIkon } from './ikonlar';
+import { useDokunmaPayi } from '../../../hook/useDokunmaPayi';
 import { MDugme, MYazi } from './bilesenler';
 import { erkenDestekciMi, isoTarih, tarihEtiketi } from './kurallar';
 import { alfa, MAGAZA_KIMLIK } from './renkler';
@@ -37,6 +38,7 @@ export const AbonelikDurumuEkrani: React.FC = () => {
   const t = useTema();
   const r = t.renk;
   const insets = useSafeAreaInsets();
+  const geriPayi = useDokunmaPayi(); // X94b: 10 pt ‹ → 44 dp alan (kardeşler OLCU.hedef)
   const navigation = useNavigation();
   const uid = useAuthStore(s => s.user?.uid);
   const q = useQuery({
@@ -54,7 +56,8 @@ export const AbonelikDurumuEkrani: React.FC = () => {
         <Pressable
           testID="abonelik-durumu-geri"
           accessibilityRole="button"
-          hitSlop={8}
+          hitSlop={geriPayi.hitSlop ?? 8}
+          onLayout={geriPayi.onLayout}
           onPress={() => {
             // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();

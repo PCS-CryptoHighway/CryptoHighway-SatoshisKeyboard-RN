@@ -10,15 +10,17 @@ import { Icon } from '../../../components/Icon';
 import { ekranStili, useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import { useAppNavigation } from '../../../hooks/useAppNavigation';
+import { useDokunmaPayi } from '../../../hook/useDokunmaPayi';
 
 const Header = () => {
   const { t } = useTranslation();
   const r = useRenk();
   const styles = useStyles();
   const { goBack } = useAppNavigation();
+  const geriPayi = useDokunmaPayi(); // X94b: 20 dp ok → 44 dp alan
   return (
     <View style={styles.container}>
-      <Pressable onPress={goBack}>
+      <Pressable onPress={goBack} testID="limit-emir-geri" accessibilityRole="button" onLayout={geriPayi.onLayout} hitSlop={geriPayi.hitSlop}>
         <Icon
           name="arrow-left"
           height={20}

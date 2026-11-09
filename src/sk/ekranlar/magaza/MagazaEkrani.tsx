@@ -20,6 +20,7 @@ import { his } from '../../kabuk/his';
 import { yolYurut } from '../../kabuk/yol';
 import { magazaDili, mT } from './dil';
 import { MIkon } from './ikonlar';
+import { useDokunmaPayi } from '../../../hook/useDokunmaPayi';
 import { MYazi } from './bilesenler';
 import { kisaSayi, sekmeCoz, vipIlerleme, type MagazaSekmesi } from './kurallar';
 import { alfa } from './renkler';
@@ -41,6 +42,7 @@ export const MagazaEkrani: React.FC = () => {
   const t = useTema();
   const r = t.renk;
   const insets = useSafeAreaInsets();
+  const geriPayi = useDokunmaPayi(); // X94b: 10 pt ‹ → 44 dp alan (kardeşler OLCU.hedef)
   const navigation = useNavigation();
   const params = useRoute().params as { sekme?: string } | undefined;
   const [sekme, setSekme] = useState<MagazaSekmesi>(() => sekmeCoz(params?.sekme));
@@ -54,7 +56,8 @@ export const MagazaEkrani: React.FC = () => {
         <Pressable
           testID="magaza-geri"
           accessibilityRole="button"
-          hitSlop={8}
+          hitSlop={geriPayi.hitSlop ?? 8}
+          onLayout={geriPayi.onLayout}
           onPress={() => {
             // iOS: geri haptiksiz (SK itilen ekranda görünür geri yok; GuestEntryView "his:[YOK] — GERİ").
             navigation.goBack();
