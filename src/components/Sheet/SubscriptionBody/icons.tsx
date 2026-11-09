@@ -15,6 +15,7 @@ import {
   withTiming,
   Easing,
 } from 'react-native-reanimated';
+import { useAzHareket } from '../../../hook/useAzHareket';
 
 // Premium Crown SVG Icon
 export const CrownIcon = ({
@@ -24,10 +25,11 @@ export const CrownIcon = ({
   size?: number;
   animated?: boolean;
 }) => {
+  const az = useAzHareket();
   const glowOpacity = useSharedValue(0.5);
 
   useEffect(() => {
-    if (animated) {
+    if (animated && !az) {
       glowOpacity.value = withRepeat(
         withSequence(
           withTiming(1, { duration: 1200, easing: Easing.inOut(Easing.ease) }),
@@ -40,7 +42,7 @@ export const CrownIcon = ({
         true,
       );
     }
-  }, [animated]);
+  }, [animated, az]);
 
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">

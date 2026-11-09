@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, Pressable } from 'react-native';
 import { ekranStili } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
-import { moderateScale, verticalScale } from '../../../../../../utils/metrics';
+import { moderateScale, verticalScale, dokunmaPayi } from '../../../../../../utils/metrics';
 
 type IntervalItemProps = {
   interval: string;
@@ -14,6 +14,7 @@ const IntervalItem = ({ interval, focused, onPress }: IntervalItemProps) => {
   const styles = useStyles();
   return (
     <Pressable
+      hitSlop={dokunmaPayi(23, 28)}
       onPress={() => onPress(interval)}
       style={[
         styles.container,

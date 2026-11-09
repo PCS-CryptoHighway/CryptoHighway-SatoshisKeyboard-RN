@@ -1,9 +1,7 @@
 import React, { useCallback } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import {
-  moderateScale,
-} from '../../../../../utils/metrics';
+import { moderateScale, dokunmaPayi } from '../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import GradientText from '../../../../../components/GradientText';
@@ -42,6 +40,7 @@ const CaravanTabBar = ({ activeTab, onTabChange, usdIconUrl }: CaravanTabBarProp
 
       return (
         <Pressable
+          hitSlop={dokunmaPayi(33)}
           key={tab.key}
           onPress={() => onTabChange(tab.key)}
           style={[

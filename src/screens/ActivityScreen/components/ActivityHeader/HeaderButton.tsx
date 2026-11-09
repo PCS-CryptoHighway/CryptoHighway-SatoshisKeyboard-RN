@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { Icon, IconName } from '../../../../components/Icon';
-import { verticalScale } from '../../../../utils/metrics';
+import { verticalScale, dokunmaPayi } from '../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
 
@@ -31,6 +31,7 @@ const HeaderButton = ({
 
   const buttonContent = (
     <Pressable
+      hitSlop={dokunmaPayi(verticalScale(sizeValue), verticalScale(sizeValue))}
       onPress={onPress}
       disabled={!onPress}
       style={[

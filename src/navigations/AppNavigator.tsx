@@ -22,6 +22,8 @@ import DeviceInfo from 'react-native-device-info';
 import Sidebar from '../components/Sidebar';
 import ConfettiOverlay from '../components/ConfettiOverlay';
 import { COLORS } from '../theme/colors';
+import React from 'react';
+import { useSeciliDil } from '../localization/i18n';
 
 /**
  * Custom dark navigation theme to prevent white flash during screen transitions.
@@ -37,6 +39,7 @@ const appNavigationTheme = {
 };
 
 export default function AppNavigator() {
+  const seciliDil = useSeciliDil();
   const { token } = useSocketToken();
   const logger = useMemo(() => createUILogger('AppNavigator'), []);
   const navigationRef = useNavigationContainerRef();
@@ -130,8 +133,10 @@ export default function AppNavigator() {
             currentRouteNameRef.current = nextRoute;
           }}
         >
-          <RootNavigator />
-          <Sidebar />
+          <React.Fragment key={seciliDil}>
+            <RootNavigator />
+            <Sidebar />
+          </React.Fragment>
         </NavigationContainer>
         <SheetHost />
         {/* Tek küresel tören host'u (iOS AchievementCelebrationHost) — sheet'lerin üstünde. */}

@@ -3,6 +3,9 @@ import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { COLORS } from '../../theme/colors';
 import { moderateScale, verticalScale } from '../../utils/metrics';
 import { Icon } from '../Icon';
+import { useTranslation } from 'react-i18next';
+import { yuzdeSabit, type SayiDili } from '../../sk/sayi/sayi';
+import { seciliParaDili } from '../../sk/para/sanalDolar';
 
 export type NumpadItemData = {
   value: string;
@@ -15,7 +18,22 @@ type NumpadItemProps = {
   onPress: (value: string) => void;
 };
 
+/**
+ * Tuşun EKRANDA görünen adı; kimlik (`CLEAR`, `%75`) değişmez, üç tuş takımı da onu okur.
+ * iOS `TerminalNumpad`: CLEAR katalogdan, yüzde dile göre (`SKSayi.bps`: EN 75% · TR %75).
+ */
+export const tusAdi = (
+  value: string,
+  t: (k: string) => string,
+  dil: SayiDili = seciliParaDili(),
+): string => {
+  if (value === 'CLEAR') return t('terminal.numpad.clear');
+  const yuzde = /^%(\d+)$/.exec(value);
+  return yuzde ? yuzdeSabit(Number(yuzde[1]), dil, 0, false) : value;
+};
+
 const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
+  const { t } = useTranslation();
   const handlePress = () => {
     onPress(value);
   };
@@ -39,7 +57,7 @@ const NumpadItem = ({ value, type = 'number', onPress }: NumpadItemProps) => {
           },
         ]}
       >
-        {value}
+        {tusAdi(value, t)}
       </Text>
     );
   };

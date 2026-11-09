@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  cancelAnimation,
   withRepeat,
   withSequence,
   withTiming,
@@ -9,12 +10,21 @@ import Animated, {
 } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
 import { styles } from './styles';
+import { useAzHareket } from '../../../hook/useAzHareket';
 
 export const GlowBackground = () => {
+  const az = useAzHareket();
   const rotation = useSharedValue(0);
   const scale = useSharedValue(1);
 
   useEffect(() => {
+    if (az) {
+      cancelAnimation(rotation);
+      cancelAnimation(scale);
+      rotation.value = 0;
+      scale.value = 1;
+      return;
+    }
     rotation.value = withRepeat(
       withTiming(360, { duration: 20000, easing: Easing.linear }),
       -1,
@@ -29,7 +39,7 @@ export const GlowBackground = () => {
       true
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [az]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [

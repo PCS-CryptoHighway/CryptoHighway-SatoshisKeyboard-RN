@@ -226,6 +226,7 @@ const SalesHistoryScreen = () => {
       style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
+        paraGizli
         style={{ paddingLeft: horizontalScale(16) }}
         onCurrencyPress={() => navigation.navigate('Wallet')}
       />

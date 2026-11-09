@@ -17,6 +17,7 @@ import { kurEtiketi } from '../../../../../../sk/para/kurAdi';
 import { yumusakParaMi } from '../../../../../../sk/para/yumusakPara';
 import { p1xMetni, seciliParaDili } from '../../../../../../sk/para/sanalDolar';
 import { bilinenMetin, cuzdanBakiyesi, listeMiktari } from '../../../../../../sk/sifir/yokluk';
+import { useTranslation } from 'react-i18next';
 
 /**
  * PayAsset - Kullanıcının VERDİĞİ asset'i gösterir
@@ -37,13 +38,14 @@ const PayAsset = () => {
   // Store'dan state al
   const selectedPair = useTerminalStore(s => s.selectedPair);
   const setSelectedPair = useTerminalStore(s => s.setSelectedPair);
+  const { t } = useTranslation();
   const tradeMode = useTerminalStore(s => s.tradeMode);
 
   // Trade mode'a göre gösterilecek asset
   const assetInfo = useMemo(() => {
     if (!selectedPair) {
       return {
-        name: 'Select Pair',
+        name: t('terminalPro.selectPair'),
         imageUrl: null,
         balance: '--',
       };
@@ -85,7 +87,7 @@ const PayAsset = () => {
         balance: bilinenMetin(miktar, formatQuantity),
       };
     }
-  }, [selectedPair, tradeMode, wallet, userItemsData, hasNextPage]);
+  }, [selectedPair, tradeMode, wallet, userItemsData, hasNextPage, t]);
 
   const openTradePairList = () => {
     SheetAPI.open(

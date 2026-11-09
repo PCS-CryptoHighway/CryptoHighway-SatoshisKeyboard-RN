@@ -1,11 +1,7 @@
 import { View, Text, Pressable, TouchableOpacity } from 'react-native';
 import Avatar from '../../../../components/Avatar';
 import HeaderToggle from './HeaderToggle';
-import {
-  horizontalScale,
-  verticalScale,
-  moderateScale,
-} from '../../../../utils/metrics';
+import { horizontalScale, verticalScale, moderateScale, dokunmaPayi } from '../../../../utils/metrics';
 import HeaderButton from './HeaderButton';
 import { usePresence } from '../../../../hook/usePresence';
 import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
@@ -63,7 +59,7 @@ const LtpiButton = () => {
       : r('solukIkincil', K.white40);
 
   return (
-    <Pressable style={styles.onlineButton} onPress={handlePress}>
+    <Pressable hitSlop={dokunmaPayi(verticalScale(28))} style={styles.onlineButton} onPress={handlePress}>
       <Text style={[styles.ltpiValue, { color: textColor }]}>
         {formattedValue}
       </Text>
@@ -92,7 +88,7 @@ const OnlineUsersButton = ({
   }
 
   return (
-    <Pressable style={styles.onlineButton} onPress={onPress}>
+    <Pressable hitSlop={dokunmaPayi(verticalScale(28))} style={styles.onlineButton} onPress={onPress}>
       <View style={styles.onlineDot} />
       <Text style={styles.onlineButtonText}>{formatted}</Text>
     </Pressable>
@@ -136,6 +132,7 @@ const CurrencyIndicator = () => {
 
   return (
     <TouchableOpacity
+      hitSlop={dokunmaPayi(verticalScale(30))}
       style={styles.currencyGroup}
       onPress={() => navigateTo('Profile', { screen: 'Wallet' })}
       activeOpacity={0.7}

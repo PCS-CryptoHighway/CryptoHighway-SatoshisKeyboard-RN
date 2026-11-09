@@ -4,7 +4,7 @@ import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import IntervalItem from './IntervalItem';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
-import { moderateScale } from '../../../../../../utils/metrics';
+import { moderateScale, dokunmaPayi } from '../../../../../../utils/metrics';
 import { Icon } from '../../../../../../components/Icon';
 import {
   EKRAN_ARALIKLARI,
@@ -45,7 +45,7 @@ const Intervals = () => {
           onPress={handlePress}
         />
       ))}
-      <Pressable style={styles.iconContainer} onPress={toggleChartType}>
+      <Pressable hitSlop={dokunmaPayi(19, 19)} style={styles.iconContainer} onPress={toggleChartType}>
         <Icon
           name="chart-line"
           fill="none"

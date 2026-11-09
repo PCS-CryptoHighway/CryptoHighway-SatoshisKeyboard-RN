@@ -8,11 +8,7 @@ import {
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
 import { CryptoTradeFilter } from '../../types';
 import { useTranslation } from 'react-i18next';
-import {
-  horizontalScale,
-  verticalScale,
-  moderateScale,
-} from '../../../../../../utils/metrics';
+import { horizontalScale, verticalScale, moderateScale, dokunmaPayi } from '../../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
 import {
@@ -175,6 +171,7 @@ const Filter = () => {
 
       {showHarvest && (
         <Pressable
+          hitSlop={dokunmaPayi(31)}
           onPress={handleHarvest}
           disabled={isHarvestBusy}
           style={[
@@ -207,6 +204,7 @@ const FilterItem = ({ focused, label, onFocus }: FilterItemProps) => {
   const styles = useStyles();
   return (
     <Pressable
+      hitSlop={dokunmaPayi(37)}
       onPress={onFocus}
       style={[styles.filterItem, focused && styles.filterItemFocused]}
     >

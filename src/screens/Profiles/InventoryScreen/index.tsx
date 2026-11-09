@@ -106,6 +106,7 @@ const InventoryScreen = () => {
       style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
       <SubHeader
+        paraGizli
         style={styles.subHeader}
         onCurrencyPress={() => navigation.navigate('Wallet')}
       />

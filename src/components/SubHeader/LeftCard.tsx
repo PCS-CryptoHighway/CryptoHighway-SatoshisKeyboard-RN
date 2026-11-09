@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { horizontalScale, moderateScale } from '../../utils/metrics';
+import { horizontalScale, moderateScale, dokunmaPayi, verticalScale } from '../../utils/metrics';
 import React from 'react';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import { TYPOGRAPHY } from '../../theme/typography';
@@ -20,6 +20,7 @@ const LeftCard: React.FC<LeftCardProps> = ({
   const { theme } = useTheme();
   return (
     <TouchableOpacity
+      hitSlop={dokunmaPayi(verticalScale(24))}
       style={[styles.container, { backgroundColor: theme.colors.surface }]}
       onPress={onPress}
     >

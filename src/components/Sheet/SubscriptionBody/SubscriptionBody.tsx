@@ -5,6 +5,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
+  cancelAnimation,
   withRepeat,
   withSequence,
   withTiming,
@@ -26,6 +27,7 @@ import { GlowBackground } from './GlowBackground';
 import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
 import { buyukHarfDilde } from '../../../sk/harf/harf';
+import { useAzHareket } from '../../../hook/useAzHareket';
 
 type Props = { id: string };
 
@@ -45,12 +47,22 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
 
   // Animations
   const headerScale = useSharedValue(0.8);
+  const az = useAzHareket();
   const buttonGlow = useSharedValue(0);
   const priceScale = useSharedValue(0);
 
   useEffect(() => {
     headerScale.value = withSpring(1, { damping: 12, stiffness: 100 });
     priceScale.value = withDelay(200, withSpring(1, { damping: 15 }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (az) {
+      cancelAnimation(buttonGlow);
+      buttonGlow.value = 1;
+      return;
+    }
     buttonGlow.value = withRepeat(
       withSequence(
         withTiming(1, { duration: 1500 }),
@@ -59,8 +71,7 @@ export const SubscriptionBody: React.FC<Props> = ({ id: _id }) => {
       -1,
       true,
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [az, buttonGlow]);
 
   const headerAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: headerScale.value }],

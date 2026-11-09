@@ -11,6 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { moderateScale } from '../../utils/metrics';
 import { COLORS } from '../../theme/colors';
+import { useAzHareket } from '../../hook/useAzHareket';
 
 type UltyRingProps = {
   progress: number; // 0 to 100
@@ -29,10 +30,11 @@ const UltyRing: React.FC<UltyRingProps> = ({
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   // Glow pulse
+  const az = useAzHareket();
   const glowScale = useSharedValue(1);
 
   useEffect(() => {
-    if (isCharged) {
+    if (isCharged && !az) {
       glowScale.value = withRepeat(
         withSequence(
           withTiming(1.1, { duration: 750, easing: Easing.inOut(Easing.quad) }),
@@ -44,7 +46,7 @@ const UltyRing: React.FC<UltyRingProps> = ({
     } else {
       glowScale.value = 1;
     }
-  }, [isCharged, glowScale]);
+  }, [az, isCharged, glowScale]);
 
   const glowStyle = useAnimatedStyle(() => ({
     transform: [{ scale: glowScale.value }],

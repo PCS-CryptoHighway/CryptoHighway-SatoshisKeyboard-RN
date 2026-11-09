@@ -5,6 +5,7 @@ import * as RNLocalize from 'react-native-localize';
 
 import en from './locales/en.json';
 import tr from './locales/tr.json';
+import { useSyncExternalStore } from 'react';
 
 const resources = {
   en: { translation: en },
@@ -60,5 +61,19 @@ export async function setLanguage(lng: Languages) {
   await i18n.changeLanguage(lng);
   await AsyncStorage.setItem(STORAGE_KEY, lng);
 }
+
+/**
+ * Seçili dile abonelik. Etiketler (`kurEtiketi`, `skT`, `seciliParaDili`) dili çizim
+ * anında bir kez okur; abonesiz ekran eski dilde kalırdı (X76 R4). Kök bu değerle
+ * `key` alır: ekranlar yeniden çizilir, gezinme durumu NavigationContainer'da kalır.
+ */
+export const useSeciliDil = (): string =>
+  useSyncExternalStore(
+    degisti => {
+      i18n.on('languageChanged', degisti);
+      return () => i18n.off('languageChanged', degisti);
+    },
+    () => i18n.language ?? 'en',
+  );
 
 export default i18n;

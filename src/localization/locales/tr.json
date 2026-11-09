@@ -353,6 +353,9 @@
     "button": "Devam Et"
   },
   "terminal": {
+    "numpad": {
+      "clear": "TEMİZLE"
+    },
     "sheet": {
       "bid": "Teklif Ver",
       "buy": "Satın Al",

@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  cancelAnimation,
   withRepeat,
   withTiming,
   Easing,
@@ -19,6 +20,7 @@ import {
   LaserTier,
   selectTotalLasersOwned,
 } from '../../store/LFA/LFA3Store';
+import { useAzHareket } from '../../hook/useAzHareket';
 
 const ORBIT_RADIUS = moderateScale(100); // Distance from center
 const LASER_LENGTH = moderateScale(40);
@@ -32,9 +34,15 @@ interface LaserBeamProps {
 
 const LaserBeam: React.FC<LaserBeamProps> = ({ angle, color, index }) => {
   // Subtle pulsing animation
+  const az = useAzHareket();
   const opacity = useSharedValue(0.7);
 
   React.useEffect(() => {
+    if (az) {
+      cancelAnimation(opacity);
+      opacity.value = 1;
+      return;
+    }
     opacity.value = withRepeat(
       withTiming(1, {
         duration: 1000 + index * 100,
@@ -43,7 +51,7 @@ const LaserBeam: React.FC<LaserBeamProps> = ({ angle, color, index }) => {
       -1,
       true,
     );
-  }, [index, opacity]);
+  }, [az, index, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,

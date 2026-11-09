@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableOpacity, StyleSheet, View } from 'react-native';
 import Electric from '../../assets/icons/electric.svg';
 import { useLFAStore } from '../../store/LFA/LFAStore';
-import { moderateScale } from '../../utils/metrics';
+import { moderateScale, dokunmaPayi } from '../../utils/metrics';
 
 const BUTTON_SIZE = moderateScale(40);
 
@@ -18,6 +18,7 @@ const ClaimButton = () => {
   return (
     <View style={styles.wrapper}>
       <TouchableOpacity
+        hitSlop={dokunmaPayi(41, 41)}
         onPress={sendUltimate}
         disabled={!canUltimate}
         accessibilityRole="button"

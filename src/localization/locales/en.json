@@ -353,6 +353,9 @@
     "button": "Continue"
   },
   "terminal": {
+    "numpad": {
+      "clear": "CLEAR"
+    },
     "sheet": {
       "bid": "BID/ASK",
       "buy": "BUY",

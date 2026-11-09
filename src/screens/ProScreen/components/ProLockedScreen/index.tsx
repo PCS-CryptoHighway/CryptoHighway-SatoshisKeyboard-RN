@@ -3,6 +3,7 @@ import { Dimensions, StyleSheet, View, Text } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  cancelAnimation,
   withRepeat,
   withTiming,
   Easing,
@@ -11,6 +12,7 @@ import Animated, {
 import TypewriterText from './TypewriterText';
 import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
+import { useAzHareket } from '../../../../hook/useAzHareket';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
@@ -38,9 +40,16 @@ interface ColProps {
 
 const Column = React.memo(({ x, delay, duration, content, fontSize, opacity }: ColProps) => {
   const r = useRenk();
+  const az = useAzHareket();
   const translateY = useSharedValue(-SH * 0.6);
 
   React.useEffect(() => {
+    if (az) {
+      // Reduce Motion: yağmur akmaz, sütun yerinde durur.
+      cancelAnimation(translateY);
+      translateY.value = SH * 0.1;
+      return;
+    }
     translateY.value = withDelay(
       delay,
       withRepeat(
@@ -52,7 +61,7 @@ const Column = React.memo(({ x, delay, duration, content, fontSize, opacity }: C
         false,
       ),
     );
-  }, [delay, duration, translateY]);
+  }, [az, delay, duration, translateY]);
 
   const animStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: translateY.value }],

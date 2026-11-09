@@ -20,7 +20,7 @@ import { usePresence } from '../../hook/usePresence';
 import { useCurrentSignal } from '../../hook/signal.hook';
 import { useUnrealizedPnl } from '../../hook/useUnrealizedPnl';
 import { formatNumberShort } from '../../utils/price';
-import { horizontalScale, verticalScale } from '../../utils/metrics';
+import { horizontalScale, verticalScale, dokunmaPayi } from '../../utils/metrics';
 import { WalletPool } from '../../services/profile/profile.types';
 import { bilinenMetin, cuzdanBakiyesi, kalemMiktari } from '../../sk/sifir/yokluk';
 import { p1xKisa, seciliParaDili } from '../../sk/para/sanalDolar';
@@ -31,12 +31,15 @@ type SubHeaderProps = {
   style?: StyleProp<ViewStyle>;
   onCurrencyPress?: (() => void) | null;
   pool?: WalletPool;
+  /** Üstte GlobalHeader varken para satırı çizilmez: aynı üç değer iki kez durmasın (X76 R5). */
+  paraGizli?: boolean;
 };
 
 const SubHeader: React.FC<SubHeaderProps> = ({
   style,
   onCurrencyPress,
   pool,
+  paraGizli = false,
 }) => {
   const { theme } = useTheme();
   const { navigateTo } = useAppNavigation();
@@ -144,7 +147,8 @@ const SubHeader: React.FC<SubHeaderProps> = ({
       </View>
 
       {/* SAĞ KISIM: Currency Cards */}
-      <TouchableOpacity
+      {paraGizli ? null : <TouchableOpacity
+        hitSlop={dokunmaPayi(verticalScale(30))}
         style={styles.currencyGroup}
         onPress={handleCurrencyPress}
         activeOpacity={isCurrencyDisabled ? 1 : 0.7}
@@ -169,7 +173,7 @@ const SubHeader: React.FC<SubHeaderProps> = ({
           numberColor={upnlColor} // Hesaplanan renk
         />
         <CurrencyCard currency="USD" number={usdText} />
-      </TouchableOpacity>
+      </TouchableOpacity>}
     </View>
   );
 };

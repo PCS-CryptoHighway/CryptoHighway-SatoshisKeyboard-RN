@@ -6,11 +6,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import {
-  horizontalScale,
-  moderateScale,
-  verticalScale,
-} from '../../../../../utils/metrics';
+import { horizontalScale, moderateScale, verticalScale, dokunmaPayi } from '../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../sk/ekran/tema';
 import { K } from '../../../../../sk/ekran/klasik';
 import GradientText from '../../../../../components/GradientText';
@@ -61,6 +57,7 @@ const MarketListFilterBar = ({
             const focused = category === cat.key;
             return (
               <Pressable
+                hitSlop={dokunmaPayi(30)}
                 key={cat.key}
                 onPress={() => onCategoryChange(cat.key)}
                 style={[styles.tab, focused && styles.tabActive]}
@@ -84,6 +81,7 @@ const MarketListFilterBar = ({
         {/* Right actions */}
         <View style={styles.actions}>
           <Pressable
+            hitSlop={dokunmaPayi(moderateScale(32), moderateScale(32))}
             style={styles.actionBtn}
             onPress={handleSearchToggle}
           >
@@ -92,7 +90,7 @@ const MarketListFilterBar = ({
               searchOpen && { color: r('vurgu', K.cyan) },
             ]}>🔍</Text>
           </Pressable>
-          <Pressable style={styles.actionBtn} onPress={onSortToggle}>
+          <Pressable hitSlop={dokunmaPayi(moderateScale(32), moderateScale(32))} style={styles.actionBtn} onPress={onSortToggle}>
             <Text style={styles.actionIcon}>
               {sortOrder === 'asc' ? '↑' : '↓'}
             </Text>
@@ -115,7 +113,7 @@ const MarketListFilterBar = ({
             returnKeyType="search"
           />
           {searchQuery.length > 0 && (
-            <Pressable onPress={() => onSearchChange('')}>
+            <Pressable hitSlop={dokunmaPayi(20, 20)} onPress={() => onSearchChange('')}>
               <Text style={styles.actionIcon}>✕</Text>
             </Pressable>
           )}

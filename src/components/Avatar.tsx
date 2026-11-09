@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import { useProfile } from '../hook/profile/profile.hook';
+import { dokunmaPayi } from '../utils/metrics';
 
 type AvatarProps = {
   /** Avatar source - eğer verilmezse useProfile'dan alınır */
@@ -36,6 +37,7 @@ const Avatar: React.FC<AvatarProps> = ({
 
   return (
     <Pressable
+      hitSlop={dokunmaPayi(size, size)}
       style={[styles.avatarWrapper, style]}
       onPress={onPress}
       disabled={!onPress}

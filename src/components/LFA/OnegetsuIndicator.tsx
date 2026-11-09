@@ -15,7 +15,8 @@ import { fx } from '../../sk/fx/fx';
 import { Icon } from '../Icon';
 import { useLFAStore } from '../../store/LFA/LFAStore';
 import { LFA_SABITLERI } from '../../store/LFA/lfaSabitleri';
-import { moderateScale, verticalScale } from '../../utils/metrics';
+import { moderateScale, verticalScale, dokunmaPayi } from '../../utils/metrics';
+import { useAzHareket } from '../../hook/useAzHareket';
 
 const { height: SCREEN_HEIGHT, width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -84,12 +85,24 @@ const OnegetsuIndicator = () => {
   const glow2Scale = useSharedValue(1);
   const glow2Opacity = useSharedValue(0);
   const glowIntensity = useSharedValue(0);
+  const az = useAzHareket();
   const shakeX = useSharedValue(0);
 
   useEffect(() => {
     if (isOnegetsuActive) {
       // iOS OnegetsuOverlay.startAnimation: fazın başında TEK heavy; periyodik haptik yok.
       fx.his('heavy');
+
+      if (az) {
+        // Reduce Motion: titreme ve halka döngüsü yok; faz sabit ışıkla söylenir.
+        [glowScale, glowOpacity, glow2Scale, glow2Opacity, glowIntensity, shakeX].forEach(v => cancelAnimation(v));
+        shakeX.value = 0;
+        glowScale.value = 1;
+        glowOpacity.value = 0.5;
+        glow2Opacity.value = 0;
+        glowIntensity.value = 1;
+        return;
+      }
 
       shakeX.value = withRepeat(
         withSequence(
@@ -264,7 +277,7 @@ const OnegetsuIndicator = () => {
 
   return (
     <>
-      <Pressable onPress={handleIndicatorPress} style={styles.wrapper}>
+      <Pressable hitSlop={dokunmaPayi(41, 41)} onPress={handleIndicatorPress} style={styles.wrapper}>
         {isOnegetsuActive && (
           <>
             <AnimatedView style={[styles.glowRing, glowRingStyle]} />

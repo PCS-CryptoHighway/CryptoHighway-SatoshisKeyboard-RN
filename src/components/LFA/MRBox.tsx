@@ -5,6 +5,7 @@ import { buyukHarf } from '../../sk/harf/harf';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  cancelAnimation,
   withRepeat,
   withSequence,
   withTiming,
@@ -21,6 +22,7 @@ import {
   moderateScale,
   verticalScale,
 } from '../../utils/metrics';
+import { useAzHareket } from '../../hook/useAzHareket';
 
 // ── Value Formatter ──────────────────────────────────────────
 const formatMRValue = (val: number): string => {
@@ -87,12 +89,19 @@ const MRBox = () => {
   }, [combo]);
 
   // Pulse animation
+  const az = useAzHareket();
   const shadowOpacity = useSharedValue(0.1);
   const valueScale = useSharedValue(1);
 
   useEffect(() => {
     const intensity = isOnegetsuActive ? 0.8 : 0.2;
     const speed = isOnegetsuActive ? 1000 : 2000;
+
+    if (az) {
+      cancelAnimation(shadowOpacity);
+      shadowOpacity.value = intensity;
+      return;
+    }
 
     shadowOpacity.value = withRepeat(
       withSequence(
@@ -108,7 +117,7 @@ const MRBox = () => {
       -1,
       true,
     );
-  }, [isOnegetsuActive, shadowOpacity]);
+  }, [az, isOnegetsuActive, shadowOpacity]);
 
   // Value scale on change
   useEffect(() => {

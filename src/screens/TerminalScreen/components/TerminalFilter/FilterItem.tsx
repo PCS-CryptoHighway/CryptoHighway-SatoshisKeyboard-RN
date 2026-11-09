@@ -3,7 +3,7 @@ import { Pressable, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ekranStili, useRenk } from '../../../../sk/ekran/tema';
 import { K } from '../../../../sk/ekran/klasik';
-import { moderateScale, verticalScale } from '../../../../utils/metrics';
+import { moderateScale, verticalScale, dokunmaPayi } from '../../../../utils/metrics';
 import { TerminalFilterItem } from '../../services/terminalModule.service';
 import GradientText from '../../../../components/GradientText';
 
@@ -20,6 +20,7 @@ const FilterItem = ({ item, active, onPress }: Props) => {
 
   return (
     <Pressable
+      hitSlop={dokunmaPayi(verticalScale(28))}
       style={[styles.container, active && styles.activeContainer]}
       onPress={onPress}
     >

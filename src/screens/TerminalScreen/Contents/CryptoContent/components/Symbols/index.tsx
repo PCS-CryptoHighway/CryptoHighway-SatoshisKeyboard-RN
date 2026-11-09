@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { useCryptoContentStore } from '../../stores/cryptoContent.store';
-import { horizontalScale, moderateScale } from '../../../../../../utils/metrics';
+import { horizontalScale, moderateScale, dokunmaPayi } from '../../../../../../utils/metrics';
 import { ekranStili, useRenk } from '../../../../../../sk/ekran/tema';
 import { K } from '../../../../../../sk/ekran/klasik';
 import CoinIcon from '../../../../../../components/CoinIcon';
@@ -19,6 +19,7 @@ const SymbolItem = ({ symbol, focused, onPress }: SymbolItemProps) => {
   const styles = useStyles();
   return (
     <Pressable
+      hitSlop={dokunmaPayi(moderateScale(32))}
       onPress={() => onPress(symbol)}
       style={[
         styles.itemContainer,
