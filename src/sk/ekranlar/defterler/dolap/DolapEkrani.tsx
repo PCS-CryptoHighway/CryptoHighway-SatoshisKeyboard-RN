@@ -81,6 +81,10 @@ const BaslikBlogu: React.FC<{ sayac: { kazanilmis: number; toplam: number } | nu
   const r = useTema().renk;
   return (
     <DefterKarti testID="dolap-baslik" style={styles.dar}>
+      {/* X89 · iOS X74: ekranın adı gövdede. Çubuktaki `sk.cekmece.locker` çekmece satırının adıdır. */}
+      <SkMetin testID="dolap-ekran-basligi" stil={DEFTER_YAZI.ekranBasligi} renk={r.metin} baslikRolu>
+        {dt('locker.title')}
+      </SkMetin>
       {/* Sayaç YALNIZ kanıtı sayar — satın alınan aynı paydaya girmez. */}
       {sayac ? (
         <SkYazi testID="dolap-sayac" rol="satir" renk={r.altinMetin}>

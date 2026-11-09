@@ -4,6 +4,8 @@
  *   · `DefterEkrani`  — çekmeceden İTİLEN ekran: geri + çekmece satırının
  *     KENDİ adı (kabuğun `SkBosKokEkrani` başlık çubuğuyla aynı rol), altında
  *     kaydırılan gövde (iOS `ScrollView { VStack(spacing: 12) }.padding(12)`).
+ *     Çubuk çekmece adını yazar; ekranın ADI gövdededir (X89: her defter kendi
+ *     `*.title`ını gövdede çizer, `__tests__/sk-defterler/dolap.test.tsx` tutar).
  *   · `DefterKarti`   — iOS `.cardStyle()` (kart zemini + çizgi + köşe; tema).
  *   · `YuzeyKarti`    — iOS `SKYuzeyKarti`: tek satır durum (hata = BİLGİ, alarm değil).
  *   · `Varis`         — iOS `ProvingVaris`/kardeşleri: tek atış varış, kademe;
@@ -89,7 +91,7 @@ export const DefterBasligi: React.FC<{ baslik: string; altBaslik?: string; mantr
   const r = useTema().renk;
   return (
     <View style={styles.basligin}>
-      <SkMetin stil={DEFTER_YAZI.ekranBasligi} renk={r.metin}>{baslik}</SkMetin>
+      <SkMetin stil={DEFTER_YAZI.ekranBasligi} renk={r.metin} baslikRolu>{baslik}</SkMetin>
       {altBaslik ? <SkMetin stil={DEFTER_YAZI.altBaslik} renk={r.metin} saydamlik={0.6}>{altBaslik}</SkMetin> : null}
       {mantra ? (
         <SkYazi rol="mantra" renk={r.soluk} style={styles.mantra}>{mantra}</SkYazi>
@@ -105,11 +107,14 @@ export const SkMetin: React.FC<{
   saydamlik?: number;
   testID?: string;
   tekSatir?: boolean;
+  /** Ekran başlığı rolü (Sefer `EkranBasligi` ile aynı): okuyucu başlık olarak duyurur. */
+  baslikRolu?: boolean;
   style?: StyleProp<TextStyle>;
   children: ReactNode;
-}> = ({ stil, renk, saydamlik, testID, tekSatir, style, children }) => (
+}> = ({ stil, renk, saydamlik, testID, tekSatir, baslikRolu, style, children }) => (
   <Text
     testID={testID}
+    accessibilityRole={baslikRolu ? 'header' : undefined}
     numberOfLines={tekSatir ? 1 : undefined}
     style={[stil, { color: renk }, saydamlik !== undefined ? { opacity: saydamlik } : null, style]}
   >

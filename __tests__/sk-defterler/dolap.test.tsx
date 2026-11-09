@@ -7,7 +7,9 @@
  * etiketi ve hiçbir hâlde ham anahtar basılmaması.
  */
 import React from 'react';
-import { Text } from 'react-native';
+import fs from 'fs';
+import path from 'path';
+import { StyleSheet, Text } from 'react-native';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -72,8 +74,18 @@ import {
 import { DolapEkrani, anahtarCumlesi, karoErisimEtiketi } from '../../src/sk/ekranlar/defterler/dolap/DolapEkrani';
 import { SK_YOLLAR } from '../../src/sk/kabuk/sozlesme';
 import { useTema } from '../../src/sk/tema';
+import { DEFTER_YAZI } from '../../src/sk/ekranlar/defterler/ortak/stil';
+import defterEn from '../../src/sk/ekranlar/defterler/dil/en.json';
+import defterTr from '../../src/sk/ekranlar/defterler/dil/tr.json';
+import kabukEn from '../../src/sk/kabuk/dil/en.json';
+import kabukTr from '../../src/sk/kabuk/dil/tr.json';
 
 // ── Çekirdek (iOS KazanimDolabiCekirdegi) ────────────────────────────────
+
+const LOCKER_EN = { title: (defterEn as Record<string, string>)['locker.title'] };
+const LOCKER_TR = { title: (defterTr as Record<string, string>)['locker.title'] };
+const KABUK_EN = kabukEn as Record<string, string>;
+const KABUK_TR = kabukTr as Record<string, string>;
 
 describe('nöbet rayı — merdiven PARAMETRE', () => {
   it('seri 0: yedi karo da çizilir, hepsi KİLİTLİ, hepsi anahtarını yazar', () => {
@@ -213,9 +225,52 @@ describe('dolap · sayaç · hâl/varış anahtarları', () => {
     for (const y of Object.values(RAY_VARIS_YOLU)) expect(SK_YOLLAR).toContain(y);
     expect(SK_YOLLAR).toContain('kazanimDolabi');
   });
+  it('X89: ekranın adı GÖVDEDE ve başlık rolünde; çubuk çekmece adında kalır', async () => {
+    yanit({ sinyal: { data: SINYAL }, sezon: { data: SEZON }, order: { data: ORDER } });
+    const r = await kur();
+    const baslik = bul(r, 'dolap-ekran-basligi')[0];
+    expect(baslik.props.children).toBe(LOCKER_EN.title);
+    expect(baslik.props.accessibilityRole).toBe('header');
+    expect(StyleSheet.flatten(baslik.props.style)).toMatchObject({ ...DEFTER_YAZI.ekranBasligi, color: renk.metin });
+    // Başlık bloğunun ilk çocuğu: sayacın ve alt başlığın üstünde.
+    const blok = bul(r, 'dolap-baslik')[0];
+    const sira = blok.findAllByType(Text).map(n => n.props.children);
+    expect(sira[0]).toBe(LOCKER_EN.title);
+    // Çubuk değişmedi: çekmece satırının kendi adı.
+    expect(metinler(r)).toContain(KABUK_EN['sk.cekmece.locker']);
+  });
+
+  it('X89: bayt iki dilde iOS onaylı (Onay 263), çekmece adı dokunulmadı', () => {
+    expect(LOCKER_EN.title).toBe('THE PROOF LOCKER');
+    expect(LOCKER_TR.title).toBe('KAZANIM DOLABI');
+    expect(KABUK_EN['sk.cekmece.locker']).toBe('LOCKER');
+    expect(KABUK_TR['sk.cekmece.locker']).toBe('LOCKER');
+  });
+
+  it('X89 rol: defter kabuğunu kullanan HER ekran kendi `*.title`ını gövdede başlık rolüyle çizer', () => {
+    const kok = path.join(__dirname, '../../src/sk/ekranlar/defterler');
+    const ekranlar = ['dolap/DolapEkrani', 'gunDefteri/GunDefteriEkrani', 'kayitSalonu/KayitSalonuEkrani', 'kanit/KanitEkrani', 'proving/ProvingEkrani', 'sicil/SicilEkrani'];
+    const kaynak = (f: string) => fs.readFileSync(path.join(kok, `${f}.tsx`), 'utf8');
+    // Liste eksik kalamasın: yeni defter ekranı bu teste girmek zorunda.
+    const hepsi = fs
+      .readdirSync(kok, { recursive: true, encoding: 'utf8' })
+      .filter(f => f.endsWith('.tsx') && !f.includes('DefterKabugu') && fs.readFileSync(path.join(kok, f), 'utf8').includes('<DefterEkrani'))
+      .map(f => f.replace(/\.tsx$/, ''))
+      .sort();
+    expect(hepsi).toEqual([...ekranlar].sort());
+    const eksik = ekranlar.filter(f => {
+      const s = kaynak(f);
+      const dogrudan = /<SkMetin\b[^>]*\bbaslikRolu\b[^>]*>\s*\{dt\('[\w.]+\.title'\)\}/.test(s);
+      const ortak = /<DefterBasligi\s+baslik=\{dt\('[\w.]+\.title'\)\}/.test(s);
+      return !(dogrudan || ortak);
+    });
+    expect(eksik).toEqual([]);
+    expect(fs.readFileSync(path.join(kok, 'ortak/DefterKabugu.tsx'), 'utf8')).toMatch(/ekranBasligi\} renk=\{r\.metin\} baslikRolu>\{baslik\}/);
+  });
+
   it('ekranın kullandığı HER anahtar metin tablosunda var', () => {
     const anahtarlar = [
-      'locker.counter', 'locker.subtitle', 'locker.empty.title', 'locker.empty.body', 'locker.lore',
+      'locker.title', 'locker.counter', 'locker.subtitle', 'locker.empty.title', 'locker.empty.body', 'locker.lore',
       'locker.a11y.tile', 'locker.a11y.hint', 'locker.key.watch', 'locker.key.interchange',
       'locker.key.seal', 'locker.key.seal.held', 'locker.key.seal.noOrder',
       'locker.state.earned', 'locker.state.waiting', 'locker.state.owned', 'locker.state.locked',

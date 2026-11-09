@@ -81,7 +81,7 @@ const BaslikBlogu: React.FC = () => {
   const r = useTema().renk;
   return (
     <DefterKarti testID="gun-defteri-baslik" style={styles.kart6}>
-      <SkMetin stil={DEFTER_YAZI.ekranBasligi} renk={r.metin}>{dt('dayLedger.title')}</SkMetin>
+      <SkMetin stil={DEFTER_YAZI.ekranBasligi} renk={r.metin} baslikRolu>{dt('dayLedger.title')}</SkMetin>
       <SkYazi rol="mantra" renk={r.altinMetin}>{dt('dayLedger.mantra')}</SkYazi>
       <SkMetin stil={DEFTER_YAZI.altBaslik} renk={r.metin} saydamlik={0.62}>{dt('dayLedger.intro')}</SkMetin>
     </DefterKarti>

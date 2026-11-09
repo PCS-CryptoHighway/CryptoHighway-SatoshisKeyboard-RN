@@ -105,7 +105,7 @@ export const KanitEkrani: React.FC = () => {
   return (
     <DefterEkrani yol="kanitKozmetikleri" testID="sk-defter-kanit">
       <View style={styles.baslik}>
-        <SkMetin stil={YAZI.baslik} renk={r.metin}>{dt('kanit.title')}</SkMetin>
+        <SkMetin stil={YAZI.baslik} renk={r.metin} baslikRolu>{dt('kanit.title')}</SkMetin>
         <SkMetin stil={YAZI.altBaslik} renk={r.metin} saydamlik={0.6}>{dt('kanit.subtitle')}</SkMetin>
       </View>
 
