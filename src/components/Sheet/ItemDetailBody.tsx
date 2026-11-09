@@ -2,11 +2,11 @@ import React from 'react';
 import {
   ActivityIndicator,
   Image,
-  ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
 import {
@@ -53,7 +53,7 @@ export const ItemDetailBody: React.FC<Props> = ({ id, itemId }) => {
 
   return (
     <View style={styles.container}>
-      <ScrollView
+      <BottomSheetScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
@@ -116,7 +116,7 @@ export const ItemDetailBody: React.FC<Props> = ({ id, itemId }) => {
             {item.description}
           </Text>
         </View>
-      </ScrollView>
+      </BottomSheetScrollView>
 
       <View style={styles.footer}>
         <Button

@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { verticalScale } from '../../../utils/metrics';
 import { SheetAPI } from '../../../store/sheetStore';
 import ChangePasswordSheet from './ChangePasswordSheet';
-import NotificationBody from '../../../components/Sheet/NotificationBody';
+import NotificationBody, { bildirimPaneliSecenekleri } from '../../../components/Sheet/NotificationBody';
 
 type NavigationType = CompositeNavigationProp<
   NativeStackNavigationProp<ProfileStackParamList, 'Settings'>,
@@ -57,11 +57,7 @@ const SettingsScreen = () => {
       {
         render: id => <NotificationBody id={id} />,
       },
-      {
-        allowBackdropClose: true,
-        snapPoints: ['85%'],
-        initialSnapIndex: 0,
-      },
+      bildirimPaneliSecenekleri(),
     );
   };
 

@@ -19,6 +19,8 @@ yani bu kusuru tam süit göremez. Boyamayı yalnız cihaz ölçer; bu nöbet ka
   D5 ALT BOŞLUK — ⓘ gövdesi alt güvenli alanı ekler; yoksa üç düğmeli gezinmede DONE çubuğun altında.
   D7 VARSAYILAN — kütüphanede bayrak varsayılanı AÇIK: bayraksız doğrudan `<BottomSheet`/`<BottomSheetModal`
      de dinamiktir; D1 + D2 onlara da uygulanır (`IZINLI` aranmaz).
+  D8 SHEET GÖVDESİ — `src/components/Sheet/` altındaki gövdede düz `<ScrollView` yok (X96): kütüphane
+     kaydırıcısı değilse sheet içinde uzun içerik kaymaz.
   D6 VAKUM — ⓘ sayfası dinamik kalır; bu dosya bulunamazsa nöbet boş dönmez.
 
 Yorum satırları sayılmaz. Mutasyon: `tools/nobet/sheet_dinamik_boy_mutasyon.py`.
@@ -33,7 +35,8 @@ from ortak import KOK, KIRMIZI, YESIL, bitir, izlenen_dosyalar  # noqa: E402
 AD = "sheet_dinamik_boy"
 BILGI = "src/sk/bilgi/SkBilgiSayfasi.tsx"
 HOST = "src/components/Sheet/index.tsx"
-IZINLI = {BILGI}
+# NotificationBody (X96): sabit durakta uzun içerik kaymıyordu; aynı dinamik yol, ⓘ değil.
+IZINLI = {BILGI, "src/components/Sheet/NotificationBody.tsx"}
 
 ACIK = re.compile(r"enableDynamicSizing\s*(?::\s*true\b|=\{\s*true\s*\})|enableDynamicSizing\s*(?=/?>|\n\s*[a-zA-Z/>])")
 GOVDE_ETIKET = re.compile(r"<BottomSheet(?:View|ScrollView|FlatList|SectionList|VirtualizedList|FlashList)\b")
@@ -58,6 +61,8 @@ for yol in izlenen_dosyalar("src"):
     if not yol.endswith((".ts", ".tsx")) or "__tests__" in yol or yol.startswith("src/components/Sheet/types"):
         continue
     s = oku(yol)
+    if yol.startswith("src/components/Sheet/") and re.search(r"<ScrollView\b", s):
+        kirmizi.append(f"D8 {yol}: sheet gövdesinde düz <ScrollView>")
     if ACIK.search(s):
         dinamik.append(yol)
         if re.search(r"<ScrollView\b", s):

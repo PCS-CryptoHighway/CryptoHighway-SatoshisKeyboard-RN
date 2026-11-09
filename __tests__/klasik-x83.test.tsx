@@ -85,3 +85,19 @@ describe('üst şerit (R4 · R5)', () => {
     },
   );
 });
+
+describe('sheet gövdesi (X96)', () => {
+  it('Bildirim paneli dinamik yol: boy gövdeden, %85 tavan, ölçüsüz sarmal yok', () => {
+    const { bildirimPaneliSecenekleri } = require('../src/components/Sheet/NotificationBody');
+    const o = bildirimPaneliSecenekleri();
+    expect(o.enableDynamicSizing).toBe(true);
+    expect(o.wrapWithBase).toBe(false);
+    expect(o.snapPoints).toBeUndefined();
+    expect(oku('src/screens/Profiles/SettingsScreen/index.tsx')).toContain('bildirimPaneliSecenekleri()');
+  });
+  it.each(['NotificationBody', 'ItemDetailBody'])('%s kütüphane kaydırıcısı kullanır', ad => {
+    const s = oku(`src/components/Sheet/${ad}.tsx`);
+    expect(s).toContain('<BottomSheetScrollView');
+    expect(s).not.toMatch(/<ScrollView\b/);
+  });
+});

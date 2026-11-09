@@ -5,7 +5,7 @@ import {
   StyleSheet,
   Switch,
   ActivityIndicator,
-  ScrollView,
+  Dimensions,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../providers/ThemeProvider/ThemeProvider';
@@ -23,10 +23,23 @@ import {
   NotificationTopic,
   ALL_TOPICS,
 } from '../../services/notification/notification.types';
-import { BaseSheet } from './BaseSheet';
+import { BottomSheetScrollView, BottomSheetView } from '@gorhom/bottom-sheet';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../Button';
 import Spacer from '../Spacer';
 import * as RNLocalize from 'react-native-localize';
+
+/**
+ * X96: sabit durakta içerik panelden uzunsa kaymıyordu, Save'e ulaşılmıyordu (ölçüldü: ölçek
+ * 1,6, %85). Host'un ölçüsüz sarmalı kaydırıcıya sınır vermez. ⓘ ile aynı yol (X90): boy gövdeden,
+ * tavan %85, sarmal yok; kısa içerikte panel içerik kadar.
+ */
+export const bildirimPaneliSecenekleri = () => ({
+  enableDynamicSizing: true,
+  maxDynamicContentSize: Dimensions.get('window').height * 0.85,
+  allowBackdropClose: true,
+  wrapWithBase: false,
+});
 
 interface NotificationBodyProps {
   id: string;
@@ -37,6 +50,7 @@ const NotificationBody: React.FC<NotificationBodyProps> = ({ id }) => {
     keyPrefix: 'settingsScreen.notifications',
   });
   const { theme } = useTheme();
+  const altBosluk = useSafeAreaInsets().bottom;
   const { data: preferences, isLoading } = useNotificationPreferences();
   const { mutateAsync: updatePreferences, isPending } =
     useUpdateNotificationPreferences();
@@ -97,19 +111,16 @@ const NotificationBody: React.FC<NotificationBodyProps> = ({ id }) => {
 
   if (isLoading) {
     return (
-      <BaseSheet>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
-      </BaseSheet>
+      <BottomSheetView style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+      </BottomSheetView>
     );
   }
 
   return (
-    <BaseSheet>
-      <ScrollView
+    <BottomSheetScrollView
         style={styles.container}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[styles.contentContainer, { paddingBottom: verticalScale(20) + altBosluk }]}
         showsVerticalScrollIndicator={false}
       >
         <Text style={[styles.title, { color: theme.colors.onBackground }]}>
@@ -220,20 +231,18 @@ const NotificationBody: React.FC<NotificationBodyProps> = ({ id }) => {
           color={[theme.colors.primary, theme.colors.onPrimary]}
           loading={isPending}
         />
-      </ScrollView>
-    </BaseSheet>
+      </BottomSheetScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    paddingHorizontal: 16,
   },
   contentContainer: {
     paddingBottom: verticalScale(20),
   },
   loadingContainer: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     minHeight: verticalScale(200),
