@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useRenk, type RenkFn } from '../../sk/ekran/tema';
 import { K } from '../../sk/ekran/klasik';
 import { horizontalScale, verticalScale } from '../../utils/metrics';
-import BackHeader from '../../components/BackHeader';
+import { GizliSekmeBasligi } from '../../navigations/gizliSekme';
 import LFA from '../../components/LFA/LFA';
 import MRBox from '../../components/LFA/MRBox';
 import { SlashFXContainer } from '../../components/LFA/SlashFX';
@@ -195,6 +195,8 @@ const LFAScreen = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: r('derinlik', K.lfaBg) }]}>
+      {/* X94 (X76 R8): Classic gizli sekmede başlık + geri; SK'de çizilmez. */}
+      <GizliSekmeBasligi baslik={t('lfa.screen.title')} />
       <Animated.View style={[{ flex: 1 }, ghostStyle]}>
       <ScrollView
         showsVerticalScrollIndicator={false}

@@ -2,6 +2,7 @@ import { View, Text, ScrollView, ActivityIndicator } from 'react-native';
 import React from 'react';
 import styles from './styles';
 import SubHeader from '../../../components/SubHeader';
+import { GizliSekmeBasligi } from '../../../navigations/gizliSekme';
 import { useRenk } from '../../../sk/ekran/tema';
 import { K } from '../../../sk/ekran/klasik';
 import {
@@ -46,6 +47,7 @@ const ProfileScreen = () => {
   const r = useRenk();
   const navigation = useNavigation<NavigationProp<ProfileStackParamList>>();
   const { t } = useTranslation(undefined, { keyPrefix: 'profileScreen' });
+  const { t: tKok } = useTranslation();
   const { t: tNotificationLabels } = useTranslation(undefined, {
     keyPrefix: 'notificationsScreen',
   });
@@ -160,6 +162,8 @@ const ProfileScreen = () => {
     <View
       style={[styles.container, { backgroundColor: r('zemin', K.black2) }]}
     >
+      {/* X94 (X76 R8): Classic gizli sekmede başlık + geri. */}
+      <GizliSekmeBasligi baslik={tKok('sidebar.profile')} />
       <SubHeader
         paraGizli
         style={{ paddingLeft: horizontalScale(16) }}

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +19,12 @@ import { useTerminalStore } from '../screens/TerminalScreen/store/terminalStore'
 import { SidebarAPI } from '../store/sidebarStore';
 import { getRefreshScopeForModule } from '../screens/TerminalScreen/services/terminalModule.service';
 import { WebView } from 'react-native-webview';
+import {
+  GizliSekmeSaglayici,
+  gorunurMu,
+  gorunurSekme,
+  type GorunurSekme,
+} from './gizliSekme';
 
 const Tab = createBottomTabNavigator<TerminalTabParamList>();
 
@@ -56,56 +62,81 @@ const TerminalNavigator = () => {
   
   const globalHeaderHeight = insets.top + verticalScale(52) + 1;
 
+  // X94 (X76 R8): gizli sekmede (LFA · Profile) alt çubuk geldiğin sekmeyi
+  // seçili çizer, geri oraya döner (`gizliSekme.tsx`).
+  const [aktifSekme, setAktifSekme] = useState<string>('ModuleMain');
+  const [sonGorunur, setSonGorunur] = useState<GorunurSekme>('ModuleMain');
+  const secili = gorunurSekme(aktifSekme, sonGorunur);
+  const gizliBaglam = useMemo(() => ({ son: sonGorunur }), [sonGorunur]);
+
   const ActivityLabel = useCallback(
-    ({ focused }: { focused: boolean }) => (
-      <TabLabel focused={focused}>{t('sidebar.sections.account.activity')}</TabLabel>
-    ),
-    [t],
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'Activity';
+      return (
+      <TabLabel focused={acik}>{t('sidebar.sections.account.activity')}</TabLabel>
+      );
+    },
+    [t, secili],
   );
   const ActivityIcon = useCallback(
-    ({ focused }: { focused: boolean }) => (
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'Activity';
+      return (
       <Icon
         name="activity-tab"
         size={moderateScale(18)}
-        color={focused ? theme.colors.primaryActive : COLORS.white}
+        color={acik ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
-    ),
-    [theme.colors.primaryActive],
+      );
+    },
+    [theme.colors.primaryActive, secili],
   );
   const ModuleMainLabel = useCallback(
-    ({ focused }: { focused: boolean }) => (
-      <TabLabel focused={focused}>Terminal</TabLabel>
-    ),
-    [],
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'ModuleMain';
+      return (
+      <TabLabel focused={acik}>Terminal</TabLabel>
+      );
+    },
+    [secili],
   );
   const ModuleMainIcon = useCallback(
-    ({ focused }: { focused: boolean }) => (
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'ModuleMain';
+      return (
       <Icon
         name="terminal-tab"
         size={moderateScale(22)}
-        color={focused ? theme.colors.primaryActive : COLORS.white}
+        color={acik ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
-    ),
-    [theme.colors.primaryActive],
+      );
+    },
+    [theme.colors.primaryActive, secili],
   );
   const ProLabel = useCallback(
-    ({ focused }: { focused: boolean }) => (
-      <TabLabel focused={focused}>Pro</TabLabel>
-    ),
-    [],
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'ModulePro';
+      return (
+      <TabLabel focused={acik}>Pro</TabLabel>
+      );
+    },
+    [secili],
   );
   const ProIcon = useCallback(
-    ({ focused }: { focused: boolean }) => (
+    ({ focused }: { focused: boolean }) => {
+      const acik = focused || secili === 'ModulePro';
+      return (
       <Icon
         name="pro"
         size={moderateScale(22)}
-        color={focused ? theme.colors.primaryActive : COLORS.white}
+        color={acik ? theme.colors.primaryActive : COLORS.white}
         fill="none"
       />
-    ),
-    [theme.colors.primaryActive],
+      );
+    },
+    [theme.colors.primaryActive, secili],
   );
   const renderGlobalHeader = useCallback(
     () => <GlobalHeader />,
@@ -133,8 +164,15 @@ const TerminalNavigator = () => {
           <WebView source={{ uri: 'https://cryptohighway.app' }} style={{ flex: 1, backgroundColor: 'transparent' }} />
         </View>
       )}
+      <GizliSekmeSaglayici value={gizliBaglam}>
       <Tab.Navigator
         initialRouteName="ModuleMain"
+        screenListeners={({ route }) => ({
+          focus: () => {
+            setAktifSekme(route.name);
+            if (gorunurMu(route.name)) setSonGorunur(route.name);
+          },
+        })}
         backBehavior="initialRoute"
         screenOptions={{
           lazy: true,
@@ -227,6 +265,7 @@ const TerminalNavigator = () => {
           }}
         />
       </Tab.Navigator>
+      </GizliSekmeSaglayici>
     </View>
   );
 };
