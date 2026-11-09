@@ -48,17 +48,17 @@
     },
     "icerik-tr/council.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "22cedefbeae24e8bb8aefa3a1e0bd47de87c6c728c02563bcf5fc41ed90c9f31",
+      "sha256": "49e2de0ba23d2e3bf34597b2a42ebeb4af07e10e14d2ba7e169141f7133f6780",
       "sayfa": 3
     },
     "icerik/vote.icerik.json": {
       "ev": "Server",
-      "sha256": "2c30a8729acfaf921c88f32130bb3ee237d597b13164172a3c0f333519f86e28",
+      "sha256": "deb26f91f8b1702df89d111c597138bcde323879fd814385c06be141d670b914",
       "sayfa": 6
     },
     "icerik-tr/vote.icerik.tr.json": {
       "ev": "Server",
-      "sha256": "3d8a3caf76c38021d368e64570afef740132307b322fd522dfb8d65e25bd773b",
+      "sha256": "ece7eb46b4d91913ad404c25644d83728789af46154d26b51b597d3d162c12dd",
       "sayfa": 6
     },
     "icerik/hall.icerik.json": {
