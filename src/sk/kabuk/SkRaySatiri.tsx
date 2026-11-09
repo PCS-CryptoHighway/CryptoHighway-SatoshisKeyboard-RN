@@ -47,7 +47,12 @@ import { bosKok, yolEkraniVarMi, yolYurut } from './yol';
 import { SkBilgiDugmesi } from '../bilgi/SkBilgiDugmesi';
 import type { SkCanliDeger } from '../bilgi/SkBilgiSayfasi';
 
-export const RAY_YUKSEKLIGI = 4 + 22 + 4;
+/**
+ * Satırın GERÇEK yüksekliği: dokunma hedefi + üst çizgi. Sabit ile çizim ayrışırsa
+ * cam içeriğin üstüne biner (X76 R1: 30 sanılan satır 53 dp çiziliyordu, içeriğin
+ * ilk 23 dp'si camın altında kalıyordu). Görsel pil ve çip ölçüsü değişmedi.
+ */
+export const RAY_YUKSEKLIGI = OLCU.hedef + 1;
 
 /** Çip Android'de çizilir mi (D7: yalnız `henuzYok` düşer). */
 export const cipCizilirMi = (cip: SkCip): boolean => cip.hedef.tur !== 'henuzYok';
@@ -138,7 +143,8 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
   return (
     <View testID={`sk-ray-${d}`} style={[styles.satir, { borderTopColor: r.cizgi }]}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.icerik}>
-        <View accessibilityRole="radiogroup" accessibilityLabel={skT('sk.rail.mode', 'Mode')} style={[styles.pil, { borderColor: r.cizgi }]}>
+        <View accessibilityRole="radiogroup" accessibilityLabel={skT('sk.rail.mode', 'Mode')} style={styles.pil}>
+          <View pointerEvents="none" style={[styles.pilCerceve, { borderColor: r.cizgi }]} />
           {pil.secenekler.map(s => {
             const secili = s.anahtar === pilDegeri;
             return (
@@ -148,11 +154,13 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
                 accessibilityRole="radio"
                 accessibilityState={{ selected: secili, checked: secili }}
                 onPress={() => secim(s.anahtar)}
-                style={[styles.secenek, secili && { backgroundColor: r.brandCyan }]}
+                style={styles.hedef}
               >
-                <SkYazi rol="rozet" renk={secili ? r.vurguUstu : r.soluk} tekSatir>
-                  {skT(pilDilAnahtari(s), s.etiket)}
-                </SkYazi>
+                <View style={[styles.secenek, secili && { backgroundColor: r.brandCyan }]}>
+                  <SkYazi rol="rozet" renk={secili ? r.vurguUstu : r.soluk} tekSatir>
+                    {skT(pilDilAnahtari(s), s.etiket)}
+                  </SkYazi>
+                </View>
               </Pressable>
             );
           })}
@@ -172,11 +180,13 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
               accessibilityState={{ selected: etkin }}
               accessibilityValue={{ text: kapali ? kabukMetin('kabuk.kapi.ipucu') : undefined }}
               onPress={() => { if (kapali) kapaliSoyle(cip); else { his('light'); cipGit(cip); } }}
-              style={[styles.cip, etkin && { backgroundColor: r.vurgu10 }]}
+              style={styles.hedef}
             >
-              <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk} tekSatir>
-                {skT(cipDilAnahtari(cip), cip.ad)}
-              </SkYazi>
+              <View style={[styles.cip, etkin && { backgroundColor: r.vurgu10 }]}>
+                <SkYazi rol="satirMetni" renk={etkin ? r.vurgu : kapali ? r.solukIkincil : r.soluk} tekSatir>
+                  {skT(cipDilAnahtari(cip), cip.ad)}
+                </SkYazi>
+              </View>
             </Pressable>
           );
         })}
@@ -187,8 +197,11 @@ export const SkRaySatiri: React.FC<Props> = ({ dunya: d, etkinCip, kokeDon }) =>
 
 const styles = StyleSheet.create({
   satir: { borderTopWidth: 1 },
-  icerik: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 12, paddingVertical: 4 },
-  pil: { flexDirection: 'row', alignItems: 'center', padding: 2, borderWidth: 1, borderRadius: OLCU.dugmeKosesi },
+  icerik: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 12, height: OLCU.hedef },
+  /** Dokunma alanı 44 dp; pil çerçevesi ve çip zemini içeride eski ölçüsünde çizilir (R7). */
+  hedef: { minWidth: OLCU.hedef, height: OLCU.hedef, alignItems: 'center', justifyContent: 'center' },
+  pil: { flexDirection: 'row', alignItems: 'center', height: OLCU.hedef, paddingHorizontal: 3 },
+  pilCerceve: { position: 'absolute', left: 0, right: 0, top: 11, bottom: 11, borderWidth: 1, borderRadius: OLCU.dugmeKosesi },
   secenek: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: OLCU.cipKosesi },
   bilgi: { paddingHorizontal: 4, height: OLCU.hedef, justifyContent: 'center' },
   ayrac: { width: 1, height: 16, marginRight: 4 },

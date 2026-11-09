@@ -503,8 +503,8 @@
     }
   },
   "action": {
-    "short": "S",
-    "long": "L",
+    "short": "SHORT",
+    "long": "LONG",
     "text": "Aksiyon",
     "errors": {
       "selectPair": "Lütfen önce bir işlem çifti seç",

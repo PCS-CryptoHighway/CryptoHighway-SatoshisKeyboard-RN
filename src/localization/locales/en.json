@@ -503,8 +503,8 @@
     }
   },
   "action": {
-    "short": "S",
-    "long": "L",
+    "short": "SHORT",
+    "long": "LONG",
     "text": "Action",
     "errors": {
       "selectPair": "Please select a trading pair first",

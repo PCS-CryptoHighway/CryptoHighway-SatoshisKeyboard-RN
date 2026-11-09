@@ -67,7 +67,8 @@ import { useSkDurum } from '../../src/sk/kabuk/durum';
 import { useFlagsStore } from '../../src/store/flagsStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ray } from '../../src/sk/kabuk/sozlesme';
-import { cipCizilirMi } from '../../src/sk/kabuk/SkRaySatiri';
+import { cipCizilirMi, RAY_YUKSEKLIGI } from '../../src/sk/kabuk/SkRaySatiri';
+import { OLCU } from '../../src/sk/kabuk/tema';
 import { bosKok, YOL_TABANI } from '../../src/sk/kabuk/yol';
 import { useQuestDurumu } from '../../src/store/questStore';
 
@@ -121,6 +122,20 @@ test('kök: beş sekme, üst çubuk, ray, Fun terminali (A-9 kökü; sahte ekran
   expect(var_(r, 'sk-terminal-fun')).toBe(true);
   expect(var_(r, 'sk-bekleyen-terminal-fun')).toBe(false);
   expect(var_(r, 'ch-terminal')).toBe(false);
+});
+
+test('X82 R1+R7: ray yüksekliği çizimle aynı, pil · çip · üst bar hedefi 44 dp', async () => {
+  const r = await kur();
+  // R1: sabit, satırı belirleyen hedeften türer; 30 kalsaydı cam içeriğin 23 dp'sini örterdi.
+  expect(RAY_YUKSEKLIGI).toBe(OLCU.hedef + 1);
+  const boy = (id: string) => {
+    const stil = [bul(r, id)[0].props.style].flat(5).filter(Boolean);
+    return Object.assign({}, ...stil) as { height?: number; minWidth?: number };
+  };
+  for (const id of ['sk-pil-terminal-fun', 'sk-cip-TERMINAL', 'sk-rehber-cipi', 'sk-ust-bar-seri']) {
+    expect(boy(id).height).toBe(OLCU.hedef);
+    expect(boy(id).minWidth).toBe(OLCU.hedef);
+  }
 });
 
 test('üst çubuk seri 0: EN "DAY ONE" · TR "İLK GÜN" — durum sözü ekranın dilinde (R-durum, iOS ZeroLaw.dayOne)', async () => {

@@ -51,15 +51,17 @@ export const TrainDersKarti: React.FC<{ kart: DersKarti; ac: () => void }> = ({ 
           {kart.oyuncuDurumu === 'bitti' ? <SkRozet metin={t('sk.train.durum.bitti')} bicim="ciplak" /> : null}
           {kart.oyuncuDurumu === 'devam' ? <SkRozet metin={t('sk.train.durum.acik')} rol="vurgu" nokta /> : null}
           <View style={styles.esnek} />
-          <View style={styles.tus}>
-            {oynanirMi(kart.kalip) ? (
+          {oynanirMi(kart.kalip) ? (
+            <View style={styles.tus}>
               <SkAksiyonTusu testID={`train-basla-${kart.id}`} etiket={t('sk.train.eylem.basla')} bicim="birincil" basildi={ac} />
-            ) : (
-              <SkAksiyonTusu testID={`train-guncelle-${kart.id}`} etiket={guncelleSozu()} bicim="birincil" acik={false} basildi={ac} />
-            )}
-          </View>
+            </View>
+          ) : null}
         </View>
       )}
+      {/* X82 · iOS `SKDersKarti` I-P09c d2: uzun söz kendi satırında, tam genişlik (kartın dışına taşmaz). */}
+      {kart.oyuncuDurumu !== 'kilitli' && !oynanirMi(kart.kalip) ? (
+        <SkAksiyonTusu testID={`train-guncelle-${kart.id}`} etiket={guncelleSozu()} bicim="birincil" asgariYukseklik={44} acik={false} basildi={ac} />
+      ) : null}
     </SkYuzeyKarti>
   );
 };

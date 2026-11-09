@@ -113,7 +113,7 @@ const CryptoContent = () => {
         <View style={styles.actionContainer}>
           <Button
             style={[styles.actionButton, styles.actionButtonText]}
-            label={'S'}
+            label={t('action.short')}
             onPress={() => handleTrade('SHORT')}
             color={[
               r('zarar', K.tradeSellDim, 0.2),
@@ -122,7 +122,7 @@ const CryptoContent = () => {
           />
           <Button
             style={[styles.actionButton, styles.actionButtonText]}
-            label={'L'}
+            label={t('action.long')}
             onPress={() => handleTrade('LONG')}
             color={[
               r('kazanc', K.tradeBuyDim, 0.2),

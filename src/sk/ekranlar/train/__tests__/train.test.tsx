@@ -207,6 +207,12 @@ describe('kalıp kaydı', () => {
     expect(kapali.root.findAllByProps({ testID: 'train-basla-P09' })).toHaveLength(0);
     const tus = kapali.root.findAllByProps({ testID: 'train-guncelle-P09' })[0];
     expect(tus.props.acik).toBe(false);
+    // X82: uzun söz süre satırında kalmaz (kartın dışına taşıyordu); iOS `SKDersKarti` gibi tam genişlik.
+    expect(tus.props.asgariYukseklik).toBe(44);
+    for (let n = tus.parent; n; n = n.parent) {
+      const stil = Object.assign({}, ...[n.props?.style].flat(5).filter(Boolean)) as { flexDirection?: string };
+      expect(stil.flexDirection).not.toBe('row');
+    }
     expect(JSON.stringify(kapali.toJSON())).toContain(t('sk.train.kart.guncelle'));
     const acik = ciz(kart());
     expect(acik.root.findAllByProps({ testID: 'train-basla-P02' }).length).toBeGreaterThan(0);

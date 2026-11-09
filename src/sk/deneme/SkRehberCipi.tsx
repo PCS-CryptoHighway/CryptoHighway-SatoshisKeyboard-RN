@@ -5,7 +5,7 @@
  * Saniye sayacı yalnız çip canlıyken döner; kalan oyun saatiyle (`serverNow` farkı) sayılır.
  */
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SkYazi } from '../kabuk/SkYazi';
 import { OLCU, rdl } from '../kabuk/tema';
 import { skT } from '../kabuk/dil';
@@ -40,15 +40,19 @@ export const SkRehberCipi: React.FC<Props> = ({ deneme, onPress, simdiMs, style 
       accessibilityRole="button"
       accessibilityLabel={cip ? denemeT('sk.bar.trial.aria', 'Your first 30 minutes') : undefined}
       onPress={onPress}
-      style={[styles.rehber, style, { borderColor: cip ? renk : r.cizgi }]}
+      style={styles.hedef}
     >
-      <SkYazi rol="rozet" renk={renk} mono={cip != null} tekSatir>
-        {cip ? cipMetni(cip, denemeT) : skT('sk.bar.guide', 'GUIDE')}
-      </SkYazi>
+      <View style={[styles.rehber, style, { borderColor: cip ? renk : r.cizgi }]}>
+        <SkYazi rol="rozet" renk={renk} mono={cip != null} tekSatir>
+          {cip ? cipMetni(cip, denemeT) : skT('sk.bar.guide', 'GUIDE')}
+        </SkYazi>
+      </View>
     </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
+  // R7: dokunma alanı 44 dp, çerçeve eski ölçüsünde içeride.
+  hedef: { minWidth: OLCU.hedef, height: OLCU.hedef, alignItems: 'center', justifyContent: 'center' },
   rehber: { borderWidth: 1, borderRadius: OLCU.cipKosesi, paddingHorizontal: 4, paddingVertical: 2 },
 });

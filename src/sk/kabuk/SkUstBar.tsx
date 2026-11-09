@@ -154,10 +154,11 @@ const styles = StyleSheet.create({
   hedef: { width: OLCU.hedef, height: OLCU.hedef, alignItems: 'center', justifyContent: 'center' },
   nokta: { width: 5, height: 5, borderRadius: 2.5, marginRight: 8 },
   seritKabi: { flex: 1, minWidth: 0 },
-  serit: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4 },
+  serit: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   solma: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 24 },
-  deger: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  seri: { flexDirection: 'row', alignItems: 'center', gap: 4, height: OLCU.hedef },
+  // R7: bakiye ve seri dokunma alanı en az 44 dp (görsel yazı ölçüsü aynı).
+  deger: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2, minWidth: OLCU.hedef, height: OLCU.hedef },
+  seri: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, minWidth: OLCU.hedef, height: OLCU.hedef },
   rozet: {
     position: 'absolute', top: 5, right: 6, minWidth: 14, height: 14, borderRadius: 7,
     paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center',
